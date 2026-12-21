@@ -1,5 +1,8 @@
 #include "board.h"
 #include <assert.h>
+#ifndef SYM
+#define SYM 0
+#endif
 #if SLIDING
 enum { H=WIDTH, Bits=9, Patterns=512, Bands=16, F=Bands*H+16 };
 #else

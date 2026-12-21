@@ -2,6 +2,18 @@
 enum {Streams=64, N=1000};
 #include <time.h>
 static double now(void){struct timespec t;assert(!clock_gettime(CLOCK_MONOTONIC,&t));return t.tv_sec+1e-9*t.tv_nsec;}
+#if SYM!=0 && SYM!=2
+#error "the trainer supports SYM=0 (as seen) and SYM=2 (larger of the board and its mirror image)"
+#endif
+// The network's value of a board, leaving the winning orientation in *b and *c.
+static float evaluate(Board *b,const Net *net,const Table *table,Cache *c){
+ float v=forward(b,net,table,c);
+#if SYM==2
+ Board m=flipped(*b);Cache d;float w=forward(&m,net,table,&d);
+ if(w>v){v=w;*b=m;*c=d;}
+#endif
+ return v;
+}
 static float forecast(Board b,int n,float *survive){
  if(b.finished || !n){
   if(survive)*survive=!b.finished;
@@ -9,7 +21,7 @@ static float forecast(Board b,int n,float *survive){
  }
  b.horizon=n;
  Cache c;
- float pred=forward(&b,&s.target,&slow,&c);
+ float pred=evaluate(&b,&s.target,&slow,&c);
  if(survive)*survive=probability(&s.target,&c);
  assert(isfinite(pred));
  return 1000*pred;
@@ -81,8 +93,8 @@ static void train(void){
   for(int i=0;i<N;i+=100){
    Table dt={0};Net g={0};
    for(int j=i;j<i+100;j++){
-    Example *e=buf+j;Cache c;float y=forward(&e->b,&s.net,&online,&c);
-    back(&c,y-e->y,e->alive,&g,&dt,&e->b);
+    Example *e=buf+j;Cache c;Board b=e->b;float y=evaluate(&b,&s.net,&online,&c);
+    back(&c,y-e->y,e->alive,&g,&dt,&b);
    }
    kernelGradient(&g,&dt);update(&g);
   }

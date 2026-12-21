@@ -34,6 +34,17 @@ typedef struct {
 static int bitLength(uint32_t v) { return v ? 32 - __builtin_clz(v) : 0; }
 static int getCell(const Board *b, int i, int j) { return (b->rows[i] >> (9 - j)) & 1; }
 static void flip(Board *b, int i, int j) { b->rows[i] ^= 1 << (9 - j); b->cols[j] ^= 1u << (19 - i); }
+// Left-right mirror image.
+static Board flipped(Board b) {
+  Board m = b;
+  for (int i = 0; i < 20; i++) {
+    int r = b.rows[i], x = 0;
+    for (int j = 0; j < 10; j++) x |= ((r >> j) & 1) << (9 - j);
+    m.rows[i] = x;
+  }
+  for (int j = 0; j < 10; j++) m.cols[j] = b.cols[9 - j];
+  return m;
+}
 static inline int maxHeight(const Board *b) { int h = 0; for (int j = 0; j < 10; j++) { int x = bitLength(b->cols[j]); if (x > h) h = x; } return h; }
 
 static int solid(const Board *b, int i, int j) {

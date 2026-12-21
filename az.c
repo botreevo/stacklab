@@ -456,7 +456,7 @@ static void decide(Board *cs, int n, Decision *d, uint64_t *rng) {
 // cut at an exploratory move; every other candidate valued at that decision gets the same, shifted by the search's
 // difference between it and the one played.
 static int selfPlay(uint32_t seed, Sample *out, int *score) {
-  Board b; memset(&b, 0, sizeof b); b.linesMax = 130;
+  Board b; memset(&b, 0, sizeof b); b.linesMax = LINES;
   Pieces pc = {seed};
   uint64_t rng = 0x9E3779B97F4A7C15ull * (seed + 1);
   static __thread Decision path[2500];
@@ -503,7 +503,7 @@ static int selfPlay(uint32_t seed, Sample *out, int *score) {
 
 // The evaluation player: exactly `ts play` with look=searchK (look 0: greedy on the network's value).
 static int evalGame(uint32_t seed) {
-  Board b; memset(&b, 0, sizeof b); b.linesMax = 130;
+  Board b; memset(&b, 0, sizeof b); b.linesMax = LINES;
   Pieces pc = {seed};
   Board cs[MAXC];
   while (1) {
@@ -643,7 +643,7 @@ static int check(const char *weights) {
   int m = selfPlay(7, xs, &score);
   static float ref[MAXK * 2500][2];
   for (int i = 0; i < m; i += 37) {
-    Board b; memset(&b, 0, sizeof b); b.linesMax = 130; b.linesCleared = 130 - xs[i].left;
+    Board b; memset(&b, 0, sizeof b); b.linesMax = LINES; b.linesCleared = 130 - xs[i].left;
     for (int r = 0; r < 20; r++) for (int j = 0; j < 10; j++) if ((xs[i].rows[r] >> (9 - j)) & 1) flip(&b, r, j);
     valueNetFast(&b, ref[i]);
   }

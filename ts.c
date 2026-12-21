@@ -64,6 +64,11 @@ typedef struct {
 static int bitLength(uint32_t v) { return v ? 32 - __builtin_clz(v) : 0; }
 static int getCell(const Board *b, int i, int j) { return (b->rows[i] >> (9 - j)) & 1; }
 static void flip(Board *b, int i, int j) { b->rows[i] ^= 1 << (9 - j); b->cols[j] ^= 1u << (19 - i); }
+#ifdef RACE
+#define LINES (4 * RACE / 10)  // the most lines the pieces can clear
+#else
+#define LINES 130
+#endif
 static int linesRemaining(const Board *b) { int r = b->linesMax - b->linesCleared; return r > 0 ? r : 0; }
 static inline int maxHeight(const Board *b) { int h = 0; for (int j = 0; j < 10; j++) { int x = bitLength(b->cols[j]); if (x > h) h = x; } return h; }
 
@@ -122,11 +127,11 @@ static Board after(const Board *src, int grid, int row, int col) {
   clearLines(&b);
   for (int j = 0; j < 10; j++) if (20 - bitLength(b.cols[j]) < 5) b.finished = 1;
 #ifdef RACE
-  // -DRACE: the game is 325 pieces from an empty board, not 130 lines. 325 pieces hold 1300 cells, so
-  // 4 * pieces left + cells on the board = 10 * (130 - lines cleared), and the race is over when no pieces are left.
+  // -DRACE=N: the game is N pieces from an empty board, not 130 lines. N pieces hold 4N cells, so
+  // 4 * pieces left + cells on the board = 4N - 10 * lines cleared, and the race is over when that leaves no pieces.
   int cells = 0;
   for (int i = 0; i < 20; i++) cells += __builtin_popcount(b.rows[i]);
-  if (cells >= 10 * (130 - b.linesCleared)) b.finished = 1;
+  if (cells >= 4 * RACE - 10 * b.linesCleared) b.finished = 1;
 #endif
   return b;
 }
@@ -891,7 +896,7 @@ typedef struct {
 
 // One v10 game on `seed`, every non-final board on its path labelled, rollouts of `N` sequences; writes to f.
 static void genGame(int seed, int N, FILE *f) {
-  Board b; memset(&b, 0, sizeof b); b.linesMax = 130;
+  Board b; memset(&b, 0, sizeof b); b.linesMax = LINES;
   Pieces pc = {(uint32_t)seed};
   Record *rs = malloc(sizeof(Record) * 2600);
   int nrec = 0, positions = 0;
@@ -930,7 +935,7 @@ static void genGame(int seed, int N, FILE *f) {
 // at depths 2 3 6 12 24, each R times with independent streams.
 static const int PROBE_D[] = {2, 3, 6, 12, 24};
 static void probeGame(int seed, int every, int N, int R) {
-  Board b; memset(&b, 0, sizeof b); b.linesMax = 130;
+  Board b; memset(&b, 0, sizeof b); b.linesMax = LINES;
   Pieces pc = {(uint32_t)seed};
   int positions = 0;
   Board cs[MAXC];
@@ -975,7 +980,7 @@ static int countHoles(const Board *b) {
 }
 static int boostFrom = 0, boostFor = 1 << 30, auditMoves = 0;
 static void playGame(int seed) {
-  Board b; memset(&b, 0, sizeof b); b.linesMax = 130;
+  Board b; memset(&b, 0, sizeof b); b.linesMax = LINES;
   Pieces pc = {(uint32_t)seed};
   searchRng = 0xD1B54A32D192ED03ull ^ ((uint64_t)(uint32_t)seed * 0x9E3779B97F4A7C15ull);
   int positions = 0;
@@ -1027,7 +1032,7 @@ int main(int argc, char **argv) {
   if (argc == 6 && !strcmp(argv[1], "label")) {
     // ts label <dual.weights> <compact 200 chars> <linesCleared> <score>: print t2 and t3 for one board
     if (!loadWeights(argv[2], V, 12)) return 1;
-    Board b; memset(&b, 0, sizeof b); b.linesMax = 130;
+    Board b; memset(&b, 0, sizeof b); b.linesMax = LINES;
     for (int x = 0; x < 200; x++) if (argv[3][x] == '1') flip(&b, x / 10, x % 10);
     b.linesCleared = atoi(argv[4]); b.score = atoi(argv[5]);
     printf("t2 %.6f t3 %.6f\n", lookTarget(&b, 3), lookTarget3(&b));

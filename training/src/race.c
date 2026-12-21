@@ -17,6 +17,25 @@
 #include <assert.h>
 int gen_load(const char *);float gen_value(const uint32_t *,const uint16_t *,int);
 static long evaluations;
+#if !SLOW_VALUE // the same network through window.h, several times faster; sums in another order, so rare near-ties can differ
+const float *gen_weights(int);
+#define WN genTrunk_
+#define WH 16
+#define WR 24
+#define WD 64
+#define WL .01f
+#include "window.h"
+static void fastSetup(void){
+ const float *w[10];for(int i=0;i<10;i++)w[i]=gen_weights(i);
+ genTrunk_setup(w[0],w[1],w[2],w[3],w[4],w[5],w[6],w[7],w[8],w[9]);
+}
+static float fastValue(const Board *b,int lines){
+ float g[64],s=0;const float *w=gen_weights(10);genTrunk_hidden(b->cols,b->rows,lines,g);
+#pragma omp simd reduction(+:s)
+ for(int i=0;i<64;i++)s+=g[i]*w[2*i];
+ return (s+gen_weights(11)[0])*1000;
+}
+#endif
 // That network was trained on lines left in a 130-line game, so its input must stay within 1..130.
 // A race is matched to such a game by assuming LEFTOVER cells are still on the board at the end:
 // with n pieces left, (4n + cells on the board - LEFTOVER) / 10 lines are still to come. The
@@ -24,11 +43,18 @@ static long evaluations;
 #ifndef LEFTOVER
 #define LEFTOVER (4*RACE_H>1300?4*RACE_H-1300:0)
 #endif
+static int linesFor(const Board *b,int n){
+ int cells=4*n-LEFTOVER;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);
+ int lines=cells/10;return lines>130?130:lines<1?1:lines;
+}
 static float value(Board b,int n){
  if(b.finished||!n)return 0;
- int cells=4*n-LEFTOVER;for(int i=0;i<20;i++)cells+=__builtin_popcount(b.rows[i]);
- int lines=cells/10;if(lines>130)lines=130;if(lines<1)lines=1;
- evaluations++;return gen_value(b.cols,b.rows,lines);
+ evaluations++;
+#if SLOW_VALUE
+ return gen_value(b.cols,b.rows,linesFor(&b,n));
+#else
+ return fastValue(&b,linesFor(&b,n));
+#endif
 }
 static Board play(Board b,int p,int h){
  Board a[MAXC];int n=choices(&b,p,a),best=0;if(!n){b.finished=1;return b;}
@@ -53,11 +79,43 @@ static Board play(Board b,int p,int h){
 #define REPLIES 0
 #endif
 static long networkCalls;
-static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *order,int keep){
- int n=choices(b,piece,a);
+// PRUNER=1: a pruning network scores all seven pieces' landings in one pass over the board, and only
+// its favourites are valued. PRUNE=n[,p] in the environment keeps at most n replies to each piece,
+// fewer once their probabilities reach p. PRUNE_ROOT does the same for the piece in hand. PRUNER_NET is the file.
+#if PRUNER
+#include "pruner.h"
+static int pruneReplies,pruneRoot;static float massReplies=2,massRoot=2;static long passes;
+static void pruneSetup(void){
+ const char *s;
+ if((s=getenv("PRUNE")))sscanf(s,"%d,%f",&pruneReplies,&massReplies);
+ if((s=getenv("PRUNE_ROOT")))sscanf(s,"%d,%f",&pruneRoot,&massRoot);
+ if(pruneReplies||pruneRoot)assert(prunerLoad(getenv("PRUNER_NET")));
+}
+static void prunePass(const Board *b,int n,float *z){passes++;prunerPass(b->cols,b->rows,linesFor(b,n),z);}
+static int favourites(const Board *b,int piece,const float *z,int most,float mass,Board *a){
+ int g[MAXC],r[MAXC],c[MAXC],h[10],o[MAXC];float y[MAXC];int n=placements(b,piece,g,r,c,h);
 #if ONE_ACTION
  n=placedOneAction;
 #endif
+ for(int j=0;j<n;j++)y[j]=z[landing(h,piece,g[j],r[j],c[j])];
+ n=prunerKeep(y,n,most,mass,o);
+ for(int j=0;j<n;j++)a[j]=after(b,g[o[j]],r[o[j]],c[o[j]]);
+ return n;
+}
+#endif
+// scores: the pruner's pass over b, or null to value every landing. root says which limits apply.
+static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *order,int keep,const float *scores,int root){
+ int n;
+#if PRUNER
+ if(scores)n=favourites(b,piece,scores,root?pruneRoot:pruneReplies,root?massRoot:massReplies,a);
+ else
+#endif
+ {
+  n=choices(b,piece,a);
+#if ONE_ACTION
+  n=placedOneAction;
+#endif
+ }
  for(int j=0;j<n;j++){
   u[j]=(a[j].score-b->score)+value(a[j],future);
   networkCalls+=!a[j].finished&&future>0;
@@ -76,10 +134,13 @@ static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *ord
 // Expected points from here with h pieces still to place, looking one piece ahead, or two with deeper set.
 static float ahead(Board b,int h,int deeper){
  if(b.finished||h<=0)return 0;
- float sum=0;
+ float sum=0,*scores=0;
+#if PRUNER
+ float z[LANDINGS];if(pruneReplies)prunePass(&b,h,scores=z);
+#endif
  for(int q=0;q<7;q++){
   Board a[MAXC];float u[MAXC];int order[MAXC];
-  int plan=h<PLAY_H?h:PLAY_H,k=ranked(&b,q,plan-1,a,u,order,deeper?REPLIES:1);
+  int plan=h<PLAY_H?h:PLAY_H,k=ranked(&b,q,plan-1,a,u,order,deeper?REPLIES:1,scores,0);
   if(!k)continue;
   float top=-INFINITY;
   for(int i=0;i<k;i++){
@@ -93,8 +154,12 @@ static float ahead(Board b,int h,int deeper){
 }
 static Board decide(Board b,int piece,int h){
 #if SEARCH
+ float *scores=0;
+#if PRUNER
+ float z[LANDINGS];if(pruneRoot)prunePass(&b,h,scores=z);
+#endif
  Board a[MAXC];float u[MAXC];int order[MAXC];
- int k=ranked(&b,piece,h-1,a,u,order,SEARCH),best=0;if(!k){b.finished=1;return b;}
+ int k=ranked(&b,piece,h-1,a,u,order,SEARCH,scores,1),best=0;if(!k){b.finished=1;return b;}
  float top=-INFINITY;
  for(int i=0;i<k;i++){
   Board *c=a+order[i];float v=(c->score-b.score)+ahead(*c,h-1,REPLIES>0);
@@ -114,8 +179,14 @@ int main(int argc,char **argv){
  if(argc<4){fprintf(stderr,"usage: %s first last model [model ...]\n",argv[0]);return 2;}
 #if GENERATOR
  initTables();assert(argc==4&&gen_load(argv[3]));
+#if !SLOW_VALUE
+ fastSetup();
+#endif
 #else
  setup(argc-1,argv+1);
+#endif
+#if PRUNER
+ pruneSetup();
 #endif
  long moves=0;clock_t start=clock();
  printf("block,race,points,topped,tetrises,lines,pieces\n");
@@ -124,5 +195,8 @@ int main(int argc,char **argv){
   for(;h>0&&!b.finished;h--){b=decide(b,nextPiece(&r),h<PLAN?h:PLAN);moves++;}
   printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-h);
  }
+#if PRUNER
+ fprintf(stderr,"%.1f passes/move, ",(double)passes/moves);
+#endif
  fprintf(stderr,"%.2f us/move, %.1f networks/move (search only), %ld moves\n",1e6*(clock()-start)/CLOCKS_PER_SEC/moves,(double)networkCalls/moves,moves);
 }

@@ -17,6 +17,14 @@ The benchmark is 340 pieces from here on. Andrew chose it as a rough equivalent 
 - **Lines left.** The generator takes lines left in a 130-line game as an input, and never saw more than 130 in training. `race.c` now starts a 340-piece race at 130 by assuming 60 cells are left on the board at the end (`LEFTOVER`), and keeps the input within 1–130. Run 1's completed races clear 130.3 lines on average, so 340 pieces matches a 130-line game well.
 - An earlier version counted every cell as a line still to come and so started at 136, which is not a state that network can be in. The scores barely depend on it: the new mapping is +269 ± 159 for run 1 and +193 ± 191 for run 2.
 
+### The generator network, over four times faster
+
+`race.c` now plays the generator through `src/window.h`, and its scores are unchanged. Greedy play on block 0 fell from 201 to 46 µs a move, with all 256 races identical. With `SEARCH=3` it takes 790 µs a move (486 evaluations), and the 44 races compared with the old code were identical. Times are one core of a 2.1 GHz AVX-512 Xeon with other jobs running, so they are only comparable with each other.
+
+- A first-layer filter sees 12 cells, so its share of each row or column output is a table lookup.
+- A row output depends on only 4 board rows and a column output on only 3 columns. Their shares of the dense layer are cached, since boards in a search differ by one piece. Cached values depend only on the key, so results do not depend on the order of evaluation.
+- **Any generator timing recorded before this is out of date.** `-DSLOW_VALUE=1` plays the old way. `turbostack-gen` needs to be at `fe3e174` or later.
+
 ## The 325-piece benchmark, Zen against the generator network
 
 Greedy races of 325 pieces from empty on Zen's rules, blocks 0–3 (1,024 races, the same pieces for every player). ± is the standard error over races. Time is one core of a 2.1 GHz AVX-512 Xeon with four players running at once. [Per-race data](results/race-325.csv).
@@ -63,7 +71,7 @@ Both from-scratch generator networks were continued with the second-phase recipe
 | + constant | 25,463 ± 148 | +136 ± 183 | 17.9% | 25,829 ± 151 | −691 ± 191 | 70.0% |
 | + decay | 25,766 ± 126 | +439 ± 174 | 12.3% | 26,446 ± 131 | −74 ± 185 | 56.5% |
 
-- **At 325,** only run 2 with decay is ahead, by 2.5 standard errors. It is the best of four comparisons on development blocks, so it needs confirming.
+- **At 325,** only run 2 with decay is ahead, by 2.5 standard errors. It is the best of four comparisons on development blocks, so it has not been confirmed. It is not worth confirming, as it does not carry over to 340.
 - **Decay against constant** at 325: −21 ± 170 from run 1, +303 ± 169 from run 2. Not settled.
 - **Why 340 suffers:** the extra deaths come at the end. Of 710 deaths for run 1 + constant, 44 are before piece 300 (39 for run 1 itself) and 550 are after piece 325. At 340 pieces the lines-left input assumes 60 cells stay on the board, so with the same board and input a network trained at 325 would conclude the race ends 15 pieces sooner than it does. Stacking to the top costs little when the race is about to end, and these networks appear to have learned that.
 - **So a network trained on races should be trained with the length and lines-left mapping it will be tested on.** Continuations on 340-piece races with the benchmark's mapping are the next step.

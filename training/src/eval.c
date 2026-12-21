@@ -13,6 +13,13 @@ static Net nets[64];static Table tab[64];static int count;static int reflect[64]
 #if SYM>3
 #error "SYM=4 and 5 are training options; evaluate those networks with SYM=0 or 2"
 #endif
+// DELTA=2 plays the first network from the trainer's caches (SPATIAL=1 only): the same values up to rounding.
+static float network(const Board *b,int j,Cache *c){
+#if DELTA==2
+ if(!j)return cached(b,nets,c);
+#endif
+ return forward(b,nets+j,tab+j,c);
+}
 static float value(Board b,int h){
  if(b.finished||!h)return 0;
  b.horizon=h;double total=0;
@@ -21,13 +28,13 @@ static float value(Board b,int h){
 #endif
  Board m=flipped(b);for(int j=0;j<count;j++){Cache c;
 #if SYM==3
-  total+=1000.f*forward(reflect[j]?&m:&b,nets+j,tab+j,&c);
-  other+=1000.f*forward(reflect[j]?&b:&m,nets+j,tab+j,&c);
+  total+=1000.f*network(reflect[j]?&m:&b,j,&c);
+  other+=1000.f*network(reflect[j]?&b:&m,j,&c);
 #elif SYM
-  float v1=forward(&b,nets+j,tab+j,&c),v2=forward(&m,nets+j,tab+j,&c);
+  float v1=network(&b,j,&c),v2=network(&m,j,&c);
   total+=1000.f*(SYM==1?(v1+v2)/2:(v1>v2?v1:v2));
 #else
-  total+=1000.f*forward(reflect[j]?&m:&b,nets+j,tab+j,&c);
+  total+=1000.f*network(reflect[j]?&m:&b,j,&c);
 #endif
  }
 #if SYM==3
@@ -51,6 +58,9 @@ static void setup(int argc,char **argv){
   FILE*f=fopen(path,"rb");assert(f&&fread(nets+i,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
   build(nets+i,tab+i);
  }
+#if DELTA==2
+ tabulate(nets,tab);
+#endif
 }
 
 #ifndef ONLYVAL

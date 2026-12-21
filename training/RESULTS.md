@@ -136,6 +136,7 @@ A network can be made symmetric by valuing each board and its mirror image, then
 
 | 29 networks averaged | 500-piece races | vs run 16 | Continuous points/100 |
 |---|---:|---:|---:|
+| Maximum of the two ensemble averages, wells aligned | 32,784 | +1,022 ± 158 | 6,938 |
 | Maximum of both, per network | 32,797 | +1,035 ± 158 | 6,914 |
 | Right-well networks mirrored, so wells align | 32,682 | +920 ± 159 | 6,847 |
 | 16 right-well networks only | 32,644 | +882 ± 157 | 6,916 |
@@ -145,11 +146,12 @@ A network can be made symmetric by valuing each board and its mirror image, then
 
 - Averaging the two views hurts all 29 networks. It is the unaligned ensemble in miniature: a left-well and a right-well player averaged together.
 - The maximum keeps a committed player and lets the board decide the side. 27 of 29 improve, by about 1%. Run 5 is unchanged and run 49, already broken at this horizon, loses 556 ± 207.
-- The four ensembles whose members agree on a side are close: maximum minus aligned is +115 ± 142. The maximum needs no knowledge of each network's side.
+- The five ensembles without mixed sides are close: per-network maximum minus aligned is +115 ± 142. The per-network maximum needs no knowledge of each network's side.
+- Choosing the side once for the whole ensemble (`SYM=3`) instead of per network changes nothing: −13 ± 37 in races and +24 ± 32 in continuous play. The two get the same score in 86% of races, and both change column between 4.6% of consecutive Tetrises.
 
 ```sh
 make ARCH=native WIDTH=16 CAP=500 BUILD=build-sym2 CFLAGS="-DPLAY_H=500 -DSYM=2" build-sym2/eval build-sym2/wells
-build-sym2/eval 16 model.bin [model.bin ...]   # SYM=1 averages; without SYM, m:model.bin mirrors one member
+build-sym2/eval 16 model.bin [model.bin ...]   # SYM=1 averages, SYM=3 picks one side for all; without SYM or with SYM=3, m:model.bin mirrors one member
 ```
 
 ## Horizon 500 at width 32

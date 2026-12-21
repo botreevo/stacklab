@@ -8,7 +8,8 @@
 _Static_assert(PLAY_H>=1 && PLAY_H<=CAP, "choose a playing horizon within the model cap");
 static Net nets[64];static Table tab[64];static int count;static int reflect[64];
 /* SYM=1 averages each network's value of a board and its mirror image, SYM=2 takes the larger.
-   A model path prefixed m: always sees the mirror image. */
+   SYM=3 averages all networks for each orientation, then takes the larger average.
+   A model path prefixed m: sees the mirror image (no effect with SYM=1 or 2). */
 #ifndef SYM
 #define SYM 0
 #endif
@@ -16,14 +17,23 @@ static Board flipped(Board b){Board m=b;for(int i=0;i<20;i++){int r=b.rows[i],x=
 static float value(Board b,int h){
  if(b.finished||!h)return 0;
  b.horizon=h;double total=0;
+#if SYM==3
+ double other=0;
+#endif
  Board m=flipped(b);for(int j=0;j<count;j++){Cache c;
-#if SYM
+#if SYM==3
+  total+=1000.f*forward(reflect[j]?&m:&b,nets+j,tab+j,&c);
+  other+=1000.f*forward(reflect[j]?&b:&m,nets+j,tab+j,&c);
+#elif SYM
   float v1=forward(&b,nets+j,tab+j,&c),v2=forward(&m,nets+j,tab+j,&c);
   total+=1000.f*(SYM==1?(v1+v2)/2:(v1>v2?v1:v2));
 #else
   total+=1000.f*forward(reflect[j]?&m:&b,nets+j,tab+j,&c);
 #endif
  }
+#if SYM==3
+ if(other>total)total=other;
+#endif
  return total/count;
 }
 static Board play(Board b,int p,int h){

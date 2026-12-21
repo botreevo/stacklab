@@ -10,6 +10,9 @@ static Net nets[64];static Table tab[64];static int count;static int reflect[64]
 /* SYM=1 averages each network's value of a board and its mirror image, SYM=2 takes the larger.
    SYM=3 averages all networks for each orientation, then takes the larger average.
    A model path prefixed m: sees the mirror image (no effect with SYM=1 or 2). */
+#if SYM>3
+#error "SYM=4 and 5 are training options; evaluate those networks with SYM=0 or 2"
+#endif
 static float value(Board b,int h){
  if(b.finished||!h)return 0;
  b.horizon=h;double total=0;

@@ -2,11 +2,21 @@
 enum {Streams=64, N=1000};
 #include <time.h>
 static double now(void){struct timespec t;assert(!clock_gettime(CLOCK_MONOTONIC,&t));return t.tv_sec+1e-9*t.tv_nsec;}
-#if SYM!=0 && SYM!=2
-#error "the trainer supports SYM=0 (as seen) and SYM=2 (larger of the board and its mirror image)"
+#if SYM!=0 && SYM!=2 && SYM!=4 && SYM!=5
+#error "trainer: SYM=0 as seen, 2 larger of both orientations, 4 random orientation per evaluation, 5 random orientation per decision, target and sample"
 #endif
-// The network's value of a board, leaving the winning orientation in *b and *c.
+static Pieces coins;static int turned;
+static void toss(void){
+#if SYM==4 || SYM==5
+ turned=uniform(&coins)<.5;
+#endif
+}
+// The network's value of a board, leaving the orientation it used in *b and *c.
 static float evaluate(Board *b,const Net *net,const Table *table,Cache *c){
+#if SYM==4
+ toss();
+#endif
+ if(turned)*b=flipped(*b);
  float v=forward(b,net,table,c);
 #if SYM==2
  Board m=flipped(*b);Cache d;float w=forward(&m,net,table,&d);
@@ -29,7 +39,7 @@ static float forecast(Board b,int n,float *survive){
 static Board move(Board b,int piece,int future){
  Board cand[MAXC];int n=choices(&b,piece,cand),best=0;
  if(!n){b.finished=1;return b;}
- float top=-INFINITY;
+ float top=-INFINITY;toss();
  for(int i=0;i<n;i++){
   float v=cand[i].score-b.score+forecast(cand[i],future,NULL);
   if(v>top){best=i;top=v;}
@@ -72,7 +82,7 @@ static void collect(void){
   if(!death[i]&&left){
    int k=i+Streams;
    Board next=k<N?buf[k].b:live[(first+i)%Streams];
-   float v=forecast(next,left,&p)*.001f;
+   toss();float v=forecast(next,left,&p)*.001f;
    if(k<N){
     assert(next.horizon==left);
     v=.125f*v+.875f*buf[k].y;
@@ -93,7 +103,7 @@ static void train(void){
   for(int i=0;i<N;i+=100){
    Table dt={0};Net g={0};
    for(int j=i;j<i+100;j++){
-    Example *e=buf+j;Cache c;Board b=e->b;float y=evaluate(&b,&s.net,&online,&c);
+    Example *e=buf+j;Cache c;Board b=e->b;toss();float y=evaluate(&b,&s.net,&online,&c);
     back(&c,y-e->y,e->alive,&g,&dt,&b);
    }
    kernelGradient(&g,&dt);update(&g);
@@ -103,7 +113,7 @@ static void train(void){
 }
 static void init(unsigned seed){
  initTables();initBasis();
- donors.state=seed^0xa3cf7125u;
+ donors.state=seed^0xa3cf7125u;coins.state=seed^0x5be1a96du;
  for(int i=0;i<Streams;i++)phase[i]=CAP-i*CAP/Streams;
  Pieces gen={seed};shuffle.state=seed^0xd7b82ae1u;
  for(int i=0;i<Streams;i++)stream[i].state=seed+11111111u*(i+1);

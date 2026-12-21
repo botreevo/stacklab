@@ -2,6 +2,37 @@
 
 The primary metrics are points per 100 drops under continuous play and total points in a 100-piece countdown race. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
 
+## The 325-piece benchmark, Zen against the generator network
+
+Greedy races of 325 pieces from empty on Zen's rules, blocks 0–3 (1,024 races, the same pieces for every player). ± is the standard error over races. Time is one core of a 2.1 GHz AVX-512 Xeon with four players running at once. [Per-race data](results/race-325.csv).
+
+| Player | Points | Against run 1 of the generator | Tetrises | Topped out | µs per move |
+|---|---:|---:|---:|---:|---:|
+| Generator, from scratch, run 1 | **25,891 ± 132** | | 19.8 | 5.0% | 166 |
+| Generator, dist5 (descends from v10) | 25,827 ± 164 | −65 ± 186 | 19.8 | 7.3% | 180 |
+| Generator, from scratch, run 2 | 25,423 ± 148 | | 19.4 | 8.4% | 182 |
+| Generator, v10 | 23,164 ± 172 | | 17.3 | 13.0% | 192 |
+| Zen, 8 decayed width-16 horizon-100 networks averaged | 21,513 ± 168 | | 15.5 | 27.8% | 120 |
+| Zen, 29 edge-well width-16 networks averaged, SYM=2 | 21,289 ± 153 | | 15.4 | 25.6% | 975 |
+| Zen, width-16 run 16, SYM=2 | 21,007 ± 150 | | 15.1 | 25.2% | 18 |
+| Zen, width-32 run 22, SYM=2 | 20,948 ± 173 | | 15.2 | 27.6% | 27 |
+
+- **The 27k was real.** The generator network leads every Zen player here by more than 4,300 points, through more Tetrises and fewer top-outs. Averaging 29 Zen networks costs about six times its time per move and stays 4,500 behind. Search at equal time is not compared yet: single Zen networks are 6 to 10 times cheaper per move.
+- **It is playing off its own objective.** It was trained on 130-line games. Its lines-left input is still 130 minus the lines cleared. In a 325-piece race from empty that also fixes the pieces left, because 4 × pieces left + cells on the board = 10 × lines left. Only the ending differs from what it was trained for.
+- **Why:** not settled. It differs from Zen in shape (full-width row features and full-height column features, 51k parameters), in recipe (seven-piece targets) and in compute (about 22 core-hours).
+- **Rules.** Scoring, top-out, piece draw and starting board are the same in both engines. The generator was trained with only the landings one action away from a straight drop, where Zen allows every reachable landing. It makes no difference to dist5: 26,033 with every landing and 26,007 without, on blocks 0–1.
+- **A 130-line game takes 346 pieces, not 325.** Over seeds 1–600, dist5's 465 completed greedy games took 346.3 on average (SD 5.3), because about 84 cells are left on the board at the end. 325 is the minimum. dist5 scores 27,247 in those longer games.
+- Zen networks were picked on overlapping blocks, which flatters them.
+
+`src/race.c` plays the races. It gives the same result as `src/eval.c` on all 512 races compared.
+
+```sh
+make ARCH=native WIDTH=16 CAP=500 CFLAGS="-DSYM=2" BUILD=build-race build-race/race
+build-race/race 0 3 model.bin > races.csv
+make ARCH=native GENERATOR=../../turbostack-gen BUILD=build-gen build-gen/race
+build-gen/race 0 3 run1-gen11900.weights > races.csv
+```
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |

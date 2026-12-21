@@ -39,3 +39,12 @@ $(BUILD)/wells: src/wells.c FORCE | $(BUILD)
 bench: | $(BUILD)
 	$(CC) $(FLAGS) tests/bench.c -lm -o $(BUILD)/bench
 	$(BUILD)/bench
+
+# Fixed-length races. GENERATOR=<turbostack-gen checkout> plays its network instead of a Zen one.
+$(BUILD)/race: src/race.c FORCE | $(BUILD)
+ifdef GENERATOR
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+else
+	$(CC) $(FLAGS) $< -lm -o $@
+endif

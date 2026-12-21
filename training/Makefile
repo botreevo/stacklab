@@ -9,6 +9,7 @@ DECAY ?= 0
 BANDROWS ?= 5
 SPATIAL ?= 0
 # DELTA=1 values candidates incrementally: faster, same function, different rounding.
+# DELTA=2 (SPATIAL=1 only) caches parts of the target network's sums: faster still.
 DELTA ?= 0
 BUILD ?= build
 FLAGS = -std=gnu11 -O3 -march=$(ARCH) -fopenmp-simd -Isrc -DWIDTH=$(WIDTH) -DCAP=$(CAP) -DROLL=$(ROLL) -DSLIDING=$(SLIDING) -DDECAY=$(DECAY) -DBANDROWS=$(BANDROWS) -DSPATIAL=$(SPATIAL) -DDELTA=$(DELTA) $(CFLAGS)
@@ -27,11 +28,13 @@ test: all
 	$(BUILD)/test-train
 	$(CC) $(FLAGS) -UDELTA tests/gradient.c -lm -o $(BUILD)/test-gradient
 	$(BUILD)/test-gradient
-	$(CC) $(FLAGS) -USLIDING -DSLIDING=1 tests/sliding.c -lm -o $(BUILD)/test-slide
+	$(CC) $(FLAGS) -UDELTA -USPATIAL -DSPATIAL=1 -USYM tests/cached.c -lm -o $(BUILD)/test-cached
+	$(BUILD)/test-cached
+	$(CC) $(FLAGS) -USLIDING -DSLIDING=1 -USPATIAL -DSPATIAL=0 -UDELTA -DDELTA=0 tests/sliding.c -lm -o $(BUILD)/test-slide
 	$(BUILD)/test-slide
 	python3 tools/check_models.py
 clean:
-	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient
+	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached
 
 probes: $(BUILD)/mirror $(BUILD)/sweep
 $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)

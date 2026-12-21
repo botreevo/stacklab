@@ -17,6 +17,9 @@ static float evaluate(Board *b,const Net *net,const Table *table,Cache *c){
  toss();
 #endif
  if(turned)*b=flipped(*b);
+#if DELTA==2
+ if(net==&s.target)return cached(b,net,c);
+#endif
  float v=forward(b,net,table,c);
 #if SYM==2
  Board m=flipped(*b);Cache d;float w=forward(&m,net,table,&d);
@@ -36,10 +39,14 @@ static float forecast(Board b,int n,float *survive){
  assert(isfinite(pred));
  return 1000*pred;
 }
+// DELTA=2 (SPATIAL=1 only) looks up shares of the target network's sums, cached between boards.
 // DELTA=1 values candidates by their differences from the current board. Same function, faster,
 // but rounding differs, so runs do not match DELTA=0 bit for bit.
 #ifndef DELTA
 #define DELTA 0
+#endif
+#if DELTA==2 && !SPATIAL
+#error "DELTA=2 needs SPATIAL=1"
 #endif
 #if DELTA && (SYM || SLIDING)
 #error "DELTA supports SYM=0 and SLIDING=0 only"
@@ -48,12 +55,12 @@ static Board move(Board b,int piece,int future){
  Board cand[MAXC];int n=choices(&b,piece,cand),best=0;
  if(!n){b.finished=1;return b;}
  float top=-INFINITY;toss();
-#if DELTA
+#if DELTA==1
  Base base;Cache scratch;
  if(future){b.horizon=future;prepare(&b,&s.target,&slow,&base,&scratch);}
 #endif
  for(int i=0;i<n;i++){
-#if DELTA
+#if DELTA==1
   float v=cand[i].score-b.score+(future?1000*nearby(&base,cand+i,&s.target,&slow):0);
 #else
   float v=cand[i].score-b.score+forecast(cand[i],future,NULL);

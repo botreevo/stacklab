@@ -10,10 +10,6 @@ static Net nets[64];static Table tab[64];static int count;static int reflect[64]
 /* SYM=1 averages each network's value of a board and its mirror image, SYM=2 takes the larger.
    SYM=3 averages all networks for each orientation, then takes the larger average.
    A model path prefixed m: sees the mirror image (no effect with SYM=1 or 2). */
-#ifndef SYM
-#define SYM 0
-#endif
-static Board flipped(Board b){Board m=b;for(int i=0;i<20;i++){int r=b.rows[i],x=0;for(int j=0;j<10;j++)x|=((r>>j)&1)<<(9-j);m.rows[i]=x;}for(int j=0;j<10;j++)m.cols[j]=b.cols[9-j];return m;}
 static float value(Board b,int h){
  if(b.finished||!h)return 0;
  b.horizon=h;double total=0;

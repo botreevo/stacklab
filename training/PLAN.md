@@ -21,15 +21,22 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 - **Always** compare frozen networks on the same streams, with paired differences and standard errors. Say how many seeds, and whether the player was picked from several. Training score is a poor guide.
 - A network trained to horizon H plans min(pieces left, H) ahead. State CAP, PLAY_H and RACE_H.
 
+## Where things stand
+
+Greedy, 325-piece races, blocks 0–3 ([details](RESULTS.md)): the from-scratch generator network scores 25,891 ± 132, the best Zen player 21,513 ± 168. The generator is the player to beat, and the 4,300-point gap is the main thing to explain: network shape, seven-piece targets, or training compute.
+
 ## Tracks
 
 | Track | Question |
 |---|---|
-| Benchmark and the 27k network | How do Zen and the older position-aware generator network compare under identical rules, and does the latter improve with more training? |
+| Best player | How far does the generator network improve when trained on 325-piece races? |
+| Strength for compute | With the same search and equal time per move, do small Zen networks catch the generator network? |
+| Seven-piece targets | Does a long phase of targets averaged over all seven next pieces lift small Zen networks past 21,000? |
 | Network shape | Does a network that knows rows and columns beat the band-pooled one in self-play? Do deeper ones: more conv layers, 4×4 filters, no bands, an extra dense layer? Shapes are screened cheaply on fitted values first, and the best for their cost go to self-play. |
-| Symmetric training | Does valuing a board as the larger of its two orientations, during training, get every seed to commit to a well? Does mirroring boards at random do as well for less, or do strong networks become symmetric without help? |
-| Best Zen player | How far do decay, continuation, aligned ensembles and distillation take the existing width-32 pool? |
+| Simple recipe | Can Zen's trainer, with the row-and-column shape and seven-piece targets, match the generator from scratch in less than its 22 core-hours? |
 | Fitted values | Does backward induction on a fixed board population beat self-play, and which shape fits exact values? |
+
+Parked until shape and targets are settled, because the gain is about 1%: mirroring boards at random during training (`SYM=4`, `SYM=5`), and whether strong networks become symmetric without help.
 
 ## Working together
 

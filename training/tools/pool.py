@@ -1,4 +1,4 @@
-import gzip,os,sys,secrets,subprocess,shutil,json,hashlib,traceback,time
+import gzip,os,sys,random,secrets,subprocess,shutil,json,hashlib,traceback,time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 source=Path(os.environ.get('COMPUTE_INPUT','build')).resolve()
@@ -9,7 +9,9 @@ stage.mkdir(parents=True,exist_ok=True)
 count,rounds=map(int,sys.argv[1:])
 if count < 1 or rounds < 1 or rounds % 4:
     raise SystemExit('Expected positive workers and updates (multiple of 4)')
-seeds=secrets.SystemRandom().sample(range(1,2**32),count*16)
+# SEEDS=n draws the same seeds every time, so pools of equal size can be paired run by run.
+draw=random.Random(int(os.environ['SEEDS'])) if 'SEEDS' in os.environ else secrets.SystemRandom()
+seeds=draw.sample(range(1,2**32),count*16)
 def save(path,data):
     p=stage/(path.parent.name+'-'+path.name+'.tmp')
     p.write_text(json.dumps(data,indent=2));p.replace(path)

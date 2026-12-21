@@ -121,6 +121,13 @@ static Board after(const Board *src, int grid, int row, int col) {
   }
   clearLines(&b);
   for (int j = 0; j < 10; j++) if (20 - bitLength(b.cols[j]) < 5) b.finished = 1;
+#ifdef RACE
+  // -DRACE: the game is 325 pieces from an empty board, not 130 lines. 325 pieces hold 1300 cells, so
+  // 4 * pieces left + cells on the board = 10 * (130 - lines cleared), and the race is over when no pieces are left.
+  int cells = 0;
+  for (int i = 0; i < 20; i++) cells += __builtin_popcount(b.rows[i]);
+  if (cells >= 10 * (130 - b.linesCleared)) b.finished = 1;
+#endif
   return b;
 }
 

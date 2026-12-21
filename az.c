@@ -772,9 +772,13 @@ static int run(int generations) {
   printf("# gen selfplay-mean samples buffer | fresh, before training: rank-mse level-mse | while training: rank-mse level-mse | eval-mean(seeds 100001+) eval-se seconds\n");
   fflush(stdout);
 
+  // AZ_DECAY=n: over the last n generations, lower the learning rate linearly to 3% of AZ_LR.
+  int decay = envInt("AZ_DECAY", 0); const double lr0 = lr;
   Sample *fresh = malloc(sizeof(Sample) * (size_t)games * 2500);
   for (; gen < generations; gen++) {
     double t0 = now();
+    int late = gen + 1 - (generations - decay);
+    lr = decay > 0 && late > 0 ? lr0 * (1 - .97 * late / decay) : lr0;
     // 1. self-play with the current network and search
     long nFresh = 0; double scoreSum = 0;
     int *counts = calloc(games, sizeof(int));

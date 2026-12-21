@@ -17,12 +17,18 @@
 #include <assert.h>
 int gen_load(const char *);float gen_value(const uint32_t *,const uint16_t *,int);
 static long evaluations;
-// That network was trained on lines left in a 130-line game. With n pieces left, the most lines
-// that can still clear is (4n + cells on the board) / 10.
+// That network was trained on lines left in a 130-line game, so its input must stay within 1..130.
+// A race is matched to such a game by assuming LEFTOVER cells are still on the board at the end:
+// with n pieces left, (4n + cells on the board - LEFTOVER) / 10 lines are still to come. The
+// default makes a RACE_H-piece race start at 130.
+#ifndef LEFTOVER
+#define LEFTOVER (4*RACE_H>1300?4*RACE_H-1300:0)
+#endif
 static float value(Board b,int n){
  if(b.finished||!n)return 0;
- int cells=4*n;for(int i=0;i<20;i++)cells+=__builtin_popcount(b.rows[i]);
- evaluations++;return cells<10?0:gen_value(b.cols,b.rows,cells/10);
+ int cells=4*n-LEFTOVER;for(int i=0;i<20;i++)cells+=__builtin_popcount(b.rows[i]);
+ int lines=cells/10;if(lines>130)lines=130;if(lines<1)lines=1;
+ evaluations++;return gen_value(b.cols,b.rows,lines);
 }
 static Board play(Board b,int p,int h){
  Board a[MAXC];int n=choices(&b,p,a),best=0;if(!n){b.finished=1;return b;}

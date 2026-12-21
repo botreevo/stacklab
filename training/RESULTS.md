@@ -4,18 +4,18 @@ The primary metrics are points per 100 drops under continuous play and total poi
 
 ## The 340-piece benchmark
 
-The benchmark is 340 pieces from here on, chosen by Andrew to be close to a real 130-line game. Greedy races from empty, blocks 0–3 (1,024 races, the same pieces for every player), differences paired. [Per-race data](results/race-340.csv). The 325-piece results are in the next section.
+The benchmark is 340 pieces from here on. Andrew chose it as a rough equivalent of the older 130-line game, erring slightly short. Greedy races from empty, blocks 0–3 (1,024 races, the same pieces for every player), differences paired. [Per-race data](results/race-340.csv). The 325-piece results are in the next section.
 
 | Player | Points | Against run 1 | Tetrises | Topped out |
 |---|---:|---:|---:|---:|
-| Generator, dist5 (descends from v10) | 26,967 ± 168 | +79 ± 199 | 20.7 | 8.8% |
-| Generator, from scratch, run 1 | 26,888 ± 143 | | 20.5 | 4.9% |
-| Generator, from scratch, run 2 | 26,419 ± 163 | −469 ± 188 | 20.2 | 10.1% |
-| Zen, width-32 run 22, SYM=2 | 22,052 ± 183 | −4,837 ± 213 | 16.0 | 27.1% |
-| Zen, width-16 run 16, SYM=2 | 21,862 ± 163 | −5,026 ± 187 | 15.7 | 28.0% |
+| Generator, from scratch, run 1 | 27,158 ± 140 | | 20.7 | 7.5% |
+| Generator, dist5 (descends from v10) | 26,957 ± 173 | −201 ± 196 | 20.6 | 9.0% |
+| Generator, from scratch, run 2 | 26,612 ± 157 | −545 ± 182 | 20.3 | 13.6% |
+| Zen, width-32 run 22, SYM=2 | 22,052 ± 183 | −5,106 ± 207 | 16.0 | 27.1% |
+| Zen, width-16 run 16, SYM=2 | 21,862 ± 163 | −5,296 ± 191 | 15.7 | 28.0% |
 
-- The extra 15 pieces add about 1,000 points and leave the picture unchanged.
-- The generator was trained on at most 130 lines left, and a 340-piece race starts at 136 by the harness's count. Capping that input at 130 changes nothing (−132 ± 175), so it is left uncapped.
+- **Lines left.** The generator takes lines left in a 130-line game as an input, and never saw more than 130 in training. `race.c` now starts a 340-piece race at 130 by assuming 60 cells are left on the board at the end (`LEFTOVER`), and keeps the input within 1–130. Run 1's completed races clear 130.3 lines on average, so 340 pieces matches a 130-line game well.
+- An earlier version counted every cell as a line still to come and so started at 136, which is not a state that network can be in. The scores barely depend on it: the new mapping is +269 ± 159 for run 1 and +193 ± 191 for run 2.
 
 ## The 325-piece benchmark, Zen against the generator network
 

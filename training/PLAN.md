@@ -26,7 +26,7 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 | Track | Question |
 |---|---|
 | Benchmark and the 27k network | How do Zen and the older position-aware generator network compare under identical rules, and does the latter improve with more training? |
-| Network shape | Does a network that knows rows and columns beat the band-pooled one in self-play? |
+| Network shape | Does a network that knows rows and columns beat the band-pooled one in self-play? Do deeper ones: more conv layers, 4×4 filters, no bands, an extra dense layer? Shapes are screened cheaply on fitted values first, and the best for their cost go to self-play. |
 | Symmetric training | Does valuing a board as the larger of its two orientations, during training, get every seed to commit to a well? Does mirroring boards at random do as well for less, or do strong networks become symmetric without help? |
 | Best Zen player | How far do decay, continuation, aligned ensembles and distillation take the existing width-32 pool? |
 | Fitted values | Does backward induction on a fixed board population beat self-play, and which shape fits exact values? |

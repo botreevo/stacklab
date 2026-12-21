@@ -5,8 +5,13 @@ CAP ?= 100
 ROLL ?= 0
 SLIDING ?= 0
 DECAY ?= 0
+# Network shape: BANDROWS rows per band, or SPATIAL=1 for the row-and-column network.
+BANDROWS ?= 5
+SPATIAL ?= 0
+# DELTA=1 values candidates incrementally: faster, same function, different rounding.
+DELTA ?= 0
 BUILD ?= build
-FLAGS = -std=gnu11 -O3 -march=$(ARCH) -fopenmp-simd -Isrc -DWIDTH=$(WIDTH) -DCAP=$(CAP) -DROLL=$(ROLL) -DSLIDING=$(SLIDING) -DDECAY=$(DECAY) $(CFLAGS)
+FLAGS = -std=gnu11 -O3 -march=$(ARCH) -fopenmp-simd -Isrc -DWIDTH=$(WIDTH) -DCAP=$(CAP) -DROLL=$(ROLL) -DSLIDING=$(SLIDING) -DDECAY=$(DECAY) -DBANDROWS=$(BANDROWS) -DSPATIAL=$(SPATIAL) -DDELTA=$(DELTA) $(CFLAGS)
 .PHONY: all test clean FORCE
 all: $(BUILD)/train $(BUILD)/eval
 $(BUILD):
@@ -20,11 +25,13 @@ test: all
 	$(BUILD)/reach
 	$(CC) $(FLAGS) tests/training.c -lm -o $(BUILD)/test-train
 	$(BUILD)/test-train
+	$(CC) $(FLAGS) -UDELTA tests/gradient.c -lm -o $(BUILD)/test-gradient
+	$(BUILD)/test-gradient
 	$(CC) $(FLAGS) -USLIDING -DSLIDING=1 tests/sliding.c -lm -o $(BUILD)/test-slide
 	$(BUILD)/test-slide
 	python3 tools/check_models.py
 clean:
-	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide
+	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient
 
 probes: $(BUILD)/mirror $(BUILD)/sweep
 $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)

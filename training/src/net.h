@@ -3,35 +3,37 @@
 #ifndef SYM
 #define SYM 0
 #endif
+#ifndef SPATIAL
+#define SPATIAL 0
+#endif
+#if SPATIAL
+#include "spatial.h"
+#else
+#ifndef BANDROWS
+#define BANDROWS 5
+#endif
 #if SLIDING
 enum { H=WIDTH, Bits=9, Patterns=512, Bands=16, F=Bands*H+16 };
 #else
-enum { H=WIDTH, Bits=9, Patterns=512, F=4*H+16 };
+// Rows are summed in bands of BANDROWS. The same scale at any height lets shorter bands
+// with equal weights reproduce taller ones.
+_Static_assert(20%BANDROWS==0,"bands must tile the board");
+enum { H=WIDTH, Bits=9, Patterns=512, Bands=20/BANDROWS, F=Bands*H+16 };
+#endif
+#ifndef BANDSCALE
+#define BANDSCALE .1f
 #endif
 typedef struct {float kernel[10][H],dense[F][H],out[H],win[H+1];} Net;
 typedef struct {float x[F],h[H];} Cache;
 typedef struct {float t[Patterns][H];} Table;
 static struct {Net net,target,m,v;} s;
-static const float baseRate=.0015f;
-static float learningRate=.0015f;
+
 static Table online,slow;
 static float basis[CAP+1][16];
-static void initBasis(void){
- for(int n=0;n<=CAP;n++){
-  for(int j=0;j<14;j++){
-   double d=j-13*log1p(n)/log1p(CAP);
-   basis[n][j]=exp(-.5*d*d);
-  }
-  basis[n][14]=n/(float)CAP;basis[n][15]=1;
- }
-}
 static float logit(const Net *net,const Cache *c){
   float z=net->win[H];
   for(int j=0;j<H;j++)z+=net->win[j]*c->h[j];
   return z;
-}
-static float probability(const Net *net,const Cache *c){
-  return 1.f/(1.f+expf(-logit(net,c)));
 }
 static float act(float x) { return x > 0 ? x : .05f * x; }
 static float deriv(float x) { return x > 0 ? 1 : .05f; }
@@ -63,7 +65,7 @@ static float forward(const Board *b, const Net *net, const Table *table, Cache *
 #if SLIDING
     float *z=rows[y];
 #else
-    float *z = c->x + (y / 5) * H;
+    float *z = c->x + (y / BANDROWS) * H;
 #endif
     for (int j = 0; j < 10; j++) {
       const float *w = table->t[patch(r, m, t, j)];
@@ -80,9 +82,9 @@ static float forward(const Board *b, const Net *net, const Table *table, Cache *
   }
   memcpy(c->x+Bands*H,basis[b->horizon],sizeof basis[0]);
 #else
-  for (int i = 0; i < 4 * H; i++)
-    c->x[i] *= .1f;
-  memcpy(c->x+4*H,basis[b->horizon],sizeof basis[0]);
+  for (int i = 0; i < Bands * H; i++)
+    c->x[i] *= BANDSCALE;
+  memcpy(c->x+Bands*H,basis[b->horizon],sizeof basis[0]);
 #endif
   for (int i = 0; i < F; i++) {
 #pragma omp simd
@@ -97,8 +99,46 @@ static float forward(const Board *b, const Net *net, const Table *table, Cache *
   }
   return v;
 }
+#if !SLIDING
+// The sums for one board, kept so that a nearby board can be valued by its differences.
+typedef struct {Board b;float h[H];} Base;
+static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cache *c){
+  z->b=*b;forward(b,net,table,c);
+  memset(z->h,0,sizeof z->h);
+  for(int i=0;i<F;i++)
+#pragma omp simd
+    for(int j=0;j<H;j++)z->h[j]+=c->x[i]*net->dense[i][j];
+}
+// Value b, which has the base's horizon, by the patches in which it differs from the base.
+static float nearby(const Base *z,const Board *b,const Net *net,const Table *table){
+  if(b->finished)return 0;
+  float x[Bands][H],h[H];int used=0;
+  memcpy(h,z->h,sizeof h);
+  for(int y=0;y<20;y++){
+    int r=row(b,y-1),m=row(b,y),t=row(b,y+1),r0=row(&z->b,y-1),m0=row(&z->b,y),t0=row(&z->b,y+1);
+    if(r==r0&&m==m0&&t==t0)continue;
+    int a=y/BANDROWS;
+    if(!(used>>a&1)){used|=1<<a;memset(x[a],0,sizeof x[a]);}
+    for(int j=0;j<10;j++){
+      int p=patch(r0,m0,t0,j),q=patch(r,m,t,j);if(p==q)continue;
+      const float *u=table->t[p],*v=table->t[q];
+#pragma omp simd
+      for(int k=0;k<H;k++)x[a][k]+=v[k]-u[k];
+    }
+  }
+  for(int a=0;a<Bands;a++)if(used>>a&1)for(int k=0;k<H;k++){
+    float d=x[a][k]*BANDSCALE;const float *w=net->dense[a*H+k];
+#pragma omp simd
+    for(int j=0;j<H;j++)h[j]+=d*w[j];
+  }
+  float v=0;
+#pragma omp simd reduction(+ : v)
+  for(int j=0;j<H;j++)v+=act(h[j])*net->out[j];
+  return v;
+}
+#endif
 static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
-  float d=.1f*(probability(&s.net,c)-label);
+  float d=.1f*(1.f/(1.f+expf(-logit(&s.net,c)))-label);
   g->win[H]+=d;
   for(int j=0;j<H;j++){
     g->win[j]+=d*c->h[j];
@@ -112,7 +152,7 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
       g->dense[i][j] += c->x[i] * c->h[j];
       grad += s.net.dense[i][j] * c->h[j];
     }
-    c->x[i] = grad * .1f;
+    c->x[i] = grad * BANDSCALE;
   }
   for (int y = 0; y < 20; y++) {
     int r = row(b, y - 1), m = row(b, y), t = row(b, y + 1);
@@ -123,7 +163,7 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
       for(int k=0;k<H;k++)z[k]+=c->x[a*H+k];
     }
 #else
-    float *z = c->x + (y / 5) * H;
+    float *z = c->x + (y / BANDROWS) * H;
 #endif
     for (int j = 0; j < 10; j++) {
       float *w = dt->t[patch(r, m, t, j)];
@@ -133,11 +173,39 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
     }
   }
 }
+#endif
+static void initBasis(void){
+ for(int n=0;n<=CAP;n++){
+  for(int j=0;j<14;j++){
+   double d=j-13*log1p(n)/log1p(CAP);
+   basis[n][j]=exp(-.5*d*d);
+  }
+  basis[n][14]=n/(float)CAP;basis[n][15]=1;
+ }
+}
+static float probability(const Net *net,const Cache *c){
+  return 1.f/(1.f+expf(-logit(net,c)));
+}
+// Apply PARAM to every weight.
+#if SPATIAL
+#define MATRIX(field,n,m) for(int i=0;i<(n);i++)for(int j=0;j<(m);j++)PARAM(field[i][j])
+#define EACH_PARAM do{MATRIX(kernel,Bits+1,H);MATRIX(rows,10*H+1,R);MATRIX(cols,18*H+1,C);MATRIX(dense,F,D);\
+ MATRIX(residual,D+1,D);for(int j=0;j<=D;j++){PARAM(out[j]);PARAM(win[j]);}}while(0)
+#else
+#define EACH_PARAM do{for(int j=0;j<H;j++){PARAM(out[j]);PARAM(win[j]);\
+ for(int i=0;i<F;i++)PARAM(dense[i][j]);for(int i=0;i<10;i++)PARAM(kernel[i][j]);}PARAM(win[H]);}while(0)
+#endif
+#ifndef RATE
+#define RATE .0015f
+#endif
+static const float baseRate=RATE;
+static float learningRate=RATE;
 static void step(float *x, float *m, float *v, float d) {
   *m = .9f * *m + .1f * d;
   *v = .999f * *v + .001f * d * d;
   *x -= learningRate * *m / (sqrtf(*v) + 1e-6f);
 }
+#if !SPATIAL
 // Accumulate gradients by patch before differentiating the shared filters.
 static void kernelGradient(Net *g, const Table *dt) {
   for (int p = 0; p < Patterns; p++)
@@ -149,26 +217,16 @@ static void kernelGradient(Net *g, const Table *dt) {
           g->kernel[i][j] += d;
     }
 }
-
+#endif
 static void update(Net *g){
 #define PARAM(x) step(&s.net.x,&s.m.x,&s.v.x,g->x)
- for(int j=0;j<H;j++){
-   PARAM(out[j]);PARAM(win[j]);
-   for(int i=0;i<F;i++)PARAM(dense[i][j]);
-   for(int i=0;i<10;i++)PARAM(kernel[i][j]);
- }
- PARAM(win[H]);
+ EACH_PARAM;
 #undef PARAM
  build(&s.net,&online);
 }
 static void ema(void){
 #define PARAM(x) s.target.x+=.1f*(s.net.x-s.target.x)
- for(int j=0;j<H;j++){
-   PARAM(out[j]);PARAM(win[j]);
-   for(int i=0;i<F;i++)PARAM(dense[i][j]);
-   for(int i=0;i<10;i++)PARAM(kernel[i][j]);
- }
- PARAM(win[H]);
+ EACH_PARAM;
 #undef PARAM
  build(&s.target,&slow);
 }

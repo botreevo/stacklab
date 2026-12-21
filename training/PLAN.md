@@ -5,7 +5,7 @@ What the parallel training sessions are working towards, and the rules that keep
 ## Goals
 
 1. **Best player at 325 pieces**, starting from an empty board. 325 pieces hold exactly the cells of 130 lines, so this stands in for the older 130-line game. Any training history is allowed.
-2. **The simplest from-scratch recipe that gets there.** Random weights, no imported boards, labels or weights, one command. Whatever wins under goal 1 is a target for this to reproduce.
+2. **The simplest from-scratch recipe that gets there.** Random weights, no imported boards, labels or weights, one command. Whatever wins under goal 1 is a target for this to reproduce. Every part has to earn its place: once a recipe works, remove its parts one at a time and drop any that make no measurable difference.
 3. **Good play at other lengths**, up to 10,000 pieces. Second to 325. Very long games matter mostly through the death rate, so measure them cheaply.
 
 ## Open question: network size
@@ -27,7 +27,7 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 |---|---|
 | Benchmark and the 27k network | How do Zen and the older position-aware generator network compare under identical rules, and does the latter improve with more training? |
 | Network shape | Does a network that knows rows and columns beat the band-pooled one in self-play? |
-| Symmetric training | Does valuing a board as the larger of its two orientations, during training, get every seed to commit to a well? |
+| Symmetric training | Does valuing a board as the larger of its two orientations, during training, get every seed to commit to a well? Does mirroring boards at random do as well for less, or do strong networks become symmetric without help? |
 | Best Zen player | How far do decay, continuation, aligned ensembles and distillation take the existing width-32 pool? |
 | Fitted values | Does backward induction on a fixed board population beat self-play, and which shape fits exact values? |
 

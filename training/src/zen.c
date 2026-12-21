@@ -26,12 +26,28 @@ static float forecast(Board b,int n,float *survive){
  assert(isfinite(pred));
  return 1000*pred;
 }
+// DELTA=1 values candidates by their differences from the current board. Same function, faster,
+// but rounding differs, so runs do not match DELTA=0 bit for bit.
+#ifndef DELTA
+#define DELTA 0
+#endif
+#if DELTA && (SYM || SLIDING)
+#error "DELTA supports SYM=0 and SLIDING=0 only"
+#endif
 static Board move(Board b,int piece,int future){
  Board cand[MAXC];int n=choices(&b,piece,cand),best=0;
  if(!n){b.finished=1;return b;}
  float top=-INFINITY;
+#if DELTA
+ Base base;Cache scratch;
+ if(future){b.horizon=future;prepare(&b,&s.target,&slow,&base,&scratch);}
+#endif
  for(int i=0;i<n;i++){
+#if DELTA
+  float v=cand[i].score-b.score+(future?1000*nearby(&base,cand+i,&s.target,&slow):0);
+#else
   float v=cand[i].score-b.score+forecast(cand[i],future,NULL);
+#endif
   if(v>top){best=i;top=v;}
  }
  return cand[best];
@@ -107,10 +123,14 @@ static void init(unsigned seed){
  for(int i=0;i<Streams;i++)phase[i]=CAP-i*CAP/Streams;
  Pieces gen={seed};shuffle.state=seed^0xd7b82ae1u;
  for(int i=0;i<Streams;i++)stream[i].state=seed+11111111u*(i+1);
+#if SPATIAL
+ initNet(&s.net,&gen);
+#else
  for(int j=0;j<H;j++){
   for(int k=0;k<10;k++)s.net.kernel[k][j]=.7*(uniform(&gen)-.5);
   for(int k=0;k<F;k++)s.net.dense[k][j]=.3*(uniform(&gen)-.5);
   s.net.out[j]=.1*(uniform(&gen)-.5);
  }
+#endif
  s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
 }

@@ -24,6 +24,8 @@ python3 tools/curves.py runs-base runs-slide --updates --output sample-efficienc
 make BUILD=build-long ROLL=1 CAP=500 CFLAGS=-DPLAY_H=500 test
 ```
 
+`BANDROWS=1` gives every row its own band instead of five rows sharing one (BANDROWS must divide 20). `SPATIAL=1` builds the [row-and-column network](src/spatial.h), where WIDTH counts filters and `CFLAGS="-DROWF= -DCOLF= -DHID="` set the row, column and hidden sizes (24, 16, 64). `DELTA=1` values candidate landings by their differences from the current board: the same function, faster on the larger shapes, but rounding differs, so a run does not repeat a DELTA=0 run bit for bit.
+
 `DECAY=n` lowers the learning rate linearly from 0.0015 to 3% of that over the last n updates of a run. It is off by default and [recommended](RESULTS.md#learning-rate-decay): the same updates give a stronger player with fewer deaths. Train a fresh run with it, or finish an existing pool that was trained without it:
 
 ```sh

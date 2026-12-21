@@ -29,9 +29,28 @@ Baseline configuration (four disjoint bands, 17,000 updates), changing only `WID
 ![Width sweep curves](results/width-sweep.png)
 
 - Width 32 is enough. Width 64 adds 16 ± 33 points (standard error), so the difference is not distinguishable from zero, and costs 2.7× the time. The plateau near 5,500 and the slow climb to about 6,400 have the same shape at every width, so they are not a capacity limit.
-- Narrow networks learn more per second but are less stable. Width 8 runs peak at a mean of about 6,330 in some 1,000-update window, and 13 of the 16 then lose ground. Runs 1, 9 and 15 lose 600 to 900 points. Width 16 has one weak seed (5,935).
+- Narrow networks learn more per second, but width 8 dips in the middle of training: its mean falls from about 6,100 to 6,000 between updates 9k and 15k, with some seeds much lower. The 68k continuation below shows the dip is temporary. Width 16 has one weak seed at 17k (5,935).
 - Wider networks jump earlier when counted in updates. The median run reaches a trailing-100 score of 5,000 at update 659 for width 8 and update 408 for width 64. Measured in seconds, the order reverses.
 - At equal elapsed time, the narrowest width that has not degraded leads. That is width 16 until about 280 s and width 32 after that. Width 64 never leads within 17,000 updates.
+
+### Continued to 68,000 updates
+
+All 64 runs were resumed from their saved state (`tools/extend.py`, exactly equivalent to training straight through) to 4× their length. None collapsed.
+
+| Width | 16–17k | 33–34k | 50–51k | 67–68k | Change from 17k to 68k |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 6,112 (319) | 6,236 (244) | 6,298 (147) | 6,332 (124) | +220 ± 67 |
+| 16 | 6,386 (163) | 6,484 (108) | 6,452 (98) | 6,502 (51) | +116 ± 43 |
+| 32 | 6,413 (90) | 6,444 (74) | 6,453 (69) | 6,486 (93) | +73 ± 30 |
+| 64 | 6,429 (96) | 6,431 (72) | 6,450 (62) | 6,487 (74) | +58 ± 29 |
+
+Means over each 1,000-update window, with the SD in brackets. [Per-seed data](results/width-sweep-68k.csv).
+
+![Width sweep to 68k updates](results/width-sweep-68k.png)
+
+- Widths 16, 32 and 64 plateau at the same level, about 6,450–6,500. They gain about 60–120 points over 51,000 more updates. Neither capacity nor training length is the limit, so the next experiments should change the training setup, such as the horizon (tested below), the targets or exploration.
+- Width 16 matches width 32 and width 64 at 68k, at 0.53× and 0.2× of their cost. Its seeds are the closest together.
+- Width 8 recovers from its mid-run dip and is still climbing, but it remains about 160 points below the other widths.
 
 ## Horizon 500 at width 16
 
@@ -96,6 +115,48 @@ make ARCH=native WIDTH=16 CAP=100 BUILD=build-e100-r500 CFLAGS="-DPLAY_H=100 -DR
 make ARCH=native WIDTH=16 CAP=100 BUILD=build-e100-h100 build-e100-h100/eval
 python3 tools/evalpool.py results/horizon-500-eval.csv build-e500-h500:runs/w16-c500 build-e500-h100:runs/w16-c500 \
   build-e100-r500:runs/w16-c100 build-e100-h100:runs/w16-c100
+```
+
+## Horizon 500 at width 32
+
+The same experiment at width 32: 64 horizon-500 seeds and 16 horizon-100 controls, 30,000 updates each. Both pools ran one after the other on one 4-core machine with four workers. That machine was not the one the width-16 runs used, so compare seconds only within each section. [Per-seed data](results/horizon-500-w32.csv).
+
+| Countdown horizon | Seeds | Final 1,000 updates | SD | SE | Range | Top-outs per final 1,000 updates | Collapse retries | Update to 5,000 (median) | Seconds per run |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 500 | 64 | 6,394 | 243 | 30 | 6,018–6,833 | 1,131 | 1 | 604 | 761 |
+| 100 | 16 | 6,468 | 80 | 20 | 6,339–6,626 | 3,659 | 0 | 566 | 685 |
+
+![Width 32, horizon 500 vs 100 curves](results/horizon-500-w32-v1.png)
+
+- **Training score:** horizon 500 scores 74 ± 36 less and tops out a third as often. The shape matches width 16: a dip to about 4,700 after the first jump, and 6,000 only near update 4,000.
+- **Still climbing.** From the 1,000 updates ending at 15k to the final 1,000, horizon 500 gained 225 ± 33 and the controls 37 ± 30. Width 16 has not been checked for this.
+- **The split repeats.** Again 27 of 64 seeds finish above 6,450. Here the boundary is less of a gap (6,410, 6,445, 6,455, 6,462). The high group again scores through Tetrises (46,600 against 41,800) with no more top-outs, and 18 seeds beat every control.
+- **Late stability is better than at width 16.** A run's best 1,000-update window beats its final window by 122 on average (maximum 440). 2 of 64 runs lose more than 300. Controls: mean 111, maximum 259.
+- **Cost:** each update took 11% longer than at horizon 100. The 64-run pool took 3.4 hours.
+
+[Per-model evaluations](results/horizon-500-w32-eval.csv) used blocks 0–7: 160,000 continuous pieces and 2,048 races per model, the same streams for every model. Same evaluator builds as width 16, with `WIDTH=32`.
+
+| Game | Horizon 500 | Horizon 500, top 27 by training score | Horizon 100 | All 500 − 100 |
+|---|---:|---:|---:|---:|
+| 100-piece countdown races, both planning at ≤100 | 5,516 | 5,600 | 6,230 | −714 ± 35 |
+| Continuous play, both planning at 100 (points/100) | 6,506 | 6,823 | 6,836 | −330 ± 67 |
+| 500-piece countdown races | 29,238 | 30,325 | 29,488 | −250 ± 262 |
+| Continuous play, each at its own cap (points/100) | 6,388 | 6,665 | 6,836 | −448 ± 55 |
+| Deaths per million, same | 289 | 283 | 702 | −413 ± 37 |
+
+- **The width-16 conclusions hold.** Horizon-500 models are worse at horizon 100. Taken together they tie in 500-piece races. Planning 500 ahead cuts continuous-play deaths by 59% and costs 7% of points.
+- **Selecting seeds works.** The 27 seeds above 6,450 in training beat the controls in 500-piece races by 837 ± 268. The threshold comes from the width-16 run, so it was fixed before this experiment. The evaluation streams are separate from training. Among horizon-500 seeds, training score correlates 0.83 with 500-race score; among controls, 0.21. The controls were not selected the same way.
+- **The low group** averages 28,444 in 500-piece races. Its runs, like the rest, were still improving at 30k. Whether more updates move seeds out of the low group is untested; `tools/extend.py` can continue them.
+
+```sh
+make ARCH=native WIDTH=32 CAP=500 BUILD=build-w32-c500 all
+make ARCH=native WIDTH=32 CAP=100 BUILD=build-w32-c100 all
+COMPUTE_INPUT=build-w32-c500 COMPUTE_OUTPUT=runs/w32-c500 WORKERS=4 python3 tools/pool.py 64 30000
+COMPUTE_INPUT=build-w32-c100 COMPUTE_OUTPUT=runs/w32-c100 WORKERS=4 python3 tools/pool.py 16 30000
+python3 tools/horizon.py runs/w32-c500 runs/w32-c100 --csv results/horizon-500-w32.csv --plot results/horizon-500-w32-v1.png
+# evaluator builds as for width 16, with WIDTH=32
+BLOCKS=8 python3 tools/evalpool.py results/horizon-500-w32-eval.csv build-e500-h500:runs/w32-c500 build-e500-h100:runs/w32-c500 \
+  build-e100-r500:runs/w32-c100 build-e100-h100:runs/w32-c100
 ```
 
 ## Ensemble size and symmetry

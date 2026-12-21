@@ -23,7 +23,7 @@ def trailing(points, w):
 
 groups = []
 for d in args.directories:
-    cap = json.loads((d / "config.json").read_text())["cap"]
+    config = json.loads((d / "config.json").read_text()); cap = config["cap"]; width = config["width"]
     runs = []
     for path in sorted(d.glob("run-*/training.csv.gz")):
         meta = json.loads(path.with_name("metadata.json").read_text())
@@ -87,5 +87,5 @@ for ax, (xk, yk, xl, title, log, lo) in zip(axes, panels):
     else: ax.set_ylim(5000, 7000)
     ax.grid(alpha=.25, lw=.8)
 axes[0].legend(loc="upper left", frameon=False)
-fig.suptitle("Width 16, countdown: horizon 500 vs 100\nBold: mean. Band: 10th–90th percentile. Faint: seeds.", fontsize=20, x=.02, ha="left")
+fig.suptitle(f"Width {width}, countdown: horizon 500 vs 100\nBold: mean. Band: 10th–90th percentile. Faint: seeds.", fontsize=20, x=.02, ha="left")
 fig.savefig(args.plot, dpi=110)

@@ -70,6 +70,35 @@ static Pieces donors;
 static int cursor,phase[Streams];
 static long long train_deaths,empty_visits;
 static int points,quads,heights;
+// EXPECT=1 averages each one-step backup over all seven next pieces instead of using the one drawn,
+// about seven times the move choices per update. The trace carries those averaged corrections:
+// target_i = E[backup_i] + 7/8 * (target_k - value_k), k the same slot's next decision.
+#ifndef EXPECT
+#define EXPECT 0
+#endif
+#if EXPECT
+static float expected(Board b,float *alive){
+ int left=b.horizon-1;float sum=0,live=0;
+ for(int q=0;q<7;q++){
+  Board a=move(b,q,(ROLL?CAP:b.horizon)-1);
+  float p=!a.finished,v=0;
+  if(!a.finished&&left){toss();v=forecast(a,left,&p);}
+  sum+=a.score-b.score+v;live+=p;
+ }
+ *alive=live/7;return sum*.001f/7;
+}
+static void averagedTargets(const int *death){
+ static float V[N],P[N];
+ for(int i=N-1;i>=0;i--){
+  int left=buf[i].b.horizon-1,k=i+Streams;
+  float p,y=expected(buf[i].b,&p);
+  toss();V[i]=forecast(buf[i].b,left+1,&P[i])*.001f;
+  if(!death[i]&&left&&k<N){y+=.875f*(buf[k].y-V[k]);p+=.875f*(buf[k].alive-P[k]);}
+  buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
+  assert(isfinite(y));
+ }
+}
+#endif
 static void collect(void){
  points=quads=heights=0;
  int reward[N],death[N],first=cursor;
@@ -92,6 +121,10 @@ static void collect(void){
   a.score=a.linesCleared=a.tetrises=0;
   live[j]=a;
  }
+#if EXPECT
+ averagedTargets(death);
+ return;
+#endif
  for(int i=N-1;i>=0;i--){
   int left=buf[i].b.horizon-1;
   float y=reward[i]*.001f,p=!death[i];

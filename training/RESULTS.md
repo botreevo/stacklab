@@ -102,7 +102,7 @@ Eight width-16 horizon-100 networks were trained for 16,000 updates, then each w
 - **Seven-piece targets** replace each one-step backup by its mean over all seven pieces and keep the λ = 0.875 trace of those corrections. They gain about as much as decay and add nothing to it (+27 ± 52 in races), so both seem to remove the same noise. Decay takes half the time. One from-scratch attempt with these targets collapsed. A much longer run is untested.
 - **Per-column features** add each filter's sum over each column to the hidden layer's input. With decay on both sides they make no difference (−9 ± 70 in races, +49 ± 83 continuous). One architecture at one training length does not settle whether position matters.
 
-Build with `DECAY=6000` ([usage](README.md#build-and-run)). The two variants are not in this branch.
+Build with `DECAY=6000` ([usage](README.md#build-and-run)). Seven-piece targets are `CFLAGS=-DEXPECT=1`. The per-column variant is not in this branch.
 
 ## Horizon 500 at width 16
 

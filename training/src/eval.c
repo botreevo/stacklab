@@ -2,6 +2,9 @@
 #ifndef PLAY_H
 #define PLAY_H 100
 #endif
+#ifndef RACE_H
+#define RACE_H PLAY_H
+#endif
 _Static_assert(PLAY_H>=1 && PLAY_H<=CAP, "choose a playing horizon within the model cap");
 static Net nets[64];static Table tab[64];static int count;
 static float value(Board b,int h){
@@ -54,7 +57,7 @@ int main(int argc,char **argv){
  }
  for(int i=0;i<races;i++){
   Pieces r={raceSeed+j*races+i};Board b={0};
-  for(int h=PLAY_H;h>0&&!b.finished;h--)b=play(b,nextPiece(&r),h);
+  for(int h=RACE_H;h>0&&!b.finished;h--)b=play(b,nextPiece(&r),h<PLAY_H?h:PLAY_H);
   fprintf(f,"race,%d,%d,%d,%d,0\n",i,b.score,b.finished,b.tetrises);
  }
  fclose(f);

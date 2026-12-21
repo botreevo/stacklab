@@ -25,6 +25,7 @@ config=json.loads(subprocess.check_output([str(binary),'--config']))
 config['trainer_sha256']=hashlib.sha256(binary.read_bytes()).hexdigest()
 old=json.loads((origin/'config.json').read_text())
 assert all(old[k]==config[k] for k in ('width','cap','rolling','sliding','model_bytes')),'trainer settings differ'
+assert old.get('sym',0)==config['sym'],'trainer symmetry differs'
 config['extended_from']=old;save(root/'config.json',config)
 names=sorted(p.name for p in origin.glob('run-*') if json.loads((p/'metadata.json').read_text())['status']=='complete')
 def run(name):

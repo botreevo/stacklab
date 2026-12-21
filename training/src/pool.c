@@ -1,8 +1,8 @@
 #include "zen.c"
 int main(int argc,char**argv){
  if(argc==2 && strcmp(argv[1],"--config")==0){
-   printf("{\"width\":%d,\"cap\":%d,\"rolling\":%d,\"sliding\":%d,\"model_bytes\":%zu}\n",
-          WIDTH,CAP,ROLL,SLIDING,sizeof(Net));
+   printf("{\"width\":%d,\"cap\":%d,\"rolling\":%d,\"sliding\":%d,\"sym\":%d,\"model_bytes\":%zu}\n",
+          WIDTH,CAP,ROLL,SLIDING,SYM,sizeof(Net));
    return 0;
  }
  // train SEED ROUNDS, or train --resume STATE ROUNDS to continue a finished run to ROUNDS

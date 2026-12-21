@@ -231,6 +231,20 @@ All 64 horizon-500 networks averaged, against each alone, on blocks 8–15: 2,04
 - As at width 16, the plain ensemble plays like its average member, but more safely. 30 of the 64 individuals beat it in 500-piece races.
 - [Well profiles](results/horizon-500-w32-wells.csv) show the same split as width 16. 27 networks take at least 90% of their Tetrises in one edge column, 12 on the left and 15 on the right. No control puts more than 49% in one column.
 
+### 325-piece races at width 32
+
+The benchmark race on blocks 16–23: 2,048 paired races and 160,000 continuous pieces per player. No player was picked on these blocks. Run 22 was picked in 500-piece races on blocks 0–7. Horizon-500 networks are built with `PLAY_H=325 RACE_H=325`, horizon-100 networks with `RACE_H=325`. [All players](results/race325-w32.csv).
+
+| Player | Evaluations per landing | 325-piece races | Minus run 22 | Continuous points/100 | Deaths per million |
+|---|---:|---:|---:|---:|---:|
+| 16 horizon-100 networks averaged | 16 | 21,803 | +853 | 7,126 | 462 |
+| 27 committed horizon-500 networks, `SYM=2` | 54 | 21,307 | +357 ± 146 | 7,044 | 200 |
+| Run 22, `SYM=2` | 2 | 20,955 | +5 ± 105 | 7,086 | 381 |
+| Run 22 | 1 | 20,950 | | 7,094 | 350 |
+
+- The horizon-100 ensemble leads the aligned horizon-500 ensemble by 497 ± 147, with fewer evaluations. It dies more than twice as often in continuous play, so this need not hold in much longer games.
+- `SYM=2` improves 26 of the 27 committed networks, by 177 ± 29 on average.
+
 ## Ensemble size and symmetry
 
 [Manifest](results/zen-lineages.json) fixes four disjoint groups A–D of 16. At each size, partition each group into consecutive blocks once. This tests 124 policies. Each plays 100,000 scored H100 drops across 40 slots after 1,000 warm-up rounds and 512 shared countdown races from empty. Top-outs count in the denominator. A dead slot copies a uniformly chosen survivor and keeps its piece stream.

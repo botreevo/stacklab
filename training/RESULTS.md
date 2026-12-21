@@ -217,6 +217,20 @@ BLOCKS=8 python3 tools/evalpool.py results/horizon-500-w32-eval.csv build-e500-h
   build-e100-r500:runs/w32-c100 build-e100-h100:runs/w32-c100
 ```
 
+### Ensemble of all 64 at width 32
+
+All 64 horizon-500 networks averaged, against each alone, on blocks 8–15: 2,048 races and 160,000 continuous pieces per player. Run 22 was the best in 500-piece races on blocks 0–7. Run 15 had the best training score. [Per-player data](results/horizon-500-w32-ensemble.csv).
+
+| Player | 500-piece races | Ensemble minus player | Continuous points/100 | Deaths per million |
+|---|---:|---:|---:|---:|
+| All 64 averaged | 29,322 | | 6,145 | 169 |
+| Mean individual | 29,334 | −12 | 6,364 | 293 |
+| Run 22 | 31,772 | −2,450 ± 232 | 7,170 | 294 |
+| Run 15 | 31,200 | −1,879 ± 220 | 6,776 | 206 |
+
+- As at width 16, the plain ensemble plays like its average member, but more safely. 30 of the 64 individuals beat it in 500-piece races.
+- [Well profiles](results/horizon-500-w32-wells.csv) show the same split as width 16. 27 networks take at least 90% of their Tetrises in one edge column, 12 on the left and 15 on the right. No control puts more than 49% in one column.
+
 ## Ensemble size and symmetry
 
 [Manifest](results/zen-lineages.json) fixes four disjoint groups A–D of 16. At each size, partition each group into consecutive blocks once. This tests 124 policies. Each plays 100,000 scored H100 drops across 40 slots after 1,000 warm-up rounds and 512 shared countdown races from empty. Top-outs count in the denominator. A dead slot copies a uniformly chosen survivor and keeps its piece stream.

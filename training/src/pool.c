@@ -25,7 +25,11 @@ int main(int argc,char**argv){
   assert(fread(&s,sizeof s,1,f)==1 && fread(live,sizeof live,1,f)==1 &&
   fread(stream,sizeof stream,1,f)==1 && fread(&shuffle,sizeof shuffle,1,f)==1 &&
   fread(&donors,sizeof donors,1,f)==1 && fread(phase,sizeof phase,1,f)==1 &&
-  fread(&cursor,sizeof cursor,1,f)==1 && fread(&done,sizeof done,1,f)==1 && fgetc(f)==EOF);
+  fread(&cursor,sizeof cursor,1,f)==1 && fread(&done,sizeof done,1,f)==1);
+#if SYM==4 || SYM==5
+  assert(fread(&coins,sizeof coins,1,f)==1);
+#endif
+  assert(fgetc(f)==EOF);
   assert(!fclose(f));assert(done<rounds);
   build(&s.net,&online);build(&s.target,&slow);
   FILE *log=fopen("training.csv","r");assert(log);
@@ -60,5 +64,8 @@ int main(int argc,char**argv){
  fwrite(stream,sizeof stream,1,f)==1 && fwrite(&shuffle,sizeof shuffle,1,f)==1 &&
  fwrite(&donors,sizeof donors,1,f)==1 && fwrite(phase,sizeof phase,1,f)==1 &&
  fwrite(&cursor,sizeof cursor,1,f)==1 && fwrite(&rounds,sizeof rounds,1,f)==1);
+#if SYM==4 || SYM==5
+ assert(fwrite(&coins,sizeof coins,1,f)==1);
+#endif
  assert(!fclose(f));assert(!fclose(logfile));
 }

@@ -31,13 +31,13 @@ static float logit(const Net *net,const Cache *c){
 static float act(float x){return x>0?x:.05f*x;}
 static float deriv(float x){return x>0?1:.05f;}
 // Transposes of the online weights, for the backward pass.
-static struct {float rows[R][10*H],cols[C][18*H],dense[D][F],residual[D][D];} turned;
+static struct {float rows[R][10*H],cols[C][18*H],dense[D][F],residual[D][D];} transposed;
 static void build(const Net *net,Table *table){
  if(net==&s.net){
-  for(int i=0;i<10*H;i++)for(int j=0;j<R;j++)turned.rows[j][i]=net->rows[i][j];
-  for(int i=0;i<18*H;i++)for(int j=0;j<C;j++)turned.cols[j][i]=net->cols[i][j];
-  for(int i=0;i<F;i++)for(int j=0;j<D;j++)turned.dense[j][i]=net->dense[i][j];
-  for(int i=0;i<D;i++)for(int j=0;j<D;j++)turned.residual[j][i]=net->residual[i][j];
+  for(int i=0;i<10*H;i++)for(int j=0;j<R;j++)transposed.rows[j][i]=net->rows[i][j];
+  for(int i=0;i<18*H;i++)for(int j=0;j<C;j++)transposed.cols[j][i]=net->cols[i][j];
+  for(int i=0;i<F;i++)for(int j=0;j<D;j++)transposed.dense[j][i]=net->dense[i][j];
+  for(int i=0;i<D;i++)for(int j=0;j<D;j++)transposed.residual[j][i]=net->residual[i][j];
  }
  memcpy(table->t[0],net->kernel[Bits],sizeof table->t[0]);
  for(int p=1;p<Patterns;p++){
@@ -144,11 +144,11 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
   db[j]=dh[j]*deriv(c->branch[j]);
   g->residual[D][j]+=db[j];
  }
- mul(D,D,1,db,(const float*)(turned.residual+0),dh);
+ mul(D,D,1,db,(const float*)(transposed.residual+0),dh);
  for(int j=0;j<D;j++)dh[j]*=deriv(c->h[j]);
  for(int i=0;i<D;i++)mul(1,D,1,c->h+i,db,g->residual[i]);
  for(int i=0;i<F;i++)mul(1,D,1,c->x+i,dh,g->dense[i]);
- mul(D,F,1,dh,(const float*)(turned.dense+0),dx);
+ mul(D,F,1,dh,(const float*)(transposed.dense+0),dx);
  for(int i=0;i<Spatial;i++)dx[i]*=c->x[i]>0?1:.05f;
  for(int i=0;i<18*R;i++)g->rows[10*H][i%R]+=dx[i];
  for(int i=0;i<10*C;i++)g->cols[18*H][i%C]+=dx[18*R+i];
@@ -156,8 +156,8 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
  for(int i=0;i<10*H;i++)mul(18,R,10*H,(const float*)cells+i,dx,g->rows[i]);
  for(int i=0;i<18*H;i++)mul(10,C,18*H,(const float*)columns+i,dx+18*R,g->cols[i]);
  memset(cells,0,sizeof cells);memset(columns,0,sizeof columns);
- for(int y=0;y<18;y++)mul(R,10*H,1,dx+y*R,(const float*)(turned.rows+0),cells[y]);
- for(int x=0;x<10;x++)mul(C,18*H,1,dx+18*R+x*C,(const float*)(turned.cols+0),columns[x]);
+ for(int y=0;y<18;y++)mul(R,10*H,1,dx+y*R,(const float*)(transposed.rows+0),cells[y]);
+ for(int x=0;x<10;x++)mul(C,18*H,1,dx+18*R+x*C,(const float*)(transposed.cols+0),columns[x]);
  for(int y=0;y<18;y++)for(int x=0;x<10;x++){
   float *w=dt->t[window(b,y,x)];
 #pragma omp simd

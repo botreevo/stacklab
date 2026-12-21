@@ -33,8 +33,10 @@ Greedy, 325-piece races, blocks 0–3 ([details](RESULTS.md)): the from-scratch 
 | Strength for compute | With the same search and equal time per move, do small Zen networks catch the generator network? |
 | Seven-piece targets | Does a long phase of targets averaged over all seven next pieces lift small Zen networks past 21,000? |
 | Network shape | Does a network that knows rows and columns beat the band-pooled one in self-play? Do deeper ones: more conv layers, 4×4 filters, no bands, an extra dense layer? Shapes are screened cheaply on fitted values first, and the best for their cost go to self-play. |
-| Symmetric training | Does valuing a board as the larger of its two orientations, during training, get every seed to commit to a well? Does mirroring boards at random do as well for less, or do strong networks become symmetric without help? |
+| Simple recipe | Can Zen's trainer, with the row-and-column shape and seven-piece targets, match the generator from scratch in less than its 22 core-hours? |
 | Fitted values | Does backward induction on a fixed board population beat self-play, and which shape fits exact values? |
+
+Parked until shape and targets are settled, because the gain is about 1%: mirroring boards at random during training (`SYM=4`, `SYM=5`), and whether strong networks become symmetric without help.
 
 ## Working together
 

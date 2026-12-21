@@ -48,6 +48,42 @@ make ARCH=native GENERATOR=../../turbostack-gen BUILD=build-gen build-gen/race
 build-gen/race 0 3 run1-gen11900.weights > races.csv
 ```
 
+## Fitted values: exact answers at 1–4 pieces
+
+Does backward induction on a fixed board population work, and which shape fits exact values? One network per number of pieces left, n. Its label for a board is the mean over the seven pieces of the best placement's points plus the network for n − 1 on the board that leaves. Labels search every placement and contain no piece luck. The true optimum for up to four pieces comes from exhaustive search (`fitted/exact.c`), so errors are measured, not estimated.
+
+**Boards.** 56,000 a run: half from rolling play by 56 of the baselines, a quarter the same after 1–4 random placements ("disrupted"), a quarter picked by the search itself. Test boards come from the other eight baselines. 20 epochs a depth, each starting from the last depth's weights.
+
+**Points lost by playing with the networks**, against the exact optimum, enumerating every piece sequence. ± is the standard error over boards, for seed 1.
+
+| Networks | Weights | Seeds | 2 pieces | 3 pieces | 4 pieces (24 boards) |
+|---|---:|---:|---:|---:|---:|
+| Optimum, points | | | 179 | 266 | 291 |
+| Baseline 38, 12 | 4,993 | 2 | 26.6 ± 1.0, 25.8 | 48.3 ± 2.5, 47.4 | 81 ± 16, 82 |
+| Bands, width 32 | 4,481 | 2 | 10.9 ± 0.4, 13.2 | 21.7 ± 1.0, 23.9 | 30 ± 3.5, 34 |
+| Bands, width 128 | 67,073 | 2 | 8.4 ± 0.3, 7.9 | 17.3 ± 0.9, 17.0 | 26 ± 2.6, 25 |
+| Rows and columns | 41,289 | 2 | 4.6 ± 0.2, 3.5 | 10.0 ± 0.5, 8.6 | 20 ± 3.0, 14 |
+| Rows and columns, 60 epochs | 41,289 | 1 | 2.3 ± 0.1 | 6.3 ± 0.3 | not run |
+
+Normal boards. [All measurements](results/fitted/depth-1-4.jsonl) include disrupted boards, R², regret and label error.
+
+- **Rows and columns fit best, and not because of size.** At one piece, where labels are exact and all error is the network's, R² is 0.91 against 0.68 for bands at width 32 and 0.75 at width 128, which has more weights. The shape is a 3×3 convolution with 16 channels, 24 numbers per row, 16 per column, then a dense layer of 64.
+- **Training longer still helps.** 60 epochs halved the loss at two pieces. So the 20-epoch figures partly measure how fast a shape learns.
+- **Errors build up, without running away.** For rows and columns, play loses about 2–3% of the optimum at two pieces, 3–4% at three and 5–7% at four. Mean label error stays within 10 points. Four depths can't show what happens over hundreds.
+- **Two pieces of search on the network two depths back** cuts label error by about 20–45% compared with one piece on the last network, for about 160 times the work. More training is the cheaper way to reduce it.
+- **Disrupted boards help**, mostly on disrupted boards (at three pieces, 12.5 lost with them and 15.8 without, seed 1). **Search-picked boards** make no clear difference. Networks do overrate the boards search picks, but only by about 6 points before those are added.
+- **The baselines are out of their depth here.** They were trained across 1–100 pieces left, so this is not a like-for-like contest. On disrupted boards their values are off by over 1,000 points.
+
+This says a shape fits short-horizon values well. It says nothing yet about long races.
+
+```sh
+python3 fitted/prepare.py base; python3 fitted/prepare.py 3; python3 fitted/prepare.py 4   # about 20 minutes on 4 cores
+python3 fitted/fitted.py position 1                      # also bands32, bands128; --mix normal|nopick; --epochs 60
+python3 fitted/score.py position-1-all baseline-38
+```
+
+`fitted/baseline.py` checks the port of the band shape against `src/net.h` (within 0.01 points). Needs NumPy and PyTorch.
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |

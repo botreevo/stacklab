@@ -51,3 +51,4 @@ Parked until shape and targets are settled, because the gain is about 1%: mirror
 - Pull before pushing to `training`, and merge rather than force-push. Give each experiment its own section and files.
 - Commit code, tables and small models here. Raw runs and large checkpoints go in the private lab repo. Session disks are temporary, so push anything worth keeping as soon as a run ends.
 - Publish null results too, briefly.
+- Andrew wants to see results as charts. Push the CSV behind every result (learning curves, score against time per move, paired differences) with standard errors, so it can be plotted.

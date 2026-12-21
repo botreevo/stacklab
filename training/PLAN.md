@@ -25,13 +25,18 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 
 Greedy, 340-piece races, blocks 0–3 ([details](RESULTS.md)): the from-scratch generator network scores 27,158 ± 140, the best single Zen network 22,052 ± 183. The generator is the player to beat, and the 5,100-point gap is the main thing to explain: network shape, seven-piece targets, or training compute.
 
-Early sign that the targets matter most: two band-pooled width-32 networks continued with seven-piece targets for 15 minutes gained about 1,700 and 2,000 points, to about 23,500 (blocks 16–19). The same time with ordinary targets gained nothing. It is one checkpoint on two networks, so treat it as a lead, not a result.
+All three matter:
+
+- **Targets.** After an hour each and a decayed finish, two band-pooled width-32 networks trained on seven-piece targets score about 24,040, about 1,500 above the same networks trained on ordinary targets (blocks 16–19). Always compare decayed networks: ordinary targets lose about 2,000 without it.
+- **Size and shape.** Students fitted to the generator's values tie at about 4,000 weights, whatever their shape. At about 40,000, rows and columns lead bands by about 2,000. This ranks shapes; it doesn't show their ceilings.
 
 ## Tracks
 
 | Track | Question |
 |---|---|
 | Best player | How far does the generator network improve when trained on races of this length? |
+| Student in self-play | Does the 26,256-point Zen-format student pass its teacher when it continues with seven-piece targets? |
+| Pruning network | Can one pass per board, scoring every placement of all seven next pieces, cut the generator's search time several times over without losing score? |
 | Strength for compute | With the same search and equal time per move, do small Zen networks catch the generator network? |
 | Seven-piece targets | Does a long phase of targets averaged over all seven next pieces lift small Zen networks well past 22,000, and where do they level off? |
 | Network shape | Does a network that knows rows and columns beat the band-pooled one in self-play? Do deeper ones: more conv layers, 4×4 filters, no bands, an extra dense layer? The comparison that counts gives every shape seven-piece targets for equal time, since ordinary targets may hold them all back. Shapes are also screened cheaply on fitted values first, and the best for their cost go to self-play. |

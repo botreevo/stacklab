@@ -24,7 +24,7 @@ Greedy races of 325 pieces from empty on Zen's rules, blocks 0–3 (1,024 races,
 - **A 130-line game takes 346 pieces, not 325.** Over seeds 1–600, dist5's 465 completed greedy games took 346.3 on average (SD 5.3), because about 84 cells are left on the board at the end. 325 is the minimum. dist5 scores 27,247 in those longer games.
 - Zen networks were picked on overlapping blocks, which flatters them.
 
-`src/race.c` plays the races. It gives the same result as `src/eval.c` on all 512 races compared.
+`src/race.c` plays the races. `CFLAGS="-DSEARCH=K -DREPLIES=R"` adds the same search to either network: the K best placements are revalued over all seven next pieces, and with R > 0 the R best replies are revalued a piece further. On 54 shared races, `SEARCH=3` gave the generator network 27,691 against 27,744 for turbostack-gen's own `look=3`. It gives the same result as `src/eval.c` on all 512 races compared.
 
 ```sh
 make ARCH=native WIDTH=16 CAP=500 CFLAGS="-DSYM=2" BUILD=build-race build-race/race

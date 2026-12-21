@@ -31,6 +31,9 @@ $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)
 $(BUILD)/sweep: src/eval.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -DSWEEP=1 $< -lm -o $@
 
+$(BUILD)/wells: src/wells.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 .PHONY: probes bench
 bench: | $(BUILD)
 	$(CC) $(FLAGS) tests/bench.c -lm -o $(BUILD)/bench

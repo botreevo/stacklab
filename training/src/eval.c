@@ -6,11 +6,24 @@
 #define RACE_H PLAY_H
 #endif
 _Static_assert(PLAY_H>=1 && PLAY_H<=CAP, "choose a playing horizon within the model cap");
-static Net nets[64];static Table tab[64];static int count;
+static Net nets[64];static Table tab[64];static int count;static int reflect[64];
+/* SYM=1 averages each network's value of a board and its mirror image, SYM=2 takes the larger.
+   A model path prefixed m: always sees the mirror image. */
+#ifndef SYM
+#define SYM 0
+#endif
+static Board flipped(Board b){Board m=b;for(int i=0;i<20;i++){int r=b.rows[i],x=0;for(int j=0;j<10;j++)x|=((r>>j)&1)<<(9-j);m.rows[i]=x;}for(int j=0;j<10;j++)m.cols[j]=b.cols[9-j];return m;}
 static float value(Board b,int h){
  if(b.finished||!h)return 0;
  b.horizon=h;double total=0;
- for(int j=0;j<count;j++){Cache c;total+=1000.f*forward(&b,nets+j,tab+j,&c);}
+ Board m=flipped(b);for(int j=0;j<count;j++){Cache c;
+#if SYM
+  float v1=forward(&b,nets+j,tab+j,&c),v2=forward(&m,nets+j,tab+j,&c);
+  total+=1000.f*(SYM==1?(v1+v2)/2:(v1>v2?v1:v2));
+#else
+  total+=1000.f*forward(reflect[j]?&m:&b,nets+j,tab+j,&c);
+#endif
+ }
  return total/count;
 }
 static Board play(Board b,int p,int h){
@@ -25,7 +38,7 @@ static Board play(Board b,int p,int h){
 static void setup(int argc,char **argv){
  initTables();initBasis();count=argc-2;assert(count>0 && count<=64);
  for(int i=0;i<count;i++){
-  const char *path=argv[i+2];
+  const char *path=argv[i+2];if(!strncmp(path,"m:",2)){reflect[i]=1;path+=2;}
   FILE*f=fopen(path,"rb");assert(f&&fread(nets+i,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
   build(nets+i,tab+i);
  }

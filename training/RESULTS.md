@@ -100,7 +100,7 @@ On fresh blocks 16–31, ensembles average members' raw predicted points, as in 
 
 - Averaging all 64 horizon-500 networks plays no better than their average member (28,981), and 2,781 ± 149 worse than run 16. It plays very safely: it has the fewest deaths but also the fewest points. Six of the seven single networks retested beat it.
 - Averaging works for horizon 100. The 16-control ensemble beats its best member by 341 ± 192 in races and 298 ± 43 in continuous play, as the width-32 ensembles above did. It ties run 16 (run 16 leads by 311 ± 179) and beats the 64-network ensemble by 2,470 ± 168.
-- On blocks 16–19, averaging only the 27 seeds that trained above 6,450 is worse still, 2,470 ± 256 below all 64. Averaging the other 37 is 1,608 ± 261 better than all 64. The networks that are strongest alone combine worst. Mutually incompatible strategies, such as wells in different columns, would explain this, but that remains untested. Dropping run 49 changes nothing (+155 ± 204).
+- On blocks 16–19, averaging only the 27 seeds that trained above 6,450 is worse still, 2,470 ± 256 below all 64. Averaging the other 37 is 1,608 ± 261 better than all 64. The networks that are strongest alone combine worst, because their wells are on different sides (next section). Dropping run 49 changes nothing (+155 ± 204).
 - Training score is a poor guide to long races. Run 49 had the best final training score but scores 20,263 in 500-piece races, while it is normal at horizon 100 (5,805 in 100-piece races).
 
 ```sh
@@ -115,6 +115,41 @@ make ARCH=native WIDTH=16 CAP=100 BUILD=build-e100-r500 CFLAGS="-DPLAY_H=100 -DR
 make ARCH=native WIDTH=16 CAP=100 BUILD=build-e100-h100 build-e100-h100/eval
 python3 tools/evalpool.py results/horizon-500-eval.csv build-e500-h500:runs/w16-c500 build-e500-h100:runs/w16-c500 \
   build-e100-r500:runs/w16-c100 build-e100-h100:runs/w16-c100
+```
+
+### Well side and mirror symmetry
+
+29 of the 64 horizon-500 networks commit to a Tetris well in one edge column, which takes at least 90% of their Tetrises: 13 on the left, 16 on the right. They include all 27 seeds that trained above 6,450. No horizon-100 control puts more than 46% in one column. [Well profiles](results/horizon-500-wells.csv).
+
+A network can be made symmetric by valuing each board and its mirror image, then taking the average or the maximum of the two. 500-piece races on blocks 16–31, paired over the same 4,096 races. Changes are means over the 29 networks with standard errors over networks. [Per-network data](results/horizon-500-symmetry.csv).
+
+| 29 committed networks, each alone | Original | Average of both | Maximum of both |
+|---|---:|---:|---:|
+| 500-piece races | 29,878 | 24,115 | 30,175 |
+| Change | | −5,763 ± 411 | +298 ± 47 |
+| Continuous points/100 | 6,496 | 5,170 | 6,533 |
+| Deaths per million | 398 | 372 | 410 |
+| Tetrises per 24,000 pieces | 1,073 | 729 | 1,084 |
+| Consecutive Tetrises that change column | 2.3% | 24.1% | 4.7% |
+
+![Symmetrised players](results/horizon-500-symmetry-v1.png)
+
+| 29 networks averaged | 500-piece races | vs run 16 | Continuous points/100 |
+|---|---:|---:|---:|
+| Maximum of both, per network | 32,797 | +1,035 ± 158 | 6,914 |
+| Right-well networks mirrored, so wells align | 32,682 | +920 ± 159 | 6,847 |
+| 16 right-well networks only | 32,644 | +882 ± 157 | 6,916 |
+| 13 left-well networks only | 32,546 | +784 ± 152 | 6,872 |
+| Unaligned | 26,355 | −5,408 ± 145 | 5,674 |
+| Average of both, per network | 26,181 | −5,581 ± 141 | 5,566 |
+
+- Averaging the two views hurts all 29 networks. It is the unaligned ensemble in miniature: a left-well and a right-well player averaged together.
+- The maximum keeps a committed player and lets the board decide the side. 27 of 29 improve, by about 1%. Run 5 is unchanged and run 49, already broken at this horizon, loses 556 ± 207.
+- The four ensembles whose members agree on a side are close: maximum minus aligned is +115 ± 142. The maximum needs no knowledge of each network's side.
+
+```sh
+make ARCH=native WIDTH=16 CAP=500 BUILD=build-sym2 CFLAGS="-DPLAY_H=500 -DSYM=2" build-sym2/eval build-sym2/wells
+build-sym2/eval 16 model.bin [model.bin ...]   # SYM=1 averages; without SYM, m:model.bin mirrors one member
 ```
 
 ## Horizon 500 at width 32

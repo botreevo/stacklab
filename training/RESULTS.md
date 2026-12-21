@@ -281,6 +281,21 @@ make ARCH=native WIDTH=16 CAP=500 BUILD=build-sym2 CFLAGS="-DPLAY_H=500 -DSYM=2"
 build-sym2/eval 16 model.bin [model.bin ...]   # SYM=1 averages, SYM=3 picks one side for all; without SYM or with SYM=3, m:model.bin mirrors one member
 ```
 
+### Training with the larger orientation
+
+Does valuing a board as the larger of its two orientations during training, not only at play time, make every seed commit to a well? 16 new width-16 horizon-500 seeds with `SYM=2` in move choice, targets and fitting, 30,000 updates, against the original 64. Blocks 0–15 (4,096 races per network). ± is the standard error over networks. Every network here is the final one, none was picked. [Per-network data](results/symmetric-training.csv).
+
+| Trained | Played | Seeds | 340-piece races | 500-piece races | Edge columns take ≥90% of Tetrises |
+|---|---|---:|---:|---:|---:|
+| `SYM=0` | `SYM=0` | 64 | 20,057 ± 108 | 28,981 ± 222 | |
+| `SYM=0` | `SYM=2` | 64 | 20,231 ± 110 | | 29 of 64 |
+| `SYM=2` | `SYM=2` | 16 | 20,136 ± 223 | 29,185 ± 337 | 10 of 16 |
+
+- **No gain from training with it.** −94 ± 249 at 340 pieces when both groups play with `SYM=2`, for about 1.35 times the cost per update.
+- **It does not make seeds commit reliably.** 10 of 16 against 29 of 64 (Fisher exact p = 0.27). Requiring one side of the network's own as-seen play gives 8 of 16 against 29 of 64 (p = 0.78). A modest effect either way would need more seeds.
+- **Committing still goes with strength.** With `SYM=2` at play time, the new seeds average 869 ± 243 less than the 29 committed originals and 547 ± 239 more than the other 35.
+- **Keep it at play time.** It needs no training and gains 174 on average across the original 64, for the uncommitted (+157 ± 31, 30 of 35 improve) as well as the committed (+195 ± 29, 27 of 29).
+
 ## Horizon 500 at width 32
 
 The same experiment at width 32: 64 horizon-500 seeds and 16 horizon-100 controls, 30,000 updates each. Both pools ran one after the other on one 4-core machine with four workers. That machine was not the one the width-16 runs used, so compare seconds only within each section. [Per-seed data](results/horizon-500-w32.csv).

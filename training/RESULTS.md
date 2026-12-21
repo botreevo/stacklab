@@ -2,6 +2,52 @@
 
 The primary metrics are points per 100 drops under continuous play and total points in a 100-piece countdown race. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
 
+## The 340-piece benchmark
+
+The benchmark is 340 pieces from here on, chosen by Andrew to be close to a real 130-line game. Greedy races from empty, blocks 0–3 (1,024 races, the same pieces for every player), differences paired. [Per-race data](results/race-340.csv). The 325-piece results are in the next section.
+
+| Player | Points | Against run 1 | Tetrises | Topped out |
+|---|---:|---:|---:|---:|
+| Generator, dist5 (descends from v10) | 26,967 ± 168 | +79 ± 199 | 20.7 | 8.8% |
+| Generator, from scratch, run 1 | 26,888 ± 143 | | 20.5 | 4.9% |
+| Generator, from scratch, run 2 | 26,419 ± 163 | −469 ± 188 | 20.2 | 10.1% |
+| Zen, width-32 run 22, SYM=2 | 22,052 ± 183 | −4,837 ± 213 | 16.0 | 27.1% |
+| Zen, width-16 run 16, SYM=2 | 21,862 ± 163 | −5,026 ± 187 | 15.7 | 28.0% |
+
+- The extra 15 pieces add about 1,000 points and leave the picture unchanged.
+- The generator was trained on at most 130 lines left, and a 340-piece race starts at 136 by the harness's count. Capping that input at 130 changes nothing (−132 ± 175), so it is left uncapped.
+
+## The 325-piece benchmark, Zen against the generator network
+
+Greedy races of 325 pieces from empty on Zen's rules, blocks 0–3 (1,024 races, the same pieces for every player). ± is the standard error over races. Time is one core of a 2.1 GHz AVX-512 Xeon with four players running at once. [Per-race data](results/race-325.csv).
+
+| Player | Points | Against run 1 of the generator | Tetrises | Topped out | µs per move |
+|---|---:|---:|---:|---:|---:|
+| Generator, from scratch, run 1 | **25,891 ± 132** | | 19.8 | 5.0% | 166 |
+| Generator, dist5 (descends from v10) | 25,827 ± 164 | −65 ± 186 | 19.8 | 7.3% | 180 |
+| Generator, from scratch, run 2 | 25,423 ± 148 | | 19.4 | 8.4% | 182 |
+| Generator, v10 | 23,164 ± 172 | | 17.3 | 13.0% | 192 |
+| Zen, 8 decayed width-16 horizon-100 networks averaged | 21,513 ± 168 | | 15.5 | 27.8% | 120 |
+| Zen, 29 edge-well width-16 networks averaged, SYM=2 | 21,289 ± 153 | | 15.4 | 25.6% | 975 |
+| Zen, width-16 run 16, SYM=2 | 21,007 ± 150 | | 15.1 | 25.2% | 18 |
+| Zen, width-32 run 22, SYM=2 | 20,948 ± 173 | | 15.2 | 27.6% | 27 |
+
+- **The 27k was real.** The generator network leads every Zen player here by more than 4,300 points, through more Tetrises and fewer top-outs. Averaging 29 Zen networks costs about six times its time per move and stays 4,500 behind. Search at equal time is not compared yet: single Zen networks are 6 to 10 times cheaper per move.
+- **It is playing off its own objective.** It was trained on 130-line games. Its lines-left input is still 130 minus the lines cleared. In a 325-piece race from empty that also fixes the pieces left, because 4 × pieces left + cells on the board = 10 × lines left. Only the ending differs from what it was trained for.
+- **Why:** not settled. It differs from Zen in shape (full-width row features and full-height column features, 51k parameters), in recipe (seven-piece targets) and in compute (about 22 core-hours).
+- **Rules.** Scoring, top-out, piece draw and starting board are the same in both engines. The generator was trained with only the landings one action away from a straight drop, where Zen allows every reachable landing. It makes no difference to dist5: 26,033 with every landing and 26,007 without, on blocks 0–1.
+- **A 130-line game takes 346 pieces, not 325.** Over seeds 1–600, dist5's 465 completed greedy games took 346.3 on average (SD 5.3), because about 84 cells are left on the board at the end. 325 is the minimum. dist5 scores 27,247 in those longer games.
+- Zen networks were picked on overlapping blocks, which flatters them.
+
+`src/race.c` plays the races. `CFLAGS="-DSEARCH=K -DREPLIES=R"` adds the same search to either network: the K best placements are revalued over all seven next pieces, and with R > 0 the R best replies are revalued a piece further. On 54 shared races, `SEARCH=3` gave the generator network 27,691 against 27,744 for turbostack-gen's own `look=3`. It gives the same result as `src/eval.c` on all 512 races compared.
+
+```sh
+make ARCH=native WIDTH=16 CAP=500 CFLAGS="-DSYM=2" BUILD=build-race build-race/race
+build-race/race 0 3 model.bin > races.csv
+make ARCH=native GENERATOR=../../turbostack-gen BUILD=build-gen build-gen/race
+build-gen/race 0 3 run1-gen11900.weights > races.csv
+```
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |
@@ -71,7 +117,7 @@ Eight width-16 horizon-100 networks were trained for 16,000 updates, then each w
 - **Seven-piece targets** replace each one-step backup by its mean over all seven pieces and keep the λ = 0.875 trace of those corrections. They gain about as much as decay and add nothing to it (+27 ± 52 in races), so both seem to remove the same noise. Decay takes half the time. One from-scratch attempt with these targets collapsed. A much longer run is untested.
 - **Per-column features** add each filter's sum over each column to the hidden layer's input. With decay on both sides they make no difference (−9 ± 70 in races, +49 ± 83 continuous). One architecture at one training length does not settle whether position matters.
 
-Build with `DECAY=6000` ([usage](README.md#build-and-run)). The two variants are not in this branch.
+Build with `DECAY=6000` ([usage](README.md#build-and-run)). Seven-piece targets are `CFLAGS=-DEXPECT=1`. The per-column variant is not in this branch.
 
 ## Horizon 500 at width 16
 

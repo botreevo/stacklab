@@ -1,0 +1,187 @@
+// Row-and-column shape (SPATIAL=1), after the generator network in turbostack-gen.
+// WIDTH valid 4x3 filters keep their position. Each of the 18 window rows projects to ROWF
+// features and each of the 10 columns to COLF, sharing weights within an axis. Then HID hidden
+// units, a HID residual layer, and the two heads. The last row of a matrix holds its biases.
+#ifndef ROWF
+#define ROWF 24
+#endif
+#ifndef COLF
+#define COLF 16
+#endif
+#ifndef HID
+#define HID 64
+#endif
+#ifndef HEADINIT
+#define HEADINIT .1f
+#endif
+enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+16 };
+typedef struct {
+ float kernel[Bits+1][H],rows[10*H+1][R],cols[18*H+1][C],dense[F][D],residual[D+1][D],out[D+1],win[D+1];
+} Net;
+typedef struct {float x[F],h[D],branch[D],sum[D];} Cache;
+typedef struct {float t[Patterns][H];} Table;
+static struct {Net net,target,m,v;} s;
+static Table online,slow;
+static float basis[CAP+1][16];
+static float logit(const Net *net,const Cache *c){
+ float z=net->win[D];
+ for(int j=0;j<D;j++)z+=net->win[j]*c->sum[j];
+ return z;
+}
+static float act(float x){return x>0?x:.05f*x;}
+static float deriv(float x){return x>0?1:.05f;}
+// Transposes of the online weights, for the backward pass.
+static struct {float rows[R][10*H],cols[C][18*H],dense[D][F],residual[D][D];} transposed;
+static void build(const Net *net,Table *table){
+ if(net==&s.net){
+  for(int i=0;i<10*H;i++)for(int j=0;j<R;j++)transposed.rows[j][i]=net->rows[i][j];
+  for(int i=0;i<18*H;i++)for(int j=0;j<C;j++)transposed.cols[j][i]=net->cols[i][j];
+  for(int i=0;i<F;i++)for(int j=0;j<D;j++)transposed.dense[j][i]=net->dense[i][j];
+  for(int i=0;i<D;i++)for(int j=0;j<D;j++)transposed.residual[j][i]=net->residual[i][j];
+ }
+ memcpy(table->t[0],net->kernel[Bits],sizeof table->t[0]);
+ for(int p=1;p<Patterns;p++){
+  const float *a=table->t[p&(p-1)],*k=net->kernel[__builtin_ctz(p)];
+#pragma omp simd
+  for(int j=0;j<H;j++)table->t[p][j]=a[j]+k[j];
+ }
+ for(int p=0;p<Patterns;p++)for(int j=0;j<H;j++)table->t[p][j]=act(table->t[p][j]);
+}
+static inline int row(const Board *b,int y){return y==20?4095:2049|b->rows[y]<<1;}
+static inline int window(const Board *b,int y,int x){
+ return (row(b,y)>>x&7)|(row(b,y+1)>>x&7)<<3|(row(b,y+2)>>x&7)<<6|(row(b,y+3)>>x&7)<<9;
+}
+// z += x w for an n by m matrix, eight rows at a time so that z stays in registers.
+static inline __attribute__((always_inline)) void mul(int n,int m,int stride,const float *restrict x,const float *restrict w,float *restrict z){
+ int i=0;
+ for(;i+8<=n;i+=8){
+  const float *u=w+i*m,a=x[i*stride],b=x[(i+1)*stride],c=x[(i+2)*stride],d=x[(i+3)*stride],
+   e=x[(i+4)*stride],f=x[(i+5)*stride],g=x[(i+6)*stride],h=x[(i+7)*stride];
+#pragma omp simd
+  for(int j=0;j<m;j++)z[j]+=a*u[j]+b*u[m+j]+c*u[2*m+j]+d*u[3*m+j]+e*u[4*m+j]+f*u[5*m+j]+g*u[6*m+j]+h*u[7*m+j];
+ }
+ for(int left=n%8;left>0;left--,i++)
+#pragma omp simd
+  for(int j=0;j<m;j++)z[j]+=x[i*stride]*w[i*m+j];
+}
+static inline void activate(int n,const float *restrict a,float *restrict z){
+#pragma omp simd
+ for(int i=0;i<n;i++)z[i]=a[i]>0?a[i]:.05f*a[i];
+}
+// Sums before activation, kept so that a nearby board can be valued by its differences.
+typedef struct {Board b;float rows[18*R],cols[10*C],h[D];} Base;
+static float finish(const Net *net,const float *h,Cache *c){
+ activate(D,h,c->h);
+ memcpy(c->branch,net->residual[D],sizeof c->branch);
+ mul(D,D,1,c->h,(const float*)(net->residual+0),c->branch);
+ activate(D,c->branch,c->branch);
+ float v=net->out[D];
+#pragma omp simd reduction(+:v)
+ for(int j=0;j<D;j++){c->sum[j]=c->h[j]+c->branch[j];v+=c->sum[j]*net->out[j];}
+ return v;
+}
+static void look(const Board *b,const Table *table,float cells[18][10*H],float columns[10][18*H]){
+ for(int y=0;y<18;y++)for(int x=0;x<10;x++){
+  const float *a=table->t[window(b,y,x)];
+  memcpy(cells[y]+x*H,a,H*sizeof(float));memcpy(columns[x]+y*H,a,H*sizeof(float));
+ }
+}
+static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cache *c){
+ float cells[18][10*H],columns[10][18*H];look(b,table,cells,columns);
+ z->b=*b;
+ for(int y=0;y<18;y++){
+  memcpy(z->rows+y*R,net->rows[10*H],sizeof net->rows[0]);
+  mul(10*H,R,1,cells[y],(const float*)(net->rows+0),z->rows+y*R);
+ }
+ for(int x=0;x<10;x++){
+  memcpy(z->cols+x*C,net->cols[18*H],sizeof net->cols[0]);
+  mul(18*H,C,1,columns[x],(const float*)(net->cols+0),z->cols+x*C);
+ }
+ activate(18*R,z->rows,c->x);activate(10*C,z->cols,c->x+18*R);
+ memcpy(c->x+Spatial,basis[b->horizon],sizeof basis[0]);
+ memset(z->h,0,sizeof z->h);
+ mul(F,D,1,c->x,(const float*)(net->dense+0),z->h);
+}
+static float forward(const Board *b,const Net *net,const Table *table,Cache *c){
+ if(b->finished)return 0;
+ Base z;prepare(b,net,table,&z,c);
+ return finish(net,z.h,c);
+}
+// Value b, which has the base's horizon, by the windows in which it differs from the base.
+static float nearby(const Base *z,const Board *b,const Net *net,const Table *table){
+ if(b->finished)return 0;
+ float cols[10*C],h[D];int used=0;
+ memcpy(cols,z->cols,sizeof cols);memcpy(h,z->h,sizeof h);
+ for(int y=0;y<18;y++){
+  int differ=0;
+  for(int i=y;i<y+4&&i<20;i++)differ|=b->rows[i]^z->b.rows[i];
+  if(!differ)continue;
+  float r[R],u[R],v[R];memcpy(r,z->rows+y*R,sizeof r);
+  for(int x=0;x<10;x++){
+   int p=window(&z->b,y,x),q=window(b,y,x);if(p==q)continue;
+   float d[H];const float *s0=table->t[p],*s1=table->t[q];
+   for(int k=0;k<H;k++)d[k]=s1[k]-s0[k];
+   mul(H,R,1,d,(const float*)(net->rows+x*H),r);mul(H,C,1,d,(const float*)(net->cols+y*H),cols+x*C);
+   used|=1<<x;
+  }
+  activate(R,r,v);activate(R,z->rows+y*R,u);
+  for(int i=0;i<R;i++)v[i]-=u[i];
+  mul(R,D,1,v,(const float*)(net->dense+y*R),h);
+ }
+ for(int x=0;x<10;x++)if(used>>x&1){
+  float u[C],v[C];activate(C,cols+x*C,v);activate(C,z->cols+x*C,u);
+  for(int i=0;i<C;i++)v[i]-=u[i];
+  mul(C,D,1,v,(const float*)(net->dense+18*R+x*C),h);
+ }
+ Cache c;return finish(net,h,&c);
+}
+static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
+ float d=.1f*(1.f/(1.f+expf(-logit(&s.net,c)))-label),db[D],dh[D],dx[F]={0};
+ g->out[D]+=e;g->win[D]+=d;
+ for(int j=0;j<D;j++){
+  g->out[j]+=e*c->sum[j];g->win[j]+=d*c->sum[j];
+  dh[j]=e*s.net.out[j]+d*s.net.win[j];
+  db[j]=dh[j]*deriv(c->branch[j]);
+  g->residual[D][j]+=db[j];
+ }
+ mul(D,D,1,db,(const float*)(transposed.residual+0),dh);
+ for(int j=0;j<D;j++)dh[j]*=deriv(c->h[j]);
+ for(int i=0;i<D;i++)mul(1,D,1,c->h+i,db,g->residual[i]);
+ for(int i=0;i<F;i++)mul(1,D,1,c->x+i,dh,g->dense[i]);
+ mul(D,F,1,dh,(const float*)(transposed.dense+0),dx);
+ for(int i=0;i<Spatial;i++)dx[i]*=c->x[i]>0?1:.05f;
+ for(int i=0;i<18*R;i++)g->rows[10*H][i%R]+=dx[i];
+ for(int i=0;i<10*C;i++)g->cols[18*H][i%C]+=dx[18*R+i];
+ float cells[18][10*H],columns[10][18*H];look(b,&online,cells,columns);
+ for(int i=0;i<10*H;i++)mul(18,R,10*H,(const float*)cells+i,dx,g->rows[i]);
+ for(int i=0;i<18*H;i++)mul(10,C,18*H,(const float*)columns+i,dx+18*R,g->cols[i]);
+ memset(cells,0,sizeof cells);memset(columns,0,sizeof columns);
+ for(int y=0;y<18;y++)mul(R,10*H,1,dx+y*R,(const float*)(transposed.rows+0),cells[y]);
+ for(int x=0;x<10;x++)mul(C,18*H,1,dx+18*R+x*C,(const float*)(transposed.cols+0),columns[x]);
+ for(int y=0;y<18;y++)for(int x=0;x<10;x++){
+  float *w=dt->t[window(b,y,x)];
+#pragma omp simd
+  for(int k=0;k<H;k++)w[k]+=cells[y][x*H+k]+columns[x][y*H+k];
+ }
+}
+// Gradient by pattern to gradient by filter weight: fold one input bit at a time.
+static void kernelGradient(Net *g,const Table *dt){
+ static float d[Patterns][H];
+ for(int p=0;p<Patterns;p++)
+#pragma omp simd
+  for(int j=0;j<H;j++)d[p][j]=dt->t[p][j]*(online.t[p][j]>0?1:.05f);
+ for(int p=Patterns-1;p>0;p--){
+  int i=31-__builtin_clz(p);
+#pragma omp simd
+  for(int j=0;j<H;j++){g->kernel[i][j]+=d[p][j];d[p^1<<i][j]+=d[p][j];}
+ }
+ for(int j=0;j<H;j++)g->kernel[Bits][j]+=d[0][j];
+}
+// Uniform with fan-in scaling. Biases start at zero. The points head must not: a flat
+// value picks the same landing every time and every board tops out.
+static void initNet(Net *net,Pieces *rng){
+#define INIT(field,n,m) for(int i=0;i<(n);i++)for(int j=0;j<(m);j++)net->field[i][j]=sqrtf(6.f/(n))*(uniform(rng)-.5f)
+ INIT(kernel,Bits,H);INIT(rows,10*H,R);INIT(cols,18*H,C);INIT(dense,F-1,D);INIT(residual,D,D);
+ for(int j=0;j<D;j++)net->out[j]=HEADINIT*(uniform(rng)-.5f);
+#undef INIT
+}

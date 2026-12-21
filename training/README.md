@@ -24,6 +24,8 @@ python3 tools/curves.py runs-base runs-slide --updates --output sample-efficienc
 make BUILD=build-long ROLL=1 CAP=500 CFLAGS=-DPLAY_H=500 test
 ```
 
+`BANDROWS=1` gives every row its own band instead of five rows sharing one (BANDROWS must divide 20). `SPATIAL=1` builds the [row-and-column network](src/spatial.h), where WIDTH counts filters and `CFLAGS="-DROWF= -DCOLF= -DHID="` set the row, column and hidden sizes (24, 16, 64). `DELTA=1` values candidate landings by their differences from the current board: the same function, faster on the larger shapes, but rounding differs, so a run does not repeat a DELTA=0 run bit for bit.
+
 `DECAY=n` lowers the learning rate linearly from 0.0015 to 3% of that over the last n updates of a run. It is off by default and [recommended](RESULTS.md#learning-rate-decay): the same updates give a stronger player with fewer deaths. Train a fresh run with it, or finish an existing pool that was trained without it:
 
 ```sh
@@ -34,7 +36,7 @@ COMPUTE_INPUT=build-decay EXTEND_FROM=runs-base COMPUTE_OUTPUT=runs-finished pyt
 
 The count is measured back from the final update, so when extending, add at least n updates. Extending a decayed run raises the rate again until its new decay starts.
 
-Use separate build and output directories per configuration. WIDTH controls both filter count and hidden width. CAP sets the horizon encoding. ROLL=1 keeps the playing horizon at CAP while the learning clock counts down. `CFLAGS=-DSYM=2` makes the trainer value every board as the larger of the network's outputs for it and its mirror image, when choosing moves, bootstrapping targets and fitting. Evaluate those networks with SYM=2 too. PLAY_H sets the evaluator horizon, normally 100. RACE_H sets the race length, PLAY_H by default; a longer race plans at most PLAY_H ahead. The input directory needs only the compiled train binary. Make sure to record build flags with each new experiment.
+Use separate build and output directories per configuration. WIDTH controls both filter count and hidden width. CAP sets the horizon encoding. ROLL=1 keeps the playing horizon at CAP while the learning clock counts down. `CFLAGS=-DSYM=2` makes the trainer value every board as the larger of the network's outputs for it and its mirror image, when choosing moves, bootstrapping targets and fitting. Evaluate those networks with SYM=2 too. `SYM=4` instead mirrors each board at random at every training evaluation, and `SYM=5` tosses once per decision so candidate moves share an orientation. Both are untested, and are evaluated with SYM=0 or 2. `CFLAGS=-DEXPECT=1` averages each one-step backup over all seven next pieces, which takes the luck of the piece out of the target at about seven times the move choices per update. Start it from a trained pool with `tools/extend.py`: a from-scratch attempt collapsed. PLAY_H sets the evaluator horizon, normally 100. RACE_H sets the race length, PLAY_H by default; a longer race plans at most PLAY_H ahead. The input directory needs only the compiled train binary. Make sure to record build flags with each new experiment.
 
 ## How Zen works
 

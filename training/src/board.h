@@ -84,6 +84,7 @@ static Board after(const Board *src, int grid, int row, int col) {
 }
 
 #define MAXC 1024
+static int placedOneAction; // landings from the last call reachable by a drop plus at most one action
 // Share placement order between policy logits and materialized afterstates.
 static int placements(const Board *b, int piece, int *pg, int *pr, int *pc, int *h) {
   int rest[2 * 200], nr = 0;
@@ -150,6 +151,7 @@ static int placements(const Board *b, int piece, int *pg, int *pr, int *pc, int 
       pg[i]=GRIDS[slot];pr[i]=row;pc[i]=col;
     }
   }
+  placedOneAction=n;
   // Append new landings after the historical prefix, preserving discovery order.
   for(int i=0;i<extra;i++){
     pg[n]=eg[i];pr[n]=er[i];pc[n++]=ec[i];

@@ -2,11 +2,21 @@
 enum {Streams=64, N=1000};
 #include <time.h>
 static double now(void){struct timespec t;assert(!clock_gettime(CLOCK_MONOTONIC,&t));return t.tv_sec+1e-9*t.tv_nsec;}
-#if SYM!=0 && SYM!=2
-#error "the trainer supports SYM=0 (as seen) and SYM=2 (larger of the board and its mirror image)"
+#if SYM!=0 && SYM!=2 && SYM!=4 && SYM!=5
+#error "trainer: SYM=0 as seen, 2 larger of both orientations, 4 random orientation per evaluation, 5 random orientation per decision, target and sample"
 #endif
-// The network's value of a board, leaving the winning orientation in *b and *c.
+static Pieces coins;static int turned;
+static void toss(void){
+#if SYM==4 || SYM==5
+ turned=uniform(&coins)<.5;
+#endif
+}
+// The network's value of a board, leaving the orientation it used in *b and *c.
 static float evaluate(Board *b,const Net *net,const Table *table,Cache *c){
+#if SYM==4
+ toss();
+#endif
+ if(turned)*b=flipped(*b);
  float v=forward(b,net,table,c);
 #if SYM==2
  Board m=flipped(*b);Cache d;float w=forward(&m,net,table,&d);
@@ -26,12 +36,28 @@ static float forecast(Board b,int n,float *survive){
  assert(isfinite(pred));
  return 1000*pred;
 }
+// DELTA=1 values candidates by their differences from the current board. Same function, faster,
+// but rounding differs, so runs do not match DELTA=0 bit for bit.
+#ifndef DELTA
+#define DELTA 0
+#endif
+#if DELTA && (SYM || SLIDING)
+#error "DELTA supports SYM=0 and SLIDING=0 only"
+#endif
 static Board move(Board b,int piece,int future){
  Board cand[MAXC];int n=choices(&b,piece,cand),best=0;
  if(!n){b.finished=1;return b;}
- float top=-INFINITY;
+ float top=-INFINITY;toss();
+#if DELTA
+ Base base;Cache scratch;
+ if(future){b.horizon=future;prepare(&b,&s.target,&slow,&base,&scratch);}
+#endif
  for(int i=0;i<n;i++){
+#if DELTA
+  float v=cand[i].score-b.score+(future?1000*nearby(&base,cand+i,&s.target,&slow):0);
+#else
   float v=cand[i].score-b.score+forecast(cand[i],future,NULL);
+#endif
   if(v>top){best=i;top=v;}
  }
  return cand[best];
@@ -44,6 +70,35 @@ static Pieces donors;
 static int cursor,phase[Streams];
 static long long train_deaths,empty_visits;
 static int points,quads,heights;
+// EXPECT=1 averages each one-step backup over all seven next pieces instead of using the one drawn,
+// about seven times the move choices per update. The trace carries those averaged corrections:
+// target_i = E[backup_i] + 7/8 * (target_k - value_k), k the same slot's next decision.
+#ifndef EXPECT
+#define EXPECT 0
+#endif
+#if EXPECT
+static float expected(Board b,float *alive){
+ int left=b.horizon-1;float sum=0,live=0;
+ for(int q=0;q<7;q++){
+  Board a=move(b,q,(ROLL?CAP:b.horizon)-1);
+  float p=!a.finished,v=0;
+  if(!a.finished&&left){toss();v=forecast(a,left,&p);}
+  sum+=a.score-b.score+v;live+=p;
+ }
+ *alive=live/7;return sum*.001f/7;
+}
+static void averagedTargets(const int *death){
+ static float V[N],P[N];
+ for(int i=N-1;i>=0;i--){
+  int left=buf[i].b.horizon-1,k=i+Streams;
+  float p,y=expected(buf[i].b,&p);
+  toss();V[i]=forecast(buf[i].b,left+1,&P[i])*.001f;
+  if(!death[i]&&left&&k<N){y+=.875f*(buf[k].y-V[k]);p+=.875f*(buf[k].alive-P[k]);}
+  buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
+  assert(isfinite(y));
+ }
+}
+#endif
 static void collect(void){
  points=quads=heights=0;
  int reward[N],death[N],first=cursor;
@@ -66,13 +121,17 @@ static void collect(void){
   a.score=a.linesCleared=a.tetrises=0;
   live[j]=a;
  }
+#if EXPECT
+ averagedTargets(death);
+ return;
+#endif
  for(int i=N-1;i>=0;i--){
   int left=buf[i].b.horizon-1;
   float y=reward[i]*.001f,p=!death[i];
   if(!death[i]&&left){
    int k=i+Streams;
    Board next=k<N?buf[k].b:live[(first+i)%Streams];
-   float v=forecast(next,left,&p)*.001f;
+   toss();float v=forecast(next,left,&p)*.001f;
    if(k<N){
     assert(next.horizon==left);
     v=.125f*v+.875f*buf[k].y;
@@ -93,7 +152,7 @@ static void train(void){
   for(int i=0;i<N;i+=100){
    Table dt={0};Net g={0};
    for(int j=i;j<i+100;j++){
-    Example *e=buf+j;Cache c;Board b=e->b;float y=evaluate(&b,&s.net,&online,&c);
+    Example *e=buf+j;Cache c;Board b=e->b;toss();float y=evaluate(&b,&s.net,&online,&c);
     back(&c,y-e->y,e->alive,&g,&dt,&b);
    }
    kernelGradient(&g,&dt);update(&g);
@@ -103,14 +162,18 @@ static void train(void){
 }
 static void init(unsigned seed){
  initTables();initBasis();
- donors.state=seed^0xa3cf7125u;
+ donors.state=seed^0xa3cf7125u;coins.state=seed^0x5be1a96du;
  for(int i=0;i<Streams;i++)phase[i]=CAP-i*CAP/Streams;
  Pieces gen={seed};shuffle.state=seed^0xd7b82ae1u;
  for(int i=0;i<Streams;i++)stream[i].state=seed+11111111u*(i+1);
+#if SPATIAL
+ initNet(&s.net,&gen);
+#else
  for(int j=0;j<H;j++){
   for(int k=0;k<10;k++)s.net.kernel[k][j]=.7*(uniform(&gen)-.5);
   for(int k=0;k<F;k++)s.net.dense[k][j]=.3*(uniform(&gen)-.5);
   s.net.out[j]=.1*(uniform(&gen)-.5);
  }
+#endif
  s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
 }

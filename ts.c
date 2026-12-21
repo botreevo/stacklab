@@ -65,11 +65,20 @@ static int bitLength(uint32_t v) { return v ? 32 - __builtin_clz(v) : 0; }
 static int getCell(const Board *b, int i, int j) { return (b->rows[i] >> (9 - j)) & 1; }
 static void flip(Board *b, int i, int j) { b->rows[i] ^= 1 << (9 - j); b->cols[j] ^= 1u << (19 - i); }
 #ifdef RACE
-#define LINES (4 * RACE / 10)  // the most lines the pieces can clear
+// Lines left starts at 130 from 325 pieces up, so it stays in the range the networks know. LEFTOVER is the cells
+// expected to stay on the board at the end; clearing more than that leaves the input at 1 until the race ends.
+#ifndef LEFTOVER
+#define LEFTOVER (4 * RACE > 1300 ? 4 * RACE - 1300 : 0)
+#endif
+#define LINES ((4 * RACE - LEFTOVER) / 10)
 #else
 #define LINES 130
 #endif
+#ifdef RACE
+static int linesRemaining(const Board *b) { int r = b->linesMax - b->linesCleared; return r > 1 ? r : 1; }
+#else
 static int linesRemaining(const Board *b) { int r = b->linesMax - b->linesCleared; return r > 0 ? r : 0; }
+#endif
 static inline int maxHeight(const Board *b) { int h = 0; for (int j = 0; j < 10; j++) { int x = bitLength(b->cols[j]); if (x > h) h = x; } return h; }
 
 static int solid(const Board *b, int i, int j) {
@@ -114,7 +123,9 @@ static void clearLines(Board *b) {
   b->score += LINE_SCORES[n];
   if (n == 4) b->tetrises++;
   b->linesCleared += n;
+#ifndef RACE
   if (b->linesCleared >= b->linesMax) b->finished = 1;
+#endif
 }
 static Board after(const Board *src, int grid, int row, int col) {
   Board b = *src;

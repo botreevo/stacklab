@@ -1,15 +1,23 @@
 #include "zen.c"
+// DECAY=n lowers the learning rate linearly to 3% of its base over a run's last n updates.
+#ifndef DECAY
+#define DECAY 0
+#endif
+static float rateAt(int r,int rounds){
+ int late=r-(rounds-DECAY);
+ return DECAY && late>0?baseRate*(1-.97f*late/(float)(DECAY?DECAY:1)):baseRate;
+}
 int main(int argc,char**argv){
  if(argc==2 && strcmp(argv[1],"--config")==0){
-   printf("{\"width\":%d,\"cap\":%d,\"rolling\":%d,\"sliding\":%d,\"model_bytes\":%zu}\n",
-          WIDTH,CAP,ROLL,SLIDING,sizeof(Net));
+   printf("{\"width\":%d,\"cap\":%d,\"rolling\":%d,\"sliding\":%d,\"decay\":%d,\"model_bytes\":%zu}\n",
+          WIDTH,CAP,ROLL,SLIDING,DECAY,sizeof(Net));
    return 0;
  }
  // train SEED ROUNDS, or train --resume STATE ROUNDS to continue a finished run to ROUNDS
  // updates in total. Resuming appends to the run's training.csv, which must be in the working
  // directory, and continues its elapsed time and cumulative counters.
  int resume=argc==4 && strcmp(argv[1],"--resume")==0;
- assert(argc==3 || resume);int rounds=atoi(argv[resume?3:2]),done=0;assert(rounds>0&&rounds%4==0);
+ assert(argc==3 || resume);int rounds=atoi(argv[resume?3:2]),done=0;assert(rounds>0&&rounds%4==0&&rounds>=DECAY);
  double start=now();int stalled=0;
  if(resume){
   initTables();initBasis();
@@ -33,6 +41,7 @@ int main(int argc,char**argv){
  if(!resume)fprintf(logfile,"update,seconds,points,topouts,tetrises,height_sum,empty_visits\n");
  for(int r=done+1;r<=rounds;r++){
   long long before=train_deaths;
+  learningRate=rateAt(r,rounds);
   train();
   stalled=train_deaths-before==N?stalled+1:0;
   if(stalled>=100){printf("collapsed,%d\n",r);return 42;}

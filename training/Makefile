@@ -4,8 +4,9 @@ WIDTH ?= 32
 CAP ?= 100
 ROLL ?= 0
 SLIDING ?= 0
+DECAY ?= 0
 BUILD ?= build
-FLAGS = -std=gnu11 -O3 -march=$(ARCH) -fopenmp-simd -Isrc -DWIDTH=$(WIDTH) -DCAP=$(CAP) -DROLL=$(ROLL) -DSLIDING=$(SLIDING) $(CFLAGS)
+FLAGS = -std=gnu11 -O3 -march=$(ARCH) -fopenmp-simd -Isrc -DWIDTH=$(WIDTH) -DCAP=$(CAP) -DROLL=$(ROLL) -DSLIDING=$(SLIDING) -DDECAY=$(DECAY) $(CFLAGS)
 .PHONY: all test clean FORCE
 all: $(BUILD)/train $(BUILD)/eval
 $(BUILD):

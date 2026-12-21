@@ -52,6 +52,27 @@ Means over each 1,000-update window, with the SD in brackets. [Per-seed data](re
 - Width 16 matches width 32 and width 64 at 68k, at 0.53× and 0.2× of their cost. Its seeds are the closest together.
 - Width 8 recovers from its mid-run dip and is still climbing, but it remains about 160 points below the other widths.
 
+## Learning-rate decay
+
+Eight width-16 horizon-100 networks were trained for 16,000 updates, then each was continued several ways from the same saved state. Frozen networks, blocks 0–3 (80,000 continuous pieces and 1,024 races each), the same streams for every network. ± is the standard error over seeds. [Per-block data](results/decay-w16.csv).
+
+| Setup | Continuous points/100 | 100-piece race | Deaths per million | Added seconds per run |
+|---|---:|---:|---:|---:|
+| 16k updates | 6,611 ± 68 | 6,047 ± 101 | 975 | |
+| + 6k, constant rate | 6,650 ± 60 | 6,054 ± 78 | 875 | 108 |
+| **+ 6k, decaying rate** | **6,776 ± 47** | **6,201 ± 84** | **561** | 108 |
+| + 3k, seven-piece targets | 6,796 ± 57 | 6,226 ± 91 | 683 | 221 |
+| + 3k, seven-piece targets and decay | 6,786 ± 62 | 6,228 ± 96 | 595 | 281 |
+| Per-column features, 16k from scratch | 6,754 ± 63 | 5,995 ± 88 | 861 | |
+| Per-column features, + 6k decaying rate | 6,826 ± 79 | 6,192 ± 83 | 634 | 160 |
+
+- **Decay helps at no cost.** Against the same updates at a constant rate, paired by seed: +147 ± 46 in races and +126 ± 58 in continuous play, with a third fewer deaths. Fresh blocks 4–7 gave +143 ± 40 and +132 ± 58 for the same networks. Part of the plateau is therefore noise from a rate that never falls. Not yet tested on new seeds, at width 32, at other horizons or with other decay lengths.
+- **Training score hides it.** Over the final 1,000 updates it reads 6,452 with decay against 6,409 without.
+- **Seven-piece targets** replace each one-step backup by its mean over all seven pieces and keep the λ = 0.875 trace of those corrections. They gain about as much as decay and add nothing to it (+27 ± 52 in races), so both seem to remove the same noise. Decay takes half the time. One from-scratch attempt with these targets collapsed. A much longer run is untested.
+- **Per-column features** add each filter's sum over each column to the hidden layer's input. With decay on both sides they make no difference (−9 ± 70 in races, +49 ± 83 continuous). One architecture at one training length does not settle whether position matters.
+
+Build with `DECAY=6000` ([usage](README.md#build-and-run)). The two variants are not in this branch.
+
 ## Horizon 500 at width 16
 
 | Countdown horizon | Seeds | Final 1,000 updates | SD | SE | Range | Top-outs per final 1,000 updates | Collapse retries | Update to 5,000 (median) | Seconds per run |

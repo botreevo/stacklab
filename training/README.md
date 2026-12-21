@@ -24,6 +24,16 @@ python3 tools/curves.py runs-base runs-slide --updates --output sample-efficienc
 make BUILD=build-long ROLL=1 CAP=500 CFLAGS=-DPLAY_H=500 test
 ```
 
+`DECAY=n` lowers the learning rate linearly from 0.0015 to 3% of that over the last n updates of a run. It is off by default and [recommended](RESULTS.md#learning-rate-decay): the same updates give a stronger player with fewer deaths. Train a fresh run with it, or finish an existing pool that was trained without it:
+
+```sh
+make ARCH=native DECAY=6000 BUILD=build-decay all
+COMPUTE_INPUT=build-decay COMPUTE_OUTPUT=runs-decay python3 tools/pool.py 16 22000
+COMPUTE_INPUT=build-decay EXTEND_FROM=runs-base COMPUTE_OUTPUT=runs-finished python3 tools/extend.py 23000
+```
+
+The count is measured back from the final update, so when extending, add at least n updates. Extending a decayed run raises the rate again until its new decay starts.
+
 Use separate build and output directories per configuration. WIDTH controls both filter count and hidden width. CAP sets the horizon encoding. ROLL=1 keeps the playing horizon at CAP while the learning clock counts down. PLAY_H sets the evaluator horizon, normally 100. RACE_H sets the race length, PLAY_H by default; a longer race plans at most PLAY_H ahead. The input directory needs only the compiled train binary. Make sure to record build flags with each new experiment.
 
 ## How Zen works

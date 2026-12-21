@@ -9,6 +9,8 @@ typedef struct {float kernel[10][H],dense[F][H],out[H],win[H+1];} Net;
 typedef struct {float x[F],h[H];} Cache;
 typedef struct {float t[Patterns][H];} Table;
 static struct {Net net,target,m,v;} s;
+static const float baseRate=.0015f;
+static float learningRate=.0015f;
 static Table online,slow;
 static float basis[CAP+1][16];
 static void initBasis(void){
@@ -131,7 +133,7 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
 static void step(float *x, float *m, float *v, float d) {
   *m = .9f * *m + .1f * d;
   *v = .999f * *v + .001f * d * d;
-  *x -= .0015f * *m / (sqrtf(*v) + 1e-6f);
+  *x -= learningRate * *m / (sqrtf(*v) + 1e-6f);
 }
 // Accumulate gradients by patch before differentiating the shared filters.
 static void kernelGradient(Net *g, const Table *dt) {

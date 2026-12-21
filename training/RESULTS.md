@@ -48,6 +48,26 @@ make ARCH=native GENERATOR=../../turbostack-gen BUILD=build-gen build-gen/race
 build-gen/race 0 3 run1-gen11900.weights > races.csv
 ```
 
+## Continuing the generator network on 325-piece races
+
+500 more generations on 325-piece races gave no clear gain, and made the networks worse at 340 pieces. The 340-piece loss is mostly a mismatch between training and test, not a general loss of strength.
+
+Both from-scratch generator networks were continued with the second-phase recipe (seven-piece targets, 20 games a generation), once at a constant learning rate of 0.001 and once with it falling to 3% over the run. One training seed each. Greedy, one-action landings, blocks 0–3, 1,024 races. "Change" is paired against the network each run started from.
+
+| network | 325 pieces | change | topped out | 340 pieces | change | topped out |
+|---|---|---|---|---|---|---|
+| run 1 | 25,840 ± 133 | | 5.1% | 27,086 ± 140 | | 7.7% |
+| + constant | 25,694 ± 139 | −146 ± 164 | 17.4% | 26,248 ± 143 | −839 ± 170 | 69.3% |
+| + decay | 25,672 ± 127 | −167 ± 163 | 20.7% | 26,174 ± 131 | −912 ± 173 | 67.2% |
+| run 2 | 25,328 ± 151 | | 8.5% | 26,520 ± 160 | | 13.8% |
+| + constant | 25,463 ± 148 | +136 ± 183 | 17.9% | 25,829 ± 151 | −691 ± 191 | 70.0% |
+| + decay | 25,766 ± 126 | +439 ± 174 | 12.3% | 26,446 ± 131 | −74 ± 185 | 56.5% |
+
+- **At 325,** only run 2 with decay is ahead, by 2.5 standard errors. It is the best of four comparisons on development blocks, so it needs confirming.
+- **Decay against constant** at 325: −21 ± 170 from run 1, +303 ± 169 from run 2. Not settled.
+- **Why 340 suffers:** the extra deaths come at the end. Of 710 deaths for run 1 + constant, 44 are before piece 300 (39 for run 1 itself) and 550 are after piece 325. At 340 pieces the lines-left input assumes 60 cells stay on the board, so with the same board and input a network trained at 325 would conclude the race ends 15 pieces sooner than it does. Stacking to the top costs little when the race is about to end, and these networks appear to have learned that.
+- **So a network trained on races should be trained with the length and lines-left mapping it will be tested on.** Continuations on 340-piece races with the benchmark's mapping are the next step.
+
 ## Fitted values: exact answers at 1–4 pieces
 
 Does backward induction on a fixed board population work, and which shape fits exact values? One network per number of pieces left, n. Its label for a board is the mean over the seven pieces of the best placement's points plus the network for n − 1 on the board that leaves. Labels search every placement and contain no piece luck. The true optimum for up to four pieces comes from exhaustive search (`fitted/exact.c`), so errors are measured, not estimated.

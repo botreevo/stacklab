@@ -1,0 +1,11 @@
+c3x64/bands/d64 seed 1, 14081 weights, 1 threads
+step 2000 69s centred 253.1 level 406.6 regret 66.16 | race 21640 +- 411 topped 0.215 tetrises 15.6 (8s)
+step 4000 130s centred 310.7 level 388.9 regret 24.60 | race 20962 +- 439 topped 0.258 tetrises 15.1 (8s)
+step 6000 193s centred 306.9 level 367.6 regret 22.12 | race 22849 +- 340 topped 0.152 tetrises 16.5 (8s)
+step 8000 252s centred 300.5 level 332.6 regret 21.40 | race 22119 +- 439 topped 0.227 tetrises 16.1 (7s)
+step 10000 318s centred 295.4 level 312.4 regret 20.63 | race 23401 +- 346 topped 0.141 tetrises 17.1 (10s)
+step 12000 397s centred 292.3 level 292.3 regret 20.13 | race 22941 +- 396 topped 0.207 tetrises 16.7 (11s)
+step 14000 489s centred 288.1 level 281.2 regret 19.11 | race 23215 +- 348 topped 0.148 tetrises 16.9 (8s)
+step 16000 552s centred 278.1 level 250.0 regret 18.32 | race 22776 +- 422 topped 0.254 tetrises 16.8 (7s)
+step 18000 617s centred 277.0 level 244.4 regret 18.23 | race 23378 +- 386 topped 0.164 tetrises 17.1 (8s)
+step 20000 676s centred 268.6 level 232.8 regret 18.09 | race 23263 +- 180 topped 0.150 tetrises 17.0 (31s)

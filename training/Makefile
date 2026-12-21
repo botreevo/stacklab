@@ -55,3 +55,12 @@ ifdef GENERATOR
 else
 	$(CC) $(FLAGS) $< -lm -o $@
 endif
+
+# Fit students to turbostack-gen's network. GENERATOR=<turbostack-gen checkout>
+FIT = -std=gnu11 -O3 -march=$(ARCH) -ffast-math -fno-finite-math-only -fopenmp $(CFLAGS)
+.PHONY: distil
+distil: | $(BUILD)
+	$(CC) $(FIT) -w -c $(GENERATOR)/value.c -o $(BUILD)/value-fit.o
+	$(CC) $(FIT) fitted/distil.c $(BUILD)/value-fit.o -lm -o $(BUILD)/distil
+	$(CC) $(FIT) fitted/test_distil.c $(BUILD)/value-fit.o -lm -o $(BUILD)/test-distil
+	for s in c3x32/bands/d32 c3x16/r24c16/d64 c4x16,c4x8/flat/d64d32 /flat/d128d64; do $(BUILD)/test-distil $$s || exit 1; done

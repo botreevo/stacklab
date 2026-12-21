@@ -1,0 +1,11 @@
+c3x16/r24c16/d64 seed 2, 42313 weights, 1 threads
+step 2000 98s centred 181.1 level 294.0 regret 33.24 | race 22370 +- 403 topped 0.203 tetrises 16.4 (15s)
+step 4000 213s centred 218.9 level 275.0 regret 15.38 | race 24716 +- 266 topped 0.102 tetrises 18.3 (17s)
+step 6000 335s centred 204.7 level 247.0 regret 13.24 | race 24632 +- 351 topped 0.156 tetrises 18.4 (18s)
+step 8000 445s centred 187.5 level 214.8 regret 11.49 | race 24959 +- 303 topped 0.121 tetrises 18.6 (15s)
+step 10000 554s centred 183.3 level 184.3 regret 10.37 | race 25711 +- 314 topped 0.098 tetrises 19.3 (22s)
+step 12000 699s centred 172.6 level 169.5 regret 9.46 | race 25603 +- 340 topped 0.125 tetrises 19.3 (24s)
+step 14000 819s centred 166.4 level 149.4 regret 8.63 | race 25097 +- 373 topped 0.129 tetrises 18.9 (18s)
+step 16000 925s centred 161.7 level 133.7 regret 8.18 | race 25914 +- 326 topped 0.105 tetrises 19.6 (16s)
+step 18000 1026s centred 157.8 level 127.9 regret 8.00 | race 25577 +- 314 topped 0.125 tetrises 19.3 (15s)
+step 20000 1130s centred 155.7 level 127.3 regret 7.73 | race 26019 +- 143 topped 0.074 tetrises 19.6 (60s)

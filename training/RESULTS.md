@@ -84,6 +84,30 @@ python3 fitted/score.py position-1-all baseline-38
 
 `fitted/baseline.py` checks the port of the band shape against `src/net.h` (within 0.01 points). Needs NumPy and PyTorch.
 
+## Fitted values: students of the generator network
+
+Can each shape copy strong play? Students learn the from-scratch generator's (run 1) value of every reachable landing, then play 340-piece races greedily. Boards are fresh at every step: a quarter from the teacher's play, a quarter from the teacher with 5% random moves, half from the student's own play. The loss is centred within each decision, with a small weight on the level, and landings near the teacher's best count most.
+
+| Player | Weights | Points | Against the teacher | Training, one core |
+|---|---:|---:|---:|---:|
+| Teacher, run 1 | 51,000 | 27,158 ± 140 | | about 22 core-hours |
+| Rows and columns, seed 1 | 42,313 | 26,262 ± 143 | −896 ± 176 | 19 min |
+| Rows and columns, seed 2 | 42,313 | 26,019 ± 143 | −1,138 ± 171 | 19 min |
+| Bands, 64 channels, dense 64 | 14,081 | 23,263 ± 180 | −3,894 ± 207 | 11 min |
+| Bands, width 32, seed 2 | 3,969 | 22,096 ± 180 | −5,062 ± 212 | 11 min |
+| Bands, width 32, seed 1 | 3,969 | 21,193 ± 194 | −5,964 ± 224 | 11 min |
+
+Blocks 0–3, the same 1,024 races for every player. All students: 20,000 steps of 64 decisions. Times include progress races and shared a busy machine, and the first half of the band runs used slower code. [Curves, races and weights](results/fitted/teacher).
+
+- **Rows and columns copy the teacher far better:** 4,496 ± 150 points above bands at width 32, averaging both seeds of each (± is over races, not seeds).
+- **This ranks shapes. It does not show their ceilings.** Zen 3 reports band networks at about 23,470 after self-play with seven-piece targets (blocks 16–19), above these band students. A small student can spend its capacity on parts of the teacher's values that its own play doesn't need. So targets matter as well as shape, and this experiment doesn't divide the gap between them.
+- **It is not a from-scratch result.** The students' labels come from a network that took 22 core-hours to train.
+
+```sh
+make ARCH=native CFLAGS=-mprefer-vector-width=512 GENERATOR=../../turbostack-gen distil   # also checks the gradients
+OMP_NUM_THREADS=1 build/distil c3x16/r24c16/d64 1 20000 run1-gen11900.weights student.bin
+```
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |

@@ -2,6 +2,21 @@
 
 The primary metrics are points per 100 drops under continuous play and total points in a 100-piece countdown race. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
 
+## The 340-piece benchmark
+
+The benchmark is 340 pieces from here on, chosen by Andrew to be close to a real 130-line game. Greedy races from empty, blocks 0–3 (1,024 races, the same pieces for every player), differences paired. [Per-race data](results/race-340.csv). The 325-piece results are in the next section.
+
+| Player | Points | Against run 1 | Tetrises | Topped out |
+|---|---:|---:|---:|---:|
+| Generator, dist5 (descends from v10) | 26,967 ± 168 | +79 ± 199 | 20.7 | 8.8% |
+| Generator, from scratch, run 1 | 26,888 ± 143 | | 20.5 | 4.9% |
+| Generator, from scratch, run 2 | 26,419 ± 163 | −469 ± 188 | 20.2 | 10.1% |
+| Zen, width-32 run 22, SYM=2 | 22,052 ± 183 | −4,837 ± 213 | 16.0 | 27.1% |
+| Zen, width-16 run 16, SYM=2 | 21,862 ± 163 | −5,026 ± 187 | 15.7 | 28.0% |
+
+- The extra 15 pieces add about 1,000 points and leave the picture unchanged.
+- The generator was trained on at most 130 lines left, and a 340-piece race starts at 136 by the harness's count. Capping that input at 130 changes nothing (−132 ± 175), so it is left uncapped.
+
 ## The 325-piece benchmark, Zen against the generator network
 
 Greedy races of 325 pieces from empty on Zen's rules, blocks 0–3 (1,024 races, the same pieces for every player). ± is the standard error over races. Time is one core of a 2.1 GHz AVX-512 Xeon with four players running at once. [Per-race data](results/race-325.csv).

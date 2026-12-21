@@ -3,7 +3,7 @@
 // usage: race FIRST_BLOCK LAST_BLOCK model [model ...]; 256 races a block, RACE_H pieces each.
 #define ONLYVAL
 #ifndef RACE_H
-#define RACE_H 325
+#define RACE_H 340
 #endif
 #ifndef PLAY_H // plan to the end of the race, or as far as the model was trained
 #if CAP<RACE_H

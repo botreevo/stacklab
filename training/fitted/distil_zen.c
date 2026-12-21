@@ -1,0 +1,58 @@
+// Fit the Zen trainer's own network to the generator's values, with distil.c's boards and loss, so
+// that self-play can carry on from it. Build with the trainer's flags (SPATIAL=1 WIDTH=16 CAP=340).
+// usage: distil_zen SEED STEPS TEACHER.weights OUT_DIR
+// Writes model.bin for eval and race, and a state.bin and training.csv for `train --resume state.bin ROUNDS`.
+#include "../src/zen.c"
+#ifndef RACE_H
+#define RACE_H CAP
+#endif
+int gen_load(const char *); float gen_value(const uint32_t *,const uint16_t *,int);
+enum { Decisions=64, Slots=4096, LEFTOVER=4*RACE_H>1300?4*RACE_H-1300:0 };
+static float teach(const Board *b,int n){ // pieces left to lines left as in src/race.c
+  if(b->finished||!n) return 0;
+  int c=4*n-LEFTOVER; for(int i=0;i<20;i++) c+=__builtin_popcount(b->rows[i]);
+  c/=10; return .001f*gen_value(b->cols,b->rows,c>130?130:c<1?1:c);
+}
+typedef struct { Board b; int n; Pieces p; int by; } Slot; // by: 0 teacher, 1 teacher with random moves, 2 and 3 student
+int main(int argc,char **argv){
+  assert(argc==5); unsigned seed=atoi(argv[1]); int steps=atoi(argv[2]); init(seed); assert(gen_load(argv[3]));
+  // Hidden unit 0 starts as pieces left, worth about 27,500 over a race, so the level needn't be learned.
+  for(int i=0;i<=F-1;i++) s.net.dense[i][0]=0;
+  for(int i=0;i<=D;i++) s.net.residual[i][0]=0;
+  for(int j=0;j<D;j++) s.net.residual[0][j]=0;
+  s.net.dense[Spatial+14][0]=5; s.net.out[0]=5.5f*CAP/340; build(&s.net,&online);
+  static Slot slot[Slots]; Pieces g={seed*7919u+17}; double t0=now(),lc=0,ll=0,lr=0; long count=0;
+  for(int i=0;i<Slots;i++) slot[i]=(Slot){.n=1+(int)(uniform(&g)*RACE_H),.p={seed*100003u+7*i+1},.by=i%4};
+  static Net grad; static Table dt; static Cache c[200];
+  for(int step=1;step<=steps;step++){
+    memset(&grad,0,sizeof grad); memset(&dt,0,sizeof dt);
+    for(int j=0;j<Decisions;j++){
+      Slot *z=slot+((long)step*Decisions+j*61)%Slots; Pieces *p=&z->p; Board a[MAXC]; float y[200],e[200],w[200];
+      int n=choices(&z->b,nextPiece(p),a),bt=0,bs=0; float ut=-INFINITY,us=-INFINITY,ub=0; double W=0,mean=0; assert(n<=200);
+      for(int i=0;i<n;i++){
+        float r=.001f*(a[i].score-z->b.score); y[i]=e[i]=w[i]=0;
+        if(!a[i].finished&&z->n>1){ a[i].horizon=z->n-1; y[i]=teach(a+i,z->n-1); e[i]=forward(a+i,&s.net,&online,c+i)-y[i]; w[i]=1; }
+        float u=r+y[i]; if(u>ut){ ut=u; bt=i; } if(u+e[i]>us){ us=u+e[i]; bs=i; ub=u; }
+      }
+      for(int i=0;i<n;i++) if(w[i]>0){ w[i]=.05f+expf((.001f*(a[i].score-z->b.score)+y[i]-ut)/.3f); W+=w[i]; mean+=w[i]*e[i]; }
+      if(W>0){ mean/=W; ll+=mean*mean; for(int i=0;i<n;i++) if(w[i]>0){
+        float d=e[i]-mean,keep=w[i]>.25f?1:w[i]/.25f; lc+=w[i]/W*d*d;
+        // The survival head has no teacher: passing its own output as the label leaves it alone.
+        if(uniform(p)<keep) back(c+i,(float)(w[i]/W*(d+.1*mean)/Decisions/keep),probability(&s.net,c+i),&grad,&dt,a+i); } }
+      if(n){ lr+=ut-ub; count++; }
+      int k=z->by>=2?bs:bt; if(z->by==1&&uniform(p)<.05) k=(int)(uniform(p)*n);
+      if(!n||a[k].finished||--z->n==0){ z->b=(Board){0}; z->n=RACE_H; } else z->b=a[k];
+    }
+    kernelGradient(&grad,&dt);
+    learningRate=.002f*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));
+    update(&grad);
+    if(step%(steps/10)==0){ printf("step %d %.0fs centred %.1f level %.1f regret %.2f\n",step,now()-t0,1000*sqrt(lc/count),1000*sqrt(ll/count),1000*lr/count); fflush(stdout); lc=ll=lr=count=0; }
+  }
+  s.target=s.net; build(&s.target,&slow); char name[512]; FILE *f; int rounds=0;
+  snprintf(name,sizeof name,"%s/model.bin",argv[4]); f=fopen(name,"wb"); assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1); fclose(f);
+  // Same order as src/pool.c, with fresh boards and no updates done.
+  snprintf(name,sizeof name,"%s/state.bin",argv[4]); f=fopen(name,"wb"); assert(f);
+  assert(fwrite(&s,sizeof s,1,f)==1&&fwrite(live,sizeof live,1,f)==1&&fwrite(stream,sizeof stream,1,f)==1&&fwrite(&shuffle,sizeof shuffle,1,f)==1&&
+    fwrite(&donors,sizeof donors,1,f)==1&&fwrite(phase,sizeof phase,1,f)==1&&fwrite(&cursor,sizeof cursor,1,f)==1&&fwrite(&rounds,sizeof rounds,1,f)==1); fclose(f);
+  snprintf(name,sizeof name,"%s/training.csv",argv[4]); f=fopen(name,"w"); fprintf(f,"update,seconds,points,topouts,tetrises,height_sum,empty_visits\n"); fclose(f);
+}

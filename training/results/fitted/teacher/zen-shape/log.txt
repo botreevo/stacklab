@@ -1,0 +1,10 @@
+step 2000 79s centred 150.0 level 213.1 regret 17.48
+step 4000 154s centred 189.7 level 250.1 regret 15.51
+step 6000 227s centred 167.0 level 204.4 regret 11.49
+step 8000 299s centred 148.7 level 173.0 regret 8.94
+step 10000 370s centred 140.8 level 156.6 regret 7.80
+step 12000 441s centred 131.4 level 135.5 regret 6.69
+step 14000 512s centred 122.1 level 115.8 regret 5.89
+step 16000 583s centred 115.5 level 99.0 regret 5.60
+step 18000 655s centred 112.1 level 91.2 regret 5.13
+step 20000 726s centred 113.5 level 86.6 regret 5.09

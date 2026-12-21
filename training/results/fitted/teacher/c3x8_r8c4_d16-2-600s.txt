@@ -1,0 +1,5 @@
+c3x8/r8c4/d16 seed 2, 4061 weights, 1 threads
+step 5570 152s centred 307.2 level 444.0 regret 50.28 | race 17464 +- 401 topped 0.426 tetrises 11.7, 151 us/move, 27 ms/step
+step 11249 316s centred 277.7 level 332.0 regret 28.34 | race 21891 +- 348 topped 0.273 tetrises 15.8, 148 us/move, 27 ms/step
+step 16980 480s centred 248.1 level 247.4 regret 23.12 | race 22206 +- 339 topped 0.199 tetrises 16.0, 147 us/move, 27 ms/step
+step 22686 644s centred 235.0 level 206.4 regret 21.49 | race 21792 +- 170 topped 0.197 tetrises 15.5, 148 us/move, 26 ms/step

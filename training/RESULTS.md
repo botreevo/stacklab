@@ -88,20 +88,34 @@ python3 fitted/score.py position-1-all baseline-38
 
 Can each shape copy strong play? Students learn the from-scratch generator's (run 1) value of every reachable landing, then play 340-piece races greedily. Boards are fresh at every step: a quarter from the teacher's play, a quarter from the teacher with 5% random moves, half from the student's own play. The loss is centred within each decision, with a small weight on the level, and landings near the teacher's best count most.
 
-| Player | Weights | Points | Against the teacher | Training, one core |
-|---|---:|---:|---:|---:|
+| Player | Weights | Points, by seed | Against the teacher | Training |
+|---|---:|---:|---:|---|
 | Teacher, run 1 | 51,000 | 27,158 ± 140 | | about 22 core-hours |
-| Rows and columns, seed 1 | 42,313 | 26,262 ± 143 | −896 ± 176 | 19 min |
-| Rows and columns, seed 2 | 42,313 | 26,019 ± 143 | −1,138 ± 171 | 19 min |
-| Bands, 64 channels, dense 64 | 14,081 | 23,263 ± 180 | −3,894 ± 207 | 11 min |
-| Bands, width 32, seed 2 | 3,969 | 22,096 ± 180 | −5,062 ± 212 | 11 min |
-| Bands, width 32, seed 1 | 3,969 | 21,193 ± 194 | −5,964 ± 224 | 11 min |
+| **About 40,000 weights** | | | | |
+| Zen's own row-and-column shape (`SPATIAL=1`, `CAP=340`) | 51,898 | 26,256 ± 157 | −902 ± 190 | 20,000 steps |
+| Rows and columns, `c3x16/r24c16/d64` | 42,313 | 26,262, 26,019 | −896, −1,138 | 20,000 steps |
+| Bands, `c3x64/bands/d192` | 40,961 | 23,900, 24,387 | −3,258, −2,770 | 600 CPU-seconds |
+| Sums per row, `c3x32/sums/d64` | 32,193 | 24,419 | −2,739 | 20,000 steps |
+| **About 14,000 weights** | | | | |
+| Bands, `c3x64/bands/d64` | 14,081 | 23,263 | −3,894 | 20,000 steps |
+| **About 4,000 weights** | | | | |
+| Bands, `c3x32/bands/d32` | 3,969 | 21,193, 22,096 | −5,964, −5,062 | 20,000 steps |
+| The same, trained longer | 3,969 | 22,716 | −4,441 | 60,000 steps |
+| Rows and columns, `c3x8/r8c4/d16` | 4,061 | 21,211, 21,792 | −5,946, −5,365 | 600 CPU-seconds |
 
-Blocks 0–3, the same 1,024 races for every player. All students: 20,000 steps of 64 decisions. Times include progress races and shared a busy machine, and the first half of the band runs used slower code. [Curves, races and weights](results/fitted/teacher).
+Blocks 0–3, the same 1,024 races for every player. Standard errors are 140–195 for scores and 170–225 for paired differences. Each step is 64 decisions. 20,000 steps took 11 minutes for the small band networks and 19 for rows and columns, on a busy machine and including progress races. [Curves, races and weights](results/fitted/teacher).
 
-- **Rows and columns copy the teacher far better:** 4,496 ± 150 points above bands at width 32, averaging both seeds of each (± is over races, not seeds).
-- **This ranks shapes. It does not show their ceilings.** Zen 3 reports band networks at about 23,470 after self-play with seven-piece targets (blocks 16–19), above these band students. A small student can spend its capacity on parts of the teacher's values that its own play doesn't need. So targets matter as well as shape, and this experiment doesn't divide the gap between them.
+- **Size matters as much as shape.** Knowing rows and columns makes no measurable difference at 4,000 weights. At about 40,000 it is worth roughly 2,000 points (two seeds each, 18,400 steps for bands against 20,000). An earlier version of this section compared only a large row-and-column network with small band ones, a gap of 4,500 points, without separating the two causes.
+- **Longer training helps small band networks a little:** three times the steps gained 1,523 on seed 1.
+- **This ranks shapes. It does not show their ceilings.** Zen 3 reports width-32 band networks at about 23,470 after self-play with seven-piece targets (blocks 16–19), above every width-32 band student here. A small student can spend its capacity on parts of the teacher's values that its own play doesn't need. So targets matter too, and this experiment doesn't divide the gap between them.
 - **It is not a from-scratch result.** The students' labels come from a network that took 22 core-hours to train.
+
+**To continue the Zen-shaped student in self-play,** [`zen-shape`](results/fitted/teacher/zen-shape) has `model.bin` for `eval` and `race`, and a `state.bin` with fresh boards that the trainer resumes. The survival head is untrained. `src/race.c` gave the score above. `fitted/distil_zen.c` made it, using the trainer's own network code.
+
+```sh
+make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 CFLAGS=-DEXPECT=1 BUILD=build-continue build-continue/train
+mkdir run; cp results/fitted/teacher/zen-shape/{state.bin,training.csv} run; cd run; ../build-continue/train --resume state.bin 4000
+```
 
 ```sh
 make ARCH=native CFLAGS=-mprefer-vector-width=512 GENERATOR=../../turbostack-gen distil   # also checks the gradients

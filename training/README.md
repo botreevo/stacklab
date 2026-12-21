@@ -24,7 +24,7 @@ python3 tools/curves.py runs-base runs-slide --updates --output sample-efficienc
 make BUILD=build-long ROLL=1 CAP=500 CFLAGS=-DPLAY_H=500 test
 ```
 
-Use separate build and output directories per configuration. WIDTH controls both filter count and hidden width. CAP sets the horizon encoding. ROLL=1 keeps the playing horizon at CAP while the learning clock counts down. PLAY_H sets the evaluator horizon, normally 100. RACE_H sets the race length, PLAY_H by default; a longer race plans at most PLAY_H ahead. The input directory needs only the compiled train binary. Make sure to record build flags with each new experiment.
+Use separate build and output directories per configuration. WIDTH controls both filter count and hidden width. CAP sets the horizon encoding. ROLL=1 keeps the playing horizon at CAP while the learning clock counts down. `CFLAGS=-DSYM=2` makes the trainer value every board as the larger of the network's outputs for it and its mirror image, when choosing moves, bootstrapping targets and fitting. Evaluate those networks with SYM=2 too. PLAY_H sets the evaluator horizon, normally 100. RACE_H sets the race length, PLAY_H by default; a longer race plans at most PLAY_H ahead. The input directory needs only the compiled train binary. Make sure to record build flags with each new experiment.
 
 ## How Zen works
 

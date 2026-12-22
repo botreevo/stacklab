@@ -227,6 +227,17 @@ Sixteen greedy players that live 170,000 to 14 million pieces, six of them small
 
 **Written down in advance:** the larger survivor `survive-rc-bank-1`, greedy, lives 1.76 billion pieces (1.39–2.23 billion), from 3 million pieces of play. A billion pieces of direct play should then show no deaths 57% of the time.
 
+**Measured again with fresh play, it lives 1.53 billion pieces, 1.47–1.59 billion.** Each row is 40 rounds of its own, nothing pooled ([data](results/regions/survive-rc-bank-1.csv)):
+
+| Plays start from | Life, pieces | 95% interval | Error | Pieces played |
+|---|---:|---:|---:|---:|
+| first estimate, 8 rounds | 1.76 billion | 1.39–2.23 | 10% | 3M |
+| **a level of its own predicted risk** | **1.53 billion** | **1.47–1.59** | 2% | 102M |
+| a level of risk predicted by `survive-long-1` | 1.65 billion | 1.43–1.89 | 7% | 14M |
+| a height | 2.47 billion | 1.53–3.98 | 24% | 60M |
+
+The three by risk agree. Height is 1.6 times higher, about 2 standard errors, from only 58 deaths. A further 60 rounds by height are being played. The errors are luck of the play only, and the method is checked against direct play only up to lives of 14 million pieces.
+
 Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
 
 | Player | Estimated life, pieces | 95% interval |

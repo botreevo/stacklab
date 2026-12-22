@@ -3,6 +3,9 @@
 usage: python3 tools/lifetimes.py OUT.csv PIECES DEATHS CEILINGS PLAYER [PLAYER ...]
   e.g. python3 tools/lifetimes.py results/survival.csv 4000000 300 8,10,12 bcts dellacherie d99=runs-live/d99/model-1.bin
 
+NAME=brake:POINTS:RISK:FACTOR:FLOOR is src/brake.c, a points network of POINTS_CAP (default 500) held back
+by a survival network.
+
 Runs SEEDS (default 4) separate piece streams for each player and ceiling, every one stopping at PIECES
 pieces or DEATHS deaths. Each stream is kept in runs-live/cache as it ends, so a run that is cut off carries
 on: use many short streams (5,000,000 pieces is about a minute) and not a few long ones. FIRST (default 1) is
@@ -19,8 +22,9 @@ out, pieces, deaths, ceilings = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys
 first, flags = int(os.environ.get('FIRST', 1)), os.environ.get('FLAGS', '')
 seeds, width = int(os.environ.get('SEEDS', 4)), os.environ.get('WIDTH', '32')
 def binary(kind, c):
-    d = Path('runs-live') / f'build-w{width}-ceiling{c}{flags.replace(" ", "")}'
-    subprocess.run(['make', '-s', 'ARCH=native', f'WIDTH={width}', 'CAP=1', f'BUILD={d}', f'CFLAGS=-DCEILING={c} {flags}', f'{d}/{kind}'], check=True); return d / kind
+    cap = os.environ.get('POINTS_CAP', '500') if kind == 'brake' else '1'
+    d = Path('runs-live') / f'build-w{width}-cap{cap}-ceiling{c}{flags.replace(" ", "")}'
+    subprocess.run(['make', '-s', 'ARCH=native', f'WIDTH={width}', f'CAP={cap}', f'BUILD={d}', f'CFLAGS=-DCEILING={c} {flags}', f'{d}/{kind}'], check=True); return d / kind
 def cdf(k, m):                                    # chance of at most k events when m are expected
     return sum(math.exp(i * math.log(m) - m - math.lgamma(i + 1)) for i in range(k + 1)) if m else 1.
 def solve(k, p):                                  # the mean at which cdf(k, mean) = p
@@ -31,7 +35,9 @@ jobs = []
 for c in ceilings:
     for p in sys.argv[5:]:
         if p in ('bcts', 'dellacherie'): cmd, name = [binary('survive', c), str(int(p == 'bcts'))], p
-        else: name, model = p.split('=', 1); cmd = [binary('live', c), 'play', model]
+        else:
+            name, model = p.split('=', 1); cmd = [binary('live', c), 'play', model]
+            if model.startswith('brake:'): cmd = [binary('brake', c), *model.split(':')[1:]]
         jobs += [(name, c, s, [*cmd, str(s), pieces, deaths]) for s in range(first, first + seeds)]
 cache = Path('runs-live/cache'); cache.mkdir(parents=True, exist_ok=True)
 def go(j):
@@ -45,7 +51,7 @@ with ThreadPoolExecutor(int(os.environ.get('WORKERS', os.cpu_count()))) as pool:
 total = {}
 for (name, c, _, _), r in zip(jobs, done):
     t = total.setdefault((name, c), [0] * 8)
-    for i, x in enumerate(r[3:]): t[i] += float(x)
+    for i, x in enumerate(r[3:11]): t[i] += float(x)
 rows = {(r['player'], r['ceiling']): r for r in csv.DictReader(out.open())} if out.exists() else {}
 for (name, c), (n, d, points, *clears, sec) in total.items():
     d = int(d); lines = sum(k * x for k, x in enumerate(clears, 1)) or 1

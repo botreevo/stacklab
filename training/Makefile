@@ -62,6 +62,9 @@ $(BUILD)/sweep: src/eval.c FORCE | $(BUILD)
 $(BUILD)/live: src/live.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+$(BUILD)/brake: src/brake.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/survive: src/survive.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

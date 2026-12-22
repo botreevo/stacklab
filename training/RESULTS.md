@@ -495,6 +495,27 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
 [Table](models/adaptive/student-three-ahead.txt), [every race](results/student-three-ahead-races.csv).
 
+## How much is left to gain at 340 pieces, pilot
+
+**Better choices, one move at a time, look worth about 1 to 2.5% of the maximum score, so the record's 73.8% might reach about 76%.** That is an estimate with wide errors. It isn't a hard ceiling, for the reasons below.
+
+At 2,400 positions from 245 races by the record player, its choice was compared with up to three rivals that a search two pieces ahead puts within 75 points. Only 42% of positions have one. Each was played on 64 times with the same pieces by the student's two-ahead search at price 0.01, and the network's value stands in for the rest of the race after 3, 10 or 30 pieces. The luck of the pieces is subtracted at each step using the network's own values. That adds no bias and cuts the noise of a whole race's remainder from thousands of points to about 1,000.
+
+| pieces played on | typical error in the search's gaps | gain from choosing by playouts | gain from perfect choices, estimated |
+|---:|---:|---:|---:|
+| 3 | 19 points | +0.11 ± 0.08% of max | 0.6% (0.5 to 0.8) |
+| 10 | 24 points | +0.19 ± 0.15% | 1.1% (0.4 to 1.9) |
+| 30 | 32 points | −0.04 ± 0.24% | 1.8% (1.0 to 2.5) |
+
+- **"Typical error"** is how far the search's gap between two landings is from what playouts find. It comes from the agreement between two halves of the playouts, so their noise doesn't inflate it.
+- **"Choosing by playouts"** picks on one half and scores on the other, so it's a measured gain, not an estimate. At 64 playouts the noise is too large to pick well, and none of the three is clearly above zero.
+- **"Perfect choices"** assumes the errors are normally distributed. The ranges are 90%, resampling races.
+- **Longer playouts find larger errors,** so what the search misses shows up after more pieces than it looks ahead. The trend hadn't levelled off at 30, so the true figure could be higher.
+- **The last 60 pieces matter most:** about 6 points a move there against 1 to 2 earlier, at 30 pieces. This split is rough.
+- It counts changing one move and then playing as before. Playing better throughout could be worth more, and boards the player never reaches aren't counted. Rivals more than 75 points behind are left out.
+
+[Every position](results/headroom.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
+
 ## Fitting to frozen sets of decisions, pilot
 
 **A frozen set works, and it can be reused about eight times without a visible loss. The student's own boards aren't needed in it.** Today's shape (16/24/16/64) fitted to the average of the student and the generator, 20,000 steps of 64 decisions, two seeds. Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Points are means over both seeds.

@@ -2627,6 +2627,31 @@ Where longer training changed the choice without search, the record network's ow
 
 [Every position](results/agree), [`src/agree.c`](src/agree.c), [`tools/agree.py`](tools/agree.py).
 
+**Can the judge screen new networks? Yes within one family. Networks from other seeds or with a left well look about 1.1 points worse than they are.** The same 33,555 boards, against the record player at .001. Left-well networks saw boards and pieces turned round, chose with their usual pruner, and had their landings turned back.
+
+| Player | Search | Judged | In races § |
+|---|---|---:|---:|
+| 54,000 updates, 1,000-update average | .001 | +0.17 ± 0.05 | +0.21 ± 0.21 |
+| 54,000 updates, 3,000-update average | .001 | +0.12 ± 0.05 | +0.20 ± 0.21 |
+| | .002 | −0.03 ± 0.05 | +0.04 ± 0.21 |
+| | .01 | −0.34 ± 0.06 | −0.54 |
+| Record network | .002 | −0.24 ± 0.03 | −0.45 |
+| | .01 | −0.66 ± 0.06 | −1.04 |
+| | none | −4.89 ± 0.15 | −6.39 |
+| *Left wells:* fitted average, seed 1 | .001 | −1.48 ± 0.14 | −0.31 ± 0.22 |
+| fitted average, seed 2 | .001 | −1.72 ± 0.14 | −0.57 ± 0.23 |
+| student | .001 | −1.80 ± 0.14 | −0.53 (reserved blocks), −0.74 |
+| 642556484 at 27,800 | .001 | −2.42 ± 0.16 | −0.71 (reserved blocks), −1.18 |
+| student | .004 | −2.16 ± 0.14 | −1.23 (reserved blocks) |
+| 27K network | .004 | −2.85 ± 0.15 | −1.70 (reserved blocks) |
+
+§ Blocks 0–7 unless marked. Without a ± it is a difference of two published scores.
+
+- **The order is right in each group,** as far as races can tell. In the record network's family the judge gives about three quarters of the gap that races do.
+- **Never compare across the groups.** The student is 1.80 behind by the judge and 0.5 to 0.7 in races. The cause isn't known: the boards come from the record network's family, the left-well players see them turned round, and both networks in the judge keep a right well.
+- **Never judge a network taught by the judge,** or a 5x network with it. It would look too good.
+- So it's a cheap first screen for copies continued from the record network, with races for anything that passes. [Every player](results/agree/known-players.csv).
+
 ### A rate that falls from the start
 
 **No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates.

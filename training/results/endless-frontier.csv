@@ -31,3 +31,8 @@ tetris-only V 500k,rows and columns,tetrises,none,10000000,0,,2710850,,0.01,,17.
 points price 3e7 + risky,rows and columns,points,3 landings above -10,80000000,20,4000000,2589971,6548510,47.33,189303,67.408,1,80M fresh pieces (streams 1-8 and 2001-2008)
 points price 1e8,rows and columns,points,none,40000000,14,2857143,1702880,5226073,43.38,123953,63.424,1,40M fresh pieces (streams 1-8)
 points price 3e8,rows and columns,points,none,40000000,9,4444444,2341262,9719653,38.45,170903,58.507,1,40M fresh pieces (streams 1-8)
+"tetris-only V 150k, log loss, from points price 1e8, seed 1",small bands,tetrises,none,40000000,62,645161,503264,841484,27.3,17589,46.9,1,development
+"tetris-only V 150k, log loss, from points price 1e8, seed 2",small bands,tetrises,none,40000000,63,634921,496251,826260,28.0,17790,47.7,1,development
+"tetris-only V 150k, log loss + bank of near-death boards, from points price 1e8, seed 1",small bands,tetrises,none,40000000,56,714286,550050,945586,22.4,16034,42.2,1,development
+"tetris-only V 150k, log loss + bank of near-death boards, from points price 1e8, seed 2",small bands,tetrises,none,40000000,36,1111111,802582,1586423,18.0,19969,37.9,1,development
+"tetris-only V 150k, mean loss, from points price 1e8, seed 1",small bands,tetrises,none,40000000,43,930233,690599,1285375,19.4,18014,39.2,1,development

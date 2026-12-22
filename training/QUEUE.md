@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 19:58. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
+Updated 22 Dec, 20:58. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
 
 ## Running
 
@@ -12,21 +12,21 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Item 16. Round 1's copies average 68.6% without search, not shown to beat training alone (+0.5 ± 0.9). Round 2 from the average of the four, about 22:15. Copy 1 with search about 20:30 | Round 2 against each copy simply carrying on | after 22:15 |
-| Turbo1 | Item 15. Over 130 lines the untrained win player takes 24.2 ± 2.1% of games from the full record player, against 21.8% playing for points. 1,600-game runs about 21:15 | The strongest win player against the full record player: a forecast that knows its opponent, then search while aiming to win | overnight |
-| Turbo2 | Two new steered seeds to about 22:30; falling pair raced about 20:35, then item 26, the centred well: first scores about 22:05, well movement from about 23:10, finished about 01:00 | Two more centred-well seeds, if the first pair is worth it | about 01:00 |
+| Turbo7 | Item 16. Round 1's copy 1 is level with the record player with search (+0.04 ± 0.21); copies 2–4 about 23:00. Round 2 self-play to about 23:00 | Round 2 against each copy carrying on (Turbo6). Rewriting the lab repo waits for Andrew | after 23:30 |
+| Turbo1 | Item 15. Trained to win, the student takes 26.2 ± 1.1% of 130-line games from the full record player without searching (21.4% playing for points). A forecast from the record player's own games is being made | Search while aiming to win, first results about 22:50; the one-time fresh test beside it; then rows-only with search | overnight |
+| Turbo2 | Item 26, the centred well, started 20:46: first scores about 22:15, well movement from about 23:20. Two new steered seeds to about 22:30 | Two more centred-well seeds, if the first pair is worth it | about 01:10 |
 | Turbo3 | Two copies planning 500 ahead, trained about 20:15, 10,000-piece races about 21:00 | One reserved confirmation of the 54,000 network's four fast settings, on hold until Turbo11's networks are scored with search | about 21:00 |
 | Turbo6 | The control for the cohort's round 2: each round 1 copy carries on alone for 14,400 updates, about 22:30 | The two billion-piece survivor runs, paused | after 22:30 |
-| Turbo4 | The billion is done: 4.55M Tetrises a life (2.09–12.39M) at 27.3%, 6 deaths against 6.2 expected. Now strength .14, 25 lives each | To be chosen | a few hours |
-| Turbo5 | A billion direct pieces of the longer V = 5M seed 1 with search, about 22:15. The three longer networks are level with the best, not better | The dial at a 35% rate played directly for 400M pieces, about 1.5 hours | about midnight |
+| Turbo4 | NES piece odds against even odds (Andrew): how much longer do players live? First direct numbers about 21:45, all about 23:15 | Strength .14, two networks left | after 23:15 |
+| Turbo5 | The high dial's Tetrises a life with search, for the demo page: 60 and 64% about 22:00, 52 and 56% about 23:15. The longer V = 5M network's billion on two cores, 3 deaths in 520M | The rest of the billion; the 35% dial played directly | morning |
 | Turbo8 | Building the playout-judged test set: 187,000 boards, about 23:15. Known races check it before anyone picks from it | Judging Turbo11's, Turbo9's and Turbo12's networks on it | after 23:15 |
 | Turbo9 | Item 24, targets that reach further: races with search about 21:50 | Search timings at 4,000 weights; small networks started from a strong one. Then item 20 | about 22:00 |
-| Turbo10 | Item 17: the high dial, trained about 20:05; its table and fresh-piece check. Then item 25's first check from about 20:15 | Item 25, one network for races and endless play, if the check comes close | late evening |
-| Turbo11 | Item 21. Taught networks lead the record network by 1.93 ± 0.13 without search at 18,000 updates, and by 0.39 ± 0.18 with search at 6,000. 24,000 updates about 20:00. The Tetris-rate dial is live on the demo page | Races with search by about 20:40, on which one confirmation depends; a longer first fit; the high dial added to the page | about 21:00 |
+| Turbo10 | Item 25. Following the pieces left, the high dial scores 64% over 10,000 pieces without search, 6 to 9 points above every race network. With search against the confirmed best, about 22:30–23:00 | 3,000 pieces, the 44–48% join, then a proposal for the fused network | late evening |
+| Turbo11 | Item 21. At 24,000 updates the taught networks lead by 1.88 ± 0.13 without search and 0.49 ± 0.19 with it, but take about 18% longer. Races at equal time about 21:20. The demo page has the dial and NES timing | One confirmation, if the lead holds at equal time; self-play from a longer first fit; the demo's slider to 64% | about 21:30 |
 | Turbo12 | Item 22. At 6,000 updates both ways of teaching from search trail ordinary training without search (−0.2 and −0.7). 12,000 updates about 22:30 | Races with search, the deciding ones | after 00:30 |
 | Turbo13 | Item 10 at 13,342 and 1,003 weights, strengths .29, .41 and .58, trained about 23:45. Beside it, 13,342 weights with search played directly for 150M pieces a seed | 4,161 weights, if the cut depends on size | about 00:30 |
-| Turbo14 | A 115,670-weight Tetris-only network, two seeds, against 51,898 at V = 1.5M, about 21:00 | The small network's second billion, on spare cores | after 21:00 |
-| Turbo15 | Item 19. Predicting the spread of points: no gain at weight .1 or 1 on two seeds each, seeds 3 and 4 at weight 1 next. One pass costs 3.1 points of max. A plain clock costs about 1.0 and separate games about 30, so both parts stay | Everything droppable removed together, four seeds | late evening |
+| Turbo14 | A 115,670-weight Tetris-only network makes 1.0–1.2M Tetrises a life at 40–41% without search (estimated), with an edge well. Is it the size or the well? 51,898 weights with an edge well about 23:00–00:15. The larger with search, estimated, about 21:10 | The larger played directly, about 03:00; the small network's second billion, paused | about 03:00 |
+| Turbo15 | Item 19: seeds 3 and 4 at weight 1. Everything droppable together: arm A (residual layer and survival output) seeds 1 and 2. Both about 21:50. The bumped clock and boards that run on between games stay: −1.0 and −30 without them | Arm A seeds 3 and 4, then arm B | morning |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

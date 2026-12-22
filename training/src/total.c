@@ -2,12 +2,20 @@
 // usage: total FIRST_SEED GAMES KEEP DAMAGED NET > records       (GENERATOR=1, linked with turbostack-gen's value.c)
 // KEEP positions are kept from each game, chosen evenly over it. A share DAMAGED of the games starts from a board spoiled
 // by random landings, with 1 to 130 lines left; the rest start empty with 130.
+// Without GENERATOR it is the searching player of searcher.c, whose settings are in the environment, on the network NET.
+#if GENERATOR
 #define main raceMain
 #include "race.c"
 #undef main
+#else
+#include "searcher.c"
+#endif
 typedef struct {uint32_t game;uint16_t rows[20];uint8_t lines,damaged,topped,slips;int32_t points;uint32_t piece;} Record; // 56 bytes
 _Static_assert(sizeof(Record)==56,"record size");
 static Board best130(Board b,int p,int end){ // end: the game stops once linesCleared reaches it
+#if !GENERATOR
+ Board to;searcherMove(&b,p,end,&to);return to;
+#else
  Board a[MAXC];int n=choices(&b,p,a),best=0;if(!n){b.finished=1;return b;}
  float top=-INFINITY;
  for(int j=0;j<n;j++){
@@ -15,10 +23,22 @@ static Board best130(Board b,int p,int end){ // end: the game stops once linesCl
   float u=(a[j].score-b.score)+(a[j].finished||left<=0?0:fastValue(a+j,left));if(u>top){top=u;best=j;}
  }
  return a[best];
+#endif
+}
+static Board quick(Board b,int p){ // play on the way to a spoiled board
+#if GENERATOR
+ return best130(b,p,b.linesCleared+130);
+#else
+ gameEnd=b.linesCleared+130;return play(b,p,CAP);
+#endif
 }
 int main(int argc,char **argv){
  assert(argc==6);uint32_t first=strtoul(argv[1],0,10);int games=atoi(argv[2]),keep=atoi(argv[3]);double damaged=atof(argv[4]);
+#if GENERATOR
  initTables();assert(gen_load(argv[5]));fastSetup();
+#else
+ searcherOpen(argv[5]);
+#endif
  double total=0;long tops=0,full=0;
  for(int g=0;g<games;g++){
   Pieces rng={first+g},dice={(first+g)^0x9e3779b9u};
@@ -31,7 +51,7 @@ int main(int argc,char **argv){
     for(int i=0;i<calm+rough&&!b.finished;i++){
      int p=nextPiece(&dice);
      if(i>=calm&&uniform(&dice)<rate){Board a[MAXC];int m=choices(&b,p,a);if(m)b=a[(int)(uniform(&dice)*m)];else b.finished=1;slips++;}
-     else b=best130(b,p,b.linesCleared+130);
+     else b=quick(b,p);
     }
    }while(b.finished);
    b.score=b.linesCleared=b.tetrises=0;

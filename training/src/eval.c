@@ -56,6 +56,10 @@ static void readCalibration(void){
 #define MOST 0
 #endif
 static float value(Board b,int h){
+#ifdef LINES // the game ends at this many lines instead, and h is only a guess at the pieces left
+ if(b.linesCleared>=LINES)return 0;
+ if(h<1)h=1;
+#endif
  if(b.finished||!h)return 0;
  b.horizon=h;double total=0;
 #if SYM==3

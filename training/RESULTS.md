@@ -149,7 +149,9 @@ Even with C = 0 it beats playing for points, only because it knows that some nee
 | 110% | 27.2% | 31.5% | +4.3 ± 0.5 |
 | 120% | 4.6% | 5.4% | +0.8 ± 0.2 |
 
-**In matches, C = 0 wins 53.3 ± 0.4% from 2,000 uneven starts and 56.5 ± 1.4% from 1,000 empty ones**, against the student playing for points, each start from both sides. It scores 217 and 122 fewer points a game. The uneven starts are pairs of fresh boards within ten lines of each other, half of them spoiled, with a lead that makes the forecast's chance to win anything from 5% to 95%.
+**In matches, C = 0 wins 53.3 ± 0.4% from 2,000 uneven starts**, against the student playing for points, each start from both sides, while scoring 217 fewer points a game. The starts are pairs of fresh boards within ten lines of each other, half of them spoiled, with a lead that makes the forecast's chance to win anything from 5% to 95%.
+
+**From empty boards, never test against the same network.** Both sides then play the very same game until the first move that differs. C = 0 wins 56.7% that way, with 27% exact ties and 59% of games within 500 points, only by a small edge at the end. Against [another network](models/onephase-2469936583-27800-avg1000.bin) of the same strength the gain is +2.5 ± 0.9 points of win share (50.6% against 48.1% playing for points, 400 games).
 
 S must go by pieces left, not lines left. By lines, a player who is behind hoards lines to keep its S wide.
 
@@ -902,7 +904,7 @@ At 2,400 positions from 245 races by the record player, its choice was compared 
 
 The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by search, and 150,000 held out, 1.8 GB together. Every decision was read back through the GPU fit's own loader. [What is in them](results/frozen/sets/README.md).
 
-## Learning from a cohort: running
+## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.
 
@@ -927,9 +929,48 @@ Greedy, blocks 0–7, 2,048 paired races each. The cohorts are the same four see
 - **Taking the largest is worse than averaging,** by 0.81 ± 0.28 and 0.58 ± 0.28, as expected: it follows whichever network is most hopeful.
 - [Every race](results/cohort/teachers.csv), [calibration](results/cohort/calibration.log), [`src/cohort.c`](src/cohort.c), [`tools/cohort.py`](tools/cohort.py). The ways to combine are flags in [`src/eval.c`](src/eval.c).
 
-### One round from the one-hour cohort: running
+### Round 1, from the one-hour cohort
 
-The teacher was chosen at 14:49 UTC: each network's larger value over both orientations, then the average. Calibrating first was level with it, and it's the simpler of the two.
+**Level with training alone for the same computing, on the test fixed beforehand. The four copies average 68.6% of max against 68.1% for two networks trained alone to 54,000 updates: +0.5 ± 0.9, and +0.0 ± 0.5 corrected for the well side.** So the round isn't shown to beat simply training for longer. What it does change:
+
+- **All four copies settled on the right well, the better side,** though three of their four teachers keep theirs on the left. The fitted copies used both sides; by 2,400 updates of self-play the lowest column was at the right on 76–83% of boards, and by 9,600 on 85–88%. One cohort, so it could be chance: four runs from one teacher aren't four independent draws.
+- **The copies are nearly equal,** 68.4 to 68.7%, where networks from scratch are 1.5 to 2 points apart.
+- **They're still worth combining. Their plain average scores 69.6%, a point above them,** and 2.5 above the teacher they came from. So a second round starts from a much better teacher.
+
+| Greedy, average over 1,000 updates, blocks 0–31, 8,192 races | Well | of max | Topped out | Tetris rate |
+|---|---|---:|---:|---:|
+| [Copy 1](models/cohort-round1-1.bin) | right | 68.69 ± 0.12 | 9.8% | 67.5% |
+| [Copy 2](models/cohort-round1-2.bin) | right | 68.57 ± 0.11 | 12.2% | 67.3% |
+| [Copy 3](models/cohort-round1-3.bin) | right | 68.44 ± 0.11 | 8.4% | 66.9% |
+| [Copy 4](models/cohort-round1-4.bin) | right | 68.70 ± 0.11 | 12.0% | 67.3% |
+| **Mean copy** | | **68.60 ± 0.06** (seeds) | | |
+| Alone to 54,000 updates, 1717972484 | left | 67.20 | | |
+| Alone to 54,000 updates, 2469936583 | right | 69.01 | | |
+| **Mean alone** | | **68.11 ± 0.90** (seeds) | | |
+
+Averages over 3,000 updates give 68.44 ± 0.08 for the copies and 68.29 for the two alone. The two trained alone are longer runs of two of the cohort's own seeds.
+
+| Greedy, blocks 0–7, 2,048 races | of max | over the mean copy |
+|---|---:|---:|
+| Mean member of the cohort | 65.2 | |
+| Its teacher | 67.1 | |
+| Copies as fitted, before self-play | 65.9 | |
+| Mean copy after 9,600 updates | 68.6 | |
+| Average of copies 1 and 2 | 69.4 | +0.78 ± 0.21 |
+| **Average of all four copies** | **69.6** | +1.01 ± 0.20 |
+| Average of the two trained alone, both turned right | 69.2 | +0.59 ± 0.21 |
+| Average of all six | 69.7 | +1.09 ± 0.22 |
+
+- **How alike they are.** Two copies choose the same move 89% of the time, against 92% as fitted and 85% for the original four turned to one side ([`src/agree.c`](src/agree.c), 20 races). So their own random starts and pieces are enough to make them differ.
+- [Every race](results/cohort/round1-races.csv.gz), [each network against its mirror image](results/cohort/orientation.csv).
+
+### Round 2, and its test: running
+
+Fixed at 19:20 UTC on 22 December, before any label was made. The teacher is the plain average of the four copies. Everything else is as in round 1, with new random weights, decisions and pieces.
+
+- **Does a round beat just carrying on?** Labels, fit and 9,600 updates cost about as much as 14,400 updates. So each round 1 copy also continues its own self-play for 14,400 more at the same rate. The result is the mean over round 2's copies minus the mean over the continued ones, averages over 1,000 updates, greedy, blocks 0–31, with the standard error over the four of each. Both descend from one cohort, so this says nothing about other cohorts.
+
+### Round 1's test, as fixed
 
 **Fair test, fixed on 22 December before the teacher was chosen or any copy trained:**
 

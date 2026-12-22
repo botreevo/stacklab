@@ -16,7 +16,7 @@ batches and scored on the other half, both ways round, so luck doesn't inflate t
   stake          rank correlation over boards of the gap the judge foresees with the true one: does it know when the piece matters?
                  Its gap is the spread of its values, or of log risk for a survival judge
   rank           average rank correlation of the judge's order with the true one
-  kind_B, unkind_B    Tetrises gained or lost a piece when a budget of B is spent by the judge's worths and the rule `rarer`
+  kind_B, unkind_B    Tetrises gained or lost a piece when a favour of B is dealt by the judge's worths and the rule `rarer`
                  of src/budget.h: odds in proportion to 1/x. _max is the same by the true worths, and _share the part of it reached
 Next to OUT.csv, OUT-boards.csv has a row for each board: every piece's Tetrises, deaths and judges' ranks."""
 import csv, ctypes, math, os, random, subprocess, sys

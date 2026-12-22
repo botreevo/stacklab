@@ -566,9 +566,9 @@ The NES rolls 0–7. On a 7 or a repeat of the last piece it rolls again, and ke
 | The same on the 10th / 50th / 90th board of 100 | 0.15 / 0.47 / 1.10 | 0.10 / 0.40 / 0.92 | 0.21 / 0.61 / 1.29 |
 | Chance of topping out in 100, worst less best | 2.3% | too rare | 3.1% |
 
-**The survival judge finds 63–78% of the harm and 74–97% of the help there is to do. A judge that predicts Tetrises is clearly better on the middling player's ordinary boards.** Shares are what the judge's worst and best piece do, against the truly worst and best. "Budget 3" is what's gained and lost when a budget of 3 is spent by the judge's values under the [1/x rule](src/budget.h).
+**The survival judge finds 63–78% of the harm and 74–97% of the help there is to do. A judge that predicts Tetrises is clearly better on the middling player's ordinary boards.** Shares are what the judge's worst and best piece do, against the truly worst and best. The favour columns are what's lost and gained when a favour of -3 or +3 is dealt by the judge's values under the [1/x rule](src/budget.h).
 
-| Boards | Judge | Harm | Help | Budget 3, unkind | Budget 3, kind |
+| Boards | Judge | Harm | Help | Favour -3 | Favour +3 |
 |---|---|---:|---:|---:|---:|
 | Weak | survival, `survive-long-1` | 70% (62–76) | 78% (72–83) | 63% | 67% |
 | Weak | Tetrises, V = 500,000 | 68% (61–75) | 82% (77–88) | 69% | 71% |

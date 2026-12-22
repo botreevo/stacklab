@@ -2640,6 +2640,38 @@ The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0
 - **Also reported:** every mark (6,000, 12,000, 18,000, 24,000) and the 1,000-update averages.
 - **Control:** the same seed going on at 0.0005, run separately, at equal updates. Without it a gain could be from more training or from the lower rate. It is one run, with the survival loss on.
 
+### Taught by the two 5x networks
+
+**A normal-sized network can hold what the two [larger ones](#five-times-the-arithmetic-from-random-weights) know. Fitted to their averaged values and then improved by self-play, it scores 69.9% of max without search, 1.88 ± 0.13 points above the record network and level with its teachers' 70.0%. With search, at the record player's time per move, it leads by 0.44 ± 0.19 on development races.** That last lead is 2.3 standard errors on heavily used blocks and hasn't been confirmed.
+
+Each of two seeds of today's shape (51,898 weights) was fitted for 40,000 steps, 57 minutes on one core, to the [average of the two 5x networks](#the-two-5x-networks-averaged) (287,170 weights each). Then came 24,000 updates of self-play at .0001, about 3 hours. The network judged is the average over the last 3,000 updates, fixed beforehand. The bar, also set beforehand, was 0.4 points above the record network without search on both seeds.
+
+Without search, 8,192 paired races on blocks 0–31, change from the record network (68.0%) in points of max:
+
+| Self-play updates | Seed 1 | Seed 2 | Mean | [Record network continued](#continuing-the-record-network-at-a-lower-rate) as long |
+|---:|---:|---:|---:|---:|
+| 0 (the fit) | +0.45 ± 0.15 | +0.32 ± 0.15 | +0.38 ± 0.13 | |
+| 6,000 | +1.39 ± 0.15 | +1.11 ± 0.15 | +1.25 ± 0.13 | +0.55 ± 0.12 |
+| 12,000 | +1.69 ± 0.15 | +1.70 ± 0.14 | +1.70 ± 0.13 | +0.86 ± 0.12 |
+| 18,000 | +1.99 ± 0.15 | +1.86 ± 0.15 | +1.93 ± 0.13 | +0.89 ± 0.13 |
+| **24,000** | **+2.06 ± 0.14** | **+1.69 ± 0.14** | **+1.88 ± 0.13** | **+1.06 ± 0.13** |
+
+With the record player's search, 2,048 paired races on blocks 0–7, change from the record player (74.28%):
+
+| Network | Price of time | Time per move, against the record player | Seed 1 | Seed 2 | Mean |
+|---|---:|---:|---:|---:|---:|
+| 6,000 updates | .001 | not timed | +0.38 ± 0.21 | +0.41 ± 0.21 | +0.39 ± 0.18 |
+| 24,000 updates | .001 | 1.18 ± 0.03 | +0.49 ± 0.21 | +0.49 ± 0.22 | +0.49 ± 0.19 |
+| **24,000 updates** | **.00115** | **1.03 ± 0.02** | **+0.55 ± 0.21** | **+0.33 ± 0.22** | **+0.44 ± 0.19** |
+
+- **It beats simply training the record network for longer** by 0.81 ± 0.10 at 24,000 updates without search, on the same races (+1.00 ± 0.12 and +0.63 ± 0.12). It may also keep some of its lead with search, where the continued network's was −0.07 ± 0.19.
+- **The same settings aren't the same time.** The adaptive search chooses to look further more often with these networks, so they took 18% longer at .001. The price .00115 was picked from timing alone, before any race at it.
+- **The rows with search aren't independent.** All use the same record-player races. Two of the eight blocks give most of the last row: +1.11 and +1.46, against about +0.16 for the other six.
+- **A longer fit starts higher:** 120,000 steps, 2 hours 25 minutes, scores 68.8%, 0.30 ± 0.15 above the 40,000-step fit (one seed). Self-play from it hasn't been tried.
+- Without search it looks flat from 18,000 updates on. Both networks keep a right well.
+- The whole cost includes the teachers: about 23 core-hours each.
+- [Summary](results/taught/summary.csv), [races without search](results/taught/races.csv), [races with search](results/taught/search-races.csv), [timing](results/taught/timing.csv), networks `models/taught/five-pair-*-24000-avg3000.bin`.
+
 ### Twice as long, and an average for a finish
 
 **Going on to 54,000 updates adds about a point of max, and a running average beats the decayed finish at both lengths, on both seeds.** The one-phase recipe at a constant 0.0005, two seeds, one core each. Greedy 340-piece races, blocks 0–31, 8,192 a network, % of max. Race luck is about ±0.12 on each score.

@@ -51,7 +51,7 @@ static void replay(char **a){
  while(fgets(line,sizeof line,f)){
   assert(sscanf(line,"%60[^,],%d",rows,&first)==2);Board start=fromRows(rows);int died=0;long n=0;clock_t t=clock();
   for(int k=0;k<times;k++){
-   LongPieces rng={mix64(mix64(seed)+(uint64_t)g*1000003+k)};Board b=start,o;long at=0;
+   LongPieces rng={mix64(mix64(seed)+(uint64_t)g*1000003+k)};FOLLOWS(rng,first);Board b=start,o;long at=0;
    for(int piece=first;;piece=nextLongPiece(&rng)){
     if(near)memcpy(trail[at++%Trail],b.rows,sizeof b.rows);
     n++;float v=greedy(&b,piece,&o);if(v<=level-1)break;

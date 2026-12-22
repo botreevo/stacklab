@@ -510,7 +510,16 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
 - **Own boards add nothing clear:** +39 ± 82 fresh, and +10 ± 87 as a second frozen round. So one set, made once, will do.
 - **Reuse:** eight passes over 160,000 is +125 ± 84 against one pass over 1.28 million, so reuse isn't what limits these fits. 32 passes over 40,000 is −167 ± 86 against eight over 160,000.
-- **One pass over a frozen set still trails fresh boards, by 271 ± 85.** They use equally many decisions of the same kind, each once. What differs is the order: a fresh fit starts on near-empty boards and they fill up as it goes, while a frozen one meets full boards from the first step and is far behind at step 2,000 (51 points lost a decision against 12). Whether an easier start closes the gap is being tested.
+- **One pass over a frozen set still trails fresh boards, by 271 ± 85.** They use equally many decisions of the same kind, each once. What differs is the order: a fresh fit starts on near-empty boards and they fill up as it goes, while a frozen one meets full boards from the first step and is far behind at step 2,000 (51 points lost a decision against 12).
+- **Easy boards first gets back about half of it; a slower rise in learning rate makes it worse.** Same 1.28 million, one pass, same races. "Easy first" takes the decisions of the first 2,000 steps in order of filled cells, emptiest first. "Slow rise" raises the learning rate over 3,000 steps instead of 500.
+
+| start | points | % of max | seed 1, seed 2 | Tetris rate | topped out | over the plain start |
+|---|---:|---:|---:|---:|---:|---:|
+| easy first | 27,012 ± 78 | 66.2% | 27,037, 26,986 | 64.5% | 7.9% | +129 ± 86 |
+| plain | 26,882 ± 76 | 65.9% | 26,931, 26,834 | 64.0% | 8.1% | |
+| slow rise | 26,622 ± 79 | 65.3% | 26,875, 26,369 | 63.7% | 9.7% | −260 ± 89 |
+
+  Fresh boards still lead easy first by 142 ± 87. So the start explains some of the gap, not clearly all of it. These are short fits, and what helps is learning fast early, so longer ones should care less.
 - The errors are over races, for these fits. Other seeds would add to them, and gaps near 100 points here may be luck between fits.
 - **Cost:** the average values a decision in 0.27 ms and 95 bytes, so a million take about 4.5 core-minutes and 95 MB. Search labels take about 4.9 ms and 169 bytes, or 80 core-minutes and 170 MB a million.
 

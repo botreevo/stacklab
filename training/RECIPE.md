@@ -21,7 +21,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 12 | Boards a step | 100, gradients summed | | being tuned |
 | 13 | Points loss | half the squared error, in thousands of points | | already the simplest |
 | 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **candidate to drop**: removing it costs 0.10 ± 0.18 once the well side is taken off, two more seeds running |
-| 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | running (`plainadam`) |
+| 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | **tested, stays**: Adam as published costs 0.59 ± 0.11 |
 | 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
 | 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | **tested, stays**: removing it costs 1.07 ± 0.13, corrected for the well side |
 | 18 | Finish | the network kept is a running average over about 1,000 updates (`-DAVERAGE=1000`), only watched while training | stop, and keep the last network | **tested**: beats the decayed finish it replaces, by 0.29 and 0.74 points of max. No finish costs 0.64. With search it leads by 0.56 |
@@ -91,6 +91,9 @@ Each against the unchanged recipe on the same seed, 8,192 paired greedy races, b
 | no survival output | 642556484 | 66.4% | +0.75 ± 0.15 | 12.9% | 11.3% |
 | no survival output | 1103189712 | 66.6% | +0.88 ± 0.16 | 15.9% | 13.9% |
 | **no survival output** | **mean** | | **+0.82 ± 0.11** | | |
+| Adam as published | 642556484 | 64.9% | −0.73 ± 0.15 | 15.9% | 11.3% |
+| Adam as published | 1103189712 | 65.2% | −0.46 ± 0.16 | 12.4% | 13.9% |
+| **Adam as published** | **mean** | | **−0.59 ± 0.11** | | |
 
 **The well side has to be taken off.** Each network settles on a left or a right well, and [a right one is worth 0.91 ± 0.14](RESULTS.md#a-right-well-causes-a-higher-score) by itself. Both unchanged runs here are left. Taking 0.91 off each right-well run gives:
 
@@ -101,6 +104,7 @@ Each against the unchanged recipe on the same seed, 8,192 paired greedy races, b
 | empty board after topping out | left, right | −0.21 | −0.92, −0.41 | **−0.67 ± 0.13** |
 | no slow copy | right, left | −0.62 | −1.16, −0.98 | **−1.07 ± 0.13** |
 | no survival output | right, right | +0.82 | −0.16, −0.03 | **−0.10 ± 0.18** |
+| Adam as published | left, left | −0.59 | −0.73, −0.46 | **−0.59 ± 0.11** |
 
 This correction was chosen on 22 December at about 13:49 UTC, after these results, and was measured on the unchanged recipe only. ± is race luck and the correction's own error, not other luck between seeds. From here on the 0.25 rule applies to the corrected mean. [Sides](results/ablations/removals-sides.csv).
 
@@ -109,6 +113,8 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 - **Starting again on an empty board is no longer a candidate.** The one seed that gained had also moved to a right well. Corrected, both seeds lose. Turbo8 found the same change stops collapses with 16 boards.
 - **The survival output probably makes no difference.** Without it both seeds score more, but both of those runs settled on a right well and both unchanged ones on a left. A right well alone is worth 0.91. Two more seeds are running.
 - **The slow copy stays.** Both seeds lost, and more games topped out.
+- **Adam stays as it is here**, without bias correction and with an epsilon of 1e-6. The published version changes both at once, so this doesn't say which one matters.
+- **From here on every run is steered to a right well** at 2,400 updates (`STEER=2400` in [sweep.py](tools/sweep.py)), the unchanged recipe included, and compared with steered runs. No correction is needed.
 - [Every race](results/ablations/removals-races.csv).
 
 ### The finish: a running average beats it

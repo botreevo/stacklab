@@ -4,6 +4,8 @@ What the parallel training sessions are working towards, and the rules that keep
 
 ## What counts (decided by Andrew, 23 December Sydney)
 
+**Wording (Andrew, 23 December): say "quad" for four lines cleared at once,** "quad rate" for the share of lines cleared that way, in new notes, pages, tools and messages. It's a working word and may change. Older text, file names and results keep "Tetris".
+
 1. **The number of Tetrises is the score**, in races of every length, in 130-line games and in endless play. The maximum is one Tetris for every 10 pieces: 34 at 340 pieces, 100 at 1,000, 1,000 at 10,000. Quote the count, with the percentage of that maximum beside it.
 2. **The old measure is called "NES score"**, always by that name. It's a secondary curiosity: report it beside Tetrises, choose nothing by it.
 3. **New training for strength pays for Tetrises only.** Runs and tests already under way finish on the measure they declared, and report both. Everything below written in points or percentages of the maximum before this date is NES score.

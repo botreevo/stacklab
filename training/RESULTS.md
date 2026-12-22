@@ -2079,6 +2079,8 @@ A likely reason: the network never settled on a side. Its lowest column is at th
 
 Written at 13:20 UTC on 22 December and changed at 13:29, both before the runs started. The change: two copies without the survival loss replace the two of seed 1717972484, because `-DSURVIVAL=0` had since gained 0.82 ± 0.11 from scratch.
 
+**That reason has since gone, noted at 13:51 before the start.** Both no-survival runs had settled on a right well and both controls on a left one, so [the side](#a-right-well-causes-a-higher-score) probably explains the gain. With 0.91 taken off, −0.10 ± 0.18 is left. The four copies stay as planned, purely as a test: all continue one network that already has a right well, so the side shouldn't confuse this comparison. Each copy's side is checked at the end.
+
 The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0.0005, goes on for 24,000 more at 0.0001, as [the student did](#continuing-the-student-in-self-play-for-24000-more-updates). There are four copies: two sets of pieces from there on ([`tools/new_pieces.py`](tools/new_pieces.py)), each with the survival loss as before and with it off (`-DSURVIVAL=0`). [`tools/carry.py`](tools/carry.py), averages with time constants of 300, 1,000 and 3,000 updates.
 
 - **Main comparison:** the mean of all four copies after 24,000 more updates, their 3,000-update averages, against `onephase-2469936583-27800-avg1000`. Without search, blocks 0–31, paired by race. The ± counts races as the unit, after averaging the copies on each race. Each copy is also given apart.

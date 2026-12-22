@@ -54,7 +54,7 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 | 5/3 | 29,622 ± 111 | 29,871 ± 110 | 29,952 ± 104 | +329 ± 126 |
 | adaptive, 0.004 | 29,615 ± 109 | | 29,933 ± 105 | +318 ± 123 |
 
-- **The new pruner makes no measurable difference:** +81 ± 113 at 5/3 and −32 ± 117 at best 3 over run 1's. A pruner can be borrowed between networks this similar.
+- **The new pruner makes no measurable difference:** +81 ± 113 at 5/3 and −32 ± 117 at best 3 over run 1's. A pruner can be borrowed between networks this similar, but [not always](#pruning-the-searchs-replies).
 - Pruning costs the student nothing measurable either: best 3 is −132 ± 108 against unpruned best 3 (29,184 ± 121), in a fifth of the time.
 - [Every race](results/student-search.csv), [pruner quality on held-out boards](results/student-pruner-screen.csv).
 
@@ -168,6 +168,21 @@ Players trained on the normal scores already show a peak in the middle. [Data](r
 
 To train for it, build with `CFLAGS="-DSTART=-10 -DTETRIS_ONLY=1"`. A Tetris still counts 1200 inside the trainer, so a price of 1200 V says that a life is worth V Tetrises. For a perfect player V would equal its own Tetrises per life. These networks underprice dying, so the best V in training can be well above that, and players are judged by the Tetrises per life they reach. `tools/lifetimes.py` reports it for every player.
 
+**First networks trained for it.** Each value of a life, V, starts from the survivor `survive-low-1` and trains for about 25 minutes. One seed each, greedy, 40 million pieces. [Data](results/tetris-only.csv), networks `models/tetris-V-1.bin`.
+
+| V | Tetrises per life | 95% interval | Tetrises per 1,000 pieces | Pieces per life | 95% interval | Singles / doubles / triples / Tetrises, % of lines |
+|---:|---:|---:|---:|---:|---:|---|
+| 15,000 | 6,589 | 5,797–7,522 | 38.5 | 171,000 | 150,000–195,000 | 36 / 21 / 5 / 39 |
+| 50,000 | 10,405 | 8,721–12,520 | 32.0 | 325,000 | 273,000–391,000 | 39 / 23 / 5 / 32 |
+| 150,000 | 16,443 | 12,852–21,399 | 25.9 | 635,000 | 496,000–826,000 | 42 / 25 / 7 / 26 |
+| 500,000 | 21,882 | 14,168–35,824 | 10.9 | 2,000,000 | 1,295,000–3,274,000 | 49 / 32 / 9 / 11 |
+
+Tetrises per life rises all the way to the highest V tried, so the peak may be higher still. The top two aren't clearly apart. The best here, 21,900, is above the best normal-score network's 14,100, but those intervals overlap too.
+
+At the same share of Tetrises, the new rule may lengthen life a little: at 26%, 635,000 pieces per life (496,000–826,000) for V = 150,000 against 541,000 (431,000–688,000) for the normal-score network at 1e8. That could be chance. None lives nearly as long as the pure survivors, at about 13 million.
+
+With nothing to earn from them, triples fall from 13% to 7% of lines at that share, and singles and doubles take their place.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here
@@ -253,6 +268,33 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 - **Not fitted to one network.** An earlier fit to the generator's values scored about 900 points below it before self-play, much more than this average gains.
 - An average needs every member's time, so it is not a frontier player. Search was not tried on it.
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
+
+## Averaging the student's weights
+
+**Averaging the two seeds' weights is worse than either, by about 1,000 points halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.
+
+Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Nothing was picked from this table. The copies averaged are the decayed ones.
+
+| weights | points | over seed 1 at 14,596 | topped out |
+|---|---:|---:|---:|
+| seed 1 at 14,596 (the student) | 27,547 ± 98 | | 12.5% |
+| 75% seed 1, 25% seed 2 | 27,037 ± 83 | −510 ± 109 | 8.6% |
+| 50% each | 26,562 ± 82 | −985 ± 112 | 9.1% |
+| 25% seed 1, 75% seed 2 | 26,508 ± 88 | −1,038 ± 114 | 8.4% |
+| seed 2 at 21,148 | 27,605 ± 93 | +58 ± 118 | 14.8% |
+| five late copies, both seeds | 26,734 ± 84 | −813 ± 115 | 9.1% |
+| seed 1 at 21,148 | 27,469 ± 95 | −78 ± 119 | 13.8% |
+| seed 1 at 27,420 | 27,656 ± 98 | +110 ± 121 | 14.9% |
+| seed 1, 14,596 and 21,148 | 27,392 ± 101 | −154 ± 126 | 9.5% |
+| seed 1, 14,596, 21,148 and 27,420 | 27,377 ± 109 | −170 ± 128 | 10.1% |
+| seed 1, all four from 8,508 | 27,450 ± 93 | −97 ± 118 | 8.1% |
+| seed 2, 14,596 and 21,148 | 27,625 ± 87 | +79 ± 112 | 11.8% |
+
+- **The seeds have moved apart.** Seed 2 at 21,148 is as far from seed 1 at 14,596 (26.2, by the size of the weight difference) as each is from their common start (32.7 and 27.3).
+- **Averages top out less often** than the networks in them, and score fewer Tetrises.
+- Decay already averages out noise within a run, so this doesn't test averaging copies at a constant rate. That is running.
+
+[Every race](results/weight-averages.csv). Made with [`tools/mix.py`](tools/mix.py) and [`tools/paired.py`](tools/paired.py).
 
 ## Search on the one-phase from-scratch networks
 
@@ -417,6 +459,8 @@ A network that scores every placement of all seven pieces in one pass over a boa
 `SEARCH=K` revalues the K best placements over all seven next pieces, which takes about 23 evaluations a piece. The pruning network ([`src/pruner.h`](src/pruner.h)) runs once on each of those K boards, and only the replies it favours are valued. It has the generator network's trunk with a 128-wide dense layer and one output for each orientation, left edge and drop-or-tuck, 150,000 parameters in all.
 
 **Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
+
+**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,059 ± 284 points with best 3 to 80%, over 256 paired races. The other seed of that shape loses nothing measurable (+1 ± 232).
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
 
@@ -792,6 +836,22 @@ python3 ends.py 0 3 double-1 2 4 8 12 20
 python3 check.py 0 3 double-1 4 8 12
 ```
 
+### The same endings under search
+
+They are worth much less to a player that searches. The student's best players, with the ending networks for the last 20 pieces, on blocks 4–7, 1,024 races each, paired with the same player without them:
+
+| search | ending networks | points | gain | topped out, with / without | network evaluations a move, with / without |
+|---|---|---:|---:|---:|---:|
+| 5/3 | two a depth, averaged | 29,972 | +21 ± 14 | 4.5% / 5.4% | 813 / 810 |
+| adaptive, 0.001, three ahead | two a depth, averaged | 30,121 | +29 ± 15 | 3.9% / 3.4% | 1,155 / 833 |
+| adaptive, 0.001, three ahead | one a depth | 30,125 | +33 ± 15 | 3.6% / 3.4% | 1,163 / 833 |
+
+- **None is a clear gain,** and the three share their races, so they are not separate evidence. Greedy, the same networks gained 103 ± 17 on blocks 0–3. Search finds most of what they know.
+- **One network a depth does as well as two here:** +4 ± 7. The second matters for making the labels, not for playing.
+- The adaptive player also spends more evaluations with them, about 40% more, so part of its gain may be extra search. Its table was fitted without them.
+
+`ENDINGS=file,19` makes `race` value boards with up to 19 pieces left by the pair ([`src/ending.h`](src/ending.h)), and `ENDINGS=file,19,1` by the first of each pair. `fitted/export.py` writes the file. [Every race](results/fitted/endings/search-races.csv).
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |
@@ -964,6 +1024,27 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
 - It started from the generator's values, so this is not a from-scratch result.
 
+#### Horizon 500 for long play
+
+**Continuing the student at horizon 500 makes it much better over 10,000 pieces, at a small cost over 340.** Two seeds continued from the first seed's constant-rate state at 14,596 updates with `CAP=500 CLOCK=340`, so the clock inputs kept their old scale, and with the 64 streams' clocks spread over 1–500. Rate 0.0001, and 1,000 further updates of decay for each copy scored. Every copy is listed; none was picked. 340 pieces: blocks 0–3 (1,024 races). 10,000 pieces: block 0 (256 races), all planning 500 pieces ahead. Changes are paired with the first row; ± is race luck only. [Every race](results/student-horizon-500.csv).
+
+| Horizon | Seed | Updates | 340 pieces | Change | 10,000 pieces | Change | Topped out in 10,000 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 340 | 1 | 14,596 | 27,523 |  | 599,419 |  | 55% |
+| 340 | 1 | 21,148 | 27,437 | −86 ± 176 | 392,376 | −207,043 ± 22,562 | 73% |
+| 340 | 1 | 27,420 | 27,524 | +1 ± 183 | 395,537 | −203,881 ± 23,611 | 75% |
+| 340 | 2 | 14,596 | 27,134 | −389 ± 179 | 461,175 | −138,243 ± 23,582 | 68% |
+| 340 | 2 | 21,148 | 27,473 | −50 ± 173 | 576,265 | −23,154 ± 21,884 | 46% |
+| 500 | 1 | 20,596 | 27,098 | −425 ± 180 | 679,808 | +80,389 ± 22,238 | 45% |
+| 500 | 1 | 26,596 | 27,334 | −190 ± 184 | 641,151 | +41,732 ± 22,896 | 54% |
+| 500 | 2 | 20,596 | 27,264 | −259 ± 169 | 664,326 | +64,908 ± 24,528 | 40% |
+
+- All three horizon-500 copies beat all five horizon-340 copies over 10,000 pieces. The averages are 662,000 and 485,000.
+- **Long-race strength varies a lot between copies that look alike at 340 pieces.** The first seed lost a third of its 10,000-piece score between 14,596 and 21,148 updates while its 340-piece score hardly moved. Judge long play directly, on more than one copy.
+- Part of the gap may be the start: both horizon-500 seeds began from the training state behind the best long-playing horizon-340 copy. They did improve on it, where the same run continued at horizon 340 got much worse.
+- At 340 pieces they average 186 below the horizon-340 copies, so horizon 340 remains the choice for those races.
+- Over 1,000 pieces no horizon-500 copy is clearly different from the reference.
+
 ### Rows and columns from random weights in one phase
 
 The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one, two and four hours it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
@@ -978,6 +1059,16 @@ The row-and-column network (51,898 weights) trained on seven-piece targets from 
 | [1103189712](models/onephase-1103189712-27800.bin) | 4 hours | 27,800 | 27,023 ± 49 | 27,109 | −48 ± 169 |
 
 The second hour added 377 and 60, the next two 250 and 214. With decay the copies took 72 minutes, 2.2 hours and 4.2 hours. The machine's speed varied by up to about 1.5 times during these runs, so compare updates rather than seconds between runs.
+
+**Confirmed on fresh races.** Both 4-hour copies, greedy, fixed beforehand and raced once on blocks 100–115 (4,096 races each, [every race](results/confirmation-340-onephase.csv)), paired with networks raced there earlier:
+
+| Seed | Points | Against run 1 of the generator (27,050) | Against the first student (27,447) | Topped out |
+|---|---:|---:|---:|---:|
+| 642556484 | 27,334 ± 67 | +284 ± 87 | −113 ± 83 | 14.0% |
+| 1103189712 | 27,142 ± 68 | +93 ± 84 | −304 ± 83 | 16.0% |
+| Mean of both | 27,238 | +189 ± 75 | −209 ± 72 | |
+
+So about 4.2 core-hours from random weights at least match run 1, which took about 22. ± covers race luck only, not the spread between seeds. The student began by copying run 1, so its cost includes run 1's.
 
 The generator scores 27,158 on blocks 0–3 after about 22 core-hours. On those races both 4-hour copies are within one standard error of it. The runs were interrupted once and continued from saved states; seconds count training only.
 

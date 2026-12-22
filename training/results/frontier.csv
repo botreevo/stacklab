@@ -1,10 +1,13 @@
 date,player,us_per_move,time_margin,file,key,status
-2026-12-22,"27K network, greedy",44,1.4,confirmation-340.csv,greedy,base
-2026-12-22,"27K network, best 3, one ahead",136,1.4,confirmation-340.csv,pruned-3-80,base
-2026-12-22,"27K network, adaptive 0.004",644,1.4,confirmation-340.csv,adaptive-0.004,base
-2026-12-22,"27K network, 5/3, two ahead",1645,1.4,confirmation-340.csv,pruned-5-3-80,base
-2026-12-22,"student, adaptive 0.004",458,1.4,confirmation-340.csv,student-adaptive-0.004,base
-2026-12-22,"student, 5/3, two ahead",1626,1.4,confirmation-340.csv,student-pruned-5-3-80,base
-2026-12-22,"student, greedy",44.4,1.1,confirmation-340-student.csv,,base
-2026-12-22,"student, best 3, one ahead",138,1.1,confirmation-340.csv,student-pruned-3-80,base
-2026-12-22,"student, adaptive 0.001, three ahead",1482,1.1,confirmation-340.csv,student-adaptive-0.001-three-ahead,base
+2026-12-22,"27K network, greedy",47.3,1.4,confirmation-340.csv,greedy,base
+2026-12-22,"27K network, best 3, one ahead",140.6,1.4,confirmation-340.csv,pruned-3-80,base
+2026-12-22,"27K network, adaptive 0.004",658.2,1.4,confirmation-340.csv,adaptive-0.004,base
+2026-12-22,"27K network, 5/3, two ahead",1735.0,1.4,confirmation-340.csv,pruned-5-3-80,base
+2026-12-22,"student, adaptive 0.004",496.0,1.4,confirmation-340.csv,student-adaptive-0.004,base
+2026-12-22,"student, 5/3, two ahead",1757.9,1.4,confirmation-340.csv,student-pruned-5-3-80,base
+2026-12-22,"student, greedy",43.5,1.1,confirmation-340-student.csv,,base
+2026-12-22,"student, best 3, one ahead",135.8,1.1,confirmation-340.csv,student-pruned-3-80,base
+2026-12-22,"student, adaptive 0.001, three ahead",1825.7,1.1,confirmation-340.csv,student-adaptive-0.001-three-ahead,base
+2026-12-22,"student, adaptive 0.1",85.2,1.1,confirmation-340-dial.csv,student-adaptive-0.1,new
+2026-12-22,"student, adaptive 0.01",314.5,1.1,confirmation-340-dial.csv,student-adaptive-0.01,new
+2026-12-22,"student, adaptive 0.002",647.3,1.1,confirmation-340-dial.csv,student-adaptive-0.002,new

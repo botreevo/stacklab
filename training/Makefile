@@ -50,6 +50,8 @@ test: all
 	$(BUILD)/test-live
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/both.c -lm -o $(BUILD)/test-both
 	$(BUILD)/test-both
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 -DSTART=-10 tests/traced.c -lm -o $(BUILD)/test-traced
+	$(BUILD)/test-traced
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/live.c -lm -o $(BUILD)/test-live-rc
 	$(BUILD)/test-live-rc
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/both.c -lm -o $(BUILD)/test-both-rc
@@ -76,10 +78,26 @@ $(BUILD)/sweep: src/eval.c FORCE | $(BUILD)
 $(BUILD)/live: src/live.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+# Why survivors die, and where their risky boards come from. Needs CFLAGS with LONG_CYCLE=1 and the network's START.
+$(BUILD)/doom: src/doom.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/doomboth: src/doomboth.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/both: src/both.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/closecalls: src/closecalls.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/calibrate: src/calibrate.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/selfprice: src/selfprice.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/survive: src/survive.c FORCE | $(BUILD)

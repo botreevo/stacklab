@@ -1,0 +1,133 @@
+/* both.c with a price on dying that finds its own level: what a life is worth, the player's own Tetrises per life.
+
+   selfprice run SEED UPDATES FALL KEEP PRICE FROM     resumable: the same command carries on
+
+   Build with TETRIS_ONLY=1 (without it, a life's worth is in points). PRICE is where the price starts. FROM is
+   scratch, survivor:MODEL (a live.c network, as in both.c) or both:MODEL (both outputs kept).
+   In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
+   fixed, but still measures.
+
+   Training games are full of random spells, so their deaths say nothing about real play. Beside them, the
+   playing network plays Clean pieces an update in games with no spells, each from empty until it dies.
+   A life's worth is points per piece over deaths per piece. Deaths are too rare to count alone, so
+     deaths per piece = c * (mean predicted risk) * (1-DISCOUNT)/DISCOUNT,
+     c = (deaths seen + Prior) / (deaths predicted + Prior),
+   where in steady play a calibrated network has c = 1. Points and risk are averaged over a half-life of Quick
+   updates and c over Slow. Every 100 updates the price goes a tenth of the way to the estimate, on a log scale,
+   and by at most a factor of 2 in 1,000 updates, between Least and Most. */
+#define TESTING
+#include "both.c"
+#undef TESTING
+enum {Games=8,Clean=496,Quick=1000,Slow=4000};
+static const double Prior=3,Least=1200*300.,Most=1200*3e6;
+static struct {Board b[Games];LongPieces rng[Games];double pieces,points,risk,seen,expected,price;long total,died,tetrises;} m;
+// RISKY=n in the environment: n times an update, on average, a training game not in a spell jumps to a risky board
+// that clean play reached. The last Held of them are kept for each unit of log risk down to -Levels, and a jump
+// picks a level evenly, so boards about to die come up as often as the far commoner uneasy ones.
+enum {Levels=8,Held=256};
+static double risky;static struct {Board b[Levels][Held];long n[Levels];Pieces dice;long jumps;} store;
+static void jump(void){
+ for(int j=0;j<Streams;j++){
+  if(uniform(&store.dice)*Streams>=risky)continue;
+  int l=(int)(uniform(&store.dice)*Levels);long n=store.n[l]<Held?store.n[l]:Held;double u=uniform(&store.dice);
+  if(spoil[j]||!n)continue;
+  live[j]=store.b[l][(int)(u*n)];store.jumps++;
+ }
+}
+static void measure(void){
+ double quick=exp2(-1./Quick),slowly=exp2(-1./Slow);
+ m.pieces*=quick;m.points*=quick;m.risk*=quick;m.seen*=slowly;m.expected*=slowly;
+ for(int i=0;i<Clean;i++){
+  int g=i%Games;Board b=m.b[g],a;b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);
+  Pair x=pick(&b,nextLongPiece(m.rng+g),&s.target,&slow,&base,&a);m.pieces++;m.total++;
+  if(a.finished){m.seen++;m.died++;m.b[g]=(Board){0};continue;}
+  double r=exp(x.risk)*(1-DISCOUNT)/DISCOUNT;m.risk+=r;m.expected+=r;
+  m.points+=a.score-b.score;m.tetrises+=a.linesCleared==4;
+  a.score=a.linesCleared=a.tetrises=0;m.b[g]=a;
+  if(risky&&x.risk>-Levels){int l=(int)-x.risk;store.b[l][store.n[l]++%Held]=a;}
+ }
+}
+// TRACE=x in the environment: each target takes x of what follows from the target of the board actually reached
+// next, and the rest from the network's forecast. A forecast of the landing just picked is too rosy, as it was
+// picked for looking good, and one-step targets hand that on at every step. With the trace, real deaths reach
+// back about 1/(1-x) pieces directly. That is noisy, so it needs LOSS=mean, which settles on the mean of the
+// noise. The trace stops where a random spell chose the move, and at the end of the batch.
+static double trace;
+static void collectTraced(void){
+ static struct {double q,r,points;int on,dead;} step[N];static Pair kept[7];
+ for(int i=0;i<N;i++){
+  int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
+  Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
+  Board next[7];double q=0,r=0;
+  for(int p=0;p<7;p++){kept[p]=pick(&b,p,&s.target,&slow,&base,next+p);q+=kept[p].points;r+=exp(kept[p].risk);reward+=(next[p].score-b.score)/7.;}
+  buf[i].b=b;step[i].q=q/7;step[i].r=r/7;heightSum+=maxHeight(&b);
+  int piece=nextPiece(&stream[j]);long before=spoiled;live[j]=follow(b,next[piece],piece,j,log(DISCOUNT*r/7));
+  step[i].on=spoiled==before;step[i].dead=next[piece].finished;step[i].points=(next[piece].score-b.score)*.001;
+ }
+ for(int i=N;i--;){
+  double q=step[i].q,r=step[i].r,x=trace;
+  if(step[i].on&&step[i].dead){r+=x*(1-r);q+=x*(0-q);}
+  else if(step[i].on&&i+Streams<N){r+=x*(exp(buf[i+Streams].alive)-r);q+=x*(step[i].points+buf[i+Streams].y-q);}
+  buf[i].y=DISCOUNT*q;buf[i].alive=log(DISCOUNT*r);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));
+ }
+}
+static double calibration(void){return (m.seen+Prior)/(m.expected+Prior);}
+static double worth(void){return m.points/(m.risk*calibration());}
+static void adjust(void){
+ double step=.1*log(fmax(worth(),1e-9)/price),most=log(2)/10;
+ price=fmin(Most,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));
+}
+static void begin(const char *from){
+ char *model=strchr(from,':');
+ if(model){FILE *f=fopen(model+1,"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);}
+ if(!strncmp(from,"survivor:",9)){
+  float bias=START;
+#if SPATIAL
+  bias+=s.net.out[D];
+#endif
+  for(int j=0;j<Last;j++)s.net.win[j]=s.net.out[j];
+  memset(s.net.out,0,sizeof s.net.out);s.net.win[Last]=bias;
+ }else if(!strcmp(from,"scratch"))s.net.win[Last]=START;
+ else assert(!strncmp(from,"both:",5));
+ s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
+}
+// As keepState in live.c, with the measurements and the price as well.
+static void keep(const char *name,Progress p){
+ char tmp[100];sprintf(tmp,"%s.tmp",name);m.price=price;
+ FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
+}
+#ifndef CHECKING
+int main(int argc,char **argv){
+ if(argc!=8||strcmp(argv[1],"run")){fprintf(stderr,"usage: %s run SEED UPDATES FALL KEEP PRICE FROM\n",argv[0]);return 2;}
+ unsigned seed=strtoul(argv[2],0,10);long updates=atol(argv[3]),fall=atol(argv[4]),every=atol(argv[5]);price=atof(argv[6]);
+ const char *loss=getenv("LOSS");meanRisk=loss&&!strcmp(loss,"mean");int adapt=!getenv("ADAPT")||atoi(getenv("ADAPT"));
+ if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
+ if(getenv("RISKY"))risky=atof(getenv("RISKY"));
+ init(seed);chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];
+ for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);
+ sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);FILE *f=fopen(resume,"rb"),*log;
+ if(f){
+  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
+  log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
+ }else{
+  begin(argv[7]);log=fopen(name,"w");assert(log);
+  fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises\n");
+ }
+ double start=now()-p.seconds,saved=now();
+ while(p.update<updates){
+  long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
+  if(risky)jump();
+  if(trace)collectTraced();else collectBoth();
+  learnBoth();measure();
+  if(r%100)continue;
+  if(adapt)adjust();
+  fprintf(log,"%ld,%.1f,%.2f,%.3f,%.3f,%.0f,%.0f,%.3f,%.5f,%.0f,%ld,%ld,%ld\n",r,now()-start,heightSum/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),
+   price/1200,worth()/1200,calibration(),m.points/1200/m.pieces,m.pieces/m.risk,m.total,m.died,m.tetrises);fflush(log);
+  deaths=0;heightSum=reward=pointsError=riskError=0;p.logged=ftell(log);p.seconds=now()-start;
+  if(every&&r%every==0){sprintf(name,"model-%u-%ld-%.0f.bin",seed,r,price);save(name);}
+  if(now()-saved>SAVE_EVERY){keep(resume,p);saved=now();}
+ }
+ if(risky)printf("%ld jumps\n",store.jumps);
+ fclose(log);sprintf(name,"final-%u-%.0f.bin",seed,price);save(name);
+}
+#endif

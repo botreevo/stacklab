@@ -36,7 +36,7 @@ static float plain(const Board *b,const Net *net){
 #endif
 static double loss(void){
  build(&s.net,&online);Cache c;double v=forward(&b,&s.net,&online,&c),z=logit(&s.net,&c);
- return .7*v+.1*(log1p(exp(-z))+.7*z);       // back(e=.7, label=.3)
+ return .7*v+SURVIVAL*(log1p(exp(-z))+.7*z);       // back(e=.7, label=.3)
 }
 int main(void){
  setvbuf(stdout,NULL,_IONBF,0);
@@ -68,7 +68,7 @@ int main(void){
   b=cand[(int)(uniform(&rng)*k)];if(b.finished)b=(Board){0};
  }
  assert(ended);printf("%d parameters; %d candidates (%d topped out), largest difference %.1e\n",n,moves,ended,worst);assert(worst<1e-4);
- b=(Board){0};b.horizon=60;for(int i=0;i<9;i++)b=move(b,nextPiece(&rng),59);
+ b=(Board){0};b.horizon=60;for(int i=0;i<9;i++){b=move(b,nextPiece(&rng),59);if(b.finished){b=(Board){0};i=-1;}b.horizon=60;}
  assert(!b.finished);b.horizon=60;
  build(&s.net,&online);Cache c;Net g={0};static Table dt;
  forward(&b,&s.net,&online,&c);back(&c,.7,.3,&g,&dt,&b);kernelGradient(&g,&dt);

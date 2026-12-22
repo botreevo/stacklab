@@ -21,11 +21,11 @@ int main(){
     assert(buf[i].y==.001f*(a.score-b.score) && buf[i].alive==!a.finished);
    }
 #endif
-   if(a.finished)killed++;
-   else {
-    Board nb=i+Streams<N?buf[i+Streams].b:live[j];
-    assert(!memcmp(nb.rows,a.rows,sizeof a.rows));
-   }
+   Board nb=i+Streams<N?buf[i+Streams].b:live[j];
+   killed+=a.finished;
+   if(RESTART==2)assert((i+Streams<N?nb.horizon:phase[j])==(a.finished||b.horizon==1?CAP:b.horizon-1));
+   if((RESTART&&a.finished)||(RESTART==2&&b.horizon==1))assert(!maxHeight(&nb));
+   else if(!a.finished)assert(!memcmp(nb.rows,a.rows,sizeof a.rows));
   }
   assert(killed==train_deaths);
  }

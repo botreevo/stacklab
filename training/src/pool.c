@@ -18,6 +18,10 @@ int main(int argc,char**argv){
    if(N!=1000||MINI!=100||TRACE!=.875f||MIRROR)printf(",\"batch\":%d,\"mini\":%d,\"trace\":%g,\"mirror\":%d",N,MINI,TRACE,MIRROR);
    if(Streams!=64||FOLLOW!=.1f)printf(",\"streams\":%d,\"follow\":%g",Streams,(double)(FOLLOW));
    if(THREADS>1)printf(",\"threads\":%d",THREADS);
+   if(EPOCHS!=3||RESTART||SURVIVAL!=.1f||!BUMPS||PLAINADAM)printf(",\"epochs\":%d,\"restart\":%d,\"survival\":%g,\"bumps\":%d,\"plainadam\":%d",EPOCHS,RESTART,(double)(SURVIVAL),BUMPS,PLAINADAM);
+#if SPATIAL
+   if(!RESIDUAL||LEAK!=.05f)printf(",\"residual\":%d,\"leak\":%g",RESIDUAL,(double)(LEAK));
+#endif
    puts("}");
    return 0;
  }
@@ -55,7 +59,7 @@ int main(int argc,char**argv){
  if(!resume)fprintf(logfile,"update,seconds,points,topouts,tetrises,height_sum,empty_visits\n");
  for(int r=done+1;r<=end;r++){
   long long before=train_deaths;
-  learningRate=rateAt(r,rounds);
+  learningRate=rateAt(r,rounds);adamStep=(r-1L)*EPOCHS*(N/MINI);
   train();
   stalled=train_deaths-before==N?stalled+1:0;
   if(stalled>=100){printf("collapsed,%d\n",r);return 42;}

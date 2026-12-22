@@ -1,0 +1,5 @@
+player,price_tetrises,pieces,deaths,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high,pieces_per_life,life_low,life_high,tetris_line_share,points_per_piece,real_over_predicted,ratio_low,ratio_high
+mean-survivor-s1,7951,40000000,232,6523,5735,7451,172414,151599,196943,0.3784,57.335,2.513,2.2,2.858
+log-survivor-s1,3990,40000000,463,3648,3330,4005,86393,78871,94836,0.4224,61.825,3.74,3.407,4.097
+mean-1e8-s1,10805,40000000,178,8514,7351,9917,224719,194027,261762,0.3789,57.383,2.524,2.167,2.923
+mean-scratch-s1,712,40000000,967,1829,1717,1950,41365,38838,44101,0.4426,63.856,2.168,2.034,2.309

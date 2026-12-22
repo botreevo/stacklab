@@ -3,6 +3,7 @@
    goal train POINTS RECORDS SEED UPDATES       fit a network to the chance of reaching a need, by self-play
    goal reach POINTS RECORDS NET FIRST N NEED... games from empty, NET against playing for points on the same pieces
    goal match POINTS RECORDS NET TOTAL STARTS FIRST N     two players, NET against playing for points, from uneven starts
+   goal solo POINTS RECORDS - TOTAL STARTS FIRST N        the rival's games alone, with its Tetrises
    goal compare POINTS RECORDS NET TOTAL POSITIONS N      the landing on one board when ahead and when behind
                                                 RIVAL or SEARCH_RIVAL is the rival's network, the second with the search of searcher.c.
                                                 SEARCH_MINE=5,3 looks two ahead for this side, on POINTS = SEARCH_RIVAL's network
@@ -210,15 +211,24 @@ static void moveSide(Side *x,int piece,int rule,const Side *rival){
  if(rule>=0){moves++;changed+=best!=mean;}x->score+=c[best].score-x->b.score;x->b=c[best];
 }
 static void matches(int rule,const char *starts,int first,int count){ // a start is two records with their head starts in `points`
- FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,score,rival,topped,rival_topped\n");
+ FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,score,rival,topped,rival_topped,tetrises,rival_tetrises\n");
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++)for(int seat=0;seat<2;seat++){
   if(seat&&!memcmp(r[0].rows,r[1].rows,sizeof r[0].rows)&&r[0].lines==r[1].lines&&r[0].points==r[1].points)break; // the same match again
   Side x[2];for(int k=0;k<2;k++){Record *a=r+(k^seat);x[k]=(Side){boardOf(a->rows),a->lines,a->points};}
   Pieces rng={r[0].game}; // both move on the same piece, neither seeing the other's landing for it
   while(!done(x)||!done(x+1)){int p=nextPiece(&rng);Side was=x[0];moveSide(x,p,rule,x+1);if(rivals)moveRival(x+1,p);else moveSide(x+1,p,-1,&was);}
-  printf("%d,%d,%.1f,%d,%d,%d,%d\n",first+i,seat,x[0].score>x[1].score?1:x[0].score<x[1].score?0:.5,x[0].score,x[1].score,x[0].b.finished,x[1].b.finished);
+  printf("%d,%d,%.1f,%d,%d,%d,%d,%d,%d\n",first+i,seat,x[0].score>x[1].score?1:x[0].score<x[1].score?0:.5,x[0].score,x[1].score,x[0].b.finished,x[1].b.finished,x[0].b.tetrises,x[1].b.tetrises);
  }
  fprintf(stderr,"%.1f%% of moves differ from playing for points\n",100.*changed/moves);
+}
+/* The rival's games alone, from the first board of each start. With the same pieces, two such players make a match. */
+static void solo(const char *starts,int first,int count){
+ FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,tetrises,lines,score,topped,pieces,last_tetris\n");
+ for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++){
+  Side x={boardOf(r[0].rows),r[0].lines,0};Pieces rng={r[0].game};int pieces=0,last=0;
+  while(!done(&x)){int was=x.b.tetrises;moveRival(&x,nextPiece(&rng));pieces++;if(x.b.tetrises>was)last=pieces;}
+  printf("%d,%d,%d,%d,%d,%d,%d\n",first+i,x.b.tetrises,x.b.linesCleared,x.score,x.b.finished,pieces,last);
+ }
 }
 /* Both players hold the same board. The lead is what gives one of two independent draws from the forecast an 85% chance to
    end ahead of the other. The landing is printed for that lead, for none, and for being as far behind. */
@@ -248,6 +258,7 @@ int main(int argc,char **argv){
  if(trained>0&&getenv("SECOND")){FILE *f=fopen(getenv("SECOND"),"rb");assert(f&&fread(&second,sizeof(Net),1,f)==1&&fread(&secondTold,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);pair=1;build(&second,&secondTable);cacheAt=3;tabulate(&second,&secondTable);cacheAt=0;}
  if(getenv("RIVAL")){FILE *f=fopen(getenv("RIVAL"),"rb");assert(f&&fread(&rivalNet,sizeof rivalNet,1,f)==1&&fgetc(f)==EOF);fclose(f);rivals=1;build(&rivalNet,&rivalTable);cacheAt=4;tabulate(&rivalNet,&rivalTable);cacheAt=0;}
  if(getenv("SEARCH_RIVAL")){searcherOpen(getenv("SEARCH_RIVAL"));rivals=searching=1;}
+ if(!strcmp(argv[1],"solo")){assert(rivals&&argc==9);solo(argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(getenv("SEARCH_MINE")){sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);assert(rivals&&trained<1);if(!searching)searcherOpen(argv[2]);searcherMiss(spread,bias);}
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}

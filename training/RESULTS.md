@@ -59,7 +59,7 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 
 Width 32, from random weights, seven-piece targets (`EXPECT=1`, `DELTA=1`), 1,300 seconds and then 4,000 updates of learning-rate decay (1,614–1,686 s in all, equal within 1% for each pair). Four seeds an arm, the same seeds in both, trained side by side on one machine. No collapses and no picking. Greedy play on blocks 0–31: 8,192 races of each length and 640,000 continuous pieces per network. ± is the standard error over seeds.
 
-| Game | RACE_H | CAP 100, PLAY_H 100 | CAP 500, PLAY_H up to 500 | Difference, paired by seed |
+| Game | 27,388_H | CAP 100, PLAY_H 100 | CAP 500, PLAY_H up to 500 | Difference, paired by seed |
 |---|---:|---:|---:|---:|
 | 340-piece race | 340 | 22,729 ± 113 | 23,453 ± 226 | +724 ± 133 |
 | 1,000-piece race | 1,000 | 59,125 ± 232 | 66,886 ± 715 | +7,761 ± 567 |
@@ -312,7 +312,7 @@ Greedy races of 325 pieces from empty on Zen's rules, blocks 0–3 (1,024 races,
 - **It is playing off its own objective.** It was trained on 130-line games. Its lines-left input is still 130 minus the lines cleared. In a 325-piece race from empty that also fixes the pieces left, because 4 × pieces left + cells on the board = 10 × lines left. Only the ending differs from what it was trained for.
 - **Why:** not settled. It differs from Zen in shape (full-width row features and full-height column features, 51k parameters), in recipe (seven-piece targets) and in compute (about 22 core-hours).
 - **Rules.** Scoring, top-out, piece draw and starting board are the same in both engines. The generator was trained with only the landings one action away from a straight drop, where Zen allows every reachable landing. It makes no difference to dist5: 26,033 with every landing and 26,007 without, on blocks 0–1.
-- **A 130-line game takes 346 pieces, not 325.** Over seeds 1–600, dist5's 465 completed greedy games took 346.3 on average (SD 5.3), because about 84 cells are left on the board at the end. 325 is the minimum. dist5 scores 27,247 in those longer games.
+- **A 130-line game takes 346 pieces, not 325.** Over seeds 1–600, dist5's 465 completed greedy games took 346.3 on average (185 5.3), because about 84 cells are left on the board at the end. 325 is the minimum. dist5 scores 27,247 in those longer games.
 - Zen networks were picked on overlapping blocks, which flatters them.
 
 `src/race.c` plays the races. `CFLAGS="-DSEARCH=K -DREPLIES=R"` adds the same search to either network: the K best placements are revalued over all seven next pieces, and with R > 0 the R best replies are revalued a piece further. On 54 shared races, `SEARCH=3` gave the generator network 27,691 against 27,744 for turbostack-gen's own `look=3`. It gives the same result as `src/eval.c` on all 512 races compared.
@@ -513,7 +513,7 @@ The 16 networks averaged 6,426 over their last minute. A different cohort of 64 
 
 ## Network width
 
-| Width | Seeds | Run time (relative) | Final 1,000 updates | SD | Range | Top-outs per final 1,000 updates | Collapse retries |
+| Width | Seeds | Run time (relative) | Final 1,000 updates | 185 | Range | Top-outs per final 1,000 updates | Collapse retries |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 8 | 16 | 0.37× | 6,112 | 319 | 5,422–6,453 | 4,764 | 1 |
 | 16 | 16 | 0.53× | 6,386 | 163 | 5,935–6,580 | 4,023 | 0 |
@@ -540,7 +540,7 @@ All 64 runs were resumed from their saved state (`tools/extend.py`, exactly equi
 | 32 | 6,413 (90) | 6,444 (74) | 6,453 (69) | 6,486 (93) | +73 ± 30 |
 | 64 | 6,429 (96) | 6,431 (72) | 6,450 (62) | 6,487 (74) | +58 ± 29 |
 
-Means over each 1,000-update window, with the SD in brackets. [Per-seed data](results/width-sweep-68k.csv).
+Means over each 1,000-update window, with the 185 in brackets. [Per-seed data](results/width-sweep-68k.csv).
 
 ![Width sweep to 68k updates](results/width-sweep-68k.png)
 
@@ -576,7 +576,7 @@ F="WIDTH=16 SPATIAL=1 CAP=500"
 make $F DELTA=1 BUILD=b1 CFLAGS="-DRATE=.0005f" b1/train
 make $F DELTA=1 DECAY=6000 BUILD=b2 CFLAGS="-DRATE=.0005f" b2/train
 make $F DELTA=2 DECAY=1407 BUILD=b3 CFLAGS="-DRATE=.0005f -DEXPECT=1" b3/train
-make $F DELTA=2 BUILD=e CFLAGS="-DPLAY_H=340 -DRACE_H=340" e/eval
+make $F DELTA=2 BUILD=e CFLAGS="-DPLAY_H=340 -D27,388_H=340" e/eval
 SEEDS=325 COMPUTE_INPUT=b1 COMPUTE_OUTPUT=r1 WORKERS=4 python3 tools/pool.py 4 24000
 EXTEND_FROM=r1 COMPUTE_INPUT=b2 COMPUTE_OUTPUT=r2 WORKERS=4 python3 tools/extend.py 30000
 EXTEND_FROM=r2 COMPUTE_INPUT=b3 COMPUTE_OUTPUT=r3 WORKERS=4 python3 tools/extend.py 35628
@@ -628,16 +628,19 @@ SEEDS=325 COMPUTE_INPUT=build-averaged COMPUTE_OUTPUT=runs-averaged python3 tool
 
 The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. The higher rate was stopped at 14,620 updates. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
 
-Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. Still running. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. A second seed at 0.0001, from the same fitted start, is running.
+Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. A second seed at 0.0001, from the same fitted start, is running.
 
 | Learning rate | Updates | Constant rate | Decayed | Decayed, against the student | Decayed, against the generator |
 |---|---:|---:|---:|---:|---:|
 | 0.0001 | 8,508 | 26,794 | 26,918 | +662 ± 188 | −240 ± 175 |
 | 0.0001 | 14,596 | 27,123 | 27,523 | +1,268 ± 187 | +366 ± 174 |
+| 0.0001 | 21,148 | 26,981 | 27,437 | +1,182 ± 187 | +280 ± 172 |
+| 0.0001 | 27,420 | 27,388 | 27,524 | +1,269 ± 185 | +367 ± 179 |
 | 0.0005 | 8,420 | 26,259 | 26,863 | +608 ± 178 | −294 ± 169 |
 | 0.0005 | 14,620 | 26,404 | 26,816 | +561 ± 186 | −341 ± 169 |
 
 - **The lower rate has pulled ahead:** its later decayed copy leads the higher rate's by 707 ± 177. The two were level six thousand updates earlier. Since then it gained 606 ± 178, and the higher rate changed by −47 ± 172. With one run each, this could still be luck of the run.
+- **It levels off after about two hours.** The decayed copy at 27,420 updates (3.45 h) is 1 ± 183 from the one at 14,596 (1.88 h), so the run was stopped there.
 - **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
 - It started from the generator's values, so this is not a from-scratch result.
@@ -704,7 +707,7 @@ Build with `DECAY=6000` ([usage](README.md#build-and-run)). Seven-piece targets 
 
 ## Horizon 500 at width 16
 
-| Countdown horizon | Seeds | Final 1,000 updates | SD | SE | Range | Top-outs per final 1,000 updates | Collapse retries | Update to 5,000 (median) | Seconds per run |
+| Countdown horizon | Seeds | Final 1,000 updates | 185 | SE | Range | Top-outs per final 1,000 updates | Collapse retries | Update to 5,000 (median) | Seconds per run |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 500 | 64 | 6,365 | 299 | 37 | 5,797–6,845 | 1,122 | 2 | 692 | 384 |
 | 100 | 16 | 6,466 | 107 | 27 | 6,273–6,624 | 4,039 | 0 | 464 | 368 |
@@ -732,7 +735,7 @@ Width 16, four disjoint bands, 30,000 updates, otherwise baseline. Only `CAP` di
 | Deaths per million, same | 358 | 694 | |
 
 - On horizons up to 100, the horizon-500 models are clearly worse. Only a fifth of their training decisions have 100 or fewer pieces remaining.
-- In 500-piece races the groups are indistinguishable. A horizon-100 model there plans 100 ahead until the last 100 pieces, then counts down (`RACE_H=500 PLAY_H=100`). It never needs extrapolation. The horizon-500 model plans over the true remaining horizon. Its scores vary more by seed (SD 1,774 against 1,047). The bimodal split carries over: the high training group averages 29,941, the rest 28,280.
+- In 500-piece races the groups are indistinguishable. A horizon-100 model there plans 100 ahead until the last 100 pieces, then counts down (`27,388_H=500 PLAY_H=100`). It never needs extrapolation. The horizon-500 model plans over the true remaining horizon. Its scores vary more by seed (185 1,774 against 1,047). The bimodal split carries over: the high training group averages 29,941, the rest 28,280.
 - Planning 500 ahead halves deaths in continuous play but gives up 6% of points.
 - Training to horizon 500 does not lift the plateau near 6,450. It splits the seeds into a stronger and a weaker strategy. Picking the best seeds by training score might help, but the experiment does not test that selection on fresh streams.
 
@@ -761,7 +764,7 @@ COMPUTE_INPUT=build-w16-c100 COMPUTE_OUTPUT=runs/w16-c100 WORKERS=4 python3 tool
 python3 tools/horizon.py runs/w16-c500 runs/w16-c100 --csv results/horizon-500.csv --plot results/horizon-500-v1.png
 make ARCH=native WIDTH=16 CAP=500 BUILD=build-e500-h500 CFLAGS=-DPLAY_H=500 build-e500-h500/eval
 make ARCH=native WIDTH=16 CAP=500 BUILD=build-e500-h100 CFLAGS=-DPLAY_H=100 build-e500-h100/eval
-make ARCH=native WIDTH=16 CAP=100 BUILD=build-e100-r500 CFLAGS="-DPLAY_H=100 -DRACE_H=500" build-e100-r500/eval
+make ARCH=native WIDTH=16 CAP=100 BUILD=build-e100-r500 CFLAGS="-DPLAY_H=100 -D27,388_H=500" build-e100-r500/eval
 make ARCH=native WIDTH=16 CAP=100 BUILD=build-e100-h100 build-e100-h100/eval
 python3 tools/evalpool.py results/horizon-500-eval.csv build-e500-h500:runs/w16-c500 build-e500-h100:runs/w16-c500 \
   build-e100-r500:runs/w16-c100 build-e100-h100:runs/w16-c100
@@ -823,7 +826,7 @@ Does valuing a board as the larger of its two orientations during training, not 
 
 The same experiment at width 32: 64 horizon-500 seeds and 16 horizon-100 controls, 30,000 updates each. Both pools ran one after the other on one 4-core machine with four workers. That machine was not the one the width-16 runs used, so compare seconds only within each section. [Per-seed data](results/horizon-500-w32.csv).
 
-| Countdown horizon | Seeds | Final 1,000 updates | SD | SE | Range | Top-outs per final 1,000 updates | Collapse retries | Update to 5,000 (median) | Seconds per run |
+| Countdown horizon | Seeds | Final 1,000 updates | 185 | SE | Range | Top-outs per final 1,000 updates | Collapse retries | Update to 5,000 (median) | Seconds per run |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 500 | 64 | 6,394 | 243 | 30 | 6,018–6,833 | 1,131 | 1 | 604 | 761 |
 | 100 | 16 | 6,468 | 80 | 20 | 6,339–6,626 | 3,659 | 0 | 566 | 685 |
@@ -877,7 +880,7 @@ All 64 horizon-500 networks averaged, against each alone, on blocks 8–15: 2,04
 
 ### 325-piece races at width 32
 
-The benchmark race on blocks 16–23: 2,048 paired races and 160,000 continuous pieces per player. No player was picked on these blocks. Run 22 was picked in 500-piece races on blocks 0–7. Horizon-500 networks are built with `PLAY_H=325 RACE_H=325`, horizon-100 networks with `RACE_H=325`. [All players](results/race325-w32.csv).
+The benchmark race on blocks 16–23: 2,048 paired races and 160,000 continuous pieces per player. No player was picked on these blocks. Run 22 was picked in 500-piece races on blocks 0–7. Horizon-500 networks are built with `PLAY_H=325 27,388_H=325`, horizon-100 networks with `27,388_H=325`. [All players](results/race325-w32.csv).
 
 | Player | Evaluations per landing | 325-piece races | Minus run 22 | Continuous points/100 | Deaths per million |
 |---|---:|---:|---:|---:|---:|

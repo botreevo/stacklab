@@ -1068,8 +1068,10 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 | plausible mistakes, 1 in 25 | 101 | 22,614 | −1,719 ± 139 | 25.8% | 64,457 | −5,325 ± 597 | 34.6% |
 | plausible mistakes, 1 in 25 | 102 | 15,642 | −9,240 ± 143 | 44.8% | 24,308 | −46,862 ± 726 | 81.8% |
 | own best (control), 1 in 25 | 101 | 24,409 | +75 ± 149 | 27.7% | 68,384 | −1,398 ± 674 | 37.6% |
+| own best (control), 1 in 25 | 102 | 24,514 | −368 ± 136 | 23.4% | 70,252 | −918 ± 671 | 30.6% |
+| own best (control), 1 in 25 | 103 | 24,332 | −493 ± 141 | 27.3% | 69,729 | −2,279 ± 658 | 33.7% |
 
-- **The bad boards do the harm, not the mechanism.** The control is level with `WEAK=0` at 340 pieces. It is about two standard errors behind at 1,000, on one seed; two more are running.
+- **The bad boards do most of the harm; the mechanism does a little.** Over three seeds the control averages 262 ± 172 behind `WEAK=0` at 340 pieces and 1,532 ± 399 behind at 1,000 (± over seeds), and is behind on all three at 1,000. At the same rate the spoiled boards cost 1,719 and more at 340, and 5,325 and more at 1,000. Seed 103 without weak play scores 24,825 and 72,008.
 - **Seed 102 at 1 in 25 fell apart late in its decay.** Its training score dropped from about 5,200 to 4,050 points per 100 pieces over the last 1,000 updates. Before the decay it was 2,354 ± 143 behind at 340 pieces, so it trailed either way.
 - No target depends on what a spoiled board became: `tests/spoil.c` on `weak-play` checks this to the bit and catches a deliberate leak.
 - Why training on bad boards also weakens ordinary play is unknown.

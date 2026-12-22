@@ -361,7 +361,7 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 
 - **All five are level** within their intervals. Both seeds together, the log loss makes 17,690 (14,847–21,252) Tetrises per life without the bank and 17,573 (14,329–21,799) with it.
 - **Risk estimates do improve.** On ordinary boards real risk falls from 11 times the prediction to 5–8 with the bank and 6 with the mean loss. The player then lives longer and makes fewer Tetrises, as if the price had gone up.
-- **So risk estimates don't look like what limits these small networks.** From 150,000 to 500,000 Tetrises the peak is flat, at about 16,000–22,000 per life. The shape may matter more: rows and columns make about 55,000 on ordinary points.
+- **So risk estimates don't look like what limits these small networks.** From 150,000 to 500,000 Tetrises the peak is flat, at about 16,000–22,000 per life. The shape matters far more: rows and columns reach 123,953 and 170,903 on ordinary points at prices 1e8 and 3e8, in direct play ([frontier](results/endless-frontier.csv)).
 - **The quick estimate was too kind to one network.** It gave the mean loss 24,900 Tetrises per life where direct play gives 18,014. That was the highest of several, which is the one most likely to be flattered. The other four agree with direct play.
 
 ```sh

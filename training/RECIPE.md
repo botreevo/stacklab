@@ -39,6 +39,21 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
 
+## Optional: steer the well to the right
+
+**A right well scores [0.91 ± 0.14 points of max more](RESULTS.md#a-right-well-causes-a-higher-score) than a left one, and chance picks the side.** So look once, at 2,400 updates, and mirror the whole training state if the well has settled on the left. About half of seeds need it, so expect about 0.45 on average, and less spread between seeds.
+
+```bash
+TRAIN_STOP=2400 build/train SEED 8200
+python3 tools/mirror_state.py state.bin state.bin 16 24 16 64 --if-left
+build/train --resume state.bin 8200
+```
+
+- **Known only for the baseline recipe at 8,200 updates**, on four seeds, with the decayed finish. Longer runs, other sizes and play with search are untested.
+- **If it says the well has settled on neither side** (exit status 3, nothing written), train on for 400 updates and ask again. Mirroring earlier is a gamble, because the leading side can still change. If it hasn't settled by half of the run, leave it alone and say so with the result: mirroring has only been tried at 2,400. All 12 runs checked with 64 boards and 1,000 decisions had settled by 1,600 updates; a run with 32 boards took until about 4,000.
+- It works with and without the running average (`-DAVERAGE=n`), which is mirrored too. `make test-mirror` checks the tool.
+- Mirror once only, and report which runs were mirrored.
+
 ## Removing them
 
 Each arm changes one thing and trains for 7,200 updates plus the 1,000-update finish, on the seeds 642556484 and 1103189712, whose unchanged runs score 26,585 and 26,749. Greedy 340-piece races, blocks 0–31. `CFLAGS` for each: `onepass` `-DEPOCHS=1`, `nosurvival` `-DSURVIVAL=0`, `noresidual` `-DRESIDUAL=0`, `relu` `-DLEAK=0`, `plainclock` `-DBUMPS=0`, `empty` `-DRESTART=1`, `games` `-DRESTART=2`, `notarget` `-DFOLLOW=1`, `plainadam` `-DPLAINADAM=1`.

@@ -1997,6 +1997,15 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - Before training, five sizes were [timed](results/size/timing.csv). Their times per move were on barely trained networks and understate the spread. Times for the trained ones are under [size with search](#network-size-with-search).
 - Sizes are set with `WIDTH=` and `CFLAGS="-DROWF= -DCOLF= -DHID="`. Gradients and cached values check at all five.
 
+### Rows only, without the column part
+
+**Leaving out the 10 column features looks slightly better at equal training time, but four seeds don't settle it.** After two hours the 37,034-weight network averages 27,055 greedy points (66.3% of max) against 26,689 (65.4%) for rows and columns: +366 ± 153 over seeds, or +0.9 ± 0.4 points of max, ahead on all four. After one hour it's +275 ± 246, with the seeds split two and two. Horizon 340, rate 0.0005, greedy 340-piece races on blocks 0–31 (8,192 a network). [Every seed](results/size/rows-only.csv).
+
+- **The gain is from speed.** Rows only fits in about 1.8 times the updates in the same time. The comparison at equal updates wasn't made.
+- Each seed ran beside its rival at the same priority, so both saw the same machine speed. The second pair of seeds got fewer updates because other work was running.
+- One seed gives most of the lead (+773; the others are +45, +380 and +265).
+- Build with `CFLAGS=-DCOLF=0`.
+
 ### Network size with search
 
 **With pruned search, the best size depends on the time per move: 13,342 weights up to about 60 µs, 13,342 or 51,898 from 70 to 200 µs, and 51,898 from 300 µs.** The 115,670 is never ahead. It's about 0.5 points of max or more behind up to 460 µs, and level with the 51,898 only at 600. All from random weights, 340-piece races on blocks 0–7, 2,048 for every network and setting, two seeds of each size.

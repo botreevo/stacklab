@@ -21,7 +21,7 @@
    In a match both players have a board of their own and the same pieces, and play until 130 lines are cleared or the stack
    is too high. The higher score wins and a tie is half. NET takes the chance of reaching each of 32 evenly likely final
    scores of its rival, by TOTAL, and averages them. */
-#define CACHES 3 // 0 the trained network, 1 the points network, 2 the forecast
+#define CACHES 4 // 0 the trained network, 1 the points network, 2 the forecast, 3 a second trained network
 #include "net.h"
 #include <time.h>
 #include <stddef.h>
@@ -30,6 +30,7 @@ typedef struct {uint32_t game;uint16_t rows[20];uint8_t lines,damaged,topped,sli
 enum {K=11,Streams=64,N=1000};
 typedef struct {float cond[K][D];} Told; // the need's share of the hidden layer
 static struct {Told net,target,m,v;} told;
+static Net second;static Told secondTold;static Table secondTable;static int pair; // pair: C is the average of two networks
 static Net points;static Table pointsTable;static float spread[CAP+1];
 static Record *pool;static long pooled;static Pieces dice;
 static int most(int lines){return 1200*((lines+3)/4);}
@@ -42,6 +43,8 @@ static void tell(float gap,float *k){gap=gap<-4?-4:gap>4?4:gap;for(int i=0;i<K-1
 static float odds(float gap){float x=-1.7f*gap;return x<-12?-12:x>12?12:x;}
 static float sigmoid(float x){return 1/(1+expf(-x));}
 // The chance that board b, with these lines to go, still scores `need`. expect is the points network's forecast.
+static int within=130; // WITHIN in the environment: C is used once this few lines are left
+static float trust=1; // TRUST in the environment: how much of C to use when playing
 static int trained=1; // 0: C = 0, -1: play for points
 static void hiddenSums(const Board *b,const Net *net,const float *clock,float *x){ // as cached() in spatial.h, but added to x
  mul(16,D,1,clock,(const float*)(net->dense+Spatial),x);
@@ -53,13 +56,15 @@ static void hiddenSums(const Board *b,const Net *net,const float *clock,float *x
   for(int j=0;j<D;j++)x[j]+=t[j];}
 }
 static float reachAny(Board *b,int lines,const int *needs,int n,float expect){ // the average over n needs
- float sum[D]={0},total=0;int ready=0;
+ float sum[D]={0},sum2[D]={0},total=0;int ready=0;
  for(int i=0;i<n;i++){
   if(needs[i]<=0){total++;continue;}
   if(b->finished||lines<=0||needs[i]>most(lines))continue;
-  float gap=(needs[i]-expect)/spread[b->horizon],x[D],k[K];if(trained<1){total+=sigmoid(odds(gap));continue;}
-  if(!ready){hiddenSums(b,&s.target,basis[b->horizon],sum);ready=1;}
-  Cache c;memcpy(x,sum,sizeof x);tell(gap,k);mul(K,D,1,k,(const float*)told.target.cond,x);finish(&s.target,x,&c);total+=sigmoid(odds(gap)+logit(&s.target,&c));
+  float gap=(needs[i]-expect)/spread[b->horizon],x[D],k[K];if(trained<1||lines>within){total+=sigmoid(odds(gap));continue;}
+  if(!ready){hiddenSums(b,&s.target,basis[b->horizon],sum);ready=1;if(pair){cacheAt=3;hiddenSums(b,&second,basis[b->horizon],sum2);cacheAt=0;}}
+  Cache c;memcpy(x,sum,sizeof x);tell(gap,k);mul(K,D,1,k,(const float*)told.target.cond,x);finish(&s.target,x,&c);float extra=logit(&s.target,&c);
+  if(pair){memcpy(x,sum2,sizeof x);mul(K,D,1,k,(const float*)secondTold.cond,x);finish(&second,x,&c);extra=(extra+logit(&second,&c))/2;}
+  total+=sigmoid(odds(gap)+trust*extra);
  }
  return total/n;
 }
@@ -212,7 +217,7 @@ static void compare(const char *positions,int count){
  }
 }
 int main(int argc,char **argv){
- assert(argc>=6);openPoints(argv[2],argv[3]);
+ assert(argc>=6);if(getenv("TRUST")&&strcmp(argv[1],"train"))trust=atof(getenv("TRUST"));if(getenv("WITHIN"))within=atoi(getenv("WITHIN"));openPoints(argv[2],argv[3]);
  if(!strcmp(argv[1],"train")){train(strtoul(argv[4],0,10),atol(argv[5]));return 0;}
  if(!strcmp(argv[1],"check")){
   openTotal(argv[4]);FILE *f=fopen(argv[5],"rb");assert(f&&argc==7);Record r;
@@ -221,6 +226,7 @@ int main(int argc,char **argv){
  }
  assert(argc>=8);trained=!strcmp(argv[4],"-")?-1:strcmp(argv[4],"0")!=0;
  if(trained>0){FILE *f=fopen(argv[4],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fread(&told.target,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
+ if(trained>0&&getenv("SECOND")){FILE *f=fopen(getenv("SECOND"),"rb");assert(f&&fread(&second,sizeof(Net),1,f)==1&&fread(&secondTold,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);pair=1;build(&second,&secondTable);cacheAt=3;tabulate(&second,&secondTable);cacheAt=0;}
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}
  assert(!strcmp(argv[1],"reach"));printf("game,need,score,topped\n");

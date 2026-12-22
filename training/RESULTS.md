@@ -205,41 +205,41 @@ Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it
 
 ### The student's dial, development races
 
-**One dial traces the whole frontier for the student, and the table fitted on the student itself is the better one.** Blocks 0–7, 2,048 races each, the same pieces for every player. "Fixed" is greedy, the best 3 one ahead (138 µs) and 5/3 (1,626 µs), interpolated in log time to the same µs.
+**One dial traces the whole frontier for the student, and the table fitted on the student itself is the better one.** Blocks 0–7, 2,048 races each, the same pieces for every player. "Fixed" is greedy, the best 3 one ahead (136 µs) and 5/3 (1,758 µs), interpolated in log time to the same µs.
 
 With the [student's own table](models/adaptive/student-two-ahead.txt), up to two ahead:
 
 | price | µs a move | points | topped out | over fixed at equal time | over the three-level table at equal time |
 |---:|---:|---:|---:|---:|---:|
-| 0.3 | 59 | 28,260 ± 88 | 10.4% | +306 ± 102 | +29 ± 74 |
-| 0.1 | 84 | 28,987 ± 79 | 7.3% | +509 ± 84 | +222 ± 61 |
-| 0.06 | 95 | 29,045 ± 84 | 7.1% | +383 ± 87 | +80 ± 80 |
-| 0.03 | 141 | 29,281 ± 80 | 6.6% | +69 ± 91 | +79 ± 78 |
-| 0.02 | 186 | 29,402 ± 81 | 6.2% | +116 ± 90 | +116 ± 68 |
-| 0.01 | 282 | 29,654 ± 83 | 5.8% | +256 ± 90 | +129 ± 86 |
-| 0.004 | 474 | 29,853 ± 77 | 4.4% | +318 ± 67 | +124 ± 72 |
-| 0.002 | 602 | 29,921 ± 75 | 4.3% | +321 ± 56 | +114 ± 41 |
+| 0.3 | 62 * | 28,260 ± 88 | 10.4% | +206 ± 99 | +29 ± 74 |
+| 0.1 | 85 | 28,987 ± 79 | 7.3% | +461 ± 84 | +245 ± 62 |
+| 0.06 | 99 | 29,045 ± 84 | 7.1% | +305 ± 87 | +49 ± 82 |
+| 0.03 | 154 | 29,282 ± 80 | 6.6% | +43 ± 89 | +69 ± 74 |
+| 0.02 | 197 | 29,402 ± 81 | 6.2% | +100 ± 89 | +115 ± 68 |
+| 0.01 | 314 | 29,654 ± 83 | 5.8% | +232 ± 88 | +111 ± 81 |
+| 0.004 | 499 | 29,853 ± 77 | 4.4% | +313 ± 67 | +116 ± 68 |
+| 0.002 | 647 | 29,921 ± 75 | 4.3% | +313 ± 56 | +105 ± 41 |
 
 With the [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the generator:
 
 | price | µs a move | points | topped out | over fixed at equal time |
 |---:|---:|---:|---:|---:|
-| 1 | 48 | 27,972 ± 90 | 10.4% | +310 ± 102 |
-| 0.3 | 66 | 28,382 ± 85 | 9.9% | +258 ± 92 |
-| 0.1 | 98 | 29,019 ± 80 | 6.7% | +307 ± 85 |
-| 0.06 | 135 | 29,189 ± 82 | 6.6% | +11 ± 92 |
-| 0.03 | 214 | 29,328 ± 84 | 5.9% | +5 ± 84 |
-| 0.02 | 276 | 29,517 ± 78 | 6.1% | +125 ± 83 |
-| 0.01 | 451 | 29,713 ± 77 | 4.8% | +191 ± 77 |
-| 0.004 | 651 | 29,832 ± 78 | 4.1% | +211 ± 61 |
-| 0.002 | 1,098 | 29,925 ± 75 | 5.1% | +166 ± 69 |
-| 0.001 | 1,720 | 30,005 ± 72 | 3.9% | +141 ± 81 |
-| 0.0003 (1,024 races) | 4,670 | 30,018 ± 111 | 4.4% | +67 ± 126 |
+| 1 | 50 * | 27,972 ± 90 | 10.4% | +208 ± 99 |
+| 0.3 | 69 * | 28,382 ± 85 | 9.9% | +158 ± 91 |
+| 0.1 | 100 | 29,019 ± 80 | 6.7% | +260 ± 85 |
+| 0.06 | 142 * | 29,189 ± 82 | 6.6% | -29 ± 92 |
+| 0.03 | 225 * | 29,328 ± 84 | 5.9% | -8 ± 84 |
+| 0.02 | 297 | 29,517 ± 78 | 6.1% | +109 ± 82 |
+| 0.01 | 458 | 29,713 ± 77 | 4.8% | +194 ± 77 |
+| 0.004 | 684 * | 29,832 ± 78 | 4.1% | +210 ± 61 |
+| 0.002 | 1,125 | 29,925 ± 75 | 5.1% | +176 ± 69 |
+| 0.001 | 1,826 | 30,005 ± 72 | 3.9% | +141 ± 81 |
+| 0.0003 (1,024 races) | 4,908 * | 30,018 ± 111 | 4.4% | +67 ± 126 |
 
-- **At 0.6 ms the student's own table scores level with 5/3,** +56 ± 53 on these races in about 37% of its time.
-- **The generator's dial fell below the best 3 between about 0.15 and 0.3 ms; the student's doesn't.** With its own table it is level near 140 µs and ahead on both sides.
+- **At 0.65 ms the student's own table scores level with 5/3,** +56 ± 53 on these races in about 37% of its time.
+- **The generator's dial fell below the best 3 between about 0.15 and 0.3 ms; the student's doesn't.** With its own table it is level near 150 µs and ahead on both sides.
 - **The third piece is only used at a price of 0.002 or less.** Above that the three-level table looks two ahead at most, so its extra cost there probably comes from being fitted on the other network.
-- Times are medians of six or seven short rounds beside three of the generator's players, converted to the scale of the other tables, and spread by 10–20% between rounds. 0.001 was timed separately over 80 races. The errors above don't include timing.
+- Times are from [an idle machine](results/timing/student-two-ahead-dial.csv), over 80 races each. They run about 4–8% above the older times in the other tables, so compare them only with each other. The ones marked * were timed on a busier machine and scaled up 5%, the average gap for the settings timed on both. The errors don't include timing.
 
 [Summary](results/student-dial.csv) and [every race](results/student-dial-races.csv).
 

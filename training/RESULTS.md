@@ -419,7 +419,7 @@ Eighteen shapes fitted to generator run 1's values for the same 10 CPU-minutes e
 
 Each score has a standard error of 130–210 from race luck. `c3x16` is 3×3 patches with 16 channels. `r24c16` is 24 numbers per row and 16 per column, with weights shared between rows and between columns. `sums` adds the channels up along each row, `bands` over three bands of five rows, and `flat` passes every cell on. `d64d64` is two dense layers. A step is 64 decisions, including the teacher's labels.
 
-- **Row and column summaries take the top four places.** For one 3×3 layer into 64 units, they beat row sums by about 1,200 points and passing every cell by about 2,300, with far fewer weights than the latter.
+- **Row and column summaries take the top four places.** For one 3×3 layer into 64 units, they beat row sums (with twice the channels) by about 1,200 points and passing every cell by about 2,300, with far fewer weights than the latter.
 - **A second dense layer helps:** +398 ± 189 and +479 ± 194 over the single layer in the two seeds, for no measurable time.
 - **4×4 patches make no difference** with one layer: −94 ± 187 and +61 ± 197.
 - **Dropping the column part** costs 113 ± 190 and 225 ± 202, not clear, and saves about 40% of the time per move.

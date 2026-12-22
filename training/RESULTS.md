@@ -396,7 +396,7 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 - **The gain comes from living longer, not from more Tetrises.** They live 2.9M and 4.0M pieces against 0.64M, but only 10% and 7% of lines are Tetrises, against 27–28%. At 500,000 the mean loss goes too far (estimated 10,200 Tetrises per life), so its best price is lower than the log loss's. Prices under 150,000 haven't been tried with both.
 - **Quick estimates are good for ranking, not for the last word.** For the mean loss's two seeds they gave 24,900 and 21,900, where direct play gave 18,014 and 26,591.
 
-**The larger shape agrees so far.** Rows and columns at 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, [quick estimates](results/selfprice-quick.csv), greedy: 379,000 (328,000–439,000) Tetrises per life for the mean loss and bank, one seed, against 261,000 (229,000–299,000) for a second seed of the log loss and 241,000 (179,000–325,000) for its first. A second seed and direct play on 100M pieces are running.
+**The larger shape agrees so far.** Rows and columns at 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, [quick estimates](results/selfprice-quick.csv), greedy: 379,000 (328,000–439,000) and 512,000 (440,000–597,000) Tetrises per life for two seeds of the mean loss and bank, against 261,000 (229,000–299,000) for a second seed of the log loss and 241,000 (179,000–325,000) for its first. Direct play on 100M pieces is running.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart

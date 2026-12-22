@@ -2,6 +2,7 @@
 
 usage: GEN=<turbostack-gen checkout> RUN1=<run1-gen11900.weights> python3 tools/lengths.py play LENGTH FIRST LAST PLAYER [PLAYER ...]
        python3 tools/lengths.py table OUT.csv        every race found so far, by player and length
+       python3 tools/lengths.py take                 first copy in races other tools saved: see TAKE
 
 Players are in PLAYERS below. Finished pieces of work are kept in RACES (default runs-lengths), so the same command
 resumes. A Zen network plans at most its own horizon ahead, and the 27K network is shown at
@@ -25,6 +26,7 @@ def add(name, options, model, us, dial=None, env=None, cflags=''):
     PLAYERS[name] = (options, f'{cflags} {SEARCH}' if dial else cflags, {**env, 'PRICE': str(dial)} if dial else env or {}, model, us)
 add('27K greedy', 'GEN', 'RUN1', 47.3)
 add('27K adaptive .004', 'GEN', 'RUN1', 658, .004, OLD)
+add('27K adaptive .01', 'GEN', 'RUN1', 450, .01, OLD)
 add('student greedy', RC + ' CAP=340', STUDENT, 43.5)
 for price, us in ((.1, 85), (.01, 315), (.002, 647)): add(f'student dial {price:g}'.replace('0.', '.'), RC + ' CAP=340', STUDENT, us, price, OWN)
 add('student three ahead .001', RC + ' CAP=340', STUDENT, 1826, .001, THREE)
@@ -66,6 +68,23 @@ def load(name, length):
     for f in (RACES / slug(name) / str(length)).glob('*.csv'):
         for r in csv.DictReader(f.open()): out[int(r['block']), int(r['race'])] = [int(r[k]) for k in ('points', 'topped', 'tetrises', 'lines', 'pieces')]
     return out
+# Races already in results/, checked to be these players: the 1,000-piece ones repeat exactly for the student.
+TAKE = [('long-races.csv', dict(player=p), n) for p, n in (('generator-greedy', '27K greedy'), ('generator-adaptive-0.01', '27K adaptive .01'),
+        ('student-greedy', 'student greedy'), ('student-adaptive-0.01', 'student dial .01'),
+        ('horizon-500-seed1-adaptive-0.01', 'student h500 s1 dial .01'), ('horizon-500-seed2-adaptive-0.01', 'student h500 s2 dial .01'))]
+TAKE += [('student-horizon-500.csv', dict(horizon='500', seed=str(s), updates='20596', planning_horizon='500'), f'student h500 s{s} greedy') for s in (1, 2)]
+def take():
+    for file, want, name in TAKE:
+        parts = {}
+        for r in csv.DictReader(open(ROOT / 'results' / file)):
+            if all(r[k] == v for k, v in want.items()): parts.setdefault((r.get('race_pieces') or r['game'], int(r['block']), int(r['race']) // 16), []).append(r)
+        for (length, block, part), rows in parts.items():
+            out = RACES / slug(name) / length / f'{block}-{part}.csv'
+            if len(rows) != 16 or out.exists(): continue
+            out.parent.mkdir(parents=True, exist_ok=True); tmp = out.with_suffix('.tmp')
+            with tmp.open('w', newline='') as f:
+                w = csv.DictWriter(f, 'block race points topped tetrises lines pieces'.split(), extrasaction='ignore', lineterminator='\n'); w.writeheader(); w.writerows(rows)
+            tmp.rename(out)
 def mean(v): return st.mean(v), st.stdev(v) / math.sqrt(len(v))
 def table(target):
     rows = []
@@ -89,6 +108,7 @@ def table(target):
     for r in rows: print(f"{r['length']:>6} {r['player']:26} {r['races']:5} {r['points']:>9} ± {r['se']:<8} tet {r['tetris_rate_pct']:5} top {r['topped_pct']:5} dpm {r['deaths_per_million_before_last_50']:6} vs best {r['minus_best']} ± {r['minus_best_se']}")
 
 if __name__ == '__main__':
+    if sys.argv[1] == 'take': take(); sys.exit()
     if sys.argv[1] == 'table': table(sys.argv[2]); sys.exit()
     length, first, last = map(int, sys.argv[2:5]); names = sys.argv[5:]
     assert last < 100 or first > 115, 'blocks 100-115 are for confirmation only'

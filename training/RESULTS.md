@@ -794,9 +794,32 @@ Does a different shape beat the band-pooled one when trained by self-play from r
 - Rows and columns lead 5-row width 16, 1-row width 16 and 5-row width 32 by 1,044 ± 761, 1,108 ± 391 and 1,142 ± 296 (four paired seeds), for the same updates but about 8–13 times the time.
 - Rows and columns used a base rate of .0005; bands used the default .0015. In 3,000-update pilots (4 seeds, 325 pieces) rows and columns scored 13,937 ± 1,058 at .0015, 16,512 ± 996 at .0005 and 15,726 ± 1,842 at .0002.
 
-**Then seven-piece targets.** The four row-and-column runs continued with `EXPECT=1` for 38 more minutes (5,628 updates, the last 1,407 decaying) reach **24,920 ± 134**, topping out in 21.2% of races, after about 97 core-minutes from random weights. That is +2,654 ± 457 on where they started, paired.
+**Then seven-piece targets.** Runs 0–3 of each shape continued with `EXPECT=1`, again finishing with decay. Minutes count from random weights:
 
-This does not yet show that shape is the reason, or how much is due to the targets rather than the extra training and second decay. The bands with seven-piece targets for equal time, and the row-and-column runs continued on ordinary targets, are running. Time per move is not measured yet.
+| Shape | Updates | Score | Ended by topping out | Core-minutes a run | Rows and columns lead by, paired |
+|---|---:|---:|---:|---:|---:|
+| **Rows and columns** | 35,628 | **24,920 ± 134** | 21.2% | 97 | |
+| 5-row bands, width 32, equal time | 108,184 | 24,470 ± 48 | 25.3% | about 94 | 450 ± 128 |
+| 5-row bands, width 32, shorter | 56,076 | 23,995 ± 124 | 26.4% | 37 | 925 ± 186 |
+| 5-row bands, width 16 | 74,384 | 23,594 ± 192 | 31.5% | 46 | 1,326 ± 220 |
+| 1-row bands, width 16 | 61,180 | 23,528 ± 422 | 31.7% | 47 | 1,392 ± 369 |
+
+- **At equal training time, rows and columns beat width 32 by 450 ± 128**, ahead on all four seeds. Compare only the first two rows for shape: the other bands trained for half the time or less.
+- Longer training is worth about as much as the shape: width 32 gained 475 from another 57 minutes. Whether the gap closes with more time is untested.
+- The equal-time run was set in updates, because the machine slowed partway. Its 94 minutes is converted to the speed the other runs had.
+- What is due to the targets, rather than extra training and a second decay, isn't separated here; [the switch-point test](#from-random-weights-when-to-start) does that.
+
+**Time per move**, one process on one machine, mean of three repeats of blocks 0–1 ([all repeats](results/shape/time-per-move.csv)). Use the ratios, good to about 10%:
+
+| Shape | µs a move | Ratio |
+|---|---:|---:|
+| 5-row bands, width 16 | 19.8 | 1.00 |
+| 1-row bands, width 16 | 32.7 | 1.65 |
+| 5-row bands, width 32 | 36.4 | 1.84 |
+| Rows and columns, cached (`DELTA=2`) | 45.2 | 2.28 |
+| Rows and columns, no cache (`DELTA=0`) | 325.6 | 16.4 |
+
+The bands ran with `DELTA=0`. Rows and columns are affordable only with the cache: then they cost 1.24 times width 32 a move.
 
 The four finished networks and run 0's full training state are in [results/shape/x-sp](results/shape/x-sp). To repeat:
 

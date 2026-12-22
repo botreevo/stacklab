@@ -561,6 +561,7 @@ One network climbs through rising prices with the mean loss and the bank ([ladde
 - **At a Tetris rate of 36–38%,** 1,003 weights make about 2,100 Tetrises per life, 13,342 about 89,000 and 51,898 about 450,000. So 13 times the weights gave about 43 times the Tetrises, and 4 times more gave about 5 times. That mixes direct play with quick estimates.
 - **1,003 weights level off near 4,000,** whatever the price. From 20,000 to 60,000 the lifetime more than doubles but the Tetris rate halves, and seed 2 makes no more Tetrises.
 - **13,342 weights were still gaining at the highest price tried,** so 174,000 isn't their limit.
+- **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000. So this size with search passes the 51,898-weight networks without it.
 - **About 4,000 weights has no comparable row yet.** Small bands (4,993) made 27,804 and 27,270 above, but at a Tetris rate of only 7–10%. Rows and columns 4/8/4/16 on this schedule hardly ever make Tetrises after 4,000 updates at a first price of 3,000, in both seeds. That is the survivor trap, and it is being run again from 300.
 
 ```sh

@@ -92,7 +92,8 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 | 2469936583, averaged | .002, two ahead | 73.76 ± 0.18 | 72.5% | 4.3% | +0.70 ± 0.22 |
 | 2469936583, averaged | .001, three ahead | 74.28 ± 0.19 | 73.0% | 3.5% | +1.18 ± 0.23 |
 
-- The last row is also +0.48 ± 0.22 over the student's record settings on the same races. It is the better of two networks, so expect less on fresh races. Not confirmed yet.
+- The last row is also +0.48 ± 0.22 over the student's record settings on the same races. It is the better of two networks, so expect less on fresh races.
+- **Confirmation, planned before running (22 December):** `onephase-2469936583-27800-avg1000`, adaptive search at .001 up to three ahead, `models/adaptive/run1-three-ahead.txt`, pruner `models/pruner/five-642556484-8200-medium.net` at `PRUNE=99,.8`; 4,096 races on blocks 100–115, once. Main test: paired difference from the student's record (73.83% of max). Second test: paired difference from the confirmed from-scratch player (73.65%). Both are reported whichever way they go.
 - **This doesn't show that averaging beats decay.** The two average +0.02 ± 0.19 against the decayed network, which is a third seed. The seeds come in the same order [without search and with decay](#rows-and-columns-from-random-weights-in-one-phase), so much of the gap is the seed.
 - Both settings were fixed beforehand, and only the better network went on to the second.
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).

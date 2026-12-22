@@ -1,0 +1,4 @@
+strength,network,tetrises_per_life,normal_player,normal_tetrises_per_life,normal_deaths,cut,cut_low,cut_high
+0.29,trained-.29-v3600,1329.5,tetris-only V 500k from V 50k,445958,9,335,175,738
+0.41,trained-.41-v500,110.58,tetris-only V 500k from V 50k,445958,9,4.03e+03,2.11e+03,8.87e+03
+0.58,trained-.58-v16,5.7,tetris-only V 500k from V 50k,445958,9,7.82e+04,4.09e+04,1.72e+05

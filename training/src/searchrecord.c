@@ -8,11 +8,11 @@ static int repliesNow;
 #include "race.c"
 #undef main
 static float deep(Board *c,const Board *b,int h,int replies,float mass,long *e,long *p){
- pruneReplies=99;massReplies=mass;repliesNow=replies;long e0=evaluations,p0=passes;
- float v=(c->score-b->score)+ahead(*c,h-1,replies>0);*e=evaluations-e0;*p=passes-p0;return v;
+ pruneReplies=99;massReplies=mass;repliesNow=replies;long e0=networkCalls,p0=passes;
+ float v=(c->score-b->score)+ahead(*c,h-1,replies>0);*e=networkCalls-e0;*p=passes-p0;return v;
 }
 int main(int argc,char **argv){
- assert(argc==4);initTables();assert(gen_load(argv[3]));fastSetup();assert(prunerLoad(getenv("PRUNER_NET")));
+ assert(argc==4);loadNetwork(argv[3]);assert(prunerLoad(getenv("PRUNER_NET")));
  Pieces r={(uint32_t)atoll(argv[1])};time_t end=time(0)+atoi(argv[2]);
  for(int game=0;time(0)<end;game++){
   Board b={0};int skip=nextPiece(&r);

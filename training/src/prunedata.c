@@ -1,14 +1,16 @@
 // Labels for the pruning network: prunedata SEED SECONDS model > records. Boards a one- or two-piece
 // search would meet in the network's own 340-piece races, with every landing of all seven pieces valued.
 // record: u16 rows[20], u16 lines, u16 pieces left, float16 regret[380] (-1 = no such landing), regret against that piece's best
+#ifndef PRUNER
+#define PRUNER 1
+#endif
 #define main race_main
 #include "race.c"
 #undef main
 #include "pruner.h"
 static double rnd(Pieces *r){return uniform(r);}
 static int label(Board b,int n,Pieces *r,Board *next){ // writes one record; next = random good reply to a random piece
- int cells=4*n-LEFTOVER;for(int i=0;i<20;i++)cells+=__builtin_popcount(b.rows[i]);
- int lines=cells/10;lines=lines>130?130:lines<1?1:lines;
+ int lines=linesFor(&b,n);
  uint16_t head[22];memcpy(head,b.rows,40);head[20]=lines;head[21]=n;
  _Float16 out[LANDINGS];for(int i=0;i<LANDINGS;i++)out[i]=-1;
  int chosen=nextPiece(r),ok=0,want=(int)(rnd(r)*3);
@@ -26,7 +28,7 @@ static int label(Board b,int n,Pieces *r,Board *next){ // writes one record; nex
  return ok;
 }
 int main(int argc,char **argv){
- initTables();indexLandings();assert(argc==4&&gen_load(argv[3]));fastSetup();
+ assert(argc==4);loadNetwork(argv[3]);indexLandings();
  Pieces r={(uint32_t)atoll(argv[1])};time_t end=time(0)+atoi(argv[2]);long n=0,games=0;
  while(time(0)<end){
   Board b={0};games++;

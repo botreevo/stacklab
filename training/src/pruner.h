@@ -1,3 +1,4 @@
+#pragma once
 // A pruning network: one pass over a board scores every landing of all seven pieces, so a search can
 // value only the most promising replies. Trained by tools/pruner.py on the generator network's own values.
 // Outputs: 19 distinct orientations x 10 left edges x (straight drop, or tucked under something).

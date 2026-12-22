@@ -8,11 +8,7 @@
 #undef main
 int main(int argc,char **argv){
  assert(argc==2);
-#if GENERATOR
- initTables();assert(gen_load(argv[1]));fastSetup();
-#else
- char *args[]={argv[0],"0",argv[1]};setup(3,args);
-#endif
+ loadNetwork(argv[1]);
  double sum[3]={0},off[3]={0};int n=0;Pieces r={424242};
  for(int game=0;game<4;game++){
   Board b={0};

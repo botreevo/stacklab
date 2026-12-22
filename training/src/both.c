@@ -14,6 +14,7 @@
    SURVIVOR is a network from live.c to begin from: its risk is kept, and Q begins at nothing. With FROM_BOTH=1 in
    the environment it is one from both.c, and both outputs are kept. At a high price a survivor may take
    thousands of updates to find Tetrises, or never do.
+   LOSS=mean fits `run`'s risk to the mean of its targets: see meanRisk.
    TILT=s in the environment trains `run` for the game of fixed difficulty in mode.c: pieces come at tilt.h's odds,
    ranked by a fixed judge, not by this player's own risk as live.c's TILT does. JUDGE_LIB is judge.so (judge.c, in the
    judge's own shape) and JUDGE its network. Targets average over the same odds. */
@@ -137,7 +138,7 @@ static void adopt(const char *from){
 }
 // By update count and resumable, as runner in live.c: rate falls over the last FALL updates.
 static void runBoth(unsigned seed,long updates,long fall,long keep,const char *from){
- init(seed);chance.state=seed^0x91e10da5u;openDealer(seed);char resume[80],name[80];Progress p={0};
+ init(seed);chance.state=seed^0x91e10da5u;openDealer(seed);meanRisk=getenv("LOSS")&&!strcmp(getenv("LOSS"),"mean");char resume[80],name[80];Progress p={0};
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
  FILE *f=fopen(resume,"rb"),*log;
  if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}

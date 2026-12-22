@@ -274,7 +274,7 @@ Sixteen greedy players that live 170,000 to 14 million pieces, six of them small
 
 **Written down in advance:** the larger survivor `survive-rc-bank-1`, greedy, lives 1.76 billion pieces (1.39–2.23 billion), from 3 million pieces of play. A billion pieces of direct play should then show no deaths 57% of the time.
 
-**Measured again with fresh play, it lives 1.53 billion pieces, 1.47–1.59 billion.** Each row is 40 rounds of its own, nothing pooled ([data](results/regions/survive-rc-bank-1.csv)):
+**Measured again with fresh play, it lives 1.53 billion pieces, 1.47–1.59 billion.** Each row has its own rounds, 40 unless it says otherwise, and nothing in it is pooled ([data](results/regions/survive-rc-bank-1.csv)):
 
 | Plays start from | Life, pieces | 95% interval | Error | Pieces played |
 |---|---:|---:|---:|---:|
@@ -282,8 +282,9 @@ Sixteen greedy players that live 170,000 to 14 million pieces, six of them small
 | **a level of its own predicted risk** | **1.53 billion** | **1.47–1.59** | 2% | 102M |
 | a level of risk predicted by `survive-long-1` | 1.65 billion | 1.43–1.89 | 7% | 14M |
 | a height | 2.47 billion | 1.53–3.98 | 24% | 60M |
+| a height, 60 further rounds | 1.04 billion | 0.64–1.67 | 24% | 113M |
 
-The three by risk agree. Height is 1.6 times higher, about 2 standard errors, from only 58 deaths. A further 60 rounds by height are being played. The errors are luck of the play only, and the method is checked against direct play only up to lives of 14 million pieces.
+The three by risk agree. The first height set came out about 2 standard errors higher, so a second of fixed size was played, and it came out 1.6 lower. Averaged over all 100 rounds, height gives 1.35 billion, ±19%, within one standard error of 1.53. The two sets differ from each other by 2.2 standard errors. Deaths by height come in clumps: 3 of the last 60 rounds hold 65 of their 162 deaths, because a few boards at row 15 lead to most of them. So even 173 million pieces leave height far looser than 14 million by risk, and its intervals are rough. The errors are luck of the play only, and the method is checked against direct play only up to lives of 14 million pieces.
 
 Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
 

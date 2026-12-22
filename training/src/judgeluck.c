@@ -17,10 +17,5 @@ SHOWN void judgeOpen(const char *model){
 }
 SHOWN void judgeRisks(const uint16_t *rows,double *x){
  Board b={0};for(int i=0;i<20;i++){b.rows[i]=rows[i];for(int j=0;j<10;j++)if(rows[i]>>j&1)b.cols[9-j]|=1u<<(19-i);}
- for(int q=0;q<7;q++){
-  Board a=move(b,q,left);int t=made+(!a.finished&&a.linesCleared==4);double m=0;
-  if(a.finished||!left)m=weight[t<Most?t:Most];
-  else{ForecastCache c;a.score=a.linesCleared=a.tetrises=0;forecastBoard(&fore,&a,left,&c);for(int k=0;k<=Most;k++)m+=c.p[k]*weight[t+k<Most?t+k:Most];}
-  x[q]=-m;
- }
+ for(int q=0;q<7;q++)x[q]=-luckWorth(&fore,b,q,left,made,weight);
 }

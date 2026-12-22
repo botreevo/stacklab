@@ -33,3 +33,9 @@ static void luckWeights(const char *path,int length,double z,double *w){
  }
  for(int k=0;k<=Most;k++){double p=n[k]/all,a=under(below),b=under(fmin(1,below+p));if(!k)a=-40;if(k==Most)b=40;w[k]=(tail(b-z)-tail(a-z))/p;below+=p;}
 }
+/* The average weight over how the race can go on from piece q, on b with `left` pieces to come after it and `made` Tetrises
+   already: what luck deals q in proportion to. */
+static double luckWorth(const Forecast *f,Board b,int q,int left,int made,const double *w){
+ Board a=move(b,q,left);int t=made+(!a.finished&&a.linesCleared==4);double m=0;if(a.finished||!left)return w[t<Most?t:Most];
+ ForecastCache c;a.score=a.linesCleared=a.tetrises=0;forecastBoard(f,&a,left,&c);for(int k=0;k<=Most;k++)m+=c.p[k]*w[t+k<Most?t+k:Most];return m;
+}

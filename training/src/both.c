@@ -48,6 +48,30 @@ static Pair pick(const Board *b,int piece,const Net *net,const Table *table,cons
  if(best<0){*out=*b;out->finished=1;return kept;}
  *out=c[best];return kept;
 }
+// As in live.c, SEARCH=k judges the k best landings again one piece ahead, by the average over the next piece
+// of the best reply. SEARCH_ABOVE=x does so only when the best landing's log risk is above x.
+static void ahead(const Board *b,int piece,const Base *base,int keep,Board *out){
+ Board c[MAXC],best=*b;int n=choices(b,piece,c),found=0;double v[MAXC],top=-INFINITY;float risk=0;Pair p={0,0};
+ for(int i=0;i<n;i++){
+  double r=c[i].score-b->score;p=(Pair){0,0};
+  if(!c[i].finished)p.points=bothAt(base,c+i,&s.target,&slow,&p.risk);
+  v[i]=c[i].finished?-INFINITY:r+1000.*p.points-price*exp(p.risk);
+  if(v[i]>top){top=v[i];best=c[i];risk=p.risk;found=1;}
+ }
+ *out=best;
+ if(!found){out->finished=1;return;}
+ if(keep<2||risk<=searchAbove)return;
+ searched++;top=-INFINITY;
+ while(keep--){
+  int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
+  if(v[k]==-INFINITY)break;
+  Base next;Cache scratch;Board reply;double sum=0;c[k].horizon=1;ready(c+k,&s.target,&slow,&next,&scratch);
+  for(int q=0;q<7;q++){Pair x=pick(c+k,q,&s.target,&slow,&next,&reply);sum+=1000.*x.points-price*exp(x.risk);}
+  sum=c[k].score-b->score+DISCOUNT*sum/7;
+  if(sum>top){top=sum;*out=c[k];}
+  v[k]=-INFINITY;
+ }
+}
 static double pointsError,riskError,reward;
 static void collectBoth(void){
  for(int i=0;i<N;i++){
@@ -132,11 +156,13 @@ static void trainBoth(unsigned seed,double seconds,const char *from){
 }
 static void playBoth(char **argv){
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+ int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
  build(&s.target,&slow);int seed=atoi(argv[4]);long most=atol(argv[5]),limit=atol(argv[6]);
  ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
-  pick(&b,endlessPiece(&rng),&s.target,&slow,&base,&a);pieces++;
+  int piece=endlessPiece(&rng);pieces++;
+  if(search)ahead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
   if(a.finished){died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];
   b=a;b.linesCleared=b.score=b.tetrises=0;

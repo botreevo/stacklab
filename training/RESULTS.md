@@ -398,7 +398,9 @@ V = 1,500,000 (`models/tetris-rc-third-1500000-1.bin`) began from the V = 500,00
 | Greedy | 100M | 9 | 11,000,000 (5,900,000–24,000,000) | 450,000 (230,000–980,000) | 40.1% | 49.5% of max | 49 µs |
 | With search | 400M | 9 | 44,000,000 (23,000,000–97,000,000) | 1,800,000 (940,000–3,900,000) | 40.2% | 49.5% of max | 51 µs |
 
-The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. With search it implied 14 deaths in 400M and there were 9. **Search makes this player live about 4 times as long** (9 deaths in 400M against 9 in 100M, p = 0.004) and costs no Tetrises. [Data](results/tetris-rc.csv).
+**Search makes this player live about 4 times as long** (9 deaths in 400M against 9 in 100M, p = 0.004) and costs no Tetrises. [Data](results/tetris-rc.csv).
+
+**The quick estimates were a little low for this player.** Greedy they said 241,000 (179,000–325,000) Tetrises per life, and with search 1,116,000 (659,000–1,890,000). Direct play gave 446,000 and 1,784,000. That is 18 deaths where the estimates implied 31, about 1.7 times too many. Each pair of ranges overlaps, and together the gap is about two standard errors, so it could still be chance. The order and the gain from search held up.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live

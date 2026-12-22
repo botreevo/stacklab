@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | Item 22. At 6,000 updates both ways of teaching from search trail ordinary training without search (−0.2 and −0.7). 12,000 updates about 22:30 | Races with search, the deciding ones | after 00:30 |
 | Turbo13 | Item 10 at 13,342 and 1,003 weights, strengths .29, .41 and .58, trained about 23:45. Beside it, 13,342 weights with search played directly for 150M pieces a seed | 4,161 weights, if the cut depends on size | about 00:30 |
 | Turbo14 | A 115,670-weight Tetris-only network, two seeds, against 51,898 at V = 1.5M, about 21:00 | The small network's second billion, on spare cores | after 21:00 |
-| Turbo15 | Item 19. Predicting the spread of points: no gain at weight .1 or 1 on two seeds each, seeds 3 and 4 at weight 1 next. One pass costs 3.1 points of max. Plain clock and separate games are training | Everything droppable removed together, four seeds | late evening |
+| Turbo15 | Item 19. Predicting the spread of points: no gain at weight .1 or 1 on two seeds each, seeds 3 and 4 at weight 1 next. One pass costs 3.1 points of max. A plain clock costs about 1.0 and separate games about 30, so both parts stay | Everything droppable removed together, four seeds | late evening |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

@@ -228,3 +228,33 @@ static int nextLongPiece(LongPieces *p) { p->state += 0x9e3779b97f4a7c15ull; ret
 #define ENDLESS(rng, seed) Pieces rng = {(uint32_t)(seed) * 2654435761u + 12345}
 #define endlessPiece nextPiece
 #endif
+// NES=1 deals endless play as NES Tetris does: roll 0-7, and on a 7 or a repeat of the last piece roll again, evenly
+// from the seven, and keep it. NES=2 also has the console's uneven second roll: (0-7 + the last piece's number) mod 7
+// in the console's own order of pieces, so one piece of the seven comes twice as often. FOLLOWS(rng, piece) says what
+// was dealt last, for play that starts in the middle of a game.
+#ifndef NES
+#define NES 0
+#endif
+#if NES
+#if !LONG_CYCLE
+#error "NES needs LONG_CYCLE=1"
+#endif
+typedef struct { uint64_t state; int last; } NesPieces; // last: 1 + the piece, 0 before the first
+static int nextNesPiece(NesPieces *p) {
+  static const int order[7] = {6, 2, 5, 1, 4, 3, 0}, number[7] = {0x12, 0x0a, 0x07, 0x0e, 0x0b, 0x08, 0x02}; // T J Z O S L I, and the numbers of IOJLSZT
+  p->state += 0x9e3779b97f4a7c15ull;
+  uint64_t x = mix64(p->state); // three bits for the first roll, the low half for the second
+  int k = (int)(x >> 61), piece = k < 7 ? order[k] : -1;
+  if (piece < 0 || piece + 1 == p->last) {
+    if (NES == 2 && p->last) piece = order[((x & 7) + number[p->last - 1]) % 7];
+    else piece = (int)((x & 0xffffffff) * 7 >> 32);
+  }
+  p->last = piece + 1;
+  return piece;
+}
+#define LongPieces NesPieces
+#define nextLongPiece nextNesPiece
+#define FOLLOWS(rng, piece) ((rng).last = (piece) + 1)
+#else
+#define FOLLOWS(rng, piece) ((void)0)
+#endif

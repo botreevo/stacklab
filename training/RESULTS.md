@@ -2066,7 +2066,8 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 - The runs, the comparison and the rule for calling it (the interval excludes zero) were fixed at 11:50 UTC on 22 December, before any mirrored run had a score.
 - All four kept the well on the side they were mirrored to.
 - Greedy races, blocks 0–31, paired by race; the ± in the table is race luck. Tested only on the baseline recipe, at 8,200 updates. Whether the gap lasts through longer training is not known.
-- **What to do with it:** a run that settles on the left can be mirrored once, early, and continued. That should be worth about 0.9 to half of all seeds, so about 0.45 on average, and it removes a source of spread between seeds. Not yet adopted in the recipe. [Races](results/tune/flip.csv).
+- **What to do with it:** mirror a run once at 2,400 updates if it has settled on the left, and carry on. That should be worth about 0.9 to half of all seeds, so about 0.45 on average, and it removes a source of spread between seeds. It is now an [optional step of the recipe](RECIPE.md#optional-steer-the-well-to-the-right). [Races](results/tune/flip.csv).
+- **When a run settles:** call it settled when one edge is the lowest column on at least half the boards and the other edge on at most 15%. That line was drawn after seeing the runs. By it, all 12 runs with 64 boards and 1,000 decisions an update, at rates from 0.00025 to 0.002, had settled by 1,600 updates. Before that the leading side can still change. None of the 16 runs checked changed side after settling. Two slower recipes took longer: one of two seeds with 32 boards settled between 3,200 and 4,000 updates, and one of two with 500 decisions an update first passed at 2,000 and stayed above the line only from 3,200. [Shares](results/tune/settling.csv), from 12 greedy games a point.
 
 ### Random mirroring
 

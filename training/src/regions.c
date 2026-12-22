@@ -3,6 +3,7 @@
 
    regions split MODEL SEED PIECES RUNS BY TRACE   one round of staged splitting of greedy play. BY is what the levels
         are made of: height, holes (height and a third of the holes) or risk (the network's log risk).
+        With JUDGE=MODEL and JUDGE_LIB=judge.so (src/judge.c), risk is that network's opinion and not the player's own.
         PIECES of ordinary play find the first level: what at most 1.5% of boards reach. A spell starts when a board
         reaches it, having been GAP below it since the last one. Then RUNS plays go on, on fresh pieces, from boards
         that started spells, until they are back GAP below the first level, or reach the second, and so on up. Prints
@@ -11,10 +12,12 @@
         Deaths a piece = sum over stages of (spells a piece) x (shares that reached each stage before) x (share that died there).
         With ANY=1 in the environment, the runs from a level start from any boards met there, not only those that
         have just reached it: the Markov version, true only if a level forgets how it was reached.
+        LAST=n plays n times as many from the last level, whose deaths may be rare. TRACE can be - for none.
         Otherwise no assumption about regions is made in that, so it is unbiased whatever the levels.
    regions play MODEL SEED PIECES TRACE            ordinary play only
    TRACE gets four bytes a board: height, holes, log risk x 100 as int16. Height 254 opens a run (holes is its stage),
    255 is a death and 253 the end of a run that didn't die. A run's first board is where it starts from. */
+#include <dlfcn.h>
 #define NO_MAIN
 #if BOTH
 #include "doomboth.c"
@@ -31,7 +34,14 @@ static Mark mark(const Board *b,float v){
 }
 static void put(Mark m){if(trace)assert(fwrite(&m,sizeof m,1,trace)==1);}
 static double level(Mark m){return by==0?m.height:by==1?m.height+m.holes/3:m.risk/100.;}
-static At onward(At x,int piece){Board o;float v=greedy(&x.b,piece,&o);o.linesCleared=o.score=o.tetrises=0;return (At){o,v};}
+// Another network's log risk of a board, averaged over the next piece: src/judge.c built as a library.
+static void (*judged)(const uint16_t *,double *);
+static float opinion(const Board *b){double x[7],sum=0;judged(b->rows,x);for(int q=0;q<7;q++)sum+=x[q];return log(DISCOUNT*sum/7);}
+static void openJudge(void){
+ void *lib=dlopen(getenv("JUDGE_LIB"),RTLD_NOW);if(!lib){fprintf(stderr,"%s\n",dlerror());exit(1);}
+ void (*start)(const char *)=(void(*)(const char *))dlsym(lib,"judgeOpen");judged=(void(*)(const uint16_t *,double *))dlsym(lib,"judgeRisks");assert(start&&judged);start(getenv("JUDGE"));
+}
+static At onward(At x,int piece){Board o;float v=greedy(&x.b,piece,&o);o.linesCleared=o.score=o.tetrises=0;return (At){o,judged&&!o.finished?opinion(&o):v};}
 static const At Empty={{0},Low};
 // Ordinary play. Counts boards at each whole level; with starts, keeps the board that opens each spell above first.
 enum {Levels=64};static long seenAt[Levels],below; // below: deaths outside any spell
@@ -53,15 +63,16 @@ static long ordinary(uint64_t seed,long n,double first,At **starts){
 }
 static void split(char **a){
  openNet(a[2]);uint64_t seed=mix64(atoi(a[3])+77000000ull);long n=atol(a[4]);int runs=atoi(a[5]);
- any=getenv("ANY")&&atoi(getenv("ANY"));by=!strcmp(a[6],"height")?0:!strcmp(a[6],"holes")?1:2;assert(by<2||!strcmp(a[6],"risk"));gap=by==2?1:2;stride=by==2?1.5:1;
+ any=getenv("ANY")&&atoi(getenv("ANY"));if(getenv("JUDGE"))openJudge();by=!strcmp(a[6],"height")?0:!strcmp(a[6],"holes")?1:2;assert(by<2||!strcmp(a[6],"risk"));gap=by==2?1:2;stride=by==2?1.5:1;
  // the first level comes from play of its own, so that it doesn't depend on the spells counted
  long look=n/5;ordinary(seed+1,look,0,0);long above=0;int q=Levels;while(q>0&&above+seenAt[q-1]<=.015*look)above+=seenAt[--q];
  double first=q-(by==2?Levels-1:0),top=by==0?CEILING:by==1?CEILING+8:-.5;
- trace=fopen(a[7],"wb");assert(trace);
+ if(strcmp(a[7],"-")){trace=fopen(a[7],"wb");assert(trace);}int more=getenv("LAST")?atoi(getenv("LAST")):1;
  At *from=0,*to=0;below=0;long k=ordinary(seed+2,n,first,&from);printf("0,%.1f,1,%ld,%ld,%ld\n",first,k,below,n+look);
  LongPieces luck={mix64(seed+3)};
  for(int stage=1;k;stage++){
   double up=first+stage*stride;int last=up>top;long reached=0,died=0,pieces=0,kept=0;to=0;k=pool;assert(k);
+  if(last)runs*=more;
   uint64_t shift=mix64(luck.state+stage)%k;
   for(int r=0;r<runs;r++){
    At x=from[((uint64_t)r*k/runs+shift)%k];LongPieces rng={mix64(seed+1000003ull*stage+r)};
@@ -79,7 +90,7 @@ static void split(char **a){
   printf("%d,%.1f,%d,%ld,%ld,%ld\n",stage,first+(stage-1)*stride,runs,reached,died,pieces);free(from);from=to;k=pool=any?kept:reached;
   if(last||!k)break;
  }
- assert(!fclose(trace));
+ assert(!trace||!fclose(trace));
 }
 int main(int argc,char **argv){
  if(argc==8&&!strcmp(argv[1],"split"))split(argv);

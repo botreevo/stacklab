@@ -77,13 +77,19 @@ static Board follow(Board b,Board a,int piece,int j){
  }
  a.score=a.linesCleared=a.tetrises=0;return a;
 }
+// With chance evil the next piece is the worst of the seven, the one whose safest landing has the highest risk,
+// and otherwise it's random. Targets average over the same rule. 0 is the real game, bit for bit as without it.
+static double evil;static int adversary;static Pieces spite;
 static void gather(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
-  Board next[7];double risk=0;for(int q=0;q<7;q++)risk+=exp(safest(&b,q,&s.target,&slow,&base,next+q));
+  Board next[7];double risk=0,most=-1;int worst=0;
+  for(int q=0;q<7;q++){double x=exp(safest(&b,q,&s.target,&slow,&base,next+q));risk+=x;if(x>most){most=x;worst=q;}}
+  if(evil>0)risk=(1-evil)*risk+7*evil*most;
   buf[i].b=b;buf[i].y=log(DISCOUNT*risk/7);assert(isfinite(buf[i].y));heightSum+=maxHeight(&b);
-  int piece=nextPiece(&stream[j]);live[j]=follow(b,next[piece],piece,j);
+  int piece=nextPiece(&stream[j]);if(evil>0&&uniform(&spite)<evil)piece=worst;
+  live[j]=follow(b,next[piece],piece,j);
  }
 }
 static void learn(void){
@@ -106,8 +112,8 @@ static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.
 // Everything training depends on, written or read back.
 static void parts(FILE *f,int write){
  struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
-  {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor}};
- for(size_t i=0;i<sizeof part/sizeof *part;i++)assert((write?fwrite(part[i].at,part[i].size,1,f):fread(part[i].at,part[i].size,1,f))==1);
+  {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0}};
+ for(size_t i=0;i<sizeof part/sizeof *part;i++)if(part[i].size)assert((write?fwrite(part[i].at,part[i].size,1,f):fread(part[i].at,part[i].size,1,f))==1);
  if(!write){build(&s.net,&online);build(&s.target,&slow);}
 }
 static void state(const char *name,int write){
@@ -121,6 +127,8 @@ static void state(const char *name,int write){
 #ifndef SAVE_EVERY // seconds
 #define SAVE_EVERY 120
 #endif
+// EVIL=e in the environment trains against the adversary of gather. With EVIL_FALLS=1 its chance falls steadily
+// to 0 by the time the rate starts to fall, so the run finishes on the real game.
 typedef struct {long update,logged;double seconds;} Progress;
 static void keepState(const char *name,Progress p){
  char tmp[100];sprintf(tmp,"%s.tmp",name);
@@ -131,6 +139,8 @@ static Progress readState(const char *name){
 }
 static void runner(unsigned seed,long updates,long fall,long keep,const char *from){
  init(seed);chance.state=seed^0x91e10da5u;char resume[80],name[80];Progress p={0};
+ const double full=getenv("EVIL")?atof(getenv("EVIL")):0;const int falls=getenv("EVIL_FALLS")&&atoi(getenv("EVIL_FALLS"));
+ assert(full>=0&&full<=1);evil=full;adversary=full>0;spite.state=seed^0x3c6ef372u;
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
  FILE *f=fopen(resume,"rb"),*log;
  if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}
@@ -142,6 +152,7 @@ static void runner(unsigned seed,long updates,long fall,long keep,const char *fr
  while(p.update<updates){
   long r=++p.update,left=updates-r;
   learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
+  if(falls)evil=left>fall?full*(left-fall)/(updates-fall):0;
   gather();learn();
   if(r%100)continue;
   fprintf(log,"%ld,%.1f,%.3f,%.1f,%.2f,%.3f,%.3f\n",r,now()-start,deaths/100.,spoiled/1000.,heightSum/1e5,sqrt(errorSum/1e5),emptyRisk());fflush(log);

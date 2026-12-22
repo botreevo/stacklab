@@ -3,6 +3,18 @@
 #ifndef DECAY
 #define DECAY 0
 #endif
+// AVERAGE=n also keeps a running average of the playing network, with a time constant of n updates, and saves that as
+// the model. Play and training never use it. It takes the place of a decayed finish.
+#ifndef AVERAGE
+#define AVERAGE 0
+#endif
+#if AVERAGE
+static Net average;
+static void follow(void){float *a=(float*)&average;const float *b=(const float*)&s.target;for(int i=0;i<(int)(sizeof(Net)/4);i++)a[i]+=(b[i]-a[i])/AVERAGE;}
+#define MODEL average
+#else
+#define MODEL s.target
+#endif
 // The environment variable TRAIN_RATE replaces the base rate for one invocation, so a driver can schedule it.
 // TRAIN_STOP=n saves the state and exits after update n, leaving the rest of ROUNDS (and its decay) for a later resume.
 static float startRate=RATE;
@@ -17,6 +29,7 @@ int main(int argc,char**argv){
    // only when changed, so that pools saved before these settings existed still match
    if(N!=1000||MINI!=100||TRACE!=.875f||MIRROR)printf(",\"batch\":%d,\"mini\":%d,\"trace\":%g,\"mirror\":%d",N,MINI,TRACE,MIRROR);
    if(Streams!=64||FOLLOW!=.1f)printf(",\"streams\":%d,\"follow\":%g",Streams,(double)(FOLLOW));
+   if(AVERAGE)printf(",\"average\":%d",AVERAGE);
    if(THREADS>1)printf(",\"threads\":%d",THREADS);
    if(EPOCHS!=3||RESTART||SURVIVAL!=.1f||!BUMPS||PLAINADAM)printf(",\"epochs\":%d,\"restart\":%d,\"survival\":%g,\"bumps\":%d,\"plainadam\":%d",EPOCHS,RESTART,(double)(SURVIVAL),BUMPS,PLAINADAM);
 #if SPATIAL
@@ -43,6 +56,9 @@ int main(int argc,char**argv){
 #if SYM==4 || SYM==5 || MIRROR
   assert(fread(&coins,sizeof coins,1,f)==1);
 #endif
+#if AVERAGE
+  assert(fread(&average,sizeof average,1,f)==1);
+#endif
   assert(fgetc(f)==EOF);
   assert(!fclose(f));assert(done<end);
   build(&s.net,&online);build(&s.target,&slow);
@@ -54,13 +70,21 @@ int main(int argc,char**argv){
   }
   assert(!fclose(log));assert(u==done);
   start-=sec;
- }else init(strtoul(argv[1],NULL,10));
+ }else{
+  init(strtoul(argv[1],NULL,10));
+#if AVERAGE
+  average=s.target;
+#endif
+ }
  FILE *logfile=fopen("training.csv",resume?"a":"w");assert(logfile);
  if(!resume)fprintf(logfile,"update,seconds,points,topouts,tetrises,height_sum,empty_visits\n");
  for(int r=done+1;r<=end;r++){
   long long before=train_deaths;
   learningRate=rateAt(r,rounds);adamStep=(r-1L)*EPOCHS*(N/MINI);
   train();
+#if AVERAGE
+  follow();
+#endif
   stalled=train_deaths-before==N?stalled+1:0;
   if(stalled>=100){printf("collapsed,%d\n",r);return 42;}
   double elapsed=now()-start;
@@ -68,7 +92,7 @@ int main(int argc,char**argv){
   if(r==end || r%1000==0 || r==10 || r==25 || r==50 || r==100 || r==200 || r==400 || r==800){
    assert(!fflush(logfile));
    char name[80];sprintf(name,"model-%d.bin",r);
-   FILE *out=fopen(name,"wb");assert(out && fwrite(&s.target,sizeof(Net),1,out)==1);
+   FILE *out=fopen(name,"wb");assert(out && fwrite(&MODEL,sizeof(Net),1,out)==1);
    assert(!fclose(out));
    printf("%d,%.4f,%lld\n",r,elapsed,train_deaths);fflush(stdout);
   }
@@ -80,6 +104,9 @@ int main(int argc,char**argv){
  fwrite(&cursor,sizeof cursor,1,f)==1 && fwrite(&end,sizeof end,1,f)==1);
 #if SYM==4 || SYM==5 || MIRROR
  assert(fwrite(&coins,sizeof coins,1,f)==1);
+#endif
+#if AVERAGE
+ assert(fwrite(&average,sizeof average,1,f)==1);
 #endif
  assert(!fclose(f));assert(!fclose(logfile));
 }

@@ -24,7 +24,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | running (`plainadam`) |
 | 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
 | 17 | Slow copy | moves 10% towards the fitted network after each update. It plays, makes targets and is the network kept | none | running (`notarget`) |
-| 18 | Finish | 1,000 more updates, rate falling in a line to 3% | average late copies, or stop | **tested**: averaging three copies does as well; stopping costs about 260 |
+| 18 | Finish | 1,000 more updates, rate falling in a line to 3% | average late copies, or stop | **tested**: a running average over 1,000 updates is simpler and better, by 120 and 302. No finish costs about 260 |
 | 19 | Clipping | none | | already the simplest |
 | 20 | Collapse check | stop after 100 updates of nothing but top-outs, and try another seed | none | no collapse known in this shape |
 | | **Network** | | | |
@@ -49,7 +49,29 @@ Each arm changes one thing and trains for 7,200 updates plus the 1,000-update fi
 - So the real test is dropping all the candidates together, on four seeds against four unchanged ones.
 - **The finish.** Training goes on at a constant rate from 7,200 updates to 10,500. The average of the copies at 7,200, 8,852 and 10,500 is raced against 9,500 updates plus the decayed 1,000, so both have 10,500. The last copy alone shows what having no finish costs.
 
+**Changed on 22 December, 09:50 UTC,** after the first result below and before any removal had been scored: arms not yet started keep a running average (`-DAVERAGE=1000`) instead of the decayed finish. They train for 8,200 updates and are paired with the unchanged recipe's average at 8,200. `noresidual` and `relu` were mostly trained, so they keep the decayed finish and the decayed controls.
+
 ## Results
+
+### The finish: a running average beats it
+
+**Averaging the network over about the last 1,000 updates beats the decayed finish at the same number of updates, on both seeds and at both lengths.** Reaching back 3,000 is much worse on one seed. A copy was kept every 40 updates of the constant-rate runs from 2,400 on, and the averages were worked out afterwards, so training was untouched. Both time constants and both lengths were fixed before any race. 8,192 paired greedy races each, blocks 0–31; ± is race luck only.
+
+| Updates | Seed | Decayed finish | Topped out | Average over 1,000 | Against decayed | Topped out | Average over 3,000 | Against decayed | Topped out |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8,200 | 642556484 | 26,585 | 13.9% | 26,769 | +185 ± 64 | 11.3% | 26,501 | −83 ± 63 | 8.5% |
+| 8,200 | 1103189712 | 26,749 | 14.3% | 26,806 | +56 ± 64 | 13.9% | 25,802 | −947 ± 66 | 17.0% |
+| 8,200 | mean | | | | **+120 ± 45** | | | −515 ± 46 | |
+| 10,500 | 642556484 | 26,524 | 13.8% | 26,914 | +390 ± 60 | 10.1% | 26,736 | +212 ± 60 | 7.3% |
+| 10,500 | 1103189712 | 26,872 | 13.4% | 27,087 | +214 ± 61 | 18.3% | 25,774 | −1,098 ± 65 | 19.3% |
+| 10,500 | mean | | | | **+302 ± 43** | | | −443 ± 45 | |
+
+- **It takes a part out.** `-DAVERAGE=1000` is one line of training and one setting. It replaces the second build, the decay schedule and choosing the end in advance. The four comparisons come from two training runs, so they aren't four independent wins.
+- **3,000 is right for the student and wrong here.** The student was strong throughout its average. From scratch, 3,000 updates reach back to networks that were still improving fast. That is the likely reason, not a tested one.
+- **Top-outs on seed 1103189712** come down from 26.4% with three copies to 18.3%, still above the decayed 13.4%.
+- The averages start from the network at 2,400 updates. It keeps under 1% of the weight in the shorter average, but 14% and 7% in the longer one.
+- [Scores](results/ablations/averages.csv), [every race](results/ablations/averages-races.csv).
+
 
 ### The finish: a plain average does as well
 

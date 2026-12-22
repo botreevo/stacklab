@@ -40,7 +40,7 @@ Use separate build and output directories per configuration. WIDTH controls both
 
 `CFLAGS` also takes `-DBATCH=` (decisions an update, 1000), `-DMINI=` (boards an optimiser step, 100) and `-DTRACE=` (how much of each target comes from the next decision's, .875f). `-DMIRROR=1` fits each board or its mirror image, on a coin toss, to the same target. Unlike `SYM=4` and `SYM=5` it leaves play and targets alone, so it works with `DELTA`. [`tools/sweep.py`](tools/sweep.py) runs and races a list of such arms on every core, and resumes.
 
-These remove or simplify parts of the recipe, for the ablations in [RECIPE.md](RECIPE.md): `-DEPOCHS=1`, `-DSURVIVAL=0`, `-DRESIDUAL=0`, `-DLEAK=0`, `-DBUMPS=0`, `-DRESTART=1` or `2`, `-DFOLLOW=1` and `-DPLAINADAM=1`. Left alone, runs repeat earlier ones bit for bit. `RESIDUAL`, `LEAK` and `BUMPS` change the network's function, so build `race` with them too.
+These remove or simplify parts of the recipe, for the ablations in [RECIPE.md](RECIPE.md): `-DEPOCHS=1`, `-DSURVIVAL=0`, `-DRESIDUAL=0`, `-DLEAK=0`, `-DBUMPS=0`, `-DRESTART=1` or `2`, `-DFOLLOW=1` and `-DPLAINADAM=1`. `-DAVERAGE=1000` saves a running average of the network as the model, which [beats a decayed finish](RECIPE.md#the-finish-a-running-average-beats-it) and needs no second build. Left alone, runs repeat earlier ones bit for bit. `RESIDUAL`, `LEAK` and `BUMPS` change the network's function, so build `race` with them too.
 
 To compare recipes at equal time, [`tools/timed.py`](tools/timed.py) trains by the clock instead of by update count, and finishes a decayed copy from each time mark. Update costs differ too much to guess: a width-32 update with seven-piece targets costs about 4.9 ordinary ones.
 

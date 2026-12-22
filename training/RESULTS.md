@@ -664,13 +664,24 @@ One network climbs through rising prices with the mean loss and the bank ([ladde
 | 13,342 | 100,000 | 86,100 | 92,100 | 38%, 38% | quick |
 | 13,342 | 300,000 | 174,000 | 174,000 | 32%, 29% | quick |
 | 13,342 | 300,000 | 228,000 | 162,000 | 32%, 29% | direct, 100M pieces each |
+| 13,342 | 1,000,000 | 190,000 | 283,000 | 24%, 16% | quick |
 | 51,898 | 500,000 | 379,000 | 512,000 | 36%, 37% | quick |
 
 - **At a Tetris rate of 36–38%,** 1,003 weights make about 2,100 Tetrises per life, 13,342 about 89,000 and 51,898 about 450,000. So 13 times the weights gave about 43 times the Tetrises, and 4 times more gave about 5 times. That mixes direct play with quick estimates.
 - **1,003 weights level off near 4,000,** whatever the price. From 20,000 to 60,000 the lifetime more than doubles but the Tetris rate halves, and seed 2 makes no more Tetrises.
-- **13,342 weights were still gaining at the highest price tried,** so 174,000 isn't their limit.
-- **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000. So this size with search passes the 51,898-weight networks without it.
+- **13,342 weights gain less above 300,000.** At 1,000,000 seed 1 makes 190,000 (150,000–241,000), not clearly more than its 174,000, and seed 2 makes 283,000 (238,000–337,000). Both get there on a lower Tetris rate.
+- **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000, and 1,231,000 (983,000–1,541,000) and 1,791,000 (1,415,000–2,268,000) at 1,000,000. So this size with search passes the 51,898-weight networks without it.
 - **With the same search, 4,161 weights make 249,000, 276,000 and 342,000** (seeds 1, 3, 4 at 100,000, quick), 7 to 11 times as many as without. The quick estimates take the Tetrises a piece from play without search. Playing 2M pieces both ways, the same pieces, search changed that by 1.4% at most in these seven networks ([counts](results/search-tetris-rate.csv)).
+- **Search helps 1,003 weights most,** 13 to 33 times. The same networks and search, played directly ([rows](results/endless-size-search.csv)):
+
+| Price in Tetrises | Seed 1 | Seed 2 | Lines as Tetrises | Of max | Deaths |
+|---:|---:|---:|---:|---:|---:|
+| 5,000 | 66,600 (32,300–166,000) | 35,700 (20,900–67,100) | 47%, 46% | 55%, 55% | 7, 13 |
+| 20,000 | 113,000 (66,300–213,000) | 51,600 (35,400–78,200) | 37%, 35% | 47%, 45% | 13, 27 |
+| 60,000 | 87,500 (40,200–239,000) | 74,100 (31,700–228,000) | 13%, 9% | 27%, 24% | 6, 5 |
+
+- **At 1,003 weights search also raises the Tetris rate,** from 36% to 46–47% at 5,000 and from 25–27% to 35–37% at 20,000. It isn't the same amount of work at every size, though: these players' boards are above -10 far more often. On a busy machine a move took roughly 160–180 µs at 5,000 and 20,000, against 25–30 µs for 4,161 and 13,342 weights with search. So part of the gain is bought with compute.
+- **With search and a 35–38% Tetris rate,** 1,003 weights make 52,000 to 113,000 (direct) and 13,342 make 508,000 to 579,000 (quick). Without it the gap was about 43 times; with it, about 5 to 11.
 - **Direct play agrees with the quick estimates for 13,342 weights at 300,000:** 227,603 (135,653 to 416,314, 14 deaths) and 161,903 (102,442 to 273,179, 18 deaths), at 43% and 40% of max. Real risk is 1.4 and 1.9 times what the networks predict.
 - **About 4,000 weights (4,161) falls between,** in the three seeds that learned to make Tetrises:
 

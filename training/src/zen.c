@@ -260,7 +260,7 @@ static void init(unsigned seed){
  for(int i=0;i<Streams;i++)phase[i]=RESTART==2?CAP:CAP-i*CAP/Streams;
  Pieces gen={seed};shuffle.state=seed^0xd7b82ae1u;
  for(int i=0;i<Streams;i++)stream[i].state=seed+11111111u*(i+1);
-#if SPATIAL
+#if SPATIAL || COLUMNS
  initNet(&s.net,&gen);
 #else
  for(int j=0;j<H;j++){

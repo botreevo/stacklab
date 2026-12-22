@@ -17,7 +17,7 @@ PLAYERS = {'points 100, 10% slips': z('.1'), 'points 100, 3% slips': z('.03'), '
   'price 1e7, 10% slips': ('bothrc', M / 'both-rc-1e7.bin', {'PRICE': '1e7', 'LAPSE': '.1'}, ALL),
   'price 1e7, 3% slips': ('bothrc', M / 'both-rc-1e7.bin', {'PRICE': '1e7', 'LAPSE': '.03'}, ALL),
   'price 1e7, 1% slips': ('bothrc', M / 'both-rc-1e7.bin', {'PRICE': '1e7', 'LAPSE': '.01'}, ALL),
-  'Tetrises 15000': ('both', M / 'tetris-15000-1.bin', {'PRICE': '1.8e7'}, HARD),
+  'Tetrises 15000': ('tetrisband', M / 'tetris-15000-1.bin', {'PRICE': '1.8e7'}, HARD),
   'price 1e7': ('bothrc', M / 'both-rc-1e7.bin', {'PRICE': '1e7'}, HARD),
   'price 3e7': ('bothrc', M / 'both-rc-3e7.bin', {'PRICE': '3e7'}, HARD),
   'price 3e7 + look-ahead': ('bothrc', M / 'both-rc-3e7.bin', {'PRICE': '3e7', 'SEARCH': '3', 'SEARCH_ABOVE': '-10'}, HARD)}

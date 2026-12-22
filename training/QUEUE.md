@@ -8,7 +8,7 @@ Updated 22 Dec, 01:05.
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Training branch | Confirmation on blocks 100–115 (adaptive at price 0.004, pruned 5/3, pruned top 3, greedy), due about 01:50. Races at 1,000 and 10,000 pieces, generator runs restarted after a fault above 340 pieces, due about 02:10 | Extend the adaptive dial to three pieces ahead, for the 2–20 ms range | about 03:00, may slip |
+| Training branch | Races at 1,000 and 10,000 pieces, due about 02:10 | Extend the adaptive dial to three pieces ahead, for the 2–20 ms range; a small gain is expected | about 03:00, may slip |
 | Zen 1 | Bands with seven-piece targets, at equal time to the row-and-column runs (24,920 ± 134) | The row-and-column runs continued on ordinary targets, as a control | about 04:15, after timing each shape on idle cores |
 | Zen 2 | One-phase recipe, 8 seeds, with ordinary targets at equal time, due about 03:30 | The same recipe from random weights in the row-and-column shape, copies at 1, 2 and 4 hours | about 08:30 |
 | Zen 3 | Student in self-play at two rates, next decayed copies about 02:00. Self-play from boards spoiled by weakened play: none, 1 in 100 and 1 in 25 moves, 4 seeds each, first read about 03:05 | | about 05:15 |

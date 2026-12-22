@@ -23,9 +23,12 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 
 ## Where things stand
 
-Greedy, 340-piece races, blocks 0–3 ([details](RESULTS.md)): the from-scratch generator network scores 27,158 ± 140, the best single Zen network 22,052 ± 183. The generator is the player to beat, and the 5,100-point gap is the main thing to explain: network shape, seven-piece targets, or training compute.
+340-piece races ([details](RESULTS.md)):
 
-All three matter:
+- **Best player, confirmed on blocks 100–115:** the 27K network (run 1 of the from-scratch generator) with pruned two-ahead search, 29,732 ± 54 at 1.6 ms a move. The adaptive dial gets 29,643 ± 52 in 40% of the time. Greedy, the same network scores 27,050 ± 68.
+- **Best from-scratch recipe that is cheap:** a row-and-column network reaches 24,920 ± 134 greedy in about 97 core-minutes (4 seeds, blocks 0–7). The 27K network took about 22 core-hours.
+
+The greedy gap between those two is the main thing for goal 2 to close. What we know about it:
 
 - **Targets.** After an hour each and a decayed finish, two band-pooled width-32 networks trained on seven-piece targets score about 24,040, about 1,500 above the same networks trained on ordinary targets (blocks 16–19). Always compare decayed networks: ordinary targets lose about 2,000 without it.
 - **Size and shape.** Students fitted to the generator's values tie at about 4,000 weights, whatever their shape. At about 40,000, rows and columns lead bands by about 2,000. This ranks shapes; it doesn't show their ceilings.

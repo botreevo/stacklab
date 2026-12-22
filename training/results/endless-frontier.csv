@@ -1,20 +1,21 @@
 player,network,reward,search,pieces,deaths,pieces_per_life,life_lo95,life_hi95,tetris_rate_pct,tetrises_per_life,points_per_piece,training_seeds,status
-points price 1e6,small bands,points,none,,,37037,30600,45100,43,1609,63.9,1,development
-points price 3e6,small bands,points,none,,,74074,56700,98600,41,3046,61.5,1,development
-points price 1e7,small bands,points,none,,,133333,93400,197700,39,5165,59.1,1,development
-points price 3e7,small bands,points,none,,,222222,140600,374900,33,7389,53.7,1,development
-points price 1e8,small bands,points,none,40000000,74,540541,431000,688000,26,14141,47.2,1,development
-points price 3e8,small bands,points,none,40000000,53,754717,577000,1000000,18,13796,40.0,1,development
-points price 1e9,small bands,points,none,40000000,9,4444444,2300000,9700000,1.4,6133,23.0,1,development
-points price 3e9,small bands,points,none,40000000,5,8000000,3400000,25000000,0.06,480,18.6,1,development
-tetris-only V 15k,small bands,tetrises,none,40000000,234,170940,150000,195000,39,6589,,1,development
-tetris-only V 50k,small bands,tetrises,none,40000000,123,325203,273000,391000,32,10405,,1,development
-tetris-only V 150k,small bands,tetrises,none,40000000,63,634921,496000,826000,26,16443,,1,development
-tetris-only V 500k,small bands,tetrises,none,40000000,20,2000000,1300000,3300000,11,21882,,1,development
-tetris-only V 15k + risky,small bands,tetrises,3 landings above -10,40000000,24,1666667,1100000,2600000,40,66900,,1,development
-tetris-only V 50k + risky,small bands,tetrises,3 landings above -10,40000000,11,3636364,2000000,7300000,32,117500,,1,development
-tetris-only V 150k + risky,small bands,tetrises,3 landings above -10,40000000,3,13333333,4600000,65000000,26,347000,,1,"development, being confirmed on 100M"
-tetris-only V 500k + risky,small bands,tetrises,3 landings above -10,40000000,5,8000000,3400000,25000000,11,87500,,1,development
+points price 1e6,small bands,points,none,4000000,108,37037,30677,45150,43.43,1607,63.909,1,development
+points price 3e6,small bands,points,none,4000000,54,74074,56771,98604,41.12,3044,61.519,1,development
+points price 1e7,small bands,points,none,4000000,30,133333,93399,197620,38.74,5164,59.13,1,development
+points price 3e7,small bands,points,none,4000000,18,222222,140609,374955,33.25,7388,53.672,1,development
+points price 1e8,small bands,points,none,40000000,74,540541,430569,688398,26.16,14142,47.173,1,development
+points price 3e8,small bands,points,none,40000000,53,754717,576990,1007541,18.28,13794,40.004,1,development
+points price 1e9,small bands,points,none,40000000,9,4444444,2341262,9719653,1.38,6133,23.027,1,development
+points price 3e9,small bands,points,none,40000000,5,8000000,3428082,24638334,0.06,480,18.645,1,development
+tetris-only V 15k,small bands,tetrises,none,40000000,234,170940,150386,195144,38.55,6589,58.06,1,development
+tetris-only V 50k,small bands,tetrises,none,40000000,123,325203,272560,391294,32.0,10405,51.508,1,development
+tetris-only V 150k,small bands,tetrises,none,40000000,63,634921,496251,826260,25.9,16443,45.558,1,development
+tetris-only V 500k,small bands,tetrises,none,40000000,20,2000000,1294985,3274255,10.94,21882,30.714,1,development
+tetris-only V 15k + risky,small bands,tetrises,3 landings above -10,40000000,24,1666667,1120131,2601245,40.16,66935,59.733,1,development
+tetris-only V 50k + risky,small bands,tetrises,3 landings above -10,40000000,11,3636364,2032310,7284435,32.31,117506,51.843,1,development
+tetris-only V 150k + risky,small bands,tetrises,3 landings above -10,40000000,3,13333333,4562422,64654602,26.04,347239,45.711,1,development
+tetris-only V 150k + risky,small bands,tetrises,3 landings above -10,100000000,24,4166667,2800328,6503112,26.0,108352,45.673,1,confirmed on 100M
+tetris-only V 500k + risky,small bands,tetrises,3 landings above -10,40000000,5,8000000,3428082,24638334,10.94,87523,30.714,1,development
 points price 1e7,rows and columns,points,none,20000000,40,500000,367000,700000,50,25000,70.6,1,development
 points price 3e7,rows and columns,points,none,20000000,17,1176471,735000,2020000,47,55000,67.2,1,development
 survivor seed 1,small bands,survival,none,100000000,7,14285714,6900000,36000000,0.03,400,17.8,1,100M fresh pieces

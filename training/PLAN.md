@@ -30,23 +30,9 @@ All three matter:
 - **Targets.** After an hour each and a decayed finish, two band-pooled width-32 networks trained on seven-piece targets score about 24,040, about 1,500 above the same networks trained on ordinary targets (blocks 16–19). Always compare decayed networks: ordinary targets lose about 2,000 without it.
 - **Size and shape.** Students fitted to the generator's values tie at about 4,000 weights, whatever their shape. At about 40,000, rows and columns lead bands by about 2,000. This ranks shapes; it doesn't show their ceilings.
 
-## Tracks
+## Work
 
-| Track | Question |
-|---|---|
-| Best player | How far does the generator network improve when trained on races of this length? |
-| Student in self-play | Does the 26,256-point Zen-format student pass its teacher when it continues with seven-piece targets? |
-| Pruning network | Done one piece ahead: about 4 times faster, no measurable loss. Two pieces ahead is next. |
-| Adaptive search | One effort dial, the price of time in points per µs, with effort varying by position. Does its score-against-compute curve sit above the fixed settings? |
-| Distil search | How much of what search adds can greedy play absorb, if a network is fitted to search values? |
-| Strength for compute | With the same search and equal time per move, do small Zen networks catch the generator network? |
-| Seven-piece targets | Does a long phase of targets averaged over all seven next pieces lift small Zen networks well past 22,000, and where do they level off? |
-| Network shape | Does a network that knows rows and columns beat the band-pooled one in self-play? Do deeper ones: more conv layers, 4×4 filters, no bands, an extra dense layer? The comparison that counts gives every shape seven-piece targets for equal time, since ordinary targets may hold them all back. Shapes are also screened cheaply on fitted values first, and the best for their cost go to self-play. |
-| Simple recipe | Starting with the cheap band-pooled shape: when should seven-piece targets switch on (from the start, 2k, 8k, 30k updates, never), at equal training time? Then, can the best shape match the generator from scratch in less than its 22 core-hours? |
-| Fitted values | Does backward induction on a fixed board population beat self-play, and which shape fits exact values? |
-| Teacher and student | If each shape is fitted to the generator's values, how well does it play? This separates what a shape can represent from what self-play finds. |
-
-Parked until shape and targets are settled, because the gain is about 1%: mirroring boards at random during training (`SYM=4`, `SYM=5`), and whether strong networks become symmetric without help.
+Who is running what, and the prioritised list of what comes next, are in [QUEUE.md](QUEUE.md).
 
 ## Working together
 

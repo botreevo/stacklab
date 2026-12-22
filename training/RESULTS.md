@@ -227,6 +227,17 @@ Sixteen greedy players that live 170,000 to 14 million pieces, six of them small
 
 **Written down in advance:** the larger survivor `survive-rc-bank-1`, greedy, lives 1.76 billion pieces (1.39–2.23 billion), from 3 million pieces of play. A billion pieces of direct play should then show no deaths 57% of the time.
 
+Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
+
+| Player | Estimated life, pieces | 95% interval |
+|---|---:|---:|
+| `rc-short-2000` | 12.6M | 11.4–14.0M |
+| `rc-short-2800` | 18.1M | 16.9–19.3M |
+| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M |
+| `rc-3900-2` | 55M | 49–62M |
+
+The two rc-3900 players aren't blind: earlier `raredeaths.py` estimates, 58 and 64 million, had been seen.
+
 Programs: [`regions.c`](src/regions.c), [`regions.py`](tools/regions.py), [`regions_check.py`](tools/regions_check.py).
 
 ```sh
@@ -1978,9 +1989,9 @@ The best known player at each size, at 340 pieces without search, collected from
 
 ### Five times the arithmetic, from random weights
 
-The first seed has finished; the second is running. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
+Two seeds, both finished. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
 
-**After 26,800 updates the first seed is 0.99 ± 0.15 points of max ahead of today's network, average against average, at about five times the training cost.** That is the fairest pair there is: both keep a right well, both finish with a slow average over about 1,000 updates, and their update counts are close (26,800 and 27,800). The seeds differ, there is one of each, and nothing here compares equal core-hours.
+**After 26,800 updates both seeds score 69.0% of max, 0.99 ± 0.15 and 0.97 ± 0.15 points ahead of today's best network, average against average, at about five times the training cost.** That is the fairest pair there is: all three keep a right well, all finish with a slow average over about 1,000 updates, and their update counts are close (26,800 and 27,800). The two leads share today's single right-well network, so its luck is in both, and nothing here compares equal core-hours.
 
 | Seed 642556484 at 26,800, right well | Score | Topped out | Over its decayed copy | Over today's right-well average, 2469936583 | Over today's left-well average, 1717972484 |
 |---|---:|---:|---:|---:|---:|
@@ -1988,11 +1999,17 @@ The first seed has finished; the second is running. 40 filters / 56 per row / 32
 | average over about 300 | 68.6% (27,978) | 11.2% | +0.76 ± 0.16 | +0.55 ± 0.15 | +2.14 ± 0.15 |
 | **average over about 1,000** | **69.0% (28,155)** | 11.0% | +1.19 ± 0.16 | **+0.99 ± 0.15** | +2.58 ± 0.15 |
 | average over about 3,000 | 68.7% (28,026) | 14.6% | +0.88 ± 0.16 | +0.67 ± 0.15 | +2.26 ± 0.16 |
+| **Seed 1103189712 at 26,800, right well** | | | | | |
+| 1,000 updates of falling rate | 68.2% (27,807) | 11.9% | | +0.13 ± 0.15 | +1.72 ± 0.15 |
+| average over about 300 | 68.8% (28,079) | 11.6% | +0.67 ± 0.15 | +0.80 ± 0.15 | +2.39 ± 0.16 |
+| **average over about 1,000** | **69.0% (28,148)** | 10.9% | +0.84 ± 0.15 | **+0.97 ± 0.15** | +2.56 ± 0.16 |
+| average over about 3,000 | 69.0% (28,171) | 12.4% | +0.89 ± 0.15 | +1.03 ± 0.15 | +2.62 ± 0.16 |
 
+- **The two seeds agree:** their 1,000-update averages differ by 0.02 ± 0.15.
 - Today's averages, over about 1,000 updates, score 68.0% (27,753) and 66.4% (27,103).
-- **The well side could explain most of the same-seed leads in the next table.** This seed's larger network keeps a right well (80% of its boards, 2% left). Today's network with the same seed keeps a left one, and so does today's 1103189712. A right well is worth about [0.91 ± 0.14](#a-right-well-causes-a-higher-score) in today's network. The larger second seed's side hasn't been checked.
-- **It's still improving:** the 1,000-update average gained 0.82 ± 0.15 points from 15,000 to 26,800. At 15,000 it was level with today's right-well average (+0.16 ± 0.15).
-- 1,000 is the best of three lengths for the larger network. Today's right-well network is the better of two seeds. ± is race luck only.
+- **The well side could explain most of the same-seed leads in the next table.** Both larger networks keep a right well (80% of their boards, 2–3% left). Today's network with seed 642556484 keeps a left one, and so does today's 1103189712. A right well is worth about [0.91 ± 0.14](#a-right-well-causes-a-higher-score) in today's network.
+- **It's still improving:** the 1,000-update averages gained 0.82 ± 0.15 and 0.92 ± 0.15 points from 15,000 to 26,800. At 15,000 they were level with today's right-well average (+0.16 and +0.05 ± 0.15).
+- 1,000 is the best of three lengths for the first seed, and level with 3,000 for the second. Today's right-well network is the better of two seeds. ± is race luck only.
 - [Each pairing](results/five/averages-paired.csv), [the larger network's averaged races](results/five/averages-races.csv), [today's](results/five/todays-averages-races.csv).
 
 **The decayed copies.** After 15,000 + 1,000 updates both seeds are clearly ahead of today's network at equal updates, by 1.41 points on average, at 67.2% and 67.5% of max. They are also ahead of the 4-hour copies, by 0.85 on average, for about 3.4 times the core-hours. Each row is paired with today's network of the same seed:
@@ -2006,10 +2023,11 @@ The first seed has finished; the second is running. 40 filters / 56 per row / 32
 | Seed 1103189712 | 2,400 + 1,000 | 65.0% (26,512) | 3.0 | 12.3% | +1.29 ± 0.15 | −0.73 ± 0.15 | −1.25 ± 0.15 |
 | | 7,200 + 1,000 | 66.4% (27,095) | 7.4 | 13.4% | +0.85 ± 0.16 | +0.70 ± 0.15 | +0.18 ± 0.15 |
 | | **15,000 + 1,000** | **67.5% (27,525)** | 14.3 | 13.2% | **+1.75 ± 0.15** | +1.75 ± 0.15 | +1.23 ± 0.15 |
+| | **26,800 + 1,000** | **68.2% (27,807)** | 23.4 | 11.9% | **+1.92 ± 0.15** | +2.45 ± 0.15 | +1.92 ± 0.15 |
 
-- **It's still improving, by 0.68 and 1.05 points from 7,200 to 15,000.** The lead at equal updates averages 1.52, 1.08 and 1.41 points at the three marks, so it is holding, not growing.
+- **It's still improving, by 0.68 and 1.05 points from 7,200 to 15,000.** From 15,000 to 26,800 they gained 0.66 and 0.69. The lead at equal updates averages 1.52, 1.08, 1.41 and 1.52 points at the four marks, so it is holding, not growing.
 - **Nothing here compares equal core-hours past 4.** Today's network gained about 0.6 points between its 2-hour and 4-hour copies, and has no from-scratch copy of this recipe at 6 or 14 core-hours. So the last column favours the larger network at 7,200 and more so at 15,000.
-- **The 14.1, 14.3 and 22.9 core-hours are too high.** Other jobs on the machines slowed some of these updates up to three times. The second seed's leaves out about 20 minutes when it was paused, which its log and `paired.csv` count (15.6). At the undisturbed 0.67 s an update it would be about 12.
+- **The core-hours at 15,000 and 26,800 are too high.** Other jobs on the machines slowed some of these updates up to three times. The second seed's leave out the times it was paused, which its log and `paired.csv` count (15.6 and 24.2). At the undisturbed 0.67 s an update it would be about 12.
 - **Time per move is about 270 µs,** timed on four cores at once. The equal-time comparison is under [inside a search](#five-times-the-arithmetic-inside-a-search).
 
 **A slow average of the weights beats the decayed finish here too, by 0.61 ± 0.15 points,** and needs none of its 1,000 extra updates. Second seed at 15,000 updates, copies every 40 updates since 3,440, the same 8,192 races, and the first seed beside it:

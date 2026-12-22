@@ -4,7 +4,7 @@ h1{margin:0 2px 4px}
 .target{width:100%;margin-bottom:2px}
 .target label{font-weight:700}
 .target output{font:700 26px/1 RallyDisplay,sans-serif}
-.target .note{min-height:1.45em}
+.target .note{min-height:2.9em}
 .boardcol .actions{margin:1px 0 5px;width:min(100%,360px);gap:8px}
 .boardcol .actions button{padding:0 4px;letter-spacing:.03em}
 .boardcol .actions #step{flex:.6}
@@ -14,7 +14,7 @@ h1{margin:0 2px 4px}
 .picker canvas{width:100%;max-width:44px}
 .picker .aimed{background:var(--on);border-color:var(--accent)}
 #change{text-align:center;min-height:2.9em}
-#board{height:min(max(240px,100svh - 364px),160vw - 72px,505px);width:auto;aspect-ratio:10/16}
+#board{height:min(max(240px,100svh - 386px),160vw - 72px,505px);width:auto;aspect-ratio:10/16}
 /* On a phone the two panels are one column, with the speed and the dial first. */
 .panels{width:100%;max-width:26rem;min-width:0;display:flex;flex-direction:column;gap:14px}
 .panel{display:contents}
@@ -29,6 +29,7 @@ dd.hot{color:var(--awful)}
 dd.on{color:var(--great)}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .head output{font-weight:700;font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .marks{position:relative;height:18px;margin:0 8px;font-size:12px;color:var(--muted)}
 .marks:empty{display:none}
 .marks span{position:absolute;transform:translateX(-50%)}
@@ -53,7 +54,7 @@ thead th,tbody th{color:var(--muted);font-size:.88rem}
 .about{display:grid;gap:10px;font-size:.9rem}
 .about h2{margin:0}
 .keys{display:none}
-.picking #board{height:min(max(240px,100svh - 474px),160vw - 72px,505px)}
+.picking #board{height:min(max(240px,100svh - 496px),160vw - 72px,505px)}
 /* With room beside it, the board is as tall as the window, and all it takes to play is in the column next to it. */
 @media (min-width:760px){
  main.wide{max-width:94rem;padding-left:20px;padding-right:20px}

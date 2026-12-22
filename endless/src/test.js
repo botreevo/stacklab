@@ -1,4 +1,4 @@
-// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick|target|preview|layout]
+// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick|target|nes|preview|layout]
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],dir=path.join(__dirname,'..'),site=path.join(dir,'..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.bin':'application/octet-stream','.svg':'image/svg+xml','.woff':'font/woff'};
 (async()=>{
@@ -15,7 +15,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  const wide=async()=>{
   const p=await open({viewport:{width:1280,height:800},colorScheme:'light'});
   await p.keyboard.press('ArrowRight');await p.waitForFunction(()=>game.pieces===1);
-  await p.keyboard.press(' ');await p.waitForTimeout(1500);await p.keyboard.press(' ');await p.waitForFunction(()=>!busy);const slow=await count(p);assert(slow>3&&slow<15,'slow '+slow);
+  await p.keyboard.press(' ');await p.waitForTimeout(1500);await p.keyboard.press(' ');await p.waitForFunction(()=>!busy);const slow=await count(p);assert(slow>=2&&slow<=5,'slow '+slow);
   await p.fill('#speed','60');await p.click('#play');await p.waitForTimeout(1000);const mid=await count(p);assert(mid>slow+20,'mid '+mid);
   await p.click('#flat');await p.waitForTimeout(5000);const flat=await count(p);console.log('flat out in the page:',await p.textContent('#speedOut'));assert(flat>mid+3000,'flat '+flat);assert(await p.evaluate(()=>game.wells.reduce((a,b)=>a+b)===game.quads&&game.quads>100));await shot(p,'wide-flat');
   await p.click('#play');await p.waitForFunction(()=>!busy);let s=await stored(p);assert.deepEqual(again(s),[s.random,s.board]);
@@ -49,6 +49,18 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await p.click('#play');await p.waitForFunction(()=>!busy);s=await stored(p);assert.equal(s.done['40|0.5'].games,n,'the mixed game was counted');assert(s.past.some(x=>x.mixed));
   await p.reload();await ready(p);assert.equal(await p.evaluate(()=>strength),.99);console.log('at .5:',JSON.stringify(s.done['40|0.5']),'at .99:',JSON.stringify(s.done['40|0.99']));assert.deepEqual(p.errors,[]);
   const q=await p.context().newPage();q.errors=[];watch(q);await q.setViewportSize({width:390,height:844});await q.goto(root);await q.screenshot({path:out+'/live-index.png'});await q.click('.choice');await ready(q);assert.deepEqual(q.errors,[]);console.log('dial ok')};
+ // The NES's pace: the default, for games saved before it too, and as fast as its frames say. The estimate says how long a game would last at it.
+ const nes=async()=>{
+  const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true});assert.equal(await p.textContent('#speedOut'),'NES level 29');
+  assert.equal(await p.textContent('#estimate'),'About 1.3 million Tetrises a game, about 200 days at NES level 29 speed, estimated');
+  const said=await p.evaluate(()=>[20,30,18,19].map(v=>{$('target').value=v;$('target').oninput();return $('estimate').textContent}));console.log(said.join('\n'));assert(said[0].includes('about 4.7 years')&&!said[2].includes('NES')&&said[3].includes('years'));
+  const r=await p.evaluate(async()=>{$('target').value=40;$('target').oninput();toggle();while(game.pieces<3)await frame();const t=performance.now(),n=game.pieces;let f=0,seen=n;while(game.pieces<n+20){if(game.pieces>seen){seen=game.pieces;f+=frames(last)}await frame()}f+=frames(last);const took=(performance.now()-t)/1000;toggle();while(busy)await frame();return{took,due:f/FPS}});
+  console.log('20 pieces took',r.took.toFixed(2),'s, due',r.due.toFixed(2));assert(Math.abs(r.took/r.due-1)<.06);
+  await p.evaluate(()=>{saving=false;const s=JSON.parse(localStorage.getItem(key));delete s.pace;s.speed='70';localStorage.setItem(key,JSON.stringify(s))});await p.reload();await ready(p);assert.equal(await p.textContent('#speedOut'),'NES level 29');
+  await p.fill('#speed','40');await p.reload();await ready(p);assert(!await p.evaluate(()=>nes));assert((await p.textContent('#estimate')).includes('at NES level 29'));
+  // the score starts again with the slider, as the rate does
+  await p.evaluate(()=>{$('target').value=20;$('target').oninput()});await p.tap('#step');await p.waitForFunction(()=>!busy&&game.since.pieces===1);assert((await p.textContent('#ppp')).startsWith('0.0%'));
+  await p.evaluate(()=>{$('speed').value=-4;setSpeed()});await p.click('#fresh');await p.waitForFunction(()=>!busy);await p.tap('#play');await p.waitForFunction(()=>game.pieces>=8&&falling&&falling.phase>.3&&falling.phase<.5,null,{polling:10});await shot(p,'nes');await p.tap('#play');assert.deepEqual(p.errors,[]);console.log('nes ok')};
  // You pick: the network places the pieces tapped, in order, and the game stays out of the tally.
  const pick=async()=>{
   const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true}),idle=()=>p.waitForFunction(()=>!busy&&!wanted.length),one=k=>p.tap(`#picker button:nth-child(${k+1})`),tap=async k=>{await idle();await one(k);assert.equal(await p.evaluate(()=>aim),k);await one(k)};
@@ -117,5 +129,5 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
    console.log(width,height,on?'picking':'',JSON.stringify(r));await shot(p,`layout-${width}${on?'-pick':''}`);
    assert(!r.side&&!r.over);for(const[k,v]of Object.entries(r.low))if(k!=='#speed'||width>=1180)assert(v<=height,k+' is off the screen')}
   assert.deepEqual(p.errors,[]);console.log('layout ok')};
- const only=process.argv[3];if(only){await({wide,phone,dial,pick,target,preview,layout})[only]();await b.close();return server.close()}
- await dial();await wide();await phone();await pick();await target();await preview();await layout();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});
+ const only=process.argv[3];if(only){await({wide,phone,dial,pick,target,nes,preview,layout})[only]();await b.close();return server.close()}
+ await dial();await wide();await phone();await pick();await target();await nes();await preview();await layout();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});

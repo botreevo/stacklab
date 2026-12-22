@@ -6,6 +6,9 @@ const CELLS=GRIDS.map(g=>{const c=[];for(let k=0;k<16;k++)if(g>>(15-k)&1)c.push(
 const NAMES='IOJLSZT',WORTH=[0,40,100,300,1200],TOP=4,ROWS=16,CELL=24,RECENT=600,BUCKETS=400,QUICK=12; // rows 4 to 19 are drawn, as in the app
 // The adversary's strengths. Games shorten so fast with strength that the steps near 0 are finer.
 const STRENGTHS=[0,.01,.02,.03,.05,.07,.1,.15,.2,.25,.3,.4,.5,.6,.7,.8,.9,.99];
+// How long a piece takes on the NES at level 29, in frames: a row a frame from the top until its rotation centre lands, one
+// more to lock, a wait that is longer the higher it landed, and the clearing of lines, 17 to 20 frames there and 18.5 here.
+const FPS=60.0988,frames=m=>{const y=m.row+(m.slot<4?2:1);return y+1+10+2*Math.max(0,Math.ceil((18-y)/4))+(m.lines?18.5:0)};
 const put=(b,m)=>{const c=b.slice();for(const[y,x]of CELLS[m.slot])if(m.row+y>=0)c[(m.row+y)*10+m.col+x]=1+(m.slot>>2);return c};
 const fullRows=b=>{const f=[];for(let i=0;i<20;i++)if(b.subarray(i*10,i*10+10).every(v=>v))f.push(i);return f};
 const blocked=(b,slot,row,col)=>CELLS[slot].some(([y,x])=>{const i=row+y,j=col+x;return j<0||j>9||i>19||i>=0&&b[i*10+j]});
@@ -25,7 +28,7 @@ let config,key,saving=false,game,board,random,last=null,done={},past=[],over=fal
 let picking=false,wanted=[],before=null; // the pieces picked and not yet dealt, and the risk before the last one
 let plans=null,aim=-1,armed=false; // where each piece would go, the piece shown on the board, and whether a tap put it there
 const none={games:0,longest:0,...nothing()},setting=(t=target,s=strength)=>t+'|'+s,tally=()=>done[setting()]||none;
-let playing=false,flat=false,speed=6,view='recent',falling=null,rateNow=0,busy=false;
+let playing=false,flat=false,speed=2,nes=true,view='recent',falling=null,rateNow=0,busy=false;
 const worker=new Worker('worker.js');let answer=null,refuse=null;
 worker.onmessage=({data})=>{const[a,r]=[answer,refuse];answer=refuse=null;if(data.error)r(new Error(data.error));else a(data)};
 worker.onerror=e=>{const r=refuse;answer=refuse=null;if(r)r(new Error(e.message||'The player could not start'))};
@@ -53,7 +56,7 @@ function commit(r){
 const same=()=>setting(game.target,game.strength)===setting(),counts=()=>!over&&!game.mixed&&(same()||!game.pieces),total=k=>tally()[k]+(counts()?game[k]:0);
 const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 async function newGame(){game=fresh(seed());const r=await ask({begin:game.seed,peek:picking});({color:board,random,ranks}=r);plans=r.next&&r.target===target?unpack(r.next):null;over=false;last=falling=before=null;save()}
-function save(){const all=JSON.stringify({game,board:Array.from(board).join(''),random,over,done,past,target,strength,speed:$('speed').value});if(!saving)return;try{localStorage.setItem(key,all)}catch{saving=false;tell('This browser won’t store the tally, so it will be lost when the page closes.')}}
+function save(){const all=JSON.stringify({game,board:Array.from(board).join(''),random,over,done,past,target,strength,pace:$('speed').value});if(!saving)return;try{localStorage.setItem(key,all)}catch{saving=false;tell('This browser won’t store the tally, so it will be lost when the page closes.')}}
 const tell=s=>{$('problem').textContent=s};
 // ---------------------------------------------------------------- drawing
 const canvas=$('board'),chart=$('chart'),g=canvas.getContext('2d'),h=chart.getContext('2d'),SOLID=Blocks.solid(CELL),GHOST=Blocks.ghost(CELL),EMPTY=Blocks.empty(CELL),RED=Blocks.empty(CELL,Blocks.RED);
@@ -70,7 +73,7 @@ function drawBoard(){
  for(let i=TOP;i<20;i++)for(let j=0;j<10;j++){const v=shown[i*10+j];if(v)cell(SOLID,v,j,i)}
  if(f&&!landed){
   const m=f.move,way=f.way,p=Math.min(1,f.phase/.62),tuck=way.length>1?.35:0;let[slot,row,col]=way[0];
-  if(!tuck||p<1-tuck){const d=p/(1-tuck);row+=(1-row)*(1-d*d)}else[slot,row,col]=way[Math.min(way.length-1,Math.round((p-1+tuck)/tuck*(way.length-1)))];
+  if(!tuck||p<1-tuck){const d=p/(1-tuck);row+=(1-row)*(1-(nes?d:d*d))}else[slot,row,col]=way[Math.min(way.length-1,Math.round((p-1+tuck)/tuck*(way.length-1)))];
   for(const[y,x]of CELLS[m.slot])cell(GHOST,1+(m.slot>>2),m.col+x,m.row+y);
   for(const[y,x]of CELLS[slot])cell(SOLID,1+(slot>>2),col+x,row+y);
  }
@@ -101,11 +104,11 @@ function said(){
  return over?'It topped out. Pick a piece to start another game.':aim>=0&&!falling&&!plans?'Thinking…':before!=null&&last&&!falling?`Its risk went from ${chance(before)} to ${chance(last.risk)}.`:'Pick the piece it has to place next.'}
 function drawNumbers(){
  const now=falling?falling.move:last,since=game.since;
- $('pieces').textContent=fmt(game.pieces);$('quads').textContent=fmt(game.quads);$('rate').textContent=percent(4*since.quads,since.lines);$('ppp').innerHTML=ofMax(game.points,game.pieces)+'<small>of the maximum</small>';
+ $('pieces').textContent=fmt(game.pieces);$('quads').textContent=fmt(game.quads);$('rate').textContent=percent(4*since.quads,since.lines);$('ppp').innerHTML=ofMax(since.points,since.pieces)+'<small>of the maximum</small>';
  $('risk').textContent=now?chance(now.risk):'–';$('risk').className=now&&now.risk>-2?'hot':'';
- const searching=now&&now.searched&&!flat&&speed<=QUICK;$('search').innerHTML=percent(game.searched,game.pieces)+`<small>${searching?'yes, this move':'of moves'}</small>`;$('search').className=searching?'on':'';
+ const searching=now&&now.searched&&!flat&&speed<=QUICK;$('search').innerHTML=percent(since.searched,since.pieces)+`<small>${searching?'yes, this move':'of moves'}</small>`;$('search').className=searching?'on':'';
  $('play').textContent=playing?'Pause':'Play';$('step').disabled=playing||busy;$('flat').setAttribute('aria-pressed',flat);$('speed').disabled=flat;
- $('speedOut').textContent=flat?(playing&&rateNow?fmt(Number(rateNow.toPrecision(2)))+' pieces/s':'flat out'):speed+' pieces/s';
+ $('speedOut').textContent=flat?(playing&&rateNow?fmt(Number(rateNow.toPrecision(2)))+' pieces/s':'flat out'):nes?'NES level 29':speed+' pieces/s';
  const rows=[['Pieces',fmt(since.pieces),fmt(total('pieces'))],['Lines',fmt(since.lines),fmt(total('lines'))],['Tetrises',fmt(since.quads),fmt(total('quads'))],['Tetris rate',percent(4*since.quads,since.lines),percent(4*total('quads'),total('lines'))],
   ['Score, % of maximum',ofMax(since.points,since.pieces),ofMax(total('points'),total('pieces'))],['Games topped out',over?'1':'0',fmt(tally().games)],['Longest game','',fmt(Math.max(tally().longest,counts()?game.pieces:0))]];
  $('rows').innerHTML=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
@@ -140,14 +143,14 @@ async function run(){
     if(!falling){const r=await get(1);falling={result:r,move:r.moves[0],way:route(board,r.moves[0]),phase:.001}}
     else if(falling.phase>=1){const rest=falling.phase-1;commit(falling.result);if(!over){const r=await get(1);falling={result:r,move:r.moves[0],way:route(board,r.moves[0]),phase:Math.max(.001,Math.min(rest,.5))}}}
    }
-   draw();const t=await frame(),dt=Math.min(.1,(t-then)/1000);then=t;owed+=dt*speed;if(falling)falling.phase+=dt*speed;
+   draw();const t=await frame(),dt=Math.min(.1,(t-then)/1000);then=t;owed+=dt*speed;if(falling)falling.phase+=dt*pace(falling.move);
    if(t-saved>2000){save();saved=t}
   }
  }catch(e){playing=false;tell(e.message)}
  busy=false;save();draw()}
 function toggle(){if(!game)return;setPicking(false);playing=!playing;rateNow=0;if(playing)run();draw()}
 function setDial(){strength=STRENGTHS[+$('dial').value];$('dialOut').textContent=strength||'off';
- $('dialNote').textContent=strength?`Another network judges which pieces would hurt this board most. The worst is dealt ${Number(((1+strength)/(1-strength)).toPrecision(3))} times as often as the best.`:'Off: every piece is equally likely, as in the real game. Turn it up to be dealt more of the pieces that hurt.';if(game)draw()}
+ $('dialNote').textContent=strength?`Another network judges which pieces would hurt this board most. The worst is dealt ${Number(((1+strength)/(1-strength)).toPrecision(3))} times as often as the best.`:'Off: every piece is equally likely. Turn it up to be dealt more of the pieces that hurt.';if(game)draw()}
 // You pick: hovering over a piece, or a first tap, shows where the network would put it. A click, a key or a second tap deals it.
 function look(k,tapped=false){if(k===aim&&tapped===armed)return;aim=k;armed=tapped;if(game)draw()}
 async function setPicking(on){
@@ -163,7 +166,7 @@ async function replan(){
 // The slider: the next piece the network places is played for the new rate.
 function setTarget(){
  target=+$('target').value;$('targetOut').textContent=target+'%';
- const e=estimate(target);$('estimate').textContent=e?strength?`With ordinary pieces: ${million(+e[0].toPrecision(2))} a game, estimated`:`About ${million(+e[0].toPrecision(2))} Tetrises a game, estimated`:'Tetrises a game: not measured at this rate';
+ const e=estimate(target);$('estimate').textContent=e?`${strength?'With ordinary pieces, about':'About'} ${million(+e[0].toPrecision(2))} Tetrises a game, ${lasts(e[0],target)} at NES level 29 speed, estimated`:'Tetrises a game: not measured at this rate';
  plans=null;if(game&&picking)replan();
  if(game)draw()}
 async function deal(){
@@ -182,7 +185,9 @@ async function deal(){
  busy=false;save();draw();if(playing)run();else if(picking&&!plans&&!over)replan()}
 function pick(k){if(!picking||!game||wanted.length>=20)return;wanted.push(k);deal()}
 async function step(){if(busy||playing||!game)return;busy=true;try{if(falling)commit(falling.result);else if(over)await newGame();else commit(await get(1))}catch(e){tell(e.message)}busy=false;save();draw();if(playing)run()}
-function setSpeed(){speed=2*Math.pow(250,$('speed').value/100);speed=speed<10?Math.round(speed*2)/2:Math.round(speed);if(game)draw()}
+// Below 0 the speed slider is at the NES's pace.
+const pace=m=>nes?FPS/frames(m):speed;
+function setSpeed(){const v=+$('speed').value;nes=v<0;speed=2*Math.pow(250,Math.max(0,v)/100);speed=speed<10?Math.round(speed*2)/2:Math.round(speed);if(game)draw()}
 function goFlat(){if(!game)return;setPicking(false);flat=!flat;rateNow=0;if(flat&&!playing)toggle();else draw()}
 const show=v=>{view=v;$('recent').setAttribute('aria-pressed',v==='recent');$('whole').setAttribute('aria-pressed',v==='whole');drawChart()};
 $('play').onclick=toggle;$('step').onclick=step;$('pick').onclick=()=>setPicking(!picking);
@@ -203,7 +208,7 @@ $('flat').onclick=goFlat;$('speed').oninput=setSpeed;$('dial').max=STRENGTHS.len
 async function take(){
  let old=null;try{old=JSON.parse(saving?localStorage.getItem(key):null)}catch{}
  if(old?.board?.length!==200)old=null;
- if(old){$('target').value=old.target;$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));if(old.speed!=null)$('speed').value=old.speed}
+ if(old){$('target').value=old.target;$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));if(old.pace!=null)$('speed').value=old.pace}
  setSpeed();setDial();setTarget();
  const at=old||{game:fresh(seed()),done:{},past:[],over:false},r=await ask(old?{restore:{color:Uint8Array.from(old.board,Number),random:old.random}}:{begin:at.game.seed});
  ({game,done,past,over}=at);({color:board,random,ranks}=r);describe();save()}
@@ -212,6 +217,10 @@ const million=x=>{const n=Number(x.toPrecision(3));return n>=1e6?n/1e6+' million
 function estimate(t){
  const l=config.networks[playerAt(t).net].lives,i=l.findIndex((x,i)=>i&&l[i-1][0]<=t&&t<=x[0]);if(i<0)return null;
  const[a,b]=[l[i-1],l[i]],f=(t-a[0])/(b[0]-a[0]);return a.slice(1).map((x,k)=>x*(b[k+1]/x)**f)}
+// How long a game with that many Tetrises lasts at the NES's pace. A piece is a tenth of a Tetris's worth of cells.
+function lasts(tetrises,t){
+ const p=config.networks[playerAt(t).net].nes,i=Math.max(1,p.findIndex(x=>t<=x[0])),[a,b]=[p[i-1],p[i]],perSecond=a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]),days=tetrises/(t/100*.1)/perSecond/86400;
+ return'about '+(days<600?+days.toPrecision(2)+' days':+(days/365.25).toPrecision(2)+' years')}
 async function restart(){playing=false;while(busy)await frame();busy=true;try{await newGame()}catch(e){tell(e.message)}busy=false;draw()}
 $('fresh').onclick=restart;$('reset').onclick=async()=>{if(!confirm('Clear every game counted in this browser, at every setting?'))return;playing=false;while(busy)await frame();done={};past=[];await restart()};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,on=e.target;
@@ -224,6 +233,7 @@ function describe(){
  const p=[`A small network plays, and it never knows which piece comes next. When a board looks risky it stops to think: it takes its ${config.searchTop} best landings and scores each by how well it could play all seven pieces that might follow, treating them as equally likely, whatever the dial says. A game ends when a column is above 15 rows once lines have cleared, and then the next one starts.`,
   `<strong>Target Tetris rate</strong> is the share of its cleared lines that it should clear four at a time. One network plays every rate. It was trained where only Tetrises score, and told how many of them dying would cost, anywhere from 40,000 to 12 million. The slider picks the cost that gives the rate you ask for: the more dying costs, the more often it takes the safe landing instead. You can move it during a game. The rate is a long-run average, so a few hundred pieces will wander from it.`,
   `<strong>Tetrises a game are estimates.</strong> Games this long are too rare to count, so they come from replaying risky moments many times, with the thinking on and ordinary pieces: ${lives.map(l=>`${million(+l[1].toPrecision(2))} at ${Math.round(l[0])}% (${million(+l[2].toPrecision(2))} to ${million(+l[3].toPrecision(2))})`).join(', ')}. The ranges are 95% and a little narrow. The page fills in between those rates and says nothing beyond them. Your own tally won’t settle this: one average game is tens or hundreds of millions of pieces.`,
+  `<strong>NES level 29 speed</strong> is an estimate of the original game’s timing: a piece falls a row a frame, then there is a wait that depends on how high it landed, and a longer one when lines clear. That is a little under two pieces a second. It assumes every landing can be reached in time, which a player there often couldn’t do. The NES also deals its pieces with slightly different odds.`,
   `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers. Above the green dashed line it stops to think.`,
   `<strong>Unkind pieces.</strong> Another network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700. The player wasn’t trained for unkind pieces, so it falls short of its target rate with them.`,
   `<strong>You pick.</strong> You can choose the pieces yourself, one at a time, and hand back to chance whenever you like. Hover over a piece, or tap it once, to see exactly where the network would put it. It never learns that you looked: it still finds out what each piece is only when it is dealt.`,

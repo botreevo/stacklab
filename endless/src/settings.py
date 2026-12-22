@@ -14,5 +14,6 @@ CHECKED = dict(ratePieces=2000000, rates=[[15, 15.1], [20, 19.7], [30, 30.1], [4
 json.dump(dict(judge='judge.bin', id='dial-1', start=START, searchAbove=-10, searchTop=3,
     # Another network can take over part of the slider: give each its rates. They must meet without a gap.
     networks=[dict(network='network.bin', low=BEST*4e4, high=BEST*1.2e7, rates=[FROM, TO], prices=[round(BEST*lookup(table, r)) for r in range(FROM, TO+1)],
+                   nes=[[15, 1.80], [20, 1.81], [30, 1.84], [40, 1.87], [44, 1.89]],  # pieces a second at NES level 29
                    lives=sorted(lives))],
     checked=CHECKED, marks=[]), open(os.path.dirname(os.path.abspath(__file__))+'/../player.json', 'w'), indent=1)

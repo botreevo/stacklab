@@ -1,7 +1,39 @@
-// Check every kind of weight against central differences, and nearby() against forward().
+// Check every kind of weight against central differences, and nearby() against forward(). With DEEP
+// there is no nearby(), so forward() is checked against plain loops instead.
+#if DEEP
+#define DELTA 0
+#else
 #define DELTA 1
+#endif
 #include "zen.c"
 static Board b;
+#if SPATIAL && DEEP
+static float plain(const Board *b,const Net *net){
+ static float x[DEEP+1][18][10][H];float f[F],h[D],u[D],v=net->out[D];
+#define SOLID(y,i) ((y)>19||(i)<0||(i)>9||b->rows[y]>>(i)&1)
+ for(int l=0;l<=DEEP;l++)for(int y=0;y<18;y++)for(int i=0;i<10;i++)for(int j=0;j<H;j++){
+  float a=l?net->conv[l-1][9*H][j]:net->kernel[Bits][j];
+  if(!l){for(int p=0;p<12;p++)if(SOLID(y+p/3,i+p%3-1))a+=net->kernel[p][j];}
+  else for(int p=0;p<9;p++){
+   int r=y+p/3-1,c=i+p%3-1;if(r<0||r>17||c<0||c>9)continue;
+   for(int k=0;k<H;k++)a+=x[l-1][r][c][k]*net->conv[l-1][p*H+k][j];
+  }
+  x[l][y][i][j]=act(a)+(l?x[l-1][y][i][j]:0);
+ }
+ for(int y=0;y<18;y++)for(int j=0;j<R;j++){
+  float a=net->rows[10*H][j];for(int i=0;i<10*H;i++)a+=x[DEEP][y][i/H][i%H]*net->rows[i][j];
+  f[y*R+j]=act(a);
+ }
+ for(int i=0;i<10;i++)for(int j=0;j<C;j++){
+  float a=net->cols[18*H][j];for(int y=0;y<18*H;y++)a+=x[DEEP][y/H][i][y%H]*net->cols[y][j];
+  f[18*R+i*C+j]=act(a);
+ }
+ for(int j=0;j<16;j++)f[Spatial+j]=basis[b->horizon][j];
+ for(int j=0;j<D;j++){h[j]=0;for(int i=0;i<F;i++)h[j]+=f[i]*net->dense[i][j];h[j]=act(h[j]);}
+ for(int j=0;j<D;j++){u[j]=net->residual[D][j];for(int i=0;i<D;i++)u[j]+=h[i]*net->residual[i][j];v+=(h[j]+act(u[j]))*net->out[j];}
+ return v;
+}
+#endif
 static double loss(void){
  build(&s.net,&online);Cache c;double v=forward(&b,&s.net,&online,&c),z=logit(&s.net,&c);
  return .7*v+.1*(log1p(exp(-z))+.7*z);       // back(e=.7, label=.3)
@@ -18,10 +50,19 @@ int main(void){
  for(int t=0;t<3000;t++){
   int p=nextPiece(&rng);Board cand[MAXC];int k=choices(&b,p,cand);
   if(!k){b=(Board){0};continue;}
-  b.horizon=1+t%CAP;Base base;Cache c;prepare(&b,&s.net,&online,&base,&c);
+  b.horizon=1+t%CAP;Cache c;
+#if !(SPATIAL && DEEP)
+  Base base;prepare(&b,&s.net,&online,&base,&c);
+#endif
   for(int i=0;i<k;i++){
    cand[i].horizon=b.horizon;ended+=cand[i].finished;
-   double d=fabs(nearby(&base,cand+i,&s.net,&online)-forward(cand+i,&s.net,&online,&c));
+#if SPATIAL && DEEP
+   if(moves%20){moves++;continue;}
+   float other=cand[i].finished?0:plain(cand+i,&s.net);
+#else
+   float other=nearby(&base,cand+i,&s.net,&online);
+#endif
+   double d=fabs(other-forward(cand+i,&s.net,&online,&c));
    if(d>worst)worst=d;moves++;
   }
   b=cand[(int)(uniform(&rng)*k)];if(b.finished)b=(Board){0};

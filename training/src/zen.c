@@ -48,6 +48,9 @@ static float forecast(Board b,int n,float *survive){
 #if DELTA==2 && !SPATIAL
 #error "DELTA=2 needs SPATIAL=1"
 #endif
+#if DELTA==1 && SPATIAL && DEEP
+#error "DEEP needs DELTA=0 or 2"
+#endif
 #if DELTA && (SYM || SLIDING)
 #error "DELTA supports SYM=0 and SLIDING=0 only"
 #endif

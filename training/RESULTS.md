@@ -969,10 +969,12 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 |---|---:|---:|---:|---:|
 | Row-and-column | 15,000, 15,200 + 1,000 | 7,894, 7,977 | 26,962, 26,809 | 62, 65 µs |
 | With the extra convolution | 4,600 + 1,000 | 8,951, 9,010 | 26,961, 26,991 | 169, 175 µs |
+| The same, trained on to matched cost | 5,400 + 1,000 | 10,299, 10,236 | 26,965, [27,399](models/deep1-3791790949-6400.bin) | 171, 176 µs |
 
-- **Undecided at equal time.** The deeper mean is 126 ± 45 points lower after 1 hour and 91 ± 43 higher after 2. That covers race luck only, and seeds of the same shape differ by up to 220.
-- **The machine slowed during the second hour,** and the deeper runs took more of the slow stretch. An update with the extra convolution costs 2.7–2.8 times as much. Counting decay, the 2-hour deeper copies therefore had about 4% less computing than the row-and-column ones, not the 13% more that their seconds suggest. A deeper copy at 5,400 updates, matched without counting decay, is next. The slowdown also inflates both times per move at 2 hours.
-- **Ahead per update.** Its training score is higher at equal updates, on average over the two seeds, at every point up to 2,600. This compares networks before decay.
+- **Undecided at equal time.** The deeper mean is 126 ± 45 points lower after 1 hour and 91 ± 43 higher after 2.
+- **The machine slowed during the second hour,** and the deeper runs took more of the slow stretch. An update with the extra convolution costs 2.7–2.8 times as much. Counting decay, the 2-hour deeper copies therefore had about 4% less computing than the row-and-column ones, not the 13% more that their seconds suggest. The slowdown also inflates both times per move at 2 hours.
+- **Still undecided at matched cost.** At 5,400 updates, matched to the 2-hour control without counting decay, the deeper mean is 297 ± 44 higher. Every ± here covers race luck only. One seed gained 408 from 800 more updates and the other 4, so the two now differ by 434, and a two-seed mean can't settle a gap of this size. On blocks 0–3 the better one beats run 1 of the generator by 189 ± 172, paired, and the other trails it by 336 ± 185.
+- **Ahead per update.** Averaged over the two seeds, its training score is higher at equal updates in every 400-update stretch up to 5,200 updates, by 260–790 points per 100 pieces before 2,400 and 125–180 after 2,400. Nine of the 108 points on the 50-update curve go the other way. This compares networks before decay.
 - **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
 
 ### Network size in the row-and-column shape

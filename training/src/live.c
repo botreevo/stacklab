@@ -132,8 +132,8 @@ static void state(const char *name,int write){
  assert(write||fgetc(f)==EOF);assert(!fclose(f));
 }
 // A run by update count, which can be stopped at any moment and started again with the same command. The rate
-// is constant for UPDATES less FALL, then falls to 3%. With FROM, a file kept by an earlier run, it carries on
-// from there. Every KEEP updates it keeps state-SEED-UPDATE.bin and model-SEED-UPDATE.bin. About every two
+// is constant for UPDATES less FALL, then falls to 3%. With FROM, a state kept by an earlier run, it carries on
+// from there; with a finished network it starts at update 0 from that, on empty boards. Every KEEP updates it keeps state-SEED-UPDATE.bin and model-SEED-UPDATE.bin. About every two
 // minutes it writes resume-SEED.bin, so a restart repeats at most that much and gives the same networks.
 #ifndef SAVE_EVERY // seconds
 #define SAVE_EVERY 120
@@ -159,7 +159,12 @@ static void runner(unsigned seed,long updates,long fall,long keep,const char *fr
  FILE *f=fopen(resume,"rb"),*log;
  if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}
  else{
-  if(from)p=readState(from);
+  if(from){
+   FILE *n=fopen(from,"rb");assert(n&&!fseek(n,0,SEEK_END));long size=ftell(n);rewind(n);
+   if(size==sizeof(Net)){assert(fread(&s.net,sizeof(Net),1,n)==1);s.target=s.net;build(&s.net,&online);build(&s.target,&slow);}
+   else p=readState(from);
+   fclose(n);
+  }
   log=fopen(name,"w");assert(log);fprintf(log,"update,seconds,deaths_per_1000,spoiled_pct,height,rms_error,log_risk_empty\n");
  }
  double start=now()-p.seconds,saved=now();

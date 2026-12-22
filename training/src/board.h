@@ -18,7 +18,16 @@ static const int GRIDS[28] = {
 };
 static int CELLS[28 * 8];
 static int FIRST[28];
+// TETRIS_ONLY=1 is the game where only Tetrises score. One is still 1200, so prices keep their scale: a price
+// on dying of 1200 * V says that a life is worth V Tetrises.
+#ifndef TETRIS_ONLY
+#define TETRIS_ONLY 0
+#endif
+#if TETRIS_ONLY
+static const int LINE_SCORES[5] = {0, 0, 0, 0, 1200};
+#else
 static const int LINE_SCORES[5] = {0, 40, 100, 300, 1200};
+#endif
 
 static void initTables(void) {
   for (int s = 0; s < 28; s++) {

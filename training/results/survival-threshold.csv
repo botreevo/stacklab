@@ -1,6 +1,6 @@
-player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece
-weak-greedy,15,40000000,927,43150,40459,46068,17.628,68.03,30.37,1.55,0.05,13.1
-weak-above-7,15,40000000,135,296296,250330,353392,17.596,68.52,29.97,1.47,0.04,26.8
-weak-above-6,15,40000000,208,192308,167877,221371,17.601,68.56,29.9,1.49,0.05,18.3
-weak-above-5,15,40000000,278,143885,127929,162418,17.597,68.6,29.86,1.48,0.05,15.3
-weak-above-4,15,40000000,444,90090,82088,99094,17.611,68.34,30.1,1.51,0.05,13.9
+player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
+weak-greedy,15,40000000,927,43150,40459,46068,17.628,68.03,30.37,1.55,0.05,13.1,5e-05,2,2,2
+weak-above-7,15,40000000,135,296296,250330,353392,17.596,68.52,29.97,1.47,0.04,26.8,4e-05,12,10,14
+weak-above-6,15,40000000,208,192308,167877,221371,17.601,68.56,29.9,1.49,0.05,18.3,5e-05,10,8,11
+weak-above-5,15,40000000,278,143885,127929,162418,17.597,68.6,29.86,1.48,0.05,15.3,5e-05,7,6,8
+weak-above-4,15,40000000,444,90090,82088,99094,17.611,68.34,30.1,1.51,0.05,13.9,5e-05,5,4,5

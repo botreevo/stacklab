@@ -149,6 +149,25 @@ At a price of 3e7 it scores more than the brake at 3 times (53.7 against 45.7) a
 
 **These networks underprice dying.** Judged by its own aim, points per piece less price times deaths per piece, no network from 1e6 to 1e9 is the best one for its own price: one trained at 3 to about 30 times that price does better (at 1e6, the 1e7 network makes 51.6 against 36.9). So these points aren't the best possible trade. Better risk estimates, longer training or search on risky boards could all move them out.
 
+### Only Tetrises score
+
+Andrew's version of the endless game: a Tetris earns 1 and every other clear earns nothing. The aim is a single number, **Tetrises per life**, so there is no price to choose. In play without end 0.4 lines clear per piece, so it is 0.1 times the share of lines cleared as Tetrises, times pieces per life. The interval comes from the deaths.
+
+Players trained on the normal scores already show a peak in the middle. [Data](results/both.csv), greedy.
+
+| Price on dying (normal scores) | Tetrises per life | 95% interval |
+|---:|---:|---:|
+| 1e6 | 1,607 | 1,331–1,959 |
+| 3e6 | 3,044 | 2,333–4,052 |
+| 1e7 | 5,164 | 3,617–7,654 |
+| 3e7 | 7,388 | 4,675–12,466 |
+| 1e8 | 14,142 | 11,265–18,010 |
+| 3e8 | 13,794 | 10,546–18,415 |
+| 1e9 | 6,133 | 3,231–13,412 |
+| 3e9 | 480 | 206–1,478 |
+
+To train for it, build with `CFLAGS="-DSTART=-10 -DTETRIS_ONLY=1"`. A Tetris still counts 1200 inside the trainer, so a price of 1200 V says that a life is worth V Tetrises. For a perfect player V would equal its own Tetrises per life. These networks underprice dying, so the best V in training can be well above that, and players are judged by the Tetrises per life they reach. `tools/lifetimes.py` reports it for every player.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here

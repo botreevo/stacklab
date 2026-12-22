@@ -2104,6 +2104,21 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 - **What to do with it:** mirror a run once at 2,400 updates if it has settled on the left, and carry on. That should be worth about 0.9 to half of all seeds, so about 0.45 on average, and it removes a source of spread between seeds. It is now an [optional step of the recipe](RECIPE.md#optional-steer-the-well-to-the-right). [Races](results/tune/flip.csv).
 - **When a run settles:** call it settled when one edge is the lowest column on at least half the boards and the other edge on at most 15%. That line was drawn after seeing the runs. By it, all 12 runs with 64 boards and 1,000 decisions an update, at rates from 0.00025 to 0.002, had settled by 1,600 updates. Before that the leading side can still change. None of the 16 runs checked changed side after settling. Two slower recipes took longer: one of two seeds with 32 boards settled between 3,200 and 4,000 updates, and one of two with 500 decisions an update first passed at 2,000 and stayed above the line only from 3,200. [Shares](results/tune/settling.csv), from 12 greedy games a point.
 
+### The best player, mirrored
+
+**Taking the larger of a board's two values, as it is and mirrored, gains the best player 0.68 ± 0.19 points of max, for 3.2 times the time a move.** Playing it mirrored changes nothing measurable. The player is the student (`student-selfplay-14596`, left well) with its record search: three ahead, price .001. Same pieces, blocks 0–7 with search and 0–31 without; ± is race luck.
+
+| Network | Search | Races | As it is | Mirrored | Larger of the two |
+|---|---|---:|---:|---:|---:|
+| student (left well) | none | 8,192 | 67.4% | +0.03 ± 0.15 | +0.30 ± 0.13 |
+| student (left well) | three ahead | 2,048 | 73.5% | +0.27 ± 0.21 | **+0.68 ± 0.19** |
+| `onephase-2469936583-27800-avg1000` (right well) | none | 8,192 | 68.0% | −1.89 ± 0.16 | −0.40 ± 0.11 |
+
+- **Time a move** with search, on a machine with nothing else running, 12 races twice: 1.8 ms as it is, 1.6 mirrored, 5.7 for the larger. Each board is valued twice, and the pruner keeps the union of both orientations' replies.
+- **Not a new record.** It costs three times as much, and the same time spent on a lower price hasn't been raced. A price of .0001 takes 6.3 ms.
+- **It isn't general.** A right-well network loses when mirrored, because the mirror image gives up the [landings a right well has more of](#left-and-right-wells), and the larger of the two loses as well.
+- With search, `PRUNE_VIEW` turns the pruner to match. [Every race](results/tune/best-player-mirrored.csv).
+
 ### Random mirroring
 
 **Fitting each board or its mirror image at random (`MIRROR=1`) costs 1.60 ± 0.16 points of max,** so it is dropped after one seed. Seed 642556484 scores 63.6% (25,930) against 65.2% (26,585) after 7,200 + 1,000 updates, about ten times the difference race luck explains. The second seed was stopped early to free the core, not because of its score.

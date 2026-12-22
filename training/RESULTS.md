@@ -749,9 +749,36 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 - **By the rule set before training, it's no better in Tetrises per life at this length.** That needed both larger seeds ahead of both smaller ones. They were at 3,900 updates and aren't at 7,800.
 - **It doesn't look like the one still catching up.** From 3,900 to 7,800 it gained 24% and 31%; the smaller gained 70% and 51%.
 - **The two reach the same total differently.** The smaller lives longer and makes fewer Tetrises per piece. That the larger has the better trade-off was noticed in the results, not predicted.
-- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Testing it needs a smaller network with an edge well, or a larger one without.
+- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Trying for a smaller network with an edge well [failed](#51898-weights-dont-keep-an-edge-well-in-this-training).
 - **One of two starts failed.** At 50,000 the larger seed 1 never learned to make Tetrises, so by a fallback fixed before that stage ended, both seeds go on from seed 2's network. They are two finishes of one start, not two independent runs. The smaller pair shares its start too.
 - **Cost:** 57 µs a move against 34, both greedy, on one machine. Training to the 7,800 mark took about 4.9 core-hours a seed counting its shared start, and 12.1 for everything including the failed start and the 3,900 runs. An update takes 0.68 s against 0.37.
+
+**With search on risky boards the larger network makes an estimated 3.3M Tetrises per life at a 40–41% Tetris rate.** Three best landings, one piece ahead, when log risk is above -10; both networks after 7,800 updates. [Data](results/tetris-larger-search.csv).
+
+| Network | Tetrises per life, search | Pieces per life | Lines as Tetrises |
+|---|---:|---:|---:|
+| 115,670, seed 1 | 3.28M (2.56–4.21M) | 82M | 40.0% |
+| 115,670, seed 2 | 3.31M (2.61–4.20M) | 81M | 40.8% |
+| [Dial network](#higher-prices-on-dying-with-and-without-search), 51,898, seeds 1 / 2 | 1.2 / 1.2M | 30 / 29M | 40.4 / 41.2% |
+| 51,898, 7,800 updates at 1.5M, seeds 1 / 2 | 4.4 / 3.5M | 161 / 134M | 27.3 / 26.4% |
+
+Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match. Direct play of seed 2 is running.
+
+#### 51,898 weights don't keep an edge well in this training
+
+**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. It couldn't: there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
+
+| Start | Scoring at price 50,000 | Main well column after 50,000 | After 500,000 (normal scoring) |
+|---|---|---|---|
+| 12 | normal | 1 (42%) | 5 (33%; column 1: 3%) |
+| 13 | normal | 1, barely (20%) | 6 (43%; column 1: 1%) |
+| 11, 15, 17 | normal | 6, 5, 6 (21%, 17%, 21%) | not run |
+| 21, 22 | middle Tetrises pay 300 | hardly any Tetrises | not run |
+| Larger network | normal | 10 (45%) | 10 (93%, 94%, two finishes) |
+
+- **It hints that size helps to hold an edge well, no more.** One larger start went to the edge and one clear smaller start left it.
+- **Paying less for middle Tetrises stopped learning:** 32 and 93 Tetrises in 300,000 pieces, against about 14,000 for the normal starts. It might work on a network that already makes Tetrises; not tried.
+- **A start's well at price 50,000 doesn't tell where it ends up,** so choose by the next stage. The rule was changed for that after start 12 drifted, before any score was looked at.
 
 ### Up to three pieces ahead, development races
 

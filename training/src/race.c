@@ -39,13 +39,22 @@ static float fastValue(const Board *b,int lines){
 // That network was trained on lines left in a 130-line game, so its input must stay within 1..130.
 // A race is matched to such a game by assuming LEFTOVER cells are still on the board at the end:
 // with n pieces left, (4n + cells on the board - LEFTOVER) / 10 lines are still to come. The
-// default makes a RACE_H-piece race start at 130.
+// default makes a race of up to 340 pieces start at 130. A longer race stays at 130 until about its
+// last 340 pieces.
 #ifndef LEFTOVER
-#define LEFTOVER (4*RACE_H>1300?4*RACE_H-1300:0)
+#define LEFTOVER (RACE_H<=325?0:RACE_H>=340?60:4*RACE_H-1300)
 #endif
+// In a longer race the board in play is always shown as MOSTLINES lines from the end, until fewer are
+// left. The offset is set once a move, so that a line cleared still costs a line: clamping the input
+// instead makes burning lines look free.
+#ifndef MOSTLINES
+#define MOSTLINES 130
+#endif
+static int beyond; // cells still to come after the game the network is shown
+static int cellsLeft(const Board *b,int n){int cells=4*n-LEFTOVER;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);return cells;}
+static void showGame(const Board *b,int n){int extra=cellsLeft(b,n)-10*MOSTLINES;beyond=extra>0?extra:0;}
 static int linesFor(const Board *b,int n){
- int cells=4*n-LEFTOVER;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);
- int lines=cells/10;return lines>130?130:lines<1?1:lines;
+ int lines=(cellsLeft(b,n)-beyond)/10;return lines>130?130:lines<1?1:lines;
 }
 static float value(Board b,int n){
  if(b.finished||!n)return 0;
@@ -208,6 +217,9 @@ int main(int argc,char **argv){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H;
   for(;h>0&&!b.finished;h--){
    int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
+#if GENERATOR
+   showGame(&b,h);
+#endif
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
    b=decide(b,piece,h<PLAN?h:PLAN);moves++;
    if(times){

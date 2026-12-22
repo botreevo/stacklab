@@ -497,20 +497,23 @@ python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.b
 
 ### The best networks at the game mode's strengths
 
-How many Tetrises can a network make when the game deals bad pieces on purpose, and how far is that below normal play? Each network here was trained on the pieces it is scored on: [both.c](src/both.c) with `TILT=s`, dealing by [tilt.h](src/tilt.h) with one fixed judge, `survive-long-1`. Only Tetrises score. All use the mean risk loss, and V is what a life is worth in training, in Tetrises. **Training for a strength makes 2.4 times the Tetrises of the best normal network at .58, 3.5 times at .41 and 1.6 times at .29.** Greedy play, 400 lives a row on seeds kept back from choosing, one training seed each. Scored by [strength.py](tools/strength.py). [Data](results/strength-fresh.csv).
+How many Tetrises can a network make when the game deals bad pieces on purpose, and how far is that below normal play? Each network here was trained on the pieces it is scored on: [both.c](src/both.c) with `TILT=s`, dealing by [tilt.h](src/tilt.h) with one fixed judge, `survive-long-1`. Only Tetrises score. All use the mean risk loss, and V is what a life is worth in training, in Tetrises. **Training for a strength makes 2.4 times the Tetrises of the best normal network at .58, 3.8 times at .41 and 3.3 times at .29.** Greedy play, 400 lives a row on seeds kept back from choosing. Scored by [strength.py](tools/strength.py). [Data](results/strength-fresh.csv).
 
 | Strength | Network | Tetrises per life (95%) | Gain (95%) | Pieces per life | Lines as Tetrises | Score |
 |---:|---|---:|---:|---:|---:|---:|
 | .58 | trained for it, 2 rounds, V = 16 | 5.70 (5.19–6.26) | 2.4 (2.1–2.7) | 613 | 9.8% | 22.8% of max |
 | .58 | best normal, V = 150,000 | 2.40 (2.16–2.67) | | 374 | 7.0% | 19.2% of max |
-| .41 | trained for it, 2 rounds, V = 180 | 101 (92–111) | 3.5 (3.1–4.0) | 4,816 | 21.1% | 33.5% of max |
+| .41 | trained for it, 3 rounds, V = 500 | 111 (100–122) | 3.8 (3.4–4.4) | 7,583 | 14.6% | 28.2% of max |
 | .41 | best normal, V = 500,000, mean loss and bank | 28.8 (26.2–31.5) | | 2,706 | 10.8% | 24.1% of max |
-| .29 | trained for it, 1 round, V = 400 | 643 (582–711) | 1.6 (1.4–1.8) | 20,879 | 30.9% | 41.8% of max |
+| .29 | trained for it, 3 rounds, V = 3,600 | 1,330 (1,202–1,470) | 3.3 (2.9–3.8) | 63,448 | 21.0% | 33.6% of max |
 | .29 | best normal, V = 500,000, mean loss and bank | 403 (368–442) | | 21,323 | 19.0% | 31.5% of max |
 
+- **Rounds are 3,900 updates**, each from the round before. Training stopped at a strength once a round added less than about 15%.
+- **V should be above the player's own score, but not by much.** At .41, V at three times it made 103 Tetrises a life against 78 for V about equal to it. Past that, more V buys lifetime and pays in Tetrises: at .41, V = 180 and 500 make 101 and 111 a life, at 21.1% and 14.6% of lines as Tetrises. At .58, V = 50 lost nearly half of what V = 16 made. [Every network, on the seeds used for choosing](results/strength-first.csv).
+- **What helped in normal endless play makes no difference at .41.** From one start with V = 180, the mean loss makes 103 and 101 (two seeds), the mean loss with a bank of near-death boards 100 and the old log loss 100, each ±10. The bank began from boards of the player's own lost games at that strength ([mode.c](src/mode.c), `NEAR`). Deaths are common here, so such boards are probably not scarce.
 - **The best normal network depends on the strength.** At .58 the longest-lived ones do worst. Lowering the price on dying at play doesn't change that (first look, 200 lives each: 2.5 to 2.9 for eight settings).
-- **V should be above the player's own score.** From the same start, V at three times it made 103 Tetrises a life against 78 for V about equal to it at .41, and 6.3 against 5.7 at .58, where chance could explain it. The networks still guess their risk too low. [Every network, on the seeds used for choosing](results/strength-first.csv).
-- **The cut from normal play is far larger for the best networks than for weak players.** Greedy play makes 446,000 Tetrises a life in the normal game (V = 500,000, 235,000–975,000, from 9 deaths). Against that the cut is about 690 times at .29 (360–1,500), 4,400 at .41 (2,300–9,700) and 78,000 at .58 (41,000–170,000). Weaker players average about 27 at .41. These cuts shrink as the trained networks improve, so with the same normal score they are upper values. Training is still going on.
+- **The cut from normal play is far larger for the best networks than for weak players.** The best player in direct play without search (Turbo13's V = 500,000, mean loss and bank) makes 524,000 Tetrises a life in the normal game, from 7 deaths. Against that the cut is about 390 times at .29 (190–990), 4,700 at .41 (2,300–12,000) and 92,000 at .58 (44,000–230,000). Weaker players average about 27 at .41. A better network at a strength would shrink its cut, and a better one in normal play would raise all three. [cuts.py](tools/cuts.py) recomputes them from the latest results. [Data](results/strength-cuts.csv).
+- **Not settled:** the networks at .58 and .29 are one training seed each, and .14 is still being scored.
 
 ### A price on dying that finds its own level
 
@@ -747,7 +750,37 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
 [Table](models/adaptive/student-three-ahead.txt), [every race](results/student-three-ahead-races.csv).
 
-## How much is left to gain at 340 pieces, pilot
+## How much is left to gain at 340 pieces
+
+**Perfect choices, one move at a time, would add about 2.5 to 3% of the maximum score to the record player's 73.8%, so about 76 to 77%.** The 90% range is 1.9 to 3.3 when played on for 30 pieces and 1.8 to 4.4 for 100. **A measured part, not an estimate: +0.85 ± 0.21,** from choosing by the playouts themselves. Only about 0.5% is in the last 60 pieces; the rest is spread evenly over the race.
+
+Positions come from the record player's own races. Its choice is compared with up to three rivals within 75 points, each played on with the same pieces by the student's cheaper two-ahead search. The method is [the pilot's](#how-much-is-left-to-gain-pilot), with 192 playouts a landing instead of 64 and up to 100 pieces instead of 30. 1,366 positions, 145 races; 43% have a rival.
+
+| pieces played on | typical error in the search's gaps | gain from choosing by playouts, measured | gain from perfect choices, estimated |
+|---|---:|---:|---:|
+| 3 | 21 points | +0.42 ± 0.10% of max | 0.7% (0.5 to 0.9) |
+| 10 | 33 points | +0.85 ± 0.21% | 1.9% (1.4 to 2.6) |
+| 30 | 37 points | +0.72 ± 0.28% | 2.6% (1.9 to 3.3) |
+| 100 | 40 points | +0.77 ± 0.51% | 3.1% (1.8 to 4.4) |
+
+The last 60 pieces alone, 1,600 positions from 335 races, 256 playouts a landing. Here % of max counts only those 60 moves, and 100 pieces is to the end of the race:
+
+| pieces played on | gain from choosing by playouts, measured | gain from perfect choices, estimated |
+|---|---:|---:|
+| 3 | +0.13 ± 0.03% of max | 0.23% (0.18 to 0.28) |
+| 10 | +0.26 ± 0.04% | 0.44% (0.37 to 0.51) |
+| 30 | +0.22 ± 0.04% | 0.45% (0.37 to 0.51) |
+| 100 | +0.24 ± 0.04% | 0.47% (0.39 to 0.56) |
+
+- **The search looks three pieces ahead, and most of what it misses shows up between 3 and 30.** Beyond that the error grows little, if at all. Closing the gap needs a network whose values already hold what happens over those 30 pieces, or far deeper search.
+- **Endings: real, small and settled.** Half of what there is can be found by playouts, and nothing more appears after 10 pieces. That is 3.2 points a move, against 3.1 to 3.7 averaged over the whole race, so the pilot's hint that endings matter most was noise.
+- **"Measured" chooses with 7/8 of the playouts and scores on the other 1/8.** It's a lower limit on what perfect choices would give, since the playouts are still noisy.
+- **Neither figure is a hard ceiling.** Each counts one changed move, then the same play as before. Better play throughout could reach boards this player never sees. Rivals more than 75 points behind are left out, and the playouts are by a weaker player than the one being judged.
+- The run comes in pieces of 100 positions. Four were cut short by a time limit and four more were still going when this was worked out, so it covers 1,366 of 2,400 planned. No position was left out for its result.
+
+[Whole races](results/headroom-whole.csv), [last 60 pieces](results/headroom-last60.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
+
+### How much is left to gain, pilot
 
 **Better choices, one move at a time, look worth about 1 to 2.5% of the maximum score, so the record's 73.8% might reach about 76%.** That is an estimate with wide errors. It isn't a hard ceiling, for the reasons below.
 
@@ -766,7 +799,7 @@ At 2,400 positions from 245 races by the record player, its choice was compared 
 - **The last 60 pieces matter most:** about 6 points a move there against 1 to 2 earlier, at 30 pieces. This split is rough.
 - It counts changing one move and then playing as before. Playing better throughout could be worth more, and boards the player never reaches aren't counted. Rivals more than 75 points behind are left out.
 
-[Every position](results/headroom.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
+[Every position](results/headroom-pilot.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
 
 ## Fitting to frozen sets of decisions, pilot
 
@@ -948,6 +981,27 @@ Both seeds of the student continued in self-play from their last states at the s
 These races are too few to rule out a gain of up to about 0.4. The pruner isn't the reason: on each network's own boards it prunes away the best landing in 4.5% of cases for the student, 4.6% for seed 1 and 4.8% for seed 2 ([screen](results/slow-averages-pruner.csv)), and all three keep the well on the same side. Search may already correct the errors that averaging removes, which is untested. [Every race](results/slow-averages-search.csv), with the student's in [three-ahead.csv](results/three-ahead.csv).
 
 [Every race](results/slow-averages.csv). The two 3,000-update averages, for development only and not confirmed: [seed 1](models/student-slow3000-seed1-33420-development.bin), [seed 2](models/student-slow3000-seed2-27148-development.bin). Build with `SPATIAL=1 WIDTH=16 CAP=340`.
+
+## Training more on difficult positions
+
+**No version beat the ordinary recipe.** Andrew's idea: spend more of training on difficult positions, and lower their weight in the loss so that easy decisions keep their importance. A quarter of the 64 boards (`-DHARD=16`) started from hard boards that ordinary play had just reached. Two meanings of hard were tried: the last 60 pieces, and close calls (the best two landings within 75 points of each other for at least four of the seven pieces, played for one piece each). Each decision's loss was weighted by (its kind's share of ordinary play / its share of training)^*a*. *a* = 0 is no correction and 1 undoes the oversampling.
+
+Without search, percentage points of the maximum against the same seed's ordinary recipe (65.61% and 65.70%), 8,192 paired races each; ± is race luck:
+
+| hard means | correction *a* | hard share, ordinary play → training | seed 642556484 | seed 1103189712 | topped out |
+|---|---:|---:|---:|---:|---:|
+| ordinary recipe | | | 0 | 0 | 11.3%, 13.9% |
+| last 60 pieces | 0 | 18% → 39% | −0.10 ± 0.15 | −0.04 ± 0.16 | 10.0%, 9.4% |
+| last 60 pieces | 0.5 | 18% → 39% | −0.53 ± 0.16 | −0.16 ± 0.15, right well | 12.0%, 14.6% |
+| last 60 pieces | 1 | 18% → 39% | −0.99 ± 0.16 | −0.99 ± 0.16 | 23.3%, 15.9% |
+| close calls | 0.5 | 28–30% → 45–46% | −0.69 ± 0.16 | −0.38 ± 0.16 | 12.8%, 11.5% |
+
+- **Correcting the weights made it worse, not better.** With the last 60 pieces, the more correction the lower the score.
+- **Without correction it is level, with fewer top-outs on both seeds.** The fewer top-outs didn't bring more points.
+- **One run isn't a fair pair.** Half correction on seed 1103189712 settled on a right well, which is [worth 0.91 ± 0.14 by itself](#a-right-well-causes-a-higher-score), so its −0.16 flatters it. The other seven keep a left well, as the ordinary recipe does with both seeds. The control's side was read from the published networks of the same runs, not from the averages raced here.
+- **What this doesn't cover:** other shares of hard boards, close calls with other corrections, longer training or stronger networks. Close calls are also hard to concentrate, because one move later most boards are ordinary again.
+- All runs are from scratch, 8,200 updates at .0005 and an average over 1,000 updates, two seeds an arm, on blocks 0–31. Close calls were added after the first results on the last 60 pieces. [Every race](results/hard-positions.csv.gz); the controls are `avg1000` at 8,200 in [`averages-races.csv`](results/ablations/averages-races.csv).
+- To repeat: `make SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DEXPECT=1 -DAVERAGE=1000 -DHARD=16 -DCORRECT=.5" build/train`, adding `-DHARDGAP=75 -DHARDRUN=1` for close calls.
 
 ## Search on the one-phase from-scratch networks
 

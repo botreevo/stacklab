@@ -1,0 +1,4 @@
+strength,network,tetrises_per_life,normal_player,normal_tetrises_per_life,normal_deaths,cut,cut_low,cut_high
+0.29,trained-.29-v3600,1329.5,"tetris-only V 500k, mean loss + bank of near-death boards, from V 50k, seed 1",524294,7,394,190,986
+0.41,trained-.41-v500,110.58,"tetris-only V 500k, mean loss + bank of near-death boards, from V 50k, seed 1",524294,7,4.74e+03,2.29e+03,1.19e+04
+0.58,trained-.58-v16,5.7,"tetris-only V 500k, mean loss + bank of near-death boards, from V 50k, seed 1",524294,7,9.2e+04,4.44e+04,2.3e+05

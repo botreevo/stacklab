@@ -228,7 +228,7 @@ python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.b
 
 ### A price on dying that finds its own level
 
-In theory the right price on dying when only Tetrises score is the player's own Tetrises per life. [selfprice.c](src/selfprice.c) measures that in clean games beside training and moves the price towards it. **It settles where it should, near the player's own score, but far too low to play well.** One seed each, 15,400 updates (about 31 minutes, four at once), greedy, 40M fresh pieces on the long-cycle generator. [Data](results/selfprice.csv).
+In theory the right price on dying when only Tetrises score is the player's own Tetrises per life. [selfprice.c](src/selfprice.c) measures that in clean games beside training and moves the price towards it. **It settles near the player's own score, within about 30% in the three runs from trained networks, but far too low to play well.** From scratch it fell to the lower limit early on and was still climbing at the end. One seed each, 15,400 updates (about 31 minutes, four at once), greedy, 40M fresh pieces on the long-cycle generator. [Data](results/selfprice.csv).
 
 | Loss on risk | Start | Price it settled at, in Tetrises | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises | Points per piece | Real risk / predicted (95%) |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -237,7 +237,7 @@ In theory the right price on dying when only Tetrises score is the player's own 
 | mean | points, price 1e8 | 10,805 | 8,514 (7,351–9,917) | 224,719 (194,027–261,762) | 37.9% | 57.4 | 2.5 (2.2–2.9) |
 | mean | scratch | 712 | 1,829 (1,717–1,950) | 41,365 (38,838–44,101) | 44.3% | 63.9 | 2.2 (2.0–2.3) |
 
-The best fixed prices so far, 150,000 and 500,000 Tetrises, reach 16,443 and 21,882 with the log loss. The rule fails because the network's risk is too low, so an honest price buys too little safety. It would need correct risks, or a price some way above the player's own score.
+The best fixed prices so far, 150,000 and 500,000 Tetrises, reach 16,443 and 21,882 with the log loss. The likely reason is that the network's risk is too low, so an honest price buys too little safety. The rule would need correct risks, or a price some way above the player's own score.
 
 **Where the risk goes wrong.** [calibrate.c](src/calibrate.c) compares the predicted risk of each landing chosen in clean play with the discounted deaths that followed. In every network checked so far, the shortfall is small next to death and grows with distance from it. [By level](results/selfprice-risk.csv).
 

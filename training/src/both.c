@@ -101,7 +101,7 @@ static void collectBoth(void){
   for(int p=0;p<7;p++)odds[p]=1;
   if(dealerRisks){dealerRisks(b.rows,bad);tilted(bad,strength,odds);for(int p=0;p<7;p++)odds[p]*=7;}
   for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
-  buf[i].b=b;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
+  buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
   int piece=nextPiece(&stream[j]);if(dealerRisks)piece=dealTilted(bad,strength,&spite);
   live[j]=follow(b,next[piece],piece,j,buf[i].alive);
  }
@@ -114,7 +114,7 @@ static void learnBoth(void){
    for(int j=i;j<i+100;j++){
     Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
     if(!epoch){pointsError+=a*a;riskError+=d*d;}
-    backBoth(&c,a,riskSlope(d),&g,&dt,&e->b);
+    backBoth(&c,e->weight*a,e->weight*riskSlope(d),&g,&dt,&e->b);
    }
    kernelGradient(&g,&dt);update(&g);
   }

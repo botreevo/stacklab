@@ -113,7 +113,7 @@ static Board move(Board b,int piece,int future){
  }
  return cand[best];
 }
-typedef struct {Board b; float y,alive;} Example;
+typedef struct {Board b; float y,alive,weight;} Example; // weight: only both.c uses it
 static Example buf[N];
 static Board live[Streams];
 static Pieces stream[Streams],shuffle;

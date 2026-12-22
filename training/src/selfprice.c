@@ -34,13 +34,32 @@ static void jump(void){
   live[j]=store.b[l][(int)(u*n)];store.jumps++;
  }
 }
+// CORRECT=a in the environment weights each training board by (how often clean play meets boards of its risk / how often
+// training does) to the power a, for both outputs. So the bank and the random spells can visit risky boards often, for
+// detail, without making ordinary ones matter less: 0 is no correction, 1 a full one. Boards are split where their
+// forecast log risk crosses -9, -6 and -3. Shares are kept over a half-life of Slow updates, and the weights of a
+// batch average 1.
+enum {Regions=4};
+static double corrects;static struct {double clean[Regions],train[Regions],weight[Regions];} share;
+static int region(double risk){return risk<-9?0:risk<-6?1:risk<-3?2:3;}
+static void correct(void){
+ static int at[N];double slowly=exp2(-1./Slow),clean=0,train=0,sum=0;
+ for(int k=0;k<Regions;k++)share.train[k]*=slowly;
+ for(int i=0;i<N;i++){Cache c;forward(&buf[i].b,&s.target,&slow,&c);share.train[at[i]=region(logit(&s.target,&c))]++;}
+ for(int k=0;k<Regions;k++){clean+=share.clean[k]+.5;train+=share.train[k]+.5;}
+ for(int k=0;k<Regions;k++)share.weight[k]=pow((share.clean[k]+.5)/clean/((share.train[k]+.5)/train),corrects);
+ for(int i=0;i<N;i++)sum+=share.weight[at[i]];
+ for(int i=0;i<N;i++)buf[i].weight=share.weight[at[i]]*N/sum;
+}
 static void measure(void){
  double quick=exp2(-1./Quick),slowly=exp2(-1./Slow);
+ if(corrects)for(int k=0;k<Regions;k++)share.clean[k]*=slowly;
  m.pieces*=quick;m.points*=quick;m.risk*=quick;m.seen*=slowly;m.expected*=slowly;
  for(int i=0;i<Clean;i++){
   int g=i%Games;Board b=m.b[g],a;b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);
   Pair x=pick(&b,nextLongPiece(m.rng+g),&s.target,&slow,&base,&a);m.pieces++;m.total++;
   if(a.finished){m.seen++;m.died++;m.b[g]=(Board){0};continue;}
+  if(corrects)share.clean[region(x.risk)]++;
   double r=exp(x.risk)*(1-DISCOUNT)/DISCOUNT;m.risk+=r;m.expected+=r;
   m.points+=a.score-b.score;m.tetrises+=a.linesCleared==4;
   a.score=a.linesCleared=a.tetrises=0;m.b[g]=a;
@@ -60,7 +79,7 @@ static void collectTraced(void){
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
   Board next[7];double q=0,r=0;
   for(int p=0;p<7;p++){kept[p]=pick(&b,p,&s.target,&slow,&base,next+p);q+=kept[p].points;r+=exp(kept[p].risk);reward+=(next[p].score-b.score)/7.;}
-  buf[i].b=b;step[i].q=q/7;step[i].r=r/7;heightSum+=maxHeight(&b);
+  buf[i].b=b;buf[i].weight=1;step[i].q=q/7;step[i].r=r/7;heightSum+=maxHeight(&b);
   int piece=nextPiece(&stream[j]);long before=spoiled;live[j]=follow(b,next[piece],piece,j,log(DISCOUNT*r/7));
   step[i].on=spoiled==before;step[i].dead=next[piece].finished;step[i].points=(next[piece].score-b.score)*.001;
  }
@@ -94,7 +113,7 @@ static void begin(const char *from){
 // As keepState in live.c, with the measurements and the price as well.
 static void keep(const char *name,Progress p){
  char tmp[100];sprintf(tmp,"%s.tmp",name);m.price=price;
- FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
+ FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&share,sizeof share,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
 }
 #ifndef CHECKING
 int main(int argc,char **argv){
@@ -103,12 +122,13 @@ int main(int argc,char **argv){
  const char *loss=getenv("LOSS");meanRisk=loss&&!strcmp(loss,"mean");int adapt=!getenv("ADAPT")||atoi(getenv("ADAPT"));
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
+ if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);
  init(seed);openBank(seed);assert(!bankStreams||(bankOwn&&!trace&&!risky)); // live.c's bank: BANK_FROM=own only
  chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];
  for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);FILE *f=fopen(resume,"rb"),*log;
  if(f){
-  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
+  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&share,sizeof share,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
   begin(argv[7]);log=fopen(name,"w");assert(log);
@@ -120,6 +140,7 @@ int main(int argc,char **argv){
   long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
   if(risky)jump();
   if(trace)collectTraced();else collectBoth();
+  if(corrects)correct();
   learnBoth();measure();
   if(r%100)continue;
   if(adapt)adjust();
@@ -131,6 +152,7 @@ int main(int argc,char **argv){
  }
  if(bankStreams)printf("bank starts %ld, deaths %ld, shelves %d %d %d %d\n",bankStarts,bankDeaths,bank.filled[0],bank.filled[1],bank.filled[2],bank.filled[3]);
  if(risky)printf("%ld jumps\n",store.jumps);
+ if(corrects)for(int k=0;k<Regions;k++)printf("region %d: clean %.3g, training %.3g, weight %.3g\n",k,share.clean[k],share.train[k],share.weight[k]);
  fclose(log);sprintf(name,"final-%u-%.0f.bin",seed,price);save(name);
 }
 #endif

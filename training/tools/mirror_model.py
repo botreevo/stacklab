@@ -4,6 +4,9 @@ usage: mirror_model.py IN.bin OUT.bin WIDTH ROWF COLF HID        (DEEP=0; needs 
 
 Networks trained from random weights settle on a well at the left or at the right. A pruner or search table fitted
 to one side does badly with a network that uses the other: check mean column heights, or run prunescreen.
+
+Prefer a pruner fitted to a network with the same well side. The weights flip exactly, but the game is not quite
+symmetric: one of four networks lost 622 +- 96 points in 340-piece races when mirrored. Race the result first.
 """
 import sys,numpy as np
 H,R,C,D=map(int,sys.argv[3:7]);w=np.fromfile(sys.argv[1],'<f4');parts=[(13,H),(10*H+1,R),(18*H+1,C),(18*R+10*C+16,D),(D+1,D),(2,D+1)]

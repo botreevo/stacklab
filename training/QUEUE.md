@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 11:06. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
+Updated 22 Dec, 11:21. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
 
 ## Running
 
@@ -21,8 +21,8 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo9 | Strength against number of parameters at 340 pieces (Andrew's goal, see [PLAN.md](PLAN.md)). First chart from existing results about 10:55. The largest from scratch: last marks about 10:20 | The 13,342-weight network with search. Then the best shape and training at about 250, 1,000 and 4,000 weights, shared with Turbo8 | times to come |
 | Turbo10 | Which adversary to keep, about 11:15. Smaller networks as weaker players, about 12:45. Price 3e8 trained as long as 1e9 | Multipliers against strength, one curve for each network size | times to come |
 | Turbo11 | The network with 5 times the arithmetic, first seed: score at 15,000 about 10:55. You can now pick the pieces in the [live demo](https://botreevo.github.io/stacklab/endless/) | 26,800 about 13:00. Difficulty presets wait until Andrew has seen results | after 13:00 |
-| Turbo12 | The student's self-play has nearly levelled off: 0.09 ± 0.10 points of max from another 6,000 updates. Both runs end about 12:20 | Final scores about 13:00, then pruner and dial refitted to the best and a race with search | after 14:00 |
-| Turbo13 | The new loss with the near-death bank gives 1.56 times the Tetrises a life (1.15–2.12) on the small shape, played directly over two seeds. The larger shape in direct play, two seeds, about 11:50 and 13:00 | Endless Tetrises against number of parameters: 13,342 weights running, then about 1,000 and 4,000 | times to come |
+| Turbo12 | The student's self-play has nearly levelled off: 0.09 ± 0.10 points of max from another 6,000 updates. Both runs end about 12:20 | Item 14 at 340 pieces, from about 12:20. The pruner is refitted only if a final clearly beats the student | times to come |
+| Turbo13 | The new loss with the near-death bank gives 1.56 times the Tetrises a life (1.15–2.12) on the small shape, played directly over two seeds. The larger shape in direct play, two seeds, about 11:50 and 13:00 | Endless Tetrises against number of parameters: 13,342 weights running. From about 13:00 item 14 for endless play, then more sizes | times to come |
 | Turbo14 | A billion pieces without search by the larger survivor: no deaths in 345M so far, so it passes the "safe" rule. All about 12:20 | Item 11. Then item 12. Beside them, 100M direct pieces for two short-trained networks. Last, the small network's second billion | after 16:00 |
 | Turbo15 | A running average over 1,000 updates beats the decayed finish with search too, by 0.56 ± 0.16 points of max over two seeds, and replaces it in the recipe. Removals running | Nine removals from [RECIPE.md](RECIPE.md), first two about 10:40, all about 16:30, then everything droppable together, 4 seeds | after 16:30 |
 
@@ -37,6 +37,8 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | 10 | The game mode: how much does each adversary strength cut the best network's Tetrises, and the best small network's? The first round found that a player's normal lifetime and Tetrises together predict the cut within 1.2–1.4 times. Andrew wants a flat multiplier from the best networks, then people matched to network sizes | Lets a person measure ultra-long survival in one sitting | Turbo10, Turbo4, Turbo13 | Running |
 | 11 | A larger survivor, or a larger player at a high price, trained against an adversary that picks bad pieces at the 10% filter setting (Andrew's idea), beside an equal control from the same start, two seeds each. On the small shape, one seed: about 1.5 times the control's estimated lifetime (1.2–2.0) | Could lengthen endless play at no cost in time per move. A hint so far, since seeds can differ by as much | Turbo14 | Turbo14's billion, about 12:20 |
 | 12 | A larger survivor with the new loss and the near-death bank, two seeds, against the old loss. The new loss brings real deaths to about 1.5 times the predicted number, from more than 4 times | Longer life, and risk numbers good enough to judge pieces by in the game mode | Turbo14 | Item 11 |
+| 13 | The game mode without an adversary: start a player on risky boards saved from their own ordinary games, count how often they recover, and multiply the chances through to a normal lifetime. No multiplier needed. Tested on networks first, with only 2,000 to 5,000 pieces of play, against the adversary's error for the same play | A possible alternative to the adversary; Andrew agreed to considering it | Turbo10 | Its small-network games, about 12:45 |
+| 14 | Train more on difficult positions, with weights that keep ordinary decisions as important as before (Andrew's idea). Full, half and no correction side by side. The near-death bank is the uncorrected version, for endless play only | Finer learning where the points are lost, without distorting the rest | Turbo12 (340 pieces), Turbo13 (endless) | Their runs, about 12:20 and 13:00 |
 
 ## Dropped
 

@@ -845,7 +845,7 @@ A network that scores every placement of all seven pieces in one pass over a boa
 |---|---|---:|---:|---:|
 | [five times the arithmetic](#five-times-the-arithmetic-from-random-weights) | right | 22.1% | 8.3% | 5.1% (its own) |
 | [extra convolution](#an-extra-convolution-from-random-weights), seed 3791790949 | right | 23.7% | 8.4% | 6.2% |
-| extra convolution, seed 642556484 | left | 5.8% | 21.0% | 22.8% |
+| extra convolution, seed 739675943 | left | 5.8% | 21.0% | 22.8% |
 | today's, seed 642556484 | left | 4.9% (its own) | 19.1% | 21.1% |
 
 - **The side matters far more than the shape.** The 5x network's pruner suits a right-well network of another shape without refitting. An earlier version of this section blamed the shape.

@@ -1511,7 +1511,9 @@ So these two, after about 4.2 core-hours from random weights, at least match run
 | 2 hours | 26,962 | 26,809 | 26,495 | 27,227 | 26,873 ± 153 |
 | 4 hours | 27,212 | 27,023 | 26,834 | 27,514 | 27,146 ± 145 |
 
-The later pair had 12–16% fewer updates at 2 and 4 hours. One run is one draw from a spread of about 300 points, so a single seed can land on either side of run 1.
+The later pair had 12–16% fewer updates at 2 and 4 hours, but that doesn't explain the spread. Given as many updates as the first pair had after 2 hours (16,000–16,200, decay included), they score 64.60% and 66.94% of the maximum, against 66.08% and 65.71% for the first pair. The four-seed mean at equal updates is 65.83 ± 0.49% (26,860), the same as at equal time (65.86 ± 0.38%), and the seeds are 2.3 points of max apart.
+
+One run is one draw from a spread of about 300 points, so a single seed can land on either side of run 1.
 
 The generator scores 27,158 on blocks 0–3 after about 22 core-hours. On those races both 4-hour copies are within one standard error of it. The runs were interrupted once and continued from saved states; seconds count training only.
 

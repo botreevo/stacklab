@@ -1114,13 +1114,39 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - The third piece helps, for nearly three times the time. The first three differences are clear; the last is level, so the student matches the 27K network at under half the time.
 - The 27K network still tops out least. The student is ahead in spite of that.
 - All five scores are within 0.3 points of the 2,048 development races that picked them.
-- Not covered: the networks continued at horizon 500, which trailed the student here in development but lead it at 10,000 pieces.
+- Not covered: the networks continued at horizon 500, which trailed the student here in development but [lead it at 10,000 pieces](#10000-pieces-confirmed).
 
 [Every race](results/confirmation-1000.csv) · [Development races, more players](results/length-frontier.csv) · [Times](results/timing/lengths.csv)
 
+## 10,000 pieces, confirmed
+
+**The student continued at horizon 500 (seed 2) scores 67.30 ± 0.52% of the maximum over 10,000 pieces, 4.75 ± 0.86 points more than the student with the same search.** Four players and two paired tests were [fixed beforehand](PLAN.md), then played once: 1,024 races each from empty, blocks 132–135, the same pieces for all, adaptive search two ahead at .01, pruned.
+
+| player | plans ahead | % of max | Tetris rate | topped out | µs a move † |
+|---|---:|---:|---:|---:|---:|
+| Student continued at horizon 500, seed 2 | 500 | **67.30 ± 0.52** | 68.6% | 21.5% | 517 |
+| Best 340-piece player (from scratch, slow average) | 340 | 64.75 ± 0.64 | 70.6% | 32.6% | 706 |
+| Student | 340 | 62.55 ± 0.70 | 70.0% | 33.2% | 484 |
+| 27K network | 340 | 62.17 ± 0.69 | 69.5% | 32.9% | 687 |
+
+† Timed three at a time on a busy machine, so compare them only with each other, and roughly.
+
+| test, in points of max | difference |
+|---|---:|
+| Main: horizon 500 against the student | +4.75 ± 0.86 |
+| Second: horizon 500 against the 27K network | +5.13 ± 0.85 |
+
+- **Both differences are clear,** and positive in each of the four blocks.
+- **The lead comes from staying alive.** It tops out in 21.5% of races against 33.2% for the student. Its Tetris rate is lower, and in races that finish it averages 73.9% against the student's 75.0%.
+- **This confirms the network, not the recipe.** It grew from the student, so nothing here says training at horizon 500 from scratch would do the same.
+- The best 340-piece player had no test. It was entered for its score only.
+- The first three players' scores are within 0.8 points of their development races.
+
+[Every race](results/confirmation-10000.csv)
+
 ## Long races: 1,000 and 10,000 pieces
 
-**With search, the two students continued at horizon 500 are our best players over 10,000 pieces:** 67.2% and 67.5% of the maximum score, against 63.3% for the student and 62.1% for the generator with the same search. Search helps long races mostly by keeping the player alive.
+**With search, the two students continued at horizon 500 are our best players over 10,000 pieces,** [since confirmed for seed 2](#10000-pieces-confirmed). In these development races they score 67.2% and 67.5% of the maximum score, against 63.3% for the student and 62.1% for the generator with the same search. Search helps long races mostly by keeping the player alive.
 
 Races from empty, the same pieces for every player: blocks 0–1 at 1,000 pieces, and block 0, or blocks 0–1 for the players with 512 races, at 10,000. The maximum is 120 points a piece over the whole race, topped out or not. Generator is run 1, with pruned search to 80%; adaptive is two ahead at price 0.01. Zen is `seven-051-2h-decayed`, the small width-32 network, planning up to 500 pieces, with unpruned search. Tetris rate is the share of lines cleared by Tetrises. Deaths leave out the last 50 pieces, where topping out costs little.
 

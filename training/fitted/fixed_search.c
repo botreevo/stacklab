@@ -122,7 +122,7 @@ int main(int argc,char **argv){
     Pieces p={1}; puts("game,decisions,regret"); int game=0;
     for(int i=0;i<q.n;i++){ learn(&q,i,0,0,&p); // pieces left only goes up between games
       if(i+1==q.n||q.s[i+1].left>q.s[i].left){ printf("%d,%ld,%.4f\n",game++,count,1000*regret); count=regret=0; } }
-    return 0;
+    if(getenv("RACES")) raceOurs(getenv("RACES")); return 0;
   }
   assert(!strcmp(argv[1],"fit")); load(); unsigned seed=atoi(argv[3]); Pieces g={seed*7919u+17}; double budget=atof(argv[4]);
   float rate=argc>7?atof(argv[7]):.0003f; if(argc>8) levelWeight=atof(argv[8]);

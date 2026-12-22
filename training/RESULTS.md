@@ -544,7 +544,24 @@ The likely reason is that the fit improves the values without improving the choi
 | squared error close to the best landing only | 493k | 27,078 | −80 ± 178 | 9.8% | 4.78 |
 | best 4 landings only, level weight 0.01 | 493k | 27,016 | −141 ± 188 | 8.5% | 4.60 |
 
-With this many decisions, the choice term gets to only 3.95 on the boards it trains on, close to the 4.21 held out. So overfitting is no longer the main limit. The network may be too small, or the fits too short. Wider networks and longer fits are running. [Races and logs](results/fitted/search/loss/).
+With this many decisions, the choice term gets to only 3.95 on the boards it trains on, close to the 4.21 held out. So overfitting is no longer the main limit. [Races and logs](results/fitted/search/loss/).
+
+**Nor does a longer fit, a wider dense layer or a deeper label change that.** All use the choice term. The wider network starts out equal to run 1, with no weights out of its extra units. The last row's labels value each decision's best 4 landings one piece deeper, on 175,374 decisions.
+
+| fit | CPU-seconds | points, blocks 0–3 | change from run 1 | points lost a decision: held out | change from run 1 | on its own training boards |
+|---|---:|---:|---:|---:|---:|---:|
+| run 1, before | | 27,158 | | 5.50 | | 4.30 |
+| same size, 5.7M decisions seen | 2,700 | 27,221 | +63 ± 173 | 5.24 | −0.26 ± 0.12 | 3.61 |
+| dense layers of 192 | 2,700 | 27,127 | −31 ± 172 | 5.14 | −0.36 ± 0.12 | 3.71 |
+| two-piece labels | 1,600 | 27,396 | +238 ± 165 | 5.78 | +0.28 ± 0.13 | see below |
+
+- "Held out" pools 334 games with no, some and heavy weakening, under one-piece labels. Errors are across games.
+- **Width:** the wider dense layers are 0.10 ± 0.08 points a decision ahead of the same size for the same time, which is not clear.
+- **Deeper labels:** against two-piece labels on 42 held-out games, that fit loses 6.51 a decision and the same-size fit on one-piece labels 6.44. On its own training boards it went from 7.95 to 5.39, so it mostly memorised them.
+- **What is learned is worth little.** 0.26 points a decision is about 90 points over 340 pieces, too small for these races to show, and about 5% of what one-piece search finds on the same boards.
+- A network widened throughout (32 filters, 48 per row, 32 per column, dense 192) is still being fitted.
+
+[Races, logs and every game's points lost](results/fitted/search/size/).
 
 Code: [`fitted/distil_search.c`](fitted/distil_search.c) (arm `tune`) and [`fitted/fixed_search.c`](fitted/fixed_search.c).
 

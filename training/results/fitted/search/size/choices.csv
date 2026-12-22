@@ -1,0 +1,3141 @@
+boards,network,game,decisions,points_lost
+held0,run 1,0,254,693.2390
+held0,run 1,1,228,765.5543
+held0,run 1,2,227,341.1624
+held0,run 1,3,245,444.4399
+held0,run 1,4,226,217.1531
+held0,run 1,5,199,276.1053
+held0,run 1,6,220,420.8679
+held0,run 1,7,260,849.2371
+held0,run 1,8,215,704.1187
+held0,run 1,9,215,720.5651
+held0,run 1,10,224,371.6087
+held0,run 1,11,246,623.8708
+held0,run 1,12,224,510.9941
+held0,run 1,13,271,1209.7120
+held0,run 1,14,229,459.3353
+held0,run 1,15,237,736.5988
+held0,run 1,16,231,454.2019
+held0,run 1,17,183,485.7330
+held0,run 1,18,234,540.8173
+held0,run 1,19,236,329.0093
+held0,run 1,20,256,642.7331
+held0,run 1,21,234,466.3819
+held0,run 1,22,221,331.4954
+held0,run 1,23,230,499.6703
+held0,run 1,24,265,389.5019
+held0,run 1,25,225,1194.3881
+held0,run 1,26,238,630.9805
+held0,run 1,27,171,501.4954
+held0,run 1,28,211,689.0743
+held0,run 1,29,182,394.4659
+held0,run 1,30,184,220.4025
+held0,run 1,31,276,1118.4237
+held0,run 1,32,221,475.2929
+held0,run 1,33,195,811.0815
+held0,run 1,34,225,542.4958
+held0,run 1,35,254,1566.7493
+held0,run 1,36,217,667.8586
+held0,run 1,37,255,800.5739
+held0,run 1,38,219,1135.9560
+held0,run 1,39,232,339.3606
+held0,run 1,40,220,920.6951
+held0,run 1,41,210,365.4423
+held0,run 1,42,221,874.3595
+held0,run 1,43,223,272.6631
+held0,run 1,44,213,683.5264
+held0,run 1,45,218,439.2331
+held0,run 1,46,218,1093.4001
+held0,run 1,47,244,402.6183
+held0,run 1,48,221,794.5325
+held0,run 1,49,238,442.5453
+held0,run 1,50,212,399.1391
+held0,run 1,51,225,514.0939
+held0,run 1,52,217,486.2065
+held0,run 1,53,234,881.8897
+held0,run 1,54,222,853.1535
+held0,run 1,55,228,644.0375
+held0,run 1,56,236,997.5187
+held0,run 1,57,243,529.2807
+held0,run 1,58,172,538.0530
+held0,run 1,59,219,556.4221
+held0,run 1,60,220,722.4695
+held0,run 1,61,201,624.0420
+held0,run 1,62,221,905.8186
+held0,run 1,63,212,252.9259
+held0,run 1,64,207,1682.0819
+held0,run 1,65,231,815.6789
+held0,run 1,66,245,1111.5811
+held0,run 1,67,240,681.4202
+held0,run 1,68,234,585.3995
+held0,run 1,69,229,538.5273
+held0,run 1,70,223,659.1866
+held0,run 1,71,226,493.5586
+held0,run 1,72,209,319.1659
+held0,run 1,73,233,284.1918
+held0,run 1,74,197,495.5663
+held0,run 1,75,212,381.3696
+held0,run 1,76,225,526.3100
+held0,run 1,77,204,621.5682
+held0,run 1,78,237,557.5473
+held0,run 1,79,251,827.9867
+held0,run 1,80,226,386.5833
+held0,run 1,81,237,673.1570
+held0,run 1,82,199,269.8519
+held0,run 1,83,209,375.8033
+held0,run 1,84,214,767.2067
+held0,run 1,85,226,571.1749
+held0,run 1,86,217,730.1675
+held0,run 1,87,222,1618.1684
+held0,run 1,88,204,496.7881
+held0,run 1,89,170,533.3328
+held0,run 1,90,209,3134.2664
+held0,run 1,91,181,347.9689
+held0,run 1,92,223,564.1706
+held0,run 1,93,208,537.7117
+held0,run 1,94,232,368.7103
+held0,run 1,95,246,539.5164
+held0,run 1,96,205,477.4597
+held0,run 1,97,237,367.3522
+held0,run 1,98,201,689.1347
+held0,run 1,99,233,889.1140
+held0,run 1,100,254,480.9638
+held0,run 1,101,234,623.7264
+held0,run 1,102,182,740.4191
+held0,run 1,103,204,503.6574
+held0,run 1,104,245,244.4634
+held0,run 1,105,242,1221.9499
+held0,run 1,106,257,1057.7539
+held0,run 1,107,251,465.6663
+held0,run 1,108,201,823.0801
+held0,same-size-longer,0,254,812.0165
+held0,same-size-longer,1,228,821.5160
+held0,same-size-longer,2,227,368.3310
+held0,same-size-longer,3,245,387.1305
+held0,same-size-longer,4,226,293.1955
+held0,same-size-longer,5,199,253.4565
+held0,same-size-longer,6,220,311.5830
+held0,same-size-longer,7,260,744.8875
+held0,same-size-longer,8,215,570.8601
+held0,same-size-longer,9,215,1110.5092
+held0,same-size-longer,10,224,391.4382
+held0,same-size-longer,11,246,572.2003
+held0,same-size-longer,12,224,474.7491
+held0,same-size-longer,13,271,1260.4008
+held0,same-size-longer,14,229,365.1419
+held0,same-size-longer,15,237,645.0762
+held0,same-size-longer,16,231,289.0766
+held0,same-size-longer,17,183,607.0678
+held0,same-size-longer,18,234,445.5435
+held0,same-size-longer,19,236,603.2314
+held0,same-size-longer,20,256,903.9943
+held0,same-size-longer,21,234,384.1809
+held0,same-size-longer,22,221,389.4417
+held0,same-size-longer,23,230,564.8949
+held0,same-size-longer,24,265,349.4295
+held0,same-size-longer,25,225,1510.6843
+held0,same-size-longer,26,238,596.7212
+held0,same-size-longer,27,171,540.3334
+held0,same-size-longer,28,211,679.7055
+held0,same-size-longer,29,182,301.0530
+held0,same-size-longer,30,184,183.8388
+held0,same-size-longer,31,276,1304.4713
+held0,same-size-longer,32,221,282.7634
+held0,same-size-longer,33,195,676.5531
+held0,same-size-longer,34,225,701.0830
+held0,same-size-longer,35,254,1267.2911
+held0,same-size-longer,36,217,338.9435
+held0,same-size-longer,37,255,632.8739
+held0,same-size-longer,38,219,1109.8409
+held0,same-size-longer,39,232,363.8123
+held0,same-size-longer,40,220,1313.5035
+held0,same-size-longer,41,210,265.2055
+held0,same-size-longer,42,221,569.2195
+held0,same-size-longer,43,223,452.5816
+held0,same-size-longer,44,213,592.7199
+held0,same-size-longer,45,218,603.3537
+held0,same-size-longer,46,218,709.0031
+held0,same-size-longer,47,244,495.5525
+held0,same-size-longer,48,221,728.9568
+held0,same-size-longer,49,238,404.6694
+held0,same-size-longer,50,212,315.1433
+held0,same-size-longer,51,225,567.8122
+held0,same-size-longer,52,217,335.0039
+held0,same-size-longer,53,234,960.9355
+held0,same-size-longer,54,222,750.4048
+held0,same-size-longer,55,228,609.4804
+held0,same-size-longer,56,236,811.9141
+held0,same-size-longer,57,243,641.9415
+held0,same-size-longer,58,172,403.6181
+held0,same-size-longer,59,219,596.1853
+held0,same-size-longer,60,220,766.2052
+held0,same-size-longer,61,201,773.2826
+held0,same-size-longer,62,221,1041.1849
+held0,same-size-longer,63,212,263.1875
+held0,same-size-longer,64,207,721.5772
+held0,same-size-longer,65,231,911.5585
+held0,same-size-longer,66,245,700.3721
+held0,same-size-longer,67,240,582.0228
+held0,same-size-longer,68,234,455.9795
+held0,same-size-longer,69,229,585.1900
+held0,same-size-longer,70,223,639.8110
+held0,same-size-longer,71,226,284.7710
+held0,same-size-longer,72,209,356.7137
+held0,same-size-longer,73,233,484.6199
+held0,same-size-longer,74,197,396.9419
+held0,same-size-longer,75,212,371.5582
+held0,same-size-longer,76,225,407.4359
+held0,same-size-longer,77,204,921.1454
+held0,same-size-longer,78,237,579.1358
+held0,same-size-longer,79,251,879.9762
+held0,same-size-longer,80,226,449.8615
+held0,same-size-longer,81,237,393.8282
+held0,same-size-longer,82,199,243.5923
+held0,same-size-longer,83,209,209.1505
+held0,same-size-longer,84,214,754.9946
+held0,same-size-longer,85,226,454.9335
+held0,same-size-longer,86,217,894.5239
+held0,same-size-longer,87,222,902.5369
+held0,same-size-longer,88,204,410.0119
+held0,same-size-longer,89,170,586.0281
+held0,same-size-longer,90,209,2236.2387
+held0,same-size-longer,91,181,329.6036
+held0,same-size-longer,92,223,515.0189
+held0,same-size-longer,93,208,265.3213
+held0,same-size-longer,94,232,372.7882
+held0,same-size-longer,95,246,488.7094
+held0,same-size-longer,96,205,671.5047
+held0,same-size-longer,97,237,565.3369
+held0,same-size-longer,98,201,212.0953
+held0,same-size-longer,99,233,861.7204
+held0,same-size-longer,100,254,270.0181
+held0,same-size-longer,101,234,410.7428
+held0,same-size-longer,102,182,760.6471
+held0,same-size-longer,103,204,378.0431
+held0,same-size-longer,104,245,323.4629
+held0,same-size-longer,105,242,1129.3669
+held0,same-size-longer,106,257,1074.1605
+held0,same-size-longer,107,251,396.4370
+held0,same-size-longer,108,201,780.1701
+held0,dense-192,0,254,890.4629
+held0,dense-192,1,228,766.9977
+held0,dense-192,2,227,319.7375
+held0,dense-192,3,245,409.4197
+held0,dense-192,4,226,187.3355
+held0,dense-192,5,199,247.6224
+held0,dense-192,6,220,307.9782
+held0,dense-192,7,260,916.3473
+held0,dense-192,8,215,594.7356
+held0,dense-192,9,215,1223.1655
+held0,dense-192,10,224,413.1877
+held0,dense-192,11,246,648.5057
+held0,dense-192,12,224,407.6505
+held0,dense-192,13,271,1273.8609
+held0,dense-192,14,229,403.6729
+held0,dense-192,15,237,677.9089
+held0,dense-192,16,231,395.6873
+held0,dense-192,17,183,474.1223
+held0,dense-192,18,234,409.4489
+held0,dense-192,19,236,542.2058
+held0,dense-192,20,256,946.8770
+held0,dense-192,21,234,441.7919
+held0,dense-192,22,221,389.4417
+held0,dense-192,23,230,561.0707
+held0,dense-192,24,265,394.3504
+held0,dense-192,25,225,1214.9056
+held0,dense-192,26,238,572.2470
+held0,dense-192,27,171,568.6251
+held0,dense-192,28,211,652.6309
+held0,dense-192,29,182,284.3391
+held0,dense-192,30,184,184.7754
+held0,dense-192,31,276,1279.3382
+held0,dense-192,32,221,282.7634
+held0,dense-192,33,195,744.6285
+held0,dense-192,34,225,642.3028
+held0,dense-192,35,254,1300.3626
+held0,dense-192,36,217,380.0130
+held0,dense-192,37,255,697.5836
+held0,dense-192,38,219,1010.7307
+held0,dense-192,39,232,378.2466
+held0,dense-192,40,220,1313.5035
+held0,dense-192,41,210,270.0462
+held0,dense-192,42,221,591.9276
+held0,dense-192,43,223,452.5816
+held0,dense-192,44,213,658.2341
+held0,dense-192,45,218,454.5438
+held0,dense-192,46,218,1070.1599
+held0,dense-192,47,244,478.3838
+held0,dense-192,48,221,684.1208
+held0,dense-192,49,238,523.0950
+held0,dense-192,50,212,305.2041
+held0,dense-192,51,225,606.3893
+held0,dense-192,52,217,326.4799
+held0,dense-192,53,234,958.9518
+held0,dense-192,54,222,1004.1289
+held0,dense-192,55,228,538.8079
+held0,dense-192,56,236,995.5946
+held0,dense-192,57,243,810.8582
+held0,dense-192,58,172,420.7866
+held0,dense-192,59,219,402.9194
+held0,dense-192,60,220,923.4889
+held0,dense-192,61,201,751.1989
+held0,dense-192,62,221,841.9947
+held0,dense-192,63,212,303.1656
+held0,dense-192,64,207,1206.8102
+held0,dense-192,65,231,800.8440
+held0,dense-192,66,245,682.9084
+held0,dense-192,67,240,639.0472
+held0,dense-192,68,234,448.9967
+held0,dense-192,69,229,765.2063
+held0,dense-192,70,223,570.9023
+held0,dense-192,71,226,284.7710
+held0,dense-192,72,209,286.0412
+held0,dense-192,73,233,513.6964
+held0,dense-192,74,197,579.4026
+held0,dense-192,75,212,394.6810
+held0,dense-192,76,225,369.9069
+held0,dense-192,77,204,494.7881
+held0,dense-192,78,237,576.9938
+held0,dense-192,79,251,866.0684
+held0,dense-192,80,226,346.4641
+held0,dense-192,81,237,365.5060
+held0,dense-192,82,199,257.9501
+held0,dense-192,83,209,183.8210
+held0,dense-192,84,214,734.5576
+held0,dense-192,85,226,513.5916
+held0,dense-192,86,217,727.8349
+held0,dense-192,87,222,1161.4895
+held0,dense-192,88,204,386.2206
+held0,dense-192,89,170,566.6523
+held0,dense-192,90,209,2268.3762
+held0,dense-192,91,181,365.8310
+held0,dense-192,92,223,374.0672
+held0,dense-192,93,208,306.1512
+held0,dense-192,94,232,424.3679
+held0,dense-192,95,246,506.0539
+held0,dense-192,96,205,577.6742
+held0,dense-192,97,237,557.9028
+held0,dense-192,98,201,295.7392
+held0,dense-192,99,233,736.6410
+held0,dense-192,100,254,439.7645
+held0,dense-192,101,234,375.1316
+held0,dense-192,102,182,782.5277
+held0,dense-192,103,204,414.4785
+held0,dense-192,104,245,309.5505
+held0,dense-192,105,242,1205.5273
+held0,dense-192,106,257,1162.0501
+held0,dense-192,107,251,364.1573
+held0,dense-192,108,201,901.3082
+held0,two-piece-labels,0,254,1004.4432
+held0,two-piece-labels,1,228,959.7260
+held0,two-piece-labels,2,227,442.1335
+held0,two-piece-labels,3,245,442.8422
+held0,two-piece-labels,4,226,235.8668
+held0,two-piece-labels,5,199,234.7676
+held0,two-piece-labels,6,220,273.4179
+held0,two-piece-labels,7,260,937.9456
+held0,two-piece-labels,8,215,712.5590
+held0,two-piece-labels,9,215,991.1497
+held0,two-piece-labels,10,224,449.9044
+held0,two-piece-labels,11,246,662.2734
+held0,two-piece-labels,12,224,766.7090
+held0,two-piece-labels,13,271,1294.2505
+held0,two-piece-labels,14,229,529.2369
+held0,two-piece-labels,15,237,785.0165
+held0,two-piece-labels,16,231,355.1317
+held0,two-piece-labels,17,183,555.9628
+held0,two-piece-labels,18,234,570.1797
+held0,two-piece-labels,19,236,905.2291
+held0,two-piece-labels,20,256,796.8435
+held0,two-piece-labels,21,234,711.5430
+held0,two-piece-labels,22,221,439.8048
+held0,two-piece-labels,23,230,316.7278
+held0,two-piece-labels,24,265,576.0728
+held0,two-piece-labels,25,225,1347.4000
+held0,two-piece-labels,26,238,695.9972
+held0,two-piece-labels,27,171,735.8414
+held0,two-piece-labels,28,211,1132.0692
+held0,two-piece-labels,29,182,272.1497
+held0,two-piece-labels,30,184,295.2814
+held0,two-piece-labels,31,276,1161.6147
+held0,two-piece-labels,32,221,330.8057
+held0,two-piece-labels,33,195,529.4138
+held0,two-piece-labels,34,225,406.3943
+held0,two-piece-labels,35,254,2326.6128
+held0,two-piece-labels,36,217,410.5565
+held0,two-piece-labels,37,255,921.0285
+held0,two-piece-labels,38,219,1284.4503
+held0,two-piece-labels,39,232,377.2686
+held0,two-piece-labels,40,220,1263.6688
+held0,two-piece-labels,41,210,414.5317
+held0,two-piece-labels,42,221,714.2452
+held0,two-piece-labels,43,223,332.4711
+held0,two-piece-labels,44,213,741.3132
+held0,two-piece-labels,45,218,491.8993
+held0,two-piece-labels,46,218,873.0373
+held0,two-piece-labels,47,244,575.8932
+held0,two-piece-labels,48,221,1067.8348
+held0,two-piece-labels,49,238,588.0483
+held0,two-piece-labels,50,212,231.1129
+held0,two-piece-labels,51,225,363.4478
+held0,two-piece-labels,52,217,337.0771
+held0,two-piece-labels,53,234,702.6445
+held0,two-piece-labels,54,222,881.2890
+held0,two-piece-labels,55,228,620.0988
+held0,two-piece-labels,56,236,1061.1721
+held0,two-piece-labels,57,243,714.0477
+held0,two-piece-labels,58,172,718.9096
+held0,two-piece-labels,59,219,816.9398
+held0,two-piece-labels,60,220,1125.2871
+held0,two-piece-labels,61,201,977.1982
+held0,two-piece-labels,62,221,1168.2176
+held0,two-piece-labels,63,212,300.4856
+held0,two-piece-labels,64,207,1469.1811
+held0,two-piece-labels,65,231,643.2819
+held0,two-piece-labels,66,245,644.4696
+held0,two-piece-labels,67,240,1063.7413
+held0,two-piece-labels,68,234,426.8676
+held0,two-piece-labels,69,229,826.5811
+held0,two-piece-labels,70,223,727.9489
+held0,two-piece-labels,71,226,618.4834
+held0,two-piece-labels,72,209,237.5555
+held0,two-piece-labels,73,233,445.2894
+held0,two-piece-labels,74,197,514.0585
+held0,two-piece-labels,75,212,526.2923
+held0,two-piece-labels,76,225,700.9265
+held0,two-piece-labels,77,204,1119.6541
+held0,two-piece-labels,78,237,465.7394
+held0,two-piece-labels,79,251,1134.4625
+held0,two-piece-labels,80,226,621.5762
+held0,two-piece-labels,81,237,622.1421
+held0,two-piece-labels,82,199,234.7617
+held0,two-piece-labels,83,209,296.9899
+held0,two-piece-labels,84,214,785.0175
+held0,two-piece-labels,85,226,670.5865
+held0,two-piece-labels,86,217,1079.3089
+held0,two-piece-labels,87,222,923.7099
+held0,two-piece-labels,88,204,506.7140
+held0,two-piece-labels,89,170,568.9526
+held0,two-piece-labels,90,209,2305.9802
+held0,two-piece-labels,91,181,383.9551
+held0,two-piece-labels,92,223,443.0892
+held0,two-piece-labels,93,208,379.0855
+held0,two-piece-labels,94,232,450.0551
+held0,two-piece-labels,95,246,461.1421
+held0,two-piece-labels,96,205,656.3669
+held0,two-piece-labels,97,237,728.5604
+held0,two-piece-labels,98,201,239.6941
+held0,two-piece-labels,99,233,956.7119
+held0,two-piece-labels,100,254,526.6991
+held0,two-piece-labels,101,234,385.0045
+held0,two-piece-labels,102,182,866.8074
+held0,two-piece-labels,103,204,498.3470
+held0,two-piece-labels,104,245,308.9783
+held0,two-piece-labels,105,242,1121.1608
+held0,two-piece-labels,106,257,835.0643
+held0,two-piece-labels,107,251,803.1820
+held0,two-piece-labels,108,201,872.9808
+held0,choice-500k,0,254,836.2932
+held0,choice-500k,1,228,805.7003
+held0,choice-500k,2,227,398.4926
+held0,choice-500k,3,245,396.7592
+held0,choice-500k,4,226,195.6027
+held0,choice-500k,5,199,253.4565
+held0,choice-500k,6,220,386.9534
+held0,choice-500k,7,260,583.5016
+held0,choice-500k,8,215,617.8646
+held0,choice-500k,9,215,1032.4867
+held0,choice-500k,10,224,352.7341
+held0,choice-500k,11,246,539.9432
+held0,choice-500k,12,224,505.0148
+held0,choice-500k,13,271,1274.2308
+held0,choice-500k,14,229,460.4414
+held0,choice-500k,15,237,657.0883
+held0,choice-500k,16,231,397.0964
+held0,choice-500k,17,183,442.3110
+held0,choice-500k,18,234,352.9236
+held0,choice-500k,19,236,691.8323
+held0,choice-500k,20,256,950.0875
+held0,choice-500k,21,234,539.1062
+held0,choice-500k,22,221,526.7027
+held0,choice-500k,23,230,459.9926
+held0,choice-500k,24,265,447.2793
+held0,choice-500k,25,225,2046.2978
+held0,choice-500k,26,238,515.7237
+held0,choice-500k,27,171,493.7930
+held0,choice-500k,28,211,633.7749
+held0,choice-500k,29,182,451.4198
+held0,choice-500k,30,184,183.8388
+held0,choice-500k,31,276,1056.9481
+held0,choice-500k,32,221,274.3167
+held0,choice-500k,33,195,676.5531
+held0,choice-500k,34,225,661.8026
+held0,choice-500k,35,254,2167.6683
+held0,choice-500k,36,217,359.8910
+held0,choice-500k,37,255,730.6789
+held0,choice-500k,38,219,1267.2067
+held0,choice-500k,39,232,328.1749
+held0,choice-500k,40,220,1267.6632
+held0,choice-500k,41,210,322.9867
+held0,choice-500k,42,221,565.1871
+held0,choice-500k,43,223,346.8688
+held0,choice-500k,44,213,612.4089
+held0,choice-500k,45,218,427.7995
+held0,choice-500k,46,218,872.4071
+held0,choice-500k,47,244,494.8471
+held0,choice-500k,48,221,982.9525
+held0,choice-500k,49,238,546.7854
+held0,choice-500k,50,212,335.5500
+held0,choice-500k,51,225,475.6172
+held0,choice-500k,52,217,335.0039
+held0,choice-500k,53,234,872.1904
+held0,choice-500k,54,222,1070.8622
+held0,choice-500k,55,228,682.3359
+held0,choice-500k,56,236,857.6909
+held0,choice-500k,57,243,420.6834
+held0,choice-500k,58,172,431.2680
+held0,choice-500k,59,219,468.8620
+held0,choice-500k,60,220,952.3695
+held0,choice-500k,61,201,749.3145
+held0,choice-500k,62,221,763.3433
+held0,choice-500k,63,212,230.9287
+held0,choice-500k,64,207,1666.1990
+held0,choice-500k,65,231,810.1835
+held0,choice-500k,66,245,851.8716
+held0,choice-500k,67,240,814.1080
+held0,choice-500k,68,234,534.7492
+held0,choice-500k,69,229,728.2818
+held0,choice-500k,70,223,527.7819
+held0,choice-500k,71,226,381.6243
+held0,choice-500k,72,209,263.8044
+held0,choice-500k,73,233,510.1144
+held0,choice-500k,74,197,259.7875
+held0,choice-500k,75,212,413.2953
+held0,choice-500k,76,225,379.5218
+held0,choice-500k,77,204,497.6386
+held0,choice-500k,78,237,518.5508
+held0,choice-500k,79,251,880.1377
+held0,choice-500k,80,226,552.1936
+held0,choice-500k,81,237,490.6896
+held0,choice-500k,82,199,235.0209
+held0,choice-500k,83,209,213.5793
+held0,choice-500k,84,214,546.5559
+held0,choice-500k,85,226,470.8870
+held0,choice-500k,86,217,750.2273
+held0,choice-500k,87,222,959.5194
+held0,choice-500k,88,204,558.5161
+held0,choice-500k,89,170,581.8901
+held0,choice-500k,90,209,2314.3094
+held0,choice-500k,91,181,515.2320
+held0,choice-500k,92,223,339.5039
+held0,choice-500k,93,208,324.3239
+held0,choice-500k,94,232,315.9435
+held0,choice-500k,95,246,525.8064
+held0,choice-500k,96,205,536.9055
+held0,choice-500k,97,237,437.6915
+held0,choice-500k,98,201,367.8589
+held0,choice-500k,99,233,923.9631
+held0,choice-500k,100,254,691.9479
+held0,choice-500k,101,234,598.0940
+held0,choice-500k,102,182,734.2184
+held0,choice-500k,103,204,419.8553
+held0,choice-500k,104,245,361.5908
+held0,choice-500k,105,242,1092.3128
+held0,choice-500k,106,257,1133.7711
+held0,choice-500k,107,251,454.3059
+held0,choice-500k,108,201,852.0776
+held1,run 1,0,222,327.9476
+held1,run 1,1,226,885.8590
+held1,run 1,2,233,1028.3743
+held1,run 1,3,229,423.8621
+held1,run 1,4,262,2361.9708
+held1,run 1,5,245,324.4099
+held1,run 1,6,250,911.5140
+held1,run 1,7,221,1166.1630
+held1,run 1,8,209,919.0762
+held1,run 1,9,202,761.8726
+held1,run 1,10,205,2595.4424
+held1,run 1,11,215,274.1480
+held1,run 1,12,195,258.5236
+held1,run 1,13,248,545.1102
+held1,run 1,14,229,1180.5247
+held1,run 1,15,221,1516.5997
+held1,run 1,16,222,469.3840
+held1,run 1,17,196,743.1020
+held1,run 1,18,255,1216.8251
+held1,run 1,19,235,322.0358
+held1,run 1,20,239,371.5379
+held1,run 1,21,237,725.8675
+held1,run 1,22,217,574.8740
+held1,run 1,23,215,1160.8168
+held1,run 1,24,250,911.3405
+held1,run 1,25,198,736.3490
+held1,run 1,26,229,709.2892
+held1,run 1,27,208,1984.1571
+held1,run 1,28,203,707.9698
+held1,run 1,29,227,734.4134
+held1,run 1,30,208,760.7856
+held1,run 1,31,238,1952.2878
+held1,run 1,32,216,789.6572
+held1,run 1,33,213,1499.3353
+held1,run 1,34,207,675.7302
+held1,run 1,35,245,902.1206
+held1,run 1,36,241,1318.0936
+held1,run 1,37,222,577.7918
+held1,run 1,38,211,507.8712
+held1,run 1,39,189,823.0800
+held1,run 1,40,209,492.2404
+held1,run 1,41,230,2876.4181
+held1,run 1,42,256,829.6303
+held1,run 1,43,218,521.6341
+held1,run 1,44,250,2816.1244
+held1,run 1,45,200,409.0552
+held1,run 1,46,234,367.9867
+held1,run 1,47,226,2034.7906
+held1,run 1,48,235,553.2221
+held1,run 1,49,221,593.9999
+held1,run 1,50,191,1362.6783
+held1,run 1,51,210,879.8700
+held1,run 1,52,221,592.8676
+held1,run 1,53,222,661.4352
+held1,run 1,54,217,1235.6377
+held1,run 1,55,220,1288.6063
+held1,run 1,56,227,569.6156
+held1,run 1,57,235,1661.8221
+held1,run 1,58,211,1958.7473
+held1,run 1,59,215,728.2987
+held1,run 1,60,242,346.2408
+held1,run 1,61,226,1083.4907
+held1,run 1,62,198,704.0496
+held1,run 1,63,236,1813.7915
+held1,run 1,64,193,2360.0104
+held1,run 1,65,231,631.3236
+held1,run 1,66,200,2723.4246
+held1,run 1,67,208,866.4775
+held1,run 1,68,199,1014.9404
+held1,run 1,69,234,1496.4552
+held1,run 1,70,229,894.1777
+held1,run 1,71,200,710.2513
+held1,run 1,72,195,2579.0282
+held1,run 1,73,203,785.7092
+held1,run 1,74,211,537.2462
+held1,run 1,75,215,685.5556
+held1,run 1,76,250,1035.5849
+held1,run 1,77,240,862.8035
+held1,run 1,78,177,301.5902
+held1,run 1,79,239,1206.5434
+held1,run 1,80,216,619.4381
+held1,run 1,81,229,836.9726
+held1,run 1,82,210,650.1718
+held1,run 1,83,254,435.3189
+held1,run 1,84,235,552.8718
+held1,run 1,85,197,789.7808
+held1,run 1,86,241,1121.3763
+held1,run 1,87,208,868.3339
+held1,run 1,88,218,1631.9474
+held1,run 1,89,233,2840.6764
+held1,run 1,90,222,543.8266
+held1,run 1,91,211,3069.9705
+held1,run 1,92,217,779.0285
+held1,run 1,93,200,447.5102
+held1,run 1,94,206,2273.7216
+held1,run 1,95,243,634.2986
+held1,run 1,96,204,1133.0174
+held1,run 1,97,216,835.7300
+held1,run 1,98,226,755.9799
+held1,run 1,99,226,715.5675
+held1,run 1,100,227,311.2692
+held1,run 1,101,241,1041.5564
+held1,run 1,102,245,998.1703
+held1,run 1,103,198,359.0659
+held1,run 1,104,191,1787.9297
+held1,run 1,105,219,443.5725
+held1,run 1,106,228,578.3436
+held1,run 1,107,202,675.3935
+held1,run 1,108,222,681.3772
+held1,run 1,109,224,910.4672
+held1,run 1,110,247,3457.0380
+held1,run 1,111,221,755.5904
+held1,run 1,112,231,743.3277
+held1,run 1,113,260,959.9571
+held1,same-size-longer,0,222,425.4838
+held1,same-size-longer,1,226,609.8740
+held1,same-size-longer,2,233,871.9941
+held1,same-size-longer,3,229,353.7049
+held1,same-size-longer,4,262,2201.7194
+held1,same-size-longer,5,245,571.2847
+held1,same-size-longer,6,250,961.6055
+held1,same-size-longer,7,221,965.9142
+held1,same-size-longer,8,209,875.8731
+held1,same-size-longer,9,202,762.9545
+held1,same-size-longer,10,205,1598.5302
+held1,same-size-longer,11,215,621.1147
+held1,same-size-longer,12,195,241.1424
+held1,same-size-longer,13,248,599.3161
+held1,same-size-longer,14,229,993.3933
+held1,same-size-longer,15,221,2607.8649
+held1,same-size-longer,16,222,607.3217
+held1,same-size-longer,17,196,998.9395
+held1,same-size-longer,18,255,1787.3722
+held1,same-size-longer,19,235,356.0665
+held1,same-size-longer,20,239,372.6016
+held1,same-size-longer,21,237,474.5007
+held1,same-size-longer,22,217,791.5348
+held1,same-size-longer,23,215,1722.9642
+held1,same-size-longer,24,250,911.1843
+held1,same-size-longer,25,198,1142.9478
+held1,same-size-longer,26,229,641.3336
+held1,same-size-longer,27,208,906.3385
+held1,same-size-longer,28,203,1205.2344
+held1,same-size-longer,29,227,885.1576
+held1,same-size-longer,30,208,622.4799
+held1,same-size-longer,31,238,1692.4431
+held1,same-size-longer,32,216,1135.6033
+held1,same-size-longer,33,213,1394.4317
+held1,same-size-longer,34,207,512.2261
+held1,same-size-longer,35,245,838.8968
+held1,same-size-longer,36,241,596.8976
+held1,same-size-longer,37,222,625.8243
+held1,same-size-longer,38,211,705.9860
+held1,same-size-longer,39,189,567.9295
+held1,same-size-longer,40,209,732.4476
+held1,same-size-longer,41,230,2752.2511
+held1,same-size-longer,42,256,892.0573
+held1,same-size-longer,43,218,687.0999
+held1,same-size-longer,44,250,1249.2201
+held1,same-size-longer,45,200,322.3279
+held1,same-size-longer,46,234,604.4283
+held1,same-size-longer,47,226,1267.0929
+held1,same-size-longer,48,235,446.9036
+held1,same-size-longer,49,221,505.5737
+held1,same-size-longer,50,191,1298.6842
+held1,same-size-longer,51,210,686.3260
+held1,same-size-longer,52,221,602.9766
+held1,same-size-longer,53,222,848.2538
+held1,same-size-longer,54,217,738.3641
+held1,same-size-longer,55,220,1186.2411
+held1,same-size-longer,56,227,707.5799
+held1,same-size-longer,57,235,2386.6546
+held1,same-size-longer,58,211,1207.2483
+held1,same-size-longer,59,215,752.8067
+held1,same-size-longer,60,242,389.2372
+held1,same-size-longer,61,226,1162.8944
+held1,same-size-longer,62,198,902.8111
+held1,same-size-longer,63,236,1551.8107
+held1,same-size-longer,64,193,1725.9500
+held1,same-size-longer,65,231,519.0990
+held1,same-size-longer,66,200,2363.7924
+held1,same-size-longer,67,208,716.3700
+held1,same-size-longer,68,199,800.0443
+held1,same-size-longer,69,234,1598.2659
+held1,same-size-longer,70,229,768.2724
+held1,same-size-longer,71,200,728.0619
+held1,same-size-longer,72,195,1699.5429
+held1,same-size-longer,73,203,1141.8594
+held1,same-size-longer,74,211,400.5956
+held1,same-size-longer,75,215,626.1032
+held1,same-size-longer,76,250,370.4540
+held1,same-size-longer,77,240,777.3336
+held1,same-size-longer,78,177,348.0842
+held1,same-size-longer,79,239,987.7224
+held1,same-size-longer,80,216,688.9861
+held1,same-size-longer,81,229,802.7666
+held1,same-size-longer,82,210,705.9989
+held1,same-size-longer,83,254,397.8978
+held1,same-size-longer,84,235,477.8525
+held1,same-size-longer,85,197,660.2012
+held1,same-size-longer,86,241,1069.4468
+held1,same-size-longer,87,208,791.7780
+held1,same-size-longer,88,218,1213.7413
+held1,same-size-longer,89,233,2339.4355
+held1,same-size-longer,90,222,563.7028
+held1,same-size-longer,91,211,3086.8530
+held1,same-size-longer,92,217,741.1335
+held1,same-size-longer,93,200,448.3199
+held1,same-size-longer,94,206,1838.5552
+held1,same-size-longer,95,243,699.6098
+held1,same-size-longer,96,204,1311.3999
+held1,same-size-longer,97,216,987.4924
+held1,same-size-longer,98,226,788.5057
+held1,same-size-longer,99,226,622.5947
+held1,same-size-longer,100,227,294.7336
+held1,same-size-longer,101,241,831.9169
+held1,same-size-longer,102,245,695.1643
+held1,same-size-longer,103,198,460.1110
+held1,same-size-longer,104,191,1194.1583
+held1,same-size-longer,105,219,397.6063
+held1,same-size-longer,106,228,548.6782
+held1,same-size-longer,107,202,602.0102
+held1,same-size-longer,108,222,236.1435
+held1,same-size-longer,109,224,1411.9745
+held1,same-size-longer,110,247,2820.4506
+held1,same-size-longer,111,221,433.8793
+held1,same-size-longer,112,231,728.6369
+held1,same-size-longer,113,260,1076.0364
+held1,dense-192,0,222,460.2294
+held1,dense-192,1,226,654.6586
+held1,dense-192,2,233,862.7445
+held1,dense-192,3,229,328.0816
+held1,dense-192,4,262,2608.1792
+held1,dense-192,5,245,353.3500
+held1,dense-192,6,250,1055.2368
+held1,dense-192,7,221,928.9374
+held1,dense-192,8,209,856.9307
+held1,dense-192,9,202,747.7224
+held1,dense-192,10,205,1761.0964
+held1,dense-192,11,215,725.2665
+held1,dense-192,12,195,267.5840
+held1,dense-192,13,248,554.9598
+held1,dense-192,14,229,1308.0619
+held1,dense-192,15,221,1480.9250
+held1,dense-192,16,222,495.6190
+held1,dense-192,17,196,989.7742
+held1,dense-192,18,255,2101.1522
+held1,dense-192,19,235,295.5806
+held1,dense-192,20,239,289.6466
+held1,dense-192,21,237,390.4495
+held1,dense-192,22,217,598.1888
+held1,dense-192,23,215,2050.9309
+held1,dense-192,24,250,1039.2459
+held1,dense-192,25,198,1626.0352
+held1,dense-192,26,229,733.9211
+held1,dense-192,27,208,1139.0550
+held1,dense-192,28,203,1020.9116
+held1,dense-192,29,227,971.6208
+held1,dense-192,30,208,652.9207
+held1,dense-192,31,238,2163.3743
+held1,dense-192,32,216,1076.1858
+held1,dense-192,33,213,697.5790
+held1,dense-192,34,207,629.3182
+held1,dense-192,35,245,677.9127
+held1,dense-192,36,241,735.4496
+held1,dense-192,37,222,375.5363
+held1,dense-192,38,211,718.0014
+held1,dense-192,39,189,492.9891
+held1,dense-192,40,209,639.0271
+held1,dense-192,41,230,2599.9922
+held1,dense-192,42,256,892.0759
+held1,dense-192,43,218,694.2776
+held1,dense-192,44,250,810.3912
+held1,dense-192,45,200,377.2538
+held1,dense-192,46,234,825.8782
+held1,dense-192,47,226,941.0641
+held1,dense-192,48,235,592.8413
+held1,dense-192,49,221,545.2828
+held1,dense-192,50,191,1178.1493
+held1,dense-192,51,210,591.7516
+held1,dense-192,52,221,575.1685
+held1,dense-192,53,222,663.0956
+held1,dense-192,54,217,648.5561
+held1,dense-192,55,220,1153.8602
+held1,dense-192,56,227,627.7566
+held1,dense-192,57,235,2177.8705
+held1,dense-192,58,211,1019.7865
+held1,dense-192,59,215,706.8348
+held1,dense-192,60,242,476.5713
+held1,dense-192,61,226,1114.7759
+held1,dense-192,62,198,623.5638
+held1,dense-192,63,236,1228.5585
+held1,dense-192,64,193,1700.3920
+held1,dense-192,65,231,490.6695
+held1,dense-192,66,200,3315.1499
+held1,dense-192,67,208,637.8857
+held1,dense-192,68,199,783.6451
+held1,dense-192,69,234,1289.7494
+held1,dense-192,70,229,736.8942
+held1,dense-192,71,200,640.6007
+held1,dense-192,72,195,1641.4698
+held1,dense-192,73,203,1383.7866
+held1,dense-192,74,211,481.2564
+held1,dense-192,75,215,664.9071
+held1,dense-192,76,250,371.7905
+held1,dense-192,77,240,573.1137
+held1,dense-192,78,177,307.9226
+held1,dense-192,79,239,824.5511
+held1,dense-192,80,216,851.5160
+held1,dense-192,81,229,646.8642
+held1,dense-192,82,210,604.3234
+held1,dense-192,83,254,399.5016
+held1,dense-192,84,235,419.7432
+held1,dense-192,85,197,550.2420
+held1,dense-192,86,241,1153.7864
+held1,dense-192,87,208,844.0948
+held1,dense-192,88,218,1020.6001
+held1,dense-192,89,233,1944.2483
+held1,dense-192,90,222,577.5483
+held1,dense-192,91,211,3153.7671
+held1,dense-192,92,217,589.1118
+held1,dense-192,93,200,416.0256
+held1,dense-192,94,206,2069.2719
+held1,dense-192,95,243,627.7533
+held1,dense-192,96,204,1590.5359
+held1,dense-192,97,216,952.7164
+held1,dense-192,98,226,932.3579
+held1,dense-192,99,226,600.6932
+held1,dense-192,100,227,572.6261
+held1,dense-192,101,241,814.8556
+held1,dense-192,102,245,664.2514
+held1,dense-192,103,198,487.2722
+held1,dense-192,104,191,984.2918
+held1,dense-192,105,219,509.9379
+held1,dense-192,106,228,582.3400
+held1,dense-192,107,202,602.0102
+held1,dense-192,108,222,609.4459
+held1,dense-192,109,224,1651.0517
+held1,dense-192,110,247,3048.4293
+held1,dense-192,111,221,443.1540
+held1,dense-192,112,231,835.3558
+held1,dense-192,113,260,1026.0386
+held1,two-piece-labels,0,222,943.5215
+held1,two-piece-labels,1,226,634.4349
+held1,two-piece-labels,2,233,911.6263
+held1,two-piece-labels,3,229,621.5563
+held1,two-piece-labels,4,262,1956.6752
+held1,two-piece-labels,5,245,765.4386
+held1,two-piece-labels,6,250,1209.3105
+held1,two-piece-labels,7,221,1147.1338
+held1,two-piece-labels,8,209,645.2043
+held1,two-piece-labels,9,202,1110.5115
+held1,two-piece-labels,10,205,1759.7066
+held1,two-piece-labels,11,215,838.9292
+held1,two-piece-labels,12,195,387.1873
+held1,two-piece-labels,13,248,897.3677
+held1,two-piece-labels,14,229,420.3576
+held1,two-piece-labels,15,221,2207.4585
+held1,two-piece-labels,16,222,683.5711
+held1,two-piece-labels,17,196,1570.3256
+held1,two-piece-labels,18,255,1210.6858
+held1,two-piece-labels,19,235,286.3214
+held1,two-piece-labels,20,239,400.3347
+held1,two-piece-labels,21,237,588.1815
+held1,two-piece-labels,22,217,640.8232
+held1,two-piece-labels,23,215,1876.3990
+held1,two-piece-labels,24,250,1146.1979
+held1,two-piece-labels,25,198,1683.5266
+held1,two-piece-labels,26,229,608.0294
+held1,two-piece-labels,27,208,1397.2919
+held1,two-piece-labels,28,203,938.8258
+held1,two-piece-labels,29,227,895.9347
+held1,two-piece-labels,30,208,670.4440
+held1,two-piece-labels,31,238,1869.6668
+held1,two-piece-labels,32,216,1196.1805
+held1,two-piece-labels,33,213,1413.3745
+held1,two-piece-labels,34,207,731.6046
+held1,two-piece-labels,35,245,859.9939
+held1,two-piece-labels,36,241,993.5215
+held1,two-piece-labels,37,222,705.8688
+held1,two-piece-labels,38,211,842.7386
+held1,two-piece-labels,39,189,1018.9157
+held1,two-piece-labels,40,209,906.4898
+held1,two-piece-labels,41,230,2396.7049
+held1,two-piece-labels,42,256,1370.8173
+held1,two-piece-labels,43,218,676.7615
+held1,two-piece-labels,44,250,1200.8129
+held1,two-piece-labels,45,200,487.4206
+held1,two-piece-labels,46,234,647.0702
+held1,two-piece-labels,47,226,1455.5981
+held1,two-piece-labels,48,235,803.6529
+held1,two-piece-labels,49,221,415.0090
+held1,two-piece-labels,50,191,353.6998
+held1,two-piece-labels,51,210,867.2104
+held1,two-piece-labels,52,221,538.8072
+held1,two-piece-labels,53,222,861.7707
+held1,two-piece-labels,54,217,868.2278
+held1,two-piece-labels,55,220,1380.9670
+held1,two-piece-labels,56,227,778.0380
+held1,two-piece-labels,57,235,2588.9861
+held1,two-piece-labels,58,211,1032.5333
+held1,two-piece-labels,59,215,879.7793
+held1,two-piece-labels,60,242,474.2031
+held1,two-piece-labels,61,226,800.5314
+held1,two-piece-labels,62,198,725.8730
+held1,two-piece-labels,63,236,1162.7757
+held1,two-piece-labels,64,193,1852.6273
+held1,two-piece-labels,65,231,587.4109
+held1,two-piece-labels,66,200,2333.6291
+held1,two-piece-labels,67,208,888.0318
+held1,two-piece-labels,68,199,778.1565
+held1,two-piece-labels,69,234,1302.1710
+held1,two-piece-labels,70,229,1109.0857
+held1,two-piece-labels,71,200,1032.0065
+held1,two-piece-labels,72,195,1818.7602
+held1,two-piece-labels,73,203,1820.8128
+held1,two-piece-labels,74,211,474.6499
+held1,two-piece-labels,75,215,699.9114
+held1,two-piece-labels,76,250,423.5572
+held1,two-piece-labels,77,240,812.3394
+held1,two-piece-labels,78,177,342.1404
+held1,two-piece-labels,79,239,929.2336
+held1,two-piece-labels,80,216,724.0767
+held1,two-piece-labels,81,229,1104.5791
+held1,two-piece-labels,82,210,634.1257
+held1,two-piece-labels,83,254,415.5060
+held1,two-piece-labels,84,235,648.9004
+held1,two-piece-labels,85,197,730.2165
+held1,two-piece-labels,86,241,1210.8691
+held1,two-piece-labels,87,208,833.3896
+held1,two-piece-labels,88,218,940.0468
+held1,two-piece-labels,89,233,1350.7478
+held1,two-piece-labels,90,222,777.4167
+held1,two-piece-labels,91,211,1134.4823
+held1,two-piece-labels,92,217,735.0173
+held1,two-piece-labels,93,200,856.2213
+held1,two-piece-labels,94,206,2104.7820
+held1,two-piece-labels,95,243,751.5483
+held1,two-piece-labels,96,204,1293.0005
+held1,two-piece-labels,97,216,1104.8194
+held1,two-piece-labels,98,226,1050.3350
+held1,two-piece-labels,99,226,668.1732
+held1,two-piece-labels,100,227,571.5259
+held1,two-piece-labels,101,241,843.1850
+held1,two-piece-labels,102,245,458.5115
+held1,two-piece-labels,103,198,457.2448
+held1,two-piece-labels,104,191,1057.7686
+held1,two-piece-labels,105,219,607.9968
+held1,two-piece-labels,106,228,429.0290
+held1,two-piece-labels,107,202,568.1757
+held1,two-piece-labels,108,222,1571.6943
+held1,two-piece-labels,109,224,1639.2819
+held1,two-piece-labels,110,247,3337.8781
+held1,two-piece-labels,111,221,482.1615
+held1,two-piece-labels,112,231,638.7535
+held1,two-piece-labels,113,260,1047.1414
+held1,choice-500k,0,222,311.1023
+held1,choice-500k,1,226,671.1438
+held1,choice-500k,2,233,862.0536
+held1,choice-500k,3,229,420.4850
+held1,choice-500k,4,262,2056.5096
+held1,choice-500k,5,245,344.8256
+held1,choice-500k,6,250,987.8962
+held1,choice-500k,7,221,979.7912
+held1,choice-500k,8,209,996.6366
+held1,choice-500k,9,202,813.1282
+held1,choice-500k,10,205,2148.2362
+held1,choice-500k,11,215,687.8376
+held1,choice-500k,12,195,403.1596
+held1,choice-500k,13,248,618.7706
+held1,choice-500k,14,229,1081.0612
+held1,choice-500k,15,221,1456.4399
+held1,choice-500k,16,222,573.4884
+held1,choice-500k,17,196,1517.3163
+held1,choice-500k,18,255,885.7325
+held1,choice-500k,19,235,433.5229
+held1,choice-500k,20,239,341.3679
+held1,choice-500k,21,237,385.2603
+held1,choice-500k,22,217,695.5856
+held1,choice-500k,23,215,1877.3080
+held1,choice-500k,24,250,1094.4063
+held1,choice-500k,25,198,868.0446
+held1,choice-500k,26,229,555.6564
+held1,choice-500k,27,208,1412.7436
+held1,choice-500k,28,203,906.0265
+held1,choice-500k,29,227,840.7201
+held1,choice-500k,30,208,610.7216
+held1,choice-500k,31,238,1595.3029
+held1,choice-500k,32,216,1102.7220
+held1,choice-500k,33,213,595.9846
+held1,choice-500k,34,207,629.3182
+held1,choice-500k,35,245,809.1736
+held1,choice-500k,36,241,634.8024
+held1,choice-500k,37,222,661.5070
+held1,choice-500k,38,211,968.8253
+held1,choice-500k,39,189,671.3765
+held1,choice-500k,40,209,636.1084
+held1,choice-500k,41,230,2323.5678
+held1,choice-500k,42,256,1029.4357
+held1,choice-500k,43,218,824.1401
+held1,choice-500k,44,250,949.5827
+held1,choice-500k,45,200,326.4539
+held1,choice-500k,46,234,401.8193
+held1,choice-500k,47,226,1459.7837
+held1,choice-500k,48,235,759.5589
+held1,choice-500k,49,221,571.0263
+held1,choice-500k,50,191,1192.2542
+held1,choice-500k,51,210,691.7624
+held1,choice-500k,52,221,557.7221
+held1,choice-500k,53,222,760.7843
+held1,choice-500k,54,217,581.6869
+held1,choice-500k,55,220,1206.3373
+held1,choice-500k,56,227,969.8486
+held1,choice-500k,57,235,2014.0126
+held1,choice-500k,58,211,1642.3314
+held1,choice-500k,59,215,726.1226
+held1,choice-500k,60,242,871.4736
+held1,choice-500k,61,226,1198.9129
+held1,choice-500k,62,198,742.0044
+held1,choice-500k,63,236,1106.1976
+held1,choice-500k,64,193,1966.6538
+held1,choice-500k,65,231,491.1330
+held1,choice-500k,66,200,3115.9302
+held1,choice-500k,67,208,648.6886
+held1,choice-500k,68,199,767.9919
+held1,choice-500k,69,234,1172.1794
+held1,choice-500k,70,229,1033.9562
+held1,choice-500k,71,200,585.1769
+held1,choice-500k,72,195,1835.6446
+held1,choice-500k,73,203,1154.3220
+held1,choice-500k,74,211,382.9225
+held1,choice-500k,75,215,606.4945
+held1,choice-500k,76,250,671.2613
+held1,choice-500k,77,240,587.5248
+held1,choice-500k,78,177,231.9598
+held1,choice-500k,79,239,638.7744
+held1,choice-500k,80,216,828.4514
+held1,choice-500k,81,229,894.8160
+held1,choice-500k,82,210,556.2091
+held1,choice-500k,83,254,397.8978
+held1,choice-500k,84,235,535.6841
+held1,choice-500k,85,197,573.7514
+held1,choice-500k,86,241,1235.1286
+held1,choice-500k,87,208,1065.7905
+held1,choice-500k,88,218,1122.2343
+held1,choice-500k,89,233,1205.2441
+held1,choice-500k,90,222,452.5805
+held1,choice-500k,91,211,1373.8222
+held1,choice-500k,92,217,599.3354
+held1,choice-500k,93,200,492.8269
+held1,choice-500k,94,206,2205.5677
+held1,choice-500k,95,243,744.0619
+held1,choice-500k,96,204,1251.8955
+held1,choice-500k,97,216,976.3122
+held1,choice-500k,98,226,1090.4986
+held1,choice-500k,99,226,605.0280
+held1,choice-500k,100,227,339.6740
+held1,choice-500k,101,241,807.0346
+held1,choice-500k,102,245,610.1214
+held1,choice-500k,103,198,549.4015
+held1,choice-500k,104,191,1021.9600
+held1,choice-500k,105,219,586.0189
+held1,choice-500k,106,228,619.9827
+held1,choice-500k,107,202,590.8083
+held1,choice-500k,108,222,1352.6272
+held1,choice-500k,109,224,1378.7959
+held1,choice-500k,110,247,3088.6048
+held1,choice-500k,111,221,449.6474
+held1,choice-500k,112,231,951.1452
+held1,choice-500k,113,260,1011.0375
+held2,run 1,0,213,1216.5043
+held2,run 1,1,218,895.2831
+held2,run 1,2,246,1879.0126
+held2,run 1,3,205,5949.2333
+held2,run 1,4,187,1140.8565
+held2,run 1,5,226,624.8062
+held2,run 1,6,217,822.2344
+held2,run 1,7,180,2207.8778
+held2,run 1,8,204,404.4895
+held2,run 1,9,231,2075.3711
+held2,run 1,10,227,533.8888
+held2,run 1,11,213,1391.8599
+held2,run 1,12,234,1212.6354
+held2,run 1,13,223,1905.9632
+held2,run 1,14,226,850.7176
+held2,run 1,15,201,2542.1672
+held2,run 1,16,217,2148.1430
+held2,run 1,17,216,858.3159
+held2,run 1,18,221,1094.2830
+held2,run 1,19,209,1769.1003
+held2,run 1,20,214,1798.2866
+held2,run 1,21,192,4524.3373
+held2,run 1,22,244,666.6441
+held2,run 1,23,245,2325.2065
+held2,run 1,24,228,1660.9088
+held2,run 1,25,243,813.1377
+held2,run 1,26,224,3757.6270
+held2,run 1,27,190,2201.4435
+held2,run 1,28,226,1785.8712
+held2,run 1,29,202,1079.5771
+held2,run 1,30,213,1110.5266
+held2,run 1,31,218,1080.3671
+held2,run 1,32,179,643.4317
+held2,run 1,33,230,5411.4768
+held2,run 1,34,212,3284.0353
+held2,run 1,35,221,1362.4056
+held2,run 1,36,223,4522.2556
+held2,run 1,37,233,1072.1762
+held2,run 1,38,217,5905.1390
+held2,run 1,39,218,2715.9190
+held2,run 1,40,222,1089.5264
+held2,run 1,41,233,3805.5022
+held2,run 1,42,236,4884.4638
+held2,run 1,43,199,1877.5327
+held2,run 1,44,212,5424.8875
+held2,run 1,45,210,1129.3160
+held2,run 1,46,233,755.5463
+held2,run 1,47,196,1798.4524
+held2,run 1,48,194,777.4606
+held2,run 1,49,210,806.5331
+held2,run 1,50,262,677.9928
+held2,run 1,51,207,1327.9436
+held2,run 1,52,211,919.7378
+held2,run 1,53,204,972.1460
+held2,run 1,54,203,581.5116
+held2,run 1,55,232,1396.6131
+held2,run 1,56,218,905.1954
+held2,run 1,57,205,547.8320
+held2,run 1,58,244,492.6633
+held2,run 1,59,243,4282.1850
+held2,run 1,60,217,934.6000
+held2,run 1,61,220,4495.9465
+held2,run 1,62,235,2295.0385
+held2,run 1,63,210,2100.2916
+held2,run 1,64,213,2034.9338
+held2,run 1,65,200,2225.2390
+held2,run 1,66,209,1807.9645
+held2,run 1,67,242,1574.7088
+held2,run 1,68,223,668.7678
+held2,run 1,69,244,1499.4764
+held2,run 1,70,227,4490.9499
+held2,run 1,71,241,2032.8037
+held2,run 1,72,224,293.7934
+held2,run 1,73,220,4885.2698
+held2,run 1,74,259,957.0662
+held2,run 1,75,218,663.7815
+held2,run 1,76,219,439.2866
+held2,run 1,77,223,4996.1315
+held2,run 1,78,224,1194.0048
+held2,run 1,79,214,5223.2754
+held2,run 1,80,216,1337.4426
+held2,run 1,81,217,2118.3430
+held2,run 1,82,214,729.1253
+held2,run 1,83,188,747.1702
+held2,run 1,84,222,2419.5492
+held2,run 1,85,230,1965.9162
+held2,run 1,86,241,1092.0080
+held2,run 1,87,217,2572.4825
+held2,run 1,88,202,7760.1425
+held2,run 1,89,240,543.4324
+held2,run 1,90,212,2126.1551
+held2,run 1,91,231,1705.7768
+held2,run 1,92,236,1109.2163
+held2,run 1,93,219,1745.6511
+held2,run 1,94,213,3568.9452
+held2,run 1,95,198,2143.4566
+held2,run 1,96,247,1869.8575
+held2,run 1,97,219,1745.2497
+held2,run 1,98,228,992.0872
+held2,run 1,99,223,996.7320
+held2,run 1,100,197,1252.4951
+held2,run 1,101,225,924.6181
+held2,run 1,102,267,3250.8668
+held2,run 1,103,224,3006.2776
+held2,run 1,104,207,2797.9873
+held2,run 1,105,191,1820.4291
+held2,run 1,106,229,1942.4412
+held2,run 1,107,200,597.3344
+held2,run 1,108,215,2204.8225
+held2,run 1,109,213,1137.4786
+held2,run 1,110,217,2391.0983
+held2,same-size-longer,0,213,1123.2102
+held2,same-size-longer,1,218,956.6330
+held2,same-size-longer,2,246,2350.0080
+held2,same-size-longer,3,205,6901.3735
+held2,same-size-longer,4,187,1123.9525
+held2,same-size-longer,5,226,714.4476
+held2,same-size-longer,6,217,1106.3211
+held2,same-size-longer,7,180,1854.4153
+held2,same-size-longer,8,204,544.8866
+held2,same-size-longer,9,231,1343.0283
+held2,same-size-longer,10,227,848.9294
+held2,same-size-longer,11,213,759.4414
+held2,same-size-longer,12,234,1244.1974
+held2,same-size-longer,13,223,1707.9575
+held2,same-size-longer,14,226,986.3084
+held2,same-size-longer,15,201,1297.1126
+held2,same-size-longer,16,217,1787.6187
+held2,same-size-longer,17,216,758.9597
+held2,same-size-longer,18,221,788.7711
+held2,same-size-longer,19,209,967.8259
+held2,same-size-longer,20,214,1691.3066
+held2,same-size-longer,21,192,5934.7627
+held2,same-size-longer,22,244,830.6701
+held2,same-size-longer,23,245,1623.6062
+held2,same-size-longer,24,228,973.4873
+held2,same-size-longer,25,243,715.1447
+held2,same-size-longer,26,224,2678.8003
+held2,same-size-longer,27,190,2002.3446
+held2,same-size-longer,28,226,2558.5386
+held2,same-size-longer,29,202,977.0966
+held2,same-size-longer,30,213,1020.6838
+held2,same-size-longer,31,218,1059.4060
+held2,same-size-longer,32,179,648.2081
+held2,same-size-longer,33,230,2032.0439
+held2,same-size-longer,34,212,1143.8320
+held2,same-size-longer,35,221,1258.0774
+held2,same-size-longer,36,223,4552.8415
+held2,same-size-longer,37,233,1015.1189
+held2,same-size-longer,38,217,7246.2077
+held2,same-size-longer,39,218,2442.9079
+held2,same-size-longer,40,222,1137.3570
+held2,same-size-longer,41,233,3438.1991
+held2,same-size-longer,42,236,5181.6512
+held2,same-size-longer,43,199,1577.2575
+held2,same-size-longer,44,212,5370.3047
+held2,same-size-longer,45,210,1345.7492
+held2,same-size-longer,46,233,604.1718
+held2,same-size-longer,47,196,1113.3888
+held2,same-size-longer,48,194,787.4365
+held2,same-size-longer,49,210,447.4580
+held2,same-size-longer,50,262,741.4606
+held2,same-size-longer,51,207,826.4729
+held2,same-size-longer,52,211,735.7691
+held2,same-size-longer,53,204,645.3843
+held2,same-size-longer,54,203,633.0535
+held2,same-size-longer,55,232,1322.6535
+held2,same-size-longer,56,218,915.6566
+held2,same-size-longer,57,205,554.8818
+held2,same-size-longer,58,244,431.3003
+held2,same-size-longer,59,243,4883.7292
+held2,same-size-longer,60,217,1021.3300
+held2,same-size-longer,61,220,4138.8408
+held2,same-size-longer,62,235,3103.8461
+held2,same-size-longer,63,210,1853.6555
+held2,same-size-longer,64,213,1933.8062
+held2,same-size-longer,65,200,1868.5596
+held2,same-size-longer,66,209,1794.3501
+held2,same-size-longer,67,242,1278.0847
+held2,same-size-longer,68,223,902.2832
+held2,same-size-longer,69,244,2377.8873
+held2,same-size-longer,70,227,3638.4776
+held2,same-size-longer,71,241,2140.6926
+held2,same-size-longer,72,224,473.2742
+held2,same-size-longer,73,220,3498.9072
+held2,same-size-longer,74,259,912.8993
+held2,same-size-longer,75,218,456.5215
+held2,same-size-longer,76,219,636.3531
+held2,same-size-longer,77,223,6749.1708
+held2,same-size-longer,78,224,1312.2067
+held2,same-size-longer,79,214,5852.7477
+held2,same-size-longer,80,216,766.0394
+held2,same-size-longer,81,217,3578.1201
+held2,same-size-longer,82,214,952.5270
+held2,same-size-longer,83,188,1204.8662
+held2,same-size-longer,84,222,2475.9699
+held2,same-size-longer,85,230,872.7982
+held2,same-size-longer,86,241,917.1836
+held2,same-size-longer,87,217,1599.4874
+held2,same-size-longer,88,202,7604.8804
+held2,same-size-longer,89,240,607.4852
+held2,same-size-longer,90,212,3756.8572
+held2,same-size-longer,91,231,1996.4541
+held2,same-size-longer,92,236,1193.3081
+held2,same-size-longer,93,219,3280.0238
+held2,same-size-longer,94,213,4025.9901
+held2,same-size-longer,95,198,1816.9566
+held2,same-size-longer,96,247,2329.4999
+held2,same-size-longer,97,219,1168.2625
+held2,same-size-longer,98,228,1257.9329
+held2,same-size-longer,99,223,623.3330
+held2,same-size-longer,100,197,3659.5488
+held2,same-size-longer,101,225,572.5156
+held2,same-size-longer,102,267,3007.6497
+held2,same-size-longer,103,224,1810.1194
+held2,same-size-longer,104,207,2553.5889
+held2,same-size-longer,105,191,1447.8503
+held2,same-size-longer,106,229,1420.8777
+held2,same-size-longer,107,200,543.2181
+held2,same-size-longer,108,215,1530.6465
+held2,same-size-longer,109,213,1289.8276
+held2,same-size-longer,110,217,3440.5896
+held2,dense-192,0,213,1233.6698
+held2,dense-192,1,218,1091.2346
+held2,dense-192,2,246,1749.8073
+held2,dense-192,3,205,6943.8538
+held2,dense-192,4,187,1361.4645
+held2,dense-192,5,226,824.7782
+held2,dense-192,6,217,1179.5838
+held2,dense-192,7,180,2086.4669
+held2,dense-192,8,204,866.9195
+held2,dense-192,9,231,1939.9024
+held2,dense-192,10,227,632.8583
+held2,dense-192,11,213,931.6497
+held2,dense-192,12,234,1441.5642
+held2,dense-192,13,223,1645.5071
+held2,dense-192,14,226,993.0144
+held2,dense-192,15,201,1346.9735
+held2,dense-192,16,217,1849.0630
+held2,dense-192,17,216,796.4139
+held2,dense-192,18,221,608.0503
+held2,dense-192,19,209,1769.9903
+held2,dense-192,20,214,1633.2092
+held2,dense-192,21,192,5527.3600
+held2,dense-192,22,244,659.7063
+held2,dense-192,23,245,1290.7774
+held2,dense-192,24,228,1633.9356
+held2,dense-192,25,243,776.9671
+held2,dense-192,26,224,2755.3214
+held2,dense-192,27,190,1028.5361
+held2,dense-192,28,226,2538.0010
+held2,dense-192,29,202,885.5084
+held2,dense-192,30,213,999.4607
+held2,dense-192,31,218,1055.8692
+held2,dense-192,32,179,516.4666
+held2,dense-192,33,230,1584.0854
+held2,dense-192,34,212,1014.1404
+held2,dense-192,35,221,1101.2599
+held2,dense-192,36,223,6149.6359
+held2,dense-192,37,233,1207.5375
+held2,dense-192,38,217,6702.2042
+held2,dense-192,39,218,2270.3191
+held2,dense-192,40,222,1955.0416
+held2,dense-192,41,233,3604.5695
+held2,dense-192,42,236,4763.9790
+held2,dense-192,43,199,1518.1653
+held2,dense-192,44,212,5167.2578
+held2,dense-192,45,210,1357.3454
+held2,dense-192,46,233,650.5547
+held2,dense-192,47,196,1544.7924
+held2,dense-192,48,194,798.0987
+held2,dense-192,49,210,550.8254
+held2,dense-192,50,262,755.3380
+held2,dense-192,51,207,640.5509
+held2,dense-192,52,211,1442.6988
+held2,dense-192,53,204,616.2529
+held2,dense-192,54,203,611.6067
+held2,dense-192,55,232,1347.8473
+held2,dense-192,56,218,925.4528
+held2,dense-192,57,205,541.2591
+held2,dense-192,58,244,415.7637
+held2,dense-192,59,243,4334.1635
+held2,dense-192,60,217,831.4269
+held2,dense-192,61,220,4558.8014
+held2,dense-192,62,235,2947.3412
+held2,dense-192,63,210,2025.9330
+held2,dense-192,64,213,1905.8175
+held2,dense-192,65,200,1692.2808
+held2,dense-192,66,209,1835.6698
+held2,dense-192,67,242,1262.0227
+held2,dense-192,68,223,819.2844
+held2,dense-192,69,244,1632.4483
+held2,dense-192,70,227,3047.1123
+held2,dense-192,71,241,1999.7288
+held2,dense-192,72,224,385.7195
+held2,dense-192,73,220,4827.9394
+held2,dense-192,74,259,836.6296
+held2,dense-192,75,218,531.0321
+held2,dense-192,76,219,457.2100
+held2,dense-192,77,223,5699.7972
+held2,dense-192,78,224,1407.6910
+held2,dense-192,79,214,5153.6043
+held2,dense-192,80,216,951.3685
+held2,dense-192,81,217,2555.8389
+held2,dense-192,82,214,920.7217
+held2,dense-192,83,188,1162.2007
+held2,dense-192,84,222,2112.3978
+held2,dense-192,85,230,1097.0583
+held2,dense-192,86,241,1038.3921
+held2,dense-192,87,217,1864.1646
+held2,dense-192,88,202,5772.5923
+held2,dense-192,89,240,630.2365
+held2,dense-192,90,212,2083.0922
+held2,dense-192,91,231,1781.5532
+held2,dense-192,92,236,1142.2418
+held2,dense-192,93,219,2331.1826
+held2,dense-192,94,213,3948.7201
+held2,dense-192,95,198,1567.2899
+held2,dense-192,96,247,1537.6669
+held2,dense-192,97,219,1972.1870
+held2,dense-192,98,228,1192.5164
+held2,dense-192,99,223,599.8478
+held2,dense-192,100,197,3148.0818
+held2,dense-192,101,225,862.1733
+held2,dense-192,102,267,1313.0105
+held2,dense-192,103,224,1699.4685
+held2,dense-192,104,207,2837.2140
+held2,dense-192,105,191,1283.3440
+held2,dense-192,106,229,1440.2730
+held2,dense-192,107,200,603.9729
+held2,dense-192,108,215,1860.9774
+held2,dense-192,109,213,1270.2207
+held2,dense-192,110,217,2905.0640
+held2,two-piece-labels,0,213,1148.0095
+held2,two-piece-labels,1,218,1175.2497
+held2,two-piece-labels,2,246,2823.2731
+held2,two-piece-labels,3,205,5924.2123
+held2,two-piece-labels,4,187,2113.5688
+held2,two-piece-labels,5,226,1035.5772
+held2,two-piece-labels,6,217,996.3243
+held2,two-piece-labels,7,180,2610.1819
+held2,two-piece-labels,8,204,647.0381
+held2,two-piece-labels,9,231,1792.1434
+held2,two-piece-labels,10,227,822.0158
+held2,two-piece-labels,11,213,676.8460
+held2,two-piece-labels,12,234,1462.6523
+held2,two-piece-labels,13,223,2660.9425
+held2,two-piece-labels,14,226,780.2191
+held2,two-piece-labels,15,201,1207.1542
+held2,two-piece-labels,16,217,2266.3041
+held2,two-piece-labels,17,216,994.1521
+held2,two-piece-labels,18,221,1144.8644
+held2,two-piece-labels,19,209,3019.5501
+held2,two-piece-labels,20,214,2098.5498
+held2,two-piece-labels,21,192,6186.8172
+held2,two-piece-labels,22,244,537.6422
+held2,two-piece-labels,23,245,1604.7547
+held2,two-piece-labels,24,228,1254.9531
+held2,two-piece-labels,25,243,544.7204
+held2,two-piece-labels,26,224,3815.6788
+held2,two-piece-labels,27,190,1908.8190
+held2,two-piece-labels,28,226,2843.7219
+held2,two-piece-labels,29,202,975.0061
+held2,two-piece-labels,30,213,922.2713
+held2,two-piece-labels,31,218,1210.4448
+held2,two-piece-labels,32,179,704.7057
+held2,two-piece-labels,33,230,1877.3202
+held2,two-piece-labels,34,212,2008.3461
+held2,two-piece-labels,35,221,1781.1353
+held2,two-piece-labels,36,223,7178.5780
+held2,two-piece-labels,37,233,1311.2767
+held2,two-piece-labels,38,217,7221.1378
+held2,two-piece-labels,39,218,2107.1325
+held2,two-piece-labels,40,222,1997.0440
+held2,two-piece-labels,41,233,5550.8714
+held2,two-piece-labels,42,236,5223.0220
+held2,two-piece-labels,43,199,1214.4830
+held2,two-piece-labels,44,212,4988.5987
+held2,two-piece-labels,45,210,1723.7885
+held2,two-piece-labels,46,233,718.0983
+held2,two-piece-labels,47,196,1630.6535
+held2,two-piece-labels,48,194,444.5087
+held2,two-piece-labels,49,210,817.0326
+held2,two-piece-labels,50,262,849.4430
+held2,two-piece-labels,51,207,1043.6837
+held2,two-piece-labels,52,211,1287.3154
+held2,two-piece-labels,53,204,811.1594
+held2,two-piece-labels,54,203,741.8877
+held2,two-piece-labels,55,232,1575.1345
+held2,two-piece-labels,56,218,709.1013
+held2,two-piece-labels,57,205,1465.6971
+held2,two-piece-labels,58,244,761.6704
+held2,two-piece-labels,59,243,5154.8531
+held2,two-piece-labels,60,217,1151.7744
+held2,two-piece-labels,61,220,4842.7475
+held2,two-piece-labels,62,235,3822.8116
+held2,two-piece-labels,63,210,1625.2706
+held2,two-piece-labels,64,213,1884.7654
+held2,two-piece-labels,65,200,1551.7016
+held2,two-piece-labels,66,209,2245.2583
+held2,two-piece-labels,67,242,1969.7795
+held2,two-piece-labels,68,223,984.5542
+held2,two-piece-labels,69,244,2106.0012
+held2,two-piece-labels,70,227,3973.9467
+held2,two-piece-labels,71,241,2463.7348
+held2,two-piece-labels,72,224,448.0779
+held2,two-piece-labels,73,220,4724.6451
+held2,two-piece-labels,74,259,939.8904
+held2,two-piece-labels,75,218,442.4584
+held2,two-piece-labels,76,219,649.7260
+held2,two-piece-labels,77,223,4458.1810
+held2,two-piece-labels,78,224,1785.1549
+held2,two-piece-labels,79,214,5132.0865
+held2,two-piece-labels,80,216,653.5723
+held2,two-piece-labels,81,217,2575.7066
+held2,two-piece-labels,82,214,944.4085
+held2,two-piece-labels,83,188,1195.4463
+held2,two-piece-labels,84,222,2636.9080
+held2,two-piece-labels,85,230,787.5405
+held2,two-piece-labels,86,241,1488.2388
+held2,two-piece-labels,87,217,1733.3738
+held2,two-piece-labels,88,202,7100.4700
+held2,two-piece-labels,89,240,821.6872
+held2,two-piece-labels,90,212,2549.2748
+held2,two-piece-labels,91,231,2281.6747
+held2,two-piece-labels,92,236,1192.2482
+held2,two-piece-labels,93,219,2451.0962
+held2,two-piece-labels,94,213,3891.4605
+held2,two-piece-labels,95,198,3500.2865
+held2,two-piece-labels,96,247,2031.7183
+held2,two-piece-labels,97,219,2133.4507
+held2,two-piece-labels,98,228,898.2657
+held2,two-piece-labels,99,223,297.6804
+held2,two-piece-labels,100,197,2867.7797
+held2,two-piece-labels,101,225,1009.2290
+held2,two-piece-labels,102,267,3539.4545
+held2,two-piece-labels,103,224,4914.9196
+held2,two-piece-labels,104,207,3194.1749
+held2,two-piece-labels,105,191,1602.7749
+held2,two-piece-labels,106,229,2187.3241
+held2,two-piece-labels,107,200,682.2317
+held2,two-piece-labels,108,215,1801.2382
+held2,two-piece-labels,109,213,1598.4292
+held2,two-piece-labels,110,217,3446.8970
+held2,choice-500k,0,213,1149.8451
+held2,choice-500k,1,218,951.0161
+held2,choice-500k,2,246,2085.0417
+held2,choice-500k,3,205,6741.7295
+held2,choice-500k,4,187,1026.4199
+held2,choice-500k,5,226,885.8410
+held2,choice-500k,6,217,947.4699
+held2,choice-500k,7,180,1970.6668
+held2,choice-500k,8,204,564.8375
+held2,choice-500k,9,231,2115.0267
+held2,choice-500k,10,227,676.6033
+held2,choice-500k,11,213,955.3242
+held2,choice-500k,12,234,1623.8089
+held2,choice-500k,13,223,1911.1131
+held2,choice-500k,14,226,775.5595
+held2,choice-500k,15,201,1588.0336
+held2,choice-500k,16,217,2275.7666
+held2,choice-500k,17,216,927.0665
+held2,choice-500k,18,221,929.3131
+held2,choice-500k,19,209,1013.2233
+held2,choice-500k,20,214,1541.2184
+held2,choice-500k,21,192,5497.9991
+held2,choice-500k,22,244,699.5914
+held2,choice-500k,23,245,1560.9631
+held2,choice-500k,24,228,1779.3811
+held2,choice-500k,25,243,741.5230
+held2,choice-500k,26,224,4024.8971
+held2,choice-500k,27,190,2734.1602
+held2,choice-500k,28,226,2355.4213
+held2,choice-500k,29,202,904.7841
+held2,choice-500k,30,213,919.7278
+held2,choice-500k,31,218,1199.0070
+held2,choice-500k,32,179,610.8289
+held2,choice-500k,33,230,2065.8933
+held2,choice-500k,34,212,1308.3706
+held2,choice-500k,35,221,1149.0464
+held2,choice-500k,36,223,4994.1206
+held2,choice-500k,37,233,1096.4946
+held2,choice-500k,38,217,9052.1906
+held2,choice-500k,39,218,2395.8482
+held2,choice-500k,40,222,1821.3318
+held2,choice-500k,41,233,3968.5585
+held2,choice-500k,42,236,4490.0022
+held2,choice-500k,43,199,1564.9320
+held2,choice-500k,44,212,5108.7674
+held2,choice-500k,45,210,1829.4638
+held2,choice-500k,46,233,507.1617
+held2,choice-500k,47,196,1123.9595
+held2,choice-500k,48,194,942.8644
+held2,choice-500k,49,210,585.2904
+held2,choice-500k,50,262,760.6490
+held2,choice-500k,51,207,594.4813
+held2,choice-500k,52,211,1436.4843
+held2,choice-500k,53,204,723.1045
+held2,choice-500k,54,203,680.8972
+held2,choice-500k,55,232,1336.1251
+held2,choice-500k,56,218,857.2040
+held2,choice-500k,57,205,741.0853
+held2,choice-500k,58,244,472.2332
+held2,choice-500k,59,243,3913.0902
+held2,choice-500k,60,217,1059.7411
+held2,choice-500k,61,220,3572.4742
+held2,choice-500k,62,235,3038.6376
+held2,choice-500k,63,210,1170.0577
+held2,choice-500k,64,213,2013.4113
+held2,choice-500k,65,200,2038.2824
+held2,choice-500k,66,209,1890.7446
+held2,choice-500k,67,242,1673.5834
+held2,choice-500k,68,223,877.2635
+held2,choice-500k,69,244,2425.1817
+held2,choice-500k,70,227,3076.1632
+held2,choice-500k,71,241,1976.8890
+held2,choice-500k,72,224,279.1448
+held2,choice-500k,73,220,3767.1416
+held2,choice-500k,74,259,779.7296
+held2,choice-500k,75,218,498.3751
+held2,choice-500k,76,219,627.2822
+held2,choice-500k,77,223,5101.4929
+held2,choice-500k,78,224,1176.7824
+held2,choice-500k,79,214,6379.3523
+held2,choice-500k,80,216,837.4473
+held2,choice-500k,81,217,2841.9913
+held2,choice-500k,82,214,929.6168
+held2,choice-500k,83,188,1171.6049
+held2,choice-500k,84,222,2064.4562
+held2,choice-500k,85,230,1082.5369
+held2,choice-500k,86,241,1291.3401
+held2,choice-500k,87,217,2099.9853
+held2,choice-500k,88,202,7223.1116
+held2,choice-500k,89,240,584.4489
+held2,choice-500k,90,212,4514.2504
+held2,choice-500k,91,231,1902.3876
+held2,choice-500k,92,236,1092.8614
+held2,choice-500k,93,219,2643.8642
+held2,choice-500k,94,213,3436.1966
+held2,choice-500k,95,198,2131.4223
+held2,choice-500k,96,247,1276.6730
+held2,choice-500k,97,219,2100.4712
+held2,choice-500k,98,228,996.9144
+held2,choice-500k,99,223,582.4070
+held2,choice-500k,100,197,2866.4027
+held2,choice-500k,101,225,593.5986
+held2,choice-500k,102,267,3267.3784
+held2,choice-500k,103,224,2952.2632
+held2,choice-500k,104,207,2210.2500
+held2,choice-500k,105,191,1292.4688
+held2,choice-500k,106,229,1361.1786
+held2,choice-500k,107,200,543.2181
+held2,choice-500k,108,215,1586.3697
+held2,choice-500k,109,213,1339.2601
+held2,choice-500k,110,217,3375.6556
+heldd,run 1,0,222,1400.6395
+heldd,run 1,1,226,846.9632
+heldd,run 1,2,233,974.4881
+heldd,run 1,3,229,577.5999
+heldd,run 1,4,262,3477.2248
+heldd,run 1,5,245,1761.7318
+heldd,run 1,6,250,3782.0749
+heldd,run 1,7,221,921.0196
+heldd,run 1,8,209,1507.9865
+heldd,run 1,9,202,1964.9102
+heldd,run 1,10,205,2785.9397
+heldd,run 1,11,215,691.7524
+heldd,run 1,12,195,588.9940
+heldd,run 1,13,248,1115.5090
+heldd,run 1,14,229,1224.9371
+heldd,run 1,15,221,1245.0263
+heldd,run 1,16,222,1536.7355
+heldd,run 1,17,196,1818.2985
+heldd,run 1,18,255,1305.6225
+heldd,run 1,19,235,781.2167
+heldd,run 1,20,239,739.9359
+heldd,run 1,21,237,1192.8028
+heldd,run 1,22,217,1123.1430
+heldd,run 1,23,215,2013.9138
+heldd,run 1,24,250,2711.5673
+heldd,run 1,25,198,4702.8162
+heldd,run 1,26,229,767.0510
+heldd,run 1,27,208,1896.3191
+heldd,run 1,28,203,2547.2827
+heldd,run 1,29,227,1640.8774
+heldd,run 1,30,208,3302.6602
+heldd,run 1,31,238,2547.0164
+heldd,run 1,32,216,1961.5556
+heldd,run 1,33,213,843.7907
+heldd,run 1,34,207,995.5404
+heldd,run 1,35,245,1513.1964
+heldd,run 1,36,241,1288.0223
+heldd,run 1,37,222,1449.3270
+heldd,run 1,38,211,484.8418
+heldd,run 1,39,189,1799.2657
+heldd,run 1,40,209,1060.7733
+heldd,run 1,41,230,1722.2524
+heldd,same-size-longer,0,222,1469.8419
+heldd,same-size-longer,1,226,773.9555
+heldd,same-size-longer,2,233,808.0344
+heldd,same-size-longer,3,229,594.3140
+heldd,same-size-longer,4,262,2888.9506
+heldd,same-size-longer,5,245,1681.8137
+heldd,same-size-longer,6,250,1078.6867
+heldd,same-size-longer,7,221,864.7575
+heldd,same-size-longer,8,209,1378.7355
+heldd,same-size-longer,9,202,1628.6625
+heldd,same-size-longer,10,205,3411.0065
+heldd,same-size-longer,11,215,1031.3236
+heldd,same-size-longer,12,195,550.8175
+heldd,same-size-longer,13,248,1047.4260
+heldd,same-size-longer,14,229,653.6392
+heldd,same-size-longer,15,221,947.6608
+heldd,same-size-longer,16,222,1494.0479
+heldd,same-size-longer,17,196,1969.7201
+heldd,same-size-longer,18,255,1106.8196
+heldd,same-size-longer,19,235,724.0697
+heldd,same-size-longer,20,239,706.7251
+heldd,same-size-longer,21,237,898.4190
+heldd,same-size-longer,22,217,1672.3268
+heldd,same-size-longer,23,215,1887.7755
+heldd,same-size-longer,24,250,2218.0915
+heldd,same-size-longer,25,198,3323.6828
+heldd,same-size-longer,26,229,699.0271
+heldd,same-size-longer,27,208,1504.0213
+heldd,same-size-longer,28,203,2676.8335
+heldd,same-size-longer,29,227,1537.6628
+heldd,same-size-longer,30,208,3234.8521
+heldd,same-size-longer,31,238,1955.6409
+heldd,same-size-longer,32,216,1643.5979
+heldd,same-size-longer,33,213,1382.0621
+heldd,same-size-longer,34,207,943.4400
+heldd,same-size-longer,35,245,1384.5935
+heldd,same-size-longer,36,241,747.2991
+heldd,same-size-longer,37,222,1327.5655
+heldd,same-size-longer,38,211,446.1045
+heldd,same-size-longer,39,189,1621.1051
+heldd,same-size-longer,40,209,986.5484
+heldd,same-size-longer,41,230,1410.1651
+heldd,dense-192,0,222,1489.7451
+heldd,dense-192,1,226,1001.0679
+heldd,dense-192,2,233,924.4623
+heldd,dense-192,3,229,631.4062
+heldd,dense-192,4,262,2898.5057
+heldd,dense-192,5,245,2049.4990
+heldd,dense-192,6,250,969.6610
+heldd,dense-192,7,221,1021.1058
+heldd,dense-192,8,209,1721.8665
+heldd,dense-192,9,202,1611.1426
+heldd,dense-192,10,205,2782.5472
+heldd,dense-192,11,215,1104.9683
+heldd,dense-192,12,195,506.2559
+heldd,dense-192,13,248,985.9378
+heldd,dense-192,14,229,1010.1665
+heldd,dense-192,15,221,945.8183
+heldd,dense-192,16,222,1532.8724
+heldd,dense-192,17,196,1793.8503
+heldd,dense-192,18,255,1257.0524
+heldd,dense-192,19,235,829.3396
+heldd,dense-192,20,239,654.8154
+heldd,dense-192,21,237,919.6860
+heldd,dense-192,22,217,1713.6285
+heldd,dense-192,23,215,1717.1166
+heldd,dense-192,24,250,2191.3362
+heldd,dense-192,25,198,3194.3052
+heldd,dense-192,26,229,745.9307
+heldd,dense-192,27,208,1549.9913
+heldd,dense-192,28,203,2431.2893
+heldd,dense-192,29,227,1591.0510
+heldd,dense-192,30,208,3237.2344
+heldd,dense-192,31,238,1826.0447
+heldd,dense-192,32,216,1178.7932
+heldd,dense-192,33,213,908.0632
+heldd,dense-192,34,207,930.1872
+heldd,dense-192,35,245,1483.6822
+heldd,dense-192,36,241,975.5219
+heldd,dense-192,37,222,1424.8152
+heldd,dense-192,38,211,456.6007
+heldd,dense-192,39,189,1780.9752
+heldd,dense-192,40,209,985.8493
+heldd,dense-192,41,230,1305.6033
+heldd,two-piece-labels,0,222,1200.6254
+heldd,two-piece-labels,1,226,728.4077
+heldd,two-piece-labels,2,233,778.6374
+heldd,two-piece-labels,3,229,631.4406
+heldd,two-piece-labels,4,262,2874.0020
+heldd,two-piece-labels,5,245,1747.4646
+heldd,two-piece-labels,6,250,1248.7478
+heldd,two-piece-labels,7,221,1289.9473
+heldd,two-piece-labels,8,209,1509.7608
+heldd,two-piece-labels,9,202,2046.0240
+heldd,two-piece-labels,10,205,3705.7903
+heldd,two-piece-labels,11,215,925.8253
+heldd,two-piece-labels,12,195,684.4280
+heldd,two-piece-labels,13,248,834.4640
+heldd,two-piece-labels,14,229,980.9763
+heldd,two-piece-labels,15,221,1112.8320
+heldd,two-piece-labels,16,222,1417.0046
+heldd,two-piece-labels,17,196,1862.2007
+heldd,two-piece-labels,18,255,1047.8422
+heldd,two-piece-labels,19,235,827.0638
+heldd,two-piece-labels,20,239,580.7893
+heldd,two-piece-labels,21,237,953.0805
+heldd,two-piece-labels,22,217,1627.7468
+heldd,two-piece-labels,23,215,1925.7400
+heldd,two-piece-labels,24,250,2320.7143
+heldd,two-piece-labels,25,198,2574.5137
+heldd,two-piece-labels,26,229,828.9031
+heldd,two-piece-labels,27,208,1526.8976
+heldd,two-piece-labels,28,203,2149.1182
+heldd,two-piece-labels,29,227,1459.8682
+heldd,two-piece-labels,30,208,4945.6854
+heldd,two-piece-labels,31,238,2100.5986
+heldd,two-piece-labels,32,216,917.7192
+heldd,two-piece-labels,33,213,896.0749
+heldd,two-piece-labels,34,207,1068.5403
+heldd,two-piece-labels,35,245,1261.6546
+heldd,two-piece-labels,36,241,698.4001
+heldd,two-piece-labels,37,222,1292.8224
+heldd,two-piece-labels,38,211,403.2006
+heldd,two-piece-labels,39,189,1388.8094
+heldd,two-piece-labels,40,209,867.3595
+heldd,two-piece-labels,41,230,1732.9495
+heldd,choice-500k,0,222,1294.3954
+heldd,choice-500k,1,226,751.7393
+heldd,choice-500k,2,233,908.9154
+heldd,choice-500k,3,229,576.3563
+heldd,choice-500k,4,262,2625.0298
+heldd,choice-500k,5,245,1830.2950
+heldd,choice-500k,6,250,959.0294
+heldd,choice-500k,7,221,922.5948
+heldd,choice-500k,8,209,1304.3107
+heldd,choice-500k,9,202,1580.4379
+heldd,choice-500k,10,205,2660.1620
+heldd,choice-500k,11,215,877.2747
+heldd,choice-500k,12,195,474.7791
+heldd,choice-500k,13,248,952.2104
+heldd,choice-500k,14,229,973.4100
+heldd,choice-500k,15,221,1105.8211
+heldd,choice-500k,16,222,1510.9661
+heldd,choice-500k,17,196,1909.1094
+heldd,choice-500k,18,255,1039.6661
+heldd,choice-500k,19,235,705.1717
+heldd,choice-500k,20,239,626.4029
+heldd,choice-500k,21,237,961.1101
+heldd,choice-500k,22,217,1697.5195
+heldd,choice-500k,23,215,1847.6422
+heldd,choice-500k,24,250,2604.4868
+heldd,choice-500k,25,198,3529.9294
+heldd,choice-500k,26,229,763.7129
+heldd,choice-500k,27,208,1348.0266
+heldd,choice-500k,28,203,2350.1195
+heldd,choice-500k,29,227,1694.2888
+heldd,choice-500k,30,208,4512.8076
+heldd,choice-500k,31,238,2181.1331
+heldd,choice-500k,32,216,1450.3186
+heldd,choice-500k,33,213,921.7145
+heldd,choice-500k,34,207,890.8567
+heldd,choice-500k,35,245,1483.2727
+heldd,choice-500k,36,241,1456.3328
+heldd,choice-500k,37,222,1360.7302
+heldd,choice-500k,38,211,470.3221
+heldd,choice-500k,39,189,1689.1654
+heldd,choice-500k,40,209,1058.3845
+heldd,choice-500k,41,230,1509.0208
+five-1,run 1,0,222,856.9691
+five-1,run 1,1,240,597.2808
+five-1,run 1,2,223,351.9554
+five-1,run 1,3,229,594.2872
+five-1,run 1,4,180,254.8231
+five-1,run 1,5,189,335.9396
+five-1,run 1,6,215,767.9005
+five-1,run 1,7,241,1224.7766
+five-1,run 1,8,181,530.3355
+five-1,run 1,9,252,702.1664
+five-1,run 1,10,238,1991.4267
+five-1,run 1,11,231,701.8286
+five-1,run 1,12,230,399.8698
+five-1,run 1,13,213,534.1132
+five-1,run 1,14,190,989.0240
+five-1,run 1,15,228,1560.4638
+five-1,run 1,16,205,829.6598
+five-1,run 1,17,228,703.4789
+five-1,run 1,18,219,1190.6906
+five-1,run 1,19,212,1141.5268
+five-1,run 1,20,216,909.1506
+five-1,run 1,21,217,824.3008
+five-1,run 1,22,225,366.6605
+five-1,run 1,23,201,772.9326
+five-1,run 1,24,220,336.1099
+five-1,run 1,25,218,971.0379
+five-1,run 1,26,199,345.8097
+five-1,run 1,27,239,2724.6421
+five-1,run 1,28,220,817.9126
+five-1,run 1,29,194,694.8824
+five-1,run 1,30,223,1458.8368
+five-1,run 1,31,236,382.6262
+five-1,run 1,32,215,1134.9006
+five-1,run 1,33,217,644.3238
+five-1,run 1,34,214,489.6537
+five-1,run 1,35,233,1409.5130
+five-1,run 1,36,231,602.2558
+five-1,run 1,37,217,900.2728
+five-1,run 1,38,254,302.1746
+five-1,run 1,39,224,1154.0289
+five-1,run 1,40,224,865.9766
+five-1,run 1,41,212,512.4296
+five-1,run 1,42,235,637.7305
+five-1,run 1,43,236,785.3890
+five-1,run 1,44,185,764.1879
+five-1,run 1,45,237,399.6680
+five-1,run 1,46,217,619.5467
+five-1,run 1,47,228,653.0337
+five-1,run 1,48,221,826.6702
+five-1,run 1,49,231,363.1852
+five-1,run 1,50,232,413.6733
+five-1,run 1,51,190,629.1537
+five-1,run 1,52,215,1699.0719
+five-1,run 1,53,226,826.5306
+five-1,run 1,54,208,1151.7951
+five-1,run 1,55,236,1211.6714
+five-1,run 1,56,209,1308.2308
+five-1,run 1,57,227,1261.2176
+five-1,run 1,58,219,467.9571
+five-1,run 1,59,196,732.1271
+five-1,run 1,60,194,599.0611
+five-1,run 1,61,224,451.6723
+five-1,run 1,62,241,718.3899
+five-1,run 1,63,250,1304.7693
+five-1,run 1,64,213,788.0732
+five-1,run 1,65,179,631.2778
+five-1,run 1,66,231,488.8608
+five-1,run 1,67,185,678.4428
+five-1,run 1,68,185,899.2860
+five-1,run 1,69,232,709.9456
+five-1,run 1,70,257,1494.9982
+five-1,run 1,71,227,849.2469
+five-1,run 1,72,217,820.4447
+five-1,run 1,73,248,1319.3209
+five-1,run 1,74,238,876.9589
+five-1,run 1,75,223,1169.2090
+five-1,run 1,76,225,1982.0769
+five-1,run 1,77,196,289.5464
+five-1,run 1,78,221,1272.8463
+five-1,run 1,79,209,549.1672
+five-1,run 1,80,240,589.2332
+five-1,run 1,81,205,704.4201
+five-1,run 1,82,171,1107.4143
+five-1,run 1,83,256,959.5252
+five-1,run 1,84,229,637.7528
+five-1,run 1,85,222,4291.2490
+five-1,run 1,86,247,2107.6263
+five-1,run 1,87,226,836.4921
+five-1,run 1,88,239,903.3730
+five-1,run 1,89,218,1103.7429
+five-1,run 1,90,235,1731.9260
+five-1,run 1,91,242,944.6772
+five-1,run 1,92,241,926.4311
+five-1,run 1,93,218,1068.9983
+five-1,run 1,94,231,733.1777
+five-1,run 1,95,221,1957.1158
+five-1,run 1,96,221,1351.3547
+five-1,run 1,97,213,500.2120
+five-1,run 1,98,247,867.4128
+five-1,run 1,99,226,1116.9496
+five-1,run 1,100,220,2260.7592
+five-1,run 1,101,244,669.5261
+five-1,run 1,102,255,1396.2101
+five-1,run 1,103,241,813.4823
+five-1,run 1,104,207,1146.5676
+five-1,run 1,105,248,969.2074
+five-1,run 1,106,221,556.5255
+five-1,run 1,107,215,559.0193
+five-1,run 1,108,216,644.6261
+five-1,run 1,109,225,523.7536
+five-1,run 1,110,227,1261.9023
+five-1,run 1,111,210,1260.2101
+five-1,run 1,112,226,544.3554
+five-1,run 1,113,200,544.5487
+five-1,run 1,114,234,831.7512
+five-1,run 1,115,226,767.9197
+five-1,run 1,116,218,860.5917
+five-1,run 1,117,237,693.2851
+five-1,run 1,118,233,1752.1386
+five-1,run 1,119,222,427.9835
+five-1,run 1,120,183,872.7515
+five-1,run 1,121,204,852.5938
+five-1,run 1,122,238,907.9531
+five-1,run 1,123,231,356.8644
+five-1,run 1,124,204,567.7792
+five-1,run 1,125,194,963.1255
+five-1,run 1,126,222,692.4481
+five-1,run 1,127,216,1600.8529
+five-1,run 1,128,229,664.1052
+five-1,run 1,129,217,1753.8582
+five-1,run 1,130,225,474.3960
+five-1,run 1,131,212,1405.4887
+five-1,run 1,132,233,1388.4137
+five-1,run 1,133,209,490.5860
+five-1,run 1,134,204,1238.5491
+five-1,run 1,135,209,330.6910
+five-1,run 1,136,256,727.8013
+five-1,run 1,137,198,147.7815
+five-1,run 1,138,259,311.1593
+five-1,run 1,139,244,396.5334
+five-1,run 1,140,233,801.8605
+five-1,run 1,141,250,2493.5973
+five-1,run 1,142,235,696.6388
+five-1,run 1,143,222,2451.7400
+five-1,run 1,144,235,488.3092
+five-1,run 1,145,217,1241.1091
+five-1,run 1,146,221,285.4832
+five-1,run 1,147,240,1381.8559
+five-1,run 1,148,215,1323.5808
+five-1,run 1,149,210,1518.4713
+five-1,run 1,150,237,1265.0652
+five-1,run 1,151,223,977.1479
+five-1,run 1,152,229,3636.2581
+five-1,run 1,153,217,3751.2629
+five-1,run 1,154,248,334.6993
+five-1,run 1,155,205,917.5157
+five-1,run 1,156,224,278.1154
+five-1,run 1,157,193,450.4043
+five-1,run 1,158,244,856.6587
+five-1,run 1,159,236,705.9888
+five-1,run 1,160,209,806.3042
+five-1,run 1,161,228,515.7011
+five-1,run 1,162,193,446.6444
+five-1,run 1,163,232,884.6928
+five-1,run 1,164,229,655.0881
+five-1,run 1,165,217,1153.6843
+five-1,run 1,166,238,491.4393
+five-1,run 1,167,212,1878.3407
+five-1,run 1,168,226,1820.0636
+five-1,run 1,169,237,747.3786
+five-1,run 1,170,252,2070.5681
+five-1,run 1,171,221,669.9444
+five-1,run 1,172,230,1105.2203
+five-1,run 1,173,189,1696.5737
+five-1,run 1,174,226,536.1691
+five-1,run 1,175,258,746.2704
+five-1,run 1,176,247,359.5381
+five-1,run 1,177,226,527.8695
+five-1,run 1,178,198,1788.7841
+five-1,run 1,179,180,575.5060
+five-1,same-size-longer,0,222,662.5609
+five-1,same-size-longer,1,240,607.6717
+five-1,same-size-longer,2,223,472.0765
+five-1,same-size-longer,3,229,510.7698
+five-1,same-size-longer,4,180,300.0649
+five-1,same-size-longer,5,189,433.9183
+five-1,same-size-longer,6,215,768.5728
+five-1,same-size-longer,7,241,693.9753
+five-1,same-size-longer,8,181,527.3175
+five-1,same-size-longer,9,252,546.8152
+five-1,same-size-longer,10,238,2359.7308
+five-1,same-size-longer,11,231,335.8207
+five-1,same-size-longer,12,230,556.8268
+five-1,same-size-longer,13,213,505.3356
+five-1,same-size-longer,14,190,833.0334
+five-1,same-size-longer,15,228,1344.2971
+five-1,same-size-longer,16,205,222.9766
+five-1,same-size-longer,17,228,672.0623
+five-1,same-size-longer,18,219,888.3876
+five-1,same-size-longer,19,212,801.6134
+five-1,same-size-longer,20,216,849.5643
+five-1,same-size-longer,21,217,958.3724
+five-1,same-size-longer,22,225,288.6891
+five-1,same-size-longer,23,201,862.9411
+five-1,same-size-longer,24,220,214.5541
+five-1,same-size-longer,25,218,840.2781
+five-1,same-size-longer,26,199,323.5795
+five-1,same-size-longer,27,239,2181.5983
+five-1,same-size-longer,28,220,592.3850
+five-1,same-size-longer,29,194,745.7271
+five-1,same-size-longer,30,223,644.8066
+five-1,same-size-longer,31,236,359.6139
+five-1,same-size-longer,32,215,1149.4821
+five-1,same-size-longer,33,217,1495.4967
+five-1,same-size-longer,34,214,479.8975
+five-1,same-size-longer,35,233,870.1184
+five-1,same-size-longer,36,231,646.3945
+five-1,same-size-longer,37,217,725.8782
+five-1,same-size-longer,38,254,440.1577
+five-1,same-size-longer,39,224,1323.2794
+five-1,same-size-longer,40,224,783.6912
+five-1,same-size-longer,41,212,585.1296
+five-1,same-size-longer,42,235,1599.7064
+five-1,same-size-longer,43,236,739.2946
+five-1,same-size-longer,44,185,1261.8814
+five-1,same-size-longer,45,237,373.7485
+five-1,same-size-longer,46,217,744.4819
+five-1,same-size-longer,47,228,707.7167
+five-1,same-size-longer,48,221,656.1321
+five-1,same-size-longer,49,231,425.3659
+five-1,same-size-longer,50,232,341.5323
+five-1,same-size-longer,51,190,448.1597
+five-1,same-size-longer,52,215,1478.2073
+five-1,same-size-longer,53,226,423.5283
+five-1,same-size-longer,54,208,721.4540
+five-1,same-size-longer,55,236,872.0442
+five-1,same-size-longer,56,209,1196.9906
+five-1,same-size-longer,57,227,970.8090
+five-1,same-size-longer,58,219,593.8526
+five-1,same-size-longer,59,196,985.0177
+five-1,same-size-longer,60,194,599.4321
+five-1,same-size-longer,61,224,393.2298
+five-1,same-size-longer,62,241,568.2624
+five-1,same-size-longer,63,250,1281.2448
+five-1,same-size-longer,64,213,542.0788
+five-1,same-size-longer,65,179,519.3033
+five-1,same-size-longer,66,231,363.9953
+five-1,same-size-longer,67,185,744.1813
+five-1,same-size-longer,68,185,1006.5317
+five-1,same-size-longer,69,232,631.1334
+five-1,same-size-longer,70,257,973.8024
+five-1,same-size-longer,71,227,967.0550
+five-1,same-size-longer,72,217,722.4723
+five-1,same-size-longer,73,248,1211.9975
+five-1,same-size-longer,74,238,837.1515
+five-1,same-size-longer,75,223,1109.3501
+five-1,same-size-longer,76,225,497.2394
+five-1,same-size-longer,77,196,367.4903
+five-1,same-size-longer,78,221,1068.7296
+five-1,same-size-longer,79,209,375.1562
+five-1,same-size-longer,80,240,555.7031
+five-1,same-size-longer,81,205,766.8185
+five-1,same-size-longer,82,171,756.1446
+five-1,same-size-longer,83,256,931.0195
+five-1,same-size-longer,84,229,450.6378
+five-1,same-size-longer,85,222,3176.5127
+five-1,same-size-longer,86,247,1328.4037
+five-1,same-size-longer,87,226,510.7765
+five-1,same-size-longer,88,239,775.3717
+five-1,same-size-longer,89,218,1149.2608
+five-1,same-size-longer,90,235,1446.4548
+five-1,same-size-longer,91,242,741.0618
+five-1,same-size-longer,92,241,694.4043
+five-1,same-size-longer,93,218,1484.5979
+five-1,same-size-longer,94,231,288.6868
+five-1,same-size-longer,95,221,1948.0009
+five-1,same-size-longer,96,221,658.4231
+five-1,same-size-longer,97,213,479.1281
+five-1,same-size-longer,98,247,453.5172
+five-1,same-size-longer,99,226,933.3949
+five-1,same-size-longer,100,220,1394.5184
+five-1,same-size-longer,101,244,419.0613
+five-1,same-size-longer,102,255,968.9777
+five-1,same-size-longer,103,241,780.5783
+five-1,same-size-longer,104,207,818.1779
+five-1,same-size-longer,105,248,366.9823
+five-1,same-size-longer,106,221,502.3263
+five-1,same-size-longer,107,215,428.7254
+five-1,same-size-longer,108,216,755.5526
+five-1,same-size-longer,109,225,331.1942
+five-1,same-size-longer,110,227,1153.6554
+five-1,same-size-longer,111,210,968.7137
+five-1,same-size-longer,112,226,474.0018
+five-1,same-size-longer,113,200,660.0287
+five-1,same-size-longer,114,234,613.7842
+five-1,same-size-longer,115,226,840.8876
+five-1,same-size-longer,116,218,598.2102
+five-1,same-size-longer,117,237,615.5134
+five-1,same-size-longer,118,233,786.0557
+five-1,same-size-longer,119,222,494.5712
+five-1,same-size-longer,120,183,590.8422
+five-1,same-size-longer,121,204,612.1106
+five-1,same-size-longer,122,238,679.2629
+five-1,same-size-longer,123,231,333.4908
+five-1,same-size-longer,124,204,371.2733
+five-1,same-size-longer,125,194,425.5351
+five-1,same-size-longer,126,222,503.7743
+five-1,same-size-longer,127,216,1127.6844
+five-1,same-size-longer,128,229,707.0463
+five-1,same-size-longer,129,217,1231.2647
+five-1,same-size-longer,130,225,567.2767
+five-1,same-size-longer,131,212,470.2134
+five-1,same-size-longer,132,233,1284.8328
+five-1,same-size-longer,133,209,613.3212
+five-1,same-size-longer,134,204,1070.1610
+five-1,same-size-longer,135,209,266.6908
+five-1,same-size-longer,136,256,626.4311
+five-1,same-size-longer,137,198,346.4476
+five-1,same-size-longer,138,259,259.0936
+five-1,same-size-longer,139,244,561.3053
+five-1,same-size-longer,140,233,651.3525
+five-1,same-size-longer,141,250,3210.4750
+five-1,same-size-longer,142,235,613.8912
+five-1,same-size-longer,143,222,2602.3265
+five-1,same-size-longer,144,235,487.4080
+five-1,same-size-longer,145,217,885.8120
+five-1,same-size-longer,146,221,249.4759
+five-1,same-size-longer,147,240,987.5741
+five-1,same-size-longer,148,215,789.5216
+five-1,same-size-longer,149,210,864.8376
+five-1,same-size-longer,150,237,807.4127
+five-1,same-size-longer,151,223,762.1285
+five-1,same-size-longer,152,229,2555.0315
+five-1,same-size-longer,153,217,994.0593
+five-1,same-size-longer,154,248,306.6684
+five-1,same-size-longer,155,205,958.7796
+five-1,same-size-longer,156,224,298.3185
+five-1,same-size-longer,157,193,350.1835
+five-1,same-size-longer,158,244,762.7802
+five-1,same-size-longer,159,236,860.1238
+five-1,same-size-longer,160,209,688.8863
+five-1,same-size-longer,161,228,504.0931
+five-1,same-size-longer,162,193,735.3664
+five-1,same-size-longer,163,232,909.9566
+five-1,same-size-longer,164,229,610.8578
+five-1,same-size-longer,165,217,1243.9721
+five-1,same-size-longer,166,238,610.8040
+five-1,same-size-longer,167,212,1115.2773
+five-1,same-size-longer,168,226,1767.2652
+five-1,same-size-longer,169,237,793.9631
+five-1,same-size-longer,170,252,2047.2450
+five-1,same-size-longer,171,221,664.4619
+five-1,same-size-longer,172,230,735.4314
+five-1,same-size-longer,173,189,1031.5328
+five-1,same-size-longer,174,226,354.0692
+five-1,same-size-longer,175,258,673.7696
+five-1,same-size-longer,176,247,353.8109
+five-1,same-size-longer,177,226,518.7960
+five-1,same-size-longer,178,198,1709.8911
+five-1,same-size-longer,179,180,533.9534
+five-1,dense-192,0,222,596.6277
+five-1,dense-192,1,240,588.3674
+five-1,dense-192,2,223,582.9951
+five-1,dense-192,3,229,510.7698
+five-1,dense-192,4,180,247.0652
+five-1,dense-192,5,189,558.3919
+five-1,dense-192,6,215,1050.4496
+five-1,dense-192,7,241,804.8605
+five-1,dense-192,8,181,788.5537
+five-1,dense-192,9,252,553.6193
+five-1,dense-192,10,238,2456.6375
+five-1,dense-192,11,231,331.7161
+five-1,dense-192,12,230,393.3432
+five-1,dense-192,13,213,520.1676
+five-1,dense-192,14,190,734.9666
+five-1,dense-192,15,228,1223.7495
+five-1,dense-192,16,205,184.0533
+five-1,dense-192,17,228,630.7101
+five-1,dense-192,18,219,973.6313
+five-1,dense-192,19,212,743.3470
+five-1,dense-192,20,216,814.9564
+five-1,dense-192,21,217,710.5120
+five-1,dense-192,22,225,306.5710
+five-1,dense-192,23,201,1100.5953
+five-1,dense-192,24,220,225.1697
+five-1,dense-192,25,218,768.3549
+five-1,dense-192,26,199,313.5846
+five-1,dense-192,27,239,1687.2707
+five-1,dense-192,28,220,320.6041
+five-1,dense-192,29,194,717.6976
+five-1,dense-192,30,223,709.2979
+five-1,dense-192,31,236,386.8260
+five-1,dense-192,32,215,948.6465
+five-1,dense-192,33,217,1505.7340
+five-1,dense-192,34,214,499.3448
+five-1,dense-192,35,233,752.9781
+five-1,dense-192,36,231,624.8262
+five-1,dense-192,37,217,760.0846
+five-1,dense-192,38,254,293.8373
+five-1,dense-192,39,224,1332.1664
+five-1,dense-192,40,224,905.9849
+five-1,dense-192,41,212,614.5021
+five-1,dense-192,42,235,1588.4983
+five-1,dense-192,43,236,886.7250
+five-1,dense-192,44,185,993.5317
+five-1,dense-192,45,237,407.8149
+five-1,dense-192,46,217,713.4495
+five-1,dense-192,47,228,657.6784
+five-1,dense-192,48,221,624.9803
+five-1,dense-192,49,231,265.9577
+five-1,dense-192,50,232,367.1458
+five-1,dense-192,51,190,437.4166
+five-1,dense-192,52,215,1265.4433
+five-1,dense-192,53,226,548.5493
+five-1,dense-192,54,208,772.4562
+five-1,dense-192,55,236,1001.8696
+five-1,dense-192,56,209,1232.1659
+five-1,dense-192,57,227,1240.3341
+five-1,dense-192,58,219,632.4013
+five-1,dense-192,59,196,863.6345
+five-1,dense-192,60,194,602.5496
+five-1,dense-192,61,224,451.2055
+five-1,dense-192,62,241,459.9887
+five-1,dense-192,63,250,1308.8570
+five-1,dense-192,64,213,681.0769
+five-1,dense-192,65,179,537.4060
+five-1,dense-192,66,231,374.6355
+five-1,dense-192,67,185,1010.8403
+five-1,dense-192,68,185,1014.5428
+five-1,dense-192,69,232,575.3812
+five-1,dense-192,70,257,1245.3273
+five-1,dense-192,71,227,1078.6244
+five-1,dense-192,72,217,810.5060
+five-1,dense-192,73,248,1289.1346
+five-1,dense-192,74,238,822.5159
+five-1,dense-192,75,223,1162.4849
+five-1,dense-192,76,225,591.9788
+five-1,dense-192,77,196,398.8451
+five-1,dense-192,78,221,1172.9163
+five-1,dense-192,79,209,475.9259
+five-1,dense-192,80,240,562.2777
+five-1,dense-192,81,205,771.0080
+five-1,dense-192,82,171,721.1846
+five-1,dense-192,83,256,981.6184
+five-1,dense-192,84,229,494.3118
+five-1,dense-192,85,222,3057.3080
+five-1,dense-192,86,247,1488.5349
+five-1,dense-192,87,226,470.4037
+five-1,dense-192,88,239,719.5078
+five-1,dense-192,89,218,1061.1337
+five-1,dense-192,90,235,1445.9903
+five-1,dense-192,91,242,775.3722
+five-1,dense-192,92,241,848.6904
+five-1,dense-192,93,218,1257.0069
+five-1,dense-192,94,231,336.6165
+five-1,dense-192,95,221,1699.4295
+five-1,dense-192,96,221,902.2237
+five-1,dense-192,97,213,509.3186
+five-1,dense-192,98,247,428.3540
+five-1,dense-192,99,226,994.6709
+five-1,dense-192,100,220,1617.6391
+five-1,dense-192,101,244,708.6821
+five-1,dense-192,102,255,1217.5891
+five-1,dense-192,103,241,733.5071
+five-1,dense-192,104,207,942.3521
+five-1,dense-192,105,248,334.6289
+five-1,dense-192,106,221,370.3458
+five-1,dense-192,107,215,587.3824
+five-1,dense-192,108,216,636.3717
+five-1,dense-192,109,225,591.3346
+five-1,dense-192,110,227,1456.1275
+five-1,dense-192,111,210,1127.1662
+five-1,dense-192,112,226,737.3265
+five-1,dense-192,113,200,489.0969
+five-1,dense-192,114,234,645.3914
+five-1,dense-192,115,226,858.2388
+five-1,dense-192,116,218,406.0348
+five-1,dense-192,117,237,604.4052
+five-1,dense-192,118,233,700.8926
+five-1,dense-192,119,222,378.5169
+five-1,dense-192,120,183,571.1432
+five-1,dense-192,121,204,505.5800
+five-1,dense-192,122,238,685.6244
+five-1,dense-192,123,231,327.6553
+five-1,dense-192,124,204,526.8958
+five-1,dense-192,125,194,644.8362
+five-1,dense-192,126,222,484.7018
+five-1,dense-192,127,216,1214.3849
+five-1,dense-192,128,229,750.9363
+five-1,dense-192,129,217,1693.3479
+five-1,dense-192,130,225,595.9795
+five-1,dense-192,131,212,1063.4868
+five-1,dense-192,132,233,1013.9283
+five-1,dense-192,133,209,776.7208
+five-1,dense-192,134,204,951.4860
+five-1,dense-192,135,209,250.8617
+five-1,dense-192,136,256,641.5859
+five-1,dense-192,137,198,295.8975
+five-1,dense-192,138,259,302.7236
+five-1,dense-192,139,244,402.1480
+five-1,dense-192,140,233,647.5874
+five-1,dense-192,141,250,1920.4936
+five-1,dense-192,142,235,652.7454
+five-1,dense-192,143,222,3878.5753
+five-1,dense-192,144,235,347.3617
+five-1,dense-192,145,217,860.6913
+five-1,dense-192,146,221,329.9813
+five-1,dense-192,147,240,1171.9892
+five-1,dense-192,148,215,1057.7535
+five-1,dense-192,149,210,1029.5429
+five-1,dense-192,150,237,1223.3785
+five-1,dense-192,151,223,704.5255
+five-1,dense-192,152,229,2518.4448
+five-1,dense-192,153,217,987.9745
+five-1,dense-192,154,248,259.0247
+five-1,dense-192,155,205,909.4400
+five-1,dense-192,156,224,247.7530
+five-1,dense-192,157,193,350.1835
+five-1,dense-192,158,244,731.4579
+five-1,dense-192,159,236,876.0548
+five-1,dense-192,160,209,719.3260
+five-1,dense-192,161,228,439.9699
+five-1,dense-192,162,193,541.3643
+five-1,dense-192,163,232,886.1348
+five-1,dense-192,164,229,815.6407
+five-1,dense-192,165,217,1199.5957
+five-1,dense-192,166,238,519.1425
+five-1,dense-192,167,212,1703.4016
+five-1,dense-192,168,226,1765.8533
+five-1,dense-192,169,237,667.6754
+five-1,dense-192,170,252,1973.8932
+five-1,dense-192,171,221,593.7092
+five-1,dense-192,172,230,770.8854
+five-1,dense-192,173,189,1207.8179
+five-1,dense-192,174,226,354.0692
+five-1,dense-192,175,258,756.8084
+five-1,dense-192,176,247,383.1745
+five-1,dense-192,177,226,517.9666
+five-1,dense-192,178,198,1715.3958
+five-1,dense-192,179,180,389.1938
+five-1,choice-500k,0,222,604.5076
+five-1,choice-500k,1,240,599.9183
+five-1,choice-500k,2,223,518.6749
+five-1,choice-500k,3,229,510.7698
+five-1,choice-500k,4,180,162.5663
+five-1,choice-500k,5,189,483.4089
+five-1,choice-500k,6,215,795.7013
+five-1,choice-500k,7,241,813.6945
+five-1,choice-500k,8,181,788.5537
+five-1,choice-500k,9,252,762.4786
+five-1,choice-500k,10,238,1791.2856
+five-1,choice-500k,11,231,384.5048
+five-1,choice-500k,12,230,375.4218
+five-1,choice-500k,13,213,487.8962
+five-1,choice-500k,14,190,821.3958
+five-1,choice-500k,15,228,1160.3083
+five-1,choice-500k,16,205,367.8597
+five-1,choice-500k,17,228,661.4147
+five-1,choice-500k,18,219,884.8734
+five-1,choice-500k,19,212,696.0352
+five-1,choice-500k,20,216,886.2364
+five-1,choice-500k,21,217,926.4893
+five-1,choice-500k,22,225,321.5475
+five-1,choice-500k,23,201,948.0461
+five-1,choice-500k,24,220,240.5753
+five-1,choice-500k,25,218,763.9318
+five-1,choice-500k,26,199,371.3443
+five-1,choice-500k,27,239,1661.4164
+five-1,choice-500k,28,220,784.1495
+five-1,choice-500k,29,194,850.8697
+five-1,choice-500k,30,223,940.3589
+five-1,choice-500k,31,236,450.9761
+five-1,choice-500k,32,215,593.9680
+five-1,choice-500k,33,217,1626.8516
+five-1,choice-500k,34,214,471.9114
+five-1,choice-500k,35,233,783.3792
+five-1,choice-500k,36,231,633.3859
+five-1,choice-500k,37,217,710.4011
+five-1,choice-500k,38,254,236.3966
+five-1,choice-500k,39,224,977.5080
+five-1,choice-500k,40,224,938.2730
+five-1,choice-500k,41,212,635.7659
+five-1,choice-500k,42,235,686.5823
+five-1,choice-500k,43,236,819.0415
+five-1,choice-500k,44,185,1058.0302
+five-1,choice-500k,45,237,390.6877
+five-1,choice-500k,46,217,835.8001
+five-1,choice-500k,47,228,609.8599
+five-1,choice-500k,48,221,682.3805
+five-1,choice-500k,49,231,551.5425
+five-1,choice-500k,50,232,536.7296
+five-1,choice-500k,51,190,461.9823
+five-1,choice-500k,52,215,1586.6823
+five-1,choice-500k,53,226,725.8889
+five-1,choice-500k,54,208,808.1780
+five-1,choice-500k,55,236,1054.8475
+five-1,choice-500k,56,209,948.7865
+five-1,choice-500k,57,227,1092.5394
+five-1,choice-500k,58,219,702.5226
+five-1,choice-500k,59,196,1010.5976
+five-1,choice-500k,60,194,753.3246
+five-1,choice-500k,61,224,343.5051
+five-1,choice-500k,62,241,493.3540
+five-1,choice-500k,63,250,1512.7730
+five-1,choice-500k,64,213,706.7407
+five-1,choice-500k,65,179,662.7798
+five-1,choice-500k,66,231,301.1508
+five-1,choice-500k,67,185,1054.3467
+five-1,choice-500k,68,185,996.0403
+five-1,choice-500k,69,232,595.7617
+five-1,choice-500k,70,257,1213.4464
+five-1,choice-500k,71,227,812.8167
+five-1,choice-500k,72,217,770.2475
+five-1,choice-500k,73,248,1317.1880
+five-1,choice-500k,74,238,871.6024
+five-1,choice-500k,75,223,1040.9158
+five-1,choice-500k,76,225,486.7452
+five-1,choice-500k,77,196,270.4719
+five-1,choice-500k,78,221,889.3535
+five-1,choice-500k,79,209,580.5172
+five-1,choice-500k,80,240,585.2721
+five-1,choice-500k,81,205,929.8148
+five-1,choice-500k,82,171,950.3050
+five-1,choice-500k,83,256,905.6435
+five-1,choice-500k,84,229,501.5974
+five-1,choice-500k,85,222,2473.1085
+five-1,choice-500k,86,247,1584.2593
+five-1,choice-500k,87,226,508.1115
+five-1,choice-500k,88,239,755.3903
+five-1,choice-500k,89,218,1052.7428
+five-1,choice-500k,90,235,1503.5771
+five-1,choice-500k,91,242,779.6342
+five-1,choice-500k,92,241,593.2295
+five-1,choice-500k,93,218,1334.4545
+five-1,choice-500k,94,231,364.1758
+five-1,choice-500k,95,221,1866.0269
+five-1,choice-500k,96,221,688.1052
+five-1,choice-500k,97,213,465.8363
+five-1,choice-500k,98,247,446.0747
+five-1,choice-500k,99,226,960.5527
+five-1,choice-500k,100,220,1950.0435
+five-1,choice-500k,101,244,562.1175
+five-1,choice-500k,102,255,1392.1036
+five-1,choice-500k,103,241,789.9358
+five-1,choice-500k,104,207,699.9528
+five-1,choice-500k,105,248,291.8013
+five-1,choice-500k,106,221,427.1469
+five-1,choice-500k,107,215,425.4562
+five-1,choice-500k,108,216,667.2474
+five-1,choice-500k,109,225,422.4408
+five-1,choice-500k,110,227,1127.8305
+five-1,choice-500k,111,210,858.5815
+five-1,choice-500k,112,226,894.9246
+five-1,choice-500k,113,200,365.1969
+five-1,choice-500k,114,234,673.9729
+five-1,choice-500k,115,226,1019.9273
+five-1,choice-500k,116,218,392.2654
+five-1,choice-500k,117,237,805.2366
+five-1,choice-500k,118,233,1232.5558
+five-1,choice-500k,119,222,485.9691
+five-1,choice-500k,120,183,899.8432
+five-1,choice-500k,121,204,482.9020
+five-1,choice-500k,122,238,633.0435
+five-1,choice-500k,123,231,320.9319
+five-1,choice-500k,124,204,490.5617
+five-1,choice-500k,125,194,569.4624
+five-1,choice-500k,126,222,549.3524
+five-1,choice-500k,127,216,1380.1556
+five-1,choice-500k,128,229,853.0338
+five-1,choice-500k,129,217,1472.7913
+five-1,choice-500k,130,225,548.7554
+five-1,choice-500k,131,212,614.1298
+five-1,choice-500k,132,233,1613.3612
+five-1,choice-500k,133,209,1006.6007
+five-1,choice-500k,134,204,1052.9045
+five-1,choice-500k,135,209,276.1916
+five-1,choice-500k,136,256,648.1051
+five-1,choice-500k,137,198,215.5329
+five-1,choice-500k,138,259,360.5641
+five-1,choice-500k,139,244,252.6859
+five-1,choice-500k,140,233,815.9138
+five-1,choice-500k,141,250,2920.4135
+five-1,choice-500k,142,235,630.9629
+five-1,choice-500k,143,222,3882.7807
+five-1,choice-500k,144,235,403.7172
+five-1,choice-500k,145,217,830.1141
+five-1,choice-500k,146,221,451.3341
+five-1,choice-500k,147,240,1077.8327
+five-1,choice-500k,148,215,979.1609
+five-1,choice-500k,149,210,1048.5378
+five-1,choice-500k,150,237,859.4140
+five-1,choice-500k,151,223,793.6697
+five-1,choice-500k,152,229,3284.7602
+five-1,choice-500k,153,217,3142.0863
+five-1,choice-500k,154,248,297.6586
+five-1,choice-500k,155,205,967.1965
+five-1,choice-500k,156,224,371.0629
+five-1,choice-500k,157,193,420.6904
+five-1,choice-500k,158,244,725.1706
+five-1,choice-500k,159,236,961.9990
+five-1,choice-500k,160,209,686.1355
+five-1,choice-500k,161,228,481.9468
+five-1,choice-500k,162,193,550.8152
+five-1,choice-500k,163,232,861.6604
+five-1,choice-500k,164,229,986.0836
+five-1,choice-500k,165,217,1517.5040
+five-1,choice-500k,166,238,521.3817
+five-1,choice-500k,167,212,1646.1043
+five-1,choice-500k,168,226,1907.6084
+five-1,choice-500k,169,237,795.3514
+five-1,choice-500k,170,252,2142.1585
+five-1,choice-500k,171,221,662.2507
+five-1,choice-500k,172,230,871.4342
+five-1,choice-500k,173,189,1169.9779
+five-1,choice-500k,174,226,351.1472
+five-1,choice-500k,175,258,1026.6679
+five-1,choice-500k,176,247,595.1458
+five-1,choice-500k,177,226,458.8166
+five-1,choice-500k,178,198,1442.4784
+five-1,choice-500k,179,180,565.7504
+deep-1,run 1,0,222,1148.5229
+deep-1,run 1,1,240,1707.3437
+deep-1,run 1,2,223,847.4222
+deep-1,run 1,3,229,2317.6700
+deep-1,run 1,4,180,1643.1664
+deep-1,run 1,5,189,1088.6012
+deep-1,run 1,6,215,634.5036
+deep-1,run 1,7,241,1667.6641
+deep-1,run 1,8,181,641.5413
+deep-1,run 1,9,252,2168.7667
+deep-1,run 1,10,238,2009.2487
+deep-1,run 1,11,231,1428.8979
+deep-1,run 1,12,230,2242.0051
+deep-1,run 1,13,213,1928.6956
+deep-1,run 1,14,190,6058.0729
+deep-1,run 1,15,228,3789.3637
+deep-1,run 1,16,205,821.7638
+deep-1,run 1,17,228,838.4479
+deep-1,run 1,18,219,1374.7118
+deep-1,run 1,19,212,2015.2098
+deep-1,run 1,20,216,1387.4333
+deep-1,run 1,21,217,1607.8329
+deep-1,run 1,22,225,1356.7668
+deep-1,run 1,23,201,1734.2819
+deep-1,run 1,24,220,1744.2664
+deep-1,run 1,25,218,1205.3252
+deep-1,run 1,26,199,865.1628
+deep-1,run 1,27,239,2233.7486
+deep-1,run 1,28,220,13442.3848
+deep-1,run 1,29,194,1248.3079
+deep-1,run 1,30,223,843.7043
+deep-1,run 1,31,236,979.7652
+deep-1,run 1,32,215,3890.2680
+deep-1,run 1,33,217,842.0808
+deep-1,run 1,34,214,1228.7361
+deep-1,run 1,35,233,1293.5234
+deep-1,run 1,36,231,2235.0594
+deep-1,run 1,37,217,1354.9860
+deep-1,run 1,38,254,1340.5170
+deep-1,run 1,39,224,3095.1068
+deep-1,run 1,40,224,540.3258
+deep-1,run 1,41,212,896.3857
+deep-1,run 1,42,235,1386.7150
+deep-1,run 1,43,236,1026.2116
+deep-1,run 1,44,185,3107.4578
+deep-1,run 1,45,237,1213.0580
+deep-1,run 1,46,217,556.9797
+deep-1,run 1,47,228,3247.3235
+deep-1,run 1,48,221,1168.6061
+deep-1,run 1,49,231,6440.8290
+deep-1,run 1,50,232,1052.3638
+deep-1,run 1,51,190,1194.6483
+deep-1,run 1,52,215,1936.5116
+deep-1,run 1,53,226,2294.8503
+deep-1,run 1,54,208,1103.4954
+deep-1,run 1,55,236,3714.3803
+deep-1,run 1,56,209,2622.3109
+deep-1,run 1,57,227,808.4733
+deep-1,run 1,58,219,745.2009
+deep-1,run 1,59,196,1819.7386
+deep-1,run 1,60,194,1196.8350
+deep-1,run 1,61,224,1728.6263
+deep-1,run 1,62,241,1293.1697
+deep-1,run 1,63,250,2085.1967
+deep-1,run 1,64,213,1580.2508
+deep-1,run 1,65,179,1357.7176
+deep-1,run 1,66,231,740.6330
+deep-1,run 1,67,185,3412.9690
+deep-1,run 1,68,185,1009.4389
+deep-1,run 1,69,232,1690.4633
+deep-1,run 1,70,257,2070.3408
+deep-1,run 1,71,227,1177.5347
+deep-1,run 1,72,217,2980.4494
+deep-1,run 1,73,248,948.6017
+deep-1,run 1,74,238,1822.6011
+deep-1,run 1,75,223,1629.7033
+deep-1,run 1,76,225,2621.5656
+deep-1,run 1,77,196,1659.1516
+deep-1,run 1,78,221,704.4138
+deep-1,run 1,79,209,1358.2382
+deep-1,run 1,80,240,1255.6747
+deep-1,run 1,81,205,1382.7915
+deep-1,run 1,82,171,2377.7038
+deep-1,run 1,83,256,2451.5154
+deep-1,run 1,84,229,1925.5506
+deep-1,run 1,85,222,1023.5938
+deep-1,run 1,86,247,1707.2890
+deep-1,run 1,87,226,1189.9016
+deep-1,run 1,88,239,1168.0061
+deep-1,run 1,89,218,1653.5237
+deep-1,run 1,90,235,2011.0260
+deep-1,run 1,91,242,2211.6921
+deep-1,run 1,92,241,1609.3588
+deep-1,run 1,93,218,1305.2175
+deep-1,run 1,94,231,3243.1314
+deep-1,run 1,95,221,2181.6607
+deep-1,run 1,96,221,2073.3576
+deep-1,run 1,97,213,1604.6009
+deep-1,run 1,98,247,2353.3705
+deep-1,run 1,99,226,1416.9811
+deep-1,run 1,100,220,1983.8096
+deep-1,run 1,101,244,1599.7519
+deep-1,run 1,102,255,2419.5166
+deep-1,run 1,103,241,2029.5376
+deep-1,run 1,104,207,1664.8308
+deep-1,run 1,105,248,1030.2078
+deep-1,run 1,106,221,888.8687
+deep-1,run 1,107,215,1533.8554
+deep-1,run 1,108,216,1525.8484
+deep-1,run 1,109,225,1391.5786
+deep-1,run 1,110,227,1874.9602
+deep-1,run 1,111,210,2579.4320
+deep-1,run 1,112,226,936.9804
+deep-1,run 1,113,200,686.1823
+deep-1,run 1,114,234,1030.3486
+deep-1,run 1,115,226,3270.2497
+deep-1,run 1,116,218,1827.3356
+deep-1,run 1,117,237,1530.2389
+deep-1,run 1,118,233,2340.5744
+deep-1,run 1,119,222,2644.6801
+deep-1,run 1,120,183,1948.0968
+deep-1,run 1,121,204,1129.5640
+deep-1,run 1,122,238,1211.2161
+deep-1,run 1,123,231,1098.3846
+deep-1,run 1,124,204,1007.5183
+deep-1,run 1,125,194,1552.2347
+deep-1,run 1,126,222,1422.6300
+deep-1,run 1,127,216,2619.1072
+deep-1,run 1,128,229,970.1459
+deep-1,run 1,129,217,1715.8783
+deep-1,run 1,130,225,1332.6136
+deep-1,run 1,131,212,1869.2200
+deep-1,run 1,132,233,1300.1661
+deep-1,run 1,133,209,1121.2319
+deep-1,run 1,134,204,1356.5192
+deep-1,run 1,135,209,826.5484
+deep-1,run 1,136,256,1200.5045
+deep-1,run 1,137,198,1499.6937
+deep-1,run 1,138,259,2089.0479
+deep-1,run 1,139,244,1002.0009
+deep-1,run 1,140,233,2490.9312
+deep-1,run 1,141,250,6152.2254
+deep-1,run 1,142,235,582.6406
+deep-1,run 1,143,222,1142.9777
+deep-1,run 1,144,235,726.2259
+deep-1,run 1,145,217,1673.5058
+deep-1,run 1,146,221,2444.3436
+deep-1,run 1,147,240,2227.7350
+deep-1,run 1,148,215,1829.2830
+deep-1,run 1,149,210,2321.4581
+deep-1,run 1,150,237,2084.3347
+deep-1,run 1,151,223,1577.1458
+deep-1,run 1,152,229,605.9010
+deep-1,run 1,153,217,2180.4705
+deep-1,run 1,154,248,1475.9531
+deep-1,run 1,155,205,3466.5244
+deep-1,run 1,156,224,1285.7718
+deep-1,run 1,157,193,787.1086
+deep-1,run 1,158,244,1778.9347
+deep-1,run 1,159,236,1902.5830
+deep-1,run 1,160,209,2404.7400
+deep-1,run 1,161,228,1252.5229
+deep-1,run 1,162,193,1695.9294
+deep-1,run 1,163,232,752.7977
+deep-1,run 1,164,229,2451.4196
+deep-1,run 1,165,217,1042.5829
+deep-1,run 1,166,238,1708.7952
+deep-1,run 1,167,212,471.5135
+deep-1,run 1,168,226,748.0986
+deep-1,run 1,169,237,1036.4177
+deep-1,run 1,170,252,756.9230
+deep-1,run 1,171,221,1024.1976
+deep-1,run 1,172,230,2907.3071
+deep-1,run 1,173,189,3570.8911
+deep-1,run 1,174,226,1644.2911
+deep-1,run 1,175,258,1275.7006
+deep-1,run 1,176,247,1690.1282
+deep-1,run 1,177,226,1839.7386
+deep-1,run 1,178,198,841.6131
+deep-1,run 1,179,180,633.4105
+deep-1,same-size-longer,0,222,987.3655
+deep-1,same-size-longer,1,240,1541.1511
+deep-1,same-size-longer,2,223,1008.3493
+deep-1,same-size-longer,3,229,1861.7933
+deep-1,same-size-longer,4,180,1789.3543
+deep-1,same-size-longer,5,189,717.3395
+deep-1,same-size-longer,6,215,595.8468
+deep-1,same-size-longer,7,241,1856.7414
+deep-1,same-size-longer,8,181,523.8042
+deep-1,same-size-longer,9,252,2462.7997
+deep-1,same-size-longer,10,238,1201.7759
+deep-1,same-size-longer,11,231,1826.8604
+deep-1,same-size-longer,12,230,2167.7799
+deep-1,same-size-longer,13,213,1101.5345
+deep-1,same-size-longer,14,190,6461.5335
+deep-1,same-size-longer,15,228,4259.2074
+deep-1,same-size-longer,16,205,1132.4880
+deep-1,same-size-longer,17,228,915.8426
+deep-1,same-size-longer,18,219,1085.6491
+deep-1,same-size-longer,19,212,1629.9118
+deep-1,same-size-longer,20,216,1525.8029
+deep-1,same-size-longer,21,217,1324.9599
+deep-1,same-size-longer,22,225,1286.9500
+deep-1,same-size-longer,23,201,691.8306
+deep-1,same-size-longer,24,220,953.2810
+deep-1,same-size-longer,25,218,1284.8154
+deep-1,same-size-longer,26,199,612.4320
+deep-1,same-size-longer,27,239,1900.5796
+deep-1,same-size-longer,28,220,6802.2142
+deep-1,same-size-longer,29,194,1454.2890
+deep-1,same-size-longer,30,223,1032.4335
+deep-1,same-size-longer,31,236,922.5066
+deep-1,same-size-longer,32,215,1632.9780
+deep-1,same-size-longer,33,217,896.1031
+deep-1,same-size-longer,34,214,1085.5164
+deep-1,same-size-longer,35,233,1221.5391
+deep-1,same-size-longer,36,231,2459.1169
+deep-1,same-size-longer,37,217,1635.6567
+deep-1,same-size-longer,38,254,1259.8374
+deep-1,same-size-longer,39,224,1963.0872
+deep-1,same-size-longer,40,224,632.2686
+deep-1,same-size-longer,41,212,713.6016
+deep-1,same-size-longer,42,235,2547.2168
+deep-1,same-size-longer,43,236,966.0002
+deep-1,same-size-longer,44,185,1886.7742
+deep-1,same-size-longer,45,237,1018.4322
+deep-1,same-size-longer,46,217,512.2099
+deep-1,same-size-longer,47,228,2678.7388
+deep-1,same-size-longer,48,221,1032.7340
+deep-1,same-size-longer,49,231,3819.4885
+deep-1,same-size-longer,50,232,768.5144
+deep-1,same-size-longer,51,190,916.4650
+deep-1,same-size-longer,52,215,1561.0664
+deep-1,same-size-longer,53,226,2170.5968
+deep-1,same-size-longer,54,208,1120.7052
+deep-1,same-size-longer,55,236,3637.0040
+deep-1,same-size-longer,56,209,2170.4071
+deep-1,same-size-longer,57,227,570.3277
+deep-1,same-size-longer,58,219,729.1352
+deep-1,same-size-longer,59,196,1515.5861
+deep-1,same-size-longer,60,194,1252.4968
+deep-1,same-size-longer,61,224,1496.6395
+deep-1,same-size-longer,62,241,1209.8935
+deep-1,same-size-longer,63,250,1828.5730
+deep-1,same-size-longer,64,213,1463.3869
+deep-1,same-size-longer,65,179,918.7733
+deep-1,same-size-longer,66,231,1161.9608
+deep-1,same-size-longer,67,185,2504.4948
+deep-1,same-size-longer,68,185,906.6396
+deep-1,same-size-longer,69,232,1483.2985
+deep-1,same-size-longer,70,257,1631.9489
+deep-1,same-size-longer,71,227,828.8333
+deep-1,same-size-longer,72,217,2903.8713
+deep-1,same-size-longer,73,248,725.9645
+deep-1,same-size-longer,74,238,1856.2236
+deep-1,same-size-longer,75,223,1336.9695
+deep-1,same-size-longer,76,225,1491.8713
+deep-1,same-size-longer,77,196,1406.8198
+deep-1,same-size-longer,78,221,420.5792
+deep-1,same-size-longer,79,209,993.2837
+deep-1,same-size-longer,80,240,891.2531
+deep-1,same-size-longer,81,205,1214.8633
+deep-1,same-size-longer,82,171,1993.1866
+deep-1,same-size-longer,83,256,2472.1434
+deep-1,same-size-longer,84,229,1722.6943
+deep-1,same-size-longer,85,222,1000.5425
+deep-1,same-size-longer,86,247,1558.3356
+deep-1,same-size-longer,87,226,769.3934
+deep-1,same-size-longer,88,239,935.9382
+deep-1,same-size-longer,89,218,1630.1864
+deep-1,same-size-longer,90,235,1808.8462
+deep-1,same-size-longer,91,242,1146.0739
+deep-1,same-size-longer,92,241,1392.7001
+deep-1,same-size-longer,93,218,1230.2498
+deep-1,same-size-longer,94,231,2330.2140
+deep-1,same-size-longer,95,221,1740.0793
+deep-1,same-size-longer,96,221,2145.9975
+deep-1,same-size-longer,97,213,1501.6618
+deep-1,same-size-longer,98,247,1529.8064
+deep-1,same-size-longer,99,226,1108.4148
+deep-1,same-size-longer,100,220,1708.0047
+deep-1,same-size-longer,101,244,1204.7390
+deep-1,same-size-longer,102,255,2303.0681
+deep-1,same-size-longer,103,241,1860.0875
+deep-1,same-size-longer,104,207,1426.6001
+deep-1,same-size-longer,105,248,873.4263
+deep-1,same-size-longer,106,221,640.9401
+deep-1,same-size-longer,107,215,1682.6305
+deep-1,same-size-longer,108,216,1020.6058
+deep-1,same-size-longer,109,225,773.2924
+deep-1,same-size-longer,110,227,1591.9731
+deep-1,same-size-longer,111,210,2548.0068
+deep-1,same-size-longer,112,226,672.4557
+deep-1,same-size-longer,113,200,653.5090
+deep-1,same-size-longer,114,234,937.8034
+deep-1,same-size-longer,115,226,3021.5040
+deep-1,same-size-longer,116,218,1696.9206
+deep-1,same-size-longer,117,237,1349.4126
+deep-1,same-size-longer,118,233,2613.3116
+deep-1,same-size-longer,119,222,1362.7958
+deep-1,same-size-longer,120,183,1755.3767
+deep-1,same-size-longer,121,204,990.9419
+deep-1,same-size-longer,122,238,978.7035
+deep-1,same-size-longer,123,231,1055.9163
+deep-1,same-size-longer,124,204,862.2518
+deep-1,same-size-longer,125,194,1382.6893
+deep-1,same-size-longer,126,222,1183.6794
+deep-1,same-size-longer,127,216,2058.9021
+deep-1,same-size-longer,128,229,1015.5479
+deep-1,same-size-longer,129,217,1033.5749
+deep-1,same-size-longer,130,225,1138.4660
+deep-1,same-size-longer,131,212,1905.7169
+deep-1,same-size-longer,132,233,1326.2390
+deep-1,same-size-longer,133,209,1200.4257
+deep-1,same-size-longer,134,204,882.4956
+deep-1,same-size-longer,135,209,714.0306
+deep-1,same-size-longer,136,256,859.8577
+deep-1,same-size-longer,137,198,1496.7963
+deep-1,same-size-longer,138,259,1535.7551
+deep-1,same-size-longer,139,244,1074.4586
+deep-1,same-size-longer,140,233,2263.2697
+deep-1,same-size-longer,141,250,5978.3876
+deep-1,same-size-longer,142,235,471.1469
+deep-1,same-size-longer,143,222,1183.1277
+deep-1,same-size-longer,144,235,666.0445
+deep-1,same-size-longer,145,217,4524.2195
+deep-1,same-size-longer,146,221,2049.0782
+deep-1,same-size-longer,147,240,1642.4518
+deep-1,same-size-longer,148,215,1300.5295
+deep-1,same-size-longer,149,210,1322.0768
+deep-1,same-size-longer,150,237,1524.3365
+deep-1,same-size-longer,151,223,1235.7109
+deep-1,same-size-longer,152,229,637.0107
+deep-1,same-size-longer,153,217,1370.0085
+deep-1,same-size-longer,154,248,1333.1999
+deep-1,same-size-longer,155,205,2521.5363
+deep-1,same-size-longer,156,224,988.2696
+deep-1,same-size-longer,157,193,765.5369
+deep-1,same-size-longer,158,244,1480.5982
+deep-1,same-size-longer,159,236,2182.1888
+deep-1,same-size-longer,160,209,2265.8153
+deep-1,same-size-longer,161,228,1230.7578
+deep-1,same-size-longer,162,193,1576.4683
+deep-1,same-size-longer,163,232,588.7733
+deep-1,same-size-longer,164,229,1581.1755
+deep-1,same-size-longer,165,217,1107.2111
+deep-1,same-size-longer,166,238,1064.5351
+deep-1,same-size-longer,167,212,491.0767
+deep-1,same-size-longer,168,226,557.8981
+deep-1,same-size-longer,169,237,737.1271
+deep-1,same-size-longer,170,252,828.7995
+deep-1,same-size-longer,171,221,1174.4777
+deep-1,same-size-longer,172,230,2527.8737
+deep-1,same-size-longer,173,189,1427.3216
+deep-1,same-size-longer,174,226,1765.3017
+deep-1,same-size-longer,175,258,1142.2091
+deep-1,same-size-longer,176,247,1637.6699
+deep-1,same-size-longer,177,226,1734.1349
+deep-1,same-size-longer,178,198,992.7082
+deep-1,same-size-longer,179,180,560.4382
+deep-1,two-piece-labels,0,222,833.6411
+deep-1,two-piece-labels,1,240,1064.4641
+deep-1,two-piece-labels,2,223,789.8901
+deep-1,two-piece-labels,3,229,1665.1523
+deep-1,two-piece-labels,4,180,1764.2545
+deep-1,two-piece-labels,5,189,528.1029
+deep-1,two-piece-labels,6,215,663.1261
+deep-1,two-piece-labels,7,241,1562.6369
+deep-1,two-piece-labels,8,181,563.6275
+deep-1,two-piece-labels,9,252,1900.3605
+deep-1,two-piece-labels,10,238,1700.0382
+deep-1,two-piece-labels,11,231,1001.5650
+deep-1,two-piece-labels,12,230,1451.0577
+deep-1,two-piece-labels,13,213,1007.7206
+deep-1,two-piece-labels,14,190,4740.3051
+deep-1,two-piece-labels,15,228,2627.6084
+deep-1,two-piece-labels,16,205,665.8609
+deep-1,two-piece-labels,17,228,795.4994
+deep-1,two-piece-labels,18,219,910.5589
+deep-1,two-piece-labels,19,212,1442.9846
+deep-1,two-piece-labels,20,216,1469.2614
+deep-1,two-piece-labels,21,217,921.5241
+deep-1,two-piece-labels,22,225,1087.9169
+deep-1,two-piece-labels,23,201,702.9040
+deep-1,two-piece-labels,24,220,880.7451
+deep-1,two-piece-labels,25,218,953.7634
+deep-1,two-piece-labels,26,199,695.9145
+deep-1,two-piece-labels,27,239,1213.3994
+deep-1,two-piece-labels,28,220,3048.4392
+deep-1,two-piece-labels,29,194,1052.6047
+deep-1,two-piece-labels,30,223,1024.3730
+deep-1,two-piece-labels,31,236,941.4237
+deep-1,two-piece-labels,32,215,856.7910
+deep-1,two-piece-labels,33,217,785.7847
+deep-1,two-piece-labels,34,214,1131.6954
+deep-1,two-piece-labels,35,233,1126.1755
+deep-1,two-piece-labels,36,231,1947.6223
+deep-1,two-piece-labels,37,217,1109.1920
+deep-1,two-piece-labels,38,254,1372.1461
+deep-1,two-piece-labels,39,224,1853.5493
+deep-1,two-piece-labels,40,224,437.3797
+deep-1,two-piece-labels,41,212,659.1411
+deep-1,two-piece-labels,42,235,1077.9979
+deep-1,two-piece-labels,43,236,925.3693
+deep-1,two-piece-labels,44,185,1345.0214
+deep-1,two-piece-labels,45,237,1116.6949
+deep-1,two-piece-labels,46,217,384.5284
+deep-1,two-piece-labels,47,228,2275.5644
+deep-1,two-piece-labels,48,221,752.9234
+deep-1,two-piece-labels,49,231,2562.0046
+deep-1,two-piece-labels,50,232,584.1131
+deep-1,two-piece-labels,51,190,759.1707
+deep-1,two-piece-labels,52,215,1340.3851
+deep-1,two-piece-labels,53,226,1592.2119
+deep-1,two-piece-labels,54,208,913.9727
+deep-1,two-piece-labels,55,236,2261.7760
+deep-1,two-piece-labels,56,209,1933.3051
+deep-1,two-piece-labels,57,227,532.1137
+deep-1,two-piece-labels,58,219,633.6757
+deep-1,two-piece-labels,59,196,1385.1435
+deep-1,two-piece-labels,60,194,949.6099
+deep-1,two-piece-labels,61,224,976.9242
+deep-1,two-piece-labels,62,241,1204.6666
+deep-1,two-piece-labels,63,250,1934.5367
+deep-1,two-piece-labels,64,213,1332.5971
+deep-1,two-piece-labels,65,179,1085.4559
+deep-1,two-piece-labels,66,231,1087.1432
+deep-1,two-piece-labels,67,185,1769.7996
+deep-1,two-piece-labels,68,185,943.8427
+deep-1,two-piece-labels,69,232,863.8759
+deep-1,two-piece-labels,70,257,1505.4853
+deep-1,two-piece-labels,71,227,856.8394
+deep-1,two-piece-labels,72,217,2553.2661
+deep-1,two-piece-labels,73,248,827.6641
+deep-1,two-piece-labels,74,238,1828.1909
+deep-1,two-piece-labels,75,223,1220.6740
+deep-1,two-piece-labels,76,225,1099.0343
+deep-1,two-piece-labels,77,196,1321.8134
+deep-1,two-piece-labels,78,221,655.8105
+deep-1,two-piece-labels,79,209,749.7342
+deep-1,two-piece-labels,80,240,957.4868
+deep-1,two-piece-labels,81,205,997.8371
+deep-1,two-piece-labels,82,171,1504.6845
+deep-1,two-piece-labels,83,256,1226.6942
+deep-1,two-piece-labels,84,229,1365.3952
+deep-1,two-piece-labels,85,222,703.4659
+deep-1,two-piece-labels,86,247,1507.9545
+deep-1,two-piece-labels,87,226,797.9074
+deep-1,two-piece-labels,88,239,764.5239
+deep-1,two-piece-labels,89,218,1319.9471
+deep-1,two-piece-labels,90,235,1510.0757
+deep-1,two-piece-labels,91,242,1122.5645
+deep-1,two-piece-labels,92,241,1073.2194
+deep-1,two-piece-labels,93,218,1040.1157
+deep-1,two-piece-labels,94,231,1805.1791
+deep-1,two-piece-labels,95,221,1652.1038
+deep-1,two-piece-labels,96,221,1670.2003
+deep-1,two-piece-labels,97,213,1466.8922
+deep-1,two-piece-labels,98,247,951.6321
+deep-1,two-piece-labels,99,226,952.6681
+deep-1,two-piece-labels,100,220,1195.5275
+deep-1,two-piece-labels,101,244,1092.1583
+deep-1,two-piece-labels,102,255,2070.1686
+deep-1,two-piece-labels,103,241,1122.1775
+deep-1,two-piece-labels,104,207,873.0909
+deep-1,two-piece-labels,105,248,673.2666
+deep-1,two-piece-labels,106,221,561.8030
+deep-1,two-piece-labels,107,215,1343.3299
+deep-1,two-piece-labels,108,216,1115.9533
+deep-1,two-piece-labels,109,225,815.1846
+deep-1,two-piece-labels,110,227,1538.2264
+deep-1,two-piece-labels,111,210,1728.9874
+deep-1,two-piece-labels,112,226,582.8080
+deep-1,two-piece-labels,113,200,724.5490
+deep-1,two-piece-labels,114,234,786.1039
+deep-1,two-piece-labels,115,226,1571.1647
+deep-1,two-piece-labels,116,218,1161.0091
+deep-1,two-piece-labels,117,237,1549.4157
+deep-1,two-piece-labels,118,233,1776.5555
+deep-1,two-piece-labels,119,222,1554.2743
+deep-1,two-piece-labels,120,183,1554.9021
+deep-1,two-piece-labels,121,204,1025.6907
+deep-1,two-piece-labels,122,238,815.5736
+deep-1,two-piece-labels,123,231,1128.4707
+deep-1,two-piece-labels,124,204,761.5633
+deep-1,two-piece-labels,125,194,993.6111
+deep-1,two-piece-labels,126,222,1245.0233
+deep-1,two-piece-labels,127,216,1511.5191
+deep-1,two-piece-labels,128,229,1165.7907
+deep-1,two-piece-labels,129,217,880.2247
+deep-1,two-piece-labels,130,225,1042.1759
+deep-1,two-piece-labels,131,212,1455.2784
+deep-1,two-piece-labels,132,233,1222.5208
+deep-1,two-piece-labels,133,209,1011.6086
+deep-1,two-piece-labels,134,204,922.6210
+deep-1,two-piece-labels,135,209,741.7009
+deep-1,two-piece-labels,136,256,893.6305
+deep-1,two-piece-labels,137,198,1339.3814
+deep-1,two-piece-labels,138,259,1182.4810
+deep-1,two-piece-labels,139,244,917.4846
+deep-1,two-piece-labels,140,233,1964.2375
+deep-1,two-piece-labels,141,250,5190.3956
+deep-1,two-piece-labels,142,235,438.2315
+deep-1,two-piece-labels,143,222,877.4957
+deep-1,two-piece-labels,144,235,732.1315
+deep-1,two-piece-labels,145,217,1439.8563
+deep-1,two-piece-labels,146,221,1237.2769
+deep-1,two-piece-labels,147,240,1159.6528
+deep-1,two-piece-labels,148,215,818.7157
+deep-1,two-piece-labels,149,210,993.5454
+deep-1,two-piece-labels,150,237,771.2017
+deep-1,two-piece-labels,151,223,1285.5512
+deep-1,two-piece-labels,152,229,928.0017
+deep-1,two-piece-labels,153,217,1415.9408
+deep-1,two-piece-labels,154,248,1171.1586
+deep-1,two-piece-labels,155,205,1343.7606
+deep-1,two-piece-labels,156,224,862.3307
+deep-1,two-piece-labels,157,193,571.2634
+deep-1,two-piece-labels,158,244,1398.2475
+deep-1,two-piece-labels,159,236,1496.4106
+deep-1,two-piece-labels,160,209,1658.3124
+deep-1,two-piece-labels,161,228,1056.5533
+deep-1,two-piece-labels,162,193,855.1292
+deep-1,two-piece-labels,163,232,682.2322
+deep-1,two-piece-labels,164,229,1281.1097
+deep-1,two-piece-labels,165,217,831.2354
+deep-1,two-piece-labels,166,238,447.6085
+deep-1,two-piece-labels,167,212,497.9635
+deep-1,two-piece-labels,168,226,852.3746
+deep-1,two-piece-labels,169,237,744.8587
+deep-1,two-piece-labels,170,252,871.7141
+deep-1,two-piece-labels,171,221,953.2356
+deep-1,two-piece-labels,172,230,1210.4041
+deep-1,two-piece-labels,173,189,1230.9207
+deep-1,two-piece-labels,174,226,1358.6787
+deep-1,two-piece-labels,175,258,1070.2749
+deep-1,two-piece-labels,176,247,902.2298
+deep-1,two-piece-labels,177,226,1440.4065
+deep-1,two-piece-labels,178,198,859.5977
+deep-1,two-piece-labels,179,180,567.3876

@@ -61,7 +61,7 @@ Each network's top placements by greedy value are revalued as the mean, over the
 
 ## Pruning the search's replies
 
-A network that scores every placement of all seven pieces in one pass over a board makes one-piece search about five times faster, with no measurable loss. **The race scores below had a fault and are being rerun** (see the correction at the end of this section); the screen is not affected.
+A network that scores every placement of all seven pieces in one pass over a board makes one-piece search about five times faster, with no measurable loss.
 
 `SEARCH=K` revalues the K best placements over all seven next pieces, which takes about 23 evaluations a piece. The pruning network ([`src/pruner.h`](src/pruner.h)) runs once on each of those K boards, and only the replies it favours are valued. It has the generator network's trunk with a 128-wide dense layer and one output for each orientation, left edge and drop-or-tuck, 150,000 parameters in all.
 
@@ -85,17 +85,23 @@ A 423,000-parameter version was slightly better at every probability setting (0.
 
 | replies valued | K=2 | K=3 | K=5 |
 |---|---|---|---|
-| all | 28,561, 488 µs | 28,729, 700 µs | 28,961, 1,193 µs |
-| to 99% | 28,565, 159 µs, +4 ± 33 | 28,734, 222 µs, +5 ± 49 | 28,888, 343 µs, −73 ± 35 |
-| to 95% | 28,635, 134 µs, +74 ± 100 | 28,803, 190 µs, +74 ± 105 | 28,884, 267 µs, −78 ± 114 |
-| to 90% | 28,736, 120 µs, +176 ± 125 | 28,908, 146 µs, +179 ± 145 | 28,905, 231 µs, −56 ± 138 |
-| to 80% | 28,847, 103 µs, +287 ± 180 | 29,002, 142 µs, +272 ± 163 | 29,051, 198 µs, +90 ± 186 |
-| best 1 | 28,428, 94 µs, −133 ± 231 | 28,354, 121 µs, −375 ± 237 | 28,552, 167 µs, −409 ± 219 |
+| all | 28,759, 515 µs | 29,053, 758 µs | 28,961, 1,288 µs |
+| to 95% | | 28,977, 169 µs, −76 ± 62 | 28,914, 252 µs, −46 ± 64 |
+| to 80% | 28,772, 105 µs, +13 ± 143 | 28,980, 141 µs, −72 ± 142 | 28,951, 203 µs, −10 ± 139 |
 
-- **Stopping at 80% costs nothing measurable.** Its scores are the highest in each column, but none is two standard errors above the unpruned search, so do not read that as a gain.
-- **Keeping only one reply** scores lower in all three columns, though no single difference is clear.
-- The scores share the same 512 races, so the columns are not independent evidence.
-- **Superseded:** these races had the horizon fault described below. [Summary](results/search-compute/superseded/pruned-search.csv) and [every race](results/search-compute/superseded/pruned-search-races.csv), until the reruns land.
+Two pieces ahead, where the best R replies to each piece are searched again:
+
+| K / R, pruned | points | µs a move | against unpruned 3/2 |
+|---|---:|---:|---:|
+| 3 / 2 to 80% | 29,657 ± 131 | 953 | +265 ± 155 |
+| 3 / 3 to 95% | 29,418 ± 172 | 1,808 | |
+| 5 / 3 to 80% | 29,794 ± 135 | 1,697 | +403 ± 166 |
+| 5 / 3 to 95% | 29,566 ± 175 | 3,023 | |
+
+- **Stopping at 80% costs nothing measurable,** one or two pieces ahead. The unpruned 3/2 search ([data](results/search-compute/ngen-3-2.csv)) scores 29,391 ± 179 and took 13.2 ms a move on a slower machine.
+- **The second piece is worth about 700 points:** pruned 3/2 is +676 ± 178 over pruned K=3.
+- Pruned scores above unpruned ones are within noise, or nearly, and several settings were tried. Do not read them as a gain.
+- [Summary](results/pruned-search.csv) and [every race](results/pruned-search-races.csv). An earlier set of races planned at most 100 pieces ahead, through a fault in `race.c`, and is in [`superseded`](results/search-compute/superseded). `tests/depths.c` now checks that a placement is worth about the same at every search depth.
 
 ```sh
 G=../../turbostack-gen
@@ -107,7 +113,59 @@ make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DSEARCH=3" BUILD=build-prune b
 PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-gen11900.weights > races.csv
 ```
 
-> **Correction, 22 December.** Until this commit, generator searches (`SEARCH`, `REPLIES`) in `race.c` valued every board below the root as if at most 100 pieces were left, because the build's `CAP` (100 by default) also limited the generator. Greedy scores and Zen networks are not affected, nor is anything built with `CAP` of at least 340. The pruned and unpruned searches in the table above shared the fault, so they are comparable with each other, but they are being rerun. First reruns: pruned `SEARCH=3` to 80% scores 28,980 ± 171 against 29,002 (−22 ± 199, 512 races), and unpruned `SEARCH=3` changes by +378 ± 319 on block 0. `tests/depths.c` now checks that a placement is worth about the same at every search depth.
+## Adaptive search: one effort dial
+
+A search with one setting, the price of time, matches the fixed searches in about 40% of their time, by spending it on the moves that need it.
+
+Every placement starts with its greedy value. The search then keeps choosing the placement that is most worth looking into one piece deeper, by expected gain in the final choice per µs, and stops when nothing is worth the price ([`src/adaptive.h`](src/adaptive.h)). The expected gain comes from the placement's gap to the leader and from how far a deeper look usually moves a value, fitted by stack height and pieces left on 33,497 positions from 893 games. The pruner supplies the replies, to 80%.
+
+340 pieces, blocks 0–1, 512 races:
+
+| price, points per µs | points | mean µs | median | 90th | 99th | against pruned 3/2 (953 µs) | against pruned 5/3 (1,697 µs) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 27,575 ± 178 | 57 | 42 | 94 | 200 | −2,082 ± 184 | −2,219 ± 184 |
+| 0.4 | 27,963 ± 171 | 65 | 49 | 130 | 262 | −1,694 ± 172 | −1,831 ± 176 |
+| 0.2 | 28,106 ± 172 | 89 | 67 | 185 | 353 | −1,551 ± 177 | −1,688 ± 182 |
+| 0.1 | 28,906 ± 153 | 111 | 76 | 232 | 472 | −751 ± 159 | −888 ± 163 |
+| 0.05 | 28,724 ± 174 | 161 | 98 | 325 | 1,138 | −933 ± 177 | −1,070 ± 177 |
+| 0.03 | 28,935 ± 167 | 230 | 118 | 523 | 1,711 | −721 ± 175 | −859 ± 175 |
+| 0.02 | 29,099 ± 157 | 309 | 139 | 882 | 2,201 | −558 ± 159 | −695 ± 157 |
+| 0.012 | 29,616 ± 140 | 399 | 159 | 1,138 | 2,588 | −41 ± 144 | −178 ± 147 |
+| 0.007 | 29,633 ± 153 | 528 | 206 | 1,438 | 3,090 | −23 ± 137 | −161 ± 132 |
+| 0.004 | 29,746 ± 142 | 674 | 284 | 1,756 | 3,589 | +90 ± 125 | −48 ± 93 |
+| 0.002 | 29,692 ± 137 | 849 | 486 | 2,080 | 4,229 | +36 ± 118 | −102 ± 58 |
+| 0.001 | 29,679 ± 136 | 1,061 | 753 | 2,476 | 5,194 | +23 ± 122 | −115 ± 72 |
+| 0.0003 | 29,743 ± 137 | 1,680 | 1,070 | 3,922 | 9,122 | +87 ± 120 | −51 ± 67 |
+
+- **From about 0.4 ms it matches fixed 3/2, and from about 0.7 ms fixed 5/3,** at 2.5 times less time.
+- **Below about 0.3 ms it is no better than fixed K=3 at 141 µs.** The replay of recorded positions predicted that too.
+- **It levels off near 29,700** because it looks at most two pieces ahead. More effort needs a third.
+- **Effort is uneven.** At 0.004 the median move takes 284 µs and one in a hundred takes over 3.6 ms. Moves with the stack above ten rows average 1.3 ms against about 0.33 ms from four to ten rows. J, L and T pieces, with four orientations, average about 0.93 ms, and I pieces 0.36 ms.
+- All settings share the same races, on blocks used for development. The confirmation on reserved blocks is running.
+
+An easy board, where an I piece took 38 µs, and a hard one, where a J piece took 1.8 ms:
+
+```
+|.......###|      |.........#|
+|..#.######|      |...#######|
+|..########|      |...#######|
+|.#########|      |.#########|
+|.#########|      |.#########|
+|.#########|      |.#########|
+|.#########|      |.#########|
+|.#########|      |.#########|
+|.#########|
+```
+
+[Summary](results/adaptive-dial.csv) and [every race](results/adaptive-dial-races.csv).
+
+```sh
+make ARCH=native GENERATOR=$G BUILD=build-adapt build-adapt/searchrecord
+PRUNER_NET=models/pruner/run1-medium.net build-adapt/searchrecord 990000001 420 run1-gen11900.weights > a.csv  # seed, seconds; two of these
+python3 tools/adaptive.py a.csv b.csv                                                      # writes adaptive.txt
+make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3" BUILD=build-adapt build-adapt/race
+PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 ADAPT=models/adaptive/run1-two-ahead.txt PRICE=0.004 build-adapt/race 0 1 run1-gen11900.weights
+```
 
 ## The 325-piece benchmark, Zen against the generator network
 

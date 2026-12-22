@@ -33,6 +33,9 @@ int main(int argc,char**argv){
    if(COLUMNS)printf(",\"columns\":%d",COLUMNS);
    if(THREADS>1)printf(",\"threads\":%d",THREADS);
    if(EPOCHS!=3||RESTART||SURVIVAL!=.1f||!BUMPS||PLAINADAM)printf(",\"epochs\":%d,\"restart\":%d,\"survival\":%g,\"bumps\":%d,\"plainadam\":%d",EPOCHS,RESTART,(double)(SURVIVAL),BUMPS,PLAINADAM);
+#if SPREAD
+   printf(",\"spread\":%d,\"spreadweight\":%g,\"headrate\":%g",Atoms,(double)(SPREADWEIGHT),(double)(HEADRATE));
+#endif
 #if SPATIAL
    if(!RESIDUAL||LEAK!=.05f)printf(",\"residual\":%d,\"leak\":%g",RESIDUAL,(double)(LEAK));
 #endif
@@ -63,6 +66,9 @@ int main(int argc,char**argv){
 #endif
 #if HARD
   assert(fread(&hard,sizeof hard,1,f)==1);
+#endif
+#if SPREAD
+  assert(fread(&spread,sizeof spread,1,f)==1);
 #endif
   assert(fgetc(f)==EOF);
   assert(!fclose(f));assert(done<end);
@@ -118,6 +124,9 @@ int main(int argc,char**argv){
 #endif
 #if HARD
  assert(fwrite(&hard,sizeof hard,1,f)==1);
+#endif
+#if SPREAD
+ assert(fwrite(&spread,sizeof spread,1,f)==1);
 #endif
  assert(!fclose(f));assert(!fclose(logfile));
 }

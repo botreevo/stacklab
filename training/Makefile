@@ -193,6 +193,15 @@ distil-average: | $(BUILD)
 	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 -DAVERAGE=1 fitted/distil_zen.c $(BUILD)/teacher.o $(BUILD)/value.o -lm -o $(BUILD)/distil-average
 	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 -DAVERAGE=1 fitted/frozen.c $(BUILD)/teacher.o $(BUILD)/value.o -lm -o $(BUILD)/frozen
 
+# Teach the combined values of several networks of one shape, with race's own code: see src/eval.c for the ways to combine them.
+# make SPATIAL=1 WIDTH=16 CAP=340 CFLAGS="-DEXPECT=1" COHORT="-DSYM=2 -DCACHES=8 -DFAST=1" cohort
+#   build/frozen make SEED DECISIONS "a.bin b.bin" OUT.set; build/frozen fit SEED STEPS OUT.bin OUT.set; build/start SEED OUT.bin RUN
+.PHONY: cohort
+cohort: | $(BUILD)
+	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=2 $(COHORT) -c fitted/teacher_average.c -o $(BUILD)/teacher.o
+	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 -DAVERAGE=1 -DCOHORT=1 fitted/frozen.c $(BUILD)/teacher.o -lm -o $(BUILD)/frozen
+	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 fitted/start.c -lm -o $(BUILD)/start
+
 # Freeze decisions for fitting, valued by the average (needs WITHGEN) or by search: see fitted/freeze.c.
 # make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS=-DFAST=1 WITHGEN=<turbostack-gen checkout> freeze
 .PHONY: freeze

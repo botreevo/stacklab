@@ -753,7 +753,7 @@ At 340 pieces, planning 340 ahead shows no sign of being worse than 500. The sam
 
 ### Deaths come at a steady rate
 
-Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for eleven players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 61–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
+Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for twelve players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 61–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
 
 ## 1,000 pieces, confirmed
 
@@ -807,12 +807,14 @@ Races from empty, the same pieces for every player: blocks 0–1 at 1,000 pieces
 | Student, adaptive | 10,000 | 512 | 63.3 ± 1.0 | 70.0% | 31.8% | 35 | 330 † |
 | Student continued at horizon 500, seed 1, adaptive | 10,000 | 512 | 67.2 ± 0.7 | 68.6% | 23.0% | 21 | 360 † |
 | Student continued at horizon 500, seed 2, adaptive | 10,000 | 512 | 67.5 ± 0.7 | 68.6% | 19.9% | 18 | 350 † |
+| Student continued at horizon 1,000, adaptive | 10,000 | 512 | 67.9 ± 0.6 | 65.7% | 15.6% | 11 |  |
 | Zen, greedy | 10,000 | 256 | 37.2 ± 1.5 | 54.8% | 77.7% | 118 | 34 |
 | Zen, best 3, one ahead | 10,000 | 256 | 60.2 ± 1.1 | 62.1% | 34.4% | 27 | 698 |
 
 † Timed beside the generator's adaptive search in interleaved races on a slower machine (474, 524 and 504 µs against its 658), and scaled to its 452. ‡ Played with the pruner fault described below.
 
 - **Horizon 500 over 10,000 pieces, in percentage points.** The mean of the two seeds is **+4.05 ± 1.13 over the student** and +5.27 ± 1.17 over the generator, both with the same search, over 512 paired races. Block 1 was raced after block 0 had suggested this, and gives +3.45 ± 1.56 and +6.21 ± 1.69 alone. Each seed leads the student (+3.92 ± 1.24 and +4.18 ± 1.25). Their Tetris rate is slightly lower, and they die about half as often. Both [grew from one network](#horizon-500-for-long-play), and use the horizon-340 student's pruner and search table. These are development blocks.
+- **Horizon 1,000 is level with 500 over 10,000 pieces.** One seed, same search: +0.55 ± 0.72 over the mean of the two horizon-500 seeds, and +4.60 ± 1.08 over the student. It scores [measurably less at 340 and 1,000 pieces](#horizon-500-for-long-play).
 - **At 10,000 pieces dying is the limit for every greedy player.** The generator's greedy races that finish average 69.4%, so deaths cost it 21.9 points, about a third. With best-3 search they cost 12.6, about a sixth. Zen's cost it 25.3 greedy and 8.3 with search.
 - **Search with the generator:** best 3 over greedy is +13.5 ± 2.0 at 10,000 pieces. Two pieces ahead over one is not settled there (+2.4 ± 1.9), though it is ahead at 1,000 (+1.1 ± 0.6), as is the adaptive dial (+1.2 ± 0.6).
 - **Generator against Zen, both with best 3:** +3.7 ± 0.5 at 1,000 pieces, but +0.7 ± 1.7 at 10,000, a tie. Zen scores less per piece and dies less often. Its search is unpruned, so it has five times the time a move.

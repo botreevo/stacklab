@@ -398,6 +398,42 @@ make ARCH=native CFLAGS=-mprefer-vector-width=512 GENERATOR=../../turbostack-gen
 OMP_NUM_THREADS=1 build/distil c3x16/r24c16/d64 1 20000 run1-gen11900.weights student.bin
 ```
 
+## Fitted values: which shape learns fastest
+
+Eighteen shapes fitted to generator run 1's values for the same 10 CPU-minutes each, two seeds, then raced greedily at 340 pieces on blocks 0–3 (1,024 races). **Read this as a ranking at equal time, not as what each shape can reach:** longer fits score higher (the second row reached 26,569 ± 128 with four to five times the time), and there is no self-play here. The teacher scores 27,158.
+
+| convolutions / summary / dense | weights | points, seeds 1 / 2 | mean | steps | µs a move | ms a step |
+|---|---:|---:|---:|---:|---:|---:|
+| `c3x16/r24c16/d64d64` | 46,473 | 26,066 / 26,029 | 26,048 | 13,664 | 176 | 44 |
+| `c3x16/r24c16/d64` | 42,313 | 25,668 / 25,550 | 25,609 | 13,894 | 186 | 43 |
+| `c4x16/r24c16/d64` | 42,425 | 25,574 / 25,611 | 25,592 | 13,388 | 193 | 45 |
+| `c3x16/r24/d64` | 28,217 | 25,555 / 25,326 | 25,440 | 18,584 | 113 | 32 |
+| `c3x32/r48c32/d128` | 166,545 | 24,745 / 25,365 | 25,055 | 4,011 | 708 | 150 |
+| `c3x16,c3x16/r24c16/d64` | 44,633 | 24,699 / 25,126 | 24,912 | 5,204 | 695 | 116 |
+| `c3x32/sums/d64` | 32,193 | 24,633 / 24,175 | 24,404 | 22,420 | 84 | 27 |
+| `c3x8/r12c8/d32` | 10,917 | 24,231 / 24,472 | 24,351 | 18,550 | 186 | 32 |
+| `c3x64/bands/d192` | 40,961 | 23,900 / 24,387 | 24,143 | 18,406 | 152 | 32 |
+| `c3x8,c3x8,c3x8/r24c16/d64` | 39,561 | 24,558 / 23,581 | 24,070 | 4,900 | 704 | 123 |
+| `c3x16,c3x16/flat/d64` | 157,233 | 24,135 / 23,794 | 23,964 | 4,219 | 666 | 144 |
+| `c3x16,c3x8/flat/d64` | 79,273 | 23,391 / 24,169 | 23,780 | 6,166 | 454 | 98 |
+| `c3x16/flat/d64` | 154,913 | 23,734 / 22,907 | 23,320 | 11,207 | 176 | 54 |
+| `c4x16,c4x16/r24c16/d64` | 46,537 | 23,339 / 23,100 | 23,219 | 3,464 | 1032 | 173 |
+| `c3x32/bands/d32` | 3,969 | 21,813 / 22,279 | 22,046 | 29,218 | 68 | 20 |
+| `c3x8/r8c4/d16` | 4,061 | 21,211 / 21,792 | 21,502 | 22,598 | 148 | 26 |
+| `/r24c16/d64` | 34,953 | 19,945 / 19,269 | 19,607 | 25,654 | 53 | 23 |
+| `/flat/d128d64` | 29,697 | 6,552 / 6,742 | 6,647 | 29,041 | 50 | 20 |
+
+Each score has a standard error of 130–210 from race luck. `c3x16` is 3×3 patches with 16 channels. `r24c16` is 24 numbers per row and 16 per column, with weights shared between rows and between columns. `sums` adds the channels up along each row, `bands` over three bands of five rows, and `flat` passes every cell on. `d64d64` is two dense layers. A step is 64 decisions, including the teacher's labels.
+
+- **Row and column summaries take the top four places.** For one 3×3 layer into 64 units, they beat row sums (with twice the channels) by about 1,200 points and passing every cell by about 2,300, with far fewer weights than the latter.
+- **A second dense layer helps:** +398 ± 189 and +479 ± 194 over the single layer in the two seeds, for no measurable time.
+- **4×4 patches make no difference** with one layer: −94 ± 187 and +61 ± 197.
+- **Dropping the column part** costs 113 ± 190 and 225 ± 202, not clear, and saves about 40% of the time per move.
+- **A second or third convolution does worse here, but is not ruled out.** Those shapes got about a third of the steps, because this code looks up the first layer in tables and computes later ones in full.
+- **Some patches are essential.** Without a convolution the best shape loses 6,000 points.
+
+[Summary](results/fitted/shapes/summary.csv) and [every race](results/fitted/shapes/races.csv). Reproduce a row with `build/distil SHAPE SEED 600s run1-gen11900.weights`.
+
 ## Fitted values: teaching the network its own search
 
 Searching one piece ahead adds about 1,700 points to generator run 1 at 340 pieces. Can the network learn that, and play as well without the search? **Not with a squared-error fit to the search's values.**

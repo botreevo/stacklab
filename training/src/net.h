@@ -32,6 +32,11 @@ typedef struct {float t[Patterns][H];} Table;
 static struct {Net net,target,m,v;} s;
 
 static Table online,slow;
+// The clock inputs' scale. A network trained at one CAP can continue at a larger one with CLOCK=<old CAP>:
+// its values up to the old CAP are unchanged, and longer clocks start as extrapolations.
+#ifndef CLOCK
+#define CLOCK CAP
+#endif
 static float basis[CAP+1][16];
 static float logit(const Net *net,const Cache *c){
   float z=net->win[H];
@@ -180,10 +185,10 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
 static void initBasis(void){
  for(int n=0;n<=CAP;n++){
   for(int j=0;j<14;j++){
-   double d=j-13*log1p(n)/log1p(CAP);
+   double d=j-13*log1p(n)/log1p(CLOCK);
    basis[n][j]=exp(-.5*d*d);
   }
-  basis[n][14]=n/(float)CAP;basis[n][15]=1;
+  basis[n][14]=n/(float)CLOCK;basis[n][15]=1;
  }
 }
 static float probability(const Net *net,const Cache *c){

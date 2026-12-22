@@ -2,6 +2,7 @@
 // WIDTH valid 4x3 filters keep their position. Each of the 18 window rows projects to ROWF
 // features and each of the 10 columns to COLF, sharing weights within an axis. Then HID hidden
 // units, a HID residual layer, and the two heads. The last row of a matrix holds its biases.
+// COLF=0 leaves the columns out.
 #ifndef ROWF
 #define ROWF 24
 #endif
@@ -17,7 +18,7 @@
 #ifndef HEADINIT
 #define HEADINIT .1f
 #endif
-enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+16 };
+enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+16, Columns=C?10:0 };
 typedef struct {
  float kernel[Bits+1][H],conv[DEEP][9*H+1][H],rows[10*H+1][R],cols[18*H+1][C],dense[F][D],residual[D+1][D],out[D+1],win[D+1];
 } Net;
@@ -30,6 +31,11 @@ typedef struct {float x[F],h[D],branch[D],sum[D];
 typedef struct {float t[Patterns][H];} Table;
 static struct {Net net,target,m,v;} s;
 static Table online,slow;
+// The clock inputs' scale. A network trained at one CAP can continue at a larger one with CLOCK=<old CAP>:
+// its values up to the old CAP are unchanged, and longer clocks start as extrapolations.
+#ifndef CLOCK
+#define CLOCK CAP
+#endif
 static float basis[CAP+1][16];
 static float logit(const Net *net,const Cache *c){
  float z=net->win[D];
@@ -109,7 +115,7 @@ static void gather(Cells *layer,float cells[18][10*H],float columns[10][18*H]){
 static void look(const Board *b,const Table *table,float cells[18][10*H],float columns[10][18*H]){
  for(int y=0;y<18;y++)for(int x=0;x<10;x++){
   const float *a=table->t[window(b,y,x)];
-  memcpy(cells[y]+x*H,a,H*sizeof(float));memcpy(columns[x]+y*H,a,H*sizeof(float));
+  memcpy(cells[y]+x*H,a,H*sizeof(float));if(C)memcpy(columns[x]+y*H,a,H*sizeof(float));
  }
 }
 #if DEEP
@@ -126,7 +132,7 @@ static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cac
   memcpy(z->rows+y*R,net->rows[10*H],sizeof net->rows[0]);
   mul(10*H,R,1,cells[y],(const float*)(net->rows+0),z->rows+y*R);
  }
- for(int x=0;x<10;x++){
+ for(int x=0;x<Columns;x++){
   memcpy(z->cols+x*C,net->cols[18*H],sizeof net->cols[0]);
   mul(18*H,C,1,columns[x],(const float*)(net->cols+0),z->cols+x*C);
  }
@@ -155,14 +161,14 @@ static float nearby(const Base *z,const Board *b,const Net *net,const Table *tab
    int p=window(&z->b,y,x),q=window(b,y,x);if(p==q)continue;
    float d[H];const float *s0=table->t[p],*s1=table->t[q];
    for(int k=0;k<H;k++)d[k]=s1[k]-s0[k];
-   mul(H,R,1,d,(const float*)(net->rows+x*H),r);mul(H,C,1,d,(const float*)(net->cols+y*H),cols+x*C);
+   mul(H,R,1,d,(const float*)(net->rows+x*H),r);if(C)mul(H,C,1,d,(const float*)(net->cols+y*H),cols+x*C);
    used|=1<<x;
   }
   activate(R,r,v);activate(R,z->rows+y*R,u);
   for(int i=0;i<R;i++)v[i]-=u[i];
   mul(R,D,1,v,(const float*)(net->dense+y*R),h);
  }
- for(int x=0;x<10;x++)if(used>>x&1){
+ for(int x=0;x<Columns;x++)if(used>>x&1){
   float u[C],v[C];activate(C,cols+x*C,v);activate(C,z->cols+x*C,u);
   for(int i=0;i<C;i++)v[i]-=u[i];
   mul(C,D,1,v,(const float*)(net->dense+18*R+x*C),h);
@@ -187,8 +193,8 @@ static void tabulate(const Net *net,const Table *table){
  for(int x=0;x<10;x++)for(int p=0;p<Patterns;p++){
   float z[R]={0};mul(H,R,1,table->t[p],(const float*)(net->rows+x*H),z);memcpy(cache.row[x][p],z,sizeof z);
  }
- for(int y=0;y<18;y++)for(int p=0;p<Patterns;p++){
-  float z[C]={0};mul(H,C,1,table->t[p],(const float*)(net->cols+y*H),z);memcpy(cache.col[y][p],z,sizeof z);
+ if(C)for(int y=0;y<18;y++)for(int p=0;p<Patterns;p++){
+  float z[C];memset(z,0,sizeof z);mul(H,C,1,table->t[p],(const float*)(net->cols+y*H),z);memcpy(cache.col[y][p],z,sizeof z);
  }
 }
 static inline int way(uint64_t key){return (int)(key*0x9E3779B97F4A7C15ull>>40)%Ways;}
@@ -219,7 +225,7 @@ static float cached(const Board *b,const Net *net,Cache *c){
  for(int y=0;y<18;y++){const float *t=rowShare(b,net,y);
 #pragma omp simd
   for(int j=0;j<D;j++)h[j]+=t[j];}
- for(int x=0;x<10;x++){const float *t=colShare(b,net,x);
+ for(int x=0;x<Columns;x++){const float *t=colShare(b,net,x);
 #pragma omp simd
   for(int j=0;j<D;j++)h[j]+=t[j];}
  return finish(net,h,c);
@@ -241,16 +247,16 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
  mul(D,F,1,dh,(const float*)(transposed.dense+0),dx);
  for(int i=0;i<Spatial;i++)dx[i]*=c->x[i]>0?1:LEAK;
  for(int i=0;i<18*R;i++)g->rows[10*H][i%R]+=dx[i];
- for(int i=0;i<10*C;i++)g->cols[18*H][i%C]+=dx[18*R+i];
+ for(int x=0;x<Columns;x++)for(int i=0;i<C;i++)g->cols[18*H][i]+=dx[18*R+x*C+i];
  float cells[18][10*H],columns[10][18*H];look(b,&online,cells,columns);
 #if DEEP
  gather(c->layers[DEEP],cells,columns);
 #endif
  for(int i=0;i<10*H;i++)mul(18,R,10*H,(const float*)cells+i,dx,g->rows[i]);
- for(int i=0;i<18*H;i++)mul(10,C,18*H,(const float*)columns+i,dx+18*R,g->cols[i]);
+ if(C)for(int i=0;i<18*H;i++)mul(10,C,18*H,(const float*)columns+i,dx+18*R,g->cols[i]);
  memset(cells,0,sizeof cells);memset(columns,0,sizeof columns);
  for(int y=0;y<18;y++)mul(R,10*H,1,dx+y*R,(const float*)(transposed.rows+0),cells[y]);
- for(int x=0;x<10;x++)mul(C,18*H,1,dx+18*R+x*C,(const float*)(transposed.cols+0),columns[x]);
+ for(int x=0;x<Columns;x++)mul(C,18*H,1,dx+18*R+x*C,(const float*)(transposed.cols+0),columns[x]);
 #if DEEP
  for(int y=0;y<18;y++)for(int x=0;x<10;x++)for(int k=0;k<H;k++){cells[y][x*H+k]+=columns[x][y*H+k];columns[x][y*H+k]=0;}
  shallower(c->layers,cells,g);

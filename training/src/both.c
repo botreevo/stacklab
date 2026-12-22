@@ -50,7 +50,7 @@ static Pair pick(const Board *b,int piece,const Net *net,const Table *table,cons
 }
 // As in live.c, SEARCH=k judges the k best landings again one piece ahead, by the average over the next piece
 // of the best reply. SEARCH_ABOVE=x does so only when the best landing's log risk is above x.
-static void ahead(const Board *b,int piece,const Base *base,int keep,Board *out){
+static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *out){
  Board c[MAXC],best=*b;int n=choices(b,piece,c),found=0;double v[MAXC],top=-INFINITY;float risk=0;Pair p={0,0};
  for(int i=0;i<n;i++){
   double r=c[i].score-b->score;p=(Pair){0,0};
@@ -80,7 +80,7 @@ static void collectBoth(void){
   Board next[7];double q=0,r=0;
   for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=x.points;r+=exp(x.risk);reward+=(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
-  int piece=nextPiece(&stream[j]);live[j]=follow(b,next[piece],piece,j);
+  int piece=nextPiece(&stream[j]);live[j]=follow(b,next[piece],piece,j,buf[i].alive);
  }
 }
 // Fitting the log of the risk by squares learns the geometric mean of the targets of boards the network can't tell
@@ -167,7 +167,7 @@ static void playBoth(char **argv){
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
   int piece=endlessPiece(&rng);pieces++;
-  if(search)ahead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
+  if(search)pickAhead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
   if(a.finished){died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];
   b=a;b.linesCleared=b.score=b.tetrises=0;

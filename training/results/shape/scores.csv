@@ -31,3 +31,19 @@ rows and columns,51898,plain then seven-piece,0,35628,96.4,25290.8,22.8,2048,792
 rows and columns,51898,plain then seven-piece,1,35628,96.8,24696.2,22.07,2048,7615.5,112.5
 rows and columns,51898,plain then seven-piece,2,35628,96.5,24753.2,21.24,2048,7696.3,206.2
 rows and columns,51898,plain then seven-piece,3,35628,96.4,24940.4,18.85,2048,7654.3,31.2
+bands 1-row w16,5569,plain then seven-piece,0,61180,46.7,24229.0,26.07,2048,7577.8,112.5
+bands 1-row w16,5569,plain then seven-piece,1,61180,46.9,22519.8,26.95,2048,7158.1,218.8
+bands 1-row w16,5569,plain then seven-piece,2,61180,46.6,24222.7,29.79,2048,7654.0,181.2
+bands 1-row w16,5569,plain then seven-piece,3,61180,46.3,23140.0,43.85,2048,7349.8,206.2
+bands 5-row w32,4993,plain then seven-piece,0,56076,36.9,23879.2,29.49,2048,7608.4,200.0
+bands 5-row w32,4993,plain then seven-piece,1,56076,36.7,23700.2,27.59,2048,7430.2,168.8
+bands 5-row w32,4993,plain then seven-piece,2,56076,36.7,24196.5,22.22,2048,7588.6,143.8
+bands 5-row w32,4993,plain then seven-piece,3,56076,36.9,24205.0,26.37,2048,7603.3,131.2
+bands 5-row w16,1473,plain then seven-piece,0,74384,46.1,23715.2,31.84,2048,7514.5,206.2
+bands 5-row w16,1473,plain then seven-piece,1,74384,46.0,24000.2,31.45,2048,7484.2,143.8
+bands 5-row w16,1473,plain then seven-piece,2,74384,46.5,23080.3,33.45,2048,7337.7,187.5
+bands 5-row w16,1473,plain then seven-piece,3,74384,46.0,23580.3,29.1,2048,7306.0,218.8
+bands 5-row w32,4993,"plain then seven-piece, longer",0,108184,94.0,24513.7,20.51,2048,7559.2,112.5
+bands 5-row w32,4993,"plain then seven-piece, longer",1,108184,94.0,24354.3,28.81,2048,7568.5,162.5
+bands 5-row w32,4993,"plain then seven-piece, longer",2,108184,94.0,24577.2,28.91,2048,7680.8,125.0
+bands 5-row w32,4993,"plain then seven-piece, longer",3,108184,94.0,24435.0,22.95,2048,7591.8,162.5

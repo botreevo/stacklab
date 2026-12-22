@@ -8,7 +8,8 @@ What the parallel training sessions are working towards, and the rules that keep
 2. **The old measure is called "NES score"**, always by that name. It's a secondary curiosity: report it beside Tetrises, choose nothing by it.
 3. **New training for strength pays for Tetrises only.** Runs and tests already under way finish on the measure they declared, and report both. Everything below written in points or percentages of the maximum before this date is NES score.
 4. **Open question:** in strong play, does training for one measure cost anything on the other? Two pairs of networks, alike but for what they're paid for, will answer it.
-5. **Choosing the pieces is a main goal**: unkind pieces and kind ones, from one network, for handicaps and an easy mode. **How the odds change is not decided.** Measure whatever helps Andrew choose, and don't train or build around one rule until then.
+5. **Ties:** with equal Tetrises, whoever made their last Tetris earlier wins (Andrew). Not settled by them, assumed for now: earlier is counted in pieces placed; the same piece number, or no Tetris on either side, is a draw; topping out doesn't matter by itself.
+6. **Choosing the pieces is a main goal**: unkind pieces and kind ones, from one network, for handicaps and an easy mode. **How the odds change is not decided.** Measure whatever helps Andrew choose, and don't train or build around one rule until then.
 
 ## Goals
 

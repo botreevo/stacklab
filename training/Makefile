@@ -49,6 +49,9 @@ $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)
 $(BUILD)/sweep: src/eval.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -DSWEEP=1 $< -lm -o $@
 
+$(BUILD)/clears: src/clears.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/wells: src/wells.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

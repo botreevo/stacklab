@@ -2609,8 +2609,18 @@ The first copy (pieces a, 39,800 updates, 3,000-update average) against the reco
 
 - **Mean lead over the record network** at five adaptive two-ahead prices (.1, .03, .02, .01, .004): +0.60 ± 0.12, paired by race. At .03 alone it is +0.31 ± 0.24.
 - **Against the record player at its own .001, three ahead:** −0.01 ± 0.21 at .004 and +0.04 ± 0.21 at .002.
-- **Its tables are borrowed.** With run 1's two-ahead table it spends 1.4 to 1.7 times as long as the student does with its own at the same price. A fitted table might do better.
-- [Turns timed](results/timing/longer-training-fast.csv). The races are in the same file as above.
+- **A table of its own saves time and costs score, so it's no better overall.** With run 1's table it spends 1.3 to 1.7 times as long as the student does with its own at the same price. With [a table fitted to it](models/adaptive/onephase-2469936583-54000-avg3000-two-ahead.txt) that falls to 1.05 to 1.12:
+
+| Price | µs a move, own table † | % of max | Over run 1's table, same price | Over run 1's table, equal time |
+|---:|---:|---:|---:|---:|
+| .1 | 94 | 72.15 ± 0.21 | −0.49 ± 0.17 | none as fast |
+| .03 | 161 | 72.58 ± 0.20 | −0.39 ± 0.18 | −0.21 ± 0.17 |
+| .02 | 217 | 73.06 ± 0.19 | −0.40 ± 0.17 | +0.13 ± 0.12 |
+| .01 | 342 | 73.34 ± 0.19 | −0.40 ± 0.18 | −0.14 ± 0.19 |
+| .004 | 559 | 74.16 ± 0.17 | −0.11 ± 0.11 | +0.30 ± 0.13 |
+| .002 | 726 | 74.23 ± 0.18 | −0.08 ± 0.09 | +0.05 ± 0.11 |
+
+- Turns timed: [first](results/timing/longer-training-fast.csv), and [with its own table](results/timing/longer-training-own-table.csv), 12 rounds, which put run 1's table at .01 and .002 9% slower than above and .004 the same. The races are in the same file as above.
 
 #### Search and longer training fix the same mistakes
 

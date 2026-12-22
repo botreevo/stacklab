@@ -1,7 +1,7 @@
 """Fit row-and-column networks to a frozen set of decisions with PyTorch, on a CPU or a GPU.
 usage: fit.py SET OUTDIR [NET ...] [--held HELD] [--steps 20000] [--decisions 64] [--device cuda] [--compile]
 A NET is filters/row/column/hidden[:seed[:rate]], such as 40/56/32/160:1:.002. All of them learn from the same batches.
-SET is a file of decisions, described in frozen_read.c. OUTDIR gets NET.bin for each, which race and eval play when built with
+SET is a file of decisions, described in frozen_read.c, or a directory of .tsf files to use together. OUTDIR gets NET.bin for each, which race and eval play when built with
 the same WIDTH, ROWF, COLF and HID, and log.jsonl. Run the same command again to carry on after an interruption.
 The loss, the schedule and Adam are distil_zen's, without its random skipping of poor landings (its KEEP=1)."""
 import argparse, ctypes, json, math, os, queue, subprocess, threading, time
@@ -49,7 +49,9 @@ class Set:
         if not so.exists() or so.stat().st_mtime < (here / 'frozen_read.c').stat().st_mtime:
             subprocess.run(['gcc', '-std=gnu11', '-O3', '-march=native', '-shared', '-fPIC', '-w', here / 'frozen_read.c', '-lm', '-o', so], check=True)
         s.c = ctypes.CDLL(str(so)); s.c.start(); s.c.scan.restype = s.c.landings.restype = ctypes.c_long
-        s.file = np.fromfile(path, np.uint8); size = ctypes.c_long(len(s.file)); n = s.c.scan(s.p(s.file), size, None); assert n > 0, 'the file ends inside a decision'
+        parts = [np.fromfile(q, np.uint8) for q in (sorted(Path(path).glob('*.tsf')) if Path(path).is_dir() else [path])]; assert parts, 'no .tsf files there'
+        assert len(parts) == 1 or len({x[:8].tobytes() for x in parts}) == 1 and parts[0][:4].tobytes() == b'TSF1', 'files of different kinds'
+        s.file = np.concatenate([parts[0]] + [x[16:] for x in parts[1:]]); size = ctypes.c_long(len(s.file)); n = s.c.scan(s.p(s.file), size, None); assert n > 0, 'the file ends inside a decision'
         s.at = np.empty(n, np.int64); s.c.scan(s.p(s.file), size, s.p(s.at)); s.n = n
     p = staticmethod(lambda a: a.ctypes.data_as(ctypes.c_void_p))
     def batch(s, d):

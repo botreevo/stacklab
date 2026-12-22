@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 13:58. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
+Updated 22 Dec, 14:58. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
 
 ## Running
 
@@ -11,18 +11,18 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | Item 16, the cohort loop: comparing ways of combining four networks. Turned to the same well side and averaged, the four-hour cohort plays at about 68.7% of max without search. All about 14:45. Beside it, how much is left to gain at 340, about 16:00 | One full round: distil, then self-play from four copies, about 20:00 | about 20:00 |
-| Turbo1 | Item 15, playing to win: the forecast of points still to come is calibrated; final fit about 15:30. No working win player yet, choosing by the chance to win still loses to choosing by points. A second block at 3,000 pieces beside it | The win player, then example boards | to come |
+| Turbo1 | Item 15, playing to win: a network that learns its chance of scoring a given number of points, two seeds, trained about 15:10, then tested at 70 to 110% of the usual score. Final fit of the points forecast about 15:35. 3,000 pieces is done: a tie at 72.3% of max | A player that plays to win against any opponent state, then example boards | to come |
 | Turbo2 | Constant rates to 54,000 updates about 16:30, one of them the record network's own run; falling rates about 20:00, then no more of those | Four new seeds of the unchanged recipe with a running average, steered to a right well: two from 16:45 to about 22:30, two from 20:15 to about 02:00 | about 02:00 |
-| Turbo3 | Search depth 3 with horizon 500 at 10,000 pieces, about 14:30; then maybe one confirmation on blocks 132–135, not yet approved. Self-play from the average of two networks: +1.12 ± 0.41 points of max over the student without search at 10,560 updates | A race with search at 14,080, and a second seed | to come |
+| Turbo3 | The 10,000-piece confirmation on blocks 132–135, four players, about 16:45. Self-play from the average of two networks reached 73.97% of max with search, short of the record player; its second seed is training | The second seed's race with search | about 18:00 |
 | Turbo6 | The network with 5 times the arithmetic, second seed: scores 14:45–15:30. Item 18 beside it, about 16:00 | The method checked on players that live about 60M pieces | after 16:00 |
-| Turbo4 | Tetris players trained against the game mode's adversary, confirmed on fresh games: 5.7, 101 and 643 Tetrises a life at .58, .41 and .29. Scoring round 3 | The million-Tetris player to 400M pieces, then strength .14 | to come |
+| Turbo4 | Game mode: round 4 at .29, and near-death practice at .41, scored about 15:40. The million-Tetris player is done: 1.78M Tetrises a life (0.94–3.90M), 9 deaths in 400M pieces | Strength .14 on 25 lives, then direct play of Turbo5's choice | about 17:00 |
 | Turbo5 | Endless players with search, estimated: values 1.5M, 5M and 1e10, then the dial networks. At an equal value the new recipe shows no advantage over the old | One or two proposed for direct play | times to come |
-| Turbo8 | The best player mirrored: races with search finishing. A right well causes higher scores, +0.91 ± 0.14 points of max | From about 14:05, the record network continued at rate .0001 for 24,000 updates, four copies, two without the survival loss | about 19:30 |
+| Turbo8 | The record network continued at rate .0001, four copies, two without the survival loss. Marks about 15:10, 16:15, 17:20 and 18:20, each scored about 30 minutes later | Races with search at two marks. Then looking both ways against a lower search price | after 20:00 |
 | Turbo9 | Strength against number of parameters at 340 pieces. With search, 13,342 weights beat 51,898 below about 60 µs a move, and trail by 0.25–0.4 above 300. Shape trials at 4,000 weights running | The 115,670 with search. Then proper training of the best small shapes | times to come |
-| Turbo10 | The dial works: level with separate networks at a 40% Tetris rate, ahead from 35% down, but with twice their training. Now networks with a life worth 1,000 down to less than nothing, about 15:10 | Item 17, then an equal-training control for the dial | times to come |
-| Turbo11 | Item 4: a pruner fitted to the record network, first check about 14:45. The first 5 times network finished at 69.0% of max without search, the best yet; racing it with search at equal time, before 19:00 | A small demo update: Tetrises by column for the current game | after 19:00 |
-| Turbo12 | Item 14, difficult positions at 340 pieces, first batch about 14:45. The student after 24,000 more updates gains 0.61 ± 0.17 points of max with search, level with the record player | The second batch, about 16:30 | after 16:30 |
-| Turbo13 | Endless Tetrises against number of parameters: 13,342 and 1,003 weights, two seeds each | Two or three values of a life for each size | times to come |
+| Turbo10 | Tetris rates above 50%: networks started from the student that plan about 330 pieces ahead, about 15:10. Rewarding death taught quick deaths and is dropped; burned lines are charged instead | Item 17, with one planning distance chosen about 15:15. Equal-training control for the dial about 15:30 | times to come |
+| Turbo11 | The first 5 times network with search, at the record player's time per move and at about 5 ms, about 16:15. The borrowed pruner is nearly as good as the record network's own, so item 4 is done | Free after that | after 16:15 |
+| Turbo12 | Item 14, second batch, about 15:35, including practice on close calls. In the first, nothing beat the ordinary recipe | Ends there if nothing beats it | after 16:00 |
+| Turbo13 | Endless Tetrises against number of parameters. At a 36–38% Tetris rate: about 2,100 a life for 1,003 weights, 89,000 for 13,342 and 450,000 for 51,898. A 4,000-weight size is training | The same with search | times to come |
 | Turbo14 | Item 11, trained; estimates due. 100M direct pieces for two short-trained networks beside it | Item 12. Last, the small network's second billion | after 16:00 |
 | Turbo15 | Item 19. Removals from [RECIPE.md](RECIPE.md), now all steered to a right well: no survival output on four seeds about 16:20. The residual layer is the other candidate to drop | The distribution test, 16:55 and 17:45. Then the last three removals, and everything droppable together | after 20:00 |
 

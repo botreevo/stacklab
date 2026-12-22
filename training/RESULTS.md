@@ -116,6 +116,31 @@ Searching only risky boards keeps part of the gain at close to plain speed. The 
 
 The rule fixed beforehand (fewest deaths at under twice plain speed) picks -6: 4.5 times the lifetime for 1.4 times the cost. -7 does better, 6.9 times, but costs 2.05 times as much and just misses. Thresholds of -8 and -10 were planned too, but searched 95–100% of moves in a 100,000-piece check, so they couldn't qualify and weren't run.
 
+### 100 million fresh pieces each, and search on risky boards
+
+Long-cycle generator, streams 1001–1020, never played before by a survivor. Search is the setting fixed beforehand in [PLAN.md](PLAN.md#endless-games): the 3 safest landings, one piece ahead, only above a log risk of -6. [Data](results/survival-fresh.csv).
+
+| Player | Deaths | Pieces per life | 95% interval | Tetris rate (lines) | Tetrises per life | µs a piece |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed 1, greedy | 7 | 14.3M | 6.9M–35.5M | 0.03% | 404 | 7.6 |
+| Seed 1, search | 4 | 25.0M | 9.8M–91.8M | 0.03% | 728 | 7.8 |
+| Seed 2, greedy | 7 | 14.3M | 6.9M–35.5M | 0.02% | 296 | 7.7 |
+| Seed 2, search | 0 | | over 27.1M | 0.02% | over 575 | 7.8 |
+
+- Neither greedy player is "safe": that needs a lower limit of 10 million.
+- Over both seeds, search has 4 deaths in 200M against 14. On a strong network only about 1 move in 100,000 is above -6, so it costs 2% more time and has little to work on.
+
+### What kills a survivor
+
+All 14 greedy deaths above, from the 200 boards kept before each ([doom.c](src/doom.c)).
+
+- **No death was forced from far out.** Knowing the pieces to come, a wide search survives every game from 2 to 11 pieces before the fatal one, and on past it for 100 more. One piece later, trying every landing proves the game lost. The two meet exactly in all 14. [Data](results/survival-deaths-hindsight.csv).
+- **Mostly bad runs of pieces, for a player this good.** Over the last 120 pieces, replays split each rise in the chance of dying into the piece dealt and the landing chosen. Pieces account for 0.92 of it on average and landings for 0.07. The judge is the same network looking one piece ahead, choosing among its own 4 safest landings, with 60 plays each. So this rules out frequent blunders it could have seen. It doesn't show that a stronger player would have died. Noise makes single games unreliable: some shares fall outside 0 to 1. [Data](results/survival-deaths-luck.csv).
+- **O, S and Z do the damage.** They carry nearly all the bad luck. O was dealt 278 times in those 1,680 pieces, where 240 is normal. None of the 14 ends in a pure S and Z flood.
+- **S and Z floods aren't a practical limit.** From 10 ordinary boards, 200 random S and Z pieces were survivable each time for a player who knows them. Dealt the worst piece every time, our player dies after 25 to 34 pieces (8 games), and one particular run of 32 pieces comes up about once in 10^27. No ceiling near a billion follows from sequences like these. That isn't a proof that none exists.
+
+**A faster measure.** [`tools/raredeaths.py`](tools/raredeaths.py) replays risky moments many times over. In about a minute it gives 12.8M (11.0M–14.9M) for seed 1 and 14.1M (12.0M–16.4M) for seed 2, greedy, in line with the table. [Data](results/survival-raredeaths.csv).
+
 ### Adding points back
 
 A points network (`points-500`, the CAP 500 network with the most points per piece in continuous play) picks the move, but only among landings whose risk is within a factor of the safest one, as judged by `survive-2` ([brake.c](src/brake.c)). First look: 2.4 million pieces a row, or until 50 deaths in each of four streams. These streams include those used to pick `survive-2`. [Data](results/brake.csv).

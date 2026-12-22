@@ -24,7 +24,7 @@ int main(){
     ends+=!found; // the store may have moved on within the update
    }
    if(over&&j>=Ordinary){ // its target is the plain mean over the seven pieces, whatever follows
-    float p,y=expected(b,&p);assert(fabsf(buf[i].y-y)<1e-5f);
+    float p,y=expected(b,&p,0);assert(fabsf(buf[i].y-y)<1e-5f);
    }
   }
   assert(train_deaths-counted==own);deaths+=own;

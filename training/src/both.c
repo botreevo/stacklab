@@ -207,10 +207,13 @@ static void playBoth(char **argv){
  build(&s.target,&slow);int seed=atoi(argv[4]);long most=atol(argv[5]),limit=atol(argv[6]);
  // TETRISES=file writes every Tetris: life, pieces so far, and the rows before and after it, for tools/tetris_columns.py.
  FILE *tetrises=getenv("TETRISES")?fopen(getenv("TETRISES"),"w"):0;
+ // BOARDS=file writes every move: life, piece (0-6 for IOJLSZT), and the rows it was dealt on, for showing games.
+ FILE *moves=getenv("BOARDS")?fopen(getenv("BOARDS"),"w"):0;
  refresh();ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
   int piece=endlessPiece(&rng);pieces++;
+  if(moves){fprintf(moves,"%ld,%d,",died,piece);for(int i=0;i<20;i++)fprintf(moves,"%03x",b.rows[i]);fputc('\n',moves);}
   if(search)pickAhead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
   if(a.finished){died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];
@@ -221,6 +224,7 @@ static void playBoth(char **argv){
   b=a;b.linesCleared=b.score=b.tetrises=0;
  }
  if(tetrises)fclose(tetrises);
+ if(moves)fclose(moves);
  printf("both,%d,%d,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%.2f\n",CEILING,seed,pieces,died,points,clears[1],clears[2],clears[3],clears[4],(double)(clock()-start)/CLOCKS_PER_SEC);
 }
 static void raceBoth(char **argv){

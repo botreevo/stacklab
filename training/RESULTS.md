@@ -321,12 +321,12 @@ python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.b
 
 In theory the right price on dying when only Tetrises score is the player's own Tetrises per life. [selfprice.c](src/selfprice.c) measures that in clean games beside training and moves the price towards it. **It settles near the player's own score, within about 30% in the three runs from trained networks, but far too low to play well.** From scratch it fell to the lower limit early on and was still climbing at the end. One seed each, 15,400 updates (about 31 minutes, four at once), greedy, 40M fresh pieces on the long-cycle generator. [Data](results/selfprice.csv).
 
-| Loss on risk | Start | Price it settled at, in Tetrises | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises | Points per piece | Real risk / predicted (95%) |
+| Loss on risk | Start | Price it settled at, in Tetrises | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises | Score, of max | Real risk / predicted (95%) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| mean | survivor | 7,951 | 6,523 (5,735–7,451) | 172,414 (151,599–196,943) | 37.8% | 57.3 | 2.5 (2.2–2.9) |
-| log | survivor | 3,990 | 3,648 (3,330–4,005) | 86,393 (78,871–94,836) | 42.2% | 61.8 | 3.7 (3.4–4.1) |
-| mean | points, price 1e8 | 10,805 | 8,514 (7,351–9,917) | 224,719 (194,027–261,762) | 37.9% | 57.4 | 2.5 (2.2–2.9) |
-| mean | scratch | 712 | 1,829 (1,717–1,950) | 41,365 (38,838–44,101) | 44.3% | 63.9 | 2.2 (2.0–2.3) |
+| mean | survivor | 7,951 | 6,523 (5,735–7,451) | 172,414 (151,599–196,943) | 37.8% | 47.8% | 2.5 (2.2–2.9) |
+| log | survivor | 3,990 | 3,648 (3,330–4,005) | 86,393 (78,871–94,836) | 42.2% | 51.5% | 3.7 (3.4–4.1) |
+| mean | points, price 1e8 | 10,805 | 8,514 (7,351–9,917) | 224,719 (194,027–261,762) | 37.9% | 47.8% | 2.5 (2.2–2.9) |
+| mean | scratch | 712 | 1,829 (1,717–1,950) | 41,365 (38,838–44,101) | 44.3% | 53.2% | 2.2 (2.0–2.3) |
 
 The best fixed prices so far, 150,000 and 500,000 Tetrises, reach 16,443 and 21,882 with the log loss. The likely reason is that the network's risk is too low, so an honest price buys too little safety. The rule would need correct risks, or a price some way above the player's own score.
 
@@ -356,20 +356,26 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 - **Against the log loss:** at 50,000 from the survivor, about 14,000 against 10,405 (8,721–12,520, direct play). That is one seed each and two ways of measuring, and it doesn't hold at 150,000 (below).
 - **Targets that carry real deaths back several steps don't help.** At 50,000 from the points network they live 2.5 times as long but make a third of the Tetrises per life.
 
-**Direct play: neither better risk estimates nor the bank adds Tetrises.** Price 150,000, all from the points network at 1e8, the same training length, greedy, 40M fresh pieces each. The bank gives 16 of the 64 training games to the player's own near-death boards (`-bank16`, from [live.c](src/live.c)). [Data](results/selfprice.csv), [risk by level](results/selfprice-risk.csv).
+**The mean loss and the bank together make about half as many Tetrises again; neither clearly helps alone.** Price 150,000, all from the points network at 1e8, 15,400 updates, greedy, direct play on 40M fresh pieces (100M for the last two). The bank gives 16 of the 64 training games to the player's own near-death boards (`-bank16`, from [live.c](src/live.c)). [Data](results/selfprice.csv), [risk by level](results/selfprice-risk.csv).
 
-| Training | Seed | Deaths | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises | Points per piece | Real / predicted risk (95%) | On ordinary boards (-11) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| log loss | 1 | 62 | 17,589 (13,721–22,942) | 645,161 (503,264–841,484) | 27.3% | 46.9 | 4.3 (3.3–5.6) | 11.0 |
-| log loss | 2 | 63 | 17,790 (13,904–23,151) | 634,921 (496,251–826,260) | 28.0% | 47.7 | 4.8 (3.7–6.2) | 10.9 |
-| log loss + bank | 1 | 56 | 16,034 (12,347–21,226) | 714,286 (550,050–945,586) | 22.4% | 42.2 | 3.3 (2.5–4.3) | 8.0 |
-| log loss + bank | 2 | 36 | 19,969 (14,424–28,511) | 1,111,111 (802,582–1,586,423) | 18.0% | 37.9 | 2.6 (1.8–3.6) | 5.3 |
-| mean loss | 1 | 43 | 18,014 (13,374–24,892) | 930,233 (690,599–1,285,375) | 19.4% | 39.2 | 3.4 (2.5–4.6) | 5.9 |
+| Loss | Seed | Deaths | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises | Score, of max | Real / predicted risk (95%) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| log | 1 | 62 | 17,589 (13,721–22,942) | 645,161 (503,264–841,484) | 27.3% | 39.1% | 4.3 (3.3–5.6) |
+| log | 2 | 63 | 17,790 (13,904–23,151) | 634,921 (496,251–826,260) | 28.0% | 39.8% | 4.8 (3.7–6.2) |
+| log + bank | 1 | 56 | 16,034 (12,347–21,226) | 714,286 (550,050–945,586) | 22.4% | 35.2% | 3.3 (2.5–4.3) |
+| log + bank | 2 | 36 | 19,969 (14,424–28,511) | 1,111,111 (802,582–1,586,423) | 18.0% | 31.6% | 2.6 (1.8–3.6) |
+| mean | 1 | 43 | 18,014 (13,374–24,892) | 930,233 (690,599–1,285,375) | 19.4% | 32.6% | 3.4 (2.5–4.6) |
+| mean | 2 | 28 | 26,591 (18,398–40,016) | 1,428,571 (988,440–2,149,868) | 18.6% | 32.1% | 2.5 (1.7–3.6) |
+| mean + bank | 1 | 35 | 27,804 (19,992–39,918) | 2,857,143 (2,054,378–4,101,928) | 9.7% | 24.6% | 1.5 (1.1–2.2) |
+| mean + bank | 2 | 25 | 27,270 (18,473–42,138) | 4,000,000 (2,709,665–6,180,973) | 6.8% | 21.8% | 1.4 (0.9–2.1) |
 
-- **All five are level** within their intervals. Both seeds together, the log loss makes 17,690 (14,847–21,252) Tetrises per life without the bank and 17,573 (14,329–21,799) with it.
-- **Risk estimates do improve.** On ordinary boards real risk falls from 11 times the prediction to 5–8 with the bank and 6 with the mean loss. The player then lives longer and makes fewer Tetrises, as if the price had gone up.
-- **So risk estimates don't look like what limits these small networks.** From 150,000 to 500,000 Tetrises the peak is flat, at about 16,000–22,000 per life. The shape matters far more: rows and columns reach 123,953 and 170,903 on ordinary points at prices 1e8 and 3e8, in direct play ([frontier](results/endless-frontier.csv)).
-- **The quick estimate was too kind to one network.** It gave the mean loss 24,900 Tetrises per life where direct play gives 18,014. That was the highest of several, which is the one most likely to be flattered. The other four agree with direct play.
+- **Both changes together:** 27,600 Tetrises per life over both seeds against 17,700 for the log loss alone, 1.56 times (95% 1.15–2.12). The two seeds agree, at 27,804 and 27,270.
+- **The risk estimates are then nearly right:** real risk is 1.5 and 1.4 times the prediction, against 4.3 and 4.8.
+- **One at a time isn't clearly better.** The mean loss makes 1.21 times the log loss's Tetrises (0.90–1.62) and the bank 0.99 times. An earlier version of this section said neither helped, before the two had been tried together.
+- **The gain comes from living longer, not from more Tetrises.** They live 2.9M and 4.0M pieces against 0.64M, but only 10% and 7% of lines are Tetrises, against 27–28%. At 500,000 the mean loss goes too far (estimated 10,200 Tetrises per life), so its best price is lower than the log loss's. Prices under 150,000 haven't been tried with both.
+- **Quick estimates are good for ranking, not for the last word.** For the mean loss's two seeds they gave 24,900 and 21,900, where direct play gave 18,014 and 26,591.
+
+**The larger shape agrees so far.** Rows and columns at 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, [quick estimates](results/selfprice-quick.csv), greedy: 379,000 (328,000–439,000) Tetrises per life for the mean loss and bank, one seed, against 261,000 (229,000–299,000) for a second seed of the log loss and 241,000 (179,000–325,000) for its first. A second seed and direct play on 100M pieces are running.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart

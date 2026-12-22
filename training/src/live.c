@@ -6,6 +6,8 @@
                                     to carry on from there, for SECONDS more, in a fresh directory.
    live play MODEL SEED PIECES DEATHS   the same output as src/survive.c
 
+   With LAST_BOARDS=file in the environment, play also writes the last KEPT boards before each death.
+
    The network learns the log of a board's risk: R = the expected discount^(pieces until death). There is
    no clock. The log keeps one in a thousand and one in a billion apart. The target needs no luck, since
    it averages over the next piece q with the best landing for each:
@@ -136,18 +138,32 @@ static Board lookahead(const Board *b,int piece,const Base *base,int keep){
  }
  return best;
 }
+// The boards before a death, oldest first: seed, pieces played in the stream, pieces in this life, pieces
+// left to live, the piece to place, and the board's rows from the top (hex, leftmost column highest bit).
+#define KEPT 200
+typedef struct { Board b; int piece; } Moment;
+static Moment recent[KEPT];
+static void lastBoards(FILE *f,int seed,long pieces,long age){
+ for(int left=age<KEPT?age:KEPT;left--;){
+  Moment *m=recent+(age-1-left)%KEPT;fprintf(f,"%d,%ld,%ld,%d,%d,",seed,pieces,age,left,m->piece);
+  for(int i=0;i<20;i++)fprintf(f,"%03x",m->b.rows[i]);
+  fputc('\n',f);
+ }
+ fflush(f);
+}
 static void player(char **argv){
  int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;
  if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
  if(getenv("SEARCH_WITHIN"))searchWithin=atof(getenv("SEARCH_WITHIN"));
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  build(&s.target,&slow);int seed=atoi(argv[3]);long most=atol(argv[4]),limit=atol(argv[5]);
- ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
+ FILE *last=getenv("LAST_BOARDS")?fopen(getenv("LAST_BOARDS"),"w"):0;if(last)fprintf(last,"seed,pieces,age,left,piece,rows\n");
+ ENDLESS(rng,seed);Board b={0};long age=0,pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;prepare(&b,&s.target,&slow,&base,&c);
-  int piece=endlessPiece(&rng);pieces++;
+  int piece=endlessPiece(&rng);pieces++;recent[age++%KEPT]=(Moment){b,piece};
   if(search)a=lookahead(&b,piece,&base,search);else safest(&b,piece,&s.target,&slow,&base,&a);
-  if(a.finished){died++;b=(Board){0};continue;}
+  if(a.finished){if(last)lastBoards(last,seed,pieces,age);age=0;died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];
   b=a;b.linesCleared=b.score=b.tetrises=0;
  }

@@ -10,7 +10,8 @@ judges its 3 safest landings one piece ahead. Add :ABOVE=x or :WITHIN=f to searc
 Runs SEEDS (default 4) separate piece streams for each player and ceiling, every one stopping at PIECES
 pieces or DEATHS deaths. Each stream is kept in runs-live/cache as it ends, so a run that is cut off carries
 on: use many short streams (5,000,000 pieces is about a minute) and not a few long ones. FIRST (default 1) is
-the first stream. FLAGS adds build options, and must match those a network was trained with (START). A NAME=MODEL player comes from src/live.c. Rows are added to OUT.csv, so long
+the first stream. For src/live.c players the last 200 boards before each death are kept beside it, as .last.
+FLAGS adds build options, and must match those a network was trained with (START). A NAME=MODEL player comes from src/live.c. Rows are added to OUT.csv, so long
 runs at the real ceiling, 15, can be a separate call. Repeating a row replaces it.
 
 Deaths are taken as a Poisson count, so the 95% interval on pieces per life is exact for a steady death
@@ -48,7 +49,7 @@ def go(j):
     cmd = j[3]; key = hashlib.sha256(b'|'.join([Path(x).read_bytes() if isinstance(x, Path) or x.endswith('.bin') else x.encode() for x in cmd])).hexdigest()[:24]
     f = cache / f'{key}.csv'
     if not f.exists():
-        t = f.with_suffix('.tmp'); t.write_text(subprocess.check_output(cmd, text=True)); t.replace(f)
+        t = f.with_suffix('.tmp'); t.write_text(subprocess.check_output(cmd, text=True, env={**os.environ, 'LAST_BOARDS': str(f.with_suffix('.last'))})); t.replace(f)
     return f.read_text().strip().split(',')
 with ThreadPoolExecutor(int(os.environ.get('WORKERS', os.cpu_count()))) as pool:
     done = list(pool.map(go, jobs))

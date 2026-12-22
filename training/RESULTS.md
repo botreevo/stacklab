@@ -2726,6 +2726,25 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 - The whole cost includes the teachers: about 23 core-hours each.
 - [Summary](results/taught/summary.csv), [races without search](results/taught/races.csv), [races with search](results/taught/search-races.csv), [timing](results/taught/timing.csv), [reserved races](results/confirmation-340-taught.csv), networks `models/taught/five-pair-*-24000-avg3000.bin`.
 
+#### The same network at faster settings
+
+**Seed 1 beats the student by 0.9 to 2.7 points of max at no more than 5% extra time, and by itself reaches the level of the previous record player in about a quarter of the time.** Development races, blocks 0–7, 2,048 a setting, so not confirmed. Search is adaptive, up to two pieces ahead, with [a table fitted to it](models/adaptive/taught-five-pair-1-24000-avg3000-two-ahead.txt) and `five-642556484-8200-medium.net`.
+
+| Search | µs a move † | % of max | Topped out | Against the student, which takes |
+|---|---:|---:|---:|---:|
+| None | 42 | 70.25 ± 0.21 | 9.1% | +2.73 ± 0.28 without search, 42 µs |
+| .1 | 83 | 72.75 ± 0.20 | 6.9% | +1.70 ± 0.24 at .1, 79 µs |
+| .02 | 211 | 73.57 ± 0.19 | 6.0% | +0.89 ± 0.23 at .01, about 300 µs ‡ |
+| .004 | 475 | 74.19 ± 0.19 | 4.9% | +0.86 ± 0.23 at .002, about 610 µs ‡ |
+
+† Idle machine, 16 rounds of alternating turns beside the student and the 54,000-update network. This run's clock reads about 5% lower than earlier tables.
+‡ Its [earlier idle time](results/timing/student-two-ahead-dial.csv) less 5%.
+
+- **Against the previous record player** (.001, three ahead, 1,800 µs), .004 is −0.09 ± 0.22.
+- **With run 1's table** it scores 73.03, 73.78 and 74.43 at .1, .02 and .004, in 110, 352 and 780 µs: higher at the same price, no better for the time.
+- **Against the 54,000-update network** at the same settings it leads by 1.18 ± 0.27 without search, 0.60 ± 0.24 at .1, 0.50 ± 0.22 at .02 and 0.03 ± 0.21 at .004, where it is also 9% faster.
+- [Races](results/taught/fast-races.csv), [times](results/timing/taught-fast.csv).
+
 ### Twice as long, and an average for a finish
 
 **Going on to 54,000 updates adds about a point of max, and a running average beats the decayed finish at both lengths, on both seeds.** The one-phase recipe at a constant 0.0005, two seeds, one core each. Greedy 340-piece races, blocks 0–31, 8,192 a network, % of max. Race luck is about ±0.12 on each score.

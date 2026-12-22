@@ -2,6 +2,14 @@
 
 What the parallel training sessions are working towards, and the rules that keep their results comparable. The coordinator keeps this file current. Results go in [RESULTS.md](RESULTS.md).
 
+## What counts (decided by Andrew, 23 December Sydney)
+
+1. **The number of Tetrises is the score**, in races of every length, in 130-line games and in endless play. The maximum is one Tetris for every 10 pieces: 34 at 340 pieces, 100 at 1,000, 1,000 at 10,000. Quote the count, with the percentage of that maximum beside it.
+2. **The old measure is called "NES score"**, always by that name. It's a secondary curiosity: report it beside Tetrises, choose nothing by it.
+3. **New training for strength pays for Tetrises only.** Runs and tests already under way finish on the measure they declared, and report both. Everything below written in points or percentages of the maximum before this date is NES score.
+4. **Open question:** in strong play, does training for one measure cost anything on the other? Two pairs of networks, alike but for what they're paid for, will answer it.
+5. **Choosing the pieces is a main goal**: unkind pieces and kind ones, from one network, for handicaps and an easy mode. **How the odds change is not decided.** Measure whatever helps Andrew choose, and don't train or build around one rule until then.
+
 ## Goals
 
 1. **Best player at 340 pieces**, starting from an empty board. Andrew chose 340 as a rough equivalent of the older 130-line game, erring slightly short of its 346-piece average. Any training history is allowed.
@@ -53,6 +61,7 @@ First, how long can a player live if it is trained only to survive? Then, how ma
 340-piece races ([details](RESULTS.md)):
 
 - **Best player at 340 pieces, confirmed on blocks 100–115 on 22 December at 21:40 UTC:** `five-pair-1-24000-avg3000`, a normal-sized network [taught by the two 5x networks](RESULTS.md#taught-by-the-two-5x-networks) and then improved by self-play, with adaptive search up to three pieces ahead at a price of .00115 and the same pruner as the previous best. It scores 75.0% of max (30,584 ± 53), with a 73.7% Tetris rate, topping out in 3.4% of races, 0.60 ± 0.15 points of max above the previous best in about the same time. It took about 4 core-hours, plus about 23 for each of its two teachers. Comparisons already under way keep the previous best as their opponent. New ones use this player.
+- **Confirmation of the same network at faster settings, fixed on 22 December before any race was played, approved by the coordinator at 21:54 UTC.** `models/taught/five-pair-1-24000-avg3000.bin`, 340 pieces, blocks 100–115, 4,096 races a setting, once. Pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`; adaptive search up to two ahead with its own table, `models/adaptive/taught-five-pair-1-24000-avg3000-two-ahead.txt`. Four paired tests against the student's stored races there: (1) no search (42 µs) against no search (42); (2) .1 (83 µs) against .1 (79, so the new player has 5% more time); (3) .02 (211 µs) against .01 (about 300); (4) .004 (475 µs) against .002 (about 610). Clear means two standard errors. Setting 4 is also compared, without a test, with the previous best player. All four are reported whatever they show. Checked first: the stored files hold races 0–255 of all 16 blocks at each setting, and today's build repeats the student's development races exactly (16 races a setting).
 - **Best until then, confirmed on the same blocks:** `onephase-2469936583-27800-avg1000`, trained from scratch in about 5 core-hours, with adaptive search up to three pieces ahead at a price of .001 and a right-well pruner. It scores 74.4% of max (30,338 ± 55), with a 73.2% Tetris rate, topping out in 4.3% of races, 0.53 ± 0.16 points of max above the student in about the same time. It was the better of two seeds.
 - **Best before that, confirmed on the same blocks:** the student (below) with the same search: 30,121 ± 52 at about 1.7 ms a move, topping out in 4.8% of races. Two pieces ahead gets 29,977 ± 56 (5/3) at 1.6 ms and 29,836 ± 59 (adaptive) at 0.46 ms. Spending more than price .001 gained nothing clear.
 - **Best from-scratch player, same blocks:** the 27K network (run 1 of the generator) with the same search, 29,732 ± 54; greedy it scores 27,050 ± 68. The student leads it by 245 ± 64 with that search but tops out more often, 5.7% against 3.6%.

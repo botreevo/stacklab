@@ -7,7 +7,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | | **Practice games** | | | |
 | 1 | Boards at once | 64, played in turn | fewer, or one | **fewer tested**: [32 is no better and about a quarter slower, 16 collapse](RESULTS.md#boards-at-once). 256 and 1,024 being tried |
 | 2 | Decisions an update | 1,000 | | [500 is worse on both seeds](RESULTS.md#decisions-an-update); 2,000 to be tried |
-| 3 | Clock | every board counts down from 340 pieces and starts again on the same board at 0 | separate 340-piece games | running (`games`) |
+| 3 | Clock | every board counts down from 340 pieces and starts again on the same board at 0 | separate 340-piece games | **earns its place**: separate games cost about 30, because training gets stuck early |
 | 4 | Staggered clocks | the 64 clocks start spread over 1–340 | all start at 340 | running, with 3 |
 | 5 | After topping out | copy another live board at random, clock runs on | an empty board | **tested, stays**: an empty board costs 0.67 ± 0.13, corrected for the well side |
 | 6 | Choosing moves | best points now plus the network's value after, no random moves | | already the simplest |
@@ -34,7 +34,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 24 | Hidden layer | 64 | | size sweep under way |
 | 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **candidate to drop**: removing it costs 0.21 ± 0.11 |
 | 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.71 ± 0.13, corrected for the well side |
-| 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | running (`plainclock`) |
+| 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | **earns its place**: the plain clock costs 1.03, on two seeds, both with a right well |
 | 28 | Starting weights | uniform, scaled by inputs; biases zero; the output small but not zero | | zero is known to fail: every value ties, so every board tops out |
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
@@ -138,9 +138,29 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 
 **One pass instead of three costs 3.09 ± 0.22 points of max, so three passes stay.** Seed 642556484 scores 63.9% against 66.8% (−2.87 ± 0.16 race luck), seed 1103189712 63.2% against 66.6% (−3.32 ± 0.15). ± on the mean is the spread between two seeds. It took about 5,000 seconds of training against 5,300, on a shared machine, so it saves little time. It was tried at the same number of updates and the same rate only; a higher rate might recover some of it. [Every race](results/ablations/steered-races.csv).
 
+### A plainer clock, and separate games
+
+**Both parts stay.** Against steered unchanged runs on the same seeds, 8,192 paired greedy races each, blocks 0–31. ± on a seed is race luck, on a mean the spread between two seeds.
+
+| Arm | Seed | Score, of max | Against unchanged | Topped out | Unchanged |
+|---|---|---:|---:|---:|---:|
+| plain clock | 642556484 | 65.7% | −1.09 ± 0.15 | 12.0% | 11.8% |
+| plain clock | 1103189712 | 65.6% | −0.96 ± 0.15 | 15.6% | 20.3% |
+| **plain clock** | **mean** | | **−1.03 ± 0.06** | | |
+| separate games | 642556484 | 39.7% | −27.10 ± 0.18 | 62.2% | 11.8% |
+| separate games | 1103189712 | 33.6% | −32.99 ± 0.18 | 63.8% | 20.3% |
+| **separate games** | **mean** | | **−30.0 ± 2.9** | | |
+
+- **The plain clock probably costs about 1.** The two seeds agree, but closer than luck between seeds usually allows, so the ±0.06 is too small to believe. The four-seed test of the survival output suggests an error nearer 0.5.
+- **Separate games get stuck.** The score in training nearly levels off by about 1,500 updates, on both seeds. By then the unchanged recipe is far ahead and still climbing.
+- **That loss was too big to take on trust, so the code was checked.** Targets stop at the end of a game. All boards start on the same clock, but by the end of the run the clocks were spread over the whole race. Deaths in training match deaths in the races.
+- **The clock is what matters here, not the empty board after a death.** That change alone, with the clock running on, cost 0.67 with the side taken off. Separate games differ from it in two ways: the board is also emptied when the clock reaches 0, and the clock goes back to 340 after a death. Which of the two gets training stuck, and why, wasn't tested.
+- One separate-games run had no clear well until 7,200 updates, so `STEER` left it alone until then. It was right by itself.
+- [Every race](results/ablations/steered-races.csv).
+
 ### Predicting the spread of points still to come, for training only
 
-**No gain so far at weight 0.1 or 1, on two seeds each.** The survival output is replaced by 112 outputs that predict how the points still to come are distributed (`-DSURVIVAL=0 -DSPREAD=1 -DSPREADWEIGHT=.1f` or `1.f`). They only shape the shared layers in training, and never choose a move. Points of max, 8,192 paired greedy races a seed, blocks 0–31, every run with a right well. ± on a seed is race luck, on a mean the spread between two seeds, which is a poor guide with only two.
+**Closed: no gain at weight 0.1 or 1 on this recipe.** Weight 1 comes to +0.05 ± 0.29 points of max over four seeds, weight 0.1 to −0.31 ± 0.19 over two. The survival output is replaced by 112 outputs that predict how the points still to come are distributed (`-DSURVIVAL=0 -DSPREAD=1 -DSPREADWEIGHT=.1f` or `1.f`). They only shape the shared layers in training, and never choose a move. Points of max, 8,192 paired greedy races a seed, blocks 0–31, every run with a right well. ± on a seed is race luck, on a mean the spread between its seeds, which is a poor guide at weight 0.1, with only two.
 
 | Weight | Seed | Score, of max | Against unchanged | Against no survival output | Topped out |
 |---|---|---:|---:|---:|---:|
@@ -149,11 +169,15 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 | **0.1** | **mean** | | **−0.31 ± 0.19** | **−0.13** | |
 | 1 | 642556484 | 66.1% | −0.66 ± 0.15 | −0.26 ± 0.16 | 11.6% |
 | 1 | 1103189712 | 66.5% | −0.05 ± 0.16 | −0.07 ± 0.16 | 13.6% |
-| **1** | **mean** | | **−0.35 ± 0.31** | **−0.17** | |
+| 1 | 3626284108 | 66.7% | +0.74 ± 0.16 | +0.37 ± 0.17 | 13.6% |
+| 1 | 1285976916 | 66.3% | +0.18 ± 0.16 | +1.37 ± 0.16 | 10.8% |
+| **1** | **mean of 4** | | **+0.05 ± 0.29** | **+0.35 ± 0.37** | |
 
-- **It isn't clearly worse either.** The no-survival test above varied by 0.67 between seeds, so two seeds can't see an effect this small. Seeds 3626284108 and 1285976916 follow at weight 1.
-- **The outputs did learn.** Played on from 64 training boards, 1,280 games a network, the results fall close to evenly over the predicted spread: 12–16% in the lowest tenth and 5–8% in the highest, where 10% would be perfect.
-- **Their pull is real at weight 1.** On the last shared layer it is 26% and 75% of the points output's, against 4% and 5% at weight 0.1. Weight 0.01 would be about 0.5%, so those runs were stopped partway, before any race.
+- **A gain or loss of about 0.5 could still hide in this.** It would take many more seeds to see, and the outputs are an extra part, so they'd have to earn their place.
+- **Fewer races topped out at weight 1:** 11.6%, 13.6%, 13.6% and 10.8%, against 11.8%, 20.3%, 20.1% and 16.8% unchanged. That was noticed afterwards and made no difference to the score.
+- **It says nothing about other starting points.** The outputs may still help a weaker recipe, or another kind of training.
+- **The outputs did learn.** Played on from 64 training boards, 1,280 games a network, the results fall close to evenly over the predicted spread: 10–16% in the lowest tenth and 5–8% in the highest, where 10% would be perfect.
+- **Their pull is real at weight 1.** On the last shared layer it is 26% to 75% of the points output's, against 4% and 5% at weight 0.1. Weight 0.01 would be about 0.5%, so those runs were stopped partway, before any race.
 - [Every race](results/ablations/steered-races.csv).
 
 ### Everything droppable together: the rule, written before the runs

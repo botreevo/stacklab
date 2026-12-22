@@ -1,0 +1,15 @@
+setting,network,training,races,points,pct_of_max,se,over_controls,over_controls_se,over_c875,over_c875_se,topped
+search .001,start,"record network at 27800, avg 1000",4096,30303,74.27,0.13,-0.02,0.13,0.0,0.15,0.0381
+search .001,record-a,"1000 decisions, trace .875",4096,30269,74.19,0.13,-0.1,0.07,-0.08,0.14,0.0466
+search .001,record-b,"1000 decisions, trace .875, second pieces",4096,30353,74.39,0.12,0.1,0.07,0.12,0.14,0.0396
+search .001,c875-a,"4000 decisions, trace .875",4096,30302,74.27,0.13,-0.02,0.13,0.0,0.0,0.042
+search .001,t95-a,"4000 decisions, trace .95",4096,30215,74.06,0.13,-0.23,0.13,-0.21,0.15,0.0542
+search .001,t95-b,"4000 decisions, trace .95, second pieces",4096,30220,74.07,0.14,-0.22,0.14,-0.2,0.15,0.0469
+search .001,t98-a,"4000 decisions, trace .98",4096,30180,73.97,0.13,-0.32,0.13,-0.3,0.15,0.0491
+no search,start,"record network at 27800, avg 1000",8192,27755,68.03,0.12,-0.54,0.13,-0.48,0.15,0.1318
+no search,record-a,"1000 decisions, trace .875",8192,27950,68.5,0.11,-0.07,0.07,-0.0,0.14,0.1191
+no search,record-b,"1000 decisions, trace .875, second pieces",8192,28004,68.64,0.11,0.07,0.07,0.13,0.14,0.1263
+no search,c875-a,"4000 decisions, trace .875",8192,27950,68.51,0.12,-0.06,0.12,0.0,0.0,0.1223
+no search,t95-a,"4000 decisions, trace .95",8192,27928,68.45,0.12,-0.12,0.12,-0.06,0.14,0.1355
+no search,t95-b,"4000 decisions, trace .95, second pieces",8192,27872,68.31,0.12,-0.26,0.12,-0.19,0.14,0.142
+no search,t98-a,"4000 decisions, trace .98",8192,27667,67.81,0.12,-0.76,0.13,-0.69,0.15,0.1528

@@ -5,5 +5,5 @@ __pycache__/
 /legacy/split/bin/
 *.tmp
 *.o
-fitted/exact.so
+fitted/*.so
 fitted/data/

@@ -99,18 +99,19 @@ def measure(net, n, test, kind):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('net'); a.add_argument('seed', type=int)
     a.add_argument('--depth', type=int, default=4); a.add_argument('--mix', default='all'); a.add_argument('--epochs', type=int, default=20)
-    a.add_argument('--boards', type=int, default=56000); a.add_argument('--threads', type=int, default=4); a = a.parse_args()
+    a.add_argument('--boards', type=int, default=56000); a.add_argument('--data', default='train.npz'); a.add_argument('--threads', type=int, default=4); a.add_argument('--first', type=int, default=1, help='carry on from the saved network of the depth before'); a = a.parse_args()
     torch.set_num_threads(a.threads); rng = np.random.default_rng(a.seed); torch.manual_seed(a.seed)
-    train = np.load(D / 'train.npz'); test = dict(np.load(D / 'test.npz'))
+    train = np.load(D / a.data); test = dict(np.load(D / 'test.npz'))
     for n in (3, 4):
         if (D / f'exact{n}.npz').exists(): test |= dict(np.load(D / f'exact{n}.npz'))
     N = a.boards; share = dict(all=(.5, .25, .25), normal=(1, 0, 0), nopick=(.67, .33, 0))[a.mix]
     pick = lambda k, f: train[k][rng.permutation(len(train[k]))[:int(N * f)]]
     base = np.concatenate([pick('normal', share[0]), pick('disrupted', share[1])]); C0 = Children(base)
     probe = {k: Children(test[f'{k}_board'][:1000]) for k in ('normal', 'disrupted')}
-    net, prev = NETS[a.net](), None; t = time.time(); tag = f'{a.net}-{a.seed}-{a.mix}' + (f'-e{a.epochs}' if a.epochs != 20 else '')
+    net, prev = NETS[a.net](), None; t = time.time(); tag = f'{a.net}-{a.seed}-{a.mix}' + (f'-e{a.epochs}' if a.epochs != 20 else '') + ('' if a.data == 'train.npz' else '-' + a.data[:-4])
     print(tag, sum(p.numel() for p in net.parameters()), 'weights', len(C0.child), 'children', flush=True)
-    for n in range(1, a.depth + 1):
+    if a.first > 1: net.load_state_dict(torch.load(D / f'{tag}-{a.first - 1}.pt')); prev = copy.deepcopy(net)
+    for n in range(a.first, a.depth + 1):
         y = C0.label(C0.q(prev)); loss = fit(net, base, y, a.epochs, a.seed * 100 + n); pre = None
         if share[2]:
             more = C0.picks(C0.q(net), rng, int(N * share[2])); Cp = Children(more); yp = Cp.label(Cp.q(prev))

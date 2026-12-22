@@ -6,6 +6,9 @@
 #ifndef SPATIAL
 #define SPATIAL 0
 #endif
+#ifndef DEEP // DEEP=n adds n convolutions to the row-and-column shape: see deep.h
+#define DEEP 0
+#endif
 #if SPATIAL
 #include "spatial.h"
 #else
@@ -189,7 +192,7 @@ static float probability(const Net *net,const Cache *c){
 // Apply PARAM to every weight.
 #if SPATIAL
 #define MATRIX(field,n,m) for(int i=0;i<(n);i++)for(int j=0;j<(m);j++)PARAM(field[i][j])
-#define EACH_PARAM do{MATRIX(kernel,Bits+1,H);MATRIX(rows,10*H+1,R);MATRIX(cols,18*H+1,C);MATRIX(dense,F,D);\
+#define EACH_PARAM do{MATRIX(kernel,Bits+1,H);for(int l=0;l<DEEP;l++)MATRIX(conv[l],9*H+1,H);MATRIX(rows,10*H+1,R);MATRIX(cols,18*H+1,C);MATRIX(dense,F,D);\
  MATRIX(residual,D+1,D);for(int j=0;j<=D;j++){PARAM(out[j]);PARAM(win[j]);}}while(0)
 #else
 #define EACH_PARAM do{for(int j=0;j<H;j++){PARAM(out[j]);PARAM(win[j]);\

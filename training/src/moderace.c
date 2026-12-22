@@ -17,6 +17,10 @@
      matched   the same piece as often as can be, given the other player's game in FOLLOW, else from what's left over
    TRACE=file writes that game: race, piece number, piece and the seven odds.
 
+   LUCK=1 adds a last column, the race's luck: over all its pieces, what the judge says the piece dealt was worth, less the
+   average over the seven at the odds dealt. It averages 0 whatever the judge. With a judge built for Tetrises only it's in
+   thousands of points there too, 1.2 a Tetris.
+
    WORTHS=n prints instead, for every nth piece, race,piece number and what the judge says each of the seven is worth.
 
    A line for each race: race,tetrises,points,pieces,topped,singles,doubles,triples,last, with points on the normal scores and
@@ -61,7 +65,7 @@ int main(int argc,char **argv){
 #endif
  lapse=getenv("LAPSE")?atof(getenv("LAPSE")):0;
  if(getenv("MISTAKE")){const char *m=getenv("MISTAKE");mistake=!strcmp(m,"near")?Near:!strcmp(m,"lesser")?Lesser:Random;assert(mistake||!strcmp(m,"random"));assert(mistake!=Lesser||KIND==0||KIND==3);}
- int every=getenv("WORTHS")?atoi(getenv("WORTHS")):0;
+ int every=getenv("WORTHS")?atoi(getenv("WORTHS")):0,lucky=getenv("LUCK")!=0;
  const char *way=getenv("DEALING")?getenv("DEALING"):"line";int byRace=!strcmp(way,"race"),matched=!strcmp(way,"matched");assert(byRace||matched||!strcmp(way,"line"));
  FILE *trace=getenv("TRACE")?fopen(getenv("TRACE"),"w"):0,*other=matched?fopen(getenv("FOLLOW"),"r"):0;assert(!matched||other);
  static struct {int piece;double p[7];} theirs[20000];int theirCount=0,held=0,pr=-1,pn=0,pq=0;double pp[7];assert(length<=20000);
@@ -73,21 +77,22 @@ int main(int argc,char **argv){
    if(pr>race)break;
    if(pr==race){assert(pn==theirCount);theirs[theirCount].piece=pq;memcpy(theirs[theirCount++].p,pp,sizeof pp);}held=0;
   }
-  Board b={0};
+  Board b={0};double luck=0;
 #if BUDGETS
   b.budget=1;
 #endif
   int n=0,died=0,last4=0,clears[5]={0};
   while(n<length&&!died){
-   double x[7]={0},p[7];if(leaves)leaves(length-1-n);if(strength||favour||budget||(every&&n%every==0))risks(b.rows,x);
+   double x[7]={0},p[7];if(leaves)leaves(length-1-n);if(strength||favour||budget||lucky||(every&&n%every==0))risks(b.rows,x);
    if(every&&n%every==0){printf("%d,%d",race,n);for(int i=0;i<7;i++)printf(",%.7g",-x[i]);puts("");}
    if(budget){for(int i=0;i<7;i++)x[i]=-x[i];rule(budget,x,p);}else if(favour)byRatio(x,p);else tilted(x,strength,p);
    int piece=byRace?dealRace(race,n,p):matched&&n<theirCount?dealMatched(theirs[n].piece,theirs[n].p,p,&dealer):dealBy(p,&dealer);
+   if(lucky){double mean=0;for(int i=0;i<7;i++)mean+=p[i]*x[i];luck+=(budget?x[piece]-mean:mean-x[piece])*.001;}
    if(trace)fprintf(trace,"%d,%d,%d,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g\n",race,n,piece,p[0],p[1],p[2],p[3],p[4],p[5],p[6]);
    toCome=length-1-n;
    Board a=place(b,piece);died=a.finished;n++;if(!died)clears[a.linesCleared]++;if(!died&&a.linesCleared==4)last4=n;
    b=a;b.linesCleared=b.score=b.tetrises=0;
   }
-  if(!every)printf("%d,%d,%d,%d,%d,%d,%d,%d,%d\n",race,clears[4],40*clears[1]+100*clears[2]+300*clears[3]+1200*clears[4],n,died,clears[1],clears[2],clears[3],last4);
+  if(!every){printf("%d,%d,%d,%d,%d,%d,%d,%d,%d",race,clears[4],40*clears[1]+100*clears[2]+300*clears[3]+1200*clears[4],n,died,clears[1],clears[2],clears[3],last4);if(lucky)printf(",%.4f",luck);puts("");}
  }
 }

@@ -42,5 +42,6 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 
 - Pull before pushing to `training`, and merge rather than force-push. Give each experiment its own section and files.
 - Commit code, tables and small models here. Raw runs and large checkpoints go in the private lab repo. Session disks are temporary, so push anything worth keeping as soon as a run ends.
+- Keep every long run attached to your session: start it, or a watcher that waits for it, as a background task. A run that is only detached stops when an idle session loses its machine. Save resumable state every few minutes, and push it to the lab repo at each checkpoint.
 - Publish null results too, briefly.
 - Andrew wants to see results as charts. Push the CSV behind every result (learning curves, score against time per move, paired differences) with standard errors, so it can be plotted.

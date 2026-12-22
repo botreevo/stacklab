@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 01:05.
+Updated 22 Dec, 02:00.
 
 ## Running
 
@@ -14,7 +14,7 @@ Updated 22 Dec, 01:05.
 | Zen 3 | Student in self-play at 0.0001: the first run continues, and a second seed checks the gain repeats. Self-play from boards spoiled by weakened play: none, 1 in 100 and 1 in 25 moves, 4 seeds each, first read about 03:05 | | about 05:15 |
 | Strategy | 16-shape screen, second seed, due about 02:00. Distil search into the 27K network: arm C seed 1 scored about 02:00, C seed 2 with A and B about 02:55 | Fixed board sets from weakened play, three levels, three fits each | about 04:15 |
 | Zen 4 | Horizon 100 against 500 with seven-piece targets, from scratch, 4 seeds each, scored at 340 and 1,000 pieces and in continuous play, due about 02:15 | 4 more seeds each if 340 needs them. 10,000 pieces for the better arm. Work out what kills players, from the long races' survival curves | about 03:30 |
-| Zen 5 | One extra residual convolution (`DEEP=1`, 54,218 weights) against row-and-column (51,898), from scratch, 2 seeds each, first look at 1 hour of training, about 02:45 | 2-hour copies, then 4-hour ones about 07:00. 2 more deeper seeds if it earns them | 07:00 to 11:30, sooner if deeper is clearly behind |
+| Zen 5 | One extra residual convolution (`DEEP=1`, 54,218 weights) against row-and-column (51,898), from scratch, 2 seeds each. Lost 33 minutes to a restart. First look at 1 hour of training, about 03:20 | 2-hour decision about 04:50, then 4-hour copies about 07:15. 2 more deeper seeds if it earns them | 04:50 if deeper is clearly behind, else 07:15 or later |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

@@ -57,7 +57,7 @@ Scores are the share of the maximum possible, 120 points for each of the 340 pie
 
 ### Removals, one at a time
 
-Each against the unchanged recipe on the same seed, 8,192 paired greedy races, blocks 0–31. ± is race luck only. Both of these used the decayed finish on each side.
+Each against the unchanged recipe on the same seed, 8,192 paired greedy races, blocks 0–31. ± is race luck only. The first two used the decayed finish on both sides, the rest the running average.
 
 | Arm | Seed | Score, of max | Against unchanged | Topped out | Unchanged |
 |---|---|---:|---:|---:|---:|

@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 07:12.
+Updated 22 Dec, 07:20.
 
 ## Running
 
@@ -19,11 +19,11 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo5 | The one-phase recipe after about 4.2 core-hours: confirmed at 27,334 ± 67 and 27,142 ± 68, on average 189 ± 75 above the 27K network. One extra convolution (`DEEP=1`) against the control in search at equal time per move | Two more deeper seeds, about 3 hours, to settle it | about 10:00 |
 | Turbo8 | Learning rates for the one-phase recipe at about 1 core-hour. Early copies: .0005 and .001 level, .00025 behind, .002 dropped. 1-hour scores about 07:40, four seeds about 08:50 | Batch, trace length, random mirroring (`MIRROR=1`, Andrew's idea), then the winner at 2 hours | after 08:50 |
 | Turbo9 | Network size from scratch. The smallest (13,342 weights) is 1,055 and 565 behind today's 51,898 at equal updates, for about half the compute; equal-time runs under way. Largest (115,670) first scores about 07:45 | Pruned search at 44, 136 and 460 µs if the smallest holds up | about 11:30 |
-| Turbo10 | Points plus a price on dying in the row-and-column shape: 1e7 and 3e7 being scored, 3e8 and 1e8 training, scored about 08:40. Predicted against real risk for each | The Tetris-only rule in this shape, once Turbo13 shows whether its new loss helps | after 08:40 |
+| Turbo10 | Points plus a price on dying in the row-and-column shape: 1e7 and 3e7 being scored, 3e8 and 1e8 training, scored about 08:40 | Survival trained against partly adversarial pieces (Andrew's idea), small networks first, 2 seeds each. Then the Tetris-only rule in the larger shape | times to come |
 | Turbo11 | A network with about 5 times the arithmetic (40/56/32/160, 287,170 weights) from scratch with four threads, first seed. Scores at 2,400 updates about 07:35, 7,200 about 08:50 (the first to decide on), 15,000 about 10:35. The bar is a lead of 200 on two seeds | On to 26,800 updates, then search at equal time per move if it leads | after 10:35 |
 | Turbo12 | A better student. Averaging weights is closed: between the two seeds it loses 510 to 1,038, within a run it gains nothing. Now both seeds continue, at a constant rate and with a falling rate and larger batches, keeping running averages. First answer on whether an average replaces the decayed finish about 08:45 | Greedy scores about 12:45, then search for anything leading by 150 | about 12:45 |
 | Turbo13 | Only Tetrises count, with a price on dying that adjusts itself. It found real risk about 5 times the predicted risk, 13–15 times on ordinary boards, and is testing a loss meant to fix that. Four runs, scored about 07:45 | Second seeds and a fixed price with the new loss, about 08:35, then practice on risky boards the player reached itself | after 08:35 |
-| Turbo14 | Outright survival: search on risky boards for the strongest survivors, 100M pieces each, about 07:10; 1 billion pieces for survivor seed 1, about 07:45; what kills them, about 08:30 | 1 billion pieces with the best Tetris-only network | after 08:30 |
+| Turbo14 | Outright survival. 100M fresh pieces each: 7 and 7 deaths greedy (14 million a life), 4 and 0 when it searches on risky boards. 1 billion pieces for seed 1 with that search, about 08:00, and an earlier trigger for search. Building a bank of the player's own near-death boards (Andrew's idea) | Train from that bank, and from boards an adversary helps to find, against today's trainer, 2 seeds each. 1 billion pieces with the best Tetris-only network | times to come |
 | Turbo15 | The from-scratch recipe has 28 parts, listed in [RECIPE.md](RECIPE.md). Removing nine of them one at a time at 7,200 updates, 2 seeds each: averaging against the decayed finish about 08:00, first two removals about 08:45, all nine about 12:45–13:30 | Everything that looks droppable, dropped together, 4 seeds | after 13:30 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.

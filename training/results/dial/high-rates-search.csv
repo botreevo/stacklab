@@ -1,0 +1,4 @@
+network,search,direct_pieces,direct_deaths,singles,doubles,triples,tetrises,share_of_cleared_lines_pct,ms_a_move
+tetris-rc-high-1000-1,best 3 one ahead every move,2000000,3,168587,52088,5889,127373,63.7,2.11
+tetris-rc-high-10-1,best 3 one ahead every move,2000000,197,140507,37775,4819,141713,71.1,2.21
+tetris-rc-burned-20-1,best 3 one ahead every move,2000000,1294,127549,31569,4174,144973,74.1,2.14

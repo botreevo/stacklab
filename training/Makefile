@@ -36,6 +36,8 @@ test: all
 	$(BUILD)/test-look
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UMIRROR -UHARD -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -DSPREAD=1 -DSPREADWEIGHT=.1f tests/spread.c -lm -o $(BUILD)/test-spread
 	$(BUILD)/test-spread
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -UCENTRED -DCENTRED=1 tests/centred.c -lm -o $(BUILD)/test-centred
+	$(BUILD)/test-centred
 	$(CC) $(FLAGS) -UDELTA tests/gradient.c -lm -o $(BUILD)/test-gradient
 	$(BUILD)/test-gradient
 	$(CC) $(FLAGS) -UDELTA -USPATIAL -DSPATIAL=1 -USYM tests/cached.c -lm -o $(BUILD)/test-cached
@@ -236,17 +238,15 @@ $(BUILD)/total: src/total.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
 
+# The same records from the searching player: make $(BUILD)/total-search
+GOAL=$(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2
+SEARCHER=-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3
+$(BUILD)/total-search: src/total.c src/searcher.c FORCE | $(BUILD)
+	$(CC) $(GOAL) $(SEARCHER) $< -lm -o $@
+
 # Playing for a score, and to win, in 130-line games: make goal
 .PHONY: goal
 goal: $(BUILD)/goal
-$(BUILD)/goal: src/goal.c FORCE | $(BUILD)
-	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 $< -lm -o $@
-
-# Do search and longer training fix the same mistakes? See the top of src/agree.c.
-$(BUILD)/agree: src/agree.c FORCE | $(BUILD)
-ifdef GENERATOR
-	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
-	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
-else
-	$(CC) $(FLAGS) $< -lm -o $@
-endif
+$(BUILD)/goal: src/goal.c src/searcher.c FORCE | $(BUILD)
+	$(CC) $(GOAL) $(SEARCHER) -c src/searcher.c -o $(BUILD)/searcher.o
+	$(CC) $(GOAL) $< $(BUILD)/searcher.o -lm -o $@

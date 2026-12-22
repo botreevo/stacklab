@@ -1,6 +1,7 @@
 """How many points are still to come: a network that gives the whole distribution, fitted to finished 130-line games.
 
   python3 total.py fit OUT.pt MINUTES FILE...   fit to records from src/total.c
+                                                START=NET.pt in the environment carries on from another player's forecast
   python3 total.py judge NET.pt OUT.csv FILE... calibration and sharpness on other games
   python3 total.py export NET.pt OUT.bin         for src/goal.c
   python3 total.py starts NET.pt OUT.bin COUNT FILE... uneven starts for matches
@@ -41,10 +42,12 @@ def batch(d): return torch.from_numpy(d['rows'].astype(np.int32)), torch.from_nu
 def fit(out, minutes, files):
     torch.manual_seed(1); rng = np.random.default_rng(1); d = load(files)
     held = d['game'] % 50 == 0; check, d = d[held][:200000], d[~held]; print(len(d), 'positions', len(check), 'held out', flush=True)
-    net = Total(); print(sum(p.numel() for p in net.parameters()), 'weights'); opt = torch.optim.Adam(net.parameters(), 1e-3)
+    net = Total(); first = __import__('os').environ.get('START'); rate = 3e-4 if first else 1e-3
+    if first: net.load_state_dict(torch.load(first)); print('start: held out', score(net, check))
+    print(sum(p.numel() for p in net.parameters()), 'weights'); opt = torch.optim.Adam(net.parameters(), 1e-3)
     slow = {k: v.clone() for k, v in net.state_dict().items()}; start = time.time(); step = 0; size = 1024; order = rng.permutation(len(d)); at = 0; shown = start; total = 0
     while (gone := (time.time() - start) / 60 / minutes) < 1:
-        for g in opt.param_groups: g['lr'] = 1e-3 * min(1, (1 - gone) / .5) + 1e-6
+        for g in opt.param_groups: g['lr'] = rate * min(1, (1 - gone) / .5) + 1e-6
         if at + size > len(d): order = rng.permutation(len(d)); at = 0
         take = np.sort(order[at:at + size]); r, l, y = batch(d[take]); at += size
         z = net.out(net.hidden(r, l)); loss = F.cross_entropy(z[:, :BINS], y); at400 = torch.from_numpy(d['points'][take] / 400).float(); low = at400.long().clamp(max=ATOMS - 2)

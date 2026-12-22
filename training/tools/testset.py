@@ -2,9 +2,10 @@
 
   testset.py contested P.txt CHOICES ... [--known VALUES.gz ...]      > contested.txt
       the distinct landings the players picked on each board, where there are two or more; with --known only those not yet valued
-  testset.py values PLAYOUTS.txt CONTESTED.txt [ENDS.txt ENDVALUES.txt] > values.txt
+  testset.py values [--at10] PLAYOUTS.txt CONTESTED.txt [ENDS.txt ENDVALUES.txt] > values.txt
       one line a board: race left piece, then for each landing its points, end flag and rows, and the means of its even and its odd playouts.
-      By default the values after the full playout; with ENDS and ENDVALUES (playout value) those with another network's value at the end
+      By default the values after the full playout; with ENDS and ENDVALUES (playout value) those with another network's value at the end.
+      --at10 takes the values after 10 pieces instead
   testset.py compare P.txt VALUES.gz[,VALUES.gz] BASE.txt OTHER.txt ...
       each setting of OTHER against the same setting of BASE, in % of the maximum score. Every board counts, 0 where they choose alike.
       `missing` is the share of boards where a landing in the comparison has no value: those count as 0, so read the gap with care if it is large
@@ -34,11 +35,12 @@ def contested(a):
             s=[x for x in s if x not in k]
             if s:print(*key,*(y for x in s for y in x))
 def fold(a):
-    ends=None
+    ends=None;col=1
+    if a[0]=='--at10':col=0;a=a[1:];assert len(a)==2
     if len(a)==4:ends=np.loadtxt(a[3]);at=0
     for p,c in zip(op(a[0]),op(a[1]),strict=True):
         w=p.split();k=int(w[3]);s=landings(c.split()[3:]);assert w[:3]==c.split()[:3] and len(s)==k
-        x=np.array(w[4:],float).reshape(k,2,-1)[:,1]
+        x=np.array(w[4:],float).reshape(k,2,-1)[:,col]
         if ends is not None:x=ends[at:at+x.size].reshape(x.shape);at+=x.size
         print(*w[:3],*(y for i in range(k) for y in (*s[i],f'{x[i,::2].mean():.1f}',f'{x[i,1::2].mean():.1f}')))
     assert ends is None or at==len(ends)

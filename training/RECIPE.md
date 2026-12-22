@@ -24,7 +24,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | running (`plainadam`) |
 | 16 | Learning rate | 0.0005, constant | | being tuned |
 | 17 | Slow copy | moves 10% towards the fitted network after each update. It plays, makes targets and is the network kept | none | running (`notarget`) |
-| 18 | Finish | 1,000 more updates, rate falling in a line to 3% | average late copies, or stop | running |
+| 18 | Finish | 1,000 more updates, rate falling in a line to 3% | average late copies, or stop | **tested**: averaging three copies does as well; stopping costs about 260 |
 | 19 | Clipping | none | | already the simplest |
 | 20 | Collapse check | stop after 100 updates of nothing but top-outs, and try another seed | none | no collapse known in this shape |
 | | **Network** | | | |
@@ -48,3 +48,18 @@ Each arm changes one thing and trains for 7,200 updates plus the 1,000-update fi
 - A part is a candidate to drop if its removal costs less than 100 points averaged over both seeds. Two seeds can't show that a part is worth under 100: the unchanged recipe's two seeds differ by 150 to 190 at each length, so the error on such a mean is around 100 to 150.
 - So the real test is dropping all the candidates together, on four seeds against four unchanged ones.
 - **The finish.** Training goes on at a constant rate from 7,200 updates to 10,500. The average of the copies at 7,200, 8,852 and 10,500 is raced against 9,500 updates plus the decayed 1,000, so both have 10,500. The last copy alone shows what having no finish costs.
+
+## Results
+
+### The finish: a plain average does as well
+
+**Averaging three late copies matches the decayed finish, +2 ± 45 over two seeds. No finish at all costs 261 ± 45.** All three have 10,500 updates and start from the same state at 7,200. ± is race luck only, 8,192 greedy races each, blocks 0–31, paired. The two seeds disagree by 200 on the average, so with only two of them a true difference of 100 or so either way isn't ruled out.
+
+| Seed | Decayed finish | Average of three copies | Against decayed | Last copy, no finish | Against decayed |
+|---|---:|---:|---:|---:|---:|
+| 642556484 | 26,524 ± 48 | 26,627 ± 50 | +103 ± 62 | 26,294 ± 54 | −230 ± 64 |
+| 1103189712 | 26,872 ± 48 | 26,773 ± 52 | −99 ± 64 | 26,581 ± 49 | −291 ± 62 |
+
+- **It's the simpler part:** no second build, no decay schedule, and no need to know in advance when training will stop. It does need three saved copies.
+- **Top-outs move both ways:** the average tops out in 8.2% of races against 13.8% on the first seed, and 26.4% against 13.4% on the second.
+- The copies are the slow copies (part 17) at 7,200, 8,852 and 10,500 updates. Other spacings weren't tried. [Scores](results/ablations/finish.csv), [every race](results/ablations/finish-races.csv).

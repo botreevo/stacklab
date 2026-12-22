@@ -6,7 +6,7 @@ What the parallel training sessions are working towards, and the rules that keep
 
 1. **Best player at 340 pieces**, starting from an empty board. Andrew chose 340 as a rough equivalent of the older 130-line game, erring slightly short of its 346-piece average. Any training history is allowed.
 2. **The simplest from-scratch recipe that gets there.** Random weights, no imported boards, labels or weights, one command. Whatever wins under goal 1 is a target for this to reproduce. Every part has to earn its place: once a recipe works, remove its parts one at a time and drop any that make no measurable difference.
-3. **Good play at other lengths**, up to 10,000 pieces. Second to 340. Very long games matter mostly through the death rate, so measure them cheaply.
+3. **Good play at other lengths**, up to 10,000 pieces and eventually endless games. Second to 340. Andrew's open question: can a player be trained to survive longer than we can simulate, and if so, how many points can it score while staying that safe? Do Tetrises survive? Start with a player trained only to survive.
 
 ## Open question: network size
 

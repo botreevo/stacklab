@@ -87,6 +87,10 @@ A new network gives every board about the same risk. Starting that at certain de
 
 After 25 minutes the 0.99 networks from safe aren't clearly better than those from dead; they get there sooner. None is "safe" yet: the 40 million pieces were a selection round, and only a separate run of at least 100 million can decide that.
 
+### Training for longer
+
+Another 50 minutes from the point where decay began (about 69 minutes in all) didn't measurably help: 3 deaths in 40 million pieces for each seed, against 3 and 5 after 25 minutes. All four intervals run from 3–5 million to 25–65 million pieces per life, so a modest change either way would not show. [Data](results/survival-long.csv).
+
 ### Looking one piece ahead
 
 Search multiplies a survival network's lifetime. The three safest landings are judged again by the average, over the next piece, of the safest reply. Tested on a weaker network, where deaths are common enough to count (0.99 from dead, seed 2, after 10 minutes): 4 million fresh pieces each. [Data](results/survival-search.csv).
@@ -97,6 +101,18 @@ Search multiplies a survival network's lifetime. The three safest landings are j
 | Best 3, one ahead | 5 | 800,000 | 343,000–2.5M | 260 |
 
 That is 20 times as long, with a 95% interval of 8 to 63 times. It may be less for a stronger network, which has fewer mistakes for search to catch. The "safe" rule is for greedy play, so search is reported separately.
+
+Searching only risky boards keeps part of the gain at close to plain speed. The same network, 40 million pieces a row, searching only when the safest landing's log risk is above a threshold. [Data](results/survival-threshold.csv).
+
+| Search above | Moves searched | Deaths | Pieces per life | 95% interval | µs a piece |
+|---|---:|---:|---:|---:|---:|
+| never (greedy) | 0% | 927 | 43,000 | 40,000–46,000 | 13.1 |
+| -4 | 0.4% | 444 | 90,000 | 82,000–99,000 | 13.9 |
+| -5 | 0.8% | 278 | 144,000 | 128,000–162,000 | 15.3 |
+| -6 | 1.8% | 208 | 192,000 | 168,000–221,000 | 18.3 |
+| -7 | 5.5% | 135 | 296,000 | 250,000–353,000 | 26.8 |
+
+The rule fixed beforehand (fewest deaths at under twice plain speed) picks -6: 4.5 times the lifetime for 1.4 times the cost. -7 does better, 6.9 times, but costs 2.05 times as much and just misses. Thresholds of -8 and -10 were planned too, but searched 95–100% of moves in a 100,000-piece check, so they couldn't qualify and weren't run.
 
 ### Adding points back
 

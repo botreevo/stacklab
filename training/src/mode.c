@@ -15,6 +15,7 @@
      lesser  to the player's own 2nd, 3rd or 4th choice (KIND 0 and 3)
    Then, for the last 20 pieces of the game: the average stack height and holes, I pieces, S and Z pieces, and the
    pieces since the last I when it ended.
+   With CLEARS=1 in the environment, singles, doubles and triples follow at the end of the line.
    STRENGTH 0 deals the ordinary stream of that seed, so it repeats `play`. */
 #ifndef KIND
 #define KIND 0
@@ -113,7 +114,7 @@ int main(int argc,char **argv){
  slips.state=(uint32_t)seed*2654435761u^0x51a95e11u;
  Pieces dealer={(uint32_t)seed*2654435761u^0x7f4a7c15u};
  for(int game=0;game<games&&total<most;game++){
-  Board b={0};long n=0,tetrises=0;int died=0;double sum[Lengths]={0},sums[Lengths][3]={{0}},past[Longest]={0};int last=-1,recent[20][4]={{0}},sinceI=0;
+  Board b={0};long n=0,tetrises=0,clears[5]={0};int died=0;double sum[Lengths]={0},sums[Lengths][3]={{0}},past[Longest]={0};int last=-1,recent[20][4]={{0}},sinceI=0;
   while(!died&&total<most){
    int piece;double ratio=0;
    if(strength>0){
@@ -129,13 +130,14 @@ int main(int argc,char **argv){
    }
    int height=0,holes=0;for(int j=0;j<10;j++){int h=bitLength(b.cols[j]);if(h>height)height=h;holes+=h-__builtin_popcount(b.cols[j]);}
    int *q=recent[n%20];q[0]=height;q[1]=holes;q[2]=piece==0;q[3]=piece==4||piece==5; // the board it was dealt on
-   past[n%Longest]=ratio;n++;total++;tetrises+=tetris;
+   past[n%Longest]=ratio;n++;total++;tetrises+=tetris;if(!died)clears[a.linesCleared]++;
    b=a;b.linesCleared=b.score=b.tetrises=0;
   }
   printf("%g,%d,%d,%ld,%ld,%d",strength,seed,game,n,tetrises,died);
   for(int k=0;k<Lengths;k++)printf(",%.6g,%.6g,%.6g",sums[k][0],sums[k][1],sums[k][2]);
   double end[4]={0};int kept=n<20?n:20;for(int i=0;i<kept;i++)for(int k=0;k<4;k++)end[k]+=recent[i][k];
-  printf(",%.4g,%.4g,%g,%g,%d\n",end[0]/kept,end[1]/kept,end[2],end[3],sinceI);
+  printf(",%.4g,%.4g,%g,%g,%d",end[0]/kept,end[1]/kept,end[2],end[3],sinceI);
+  if(getenv("CLEARS"))printf(",%ld,%ld,%ld",clears[1],clears[2],clears[3]);puts("");
  }
 }
 #endif

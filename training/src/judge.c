@@ -1,6 +1,11 @@
 /* The fixed judge of the difficulty setting: the log risk a survival network from live.c gives each of the seven
    pieces, whoever is playing. Built as a library, so that players of any shape can face the same one.
+   START has to be the one the network was trained with, -10 for every survivor so far, and is by default. At 0 its
+   risks come out too high and stop at 1, so on dangerous boards all seven tie and ordinary pieces are dealt.
      void judgeOpen(const char *model); void judgeRisks(const uint16_t rows[20], double x[7]);  */
+#ifndef START
+#define START -10
+#endif
 #define TEST
 #include "live.c"
 #undef TEST

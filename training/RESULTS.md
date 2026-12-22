@@ -633,7 +633,7 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 
 #### Tetrises per life against size
 
-One network climbs through rising prices with the mean loss and the bank ([ladder.sh](tools/ladder.sh)), 4,000 updates a price from random weights, two seeds, greedy. 1,003 weights is 14 hand-made totals (`c59`), 13,342 is rows and columns (`s8-12-8-32`). The last row is the larger shape above, trained differently. The smallest dies too often for quick estimates, so it was played directly, 10M to 40M pieces a network. [Direct](results/endless-size.csv), [quick](results/selfprice-quick.csv). The networks are `models/tetris-c59-PRICE-SEED.bin` and `models/tetris-s8-12-8-32-PRICE-SEED.bin`.
+One network climbs through rising prices with the mean loss and the bank ([ladder.sh](tools/ladder.sh)), 4,000 updates a price from random weights, two seeds, greedy. 1,003 weights is 14 hand-made totals (`c59`), 4,161 and 13,342 are rows and columns (`s4-8-4-16`, `s8-12-8-32`). The last row is the larger shape above, trained differently. The smallest dies too often for quick estimates, so it was played directly, 10M to 40M pieces a network. [Direct](results/endless-size.csv), [quick](results/selfprice-quick.csv). The networks are `models/tetris-SHAPE-PRICE-SEED.bin`.
 
 | Weights | Price in Tetrises | Tetrises per life, seed 1 | Seed 2 | Lines as Tetrises | Measured |
 |---:|---:|---:|---:|---:|---|
@@ -645,13 +645,24 @@ One network climbs through rising prices with the mean loss and the bank ([ladde
 | 13,342 | 20,000 | 32,800 | 33,100 | 45%, 43% | quick |
 | 13,342 | 100,000 | 86,100 | 92,100 | 38%, 38% | quick |
 | 13,342 | 300,000 | 174,000 | 174,000 | 32%, 29% | quick |
+| 13,342 | 300,000 | 228,000 | 162,000 | 32%, 29% | direct, 100M pieces each |
 | 51,898 | 500,000 | 379,000 | 512,000 | 36%, 37% | quick |
 
 - **At a Tetris rate of 36–38%,** 1,003 weights make about 2,100 Tetrises per life, 13,342 about 89,000 and 51,898 about 450,000. So 13 times the weights gave about 43 times the Tetrises, and 4 times more gave about 5 times. That mixes direct play with quick estimates.
 - **1,003 weights level off near 4,000,** whatever the price. From 20,000 to 60,000 the lifetime more than doubles but the Tetris rate halves, and seed 2 makes no more Tetrises.
 - **13,342 weights were still gaining at the highest price tried,** so 174,000 isn't their limit.
 - **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000. So this size with search passes the 51,898-weight networks without it.
-- **About 4,000 weights has no comparable row yet.** Small bands (4,993) made 27,804 and 27,270 above, but at a Tetris rate of only 7–10%. Rows and columns 4/8/4/16 on this schedule hardly ever make Tetrises after 4,000 updates at a first price of 3,000, in both seeds. That is the survivor trap, and it is being run again from 300.
+- **Direct play agrees with the quick estimates for 13,342 weights at 300,000:** 227,603 (135,653 to 416,314, 14 deaths) and 161,903 (102,442 to 273,179, 18 deaths), at 43% and 40% of max. Real risk is 1.4 and 1.9 times what the networks predict.
+- **About 4,000 weights (4,161) falls between,** in the three seeds that learned to make Tetrises:
+
+| Price in Tetrises | Seed 1 | Seed 3 | Seed 4 | Lines as Tetrises | Measured |
+|---:|---:|---:|---:|---:|---|
+| 3,000 | 3,770 | 6,000 | 6,890 | 37%, 38%, 45% | direct |
+| 20,000 | 12,600 | 14,000 | 16,000 | 34%, 31%, 38% | quick |
+| 100,000 | 24,700 | 38,900 | 30,800 | 26%, 26%, 20% | quick |
+
+- **At 36–38% this size runs from 3,800 to 16,000,** because the seeds reach that rate at different prices: seeds 1 and 3 at 3,000, seed 4 at 20,000.
+- **Small networks often fail to start.** These three are picked from more tries. First price 3,000: seeds 1 and 2 both became survivors that hardly make Tetrises. First price 300: seed 1 recovered at the next price, seed 2 never did (75 Tetrises per life at 100,000). First price 30: seed 2 failed, seed 3 worked, and seed 4 learned Tetrises, lost them on the jump to 3,000, and kept them when restarted from its 30 network with a step at 300. So the schedules differ between seeds, and seed 2 has no working network.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart

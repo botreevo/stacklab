@@ -239,6 +239,18 @@ With nothing to earn from them, triples fall from 13% to 7% of lines at that sha
 
 The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Direct play of 100 million pieces takes about 29 core-minutes for 20%. `TIMES` sets how many replays it makes, so ranking can be quicker. Direct play on fresh pieces still decides what is reported.
 
+**The larger shape: rows and columns.** Turbo10's settings and survivor, one seed, 3,900 updates, greedy on fresh pieces (40 million for the first two). [Data](results/tetris-rc.csv).
+
+| V | Deaths | Tetrises per life | 95% interval | Pieces per life | Lines as Tetrises |
+|---:|---:|---:|---:|---:|---:|
+| 50,000 | 32 | 59,000 | 42,000–86,000 | 1,250,000 | 47% |
+| 150,000 | 18 | 60,000 | 38,000–102,000 | 2,222,000 | 27% |
+| 500,000 | 0 in 10M | – | – | over 2.7M | 0.01% |
+
+- The shape helps a lot: at V = 50,000 the small bands made 10,400.
+- The rule makes no clear difference here. The same shape trained on normal scores at 3e7, which is V = 25,000, made about 55,000 with 47% of lines as Tetrises.
+- Only V = 50,000 had a fair chance. All three began from a pure survivor. V = 50,000 took off after about 1,000 updates, 150,000 only after about 3,000, and 500,000 never did.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here

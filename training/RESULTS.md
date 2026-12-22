@@ -2523,9 +2523,24 @@ Paired by race, mean of the two seeds, ± race luck:
 
 [Scores](results/averages/summary.csv), [races](results/averages/races.csv).
 
-### Why does the gain disappear with search? Are borrowed parts the limit: running
+### Why does the gain disappear with search? Not because of borrowed parts
 
-Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). Each uses a pruner or a price table that wasn't fitted to it. Written at 17:12 UTC on 22 December, before any of these races.
+**Neither the borrowed pruner nor the borrowed price table is what takes the gain away.** With a table fitted to each network the improved one still doesn't lead (−0.13 ± 0.21 points of max), and the pruner fits both networks equally well. Much of the lead has already gone one piece ahead with nothing borrowed. One setting is still racing: two ahead with nothing borrowed.
+
+| Setting | Record network | First copy's lead | Second copy's lead |
+|---|---:|---:|---:|
+| no search | 67.9% | +1.22 ± 0.27 | +0.90 ± 0.28 |
+| 1. best 3, one ahead, no pruner or table | 72.4% | +0.54 ± 0.22 | +0.02 ± 0.23 |
+| the record setting | 74.3% | −0.06 ± 0.22 | −0.07 ± 0.21 |
+| 2. the record setting, own tables | 74.3% | −0.13 ± 0.21 | |
+
+- **Setting 2 against the record setting:** the first copy's lead changes by −0.06 ± 0.24, so a gain of more than about 0.4 from refitting is unlikely.
+- **The two networks' tables are nearly the same.** How far a deeper look moves their values differs by a few percent in most bands. So search sees about as much to correct in one as in the other.
+- **What each choice costs, by the network's own two-ahead values,** on about 28,000 positions each: the instant choice loses 5.03 ± 0.17 points a move for the record network and 4.82 ± 0.14 for the copy. Over a race that is 0.18 ± 0.18 points of max, far less than the lead of about 1.2 without search. So this doesn't show where the greedy gain comes from. A network can't see its own blind spots this way.
+- Tops out, in % of races, record network and first copy: 13.2 and 10.7 without search, 7.5 and 7.0 one ahead, 3.5 and 4.4 at the record setting, 4.6 and 5.1 with own tables.
+- The pruner check covers one reply deep. [Every race](results/tune/borrowed-parts-races.csv).
+
+**The plan.** Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). Each uses a pruner or a price table that wasn't fitted to it. Written at 17:12 UTC on 22 December, before any of these races.
 
 The first copy (pieces a, 39,800 updates, 3,000-update average) against the record network, blocks 0–7, 2,048 paired races a setting:
 

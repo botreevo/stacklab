@@ -103,7 +103,8 @@ int main(int argc,char **argv){
  const char *loss=getenv("LOSS");meanRisk=loss&&!strcmp(loss,"mean");int adapt=!getenv("ADAPT")||atoi(getenv("ADAPT"));
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
- init(seed);chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];
+ init(seed);openBank(seed);assert(!bankStreams||(bankOwn&&!trace&&!risky)); // live.c's bank: BANK_FROM=own only
+ chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];
  for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);FILE *f=fopen(resume,"rb"),*log;
  if(f){
@@ -113,6 +114,7 @@ int main(int argc,char **argv){
   begin(argv[7]);log=fopen(name,"w");assert(log);
   fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises\n");
  }
+ if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();
  while(p.update<updates){
   long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
@@ -127,6 +129,7 @@ int main(int argc,char **argv){
   if(every&&r%every==0){sprintf(name,"model-%u-%ld-%.0f.bin",seed,r,price);save(name);}
   if(now()-saved>SAVE_EVERY){keep(resume,p);saved=now();}
  }
+ if(bankStreams)printf("bank starts %ld, deaths %ld, shelves %d %d %d %d\n",bankStarts,bankDeaths,bank.filled[0],bank.filled[1],bank.filled[2],bank.filled[3]);
  if(risky)printf("%ld jumps\n",store.jumps);
  fclose(log);sprintf(name,"final-%u-%.0f.bin",seed,price);save(name);
 }

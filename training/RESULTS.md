@@ -318,6 +318,18 @@ With the [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the
 
 [Summary](results/student-dial.csv) and [every race](results/student-dial-races.csv).
 
+**Confirmed on blocks 100–115.** The own table at three prices fixed beforehand, 4,096 races each, run once. "Fixed" is the student's greedy, best 3 and 5/3 on the same races. "Old frontier" is every player confirmed before, including the dial at 0.004.
+
+| price | µs a move | points | Tetris rate | topped out | over fixed at equal time | over the old frontier at equal time |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.1 | 85 | 28,997 ± 58 | 69.8% | 7.8% | +416 ± 58 | +416 ± 58 |
+| 0.01 | 314 | 29,721 ± 55 | 71.7% | 5.6% | +154 ± 56 | +50 ± 52 |
+| 0.004, confirmed earlier | 496 | 29,836 ± 59 | 72.2% | 5.6% | +160 ± 48 | |
+| 0.002 | 647 | 29,923 ± 57 | 72.3% | 5.3% | +184 ± 41 | +58 ± 34 |
+
+- **The dial beats the fixed searches at all four prices.** Only 0.1 is a new frontier point: it fills the gap between greedy and the best 3. The other two sit on the line through 0.004.
+- 0.002 is −54 ± 41 against 5/3 here, in 37% of its time, so any difference is small. [Every race](results/confirmation-340-dial.csv).
+
 ## Averaging networks of nearly the same shape
 
 **Averaging the student with the generator gains 248 ± 67 points in greedy play,** over 6,144 fresh races (blocks 8–31): 27,718 ± 52 against the student's 27,470 ± 55. It tops out in 7.3% of races against 12.0%. That average was chosen as the best of eight on blocks 0–7. Blocks 8–11 came first, at +145 ± 167; the rest were then added in one go to settle it.

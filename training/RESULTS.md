@@ -2,6 +2,24 @@
 
 The primary metrics are points per 100 drops under continuous play and total points in a 100-piece countdown race. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
 
+## Best player at 340 pieces, confirmed
+
+The from-scratch generator network with pruned search averages **29,732 ± 54** points over 340 pieces, or **29,643 ± 52** in 40% of the time with the adaptive dial. Both beat greedy play by about 2,600.
+
+These are 4,096 races on blocks 100–115, reserved for this and not used to choose anything. The four players were fixed beforehand, from results on blocks 0–1. All use run 1 of the generator network and allow every landing.
+
+| player | points | over greedy | Tetrises | topped out | mean µs a move |
+|---|---:|---:|---:|---:|---:|
+| greedy | 27,050 ± 68 | | 20.64 | 9.2% | 44 |
+| pruned, best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 4.3% | 136 |
+| adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 3.5% | 644 |
+| pruned, best 5 then best 3 replies, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 3.6% | 1,645 |
+
+- **Fixed 5/3 is ahead of the adaptive player by 88 ± 40,** which is small and takes 2.5 times as long.
+- **Two pieces ahead beats one:** the adaptive player is +668 ± 64 over the best 3 at one piece.
+- The development scores held up: 28,980, 29,746 and 29,794 on blocks 0–1 for the three searches.
+- Pruning is to 80% probability. Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. [Every race](results/confirmation-340.csv).
+
 ## The 340-piece benchmark
 
 The benchmark is 340 pieces from here on. Andrew chose it as a rough equivalent of the older 130-line game, erring slightly short. Greedy races from empty, blocks 0–3 (1,024 races, the same pieces for every player), differences paired. [Per-race data](results/race-340.csv). The 325-piece results are in the next section.
@@ -141,7 +159,7 @@ Every placement starts with its greedy value. The search then keeps choosing the
 - **Below about 0.3 ms it is no better than fixed K=3 at 141 µs.** The replay of recorded positions predicted that too.
 - **It levels off near 29,700** because it looks at most two pieces ahead. More effort needs a third.
 - **Effort is uneven.** At 0.004 the median move takes 284 µs and one in a hundred takes over 3.6 ms. Moves with the stack above ten rows average 1.3 ms against about 0.33 ms from four to ten rows. J, L and T pieces, with four orientations, average about 0.93 ms, and I pieces 0.36 ms.
-- All settings share the same races, on blocks used for development. The confirmation on reserved blocks is running.
+- All settings share the same races, on blocks used for development. The [confirmation](#best-player-at-340-pieces-confirmed) used reserved ones.
 
 An easy board, where an I piece took 38 µs, and a hard one, where a J piece took 1.8 ms:
 

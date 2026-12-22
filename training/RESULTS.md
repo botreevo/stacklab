@@ -1537,30 +1537,64 @@ Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, 
 
 ## Tuning the from-scratch recipe
 
-The row-and-column network from random weights, seven-piece targets, one core, a constant learning rate and then a copy finished with 1,000 updates of decay. Greedy 340-piece races on blocks 0–31, 8,192 a network, same training seeds and same pieces in every arm. No seeds were picked or dropped. [Races](results/tune/races.csv); the 0.0005 row at 7,200 updates on seeds 642556484 and 1103189712 is `control`, mark 3600, in [the runs for hours](results/deep/races.csv).
+The row-and-column network from random weights, seven-piece targets, one core, a constant learning rate and then a copy finished with 1,000 updates of decay. Greedy 340-piece races on blocks 0–31, 8,192 a network, same training seeds and same pieces in every arm. No seeds were picked or dropped. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. [Races](results/tune/races.csv); the 0.0005 row at 7,200 updates on seeds 642556484 and 1103189712 is `control`, mark 3600, in [the runs for hours](results/deep/races.csv).
 
 ### Learning rate
 
-**0.0005 stays.** After about an hour it is ahead of 0.00025 on all four seeds, by 281 ± 71 (standard error over seeds), and ahead of 0.001 on both of two.
+**0.0005 stays.** After about an hour it is ahead of 0.00025 on all four seeds, by 0.69 ± 0.17 points (standard error over seeds; 281 ± 71 raw), and ahead of 0.001 on both of two.
 
 After 7,200 + 1,000 updates, about an hour. ± covers race luck only:
 
 | seed | 0.0005 | 0.00025, against it | 0.001, against it |
 |---|---:|---:|---:|
-| 642556484 | 26,585 | −176 ± 65 | −562 ± 66 |
-| 1103189712 | 26,749 | −238 ± 64 | −365 ± 64 |
-| 3626284108 | 26,716 | −221 ± 63 | |
-| 1285976916 | 26,905 | −489 ± 64 | |
+| 642556484 | 65.2% (26,585) | −0.43 ± 0.16 | −1.38 ± 0.16 |
+| 1103189712 | 65.6% (26,749) | −0.58 ± 0.16 | −0.89 ± 0.16 |
+| 3626284108 | 65.5% (26,716) | −0.54 ± 0.15 | |
+| 1285976916 | 65.9% (26,905) | −1.20 ± 0.16 | |
 
 After 2,400 + 1,000 updates the order was different, so short runs can't pick a rate:
 
 | seed | 0.0005 | 0.00025, against it | 0.001, against it | 0.002, against it |
 |---|---:|---:|---:|---:|
-| 642556484 | 25,937 | −472 ± 68 | +168 ± 63 | −527 ± 68 |
-| 1103189712 | 25,984 | −2,107 ± 67 | −330 ± 65 | −2,613 ± 65 |
+| 642556484 | 63.6% (25,937) | −1.16 ± 0.17 | +0.41 ± 0.15 | −1.29 ± 0.17 |
+| 1103189712 | 63.7% (25,984) | −5.16 ± 0.16 | −0.81 ± 0.16 | −6.40 ± 0.16 |
 
 - The lower rate closed most of its gap between the two marks. Whether it passes 0.0005 in a longer run is untested.
-- These compare constant rates only. A falling one is a separate question.
+- These compare constant rates only. [A falling one](#a-rate-that-falls-from-the-start) is below.
+
+### A rate that falls from the start
+
+**Lowering the rate smoothly over the whole run scores a little higher on average than holding it constant and decaying at the end, but four seeds can't settle it.** After about 8,400 updates it is 156 points ahead, ± 148 over seeds. At about 23,600 updates it is 135 ahead over two seeds. Most of the gain is on one weak seed.
+
+The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. ± covers race luck only.
+
+| Updates (constant / falling) | Seed | Constant | Falling | Falling − constant |
+|---|---|---:|---:|---:|
+| 8,600 / 8,600 | 1717972484 | 64.0% (26,125) | 26,696 | +1.40 ± 0.18 |
+| 8,600 / 8,600 | 2469936583 | 66.2% (26,990) | 26,856 | −0.33 ± 0.15 |
+| 8,200 / 8,200 | 642556484 | 65.2% (26,585) | 26,672 | +0.21 ± 0.13 |
+| 8,200 / 8,200 | 1103189712 | 65.6% (26,749) | 26,848 | +0.24 ± 0.21 |
+| **mean of four** | | **26,612** | **26,768** | **+156** ± 148 over seeds |
+| 23,800 / 23,400 | 1717972484 | [26,834](models/onephase-1717972484-23800.bin) | [27,161](models/onephase-falling-1717972484-23400.bin) | +0.80 ± 0.15 |
+| 23,800 / 23,400 | 2469936583 | [27,514](models/onephase-2469936583-23800.bin) | [27,457](models/onephase-falling-2469936583-23400.bin) | −0.14 ± 0.13 |
+| **mean of two** | | **27,174** | **27,309** | **+135** ± 43 (race luck) |
+
+![Constant against falling rates, by seed](results/falling/falling-rate-v1.png)
+
+- **The falling runs land closer together.** At about 8,400 updates they span 184 points and the constant ones 865. That was noticed afterwards, on four seeds, so treat it as a hint.
+- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 192 ± 61. The falling pair averages 27,383, which is 333 ± 73 above run 1 of the generator and level with the first student (−0.16 ± 0.18). The constant pair averages 27,190. No single network clearly passes the student; the best two are 66 ± 83 and 62 ± 82 above it.
+- **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 339 ± 66 and 287 ± 63.
+- **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 214 to 516 points; the fourth is level.
+- **Clocks.** The longer falling runs followed time, not updates, and the machine slowed to about half speed after 5,400 to 5,600 updates. Their rate therefore fell faster per update from there than an even cosine. Both kinds took about 4.2 core-hours. The shorter ones followed updates. Compare updates, not hours, with other runs.
+- The constant scores for seeds 642556484 and 1103189712 are from [the runs for hours](results/deep/races.csv).
+
+[Scores, with updates and seconds](results/falling/summary.csv), [races](results/falling/races.csv).
+
+```sh
+F="ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"
+make $F CFLAGS="-DEXPECT=1 -DRATE=.0005f" BUILD=build-g build-g/train build-g/race
+BY=updates FALL=.00002 SEEDS=340 COMPUTE_OUTPUT=runs python3 tools/timed.py 2 build-g/train build-g/train 0 8600
+```
 
 ## Learning-rate decay
 

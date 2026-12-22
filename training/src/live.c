@@ -4,6 +4,7 @@
                                     network every tenth of the time as model-SEED-SECONDS.bin, and
                                     state-SEED.bin where the learning rate starts to fall. Give a state
                                     to carry on from there, for SECONDS more, in a fresh directory.
+   live run SEED UPDATES FALL KEEP [FROM]   the same by update count, and resumable: see runner
    live play MODEL SEED PIECES DEATHS   the same output as src/survive.c
 
    With LAST_BOARDS=file in the environment, play also writes the last KEPT boards before each death.
@@ -13,6 +14,7 @@
    it averages over the next piece q with the best landing for each:
      R(board) = DISCOUNT * mean over q of min over landings of R(landing),   R(dead) = 1
    Good players hardly ever meet danger, so play is broken up by spells of SPOIL random landings at most. */
+#include <unistd.h>
 #define main unused_main
 #include "zen.c"
 #undef main
@@ -31,15 +33,31 @@
 // START=x adds x to the network's output. A new network gives about 0, so every board starts at log risk x.
 // From 0, certain death, safety spreads by a factor of DISCOUNT a step, which is slow. From well below
 // the truth it is danger that spreads instead, down from boards about to die.
-#if SPATIAL || SLIDING || SYM || CAP!=1
-#error "live.c is for the band network with SYM=0. Build with CAP=1, as there is no clock"
+#if SLIDING || SYM || CAP!=1
+#error "live.c is for SLIDING=0 and SYM=0. Build with CAP=1, as there is no clock"
 #endif
+#if DEEP && DELTA!=2
+#error "DEEP needs DELTA=2 here"
+#endif
+// The target network's value of a landing: from the caches with DELTA=2, else by its differences from the base.
+static inline float landing(const Base *base,const Board *b,const Net *net,const Table *table){
+#if DELTA==2
+ if(net==&s.target){Cache c;return cached(b,net,&c);}
+#endif
+ return nearby(base,b,net,table);
+}
+static inline void ready(const Board *b,const Net *net,const Table *table,Base *base,Cache *scratch){
+#if DELTA==2
+ if(net==&s.target)return; // the caches need no base
+#endif
+ prepare(b,net,table,base,scratch);
+}
 // Best landing of a piece by log risk. Returns that risk's log: 0 if every landing dies.
 static float safest(const Board *b,int piece,const Net *net,const Table *table,const Base *base,Board *out){
  Board c[MAXC];int n=choices(b,piece,c),best=-1;float low=INFINITY;
  for(int i=0;i<n;i++){
   if(c[i].finished)continue;
-  c[i].horizon=1;float v=nearby(base,c+i,net,table)+START;if(v<low){low=v;best=i;}
+  c[i].horizon=1;float v=landing(base,c+i,net,table)+START;if(v<low){low=v;best=i;}
  }
  if(best<0){*out=*b;out->finished=1;return 0;}
  *out=c[best];return low<0?low:0;
@@ -62,7 +80,7 @@ static Board follow(Board b,Board a,int piece,int j){
 static void gather(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
-  Base base;Cache scratch;prepare(&b,&s.target,&slow,&base,&scratch);
+  Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
   Board next[7];double risk=0;for(int q=0;q<7;q++)risk+=exp(safest(&b,q,&s.target,&slow,&base,next+q));
   buf[i].b=b;buf[i].y=log(DISCOUNT*risk/7);assert(isfinite(buf[i].y));heightSum+=maxHeight(&b);
   int piece=nextPiece(&stream[j]);live[j]=follow(b,next[piece],piece,j);
@@ -86,13 +104,52 @@ static void learn(void){
 static float emptyRisk(void){Board b={0};b.horizon=1;Cache c;return forward(&b,&s.target,&slow,&c)+START;}
 static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1&&!fclose(f));}
 // Everything training depends on, written or read back.
-static void state(const char *name,int write){
+static void parts(FILE *f,int write){
  struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
   {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor}};
- FILE *f=fopen(name,write?"wb":"rb");assert(f);
  for(size_t i=0;i<sizeof part/sizeof *part;i++)assert((write?fwrite(part[i].at,part[i].size,1,f):fread(part[i].at,part[i].size,1,f))==1);
- assert(write||fgetc(f)==EOF);assert(!fclose(f));
  if(!write){build(&s.net,&online);build(&s.target,&slow);}
+}
+static void state(const char *name,int write){
+ FILE *f=fopen(name,write?"wb":"rb");assert(f);parts(f,write);
+ assert(write||fgetc(f)==EOF);assert(!fclose(f));
+}
+// A run by update count, which can be stopped at any moment and started again with the same command. The rate
+// is constant for UPDATES less FALL, then falls to 3%. With FROM, a file kept by an earlier run, it carries on
+// from there. Every KEEP updates it keeps state-SEED-UPDATE.bin and model-SEED-UPDATE.bin. About every two
+// minutes it writes resume-SEED.bin, so a restart repeats at most that much and gives the same networks.
+#ifndef SAVE_EVERY // seconds
+#define SAVE_EVERY 120
+#endif
+typedef struct {long update,logged;double seconds;} Progress;
+static void keepState(const char *name,Progress p){
+ char tmp[100];sprintf(tmp,"%s.tmp",name);
+ FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1);parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
+}
+static Progress readState(const char *name){
+ Progress p;FILE *f=fopen(name,"rb");assert(f&&fread(&p,sizeof p,1,f)==1);parts(f,0);assert(fgetc(f)==EOF);fclose(f);return p;
+}
+static void runner(unsigned seed,long updates,long fall,long keep,const char *from){
+ init(seed);chance.state=seed^0x91e10da5u;char resume[80],name[80];Progress p={0};
+ sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
+ FILE *f=fopen(resume,"rb"),*log;
+ if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}
+ else{
+  if(from)p=readState(from);
+  log=fopen(name,"w");assert(log);fprintf(log,"update,seconds,deaths_per_1000,spoiled_pct,height,rms_error,log_risk_empty\n");
+ }
+ double start=now()-p.seconds,saved=now();
+ while(p.update<updates){
+  long r=++p.update,left=updates-r;
+  learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
+  gather();learn();
+  if(r%100)continue;
+  fprintf(log,"%ld,%.1f,%.3f,%.1f,%.2f,%.3f,%.3f\n",r,now()-start,deaths/100.,spoiled/1000.,heightSum/1e5,sqrt(errorSum/1e5),emptyRisk());fflush(log);
+  deaths=spoiled=0;heightSum=errorSum=0;p.logged=ftell(log);p.seconds=now()-start;
+  if(keep&&r%keep==0){sprintf(name,"state-%u-%ld.bin",seed,r);keepState(name,p);sprintf(name,"model-%u-%ld.bin",seed,r);save(name);}
+  if(now()-saved>SAVE_EVERY){keepState(resume,p);saved=now();}
+ }
+ fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
 }
 static void trainer(unsigned seed,double seconds,const char *from){
  init(seed);chance.state=seed^0x91e10da5u;char name[80];if(from)state(from,0);
@@ -119,7 +176,7 @@ static void trainer(unsigned seed,double seconds,const char *from){
 static double searchAbove=-INFINITY,searchWithin=INFINITY;static long searched;
 static Board lookahead(const Board *b,int piece,const Base *base,int keep){
  Board c[MAXC],best;float v[MAXC];int n=choices(b,piece,c);double low=INFINITY;best.finished=1;
- for(int i=0;i<n;i++)if(!c[i].finished){c[i].horizon=1;v[i]=nearby(base,c+i,&s.target,&slow);}
+ for(int i=0;i<n;i++)if(!c[i].finished){c[i].horizon=1;v[i]=landing(base,c+i,&s.target,&slow);}
  double cut=INFINITY;
  {
   int k=-1;for(int i=0;i<n;i++)if(!c[i].finished&&(k<0||v[i]<v[k]))k=i;
@@ -131,7 +188,7 @@ static Board lookahead(const Board *b,int piece,const Base *base,int keep){
  while(keep--){
   int k=-1;for(int i=0;i<n;i++)if(!c[i].finished&&(k<0||v[i]<v[k]))k=i;
   if(k<0||v[k]>cut)break;
-  Base next;Cache scratch;Board out;double risk=0;prepare(c+k,&s.target,&slow,&next,&scratch);
+  Base next;Cache scratch;Board out;double risk=0;ready(c+k,&s.target,&slow,&next,&scratch);
   for(int q=0;q<7;q++)risk+=exp(safest(c+k,q,&s.target,&slow,&next,&out));
   if(risk<low){low=risk;best=c[k];}
   c[k].finished=1;
@@ -160,7 +217,7 @@ static void player(char **argv){
  FILE *last=getenv("LAST_BOARDS")?fopen(getenv("LAST_BOARDS"),"w"):0;if(last)fprintf(last,"seed,pieces,age,left,piece,rows\n");
  ENDLESS(rng,seed);Board b={0};long age=0,pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
-  Base base;Cache c;Board a;b.horizon=1;prepare(&b,&s.target,&slow,&base,&c);
+  Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
   int piece=endlessPiece(&rng);pieces++;recent[age++%KEPT]=(Moment){b,piece};
   if(search)a=lookahead(&b,piece,&base,search);else safest(&b,piece,&s.target,&slow,&base,&a);
   if(a.finished){if(last)lastBoards(last,seed,pieces,age);age=0;died++;b=(Board){0};continue;}
@@ -174,7 +231,8 @@ static void player(char **argv){
 #ifndef TEST
 int main(int argc,char **argv){
  if((argc==4||argc==5)&&!strcmp(argv[1],"train"))trainer(strtoul(argv[2],0,10),atof(argv[3]),argc==5?argv[4]:0);
+ else if((argc==6||argc==7)&&!strcmp(argv[1],"run"))runner(strtoul(argv[2],0,10),atol(argv[3]),atol(argv[4]),atol(argv[5]),argc==7?argv[6]:0);
  else if(argc==6&&!strcmp(argv[1],"play"))player(argv);
- else{fprintf(stderr,"usage: %s train SEED SECONDS [STATE] | play MODEL SEED PIECES DEATHS\n",argv[0]);return 2;}
+ else{fprintf(stderr,"usage: %s train SEED SECONDS [STATE] | run SEED UPDATES FALL KEEP [FROM] | play MODEL SEED PIECES DEATHS\n",argv[0]);return 2;}
 }
 #endif

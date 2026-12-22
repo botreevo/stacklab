@@ -11,7 +11,7 @@ Runs SEEDS (default 4) separate piece streams for each player and ceiling, every
 pieces or DEATHS deaths. Each stream is kept in runs-live/cache as it ends, so a run that is cut off carries
 on: use many short streams (5,000,000 pieces is about a minute) and not a few long ones. FIRST (default 1) is
 the first stream. For src/live.c players the last 200 boards before each death are kept beside it, as .last.
-FLAGS adds build options, and must match those a network was trained with (START). A NAME=MODEL player comes from src/live.c. Rows are added to OUT.csv, so long
+WIDTH, SPATIAL and DELTA set the network's shape. FLAGS adds build options, and must match those a network was trained with (START). A NAME=MODEL player comes from src/live.c. Rows are added to OUT.csv, so long
 runs at the real ceiling, 15, can be a separate call. Repeating a row replaces it.
 
 Deaths are taken as a Poisson count, so the 95% interval on pieces per life is exact for a steady death
@@ -23,11 +23,12 @@ from pathlib import Path
 out, pieces, deaths, ceilings = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4].split(',')
 first, flags = int(os.environ.get('FIRST', 1)), os.environ.get('FLAGS', '')
 seeds, width = int(os.environ.get('SEEDS', 4)), os.environ.get('WIDTH', '32')
-slug = ''.join(x if x.isalnum() else '-' for x in flags)   # an = in a target reads as a variable to make
+shape = [f'{k}={os.environ[k]}' for k in ('SPATIAL', 'DELTA') if k in os.environ]
+slug = ''.join(x if x.isalnum() else '-' for x in ''.join(shape) + flags)   # an = in a target reads as a variable to make
 def binary(kind, c):
     cap = os.environ.get('POINTS_CAP', '500') if kind == 'brake' else '1'
     d = Path('runs-live') / f'build-w{width}-cap{cap}-ceiling{c}{slug}'
-    subprocess.run(['make', '-s', 'ARCH=native', f'WIDTH={width}', f'CAP={cap}', f'BUILD={d}', f'CFLAGS=-DCEILING={c} {flags}', f'{d}/{kind}'], check=True); return d / kind
+    subprocess.run(['make', '-s', 'ARCH=native', f'WIDTH={width}', *shape, f'CAP={cap}', f'BUILD={d}', f'CFLAGS=-DCEILING={c} {flags}', f'{d}/{kind}'], check=True); return d / kind
 def cdf(k, m):                                    # chance of at most k events when m are expected
     return sum(math.exp(i * math.log(m) - m - math.lgamma(i + 1)) for i in range(k + 1)) if m else 1.
 def solve(k, p):                                  # the mean at which cdf(k, mean) = p

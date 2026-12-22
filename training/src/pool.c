@@ -12,8 +12,11 @@ static float rateAt(int r,int rounds){
 }
 int main(int argc,char**argv){
  if(argc==2 && strcmp(argv[1],"--config")==0){
-   printf("{\"width\":%d,\"cap\":%d,\"clock\":%d,\"rolling\":%d,\"sliding\":%d,\"sym\":%d,\"decay\":%d,\"spatial\":%d,\"deep\":%d,\"bandrows\":%d,\"delta\":%d,\"rate\":%g,\"expect\":%d,\"model_bytes\":%zu}\n",
+   printf("{\"width\":%d,\"cap\":%d,\"clock\":%d,\"rolling\":%d,\"sliding\":%d,\"sym\":%d,\"decay\":%d,\"spatial\":%d,\"deep\":%d,\"bandrows\":%d,\"delta\":%d,\"rate\":%g,\"expect\":%d,\"model_bytes\":%zu",
           WIDTH,CAP,CLOCK,ROLL,SLIDING,SYM,DECAY,SPATIAL,DEEP,SPATIAL||SLIDING?0:BANDROWS,DELTA,baseRate,EXPECT,sizeof(Net));
+   // only when changed, so that pools saved before these settings existed still match
+   if(N!=1000||MINI!=100||TRACE!=.875f||MIRROR)printf(",\"batch\":%d,\"mini\":%d,\"trace\":%g,\"mirror\":%d",N,MINI,TRACE,MIRROR);
+   puts("}");
    return 0;
  }
  // train SEED ROUNDS, or train --resume STATE ROUNDS to continue a finished run to ROUNDS
@@ -31,7 +34,7 @@ int main(int argc,char**argv){
   fread(stream,sizeof stream,1,f)==1 && fread(&shuffle,sizeof shuffle,1,f)==1 &&
   fread(&donors,sizeof donors,1,f)==1 && fread(phase,sizeof phase,1,f)==1 &&
   fread(&cursor,sizeof cursor,1,f)==1 && fread(&done,sizeof done,1,f)==1);
-#if SYM==4 || SYM==5
+#if SYM==4 || SYM==5 || MIRROR
   assert(fread(&coins,sizeof coins,1,f)==1);
 #endif
   assert(fgetc(f)==EOF);
@@ -69,7 +72,7 @@ int main(int argc,char**argv){
  fwrite(stream,sizeof stream,1,f)==1 && fwrite(&shuffle,sizeof shuffle,1,f)==1 &&
  fwrite(&donors,sizeof donors,1,f)==1 && fwrite(phase,sizeof phase,1,f)==1 &&
  fwrite(&cursor,sizeof cursor,1,f)==1 && fwrite(&end,sizeof end,1,f)==1);
-#if SYM==4 || SYM==5
+#if SYM==4 || SYM==5 || MIRROR
  assert(fwrite(&coins,sizeof coins,1,f)==1);
 #endif
  assert(!fclose(f));assert(!fclose(logfile));

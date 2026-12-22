@@ -2546,12 +2546,43 @@ The first copy (pieces a, 39,800 updates, 3,000-update average) against the reco
 † With all four cores busy. About twice the times on an idle machine.
 
 - **From no search to the record setting the gain falls by 0.98 ± 0.36,** paired by race. The steps in between are too small to tell apart at this many races: one piece ahead takes 0.58 ± 0.38 of it.
-- **It fits search correcting the same mistakes that longer training does,** but doesn't prove it. Whether the borrowed parts play any role is [tested separately](#why-does-the-gain-disappear-with-search-are-borrowed-parts-the-limit-running).
+- **It fits search correcting the same mistakes that longer training does,** and [comparing choices](#search-and-longer-training-fix-the-same-mistakes) shows that directly. Whether the borrowed parts play any role is [tested separately](#why-does-the-gain-disappear-with-search-are-borrowed-parts-the-limit-running).
 - **At two ahead, the longer training is worth about as much as doubling the time:** +0.49 at .002, where going from .01 to .002 gives the record network +0.59.
 - **Topping out isn't where it goes.** At the record setting the 54,000 network tops out more often, but 77 of its 101 deaths are in the last 40 pieces (38 of 71 for the record), when little is left to lose. Races only it loses cost 0.57 ± 0.10, and races only the record network loses give back 0.55 ± 0.11. Where neither tops out, the gain is +0.20 ± 0.15 of the total, against +0.64 ± 0.17 without search.
 - **The 1,000-update average says the same** at the record setting: 74.49 ± 0.18, +0.21 ± 0.21. No confirmation is planned for either.
 
 [Every race](results/longer-training-with-search.csv).
+
+#### Search and longer training fix the same mistakes
+
+**All of the gain from longer training comes on moves where search already makes the same correction.** The same two networks each chose a landing on 33,555 boards from their own searching games (400 races, .002 two ahead). Every landing either picked was then valued by a judge related to neither: the average of the [two 5x networks](#five-times-the-arithmetic-from-random-weights), looking three pieces ahead and keeping replies to 95%. There is no luck of the pieces, but it all rests on the judge. Values are % of the maximum score if every move were like these, ± over races.
+
+| Search | Choices differ | Longer training's gain | Record network loses † | At 54,000 loses † |
+|---|---:|---:|---:|---:|
+| None | 7.1% | +0.80 ± 0.11 | 5.41 | 4.61 |
+| Best 3, one ahead | 5.2% | +0.35 ± 0.08 | 2.01 | 1.67 |
+| .01, two ahead | 4.2% | +0.32 ± 0.05 | 1.18 | 0.86 |
+| .002, two ahead | 3.8% | +0.21 ± 0.06 | 0.76 | 0.55 |
+| .001, three ahead | 3.4% | +0.12 ± 0.05 | 0.52 | 0.40 |
+
+† Against the best landing any of the ten players picked, by the judge.
+
+Where longer training changed the choice without search, the record network's own search at the record setting:
+
+| It | Share of the changes | Longer training gained |
+|---|---:|---:|
+| makes the same change | 46% | +1.63 ± 0.09 |
+| keeps the old choice | 42% | −0.89 ± 0.06 |
+| picks a third landing | 12% | +0.06 ± 0.03 |
+
+- **Search fixes three times as much.** It changes 13.1% of the record network's moves, worth +4.89 ± 0.15. Longer training makes a quarter of those same changes without search, worth 1.63.
+- **The fall matches the races** [above](#the-gain-from-longer-training-shrinks-as-search-looks-further) at every setting: 0.80, 0.35, 0.32, 0.21, 0.12 here and 1.18, 0.60, 0.50, 0.49, 0.20 there.
+- **A small gain is left at the record setting,** +0.12 ± 0.05. That would take about 25,000 paired races to see at two standard errors.
+- **What limits a searching player is what its values get wrong beyond the search.** Greedy scores mostly measure mistakes that search removes.
+- **How good is the judge?** Against [playouts](#how-much-is-left-to-gain-at-340-pieces) of 1,183 rival landings, turned round to put the well on its side, its gaps correlate at 0.49 with 30-piece playouts, more than the record network's own three-ahead values do (0.39). The playouts show about 0.8 of the gap it gives. The playouts themselves are noisy. It has the same shape of input as the two networks and may share their blind spots, so mistakes all of them make don't show here.
+- "Makes the same change" picks out changes two players agree on, which are the better ones on average. The table by setting has no such selection.
+
+[Every position](results/agree), [`src/agree.c`](src/agree.c), [`tools/agree.py`](tools/agree.py).
 
 ### A rate that falls from the start
 

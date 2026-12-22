@@ -396,7 +396,7 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 - **The gain comes from living longer, not from more Tetrises.** They live 2.9M and 4.0M pieces against 0.64M, but only 10% and 7% of lines are Tetrises, against 27–28%. At 500,000 the mean loss goes too far (estimated 10,200 Tetrises per life), so its best price is lower than the log loss's. Prices under 150,000 haven't been tried with both.
 - **Quick estimates are good for ranking, not for the last word.** For the mean loss's two seeds they gave 24,900 and 21,900, where direct play gave 18,014 and 26,591.
 
-**The larger shape agrees so far.** Rows and columns at 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, [quick estimates](results/selfprice-quick.csv), greedy: 379,000 (328,000–439,000) Tetrises per life for the mean loss and bank, one seed, against 261,000 (229,000–299,000) for a second seed of the log loss and 241,000 (179,000–325,000) for its first. A second seed and direct play on 100M pieces are running.
+**The larger shape agrees so far.** Rows and columns at 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, [quick estimates](results/selfprice-quick.csv), greedy: 379,000 (328,000–439,000) and 512,000 (440,000–597,000) Tetrises per life for two seeds of the mean loss and bank, against 261,000 (229,000–299,000) for a second seed of the log loss and 241,000 (179,000–325,000) for its first. Direct play on 100M pieces is running.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart
@@ -850,7 +850,7 @@ A network that scores every placement of all seven pieces in one pass over a boa
 
 - **The side matters far more than the shape.** The 5x network's pruner suits a right-well network of another shape without refitting. An earlier version of this section blamed the shape.
 - **In races**, a pruner for the wrong side costs the 5x network 1,268 ± 193 points, against 174 ± 163 for its own (best 3, 512 races). It costs the right-well extra-convolution seed 1,240 ± 198, and still 444 ± 184 when keeping 95%. The left-well seed loses nothing measurable (+8 ± 170), nor did four other networks checked.
-- **Before borrowing one,** run `prunescreen` for every seed. If the side differs, flip the network with [`mirror_model.py`](tools/mirror_model.py) or fit a pruner to it. I haven't raced a flipped network here.
+- **Before borrowing one,** run `prunescreen` for every seed. If the side differs, use a pruner from the same side or fit one. Flipping the network itself with [`mirror_model.py`](tools/mirror_model.py) isn't free: it cost one right-well network 622 ± 96 points without search (4,096 paired races, blocks 8–23, run by another session), though three left-well ones lost nothing. The game probably isn't quite symmetric in which landings can be reached.
 - [Every combination](results/pruner-well-side.csv). [`mirrorboards.c`](src/mirrorboards.c) flips the held-out boards.
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
@@ -1511,7 +1511,9 @@ So these two, after about 4.2 core-hours from random weights, at least match run
 | 2 hours | 26,962 | 26,809 | 26,495 | 27,227 | 26,873 ± 153 |
 | 4 hours | 27,212 | 27,023 | 26,834 | 27,514 | 27,146 ± 145 |
 
-The later pair had 12–16% fewer updates at 2 and 4 hours. One run is one draw from a spread of about 300 points, so a single seed can land on either side of run 1.
+The later pair had 12–16% fewer updates at 2 and 4 hours, but that doesn't explain the spread. Given as many updates as the first pair had after 2 hours (16,000–16,200, decay included), they score 64.60% and 66.94% of the maximum, against 66.08% and 65.71% for the first pair. The four-seed mean at equal updates is 65.83 ± 0.49% (26,860), the same as at equal time (65.86 ± 0.38%), and the seeds are 2.3 points of max apart.
+
+One run is one draw from a spread of about 300 points, so a single seed can land on either side of run 1.
 
 The generator scores 27,158 on blocks 0–3 after about 22 core-hours. On those races both 4-hour copies are within one standard error of it. The runs were interrupted once and continued from saved states; seconds count training only.
 

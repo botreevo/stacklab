@@ -306,8 +306,9 @@ Now a higher V gives more Tetrises per life all the way up, for only a few point
 | Play | Pieces | Deaths | Pieces per life (95%) | Tetrises per life (95%) | Lines as Tetrises | Score | Time per move |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Greedy | 100M | 9 | 11,000,000 (5,900,000–24,000,000) | 450,000 (230,000–980,000) | 40.1% | 49.5% of max | 49 µs |
+| Look-ahead | 100M | 4 | 25,000,000 (9,800,000–92,000,000) | 1,000,000 (390,000–3,700,000) | 40.1% | 49.5% of max | 60 µs |
 
-The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. [Data](results/tetris-rc.csv). Look-ahead is running.
+The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. With look-ahead it implied 3.6 deaths and there were 4. Look-ahead costs no Tetrises. Both rows use the same 20 streams, and 4 deaths against 9 is not a proven difference by itself. [Data](results/tetris-rc.csv). The look-ahead run is going on until 15 deaths or 400M pieces.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live

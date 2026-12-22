@@ -1,0 +1,59 @@
+// headroom SEED POSITIONS PLAYOUTS model : how much better could the strongest player's choices be?
+// The player (ADAPT, PRICE) plays 340-piece races. Now and then its choice and the next best three landings are each
+// played on with the same pieces by a cheaper setting (ADAPT2, PRICE2). The luck of the pieces is taken out: with f(p) the
+// best one-piece value for piece p, f(drawn)-mean f is subtracted at every step. Its mean is zero whatever the network
+// says, so this lowers the noise without bias. After 0, 1, 3, 10, 30 pieces and at the end of the race, the network's
+// one-piece value stands in for the rest.
+// One line a playout: position,race,left,height,holes,piece,candidates,candidate (0 = the player's choice),search value,playout, then six values, relative
+// to the board's score before the move. GAP=75 leaves out landings valued that far below the choice two pieces ahead; a
+// position with none left prints one line with candidates 1. WITHIN=30 stops playouts there; the last value is then the one at 30.
+#define main race_main
+#include "race.c"
+#undef main
+#if !PRUNER || !ADAPTIVE
+#error "build with -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3"
+#endif
+enum {Marks=6,Most=4};
+static const int mark[Marks]={0,1,3,10,30,RACE_H};
+static float pieceValues(const Board *b,int left,float *f){ // as ahead(b,left,0), keeping each piece's value
+ float z[LANDINGS],*scores=0,sum=0;if(b->finished||left<=0){memset(f,0,7*sizeof*f);return 0;}
+ if(pruneReplies)prunePass(b,left,scores=z);
+ for(int q=0;q<7;q++){Board a[MAXC];float u[MAXC];int o[1];f[q]=ranked(b,q,left-1,a,u,o,1,scores,0)?u[o[0]]:0;sum+=f[q];}
+ return sum/7;
+}
+int main(int argc,char **argv){
+ assert(argc==5);loadNetwork(argv[4]);pruneSetup();adaptiveSetup();
+ __typeof__(fitted) strong=fitted;float strongPrice=price;setenv("ADAPT",getenv("ADAPT2"),1);setenv("PRICE",getenv("PRICE2"),1);
+ adaptiveSetup();__typeof__(fitted) cheap=fitted;float cheapPrice=price;
+ uint32_t seed=atoi(argv[1]);int want=atoi(argv[2]),playouts=atoi(argv[3]),within=getenv("WITHIN")?atoi(getenv("WITHIN")):RACE_H;float gap=getenv("GAP")?atof(getenv("GAP")):INFINITY;
+ Pieces g={(uint32_t)mix64(seed+0x4ead400dull)};
+ for(int position=0,race=0;position<want;race++){
+  Pieces p={(uint32_t)mix64(((uint64_t)seed<<32)+race+0x51ull)};Board b={0};int next=uniform(&g)*34;
+  for(int h=RACE_H;h>1&&!b.finished&&position<want;h--){
+   int piece=nextPiece(&p);showGame(&b,h);fitted=strong;price=strongPrice;Board chosen=adaptive(b,piece,h);
+   if(RACE_H-h==next&&!chosen.finished){
+    next+=34;Board a[MAXC],c[Most]={chosen};float v[MAXC],own[Most];int n=choices(&b,piece,a),k=1;
+    for(int i=0;i<n;i++)v[i]=a[i].finished?-INFINITY:(a[i].score-b.score)+ahead(a[i],h-1,1);
+    own[0]=(chosen.score-b.score)+ahead(chosen,h-1,1);
+    for(int i=0;i<n;i++)if(!memcmp(a[i].rows,chosen.rows,sizeof chosen.rows))v[i]=-INFINITY;
+    while(k<Most){int m=0;for(int i=0;i<n;i++)if(v[i]>v[m])m=i;if(!(v[m]>own[0]-gap))break;c[k]=a[m];own[k++]=v[m];v[m]=-INFINITY;}
+    int hi=maxHeight(&b),holes=0;for(int j=0;j<10;j++)holes+=bitLength(b.cols[j])-__builtin_popcount(b.cols[j]);
+    fitted=cheap;price=cheapPrice;
+    if(k==1)printf("%d,%d,%d,%d,%d,%d,1,0,%.1f,0,,,,,,\n",position,race,h,hi,holes,piece,own[0]);
+    else for(int r=0;r<playouts;r++)for(int i=0;i<k;i++){
+     Pieces q={(uint32_t)mix64(((uint64_t)(seed*4096u+position)<<32)+r+0xabcull)};Board s=c[i];int left=h-1,at=0;
+     float luck=0,f[7],out[Marks];
+     for(int t=0;;t++){
+      float mean=pieceValues(&s,left,f);int end=s.finished||left<=0||t>=within;
+      while(at<Marks&&(t==mark[at]||end))out[at++]=(s.score-b.score)-luck+mean;
+      if(end)break;
+      int x=nextPiece(&q);luck+=f[x]-mean;showGame(&s,left);s=adaptive(s,x,left);left--;
+     }
+     printf("%d,%d,%d,%d,%d,%d,%d,%d,%.1f,%d",position,race,h,hi,holes,piece,k,i,own[i],r);for(int m=0;m<Marks;m++)printf(",%.1f",out[m]);putchar('\n');
+    }
+    fflush(stdout);position++;
+   }
+   b=chosen;
+  }
+ }
+}

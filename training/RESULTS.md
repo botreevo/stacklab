@@ -1521,23 +1521,35 @@ They are worth much less to a player that searches. The student's best players, 
 - Self-play continues from today's shape only: the larger needed a lead of 150, set before its score was seen.
 - Built with `make distil-average`.
 
-**Self-play from this fit edges past the student with search, but not past the [best confirmed player](#best-player-at-340-pieces-confirmed).** One seed so far, from the today's-shape fit: 14,080 updates of seven-piece self-play at a constant rate of 0.0001, with slow averages kept along the way. The decayed copies had 1,000 further updates. Greedy, 340 pieces, blocks 0–3, % of max, with the difference from the student (67.5) in brackets, each about ± 0.42:
+**Self-play from this fit comes out about level with the student, and behind the [best confirmed player](#best-player-at-340-pieces-confirmed).** Two seeds, each from its own today's-shape fit: 14,080 updates of seven-piece self-play at a constant rate of 0.0001, with slow averages kept along the way. The decayed copies had 1,000 further updates. Greedy, 340 pieces, blocks 0–3, % of max, with the difference from the student (67.5) in brackets, each about ± 0.42:
 
-| Updates | Average over 3,000 | Average over 1,000 | Decayed | Last |
-|---:|---:|---:|---:|---:|
-| 3,520 | 67.4 (−0.01) | 67.4 (−0.03) | 67.2 (−0.25) | 67.1 (−0.40) |
-| 7,040 | 68.1 (+0.66) | 68.1 (+0.66) | 67.9 (+0.42) | 66.8 (−0.66) |
-| 10,560 | 68.5 (+0.99) | 68.6 (+1.12) | 68.4 (+0.95) | 67.7 (+0.19) |
-| 14,080 | 68.8 (+1.39) | 68.4 (+0.91) | 68.0 (+0.56) | 67.2 (−0.29) |
+| Seed | Updates | Average over 3,000 | Average over 1,000 | Decayed | Last |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 3,520 | 67.4 (−0.01) | 67.4 (−0.03) | 67.2 (−0.25) | 67.1 (−0.40) |
+| 1 | 7,040 | 68.1 (+0.66) | 68.1 (+0.66) | 67.9 (+0.42) | 66.8 (−0.66) |
+| 1 | 10,560 | 68.5 (+0.99) | 68.6 (+1.12) | 68.4 (+0.95) | 67.7 (+0.19) |
+| 1 | 14,080 | 68.8 (+1.39) | 68.4 (+0.91) | 68.0 (+0.56) | 67.2 (−0.29) |
+| 2 | 3,520 | 67.4 (−0.02) | 67.9 (+0.46) | 67.7 (+0.24) | 66.8 (−0.69) |
+| 2 | 7,040 | 68.0 (+0.55) | 68.3 (+0.83) | 67.8 (+0.33) | 67.1 (−0.37) |
+| 2 | 10,560 | 68.3 (+0.81) | 68.2 (+0.69) | 67.4 (−0.06) | 67.4 (−0.02) |
+| 2 | 14,080 | 68.1 (+0.59) | 68.2 (+0.69) | 67.2 (−0.24) | 66.9 (−0.54) |
 
-With search, 2,048 races on blocks 0–7. The copy (the average over 1,000 at 14,080) was fixed before its greedy score was seen. The student's pruner suits it: 4.8% of best replies lost.
+With search, 2,048 races on blocks 0–7. The copy (the average over 1,000 at 14,080) was fixed before either seed's greedy score was seen. The student's pruner suits seed 1: 4.8% of best replies lost.
 
-| Search | % of max | Topped out | Against the student, same search | Against the best confirmed player, same search |
-|---|---:|---:|---:|---:|
-| .01, two ahead | 72.99 ± 0.19 | 4.9% | +0.31 ± 0.23 | |
-| .001, three ahead | 73.97 ± 0.18 | 3.7% | +0.43 ± 0.20 | −0.31 ± 0.22 |
+| Seed | Search | % of max | Topped out | Against the student, same search | Against the best confirmed player, same search |
+|---|---|---:|---:|---:|---:|
+| 1 | .01, two ahead | 72.99 ± 0.19 | 4.9% | +0.31 ± 0.23 | |
+| 2 | .01, two ahead | 73.18 ± 0.19 | 5.5% | +0.50 ± 0.23 | |
+| Mean | .01, two ahead | 73.08 | 5.2% | +0.40 ± 0.20 | |
+| 1 | .001, three ahead | 73.97 ± 0.18 | 3.7% | +0.43 ± 0.20 | −0.31 ± 0.22 |
+| 2 | .001, three ahead | 73.71 ± 0.20 | 4.2% | +0.17 ± 0.22 | −0.57 ± 0.23 |
+| Mean | .001, three ahead | 73.84 | 4.0% | +0.30 ± 0.18 | −0.44 ± 0.19 |
 
-- A second seed, from a fresh fit, is running. [Every race](results/fitted-average-selfplay.csv).
+- **No confirmation is planned.** Neither seed leads the best confirmed player, and the pair trails it.
+- **The lead over the student is small:** +0.40 and +0.30 on the two searches, at best about two standard errors, on development blocks.
+- **Slow averaging is worth keeping.** At every checkpoint of both seeds, the average over 1,000 updates beat the decayed copy and the last network.
+- The ± on a mean covers race luck only, not the spread between seeds.
+- [Every race](results/fitted-average-selfplay.csv).
 
 ## Zen training and pooling
 

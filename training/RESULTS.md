@@ -347,8 +347,17 @@ Choosing one: ten candidates, by the quick estimate, on a seed and rule fixed be
 | Averaged over 3,000 | 0.93 (0.64–1.35) | 1.04 (0.72–1.51) |
 | After only 3,900 updates | 0.064 | 0.058 |
 
-- All ten overlap, so none is a proven best. The estimate itself hasn't been checked against direct play at lives this long.
+- All ten overlap, so none is a proven best. The estimate was checked on this shape at shorter lives only (below).
 - Size and time both matter: 58–64 million after 3,900 updates and about a billion after 15,800, where the small networks stay near 14 million however long they train.
+
+**The quick estimate holds up on this shape, at lives of 10 to 25 million.** Two networks trained briefly so that their deaths could be counted, 100 million fresh pieces each, greedy. The estimates were fixed first. [Data](results/survival-rc-short.csv).
+
+| Updates | Estimated life | Deaths expected | Deaths seen | Life played (95%) |
+|---:|---:|---:|---:|---:|
+| 2,000 | 12.4M (10.1–15.2M) | 8.1 | 5 | 20.0M (8.6–61.6M) |
+| 2,800 | 22.3M (18.7–26.7M) | 4.5 | 4 | 25.0M (9.8–91.8M) |
+
+Nine deaths against 12.5 expected is an ordinary result (p = 0.2). It rules out an estimate that is wrong by several times, not one that is off by half.
 
 **Three attempts to beat it, none clearly better.** Same starting states at 12,000 updates, same bank, both seeds, one new seed for every estimate. A clear win was defined beforehand: both seeds improve and the pooled ranges don't overlap. Life is in billions of pieces, by the quick estimate. [Data](results/survival-rc-recipes.csv), [calibration](results/survival-rc-calibration.csv).
 

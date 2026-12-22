@@ -15,15 +15,20 @@
 #if GENERATOR
 #include "board.h"
 #include <assert.h>
+#if STUDENT // STUDENT=1 beside GENERATOR=1 plays a Zen row-and-column network here instead, so that it can use the pruner
+#include "student.h"
+#define WL .05f
+#else
 int gen_load(const char *);float gen_value(const uint32_t *,const uint16_t *,int);
+const float *gen_weights(int);
+#define WL .01f
+#endif
 static long evaluations;
 #if !SLOW_VALUE // the same network through window.h, several times faster; sums in another order, so rare near-ties can differ
-const float *gen_weights(int);
 #define WN genTrunk_
 #define WH 16
 #define WR 24
 #define WD 64
-#define WL .01f
 #include "window.h"
 static void fastSetup(void){
  const float *w[10];for(int i=0;i<10;i++)w[i]=gen_weights(i);
@@ -59,7 +64,9 @@ static int linesFor(const Board *b,int n){
 static float value(Board b,int n){
  if(b.finished||!n)return 0;
  evaluations++;
-#if SLOW_VALUE
+#if STUDENT
+ genTrunk_net.denseBias=flipped_.time[n];return fastValue(&b,1);
+#elif SLOW_VALUE
  return gen_value(b.cols,b.rows,linesFor(&b,n));
 #else
  return fastValue(&b,linesFor(&b,n));

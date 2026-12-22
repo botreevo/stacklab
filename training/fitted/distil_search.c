@@ -4,20 +4,32 @@
 //       search: labels are a one-piece search on every landing, random start
 //       tune:   the search labels, starting from the teacher's own weights
 //       check:  test the conversion both ways and exit
+// With STUDENT=1 the teacher and the result are both Zen row-and-column networks, as in src/student.h.
 // SECONDS is CPU time for labels and training together. The search uses the pruner: set PRUNER_NET and
 // PRUNE as for race. OUT is a generator weights file, so race.c plays it as it does the teacher.
 // race.c would otherwise plan at most CAP (100) pieces ahead inside a search, which is wrong for labels.
 #define PLAY_H 340
+#ifndef STUDENT
+#define STUDENT 0
+#endif
 #define main race_main
 #include "../src/race.c"
 #undef main
 #undef CAP
+#if STUDENT
+#define CAP 340 // our network reads pieces left, not lines left
+#else
 #define CAP 130
+#endif
 #undef WIDTH
 #define WIDTH 16
+#if !STUDENT
 #define LEAK .01f
+#endif
+#define DEEP 0
 #include "../src/spatial.h"
 enum { Decisions=64, Slots=4096, Params=sizeof(Net)/sizeof(float) };
+static int ourTime(const Board *b,int left){ return STUDENT?left:linesFor(b,left); }
 static double cpu(void){ struct timespec t; clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t); return t.tv_sec+1e-9*t.tv_nsec; }
 
 // Copy weights between the generator's arrays and Zen's struct, which counts columns from the right.
@@ -39,6 +51,9 @@ static void convert(Net *n,float *w[12],int out){
 static const int sizes[12]={12*H,H,10*H*R,R,18*H*C,C,(Spatial+3)*D,D,D*D,D,2*D,2};
 // The teacher's file with our weights in place of its own. The second head, unused here, stays the teacher's.
 static void save(const Net *n,const char *teacher,const char *path){
+#if STUDENT
+  (void)teacher; FILE *z=fopen(path,"wb"); assert(z&&fwrite(n,sizeof*n,1,z)==1&&!fclose(z)); return;
+#endif
   FILE *f=fopen(teacher,"rb"); assert(f); static char raw[1<<20]; long size=fread(raw,1,sizeof raw,f); fclose(f);
   float *w[12]; char *at=raw;
   for(int i=0;i<12;i++){
@@ -61,7 +76,7 @@ static void decision(const Board *from,Board *a,int n,int left,const float *y,Ne
   static Cache c[200]; float e[200],w[200],ut=-INFINITY,us=-INFINITY,ub=0; double W=0,mean=0; *bt=*bs=0; assert(n<=200);
   for(int i=0;i<n;i++){
     float r=.001f*(a[i].score-from->score); e[i]=w[i]=0;
-    if(!a[i].finished&&left){ a[i].horizon=linesFor(a+i,left); e[i]=forward(a+i,&s.net,&online,c+i)-y[i]; w[i]=1; }
+    if(!a[i].finished&&left){ a[i].horizon=ourTime(a+i,left); e[i]=forward(a+i,&s.net,&online,c+i)-y[i]; w[i]=1; }
     float u=r+y[i]; if(u>ut){ ut=u; *bt=i; } if(u+e[i]>us){ us=u+e[i]; *bs=i; ub=u; }
   }
   for(int i=0;i<n;i++) if(w[i]>0){ w[i]=.05f+expf((.001f*(a[i].score-from->score)+y[i]-ut)/.3f); W+=w[i]; mean+=w[i]*e[i]; }
@@ -82,9 +97,17 @@ static void update(Net *grad,Table *dt,int step,float rate,float done){
 }
 static void setup(const char *teacher){
   initTables(); assert(gen_load(teacher)); fastSetup(); pruneSetup();
+#if STUDENT
+  for(int n=0;n<=CAP;n++){ for(int j=0;j<14;j++){ double d=j-13*log1p(n)/log1p(CAP); basis[n][j]=exp(-.5*d*d); } basis[n][14]=n/(float)CAP; basis[n][15]=1; } // as initBasis in net.h
+#else
   for(int l=0;l<=130;l++){ basis[l][0]=l/130.f; basis[l][1]=(l<10?l:10)/10.f; basis[l][2]=l<=4; basis[l][15]=1; }
+#endif
 }
-static void load(void){ float *w[12]; for(int i=0;i<12;i++) w[i]=(float*)gen_weights(i); convert(&s.net,w,0); build(&s.net,&online); }
+static void load(void){
+#if STUDENT
+  _Static_assert(sizeof(Net)==sizeof student,"same network"); memcpy(&s.net,&student,sizeof student); build(&s.net,&online); return;
+#endif
+  float *w[12]; for(int i=0;i<12;i++) w[i]=(float*)gen_weights(i); convert(&s.net,w,0); build(&s.net,&online); }
 typedef struct { Board b; int n; Pieces p; int by; } Slot; // by: 0 teacher, 1 teacher with random moves, 2 and 3 student
 #ifndef DISTIL_MAIN
 #define DISTIL_MAIN main
@@ -104,7 +127,7 @@ int DISTIL_MAIN(int argc,char **argv){
   if(check){
     double worst=0; Board b={0}; int seen=0;
     for(int t=0;t<20000;t++){ Board a[MAXC]; int n=choices(&b,nextPiece(&g),a); b=n?a[(int)(uniform(&g)*n)]:(Board){0}; if(b.finished||!n){ b=(Board){0}; continue; }
-      b.horizon=1+(int)(uniform(&g)*130); double d=fabs(1000*forward(&b,&s.net,&online,c)-gen_value(b.cols,b.rows,b.horizon)); if(d>worst) worst=d; seen++; }
+      int left=1+(int)(uniform(&g)*RACE_H); b.horizon=ourTime(&b,left); double d=fabs(1000*forward(&b,&s.net,&online,c)-value(b,left)); if(d>worst) worst=d; seen++; }
     save(&s.net,argv[4],argv[5]); printf("%d boards, largest difference %.3f points\n",seen,worst); return worst>1;
   }
   static Slot slot[Slots]; for(int i=0;i<Slots;i++) slot[i]=(Slot){.n=1+(int)(uniform(&g)*RACE_H),.p={seed*100003u+7*i+1},.by=i%4};

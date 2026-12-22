@@ -5,6 +5,8 @@
 //  COLUMNS=3: 14 totals: the heights of the two edge columns, the highest and mean of the rest, holes, rows with a
 //             hole, cells above the topmost hole of each column, changes along rows and up columns, wells and their
 //             triangular sum, the deepest well, bumpiness, and full rows but for one cell
+//  COLUMNS=4: each column's height, holes and depth below its lower neighbour, and 6 totals: the highest column, holes,
+//             changes along rows and up columns, rows with a hole, and full rows but for one cell, 36
 // With BUMPS=0 the 14 clock inputs that are always 0 have weights in the file that nothing uses.
 #if COLUMNS==1
 enum {Inputs=20};
@@ -12,8 +14,10 @@ enum {Inputs=20};
 enum {Inputs=29};
 #elif COLUMNS==3
 enum {Inputs=14};
+#elif COLUMNS==4
+enum {Inputs=36};
 #else
-#error "COLUMNS is 1, 2 or 3"
+#error "COLUMNS is 1 to 4"
 #endif
 enum {H=WIDTH,F=Inputs+16};
 typedef struct {float dense[F][H],out[H],win[H+1];} Net;
@@ -32,10 +36,22 @@ static void build(const Net *net,Table *table){(void)net;(void)table;}
 static void look(const Board *b,float *x){
  int height[10],holes[10];
  for(int i=0;i<10;i++){height[i]=bitLength(b->cols[i]);holes[i]=height[i]-__builtin_popcount(b->cols[i]);}
-#if COLUMNS<3
+#if COLUMNS!=3
  for(int i=0;i<10;i++){x[i]=.1f*height[i];x[10+i]=.25f*holes[i];}
 #if COLUMNS==2
  for(int i=0;i<9;i++)x[20+i]=.2f*abs(height[i]-height[i+1]);
+#elif COLUMNS==4
+ int top=0,hole=0,along=0,up=0,rows=0,near=0;unsigned covered=0;
+ for(int i=0;i<10;i++){
+  int l=i?height[i-1]:20,r=i<9?height[i+1]:20,d=(l<r?l:r)-height[i];x[20+i]=.2f*(d>0?d:0);
+  if(height[i]>top)top=height[i];
+  hole+=holes[i];uint32_t c=b->cols[i];up+=__builtin_popcount(c^(c<<1|1))-1;
+ }
+ for(int y=20-top;y<20;y++){
+  unsigned r=b->rows[y],full=2049|r<<1;
+  along+=__builtin_popcount((full^full>>1)&2047);rows+=(covered&~r)!=0;near+=__builtin_popcount(r)==9;covered|=r;
+ }
+ float z[6]={.1f*top,.1f*hole,.05f*along,.05f*up,.2f*rows,.2f*near};memcpy(x+30,z,sizeof z);
 #endif
 #else
  int most=0,sum=0,hole=0,above=0,up=0,along=0,rows=0,near=0,wells=0,triangle=0,deepest=0,bumps=0,top=0;

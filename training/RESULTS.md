@@ -2949,6 +2949,36 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 
 [Every race](results/luck/races.csv.gz), [`src/luck.c`](src/luck.c), [`tools/luck.py`](tools/luck.py).
 
+### Dealing luck
+
+**A game's luck can be set in advance: between -1 and +1 it lands within 0.1 of what was asked, with the right spread, at 340 and at 100 pieces.** Luck z is on the bell curve: at +1 a typical game is one that beats 84% of the player's ordinary games. The pieces are drawn at random with odds that lean only as far as they have to, so each game should look like an ordinary one that happened to be that lucky.
+
+The player is the taught network (seed 1, no search), 2,048 races a setting. "Should be" is 71,766 ordinary races of 340 pieces, or 23,997 of 100, reweighted to that luck. Luck is given as mean / spread; it should be z / 1.
+
+| pieces | luck asked | luck dealt | Tetrises | should be | topped out | should be | rarest piece, 1 deal in 100 |
+|---:|---:|---|---:|---:|---:|---:|---:|
+| 340 | -2 | -2.13 / 0.98 | 9.8 | 11.3 | 63% | 58% | 2.2% |
+| 340 | -1 | -1.05 / 1.05 | 17.2 | 17.7 | 30% | 27% | 8.7% |
+| 340 | 0 | -0.01 / 1.01 | 22.1 | 22.1 | 10% | 10% | 14.3% |
+| 340 | +1 | +0.90 / 1.00 | 24.9 | 25.2 | 5.3% | 4.2% | 11.2% |
+| 340 | +2 | **+1.63 / 1.28** | 26.6 | 27.5 | 3.9% | 1.7% | 2.8% |
+| 100 | -2 | -1.84 / 0.95 | 2.5 | 2.2 | 47% | 52% | 1.9% |
+| 100 | -1 | -0.89 / 1.02 | 4.5 | 4.3 | 23% | 22% | 7.3% |
+| 100 | 0 | +0.05 / 1.00 | 6.2 | 6.1 | 8% | 8% | 14.3% |
+| 100 | +1 | +0.91 / 1.01 | 7.4 | 7.4 | 2.4% | 2.6% | 10.0% |
+| 100 | +2 | **+1.59 / 1.00** | 8.1 | 8.3 | 0.6% | 0.7% | 4.7% |
+
+Standard errors are .02 to .03 on the luck dealt, .03 to .17 on its Tetrises and at most 1.1 points on its top-outs. What it should be at -2 is known less well at 100 pieces: ± .08, .14 and 3.5 points.
+
+- **Usable range: -2 to +1, and +2 really means about +1.6.** At -2 it's off by .13 to .16.
+- **The odds barely move at ±1.** A typical deal's rarest piece has a 13.4% chance instead of 14.3%. At ±2 one deal in 100 has a piece under 3% at 340 pieces, and the commonest piece once reached 98%.
+- **Bad luck for this player is mostly topping out.** It tops out in 10% of ordinary races, and those are its least lucky ones. At -1 the middle race still makes 19 Tetrises, but 3 in 10 top out. That's equally so of the reweighted ordinary races, so the dealing isn't what does it.
+- **More lucky and unlucky boards didn't help.** I guessed the forecast fell short at +2 because it had learned from ordinary games only. Fitted again with 48,000 games that were dealt luck up to a random piece and even odds from there, it gives +1.65 and +1.62. So the guess was wrong and the cause is open.
+
+How it works: a small extra network reads the player's own two hidden layers and gives the chance of each number of Tetrises still to come. Each number of Tetrises at the end is ranked among the player's ordinary games, ties split at random, and a game of rarity u should come up exp(z u) times as often. Each piece is dealt in proportion to the average of that over how the game can go on. It needs no training of the player, but the forecast is for one player.
+
+[Every setting](results/luck/dealt.csv), [every race](results/luck/dealt-races.csv.gz), [the ordinary races](results/luck/taught-table.csv). [`src/forecast.h`](src/forecast.h), [`src/judgeluck.c`](src/judgeluck.c), [`tools/luckbuild.sh`](tools/luckbuild.sh), [`tools/luckcheck.py`](tools/luckcheck.py). The forecast is `models/luck/five-pair-1-24000-forecast.net`.
+
 ### Training for Tetrises against training for NES score
 
 Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's choice, and the NES rule's score is secondary. In strong play, does it matter which one a network trains for? **Plan and tests, fixed on 22 December before the training starts:**

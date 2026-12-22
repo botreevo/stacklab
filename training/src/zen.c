@@ -87,7 +87,8 @@ static int points,quads,heights;
 // landings that are never trained on. Play then continues normally from the spoiled board. The trace
 // is cut there, so the decision before it learns from its own seven-piece backup and nothing later.
 // SOFT=1 makes them plausible mistakes instead: the target network's best landing after adding Gumbel noise
-// to each value, with one noise scale per spoiled board, log-uniform from 30 to 3,000 points.
+// to each value, with one noise scale per spoiled board, log-uniform from 30 to 3,000 points. SOFT=2 is a
+// control with no noise: the network's own best landings, still cut and still never trained on.
 #ifndef WEAK
 #define WEAK 0
 #endif
@@ -98,14 +99,15 @@ static int points,quads,heights;
 #if !EXPECT
 #error "WEAK needs EXPECT=1"
 #endif
-static int cut[N];static long long spoiled;
+static int cut[N];static long long spoiled;static unsigned salt; // tests change salt to vary the landings, not when they happen
 // Separate randomness, derived from the stream so that resuming needs no extra state.
 static int spoil(Board *b,const Pieces *from,int left){
  Pieces r={from->state^0x3d91c4e7u};
  if(uniform(&r)*WEAK>=1)return 0;
+ r.state^=salt;
  Board c=*b;
 #if SOFT
- float scale=30*powf(100,uniform(&r));
+ float scale=SOFT==2?0:30*powf(100,uniform(&r));
 #endif
  for(int m=1+(int)(uniform(&r)*3);m;m--){
   Board a[MAXC];int n=choices(&c,nextPiece(&r),a),live=0;

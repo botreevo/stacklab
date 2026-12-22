@@ -587,6 +587,36 @@ The NES rolls 0–7. On a 7 or a repeat of the last piece it rolls again, and ke
 - Where the truly worst and best are needed they are picked on half the plays and scored on the other half, so luck doesn't inflate them. It does leave them a little low, so shares can pass 100%.
 - [Summary](results/piece-order.csv), [every board](results/piece-order-boards.csv), [every batch](results/piece-order), scored by [orders.py](tools/orders.py). This is what one changed piece does before even odds return, not what a whole game of changed pieces does.
 
+### The first trained dealer, on its own player's boards
+
+**The player learned what its pieces are worth; the dealer trained beside it learned much less.** Item 28's pilot is a 13,342-weight player and a dealer (the network that changes the pieces, [modifier.h](src/modifier.h)) trained together, two seeds. The test is the one above: 300 boards a seed from that player's own even-odds games, one piece dealt, then even odds. The dealer is asked for its values at favour 0. Shares of what's possible, seed 1 / seed 2:
+
+| Values from | Harm | Help | Favour -3 | Favour +3 | Rank correlation |
+|---|---:|---:|---:|---:|---:|
+| Its dealer | 53 / 58% | 71 / 77% | 61 / 66% | 54 / 60% | .36 / .39 |
+| The player itself | 89 / 90% | 96 / 98% | 95 / 96% | 91 / 95% | .70 / .71 |
+| V = 500,000 network | 79 / 81% | 88 / 93% | 83 / 82% | 80 / 81% | .62 / .60 |
+| `survive-long-1` | 69 / 77% | 78 / 84% | 63 / 64% | 67 / 71% | .49 / .50 |
+| One fixed order, I J T L O S Z | 24 / 36% | 67 / 71% | 45 / 48% | 44 / 47% | .29 / .28 |
+
+The 95% ranges are about 5–8 points either way for harm and help and 2–6 for favour. The test can't say whether the dealer is too small, trained too little, or spread over too many favours.
+
+**In whole games the player's own values deal much better in both directions.** Races of 1,000 pieces, 240 a row, favour spent on every piece. Mean of the two seeds, whose rows agree within 2.5 Tetrises:
+
+| Favour | Dealt by | Player told the favour | Player told 0 |
+|---|---|---:|---:|
+| +3 | its dealer | 71.2 | 66.0 |
+| +3 | the player's values | 81.0 | 75.7 |
+| 0 | even odds | | 47.6 |
+| -3 | its dealer | 0.4 | 14.5 (29% top out) |
+| -3 | the player's values | 0.1 (72% top out) | 5.3 (92% top out) |
+| 0 dealt, player told -3 | even odds | 1.3 | |
+
+- **At -3 the player gives up Tetrises when told,** even if the pieces are even: 1.3 in 1,000 pieces against 47.6. So most of the fall at -3 is the player's choice, not the dealer's doing. A likely reason is the price: a death costs 3,000 Tetrises at every favour, far more than a life at -3 can earn, so the player just survives. A price that falls with the favour would test that.
+- **At +3, being told is worth 5 Tetrises** with either dealing.
+- Boards at -3, with the dealer choosing the later pieces too, can't rank anyone: the player makes 0.01 and 0.08 Tetrises in 100 pieces, so no piece matters to its score.
+- [Shares](results/dealer-pilot.csv), [races](results/dealer-pilot-races.csv), [every batch](results/piece-order) (`pilot*`).
+
 ### The best networks at the game mode's strengths
 
 How many Tetrises can a network make when the game deals bad pieces on purpose, and how far is that below normal play? Each network here was trained on the pieces it is scored on: [both.c](src/both.c) with `TILT=s`, dealing by [tilt.h](src/tilt.h) with one fixed judge, `survive-long-1`. Only Tetrises score. All use the mean risk loss, and V is what a life is worth in training, in Tetrises. **Training for a strength makes 2.4 times the Tetrises of the best normal network at .58, 3.8 times at .41 and 3.3 times at .29.** Greedy play, 400 lives a row on seeds kept back from choosing. Scored by [strength.py](tools/strength.py). [Data](results/strength-fresh.csv).

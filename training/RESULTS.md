@@ -161,7 +161,33 @@ Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level 
 | 0.0003 | 30,018 ± 111 | +67 ± 126 | +85 ± 123 | 1,987 |
 | 0.0001 | 30,178 ± 105 | +226 ± 122 | +245 ± 117 | 3,701 |
 
-Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it for 4.4 times the evaluations. [Every race](results/three-ahead.csv).
+Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it for 4.4 times the evaluations. At price 0.004 the three-level table almost never looks three ahead (0.00 looks a move), so it wasn't raced there. [Every race](results/three-ahead.csv).
+
+## Averaging networks of nearly the same shape
+
+**Averaging the student with the generator gains 248 ± 67 points in greedy play,** over 6,144 fresh races (blocks 8–31): 27,718 ± 52 against the student's 27,470 ± 55. It tops out in 7.3% of races against 12.0%. That average was chosen as the best of eight on blocks 0–7. Blocks 8–11 came first, at +145 ± 167; the rest were then added in one go to settle it.
+
+Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and B the one-phase networks 642556484 and 1103189712, G the generator. S was picked as the better of two seeds on blocks 0–3. Greedy, 340 pieces, 2,048 paired races on blocks 0–7.
+
+| members | points | over S | topped out |
+|---|---:|---:|---:|
+| S+G | 27,881 ± 89 | +335 ± 116 | 6.5% |
+| S+S2+G | 27,860 ± 93 | +313 ± 117 | 8.0% |
+| S+S2+A+B+G | 27,803 ± 87 | +257 ± 115 | 7.6% |
+| S+S2 | 27,785 ± 91 | +238 ± 118 | 11.7% |
+| S2+G | 27,783 ± 91 | +237 ± 118 | 8.0% |
+| S+A | 27,723 ± 87 | +176 ± 114 | 9.3% |
+| S+A+G | 27,620 ± 94 | +74 ± 121 | 7.9% |
+| S2 | 27,605 ± 93 | +58 ± 118 | 14.8% |
+| S | 27,547 ± 98 | | 12.5% |
+| A+G | 27,533 ± 94 | −13 ± 120 | 7.3% |
+| G | 27,094 ± 98 | −453 ± 121 | 7.7% |
+| A | 26,963 ± 96 | −583 ± 119 | 11.7% |
+
+- **More members don't help:** all five are no better than two.
+- **Not fitted to one network.** An earlier fit to the generator's values scored about 900 points below it before self-play, much more than this average gains.
+- An average needs every member's time, so it is not a frontier player. Search was not tried on it.
+- Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
 
 ## Search on the one-phase from-scratch networks
 
@@ -651,42 +677,54 @@ Code: [`fitted/distil_search.c`](fitted/distil_search.c) (arm `tune`) and [`fitt
 
 ## Fitted values: depth by depth to 20 pieces, for race endings
 
-One network for each number of pieces left, each fitted to a one-piece search on the one before, as at 1–4 pieces. The boards are from 1,200 separate races by the self-play student (`models/student-selfplay-14596.bin`), some after 1–4 random placements. **For the last 8–10 pieces these networks beat the student by about 40–50 points a race. By 16 they are no better, and by 20 much worse, because each depth adds to an overestimate.**
+One network for each number of pieces left, fitted to a one-piece search on the one before, as at 1–4 pieces. **With two networks a depth, handing over to them for the last 20 pieces gains 103 ± 17 points a race over the student playing greedily, and the gain is still growing.** With one network a depth, the gain peaks at 40–50 points around 8–10 pieces and is a loss by 18–20.
 
-The student plays the benchmark races (blocks 0–3, 1,024 races, greedy) until N pieces are left. Then the fitted networks take over, with the same pieces.
+The student (`models/student-selfplay-14596.bin`) plays the benchmark races (blocks 0–3, 1,024 races, greedy) until N pieces are left. Then the fitted networks take over, with the same pieces. Change a race:
 
-| last N pieces | change a race | topped out (student throughout: 12.3%) |
-|---:|---:|---:|
-| 2 | +11.2 ± 2.3 | 11.2% |
-| 4 | +27.0 ± 4.3 | 10.6% |
-| 6 | +35.3 ± 5.6 | 10.4% |
-| 8 | +41.8 ± 8.2 | 10.3% |
-| 10 | +51.1 ± 10.0 | 11.2% |
-| 12 | +25.6 ± 12.1 | 12.0% |
-| 14 | +8.9 ± 13.7 | 13.0% |
-| 16 | −11.8 ± 15.5 | 14.0% |
-| 18 | −51.2 ± 17.3 | 16.1% |
-| 20 | −124.8 ± 21.4 | 20.4% |
-
-What each network predicts for the boards it takes over, less what it then scores (16 random continuations a board). Taking the best of many noisy values inflates every stage:
-
-| last N pieces | races | fitted networks | student |
+| last N pieces | one network a depth | two, averaged | one of the two |
 |---:|---:|---:|---:|
-| 4 | 1,024 | +2.9 ± 4.2 | +7.1 ± 4.5 |
-| 8 | 1,024 | +63.3 ± 5.3 | +5.6 ± 5.7 |
-| 12 | 256 | +134.7 ± 13.7 | −25.4 ± 14.5 |
-| 20 | 256 | +429.9 ± 23.5 | −27.9 ± 15.3 |
+| 2 | +11.2 ± 2.3 | +11.8 ± 2.3 | |
+| 4 | +27.0 ± 4.3 | +27.5 ± 4.3 | +27.2 ± 4.2 |
+| 6 | +35.3 ± 5.6 | +45.3 ± 5.5 | +40.7 ± 5.5 |
+| 8 | +41.8 ± 8.2 | +52.8 ± 7.6 | +51.6 ± 8.1 |
+| 10 | +51.1 ± 10.0 | +69.6 ± 9.3 | +61.1 ± 9.3 |
+| 12 | +25.6 ± 12.1 | +82.8 ± 11.3 | +66.3 ± 11.1 |
+| 14 | +8.9 ± 13.7 | +83.9 ± 12.5 | |
+| 16 | −11.8 ± 15.5 | +91.8 ± 13.5 | +74.3 ± 13.0 |
+| 18 | −51.2 ± 17.3 | +97.3 ± 15.7 | |
+| 20 | −124.8 ± 21.4 | **+103.0 ± 17.3** | +82.1 ± 16.8 |
 
-**With one-piece search** on the best 3 placements, for the last 8 pieces only: student +34.1 ± 6.9, fitted networks +60.3 ± 8.5 over the student playing greedily, so the fitted networks are 26.2 ± 6.9 ahead with both searching. Not tested with two-piece search. By 12 pieces (256 races) there is no difference, −0.2 ± 20.5, and at 20 they are 215 ± 42 behind.
+Topped out: 12.3% with the student throughout, 8.7% with the pair for the last 20.
 
-These are development blocks and one chain. A version with two networks a depth, one choosing the placement and the other valuing it, is being fitted. [Every depth](results/fitted/endings/single-handover.jsonl), [fitting log](results/fitted/endings/single-log.txt).
+**Why one network fails.** Taking the best of many slightly wrong values favours the ones that are wrong upwards, and each depth learns from the last one's best. With two networks, fitted on boards from different races, one chooses the placement and the other values it, so the same error is not both chosen and believed. What each player predicts for the boards it takes over, less what it then scores (16 random continuations a board):
+
+| last N pieces | one network a depth | two, averaged | student |
+|---:|---:|---:|---:|
+| 4 | +2.9 ± 4.2 | −10.1 ± 4.2 | +7.1 ± 4.5 |
+| 8 | +63.3 ± 5.3 | +7.6 ± 5.1 | +5.6 ± 5.7 |
+| 12 | +134.7 ± 13.7 (256 races) | −5.7 ± 6.1 | −0.3 ± 6.6 |
+| 20 | +429.9 ± 23.5 (256 races) | +13.8 ± 10.5 (512 races) | −38.7 ± 11.0 (512 races) |
+
+**With one-piece search** on the best 3 placements over the same last pieces, change a race over the student playing greedily:
+
+| last N pieces | student | two networks, averaged | difference |
+|---:|---:|---:|---:|
+| 4 | +14.2 ± 3.8 | +31.8 ± 4.4 | +17.5 ± 2.9 |
+| 8 | +34.1 ± 6.9 | +70.4 ± 7.8 | +36.3 ± 6.0 |
+| 12 | +52.0 ± 10.1 | +100.7 ± 11.0 | +48.7 ± 9.6 |
+| 20 (512 races) | +107.1 ± 22.3 | +160.4 ± 25.7 | +53.2 ± 21.7 |
+
+These are development blocks and one run of each method. Not tested against two- or three-piece search. The averaged pair takes twice as long a move. Each depth of the pair took about 195 seconds on three cores. The boards are from 1,200 separate races by the student for each network, some after 1–4 random placements.
+
+Data: [one network](results/fitted/endings/single-handover.jsonl), [two](results/fitted/endings/double-handover.jsonl), [checks on two](results/fitted/endings/double-checks.jsonl), fitting logs [one](results/fitted/endings/single-log.txt) and [two](results/fitted/endings/double-log.txt).
 
 ```sh
 cd fitted
-python3 racepop.py
-python3 fitted.py position 1 --depth 20 --data race.npz
-python3 ends.py 0 3 position-1-all-race 2 4 8 10 20
-python3 check.py 0 3 position-1-all-race 4 8
+python3 racepop.py; python3 racepop.py 1
+python3 fitted.py position 1 --depth 20 --data race.npz   # one network: position-1-all-race
+python3 double.py 1 --depth 20                             # two: double-1, or double-1-a for one of them
+python3 ends.py 0 3 double-1 2 4 8 12 20
+python3 check.py 0 3 double-1 4 8 12
 ```
 
 ## Zen training and pooling
@@ -862,7 +900,7 @@ build-g/train 642556484 7200 && build-gd/train --resume state.bin 8200 && build-
 
 ## Starting self-play from weakened play
 
-Andrew's idea: spoil the live boards now and then with weak moves, never train on those moves, and let self-play carry on from there. **With uniformly random landings it hurts, more the oftener it happens, and the gap grows with training.** Width 32, `CAP=340`, seven-piece targets, from random weights. About once every n decisions a board took one to three random non-fatal landings (`WEAK=n` on the `weak-play` branch). Two paired seeds, equal training time on one core, then 3,000 updates of decay. [All scores](results/weak-play-w32.csv).
+Andrew's idea: spoil the live boards now and then with weak moves, never train on those moves, and let self-play carry on from there. It made the networks worse in every form tried. **With uniformly random landings it hurts, more the oftener it happens, and the gap grows with training.** Width 32, `CAP=340`, seven-piece targets, from random weights. About once every n decisions a board took one to three random non-fatal landings (`WEAK=n` on the `weak-play` branch). Two paired seeds, equal training time on one core, then 3,000 updates of decay. [All scores](results/weak-play-w32.csv).
 
 Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3 (1,024 races), after 30 minutes. Change against no weak play ± race luck.
 
@@ -879,7 +917,21 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **No dependable gain in safety** over 1,000 pieces: top-outs rose on both seeds at 1 in 100, and moved in opposite directions at 1 in 25.
 - **It isn't better on spoiled boards either.** From 1,024 boards spoiled the same way, made by another network ([every game](results/weak-play-spoiled-boards.csv)), the 30-minute networks still lose to `WEAK=0` over 340 pieces: 1,879 ± 248 and 1,830 ± 257 at 1 in 100, 3,432 ± 239 and 2,913 ± 255 at 1 in 25. In the first 50 pieces the four differences are within two standard errors of zero (−61 to +72). So it isn't trading normal play for recovery. Whether the cause is noisier targets, fewer useful decisions or something else is untested.
 - In training, top-outs per 1,000 decisions were 1.1, 3.1 and 11.5, and the average stack height 9.5, 10.0 and 10.9.
-- A gentler version, whose weak moves are plausible mistakes (`SOFT=1`), is running.
+
+**Plausible mistakes hurt too, on both seeds at both rates, so the idea is dropped.** With `SOFT=1` each weak move is the network's own choice after adding noise, on a scale drawn per spoiled board from 30 to 3,000 points. A control (`SOFT=2`) spoils nothing: at the same moments the network plays one to three of its own best landings, still untrained and with the trace cut. Same seeds and the same number of updates as `WEAK=0` (25,000 or 26,000), then 3,000 of decay.
+
+| Unlearned moves | Seed | 340 pieces | Change | Topped out | 1,000 pieces | Change | Topped out |
+|---|---|---:|---:|---:|---:|---:|---:|
+| plausible mistakes, 1 in 100 | 101 | 22,820 | −1,513 ± 150 | 43.6% | 61,770 | −8,012 ± 639 | 50.7% |
+| plausible mistakes, 1 in 100 | 102 | 24,374 | −508 ± 143 | 22.1% | 68,614 | −2,556 ± 714 | 27.4% |
+| plausible mistakes, 1 in 25 | 101 | 22,614 | −1,719 ± 139 | 25.8% | 64,457 | −5,325 ± 597 | 34.6% |
+| plausible mistakes, 1 in 25 | 102 | 15,642 | −9,240 ± 143 | 44.8% | 24,308 | −46,862 ± 726 | 81.8% |
+| own best (control), 1 in 25 | 101 | 24,409 | +75 ± 149 | 27.7% | 68,384 | −1,398 ± 674 | 37.6% |
+
+- **The bad boards do the harm, not the mechanism.** The control is level with `WEAK=0` at 340 pieces. It is about two standard errors behind at 1,000, on one seed; two more are running.
+- **Seed 102 at 1 in 25 fell apart late in its decay.** Its training score dropped from about 5,200 to 4,050 points per 100 pieces over the last 1,000 updates. Before the decay it was 2,354 ± 143 behind at 340 pieces, so it trailed either way.
+- No target depends on what a spoiled board became: `tests/spoil.c` on `weak-play` checks this to the bit and catches a deliberate leak.
+- Why training on bad boards also weakens ordinary play is unknown.
 
 ### An extra convolution, from random weights
 

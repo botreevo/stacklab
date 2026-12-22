@@ -1,6 +1,6 @@
 #include "net.h"
 // Decisions per update, boards per optimiser step, and the share of each target carried back from the next
-// decision. The trace also ends at the update's edge, after about BATCH/64 decisions of a board.
+// decision. The trace also ends at the update's edge, after about BATCH/STREAMS decisions of a board.
 #ifndef BATCH
 #define BATCH 1000
 #endif
@@ -15,8 +15,12 @@
 #ifndef MIRROR
 #define MIRROR 0
 #endif
-enum {Streams=64, N=BATCH};
-_Static_assert(N%MINI==0&&N>Streams,"BATCH must be a multiple of MINI and exceed the 64 boards");
+// Boards played at once.
+#ifndef STREAMS
+#define STREAMS 64
+#endif
+enum {Streams=STREAMS, N=BATCH};
+_Static_assert(N%MINI==0&&N>Streams,"BATCH must be a multiple of MINI and exceed STREAMS");
 #include <time.h>
 static double now(void){struct timespec t;assert(!clock_gettime(CLOCK_MONOTONIC,&t));return t.tv_sec+1e-9*t.tv_nsec;}
 #if SYM!=0 && SYM!=2 && SYM!=4 && SYM!=5

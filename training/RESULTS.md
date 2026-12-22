@@ -2737,7 +2737,22 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 
 #### The same network at faster settings
 
-**Seed 1 beats the student by 0.9 to 2.7 points of max at no more than 5% extra time, and by itself reaches the level of the previous record player in about a quarter of the time.** Development races, blocks 0–7, 2,048 a setting, so not confirmed. Search is adaptive, up to two pieces ahead, with [a table fitted to it](models/adaptive/taught-five-pair-1-24000-avg3000-two-ahead.txt) and `five-642556484-8200-medium.net`.
+**Confirmed: seed 1 is the best player we have at each of four faster settings, from 42 to 475 µs a move. It makes 0.37 to 1.17 more Tetrises a race than the student in about the same time or less.** Four settings and four paired tests were [fixed beforehand](PLAN.md), then played once: 340 pieces, 4,096 races each, blocks 100–115. The most possible is 34 Tetrises.
+
+| Search | µs a move | Tetrises | % of 34 | NES score, % of max | Topped out | Against the student at | Tetrises | NES score |
+|---|---:|---:|---:|---:|---:|---|---:|---:|
+| None | 42 | **22.22 ± 0.06** | 65.4% | 70.29 ± 0.16 | 10.2% | no search, 42 µs | +1.17 ± 0.07 | +3.02 ± 0.20 |
+| .1 | 83 | **23.20 ± 0.05** | 68.2% | 72.76 ± 0.14 | 7.7% | .1, 79 µs | +0.67 ± 0.06 | +1.69 ± 0.17 |
+| .02 | 211 | **23.61 ± 0.05** | 69.4% | 73.83 ± 0.13 | 6.2% | .01, about 300 µs | +0.39 ± 0.06 | +0.99 ± 0.15 |
+| .004 | 475 | **23.79 ± 0.05** | 70.0% | 74.30 ± 0.13 | 5.0% | .002, about 610 µs | +0.37 ± 0.06 | +0.96 ± 0.17 |
+
+- **At .1 the new player takes 5% more time than the student.** The other three take the same time or less.
+- **At .004 it equals the previous record player in about a quarter of its time:** −0.01 ± 0.06 Tetrises, −0.05 ± 0.16 of NES score. This comparison was declared without a test. The current record player, the same network at .00115 and three ahead, makes 24.03, or 0.24 ± 0.05 more.
+- The tests were declared on NES score, before Tetrises became the main measure. Both agree.
+- Every result is within 0.3 points of its development score.
+- The student's races are those stored from [earlier confirmations](results/confirmation-340-dial.csv). [Every race](results/confirmation-340-taught-fast.csv).
+
+**The development races behind it.** Blocks 0–7, 2,048 a setting, in NES score. Search is adaptive, up to two pieces ahead, with [a table fitted to it](models/adaptive/taught-five-pair-1-24000-avg3000-two-ahead.txt) and `five-642556484-8200-medium.net`.
 
 | Search | µs a move † | % of max | Topped out | Against the student, which takes |
 |---|---:|---:|---:|---:|

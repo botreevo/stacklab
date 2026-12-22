@@ -240,15 +240,17 @@ $(BUILD)/total: src/total.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
 
-# The same records from the searching player: make $(BUILD)/total-search
+# The same records from the searching player, which plays for Tetrises or, with TETRIS_ONLY=0, for points by the NES rule:
+# make $(BUILD)/total-search. PRICE=1e9 is play without search.
+TETRIS_ONLY=1
 GOAL=$(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2
 SEARCHER=-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3
 $(BUILD)/total-search: src/total.c src/searcher.c FORCE | $(BUILD)
-	$(CC) $(GOAL) $(SEARCHER) $< -lm -o $@
+	$(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$(TETRIS_ONLY) $< -lm -o $@
 
 # Playing for a score, and to win, in 130-line games: make goal
 .PHONY: goal
 goal: $(BUILD)/goal
 $(BUILD)/goal: src/goal.c src/searcher.c FORCE | $(BUILD)
-	$(CC) $(GOAL) $(SEARCHER) -c src/searcher.c -o $(BUILD)/searcher.o
-	$(CC) $(GOAL) $< $(BUILD)/searcher.o -lm -o $@
+	for x in "nes 0" "rival 1" "mine 1"; do set -- $$x; $(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$$2 $$(for f in Open Move Miss Win; do echo -DsearcherX$$f=$$1$$f; done | sed s/searcherX/searcher/) -c src/searcher.c -o $(BUILD)/searcher-$$1.o || exit 1; done
+	$(CC) $(GOAL) -DTETRIS_ONLY=1 $< $(BUILD)/searcher-*.o -lm -o $@

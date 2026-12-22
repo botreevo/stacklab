@@ -57,15 +57,29 @@ enum {Last=D}; // the bias of the second output
 #else
 enum {Last=H};
 #endif
+/* REBORN=1: a death leads to an empty board, and is worth what that is, not nothing. For prices near zero or below,
+   where what's lost or escaped by dying matters beside the price. Above V = 1,000 Tetrises it changes nothing much.
+   A price below zero makes dying cheaper than the rows it throws away. Over a long run Tetrises less V x deaths
+   ranks players as minus (lines burned + (4V + rows left at a death) x deaths). */
+#ifndef REBORN
+#define REBORN 0
+#endif
+static float reborn; // thousands of points, the price of the empty board's own risk taken off
+static void refresh(void){
+#if REBORN
+ Board b={0};b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);float risk;
+ reborn=bothAt(&base,&b,&s.target,&slow,&risk);reborn-=price*exp(risk)*.001;
+#endif
+}
 static Pair pick(const Board *b,int piece,const Net *net,const Table *table,const Base *base,Board *out){
  Board c[MAXC];int n=choices(b,piece,c),best=-1;double top=-INFINITY,cost=PRICE_OF(b);Pair kept={0,0};
  for(int i=0;i<n;i++){
-  double r=c[i].score-b->score;Pair p={0,0};
+  double r=c[i].score-b->score;Pair p={reborn,0};
   if(!c[i].finished)p.points=bothAt(base,c+i,net,table,&p.risk);
   double v=r+1000.*p.points-cost*exp(p.risk);
   if(v>top){top=v;best=i;kept=p;kept.points+=r*.001f;}
  }
- if(best<0){*out=*b;out->finished=1;return kept;}
+ if(best<0){*out=*b;out->finished=1;kept.points=reborn;return kept;}
  *out=c[best];return kept;
 }
 // As in live.c, SEARCH=k judges the k best landings again one piece ahead, by the average over the next piece
@@ -102,6 +116,7 @@ static void openDealer(unsigned seed){
  assert(begin&&dealerRisks);begin(getenv("JUDGE"));adversary=1;spite.state=seed^0x3c6ef372u; // adversary: keep spite in the state
 }
 static void collectBoth(void){
+ refresh();
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
@@ -192,7 +207,7 @@ static void playBoth(char **argv){
  build(&s.target,&slow);int seed=atoi(argv[4]);long most=atol(argv[5]),limit=atol(argv[6]);
  // TETRISES=file writes every Tetris: life, pieces so far, and the rows before and after it, for tools/tetris_columns.py.
  FILE *tetrises=getenv("TETRISES")?fopen(getenv("TETRISES"),"w"):0;
- ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
+ refresh();ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
   int piece=endlessPiece(&rng);pieces++;

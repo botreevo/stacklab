@@ -4,7 +4,9 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 ## Best player at 340 pieces, confirmed
 
-The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, [four hours of one simple recipe](#the-best-from-scratch-player) with the same kind of search, averages **30,049 ± 54**, 72 ± 62 below it.
+**The best player scores 74.36 ± 0.13% of the maximum (30,338 ± 55 points), with a Tetris rate of 73.2%.** It's a [from-scratch network kept as a running average](#averaged-from-scratch-networks-with-search), with adaptive search up to three pieces ahead, in about 1.8 ms a move. That is 0.53 ± 0.16 points of max above the student with the same search (73.83%), in the same time.
+
+The row-and-column student averages **30,121 ± 52** points that way, or **29,836 ± 59** in about 0.5 ms looking two ahead. The [confirmed from-scratch network with a decayed finish](#the-first-confirmed-from-scratch-player) averages **30,049 ± 54**, 72 ± 62 below the student.
 
 These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability. The Tetris rate is the share of all lines that went in Tetrises, pooled over the races, with standard errors of 0.1–0.2.
 
@@ -19,6 +21,7 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 72.2% | 5.6% | 458 |
 | student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 72.4% | 5.7% | 1,626 |
 | student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 72.6% | 4.8% | 1,720 * |
+| averaged from-scratch | adaptive, price 0.001, up to three ahead | 30,338 ± 55 | +3,288 ± 76 | 23.80 | 73.2% | 4.3% | 1,710 † |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
 - **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, for about 6% more time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
@@ -26,9 +29,10 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 - **The student tops out more often, mostly at the end, where it costs little.** Of its 5.7% at 5/3, 3.3% come in the last 20 pieces. The table below splits them.
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
+- † Timed beside the student's three-ahead player on one otherwise quiet core, six rounds: 1,887 µs against 1,896, scaled to the student's figure. Rounds ranged from 1,440 to 2,317, so the two could differ by 10% or so.
 - Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The three marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). Three ahead was first timed over 30 races a round at 1,482, too low; over 80 races, two of each at once, it took 4,475 µs beside the student's 5/3 at 4,230 (1,626), which gives 1,720. [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
 
-### The best from-scratch player
+### The first confirmed from-scratch player
 
 **About 4.2 core-hours of one-phase self-play from random weights, plus search, scores 30,049 ± 54.** That is 318 ± 63 above the generator's best player, whose network took about 22 core-hours, and 72 ± 62 below the student's. The network is [seed 642556484 of the one-phase recipe](#rows-and-columns-from-random-weights-in-one-phase) after 26,800 + 1,000 updates, [the weights](models/onephase-642556484-27800.bin). Settings were fixed from blocks 0–7, then run once on blocks 100–115, 4,096 races each ([every race](results/confirmation-340-onephase-search.csv)).
 
@@ -84,7 +88,7 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 
 ### Averaged from-scratch networks, with search
 
-**One of two averaged networks leads every player here on development races, and the other trails.** Both had 27,800 updates at a constant rate from random weights, kept as a running average over about 1,000 updates in place of the decayed finish ([from another session](models/)). 2,048 races each on blocks 0–7. Differences are paired, in points of max, and ± is race luck only.
+**One of two averaged networks is now the [best confirmed player](#best-player-at-340-pieces-confirmed), and the other trails.** Both had 27,800 updates at a constant rate from random weights, kept as a running average over about 1,000 updates in place of the decayed finish ([from another session](models/)). 2,048 races each on blocks 0–7. Differences are paired, in points of max, and ± is race luck only.
 
 | Network | Search | % of max | Tetris rate | Topped out | Against 642556484, decayed |
 |---|---|---:|---:|---:|---:|
@@ -92,8 +96,11 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 | 2469936583, averaged | .002, two ahead | 73.76 ± 0.18 | 72.5% | 4.3% | +0.70 ± 0.22 |
 | 2469936583, averaged | .001, three ahead | 74.28 ± 0.19 | 73.0% | 3.5% | +1.18 ± 0.23 |
 
-- The last row is also +0.48 ± 0.22 over the student's record settings on the same races. It is the better of two networks, so expect less on fresh races.
-- **Confirmation, planned before running (22 December):** `onephase-2469936583-27800-avg1000`, adaptive search at .001 up to three ahead, `models/adaptive/run1-three-ahead.txt`, pruner `models/pruner/five-642556484-8200-medium.net` at `PRUNE=99,.8`; 4,096 races on blocks 100–115, once. Main test: paired difference from the student's record (73.83% of max). Second test: paired difference from the confirmed from-scratch player (73.65%). Both are reported whichever way they go.
+- The last row is also +0.48 ± 0.22 over the student's record settings on the same races. It is the better of two seeds, picked on these races.
+- **Confirmed on fresh races, planned beforehand and run once** (4,096 on blocks 100–115, 22 December): 74.36 ± 0.13% of max (30,338 ± 55), Tetris rate 73.2%, topped out 4.3%.
+  - Main test, against the student's record (73.83%): **+0.53 ± 0.16**.
+  - Second test, against the decayed from-scratch player (73.65%): **+0.71 ± 0.16**.
+  - Settings: `onephase-2469936583-27800-avg1000`, adaptive search at .001 up to three ahead, `models/adaptive/run1-three-ahead.txt`, pruner `models/pruner/five-642556484-8200-medium.net` at `PRUNE=99,.8`. [Every race](results/confirmation-340-averaged.csv).
 - **This doesn't show that averaging beats decay.** The two average +0.02 ± 0.19 against the decayed network, which is a third seed. The seeds come in the same order [without search and with decay](#rows-and-columns-from-random-weights-in-one-phase), so much of the gap is the seed.
 - Both settings were fixed beforehand, and only the better network went on to the second.
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
@@ -665,6 +672,21 @@ At 2,400 positions from 245 races by the record player, its choice was compared 
 [Every race](results/frozen/pilot-races.csv). Program: [`fitted/frozen.c`](fitted/frozen.c).
 
 The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by search, and 150,000 held out, 1.8 GB together. Every decision was read back through the GPU fit's own loader. [What is in them](results/frozen/sets/README.md).
+
+## Learning from a cohort: running
+
+Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.
+
+**Teacher.** Five ways to combine four networks are raced first, greedy, blocks 0–7: the plain average; each network's larger value over a board and its mirror image, then the average; the average with every network turned to the same well side; and the second with each network calibrated to real points, then averaged or the largest taken. The best on the one-hour cohort becomes its teacher.
+
+**Fair test, fixed on 22 December before the teacher was chosen or any copy trained:**
+
+- The cohort is the one-hour networks, all four seeds there are: 642556484, 1103189712, 1717972484 and 2469936583, at 8,200–8,600 updates with their decayed finish.
+- The teacher values 1,280,000 decisions. Four copies are fitted from their own random weights, 40,000 steps each, and each then plays itself for 9,600 updates at rate .0001 with its own pieces. The score is the average over about 1,000 updates, greedy, blocks 0–31.
+- Each copy is charged for everything: the whole cohort, the labels, its fit and its self-play. That is about 43,200 updates of training plus about an hour, near 50,000 updates in all.
+- It's compared with networks trained alone from scratch to 54,000 updates at a constant rate, averaged the same way. The result is the mean over copies minus the mean over those seeds, with the standard error over seeds. No network is picked or dropped. The four copies share a teacher, so that error leaves out the luck of the cohort.
+- Averages over 3,000 updates, the falling-rate runs and longer self-play are reported beside it, and don't decide it.
+- Copies are compared with the original cohort for how alike they are: how often two choose the same move, and which side each keeps its well.
 
 ## Averaging the student's weights
 

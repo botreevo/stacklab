@@ -33,7 +33,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 23 | Rows and columns | 24 numbers a row and 16 a column, weights shared along each axis | rows only | being tested |
 | 24 | Hidden layer | 64 | | size sweep under way |
 | 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **candidate to drop**: removing it costs 0.21 ± 0.11 |
-| 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.25 ± 0.11 |
+| 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.71 ± 0.13, corrected for the well side |
 | 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | running (`plainclock`) |
 | 28 | Starting weights | uniform, scaled by inputs; biases zero; the output small but not zero | | zero is known to fail: every value ties, so every board tops out |
 
@@ -102,7 +102,7 @@ Each against the unchanged recipe on the same seed, 8,192 paired greedy races, b
 | no slow copy | right, left | −0.62 | −1.16, −0.98 | **−1.07 ± 0.13** |
 | no survival output | right, right | +0.82 | −0.16, −0.03 | **−0.10 ± 0.18** |
 
-This correction was chosen on 22 December at 13:55 UTC, after these results, and was measured on the unchanged recipe only. ± is race luck and the correction's own error, not other luck between seeds. From here on the 0.25 rule applies to the corrected mean. [Sides](results/ablations/removals-sides.csv).
+This correction was chosen on 22 December at about 13:49 UTC, after these results, and was measured on the unchanged recipe only. ± is race luck and the correction's own error, not other luck between seeds. From here on the 0.25 rule applies to the corrected mean. [Sides](results/ablations/removals-sides.csv).
 
 - **The leak earns its place.** Plain ReLU loses clearly on both seeds. Why wasn't tested.
 - **The residual layer is a candidate to drop.** It costs less than the 0.25 cutoff, though both seeds lean the same way. The four-seed test decides.

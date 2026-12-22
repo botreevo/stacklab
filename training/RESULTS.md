@@ -1511,16 +1511,15 @@ Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,17
 | Seed 642556484 | 26,644 ± 52 | 2.4 | 25,937 | +708 ± 67 |
 | Seed 1103189712 | 26,512 ± 51 | 3.0 | 25,984 | +528 ± 63 |
 
-**After 7,200 + 1,000 updates, first seed: 27,121 ± 50, topping out in 17.4% of races.**
+**After 7,200 + 1,000 updates both seeds are ahead of today's network at equal updates, by 441 on average.** Each is paired with today's network of the same seed:
 
-| Today's network | Updates | Core-hours | Five times (6.4 core-hours) minus it, seed 642556484 | Seed 1103189712 |
-|---|---:|---:|---:|---:|
-| Equal updates | 7,200 + 1,000 | 1.2 | +536 ± 65 | +372 ± 64 |
-| 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | +159 ± 61 | +312 ± 63 |
-| 4 hours | 26,800 + 1,000 | 4.2 | −91 ± 61 | +98 ± 62 |
+| Five times the arithmetic | Score | Core-hours | Equal updates (1.2 core-hours) | 2 hours (2.2) | 4 hours (4.2) |
+|---|---:|---:|---:|---:|---:|
+| Seed 642556484 | 27,121 ± 50 | 6.4 | +536 ± 65 | +159 ± 61 | −91 ± 61 |
+| Seed 1103189712 | 27,095 ± 49 | 7.4 | +345 ± 64 | +286 ± 62 | +72 ± 62 |
 
-- **Still ahead at equal updates, by 454 on average,** one seed against two.
-- **Not ahead for its cost.** It's level with the 4-hour copies, which had two thirds of the core-hours. There's no copy of today's network at 6.4 core-hours to compare with. About five minutes of the training shared the machine with another job.
+- **The lead at equal updates hasn't grown:** it was 618 on average at 2,400 + 1,000. The 15,000 and 26,800 copies show whether it lasts.
+- **Not ahead for its cost.** The two average 27,108, and the two 4-hour copies of today's network 27,118 with about 60% of the core-hours. There's no copy of today's network at 6.4 core-hours to compare with. Both seeds shared their machine with another job for a few minutes, which adds to their core-hours.
 
 The first seed's 2,400 copy against today's network at each length:
 
@@ -1534,7 +1533,7 @@ The first seed's 2,400 copy against today's network at each length:
 - **Behind at equal core-hours,** by about 240 for the first seed against the 2-hour copies. The second, at 3.0 core-hours, is 297 and 449 behind them. The machines differ, and four threads waste some of their time.
 - **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
 
-Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. Updates of the second seed slowed from 0.70 s to 0.84 s by update 2,200, as the network learned to survive.
+Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. The second seed's updates took 0.74 s early on, 0.82–0.85 s from 2,000 to 5,200, and 0.59–0.67 s after that. The machine's speed varies, so that range is as near as this gets to a settled cost.
 
 ## Learning-rate decay
 

@@ -99,6 +99,7 @@ static Board place(Board b,int piece){
  }
  return a;
 }
+#ifndef PLAYERS_ONLY
 int main(int argc,char **argv){
  assert(argc==8);
  void *lib=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());return 1;}
@@ -137,3 +138,4 @@ int main(int argc,char **argv){
   printf(",%.4g,%.4g,%g,%g,%d\n",end[0]/kept,end[1]/kept,end[2],end[3],sinceI);
  }
 }
+#endif

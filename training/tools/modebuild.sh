@@ -19,3 +19,10 @@ $C $BAND -DKIND=0 src/mode.c -lm -ldl -o $O/both
 $C $BAND -DKIND=0 -DTETRIS_ONLY=1 src/mode.c -lm -ldl -o $O/tetrisband
 $C -DKIND=2 src/mode.c -lm -ldl -o $O/hand
 for cap in 100 500; do $C -DKIND=3 -DWIDTH=32 -DCAP=$cap -DSPATIAL=0 -DDELTA=1 src/mode.c -lm -ldl -o $O/zen$cap; done
+# The same players for src/restart.c
+$C $LARGE -DKIND=0 src/restart.c -lm -ldl -o $O/re-bothrc
+$C $LARGE -DKIND=0 -DTETRIS_ONLY=1 src/restart.c -lm -ldl -o $O/re-tetrisrc
+$C $BAND -DKIND=0 src/restart.c -lm -ldl -o $O/re-both
+$C $BAND -DKIND=0 -DTETRIS_ONLY=1 src/restart.c -lm -ldl -o $O/re-tetrisband
+$C -DKIND=2 src/restart.c -lm -ldl -o $O/re-hand
+for cap in 100 500; do $C -DKIND=3 -DWIDTH=32 -DCAP=$cap -DSPATIAL=0 -DDELTA=1 src/restart.c -lm -ldl -o $O/re-zen$cap; done

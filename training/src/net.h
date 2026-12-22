@@ -43,6 +43,24 @@ enum {me=0};
 #ifndef INPUTS
 #define INPUTS (CLOCKED?32:16)
 #endif
+/* BUDGETS=n adds inputs for a budget of kind or unkind pieces (budget.h). A board's `budget` is a setting: 0 for none, 1 for
+   the one played at, set by budgetTo, and 2 to n+1 for n budgets from -BUDGET_MAX to BUDGET_MAX, evenly spread on a log scale, for training.
+   The inputs come after the clock's or dial's and are all 0 without a budget. readNet gives an older network weights of 0
+   for them, so it begins by playing as before at every budget. tests/budget.c */
+#ifndef BUDGETS
+#define BUDGETS 0
+#endif
+#if BUDGETS
+#include "budget.h"
+static float leaning[BUDGETS+2][Lean];static double budgetOf[BUDGETS+2];
+static void budgetTo(double x){budgetOf[1]=x;budgetInputs(x,leaning[1]);}
+static void initBudgets(void){for(int n=2;n<BUDGETS+2;n++){budgetOf[n]=budgetAt((2*(n-2)-(BUDGETS-1.))/(BUDGETS-1.));budgetInputs(budgetOf[n],leaning[n]);}}
+enum {Extra=Lean};
+#define SETTINGS(b,x) do{memcpy(x,basis[(b)->horizon],sizeof basis[0]);memcpy((x)+INPUTS,leaning[(b)->budget],sizeof leaning[0]);}while(0)
+#else
+enum {Extra=0};
+#define SETTINGS(b,x) memcpy(x,basis[(b)->horizon],sizeof basis[0])
+#endif
 #ifndef CLOCKSCALE
 #define CLOCKSCALE 340
 #endif
@@ -67,12 +85,12 @@ enum {me=0};
 #define BANDROWS 5
 #endif
 #if SLIDING
-enum { H=WIDTH, Bits=9, Patterns=512, Bands=16, F=Bands*H+16 };
+enum { H=WIDTH, Bits=9, Patterns=512, Bands=16, F=Bands*H+16+Extra };
 #else
 // Rows are summed in bands of BANDROWS. The same scale at any height lets shorter bands
 // with equal weights reproduce taller ones.
 _Static_assert(20%BANDROWS==0,"bands must tile the board");
-enum { H=WIDTH, Bits=9, Patterns=512, Bands=20/BANDROWS, F=Bands*H+16 };
+enum { H=WIDTH, Bits=9, Patterns=512, Bands=20/BANDROWS, F=Bands*H+16+Extra };
 #endif
 #ifndef BANDSCALE
 #define BANDSCALE .1f
@@ -139,11 +157,11 @@ static float forward(const Board *b, const Net *net, const Table *table, Cache *
     for(int k=0;k<H;k++)
       c->x[a*H+k]=.1f*(rows[a][k]+rows[a+1][k]+rows[a+2][k]+rows[a+3][k]+rows[a+4][k]);
   }
-  memcpy(c->x+Bands*H,basis[b->horizon],sizeof basis[0]);
+  SETTINGS(b,c->x+Bands*H);
 #else
   for (int i = 0; i < Bands * H; i++)
     c->x[i] *= BANDSCALE;
-  memcpy(c->x+Bands*H,basis[b->horizon],sizeof basis[0]);
+  SETTINGS(b,c->x+Bands*H);
 #endif
   for (int i = 0; i < F; i++) {
 #pragma omp simd
@@ -253,14 +271,33 @@ static void dialInputs(double price,float *x){
  x[0]=u;for(int j=0;j<9;j++){double d=(u-(j-4)/4.)*4;x[1+j]=exp(-.5*d*d);}x[15]=1;
 }
 static void initBasis(void){
+#if BUDGETS
+ initBudgets();
+#endif
 #if CLOCKED
  for(int n=1;n<=CLOCKED;n++){float *x=basis[DIAL+1+n];dialInputs(fmin(DIAL_HIGH,fmax(DIAL_LOW,1200*CLOCKWORTH*n)),x);clockAt(n,CLOCKSCALE,x+16);}
 #endif
  for(int n=2;n<DIAL+2;n++){dialPrice[n]=(DIAL_LOW)*pow((DIAL_HIGH)/(DIAL_LOW),(n-2)/(DIAL-1.));dialInputs(dialPrice[n],basis[n]);}
 }
 #else
-static void initBasis(void){for(int n=0;n<=CAP;n++)clockInputs(n,basis[n]);}
+static void initBasis(void){
+#if BUDGETS
+ initBudgets();
 #endif
+ for(int n=0;n<=CAP;n++)clockInputs(n,basis[n]);
+}
+#endif
+#include <stddef.h>
+// A network from a file, which may be from before the budget's inputs. Those then begin at nothing.
+static void readNet(const char *path,Net *net){
+ FILE *f=fopen(path,"rb");assert(f);
+#if BUDGETS
+ enum {New=Lean*sizeof net->dense[0],Before=offsetof(Net,dense)+sizeof net->dense-New,After=sizeof(Net)-Before-New};
+ fseek(f,0,SEEK_END);long size=ftell(f);rewind(f);
+ if(size==(long)(sizeof(Net)-New)){memset(net,0,sizeof *net);assert(fread(net,Before,1,f)==1&&fread((char*)net+Before+New,After,1,f)==1&&fgetc(f)==EOF);fclose(f);return;}
+#endif
+ assert(fread(net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+}
 static float probability(const Net *net,const Cache *c){
   return 1.f/(1.f+expf(-logit(net,c)));
 }

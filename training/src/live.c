@@ -96,6 +96,14 @@ static int firstSetting(int j){return onClock(j)?DIAL+2+(int)(uniform(&dialLuck)
 #define firstSetting(j) dialDraw()
 #endif
 #endif
+#if BUDGETS
+// A training game keeps one budget for BUDGET_TURN pieces on average, or until it dies. budgetZero is the share with none.
+#ifndef BUDGET_TURN
+#define BUDGET_TURN 300
+#endif
+static Pieces budgetLuck;static double budgetZero=1;
+static int budgetDraw(void){return uniform(&budgetLuck)<budgetZero?0:2+(int)(uniform(&budgetLuck)*BUDGETS);}
+#endif
 static struct {Rows board[Shelves][Room];int filled[Shelves];Path path[Streams+Hunters];Board hunter[Hunters];Pieces luck;long hunted;} bank;
 static int bankOwn,bankLive=300,hunts=100;static double bankSafe=-12,huntWorst=.2;static long bankDeaths,bankStarts;
 static Board unpack(const Rows *r){Board b={0};for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(r->rows[i]>>(9-j)&1)flip(&b,i,j);b.horizon=1;
@@ -185,6 +193,12 @@ static Board follow(Board b,Board a,int piece,int j,double target){
  if(onClock(j))a.horizon=b.horizon>DIAL+2?b.horizon-1:DIAL+1+CLOCKED;
  else if(turned||uniform(&dialLuck)*DIAL_TURN<1)a.horizon=dialDraw();
 #endif
+#if BUDGETS
+#if CLOCKED
+ if(onClock(j))a.budget=0;else
+#endif
+ if(turned||uniform(&budgetLuck)*BUDGET_TURN<1)a.budget=budgetDraw();
+#endif
  (void)turned;
  a.score=a.linesCleared=a.tetrises=0;return a;
 }
@@ -251,11 +265,17 @@ static void learn(void){
 static float emptyRisk(void){Board b={0};b.horizon=1;Cache c;return forward(&b,&s.target,&slow,&c)+START;}
 static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1&&!fclose(f));}
 // Everything training depends on, written or read back.
+#if BUDGETS
+#include "modifier.h"
+#endif
 static void parts(FILE *f,int write){
  struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
   {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0},
 #if DIAL
   {&dialLuck,sizeof dialLuck},
+#endif
+#if BUDGETS
+  {&budgetLuck,sizeof budgetLuck},{&mod,sizeof mod},
 #endif
  };
  for(size_t i=0;i<sizeof part/sizeof *part;i++)if(part[i].size)assert((write?fwrite(part[i].at,part[i].size,1,f):fread(part[i].at,part[i].size,1,f))==1);

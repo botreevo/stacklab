@@ -700,7 +700,7 @@ One network climbs through rising prices with the mean loss and the bank ([ladde
 - **At a Tetris rate of 36–38%,** 1,003 weights make about 2,100 Tetrises per life, 13,342 about 89,000 and 51,898 about 450,000. So 13 times the weights gave about 43 times the Tetrises, and 4 times more gave about 5 times. That mixes direct play with quick estimates.
 - **1,003 weights level off near 4,000,** whatever the price. From 20,000 to 60,000 the lifetime more than doubles but the Tetris rate halves, and seed 2 makes no more Tetrises.
 - **13,342 weights gain less above 300,000.** At 1,000,000 seed 1 makes 190,000 (150,000–241,000), not clearly more than its 174,000, and seed 2 makes 283,000 (238,000–337,000). Both get there on a lower Tetris rate.
-- **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000, and 1,231,000 (983,000–1,541,000) and 1,791,000 (1,415,000–2,268,000) at 1,000,000. So this size with search passes the 51,898-weight networks without it.
+- **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000, and 1,231,000 (983,000–1,541,000) and 1,791,000 (1,415,000–2,268,000) at 1,000,000. So this size with search passes the 51,898-weight networks without it. Direct play agrees at 300,000: **870,000 (486,000–1,742,000) and 795,000 (445,000–1,593,000)** Tetrises a life, 11 deaths in 300M pieces for each seed, against 228,000 and 162,000 without search.
 - **With the same search, 4,161 weights make 249,000, 276,000 and 342,000** (seeds 1, 3, 4 at 100,000, quick), 7 to 11 times as many as without. The quick estimates take the Tetrises a piece from play without search. Playing 2M pieces both ways, the same pieces, search changed that by 1.4% at most in these seven networks ([counts](results/search-tetris-rate.csv)).
 - **Search helps 1,003 weights most,** 13 to 33 times. The same networks and search, played directly ([rows](results/endless-size-search.csv)):
 
@@ -749,9 +749,36 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 - **By the rule set before training, it's no better in Tetrises per life at this length.** That needed both larger seeds ahead of both smaller ones. They were at 3,900 updates and aren't at 7,800.
 - **It doesn't look like the one still catching up.** From 3,900 to 7,800 it gained 24% and 31%; the smaller gained 70% and 51%.
 - **The two reach the same total differently.** The smaller lives longer and makes fewer Tetrises per piece. That the larger has the better trade-off was noticed in the results, not predicted.
-- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Testing it needs a smaller network with an edge well, or a larger one without.
+- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Trying for a smaller network with an edge well [failed](#51898-weights-dont-keep-an-edge-well-in-this-training).
 - **One of two starts failed.** At 50,000 the larger seed 1 never learned to make Tetrises, so by a fallback fixed before that stage ended, both seeds go on from seed 2's network. They are two finishes of one start, not two independent runs. The smaller pair shares its start too.
 - **Cost:** 57 µs a move against 34, both greedy, on one machine. Training to the 7,800 mark took about 4.9 core-hours a seed counting its shared start, and 12.1 for everything including the failed start and the 3,900 runs. An update takes 0.68 s against 0.37.
+
+**With search on risky boards the larger network makes an estimated 3.3M Tetrises per life at a 40–41% Tetris rate.** Three best landings, one piece ahead, when log risk is above -10; both networks after 7,800 updates. [Data](results/tetris-larger-search.csv).
+
+| Network | Tetrises per life, search | Pieces per life | Lines as Tetrises |
+|---|---:|---:|---:|
+| 115,670, seed 1 | 3.28M (2.56–4.21M) | 82M | 40.0% |
+| 115,670, seed 2 | 3.31M (2.61–4.20M) | 81M | 40.8% |
+| [Dial network](#higher-prices-on-dying-with-and-without-search), 51,898, seeds 1 / 2 | 1.2 / 1.2M | 30 / 29M | 40.4 / 41.2% |
+| 51,898, 7,800 updates at 1.5M, seeds 1 / 2 | 4.4 / 3.5M | 161 / 134M | 27.3 / 26.4% |
+
+Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match. Direct play of seed 2 is running.
+
+#### 51,898 weights don't keep an edge well in this training
+
+**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. **Whether it's the well or the size stays open:** there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
+
+| Start | Scoring at price 50,000 | Main well column after 50,000 | After 500,000 (normal scoring) |
+|---|---|---|---|
+| 12 | normal | 1 (42%) | 5 (33%; column 1: 3%) |
+| 13 | normal | 1, barely (20%) | 6 (43%; column 1: 1%) |
+| 11, 15, 17 | normal | 6, 5, 6 (21%, 17%, 21%) | not run |
+| 21, 22 | middle Tetrises pay 300 | hardly any Tetrises | not run |
+| Larger network | normal | 10 (45%) | 10 (93%, 94%, two finishes) |
+
+- **It hints that size helps to hold an edge well, no more.** One larger start went to the edge and one clear smaller start left it.
+- **Paying less for middle Tetrises stopped learning:** 32 and 93 Tetrises in 300,000 pieces, against about 14,000 for the normal starts. It might work on a network that already makes Tetrises; not tried.
+- **A start's well at price 50,000 doesn't tell where it ends up,** so choose by the next stage. The rule was changed for that after start 12 drifted, before any score was looked at.
 
 ### Up to three pieces ahead, development races
 
@@ -2388,29 +2415,41 @@ L and R are the side the well settled on. † Two seeds run with steering to a r
 
 ### 4,000 weights with search
 
-**With pruned search, 4,161 weights are about a point of max behind 13,342 at the same time per move, averaged over eight seeds. The best two seeds keep up with both larger sizes.** So this size can play well with search, but it takes several seeds to get such a network. 340 pieces, blocks 0–7, 2,048 races a network and setting.
+**With pruned search, 4,161 weights make about half a Tetris fewer than 13,342 at the same time per move, averaged over eight seeds. The best two seeds keep up with both larger sizes.** So this size can play well with search, but it takes several seeds to get such a network. 340 pieces, where the maximum is 34 Tetrises, blocks 0–7, 2,048 races a network and setting. Race luck is about ± 0.07 Tetrises a network.
 
-| Setting | 4,161 weights: µs | Two best seeds, % of max | All eight seeds | Spread between seeds | 13,342: µs | % of max | 51,898: µs | % of max |
+| Setting | 4,161 weights: µs | Two best seeds, Tetrises | All eight seeds | Spread between seeds | 13,342: µs | Tetrises | 51,898: µs | Tetrises |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| no search | 18 | 63.7 | 61.9 | 2.0 | 22 | 64.2 | 35 | 65.9 |
-| price .5 | 34 | 66.4 | | | 38 | 67.4 | 52 | 67.4 |
-| price .2 | 46 | 68.7 | 67.0 | 1.7 | 56 | 68.8 | 70 | 69.4 |
-| price .06 | 89 | 70.1 | 68.7 | 1.4 | 107 | 70.3 | 105 | 70.4 |
-| price .02 | 194 | 71.2 | | | 240 | 71.3 | 223 | 71.3 |
-| price .01 | 300 | 71.8 | 70.5 | 1.4 | 332 | 71.8 | 355 | 72.1 |
-| price .005 | 438 | 72.3 | | | 466 | 72.1 | 489 | 72.5 |
+| no search | 18 | 19.65 | 18.93 (56%) | 0.78 | 22 | 19.88 | 35 | 20.50 |
+| price .5 | 34 | 20.68 | | | 38 | 21.06 | 52 | 21.08 |
+| price .2 | 46 | 21.55 | 20.90 | 0.68 | 56 | 21.62 | 70 | 21.82 |
+| price .06 | 89 | 22.10 | 21.54 | 0.55 | 107 | 22.19 | 105 | 22.26 |
+| price .02 | 194 | 22.54 | | | 240 | 22.59 | 223 | 22.61 |
+| price .01 | 300 | 22.77 | 22.27 (66%) | 0.57 | 332 | 22.80 | 355 | 22.91 |
+| price .005 | 438 | 22.96 | | | 466 | 22.90 | 489 | 23.06 |
 
 At equal time per move, between settings on the logarithm of time:
 
 | µs per move | 4,161, all eight seeds | 4,161, two best | 13,342 | 51,898 |
 |---:|---:|---:|---:|---:|
-| 45 | 67.0 | 68.5 | 68.0 | 66.9 |
-| 90 | 68.7 | 70.1 | 69.9 | 70.0 |
-| 150 | 69.5 | 70.8 | 70.7 | 70.9 |
-| 300 | 70.5 | 71.8 | 71.7 | 71.8 |
+| 45 | 20.9 | 21.5 | 21.3 | 20.9 |
+| 90 | 21.6 | 22.1 | 22.0 | 22.1 |
+| 150 | 21.9 | 22.4 | 22.4 | 22.4 |
+| 300 | 22.3 | 22.8 | 22.7 | 22.8 |
+
+All these networks were trained for NES score, before Tetrises became the measure. By NES score the picture is the same, and the gap is about a point of the maximum:
+
+| Setting | 4,161, two best, NES score % | All eight seeds | 13,342 | 51,898 |
+|---|---:|---:|---:|---:|
+| no search | 63.7 | 61.9 | 64.2 | 65.9 |
+| price .5 | 66.4 | | 67.4 | 67.4 |
+| price .2 | 68.7 | 67.0 | 68.8 | 69.4 |
+| price .06 | 70.1 | 68.7 | 70.3 | 70.4 |
+| price .02 | 71.2 | | 71.3 | 71.3 |
+| price .01 | 71.8 | 70.5 | 71.8 | 72.1 |
+| price .005 | 72.3 | | 72.1 | 72.5 |
 
 - **The two best are picked, and the larger sizes aren't.** Seeds 100000005 and 100000006 were fixed before they were trained and were the first ones searched, but they turned out strongest of the eight without search and with it. The larger sizes have only two seeds each, which could be lucky or unlucky too. So the fair comparison of sizes is the all-seeds column, and it still rests on two seeds of each larger size.
-- **Search doesn't rescue a weak seed.** The one that learned badly is 4.8 points behind the average of the others without search, and still 3.8 behind at price .01.
+- **Search doesn't rescue a weak seed.** The one that learned badly is 4.8 points of NES score behind the average of the others without search, and still 3.8 behind at price .01.
 - **It's the only size of the three under 20 µs a move.**
 - **With search, a small network saves little time.** It takes about half the time of the 51,898 without search, but only 10–15% less from price .02 down, where the pruner and the search's own work take a large share.
 - **Times are good to about 10%.** Repeats varied by up to 1.8 times on this machine. They are the fastest of 14, with all three sizes side by side, scaled so that the larger two match [the earlier table](#network-size-with-search). Those are the first seed's times.
@@ -2747,7 +2786,22 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 
 #### The same network at faster settings
 
-**Seed 1 beats the student by 0.9 to 2.7 points of max at no more than 5% extra time, and by itself reaches the level of the previous record player in about a quarter of the time.** Development races, blocks 0–7, 2,048 a setting, so not confirmed. Search is adaptive, up to two pieces ahead, with [a table fitted to it](models/adaptive/taught-five-pair-1-24000-avg3000-two-ahead.txt) and `five-642556484-8200-medium.net`.
+**Confirmed: seed 1 is the best player we have at each of four faster settings, from 42 to 475 µs a move. It makes 0.37 to 1.17 more Tetrises a race than the student in about the same time or less.** Four settings and four paired tests were [fixed beforehand](PLAN.md), then played once: 340 pieces, 4,096 races each, blocks 100–115. The most possible is 34 Tetrises.
+
+| Search | µs a move | Tetrises | % of 34 | NES score, % of max | Topped out | Against the student at | Tetrises | NES score |
+|---|---:|---:|---:|---:|---:|---|---:|---:|
+| None | 42 | **22.22 ± 0.06** | 65.4% | 70.29 ± 0.16 | 10.2% | no search, 42 µs | +1.17 ± 0.07 | +3.02 ± 0.20 |
+| .1 | 83 | **23.20 ± 0.05** | 68.2% | 72.76 ± 0.14 | 7.7% | .1, 79 µs | +0.67 ± 0.06 | +1.69 ± 0.17 |
+| .02 | 211 | **23.61 ± 0.05** | 69.4% | 73.83 ± 0.13 | 6.2% | .01, about 300 µs | +0.39 ± 0.06 | +0.99 ± 0.15 |
+| .004 | 475 | **23.79 ± 0.05** | 70.0% | 74.30 ± 0.13 | 5.0% | .002, about 610 µs | +0.37 ± 0.06 | +0.96 ± 0.17 |
+
+- **At .1 the new player takes 5% more time than the student.** The other three take the same time or less.
+- **At .004 it equals the previous record player in about a quarter of its time:** −0.01 ± 0.06 Tetrises, −0.05 ± 0.16 of NES score. This comparison was declared without a test. The current record player, the same network at .00115 and three ahead, makes 24.03, or 0.24 ± 0.05 more.
+- The tests were declared on NES score, before Tetrises became the main measure. Both agree.
+- Every result is within 0.3 points of its development score.
+- The student's races are those stored from [earlier confirmations](results/confirmation-340-dial.csv). [Every race](results/confirmation-340-taught-fast.csv).
+
+**The development races behind it.** Blocks 0–7, 2,048 a setting, in NES score. Search is adaptive, up to two pieces ahead, with [a table fitted to it](models/adaptive/taught-five-pair-1-24000-avg3000-two-ahead.txt) and `five-642556484-8200-medium.net`.
 
 | Search | µs a move † | % of max | Topped out | Against the student, which takes |
 |---|---:|---:|---:|---:|

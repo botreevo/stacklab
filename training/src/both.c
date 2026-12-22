@@ -18,7 +18,15 @@
    LOSS=mean fits `run`'s risk to the mean of its targets: see meanRisk in live.c.
    TILT=s in the environment trains `run` for the game of fixed difficulty in mode.c: pieces come at tilt.h's odds,
    ranked by a fixed judge, not by this player's own risk as live.c's TILT does. JUDGE_LIB is judge.so (judge.c, in the
-   judge's own shape) and JUDGE its network. Targets average over the same odds. */
+   judge's own shape) and JUDGE its network. Targets average over the same odds.
+   With BUDGETS (net.h) `run` trains the player and the modifier of modifier.h together, on the same boards. Each update the
+   player learns from the modifier's slow copy's odds and the modifier from the player's slow copy's moves. In the environment:
+     BUDGET_RULE=rarer|sum|even  what a budget allows: budget.h. There is no default
+     BUDGET_ZERO=.5        the share of training games with no budget. 1 is ordinary training, bit for bit
+     MODIFIER=file         a modifier to begin from, or else a new one
+     MODIFIER_LEARNS=0     leaves the modifier as it is
+     MODIFIER_FIRST=n      the player waits for n updates while the modifier learns
+   It leaves modifier-SEED.bin beside model-SEED.bin. */
 #include <dlfcn.h>
 #define TEST
 #include "live.c"
@@ -129,6 +137,54 @@ static void openDealer(unsigned seed){
  void (*begin)(const char*)=(void(*)(const char*))dlsym(lib,"judgeOpen");dealerRisks=(void(*)(const uint16_t*,double*))dlsym(lib,"judgeRisks");
  assert(begin&&dealerRisks);begin(getenv("JUDGE"));adversary=1;spite.state=seed^0x3c6ef372u; // adversary: keep spite in the state
 }
+#if BUDGETS
+static Rule *rule;static int modLearns=1;static long modFirst,updatesDone;static double modErrors[2],earned[3];static long dealtTo[3];
+static struct {Board b;double y[14];int skip;} lesson[N];static Pieces modShuffle;
+static void openBudget(unsigned seed){
+ rule=ruleOf(getenv("BUDGET_RULE"));budgetZero=getenv("BUDGET_ZERO")?atof(getenv("BUDGET_ZERO")):.5;assert(!dealerRisks&&!bankStreams&&!REBORN);
+ if(getenv("MODIFIER_LEARNS"))modLearns=atoi(getenv("MODIFIER_LEARNS"));
+ if(getenv("MODIFIER_FIRST"))modFirst=atol(getenv("MODIFIER_FIRST"));
+ modInit(seed,START);if(getenv("MODIFIER"))modRead(getenv("MODIFIER"));
+ budgetLuck.state=seed^0x1b873593u;modShuffle.state=seed^0x52dce729u;adversary=1;spite.state=seed^0x3c6ef372u;
+ for(int j=0;j<Streams;j++)live[j].budget=budgetDraw();
+}
+// The odds the modifier deals by on board b.
+static void modOdds(const Board *b,double *odds){
+ double worth[7];ModCache c;if(!b->budget){budgetOdds(rule,0,0,odds);return;}
+ modWorth(&mod.target,b,leaning[b->budget],PRICE_OF(b),worth,&c);budgetOdds(rule,budgetOf[b->budget],worth,odds);
+}
+static int dealAt(const double *odds){double u=7*uniform(&spite);for(int i=0;i<6;i++)if((u-=odds[i])<0)return i;return 6;} // odds as in collectBoth
+// What comes of each piece on board b, given where the player's slow copy puts it.
+static void teach(int i,const Board *b,const Board *next){
+ lesson[i].b=*b;
+ for(int p=0;p<7;p++){
+  double q=(next[p].score-b->score)*.001,l=0;
+  if(!next[p].finished){
+   Board a=next[p];double odds[7],points=0,risk=0,worth[7];ModCache c;modWorth(&mod.target,&a,leaning[a.budget],PRICE_OF(b),worth,&c);
+   budgetOdds(rule,budgetOf[a.budget],worth,odds);
+   for(int k=0;k<7;k++){points+=odds[k]*c.y[k];risk+=odds[k]*exp(fminf(c.y[7+k],0));}
+   q+=DISCOUNT*points;l=log(DISCOUNT*risk);
+  }
+  lesson[i].y[p]=q;lesson[i].y[7+p]=l;
+ }
+}
+static void learnModifier(void){
+ static int order[N];int n=0;for(int i=0;i<N;i++)if(!lesson[i].skip)order[n++]=i;
+ for(int epoch=0;epoch<3;epoch++){
+  for(int i=0;i<n;i++){int k=i+(int)(uniform(&modShuffle)*(n-i)),t=order[i];order[i]=order[k];order[k]=t;}
+  for(int i=0;i<n;i+=100){
+   static Modifier g;memset(&g,0,sizeof g);
+   for(int j=i;j<i+100&&j<n;j++){
+    Board *b=&lesson[order[j]].b;double *y=lesson[order[j]].y;ModCache c;float d[14];modForward(&mod.net,b,leaning[b->budget],&c);
+    for(int k=0;k<14;k++){double e=c.y[k]-y[k];if(!epoch)modErrors[k>6]+=e*e/7;d[k]=(k<7?e:riskSlope(e))/7;}
+    modBack(&mod.net,&c,d,&g);
+   }
+   modUpdate(&g);
+  }
+ }
+ modFollow();
+}
+#endif
 static void collectBoth(void){
  refresh();
  for(int i=0;i<N;i++){
@@ -137,6 +193,9 @@ static void collectBoth(void){
 #if CLOCKED
   if(b.horizon>DIAL+1){
    Board to[7];double sum=0;for(int p=0;p<7;p++){sum+=clockPick(b,p,b.horizon-DIAL-2,to+p).points;reward+=(to[p].score-b.score)/7.;}
+#if BUDGETS
+   lesson[i].skip=1;
+#endif
    buf[i].b=b;buf[i].weight=1;buf[i].y=sum/7;buf[i].alive=0;heightSum+=maxHeight(&b);
    int piece=nextPiece(&stream[j]);live[j]=follow(b,to[piece],piece,j,0);continue;
   }
@@ -144,13 +203,25 @@ static void collectBoth(void){
   Board next[7];double q=0,r=0,bad[7],odds[7]; // odds: 7 times each piece's chance
   for(int p=0;p<7;p++)odds[p]=1;
   if(dealerRisks){dealerRisks(b.rows,bad);tilted(bad,strength,odds);for(int p=0;p<7;p++)odds[p]*=7;}
+#if BUDGETS
+  if(b.budget){modOdds(&b,odds);for(int p=0;p<7;p++)odds[p]*=7;}
+#endif
   for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
   int piece=nextPiece(&stream[j]);if(dealerRisks)piece=dealTilted(bad,strength,&spite);
+#if BUDGETS
+  if(b.budget)piece=dealAt(odds);
+  {int k=!b.budget?0:budgetOf[b.budget]>0?1:2;dealtTo[k]++;for(int p=0;p<7;p++)earned[k]+=odds[p]*(next[p].score-b.score)/7.;}
+  if(modLearns){lesson[i].skip=0;teach(i,&b,next);}
+#endif
   live[j]=follow(b,next[piece],piece,j,buf[i].alive);
  }
 }
 static void learnBoth(void){
+#if BUDGETS
+ if(modLearns)learnModifier();
+ if(++updatesDone<=modFirst)return;
+#endif
  for(int epoch=0;epoch<3;epoch++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
   for(int i=0;i<N;i+=100){
@@ -167,7 +238,7 @@ static void learnBoth(void){
 }
 #ifndef TESTING
 static void adopt(const char *from){
- FILE *f=fopen(from,"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+ readNet(from,&s.net);
  if(getenv("FROM_BOTH")){s.target=s.net;build(&s.net,&online);build(&s.target,&slow);return;}
 #if SPATIAL
  float bias=s.net.out[D]+START;
@@ -181,13 +252,23 @@ static void adopt(const char *from){
 // By update count and resumable, as runner in live.c: rate falls over the last FALL updates.
 static void runBoth(unsigned seed,long updates,long fall,long keep,const char *from){
  init(seed);chance.state=seed^0x91e10da5u;openDealer(seed);openBank(seed);meanRisk=getenv("LOSS")&&!strcmp(getenv("LOSS"),"mean");char resume[80],name[80];Progress p={0};
+#if BUDGETS
+ openBudget(seed);
+#endif
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
  FILE *f=fopen(resume,"rb"),*log;
  if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}
  else{
   adopt(from);log=fopen(name,"w");assert(log);
-  fprintf(log,"update,seconds,deaths_per_1000,height,points_per_piece,points_error,risk_error,log_risk_empty\n");
+  fprintf(log,"update,seconds,deaths_per_1000,height,points_per_piece,points_error,risk_error,log_risk_empty");
+#if BUDGETS
+  fprintf(log,",modifier_points_error,modifier_risk_error,points_zero,points_kind,points_unkind");
+#endif
+  fputc('\n',log);
  }
+#if BUDGETS
+ updatesDone=p.update;
+#endif
  if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();
  while(p.update<updates){
@@ -195,11 +276,22 @@ static void runBoth(unsigned seed,long updates,long fall,long keep,const char *f
   collectBoth();learnBoth();
   if(r%100)continue;
   Board b={0};b.horizon=1;Cache c;forward(&b,&s.target,&slow,&c);
-  fprintf(log,"%ld,%.1f,%.3f,%.2f,%.2f,%.3f,%.3f,%.3f\n",r,now()-start,deaths/100.,heightSum/1e5,reward/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),logit(&s.target,&c));fflush(log);
+  fprintf(log,"%ld,%.1f,%.3f,%.2f,%.2f,%.3f,%.3f,%.3f\n",r,now()-start,deaths/100.,heightSum/1e5,reward/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),logit(&s.target,&c));
+#if BUDGETS
+  fseek(log,-1,SEEK_CUR);fprintf(log,",%.3f,%.3f",sqrt(modErrors[0]/1e5),sqrt(modErrors[1]/1e5));for(int k=0;k<3;k++)fprintf(log,",%.2f",dealtTo[k]?earned[k]/dealtTo[k]:0);fputc('\n',log);
+  memset(modErrors,0,sizeof modErrors);memset(earned,0,sizeof earned);memset(dealtTo,0,sizeof dealtTo);
+#endif
+  fflush(log);
   deaths=0;heightSum=reward=pointsError=riskError=0;p.logged=ftell(log);p.seconds=now()-start;
   if(keep&&r%keep==0){sprintf(name,"model-%u-%ld.bin",seed,r);save(name);}
+#if BUDGETS
+  if(keep&&r%keep==0){sprintf(name,"modifier-%u-%ld.bin",seed,r);modWrite(name);}
+#endif
   if(now()-saved>SAVE_EVERY){keepState(resume,p);saved=now();}
  }
+#if BUDGETS
+ sprintf(name,"modifier-%u.bin",seed);modWrite(name);
+#endif
  fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
 }
 static void trainBoth(unsigned seed,double seconds,const char *from){
@@ -224,7 +316,7 @@ static void trainBoth(unsigned seed,double seconds,const char *from){
  fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
 }
 static void playBoth(char **argv){
- initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+ initTables();initBasis();readNet(argv[2],&s.target);
  int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
  build(&s.target,&slow);int seed=atoi(argv[4]);long most=atol(argv[5]),limit=atol(argv[6]);
  // TETRISES=file writes every Tetris: life, pieces so far, and the rows before and after it, for tools/tetris_columns.py.

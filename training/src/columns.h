@@ -19,7 +19,7 @@ enum {Inputs=36};
 #else
 #error "COLUMNS is 1 to 4"
 #endif
-enum {H=WIDTH,F=Inputs+16};
+enum {H=WIDTH,F=Inputs+16+Extra};
 typedef struct {float dense[F][H],out[H],win[H+1];} Net;
 typedef struct {float x[F],h[H];} Cache;
 typedef struct {float unused;} Table;
@@ -76,7 +76,7 @@ static void look(const Board *b,float *x){
 }
 static float forward(const Board *b,const Net *net,const Table *table,Cache *c){
  (void)table;if(b->finished)return 0;
- look(b,c->x);memcpy(c->x+Inputs,basis[b->horizon],sizeof basis[0]);
+ look(b,c->x);SETTINGS(b,c->x+Inputs);
  memset(c->h,0,sizeof c->h);
  for(int i=0;i<F;i++)if(c->x[i]!=0)
 #pragma omp simd

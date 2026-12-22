@@ -21,7 +21,7 @@
 #ifndef HEADINIT
 #define HEADINIT .1f
 #endif
-enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+INPUTS, Columns=C?10:0 };
+enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+INPUTS+Extra, Columns=C?10:0 };
 typedef struct {
  float kernel[Bits+1][H],conv[DEEP][9*H+1][H],rows[10*H+1][R],cols[18*H+1][C],dense[F][D],residual[D+1][D],out[D+1],win[D+1];
 } Net;
@@ -144,7 +144,7 @@ static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cac
   mul(18*H,C,1,columns[x],(const float*)(net->cols+0),z->cols+x*C);
  }
  activate(18*R,z->rows,c->x);activate(10*C,z->cols,c->x+18*R);
- memcpy(c->x+Spatial,basis[b->horizon],sizeof basis[0]);
+ SETTINGS(b,c->x+Spatial);
  memset(z->h,0,sizeof z->h);
  mul(F,D,1,c->x,(const float*)(net->dense+0),z->h);
 }
@@ -278,6 +278,9 @@ static const float *colShare(const Board *b,const Net *net,int x){
 static float cached(const Board *b,const Net *net,Cache *c){
  if(b->finished)return 0;
  float h[D]={0};mul(INPUTS,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),h);
+#if BUDGETS
+ if(b->budget)mul(Lean,D,1,leaning[b->budget],(const float*)(net->dense+Spatial+INPUTS),h);
+#endif
  for(int y=0;y<18;y++){const float *t=rowShare(b,net,y);
 #pragma omp simd
   for(int j=0;j<D;j++)h[j]+=t[j];}

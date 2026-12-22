@@ -13,13 +13,28 @@ static Net nets[64];static Table tab[64];static int count;static int reflect[64]
 #if SYM>3
 #error "SYM=4 and 5 are training options; evaluate those networks with SYM=0 or 2"
 #endif
-// DELTA=2 plays the first network from the trainer's caches (SPATIAL=1 only): the same values up to rounding.
+// DELTA=2 plays the first CACHES networks from the trainer's caches (SPATIAL=1 only): the same values up to rounding.
 static float network(const Board *b,int j,Cache *c){
 #if DELTA==2
- if(!j)return cached(b,nets,c);
+ if(j<CACHES){cacheAt=j;return cached(b,nets+j,c);}
 #endif
  return forward(b,nets+j,tab+j,c);
 }
+#if WITHGEN
+int gen_load(const char *);const float *gen_weights(int);
+static int linesFor(const Board *,int);
+#define WN genTrunk_
+#define WH 16
+#define WR 24
+#define WD 64
+#define WL .01f
+#include "window.h"
+static float generatorValue(const Board *b,int lines){
+ float g[64],v=gen_weights(11)[0];const float *w=gen_weights(10);genTrunk_hidden(b->cols,b->rows,lines,g);
+ for(int i=0;i<64;i++)v+=g[i]*w[2*i];
+ return v*1000;
+}
+#endif
 static float value(Board b,int h){
  if(b.finished||!h)return 0;
  b.horizon=h;double total=0;
@@ -40,6 +55,9 @@ static float value(Board b,int h){
 #if SYM==3
  if(other>total)total=other;
 #endif
+#if WITHGEN // the generator network (turbostack-gen's value.c, loaded from the file named by GENERATOR_NET) joins the average
+ return (total+generatorValue(&b,linesFor(&b,h)))/(count+1);
+#endif
  return total/count;
 }
 static Board play(Board b,int p,int h){
@@ -52,14 +70,21 @@ static Board play(Board b,int p,int h){
  return a[best];
 }
 static void setup(int argc,char **argv){
- initTables();initBasis();count=argc-2;assert(count>0 && count<=64);
+ initTables();initBasis();count=argc-2;
+#if WITHGEN
+ assert(gen_load(getenv("GENERATOR_NET")));
+ const float *w[10];for(int i=0;i<10;i++)w[i]=gen_weights(i);
+ genTrunk_setup(w[0],w[1],w[2],w[3],w[4],w[5],w[6],w[7],w[8],w[9]);
+#endif
+ assert(count>0 && count<=64);
  for(int i=0;i<count;i++){
   const char *path=argv[i+2];if(!strncmp(path,"m:",2)){reflect[i]=1;path+=2;}
   FILE*f=fopen(path,"rb");assert(f&&fread(nets+i,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
   build(nets+i,tab+i);
  }
 #if DELTA==2
- tabulate(nets,tab);
+ for(cacheAt=0;cacheAt<count&&cacheAt<CACHES;cacheAt++)tabulate(nets+cacheAt,tab+cacheAt);
+ cacheAt=0;
 #endif
 }
 

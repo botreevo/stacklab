@@ -13,7 +13,7 @@
 #endif
 #endif
 #include "board.h"
-#if GENERATOR || PRUNER
+#if GENERATOR || PRUNER || WITHGEN
 // The generator network was trained on lines left in a 130-line game, so its input must stay within 1..130.
 // A race is matched to such a game by assuming LEFTOVER cells are still on the board at the end:
 // with n pieces left, (4n + cells on the board - LEFTOVER) / 10 lines are still to come. The
@@ -238,7 +238,7 @@ int main(int argc,char **argv){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H;
   for(;h>0&&!b.finished;h--){
    int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
-#if GENERATOR || PRUNER
+#if GENERATOR || PRUNER || WITHGEN
    showGame(&b,h);
 #endif
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);

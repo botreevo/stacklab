@@ -89,10 +89,15 @@ bench: | $(BUILD)
 	$(BUILD)/bench
 
 # Fixed-length races. GENERATOR=<turbostack-gen checkout> plays its network instead of a Zen one.
+# WITHGEN=<checkout> averages its network (GENERATOR_NET names the file) with the Zen ones given. For averages of
+# n Zen networks with DELTA=2, -DCACHES=n in CFLAGS keeps a cache for each.
 $(BUILD)/race: src/race.c FORCE | $(BUILD)
 ifdef GENERATOR
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+else ifdef WITHGEN
+	$(CC) $(FLAGS) -c $(WITHGEN)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DWITHGEN=1 $< $(BUILD)/value.o -lm -o $@
 else
 	$(CC) $(FLAGS) $< -lm -o $@
 endif

@@ -55,7 +55,7 @@ static void openPlayer(const char *name){
  assert(!search);
 #endif
 }
-static int ahead=CAP-1; // KIND 3's pieces still to come after this one
+static int toCome=CAP-1; // KIND 3's pieces still to come after this one
 static Board place(Board b,int piece){
  Board a;
  int wrong=lapse&&uniform(&slips)<lapse;
@@ -74,7 +74,7 @@ static Board place(Board b,int piece){
   double v=judge(&b,&x,g[k],r[k],WEIGHTS[hand]);if(v>top){top=v;a=x;}
  }
 #else
- a=move(b,piece,ahead);
+ a=move(b,piece,toCome);
 #endif
  if(wrong&&!a.finished){
 #if KIND==0 || KIND==3
@@ -85,7 +85,7 @@ static Board place(Board b,int piece){
     Pair p={0,0};if(!all[i].finished)p.points=bothAt(&base,all+i,&s.target,&slow,&p.risk);
     v[i]=all[i].finished?-INFINITY:all[i].score-b.score+1000.*p.points-price*exp(p.risk);
 #else
-    v[i]=all[i].score-b.score+forecast(all[i],ahead,NULL);
+    v[i]=all[i].score-b.score+forecast(all[i],toCome,NULL);
 #endif
    }
    for(;;){int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;if(v[k]==-INFINITY)break;a=all[k];v[k]=-INFINITY;if(!skip--)break;}

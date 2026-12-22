@@ -10,6 +10,8 @@
    the judge's values: budget.h. They have to be values and not just an order: judgerace.c, judgeboth.c or judgebudget.c. A
    player built with BUDGETS is told b, or PLAYER_BUDGET if that's given.
 
+   WORTHS=n prints instead, for every nth piece, race,piece number and what the judge says each of the seven is worth.
+
    A line for each race: race,tetrises,points,pieces,topped,singles,doubles,triples,last, with points on the normal scores and
    last the piece that made the last Tetris, from 1, or 0 for none.
    Pieces and slips depend only on the race and, for pieces, the board, so players and strengths share their luck.
@@ -39,6 +41,7 @@ int main(int argc,char **argv){
 #endif
  lapse=getenv("LAPSE")?atof(getenv("LAPSE")):0;
  if(getenv("MISTAKE")){const char *m=getenv("MISTAKE");mistake=!strcmp(m,"near")?Near:!strcmp(m,"lesser")?Lesser:Random;assert(mistake||!strcmp(m,"random"));assert(mistake!=Lesser||KIND==0||KIND==3);}
+ int every=getenv("WORTHS")?atoi(getenv("WORTHS")):0;
  for(int race=first;race<=last;race++){
   Pieces dealer={mixed(race)|1u};slips.state=mixed(race^0x51a95e11)|1u;
   Board b={0};
@@ -47,12 +50,13 @@ int main(int argc,char **argv){
 #endif
   int n=0,died=0,last4=0,clears[5]={0};
   while(n<length&&!died){
-   double x[7]={0},p[7];if(leaves)leaves(length-1-n);if(strength||favour||budget)risks(b.rows,x);
+   double x[7]={0},p[7];if(leaves)leaves(length-1-n);if(strength||favour||budget||(every&&n%every==0))risks(b.rows,x);
+   if(every&&n%every==0){printf("%d,%d",race,n);for(int i=0;i<7;i++)printf(",%.7g",-x[i]);puts("");}
    if(budget){for(int i=0;i<7;i++)x[i]=-x[i];rule(budget,x,p);}else if(favour)byRatio(x,p);else tilted(x,strength,p);
-   int piece=dealBy(p,&dealer);ahead=length-1-n;
+   int piece=dealBy(p,&dealer);toCome=length-1-n;
    Board a=place(b,piece);died=a.finished;n++;if(!died)clears[a.linesCleared]++;if(!died&&a.linesCleared==4)last4=n;
    b=a;b.linesCleared=b.score=b.tetrises=0;
   }
-  printf("%d,%d,%d,%d,%d,%d,%d,%d,%d\n",race,clears[4],40*clears[1]+100*clears[2]+300*clears[3]+1200*clears[4],n,died,clears[1],clears[2],clears[3],last4);
+  if(!every)printf("%d,%d,%d,%d,%d,%d,%d,%d,%d\n",race,clears[4],40*clears[1]+100*clears[2]+300*clears[3]+1200*clears[4],n,died,clears[1],clears[2],clears[3],last4);
  }
 }

@@ -26,7 +26,16 @@ static int FIRST[28];
 // TETRIS_ONLY=2 pays nothing for a Tetris and charges a quarter of one for each line cleared any other way. Over a long
 // run that is the same game, except that the rows left at a death cost nothing. Then the price on dying is all a death
 // costs, so it can go lower without a fast death paying for itself. A price of 300 / c makes a death worth 1/c lines.
-#if TETRIS_ONLY==2
+// NESFIRST=n, with TETRIS_ONLY=1, makes the trainer (pool.c) pay the usual 40, 100, 300 and 1200 for its first n updates.
+// From random weights Tetrises are rare at first, and a run can lock up with every board full. Everything else, race included, pays for Tetrises only.
+#ifndef NESFIRST
+#define NESFIRST 0
+#endif
+#if NESFIRST
+_Static_assert(TETRIS_ONLY==1,"NESFIRST needs TETRIS_ONLY=1");
+static int LINE_SCORES[5] = {0, 0, 0, 0, 1200};
+static inline void payLikeNes(int yes) { LINE_SCORES[1] = yes ? 40 : 0; LINE_SCORES[2] = yes ? 100 : 0; LINE_SCORES[3] = yes ? 300 : 0; }
+#elif TETRIS_ONLY==2
 static const int LINE_SCORES[5] = {0, -300, -600, -900, 0};
 #elif TETRIS_ONLY
 static const int LINE_SCORES[5] = {0, 0, 0, 0, 1200};

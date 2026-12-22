@@ -434,6 +434,7 @@ static void raceBoth(char **argv){
  for(int h=0;h<2;h++){fprintf(stderr,"Tetrises by column%s:",h?" after the handover":"");for(int x=0;x<10;x++)fprintf(stderr," %ld",wells[h][x]);fputc('\n',stderr);}
  fprintf(stderr,"%.2f us/move, %ld moves\n",1e6*(clock()-start)/CLOCKS_PER_SEC/moves,moves);
 }
+#ifndef NOMAIN
 int main(int argc,char **argv){
  if(argc==7&&!strcmp(argv[1],"race")){setPrice(atof(argv[5]));raceBoth(argv);}
  else if((argc==5||argc==6)&&!strcmp(argv[1],"train")){setPrice(atof(argv[4]));trainBoth(strtoul(argv[2],0,10),atof(argv[3]),argc==6?argv[5]:0);}
@@ -441,4 +442,5 @@ int main(int argc,char **argv){
  else if(argc==7&&!strcmp(argv[1],"play")){setPrice(atof(argv[3]));playBoth(argv);}
  else{fprintf(stderr,"usage: %s train SEED SECONDS PRICE [SURVIVOR] | run SEED UPDATES FALL KEEP PRICE SURVIVOR | play MODEL PRICE SEED PIECES DEATHS\n",argv[0]);return 2;}
 }
+#endif
 #endif

@@ -54,6 +54,26 @@
 #ifndef CORRECT
 #define CORRECT 0
 #endif
+// LOOK=n searches one piece deeper when it works out targets: of each piece's landings, the best n by the network's own
+// value, and within LOOKGAP points of the best, are valued again by the mean over the next seven pieces of the best
+// reply. A pruning network (PRUNER_NET in the environment) picks the replies to value, at most LOOKKEEP a piece and
+// fewer once their share reaches LOOKMASS. LOOKPLAY=1 also plays the move that search picks. All seven pieces are
+// searched for the target anyway, so that costs nothing more. Pieces still aren't seen in advance.
+#ifndef LOOK
+#define LOOK 0
+#endif
+#ifndef LOOKGAP
+#define LOOKGAP 200
+#endif
+#ifndef LOOKKEEP
+#define LOOKKEEP 99
+#endif
+#ifndef LOOKMASS
+#define LOOKMASS .8f
+#endif
+#ifndef LOOKPLAY
+#define LOOKPLAY 1
+#endif
 enum {Streams=STREAMS, N=BATCH, Ordinary=Streams-HARD};
 _Static_assert(N%MINI==0&&N>Streams,"BATCH must be a multiple of MINI and exceed STREAMS");
 #ifndef EXPECT
@@ -170,6 +190,48 @@ static Board move(Board b,int piece,int future){
 #endif
  return cand[best];
 }
+#if LOOK
+_Static_assert(SPATIAL&&!DEEP&&DELTA==2&&EXPECT&&THREADS==1&&!SYM&&!HARD&&!ROLL&&!SPREAD,"LOOK needs SPATIAL=1, DELTA=2, EXPECT=1 and THREADS=1, without DEEP, SYM, HARD, ROLL or SPREAD");
+#include "pruner.h"
+static long lookedAt,replyValues; // landings searched, and replies valued for them
+// The pruner's own input is lines left in a 130-line game: see race.c, whose counting this repeats for 340 pieces.
+static int cellsToCome(const Board *b,int n){int cells=4*n-60;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);return cells;}
+static int beyond;
+static int linesShown(const Board *b,int n){int l=(cellsToCome(b,n)-beyond)/10;return l>130?130:l<1?1:l;}
+// Mean over the next piece of the best reply's points, with n pieces to place, and the survival chance that goes with it.
+static float replies(Board b,int n,float *survive){
+ if(b.finished||!n){*survive=!b.finished;return 0;}
+ float z[LANDINGS],sum=0,live=0;prunerPass(b.cols,b.rows,linesShown(&b,n),z);
+ for(int q=0;q<7;q++){
+  int g[MAXC],r[MAXC],c[MAXC],h[10],o[MAXC];float y[MAXC];int m=placements(&b,q,g,r,c,h);if(!m)continue;
+  for(int j=0;j<m;j++)y[j]=z[landing(h,q,g[j],r[j],c[j])];
+  m=prunerKeep(y,m,LOOKKEEP,LOOKMASS,o);replyValues+=m;
+  float top=-INFINITY,chance=0;
+  for(int j=0;j<m;j++){float p;Board a=after(&b,g[o[j]],r[o[j]],c[o[j]]);float v=a.score-b.score+forecast(a,n-1,&p);if(v>top){top=v;chance=p;}}
+  sum+=top;live+=chance;
+ }
+ *survive=live/7;return sum/7;
+}
+// The searched value of b, averaged over the piece in hand, and the board after each piece's best landing.
+static float searched(Board b,float *alive,Board *next){
+ int n=b.horizon-1;float sum=0,live=0;int extra=cellsToCome(&b,n+1)-1300;beyond=extra>0?extra:0;
+ for(int q=0;q<7;q++){
+  Board a[MAXC];float u[MAXC],p,best=-INFINITY,chance=0,first=0;int m=choices(&b,q,a),pick=-1;
+  for(int j=0;j<m;j++)u[j]=a[j].score-b.score+forecast(a[j],n,NULL);
+  for(int k=0;k<LOOK&&k<m;k++){
+   int i=-1;for(int j=0;j<m;j++)if(u[j]>-INFINITY&&(i<0||u[j]>u[i]))i=j;
+   if(!k)first=u[i];else if(u[i]<first-LOOKGAP)break;
+   u[i]=-INFINITY;lookedAt++;
+   float v=a[i].score-b.score+replies(a[i],n,&p);
+   if(v>best){best=v;pick=i;chance=p;}
+  }
+  if(pick<0){next[q]=b;next[q].finished=1;continue;}
+  next[q]=a[pick];sum+=best;live+=chance;
+ }
+ *alive=live/7;return sum*.001f/7;
+}
+static float lookY[N],lookP[N];
+#endif
 #if SPREAD
 _Static_assert(SPATIAL&&EXPECT&&THREADS==1&&!SYM&&!HARD&&!MIRROR&&!ROLL,"SPREAD needs SPATIAL=1, EXPECT=1 and THREADS=1, without SYM, HARD, MIRROR or ROLL");
 enum {Atoms=112,Atom=400}; // up to 44,400 points: 340 pieces and a full board come to at most 37 Tetrises
@@ -263,7 +325,11 @@ static void averagedTargets(const int *death,const int *reward){
 #else
   float *dist=0;
 #endif
+#if LOOK
+  float p=lookP[i],y=lookY[i];(void)dist;
+#else
   float p,y=expected(buf[i].b,&p,dist);
+#endif
   toss();V[i]=forecast(buf[i].b,left+1,&P[i])*.001f;
 #endif
 #if HARD
@@ -319,7 +385,12 @@ static void collect(void){
 #if THREADS>1
   Board a=moved[j];
 #else
+#if LOOK
+  Board seven[7];lookY[i]=searched(b,lookP+i,seven);
+  int piece=nextPiece(&stream[j]);Board a=LOOKPLAY?seven[piece]:move(b,piece,b.horizon-1);
+#else
   Board a=move(b,nextPiece(&stream[j]),(ROLL?CAP:b.horizon)-1);
+#endif
 #endif
   reward[i]=a.score-b.score;death[i]=a.finished;
 #if HARD

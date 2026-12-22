@@ -6,7 +6,7 @@
    scratch, survivor:MODEL (a live.c network, as in both.c) or both:MODEL (both outputs kept). With DIAL=n (net.h) the
    network learns every price at once, needs ADAPT=0, and PRICE is only the one measured in the log. dial:MODEL begins
    from a network for one price, which plays exactly as before until it learns to use the dial. race340:MODEL
-   begins from a network for races of 340 pieces.
+   begins from a network for races of 340 pieces, and redial:LOW:HIGH:MODEL from a dial network with another range.
    In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
    fixed, but still measures.
 
@@ -100,7 +100,7 @@ static void adjust(void){
  price=fmin(Most,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));
 }
 static void begin(const char *from){
- char *model=strchr(from,':');
+ const char *model=strrchr(from,':');
  if(model){FILE *f=fopen(model+1,"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);}
  if(!strncmp(from,"survivor:",9)){
   float bias=START;
@@ -110,7 +110,7 @@ static void begin(const char *from){
   for(int j=0;j<Last;j++)s.net.win[j]=s.net.out[j];
   memset(s.net.out,0,sizeof s.net.out);s.net.win[Last]=bias;
  }else if(!strcmp(from,"scratch"))s.net.win[Last]=START;
- else assert(!strncmp(from,"both:",5)||!strncmp(from,"dial:",5)||!strncmp(from,"race",4));
+ else assert(!strncmp(from,"both:",5)||!strncmp(from,"dial:",5)||!strncmp(from,"race",4)||!strncmp(from,"redial:",7));
  if(!strncmp(from,"race",4)){ // raceN:MODEL, a points network with N pieces on its clock, held at N - 1. Its risk begins at START.
 #if SPATIAL
   int n=atoi(from+4);assert(n>1);float left[16],now[16],all[D]={0};clockAt(n-1,n,left);clockInputs(1,now);
@@ -120,6 +120,26 @@ static void begin(const char *from){
   assert(!"rows and columns only");
 #endif
  }
+ if(!strncmp(from,"redial:",7)){ // redial:LOW:HIGH:MODEL, a dial network whose dial went from LOW to HIGH, in points
+#if DIAL && SPATIAL
+  // Refit the dial's weights to give the same sums at every setting of this dial. Outside the old one, its nearest end.
+  enum {K=16,Points=400};double low,high,a[K][K+D]={{0}};assert(sscanf(from,"redial:%lf:%lf:",&low,&high)==2);
+  for(int i=0;i<Points;i++){
+   double p=(DIAL_LOW)*pow((DIAL_HIGH)/(DIAL_LOW),i/(Points-1.)),u=2*log(fmin(high,fmax(low,p))/low)/log(high/low)-1;float now[K],old[K]={0};dialInputs(p,now);
+   old[0]=u;for(int j=0;j<9;j++){double d=(u-(j-4)/4.)*4;old[1+j]=exp(-.5*d*d);}old[15]=1;
+   double want[D]={0};for(int j=0;j<K;j++)for(int k=0;k<D;k++)want[k]+=old[j]*s.net.dense[Spatial+j][k];
+   for(int j=0;j<K;j++){for(int k=0;k<K;k++)a[j][k]+=now[j]*now[k]/Points;for(int k=0;k<D;k++)a[j][K+k]+=now[j]*want[k]/Points;}
+  }
+  for(int j=0;j<K;j++)a[j][j]+=1e-7;
+  for(int j=0;j<K;j++)for(int i=0;i<K;i++)if(i!=j){double f=a[i][j]/a[j][j];for(int k=j;k<K+D;k++)a[i][k]-=f*a[j][k];}
+  for(int j=0;j<K;j++)for(int k=0;k<D;k++)s.net.dense[Spatial+j][k]=a[j][K+k]/a[j][j];
+#else
+  assert(!"build with DIAL");
+#endif
+ }
+ // WAS=d: the network looked ahead with DISCOUNT d. Raise the points to about where the present one will put them, for
+ // a player making TETRISES (.045) a piece, so that training starts nearer.
+ if(getenv("WAS")){double was=1/(1-atof(getenv("WAS"))),is=1/(1-DISCOUNT);s.net.out[Last]+=(is-was)*(getenv("TETRISES")?atof(getenv("TETRISES")):.045)*1.2;}
  if(!strncmp(from,"dial:",5)){ // a finished network for one price, given a dial that does nothing yet
 #if DIAL && SPATIAL
   float clock[16],all[D]={0};clockInputs(1,clock);

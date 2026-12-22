@@ -32,6 +32,8 @@ test: all
 	$(BUILD)/test-train
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -DHARD=16 -UCORRECT -DCORRECT=1 tests/hard.c -lm -o $(BUILD)/test-hard
 	$(BUILD)/test-hard
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -UBATCH -DBATCH=200 -ULOOK -DLOOK=99 -ULOOKGAP -DLOOKGAP=1e9f -ULOOKMASS -DLOOKMASS=2 tests/look.c -lm -o $(BUILD)/test-look
+	$(BUILD)/test-look
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UMIRROR -UHARD -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -DSPREAD=1 -DSPREADWEIGHT=.1f tests/spread.c -lm -o $(BUILD)/test-spread
 	$(BUILD)/test-spread
 	$(CC) $(FLAGS) -UDELTA tests/gradient.c -lm -o $(BUILD)/test-gradient
@@ -234,10 +236,8 @@ $(BUILD)/total: src/total.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
 
-# Two-player games to 130 lines, played to win: make win GENERATOR=<turbostack-gen checkout>
-.PHONY: win
-win: $(BUILD)/win
-$(BUILD)/win: src/win.c src/total.c FORCE | $(BUILD)
-	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
-	$(CC) $(FLAGS) -DGENERATOR=1 -DTOTAL_LIBRARY=1 -c src/total.c -o $(BUILD)/points.o
-	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 $< $(BUILD)/points.o $(BUILD)/value.o -lm -o $@
+# Playing for a score, and to win, in 130-line games: make goal
+.PHONY: goal
+goal: $(BUILD)/goal
+$(BUILD)/goal: src/goal.c FORCE | $(BUILD)
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 $< -lm -o $@

@@ -1,0 +1,5 @@
+network,price,table,races,points,pct_of_max,pct_se,tetris_rate,topped_percent,time_over_record_player,over_record_player_pct,over_record_player_se
+onephase-2469936583-27800-avg1000,.001,run1-three-ahead,2048,30306,74.28,0.19,73.0,3.5,1.0
+five-642556484-26800-avg1000,.00045,five-642556484-8200-three-ahead,2048,30230,74.09,0.20,73.1,5.0,0.98,-0.19,0.22
+onephase-2469936583-27800-avg1000,.0002,run1-three-ahead,2048,30427,74.58,0.18,73.3,4.2,2.75,0.30,0.20
+five-642556484-26800-avg1000,.00013,five-642556484-8200-three-ahead,2048,30417,74.55,0.19,73.5,4.5,2.47,0.27,0.21

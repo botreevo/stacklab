@@ -515,6 +515,32 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 - **The cut from normal play is far larger for the best networks than for weak players.** The best player in direct play without search (Turbo13's V = 500,000, mean loss and bank) makes 524,000 Tetrises a life in the normal game, from 7 deaths. Against that the cut is about 390 times at .29 (190–990), 4,700 at .41 (2,300–12,000) and 92,000 at .58 (44,000–230,000). Weaker players average about 27 at .41. A better network at a strength would shrink its cut, and a better one in normal play would raise all three. [cuts.py](tools/cuts.py) recomputes them from the latest results. [Data](results/strength-cuts.csv).
 - **Not settled:** the networks at .58 and .29 are one training seed each, and .14 is still being scored.
 
+### Higher prices on dying, with and without search
+
+**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M and 7.6M, but at a Tetris rate of only 16–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow, not direct play. Search looks one piece ahead at the three best landings when the log risk is above -10.
+
+| Player | Price | Tetris rate | Tetrises a life, no search | Tetrises a life, search | Pieces a life, search |
+|---|---:|---:|---:|---:|---:|
+| [Dial network](results/dial/dial.csv), seed 1 | 5M | 16.2% | 1.30M | **7.6M** (5.4–10.7M) | 471M |
+| Dial network, seed 2 | 5M | 18.1% | 1.35M | 5.8M (4.3–7.8M) | 320M |
+| Normal scores, `both-rc-1e10` | 8.33M | 16.7% | 1.10M | 6.6M (4.5–9.6M) | 395M |
+| Separate, seed 1 | 5M | 20.6% | 1.15M | 5.1M (3.8–6.8M) | 246M |
+| Separate, seed 2 | 5M | 19.6% | 0.80M | 3.4M (2.5–4.6M) | 172M |
+| Separate, 7,800 updates, seed 1 | 1.5M | 27.3% | 1.08M | **4.4M** (3.6–5.3M) | 161M |
+| Separate, 7,800 updates, seed 2 | 1.5M | 26.4% | 1.14M | 3.5M (3.0–4.2M) | 134M |
+| Dial network, seeds 1 / 2 | 1.5M | 27.1 / 29.1% | 0.88 / 0.81M | 3.1 / 3.7M | 114 / 128M |
+| Separate, 3,900 updates, seeds 1 / 2 | 1.5M | 30.5 / 30.6% | 0.44 / 0.61M | 2.1 / 2.7M | 68 / 87M |
+| Separate, 3,900 updates, log loss, no bank | 1.5M | 35.0% | 0.52M | 1.8M (1.6–2.2M) | 53M |
+| Dial network, seeds 1 / 2 | 500k | 34.8 / 35.7% | 0.59 / 0.48M | **2.1 / 1.7M** | 59 / 48M |
+| Separate, seeds 1 / 2 | 500k | 36.5 / 36.6% | 0.37 / 0.48M | 1.6 / 1.6M | 44 / 44M |
+| Dial network, seeds 1 / 2 | 150k | 40.4 / 41.2% | 0.29 / 0.26M | 1.2 / 1.2M | 30 / 29M |
+
+- **Search multiplies Tetrises a life by 3 to 7,** most at the highest prices.
+- **The mean loss and bank aren't a clear win over the log loss.** At 1.5M and equal training they make 1.12 and 1.44 times as many with search, but at 30–31% against 35%, so it could be a move along the same trade-off. The log loss has one seed.
+- **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
+- **The 3.3M given above for the log-loss network rested on 8 deaths.** With 203 it is 1.8M.
+- Each stage starts from the network trained at the price below it. [Every estimate](results/tetris-high-prices.csv).
+
 ### A price on dying that finds its own level
 
 In theory the right price on dying when only Tetrises score is the player's own Tetrises per life. [selfprice.c](src/selfprice.c) measures that in clean games beside training and moves the price towards it. **It settles near the player's own score, within about 30% in the three runs from trained networks, but far too low to play well.** From scratch it fell to the lower limit early on and was still climbing at the end. One seed each, 15,400 updates (about 31 minutes, four at once), greedy, 40M fresh pieces on the long-cycle generator. [Data](results/selfprice.csv).

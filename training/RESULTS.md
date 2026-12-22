@@ -1762,27 +1762,30 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 
 ### A rate that falls from the start
 
-**Lowering the rate smoothly over the whole run scores a little higher on average than holding it constant and decaying at the end, but four seeds can't settle it.** After about 8,400 updates it is 156 points ahead, ± 148 over seeds. At about 23,600 updates it is 135 ahead over two seeds. Most of the gain is on one weak seed.
+**No clear winner between lowering the rate smoothly over the whole run and holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). Every gain comes from a seed where the two schedules also put the well on different sides, so side and schedule can't be told apart here.
 
-The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. ± covers race luck only.
+The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. Scores are % of max, raw points in brackets. ± covers race luck only unless it says otherwise.
 
-| Updates (constant / falling) | Seed | Constant | Falling | Falling − constant |
-|---|---|---:|---:|---:|
-| 8,600 / 8,600 | 1717972484 | 26,125 | 26,696 | +571 ± 74 |
-| 8,600 / 8,600 | 2469936583 | 26,990 | 26,856 | −134 ± 61 |
-| 8,200 / 8,200 | 642556484 | 26,585 | 26,672 | +87 ± 53 |
-| 8,200 / 8,200 | 1103189712 | 26,749 | 26,848 | +99 ± 86 |
-| **mean of four** | | **26,612** | **26,768** | **+156** ± 148 over seeds |
-| 23,800 / 23,400 | 1717972484 | [26,834](models/onephase-1717972484-23800.bin) | [27,161](models/onephase-falling-1717972484-23400.bin) | +326 ± 63 |
-| 23,800 / 23,400 | 2469936583 | [27,514](models/onephase-2469936583-23800.bin) | [27,457](models/onephase-falling-2469936583-23400.bin) | −57 ± 54 |
-| **mean of two** | | **27,174** | **27,309** | **+135** ± 43 (race luck) |
+| Updates (constant / falling) | Seed | Constant | Its well | Falling | Its well | Falling − constant |
+|---|---|---:|---|---:|---|---:|
+| 8,600 / 8,600 | 1717972484 | 64.0% (26,125) | left | 65.4% (26,696) | right | +1.40 ± 0.18 |
+| 8,200 / 8,200 | 642556484 | 65.2% (26,585) | left* | 65.4% (26,672) | right | +0.21 ± 0.13 |
+| 8,200 / 8,200 | 1103189712 | 65.6% (26,749) | left* | 65.8% (26,848) | right | +0.24 ± 0.21 |
+| 8,600 / 8,600 | 2469936583 | 66.2% (26,990) | right | 65.8% (26,856) | right | −0.33 ± 0.15 |
+| **mean of four** | | **65.2%** (26,612) | | **65.6%** (26,768) | | **+0.38** ± 0.36 over seeds |
+| 23,800 / 23,400 | 1717972484 | [65.8% (26,834)](models/onephase-1717972484-23800.bin) | left | [66.6% (27,161)](models/onephase-falling-1717972484-23400.bin) | right | +0.80 ± 0.15 |
+| 23,800 / 23,400 | 2469936583 | [67.4% (27,514)](models/onephase-2469936583-23800.bin) | right | [67.3% (27,457)](models/onephase-falling-2469936583-23400.bin) | right | −0.14 ± 0.13 |
+| **mean of two** | | **66.6%** (27,174) | | **66.9%** (27,309) | | **+0.33** ± 0.11 (race luck) |
 
-![Constant against falling rates, by seed](results/falling/falling-rate-v1.png)
+\* Read from the same seed's later copies, at 16,000 and 16,200 updates.
 
-- **The falling runs land closer together.** At about 8,400 updates they span 184 points and the constant ones 865. That was noticed afterwards, on four seeds, so treat it as a hint.
-- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 192 ± 61. The falling pair averages 27,383, which is 333 ± 73 above run 1 of the generator and level with the first student (−64 ± 72). The constant pair averages 27,190. No single network clearly passes the student; the best two are 66 ± 83 and 62 ± 82 above it.
-- **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 339 ± 66 and 287 ± 63.
-- **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 214 to 516 points; the fourth is level.
+![Constant against falling rates, by seed](results/falling/falling-rate-v2.png)
+
+- **Side and schedule moved together.** All four falling runs settled on a right well; three of the four constant ones settled on a left well. Falling is ahead exactly where the sides differ, and behind on the only seed where both are right. A [right well](#left-and-right-wells) may score better, a falling rate may help, or the seeds may just differ. A fair test needs pairs on the same side, or many more seeds.
+- **The falling runs land closer together:** 0.45 points of max from lowest to highest, against 2.12 for the constant ones. That was noticed afterwards, and may also come from the sides.
+- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 0.47 ± 0.15. The falling pair averages 67.1% of max (27,383), which is 0.82 ± 0.18 above run 1 of the generator and level with the first student (−0.16 ± 0.18). The constant pair averages 66.6% (27,190). No single network clearly passes the student; the best two are 0.16 ± 0.20 and 0.15 ± 0.20 above it.
+- **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 0.83 ± 0.16 and 0.70 ± 0.15.
+- **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 0.52 to 1.26; the fourth is level.
 - **Clocks.** The longer falling runs followed time, not updates, and the machine slowed to about half speed after 5,400 to 5,600 updates. Their rate therefore fell faster per update from there than an even cosine. Both kinds took about 4.2 core-hours. The shorter ones followed updates. Compare updates, not hours, with other runs.
 - The constant scores for seeds 642556484 and 1103189712 are from [the runs for hours](results/deep/races.csv).
 

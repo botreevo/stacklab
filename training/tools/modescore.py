@@ -12,7 +12,7 @@ import csv, json, math, sys
 from pathlib import Path
 import numpy as np
 src, out = Path(sys.argv[1]), sys.argv[2]; known = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}
-rng = np.random.default_rng(1); LEVELS = [1, 10, 100, 1000]
+rng = np.random.default_rng(1); LEVELS = [1, 3, 10, 30, 100, 300, 1000]
 pool, life, tet = {}, {}, {}
 for f in sorted(src.glob('*.csv')):
     rows = list(csv.DictReader(open(f)))
@@ -63,6 +63,10 @@ GRID = np.exp(np.arange(math.log(.05), math.log(3e6), .02))
 def loglik(x, n, E, k, how, s): # x: totals, best first. s: average total at this difficulty
     top = x[:k]; j = len(top); full = j >= n; cut = 0 if full else top[-1]
     if how == 'games': return -j * np.log(s) - top.sum() / s + (0 if full else (n - j) * np.log(-np.expm1(-np.maximum(cut, .5) / s)))
+    if how == 'other Tetrises': # E less the top games'. With no other play it's the plain average, as it should be
+        # the rest are games shorter than CUT, so there are about REST over the average of those of them
+        rest, c = E - top.sum(), max(cut, .5) / s; others = rest / (s * (1 - c / np.expm1(np.minimum(c, 500))))
+        return -j * np.log(s) - top.sum() / s + sum(np.log1p(others / i) for i in range(1, j + 1)) + (0 if full else others * np.log(-np.expm1(-c)))
     E = max(E, .5); return j * np.log(E / s**2) - top.sum() / s - E / s * np.exp(-cut / s)
 def strength(sets, k, how): # sets: (multiplier, totals) for each difficulty played
     L = np.zeros(len(GRID))
@@ -75,10 +79,10 @@ def deal(p, plan, careless, flatly): # careless: this player's games for 2 in 3
         q = near(p, flat[m]); x = rng.choice(pool[p, q], n)
         if careless:
             c = rng.choice(pool[careless, near(careless, flat[m])], n); x[max(1, round(n / 3)):] = c[max(1, round(n / 3)):] # exactly 1 in 3 is serious
-        sets.append((m if flatly else truth[p] / tet[p, q], x))
+        real = truth[p] / tet[p, q]; sets.append((m * real / worth(p, flat[m]) if flatly else real, x)) # as if played at exactly that strength
     return sets
 have = [m for m in flat]; rows = []; WEAKEST = next((p for p in HUMAN if '10%' in p), HUMAN[0])
-MIXES = {'x1 only': [1], 'x10 only': [10], 'x100 only': [100], 'x1 and x10': [1, 10], 'x1 to x100': [1, 10, 100], 'x10 to x1000': [10, 100, 1000]}
+MIXES = {'x1 only': [1], 'x10 only': [10], 'x100 only': [100], 'x1 and x10': [1, 10], 'x1 to x10': [1, 3, 10], 'x1 to x30': [1, 3, 10, 30], 'x3 to x30': [3, 10, 30], 'x1, x10, x100': [1, 10, 100], 'x10, x100, x1000': [10, 100, 1000]}
 for mix, ms in MIXES.items():
     if any(m not in flat for m in ms): continue
     for n in (5, 20, 100):
@@ -90,7 +94,7 @@ for mix, ms in MIXES.items():
                     if any((p, near(p, flat[m])) not in tet or tet[p, near(p, flat[m])] < 1 for m in ms) or careless and truth[p] < 5 * truth[careless]: continue
                     for _ in range(60):
                         sets = deal(p, plan, careless, flatly)
-                        for how in ('games', 'tetrises'):
+                        for how in ('games', 'tetrises', 'other Tetrises'):
                             for k in (1, 3, 5, 10): est.setdefault((how, k), []).append(strength(sets, k, how) / truth[p])
                         total = sum(m * x.sum() for m, x in sets); est.setdefault(('every game', ''), []).append(max(total, .5) / n / truth[p])
                 for (how, k), v in est.items():
@@ -98,12 +102,14 @@ for mix, ms in MIXES.items():
 save('estimate', ['difficulties', 'games', 'multipliers', 'player', 'play_measured_by', 'top', 'typical_ratio', 'typical_error_factor', 'within_90pct'], rows)
 # Can a new game that makes the top K lower the estimate? And how far do ordinary bad games pull it down?
 rows = []
-for how in ('games', 'tetrises'):
+for how in ('games', 'tetrises', 'other Tetrises'):
     for k in (1, 3, 5, 10):
-        enter, other = [], []
-        for t in range(120):
-            p = HUMAN[t % len(HUMAN)]; x = rng.choice(pool[p, 0.], 30); a = strength([(1, x[:3])], k, how)
-            for n in range(4, 31):
-                b = strength([(1, x[:n])], k, how); (enter if x[n - 1] >= np.sort(x[:n])[::-1][:k][-1] else other).append(b / a); a = b
-        rows.append([how, k, len(enter), R(np.mean(np.array(enter) < .99)), R(min(enter)), R(np.median(enter)), R(np.median(other)) if other else ''])
-save('monotone', ['play_measured_by', 'top', 'games_entering_top', 'share_lowering_over_1pct', 'worst_ratio', 'median_ratio_entering', 'median_ratio_other'], rows)
+        moves = {'new best': [], 'enters top': [], 'misses top': []}
+        for t in range(240):
+            p = HUMAN[t % len(HUMAN)]; x = rng.choice(pool[p, 0.], 40); a = strength([(1, x[:10])], k, how)
+            for n in range(11, 41): # from 11 games on, so that every K has games outside it
+                b = strength([(1, x[:n])], k, how); old = np.sort(x[:n - 1])[::-1]; new = x[n - 1]
+                moves['new best' if new > old[0] else 'enters top' if new > old[k - 1] else 'misses top'].append(b / a); a = b
+        for kind, v in moves.items():
+            if v: v = np.array(v); rows.append([how, k, kind, len(v), R(np.mean(v < .95)), R(np.quantile(v, .05)), R(v.min()), R(np.median(v))])
+save('new-game', ['play_measured_by', 'top', 'new_game', 'cases', 'share_lowering_over_5pct', 'ratio_5th_pct', 'worst_ratio', 'median_ratio'], rows)

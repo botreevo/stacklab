@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 out, tools, judge = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:5]
 GAMES, PIECES, WORKERS = (int(x) for x in (sys.argv[5:] + ['400', '3000000', '2'][len(sys.argv) - 5:]))
-M = Path('models'); WEAK = tools / '../weak'; ALL = [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, .99]; HARD = ALL[3:]
+M = Path('models'); ALL = [0, .1, .15, .2, .25, .3, .4, .5, .6, .7, .8, .9, .99]; HARD = [s for s in ALL if s >= .3]
 z = lambda e: ('zen100', M / 'zen-countdown-100.bin', {'LAPSE': e}, ALL)
 PLAYERS = {'points 100, 10% slips': z('.1'), 'points 100, 3% slips': z('.03'), 'points 100, 1% slips': z('.01'), 'points 100': z('0'),
   'points 500': ('zen500', M / 'zen-countdown-500.bin', {}, ALL),
@@ -21,8 +21,6 @@ PLAYERS = {'points 100, 10% slips': z('.1'), 'points 100, 3% slips': z('.03'), '
   'price 1e7': ('bothrc', M / 'both-rc-1e7.bin', {'PRICE': '1e7'}, HARD),
   'price 3e7': ('bothrc', M / 'both-rc-3e7.bin', {'PRICE': '3e7'}, HARD),
   'price 3e7 + look-ahead': ('bothrc', M / 'both-rc-3e7.bin', {'PRICE': '3e7', 'SEARCH': '3', 'SEARCH_ABOVE': '-10'}, HARD)}
-for m in sorted(WEAK.glob('model-5-*.bin'), key=lambda p: int(p.stem.split('-')[2])):
-    PLAYERS[f"early training {m.stem.split('-')[2]}s"] = ('both', m, {'PRICE': '1e6'}, ALL)
 if os.environ.get('ONLY'): PLAYERS = {k: v for k, v in PLAYERS.items() if os.environ['ONLY'] in k}
 out.mkdir(exist_ok=True); done = {}
 for f in out.glob('*.csv'):

@@ -70,8 +70,7 @@ def load(name, length):
     return out
 # Races already in results/, checked to be these players: the 1,000-piece ones repeat exactly for the student.
 TAKE = [('long-races.csv', dict(player=p), n) for p, n in (('generator-greedy', '27K greedy'), ('generator-adaptive-0.01', '27K adaptive .01'),
-        ('student-greedy', 'student greedy'), ('student-adaptive-0.01', 'student dial .01'),
-        ('horizon-500-seed1-adaptive-0.01', 'student h500 s1 dial .01'), ('horizon-500-seed2-adaptive-0.01', 'student h500 s2 dial .01'))]
+        ('student-greedy', 'student greedy'))]  # not the Zen searches there: played before 00101f7, their pruner was told one line was left
 TAKE += [('student-horizon-500.csv', dict(horizon='500', seed=str(s), updates='20596', planning_horizon='500'), f'student h500 s{s} greedy') for s in (1, 2)]
 def take():
     for file, want, name in TAKE:
@@ -103,24 +102,29 @@ def idle(name, length):
     return round(base + (us - base) * here / there) if here and there else None
 def mean(v): return st.mean(v), st.stdev(v) / math.sqrt(len(v))
 def table(target):
+    global RACES
+    rows = rank('ok'); keep = RACES
+    if os.environ.get('SPOILED'): RACES = Path(os.environ['SPOILED']); rows += rank('INVALID: pruner bug, fixed in 00101f7'); RACES = keep
+    rows.sort(key=lambda r: (r['length'], r['status'] != 'ok', -r['points']))
+    with open(target, 'w', newline='') as f:
+        w = csv.DictWriter(f, rows[0], lineterminator='\n'); w.writeheader(); w.writerows(rows)
+    for r in rows: print(f"{r['length']:>6} {r['player']:26} {r['races']:5} {r['points']:>9} ± {r['se']:<8} tet {r['tetris_rate_pct']:5} top {r['topped_pct']:5} dpm {r['deaths_per_million_before_last_50']:6} us {r['us_per_move']:5} vs best {r['minus_best']} ± {r['minus_best_se']}{'' if r['status'] == 'ok' else ' INVALID'}")
+def rank(status): # one row per player and length in RACES. Rows that aren't ok are compared with nothing
     rows = []; f = lambda x, d: '' if x == '' else round(x, d)
     for length in sorted({int(p.name) for n in PLAYERS if n not in CHECKS for p in (RACES / slug(n)).glob('*')}):
         got = {n: r for n in PLAYERS if n not in CHECKS and len(r := load(n, length)) > 1}
-        best = max(got, key=lambda n: st.mean(x[0] for x in got[n].values()))
+        best = max(got, key=lambda n: st.mean(x[0] for x in got[n].values()), default='')
         for n, r in got.items():
             v = list(r.values()); score, se = mean([x[0] for x in v]); k = len(v)
             lines, pieces, dead = (sum(x[i] for x in v) for i in (3, 4, 1)); rate = 4 * sum(x[2] for x in v) / lines
             spread = math.sqrt(k / (k - 1) * sum((4 * x[2] - rate * x[3]) ** 2 for x in v)) / lines
             early = sum(x[1] and x[4] <= length - 50 for x in v); lived = sum(min(x[4], length - 50) for x in v); top = dead / k
-            both = r.keys() & got[best].keys(); gap = mean([r[i][0] - got[best][i][0] for i in both]) if n != best and len(both) > 1 else ('', '')
-            rows.append(dict(length=length, player=n, planning_horizon=horizon(n, length), us_per_move=idle(n, length) or '', networks_per_move=f(networks(n, length) or '', 1), races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
+            both = r.keys() & got[best].keys(); gap = mean([r[i][0] - got[best][i][0] for i in both]) if status == 'ok' and n != best and len(both) > 1 else ('', '')
+            rows.append(dict(length=length, player=n, status=status, planning_horizon=horizon(n, length), us_per_move=idle(n, length) or '', networks_per_move=f(networks(n, length) or '', 1), races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
                 points=f(score, 1), se=f(se, 1), points_per_piece=f(score / length, 2), tetris_rate_pct=f(100 * rate, 2), tetris_rate_se=f(100 * spread, 2),
                 topped_pct=f(100 * top, 2), topped_se=f(100 * math.sqrt(top * (1 - top) / (k - 1)), 2), deaths_per_million_before_last_50=f(1e6 * early / lived, 1),
-                best_at_length=best, minus_best=f(gap[0], 1), minus_best_se=f(gap[1], 1), paired_races=len(both)))
-    rows.sort(key=lambda r: (r['length'], -r['points']))
-    with open(target, 'w', newline='') as f:
-        w = csv.DictWriter(f, rows[0], lineterminator='\n'); w.writeheader(); w.writerows(rows)
-    for r in rows: print(f"{r['length']:>6} {r['player']:26} {r['races']:5} {r['points']:>9} ± {r['se']:<8} tet {r['tetris_rate_pct']:5} top {r['topped_pct']:5} dpm {r['deaths_per_million_before_last_50']:6} vs best {r['minus_best']} ± {r['minus_best_se']}")
+                best_at_length=best if status == 'ok' else '', minus_best=f(gap[0], 1), minus_best_se=f(gap[1], 1), paired_races=len(both)))
+    return rows
 
 if __name__ == '__main__':
     if sys.argv[1] == 'take': take(); sys.exit()

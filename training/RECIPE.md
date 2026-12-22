@@ -195,6 +195,18 @@ The error is the spread between the four seeds. For each arm, on the mean differ
 
 If both are level, B is the recipe. If only one is, that one is. Both means are reported whatever they say. With four seeds the error is likely to be about 0.3, so "level" will mean no loss was seen, not that there is none.
 
+**Arm A is unresolved: −0.32 ± 0.19 points of max on the NES score, over four seeds.** That is below −0.25, but less than twice its error below zero. In Tetrises a race, now the main measure, it is −0.13 ± 0.07, about 20.55 against 20.68. The rule asks for four more seeds.
+
+| Seed | NES score, of max | Against unchanged | Tetrises a race | Against unchanged | Topped out | Unchanged |
+|---|---:|---:|---:|---:|---:|---:|
+| 642556484 | 66.0% | −0.76 ± 0.16 | 20.55 | −0.29 ± 0.06 | 15.1% | 11.8% |
+| 1103189712 | 66.5% | −0.01 ± 0.15 | 20.78 | −0.00 ± 0.06 | 15.2% | 20.3% |
+| 3626284108 | 66.0% | +0.02 ± 0.15 | 20.49 | −0.01 ± 0.06 | 18.4% | 20.1% |
+| 1285976916 | 65.6% | −0.51 ± 0.16 | 20.38 | −0.20 ± 0.06 | 15.7% | 16.8% |
+| **mean** | | **−0.32 ± 0.19** | | **−0.13 ± 0.07** | | |
+
+Against the runs without the survival output, which still have the residual layer, it is −0.02 ± 0.24. So nothing here suggests that the residual layer is what costs. That comparison wasn't part of the rule. [Every race](results/ablations/steered-races.csv).
+
 ### The finish: a running average beats it
 
 **Averaging the network over about the last 1,000 updates beats the decayed finish at the same number of updates, on both seeds and at both lengths,** by 0.29 and 0.74 points of max. Reaching back 3,000 is much worse on one seed. A copy was kept every 40 updates of the constant-rate runs from 2,400 on, and the averages were worked out afterwards, so training was untouched. Both time constants and both lengths were fixed before any race. 8,192 paired greedy races each, blocks 0–31; ± is race luck only.

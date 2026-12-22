@@ -8,6 +8,7 @@
 // come from the student as it learns. OWN=0 leaves its boards out (half of them); OWN=net.bin takes them from the
 // play of that finished network instead. OWN=0 without FROZEN gives fresh boards from the teacher alone.
 // DUMP=file also writes every decision trained on, for fit.py, and the starting weights to init.bin.
+// SAVE=n (not with FROZEN or DUMP) keeps everything in OUT_DIR/fit.save every n steps, and goes on from it if it's there: the same result as without a stop.
 // KEEP=1 learns from every landing instead of a random share of the poor ones, so that fit.py can match it.
 #include "../src/zen.c"
 // One decision as in frozen_read.c. Labels are rounded to what the file holds, so that fit.py learns from the same ones.
@@ -60,7 +61,12 @@ int main(int argc,char **argv){
  static Slot slot[Slots]; Pieces g={seed*7919u+17}; double t0=now(),lc=0,ll=0,lr=0; long count=0;
   for(int i=0;i<Slots;i++) slot[i]=(Slot){.n=1+(int)(uniform(&g)*RACE_H),.p={seed*100003u+7*i+1},.by=i%players};
   static Net grad; static Table dt; static Cache c[200];
-  for(int step=1-gather;step<=steps;step++){
+  int every=getenv("SAVE")?atoi(getenv("SAVE")):0,from=1-gather; char save[512],part[520]; snprintf(save,sizeof save,"%s/fit.save",argv[4]); snprintf(part,sizeof part,"%s.tmp",save);
+  assert(!every||(!frozen&&!out)); double before=0; FILE *kept=every?fopen(save,"rb"):0;
+  if(kept){ int head[3]; assert(fread(head,sizeof head,1,kept)==1&&head[1]==(int)seed&&head[2]==steps&&fread(&s,sizeof s,1,kept)==1&&fread(slot,sizeof slot,1,kept)==1&&
+    fread(&lc,8,1,kept)==1&&fread(&ll,8,1,kept)==1&&fread(&lr,8,1,kept)==1&&fread(&count,sizeof count,1,kept)==1&&fread(&before,8,1,kept)==1&&fgetc(kept)==EOF);
+    fclose(kept); from=head[0]+1; t0-=before; build(&s.net,&online); }
+  for(int step=from;step<=steps;step++){
     memset(&grad,0,sizeof grad); memset(&dt,0,sizeof dt);
     for(int j=0;j<Decisions;j++){
       long at=(long)(step+gather-!!gather)*Decisions; int store=step<=0; if(store&&at+j>=frozen) break;
@@ -96,6 +102,8 @@ int main(int argc,char **argv){
     learningRate=.002f*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));
     update(&grad);
     if(step%(steps/10)==0){ printf("step %d %.0fs centred %.1f level %.1f regret %.2f\n",step,now()-t0,1000*sqrt(lc/count),1000*sqrt(ll/count),1000*lr/count); fflush(stdout); lc=ll=lr=count=0; }
+    if(every&&step%every==0){ int head[3]={step,(int)seed,steps}; before=now()-t0; FILE *f=fopen(part,"wb"); assert(f&&fwrite(head,sizeof head,1,f)==1&&fwrite(&s,sizeof s,1,f)==1&&fwrite(slot,sizeof slot,1,f)==1&&
+      fwrite(&lc,8,1,f)==1&&fwrite(&ll,8,1,f)==1&&fwrite(&lr,8,1,f)==1&&fwrite(&count,sizeof count,1,f)==1&&fwrite(&before,8,1,f)==1&&!fclose(f)&&!rename(part,save)); }
   }
   if(out) assert(!fclose(out));
   s.target=s.net; build(&s.target,&slow); char name[512]; FILE *f; int rounds=0;

@@ -27,7 +27,7 @@ typedef struct {float points,risk;} Pair; // points in thousands, risk as a log
 static double price;
 #if DIAL
 // One network for every price: see DIAL in net.h. A board is judged at its own setting's price.
-#define PRICE_OF(b) ((b)->horizon==1?price:dialPrice[(b)->horizon])
+#define PRICE_OF(b) ((b)->horizon==1?price:(b)->horizon>DIAL+1?0:dialPrice[(b)->horizon])
 static void setPrice(double x){price=x;dialInputs(x,basis[1]);}
 #else
 #define PRICE_OF(b) price
@@ -65,7 +65,7 @@ enum {Last=H};
 #ifndef REBORN
 #define REBORN 0
 #endif
-static float reborn[CAP+1+DIAL]; // for each setting of the dial, or at 1 without one, in thousands of points. The
+static float reborn[CAP+1+DIAL+CLOCKED]; // for each setting of the dial, or at 1 without one, in thousands of points. The
 // next life's own death is left out. That is small when lives are much longer than the look-ahead, and its price times a
 // forecast that is still wrong can be enormous, which made training blow up.
 static void refresh(void){
@@ -87,6 +87,15 @@ static Pair pick(const Board *b,int piece,const Net *net,const Table *table,cons
  if(best<0){*out=*b;out->finished=1;kept.points=reborn[b->horizon];return kept;}
  *out=c[best];return kept;
 }
+#if CLOCKED
+// The best landing with n pieces left after it, on the clock: points only, and nothing after a death or the last piece.
+static Pair clockPick(Board b,int piece,int n,Board *out){
+ if(n){b.horizon=DIAL+1+n;Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);return pick(&b,piece,&s.target,&slow,&base,out);}
+ Board c[MAXC];int m=choices(&b,piece,c),best=0;if(!m){*out=b;out->finished=1;return (Pair){0,0};}
+ for(int i=1;i<m;i++)if(c[i].score>c[best].score)best=i;
+ *out=c[best];return (Pair){(c[best].score-b.score)*.001f,0};
+}
+#endif
 // As in live.c, SEARCH=k judges the k best landings again one piece ahead, by the average over the next piece
 // of the best reply. SEARCH_ABOVE=x does so only when the best landing's log risk is above x.
 static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *out){
@@ -125,6 +134,13 @@ static void collectBoth(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
+#if CLOCKED
+  if(b.horizon>DIAL+1){
+   Board to[7];double sum=0;for(int p=0;p<7;p++){sum+=clockPick(b,p,b.horizon-DIAL-2,to+p).points;reward+=(to[p].score-b.score)/7.;}
+   buf[i].b=b;buf[i].weight=1;buf[i].y=sum/7;buf[i].alive=0;heightSum+=maxHeight(&b);
+   int piece=nextPiece(&stream[j]);live[j]=follow(b,to[piece],piece,j,0);continue;
+  }
+#endif
   Board next[7];double q=0,r=0,bad[7],odds[7]; // odds: 7 times each piece's chance
   for(int p=0;p<7;p++)odds[p]=1;
   if(dealerRisks){dealerRisks(b.rows,bad);tilted(bad,strength,odds);for(int p=0;p<7;p++)odds[p]*=7;}
@@ -140,7 +156,7 @@ static void learnBoth(void){
   for(int i=0;i<N;i+=100){
    Table dt={0};Net g={0};
    for(int j=i;j<i+100;j++){
-    Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
+    Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=e->b.horizon>DIAL+1&&DIAL?0:logit(&s.net,&c)-e->alive;
     if(!epoch){pointsError+=a*a;riskError+=d*d;}
     backBoth(&c,e->weight*a,e->weight*riskSlope(d),&g,&dt,&e->b);
    }
@@ -238,6 +254,7 @@ static void playBoth(char **argv){
 // piece: with n pieces left and the Tetris rate r the dial plays at that worth, n r / 10. FIXED=1 does it once, at the start.
 // HAND=n:PLAN:MODEL gives the last n pieces to a race network, shown min(pieces left, PLAN) on its clock (CLOCK=340's
 // scale). HAND_TURNED=1 turns the board round first, for a network whose well is on the other side.
+// With CLOCKED the last CLOCKFROM pieces (all it was trained on, if not given) go by the network's own clock instead.
 static double rateAt[200][2];static int rateCount;
 static void readRates(const char *path){
  FILE *f=fopen(path,"r");assert(f);char line[300];assert(fgets(line,sizeof line,f)&&!strncmp(line,"value_of_life,seed,pieces,deaths,tetrises,rate_pct",50));
@@ -270,6 +287,9 @@ static void raceBoth(char **argv){
  if(getenv("RACES"))assert(sscanf(getenv("RACES"),"%d-%d",&from,&to)==2&&from>=0&&to<256);
  double scale=getenv("MOVE")?atof(getenv("MOVE")):0,given=price;int fixed=getenv("FIXED")&&atoi(getenv("FIXED")),hand=0,plan=0,turn=getenv("HAND_TURNED")&&atoi(getenv("HAND_TURNED"));
  if(scale)readRates(getenv("RATES"));
+#if CLOCKED
+ int clocked=getenv("CLOCKFROM")?atoi(getenv("CLOCKFROM")):CLOCKED;assert(clocked<=CLOCKED);
+#endif
 #if SPATIAL && !COLUMNS
  if(getenv("HAND")){
   char path[500];assert(sscanf(getenv("HAND"),"%d:%d:%499s",&hand,&plan,path)==3);
@@ -285,6 +305,9 @@ static void raceBoth(char **argv){
   while(left>0&&!topped){
    Board a;b.horizon=1;int piece=nextPiece(&r);moves++;
 #if SPATIAL && !COLUMNS
+#if CLOCKED
+   if(left<=clocked){left--;clockPick(b,piece,left,&a);}else
+#endif
    if(left<=hand){
     static const int other[7]={0,1,3,2,5,4,6};
     if(!handed){handed=1;if(turn)b=flipped(b);}

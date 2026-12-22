@@ -80,14 +80,24 @@ typedef struct {uint16_t rows[20];
 #endif
 } Rows;
 typedef struct {Rows at[Trail];int age;} Path;
+static int bankStreams;
 #if DIAL
 #ifndef DIAL_TURN // pieces a training game spends at one setting, on average, unless it dies first
 #define DIAL_TURN 300
 #endif
 static Pieces dialLuck;static int dialDraw(void){return 2+(int)(uniform(&dialLuck)*DIAL);}
+#if CLOCKED
+// A third of the ordinary streams carry a clock. It runs from CLOCKED down to 1 and starts again on the same board, which
+// a race's end never empties. After a death it goes on with another stream's board.
+static int onClock(int j){return j>=bankStreams&&j%3==0;}
+static int firstSetting(int j){return onClock(j)?DIAL+2+(int)(uniform(&dialLuck)*CLOCKED):dialDraw();}
+#else
+#define onClock(j) 0
+#define firstSetting(j) dialDraw()
+#endif
 #endif
 static struct {Rows board[Shelves][Room];int filled[Shelves];Path path[Streams+Hunters];Board hunter[Hunters];Pieces luck;long hunted;} bank;
-static int bankStreams,bankOwn,bankLive=300,hunts=100;static double bankSafe=-12,huntWorst=.2;static long bankDeaths,bankStarts;
+static int bankOwn,bankLive=300,hunts=100;static double bankSafe=-12,huntWorst=.2;static long bankDeaths,bankStarts;
 static Board unpack(const Rows *r){Board b={0};for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(r->rows[i]>>(9-j)&1)flip(&b,i,j);b.horizon=1;
 #if DIAL
  b.horizon=r->dial;
@@ -172,7 +182,8 @@ static Board follow(Board b,Board a,int piece,int j,double target){
   deaths++;int donor=bankStreams+(int)(uniform(&donors)*(Streams-bankStreams-1));donor+=donor>=j;a=live[donor];
  }
 #if DIAL
- if(turned||uniform(&dialLuck)*DIAL_TURN<1)a.horizon=dialDraw();
+ if(onClock(j))a.horizon=b.horizon>DIAL+2?b.horizon-1:DIAL+1+CLOCKED;
+ else if(turned||uniform(&dialLuck)*DIAL_TURN<1)a.horizon=dialDraw();
 #endif
  (void)turned;
  a.score=a.linesCleared=a.tetrises=0;return a;

@@ -21,7 +21,7 @@
 #ifndef HEADINIT
 #define HEADINIT .1f
 #endif
-enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+16, Columns=C?10:0 };
+enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+INPUTS, Columns=C?10:0 };
 typedef struct {
  float kernel[Bits+1][H],conv[DEEP][9*H+1][H],rows[10*H+1][R],cols[18*H+1][C],dense[F][D],residual[D+1][D],out[D+1],win[D+1];
 } Net;
@@ -39,7 +39,7 @@ static Table online,slow;
 #ifndef CLOCK
 #define CLOCK CAP
 #endif
-static float basis[CAP+1+DIAL][16];
+static float basis[CAP+1+DIAL+CLOCKED][INPUTS];
 static float logit(const Net *net,const Cache *c){
  float z=net->win[D];
  for(int j=0;j<D;j++)z+=net->win[j]*c->sum[j];
@@ -277,7 +277,7 @@ static const float *colShare(const Board *b,const Net *net,int x){
 }
 static float cached(const Board *b,const Net *net,Cache *c){
  if(b->finished)return 0;
- float h[D]={0};mul(16,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),h);
+ float h[D]={0};mul(INPUTS,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),h);
  for(int y=0;y<18;y++){const float *t=rowShare(b,net,y);
 #pragma omp simd
   for(int j=0;j<D;j++)h[j]+=t[j];}

@@ -3,14 +3,20 @@ usage: score.py RUN... (RUN is a tag such as position-1-all, or baseline-38)"""
 import json, sys
 from fitted import *
 
+class Mean:
+    def __init__(s, nets): s.nets = nets
+    def infer(s, boards): return sum(n.infer(boards) for n in s.nets) / len(s.nets)
+
 def chain(run, depth=4):
     if run.startswith('baseline'):
         from baseline import load
         return [None] + [load(here.parent / f"models/{run.split('-')[1]}.bin", n) for n in range(1, depth + 1)]
+    if run.startswith('double') and run[-1] not in 'ab':  # both networks, averaged
+        both = list(zip(chain(run + '-a', depth)[1:], chain(run + '-b', depth)[1:])); return [None] + [Mean(x) for x in both]
     nets = [None]
     for n in range(1, depth + 1):
         if not (D / f'{run}-{n}.pt').exists(): break
-        net = NETS[run.split('-')[0]](); net.load_state_dict(torch.load(D / f'{run}-{n}.pt')); nets.append(net)
+        net = (Position if run.startswith('double') else NETS[run.split('-')[0]])(); net.load_state_dict(torch.load(D / f'{run}-{n}.pt')); nets.append(net)
     return nets
 
 def search(nets, boards, n, k):

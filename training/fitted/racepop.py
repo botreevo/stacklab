@@ -1,11 +1,13 @@
 """Training boards from the student's own races, on streams the benchmark does not use, for fitted.py --data race.npz.
+usage: racepop.py [K]     a second, separate set, race1.npz, for double.py
 Two thirds have at most 60 pieces left, the rest any number. Disrupted boards had 1-4 random placements, then 0-6 by the student."""
 from play import *
+import sys
 
 if __name__ == '__main__':
-    rng = np.random.default_rng(3); S = student(); races = 1200; L = 340
+    tag = int(sys.argv[1]) if len(sys.argv) > 1 else 0; rng = np.random.default_rng(3 + tag); S = student(); races = 1200; L = 340
     p = np.empty((races, L), np.uint8)
-    for i in range(races): S.lib.pieces(880000000 + i, L, ptr(p[i:i + 1]))
+    for i in range(races): S.lib.pieces(880000000 + 100000 * tag + i, L, ptr(p[i:i + 1]))
     b = np.zeros((races, 15), np.uint16); total = np.zeros(races); dead = np.zeros(races, bool); late, early, left = [], [], []
     for t in range(L):
         on = ~dead & (b.any(1))
@@ -28,4 +30,4 @@ if __name__ == '__main__':
     disrupted = d[~dead]; disrupted = disrupted[rng.permutation(len(disrupted))]
     fill = lambda b: np.array([bin(int.from_bytes(x.tobytes(), 'little')).count('1') for x in b[:2000]]).mean()
     print('normal', normal.shape, fill(normal), 'disrupted', disrupted.shape, fill(disrupted))
-    np.savez(D / 'race.npz', normal=normal, disrupted=disrupted)
+    np.savez(D / (f'race{tag}.npz' if tag else 'race.npz'), normal=normal, disrupted=disrupted)

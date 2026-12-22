@@ -52,7 +52,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  // The NES's pace: the default, for games saved before it too, and as fast as its frames say. The estimate says how long a game would last at it.
  const nes=async()=>{
   const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true});assert.equal(await p.textContent('#speedOut'),'NES level 29');
-  assert.equal(await p.textContent('#estimate'),'About 1.3 million quads a game, about 200 days at NES level 29 speed, estimated');
+  assert.equal(await p.textContent('#estimate'),'About 1.3 million Tetrises a game, about 200 days at NES level 29 speed, estimated');
   const said=await p.evaluate(()=>[20,30,18,19].map(v=>{$('target').value=v;$('target').oninput();return $('estimate').textContent}));console.log(said.join('\n'));assert(said[0].includes('about 4.7 years')&&!said[2].includes('NES')&&said[3].includes('years'));
   const r=await p.evaluate(async()=>{$('target').value=40;$('target').oninput();toggle();while(game.pieces<3)await frame();const t=performance.now(),n=game.pieces;let f=0,seen=n;while(game.pieces<n+20){if(game.pieces>seen){seen=game.pieces;f+=frames(last)}await frame()}f+=frames(last);const took=(performance.now()-t)/1000;toggle();while(busy)await frame();return{took,due:f/FPS}});
   console.log('20 pieces took',r.took.toFixed(2),'s, due',r.due.toFixed(2));assert(Math.abs(r.took/r.due-1)<.06);

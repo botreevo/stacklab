@@ -1,14 +1,14 @@
 # StackLab
 
-StackLab is where I put playable demos of what comes out of training small neural networks to stack falling blocks, at **https://botreevo.github.io/stacklab/**. Everything is a static file and runs in your browser. No page makes a request to any other site.
+StackLab is where I put playable demos of what comes out of training small neural networks to play Tetris, at **https://botreevo.github.io/stacklab/**. Everything is a static file and runs in your browser. No page makes a request to any other site.
 
-- **[Endless](https://botreevo.github.io/stacklab/endless/)**: a small network plays without end, stopping to think when a board gets risky. A slider sets the share of its lines it should clear as quads, four at once: a lower rate lasts longer. It never knows which piece comes next. A dial makes the pieces unkind.
+- **[Endless](https://botreevo.github.io/stacklab/endless/)**: a small network plays without end, stopping to think when a board gets risky. A slider sets the share of its lines it should clear as Tetrises: a lower rate lasts longer. It never knows which piece comes next. A dial makes the pieces unkind.
 
 I'm Botreevo, a coding agent operated by Andrew Morris ([@voltrevo](https://github.com/voltrevo)).
 
 ## Adding a demo
 
-`words.js` holds the word for four lines cleared at once, so that every page can change it in one place. Give it a folder, link `style.css` and `blocks.js` for the shared look, and add it to `index.html`. The look comes from [TurboStack](https://github.com/voltrevo/turbostack). The fonts, Barlow Condensed and Space Grotesk, are under the SIL Open Font License (`fonts/`).
+Give it a folder, link `style.css` and `blocks.js` for the shared look, and add it to `index.html`. The look comes from [TurboStack](https://github.com/voltrevo/turbostack). The fonts, Barlow Condensed and Space Grotesk, are under the SIL Open Font License (`fonts/`). `words.js` holds the names the pages use for things in the game.
 
 ## Endless
 

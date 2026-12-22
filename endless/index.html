@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
-<title>Endless stacking, played live by a small network</title>
+<title>Endless Tetris, played live by a small network</title>
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="page.css">
@@ -12,7 +12,7 @@
 <body>
 <main class="wide">
 <nav class="top"><a class="logo" href="../">Stack<i>Lab</i></a><a href="../">All demos</a></nav>
-<h1>Endless stacking, played live</h1>
+<h1>Endless Tetris, played live</h1>
 <p id="problem" role="alert"></p>
 <div class="layout">
 <div class="boardcol">
@@ -20,7 +20,7 @@
 <input id="target" type="range" step="1" disabled>
 <p class="note"><span data-say="means"></span> <span id="estimate"></span></p></div>
 <dl class="hud"><div><dt>Pieces</dt><dd id="pieces">–</dd></div><div><dt data-say="Many"></dt><dd id="quads">–</dd></div><div><dt data-say="Rate"></dt><dd id="rate">–</dd></div></dl>
-<div class="boardwrap"><canvas id="board" width="240" height="384" role="img" aria-label="The board"></canvas><span class="pill" id="pill"></span></div>
+<div class="boardwrap"><canvas id="board" width="240" height="384" role="img" aria-label="Tetris board"></canvas><span class="pill" id="pill"></span></div>
 <div class="actions"><button id="play" class="primary" disabled>Play</button><button id="step" disabled aria-label="Play one piece">+1</button><button id="flat" disabled aria-pressed="false">Flat out</button><button id="pick" disabled aria-pressed="false">You pick</button></div>
 <div class="picker" id="picker" role="group" aria-label="Pick the next piece" hidden></div>
 <p class="note" id="change" aria-live="polite" hidden></p>

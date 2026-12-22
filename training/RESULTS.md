@@ -1545,6 +1545,32 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 - Over 1,000 pieces no horizon-500 copy is clearly different from the reference.
 - **With adaptive search they are also our best players over 10,000 pieces:** see [long races](#long-races-1000-and-10000-pieces).
 
+**Slow averages of the horizon-500 students are no clear substitute for decay, except over 1,000 pieces.** Each seed ran another 6,000 updates at rate 0.0001, to 42,096 (seed 1) and 34,096 (seed 2), while the playing network was averaged every 40 updates over the last 1,000 or 3,000 updates or so. The decayed copy had 1,000 further updates from the same end state. Greedy, same races as above, % of max. [Every race](results/horizon-500-averages.csv).
+
+| Seed | Network | 340 pieces | 1,000 pieces | 10,000 pieces |
+|---:|---|---:|---:|---:|
+| 1 | average over 3,000 | 67.2 | 68.0 | 52.1 |
+| 1 | average over 1,000 | 67.6 | 68.1 | 51.7 |
+| 1 | decayed | 67.8 | 67.1 | 54.1 |
+| 1 | last | 67.0 | 66.7 | 53.4 |
+| 2 | average over 3,000 | 67.3 | 67.4 | 56.7 |
+| 2 | average over 1,000 | 67.0 | 67.3 | 52.9 |
+| 2 | decayed | 66.8 | 66.3 | 53.0 |
+| 2 | last | 66.5 | 65.9 | 51.0 |
+
+- **Over 1,000 pieces the average over 3,000 updates beats decay by +0.97 ± 0.28**, mean of the two seeds, and both seeds agree. At 340 it is −0.06 ± 0.29, and at 10,000 +0.78 ± 1.42, with the seeds on opposite sides (−2.1 ± 2.1 and +3.6 ± 1.9).
+- **No later copy is measurably better over 10,000 pieces than the decayed copies at 20,596** (56.7 and 55.4), so those remain the ones to play there.
+
+**Horizon 1,000 costs more in short races, and hasn't clearly beaten 500 in long ones.** One seed, from the same state as the horizon-500 runs, with `CAP=1000 CLOCK=340` and clocks spread over 1–1,000, scored at 20,596 updates with 1,000 of decay. Greedy, planning up to 1,000. [Every race](results/student-horizon-1000.csv).
+
+| Pieces | % of max | Against horizon 500, seed 1 | Against horizon 500, seed 2 | Against the student |
+|---:|---:|---:|---:|---:|
+| 340 | 64.7 | −1.70 ± 0.42 | −2.11 ± 0.41 | −2.74 ± 0.45 |
+| 1,000 | 65.3 | −1.00 ± 0.42 | −1.72 ± 0.38 | −1.28 ± 0.45 |
+| 10,000 | 57.6 | +0.93 ± 1.68 | +2.22 ± 1.85 | +6.23 ± 1.82 |
+
+Planning only 500 pieces ahead over 10,000 scores 54.3, or 3.3 ± 1.7 less.
+
 ### Rows and columns from random weights in one phase
 
 The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one, two and four hours it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
@@ -1697,7 +1723,7 @@ The best known player at each size, at 340 pieces without search, collected from
 
 Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
 
-**After 15,000 + 1,000 updates the first seed scores 67.2% of max, 1.07 ± 0.15 points ahead of today's network with the same seed and updates.** It is also 0.46 ± 0.15 ahead of the same seed's 4-hour copy, for about 3.3 times the core-hours. One seed so far. Each row is paired with today's network of the same seed:
+**After 15,000 + 1,000 updates both seeds are clearly ahead of today's network at equal updates, by 1.41 points on average,** at 67.2% and 67.5% of max. They are also ahead of the 4-hour copies, by 0.85 on average, for about 3.4 times the core-hours. Each row is paired with today's network of the same seed:
 
 | Five times the arithmetic | Updates | Score | Core-hours | Topped out | Equal updates | Today's after 2 hours (2.2) | 4 hours (4.2) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -1706,11 +1732,23 @@ Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,17
 | | **15,000 + 1,000** | **67.2% (27,399)** | 14.1 | 15.6% | **+1.07 ± 0.15** | +1.07 ± 0.15 | +0.46 ± 0.15 |
 | Seed 1103189712 | 2,400 + 1,000 | 65.0% (26,512) | 3.0 | 12.3% | +1.29 ± 0.15 | −0.73 ± 0.15 | −1.25 ± 0.15 |
 | | 7,200 + 1,000 | 66.4% (27,095) | 7.4 | 13.4% | +0.85 ± 0.16 | +0.70 ± 0.15 | +0.18 ± 0.15 |
+| | **15,000 + 1,000** | **67.5% (27,525)** | 14.3 | 13.2% | **+1.75 ± 0.15** | +1.75 ± 0.15 | +1.23 ± 0.15 |
 
-- **It's still improving, by 0.68 points from 7,200 to 15,000,** but the lead at equal updates isn't growing. Against the other seed's equal-update copy the 15,000 lead is 1.45 ± 0.15.
+- **It's still improving, by 0.68 and 1.05 points from 7,200 to 15,000.** The lead at equal updates averages 1.52, 1.08 and 1.41 points at the three marks, so it is holding, not growing.
 - **Nothing here compares equal core-hours past 4.** Today's network gained about 0.6 points between its 2-hour and 4-hour copies, and has no from-scratch copy of this recipe at 6 or 14 core-hours. So the last column favours the larger network at 7,200 and more so at 15,000.
-- **The 14.1 core-hours are too high.** Other jobs on the machine slowed some of these updates up to three times. At the undisturbed 0.67 s an update it would be about 12.
+- **The 14.1 and 14.3 core-hours are too high.** Other jobs on the machines slowed some of these updates up to three times. The second seed's leaves out about 20 minutes when it was paused, which its log and `paired.csv` count (15.6). At the undisturbed 0.67 s an update it would be about 12.
 - **Time per move is about 270 µs,** timed on four cores at once. The equal-time comparison is under [inside a search](#five-times-the-arithmetic-inside-a-search).
+
+**A slow average of the weights beats the decayed finish here too, by 0.61 ± 0.15 points,** and needs none of its 1,000 extra updates. Second seed at 15,000 updates, copies every 40 updates since 3,440, the same 8,192 races:
+
+| Finish | Score | Over the decayed copy | Topped out |
+|---|---:|---:|---:|
+| 1,000 updates of falling rate | 67.5% (27,525) | | 13.2% |
+| average over about 300 updates | 68.0% (27,749) | +0.55 ± 0.14 | 11.5% |
+| average over about 1,000 | **68.1% (27,773)** | +0.61 ± 0.15 | 14.4% |
+| average over about 3,000 | 67.5% (27,558) | +0.08 ± 0.15 | 18.2% |
+
+One seed, and the best of three lengths. 3,000 is too long while a network is still improving this fast. Compare averages with averages: today's network from scratch may gain as much. [Scores](results/five/averages.csv), `tools/five-averages.py`.
 
 The first seed's 2,400 copy against today's network at each length, in points:
 

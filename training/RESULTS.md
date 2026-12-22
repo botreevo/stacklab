@@ -4,7 +4,7 @@ The primary metrics are points per piece and total points in a race of fixed len
 
 ## Best player at 340 pieces, confirmed
 
-The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
+The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, [four hours of one simple recipe](#the-best-from-scratch-player) with the same kind of search, averages **30,049 ± 54**, 72 ± 62 below it.
 
 These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability. The Tetris rate is the share of all lines that went in Tetrises, pooled over the races, with standard errors of 0.1–0.2.
 
@@ -27,6 +27,29 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
 - Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The three marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). Three ahead was first timed over 30 races a round at 1,482, too low; over 80 races, two of each at once, it took 4,475 µs beside the student's 5/3 at 4,230 (1,626), which gives 1,720. [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
+
+### The best from-scratch player
+
+**About 4.2 core-hours of one-phase self-play from random weights, plus search, scores 30,049 ± 54.** That is 318 ± 63 above the generator's best player, whose network took about 22 core-hours, and 72 ± 62 below the student's. The network is [seed 642556484 of the one-phase recipe](#rows-and-columns-from-random-weights-in-one-phase) after 26,800 + 1,000 updates, [the weights](models/onephase-642556484-27800.bin). Settings were fixed from blocks 0–7, then run once on blocks 100–115, 4,096 races each ([every race](results/confirmation-340-onephase-search.csv)).
+
+| search | points | over the generator's 5/3 (29,732) | over the student's three ahead (30,121) | Tetrises | Tetris rate | topped out | network evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| adaptive, price 0.002, two ahead | 29,844 ± 54 | +112 ± 65 | −277 ± 62 | 23.34 | 72.1% | 5.1% | 298 |
+| adaptive, price 0.001, up to three ahead | 30,049 ± 54 | +318 ± 63 | −72 ± 62 | 23.53 | 72.6% | 5.1% | 767 |
+
+- **The third piece adds 206 ± 58 here,** for 2.6 times the evaluations. Development races had it at +16 ± 85.
+- **One seed.** It was chosen for being the better of two in greedy races. Four seeds of the recipe [spread by about 300 points](#rows-and-columns-from-random-weights-in-one-phase) without search; how they spread with it is not known.
+- **Time per move isn't measured well yet:** the machine's speed was swinging too much. The student's three-ahead player makes 833 evaluations a move in 1.7 ms, so about 1.6 ms for this one, and roughly 0.6 ms for two ahead.
+- **Its own pruner wasn't needed.** Best 3 with [its pruner](models/pruner/onephase-642556484-27800-medium.net) to 80% is +5 ± 127 against unpruned (512 races) and +126 ± 106 against run 1's pruner (1,024). The [two-ahead table](models/adaptive/onephase-642556484-27800-two-ahead.txt) is its own, the three-ahead one is the generator's. Both fits came from `tools/refit.sh`. [Pruner quality](results/onephase-pruner-screen.csv).
+
+Development, blocks 0–7, 2,048 races each ([every race](results/onephase-search-4h.csv)):
+
+| search | points | Tetris rate | topped out |
+|---|---:|---:|---:|
+| greedy | 27,062 ± 100 | 65.0% | 13.6% |
+| best 3 | 29,285 ± 78 | 70.4% | 8.1% |
+| adaptive 0.002, two ahead | 29,810 ± 79 | 71.9% | 4.9% |
+| adaptive 0.001, three ahead | 29,826 ± 82 | 72.0% | 5.1% |
 
 ### What topping out costs
 
@@ -431,6 +454,28 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
   At 0.001 it takes about 1.4 times S's time, and it missed the 150 points set beforehand as the bar for more races. The pruner isn't the cause: at best 3, pruned minus unpruned is +9 ± 62. [Every race](results/average-search.csv).
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
+
+## Fitting to frozen sets of decisions, pilot
+
+**A frozen set works, and it can be reused about eight times without a visible loss. The student's own boards aren't needed in it.** Today's shape (16/24/16/64) fitted to the average of the student and the generator, 20,000 steps of 64 decisions, two seeds. Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Points are means over both seeds.
+
+| boards | passes | points | seed 1, seed 2 | Tetris rate | topped out |
+|---|---:|---:|---:|---:|---:|
+| fresh, half from the network being fitted | 1 | 27,193 ± 75 | 27,297, 27,089 | 65.0% | 8.5% |
+| fresh, all from the average's play | 1 | 27,154 ± 77 | 27,266, 27,042 | 64.7% | 7.6% |
+| frozen, 1.28 million | 1 | 26,882 ± 76 | 26,931, 26,834 | 64.0% | 8.1% |
+| frozen, 640,000 | 2 | 26,997 ± 76 | 27,004, 26,990 | 64.5% | 7.6% |
+| frozen, 160,000 | 8 | 27,008 ± 76 | 27,117, 26,899 | 64.5% | 8.0% |
+| frozen, 40,000 | 32 | 26,840 ± 78 | 26,837, 26,843 | 64.0% | 8.4% |
+| 640,000, then as many from the first fit's play | 1 | 26,892 ± 79 | 26,980, 26,805 | 64.3% | 8.7% |
+
+- **Own boards add nothing clear:** +39 ± 82 fresh, and +10 ± 87 as a second frozen round. So one set, made once, will do.
+- **Reuse:** eight passes over 160,000 is +126 ± 85 against one pass over 1.28 million, so reuse isn't what limits these fits. 32 passes over 40,000 is −167 ± 86 against eight over 160,000.
+- **One pass over a frozen set still trails fresh boards, by 271 ± 85.** They use equally many decisions of the same kind, each once. What differs is the order: a fresh fit starts on near-empty boards and they fill up as it goes, while a frozen one meets full boards from the first step and is far behind at step 2,000 (51 points lost a decision against 12). Whether an easier start closes the gap is being tested.
+- The errors are over races, for these fits. Other seeds would add to them, and gaps near 100 points here may be luck between fits.
+- **Cost:** the average values a decision in 0.27 ms and 95 bytes, so a million take about 4.5 core-minutes and 95 MB. Search labels take about 4.9 ms and 169 bytes, or 80 core-minutes and 170 MB a million.
+
+[Every race](results/frozen/pilot-races.csv). Program: [`fitted/frozen.c`](fitted/frozen.c).
 
 ## Averaging the student's weights
 

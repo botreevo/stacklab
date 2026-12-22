@@ -2,12 +2,13 @@
 
 usage: python3 tools/modefrontier.py DIR OUT_PREFIX known.json [ORDINARY_DIR]
 
-DIR is from tools/modedesigns.py. known.json gives Tetrises a life in ordinary play for players who live too long to
+DIR is from tools/modedesigns.py. known.json gives [Tetrises, pieces] a life in ordinary play for players who live too long to
 measure here. ORDINARY_DIR, from tools/modegames.py, adds its games at strength 0 to the others' truth. New judges,
 designs and players are picked up from the files. HELD names players kept out of every fit.
 Writes OUT_PREFIX-cells.csv     each design, strength and player: Tetrises and pieces a life, what the setting is worth
                                 to them, pieces of play until an average is within 2 times (90% of the time, by luck
                                 alone), the same from the exact odds, and how unlike ordinary ones their deaths are
+       OUT_PREFIX-explains.csv  does a player's ordinary Tetrises or lifetime explain what a setting is worth to them?
        OUT_PREFIX-frontier.csv  each design and strength: the multiplier, pieces of play, and spread of score over
                                 truth between players after the best single multiplier, sampling noise taken out"""
 import csv, json, math, os, sys
@@ -19,13 +20,13 @@ HUMAN = 1000 # below this many Tetrises a life a player counts as human-like
 games = {}
 for f in src.glob('*/*.csv'):
     for l in open(f): q = [float(x) for x in l.split(',')]; games.setdefault((f.parent.name, q[0], f.stem), []).append(q)
-games = {k: np.array(v) for k, v in games.items()}; truth = dict(known)
+games = {k: np.array(v) for k, v in games.items()}; truth = {p: v[0] for p, v in known.items()}; ordinary = {p: v[1] for p, v in known.items()}
 for p in {k[2] for k in games}:
     if p in truth: continue
-    g = games.get(('normal', 0., p)); t, d = (g[:, 4].sum(), g[:, 5].sum()) if g is not None else (0, 0)
+    g = games.get(('normal', 0., p)); t, n, d = (g[:, 4].sum(), g[:, 3].sum(), g[:, 5].sum()) if g is not None else (0, 0, 0)
     if len(sys.argv) > 4 and (Path(sys.argv[4]) / f'{p}.csv').exists():
-        o = [r for r in csv.DictReader(open(Path(sys.argv[4]) / f'{p}.csv')) if float(r['strength']) == 0]; t += sum(int(r['tetrises']) for r in o); d += sum(int(r['died']) for r in o)
-    if d >= 25: truth[p] = t / d
+        o = [r for r in csv.DictReader(open(Path(sys.argv[4]) / f'{p}.csv')) if float(r['strength']) == 0]; t += sum(int(r['tetrises']) for r in o); n += sum(int(r['pieces']) for r in o); d += sum(int(r['died']) for r in o)
+    if d >= 25: truth[p], ordinary[p] = t / d, n / d
 R = lambda x: float(f'{x:.3g}') if np.isfinite(x) else ''
 STEPS = [1, 2, 3, 4, 5, 7, 10, 14, 20, 28, 40, 56, 80, 113, 160, 226, 320, 453, 640]
 def plays(estimate, n_games): # fewest games for estimate(sample) to be within 2 times, 90% of the time
@@ -49,8 +50,8 @@ for (design, s, p), g in sorted(games.items()):
 def save(name, head, rows):
     with open(f'{out}-{name}.csv', 'w') as h: w = csv.writer(h, lineterminator='\n'); w.writerow(head); w.writerows(rows)
     print(f'\n{name}'); [print('  '.join(str(x) for x in r)) for r in [head, *rows]]
-save('cells', ['design', 'strength', 'player', 'held_out', 'true_tetrises', 'games', 'pieces_per_life', 'tetrises_per_life', 'worth', 'pieces_for_2x', 'exact_over_truth', 'exact_pieces_for_2x', 'deaths_unlike_ordinary', 'end_height', 'end_holes', 'end_I', 'end_SZ', 'since_I'],
-  [[d, s, p, int(p in HELD), R(truth[p]), c['games'], R(c['life']), R(c['tet']), R(c['worth']), R(c['pieces']), R(c['exact']), R(c['exact_pieces']), R(c['unlike']), *(R(x) for x in c['ends'])] for (d, s, p), c in cells.items()])
+save('cells', ['design', 'strength', 'player', 'held_out', 'true_tetrises', 'true_life', 'games', 'pieces_per_life', 'tetrises_per_life', 'worth', 'pieces_for_2x', 'exact_over_truth', 'exact_pieces_for_2x', 'deaths_unlike_ordinary', 'end_height', 'end_holes', 'end_I', 'end_SZ', 'since_I'],
+  [[d, s, p, int(p in HELD), R(truth[p]), R(ordinary[p]), c['games'], R(c['life']), R(c['tet']), R(c['worth']), R(c['pieces']), R(c['exact']), R(c['exact_pieces']), R(c['unlike']), *(R(x) for x in c['ends'])] for (d, s, p), c in cells.items()])
 gm = lambda v: math.exp(np.mean(np.log(v))) if len(v) else float('nan')
 rows = []
 for d, s in sorted({k[:2] for k in cells}):
@@ -66,3 +67,12 @@ for d, s in sorted({k[:2] for k in cells}):
         rows.append([d, s, group, len(fit), len(held), R(m), R(gm([c['life'] for c in fit.values()])), R(gm([c['pieces'] for c in fit.values()])), R(gm([c['pieces'] for c in fit.values()]) / 60), R(spread(fit, 1)), R(spread(held, 0)),
           R(gm([c['exact_pieces'] for c in fit.values()])), R(math.exp(math.sqrt(np.mean(np.log(np.maximum(x, 1e-6))**2)))), R(np.nanmean([c['unlike'] for c in fit.values()]))])
 save('frontier', ['design', 'strength', 'players', 'fitted', 'held', 'multiplier', 'pieces_per_life', 'pieces_for_2x', 'minutes_at_1_a_second', 'spread', 'spread_held_out', 'exact_pieces_for_2x', 'exact_typical_error', 'deaths_unlike_ordinary'], rows)
+rows = [] # what is left unexplained, as a typical factor, after a line in the log of each
+for d, s in sorted({k[:2] for k in cells}):
+    got = [(p, c) for (a, b, p), c in cells.items() if (a, b) == (d, s)]
+    if d == 'normal' or len(got) < 6: continue
+    y = np.log([c['worth'] for _, c in got]); t = np.log([truth[p] for p, _ in got]); l = np.log([ordinary[p] for p, _ in got])
+    def left(*x):
+        X = np.column_stack([np.ones(len(y)), *x]); e = y - X @ np.linalg.lstsq(X, y, rcond=None)[0]; return R(math.exp(math.sqrt(e @ e / (len(y) - X.shape[1]))))
+    rows.append([d, s, len(got), left(), left(t), left(l), left(t, l), R(np.exp(np.sqrt(np.mean([c['noise'] for _, c in got]))))])
+save('explains', ['design', 'strength', 'players', 'spread', 'left_by_tetrises', 'left_by_lifetime', 'left_by_both', 'chance_alone'], rows)

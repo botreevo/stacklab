@@ -2203,24 +2203,26 @@ Scores in % of max. The differences are in points of max, with the two seeds (64
 
 ### The shape for 4,000 weights
 
-**Rows and columns, 4/8/4/16, is the best of six shapes tried, though one seed in six learned badly.** Five of its six seeds score 59.5–62.0% of max after 10,000 updates; five-row bands reach 57.8–58.4% and need 40,000 updates to pass 60%. It also takes about half the bands' time per move. From random weights, 340 pieces without search, blocks 0–31 (8,192 races a network). Race luck is ± 0.14–0.18. [Summary](results/size4000/summary.csv).
+**Rows and columns, 4/8/4/16, is the best of six shapes tried: 62.0% of max on average over eight seeds, against 60.3% for five-row bands over four.** It also takes about half the bands' time per move. From random weights, 340 pieces without search, blocks 0–31 (8,192 races a network). Race luck is ± 0.13–0.18 on each score. [Summary](results/size4000/summary.csv), [every race](results/size4000/races.csv.gz).
 
-| Shape | Weights used | Time per move, against rows and columns | 10,000 updates, % of max | 40,000 updates |
-|---|---:|---:|---|---|
-| **Rows and columns 4/8/4/16**, rate .0015 | 4,161 | 1 | L 62.0, L 61.8, R 60.8, L 60.1, L 59.5, R 49.4 | L 63.3, L 62.5, L 61.3, R 57.5 |
-| the same, rate .0005 | 4,161 | 1 | R 57.4, neither 44.6 | |
-| Bands of 5 rows, 28 filters | 3,892 | 2.0 | R 58.4, R 57.8 | R 60.9, R 60.1 |
-| Bands of 2 rows, 18 filters | | | R 57.4, R 55.0 | |
-| `COLUMNS=4`, 75 filters | | 0.5 | L 57.6, L 57.1 | running |
-| `COLUMNS=2`, 125 filters | | | 53.8, 51.4 | |
-| `COLUMNS=3`, 235 filters | | | 55.0, 32.5 | |
+| Shape | Weights used | Time per move, against rows and columns | 10,000 updates, % of max | 40,000 updates | Average at 40,000 |
+|---|---:|---:|---|---|---:|
+| **Rows and columns 4/8/4/16**, rate .0015 | 4,161 | 1 | L 62.0, L 61.8, R 60.8, L 60.1, L 59.5, R 49.4 | R 64.1 †, L 63.3, R 63.1 †, L 62.5, L 62.5, R 61.9, L 61.3, R 57.5 | **62.0** |
+| the same, rate .0005 | 4,161 | 1 | R 57.4, neither 44.6 | | |
+| Bands of 5 rows, 28 filters | 3,892 | 2.0 | R 58.4, R 57.8 | R 60.9, R 60.4, R 60.1, L 59.7 | 60.3 |
+| `COLUMNS=4`, 75 filters | | 0.5 | L 57.6, L 57.1 | L 58.5, L 58.2 | 58.3 |
+| Bands of 2 rows, 18 filters | | | R 57.4, R 55.0 | | |
+| `COLUMNS=2`, 125 filters | | | 53.8, 51.4 | | |
+| `COLUMNS=3`, 235 filters | | | 55.0, 32.5 | | |
 
-- **L and R are the side the well settled on.** At 51,898 weights a right well is [worth 0.91 points](#a-right-well-causes-a-higher-score). So the bands had the better side, and most of the rows-and-columns seeds the worse.
-- **The 40,000 column flatters rows and columns.** Seeds 642556484 and 1103189712 were fixed beforehand; the two best came from extra seeds, continued because they looked good. On the two fixed seeds alone the bands lead, 60.5 against 59.4, because of the weak seed. The other two extra seeds and two more band seeds are being trained so that all of them count.
-- **The weak seed is recovering slowly,** 49.4 to 57.5, and still improving. Its cause isn't known. At .0005 the same seed never settled its well on either side.
-- `COLUMNS=4` is 0.8 points behind the bands at 10,000 updates on the worse side, so those two are undecided.
-- Everything uses a running average (`AVERAGE=1000`) instead of a decayed finish. The rate was tuned only for rows and columns, and only at two values. `COLUMNS=2` and `3` hold about 5,900 and 7,500 weights in the file, about 4,000 of them used.
-- Still to come: two fresh seeds steered to a right well at 2,400 updates.
+L and R are the side the well settled on. † Two seeds run with steering to a right well at 2,400 updates. Both were already on the right, so it changed nothing.
+
+- **The lead over bands is 1.8 ± 0.8 points,** where ± is the spread between seeds. Without the two late seeds it's 1.2 ± 0.9. So the lead is likely but not certain, and the shorter time per move also favours rows and columns.
+- **Seeds differ a lot in this shape:** 2.0 points of max from seed to seed, against 0.5 for bands. One of eight learned badly (49.4 at 10,000, 57.5 at 40,000), for a reason I don't know. Train at least two.
+- **The well's side shows no effect here:** rows and columns average 61.7 with a right well and 62.4 with a left one, four seeds each, or 63.0 on the right without the weak seed. The spread is too large to see [the 0.91 points found at 51,898 weights](#a-right-well-causes-a-higher-score).
+- **`COLUMNS=4` doesn't catch up with training.** It gains about 1 point from 10,000 to 40,000 updates, where the rows-and-columns seeds gain 0.7 to 2.4 and the weak one 8.2. Its shorter time per move could still matter with search, which hasn't been tried.
+- **It's the best training that was compared, not every shape at its best.** The rate was tuned only for rows and columns, and only at two values. Everything uses a running average (`AVERAGE=1000`) instead of a decayed finish. `COLUMNS=2` and `3` hold about 5,900 and 7,500 weights in the file, about 4,000 of them used.
+- 40,000 updates take about 1.8 core-hours here, and 1.3 for bands.
 
 ### Strength against number of weights
 
@@ -2228,10 +2230,11 @@ Scores in % of max. The differences are in points of max, with the two seeds (64
 
 The best known player at each size, at 340 pieces without search, collected from the experiments in this file. [Data](results/size-frontier.csv), drawn by [`tools/size_chart.py`](tools/size_chart.py).
 
-- **From random weights the curve is steep up to about 13,000 weights and nearly flat after that.** Every larger point is probably undertrained, so the flat part isn't a ceiling yet.
-- **Starting from a copy of stronger networks reaches higher at 51,898** (68.2% against 66.5%). At about 4,000 the copy is worse than a slightly larger network trained from random weights, but it had no self-play afterwards.
+- **From random weights, more weights still help, but less and less at the top:** 57.8% at 1,473 weights, 62.0% at 4,178, 64.8% at 13,342, 68.3% at 51,898 and 69.0% at 287,170. Per doubling of weights that is about 2.8, 1.7, 1.8 and 0.3 points. The three largest are undertrained, so the flat end isn't a ceiling yet.
+- **The dip at 115,670 is probably training, not size.** That size had 7,200 updates, against 54,000 for the 51,898 and 26,800 for the 287,170. Its points and the 13,342's also finish with a falling rate instead of a running average, which scored 0.3 to 1.0 points better in the direct comparisons at other sizes.
+- **Starting from a copy of stronger networks is now only 0.3 points ahead at 51,898** (68.6% against 68.3%), as the networks from random weights have trained longer. The seeds differ by more than that. At about 4,000 the copy is worse than a network trained from random weights, but it's bands and had no self-play afterwards.
 - The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses.
-- Shape changes along the line too: bands below 5,000 weights, rows and columns above. Race sets, seeds and recipes differ between points, so gaps under about a point mean little.
+- Shape changes along the line too: bands at 1,473 weights, rows and columns from 4,178 up. The 4,993-weight bands (60.3%) are left out, since the smaller rows and columns now beat them. Race sets, seeds and recipes differ between points, so gaps under about a point mean little.
 
 ### Five times the arithmetic, from random weights
 

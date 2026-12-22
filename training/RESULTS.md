@@ -81,6 +81,22 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Pruning costs the student nothing measurable either: best 3 is −132 ± 108 against unpruned best 3 (29,184 ± 121), in a fifth of the time.
 - [Every race](results/student-search.csv), [pruner quality on held-out boards](results/student-pruner-screen.csv).
 
+
+### Averaged from-scratch networks, with search
+
+**One of two averaged networks leads every player here on development races, and the other trails.** Both had 27,800 updates at a constant rate from random weights, kept as a running average over about 1,000 updates in place of the decayed finish ([from another session](models/)). 2,048 races each on blocks 0–7. Differences are paired, in points of max, and ± is race luck only.
+
+| Network | Search | % of max | Tetris rate | Topped out | Against 642556484, decayed |
+|---|---|---:|---:|---:|---:|
+| 1717972484, averaged | .002, two ahead | 72.41 ± 0.22 | 71.6% | 8.2% | −0.66 ± 0.24 |
+| 2469936583, averaged | .002, two ahead | 73.76 ± 0.18 | 72.5% | 4.3% | +0.70 ± 0.22 |
+| 2469936583, averaged | .001, three ahead | 74.28 ± 0.19 | 73.0% | 3.5% | +1.18 ± 0.23 |
+
+- The last row is also +0.48 ± 0.22 over the student's record settings on the same races. It is the better of two networks, so expect less on fresh races. Not confirmed yet.
+- **This doesn't show that averaging beats decay.** The two average +0.02 ± 0.19 against the decayed network, which is a third seed. The seeds come in the same order [without search and with decay](#rows-and-columns-from-random-weights-in-one-phase), so much of the gap is the seed.
+- Both settings were fixed beforehand, and only the better network went on to the second.
+- Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
+
 ## Playing only to survive
 
 **A small network trained only to survive, for 25 minutes from random weights, lives about 5–6 million pieces.** That is six to eight times as long as BCTS, a strong hand-made player. It isn't yet "safe" by the rule fixed beforehand in [PLAN.md](PLAN.md#endless-games), a lower 95% limit of 10 million.

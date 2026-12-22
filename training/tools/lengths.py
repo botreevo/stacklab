@@ -7,7 +7,7 @@ usage: GEN=<turbostack-gen checkout> RUN1=<run1-gen11900.weights> python3 tools/
 Players are in PLAYERS below. Finished pieces of work are kept in RACES (default runs-lengths), so the same command
 resumes. A Zen network plans at most its own horizon ahead, and the 27K network is shown at
 most its 130 lines (about 340 pieces), as in RESULTS.md.
-Blocks 100-115 are for confirmation and are refused.
+Blocks 100-131 are for confirming players already chosen, and are refused without CONFIRM=1. Give those a RACES_DIR of their own.
 """
 import csv, math, os, statistics as st, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -111,7 +111,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'take': take(); sys.exit()
     if sys.argv[1] == 'table': table(sys.argv[2]); sys.exit()
     length, first, last = map(int, sys.argv[2:5]); names = sys.argv[5:]
-    assert last < 100 or first > 115, 'blocks 100-115 are for confirmation only'
+    assert last < 100 or first > 131 or os.environ.get('CONFIRM') == '1', 'blocks 100-131 are for confirmation only'
     RACES.mkdir(parents=True, exist_ok=True); built = {n: build(n, length) for n in names}
     jobs = [(n, length, b, p, built[n]) for b in range(first, last + 1) for n in names for p in range(16)]
     with ThreadPoolExecutor(int(os.environ.get('WORKERS', os.cpu_count()))) as pool: list(pool.map(play, jobs))

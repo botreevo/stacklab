@@ -9,6 +9,7 @@
 // play of that finished network instead. OWN=0 without FROZEN gives fresh boards from the teacher alone.
 // DUMP=file also writes every decision trained on, for fit.py, and the starting weights to init.bin.
 // SAVE=n (not with FROZEN or DUMP) keeps everything in OUT_DIR/fit.save every n steps, and goes on from it if it's there: the same result as without a stop.
+// INIT=net.bin starts from that network, of the student's own shape, and not from random weights.
 // KEEP=1 learns from every landing instead of a random share of the poor ones, so that fit.py can match it.
 #include "../src/zen.c"
 // One decision as in frozen_read.c. Labels are rounded to what the file holds, so that fit.py learns from the same ones.
@@ -49,7 +50,9 @@ int main(int argc,char **argv){
   for(int i=0;i<=F-1;i++) s.net.dense[i][0]=0;
   for(int i=0;i<=D;i++) s.net.residual[i][0]=0;
   for(int j=0;j<D;j++) s.net.residual[0][j]=0;
-  s.net.dense[Spatial+14][0]=5; s.net.out[0]=5.5f*CAP/340; build(&s.net,&online);
+  s.net.dense[Spatial+14][0]=5; s.net.out[0]=5.5f*CAP/340; 
+  if(getenv("INIT")){ FILE *f=fopen(getenv("INIT"),"rb"); assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF); fclose(f); }
+  build(&s.net,&online);
   const char *own=getenv("OWN");int frozen=getenv("FROZEN")?atoi(getenv("FROZEN")):0,players=own&&!strcmp(own,"0")?2:4,other=own&&players==4;
  assert(!frozen||own);
  FILE *out=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;int keepAll=getenv("KEEP")!=0;assert(out||!getenv("DUMP"));

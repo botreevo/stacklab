@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | Item 22. At 6,000 updates both ways of teaching from search trail ordinary training without search (−0.2 and −0.7). 12,000 updates about 22:30 | Races with search, the deciding ones | after 00:30 |
 | Turbo13 | **Item 28:** the first player and piece modifier trained together, on 13,342 weights, by Andrew's 1/x rule | The same on the Tetris-rate dial; handicap levels under the new rule | about 01:00, then 5 hours |
 | Turbo14 | The 115,670-weight network with search: 3.3M Tetrises a life at 40–41%, estimated; 500M pieces played directly about 02:15. Is it the size or the well? 51,898 weights with an edge well about 23:45 | The small network's second billion, paused | about 02:15 |
-| Turbo15 | Item 19 closed: predicting the spread of outcomes gives +0.05 ± 0.29. Everything droppable together: arm A about 22:45, arm B about 00:05 | Four more seeds if either is unresolved | about 00:05 |
+| Turbo15 | Tetrises only from random weights never gets going, so two runs start on normal scores for 1,000 updates and then pay for Tetrises only: about 00:15. Everything droppable together: arm A unresolved (NES score −0.32 ± 0.19, Tetrises −0.13 ± 0.07), arm B about 01:35 | Extra seeds for arm A, after the Tetris-only recipe | about 01:35 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

@@ -715,12 +715,16 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 
 ### Rows and columns from random weights in one phase
 
-The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about an hour it was copied and finished with 1,000 updates of learning-rate decay, 72 minutes in all. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one hour and two it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
 
-| Seed | Updates | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
-|---|---:|---:|---:|---:|
-| 642556484 | 8,200 | 26,585 ± 52 | 26,392 | −766 ± 188 |
-| 1103189712 | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
+| Seed | Training | Updates, with decay | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
+|---|---|---:|---:|---:|---:|
+| 642556484 | 1 hour | 8,200 | 26,585 ± 52 | 26,392 | −766 ± 188 |
+| 1103189712 | 1 hour | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
+| [642556484](models/onephase-642556484-16000.bin) | 2 hours | 16,000 | 26,962 ± 48 | 26,805 | −352 ± 171 |
+| [1103189712](models/onephase-1103189712-16200.bin) | 2 hours | 16,200 | 26,809 ± 49 | 26,811 | −346 ± 176 |
+
+The second hour added 377 and 60. With decay the copies took 72 minutes and 2.2 hours. The machine's speed varied by up to about 1.5 times during these runs, so compare updates rather than seconds between runs.
 
 The generator scores 27,158 on blocks 0–3 after about 22 core-hours. The runs were interrupted once and continued from saved states; seconds count training only.
 

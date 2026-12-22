@@ -51,3 +51,4 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 - **A price on dying that adjusts itself** to the player's own Tetrises per life. It settles far too low.
 - **Averaging the outputs of the student and the 27K network** in deep search: +2 ± 110 at price .001. It does help weaker search (+218 ± 95 at best 3).
 - **One extra convolution** (`DEEP=1`): level with the control in the same search (+48 ± 128), for 3 times the time per move. Greedy it was +297 ± 44 per training hour, over two seeds.
+- **Retraining the student on the boards its search asks about.** On 9,482 boards played on, its values match real play within about 100 points on every kind of board, so there's no large misjudgement to fix. Small errors can't be ruled out.

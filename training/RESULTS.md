@@ -1494,6 +1494,24 @@ They are worth much less to a player that searches. The student's best players, 
 - Self-play continues from today's shape only: the larger needed a lead of 150, set before its score was seen.
 - Built with `make distil-average`.
 
+**Self-play from this fit edges past the student with search, but not past the [best confirmed player](#best-player-at-340-pieces-confirmed).** One seed so far, from the today's-shape fit: 14,080 updates of seven-piece self-play at a constant rate of 0.0001, with slow averages kept along the way. The decayed copies had 1,000 further updates. Greedy, 340 pieces, blocks 0–3, % of max, with the difference from the student (67.5) in brackets, each about ± 0.42:
+
+| Updates | Average over 3,000 | Average over 1,000 | Decayed | Last |
+|---:|---:|---:|---:|---:|
+| 3,520 | 67.4 (−0.01) | 67.4 (−0.03) | 67.2 (−0.25) | 67.1 (−0.40) |
+| 7,040 | 68.1 (+0.66) | 68.1 (+0.66) | 67.9 (+0.42) | 66.8 (−0.66) |
+| 10,560 | 68.5 (+0.99) | 68.6 (+1.12) | 68.4 (+0.95) | 67.7 (+0.19) |
+| 14,080 | 68.8 (+1.39) | 68.4 (+0.91) | 68.0 (+0.56) | 67.2 (−0.29) |
+
+With search, 2,048 races on blocks 0–7. The copy (the average over 1,000 at 14,080) was fixed before its greedy score was seen. The student's pruner suits it: 4.8% of best replies lost.
+
+| Search | % of max | Topped out | Against the student, same search | Against the best confirmed player, same search |
+|---|---:|---:|---:|---:|
+| .01, two ahead | 72.99 ± 0.19 | 4.9% | +0.31 ± 0.23 | |
+| .001, three ahead | 73.97 ± 0.18 | 3.7% | +0.43 ± 0.20 | −0.31 ± 0.22 |
+
+- A second seed, from a fresh fit, is running. [Every race](results/fitted-average-selfplay.csv).
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |
@@ -1934,7 +1952,7 @@ The first seed has finished; the second is running. 40 filters / 56 per row / 32
 | Seed 642556484 | 2,400 + 1,000 | 65.3% (26,644) | 2.4 | 13.3% | +1.74 ± 0.16 | −0.78 ± 0.15 | −1.39 ± 0.15 |
 | | 7,200 + 1,000 | 66.5% (27,121) | 6.4 | 17.4% | +1.31 ± 0.16 | +0.39 ± 0.15 | −0.22 ± 0.15 |
 | | **15,000 + 1,000** | **67.2% (27,399)** | 14.1 | 15.6% | **+1.07 ± 0.15** | +1.07 ± 0.15 | +0.46 ± 0.15 |
-| | **26,800 + 1,000** | **67.8% (27,668)** | 22.9 | 14.8% | **+1.12 ± 0.15** | +2.10 ± 0.15 | +1.12 ± 0.15 |
+| | **26,800 + 1,000** | **67.8% (27,668)** | 22.9 | 14.8% | **+1.12 ± 0.15** | +1.73 ± 0.15 | +1.12 ± 0.15 |
 | Seed 1103189712 | 2,400 + 1,000 | 65.0% (26,512) | 3.0 | 12.3% | +1.29 ± 0.15 | −0.73 ± 0.15 | −1.25 ± 0.15 |
 | | 7,200 + 1,000 | 66.4% (27,095) | 7.4 | 13.4% | +0.85 ± 0.16 | +0.70 ± 0.15 | +0.18 ± 0.15 |
 | | **15,000 + 1,000** | **67.5% (27,525)** | 14.3 | 13.2% | **+1.75 ± 0.15** | +1.75 ± 0.15 | +1.23 ± 0.15 |

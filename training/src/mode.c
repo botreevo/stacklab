@@ -16,6 +16,8 @@
    Then, for the last 20 pieces of the game: the average stack height and holes, I pieces, S and Z pieces, and the
    pieces since the last I when it ended.
    With CLEARS=1 in the environment, singles, doubles and triples follow at the end of the line.
+   With NEAR=file (KIND 0), each death also writes one board from each of live.c's shelves of distance: distance,rows,
+   to start a bank from.
    STRENGTH 0 deals the ordinary stream of that seed, so it repeats `play`. */
 #ifndef KIND
 #define KIND 0
@@ -113,8 +115,14 @@ int main(int argc,char **argv){
  ENDLESS(rng,seed);lapse=getenv("LAPSE")?atof(getenv("LAPSE")):0;if(getenv("MISTAKE")){const char *m=getenv("MISTAKE");mistake=!strcmp(m,"near")?Near:!strcmp(m,"lesser")?Lesser:Random;assert(mistake||!strcmp(m,"random"));assert(mistake!=Lesser||KIND==0||KIND==3);}
  slips.state=(uint32_t)seed*2654435761u^0x51a95e11u;
  Pieces dealer={(uint32_t)seed*2654435761u^0x7f4a7c15u};
+#if KIND==0
+ FILE *near=getenv("NEAR")?fopen(getenv("NEAR"),"w"):0;Pieces nearLuck={(uint32_t)seed^0x91e10da5u};
+#endif
  for(int game=0;game<games&&total<most;game++){
   Board b={0};long n=0,tetrises=0,clears[5]={0};int died=0;double sum[Lengths]={0},sums[Lengths][3]={{0}},past[Longest]={0};int last=-1,recent[20][4]={{0}},sinceI=0;
+#if KIND==0
+  static uint16_t trail[Trail][20];
+#endif
   while(!died&&total<most){
    int piece;double ratio=0;
    if(strength>0){
@@ -123,6 +131,9 @@ int main(int argc,char **argv){
    }
    else piece=endlessPiece(&rng);
    last=piece;sinceI=piece?sinceI+1:0;
+#if KIND==0
+   if(near)memcpy(trail[n%Trail],b.rows,sizeof *trail);
+#endif
    Board a=place(b,piece);died=a.finished;int tetris=!died&&a.linesCleared==4;
    for(int k=0;k<Lengths;k++){
     sum[k]+=ratio-(n>=LENGTHS[k]?past[(n-LENGTHS[k])%Longest]:0);
@@ -133,6 +144,12 @@ int main(int argc,char **argv){
    past[n%Longest]=ratio;n++;total++;tetrises+=tetris;if(!died)clears[a.linesCleared]++;
    b=a;b.linesCleared=b.score=b.tetrises=0;
   }
+#if KIND==0
+  if(near&&died)for(int k=0;k<Shelves&&shelfEnd[k]<n;k++){
+   int lo=shelfEnd[k]+1,hi=shelfEnd[k+1]<n?shelfEnd[k+1]:n,d=lo+(int)(uniform(&nearLuck)*(hi-lo+1));
+   fprintf(near,"%d,",d);for(int r=0;r<20;r++)fprintf(near,"%03x",trail[(n-d)%Trail][r]);fputc('\n',near);
+  }
+#endif
   printf("%g,%d,%d,%ld,%ld,%d",strength,seed,game,n,tetrises,died);
   for(int k=0;k<Lengths;k++)printf(",%.6g,%.6g,%.6g",sums[k][0],sums[k][1],sums[k][2]);
   double end[4]={0};int kept=n<20?n:20;for(int i=0;i<kept;i++)for(int k=0;k<4;k++)end[k]+=recent[i][k];

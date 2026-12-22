@@ -567,6 +567,24 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
 - It started from the generator's values, so this is not a from-scratch result.
 
+### Rows and columns from random weights in one phase
+
+The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about an hour it was copied and finished with 1,000 updates of learning-rate decay, 72 minutes in all. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+
+| Seed | Updates | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
+|---|---:|---:|---:|---:|
+| 642556484 | 8,200 | 26,585 ± 52 | 26,392 | −766 ± 188 |
+| 1103189712 | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
+
+The generator scores 27,158 on blocks 0–3 after about 22 core-hours. The runs were interrupted once and continued from saved states; seconds count training only.
+
+```sh
+F="ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"
+make $F CFLAGS="-DEXPECT=1 -DRATE=.0005f" BUILD=build-g build-g/train build-g/race
+make $F DECAY=1000 CFLAGS="-DEXPECT=1 -DRATE=.0005f" BUILD=build-gd build-gd/train
+build-g/train 642556484 7200 && build-gd/train --resume state.bin 8200 && build-g/race 0 31 model-8200.bin > races.csv
+```
+
 ## Learning-rate decay
 
 Eight width-16 horizon-100 networks were trained for 16,000 updates, then each was continued several ways from the same saved state. Frozen networks, blocks 0–3 (80,000 continuous pieces and 1,024 races each), the same streams for every network. ± is the standard error over seeds. [Per-block data](results/decay-w16.csv).

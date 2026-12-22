@@ -28,6 +28,7 @@ int main(int argc,char**argv){
           WIDTH,CAP,CLOCK,ROLL,SLIDING,SYM,DECAY,SPATIAL,DEEP,SPATIAL||SLIDING?0:BANDROWS,DELTA,baseRate,EXPECT,sizeof(Net));
    // only when changed, so that pools saved before these settings existed still match
    if(N!=1000||MINI!=100||TRACE!=.875f||MIRROR)printf(",\"batch\":%d,\"mini\":%d,\"trace\":%g,\"mirror\":%d",N,MINI,TRACE,MIRROR);
+   if(NESFIRST)printf(",\"nesfirst\":%d",NESFIRST);
    if(CENTRED)printf(",\"centred\":1");
    if(Streams!=64||FOLLOW!=.1f)printf(",\"streams\":%d,\"follow\":%g",Streams,(double)(FOLLOW));
    if(AVERAGE)printf(",\"average\":%d",AVERAGE);
@@ -97,6 +98,9 @@ int main(int argc,char**argv){
  for(int r=done+1;r<=end;r++){
   long long before=train_deaths;
   learningRate=rateAt(r,rounds);adamStep=(r-1L)*EPOCHS*(N/MINI);
+#if NESFIRST
+  payLikeNes(r<=NESFIRST);
+#endif
   train();
 #if AVERAGE
   follow();

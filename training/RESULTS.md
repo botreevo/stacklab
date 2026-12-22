@@ -609,7 +609,7 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 
 ### Higher prices on dying, with and without search
 
-**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow; two of the players have also been played directly (below). Search looks one piece ahead at the three best landings when the log risk is above -10.
+**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow; three of the players have also been played directly (below). Search looks one piece ahead at the three best landings when the log risk is above -10.
 
 | Player | Price | Tetris rate | Tetrises a life, no search | Tetrises a life, search | Pieces a life, search |
 |---|---:|---:|---:|---:|---:|
@@ -638,14 +638,23 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 | Played, 1 billion pieces | 6 | **4.5M** (2.1–12.4M) | 167M (77–454M) | 27.3% | 39.0% of max | 42 µs |
 | Estimated | 6.2 expected | 4.4M (3.6–5.3M) | 161M (133–195M) | 27.3% | | |
 
-It is the most Tetrises a life of any player measured directly. The one before it, the log-loss network at 500,000 with search, made 1.8M (0.94–3.9M) from 9 deaths, so the lead is likely but not certain (one-sided p = 0.06), and it costs 13 points of Tetris rate.
+**Pricing a death at 5M instead was no better in direct play: 4.5M Tetrises a life again, at a Tetris rate of 18% against 27%.** `tetris-rc-mean-bank16-5000000-longer-1` with the same search, also chosen by its estimate (the best of three), streams 9001–9200.
+
+| | Deaths | Tetrises a life (95%) | Pieces a life (95%) | Tetris rate | Score | Time a move |
+|---|---:|---:|---:|---:|---:|---:|
+| Played, 1 billion pieces | 4 | **4.5M** (1.8–16.6M) | 250M (98–918M) | 18.1% | 31.5% of max | 52 µs |
+| Estimated | 2.7 expected | 6.8M (4.1–11.3M) | 377M (228–624M) | 18.1% | | |
+
+With 4 and 6 deaths, a gap of two or three times between the two could still hide. The estimates expected 8.9 deaths in the two billions together, and there were 10.
+
+These two make the most Tetrises a life of any players measured directly. The best before them, the log-loss network at 500,000 with search, made 1.8M (0.94–3.9M) from 9 deaths, so the 1.5M network's lead is likely but not certain (one-sided p = 0.06), and it costs 13 points of Tetris rate.
 
 - **Search multiplies Tetrises a life by 3 to 7,** most at the highest prices.
 - **The mean loss and bank aren't a clear win over the log loss.** At 1.5M and equal training they make 1.12 and 1.44 times as many with search, but at 30–31% against 35%, so it could be a move along the same trade-off. The log loss has one seed.
 - **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. **Doubling it again, for seed 2, added nothing clear:** 3.8M (3.1–4.6M) after 15,600 updates against 3.5M (3.0–4.2M), and fewer without search (0.86M against 1.14M).
 - **Longer training at 5M made 1.3 and 1.8 times as many with search,** at 2.5–4 points less Tetris rate, but each pair's ranges overlap. The longer pair had 7,800 updates at 5M after 7,800 at 1.5M, the shorter pair 3,900 after 3,900. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
-- **The top five can't be told apart.** Their ranges with search all overlap, and those at 5M with 7,800 updates rest on 17 and 20 deaths at the last stage. The first of them is playing a billion pieces directly.
-- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance. The billion pieces above matched their estimate, but with 6 deaths they could also fit one 1.7 times too low (16%), so whether the estimates run low is open.
+- **The top five can't be told apart.** Their ranges with search all overlap, and those at 5M with 7,800 updates rest on 17 and 20 deaths at the last stage. Of the five, only the 7,800-update seed 1 has been played directly.
+- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance. The two billion-piece runs above had 10 deaths where 8.9 were expected, so nothing there says the estimates run low.
 - **The 3.3M given above for the log-loss network rested on 8 deaths.** With 203 it is 1.8M.
 - Each stage starts from the network trained at the price below it. [Every estimate](results/tetris-high-prices.csv).
 
@@ -2537,6 +2546,28 @@ All these networks were trained for NES score, before Tetrises became the measur
 
 [Scores](results/size4000/search.csv), [every race](results/size4000/search-races.csv.gz).
 
+### 4,000 weights from a copy of a stronger network
+
+**Starting 4,161 weights as a copy of our strongest single network, then playing itself for 20,000 updates, shows no gain over random weights: 18.9 Tetrises over two copies, against 19.0 over eight networks from random weights.** The start matters more than anything done after it: two copies made the same way ended 2 Tetrises apart. 340 pieces, where the maximum is 34, no search, blocks 0–31, 8,192 races a network. Race luck is about ± 0.05 Tetrises.
+
+| Start | Rate of self-play | The copy itself | 4,000 updates † | 12,000 † | 20,000 | NES score, % |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy 1 | .0005 | 11.9 | 16.5 | 17.4 | 17.9 | 59.2 |
+| Copy 1 | .0015 | 11.9 | 15.9 | 17.2 | 16.7 | 56.4 |
+| Copy 2 | .0005 | 19.0 | 19.7 | 19.7 | **19.9** | 64.2 |
+| Copy 2 | .0015 | 19.0 | 18.5 | 19.2 | 19.2 | 62.3 |
+| Random weights, eight seeds at 40,000 updates | .0015 | | | | 19.0 (17.2–19.8) | 62.0 |
+
+† 4,096 races, blocks 0–15.
+
+- **A good copy is a quick way to a good network.** Copy 2 plays as well as the average network from random weights before any self-play, and within 4,000 updates it's level with the best of the eight. After that it gains only 0.2 in 16,000 updates, so this looks close to what this size can do with this training.
+- **A bad copy stays behind.** Copy 1 differs only in its random seed. It's still gaining slowly, but is more than a Tetris short of the average from random weights. So make several copies and race them before any self-play, which takes a minute each.
+- **From a copy, the lower rate is better,** by 1.2 and 0.7 Tetrises. At .0015, the best rate from random weights, copy 2 first loses half a Tetris.
+- **Not a settled comparison:** two copies against eight seeds, and 20,000 updates against 40,000. All six networks here keep a right well, like the network they copy.
+- The copies imitate `onephase-2469936583-54000-avg3000` (21.8 Tetrises): 80,000 steps on 1.28 million of its decisions. Self-play was paid for NES score, as declared before Tetrises became the measure, and is scored on the average over 1,000 updates.
+
+[Every checkpoint](results/size4000/copies.csv), [every race](results/size4000/copies-races.csv.gz), networks `results/size4000/copy*.bin`.
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)
@@ -3156,7 +3187,8 @@ Four continuations of the record network (seed 2469936583 at 27,800 updates) at 
 - **.98 loses clearly without search,** and probably with it. It's one run. Noise is one possible reason: a longer trace adds up the luck of more pieces, and no arm tried a lower rate or bigger steps to make up for it. That wasn't tested.
 - **The longer update by itself changes nothing measurable,** so the difference is the reach.
 - **The first 2,048 races misled.** They put .95 at −0.44 and .98 at −0.17; the next 2,048 gave −0.01 and −0.47. The script fixed all 4,096 as the deciding races before any were scored.
-- **What this doesn't cover:** training from random weights, more than 6 million decisions, or a judge of single moves. [Turbo8's test set](results/testset) will judge the same networks' choices by playing on for 30 pieces. The [judge that looks three ahead](#search-and-longer-training-fix-the-same-mistakes) also put .95 and .98 behind (−0.10 ± 0.03 and −0.27 ± 0.05), but it can't be trusted when training itself has changed.
+- **Playing on for 30 pieces agrees.** On Turbo8's [test set](results/testset), 187,188 boards, the choices made with search (.001, three ahead) are worth −0.11 ± 0.03 at .95 and −0.27 ± 0.05 at .98 against the longer update only, in points of max. If the longer reach paid off later, the gap would close between 10 pieces on and 30. It doesn't: it changes by −0.03 ± 0.03 for both. This is support, not proof: the set's boards all come from the record network's games, and without search it missed a known loss in other networks.
+- **What this doesn't cover:** training from random weights, more than 6 million decisions, or a judge of single moves. The [judge that looks three ahead](#search-and-longer-training-fix-the-same-mistakes) also put .95 and .98 behind (−0.10 ± 0.03 and −0.27 ± 0.05), but it can't be trusted when training itself has changed.
 
 [Summary](results/reach/summary.csv), [every race](results/reach/races.csv.gz), networks in `results/reach`. Build with `-DBATCH=4000 -DTRACE=.95f`, continue with [`tools/carry.py`](tools/carry.py) (`size` 4).
 

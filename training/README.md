@@ -46,6 +46,8 @@ Use separate build and output directories per configuration. WIDTH controls both
 
 These remove or simplify parts of the recipe, for the ablations in [RECIPE.md](RECIPE.md): `-DEPOCHS=1`, `-DSURVIVAL=0`, `-DRESIDUAL=0`, `-DLEAK=0`, `-DBUMPS=0`, `-DRESTART=1` or `2`, `-DFOLLOW=1` and `-DPLAINADAM=1`. `-DAVERAGE=1000` saves a running average of the network as the model, which [beats a decayed finish](RECIPE.md#the-finish-a-running-average-beats-it) and needs no second build. Left alone, runs repeat earlier ones bit for bit. `RESIDUAL`, `LEAK` and `BUMPS` change the network's function, so build `race` with them too. `-DSPREAD=1` goes the other way and adds training-only outputs for the distribution of points still to come; `-DSPREADWEIGHT=.01f` is their pull on the shared layers.
 
+`-DTETRIS_ONLY=1` pays for Tetrises only. From random weights that never gets going, so add `-DNESFIRST=1000`: the trainer pays the usual line scores for its first 1,000 updates and then for Tetrises only. `race` built with the same flags always plays for Tetrises, and gives the usual score in the `nes` column.
+
 To compare recipes at equal time, [`tools/timed.py`](tools/timed.py) trains by the clock instead of by update count, and finishes a decayed copy from each time mark. Update costs differ too much to guess: a width-32 update with seven-piece targets costs about 4.9 ordinary ones.
 
 [`tools/longgames.py`](tools/longgames.py) scores players in races of several lengths and in continuous play, on blocks 0–31, with differences paired by seed and by block. It also writes survival curves: how many races are still alive, and deaths per million, at each stage of a race.

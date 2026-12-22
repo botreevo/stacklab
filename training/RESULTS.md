@@ -2735,7 +2735,7 @@ Where longer training changed the choice without search, the record network's ow
 - **The order is right in each group,** as far as races can tell. In the record network's family the judge gives about three quarters of the gap that races do.
 - **Never compare across the groups.** The student is 1.80 behind by the judge and 0.5 to 0.7 in races. The cause isn't known: the boards come from the record network's family, the left-well players see them turned round, and both networks in the judge keep a right well.
 - **Never judge a network taught by the judge,** or a 5x network with it. It would look too good.
-- **It got a changed way of training wrong.** Turbo12 continued the record network for 6,000 updates in three ways, on two sets of pieces each. Without search, over blocks 0–31 (8,192 paired races, 1,000-update averages, race scores as Turbo12 reported them):
+- **It got a changed way of training wrong.** Turbo12 continued the record network for 6,000 updates in three ways, on two sets of pieces each. Without search, over blocks 0–31 (8,192 paired races, 1,000-update averages, [every race](results/self-search.csv.gz)):
 
   | Compared | Races | Judged |
   |---|---:|---:|

@@ -2062,6 +2062,15 @@ Fixed at 11:50 UTC on 22 December, before any of these runs had a score. Four ba
 
 A likely reason: the network never settled on a side. Its lowest column is at the left edge on 51% of boards and at the right on 25%, where the other networks here have one side on 70–90%. The game's own asymmetry also makes the mirrored boards' targets slightly wrong on 2–3% of boards. Neither was tested separately.
 
+### Continuing the record network at a lower rate: planned
+
+Written at 13:20 UTC on 22 December, before the runs started. The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0.0005, goes on for 24,000 more at 0.0001, as [the student did](#fitted-values-students-of-the-generator-network). Two copies with different pieces from there on ([`tools/new_pieces.py`](tools/new_pieces.py)), and two of seed 1717972484, its left-well partner, to see whether a gain is general. [`tools/carry.py`](tools/carry.py), averages with time constants of 300, 1,000 and 3,000 updates.
+
+- **Main comparison:** the mean of the two 2469936583 copies after 24,000 more updates, their 3,000-update averages, against `onephase-2469936583-27800-avg1000`. Without search, blocks 0–31, paired by race. The ± counts races as the unit, after averaging the two copies on each race; the two copies are also given apart, since two can't measure their own spread.
+- **With search:** both copies against the record player at its record settings on blocks 0–7, at 12,000 and 24,000 updates. No copy, average or mark is chosen on these races and then quoted as a record. That needs fresh races.
+- **Also reported:** every mark (6,000, 12,000, 18,000, 24,000), the 1,000-update averages, and seed 1717972484 against its own start.
+- **Control:** the same two seeds going on at 0.0005, run separately, at equal updates. Without it a gain could be from more training or from the lower rate.
+
 ### A rate that falls from the start
 
 **No clear winner between lowering the rate smoothly over the whole run and holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). Every gain comes from a seed where the two schedules also put the well on different sides, so side and schedule can't be told apart here.

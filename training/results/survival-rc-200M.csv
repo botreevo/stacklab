@@ -1,0 +1,2 @@
+player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
+rc-own-1-greedy,15,200000000,0,,54217006,,17.587,65.96,32.92,1.12,0.0,32.9,1.3e-06,,70,

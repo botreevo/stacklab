@@ -191,6 +191,26 @@ Andrew's idea: dying matters a lot and happens rarely, so train on the boards wh
 - Near-death boards in the last test were in no bank. Ordinary play compares the average prediction over 1M pieces with the estimated death rate.
 - A survivor only needs its landings in the right order, which may be why better-sized risks don't help it. A player that trades risk against points uses the size too, so the bank may still help there. Not tested.
 
+### Larger survivors
+
+**A row-and-column network trained only to survive had no deaths in 200 million fresh pieces, greedy.** That is at least 54 million pieces per life (95%), so it's the first player to pass the "safe" rule in [PLAN.md](PLAN.md#endless-games). It scores 15% of max, clears about 0.001% of its lines as Tetrises and takes 33 µs a piece. [Data](results/survival-rc-200M.csv). The same run is going on to a billion.
+
+It has 51,898 weights (`WIDTH=16 SPATIAL=1 DELTA=2`), against about 5,000 for the small bands. Turbo10 trained both seeds from random weights for 12,000 updates. Each was then finished to 15,800 with the rate falling, or averaged over its last updates.
+
+Choosing one: ten candidates, by the quick estimate, on a seed and rule fixed before any direct play. Billions of pieces per life, 21–50 deaths each. [Data](results/survival-rc-estimates.csv).
+
+| | Seed 1 | Seed 2 |
+|---|---:|---:|
+| Falling rate, bank of near-death boards | **1.52** (0.99–2.31) | 1.39 (0.89–2.18) |
+| Falling rate | 1.19 (0.76–1.87) | 1.09 (0.80–1.49) |
+| Constant rate, averaged over 300 updates | 1.34 (0.98–1.83) | 1.15 (0.77–1.72) |
+| Averaged over 1,000 | 1.15 (0.77–1.72) | 1.33 (0.90–1.98) |
+| Averaged over 3,000 | 0.93 (0.64–1.35) | 1.04 (0.72–1.51) |
+| After only 3,900 updates | 0.064 | 0.058 |
+
+- All ten overlap, so none is a proven best. The estimate itself hasn't been checked against direct play at lives this long.
+- Size and time both matter: 58–64 million after 3,900 updates and about a billion after 15,800, where the small networks stay near 14 million however long they train.
+
 ### Adding points back
 
 A points network (`points-500`, the CAP 500 network with the most points per piece in continuous play) picks the move, but only among landings whose risk is within a factor of the safest one, as judged by `survive-2` ([brake.c](src/brake.c)). First look: 2.4 million pieces a row, or until 50 deaths in each of four streams. These streams include those used to pick `survive-2`. [Data](results/brake.csv).

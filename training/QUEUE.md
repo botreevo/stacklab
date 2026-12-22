@@ -9,7 +9,7 @@ Updated 22 Dec, 02:00.
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Training branch | Refitting the pruner and adaptive table to Zen 3's student, due about 02:40. With run 1's pruner it leads the generator by 248 ± 128 at 5/3 | Refitted searches on blocks 4–7, about 03:10. Confirm about 03:45 if it leads | about 03:45 |
-| Zen 1 | Bands with seven-piece targets, at equal time to the row-and-column runs (24,920 ± 134), then a control on ordinary targets, due about 04:00 | Rows only against rows and columns, from scratch: the screen's simpler contender, 40% faster to play | to be estimated |
+| Zen 1 | 5-row bands at width 16 with seven-piece targets, due about 03:15. Then width-32 bands given the same total time as rows and columns (97 minutes), due about 04:50 | Time per move for each shape. Then rows only against rows and columns, from scratch: the screen's simpler contender, 40% faster to play | to be estimated |
 | Zen 2 | One-phase recipe, 8 seeds, with ordinary targets at equal time, due about 03:30 | The same recipe from random weights in the row-and-column shape, copies at 1, 2 and 4 hours | about 08:30 |
 | Zen 3 | Student in self-play at 0.0001: the first run continues, and a second seed checks the gain repeats. Self-play from boards spoiled by weakened play: none, 1 in 100 and 1 in 25 moves, 4 seeds each, first read about 03:05 | | about 05:15 |
 | Strategy | Eight fits comparing losses for distilling search, on one set of 500,000 decisions, due about 02:55. The first arm, with a squared error on values, gained nothing (−151 ± 181). The 18-shape screen is done | Three fits of the best loss. Then deeper labels, starting from Zen 3's student. Then weakened-play boards | after 02:55, depending on the losses |

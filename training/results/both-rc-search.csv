@@ -1,3 +1,4 @@
 player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
 rc-3e7-above-10,15,40000000,10,4000000,2175053,8341347,67.402,29.42,16.96,6.3,47.32,71.0,0.0473194,189278,102922,394708
 rc-3e7-above-10-streams-1-8,15,40000000,10,4000000,2175053,8341347,67.414,29.42,16.95,6.29,47.33,78.0,0.0473322,189329,102950,394814
+rc-3e8-above-10-streams-1-8,15,40000000,4,10000000,3905644,36701781,58.54,33.75,20.75,7.01,38.49,67.4,0.0384871,384871,150317,1412545

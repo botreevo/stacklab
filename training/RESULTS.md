@@ -533,7 +533,7 @@ A network that scores every placement of all seven pieces in one pass over a boa
 
 **Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
 
-**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,059 ± 284 points with best 3 to 80%, over 256 paired races. The other seed of that shape loses nothing measurable (+1 ± 232).
+**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,240 ± 198 points with best 3 to 80%, over 512 paired races, and still 444 ± 184 to 95%. The other seed of that shape loses nothing measurable (+8 ± 170 to 80%).
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
 
@@ -1209,7 +1209,19 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **Still undecided at matched cost.** At 5,400 updates, matched to the 2-hour control without counting decay, the deeper mean is 297 ± 44 higher. Every ± here covers race luck only. One seed gained 408 from 800 more updates and the other 4, so the two now differ by 434, and a two-seed mean can't settle a gap of this size. On blocks 0–3 the better one beats run 1 of the generator by 189 ± 172, paired, and the other trails it by 336 ± 185.
 - **Rule for the next two seeds, fixed before they start (22 December, 06:15 UTC).** Four seeds a side, blocks 0–31: deeper at 5,400 + 1,000 updates against row-and-column at about 15,100 + 1,000. Deeper earns its place if its mean over seeds leads by at least two standard errors, where the standard error is √(s²/4 + s′²/4) from the spread of the four seed scores on each side. The two seeds above count among the four.
 - **Ahead per update.** Averaged over the two seeds, its training score is higher at equal updates in every 400-update stretch up to 5,200 updates, by 260–790 points per 100 pieces up to 2,400 and 125–180 after that. Nine of the 108 points on the 50-update curve go the other way. This compares networks before decay.
-- **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
+- **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. It loses that too.
+
+**Inside a search, the extra convolution gains nothing for its time.** The matched-cost networks (row-and-column after 2 hours, deeper at 5,400 + 1,000 updates), looking one piece ahead over the best 3 placements with every reply valued. Blocks 0–1, 512 races:
+
+| Best 3, unpruned | First seed | Second seed | Mean | Time per move |
+|---|---:|---:|---:|---:|
+| Row-and-column | 29,005 | 28,810 | 28,908 ± 128 | 1.1 ms |
+| With the extra convolution | 28,579 | 29,332 | 28,955 ± 138 | 3.4 ms |
+
+- **Level at the same search,** +48 ± 128 over the two seeds, for three times the time. The seeds disagree: −426 ± 191 and +522 ± 182.
+- **The simple network has better uses for that time.** With adaptive search two ahead it scores [about 29,500](#search-on-the-one-phase-from-scratch-networks), on other development blocks, and the same shape takes about 0.5 ms for that.
+- **Pruned scores mislead here.** Run 1's pruner costs the second deeper seed [1,240 points](#pruning-the-searchs-replies), so a pruner of its own would be needed for a fair pruned comparison. Even without that loss, it would have to make up 2.5–3 times the time.
+- Times are from a slow spell, with both networks alternating on each core. [Every race](results/deep/search-races.csv), pruned ones and wider searches included, and [times](results/deep/search-times.csv).
 
 ### Network size in the row-and-column shape
 

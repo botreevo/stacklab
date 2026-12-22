@@ -91,6 +91,9 @@ $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 $(BUILD)/both: src/both.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+$(BUILD)/closecalls: src/closecalls.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/calibrate: src/calibrate.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

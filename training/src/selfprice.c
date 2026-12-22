@@ -61,7 +61,7 @@ static void collectTraced(void){
   Board next[7];double q=0,r=0;
   for(int p=0;p<7;p++){kept[p]=pick(&b,p,&s.target,&slow,&base,next+p);q+=kept[p].points;r+=exp(kept[p].risk);reward+=(next[p].score-b.score)/7.;}
   buf[i].b=b;step[i].q=q/7;step[i].r=r/7;heightSum+=maxHeight(&b);
-  int piece=nextPiece(&stream[j]);long before=spoiled;live[j]=follow(b,next[piece],piece,j);
+  int piece=nextPiece(&stream[j]);long before=spoiled;live[j]=follow(b,next[piece],piece,j,log(DISCOUNT*r/7));
   step[i].on=spoiled==before;step[i].dead=next[piece].finished;step[i].points=(next[piece].score-b.score)*.001;
  }
  for(int i=N;i--;){

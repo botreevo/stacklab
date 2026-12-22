@@ -287,19 +287,14 @@ static float cached(const Board *b,const Net *net,Cache *c){
  return finish(net,h,c);
 }
 #endif
-// Gradients for errors e in the value and d in the second output.
-static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
- float db[D],dh[D],dx[F]={0};
- g->out[D]+=e;g->win[D]+=d;
- for(int j=0;j<D;j++){
-  g->out[j]+=e*c->sum[j];g->win[j]+=d*c->sum[j];
-  dh[j]=e*s.net.out[j]+d*s.net.win[j];
+// Gradients below the outputs. dh is the loss's gradient for c->sum, and is left as that for the hidden layer's input.
+static void backSum(Cache *c,float *dh,Net *g,Table *dt,const Board *b){
+ float db[D],dx[F]={0};
 #if RESIDUAL
+ for(int j=0;j<D;j++){
   db[j]=dh[j]*deriv(c->branch[j]);
   g->residual[D][j]+=db[j];
-#endif
  }
-#if RESIDUAL
  mul(D,D,1,db,(const float*)(transposed.residual+0),dh);
 #endif
  for(int j=0;j<D;j++)dh[j]*=deriv(c->h[j]);
@@ -329,6 +324,16 @@ static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
 #pragma omp simd
   for(int k=0;k<H;k++)w[k]+=cells[y][x*H+k]+columns[x][y*H+k];
  }
+}
+// Gradients for errors e in the value and d in the second output.
+static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
+ float dh[D];
+ g->out[D]+=e;g->win[D]+=d;
+ for(int j=0;j<D;j++){
+  g->out[j]+=e*c->sum[j];g->win[j]+=d*c->sum[j];
+  dh[j]=e*s.net.out[j]+d*s.net.win[j];
+ }
+ backSum(c,dh,g,dt,b);
 }
 static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
  backBoth(c,e,SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);

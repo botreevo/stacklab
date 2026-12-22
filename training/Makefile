@@ -218,3 +218,16 @@ distil: | $(BUILD)
 	$(CC) $(FIT) fitted/distil.c $(BUILD)/value-fit.o -lm -o $(BUILD)/distil
 	$(CC) $(FIT) fitted/test_distil.c $(BUILD)/value-fit.o -lm -o $(BUILD)/test-distil
 	for s in c3x32/bands/d32 c3x16/r24c16/d64 c4x16,c4x8/flat/d64d32 /flat/d128d64; do $(BUILD)/test-distil $$s || exit 1; done
+
+# 130-line games and the points still to come from each position: make total GENERATOR=<turbostack-gen checkout>
+$(BUILD)/total: src/total.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+
+# Two-player games to 130 lines, played to win: make win GENERATOR=<turbostack-gen checkout>
+.PHONY: win
+win: $(BUILD)/win
+$(BUILD)/win: src/win.c src/total.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 -DTOTAL_LIBRARY=1 -c src/total.c -o $(BUILD)/points.o
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 $< $(BUILD)/points.o $(BUILD)/value.o -lm -o $@

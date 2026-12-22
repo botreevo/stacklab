@@ -456,6 +456,16 @@ Both seeds of the student continued in self-play from their last states at the s
 - **This doesn't show that the student is still improving.** Its last networks score the same as before these 6,000 updates. The gain could all come from averaging. The runs continue to 24,000 updates, which should tell.
 - ± covers race luck only, not luck of the run. This is not yet a confirmed player.
 
+**With the best player's search the gain doesn't show: −19 ± 98 over both seeds.** Adaptive search up to three pieces ahead at price .001, with the pruner fitted to the student, 1,024 paired races on blocks 4–7:
+
+| 340 pieces, blocks 4–7 | with search | over the student | topped out | greedy, over the student |
+|---|---:|---:|---:|---:|
+| student | 30,092 ± 100 | | 3.4% | |
+| seed 1's slow average | 30,071 ± 122 | −21 ± 119 | 5.0% | +247 ± 159 |
+| seed 2's slow average | 30,075 ± 113 | −17 ± 121 | 4.0% | +200 ± 161 |
+
+These races are too few to rule out a gain of up to about 180. Search may already correct the errors that averaging removes, or the pruner may suit the student better; neither has been tested. [Every race](results/slow-averages-search.csv), with the student's in [three-ahead.csv](results/three-ahead.csv).
+
 [Every race](results/slow-averages.csv). The two 3,000-update averages, for development only and not confirmed: [seed 1](models/student-slow3000-seed1-33420-development.bin), [seed 2](models/student-slow3000-seed2-27148-development.bin). Build with `SPATIAL=1 WIDTH=16 CAP=340`.
 
 ## Search on the one-phase from-scratch networks

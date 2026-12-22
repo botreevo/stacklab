@@ -1,3 +1,15 @@
+// THREADS=n splits an update of the row-and-column trainer between n threads (compile with -fopenmp): see zen.c.
+#ifndef THREADS
+#define THREADS 1
+#endif
+#if THREADS>1
+#define PERTHREAD _Thread_local
+#include <omp.h>
+static _Thread_local int me; // which thread this is
+static int team(void){int n=omp_get_max_threads();return n<THREADS?n:THREADS;}
+#else
+enum {me=0};
+#endif
 #include "board.h"
 #include <assert.h>
 #ifndef SYM
@@ -234,6 +246,12 @@ static void kernelGradient(Net *g, const Table *dt) {
 }
 #endif
 static void update(Net *g){
+#if THREADS>1
+ float *x=(float*)&s.net,*m=(float*)&s.m,*v=(float*)&s.v,*d=(float*)g;
+#pragma omp parallel for num_threads(team()) schedule(static)
+ for(int i=0;i<(int)(sizeof(Net)/sizeof(float));i++)step(x+i,m+i,v+i,d[i]);
+ build(&s.net,&online);return;
+#endif
 #define PARAM(x) step(&s.net.x,&s.m.x,&s.v.x,g->x)
  EACH_PARAM;
 #undef PARAM

@@ -90,7 +90,10 @@ static Board after(const Board *src, int grid, int row, int col) {
 }
 
 #define MAXC 1024
-static int placedOneAction; // landings from the last call reachable by a drop plus at most one action
+#ifndef PERTHREAD // zen.c's THREADS gives each thread its own
+#define PERTHREAD
+#endif
+static PERTHREAD int placedOneAction; // landings from the last call reachable by a drop plus at most one action
 // Share placement order between policy logits and materialized afterstates.
 static int placements(const Board *b, int piece, int *pg, int *pr, int *pc, int *h) {
   int rest[2 * 200], nr = 0;

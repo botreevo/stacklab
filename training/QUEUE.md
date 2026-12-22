@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 16:58. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
+Updated 22 Dec, 17:58. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
 
 ## Running
 
@@ -11,20 +11,20 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | Item 16. The teacher takes the larger value over both orientations of each network, then averages: about 1.8 points above the average member without search. One round of distilling and self-play is running. Whole races of headroom at 340 about 16:00 | The round judged against one network with the same computing | about 20:00 |
-| Turbo1 | Item 15. Using the forecast of points still to come, it already wins 56.5 ± 1.4% from empty boards against the same network playing for points. Two networks that also judge risk, trained about 16:35 | Matches, fresh confirmation, example boards ahead and behind | to come |
+| Turbo1 | Item 15. Two trained win networks take about 56% from uneven starts against the same network playing for points (53.3% untrained). 4,000 empty boards about 18:00 | One version confirmed on 4,000 fresh starts, then example boards | to come |
 | Turbo2 | Seed 2469936583, the record network's own run, at 54,000 updates scores 69.2% without search, 1.1 above the record. Two new steered seeds to about 22:30; falling pair about 19:45 | Two more steered seeds to about 02:00 | about 02:00 |
-| Turbo3 | The 54,000 network with search at the record settings, before 18:15. The 10,000-piece player is confirmed: planning 500 ahead, 67.3% of max | Four copies from 54,000 at rate .0001, 18,000 updates: two for 340 pieces, two planning 500 ahead for 10,000. Trained about 20:45 | about 22:00 |
+| Turbo3 | Item 23, why gains disappear with search: do longer training and search fix the same mistakes, judged by playouts? Beside it, two copies from 54,000 planning 500 ahead, trained about 21:40 | The 54,000 network at fast settings. 10,000-piece races about 22:20 | about 22:30 |
 | Turbo6 | A billion direct pieces each for two survivors estimated at 55M and 71M, to test the restart method, about 23:15. The billion-piece survivor lives about 1.53 billion pieces (1.47–1.59) | Gives way to 340 work if asked | about 23:15 |
 | Turbo4 | A billion direct pieces of the longer-trained V = 1.5M network with search, estimated at 4.4M Tetrises a life: 500M about 18:15, all about 20:00. The game mode's cuts are final at .29, .41 and .58 | Strength .14 | after 20:00 |
-| Turbo5 | Longer training at V = 5M (two seeds) and 1.5M (seed 2), estimates without search about 18:20. The V = 500k player re-estimated, about 17:35 | Direct play of the best overnight | overnight |
-| Turbo8 | The record network continued at rate .0001, four copies: +0.86 ± 0.12 without search after 12,000 updates; its lead over the ordinary rate, 0.30 ± 0.12 there, is gone at 18,000 (−0.08 ± 0.13). Races with search about 17:45; marks about 17:30 and 18:45 | The planned comparison at 51,800. Then looking both ways against a lower search price | after 20:00 |
-| Turbo9 | 4,000 weights: rows and columns 4/8/4/16 chosen; further seeds to 40,000 updates about 17:45 | The size chart with its 4,000 point. Then item 20 | after 17:45 |
-| Turbo10 | Item 17: two wide dials, about 17:10, then the rate-to-setting table. A charge for burned lines reaches 70.8% but only 874 pieces a life; a gentler charge about 18:00 | High-rate networks with search; V = 1.5M at 15,600 updates scored | about 19:00 |
+| Turbo5 | Three longer-trained endless networks with search, about 18:50. The dial at V = 500k played directly for 400M pieces | A billion direct pieces of the best of the three | overnight |
+| Turbo8 | Item 23: a price table refitted to each new network, about 18:50, then two ahead with nothing borrowed, about 20:45. The borrowed pruner isn't the cause. record-a and -b to 51,800, scored about 19:10 | Looking both ways against a lower search price | after 21:00 |
+| Turbo9 | Item 24, targets that reach further, judged with search: four runs trained about 19:30, first search scores about 20:10. 4,161 weights reach 71.6 to 72.2% with search in a first look, 62.0% on average without | Search timings at 4,000 weights; small networks started from a strong one. Then item 20 | about 21:00 |
+| Turbo10 | Item 17. The wide dial reaches 2 to 57% but lives half as long at 25 to 30%, so there will be two dials. Rate tables for the older pair (16 to 44%) are being measured; a new dial for higher rates is training | The older dials checked on fresh pieces; the high dial measured | times to come |
 | Turbo11 | Item 21. Both 5 times networks are level with the record player at equal time. The two taught networks score 68.5 and 68.4% without search before self-play; first self-play scores about 17:30 | Self-play finishes about 19:45, search by 20:30 | about 20:30 |
 | Turbo12 | Item 22, two arms on two sets of pieces. Its machine has slowed to half speed: first scores about 21:00, the deciding ones about 00:30 | | after 00:30 |
-| Turbo13 | Endless Tetrises against number of parameters. With search, 13,342 weights make about a million a life by estimate; direct play of 100M each running. A 4,000-weight size is training | The same with search | times to come |
+| Turbo13 | Endless Tetrises against size is done without search: about 2,100 a life at 1,003 weights, 3,800 to 16,000 at 4,161, 89,000 at 13,342 and 450,000 at 51,898. The same with search is running | To be chosen | times to come |
 | Turbo14 | A 115,670-weight Tetris-only network, two seeds, against 51,898 at V = 1.5M, about 20:00. Beside it, item 12 from random weights, trained about 17:15 | The small network's second billion | after 20:00 |
-| Turbo15 | Item 19: distribution outputs at weight .1 about 17:10, then .01. Removing the survival output is unresolved after four seeds, −0.30 ± 0.34 | Four seeds at the better weight. Then everything droppable together, four or more seeds | overnight |
+| Turbo15 | Item 19 at weight 1; at .1 it gave no gain (−0.31 ± 0.19), but had only 4 to 5% of the points output's pull | Two more seeds if it's at least level. Then everything droppable together | overnight |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 
@@ -41,6 +41,8 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | 20 | A player written by hand for points at 340 pieces (Andrew: "at some point"): fixed rules first, then hand-set weights, with automatically tuned weights as a separate entry. Timed the same way as the smallest networks | Could add fast points to the main frontier, where 238 weights already score 51.6% of max without search. Perhaps a cheap pruner too. The hand-made players so far only survive | Turbo9 | Low priority; after its small shapes |
 | 21 | Large networks as teachers: a normal-sized network fitted to the average of the two 5 times networks, which scores 70.0% of max without search, then improved by self-play. Two seeds | Keeps strength that search can't use at the larger size | Turbo11 | Started 15:43 |
 | 22 | Self-play that searches: targets one piece deeper, with and without searched moves, from the record network's state. Judged with search | The best player searches, but networks learn from play that doesn't | Turbo12 | Started 16:20 |
+| 23 | Why four networks about 1 point better without search are level with the record player with it: borrowed parts, or the same mistakes fixed twice? | Decides what to train for at 340 pieces | Turbo8, Turbo3 | Running |
+| 24 | Training targets that reach about 14 and 22 pieces ahead instead of 5, judged with search | What search leaves unfixed shows up 3 to 30 pieces later | Turbo9 | Running |
 
 ## Dropped
 

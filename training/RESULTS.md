@@ -161,7 +161,33 @@ Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level 
 | 0.0003 | 30,018 ± 111 | +67 ± 126 | +85 ± 123 | 1,987 |
 | 0.0001 | 30,178 ± 105 | +226 ± 122 | +245 ± 117 | 3,701 |
 
-Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it for 4.4 times the evaluations. [Every race](results/three-ahead.csv).
+Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it for 4.4 times the evaluations. At price 0.004 the three-level table almost never looks three ahead (0.00 looks a move), so it wasn't raced there. [Every race](results/three-ahead.csv).
+
+## Averaging networks of nearly the same shape
+
+**Averaging the student with the generator gains 248 ± 67 points in greedy play,** over 6,144 fresh races (blocks 8–31): 27,718 ± 52 against the student's 27,470 ± 55. It tops out in 7.3% of races against 12.0%. That average was chosen as the best of eight on blocks 0–7. Blocks 8–11 came first, at +145 ± 167; the rest were then added in one go to settle it.
+
+Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and B the one-phase networks 642556484 and 1103189712, G the generator. S was picked as the better of two seeds on blocks 0–3. Greedy, 340 pieces, 2,048 paired races on blocks 0–7.
+
+| members | points | over S | topped out |
+|---|---:|---:|---:|
+| S+G | 27,881 ± 89 | +335 ± 116 | 6.5% |
+| S+S2+G | 27,860 ± 93 | +313 ± 117 | 8.0% |
+| S+S2+A+B+G | 27,803 ± 87 | +257 ± 115 | 7.6% |
+| S+S2 | 27,785 ± 91 | +238 ± 118 | 11.7% |
+| S2+G | 27,783 ± 91 | +237 ± 118 | 8.0% |
+| S+A | 27,723 ± 87 | +176 ± 114 | 9.3% |
+| S+A+G | 27,620 ± 94 | +74 ± 121 | 7.9% |
+| S2 | 27,605 ± 93 | +58 ± 118 | 14.8% |
+| S | 27,547 ± 98 | | 12.5% |
+| A+G | 27,533 ± 94 | −13 ± 120 | 7.3% |
+| G | 27,094 ± 98 | −453 ± 121 | 7.7% |
+| A | 26,963 ± 96 | −583 ± 119 | 11.7% |
+
+- **More members don't help:** all five are no better than two.
+- **Not fitted to one network.** An earlier fit to the generator's values scored about 900 points below it before self-play, much more than this average gains.
+- An average needs every member's time, so it is not a frontier player. Search was not tried on it.
+- Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
 
 ## Search on the one-phase from-scratch networks
 

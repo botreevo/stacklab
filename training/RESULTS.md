@@ -54,7 +54,7 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 | 5/3 | 29,622 ± 111 | 29,871 ± 110 | 29,952 ± 104 | +329 ± 126 |
 | adaptive, 0.004 | 29,615 ± 109 | | 29,933 ± 105 | +318 ± 123 |
 
-- **The new pruner makes no measurable difference:** +81 ± 113 at 5/3 and −32 ± 117 at best 3 over run 1's. A pruner can be borrowed between networks this similar.
+- **The new pruner makes no measurable difference:** +81 ± 113 at 5/3 and −32 ± 117 at best 3 over run 1's. A pruner can be borrowed between networks this similar, but [not always](#pruning-the-searchs-replies).
 - Pruning costs the student nothing measurable either: best 3 is −132 ± 108 against unpruned best 3 (29,184 ± 121), in a fifth of the time.
 - [Every race](results/student-search.csv), [pruner quality on held-out boards](results/student-pruner-screen.csv).
 
@@ -377,6 +377,8 @@ A network that scores every placement of all seven pieces in one pass over a boa
 `SEARCH=K` revalues the K best placements over all seven next pieces, which takes about 23 evaluations a piece. The pruning network ([`src/pruner.h`](src/pruner.h)) runs once on each of those K boards, and only the replies it favours are valued. It has the generator network's trunk with a 128-wide dense layer and one output for each orientation, left edge and drop-or-tuck, 150,000 parameters in all.
 
 **Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
+
+**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,059 ± 284 points with best 3 to 80%, over 256 paired races. The other seed of that shape loses nothing measurable (+1 ± 232).
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
 
@@ -752,6 +754,22 @@ python3 ends.py 0 3 double-1 2 4 8 12 20
 python3 check.py 0 3 double-1 4 8 12
 ```
 
+### The same endings under search
+
+They are worth much less to a player that searches. The student's best players, with the ending networks for the last 20 pieces, on blocks 4–7, 1,024 races each, paired with the same player without them:
+
+| search | ending networks | points | gain | topped out, with / without | network evaluations a move, with / without |
+|---|---|---:|---:|---:|---:|
+| 5/3 | two a depth, averaged | 29,972 | +21 ± 14 | 4.5% / 5.4% | 813 / 810 |
+| adaptive, 0.001, three ahead | two a depth, averaged | 30,121 | +29 ± 15 | 3.9% / 3.4% | 1,155 / 833 |
+| adaptive, 0.001, three ahead | one a depth | 30,125 | +33 ± 15 | 3.6% / 3.4% | 1,163 / 833 |
+
+- **None is a clear gain,** and the three share their races, so they are not separate evidence. Greedy, the same networks gained 103 ± 17 on blocks 0–3. Search finds most of what they know.
+- **One network a depth does as well as two here:** +4 ± 7. The second matters for making the labels, not for playing.
+- The adaptive player also spends more evaluations with them, about 40% more, so part of its gain may be extra search. Its table was fitted without them.
+
+`ENDINGS=file,19` makes `race` value boards with up to 19 pieces left by the pair ([`src/ending.h`](src/ending.h)), and `ENDINGS=file,19,1` by the first of each pair. `fitted/export.py` writes the file. [Every race](results/fitted/endings/search-races.csv).
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |
@@ -938,6 +956,16 @@ The row-and-column network (51,898 weights) trained on seven-piece targets from 
 | [1103189712](models/onephase-1103189712-27800.bin) | 4 hours | 27,800 | 27,023 ± 49 | 27,109 | −48 ± 169 |
 
 The second hour added 377 and 60, the next two 250 and 214. With decay the copies took 72 minutes, 2.2 hours and 4.2 hours. The machine's speed varied by up to about 1.5 times during these runs, so compare updates rather than seconds between runs.
+
+**Confirmed on fresh races.** Both 4-hour copies, greedy, fixed beforehand and raced once on blocks 100–115 (4,096 races each, [every race](results/confirmation-340-onephase.csv)), paired with networks raced there earlier:
+
+| Seed | Points | Against run 1 of the generator (27,050) | Against the first student (27,447) | Topped out |
+|---|---:|---:|---:|---:|
+| 642556484 | 27,334 ± 67 | +284 ± 87 | −113 ± 83 | 14.0% |
+| 1103189712 | 27,142 ± 68 | +93 ± 84 | −304 ± 83 | 16.0% |
+| Mean of both | 27,238 | +189 ± 75 | −209 ± 72 | |
+
+So about 4.2 core-hours from random weights at least match run 1, which took about 22. ± covers race luck only, not the spread between seeds. The student began by copying run 1, so its cost includes run 1's.
 
 The generator scores 27,158 on blocks 0–3 after about 22 core-hours. On those races both 4-hour copies are within one standard error of it. The runs were interrupted once and continued from saved states; seconds count training only.
 

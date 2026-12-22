@@ -16,6 +16,7 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 
 - **Headline:** mean points in 340-piece races from empty, no preview, plotted against compute per move. Every network gets a greedy score (one evaluation per reachable landing). Contenders also get scores with search, at a few budgets.
 - **Compute** is single-core time per move on one named machine, with network evaluations per move alongside, since time also depends on how well each network's code is optimised. Compare a small network with search against a large one without at equal compute. Greedy scores alone favour large networks.
+- **The frontier.** Andrew wants score against time per move tracked, and to hear of every player that beats the previous frontier significantly. [`tools/frontier.py`](tools/frontier.py) tests a player against the old frontier interpolated at its time, on the same reserved races, and again with its time raised by 40% (10% if timed side by side with an old player). It counts at two standard errors both ways. The coordinator reports it to Andrew.
 - **Also report** 100- and 1,000-piece races, and continuous play (points per piece and deaths per million). Run 10,000-piece races only for a new best player, with few games.
 - **Streams:** blocks 0–31 are for development and for picking models. They have been used heavily, so a score there flatters whatever was picked on it. Blocks 100–115 are for confirming a player already chosen: do not pick anything on them.
 - **Always** compare frozen networks on the same streams, with paired differences and standard errors. Say how many seeds, and whether the player was picked from several. Training score is a poor guide.
@@ -52,7 +53,7 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 
 - Pull before pushing to `training`, and merge rather than force-push. Give each experiment its own section and files.
 - Commit code, tables and small models here. Raw runs and large checkpoints go in the private lab repo. Session disks are temporary, so push anything worth keeping as soon as a run ends.
-- Keep every long run attached to your session: start it, or a watcher that waits for it, as a background task. A run that is only detached stops when an idle session loses its machine. Save resumable state every few minutes, and push it to the lab repo at each checkpoint.
+- Keep every long run attached to your session: start it, or a watcher that waits for it, as a background task. A run that is only detached stops when an idle session loses its machine. This helps you notice a restart but doesn't prevent one: two watched machines restarted on 22 December. So save resumable state every few minutes, have one command that restarts whatever is missing, set a reminder near each expected finish, and push state to the lab repo at each checkpoint.
 - Quote scoring rates as points per piece, not per 100. Older tables can stay as they are.
 - Publish null results too, briefly.
 - Andrew wants to see results as charts. Push the CSV behind every result (learning curves, score against time per move, paired differences) with standard errors, so it can be plotted.

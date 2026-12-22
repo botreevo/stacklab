@@ -46,6 +46,19 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 - **Always** compare frozen networks on the same streams, with paired differences and standard errors. Say how many seeds, and whether the player was picked from several. Training score is a poor guide.
 - A network trained to horizon H plans min(pieces left, H) ahead. State CAP, PLAY_H and RACE_H.
 
+### Taking the luck out
+
+**Search races at 340 pieces are scored with the luck of their pieces taken out, beside the plain score.** The luck of a race is what the judge expects from each piece dealt, less the average over the seven it could have been, added up. At even odds it averages 0 whoever plays and however poor the judge, so it can't favour a player, and it explains about 92% of the race-to-race variance. A comparison then needs about an eighth of the races. Record with `TIMES=file` (no measurable slowdown, 4 KB a race zipped), then run [`src/luck.c`](src/luck.c) and [`tools/luck.py`](tools/luck.py). The rules:
+- **The judge is named before the races.** The usual one is `models/taught/five-pair-1-24000-avg3000.bin`, one judge for both sides.
+- **The plain difference is always given beside the one with luck out.**
+- **Average luck and its error are given for each player.** That's the check: more than three standard errors from 0 means something is wrong, not lucky.
+- **Not for games whose odds were changed** (favour or luck dealing), as luck.c averages the seven evenly.
+- **Without search the gain is small at equal time,** 1.2 to 1.5 times, since the judge takes about 200 µs a move and the player 45.
+- **Other lengths:** build luck.c with `CFLAGS=-DRACE_H=n`. A 340-piece judge then plans the smaller of what's left and 340. The average is still right, but the judge doesn't see what a death costs beyond 340 pieces, so it removes less: 57% of the variance in a first 40 races of 1,000 pieces without search. Measure the gain before relying on it to plan a run.
+- **Races of other seeds or blocks compare too.** With luck out, pairing on the same pieces adds little.
+
+[Evidence](RESULTS.md#taking-the-luck-out).
+
 ### Endless games
 
 First, how long can a player live if it is trained only to survive? Then, how many points a piece can it score while staying that safe? The second question needs a rule for "that safe". This one was fixed on 22 December, before any survival-trained network had been measured:

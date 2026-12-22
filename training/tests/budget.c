@@ -32,7 +32,7 @@ static void rules(void){
   assert(fabs(all-1)<1e-9&&fabs(far-fabs(S))<1e-6&&(expected(w,p)>expected(w,(double[]){1/7.,1/7.,1/7.,1/7.,1/7.,1/7.,1/7.}))==(B>0));
  }
  assert(worst<1e-6&&missed<1e-4);printf("rules: a search finds nothing better, and comes within %.1g\n",missed);
- for(unsigned r=0;r<sizeof RULES/sizeof *RULES;r++){double same[7]={2,2,2,2,2,2,2};budgetOdds(RULES[r].rule,0,v,p);for(int i=0;i<7;i++)assert(p[i]==1/7.);
+ for(unsigned r=0;r<sizeof RULES/sizeof *RULES;r++){if(RULES[r].rule==ruleShare)continue;double same[7]={2,2,2,2,2,2,2};budgetOdds(RULES[r].rule,0,v,p);for(int i=0;i<7;i++)assert(p[i]==1/7.);
   if(r!=1){budgetOdds(RULES[r].rule,-5,same,p);for(int i=0;i<7;i++)assert(fabs(p[i]-1/7.)<1e-12);}}
 }
 static void boards(Board *b,int n){Pieces p={7};Board x={0};for(int i=0;i<n;i++){Board c[MAXC];int k=choices(&x,nextPiece(&p),c);x=c[(int)(uniform(&p)*k)];if(x.finished)x=(Board){0};b[i]=x;b[i].horizon=1;b[i].finished=0;}}

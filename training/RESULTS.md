@@ -2819,6 +2819,25 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 - **Against the 54,000-update network** at the same settings it leads by 1.18 ± 0.27 without search, 0.60 ± 0.24 at .1, 0.50 ± 0.22 at .02 and 0.03 ± 0.21 at .004, where it is also 9% faster.
 - [Races](results/taught/fast-races.csv), [times](results/timing/taught-fast.csv).
 
+### Taking the luck out
+
+**A comparison of two searching players needs about 8 times fewer races when the luck of the pieces is taken out, or 7.6 times less computing.** Luck is what a fixed judge expects once each piece is known, less its average over the seven pieces, added up over the race. It averages 0, so taking it out changes no average. 340 pieces, development blocks. The judge is the taught network's plain values, without search. Errors are one standard error, and Tetrises first.
+
+| A less B | races | Tetrises, plain | luck out | NES points, plain | luck out | fewer races needed |
+|---|---:|---:|---:|---:|---:|---:|
+| taught - previous record, search 3 ahead | 640 | +0.15 ± 0.139 | **+0.22 ± 0.049** | +130 ± 156 | +210 ± 56 | 8.2 |
+| taught - previous record, no search | 2,048 | +0.89 ± 0.102 | **+0.73 ± 0.039** | +965 ± 116 | +779 ± 40 | 6.8 |
+| taught - trained at horizon 500, no search | 2,048 | +0.52 ± 0.098 | **+0.51 ± 0.038** | +574 ± 110 | +564 ± 38 | 6.7 |
+
+- **The known answer comes out.** The [confirmation](#best-player-at-340-pieces-confirmed) of the first pair found +0.24 ± 0.05 in 4,096 paired races.
+- **It's honest.** Average luck in points: taught -66 ± 150 with search and +54 ± 84 without, record +14 ± 149 and -132 ± 96, horizon 500 +44 ± 89.
+- **One player's own score** needs 12 times fewer races with search (23.94 ± 0.036 Tetrises for the taught player from 640), and 9 without.
+- **The judge matters little.** On the first 512 races of the first pair the taught network, the previous record network and each player's own gave +0.23 ± 0.053, +0.24 ± 0.059 and +0.24 ± 0.055.
+- **Cost:** 200 µs a move, 9% of this search. Without search it's nearly five times the playing, and the gain at equal time is only 1.2.
+- Luck in points becomes Tetrises by the slope of Tetrises on luck, fitted on the other half of the races.
+
+[Every race](results/luck/races.csv.gz), [`src/luck.c`](src/luck.c), [`tools/luck.py`](tools/luck.py).
+
 ### Training for Tetrises against training for NES score
 
 Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's choice, and the NES rule's score is secondary. In strong play, does it matter which one a network trains for? **Plan and tests, fixed on 22 December before the training starts:**

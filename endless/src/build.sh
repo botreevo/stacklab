@@ -9,8 +9,10 @@ clang -O3 -ffp-contract=off -Wall -Wextra -o native native.c -lm
 if [ -n "$TRAINING" ]; then
   clang -O3 -ffp-contract=off -c -o player.o player.c
   objcopy $(for s in network networkSize judgeNetwork judgeSize rankPieces state played room ready resume begin play playPicked; do echo "--redefine-sym $s=P_$s"; done) player.o
-  gcc -std=gnu11 -O3 -march=native -fopenmp-simd -mprefer-vector-width=512 -w -I"$TRAINING/src" -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DDECAY=0 \
-    -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DFAST=1 -o trainer trainer.c player.o -lm -ldl
+  for only in 0 1; do
+    gcc -std=gnu11 -O3 -march=native -fopenmp-simd -mprefer-vector-width=512 -w -I"$TRAINING/src" -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DDECAY=0 \
+      -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DFAST=1 -DTETRIS_ONLY=$only -o $([ $only = 1 ] && echo trainer-tetrises || echo trainer) trainer.c player.o -lm -ldl
+  done
   gcc -std=gnu11 -O3 -march=native -fopenmp-simd -w -shared -fPIC -fvisibility=hidden -I"$TRAINING/src" -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DDECAY=0 \
     -DBANDROWS=5 -DSPATIAL=0 -DDELTA=0 -DSTART=-10 -DLONG_CYCLE=1 -o judge.so "$TRAINING/src/judge.c" -lm
 fi

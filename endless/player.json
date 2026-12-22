@@ -1,32 +1,78 @@
 {
- "id": "rows-columns-3e7-look3",
- "network": "network.bin",
  "judge": "judge.bin",
- "priceOfDying": 30000000.0,
- "searchAbove": -10,
- "searchTop": 3,
- "measured": {
-  "perGame": 4000000,
-  "low": 2600000,
-  "high": 6500000,
-  "pieces": 80000000,
-  "toppedOut": 20,
-  "tetrisRate": 47.3
- },
- "withoutSearch": {
-  "perGame": 1050000,
-  "low": 770000,
-  "high": 1490000
- },
- "checked": {
-  "pieces": 1000000,
-  "searched": 16499,
-  "trainerPieces": 1000000,
-  "differ": 2,
-  "dial": 0.5,
-  "dialPieces": 200000,
-  "dealtPieces": 200000,
-  "dealtDiffer": 20
- },
- "marks": []
+ "players": [
+  {
+   "id": "rows-columns-3e7-look3",
+   "name": "More Tetrises",
+   "network": "network.bin",
+   "priceOfDying": 30000000.0,
+   "searchAbove": -10,
+   "searchTop": 3,
+   "onlyTetrises": false,
+   "aim": "It was trained on the normal scores with a high price on dying, so it plays for Tetrises and takes a few more chances.",
+   "measured": {
+    "perGame": 4000000,
+    "low": 2600000,
+    "high": 6500000,
+    "pieces": 80000000,
+    "toppedOut": 20,
+    "tetrisRate": 47.3,
+    "ofMax": 56.2
+   },
+   "withoutSearch": {
+    "perGame": 1050000,
+    "low": 770000,
+    "high": 1490000
+   },
+   "checked": {
+    "pieces": 1000000,
+    "searched": 16499,
+    "trainerPieces": 1000000,
+    "differ": 2,
+    "dial": 0.5,
+    "dialPieces": 200000,
+    "dealtPieces": 200000,
+    "dealtDiffer": 20
+   },
+   "marks": []
+  },
+  {
+   "id": "only-tetrises-6e8-look3",
+   "name": "Longer games",
+   "network": "network-lasting.bin",
+   "priceOfDying": 600000000.0,
+   "searchAbove": -10,
+   "searchTop": 3,
+   "onlyTetrises": true,
+   "aim": "It was trained in a game where only Tetrises score, and where dying costs as much as 500,000 of them. It takes the safe landing more often, so it makes fewer Tetrises but lives long enough to make more of them in a game.",
+   "measured": {
+    "perGame": 33333333,
+    "low": 15314552,
+    "high": 90830883,
+    "pieces": 200000000,
+    "toppedOut": 6,
+    "tetrisRate": 40.1,
+    "ofMax": 49.5,
+    "tetrisesPerGame": 1338237,
+    "tetrisesLow": 614835,
+    "tetrisesHigh": 3646597
+   },
+   "withoutSearch": {
+    "perGame": 11111111,
+    "low": 5853155,
+    "high": 24299133
+   },
+   "checked": {
+    "pieces": 3000000,
+    "searched": 7788,
+    "trainerPieces": 1000000,
+    "differ": 7,
+    "dial": 0.5,
+    "dialPieces": 200000,
+    "dealtPieces": 200000,
+    "dealtDiffer": 28
+   },
+   "marks": []
+  }
+ ]
 }

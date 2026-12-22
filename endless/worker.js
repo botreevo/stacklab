@@ -1,17 +1,22 @@
 'use strict';
-// Runs the player. Messages in: {load} once, then {begin: seed}, {restore: {color, random}} or {run: pieces, ms, strength} or {pick: piece}.
+// Runs the player. Messages in: {load} once and {choose: a player's number} before anything else, then {begin: seed}, {restore: {color, random}} or {run: pieces, ms, strength} or {pick: piece}.
 // Every answer about a board comes with the adversary's ranks for the next piece, 1 the kindest.
-let w,view,at,moves,room;
+let w,view,at,moves,room,config;const networks=[];
 const snapshot=()=>({color:new Uint8Array(w.memory.buffer,at+8,200).slice(),random:view.getBigUint64(at,true).toString(),ranks:Array.from(new Float64Array(w.memory.buffer,w.rankPieces(),7))});
+const get=async(name,as)=>{const r=await fetch(name);if(!r.ok)throw new Error(name+' is missing');return r[as]()};
 async function load(){
- const get=async(name,as)=>{const r=await fetch(name);if(!r.ok)throw new Error(name+' is missing');return r[as]()};
- const config=await get('player.json','json'),[code,net,judge]=await Promise.all([get('player.wasm','arrayBuffer'),get(config.network,'arrayBuffer'),get(config.judge,'arrayBuffer')]);
+ config=await get('player.json','json');const[code,judge]=await Promise.all([get('player.wasm','arrayBuffer'),get(config.judge,'arrayBuffer')]);
  w=(await WebAssembly.instantiate(code)).instance.exports;
- if(net.byteLength!==w.networkSize()||judge.byteLength!==w.judgeSize())throw new Error('The network file has the wrong size');
- new Uint8Array(w.memory.buffer).set(new Uint8Array(net),w.network());new Uint8Array(w.memory.buffer).set(new Uint8Array(judge),w.judgeNetwork());w.ready(config.priceOfDying,config.searchAbove,config.searchTop);
+ if(judge.byteLength!==w.judgeSize())throw new Error('The network file has the wrong size');
+ new Uint8Array(w.memory.buffer).set(new Uint8Array(judge),w.judgeNetwork());
  view=new DataView(w.memory.buffer);at=w.state();moves=w.played();room=w.room();return config}
+// A network is fetched the first time it's chosen. If that fails, the one before stays in place.
+async function choose(i){
+ const p=config.players[i],net=networks[i]||await get(p.network,'arrayBuffer');if(net.byteLength!==w.networkSize())throw new Error('The network file has the wrong size');
+ networks[i]=net;new Uint8Array(w.memory.buffer).set(new Uint8Array(net),w.network());w.ready(p.priceOfDying,p.searchAbove,p.searchTop,p.onlyTetrises)}
 onmessage=async({data:m})=>{try{
  if(m.load)return postMessage({config:await load()});
+ if('choose' in m){await choose(m.choose);return postMessage({})}
  if('begin' in m){w.begin(m.begin);return postMessage(snapshot())}
  if(m.restore){new Uint8Array(w.memory.buffer,at+8,200).set(m.restore.color);view.setBigUint64(at,BigInt(m.restore.random),true);w.resume();return postMessage(snapshot())}
  if('pick' in m)m.run=1;

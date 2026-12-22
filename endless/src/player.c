@@ -19,7 +19,7 @@ typedef float f4 __attribute__((vector_size(16)));
 typedef float f4u __attribute__((vector_size(16),aligned(4),may_alias)); // the weights aren't all aligned
 typedef int32_t i4 __attribute__((vector_size(16)));
 enum {H=16,R=24,C=16,D=64,F=18*R+10*C+16,Patterns=4096,Ways=256,Ceiling=15,MaxC=256};
-static const int worth[5]={0,40,100,300,1200};
+static int worth[5]={0,40,100,300,1200}; // or only the last, for a network trained where only Tetrises score
 
 // ---------------------------------------------------------------- the rules
 // Pieces I O J L S Z T with four turns each, as 4x4 grids read from the top left.
@@ -230,9 +230,9 @@ EXPORT(judgeSize) int judgeSize(void){return sizeof judgeNet;}
 // Ranks the seven pieces for the board as it stands, 1 the kindest.
 EXPORT(rankPieces) double *rankPieces(void){rank(&board,ranks);return ranks;}
 EXPORT(room) int room(void){return Room;}
-// Call once the weights are in place.
-EXPORT(ready) void ready(double priceOfDying,double searchAbove,int searchTop){
- price=priceOfDying;above=searchAbove;keep=searchTop;
+// Call when the weights are in place, and again after changing them.
+EXPORT(ready) void ready(double priceOfDying,double searchAbove,int searchTop,int onlyTetrises){
+ price=priceOfDying;above=searchAbove;keep=searchTop;worth[1]=onlyTetrises?0:40;worth[2]=onlyTetrises?0:100;worth[3]=onlyTetrises?0:300;
  for(int s=0;s<28;s++)for(int k=0,n=0;k<16;k++)if(GRIDS[s]>>(15-k)&1){cellY[s][n]=k/4;cellX[s][n++]=k%4;}
  tabulate();tabulateJudge();
 }

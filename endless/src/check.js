@@ -1,9 +1,9 @@
-// Plays the same games as ./native in WebAssembly, and prints the same lines. usage: node check.js NETWORK JUDGE PRICE ABOVE KEEP SEED PIECES STRENGTH
-const fs=require('fs'),[,,file,judge,price,above,keep,first,most,strength]=process.argv;
+// Plays the same games as ./native in WebAssembly, and prints the same lines. usage: node check.js NETWORK JUDGE PRICE ABOVE KEEP ONLY_TETRISES SEED PIECES STRENGTH
+const fs=require('fs'),[,,file,judge,price,above,keep,only,first,most,strength]=process.argv;
 (async()=>{
  const w=(await WebAssembly.instantiate(fs.readFileSync(__dirname+'/../player.wasm'))).instance.exports,net=fs.readFileSync(file);
  if(net.length!==w.networkSize())throw 'wrong size';
- new Uint8Array(w.memory.buffer).set(net,w.network());new Uint8Array(w.memory.buffer).set(fs.readFileSync(judge),w.judgeNetwork());w.ready(+price,+above,+keep);
+ new Uint8Array(w.memory.buffer).set(net,w.network());new Uint8Array(w.memory.buffer).set(fs.readFileSync(judge),w.judgeNetwork());w.ready(+price,+above,+keep,+only);
  let seed=+first,searched=0,lines=0,quads=0,over=0;const view=new DataView(w.memory.buffer),check=w.state()+208,moves=w.played();w.begin(seed);
  for(let n=0;n<+most;){
   const k=w.play(Math.min(1000,most-n),+strength),c=view.getUint32(check,true);

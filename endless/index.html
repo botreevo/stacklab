@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
-<title>Endless Tetris, played live by a small network</title>
+<title>Endless Tetris, played live by small networks</title>
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="page.css">
@@ -16,6 +16,7 @@
 <p id="problem" role="alert"></p>
 <div class="layout">
 <div class="boardcol">
+<div class="players" id="players" role="group" aria-label="Which player"></div>
 <dl class="hud"><div><dt>Pieces</dt><dd id="pieces">–</dd></div><div><dt>Tetrises</dt><dd id="quads">–</dd></div><div><dt>Tetris rate</dt><dd id="rate">–</dd></div></dl>
 <div class="boardwrap"><canvas id="board" width="240" height="384" role="img" aria-label="Tetris board"></canvas><span class="pill" id="pill"></span></div>
 <div class="actions"><button id="play" class="primary" disabled>Play</button><button id="step" disabled aria-label="Play one piece">+1</button><button id="flat" disabled aria-pressed="false">Flat out</button><button id="pick" disabled aria-pressed="false">You pick</button></div>
@@ -45,7 +46,7 @@
 <canvas id="chart" role="img" aria-label="The network's risk estimate over time"></canvas>
 </section>
 <section class="card">
-<h2>Your browser’s tally</h2>
+<h2>Your browser’s tally<span id="whose"></span></h2>
 <table><thead><tr><th></th><th>This game</th><th id="allHead">All games</th></tr></thead><tbody id="rows"></tbody></table>
 <p class="note"><span id="mixed"></span> <button class="link" id="fresh" hidden>Start a new game</button></p>
 <p class="note" id="past"></p>

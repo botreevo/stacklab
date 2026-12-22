@@ -1,4 +1,4 @@
-// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick]
+// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick|players]
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],dir=path.join(__dirname,'..'),site=path.join(dir,'..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.bin':'application/octet-stream','.svg':'image/svg+xml','.woff':'font/woff'};
 (async()=>{
@@ -8,8 +8,9 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  const watch=p=>{p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&p.errors.push(m.text()));p.on('request',r=>{if(!r.url().startsWith(root)&&!r.url().startsWith('data:'))p.errors.push('request '+r.url())})};
  const ready=p=>p.waitForFunction(()=>!document.getElementById('play').disabled),count=p=>p.evaluate(()=>game.pieces),stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem(key)));
  const shot=(p,n,o)=>p.evaluate(()=>scrollTo(0,0)).then(()=>p.screenshot({path:`${out}/live-${n}.png`,...o}));
- const w=(await WebAssembly.instantiate(fs.readFileSync(dir+'/player.wasm'))).instance.exports,config=JSON.parse(fs.readFileSync(dir+'/player.json')),net=fs.readFileSync(dir+'/'+config.network);
- new Uint8Array(w.memory.buffer).set(net,w.network());new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+config.judge),w.judgeNetwork());w.ready(config.priceOfDying,config.searchAbove,config.searchTop);
+ const w=(await WebAssembly.instantiate(fs.readFileSync(dir+'/player.wasm'))).instance.exports,config=JSON.parse(fs.readFileSync(dir+'/player.json'));
+ const use=p=>{new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+p.network),w.network());w.ready(p.priceOfDying,p.searchAbove,p.searchTop,p.onlyTetrises)};
+ new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+config.judge),w.judgeNetwork());use(config.players[0]);
  function again(s){w.begin(s.game.seed);for(let n=0;n<s.game.pieces;)n+=w.play(Math.min(1024,s.game.pieces-n),s.game.strength);const v=new DataView(w.memory.buffer),a=w.state();return[v.getBigUint64(a,true).toString(),Array.from(new Uint8Array(w.memory.buffer,a+8,200)).join('')]}
  const wide=async()=>{
   const p=await open({viewport:{width:1280,height:800},colorScheme:'light'});
@@ -62,5 +63,32 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await p.tap('#pick');const n=await p.evaluate(async()=>{const was=game.pieces;for(let i=0;!over&&i<3000;i++){if(wanted.length<9)pick(4+i%2);if(falling)falling.phase=1;await frame()}while(busy)await frame();return game.pieces-was});assert(await p.evaluate(()=>over),'S and Z never killed it');await shot(p,'pick-over');
   s=await stored(p);assert.deepEqual(s.done,{});assert.equal(s.past.length,1);await tap(1);await idle();assert.equal(await count(p),1);
   await p.tap('#play');await p.waitForTimeout(900);assert(await p.evaluate(()=>playing&&!picking&&game.pieces>1&&document.querySelector('#picker').hidden));assert.deepEqual(p.errors,[]);console.log('pick ok, S and Z lasted about',n)};
- const only=process.argv[3];if(only){await({wide,phone,dial,pick})[only]();await b.close();return server.close()}
- await dial();await wide();await phone();await pick();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});
+ // Two players: the second is fetched when chosen, and each has its own game, tally and replay.
+ const players=async()=>{
+  const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true}),second=config.players[1].network,asked=[];p.on('request',r=>asked.push(r.url().split('/').pop()));
+  const choose=k=>p.tap(`#players button:nth-child(${k+1})`),loaded=i=>p.waitForFunction(i=>loading<0&&player===config.players[i],i),stop=async()=>{await p.tap('#play');await p.waitForFunction(()=>!busy)};
+  assert(await p.evaluate(()=>document.getElementById('play').getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth),'Play is off the first screen');
+  await p.tap('#flat');await p.waitForTimeout(1500);assert(!asked.includes(second),'fetched before it was chosen');
+  // a failed download leaves the first player going
+  await p.context().route('**/'+second,r=>r.fulfill({status:404,body:''}));await choose(1);await p.waitForFunction(()=>document.getElementById('problem').textContent.includes('could not be loaded'));await p.waitForFunction(()=>loading<0&&playing);
+  let n=await count(p);await p.waitForTimeout(800);assert(await count(p)>n);await p.context().unroute('**/'+second);await stop();p.errors=p.errors.filter(e=>!e.includes('404'));
+  const first=await stored(p);assert.deepEqual(again(first),[first.random,first.board],'after a failed download');
+  let go;const held=new Promise(r=>go=r);await p.context().route('**/'+second,async r=>{await held;await r.continue()});await choose(1);await p.waitForTimeout(200);assert((await p.textContent('#players')).includes('Loading'));assert(await p.isDisabled('#play'));await shot(p,'players-loading');go();await loaded(1);
+  assert.equal(await count(p),0);assert.equal(await p.evaluate(()=>Object.keys(done).length),0);assert.equal(await p.textContent('#problem'),'');
+  await p.tap('#play');await p.waitForTimeout(3000);await stop();let s=await stored(p);use(config.players[1]);assert(s.game.pieces>1000);assert.deepEqual(again(s),[s.random,s.board],'the second player');console.log('second player:',s.game.pieces,'pieces,',s.game.searched,'searched');
+  use(config.players[0]);assert.notDeepEqual(again(s),[s.random,s.board],'both players play alike');use(config.players[1]);
+  // it can be handed pieces, and dealt unkind ones, too
+  await p.tap('#pick');await p.waitForFunction(()=>!busy);const b=await p.evaluate(()=>Array.from(board));await p.tap('#picker button:nth-child(6)');await p.waitForFunction(()=>!busy&&!wanted.length);
+  new Uint8Array(w.memory.buffer,w.state()+8,200).set(b);w.resume();w.playPicked(5);assert.equal(await p.evaluate(()=>Array.from(board).join('')),Array.from(new Uint8Array(w.memory.buffer,w.state()+8,200)).join(''));await shot(p,'players-pick');await p.tap('#pick');
+  await p.evaluate(()=>{$('dial').value=STRENGTHS.indexOf(.99);$('dial').oninput()});await p.click('#fresh');await p.waitForFunction(()=>!busy&&!game.pieces);await p.tap('#flat');await p.waitForFunction(()=>(done[.99]||none).games>=2,null,{timeout:60000});await stop();
+  await p.tap('#flat');await p.waitForTimeout(400);if(await p.evaluate(()=>playing))await stop();
+  s=await stored(p);await p.reload();await ready(p);assert.equal(await p.evaluate(()=>player.id),config.players[1].id);assert.equal(await count(p),s.game.pieces);
+  // back to the first: same game, same tally, and the dial where it was
+  await choose(0);await loaded(0);const back=await stored(p);assert.deepEqual({...back,speed:0},{...first,speed:0});assert.equal(await p.evaluate(()=>strength),0);
+  await choose(1);await loaded(1);assert.deepEqual({...await stored(p),speed:0},{...s,speed:0});assert.equal(asked.filter(x=>x===second).length,3);
+  // chosen while playing, it carries on playing
+  await choose(0);await loaded(0);await p.fill('#speed','12');await p.tap('#play');await p.waitForTimeout(700);await choose(1);await loaded(1);await p.waitForFunction(()=>playing&&falling&&falling.phase>.35&&falling.phase<.6,null,{polling:20});await shot(p,'players');await p.tap('#play');
+  await p.setViewportSize({width:1280,height:800});await p.waitForFunction(()=>!busy);await shot(p,'players-wide',{fullPage:true});await p.setViewportSize({width:320,height:568});await p.waitForTimeout(200);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await shot(p,'players-small');
+  assert.deepEqual(p.errors,[]);console.log('players ok')};
+ const only=process.argv[3];if(only){await({wide,phone,dial,pick,players})[only]();await b.close();return server.close()}
+ await dial();await wide();await phone();await pick();await players();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});

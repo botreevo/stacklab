@@ -20,7 +20,7 @@ function route(b,m){
 const nothing=()=>({pieces:0,lines:0,quads:0,points:0,searched:0});
 // strength: what every piece so far was dealt at. mixed: the dial moved during the game, so it counts in no total.
 const fresh=seed=>({seed,strength,mixed:false,...nothing(),recent:[],whole:[],size:1,part:0,high:-99});
-let config,key,saving=false,game,board,random,last=null,done={},past=[],over=false,ranks=[4,4,4,4,4,4,4],strength=0;
+let config,player,key,saving=false,loading=-1,game,board,random,last=null,done={},past=[],over=false,ranks=[4,4,4,4,4,4,4],strength=0;
 let picking=false,wanted=[],before=null; // the pieces tapped and not yet dealt, and the risk before the last one
 const none={games:0,longest:0,...nothing()},tally=()=>done[strength]||none;
 let playing=false,flat=false,speed=6,view='recent',falling=null,rateNow=0,busy=false;
@@ -46,8 +46,11 @@ function commit(r){
   if(!game.mixed){const d=done[game.strength]||(done[game.strength]={...none});d.games++;d.longest=Math.max(d.longest,game.pieces);for(const k in nothing())d[k]+=game[k]}
   save()}}
 const counts=()=>!over&&!game.mixed&&(game.strength===strength||!game.pieces),total=k=>tally()[k]+(counts()?game[k]:0);
-async function newGame(){game=fresh(crypto.getRandomValues(new Uint32Array(1))[0]);({color:board,random,ranks}=await ask({begin:game.seed}));over=false;last=falling=before=null;save()}
-function save(){if(!saving)return;try{localStorage.setItem(key,JSON.stringify({game,board:Array.from(board).join(''),random,over,done,past,strength,speed:$('speed').value}))}catch{saving=false;tell('This browser won’t store the tally, so it will be lost when the page closes.')}}
+const CHOICE='stacklab-endless:player';
+const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+async function newGame(){game=fresh(seed());({color:board,random,ranks}=await ask({begin:game.seed}));over=false;last=falling=before=null;save()}
+const kept={}; // each player's game and tally, so that going back to one carries on
+function save(){const all=JSON.stringify({game,board:Array.from(board).join(''),random,over,done,past,strength,speed:$('speed').value});kept[key]=all;if(!saving)return;try{localStorage.setItem(key,all);localStorage.setItem(CHOICE,player.id)}catch{saving=false;tell('This browser won’t store the tally, so it will be lost when the page closes.')}}
 const tell=s=>{$('problem').textContent=s};
 // ---------------------------------------------------------------- drawing
 const canvas=$('board'),chart=$('chart'),g=canvas.getContext('2d'),h=chart.getContext('2d'),SOLID=Blocks.solid(CELL),GHOST=Blocks.ghost(CELL),EMPTY=Blocks.empty(CELL),RED=Blocks.empty(CELL,Blocks.RED);
@@ -78,7 +81,7 @@ function drawChart(){
  h.font='11px RallyText,sans-serif';h.textBaseline='middle';h.textAlign='right';for(const[v,s]of[[0,'100%'],[-2,'1%'],[-4,'1 in 10k'],[-6,'1 in 1M']]){h.fillStyle=LINE;h.fillRect(AX,y(v)-.5,w-AX-PAD,1);h.fillStyle=INK;h.fillText(s,AX-4,y(v))}
  if(!game)return;
  // it searches above this line
- const mark=y(config.searchAbove/Math.LN10);h.strokeStyle=SEARCH;h.setLineDash([3,4]);h.lineWidth=1;h.beginPath();h.moveTo(AX,mark);h.lineTo(w-PAD,mark);h.stroke();h.setLineDash([]);
+ const mark=y(player.searchAbove/Math.LN10);h.strokeStyle=SEARCH;h.setLineDash([3,4]);h.lineWidth=1;h.beginPath();h.moveTo(AX,mark);h.lineTo(w-PAD,mark);h.stroke();h.setLineDash([]);
  const recent=view==='recent',data=recent?game.recent:game.part?[...game.whole,game.high]:game.whole,n=recent?RECENT:Math.max(data.length,2),x=i=>AX+(w-AX-PAD)*(recent?i+n-data.length:i)/(n-1);
  h.strokeStyle=RISK;h.lineWidth=1.3;h.beginPath();data.forEach((v,i)=>h[i?'lineTo':'moveTo'](x(i),y(v>50?v-100:v)));h.stroke();
  if(recent){h.fillStyle=GOLD;data.forEach((v,i)=>{if(v>50)h.fillRect(x(i)-.6,bottom+3,1.2,10)})}}
@@ -89,12 +92,12 @@ function drawNumbers(){
  $('pieces').textContent=fmt(game.pieces);$('quads').textContent=fmt(game.quads);$('rate').textContent=percent(4*game.quads,game.lines);$('ppp').innerHTML=ofMax(game.points,game.pieces)+'<small>of the maximum</small>';
  $('risk').textContent=now?chance(now.risk):'–';$('risk').className=now&&now.risk>-2?'hot':'';
  const searching=now&&now.searched&&!flat&&speed<=QUICK;$('search').innerHTML=percent(game.searched,game.pieces)+`<small>${searching?'yes, this move':'of moves'}</small>`;$('search').className=searching?'on':'';
- $('play').textContent=playing?'Pause':'Play';$('step').disabled=playing||busy;$('flat').setAttribute('aria-pressed',flat);$('speed').disabled=flat;
+ $('play').textContent=playing?'Pause':'Play';$('step').disabled=playing||busy||loading>=0;$('flat').setAttribute('aria-pressed',flat);$('speed').disabled=flat;
  $('speedOut').textContent=flat?(playing&&rateNow?fmt(Number(rateNow.toPrecision(2)))+' pieces/s':'flat out'):speed+' pieces/s';
  const rows=[['Pieces',fmt(game.pieces),fmt(total('pieces'))],['Lines',fmt(game.lines),fmt(total('lines'))],['Tetrises',fmt(game.quads),fmt(total('quads'))],['Tetris rate',percent(4*game.quads,game.lines),percent(4*total('quads'),total('lines'))],
   ['Score, % of maximum',ofMax(game.points,game.pieces),ofMax(total('points'),total('pieces'))],['Games topped out',over?'1':'0',fmt(tally().games)],['Longest game','',fmt(Math.max(tally().longest,counts()?game.pieces:0))]];
  $('rows').innerHTML=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
- $('allHead').textContent=strength?'All at '+strength:'All games';
+ $('whose').textContent=config.players.length>1?': '+player.name:'';$('allHead').textContent=strength?'All at '+strength:'All games';
  $('mixed').textContent=game.picked?'You picked pieces in this game, so it won’t count in any total.':game.mixed?'The dial moved during this game, so it won’t count in any total.':game.pieces&&game.strength!==strength?'This game was dealt at '+game.strength+' so far. If it goes on at '+strength+', it won’t count in any total.':'';
  $('fresh').hidden=!game.mixed;$('pick').setAttribute('aria-pressed',picking);
  $('change').textContent=over?'It topped out. Pick a piece to start another game.':before!=null&&last&&!falling?`Its risk went from ${chance(before)} to ${chance(last.risk)}.`:'Pick the piece it has to place next.';
@@ -126,7 +129,7 @@ async function run(){
   }
  }catch(e){playing=false;tell(e.message)}
  busy=false;save();draw()}
-function toggle(){if(!game)return;setPicking(false);playing=!playing;rateNow=0;if(playing)run();draw()}
+function toggle(){if(!game||loading>=0)return;setPicking(false);playing=!playing;rateNow=0;if(playing)run();draw()}
 function setDial(){strength=STRENGTHS[+$('dial').value];$('dialOut').textContent=strength||'off';
  $('dialNote').textContent=strength?`Another network judges which pieces would hurt this board most. The worst is dealt ${Number(((1+strength)/(1-strength)).toPrecision(3))} times as often as the best.`:'Off: every piece is equally likely, as in the real game. Turn it up to be dealt more of the pieces that hurt.';if(game)draw()}
 // You pick: each tap deals one piece, and the network finds out what it is only then.
@@ -146,44 +149,68 @@ async function deal(){
  }catch(e){tell(e.message)}
  busy=false;save();draw();if(playing)run()}
 function pick(k){if(!picking||!game||wanted.length>=20)return;wanted.push(k);deal()}
-async function step(){if(busy||playing||!game)return;busy=true;try{if(falling)commit(falling.result);else if(over)await newGame();else commit(await get(1))}catch(e){tell(e.message)}busy=false;save();draw();if(playing)run()}
+async function step(){if(busy||playing||!game||loading>=0)return;busy=true;try{if(falling)commit(falling.result);else if(over)await newGame();else commit(await get(1))}catch(e){tell(e.message)}busy=false;save();draw();if(playing)run()}
 function setSpeed(){speed=2*Math.pow(250,$('speed').value/100);speed=speed<10?Math.round(speed*2)/2:Math.round(speed);if(game)draw()}
-function goFlat(){if(!game)return;setPicking(false);flat=!flat;rateNow=0;if(flat&&!playing)toggle();else draw()}
+function goFlat(){if(!game||loading>=0)return;setPicking(false);flat=!flat;rateNow=0;if(flat&&!playing)toggle();else draw()}
 const show=v=>{view=v;$('recent').setAttribute('aria-pressed',v==='recent');$('whole').setAttribute('aria-pressed',v==='whole');drawChart()};
 $('play').onclick=toggle;$('step').onclick=step;$('pick').onclick=()=>setPicking(!picking);
 NAMES.split('').forEach((n,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Deal '+n);b.append(Blocks.badge(k));b.onclick=()=>pick(k);$('picker').append(b)});
 $('flat').onclick=goFlat;$('speed').oninput=setSpeed;$('dial').max=STRENGTHS.length-1;$('dial').oninput=setDial;$('recent').onclick=()=>show('recent');$('whole').onclick=()=>show('whole');
+// Another player: this one's game and tally wait where they are.
+async function take(i){
+ const p=config.players[i],k='stacklab-endless:'+p.id;let old=null;
+ try{old=JSON.parse((kept[k]??(saving?localStorage.getItem(k):null))?.replaceAll('"looked"','"searched"')??null)}catch{}
+ if(old?.board.length!==200)old=null;
+ const now=old||{game:fresh(seed()),done:{},past:[],over:false},r=await ask(old?{restore:{color:Uint8Array.from(old.board,Number),random:old.random}}:{begin:now.game.seed});
+ // Nothing waits from here on, so a save can't mix two players up.
+ player=p;key=k;({game,done,past,over}=now);({color:board,random,ranks}=r);last=falling=before=null;rateNow=0;
+ if(old)$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));setDial();describe();save();return old}
+async function change(i){
+ if(loading>=0||!game||config.players[i]===player)return;
+ const on=playing;loading=i;playing=false;setPicking(false);tell('');showPlayers();
+ while(busy)await frame();busy=true;
+ try{if(falling)commit(falling.result);save();await ask({choose:i});await take(i)}catch(e){tell('That player could not be loaded: '+e.message+'. Still playing the one before.')}
+ busy=false;loading=-1;showPlayers();draw();if(on&&!playing)toggle()}
+const million=x=>{const n=Number(x.toPrecision(3));return n>=1e6?n/1e6+' million':fmt(n)};
+function showPlayers(){
+ if(config.players.length<2)return;
+ const wrap=$('players');if(!wrap.children.length)config.players.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${p.name}</b><small></small><small></small>`;b.onclick=()=>change(i);wrap.append(b)});
+ [...wrap.children].forEach((b,i)=>{const p=config.players[i],s=b.querySelectorAll('small');b.setAttribute('aria-pressed',loading<0?p===player:i===loading);b.setAttribute('aria-busy',i===loading);b.disabled=loading>=0;
+  s[0].textContent=i===loading?'Loading…':p.measured.tetrisRate+'% Tetris rate';s[1].textContent='~'+million(+p.measured.perGame.toPrecision(2))+' pieces a game'});
+ for(const id of['play','step','flat','pick','reset','dial'])$(id).disabled=loading>=0}
 async function restart(){playing=false;while(busy)await frame();busy=true;try{await newGame()}catch(e){tell(e.message)}busy=false;draw()}
-$('fresh').onclick=restart;$('reset').onclick=async()=>{if(!confirm('Clear every game counted in this browser?'))return;playing=false;while(busy)await frame();done={};past=[];await restart()};
+$('fresh').onclick=restart;$('reset').onclick=async()=>{if(!confirm(config.players.length>1?`Clear every game by “${player.name}” counted in this browser?`:'Clear every game counted in this browser?'))return;playing=false;while(busy)await frame();done={};past=[];await restart()};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,on=e.target;
  if(k===' '){if(on.tagName==='BUTTON')return;toggle()}else if(on.type==='range')return;else if(picking&&NAMES.includes(k.toUpperCase()))pick(NAMES.indexOf(k.toUpperCase()));else if(k==='ArrowRight')step();else if(k==='f'||k==='F')goFlat();
  else if((k==='ArrowUp'||k==='ArrowDown')&&!flat){$('speed').value=+$('speed').value+(k==='ArrowUp'?5:-5);setSpeed()}else return;e.preventDefault()});
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);addEventListener('resize',()=>draw());
 // ---------------------------------------------------------------- starting
 function describe(){
- const m=config.measured,w=config.withoutSearch,c=config.checked,big=x=>x>=1e6?(x/1e6).toFixed(x%1e6?1:0)+' million':fmt(x);
- const p=[`A small network plays, and it never knows which piece comes next. When a board looks risky it stops to think: it takes its ${config.searchTop} best landings and scores each by how well it could play all seven pieces that might follow, treating them as equally likely, whatever the dial says. A game ends when a column is above 15 rows once lines have cleared, and then the next one starts.`,
-  `<strong>How good it really is.</strong> On ordinary pieces it averaged ${big(m.perGame)} pieces a game, with ${m.tetrisRate}% of its lines cleared as Tetrises. That is from ${big(m.pieces)} pieces with ${m.toppedOut} top-outs, so the true average is probably between ${big(m.low)} and ${big(m.high)} pieces a game. Without that thinking, the same network averages ${(w.perGame/1e6).toFixed(2)} million (${(w.low/1e6).toFixed(2)} to ${(w.high/1e6).toFixed(2)} million). Your own tally will take many games to settle.`,
-  `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers. Above the green dashed line it stops to think.`,
-  `<strong>Unkind pieces.</strong> A second network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700.`,
+ const m=player.measured,w=player.withoutSearch,c=player.checked,many=config.players.length>1;
+ const p=[`A small network plays, and it never knows which piece comes next. When a board looks risky it stops to think: it takes its ${player.searchTop} best landings and scores each by how well it could play all seven pieces that might follow, treating them as equally likely, whatever the dial says. A game ends when a column is above 15 rows once lines have cleared, and then the next one starts.`,
+  `<strong>${many?`${player.name}: how good it really is.`:'How good it really is.'}</strong> ${many?player.aim+' ':''}On ordinary pieces it averaged ${million(+m.perGame.toPrecision(2))} pieces a game, with ${m.tetrisRate}% of its lines cleared as Tetrises and ${m.ofMax}% of the maximum score. That is from ${million(m.pieces)} pieces with ${m.toppedOut} top-outs, so the true average is probably between ${million(m.low)} and ${million(m.high)} pieces a game.${m.tetrisesPerGame?` It made about ${million(m.tetrisesPerGame)} Tetrises a game (${million(m.tetrisesLow)} to ${million(m.tetrisesHigh)}).`:''} Without that thinking, the same network averages ${million(w.perGame)} (${million(w.low)} to ${million(w.high)}). Your own tally will take many games to settle${m.perGame>1e7?', and one average game can take an hour or more flat out':''}.`,
+  `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers.${many?' Each player has its own scale, so don’t compare one’s risk with the other’s.':''} Above the green dashed line it stops to think.`,
+  `<strong>Unkind pieces.</strong> Another network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700. The player wasn’t trained for unkind pieces.`,
   `<strong>You pick.</strong> You can choose the pieces yourself, one at a time, and hand back to chance whenever you like. The network still finds out what each piece is only when it is dealt.`,
   `<strong>The maximum score</strong> is what clearing every line in a Tetris would earn: 120 points a piece.`,
   `Everything runs on your device. It stops while the tab is hidden, and flat out it uses one processor core and more battery.`];
- if(c)p.push(`<strong>Checked against the original.</strong> The program on this page made exactly the same moves as a native build of the same code over ${big(c.pieces)} pieces, ${fmt(c.searched)} of them after stopping to think, and over ${fmt(c.dialPieces)} more with the dial at ${c.dial}. The program that trained the network adds up its numbers in a different order. Asked about the same ${big(c.trainerPieces)} boards, it chose differently on ${fmt(c.differ)}. At ${c.dial} the original judge would have dealt a different piece on ${fmt(c.dealtDiffer)} of ${fmt(c.dealtPieces)} boards.`);
- for(const k of config.marks){const e=document.createElement('span');let i=0;while(i<STRENGTHS.length-2&&STRENGTHS[i+1]<k.at)i++;e.style.left=(i+(k.at-STRENGTHS[i])/(STRENGTHS[i+1]-STRENGTHS[i]))/(STRENGTHS.length-1)*100+'%';e.textContent=k.label;$('marks').append(e)}
+ if(many)p.splice(2,0,`<strong>Changing player</strong> starts a separate game with its own tally. Go back and the other one carries on where it was.`);
+ if(c)p.push(`<strong>Checked against the original.</strong> The program on this page made exactly the same moves as a native build of the same code over ${million(c.pieces)} pieces, ${fmt(c.searched)} of them after stopping to think, and over ${fmt(c.dialPieces)} more with the dial at ${c.dial}. The program that trained the network adds up its numbers in a different order. Asked about the same ${million(c.trainerPieces)} boards, it chose differently on ${fmt(c.differ)}. At ${c.dial} the original judge would have dealt a different piece on ${fmt(c.dealtDiffer)} of ${fmt(c.dealtPieces)} boards.`);
+ $('marks').textContent='';
+ for(const k of player.marks){const e=document.createElement('span');let i=0;while(i<STRENGTHS.length-2&&STRENGTHS[i+1]<k.at)i++;e.style.left=(i+(k.at-STRENGTHS[i])/(STRENGTHS[i+1]-STRENGTHS[i]))/(STRENGTHS.length-1)*100+'%';e.textContent=k.label;$('marks').append(e)}
  $('notes').innerHTML='<h2>About</h2>'+p.map(x=>`<p>${x}</p>`).join('')}
 (async()=>{
  setSpeed();setDial();draw();document.fonts.ready.then(draw);
  try{
-  ({config}=await ask({load:true}));key='stacklab-endless:'+config.id;describe();
+  ({config}=await ask({load:true}));
   // One tab at a time keeps the tally, so that two can't overwrite each other.
   // A page being reloaded may take a moment to let go.
-  const own=()=>new Promise(ok=>{navigator.locks.request(key,{ifAvailable:true},lock=>{ok(!!lock);return lock?new Promise(()=>{}):undefined}).catch(()=>ok(true))});
+  const own=()=>new Promise(ok=>{navigator.locks.request('stacklab-endless',{ifAvailable:true},lock=>{ok(!!lock);return lock?new Promise(()=>{}):undefined}).catch(()=>ok(true))});
   saving=!navigator.locks;for(let i=0;i<6&&!saving;i++)if(!(saving=await own()))await new Promise(r=>setTimeout(r,200));
-  let old=null;if(saving)try{old=JSON.parse(localStorage.getItem(key)?.replaceAll('"looked"','"searched"')??null)}catch{}
   if(!saving)tell('This demo is open in another tab, which is keeping the tally. Games here won’t be saved.');
-  if(old&&old.board.length===200){game=old.game;done=old.done;past=old.past;over=old.over;$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));setDial();board=Uint8Array.from(old.board,Number);random=old.random;if(old.speed!=null){$('speed').value=old.speed;setSpeed()}({ranks}=await ask({restore:{color:board,random}}))}
-  else await newGame();
-  for(const id of['play','step','flat','pick','reset'])$(id).disabled=false;draw();
+  let i=0;if(saving)try{i=Math.max(0,config.players.findIndex(p=>p.id===localStorage.getItem(CHOICE)))}catch{}
+  try{await ask({choose:i})}catch(e){if(!i)throw e;await ask({choose:i=0})}
+  const old=await take(i);if(old&&old.speed!=null){$('speed').value=old.speed;setSpeed()}
+  showPlayers();for(const id of['play','step','flat','pick','reset'])$(id).disabled=false;draw();
  }catch(e){tell('The player could not start: '+e.message+'. It needs a browser from about 2023 or later.')}
 })();

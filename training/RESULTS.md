@@ -445,6 +445,28 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
   At 0.001 it takes about 1.4 times S's time, and it missed the 150 points set beforehand as the bar for more races. The pruner isn't the cause: at best 3, pruned minus unpruned is +9 ± 62. [Every race](results/average-search.csv).
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
 
+## Fitting to frozen sets of decisions, pilot
+
+**A frozen set works, and it can be reused about eight times without a visible loss. The student's own boards aren't needed in it.** Today's shape (16/24/16/64) fitted to the average of the student and the generator, 20,000 steps of 64 decisions, two seeds. Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Points are means over both seeds.
+
+| boards | passes | points | seed 1, seed 2 | Tetris rate | topped out |
+|---|---:|---:|---:|---:|---:|
+| fresh, half from the network being fitted | 1 | 27,193 ± 75 | 27,297, 27,089 | 65.0% | 8.5% |
+| fresh, all from the average's play | 1 | 27,154 ± 77 | 27,266, 27,042 | 64.7% | 7.6% |
+| frozen, 1.28 million | 1 | 26,882 ± 76 | 26,931, 26,834 | 64.0% | 8.1% |
+| frozen, 640,000 | 2 | 26,997 ± 76 | 27,004, 26,990 | 64.5% | 7.6% |
+| frozen, 160,000 | 8 | 27,008 ± 76 | 27,117, 26,899 | 64.5% | 8.0% |
+| frozen, 40,000 | 32 | 26,840 ± 78 | 26,837, 26,843 | 64.0% | 8.4% |
+| 640,000, then as many from the first fit's play | 1 | 26,892 ± 79 | 26,980, 26,805 | 64.3% | 8.7% |
+
+- **Own boards add nothing clear:** +39 ± 82 fresh, and +10 ± 87 as a second frozen round. So one set, made once, will do.
+- **Reuse:** eight passes over 160,000 is +126 ± 85 against one pass over 1.28 million, so reuse isn't what limits these fits. 32 passes over 40,000 is −167 ± 86 against eight over 160,000.
+- **One pass over a frozen set still trails fresh boards, by 271 ± 85.** They use equally many decisions of the same kind, each once. What differs is the order: a fresh fit starts on near-empty boards and they fill up as it goes, while a frozen one meets full boards from the first step and is far behind at step 2,000 (51 points lost a decision against 12). Whether an easier start closes the gap is being tested.
+- The errors are over races, for these fits. Other seeds would add to them, and gaps near 100 points here may be luck between fits.
+- **Cost:** the average values a decision in 0.27 ms and 95 bytes, so a million take about 4.5 core-minutes and 95 MB. Search labels take about 4.9 ms and 169 bytes, or 80 core-minutes and 170 MB a million.
+
+[Every race](results/frozen/pilot-races.csv). Program: [`fitted/frozen.c`](fitted/frozen.c).
+
 ## Averaging the student's weights
 
 **Averaging the two seeds' weights is worse than either, by about 1,000 points halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.

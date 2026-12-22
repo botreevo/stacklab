@@ -1,0 +1,94 @@
+"""Race a fixed set of players at several lengths, on the same pieces, and summarise the frontier by length.
+
+usage: GEN=<turbostack-gen checkout> RUN1=<run1-gen11900.weights> python3 tools/lengths.py play LENGTH FIRST LAST PLAYER [PLAYER ...]
+       python3 tools/lengths.py table OUT.csv        every race found so far, by player and length
+
+Players are in PLAYERS below. Finished pieces of work are kept in RACES (default runs-lengths), so the same command
+resumes. A Zen network plans at most its own horizon ahead, and the 27K network is shown a long race as in RESULTS.md.
+Blocks 100-115 are for confirmation and are refused.
+"""
+import csv, math, os, statistics as st, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RACES = Path(os.environ.get('RACES_DIR', ROOT / 'runs-lengths')).resolve()
+RC = 'SPATIAL=1 WIDTH=16 DELTA=2'
+SEARCH = '-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3'
+OWN = dict(PRUNER_NET='models/pruner/student-medium.net', PRUNE='99,.8', ADAPT='models/adaptive/student-two-ahead.txt')
+THREE = {**OWN, 'ADAPT': 'models/adaptive/run1-three-ahead.txt'}
+OLD = dict(PRUNER_NET='models/pruner/run1-medium.net', PRUNE='99,.8', ADAPT='models/adaptive/run1-two-ahead.txt')
+STUDENT, SCRATCH = 'models/student-selfplay-14596.bin', 'models/onephase-642556484-27800.bin'
+PLAYERS = {}  # name: (make options, CFLAGS, environment, model, µs a move on an idle machine)
+def add(name, options, model, us, dial=None, env=None, cflags=''):
+    PLAYERS[name] = (options, f'{cflags} {SEARCH}' if dial else cflags, {**env, 'PRICE': str(dial)} if dial else env or {}, model, us)
+add('27K greedy', 'GEN', 'RUN1', 47.3)
+add('27K adaptive .004', 'GEN', 'RUN1', 658, .004, OLD)
+add('student greedy', RC + ' CAP=340', STUDENT, 43.5)
+for price, us in ((.1, 85), (.01, 315), (.002, 647)): add(f'student dial {price:g}'.replace('0.', '.'), RC + ' CAP=340', STUDENT, us, price, OWN)
+add('student three ahead .001', RC + ' CAP=340', STUDENT, 1826, .001, THREE)
+for s in 1, 2:
+    m = f'models/student-h500-seed{s}-20596.bin'
+    add(f'student h500 s{s} greedy', RC + ' CAP=500', m, 43.5, cflags='-DCLOCK=340')
+    add(f'student h500 s{s} dial .01', RC + ' CAP=500', m, 315, .01, OWN, '-DCLOCK=340')
+add('scratch greedy', RC + ' CAP=340', SCRATCH, 43.5)
+add('scratch dial .01', RC + ' CAP=340', SCRATCH, 315, .01, OWN)
+# Endless players: no clock, so they don't know a race ends.
+PLAYERS['points 3e7 greedy'] = (RC + ' CAP=1 both', '-DSTART=-10', dict(PRICE='3e7'), 'models/both-rc-3e7.bin', None)
+PLAYERS['Tetris-only 150k'] = ('WIDTH=32 CAP=1 both', '-DSTART=-10 -DTETRIS_ONLY=1', dict(PRICE='1.8e8', SEARCH='3', SEARCH_ABOVE='-10'), 'models/tetris-150000-1.bin', 15.2)
+# Is the student's pruner fair to a network it wasn't fitted to? Best 3, one ahead, with and without it. Not in the table.
+CHECKS = {'check scratch best 3', 'check scratch best 3 unpruned'}
+for n in CHECKS: add(n, RC + ' CAP=340', SCRATCH, None, env={} if 'unpruned' in n else OWN, cflags='-DPRUNER=1 -DSEARCH=3')
+
+def slug(name): return name.replace(' ', '-').replace('.', '')
+def build(name, length):
+    options, cflags, *_ = PLAYERS[name]; d = RACES / 'build' / f'{slug(name)}-{length}'
+    kind = 'both' if options.endswith(' both') else 'race'
+    options = f"GENERATOR={os.environ['GEN']}" if options == 'GEN' else options.removesuffix(' both')
+    flags = cflags if kind == 'both' else f'{cflags} -DRACE_H={length}'
+    subprocess.run(['make', '-s', 'ARCH=native', *options.split(), f'BUILD={d}', f'CFLAGS={flags}', f'{d}/{kind}'], check=True, cwd=ROOT)
+    return d / kind
+def play(job):
+    name, length, block, part, binary = job
+    out = RACES / slug(name) / str(length) / f'{block}-{part}.csv'
+    if out.exists(): return
+    out.parent.mkdir(parents=True, exist_ok=True); _, _, env, model, _ = PLAYERS[name]
+    model = os.environ['RUN1'] if model == 'RUN1' else model
+    args = [binary, 'race', str(block), str(block), model, env['PRICE'], str(length)] if binary.name == 'both' else [binary, str(block), str(block), model]
+    r = subprocess.run(args, cwd=ROOT, env={**os.environ, **env, 'RACES': f'{16*part}-{16*part+15}'}, capture_output=True, text=True)
+    assert not r.returncode, r.stderr
+    out.with_suffix('.err').write_text(r.stderr); tmp = out.with_suffix('.tmp'); tmp.write_text(r.stdout); tmp.rename(out)
+def load(name, length):
+    out = {}
+    for f in (RACES / slug(name) / str(length)).glob('*.csv'):
+        for r in csv.DictReader(f.open()): out[int(r['block']), int(r['race'])] = [int(r[k]) for k in ('points', 'topped', 'tetrises', 'lines', 'pieces')]
+    return out
+def mean(v): return st.mean(v), st.stdev(v) / math.sqrt(len(v))
+def table(target):
+    rows = []
+    for length in sorted({int(p.name) for n in PLAYERS if n not in CHECKS for p in (RACES / slug(n)).glob('*')}):
+        got = {n: r for n in PLAYERS if n not in CHECKS and len(r := load(n, length)) > 1}
+        best = max(got, key=lambda n: st.mean(x[0] for x in got[n].values()))
+        for n, r in got.items():
+            v = list(r.values()); score, se = mean([x[0] for x in v]); k = len(v)
+            lines, pieces, dead = (sum(x[i] for x in v) for i in (3, 4, 1)); rate = 4 * sum(x[2] for x in v) / lines
+            spread = math.sqrt(k / (k - 1) * sum((4 * x[2] - rate * x[3]) ** 2 for x in v)) / lines
+            early = sum(x[1] and x[4] <= length - 50 for x in v); lived = sum(min(x[4], length - 50) for x in v); top = dead / k
+            both = r.keys() & got[best].keys(); gap = mean([r[i][0] - got[best][i][0] for i in both]) if n != best and len(both) > 1 else ('', '')
+            f = lambda x, d: '' if x == '' else round(x, d)
+            rows.append(dict(length=length, player=n, us_per_move=PLAYERS[n][4] or '', races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
+                points=f(score, 1), se=f(se, 1), points_per_piece=f(score / length, 2), tetris_rate_pct=f(100 * rate, 2), tetris_rate_se=f(100 * spread, 2),
+                topped_pct=f(100 * top, 2), topped_se=f(100 * math.sqrt(top * (1 - top) / (k - 1)), 2), deaths_per_million_before_last_50=f(1e6 * early / lived, 1),
+                best_at_length=best, minus_best=f(gap[0], 1), minus_best_se=f(gap[1], 1), paired_races=len(both)))
+    rows.sort(key=lambda r: (r['length'], -r['points']))
+    with open(target, 'w', newline='') as f:
+        w = csv.DictWriter(f, rows[0], lineterminator='\n'); w.writeheader(); w.writerows(rows)
+    for r in rows: print(f"{r['length']:>6} {r['player']:26} {r['races']:5} {r['points']:>9} ± {r['se']:<8} tet {r['tetris_rate_pct']:5} top {r['topped_pct']:5} dpm {r['deaths_per_million_before_last_50']:6} vs best {r['minus_best']} ± {r['minus_best_se']}")
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'table': table(sys.argv[2]); sys.exit()
+    length, first, last = map(int, sys.argv[2:5]); names = sys.argv[5:]
+    assert last < 100 or first > 115, 'blocks 100-115 are for confirmation only'
+    RACES.mkdir(parents=True, exist_ok=True); built = {n: build(n, length) for n in names}
+    jobs = [(n, length, b, p, built[n]) for b in range(first, last + 1) for n in names for p in range(16)]
+    with ThreadPoolExecutor(int(os.environ.get('WORKERS', os.cpu_count()))) as pool: list(pool.map(play, jobs))

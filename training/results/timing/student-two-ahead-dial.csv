@@ -1,0 +1,9 @@
+player,build,slices,races,us_per_move,se,median_slice,old_us_per_move,ratio,points_these_races
+"27K network, greedy",generator,20,640,47.6,0.2,47.3,,,27159
+"student, adaptive 0.1, own two-ahead table",DELTA=2,20,80,85.2,1.1,84.1,,,28792
+"student, adaptive 0.06, own two-ahead table",DELTA=2,20,80,98.6,1.3,98.3,,,28236
+"student, adaptive 0.03, own two-ahead table",DELTA=2,20,80,153.8,2.9,150.5,,,29359
+"student, adaptive 0.02, own two-ahead table",DELTA=2,20,80,196.6,4.8,195.6,,,29602
+"student, adaptive 0.01, own two-ahead table",DELTA=2,20,80,314.5,7.9,321.9,,,30337
+"student, adaptive 0.004, own two-ahead table",DELTA=2,20,80,498.6,8.6,493.5,,,30117
+"student, adaptive 0.002, own two-ahead table",DELTA=2,20,80,647.3,10.7,656.4,,,30434

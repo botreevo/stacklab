@@ -1,0 +1,14 @@
+/tmp/claude-0/s/257144191635/scratchpad/fit/pruner.net: 21555 boards, 13.9 us/pass
+rule,kept,best_lost_pct,mean_regret,p99_regret,tetrises_missed_of_7354
+top 1 mass 2.000,1.00,18.19,44.2,731,83
+top 2 mass 2.000,2.00,6.27,11.8,284,4
+top 3 mass 2.000,3.00,3.05,5.4,129,0
+top 5 mass 2.000,5.00,1.15,1.7,11,0
+top 8 mass 2.000,8.00,0.47,0.6,0,0
+top 99 mass 0.800,1.81,4.61,7.8,214,17
+top 99 mass 0.900,2.34,2.31,3.7,95,7
+top 99 mass 0.950,2.94,1.27,2.0,22,2
+top 99 mass 0.990,4.68,0.38,0.5,0,0
+top 99 mass 0.999,7.90,0.10,0.1,0,0
+top 3 mass 0.950,2.24,3.33,6.0,143,2
+top 5 mass 0.990,3.59,1.24,1.9,16,0

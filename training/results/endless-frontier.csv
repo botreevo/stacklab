@@ -25,6 +25,9 @@ survivor seed 1 + risky,small bands,survival,3 landings above -6,100000000,4,250
 "self-adjusting price, log loss, from survivor",small bands,tetrises,none,40000000,463,86393,78871,94836,42.2,3648,61.8,1,development
 "self-adjusting price, mean loss, from points price 1e8",small bands,tetrises,none,40000000,178,224719,194027,261762,37.9,8514,57.4,1,development
 "self-adjusting price, mean loss, from scratch",small bands,tetrises,none,40000000,967,41365,38838,44101,44.3,1829,63.9,1,development
+tetris-only V 50k,rows and columns,tetrises,none,40000000,32,1250000,885456,1827487,47.13,58914,66.413,1,40M fresh pieces (streams 3001 on)
+tetris-only V 150k,rows and columns,tetrises,none,40000000,18,2222222,1406086,3749552,27.1,60216,47.247,1,40M fresh pieces (streams 3001 on); began from a survivor and found Tetrises late
+tetris-only V 500k,rows and columns,tetrises,none,10000000,0,,2710850,,0.01,,17.817,1,10M fresh pieces (streams 3001 on); began from a survivor and never found Tetrises
 points price 3e7 + risky,rows and columns,points,3 landings above -10,80000000,20,4000000,2589971,6548510,47.33,189303,67.408,1,80M fresh pieces (streams 1-8 and 2001-2008)
 points price 1e8,rows and columns,points,none,40000000,14,2857143,1702880,5226073,43.38,123953,63.424,1,40M fresh pieces (streams 1-8)
 points price 3e8,rows and columns,points,none,40000000,9,4444444,2341262,9719653,38.45,170903,58.507,1,40M fresh pieces (streams 1-8)

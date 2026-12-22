@@ -4,7 +4,7 @@ The primary metrics are points per piece and total points in a race of fixed len
 
 ## Best player at 340 pieces, confirmed
 
-The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
+The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, [four hours of one simple recipe](#the-best-from-scratch-player) with the same kind of search, averages **30,049 ± 54**, 72 ± 62 below it.
 
 These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability. The Tetris rate is the share of all lines that went in Tetrises, pooled over the races, with standard errors of 0.1–0.2.
 
@@ -27,6 +27,29 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
 - Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The three marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). Three ahead was first timed over 30 races a round at 1,482, too low; over 80 races, two of each at once, it took 4,475 µs beside the student's 5/3 at 4,230 (1,626), which gives 1,720. [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
+
+### The best from-scratch player
+
+**About 4.2 core-hours of one-phase self-play from random weights, plus search, scores 30,049 ± 54.** That is 318 ± 63 above the generator's best player, whose network took about 22 core-hours, and 72 ± 62 below the student's. The network is [seed 642556484 of the one-phase recipe](#rows-and-columns-from-random-weights-in-one-phase) after 26,800 + 1,000 updates, [the weights](models/onephase-642556484-27800.bin). Settings were fixed from blocks 0–7, then run once on blocks 100–115, 4,096 races each ([every race](results/confirmation-340-onephase-search.csv)).
+
+| search | points | over the generator's 5/3 (29,732) | over the student's three ahead (30,121) | Tetrises | Tetris rate | topped out | network evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| adaptive, price 0.002, two ahead | 29,844 ± 54 | +112 ± 65 | −277 ± 62 | 23.34 | 72.1% | 5.1% | 298 |
+| adaptive, price 0.001, up to three ahead | 30,049 ± 54 | +318 ± 63 | −72 ± 62 | 23.53 | 72.6% | 5.1% | 767 |
+
+- **The third piece adds 206 ± 58 here,** for 2.6 times the evaluations. Development races had it at +16 ± 85.
+- **One seed.** It was chosen for being the better of two in greedy races. Four seeds of the recipe [spread by about 300 points](#rows-and-columns-from-random-weights-in-one-phase) without search; how they spread with it is not known.
+- **Time per move isn't measured well yet:** the machine's speed was swinging too much. The student's three-ahead player makes 833 evaluations a move in 1.7 ms, so about 1.6 ms for this one, and roughly 0.6 ms for two ahead.
+- **Its own pruner wasn't needed.** Best 3 with [its pruner](models/pruner/onephase-642556484-27800-medium.net) to 80% is +5 ± 127 against unpruned (512 races) and +126 ± 106 against run 1's pruner (1,024). The [two-ahead table](models/adaptive/onephase-642556484-27800-two-ahead.txt) is its own, the three-ahead one is the generator's. Both fits came from `tools/refit.sh`. [Pruner quality](results/onephase-pruner-screen.csv).
+
+Development, blocks 0–7, 2,048 races each ([every race](results/onephase-search-4h.csv)):
+
+| search | points | Tetris rate | topped out |
+|---|---:|---:|---:|
+| greedy | 27,062 ± 100 | 65.0% | 13.6% |
+| best 3 | 29,285 ± 78 | 70.4% | 8.1% |
+| adaptive 0.002, two ahead | 29,810 ± 79 | 71.9% | 4.9% |
+| adaptive 0.001, three ahead | 29,826 ± 82 | 72.0% | 5.1% |
 
 ### What topping out costs
 

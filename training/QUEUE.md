@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 02:57.
+Updated 22 Dec, 05:30.
 
 ## Running
 
@@ -17,6 +17,9 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo6 | Networks built depth by depth from the last pieces of a race, now with two at each depth, one to pick and one to judge. At 8 pieces that cures the overrating (+7.6 ± 5.1, was +63.3 ± 5.3) and gains 52.8 ± 7.6 greedy. With one-piece search on both it's 36.3 ± 6.0 ahead of the student | Score depth 20, where the single chain fell to −125 ± 21. If it still helps, test under two-piece search | about 06:05, stop about 06:30 |
 | Turbo4 | Survival-only networks now live about 8–13M pieces after 25 minutes (3 and 5 deaths in 40M), not yet proven past 10M. One piece of lookahead multiplied a weaker network's life by about 20. Training both for 50 more minutes, and one network for points and survival at 4 prices on dying | The best survivor with one piece of lookahead over 40M pieces. Then a 100M confirmation | about 05:25 |
 | Turbo5 | Row-and-column from scratch, 2 seeds: 26,962 and 26,809 after 2 hours; 4-hour copies about 06:35. One extra convolution (`DEEP=1`): 26,961 and 26,991 at about equal computing, so level, at 2.7 times the time per move. Another copy about 06:15 | Both networks in search at equal time per move, which decides the deeper shape | about 07:00 |
+| Turbo8 | New. Tuning the one-phase recipe for the row-and-column shape at about 1 core-hour: learning rate, then batch, then trace length | Random mirroring (Andrew's idea) as one arm against the winner, then the winner at 2 hours | to be confirmed |
+| Turbo9 | New. Row-and-column networks from about a quarter to double the current size, score against time per move | Small networks with search against the current size at equal time | to be confirmed |
+| Turbo10 | New. Survival-only training in the row-and-column shape, against Turbo4's small networks | Points plus a price on dying, starting from its survivor | to be confirmed |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 
@@ -24,11 +27,9 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 
 | | Item | Why it matters | Best fit | Waits for |
 |---|---|---|---|---|
-| 2 | Tune the one-phase recipe for the large shape: learning rate, batch, trace length | Its rate was chosen under ordinary targets | Turbo2 | The 1-hour copies |
 | 3 | Remove parts of the winning recipe one at a time | Goal 2: keep only what earns its place | Turbo2 | A recipe near 27,000 |
 | 4 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Turbo7 | A new best network |
 | 5 | Time every player again on an idle machine | Times vary by up to 40% between runs | Any, 15 minutes | A quiet machine |
-| 6 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Turbo2 | Shape and targets settled |
 
 ## Dropped
 

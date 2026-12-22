@@ -752,6 +752,22 @@ python3 ends.py 0 3 double-1 2 4 8 12 20
 python3 check.py 0 3 double-1 4 8 12
 ```
 
+### The same endings under search
+
+They are worth much less to a player that searches. The student's best players, with the ending networks for the last 20 pieces, on blocks 4–7, 1,024 races each, paired with the same player without them:
+
+| search | ending networks | points | gain | topped out, with / without | network evaluations a move, with / without |
+|---|---|---:|---:|---:|---:|
+| 5/3 | two a depth, averaged | 29,972 | +21 ± 14 | 4.5% / 5.4% | 813 / 810 |
+| adaptive, 0.001, three ahead | two a depth, averaged | 30,121 | +29 ± 15 | 3.9% / 3.4% | 1,155 / 833 |
+| adaptive, 0.001, three ahead | one a depth | 30,125 | +33 ± 15 | 3.6% / 3.4% | 1,163 / 833 |
+
+- **None is a clear gain,** and the three share their races, so they are not separate evidence. Greedy, the same networks gained 103 ± 17 on blocks 0–3. Search finds most of what they know.
+- **One network a depth does as well as two here:** +4 ± 7. The second matters for making the labels, not for playing.
+- The adaptive player also spends more evaluations with them, about 40% more, so part of its gain may be extra search. Its table was fitted without them.
+
+`ENDINGS=file,19` makes `race` value boards with up to 19 pieces left by the pair ([`src/ending.h`](src/ending.h)), and `ENDINGS=file,19,1` by the first of each pair. `fitted/export.py` writes the file. [Every race](results/fitted/endings/search-races.csv).
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |

@@ -1,6 +1,6 @@
 # Experiment record
 
-The primary metrics are points per piece and total points in a race of fixed length. Some older tables give points per 100 pieces. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
+The primary metric is the percentage of the maximum possible score, 120 points for every piece in the race, including races that topped out early. Results before 22 December 2026, 10:00 UTC, are in points or points per piece. Some older tables give points per 100 pieces. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
 
 ## Best player at 340 pieces, confirmed
 

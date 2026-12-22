@@ -47,6 +47,30 @@ static void measure(void){
   if(risky&&x.risk>-Levels){int l=(int)-x.risk;store.b[l][store.n[l]++%Held]=a;}
  }
 }
+// TRACE=x in the environment: each target takes x of what follows from the target of the board actually reached
+// next, and the rest from the network's forecast. A forecast of the landing just picked is too rosy, as it was
+// picked for looking good, and one-step targets hand that on at every step. With the trace, real deaths reach
+// back about 1/(1-x) pieces directly. That is noisy, so it needs LOSS=mean, which settles on the mean of the
+// noise. The trace stops where a random spell chose the move, and at the end of the batch.
+static double trace;
+static void collectTraced(void){
+ static struct {double q,r,points;int on,dead;} step[N];static Pair kept[7];
+ for(int i=0;i<N;i++){
+  int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
+  Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
+  Board next[7];double q=0,r=0;
+  for(int p=0;p<7;p++){kept[p]=pick(&b,p,&s.target,&slow,&base,next+p);q+=kept[p].points;r+=exp(kept[p].risk);reward+=(next[p].score-b.score)/7.;}
+  buf[i].b=b;step[i].q=q/7;step[i].r=r/7;heightSum+=maxHeight(&b);
+  int piece=nextPiece(&stream[j]);long before=spoiled;live[j]=follow(b,next[piece],piece,j);
+  step[i].on=spoiled==before;step[i].dead=next[piece].finished;step[i].points=(next[piece].score-b.score)*.001;
+ }
+ for(int i=N;i--;){
+  double q=step[i].q,r=step[i].r,x=trace;
+  if(step[i].on&&step[i].dead){r+=x*(1-r);q+=x*(0-q);}
+  else if(step[i].on&&i+Streams<N){r+=x*(exp(buf[i+Streams].alive)-r);q+=x*(step[i].points+buf[i+Streams].y-q);}
+  buf[i].y=DISCOUNT*q;buf[i].alive=log(DISCOUNT*r);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));
+ }
+}
 static double calibration(void){return (m.seen+Prior)/(m.expected+Prior);}
 static double worth(void){return m.points/(m.risk*calibration());}
 static void adjust(void){
@@ -77,6 +101,7 @@ int main(int argc,char **argv){
  if(argc!=8||strcmp(argv[1],"run")){fprintf(stderr,"usage: %s run SEED UPDATES FALL KEEP PRICE FROM\n",argv[0]);return 2;}
  unsigned seed=strtoul(argv[2],0,10);long updates=atol(argv[3]),fall=atol(argv[4]),every=atol(argv[5]);price=atof(argv[6]);
  const char *loss=getenv("LOSS");meanRisk=loss&&!strcmp(loss,"mean");int adapt=!getenv("ADAPT")||atoi(getenv("ADAPT"));
+ if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  init(seed);chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];
  for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);
@@ -92,7 +117,8 @@ int main(int argc,char **argv){
  while(p.update<updates){
   long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
   if(risky)jump();
-  collectBoth();learnBoth();measure();
+  if(trace)collectTraced();else collectBoth();
+  learnBoth();measure();
   if(r%100)continue;
   if(adapt)adjust();
   fprintf(log,"%ld,%.1f,%.2f,%.3f,%.3f,%.0f,%.0f,%.3f,%.5f,%.0f,%ld,%ld,%ld\n",r,now()-start,heightSum/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),

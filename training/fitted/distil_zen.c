@@ -4,6 +4,9 @@
 // With AVERAGE=1 (make distil-average) the teacher is the mean of the generator, named by GENERATOR_NET, and the
 // Zen network TEACHER.bin. WIDTH, ROWF, COLF and HID may then give the student a larger shape than that network's.
 // Writes model.bin for eval and race, and a state.bin and training.csv for `train --resume state.bin ROUNDS`.
+// FROZEN=n collects n decisions first and trains only on those, in a new order on each pass. The boards then can't
+// come from the student as it learns. OWN=0 leaves its boards out (half of them); OWN=net.bin takes them from the
+// play of that finished network instead. OWN=0 without FROZEN gives fresh boards from the teacher alone.
 #include "../src/zen.c"
 #ifndef RACE_H
 #define RACE_H CAP
@@ -35,28 +38,45 @@ int main(int argc,char **argv){
   for(int i=0;i<=D;i++) s.net.residual[i][0]=0;
   for(int j=0;j<D;j++) s.net.residual[0][j]=0;
   s.net.dense[Spatial+14][0]=5; s.net.out[0]=5.5f*CAP/340; build(&s.net,&online);
-  static Slot slot[Slots]; Pieces g={seed*7919u+17}; double t0=now(),lc=0,ll=0,lr=0; long count=0;
-  for(int i=0;i<Slots;i++) slot[i]=(Slot){.n=1+(int)(uniform(&g)*RACE_H),.p={seed*100003u+7*i+1},.by=i%4};
+  const char *own=getenv("OWN");int frozen=getenv("FROZEN")?atoi(getenv("FROZEN")):0,players=own&&!strcmp(own,"0")?2:4,other=own&&players==4;
+ assert(!frozen||own);
+ if(other){ FILE *f=fopen(own,"rb"); assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF); fclose(f); build(&s.target,&slow); }
+ Slot *set=frozen?malloc(frozen*sizeof *set):0; int *order=frozen?malloc(frozen*sizeof *order):0; assert(!frozen||(set&&order));
+ Pieces mix={seed*6007u+5}; int gather=(frozen+Decisions-1)/Decisions;
+ static Slot slot[Slots]; Pieces g={seed*7919u+17}; double t0=now(),lc=0,ll=0,lr=0; long count=0;
+  for(int i=0;i<Slots;i++) slot[i]=(Slot){.n=1+(int)(uniform(&g)*RACE_H),.p={seed*100003u+7*i+1},.by=i%players};
   static Net grad; static Table dt; static Cache c[200];
-  for(int step=1;step<=steps;step++){
+  for(int step=1-gather;step<=steps;step++){
     memset(&grad,0,sizeof grad); memset(&dt,0,sizeof dt);
     for(int j=0;j<Decisions;j++){
-      Slot *z=slot+((long)step*Decisions+j*61)%Slots; Pieces *p=&z->p; Board a[MAXC]; float y[200],e[200],w[200];
+      long at=(long)(step+gather-!!gather)*Decisions; int store=step<=0; if(store&&at+j>=frozen) break;
+      Slot *z=slot+(at+j*61)%Slots,again; Pieces *p=&z->p;
+      if(store) set[at+j]=*z;
+      else if(frozen){
+        long k=((long)(step-1)*Decisions+j)%frozen;
+        if(!k){ for(int i=0;i<frozen;i++) order[i]=i; for(int i=frozen-1;i>0;i--){ int q=uniform(&mix)*(i+1),t=order[i]; order[i]=order[q]; order[q]=t; } }
+        again=set[order[k]]; z=&again; p=&z->p;
+      }
+      Board a[MAXC]; float y[200],e[200],w[200];
       int n=choices(&z->b,nextPiece(p),a),bt=0,bs=0; float ut=-INFINITY,us=-INFINITY,ub=0; double W=0,mean=0; assert(n<=200);
       for(int i=0;i<n;i++){
         float r=.001f*(a[i].score-z->b.score); y[i]=e[i]=w[i]=0;
-        if(!a[i].finished&&z->n>1){ a[i].horizon=z->n-1; y[i]=teach(a+i,z->n-1); e[i]=forward(a+i,&s.net,&online,c+i)-y[i]; w[i]=1; }
+        if(!a[i].finished&&z->n>1){ a[i].horizon=z->n-1; y[i]=teach(a+i,z->n-1); if(!store) e[i]=forward(a+i,&s.net,&online,c+i)-y[i]; else if(other&&z->by>=2) e[i]=forward(a+i,&s.target,&slow,c+i)-y[i]; w[i]=1; }
         float u=r+y[i]; if(u>ut){ ut=u; bt=i; } if(u+e[i]>us){ us=u+e[i]; bs=i; ub=u; }
       }
+      if(!store){
       for(int i=0;i<n;i++) if(w[i]>0){ w[i]=.05f+expf((.001f*(a[i].score-z->b.score)+y[i]-ut)/.3f); W+=w[i]; mean+=w[i]*e[i]; }
       if(W>0){ mean/=W; ll+=mean*mean; for(int i=0;i<n;i++) if(w[i]>0){
         float d=e[i]-mean,keep=w[i]>.25f?1:w[i]/.25f; lc+=w[i]/W*d*d;
         // The survival head has no teacher: passing its own output as the label leaves it alone.
-        if(uniform(p)<keep) back(c+i,(float)(w[i]/W*(d+.1*mean)/Decisions/keep),probability(&s.net,c+i),&grad,&dt,a+i); } }
+        if(uniform(frozen?&mix:p)<keep) back(c+i,(float)(w[i]/W*(d+.1*mean)/Decisions/keep),probability(&s.net,c+i),&grad,&dt,a+i); } }
       if(n){ lr+=ut-ub; count++; }
+      if(frozen) continue;
+      }
       int k=z->by>=2?bs:bt; if(z->by==1&&uniform(p)<.05) k=(int)(uniform(p)*n);
       if(!n||a[k].finished||--z->n==0){ z->b=(Board){0}; z->n=RACE_H; } else z->b=a[k];
     }
+    if(step<=0) continue;
     kernelGradient(&grad,&dt);
     learningRate=.002f*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));
     update(&grad);

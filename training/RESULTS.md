@@ -1,6 +1,6 @@
 # Experiment record
 
-The primary metrics are points per 100 drops under continuous play and total points in a 100-piece countdown race. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
+The primary metrics are points per piece and total points in a race of fixed length. Some older tables give points per 100 pieces. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
 
 ## Best player at 340 pieces, confirmed
 
@@ -18,10 +18,25 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 5.7% | 1,626 |
 
 - **Student over generator, same search:** +245 ± 64 at 5/3 and +192 ± 65 with the adaptive dial. Its greedy lead was +397 ± 86, so search closes some of the gap.
-- **The student tops out more often,** 5.7% against 3.6%, and still scores more. Safer play from the same network is the obvious thing left to gain.
+- **The student tops out more often, mostly at the end, where it costs little.** Of its 5.7% at 5/3, 3.3% come in the last 20 pieces. The table below splits them.
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
 - Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. [Every race](results/confirmation-340.csv).
+
+### What topping out costs
+
+Both networks at 5/3, on the same 4,096 races. A race that ends with pieces left is charged those pieces at the average rate of races that finish, 89.5 points a piece for the student and 88.3 for the generator. Losses are averaged over all races.
+
+| pieces placed when it topped out | student, share | student, points lost | generator, share | generator, points lost |
+|---|---:|---:|---:|---:|
+| under 100 | 0.20% | 48 | 0.24% | 58 |
+| 100–199 | 0.81% | 134 | 0.42% | 67 |
+| 200–289 | 0.68% | 56 | 0.78% | 61 |
+| 290–319 | 0.66% | 21 | 0.34% | 10 |
+| 320–340 | 3.34% | 19 | 1.81% | 5 |
+| all | 5.7% | 278 | 3.6% | 201 |
+
+The late deaths cost the student about 19 points a race and may be gambles worth taking. Never topping out would be worth about 280 points at most, and only if the safer play cost nothing. The student's extra cost over the generator is about 80, mostly from 33 deaths against 17 between pieces 100 and 199, too few to be sure of.
 
 ### Refitting the pruner and the dial to the student
 

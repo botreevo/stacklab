@@ -1,4 +1,4 @@
-// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick|target|nes|preview|layout]
+// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick|target|nes|fall|preview|layout]
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],dir=path.join(__dirname,'..'),site=path.join(dir,'..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.bin':'application/octet-stream','.svg':'image/svg+xml','.woff':'font/woff'};
 (async()=>{
@@ -59,8 +59,29 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await p.evaluate(()=>{saving=false;const s=JSON.parse(localStorage.getItem(key));delete s.pace;s.speed='70';localStorage.setItem(key,JSON.stringify(s))});await p.reload();await ready(p);assert.equal(await p.textContent('#speedOut'),'NES level 29');
   await p.fill('#speed','40');await p.reload();await ready(p);assert(!await p.evaluate(()=>nes));assert((await p.textContent('#estimate')).includes('at NES level 29'));
   // the score starts again with the slider, as the rate does
-  await p.evaluate(()=>{$('target').value=20;$('target').oninput()});await p.tap('#step');await p.waitForFunction(()=>!busy&&game.since.pieces===1);assert((await p.textContent('#ppp')).startsWith('0.0%'));
+  await p.evaluate(()=>{$('target').value=20;$('target').oninput()});await p.tap('#step');await p.waitForFunction(()=>!busy&&game.since.pieces===1);assert(await p.evaluate(()=>game.pieces>20&&game.points>game.since.points&&$('ppp').textContent.startsWith((game.since.points/1.2).toFixed(1)+'%')));
   await p.evaluate(()=>{$('speed').value=-4;setSpeed()});await p.click('#fresh');await p.waitForFunction(()=>!busy);await p.tap('#play');await p.waitForFunction(()=>game.pieces>=8&&falling&&falling.phase>.3&&falling.phase<.5,null,{polling:10});await shot(p,'nes');await p.tap('#play');assert.deepEqual(p.errors,[]);console.log('nes ok')};
+ // The fall: whatever the landing, a piece goes down one whole row every NES frame, then locks, clears and waits, each for its own time.
+ const fall=async()=>{
+  const p=await open({viewport:{width:1280,height:800},colorScheme:'light'});
+  const seen=await p.evaluate(async()=>{ // what is drawn, against the clock, at the default speed
+   const out=[],kinds=new Set();let now=null;const was=fallen;fallen=(m,w,n)=>now=was(m,w,n);
+   toggle();let piece=null,t0=0;
+   while(out.length<260){await frame();if(!falling)continue;if(falling!==piece){piece=falling;t0=performance.now()-piece.phase*frames(piece.move)/FPS*1000;out.push({m:piece.move,tuck:piece.way.length>1,y:lands(piece.move),total:frames(piece.move),rows:[],state:[]})}
+    const o=out[out.length-1],n=piece.phase*frames(piece.move);o.rows.push([n,now?centre(now[0],now[1]):null,performance.now()-t0]);
+    if(out.length>40&&['clear','tetris','tuck','high'].every(k=>kinds.has(k)))break;
+    if(piece.phase>.9){if(piece.move.lines)kinds.add('clear');if(piece.move.lines===4)kinds.add('tetris');if(piece.way.length>1)kinds.add('tuck');if(lands(piece.move)<14)kinds.add('high')}}
+   toggle();while(busy)await frame();fallen=was;return out.slice(0,-1)});
+  const speeds={};for(const o of seen){const d=o.rows.filter(r=>r[1]!==null&&r[1]<o.y);if(d.length<3)continue;
+   for(const[n,row,ms]of d){assert.equal(row,Math.floor(n));assert(Math.abs(ms/1000*60.0988-n)<4,'off the clock by '+(ms/1000*60.0988-n))} // to within a few screen frames
+   assert(o.rows.every(r=>r[1]===null?r[0]>=o.y+1:r[0]<o.y+1));
+   const a=d[0],b=d[d.length-1],k=o.tuck?'tuck':o.m.lines===4?'Tetris':o.m.lines?'clear':o.y<14?'high':'low';(speeds[k]??=[0,0,0]);speeds[k][0]+=b[1]-a[1];speeds[k][1]+=(b[2]-a[2])/1000;speeds[k][2]++}
+  for(const[k,[r,t,c]]of Object.entries(speeds)){console.log(k,c,'pieces,',(r/t).toFixed(1),'rows a second');assert(Math.abs(r/t/60.0988-1)<.08,k)}
+  for(const k of['clear','low','high','tuck'])assert(speeds[k],'saw no '+k);
+  // every kind of landing drawn at each stage: a strip of pictures of one with a clear
+  await p.evaluate(async()=>{busy=true;for(;;){const b=board,r=falling?falling.result:await get(1);if(over||r.over){await newGame();falling=null;continue}if(r.moves[0].lines===4){falling={result:r,move:r.moves[0],way:route(b,r.moves[0]),phase:.001};break}commit(r)}busy=false});
+  for(const[i,n]of[[0,10],[1,'y'],[2,'y+3'],[3,'y+12'],[4,'end']]){await p.evaluate(n=>{const y=lands(falling.move),t=frames(falling.move);falling.phase=(n==='y'?y+.5:n==='y+3'?y+4:n==='y+12'?y+13:n==='end'?t-3:n)/t;draw()},n);await p.locator('.boardwrap').screenshot({path:`${out}/live-fall-${i}.png`})}
+  assert.deepEqual(p.errors,[]);console.log('fall ok')};
  // You pick: the network places the pieces tapped, in order, and the game stays out of the tally.
  const pick=async()=>{
   const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true}),idle=()=>p.waitForFunction(()=>!busy&&!wanted.length),one=k=>p.tap(`#picker button:nth-child(${k+1})`),tap=async k=>{await idle();await one(k);assert.equal(await p.evaluate(()=>aim),k);await one(k)};
@@ -129,5 +150,5 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
    console.log(width,height,on?'picking':'',JSON.stringify(r));await shot(p,`layout-${width}${on?'-pick':''}`);
    assert(!r.side&&!r.over);for(const[k,v]of Object.entries(r.low))if(k!=='#speed'||width>=1180)assert(v<=height,k+' is off the screen')}
   assert.deepEqual(p.errors,[]);console.log('layout ok')};
- const only=process.argv[3];if(only){await({wide,phone,dial,pick,target,nes,preview,layout})[only]();await b.close();return server.close()}
- await dial();await wide();await phone();await pick();await target();await nes();await preview();await layout();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});
+ const only=process.argv[3];if(only){await({wide,phone,dial,pick,target,nes,fall,preview,layout})[only]();await b.close();return server.close()}
+ await dial();await wide();await phone();await pick();await target();await nes();await fall();await preview();await layout();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});

@@ -8,7 +8,15 @@ const NAMES='IOJLSZT',WORTH=[0,40,100,300,1200],TOP=4,ROWS=16,CELL=24,RECENT=600
 const STRENGTHS=[0,.01,.02,.03,.05,.07,.1,.15,.2,.25,.3,.4,.5,.6,.7,.8,.9,.99];
 // How long a piece takes on the NES at level 29, in frames: a row a frame from the top until its rotation centre lands, one
 // more to lock, a wait that is longer the higher it landed, and the clearing of lines, 17 to 20 frames there and 18.5 here.
-const FPS=60.0988,frames=m=>{const y=m.row+(m.slot<4?2:1);return y+1+10+2*Math.max(0,Math.ceil((18-y)/4))+(m.lines?18.5:0)};
+const FPS=60.0988,CLEAR=18.5,centre=(slot,row)=>row+(slot<4?2:1),lands=m=>centre(m.slot,m.row);
+const frames=m=>lands(m)+1+(m.lines?CLEAR:0)+10+2*Math.max(0,Math.ceil((18-lands(m))/4));
+// The other speeds have the same fall, lock and clear, sped up, but always 40 frames a piece.
+const span=m=>nes?frames(m):40;
+// Where a piece is a number of frames into its turn, or null once it has locked. It falls a whole row every frame. Any
+// sliding or turning under an overhang takes no time of its own: way is its path from the open sky to the landing.
+function fallen(m,way,n){
+ const y=Math.floor(n);if(y>lands(m))return null;if(y===lands(m))return[m.slot,m.row,m.col];
+ const[slot,,col]=way.find(p=>centre(p[0],p[1])>=y),off=centre(slot,0);return[slot,y-off,col]}
 const put=(b,m)=>{const c=b.slice();for(const[y,x]of CELLS[m.slot])if(m.row+y>=0)c[(m.row+y)*10+m.col+x]=1+(m.slot>>2);return c};
 const fullRows=b=>{const f=[];for(let i=0;i<20;i++)if(b.subarray(i*10,i*10+10).every(v=>v))f.push(i);return f};
 const blocked=(b,slot,row,col)=>CELLS[slot].some(([y,x])=>{const i=row+y,j=col+x;return j<0||j>9||i>19||i>=0&&b[i*10+j]});
@@ -64,26 +72,27 @@ const GOLD='#fec665',INK='#b9bcc4',LINE='rgba(232,236,241,.2)',RISK='#5aa2f0',SE
 function size(c,x){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),t=Math.round(r.height*d);if(c.width!==w||c.height!==t){c.width=w;c.height=t}x.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
 const cell=(faces,v,x,y)=>g.drawImage(faces[v-1],Math.round(x*CELL),Math.round((y-TOP)*CELL));
 const pill=(text,colour)=>{const p=$('pill');if(p.textContent!==text)p.textContent=text;p.style.color=colour||''};
-// falling: {move, way, phase}. Phase 0 to .7 is the drop and any tuck, then its lines clear.
+// falling: {move, way, phase}. Phase is how much of its turn has passed: the fall, the lock, any clearing, then the wait for the next.
 const shownPlan=()=>picking&&aim>=0&&!over&&!falling&&plans?plans[aim]:null;
 function drawBoard(){
  for(let i=0;i<ROWS;i++)for(let j=0;j<10;j++)g.drawImage(i?EMPTY:RED,j*CELL,i*CELL);
  if(!board)return;
- const f=falling&&falling.phase>0?falling:null,landed=f&&f.phase>=.7,shown=landed?put(board,f.move):board,full=landed?fullRows(shown):[];
+ const f=falling&&falling.phase>0?falling:null,n=f?Math.min(f.phase,1)*span(f.move):0,at=f&&fallen(f.move,f.way,n),since=f?n-lands(f.move)-1:0;
+ const landed=f&&!at,clearing=landed&&f.move.lines>0&&since<CLEAR,shown=!landed?board:clearing||!f.move.lines?put(board,f.move):f.result.color,full=clearing?fullRows(shown):[];
  for(let i=TOP;i<20;i++)for(let j=0;j<10;j++){const v=shown[i*10+j];if(v)cell(SOLID,v,j,i)}
- if(f&&!landed){
-  const m=f.move,way=f.way,p=Math.min(1,f.phase/.62),tuck=way.length>1?.35:0;let[slot,row,col]=way[0];
-  if(!tuck||p<1-tuck){const d=p/(1-tuck);row+=(1-row)*(1-(nes?d:d*d))}else[slot,row,col]=way[Math.min(way.length-1,Math.round((p-1+tuck)/tuck*(way.length-1)))];
-  for(const[y,x]of CELLS[m.slot])cell(GHOST,1+(m.slot>>2),m.col+x,m.row+y);
-  for(const[y,x]of CELLS[slot])cell(SOLID,1+(slot>>2),col+x,row+y);
+ if(at){
+  for(const[y,x]of CELLS[f.move.slot])cell(GHOST,1+(f.move.slot>>2),f.move.col+x,f.move.row+y);
+  for(const[y,x]of CELLS[at[0]])cell(SOLID,1+(at[0]>>2),at[2]+x,at[1]+y);
  }
  const plan=!f&&shownPlan();
  if(plan){
   for(const i of fullRows(put(board,plan))){g.fillStyle='rgba(254,198,101,.45)';g.fillRect(0,(i-TOP)*CELL,240,CELL)}
   g.strokeStyle='#fff';g.lineWidth=2;for(const[y,x]of CELLS[plan.slot]){cell(GHOST,1+(plan.slot>>2),plan.col+x,plan.row+y);g.globalAlpha=.4;cell(SOLID,1+(plan.slot>>2),plan.col+x,plan.row+y);g.globalAlpha=1;g.strokeRect((plan.col+x)*CELL+2,(plan.row+y-TOP)*CELL+2,CELL-5,CELL-5)}
  }else if(!f&&last&&!last.lines){g.strokeStyle='#fff';g.lineWidth=3;for(const[y,x]of CELLS[last.slot])g.strokeRect((last.col+x)*CELL+2.5,(last.row+y-TOP)*CELL+2.5,CELL-6,CELL-6)}
- const four=full.length===4;
- if(full.length){g.globalAlpha=1-(f.phase-.7)/.3*.5;g.fillStyle=four?GOLD:'#faf3df';for(const i of full)g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1}
+ const four=landed&&f.move.lines===4;
+ // Full rows go two cells at a time, from the middle out.
+ const gone=Math.floor(since/CLEAR*5)+1;
+ for(const i of full){g.globalAlpha=.6;g.fillStyle=four?GOLD:'#faf3df';g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1;for(let j=5-gone;j<5+gone;j++)g.drawImage(EMPTY,j*CELL,(i-TOP)*CELL)}
  g.fillStyle=Blocks.css(Blocks.ENDING);g.fillRect(0,CELL,240,2);
  if(four||!f&&!flat&&speed<=QUICK&&last&&last.lines===4)pill('Tetris!',GOLD);else if(over)pill('Game over','#ef6b63');else if(f&&f.move.searched&&!flat)pill('Thinking','#71c8ce');else pill('')}
 const LO=-7,AX=54,PAD=5;
@@ -141,7 +150,7 @@ async function run(){
      if(r){commit(r);const s=r.n/(performance.now()-t0)*1000;rateNow=rateNow?rateNow*.9+s*.1:s}}
    }else{
     if(!falling){const r=await get(1);falling={result:r,move:r.moves[0],way:route(board,r.moves[0]),phase:.001}}
-    else if(falling.phase>=1){const rest=falling.phase-1;commit(falling.result);if(!over){const r=await get(1);falling={result:r,move:r.moves[0],way:route(board,r.moves[0]),phase:Math.max(.001,Math.min(rest,.5))}}}
+    else if(falling.phase>=1){const left=(falling.phase-1)/pace(falling.move);commit(falling.result);if(!over){const r=await get(1);falling={result:r,move:r.moves[0],way:route(board,r.moves[0]),phase:Math.max(.001,Math.min(left*pace(r.moves[0]),.5))}}}
    }
    draw();const t=await frame(),dt=Math.min(.1,(t-then)/1000);then=t;owed+=dt*speed;if(falling)falling.phase+=dt*pace(falling.move);
    if(t-saved>2000){save();saved=t}
@@ -177,7 +186,7 @@ async function deal(){
    if(over)await newGame();
    const b=board,r=await ask({pick:wanted.shift(),peek:true});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;
    falling={result:r,move:r.moves[0],way:route(b,r.moves[0]),phase:.001};let then=await frame();
-   while(falling.phase<1){draw();const t=await frame();falling.phase+=Math.min(.1,(t-then)/1000)*Math.max(2,Math.min(QUICK,wanted.length?QUICK:speed));then=t}
+   while(falling.phase<1){draw();const t=await frame();falling.phase+=Math.min(.1,(t-then)/1000)*(nes?pace(falling.move):Math.max(2,Math.min(QUICK,wanted.length?QUICK:speed)));then=t}
    commit(r);if(over)wanted=[]; // so that a run of taps doesn't hurry past the end
    draw()
   }
@@ -233,7 +242,7 @@ function describe(){
  const p=[`A small network plays, and it never knows which piece comes next. When a board looks risky it stops to think: it takes its ${config.searchTop} best landings and scores each by how well it could play all seven pieces that might follow, treating them as equally likely, whatever the dial says. A game ends when a column is above 15 rows once lines have cleared, and then the next one starts.`,
   `<strong>Target Tetris rate</strong> is the share of its cleared lines that it should clear four at a time. One network plays every rate. It was trained where only Tetrises score, and told how many of them dying would cost, anywhere from 40,000 to 12 million. The slider picks the cost that gives the rate you ask for: the more dying costs, the more often it takes the safe landing instead. You can move it during a game. The rate is a long-run average, so a few hundred pieces will wander from it.`,
   `<strong>Tetrises a game are estimates.</strong> Games this long are too rare to count, so they come from replaying risky moments many times, with the thinking on and ordinary pieces: ${lives.map(l=>`${million(+l[1].toPrecision(2))} at ${Math.round(l[0])}% (${million(+l[2].toPrecision(2))} to ${million(+l[3].toPrecision(2))})`).join(', ')}. The ranges are 95% and a little narrow. The page fills in between those rates and says nothing beyond them. Your own tally won’t settle this: one average game is tens or hundreds of millions of pieces.`,
-  `<strong>NES level 29 speed</strong> is an estimate of the original game’s timing: a piece falls a row a frame, then there is a wait that depends on how high it landed, and a longer one when lines clear. That is a little under two pieces a second. It assumes every landing can be reached in time, which a player there often couldn’t do. The NES also deals its pieces with slightly different odds.`,
+  `<strong>NES level 29 speed</strong> is an estimate of the original game’s timing: a piece falls a row a frame, 60 a second, and locks. Any lines clear, and then there is a short wait, longer the higher it landed. That is a little under two pieces a second. It assumes every landing can be reached in time, which a player there often couldn’t do. The NES also deals its pieces with slightly different odds.`,
   `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers. Above the green dashed line it stops to think.`,
   `<strong>Unkind pieces.</strong> Another network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700. The player wasn’t trained for unkind pieces, so it falls short of its target rate with them.`,
   `<strong>You pick.</strong> You can choose the pieces yourself, one at a time, and hand back to chance whenever you like. Hover over a piece, or tap it once, to see exactly where the network would put it. It never learns that you looked: it still finds out what each piece is only when it is dealt.`,

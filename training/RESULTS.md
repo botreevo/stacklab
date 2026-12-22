@@ -478,7 +478,23 @@ Searching one piece ahead adds about 1,700 points to generator run 1 at 340 piec
 
 Every landing of a decision was labelled with the mean over the seven next pieces of the best reply, using the pruned search (`PRUNE=99,.95`). Fresh boards each step, learning rate 0.0003 falling to 2%, 18,904 steps of 64 decisions. [Races](results/fitted/search/tune-1-races.csv), [log](results/fitted/search/tune-1-log.txt).
 
-The likely reason is that the fit improves the values without improving the choices. On a small fixed set of 3,441 decisions, 27 passes cut the error between landings of the same decision from 214 to 128 points, but the points lost per decision by playing the network's choice did not fall, even on those same boards (3.7 before, 4.1 after). The gain from searching is only about 5 points a decision, and it sits in near-ties. Adding a term for the expected loss of the network's own softmax choice brought it to 1.7 on those boards and no lower on held-out games, so it needs far more boards. That comparison is running.
+The likely reason is that the fit improves the values without improving the choices. On a small fixed set of 3,441 decisions, 27 passes cut the error between landings of the same decision from 214 to 128 points, but the points lost per decision by playing the network's choice did not fall, even on those same boards (3.7 before, 4.1 after). The gain from searching is only about 5 points a decision, and it sits in near-ties. Adding a term for the expected loss of the network's own softmax choice brought it to 1.7 on those boards and no lower on held-out games.
+
+**No loss is a clear gain on a larger set either.** 493,150 decisions from 2,235 games, labelled once and passed over 3 to 16 times. Each fit is 900 CPU-seconds from run 1, one batch order, and is scored on blocks 0–3 and on 25,275 decisions from other games.
+
+| loss | decisions | points | change from run 1 | topped out | points lost a decision, held out |
+|---|---:|---:|---:|---:|---:|
+| run 1, before | | 27,158 | | | 4.63 |
+| squared error | 493k | 27,387 | +229 ± 166 | 8.0% | 4.51 |
+| with the choice term | 493k | 27,382 | +225 ± 165 | 6.1% | 4.21 |
+| | 250k | 27,295 | +137 ± 173 | 8.2% | 4.60 |
+| | 125k | 27,310 | +152 ± 172 | 8.5% | 4.44 |
+| with the choice term, a third of the rate | 493k | 27,263 | +105 ± 170 | 7.9% | 4.30 |
+| with a softer choice term (0.05, not 0.02) | 493k | 26,909 | −249 ± 165 | 6.3% | 5.22 |
+| squared error close to the best landing only | 493k | 27,078 | −80 ± 178 | 9.8% | 4.78 |
+| best 4 landings only, level weight 0.01 | 493k | 27,016 | −141 ± 188 | 8.5% | 4.60 |
+
+With this many decisions, the choice term gets to only 3.95 on the boards it trains on, close to the 4.21 held out. So overfitting is no longer the main limit. The network may be too small, or the fits too short. Wider networks and longer fits are running. [Races and logs](results/fitted/search/loss/).
 
 Code: [`fitted/distil_search.c`](fitted/distil_search.c) (arm `tune`) and [`fitted/fixed_search.c`](fitted/fixed_search.c).
 

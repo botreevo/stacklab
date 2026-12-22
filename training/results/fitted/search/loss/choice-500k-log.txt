@@ -1,0 +1,24 @@
+before
+  held out held1.set: centred 222.1 level 102.3 regret 4.63
+  held out held0.set: centred 204.3 level 83.5 regret 2.91
+  held out held2.set: centred 239.0 level 150.7 regret 9.00
+step 5855, 0.76 passes, centred 148.1 level 243.0 regret 5.63
+  held out held1.set: centred 195.7 level 465.2 regret 13.63
+  held out held0.set: centred 165.5 level 450.4 regret 10.79
+  held out held2.set: centred 247.9 level 538.4 regret 19.25
+step 12326, 1.60 passes, centred 140.3 level 213.3 regret 5.45
+  held out held1.set: centred 162.8 level 664.3 regret 7.43
+  held out held0.set: centred 138.8 level 601.1 regret 4.85
+  held out held2.set: centred 212.1 level 886.8 regret 12.26
+step 18459, 2.40 passes, centred 131.3 level 175.7 regret 4.74
+  held out held1.set: centred 127.0 level 89.3 regret 4.78
+  held out held0.set: centred 105.0 level 68.1 regret 3.01
+  held out held2.set: centred 169.8 level 158.2 regret 9.48
+step 25224, 3.27 passes, centred 123.6 level 136.1 regret 4.26
+  held out held1.set: centred 124.2 level 85.6 regret 4.28
+  held out held0.set: centred 102.4 level 67.9 regret 2.91
+  held out held2.set: centred 165.4 level 146.6 regret 9.20
+step 31255, 4.06 passes, centred 118.2 level 92.4 regret 3.95
+  held out held1.set: centred 122.6 level 81.6 regret 4.21
+  held out held0.set: centred 101.1 level 64.1 regret 2.85
+  held out held2.set: centred 163.5 level 142.2 regret 8.91

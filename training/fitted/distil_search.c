@@ -22,7 +22,10 @@
 #define CAP 130
 #endif
 #undef WIDTH
-#define WIDTH 16
+#ifndef WIDE_H
+#define WIDE_H 16
+#endif
+#define WIDTH WIDE_H
 #if !STUDENT
 #define LEAK .01f
 #endif
@@ -33,27 +36,36 @@ static int ourTime(const Board *b,int left){ return STUDENT?left:linesFor(b,left
 static double cpu(void){ struct timespec t; clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t); return t.tv_sec+1e-9*t.tv_nsec; }
 
 // Copy weights between the generator's arrays and Zen's struct, which counts columns from the right.
+// Ours may be wider (WIDE_H, ROWF, COLF, HID): these are the generator's sizes, and its weights fill the first units of each layer.
+enum { h=16,r=24,c=16,d=64,WIDE=H!=h||R!=r||C!=c||D!=d };
 static void convert(Net *n,float *w[12],int out){
 #define SWAP(a,b) do{ if(out) (b)=(a); else (a)=(b); }while(0)
-  for(int j=0;j<H;j++){ SWAP(n->kernel[12][j],w[1][j]); for(int i=0;i<12;i++) SWAP(n->kernel[i][j],w[0][(i/3*3+2-i%3)*H+j]); }
-  for(int j=0;j<R;j++){ SWAP(n->rows[10*H][j],w[3][j]); for(int x=0;x<10;x++) for(int k=0;k<H;k++) SWAP(n->rows[x*H+k][j],w[2][((9-x)*H+k)*R+j]); }
-  for(int j=0;j<C;j++){ SWAP(n->cols[18*H][j],w[5][j]); for(int i=0;i<18*H;i++) SWAP(n->cols[i][j],w[4][i*C+j]); }
-  for(int j=0;j<D;j++){
-    for(int i=0;i<18*R;i++) SWAP(n->dense[i][j],w[6][i*D+j]);
-    for(int x=0;x<10;x++) for(int k=0;k<C;k++) SWAP(n->dense[18*R+x*C+k][j],w[6][(18*R+(9-x)*C+k)*D+j]);
-    for(int i=0;i<3;i++) SWAP(n->dense[Spatial+i][j],w[6][(Spatial+i)*D+j]);
+  for(int j=0;j<h;j++){ SWAP(n->kernel[12][j],w[1][j]); for(int i=0;i<12;i++) SWAP(n->kernel[i][j],w[0][(i/3*3+2-i%3)*h+j]); }
+  for(int j=0;j<r;j++){ SWAP(n->rows[10*H][j],w[3][j]); for(int x=0;x<10;x++) for(int k=0;k<h;k++) SWAP(n->rows[x*H+k][j],w[2][((9-x)*h+k)*r+j]); }
+  for(int j=0;j<c;j++){ SWAP(n->cols[18*H][j],w[5][j]); for(int y=0;y<18;y++) for(int k=0;k<h;k++) SWAP(n->cols[y*H+k][j],w[4][(y*h+k)*c+j]); }
+  for(int j=0;j<d;j++){
+    for(int y=0;y<18;y++) for(int k=0;k<r;k++) SWAP(n->dense[y*R+k][j],w[6][(y*r+k)*d+j]);
+    for(int x=0;x<10;x++) for(int k=0;k<c;k++) SWAP(n->dense[18*R+x*C+k][j],w[6][(18*r+(9-x)*c+k)*d+j]);
+    for(int i=0;i<3;i++) SWAP(n->dense[Spatial+i][j],w[6][(18*r+10*c+i)*d+j]);
     SWAP(n->dense[Spatial+15][j],w[7][j]); // the constant input stands in for the biases
-    for(int i=0;i<D;i++) SWAP(n->residual[i][j],w[8][i*D+j]);
+    for(int i=0;i<d;i++) SWAP(n->residual[i][j],w[8][i*d+j]);
     SWAP(n->residual[D][j],w[9][j]); SWAP(n->out[j],w[10][2*j]);
   }
   SWAP(n->out[D],w[11][0]);
 }
-static const int sizes[12]={12*H,H,10*H*R,R,18*H*C,C,(Spatial+3)*D,D,D*D,D,2*D,2};
+// Random weights into the extra units and none out of them, so that the wider network starts out equal to the teacher.
+static void widen(Net *n){
+  Pieces p={12345}; initNet(n,&p);
+  for(int i=0;i<=10*H;i++) for(int j=0;j<r;j++) n->rows[i][j]=0;
+  for(int i=0;i<=18*H;i++) for(int j=0;j<c;j++) n->cols[i][j]=0;
+  for(int i=0;i<F;i++) for(int j=0;j<d;j++) n->dense[i][j]=0;
+  for(int i=0;i<=D;i++) for(int j=0;j<d;j++) n->residual[i][j]=0;
+  for(int j=0;j<=D;j++) n->out[j]=0;
+}
+static const int sizes[12]={12*h,h,10*h*r,r,18*h*c,c,(18*r+10*c+3)*d,d,d*d,d,2*d,2};
 // The teacher's file with our weights in place of its own. The second head, unused here, stays the teacher's.
 static void save(const Net *n,const char *teacher,const char *path){
-#if STUDENT
-  (void)teacher; FILE *z=fopen(path,"wb"); assert(z&&fwrite(n,sizeof*n,1,z)==1&&!fclose(z)); return;
-#endif
+  if(STUDENT||WIDE){ FILE *z=fopen(path,"wb"); assert(z&&fwrite(n,sizeof*n,1,z)==1&&!fclose(z)); return; } // as Zen's own files
   FILE *f=fopen(teacher,"rb"); assert(f); static char raw[1<<20]; long size=fread(raw,1,sizeof raw,f); fclose(f);
   float *w[12]; char *at=raw;
   for(int i=0;i<12;i++){
@@ -121,7 +133,7 @@ static void load(void){
 #if STUDENT
   _Static_assert(sizeof(Net)==sizeof student,"same network"); memcpy(&s.net,&student,sizeof student); build(&s.net,&online); return;
 #endif
-  float *w[12]; for(int i=0;i<12;i++) w[i]=(float*)gen_weights(i); convert(&s.net,w,0); build(&s.net,&online); }
+  if(WIDE) widen(&s.net); float *w[12]; for(int i=0;i<12;i++) w[i]=(float*)gen_weights(i); convert(&s.net,w,0); build(&s.net,&online); }
 typedef struct { Board b; int n; Pieces p; int by; } Slot; // by: 0 teacher, 1 teacher with random moves, 2 and 3 student
 #ifndef DISTIL_MAIN
 #define DISTIL_MAIN main

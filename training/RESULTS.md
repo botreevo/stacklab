@@ -480,7 +480,7 @@ Every landing of a decision was labelled with the mean over the seven next piece
 
 The likely reason is that the fit improves the values without improving the choices. On a small fixed set of 3,441 decisions, 27 passes cut the error between landings of the same decision from 214 to 128 points, but the points lost per decision by playing the network's choice did not fall, even on those same boards (3.7 before, 4.1 after). The gain from searching is only about 5 points a decision, and it sits in near-ties. Adding a term for the expected loss of the network's own softmax choice brought it to 1.7 on those boards and no lower on held-out games.
 
-**No loss is a clear gain on a larger set either.** 493,150 decisions from 2,235 games, labelled once and passed over 3 to 16 times. Each fit is 900 CPU-seconds from run 1, one batch order, and is scored on blocks 0–3 and on 24,340 decisions from other games.
+**No loss is a clear gain on a larger set either.** 493,150 decisions from 2,235 games, labelled once and passed over 3 to 16 times. Each fit is 900 CPU-seconds from run 1, one batch order, and is scored on blocks 0–3 and on 25,275 decisions from other games.
 
 | loss | decisions | points | change from run 1 | topped out | points lost a decision, held out |
 |---|---:|---:|---:|---:|---:|

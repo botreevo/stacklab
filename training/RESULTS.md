@@ -296,7 +296,7 @@ Runs 22 and 51 of the width-32 horizon-500 pool, continued from 30,000 updates w
 
 - After an hour, seven-piece targets lead plain ones by 1,537 ± 215 and 1,448 ± 216. An update costs 68 ms against 14 ms, so they win with about a fifth of the updates.
 - Most of the gain comes in the first 15 minutes. The second hour added 349 and 597 to the decayed copies.
-- **Compare decayed copies.** Decay adds about 1,800–2,100 points to the plain networks and up to about 450 to the seven-piece ones. Undecayed checkpoints made the gap look like 2,400–3,600.
+- **Compare decayed copies.** Decay adds about 1,800–2,100 points to the plain networks and up to about 450 to the seven-piece ones. At one hour, undecayed checkpoints made the gap look like 3,000–3,600.
 
 ### The row-and-column student in self-play
 

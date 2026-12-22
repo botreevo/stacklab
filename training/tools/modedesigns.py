@@ -36,5 +36,6 @@ def play(design, name, s, chunk):
     x[0] = 25 * (chunk + 1); x[1] += sum(int(l.split(',')[3]) for l in r.split())
 with ThreadPoolExecutor(WORKERS) as pool:
     for chunk in range(GAMES // 25):
-        list(pool.map(lambda j: play(*j, chunk), [(d, n, s) for d in names for n in PLAYERS for s in STRENGTHS[d] if d != 'normal' or n not in SURE]))
+        jobs = [(d, n, s) for d in names for n in PLAYERS for s in STRENGTHS[d] if d != 'normal' or n not in SURE]
+        list(pool.map(lambda j: play(*j, chunk), sorted(jobs, key=lambda j: (j[1] in SURE, -j[2])))) # quick games first
         print('chunk', chunk, flush=True)

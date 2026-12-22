@@ -27,7 +27,7 @@ static int FIRST[28];
 // run that is the same game, except that the rows left at a death cost nothing. Then the price on dying is all a death
 // costs, so it can go lower without a fast death paying for itself. A price of 300 / c makes a death worth 1/c lines.
 // NESFIRST=n, with TETRIS_ONLY=1, makes the trainer (pool.c) pay the usual 40, 100, 300 and 1200 for its first n updates.
-// From random weights Tetrises are too rare to learn from. Everything else, race included, pays for Tetrises only.
+// From random weights Tetrises are rare at first, and a run can lock up with every board full. Everything else, race included, pays for Tetrises only.
 #ifndef NESFIRST
 #define NESFIRST 0
 #endif

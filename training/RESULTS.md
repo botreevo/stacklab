@@ -1705,8 +1705,50 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **At equal updates** (7,200) the larger is +442 ± 65 and −54 ± 63 for 1.94 times the cost, and the smaller −1,055 ± 64 and −565 ± 65 for 0.51 times.
 - Costs come from a control run trained beside them, which repeated the published one in all 8,192 races. "Equal cost" is within about 10%.
 - Two seeds can't settle gaps under about 1.2 points of max. Only the smaller network's gap at 2 hours is past that.
-- Before training, five sizes were [timed](results/size/timing.csv). Their times per move were on barely trained networks and understate the spread. Timings of the trained ones are coming.
+- Before training, five sizes were [timed](results/size/timing.csv). Their times per move were on barely trained networks and understate the spread. Times for the trained ones are under [size with search](#network-size-with-search).
 - Sizes are set with `WIDTH=` and `CFLAGS="-DROWF= -DCOLF= -DHID="`. Gradients and cached values check at all five.
+
+### Network size with search
+
+**With pruned search, the best size depends on the time per move: 13,342 weights up to about 60 µs, 13,342 or 51,898 from 70 to 200 µs, and 51,898 from 300 µs.** The 115,670 is never ahead. It's about 0.5 points of max or more behind up to 460 µs, and level with the 51,898 only at 600. All from random weights, 340-piece races on blocks 0–7, 2,048 for every network and setting, two seeds of each size.
+
+Scores in % of max. The differences are in points of max, with the two seeds (642556484, 1103189712) in brackets. "Best" names every size not clearly behind: a gap counts when it's over twice its ± and both seeds agree. [Data](results/size/best-size-by-time.csv):
+
+| µs per move | 13,342 | 51,898 | 115,670 | 13,342 minus 51,898 | 115,670 minus 51,898 | Best |
+|---:|---:|---:|---:|---:|---:|---|
+| 22 | 64.2 | too slow | too slow |  |  | 13,342 |
+| 30 | 65.8 | too slow | too slow |  |  | 13,342 |
+| 35 | 66.7 | 66.0 | too slow | +0.69 ± 0.18 (+0.92, +0.45) |  | 13,342 |
+| 40 | 67.3 | 66.5 | too slow | +0.85 ± 0.16 (+1.18, +0.52) |  | 13,342 |
+| 50 | 68.3 | 67.3 | too slow | +0.99 ± 0.15 (+1.26, +0.71) |  | 13,342 |
+| 60 | 69.0 | 68.4 | too slow | +0.54 ± 0.14 (+0.73, +0.35) |  | 13,342 |
+| 70 | 69.3 | 69.4 | 66.0 | −0.10 ± 0.14 (−0.02, −0.18) | −3.40 ± 0.18 (−3.07, −3.73) | 13,342 or 51,898 |
+| 80 | 69.6 | 69.8 | 66.9 | −0.16 ± 0.13 (−0.09, −0.23) | −2.90 ± 0.14 (−2.57, −3.22) | 13,342 or 51,898 |
+| 100 | 70.1 | 70.3 | 68.3 | −0.26 ± 0.16 (−0.21, −0.31) | −2.06 ± 0.17 (−1.74, −2.38) | 13,342 or 51,898 |
+| 140 | 70.6 | 70.8 | 70.1 | −0.21 ± 0.13 (−0.13, −0.28) | −0.71 ± 0.14 (−0.41, −1.01) | 13,342 or 51,898 |
+| 200 | 71.0 | 71.2 | 70.8 | −0.18 ± 0.14 (−0.02, −0.34) | −0.46 ± 0.14 (−0.03, −0.88) | 13,342 or 51,898 |
+| 300 | 71.6 | 71.8 | 71.3 | −0.27 ± 0.13 (−0.26, −0.28) | −0.49 ± 0.14 (−0.16, −0.82) | 51,898 |
+| 460 | 72.0 | 72.4 | 72.0 | −0.39 ± 0.14 (−0.57, −0.21) | −0.45 ± 0.14 (−0.15, −0.75) | 51,898 |
+| 600 | 72.2 | 72.6 | 72.3 | −0.41 ± 0.15 (−0.53, −0.29) | −0.21 ± 0.14 (+0.14, −0.55) | 51,898 or 115,670 |
+
+**Search shrinks the differences between sizes.** Without it the 13,342 is 1.7 points behind the 51,898; at price .01 it's 0.3 behind, for about the same time.
+
+| Setting | 13,342: µs | % of max | 51,898: µs | % of max | 115,670: µs | % of max |
+|---|---:|---:|---:|---:|---:|---:|
+| no search | 22 | 64.2 | 35 | 65.9 | 68 | 65.8 |
+| price .5 | 40 | 67.4 | 52 | 67.4 |  |  |
+| price .2 | 56 | 68.8 | 69 | 69.4 | 104 | 68.5 |
+| price .06 | 109 | 70.3 | 104 | 70.4 | 145 | 70.3 |
+| price .02 | 246 | 71.3 | 220 | 71.3 | 266 | 71.2 |
+| price .01 | 353 | 71.8 | 348 | 72.1 | 426 | 71.9 |
+| price .005 | 485 | 72.1 | 492 | 72.5 | 642 | 72.4 |
+| price .002 | 603 | 72.2 | 674 | 72.6 |  |  |
+
+- **The gaps are small.** ± is race luck only, and two seeds can't settle a gap under about 1.2 points between sizes in general. This says what these six networks do. With search, the 115,670's two seeds are 0.7 to 1.1 points apart.
+- **Training wasn't equal:** the 32,400-update copies of the 13,342 (about 2 core-hours, levelled off), the 16,000 of the 51,898 (about 4) and the 7,200 of the 115,670 (about 3). More training could move the largest up.
+- **Scores between [measured settings](results/size/search.csv) are interpolated** on the logarithm of time.
+- **Each network has a pruner that keeps the same well side:** `models/pruner/five-642556484-8200-medium.net` for the right-well ones (second seed of the 13,342, first of the 115,670), `student-medium.net` for the rest. With the wrong side the 13,342 lost 1,105 ± 130 raw points; with the right one, pruned best 3 matches unpruned (−6 ± 106).
+- Every setting uses `PRUNE=99,.8` and up to three pieces ahead, with an effort table fitted to one seed of each size. Times are medians of three with `FAST=1`, the three sizes side by side on a busy machine; .5 and .002 were timed earlier. Expect 5–10% error in any one. [Races](results/size/search-races.csv).
 
 ### Strength against number of weights
 

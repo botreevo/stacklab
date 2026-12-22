@@ -1614,24 +1614,24 @@ The best known player at each size, at 340 pieces without search, collected from
 
 ### Five times the arithmetic, from random weights
 
-Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
+Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
 
-| Five times the arithmetic, 2,400 + 1,000 updates | Score | Core-hours | Today's, same seed and updates | Difference |
-|---|---:|---:|---:|---:|
-| Seed 642556484 | 26,644 ± 52 | 2.4 | 25,937 | +708 ± 67 |
-| Seed 1103189712 | 26,512 ± 51 | 3.0 | 25,984 | +528 ± 63 |
+**After 15,000 + 1,000 updates the first seed scores 67.2% of max, 1.07 ± 0.15 points ahead of today's network with the same seed and updates.** It is also 0.46 ± 0.15 ahead of the same seed's 4-hour copy, for about 3.3 times the core-hours. One seed so far. Each row is paired with today's network of the same seed:
 
-**After 7,200 + 1,000 updates both seeds are ahead of today's network at equal updates, by 441 on average.** Each is paired with today's network of the same seed:
+| Five times the arithmetic | Updates | Score | Core-hours | Topped out | Equal updates | Today's after 2 hours (2.2) | 4 hours (4.2) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Seed 642556484 | 2,400 + 1,000 | 65.3% (26,644) | 2.4 | 13.3% | +1.74 ± 0.16 | −0.78 ± 0.15 | −1.39 ± 0.15 |
+| | 7,200 + 1,000 | 66.5% (27,121) | 6.4 | 17.4% | +1.31 ± 0.16 | +0.39 ± 0.15 | −0.22 ± 0.15 |
+| | **15,000 + 1,000** | **67.2% (27,399)** | 14.1 | 15.6% | **+1.07 ± 0.15** | +1.07 ± 0.15 | +0.46 ± 0.15 |
+| Seed 1103189712 | 2,400 + 1,000 | 65.0% (26,512) | 3.0 | 12.3% | +1.29 ± 0.15 | −0.73 ± 0.15 | −1.25 ± 0.15 |
+| | 7,200 + 1,000 | 66.4% (27,095) | 7.4 | 13.4% | +0.85 ± 0.16 | +0.70 ± 0.15 | +0.18 ± 0.15 |
 
-| Five times the arithmetic | Score | Core-hours | Equal updates (1.2 core-hours) | 2 hours (2.2) | 4 hours (4.2) |
-|---|---:|---:|---:|---:|---:|
-| Seed 642556484 | 27,121 ± 50 | 6.4 | +536 ± 65 | +159 ± 61 | −91 ± 61 |
-| Seed 1103189712 | 27,095 ± 49 | 7.4 | +345 ± 64 | +286 ± 62 | +72 ± 62 |
+- **It's still improving, by 0.68 points from 7,200 to 15,000,** but the lead at equal updates isn't growing. Against the other seed's equal-update copy the 15,000 lead is 1.45 ± 0.15.
+- **Nothing here compares equal core-hours past 4.** Today's network gained about 0.6 points between its 2-hour and 4-hour copies, and has no from-scratch copy of this recipe at 6 or 14 core-hours. So the last column favours the larger network at 7,200 and more so at 15,000.
+- **The 14.1 core-hours are too high.** Other jobs on the machine slowed some of these updates up to three times. At the undisturbed 0.67 s an update it would be about 12.
+- **Time per move is about 270 µs,** timed on four cores at once. The equal-time comparison is under [inside a search](#five-times-the-arithmetic-inside-a-search).
 
-- **The lead at equal updates hasn't grown:** it was 618 on average at 2,400 + 1,000. The 15,000 and 26,800 copies show whether it lasts.
-- **Not ahead for its cost.** The two average 27,108, and the two 4-hour copies of today's network 27,118 with about 60% of the core-hours. There's no copy of today's network at 6.4 core-hours to compare with. Both seeds shared their machine with another job for a few minutes, which adds to their core-hours.
-
-The first seed's 2,400 copy against today's network at each length:
+The first seed's 2,400 copy against today's network at each length, in points:
 
 | Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |
 |---|---:|---:|---:|---:|
@@ -1639,7 +1639,7 @@ The first seed's 2,400 copy against today's network at each length:
 | 1 hour | 7,200 + 1,000 | 1.2 | +60 ± 66 | −105 ± 65 |
 | 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | −317 ± 63 | −165 ± 64 |
 
-- **Ahead at equal updates on both seeds, so far.** An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 at this mark, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
+- An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 points at this mark, so 2,400 is a check for trouble, not a verdict.
 - **Behind at equal core-hours,** by about 240 for the first seed against the 2-hour copies. The second, at 3.0 core-hours, is 297 and 449 behind them. The machines differ, and four threads waste some of their time.
 - **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
 

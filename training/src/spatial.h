@@ -31,6 +31,11 @@ typedef struct {float x[F],h[D],branch[D],sum[D];
 typedef struct {float t[Patterns][H];} Table;
 static struct {Net net,target,m,v;} s;
 static Table online,slow;
+// The clock inputs' scale. A network trained at one CAP can continue at a larger one with CLOCK=<old CAP>:
+// its values up to the old CAP are unchanged, and longer clocks start as extrapolations.
+#ifndef CLOCK
+#define CLOCK CAP
+#endif
 static float basis[CAP+1][16];
 static float logit(const Net *net,const Cache *c){
  float z=net->win[D];

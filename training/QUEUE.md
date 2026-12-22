@@ -8,7 +8,7 @@ Updated 22 Dec, 01:05.
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Training branch | Races at 1,000 and 10,000 pieces, due about 02:10 | Search on the student that beats the 27K network, refitting the pruner if needed. Then the adaptive dial with three pieces ahead | to be estimated |
+| Training branch | Races at 1,000 and 10,000 pieces, due about 02:10. Search on the student that beats the 27K network, first with the existing pruner, due about 02:05 | Refit the pruner and adaptive table to the student, races about 03:10. Confirm about 03:45 if it leads | about 03:45 |
 | Zen 1 | Bands with seven-piece targets, at equal time to the row-and-column runs (24,920 ± 134) | The row-and-column runs continued on ordinary targets, as a control | about 04:15, after timing each shape on idle cores |
 | Zen 2 | One-phase recipe, 8 seeds, with ordinary targets at equal time, due about 03:30 | The same recipe from random weights in the row-and-column shape, copies at 1, 2 and 4 hours | about 08:30 |
 | Zen 3 | Student in self-play at 0.0001: the first run continues, and a second seed checks the gain repeats. Self-play from boards spoiled by weakened play: none, 1 in 100 and 1 in 25 moves, 4 seeds each, first read about 03:05 | | about 05:15 |
@@ -29,6 +29,7 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | 5 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Training branch | Items 1 and 2 |
 | 6 | Time every player again on an idle machine | Times vary by up to 40% between runs | Any, 15 minutes | A quiet machine |
 | 7 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Zen 2 | Shape and targets settled |
+| 8 | Adaptive dial with three pieces ahead | Fills the 2–20 ms range, but recorded positions suggest only about 130 points | Training branch | The student's search |
 
 ## Dropped
 

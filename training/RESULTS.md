@@ -1536,19 +1536,33 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 
 ### Network size in the row-and-column shape
 
-Running. Cost before training, each size beside the current one on the same machine ([timings](results/size/timing.csv)):
+**From random weights, at equal training cost, neither a quarter of the weights nor 2.2 times as many beats today's 51,898.** The smaller stops improving about 1.3 points of max short of it; the larger draws level. Greedy 340-piece races, blocks 0–31 (8,192 a network), two seeds. Each is paired with the control of the same seed and about the same training cost. ± is race luck only. [Summary](results/size/summary.csv), [races](results/size/races.csv).
 
-| Filters / row / column / hidden | Weights | Time per update | Time per greedy move |
-|---|---:|---:|---:|
-| 8 / 12 / 8 / 32 | 13,342 | 0.48 | 0.70 |
-| 12 / 16 / 12 / 48 | 27,498 | 0.73 | 0.83 |
-| 16 / 24 / 16 / 64 (current) | 51,898 | 1 | 1 |
-| 24 / 32 / 24 / 80 | 91,618 | 1.74 | 1.19 |
-| 24 / 36 / 24 / 96 | 115,670 | 1.77 | 1.38 |
+| Filters / row / column / hidden | Weights | Updates, + 1,000 of decay | Seed 642556484 | Seed 1103189712 | Against today's, in points of max | In raw points |
+|---|---:|---:|---:|---:|---:|---:|
+| 8 / 12 / 8 / 32 | 13,342 | 16,000 | 64.5% | 65.1% | −0.56 (1 hour) | −255 ± 64, −201 ± 63 |
+| | | 32,400 | 64.7% | 64.4% | −1.32 (2 hours) | −546 ± 61, −534 ± 64 |
+| 24 / 36 / 24 / 96 | 115,670 | 3,600 | 65.1% | 64.1% | −0.76 (1 hour) | −4 ± 67, −616 ± 63 |
+| | | 7,200 | 66.2% | 65.4% | −0.06 (2 hours) | +65 ± 61, −114 ± 63 |
+| | | 8,000 | 66.1% | 65.5% | −0.10 (2 hours) | +8 ± 60, −89 ± 63 |
 
-- **Time per move changes much less than size:** nearly nine times the weights costs about twice the time.
-- These are provisional. Updates are 101–200 of one run each. Moves are three short timings of those barely trained networks, which don't play the same boards, so the ratios should be measured again on trained ones.
+- **The smaller has levelled off:** doubling its training changed the two seeds by +86 and −273.
+- **At equal updates** (7,200) the larger is +442 ± 65 and −54 ± 63 for 1.94 times the cost, and the smaller −1,055 ± 64 and −565 ± 65 for 0.51 times.
+- Costs come from a control run trained beside them, which repeated the published one in all 8,192 races. "Equal cost" is within about 10%.
+- Two seeds can't settle gaps under about 1.2 points of max. Only the smaller network's gap at 2 hours is past that.
+- Before training, five sizes were [timed](results/size/timing.csv). Their times per move were on barely trained networks and understate the spread. Timings of the trained ones are coming.
 - Sizes are set with `WIDTH=` and `CFLAGS="-DROWF= -DCOLF= -DHID="`. Gradients and cached values check at all five.
+
+### Strength against number of weights
+
+![Best known player at each network size](results/size-frontier.png)
+
+The best known player at each size, at 340 pieces without search, collected from the experiments in this file. [Data](results/size-frontier.csv), drawn by [`tools/size_chart.py`](tools/size_chart.py).
+
+- **From random weights the curve is steep up to about 13,000 weights and nearly flat after that.** Every larger point is probably undertrained, so the flat part isn't a ceiling yet.
+- **Starting from a copy of stronger networks reaches higher at 51,898** (68.2% against 66.5%). At about 4,000 the copy is worse than a slightly larger network trained from random weights, but it had no self-play afterwards.
+- The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses.
+- Shape changes along the line too: bands below 5,000 weights, rows and columns above. Race sets, seeds and recipes differ between points, so gaps under about a point mean little.
 
 ### Five times the arithmetic, from random weights
 

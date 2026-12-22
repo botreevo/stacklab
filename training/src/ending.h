@@ -1,5 +1,6 @@
 // Networks for the last pieces of a race, a pair for each number of pieces left (fitted/double.py), averaged.
-// ENDINGS=file[,n] in the environment uses them to value boards with at most n pieces left. fitted/export.py writes the file.
+// ENDINGS=file[,n[,1]] in the environment uses them to value boards with at most n pieces left. fitted/export.py writes the file.
+// A final 1 uses the first of each pair alone, in half the time.
 // As window.h: a row output depends on 3 board rows and a column output on 3 columns, so their shares of the
 // dense layer are cached by key. The networks read only the lower 15 rows.
 enum {EK=16,ER=24,ED=64,EY=15,EWAYS=256};
@@ -7,10 +8,10 @@ typedef struct {float table[512][EK],rows[10*EK][ER],rowBias[ER],cols[EY*EK][EK]
 typedef struct {
  float row[10][512][ER],col[EY][512][EK],rowPart[EY][EWAYS][ED],colPart[10][EWAYS][ED];uint64_t rowKey[EY][EWAYS],colKey[10][EWAYS];EndWeights w;
 } EndNet;
-static EndNet *endNets;static int endings;
+static EndNet *endNets;static int endings,endAlone;
 static void endingSetup(void){
  char path[512];const char *s=getenv("ENDINGS");if(!s)return;
- int most=1000,both;assert(sscanf(s,"%511[^,],%d",path,&most)>=1);
+ int most=1000,both;assert(sscanf(s,"%511[^,],%d,%d",path,&most,&endAlone)>=1);
  FILE *f=fopen(path,"rb");assert(f&&fread(&both,4,1,f)==1);
  endNets=aligned_alloc(64,(sizeof(EndNet)*2*both+63)/64*64);assert(endNets);memset(endNets,0,sizeof(EndNet)*2*both);
  for(int i=0;i<2*both;i++){
@@ -61,5 +62,6 @@ static float endOne(EndNet *e,const uint32_t *r,const uint32_t *c){ // r: 17 wal
 static float endingValue(const Board *b,int n){
  uint32_t r[17],c[12];for(int y=0;y<16;y++)r[y]=(y?b->rows[y+4]:0)<<1|0x801;
  r[16]=0xfff;c[0]=c[11]=0xfffff;for(int x=0;x<10;x++)c[10-x]=b->cols[x]; // patches count columns from the right
+ if(endAlone)return endOne(endNets+2*n-2,r,c);
  return .5f*(endOne(endNets+2*n-2,r,c)+endOne(endNets+2*n-1,r,c));
 }

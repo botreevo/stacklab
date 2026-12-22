@@ -4,7 +4,7 @@ The primary metrics are points per piece and total points in a race of fixed len
 
 ## Best player at 340 pieces, confirmed
 
-The row-and-column student with pruned search averages **29,977 ± 56** points over 340 pieces, or **29,836 ± 59** in under a third of the time with the adaptive dial. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
+The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.5 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
 
 These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability.
 
@@ -18,13 +18,15 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | student | best 3, one piece ahead | 29,368 ± 56 | +2,318 ± 77 | 22.87 | 6.4% | 138 * |
 | student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 5.6% | 458 |
 | student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 5.7% | 1,626 |
+| student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 4.8% | 1,482 * |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
-- **All four student players are new points on the frontier** of score against time, by [`tools/frontier.py`](tools/frontier.py).
+- **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, in about 10% less time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
+- **All five student players are new points on the frontier** of score against time, by [`tools/frontier.py`](tools/frontier.py).
 - **The student tops out more often, mostly at the end, where it costs little.** Of its 5.7% at 5/3, 3.3% come in the last 20 pieces. The table below splits them.
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
-- Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The two marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
+- Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The three marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). Three ahead took 3,267 µs beside the generator's 5/3 at 3,629 (1,645) and adaptive at 1,420 (644), and both give 1,482. [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
 
 ### What topping out costs
 
@@ -121,11 +123,24 @@ FIRST=101 SEEDS=20 python3 tools/lifetimes.py out.csv 5000000 1000 15 net=model-
 python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.bin:models/survive-2.bin:1.5:-inf
 ```
 
+### Up to three pieces ahead, development races
+
+Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the generator. The price is in points a microsecond.
+
+| price | points | over 5/3 | over adaptive 0.004, two ahead | network evaluations a move |
+|---|---:|---:|---:|---:|
+| 5/3, for comparison | 29,952 ± 104 | | | 810 |
+| 0.001 | 30,092 ± 100 | +140 ± 117 | +159 ± 116 | 833 |
+| 0.0003 | 30,018 ± 111 | +67 ± 126 | +85 ± 123 | 1,987 |
+| 0.0001 | 30,178 ± 105 | +226 ± 122 | +245 ± 117 | 3,701 |
+
+Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it for 4.4 times the evaluations. [Every race](results/three-ahead.csv).
+
 ## Search on the one-phase from-scratch networks
 
 **Two hours of training on one core, then search, reaches about 29,500 points.** That is about 110 below the generator network, which trained for about 22 core-hours, and about 430 below the student, all with the same adaptive search.
 
-Both seeds of the [one-phase row-and-column recipe](#rows-and-columns-from-random-weights-in-one-phase), after about 2.2 hours including decay: [642556484](models/onephase-642556484-16000.bin) and [1103189712](models/onephase-1103189712-16200.bin). Neither was selected. 1,024 races of 340 pieces each on development blocks 4–7, with run 1's pruner and search table.
+Both seeds of the [one-phase row-and-column recipe](#rows-and-columns-from-random-weights-in-one-phase), after about 2.2 hours including decay: [642556484](models/onephase-642556484-16000.bin) and [1103189712](models/onephase-1103189712-16200.bin). Neither was selected. 1,024 races of 340 pieces each on development blocks 4–7, with run 1's pruner and search table. The student uses its own.
 
 | search | seed 642556484 | seed 1103189712 | generator, run 1 | student | seeds over generator |
 |---|---:|---:|---:|---:|---:|

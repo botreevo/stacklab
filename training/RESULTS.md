@@ -412,6 +412,41 @@ Each network's top placements by greedy value are revalued as the mean, over the
 
 [Summary](results/search-compute.csv), [per race](results/search-compute). The generator is `fgen`, and `s32` is the seven-piece width-32 network.
 
+## Times on an idle machine
+
+Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xeon, one core busy. **The times on the frontier hold up: all are within 8.5% of these.** Players took turns in short slices, in reverse order every other round, for 20 rounds. ± is over slices, so for the searching players it includes how much races differ. [Summary](results/timing/frontier-idle.csv), [every slice](results/timing/slices.csv).
+
+| player | µs a move, idle | on the frontier | ratio |
+|---|---:|---:|---:|
+| 27K network, greedy | 47.3 ± 0.3 | 44 | 1.07 |
+| 27K network, best 3 | 140.6 ± 0.5 | 136 | 1.03 |
+| 27K network, adaptive 0.004 | 658 ± 9 | 644 | 1.02 |
+| 27K network, 5/3 | 1,735 ± 10 | 1,645 | 1.05 |
+| student, greedy | 43.5 ± 0.3 | 44.4 | 0.98 |
+| student, best 3 | 135.8 ± 0.8 | 138 | 0.98 |
+| student, adaptive 0.004 | 496 ± 9 | 458 | 1.08 |
+| student, 5/3 | 1,758 ± 12 | 1,626 | 1.08 |
+| student, adaptive 0.001, three ahead | 1,826 ± 38 | 1,720 | 1.06 |
+| student, adaptive 0.002, three ahead | 1,125 ± 21 | | |
+| student, adaptive 0.01, three ahead | 459 ± 8 | | |
+| student, adaptive 0.02, three ahead | 297 ± 6 | | |
+| student, adaptive 0.1, three ahead | 100 ± 1 | | |
+
+- Greedy and best 3 had 640 races each (the 27K network greedy 1,280), the others 80. The adaptive players' races differ, so theirs are the least certain.
+- The student is timed in its own build (`DELTA=2`). Played through the generator's code (`student.h`) it is 2 to 4% faster and scores the same in all but 2 of 1,520 races.
+- `results/frontier.csv` is unchanged.
+
+**Four trainers at once are worth it.** One to four copies of the one-phase trainer continued the same saved state, 20 seconds a step, 1-2-3-4-4-3-2-1 twice:
+
+| copies | updates a second, all copies | against one copy |
+|---:|---|---:|
+| 1 | 2.24, 2.25, 2.32, 2.26 | 1 |
+| 2 | 3.69, 4.60, 4.62, 4.20 | 1.89 |
+| 3 | 5.23, 4.99, 6.69, 6.74 | 2.61 |
+| 4 | 5.99, 8.59, 8.52, 8.07 | 3.43 |
+
+The last column compares means. The slowest four-copy step was followed directly by the fastest, so the spread is drift. One machine, five minutes. [Every step](results/timing/copies.csv).
+
 ## Pruning the search's replies
 
 A network that scores every placement of all seven pieces in one pass over a board makes one-piece search about five times faster, with no measurable loss.

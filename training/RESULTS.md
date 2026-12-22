@@ -1099,22 +1099,22 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 
 #### Horizon 500 for long play
 
-**Continuing the student at horizon 500 makes it much better over 10,000 pieces, at a small cost over 340.** Two seeds continued from the first seed's constant-rate state at 14,596 updates with `CAP=500 CLOCK=340`, so the clock inputs kept their old scale, and with the 64 streams' clocks spread over 1–500. Rate 0.0001, and 1,000 further updates of decay for each copy scored. Every copy is listed; none was picked. 340 pieces: blocks 0–3 (1,024 races). 10,000 pieces: block 0 (256 races), all planning 500 pieces ahead. Changes are paired with the first row; ± is race luck only. [Every race](results/student-horizon-500.csv).
+**Continuing the student at horizon 500 makes it better over 10,000 pieces, by about 12%, at a small cost over 340.** Two seeds continued from the first seed's constant-rate state at 14,596 updates with `CAP=500 CLOCK=340`, so the clock inputs kept their old scale, and with the 64 streams' clocks spread over 1–500. Rate 0.0001, and 1,000 further updates of decay for each copy scored. Every copy is listed; none was picked. 340 pieces: blocks 0–3 (1,024 races). 10,000 pieces: block 0 (256 races). Greedy, and each network plans as far ahead as it was trained for. Changes are paired with the first row; ± is race luck only. [Every race](results/student-horizon-500.csv).
 
 | Horizon | Seed | Updates | 340 pieces | Change | 10,000 pieces | Change | Topped out in 10,000 |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 340 | 1 | 14,596 | 27,523 |  | 599,419 |  | 55% |
-| 340 | 1 | 21,148 | 27,437 | −86 ± 176 | 392,376 | −207,043 ± 22,562 | 73% |
-| 340 | 1 | 27,420 | 27,524 | +1 ± 183 | 395,537 | −203,881 ± 23,611 | 75% |
-| 340 | 2 | 14,596 | 27,134 | −389 ± 179 | 461,175 | −138,243 ± 23,582 | 68% |
-| 340 | 2 | 21,148 | 27,473 | −50 ± 173 | 576,265 | −23,154 ± 21,884 | 46% |
-| 500 | 1 | 20,596 | 27,098 | −425 ± 180 | 679,808 | +80,389 ± 22,238 | 45% |
-| 500 | 1 | 26,596 | 27,334 | −190 ± 184 | 641,151 | +41,732 ± 22,896 | 54% |
-| 500 | 2 | 20,596 | 27,264 | −259 ± 169 | 664,326 | +64,908 ± 24,528 | 40% |
+| 340 | 1 | 14,596 | 27,523 |  | 616,190 |  | 54% |
+| 340 | 1 | 21,148 | 27,437 | −86 ± 176 | 559,636 | −56,554 ± 25,668 | 61% |
+| 340 | 1 | 27,420 | 27,524 | +1 ± 183 | 542,404 | −73,786 ± 24,962 | 66% |
+| 340 | 2 | 14,596 | 27,134 | −389 ± 179 | 614,164 | −2,027 ± 26,510 | 51% |
+| 340 | 2 | 21,148 | 27,473 | −50 ± 173 | 625,138 | +8,948 ± 24,840 | 57% |
+| 500 | 1 | 20,596 | 27,098 | −425 ± 180 | 679,808 | +63,618 ± 23,071 | 45% |
+| 500 | 1 | 26,596 | 27,334 | −190 ± 184 | 641,151 | +24,961 ± 24,971 | 54% |
+| 500 | 2 | 20,596 | 27,264 | −259 ± 169 | 664,326 | +48,136 ± 25,153 | 40% |
 
-- All three horizon-500 copies beat all five horizon-340 copies over 10,000 pieces. The averages are 662,000 and 485,000.
-- **Long-race strength varies a lot between copies that look alike at 340 pieces.** The first seed lost a third of its 10,000-piece score between 14,596 and 21,148 updates while its 340-piece score hardly moved. Judge long play directly, on more than one copy.
-- Part of the gap may be the start: both horizon-500 seeds began from the training state behind the best long-playing horizon-340 copy. They did improve on it, where the same run continued at horizon 340 got much worse.
+- **The averages at 10,000 pieces are 661,762 and 591,506, a gap of 70,255 ± 12,297.** All three horizon-500 copies score above all five horizon-340 copies.
+- **Don't plan further ahead than a network was trained for.** An earlier version of this table had the horizon-340 copies planning 500. That cost four of the five 49,000 to 167,000 points, and made the gap look like 177,000. The first seed's 14,596 copy lost least (17,000 ± 24,000). Those races are in the file too, marked by `planning_horizon`.
+- Part of the gap may be the start: both horizon-500 seeds began from the training state behind the first row. They improved on it by 25,000 to 64,000, where the same run continued at horizon 340 fell by 57,000 to 74,000.
 - At 340 pieces they average 186 below the horizon-340 copies, so horizon 340 remains the choice for those races.
 - Over 1,000 pieces no horizon-500 copy is clearly different from the reference.
 

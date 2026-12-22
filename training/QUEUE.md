@@ -13,14 +13,14 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | The average of four cohort networks as one searching player, at the record's price and at equal time, about 00:45. | Train recipe removals for Turbo15 | about 00:45 |
-| Turbo1 | Item 15, rebuilt for Tetrises and the tie-break. Under NES score, aiming to win with search beat the same search for points by 4.3 ± 1.3% of games. A forecast of the new record player's Tetrises about 23:30 | The win player with search about 00:15; trained on Turbo11's final networks | about 04:00 |
+| Turbo1 | Item 15 in Tetrises, playing to win with search: +1.0 ± 1.1 points of win share so far with an early network; corrections being tested about 00:15 | The same with Turbo11's final networks, then the trained correction | about 04:00 |
 | Turbo2 | Middle wells at 16,400 and 27,800 updates. The one-phase recipe now repeats with search on three seeds | To be given: about 01:30 | about 01:30 |
-| Turbo3 | A stronger teacher at 287,170 weights, paid for Tetrises: two cheap routes compared about 23:30 | The 1,000-piece confirmation of the 340 record network, blocks 116–131; then the teacher's long run | about 03:30 |
-| Turbo6 | **Item 28:** how much help or hindrance makes each smaller network even with the strongest (Andrew). Rough table about 00:00 | The same restated in luck; the two survivor billions, lowest priority | about 01:00 |
-| Turbo4 | NES piece odds, being written up. True worth of each piece on the weak and middling players' boards | Scoring the trained modifier on boards from its own player | about 01:00 |
+| Turbo3 | The 1,000-piece confirmation of the 340 record network, blocks 116–131, about 00:10 | The larger pair (287,170 weights) on Tetrises only, first check at 5,000 updates about 02:15 to 03:15, with a stop rule | about 03:15 |
+| Turbo6 | **Item 28:** how much favour makes each smaller network even with the strongest. Rough table done; slip players and fresh races about 01:15 | The same in luck | about 01:15 |
+| Turbo4 | Scoring the trained dealer on boards from its own player, about 00:30 | A network trained on NES piece odds and told the last piece | about 01:00 |
 | Turbo5 | The high dial with search on every move and its rate tables, about 01:00 to 01:30; direct play of the dial at a 35.7% rate, about 02:30 | The best player at a 35% rate or more | about 02:30 |
 | Turbo8 | The playout test set closes: it misses what a new network leads itself into. Last race about 23:50 | **Item 30:** a better search for the same network, at equal time | about 02:30 |
-| Turbo9 | Item 24 closed: targets that reach further don't help. Search timings at 4,161 weights | Small networks started from the strongest at their size, about 00:45; then item 20 | about 01:00 |
+| Turbo9 | 13,342 weights from copies of a stronger network, Tetrises only, about 02:10. A hand-written player: about 11 Tetrises with 20 tuned weights | The size chart in Tetrises | about 02:30 |
 | Turbo10 | Item 25. The dial with search at 10,000 pieces, equal-time races, about 23:45 | One confirmation, in Tetrises; then the race-and-endless network, paid for Tetrises | overnight |
 | Turbo11 | Item 27: four runs from the two taught networks, Tetrises only against NES score, trained about 01:10 | The same with search about 02:30; the first Tetris-trained record attempt; then the second round of teaching | about 02:30 |
 | Turbo12 | 100-piece games (Andrew is considering them for the app): the same players with search, then four training runs, half with a known I last, done about 01:15 to 02:10 | Guaranteed deals (10 or more I, even T); then **item 31** | about 02:30 |

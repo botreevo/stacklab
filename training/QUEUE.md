@@ -12,7 +12,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Round 2 of the cohort, being scored, about 23:20 | The average of four copies with search. The lab repo's rewrite is ready and waits for Andrew | about 01:30 |
+| Turbo7 | The average of four cohort networks as one searching player, at the record's price and at equal time, about 00:45. The switch: rehearsed, waits for Andrew's own message | Train recipe removals for Turbo15 | about 00:45 |
 | Turbo1 | Item 15, rebuilt for Tetrises and the tie-break. Under NES score, aiming to win with search beat the same search for points by 4.3 ± 1.3% of games. A forecast of the new record player's Tetrises about 23:30 | The win player with search about 00:15; trained on Turbo11's final networks | about 04:00 |
 | Turbo2 | Item 26, the centred well: 99% of Tetrises in column 5 by 800 updates. First scores about 22:15, well movement from about 23:20 | The two new ordinary seeds with search, about 00:00–00:30; two more centred seeds if worth it | about 01:10 |
 | Turbo3 | A stronger teacher at 287,170 weights, paid for Tetrises: two cheap routes compared about 23:30 | The 1,000-piece confirmation of the 340 record network, blocks 116–131; then the teacher's long run | about 03:30 |
@@ -45,9 +45,11 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | 26 | A 340-piece player made to use a centred well (Andrew, 23 December Sydney): Tetrises outside columns 5 and 6 score 300 in training, then normal scoring. What does the middle cost, and does the well go back to an edge? | Andrew is curious | Turbo2 | Turbo2's falling pair |
 | 27 | Trained for Tetrises only against trained for NES score, at 340 pieces: same start, same training, judged on both measures (Andrew's question) | Says whether the change of score changes the player | Turbo11 | The teacher measurements |
 | 28 | Kind and unkind pieces: what each strength costs or gives players of every level, which setting evens a pair, and how well the judge ranks pieces (Andrew: central to the app). The odds rule is settled ([PLAN.md](PLAN.md)) | Handicaps and an easy mode | Turbo13, Turbo4 | Nothing |
+| 29 | A playable page to try favour and luck by hand, without knowing which is dealing until the end (Andrew: wanted, no rush) | Play testing decides which the app uses | To be given out | Luck dealing checked, and favour and luck matched for average help to a weak player |
 
 ## Dropped
 
+- **Further cohort-only rounds:** round 2 came out +0.05 ± 0.08 Tetrises against carrying on the first round's copies for the same cost, and its average is a worse teacher (−0.11 ± 0.05).
 - **Training targets that reach further ahead** (item 24), in continued training: −0.23 ± 0.11 points of max at 14 pieces and −0.32 ± 0.13 at 22, with search. Not tested from random weights.
 - **Predicting the distribution of points still to come as an extra goal** (item 19, Andrew's idea): +0.05 ± 0.29 over four seeds with the current recipe. It may still help a weaker one.
 - A larger survivor with the new loss (item 12): no gain, from the bank or from random weights.

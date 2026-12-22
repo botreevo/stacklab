@@ -395,13 +395,15 @@ static void raceBoth(char **argv){
  }
 #endif
  build(&s.target,&slow);long moves=0,wells[2][10]={{0}};clock_t start=clock();static const int worth[5]={0,40,100,300,1200};
+ // TIMES=file records every move, as race.c does, for src/luck.c.
+ FILE *times=getenv("TIMES")?fopen(getenv("TIMES"),"w"):0;if(times)fprintf(times,"block,race,left,piece,height,us,points,rows\n");
  printf("block,race,points,topped,tetrises,lines,pieces\n");
  for(int j=atoi(argv[2]);j<=atoi(argv[3]);j++)for(int i=from;i<=to;i++){
   Pieces r={47319980+j*256+i};Board b={0};int left=length,points=0,tetrises=0,lines=0,topped=0,handed=0;
   if(scale||hand)setPrice(scale?1200*toCome(length,scale):given);
   if(REBORN)refresh();
   while(left>0&&!topped){
-   Board a;b.horizon=1;int piece=nextPiece(&r);moves++;
+   Board a;b.horizon=1;int piece=nextPiece(&r),was=left;moves++;struct timespec t0,t1;if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
 #if SPATIAL && !COLUMNS
 #if CLOCKED
    if(left<=clocked){left--;clockPick(b,piece,left,&a);}else
@@ -417,6 +419,12 @@ static void raceBoth(char **argv){
     Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);left--;
     if(search)pickAhead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
    }
+   if(times){
+    clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t1);int h=maxHeight(&b);
+    fprintf(times,"%d,%d,%d,%d,%d,%.1f,%d,",j,i,was,piece,h,(t1.tv_sec-t0.tv_sec)*1e6+(t1.tv_nsec-t0.tv_nsec)*1e-3,worth[a.linesCleared]);
+    for(int y=20-h;y<20;y++)fprintf(times,"%03x",b.rows[y]);
+    fputc('\n',times);
+   }
    if(a.linesCleared==4)for(int x=0;x<10;x++){int open=0;for(int y=0;y<20;y++)open+=__builtin_popcount(b.rows[y])==9&&!getCell(&b,y,x);if(open>=4){wells[handed][x]++;break;}}
    points+=worth[a.linesCleared];tetrises+=a.linesCleared==4;lines+=a.linesCleared;topped=a.finished;
    b=a;b.linesCleared=b.score=b.tetrises=0;
@@ -426,6 +434,7 @@ static void raceBoth(char **argv){
  for(int h=0;h<2;h++){fprintf(stderr,"Tetrises by column%s:",h?" after the handover":"");for(int x=0;x<10;x++)fprintf(stderr," %ld",wells[h][x]);fputc('\n',stderr);}
  fprintf(stderr,"%.2f us/move, %ld moves\n",1e6*(clock()-start)/CLOCKS_PER_SEC/moves,moves);
 }
+#ifndef NOMAIN
 int main(int argc,char **argv){
  if(argc==7&&!strcmp(argv[1],"race")){setPrice(atof(argv[5]));raceBoth(argv);}
  else if((argc==5||argc==6)&&!strcmp(argv[1],"train")){setPrice(atof(argv[4]));trainBoth(strtoul(argv[2],0,10),atof(argv[3]),argc==6?argv[5]:0);}
@@ -433,4 +442,5 @@ int main(int argc,char **argv){
  else if(argc==7&&!strcmp(argv[1],"play")){setPrice(atof(argv[3]));playBoth(argv);}
  else{fprintf(stderr,"usage: %s train SEED SECONDS PRICE [SURVIVOR] | run SEED UPDATES FALL KEEP PRICE SURVIVOR | play MODEL PRICE SEED PIECES DEATHS\n",argv[0]);return 2;}
 }
+#endif
 #endif

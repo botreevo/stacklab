@@ -65,17 +65,17 @@ static int bitLength(uint32_t v) { return v ? 32 - __builtin_clz(v) : 0; }
 static int getCell(const Board *b, int i, int j) { return (b->rows[i] >> (9 - j)) & 1; }
 static void flip(Board *b, int i, int j) { b->rows[i] ^= 1 << (9 - j); b->cols[j] ^= 1u << (19 - i); }
 #ifdef RACE
-// Lines left starts at 130 from 325 pieces up, so it stays in the range the networks know. LEFTOVER is the cells
+// Lines left starts at 130 from 325 pieces up, and stays there in a longer race until about its last 340 pieces, so it stays in the range the networks know. LEFTOVER is the cells
 // expected to stay on the board at the end; clearing more than that leaves the input at 1 until the race ends.
 #ifndef LEFTOVER
-#define LEFTOVER (4 * RACE > 1300 ? 4 * RACE - 1300 : 0)
+#define LEFTOVER (RACE <= 325 ? 0 : RACE >= 340 ? 60 : 4 * RACE - 1300)
 #endif
 #define LINES ((4 * RACE - LEFTOVER) / 10)
 #else
 #define LINES 130
 #endif
 #ifdef RACE
-static int linesRemaining(const Board *b) { int r = b->linesMax - b->linesCleared; return r > 1 ? r : 1; }
+static int linesRemaining(const Board *b) { int r = b->linesMax - b->linesCleared; return r > 130 ? 130 : r > 1 ? r : 1; }
 #else
 static int linesRemaining(const Board *b) { int r = b->linesMax - b->linesCleared; return r > 0 ? r : 0; }
 #endif

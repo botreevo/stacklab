@@ -396,9 +396,9 @@ V = 1,500,000 (`models/tetris-rc-third-1500000-1.bin`) began from the V = 500,00
 | Play | Pieces | Deaths | Pieces per life (95%) | Tetrises per life (95%) | Lines as Tetrises | Score | Time per move |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Greedy | 100M | 9 | 11,000,000 (5,900,000–24,000,000) | 450,000 (230,000–980,000) | 40.1% | 49.5% of max | 49 µs |
-| Look-ahead | 200M | 6 | 33,000,000 (15,000,000–91,000,000) | 1,300,000 (610,000–3,600,000) | 40.1% | 49.5% of max | 54 µs |
+| Look-ahead | 400M | 9 | 44,000,000 (23,000,000–97,000,000) | 1,800,000 (940,000–3,900,000) | 40.2% | 49.5% of max | 51 µs |
 
-The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. With look-ahead it implied 3.6 deaths and there were 4. Look-ahead costs no Tetrises. On the 20 streams both have played, look-ahead died 4 times and greedy 9, which is not a proven difference by itself. [Data](results/tetris-rc.csv). The look-ahead run is going on until 15 deaths or 400M pieces.
+The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. With look-ahead it implied 14 deaths in 400M and there were 9. **Look-ahead makes this player live about 4 times as long** (9 deaths in 400M against 9 in 100M, p = 0.004) and costs no Tetrises. [Data](results/tetris-rc.csv).
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live

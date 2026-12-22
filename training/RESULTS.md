@@ -1757,7 +1757,8 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 
 - **Right-well networks lose 0.92 ± 0.32 when mirrored; left-well ones change by +0.10 ± 0.06** (standard errors over four networks each).
 - Training settles on either side by chance: 4 of these 8 went right.
-- **This doesn't show that a right well is stronger.** At rate 0.0005 the two right-well seeds score 65.5% and 65.9% of max and the two left-well ones 65.2% and 65.6%.
+- **A right well probably scores a little higher, by 0.57 ± 0.28 points of max, but that isn't settled.** Comparing only runs of the same recipe, 9 left and 9 right, chance alone gives a gap this large about 3 times in 100. By recipe it runs from −0.35 to +1.33: right leads in four of six, by 0.94 for the baseline (three seeds a side). The question was asked after two of these gaps had been seen, so the odds flatter it. [Runs](results/tune/well-side.csv), [`tools/well_side.py`](tools/well_side.py).
+- **Check the well before comparing two recipes on a few seeds.** The side is worth as much as many of the effects measured here. It is mostly settled by 2,400 updates.
 - [Races](results/tune/mirrored.csv).
 
 ### A rate that falls from the start

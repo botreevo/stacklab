@@ -588,24 +588,64 @@ The likely reason is that the fit improves the values without improving the choi
 
 With this many decisions, the choice term gets to only 3.95 on the boards it trains on, close to the 4.21 held out. So overfitting is no longer the main limit. [Races and logs](results/fitted/search/loss/).
 
-**Nor does a longer fit, a wider dense layer or a deeper label change that.** All use the choice term. The wider network starts out equal to run 1, with no weights out of its extra units. The last row's labels value each decision's best 4 landings one piece deeper, on 175,374 decisions.
+**Nor does a longer fit, a wider network or a deeper label change that.** All use the choice term. The wider network starts out equal to run 1, with no weights out of its extra units. The last row's labels value each decision's best 4 landings one piece deeper, on 175,374 decisions.
 
 | fit | CPU-seconds | points, blocks 0–3 | change from run 1 | points lost a decision: held out | change from run 1 | on its own training boards |
 |---|---:|---:|---:|---:|---:|---:|
 | run 1, before | | 27,158 | | 5.50 | | 4.30 |
 | same size, 5.7M decisions seen | 2,700 | 27,221 | +63 ± 173 | 5.24 | −0.26 ± 0.12 | 3.61 |
 | dense layers of 192 | 2,700 | 27,127 | −31 ± 172 | 5.14 | −0.36 ± 0.12 | 3.71 |
+| wider throughout: 32 filters, 48 per row, 32 per column, dense 192 | 2,700 | 27,166 | +8 ± 168 | 5.18 | −0.32 ± 0.11 | 3.77 |
 | two-piece labels | 1,600 | 27,396 | +238 ± 165 | 5.78 | +0.28 ± 0.13 | see below |
 
 - "Held out" pools 334 games with no, some and heavy weakening, under one-piece labels. Errors are across games.
-- **Width:** the wider dense layers are 0.10 ± 0.08 points a decision ahead of the same size for the same time, which is not clear.
+- **Width:** the wider dense layers are 0.10 ± 0.08 points a decision ahead of the same size for the same time, which is not clear. Widened throughout, it is 0.06 ± 0.10 ahead, with a fifth of the passes.
 - **Deeper labels:** against two-piece labels on 42 held-out games, that fit loses 6.51 a decision and the same-size fit on one-piece labels 6.44. On its own training boards it went from 7.95 to 5.39, so it mostly memorised them.
 - **What is learned is worth little.** 0.26 points a decision is about 90 points over 340 pieces, too small for these races to show, and about 5% of what one-piece search finds on the same boards.
-- A network widened throughout (32 filters, 48 per row, 32 per column, dense 192) is still being fitted.
 
 [Races, logs and every game's points lost](results/fitted/search/size/).
 
 Code: [`fitted/distil_search.c`](fitted/distil_search.c) (arm `tune`) and [`fitted/fixed_search.c`](fitted/fixed_search.c).
+
+## Fitted values: depth by depth to 20 pieces, for race endings
+
+One network for each number of pieces left, each fitted to a one-piece search on the one before, as at 1–4 pieces. The boards are from 1,200 separate races by the self-play student (`models/student-selfplay-14596.bin`), some after 1–4 random placements. **For the last 8–10 pieces these networks beat the student by about 40–50 points a race. By 16 they are no better, and by 20 much worse, because each depth adds to an overestimate.**
+
+The student plays the benchmark races (blocks 0–3, 1,024 races, greedy) until N pieces are left. Then the fitted networks take over, with the same pieces.
+
+| last N pieces | change a race | topped out (student throughout: 12.3%) |
+|---:|---:|---:|
+| 2 | +11.2 ± 2.3 | 11.2% |
+| 4 | +27.0 ± 4.3 | 10.6% |
+| 6 | +35.3 ± 5.6 | 10.4% |
+| 8 | +41.8 ± 8.2 | 10.3% |
+| 10 | +51.1 ± 10.0 | 11.2% |
+| 12 | +25.6 ± 12.1 | 12.0% |
+| 14 | +8.9 ± 13.7 | 13.0% |
+| 16 | −11.8 ± 15.5 | 14.0% |
+| 18 | −51.2 ± 17.3 | 16.1% |
+| 20 | −124.8 ± 21.4 | 20.4% |
+
+What each network predicts for the boards it takes over, less what it then scores (16 random continuations a board). Taking the best of many noisy values inflates every stage:
+
+| last N pieces | races | fitted networks | student |
+|---:|---:|---:|---:|
+| 4 | 1,024 | +2.9 ± 4.2 | +7.1 ± 4.5 |
+| 8 | 1,024 | +63.3 ± 5.3 | +5.6 ± 5.7 |
+| 12 | 256 | +134.7 ± 13.7 | −25.4 ± 14.5 |
+| 20 | 256 | +429.9 ± 23.5 | −27.9 ± 15.3 |
+
+**With one-piece search** on the best 3 placements, for the last 8 pieces only: student +34.1 ± 6.9, fitted networks +60.3 ± 8.5 over the student playing greedily, so the fitted networks are 26.2 ± 6.9 ahead with both searching. Not tested with two-piece search. By 12 pieces (256 races) there is no difference, −0.2 ± 20.5, and at 20 they are 215 ± 42 behind.
+
+These are development blocks and one chain. A version with two networks a depth, one choosing the placement and the other valuing it, is being fitted. [Every depth](results/fitted/endings/single-handover.jsonl), [fitting log](results/fitted/endings/single-log.txt).
+
+```sh
+cd fitted
+python3 racepop.py
+python3 fitted.py position 1 --depth 20 --data race.npz
+python3 ends.py 0 3 position-1-all-race 2 4 8 10 20
+python3 check.py 0 3 position-1-all-race 4 8
+```
 
 ## Zen training and pooling
 

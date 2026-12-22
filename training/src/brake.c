@@ -21,9 +21,9 @@ int main(int argc,char **argv){
  initTables();initBasis();load(argv[1],&s.target,&slow);load(argv[2],&risk,&riskTable);
  // live.c builds with CAP=1 and always shows the network a clock of 1. At n=CAP the clock inputs are the same.
  double slack=log(atof(argv[3])),floor=atof(argv[4]);int seed=atoi(argv[5]);long most=atol(argv[6]),limit=atol(argv[7]);
- Pieces rng={seed*2654435761u+12345};Board b={0};long pieces=0,died=0,points=0,braked=0,clears[5]={0};clock_t start=clock();
+ ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,braked=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
-  Base p,r;Cache scratch;Board c[MAXC];float danger[MAXC];int n=choices(&b,nextPiece(&rng),c),best=-1,want=-1;pieces++;
+  Base p,r;Cache scratch;Board c[MAXC];float danger[MAXC];int n=choices(&b,endlessPiece(&rng),c),best=-1,want=-1;pieces++;
   b.horizon=CAP;prepare(&b,&risk,&riskTable,&r,&scratch);
   double low=INFINITY;
   for(int i=0;i<n;i++)if(!c[i].finished){c[i].horizon=CAP;danger[i]=nearby(&r,c+i,&risk,&riskTable)+START;if(danger[i]<low)low=danger[i];}

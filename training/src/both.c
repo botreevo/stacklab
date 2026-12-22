@@ -1,0 +1,103 @@
+/* One network for points and survival, with a price on dying.
+
+   both train SEED SECONDS PRICE [SURVIVOR]     both play MODEL PRICE SEED PIECES DEATHS
+
+   Two outputs, neither with a clock: the points still to come, Q, and the log of the risk, R, as in live.c.
+   Both look ahead through the same DISCOUNT. A move earning r and leaving board a is worth
+     r + Q(a) - PRICE * R(a),   or r - PRICE if it kills
+   and both outputs are fitted to what follows from the moves this rule picks, for all seven next pieces:
+     Q(board) = DISCOUNT * mean of r + Q(a),   R(board) = DISCOUNT * mean of R(a),   R(dead) = 1.
+   So R is this player's own risk, and not that of a player who turns careful afterwards, as with brake.c.
+   In the long run the rule earns the most points per piece less PRICE times deaths per piece.
+   SURVIVOR is a network from live.c to begin from: its risk is kept, and Q begins at nothing. */
+#define TEST
+#include "live.c"
+#undef TEST
+typedef struct {float points,risk;} Pair; // points in thousands, risk as a log
+static double price;
+static float mostAt(const Net *net,const float *h,float *logRisk){
+ float q=0,l=net->win[H];
+#pragma omp simd reduction(+:q,l)
+ for(int j=0;j<H;j++){float x=act(h[j]);q+=x*net->out[j];l+=x*net->win[j];}
+ *logRisk=l<0?l:0;return q;
+}
+static Pair pick(const Board *b,int piece,const Net *net,const Table *table,const Base *base,Board *out){
+ Board c[MAXC];int n=choices(b,piece,c),best=-1;double top=-INFINITY;Pair kept={0,0};
+ for(int i=0;i<n;i++){
+  double r=c[i].score-b->score;Pair p={0,0};
+  if(!c[i].finished){float h[H];shifted(base,c+i,net,table,h);p.points=mostAt(net,h,&p.risk);}
+  double v=r+1000.*p.points-price*exp(p.risk);
+  if(v>top){top=v;best=i;kept=p;kept.points+=r*.001f;}
+ }
+ if(best<0){*out=*b;out->finished=1;return kept;}
+ *out=c[best];return kept;
+}
+static double pointsError,riskError,reward;
+static void collectBoth(void){
+ for(int i=0;i<N;i++){
+  int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
+  Base base;Cache scratch;prepare(&b,&s.target,&slow,&base,&scratch);
+  Board next[7];double q=0,r=0;
+  for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=x.points;r+=exp(x.risk);reward+=(next[p].score-b.score)/7.;}
+  buf[i].b=b;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
+  int piece=nextPiece(&stream[j]);live[j]=follow(b,next[piece],piece,j);
+ }
+}
+static void learnBoth(void){
+ for(int epoch=0;epoch<3;epoch++){
+  for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
+  for(int i=0;i<N;i+=100){
+   Table dt={0};Net g={0};
+   for(int j=i;j<i+100;j++){
+    Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
+    if(!epoch){pointsError+=a*a;riskError+=d*d;}
+    backBoth(&c,a,d,&g,&dt,&e->b);
+   }
+   kernelGradient(&g,&dt);update(&g);
+  }
+ }
+ ema();
+}
+#ifndef TESTING
+static void trainBoth(unsigned seed,double seconds,const char *from){
+ init(seed);chance.state=seed^0x91e10da5u;char name[80];
+ if(from){
+  FILE *f=fopen(from,"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+  memcpy(s.net.win,s.net.out,sizeof s.net.out);memset(s.net.out,0,sizeof s.net.out);s.net.win[H]=START;
+  s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
+ }
+ sprintf(name,"log-%u.csv",seed);FILE *log=fopen(name,"w");assert(log);
+ fprintf(log,"update,seconds,deaths_per_1000,height,points_per_piece,points_error,risk_error,log_risk_empty\n");
+ double start=now();int tenth=1;
+ for(int r=1;;r++){
+  double left=1-(now()-start)/seconds;if(left<=0)break;
+  if(1-left>=tenth/10.){sprintf(name,"model-%u-%.0f.bin",seed,seconds*tenth/10);save(name);tenth++;}
+  learningRate=baseRate*(left>.25?1:.03+.97*left/.25);
+  collectBoth();learnBoth();
+  if(r%100==0){
+   Board b={0};b.horizon=1;Cache c;forward(&b,&s.target,&slow,&c);
+   fprintf(log,"%d,%.1f,%.3f,%.2f,%.2f,%.3f,%.3f,%.3f\n",r,now()-start,deaths/100.,heightSum/1e5,reward/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),logit(&s.target,&c));fflush(log);
+   deaths=0;heightSum=reward=pointsError=riskError=0;
+  }
+ }
+ fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
+}
+static void playBoth(char **argv){
+ initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+ build(&s.target,&slow);int seed=atoi(argv[4]);long most=atol(argv[5]),limit=atol(argv[6]);
+ ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
+ while(pieces<most&&died<limit){
+  Base base;Cache c;Board a;b.horizon=1;prepare(&b,&s.target,&slow,&base,&c);
+  pick(&b,endlessPiece(&rng),&s.target,&slow,&base,&a);pieces++;
+  if(a.finished){died++;b=(Board){0};continue;}
+  clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];
+  b=a;b.linesCleared=b.score=b.tetrises=0;
+ }
+ printf("both,%d,%d,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%.2f\n",CEILING,seed,pieces,died,points,clears[1],clears[2],clears[3],clears[4],(double)(clock()-start)/CLOCKS_PER_SEC);
+}
+int main(int argc,char **argv){
+ if((argc==5||argc==6)&&!strcmp(argv[1],"train")){price=atof(argv[4]);trainBoth(strtoul(argv[2],0,10),atof(argv[3]),argc==6?argv[5]:0);}
+ else if(argc==7&&!strcmp(argv[1],"play")){price=atof(argv[3]);playBoth(argv);}
+ else{fprintf(stderr,"usage: %s train SEED SECONDS PRICE [SURVIVOR] | play MODEL PRICE SEED PIECES DEATHS\n",argv[0]);return 2;}
+}
+#endif

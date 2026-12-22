@@ -184,3 +184,18 @@ static double uniform(Pieces *p) {
   return (double)v / 4294967296.0;
 }
 static int nextPiece(Pieces *p) { return (int)floor(uniform(p) * 7.0); }
+// All seeds of the generator above share one cycle of 2^32 pieces. Endless play can use this one instead
+// (splitmix64, a cycle of 2^64) by building with LONG_CYCLE=1.
+#ifndef LONG_CYCLE
+#define LONG_CYCLE 0
+#endif
+typedef struct { uint64_t state; } LongPieces;
+static uint64_t mix64(uint64_t z) { z = (z ^ z >> 30) * 0xbf58476d1ce4e5b9ull; z = (z ^ z >> 27) * 0x94d049bb133111ebull; return z ^ z >> 31; }
+static int nextLongPiece(LongPieces *p) { p->state += 0x9e3779b97f4a7c15ull; return (int)((mix64(p->state) >> 32) * 7 >> 32); }
+#if LONG_CYCLE
+#define ENDLESS(rng, seed) LongPieces rng = {mix64((uint64_t)(seed) * 0x2545f4914f6cdd1dull + 1)}
+#define endlessPiece nextLongPiece
+#else
+#define ENDLESS(rng, seed) Pieces rng = {(uint32_t)(seed) * 2654435761u + 12345}
+#define endlessPiece nextPiece
+#endif

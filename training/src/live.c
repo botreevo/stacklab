@@ -44,23 +44,26 @@ static float safest(const Board *b,int piece,const Net *net,const Table *table,c
 }
 static int spoil[Streams];static Pieces chance;
 static double heightSum,errorSum;static long deaths,spoiled;
+// The board stream j goes on from: a, the move chosen, or a random landing during a spell. The dead copy another stream.
+static Board follow(Board b,Board a,int piece,int j){
+ if(!spoil[j]&&uniform(&chance)*SPELL<1)spoil[j]=1+(int)(uniform(&chance)*SPOIL);
+ if(spoil[j]){
+  spoil[j]--;spoiled++;
+  Board c[MAXC];int n=choices(&b,piece,c),k=0;for(int x=0;x<n;x++)if(!c[x].finished)c[k++]=c[x];
+  if(k)a=c[(int)(uniform(&chance)*k)];
+ }
+ if(a.finished){
+  deaths++;int donor=(int)(uniform(&donors)*(Streams-1));donor+=donor>=j;a=live[donor];
+ }
+ a.score=a.linesCleared=a.tetrises=0;return a;
+}
 static void gather(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
   Base base;Cache scratch;prepare(&b,&s.target,&slow,&base,&scratch);
   Board next[7];double risk=0;for(int q=0;q<7;q++)risk+=exp(safest(&b,q,&s.target,&slow,&base,next+q));
   buf[i].b=b;buf[i].y=log(DISCOUNT*risk/7);assert(isfinite(buf[i].y));heightSum+=maxHeight(&b);
-  int piece=nextPiece(&stream[j]);Board a=next[piece];
-  if(!spoil[j]&&uniform(&chance)*SPELL<1)spoil[j]=1+(int)(uniform(&chance)*SPOIL);
-  if(spoil[j]){
-   spoil[j]--;spoiled++;
-   Board c[MAXC];int n=choices(&b,piece,c),k=0;for(int x=0;x<n;x++)if(!c[x].finished)c[k++]=c[x];
-   if(k)a=c[(int)(uniform(&chance)*k)];
-  }
-  if(a.finished){
-   deaths++;int donor=(int)(uniform(&donors)*(Streams-1));donor+=donor>=j;a=live[donor];
-  }
-  a.score=a.linesCleared=a.tetrises=0;live[j]=a;
+  int piece=nextPiece(&stream[j]);live[j]=follow(b,next[piece],piece,j);
  }
 }
 static void learn(void){
@@ -107,13 +110,30 @@ static void trainer(unsigned seed,double seconds,const char *from){
  }
  fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
 }
+// SEARCH=k in the environment looks one piece ahead: the k safest landings are judged again by the average,
+// over the next piece, of the safest reply.
+static Board lookahead(const Board *b,int piece,const Base *base,int keep){
+ Board c[MAXC],best;float v[MAXC];int n=choices(b,piece,c);double low=INFINITY;best.finished=1;
+ for(int i=0;i<n;i++)if(!c[i].finished){c[i].horizon=1;v[i]=nearby(base,c+i,&s.target,&slow);}
+ while(keep--){
+  int k=-1;for(int i=0;i<n;i++)if(!c[i].finished&&(k<0||v[i]<v[k]))k=i;
+  if(k<0)break;
+  Base next;Cache scratch;Board out;double risk=0;prepare(c+k,&s.target,&slow,&next,&scratch);
+  for(int q=0;q<7;q++)risk+=exp(safest(c+k,q,&s.target,&slow,&next,&out));
+  if(risk<low){low=risk;best=c[k];}
+  c[k].finished=1;
+ }
+ return best;
+}
 static void player(char **argv){
+ int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  build(&s.target,&slow);int seed=atoi(argv[3]);long most=atol(argv[4]),limit=atol(argv[5]);
- Pieces rng={seed*2654435761u+12345};Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
+ ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;prepare(&b,&s.target,&slow,&base,&c);
-  safest(&b,nextPiece(&rng),&s.target,&slow,&base,&a);pieces++;
+  int piece=endlessPiece(&rng);pieces++;
+  if(search)a=lookahead(&b,piece,&base,search);else safest(&b,piece,&s.target,&slow,&base,&a);
   if(a.finished){died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];
   b=a;b.linesCleared=b.score=b.tetrises=0;

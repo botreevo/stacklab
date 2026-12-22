@@ -41,10 +41,10 @@ static double judge(const Board *was,const Board *b,int grid,int row,const doubl
 int main(int argc,char **argv){
  assert(argc==5);int player=atoi(argv[1]),seed=atoi(argv[2]);long most=atol(argv[3]),limit=atol(argv[4]);
  assert(player==0||player==1);
- initTables();Pieces rng={seed*2654435761u+12345};Board b={0};
+ initTables();ENDLESS(rng,seed);Board b={0};
  long pieces=0,deaths=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&deaths<limit){
-  int g[MAXC],r[MAXC],c[MAXC],h[10],n=placements(&b,nextPiece(&rng),g,r,c,h);double top=-INFINITY;Board best;best.finished=1;
+  int g[MAXC],r[MAXC],c[MAXC],h[10],n=placements(&b,endlessPiece(&rng),g,r,c,h);double top=-INFINITY;Board best;best.finished=1;
   for(int k=0;k<n;k++){
    Board a=after(&b,g[k],r[k],c[k]);if(a.finished)continue;
    double v=judge(&b,&a,g[k],r[k],WEIGHTS[player]);if(v>top){top=v;best=a;}

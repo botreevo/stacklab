@@ -118,10 +118,10 @@ static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cac
     for(int j=0;j<H;j++)z->h[j]+=c->x[i]*net->dense[i][j];
 }
 // Value b, which has the base's horizon, by the patches in which it differs from the base.
-static float nearby(const Base *z,const Board *b,const Net *net,const Table *table){
-  if(b->finished)return 0;
-  float x[Bands][H],h[H];int used=0;
-  memcpy(h,z->h,sizeof h);
+// Its hidden sums, before activation. For a board that is not finished.
+static inline void shifted(const Base *z,const Board *b,const Net *net,const Table *table,float *h){
+  float x[Bands][H];int used=0;
+  memcpy(h,z->h,sizeof z->h);
   for(int y=0;y<20;y++){
     int r=row(b,y-1),m=row(b,y),t=row(b,y+1),r0=row(&z->b,y-1),m0=row(&z->b,y),t0=row(&z->b,y+1);
     if(r==r0&&m==m0&&t==t0)continue;
@@ -139,14 +139,18 @@ static float nearby(const Base *z,const Board *b,const Net *net,const Table *tab
 #pragma omp simd
     for(int j=0;j<H;j++)h[j]+=d*w[j];
   }
+}
+static float nearby(const Base *z,const Board *b,const Net *net,const Table *table){
+  if(b->finished)return 0;
+  float h[H];shifted(z,b,net,table,h);
   float v=0;
 #pragma omp simd reduction(+ : v)
   for(int j=0;j<H;j++)v+=act(h[j])*net->out[j];
   return v;
 }
 #endif
-static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
-  float d=.1f*(1.f/(1.f+expf(-logit(&s.net,c)))-label);
+// Gradients for errors e in the value and d in the second output.
+static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
   g->win[H]+=d;
   for(int j=0;j<H;j++){
     g->win[j]+=d*c->h[j];
@@ -180,6 +184,9 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
         w[k] += z[k];
     }
   }
+}
+static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
+  backBoth(c,e,.1f*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
 }
 #endif
 static void initBasis(void){

@@ -748,16 +748,16 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
 ## How much is left to gain at 340 pieces
 
-**Perfect choices, one move at a time, would add about 2.5 to 3% of the maximum score to the record player's 73.8%, so about 76 to 77%.** The 90% range is 1.9 to 3.3 when played on for 30 pieces and 1.8 to 4.4 for 100. **A measured part, not an estimate: +0.85 ± 0.21,** from choosing by the playouts themselves. Only about 0.5% is in the last 60 pieces; the rest is spread evenly over the race.
+**Perfect choices, one move at a time, would add about 2.5% of the maximum score to the record player's 73.8%, so about 76%.** The 90% range is 1.9 to 3.0 when played on for 30 pieces and 1.3 to 3.6 for 100. **A measured part, not an estimate: +0.82 ± 0.18,** from choosing by the playouts themselves. Only about 0.5% is in the last 60 pieces; the rest is spread evenly over the race.
 
-Positions come from the record player's own races. Its choice is compared with up to three rivals within 75 points, each played on with the same pieces by the student's cheaper two-ahead search. The method is [the pilot's](#how-much-is-left-to-gain-pilot), with 192 playouts a landing instead of 64 and up to 100 pieces instead of 30. 1,366 positions, 145 races; 43% have a rival.
+Positions come from the record player's own races. Its choice is compared with up to three rivals within 75 points, each played on with the same pieces by the student's cheaper two-ahead search. The method is [the pilot's](#how-much-is-left-to-gain-pilot), with 192 playouts a landing instead of 64 and up to 100 pieces instead of 30. 1,795 positions, 189 races; 44% have a rival.
 
 | pieces played on | typical error in the search's gaps | gain from choosing by playouts, measured | gain from perfect choices, estimated |
 |---|---:|---:|---:|
-| 3 | 21 points | +0.42 ± 0.10% of max | 0.7% (0.5 to 0.9) |
-| 10 | 33 points | +0.85 ± 0.21% | 1.9% (1.4 to 2.6) |
-| 30 | 37 points | +0.72 ± 0.28% | 2.6% (1.9 to 3.3) |
-| 100 | 40 points | +0.77 ± 0.51% | 3.1% (1.8 to 4.4) |
+| 3 | 21 points | +0.39 ± 0.08% of max | 0.7% (0.5 to 0.8) |
+| 10 | 34 points | +0.82 ± 0.18% | 1.9% (1.5 to 2.3) |
+| 30 | 37 points | +0.65 ± 0.26% | 2.5% (1.9 to 3.0) |
+| 100 | 37 points | +0.44 ± 0.39% | 2.5% (1.3 to 3.6) |
 
 The last 60 pieces alone, 1,600 positions from 335 races, 256 playouts a landing. Here % of max counts only those 60 moves, and 100 pieces is to the end of the race:
 
@@ -768,11 +768,11 @@ The last 60 pieces alone, 1,600 positions from 335 races, 256 playouts a landing
 | 30 | +0.22 ± 0.04% | 0.45% (0.37 to 0.51) |
 | 100 | +0.24 ± 0.04% | 0.47% (0.39 to 0.56) |
 
-- **The search looks three pieces ahead, and most of what it misses shows up between 3 and 30.** Beyond that the error grows little, if at all. Closing the gap needs a network whose values already hold what happens over those 30 pieces, or far deeper search.
-- **Endings: real, small and settled.** Half of what there is can be found by playouts, and nothing more appears after 10 pieces. That is 3.2 points a move, against 3.1 to 3.7 averaged over the whole race, so the pilot's hint that endings matter most was noise.
+- **The search looks three pieces ahead, and most of what it misses shows up between 3 and 30.** Beyond that the error doesn't grow. Closing the gap needs a network whose values already hold what happens over those 30 pieces, or far deeper search.
+- **Endings: real, small and settled.** Half of what there is can be found by playouts, and nothing more appears after 10 pieces. That is 3.2 points a move, against about 3 averaged over the whole race, so the pilot's hint that endings matter most was noise.
 - **"Measured" chooses with 7/8 of the playouts and scores on the other 1/8.** It's a lower limit on what perfect choices would give, since the playouts are still noisy.
 - **Neither figure is a hard ceiling.** Each counts one changed move, then the same play as before. Better play throughout could reach boards this player never sees. Rivals more than 75 points behind are left out, and the playouts are by a weaker player than the one being judged.
-- The run comes in pieces of 100 positions. Four were cut short by a time limit and four more were still going when this was worked out, so it covers 1,366 of 2,400 planned. No position was left out for its result.
+- The run comes in pieces of 100 positions, and time limits cut some of them short, so it covers 1,795 of 2,400 planned. No position was left out for its result. A first version of this section, with 1,366 positions, had 3.1% at 100 pieces.
 
 [Whole races](results/headroom-whole.csv), [last 60 pieces](results/headroom-last60.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
 

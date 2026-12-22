@@ -694,6 +694,19 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - In training, top-outs per 1,000 decisions were 1.1, 3.1 and 11.5, and the average stack height 9.5, 10.0 and 10.9.
 - A gentler version, whose weak moves are plausible mistakes (`SOFT=1`), is running.
 
+### An extra convolution, from random weights
+
+`DEEP=1` adds one residual 3×3 convolution to the shape above (54,218 weights, [code](src/deep.h)). Same recipe, machine and marks, one core each, its own two seeds. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+
+| After 1 hour, then decayed | Updates | Seconds, with decay | Blocks 0–31, by seed | Time per move |
+|---|---:|---:|---:|---:|
+| Row-and-column | 7,200 + 1,000 | 4,331, 4,359 | 26,585, 26,749 | 43 µs |
+| With the extra convolution | 2,600 + 1,000 | 4,961, 4,986 | 26,432, 26,649 | 121 µs |
+
+- **Undecided at equal time.** The deeper mean is 126 ± 45 points lower. That covers race luck only, and seeds of the same shape differ by 160–220. The deeper copies also had about 14% more time in total, because their decay is slower.
+- **Ahead per update.** Its training score is higher at equal updates, on average over the two seeds, at every point up to 2,600. This compares networks before decay.
+- **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
+
 ## Learning-rate decay
 
 Eight width-16 horizon-100 networks were trained for 16,000 updates, then each was continued several ways from the same saved state. Frozen networks, blocks 0–3 (80,000 continuous pieces and 1,024 races each), the same streams for every network. ± is the standard error over seeds. [Per-block data](results/decay-w16.csv).

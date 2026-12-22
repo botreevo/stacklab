@@ -1713,6 +1713,17 @@ Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,17
 - **The 14.1 and 14.3 core-hours are too high.** Other jobs on the machines slowed some of these updates up to three times. The second seed's leaves out about 20 minutes when it was paused, which its log and `paired.csv` count (15.6). At the undisturbed 0.67 s an update it would be about 12.
 - **Time per move is about 270 µs,** timed on four cores at once. The equal-time comparison is under [inside a search](#five-times-the-arithmetic-inside-a-search).
 
+**A slow average of the weights beats the decayed finish here too, by 0.61 ± 0.15 points,** and needs none of its 1,000 extra updates. Second seed at 15,000 updates, copies every 40 updates since 3,440, the same 8,192 races:
+
+| Finish | Score | Over the decayed copy | Topped out |
+|---|---:|---:|---:|
+| 1,000 updates of falling rate | 67.5% (27,525) | | 13.2% |
+| average over about 300 updates | 68.0% (27,749) | +0.55 ± 0.14 | 11.5% |
+| average over about 1,000 | **68.1% (27,773)** | +0.61 ± 0.15 | 14.4% |
+| average over about 3,000 | 67.5% (27,558) | +0.08 ± 0.15 | 18.2% |
+
+One seed, and the best of three lengths. 3,000 is too long while a network is still improving this fast. Compare averages with averages: today's network from scratch may gain as much. [Scores](results/five/averages.csv), `tools/five-averages.py`.
+
 The first seed's 2,400 copy against today's network at each length, in points:
 
 | Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |

@@ -1,0 +1,4 @@
+seed,update,average_updates,points,points_se,topped_percent,decayed_points,decayed_topped_percent,difference,se
+1103189712,15000,300,27749,48,11.5,27525,13.2,224,59
+1103189712,15000,1000,27773,50,14.4,27525,13.2,248,61
+1103189712,15000,3000,27558,49,18.2,27525,13.2,33,61

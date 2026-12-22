@@ -874,6 +874,22 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **Ahead per update.** Its training score is higher at equal updates, on average over the two seeds, at every point up to 2,600. This compares networks before decay.
 - **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
 
+### Network size in the row-and-column shape
+
+Running. Cost before training, each size beside the current one on the same machine ([timings](results/size/timing.csv)):
+
+| Filters / row / column / hidden | Weights | Time per update | Time per greedy move |
+|---|---:|---:|---:|
+| 8 / 12 / 8 / 32 | 13,342 | 0.48 | 0.70 |
+| 12 / 16 / 12 / 48 | 27,498 | 0.73 | 0.83 |
+| 16 / 24 / 16 / 64 (current) | 51,898 | 1 | 1 |
+| 24 / 32 / 24 / 80 | 91,618 | 1.74 | 1.19 |
+| 24 / 36 / 24 / 96 | 115,670 | 1.77 | 1.38 |
+
+- **Time per move changes much less than size:** nearly nine times the weights costs about twice the time.
+- These are provisional. Updates are 101–200 of one run each. Moves are three short timings of those barely trained networks, which don't play the same boards, so the ratios should be measured again on trained ones.
+- Sizes are set with `WIDTH=` and `CFLAGS="-DROWF= -DCOLF= -DHID="`. Gradients and cached values check at all five.
+
 ## Learning-rate decay
 
 Eight width-16 horizon-100 networks were trained for 16,000 updates, then each was continued several ways from the same saved state. Frozen networks, blocks 0–3 (80,000 continuous pieces and 1,024 races each), the same streams for every network. ± is the standard error over seeds. [Per-block data](results/decay-w16.csv).

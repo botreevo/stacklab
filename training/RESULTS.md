@@ -20,6 +20,45 @@ These are 4,096 races on blocks 100–115, reserved for this and not used to cho
 - The development scores held up: 28,980, 29,746 and 29,794 on blocks 0–1 for the three searches.
 - Pruning is to 80% probability. Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. [Every race](results/confirmation-340.csv).
 
+## Training horizon with seven-piece targets: 100 against 500
+
+**Training to plan 500 pieces ahead beats 100 at every length tested, including 340 pieces.** It cuts deaths in continuous play about four-fold with no measurable loss in scoring rate.
+
+Width 32, from random weights, seven-piece targets (`EXPECT=1`, `DELTA=1`), 1,300 seconds and then 4,000 updates of learning-rate decay (1,614–1,686 s in all, equal within 1% for each pair). Four seeds an arm, the same seeds in both, trained side by side on one machine. No collapses and no picking. Greedy play on blocks 0–31: 8,192 races of each length and 640,000 continuous pieces per network. ± is the standard error over seeds.
+
+| Game | RACE_H | CAP 100, PLAY_H 100 | CAP 500, PLAY_H up to 500 | Difference, paired by seed |
+|---|---:|---:|---:|---:|
+| 340-piece race | 340 | 22,729 ± 113 | 23,453 ± 226 | +724 ± 133 |
+| 1,000-piece race | 1,000 | 59,125 ± 232 | 66,886 ± 715 | +7,761 ± 567 |
+| Continuous, points per 100 | | 7,136 ± 33 | 7,044 ± 113 | −92 ± 82 |
+| Continuous, deaths per million | | 462 ± 6 | 118 ± 7 | −345 ± 14 |
+| Continuous, points per life | | 154,000 ± 2,000 | 599,000 ± 34,000 | 3.9 times |
+| 1,000 pieces, deaths per million before the last 50 | 1,000 | 400 ± 6 | 157 ± 5 | −243 ± 6 |
+
+- **It differs from the older pools,** trained on ordinary targets without decay, where horizon 500 cost 7% of the scoring rate and tied in 500-piece races.
+- **Not for the sake of Tetrises.** Both arms clear about 51% of their lines as Tetrises (51.3% and 50.6%). The horizon-500 networks swap some triples (8.2% to 5.6%) for singles and doubles.
+- **Tetrises depend on height** in both arms: about 60% of lines at a stack of 8–10 rows, and 30–38% at 14 ([by height](results/long-horizon-clears-height.csv)).
+- **Many top-outs come at the end.** In 1,000-piece races 14% of horizon-500 games die before the last 50 pieces and another 22% within them, where little is lost.
+- Four seeds, one shape and one training time. Horizon 1,000 is not yet tested.
+
+**Points per life** is points per piece divided by deaths per piece, and is what an endless game is worth. Halving deaths is worth as much as doubling the scoring rate.
+
+[Every network](results/long-horizon.csv), [paired differences](results/long-horizon-paired.csv), [survival](results/long-horizon-survival.csv), [points per life and line clears](results/long-horizon-clears.csv). Train with `tools/timed.py`, score with `tools/longgames.py` and `tools/clears.py`.
+
+```sh
+B="ARCH=native WIDTH=32 DELTA=1 CFLAGS=-DEXPECT=1"
+for c in 100 500; do
+  make $B CAP=$c BUILD=build-c$c build-c$c/train; make $B CAP=$c DECAY=4000 BUILD=build-c$c-d build-c$c-d/train
+done
+for s in 400 401; do for c in 100 500; do # both arms at once, two seeds each
+  SEEDS=$s COMPUTE_OUTPUT=runs-long/c$c-s$s python3 tools/timed.py 2 build-c$c/train build-c$c-d/train 4000 1300 &
+done; wait; done
+```
+
+### Deaths come at a steady rate
+
+Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for six players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 61–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
+
 ## Long races: 1,000 and 10,000 pieces
 
 Search helps long races mostly by keeping the player alive. With it, the generator network averages about 87,000 points over 1,000 pieces and about 760,000 over 10,000.

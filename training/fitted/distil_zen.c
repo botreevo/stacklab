@@ -1,21 +1,35 @@
 // Fit the Zen trainer's own network to the generator's values, with distil.c's boards and loss, so
 // that self-play can carry on from it. Build with the trainer's flags (SPATIAL=1 WIDTH=16 CAP=340).
 // usage: distil_zen SEED STEPS TEACHER.weights OUT_DIR
+// With AVERAGE=1 (make distil-average) the teacher is the mean of the generator, named by GENERATOR_NET, and the
+// Zen network TEACHER.bin. WIDTH, ROWF, COLF and HID may then give the student a larger shape than that network's.
 // Writes model.bin for eval and race, and a state.bin and training.csv for `train --resume state.bin ROUNDS`.
 #include "../src/zen.c"
 #ifndef RACE_H
 #define RACE_H CAP
 #endif
+#if AVERAGE
+void average_load(char *); float average_value(const void *,int);
+#endif
 int gen_load(const char *); float gen_value(const uint32_t *,const uint16_t *,int);
 enum { Decisions=64, Slots=4096, LEFTOVER=4*RACE_H>1300?4*RACE_H-1300:0 };
 static float teach(const Board *b,int n){ // pieces left to lines left as in src/race.c
   if(b->finished||!n) return 0;
+#if AVERAGE
+  return average_value(b,n);
+#endif
   int c=4*n-LEFTOVER; for(int i=0;i<20;i++) c+=__builtin_popcount(b->rows[i]);
   c/=10; return .001f*gen_value(b->cols,b->rows,c>130?130:c<1?1:c);
 }
 typedef struct { Board b; int n; Pieces p; int by; } Slot; // by: 0 teacher, 1 teacher with random moves, 2 and 3 student
 int main(int argc,char **argv){
-  assert(argc==5); unsigned seed=atoi(argv[1]); int steps=atoi(argv[2]); init(seed); assert(gen_load(argv[3]));
+  assert(argc==5); unsigned seed=atoi(argv[1]); int steps=atoi(argv[2]); init(seed);
+#if AVERAGE
+  average_load(argv[3]);
+#else
+  assert(gen_load(argv[3]));
+#endif
+ 
   // Hidden unit 0 starts as pieces left, worth about 27,500 over a race, so the level needn't be learned.
   for(int i=0;i<=F-1;i++) s.net.dense[i][0]=0;
   for(int i=0;i<=D;i++) s.net.residual[i][0]=0;

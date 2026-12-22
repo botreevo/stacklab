@@ -10,6 +10,7 @@
 // are never a target: a board is learned from the search's values for all its landings.
 // SECONDS is CPU time. fit also reads HELD, a list of sets it must not learn from, and reports on each.
 // FALLOFF=f,floor and REGRET=weight,softness and SHORTLIST=k change the loss: see distil_search.c.
+// RACES=file races the result greedily on blocks 0-3. Needed for a wider network, which race can't load.
 // BOARDS=n uses only the first n boards of the set.
 // When labelling, DEEPEST=k values the best k landings one piece deeper. Build with -DREPLIES=2 or 3 for that.
 // Set PRUNER_NET and PRUNE as for race when labelling.
@@ -77,6 +78,20 @@ static Set fetch(const char *path){
   q.s=malloc(q.n*sizeof*q.s); q.y=malloc(q.used*sizeof*q.y); assert(q.s&&q.y);
   assert(fread(q.s,sizeof*q.s,q.n,f)==(size_t)q.n&&fread(q.y,sizeof*q.y,q.used,f)==q.used); fclose(f); return q;
 }
+// Greedy races with the network being fitted, printed as race prints them.
+static void raceOurs(const char *path){
+  FILE *f=fopen(path,"w"); assert(f); fprintf(f,"block,race,points,topped,tetrises,lines,pieces\n"); static Cache k;
+  for(int block=0;block<4;block++) for(int i=0;i<256;i++){
+    Pieces p={47319980+block*256+i}; Board b={0}; int left=RACE_H;
+    for(;left>0&&!b.finished;left--){
+      Board a[MAXC]; int n=choices(&b,nextPiece(&p),a),best=0; float top=-INFINITY; if(!n){ b.finished=1; break; }
+      for(int j=0;j<n;j++){ float u=.001f*(a[j].score-b.score); if(!a[j].finished&&left>1){ a[j].horizon=ourTime(a+j,left-1); u+=forward(a+j,&s.net,&online,&k); } if(u>top){ top=u; best=j; } }
+      b=a[best];
+    }
+    fprintf(f,"%d,%d,%d,%d,%d,%d,%d\n",block,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-left);
+  }
+  fclose(f);
+}
 static Set held[8]; static char *name[8]; static int sets;
 static void test(Pieces *p){
   for(int k=0;k<sets;k++){ for(int i=0;i<held[k].n;i++) learn(held+k,i,0,0,p); printf("  held out %s: ",name[k]); report(); puts(""); }
@@ -106,5 +121,5 @@ int main(int argc,char **argv){
     update(&grad,&dt,step,rate,done); spent+=cpu()-t; done=fmin(1,spent/budget);
     if((int)(done*5)>mark){ mark=done*5; printf("step %d, %.2f passes, ",step,(double)seen/q.n); report(); puts(""); test(&g); }
   }
-  save(&s.net,argv[5],argv[6]);
+  save(&s.net,argv[5],argv[6]); if(getenv("RACES")) raceOurs(getenv("RACES"));
 }

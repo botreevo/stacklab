@@ -9,7 +9,7 @@ resumes. A Zen network plans at most its own horizon ahead, and the 27K network 
 most its 130 lines (about 340 pieces), as in RESULTS.md.
 Blocks 100-131 are for confirming players already chosen, and are refused without CONFIRM=1. Give those a RACES_DIR of their own.
 """
-import csv, math, os, statistics as st, subprocess, sys
+import csv, math, os, re, statistics as st, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -85,9 +85,25 @@ def take():
             with tmp.open('w', newline='') as f:
                 w = csv.DictWriter(f, 'block race points topped tetrises lines pieces'.split(), extrasaction='ignore', lineterminator='\n'); w.writeheader(); w.writerows(rows)
             tmp.rename(out)
+def networks(name, length): # networks a move spent on search, from the races played here
+    n = moves = 0
+    for f in (RACES / slug(name) / str(length)).glob('*.err'):
+        m = re.search(r'([\d.]+) networks/move \(search only\), (\d+) moves', f.read_text())
+        if m: n += float(m[1]) * int(m[2]); moves += int(m[2])
+    return n / moves if moves else None
+def idle(name, length):
+    """Estimated µs a move at this length on the idle machine. The times in PLAYERS are for 340-piece races, and at one price
+    a search can use over twice the networks in longer ones. So: greedy time + networks x what one cost at 340 pieces.
+    Networks of the student's shape use the student's cost at the same dial."""
+    us = PLAYERS[name][4]
+    if ' dial ' not in name and ' ahead ' not in name and ' adaptive ' not in name: return us
+    base = 47.3 if name.startswith('27K') else 43.5
+    same = name if name.startswith('27K') else 'student ' + name[name.index('dial' if ' dial ' in name else 'three'):]
+    here, there = networks(name, length), networks(same, 340)
+    return round(base + (us - base) * here / there) if here and there else None
 def mean(v): return st.mean(v), st.stdev(v) / math.sqrt(len(v))
 def table(target):
-    rows = []
+    rows = []; f = lambda x, d: '' if x == '' else round(x, d)
     for length in sorted({int(p.name) for n in PLAYERS if n not in CHECKS for p in (RACES / slug(n)).glob('*')}):
         got = {n: r for n in PLAYERS if n not in CHECKS and len(r := load(n, length)) > 1}
         best = max(got, key=lambda n: st.mean(x[0] for x in got[n].values()))
@@ -97,8 +113,7 @@ def table(target):
             spread = math.sqrt(k / (k - 1) * sum((4 * x[2] - rate * x[3]) ** 2 for x in v)) / lines
             early = sum(x[1] and x[4] <= length - 50 for x in v); lived = sum(min(x[4], length - 50) for x in v); top = dead / k
             both = r.keys() & got[best].keys(); gap = mean([r[i][0] - got[best][i][0] for i in both]) if n != best and len(both) > 1 else ('', '')
-            f = lambda x, d: '' if x == '' else round(x, d)
-            rows.append(dict(length=length, player=n, planning_horizon=horizon(n, length), us_per_move=PLAYERS[n][4] or '', races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
+            rows.append(dict(length=length, player=n, planning_horizon=horizon(n, length), us_per_move=idle(n, length) or '', networks_per_move=f(networks(n, length) or '', 1), races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
                 points=f(score, 1), se=f(se, 1), points_per_piece=f(score / length, 2), tetris_rate_pct=f(100 * rate, 2), tetris_rate_se=f(100 * spread, 2),
                 topped_pct=f(100 * top, 2), topped_se=f(100 * math.sqrt(top * (1 - top) / (k - 1)), 2), deaths_per_million_before_last_50=f(1e6 * early / lived, 1),
                 best_at_length=best, minus_best=f(gap[0], 1), minus_best_se=f(gap[1], 1), paired_races=len(both)))

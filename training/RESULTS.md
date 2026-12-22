@@ -474,7 +474,18 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 - **It corrects for the random spells too,** which every arm has, including the one without a bank. So a = 1 goes further than undoing the bank. Correcting only for the bank's extra boards is gentler and untested.
 - The recipe stays at the mean loss and the bank with no correction.
 
-**The larger shape agrees so far.** Rows and columns at 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, [quick estimates](results/selfprice-quick.csv), greedy: 379,000 (328,000–439,000) and 512,000 (440,000–597,000) Tetrises per life for two seeds of the mean loss and bank, against 261,000 (229,000–299,000) for a second seed of the log loss and 241,000 (179,000–325,000) for its first. Direct play on 100M pieces is running.
+**The larger shape: more Tetrises per life at the same price, but not shown to beat the trade-off.** Rows and columns at price 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, greedy. Direct play is on 100M fresh pieces a network. [Direct](results/selfprice-rc.csv), [risk by level](results/selfprice-rc-risk.csv), [quick estimates](results/selfprice-quick.csv). The log loss's first seed is Turbo4's, from [the frontier table](results/endless-frontier.csv).
+
+| Training | Seed | Deaths | Tetrises per life, direct (95%) | Pieces per life, direct (95%) | Lines as Tetrises | Score, of max | Real / predicted risk (95%) | Tetrises per life, quick (95%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| log | 1 | 9 | 445,958 (234,900–975,300) | 11.1M (5.9M–24.3M) | 40.1% | 49.5% | | 241,000 (179,000–325,000) |
+| log | 2 | 15 | 270,972 (164,291–484,145) | 6.7M (4.0M–11.9M) | 40.7% | 49.9% | 2.6 (1.4–4.2) | 261,000 (229,000–299,000) |
+| mean + bank | 1 | 7 | 524,294 (254,464–1,304,045) | 14.3M (6.9M–35.5M) | 36.7% | 46.7% | 1.3 (0.5–2.7) | 379,000 (328,000–439,000) |
+| mean + bank | 2 | | not played | | 36.6% (quick) | | | 512,000 (440,000–597,000) |
+
+- **Direct play can't separate them:** 1.56 times the Tetrises per life of the log loss's two seeds together (95% 0.65–4.28, from deaths alone). The quick estimates favour the mean loss and bank in both seeds, by about 1.8 times on average.
+- **The Tetris rate is 3.7 points lower,** and moving along a price series buys lifetime the same way. Over earlier players of this shape, that much Tetris rate went with about 1.3 to 2.6 times the Tetrises per life. So the gain may be the same trade-off at a different point. No log-loss network here has a rate near 37%, so there is no direct match.
+- To settle it, compare each loss at its own best price. That needs prices above and below 500,000 for both.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart

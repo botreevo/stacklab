@@ -2,9 +2,7 @@
 
 usage: python3 tools/modedesigns.py DIR BIN JUDGE.so [GAMES [PIECES [WORKERS]]]    DESIGNS=rank,size to pick some
 
-BIN holds mode.c built as zen100, zen500, hand, bothrc, and with TETRIS_ONLY=1 tetrisrc and tetrisband, judgeboth.so, and
-judgerc.so, which is judge.c in the larger shape. DIR/DESIGN/PLAYER.csv gets every column
-mode.c prints, 25 games at a time, until GAMES (100) or PIECES (1500000) for that player and strength."""
+BIN comes from tools/modebuild.sh. DIR/DESIGN/PLAYER.csv gets every column mode.c prints, 25 games at a time, until GAMES (100) or PIECES (1500000) for that player and strength."""
 import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -35,7 +33,8 @@ def play(design, name, s, chunk):
     with open(f, 'a') as h: h.write(r)
     x[0] = 25 * (chunk + 1); x[1] += sum(int(l.split(',')[3]) for l in r.split())
 with ThreadPoolExecutor(WORKERS) as pool:
-    for chunk in range(GAMES // 25):
-        jobs = [(d, n, s) for d in names for n in PLAYERS for s in STRENGTHS[d] if d != 'normal' or n not in SURE]
-        list(pool.map(lambda j: play(*j, chunk), sorted(jobs, key=lambda j: (j[1] in SURE, -j[2])))) # quick games first
-        print('chunk', chunk, flush=True)
+    for slow in (False, True): # everyone who loses quickly first
+        for chunk in range(GAMES // 25):
+            jobs = [(d, n, s) for d in names for n in PLAYERS for s in STRENGTHS[d] if (n in SURE) == slow and not (slow and d == 'normal')]
+            list(pool.map(lambda j: play(*j, chunk), sorted(jobs, key=lambda j: -j[2])))
+            print('slow' if slow else 'quick', 'chunk', chunk, flush=True)

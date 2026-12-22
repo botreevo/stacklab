@@ -38,7 +38,7 @@ points price 3e8,rows and columns,points,none,40000000,9,4444444,2341262,9719653
 "tetris-only V 150k, mean loss, from points price 1e8, seed 1",small bands,tetrises,none,40000000,43,930233,690599,1285375,19.4,18014,39.2,1,development
 points price 3e8 + risky,rows and columns,points,3 landings above -10,40000000,4,10000000,3905644,36701781,38.49,384871,58.54,1,40M fresh pieces (streams 1-8)
 tetris-only V 500k from V 50k,rows and columns,tetrises,none,100000000,9,11111111,5853155,24299133,40.14,445958,59.396,1,100M fresh pieces (streams 4001-4020)
-tetris-only V 500k from V 50k + risky,rows and columns,tetrises,3 landings above -10,200000000,6,33333333,15314552,90830883,40.15,1338237,59.41,1,200M fresh pieces (streams 4001-4040); still running
+tetris-only V 500k from V 50k + risky,rows and columns,tetrises,3 landings above -10,400000000,9,44444444,23412619,97196534,40.15,1784482,59.413,1,400M fresh pieces (streams 4001-4080)
 "tetris-only V 150k, mean loss, from points price 1e8, seed 2",small bands,tetrises,none,40000000,28,1428571,988440,2149868,18.6,26591,38.6,1,fresh pieces
 "tetris-only V 150k, mean loss + bank of near-death boards, from points price 1e8, seed 1",small bands,tetrises,none,100000000,35,2857143,2054378,4101928,9.7,27804,29.5,1,fresh pieces
 "tetris-only V 150k, mean loss + bank of near-death boards, from points price 1e8, seed 2",small bands,tetrises,none,100000000,25,4000000,2709665,6180973,6.8,27270,26.2,1,fresh pieces
@@ -46,3 +46,11 @@ points price 1e9,rows and columns,points,none,40000000,4,10000000,3905644,367017
 points price 1e9 + risky,rows and columns,points,3 landings above -10,40000000,0,,10843401,,33.69,,53.979,1,40M fresh pieces (streams 1-8); no deaths so at least 365261 Tetrises a life
 "tetris-only V 500k, mean loss + bank of near-death boards, from V 50k, seed 1",rows and columns,tetrises,none,100000000,7,14285714,6933526,35532018,36.70,524294,56.031,1,100M fresh pieces (streams 3201-3250)
 "tetris-only V 500k, log loss, from V 50k, seed 2",rows and columns,tetrises,none,100000000,15,6666667,4042001,11911304,40.65,270972,59.876,1,100M fresh pieces (streams 3201-3250)
+"tetris-only V 1k, mean loss + bank of near-death boards, rising prices, seed 1","14 totals, 1,003 weights",tetrises,none,10000000,508,19685,18045,21516,41.13,808,60.603,1,fresh pieces (streams 201 on)
+"tetris-only V 1k, mean loss + bank of near-death boards, rising prices, seed 2","14 totals, 1,003 weights",tetrises,none,10000000,401,24938,22612,27570,40.77,1015,60.261,1,fresh pieces (streams 201 on)
+"tetris-only V 5k, mean loss + bank of near-death boards, rising prices, seed 1","14 totals, 1,003 weights",tetrises,none,10000000,177,56497,48761,65840,36.09,2038,55.368,1,fresh pieces (streams 201 on)
+"tetris-only V 5k, mean loss + bank of near-death boards, rising prices, seed 2","14 totals, 1,003 weights",tetrises,none,10000000,168,59524,51174,69659,35.80,2130,55.2,1,fresh pieces (streams 201 on)
+"tetris-only V 20k, mean loss + bank of near-death boards, rising prices, seed 1","14 totals, 1,003 weights",tetrises,none,40000000,296,135135,120586,151955,27.20,3675,46.578,1,fresh pieces (streams 201 on)
+"tetris-only V 20k, mean loss + bank of near-death boards, rising prices, seed 2","14 totals, 1,003 weights",tetrises,none,40000000,249,160643,141881,182623,24.70,3966,44.047,1,fresh pieces (streams 201 on)
+"tetris-only V 60k, mean loss + bank of near-death boards, rising prices, seed 1","14 totals, 1,003 weights",tetrises,none,40000000,113,353982,294427,429516,12.86,4553,32.518,1,fresh pieces (streams 201 on)
+"tetris-only V 60k, mean loss + bank of near-death boards, rising prices, seed 2","14 totals, 1,003 weights",tetrises,none,40000000,99,404040,331870,497127,9.07,3664,28.237,1,fresh pieces (streams 201 on)

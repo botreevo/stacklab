@@ -23,7 +23,12 @@ static int FIRST[28];
 #ifndef TETRIS_ONLY
 #define TETRIS_ONLY 0
 #endif
-#if TETRIS_ONLY
+// TETRIS_ONLY=2 pays nothing for a Tetris and charges a quarter of one for each line cleared any other way. Over a long
+// run that is the same game, except that the rows left at a death cost nothing. Then the price on dying is all a death
+// costs, so it can go lower without a fast death paying for itself. A price of 300 / c makes a death worth 1/c lines.
+#if TETRIS_ONLY==2
+static const int LINE_SCORES[5] = {0, -300, -600, -900, 0};
+#elif TETRIS_ONLY
 static const int LINE_SCORES[5] = {0, 0, 0, 0, 1200};
 #else
 static const int LINE_SCORES[5] = {0, 40, 100, 300, 1200};

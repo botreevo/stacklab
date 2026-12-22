@@ -5,7 +5,8 @@
    Build with TETRIS_ONLY=1 (without it, a life's worth is in points). PRICE is where the price starts. FROM is
    scratch, survivor:MODEL (a live.c network, as in both.c) or both:MODEL (both outputs kept). With DIAL=n (net.h) the
    network learns every price at once, needs ADAPT=0, and PRICE is only the one measured in the log. dial:MODEL begins
-   from a network for one price, which plays exactly as before until it learns to use the dial.
+   from a network for one price, which plays exactly as before until it learns to use the dial. race340:MODEL
+   begins from a network for races of 340 pieces.
    In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
    fixed, but still measures.
 
@@ -109,7 +110,16 @@ static void begin(const char *from){
   for(int j=0;j<Last;j++)s.net.win[j]=s.net.out[j];
   memset(s.net.out,0,sizeof s.net.out);s.net.win[Last]=bias;
  }else if(!strcmp(from,"scratch"))s.net.win[Last]=START;
- else assert(!strncmp(from,"both:",5)||!strncmp(from,"dial:",5));
+ else assert(!strncmp(from,"both:",5)||!strncmp(from,"dial:",5)||!strncmp(from,"race",4));
+ if(!strncmp(from,"race",4)){ // raceN:MODEL, a points network with N pieces on its clock, held at N - 1. Its risk begins at START.
+#if SPATIAL
+  int n=atoi(from+4);assert(n>1);float left[16],now[16],all[D]={0};clockAt(n-1,n,left);clockInputs(1,now);
+  for(int j=0;j<16;j++)for(int k=0;k<D;k++){all[k]+=left[j]*s.net.dense[Spatial+j][k];s.net.dense[Spatial+j][k]=0;}
+  memcpy(s.net.dense[Spatial+15],all,sizeof all);memset(s.net.win,0,sizeof s.net.win);s.net.win[Last]=START;
+#else
+  assert(!"rows and columns only");
+#endif
+ }
  if(!strncmp(from,"dial:",5)){ // a finished network for one price, given a dial that does nothing yet
 #if DIAL && SPATIAL
   float clock[16],all[D]={0};clockInputs(1,clock);

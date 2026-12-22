@@ -14,14 +14,17 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | generator, run 1 | best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 4.3% | 136 |
 | generator, run 1 | adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 3.5% | 644 |
 | generator, run 1 | best 5 then best 3, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 3.6% | 1,645 |
+| student | greedy | 27,447 ± 68 | +397 ± 86 | 21.05 | 12.4% | 44 * |
+| student | best 3, one piece ahead | 29,368 ± 56 | +2,318 ± 77 | 22.87 | 6.4% | 138 * |
 | student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 5.6% | 458 |
 | student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 5.7% | 1,626 |
 
-- **Student over generator, same search:** +245 ± 64 at 5/3 and +192 ± 65 with the adaptive dial. Its greedy lead was +397 ± 86, so search closes some of the gap.
+- **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
+- **All four student players are new points on the frontier** of score against time, by [`tools/frontier.py`](tools/frontier.py).
 - **The student tops out more often, mostly at the end, where it costs little.** Of its 5.7% at 5/3, 3.3% come in the last 20 pieces. The table below splits them.
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
-- Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. [Every race](results/confirmation-340.csv).
+- Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The two marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
 
 ### What topping out costs
 
@@ -140,28 +143,35 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 ## Long races: 1,000 and 10,000 pieces
 
-Search helps long races mostly by keeping the player alive. With it, the generator network averages about 87,000 points over 1,000 pieces and about 760,000 over 10,000.
+Search helps long races mostly by keeping the player alive. With it, the generator network, and the student within error, average about 87,000 points over 1,000 pieces and about 760,000 over 10,000.
 
 Races from empty: 512 of 1,000 pieces (blocks 0–1) and 256 of 10,000 (block 0), the same pieces for every player. Generator is run 1, with pruned search to 80%; adaptive is at price 0.01. Zen is `seven-051-2h-decayed`, the small width-32 network, planning up to 500 pieces, with unpruned search. Deaths leave out the last 50 pieces, where topping out costs little.
 
-| player | race | points | per 100 pieces alive | topped out | deaths per 100,000 pieces | µs a move |
-|---|---:|---:|---:|---:|---:|---:|
-| Generator, greedy | 1,000 | 79,095 ± 607 | 8,218 | 14.5% | 9.6 | 38 |
-| Generator, best 3, one ahead | 1,000 | 85,770 ± 516 | 8,745 | 5.7% | 4.4 | 129 |
-| Generator, adaptive | 1,000 | 87,253 ± 473 | 8,879 | 6.2% | 4.2 | 450 |
-| Generator, 3/2, two ahead | 1,000 | 87,091 ± 543 | 8,904 | 7.6% | 4.8 | 928 |
-| Zen, greedy | 1,000 | 69,972 ± 762 | 7,508 | 31.8% | 16.6 | 35 |
-| Zen, best 3, one ahead | 1,000 | 81,273 ± 312 | 8,195 | 14.8% | 2.7 | 698 |
-| Generator, greedy | 10,000 | 569,878 ± 17,792 | 8,275 | 60.9% | 8.5 | 46 |
-| Generator, best 3, one ahead | 10,000 | 731,641 ± 16,487 | 8,808 | 32.8% | 3.7 | 131 |
-| Generator, adaptive | 10,000 | 756,791 ± 15,888 | 8,941 | 30.5% | 3.5 | 452 |
-| Generator, 3/2, two ahead | 10,000 | 760,383 ± 16,160 | 8,982 | 31.2% | 3.4 | 914 |
-| Zen, greedy | 10,000 | 445,820 ± 17,451 | 7,443 | 77.7% | 11.8 | 34 |
-| Zen, best 3, one ahead | 10,000 | 722,934 ± 13,369 | 8,201 | 34.4% | 2.7 | 698 |
+| player | race | points | points per piece of the race | points per piece placed | topped out | deaths per million pieces | µs a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Generator, greedy | 1,000 | 79,095 ± 607 | 79.1 | 82.2 | 14.5% | 96 | 38 |
+| Generator, best 3, one ahead | 1,000 | 85,770 ± 516 | 85.8 | 87.5 | 5.7% | 44 | 129 |
+| Generator, adaptive | 1,000 | 87,253 ± 473 | 87.3 | 88.8 | 6.2% | 42 | 450 |
+| Generator, 3/2, two ahead | 1,000 | 87,091 ± 543 | 87.1 | 89.0 | 7.6% | 48 | 928 |
+| Student, greedy | 1,000 | 80,530 ± 593 | 80.5 | 83.2 | 16.2% | 80 |  |
+| Student, best 3, one ahead | 1,000 | 86,254 ± 504 | 86.3 | 87.9 | 9.6% | 38 |  |
+| Student, adaptive | 1,000 | 86,356 ± 604 | 86.4 | 89.1 | 10.7% | 76 |  |
+| Zen, greedy | 1,000 | 69,972 ± 762 | 70.0 | 75.1 | 31.8% | 166 | 35 |
+| Zen, best 3, one ahead | 1,000 | 81,273 ± 312 | 81.3 | 81.9 | 14.8% | 27 | 698 |
+| Generator, greedy | 10,000 | 569,878 ± 17,792 | 57.0 | 82.8 | 60.9% | 85 | 46 |
+| Generator, best 3, one ahead | 10,000 | 731,641 ± 16,487 | 73.2 | 88.1 | 32.8% | 37 | 131 |
+| Generator, adaptive | 10,000 | 756,791 ± 15,888 | 75.7 | 89.4 | 30.5% | 35 | 452 |
+| Generator, 3/2, two ahead | 10,000 | 760,383 ± 16,160 | 76.0 | 89.8 | 31.2% | 34 | 914 |
+| Student, greedy | 10,000 | 616,190 ± 18,264 | 61.6 | 84.0 | 53.5% | 66 |  |
+| Student, best 3, one ahead | 10,000 | 731,467 ± 17,213 | 73.1 | 88.7 | 35.5% | 39 |  |
+| Student, adaptive | 10,000 | 749,592 ± 17,694 | 75.0 | 89.8 | 30.5% | 33 |  |
+| Zen, greedy | 10,000 | 445,820 ± 17,451 | 44.6 | 74.4 | 77.7% | 118 | 34 |
+| Zen, best 3, one ahead | 10,000 | 722,934 ± 13,369 | 72.3 | 82.0 | 34.4% | 27 | 698 |
 
 - **At 10,000 pieces dying is the limit for every greedy player.** The generator's greedy races that finish average 833,055, so deaths cost it 263,000 points, about a third. With best-3 search they cost 151,000, about a sixth. Zen's cost it 303,000 greedy and 99,000 with search.
 - **Search with the generator:** best 3 over greedy is +161,763 ± 23,954 at 10,000 pieces. Two pieces ahead over one is not settled there (+28,742 ± 22,621), though it is ahead at 1,000 (+1,321 ± 676), as is the adaptive dial (+1,484 ± 665).
 - **Generator against Zen, both with best 3:** +4,497 ± 545 at 1,000 pieces, but +8,707 ± 20,367 at 10,000, a tie. Zen scores less per piece and dies less often. Its search is unpruned, so it has five times the time a move.
+- **The student keeps no clear lead in long races.** Over the generator it is +1,435 ± 787 greedy, +484 ± 701 with the best 3 and −898 ± 733 adaptive at 1,000 pieces, then +46,312 ± 24,334, −174 ± 23,380 and −7,199 ± 22,570 at 10,000. It plans at most 340 pieces ahead. Its times are blank because it ran on a slower machine.
 - 256 races leave about ±20,000 on any difference at 10,000 pieces. Separating the best players needs several times more.
 
 **How the generator is shown a long race.** It was trained on 130-line games and spends lines as a limited resource. Holding its input at 130 until the end approaches makes clearing a line look free, and it burns them: 66,452 points over 1,000 pieces on block 2, against 78,205 when the offset is set once a move from the board in play, so that each line cleared still costs one. The level shown makes no measurable difference from 70 to 130 lines (blocks 2–5). `race.c` does this for any race over 340 pieces.
@@ -668,16 +678,19 @@ SEEDS=325 COMPUTE_INPUT=build-averaged COMPUTE_OUTPUT=runs-averaged python3 tool
 
 The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. The higher rate was stopped at 14,620 updates. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
 
-Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. Still running. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. A second seed at 0.0001, from the same fitted start, is running.
+Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. A second seed at 0.0001, from the same fitted start, is running.
 
 | Learning rate | Updates | Constant rate | Decayed | Decayed, against the student | Decayed, against the generator |
 |---|---:|---:|---:|---:|---:|
 | 0.0001 | 8,508 | 26,794 | 26,918 | +662 ± 188 | −240 ± 175 |
 | 0.0001 | 14,596 | 27,123 | 27,523 | +1,268 ± 187 | +366 ± 174 |
+| 0.0001 | 21,148 | 26,981 | 27,437 | +1,182 ± 187 | +280 ± 172 |
+| 0.0001 | 27,420 | 27,388 | 27,524 | +1,269 ± 185 | +367 ± 179 |
 | 0.0005 | 8,420 | 26,259 | 26,863 | +608 ± 178 | −294 ± 169 |
 | 0.0005 | 14,620 | 26,404 | 26,816 | +561 ± 186 | −341 ± 169 |
 
 - **The lower rate has pulled ahead:** its later decayed copy leads the higher rate's by 707 ± 177. The two were level six thousand updates earlier. Since then it gained 606 ± 178, and the higher rate changed by −47 ± 172. With one run each, this could still be luck of the run.
+- **It levels off after about two hours.** The decayed copy at 27,420 updates (3.45 h) is 1 ± 183 from the one at 14,596 (1.88 h), so the run was stopped there.
 - **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
 - It started from the generator's values, so this is not a from-scratch result.
@@ -720,6 +733,19 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **It isn't better on spoiled boards either.** From 1,024 boards spoiled the same way, made by another network ([every game](results/weak-play-spoiled-boards.csv)), the 30-minute networks still lose to `WEAK=0` over 340 pieces: 1,879 ± 248 and 1,830 ± 257 at 1 in 100, 3,432 ± 239 and 2,913 ± 255 at 1 in 25. In the first 50 pieces the four differences are within two standard errors of zero (−61 to +72). So it isn't trading normal play for recovery. Whether the cause is noisier targets, fewer useful decisions or something else is untested.
 - In training, top-outs per 1,000 decisions were 1.1, 3.1 and 11.5, and the average stack height 9.5, 10.0 and 10.9.
 - A gentler version, whose weak moves are plausible mistakes (`SOFT=1`), is running.
+
+### An extra convolution, from random weights
+
+`DEEP=1` adds one residual 3×3 convolution to the shape above (54,218 weights, [code](src/deep.h)). Same recipe, machine and marks, one core each, its own two seeds. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+
+| After 1 hour, then decayed | Updates | Seconds, with decay | Blocks 0–31, by seed | Time per move |
+|---|---:|---:|---:|---:|
+| Row-and-column | 7,200 + 1,000 | 4,331, 4,359 | 26,585, 26,749 | 43 µs |
+| With the extra convolution | 2,600 + 1,000 | 4,961, 4,986 | 26,432, 26,649 | 121 µs |
+
+- **Undecided at equal time.** The deeper mean is 126 ± 45 points lower. That covers race luck only, and seeds of the same shape differ by 160–220. The deeper copies also had about 14% more time in total, because their decay is slower.
+- **Ahead per update.** Its training score is higher at equal updates, on average over the two seeds, at every point up to 2,600. This compares networks before decay.
+- **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
 
 ## Learning-rate decay
 

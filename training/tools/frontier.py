@@ -31,7 +31,7 @@ def mean(v):
 rows = [dict(r, us=float(r['us_per_move']), races=races(r['file'], r['key']))
         for r in csv.DictReader(open(R / 'frontier.csv'))]
 base = []
-for r in sorted((r for r in rows if r['status'] == 'base'), key=lambda r: r['us']):
+for r in sorted((r for r in rows if r['status'] == 'base'), key=lambda r: (r['us'], -st.mean(r['races'].values()))):
     if not base or st.mean(r['races'].values()) > st.mean(base[-1]['races'].values()):
         base.append(r)
 

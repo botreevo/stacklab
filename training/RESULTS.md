@@ -900,7 +900,7 @@ build-g/train 642556484 7200 && build-gd/train --resume state.bin 8200 && build-
 
 ## Starting self-play from weakened play
 
-Andrew's idea: spoil the live boards now and then with weak moves, never train on those moves, and let self-play carry on from there. **With uniformly random landings it hurts, more the oftener it happens, and the gap grows with training.** Width 32, `CAP=340`, seven-piece targets, from random weights. About once every n decisions a board took one to three random non-fatal landings (`WEAK=n` on the `weak-play` branch). Two paired seeds, equal training time on one core, then 3,000 updates of decay. [All scores](results/weak-play-w32.csv).
+Andrew's idea: spoil the live boards now and then with weak moves, never train on those moves, and let self-play carry on from there. It made the networks worse in every form tried. **With uniformly random landings it hurts, more the oftener it happens, and the gap grows with training.** Width 32, `CAP=340`, seven-piece targets, from random weights. About once every n decisions a board took one to three random non-fatal landings (`WEAK=n` on the `weak-play` branch). Two paired seeds, equal training time on one core, then 3,000 updates of decay. [All scores](results/weak-play-w32.csv).
 
 Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3 (1,024 races), after 30 minutes. Change against no weak play ± race luck.
 
@@ -917,7 +917,21 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **No dependable gain in safety** over 1,000 pieces: top-outs rose on both seeds at 1 in 100, and moved in opposite directions at 1 in 25.
 - **It isn't better on spoiled boards either.** From 1,024 boards spoiled the same way, made by another network ([every game](results/weak-play-spoiled-boards.csv)), the 30-minute networks still lose to `WEAK=0` over 340 pieces: 1,879 ± 248 and 1,830 ± 257 at 1 in 100, 3,432 ± 239 and 2,913 ± 255 at 1 in 25. In the first 50 pieces the four differences are within two standard errors of zero (−61 to +72). So it isn't trading normal play for recovery. Whether the cause is noisier targets, fewer useful decisions or something else is untested.
 - In training, top-outs per 1,000 decisions were 1.1, 3.1 and 11.5, and the average stack height 9.5, 10.0 and 10.9.
-- A gentler version, whose weak moves are plausible mistakes (`SOFT=1`), is running.
+
+**Plausible mistakes hurt too, on both seeds at both rates, so the idea is dropped.** With `SOFT=1` each weak move is the network's own choice after adding noise, on a scale drawn per spoiled board from 30 to 3,000 points. A control (`SOFT=2`) spoils nothing: at the same moments the network plays one to three of its own best landings, still untrained and with the trace cut. Same seeds and the same number of updates as `WEAK=0` (25,000 or 26,000), then 3,000 of decay.
+
+| Unlearned moves | Seed | 340 pieces | Change | Topped out | 1,000 pieces | Change | Topped out |
+|---|---|---:|---:|---:|---:|---:|---:|
+| plausible mistakes, 1 in 100 | 101 | 22,820 | −1,513 ± 150 | 43.6% | 61,770 | −8,012 ± 639 | 50.7% |
+| plausible mistakes, 1 in 100 | 102 | 24,374 | −508 ± 143 | 22.1% | 68,614 | −2,556 ± 714 | 27.4% |
+| plausible mistakes, 1 in 25 | 101 | 22,614 | −1,719 ± 139 | 25.8% | 64,457 | −5,325 ± 597 | 34.6% |
+| plausible mistakes, 1 in 25 | 102 | 15,642 | −9,240 ± 143 | 44.8% | 24,308 | −46,862 ± 726 | 81.8% |
+| own best (control), 1 in 25 | 101 | 24,409 | +75 ± 149 | 27.7% | 68,384 | −1,398 ± 674 | 37.6% |
+
+- **The bad boards do the harm, not the mechanism.** The control is level with `WEAK=0` at 340 pieces. It is about two standard errors behind at 1,000, on one seed; two more are running.
+- **Seed 102 at 1 in 25 fell apart late in its decay.** Its training score dropped from about 5,200 to 4,050 points per 100 pieces over the last 1,000 updates. Before the decay it was 2,354 ± 143 behind at 340 pieces, so it trailed either way.
+- No target depends on what a spoiled board became: `tests/spoil.c` on `weak-play` checks this to the bit and catches a deliberate leak.
+- Why training on bad boards also weakens ordinary play is unknown.
 
 ### An extra convolution, from random weights
 

@@ -1,0 +1,10 @@
+weights,weights_to_play,shape,start,training,core_hours,seeds,blocks,points,pct_of_max,undertrained,note,source
+1473,1456,"bands, 5 rows each, 16 filters",scratch,"30,000 plain-target updates, then 44,384 with seven-piece targets, decayed",0.8,4,0-7,23594,57.8,unknown,,results/shape/scores.csv
+3969,3969,"bands, 32 filters, 32 hidden",fit,"60,000 fitting steps to run 1 of the generator, no self-play",,1,0-3,22716,55.7,yes,"three times the steps had gained 1,523; self-play never tried. Below the scratch network of about its size",RESULTS.md
+4993,4960,"bands, 5 rows each, 32 filters",scratch,"30 minutes of seven-piece targets, then 3,000 updates of decay",,2,0-7,24608,60.3,yes,another recipe gained 475 from 57 more minutes at this size,results/weak-play-w32.csv
+13342,13309,rows and columns 8/12/8/32,scratch,"16,000 + 1,000 decayed updates",1.9,2,0-31,26439,64.8,no,"32,400 + 1,000 updates score 26,346",results/size/summary.csv
+51898,51833,rows and columns 16/24/16/64,scratch,"about 4 hours, decayed",4.2,4,0-31,27146,66.5,yes,still gaining 200-300 points per doubling of time,results/onephase-seeds.csv
+51898,51833,rows and columns 16/24/16/64,fit,"fit to run 1 of the generator, then self-play and a running average over 3,000 updates",,2,0-31,27844,68.2,no,self-play had levelled off; the averaging time was picked on blocks 0-7,results/slow-averages.csv
+115670,115573,rows and columns 24/36/24/96,scratch,"7,200 + 1,000 decayed updates",3.2,2,0-31,26861,65.8,yes,"the 8,000 + 1,000 copies score 26,845",results/size/summary.csv
+115670,115573,rows and columns 24/36/24/96,fit,"69 minutes fitted to the average of the two best networks, no self-play",1.2,1,0-3,27384,67.1,yes,no self-play yet,results/fitted-average.csv
+287170,287009,rows and columns 40/56/32/160,scratch,"7,200 + 1,000 decayed updates",6.9,2,0-31,27108,66.4,yes,"runs continue to 26,800 updates",results/five/paired.csv

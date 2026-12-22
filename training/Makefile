@@ -60,6 +60,10 @@ test: all
 	$(BUILD)/test-live-rc
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/both.c -lm -o $(BUILD)/test-both-rc
 	$(BUILD)/test-both-rc
+	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLUMNS -DWIDTH=16 -DSLIDING=0 -DSPATIAL=0 -DCOLUMNS=4 tests/gradient.c -lm -o $(BUILD)/test-columns
+	$(BUILD)/test-columns
+	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLUMNS -DWIDTH=16 -DSLIDING=0 -DSPATIAL=0 -DCOLUMNS=4 tests/columns.c -lm -o $(BUILD)/test-inputs
+	$(BUILD)/test-inputs
 	python3 tools/check_models.py
 # CFLAGS="-DEXPECT=1 -DTHREADS=4 -fopenmp" splits a row-and-column update between threads.
 .PHONY: test-threads

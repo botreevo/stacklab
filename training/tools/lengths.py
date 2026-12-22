@@ -91,6 +91,9 @@ def networks(name, length): # networks a move spent on search, from the races pl
         m = re.search(r'([\d.]+) networks/move \(search only\), (\d+) moves', f.read_text())
         if m: n += float(m[1]) * int(m[2]); moves += int(m[2])
     return n / moves if moves else None
+def timed(name, length): # results/timing/lengths.csv: one process at a time on a quiet machine, players taking turns
+    v = [(float(r['us_per_move']), int(r['moves'])) for r in csv.DictReader(open(ROOT / 'results/timing/lengths.csv')) if (r['player'], r['length']) == (name, str(length))]
+    return round(sum(u * m for u, m in v) / sum(m for _, m in v), 1) if v else None
 def idle(name, length):
     """Estimated µs a move at this length on the idle machine. The times in PLAYERS are for 340-piece races, and at one price
     a search can use over twice the networks in longer ones. So: greedy time + networks x what one cost at 340 pieces.
@@ -121,7 +124,7 @@ def rank(status): # one row per player and length in RACES. Rows that aren't ok 
             spread = math.sqrt(k / (k - 1) * sum((4 * x[2] - rate * x[3]) ** 2 for x in v)) / lines
             early = sum(x[1] and x[4] <= length - 50 for x in v); lived = sum(min(x[4], length - 50) for x in v); top = dead / k
             both = r.keys() & got[best].keys(); gap = mean([r[i][0] - got[best][i][0] for i in both]) if status == 'ok' and n != best and len(both) > 1 else ('', '')
-            rows.append(dict(length=length, player=n, status=status, planning_horizon=horizon(n, length), us_per_move=idle(n, length) or '', networks_per_move=f(networks(n, length) or '', 1), races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
+            rows.append(dict(length=length, player=n, status=status, planning_horizon=horizon(n, length), us_per_move=(status == 'ok' and timed(n, length)) or idle(n, length) or '', timing='measured' if status == 'ok' and timed(n, length) else 'estimated' if idle(n, length) else '', networks_per_move=f(networks(n, length) or '', 1), races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
                 pct_of_max=f(score / length / 1.2, 2), pct_se=f(se / length / 1.2, 2), points=f(score, 1), se=f(se, 1), points_per_piece=f(score / length, 2), tetris_rate_pct=f(100 * rate, 2), tetris_rate_se=f(100 * spread, 2),
                 topped_pct=f(100 * top, 2), topped_se=f(100 * math.sqrt(top * (1 - top) / (k - 1)), 2), deaths_per_million_before_last_50=f(1e6 * early / lived, 1),
                 best_at_length=best if status == 'ok' else '', minus_best_pct=f(gap[0] / length / 1.2 if gap[0] != '' else '', 2), minus_best_pct_se=f(gap[1] / length / 1.2 if gap[1] != '' else '', 2), minus_best=f(gap[0], 1), minus_best_se=f(gap[1], 1), paired_races=len(both)))

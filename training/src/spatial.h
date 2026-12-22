@@ -15,6 +15,9 @@
 #ifndef LEAK
 #define LEAK .05f
 #endif
+#ifndef RESIDUAL // RESIDUAL=0 leaves out the residual layer: its weights stay in the file, unused
+#define RESIDUAL 1
+#endif
 #ifndef HEADINIT
 #define HEADINIT .1f
 #endif
@@ -98,9 +101,13 @@ static inline void activate(int n,const float *restrict a,float *restrict z){
 typedef struct {Board b;float rows[18*R],cols[10*C],h[D];} Base;
 static float finish(const Net *net,const float *h,Cache *c){
  activate(D,h,c->h);
+#if RESIDUAL
  memcpy(c->branch,net->residual[D],sizeof c->branch);
  mul(D,D,1,c->h,(const float*)(net->residual+0),c->branch);
  activate(D,c->branch,c->branch);
+#else
+ memset(c->branch,0,sizeof c->branch);
+#endif
  float v=net->out[D];
 #pragma omp simd reduction(+:v)
  for(int j=0;j<D;j++){c->sum[j]=c->h[j]+c->branch[j];v+=c->sum[j]*net->out[j];}
@@ -287,12 +294,18 @@ static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
  for(int j=0;j<D;j++){
   g->out[j]+=e*c->sum[j];g->win[j]+=d*c->sum[j];
   dh[j]=e*s.net.out[j]+d*s.net.win[j];
+#if RESIDUAL
   db[j]=dh[j]*deriv(c->branch[j]);
   g->residual[D][j]+=db[j];
+#endif
  }
+#if RESIDUAL
  mul(D,D,1,db,(const float*)(transposed.residual+0),dh);
+#endif
  for(int j=0;j<D;j++)dh[j]*=deriv(c->h[j]);
+#if RESIDUAL
  for(int i=0;i<D;i++)mul(1,D,1,c->h+i,db,g->residual[i]);
+#endif
  for(int i=0;i<F;i++)mul(1,D,1,c->x+i,dh,g->dense[i]);
  mul(D,F,1,dh,(const float*)(transposed.dense+0),dx);
  for(int i=0;i<Spatial;i++)dx[i]*=c->x[i]>0?1:LEAK;
@@ -318,7 +331,7 @@ static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
  }
 }
 static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
- backBoth(c,e,.1f*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
+ backBoth(c,e,SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
 }
 // Gradient by pattern to gradient by filter weight: fold one input bit at a time.
 static void kernelGradient(Net *g,const Table *dt){

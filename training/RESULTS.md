@@ -203,6 +203,46 @@ Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level 
 
 Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it for 4.4 times the evaluations. At price 0.004 the three-level table almost never looks three ahead (0.00 looks a move), so it wasn't raced there. [Every race](results/three-ahead.csv).
 
+### The student's dial, development races
+
+**One dial traces the whole frontier for the student, and the table fitted on the student itself is the better one.** Blocks 0–7, 2,048 races each, the same pieces for every player. "Fixed" is greedy, the best 3 one ahead (136 µs) and 5/3 (1,758 µs), interpolated in log time to the same µs.
+
+With the [student's own table](models/adaptive/student-two-ahead.txt), up to two ahead:
+
+| price | µs a move | points | topped out | over fixed at equal time | over the three-level table at equal time |
+|---:|---:|---:|---:|---:|---:|
+| 0.3 | 62 * | 28,260 ± 88 | 10.4% | +206 ± 99 | +29 ± 74 |
+| 0.1 | 85 | 28,987 ± 79 | 7.3% | +461 ± 84 | +245 ± 62 |
+| 0.06 | 99 | 29,045 ± 84 | 7.1% | +305 ± 87 | +49 ± 82 |
+| 0.03 | 154 | 29,282 ± 80 | 6.6% | +43 ± 89 | +69 ± 74 |
+| 0.02 | 197 | 29,402 ± 81 | 6.2% | +100 ± 89 | +115 ± 68 |
+| 0.01 | 314 | 29,654 ± 83 | 5.8% | +232 ± 88 | +111 ± 81 |
+| 0.004 | 499 | 29,853 ± 77 | 4.4% | +313 ± 67 | +116 ± 68 |
+| 0.002 | 647 | 29,921 ± 75 | 4.3% | +313 ± 56 | +105 ± 41 |
+
+With the [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the generator:
+
+| price | µs a move | points | topped out | over fixed at equal time |
+|---:|---:|---:|---:|---:|
+| 1 | 50 * | 27,972 ± 90 | 10.4% | +208 ± 99 |
+| 0.3 | 69 * | 28,382 ± 85 | 9.9% | +158 ± 91 |
+| 0.1 | 100 | 29,019 ± 80 | 6.7% | +260 ± 85 |
+| 0.06 | 142 * | 29,189 ± 82 | 6.6% | -29 ± 92 |
+| 0.03 | 225 * | 29,328 ± 84 | 5.9% | -8 ± 84 |
+| 0.02 | 297 | 29,517 ± 78 | 6.1% | +109 ± 82 |
+| 0.01 | 458 | 29,713 ± 77 | 4.8% | +194 ± 77 |
+| 0.004 | 684 * | 29,832 ± 78 | 4.1% | +210 ± 61 |
+| 0.002 | 1,125 | 29,925 ± 75 | 5.1% | +176 ± 69 |
+| 0.001 | 1,826 | 30,005 ± 72 | 3.9% | +141 ± 81 |
+| 0.0003 (1,024 races) | 4,908 * | 30,018 ± 111 | 4.4% | +67 ± 126 |
+
+- **At 0.65 ms the student's own table scores level with 5/3,** +56 ± 53 on these races in about 37% of its time.
+- **The generator's dial fell below the best 3 between about 0.15 and 0.3 ms; the student's doesn't.** With its own table it is level near 150 µs and ahead on both sides.
+- **The third piece is only used at a price of 0.002 or less.** Above that the three-level table looks two ahead at most, so its extra cost there probably comes from being fitted on the other network.
+- Times are from [an idle machine](results/timing/student-two-ahead-dial.csv), over 80 races each. They run about 4–8% above the older times in the other tables, so compare them only with each other. The ones marked * were timed on a busier machine and scaled up 5%, the average gap for the settings timed on both. The errors don't include timing.
+
+[Summary](results/student-dial.csv) and [every race](results/student-dial-races.csv).
+
 ## Averaging networks of nearly the same shape
 
 **Averaging the student with the generator gains 248 ± 67 points in greedy play,** over 6,144 fresh races (blocks 8–31): 27,718 ± 52 against the student's 27,470 ± 55. It tops out in 7.3% of races against 12.0%. That average was chosen as the best of eight on blocks 0–7. Blocks 8–11 came first, at +145 ± 167; the rest were then added in one go to settle it.
@@ -411,6 +451,42 @@ Each network's top placements by greedy value are revalued as the mean, over the
 - The band-pooled networks play with SYM=2, which doubles their evaluations, and their code hasn't had the caching the generator's has. The networks were picked on overlapping blocks. Not yet confirmed on blocks 100–115.
 
 [Summary](results/search-compute.csv), [per race](results/search-compute). The generator is `fgen`, and `s32` is the seven-piece width-32 network.
+
+## Times on an idle machine
+
+Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xeon, one core busy. **The times on the frontier hold up: all are within 8.5% of these.** Players took turns in short slices, in reverse order every other round, for 20 rounds. ± is over slices, so for the searching players it includes how much races differ. [Summary](results/timing/frontier-idle.csv), [every slice](results/timing/slices.csv).
+
+| player | µs a move, idle | on the frontier | ratio |
+|---|---:|---:|---:|
+| 27K network, greedy | 47.3 ± 0.3 | 44 | 1.07 |
+| 27K network, best 3 | 140.6 ± 0.5 | 136 | 1.03 |
+| 27K network, adaptive 0.004 | 658 ± 9 | 644 | 1.02 |
+| 27K network, 5/3 | 1,735 ± 10 | 1,645 | 1.05 |
+| student, greedy | 43.5 ± 0.3 | 44.4 | 0.98 |
+| student, best 3 | 135.8 ± 0.8 | 138 | 0.98 |
+| student, adaptive 0.004 | 496 ± 9 | 458 | 1.08 |
+| student, 5/3 | 1,758 ± 12 | 1,626 | 1.08 |
+| student, adaptive 0.001, three ahead | 1,826 ± 38 | 1,720 | 1.06 |
+| student, adaptive 0.002, three ahead | 1,125 ± 21 | | |
+| student, adaptive 0.01, three ahead | 459 ± 8 | | |
+| student, adaptive 0.02, three ahead | 297 ± 6 | | |
+| student, adaptive 0.1, three ahead | 100 ± 1 | | |
+
+- Greedy and best 3 had 640 races each (the 27K network greedy 1,280), the others 80. The adaptive players' races differ, so theirs are the least certain.
+- The student is timed in its own build (`DELTA=2`). Played through the generator's code (`student.h`) it is 2 to 4% faster and scores the same in all but 2 of 1,520 races.
+- The student's own two-ahead table, same races and method: 85 µs at price 0.1, 99 at 0.06, 154 at 0.03, 197 at 0.02, 315 at 0.01, 499 at 0.004 and 647 ± 11 at 0.002 ([CSV](results/timing/student-two-ahead-dial.csv)). Other jobs were paused for these.
+- `results/frontier.csv` is unchanged.
+
+**Four trainers at once are worth it.** One to four copies of the one-phase trainer continued the same saved state, 20 seconds a step, 1-2-3-4-4-3-2-1 twice:
+
+| copies | updates a second, all copies | against one copy |
+|---:|---|---:|
+| 1 | 2.24, 2.25, 2.32, 2.26 | 1 |
+| 2 | 3.69, 4.60, 4.62, 4.20 | 1.89 |
+| 3 | 5.23, 4.99, 6.69, 6.74 | 2.61 |
+| 4 | 5.99, 8.59, 8.52, 8.07 | 3.43 |
+
+The last column compares means. The slowest four-copy step was followed directly by the fastest, so the spread is drift. One machine, five minutes. [Every step](results/timing/copies.csv).
 
 ## Pruning the search's replies
 

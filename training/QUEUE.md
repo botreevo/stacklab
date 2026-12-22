@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 06:58.
+Updated 22 Dec, 07:12.
 
 ## Running
 
@@ -10,12 +10,12 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Andrew's request: the student's adaptive dial over the whole range of time per move. Eight prices are done with a borrowed table; the student's own table is due about 07:10. The best player (30,121 ± 52) takes about 1,720 µs a move, not 1,482 | The average of student and 27K network in search, about 07:35. Then a CPU pilot of Andrew's frozen-set idea, about 08:45. Overnight, the real sets, ready by about 18:00 | pilot about 08:45 |
+| Turbo7 | The average of student and 27K network in search, with a check that the pruner isn't biased against it, about 07:45. Andrew's effort dial is done: one dial matches or beats the fixed searches at every speed, once fitted on the student itself | The CPU pilot of Andrew's frozen-set idea, about 09:00. A three-ahead table fitted on the student, about 10:00. Overnight, the real frozen sets, ready by about 18:00 | after 10:00 |
 | Turbo1 | Rows only (`COLF=0`) against rows and columns, side by side, from scratch, 2 seeds each. Before it: at equal training time, rows and columns beat width-32 bands by 450 ± 128 over 4 seeds, for 1.24 times the time per move | 2 more seeds if it's close | about 09:15 for the first 2 seeds, 11:55 for all 4 |
 | Turbo2 | The one-phase recipe in the row-and-column shape, horizon 340: 2 seeds at a constant rate and the same 2 with a falling rate, 4 hours, due about 08:00–08:30. The machine runs at about half speed, so about 22,000 updates | A falling rate over 1 hour's worth of updates, 4 seeds, about 10:30. Overnight, both schedules to 54,000 updates, 2 seeds each: does the recipe pass the student with only more time? It starts by itself | about 23:00 |
-| Turbo3 | Student continued at a horizon of 500: no gain at 340 or 1,000 pieces yet, about half the deaths in continuous play; next copy about 06:45, second seed running. Two more control seeds from the weak-play test, about 07:15 | A larger student, 115,670 weights, fitted to the average of student and 27K network, then self-play | first fits about 07:50 and 08:30, then self-play for some hours |
+| Turbo3 | Horizon 500 helps the student in long play only: 662,000 against 485,000 points over 10,000 pieces, greedy, and about 190 fewer at 340. Now two of those networks with search over 10,000 pieces, about 09:00 | A larger student, 115,670 weights, fitted to the average of student and 27K network, then self-play. Both horizon-500 runs carry on | fits about 10:00, then self-play for some hours |
 | Turbo6 | Training with 4 and 16 times the boards at once, about 07:35. Networks for the last 20 pieces are closed: +33 ± 15 at most under the best player's search | Second seed of the network with 5 times the arithmetic, same script as Turbo11 | tonight, about 4 hours after it starts |
-| Turbo4 | Andrew's variant where only Tetrises score, small networks: four values on dying, 15,000 to 500,000 Tetrises, scored about 07:00 | The best on a second seed and with look-ahead, about 07:40. Survival has moved to Turbo14 | after 07:40 |
+| Turbo4 | Only Tetrises count, small networks: 21,882 a life at the highest value on dying tried (500,000), still rising. Look-ahead on risky boards about 07:15; values of 1 and 2 million, and second seeds at 150,000 and 500,000, about 07:50 | The best again with Turbo13's new loss, if it helps | after 07:50 |
 | Turbo5 | The one-phase recipe after about 4.2 core-hours: confirmed at 27,334 ± 67 and 27,142 ± 68, on average 189 ± 75 above the 27K network. One extra convolution (`DEEP=1`) against the control in search at equal time per move | Two more deeper seeds, about 3 hours, to settle it | about 10:00 |
 | Turbo8 | Learning rates for the one-phase recipe at about 1 core-hour. Early copies: .0005 and .001 level, .00025 behind, .002 dropped. 1-hour scores about 07:40, four seeds about 08:50 | Batch, trace length, random mirroring (`MIRROR=1`, Andrew's idea), then the winner at 2 hours | after 08:50 |
 | Turbo9 | Network size from scratch. The smallest (13,342 weights) is 1,055 and 565 behind today's 51,898 at equal updates, for about half the compute; equal-time runs under way. Largest (115,670) first scores about 07:45 | Pruned search at 44, 136 and 460 µs if the smallest holds up | about 11:30 |
@@ -24,7 +24,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | A better student. Averaging weights is closed: between the two seeds it loses 510 to 1,038, within a run it gains nothing. Now both seeds continue, at a constant rate and with a falling rate and larger batches, keeping running averages. First answer on whether an average replaces the decayed finish about 08:45 | Greedy scores about 12:45, then search for anything leading by 150 | about 12:45 |
 | Turbo13 | Only Tetrises count, with a price on dying that adjusts itself. It found real risk about 5 times the predicted risk, 13–15 times on ordinary boards, and is testing a loss meant to fix that. Four runs, scored about 07:45 | Second seeds and a fixed price with the new loss, about 08:35, then practice on risky boards the player reached itself | after 08:35 |
 | Turbo14 | Outright survival: search on risky boards for the strongest survivors, 100M pieces each, about 07:10; 1 billion pieces for survivor seed 1, about 07:45; what kills them, about 08:30 | 1 billion pieces with the best Tetris-only network | after 08:30 |
-| Turbo15 | Every frontier player timed again on an idle machine. Four jobs do about 3.6 times one job's work (2.6 to 3.8) | Remove parts of the from-scratch recipe one at a time, about 1 core-hour, 2 seeds each | plan and times to come |
+| Turbo15 | The from-scratch recipe has 28 parts, listed in [RECIPE.md](RECIPE.md). Removing nine of them one at a time at 7,200 updates, 2 seeds each: averaging against the decayed finish about 08:00, first two removals about 08:45, all nine about 12:45–13:30 | Everything that looks droppable, dropped together, 4 seeds | after 13:30 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

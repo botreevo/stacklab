@@ -21,6 +21,12 @@ enum {me=0};
 #ifndef DEEP // DEEP=n adds n convolutions to the row-and-column shape: see deep.h
 #define DEEP 0
 #endif
+#ifndef SURVIVAL // weight of the survival output's loss. 0 trains on points alone.
+#define SURVIVAL .1f
+#endif
+#ifndef BUMPS // BUMPS=0 tells the network the pieces left as one number, n/CAP, instead of 14 bumps on a log scale beside it
+#define BUMPS 1
+#endif
 #if SPATIAL
 #include "spatial.h"
 #else
@@ -198,14 +204,14 @@ static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
   }
 }
 static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
-  backBoth(c,e,.1f*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
+  backBoth(c,e,SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
 }
 #endif
 static void initBasis(void){
  for(int n=0;n<=CAP;n++){
   for(int j=0;j<14;j++){
    double d=j-13*log1p(n)/log1p(CLOCK);
-   basis[n][j]=exp(-.5*d*d);
+   basis[n][j]=BUMPS?exp(-.5*d*d):0;
   }
   basis[n][14]=n/(float)CLOCK;basis[n][15]=1;
  }
@@ -227,10 +233,20 @@ static float probability(const Net *net,const Cache *c){
 #endif
 static const float baseRate=RATE;
 static float learningRate=RATE;
+// PLAINADAM=1 is Adam as published, with its bias correction and epsilon of 1e-8. adamStep counts optimiser steps.
+#ifndef PLAINADAM
+#define PLAINADAM 0
+#endif
+static long adamStep;static float correctM=1,correctV=1;
+static void nextStep(void){adamStep++;correctM=1/(1-pow(.9,adamStep));correctV=1/(1-pow(.999,adamStep));}
 static void step(float *x, float *m, float *v, float d) {
   *m = .9f * *m + .1f * d;
   *v = .999f * *v + .001f * d * d;
+#if PLAINADAM
+  *x -= learningRate * *m * correctM / (sqrtf(*v * correctV) + 1e-8f);
+#else
   *x -= learningRate * *m / (sqrtf(*v) + 1e-6f);
+#endif
 }
 #if !SPATIAL
 // Accumulate gradients by patch before differentiating the shared filters.
@@ -246,6 +262,7 @@ static void kernelGradient(Net *g, const Table *dt) {
 }
 #endif
 static void update(Net *g){
+ if(PLAINADAM)nextStep();
 #if THREADS>1
  float *x=(float*)&s.net,*m=(float*)&s.m,*v=(float*)&s.v,*d=(float*)g;
 #pragma omp parallel for num_threads(team()) schedule(static)

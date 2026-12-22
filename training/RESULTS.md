@@ -301,7 +301,13 @@ The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Di
 | 150,000 | 46% | 130,000 (110,000–160,000) | 2,900,000 | 670,000 (480,000–940,000) | 15,000,000 |
 | 500,000 | 40% | 240,000 (180,000–320,000) | 6,000,000 | 1,100,000 (660,000–1,900,000) | 28,000,000 |
 
-Now a higher V gives more Tetrises per life all the way up, for only a few points of Tetris share. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on 100 million fresh pieces decides what stands.
+Now a higher V gives more Tetrises per life all the way up, for only a few points of Tetris share. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on fresh pieces (streams 4001 on) decides what stands:
+
+| Play | Pieces | Deaths | Pieces per life (95%) | Tetrises per life (95%) | Lines as Tetrises | Score | Time per move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Greedy | 100M | 9 | 11,000,000 (5,900,000–24,000,000) | 450,000 (230,000–980,000) | 40.1% | 49.5% of max | 49 µs |
+
+The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. [Data](results/tetris-rc.csv). Look-ahead is running.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
@@ -469,6 +475,24 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
   At 0.001 it takes about 1.4 times S's time, and it missed the 150 points set beforehand as the bar for more races. The pruner isn't the cause: at best 3, pruned minus unpruned is +9 ± 62. [Every race](results/average-search.csv).
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
+
+### The student's own three-ahead table, development races
+
+**A three-ahead table fitted on the student is no clear improvement over the generator's.** It was fitted on 29,446 positions from the student's own search play. Blocks 0–7, 2,048 races each, the same pieces throughout. Percentages are of the maximum possible score, 40,800.
+
+| player | points | % of max | Tetris rate | topped out | network evaluations a move | over the generator's table at 0.001 |
+|---|---:|---:|---:|---:|---:|---:|
+| own table, 0.002 | 29,928 ± 76 | 73.35% ± 0.19 | 72.0% | 4.7% | 373 | |
+| own table, 0.001 | 29,960 ± 76 | 73.43% ± 0.19 | 72.0% | 4.7% | 619 | −45 ± 63 |
+| own table, 0.0005 | 30,109 ± 77 | 73.80% ± 0.19 | 72.5% | 4.7% | 969 | +104 ± 66 |
+| generator's table, 0.001 (the record's settings) | 30,005 ± 72 | 73.54% ± 0.18 | 72.0% | 3.9% | 838 | |
+| own two-ahead table, 0.002 | 29,921 ± 75 | 73.33% ± 0.18 | 72.0% | 4.3% | 276 | |
+
+- **Prices don't match between tables.** At equal prices the student's table looks less far and costs 25% fewer evaluations; at 0.0005 it costs 16% more than the record's settings. The two tables lie on about the same line of score against effort.
+- **A full third piece finds little:** 0.38 points a move (0.3% of max over a race) beyond the two-ahead choice, by the network's own values.
+- 0.0005 is the best of three tried, so its lead is flattered. It has not been confirmed.
+
+[Table](models/adaptive/student-three-ahead.txt), [every race](results/student-three-ahead-races.csv).
 
 ## Fitting to frozen sets of decisions, pilot
 
@@ -1173,6 +1197,20 @@ They are worth much less to a player that searches. The student's best players, 
 
 `ENDINGS=file,19` makes `race` value boards with up to 19 pieces left by the pair ([`src/ending.h`](src/ending.h)), and `ENDINGS=file,19,1` by the first of each pair. `fitted/export.py` writes the file. [Every race](results/fitted/endings/search-races.csv).
 
+## Fitted values: copying the average of our two best networks
+
+**Today's shape, fitted for 27 minutes to the average of the student and the 27K network, scores 27,327 with no self-play. A network more than twice its size does no better.** The student itself began from a fit to the 27K network alone, at 26,256. Fresh boards, 40,000 steps of 64 decisions, one core, one seed each. Greedy, 340 pieces, blocks 0–3 (1,024 paired races). [Every race](results/fitted-average.csv).
+
+| Player | Weights | Time | Points | Topped out | Against the teacher | Against the student |
+|---|---:|---:|---:|---:|---:|---:|
+| Teacher: the average, played directly | | | 27,992 | 7.1% | | +469 ± 170 |
+| 16/24/16/64, today's shape | 51,898 | 27 min | 27,327 ± 133 | 8.1% | −666 ± 154 | −197 ± 171 |
+| 24/36/24/96 | 115,670 | 69 min | 27,384 ± 133 | 6.3% | −609 ± 159 | −140 ± 168 |
+
+- **Size isn't what holds the copy back at this length of fit.** The larger is +57 ± 161 over the smaller, and their errors matched at every step count. Both were still improving when the learning rate ran out, so longer fits could still separate them.
+- Self-play continues from today's shape only: the larger needed a lead of 150, set before its score was seen.
+- Built with `make distil-average`.
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |
@@ -1570,19 +1608,19 @@ The recipe above from random weights, same seeds and pieces on both sides. The f
 
 | Updates (constant / falling) | Seed | Constant | Falling | Falling − constant |
 |---|---|---:|---:|---:|
-| 8,600 / 8,600 | 1717972484 | 64.0% (26,125) | 26,696 | +1.40 ± 0.18 |
-| 8,600 / 8,600 | 2469936583 | 66.2% (26,990) | 26,856 | −0.33 ± 0.15 |
-| 8,200 / 8,200 | 642556484 | 65.2% (26,585) | 26,672 | +0.21 ± 0.13 |
-| 8,200 / 8,200 | 1103189712 | 65.6% (26,749) | 26,848 | +0.24 ± 0.21 |
+| 8,600 / 8,600 | 1717972484 | 26,125 | 26,696 | +571 ± 74 |
+| 8,600 / 8,600 | 2469936583 | 26,990 | 26,856 | −134 ± 61 |
+| 8,200 / 8,200 | 642556484 | 26,585 | 26,672 | +87 ± 53 |
+| 8,200 / 8,200 | 1103189712 | 26,749 | 26,848 | +99 ± 86 |
 | **mean of four** | | **26,612** | **26,768** | **+156** ± 148 over seeds |
-| 23,800 / 23,400 | 1717972484 | [26,834](models/onephase-1717972484-23800.bin) | [27,161](models/onephase-falling-1717972484-23400.bin) | +0.80 ± 0.15 |
-| 23,800 / 23,400 | 2469936583 | [27,514](models/onephase-2469936583-23800.bin) | [27,457](models/onephase-falling-2469936583-23400.bin) | −0.14 ± 0.13 |
+| 23,800 / 23,400 | 1717972484 | [26,834](models/onephase-1717972484-23800.bin) | [27,161](models/onephase-falling-1717972484-23400.bin) | +326 ± 63 |
+| 23,800 / 23,400 | 2469936583 | [27,514](models/onephase-2469936583-23800.bin) | [27,457](models/onephase-falling-2469936583-23400.bin) | −57 ± 54 |
 | **mean of two** | | **27,174** | **27,309** | **+135** ± 43 (race luck) |
 
 ![Constant against falling rates, by seed](results/falling/falling-rate-v1.png)
 
 - **The falling runs land closer together.** At about 8,400 updates they span 184 points and the constant ones 865. That was noticed afterwards, on four seeds, so treat it as a hint.
-- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 192 ± 61. The falling pair averages 27,383, which is 333 ± 73 above run 1 of the generator and level with the first student (−0.16 ± 0.18). The constant pair averages 27,190. No single network clearly passes the student; the best two are 66 ± 83 and 62 ± 82 above it.
+- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 192 ± 61. The falling pair averages 27,383, which is 333 ± 73 above run 1 of the generator and level with the first student (−64 ± 72). The constant pair averages 27,190. No single network clearly passes the student; the best two are 66 ± 83 and 62 ± 82 above it.
 - **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 339 ± 66 and 287 ± 63.
 - **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 214 to 516 points; the fourth is level.
 - **Clocks.** The longer falling runs followed time, not updates, and the machine slowed to about half speed after 5,400 to 5,600 updates. Their rate therefore fell faster per update from there than an even cosine. Both kinds took about 4.2 core-hours. The shorter ones followed updates. Compare updates, not hours, with other runs.

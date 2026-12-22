@@ -1,4 +1,4 @@
-/* A game of fixed difficulty: pieces dealt by tilt.h at strength s, ranked by one fixed judge whoever is playing.
+/* A game of fixed difficulty: pieces dealt by designs.h (DESIGN, rank by default) at strength s, ranked by one fixed judge whoever is playing.
    Can short, hard games tell how a player would do in ordinary endless play?
 
    mode JUDGE.so JUDGE.bin PLAYER STRENGTH SEED PIECES GAMES
@@ -10,6 +10,8 @@
    total(w died) / total(w) estimates ordinary deaths a piece, and total(w tetrises) / total(w died) ordinary Tetrises
    a life. In a game's first L pieces that is exact, as games start empty. Later it needs L to cover what matters.
    LAPSE=e in the environment is a careless player: with chance e a piece goes to a random legal landing.
+   Then, for the last 20 pieces of the game: the average stack height and holes, I pieces, S and Z pieces, and the
+   pieces since the last I when it ended.
    STRENGTH 0 deals the ordinary stream of that seed, so it repeats `play`. */
 #ifndef KIND
 #define KIND 0
@@ -32,7 +34,7 @@
 #undef main
 #endif
 #include <dlfcn.h>
-#include "tilt.h"
+#include "designs.h"
 static const int LENGTHS[]={12,25,50,100,200,400};
 enum {Lengths=6,Longest=400};
 static int hand,search;static double lapse;static Pieces slips;
@@ -73,27 +75,35 @@ int main(int argc,char **argv){
  void *lib=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());return 1;}
  void (*open)(const char*)=(void(*)(const char*))dlsym(lib,"judgeOpen");
  void (*risks)(const uint16_t*,double*)=(void(*)(const uint16_t*,double*))dlsym(lib,"judgeRisks");
+ int design=designOf(getenv("DESIGN")?getenv("DESIGN"):"rank"),burst=getenv("BURST")?atoi(getenv("BURST")):10;
  open(argv[2]);openPlayer(argv[3]);
  double strength=atof(argv[4]);int seed=atoi(argv[5]),games=atoi(argv[7]);long most=atol(argv[6]),total=0;
- assert(strength>=0&&strength<1);
+ assert(strength>=0&&strength<=1);
  ENDLESS(rng,seed);lapse=getenv("LAPSE")?atof(getenv("LAPSE")):0;slips.state=(uint32_t)seed*2654435761u^0x51a95e11u;
  Pieces dealer={(uint32_t)seed*2654435761u^0x7f4a7c15u};
  for(int game=0;game<games&&total<most;game++){
-  Board b={0};long n=0,tetrises=0;int died=0;double sum[Lengths]={0},sums[Lengths][3]={{0}},past[Longest]={0};
+  Board b={0};long n=0,tetrises=0;int died=0;double sum[Lengths]={0},sums[Lengths][3]={{0}},past[Longest]={0};int last=-1,recent[20][4]={{0}},sinceI=0;
   while(!died&&total<most){
    int piece;double ratio=0;
-   if(strength>0){double x[7],p[7];risks(b.rows,x);piece=dealTilted(x,strength,&dealer);tilted(x,strength,p);ratio=-log(7*p[piece]);}
+   if(strength>0){
+    double x[7]={0},p[7];if(needsJudge(design))risks(b.rows,x);
+    odds(design,strength,burst,x,n,last,p);piece=dealBy(p,&dealer);ratio=-log(7*p[piece]);
+   }
    else piece=endlessPiece(&rng);
+   last=piece;sinceI=piece?sinceI+1:0;
    Board a=place(b,piece);died=a.finished;int tetris=!died&&a.linesCleared==4;
    for(int k=0;k<Lengths;k++){
     sum[k]+=ratio-(n>=LENGTHS[k]?past[(n-LENGTHS[k])%Longest]:0);
     double w=exp(sum[k]);sums[k][0]+=w;sums[k][1]+=w*tetris;sums[k][2]+=w*died;
    }
+   int height=0,holes=0;for(int j=0;j<10;j++){int h=bitLength(b.cols[j]);if(h>height)height=h;holes+=h-__builtin_popcount(b.cols[j]);}
+   int *q=recent[n%20];q[0]=height;q[1]=holes;q[2]=piece==0;q[3]=piece==4||piece==5; // the board it was dealt on
    past[n%Longest]=ratio;n++;total++;tetrises+=tetris;
    b=a;b.linesCleared=b.score=b.tetrises=0;
   }
   printf("%g,%d,%d,%ld,%ld,%d",strength,seed,game,n,tetrises,died);
   for(int k=0;k<Lengths;k++)printf(",%.6g,%.6g,%.6g",sums[k][0],sums[k][1],sums[k][2]);
-  putchar('\n');
+  double end[4]={0};int kept=n<20?n:20;for(int i=0;i<kept;i++)for(int k=0;k<4;k++)end[k]+=recent[i][k];
+  printf(",%.4g,%.4g,%g,%g,%d\n",end[0]/kept,end[1]/kept,end[2],end[3],sinceI);
  }
 }

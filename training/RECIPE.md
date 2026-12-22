@@ -7,7 +7,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | | **Practice games** | | | |
 | 1 | Boards at once | 64, played in turn | fewer, or one | **fewer tested**: [32 is no better and about a quarter slower, 16 collapse](RESULTS.md#boards-at-once). 256 and 1,024 being tried |
 | 2 | Decisions an update | 1,000 | | [500 is worse on both seeds](RESULTS.md#decisions-an-update); 2,000 to be tried |
-| 3 | Clock | every board counts down from 340 pieces and starts again on the same board at 0 | separate 340-piece games | running (`games`) |
+| 3 | Clock | every board counts down from 340 pieces and starts again on the same board at 0 | separate 340-piece games | **earns its place**: separate games cost about 30, because training gets stuck early |
 | 4 | Staggered clocks | the 64 clocks start spread over 1–340 | all start at 340 | running, with 3 |
 | 5 | After topping out | copy another live board at random, clock runs on | an empty board | **tested, stays**: an empty board costs 0.67 ± 0.13, corrected for the well side |
 | 6 | Choosing moves | best points now plus the network's value after, no random moves | | already the simplest |
@@ -34,7 +34,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 24 | Hidden layer | 64 | | size sweep under way |
 | 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **candidate to drop**: removing it costs 0.21 ± 0.11 |
 | 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.71 ± 0.13, corrected for the well side |
-| 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | running (`plainclock`) |
+| 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | **earns its place**: the plain clock costs 1.03, on two seeds, both with a right well |
 | 28 | Starting weights | uniform, scaled by inputs; biases zero; the output small but not zero | | zero is known to fail: every value ties, so every board tops out |
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
@@ -137,6 +137,26 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 ### One pass, every run with a right well
 
 **One pass instead of three costs 3.09 ± 0.22 points of max, so three passes stay.** Seed 642556484 scores 63.9% against 66.8% (−2.87 ± 0.16 race luck), seed 1103189712 63.2% against 66.6% (−3.32 ± 0.15). ± on the mean is the spread between two seeds. It took about 5,000 seconds of training against 5,300, on a shared machine, so it saves little time. It was tried at the same number of updates and the same rate only; a higher rate might recover some of it. [Every race](results/ablations/steered-races.csv).
+
+### A plainer clock, and separate games
+
+**Both parts stay.** Against steered unchanged runs on the same seeds, 8,192 paired greedy races each, blocks 0–31. ± on a seed is race luck, on a mean the spread between two seeds.
+
+| Arm | Seed | Score, of max | Against unchanged | Topped out | Unchanged |
+|---|---|---:|---:|---:|---:|
+| plain clock | 642556484 | 65.7% | −1.09 ± 0.15 | 12.0% | 11.8% |
+| plain clock | 1103189712 | 65.6% | −0.96 ± 0.15 | 15.6% | 20.3% |
+| **plain clock** | **mean** | | **−1.03 ± 0.06** | | |
+| separate games | 642556484 | 39.7% | −27.10 ± 0.18 | 62.2% | 11.8% |
+| separate games | 1103189712 | 33.6% | −32.99 ± 0.18 | 63.8% | 20.3% |
+| **separate games** | **mean** | | **−30.0 ± 2.9** | | |
+
+- **The plain clock probably costs about 1.** The two seeds agree, but closer than luck between seeds usually allows, so the ±0.06 is too small to believe. The four-seed test of the survival output suggests an error nearer 0.5.
+- **Separate games get stuck.** The score in training nearly levels off by about 1,500 updates, on both seeds. By then the unchanged recipe is far ahead and still climbing.
+- **That loss was too big to take on trust, so the code was checked.** Targets stop at the end of a game. All boards start on the same clock, but by the end of the run the clocks were spread over the whole race. Deaths in training match deaths in the races.
+- **Only the end of the clock matters this much.** Going back to an empty board after topping out, while the clock runs on, cost 0.67 with the side taken off. Separate games also empty the board when the clock reaches 0. So carrying the same board on into the next countdown does most of the work. Why wasn't tested.
+- One separate-games run had no clear well until 7,200 updates, so `STEER` left it alone until then. It was right by itself.
+- [Every race](results/ablations/steered-races.csv).
 
 ### Predicting the spread of points still to come, for training only
 

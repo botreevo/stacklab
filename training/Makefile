@@ -32,6 +32,8 @@ test: all
 	$(BUILD)/test-train
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -DHARD=16 -UCORRECT -DCORRECT=1 tests/hard.c -lm -o $(BUILD)/test-hard
 	$(BUILD)/test-hard
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UMIRROR -UHARD -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -DSPREAD=1 -DSPREADWEIGHT=.1f tests/spread.c -lm -o $(BUILD)/test-spread
+	$(BUILD)/test-spread
 	$(CC) $(FLAGS) -UDELTA tests/gradient.c -lm -o $(BUILD)/test-gradient
 	$(BUILD)/test-gradient
 	$(CC) $(FLAGS) -UDELTA -USPATIAL -DSPATIAL=1 -USYM tests/cached.c -lm -o $(BUILD)/test-cached
@@ -73,6 +75,14 @@ test: all
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLUMNS -DWIDTH=16 -DSLIDING=0 -DSPATIAL=0 -DCOLUMNS=4 tests/columns.c -lm -o $(BUILD)/test-inputs
 	$(BUILD)/test-inputs
 	python3 tools/check_models.py
+# A mirrored training state (needs NumPy).
+.PHONY: test-mirror
+TURN = $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -USYM -UDEEP -UAVERAGE -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -UEXPECT -DEXPECT=1
+test-mirror: | $(BUILD)
+	$(CC) $(TURN) src/pool.c -lm -o $(BUILD)/turn1
+	$(CC) $(TURN) -DAVERAGE=1000 src/pool.c -lm -o $(BUILD)/turn2
+	$(CC) $(TURN) tests/mirrored.c -lm -o $(BUILD)/test-mirrored
+	python3 tests/mirror_state.py $(BUILD)/turn1 $(BUILD)/turn2 $(BUILD)/test-mirrored
 # CFLAGS="-DEXPECT=1 -DTHREADS=4 -fopenmp" splits a row-and-column update between threads.
 .PHONY: test-threads
 SPLIT = $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -DEXPECT=1
@@ -102,7 +112,7 @@ $(BUILD)/doomboth: src/doomboth.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/regions: src/regions.c FORCE | $(BUILD)
-	$(CC) $(FLAGS) $< -lm -o $@
+	$(CC) $(FLAGS) $< -lm -ldl -o $@
 
 $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
@@ -218,3 +228,16 @@ distil: | $(BUILD)
 	$(CC) $(FIT) fitted/distil.c $(BUILD)/value-fit.o -lm -o $(BUILD)/distil
 	$(CC) $(FIT) fitted/test_distil.c $(BUILD)/value-fit.o -lm -o $(BUILD)/test-distil
 	for s in c3x32/bands/d32 c3x16/r24c16/d64 c4x16,c4x8/flat/d64d32 /flat/d128d64; do $(BUILD)/test-distil $$s || exit 1; done
+
+# 130-line games and the points still to come from each position: make total GENERATOR=<turbostack-gen checkout>
+$(BUILD)/total: src/total.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+
+# Two-player games to 130 lines, played to win: make win GENERATOR=<turbostack-gen checkout>
+.PHONY: win
+win: $(BUILD)/win
+$(BUILD)/win: src/win.c src/total.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 -DTOTAL_LIBRARY=1 -c src/total.c -o $(BUILD)/points.o
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 $< $(BUILD)/points.o $(BUILD)/value.o -lm -o $@

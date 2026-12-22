@@ -59,6 +59,20 @@ _Static_assert(N%MINI==0&&N>Streams,"BATCH must be a multiple of MINI and exceed
 #ifndef EXPECT
 #define EXPECT 0
 #endif
+// SPREAD=1 trains more outputs from the last hidden sums: the chances that the points still to come are 0, 400, 800, ...
+// Nothing reads them in play, and they are not in the model file. The loss is cross-entropy against the same target as
+// the value's, seven next pieces and a trace, but of whole distributions. The form is Turbo1's, from win.c.
+// SPREADWEIGHT scales its gradient into the shared layers only. The outputs' own weights get all of it, at HEADRATE
+// times the rate. At SPREADWEIGHT=0 the rest of the network trains exactly as without them.
+#ifndef SPREAD
+#define SPREAD 0
+#endif
+#ifndef SPREADWEIGHT
+#define SPREADWEIGHT .01f
+#endif
+#ifndef HEADRATE
+#define HEADRATE 10.f
+#endif
 // With THREADS=n, a minibatch's gradient is the sum of n parts, so results depend on n but not on how many threads
 // run (OMP_NUM_THREADS up to n) or on their timing. Moves and targets are the same as with one thread.
 #if HARD
@@ -156,7 +170,38 @@ static Board move(Board b,int piece,int future){
 #endif
  return cand[best];
 }
+#if SPREAD
+_Static_assert(SPATIAL&&EXPECT&&THREADS==1&&!SYM&&!HARD&&!MIRROR&&!ROLL,"SPREAD needs SPATIAL=1, EXPECT=1 and THREADS=1, without SYM, HARD, MIRROR or ROLL");
+enum {Atoms=112,Atom=400}; // up to 44,400 points: 340 pieces and a full board come to at most 37 Tetrises
+typedef struct {float w[D+1][Atoms];} Head;
+static struct {Head net,target,m,v;} spread;
+static void outlook(const Head *h,const Cache *c,float *p){
+ memcpy(p,h->w[D],Atoms*sizeof *p);mul(D,Atoms,1,c->sum,(const float*)(h->w+0),p);
+ float top=p[0],sum=0;for(int i=1;i<Atoms;i++)top=p[i]>top?p[i]:top;
+ for(int i=0;i<Atoms;i++)sum+=p[i]=expf(p[i]-top);
+ for(int i=0;i<Atoms;i++)p[i]/=sum;
+}
+// Adds weight x p, moved up by points, to y. Between two steps it is split so that the mean is kept.
+static void place(const float *p,int n,float points,float weight,float *y){
+ int k=(int)(points/Atom);float f=points/Atom-k;
+ for(int i=0;i<n;i++){int j=i+k<Atoms?i+k:Atoms-1;y[j]+=weight*p[i]*(1-f);y[j+1<Atoms?j+1:j]+=weight*p[i]*f;}
+}
+// Adds the gradient of the cross-entropy against y to g, and leaves its pull on the shared layers.
+static void backSpread(const Cache *c,const float *y,Head *g){
+ float d[Atoms];outlook(&spread.net,c,d);
+ for(int i=0;i<Atoms;i++){d[i]-=y[i];g->w[D][i]+=d[i];}
+ for(int j=0;j<D;j++){
+  float a=0,x=c->sum[j];
+#pragma omp simd reduction(+:a)
+  for(int i=0;i<Atoms;i++){a+=d[i]*spread.net.w[j][i];g->w[j][i]+=d[i]*x;}
+  pull[j]=(SPREADWEIGHT)*a;
+ }
+}
+#endif
 typedef struct {Board b; float y,alive,weight; // weight: only both.c and HARD use it
+#if SPREAD
+ float spread[Atoms];
+#endif
 #if HARD
  int slot,close;
 #endif
@@ -175,7 +220,7 @@ static int points,quads,heights;
 #if HARD
 static int closeCalls; // of the seven pieces, in the last board expected() saw
 #endif
-static float expected(Board b,float *alive){
+static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's target
 #if HARD
  closeCalls=0;
 #endif
@@ -186,23 +231,39 @@ static float expected(Board b,float *alive){
   closeCalls+=gap<HARDGAP;
 #endif
   float p=!a.finished,v=0;
+#if SPREAD
+  static const float one=1;float next[Atoms];
+  if(!a.finished&&left){Cache c;Board x=a;x.horizon=left;v=1000*evaluate(&x,&s.target,&slow,&c);p=probability(&s.target,&c);outlook(&spread.target,&c,next);place(next,Atoms,a.score-b.score,1/7.f,dist);}
+  else place(&one,1,a.score-b.score,1/7.f,dist);
+#else
   if(!a.finished&&left){toss();v=forecast(a,left,&p);}
+#endif
   sum+=a.score-b.score+v;live+=p;
  }
  *alive=live/7;return sum*.001f/7;
 }
-static void averagedTargets(const int *death){
+static void averagedTargets(const int *death,const int *reward){
  static float V[N],P[N];
+#if SPREAD
+ static float now[N][Atoms];
+#endif
 #if THREADS>1
  static float Y[N],Q[N];
- EACH(i,N,"omp for schedule(dynamic,8)"){Y[i]=expected(buf[i].b,Q+i);V[i]=forecast(buf[i].b,buf[i].b.horizon,P+i)*.001f;}DONE
+ EACH(i,N,"omp for schedule(dynamic,8)"){Y[i]=expected(buf[i].b,Q+i,0);V[i]=forecast(buf[i].b,buf[i].b.horizon,P+i)*.001f;}DONE
 #endif
  for(int i=N-1;i>=0;i--){
   int left=buf[i].b.horizon-1,k=i+Streams;
 #if THREADS>1
   float p=Q[i],y=Y[i];
 #else
-  float p,y=expected(buf[i].b,&p);
+#if SPREAD
+  float *dist=buf[i].spread;memset(dist,0,sizeof buf[i].spread);
+  Board x=buf[i].b;Cache c;evaluate(&x,&s.target,&slow,&c);outlook(&spread.target,&c,now[i]);
+  if(!death[i]&&left&&k<N){float d[Atoms];for(int a=0;a<Atoms;a++)d[a]=buf[k].spread[a]-now[k][a];place(d,Atoms,reward[i],TRACE,dist);}
+#else
+  float *dist=0;
+#endif
+  float p,y=expected(buf[i].b,&p,dist);
   toss();V[i]=forecast(buf[i].b,left+1,&P[i])*.001f;
 #endif
 #if HARD
@@ -293,7 +354,7 @@ static void collect(void){
   live[j]=a;
  }
 #if EXPECT
- averagedTargets(death);
+ averagedTargets(death,reward);
 #if HARD
  if(HARDGAP)for(int i=0;i<N;i++)if(buf[i].slot<Ordinary&&isHard(buf+i))keepHard(buf[i].b);
  weigh();
@@ -344,22 +405,40 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
    kernelGradient(gs,dts);update(gs);continue;
 #endif
    Table dt={0};Net g={0};
+#if SPREAD
+   Head gs={0};
+#endif
    for(int j=i;j<i+MINI;j++){
     Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);float y=evaluate(&b,&s.net,&online,&c);
 #if HARD
     backBoth(&c,e->weight*(y-e->y),e->weight*SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,&c)))-e->alive),&g,&dt,&b);
 #else
+#if SPREAD
+    backSpread(&c,e->spread,&gs);
+#endif
     back(&c,y-e->y,e->alive,&g,&dt,&b);
 #endif
    }
    kernelGradient(&g,&dt);update(&g);
+#if SPREAD
+   float rate=learningRate;learningRate*=HEADRATE;
+   for(int j=0;j<=D;j++)for(int a=0;a<Atoms;a++)step(&spread.net.w[j][a],&spread.m.w[j][a],&spread.v.w[j][a],gs.w[j][a]);
+   learningRate=rate;
+#endif
   }
  }
  ema();
+#if SPREAD
+ for(int j=0;j<=D;j++)for(int a=0;a<Atoms;a++)spread.target.w[j][a]+=(FOLLOW)*(spread.net.w[j][a]-spread.target.w[j][a]);
+#endif
 }
 static void init(unsigned seed){
  initTables();initBasis();
  donors.state=seed^0xa3cf7125u;coins.state=seed^0x5be1a96du;
+#if SPREAD
+ Pieces own={seed^0x2f6e2b15u};
+ for(int j=0;j<D;j++)for(int a=0;a<Atoms;a++)spread.net.w[j][a]=spread.target.w[j][a]=.02f*(uniform(&own)-.5f);
+#endif
  for(int i=0;i<Streams;i++)phase[i]=RESTART==2?CAP:CAP-i*CAP/Streams;
  Pieces gen={seed};shuffle.state=seed^0xd7b82ae1u;
  for(int i=0;i<Streams;i++)stream[i].state=seed+11111111u*(i+1);

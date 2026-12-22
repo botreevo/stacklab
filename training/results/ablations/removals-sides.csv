@@ -1,0 +1,11 @@
+arm,seed,well,control_well,against_control,points_of_max,side_corrected
+noresidual,642556484,left,left,-62,-0.15,-0.15
+noresidual,1103189712,left,left,-110,-0.27,-0.27
+relu,642556484,left,left,-698,-1.71,-1.71
+relu,1103189712,right,left,-321,-0.79,-1.70
+empty,642556484,left,left,-377,-0.92,-0.92
+empty,1103189712,right,left,204,0.50,-0.41
+notarget,642556484,right,left,-104,-0.25,-1.16
+notarget,1103189712,left,left,-398,-0.98,-0.98
+nosurvival,642556484,right,left,308,0.75,-0.16
+nosurvival,1103189712,right,left,357,0.88,-0.04

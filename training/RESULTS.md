@@ -1059,7 +1059,28 @@ Averages over 3,000 updates give 68.44 ± 0.08 for the copies and 68.29 for the 
 - It isn't a cheaper route: a copy costs about 50,000 updates in all, against 27,800.
 - [Every race](results/cohort/round1-search-races.csv.gz).
 
-### Round 2, and its test: running
+### Round 2, from round 1's copies
+
+**Not shown to beat just carrying on: +0.12 ± 0.20 points of max in NES score, the measure the test declared, and +0.05 ± 0.08 Tetrises.** ± is over the four copies of each. Greedy, 340 pieces, blocks 0–31, 8,192 races each, averages over 1,000 updates.
+
+| | Tetrises | of 34 | NES score, of max | Tetris rate | topped out |
+|---|---:|---:|---:|---:|---:|
+| [Round 2 copy 1](models/cohort-round2-1.bin) | 21.97 | 64.6% | 69.66% | 68.3% | 10.0% |
+| [Round 2 copy 2](models/cohort-round2-2.bin) | 21.62 | 63.6% | 68.74% | 67.5% | 10.5% |
+| [Round 2 copy 3](models/cohort-round2-3.bin) | 21.88 | 64.3% | 69.41% | 68.2% | 10.7% |
+| [Round 2 copy 4](models/cohort-round2-4.bin) | 21.84 | 64.2% | 69.34% | 68.1% | 9.6% |
+| **Mean round 2 copy** | **21.83 ± 0.07** | 64.2% | **69.29 ± 0.20** | | |
+| **Mean round 1 copy, carried on to 24,000** | **21.78 ± 0.02** | 64.1% | **69.17 ± 0.06** | | |
+| Average of round 2's four | 22.15 ± 0.04 | 65.1% | 70.14 ± 0.11 | 68.8% | 8.3% |
+| Average of round 1's four, carried on | 22.26 ± 0.04 | 65.5% | 70.45 ± 0.11 | 68.9% | 7.2% |
+
+- **As a teacher for another round, round 2's four are no better, and probably a little worse:** their average is 0.11 ± 0.05 Tetrises (0.31 ± 0.13 points of max) behind the average of round 1's four carried on. That ± is race luck alone and leaves out the luck of the copies.
+- Averages over 3,000 updates agree: 69.29 against 69.21, +0.08 ± 0.21.
+- Two round 2 copies choose the same move 88–90% of the time, as in round 1 and in its copies carried on. All four keep the well on the right.
+- Labels, fit and self-play were meant to cost about what 14,400 more updates do. So a second round and carrying on are level at equal cost, for this one cohort. Carrying on is simpler.
+- [Every race](results/cohort/round2-races.csv.gz), [the carried-on copies' races](results/cohort/carry-on-races.csv.gz).
+
+#### The test, as fixed
 
 Fixed at 19:20 UTC on 22 December, before any label was made. The teacher is the plain average of the four copies. Everything else is as in round 1, with new random weights, decisions and pieces.
 
@@ -1082,7 +1103,7 @@ Fixed at 19:20 UTC on 22 December, before any label was made. The teacher is the
 
 - **Player:** the plain average of round 1's four copies, each carried on alone to 24,000 updates (averages over 1,000 updates). Without search it makes 22.26 Tetrises at 340 pieces against 21.78 for the mean copy.
 - **Search:** adaptive, up to three ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`, nothing refitted. Blocks 0–7, 2,048 races each.
-- **Two prices:** .001, and the price at which its time a move matches the previous record player's at .001, chosen by time alone, before looking at any score.
+- **Two prices:** .001, and the price at which its time a move matches the previous record player's at .001, chosen by time alone, before looking at any score. That came out at .0085: 2.46 ms at .009 and 2.27 at .011, against 2.55 for the previous record player, over 32 races each on blocks 9–12, taking turns.
 - **Question 1, does the gain survive search?** The average at .001 minus the mean of its four copies, each raced alone at .001.
 - **Question 2, is it a better player for the time?** The average at the matched price against the previous record player at .001 and the taught network at .00115, on the same races.
 - **Measure:** Tetrises, with NES score beside it. A no to question 2 doesn't settle whether it's a better teacher.

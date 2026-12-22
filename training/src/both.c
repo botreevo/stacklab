@@ -182,6 +182,8 @@ static void playBoth(char **argv){
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
  build(&s.target,&slow);int seed=atoi(argv[4]);long most=atol(argv[5]),limit=atol(argv[6]);
+ // TETRISES=file writes every Tetris: life, pieces so far, and the rows before and after it, for tools/tetris_columns.py.
+ FILE *tetrises=getenv("TETRISES")?fopen(getenv("TETRISES"),"w"):0;
  ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
@@ -189,8 +191,13 @@ static void playBoth(char **argv){
   if(search)pickAhead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
   if(a.finished){died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];
+  if(tetrises&&a.linesCleared==4){
+   fprintf(tetrises,"%ld,%ld,%d,",died,pieces,piece);for(int i=0;i<20;i++)fprintf(tetrises,"%03x",b.rows[i]);
+   fputc(',',tetrises);for(int i=0;i<20;i++)fprintf(tetrises,"%03x",a.rows[i]);fputc('\n',tetrises);
+  }
   b=a;b.linesCleared=b.score=b.tetrises=0;
  }
+ if(tetrises)fclose(tetrises);
  printf("both,%d,%d,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%.2f\n",CEILING,seed,pieces,died,points,clears[1],clears[2],clears[3],clears[4],(double)(clock()-start)/CLOCKS_PER_SEC);
 }
 static void raceBoth(char **argv){

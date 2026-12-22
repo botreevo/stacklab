@@ -794,9 +794,32 @@ Does a different shape beat the band-pooled one when trained by self-play from r
 - Rows and columns lead 5-row width 16, 1-row width 16 and 5-row width 32 by 1,044 ± 761, 1,108 ± 391 and 1,142 ± 296 (four paired seeds), for the same updates but about 8–13 times the time.
 - Rows and columns used a base rate of .0005; bands used the default .0015. In 3,000-update pilots (4 seeds, 325 pieces) rows and columns scored 13,937 ± 1,058 at .0015, 16,512 ± 996 at .0005 and 15,726 ± 1,842 at .0002.
 
-**Then seven-piece targets.** The four row-and-column runs continued with `EXPECT=1` for 38 more minutes (5,628 updates, the last 1,407 decaying) reach **24,920 ± 134**, topping out in 21.2% of races, after about 97 core-minutes from random weights. That is +2,654 ± 457 on where they started, paired.
+**Then seven-piece targets.** Runs 0–3 of each shape continued with `EXPECT=1`, again finishing with decay. Minutes count from random weights:
 
-This does not yet show that shape is the reason, or how much is due to the targets rather than the extra training and second decay. The bands with seven-piece targets for equal time, and the row-and-column runs continued on ordinary targets, are running. Time per move is not measured yet.
+| Shape | Updates | Score | Ended by topping out | Core-minutes a run | Rows and columns lead by, paired |
+|---|---:|---:|---:|---:|---:|
+| **Rows and columns** | 35,628 | **24,920 ± 134** | 21.2% | 97 | |
+| 5-row bands, width 32, equal time | 108,184 | 24,470 ± 48 | 25.3% | about 94 | 450 ± 128 |
+| 5-row bands, width 32, shorter | 56,076 | 23,995 ± 124 | 26.4% | 37 | 925 ± 186 |
+| 5-row bands, width 16 | 74,384 | 23,594 ± 192 | 31.5% | 46 | 1,326 ± 220 |
+| 1-row bands, width 16 | 61,180 | 23,528 ± 422 | 31.7% | 47 | 1,392 ± 369 |
+
+- **At equal training time, rows and columns beat width 32 by 450 ± 128**, ahead on all four seeds. Compare only the first two rows for shape: the other bands trained for half the time or less.
+- Longer training is worth about as much as the shape: width 32 gained 475 from another 57 minutes. Whether the gap closes with more time is untested.
+- The equal-time run was set in updates, because the machine slowed partway. Its 94 minutes is converted to the speed the other runs had.
+- What is due to the targets, rather than extra training and a second decay, isn't separated here; [the switch-point test](#from-random-weights-when-to-start) does that.
+
+**Time per move**, one process on one machine, mean of three repeats of blocks 0–1 ([all repeats](results/shape/time-per-move.csv)). Use the ratios, good to about 10%:
+
+| Shape | µs a move | Ratio |
+|---|---:|---:|
+| 5-row bands, width 16 | 19.8 | 1.00 |
+| 1-row bands, width 16 | 32.7 | 1.65 |
+| 5-row bands, width 32 | 36.4 | 1.84 |
+| Rows and columns, cached (`DELTA=2`) | 45.2 | 2.28 |
+| Rows and columns, no cache (`DELTA=0`) | 325.6 | 16.4 |
+
+The bands ran with `DELTA=0`. Rows and columns are affordable only with the cache: then they cost 1.24 times width 32 a move.
 
 The four finished networks and run 0's full training state are in [results/shape/x-sp](results/shape/x-sp). To repeat:
 
@@ -900,7 +923,7 @@ build-g/train 642556484 7200 && build-gd/train --resume state.bin 8200 && build-
 
 ## Starting self-play from weakened play
 
-Andrew's idea: spoil the live boards now and then with weak moves, never train on those moves, and let self-play carry on from there. **With uniformly random landings it hurts, more the oftener it happens, and the gap grows with training.** Width 32, `CAP=340`, seven-piece targets, from random weights. About once every n decisions a board took one to three random non-fatal landings (`WEAK=n` on the `weak-play` branch). Two paired seeds, equal training time on one core, then 3,000 updates of decay. [All scores](results/weak-play-w32.csv).
+Andrew's idea: spoil the live boards now and then with weak moves, never train on those moves, and let self-play carry on from there. It made the networks worse in every form tried. **With uniformly random landings it hurts, more the oftener it happens, and the gap grows with training.** Width 32, `CAP=340`, seven-piece targets, from random weights. About once every n decisions a board took one to three random non-fatal landings (`WEAK=n` on the `weak-play` branch). Two paired seeds, equal training time on one core, then 3,000 updates of decay. [All scores](results/weak-play-w32.csv).
 
 Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3 (1,024 races), after 30 minutes. Change against no weak play ± race luck.
 
@@ -917,7 +940,21 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **No dependable gain in safety** over 1,000 pieces: top-outs rose on both seeds at 1 in 100, and moved in opposite directions at 1 in 25.
 - **It isn't better on spoiled boards either.** From 1,024 boards spoiled the same way, made by another network ([every game](results/weak-play-spoiled-boards.csv)), the 30-minute networks still lose to `WEAK=0` over 340 pieces: 1,879 ± 248 and 1,830 ± 257 at 1 in 100, 3,432 ± 239 and 2,913 ± 255 at 1 in 25. In the first 50 pieces the four differences are within two standard errors of zero (−61 to +72). So it isn't trading normal play for recovery. Whether the cause is noisier targets, fewer useful decisions or something else is untested.
 - In training, top-outs per 1,000 decisions were 1.1, 3.1 and 11.5, and the average stack height 9.5, 10.0 and 10.9.
-- A gentler version, whose weak moves are plausible mistakes (`SOFT=1`), is running.
+
+**Plausible mistakes hurt too, on both seeds at both rates, so the idea is dropped.** With `SOFT=1` each weak move is the network's own choice after adding noise, on a scale drawn per spoiled board from 30 to 3,000 points. A control (`SOFT=2`) spoils nothing: at the same moments the network plays one to three of its own best landings, still untrained and with the trace cut. Same seeds and the same number of updates as `WEAK=0` (25,000 or 26,000), then 3,000 of decay.
+
+| Unlearned moves | Seed | 340 pieces | Change | Topped out | 1,000 pieces | Change | Topped out |
+|---|---|---:|---:|---:|---:|---:|---:|
+| plausible mistakes, 1 in 100 | 101 | 22,820 | −1,513 ± 150 | 43.6% | 61,770 | −8,012 ± 639 | 50.7% |
+| plausible mistakes, 1 in 100 | 102 | 24,374 | −508 ± 143 | 22.1% | 68,614 | −2,556 ± 714 | 27.4% |
+| plausible mistakes, 1 in 25 | 101 | 22,614 | −1,719 ± 139 | 25.8% | 64,457 | −5,325 ± 597 | 34.6% |
+| plausible mistakes, 1 in 25 | 102 | 15,642 | −9,240 ± 143 | 44.8% | 24,308 | −46,862 ± 726 | 81.8% |
+| own best (control), 1 in 25 | 101 | 24,409 | +75 ± 149 | 27.7% | 68,384 | −1,398 ± 674 | 37.6% |
+
+- **The bad boards do the harm, not the mechanism.** The control is level with `WEAK=0` at 340 pieces. It is about two standard errors behind at 1,000, on one seed; two more are running.
+- **Seed 102 at 1 in 25 fell apart late in its decay.** Its training score dropped from about 5,200 to 4,050 points per 100 pieces over the last 1,000 updates. Before the decay it was 2,354 ± 143 behind at 340 pieces, so it trailed either way.
+- No target depends on what a spoiled board became: `tests/spoil.c` on `weak-play` checks this to the bit and catches a deliberate leak.
+- Why training on bad boards also weakens ordinary play is unknown.
 
 ### An extra convolution, from random weights
 

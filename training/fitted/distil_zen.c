@@ -7,16 +7,17 @@
 // FROZEN=n collects n decisions first and trains only on those, in a new order on each pass. The boards then can't
 // come from the student as it learns. OWN=0 leaves its boards out (half of them); OWN=net.bin takes them from the
 // play of that finished network instead. OWN=0 without FROZEN gives fresh boards from the teacher alone.
-// DUMP=file also writes every landing trained on, as Landing records, for fit.py, and the starting weights to init.bin.
+// DUMP=file also writes every decision trained on, for fit.py, and the starting weights to init.bin.
 // KEEP=1 learns from every landing instead of a random share of the poor ones, so that fit.py can match it.
 #include "../src/zen.c"
-typedef struct __attribute__((packed)) {uint8_t cells[25],flags;int16_t points;uint16_t left;float value;} Landing; // flags: 1 first of its decision, 2 still alive with pieces left
-static void dump(FILE *f,const Board *from,const Board *a,int n,int left,const float *y,const float *w){
- for(int i=0;i<n;i++){
-  Landing x={.flags=!i|(w[i]>0)<<1,.points=a[i].score-from->score,.left=left,.value=y[i]};
-  for(int k=0;k<200;k++)if(a[i].rows[k/10]>>(k%10)&1)x.cells[k/8]|=1<<(k%8);
-  assert(fwrite(&x,sizeof x,1,f)==1);
- }
+// One decision as in frozen_read.c. Labels are rounded to what the file holds, so that fit.py learns from the same ones.
+static void dump(FILE *f,const Board *b,int left,int piece,int n,float *y,const Board *a){
+ uint16_t rows[20],l=left;for(int i=0;i<20;i++)rows[i]=b->rows[i];
+ uint8_t two[2]={piece,n};uint32_t game=0;float top=-INFINITY;
+ for(int i=0;i<n;i++)if(!a[i].finished&&left>1&&y[i]>top)top=y[i];
+ if(!isfinite(top))top=0;
+ assert(fwrite(rows,40,1,f)==1&&fwrite(&l,2,1,f)==1&&fwrite(two,2,1,f)==1&&fwrite(&game,4,1,f)==1&&fwrite(&top,4,1,f)==1);
+ for(int i=0;i<n;i++){_Float16 d=0;if(!a[i].finished&&left>1){d=top-y[i];y[i]=top-(float)d;}assert(fwrite(&d,2,1,f)==1);}
 }
 #ifndef RACE_H
 #define RACE_H CAP
@@ -51,6 +52,7 @@ int main(int argc,char **argv){
   const char *own=getenv("OWN");int frozen=getenv("FROZEN")?atoi(getenv("FROZEN")):0,players=own&&!strcmp(own,"0")?2:4,other=own&&players==4;
  assert(!frozen||own);
  FILE *out=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;int keepAll=getenv("KEEP")!=0;assert(out||!getenv("DUMP"));
+ if(out){uint32_t kind=0;uint64_t many=(uint64_t)steps*Decisions;assert(fwrite("TSF1",4,1,out)==1&&fwrite(&kind,4,1,out)==1&&fwrite(&many,8,1,out)==1);}
  if(out){char path[512];snprintf(path,sizeof path,"%s/init.bin",argv[4]);FILE *f=fopen(path,"wb");assert(f&&fwrite(&s.net,sizeof(Net),1,f)==1&&!fclose(f));}
  if(other){ FILE *f=fopen(own,"rb"); assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF); fclose(f); build(&s.target,&slow); }
  Slot *set=frozen?malloc(frozen*sizeof *set):0; int *order=frozen?malloc(frozen*sizeof *order):0; assert(!frozen||(set&&order));
@@ -70,14 +72,14 @@ int main(int argc,char **argv){
         again=set[order[k]]; z=&again; p=&z->p;
       }
       Board a[MAXC]; float y[200],e[200],w[200];
-      int n=choices(&z->b,nextPiece(p),a),bt=0,bs=0; float ut=-INFINITY,us=-INFINITY,ub=0; double W=0,mean=0; assert(n<=200);
+      int piece=nextPiece(p),n=choices(&z->b,piece,a),bt=0,bs=0; float ut=-INFINITY,us=-INFINITY,ub=0; double W=0,mean=0; assert(n<=200);
+      if(out){ for(int i=0;i<n;i++) y[i]=a[i].finished||z->n<2?0:teach(a+i,z->n-1); if(!store) dump(out,&z->b,z->n,piece,n,y,a); }
       for(int i=0;i<n;i++){
-        float r=.001f*(a[i].score-z->b.score); y[i]=e[i]=w[i]=0;
-        if(!a[i].finished&&z->n>1){ a[i].horizon=z->n-1; y[i]=teach(a+i,z->n-1); if(!store) e[i]=forward(a+i,&s.net,&online,c+i)-y[i]; else if(other&&z->by>=2) e[i]=forward(a+i,&s.target,&slow,c+i)-y[i]; w[i]=1; }
+        float r=.001f*(a[i].score-z->b.score); if(!out) y[i]=0; e[i]=w[i]=0;
+        if(!a[i].finished&&z->n>1){ a[i].horizon=z->n-1; if(!out) y[i]=teach(a+i,z->n-1); if(!store) e[i]=forward(a+i,&s.net,&online,c+i)-y[i]; else if(other&&z->by>=2) e[i]=forward(a+i,&s.target,&slow,c+i)-y[i]; w[i]=1; }
         float u=r+y[i]; if(u>ut){ ut=u; bt=i; } if(u+e[i]>us){ us=u+e[i]; bs=i; ub=u; }
       }
       if(!store){
-      if(out) dump(out,&z->b,a,n,z->n-1,y,w);
       for(int i=0;i<n;i++) if(w[i]>0){ w[i]=.05f+expf((.001f*(a[i].score-z->b.score)+y[i]-ut)/.3f); W+=w[i]; mean+=w[i]*e[i]; }
       if(W>0){ mean/=W; ll+=mean*mean; for(int i=0;i<n;i++) if(w[i]>0){
         float d=e[i]-mean,keep=w[i]>.25f||keepAll?1:w[i]/.25f; lc+=w[i]/W*d*d;

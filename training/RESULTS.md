@@ -132,16 +132,22 @@ A points network (`points-500`, the CAP 500 network with the most points per pie
 
 Points and lifetime trade smoothly: with this brake, Tetrises are the first thing to go. From 1.2 times upward each step costs more lifetime than it gains in points. This is one way of combining two networks that never trained together, so it shows what is possible now, not the best possible trade.
 
-**Training the two together does much better.** [both.c](src/both.c) has one network with two outputs, discounted points and the risk of dying, and picks the most points less PRICE times risk. Each started from a survivor (0.99 from safe, seed 1) and trained for about 25 minutes, one seed per price. 4 million pieces a row. [Data](results/both.csv).
+**Training the two together does much better.** [both.c](src/both.c) has one network with two outputs, discounted points and the risk of dying, and picks the most points less PRICE times risk. Each started from a survivor (0.99 from safe, seed 1) and trained for about 25 minutes, one seed per price. [Data](results/both.csv).
 
-| Price on dying | Points per piece | Deaths | Pieces per life | 95% interval | Lines as Tetrises |
-|---:|---:|---:|---:|---:|---:|
-| 1e6 | 63.9 | 108 | 37,000 | 31,000–45,000 | 43% |
-| 3e6 | 61.5 | 54 | 74,000 | 57,000–99,000 | 41% |
-| 1e7 | 59.1 | 30 | 133,000 | 93,000–198,000 | 39% |
-| 3e7 | 53.7 | 18 | 222,000 | 141,000–375,000 | 33% |
+| Price on dying | Points per piece | Pieces played | Deaths | Pieces per life | 95% interval | Lines as Tetrises |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1e6 | 63.9 | 4M | 108 | 37,000 | 31,000–45,000 | 43.4% |
+| 3e6 | 61.5 | 4M | 54 | 74,000 | 57,000–99,000 | 41.1% |
+| 1e7 | 59.1 | 4M | 30 | 133,000 | 93,000–198,000 | 38.7% |
+| 3e7 | 53.7 | 4M | 18 | 222,000 | 141,000–375,000 | 33.2% |
+| 1e8 | 47.2 | 40M | 74 | 541,000 | 431,000–688,000 | 26.2% |
+| 3e8 | 40.0 | 40M | 53 | 755,000 | 577,000–1,008,000 | 18.3% |
+| 1e9 | 23.0 | 40M | 9 | 4,444,000 | 2,341,000–9,720,000 | 1.4% |
+| 3e9 | 18.6 | 40M | 5 | 8,000,000 | 3,428,000–24,638,000 | 0.1% |
 
-At a price of 3e7 it scores more than the brake at 3 times (53.7 against 45.7) and lives about 8 times as long. Ten times the price costs 7–13% of the points here, for 3 to 4 times the life. None is near safe yet, and higher prices are still to be tried.
+At a price of 3e7 it scores more than the brake at 3 times (53.7 against 45.7) and lives about 8 times as long. Up to a price of 3e8, lifetime rises 20-fold and more than a third of the points go; Tetrises fade but don't vanish. Between 3e8 and 1e9 they nearly do, from 18% of lines to 1.4%, and points fall from 40 to 23. At 3e9 it plays almost like a pure survivor. No row meets the safe rule.
+
+**These networks underprice dying.** Judged by its own aim, points per piece less price times deaths per piece, no network from 1e6 to 1e9 is the best one for its own price: one trained at 3 to about 30 times that price does better (at 1e6, the 1e7 network makes 51.6 against 36.9). So these points aren't the best possible trade. Better risk estimates, longer training or search on risky boards could all move them out.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
@@ -974,7 +980,8 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **Undecided at equal time.** The deeper mean is 126 ± 45 points lower after 1 hour and 91 ± 43 higher after 2.
 - **The machine slowed during the second hour,** and the deeper runs took more of the slow stretch. An update with the extra convolution costs 2.7–2.8 times as much. Counting decay, the 2-hour deeper copies therefore had about 4% less computing than the row-and-column ones, not the 13% more that their seconds suggest. The slowdown also inflates both times per move at 2 hours.
 - **Still undecided at matched cost.** At 5,400 updates, matched to the 2-hour control without counting decay, the deeper mean is 297 ± 44 higher. Every ± here covers race luck only. One seed gained 408 from 800 more updates and the other 4, so the two now differ by 434, and a two-seed mean can't settle a gap of this size. On blocks 0–3 the better one beats run 1 of the generator by 189 ± 172, paired, and the other trails it by 336 ± 185.
-- **Ahead per update.** Averaged over the two seeds, its training score is higher at equal updates in every 400-update stretch up to 5,200 updates, by 260–790 points per 100 pieces before 2,400 and 125–180 after 2,400. Nine of the 108 points on the 50-update curve go the other way. This compares networks before decay.
+- **Rule for the next two seeds, fixed before they start (22 December, 06:15 UTC).** Four seeds a side, blocks 0–31: deeper at 5,400 + 1,000 updates against row-and-column at about 15,100 + 1,000. Deeper earns its place if its mean over seeds leads by at least two standard errors, where the standard error is √(s²/4 + s′²/4) from the spread of the four seed scores on each side. The two seeds above count among the four.
+- **Ahead per update.** Averaged over the two seeds, its training score is higher at equal updates in every 400-update stretch up to 5,200 updates, by 260–790 points per 100 pieces up to 2,400 and 125–180 after that. Nine of the 108 points on the 50-update curve go the other way. This compares networks before decay.
 - **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
 
 ### Network size in the row-and-column shape

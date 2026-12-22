@@ -11,7 +11,7 @@ int main(){
   collect();int own=0;double mean=0;
   for(int i=0;i<N;i++){
    int j=(first+i)%Streams;Board b=buf[i].b,a=move(b,nextPiece(&rng[j]),b.horizon-1);
-   assert(buf[i].slot==j);mean+=buf[i].w;
+   assert(buf[i].slot==j);mean+=buf[i].weight;
    Board nb=i+Streams<N?buf[i+Streams].b:live[j];int clock=i+Streams<N?nb.horizon:phase[j];
    int over=a.finished||b.horizon==1;
    if(j<Ordinary){
@@ -30,7 +30,7 @@ int main(){
   assert(train_deaths-counted==own);deaths+=own;
   if(iter>=300){
    weight+=mean/N/100;
-   float in=0,out=0;for(int i=0;i<N;i++)*(isHard(buf+i)?&in:&out)=buf[i].w;
+   float in=0,out=0;for(int i=0;i<N;i++)*(isHard(buf+i)?&in:&out)=buf[i].weight;
    if(iter==399)printf("hard share %.3f of ordinary play, %.3f of training; weights %.3f and %.3f\n",hard.ordinary,hard.training,in,out),assert(fabs(in-want/(want*hard.training+(1-hard.training)*pow((1-(double)HARDLEFT/CAP)/(1-(double)HARDLEFT/CAP*Ordinary/Streams-(double)HARD/Streams),CORRECT)))<.05);
   }
  }

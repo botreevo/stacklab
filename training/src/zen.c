@@ -156,9 +156,9 @@ static Board move(Board b,int piece,int future){
 #endif
  return cand[best];
 }
-typedef struct {Board b; float y,alive;
+typedef struct {Board b; float y,alive,weight; // weight: only both.c and HARD use it
 #if HARD
- float w;int slot,close;
+ int slot,close;
 #endif
 } Example;
 static Example buf[N];
@@ -235,7 +235,7 @@ static void weigh(void){
  hard.ordinary+=.01f*(p-hard.ordinary);hard.training+=.01f*(q-hard.training);
  p=hard.ordinary;q=hard.training;
  float in=q>0?powf(p/q,CORRECT):1,out=q<1?powf((1-p)/(1-q),CORRECT):1,mean=q*in+(1-q)*out;
- for(int i=0;i<N;i++)buf[i].w=(isHard(buf+i)?in:out)/mean;
+ for(int i=0;i<N;i++)buf[i].weight=(isHard(buf+i)?in:out)/mean;
 }
 #endif
 static void collect(void){
@@ -347,7 +347,7 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
    for(int j=i;j<i+MINI;j++){
     Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);float y=evaluate(&b,&s.net,&online,&c);
 #if HARD
-    backBoth(&c,e->w*(y-e->y),e->w*SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,&c)))-e->alive),&g,&dt,&b);
+    backBoth(&c,e->weight*(y-e->y),e->weight*SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,&c)))-e->alive),&g,&dt,&b);
 #else
     back(&c,y-e->y,e->alive,&g,&dt,&b);
 #endif

@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 10:58. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
+Updated 22 Dec, 11:06. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
 
 ## Running
 
@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo1 | The 1,000-piece confirmation, five players fixed in PLAN.md, on blocks 116–131, about 11:45 | 3,000, 100, 340 and 10,000 on development blocks. Then rows only against rows and columns | to come |
 | Turbo2 | Overnight: constant and falling rates to 54,000 updates, 2 seeds each, with slow averages. Its machine was stopped 09:56–10:56; everything resumed from its saves. At 1 hour, 4 seeds, falling is 0.38 ± 0.36 points of max ahead: not established | Constant averages at 27,800 about 12:00, falling about 16:15, finished 21:30–23:00. Then perhaps one seed on to about 13 core-hours, to compare with the 5 times network at equal computing | about 23:00 |
 | Turbo3 | Self-play from the fit to our two best networks averaged. At 10,000 pieces, networks planning 500 ahead lead the student by 3.45 ± 1.56 points of max on fresh games (67.4% against 63.9%). Block 0 with the pruner fix, about 11:30 | The best of the self-play against the student with search. A horizon of 1,000 | after 14:00 |
-| Turbo6 | The network with 5 times the arithmetic, second seed. At 7,200 updates it leads by 1.08 points of max at equal updates over both seeds, and it is level with today's four-hour network for 50–75% more computing | 15,000 about 11:30–12:00, 26,800 about 14:00–15:00 | after 15:00 |
+| Turbo6 | The network with 5 times the arithmetic, second seed. The first seed at 15,000 updates scores 67.2% of max without search, 1.1–1.5 points ahead at equal updates, for about 3 times the computing. Beside it, estimating very long lives from how play moves between regions of boards, by height, by height and holes, or by predicted risk (Andrew's idea), checked against lifetimes played directly | 15,000 about 11:30–12:00, 26,800 about 14:00–15:00 | after 15:00 |
 | Turbo4 | Tetris-only at a value of 500,000: 1.0 million Tetrises a life with search on risky boards (392,000–3.7 million) and 446,000 without (235,000–975,000), on the same 100M fresh pieces, at a 40.1% Tetris rate. 300M more with search, about 11:15 | Tetris players trained against the game mode's adversary at four strengths, for the multipliers. Then Turbo10's best endless player, confirmed | times to come |
 | Turbo5 | The 5 times network against today's with search on both sides, at about 1.6 and 5 ms a move, about 12:00–13:00. At equal evaluations and equal time | Turbo2's 27,800-update running averages with search, against the confirmed from-scratch player. The largest network's pruner for Turbo9, if wanted. Two paused control seeds | after 13:00 |
 | Turbo8 | 500 decisions an update at 64 boards about 11:15, mirroring (Andrew's idea) seed 1 about 11:40, and shapes for about 250 and 1,000 weights. 32 boards are no better than 64 | Mirroring seed 2, 2,000 decisions, trace length | times to come |

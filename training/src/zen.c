@@ -1,5 +1,22 @@
 #include "net.h"
-enum {Streams=64, N=1000};
+// Decisions per update, boards per optimiser step, and the share of each target carried back from the next
+// decision. The trace also ends at the update's edge, after about BATCH/64 decisions of a board.
+#ifndef BATCH
+#define BATCH 1000
+#endif
+#ifndef MINI
+#define MINI 100
+#endif
+#ifndef TRACE
+#define TRACE .875f
+#endif
+// MIRROR=1 fits each board, or its mirror image on a coin toss, to the same target. Play and targets
+// see boards as they are, so it works with DELTA.
+#ifndef MIRROR
+#define MIRROR 0
+#endif
+enum {Streams=64, N=BATCH};
+_Static_assert(N%MINI==0&&N>Streams,"BATCH must be a multiple of MINI and exceed the 64 boards");
 #include <time.h>
 static double now(void){struct timespec t;assert(!clock_gettime(CLOCK_MONOTONIC,&t));return t.tv_sec+1e-9*t.tv_nsec;}
 #if SYM!=0 && SYM!=2 && SYM!=4 && SYM!=5
@@ -82,7 +99,7 @@ static long long train_deaths,empty_visits;
 static int points,quads,heights;
 // EXPECT=1 averages each one-step backup over all seven next pieces instead of using the one drawn,
 // about seven times the move choices per update. The trace carries those averaged corrections:
-// target_i = E[backup_i] + 7/8 * (target_k - value_k), k the same slot's next decision.
+// target_i = E[backup_i] + TRACE * (target_k - value_k), k the same slot's next decision.
 #ifndef EXPECT
 #define EXPECT 0
 #endif
@@ -103,7 +120,7 @@ static void averagedTargets(const int *death){
   int left=buf[i].b.horizon-1,k=i+Streams;
   float p,y=expected(buf[i].b,&p);
   toss();V[i]=forecast(buf[i].b,left+1,&P[i])*.001f;
-  if(!death[i]&&left&&k<N){y+=.875f*(buf[k].y-V[k]);p+=.875f*(buf[k].alive-P[k]);}
+  if(!death[i]&&left&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
   buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
   assert(isfinite(y));
  }
@@ -144,8 +161,8 @@ static void collect(void){
    toss();float v=forecast(next,left,&p)*.001f;
    if(k<N){
     assert(next.horizon==left);
-    v=.125f*v+.875f*buf[k].y;
-    p=.125f*p+.875f*buf[k].alive;
+    v=(1-TRACE)*v+TRACE*buf[k].y;
+    p=(1-TRACE)*p+TRACE*buf[k].alive;
    }
    y+=v;
   }
@@ -159,10 +176,10 @@ static void train(void){
   for(int i=0;i<N;i++){
     int k=i+(int)(uniform(&shuffle)*(N-i));Example tmp=buf[i];buf[i]=buf[k];buf[k]=tmp;
   }
-  for(int i=0;i<N;i+=100){
+  for(int i=0;i<N;i+=MINI){
    Table dt={0};Net g={0};
-   for(int j=i;j<i+100;j++){
-    Example *e=buf+j;Cache c;Board b=e->b;toss();float y=evaluate(&b,&s.net,&online,&c);
+   for(int j=i;j<i+MINI;j++){
+    Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);float y=evaluate(&b,&s.net,&online,&c);
     back(&c,y-e->y,e->alive,&g,&dt,&b);
    }
    kernelGradient(&g,&dt);update(&g);

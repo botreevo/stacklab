@@ -71,7 +71,10 @@ def load(name, length):
     return out
 # Races already in results/, checked to be these players: the 1,000-piece ones repeat exactly for the student.
 TAKE = [('long-races.csv', dict(player=p), n) for p, n in (('generator-greedy', '27K greedy'), ('generator-adaptive-0.01', '27K adaptive .01'),
-        ('student-greedy', 'student greedy'))]  # not the Zen searches there: played before 00101f7, their pruner was told one line was left
+        ('student-greedy', 'student greedy'))]
+# The searches at 10,000 pieces, played after 00101f7: before it a Zen network's pruner was told one line was left in long races.
+TAKE += [('long-races.csv', dict(player=p, race_pieces='10000'), n) for p, n in (('student-adaptive-0.01', 'student dial .01'),
+         ('horizon-500-seed1-adaptive-0.01', 'student h500 s1 dial .01'), ('horizon-500-seed2-adaptive-0.01', 'student h500 s2 dial .01'))]
 TAKE += [('student-horizon-500.csv', dict(horizon='500', seed=str(s), updates='20596', planning_horizon='500'), f'student h500 s{s} greedy') for s in (1, 2)]
 def take():
     for file, want, name in TAKE:

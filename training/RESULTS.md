@@ -2273,21 +2273,27 @@ Five times minus today's, points of max, paired by race:
 
 #### The finished 5x average, inside a search
 
-**With search at equal time per move, five times the arithmetic is level with the best player, though it leads by 0.99 ± 0.15 points without search.** The larger network is seed 642556484's average over about 1,000 updates at 26,800. It races the best player's network, `onephase-2469936583-27800-avg1000`, on blocks 0–7, 2,048 races each, the same pieces. Both keep a right well. Differences are paired, in points of max, and ± is race luck only.
+**With search at equal time per move, five times the arithmetic is level with the best player on both seeds, −0.15 ± 0.19 points of max on average, though each leads by about 1 point without search.** The larger networks are both seeds' averages over about 1,000 updates at 26,800. They race the best player's network, `onephase-2469936583-27800-avg1000`, on blocks 0–7, 2,048 races each, the same pieces. All keep a right well. Differences are paired, in points of max, and ± is race luck only.
 
 | Player | Price | Time against the best player | % of max | Topped out | Tetris rate | Over the best player |
 |---|---:|---:|---:|---:|---:|---:|
 | Best player | .001 | 1 (about 1.9 ms) | 74.28 ± 0.19 | 3.5% | 73.0% | |
-| Five times | .00045 | 0.98 ± 0.02 | 74.09 ± 0.20 | 5.0% | 73.1% | −0.19 ± 0.22 |
+| Five times, 642556484 | .00045 | 0.98 ± 0.02 | 74.09 ± 0.20 | 5.0% | 73.1% | −0.19 ± 0.22 |
+| Five times, 1103189712 | .00045 | 0.93 ± 0.04 | 74.16 ± 0.19 | 4.2% | 73.0% | −0.12 ± 0.22 |
 | Best player's network, longer | .0002 | 2.75 ± 0.05 (about 5.3 ms) | 74.58 ± 0.18 | 4.2% | 73.3% | +0.30 ± 0.20 |
-| Five times, longer | .00013 | 2.47 ± 0.05 (about 4.7 ms) | 74.55 ± 0.19 | 4.5% | 73.5% | +0.27 ± 0.21 |
+| Five times, 642556484, longer | .00013 | 2.47 ± 0.05 (about 4.7 ms) | 74.55 ± 0.19 | 4.5% | 73.5% | +0.27 ± 0.21 |
+| Five times, 1103189712, longer | .00013 | 2.40 ± 0.12 | 74.65 ± 0.17 | 4.5% | 73.4% | +0.37 ± 0.20 |
 
-- **At the longer setting the two differ by −0.03 ± 0.21,** with the larger network taking 10% less time.
-- **A gain of 0.4 or more at equal time isn't likely, but these races don't rule out 0.2 to 0.3.** That is about five times the training cost, on one seed of each.
+- **At the longer setting the larger networks are level with the best player's network too,** by −0.03 ± 0.21 and +0.08 ± 0.20, taking 10–16% less time.
+- **A gain of 0.4 or more at equal time isn't likely, but these races don't rule out 0.2 to 0.3.** That is about five times the training cost. Both comparisons share the one best network, so its luck is in both.
 - **Thinking 2.5 to 2.75 times as long adds about 0.3 points to either player,** neither clearly.
-- **Pruner and tables.** Both players use `five-642556484-8200-medium.net`. The larger network's table is its [7,200 copy's](models/adaptive/five-642556484-8200-three-ahead.txt), and the best player's is `run1-three-ahead.txt`. Neither was refitted to the averages, so either might gain a little.
-- **Time** is from 40 rounds of short alternating turns on one core of a quiet machine. The .00045 price was chosen from time alone, before its races.
+- **Pruner and tables.** Both players use `five-642556484-8200-medium.net`. The larger networks' table is the first seed's [7,200 copy's](models/adaptive/five-642556484-8200-three-ahead.txt), and the best player's is `run1-three-ahead.txt`. Neither was refitted to the averages, so either might gain a little. On held-out boards the pruner loses 5.3% and 5.4% of the two larger networks' best replies.
+- **Time** is from 40 rounds of short alternating turns on one core, the first seed's on a quiet machine and the second's with two or three other cores busy. The .00045 price was chosen from time alone, before its races.
 - [Summary](results/five/averages-search.csv), [every race](results/five/averages-search-races.csv).
+
+#### The two 5x networks averaged
+
+**Averaging the two networks' values scores 70.0% ± 0.11 of max without search, 1.01 ± 0.12 points above the mean of the two,** and topped out in 9.0% of 8,192 races (blocks 0–31). Both keep a right well, so a plain average works. It takes twice the time per move, so its use is as a teacher. [Every race](results/five/pair-races.csv).
 
 ## Tuning the from-scratch recipe
 

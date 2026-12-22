@@ -2484,9 +2484,9 @@ Paired by race, mean of the two seeds, ± race luck:
 - **Average against decayed finish, equal updates.** The comparison named before any score was the 3,000-update average at 54,000: +0.92 ± 0.10. The 1,000-update one leads by 0.56 ± 0.10 at 27,800 and 0.74 ± 0.09 at 54,000.
 - **Twice the training:** +0.88 ± 0.11 for the 1,000-update average, +1.02 ± 0.09 for the 3,000. The networks were still improving.
 - **The averaging length hardly matters.** At 27,800 the three are within 0.1 of each other. At 54,000 the longest is ahead by 0.18 over the 1,000 one, too little to call on two seeds.
-- **The seeds stay 1.6 to 2.0 apart** at every stage. The [well side](#a-right-well-causes-a-higher-score) probably explains part of it.
+- **The seeds stay 1.5 to 2.0 apart** in every row. The [well side](#a-right-well-causes-a-higher-score) probably explains part of it.
 - **How.** An average moves towards the playing network every 40 updates and is never used for play or training. These began from the network at 22,800 updates, so at 27,800 the longest still had 19% of its weight there.
-- Development races only. The machine ran at about half to two thirds of its usual speed, so compare updates rather than hours with other runs.
+- Development races only. Updates took 0.63 s on average over the 54,000, and machine speeds vary, so compare updates rather than hours with other runs.
 
 [Scores](results/averages/summary.csv), [races](results/averages/races.csv).
 

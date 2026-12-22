@@ -1,6 +1,7 @@
 # Fit the adaptive search (src/adaptive.h) on positions from src/searchrecord.c, and replay stopping rules on them.
 # usage: adaptive.py records.csv [...]; writes adaptive.txt. Games are split into fitting and testing halves.
-import numpy as np,sys,csv
+import numpy as np,sys,csv,os
+PASS,EVAL=map(float,os.environ.get('COST','8.53,1.58').split(',')) # us for a pruner pass, with the first look at its board, and for a value
 def load(fs):
     P=[]
     for k,f in enumerate(fs):
@@ -14,7 +15,7 @@ def col(c,fill):
     for i,p in enumerate(P):x[i,:n[i]]=p[1][:,c]
     return x
 v=np.stack([col(7,np.nan),col(8,np.nan),col(11,np.nan)]);ref=col(14,np.nan)
-cost=np.stack([8.53*col(10,0)+1.58*col(9,0),8.53*col(13,0)+1.58*col(12,0)]);ROOT=59.7
+cost=np.stack([PASS*col(10,0)+EVAL*col(9,0),PASS*col(13,0)+EVAL*col(12,0)]);ROOT=59.7
 have=~np.isnan(v[0]);full=~np.isnan(v[2]);best=np.nanmax(ref,1)
 fit=game%2==0;test=~fit
 if __name__=='__main__':print(N,'positions',len(set(game)),'games; mean cost per candidate one ahead %.0f us, two ahead %.0f us'%(cost[0][have].mean(),cost[1][full].mean()))

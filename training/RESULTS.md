@@ -1,6 +1,6 @@
 # Experiment record
 
-The primary metrics are points per piece and total points in a race of fixed length. Some older tables give points per 100 pieces. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
+The primary metric is the percentage of the maximum possible score, 120 points for every piece in the race, including races that topped out early. Results before 22 December 2026, 10:00 UTC, are in points or points per piece. Some older tables give points per 100 pieces. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
 
 ## Best player at 340 pieces, confirmed
 
@@ -301,7 +301,13 @@ The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Di
 | 150,000 | 46% | 130,000 (110,000–160,000) | 2,900,000 | 670,000 (480,000–940,000) | 15,000,000 |
 | 500,000 | 40% | 240,000 (180,000–320,000) | 6,000,000 | 1,100,000 (660,000–1,900,000) | 28,000,000 |
 
-Now a higher V gives more Tetrises per life all the way up, for only a few points of Tetris share. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on 100 million fresh pieces decides what stands.
+Now a higher V gives more Tetrises per life all the way up, for only a few points of Tetris share. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on fresh pieces (streams 4001 on) decides what stands:
+
+| Play | Pieces | Deaths | Pieces per life (95%) | Tetrises per life (95%) | Lines as Tetrises | Score | Time per move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Greedy | 100M | 9 | 11,000,000 (5,900,000–24,000,000) | 450,000 (230,000–980,000) | 40.1% | 49.5% of max | 49 µs |
+
+The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. [Data](results/tetris-rc.csv). Look-ahead is running.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
@@ -469,6 +475,24 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
   At 0.001 it takes about 1.4 times S's time, and it missed the 150 points set beforehand as the bar for more races. The pruner isn't the cause: at best 3, pruned minus unpruned is +9 ± 62. [Every race](results/average-search.csv).
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
+
+### The student's own three-ahead table, development races
+
+**A three-ahead table fitted on the student is no clear improvement over the generator's.** It was fitted on 29,446 positions from the student's own search play. Blocks 0–7, 2,048 races each, the same pieces throughout. Percentages are of the maximum possible score, 40,800.
+
+| player | points | % of max | Tetris rate | topped out | network evaluations a move | over the generator's table at 0.001 |
+|---|---:|---:|---:|---:|---:|---:|
+| own table, 0.002 | 29,928 ± 76 | 73.35% ± 0.19 | 72.0% | 4.7% | 373 | |
+| own table, 0.001 | 29,960 ± 76 | 73.43% ± 0.19 | 72.0% | 4.7% | 619 | −45 ± 63 |
+| own table, 0.0005 | 30,109 ± 77 | 73.80% ± 0.19 | 72.5% | 4.7% | 969 | +104 ± 66 |
+| generator's table, 0.001 (the record's settings) | 30,005 ± 72 | 73.54% ± 0.18 | 72.0% | 3.9% | 838 | |
+| own two-ahead table, 0.002 | 29,921 ± 75 | 73.33% ± 0.18 | 72.0% | 4.3% | 276 | |
+
+- **Prices don't match between tables.** At equal prices the student's table looks less far and costs 25% fewer evaluations; at 0.0005 it costs 16% more than the record's settings. The two tables lie on about the same line of score against effort.
+- **A full third piece finds little:** 0.38 points a move (0.3% of max over a race) beyond the two-ahead choice, by the network's own values.
+- 0.0005 is the best of three tried, so its lead is flattered. It has not been confirmed.
+
+[Table](models/adaptive/student-three-ahead.txt), [every race](results/student-three-ahead-races.csv).
 
 ## Fitting to frozen sets of decisions, pilot
 
@@ -757,7 +781,7 @@ A network that scores every placement of all seven pieces in one pass over a boa
 
 **Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
 
-**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,240 ± 198 points with best 3 to 80%, over 512 paired races, and still 444 ± 184 to 95%. The other seed of that shape loses nothing measurable (+8 ± 170 to 80%).
+**Check it before using it with another network.** `prunescreen` shows trouble in a minute, without races: on held-out boards of a network with [five times the arithmetic](#five-times-the-arithmetic-from-random-weights), this shape of pruner fitted to today's network loses the best reply 22% of the time at 80%, against 5% for one fitted to its own values. In races the borrowed one costs that network 1,268 ± 193 points and its own 174 ± 163 (best 3, 512 races). Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,240 ± 198 points with best 3 to 80%, over 512 paired races, and still 444 ± 184 to 95%. The other seed of that shape loses nothing measurable (+8 ± 170 to 80%).
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
 
@@ -804,6 +828,30 @@ build-prune/prunescreen pruner.net held-out.bin
 make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DSEARCH=3" BUILD=build-prune build-prune/race
 PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-gen11900.weights > races.csv
 ```
+
+## Is the student wrong about the boards search asks for?
+
+**Not in any way found here.** Andrew noticed that endless survivors never practise on the boards that kill them. At 340 pieces the networks learn from greedy play, but the best player uses them inside a search, so it could be asking about boards they never learned. 9,482 boards from 628 games were each played on, with fresh pieces, twice by the searching player (the student, adaptive 0.002, two ahead) and four times by the greedy one.
+
+Average result minus the student's value, ± clustered by game:
+
+| boards | played on by | under 20 pieces left | 20–59 | 60–159 | 160 or more |
+|---|---|---:|---:|---:|---:|
+| the greedy player's own | greedy | +29 ± 32 | +80 ± 35 | +26 ± 40 | −95 ± 52 |
+| the searching player's own | greedy | +70 ± 30 | +15 ± 33 | +79 ± 37 | +16 ± 51 |
+| best replies its search relied on | greedy | +19 ± 33 | +84 ± 34 | −20 ± 42 | −96 ± 57 |
+| any board its search valued | greedy | +40 ± 34 | +71 ± 37 | +22 ± 41 | −13 ± 56 |
+| the greedy player's own | searching | +133 ± 41 | +259 ± 52 | +754 ± 49 | +1,755 ± 61 |
+| the searching player's own | searching | +141 ± 40 | +410 ± 46 | +725 ± 48 | +1,775 ± 60 |
+| best replies its search relied on | searching | −28 ± 47 | +331 ± 51 | +739 ± 54 | +1,848 ± 59 |
+| any board its search valued | searching | +69 ± 41 | +374 ± 50 | +755 ± 52 | +1,759 ± 67 |
+
+- **It predicts greedy play, and does so to within about 100 points on boards search visits** as well as on its own.
+- **The searching player beats every prediction, by about the same amount for all boards with the same pieces left.** A shift like that can't change a choice. No trend with stack height was found either, where the groups are large enough to tell (within about 100 points from 5 to 13 rows).
+- **One possible exception, near the end.** With under 20 pieces left, the best replies come out 146 ± 62 worse for the searching player than the greedy player's boards do. That's one of twelve such comparisons, and greedy play from the same boards shows −9 ± 46.
+- **What it can't see.** Errors that vary from board to board could still have a spread of up to about 340 points on search's boards (95% limit), because one game's luck is about 1,800. Choices can turn on tens of points. A correction by height, holes, pieces left and value, learned on some games and tested on others, didn't clearly help (squared error down 29,000 ± 38,000 of about 3.1 million).
+
+[Every board](results/value-check-student.csv). `make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 build/trueworth`, run it like the adaptive player with a seed, seconds and a network, then `tools/trueworth.py samples.csv`.
 
 ## Adaptive search: one effort dial
 
@@ -1149,6 +1197,20 @@ They are worth much less to a player that searches. The student's best players, 
 
 `ENDINGS=file,19` makes `race` value boards with up to 19 pieces left by the pair ([`src/ending.h`](src/ending.h)), and `ENDINGS=file,19,1` by the first of each pair. `fitted/export.py` writes the file. [Every race](results/fitted/endings/search-races.csv).
 
+## Fitted values: copying the average of our two best networks
+
+**Today's shape, fitted for 27 minutes to the average of the student and the 27K network, scores 27,327 with no self-play. A network more than twice its size does no better.** The student itself began from a fit to the 27K network alone, at 26,256. Fresh boards, 40,000 steps of 64 decisions, one core, one seed each. Greedy, 340 pieces, blocks 0–3 (1,024 paired races). [Every race](results/fitted-average.csv).
+
+| Player | Weights | Time | Points | Topped out | Against the teacher | Against the student |
+|---|---:|---:|---:|---:|---:|---:|
+| Teacher: the average, played directly | | | 27,992 | 7.1% | | +469 ± 170 |
+| 16/24/16/64, today's shape | 51,898 | 27 min | 27,327 ± 133 | 8.1% | −666 ± 154 | −197 ± 171 |
+| 24/36/24/96 | 115,670 | 69 min | 27,384 ± 133 | 6.3% | −609 ± 159 | −140 ± 168 |
+
+- **Size isn't what holds the copy back at this length of fit.** The larger is +57 ± 161 over the smaller, and their errors matched at every step count. Both were still improving when the learning rate ran out, so longer fits could still separate them.
+- Self-play continues from today's shape only: the larger needed a lead of 150, set before its score was seen.
+- Built with `make distil-average`.
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |
@@ -1487,16 +1549,15 @@ Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,17
 | Seed 642556484 | 26,644 ± 52 | 2.4 | 25,937 | +708 ± 67 |
 | Seed 1103189712 | 26,512 ± 51 | 3.0 | 25,984 | +528 ± 63 |
 
-**After 7,200 + 1,000 updates, first seed: 27,121 ± 50, topping out in 17.4% of races.**
+**After 7,200 + 1,000 updates both seeds are ahead of today's network at equal updates, by 441 on average.** Each is paired with today's network of the same seed:
 
-| Today's network | Updates | Core-hours | Five times (6.4 core-hours) minus it, seed 642556484 | Seed 1103189712 |
-|---|---:|---:|---:|---:|
-| Equal updates | 7,200 + 1,000 | 1.2 | +536 ± 65 | +372 ± 64 |
-| 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | +159 ± 61 | +312 ± 63 |
-| 4 hours | 26,800 + 1,000 | 4.2 | −91 ± 61 | +98 ± 62 |
+| Five times the arithmetic | Score | Core-hours | Equal updates (1.2 core-hours) | 2 hours (2.2) | 4 hours (4.2) |
+|---|---:|---:|---:|---:|---:|
+| Seed 642556484 | 27,121 ± 50 | 6.4 | +536 ± 65 | +159 ± 61 | −91 ± 61 |
+| Seed 1103189712 | 27,095 ± 49 | 7.4 | +345 ± 64 | +286 ± 62 | +72 ± 62 |
 
-- **Still ahead at equal updates, by 454 on average,** one seed against two.
-- **Not ahead for its cost.** It's level with the 4-hour copies, which had two thirds of the core-hours. There's no copy of today's network at 6.4 core-hours to compare with. About five minutes of the training shared the machine with another job.
+- **The lead at equal updates hasn't grown:** it was 618 on average at 2,400 + 1,000. The 15,000 and 26,800 copies show whether it lasts.
+- **Not ahead for its cost.** The two average 27,108, and the two 4-hour copies of today's network 27,118 with about 60% of the core-hours. There's no copy of today's network at 6.4 core-hours to compare with. Both seeds shared their machine with another job for a few minutes, which adds to their core-hours.
 
 The first seed's 2,400 copy against today's network at each length:
 
@@ -1510,7 +1571,68 @@ The first seed's 2,400 copy against today's network at each length:
 - **Behind at equal core-hours,** by about 240 for the first seed against the 2-hour copies. The second, at 3.0 core-hours, is 297 and 449 behind them. The machines differ, and four threads waste some of their time.
 - **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
 
-Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. Updates of the second seed slowed from 0.70 s to 0.84 s by update 2,200, as the network learned to survive.
+Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. The second seed's updates took 0.74 s early on, 0.82–0.85 s from 2,000 to 5,200, and 0.59–0.67 s after that. The machine's speed varies, so that range is as near as this gets to a settled cost.
+
+## Tuning the from-scratch recipe
+
+The row-and-column network from random weights, seven-piece targets, one core, a constant learning rate and then a copy finished with 1,000 updates of decay. Greedy 340-piece races on blocks 0–31, 8,192 a network, same training seeds and same pieces in every arm. No seeds were picked or dropped. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. [Races](results/tune/races.csv); the 0.0005 row at 7,200 updates on seeds 642556484 and 1103189712 is `control`, mark 3600, in [the runs for hours](results/deep/races.csv).
+
+### Learning rate
+
+**0.0005 stays.** After about an hour it is ahead of 0.00025 on all four seeds, by 0.69 ± 0.17 points (standard error over seeds; 281 ± 71 raw), and ahead of 0.001 on both of two.
+
+After 7,200 + 1,000 updates, about an hour. ± covers race luck only:
+
+| seed | 0.0005 | 0.00025, against it | 0.001, against it |
+|---|---:|---:|---:|
+| 642556484 | 65.2% (26,585) | −0.43 ± 0.16 | −1.38 ± 0.16 |
+| 1103189712 | 65.6% (26,749) | −0.58 ± 0.16 | −0.89 ± 0.16 |
+| 3626284108 | 65.5% (26,716) | −0.54 ± 0.15 | |
+| 1285976916 | 65.9% (26,905) | −1.20 ± 0.16 | |
+
+After 2,400 + 1,000 updates the order was different, so short runs can't pick a rate:
+
+| seed | 0.0005 | 0.00025, against it | 0.001, against it | 0.002, against it |
+|---|---:|---:|---:|---:|
+| 642556484 | 63.6% (25,937) | −1.16 ± 0.17 | +0.41 ± 0.15 | −1.29 ± 0.17 |
+| 1103189712 | 63.7% (25,984) | −5.16 ± 0.16 | −0.81 ± 0.16 | −6.40 ± 0.16 |
+
+- The lower rate closed most of its gap between the two marks. Whether it passes 0.0005 in a longer run is untested.
+- These compare constant rates only. [A falling one](#a-rate-that-falls-from-the-start) is below.
+
+### A rate that falls from the start
+
+**Lowering the rate smoothly over the whole run scores a little higher on average than holding it constant and decaying at the end, but four seeds can't settle it.** After about 8,400 updates it is 156 points ahead, ± 148 over seeds. At about 23,600 updates it is 135 ahead over two seeds. Most of the gain is on one weak seed.
+
+The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. ± covers race luck only.
+
+| Updates (constant / falling) | Seed | Constant | Falling | Falling − constant |
+|---|---|---:|---:|---:|
+| 8,600 / 8,600 | 1717972484 | 26,125 | 26,696 | +571 ± 74 |
+| 8,600 / 8,600 | 2469936583 | 26,990 | 26,856 | −134 ± 61 |
+| 8,200 / 8,200 | 642556484 | 26,585 | 26,672 | +87 ± 53 |
+| 8,200 / 8,200 | 1103189712 | 26,749 | 26,848 | +99 ± 86 |
+| **mean of four** | | **26,612** | **26,768** | **+156** ± 148 over seeds |
+| 23,800 / 23,400 | 1717972484 | [26,834](models/onephase-1717972484-23800.bin) | [27,161](models/onephase-falling-1717972484-23400.bin) | +326 ± 63 |
+| 23,800 / 23,400 | 2469936583 | [27,514](models/onephase-2469936583-23800.bin) | [27,457](models/onephase-falling-2469936583-23400.bin) | −57 ± 54 |
+| **mean of two** | | **27,174** | **27,309** | **+135** ± 43 (race luck) |
+
+![Constant against falling rates, by seed](results/falling/falling-rate-v1.png)
+
+- **The falling runs land closer together.** At about 8,400 updates they span 184 points and the constant ones 865. That was noticed afterwards, on four seeds, so treat it as a hint.
+- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 192 ± 61. The falling pair averages 27,383, which is 333 ± 73 above run 1 of the generator and level with the first student (−64 ± 72). The constant pair averages 27,190. No single network clearly passes the student; the best two are 66 ± 83 and 62 ± 82 above it.
+- **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 339 ± 66 and 287 ± 63.
+- **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 214 to 516 points; the fourth is level.
+- **Clocks.** The longer falling runs followed time, not updates, and the machine slowed to about half speed after 5,400 to 5,600 updates. Their rate therefore fell faster per update from there than an even cosine. Both kinds took about 4.2 core-hours. The shorter ones followed updates. Compare updates, not hours, with other runs.
+- The constant scores for seeds 642556484 and 1103189712 are from [the runs for hours](results/deep/races.csv).
+
+[Scores, with updates and seconds](results/falling/summary.csv), [races](results/falling/races.csv).
+
+```sh
+F="ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"
+make $F CFLAGS="-DEXPECT=1 -DRATE=.0005f" BUILD=build-g build-g/train build-g/race
+BY=updates FALL=.00002 SEEDS=340 COMPUTE_OUTPUT=runs python3 tools/timed.py 2 build-g/train build-g/train 0 8600
+```
 
 ## Learning-rate decay
 

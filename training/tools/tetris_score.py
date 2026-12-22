@@ -2,7 +2,7 @@
 
 usage: python3 tools/tetris_score.py SCORES.csv RISK.csv PIECES NAME=MODEL:PRICE [NAME=MODEL:PRICE ...]
 Plays PIECES (a multiple of 2,000,000) in streams of 2M on the long-cycle generator, from stream FIRST (201).
-FLAGS must match training (default -DSTART=-10 -DTETRIS_ONLY=1). Finished streams are kept in runs-tetris/cache,
+FLAGS must match training (default -DSTART=-10 -DTETRIS_ONLY=1). SHAPE=rc is the row-and-column shape. Finished streams are kept in runs-tetris/cache,
 so a run that is cut off carries on. Repeating a name replaces its rows. Points use the normal line scores.
 Each stream starts from empty and its unfinished last life counts as pieces without a death.
 95% intervals are exact for a steady death rate. The one on real/predicted risk comes from the death count.
@@ -19,8 +19,9 @@ def solve(k, p):
 scores, risks, pieces = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
 SIZE, first = 2_000_000, int(os.environ.get('FIRST', 201)); assert pieces % SIZE == 0
 flags = os.environ.get('FLAGS', '-DSTART=-10 -DTETRIS_ONLY=1') + ' -DLONG_CYCLE=1'
+rc = os.environ.get('SHAPE') == 'rc'; shape = ['WIDTH=16', 'SPATIAL=1', 'DELTA=2'] if rc else ['WIDTH=32']; flags += ' -DFAST=1 -mprefer-vector-width=512' * rc
 build = 'runs-tetris/build' + ''.join(c if c.isalnum() else '-' for c in flags)
-subprocess.run(['make', '-s', 'ARCH=native', 'WIDTH=32', 'CAP=1', f'BUILD={build}', f'CFLAGS={flags}', f'{build}/calibrate'], check=True)
+subprocess.run(['make', '-s', 'ARCH=native', *shape, 'CAP=1', f'BUILD={build}', f'CFLAGS={flags}', f'{build}/calibrate'], check=True)
 cache = Path('runs-tetris/cache'); cache.mkdir(parents=True, exist_ok=True)
 players = [(n, *m.rsplit(':', 1)) for n, m in (a.split('=', 1) for a in sys.argv[4:])]
 def go(job):

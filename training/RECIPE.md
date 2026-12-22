@@ -17,7 +17,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 9 | Trace | 7/8 of the correction at the next decision is passed back, up to the update's edge | none | to be tested with trace length |
 | 10 | Horizon | targets count points to the end of the clock, no discount | | already the simplest |
 | | **Fitting** | | | |
-| 11 | Passes | three shuffled passes over the 1,000 decisions, then thrown away | one pass | running (`onepass`) |
+| 11 | Passes | three shuffled passes over the 1,000 decisions, then thrown away | one pass | **earns its place**: one pass costs 3.09 ± 0.22 over two seeds, all with a right well |
 | 12 | Boards a step | 100, gradients summed | | being tuned |
 | 13 | Points loss | half the squared error, in thousands of points | | already the simplest |
 | 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **stays for now, unresolved**: removing it costs 0.30 ± 0.34 over four seeds, all with a right well |
@@ -133,6 +133,28 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 - **Luck between seeds is much bigger than race luck.** The difference varies by 0.67 from seed to seed. If other arms vary as much, a two-seed mean has an error of about 0.5, not the 0.11 to 0.18 shown in the tables above. ReLU (1.71) and no slow copy (1.07) are still clear or likely losses. The residual layer (0.21), the empty board (0.67) and Adam as published (0.59) are not settled by two seeds.
 - Seeds 642556484 and 1103189712 without the output settled right by themselves and weren't steered. The other six were steered at 2,400 updates.
 - [Every race, controls included](results/ablations/steered-races.csv).
+
+### One pass, every run with a right well
+
+**One pass instead of three costs 3.09 ± 0.22 points of max, so three passes stay.** Seed 642556484 scores 63.9% against 66.8% (−2.87 ± 0.16 race luck), seed 1103189712 63.2% against 66.6% (−3.32 ± 0.15). ± on the mean is the spread between two seeds. It took about 5,000 seconds of training against 5,300, on a shared machine, so it saves little time. It was tried at the same number of updates and the same rate only; a higher rate might recover some of it. [Every race](results/ablations/steered-races.csv).
+
+### Predicting the spread of points still to come, for training only
+
+**No gain so far at weight 0.1 or 1, on two seeds each.** The survival output is replaced by 112 outputs that predict how the points still to come are distributed (`-DSURVIVAL=0 -DSPREAD=1 -DSPREADWEIGHT=.1f` or `1.f`). They only shape the shared layers in training, and never choose a move. Points of max, 8,192 paired greedy races a seed, blocks 0–31, every run with a right well. ± on a seed is race luck, on a mean the spread between two seeds, which is a poor guide with only two.
+
+| Weight | Seed | Score, of max | Against unchanged | Against no survival output | Topped out |
+|---|---|---:|---:|---:|---:|
+| 0.1 | 642556484 | 66.3% | −0.50 ± 0.15 | −0.11 ± 0.16 | 13.5% |
+| 0.1 | 1103189712 | 66.4% | −0.12 ± 0.16 | −0.15 ± 0.16 | 14.0% |
+| **0.1** | **mean** | | **−0.31 ± 0.19** | **−0.13** | |
+| 1 | 642556484 | 66.1% | −0.66 ± 0.15 | −0.26 ± 0.16 | 11.6% |
+| 1 | 1103189712 | 66.5% | −0.05 ± 0.16 | −0.07 ± 0.16 | 13.6% |
+| **1** | **mean** | | **−0.35 ± 0.31** | **−0.17** | |
+
+- **It isn't clearly worse either.** The no-survival test above varied by 0.67 between seeds, so two seeds can't see an effect this small. Seeds 3626284108 and 1285976916 follow at weight 1.
+- **The outputs did learn.** Played on from 64 training boards, 1,280 games a network, the results fall close to evenly over the predicted spread: 12–16% in the lowest tenth and 5–8% in the highest, where 10% would be perfect.
+- **Their pull is real at weight 1.** On the last shared layer it is 26% and 75% of the points output's, against 4% and 5% at weight 0.1. Weight 0.01 would be about 0.5%, so those runs were stopped partway, before any race.
+- [Every race](results/ablations/steered-races.csv).
 
 ### The finish: a running average beats it
 

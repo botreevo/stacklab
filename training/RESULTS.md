@@ -194,6 +194,18 @@ With nothing to earn from them, triples fall from 13% to 7% of lines at that sha
 
 **Fresh pieces brought the best row down.** It was the best of four and rested on 3 deaths, so V = 150,000 then played 100 million new pieces on the long-cycle generator: 24 deaths, **108,000 Tetrises per life (73,000–169,000)** and 4.2 million pieces per life (2.8–6.5 million). [Data](results/tetris-fresh.csv). Use that figure and not the 347,000 above. It is still about 6.6 times what the same network makes greedy, for 1.4 times the computing and with the same 26% share of Tetrises. It doesn't live as long as the pure survivors, at about 14 million greedy. The other three rows haven't been checked on fresh pieces, and which V is best with look-ahead is open.
 
+**A quick estimate for Tetris players.** `tools/raredeaths.py`, which replays risky moments, now takes `both:MODEL:PRICE` players too ([doomboth.c](src/doomboth.c)). It agrees with direct play for all five players checked. [Data](results/tetris-rare.csv).
+
+| Player | Pieces per life, estimated | Pieces per life, played |
+|---|---:|---:|
+| V = 15,000, greedy | 179,000 (163,000–197,000) | 171,000 (150,000–195,000) |
+| V = 50,000, greedy | 347,000 (307,000–393,000) | 325,000 (273,000–391,000) |
+| V = 150,000, greedy | 590,000 (524,000–664,000) | 635,000 (496,000–826,000) |
+| V = 500,000, greedy | 1.75M (1.56–1.97M) | 2.0M (1.3–3.3M) |
+| V = 150,000, look-ahead | 5.0M (4.4–5.6M) | 4.2M (2.8–6.5M) |
+
+The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Direct play of 100 million pieces takes about 29 core-minutes for 20%. `TIMES` sets how many replays it makes, so ranking can be quicker. Direct play on fresh pieces still decides what is reported.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here

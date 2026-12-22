@@ -82,6 +82,9 @@ $(BUILD)/live: src/live.c FORCE | $(BUILD)
 $(BUILD)/doom: src/doom.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+$(BUILD)/doomboth: src/doomboth.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

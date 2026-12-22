@@ -110,6 +110,47 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
 - **The best player's borrowed pruner is nearly as good as its own.** On 60,000 held-out boards of its own games, at 80%, the borrowed one loses 4.9% of best replies and keeps 1.87. Its own, fitted by the same recipe, loses 4.6% and keeps 1.80. Twice the labels and fitting time give 3.9% and 1.72. A pruner for the wrong side loses 18.8%. None has been raced, and one fit of each doesn't say how much is luck. [Every rule](results/averaged-pruner-screen.csv).
 
+## Races of 100 pieces
+
+**At 100 pieces the best network makes 6.10 of 10 possible Tetrises without search, and nobody has made 10. If the last piece is always an I, it makes 6.46.** These are facts for deciding whether 100 pieces should be the standard race. Search and training for this length are still to come.
+
+Each player had 4,096 games from an empty board on the same deals (the first 100 pieces of blocks 0–15), without search. Best is [taught seed 1](models/taught/five-pair-1-24000-avg3000.bin), previous is the [old record player](models/onephase-2469936583-27800-avg1000.bin) and small has [13,342 weights](results/size/xs-1103189712-16000.bin). All were trained for 340 pieces and NES score. [Every game](results/hundred.csv.gz), with the piece number of each Tetris.
+
+| Last piece | Player | Tetrises | NES score, % of max | Topped out | Tetris rate |
+|---|---|---:|---:|---:|---:|
+| Even odds | best | 6.10 ± 0.02 | 65.3 | 7.6% | 71.5% |
+| | previous | 5.89 ± 0.03 | 63.4 | 9.9% | 69.4% |
+| | small | 5.55 ± 0.03 | 60.5 | 9.5% | 65.3% |
+| A known I | best | 6.46 ± 0.02 | 69.0 | 5.1% | 72.3% |
+| | previous | 6.25 ± 0.03 | 67.3 | 7.1% | 70.1% |
+| | small | 5.91 ± 0.03 | 64.3 | 8.4% | 66.4% |
+
+Games out of 4,096 with each number of Tetrises:
+
+| Last piece | Player | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Even odds | best | 10 | 35 | 66 | 127 | 357 | 627 | 1,041 | 1,105 | 652 | 76 | 0 |
+| | previous | 21 | 41 | 92 | 174 | 403 | 711 | 1,009 | 1,069 | 517 | 59 | 0 |
+| | small | 27 | 69 | 121 | 251 | 483 | 800 | 1,070 | 928 | 324 | 23 | 0 |
+| A known I | best | 9 | 30 | 47 | 107 | 242 | 505 | 876 | 1,171 | 923 | 186 | 0 |
+| | previous | 20 | 34 | 80 | 134 | 283 | 575 | 869 | 1,146 | 822 | 133 | 0 |
+| | small | 26 | 59 | 99 | 193 | 363 | 649 | 986 | 1,085 | 571 | 65 | 0 |
+
+- **Ten needs the deal as well as the player.** All 400 cells must go in Tetrises, so the last piece has to be an I, with at least 10 I pieces and an even number of T. That is 282 of these deals (6.9%), and 2,004 (48.9%) when the last piece is always an I. It's necessary, not sufficient. On those deals best made 9 in 15 and 100 games.
+- **What the player knows about the last I** (`-DLASTI=1`): with one piece left, a board is worth its best I landing. Before that the network still expects an even deal, so a player trained for this game should do at least as well. Working out the last two pieces exactly adds only 0.02 to 0.03 Tetrises.
+
+**Ties.** A first tie-break is "whoever made their last Tetris earlier wins". The second goes back to the Tetris before when those are level, and so on. % of games:
+
+| Deals | Players | Level on Tetrises, even / known I | Drawn after the first rule | Drawn after the second |
+|---|---|---:|---:|---:|
+| Same | best, previous | 26.2 / 25.7 | 13.7 / 12.4 | 1.5 / 1.0 |
+| | best, small | 24.0 / 24.0 | 11.8 / 11.0 | 1.2 / 0.9 |
+| | previous, small | 24.2 / 22.7 | 12.0 / 10.5 | 1.1 / 0.7 |
+| Different | any two | 18–19 / 18–20 | 0.9–1.0 / 4.3–4.7 | 0.0 / 0.0 |
+
+- On the same deal the first rule settles only half of the ties, as both players often finish on the same I. The second settles nearly all.
+- Under the second rule and even odds, best beats previous in 54.8% of games and loses 43.7%. Against small it's 63.0% and 35.7%.
+
 ## Playing to win, 130 lines
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.

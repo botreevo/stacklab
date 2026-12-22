@@ -58,6 +58,8 @@ test: all
 	$(BUILD)/test-planned models/zen-countdown-100.bin models/pruner/run1-medium.net
 	$(CC) $(FLAGS) tests/survive.c -lm -o $(BUILD)/test-survive
 	$(BUILD)/test-survive
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=100 -DCLOCK=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -URESTART -DRESTART=2 -DLASTI=1 tests/lasti.c -lm -o $(BUILD)/test-lasti
+	$(BUILD)/test-lasti models/taught/five-pair-1-24000-avg3000.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/live.c -lm -o $(BUILD)/test-live
 	$(BUILD)/test-live
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/both.c -lm -o $(BUILD)/test-both

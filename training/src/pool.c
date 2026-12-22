@@ -42,6 +42,7 @@ int main(int argc,char**argv){
    if(!RESIDUAL||LEAK!=.05f)printf(",\"residual\":%d,\"leak\":%g",RESIDUAL,(double)(LEAK));
 #endif
    if(HARD)printf(",\"hard\":%d,\"hardleft\":%d,\"hardgap\":%d,\"hardclose\":%d,\"hardrun\":%d,\"correct\":%g",HARD,HARDLEFT,HARDGAP,HARDCLOSE,HARDRUN,(double)(CORRECT));
+   if(LASTI)printf(",\"lasti\":1");
    if(LOOK)printf(",\"look\":%d,\"lookgap\":%g,\"lookkeep\":%d,\"lookmass\":%g,\"lookplay\":%d",LOOK,(double)(LOOKGAP),LOOKKEEP,(double)(LOOKMASS),LOOKPLAY);
    puts("}");
    return 0;

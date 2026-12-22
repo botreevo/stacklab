@@ -2,12 +2,12 @@
 
   python3 total.py fit OUT.pt MINUTES FILE...   fit to records from src/total.c
   python3 total.py judge NET.pt OUT.csv FILE... calibration and sharpness on other games
-  python3 total.py export NET.pt OUT.bin         for src/win.c
+  python3 total.py export NET.pt OUT.bin         for src/goal.c
   python3 total.py starts NET.pt OUT.bin COUNT FILE... uneven starts for matches
 
 The output is a chance for each of BINS equal bands between no points and the most the lines left could pay
 (1,200 for each four lines, rounded up). A second output gives the same forecast as chances of 0, 400, 800, ... points,
-a score between two of them split so that its mean is kept: src/win.c trains on from that one. The network is the row-and-column shape with a wider last layer.
+a score between two of them split so that its mean is kept: the abandoned rival-input trainer went on from it, and nothing uses it now. The network is the row-and-column shape with a wider last layer.
 """
 import csv, math, sys, time
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
@@ -94,7 +94,7 @@ def judge(path, out, files):
     with open(out, 'w', newline='') as f: w = csv.DictWriter(f, rows[0], lineterminator='\n'); w.writeheader(); w.writerows(rows)
 
 def starts(path, out, count, files):
-    """Uneven starts for win.c. Two boards from different test games, half of them damaged, with lines left within 10 of each
+    """Uneven starts for goal.c. Two boards from different test games, half of them damaged, with lines left within 10 of each
     other, and a head start that makes the forecast's chance to win for the first an even draw from 5% to 95%. The rule was
     fixed before any match was played, and each start is played from both sides."""
     net = Total(); net.load_state_dict(torch.load(path)); d = load(files); rng = np.random.default_rng(3); d = d[rng.permutation(len(d))]
@@ -108,7 +108,7 @@ def starts(path, out, count, files):
     print(f"{count} starts, lines left {np.percentile(a['lines'], [10, 50, 90])}, head start {np.percentile(abs(lead), [10, 50, 90])}")
 
 def export(path, out):
-    """Weights in the order of spatial.h's Net, without its two outputs, then the last layer's weights and biases, bands before atoms, for src/win.c.
+    """Weights in the order of spatial.h's Net, without its two outputs, then the last layer's weights and biases, bands before atoms, for src/goal.c.
     There a window's bits run right to left, so filters and positions are mirrored."""
     w = {k: v.numpy() for k, v in torch.load(path).items()}; f = open(out, 'wb'); put = lambda *a: [x.astype('<f4').tofile(f) for x in a]
     put(np.concatenate([w['conv.weight'][:, 0, r, 2 - t][None] for r in range(4) for t in range(3)]), w['conv.bias'])

@@ -16,10 +16,6 @@ static Board best130(Board b,int p,int end){ // end: the game stops once linesCl
  }
  return a[best];
 }
-// For win.c, which is linked with this file built with TOTAL_LIBRARY=1.
-void pointsOpen(const char *net){initTables();assert(gen_load(net));fastSetup();}
-void pointsMove(const Board *b,int piece,int end,Board *out){*out=best130(*b,piece,end);}
-#ifndef TOTAL_LIBRARY
 int main(int argc,char **argv){
  assert(argc==6);uint32_t first=strtoul(argv[1],0,10);int games=atoi(argv[2]),keep=atoi(argv[3]);double damaged=atof(argv[4]);
  initTables();assert(gen_load(argv[5]));fastSetup();
@@ -57,4 +53,3 @@ int main(int argc,char **argv){
  }
  fprintf(stderr,"%ld games from empty: %.0f points, %.2f%% topped out\n",full,total/full,100.*tops/full);
 }
-#endif

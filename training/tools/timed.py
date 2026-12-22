@@ -7,27 +7,41 @@ TRAIN runs at a constant rate in chunks (CHUNK updates, default 200) by resuming
 is exact. When a run's own training seconds reach a mark, its state is copied to run-*/at-SECONDS.
 Afterwards DECAYTRAIN, built with DECAY=n, adds DECAY updates to every copy. Its model is decayed.bin
 and the model before decay is constant.bin; times.json holds the updates and seconds of both.
+
+FALL=r instead lowers the rate from TRAIN's to r on a cosine over the last mark's seconds, one step a
+chunk, with no separate decay (pass TRAIN again as DECAYTRAIN and DECAY 0). Every mark keeps falling.bin;
+only the last one is a finished network. rates.csv holds the schedule as it was run.
+
+BY=updates counts marks and the schedule in updates instead of seconds, to match a run from another machine.
 """
-import json,os,random,shutil,subprocess,sys
+import json,math,os,random,shutil,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 count=int(sys.argv[1]);train,finish=(str(Path(p).resolve()) for p in sys.argv[2:4])
 decay=int(sys.argv[4]);marks=sorted(map(int,sys.argv[5:]));chunk=int(os.environ.get('CHUNK',200))
+fall=float(os.environ.get('FALL',0));final='falling.bin' if fall else 'constant.bin'
+byupdates=os.environ.get('BY')=='updates'
 root=Path(os.environ['COMPUTE_OUTPUT']).resolve();root.mkdir(parents=True)
 config=lambda b:json.loads(subprocess.check_output([b,'--config']))
 a,b=config(train),config(finish)
+assert (decay==0)==bool(fall) and fall<a['rate']
 assert a['decay']==0 and b['decay']==decay and {**a,'decay':0}=={**b,'decay':0},'builds differ in more than decay'
 seeds=random.Random(int(os.environ['SEEDS'])).sample(range(1,2**32),count*16)
-(root/'config.json').write_text(json.dumps(dict(train=a,finish=b,marks=marks,seeds=seeds),indent=2))
+(root/'config.json').write_text(json.dumps(dict(train=a,finish=b,marks=marks,by='updates' if byupdates else 'seconds',fall=fall,seeds=seeds),indent=2))
 def last(d):
     u,s=(d/'training.csv').read_text().splitlines()[-1].split(',')[:2];return int(u),float(s)
 def main(i,attempt=0):
     seed=seeds[i+attempt*count];out=root/f'run-{i:03}';d=out/f'work-{attempt}';d.mkdir(parents=True)
-    done=0
+    done=0;s=0.
     for mark in marks:
         while True:
             args=['--resume','state.bin'] if done else [str(seed)]
-            code=subprocess.run([train,*args,str(done+chunk)],cwd=d,stdout=subprocess.DEVNULL).returncode
+            env=dict(os.environ)
+            if fall:
+                rate=fall+(a['rate']-fall)*(1+math.cos(math.pi*min(1,(done if byupdates else s)/marks[-1])))/2
+                env['TRAIN_RATE']=repr(rate)
+                with open(d/'rates.csv','a') as f:f.write(f'{done},{s},{rate}\n')
+            code=subprocess.run([train,*args,str(done+chunk)],cwd=d,env=env,stdout=subprocess.DEVNULL).returncode
             if code==42:
                 print(out.name,'collapsed',seed,last(d),flush=True)
                 assert attempt<15 and mark==marks[0],'collapsed after the first mark';return main(i,attempt+1)
@@ -35,10 +49,11 @@ def main(i,attempt=0):
             done+=chunk;u,s=last(d);assert u==done
             for m in d.glob('model-*.bin'):
                 if m.name!=f'model-{done}.bin':m.unlink()
-            if s>=mark:break
+            if (done if byupdates else s)>=mark:break
         at=out/f'at-{mark}';at.mkdir()
         for f in ('state.bin','training.csv'):shutil.copyfile(d/f,at/f)
-        shutil.copyfile(d/f'model-{done}.bin',at/'constant.bin')
+        shutil.copyfile(d/f'model-{done}.bin',at/final)
+        if fall:(at/'times.json').write_text(json.dumps(dict(falling=[done,s])));shutil.copyfile(d/'rates.csv',at/'rates.csv')
         print(out.name,seed,mark,done,s,flush=True)
 def branch(at):
     u,s=last(at)
@@ -50,5 +65,5 @@ def branch(at):
     print(at.parent.name,at.name,'decayed',u2,s2,flush=True)
 with ThreadPoolExecutor(4) as pool:
     list(pool.map(main,range(count)))
-    list(pool.map(branch,[root/f'run-{i:03}'/f'at-{m}' for m in marks for i in range(count)]))
+    if decay:list(pool.map(branch,[root/f'run-{i:03}'/f'at-{m}' for m in marks for i in range(count)]))
 print('complete',flush=True)

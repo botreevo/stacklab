@@ -19,7 +19,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo5 | Row-and-column from scratch, 2 seeds: 26,962 and 26,809 after 2 hours; 4-hour copies about 06:35. One extra convolution (`DEEP=1`): 26,961 and 26,991 at about equal computing, so level, at 2.7 times the time per move. Another copy about 06:15 | Both networks in search at equal time per move, which decides the deeper shape | about 07:00 |
 | Turbo8 | Tuning the one-phase recipe for the row-and-column shape at about 1 core-hour. It reproduces exactly. Four rates, .00025 to .002, first look after 2,400 updates about 06:35, 1-hour scores about 08:20 | Batch, trace length, random mirroring (`MIRROR=1`, Andrew's idea), then the winner at 2 hours | after 08:20, times to come |
 | Turbo9 | New. Row-and-column networks from about a quarter to double the current size, score against time per move | Small networks with search against the current size at equal time | to be confirmed |
-| Turbo10 | New. Survival-only training in the row-and-column shape, against Turbo4's small networks | Points plus a price on dying, starting from its survivor | to be confirmed |
+| Turbo10 | Survival-only training in the row-and-column shape, 2 seeds, with one of Turbo4's small networks beside it. 25-minute copies about 06:05, equal updates (15,800) about 07:20 | Points plus a price on dying, as soon as a checkpoint lives about a million pieces | after 07:20 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

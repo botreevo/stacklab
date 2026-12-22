@@ -10,7 +10,7 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 
 | network | search | points | over generator, greedy | Tetrises | Tetris rate | topped out | mean µs a move |
 |---|---|---:|---:|---:|---:|---:|---:|
-| generator, run 1 | greedy | 27,050 ± 68 | | 20.64 | 9.2% | 64.7% | 44 |
+| generator, run 1 | greedy | 27,050 ± 68 | | 20.64 | 64.7% | 9.2% | 44 |
 | generator, run 1 | best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 69.5% | 4.3% | 136 |
 | generator, run 1 | adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 71.2% | 3.5% | 644 |
 | generator, run 1 | best 5 then best 3, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 71.5% | 3.6% | 1,645 |

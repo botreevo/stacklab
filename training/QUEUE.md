@@ -12,7 +12,7 @@ Updated 22 Dec, 02:00.
 | Zen 1 | Bands with seven-piece targets, at equal time to the row-and-column runs (24,920 ± 134) | The row-and-column runs continued on ordinary targets, as a control | about 04:15, after timing each shape on idle cores |
 | Zen 2 | One-phase recipe, 8 seeds, with ordinary targets at equal time, due about 03:30 | The same recipe from random weights in the row-and-column shape, copies at 1, 2 and 4 hours | about 08:30 |
 | Zen 3 | Student in self-play at 0.0001: the first run continues, and a second seed checks the gain repeats. Self-play from boards spoiled by weakened play: none, 1 in 100 and 1 in 25 moves, 4 seeds each, first read about 03:05 | | about 05:15 |
-| Strategy | 16-shape screen, second seed, due about 02:00. Distil search into the 27K network: arm C seed 1 scored about 02:00, C seed 2 with A and B about 02:55 | Fixed board sets from weakened play, three levels, three fits each | about 04:15 |
+| Strategy | 16-shape screen, second seed, about to finish. Distilling search with a loss on the choice of landing: the first arm, with a squared error on values, gained nothing (−151 ± 181) | The winning loss on more boards and deeper labels, starting from Zen 3's student. Then weakened-play boards | to be revised |
 | Zen 4 | Horizon 100 against 500 with seven-piece targets, from scratch, 4 seeds each, scored at 340 and 1,000 pieces and in continuous play, due about 02:15 | 4 more seeds each if 340 needs them. 10,000 pieces for the better arm. Work out what kills players, from the long races' survival curves | about 03:30 |
 | Zen 5 | One extra residual convolution (`DEEP=1`, 54,218 weights) against row-and-column (51,898), from scratch, 2 seeds each. Lost 33 minutes to a restart. First look at 1 hour of training, about 03:20 | 2-hour decision about 04:50, then 4-hour copies about 07:15. 2 more deeper seeds if it earns them | 04:50 if deeper is clearly behind, else 07:15 or later |
 
@@ -22,7 +22,7 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 
 | | Item | Why it matters | Best fit | Waits for |
 |---|---|---|---|---|
-| 1 | Second round of distilling search: label each decision's best few landings two pieces deep, once, then fit several batch orders. The improved network becomes the teacher, with a new pruner | Most direct route to a stronger player at 340. In the earlier dist1–dist5 rounds, gains faded after the first, and fits differing only in batch order spread by 114–380 points | Strategy, with Training branch for the pruner | A gain in round one, confirmed |
+| 1 | Second round of distilling search: label each decision's best few landings two pieces deep, once, then fit several batch orders. The improved network becomes the teacher, with a new pruner | Most direct route to a stronger player at 340, if a first round works | Strategy, with Training branch for the pruner | A gain in round one, confirmed |
 | 2 | Best screened shape, from scratch, one-phase recipe | A simple recipe at full strength | Zen 1 | Shape screen, Zen 1's comparison |
 | 3 | Tune the one-phase recipe for the large shape: learning rate, batch, trace length | Its rate was chosen under ordinary targets | Zen 2 | The 1-hour copies |
 | 4 | Remove parts of the winning recipe one at a time | Goal 2: keep only what earns its place | Zen 2 | A recipe near 27,000 |

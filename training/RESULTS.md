@@ -203,6 +203,46 @@ Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level 
 
 Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it for 4.4 times the evaluations. At price 0.004 the three-level table almost never looks three ahead (0.00 looks a move), so it wasn't raced there. [Every race](results/three-ahead.csv).
 
+### The student's dial, development races
+
+**One dial traces the whole frontier for the student, and the table fitted on the student itself is the better one.** Blocks 0–7, 2,048 races each, the same pieces for every player. "Fixed" is greedy, the best 3 one ahead (138 µs) and 5/3 (1,626 µs), interpolated in log time to the same µs.
+
+With the [student's own table](models/adaptive/student-two-ahead.txt), up to two ahead:
+
+| price | µs a move | points | topped out | over fixed at equal time | over the three-level table at equal time |
+|---:|---:|---:|---:|---:|---:|
+| 0.3 | 59 | 28,260 ± 88 | 10.4% | +306 ± 102 | +29 ± 74 |
+| 0.1 | 84 | 28,987 ± 79 | 7.3% | +509 ± 84 | +222 ± 61 |
+| 0.06 | 95 | 29,045 ± 84 | 7.1% | +383 ± 87 | +80 ± 80 |
+| 0.03 | 141 | 29,281 ± 80 | 6.6% | +69 ± 91 | +79 ± 78 |
+| 0.02 | 186 | 29,402 ± 81 | 6.2% | +116 ± 90 | +116 ± 68 |
+| 0.01 | 282 | 29,654 ± 83 | 5.8% | +256 ± 90 | +129 ± 86 |
+| 0.004 | 474 | 29,853 ± 77 | 4.4% | +318 ± 67 | +124 ± 72 |
+| 0.002 | 602 | 29,921 ± 75 | 4.3% | +321 ± 56 | +114 ± 41 |
+
+With the [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the generator:
+
+| price | µs a move | points | topped out | over fixed at equal time |
+|---:|---:|---:|---:|---:|
+| 1 | 48 | 27,972 ± 90 | 10.4% | +310 ± 102 |
+| 0.3 | 66 | 28,382 ± 85 | 9.9% | +258 ± 92 |
+| 0.1 | 98 | 29,019 ± 80 | 6.7% | +307 ± 85 |
+| 0.06 | 135 | 29,189 ± 82 | 6.6% | +11 ± 92 |
+| 0.03 | 214 | 29,328 ± 84 | 5.9% | +5 ± 84 |
+| 0.02 | 276 | 29,517 ± 78 | 6.1% | +125 ± 83 |
+| 0.01 | 451 | 29,713 ± 77 | 4.8% | +191 ± 77 |
+| 0.004 | 651 | 29,832 ± 78 | 4.1% | +211 ± 61 |
+| 0.002 | 1,098 | 29,925 ± 75 | 5.1% | +166 ± 69 |
+| 0.001 | 1,720 | 30,005 ± 72 | 3.9% | +141 ± 81 |
+| 0.0003 (1,024 races) | 4,670 | 30,018 ± 111 | 4.4% | +67 ± 126 |
+
+- **At 0.6 ms the student's own table scores level with 5/3,** +56 ± 53 on these races in about 37% of its time.
+- **The generator's dial fell below the best 3 between about 0.15 and 0.3 ms; the student's doesn't.** With its own table it is level near 140 µs and ahead on both sides.
+- **The third piece is only used at a price of 0.002 or less.** Above that the three-level table looks two ahead at most, so its extra cost there probably comes from being fitted on the other network.
+- Times are medians of six or seven short rounds beside three of the generator's players, converted to the scale of the other tables, and spread by 10–20% between rounds. 0.001 was timed separately over 80 races. The errors above don't include timing.
+
+[Summary](results/student-dial.csv) and [every race](results/student-dial-races.csv).
+
 ## Averaging networks of nearly the same shape
 
 **Averaging the student with the generator gains 248 ± 67 points in greedy play,** over 6,144 fresh races (blocks 8–31): 27,718 ± 52 against the student's 27,470 ± 55. It tops out in 7.3% of races against 12.0%. That average was chosen as the best of eight on blocks 0–7. Blocks 8–11 came first, at +145 ± 167; the rest were then added in one go to settle it.
@@ -1018,6 +1058,27 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 - **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
 - It started from the generator's values, so this is not a from-scratch result.
+
+#### Horizon 500 for long play
+
+**Continuing the student at horizon 500 makes it much better over 10,000 pieces, at a small cost over 340.** Two seeds continued from the first seed's constant-rate state at 14,596 updates with `CAP=500 CLOCK=340`, so the clock inputs kept their old scale, and with the 64 streams' clocks spread over 1–500. Rate 0.0001, and 1,000 further updates of decay for each copy scored. Every copy is listed; none was picked. 340 pieces: blocks 0–3 (1,024 races). 10,000 pieces: block 0 (256 races), all planning 500 pieces ahead. Changes are paired with the first row; ± is race luck only. [Every race](results/student-horizon-500.csv).
+
+| Horizon | Seed | Updates | 340 pieces | Change | 10,000 pieces | Change | Topped out in 10,000 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 340 | 1 | 14,596 | 27,523 |  | 599,419 |  | 55% |
+| 340 | 1 | 21,148 | 27,437 | −86 ± 176 | 392,376 | −207,043 ± 22,562 | 73% |
+| 340 | 1 | 27,420 | 27,524 | +1 ± 183 | 395,537 | −203,881 ± 23,611 | 75% |
+| 340 | 2 | 14,596 | 27,134 | −389 ± 179 | 461,175 | −138,243 ± 23,582 | 68% |
+| 340 | 2 | 21,148 | 27,473 | −50 ± 173 | 576,265 | −23,154 ± 21,884 | 46% |
+| 500 | 1 | 20,596 | 27,098 | −425 ± 180 | 679,808 | +80,389 ± 22,238 | 45% |
+| 500 | 1 | 26,596 | 27,334 | −190 ± 184 | 641,151 | +41,732 ± 22,896 | 54% |
+| 500 | 2 | 20,596 | 27,264 | −259 ± 169 | 664,326 | +64,908 ± 24,528 | 40% |
+
+- All three horizon-500 copies beat all five horizon-340 copies over 10,000 pieces. The averages are 662,000 and 485,000.
+- **Long-race strength varies a lot between copies that look alike at 340 pieces.** The first seed lost a third of its 10,000-piece score between 14,596 and 21,148 updates while its 340-piece score hardly moved. Judge long play directly, on more than one copy.
+- Part of the gap may be the start: both horizon-500 seeds began from the training state behind the best long-playing horizon-340 copy. They did improve on it, where the same run continued at horizon 340 got much worse.
+- At 340 pieces they average 186 below the horizon-340 copies, so horizon 340 remains the choice for those races.
+- Over 1,000 pieces no horizon-500 copy is clearly different from the reference.
 
 ### Rows and columns from random weights in one phase
 

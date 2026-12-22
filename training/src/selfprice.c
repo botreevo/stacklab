@@ -21,6 +21,19 @@
 enum {Games=8,Clean=496,Quick=1000,Slow=4000};
 static const double Prior=3,Least=1200*300.,Most=1200*3e6;
 static struct {Board b[Games];LongPieces rng[Games];double pieces,points,risk,seen,expected,price;long total,died,tetrises;} m;
+// RISKY=n in the environment: n times an update, on average, a training game not in a spell jumps to a risky board
+// that clean play reached. The last Held of them are kept for each unit of log risk down to -Levels, and a jump
+// picks a level evenly, so boards about to die come up as often as the far commoner uneasy ones.
+enum {Levels=8,Held=256};
+static double risky;static struct {Board b[Levels][Held];long n[Levels];Pieces dice;long jumps;} store;
+static void jump(void){
+ for(int j=0;j<Streams;j++){
+  if(uniform(&store.dice)*Streams>=risky)continue;
+  int l=(int)(uniform(&store.dice)*Levels);long n=store.n[l]<Held?store.n[l]:Held;double u=uniform(&store.dice);
+  if(spoil[j]||!n)continue;
+  live[j]=store.b[l][(int)(u*n)];store.jumps++;
+ }
+}
 static void measure(void){
  double quick=exp2(-1./Quick),slowly=exp2(-1./Slow);
  m.pieces*=quick;m.points*=quick;m.risk*=quick;m.seen*=slowly;m.expected*=slowly;
@@ -31,6 +44,7 @@ static void measure(void){
   double r=exp(x.risk)*(1-DISCOUNT)/DISCOUNT;m.risk+=r;m.expected+=r;
   m.points+=a.score-b.score;m.tetrises+=a.linesCleared==4;
   a.score=a.linesCleared=a.tetrises=0;m.b[g]=a;
+  if(risky&&x.risk>-Levels){int l=(int)-x.risk;store.b[l][store.n[l]++%Held]=a;}
  }
 }
 static double calibration(void){return (m.seen+Prior)/(m.expected+Prior);}
@@ -56,18 +70,19 @@ static void begin(const char *from){
 // As keepState in live.c, with the measurements and the price as well.
 static void keep(const char *name,Progress p){
  char tmp[100];sprintf(tmp,"%s.tmp",name);m.price=price;
- FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1);parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
+ FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
 }
 #ifndef CHECKING
 int main(int argc,char **argv){
  if(argc!=8||strcmp(argv[1],"run")){fprintf(stderr,"usage: %s run SEED UPDATES FALL KEEP PRICE FROM\n",argv[0]);return 2;}
  unsigned seed=strtoul(argv[2],0,10);long updates=atol(argv[3]),fall=atol(argv[4]),every=atol(argv[5]);price=atof(argv[6]);
  const char *loss=getenv("LOSS");meanRisk=loss&&!strcmp(loss,"mean");int adapt=!getenv("ADAPT")||atoi(getenv("ADAPT"));
- init(seed);chance.state=seed^0x91e10da5u;Progress p={0};char resume[80],name[80];
+ if(getenv("RISKY"))risky=atof(getenv("RISKY"));
+ init(seed);chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];
  for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);FILE *f=fopen(resume,"rb"),*log;
  if(f){
-  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1);parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
+  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
   begin(argv[7]);log=fopen(name,"w");assert(log);
@@ -76,6 +91,7 @@ int main(int argc,char **argv){
  double start=now()-p.seconds,saved=now();
  while(p.update<updates){
   long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
+  if(risky)jump();
   collectBoth();learnBoth();measure();
   if(r%100)continue;
   if(adapt)adjust();
@@ -85,6 +101,7 @@ int main(int argc,char **argv){
   if(every&&r%every==0){sprintf(name,"model-%u-%ld-%.0f.bin",seed,r,price);save(name);}
   if(now()-saved>SAVE_EVERY){keep(resume,p);saved=now();}
  }
+ if(risky)printf("%ld jumps\n",store.jumps);
  fclose(log);sprintf(name,"final-%u-%.0f.bin",seed,price);save(name);
 }
 #endif

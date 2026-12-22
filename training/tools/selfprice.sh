@@ -1,8 +1,8 @@
 #!/bin/bash
 # Training with a price on dying that finds its own level (src/selfprice.c). Starts whatever is missing, so run it
 # again after a restart:   tools/selfprice.sh DIR ARM:SEED...     then   tools/selfprice.sh DIR wait   to block until
-# a run finishes or stops. Arms are LOSS-FROM or LOSS-FROM-fixedV: LOSS is log or mean, FROM is scratch, survivor, 1e8 or
-# 3e8, and V is a fixed price in Tetrises. UPDATES (15400) sets the length; the rate falls over the last quarter.
+# a run finishes or stops. Arms are LOSS-FROM, then -fixedV and -riskyN if wanted: LOSS is log or mean, FROM is scratch,
+# survivor, 1e8 or 3e8, V is a fixed price in Tetrises, and N is jumps to risky boards an update. UPDATES (15400) sets the length; the rate falls over the last quarter.
 set -e
 here=$(cd "$(dirname "$0")/.." && pwd); dir=$1; shift; mkdir -p "$dir"; dir=$(cd "$dir" && pwd)
 updates=${UPDATES:-15400}
@@ -12,11 +12,12 @@ if [ "$1" = wait ]; then
 fi
 [ -x "$dir/selfprice" ] || { make -s -C "$here" ARCH=native WIDTH=32 CAP=1 CFLAGS="-DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1" BUILD="$dir/build" "$dir/build/selfprice" && cp "$dir/build/selfprice" "$dir/selfprice"; }
 for x; do
- arm=${x%:*}; seed=${x#*:}; IFS=- read -r loss from fixed <<< "$arm"
+ arm=${x%:*}; seed=${x#*:}; IFS=- read -r loss from rest <<< "$arm"; v=; risky=0
+ for o in ${rest//-/ }; do case $o in fixed*) v=${o#fixed};; risky*) risky=${o#risky};; *) echo "what is $o?"; exit 1;; esac; done
  case $from in scratch) f=scratch;; survivor) f=survivor:$here/models/survive-low-$seed.bin;; *) f=both:$here/models/both-$from.bin;; esac
- v=${fixed#fixed}; adapt=1; [ -n "$v" ] && adapt=0
+ adapt=1; [ -n "$v" ] && adapt=0
  d=$dir/$arm-s$seed; mkdir -p "$d"; cd "$d"; ls final-* > /dev/null 2>&1 && continue
  rm -f told
- LOSS=$loss ADAPT=$adapt setsid nohup flock -n lock "$dir/selfprice" run "$seed" "$updates" $((updates/4)) 1540 "$((1200*${v:-20000}))" "$f" >> out 2>&1 < /dev/null &
+ RISKY=$risky LOSS=$loss ADAPT=$adapt setsid nohup flock -n lock "$dir/selfprice" run "$seed" "$updates" $((updates/4)) 1540 "$((1200*${v:-20000}))" "$f" >> out 2>&1 < /dev/null &
 done
 sleep 1

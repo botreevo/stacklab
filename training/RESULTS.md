@@ -420,7 +420,7 @@ Both seeds of the student continued in self-play from their last states at the s
 - **This doesn't show that the student is still improving.** Its last networks score the same as before these 6,000 updates. The gain could all come from averaging. The runs continue to 24,000 updates, which should tell.
 - ± covers race luck only, not luck of the run. This is not yet a confirmed player.
 
-[Every race](results/slow-averages.csv).
+[Every race](results/slow-averages.csv). The two 3,000-update averages, for development only and not confirmed: [seed 1](models/student-slow3000-seed1-33420-development.bin), [seed 2](models/student-slow3000-seed2-27148-development.bin). Build with `SPATIAL=1 WIDTH=16 CAP=340`.
 
 ## Search on the one-phase from-scratch networks
 

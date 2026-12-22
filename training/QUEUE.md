@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 05:30.
+Updated 22 Dec, 05:57.
 
 ## Running
 
@@ -10,16 +10,16 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Confirming three pieces ahead at price .001, and averaging networks: student plus 27K network leads the student by 470 ± 170 on blocks 0–3, now eight combinations on 0–7, then the winner on 8–11. Both about 06:05 | If the average holds, fit one network to it, then Turbo3 continues it in self-play | about 06:05 |
-| Turbo1 | Width-32 bands given the same work as rows and columns (108,184 updates, about 94 minutes at the old speed). Its machine now runs at half speed, so due about 06:25 | Time per move for each shape. Then rows only (`COLF=0`) against rows and columns, side by side, from scratch: 2 seeds each, then 2 more if it's close | about 09:15 for the first 2 seeds, 11:55 for all 4 |
+| Turbo7 | Andrew's request: the student's adaptive dial at eight prices, for the whole range of time per move. Before it: three pieces ahead confirmed at 30,121 ± 52, and the average of student and 27K network led the student by 248 ± 67 greedy on fresh blocks, too little to fit a same-size network to | The same average in search, at .001 and .002, about 07:10. Then a CPU pilot of Andrew's frozen-set idea: how big must the set be? | after 07:10, times to come |
+| Turbo1 | Rows only (`COLF=0`) against rows and columns, side by side, from scratch, 2 seeds each. Before it: at equal training time, rows and columns beat width-32 bands by 450 ± 128 over 4 seeds, for 1.24 times the time per move | 2 more seeds if it's close | about 09:15 for the first 2 seeds, 11:55 for all 4 |
 | Turbo2 | The one-phase recipe in the row-and-column shape, horizon 340: 2 seeds at a constant rate and the same 2 with a rate falling over the whole run, 4 hours, due about 08:00–08:30. Its machine restarted at 03:59 and now trains at half speed, so about 22,000 updates instead of 38,000 | A falling rate over 1 hour's worth of updates, 4 seeds | about 10:30 |
-| Turbo3 | Student continued at a horizon of 500: no gain at 340 or 1,000 pieces yet, about half the deaths in continuous play; next copy about 06:40, second seed started 05:26. The second student seed confirmed that self-play beats its teacher. Boards spoiled by weakened play hurt in every form; second seed about 06:05 | Self-play from a network fitted to the average, if it holds | about 06:40 |
-| Turbo6 | Networks built depth by depth from the last pieces of a race, now with two at each depth, one to pick and one to judge. At 8 pieces that cures the overrating (+7.6 ± 5.1, was +63.3 ± 5.3) and gains 52.8 ± 7.6 greedy. With one-piece search on both it's 36.3 ± 6.0 ahead of the student | Score depth 20, where the single chain fell to −125 ± 21. If it still helps, test under two-piece search | about 06:05, stop about 06:30 |
-| Turbo4 | Small survival networks: 69 minutes of training did no better than 25, about 13M pieces per life (3 deaths in 40M on each seed, 95% 4.6–65M). Searching only when log risk is above -6 made a weak network live 4.5 times as long for 1.4 times the time. Scoring points plus a price on dying at 4 prices | Both seeds on 100M fresh pieces, greedy and with search, then seed 1 with search to 1 billion | times to come |
-| Turbo5 | Row-and-column from scratch, 2 seeds: 26,962 and 26,809 after 2 hours; 4-hour copies about 06:35. One extra convolution (`DEEP=1`): 26,961 and 26,991 at about equal computing, so level, at 2.7 times the time per move. Another copy about 06:15 | Both networks in search at equal time per move, which decides the deeper shape | about 07:00 |
+| Turbo3 | Student continued at a horizon of 500: no gain at 340 or 1,000 pieces yet, about half the deaths in continuous play; next copy about 06:45, second seed running. Two more control seeds from the weak-play test, about 07:15 | A larger student, 115,670 weights, fitted to the average of student and 27K network, then self-play | first fits about 07:50 and 08:30, then self-play for some hours |
+| Turbo6 | The last 20 pieces, played by networks built backwards from the end, under the best player's search, about 06:25. Training with 4 and 16 times the boards at once, about 07:10 and 07:55. | Several threads in the trainer, then a network with 5 times the arithmetic from scratch overnight | overnight |
+| Turbo4 | One network for points and survival: 63.9 points a piece at 37,000 pieces per life down to 53.7 at 222,000, with 43% to 33% of lines still cleared as Tetrises. Four higher prices on dying, 1e8 to 3e9, about 06:12 | Both survival-only seeds on 100M fresh pieces about 06:45, then seed 1, searching when in danger, to 1 billion about 07:40 | about 07:40 |
+| Turbo5 | One extra convolution (`DEEP=1`) against the control after about 2 hours: 26,965 and 27,399 against 26,962 and 26,809, so ahead on average but resting on one seed. Control 4-hour scores about 06:35, then both in search at equal time per move | Two more deeper seeds, about 3 hours, to settle it | about 10:00 |
 | Turbo8 | Tuning the one-phase recipe for the row-and-column shape at about 1 core-hour. It reproduces exactly. Four rates, .00025 to .002, first look after 2,400 updates about 06:35, 1-hour scores about 08:20 | Batch, trace length, random mirroring (`MIRROR=1`, Andrew's idea), then the winner at 2 hours | after 08:20, times to come |
-| Turbo9 | New. Row-and-column networks from about a quarter to double the current size, score against time per move | Small networks with search against the current size at equal time | to be confirmed |
-| Turbo10 | New. Survival-only training in the row-and-column shape, against Turbo4's small networks | Points plus a price on dying, starting from its survivor | to be confirmed |
+| Turbo9 | Row-and-column networks of 13,342 and 115,670 weights against today's 51,898, 2 seeds each, at equal updates and equal time. A move takes 0.70 and 1.38 times as long. First scores about 06:30 (smallest) and 07:20 (largest) | Middle sizes if the curve is interesting. Pruned search at 44, 136 and 460 µs if the smallest holds up | about 10:15 |
+| Turbo10 | Points plus a price on dying, 1e7 and 3e7, in the row-and-column shape, about 06:50. Survival-only training carries on beside it: after a quarter of the updates it's level with the small bands (0 and 1 deaths in 4M pieces each) | 40M pieces for each survivor, then more prices | after 07:20 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 
@@ -37,4 +37,5 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 - Symmetric training (`SYM=2`): −94 ± 249, at 1.35 times the cost. Still used at play time.
 - Learning-rate decay controls at width 16: decay is known to help.
 - Symmetry measurements on the generator networks: low priority, no plan to act on them.
+- **Starting boards spoiled by weakened play** (Andrew's idea). Every form hurt: random mistakes by 2,101 and 3,436 points, plausible ones by about 500 to 2,350 on both seeds. A control shows the boards are the cause; why they weaken ordinary play is unknown.
 - **Teaching the network its own search.** Eight losses, three times the training, a wider dense layer and two-piece labels: none beat the control on held-out choices. The network absorbs about 5% of what the search finds, worth about 90 points.

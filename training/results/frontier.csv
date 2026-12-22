@@ -7,3 +7,4 @@ date,player,us_per_move,time_margin,file,key,status
 2026-12-22,"student, 5/3, two ahead",1626,1.4,confirmation-340.csv,student-pruned-5-3-80,base
 2026-12-22,"student, greedy",44.4,1.1,confirmation-340-student.csv,,base
 2026-12-22,"student, best 3, one ahead",138,1.1,confirmation-340.csv,student-pruned-3-80,base
+2026-12-22,"student, adaptive 0.001, three ahead",1482,1.1,confirmation-340.csv,student-adaptive-0.001-three-ahead,base

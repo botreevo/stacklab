@@ -89,10 +89,15 @@ bench: | $(BUILD)
 	$(BUILD)/bench
 
 # Fixed-length races. GENERATOR=<turbostack-gen checkout> plays its network instead of a Zen one.
+# WITHGEN=<checkout> averages its network (GENERATOR_NET names the file) with the Zen ones given. For averages of
+# n Zen networks with DELTA=2, -DCACHES=n in CFLAGS keeps a cache for each.
 $(BUILD)/race: src/race.c FORCE | $(BUILD)
 ifdef GENERATOR
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+else ifdef WITHGEN
+	$(CC) $(FLAGS) -c $(WITHGEN)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DWITHGEN=1 $< $(BUILD)/value.o -lm -o $@
 else
 	$(CC) $(FLAGS) $< -lm -o $@
 endif
@@ -122,6 +127,14 @@ else
 endif
 $(BUILD)/prunescreen: src/prunescreen.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
+
+# Fit the trainer's network, in the shape and CAP given, to the mean of the generator and a 16/24/16/64 Zen network:
+# make SPATIAL=1 WIDTH=24 CAP=340 CFLAGS="-DEXPECT=1 -DROWF=36 -DCOLF=24 -DHID=96" WITHGEN=<turbostack-gen checkout> distil-average
+.PHONY: distil-average
+distil-average: | $(BUILD)
+	$(CC) $(FLAGS) -c $(WITHGEN)/value.c -o $(BUILD)/value.o
+	$(CC) $(filter-out -DWIDTH=% -DDELTA=% -DROWF=% -DCOLF=% -DHID=%,$(FLAGS)) -DWIDTH=16 -DDELTA=2 -DWITHGEN=1 -c fitted/teacher_average.c -o $(BUILD)/teacher.o
+	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 -DAVERAGE=1 fitted/distil_zen.c $(BUILD)/teacher.o $(BUILD)/value.o -lm -o $(BUILD)/distil-average
 
 # Fit students to turbostack-gen's network. GENERATOR=<turbostack-gen checkout>
 FIT = -std=gnu11 -O3 -march=$(ARCH) -ffast-math -fno-finite-math-only -fopenmp $(CFLAGS)

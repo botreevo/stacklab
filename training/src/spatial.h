@@ -187,10 +187,15 @@ static float nearby(const Base *z,const Board *b,const Net *net,const Table *tab
 #define WAYS 256
 #endif
 enum {Ways=WAYS};
+#ifndef CACHES // networks cached at once, for averages in eval.c. cacheAt picks one.
+#define CACHES 1
+#endif
+static int cacheAt;
 static struct {
  float row[10][Patterns][R],col[18][Patterns][C],rowPart[18][Ways][D],colPart[10][Ways][D];
  uint64_t rowKey[18][Ways],colKey[10][Ways];
-} cache __attribute__((aligned(64)));
+} caches[CACHES] __attribute__((aligned(64)));
+#define cache caches[cacheAt]
 static void tabulate(const Net *net,const Table *table){
  memset(cache.rowKey,0,sizeof cache.rowKey);memset(cache.colKey,0,sizeof cache.colKey);
  for(int x=0;x<10;x++)for(int p=0;p<Patterns;p++){
@@ -205,26 +210,26 @@ static void tabulate(const Net *net,const Table *table){
 #endif
 #if FAST
 #include <immintrin.h>
-_Static_assert(R%8==0&&C%8==0&&D==64,"FAST needs ROWF and COLF in eights and HID=64");
+_Static_assert(R%2==0&&C%2==0&&D%16==0,"FAST needs even ROWF and COLF, and HID in sixteens");
 // The sum of n table rows of m floats, then activated.
 static inline __attribute__((always_inline)) void total(int m,const float *bias,int n,const float *const *t,float *out){
  for(int j=0;j<m;j+=16){
-  __mmask16 k=m-j<16?0xff:0xffff;__m512 a=_mm512_maskz_loadu_ps(k,bias+j),b=_mm512_setzero_ps();
+  __mmask16 k=m-j<16?(1<<(m-j))-1:0xffff;__m512 a=_mm512_maskz_loadu_ps(k,bias+j),b=_mm512_setzero_ps();
   for(int i=0;i+1<n;i+=2){a=_mm512_add_ps(a,_mm512_maskz_loadu_ps(k,t[i]+j));b=_mm512_add_ps(b,_mm512_maskz_loadu_ps(k,t[i+1]+j));}
   a=_mm512_add_ps(a,b);
   a=_mm512_mask_mul_ps(a,_mm512_cmp_ps_mask(a,_mm512_setzero_ps(),_CMP_LE_OQ),a,_mm512_set1_ps(LEAK));
   _mm512_mask_storeu_ps(out+j,k,a);
  }
 }
-// h = x w for an n by 64 matrix, with two sums per output so that they overlap in the pipeline.
+// h = x w for an n by D matrix, with two sums per output so that they overlap in the pipeline.
 static inline __attribute__((always_inline)) void product(int n,const float *x,const float *w,float *h){
- __m512 a[4],b[4];for(int j=0;j<4;j++)a[j]=b[j]=_mm512_setzero_ps();
+ enum {V=D/16};__m512 a[V],b[V];for(int j=0;j<V;j++)a[j]=b[j]=_mm512_setzero_ps();
  for(int i=0;i<n;i+=2){
   __m512 u=_mm512_set1_ps(x[i]),v=_mm512_set1_ps(x[i+1]);
-#pragma GCC unroll 4
-  for(int j=0;j<4;j++){a[j]=_mm512_fmadd_ps(u,_mm512_loadu_ps(w+i*64+j*16),a[j]);b[j]=_mm512_fmadd_ps(v,_mm512_loadu_ps(w+i*64+64+j*16),b[j]);}
+#pragma GCC unroll 8
+  for(int j=0;j<V;j++){a[j]=_mm512_fmadd_ps(u,_mm512_loadu_ps(w+i*D+j*16),a[j]);b[j]=_mm512_fmadd_ps(v,_mm512_loadu_ps(w+i*D+D+j*16),b[j]);}
  }
- for(int j=0;j<4;j++)_mm512_storeu_ps(h+j*16,_mm512_add_ps(a[j],b[j]));
+ for(int j=0;j<V;j++)_mm512_storeu_ps(h+j*16,_mm512_add_ps(a[j],b[j]));
 }
 #endif
 static inline int way(uint64_t key){return (int)(key*0x9E3779B97F4A7C15ull>>40)%Ways;}

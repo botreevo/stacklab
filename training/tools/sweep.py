@@ -4,7 +4,8 @@ usage: python3 tools/sweep.py ROOT [WORKERS]
 
 ROOT/jobs.txt holds one run a line: ARM SEED UPDATES. It is read again whenever a worker is free, so
 lines can be added while it runs. ROOT/bin/ARM/{train,finish,race} are its programs: finish is train
-built with DECAY=n, and adds n updates to a copy of the state at UPDATES. The same arm and seed with
+built with DECAY=n, and adds n updates to a copy of the state at UPDATES. Without a finish, the model
+that train saves at UPDATES is raced as it is, which suits AVERAGE=n builds. The same arm and seed with
 more UPDATES continues the longest finished one. The same command again resumes after an interruption,
 exactly, losing at most a chunk (CHUNK updates, default 200). Races are blocks 0-31, in races.csv.
 """
@@ -18,7 +19,8 @@ def last(d):
     u,s=(d/'training.csv').read_text().splitlines()[-1].split(',')[:2];return int(u),float(s)
 def keep(d,name): # a complete copy of the state, or none
     tmp=d/(name+'.tmp');shutil.rmtree(tmp,ignore_errors=True);tmp.mkdir()
-    for f in ('state.bin','training.csv'):shutil.copyfile(d/f,tmp/f)
+    model=f"model-{name[5:]}.bin"
+    for f in ('state.bin','training.csv',model):shutil.copyfile(d/f,tmp/f)
     os.sync();tmp.rename(d/name)
 def advance(d,program,seed,end,stop): # train the run in d to update stop, of end in total
     saves=sorted(int(p.name[5:]) for p in d.glob('save-*') if p.suffix!='.tmp');done=0
@@ -34,7 +36,7 @@ def advance(d,program,seed,end,stop): # train the run in d to update stop, of en
         done=to
 def run(arm,seed,updates):
     updates=int(updates);b=root/'bin'/arm;d=root/'runs'/arm/seed;d.mkdir(parents=True,exist_ok=True)
-    decay=json.loads(subprocess.check_output([b/'finish','--config']))['decay'];out=d/f'at-{updates}'
+    finish=(b/'finish').exists();decay=json.loads(subprocess.check_output([b/'finish','--config']))['decay'] if finish else 0;out=d/f'at-{updates}'
     if not (out/'start').exists():
         work=d/'work';work.mkdir(exist_ok=True);advance(work,b/'train',seed,updates,updates)
         assert last(work)[0]==updates,'already past this mark'
@@ -43,9 +45,11 @@ def run(arm,seed,updates):
         os.sync();(out/'start').touch();say(arm,seed,*last(work),'constant rate done')
     end=updates+decay
     if not (out/'decayed.bin').exists():
-        advance(out,b/'finish',seed,end,end);shutil.copyfile(out/f'model-{end}.bin',out/'d.tmp');(out/'d.tmp').rename(out/'decayed.bin')
+        if finish:advance(out,b/'finish',seed,end,end)
+        else:shutil.copyfile(out/f'save-{end}'/f'model-{end}.bin',out/f'model-{end}.bin');shutil.copyfile(out/f'save-{end}'/'training.csv',out/'training.csv')
+        shutil.copyfile(out/f'model-{end}.bin',out/'d.tmp');(out/'d.tmp').rename(out/'decayed.bin')
     with open(out/'races.tmp','w') as f:subprocess.run([b/'race','0','31','decayed.bin'],cwd=out,stdout=f,check=True)
-    (out/'races.tmp').rename(out/'races.csv');say(arm,seed,*last(out),'decayed and raced')
+    (out/'races.tmp').rename(out/'races.csv');say(arm,seed,*last(out),'finished and raced')
 def worker():
     while True:
         with lock:

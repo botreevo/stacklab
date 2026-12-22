@@ -477,6 +477,24 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
   At 0.001 it takes about 1.4 times S's time, and it missed the 150 points set beforehand as the bar for more races. The pruner isn't the cause: at best 3, pruned minus unpruned is +9 ± 62. [Every race](results/average-search.csv).
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
 
+### The student's own three-ahead table, development races
+
+**A three-ahead table fitted on the student is no clear improvement over the generator's.** It was fitted on 29,446 positions from the student's own search play. Blocks 0–7, 2,048 races each, the same pieces throughout. Percentages are of the maximum possible score, 40,800.
+
+| player | points | % of max | Tetris rate | topped out | network evaluations a move | over the generator's table at 0.001 |
+|---|---:|---:|---:|---:|---:|---:|
+| own table, 0.002 | 29,928 ± 76 | 73.35% ± 0.19 | 72.0% | 4.7% | 373 | |
+| own table, 0.001 | 29,960 ± 76 | 73.43% ± 0.19 | 72.0% | 4.7% | 619 | −45 ± 63 |
+| own table, 0.0005 | 30,109 ± 77 | 73.80% ± 0.19 | 72.5% | 4.7% | 969 | +104 ± 66 |
+| generator's table, 0.001 (the record's settings) | 30,005 ± 72 | 73.54% ± 0.18 | 72.0% | 3.9% | 838 | |
+| own two-ahead table, 0.002 | 29,921 ± 75 | 73.33% ± 0.18 | 72.0% | 4.3% | 276 | |
+
+- **Prices don't match between tables.** At equal prices the student's table looks less far and costs 25% fewer evaluations; at 0.0005 it costs 16% more than the record's settings. The two tables lie on about the same line of score against effort.
+- **A full third piece finds little:** 0.38 points a move (0.3% of max over a race) beyond the two-ahead choice, by the network's own values.
+- 0.0005 is the best of three tried, so its lead is flattered. It has not been confirmed.
+
+[Table](models/adaptive/student-three-ahead.txt), [every race](results/student-three-ahead-races.csv).
+
 ## Fitting to frozen sets of decisions, pilot
 
 **A frozen set works, and it can be reused about eight times without a visible loss. The student's own boards aren't needed in it.** Today's shape (16/24/16/64) fitted to the average of the student and the generator, 20,000 steps of 64 decisions, two seeds. Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Points are means over both seeds.
@@ -493,7 +511,16 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
 - **Own boards add nothing clear:** +39 ± 82 fresh, and +10 ± 87 as a second frozen round. So one set, made once, will do.
 - **Reuse:** eight passes over 160,000 is +125 ± 84 against one pass over 1.28 million, so reuse isn't what limits these fits. 32 passes over 40,000 is −167 ± 86 against eight over 160,000.
-- **One pass over a frozen set still trails fresh boards, by 271 ± 85.** They use equally many decisions of the same kind, each once. What differs is the order: a fresh fit starts on near-empty boards and they fill up as it goes, while a frozen one meets full boards from the first step and is far behind at step 2,000 (51 points lost a decision against 12). Whether an easier start closes the gap is being tested.
+- **One pass over a frozen set still trails fresh boards, by 271 ± 85.** They use equally many decisions of the same kind, each once. What differs is the order: a fresh fit starts on near-empty boards and they fill up as it goes, while a frozen one meets full boards from the first step and is far behind at step 2,000 (51 points lost a decision against 12).
+- **Easy boards first gets back about half of it; a slower rise in learning rate makes it worse.** Same 1.28 million, one pass, same races. "Easy first" takes the decisions of the first 2,000 steps in order of filled cells, emptiest first. "Slow rise" raises the learning rate over 3,000 steps instead of 500.
+
+| start | points | % of max | seed 1, seed 2 | Tetris rate | topped out | over the plain start |
+|---|---:|---:|---:|---:|---:|---:|
+| easy first | 27,012 ± 78 | 66.2% | 27,037, 26,986 | 64.5% | 7.9% | +129 ± 86 |
+| plain | 26,882 ± 76 | 65.9% | 26,931, 26,834 | 64.0% | 8.1% | |
+| slow rise | 26,622 ± 79 | 65.3% | 26,875, 26,369 | 63.7% | 9.7% | −260 ± 89 |
+
+  Fresh boards still lead easy first by 142 ± 87. So the start explains some of the gap, not clearly all of it. These are short fits, and what helps is learning fast early, so longer ones should care less.
 - The errors are over races, for these fits. Other seeds would add to them, and gaps near 100 points here may be luck between fits.
 - **Cost:** the average values a decision in 0.27 ms and 95 bytes, so a million take about 4.5 core-minutes and 95 MB. Search labels take about 4.9 ms and 169 bytes, or 80 core-minutes and 170 MB a million.
 

@@ -2362,9 +2362,25 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 
 A likely reason: the network never settled on a side. Its lowest column is at the left edge on 51% of boards and at the right on 25%, where the other networks here have one side on 70–90%. The game's own asymmetry also makes the mirrored boards' targets slightly wrong on 2–3% of boards. Neither was tested separately.
 
-### Continuing the record network at a lower rate: planned
+### Continuing the record network at a lower rate: half way
 
-Written at 13:20 UTC on 22 December and changed at 13:29, both before the runs started. The change: two copies without the survival loss replace the two of seed 1717972484, because `-DSURVIVAL=0` had since gained 0.82 ± 0.11 from scratch.
+**Half way through, going on at 0.0001 beats the record player's network by 0.86 ± 0.12 points of max without search, and the same network going on at 0.0005 by 0.30 ± 0.12.** The planned main comparison is at 51,800 updates, so this is an early look. Change from the record network (68.0%), 3,000-update averages, 8,192 paired races on blocks 0–31, ± race luck:
+
+| Copy | 33,800 updates | 39,800 updates |
+|---|---:|---:|
+| pieces a | +0.48 ± 0.14 | +0.99 ± 0.14 |
+| pieces b | +0.61 ± 0.15 | +0.88 ± 0.14 |
+| pieces a, no survival loss | +0.57 ± 0.14 | +0.83 ± 0.14 |
+| pieces b, no survival loss | +0.52 ± 0.15 | +0.74 ± 0.15 |
+| **mean of four** | **+0.55 ± 0.12** | **+0.86 ± 0.12** |
+| control: one run at 0.0005 | | +0.56 ± 0.15 |
+
+- **Most of the gain so far is from more training;** the lower rate adds about a third. The control is one run, and how much such runs vary isn't in the ±. The two copies that share its survival loss lead it by 0.38 ± 0.13.
+- **Leaving out the survival loss doesn't help:** 0.00 ± 0.10, then −0.15 ± 0.10.
+- The 1,000-update averages give +0.61 and +0.93, and the control's gives +0.70.
+- [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).
+
+**The plan.** Written at 13:20 UTC on 22 December and changed at 13:29, both before the runs started. The change: two copies without the survival loss replace the two of seed 1717972484, because `-DSURVIVAL=0` had since gained 0.82 ± 0.11 from scratch.
 
 **That reason has since gone, noted at 13:51 before the start.** Both no-survival runs had settled on a right well and both controls on a left one, so [the side](#a-right-well-causes-a-higher-score) probably explains the gain. With 0.91 taken off, −0.10 ± 0.18 is left. The four copies stay as planned, purely as a test: all continue one network that already has a right well, so the side shouldn't confuse this comparison. Each copy's side is checked at the end.
 

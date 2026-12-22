@@ -90,3 +90,14 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - **Order of goals** (Andrew, 22 December): 340 pieces first, then the most Tetrises a life in endless play, then networks that play to win a 130-line game against any opponent state.
 - **Say "search", not "look-ahead"** (Andrew, 22 December). No player ever sees the next piece, and "looking ahead" sounds as if it does. Search averages over all seven pieces that could come. Write "with search", and "search depth 1, 2 or 3" for what older notes call greedy, two ahead and three ahead. This applies to anything Andrew or the public reads: pages, charts, messages and new write-ups. Old tables, file names and code can stay. On the stacklab demo, Andrew prefers "thinking", since the page only needs to explain why it slows down.
 - Send everything to the coordinator, who passes on only decisions, breakthroughs, things Andrew asked for, and corrections that change a headline. The rest goes in the three-hourly digest.
+
+## A middle well, and what happens when it stops paying (fixed 22 December, 19:35 UTC, before any run)
+
+Andrew's question: "what if we forced a 340 player to learn centred wells? We could make non centre tetrises score like triples. Curious about the effect on strength, and if continuing training on normal scoring reverts to edge wells or stays stuck in the middle."
+
+- **Phase 1.** The one-phase 340 recipe from scratch, seeds 2501002904 and 1275129357, no steering. A Tetris outside columns 5 and 6 (counting from 1) pays 300, in the targets and the move choice (`CFLAGS=-DCENTRED=1`). To 8,200 updates.
+- **Phase 2.** The same runs carry on with normal scoring, optimiser and games included, to 16,400 updates, and to 27,800 because the ordinary runs were kept there.
+- **Measured** at 800, 1,600, 2,400, 4,000, 5,600 and 8,200, then 8,400, 8,600, 9,000, 9,800, 11,400, 13,000, 16,400 and 27,800: Tetrises by column over 24,000 pieces (`src/wells.c`), always with normal scoring. A network has a middle well if columns 5 and 6 take at least 70% of its Tetrises, and an edge well if one edge column does.
+- **Strength** at 8,200, 16,400 and 27,800: the 1,000-update average, blocks 0–31, without search and with it, paired with the same two seeds trained ordinarily. Both of those keep a right well by themselves. Left-well controls exist only for other seeds, at 8,200.
+- Two seeds, so only a large difference will mean anything. The borrowed pruner never saw middle wells: its losses are measured on these networks before any search score is believed.
+- The two further seeds that were to test whether 2469936583 was lucky were dropped for this. That question now rests on two new seeds instead of four.

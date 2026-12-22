@@ -251,7 +251,7 @@ Every placement starts with its greedy value. The search then keeps choosing the
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | 27,575 ± 178 | 57 | 42 | 94 | 200 | −2,082 ± 184 | −2,219 ± 184 |
 | 0.4 | 27,963 ± 171 | 65 | 49 | 130 | 262 | −1,694 ± 172 | −1,831 ± 176 |
-| 0.2 | 28,106 ± 172 | 89 | 67 | SD | 353 | −1,551 ± 177 | −1,688 ± 182 |
+| 0.2 | 28,106 ± 172 | 89 | 67 | 185 | 353 | −1,551 ± 177 | −1,688 ± 182 |
 | 0.1 | 28,906 ± 153 | 111 | 76 | 232 | 472 | −751 ± 159 | −888 ± 163 |
 | 0.05 | 28,724 ± 174 | 161 | 98 | 325 | 1,138 | −933 ± 177 | −1,070 ± 177 |
 | 0.03 | 28,935 ± 167 | 230 | 118 | 523 | 1,711 | −721 ± 175 | −859 ± 175 |
@@ -735,7 +735,7 @@ Width 16, four disjoint bands, 30,000 updates, otherwise baseline. Only `CAP` di
 | Deaths per million, same | 358 | 694 | |
 
 - On horizons up to 100, the horizon-500 models are clearly worse. Only a fifth of their training decisions have 100 or fewer pieces remaining.
-- In 500-piece races the groups are indistinguishable. A horizon-100 model there plans 100 ahead until the last 100 pieces, then counts down (`RACE_H=500 PLAY_H=100`). It never needs extrapolation. The horizon-500 model plans over the true remaining horizon. Its scores vary more by seed (185 1,774 against 1,047). The bimodal split carries over: the high training group averages 29,941, the rest 28,280.
+- In 500-piece races the groups are indistinguishable. A horizon-100 model there plans 100 ahead until the last 100 pieces, then counts down (`RACE_H=500 PLAY_H=100`). It never needs extrapolation. The horizon-500 model plans over the true remaining horizon. Its scores vary more by seed (SD 1,774 against 1,047). The bimodal split carries over: the high training group averages 29,941, the rest 28,280.
 - Planning 500 ahead halves deaths in continuous play but gives up 6% of points.
 - Training to horizon 500 does not lift the plateau near 6,450. It splits the seeds into a stronger and a weaker strategy. Picking the best seeds by training score might help, but the experiment does not test that selection on fresh streams.
 

@@ -149,7 +149,9 @@ Even with C = 0 it beats playing for points, only because it knows that some nee
 | 110% | 27.2% | 31.5% | +4.3 ± 0.5 |
 | 120% | 4.6% | 5.4% | +0.8 ± 0.2 |
 
-**In matches, C = 0 wins 53.3 ± 0.4% from 2,000 uneven starts and 56.5 ± 1.4% from 1,000 empty ones**, against the student playing for points, each start from both sides. It scores 217 and 122 fewer points a game. The uneven starts are pairs of fresh boards within ten lines of each other, half of them spoiled, with a lead that makes the forecast's chance to win anything from 5% to 95%.
+**In matches, C = 0 wins 53.3 ± 0.4% from 2,000 uneven starts**, against the student playing for points, each start from both sides, while scoring 217 fewer points a game. The starts are pairs of fresh boards within ten lines of each other, half of them spoiled, with a lead that makes the forecast's chance to win anything from 5% to 95%.
+
+**From empty boards, never test against the same network.** Both sides then play the very same game until the first move that differs. C = 0 wins 56.7% that way, with 27% exact ties and 59% of games within 500 points, only by a small edge at the end. Against [another network](models/onephase-2469936583-27800-avg1000.bin) of the same strength the gain is +2.5 ± 0.9 points of win share (50.6% against 48.1% playing for points, 400 games).
 
 S must go by pieces left, not lines left. By lines, a player who is behind hoards lines to keep its S wide.
 

@@ -195,6 +195,10 @@ static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *ord
 }
 // Expected points from here with h pieces still to place, looking one piece ahead, and deeper more.
 static float ahead(Board b,int h,int deeper){
+#ifdef LINES // see value in eval.c
+ if(b.linesCleared>=LINES)return 0;
+ if(h<1)h=1;
+#endif
  if(b.finished||h<=0)return 0;
  float sum=0,*scores=0;
 #if PRUNER

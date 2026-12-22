@@ -4,6 +4,9 @@
    goal reach POINTS RECORDS NET FIRST N NEED... games from empty, NET against playing for points on the same pieces
    goal match POINTS RECORDS NET TOTAL STARTS FIRST N     two players, NET against playing for points, from uneven starts
    goal compare POINTS RECORDS NET TOTAL POSITIONS N      the landing on one board when ahead and when behind
+                                                RIVAL or SEARCH_RIVAL is the rival's network, the second with the search of searcher.c.
+                                                SEARCH_MINE=5,3 looks two ahead for this side, on POINTS = SEARCH_RIVAL's network
+                                                BIAS=1 also takes POINTS' average miss on RECORDS into account
    goal check POINTS RECORDS TOTAL POSITIONS N            the forecast's bands, to compare with total.py
 
    POINTS is a row-and-column network that plays for points, with a clock of 340 pieces. It stays as it is.
@@ -21,7 +24,7 @@
    In a match both players have a board of their own and the same pieces, and play until 130 lines are cleared or the stack
    is too high. The higher score wins and a tie is half. NET takes the chance of reaching each of 32 evenly likely final
    scores of its rival, by TOTAL, and averages them. */
-#define CACHES 4 // 0 the trained network, 1 the points network, 2 the forecast, 3 a second trained network
+#define CACHES 5 // 0 the trained network, 1 the points network, 2 the forecast, 3 a second trained network, 4 the rival
 #include "net.h"
 #include <time.h>
 #include <stddef.h>
@@ -31,7 +34,9 @@ enum {K=11,Streams=64,N=1000};
 typedef struct {float cond[K][D];} Told; // the need's share of the hidden layer
 static struct {Told net,target,m,v;} told;
 static Net second;static Told secondTold;static Table secondTable;static int pair; // pair: C is the average of two networks
-static Net points;static Table pointsTable;static float spread[CAP+1];
+static Net points,rivalNet;static Table rivalTable;static int rivals; // rivals: the rival has a points network of its own, RIVAL in the environment
+static Table pointsTable;static float spread[CAP+1];
+static float bias[CAP+1];static int wide,narrow; // see openPoints and SEARCH_MINE
 static Record *pool;static long pooled;static Pieces dice;
 static int most(int lines){return 1200*((lines+3)/4);}
 static Board boardOf(const uint16_t *rows){Board b={0};memcpy(b.rows,rows,sizeof b.rows);for(int i=0;i<20;i++)for(int j=0;j<10;j++)b.cols[j]|=(uint32_t)(rows[i]>>(9-j)&1)<<(19-i);return b;}
@@ -76,7 +81,7 @@ static float reach(Board *b,int lines,int need,float expect){return reachAny(b,l
 static int choose(const Board *b,int end,const int *needs,int count,Board *c,int n,float *chance,int *mean){
  int best=-1;float top=-INFINITY,most=-INFINITY;*mean=-1;*chance=0;int left[32];
  for(int i=0;i<n;i++){
-  int lines=end-c[i].linesCleared,got=c[i].score-b->score;float e=c[i].finished||lines<=0?0:forecast(c+i,lines),p=0;
+  int lines=end-c[i].linesCleared,got=c[i].score-b->score;float e=c[i].finished||lines<=0?0:forecast(c+i,lines)+(trained<0?0:bias[c[i].horizon]),p=0;
   if(trained>=0){for(int k=0;k<count;k++)left[k]=needs[k]-got;p=reachAny(c+i,lines,left,count,e);}
   float u=trained<0?got+e:p+TIE*(got+e);
   if(u>top){top=u;best=i;*chance=p;}if(got+e>most){most=got+e;*mean=i;}
@@ -95,9 +100,9 @@ static void openPoints(const char *net,const char *records){
  initTables();initBasis();FILE *f=fopen(net,"rb");assert(f&&fread(&points,sizeof points,1,f)==1&&fgetc(f)==EOF);fclose(f);
  build(&points,&pointsTable);cacheAt=1;tabulate(&points,&pointsTable);cacheAt=0;
  f=fopen(records,"rb");assert(f&&!fseek(f,0,SEEK_END));pooled=ftell(f)/sizeof(Record);rewind(f);pool=malloc(pooled*sizeof(Record));assert(pool&&fread(pool,sizeof(Record),pooled,f)==(size_t)pooled);fclose(f);
- static double sum[CAP+1],count[CAP+1];
- for(long i=0;i<pooled;i+=1+pooled/300000){Board b=boardOf(pool[i].rows);double d=pool[i].points-forecast(&b,pool[i].lines);sum[b.horizon]+=d*d;count[b.horizon]++;}
- for(int n=1;n<=CAP;n++){double a=0,w=0;for(int k=n-n/8-2<1?1:n-n/8-2;k<=n+n/8+2&&k<=CAP;k++){a+=sum[k];w+=count[k];}assert(w>50);spread[n]=sqrt(a/w);}
+ static double sum[CAP+1],mean[CAP+1],count[CAP+1];
+ for(long i=0;i<pooled;i+=1+pooled/300000){Board b=boardOf(pool[i].rows);double d=pool[i].points-forecast(&b,pool[i].lines);sum[b.horizon]+=d*d;mean[b.horizon]+=d;count[b.horizon]++;}
+ for(int n=1;n<=CAP;n++){double a=0,m=0,w=0;for(int k=n-n/8-2<1?1:n-n/8-2;k<=n+n/8+2&&k<=CAP;k++){a+=sum[k];m+=mean[k];w+=count[k];}assert(w>50);m/=w;bias[n]=getenv("BIAS")?m:0;spread[n]=sqrt(a/w-bias[n]*bias[n]);}
 }
 // ---------------- training ----------------
 typedef struct {Board b;float known[K],odds,y;} Example;
@@ -185,18 +190,32 @@ static int needsOf(const Side *me,const Side *rival,int *needs){ // what I still
  for(int q=0;q<Q;q++){float at=(q+.5f)/Q;while(k<B-1&&sum+p[k]<at)sum+=p[k++];float f=(at-sum)/p[k];needs[q]=gap+(int)((k+(f>1?1:f))*most(lines)/B)+1;}
  return Q;
 }
+/* From empty boards a rival with the same network plays the very same game until the first move that differs, so a rule that
+   seldom differs wins narrowly by copying. A rival with a network of its own measures strength. */
+static int searching; // SEARCH_RIVAL in the environment: the rival is that network with race.c's search
+void searcherOpen(const char*);void searcherMove(const void*,int,int,void*);void searcherMiss(const float*,const float*);void searcherWin(const void*,int,int,const int*,int,int,int,void*);
+static void moveRival(Side *x,int piece){
+ if(done(x))return;
+ if(searching){Board a;searcherMove(&x->b,piece,x->end,&a);x->score+=a.score-x->b.score;x->b=a;return;}
+ Board c[MAXC];int n=choices(&x->b,piece,c),best=-1;float top=-INFINITY;
+ for(int i=0;i<n;i++){int lines=x->end-c[i].linesCleared;float u=c[i].score;if(!c[i].finished&&lines>0){Cache k;c[i].horizon=piecesLeft(c+i,lines);cacheAt=4;u+=1000*cached(c+i,&rivalNet,&k);cacheAt=0;}if(u>top){top=u;best=i;}}
+ if(best<0){x->b.finished=1;return;}
+ x->score+=c[best].score-x->b.score;x->b=c[best];
+}
 static void moveSide(Side *x,int piece,int rule,const Side *rival){
  if(done(x))return;
  int needs[Q],n=0,mean;float chance;trained=rule;if(rule>=0)n=needsOf(x,rival,needs);
+ if(wide){Board a;searcherWin(&x->b,piece,x->end,needs,n,wide,narrow,&a);x->score+=a.score-x->b.score;x->b=a;return;}
  Board c[MAXC];int best=choose(&x->b,x->end,needs,n,c,choices(&x->b,piece,c),&chance,&mean);if(best<0){x->b.finished=1;return;}
  if(rule>=0){moves++;changed+=best!=mean;}x->score+=c[best].score-x->b.score;x->b=c[best];
 }
 static void matches(int rule,const char *starts,int first,int count){ // a start is two records with their head starts in `points`
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,score,rival,topped,rival_topped\n");
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++)for(int seat=0;seat<2;seat++){
+  if(seat&&!memcmp(r[0].rows,r[1].rows,sizeof r[0].rows)&&r[0].lines==r[1].lines&&r[0].points==r[1].points)break; // the same match again
   Side x[2];for(int k=0;k<2;k++){Record *a=r+(k^seat);x[k]=(Side){boardOf(a->rows),a->lines,a->points};}
   Pieces rng={r[0].game}; // both move on the same piece, neither seeing the other's landing for it
-  while(!done(x)||!done(x+1)){int p=nextPiece(&rng);Side was=x[0];moveSide(x,p,rule,x+1);moveSide(x+1,p,-1,&was);}
+  while(!done(x)||!done(x+1)){int p=nextPiece(&rng);Side was=x[0];moveSide(x,p,rule,x+1);if(rivals)moveRival(x+1,p);else moveSide(x+1,p,-1,&was);}
   printf("%d,%d,%.1f,%d,%d,%d,%d\n",first+i,seat,x[0].score>x[1].score?1:x[0].score<x[1].score?0:.5,x[0].score,x[1].score,x[0].b.finished,x[1].b.finished);
  }
  fprintf(stderr,"%.1f%% of moves differ from playing for points\n",100.*changed/moves);
@@ -227,6 +246,9 @@ int main(int argc,char **argv){
  assert(argc>=8);trained=!strcmp(argv[4],"-")?-1:strcmp(argv[4],"0")!=0;
  if(trained>0){FILE *f=fopen(argv[4],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fread(&told.target,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
  if(trained>0&&getenv("SECOND")){FILE *f=fopen(getenv("SECOND"),"rb");assert(f&&fread(&second,sizeof(Net),1,f)==1&&fread(&secondTold,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);pair=1;build(&second,&secondTable);cacheAt=3;tabulate(&second,&secondTable);cacheAt=0;}
+ if(getenv("RIVAL")){FILE *f=fopen(getenv("RIVAL"),"rb");assert(f&&fread(&rivalNet,sizeof rivalNet,1,f)==1&&fgetc(f)==EOF);fclose(f);rivals=1;build(&rivalNet,&rivalTable);cacheAt=4;tabulate(&rivalNet,&rivalTable);cacheAt=0;}
+ if(getenv("SEARCH_RIVAL")){searcherOpen(getenv("SEARCH_RIVAL"));rivals=searching=1;}
+ if(getenv("SEARCH_MINE")){sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);assert(rivals&&trained<1);if(!searching)searcherOpen(argv[2]);searcherMiss(spread,bias);}
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}
  assert(!strcmp(argv[1],"reach"));printf("game,need,score,topped\n");

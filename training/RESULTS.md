@@ -656,24 +656,24 @@ The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by
 
 ## Averaging the student's weights
 
-**Averaging the two seeds' weights is worse than either, by about 1,000 points halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.
+**Averaging the two seeds' weights is worse than either, by about 2.4 points of max halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.
 
 Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Nothing was picked from this table. The copies averaged are the decayed ones.
 
-| weights | points | over seed 1 at 14,596 | topped out |
+| weights | of max | over seed 1 at 14,596 | topped out |
 |---|---:|---:|---:|
-| seed 1 at 14,596 (the student) | 27,547 ± 98 | | 12.5% |
-| 75% seed 1, 25% seed 2 | 27,037 ± 83 | −510 ± 109 | 8.6% |
-| 50% each | 26,562 ± 82 | −985 ± 112 | 9.1% |
-| 25% seed 1, 75% seed 2 | 26,508 ± 88 | −1,038 ± 114 | 8.4% |
-| seed 2 at 21,148 | 27,605 ± 93 | +58 ± 118 | 14.8% |
-| five late copies, both seeds | 26,734 ± 84 | −813 ± 115 | 9.1% |
-| seed 1 at 21,148 | 27,469 ± 95 | −78 ± 119 | 13.8% |
-| seed 1 at 27,420 | 27,656 ± 98 | +110 ± 121 | 14.9% |
-| seed 1, 14,596 and 21,148 | 27,392 ± 101 | −154 ± 126 | 9.5% |
-| seed 1, 14,596, 21,148 and 27,420 | 27,377 ± 109 | −170 ± 128 | 10.1% |
-| seed 1, all four from 8,508 | 27,450 ± 93 | −97 ± 118 | 8.1% |
-| seed 2, 14,596 and 21,148 | 27,625 ± 87 | +79 ± 112 | 11.8% |
+| seed 1 at 14,596 (the student) | 67.5% ± 0.24 | | 12.5% |
+| 75% seed 1, 25% seed 2 | 66.3% ± 0.20 | −1.25 ± 0.27 | 8.6% |
+| 50% each | 65.1% ± 0.20 | −2.41 ± 0.27 | 9.1% |
+| 25% seed 1, 75% seed 2 | 65.0% ± 0.22 | −2.54 ± 0.28 | 8.4% |
+| seed 2 at 21,148 | 67.7% ± 0.23 | +0.14 ± 0.29 | 14.8% |
+| five late copies, both seeds | 65.5% ± 0.21 | −1.99 ± 0.28 | 9.1% |
+| seed 1 at 21,148 | 67.3% ± 0.23 | −0.19 ± 0.29 | 13.8% |
+| seed 1 at 27,420 | 67.8% ± 0.24 | +0.27 ± 0.30 | 14.9% |
+| seed 1, 14,596 and 21,148 | 67.1% ± 0.25 | −0.38 ± 0.31 | 9.5% |
+| seed 1, 14,596, 21,148 and 27,420 | 67.1% ± 0.27 | −0.42 ± 0.31 | 10.1% |
+| seed 1, all four from 8,508 | 67.3% ± 0.23 | −0.24 ± 0.29 | 8.1% |
+| seed 2, 14,596 and 21,148 | 67.7% ± 0.21 | +0.19 ± 0.27 | 11.8% |
 
 - **The seeds have moved apart.** Seed 2 at 21,148 is as far from seed 1 at 14,596 (26.2, by the size of the weight difference) as each is from their common start (32.7 and 27.3).
 - **Averages top out less often** than the networks in them, and score fewer Tetrises.
@@ -681,34 +681,68 @@ Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Nothing was picked from 
 
 [Every race](results/weight-averages.csv). Made with [`tools/mix.py`](tools/mix.py) and [`tools/paired.py`](tools/paired.py).
 
+## Continuing the student in self-play for 24,000 more updates
+
+**The student hadn't levelled off. At a constant rate its slow average is still climbing, by 0.38 ± 0.10 points of max over the last 18,000 updates, and now leads the student by 1.25 ± 0.13, greedy. A long falling rate with bigger batches does worse.** Scores are percentages of the maximum, 40,800 points. Differences are in percentage points, averaged over both seeds, over 8,192 paired races on blocks 0–31.
+
+Both seeds continued from their last states (27,420 and 21,148 updates) at horizon 340, for about five hours on one core each:
+
+- **Constant:** rate .0001, 1,000 decisions an update.
+- **Falling:** 4,000 decisions an update, 400 boards a step, and a rate falling on a cosine from .0002 to .000006. It has a quarter of the updates, so equal decisions, and takes the same time.
+
+| Updates added (constant) | Constant, slow average, over the student | Falling, slow average, over the student |
+|---:|---:|---:|
+| 6,000 | +0.87 ± 0.13 | |
+| 12,000 | +0.95 ± 0.12 | +0.72 ± 0.13 |
+| 18,000 | +1.07 ± 0.13 | +0.79 ± 0.13 |
+| 24,000 | **+1.25 ± 0.13** | +0.88 ± 0.12 |
+
+At the end, by seed (the student scores 67.4%):
+
+| Network | seed 1 | over the student | seed 2 | over the student |
+|---|---:|---:|---:|---:|
+| **constant, average over 3,000 updates** | 68.8% (28,053) | +1.38 ± 0.15 | 68.5% (27,945) | +1.12 ± 0.14 |
+| constant, average over 1,000 | 68.4% | +1.07 ± 0.15 | 68.3% | +0.95 ± 0.14 |
+| constant, decayed finish | 68.4% | +1.03 ± 0.14 | 67.7% | +0.35 ± 0.15 |
+| constant, last network | 68.0% | +0.67 ± 0.15 | 67.5% | +0.12 ± 0.15 |
+| falling, average over 3,000 | 68.4% | +1.06 ± 0.14 | 68.1% | +0.71 ± 0.14 |
+| falling, last network | 68.2% | +0.83 ± 0.14 | 68.1% | +0.72 ± 0.15 |
+
+- **The slow average beats the decayed finish again,** by 0.56 ± 0.10 (0.36 and 0.76 by seed), after [the same result at 6,000 updates](#a-slow-average-instead-of-a-decayed-finish).
+- **The falling rate does what it should to noise:** its last network beats the constant rate's by 0.38 ± 0.10 and is level with its own average. But it ends 0.47 ± 0.10 behind the constant rate's slow average. The rate, the batch and the number of steps all changed together, so this doesn't say which one cost it.
+- **The gain is slow:** about 0.02 points of max for each 1,000 updates, or about 13 core-minutes.
+- The student itself was picked on blocks 0–3. ± is race luck only. The final networks haven't been raced with search; the 6,000-update ones [gained nothing there](#a-slow-average-instead-of-a-decayed-finish).
+
+[Every race](results/long-self-play.csv.gz), with the first quarter's in [slow-averages.csv](results/slow-averages.csv). Slow averages at the end, for development and not confirmed: [seed 1](models/student-slow3000-seed1-51420-development.bin), [seed 2](models/student-slow3000-seed2-45148-development.bin). Run with [`tools/carry.py`](tools/carry.py).
+
 ## A slow average instead of a decayed finish
 
-**A slow-moving average of the weights beats the decayed finish by 254 ± 49 points over two seeds, and costs no extra updates.** It leads the student by 370 ± 59, greedy, at the same time a move. These are 6,144 races on blocks 8–31, run after blocks 0–7 had picked the average.
+**A slow-moving average of the weights beats the decayed finish by 0.62 ± 0.12 points over two seeds, and costs no extra updates.** It leads the student by 0.91 ± 0.14, greedy, at the same time a move. These are 6,144 races on blocks 8–31, run after blocks 0–7 had picked the average.
 
 Both seeds of the student continued in self-play from their last states at the same constant rate, .0001, for 6,000 more updates (75 minutes). [`tools/carry.py`](tools/carry.py) keeps the averages: after every 40 updates each moves towards the playing network, with a time constant of 300, 1,000 or 3,000 updates. Play and training never use them. The decayed copies had the usual 1,000 further updates.
 
 | 340 pieces, greedy, blocks 8–31 | seed 1 (33,420) | over the student | topped out | seed 2 (27,148) | over the student | topped out |
 |---|---:|---:|---:|---:|---:|---:|
-| constant rate, last network | 27,425 ± 55 | −45 ± 69 | 16.3% | 27,491 ± 59 | +21 ± 72 | 13.5% |
-| decayed finish | 27,704 ± 55 | +233 ± 69 | 11.8% | 27,469 ± 57 | −2 ± 70 | 12.5% |
-| average over 1,000 updates | 27,769 ± 54 | +299 ± 68 | 12.5% | 27,812 ± 55 | +342 ± 68 | 12.0% |
-| **average over 3,000 updates** | 27,898 ± 54 | +428 ± 67 | 11.3% | 27,782 ± 55 | +312 ± 69 | 12.6% |
+| constant rate, last network | 67.2% ± 0.13 | −0.11 ± 0.17 | 16.3% | 67.4% ± 0.14 | +0.05 ± 0.18 | 13.5% |
+| decayed finish | 67.9% ± 0.13 | +0.57 ± 0.17 | 11.8% | 67.3% ± 0.14 | −0.00 ± 0.17 | 12.5% |
+| average over 1,000 updates | 68.1% ± 0.13 | +0.73 ± 0.17 | 12.5% | 68.2% ± 0.13 | +0.84 ± 0.17 | 12.0% |
+| **average over 3,000 updates** | 68.4% ± 0.13 | +1.05 ± 0.16 | 11.3% | 68.1% ± 0.13 | +0.76 ± 0.17 | 12.6% |
 
-- **On blocks 0–7 first** (2,048 races), against the decayed finish over both seeds: +128 ± 80 for 300 updates, +210 ± 86 for 1,000 and +267 ± 79 for 3,000. On the fresh blocks 1,000 updates gives +205 ± 48.
+- **On blocks 0–7 first** (2,048 races), against the decayed finish over both seeds: +0.31 ± 0.20 for 300 updates, +0.51 ± 0.21 for 1,000 and +0.65 ± 0.19 for 3,000. On the fresh blocks 1,000 updates gives +0.50 ± 0.12..
 - **1,000 or 3,000 isn't settled.** Seed 1 prefers the longer and seed 2 shows no difference. Both runs were already strong, so an average reached back only over good networks. From scratch, 3,000 may be too long.
-- **The older runs agree.** Averaging the last three archived constant-rate copies, spread over 3,300 updates, gains 393 ± 117 and 390 ± 122 over the last copy, level with those runs' decayed finishes (+98 ± 115 and −94 ± 114). Those are the best of five averages, on blocks 0–7. Averaging nine copies was no better.
-- **This doesn't show that the student is still improving.** Its last networks score the same as before these 6,000 updates. The gain could all come from averaging. The runs continue to 24,000 updates, which should tell.
+- **The older runs agree.** Averaging the last three archived constant-rate copies, spread over 3,300 updates, gains 0.96 ± 0.29 and 0.96 ± 0.30 over the last copy, level with those runs' decayed finishes (+0.24 ± 0.28 and −0.23 ± 0.28). Those are the best of five averages, on blocks 0–7. Averaging nine copies was no better.
+- **These races alone don't show that the student is still improving,** since its last networks score the same as before. [The longer runs](#continuing-the-student-in-self-play-for-24000-more-updates) do.
 - ± covers race luck only, not luck of the run. This is not yet a confirmed player.
 
-**With the best player's search the gain doesn't show: −19 ± 98 over both seeds.** Adaptive search up to three pieces ahead at price .001, with the pruner fitted to the student, 1,024 paired races on blocks 4–7:
+**With the best player's search the gain doesn't show: −0.05 ± 0.24 over both seeds.** Adaptive search up to three pieces ahead at price .001, with the pruner fitted to the student, 1,024 paired races on blocks 4–7:
 
 | 340 pieces, blocks 4–7 | with search | over the student | topped out | greedy, over the student |
 |---|---:|---:|---:|---:|
-| student | 30,092 ± 100 | | 3.4% | |
-| seed 1's slow average | 30,071 ± 122 | −21 ± 119 | 5.0% | +247 ± 159 |
-| seed 2's slow average | 30,075 ± 113 | −17 ± 121 | 4.0% | +200 ± 161 |
+| student | 73.8% ± 0.25 | | 3.4% | |
+| seed 1's slow average | 73.7% ± 0.30 | −0.05 ± 0.29 | 5.0% | +0.61 ± 0.39 |
+| seed 2's slow average | 73.7% ± 0.28 | −0.04 ± 0.30 | 4.0% | +0.49 ± 0.39 |
 
-These races are too few to rule out a gain of up to about 180. Search may already correct the errors that averaging removes, or the pruner may suit the student better; neither has been tested. [Every race](results/slow-averages-search.csv), with the student's in [three-ahead.csv](results/three-ahead.csv).
+These races are too few to rule out a gain of up to about 0.4. The pruner isn't the reason: on each network's own boards it prunes away the best landing in 4.5% of cases for the student, 4.6% for seed 1 and 4.8% for seed 2 ([screen](results/slow-averages-pruner.csv)), and all three keep the well on the same side. Search may already correct the errors that averaging removes, which is untested. [Every race](results/slow-averages-search.csv), with the student's in [three-ahead.csv](results/three-ahead.csv).
 
 [Every race](results/slow-averages.csv). The two 3,000-update averages, for development only and not confirmed: [seed 1](models/student-slow3000-seed1-33420-development.bin), [seed 2](models/student-slow3000-seed2-27148-development.bin). Build with `SPATIAL=1 WIDTH=16 CAP=340`.
 

@@ -320,8 +320,9 @@ The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Di
 | 50,000 | 49% | 70,000 (57,000–85,000) | 1,400,000 | 250,000 (190,000–320,000) | 5,100,000 |
 | 150,000 | 46% | 130,000 (110,000–160,000) | 2,900,000 | 670,000 (480,000–940,000) | 15,000,000 |
 | 500,000 | 40% | 240,000 (180,000–320,000) | 6,000,000 | 1,100,000 (660,000–1,900,000) | 28,000,000 |
+| 1,500,000 | 35% | 600,000 (400,000–900,000) | 17,000,000 | 3,300,000 (1,600,000–6,700,000) | 94,000,000 |
 
-Now a higher V gives more Tetrises per life all the way up, for only a few points of Tetris share. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on fresh pieces (streams 4001 on) decides what stands:
+V = 1,500,000 (`models/tetris-rc-third-1500000-1.bin`) began from the V = 500,000 network, so it has had 3,900 more updates than the others. Its look-ahead estimate rests on 8 deaths in replays, and nothing has been played directly. Now a higher V gives more Tetrises per life all the way up. The Tetris share falls from 49% to 35%. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on fresh pieces (streams 4001 on) decides what stands:
 
 | Play | Pieces | Deaths | Pieces per life (95%) | Tetrises per life (95%) | Lines as Tetrises | Score | Time per move |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -1613,24 +1614,24 @@ The best known player at each size, at 340 pieces without search, collected from
 
 ### Five times the arithmetic, from random weights
 
-Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
+Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
 
-| Five times the arithmetic, 2,400 + 1,000 updates | Score | Core-hours | Today's, same seed and updates | Difference |
-|---|---:|---:|---:|---:|
-| Seed 642556484 | 26,644 ± 52 | 2.4 | 25,937 | +708 ± 67 |
-| Seed 1103189712 | 26,512 ± 51 | 3.0 | 25,984 | +528 ± 63 |
+**After 15,000 + 1,000 updates the first seed scores 67.2% of max, 1.07 ± 0.15 points ahead of today's network with the same seed and updates.** It is also 0.46 ± 0.15 ahead of the same seed's 4-hour copy, for about 3.3 times the core-hours. One seed so far. Each row is paired with today's network of the same seed:
 
-**After 7,200 + 1,000 updates both seeds are ahead of today's network at equal updates, by 441 on average.** Each is paired with today's network of the same seed:
+| Five times the arithmetic | Updates | Score | Core-hours | Topped out | Equal updates | Today's after 2 hours (2.2) | 4 hours (4.2) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Seed 642556484 | 2,400 + 1,000 | 65.3% (26,644) | 2.4 | 13.3% | +1.74 ± 0.16 | −0.78 ± 0.15 | −1.39 ± 0.15 |
+| | 7,200 + 1,000 | 66.5% (27,121) | 6.4 | 17.4% | +1.31 ± 0.16 | +0.39 ± 0.15 | −0.22 ± 0.15 |
+| | **15,000 + 1,000** | **67.2% (27,399)** | 14.1 | 15.6% | **+1.07 ± 0.15** | +1.07 ± 0.15 | +0.46 ± 0.15 |
+| Seed 1103189712 | 2,400 + 1,000 | 65.0% (26,512) | 3.0 | 12.3% | +1.29 ± 0.15 | −0.73 ± 0.15 | −1.25 ± 0.15 |
+| | 7,200 + 1,000 | 66.4% (27,095) | 7.4 | 13.4% | +0.85 ± 0.16 | +0.70 ± 0.15 | +0.18 ± 0.15 |
 
-| Five times the arithmetic | Score | Core-hours | Equal updates (1.2 core-hours) | 2 hours (2.2) | 4 hours (4.2) |
-|---|---:|---:|---:|---:|---:|
-| Seed 642556484 | 27,121 ± 50 | 6.4 | +536 ± 65 | +159 ± 61 | −91 ± 61 |
-| Seed 1103189712 | 27,095 ± 49 | 7.4 | +345 ± 64 | +286 ± 62 | +72 ± 62 |
+- **It's still improving, by 0.68 points from 7,200 to 15,000,** but the lead at equal updates isn't growing. Against the other seed's equal-update copy the 15,000 lead is 1.45 ± 0.15.
+- **Nothing here compares equal core-hours past 4.** Today's network gained about 0.6 points between its 2-hour and 4-hour copies, and has no from-scratch copy of this recipe at 6 or 14 core-hours. So the last column favours the larger network at 7,200 and more so at 15,000.
+- **The 14.1 core-hours are too high.** Other jobs on the machine slowed some of these updates up to three times. At the undisturbed 0.67 s an update it would be about 12.
+- **Time per move is about 270 µs,** timed on four cores at once. The equal-time comparison is under [inside a search](#five-times-the-arithmetic-inside-a-search).
 
-- **The lead at equal updates hasn't grown:** it was 618 on average at 2,400 + 1,000. The 15,000 and 26,800 copies show whether it lasts.
-- **Not ahead for its cost.** The two average 27,108, and the two 4-hour copies of today's network 27,118 with about 60% of the core-hours. There's no copy of today's network at 6.4 core-hours to compare with. Both seeds shared their machine with another job for a few minutes, which adds to their core-hours.
-
-The first seed's 2,400 copy against today's network at each length:
+The first seed's 2,400 copy against today's network at each length, in points:
 
 | Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |
 |---|---:|---:|---:|---:|
@@ -1638,11 +1639,37 @@ The first seed's 2,400 copy against today's network at each length:
 | 1 hour | 7,200 + 1,000 | 1.2 | +60 ± 66 | −105 ± 65 |
 | 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | −317 ± 63 | −165 ± 64 |
 
-- **Ahead at equal updates on both seeds, so far.** An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 at this mark, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
+- An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 points at this mark, so 2,400 is a check for trouble, not a verdict.
 - **Behind at equal core-hours,** by about 240 for the first seed against the 2-hour copies. The second, at 3.0 core-hours, is 297 and 449 behind them. The machines differ, and four threads waste some of their time.
 - **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
 
 Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. The second seed's updates took 0.74 s early on, 0.82–0.85 s from 2,000 to 5,200, and 0.59–0.67 s after that. The machine's speed varies, so that range is as near as this gets to a settled cost.
+
+#### Five times the arithmetic, inside a search
+
+**With search at equal time per move it's level at about 1.6 ms, and ahead of an equally trained network at about 5 ms.** Against today's network at similar training cost it's never clearly ahead. The larger network is the 7,200 + 1,000 copy above (6.4 core-hours, one seed). Today's are the same seed's copies at the same updates (1.2 core-hours) and after 4 hours (4.2). Adaptive search up to three ahead, blocks 0–7, 2,048 races each. The maximum is 40,800 points.
+
+| Player | About 1.6 ms a move | Evaluations | About 5 ms | Evaluations |
+|---|---:|---:|---:|---:|
+| Five times | 73.23% of max ± 0.18 | 251 | 73.97% of max ± 0.18 (30,181) | 891 |
+| Today's, same updates | 73.01% ± 0.19 | 733 | 73.31% ± 0.21 | 2,141 |
+| Today's, 4 hours | 73.10% ± 0.20 | 766 | 73.68% ± 0.20 (30,061) | 2,279 |
+
+Five times minus today's, points of max, paired by race:
+
+| Compared at | Today's network | Short | Long |
+|---|---|---:|---:|
+| equal time | same updates | +0.22 ± 0.22 | **+0.66 ± 0.24** |
+| equal time | 4 hours | +0.13 ± 0.23 | +0.29 ± 0.22 |
+| similar evaluations | same updates | +0.64 ± 0.23 | +0.97 ± 0.22 |
+| similar evaluations | 4 hours | +0.17 ± 0.22 | +0.87 ± 0.23 |
+
+- **Similar evaluations** are 251 against 287 and 299 at the short point, and 891 against 733 and 766 at the long one, which flatters the larger network a little.
+- **Cost:** 6.75 µs an evaluation against 1.52, and about 138 µs for the first look at a new board against 23, so 5.3–5.6 times in a two-ahead search. If the first look cost no more, in evaluations, than today's, it would save about 16% of its time, worth about 0.1 points of max.
+- **Tetris rate** 71.8% and 72.7% at the two points, against 72.0% and 72.5% for the 4-hour network.
+- **Times** come from 16 rounds of short turns on all four cores, the same races for every player: the larger network took 0.95 of the 4-hour network's time at the short point and 1.02 at the long one (each ± about 7%). Prices were set from time alone. The ms are converted from evaluation counts to this machine's faster state; it ran about 1.5 times slower here.
+- It uses [its own pruner](models/pruner/five-642556484-8200-medium.net), since today's costs it 3.1 points of max, and [its own table](models/adaptive/five-642556484-8200-three-ahead.txt), whose third level is the generator's rescaled. Its own pruner may still cost it a little (−174 ± 163 points against unpruned best 3).
+- One training seed a shape, and ± is race luck only. [Summary](results/five/search.csv), [every race](results/five/search-races.csv).
 
 ## Tuning the from-scratch recipe
 

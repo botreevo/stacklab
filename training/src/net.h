@@ -224,10 +224,11 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
   backBoth(c,e,SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
 }
 #endif
-static void clockInputs(int n,float *x){
- for(int j=0;j<14;j++){double d=j-13*log1p(n)/log1p(CLOCK);x[j]=BUMPS?exp(-.5*d*d):0;}
- x[14]=n/(float)CLOCK;x[15]=1;
+static void clockAt(int n,int scale,float *x){ // the clock inputs with n pieces left, in a network with CLOCK=scale
+ for(int j=0;j<14;j++){double d=j-13*log1p(n)/log1p(scale);x[j]=BUMPS?exp(-.5*d*d):0;}
+ x[14]=n/(float)scale;x[15]=1;
 }
+static void clockInputs(int n,float *x){clockAt(n,CLOCK,x);}
 #if DIAL
 // The inputs for a price: its place on the dial from -1 to 1, 9 bumps along it, and 1.
 static double dialPrice[DIAL+2];

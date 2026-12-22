@@ -4,10 +4,10 @@
 #include <stdlib.h>
 #include "board.h"
 #include "pruner.h"
-enum {MOST=1<<22};
-static int lines[MOST],cells[MOST],passed;
+enum {ROOM=1<<22};
+static int lines[ROOM],cells[ROOM],passed;
 static void spy(const uint32_t *cols,const uint16_t *rows,int linesLeft,float *z){
- if(passed<MOST){lines[passed]=linesLeft;for(int i=0;i<20;i++)cells[passed]+=__builtin_popcount(rows[i]);passed++;}
+ if(passed<ROOM){lines[passed]=linesLeft;for(int i=0;i<20;i++)cells[passed]+=__builtin_popcount(rows[i]);passed++;}
  prunerPass(cols,rows,linesLeft,z);
 }
 #define prunerPass spy
@@ -21,7 +21,7 @@ int main(int argc,char **argv){
  assert(argc==3&&RACE_H>2*PLAN);
  setenv("PRUNER_NET",argv[2],1);setenv("PRUNE","99,.8",1);setenv("RACES","0-0",1);
  char *args[]={"race","0","0",argv[1]};race_main(4,args);
- assert(passed>1000&&passed<MOST);
+ assert(passed>1000&&passed<ROOM);
  int early=passed/2; // the plan is full for the first 900 pieces
  for(int i=0;i<early;i++){
   int most=(4*PLAN+cells[i]-LEFTOVER)/10,least=(4*(PLAN-3)+cells[i]-LEFTOVER)/10;

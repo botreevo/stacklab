@@ -850,7 +850,7 @@ A network that scores every placement of all seven pieces in one pass over a boa
 
 - **The side matters far more than the shape.** The 5x network's pruner suits a right-well network of another shape without refitting. An earlier version of this section blamed the shape.
 - **In races**, a pruner for the wrong side costs the 5x network 1,268 ± 193 points, against 174 ± 163 for its own (best 3, 512 races). It costs the right-well extra-convolution seed 1,240 ± 198, and still 444 ± 184 when keeping 95%. The left-well seed loses nothing measurable (+8 ± 170), nor did four other networks checked.
-- **Before borrowing one,** run `prunescreen` for every seed. If the side differs, flip the network with [`mirror_model.py`](tools/mirror_model.py) or fit a pruner to it. I haven't raced a flipped network here.
+- **Before borrowing one,** run `prunescreen` for every seed. If the side differs, use a pruner from the same side or fit one. Flipping the network itself with [`mirror_model.py`](tools/mirror_model.py) isn't free: it cost one right-well network 622 ± 96 points without search (4,096 paired races, blocks 8–23, run by another session), though three left-well ones lost nothing. The game probably isn't quite symmetric in which landings can be reached.
 - [Every combination](results/pruner-well-side.csv). [`mirrorboards.c`](src/mirrorboards.c) flips the held-out boards.
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.

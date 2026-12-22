@@ -5,6 +5,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+// A stack higher than CEILING after its lines clear ends the game. The real game is 15. Lower makes
+// deaths common enough to study.
+#ifndef CEILING
+#define CEILING 15
+#endif
 // ---------------- board ----------------
 static const int GRIDS[28] = {
   0x00F0, 0x2222, 0x00F0, 0x2222, 0x0660, 0x0660, 0x0660, 0x0660, 0x0E20, 0x44C0, 0x8E00, 0x6440,
@@ -80,7 +85,7 @@ static Board after(const Board *src, int grid, int row, int col) {
     flip(&b, i, col + k % 4);
   }
   clearLines(&b);
-  for (int j = 0; j < 10; j++) if (20 - bitLength(b.cols[j]) < 5) b.finished = 1;
+  for (int j = 0; j < 10; j++) if (bitLength(b.cols[j]) > CEILING) b.finished = 1;
   return b;
 }
 

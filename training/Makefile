@@ -39,6 +39,10 @@ test: all
 	$(BUILD)/test-slide
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=100 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/depths.c -lm -o $(BUILD)/test-depths
 	$(BUILD)/test-depths models/zen-countdown-100.bin
+	$(CC) $(FLAGS) tests/survive.c -lm -o $(BUILD)/test-survive
+	$(BUILD)/test-survive
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/live.c -lm -o $(BUILD)/test-live
+	$(BUILD)/test-live
 	python3 tools/check_models.py
 clean:
 	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
@@ -48,6 +52,13 @@ $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 $(BUILD)/sweep: src/eval.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -DSWEEP=1 $< -lm -o $@
+
+# Trained to survive and nothing else. It has no clock: make CAP=1 $(BUILD)/live
+$(BUILD)/live: src/live.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/survive: src/survive.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/clears: src/clears.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@

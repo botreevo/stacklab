@@ -39,7 +39,7 @@ Width 32, from random weights, seven-piece targets (`EXPECT=1`, `DELTA=1`), 1,30
 - **Not for the sake of Tetrises.** Both arms clear about 51% of their lines as Tetrises (51.3% and 50.6%). The horizon-500 networks swap some triples (8.2% to 5.6%) for singles and doubles.
 - **Tetrises depend on height** in both arms: about 60% of lines at a stack of 8–10 rows, and 30–38% at 14 ([by height](results/long-horizon-clears-height.csv)).
 - **Many top-outs come at the end.** In 1,000-piece races 14% of horizon-500 games die before the last 50 pieces and another 22% within them, where little is lost.
-- Four seeds, one shape and one training time. Horizon 1,000 is not yet tested.
+- Four seeds, one shape and one training time. Horizon 1,000 is not yet tested. Horizon 340 is at least as good as 500 in 340-piece races (below).
 
 **Points per life** is points per piece divided by deaths per piece, and is what an endless game is worth. Halving deaths is worth as much as doubling the scoring rate.
 
@@ -54,6 +54,12 @@ for s in 400 401; do for c in 100 500; do # both arms at once, two seeds each
   SEEDS=$s COMPUTE_OUTPUT=runs-long/c$c-s$s python3 tools/timed.py 2 build-c$c/train build-c$c-d/train 4000 1300 &
 done; wait; done
 ```
+
+### Horizon 340
+
+At 340 pieces, planning 340 ahead shows no sign of being worse than 500. The same recipe and seeds with CAP 340 score 24,281 ± 180 in 340-piece races (PLAY_H 340), against 23,453 for CAP 500: +828 ± 347, ahead on all four seeds.
+
+**The size of that gap is confounded.** The horizon-340 arm ran later, by itself, on a faster machine, and made 6–25% more updates in the same time. The pairs with a 24% head start gained 966 and 1,752, those with 6% gained 244 and 349. In continuous play one of the four scores about 4,560 points per 100, the others about 7,440. [Networks](results/long-horizon-340.csv), [differences](results/long-horizon-340-paired.csv) (every arm minus horizon 340).
 
 ### Deaths come at a steady rate
 

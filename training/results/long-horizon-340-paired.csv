@@ -1,0 +1,13 @@
+game,measure,arm,seeds,mean,se_seeds,minus,paired_seeds,difference,difference_se_seeds,difference_se_blocks
+340-piece race,points,H340,4,24280.9,180.0,H340,,,,
+340-piece race,points,H100,4,22729.3,113.0,H340,4,-1551.6,275.3,40.3
+340-piece race,points,H500,4,23453.2,226.4,H340,4,-827.7,346.8,34.1
+340-piece race,mid-game deaths per million,H340,4,240.1,22.9,H340,,,,
+340-piece race,mid-game deaths per million,H100,4,345.9,7.8,H340,4,105.8,30.6,8.0
+340-piece race,mid-game deaths per million,H500,4,242.0,8.1,H340,4,1.9,26.3,6.6
+continuous,points per 100,H340,4,6723.9,721.4,H340,,,,
+continuous,points per 100,H100,4,7136.1,33.2,H340,4,412.2,740.6,14.9
+continuous,points per 100,H500,4,7044.2,112.8,H340,4,320.2,797.7,16.1
+continuous,deaths per million,H340,4,254.7,109.4,H340,,,,
+continuous,deaths per million,H100,4,462.1,6.4,H340,4,207.4,114.3,17.6
+continuous,deaths per million,H500,4,117.6,7.4,H340,4,-137.1,102.9,12.0

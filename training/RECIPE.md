@@ -24,7 +24,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | running (`plainadam`) |
 | 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
 | 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | running (`notarget`) |
-| 18 | Finish | the network kept is a running average over about 1,000 updates (`-DAVERAGE=1000`), only watched while training | stop, and keep the last network | **tested**: beats the decayed finish it replaces, by 0.29 and 0.74 points of max. No finish costs 0.64. A check under search is running |
+| 18 | Finish | the network kept is a running average over about 1,000 updates (`-DAVERAGE=1000`), only watched while training | stop, and keep the last network | **tested**: beats the decayed finish it replaces, by 0.29 and 0.74 points of max. No finish costs 0.64. With search it leads by 0.56 |
 | 19 | Clipping | none | | already the simplest |
 | 20 | Collapse check | stop after 100 updates of nothing but top-outs, and try another seed | none | no collapse known in this shape |
 | | **Network** | | | |
@@ -69,6 +69,15 @@ Scores are the share of the maximum possible, 120 points for each of the 340 pie
 | 10,500 | mean | | | | **+0.74 ± 0.11** | | | −1.09 ± 0.11 | |
 
 - **It takes a part out.** `-DAVERAGE=1000` is one line of training and one setting. It replaces the second build, the decay schedule and choosing the end in advance. The four comparisons come from two training runs, so they aren't four independent wins.
+- **It holds up with search, so the decayed finish is dropped.** Both 10,500-update networks with the adaptive dial at .002, 2,048 paired races each, blocks 0–7, settings fixed beforehand ([every race](results/ablations/average-search-races.csv)):
+
+  | Seed | Decayed finish, of max | Topped out | Average over 1,000, of max | Topped out | Lead |
+  |---|---:|---:|---:|---:|---:|
+  | 642556484 | 71.8% | 4.7% | 72.5% | 3.9% | +0.68 ± 0.22 |
+  | 1103189712 | 72.3% | 4.8% | 72.7% | 6.8% | +0.45 ± 0.24 |
+  | mean | | | | | **+0.56 ± 0.16** |
+
+  The second seed still tops out more, by 2.0 ± 0.7 races in 100, but over half of its top-outs come in the last 20 pieces, and its score is higher all the same. The student gained nothing measurable from averaging under its own best search.
 - **3,000 is right for the student and wrong here.** The student was strong throughout its average. From scratch, 3,000 updates reach back to networks that were still improving fast. That is the likely reason, not a tested one.
 - **Top-outs on seed 1103189712** come down from 26.4% with three copies to 18.3%, still above the decayed 13.4%.
 - The averages start from the network at 2,400 updates. It keeps under 1% of the weight in the shorter average, but 14% and 7% in the longer one.

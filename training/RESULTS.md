@@ -2477,23 +2477,25 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 
 A likely reason: the network never settled on a side. Its lowest column is at the left edge on 51% of boards and at the right on 25%, where the other networks here have one side on 70–90%. The game's own asymmetry also makes the mirrored boards' targets slightly wrong on 2–3% of boards. Neither was tested separately.
 
-### Continuing the record network at a lower rate: half way
+### Continuing the record network at a lower rate
 
-**The lower rate gets there sooner, not further.** Going on at 0.0001 led the same network going on at 0.0005 by 0.30 ± 0.12 points of max at 39,800 updates, but at 45,800 they are level (−0.08 ± 0.13). Both are then about 0.9 above the record player's network without search. The planned main comparison is at 51,800, so this isn't final. Change from the record network (68.0%), 3,000-update averages, 8,192 paired races on blocks 0–31, ± race luck:
+**24,000 more updates at 0.0001 lift the record player's network by 1.06 ± 0.13 points of max without search. Going on at the old 0.0005 does as well (+0.99 ± 0.15), so the lower rate buys nothing in the end.** It only gets there sooner: it led by 0.30 ± 0.12 after 12,000 updates and was level at 18,000 and 24,000. Neither gain has shown with search. Change from the record network (68.0%), 3,000-update averages, 8,192 paired races on blocks 0–31, ± race luck:
 
-| Copy | 33,800 updates | 39,800 updates | 45,800 updates |
-|---|---:|---:|---:|
-| pieces a | +0.48 ± 0.14 | +0.99 ± 0.14 | +0.96 ± 0.15 |
-| pieces b | +0.61 ± 0.15 | +0.88 ± 0.14 | +0.82 ± 0.15 |
-| pieces a, no survival loss | +0.57 ± 0.14 | +0.83 ± 0.14 | stopped |
-| pieces b, no survival loss | +0.52 ± 0.15 | +0.74 ± 0.15 | stopped |
-| **mean of the copies** | **+0.55 ± 0.12** | **+0.86 ± 0.12** | **+0.89 ± 0.13** |
-| control: one run at 0.0005 | | +0.56 ± 0.15 | +0.97 ± 0.15 |
+| Copy | 33,800 updates | 39,800 | 45,800 | 51,800 |
+|---|---:|---:|---:|---:|
+| pieces a | +0.48 ± 0.14 | +0.99 ± 0.14 | +0.96 ± 0.15 | +1.08 ± 0.15 |
+| pieces b | +0.61 ± 0.15 | +0.88 ± 0.14 | +0.82 ± 0.15 | +1.04 ± 0.14 |
+| pieces a, no survival loss | +0.57 ± 0.14 | +0.83 ± 0.14 | stopped | |
+| pieces b, no survival loss | +0.52 ± 0.15 | +0.74 ± 0.15 | stopped | |
+| **mean of the copies** | **+0.55 ± 0.12** | **+0.86 ± 0.12** | **+0.89 ± 0.13** | **+1.06 ± 0.13** |
+| control: one run at 0.0005 | | +0.56 ± 0.15 | +0.97 ± 0.15 | +0.99 ± 0.15 |
+| copies minus control | | +0.30 ± 0.12 | −0.08 ± 0.13 | +0.07 ± 0.13 |
 
-- **A change to the plan:** the two copies without the survival loss were stopped at 17:08, at about 43,700 updates, to free cores. So from 45,800 on, the mean is of two copies. They were 0.15 ± 0.10 behind their partners at 39,800.
+- **The planned main comparison is the mean at 51,800,** +1.06 ± 0.13 (69.1% of max).
+- **Changes to the plan:** the two copies without the survival loss were stopped at 17:08, at about 43,700 updates, to free cores, so from 45,800 on the mean is of two copies. They were 0.15 ± 0.10 behind their partners at 39,800. The races with search at 51,800 were put off, because [search already makes the corrections that longer training learns](#search-and-longer-training-fix-the-same-mistakes).
 - The control is one run, and how much such runs vary isn't in the ±.
-- **The copies gained nothing from 39,800 to 45,800,** while the control went on improving.
-- The 1,000-update averages give +0.61, +0.93 and +0.84, and the control's +0.70 and +0.88.
+- The 1,000-update averages give +0.61, +0.93, +0.84 and +0.94, and the control's +0.70, +0.88 and +1.06.
+- Both copies still have their right well at the end (lowest column at the right edge on 76% of boards).
 - [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).
 - **None of it shows with search:** −0.07 ± 0.19 at 39,800 updates, for the two copies with the survival loss (−0.06 ± 0.22 and −0.07 ± 0.21) against the record player's 74.28%. These are 2,048 paired races on blocks 0–7 at its record settings. Without search the same two copies lead by 1.06 ± 0.25 on those races, so search takes the gain away and race luck doesn't explain it. A true gain above about 0.3 with search is unlikely here. The copies top out in 4.6% of races against 3.5%, a difference of 1.1 ± 0.5. Why isn't tested. One possibility is that search already corrects the mistakes that more training removes. [Races](results/tune/continued-search-races.csv).
 - **Leaving out the survival loss doesn't help:** 0.00 ± 0.10, then −0.15 ± 0.10.
@@ -2554,7 +2556,7 @@ Paired by race, mean of the two seeds, ± race luck:
 - Tops out, in % of races, record network and first copy: 13.2 and 10.7 without search, 7.5 and 7.0 one ahead, 3.5 and 4.4 at the record setting, 4.6 and 5.1 with own tables.
 - The pruner check covers one reply deep. [Every race](results/tune/borrowed-parts-races.csv).
 
-**The plan.** Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). Each uses a pruner or a price table that wasn't fitted to it. Written at 17:12 UTC on 22 December, before any of these races.
+**The plan.** Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate). Each uses a pruner or a price table that wasn't fitted to it. Written at 17:12 UTC on 22 December, before any of these races.
 
 The first copy (pieces a, 39,800 updates, 3,000-update average) against the record network, blocks 0–7, 2,048 paired races a setting:
 

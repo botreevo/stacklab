@@ -2087,7 +2087,7 @@ The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0
 
 ### A rate that falls from the start
 
-**No clear winner between lowering the rate smoothly over the whole run and holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). Every gain comes from a seed where the two schedules also put the well on different sides, so side and schedule can't be told apart here.
+**No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates.
 
 The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. Scores are % of max, raw points in brackets. ± covers race luck only unless it says otherwise.
 
@@ -2106,7 +2106,7 @@ The recipe above from random weights, same seeds and pieces on both sides. The f
 
 ![Constant against falling rates, by seed](results/falling/falling-rate-v2.png)
 
-- **Side and schedule moved together.** All four falling runs settled on a right well; three of the four constant ones settled on a left well. Falling is ahead exactly where the sides differ, and behind on the only seed where both are right. A [right well](#left-and-right-wells) may score better, a falling rate may help, or the seeds may just differ. A fair test needs pairs on the same side, or many more seeds.
+- **Side and schedule moved together.** All four falling runs settled on a right well; three of the four constant ones settled on a left well. Falling is ahead exactly where the sides differ, and behind on the only seed where both are right. The 0.91 ± 0.14 taken off for a left well was measured on the constant recipe at 8,200 updates, so the correction is approximate, above all for the longer runs. Different seeds with the same side agree: three right-well constant runs at 8,200–8,600 updates average 65.9% (26,870), the four falling ones 65.6% (26,768).
 - **The falling runs land closer together:** 0.45 points of max from lowest to highest, against 2.12 for the constant ones. That was noticed afterwards, and may also come from the sides.
 - **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 0.47 ± 0.15. The falling pair averages 67.1% of max (27,383), which is 0.82 ± 0.18 above run 1 of the generator and level with the first student (−0.16 ± 0.18). The constant pair averages 66.6% (27,190). No single network clearly passes the student; the best two are 0.16 ± 0.20 and 0.15 ± 0.20 above it.
 - **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 0.83 ± 0.16 and 0.70 ± 0.15.

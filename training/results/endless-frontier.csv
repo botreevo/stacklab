@@ -25,4 +25,4 @@ survivor seed 1 + risky,small bands,survival,3 landings above -6,100000000,4,250
 "self-adjusting price, log loss, from survivor",small bands,tetrises,none,40000000,463,86393,78871,94836,42.2,3648,61.8,1,development
 "self-adjusting price, mean loss, from points price 1e8",small bands,tetrises,none,40000000,178,224719,194027,261762,37.9,8514,57.4,1,development
 "self-adjusting price, mean loss, from scratch",small bands,tetrises,none,40000000,967,41365,38838,44101,44.3,1829,63.9,1,development
-points price 3e7 + risky,rows and columns,points,3 landings above -10,40000000,10,4000000,2175053,8341347,47.32,189278,67.402,1,40M fresh pieces (streams 2001-2008)
+points price 3e7 + risky,rows and columns,points,3 landings above -10,80000000,20,4000000,2589971,6548510,47.33,189303,67.408,1,80M fresh pieces (streams 1-8 and 2001-2008)

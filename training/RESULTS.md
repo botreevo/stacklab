@@ -2463,6 +2463,33 @@ The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0
 - **Also reported:** every mark (6,000, 12,000, 18,000, 24,000) and the 1,000-update averages.
 - **Control:** the same seed going on at 0.0005, run separately, at equal updates. Without it a gain could be from more training or from the lower rate. It is one run, with the survival loss on.
 
+### Twice as long, and an average for a finish
+
+**Going on to 54,000 updates adds about a point of max, and a running average beats the decayed finish at both lengths, on both seeds.** The one-phase recipe at a constant 0.0005, two seeds, one core each. Greedy 340-piece races, blocks 0–31, 8,192 a network, % of max. Race luck is about ±0.12 on each score.
+
+| Updates | Core-hours | Network | 1717972484, left well | 2469936583, right well |
+|---:|---:|---|---:|---:|
+| 27,800 | 5.0 | last network, no finish | 65.55 | 67.04 |
+| 27,800 | 5.1 | decayed (26,800 + 1,000) | 65.66 | 67.68 |
+| 27,800 | 5.0 | average over 300 updates | 66.39 | 68.13 |
+| 27,800 | 5.0 | average over 1,000 | [66.43](models/onephase-1717972484-27800-avg1000.bin) | [68.03](models/onephase-2469936583-27800-avg1000.bin) |
+| 27,800 | 5.0 | average over 3,000 | 66.42 | 68.11 |
+| 54,000 | 9.5 | decayed (53,000 + 1,000) | 66.35 | 68.38 |
+| 54,000 | 9.5 | average over 300 | 67.08 | 68.76 |
+| 54,000 | 9.5 | average over 1,000 | [67.20](models/onephase-1717972484-54000-avg1000.bin) | [69.01](models/onephase-2469936583-54000-avg1000.bin) (28,156) |
+| 54,000 | 9.5 | average over 3,000 | [67.40](models/onephase-1717972484-54000-avg3000.bin) | [69.17](models/onephase-2469936583-54000-avg3000.bin) (28,220) |
+
+Paired by race, mean of the two seeds, ± race luck:
+
+- **Average against decayed finish, equal updates.** The comparison named before any score was the 3,000-update average at 54,000: +0.92 ± 0.10. The 1,000-update one leads by 0.56 ± 0.10 at 27,800 and 0.74 ± 0.09 at 54,000.
+- **Twice the training:** +0.88 ± 0.11 for the 1,000-update average, +1.02 ± 0.09 for the 3,000. The networks were still improving.
+- **The averaging length hardly matters.** At 27,800 the three are within 0.1 of each other. At 54,000 the longest is ahead by 0.18 over the 1,000 one, too little to call on two seeds.
+- **The seeds stay 1.6 to 2.0 apart** at every stage. The [well side](#a-right-well-causes-a-higher-score) probably explains part of it.
+- **How.** An average moves towards the playing network every 40 updates and is never used for play or training. These began from the network at 22,800 updates, so at 27,800 the longest still had 19% of its weight there.
+- Development races only. The machine ran at about half to two thirds of its usual speed, so compare updates rather than hours with other runs.
+
+[Scores](results/averages/summary.csv), [races](results/averages/races.csv).
+
 ### A rate that falls from the start
 
 **No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates.

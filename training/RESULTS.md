@@ -2949,6 +2949,42 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 
 [Every race](results/luck/races.csv.gz), [`src/luck.c`](src/luck.c), [`tools/luck.py`](tools/luck.py).
 
+### A fixed test set judged by playing on, closed
+
+**With search the test set was right, including on a new way of training. Without search it wasn't, and nobody should use it there. It's kept only as a record: races with [the luck taken out](#taking-the-luck-out) cost about as much, have no blind spot and count Tetrises.** All gaps here are NES score, in points of max.
+
+The aim was to rank networks cheaply on boards nobody had trained on. It holds 187,188 boards from the record network's own searching games. Each network chose a landing on every board at five settings. Where networks disagreed, each landing was played on 16 times for 30 pieces with the same pieces and the luck taken out, by a player not under test (`onephase-falling-1717972484-27800-avg1000`, .01 two ahead). A network's score is the mean gap between its landings and another's, over every board.
+
+| Comparison | Set | Races |
+|---|---:|---:|
+| **With search, .001 three ahead** | | |
+| [taught by the 5x pair](#taught-by-the-two-5x-networks), seed 1, less record network | +0.46 ± 0.06 | +0.49 ± 0.21 |
+| the same, seed 2 | +0.37 ± 0.06 | +0.49 ± 0.22 |
+| 54,000 updates less record network | +0.26 ± 0.05 | +0.20 ± 0.21 |
+| 642556484 at 8,200, mirrored, less record network † | −0.85 ± 0.07 | −0.74 ± 0.22 |
+| record network continued to 39,800, less itself | +0.16 ± 0.04 | −0.07 ± 0.19 |
+| [longer reach](#targets-that-reach-further-dont-help-with-search), trace .95 less controls | −0.11 ± 0.03 | −0.23 ± 0.11 |
+| the same, trace .98 | −0.27 ± 0.05 | −0.32 ± 0.13 |
+| self-play by search less ordinary self-play, 39,800 † | **+0.18 ± 0.04** | **+0.22 ± 0.05** ‡ |
+| **Without search** | | |
+| taught by the 5x pair, mean, less record network | +1.05 ± 0.09 | +1.88 ± 0.13 |
+| record network continued to 39,800, less itself | +0.40 ± 0.06 | +0.93 ± 0.13 |
+| 642556484 at 8,200, mirrored, less record network † | −2.40 ± 0.12 | −1.87 ± 0.15 |
+| self-play by search less ordinary self-play, 33,800 | **+0.02 ± 0.06** | **−0.67 ± 0.10** |
+
+† Raced after the set had given its answer. ‡ Luck out, blocks 8–15, 2,048 races for each of four networks, two pairs. The judge and the comparison were fixed before any score was seen.
+
+- **Why it fails without search:** every board comes from a searching player's games, which are tidy. A player without search gets into worse boards that the set doesn't hold, and networks that differ mostly there look alike. [Turbo3's judge](#search-and-longer-training-fix-the-same-mistakes), which looks three ahead on boards from the same network, missed the same loss. This one doesn't share that limit, so shared boards are the likelier cause. That isn't proved: no set was made from games without search.
+- **It leans towards the network whose games it uses.** Without search, others gain about half of what they gain in races, or lose more.
+- **Playing by search in training helps a searching player.** In those races the two networks make **+0.086 ± 0.018 more Tetrises** than their ordinary partners (+0.106 ± 0.025 and +0.061 ± 0.026), though they lose without search. Plain, without the luck out, it's +0.125 ± 0.057.
+- **It gets gaps between settings about right too:** the record network at .002, .01 and no search is 0.42, 0.90 and 5.10 behind its .001, against 0.45, 1.04 and 6.25 in races.
+- **Who plays on hardly matters.** In a pilot, the record network and the neutral player, each with its own or a 5x network's end values, gave the same gaps once noise was removed (correlation 1.0, slopes 0.96 to 1.06).
+- **Do longer-reaching targets pay off later?** No sign of it: from 10 pieces to 30 their gap doesn't rise at any setting (.95 less .875 changes by −0.03 ± 0.03 at .001).
+- **Partly played sets mislead.** With 1 to 3% of landings still unplayed, gains without search looked up to 0.7 too high, because the missing ones were mostly a new network's own mistakes.
+- **Tetrises weren't recorded.** Adding them would mean playing it all again.
+- **Cost:** about 14 core-hours for the first sixteen networks. One more related network costs about an hour, for ± 0.04 to 0.05 with search.
+- [All scores](results/testset/scores.csv), [against known races](results/testset/known-races.csv), [races played for the check](results/testset/check-races.csv.gz), [`src/playout.c`](src/playout.c), [`tools/testset.py`](tools/testset.py). Positions, choices and values are in [results/testset](results/testset); only the record network's choices and those other sessions pushed are kept.
+
 ### Training for Tetrises against training for NES score
 
 Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's choice, and the NES rule's score is secondary. In strong play, does it matter which one a network trains for? **Plan and tests, fixed on 22 December before the training starts:**

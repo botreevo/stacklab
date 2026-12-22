@@ -21,7 +21,12 @@ blue, orange, stack, ink, soft, grid = '#257de0', '#f47230', '#c9ccd1', '#191919
 burns = lambda r: {0 < int(r[k].split(':')[1]) < 4 for k in ('ahead', 'behind')} == {True, False} and '0' in (r['ahead'][-1], r['behind'][-1])
 show = ([r for r in differ if burns(r)] if len(sys.argv) > 4 else differ)[:count]; 
 plt.rcParams['font.family'] = 'DejaVu Sans'
-def landed(before, after): # the piece's cells: undo the cleared lines
+def turns(cells): # a shape in its four rotations
+    out = set()
+    for _ in range(4): cells = [(j, -i) for i, j in cells]; a, b = min(i for i, _ in cells), min(j for _, j in cells); out.add(frozenset((i - a, j - b) for i, j in cells))
+    return out
+SHAPES = {}
+def landed(before, after, piece): # the piece's cells: undo the cleared lines. Several rows can fit, but one gives the piece's shape
     b = board(before); h, cleared = after.split(':'); a = board(h); n = int(cleared)
     if not n: return [(i, j) for i in range(20) for j in range(10) if a[i][j] and not b[i][j]]
     from itertools import combinations
@@ -30,12 +35,17 @@ def landed(before, after): # the piece's cells: undo the cleared lines
         if not all(whole[i][j] >= b[i][j] for i in range(20) for j in range(10)): continue
         new = [(i, j) for i in range(20) for j in range(10) if whole[i][j] and not b[i][j]]; joined = {new[0]}
         for _ in new: joined |= {(i, j) for i, j in new if any((i + x, j + y) in joined for x, y in ((0, 1), (1, 0), (0, -1), (-1, 0)))}
-        if len(joined) == 4 == len(new): return new
-def view(r): return max(20 - min(min(i for i, _ in landed(r['rows'], r[k])) for k in ('ahead', 'behind')), max(20 - i for i in range(20) if any(board(r['rows'])[i])), 6) + 1
+        if len(joined) == 4 == len(new) and turns(new) == SHAPES[piece]: return new
+for r in rows: # each piece's shape, from the landings that clear nothing
+    for k in ('ahead', 'behind'):
+        if r[k].endswith(':0'):
+            t = turns(landed(r['rows'], r[k], None)); assert SHAPES.setdefault(r['piece'], t) == t
+assert len(SHAPES) == 7
+def view(r): return max(20 - min(min(i for i, _ in landed(r['rows'], r[k], r['piece'])) for k in ('ahead', 'behind')), max(20 - i for i in range(20) if any(board(r['rows'])[i])), 6) + 1
 tall = [view(r) for r in show]; fig, axes = plt.subplots(len(show), 2, figsize=(7, sum(.31 * t + .95 for t in tall)), squeeze=False, gridspec_kw=dict(height_ratios=[.31 * t + .95 for t in tall])); fig.subplots_adjust(hspace=0, wspace=.1, left=.03, right=.97, top=1, bottom=0)
 for r, pair, t in zip(show, axes, tall):
     for ax, k, colour in zip(pair, ('ahead', 'behind'), (blue, orange)):
-        b = board(r['rows']); new = landed(r['rows'], r[k]); n = int(r[k].split(':')[1])
+        b = board(r['rows']); new = landed(r['rows'], r[k], r['piece']); n = int(r[k].split(':')[1])
         for i in range(20 - t, 20):
             for j in range(10):
                 c = colour if (i, j) in new else stack if b[i][j] else None

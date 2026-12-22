@@ -153,6 +153,21 @@ Even with C = 0 it beats playing for points, only because it knows that some nee
 
 **From empty boards, never test against the same network.** Both sides then play the very same game until the first move that differs. C = 0 wins 56.7% that way, with 27% exact ties and 59% of games within 500 points, only by a small edge at the end. Against [another network](models/onephase-2469936583-27800-avg1000.bin) of the same strength the gain is +2.5 ± 0.9 points of win share (50.6% against 48.1% playing for points, 400 games).
 
+**Training C adds much more.** Two networks of 4,500 updates (rates .0002 and .0005), their C averaged, against the second student playing for points. Gains are paired with playing for points against the same rival. Development starts:
+
+| player, no search | 2,000 uneven starts | gain | 4,000 empty boards | gain |
+|---|---:|---:|---:|---:|
+| playing for points | 50.9 ± 0.6% | | 52.4 ± 0.8% | |
+| C = 0 | 53.8 ± 0.6% | +3.0 ± 0.4 | 53.0 ± 0.8% | +0.6 ± 0.4 |
+| C trained, last 60 lines only | 57.8 ± 0.6% | +6.9 ± 0.6 | 54.5 ± 0.8% | +2.1 ± 0.7 |
+| C trained | 58.5 ± 0.6% | +7.6 ± 0.7 | 56.5 ± 0.8% | +4.1 ± 0.9 |
+
+Either network alone is about 1 to 1.5 points weaker than the average of the two on uneven starts, against the student. Weights: `models/win/goal-32.bin` and `goal-35.bin`.
+
+**It places pieces differently ahead and behind.** The same 3,000 boards were given a lead that makes the forecast 85% sure of winning, then the same deficit. The piece goes elsewhere on 309 (10.3%). Among those it clears one to three lines only when ahead on 90 and only when behind on 28, and the stack is 0.4 ± 0.1 rows higher when behind. The picture shows the first six in file order where only one of the two clears one to three lines. [Every board](results/win/ahead-behind.csv).
+
+![Six boards, ahead and behind](results/win/ahead-behind.png)
+
 S must go by pieces left, not lines left. By lines, a player who is behind hoards lines to keep its S wide.
 
 ## Playing only to survive

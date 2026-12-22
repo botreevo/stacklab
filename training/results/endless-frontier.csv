@@ -36,3 +36,6 @@ points price 3e8,rows and columns,points,none,40000000,9,4444444,2341262,9719653
 "tetris-only V 150k, log loss + bank of near-death boards, from points price 1e8, seed 1",small bands,tetrises,none,40000000,56,714286,550050,945586,22.4,16034,42.2,1,development
 "tetris-only V 150k, log loss + bank of near-death boards, from points price 1e8, seed 2",small bands,tetrises,none,40000000,36,1111111,802582,1586423,18.0,19969,37.9,1,development
 "tetris-only V 150k, mean loss, from points price 1e8, seed 1",small bands,tetrises,none,40000000,43,930233,690599,1285375,19.4,18014,39.2,1,development
+points price 3e8 + risky,rows and columns,points,3 landings above -10,40000000,4,10000000,3905644,36701781,38.49,384871,58.54,1,40M fresh pieces (streams 1-8)
+tetris-only V 500k from V 50k,rows and columns,tetrises,none,100000000,9,11111111,5853155,24299133,40.14,445958,59.396,1,100M fresh pieces (streams 4001-4020)
+tetris-only V 500k from V 50k + risky,rows and columns,tetrises,3 landings above -10,100000000,4,25000000,9764110,91754452,40.14,1003453,59.4,1,100M fresh pieces (streams 4001-4020); still running

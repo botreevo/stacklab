@@ -151,6 +151,9 @@ static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *ord
   u[j]=(a[j].score-b->score)+value(a[j],future);
   networkCalls+=!a[j].finished&&future>0;
  }
+#ifdef VALUED // lets a program that includes this file see every batch of boards a search values
+ VALUED(b,a,u,n,future,root);
+#endif
  landings=n;if(keep>n)keep=n;
  for(int i=0;i<keep;i++){
   int best=-1;

@@ -130,6 +130,17 @@ A points network (`points-500`, the CAP 500 network with the most points per pie
 
 Points and lifetime trade smoothly: with this brake, Tetrises are the first thing to go. From 1.2 times upward each step costs more lifetime than it gains in points. This is one way of combining two networks that never trained together, so it shows what is possible now, not the best possible trade.
 
+**Training the two together does much better.** [both.c](src/both.c) has one network with two outputs, discounted points and the risk of dying, and picks the most points less PRICE times risk. Each started from a survivor (0.99 from safe, seed 1) and trained for about 25 minutes, one seed per price. 4 million pieces a row. [Data](results/both.csv).
+
+| Price on dying | Points per piece | Deaths | Pieces per life | 95% interval | Lines as Tetrises |
+|---:|---:|---:|---:|---:|---:|
+| 1e6 | 63.9 | 108 | 37,000 | 31,000–45,000 | 43% |
+| 3e6 | 61.5 | 54 | 74,000 | 57,000–99,000 | 41% |
+| 1e7 | 59.1 | 30 | 133,000 | 93,000–198,000 | 39% |
+| 3e7 | 53.7 | 18 | 222,000 | 141,000–375,000 | 33% |
+
+At a price of 3e7 it scores more than the brake at 3 times (53.7 against 45.7) and lives about 8 times as long. Ten times the price costs 7–13% of the points here, for 3 to 4 times the life. None is near safe yet, and higher prices are still to be tried.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here

@@ -86,8 +86,13 @@ static int points,quads,heights;
 // WEAK=n (needs EXPECT=1) spoils a live board about once every n decisions, with one to three random
 // landings that are never trained on. Play then continues normally from the spoiled board. The trace
 // is cut there, so the decision before it learns from its own seven-piece backup and nothing later.
+// SOFT=1 makes them plausible mistakes instead: the target network's best landing after adding Gumbel noise
+// to each value, with one noise scale per spoiled board, log-uniform from 30 to 3,000 points.
 #ifndef WEAK
 #define WEAK 0
+#endif
+#ifndef SOFT
+#define SOFT 0
 #endif
 #if WEAK
 #if !EXPECT
@@ -95,15 +100,27 @@ static int points,quads,heights;
 #endif
 static int cut[N];static long long spoiled;
 // Separate randomness, derived from the stream so that resuming needs no extra state.
-static int spoil(Board *b,const Pieces *from){
+static int spoil(Board *b,const Pieces *from,int left){
  Pieces r={from->state^0x3d91c4e7u};
  if(uniform(&r)*WEAK>=1)return 0;
  Board c=*b;
+#if SOFT
+ float scale=30*powf(100,uniform(&r));
+#endif
  for(int m=1+(int)(uniform(&r)*3);m;m--){
   Board a[MAXC];int n=choices(&c,nextPiece(&r),a),live=0;
   for(int i=0;i<n;i++)if(!a[i].finished)a[live++]=a[i];
   if(!live)return 0;
+#if SOFT
+  int best=0;float top=-INFINITY;
+  for(int i=0;i<live;i++){
+   float v=a[i].score-c.score+forecast(a[i],left,NULL)-scale*logf(-logf((uniform(&r)+1e-9f)*.999999f));
+   if(v>top){best=i;top=v;}
+  }
+  c=a[best];
+#else
   c=a[(int)(uniform(&r)*live)];
+#endif
  }
  *b=c;spoiled++;return 1;
 }
@@ -154,7 +171,7 @@ static void collect(void){
    a=live[donor];train_deaths++;
   }
 #if WEAK
-  cut[i]=spoil(&a,&stream[j]);
+  cut[i]=spoil(&a,&stream[j],phase[j]);
 #endif
   // History is irrelevant to the board evaluator and must not become reward.
   a.score=a.linesCleared=a.tetrises=0;

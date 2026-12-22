@@ -55,6 +55,14 @@ test: all
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/both.c -lm -o $(BUILD)/test-both-rc
 	$(BUILD)/test-both-rc
 	python3 tools/check_models.py
+# CFLAGS="-DEXPECT=1 -DTHREADS=4 -fopenmp" splits a row-and-column update between threads.
+.PHONY: test-threads
+SPLIT = $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -DEXPECT=1
+test-threads: | $(BUILD)
+	$(CC) $(SPLIT) src/pool.c -lm -o $(BUILD)/threads1
+	$(CC) $(SPLIT) -DTHREADS=4 -fopenmp src/pool.c -lm -o $(BUILD)/threads4
+	python3 tests/threads.py $(BUILD)/threads1 $(BUILD)/threads4
+
 clean:
 	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
 
@@ -72,6 +80,12 @@ $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/both: src/both.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/calibrate: src/calibrate.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/selfprice: src/selfprice.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/survive: src/survive.c FORCE | $(BUILD)
@@ -135,6 +149,15 @@ distil-average: | $(BUILD)
 	$(CC) $(FLAGS) -c $(WITHGEN)/value.c -o $(BUILD)/value.o
 	$(CC) $(filter-out -DWIDTH=% -DDELTA=% -DROWF=% -DCOLF=% -DHID=%,$(FLAGS)) -DWIDTH=16 -DDELTA=2 -DWITHGEN=1 -c fitted/teacher_average.c -o $(BUILD)/teacher.o
 	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 -DAVERAGE=1 fitted/distil_zen.c $(BUILD)/teacher.o $(BUILD)/value.o -lm -o $(BUILD)/distil-average
+	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 -DAVERAGE=1 fitted/frozen.c $(BUILD)/teacher.o $(BUILD)/value.o -lm -o $(BUILD)/frozen
+
+# Freeze decisions for fitting, valued by the average (needs WITHGEN) or by search: see fitted/freeze.c.
+# make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS=-DFAST=1 WITHGEN=<turbostack-gen checkout> freeze
+.PHONY: freeze
+freeze: | $(BUILD)
+	$(CC) $(FLAGS) -c $(WITHGEN)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DWITHGEN=1 fitted/freeze.c $(BUILD)/value.o -lm -o $(BUILD)/freeze-average
+	$(CC) $(FLAGS) -DPRUNER=1 -DSEARCH=3 -DREPLIES=3 fitted/freeze.c -lm -o $(BUILD)/freeze-search
 
 # Fit students to turbostack-gen's network. GENERATOR=<turbostack-gen checkout>
 FIT = -std=gnu11 -O3 -march=$(ARCH) -ffast-math -fno-finite-math-only -fopenmp $(CFLAGS)

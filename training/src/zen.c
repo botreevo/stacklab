@@ -21,6 +21,16 @@
 #endif
 enum {Streams=STREAMS, N=BATCH};
 _Static_assert(N%MINI==0&&N>Streams,"BATCH must be a multiple of MINI and exceed STREAMS");
+#ifndef EXPECT
+#define EXPECT 0
+#endif
+// With THREADS=n, a minibatch's gradient is the sum of n parts, so results depend on n but not on how many threads
+// run (OMP_NUM_THREADS up to n) or on their timing. Moves and targets are the same as with one thread.
+#if THREADS>1
+_Static_assert(SPATIAL&&!DEEP&&!SYM&&DELTA==2&&EXPECT,"THREADS needs SPATIAL=1, DEEP=0, SYM=0, DELTA=2 and EXPECT=1");
+#define EACH(i,n,size) _Pragma("omp parallel num_threads(team())") {me=omp_get_thread_num();_Pragma(size) for(int i=0;i<(n);i++)
+#define DONE }
+#endif
 #include <time.h>
 static double now(void){struct timespec t;assert(!clock_gettime(CLOCK_MONOTONIC,&t));return t.tv_sec+1e-9*t.tv_nsec;}
 #if SYM!=0 && SYM!=2 && SYM!=4 && SYM!=5
@@ -104,9 +114,6 @@ static int points,quads,heights;
 // EXPECT=1 averages each one-step backup over all seven next pieces instead of using the one drawn,
 // about seven times the move choices per update. The trace carries those averaged corrections:
 // target_i = E[backup_i] + TRACE * (target_k - value_k), k the same slot's next decision.
-#ifndef EXPECT
-#define EXPECT 0
-#endif
 #if EXPECT
 static float expected(Board b,float *alive){
  int left=b.horizon-1;float sum=0,live=0;
@@ -120,10 +127,18 @@ static float expected(Board b,float *alive){
 }
 static void averagedTargets(const int *death){
  static float V[N],P[N];
+#if THREADS>1
+ static float Y[N],Q[N];
+ EACH(i,N,"omp for schedule(dynamic,8)"){Y[i]=expected(buf[i].b,Q+i);V[i]=forecast(buf[i].b,buf[i].b.horizon,P+i)*.001f;}DONE
+#endif
  for(int i=N-1;i>=0;i--){
   int left=buf[i].b.horizon-1,k=i+Streams;
+#if THREADS>1
+  float p=Q[i],y=Y[i];
+#else
   float p,y=expected(buf[i].b,&p);
   toss();V[i]=forecast(buf[i].b,left+1,&P[i])*.001f;
+#endif
   if(!death[i]&&left&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
   buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
   assert(isfinite(y));
@@ -134,12 +149,24 @@ static void collect(void){
  points=quads=heights=0;
  int reward[N],death[N],first=cursor;
  for(int i=0;i<N;i++){
+#if THREADS>1
+  // A round moves every board once, and no board's move depends on another's in the same round.
+  static Board moved[Streams];
+  if(i%Streams==0){
+   int round=N-i<Streams?N-i:Streams,from=cursor;
+   EACH(k,round,"omp for schedule(dynamic,2)"){int j=(from+k)%Streams;Board b=live[j];b.horizon=phase[j];moved[j]=move(b,nextPiece(&stream[j]),(ROLL?CAP:b.horizon)-1);}DONE
+  }
+#endif
   int j=cursor;cursor=(cursor+1)%Streams;
   Board b=live[j];b.horizon=phase[j];
   empty_visits+=maxHeight(&b)==0;
   phase[j]=b.horizon==1?CAP:b.horizon-1;
   buf[i].b=b;
+#if THREADS>1
+  Board a=moved[j];
+#else
   Board a=move(b,nextPiece(&stream[j]),(ROLL?CAP:b.horizon)-1);
+#endif
   reward[i]=a.score-b.score;death[i]=a.finished;
   points+=reward[i];quads+=reward[i]==1200;heights+=maxHeight(&b);
   if(a.finished){
@@ -181,6 +208,24 @@ static void train(void){
     int k=i+(int)(uniform(&shuffle)*(N-i));Example tmp=buf[i];buf[i]=buf[k];buf[k]=tmp;
   }
   for(int i=0;i<N;i+=MINI){
+#if THREADS>1
+   static Table dts[THREADS];static Net gs[THREADS];char flip[MINI];
+   for(int j=0;j<MINI;j++)flip[j]=MIRROR&&uniform(&coins)<.5;
+   EACH(part,THREADS,"omp for schedule(static,1)"){
+    memset(dts+part,0,sizeof(Table));memset(gs+part,0,sizeof(Net));
+    for(int j=part*MINI/THREADS;j<(part+1)*MINI/THREADS;j++){
+     Example *e=buf+i+j;Cache c;Board b=flip[j]?flipped(e->b):e->b;float y=evaluate(&b,&s.net,&online,&c);
+     back(&c,y-e->y,e->alive,gs+part,dts+part,&b);
+    }
+   }
+   for(int k=1;k<THREADS;k++){
+    float *to=(float*)gs,*from=(float*)(gs+k);
+_Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Net)/4);j++)to[j]+=from[j];
+    float *into=(float*)dts,*of=(float*)(dts+k);
+_Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)into[j]+=of[j];
+   }DONE
+   kernelGradient(gs,dts);update(gs);continue;
+#endif
    Table dt={0};Net g={0};
    for(int j=i;j<i+MINI;j++){
     Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);float y=evaluate(&b,&s.net,&online,&c);

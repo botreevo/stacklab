@@ -63,9 +63,11 @@ static float fastValue(const Board *b,int lines){
  return (s+gen_weights(11)[0])*1000;
 }
 #endif
+#include "ending.h"
 static float value(Board b,int n){
  if(b.finished||!n)return 0;
  evaluations++;
+ if(n<=endings)return endingValue(&b,n);
 #if STUDENT
  genTrunk_net.denseBias=flipped_.time[n];return fastValue(&b,1);
 #elif SLOW_VALUE
@@ -214,7 +216,7 @@ enum {PLAN=PLAY_H};
 int main(int argc,char **argv){
  if(argc<4){fprintf(stderr,"usage: %s first last model [model ...]\n",argv[0]);return 2;}
 #if GENERATOR
- initTables();assert(argc==4&&gen_load(argv[3]));
+ initTables();assert(argc==4&&gen_load(argv[3]));endingSetup();
 #if !SLOW_VALUE
  fastSetup();
 #endif

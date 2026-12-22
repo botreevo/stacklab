@@ -18,7 +18,16 @@ static const int GRIDS[28] = {
 };
 static int CELLS[28 * 8];
 static int FIRST[28];
+// TETRIS_ONLY=1 is the game where only Tetrises score. One is still 1200, so prices keep their scale: a price
+// on dying of 1200 * V says that a life is worth V Tetrises.
+#ifndef TETRIS_ONLY
+#define TETRIS_ONLY 0
+#endif
+#if TETRIS_ONLY
+static const int LINE_SCORES[5] = {0, 0, 0, 0, 1200};
+#else
 static const int LINE_SCORES[5] = {0, 40, 100, 300, 1200};
+#endif
 
 static void initTables(void) {
   for (int s = 0; s < 28; s++) {
@@ -90,7 +99,10 @@ static Board after(const Board *src, int grid, int row, int col) {
 }
 
 #define MAXC 1024
-static int placedOneAction; // landings from the last call reachable by a drop plus at most one action
+#ifndef PERTHREAD // zen.c's THREADS gives each thread its own
+#define PERTHREAD
+#endif
+static PERTHREAD int placedOneAction; // landings from the last call reachable by a drop plus at most one action
 // Share placement order between policy logits and materialized afterstates.
 static int placements(const Board *b, int piece, int *pg, int *pr, int *pc, int *h) {
   int rest[2 * 200], nr = 0;

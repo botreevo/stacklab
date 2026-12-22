@@ -2046,15 +2046,25 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 
 - **Right-well networks lose 0.92 ± 0.32 when mirrored; left-well ones change by +0.10 ± 0.06** (standard errors over four networks each).
 - Training settles on either side by chance: 4 of these 8 went right.
-- **A right well probably scores a little higher, by 0.57 ± 0.28 points of max, but that isn't settled.** Comparing only runs of the same recipe, 9 left and 9 right, chance alone gives a gap this large about 3 times in 100. By recipe it runs from −0.35 to +1.33: right leads in four of six, by 0.94 for the baseline (three seeds a side). The question was asked after two of these gaps had been seen, so the odds flatter it. [Runs](results/tune/well-side.csv), [`tools/well_side.py`](tools/well_side.py).
+- **Among runs of the same recipe, the right-well ones score 0.57 ± 0.28 points of max more** (9 left, 9 right). That is only a correlation, and chance alone gives a gap this large about 3 times in 100. By recipe it runs from −0.35 to +1.33; for the baseline it is 0.94 (three seeds a side). [The next section](#a-right-well-causes-a-higher-score) tests the cause. [Runs](results/tune/well-side.csv), [`tools/well_side.py`](tools/well_side.py).
 - **Check the well before comparing two recipes on a few seeds.** The side is worth as much as many of the effects measured here. It is mostly settled by 2,400 updates.
 - [Races](results/tune/mirrored.csv).
 
-### Does the right side cause the higher score? Running
+### A right well causes a higher score
 
-Fixed at 11:50 UTC on 22 December, before any of these runs had a score. Four baseline seeds that had settled on a side by 2,400 updates have their whole training state mirrored there ([`tools/mirror_state.py`](tools/mirror_state.py)) and train on to 7,200 + 1,000: 642556484 and 1103189712 from left to right, 3626284108 and 1285976916 from right to left. Each is compared with its own unmirrored run, already scored.
+**Training with the well on the right gives 0.91 ± 0.14 points of max more than training with it on the left** (four seeds, standard error over seeds; 95% interval +0.47 to +1.35). Four baseline seeds had settled on a side by 2,400 updates. Their whole training state was mirrored there ([`tools/mirror_state.py`](tools/mirror_state.py)) and trained on to 7,200 + 1,000, against the same seed left alone:
 
-**Readout:** for each seed, the score as right-well minus the score as left-well, greedy, blocks 0–31. Then the mean over the four, with the standard error over seeds. The side is taken to matter if the 95% interval (t, 3 degrees of freedom: ± 3.18 standard errors) excludes zero. A run that changes side again after being mirrored stays in, and is named.
+| seed | settled | left alone | mirrored at 2,400 | right minus left |
+|---|---|---:|---:|---:|
+| 642556484 | left | 65.2% | 66.2% | +0.99 ± 0.16 |
+| 1103189712 | left | 65.6% | 66.1% | +0.50 ± 0.16 |
+| 3626284108 | right | 65.5% | 64.4% | +1.08 ± 0.16 |
+| 1285976916 | right | 65.9% | 64.9% | +1.07 ± 0.15 |
+
+- The runs, the comparison and the rule for calling it (the interval excludes zero) were fixed at 11:50 UTC on 22 December, before any mirrored run had a score.
+- All four kept the well on the side they were mirrored to.
+- Greedy races, blocks 0–31, paired by race; the ± in the table is race luck. Tested only on the baseline recipe, at 8,200 updates. Whether the gap lasts through longer training is not known.
+- **What to do with it:** a run that settles on the left can be mirrored once, early, and continued. That should be worth about 0.9 to half of all seeds, so about 0.45 on average, and it removes a source of spread between seeds. Not yet adopted in the recipe. [Races](results/tune/flip.csv).
 
 ### Random mirroring
 
@@ -2064,12 +2074,15 @@ A likely reason: the network never settled on a side. Its lowest column is at th
 
 ### Continuing the record network at a lower rate: planned
 
-Written at 13:20 UTC on 22 December, before the runs started. The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0.0005, goes on for 24,000 more at 0.0001, as [the student did](#continuing-the-student-in-self-play-for-24000-more-updates). Two copies with different pieces from there on ([`tools/new_pieces.py`](tools/new_pieces.py)), and two of seed 1717972484, its left-well partner, to see whether a gain is general. [`tools/carry.py`](tools/carry.py), averages with time constants of 300, 1,000 and 3,000 updates.
+Written at 13:20 UTC on 22 December and changed at 13:35, both before the runs started. The change: two copies without the survival loss replace the two of seed 1717972484, because `-DSURVIVAL=0` had since gained 0.82 ± 0.11 from scratch.
 
-- **Main comparison:** the mean of the two 2469936583 copies after 24,000 more updates, their 3,000-update averages, against `onephase-2469936583-27800-avg1000`. Without search, blocks 0–31, paired by race. The ± counts races as the unit, after averaging the two copies on each race; the two copies are also given apart, since two can't measure their own spread.
-- **With search:** both copies against the record player at its record settings on blocks 0–7, at 12,000 and 24,000 updates. No copy, average or mark is chosen on these races and then quoted as a record. That needs fresh races.
-- **Also reported:** every mark (6,000, 12,000, 18,000, 24,000), the 1,000-update averages, and seed 1717972484 against its own start.
-- **Control:** the same two seeds going on at 0.0005, run separately, at equal updates. Without it a gain could be from more training or from the lower rate.
+The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0.0005, goes on for 24,000 more at 0.0001, as [the student did](#continuing-the-student-in-self-play-for-24000-more-updates). There are four copies: two sets of pieces from there on ([`tools/new_pieces.py`](tools/new_pieces.py)), each with the survival loss as before and with it off (`-DSURVIVAL=0`). [`tools/carry.py`](tools/carry.py), averages with time constants of 300, 1,000 and 3,000 updates.
+
+- **Main comparison:** the mean of all four copies after 24,000 more updates, their 3,000-update averages, against `onephase-2469936583-27800-avg1000`. Without search, blocks 0–31, paired by race. The ± counts races as the unit, after averaging the copies on each race. Each copy is also given apart.
+- **Second comparison:** the survival loss off against on, paired by pieces, so two differences. Two can't measure their own spread, so it is a hint and not a result unless both agree and are well beyond race luck.
+- **With search:** the copies against the record player at its record settings on blocks 0–7, at 12,000 and 24,000 updates. No copy, average or mark is chosen on these races and then quoted as a record. That needs fresh races.
+- **Also reported:** every mark (6,000, 12,000, 18,000, 24,000) and the 1,000-update averages.
+- **Control:** the same seed going on at 0.0005, run separately, at equal updates. Without it a gain could be from more training or from the lower rate. It is one run, with the survival loss on.
 
 ### A rate that falls from the start
 

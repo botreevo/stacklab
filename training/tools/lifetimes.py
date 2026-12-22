@@ -22,9 +22,10 @@ from pathlib import Path
 out, pieces, deaths, ceilings = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4].split(',')
 first, flags = int(os.environ.get('FIRST', 1)), os.environ.get('FLAGS', '')
 seeds, width = int(os.environ.get('SEEDS', 4)), os.environ.get('WIDTH', '32')
+slug = ''.join(x if x.isalnum() else '-' for x in flags)   # an = in a target reads as a variable to make
 def binary(kind, c):
     cap = os.environ.get('POINTS_CAP', '500') if kind == 'brake' else '1'
-    d = Path('runs-live') / f'build-w{width}-cap{cap}-ceiling{c}{flags.replace(" ", "")}'
+    d = Path('runs-live') / f'build-w{width}-cap{cap}-ceiling{c}{slug}'
     subprocess.run(['make', '-s', 'ARCH=native', f'WIDTH={width}', f'CAP={cap}', f'BUILD={d}', f'CFLAGS=-DCEILING={c} {flags}', f'{d}/{kind}'], check=True); return d / kind
 def cdf(k, m):                                    # chance of at most k events when m are expected
     return sum(math.exp(i * math.log(m) - m - math.lgamma(i + 1)) for i in range(k + 1)) if m else 1.

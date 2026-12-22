@@ -73,6 +73,31 @@ Greedy, no lookahead, the real ceiling (a column above 15 after lines clear ends
 - **Looking further ahead needs more training.** With 0.998 in place of 0.99, two seeds live 27,000 and 14,000 pieces, but were still improving 8- to 12-fold between minutes 10 and 20. Every board starts out as certain death, and safety spreads from there slowly.
 - **Lower ceilings mislead.** Projected from 8, 10 and 12 rows, BCTS looked like 1.2–2 million pieces. It is 820,000. A network trained for 15 rows also plays badly under a lower ceiling.
 
+### Starting from safe instead of dead
+
+A new network gives every board about the same risk. Starting that at certain death (log risk 0), safety has to spread down one factor of the discount at a time. Started very safe instead (`START=-10`), danger spreads from boards about to die, which is faster. Same 25 minutes, same seeds. [Checkpoints](results/survival-checkpoints.csv).
+
+| Network | Deaths in 4M pieces, 5 min of training | 25 min | Deaths in 40M fresh pieces | Pieces per life | 95% interval |
+|---|---:|---:|---:|---:|---:|
+| 0.99 from dead, seeds 1 and 2 | stopped at 100 each, about 8,000 pieces per life | 3 and 0 | see above | 5.3M and 6.3M | 3.4M–8.7M and 3.8M–10.9M |
+| 0.99 from safe, seed 1 | 5 | 1 | 3 | 13M | 4.6M–65M |
+| 0.99 from safe, seed 2 | 0 | 0 | 5 | 8.0M | 3.4M–25M |
+| 0.998 from safe, seed 1 | 6 | 1 | 7 | 5.7M | 2.8M–14M |
+| 0.998 from safe, seed 2 | 25 | 1 | 28 | 1.4M | 1.0M–2.1M |
+
+After 25 minutes the 0.99 networks from safe aren't clearly better than those from dead; they get there sooner. None is "safe" yet: the 40 million pieces were a selection round, and only a separate run of at least 100 million can decide that.
+
+### Looking one piece ahead
+
+Search multiplies a survival network's lifetime. The three safest landings are judged again by the average, over the next piece, of the safest reply. Tested on a weaker network, where deaths are common enough to count (0.99 from dead, seed 2, after 10 minutes): 4 million fresh pieces each. [Data](results/survival-search.csv).
+
+| Player | Deaths | Pieces per life | 95% interval | µs a piece |
+|---|---:|---:|---:|---:|
+| Greedy | 101 | 40,000 | 33,000–49,000 | 11 |
+| Best 3, one ahead | 5 | 800,000 | 343,000–2.5M | 260 |
+
+That is 20 times as long, with a 95% interval of 8 to 63 times. It may be less for a stronger network, which has fewer mistakes for search to catch. The "safe" rule is for greedy play, so search is reported separately.
+
 ### Adding points back
 
 A points network (`points-500`, the CAP 500 network with the most points per piece in continuous play) picks the move, but only among landings whose risk is within a factor of the safest one, as judged by `survive-2` ([brake.c](src/brake.c)). First look: 2.4 million pieces a row, or until 50 deaths in each of four streams. These streams include those used to pick `survive-2`. [Data](results/brake.csv).

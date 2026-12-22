@@ -425,9 +425,9 @@ Runs 22 and 51 of the width-32 horizon-500 pool, continued from 30,000 updates w
 
 ### The row-and-column student in self-play
 
-The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
+The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. The higher rate was stopped at 14,620 updates. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
 
-Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. Still running. [All checkpoints](results/student-selfplay.csv).
+Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. Still running. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. A second seed at 0.0001, from the same fitted start, is running.
 
 | Learning rate | Updates | Constant rate | Decayed | Decayed, against the student | Decayed, against the generator |
 |---|---:|---:|---:|---:|---:|
@@ -437,7 +437,7 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 | 0.0005 | 14,620 | 26,404 | 26,816 | +561 ± 186 | −341 ± 169 |
 
 - **The lower rate has pulled ahead:** its later decayed copy leads the higher rate's by 707 ± 177. The two were level six thousand updates earlier. Since then it gained 606 ± 178, and the higher rate changed by −47 ± 172. With one run each, this could still be luck of the run.
-- It tops out more than the generator, 12.4% against 9.2%, and makes up for it with more Tetrises, 21.05 against 20.64.
+- **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
 - It started from the generator's values, so this is not a from-scratch result.
 

@@ -9,8 +9,8 @@ static float rateAt(int r,int rounds){
 }
 int main(int argc,char**argv){
  if(argc==2 && strcmp(argv[1],"--config")==0){
-   printf("{\"width\":%d,\"cap\":%d,\"rolling\":%d,\"sliding\":%d,\"sym\":%d,\"decay\":%d,\"spatial\":%d,\"bandrows\":%d,\"delta\":%d,\"rate\":%g,\"expect\":%d,\"model_bytes\":%zu}\n",
-          WIDTH,CAP,ROLL,SLIDING,SYM,DECAY,SPATIAL,SPATIAL||SLIDING?0:BANDROWS,DELTA,baseRate,EXPECT,sizeof(Net));
+   printf("{\"width\":%d,\"cap\":%d,\"rolling\":%d,\"sliding\":%d,\"sym\":%d,\"decay\":%d,\"spatial\":%d,\"bandrows\":%d,\"delta\":%d,\"rate\":%g,\"expect\":%d,\"weak\":%d,\"model_bytes\":%zu}\n",
+          WIDTH,CAP,ROLL,SLIDING,SYM,DECAY,SPATIAL,SPATIAL||SLIDING?0:BANDROWS,DELTA,baseRate,EXPECT,WEAK,sizeof(Net));
    return 0;
  }
  // train SEED ROUNDS, or train --resume STATE ROUNDS to continue a finished run to ROUNDS

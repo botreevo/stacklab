@@ -3,6 +3,9 @@
 #undef main
 int main(){
  init(714);int killed=0,last=0;
+#if WEAK
+ int cuts=0,changed=0;
+#endif
  for(int iter=0;iter<10;iter++){
   int first=cursor;Pieces rng[Streams];memcpy(rng,stream,sizeof rng);
   collect();
@@ -24,10 +27,21 @@ int main(){
    if(a.finished)killed++;
    else {
     Board nb=i+Streams<N?buf[i+Streams].b:live[j];
+#if WEAK // after a spoiled board, the target must not depend on what followed
+    if(cut[i]){
+     float p,y=expected(b,&p);
+     assert(fabsf(buf[i].y-y)<1e-6f && fabsf(buf[i].alive-p)<1e-6f);
+     changed+=memcmp(nb.rows,a.rows,sizeof a.rows)!=0;cuts++;continue;
+    }
+#endif
     assert(!memcmp(nb.rows,a.rows,sizeof a.rows));
    }
   }
   assert(killed==train_deaths);
  }
+#if WEAK
+ printf("%d of 10000 decisions followed by a spoiled board\n",cuts);
+ assert(changed==cuts && cuts>.5*10000/WEAK && cuts<1.3*10000/WEAK);
+#endif
  assert(killed>0 && (ROLL || last>0));printf("%d final decisions checked, %d top-outs\n",last,killed);
 }

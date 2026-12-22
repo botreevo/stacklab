@@ -83,6 +83,31 @@ static int points,quads,heights;
 #ifndef EXPECT
 #define EXPECT 0
 #endif
+// WEAK=n (needs EXPECT=1) spoils a live board about once every n decisions, with one to three random
+// landings that are never trained on. Play then continues normally from the spoiled board. The trace
+// is cut there, so the decision before it learns from its own seven-piece backup and nothing later.
+#ifndef WEAK
+#define WEAK 0
+#endif
+#if WEAK
+#if !EXPECT
+#error "WEAK needs EXPECT=1"
+#endif
+static int cut[N];static long long spoiled;
+// Separate randomness, derived from the stream so that resuming needs no extra state.
+static int spoil(Board *b,const Pieces *from){
+ Pieces r={from->state^0x3d91c4e7u};
+ if(uniform(&r)*WEAK>=1)return 0;
+ Board c=*b;
+ for(int m=1+(int)(uniform(&r)*3);m;m--){
+  Board a[MAXC];int n=choices(&c,nextPiece(&r),a),live=0;
+  for(int i=0;i<n;i++)if(!a[i].finished)a[live++]=a[i];
+  if(!live)return 0;
+  c=a[(int)(uniform(&r)*live)];
+ }
+ *b=c;spoiled++;return 1;
+}
+#endif
 #if EXPECT
 static float expected(Board b,float *alive){
  int left=b.horizon-1;float sum=0,live=0;
@@ -100,7 +125,11 @@ static void averagedTargets(const int *death){
   int left=buf[i].b.horizon-1,k=i+Streams;
   float p,y=expected(buf[i].b,&p);
   toss();V[i]=forecast(buf[i].b,left+1,&P[i])*.001f;
-  if(!death[i]&&left&&k<N){y+=.875f*(buf[k].y-V[k]);p+=.875f*(buf[k].alive-P[k]);}
+  int joined=!death[i]&&left&&k<N;
+#if WEAK
+  joined&=!cut[i];
+#endif
+  if(joined){y+=.875f*(buf[k].y-V[k]);p+=.875f*(buf[k].alive-P[k]);}
   buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
   assert(isfinite(y));
  }
@@ -124,6 +153,9 @@ static void collect(void){
    assert(donor!=j && donor<Streams && !live[donor].finished);
    a=live[donor];train_deaths++;
   }
+#if WEAK
+  cut[i]=spoil(&a,&stream[j]);
+#endif
   // History is irrelevant to the board evaluator and must not become reward.
   a.score=a.linesCleared=a.tetrises=0;
   live[j]=a;

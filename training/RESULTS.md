@@ -192,7 +192,7 @@ With nothing to earn from them, triples fall from 13% to 7% of lines at that sha
 | 150,000 | 63 → 3 | 347,239 | 118,819–1,683,793 | 13,333,000 | 4,562,000–64,655,000 | 26% | 10.9 → 15.2 |
 | 500,000 | 20 → 5 | 87,523 | 37,505–269,553 | 8,000,000 | 3,428,000–24,638,000 | 11% | 10.9 → 13.1 |
 
-The best, V = 150,000, makes about 20 times as many Tetrises per life as it does greedy, for 1.4 times the computing, and lives about as long as the greedy pure survivors (13 million). It gives up no Tetrises for it. That row has only 3 deaths and is the best of four, so it needs fresh pieces before the number is trusted.
+**Fresh pieces brought the best row down.** It was the best of four and rested on 3 deaths, so V = 150,000 then played 100 million new pieces on the long-cycle generator: 24 deaths, **108,000 Tetrises per life (73,000–169,000)** and 4.2 million pieces per life (2.8–6.5 million). [Data](results/tetris-fresh.csv). Use that figure and not the 347,000 above. It is still about 6.6 times what the same network makes greedy, for 1.4 times the computing and with the same 26% share of Tetrises. It doesn't live as long as the pure survivors, at about 14 million greedy. The other three rows haven't been checked on fresh pieces, and which V is best with look-ahead is open.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live

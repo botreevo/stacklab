@@ -44,6 +44,8 @@ test: all
 	$(BUILD)/test-slide
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=100 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/depths.c -lm -o $(BUILD)/test-depths
 	$(BUILD)/test-depths models/zen-countdown-100.bin
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=100 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/planned.c -lm -o $(BUILD)/test-planned
+	$(BUILD)/test-planned models/zen-countdown-100.bin models/pruner/run1-medium.net
 	$(CC) $(FLAGS) tests/survive.c -lm -o $(BUILD)/test-survive
 	$(BUILD)/test-survive
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/live.c -lm -o $(BUILD)/test-live
@@ -66,7 +68,7 @@ test-threads: | $(BUILD)
 	python3 tests/threads.py $(BUILD)/threads1 $(BUILD)/threads4
 
 clean:
-	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
+	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-planned $(BUILD)/test-depths-generator
 
 probes: $(BUILD)/mirror $(BUILD)/sweep
 $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)

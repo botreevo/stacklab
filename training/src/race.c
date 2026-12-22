@@ -188,6 +188,9 @@ static float ahead(Board b,int h,int deeper){
 #include "adaptive.h"
 #endif
 static Board decide(Board b,int piece,int h){
+#if GENERATOR || PRUNER || WITHGEN
+ showGame(&b,h); // h is the plan, which can be shorter than the race, and the search counts lines from it: tests/planned.c
+#endif
 #if ADAPTIVE
  return adaptive(b,piece,h);
 #endif
@@ -240,9 +243,6 @@ int main(int argc,char **argv){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H;
   for(;h>0&&!b.finished;h--){
    int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
-#if GENERATOR || PRUNER || WITHGEN
-   showGame(&b,h<PLAN?h:PLAN); // the plan, not the race: the search counts lines from the clamped h
-#endif
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
    b=decide(b,piece,h<PLAN?h:PLAN);moves++;
    if(times){

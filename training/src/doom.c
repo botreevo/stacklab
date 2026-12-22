@@ -270,6 +270,7 @@ static void kinds(char **a){
   Cache z;printf("%d,%d,%d,%.3f,%.5f\n",x,maxHeight(&start),holes,forward(&start,&s.target,&slow,&z)+START,real/times);
  }
 }
+#ifndef NO_MAIN
 int main(int argc,char **argv){
  if(argc==7&&!strcmp(argv[1],"hindsight"))hindsight(argv);
  else if(argc==9&&!strcmp(argv[1],"flood"))flood(argv);
@@ -285,3 +286,4 @@ int main(int argc,char **argv){
  else if(argc==6&&!strcmp(argv[1],"kinds"))kinds(argv);
  else{fprintf(stderr,"see the top of src/doom.c\n");return 2;}
 }
+#endif

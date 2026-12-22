@@ -234,10 +234,8 @@ $(BUILD)/total: src/total.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
 
-# Two-player games to 130 lines, played to win: make win GENERATOR=<turbostack-gen checkout>
-.PHONY: win
-win: $(BUILD)/win
-$(BUILD)/win: src/win.c src/total.c FORCE | $(BUILD)
-	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
-	$(CC) $(FLAGS) -DGENERATOR=1 -DTOTAL_LIBRARY=1 -c src/total.c -o $(BUILD)/points.o
-	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 $< $(BUILD)/points.o $(BUILD)/value.o -lm -o $@
+# Playing for a score, and to win, in 130-line games: make goal
+.PHONY: goal
+goal: $(BUILD)/goal
+$(BUILD)/goal: src/goal.c FORCE | $(BUILD)
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 $< -lm -o $@

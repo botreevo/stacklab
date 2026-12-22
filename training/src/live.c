@@ -77,18 +77,29 @@ static Board follow(Board b,Board a,int piece,int j){
  }
  a.score=a.linesCleared=a.tetrises=0;return a;
 }
-// With chance evil the next piece is the worst of the seven, the one whose safest landing has the highest risk,
-// and otherwise it's random. Targets average over the same rule. 0 is the real game, bit for bit as without it.
-static double evil;static int adversary;static Pieces spite;
+// An adversary of strength f may filter out 7f of the seven pieces before one is dealt at random from the rest. It
+// removes those best for the player, by the network's own risk, with the odd part of 7f settled by chance. Targets
+// average over the same rule. f = 0 is the real game, bit for bit as without it, and 6/7 always deals the worst.
+static double strength;static int adversary;static Pieces spite;
+// Orders the pieces from most to least risk and returns the expected risk of the one dealt.
+static double filtered(const double *x,int *order){
+ for(int i=0;i<7;i++){int k=i;for(;k&&x[order[k-1]]<x[i];k--)order[k]=order[k-1];order[k]=i;}
+ int n=(int)(7*strength);double r=7*strength-n,all=0,fewer=0;
+ for(int i=0;i<7-n;i++){all+=x[order[i]];if(i<6-n)fewer+=x[order[i]];}
+ return (1-r)*all/(7-n)+(r>0?r*fewer/(6-n):0);
+}
+static int deal(const int *order){
+ int n=(int)(7*strength);n+=uniform(&spite)<7*strength-n;return order[(int)(uniform(&spite)*(7-n))];
+}
 static void gather(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
-  Board next[7];double risk=0,most=-1;int worst=0;
-  for(int q=0;q<7;q++){double x=exp(safest(&b,q,&s.target,&slow,&base,next+q));risk+=x;if(x>most){most=x;worst=q;}}
-  if(evil>0)risk=(1-evil)*risk+7*evil*most;
+  Board next[7];double risk=0,x[7];int order[7];
+  for(int q=0;q<7;q++)risk+=x[q]=exp(safest(&b,q,&s.target,&slow,&base,next+q));
+  if(strength>0)risk=7*filtered(x,order);
   buf[i].b=b;buf[i].y=log(DISCOUNT*risk/7);assert(isfinite(buf[i].y));heightSum+=maxHeight(&b);
-  int piece=nextPiece(&stream[j]);if(evil>0&&uniform(&spite)<evil)piece=worst;
+  int piece=nextPiece(&stream[j]);if(strength>0)piece=deal(order);
   live[j]=follow(b,next[piece],piece,j);
  }
 }
@@ -127,7 +138,7 @@ static void state(const char *name,int write){
 #ifndef SAVE_EVERY // seconds
 #define SAVE_EVERY 120
 #endif
-// EVIL=e in the environment trains against the adversary of gather. With EVIL_FALLS=1 its chance falls steadily
+// FILTER=f in the environment trains against an adversary of strength f. With FILTER_FALLS=1 that falls steadily
 // to 0 by the time the rate starts to fall, so the run finishes on the real game.
 typedef struct {long update,logged;double seconds;} Progress;
 static void keepState(const char *name,Progress p){
@@ -137,10 +148,13 @@ static void keepState(const char *name,Progress p){
 static Progress readState(const char *name){
  Progress p;FILE *f=fopen(name,"rb");assert(f&&fread(&p,sizeof p,1,f)==1);parts(f,0);assert(fgetc(f)==EOF);fclose(f);return p;
 }
+static double filterStrength(void){
+ double f=getenv("FILTER")?atof(getenv("FILTER")):0;assert(f>=0&&f<=1);return f<6/7.?f:6/7.;
+}
 static void runner(unsigned seed,long updates,long fall,long keep,const char *from){
  init(seed);chance.state=seed^0x91e10da5u;char resume[80],name[80];Progress p={0};
- const double full=getenv("EVIL")?atof(getenv("EVIL")):0;const int falls=getenv("EVIL_FALLS")&&atoi(getenv("EVIL_FALLS"));
- assert(full>=0&&full<=1);evil=full;adversary=full>0;spite.state=seed^0x3c6ef372u;
+ const double full=filterStrength();const int falls=getenv("FILTER_FALLS")&&atoi(getenv("FILTER_FALLS"));
+ strength=full;adversary=full>0;spite.state=seed^0x3c6ef372u;
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
  FILE *f=fopen(resume,"rb"),*log;
  if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}
@@ -152,7 +166,7 @@ static void runner(unsigned seed,long updates,long fall,long keep,const char *fr
  while(p.update<updates){
   long r=++p.update,left=updates-r;
   learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
-  if(falls)evil=left>fall?full*(left-fall)/(updates-fall):0;
+  if(falls)strength=left>fall?full*(left-fall)/(updates-fall):0;
   gather();learn();
   if(r%100)continue;
   fprintf(log,"%ld,%.1f,%.3f,%.1f,%.2f,%.3f,%.3f\n",r,now()-start,deaths/100.,spoiled/1000.,heightSum/1e5,sqrt(errorSum/1e5),emptyRisk());fflush(log);
@@ -226,10 +240,12 @@ static void player(char **argv){
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  build(&s.target,&slow);int seed=atoi(argv[3]);long most=atol(argv[4]),limit=atol(argv[5]);
  FILE *last=getenv("LAST_BOARDS")?fopen(getenv("LAST_BOARDS"),"w"):0;if(last)fprintf(last,"seed,pieces,age,left,piece,rows\n");
+ strength=filterStrength();spite.state=seed*2654435761u^0x3c6ef372u; // FILTER=f also deals to the player
  ENDLESS(rng,seed);Board b={0};long age=0,pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
-  int piece=endlessPiece(&rng);pieces++;recent[age++%KEPT]=(Moment){b,piece};
+  int piece=endlessPiece(&rng);pieces++;
+  if(strength>0){double x[7];int order[7];Board to;for(int q=0;q<7;q++)x[q]=exp(safest(&b,q,&s.target,&slow,&base,&to));filtered(x,order);piece=deal(order);}recent[age++%KEPT]=(Moment){b,piece};
   if(search)a=lookahead(&b,piece,&base,search);else safest(&b,piece,&s.target,&slow,&base,&a);
   if(a.finished){if(last)lastBoards(last,seed,pieces,age);age=0;died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];

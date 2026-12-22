@@ -9,7 +9,8 @@ What the parallel training sessions are working towards, and the rules that keep
 3. **New training for strength pays for Tetrises only.** Runs and tests already under way finish on the measure they declared, and report both. Everything below written in points or percentages of the maximum before this date is NES score.
 4. **Open question:** in strong play, does training for one measure cost anything on the other? Two pairs of networks, alike but for what they're paid for, will answer it.
 5. **Ties:** with equal Tetrises, whoever made their last Tetris earlier wins (Andrew). Not settled by them, assumed for now: earlier is counted in pieces placed; the same piece number, or no Tetris on either side, is a draw; topping out doesn't matter by itself.
-6. **Choosing the pieces is a main goal**: unkind pieces and kind ones, from one network, for handicaps and an easy mode. **How the odds change is not decided.** Measure whatever helps Andrew choose, and don't train or build around one rule until then.
+6. **Changing the pieces is a main goal** (Andrew's design, 23 December Sydney), second to strong play without it. The odds are a softmax over seven inputs, all 1 by default. A modifier has a budget, fresh for each piece, for increasing them. The signed budget is an input to the playing network: positive is spent in its favour, negative against it. Kind means more of whatever the player is trained for. The modifier is a separate network from the player, one for both signs, so each has to learn to outwit the other. Any objective can be extended this way, and training with an adversary may help ordinary play too.
+7. **Not settled:** a budget on the sum of the increases always goes on one piece, which then gets e^B/(e^B+6). Andrew is being asked whether that's wanted or whether every piece's odds should shift. No modifier training until then. The older rank rules are a rough guide only.
 
 ## Goals
 

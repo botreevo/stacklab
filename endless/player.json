@@ -3,7 +3,7 @@
  "players": [
   {
    "id": "rows-columns-3e7-look3",
-   "name": "More Tetrises",
+   "name": "Higher Tetris rate",
    "network": "network.bin",
    "priceOfDying": 30000000.0,
    "searchAbove": -10,
@@ -17,7 +17,10 @@
     "pieces": 80000000,
     "toppedOut": 20,
     "tetrisRate": 47.3,
-    "ofMax": 56.2
+    "ofMax": 56.2,
+    "tetrisesPerGame": 189303,
+    "tetrisesLow": 122600,
+    "tetrisesHigh": 309900
    },
    "withoutSearch": {
     "perGame": 1050000,

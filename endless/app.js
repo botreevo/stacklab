@@ -203,9 +203,9 @@ async function change(i){
 const million=x=>{const n=Number(x.toPrecision(3));return n>=1e6?n/1e6+' million':fmt(n)};
 function showPlayers(){
  if(config.players.length<2)return;
- const wrap=$('players');if(!wrap.children.length)config.players.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${p.name}</b><small></small><small></small>`;b.onclick=()=>change(i);wrap.append(b)});
+ const wrap=$('players');if(!wrap.children.length)config.players.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${p.name}</b><small></small><small></small><small></small>`;b.onclick=()=>change(i);wrap.append(b)});
  [...wrap.children].forEach((b,i)=>{const p=config.players[i],s=b.querySelectorAll('small');b.setAttribute('aria-pressed',loading<0?p===player:i===loading);b.setAttribute('aria-busy',i===loading);b.disabled=loading>=0;
-  s[0].textContent=i===loading?'Loading…':p.measured.tetrisRate+'% Tetris rate';s[1].textContent='~'+million(+p.measured.perGame.toPrecision(2))+' pieces a game'});
+  s[0].textContent=i===loading?'Loading…':p.measured.tetrisRate+'% Tetris rate';s[1].textContent='~'+million(+p.measured.tetrisesPerGame.toPrecision(2))+' Tetrises a game';s[2].textContent='in ~'+million(+p.measured.perGame.toPrecision(2))+' pieces'});
  for(const id of['play','step','flat','pick','reset','dial'])$(id).disabled=loading>=0}
 async function restart(){playing=false;while(busy)await frame();busy=true;try{await newGame()}catch(e){tell(e.message)}busy=false;draw()}
 $('fresh').onclick=restart;$('reset').onclick=async()=>{if(!confirm(config.players.length>1?`Clear every game by “${player.name}” counted in this browser?`:'Clear every game counted in this browser?'))return;playing=false;while(busy)await frame();done={};past=[];await restart()};

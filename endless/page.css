@@ -13,7 +13,7 @@ h1{margin:0 2px 4px}
 .picker canvas{width:100%;max-width:44px}
 .picker .aimed{background:var(--on);border-color:var(--accent)}
 #change{text-align:center;min-height:2.9em}
-#board{height:min(max(240px,100svh - 349px),160vw - 72px,505px);width:auto;aspect-ratio:10/16}
+#board{height:min(max(240px,100svh - 364px),160vw - 72px,505px);width:auto;aspect-ratio:10/16}
 /* On a phone the two panels are one column, with the speed and the dial first. */
 .panels{width:100%;max-width:26rem;min-width:0;display:flex;flex-direction:column;gap:14px}
 .panel{display:contents}
@@ -48,7 +48,7 @@ thead th,tbody th{color:var(--muted);font-size:.88rem}
 .about{display:grid;gap:10px;font-size:.9rem}
 .about h2{margin:0}
 .keys{display:none}
-.picking #board{height:min(max(240px,100svh - 459px),160vw - 72px,505px)}
+.picking #board{height:min(max(240px,100svh - 474px),160vw - 72px,505px)}
 /* With room beside it, the board is as tall as the window, and all it takes to play is in the column next to it. */
 @media (min-width:760px){
  main.wide{max-width:94rem;padding-left:20px;padding-right:20px}
@@ -64,8 +64,8 @@ thead th,tbody th{color:var(--muted);font-size:.88rem}
  .panel{display:flex;flex-direction:column;gap:12px}
  .side{grid-row:6;margin-bottom:12px}.more{grid-row:7}
  .side .card{padding:12px 16px}
- #chart{height:clamp(70px,100svh - 560px,240px)}
- .picking #chart{height:clamp(70px,100svh - 660px,240px)}
+ #chart{height:clamp(70px,100svh - 575px,240px)}
+ .picking #chart{height:clamp(70px,100svh - 675px,240px)}
 }
 @media (min-width:1180px){
  .layout{grid-template-columns:auto minmax(20rem,25rem) minmax(18rem,22rem)}

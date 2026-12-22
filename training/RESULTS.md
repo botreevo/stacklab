@@ -2459,18 +2459,22 @@ A likely reason: the network never settled on a side. Its lowest column is at th
 
 ### Continuing the record network at a lower rate: half way
 
-**Half way through, going on at 0.0001 beats the record player's network by 0.86 ± 0.12 points of max without search, and the same network going on at 0.0005 by 0.30 ± 0.12.** The planned main comparison is at 51,800 updates, so this is an early look. Change from the record network (68.0%), 3,000-update averages, 8,192 paired races on blocks 0–31, ± race luck:
+**The lower rate gets there sooner, not further.** Going on at 0.0001 led the same network going on at 0.0005 by 0.30 ± 0.12 points of max at 39,800 updates, but at 45,800 they are level (−0.08 ± 0.13). Both are then about 0.9 above the record player's network without search. The planned main comparison is at 51,800, so this isn't final. Change from the record network (68.0%), 3,000-update averages, 8,192 paired races on blocks 0–31, ± race luck:
 
-| Copy | 33,800 updates | 39,800 updates |
-|---|---:|---:|
-| pieces a | +0.48 ± 0.14 | +0.99 ± 0.14 |
-| pieces b | +0.61 ± 0.15 | +0.88 ± 0.14 |
-| pieces a, no survival loss | +0.57 ± 0.14 | +0.83 ± 0.14 |
-| pieces b, no survival loss | +0.52 ± 0.15 | +0.74 ± 0.15 |
-| **mean of four** | **+0.55 ± 0.12** | **+0.86 ± 0.12** |
-| control: one run at 0.0005 | | +0.56 ± 0.15 |
+| Copy | 33,800 updates | 39,800 updates | 45,800 updates |
+|---|---:|---:|---:|
+| pieces a | +0.48 ± 0.14 | +0.99 ± 0.14 | +0.96 ± 0.15 |
+| pieces b | +0.61 ± 0.15 | +0.88 ± 0.14 | +0.82 ± 0.15 |
+| pieces a, no survival loss | +0.57 ± 0.14 | +0.83 ± 0.14 | stopped |
+| pieces b, no survival loss | +0.52 ± 0.15 | +0.74 ± 0.15 | stopped |
+| **mean of the copies** | **+0.55 ± 0.12** | **+0.86 ± 0.12** | **+0.89 ± 0.13** |
+| control: one run at 0.0005 | | +0.56 ± 0.15 | +0.97 ± 0.15 |
 
-- **Most of the gain so far is from more training;** the lower rate adds about a third. The control is one run, and how much such runs vary isn't in the ±. The two copies that share its survival loss lead it by 0.38 ± 0.13.
+- **A change to the plan:** the two copies without the survival loss were stopped at 17:08, at about 43,700 updates, to free cores. So from 45,800 on, the mean is of two copies. Their scores had no part in it: they were 0.15 ± 0.10 behind.
+- The control is one run, and how much such runs vary isn't in the ±.
+- **The copies gained nothing from 39,800 to 45,800,** while the control went on improving.
+- The 1,000-update averages give +0.61, +0.93 and +0.84, and the control's +0.70 and +0.88.
+- [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).
 - **None of it shows with search:** −0.07 ± 0.19 at 39,800 updates, for the two copies with the survival loss (−0.06 ± 0.22 and −0.07 ± 0.21) against the record player's 74.28%. These are 2,048 paired races on blocks 0–7 at its record settings. Without search the same two copies lead by 1.06 ± 0.25 on those races, so search takes the gain away and race luck doesn't explain it. A true gain above about 0.3 with search is unlikely here. The copies top out in 4.6% of races against 3.5%, a difference of 1.1 ± 0.5. Why isn't tested. One possibility is that search already corrects the mistakes that more training removes. [Races](results/tune/continued-search-races.csv).
 - **Leaving out the survival loss doesn't help:** 0.00 ± 0.10, then −0.15 ± 0.10.
 - The 1,000-update averages give +0.61 and +0.93, and the control's gives +0.70.
@@ -2517,7 +2521,7 @@ Paired by race, mean of the two seeds, ± race luck:
 
 ### Why does the gain disappear with search? Are borrowed parts the limit: running
 
-Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). All of them use a pruner and a price table fitted to other networks. Written at 17:12 UTC on 22 December, before any of these races.
+Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). Each uses a pruner or a price table that wasn't fitted to it. Written at 17:12 UTC on 22 December, before any of these races.
 
 The first copy (pieces a, 39,800 updates, 3,000-update average) against the record network, blocks 0–7, 2,048 paired races a setting:
 

@@ -2712,7 +2712,7 @@ Where longer training changed the choice without search, the record network's ow
 
 [Every position](results/agree), [`src/agree.c`](src/agree.c), [`tools/agree.py`](tools/agree.py).
 
-**Can the judge screen new networks? Yes within one family. Networks from other seeds or with a left well look about 1.1 points worse than they are.** The same 33,555 boards, against the record player at .001. Left-well networks saw boards and pieces turned round, chose with their usual pruner, and had their landings turned back.
+**Can the judge screen new networks? Not when the training itself has changed. It ordered ordinary longer training correctly, but missed a loss of 0.67 points in networks taught by search. Networks from other seeds or with a left well look about 1.1 points worse than they are.** The same 33,555 boards, against the record player at .001. Left-well networks saw boards and pieces turned round, chose with their usual pruner, and had their landings turned back.
 
 | Player | Search | Judged | In races § |
 |---|---|---:|---:|
@@ -2735,7 +2735,16 @@ Where longer training changed the choice without search, the record network's ow
 - **The order is right in each group,** as far as races can tell. In the record network's family the judge gives about three quarters of the gap that races do.
 - **Never compare across the groups.** The student is 1.80 behind by the judge and 0.5 to 0.7 in races. The cause isn't known: the boards come from the record network's family, the left-well players see them turned round, and both networks in the judge keep a right well.
 - **Never judge a network taught by the judge,** or a 5x network with it. It would look too good.
-- So it's a cheap first screen for copies continued from the record network, with races for anything that passes. [Every player](results/agree/known-players.csv).
+- **It got a changed way of training wrong.** Turbo12 continued the record network for 6,000 updates in three ways, on two sets of pieces each. Without search, over blocks 0–31 (8,192 paired races, 1,000-update averages, race scores as Turbo12 reported them):
+
+  | Compared | Races | Judged |
+  |---|---:|---:|
+  | taught by targets one piece deeper, against ordinary training | −0.10 ± 0.14, −0.33 ± 0.14 | −0.09 ± 0.12, −0.02 ± 0.11 |
+  | the same, and playing by that search, against ordinary training | −0.38 ± 0.15, −0.95 ± 0.15 | +0.01 ± 0.11, +0.22 ± 0.13 |
+  | ordinary training, against the start | +0.52 ± 0.15, +0.75 ± 0.15 | +0.17 ± 0.09, −0.04 ± 0.10 |
+
+  The networks that played by search lose 0.67 ± 0.10 in races, and the judge has them 0.11 ± 0.10 ahead. They top out in 15.3% of races against 12.5% and 13.0%. Two possible reasons, not separated: the judge looks only three pieces ahead, so it can favour whatever agrees with a short search; and its boards come from the record network's games, so it never sees the boards these networks lead themselves into. [Judgements](results/agree/judged-self-search.txt.gz).
+- So neither a good nor a bad mark from it settles anything about a new recipe: race those, with search. It's still useful for asking where two networks differ. [Every player](results/agree/known-players.csv).
 
 ### A rate that falls from the start
 

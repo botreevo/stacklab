@@ -65,12 +65,14 @@ enum {Last=H};
 #ifndef REBORN
 #define REBORN 0
 #endif
-static float reborn[CAP+1+DIAL]; // for each setting of the dial, or at 1 without one: thousands of points, the price of the empty board's own risk taken off
+static float reborn[CAP+1+DIAL]; // for each setting of the dial, or at 1 without one, in thousands of points. The
+// next life's own death is left out. That is small when lives are much longer than the look-ahead, and its price times a
+// forecast that is still wrong can be enormous, which made training blow up.
 static void refresh(void){
 #if REBORN
  for(int h=1;h<CAP+1+DIAL;h++){
   Board b={0};b.horizon=h;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);float risk;
-  reborn[h]=bothAt(&base,&b,&s.target,&slow,&risk);reborn[h]-=PRICE_OF(&b)*exp(risk)*.001;
+  reborn[h]=bothAt(&base,&b,&s.target,&slow,&risk);
  }
 #endif
 }

@@ -137,9 +137,9 @@ static void begin(const char *from){
   assert(!"build with DIAL");
 #endif
  }
- // WAS=d: the network looked ahead with DISCOUNT d. Raise both outputs to about where the present one will put them, for
+ // WAS=d: the network looked ahead with DISCOUNT d. Raise the points to about where the present one will put them, for
  // a player making TETRISES (.045) a piece, so that training starts nearer.
- if(getenv("WAS")){double was=1/(1-atof(getenv("WAS"))),is=1/(1-DISCOUNT);s.net.out[Last]+=(is-was)*(getenv("TETRISES")?atof(getenv("TETRISES")):.045)*1.2;s.net.win[Last]+=log(is/was);}
+ if(getenv("WAS")){double was=1/(1-atof(getenv("WAS"))),is=1/(1-DISCOUNT);s.net.out[Last]+=(is-was)*(getenv("TETRISES")?atof(getenv("TETRISES")):.045)*1.2;}
  if(!strncmp(from,"dial:",5)){ // a finished network for one price, given a dial that does nothing yet
 #if DIAL && SPATIAL
   float clock[16],all[D]={0};clockInputs(1,clock);

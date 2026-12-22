@@ -40,26 +40,26 @@ static void jump(void){
 // forecast log risk crosses -9, -6 and -3. Shares are kept over a half-life of Slow updates, and the weights of a
 // batch average 1.
 enum {Regions=4};
-static double corrects;static struct {double clean[Regions],train[Regions],weight[Regions];} share;
+static double corrects;static struct {double clean[Regions],train[Regions],weight[Regions];} regions;
 static int region(double risk){return risk<-9?0:risk<-6?1:risk<-3?2:3;}
 static void correct(void){
  static int at[N];double slowly=exp2(-1./Slow),clean=0,train=0,sum=0;
- for(int k=0;k<Regions;k++)share.train[k]*=slowly;
- for(int i=0;i<N;i++){Cache c;forward(&buf[i].b,&s.target,&slow,&c);share.train[at[i]=region(logit(&s.target,&c))]++;}
- for(int k=0;k<Regions;k++){clean+=share.clean[k]+.5;train+=share.train[k]+.5;}
- for(int k=0;k<Regions;k++)share.weight[k]=pow((share.clean[k]+.5)/clean/((share.train[k]+.5)/train),corrects);
- for(int i=0;i<N;i++)sum+=share.weight[at[i]];
- for(int i=0;i<N;i++)buf[i].weight=share.weight[at[i]]*N/sum;
+ for(int k=0;k<Regions;k++)regions.train[k]*=slowly;
+ for(int i=0;i<N;i++){Cache c;forward(&buf[i].b,&s.target,&slow,&c);regions.train[at[i]=region(logit(&s.target,&c))]++;}
+ for(int k=0;k<Regions;k++){clean+=regions.clean[k]+.5;train+=regions.train[k]+.5;}
+ for(int k=0;k<Regions;k++)regions.weight[k]=pow((regions.clean[k]+.5)/clean/((regions.train[k]+.5)/train),corrects);
+ for(int i=0;i<N;i++)sum+=regions.weight[at[i]];
+ for(int i=0;i<N;i++)buf[i].weight=regions.weight[at[i]]*N/sum;
 }
 static void measure(void){
  double quick=exp2(-1./Quick),slowly=exp2(-1./Slow);
- if(corrects)for(int k=0;k<Regions;k++)share.clean[k]*=slowly;
+ if(corrects)for(int k=0;k<Regions;k++)regions.clean[k]*=slowly;
  m.pieces*=quick;m.points*=quick;m.risk*=quick;m.seen*=slowly;m.expected*=slowly;
  for(int i=0;i<Clean;i++){
   int g=i%Games;Board b=m.b[g],a;b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);
   Pair x=pick(&b,nextLongPiece(m.rng+g),&s.target,&slow,&base,&a);m.pieces++;m.total++;
   if(a.finished){m.seen++;m.died++;m.b[g]=(Board){0};continue;}
-  if(corrects)share.clean[region(x.risk)]++;
+  if(corrects)regions.clean[region(x.risk)]++;
   double r=exp(x.risk)*(1-DISCOUNT)/DISCOUNT;m.risk+=r;m.expected+=r;
   m.points+=a.score-b.score;m.tetrises+=a.linesCleared==4;
   a.score=a.linesCleared=a.tetrises=0;m.b[g]=a;
@@ -113,7 +113,7 @@ static void begin(const char *from){
 // As keepState in live.c, with the measurements and the price as well.
 static void keep(const char *name,Progress p){
  char tmp[100];sprintf(tmp,"%s.tmp",name);m.price=price;
- FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&share,sizeof share,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
+ FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&regions,sizeof regions,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
 }
 #ifndef CHECKING
 int main(int argc,char **argv){
@@ -128,7 +128,7 @@ int main(int argc,char **argv){
  for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);FILE *f=fopen(resume,"rb"),*log;
  if(f){
-  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&share,sizeof share,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
+  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&regions,sizeof regions,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
   begin(argv[7]);log=fopen(name,"w");assert(log);
@@ -152,7 +152,7 @@ int main(int argc,char **argv){
  }
  if(bankStreams)printf("bank starts %ld, deaths %ld, shelves %d %d %d %d\n",bankStarts,bankDeaths,bank.filled[0],bank.filled[1],bank.filled[2],bank.filled[3]);
  if(risky)printf("%ld jumps\n",store.jumps);
- if(corrects)for(int k=0;k<Regions;k++)printf("region %d: clean %.3g, training %.3g, weight %.3g\n",k,share.clean[k],share.train[k],share.weight[k]);
+ if(corrects)for(int k=0;k<Regions;k++)printf("region %d: clean %.3g, training %.3g, weight %.3g\n",k,regions.clean[k],regions.train[k],regions.weight[k]);
  fclose(log);sprintf(name,"final-%u-%.0f.bin",seed,price);save(name);
 }
 #endif

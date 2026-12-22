@@ -62,10 +62,80 @@ static float safest(const Board *b,int piece,const Net *net,const Table *table,c
  if(best<0){*out=*b;out->finished=1;return 0;}
  *out=c[best];return low<0?low:0;
 }
+/* A bank of risky boards. With BANK=n in the environment, n of the streams start from boards in the bank, not
+   from ordinary play, and go on with ordinary random pieces and no random landings, so the risk they teach is
+   the real one. Such a stream goes back to the bank when it dies, when its target falls below BANK_SAFE (-12)
+   or after BANK_LIVE (300) pieces. The bank has a shelf for each distance from death, so near and far stay
+   equally common. It is kept fresh while the network trains, in one of two ways:
+     BANK_FROM=own        from the bank streams' own deaths. BANK_BOARDS names a file to begin with, one
+                          "distance,rows" a line, as written by src/doom.c near.
+     BANK_FROM=adversary  from hunts: HUNTS (100) more pieces an update, played from ordinary boards, where
+                          HUNT_WORST (.2) of the pieces are the worst of the seven. They are never trained on. */
+enum {Shelves=4,Room=2048,Trail=200,Hunters=4};
+static const int shelfEnd[Shelves+1]={0,10,25,60,Trail};
+typedef struct {uint16_t rows[20];} Rows;
+typedef struct {Rows at[Trail];int age;} Path;
+static struct {Rows board[Shelves][Room];int filled[Shelves];Path path[Streams+Hunters];Board hunter[Hunters];Pieces luck;long hunted;} bank;
+static int bankStreams,bankOwn,bankLive=300,hunts=100;static double bankSafe=-12,huntWorst=.2;static long bankDeaths,bankStarts;
+static Board unpack(const Rows *r){Board b={0};for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(r->rows[i]>>(9-j)&1)flip(&b,i,j);b.horizon=1;return b;}
+static void shelve(const uint16_t *rows,int distance){
+ int k=0;while(k<Shelves-1&&distance>shelfEnd[k+1])k++;
+ int at=bank.filled[k]<Room?bank.filled[k]++:(int)(uniform(&bank.luck)*Room);memcpy(bank.board[k][at].rows,rows,sizeof(Rows));
+}
+static void walk(Path *p,const Board *b){memcpy(p->at[p->age++%Trail].rows,b->rows,sizeof(Rows));}
+// After a death, keep one board from each shelf's distances that the path reaches back to.
+static void bury(Path *p){
+ int far=p->age<Trail?p->age:Trail;
+ for(int k=0;k<Shelves;k++){
+  int lo=shelfEnd[k]+1,hi=shelfEnd[k+1]<far?shelfEnd[k+1]:far;if(hi<lo)break;
+  int d=lo+(int)(uniform(&bank.luck)*(hi-lo+1));shelve(p->at[(p->age-d)%Trail].rows,d);
+ }
+ p->age=0;
+}
+static Board withdraw(Path *p){
+ int k,n=0;for(int i=0;i<Shelves;i++)n+=bank.filled[i]>0;assert(n);
+ do k=(int)(uniform(&bank.luck)*Shelves);while(!bank.filled[k]);
+ p->age=0;bankStarts++;return unpack(bank.board[k]+(int)(uniform(&bank.luck)*bank.filled[k]));
+}
+static void hunt(int pieces){
+ while(pieces--){
+  int h=bank.hunted++%Hunters;Board *b=bank.hunter+h,o[7],*a;Path *p=bank.path+Streams+h;
+  if(!p->age){*b=live[bankStreams+(int)(uniform(&bank.luck)*(Streams-bankStreams))];b->horizon=1;b->finished=0;}
+  walk(p,b);Base base;Cache z;ready(b,&s.target,&slow,&base,&z);int q=(int)(uniform(&bank.luck)*7);
+  if(uniform(&bank.luck)<huntWorst){float high=-INFINITY;for(int i=0;i<7;i++){float v=safest(b,i,&s.target,&slow,&base,o+i);if(v>high){high=v;q=i;}}}
+  else safest(b,q,&s.target,&slow,&base,o+q);
+  a=o+q;if(a->finished){bury(p);continue;}
+  a->score=a->linesCleared=a->tetrises=0;*b=*a;
+  if(p->age>=5000)p->age=0;
+ }
+}
+static void openBank(unsigned seed){
+ char *x;if(!(x=getenv("BANK")))return;
+ bankStreams=atoi(x);assert(bankStreams>0&&bankStreams<Streams-1);assert((x=getenv("BANK_FROM")));bankOwn=!strcmp(x,"own");assert(bankOwn||!strcmp(x,"adversary"));
+ if((x=getenv("BANK_LIVE")))bankLive=atoi(x);
+ if((x=getenv("BANK_SAFE")))bankSafe=atof(x);
+ if((x=getenv("HUNTS")))hunts=atoi(x);
+ if((x=getenv("HUNT_WORST")))huntWorst=atof(x);
+ bank.luck.state=seed^0x2b1d5a77u;
+}
+static void fillBank(void){ // once, at the start of a run
+ if(bankOwn){
+  FILE *f=fopen(getenv("BANK_BOARDS"),"r");assert(f);char line[100],hex[80];int d;
+  while(fgets(line,sizeof line,f)){assert(sscanf(line,"%d,%60s",&d,hex)==2);Rows r;for(int i=0;i<20;i++){int v;assert(sscanf(hex+3*i,"%3x",&v)==1);r.rows[i]=v;}shelve(r.rows,d?d:Trail);}
+  fclose(f);
+ }else for(int i=0;i<4000&&bank.filled[Shelves-1]<Room/2;i++)hunt(1000);
+ for(int j=0;j<bankStreams;j++)live[j]=withdraw(bank.path+j);
+}
 static int spoil[Streams];static Pieces chance;
 static double heightSum,errorSum;static long deaths,spoiled;
 // The board stream j goes on from: a, the move chosen, or a random landing during a spell. The dead copy another stream.
-static Board follow(Board b,Board a,int piece,int j){
+static Board follow(Board b,Board a,int piece,int j,double target){
+ if(j<bankStreams){
+  Path *p=bank.path+j;walk(p,&b);
+  if(a.finished){bankDeaths++;if(bankOwn)bury(p);return withdraw(p);}
+  if(target<bankSafe||p->age>=bankLive)return withdraw(p);
+  a.score=a.linesCleared=a.tetrises=0;return a;
+ }
  if(!spoil[j]&&uniform(&chance)*SPELL<1)spoil[j]=1+(int)(uniform(&chance)*SPOIL);
  if(spoil[j]){
   spoil[j]--;spoiled++;
@@ -73,7 +143,7 @@ static Board follow(Board b,Board a,int piece,int j){
   if(k)a=c[(int)(uniform(&chance)*k)];
  }
  if(a.finished){
-  deaths++;int donor=(int)(uniform(&donors)*(Streams-1));donor+=donor>=j;a=live[donor];
+  deaths++;int donor=bankStreams+(int)(uniform(&donors)*(Streams-bankStreams-1));donor+=donor>=j;a=live[donor];
  }
  a.score=a.linesCleared=a.tetrises=0;return a;
 }
@@ -100,8 +170,9 @@ static void gather(void){
   if(strength>0)risk=7*filtered(x,order);
   buf[i].b=b;buf[i].y=log(DISCOUNT*risk/7);assert(isfinite(buf[i].y));heightSum+=maxHeight(&b);
   int piece=nextPiece(&stream[j]);if(strength>0)piece=deal(order);
-  live[j]=follow(b,next[piece],piece,j);
+  live[j]=follow(b,next[piece],piece,j,buf[i].y);
  }
+ if(bankStreams&&!bankOwn)hunt(hunts);
 }
 static void learn(void){
  for(int epoch=0;epoch<3;epoch++){
@@ -126,6 +197,10 @@ static void parts(FILE *f,int write){
   {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0}};
  for(size_t i=0;i<sizeof part/sizeof *part;i++)if(part[i].size)assert((write?fwrite(part[i].at,part[i].size,1,f):fread(part[i].at,part[i].size,1,f))==1);
  if(!write){build(&s.net,&online);build(&s.target,&slow);}
+ if(bankStreams){
+  if(write)assert(fwrite(&bank,sizeof bank,1,f)==1);
+  else{size_t n=fread(&bank,1,sizeof bank,f);assert(n==sizeof bank||!n);if(!n)fillBank();} // a state from a run without a bank
+ }
 }
 static void state(const char *name,int write){
  FILE *f=fopen(name,write?"wb":"rb");assert(f);parts(f,write);
@@ -152,7 +227,7 @@ static double filterStrength(void){
  double f=getenv("FILTER")?atof(getenv("FILTER")):0;assert(f>=0&&f<=1);return f<6/7.?f:6/7.;
 }
 static void runner(unsigned seed,long updates,long fall,long keep,const char *from){
- init(seed);chance.state=seed^0x91e10da5u;char resume[80],name[80];Progress p={0};
+ init(seed);chance.state=seed^0x91e10da5u;openBank(seed);char resume[80],name[80];Progress p={0};
  const double full=filterStrength();const int falls=getenv("FILTER_FALLS")&&atoi(getenv("FILTER_FALLS"));
  strength=full;adversary=full>0;spite.state=seed^0x3c6ef372u;
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
@@ -167,6 +242,7 @@ static void runner(unsigned seed,long updates,long fall,long keep,const char *fr
   }
   log=fopen(name,"w");assert(log);fprintf(log,"update,seconds,deaths_per_1000,spoiled_pct,height,rms_error,log_risk_empty\n");
  }
+ if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();
  while(p.update<updates){
   long r=++p.update,left=updates-r;
@@ -175,6 +251,7 @@ static void runner(unsigned seed,long updates,long fall,long keep,const char *fr
   gather();learn();
   if(r%100)continue;
   fprintf(log,"%ld,%.1f,%.3f,%.1f,%.2f,%.3f,%.3f\n",r,now()-start,deaths/100.,spoiled/1000.,heightSum/1e5,sqrt(errorSum/1e5),emptyRisk());fflush(log);
+  if(bankStreams&&r%1000==0){fprintf(stderr,"%ld: bank starts %ld, deaths %ld, shelves %d %d %d %d\n",r,bankStarts,bankDeaths,bank.filled[0],bank.filled[1],bank.filled[2],bank.filled[3]);bankStarts=bankDeaths=0;}
   deaths=spoiled=0;heightSum=errorSum=0;p.logged=ftell(log);p.seconds=now()-start;
   if(keep&&r%keep==0){sprintf(name,"state-%u-%ld.bin",seed,r);keepState(name,p);sprintf(name,"model-%u-%ld.bin",seed,r);save(name);}
   if(now()-saved>SAVE_EVERY){keepState(resume,p);saved=now();}
@@ -203,23 +280,42 @@ static void trainer(unsigned seed,double seconds,const char *from){
 // over the next piece, of the safest reply. Most boards are nowhere near danger, so two limits save time.
 // SEARCH_ABOVE=x searches only when the safest landing's log risk is above x. SEARCH_WITHIN=f looks only at
 // landings within f times the safest one's risk. With one left there is nothing to search.
-static double searchAbove=-INFINITY,searchWithin=INFINITY;static long searched;
+// SEARCH_DEPTH=d looks d pieces ahead (1 if not given), with the SEARCH_NEXT safest replies (3) judged again at
+// each piece after the first. SEARCH_DEEP_ABOVE=x uses that depth only above x, and one piece ahead below it.
+static double searchAbove=-INFINITY,searchWithin=INFINITY,deepAbove=-INFINITY;static long searched,searchedDeep;
+static int searchDepth=1,searchNext=3;
+// A board's risk judged DEPTH pieces ahead: the average over the next piece of the best reply.
+static double ahead(const Board *b,int depth){
+ Base base;Cache scratch;Board out;double risk=0;ready(b,&s.target,&slow,&base,&scratch);
+ for(int q=0;q<7;q++){
+  if(depth==1){risk+=exp(safest(b,q,&s.target,&slow,&base,&out));continue;}
+  Board c[MAXC];float v[MAXC];int n=choices(b,q,c);double low=1;
+  for(int i=0;i<n;i++)if(!c[i].finished){c[i].horizon=1;v[i]=landing(&base,c+i,&s.target,&slow);}
+  for(int left=searchNext;left--;){
+   int k=-1;for(int i=0;i<n;i++)if(!c[i].finished&&(k<0||v[i]<v[k]))k=i;
+   if(k<0)break;
+   c[k].linesCleared=c[k].score=c[k].tetrises=0;low=fmin(low,ahead(c+k,depth-1));c[k].finished=1;
+  }
+  risk+=low;
+ }
+ return DISCOUNT*risk/7;
+}
 static Board lookahead(const Board *b,int piece,const Base *base,int keep){
  Board c[MAXC],best;float v[MAXC];int n=choices(b,piece,c);double low=INFINITY;best.finished=1;
  for(int i=0;i<n;i++)if(!c[i].finished){c[i].horizon=1;v[i]=landing(base,c+i,&s.target,&slow);}
- double cut=INFINITY;
+ double cut=INFINITY;int deep=0;
  {
   int k=-1;for(int i=0;i<n;i++)if(!c[i].finished&&(k<0||v[i]<v[k]))k=i;
   if(k<0||START+v[k]<=searchAbove)keep=1;else cut=v[k]+log(searchWithin);
   int left=0;for(int i=0;i<n;i++)left+=!c[i].finished&&v[i]<=cut;
   if(keep==1||left<2)return k<0?best:c[k];
+  deep=searchDepth>1&&START+v[k]>deepAbove;
  }
- searched++;
+ searched++;searchedDeep+=deep;
  while(keep--){
   int k=-1;for(int i=0;i<n;i++)if(!c[i].finished&&(k<0||v[i]<v[k]))k=i;
   if(k<0||v[k]>cut)break;
-  Base next;Cache scratch;Board out;double risk=0;ready(c+k,&s.target,&slow,&next,&scratch);
-  for(int q=0;q<7;q++)risk+=exp(safest(c+k,q,&s.target,&slow,&next,&out));
+  double risk=ahead(c+k,deep?searchDepth:1);
   if(risk<low){low=risk;best=c[k];}
   c[k].finished=1;
  }
@@ -238,10 +334,17 @@ static void lastBoards(FILE *f,int seed,long pieces,long age){
  }
  fflush(f);
 }
+static int searchOptions(void){
+ char *x;
+ if((x=getenv("SEARCH_ABOVE")))searchAbove=atof(x);
+ if((x=getenv("SEARCH_WITHIN")))searchWithin=atof(x);
+ if((x=getenv("SEARCH_DEPTH")))searchDepth=atoi(x);
+ if((x=getenv("SEARCH_NEXT")))searchNext=atoi(x);
+ if((x=getenv("SEARCH_DEEP_ABOVE")))deepAbove=atof(x);
+ assert(searchDepth>0&&searchNext>0);return getenv("SEARCH")?atoi(getenv("SEARCH")):0;
+}
 static void player(char **argv){
- int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;
- if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
- if(getenv("SEARCH_WITHIN"))searchWithin=atof(getenv("SEARCH_WITHIN"));
+ int search=searchOptions();
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  build(&s.target,&slow);int seed=atoi(argv[3]);long most=atol(argv[4]),limit=atol(argv[5]);
  FILE *last=getenv("LAST_BOARDS")?fopen(getenv("LAST_BOARDS"),"w"):0;if(last)fprintf(last,"seed,pieces,age,left,piece,rows\n");
@@ -258,7 +361,7 @@ static void player(char **argv){
  }
  const char *name=strrchr(argv[2],'/');
  printf("%s,%d,%d,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%.2f\n",name?name+1:argv[2],CEILING,seed,pieces,died,points,clears[1],clears[2],clears[3],clears[4],(double)(clock()-start)/CLOCKS_PER_SEC);
- if(search)fprintf(stderr,"searched %.1f%% of moves\n",100.*searched/pieces);
+ if(search)fprintf(stderr,"searched %.4f%% of moves, %.4f%% deeply\n",100.*searched/pieces,100.*searchedDeep/pieces);
 }
 #ifndef TEST
 int main(int argc,char **argv){

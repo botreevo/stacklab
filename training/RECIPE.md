@@ -156,6 +156,21 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 - **Their pull is real at weight 1.** On the last shared layer it is 26% and 75% of the points output's, against 4% and 5% at weight 0.1. Weight 0.01 would be about 0.5%, so those runs were stopped partway, before any race.
 - [Every race](results/ablations/steered-races.csv).
 
+### Everything droppable together: the rule, written before the runs
+
+Written on 22 December at 18:53 UTC, before either arm had started. Two arms, on the four seeds of the survival test, 8,200 updates, every run steered to a right well, against the same four steered unchanged runs, 8,192 paired greedy races a seed on blocks 0–31:
+
+- **A** drops the residual layer and the survival output: `-DRESIDUAL=0 -DSURVIVAL=0`.
+- **B** also restarts on an empty board and uses Adam as published: `-DRESTART=1 -DPLAINADAM=1` as well. Those two had the worst means of the unsettled removals.
+
+The error is the spread between the four seeds. For each arm, on the mean difference from unchanged:
+
+- **Level: −0.25 or better.** The parts go.
+- **Worse: below −0.25, and more than twice its error below zero.** The parts stay.
+- **Anything else is unresolved.** Four new seeds are added to that arm and to the unchanged recipe, and the mean of all eight alone decides, at −0.25. No seeds are added after that.
+
+If both are level, B is the recipe. If only one is, that one is. Both means are reported whatever they say. With four seeds the error is likely to be about 0.3, so "level" will mean no loss was seen, not that there is none.
+
 ### The finish: a running average beats it
 
 **Averaging the network over about the last 1,000 updates beats the decayed finish at the same number of updates, on both seeds and at both lengths,** by 0.29 and 0.74 points of max. Reaching back 3,000 is much worse on one seed. A copy was kept every 40 updates of the constant-rate runs from 2,400 on, and the averages were worked out afterwards, so training was untouched. Both time constants and both lengths were fixed before any race. 8,192 paired greedy races each, blocks 0–31; ± is race luck only.

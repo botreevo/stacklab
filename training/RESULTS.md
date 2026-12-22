@@ -1644,6 +1644,32 @@ The first seed's 2,400 copy against today's network at each length:
 
 Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. The second seed's updates took 0.74 s early on, 0.82–0.85 s from 2,000 to 5,200, and 0.59–0.67 s after that. The machine's speed varies, so that range is as near as this gets to a settled cost.
 
+#### Five times the arithmetic, inside a search
+
+**With search at equal time per move it's level at about 1.6 ms, and ahead of an equally trained network at about 5 ms.** Against today's network at similar training cost it's never clearly ahead. The larger network is the 7,200 + 1,000 copy above (6.4 core-hours, one seed). Today's are the same seed's copies at the same updates (1.2 core-hours) and after 4 hours (4.2). Adaptive search up to three ahead, blocks 0–7, 2,048 races each. The maximum is 40,800 points.
+
+| Player | About 1.6 ms a move | Evaluations | About 5 ms | Evaluations |
+|---|---:|---:|---:|---:|
+| Five times | 73.23% of max ± 0.18 | 251 | 73.97% of max ± 0.18 (30,181) | 891 |
+| Today's, same updates | 73.01% ± 0.19 | 733 | 73.31% ± 0.21 | 2,141 |
+| Today's, 4 hours | 73.10% ± 0.20 | 766 | 73.68% ± 0.20 (30,061) | 2,279 |
+
+Five times minus today's, points of max, paired by race:
+
+| Compared at | Today's network | Short | Long |
+|---|---|---:|---:|
+| equal time | same updates | +0.22 ± 0.22 | **+0.66 ± 0.24** |
+| equal time | 4 hours | +0.13 ± 0.23 | +0.29 ± 0.22 |
+| similar evaluations | same updates | +0.64 ± 0.23 | +0.97 ± 0.22 |
+| similar evaluations | 4 hours | +0.17 ± 0.22 | +0.87 ± 0.23 |
+
+- **Similar evaluations** are 251 against 287 and 299 at the short point, and 891 against 733 and 766 at the long one, which flatters the larger network a little.
+- **Cost:** 6.75 µs an evaluation against 1.52, and about 138 µs for the first look at a new board against 23, so 5.3–5.6 times in a two-ahead search. If the first look cost no more, in evaluations, than today's, it would save about 16% of its time, worth about 0.1 points of max.
+- **Tetris rate** 71.8% and 72.7% at the two points, against 72.0% and 72.5% for the 4-hour network.
+- **Times** come from 16 rounds of short turns on all four cores, the same races for every player: the larger network took 0.95 of the 4-hour network's time at the short point and 1.02 at the long one (each ± about 7%). Prices were set from time alone. The ms are converted from evaluation counts to this machine's faster state; it ran about 1.5 times slower here.
+- It uses [its own pruner](models/pruner/five-642556484-8200-medium.net), since today's costs it 3.1 points of max, and [its own table](models/adaptive/five-642556484-8200-three-ahead.txt), whose third level is the generator's rescaled. Its own pruner may still cost it a little (−174 ± 163 points against unpruned best 3).
+- One training seed a shape, and ± is race luck only. [Summary](results/five/search.csv), [every race](results/five/search-races.csv).
+
 ## Tuning the from-scratch recipe
 
 The row-and-column network from random weights, seven-piece targets, one core, a constant learning rate and then a copy finished with 1,000 updates of decay. Greedy 340-piece races on blocks 0–31, 8,192 a network, same training seeds and same pieces in every arm. No seeds were picked or dropped. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. [Races](results/tune/races.csv); the 0.0005 row at 7,200 updates on seeds 642556484 and 1103189712 is `control`, mark 3600, in [the runs for hours](results/deep/races.csv).

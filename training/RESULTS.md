@@ -266,7 +266,24 @@ The best fixed prices so far, 150,000 and 500,000 Tetrises, reach 16,443 and 21,
 | Real / predicted, log loss | 1.3 | 2.1 | 3.2 | 4.4 | 5.6 |
 | Real / predicted, mean loss | 1.1 | 1.7 | 2.7 | 2.9 | 3.1 |
 
-Squared error on the log of risk settles on a geometric mean, which is below the real one. `meanRisk` in [both.c](src/both.c) uses target/risk + log risk, which settles on the mean. **It closes roughly half of the gap at ordinary boards, not all of it.** These two networks ended at different prices and play differently, so the comparison is suggestive only; one at equal fixed prices is running. The rest may come from picking the landing whose risk is guessed lowest and then learning from that guess. Targets that carry real deaths back several steps (`TRACE`) are being tested for that.
+Squared error on the log of risk settles on a geometric mean, which is below the real one. `meanRisk` in [both.c](src/both.c) uses target/risk + log risk, which settles on the mean. **It closes roughly half of the gap at ordinary boards, not all of it.** These two networks ended at different prices and play differently, so the comparison is suggestive only. The rest may come from picking the landing whose risk is guessed lowest and then learning from that guess.
+
+**At fixed prices the new loss looks better, if the start is right.** Same training length, greedy, one row a network. Lifetimes are quick estimates from [raredeaths.py](tools/raredeaths.py), not direct play yet. [Data](results/selfprice-quick.csv).
+
+| Price in Tetrises | Start | Targets | Seed | Pieces per life (95%) | Tetrises per life (95%) |
+|---:|---|---|---:|---:|---:|
+| 150,000 | points, price 1e8 | one step | 1 | 1,299,400 (1,126,500–1,498,800) | 24,900 (21,600–28,700) |
+| 50,000 | points, price 1e8 | one step | 1 | 545,100 (477,100–622,900) | 15,400 (13,400–17,600) |
+| 50,000 | survivor | one step | 1 | 521,900 (461,700–589,900) | 14,000 (12,400–15,800) |
+| 50,000 | points, price 1e8 | several steps | 1 | 1,367,900 (1,198,900–1,560,800) | 4,800 (4,200–5,500) |
+| 150,000 | survivor | one step | 1 | 14,123,400 (12,032,500–16,577,600) | 300 (250–350) |
+| 150,000 | survivor | one step | 2 | 13,324,000 (11,426,800–15,536,100) | 470 (400–540) |
+| 150,000 | survivor | several steps | 1 | 3,094,800 (2,584,000–3,706,600) | 330 (280–400) |
+| 150,000 | survivor | several steps | 2 | 4,017,800 (3,505,300–4,605,300) | 790 (690–910) |
+
+- **A high price traps a pure survivor.** At 150,000 both seeds from the survivor hardly make Tetrises, so they never learn what one is worth. From a network that already makes them, the same price gives the best small network so far. At 50,000 the start hardly matters.
+- **Against the log loss:** at 50,000 from the survivor, about 14,000 against 10,405 (8,721–12,520, direct play). At 150,000 there is no fair comparison yet, as the log-loss network (16,443) started from the survivor. That control is running.
+- **Targets that carry real deaths back several steps don't help.** At 50,000 from the points network they live 2.5 times as long but make a third of the Tetrises per life.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart

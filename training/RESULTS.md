@@ -53,6 +53,46 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Pruning costs the student nothing measurable either: best 3 is −132 ± 108 against unpruned best 3 (29,184 ± 121), in a fifth of the time.
 - [Every race](results/student-search.csv), [pruner quality on held-out boards](results/student-pruner-screen.csv).
 
+## Playing only to survive
+
+**A small network trained only to survive, for 25 minutes from random weights, lives about 5–6 million pieces.** That is six to eight times as long as BCTS, a strong hand-made player. It isn't yet "safe" by the rule fixed beforehand in [PLAN.md](PLAN.md#endless-games), a lower 95% limit of 10 million.
+
+Greedy, no lookahead, the real ceiling (a column above 15 after lines clear ends the game). The networks' 100 million pieces were not used for training or choosing: the streams were checked for overlap, since all seeds share one random cycle of 4.3 billion pieces. Intervals are 95%, from the death counts. [Long runs](results/survival-long.csv), [hand-made players and first looks](results/survival.csv).
+
+| Player | Pieces | Deaths | Pieces per life | 95% interval | Points per piece | Lines as Tetrises |
+|---|---:|---:|---:|---:|---:|---:|
+| BCTS | 160M | 195 | 820,000 | 713,000–949,000 | 18.0 | 0.16% |
+| Survival network, seed 1 (`survive-1`) | 100M | 19 | 5.3M | 3.4M–8.7M | 17.8 | 0.03% |
+| Survival network, seed 2 (`survive-2`) | 100M | 16 | 6.3M | 3.8M–10.9M | 17.8 | 0.04% |
+
+- **How it learns** ([live.c](src/live.c)). The network predicts the log of a board's risk, the expected value of 0.99^(pieces until death). There's no clock. The target averages over all seven next pieces with the safest landing for each, so there is no luck in it even when nobody dies. Spells of up to 12 random landings supply bad boards. Same width-32 network, no points anywhere.
+- **Lifetime rose steeply over the first 15 minutes:** about 8,000 pieces after 5 minutes, 50,000–60,000 after 10, and around a million after 15. After that 4 million pieces is too few to tell. [Checkpoints](results/survival-checkpoints.csv).
+- **Looking further ahead needs more training.** With 0.998 in place of 0.99, two seeds live 27,000 and 14,000 pieces, but were still improving 8- to 12-fold between minutes 10 and 20. Every board starts out as certain death, and safety spreads from there slowly.
+- **Lower ceilings mislead.** Projected from 8, 10 and 12 rows, BCTS looked like 1.2–2 million pieces. It is 820,000. A network trained for 15 rows also plays badly under a lower ceiling.
+
+### Adding points back
+
+A points network (`points-500`, the CAP 500 network with the most points per piece in continuous play) picks the move, but only among landings whose risk is within a factor of the safest one, as judged by `survive-2` ([brake.c](src/brake.c)). First look: 2.4 million pieces a row, or until 50 deaths in each of four streams. These streams include those used to pick `survive-2`. [Data](results/brake.csv).
+
+| Risk allowed, against the safest landing | Points per piece | Deaths | Pieces per life | 95% interval | Lines as Tetrises |
+|---|---:|---:|---:|---:|---:|
+| within 1.05 times | 18.3 | 0 | | over 650,000 | 0.1% |
+| 1.1 | 19.1 | 2 | 1.2M | 332,000–9.9M | 0.2% |
+| 1.2 | 20.7 | 1 | 2.4M | 431,000–95M | 0.7% |
+| 1.5 | 25.5 | 9 | 267,000 | 140,000–583,000 | 3.9% |
+| 2 | 33.4 | 24 | 100,000 | 67,000–156,000 | 10.9% |
+| 3 | 45.7 | 92 | 26,000 | 21,000–32,000 | 23% |
+| 5 | 57.6 | 136 | 18,000 | 15,000–21,000 | 36% |
+
+Points and lifetime trade smoothly: with this brake, Tetrises are the first thing to go. From 1.2 times upward each step costs more lifetime than it gains in points. This is one way of combining two networks that never trained together, so it shows what is possible now, not the best possible trade.
+
+```sh
+make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
+build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here
+FIRST=101 SEEDS=20 python3 tools/lifetimes.py out.csv 5000000 1000 15 net=model-1.bin
+python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.bin:models/survive-2.bin:1.5:-inf
+```
+
 ## Training horizon with seven-piece targets: 100 against 500
 
 **Training to plan 500 pieces ahead beats 100 at every length tested, including 340 pieces.** It cuts deaths in continuous play about four-fold with no measurable loss in scoring rate.

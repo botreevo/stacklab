@@ -48,6 +48,7 @@ Each network's top placements by greedy value are revalued as the mean, over the
 | The same width 32 after an hour of seven-piece targets | top 3 | 27,352 ± 165 | 677 |
 | The same width 32 after an hour of seven-piece targets | top 8 | 27,410 ± 173 | 1,712 |
 | The same width 32 after an hour of seven-piece targets | all | 27,452 ± 169 | 5,548 |
+| The same width 32 after an hour of seven-piece targets | top 5, then 3 replies, two pieces ahead | 28,385 ± 130 | 21,919 |
 | Generator network, cached evaluation | greedy | 27,169 ± 193 | 68 |
 | Generator network, cached evaluation | top 2 | 28,561 ± 199 | 661 |
 | Generator network, cached evaluation | top 3 | 28,729 ± 202 | 902 |

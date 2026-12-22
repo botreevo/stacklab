@@ -19,6 +19,7 @@
    updates and c over Slow. Every 100 updates the price goes a tenth of the way to the estimate, on a log scale,
    and by at most a factor of 2 in 1,000 updates, between Least and Most. */
 #define TESTING
+#include <stddef.h>
 #include "both.c"
 #undef TESTING
 enum {Games=8,Clean=496,Quick=1000,Slow=4000};
@@ -101,7 +102,17 @@ static void adjust(void){
 }
 static void begin(const char *from){
  const char *model=strrchr(from,':');
- if(model){FILE *f=fopen(model+1,"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);}
+ if(model){
+  FILE *f=fopen(model+1,"rb");assert(f);
+#if SPATIAL && INPUTS>16
+  // A network from before the clock's inputs: they begin at nothing.
+  enum {Before=offsetof(Net,dense)+(Spatial+16)*D*sizeof(float),New=(INPUTS-16)*D*sizeof(float),After=sizeof(Net)-Before-New};
+  fseek(f,0,SEEK_END);long size=ftell(f);rewind(f);
+  if(size==(long)(sizeof(Net)-New)){memset(&s.net,0,sizeof s.net);assert(fread(&s.net,Before,1,f)==1&&fread((char*)&s.net+Before+New,After,1,f)==1);}else
+#endif
+  assert(fread(&s.net,sizeof(Net),1,f)==1);
+  assert(fgetc(f)==EOF);fclose(f);
+ }
  if(!strncmp(from,"survivor:",9)){
   float bias=START;
 #if SPATIAL
@@ -178,7 +189,7 @@ int main(int argc,char **argv){
  }
 #if DIAL
  assert(!adapt&&!trace&&!risky);
- if(!p.update){dialLuck.state=seed^0x7a3c91e5u;for(int j=0;j<Streams;j++)live[j].horizon=dialDraw();}
+ if(!p.update){dialLuck.state=seed^0x7a3c91e5u;for(int j=0;j<Streams;j++)live[j].horizon=firstSetting(j);}
 #endif
  if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();

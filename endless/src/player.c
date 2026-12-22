@@ -119,7 +119,7 @@ static double logarithm(double x){ // the y at which power(y) is x, for x above 
 }
 // The network plays for whatever price it is told dying has. That enters as its place on a log scale from low to high,
 // -1 to 1, and 9 bumps along it.
-static double low,high;
+static double low,high,discount,afterlife;static int reborn; // reborn: a death is worth an empty board, `afterlife`, not nothing
 static void dial(double x){
  double u=2*logarithm(x/low)/logarithm(high/low)-1;float told[16]={0};told[0]=u;told[15]=1;
  for(int j=0;j<9;j++){double d=(u-(j-4)/4.)*4;told[1+j]=power(-.5*d*d);}
@@ -146,7 +146,7 @@ static const f4 *colShare(const Board *b,int x){
 }
 typedef struct {float points,risk;} Value; // points in thousands, risk as a log, at most 0
 static Value judge(const Board *b){
- if(b->dead)return (Value){0,0};
+ if(b->dead)return (Value){afterlife,0};
  f4 h[D/4],g[D/4],p=all(0),q=all(0);memcpy(h,start,sizeof h);
  for(int y=0;y<18;y++){const f4 *t=rowShare(b,y);for(int j=0;j<D/4;j++)h[j]+=t[j];}
  for(int x=0;x<10;x++){const f4 *t=colShare(b,x);for(int j=0;j<D/4;j++)h[j]+=t[j];}
@@ -176,7 +176,7 @@ static int choose(const Board *b,int piece,Board *out,float *risk,int *searched)
    int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
    if(v[k]==-1e300)break;
    double sum=0;for(int q=0;q<7;q++)sum+=bestReply(c+k,q);
-   sum=worth[c[k].lines]+.99*sum/7;
+   sum=worth[c[k].lines]+discount*sum/7;
    if(sum>top){top=sum;best=k;}
    v[k]=-1e300;
   }
@@ -241,12 +241,12 @@ EXPORT(judgeSize) int judgeSize(void){return sizeof judgeNet;}
 EXPORT(rankPieces) double *rankPieces(void){rank(&board,ranks);return ranks;}
 EXPORT(room) int room(void){return Room;}
 // Call when the weights are in place, and again after changing them. Then setPrice, which can move at any time.
-EXPORT(ready) void ready(double searchAbove,int searchTop,double lowest,double highest){
- above=searchAbove;keep=searchTop;low=lowest;high=highest;
+EXPORT(ready) void ready(double searchAbove,int searchTop,double lowest,double highest,double later,int rebirth){
+ above=searchAbove;keep=searchTop;low=lowest;high=highest;discount=later;reborn=rebirth;
  for(int s=0;s<28;s++)for(int k=0,n=0;k<16;k++)if(GRIDS[s]>>(15-k)&1){cellY[s][n]=k/4;cellX[s][n++]=k%4;}
  tabulate();tabulateJudge();
 }
-EXPORT(setPrice) void setPrice(double x){price=x;dial(x);} // the price of dying, in points
+EXPORT(setPrice) void setPrice(double x){price=x;dial(x);afterlife=0;if(reborn){Board b={0};afterlife=judge(&b).points;}} // the price of dying, in points
 EXPORT(resume) void resume(void){ // after writing to state()
  memset(&board,0,sizeof board);
  for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(game.color[i*10+j]){board.rows[i]|=1<<(9-j);board.cols[j]|=1u<<(19-i);}

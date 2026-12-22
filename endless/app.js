@@ -43,6 +43,8 @@ worker.onerror=e=>{const r=refuse;answer=refuse=null;if(r)r(new Error(e.message|
 const post=m=>new Promise((a,r)=>{answer=a;refuse=r;worker.postMessage(m)});
 // The slider's rate decides which network plays and the price of dying it is told. Answers say which rate they were played for.
 const playerAt=t=>{const net=config.networks.findIndex(n=>t<=n.rates[1]),n=config.networks[net];return{net,price:n.prices[t-n.rates[0]]}};
+// A network can have its own level of risk above which it stops to think. At -99 it thinks on every move.
+const thinksAbove=()=>config.networks[playerAt(target).net].searchAbove??config.searchAbove,always=()=>thinksAbove()<-90;
 const ask=async m=>{const t=target,r=await post({...m,...playerAt(t)});r.target=t;return r};
 function unpack(buffer){const v=new DataView(buffer),out=[];for(let i=0;i<v.byteLength;i+=12){const f=v.getInt32(i+4,true);out.push({slot:v.getInt8(i),row:v.getInt8(i+1),col:v.getInt8(i+2),lines:v.getInt8(i+3),searched:f&1,over:!!(f&2),risk:Math.max(-7,v.getFloat32(i+8,true)/Math.LN10)})}return out}
 // Takes in pieces that have now been shown. Only these are ever saved, so a reload replays the one it interrupted.
@@ -94,14 +96,14 @@ function drawBoard(){
  const gone=Math.floor(since/CLEAR*5)+1;
  for(const i of full){g.globalAlpha=.6;g.fillStyle=four?GOLD:'#faf3df';g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1;for(let j=5-gone;j<5+gone;j++)g.drawImage(EMPTY,j*CELL,(i-TOP)*CELL)}
  g.fillStyle=Blocks.css(Blocks.ENDING);g.fillRect(0,CELL,240,2);
- if(four||!f&&!flat&&speed<=QUICK&&last&&last.lines===4)pill('Tetris!',GOLD);else if(over)pill('Game over','#ef6b63');else if(f&&f.move.searched&&!flat)pill('Thinking','#71c8ce');else pill('')}
+ if(four||!f&&!flat&&speed<=QUICK&&last&&last.lines===4)pill(Say.flash,GOLD);else if(over)pill('Game over','#ef6b63');else if(f&&f.move.searched&&!flat&&!always())pill('Thinking','#71c8ce');else pill('')}
 const LO=-7,AX=54,PAD=5;
 function drawChart(){
  const[w,t]=size(chart,h),bottom=t-(view==='recent'?16:8),y=v=>8+(bottom-8)*(1-(Math.max(LO,v)-LO)/-LO);h.clearRect(0,0,w,t);
  h.font='11px RallyText,sans-serif';h.textBaseline='middle';h.textAlign='right';for(const[v,s]of[[0,'100%'],[-2,'1%'],[-4,'1 in 10k'],[-6,'1 in 1M']]){h.fillStyle=LINE;h.fillRect(AX,y(v)-.5,w-AX-PAD,1);h.fillStyle=INK;h.fillText(s,AX-4,y(v))}
  if(!game)return;
  // it searches above this line
- const mark=y(config.searchAbove/Math.LN10);h.strokeStyle=SEARCH;h.setLineDash([3,4]);h.lineWidth=1;h.beginPath();h.moveTo(AX,mark);h.lineTo(w-PAD,mark);h.stroke();h.setLineDash([]);
+ if(!always()){const mark=y(config.searchAbove/Math.LN10);h.strokeStyle=SEARCH;h.setLineDash([3,4]);h.lineWidth=1;h.beginPath();h.moveTo(AX,mark);h.lineTo(w-PAD,mark);h.stroke();h.setLineDash([])}
  const recent=view==='recent',data=recent?game.recent:game.part?[...game.whole,game.high]:game.whole,n=recent?RECENT:Math.max(data.length,2),x=i=>AX+(w-AX-PAD)*(recent?i+n-data.length:i)/(n-1);
  h.strokeStyle=RISK;h.lineWidth=1.3;h.beginPath();data.forEach((v,i)=>h[i?'lineTo':'moveTo'](x(i),y(v>50?v-100:v)));h.stroke();
  if(recent){h.fillStyle=GOLD;data.forEach((v,i)=>{if(v>50)h.fillRect(x(i)-.6,bottom+3,1.2,10)})}}
@@ -109,7 +111,7 @@ const chance=r=>{const p=10**r;return p>=.0995?Math.round(p*100)+'%':p>=.001?(p*
 const percent=(a,b)=>b?(100*a/b).toFixed(1)+'%':'–',ofMax=(points,pieces)=>percent(points,120*pieces); // all Tetrises: 1,200 points for every 10 pieces
 function said(){
  const p=shownPlan();
- if(p)return(p.over?`${NAMES[aim]} would end the game.`:`${NAMES[aim]}${last?`: risk ${chance(last.risk)} to ${chance(p.risk)}`:` would go here`}${p.lines===4?', a Tetris':p.lines?`, clears ${p.lines} line${p.lines>1?'s':''}`:''}.`)+(armed?' Tap again to place it.':'');
+ if(p)return(p.over?`${NAMES[aim]} would end the game.`:`${NAMES[aim]}${last?`: risk ${chance(last.risk)} to ${chance(p.risk)}`:` would go here`}${p.lines===4?`, a ${Say.one}`:p.lines?`, clears ${p.lines} line${p.lines>1?'s':''}`:''}.`)+(armed?' Tap again to place it.':'');
  return over?'It topped out. Pick a piece to start another game.':aim>=0&&!falling&&!plans?'Thinking…':before!=null&&last&&!falling?`Its risk went from ${chance(before)} to ${chance(last.risk)}.`:'Pick the piece it has to place next.'}
 function drawNumbers(){
  const now=falling?falling.move:last,since=game.since;
@@ -118,18 +120,18 @@ function drawNumbers(){
  const searching=now&&now.searched&&!flat&&speed<=QUICK;$('search').innerHTML=percent(since.searched,since.pieces)+`<small>${searching?'yes, this move':'of moves'}</small>`;$('search').className=searching?'on':'';
  $('play').textContent=playing?'Pause':'Play';$('step').disabled=playing||busy;$('flat').setAttribute('aria-pressed',flat);$('speed').disabled=flat;
  $('speedOut').textContent=flat?(playing&&rateNow?fmt(Number(rateNow.toPrecision(2)))+' pieces/s':'flat out'):nes?'NES level 29':speed+' pieces/s';
- const rows=[['Pieces',fmt(since.pieces),fmt(total('pieces'))],['Lines',fmt(since.lines),fmt(total('lines'))],['Tetrises',fmt(since.quads),fmt(total('quads'))],['Tetris rate',percent(4*since.quads,since.lines),percent(4*total('quads'),total('lines'))],
+ const rows=[['Pieces',fmt(since.pieces),fmt(total('pieces'))],['Lines',fmt(since.lines),fmt(total('lines'))],[Say.Many,fmt(since.quads),fmt(total('quads'))],[Say.Rate,percent(4*since.quads,since.lines),percent(4*total('quads'),total('lines'))],
   ['Score, % of maximum',ofMax(since.points,since.pieces),ofMax(total('points'),total('pieces'))],['Games topped out',over?'1':'0',fmt(tally().games)],['Longest game','',fmt(Math.max(tally().longest,counts()?game.pieces:0))]];
  $('rows').innerHTML=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
  $('thisHead').textContent=game.since.pieces<game.pieces?`Since ${game.target}%`:'This game';$('allHead').textContent=`Games at ${target}%${strength?', dial '+strength:''}`;
- $('mixed').textContent=game.picked?'You picked pieces in this game, so it won’t count in any total.':game.mixed?'A setting changed during this game, so it won’t count as a game at either one. Its Tetris rate is counted from the last change.':game.pieces&&!same()?'If this game goes on at the new setting, it won’t count as a game at either one, and its Tetris rate starts again from there.':'Only games played at one setting from start to finish count on the right.';
+ $('mixed').textContent=game.picked?'You picked pieces in this game, so it won’t count in any total.':game.mixed?`A setting changed during this game, so it won’t count as a game at either one. Its ${Say.rate} is counted from the last change.`:game.pieces&&!same()?`If this game goes on at the new setting, it won’t count as a game at either one, and its ${Say.rate} starts again from there.`:'Only games played at one setting from start to finish count on the right.';
  $('fresh').hidden=!game.mixed;$('pick').setAttribute('aria-pressed',picking);
  $('change').textContent=said();[...$('picker').children].forEach((b,k)=>b.classList.toggle('aimed',k===aim));
  $('past').textContent=`This game’s seed is ${game.seed}.`+(past.length?' Last to top out: '+past.slice(0,5).map(p=>`${fmt(p.pieces)} pieces (${p.mixed?'not counted':`at ${p.target}%${p.strength?', dial '+p.strength:''}`})`).join(', ')+'.':'')}
 // Where this game's Tetrises were made, by the column the I piece went down.
 const wells=Array.from({length:10},(_,k)=>{const d=document.createElement('div'),b=document.createElement('div'),i=document.createElement('i'),t=document.createElement('span');b.className='bar';b.append(i);t.textContent=k+1;d.append(b,t);$('wells').append(d);return[d,i]});
 function drawWells(){const n=game.wells.reduce((a,b)=>a+b),top=Math.max(...game.wells,1);wells.forEach(([d,i],k)=>{i.style.height=game.wells[k]/top*100+'%';d.title=`Column ${k+1}: ${fmt(game.wells[k])}`});
- const best=game.wells.indexOf(top);$('wellNote').textContent=!n?'None yet.':`Column ${best+1} has the most: ${fmt(top)} of ${fmt(n)}.`+(n<game.quads?` The ${fmt(game.quads-n)} made before this chart was added aren’t counted.`:'');$('wells').setAttribute('aria-label','Tetrises in this game by column, left to right: '+game.wells.map(fmt).join(', '))}
+ const best=game.wells.indexOf(top);$('wellNote').textContent=!n?'None yet.':`Column ${best+1} has the most: ${fmt(top)} of ${fmt(n)}.`+(n<game.quads?` The ${fmt(game.quads-n)} made before this chart was added aren’t counted.`:'');$('wells').setAttribute('aria-label',Say.Many+' in this game by column, left to right: '+game.wells.map(fmt).join(', '))}
 // The odds of the piece after the one now falling.
 const bars=NAMES.split('').map((n,k)=>{const d=document.createElement('div'),b=document.createElement('div'),i=document.createElement('i'),t=document.createElement('span');b.className='bar';i.style.background=Blocks.css(Blocks.COLOURS[k]);b.append(i);d.append(b,Blocks.badge(k),t);$('odds').append(d);return[i,t]});
 function drawOdds(){const now=falling?falling.result.ranks:ranks;bars.forEach(([i,t],k)=>{const p=(1+strength*(now[k]-4)/3)/7,s=(100*p).toFixed(p<.0995?1:0)+'%';if(t.textContent!==s){t.textContent=s;i.style.height=p*7/2*100+'%'}})}
@@ -175,7 +177,7 @@ async function replan(){
 // The slider: the next piece the network places is played for the new rate.
 function setTarget(){
  target=+$('target').value;$('targetOut').textContent=target+'%';
- const e=estimate(target);$('estimate').textContent=e?`${strength?'With ordinary pieces, about':'About'} ${million(+e[0].toPrecision(2))} Tetrises a game, ${lasts(e[0],target)} at NES level 29 speed, estimated`:'Tetrises a game: not measured at this rate';
+ const e=estimate(target);$('estimate').textContent=e?`${strength?'With ordinary pieces, about':'About'} ${million(+e[0].toPrecision(2))} ${Say.many} a game, ${lasts(e[0],target)} at NES level 29 speed, estimated`:Say.Many+' a game: not measured at this rate';
  plans=null;if(game&&picking)replan();
  if(game)draw()}
 async function deal(){
@@ -240,13 +242,13 @@ addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventLis
 function describe(){
  const c=config.checked,lives=config.networks.flatMap(n=>n.lives);
  const p=[`A small network plays, and it never knows which piece comes next. When a board looks risky it stops to think: it takes its ${config.searchTop} best landings and scores each by how well it could play all seven pieces that might follow, treating them as equally likely, whatever the dial says. A game ends when a column is above 15 rows once lines have cleared, and then the next one starts.`,
-  `<strong>Target Tetris rate</strong> is the share of its cleared lines that it should clear four at a time. One network plays every rate. It was trained where only Tetrises score, and told how many of them dying would cost, anywhere from 40,000 to 12 million. The slider picks the cost that gives the rate you ask for: the more dying costs, the more often it takes the safe landing instead. You can move it during a game. The rate is a long-run average, so a few hundred pieces will wander from it.`,
-  `<strong>Tetrises a game are estimates.</strong> Games this long are too rare to count, so they come from replaying risky moments many times, with the thinking on and ordinary pieces: ${lives.map(l=>`${million(+l[1].toPrecision(2))} at ${Math.round(l[0])}% (${million(+l[2].toPrecision(2))} to ${million(+l[3].toPrecision(2))})`).join(', ')}. The ranges are 95% and a little narrow. The page fills in between those rates and says nothing beyond them. Your own tally won’t settle this: one average game is tens or hundreds of millions of pieces.`,
+  `<strong>Target ${Say.rate}</strong> is the share of its cleared lines that it should clear four at a time. One network plays every rate. It was trained where only ${Say.many} score, and told how many of them dying would cost, anywhere from 40,000 to 12 million. The slider picks the cost that gives the rate you ask for: the more dying costs, the more often it takes the safe landing instead. You can move it during a game. The rate is a long-run average, so a few hundred pieces will wander from it.`,
+  `<strong>${Say.Many} a game are estimates.</strong> Games this long are too rare to count, so they come from replaying risky moments many times, with the thinking on and ordinary pieces: ${lives.map(l=>`${million(+l[1].toPrecision(2))} at ${Math.round(l[0])}% (${million(+l[2].toPrecision(2))} to ${million(+l[3].toPrecision(2))})`).join(', ')}. The ranges are 95% and a little narrow. The page fills in between those rates and says nothing beyond them. Your own tally won’t settle this: one average game is tens or hundreds of millions of pieces.`,
   `<strong>NES level 29 speed</strong> is an estimate of the original game’s timing: a piece falls a row a frame, 60 a second, and locks. Any lines clear, and then there is a short wait, longer the higher it landed. That is a little under two pieces a second. It assumes every landing can be reached in time, which a player there often couldn’t do. The NES also deals its pieces with slightly different odds.`,
   `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers. Above the green dashed line it stops to think.`,
   `<strong>Unkind pieces.</strong> Another network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700. The player wasn’t trained for unkind pieces, so it falls short of its target rate with them.`,
   `<strong>You pick.</strong> You can choose the pieces yourself, one at a time, and hand back to chance whenever you like. Hover over a piece, or tap it once, to see exactly where the network would put it. It never learns that you looked: it still finds out what each piece is only when it is dealt.`,
-  `<strong>The maximum score</strong> is what clearing every line in a Tetris would earn: 120 points a piece.`,
+  `<strong>The maximum score</strong> is what clearing every line in a ${Say.one} would earn: 120 points a piece.`,
   `Everything runs on your device. It stops while the tab is hidden, and flat out it uses one processor core and more battery.`];
  if(c.pieces)p.push(`<strong>Checked.</strong> With the thinking on, over ${million(c.ratePieces)} pieces each, it made ${c.rates.map(([t,r])=>`${r}% when asked for ${t}%`).join(', ')}. The program on this page made exactly the same moves as a native build of the same code over ${fmt(c.pieces)} pieces, and over ${fmt(c.pieces)} more with the dial at ${c.dial}. The program that trained the network adds up its numbers in a different order. Asked about the same ${fmt(c.trainerPieces)} boards, it chose differently on ${fmt(c.differ)}.`);
  $('marks').textContent='';

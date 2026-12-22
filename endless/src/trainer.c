@@ -5,15 +5,15 @@
 #include "both.c"
 #include <dlfcn.h>
 #include "tilt.h"
-extern void *P_network(void),*P_played(void),*P_state(void),*P_judgeNetwork(void);extern double *P_rankPieces(void);extern int P_judgeSize(void);extern void P_ready(double,int,double,double),P_setPrice(double),P_begin(uint32_t);extern int P_play(int,double);
+extern void *P_network(void),*P_played(void),*P_state(void),*P_judgeNetwork(void);extern double *P_rankPieces(void);extern int P_judgeSize(void);extern void P_ready(double,int,double,double,double,int),P_setPrice(double),P_begin(uint32_t);extern int P_play(int,double);
 typedef struct {int8_t slot,row,col,lines;int32_t flags;float risk;} Move;
 int main(int argc,char **argv){
  assert(argc==10);FILE *f=fopen(argv[1],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1);memcpy(P_network(),&s.target,sizeof(Net));
  fclose(f);f=fopen(argv[2],"rb");assert(f&&fread(P_judgeNetwork(),P_judgeSize(),1,f)==1);
  void *lib=dlopen(argv[3],RTLD_NOW|RTLD_LOCAL);if(!lib)return puts(dlerror());void (*judgeOpen)(const char*)=dlsym(lib,"judgeOpen"),(*judgeRisks)(const uint16_t*,double*)=dlsym(lib,"judgeRisks");judgeOpen(argv[2]);argv+=2;
  double strength=atof(argv[7]);long rankings=0,deals=0;
- initTables();initBasis();build(&s.target,&slow);setPrice(atof(argv[2]));searchAbove=atof(argv[3]);int keep=atoi(argv[4]);uint32_t seed=atoi(argv[5]);long most=atol(argv[6]);
- P_ready(searchAbove,keep,DIAL_LOW,DIAL_HIGH);P_setPrice(price);P_begin(seed);Board b={0};long differ=0,searches=0,searchDiffer=0,searchOther=0;double worst=0;
+ initTables();initBasis();build(&s.target,&slow);setPrice(atof(argv[2]));refresh();searchAbove=atof(argv[3]);int keep=atoi(argv[4]);uint32_t seed=atoi(argv[5]);long most=atol(argv[6]);
+ P_ready(searchAbove,keep,DIAL_LOW,DIAL_HIGH,DISCOUNT,REBORN);P_setPrice(price);P_begin(seed);Board b={0};long differ=0,searches=0,searchDiffer=0,searchOther=0;double worst=0;
  for(long n=0;n<most;n++){
   double x[7],p[7],*mineRanks=P_rankPieces();uint64_t luck=mix64(*(uint64_t*)P_state()+0x9e3779b97f4a7c15ull)>>32;int wrong=0;
   judgeRisks(b.rows,x);tilted(x,strength,p);for(int i=0;i<7;i++){int below=0,same=0;for(int j=0;j<7;j++){below+=x[j]<x[i];same+=x[j]==x[i];}wrong|=mineRanks[i]!=below+(same+1)/2.;}

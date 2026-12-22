@@ -12,7 +12,7 @@ async function load(){
  new Uint8Array(w.memory.buffer).set(new Uint8Array(judge),w.judgeNetwork());
  view=new DataView(w.memory.buffer);at=w.state();moves=w.played();room=w.room();return config}
 function use(m){
- if(m.net!==net){const n=config.networks[net=m.net];new Uint8Array(w.memory.buffer).set(new Uint8Array(networks[net]),w.network());w.ready(config.searchAbove,config.searchTop,n.low,n.high);price=0}
+ if(m.net!==net){const n=config.networks[net=m.net];new Uint8Array(w.memory.buffer).set(new Uint8Array(networks[net]),w.network());w.ready(n.searchAbove??config.searchAbove,config.searchTop,n.low,n.high,n.discount||.99,n.reborn||0);price=0}
  if(m.price!==price)w.setPrice(price=m.price)}
 onmessage=async({data:m})=>{try{
  if(m.load)return postMessage({config:await load()});

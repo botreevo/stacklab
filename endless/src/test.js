@@ -9,7 +9,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  const ready=p=>p.waitForFunction(()=>!document.getElementById('play').disabled),count=p=>p.evaluate(()=>game.pieces),stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem(key)));
  const shot=(p,n,o)=>p.evaluate(()=>scrollTo(0,0)).then(()=>p.screenshot({path:`${out}/live-${n}.png`,...o}));
  const w=(await WebAssembly.instantiate(fs.readFileSync(dir+'/player.wasm'))).instance.exports,config=JSON.parse(fs.readFileSync(dir+'/player.json'));
- const use=t=>{const n=config.networks.find(n=>t<=n.rates[1]);new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+n.network),w.network());w.ready(config.searchAbove,config.searchTop,n.low,n.high);w.setPrice(n.prices[t-n.rates[0]])};
+ const use=t=>{const n=config.networks.find(n=>t<=n.rates[1]);new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+n.network),w.network());w.ready(n.searchAbove??config.searchAbove,config.searchTop,n.low,n.high,n.discount||.99,n.reborn||0);w.setPrice(n.prices[t-n.rates[0]])};
  new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+config.judge),w.judgeNetwork());use(config.start);
  function again(s){use(s.game.target);w.begin(s.game.seed);for(let n=0;n<s.game.pieces;)n+=w.play(Math.min(1024,s.game.pieces-n),s.game.strength);const v=new DataView(w.memory.buffer),a=w.state();return[v.getBigUint64(a,true).toString(),Array.from(new Uint8Array(w.memory.buffer,a+8,200)).join('')]}
  const wide=async()=>{
@@ -52,7 +52,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  // The NES's pace: the default, for games saved before it too, and as fast as its frames say. The estimate says how long a game would last at it.
  const nes=async()=>{
   const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true});assert.equal(await p.textContent('#speedOut'),'NES level 29');
-  assert.equal(await p.textContent('#estimate'),'About 1.3 million Tetrises a game, about 200 days at NES level 29 speed, estimated');
+  assert.equal(await p.textContent('#estimate'),'About 1.3 million quads a game, about 200 days at NES level 29 speed, estimated');
   const said=await p.evaluate(()=>[20,30,18,19].map(v=>{$('target').value=v;$('target').oninput();return $('estimate').textContent}));console.log(said.join('\n'));assert(said[0].includes('about 4.7 years')&&!said[2].includes('NES')&&said[3].includes('years'));
   const r=await p.evaluate(async()=>{$('target').value=40;$('target').oninput();toggle();while(game.pieces<3)await frame();const t=performance.now(),n=game.pieces;let f=0,seen=n;while(game.pieces<n+20){if(game.pieces>seen){seen=game.pieces;f+=frames(last)}await frame()}f+=frames(last);const took=(performance.now()-t)/1000;toggle();while(busy)await frame();return{took,due:f/FPS}});
   console.log('20 pieces took',r.took.toFixed(2),'s, due',r.due.toFixed(2));assert(Math.abs(r.took/r.due-1)<.06);
@@ -69,13 +69,13 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
    toggle();let piece=null,t0=0;
    while(out.length<260){await frame();if(!falling)continue;if(falling!==piece){piece=falling;t0=performance.now()-piece.phase*frames(piece.move)/FPS*1000;out.push({m:piece.move,tuck:piece.way.length>1,y:lands(piece.move),total:frames(piece.move),rows:[],state:[]})}
     const o=out[out.length-1],n=piece.phase*frames(piece.move);o.rows.push([n,now?centre(now[0],now[1]):null,performance.now()-t0]);
-    if(out.length>40&&['clear','tetris','tuck','high'].every(k=>kinds.has(k)))break;
-    if(piece.phase>.9){if(piece.move.lines)kinds.add('clear');if(piece.move.lines===4)kinds.add('tetris');if(piece.way.length>1)kinds.add('tuck');if(lands(piece.move)<14)kinds.add('high')}}
+    if(out.length>40&&['clear','quad','tuck','high'].every(k=>kinds.has(k)))break;
+    if(piece.phase>.9){if(piece.move.lines)kinds.add('clear');if(piece.move.lines===4)kinds.add('quad');if(piece.way.length>1)kinds.add('tuck');if(lands(piece.move)<14)kinds.add('high')}}
    toggle();while(busy)await frame();fallen=was;return out.slice(0,-1)});
   const speeds={};for(const o of seen){const d=o.rows.filter(r=>r[1]!==null&&r[1]<o.y);if(d.length<3)continue;
    for(const[n,row,ms]of d){assert.equal(row,Math.floor(n));assert(Math.abs(ms/1000*60.0988-n)<4,'off the clock by '+(ms/1000*60.0988-n))} // to within a few screen frames
    assert(o.rows.every(r=>r[1]===null?r[0]>=o.y+1:r[0]<o.y+1));
-   const a=d[0],b=d[d.length-1],k=o.tuck?'tuck':o.m.lines===4?'Tetris':o.m.lines?'clear':o.y<14?'high':'low';(speeds[k]??=[0,0,0]);speeds[k][0]+=b[1]-a[1];speeds[k][1]+=(b[2]-a[2])/1000;speeds[k][2]++}
+   const a=d[0],b=d[d.length-1],k=o.tuck?'tuck':o.m.lines===4?'quad':o.m.lines?'clear':o.y<14?'high':'low';(speeds[k]??=[0,0,0]);speeds[k][0]+=b[1]-a[1];speeds[k][1]+=(b[2]-a[2])/1000;speeds[k][2]++}
   for(const[k,[r,t,c]]of Object.entries(speeds)){console.log(k,c,'pieces,',(r/t).toFixed(1),'rows a second');assert(Math.abs(r/t/60.0988-1)<.08,k)}
   for(const k of['clear','low','high','tuck'])assert(speeds[k],'saw no '+k);
   // every kind of landing drawn at each stage: a strip of pictures of one with a clear
@@ -128,19 +128,20 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  // What the preview shows is what is then played, whichever player it is, thinking or not.
  const preview=async()=>{
   const p=await open({viewport:{width:1280,height:720},colorScheme:'light'});
+  let ended=0;
   for(const i of[0,1]){
    if(i)await p.evaluate(()=>{$('target').value=20;$('target').oninput()});
    await p.click('#pick');await p.waitForFunction(()=>plans);
    const r=await p.evaluate(async()=>{busy=true;let wrong=0,thought=0,ends=0,lines=0;for(let n=0;n<3000;n++){if(over){await newGame()}
      const k=n%3?4+n%2:Math.floor(Math.random()*7),was=JSON.stringify(plans[k]),r=await ask({pick:k,peek:true});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;wrong+=was!==JSON.stringify(r.moves[0]);thought+=r.moves[0].searched;ends+=r.over;lines+=r.moves[0].lines>0;commit(r)}busy=false;if(over)await newGame();draw();return{wrong,thought,ends,lines}});
-   console.log((i?20:40)+'%, 3000 previews:',JSON.stringify(r));assert.equal(r.wrong,0);assert(r.thought>100&&r.ends>0);
+   console.log((i?20:40)+'%, 3000 previews:',JSON.stringify(r));assert.equal(r.wrong,0);assert(r.thought>100);ended+=r.ends;
    // through the mouse and the keyboard
    for(let n=0;n<25;n++){const k=n*3%7,b=`#picker button:nth-child(${k+1})`;await p.hover(b);const plan=await p.waitForFunction(()=>shownPlan()&&JSON.stringify(shownPlan())).then(x=>x.jsonValue());
     if(n===20)await shot(p,'preview-'+i);if(n%2)await p.click(b);else await p.keyboard.press('IOJLSZT'[k]);await p.waitForFunction(()=>!busy&&!falling);assert.equal(await p.evaluate(()=>JSON.stringify(last)),plan)}
    await p.mouse.move(5,5);assert.equal(await p.evaluate(()=>aim),-1);
    const n=await count(p);await p.focus('#pick');await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>aim),0);await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>aim),1);assert.equal(await count(p),n);await p.keyboard.press('Enter');await p.waitForFunction(n=>game.pieces===n+1&&!busy,n);
    await p.click('#pick');assert.equal(await p.evaluate(()=>picking),false)}
-  assert.deepEqual(p.errors,[]);console.log('preview ok')};
+  assert(ended>0);assert.deepEqual(p.errors,[]);console.log('preview ok')};
  // On a desktop everything needed to play fits beside the board, with no scrolling.
  const layout=async()=>{
   const p=await open({viewport:{width:1280,height:720},colorScheme:'light'});await p.fill('#speed','55');await p.click('#play');await p.waitForTimeout(2500);await p.click('#play');await p.waitForFunction(()=>!busy);

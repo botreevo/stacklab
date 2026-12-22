@@ -50,14 +50,10 @@ Each network's top placements by greedy value are revalued as the mean, over the
 | The same width 32 after an hour of seven-piece targets | all | 27,452 ± 169 | 5,548 |
 | The same width 32 after an hour of seven-piece targets | top 5, then 3 replies, two pieces ahead | 28,385 ± 130 | 21,919 |
 | Generator network, cached evaluation | greedy | 27,169 ± 193 | 68 |
-| Generator network, cached evaluation | top 2 | 28,561 ± 199 | 661 |
-| Generator network, cached evaluation | top 3 | 28,729 ± 202 | 902 |
-| Generator network, cached evaluation | top 5 | 28,961 ± 196 | 1,493 |
-| Generator network, cached evaluation | top 3, then 2 replies, two pieces ahead | 29,714 ± 166 | 12,088 |
 
 - One piece ahead, the small networks level off: valuing every placement adds little over the top 3.
 - Seven-piece targets lift the whole width-32 curve by 1,500–2,100.
-- At equal time the generator network is ahead wherever it can run, and it is still gaining when searched two pieces ahead.
+- **Generator searches withdrawn.** They valued boards after the first move as if at most 100 pieces were left. They are being rerun with the fix. Its greedy score and all the band-pooled networks are unaffected.
 - The band-pooled networks play with SYM=2, which doubles their evaluations, and their code hasn't had the caching the generator's has. The networks were picked on overlapping blocks. Not yet confirmed on blocks 100–115.
 
 [Summary](results/search-compute.csv), [per race](results/search-compute). The generator is `fgen`, and `s32` is the seven-piece width-32 network.

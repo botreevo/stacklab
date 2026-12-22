@@ -14,6 +14,7 @@
    SURVIVOR is a network from live.c to begin from: its risk is kept, and Q begins at nothing. With FROM_BOTH=1 in
    the environment it is one from both.c, and both outputs are kept. At a high price a survivor may take
    thousands of updates to find Tetrises, or never do.
+   BANK=n and the rest of live.c's bank work with `run` too.
    LOSS=mean fits `run`'s risk to the mean of its targets: see meanRisk in live.c.
    TILT=s in the environment trains `run` for the game of fixed difficulty in mode.c: pieces come at tilt.h's odds,
    ranked by a fixed judge, not by this player's own risk as live.c's TILT does. JUDGE_LIB is judge.so (judge.c, in the
@@ -159,7 +160,7 @@ static void adopt(const char *from){
 }
 // By update count and resumable, as runner in live.c: rate falls over the last FALL updates.
 static void runBoth(unsigned seed,long updates,long fall,long keep,const char *from){
- init(seed);chance.state=seed^0x91e10da5u;openDealer(seed);meanRisk=getenv("LOSS")&&!strcmp(getenv("LOSS"),"mean");char resume[80],name[80];Progress p={0};
+ init(seed);chance.state=seed^0x91e10da5u;openDealer(seed);openBank(seed);meanRisk=getenv("LOSS")&&!strcmp(getenv("LOSS"),"mean");char resume[80],name[80];Progress p={0};
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
  FILE *f=fopen(resume,"rb"),*log;
  if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}
@@ -167,6 +168,7 @@ static void runBoth(unsigned seed,long updates,long fall,long keep,const char *f
   adopt(from);log=fopen(name,"w");assert(log);
   fprintf(log,"update,seconds,deaths_per_1000,height,points_per_piece,points_error,risk_error,log_risk_empty\n");
  }
+ if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();
  while(p.update<updates){
   long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);

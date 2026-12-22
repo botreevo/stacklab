@@ -11,6 +11,7 @@
 // SECONDS is CPU time. fit also reads HELD, a list of sets it must not learn from, and reports on each.
 // FALLOFF=f,floor and REGRET=weight,softness and SHORTLIST=k change the loss: see distil_search.c.
 // BOARDS=n uses only the first n boards of the set.
+// When labelling, DEEPEST=k values the best k landings one piece deeper. Build with -DREPLIES=2 or 3 for that.
 // Set PRUNER_NET and PRUNE as for race when labelling.
 #define DISTIL_MAIN distil_main
 #include "distil_search.c"
@@ -25,6 +26,17 @@ static int weakMove(const Board *b,const Board *a,int n,int left,double random,d
   double sum=0; for(int i=0;i<n;i++) sum+=exp((u[i]-top)/heat);
   double r=uniform(p)*sum; for(int i=0;i<n;i++) if((r-=exp((u[i]-top)/heat))<0) return i;
   return best;
+}
+// Value the best few landings again, one piece deeper. The rest move by the same average amount, so that a
+// deeper search's higher values do not themselves favour the landings that got one.
+static int deepest=0;
+static void deepen(const Board *b,const Board *a,int n,int left,float *y){
+  int best[16],k=0; float old[16],shift=0; if(left<2) return;
+  for(;k<deepest&&k<n;k++){ int top=-1; float u=-INFINITY;
+    for(int i=0;i<n;i++){ int seen=a[i].finished; for(int j=0;j<k;j++) seen|=best[j]==i; float v=.001f*(a[i].score-b->score)+y[i]; if(!seen&&v>u){ u=v; top=i; } }
+    if(top<0) break; best[k]=top; }
+  for(int j=0;j<k;j++){ int i=best[j]; old[j]=y[i]; y[i]=.001f*ahead(a[i],left,1); shift+=(y[i]-old[j])/k; }
+  for(int i=0;i<n;i++){ int seen=a[i].finished; for(int j=0;j<k;j++) seen|=best[j]==i; if(!seen) y[i]+=shift; }
 }
 // Whole games until the CPU time or the number of boards runs out. After a top-out the board is cleared and
 // the count of pieces left carries on, so weak play does not leave the ends of races unseen.
@@ -43,7 +55,7 @@ static Set collect(int weaken,unsigned seed,double seconds){
       else{
         if(q.n==q.room) q.s=realloc(q.s,(q.room*=2)*sizeof*q.s);
         if(q.used+n>q.space) q.y=realloc(q.y,(q.space*=2)*sizeof*q.y);
-        assert(q.s&&q.y); float *y=q.y+q.used,top=-INFINITY; label(a,n,left,0,y);
+        assert(q.s&&q.y); float *y=q.y+q.used,top=-INFINITY; label(a,n,left,0,y); if(deepest) deepen(&b,a,n,left,y);
         for(int i=0;i<n;i++){ float u=.001f*(a[i].score-b.score)+y[i]; if(u>top){ top=u; k=i; } }
         q.s[q.n++]=(Sample){b,left,piece,n,q.used}; q.used+=n;
         if(!--normal){ weak=1+(int)(uniform(&p)*20); normal=1+(int)(uniform(&p)*40); }
@@ -73,7 +85,7 @@ static void test(Pieces *p){
 int main(int argc,char **argv){
   assert(argc>=7); setup(argv[5]);
   if(!strcmp(argv[1],"label")){
-    int weaken=atoi(argv[2]); assert(pruneReplies&&weaken>=0&&weaken<3); Set q=collect(weaken,atoi(argv[3])*100000007u,atof(argv[4])); store(&q,argv[6]);
+    int weaken=atoi(argv[2]); if(getenv("DEEPEST")) deepest=atoi(getenv("DEEPEST")); assert(deepest<=16&&(!deepest||REPLIES)); assert(pruneReplies&&weaken>=0&&weaken<3); Set q=collect(weaken,atoi(argv[3])*100000007u,atof(argv[4])); store(&q,argv[6]);
     double height=0; for(int i=0;i<q.n;i++) height+=maxHeight(&q.s[i].b);
     printf("%d boards, %.1f labels each, %d games, %d top-outs, mean height %.2f\n",q.n,(double)q.used/q.n,q.games,q.deaths,height/q.n); return 0;
   }

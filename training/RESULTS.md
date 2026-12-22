@@ -766,7 +766,7 @@ Near a 40% rate that is about 2.7 times the dial network, on other replays. The 
 
 #### 51,898 weights don't keep an edge well in this training
 
-**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. It couldn't: there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
+**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. **Whether it's the well or the size stays open:** there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
 
 | Start | Scoring at price 50,000 | Main well column after 50,000 | After 500,000 (normal scoring) |
 |---|---|---|---|

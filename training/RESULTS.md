@@ -1787,6 +1787,18 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 - **Check the well before comparing two recipes on a few seeds.** The side is worth as much as many of the effects measured here. It is mostly settled by 2,400 updates.
 - [Races](results/tune/mirrored.csv).
 
+### Does the right side cause the higher score? Running
+
+Fixed at 11:50 UTC on 22 December, before any of these runs had a score. Four baseline seeds that had settled on a side by 2,400 updates have their whole training state mirrored there ([`tools/mirror_state.py`](tools/mirror_state.py)) and train on to 7,200 + 1,000: 642556484 and 1103189712 from left to right, 3626284108 and 1285976916 from right to left. Each is compared with its own unmirrored run, already scored.
+
+**Readout:** for each seed, the score as right-well minus the score as left-well, greedy, blocks 0–31. Then the mean over the four, with the standard error over seeds. The side is taken to matter if the 95% interval (t, 3 degrees of freedom: ± 3.18 standard errors) excludes zero. A run that changes side again after being mirrored stays in, and is named.
+
+### Random mirroring
+
+**Fitting each board or its mirror image at random (`MIRROR=1`) costs 1.60 ± 0.16 points of max,** so it is dropped after one seed. Seed 642556484 scores 63.6% (25,930) against 65.2% (26,585) after 7,200 + 1,000 updates, about ten times the difference race luck explains. The second seed was stopped early to free the core, not because of its score.
+
+A likely reason: the network never settled on a side. Its lowest column is at the left edge on 51% of boards and at the right on 25%, where the other networks here have one side on 70–90%. The game's own asymmetry also makes the mirrored boards' targets slightly wrong on 2–3% of boards. Neither was tested separately.
+
 ### A rate that falls from the start
 
 **No clear winner between lowering the rate smoothly over the whole run and holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). Every gain comes from a seed where the two schedules also put the well on different sides, so side and schedule can't be told apart here.

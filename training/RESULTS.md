@@ -232,7 +232,12 @@ Andrew's idea: dying matters a lot and happens rarely, so train on the boards wh
 
 ### Larger survivors
 
-**A row-and-column network trained only to survive had no deaths in 200 million fresh pieces, greedy.** That is at least 54 million pieces per life (95%), so it's the first player to pass the "safe" rule in [PLAN.md](PLAN.md#endless-games). It scores 15% of max, clears about 0.001% of its lines as Tetrises and takes 33 µs a piece. [Data](results/survival-rc-200M.csv). The same run is going on to a billion.
+**A row-and-column network trained only to survive played a billion fresh pieces, greedy, with no deaths.** That is at least 271 million pieces per life (95%). The best small network, with search on risky boards, died 29 times in its own billion: 34.5 million a life (24.0–51.5). [Data](results/survival-rc-billion.csv).
+
+- It doesn't show that a life lasts a billion. The quick estimate below, 1.52 billion, expected 0.7 deaths, so none was about an even chance. It fits that estimate and also much longer or somewhat shorter lives.
+- It plays 200 games of 5 million pieces, each from an empty board, so no single game was a billion long.
+- It gets there by avoiding risk: 15% of max, and 0.002% of its lines cleared as Tetrises. It takes about 34 µs a piece.
+- The first 200 million were fixed in advance as the test of the "safe" rule in [PLAN.md](PLAN.md#endless-games), and it was the first player to pass. [Data](results/survival-rc-200M.csv).
 
 It has 51,898 weights (`WIDTH=16 SPATIAL=1 DELTA=2`), against about 5,000 for the small bands. Turbo10 trained both seeds from random weights for 12,000 updates. Each was then finished to 15,800 with the rate falling, or averaged over its last updates.
 

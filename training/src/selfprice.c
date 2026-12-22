@@ -164,6 +164,7 @@ int main(int argc,char **argv){
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);
+ if(getenv("TILT")){fprintf(stderr,"selfprice does not deal by TILT: use both.c run\n");return 2;}
  init(seed);openBank(seed);assert(!bankStreams||(bankOwn&&!trace&&!risky)); // live.c's bank: BANK_FROM=own only
  chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];
  for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);

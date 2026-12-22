@@ -7,7 +7,17 @@
 // FROZEN=n collects n decisions first and trains only on those, in a new order on each pass. The boards then can't
 // come from the student as it learns. OWN=0 leaves its boards out (half of them); OWN=net.bin takes them from the
 // play of that finished network instead. OWN=0 without FROZEN gives fresh boards from the teacher alone.
+// DUMP=file also writes every landing trained on, as Landing records, for fit.py, and the starting weights to init.bin.
+// KEEP=1 learns from every landing instead of a random share of the poor ones, so that fit.py can match it.
 #include "../src/zen.c"
+typedef struct __attribute__((packed)) {uint8_t cells[25],flags;int16_t points;uint16_t left;float value;} Landing; // flags: 1 first of its decision, 2 still alive with pieces left
+static void dump(FILE *f,const Board *from,const Board *a,int n,int left,const float *y,const float *w){
+ for(int i=0;i<n;i++){
+  Landing x={.flags=!i|(w[i]>0)<<1,.points=a[i].score-from->score,.left=left,.value=y[i]};
+  for(int k=0;k<200;k++)if(a[i].rows[k/10]>>(k%10)&1)x.cells[k/8]|=1<<(k%8);
+  assert(fwrite(&x,sizeof x,1,f)==1);
+ }
+}
 #ifndef RACE_H
 #define RACE_H CAP
 #endif
@@ -40,6 +50,8 @@ int main(int argc,char **argv){
   s.net.dense[Spatial+14][0]=5; s.net.out[0]=5.5f*CAP/340; build(&s.net,&online);
   const char *own=getenv("OWN");int frozen=getenv("FROZEN")?atoi(getenv("FROZEN")):0,players=own&&!strcmp(own,"0")?2:4,other=own&&players==4;
  assert(!frozen||own);
+ FILE *out=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;int keepAll=getenv("KEEP")!=0;assert(out||!getenv("DUMP"));
+ if(out){char path[512];snprintf(path,sizeof path,"%s/init.bin",argv[4]);FILE *f=fopen(path,"wb");assert(f&&fwrite(&s.net,sizeof(Net),1,f)==1&&!fclose(f));}
  if(other){ FILE *f=fopen(own,"rb"); assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF); fclose(f); build(&s.target,&slow); }
  Slot *set=frozen?malloc(frozen*sizeof *set):0; int *order=frozen?malloc(frozen*sizeof *order):0; assert(!frozen||(set&&order));
  Pieces mix={seed*6007u+5}; int gather=(frozen+Decisions-1)/Decisions;
@@ -65,9 +77,10 @@ int main(int argc,char **argv){
         float u=r+y[i]; if(u>ut){ ut=u; bt=i; } if(u+e[i]>us){ us=u+e[i]; bs=i; ub=u; }
       }
       if(!store){
+      if(out) dump(out,&z->b,a,n,z->n-1,y,w);
       for(int i=0;i<n;i++) if(w[i]>0){ w[i]=.05f+expf((.001f*(a[i].score-z->b.score)+y[i]-ut)/.3f); W+=w[i]; mean+=w[i]*e[i]; }
       if(W>0){ mean/=W; ll+=mean*mean; for(int i=0;i<n;i++) if(w[i]>0){
-        float d=e[i]-mean,keep=w[i]>.25f?1:w[i]/.25f; lc+=w[i]/W*d*d;
+        float d=e[i]-mean,keep=w[i]>.25f||keepAll?1:w[i]/.25f; lc+=w[i]/W*d*d;
         // The survival head has no teacher: passing its own output as the label leaves it alone.
         if(uniform(frozen?&mix:p)<keep) back(c+i,(float)(w[i]/W*(d+.1*mean)/Decisions/keep),probability(&s.net,c+i),&grad,&dt,a+i); } }
       if(n){ lr+=ut-ub; count++; }
@@ -82,6 +95,7 @@ int main(int argc,char **argv){
     update(&grad);
     if(step%(steps/10)==0){ printf("step %d %.0fs centred %.1f level %.1f regret %.2f\n",step,now()-t0,1000*sqrt(lc/count),1000*sqrt(ll/count),1000*lr/count); fflush(stdout); lc=ll=lr=count=0; }
   }
+  if(out) assert(!fclose(out));
   s.target=s.net; build(&s.target,&slow); char name[512]; FILE *f; int rounds=0;
   snprintf(name,sizeof name,"%s/model.bin",argv[4]); f=fopen(name,"wb"); assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1); fclose(f);
   // Same order as src/pool.c, with fresh boards and no updates done.

@@ -1272,7 +1272,7 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 
 ### An extra convolution, from random weights
 
-`DEEP=1` adds one residual 3×3 convolution to the shape above (54,218 weights, [code](src/deep.h)). Same recipe, machine and marks, one core each, its own two seeds. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+`DEEP=1` adds one residual 3×3 convolution to the shape above (54,218 weights, [code](src/deep.h)). Same recipe, machine and marks, one core each, its own two seeds. **It ends about level as a greedy player for a given training time, and worse for a given time per move.** [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
 
 | After 1 hour, then decayed | Updates | Seconds, with decay | Blocks 0–31, by seed | Time per move |
 |---|---:|---:|---:|---:|
@@ -1287,6 +1287,7 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 
 - **Undecided at equal time.** The deeper mean is 126 ± 45 points lower after 1 hour and 91 ± 43 higher after 2.
 - **The machine slowed during the second hour,** and the deeper runs took more of the slow stretch. An update with the extra convolution costs 2.7–2.8 times as much. Counting decay, the 2-hour deeper copies therefore had about 4% less computing than the row-and-column ones, not the 13% more that their seconds suggest. The slowdown also inflates both times per move at 2 hours.
+- **After 4 hours it averages 27,375,** 229 ± 251 above the [four row-and-column seeds](#rows-and-columns-from-random-weights-in-one-phase), taking their spread for both shapes. Its two copies score 27,308 and 27,441 after 8,800 and 8,600 + 1,000 updates (16,385 and 16,166 s with decay), for about 2.7 times the time per move.
 - **Still undecided at matched cost.** At 5,400 updates, matched to the 2-hour control without counting decay, the deeper mean is 297 ± 44 higher. Every ± here covers race luck only. One seed gained 408 from 800 more updates and the other 4, so the two now differ by 434, and a two-seed mean can't settle a gap of this size. On blocks 0–3 the better one beats run 1 of the generator by 189 ± 172, paired, and the other trails it by 336 ± 185.
 - **The two extra seeds planned here were dropped** once the search result below was in, so greedy strength at matched cost stays unsettled. The row-and-column recipe has since shown a [spread of about 300 points between seeds](#rows-and-columns-from-random-weights-in-one-phase), enough to explain the 297.
 - **Ahead per update.** Averaged over the two seeds, its training score is higher at equal updates in every 400-update stretch up to 5,200 updates, by 260–790 points per 100 pieces up to 2,400 and 125–180 after that. Nine of the 108 points on the 50-update curve go the other way. This compares networks before decay.

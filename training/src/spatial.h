@@ -183,7 +183,10 @@ static float nearby(const Base *z,const Board *b,const Net *net,const Table *tab
 // a row or column sum is a lookup. A row's share of the hidden sums depends on 4 board rows, and a
 // column's on 3 board columns, so both are cached: candidate boards differ by one piece. An entry
 // depends only on its key, so values do not depend on the order of evaluation.
-enum {Ways=256};
+#ifndef WAYS // cached entries per row or column. Values do not depend on it.
+#define WAYS 256
+#endif
+enum {Ways=WAYS};
 static struct {
  float row[10][Patterns][R],col[18][Patterns][C],rowPart[18][Ways][D],colPart[10][Ways][D];
  uint64_t rowKey[18][Ways],colKey[10][Ways];
@@ -197,27 +200,64 @@ static void tabulate(const Net *net,const Table *table){
   float z[C];memset(z,0,sizeof z);mul(H,C,1,table->t[p],(const float*)(net->cols+y*H),z);memcpy(cache.col[y][p],z,sizeof z);
  }
 }
+#ifndef FAST // FAST=1 computes the shares with AVX-512: the same function, rounded differently
+#define FAST 0
+#endif
+#if FAST
+#include <immintrin.h>
+_Static_assert(R%8==0&&C%8==0&&D==64,"FAST needs ROWF and COLF in eights and HID=64");
+// The sum of n table rows of m floats, then activated.
+static inline __attribute__((always_inline)) void total(int m,const float *bias,int n,const float *const *t,float *out){
+ for(int j=0;j<m;j+=16){
+  __mmask16 k=m-j<16?0xff:0xffff;__m512 a=_mm512_maskz_loadu_ps(k,bias+j),b=_mm512_setzero_ps();
+  for(int i=0;i+1<n;i+=2){a=_mm512_add_ps(a,_mm512_maskz_loadu_ps(k,t[i]+j));b=_mm512_add_ps(b,_mm512_maskz_loadu_ps(k,t[i+1]+j));}
+  a=_mm512_add_ps(a,b);
+  a=_mm512_mask_mul_ps(a,_mm512_cmp_ps_mask(a,_mm512_setzero_ps(),_CMP_LE_OQ),a,_mm512_set1_ps(LEAK));
+  _mm512_mask_storeu_ps(out+j,k,a);
+ }
+}
+// h = x w for an n by 64 matrix, with two sums per output so that they overlap in the pipeline.
+static inline __attribute__((always_inline)) void product(int n,const float *x,const float *w,float *h){
+ __m512 a[4],b[4];for(int j=0;j<4;j++)a[j]=b[j]=_mm512_setzero_ps();
+ for(int i=0;i<n;i+=2){
+  __m512 u=_mm512_set1_ps(x[i]),v=_mm512_set1_ps(x[i+1]);
+#pragma GCC unroll 4
+  for(int j=0;j<4;j++){a[j]=_mm512_fmadd_ps(u,_mm512_loadu_ps(w+i*64+j*16),a[j]);b[j]=_mm512_fmadd_ps(v,_mm512_loadu_ps(w+i*64+64+j*16),b[j]);}
+ }
+ for(int j=0;j<4;j++)_mm512_storeu_ps(h+j*16,_mm512_add_ps(a[j],b[j]));
+}
+#endif
 static inline int way(uint64_t key){return (int)(key*0x9E3779B97F4A7C15ull>>40)%Ways;}
 static const float *rowShare(const Board *b,const Net *net,int y){
  uint64_t key=1ull<<63|(uint64_t)row(b,y)<<36|(uint64_t)row(b,y+1)<<24|row(b,y+2)<<12|row(b,y+3);
  int w=way(key);float *part=cache.rowPart[y][w];if(cache.rowKey[y][w]==key)return part;
+#if FAST
+ const float *t[10];float z[R];for(int x=0;x<10;x++)t[x]=cache.row[x][window(b,y,x)];
+ total(R,net->rows[10*H],10,t,z);product(R,z,(const float*)(net->dense+y*R),part);cache.rowKey[y][w]=key;return part;
+#else
  float z[R],h[D]={0};memcpy(z,net->rows[10*H],sizeof z);
  for(int x=0;x<10;x++){const float *t=cache.row[x][window(b,y,x)];
 #pragma omp simd
   for(int j=0;j<R;j++)z[j]+=t[j];}
  activate(R,z,z);mul(R,D,1,z,(const float*)(net->dense+y*R),h);
  memcpy(part,h,sizeof h);cache.rowKey[y][w]=key;return part;
+#endif
 }
 // Window x covers board columns 8-x to 10-x, a wall where that is off the board.
 static const float *colShare(const Board *b,const Net *net,int x){
  uint64_t key=1ull<<63|(uint64_t)(x<9?b->cols[8-x]:0xfffff)<<40|(uint64_t)b->cols[9-x]<<20|(x?b->cols[10-x]:0xfffff);
  int w=way(key);float *part=cache.colPart[x][w];if(cache.colKey[x][w]==key)return part;
+#if FAST
+ const float *t[18];float z[C];for(int y=0;y<18;y++)t[y]=cache.col[y][window(b,y,x)];
+ total(C,net->cols[18*H],18,t,z);product(C,z,(const float*)(net->dense+18*R+x*C),part);cache.colKey[x][w]=key;return part;
+#else
  float z[C],h[D]={0};memcpy(z,net->cols[18*H],sizeof z);
  for(int y=0;y<18;y++){const float *t=cache.col[y][window(b,y,x)];
 #pragma omp simd
   for(int j=0;j<C;j++)z[j]+=t[j];}
  activate(C,z,z);mul(C,D,1,z,(const float*)(net->dense+18*R+x*C),h);
  memcpy(part,h,sizeof h);cache.colKey[x][w]=key;return part;
+#endif
 }
 static float cached(const Board *b,const Net *net,Cache *c){
  if(b->finished)return 0;

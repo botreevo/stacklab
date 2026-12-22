@@ -2470,15 +2470,13 @@ A likely reason: the network never settled on a side. Its lowest column is at th
 | **mean of the copies** | **+0.55 ± 0.12** | **+0.86 ± 0.12** | **+0.89 ± 0.13** |
 | control: one run at 0.0005 | | +0.56 ± 0.15 | +0.97 ± 0.15 |
 
-- **A change to the plan:** the two copies without the survival loss were stopped at 17:08, at about 43,700 updates, to free cores. So from 45,800 on, the mean is of two copies. Their scores had no part in it: they were 0.15 ± 0.10 behind.
+- **A change to the plan:** the two copies without the survival loss were stopped at 17:08, at about 43,700 updates, to free cores. So from 45,800 on, the mean is of two copies. They were 0.15 ± 0.10 behind their partners at 39,800.
 - The control is one run, and how much such runs vary isn't in the ±.
 - **The copies gained nothing from 39,800 to 45,800,** while the control went on improving.
 - The 1,000-update averages give +0.61, +0.93 and +0.84, and the control's +0.70 and +0.88.
 - [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).
 - **None of it shows with search:** −0.07 ± 0.19 at 39,800 updates, for the two copies with the survival loss (−0.06 ± 0.22 and −0.07 ± 0.21) against the record player's 74.28%. These are 2,048 paired races on blocks 0–7 at its record settings. Without search the same two copies lead by 1.06 ± 0.25 on those races, so search takes the gain away and race luck doesn't explain it. A true gain above about 0.3 with search is unlikely here. The copies top out in 4.6% of races against 3.5%, a difference of 1.1 ± 0.5. Why isn't tested. One possibility is that search already corrects the mistakes that more training removes. [Races](results/tune/continued-search-races.csv).
 - **Leaving out the survival loss doesn't help:** 0.00 ± 0.10, then −0.15 ± 0.10.
-- The 1,000-update averages give +0.61 and +0.93, and the control's gives +0.70.
-- [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).
 
 **The plan.** Written at 13:20 UTC on 22 December and changed at 13:29, both before the runs started. The change: two copies without the survival loss replace the two of seed 1717972484, because `-DSURVIVAL=0` had since gained 0.82 ± 0.11 from scratch.
 

@@ -10,6 +10,7 @@ h1{margin:0 2px 4px}
 .boardcol .actions #step{flex:.6}
 .picker{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;margin-bottom:5px}
 .picker button{padding:0 3px;min-height:48px;display:grid;place-items:center;box-shadow:0 3px var(--shade)}
+.picker button{-webkit-tap-highlight-color:transparent}
 .picker canvas{width:100%;max-width:44px}
 .picker .aimed{background:var(--on);border-color:var(--accent)}
 #change{text-align:center;min-height:2.9em}
@@ -35,6 +36,9 @@ dd.on{color:var(--great)}
 .odds .bar{height:44px;display:flex;align-items:end;border-bottom:1px solid var(--rule)}
 .odds .bar i{display:block;width:100%;border-radius:3px 3px 0 0;transition:height .15s}
 .odds canvas{width:100%;max-width:40px;margin:4px auto 0}
+.sub{margin:18px 0 0!important}
+.wells{grid-template-columns:repeat(10,1fr);gap:4px}
+.wells .bar i{background:#fec665;transition:none}
 .views{display:flex;gap:6px;margin-bottom:8px}
 .views button{min-height:36px;font-size:13px;flex:1}
 #chart{width:100%;height:120px;background:#192835;border-radius:8px}

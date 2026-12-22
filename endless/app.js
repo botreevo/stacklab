@@ -19,7 +19,7 @@ function route(b,m){
 // ---------------------------------------------------------------- state
 const nothing=()=>({pieces:0,lines:0,quads:0,points:0,searched:0});
 // strength: what every piece so far was dealt at. mixed: the dial moved during the game, so it counts in no total.
-const fresh=seed=>({seed,strength,mixed:false,...nothing(),recent:[],whole:[],size:1,part:0,high:-99});
+const fresh=seed=>({seed,strength,mixed:false,...nothing(),wells:Array(10).fill(0),recent:[],whole:[],size:1,part:0,high:-99});
 let config,player,key,saving=false,loading=-1,game,board,random,last=null,done={},past=[],over=false,ranks=[4,4,4,4,4,4,4],strength=0;
 let picking=false,wanted=[],before=null; // the pieces picked and not yet dealt, and the risk before the last one
 let plans=null,aim=-1,armed=false; // where each piece would go, the piece shown on the board, and whether a tap put it there
@@ -36,7 +36,7 @@ function commit(r){
  if(r.picked)game.mixed=game.picked=true;
  before=last&&!over?last.risk:null;
  for(const m of r.moves){
-  game.pieces++;game.lines+=m.lines;game.quads+=m.lines===4;game.points+=WORTH[m.lines];game.searched+=m.searched;
+  game.pieces++;game.lines+=m.lines;game.quads+=m.lines===4;game.points+=WORTH[m.lines];game.searched+=m.searched;if(m.lines===4)game.wells[m.col+CELLS[m.slot][0][1]]++;
   game.recent.push(Math.round(m.risk*100)/100+(m.lines===4?100:0));game.high=Math.max(game.high,m.risk);
   if(++game.part===game.size){game.whole.push(Math.round(game.high*100)/100);game.part=0;game.high=-99;
    if(game.whole.length===BUCKETS){const w=[];for(let i=0;i<BUCKETS;i+=2)w.push(Math.max(game.whole[i],game.whole[i+1]));game.whole=w;game.size*=2}}
@@ -112,10 +112,14 @@ function drawNumbers(){
  $('fresh').hidden=!game.mixed;$('pick').setAttribute('aria-pressed',picking);
  $('change').textContent=said();[...$('picker').children].forEach((b,k)=>b.classList.toggle('aimed',k===aim));
  $('past').textContent=`This game’s seed is ${game.seed}.`+(past.length?' Last to top out: '+past.slice(0,5).map(p=>`${fmt(p.pieces)} pieces (${p.mixed?'not counted':'at '+p.strength})`).join(', ')+'.':'')}
+// Where this game's Tetrises were made, by the column the I piece went down.
+const wells=Array.from({length:10},(_,k)=>{const d=document.createElement('div'),b=document.createElement('div'),i=document.createElement('i'),t=document.createElement('span');b.className='bar';b.append(i);t.textContent=k+1;d.append(b,t);$('wells').append(d);return[d,i]});
+function drawWells(){const n=game.wells.reduce((a,b)=>a+b),top=Math.max(...game.wells,1);wells.forEach(([d,i],k)=>{i.style.height=game.wells[k]/top*100+'%';d.title=`Column ${k+1}: ${fmt(game.wells[k])}`});
+ const best=game.wells.indexOf(top);$('wellNote').textContent=!n?'None yet.':`Column ${best+1} has the most: ${fmt(top)} of ${fmt(n)}.`+(n<game.quads?` The ${fmt(game.quads-n)} made before this chart was added aren’t counted.`:'');$('wells').setAttribute('aria-label','Tetrises in this game by column, left to right: '+game.wells.map(fmt).join(', '))}
 // The odds of the piece after the one now falling.
 const bars=NAMES.split('').map((n,k)=>{const d=document.createElement('div'),b=document.createElement('div'),i=document.createElement('i'),t=document.createElement('span');b.className='bar';i.style.background=Blocks.css(Blocks.COLOURS[k]);b.append(i);d.append(b,Blocks.badge(k),t);$('odds').append(d);return[i,t]});
 function drawOdds(){const now=falling?falling.result.ranks:ranks;bars.forEach(([i,t],k)=>{const p=(1+strength*(now[k]-4)/3)/7,s=(100*p).toFixed(p<.0995?1:0)+'%';if(t.textContent!==s){t.textContent=s;i.style.height=p*7/2*100+'%'}})}
-const draw=()=>{drawBoard();drawOdds();if(game){drawNumbers();drawChart()}};
+const draw=()=>{drawBoard();drawOdds();if(game){drawNumbers();drawWells();drawChart()}};
 // ---------------------------------------------------------------- playing. A hidden tab gets no frames, so it stops by itself.
 const frame=()=>new Promise(requestAnimationFrame);
 async function get(pieces,ms){const at=strength,r=await ask({run:pieces,ms,strength:at,peek:picking});r.strength=at;r.moves=unpack(r.moves);return r}
@@ -192,7 +196,8 @@ async function take(i){
  if(old?.board.length!==200)old=null;
  const now=old||{game:fresh(seed()),done:{},past:[],over:false},r=await ask(old?{restore:{color:Uint8Array.from(old.board,Number),random:old.random}}:{begin:now.game.seed});
  // Nothing waits from here on, so a save can't mix two players up.
- player=p;key=k;({game,done,past,over}=now);({color:board,random,ranks}=r);last=falling=before=plans=null;rateNow=0;
+ player=p;key=k;({game,done,past,over}=now);game.wells??=Array(10).fill(0); // games saved before these were counted
+ ({color:board,random,ranks}=r);last=falling=before=plans=null;rateNow=0;
  if(old)$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));setDial();describe();save();return old}
 async function change(i){
  if(loading>=0||!game||config.players[i]===player)return;

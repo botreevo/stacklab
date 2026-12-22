@@ -17,14 +17,16 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await p.keyboard.press('ArrowRight');await p.waitForFunction(()=>game.pieces===1);
   await p.keyboard.press(' ');await p.waitForTimeout(1500);await p.keyboard.press(' ');await p.waitForFunction(()=>!busy);const slow=await count(p);assert(slow>3&&slow<15,'slow '+slow);
   await p.fill('#speed','60');await p.click('#play');await p.waitForTimeout(1000);const mid=await count(p);assert(mid>slow+20,'mid '+mid);
-  await p.click('#flat');await p.waitForTimeout(5000);const flat=await count(p);console.log('flat out in the page:',await p.textContent('#speedOut'));assert(flat>mid+3000,'flat '+flat);await shot(p,'wide-flat');
+  await p.click('#flat');await p.waitForTimeout(5000);const flat=await count(p);console.log('flat out in the page:',await p.textContent('#speedOut'));assert(flat>mid+3000,'flat '+flat);assert(await p.evaluate(()=>game.wells.reduce((a,b)=>a+b)===game.quads&&game.quads>100));await shot(p,'wide-flat');
   await p.click('#play');await p.waitForFunction(()=>!busy);let s=await stored(p);assert.deepEqual(again(s),[s.random,s.board]);
   await p.evaluate(()=>{saving=false;localStorage.setItem(key,localStorage.getItem(key).replaceAll('"searched"','"looked"'))}); // as the first version saved it
   await p.reload();await ready(p);assert.equal(await count(p),s.game.pieces,'reload');assert.equal(await p.evaluate(()=>game.searched),s.game.searched);assert.equal(await p.textContent('#problem'),'');
   // a second tab must not touch the tally
   const q=await p.context().newPage();q.errors=[];watch(q);await q.goto(url);await ready(q);assert((await q.textContent('#problem')).includes('another tab'));await q.keyboard.press('ArrowRight');await q.close();
   await p.click('#flat');await p.waitForTimeout(1500);await p.reload();await ready(p); // interrupted while playing
-  s=await stored(p);assert.deepEqual(again(s),[s.random,s.board],'after an interruption');assert(s.game.pieces>flat);
+  s=await stored(p);assert.deepEqual(again(s),[s.random,s.board],'after an interruption');
+  // a game saved before Tetrises were counted by column still loads, and says what is missing
+  await p.evaluate(()=>{saving=false;const s=JSON.parse(localStorage.getItem(key));delete s.game.wells;localStorage.setItem(key,JSON.stringify(s))});await p.reload();await ready(p);await p.click('#flat');await p.waitForTimeout(1500);await p.click('#play');await p.waitForFunction(()=>!busy);assert((await p.textContent('#wellNote')).includes('before this chart'));assert(s.game.pieces>flat);s=await stored(p);
   await p.click('#whole');await shot(p,'wide-whole',{fullPage:true});await p.click('#recent');
   // a hopeless board must end the game, count it and start another
   await p.evaluate(()=>{saving=false;const s=JSON.parse(localStorage.getItem(key));s.board=Array.from({length:200},(_,i)=>i>=60&&(i+(i/10|0))%2?3:0).join('');localStorage.setItem(key,JSON.stringify(s))});await p.reload();await ready(p);

@@ -49,16 +49,16 @@
    "onlyTetrises": true,
    "aim": "It was trained in a game where only Tetrises score, and where dying costs as much as 500,000 of them. It takes the safe landing more often, so it makes fewer Tetrises but lives long enough to make more of them in a game.",
    "measured": {
-    "perGame": 33333333,
-    "low": 15314552,
-    "high": 90830883,
-    "pieces": 200000000,
-    "toppedOut": 6,
-    "tetrisRate": 40.1,
+    "perGame": 44444444,
+    "low": 23412619,
+    "high": 97196534,
+    "pieces": 400000000,
+    "toppedOut": 9,
+    "tetrisRate": 40.2,
     "ofMax": 49.5,
-    "tetrisesPerGame": 1338237,
-    "tetrisesLow": 614835,
-    "tetrisesHigh": 3646597
+    "tetrisesPerGame": 1784482,
+    "tetrisesLow": 940037,
+    "tetrisesHigh": 3902523
    },
    "withoutSearch": {
     "perGame": 11111111,

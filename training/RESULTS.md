@@ -214,6 +214,33 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 - An average needs every member's time, so it is not a frontier player. Search was not tried on it.
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
 
+## Averaging the student's weights
+
+**Averaging the two seeds' weights is worse than either, by about 1,000 points halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.
+
+Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Nothing was picked from this table. The copies averaged are the decayed ones.
+
+| weights | points | over seed 1 at 14,596 | topped out |
+|---|---:|---:|---:|
+| seed 1 at 14,596 (the student) | 27,547 ± 98 | | 12.5% |
+| 75% seed 1, 25% seed 2 | 27,037 ± 83 | −510 ± 109 | 8.6% |
+| 50% each | 26,562 ± 82 | −985 ± 112 | 9.1% |
+| 25% seed 1, 75% seed 2 | 26,508 ± 88 | −1,038 ± 114 | 8.4% |
+| seed 2 at 21,148 | 27,605 ± 93 | +58 ± 118 | 14.8% |
+| five late copies, both seeds | 26,734 ± 84 | −813 ± 115 | 9.1% |
+| seed 1 at 21,148 | 27,469 ± 95 | −78 ± 119 | 13.8% |
+| seed 1 at 27,420 | 27,656 ± 98 | +110 ± 121 | 14.9% |
+| seed 1, 14,596 and 21,148 | 27,392 ± 101 | −154 ± 126 | 9.5% |
+| seed 1, 14,596, 21,148 and 27,420 | 27,377 ± 109 | −170 ± 128 | 10.1% |
+| seed 1, all four from 8,508 | 27,450 ± 93 | −97 ± 118 | 8.1% |
+| seed 2, 14,596 and 21,148 | 27,625 ± 87 | +79 ± 112 | 11.8% |
+
+- **The seeds have moved apart.** Seed 2 at 21,148 is as far from seed 1 at 14,596 (26.2, by the size of the weight difference) as each is from their common start (32.7 and 27.3).
+- **Averages top out less often** than the networks in them, and score fewer Tetrises.
+- Decay already averages out noise within a run, so this doesn't test averaging copies at a constant rate. That is running.
+
+[Every race](results/weight-averages.csv). Made with [`tools/mix.py`](tools/mix.py) and [`tools/paired.py`](tools/paired.py).
+
 ## Search on the one-phase from-scratch networks
 
 **Two hours of training on one core, then search, reaches about 29,500 points.** That is about 110 below the generator network, which trained for about 22 core-hours, and about 430 below the student, all with the same adaptive search.

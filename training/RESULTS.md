@@ -2367,6 +2367,38 @@ L and R are the side the well settled on. † Two seeds run with steering to a r
 - **It's the best training that was compared, not every shape at its best.** The rate was tuned only for rows and columns, and only at two values. Everything uses a running average (`AVERAGE=1000`) instead of a decayed finish. `COLUMNS=2` and `3` hold about 5,900 and 7,500 weights in the file, about 4,000 of them used.
 - 40,000 updates take about 1.8 core-hours here, and 1.3 for bands.
 
+### 4,000 weights with search
+
+**With pruned search, 4,161 weights are about a point of max behind 13,342 at the same time per move, averaged over eight seeds. The best two seeds keep up with both larger sizes.** So this size can play well with search, but it takes several seeds to get such a network. 340 pieces, blocks 0–7, 2,048 races a network and setting.
+
+| Setting | 4,161 weights: µs | Two best seeds, % of max | All eight seeds | Spread between seeds | 13,342: µs | % of max | 51,898: µs | % of max |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| no search | 18 | 63.7 | 61.9 | 2.0 | 22 | 64.2 | 35 | 65.9 |
+| price .5 | 34 | 66.4 | | | 38 | 67.4 | 52 | 67.4 |
+| price .2 | 46 | 68.7 | 67.0 | 1.7 | 56 | 68.8 | 69 | 69.4 |
+| price .06 | 89 | 70.1 | 68.7 | 1.4 | 107 | 70.3 | 104 | 70.4 |
+| price .02 | 194 | 71.2 | | | 240 | 71.3 | 220 | 71.3 |
+| price .01 | 300 | 71.8 | 70.5 | 1.4 | 332 | 71.8 | 348 | 72.1 |
+| price .005 | 438 | 72.3 | | | 466 | 72.1 | 489 | 72.5 |
+
+At equal time per move, between settings on the logarithm of time:
+
+| µs per move | 4,161, all eight seeds | 4,161, two best | 13,342 | 51,898 |
+|---:|---:|---:|---:|---:|
+| 45 | 67.0 | 68.5 | 68.0 | 66.9 |
+| 90 | 68.7 | 70.1 | 69.9 | 70.0 |
+| 150 | 69.5 | 70.8 | 70.7 | 70.9 |
+| 300 | 70.5 | 71.8 | 71.7 | 71.8 |
+
+- **The two best are picked, and the larger sizes aren't.** Seeds 100000005 and 100000006 were fixed before they were trained and were the first ones searched, but they turned out strongest of the eight without search and with it. The larger sizes have only two seeds each, which could be lucky or unlucky too. So the fair comparison of sizes is the all-seeds column, and it still rests on two seeds of each larger size.
+- **Search doesn't rescue a weak seed.** The one that learned badly is 3.5 points behind the average of the others without search... and 3.8 behind at price .01.
+- **It's the only size of the three under 20 µs a move.**
+- **Larger networks gain little speed from being small here:** at price .01 the pruner and the search's own work take much of the time, so 4,161 weights save only about 10–15% against 51,898.
+- **Times are good to about 10%.** Repeats varied by up to 1.8 times on this machine. They are the fastest of 14, with all three sizes side by side, scaled so that the larger two match [the earlier table](#network-size-with-search). Those are the first seed's times.
+- The effort table was fitted to one of the two best seeds. The pruner matches each network's well side and loses its best reply in 5.0–5.9% of cases, 7.3% for the weak seed.
+
+[Scores](results/size4000/search.csv), [every race](results/size4000/search-races.csv.gz).
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)

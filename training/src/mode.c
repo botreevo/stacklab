@@ -47,7 +47,7 @@ static int hand,search;static double lapse;static Pieces slips;static int mistak
 static void openPlayer(const char *name){
  initTables();hand=atoi(name);search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;
 #if KIND!=2
- initBasis();FILE *f=fopen(name,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
+ initBasis();readNet(name,&s.target);build(&s.target,&slow);
 #endif
 #if KIND==0
  setPrice(atof(getenv("PRICE")));if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));

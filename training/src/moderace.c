@@ -6,12 +6,17 @@
    With RATIO=r in the environment the odds are instead in proportion to r^((4-place)/6), place 1 being the judge's best
    piece and 7 its worst, so the best is r times as likely as the worst. Above 1 is kind, below 1 unkind.
 
+   With BUDGET=b the odds are the best ones for the player, or the worst if b is below 0, that BUDGET_RULE allows for b by
+   the judge's values: budget.h. They have to be values and not just an order: judgerace.c, judgeboth.c or judgebudget.c. A
+   player built with BUDGETS is told b, or PLAYER_BUDGET if that's given.
+
    A line for each race: race,tetrises,points,pieces,topped,singles,doubles,triples,last, with points on the normal scores and
    last the piece that made the last Tetris, from 1, or 0 for none.
    Pieces and slips depend only on the race and, for pieces, the board, so players and strengths share their luck.
    A KIND=3 network needs CAP=LENGTH and counts its clock down as in a race. */
 #define PLAYERS_ONLY
 #include "mode.c"
+#include "budget.h"
 static uint32_t mixed(uint32_t x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^x>>16;}
 static double favour; // the log of RATIO
 static void byRatio(const double *x,double *p){
@@ -24,18 +29,26 @@ int main(int argc,char **argv){
  void *lib=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());return 1;}
  void (*open)(const char*)=(void(*)(const char*))dlsym(lib,"judgeOpen");
  void (*risks)(const uint16_t*,double*)=(void(*)(const uint16_t*,double*))dlsym(lib,"judgeRisks");
- open(argv[2]);openPlayer(argv[3]);
+ void (*leaves)(int)=(void(*)(int))dlsym(lib,"judgeLeft");open(argv[2]);openPlayer(argv[3]);
  double strength=atof(argv[4]);int first=atoi(argv[5]),last=atoi(argv[6]),length=atoi(argv[7]);
  assert(strength>=-1&&strength<=1&&(KIND!=3||length==CAP));
  if(getenv("RATIO"))favour=log(atof(getenv("RATIO")));assert(!favour||!strength);
+ double budget=getenv("BUDGET")?atof(getenv("BUDGET")):0;Rule *rule=budget?ruleOf(getenv("BUDGET_RULE")):0;assert(!budget||(!favour&&!strength));
+#if BUDGETS
+ budgetTo(getenv("PLAYER_BUDGET")?atof(getenv("PLAYER_BUDGET")):budget);
+#endif
  lapse=getenv("LAPSE")?atof(getenv("LAPSE")):0;
  if(getenv("MISTAKE")){const char *m=getenv("MISTAKE");mistake=!strcmp(m,"near")?Near:!strcmp(m,"lesser")?Lesser:Random;assert(mistake||!strcmp(m,"random"));assert(mistake!=Lesser||KIND==0||KIND==3);}
  for(int race=first;race<=last;race++){
   Pieces dealer={mixed(race)|1u};slips.state=mixed(race^0x51a95e11)|1u;
-  Board b={0};int n=0,died=0,last4=0,clears[5]={0};
+  Board b={0};
+#if BUDGETS
+  b.budget=1;
+#endif
+  int n=0,died=0,last4=0,clears[5]={0};
   while(n<length&&!died){
-   double x[7]={0},p[7];if(strength||favour)risks(b.rows,x);
-   if(favour)byRatio(x,p);else tilted(x,strength,p);
+   double x[7]={0},p[7];if(leaves)leaves(length-1-n);if(strength||favour||budget)risks(b.rows,x);
+   if(budget){for(int i=0;i<7;i++)x[i]=-x[i];rule(budget,x,p);}else if(favour)byRatio(x,p);else tilted(x,strength,p);
    int piece=dealBy(p,&dealer);ahead=length-1-n;
    Board a=place(b,piece);died=a.finished;n++;if(!died)clears[a.linesCleared]++;if(!died&&a.linesCleared==4)last4=n;
    b=a;b.linesCleared=b.score=b.tetrises=0;

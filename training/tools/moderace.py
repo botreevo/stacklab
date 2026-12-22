@@ -3,7 +3,7 @@
 usage: python3 tools/moderace.py OUT.csv PLAYERS.txt RULE[,RULE...]
 
 PLAYERS.txt has a line for each: name tool model [LAPSE MISTAKE [PRICE]]. A RULE is a strength from -1 (kind) to 1, or xR for
-odds with the best piece R times as likely as the worst. JUDGE_LIB and JUDGE as in tools/strength.py; JUDGED (survival)
+odds with the best piece R times as likely as the worst, or bB for a budget of B (src/budget.h, by BUDGET_RULE). JUDGE_LIB and JUDGE as in tools/strength.py; JUDGED (survival)
 names the judge in the output. Races FIRST (1) to LAST (1024) of 340 pieces, WORKERS (4) at once. Every race is kept in
 RAW (runs-live/moderace), so a rerun plays only what's missing. RACES=FILE.csv.gz also
 gets a line for each race, for tools/evenmatch.py."""
@@ -15,11 +15,12 @@ judged = env.get('JUDGED', 'survival'); players = [l.split() for l in open(sys.a
 sha = lambda f: hashlib.sha256(Path(f).read_bytes()).hexdigest()
 marks = {f: sha(f) for p in players for f in p[1:3]}; judge = sha(env['JUDGE_LIB']) + sha(env['JUDGE']) + env.get('JUDGE_PRICE', '')
 def play(job):
-    (name, tool, model, *slip), rule, a = job; e = {k: v for k, v in env.items() if k not in ('RATIO', 'LAPSE', 'MISTAKE')}
+    (name, tool, model, *slip), rule, a = job; e = {k: v for k, v in env.items() if k not in ('RATIO', 'BUDGET', 'LAPSE', 'MISTAKE')}
     e.update(zip(('LAPSE', 'MISTAKE', 'PRICE'), slip)); s = '0'
     if rule[0] == 'x': e['RATIO'] = rule[1:]
+    elif rule[0] == 'b': e['BUDGET'] = rule[1:]
     else: s = rule
-    f = raw / (hashlib.sha256('|'.join([marks[tool], marks[model], judge if float(s) or rule[0] == 'x' else '', rule, str(a), *slip]).encode()).hexdigest()[:24] + '.csv')
+    f = raw / (hashlib.sha256('|'.join([marks[tool], marks[model], judge if rule[0] in 'xb' or float(rule) else '', rule if rule[0] != 'b' else env['BUDGET_RULE'] + env.get('PLAYER_BUDGET', '') + rule, str(a), *slip]).encode()).hexdigest()[:24] + '.csv')
     if not f.exists(): t = f.with_suffix('.tmp'); t.write_text(subprocess.run([tool, env['JUDGE_LIB'], env['JUDGE'], model, s, str(a), str(a + PART - 1), '340'], env=e, text=True, capture_output=True, check=True).stdout); t.replace(f)
     return name, rule, [list(map(int, l.split(','))) for l in f.read_text().split()]
 jobs = [(p, r, a) for r in rules for p in players for a in range(first, last + 1, PART)]; got = collections.defaultdict(list)

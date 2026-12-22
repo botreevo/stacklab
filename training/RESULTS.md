@@ -2378,29 +2378,41 @@ L and R are the side the well settled on. † Two seeds run with steering to a r
 
 ### 4,000 weights with search
 
-**With pruned search, 4,161 weights are about a point of max behind 13,342 at the same time per move, averaged over eight seeds. The best two seeds keep up with both larger sizes.** So this size can play well with search, but it takes several seeds to get such a network. 340 pieces, blocks 0–7, 2,048 races a network and setting.
+**With pruned search, 4,161 weights make about half a Tetris fewer than 13,342 at the same time per move, averaged over eight seeds. The best two seeds keep up with both larger sizes.** So this size can play well with search, but it takes several seeds to get such a network. 340 pieces, where the maximum is 34 Tetrises, blocks 0–7, 2,048 races a network and setting. Race luck is about ± 0.07 Tetrises a network.
 
-| Setting | 4,161 weights: µs | Two best seeds, % of max | All eight seeds | Spread between seeds | 13,342: µs | % of max | 51,898: µs | % of max |
+| Setting | 4,161 weights: µs | Two best seeds, Tetrises | All eight seeds | Spread between seeds | 13,342: µs | Tetrises | 51,898: µs | Tetrises |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| no search | 18 | 63.7 | 61.9 | 2.0 | 22 | 64.2 | 35 | 65.9 |
-| price .5 | 34 | 66.4 | | | 38 | 67.4 | 52 | 67.4 |
-| price .2 | 46 | 68.7 | 67.0 | 1.7 | 56 | 68.8 | 70 | 69.4 |
-| price .06 | 89 | 70.1 | 68.7 | 1.4 | 107 | 70.3 | 105 | 70.4 |
-| price .02 | 194 | 71.2 | | | 240 | 71.3 | 223 | 71.3 |
-| price .01 | 300 | 71.8 | 70.5 | 1.4 | 332 | 71.8 | 355 | 72.1 |
-| price .005 | 438 | 72.3 | | | 466 | 72.1 | 489 | 72.5 |
+| no search | 18 | 19.65 | 18.93 (56%) | 0.78 | 22 | 19.88 | 35 | 20.50 |
+| price .5 | 34 | 20.68 | | | 38 | 21.06 | 52 | 21.08 |
+| price .2 | 46 | 21.55 | 20.90 | 0.68 | 56 | 21.62 | 70 | 21.82 |
+| price .06 | 89 | 22.10 | 21.54 | 0.55 | 107 | 22.19 | 105 | 22.26 |
+| price .02 | 194 | 22.54 | | | 240 | 22.59 | 223 | 22.61 |
+| price .01 | 300 | 22.77 | 22.27 (66%) | 0.57 | 332 | 22.80 | 355 | 22.91 |
+| price .005 | 438 | 22.96 | | | 466 | 22.90 | 489 | 23.06 |
 
 At equal time per move, between settings on the logarithm of time:
 
 | µs per move | 4,161, all eight seeds | 4,161, two best | 13,342 | 51,898 |
 |---:|---:|---:|---:|---:|
-| 45 | 67.0 | 68.5 | 68.0 | 66.9 |
-| 90 | 68.7 | 70.1 | 69.9 | 70.0 |
-| 150 | 69.5 | 70.8 | 70.7 | 70.9 |
-| 300 | 70.5 | 71.8 | 71.7 | 71.8 |
+| 45 | 20.9 | 21.5 | 21.3 | 20.9 |
+| 90 | 21.6 | 22.1 | 22.0 | 22.1 |
+| 150 | 21.9 | 22.4 | 22.4 | 22.4 |
+| 300 | 22.3 | 22.8 | 22.7 | 22.8 |
+
+All these networks were trained for NES score, before Tetrises became the measure. By NES score the picture is the same, and the gap is about a point of the maximum:
+
+| Setting | 4,161, two best, NES score % | All eight seeds | 13,342 | 51,898 |
+|---|---:|---:|---:|---:|
+| no search | 63.7 | 61.9 | 64.2 | 65.9 |
+| price .5 | 66.4 | | 67.4 | 67.4 |
+| price .2 | 68.7 | 67.0 | 68.8 | 69.4 |
+| price .06 | 70.1 | 68.7 | 70.3 | 70.4 |
+| price .02 | 71.2 | | 71.3 | 71.3 |
+| price .01 | 71.8 | 70.5 | 71.8 | 72.1 |
+| price .005 | 72.3 | | 72.1 | 72.5 |
 
 - **The two best are picked, and the larger sizes aren't.** Seeds 100000005 and 100000006 were fixed before they were trained and were the first ones searched, but they turned out strongest of the eight without search and with it. The larger sizes have only two seeds each, which could be lucky or unlucky too. So the fair comparison of sizes is the all-seeds column, and it still rests on two seeds of each larger size.
-- **Search doesn't rescue a weak seed.** The one that learned badly is 4.8 points behind the average of the others without search, and still 3.8 behind at price .01.
+- **Search doesn't rescue a weak seed.** The one that learned badly is 4.8 points of NES score behind the average of the others without search, and still 3.8 behind at price .01.
 - **It's the only size of the three under 20 µs a move.**
 - **With search, a small network saves little time.** It takes about half the time of the 51,898 without search, but only 10–15% less from price .02 down, where the pruner and the search's own work take a large share.
 - **Times are good to about 10%.** Repeats varied by up to 1.8 times on this machine. They are the fastest of 14, with all three sizes side by side, scaled so that the larger two match [the earlier table](#network-size-with-search). Those are the first seed's times.

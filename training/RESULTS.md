@@ -406,6 +406,23 @@ FIRST=101 SEEDS=20 python3 tools/lifetimes.py out.csv 5000000 1000 15 net=model-
 python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.bin:models/survive-2.bin:1.5:-inf
 ```
 
+### The best networks at the game mode's strengths
+
+How many Tetrises can a network make when the game deals bad pieces on purpose, and how far is that below normal play? Each network here was trained on the pieces it is scored on: [both.c](src/both.c) with `TILT=s`, dealing by [tilt.h](src/tilt.h) with one fixed judge, `survive-long-1`. Only Tetrises score. All use the mean risk loss, and V is what a life is worth in training, in Tetrises. **Training for a strength makes 2.4 times the Tetrises of the best normal network at .58, 3.5 times at .41 and 1.6 times at .29.** Greedy play, 400 lives a row on seeds kept back from choosing, one training seed each. Scored by [strength.py](tools/strength.py). [Data](results/strength-fresh.csv).
+
+| Strength | Network | Tetrises per life (95%) | Gain (95%) | Pieces per life | Lines as Tetrises | Score |
+|---:|---|---:|---:|---:|---:|---:|
+| .58 | trained for it, 2 rounds, V = 16 | 5.70 (5.19–6.26) | 2.4 (2.1–2.7) | 613 | 9.8% | 22.8% of max |
+| .58 | best normal, V = 150,000 | 2.40 (2.16–2.67) | | 374 | 7.0% | 19.2% of max |
+| .41 | trained for it, 2 rounds, V = 180 | 101 (92–111) | 3.5 (3.1–4.0) | 4,816 | 21.1% | 33.5% of max |
+| .41 | best normal, V = 500,000, mean loss and bank | 28.8 (26.2–31.5) | | 2,706 | 10.8% | 24.1% of max |
+| .29 | trained for it, 1 round, V = 400 | 643 (582–711) | 1.6 (1.4–1.8) | 20,879 | 30.9% | 41.8% of max |
+| .29 | best normal, V = 500,000, mean loss and bank | 403 (368–442) | | 21,323 | 19.0% | 31.5% of max |
+
+- **The best normal network depends on the strength.** At .58 the longest-lived ones do worst. Lowering the price on dying at play doesn't change that (first look, 200 lives each: 2.5 to 2.9 for eight settings).
+- **V should be above the player's own score.** From the same start, V at three times it made 103 Tetrises a life against 78 for V about equal to it at .41, and 6.3 against 5.7 at .58, where chance could explain it. The networks still guess their risk too low. [Every network, on the seeds used for choosing](results/strength-first.csv).
+- **The cut from normal play is far larger for the best networks than for weak players.** Greedy play makes 446,000 Tetrises a life in the normal game (V = 500,000, 235,000–975,000, from 9 deaths). Against that the cut is about 690 times at .29 (360–1,500), 4,400 at .41 (2,300–9,700) and 78,000 at .58 (41,000–170,000). Weaker players average about 27 at .41. These cuts shrink as the trained networks improve, so with the same normal score they are upper values. Training is still going on.
+
 ### A price on dying that finds its own level
 
 In theory the right price on dying when only Tetrises score is the player's own Tetrises per life. [selfprice.c](src/selfprice.c) measures that in clean games beside training and moves the price towards it. **It settles near the player's own score, within about 30% in the three runs from trained networks, but far too low to play well.** From scratch it fell to the lower limit early on and was still climbing at the end. One seed each, 15,400 updates (about 31 minutes, four at once), greedy, 40M fresh pieces on the long-cycle generator. [Data](results/selfprice.csv).

@@ -4,7 +4,8 @@ usage: GEN=<turbostack-gen checkout> RUN1=<run1-gen11900.weights> python3 tools/
        python3 tools/lengths.py table OUT.csv        every race found so far, by player and length
 
 Players are in PLAYERS below. Finished pieces of work are kept in RACES (default runs-lengths), so the same command
-resumes. A Zen network plans at most its own horizon ahead, and the 27K network is shown a long race as in RESULTS.md.
+resumes. A Zen network plans at most its own horizon ahead, and the 27K network is shown at
+most its 130 lines (about 340 pieces), as in RESULTS.md.
 Blocks 100-115 are for confirmation and are refused.
 """
 import csv, math, os, statistics as st, subprocess, sys
@@ -30,7 +31,7 @@ add('student three ahead .001', RC + ' CAP=340', STUDENT, 1826, .001, THREE)
 for s in 1, 2:
     m = f'models/student-h500-seed{s}-20596.bin'
     add(f'student h500 s{s} greedy', RC + ' CAP=500', m, 43.5, cflags='-DCLOCK=340')
-    add(f'student h500 s{s} dial .01', RC + ' CAP=500', m, 315, .01, OWN, '-DCLOCK=340')
+    for price, us in ((.01, 315), (.002, 647)): add(f'student h500 s{s} dial {price:g}'.replace('0.', '.'), RC + ' CAP=500', m, us, price, OWN, '-DCLOCK=340')
 add('scratch greedy', RC + ' CAP=340', SCRATCH, 43.5)
 add('scratch dial .01', RC + ' CAP=340', SCRATCH, 315, .01, OWN)
 # Endless players: no clock, so they don't know a race ends.
@@ -40,6 +41,8 @@ PLAYERS['Tetris-only 150k'] = ('WIDTH=32 CAP=1 both', '-DSTART=-10 -DTETRIS_ONLY
 CHECKS = {'check scratch best 3', 'check scratch best 3 unpruned'}
 for n in CHECKS: add(n, RC + ' CAP=340', SCRATCH, None, env={} if 'unpruned' in n else OWN, cflags='-DPRUNER=1 -DSEARCH=3')
 
+def horizon(name, length): # pieces it plans ahead, never more than it was trained for. Endless players have no clock.
+    o = PLAYERS[name][0]; return '' if o.endswith('both') else min(length, 340 if o == 'GEN' else int(o.split('CAP=')[1]))
 def slug(name): return name.replace(' ', '-').replace('.', '')
 def build(name, length):
     options, cflags, *_ = PLAYERS[name]; d = RACES / 'build' / f'{slug(name)}-{length}'
@@ -76,7 +79,7 @@ def table(target):
             early = sum(x[1] and x[4] <= length - 50 for x in v); lived = sum(min(x[4], length - 50) for x in v); top = dead / k
             both = r.keys() & got[best].keys(); gap = mean([r[i][0] - got[best][i][0] for i in both]) if n != best and len(both) > 1 else ('', '')
             f = lambda x, d: '' if x == '' else round(x, d)
-            rows.append(dict(length=length, player=n, us_per_move=PLAYERS[n][4] or '', races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
+            rows.append(dict(length=length, player=n, planning_horizon=horizon(n, length), us_per_move=PLAYERS[n][4] or '', races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
                 points=f(score, 1), se=f(se, 1), points_per_piece=f(score / length, 2), tetris_rate_pct=f(100 * rate, 2), tetris_rate_se=f(100 * spread, 2),
                 topped_pct=f(100 * top, 2), topped_se=f(100 * math.sqrt(top * (1 - top) / (k - 1)), 2), deaths_per_million_before_last_50=f(1e6 * early / lived, 1),
                 best_at_length=best, minus_best=f(gap[0], 1), minus_best_se=f(gap[1], 1), paired_races=len(both)))

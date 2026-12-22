@@ -89,6 +89,10 @@ A new network gives every board about the same risk. Starting that at certain de
 
 After 25 minutes the 0.99 networks from safe aren't clearly better than those from dead; they get there sooner. None is "safe" yet: the 40 million pieces were a selection round, and only a separate run of at least 100 million can decide that.
 
+### Training for longer
+
+Another 50 minutes from the point where decay began (about 69 minutes in all) didn't measurably help: 3 deaths in 40 million pieces for each seed, against 3 and 5 after 25 minutes. All four intervals run from 3–5 million to 25–65 million pieces per life, so a modest change either way would not show. [Data](results/survival-long.csv).
+
 ### Looking one piece ahead
 
 Search multiplies a survival network's lifetime. The three safest landings are judged again by the average, over the next piece, of the safest reply. Tested on a weaker network, where deaths are common enough to count (0.99 from dead, seed 2, after 10 minutes): 4 million fresh pieces each. [Data](results/survival-search.csv).
@@ -99,6 +103,18 @@ Search multiplies a survival network's lifetime. The three safest landings are j
 | Best 3, one ahead | 5 | 800,000 | 343,000–2.5M | 260 |
 
 That is 20 times as long, with a 95% interval of 8 to 63 times. It may be less for a stronger network, which has fewer mistakes for search to catch. The "safe" rule is for greedy play, so search is reported separately.
+
+Searching only risky boards keeps part of the gain at close to plain speed. The same network, 40 million pieces a row, searching only when the safest landing's log risk is above a threshold. [Data](results/survival-threshold.csv).
+
+| Search above | Moves searched | Deaths | Pieces per life | 95% interval | µs a piece |
+|---|---:|---:|---:|---:|---:|
+| never (greedy) | 0% | 927 | 43,000 | 40,000–46,000 | 13.1 |
+| -4 | 0.4% | 444 | 90,000 | 82,000–99,000 | 13.9 |
+| -5 | 0.8% | 278 | 144,000 | 128,000–162,000 | 15.3 |
+| -6 | 1.8% | 208 | 192,000 | 168,000–221,000 | 18.3 |
+| -7 | 5.5% | 135 | 296,000 | 250,000–353,000 | 26.8 |
+
+The rule fixed beforehand (fewest deaths at under twice plain speed) picks -6: 4.5 times the lifetime for 1.4 times the cost. -7 does better, 6.9 times, but costs 2.05 times as much and just misses. Thresholds of -8 and -10 were planned too, but searched 95–100% of moves in a 100,000-piece check, so they couldn't qualify and weren't run.
 
 ### Adding points back
 
@@ -115,6 +131,17 @@ A points network (`points-500`, the CAP 500 network with the most points per pie
 | 5 | 57.6 | 136 | 18,000 | 15,000–21,000 | 36% |
 
 Points and lifetime trade smoothly: with this brake, Tetrises are the first thing to go. From 1.2 times upward each step costs more lifetime than it gains in points. This is one way of combining two networks that never trained together, so it shows what is possible now, not the best possible trade.
+
+**Training the two together does much better.** [both.c](src/both.c) has one network with two outputs, discounted points and the risk of dying, and picks the most points less PRICE times risk. Each started from a survivor (0.99 from safe, seed 1) and trained for about 25 minutes, one seed per price. 4 million pieces a row. [Data](results/both.csv).
+
+| Price on dying | Points per piece | Deaths | Pieces per life | 95% interval | Lines as Tetrises |
+|---:|---:|---:|---:|---:|---:|
+| 1e6 | 63.9 | 108 | 37,000 | 31,000–45,000 | 43% |
+| 3e6 | 61.5 | 54 | 74,000 | 57,000–99,000 | 41% |
+| 1e7 | 59.1 | 30 | 133,000 | 93,000–198,000 | 39% |
+| 3e7 | 53.7 | 18 | 222,000 | 141,000–375,000 | 33% |
+
+At a price of 3e7 it scores more than the brake at 3 times (53.7 against 45.7) and lives about 8 times as long. Ten times the price costs 7–13% of the points here, for 3 to 4 times the life. None is near safe yet, and higher prices are still to be tried.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
@@ -804,7 +831,8 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 | 0.0005 | 14,620 | 26,404 | 26,816 | +561 ± 186 | −341 ± 169 |
 
 - **The lower rate has pulled ahead:** its later decayed copy leads the higher rate's by 707 ± 177. The two were level six thousand updates earlier. Since then it gained 606 ± 178, and the higher rate changed by −47 ± 172. With one run each, this could still be luck of the run.
-- **A second seed reaches the same level, more slowly.** From the same fitted start at rate 0.0001, its decayed copies score 27,135 at 8,508 updates, 27,134 at 14,596 (389 ± 179 behind the first seed) and 27,473 at 21,148 (36 ± 172 ahead). It was stopped there, as decided beforehand. That last copy is 315 ± 170 above the generator, and at that point the two seeds average 298 ± 148 above it. ± is race luck only, on development blocks. Only the first seed's copy has been confirmed on reserved blocks.
+- **A second seed reaches the same level, more slowly.** From the same fitted start at rate 0.0001, its decayed copies score 27,135 at 8,508 updates, 27,134 at 14,596 (389 ± 179 behind the first seed) and 27,473 at 21,148 (36 ± 172 ahead). It was stopped there, as decided beforehand. That last copy is 315 ± 170 above the generator, and at that point the two seeds average 298 ± 148 above it. These are development blocks; ± is race luck only.
+- **The win over the generator holds for both seeds.** The second seed's 21,148 copy, raced once on blocks 100–115, scores 27,507 ± 70: 457 ± 87 above the greedy generator and 60 ± 85 above the first seed's confirmed copy. [Every race](results/confirmation-340-student-seed2.csv), [weights](models/student-selfplay-seed2-21148.bin). The two confirmed copies average 427 ± 75 above it. They come from different points in training, 14,596 updates for the first seed and 21,148 for the second. The first was picked as a new best on blocks 0–3; the second seed's stopping point was fixed before its score was seen. This checks the method and isn't a choice between seeds: the first stays the reference student.
 - **It levels off after about two hours.** The decayed copy at 27,420 updates (3.45 h) is 1 ± 183 from the one at 14,596 (1.88 h), so the run was stopped there.
 - **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
@@ -871,6 +899,22 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **The machine slowed during the second hour,** and the deeper runs took more of the slow stretch. An update with the extra convolution costs 2.7–2.8 times as much. Counting decay, the 2-hour deeper copies therefore had about 4% less computing than the row-and-column ones, not the 13% more that their seconds suggest. A deeper copy at 5,400 updates, matched without counting decay, is next. The slowdown also inflates both times per move at 2 hours.
 - **Ahead per update.** Its training score is higher at equal updates, on average over the two seeds, at every point up to 2,600. This compares networks before decay.
 - **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
+
+### Network size in the row-and-column shape
+
+Running. Cost before training, each size beside the current one on the same machine ([timings](results/size/timing.csv)):
+
+| Filters / row / column / hidden | Weights | Time per update | Time per greedy move |
+|---|---:|---:|---:|
+| 8 / 12 / 8 / 32 | 13,342 | 0.48 | 0.70 |
+| 12 / 16 / 12 / 48 | 27,498 | 0.73 | 0.83 |
+| 16 / 24 / 16 / 64 (current) | 51,898 | 1 | 1 |
+| 24 / 32 / 24 / 80 | 91,618 | 1.74 | 1.19 |
+| 24 / 36 / 24 / 96 | 115,670 | 1.77 | 1.38 |
+
+- **Time per move changes much less than size:** nearly nine times the weights costs about twice the time.
+- These are provisional. Updates are 101–200 of one run each. Moves are three short timings of those barely trained networks, which don't play the same boards, so the ratios should be measured again on trained ones.
+- Sizes are set with `WIDTH=` and `CFLAGS="-DROWF= -DCOLF= -DHID="`. Gradients and cached values check at all five.
 
 ## Learning-rate decay
 

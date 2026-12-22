@@ -168,6 +168,21 @@ Players trained on the normal scores already show a peak in the middle. [Data](r
 
 To train for it, build with `CFLAGS="-DSTART=-10 -DTETRIS_ONLY=1"`. A Tetris still counts 1200 inside the trainer, so a price of 1200 V says that a life is worth V Tetrises. For a perfect player V would equal its own Tetrises per life. These networks underprice dying, so the best V in training can be well above that, and players are judged by the Tetrises per life they reach. `tools/lifetimes.py` reports it for every player.
 
+**First networks trained for it.** Each value of a life, V, starts from the survivor `survive-low-1` and trains for about 25 minutes. One seed each, greedy, 40 million pieces. [Data](results/tetris-only.csv), networks `models/tetris-V-1.bin`.
+
+| V | Tetrises per life | 95% interval | Tetrises per 1,000 pieces | Pieces per life | 95% interval | Singles / doubles / triples / Tetrises, % of lines |
+|---:|---:|---:|---:|---:|---:|---|
+| 15,000 | 6,589 | 5,797–7,522 | 38.5 | 171,000 | 150,000–195,000 | 36 / 21 / 5 / 39 |
+| 50,000 | 10,405 | 8,721–12,520 | 32.0 | 325,000 | 273,000–391,000 | 39 / 23 / 5 / 32 |
+| 150,000 | 16,443 | 12,852–21,399 | 25.9 | 635,000 | 496,000–826,000 | 42 / 25 / 7 / 26 |
+| 500,000 | 21,882 | 14,168–35,824 | 10.9 | 2,000,000 | 1,295,000–3,274,000 | 49 / 32 / 9 / 11 |
+
+Tetrises per life rises all the way to the highest V tried, so the peak may be higher still. The top two aren't clearly apart. The best here, 21,900, is above the best normal-score network's 14,100, but those intervals overlap too.
+
+At the same share of Tetrises, the new rule may lengthen life a little: at 26%, 635,000 pieces per life (496,000–826,000) for V = 150,000 against 541,000 (431,000–688,000) for the normal-score network at 1e8. That could be chance. None lives nearly as long as the pure survivors, at about 13 million.
+
+With nothing to earn from them, triples fall from 13% to 7% of lines at that share, and singles and doubles take their place.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here

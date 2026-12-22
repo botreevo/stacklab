@@ -19,6 +19,16 @@
 #ifndef STREAMS
 #define STREAMS 64
 #endif
+// Passes over each update's decisions.
+#ifndef EPOCHS
+#define EPOCHS 3
+#endif
+// What follows a top-out. RESTART=0 copies another live board, and the clock runs on. RESTART=1 starts from empty,
+// and the clock runs on. RESTART=2 plays separate games: every board starts empty with CAP pieces to place, and
+// starts again when it tops out or places them all.
+#ifndef RESTART
+#define RESTART 0
+#endif
 enum {Streams=STREAMS, N=BATCH};
 _Static_assert(N%MINI==0&&N>Streams,"BATCH must be a multiple of MINI and exceed STREAMS");
 #ifndef EXPECT
@@ -170,11 +180,19 @@ static void collect(void){
   reward[i]=a.score-b.score;death[i]=a.finished;
   points+=reward[i];quads+=reward[i]==1200;heights+=maxHeight(&b);
   if(a.finished){
+#if RESTART
+   a=(Board){0};
+#else
    int donor=(int)(uniform(&donors)*(Streams-1));
    donor+=donor>=j;
    assert(donor!=j && donor<Streams && !live[donor].finished);
-   a=live[donor];train_deaths++;
+   a=live[donor];
+#endif
+   train_deaths++;
   }
+#if RESTART==2
+  if(death[i]||b.horizon==1){a=(Board){0};phase[j]=CAP;}
+#endif
   // History is irrelevant to the board evaluator and must not become reward.
   a.score=a.linesCleared=a.tetrises=0;
   live[j]=a;
@@ -203,7 +221,7 @@ static void collect(void){
 }
 static void train(void){
  collect();
- for(int epoch=0;epoch<3;epoch++){
+ for(int epoch=0;epoch<EPOCHS;epoch++){
   for(int i=0;i<N;i++){
     int k=i+(int)(uniform(&shuffle)*(N-i));Example tmp=buf[i];buf[i]=buf[k];buf[k]=tmp;
   }
@@ -239,7 +257,7 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
 static void init(unsigned seed){
  initTables();initBasis();
  donors.state=seed^0xa3cf7125u;coins.state=seed^0x5be1a96du;
- for(int i=0;i<Streams;i++)phase[i]=CAP-i*CAP/Streams;
+ for(int i=0;i<Streams;i++)phase[i]=RESTART==2?CAP:CAP-i*CAP/Streams;
  Pieces gen={seed};shuffle.state=seed^0xd7b82ae1u;
  for(int i=0;i<Streams;i++)stream[i].state=seed+11111111u*(i+1);
 #if SPATIAL

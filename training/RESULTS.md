@@ -168,6 +168,32 @@ Players trained on the normal scores already show a peak in the middle. [Data](r
 
 To train for it, build with `CFLAGS="-DSTART=-10 -DTETRIS_ONLY=1"`. A Tetris still counts 1200 inside the trainer, so a price of 1200 V says that a life is worth V Tetrises. For a perfect player V would equal its own Tetrises per life. These networks underprice dying, so the best V in training can be well above that, and players are judged by the Tetrises per life they reach. `tools/lifetimes.py` reports it for every player.
 
+**First networks trained for it.** Each value of a life, V, starts from the survivor `survive-low-1` and trains for about 25 minutes. One seed each, greedy, 40 million pieces. [Data](results/tetris-only.csv), networks `models/tetris-V-1.bin`.
+
+| V | Tetrises per life | 95% interval | Tetrises per 1,000 pieces | Pieces per life | 95% interval | Singles / doubles / triples / Tetrises, % of lines |
+|---:|---:|---:|---:|---:|---:|---|
+| 15,000 | 6,589 | 5,797–7,522 | 38.5 | 171,000 | 150,000–195,000 | 36 / 21 / 5 / 39 |
+| 50,000 | 10,405 | 8,721–12,520 | 32.0 | 325,000 | 273,000–391,000 | 39 / 23 / 5 / 32 |
+| 150,000 | 16,443 | 12,852–21,399 | 25.9 | 635,000 | 496,000–826,000 | 42 / 25 / 7 / 26 |
+| 500,000 | 21,882 | 14,168–35,824 | 10.9 | 2,000,000 | 1,295,000–3,274,000 | 49 / 32 / 9 / 11 |
+
+Tetrises per life rises all the way to the highest V tried, so the peak may be higher still. The top two aren't clearly apart. The best here, 21,900, is above the best normal-score network's 14,100, but those intervals overlap too.
+
+At the same share of Tetrises, the new rule may lengthen life a little: at 26%, 635,000 pieces per life (496,000–826,000) for V = 150,000 against 541,000 (431,000–688,000) for the normal-score network at 1e8. That could be chance. None lives nearly as long as the pure survivors, at about 13 million.
+
+With nothing to earn from them, triples fall from 13% to 7% of lines at that share, and singles and doubles take their place.
+
+**Looking ahead on risky boards multiplies all of them.** The same networks and the same 40 million pieces. When the best landing's log risk is above -10, the three best are judged again one piece ahead (`SEARCH=3:ABOVE=-10`).
+
+| V | Deaths, greedy → look-ahead | Tetrises per life | 95% interval | Pieces per life | 95% interval | Lines as Tetrises | µs a piece |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 15,000 | 234 → 24 | 66,935 | 44,985–104,468 | 1,667,000 | 1,120,000–2,601,000 | 40% | 13.4 → 51.9 |
+| 50,000 | 123 → 11 | 117,506 | 65,672–235,390 | 3,636,000 | 2,032,000–7,284,000 | 32% | 11.6 → 18.1 |
+| 150,000 | 63 → 3 | 347,239 | 118,819–1,683,793 | 13,333,000 | 4,562,000–64,655,000 | 26% | 10.9 → 15.2 |
+| 500,000 | 20 → 5 | 87,523 | 37,505–269,553 | 8,000,000 | 3,428,000–24,638,000 | 11% | 10.9 → 13.1 |
+
+The best, V = 150,000, makes about 20 times as many Tetrises per life as it does greedy, for 1.4 times the computing, and lives about as long as the greedy pure survivors (13 million). It gives up no Tetrises for it. That row has only 3 deaths and is the best of four, so it needs fresh pieces before the number is trusted.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here
@@ -187,6 +213,46 @@ Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level 
 | 0.0001 | 30,178 ± 105 | +226 ± 122 | +245 ± 117 | 3,701 |
 
 Spending more than price 0.001 gains nothing clear: 0.0001 is +86 ± 104 over it for 4.4 times the evaluations. At price 0.004 the three-level table almost never looks three ahead (0.00 looks a move), so it wasn't raced there. [Every race](results/three-ahead.csv).
+
+### The student's dial, development races
+
+**One dial traces the whole frontier for the student, and the table fitted on the student itself is the better one.** Blocks 0–7, 2,048 races each, the same pieces for every player. "Fixed" is greedy, the best 3 one ahead (136 µs) and 5/3 (1,758 µs), interpolated in log time to the same µs.
+
+With the [student's own table](models/adaptive/student-two-ahead.txt), up to two ahead:
+
+| price | µs a move | points | topped out | over fixed at equal time | over the three-level table at equal time |
+|---:|---:|---:|---:|---:|---:|
+| 0.3 | 62 * | 28,260 ± 88 | 10.4% | +206 ± 99 | +29 ± 74 |
+| 0.1 | 85 | 28,987 ± 79 | 7.3% | +461 ± 84 | +245 ± 62 |
+| 0.06 | 99 | 29,045 ± 84 | 7.1% | +305 ± 87 | +49 ± 82 |
+| 0.03 | 154 | 29,282 ± 80 | 6.6% | +43 ± 89 | +69 ± 74 |
+| 0.02 | 197 | 29,402 ± 81 | 6.2% | +100 ± 89 | +115 ± 68 |
+| 0.01 | 314 | 29,654 ± 83 | 5.8% | +232 ± 88 | +111 ± 81 |
+| 0.004 | 499 | 29,853 ± 77 | 4.4% | +313 ± 67 | +116 ± 68 |
+| 0.002 | 647 | 29,921 ± 75 | 4.3% | +313 ± 56 | +105 ± 41 |
+
+With the [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the generator:
+
+| price | µs a move | points | topped out | over fixed at equal time |
+|---:|---:|---:|---:|---:|
+| 1 | 50 * | 27,972 ± 90 | 10.4% | +208 ± 99 |
+| 0.3 | 69 * | 28,382 ± 85 | 9.9% | +158 ± 91 |
+| 0.1 | 100 | 29,019 ± 80 | 6.7% | +260 ± 85 |
+| 0.06 | 142 * | 29,189 ± 82 | 6.6% | -29 ± 92 |
+| 0.03 | 225 * | 29,328 ± 84 | 5.9% | -8 ± 84 |
+| 0.02 | 297 | 29,517 ± 78 | 6.1% | +109 ± 82 |
+| 0.01 | 458 | 29,713 ± 77 | 4.8% | +194 ± 77 |
+| 0.004 | 684 * | 29,832 ± 78 | 4.1% | +210 ± 61 |
+| 0.002 | 1,125 | 29,925 ± 75 | 5.1% | +176 ± 69 |
+| 0.001 | 1,826 | 30,005 ± 72 | 3.9% | +141 ± 81 |
+| 0.0003 (1,024 races) | 4,908 * | 30,018 ± 111 | 4.4% | +67 ± 126 |
+
+- **At 0.65 ms the student's own table scores level with 5/3,** +56 ± 53 on these races in about 37% of its time.
+- **The generator's dial fell below the best 3 between about 0.15 and 0.3 ms; the student's doesn't.** With its own table it is level near 150 µs and ahead on both sides.
+- **The third piece is only used at a price of 0.002 or less.** Above that the three-level table looks two ahead at most, so its extra cost there probably comes from being fitted on the other network.
+- Times are from [an idle machine](results/timing/student-two-ahead-dial.csv), over 80 races each. They run about 4–8% above the older times in the other tables, so compare them only with each other. The ones marked * were timed on a busier machine and scaled up 5%, the average gap for the settings timed on both. The errors don't include timing.
+
+[Summary](results/student-dial.csv) and [every race](results/student-dial-races.csv).
 
 ## Averaging networks of nearly the same shape
 
@@ -396,6 +462,43 @@ Each network's top placements by greedy value are revalued as the mean, over the
 - The band-pooled networks play with SYM=2, which doubles their evaluations, and their code hasn't had the caching the generator's has. The networks were picked on overlapping blocks. Not yet confirmed on blocks 100–115.
 
 [Summary](results/search-compute.csv), [per race](results/search-compute). The generator is `fgen`, and `s32` is the seven-piece width-32 network.
+
+## Times on an idle machine
+
+Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xeon, one core busy. **The frontier's earlier times hold up: all are within 8.5% of these.** Players took turns in short slices, in reverse order every other round, for 20 rounds. ± is over slices, so for the searching players it includes how much races differ. [Summary](results/timing/frontier-idle.csv), [every slice](results/timing/slices.csv).
+
+| player | µs a move, idle | listed before | ratio |
+|---|---:|---:|---:|
+| 27K network, greedy | 47.3 ± 0.3 | 44 | 1.07 |
+| 27K network, best 3 | 140.6 ± 0.5 | 136 | 1.03 |
+| 27K network, adaptive 0.004 | 658 ± 9 | 644 | 1.02 |
+| 27K network, 5/3 | 1,735 ± 10 | 1,645 | 1.05 |
+| student, greedy | 43.5 ± 0.3 | 44.4 | 0.98 |
+| student, best 3 | 135.8 ± 0.8 | 138 | 0.98 |
+| student, adaptive 0.004 | 496 ± 9 | 458 | 1.08 |
+| student, 5/3 | 1,758 ± 12 | 1,626 | 1.08 |
+| student, adaptive 0.001, three ahead | 1,826 ± 38 | 1,720 | 1.06 |
+| student, adaptive 0.002, three ahead | 1,125 ± 21 | | |
+| student, adaptive 0.01, three ahead | 459 ± 8 | | |
+| student, adaptive 0.02, three ahead | 297 ± 6 | | |
+| student, adaptive 0.1, three ahead | 100 ± 1 | | |
+
+- Greedy and best 3 had 640 races each (the 27K network greedy 1,280), the others 80. The adaptive players' races differ, so theirs are the least certain.
+- The student is timed in its own build (`DELTA=2`). Played through the generator's code (`student.h`) it is 2 to 4% faster and scores the same in all but 2 of 1,520 races.
+- The student's own two-ahead table, same races and method: 85 µs at price 0.1, 99 at 0.06, 154 at 0.03, 197 at 0.02, 315 at 0.01, 499 at 0.004 and 647 ± 11 at 0.002 ([CSV](results/timing/student-two-ahead-dial.csv)). Other jobs were paused for these.
+- **[`results/frontier.csv`](results/frontier.csv) uses these times from 22 December, 07:10 UTC,** all nine switched at once. The old ones are in the summary CSV. No verdict of [`tools/frontier.py`](tools/frontier.py) changes, whether the student's five players are tested together against the 27K network or each player against the other eight.
+- **From now on, time a new player on an idle machine,** or beside a listed player with the ratio applied.
+
+**Four trainers at once are worth it.** One to four copies of the one-phase trainer continued the same saved state, 20 seconds a step, 1-2-3-4-4-3-2-1 twice:
+
+| copies | updates a second, all copies | against one copy |
+|---:|---|---:|
+| 1 | 2.24, 2.25, 2.32, 2.26 | 1 |
+| 2 | 3.69, 4.60, 4.62, 4.20 | 1.89 |
+| 3 | 5.23, 4.99, 6.69, 6.74 | 2.61 |
+| 4 | 5.99, 8.59, 8.52, 8.07 | 3.43 |
+
+The last column compares means. The slowest four-copy step was followed directly by the fastest, so the spread is drift. One machine, five minutes. [Every step](results/timing/copies.csv).
 
 ## Pruning the search's replies
 
@@ -969,6 +1072,27 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
 - It started from the generator's values, so this is not a from-scratch result.
 
+#### Horizon 500 for long play
+
+**Continuing the student at horizon 500 makes it much better over 10,000 pieces, at a small cost over 340.** Two seeds continued from the first seed's constant-rate state at 14,596 updates with `CAP=500 CLOCK=340`, so the clock inputs kept their old scale, and with the 64 streams' clocks spread over 1–500. Rate 0.0001, and 1,000 further updates of decay for each copy scored. Every copy is listed; none was picked. 340 pieces: blocks 0–3 (1,024 races). 10,000 pieces: block 0 (256 races), all planning 500 pieces ahead. Changes are paired with the first row; ± is race luck only. [Every race](results/student-horizon-500.csv).
+
+| Horizon | Seed | Updates | 340 pieces | Change | 10,000 pieces | Change | Topped out in 10,000 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 340 | 1 | 14,596 | 27,523 |  | 599,419 |  | 55% |
+| 340 | 1 | 21,148 | 27,437 | −86 ± 176 | 392,376 | −207,043 ± 22,562 | 73% |
+| 340 | 1 | 27,420 | 27,524 | +1 ± 183 | 395,537 | −203,881 ± 23,611 | 75% |
+| 340 | 2 | 14,596 | 27,134 | −389 ± 179 | 461,175 | −138,243 ± 23,582 | 68% |
+| 340 | 2 | 21,148 | 27,473 | −50 ± 173 | 576,265 | −23,154 ± 21,884 | 46% |
+| 500 | 1 | 20,596 | 27,098 | −425 ± 180 | 679,808 | +80,389 ± 22,238 | 45% |
+| 500 | 1 | 26,596 | 27,334 | −190 ± 184 | 641,151 | +41,732 ± 22,896 | 54% |
+| 500 | 2 | 20,596 | 27,264 | −259 ± 169 | 664,326 | +64,908 ± 24,528 | 40% |
+
+- All three horizon-500 copies beat all five horizon-340 copies over 10,000 pieces. The averages are 662,000 and 485,000.
+- **Long-race strength varies a lot between copies that look alike at 340 pieces.** The first seed lost a third of its 10,000-piece score between 14,596 and 21,148 updates while its 340-piece score hardly moved. Judge long play directly, on more than one copy.
+- Part of the gap may be the start: both horizon-500 seeds began from the training state behind the best long-playing horizon-340 copy. They did improve on it, where the same run continued at horizon 340 got much worse.
+- At 340 pieces they average 186 below the horizon-340 copies, so horizon 340 remains the choice for those races.
+- Over 1,000 pieces no horizon-500 copy is clearly different from the reference.
+
 ### Rows and columns from random weights in one phase
 
 The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one, two and four hours it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
@@ -1032,8 +1156,10 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 | plausible mistakes, 1 in 25 | 101 | 22,614 | −1,719 ± 139 | 25.8% | 64,457 | −5,325 ± 597 | 34.6% |
 | plausible mistakes, 1 in 25 | 102 | 15,642 | −9,240 ± 143 | 44.8% | 24,308 | −46,862 ± 726 | 81.8% |
 | own best (control), 1 in 25 | 101 | 24,409 | +75 ± 149 | 27.7% | 68,384 | −1,398 ± 674 | 37.6% |
+| own best (control), 1 in 25 | 102 | 24,514 | −368 ± 136 | 23.4% | 70,252 | −918 ± 671 | 30.6% |
+| own best (control), 1 in 25 | 103 | 24,332 | −493 ± 141 | 27.3% | 69,729 | −2,279 ± 658 | 33.7% |
 
-- **The bad boards do the harm, not the mechanism.** The control is level with `WEAK=0` at 340 pieces. It is about two standard errors behind at 1,000, on one seed; two more are running.
+- **The bad boards do most of the harm; the mechanism does a little.** Over three seeds the control averages 262 ± 172 behind `WEAK=0` at 340 pieces and 1,532 ± 399 behind at 1,000 (± over seeds), and is behind on all three at 1,000. At the same rate the spoiled boards cost 1,719 and more at 340, and 5,325 and more at 1,000. Seed 103 without weak play scores 24,825 and 72,008.
 - **Seed 102 at 1 in 25 fell apart late in its decay.** Its training score dropped from about 5,200 to 4,050 points per 100 pieces over the last 1,000 updates. Before the decay it was 2,354 ± 143 behind at 340 pieces, so it trailed either way.
 - No target depends on what a spoiled board became: `tests/spoil.c` on `weak-play` checks this to the bit and catches a deliberate leak.
 - Why training on bad boards also weakens ordinary play is unknown.

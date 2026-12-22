@@ -205,7 +205,7 @@ static double worst(const Board *b,int look,int *which){ // the highest risk one
  }
  return high;
 }
-static void adversary(char **a){
+static void worstPieces(char **a){
  openNet(a[2]);int games=atoi(a[3]),look=atoi(a[5]),limit=atoi(a[6]),search=searchOptions();ENDLESS(rng,atoi(a[4]));Board b={0},o;
  for(int g=0;g<games;g++){
   for(int i=0;i<500;i++){greedy(&b,nextLongPiece(&rng),&o);if(o.finished)o=(Board){0};b=o;}
@@ -277,7 +277,7 @@ int main(int argc,char **argv){
  else if(argc==7&&!strcmp(argv[1],"spells"))levels(argv,1);
  else if(argc==7&&!strcmp(argv[1],"replay"))replay(argv);
  else if(argc==8&&!strcmp(argv[1],"blame"))blame(argv);
- else if(argc==7&&!strcmp(argv[1],"adversary"))adversary(argv);
+ else if(argc==7&&!strcmp(argv[1],"adversary"))worstPieces(argv);
  else if(argc==5&&!strcmp(argv[1],"calibrate"))calibrate(argv);
  else if(argc==7&&!strcmp(argv[1],"near"))near_(argv);
  else if(argc==4&&!strcmp(argv[1],"trainer"))trainerBoards(argv);

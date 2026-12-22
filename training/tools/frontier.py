@@ -10,7 +10,8 @@ most that times have varied between runs, or 1.1 if it was timed side by side
 with an old player, on the same machine at the same load. A point counts as new
 when it leads by two standard errors both ways. (A faster player that scores
 lower than every old one also extends the frontier, but this doesn't test it.) Only confirmed races (blocks 100-115) belong
-here. To add a player, append it with status "new"; once it is reported, make it
+here. Times are from an idle machine (results/timing), or taken beside a listed
+player with the ratio applied. To add a player, append it with status "new"; once it is reported, make it
 "base".
 """
 import csv, math, statistics as st, sys

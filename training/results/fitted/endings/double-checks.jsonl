@@ -1,0 +1,24 @@
+{"n": 4, "boards": 934, "fitted_predicts": 399.9, "fitted_scores": 410.1, "fitted_gap": -10.1, "fitted_gap_se": 4.2, "student_predicts": 377.7, "student_scores": 370.6, "student_gap": 7.1, "student_gap_se": 4.5}
+{"n": 4, "ending": "student", "change": 0.0, "se": 0.0, "topped": 0.123}
+{"n": 4, "ending": "fitted", "change": 27.5, "se": 4.3, "topped": 0.1016}
+{"n": 4, "ending": "student+search", "change": 14.2, "se": 3.8, "topped": 0.1172}
+{"n": 4, "ending": "fitted+search", "change": 31.8, "se": 4.4, "topped": 0.1006}
+{"n": 4, "fitted_minus_student_under_search": 17.5, "se": 2.9}
+{"n": 8, "boards": 951, "fitted_predicts": 794.1, "fitted_scores": 786.6, "fitted_gap": 7.6, "fitted_gap_se": 5.1, "student_predicts": 738.5, "student_scores": 732.9, "student_gap": 5.6, "student_gap_se": 5.7}
+{"n": 8, "ending": "student", "change": 0.0, "se": 0.0, "topped": 0.123}
+{"n": 8, "ending": "fitted", "change": 52.8, "se": 7.6, "topped": 0.0908}
+{"n": 8, "ending": "student+search", "change": 34.1, "se": 6.9, "topped": 0.1104}
+{"n": 8, "ending": "fitted+search", "change": 70.4, "se": 7.8, "topped": 0.0859}
+{"n": 8, "fitted_minus_student_under_search": 36.3, "se": 6.0}
+{"n": 12, "boards": 957, "fitted_predicts": 1188.7, "fitted_scores": 1194.3, "fitted_gap": -5.7, "fitted_gap_se": 6.1, "student_predicts": 1101.9, "student_scores": 1102.3, "student_gap": -0.3, "student_gap_se": 6.6}
+{"n": 12, "ending": "student", "change": 0.0, "se": 0.0, "topped": 0.123}
+{"n": 12, "ending": "fitted", "change": 82.8, "se": 11.3, "topped": 0.0938}
+{"n": 12, "ending": "student+search", "change": 52.0, "se": 10.1, "topped": 0.0996}
+{"n": 12, "ending": "fitted+search", "change": 100.7, "se": 11.0, "topped": 0.0811}
+{"n": 12, "fitted_minus_student_under_search": 48.7, "se": 9.6}
+{"n": 20, "boards": 477, "fitted_predicts": 1917.6, "fitted_scores": 1903.8, "fitted_gap": 13.8, "fitted_gap_se": 10.5, "student_predicts": 1768.5, "student_scores": 1807.1, "student_gap": -38.7, "student_gap_se": 11.0}
+{"n": 20, "ending": "student", "change": 0.0, "se": 0.0, "topped": 0.1348}
+{"n": 20, "ending": "fitted", "change": 91.2, "se": 25.2, "topped": 0.0977}
+{"n": 20, "ending": "student+search", "change": 107.1, "se": 22.3, "topped": 0.1113}
+{"n": 20, "ending": "fitted+search", "change": 160.4, "se": 25.7, "topped": 0.1016}
+{"n": 20, "fitted_minus_student_under_search": 53.2, "se": 21.7}

@@ -1041,6 +1041,15 @@ Fixed at 19:20 UTC on 22 December, before any label was made. The teacher is the
 - Averages over 3,000 updates, the falling-rate runs and longer self-play are reported beside it, and don't decide it.
 - Copies are compared with the original cohort for how alike they are: how often two choose the same move, and which side each keeps its well.
 
+### Does averaging still help with search? Fixed before any race, 22 December, 22:05 UTC
+
+- **Player:** the plain average of round 1's four copies, each carried on alone to 24,000 updates (averages over 1,000 updates). Without search it makes 22.26 Tetrises at 340 pieces against 21.78 for the mean copy.
+- **Search:** adaptive, up to three ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`, nothing refitted. Blocks 0–7, 2,048 races each.
+- **Two prices:** .001, and the price at which its time a move matches the previous record player's at .001, chosen by time alone, before looking at any score.
+- **Question 1, does the gain survive search?** The average at .001 minus the mean of its four copies, each raced alone at .001.
+- **Question 2, is it a better player for the time?** The average at the matched price against the previous record player at .001 and the taught network at .00115, on the same races.
+- **Measure:** Tetrises, with NES score beside it. A no to question 2 doesn't settle whether it's a better teacher.
+
 ## Averaging the student's weights
 
 **Averaging the two seeds' weights is worse than either, by about 2.4 points of max halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.

@@ -195,7 +195,9 @@ The error is the spread between the four seeds. For each arm, on the mean differ
 
 If both are level, B is the recipe. If only one is, that one is. Both means are reported whatever they say. With four seeds the error is likely to be about 0.3, so "level" will mean no loss was seen, not that there is none.
 
-**Arm A is unresolved: −0.32 ± 0.19 points of max on the NES score, over four seeds.** That is below −0.25, but less than twice its error below zero. In Tetrises a race, now the main measure, it is −0.13 ± 0.07, about 20.55 against 20.68. The rule asks for four more seeds.
+**Arm A is unresolved: −0.32 ± 0.19 points of max on the NES score, over four seeds.** That is below −0.25, but less than twice its error below zero. In Tetrises a race, now the main measure, it is −0.13 ± 0.07, about 20.55 against 20.68. The rule asks for four more seeds. **They won't be run, so arm A stays unresolved, not level.** Andrew has made Tetrises the score, and this recipe is paid for NES score. The same removals will be tested on a recipe paid for Tetrises only, with a new rule written first.
+
+**Arm B stops at two seeds, for the same reason,** so its rule can't be applied. Seeds 642556484 and 1103189712 were nearly finished and will be reported. The other two were never started.
 
 | Seed | NES score, of max | Against unchanged | Tetrises a race | Against unchanged | Topped out | Unchanged |
 |---|---:|---:|---:|---:|---:|---:|

@@ -14,6 +14,9 @@ the first stream. For src/live.c players the last 200 boards before each death a
 WIDTH, SPATIAL and DELTA set the network's shape. FLAGS adds build options, and must match those a network was trained with (START). A NAME=MODEL player comes from src/live.c. Rows are added to OUT.csv, so long
 runs at the real ceiling, 15, can be a separate call. Repeating a row replaces it.
 
+points_per_piece always uses the normal line scores. tetrises_per_life is Tetrises over deaths, which is what
+counts when only Tetrises score (FLAGS=-DTETRIS_ONLY=1), with the interval from the deaths.
+
 Deaths are taken as a Poisson count, so the 95% interval on pieces per life is exact for a steady death
 rate. With no deaths in N pieces the lower end is N/3.7 (two-sided), and there is no upper end.
 """
@@ -58,12 +61,21 @@ total = {}
 for (name, c, _, _), r in zip(jobs, done):
     t = total.setdefault((name, c), [0] * 8)
     for i, x in enumerate(r[3:11]): t[i] += float(x)
-rows = {(r['player'], r['ceiling']): r for r in csv.DictReader(out.open())} if out.exists() else {}
+def tetrises(r):                                  # fill in Tetrises for a row; older ones have only rounded shares
+    if not r.get('tetrises_per_piece'):
+        s = [float(r[f'{w}_pct']) / 100 for w in ('single', 'double', 'triple', 'tetris')]
+        lines = float(r['points_per_piece']) / (sum(x * y for x, y in zip(s, (40, 50, 100, 300))) or 1)
+        r['tetrises_per_piece'] = round(lines * s[3] / 4, 7)
+    t = float(r['tetrises_per_piece'])
+    for k, life in (('', 'pieces_per_life'), ('_low', 'life_low'), ('_high', 'life_high')): r['tetrises_per_life' + k] = round(t * float(r[life])) if r[life] else ''
+    return r
+rows = {(r['player'], r['ceiling']): tetrises(r) for r in csv.DictReader(out.open())} if out.exists() else {}
 for (name, c), (n, d, points, *clears, sec) in total.items():
     d = int(d); lines = sum(k * x for k, x in enumerate(clears, 1)) or 1
     rows[name, c] = dict(player=name, ceiling=c, pieces=int(n), deaths=d, pieces_per_life=round(n / d) if d else '',
-        life_low=round(n / solve(d, .025)), life_high=round(n / solve(d - 1, .975)) if d else '', points_per_piece=round(points / n, 3),
-        **{f'{w}_pct': round(100 * k * x / lines, 2) for k, (w, x) in enumerate(zip(('single', 'double', 'triple', 'tetris'), clears), 1)}, us_per_piece=round(1e6 * sec / n, 1))
+        life_low=round(n / solve(d, .025)), life_high=round(n / solve(d - 1, .975)) if d else '', points_per_piece=round(sum(a * b for a, b in zip((40, 100, 300, 1200), clears)) / n, 3),
+        **{f'{w}_pct': round(100 * k * x / lines, 2) for k, (w, x) in enumerate(zip(('single', 'double', 'triple', 'tetris'), clears), 1)}, us_per_piece=round(1e6 * sec / n, 1), tetrises_per_piece=round(clears[3] / n, 7))
+    tetrises(rows[name, c])
 with out.open('w', newline='') as f:
     w = csv.DictWriter(f, next(iter(rows.values())).keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows.values())
 for k in total: print(*rows[k].values())

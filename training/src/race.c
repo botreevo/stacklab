@@ -230,9 +230,11 @@ int main(int argc,char **argv){
  // TIMES=file records every move: pieces left, stack height, microseconds, points scored, and the board before it.
  FILE *times=getenv("TIMES")?fopen(getenv("TIMES"),"w"):0;
  if(times)fprintf(times,"block,race,left,piece,height,us,points,rows\n");
+ // RACES=32-63 plays only those races of each block, so a long run can be split and resumed.
+ int from=0,to=255;if(getenv("RACES"))assert(sscanf(getenv("RACES"),"%d-%d",&from,&to)==2&&from>=0&&to<256);
  long moves=0;clock_t start=clock();
  printf("block,race,points,topped,tetrises,lines,pieces\n");
- for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=0;i<256;i++){
+ for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H;
   for(;h>0&&!b.finished;h--){
    int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
@@ -248,7 +250,7 @@ int main(int argc,char **argv){
     fputc('\n',times);
    }
   }
-  printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-h);
+  printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-h);fflush(stdout);
  }
 #if ADAPTIVE
  fprintf(stderr,"%.2f %.2f %.2f looks/move at depths 1-3, ",(double)looks[0]/moves,(double)looks[1]/moves,(double)looks[2]/moves);

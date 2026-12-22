@@ -634,6 +634,27 @@ make $F DECAY=1000 CFLAGS="-DEXPECT=1 -DRATE=.0005f" BUILD=build-gd build-gd/tra
 build-g/train 642556484 7200 && build-gd/train --resume state.bin 8200 && build-g/race 0 31 model-8200.bin > races.csv
 ```
 
+## Starting self-play from weakened play
+
+Andrew's idea: spoil the live boards now and then with weak moves, never train on those moves, and let self-play carry on from there. **With uniformly random landings it hurts, more the oftener it happens, and the gap grows with training.** Width 32, `CAP=340`, seven-piece targets, from random weights. About once every n decisions a board took one to three random non-fatal landings (`WEAK=n` on the `weak-play` branch). Two paired seeds, equal training time on one core, then 3,000 updates of decay. [All scores](results/weak-play-w32.csv).
+
+Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3 (1,024 races), after 30 minutes. Change against no weak play ± race luck.
+
+| Spoiled | Seed | 340 pieces | Change | Topped out | 1,000 pieces | Change | Topped out |
+|---|---|---:|---:|---:|---:|---:|---:|
+| never | 101 | 24,333 |  | 27.3% | 69,782 |  | 34.5% |
+| never | 102 | 24,882 |  | 25.7% | 71,170 |  | 33.1% |
+| 1 in 100 | 101 | 22,367 | −1,966 ± 143 | 32.1% | 63,250 | −6,532 ± 653 | 40.3% |
+| 1 in 100 | 102 | 22,645 | −2,237 ± 145 | 40.8% | 64,018 | −7,151 ± 682 | 45.9% |
+| 1 in 25 | 101 | 20,698 | −3,635 ± 137 | 21.7% | 58,523 | −11,259 ± 630 | 31.9% |
+| 1 in 25 | 102 | 21,645 | −3,237 ± 143 | 27.6% | 58,173 | −12,997 ± 690 | 37.1% |
+
+- After 10 minutes the losses at 340 pieces were 908 and 343 at 1 in 100, and 1,919 and 1,717 at 1 in 25.
+- **No dependable gain in safety** over 1,000 pieces: top-outs rose on both seeds at 1 in 100, and moved in opposite directions at 1 in 25.
+- **It isn't better on spoiled boards either.** From 1,024 boards spoiled the same way, made by another network ([every game](results/weak-play-spoiled-boards.csv)), the 30-minute networks still lose to `WEAK=0` over 340 pieces: 1,879 ± 248 and 1,830 ± 257 at 1 in 100, 3,432 ± 239 and 2,913 ± 255 at 1 in 25. In the first 50 pieces the four differences are within two standard errors of zero (−61 to +72). So it isn't trading normal play for recovery. Whether the cause is noisier targets, fewer useful decisions or something else is untested.
+- In training, top-outs per 1,000 decisions were 1.1, 3.1 and 11.5, and the average stack height 9.5, 10.0 and 10.9.
+- A gentler version, whose weak moves are plausible mistakes (`SOFT=1`), is running.
+
 ## Learning-rate decay
 
 Eight width-16 horizon-100 networks were trained for 16,000 updates, then each was continued several ways from the same saved state. Frozen networks, blocks 0–3 (80,000 continuous pieces and 1,024 races each), the same streams for every network. ± is the standard error over seeds. [Per-block data](results/decay-w16.csv).

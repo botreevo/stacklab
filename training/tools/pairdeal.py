@@ -5,7 +5,7 @@ usage: python3 tools/pairdeal.py OUT.csv PLAYERS.txt A@BUDGET:B@BUDGET ...
 PLAYERS.txt as in tools/moderace.py. JUDGE_LIB, JUDGE, BUDGET_RULE as there. GAMES (2048) of 340 pieces, WORKERS (4) at once.
   independent  A's game n against B's game n + 1, dealt by `race`: nothing shared
   race         the same exponentials for both, each at their own odds
-  matched      the same piece as often as can be, so B's game is dealt from A's
+  matched      the same piece as often as can be, so B's game is dealt from A's: only with WAYS=race,matched
 same is how often the piece is the same while both still play, and after it the same by stretch of the game. ceiling is the most it could be
 at the odds they had, on the boards they met. se is the standard error of 1,000 games. drawn is games still level after the tie-break,
 the earlier last Tetris; level_tetrises those with equal Tetrises."""
@@ -38,7 +38,7 @@ def row(match, way, x, y, same, shift=0):
     out.append(r); print(*r.values(), flush=True)
 for match in sys.argv[3:]:
     a, b = match.split(':')
-    for way in ('race', 'matched'):
+    for way in env.get('WAYS', 'race').split(','):
         x, y, same = {}, {}, [[0, 0, 0.] for _ in cuts[1:]]
         with ThreadPoolExecutor(W) as pool:
             for p, q, s in pool.map(part, [(a, b, f, way) for f in range(1, N + 1, PART)]):

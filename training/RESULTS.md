@@ -454,9 +454,9 @@ Each network's top placements by greedy value are revalued as the mean, over the
 
 ## Times on an idle machine
 
-Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xeon, one core busy. **The times on the frontier hold up: all are within 8.5% of these.** Players took turns in short slices, in reverse order every other round, for 20 rounds. ± is over slices, so for the searching players it includes how much races differ. [Summary](results/timing/frontier-idle.csv), [every slice](results/timing/slices.csv).
+Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xeon, one core busy. **The frontier's earlier times hold up: all are within 8.5% of these.** Players took turns in short slices, in reverse order every other round, for 20 rounds. ± is over slices, so for the searching players it includes how much races differ. [Summary](results/timing/frontier-idle.csv), [every slice](results/timing/slices.csv).
 
-| player | µs a move, idle | on the frontier | ratio |
+| player | µs a move, idle | listed before | ratio |
 |---|---:|---:|---:|
 | 27K network, greedy | 47.3 ± 0.3 | 44 | 1.07 |
 | 27K network, best 3 | 140.6 ± 0.5 | 136 | 1.03 |
@@ -475,7 +475,8 @@ Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xe
 - Greedy and best 3 had 640 races each (the 27K network greedy 1,280), the others 80. The adaptive players' races differ, so theirs are the least certain.
 - The student is timed in its own build (`DELTA=2`). Played through the generator's code (`student.h`) it is 2 to 4% faster and scores the same in all but 2 of 1,520 races.
 - The student's own two-ahead table, same races and method: 85 µs at price 0.1, 99 at 0.06, 154 at 0.03, 197 at 0.02, 315 at 0.01, 499 at 0.004 and 647 ± 11 at 0.002 ([CSV](results/timing/student-two-ahead-dial.csv)). Other jobs were paused for these.
-- `results/frontier.csv` is unchanged.
+- **[`results/frontier.csv`](results/frontier.csv) uses these times from 22 December, 07:12 UTC,** all nine switched at once. The old ones are in the summary CSV. No verdict of [`tools/frontier.py`](tools/frontier.py) changes, whether the student's five players are tested together against the 27K network or each player against the other eight.
+- **From now on, time a new player on an idle machine,** or beside a listed player with the ratio applied.
 
 **Four trainers at once are worth it.** One to four copies of the one-phase trainer continued the same saved state, 20 seconds a step, 1-2-3-4-4-3-2-1 twice:
 

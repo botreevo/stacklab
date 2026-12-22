@@ -1,0 +1,7 @@
+player,value_of_life,discount,start,direct_pieces,deaths,pieces_per_life,singles,doubles,triples,tetrises,share_of_cleared_lines_pct
+low V = 1,1,0.99,tetris-rc-50000-1,2000000,446,4484,186811,45124,8500,122905,61.9
+low V = 1000,1000,0.99,tetris-rc-50000-1,2000000,15,133333,212104,57785,8236,111855,56.0
+student-selfplay-14596 played endlessly,none,race clock,itself,300000,22,13636,24104,6916,1599,19243,64.3
+student-selfplay-rate5-14620 played endlessly,none,race clock,itself,300000,12,25000,25068,7404,1604,18786,62.7
+student-h500-seed1-20596 played endlessly,none,race clock,itself,300000,22,13636,25250,7252,1490,18871,63.1
+student-h500-seed2-20596 played endlessly,none,race clock,itself,300000,21,14285,25413,7038,1592,18864,63.0

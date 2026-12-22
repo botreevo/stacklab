@@ -241,23 +241,30 @@ EXPORT(resume) void resume(void){ // after writing to state()
  for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(game.color[i*10+j]){board.rows[i]|=1<<(9-j);board.cols[j]|=1u<<(19-i);}
 }
 EXPORT(begin) void begin(uint32_t seed){memset(&game,0,sizeof game);game.random=mix((uint64_t)seed*0x2545f4914f6cdd1dull+1);resume();}
+// Puts one piece where the player chooses, as move m. Returns 0 if that ended the game.
+static int turn(int m,int piece){
+ int searched;float risk;Board a;
+ int alive=choose(&board,piece,&a,&risk,&searched);
+ for(int c=0;c<4;c++){int i=a.row+cellY[a.slot][c];if(i>=0)game.color[i*10+a.col+cellX[a.slot][c]]=1+piece;}
+ for(int i=0;i<20;i++){
+  int full=1;for(int j=0;j<10;j++)full&=game.color[i*10+j]!=0;
+  if(full){for(int k=i*10+9;k>=10;k--)game.color[k]=game.color[k-10];memset(game.color,0,10);}
+ }
+ moves[m].slot=a.slot;moves[m].row=a.row;moves[m].col=a.col;moves[m].lines=a.lines;moves[m].flags=searched|!alive<<1;moves[m].risk=risk;
+ uint32_t bits;memcpy(&bits,&risk,4);
+ game.check=(game.check^(uint32_t)(a.slot<<16|(a.row+4)<<8|(a.col+4)))*16777619u;game.check=(game.check^bits)*16777619u;
+ board=a;return alive;
+}
 // Plays up to n pieces, stopping when the game ends. Returns how many; played() describes them.
 // Strength 0 deals ordinary random pieces and never asks the judge.
 EXPORT(play) int play(int n,double strength){
  if(n>Room)n=Room;
  for(int m=0;m<n;m++){
-  game.random+=0x9e3779b97f4a7c15ull;uint64_t luck=mix(game.random)>>32;int piece,searched;float risk;Board a;
+  game.random+=0x9e3779b97f4a7c15ull;uint64_t luck=mix(game.random)>>32;int piece;
   if(strength>0){rank(&board,ranks);piece=deal(ranks,strength,luck/4294967296.);}else piece=luck*7>>32;
-  int alive=choose(&board,piece,&a,&risk,&searched);
-  for(int c=0;c<4;c++){int i=a.row+cellY[a.slot][c];if(i>=0)game.color[i*10+a.col+cellX[a.slot][c]]=1+piece;}
-  for(int i=0;i<20;i++){
-   int full=1;for(int j=0;j<10;j++)full&=game.color[i*10+j]!=0;
-   if(full){for(int k=i*10+9;k>=10;k--)game.color[k]=game.color[k-10];memset(game.color,0,10);}
-  }
-  moves[m].slot=a.slot;moves[m].row=a.row;moves[m].col=a.col;moves[m].lines=a.lines;moves[m].flags=searched|!alive<<1;moves[m].risk=risk;
-  uint32_t bits;memcpy(&bits,&risk,4);
-  game.check=(game.check^(uint32_t)(a.slot<<16|(a.row+4)<<8|(a.col+4)))*16777619u;game.check=(game.check^bits)*16777619u;
-  board=a;if(!alive)return m+1;
+  if(!turn(m,piece))return m+1;
  }
  return n;
 }
+// Plays one piece picked by a person. The random pieces wait where they were.
+EXPORT(playPicked) int playPicked(int piece){turn(0,piece);return 1;}

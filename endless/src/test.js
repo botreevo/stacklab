@@ -1,4 +1,4 @@
-// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial]
+// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick]
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],dir=path.join(__dirname,'..'),site=path.join(dir,'..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.bin':'application/octet-stream','.svg':'image/svg+xml','.woff':'font/woff'};
 (async()=>{
@@ -48,5 +48,19 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await p.click('#play');await p.waitForFunction(()=>!busy);s=await stored(p);assert.equal(s.done[.5].games,n,'the mixed game was counted');assert(s.past.some(x=>x.mixed));
   await p.reload();await ready(p);assert.equal(await p.evaluate(()=>strength),.99);console.log('at .5:',JSON.stringify(s.done[.5]),'at .99:',JSON.stringify(s.done[.99]));assert.deepEqual(p.errors,[]);
   const q=await p.context().newPage();q.errors=[];watch(q);await q.setViewportSize({width:390,height:844});await q.goto(root);await q.screenshot({path:out+'/live-index.png'});await q.click('.choice');await ready(q);assert.deepEqual(q.errors,[]);console.log('dial ok')};
- const only=process.argv[3];if(only){await({wide,phone,dial})[only]();await b.close();return server.close()}
- await dial();await wide();await phone();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});
+ // You pick: the network places the pieces tapped, in order, and the game stays out of the tally.
+ const pick=async()=>{
+  const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true}),idle=()=>p.waitForFunction(()=>!busy&&!wanted.length),tap=k=>p.tap(`#picker button:nth-child(${k+1})`);
+  await p.tap('#flat');await p.waitForTimeout(1200);await p.tap('#pick');await idle();const from=await p.evaluate(()=>({n:game.pieces,random,board:Array.from(board).join('')}));
+  assert(await p.evaluate(()=>document.querySelector('#picker').getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth),'the pieces are off the first screen');
+  await tap(0);await idle();assert.equal(await count(p),from.n+1);assert.equal(await p.evaluate(()=>last.slot>>2),0);assert.equal(await p.evaluate(()=>random),from.random,'the random pieces moved on');
+  for(const k of[5,4])await tap(k);await p.waitForFunction(()=>falling&&falling.phase>.35);await shot(p,'pick');await idle();assert.equal(await count(p),from.n+3);await shot(p,'pick-after');
+  // the same picks from the same board, asked of the player directly
+  new Uint8Array(w.memory.buffer,w.state()+8,200).set(Uint8Array.from(from.board,Number));w.resume();for(const k of[0,5,4])w.playPicked(k);assert.equal(await p.evaluate(()=>Array.from(board).join('')),Array.from(new Uint8Array(w.memory.buffer,w.state()+8,200)).join(''));
+  let s=await stored(p);assert(s.game.mixed&&s.game.picked);await p.reload();await ready(p);assert.equal(await count(p),from.n+3);
+  // only S and Z must kill it, and the next pick starts a new game
+  await p.tap('#pick');const n=await p.evaluate(async()=>{const was=game.pieces;for(let i=0;!over&&i<3000;i++){if(wanted.length<9)pick(4+i%2);if(falling)falling.phase=1;await frame()}while(busy)await frame();return game.pieces-was});assert(await p.evaluate(()=>over),'S and Z never killed it');await shot(p,'pick-over');
+  s=await stored(p);assert.deepEqual(s.done,{});assert.equal(s.past.length,1);await tap(1);await idle();assert.equal(await count(p),1);
+  await p.tap('#play');await p.waitForTimeout(900);assert(await p.evaluate(()=>playing&&!picking&&game.pieces>1&&document.querySelector('#picker').hidden));assert.deepEqual(p.errors,[]);console.log('pick ok, S and Z lasted about',n)};
+ const only=process.argv[3];if(only){await({wide,phone,dial,pick})[only]();await b.close();return server.close()}
+ await dial();await wide();await phone();await pick();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});

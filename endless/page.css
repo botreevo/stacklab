@@ -1,7 +1,13 @@
 h1{margin:0 2px 4px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:center}
 .boardcol{display:flex;flex-direction:column;align-items:center;width:min(100%,360px);min-width:0;gap:7px}
-.boardcol .actions{margin:1px 0 5px}
+.boardcol .actions{margin:1px 0 5px;width:min(100%,360px);gap:8px}
+.boardcol .actions button{padding:0 4px;letter-spacing:.03em}
+.boardcol .actions #step{flex:.6}
+.picker{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;margin-bottom:5px}
+.picker button{padding:0 3px;min-height:48px;display:grid;place-items:center;box-shadow:0 3px var(--shade)}
+.picker canvas{width:100%;max-width:44px}
+#change{text-align:center;min-height:1.45em}
 #board{height:min(max(240px,100svh - 292px),160vw - 72px,505px);width:auto;aspect-ratio:10/16}
 .panel{width:100%;max-width:26rem;min-width:0;display:flex;flex-direction:column;gap:14px}
 #problem{color:var(--awful);font-weight:600;margin:0 2px 8px}
@@ -34,9 +40,11 @@ thead th,tbody th{color:var(--muted);font-size:.88rem}
 .about{display:grid;gap:10px;font-size:.9rem}
 .about h2{margin:0}
 .keys{display:none}
+.picking #board{height:min(max(240px,100svh - 382px),160vw - 72px,505px)}
 @media (min-width:760px){
  .layout{grid-template-columns:360px minmax(20rem,26rem);justify-content:center;align-items:start;gap:32px}
  #board{height:clamp(300px,100svh - 300px,560px)}
+ .picking #board{height:clamp(300px,100svh - 390px,560px)}
  h1{font-size:36px;margin:6px 2px 12px}
 }
 @media (pointer:fine){.keys{display:block}}

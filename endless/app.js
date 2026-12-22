@@ -21,6 +21,7 @@ const nothing=()=>({pieces:0,lines:0,quads:0,points:0,searched:0});
 // strength: what every piece so far was dealt at. mixed: the dial moved during the game, so it counts in no total.
 const fresh=seed=>({seed,strength,mixed:false,...nothing(),recent:[],whole:[],size:1,part:0,high:-99});
 let config,key,saving=false,game,board,random,last=null,done={},past=[],over=false,ranks=[4,4,4,4,4,4,4],strength=0;
+let picking=false,wanted=[],before=null; // the pieces tapped and not yet dealt, and the risk before the last one
 const none={games:0,longest:0,...nothing()},tally=()=>done[strength]||none;
 let playing=false,flat=false,speed=6,view='recent',falling=null,rateNow=0,busy=false;
 const worker=new Worker('worker.js');let answer=null,refuse=null;
@@ -31,6 +32,8 @@ function unpack(buffer){const v=new DataView(buffer),out=[];for(let i=0;i<v.byte
 // Takes in pieces that have now been shown. Only these are ever saved, so a reload replays the one it interrupted.
 function commit(r){
  if(!game.pieces)game.strength=r.strength;else if(game.strength!==r.strength)game.mixed=true;
+ if(r.picked)game.mixed=game.picked=true;
+ before=last&&!over?last.risk:null;
  for(const m of r.moves){
   game.pieces++;game.lines+=m.lines;game.quads+=m.lines===4;game.points+=WORTH[m.lines];game.searched+=m.searched;
   game.recent.push(Math.round(m.risk*100)/100+(m.lines===4?100:0));game.high=Math.max(game.high,m.risk);
@@ -43,7 +46,7 @@ function commit(r){
   if(!game.mixed){const d=done[game.strength]||(done[game.strength]={...none});d.games++;d.longest=Math.max(d.longest,game.pieces);for(const k in nothing())d[k]+=game[k]}
   save()}}
 const counts=()=>!over&&!game.mixed&&(game.strength===strength||!game.pieces),total=k=>tally()[k]+(counts()?game[k]:0);
-async function newGame(){game=fresh(crypto.getRandomValues(new Uint32Array(1))[0]);({color:board,random,ranks}=await ask({begin:game.seed}));over=false;last=falling=null;save()}
+async function newGame(){game=fresh(crypto.getRandomValues(new Uint32Array(1))[0]);({color:board,random,ranks}=await ask({begin:game.seed}));over=false;last=falling=before=null;save()}
 function save(){if(!saving)return;try{localStorage.setItem(key,JSON.stringify({game,board:Array.from(board).join(''),random,over,done,past,strength,speed:$('speed').value}))}catch{saving=false;tell('This browser won’t store the tally, so it will be lost when the page closes.')}}
 const tell=s=>{$('problem').textContent=s};
 // ---------------------------------------------------------------- drawing
@@ -92,9 +95,10 @@ function drawNumbers(){
   ['Score, % of maximum',ofMax(game.points,game.pieces),ofMax(total('points'),total('pieces'))],['Games topped out',over?'1':'0',fmt(tally().games)],['Longest game','',fmt(Math.max(tally().longest,counts()?game.pieces:0))]];
  $('rows').innerHTML=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
  $('allHead').textContent=strength?'All at '+strength:'All games';
- $('mixed').textContent=game.mixed?'The dial moved during this game, so it won’t count in any total.':game.pieces&&game.strength!==strength?'This game was dealt at '+game.strength+' so far. If it goes on at '+strength+', it won’t count in any total.':'';
- $('fresh').hidden=!game.mixed;
- $('past').textContent=`This game’s seed is ${game.seed}.`+(past.length?' Last to top out: '+past.slice(0,5).map(p=>`${fmt(p.pieces)} pieces (${p.mixed?'mixed, not counted':'at '+p.strength})`).join(', ')+'.':'')}
+ $('mixed').textContent=game.picked?'You picked pieces in this game, so it won’t count in any total.':game.mixed?'The dial moved during this game, so it won’t count in any total.':game.pieces&&game.strength!==strength?'This game was dealt at '+game.strength+' so far. If it goes on at '+strength+', it won’t count in any total.':'';
+ $('fresh').hidden=!game.mixed;$('pick').setAttribute('aria-pressed',picking);
+ $('change').textContent=over?'It topped out. Pick a piece to start another game.':before!=null&&last&&!falling?`Its risk went from ${chance(before)} to ${chance(last.risk)}.`:'Pick the piece it has to place next.';
+ $('past').textContent=`This game’s seed is ${game.seed}.`+(past.length?' Last to top out: '+past.slice(0,5).map(p=>`${fmt(p.pieces)} pieces (${p.mixed?'not counted':'at '+p.strength})`).join(', ')+'.':'')}
 // The odds of the piece after the one now falling.
 const bars=NAMES.split('').map((n,k)=>{const d=document.createElement('div'),b=document.createElement('div'),i=document.createElement('i'),t=document.createElement('span');b.className='bar';i.style.background=Blocks.css(Blocks.COLOURS[k]);b.append(i);d.append(b,Blocks.badge(k),t);$('odds').append(d);return[i,t]});
 function drawOdds(){const now=falling?falling.result.ranks:ranks;bars.forEach(([i,t],k)=>{const p=(1+strength*(now[k]-4)/3)/7,s=(100*p).toFixed(p<.0995?1:0)+'%';if(t.textContent!==s){t.textContent=s;i.style.height=p*7/2*100+'%'}})}
@@ -122,18 +126,37 @@ async function run(){
   }
  }catch(e){playing=false;tell(e.message)}
  busy=false;save();draw()}
-function toggle(){if(!game)return;playing=!playing;rateNow=0;if(playing)run();draw()}
+function toggle(){if(!game)return;setPicking(false);playing=!playing;rateNow=0;if(playing)run();draw()}
 function setDial(){strength=STRENGTHS[+$('dial').value];$('dialOut').textContent=strength||'off';
  $('dialNote').textContent=strength?`Another network judges which pieces would hurt this board most. The worst is dealt ${Number(((1+strength)/(1-strength)).toPrecision(3))} times as often as the best.`:'Off: every piece is equally likely, as in the real game. Turn it up to be dealt more of the pieces that hurt.';if(game)draw()}
+// You pick: each tap deals one piece, and the network finds out what it is only then.
+function setPicking(on){if(picking===on)return;picking=on;wanted=[];if(on)playing=flat=false;document.body.classList.toggle('picking',on);$('picker').hidden=$('change').hidden=!on;draw()}
+async function deal(){
+ if(busy)return;busy=true;
+ try{
+  while(picking&&wanted.length){
+   if(falling)commit(falling.result);
+   if(over)await newGame();
+   const b=board,r=await ask({pick:wanted.shift()});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;
+   falling={result:r,move:r.moves[0],way:route(b,r.moves[0]),phase:.001};let then=await frame();
+   while(falling.phase<1){draw();const t=await frame();falling.phase+=Math.min(.1,(t-then)/1000)*Math.max(2,Math.min(QUICK,wanted.length?QUICK:speed));then=t}
+   commit(r);if(over)wanted=[]; // so that a run of taps doesn't hurry past the end
+   draw()
+  }
+ }catch(e){tell(e.message)}
+ busy=false;save();draw();if(playing)run()}
+function pick(k){if(!picking||!game||wanted.length>=20)return;wanted.push(k);deal()}
 async function step(){if(busy||playing||!game)return;busy=true;try{if(falling)commit(falling.result);else if(over)await newGame();else commit(await get(1))}catch(e){tell(e.message)}busy=false;save();draw();if(playing)run()}
 function setSpeed(){speed=2*Math.pow(250,$('speed').value/100);speed=speed<10?Math.round(speed*2)/2:Math.round(speed);if(game)draw()}
-function goFlat(){if(!game)return;flat=!flat;rateNow=0;if(flat&&!playing)toggle();else draw()}
+function goFlat(){if(!game)return;setPicking(false);flat=!flat;rateNow=0;if(flat&&!playing)toggle();else draw()}
 const show=v=>{view=v;$('recent').setAttribute('aria-pressed',v==='recent');$('whole').setAttribute('aria-pressed',v==='whole');drawChart()};
-$('play').onclick=toggle;$('step').onclick=step;$('flat').onclick=goFlat;$('speed').oninput=setSpeed;$('dial').max=STRENGTHS.length-1;$('dial').oninput=setDial;$('recent').onclick=()=>show('recent');$('whole').onclick=()=>show('whole');
+$('play').onclick=toggle;$('step').onclick=step;$('pick').onclick=()=>setPicking(!picking);
+NAMES.split('').forEach((n,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Deal '+n);b.append(Blocks.badge(k));b.onclick=()=>pick(k);$('picker').append(b)});
+$('flat').onclick=goFlat;$('speed').oninput=setSpeed;$('dial').max=STRENGTHS.length-1;$('dial').oninput=setDial;$('recent').onclick=()=>show('recent');$('whole').onclick=()=>show('whole');
 async function restart(){playing=false;while(busy)await frame();busy=true;try{await newGame()}catch(e){tell(e.message)}busy=false;draw()}
 $('fresh').onclick=restart;$('reset').onclick=async()=>{if(!confirm('Clear every game counted in this browser?'))return;playing=false;while(busy)await frame();done={};past=[];await restart()};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,on=e.target;
- if(k===' '){if(on.tagName==='BUTTON')return;toggle()}else if(on.type==='range')return;else if(k==='ArrowRight')step();else if(k==='f'||k==='F')goFlat();
+ if(k===' '){if(on.tagName==='BUTTON')return;toggle()}else if(on.type==='range')return;else if(picking&&NAMES.includes(k.toUpperCase()))pick(NAMES.indexOf(k.toUpperCase()));else if(k==='ArrowRight')step();else if(k==='f'||k==='F')goFlat();
  else if((k==='ArrowUp'||k==='ArrowDown')&&!flat){$('speed').value=+$('speed').value+(k==='ArrowUp'?5:-5);setSpeed()}else return;e.preventDefault()});
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);addEventListener('resize',()=>draw());
 // ---------------------------------------------------------------- starting
@@ -143,6 +166,7 @@ function describe(){
   `<strong>How good it really is.</strong> On ordinary pieces it averaged ${big(m.perGame)} pieces a game, with ${m.tetrisRate}% of its lines cleared as Tetrises. That is from ${big(m.pieces)} pieces with ${m.toppedOut} top-outs, so the true average is probably between ${big(m.low)} and ${big(m.high)} pieces a game. Without that thinking, the same network averages ${(w.perGame/1e6).toFixed(2)} million (${(w.low/1e6).toFixed(2)} to ${(w.high/1e6).toFixed(2)} million). Your own tally will take many games to settle.`,
   `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers. Above the green dashed line it stops to think.`,
   `<strong>Unkind pieces.</strong> A second network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700.`,
+  `<strong>You pick.</strong> You can choose the pieces yourself, one at a time, and hand back to chance whenever you like. The network still finds out what each piece is only when it is dealt.`,
   `<strong>The maximum score</strong> is what clearing every line in a Tetris would earn: 120 points a piece.`,
   `Everything runs on your device. It stops while the tab is hidden, and flat out it uses one processor core and more battery.`];
  if(c)p.push(`<strong>Checked against the original.</strong> The program on this page made exactly the same moves as a native build of the same code over ${big(c.pieces)} pieces, ${fmt(c.searched)} of them after stopping to think, and over ${fmt(c.dialPieces)} more with the dial at ${c.dial}. The program that trained the network adds up its numbers in a different order. Asked about the same ${big(c.trainerPieces)} boards, it chose differently on ${fmt(c.differ)}. At ${c.dial} the original judge would have dealt a different piece on ${fmt(c.dealtDiffer)} of ${fmt(c.dealtPieces)} boards.`);
@@ -160,6 +184,6 @@ function describe(){
   if(!saving)tell('This demo is open in another tab, which is keeping the tally. Games here won’t be saved.');
   if(old&&old.board.length===200){game=old.game;done=old.done;past=old.past;over=old.over;$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));setDial();board=Uint8Array.from(old.board,Number);random=old.random;if(old.speed!=null){$('speed').value=old.speed;setSpeed()}({ranks}=await ask({restore:{color:board,random}}))}
   else await newGame();
-  for(const id of['play','step','flat','reset'])$(id).disabled=false;draw();
+  for(const id of['play','step','flat','pick','reset'])$(id).disabled=false;draw();
  }catch(e){tell('The player could not start: '+e.message+'. It needs a browser from about 2023 or later.')}
 })();

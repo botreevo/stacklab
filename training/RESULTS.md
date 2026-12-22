@@ -283,6 +283,33 @@ Means over each 1,000-update window, with the SD in brackets. [Per-seed data](re
 - Width 16 matches width 32 and width 64 at 68k, at 0.53× and 0.2× of their cost. Its seeds are the closest together.
 - Width 8 recovers from its mid-run dip and is still climbing, but it remains about 160 points below the other widths.
 
+## Seven-piece targets in long runs
+
+### Small band networks, width 32
+
+Runs 22 and 51 of the width-32 horizon-500 pool, continued from 30,000 updates with seven-piece targets (`EXPECT=1`) or plain ones for equal time, one core each. Every hour a copy is finished with about 7 minutes of learning-rate decay. 340-piece races, blocks 16–19, 1,024 paired races. ± covers race luck only: there are two networks. The runs are still going. [All checkpoints](results/seven-piece-w32.csv).
+
+| Network | Start | Plain, 1 h, decayed | Seven-piece, 1 h, decayed | Seven-piece, 2 h, decayed |
+|---|---:|---:|---:|---:|
+| Run 22 | 21,798 | 22,491 | 24,028 | 24,377 |
+| Run 51 | 21,481 | 22,600 | 24,049 | 24,646 |
+
+- After an hour, seven-piece targets lead plain ones by 1,537 ± 215 and 1,448 ± 216. An update costs 68 ms against 14 ms, so they win with about a fifth of the updates.
+- Most of the gain comes in the first 15 minutes. The second hour added 349 and 597 to the decayed copies.
+- **Compare decayed copies.** Decay adds about 1,800–2,100 points to the plain networks and up to about 450 to the seven-piece ones. Undecayed checkpoints made the gap look like 2,400–3,600.
+
+### The row-and-column student in self-play
+
+The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates. 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. Still running. [All checkpoints](results/student-selfplay.csv).
+
+| Learning rate | Updates | Constant rate | Decayed | Decayed, against the student | Decayed, against the generator |
+|---|---:|---:|---:|---:|---:|
+| 0.0001 | 8,508 | 26,794 | 26,918 | +662 ± 188 | −240 ± 175 |
+| 0.0005 | 8,420 | 26,259 | 26,863 | +608 ± 178 | −294 ± 169 |
+
+- Self-play improves the student at both rates. Neither has passed its teacher.
+- The rates look 535 points apart before decay and are level after it (54 ± 165).
+
 ## Learning-rate decay
 
 Eight width-16 horizon-100 networks were trained for 16,000 updates, then each was continued several ways from the same saved state. Frozen networks, blocks 0–3 (80,000 continuous pieces and 1,024 races each), the same streams for every network. ± is the standard error over seeds. [Per-block data](results/decay-w16.csv).

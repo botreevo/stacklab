@@ -1016,11 +1016,21 @@ Averages over 3,000 updates give 68.44 ± 0.08 for the copies and 68.29 for the 
 - **How alike they are.** Two copies choose the same move 89% of the time, against 92% as fitted and 85% for the original four turned to one side ([`src/agree.c`](src/agree.c), 20 races). So their own random starts and pieces are enough to make them differ.
 - [Every race](results/cohort/round1-races.csv.gz), [each network against its mirror image](results/cohort/orientation.csv).
 
-**With the best player's search, copy 1 is level with the best player:** 74.32 ± 0.19% of max against 74.28% for `onephase-2469936583-27800-avg1000` on the same 2,048 races (blocks 0–7), +0.04 ± 0.21. Its Tetris rate is 73.1% and it topped out in 4.2% of races. Search is adaptive at .001, up to three pieces ahead, with the best player's own table and pruner, neither refitted to the copy.
+**With search, all four copies are level with the previous record player.** 340 pieces, blocks 0–7, the same 2,048 races each; ± is race luck.
 
-- Copy 1 was named before racing, but it is one copy. Copies 2–4 are being raced the same way and the claim will rest on the mean of the four. The best player is the best of the three networks we have searched, on these same blocks.
-- It isn't a cheaper route: a copy costs about 50,000 updates in all, and the best player had 27,800.
-- [Every race](results/cohort/round1-search-races.csv).
+| | Tetrises | of 34 | over the previous record player | NES score, of max | Tetris rate | topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy 1 | 23.78 ± 0.07 | 69.9% | +0.03 ± 0.08 | 74.32% | 73.1% | 4.2% |
+| Copy 2 | 23.86 ± 0.07 | 70.2% | +0.12 ± 0.08 | 74.52% | 73.3% | 4.1% |
+| Copy 3 | 23.79 ± 0.07 | 70.0% | +0.04 ± 0.08 | 74.33% | 73.1% | 4.4% |
+| Copy 4 | 23.75 ± 0.07 | 69.9% | +0.00 ± 0.08 | 74.27% | 73.0% | 4.0% |
+| **Mean copy** | **23.80** | **70.0%** | **+0.05 ± 0.06** | **74.36%** | 73.1% | 4.2% |
+| Previous record player, `onephase-2469936583-27800-avg1000` | 23.75 ± 0.07 | 69.8% | | 74.28% | 73.0% | 3.5% |
+
+- **The gain is in repeatability.** Any of the four would do as well as the best of the three networks trained alone that have been searched, which were picked on these same blocks and spread over 72.4–74.3% (one at a different search setting). Four copies share one cohort, so another cohort could land elsewhere.
+- Search is adaptive at .001, up to three ahead, with the previous record player's table and pruner. Nothing was refitted.
+- It isn't a cheaper route: a copy costs about 50,000 updates in all, against 27,800.
+- [Every race](results/cohort/round1-search-races.csv.gz).
 
 ### Round 2, and its test: running
 

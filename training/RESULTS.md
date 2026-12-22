@@ -2546,6 +2546,28 @@ All these networks were trained for NES score, before Tetrises became the measur
 
 [Scores](results/size4000/search.csv), [every race](results/size4000/search-races.csv.gz).
 
+### 4,000 weights from a copy of a stronger network
+
+**Starting 4,161 weights as a copy of our strongest single network, then playing itself for 20,000 updates, shows no gain over random weights: 18.9 Tetrises over two copies, against 19.0 over eight networks from random weights.** The start matters more than anything done after it: two copies made the same way ended 2 Tetrises apart. 340 pieces, where the maximum is 34, no search, blocks 0–31, 8,192 races a network. Race luck is about ± 0.05 Tetrises.
+
+| Start | Rate of self-play | The copy itself | 4,000 updates † | 12,000 † | 20,000 | NES score, % |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy 1 | .0005 | 11.9 | 16.5 | 17.4 | 17.9 | 59.2 |
+| Copy 1 | .0015 | 11.9 | 15.9 | 17.2 | 16.7 | 56.4 |
+| Copy 2 | .0005 | 19.0 | 19.7 | 19.7 | **19.9** | 64.2 |
+| Copy 2 | .0015 | 19.0 | 18.5 | 19.2 | 19.2 | 62.3 |
+| Random weights, eight seeds at 40,000 updates | .0015 | | | | 19.0 (17.2–19.8) | 62.0 |
+
+† 4,096 races, blocks 0–15.
+
+- **A good copy is a quick way to a good network.** Copy 2 plays as well as the average network from random weights before any self-play, and within 4,000 updates it's level with the best of the eight. After that it gains only 0.2 in 16,000 updates, so this looks close to what this size can do with this training.
+- **A bad copy stays behind.** Copy 1 differs only in its random seed. It's still gaining slowly, but is more than a Tetris short of the average from random weights. So make several copies and race them before any self-play, which takes a minute each.
+- **From a copy, the lower rate is better,** by 1.2 and 0.7 Tetrises. At .0015, the best rate from random weights, copy 2 first loses half a Tetris.
+- **Not a settled comparison:** two copies against eight seeds, and 20,000 updates against 40,000. All six networks here keep a right well, like the network they copy.
+- The copies imitate `onephase-2469936583-54000-avg3000` (21.8 Tetrises): 80,000 steps on 1.28 million of its decisions. Self-play was paid for NES score, as declared before Tetrises became the measure, and is scored on the average over 1,000 updates.
+
+[Every checkpoint](results/size4000/copies.csv), [every race](results/size4000/copies-races.csv.gz), networks `results/size4000/copy*.bin`.
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)

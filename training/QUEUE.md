@@ -39,6 +39,7 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | 14 | Train more on difficult positions, with weights that keep ordinary decisions as important as before (Andrew's idea). Full, half and no correction side by side, at 340 pieces | Finer learning where the points are lost, without distorting the rest | Turbo12 | Turbo12's races with search |
 | 15 | Networks that play to win a 130-line game against an opponent in any state (Andrew, 22 December). First a predictor of the whole distribution of points still to come, useful for the app too. Then a win player, and example boards it plays differently ahead and behind | Andrew's priority after 340 pieces and Tetrises a life | Turbo1 | The 1,000-piece confirmation |
 | 16 | The cohort loop (Andrew's idea): train several networks from scratch, combine their values, distil one network, copy it back to a cohort, continue self-play, and repeat while it improves. Judged against one network given the same total computing. Symmetry is measured each round, not imposed | Stops a network getting stuck in the first way of playing it finds | Turbo7 | Started |
+| 17 | A dial that prices burned lines (Andrew: a cheap death alone can't reach a 100% Tetris rate). Each line cleared without a Tetris costs c, a top-out costs 1, Tetrises earn nothing. First two or three separate networks at fixed c, against today's players at the same Tetris rate | Reaches Tetris rates the present dial can't, up to never burning a line | Turbo10 | The present dial's first comparison, about 13:40 |
 
 ## Dropped
 

@@ -6,19 +6,19 @@ The primary metrics are points per piece and total points in a race of fixed len
 
 The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
 
-These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability.
+These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability. The Tetris rate is the share of all lines that went in Tetrises, pooled over the races, with standard errors of 0.1–0.2.
 
-| network | search | points | over generator, greedy | Tetrises | topped out | mean µs a move |
-|---|---|---:|---:|---:|---:|---:|
-| generator, run 1 | greedy | 27,050 ± 68 | | 20.64 | 9.2% | 44 |
-| generator, run 1 | best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 4.3% | 136 |
-| generator, run 1 | adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 3.5% | 644 |
-| generator, run 1 | best 5 then best 3, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 3.6% | 1,645 |
-| student | greedy | 27,447 ± 68 | +397 ± 86 | 21.05 | 12.4% | 44 * |
-| student | best 3, one piece ahead | 29,368 ± 56 | +2,318 ± 77 | 22.87 | 6.4% | 138 * |
-| student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 5.6% | 458 |
-| student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 5.7% | 1,626 |
-| student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 4.8% | 1,720 * |
+| network | search | points | over generator, greedy | Tetrises | Tetris rate | topped out | mean µs a move |
+|---|---|---:|---:|---:|---:|---:|---:|
+| generator, run 1 | greedy | 27,050 ± 68 | | 20.64 | 64.7% | 9.2% | 44 |
+| generator, run 1 | best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 69.5% | 4.3% | 136 |
+| generator, run 1 | adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 71.2% | 3.5% | 644 |
+| generator, run 1 | best 5 then best 3, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 71.5% | 3.6% | 1,645 |
+| student | greedy | 27,447 ± 68 | +397 ± 86 | 21.05 | 65.9% | 12.4% | 44 * |
+| student | best 3, one piece ahead | 29,368 ± 56 | +2,318 ± 77 | 22.87 | 70.6% | 6.4% | 138 * |
+| student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 72.2% | 5.6% | 458 |
+| student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 72.4% | 5.7% | 1,626 |
+| student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 72.6% | 4.8% | 1,720 * |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
 - **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, for about 6% more time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.

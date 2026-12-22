@@ -5,3 +5,5 @@ student-selfplay-14596 played endlessly,none,race clock,itself,300000,22,13636,2
 student-selfplay-rate5-14620 played endlessly,none,race clock,itself,300000,12,25000,25068,7404,1604,18786,62.7
 student-h500-seed1-20596 played endlessly,none,race clock,itself,300000,22,13636,25250,7252,1490,18871,63.1
 student-h500-seed2-20596 played endlessly,none,race clock,itself,300000,21,14285,25413,7038,1592,18864,63.0
+high V = 10,10,0.997,student-selfplay-14596,2000000,324,6172,165463,44146,6007,130997,65.8
+high V = 1000,1000,0.997,student-selfplay-14596,2000000,15,133333,195248,58630,6963,116601,58.3

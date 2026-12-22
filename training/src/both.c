@@ -65,22 +65,24 @@ enum {Last=H};
 #ifndef REBORN
 #define REBORN 0
 #endif
-static float reborn; // thousands of points, the price of the empty board's own risk taken off
+static float reborn[CAP+1+DIAL]; // for each setting of the dial, or at 1 without one: thousands of points, the price of the empty board's own risk taken off
 static void refresh(void){
 #if REBORN
- Board b={0};b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);float risk;
- reborn=bothAt(&base,&b,&s.target,&slow,&risk);reborn-=price*exp(risk)*.001;
+ for(int h=1;h<CAP+1+DIAL;h++){
+  Board b={0};b.horizon=h;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);float risk;
+  reborn[h]=bothAt(&base,&b,&s.target,&slow,&risk);reborn[h]-=PRICE_OF(&b)*exp(risk)*.001;
+ }
 #endif
 }
 static Pair pick(const Board *b,int piece,const Net *net,const Table *table,const Base *base,Board *out){
  Board c[MAXC];int n=choices(b,piece,c),best=-1;double top=-INFINITY,cost=PRICE_OF(b);Pair kept={0,0};
  for(int i=0;i<n;i++){
-  double r=c[i].score-b->score;Pair p={reborn,0};
+  double r=c[i].score-b->score;Pair p={reborn[b->horizon],0};
   if(!c[i].finished)p.points=bothAt(base,c+i,net,table,&p.risk);
   double v=r+1000.*p.points-cost*exp(p.risk);
   if(v>top){top=v;best=i;kept=p;kept.points+=r*.001f;}
  }
- if(best<0){*out=*b;out->finished=1;kept.points=reborn;return kept;}
+ if(best<0){*out=*b;out->finished=1;kept.points=reborn[b->horizon];return kept;}
  *out=c[best];return kept;
 }
 // As in live.c, SEARCH=k judges the k best landings again one piece ahead, by the average over the next piece

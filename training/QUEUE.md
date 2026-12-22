@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 05:30.
+Updated 22 Dec, 05:57.
 
 ## Running
 
@@ -10,7 +10,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Andrew's request: the student's adaptive dial at eight prices, for the whole range of time per move. Before it: three pieces ahead confirmed at 30,121 ± 52, and the average of student and 27K network led the student by 248 ± 67 greedy on fresh blocks, too little to fit a same-size network to | The same average in search, at .001 and .002 | times to come |
+| Turbo7 | Andrew's request: the student's adaptive dial at eight prices, for the whole range of time per move. Before it: three pieces ahead confirmed at 30,121 ± 52, and the average of student and 27K network led the student by 248 ± 67 greedy on fresh blocks, too little to fit a same-size network to | The same average in search, at .001 and .002 | dial about 06:50, then the average |
 | Turbo1 | Width-32 bands given the same work as rows and columns (108,184 updates, about 94 minutes at the old speed). Its machine now runs at half speed, so due about 06:25 | Time per move for each shape. Then rows only (`COLF=0`) against rows and columns, side by side, from scratch: 2 seeds each, then 2 more if it's close | about 09:15 for the first 2 seeds, 11:55 for all 4 |
 | Turbo2 | The one-phase recipe in the row-and-column shape, horizon 340: 2 seeds at a constant rate and the same 2 with a rate falling over the whole run, 4 hours, due about 08:00–08:30. Its machine restarted at 03:59 and now trains at half speed, so about 22,000 updates instead of 38,000 | A falling rate over 1 hour's worth of updates, 4 seeds | about 10:30 |
 | Turbo3 | Student continued at a horizon of 500: no gain at 340 or 1,000 pieces yet, about half the deaths in continuous play; next copy about 06:40, second seed started 05:26. The second student seed confirmed that self-play beats its teacher. Boards spoiled by weakened play hurt in every form; second seed about 06:05 | The second horizon-500 seed. Then see the waiting list | about 06:40 |

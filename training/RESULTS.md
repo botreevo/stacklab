@@ -110,6 +110,8 @@ make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DSEARCH=3" BUILD=build-prune b
 PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-gen11900.weights > races.csv
 ```
 
+> **Correction, 22 December.** Until this commit, generator searches (`SEARCH`, `REPLIES`) in `race.c` valued every board below the root as if at most 100 pieces were left, because the build's `CAP` (100 by default) also limited the generator. Greedy scores and Zen networks are not affected, nor is anything built with `CAP` of at least 340. The pruned and unpruned searches in the table above shared the fault, so they are comparable with each other, but they are being rerun. First reruns: pruned `SEARCH=3` to 80% scores 28,980 ± 171 against 29,002 (−22 ± 199, 512 races), and unpruned `SEARCH=3` changes by +378 ± 319 on block 0.
+
 ## The 325-piece benchmark, Zen against the generator network
 
 Greedy races of 325 pieces from empty on Zen's rules, blocks 0–3 (1,024 races, the same pieces for every player). ± is the standard error over races. Time is one core of a 2.1 GHz AVX-512 Xeon with four players running at once. [Per-race data](results/race-325.csv).

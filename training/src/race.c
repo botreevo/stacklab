@@ -5,8 +5,8 @@
 #ifndef RACE_H
 #define RACE_H 340
 #endif
-#ifndef PLAY_H // plan to the end of the race, or as far as the model was trained
-#if CAP<RACE_H
+#ifndef PLAY_H // plan to the end of the race, or as far as the model was trained. CAP says nothing about the generator.
+#if CAP<RACE_H && !GENERATOR
 #define PLAY_H CAP
 #else
 #define PLAY_H RACE_H

@@ -6,7 +6,7 @@ What the parallel training sessions are working towards, and the rules that keep
 
 1. **Best player at 340 pieces**, starting from an empty board. Andrew chose 340 as a rough equivalent of the older 130-line game, erring slightly short of its 346-piece average. Any training history is allowed.
 2. **The simplest from-scratch recipe that gets there.** Random weights, no imported boards, labels or weights, one command. Whatever wins under goal 1 is a target for this to reproduce. Every part has to earn its place: once a recipe works, remove its parts one at a time and drop any that make no measurable difference.
-3. **Good play at other lengths**, up to 10,000 pieces and eventually endless games. Second to 340. Andrew's open question: can a player be trained to survive longer than we can simulate, and if so, how many points can it score while staying that safe? Do Tetrises survive? Start with a player trained only to survive.
+3. **Good play at other lengths**, up to 10,000 pieces and eventually endless games. Second to 340. Andrew's open question: can a player be trained to survive longer than we can simulate, and if so, what is the highest average points per piece it can score while keeping that property? All singles is 16 points per piece, all Tetrises 120, and today's best about 90. Start with a player trained only to survive.
 
 ## Open question: network size
 
@@ -16,7 +16,7 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 
 - **Headline:** mean points in 340-piece races from empty, no preview, plotted against compute per move. Every network gets a greedy score (one evaluation per reachable landing). Contenders also get scores with search, at a few budgets.
 - **Compute** is single-core time per move on one named machine, with network evaluations per move alongside, since time also depends on how well each network's code is optimised. Compare a small network with search against a large one without at equal compute. Greedy scores alone favour large networks.
-- **Also report** 100- and 1,000-piece races, and continuous play (points per 100 and deaths per million). Run 10,000-piece races only for a new best player, with few games.
+- **Also report** 100- and 1,000-piece races, and continuous play (points per piece and deaths per million). Run 10,000-piece races only for a new best player, with few games.
 - **Streams:** blocks 0–31 are for development and for picking models. They have been used heavily, so a score there flatters whatever was picked on it. Blocks 100–115 are for confirming a player already chosen: do not pick anything on them.
 - **Always** compare frozen networks on the same streams, with paired differences and standard errors. Say how many seeds, and whether the player was picked from several. Training score is a poor guide.
 - A network trained to horizon H plans min(pieces left, H) ahead. State CAP, PLAY_H and RACE_H.
@@ -43,5 +43,6 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - Pull before pushing to `training`, and merge rather than force-push. Give each experiment its own section and files.
 - Commit code, tables and small models here. Raw runs and large checkpoints go in the private lab repo. Session disks are temporary, so push anything worth keeping as soon as a run ends.
 - Keep every long run attached to your session: start it, or a watcher that waits for it, as a background task. A run that is only detached stops when an idle session loses its machine. Save resumable state every few minutes, and push it to the lab repo at each checkpoint.
+- Quote scoring rates as points per piece, not per 100. Older tables can stay as they are.
 - Publish null results too, briefly.
 - Andrew wants to see results as charts. Push the CSV behind every result (learning curves, score against time per move, paired differences) with standard errors, so it can be plotted.

@@ -1,0 +1,96 @@
+/* A game of fixed difficulty: pieces dealt by tilt.h at strength s, ranked by one fixed judge whoever is playing.
+   Can short, hard games tell how a player would do in ordinary endless play?
+
+   mode JUDGE.so JUDGE.bin PLAYER STRENGTH SEED PIECES GAMES
+   PLAYER for KIND=0 is a both.c network (PRICE in the environment, SEARCH and SEARCH_ABOVE as in both.c), for KIND=1
+   a live.c one, for KIND=2 0 or 1 as in survive.c, and for KIND=3 a points network with CAP ahead on its clock.
+
+   A line for each game: strength,seed,game,pieces,tetrises,died, then for each stretch L three sums over its pieces:
+   w, w x tetrises, w x died. w is the chance of the last L pieces in the ordinary game over their chance here, so
+   total(w died) / total(w) estimates ordinary deaths a piece, and total(w tetrises) / total(w died) ordinary Tetrises
+   a life. In a game's first L pieces that is exact, as games start empty. Later it needs L to cover what matters.
+   STRENGTH 0 deals the ordinary stream of that seed, so it repeats `play`. */
+#ifndef KIND
+#define KIND 0
+#endif
+#if KIND==0
+#define TESTING
+#include "both.c"
+#undef TESTING
+#elif KIND==1
+#define TEST
+#include "live.c"
+#undef TEST
+#elif KIND==2
+#define TEST
+#include "survive.c"
+#undef TEST
+#else
+#define main unused_main
+#include "zen.c"
+#undef main
+#endif
+#include <dlfcn.h>
+#include "tilt.h"
+static const int LENGTHS[]={12,25,50,100,200,400};
+enum {Lengths=6,Longest=400};
+static int hand,search;
+static void openPlayer(const char *name){
+ initTables();hand=atoi(name);search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;
+#if KIND!=2
+ initBasis();FILE *f=fopen(name,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
+#endif
+#if KIND==0
+ price=atof(getenv("PRICE"));if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
+#else
+ assert(!search);
+#endif
+}
+static Board place(Board b,int piece){
+ Board a;
+#if KIND==0 || KIND==1
+ Base base;Cache c;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
+#endif
+#if KIND==0
+ if(search)pickAhead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
+#elif KIND==1
+ safest(&b,piece,&s.target,&slow,&base,&a);
+#elif KIND==2
+ int g[MAXC],r[MAXC],c[MAXC],h[10],n=placements(&b,piece,g,r,c,h);double top=-INFINITY;a.finished=1;
+ for(int k=0;k<n;k++){
+  Board x=after(&b,g[k],r[k],c[k]);if(x.finished)continue;
+  double v=judge(&b,&x,g[k],r[k],WEIGHTS[hand]);if(v>top){top=v;a=x;}
+ }
+#else
+ a=move(b,piece,CAP-1);
+#endif
+ return a;
+}
+int main(int argc,char **argv){
+ assert(argc==8);
+ void *lib=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());return 1;}
+ void (*open)(const char*)=(void(*)(const char*))dlsym(lib,"judgeOpen");
+ void (*risks)(const uint16_t*,double*)=(void(*)(const uint16_t*,double*))dlsym(lib,"judgeRisks");
+ open(argv[2]);openPlayer(argv[3]);
+ double strength=atof(argv[4]);int seed=atoi(argv[5]),games=atoi(argv[7]);long most=atol(argv[6]),total=0;
+ assert(strength>=0&&strength<1);
+ ENDLESS(rng,seed);Pieces dealer={(uint32_t)seed*2654435761u^0x7f4a7c15u};
+ for(int game=0;game<games&&total<most;game++){
+  Board b={0};long n=0,tetrises=0;int died=0;double sum[Lengths]={0},sums[Lengths][3]={{0}},past[Longest]={0};
+  while(!died&&total<most){
+   int piece;double ratio=0;
+   if(strength>0){double x[7],p[7];risks(b.rows,x);piece=dealTilted(x,strength,&dealer);tilted(x,strength,p);ratio=-log(7*p[piece]);}
+   else piece=endlessPiece(&rng);
+   Board a=place(b,piece);died=a.finished;int tetris=!died&&a.linesCleared==4;
+   for(int k=0;k<Lengths;k++){
+    sum[k]+=ratio-(n>=LENGTHS[k]?past[(n-LENGTHS[k])%Longest]:0);
+    double w=exp(sum[k]);sums[k][0]+=w;sums[k][1]+=w*tetris;sums[k][2]+=w*died;
+   }
+   past[n%Longest]=ratio;n++;total++;tetrises+=tetris;
+   b=a;b.linesCleared=b.score=b.tetrises=0;
+  }
+  printf("%g,%d,%d,%ld,%ld,%d",strength,seed,game,n,tetrises,died);
+  for(int k=0;k<Lengths;k++)printf(",%.6g,%.6g,%.6g",sums[k][0],sums[k][1],sums[k][2]);
+  putchar('\n');
+ }
+}

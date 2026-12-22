@@ -154,7 +154,7 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 - **The plain clock probably costs about 1.** The two seeds agree, but closer than luck between seeds usually allows, so the ±0.06 is too small to believe. The four-seed test of the survival output suggests an error nearer 0.5.
 - **Separate games get stuck.** The score in training nearly levels off by about 1,500 updates, on both seeds. By then the unchanged recipe is far ahead and still climbing.
 - **That loss was too big to take on trust, so the code was checked.** Targets stop at the end of a game. All boards start on the same clock, but by the end of the run the clocks were spread over the whole race. Deaths in training match deaths in the races.
-- **Only the end of the clock matters this much.** Going back to an empty board after topping out, while the clock runs on, cost 0.67 with the side taken off. Separate games also empty the board when the clock reaches 0. So carrying the same board on into the next countdown does most of the work. Why wasn't tested.
+- **The clock is what matters here, not the empty board after a death.** That change alone, with the clock running on, cost 0.67 with the side taken off. Separate games differ from it in two ways: the board is also emptied when the clock reaches 0, and the clock goes back to 340 after a death. Which of the two gets training stuck, and why, wasn't tested.
 - One separate-games run had no clear well until 7,200 updates, so `STEER` left it alone until then. It was right by itself.
 - [Every race](results/ablations/steered-races.csv).
 

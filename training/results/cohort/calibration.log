@@ -1,0 +1,8 @@
+network 1: slope 1.000 +- 0.021; real minus predicted, by pieces left: 1-5 -39, 5-10 +12, 10-20 -17, 20-40 +5, 40-80 +78, 80-160 +219, 160-240 +362, 240-340 +476
+network 2: slope 0.941 +- 0.020; real minus predicted, by pieces left: 1-5 +5, 5-10 +37, 10-20 +36, 20-40 +92, 40-80 +160, 80-160 +187, 160-240 +347, 240-340 +505
+network 3: slope 0.922 +- 0.020; real minus predicted, by pieces left: 1-5 +24, 5-10 +89, 10-20 +89, 20-40 +116, 40-80 +202, 80-160 +300, 160-240 +474, 240-340 +666
+network 4: slope 0.939 +- 0.021; real minus predicted, by pieces left: 1-5 +4, 5-10 +27, 10-20 +17, 20-40 +37, 40-80 +150, 80-160 +162, 160-240 +164, 240-340 +204
+network 1: slope 0.991 +- 0.019; real minus predicted, by pieces left: 1-5 +16, 5-10 +54, 10-20 +23, 20-40 +38, 40-80 +57, 80-160 +122, 160-240 +240, 240-340 +396
+network 2: slope 0.953 +- 0.018; real minus predicted, by pieces left: 1-5 +21, 5-10 +38, 10-20 +42, 20-40 +109, 40-80 +151, 80-160 +220, 160-240 +361, 240-340 +567
+network 3: slope 0.987 +- 0.019; real minus predicted, by pieces left: 1-5 +162, 5-10 +171, 10-20 +164, 20-40 +165, 40-80 +213, 80-160 +304, 160-240 +491, 240-340 +825
+network 4: slope 0.981 +- 0.019; real minus predicted, by pieces left: 1-5 +52, 5-10 +67, 10-20 +62, 20-40 +89, 40-80 +78, 80-160 +21, 160-240 -6, 240-340 -10

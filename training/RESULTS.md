@@ -718,9 +718,30 @@ The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.
 
-**Teacher.** Five ways to combine four networks are raced first, greedy, blocks 0–7: the plain average; each network's larger value over a board and its mirror image, then the average; the average with every network turned to the same well side; and the second with each network calibrated to real points, then averaged or the largest taken. The best on the one-hour cohort becomes its teacher.
+### Which way of combining plays best
 
-Chosen at 14:49 UTC: each network's larger value over both orientations, then the average. Calibrating first was level with it (+0.05 ± 0.17 after 1,536 of 2,048 races), and it's the simpler of the two.
+**Four networks combined play 1.9 points of max better than their average member, without search, if each may look at a board either way round. A plain average loses 0.7 to 2.2,** because one of the four keeps its well on the other side. The four-hour cohort's teacher scores 68.5%, against 67.9% for its best member and 67.5% for the best student on the same races.
+
+Greedy, blocks 0–7, 2,048 paired races each. The cohorts are the same four seeds after about one hour (8,200–8,600 updates) and about four (27,800). ± is race luck only; there is one cohort of each age.
+
+| Four networks combined by | One hour, of max | over the mean member | Topped out | Four hours, of max | over the mean member | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Mean member, alone | 65.2% | | 14.1% | 66.7% | | 15.4% |
+| Plain average | 64.6% | −0.65 ± 0.23 | 12.2% | 64.5% | −2.23 ± 0.23 | 16.5% |
+| **Each one's larger value of a board and its mirror image, then the average** | **67.1%** | +1.86 ± 0.22 | 11.5% | 68.5% | +1.79 ± 0.23 | 10.9% |
+| Left-well networks mirrored, then the average | 66.7% | +1.44 ± 0.23 | 12.2% | **68.6%** | +1.84 ± 0.22 | 12.1% |
+| Larger value, calibrated, then the average | 67.1% | +1.82 ± 0.22 | 10.0% | 68.5% | +1.74 ± 0.23 | 10.3% |
+| Larger value, calibrated, then the largest | 66.3% | +1.05 ± 0.24 | 10.0% | 68.0% | +1.22 ± 0.23 | 11.3% |
+
+- **One network on the other side is enough to spoil a plain average.** Three keep the well left, one right.
+- **Turning them all the same way does about as well for half the time.** It trails by 0.41 ± 0.22 at one hour and leads by 0.04 ± 0.19 at four.
+- **Calibrating changes nothing** (−0.04 ± 0.14 and −0.06 ± 0.13). The networks are close to right already: against the points really scored by the combined player, their slopes are 0.92 to 1.00. They expect up to 825 points too few early in a race, partly because the combined player is better than they are.
+- **Taking the largest is worse than averaging,** by 0.81 ± 0.28 and 0.58 ± 0.28, as expected: it follows whichever network is most hopeful.
+- [Every race](results/cohort/teachers.csv), [calibration](results/cohort/calibration.log), [`src/cohort.c`](src/cohort.c), [`tools/cohort.py`](tools/cohort.py). The ways to combine are flags in [`src/eval.c`](src/eval.c).
+
+### One round from the one-hour cohort: running
+
+The teacher was chosen at 14:49 UTC: each network's larger value over both orientations, then the average. Calibrating first was level with it, and it's the simpler of the two.
 
 **Fair test, fixed on 22 December before the teacher was chosen or any copy trained:**
 

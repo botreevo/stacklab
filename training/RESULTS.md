@@ -4,7 +4,9 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 ## Best player at 340 pieces, confirmed
 
-**The best player scores 74.36 ± 0.13% of the maximum (30,338 ± 55 points), with a Tetris rate of 73.2%.** It's a [from-scratch network kept as a running average](#averaged-from-scratch-networks-with-search), with adaptive search up to three pieces ahead, in about 1.8 ms a move. That is 0.53 ± 0.16 points of max above the student with the same search (73.83%), in the same time.
+**The best player scores 74.96 ± 0.13% of the maximum (30,584 ± 53 points), with a Tetris rate of 73.7%.** It's a normal-sized network [taught by the two 5x networks and then improved by self-play](#taught-by-the-two-5x-networks), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), with adaptive search up to three pieces ahead at price .00115. That is 0.60 ± 0.15 points of max above the previous best on the same races, in about the same time per move (1.03 ± 0.02 times). Confirmed on 22 December at 21:40 UTC. Results below written before then mean the previous best when they say "best player" or "record player".
+
+The previous best scores 74.36 ± 0.13% (30,338 ± 55 points), with a Tetris rate of 73.2%. It's a [from-scratch network kept as a running average](#averaged-from-scratch-networks-with-search), with the same search at price .001, in about 1.8 ms a move. That is 0.53 ± 0.16 points of max above the student with the same search (73.83%), in the same time.
 
 The row-and-column student averages **30,121 ± 52** points that way, or **29,836 ± 59** in about 0.5 ms looking two ahead. The [confirmed from-scratch network with a decayed finish](#the-first-confirmed-from-scratch-player) averages **30,049 ± 54**, 72 ± 62 below the student.
 
@@ -22,6 +24,7 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 72.4% | 5.7% | 1,626 |
 | student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 72.6% | 4.8% | 1,720 * |
 | averaged from-scratch | adaptive, price 0.001, up to three ahead | 30,338 ± 55 | +3,288 ± 76 | 23.80 | 73.2% | 4.3% | 1,710 † |
+| taught by the 5x pair, seed 1 | adaptive, price 0.00115, up to three ahead | 30,584 ± 53 | +3,535 ± 74 | 24.03 | 73.7% | 3.4% | about 1,760 ‡ |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
 - **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, for about 6% more time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
@@ -30,6 +33,7 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
 - † Timed beside the student's three-ahead player on one otherwise quiet core, six rounds: 1,887 µs against 1,896, scaled to the student's figure. Rounds ranged from 1,440 to 2,317, so the two could differ by 10% or so.
+- ‡ 1.03 ± 0.02 times the row above, timed beside it over 24 rounds. [Every race](results/confirmation-340-taught.csv).
 - Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The three marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). Three ahead was first timed over 30 races a round at 1,482, too low; over 80 races, two of each at once, it took 4,475 µs beside the student's 5/3 at 4,230 (1,626), which gives 1,720. [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
 
 ### The first confirmed from-scratch player
@@ -2642,7 +2646,7 @@ The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0
 
 ### Taught by the two 5x networks
 
-**A normal-sized network can hold what the two [larger ones](#five-times-the-arithmetic-from-random-weights) know. Fitted to their averaged values and then improved by self-play, it scores 69.9% of max without search, 1.88 ± 0.13 points above the record network and level with its teachers' 70.0%. With search, at the record player's time per move, it leads by 0.44 ± 0.19 on development races.** That last lead is 2.3 standard errors on heavily used blocks and hasn't been confirmed.
+**A normal-sized network can hold what the two [larger ones](#five-times-the-arithmetic-from-random-weights) know. Fitted to their averaged values and then improved by self-play, it scores 69.9% of max without search, 1.88 ± 0.13 points above the record network and level with its teachers' 70.0%. With search, at the record player's time per move, it leads by 0.60 ± 0.13 on 4,096 reserved races, a confirmation planned beforehand and run once.** Seed 1, named in advance for the title, is the new record player at 340 pieces.
 
 Each of two seeds of today's shape (51,898 weights) was fitted for 40,000 steps, 57 minutes on one core, to the [average of the two 5x networks](#the-two-5x-networks-averaged) (287,170 weights each). Then came 24,000 updates of self-play at .0001, about 3 hours. The network judged is the average over the last 3,000 updates, fixed beforehand. The bar, also set beforehand, was 0.4 points above the record network without search on both seeds.
 
@@ -2669,13 +2673,26 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 - Second test: seed 1 alone minus the record player. If that is also two standard errors above zero, seed 1 becomes the record player. Seed 2's score is reported but can't take the title.
 - Checked beforehand: the stored races have the same blocks and race numbers, the program to be used repeats 80 of 80 stored development races of the record player exactly, and neither network has been scored on these blocks.
 
+**Both tests passed.** Points of max, blocks 100–115, 4,096 paired races each, ± race luck:
+
+| Player | % of max | Points | Over the record player | Tetris rate | Topped out |
+|---|---:|---:|---:|---:|---:|
+| record player | 74.36 ± 0.13 | 30,338 | | 73.2% | 4.3% |
+| **seed 1** | **74.96 ± 0.13** | **30,584** | **+0.60 ± 0.15** | 73.7% | 3.4% |
+| seed 2 | 74.95 ± 0.12 | 30,579 | +0.59 ± 0.15 | 73.8% | 4.1% |
+| **mean of the two** | | | **+0.60 ± 0.13** | | |
+
+- **The gain is spread over the blocks:** 15 of 16 are ahead and one is level. The largest is +1.21.
+- These races weren't timed. Equal time rests on the 24 rounds in the table above.
+- Blocks 100–115 have now been used by several players at 340 pieces. Nothing was picked on them.
+
 - **It beats simply training the record network for longer** by 0.81 ± 0.10 at 24,000 updates without search, on the same races (+1.00 ± 0.12 and +0.63 ± 0.12). It may also keep some of its lead with search, where the continued network's was −0.07 ± 0.19.
 - **The same settings aren't the same time.** The adaptive search chooses to look further more often with these networks, so they took 18% longer at .001. The price .00115 was picked from timing alone, before any race at it.
 - **The rows with search aren't independent.** All use the same record-player races. Two of the eight blocks give most of the last row: +1.11 and +1.46, against about +0.16 for the other six.
 - **A longer fit starts higher:** 120,000 steps, 2 hours 25 minutes, scores 68.8%, 0.30 ± 0.15 above the 40,000-step fit (one seed). Self-play from it hasn't been tried.
 - Without search it looks flat from 18,000 updates on. Both networks keep a right well.
 - The whole cost includes the teachers: about 23 core-hours each.
-- [Summary](results/taught/summary.csv), [races without search](results/taught/races.csv), [races with search](results/taught/search-races.csv), [timing](results/taught/timing.csv), networks `models/taught/five-pair-*-24000-avg3000.bin`.
+- [Summary](results/taught/summary.csv), [races without search](results/taught/races.csv), [races with search](results/taught/search-races.csv), [timing](results/taught/timing.csv), [reserved races](results/confirmation-340-taught.csv), networks `models/taught/five-pair-*-24000-avg3000.bin`.
 
 ### Twice as long, and an average for a finish
 

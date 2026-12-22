@@ -1723,6 +1723,17 @@ After 2,400 + 1,000 updates the order was different, so short runs can't pick a 
 - The gap is too small for two seeds to say that 32 is worse. The time was measured with four jobs running, on different hours, so take the quarter as rough.
 - **16 boards collapse** by about update 130: on 4 of 4 seeds at rate 0.00025 and 3 of 4 at 0.0005. A board that tops out is replaced by a copy of another, and with 16 they all end up doomed. Starting from an empty board instead (`RESTART=1`) prevented it on 4 of 4 seeds through 400 updates. It was not trained further.
 
+### Decisions an update
+
+**1,000 beats 500 on both seeds.** 64 boards, 500 decisions an update for 14,400 + 2,000 updates, against 1,000 for 7,200 + 1,000. The decisions, the optimiser steps of 100 boards, the rate (0.0005) and the target network's movement per decision (`FOLLOW=.0513167`) are the same in total.
+
+| seed | 1,000 decisions | 500, against it | seconds, 1,000 | seconds, 500 |
+|---|---:|---:|---:|---:|
+| 642556484 | 65.2% (26,585) | −0.46 ± 0.16 | 4,331 | 4,810 |
+| 1103189712 | 65.6% (26,749) | −0.99 ± 0.15 | 4,359 | 4,799 |
+
+Two things differ, and this doesn't separate them: how fresh the decisions are, and how far the trace reaches. It stops at the update's edge, which is about 8 pieces for each board with 500 decisions and 16 with 1,000. 2,000 decisions is still to be tried.
+
 ### A rate that falls from the start
 
 **Lowering the rate smoothly over the whole run scores a little higher on average than holding it constant and decaying at the end, but four seeds can't settle it.** After about 8,400 updates it is 156 points ahead, ± 148 over seeds. At about 23,600 updates it is 135 ahead over two seeds. Most of the gain is on one weak seed.

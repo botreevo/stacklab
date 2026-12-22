@@ -8,6 +8,7 @@ DECAY ?= 0
 # Network shape: BANDROWS rows per band, or SPATIAL=1 for the row-and-column network.
 BANDROWS ?= 5
 SPATIAL ?= 0
+# CFLAGS=-DCOLF=0 leaves out SPATIAL=1's columns: rows only.
 # CFLAGS=-DDEEP=n adds n residual 3x3 convolutions to SPATIAL=1 (src/deep.h).
 # DELTA=1 values candidates incrementally: faster, same function, different rounding.
 # DELTA=2 (SPATIAL=1 only) caches parts of the target network's sums: faster still.
@@ -31,6 +32,10 @@ test: all
 	$(BUILD)/test-gradient
 	$(CC) $(FLAGS) -UDELTA -USPATIAL -DSPATIAL=1 -USYM tests/cached.c -lm -o $(BUILD)/test-cached
 	$(BUILD)/test-cached
+	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLF -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DCOLF=0 tests/gradient.c -lm -o $(BUILD)/test-rows
+	$(BUILD)/test-rows
+	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLF -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DCOLF=0 tests/cached.c -lm -o $(BUILD)/test-rows-cached
+	$(BUILD)/test-rows-cached
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DDEEP=1 tests/gradient.c -lm -o $(BUILD)/test-deep
 	$(BUILD)/test-deep
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DDEEP=2 tests/cached.c -lm -o $(BUILD)/test-deep-cached
@@ -41,7 +46,7 @@ test: all
 	$(BUILD)/test-depths models/zen-countdown-100.bin
 	python3 tools/check_models.py
 clean:
-	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
+	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
 
 probes: $(BUILD)/mirror $(BUILD)/sweep
 $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)

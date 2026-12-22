@@ -2844,6 +2844,32 @@ Where longer training changed the choice without search, the record network's ow
   The networks that played by search lose 0.67 ± 0.10 in races, and the judge has them 0.11 ± 0.10 ahead. They top out in 15.3% of races against 12.5% and 13.0%. Two possible reasons, not separated: the judge looks only three pieces ahead, so it can favour whatever agrees with a short search; and its boards come from the record network's games, so it never sees the boards these networks lead themselves into. [Judgements](results/agree/judged-self-search.txt.gz).
 - So neither a good nor a bad mark from it settles anything about a new recipe: race those, with search. It's still useful for asking where two networks differ. [Every player](results/agree/known-players.csv).
 
+### Targets that reach further don't help with search
+
+**Training targets that reach 14 or 22 pieces ahead instead of about 5 don't make a better network with search: −0.23 ± 0.11 and −0.32 ± 0.13 points of max against the usual ones.** The idea was that search already fixes the mistakes that show up soon, so targets might do more good by reaching the ones that show up later.
+
+Four continuations of the record network (seed 2469936583 at 27,800 updates) at rate .0001 for 6 million more decisions, all scored on their 3,000-update averages. The controls are the [two ordinary continuations](#continuing-the-record-network-at-a-lower-rate) after the same number of decisions. With search: the record settings (.001, three ahead), blocks 0–15, 4,096 paired races. Without: blocks 0–31, 8,192. ± is race luck only.
+
+| Network | Decisions an update | `TRACE` | Average reach, pieces † | With search, % of max | Over the controls | Topped out | No search, over the controls |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Record network, not continued | | | | 74.27 | −0.02 ± 0.13 | 3.8% | −0.54 ± 0.13 |
+| Controls, mean of two | 1,000 | .875 | 4.9 | 74.29 | | 4.3% | |
+| Longer update only | 4,000 | .875 | 7.1 | 74.27 | −0.02 ± 0.13 | 4.2% | −0.06 ± 0.12 |
+| Pieces a | 4,000 | .95 | 14.1 | 74.06 | −0.23 ± 0.13 | 5.4% | −0.12 ± 0.12 |
+| Pieces b | 4,000 | .95 | 14.1 | 74.07 | −0.22 ± 0.14 | 4.7% | −0.26 ± 0.12 |
+| *both .95 runs* | | | | | **−0.23 ± 0.11** | | −0.19 ± 0.10 |
+| Pieces a | 4,000 | .98 | 21.8 | 73.97 | **−0.32 ± 0.13** | 4.9% | −0.76 ± 0.13 |
+
+† The trace also stops at the update's edge, after about 16 decisions of a board at 1,000 an update and 62 at 4,000. So the usual targets reach about 5 pieces on average, not the 8 that .875 suggests.
+
+- **The gain hoped for, 0.3 with search, is very unlikely** at either reach. Whether .95 truly loses a little isn't settled: both runs come out behind, but by only twice the race luck.
+- **.98 loses clearly without search,** and probably with it. It's one run. Noise is one possible reason: a longer trace adds up the luck of more pieces, and no arm tried a lower rate or bigger steps to make up for it. That wasn't tested.
+- **The longer update by itself changes nothing measurable,** so the difference is the reach.
+- **The first 2,048 races misled.** They put .95 at −0.44 and .98 at −0.17; the next 2,048 gave −0.01 and −0.47. The script fixed all 4,096 as the deciding races before any were scored.
+- **What this doesn't cover:** training from random weights, more than 6 million decisions, or a judge of single moves. [Turbo8's test set](results/testset) will judge the same networks' choices by playing on for 30 pieces. The [judge that looks three ahead](#search-and-longer-training-fix-the-same-mistakes) also put .95 and .98 behind (−0.10 ± 0.03 and −0.27 ± 0.05), but it can't be trusted when training itself has changed.
+
+[Summary](results/reach/summary.csv), [every race](results/reach/races.csv.gz), networks in `results/reach`. Build with `-DBATCH=4000 -DTRACE=.95f`, continue with [`tools/carry.py`](tools/carry.py) (`size` 4).
+
 ### A rate that falls from the start
 
 **No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates. [At 54,000](#twice-as-long-and-an-average-for-a-finish) falling does beat a decayed finish, and is level with a running average.

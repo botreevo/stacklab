@@ -47,7 +47,7 @@ static void openPlayer(const char *name){
  initBasis();FILE *f=fopen(name,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
 #endif
 #if KIND==0
- price=atof(getenv("PRICE"));if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
+ setPrice(atof(getenv("PRICE")));if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
 #else
  assert(!search);
 #endif

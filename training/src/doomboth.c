@@ -12,7 +12,7 @@
 #endif
 static void openNet(const char *name){
  initTables();initBasis();FILE *f=fopen(name,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
- assert(getenv("PRICE"));price=atof(getenv("PRICE"));
+ assert(getenv("PRICE"));setPrice(atof(getenv("PRICE")));
 }
 static Board fromRows(const char *x){
  Board b={0};for(int i=0;i<20;i++){int r;assert(sscanf(x+3*i,"%3x",&r)==1);for(int j=0;j<10;j++)if(r>>(9-j)&1)flip(&b,i,j);}return b;
@@ -45,16 +45,26 @@ static void replay(char **a){
  openNet(a[2]);FILE *f=fopen(a[3],"r");assert(f);double level=atof(a[4]);int times=atoi(a[5]),search=getenv("SEARCH")?atoi(getenv("SEARCH")):0,seed=atoi(a[6]);
  if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
  double up=getenv("UP")?atof(getenv("UP")):INFINITY;FILE *out=getenv("OUT")?fopen(getenv("OUT"),"w"):0;
+ // NEAR=file writes, for each death, one board from each of live.c's shelves of distance: distance,rows,price
+ FILE *near=getenv("NEAR")?fopen(getenv("NEAR"),"w"):0;static uint16_t trail[Trail][20];Pieces luck={(uint32_t)seed};
  char line[200],rows[80];int first,g=0;assert(searchAbove>=level||!search);
  while(fgets(line,sizeof line,f)){
   assert(sscanf(line,"%60[^,],%d",rows,&first)==2);Board start=fromRows(rows);int died=0;long n=0;clock_t t=clock();
   for(int k=0;k<times;k++){
-   LongPieces rng={mix64(mix64(seed)+(uint64_t)g*1000003+k)};Board b=start,o;
+   LongPieces rng={mix64(mix64(seed)+(uint64_t)g*1000003+k)};Board b=start,o;long at=0;
    for(int piece=first;;piece=nextLongPiece(&rng)){
+    if(near)memcpy(trail[at++%Trail],b.rows,sizeof b.rows);
     n++;float v=greedy(&b,piece,&o);if(v<=level-1)break;
     if(v>up&&!o.finished){died++;if(out)show(out,&b,piece,g);break;}
     if(search&&v>searchAbove&&!o.finished){Base base;Cache z;ready(&b,&s.target,&slow,&base,&z);pickAhead(&b,piece,&base,search,&o);}
-    if(o.finished){died++;break;}
+    if(o.finished){
+     died++;
+     for(int i=0;near&&i<Shelves;i++){
+      long lo=shelfEnd[i]+1,hi=shelfEnd[i+1]<at?shelfEnd[i+1]:at;if(hi<lo)break;
+      long d=lo+(long)(uniform(&luck)*(hi-lo+1));fprintf(near,"%ld,",d);for(int r=0;r<20;r++)fprintf(near,"%03x",trail[(at-d)%Trail][r]);fprintf(near,",%.0f\n",price);
+     }
+     break;
+    }
     b=clean(o);
    }
   }

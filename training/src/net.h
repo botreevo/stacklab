@@ -27,6 +27,18 @@ enum {me=0};
 #ifndef BUMPS // BUMPS=0 tells the network the pieces left as one number, n/CAP, instead of 14 bumps on a log scale beside it
 #define BUMPS 1
 #endif
+/* DIAL=n builds one network for every value of a life, from DIAL_LOW to DIAL_HIGH in points on the scale of both.c's
+   price. The value takes the place of the clock: a board's horizon is a setting, 1 for the price played at, set by
+   dialTo, and 2 to n+1 for n values evenly spread on a log scale, for training. tests/dial.c */
+#ifndef DIAL
+#define DIAL 0
+#endif
+#ifndef DIAL_LOW
+#define DIAL_LOW 1200*4e4
+#endif
+#ifndef DIAL_HIGH
+#define DIAL_HIGH 1200*1.2e7
+#endif
 #ifndef COLUMNS // COLUMNS=n reads hand-made numbers about the board instead of filters: see columns.h
 #define COLUMNS 0
 #endif
@@ -60,7 +72,7 @@ static Table online,slow;
 #ifndef CLOCK
 #define CLOCK CAP
 #endif
-static float basis[CAP+1][16];
+static float basis[CAP+1+DIAL][16];
 static float logit(const Net *net,const Cache *c){
   float z=net->win[H];
   for(int j=0;j<H;j++)z+=net->win[j]*c->h[j];
@@ -212,15 +224,23 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
   backBoth(c,e,SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
 }
 #endif
-static void initBasis(void){
- for(int n=0;n<=CAP;n++){
-  for(int j=0;j<14;j++){
-   double d=j-13*log1p(n)/log1p(CLOCK);
-   basis[n][j]=BUMPS?exp(-.5*d*d):0;
-  }
-  basis[n][14]=n/(float)CLOCK;basis[n][15]=1;
- }
+static void clockInputs(int n,float *x){
+ for(int j=0;j<14;j++){double d=j-13*log1p(n)/log1p(CLOCK);x[j]=BUMPS?exp(-.5*d*d):0;}
+ x[14]=n/(float)CLOCK;x[15]=1;
 }
+#if DIAL
+// The inputs for a price: its place on the dial from -1 to 1, 9 bumps along it, and 1.
+static double dialPrice[DIAL+2];
+static void dialInputs(double price,float *x){
+ double u=2*log(price/(DIAL_LOW))/log((DIAL_HIGH)/(DIAL_LOW))-1;memset(x,0,16*sizeof *x);
+ x[0]=u;for(int j=0;j<9;j++){double d=(u-(j-4)/4.)*4;x[1+j]=exp(-.5*d*d);}x[15]=1;
+}
+static void initBasis(void){
+ for(int n=2;n<DIAL+2;n++){dialPrice[n]=(DIAL_LOW)*pow((DIAL_HIGH)/(DIAL_LOW),(n-2)/(DIAL-1.));dialInputs(dialPrice[n],basis[n]);}
+}
+#else
+static void initBasis(void){for(int n=0;n<=CAP;n++)clockInputs(n,basis[n]);}
+#endif
 static float probability(const Net *net,const Cache *c){
   return 1.f/(1.f+expf(-logit(net,c)));
 }

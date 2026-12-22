@@ -74,22 +74,41 @@ static float safest(const Board *b,int piece,const Net *net,const Table *table,c
                           HUNT_WORST (.2) of the pieces are the worst of the seven. They are never trained on. */
 enum {Shelves=4,Room=2048,Trail=200,Hunters=4};
 static const int shelfEnd[Shelves+1]={0,10,25,60,Trail};
-typedef struct {uint16_t rows[20];} Rows;
+typedef struct {uint16_t rows[20];
+#if DIAL
+ uint16_t dial;
+#endif
+} Rows;
 typedef struct {Rows at[Trail];int age;} Path;
+#if DIAL
+#ifndef DIAL_TURN // pieces a training game spends at one setting, on average, unless it dies first
+#define DIAL_TURN 300
+#endif
+static Pieces dialLuck;static int dialDraw(void){return 2+(int)(uniform(&dialLuck)*DIAL);}
+#endif
 static struct {Rows board[Shelves][Room];int filled[Shelves];Path path[Streams+Hunters];Board hunter[Hunters];Pieces luck;long hunted;} bank;
 static int bankStreams,bankOwn,bankLive=300,hunts=100;static double bankSafe=-12,huntWorst=.2;static long bankDeaths,bankStarts;
-static Board unpack(const Rows *r){Board b={0};for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(r->rows[i]>>(9-j)&1)flip(&b,i,j);b.horizon=1;return b;}
-static void shelve(const uint16_t *rows,int distance){
+static Board unpack(const Rows *r){Board b={0};for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(r->rows[i]>>(9-j)&1)flip(&b,i,j);b.horizon=1;
+#if DIAL
+ b.horizon=r->dial;
+#endif
+ return b;}
+static void shelve(const Rows *rows,int distance){
  int k=0;while(k<Shelves-1&&distance>shelfEnd[k+1])k++;
- int at=bank.filled[k]<Room?bank.filled[k]++:(int)(uniform(&bank.luck)*Room);memcpy(bank.board[k][at].rows,rows,sizeof(Rows));
+ int at=bank.filled[k]<Room?bank.filled[k]++:(int)(uniform(&bank.luck)*Room);bank.board[k][at]=*rows;
 }
-static void walk(Path *p,const Board *b){memcpy(p->at[p->age++%Trail].rows,b->rows,sizeof(Rows));}
+static void walk(Path *p,const Board *b){
+ Rows *r=p->at+p->age++%Trail;memcpy(r->rows,b->rows,sizeof r->rows);
+#if DIAL
+ r->dial=b->horizon; // boards stay at the value of life they were met at
+#endif
+}
 // After a death, keep one board from each shelf's distances that the path reaches back to.
 static void bury(Path *p){
  int far=p->age<Trail?p->age:Trail;
  for(int k=0;k<Shelves;k++){
   int lo=shelfEnd[k]+1,hi=shelfEnd[k+1]<far?shelfEnd[k+1]:far;if(hi<lo)break;
-  int d=lo+(int)(uniform(&bank.luck)*(hi-lo+1));shelve(p->at[(p->age-d)%Trail].rows,d);
+  int d=lo+(int)(uniform(&bank.luck)*(hi-lo+1));shelve(p->at+(p->age-d)%Trail,d);
  }
  p->age=0;
 }
@@ -122,7 +141,12 @@ static void openBank(unsigned seed){
 static void fillBank(void){ // once, at the start of a run
  if(bankOwn){
   FILE *f=fopen(getenv("BANK_BOARDS"),"r");assert(f);char line[100],hex[80];int d;
-  while(fgets(line,sizeof line,f)){assert(sscanf(line,"%d,%60s",&d,hex)==2);Rows r;for(int i=0;i<20;i++){int v;assert(sscanf(hex+3*i,"%3x",&v)==1);r.rows[i]=v;}shelve(r.rows,d?d:Trail);}
+  while(fgets(line,sizeof line,f)){assert(sscanf(line,"%d,%60s",&d,hex)==2);Rows r;for(int i=0;i<20;i++){int v;assert(sscanf(hex+3*i,"%3x",&v)==1);r.rows[i]=v;}
+#if DIAL
+   char *v=strchr(strchr(line,',')+1,','); // a third number is the price the board was met at
+   r.dial=v?fmin(DIAL+1,fmax(2,2.5+(DIAL-1)*log(atof(v+1)/(DIAL_LOW))/log((DIAL_HIGH)/(DIAL_LOW)))):dialDraw();
+#endif
+   shelve(&r,d?d:Trail);}
   fclose(f);
  }else for(int i=0;i<4000&&bank.filled[Shelves-1]<Room/2;i++)hunt(1000);
  for(int j=0;j<bankStreams;j++)live[j]=withdraw(bank.path+j);
@@ -143,9 +167,14 @@ static Board follow(Board b,Board a,int piece,int j,double target){
   Board c[MAXC];int n=choices(&b,piece,c),k=0;for(int x=0;x<n;x++)if(!c[x].finished)c[k++]=c[x];
   if(k)a=c[(int)(uniform(&chance)*k)];
  }
+ int turned=a.finished;
  if(a.finished){
   deaths++;int donor=bankStreams+(int)(uniform(&donors)*(Streams-bankStreams-1));donor+=donor>=j;a=live[donor];
  }
+#if DIAL
+ if(turned||uniform(&dialLuck)*DIAL_TURN<1)a.horizon=dialDraw();
+#endif
+ (void)turned;
  a.score=a.linesCleared=a.tetrises=0;return a;
 }
 // An adversary of strength f may filter out 7f of the seven pieces before one is dealt at random from the rest. It
@@ -213,7 +242,11 @@ static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.
 // Everything training depends on, written or read back.
 static void parts(FILE *f,int write){
  struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
-  {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0}};
+  {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0},
+#if DIAL
+  {&dialLuck,sizeof dialLuck},
+#endif
+ };
  for(size_t i=0;i<sizeof part/sizeof *part;i++)if(part[i].size)assert((write?fwrite(part[i].at,part[i].size,1,f):fread(part[i].at,part[i].size,1,f))==1);
  if(!write){build(&s.net,&online);build(&s.target,&slow);}
  if(bankStreams){

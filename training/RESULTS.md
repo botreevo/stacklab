@@ -2118,6 +2118,24 @@ Five times minus today's, points of max, paired by race:
 - It uses [its own pruner](models/pruner/five-642556484-8200-medium.net), since today's costs it 3.1 points of max ([its well is on the other side](#pruning-the-searchs-replies)), and [its own table](models/adaptive/five-642556484-8200-three-ahead.txt), whose third level is the generator's rescaled. Its own pruner may still cost it a little (−174 ± 163 points against unpruned best 3).
 - One training seed a shape, and ± is race luck only. [Summary](results/five/search.csv), [every race](results/five/search-races.csv).
 
+#### The finished 5x average, inside a search
+
+**With search at equal time per move, five times the arithmetic is level with the best player, though it leads by 0.99 ± 0.15 points without search.** The larger network is seed 642556484's average over about 1,000 updates at 26,800. It races the best player's network, `onephase-2469936583-27800-avg1000`, on blocks 0–7, 2,048 races each, the same pieces. Both keep a right well. Differences are paired, in points of max, and ± is race luck only.
+
+| Player | Price | Time against the best player | % of max | Topped out | Tetris rate | Over the best player |
+|---|---:|---:|---:|---:|---:|---:|
+| Best player | .001 | 1 (about 1.9 ms) | 74.28 ± 0.19 | 3.5% | 73.0% | |
+| Five times | .00045 | 0.98 ± 0.02 | 74.09 ± 0.20 | 5.0% | 73.1% | −0.19 ± 0.22 |
+| Best player's network, longer | .0002 | 2.75 ± 0.05 (about 5.3 ms) | 74.58 ± 0.18 | 4.2% | 73.3% | +0.30 ± 0.20 |
+| Five times, longer | .00013 | 2.47 ± 0.05 (about 4.7 ms) | 74.55 ± 0.19 | 4.5% | 73.5% | +0.27 ± 0.21 |
+
+- **At the longer setting the two differ by −0.03 ± 0.21,** with the larger network taking 10% less time.
+- **A gain of 0.4 or more at equal time isn't likely, but these races don't rule out 0.2 to 0.3.** That is about five times the training cost, on one seed of each.
+- **Thinking 2.5 to 2.75 times as long adds about 0.3 points to either player,** neither clearly.
+- **Pruner and tables.** Both players use `five-642556484-8200-medium.net`. The larger network's table is its [7,200 copy's](models/adaptive/five-642556484-8200-three-ahead.txt), and the best player's is `run1-three-ahead.txt`. Neither was refitted to the averages, so either might gain a little.
+- **Time** is from 40 rounds of short alternating turns on one core of a quiet machine. The .00045 price was chosen from time alone, before its races.
+- [Summary](results/five/averages-search.csv), [every race](results/five/averages-search-races.csv).
+
 ## Tuning the from-scratch recipe
 
 The row-and-column network from random weights, seven-piece targets, one core, a constant learning rate and then a copy finished with 1,000 updates of decay. Greedy 340-piece races on blocks 0–31, 8,192 a network, same training seeds and same pieces in every arm. No seeds were picked or dropped. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. [Races](results/tune/races.csv); the 0.0005 row at 7,200 updates on seeds 642556484 and 1103189712 is `control`, mark 3600, in [the runs for hours](results/deep/races.csv).

@@ -4,21 +4,39 @@ The primary metrics are points per 100 drops under continuous play and total poi
 
 ## Best player at 340 pieces, confirmed
 
-The from-scratch generator network with pruned search averages **29,732 ± 54** points over 340 pieces, or **29,643 ± 52** in 40% of the time with the adaptive dial. Both beat greedy play by about 2,600.
+The row-and-column student with pruned search averages **29,977 ± 56** points over 340 pieces, or **29,836 ± 59** in under a third of the time with the adaptive dial. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
 
-These are 4,096 races on blocks 100–115, reserved for this and not used to choose anything. The four players were fixed beforehand, from results on blocks 0–1. All use run 1 of the generator network and allow every landing.
+These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability.
 
-| player | points | over greedy | Tetrises | topped out | mean µs a move |
-|---|---:|---:|---:|---:|---:|
-| greedy | 27,050 ± 68 | | 20.64 | 9.2% | 44 |
-| pruned, best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 4.3% | 136 |
-| adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 3.5% | 644 |
-| pruned, best 5 then best 3 replies, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 3.6% | 1,645 |
+| network | search | points | over generator, greedy | Tetrises | topped out | mean µs a move |
+|---|---|---:|---:|---:|---:|---:|
+| generator, run 1 | greedy | 27,050 ± 68 | | 20.64 | 9.2% | 44 |
+| generator, run 1 | best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 4.3% | 136 |
+| generator, run 1 | adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 3.5% | 644 |
+| generator, run 1 | best 5 then best 3, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 3.6% | 1,645 |
+| student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 5.6% | 458 |
+| student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 5.7% | 1,626 |
 
-- **Fixed 5/3 is ahead of the adaptive player by 88 ± 40,** which is small and takes 2.5 times as long.
-- **Two pieces ahead beats one:** the adaptive player is +668 ± 64 over the best 3 at one piece.
-- The development scores held up: 28,980, 29,746 and 29,794 on blocks 0–1 for the three searches.
-- Pruning is to 80% probability. Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. [Every race](results/confirmation-340.csv).
+- **Student over generator, same search:** +245 ± 64 at 5/3 and +192 ± 65 with the adaptive dial. Its greedy lead was +397 ± 86, so search closes some of the gap.
+- **The student tops out more often,** 5.7% against 3.6%, and still scores more. Safer play from the same network is the obvious thing left to gain.
+- **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
+- **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
+- Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. [Every race](results/confirmation-340.csv).
+
+### Refitting the pruner and the dial to the student
+
+`tools/refit.sh` fits both to the student's own values in about 35 minutes. That gives [its pruner](models/pruner/student-medium.net) and [its search table](models/adaptive/student-two-ahead.txt). Development races on blocks 4–7, 1,024 per player:
+
+| search | generator | student, run 1's pruner | student, its own | own, over generator |
+|---|---:|---:|---:|---:|
+| greedy | 27,031 ± 136 | | 27,570 ± 133 | +539 ± 169 |
+| best 3 | 28,824 ± 118 | 29,084 ± 126 | 29,052 ± 133 | +228 ± 148 |
+| 5/3 | 29,622 ± 111 | 29,871 ± 110 | 29,952 ± 104 | +329 ± 126 |
+| adaptive, 0.004 | 29,615 ± 109 | | 29,933 ± 105 | +318 ± 123 |
+
+- **The new pruner makes no measurable difference:** +81 ± 113 at 5/3 and −32 ± 117 at best 3 over run 1's. A pruner can be borrowed between networks this similar.
+- Pruning costs the student nothing measurable either: best 3 is −132 ± 108 against unpruned best 3 (29,184 ± 121), in a fifth of the time.
+- [Every race](results/student-search.csv), [pruner quality on held-out boards](results/student-pruner-screen.csv).
 
 ## Training horizon with seven-piece targets: 100 against 500
 

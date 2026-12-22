@@ -226,6 +226,9 @@ static float aheadAfresh(Board b,int h,int deeper){
  if(h<1)h=1;
 #endif
  if(b.finished||h<=0)return 0;
+#if LASTI
+ if(h<=LASTI)return knownEnd(&b,h);
+#endif
  float sum=0,*scores=0;
 #if PRUNER
  float z[Scores];if(pruneReplies)prunePass(&b,h,scores=z);
@@ -304,7 +307,7 @@ int main(int argc,char **argv){
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;static const int rule[5]={0,40,100,300,1200};
   for(;h>0&&!b.finished;h--){
-   int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
+   int piece=nextPiece(&r);Board before=b;if(LASTI&&h==1)piece=0;struct timespec t0,t1;
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
    b=decide(b,piece,h<PLAN?h:PLAN);moves++;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){

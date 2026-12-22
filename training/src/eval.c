@@ -55,12 +55,34 @@ static void readCalibration(void){
 #ifndef MOST
 #define MOST 0
 #endif
+// LASTI=1 is the game whose last piece is always an I, and the player knows it: with one piece left a board is worth its best I
+// landing, no network asked. LASTI=2 also works out the last two exactly. With more pieces left the network still expects an even deal.
+#ifndef LASTI
+#define LASTI 0
+#endif
+#if LASTI
+#if RACE_H>PLAY_H || defined LINES
+#error "LASTI needs a whole race within the plan"
+#endif
+static float knownEnd(const Board *b,int h){
+ float sum=0;
+ for(int p=0;p<(h==1?1:7);p++){
+  Board a[MAXC];int n=choices(b,p,a);float top=0;
+  for(int j=0;j<n;j++){float u=a[j].score-b->score+(h>1&&!a[j].finished?knownEnd(a+j,h-1):0);if(u>top)top=u;}
+  sum+=top;
+ }
+ return h==1?sum:sum/7;
+}
+#endif
 static float value(Board b,int h){
 #ifdef LINES // the game ends at this many lines instead, and h is only a guess at the pieces left
  if(b.linesCleared>=LINES)return 0;
  if(h<1)h=1;
 #endif
  if(b.finished||!h)return 0;
+#if LASTI
+ if(h<=LASTI)return knownEnd(&b,h);
+#endif
  b.horizon=h;double total=0;
 #if SYM==3
  double other=0;

@@ -18,15 +18,15 @@ float average_value(const void *b,int n){float v=0;if(bigs)v+=bigs*big_value(b,n
 #include "../src/race.c"
 #undef main
 int main(int argc,char **argv){
- assert(argc==4);initTables();average_load(argv[3]);puts("block,race,points,topped,tetrises,lines,pieces");
+ assert(argc==4);initTables();average_load(argv[3]);puts(TETRIS_ONLY?"block,race,points,topped,tetrises,lines,pieces,nes":"block,race,points,topped,tetrises,lines,pieces");
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=0;i<256;i++){
-  Pieces r={47319980+j*256+i};Board b={0};int pieces=0;
+  Pieces r={47319980+j*256+i};Board b={0};int pieces=0,nes=0;static const int rule[5]={0,40,100,300,1200};
   for(int h=RACE_H;h>0&&!b.finished;h--){
    Board a[MAXC];int n=choices(&b,nextPiece(&r),a),best=0;float top=-INFINITY;pieces++;if(!n){b.finished=1;break;}
    for(int k=0;k<n;k++){float u=.001f*(a[k].score-b.score);if(!a[k].finished&&h>1)u+=average_value(a+k,h-1);if(u>top){top=u;best=k;}}
-   b=a[best];
+   nes+=rule[a[best].linesCleared-b.linesCleared];b=a[best];
   }
-  printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,b.score,b.finished,b.tetrises,b.linesCleared,pieces);
+  printf("%d,%d,%d,%d,%d,%d,%d",j,i,b.score,b.finished,b.tetrises,b.linesCleared,pieces);if(TETRIS_ONLY)printf(",%d",nes);putchar('\n');
  }
 }
 #endif

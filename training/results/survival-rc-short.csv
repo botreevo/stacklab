@@ -1,0 +1,3 @@
+player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
+short-2000,15,100000000,5,20000000,8570205,61595835,17.572,72.05,25.93,1.96,0.06,47.8,6.22e-05,1244,533,3831
+short-2800,15,100000000,4,25000000,9764110,91754452,17.634,70.7,27.24,2.01,0.06,54.2,6.04e-05,1510,590,5542

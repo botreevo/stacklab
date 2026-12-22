@@ -355,6 +355,41 @@ Means over each 1,000-update window, with the SD in brackets. [Per-seed data](re
 - Width 16 matches width 32 and width 64 at 68k, at 0.53× and 0.2× of their cost. Its seeds are the closest together.
 - Width 8 recovers from its mid-run dip and is still climbing, but it remains about 160 points below the other widths.
 
+## Network shape in self-play
+
+Does a different shape beat the band-pooled one when trained by self-play from random weights? 340-piece races, blocks 0–7 (2,048 races a run), greedy, `CAP=500`, no runs selected or dropped. ± is the standard error across seeds. [Per-seed scores and training time](results/shape/scores.csv).
+
+**Ordinary targets**, 30,000 updates, the last 6,000 with learning-rate decay:
+
+| Shape | Weights | Seeds | Score | Ended by topping out | Core-minutes a run |
+|---|---:|---:|---:|---:|---:|
+| 5-row bands, width 16 | 1,473 | 8 | 20,667 ± 360 | 37.5% | 4.6 |
+| 5-row bands, width 32 | 4,993 | 8 | 21,230 ± 240 | 36.3% | 6.9 |
+| 1-row bands, width 16 (`BANDROWS=1`) | 5,569 | 8 | 21,446 ± 228 | 34.3% | 7.5 |
+| Rows and columns (`SPATIAL=1`) | 51,898 | 4 | 22,266 ± 324 | 28.7% | 58 |
+
+- One-row bands are not clearly better than five-row ones of similar size: +216 ± 287 over width 32, paired by seed.
+- Rows and columns lead 5-row width 16, 1-row width 16 and 5-row width 32 by 1,044 ± 761, 1,108 ± 391 and 1,142 ± 296 (four paired seeds), for the same updates but about 8–13 times the time.
+- Rows and columns used a base rate of .0005; bands used the default .0015. In 3,000-update pilots (4 seeds, 325 pieces) rows and columns scored 13,937 ± 1,058 at .0015, 16,512 ± 996 at .0005 and 15,726 ± 1,842 at .0002.
+
+**Then seven-piece targets.** The four row-and-column runs continued with `EXPECT=1` for 38 more minutes (5,628 updates, the last 1,407 decaying) reach **24,920 ± 134**, topping out in 21.2% of races, after about 97 core-minutes from random weights. That is +2,654 ± 457 on where they started, paired.
+
+This does not yet show that shape is the reason, or how much is due to the targets rather than the extra training and second decay. The bands with seven-piece targets for equal time, and the row-and-column runs continued on ordinary targets, are running. Time per move is not measured yet.
+
+The four finished networks and run 0's full training state are in [results/shape/x-sp](results/shape/x-sp). To repeat:
+
+```sh
+F="WIDTH=16 SPATIAL=1 CAP=500"
+make $F DELTA=1 BUILD=b1 CFLAGS="-DRATE=.0005f" b1/train
+make $F DELTA=1 DECAY=6000 BUILD=b2 CFLAGS="-DRATE=.0005f" b2/train
+make $F DELTA=2 DECAY=1407 BUILD=b3 CFLAGS="-DRATE=.0005f -DEXPECT=1" b3/train
+make $F DELTA=2 BUILD=e CFLAGS="-DPLAY_H=340 -DRACE_H=340" e/eval
+SEEDS=325 COMPUTE_INPUT=b1 COMPUTE_OUTPUT=r1 WORKERS=4 python3 tools/pool.py 4 24000
+EXTEND_FROM=r1 COMPUTE_INPUT=b2 COMPUTE_OUTPUT=r2 WORKERS=4 python3 tools/extend.py 30000
+EXTEND_FROM=r2 COMPUTE_INPUT=b3 COMPUTE_OUTPUT=r3 WORKERS=4 python3 tools/extend.py 35628
+BLOCKS=8 WORKERS=4 python3 tools/evalpool.py scores.csv e:r3
+```
+
 ## Seven-piece targets in long runs
 
 ### Small band networks, width 32

@@ -412,7 +412,7 @@ BLOCKS=8 WORKERS=4 python3 tools/evalpool.py scores.csv e:r3
 
 ### Small band networks, width 32
 
-Runs 22 and 51 of the width-32 horizon-500 pool, continued from 30,000 updates with seven-piece targets (`EXPECT=1`) or plain ones for equal time, one core each. Every hour a copy is finished with about 7 minutes of learning-rate decay. 340-piece races, blocks 16–19, 1,024 paired races. ± covers race luck only: there are two networks. The runs are still going. [All checkpoints](results/seven-piece-w32.csv).
+Runs 22 and 51 of the width-32 horizon-500 pool, continued from 30,000 updates with seven-piece targets (`EXPECT=1`) or plain ones for equal time, one core each. Every hour a copy is finished with about 7 minutes of learning-rate decay. 340-piece races, blocks 16–19, 1,024 paired races. ± covers race luck only: there are two networks. The runs were stopped at 2.25 hours. [All checkpoints](results/seven-piece-w32.csv).
 
 | Network | Start | Plain, 1 h, decayed | Seven-piece, 1 h, decayed | Seven-piece, 2 h, decayed |
 |---|---:|---:|---:|---:|
@@ -425,15 +425,21 @@ Runs 22 and 51 of the width-32 horizon-500 pool, continued from 30,000 updates w
 
 ### The row-and-column student in self-play
 
-The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates. 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. Still running. [All checkpoints](results/student-selfplay.csv).
+The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
+
+Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. Still running. [All checkpoints](results/student-selfplay.csv).
 
 | Learning rate | Updates | Constant rate | Decayed | Decayed, against the student | Decayed, against the generator |
 |---|---:|---:|---:|---:|---:|
 | 0.0001 | 8,508 | 26,794 | 26,918 | +662 ± 188 | −240 ± 175 |
+| 0.0001 | 14,596 | 27,123 | 27,523 | +1,268 ± 187 | +366 ± 174 |
 | 0.0005 | 8,420 | 26,259 | 26,863 | +608 ± 178 | −294 ± 169 |
+| 0.0005 | 14,620 | 26,404 | 26,816 | +561 ± 186 | −341 ± 169 |
 
-- Self-play improves the student at both rates. Neither has passed its teacher.
-- The rates look 535 points apart before decay and are level after it (54 ± 165).
+- **The lower rate has pulled ahead:** its later decayed copy leads the higher rate's by 707 ± 177. The two were level six thousand updates earlier. Since then it gained 606 ± 178, and the higher rate changed by −47 ± 172. With one run each, this could still be luck of the run.
+- It tops out more than the generator, 12.4% against 9.2%, and makes up for it with more Tetrises, 21.05 against 20.64.
+- It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
+- It started from the generator's values, so this is not a from-scratch result.
 
 ## Learning-rate decay
 

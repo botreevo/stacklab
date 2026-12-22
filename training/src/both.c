@@ -83,6 +83,11 @@ static void collectBoth(void){
   int piece=nextPiece(&stream[j]);live[j]=follow(b,next[piece],piece,j);
  }
 }
+// Fitting the log of the risk by squares learns the geometric mean of the targets of boards the network can't tell
+// apart, which is below their mean, and each step back from death adds to the shortfall: src/calibrate.c shows it.
+// With meanRisk the loss is target/risk + log risk instead. It is still relative, but smallest at the mean.
+static int meanRisk;
+static float riskSlope(float error){return meanRisk?fmaxf(1-expf(-error),-20):error;} // error: log risk less log target
 static void learnBoth(void){
  for(int epoch=0;epoch<3;epoch++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
@@ -91,7 +96,7 @@ static void learnBoth(void){
    for(int j=i;j<i+100;j++){
     Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
     if(!epoch){pointsError+=a*a;riskError+=d*d;}
-    backBoth(&c,a,d,&g,&dt,&e->b);
+    backBoth(&c,a,riskSlope(d),&g,&dt,&e->b);
    }
    kernelGradient(&g,&dt);update(&g);
   }

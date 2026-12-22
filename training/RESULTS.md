@@ -694,6 +694,32 @@ At 340 pieces, planning 340 ahead shows no sign of being worse than 500. The sam
 
 Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for eleven players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 61–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
 
+## 1,000 pieces, confirmed
+
+**The student at search depth 3 is the best player we have at 1,000 pieces: 74.27 ± 0.13% of the maximum score, at about 1.8 ms a move.** Five players and four paired tests were fixed beforehand, then played once: 4,096 races each from empty, blocks 116–131, the same pieces for all, fixed pruner.
+
+| player | % of max | Tetris rate | topped out | µs a move |
+|---|---:|---:|---:|---:|
+| Student, search depth 3, price .001 | **74.27 ± 0.13** | 71.5% | 6.5% | 1,817 |
+| Student, adaptive .002 | 73.59 ± 0.14 | 71.1% | 7.2% | 639 |
+| Student, adaptive .01 | 73.15 ± 0.14 | 70.5% | 7.7% | 330 |
+| 27K network, adaptive .004 | 73.05 ± 0.14 | 70.3% | 5.5% | 706 |
+| Student, adaptive .1 | 71.18 ± 0.15 | 68.6% | 11.3% | 85 |
+
+| test, in points of max | difference |
+|---|---:|
+| Depth 3 against .002: does the third piece help? | +0.68 ± 0.17 |
+| Student .002 against the 27K at .004, about equal time | +0.54 ± 0.19 |
+| Depth 3 against the 27K | +1.21 ± 0.18 |
+| Student .01 against the 27K at .004, about half the time | +0.09 ± 0.18 |
+
+- The third piece helps, for nearly three times the time. The first three differences are clear; the last is level, so the student matches the 27K network at under half the time.
+- The 27K network still tops out least. The student is ahead in spite of that.
+- All five scores are within 0.3 points of the 2,048 development races that picked them.
+- Not covered: the networks continued at horizon 500, which trailed the student here in development but lead it at 10,000 pieces.
+
+[Every race](results/confirmation-1000.csv) · [Development races, more players](results/length-frontier.csv) · [Times](results/timing/lengths.csv)
+
 ## Long races: 1,000 and 10,000 pieces
 
 **With search, the two students continued at horizon 500 are our best players over 10,000 pieces:** 67.2% and 67.5% of the maximum score, against 63.3% for the student and 62.1% for the generator with the same search. Search helps long races mostly by keeping the player alive.
@@ -1757,32 +1783,48 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 
 - **Right-well networks lose 0.92 ± 0.32 when mirrored; left-well ones change by +0.10 ± 0.06** (standard errors over four networks each).
 - Training settles on either side by chance: 4 of these 8 went right.
-- **This doesn't show that a right well is stronger.** At rate 0.0005 the two right-well seeds score 65.5% and 65.9% of max and the two left-well ones 65.2% and 65.6%.
+- **A right well probably scores a little higher, by 0.57 ± 0.28 points of max, but that isn't settled.** Comparing only runs of the same recipe, 9 left and 9 right, chance alone gives a gap this large about 3 times in 100. By recipe it runs from −0.35 to +1.33: right leads in four of six, by 0.94 for the baseline (three seeds a side). The question was asked after two of these gaps had been seen, so the odds flatter it. [Runs](results/tune/well-side.csv), [`tools/well_side.py`](tools/well_side.py).
+- **Check the well before comparing two recipes on a few seeds.** The side is worth as much as many of the effects measured here. It is mostly settled by 2,400 updates.
 - [Races](results/tune/mirrored.csv).
+
+### Does the right side cause the higher score? Running
+
+Fixed at 11:50 UTC on 22 December, before any of these runs had a score. Four baseline seeds that had settled on a side by 2,400 updates have their whole training state mirrored there ([`tools/mirror_state.py`](tools/mirror_state.py)) and train on to 7,200 + 1,000: 642556484 and 1103189712 from left to right, 3626284108 and 1285976916 from right to left. Each is compared with its own unmirrored run, already scored.
+
+**Readout:** for each seed, the score as right-well minus the score as left-well, greedy, blocks 0–31. Then the mean over the four, with the standard error over seeds. The side is taken to matter if the 95% interval (t, 3 degrees of freedom: ± 3.18 standard errors) excludes zero. A run that changes side again after being mirrored stays in, and is named.
+
+### Random mirroring
+
+**Fitting each board or its mirror image at random (`MIRROR=1`) costs 1.60 ± 0.16 points of max,** so it is dropped after one seed. Seed 642556484 scores 63.6% (25,930) against 65.2% (26,585) after 7,200 + 1,000 updates, about ten times the difference race luck explains. The second seed was stopped early to free the core, not because of its score.
+
+A likely reason: the network never settled on a side. Its lowest column is at the left edge on 51% of boards and at the right on 25%, where the other networks here have one side on 70–90%. The game's own asymmetry also makes the mirrored boards' targets slightly wrong on 2–3% of boards. Neither was tested separately.
 
 ### A rate that falls from the start
 
-**Lowering the rate smoothly over the whole run scores a little higher on average than holding it constant and decaying at the end, but four seeds can't settle it.** After about 8,400 updates it is 156 points ahead, ± 148 over seeds. At about 23,600 updates it is 135 ahead over two seeds. Most of the gain is on one weak seed.
+**No clear winner between lowering the rate smoothly over the whole run and holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). Every gain comes from a seed where the two schedules also put the well on different sides, so side and schedule can't be told apart here.
 
-The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. ± covers race luck only.
+The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. Scores are % of max, raw points in brackets. ± covers race luck only unless it says otherwise.
 
-| Updates (constant / falling) | Seed | Constant | Falling | Falling − constant |
-|---|---|---:|---:|---:|
-| 8,600 / 8,600 | 1717972484 | 26,125 | 26,696 | +571 ± 74 |
-| 8,600 / 8,600 | 2469936583 | 26,990 | 26,856 | −134 ± 61 |
-| 8,200 / 8,200 | 642556484 | 26,585 | 26,672 | +87 ± 53 |
-| 8,200 / 8,200 | 1103189712 | 26,749 | 26,848 | +99 ± 86 |
-| **mean of four** | | **26,612** | **26,768** | **+156** ± 148 over seeds |
-| 23,800 / 23,400 | 1717972484 | [26,834](models/onephase-1717972484-23800.bin) | [27,161](models/onephase-falling-1717972484-23400.bin) | +326 ± 63 |
-| 23,800 / 23,400 | 2469936583 | [27,514](models/onephase-2469936583-23800.bin) | [27,457](models/onephase-falling-2469936583-23400.bin) | −57 ± 54 |
-| **mean of two** | | **27,174** | **27,309** | **+135** ± 43 (race luck) |
+| Updates (constant / falling) | Seed | Constant | Its well | Falling | Its well | Falling − constant |
+|---|---|---:|---|---:|---|---:|
+| 8,600 / 8,600 | 1717972484 | 64.0% (26,125) | left | 65.4% (26,696) | right | +1.40 ± 0.18 |
+| 8,200 / 8,200 | 642556484 | 65.2% (26,585) | left* | 65.4% (26,672) | right | +0.21 ± 0.13 |
+| 8,200 / 8,200 | 1103189712 | 65.6% (26,749) | left* | 65.8% (26,848) | right | +0.24 ± 0.21 |
+| 8,600 / 8,600 | 2469936583 | 66.2% (26,990) | right | 65.8% (26,856) | right | −0.33 ± 0.15 |
+| **mean of four** | | **65.2%** (26,612) | | **65.6%** (26,768) | | **+0.38** ± 0.36 over seeds |
+| 23,800 / 23,400 | 1717972484 | [65.8% (26,834)](models/onephase-1717972484-23800.bin) | left | [66.6% (27,161)](models/onephase-falling-1717972484-23400.bin) | right | +0.80 ± 0.15 |
+| 23,800 / 23,400 | 2469936583 | [67.4% (27,514)](models/onephase-2469936583-23800.bin) | right | [67.3% (27,457)](models/onephase-falling-2469936583-23400.bin) | right | −0.14 ± 0.13 |
+| **mean of two** | | **66.6%** (27,174) | | **66.9%** (27,309) | | **+0.33** ± 0.11 (race luck) |
 
-![Constant against falling rates, by seed](results/falling/falling-rate-v1.png)
+\* Read from the same seed's later copies, at 16,000 and 16,200 updates.
 
-- **The falling runs land closer together.** At about 8,400 updates they span 184 points and the constant ones 865. That was noticed afterwards, on four seeds, so treat it as a hint.
-- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 192 ± 61. The falling pair averages 27,383, which is 333 ± 73 above run 1 of the generator and level with the first student (−64 ± 72). The constant pair averages 27,190. No single network clearly passes the student; the best two are 66 ± 83 and 62 ± 82 above it.
-- **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 339 ± 66 and 287 ± 63.
-- **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 214 to 516 points; the fourth is level.
+![Constant against falling rates, by seed](results/falling/falling-rate-v2.png)
+
+- **Side and schedule moved together.** All four falling runs settled on a right well; three of the four constant ones settled on a left well. Falling is ahead exactly where the sides differ, and behind on the only seed where both are right. A [right well](#left-and-right-wells) may score better, a falling rate may help, or the seeds may just differ. A fair test needs pairs on the same side, or many more seeds.
+- **The falling runs land closer together:** 0.45 points of max from lowest to highest, against 2.12 for the constant ones. That was noticed afterwards, and may also come from the sides.
+- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 0.47 ± 0.15. The falling pair averages 67.1% of max (27,383), which is 0.82 ± 0.18 above run 1 of the generator and level with the first student (−0.16 ± 0.18). The constant pair averages 66.6% (27,190). No single network clearly passes the student; the best two are 0.16 ± 0.20 and 0.15 ± 0.20 above it.
+- **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 0.83 ± 0.16 and 0.70 ± 0.15.
+- **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 0.52 to 1.26; the fourth is level.
 - **Clocks.** The longer falling runs followed time, not updates, and the machine slowed to about half speed after 5,400 to 5,600 updates. Their rate therefore fell faster per update from there than an even cosine. Both kinds took about 4.2 core-hours. The shorter ones followed updates. Compare updates, not hours, with other runs.
 - The constant scores for seeds 642556484 and 1103189712 are from [the runs for hours](results/deep/races.csv).
 

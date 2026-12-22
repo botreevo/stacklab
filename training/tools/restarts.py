@@ -54,14 +54,14 @@ if mode == 'choose':
     open(f'{name}-choose.csv', 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines)); s = rows[0][1]; open(f'{name}-choice.txt', 'w').write(f'{s[0]} {s[1]} {s[2]}\n'); sys.exit()
 choice = open(f'{name}-choice.txt').read().split(); choice[2] = float(choice[2]); rng = np.random.default_rng(1); BUDGETS = (2000, 3500, 5000)
 with ThreadPoolExecutor(WORKERS) as pool: list(pool.map(lambda j: play(*j), [(w, p, *choice, b, 21) for w in (CHOOSE, SCORE) for p in w for b in BUDGETS]))
-def budgeted(g, budget, n=1000): # Tetrises over deaths from games drawn until the pieces run out; the last is cut short
-    r = np.empty(n)
+def budgeted(g, budget, n=1000): # Tetrises and pieces over deaths from games drawn until the pieces run out; the last is cut short
+    r, life = np.empty(n), np.empty(n)
     for k in range(n):
         left, t, d = budget, 0., 0
         while left > 0:
             x = g[rng.integers(len(g))]; part = min(1, left / x[3]); t += x[4] * part; d += part == 1 and x[5]; left -= x[3]
-        r[k] = max(t, .5) / max(d, .5)
-    return r
+        r[k] = max(t, .5) / max(d, .5); life[k] = budget / max(d, .5)
+    return r, life
 rows = []
 def add(method, budget, est): rows.append((method, budget, {p: np.log2(e / normal(p)[0]) for p, e in est.items()}))
 for b in BUDGETS:
@@ -69,9 +69,13 @@ for b in BUDGETS:
     add('restarts', b, {p: np.maximum(chances(play(SCORE, p, *choice, b, 21), prior)[1], 1e-9) for p in SCORE})
     for s in (.14, .29, .41, .58):
         g = {p: load(games / 'rank' / f'{p}.csv') for p in (*CHOOSE, *SCORE)}; g = {p: x[x[:, 0] == s] for p, x in g.items() if len(x)}; r = {p: budgeted(x, b) for p, x in g.items() if len(x) >= 25}
+        life = {p: x[1] for p, x in r.items()}; r = {p: x[0] for p, x in r.items()}; whole = {p: (math.log((g[p][:, 4].sum() + .5) / g[p][:, 5].sum()), math.log(g[p][:, 3].sum() / g[p][:, 5].sum())) for p in r}
         logs = [np.median(np.log(normal(p)[0] / r[p])) for p in CHOOSE if p in r]; person = [np.median(np.log(normal(p)[0] / r[p])) for p in CHOOSE if p in r and normal(p)[0] < 1000]
         add(f'adversary {s:g}', b, {p: e * math.exp(np.mean(logs)) for p, e in r.items() if p in SCORE})
         add(f'adversary {s:g}; multiplier from short-lived players', b, {p: e * math.exp(np.mean(person)) for p, e in r.items() if p in SCORE})
+        def both(p): # Tetrises and lifetime in the hard games together, fitted on every other player
+            q = [o for o in whole if o != p]; c = np.linalg.lstsq(np.array([[1, *whole[o]] for o in q]), np.log([normal(o)[0] for o in q]), rcond=None)[0]; return np.exp(c[0] + c[1] * np.log(r[p]) + c[2] * np.log(life[p]))
+        add(f'adversary {s:g}; from Tetrises and lifetime', b, {p: both(p) for p in r if p in SCORE})
     n = {p: normal(p) for p in SCORE}; add('ordinary play', b, {p: (lambda d: b * t / l / np.maximum(d, .5))(rng.poisson(b / l, 1000)) for p, (t, l) in n.items()})
 short = [p for p in SCORE if normal(p)[0] < 1000]; long = [p for p in SCORE if p not in short]
 lines = ['method,pieces,error_short_lived,error_long_lived,' + ','.join(f'{p.replace(",", "")} middle,{p.replace(",", "")} error' for p in SCORE)]

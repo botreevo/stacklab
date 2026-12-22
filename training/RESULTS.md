@@ -702,6 +702,8 @@ Andrew's idea: train several networks from scratch, combine their values into on
 - The teacher values 1,280,000 decisions. Four copies are fitted from their own random weights, 40,000 steps each, and each then plays itself for 9,600 updates at rate .0001 with its own pieces. The score is the average over about 1,000 updates, greedy, blocks 0–31.
 - Each copy is charged for everything: the whole cohort, the labels, its fit and its self-play. That is about 43,200 updates of training plus about an hour, near 50,000 updates in all.
 - It's compared with networks trained alone from scratch to 54,000 updates at a constant rate, averaged the same way. The result is the mean over copies minus the mean over those seeds, with the standard error over seeds. No network is picked or dropped. The four copies share a teacher, so that error leaves out the luck of the cohort.
+- The survival output stays in the copies' self-play, because the 54,000-update runs have it. (Added at 13:31 UTC, before any copy was trained.)
+- Every network's well side is reported. A right well is worth [0.91 ± 0.14](#a-right-well-causes-a-higher-score), and of the two 54,000-update runs one is right and one left. So a second figure takes 0.91 off every right-well network on both sides. The gain counts as shown only if both figures are above two standard errors. (Added at 13:52 UTC, before any copy was trained.)
 - Averages over 3,000 updates, the falling-rate runs and longer self-play are reported beside it, and don't decide it.
 - Copies are compared with the original cohort for how alike they are: how often two choose the same move, and which side each keeps its well.
 
@@ -762,7 +764,23 @@ At the end, by seed (the student scores 67.4%):
 - **The slow average beats the decayed finish again,** by 0.56 ± 0.10 (0.36 and 0.76 by seed), after [the same result at 6,000 updates](#a-slow-average-instead-of-a-decayed-finish).
 - **The falling rate does what it should to noise:** its last network beats the constant rate's by 0.38 ± 0.10 and is level with its own average. But it ends 0.47 ± 0.10 behind the constant rate's slow average. The rate, the batch and the number of steps all changed together, so this doesn't say which one cost it.
 - **The gain is slow:** about 0.02 points of max for each 1,000 updates, or about 13 core-minutes.
-- The student itself was picked on blocks 0–3. ± is race luck only. The final networks haven't been raced with search; the 6,000-update ones [gained nothing there](#a-slow-average-instead-of-a-decayed-finish).
+- The student itself was picked on blocks 0–3. ± is race luck only. With search, see below.
+
+**With the best search settings, half the greedy gain is left: +0.61 ± 0.17 over the student for both seeds together. The better one is level with today's best player, not ahead of it.** Adaptive search up to three ahead at price .001, 2,048 paired races on blocks 0–7:
+
+| Network | % of max | Topped out | Over the student | Over the best player |
+|---|---:|---:|---:|---:|
+| seed 1 at 51,420, slow average | 74.36 ± 0.18 | 4.5% | +0.82 ± 0.20 | +0.08 ± 0.22 |
+| seed 2 at 45,148, slow average | 73.93 ± 0.19 | 4.1% | +0.39 ± 0.20 | −0.35 ± 0.21 |
+| best player: `onephase-2469936583-27800-avg1000` | 74.28 ± 0.19 | 3.5% | +0.74 ± 0.21 | |
+| student | 73.54 ± 0.18 | 3.9% | | |
+
+- **No confirmation is planned.** Neither looks ahead of the best player, and both that player and seed 1 are the better of two on these races.
+- All use run 1's three-level table. The first two and the student use the student's pruner, which loses their best landing in 4.8%, 4.8% and 4.5% of cases. The best player uses the one for its own well side.
+- The student does a little better with its own table at .0005, 73.80. These networks weren't tried there.
+- The first quarter's networks showed no gain with search (−0.05 ± 0.24), on half as many races. That and this don't clearly disagree with a small, growing gain.
+
+[Every search race](results/long-self-play-search.csv); the student's on blocks 4–7 are in [three-ahead.csv](results/three-ahead.csv).
 
 [Every race](results/long-self-play.csv.gz), with the first quarter's in [slow-averages.csv](results/slow-averages.csv). Slow averages at the end, for development and not confirmed: [seed 1](models/student-slow3000-seed1-51420-development.bin), [seed 2](models/student-slow3000-seed2-45148-development.bin). Run with [`tools/carry.py`](tools/carry.py).
 
@@ -1874,6 +1892,7 @@ Scores in % of max. The differences are in points of max, with the two seeds (64
 
 - **The gaps are small.** ± is race luck only, and two seeds can't settle a gap under about 1.2 points between sizes in general. This says what these six networks do. With search, the 115,670's two seeds are 0.7 to 1.1 points apart.
 - **Training wasn't equal:** the 32,400-update copies of the 13,342 (about 2 core-hours, levelled off), the 16,000 of the 51,898 (about 4) and the 7,200 of the 115,670 (about 3). More training could move the largest up.
+- **Well sides weren't balanced either.** Both 51,898 networks keep a left well; the other sizes have one seed on each side. At 51,898 weights a right well is worth [0.91 ± 0.14 points of max](#a-right-well-causes-a-higher-score) without search. If that holds at every size and with search, the comparison understates the 51,898 by about 0.45, which would move its crossover with the 13,342 a little below 60 µs and put it ahead from 70. Nobody has measured the effect at the other sizes.
 - **Scores between [measured settings](results/size/search.csv) are interpolated** on the logarithm of time.
 - **Each network has a pruner that keeps the same well side:** `models/pruner/five-642556484-8200-medium.net` for the right-well ones (second seed of the 13,342, first of the 115,670), `student-medium.net` for the rest. With the wrong side the 13,342 lost 1,105 ± 130 raw points; with the right one, pruned best 3 matches unpruned (−6 ± 106).
 - Every setting uses `PRUNE=99,.8` and up to three pieces ahead, with an effort table fitted to one seed of each size. Times are medians of three with `FAST=1`, the three sizes side by side on a busy machine; .5 and .002 were timed earlier. Expect 5–10% error in any one. [Races](results/size/search-races.csv).
@@ -1891,34 +1910,50 @@ The best known player at each size, at 340 pieces without search, collected from
 
 ### Five times the arithmetic, from random weights
 
-Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
+The first seed has finished; the second is running. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. Scores are a percentage of the maximum, 40,800, with raw points in brackets; differences are in percentage points. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
 
-**After 15,000 + 1,000 updates both seeds are clearly ahead of today's network at equal updates, by 1.41 points on average,** at 67.2% and 67.5% of max. They are also ahead of the 4-hour copies, by 0.85 on average, for about 3.4 times the core-hours. Each row is paired with today's network of the same seed:
+**After 26,800 updates the first seed is 0.99 ± 0.15 points of max ahead of today's network, average against average, at about five times the training cost.** That is the fairest pair there is: both keep a right well, both finish with a slow average over about 1,000 updates, and their update counts are close (26,800 and 27,800). The seeds differ, there is one of each, and nothing here compares equal core-hours.
+
+| Seed 642556484 at 26,800, right well | Score | Topped out | Over its decayed copy | Over today's right-well average, 2469936583 | Over today's left-well average, 1717972484 |
+|---|---:|---:|---:|---:|---:|
+| 1,000 updates of falling rate | 67.8% (27,668) | 14.8% | | −0.21 ± 0.15 | +1.38 ± 0.16 |
+| average over about 300 | 68.6% (27,978) | 11.2% | +0.76 ± 0.16 | +0.55 ± 0.15 | +2.14 ± 0.15 |
+| **average over about 1,000** | **69.0% (28,155)** | 11.0% | +1.19 ± 0.16 | **+0.99 ± 0.15** | +2.58 ± 0.15 |
+| average over about 3,000 | 68.7% (28,026) | 14.6% | +0.88 ± 0.16 | +0.67 ± 0.15 | +2.26 ± 0.16 |
+
+- Today's averages, over about 1,000 updates, score 68.0% (27,753) and 66.4% (27,103).
+- **The well side could explain most of the same-seed leads in the next table.** This seed's larger network keeps a right well (80% of its boards, 2% left). Today's network with the same seed keeps a left one, and so does today's 1103189712. A right well is worth about [0.91 ± 0.14](#a-right-well-causes-a-higher-score) in today's network. The larger second seed's side hasn't been checked.
+- **It's still improving:** the 1,000-update average gained 0.82 ± 0.15 points from 15,000 to 26,800. At 15,000 it was level with today's right-well average (+0.16 ± 0.15).
+- 1,000 is the best of three lengths for the larger network. Today's right-well network is the better of two seeds. ± is race luck only.
+- [Each pairing](results/five/averages-paired.csv), [the larger network's averaged races](results/five/averages-races.csv), [today's](results/five/todays-averages-races.csv).
+
+**The decayed copies.** After 15,000 + 1,000 updates both seeds are clearly ahead of today's network at equal updates, by 1.41 points on average, at 67.2% and 67.5% of max. They are also ahead of the 4-hour copies, by 0.85 on average, for about 3.4 times the core-hours. Each row is paired with today's network of the same seed:
 
 | Five times the arithmetic | Updates | Score | Core-hours | Topped out | Equal updates | Today's after 2 hours (2.2) | 4 hours (4.2) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Seed 642556484 | 2,400 + 1,000 | 65.3% (26,644) | 2.4 | 13.3% | +1.74 ± 0.16 | −0.78 ± 0.15 | −1.39 ± 0.15 |
 | | 7,200 + 1,000 | 66.5% (27,121) | 6.4 | 17.4% | +1.31 ± 0.16 | +0.39 ± 0.15 | −0.22 ± 0.15 |
 | | **15,000 + 1,000** | **67.2% (27,399)** | 14.1 | 15.6% | **+1.07 ± 0.15** | +1.07 ± 0.15 | +0.46 ± 0.15 |
+| | **26,800 + 1,000** | **67.8% (27,668)** | 22.9 | 14.8% | **+1.12 ± 0.15** | +1.73 ± 0.15 | +1.12 ± 0.15 |
 | Seed 1103189712 | 2,400 + 1,000 | 65.0% (26,512) | 3.0 | 12.3% | +1.29 ± 0.15 | −0.73 ± 0.15 | −1.25 ± 0.15 |
 | | 7,200 + 1,000 | 66.4% (27,095) | 7.4 | 13.4% | +0.85 ± 0.16 | +0.70 ± 0.15 | +0.18 ± 0.15 |
 | | **15,000 + 1,000** | **67.5% (27,525)** | 14.3 | 13.2% | **+1.75 ± 0.15** | +1.75 ± 0.15 | +1.23 ± 0.15 |
 
 - **It's still improving, by 0.68 and 1.05 points from 7,200 to 15,000.** The lead at equal updates averages 1.52, 1.08 and 1.41 points at the three marks, so it is holding, not growing.
 - **Nothing here compares equal core-hours past 4.** Today's network gained about 0.6 points between its 2-hour and 4-hour copies, and has no from-scratch copy of this recipe at 6 or 14 core-hours. So the last column favours the larger network at 7,200 and more so at 15,000.
-- **The 14.1 and 14.3 core-hours are too high.** Other jobs on the machines slowed some of these updates up to three times. The second seed's leaves out about 20 minutes when it was paused, which its log and `paired.csv` count (15.6). At the undisturbed 0.67 s an update it would be about 12.
+- **The 14.1, 14.3 and 22.9 core-hours are too high.** Other jobs on the machines slowed some of these updates up to three times. The second seed's leaves out about 20 minutes when it was paused, which its log and `paired.csv` count (15.6). At the undisturbed 0.67 s an update it would be about 12.
 - **Time per move is about 270 µs,** timed on four cores at once. The equal-time comparison is under [inside a search](#five-times-the-arithmetic-inside-a-search).
 
-**A slow average of the weights beats the decayed finish here too, by 0.61 ± 0.15 points,** and needs none of its 1,000 extra updates. Second seed at 15,000 updates, copies every 40 updates since 3,440, the same 8,192 races:
+**A slow average of the weights beats the decayed finish here too, by 0.61 ± 0.15 points,** and needs none of its 1,000 extra updates. Second seed at 15,000 updates, copies every 40 updates since 3,440, the same 8,192 races, and the first seed beside it:
 
-| Finish | Score | Over the decayed copy | Topped out |
-|---|---:|---:|---:|
-| 1,000 updates of falling rate | 67.5% (27,525) | | 13.2% |
-| average over about 300 updates | 68.0% (27,749) | +0.55 ± 0.14 | 11.5% |
-| average over about 1,000 | **68.1% (27,773)** | +0.61 ± 0.15 | 14.4% |
-| average over about 3,000 | 67.5% (27,558) | +0.08 ± 0.15 | 18.2% |
+| Finish | Score | Over the decayed copy | Topped out | First seed | Over its decayed copy | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| 1,000 updates of falling rate | 67.5% (27,525) | | 13.2% | 67.2% (27,399) | | 15.6% |
+| average over about 300 updates | 68.0% (27,749) | +0.55 ± 0.14 | 11.5% | 68.0% (27,755) | +0.87 ± 0.15 | 10.7% |
+| average over about 1,000 | **68.1% (27,773)** | +0.61 ± 0.15 | 14.4% | **68.2% (27,820)** | +1.03 ± 0.15 | 12.6% |
+| average over about 3,000 | 67.5% (27,558) | +0.08 ± 0.15 | 18.2% | 67.5% (27,536) | +0.33 ± 0.14 | 19.1% |
 
-One seed, and the best of three lengths. 3,000 is too long while a network is still improving this fast. Compare averages with averages: today's network from scratch may gain as much. [Scores](results/five/averages.csv), `tools/five-averages.py`.
+The best of three lengths. 3,000 is too long while a network is still improving this fast. Compare averages with averages, as in the first table. [Scores](results/five/averages.csv), `tools/five-averages.py`.
 
 The first seed's 2,400 copy against today's network at each length, in points:
 
@@ -2030,15 +2065,26 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 
 - **Right-well networks lose 0.92 ± 0.32 when mirrored; left-well ones change by +0.10 ± 0.06** (standard errors over four networks each).
 - Training settles on either side by chance: 4 of these 8 went right.
-- **A right well probably scores a little higher, by 0.57 ± 0.28 points of max, but that isn't settled.** Comparing only runs of the same recipe, 9 left and 9 right, chance alone gives a gap this large about 3 times in 100. By recipe it runs from −0.35 to +1.33: right leads in four of six, by 0.94 for the baseline (three seeds a side). The question was asked after two of these gaps had been seen, so the odds flatter it. [Runs](results/tune/well-side.csv), [`tools/well_side.py`](tools/well_side.py).
+- **Among runs of the same recipe, the right-well ones score 0.57 ± 0.28 points of max more** (9 left, 9 right). That is only a correlation, and chance alone gives a gap this large about 3 times in 100. By recipe it runs from −0.35 to +1.33; for the baseline it is 0.94 (three seeds a side). [The next section](#a-right-well-causes-a-higher-score) tests the cause. [Runs](results/tune/well-side.csv), [`tools/well_side.py`](tools/well_side.py).
 - **Check the well before comparing two recipes on a few seeds.** The side is worth as much as many of the effects measured here. It is mostly settled by 2,400 updates.
 - [Races](results/tune/mirrored.csv).
 
-### Does the right side cause the higher score? Running
+### A right well causes a higher score
 
-Fixed at 11:50 UTC on 22 December, before any of these runs had a score. Four baseline seeds that had settled on a side by 2,400 updates have their whole training state mirrored there ([`tools/mirror_state.py`](tools/mirror_state.py)) and train on to 7,200 + 1,000: 642556484 and 1103189712 from left to right, 3626284108 and 1285976916 from right to left. Each is compared with its own unmirrored run, already scored.
+**Training with the well on the right gives 0.91 ± 0.14 points of max more than training with it on the left** (four seeds, standard error over seeds; 95% interval +0.47 to +1.35). Four baseline seeds had settled on a side by 2,400 updates. Their whole training state was mirrored there ([`tools/mirror_state.py`](tools/mirror_state.py)) and trained on to 7,200 + 1,000, against the same seed left alone:
 
-**Readout:** for each seed, the score as right-well minus the score as left-well, greedy, blocks 0–31. Then the mean over the four, with the standard error over seeds. The side is taken to matter if the 95% interval (t, 3 degrees of freedom: ± 3.18 standard errors) excludes zero. A run that changes side again after being mirrored stays in, and is named.
+| seed | settled | left alone | mirrored at 2,400 | right minus left |
+|---|---|---:|---:|---:|
+| 642556484 | left | 65.2% | 66.2% | +0.99 ± 0.16 |
+| 1103189712 | left | 65.6% | 66.1% | +0.50 ± 0.16 |
+| 3626284108 | right | 65.5% | 64.4% | +1.08 ± 0.16 |
+| 1285976916 | right | 65.9% | 64.9% | +1.07 ± 0.15 |
+
+- The runs, the comparison and the rule for calling it (the interval excludes zero) were fixed at 11:50 UTC on 22 December, before any mirrored run had a score.
+- All four kept the well on the side they were mirrored to.
+- Greedy races, blocks 0–31, paired by race; the ± in the table is race luck. Tested only on the baseline recipe, at 8,200 updates. Whether the gap lasts through longer training is not known.
+- **What to do with it:** mirror a run once at 2,400 updates if it has settled on the left, and carry on. That should be worth about 0.9 to half of all seeds, so about 0.45 on average, and it removes a source of spread between seeds. It is now an [optional step of the recipe](RECIPE.md#optional-steer-the-well-to-the-right). [Races](results/tune/flip.csv).
+- **When a run settles:** call it settled when one edge is the lowest column on at least half the boards and the other edge on at most 15%. That line was drawn after seeing the runs. By it, all 12 runs with 64 boards and 1,000 decisions an update, at rates from 0.00025 to 0.002, had settled by 1,600 updates. Before that the leading side can still change. None of the 16 runs checked changed side after settling. Two slower recipes took longer: one of two seeds with 32 boards settled between 3,200 and 4,000 updates, and one of two with 500 decisions an update first passed at 2,000 and stayed above the line only from 3,200. [Shares](results/tune/settling.csv), from 12 greedy games a point.
 
 ### Random mirroring
 
@@ -2046,9 +2092,23 @@ Fixed at 11:50 UTC on 22 December, before any of these runs had a score. Four ba
 
 A likely reason: the network never settled on a side. Its lowest column is at the left edge on 51% of boards and at the right on 25%, where the other networks here have one side on 70–90%. The game's own asymmetry also makes the mirrored boards' targets slightly wrong on 2–3% of boards. Neither was tested separately.
 
+### Continuing the record network at a lower rate: planned
+
+Written at 13:20 UTC on 22 December and changed at 13:29, both before the runs started. The change: two copies without the survival loss replace the two of seed 1717972484, because `-DSURVIVAL=0` had since gained 0.82 ± 0.11 from scratch.
+
+**That reason has since gone, noted at 13:51 before the start.** Both no-survival runs had settled on a right well and both controls on a left one, so [the side](#a-right-well-causes-a-higher-score) probably explains the gain. With 0.91 taken off, −0.10 ± 0.18 is left. The four copies stay as planned, purely as a test: all continue one network that already has a right well, so the side shouldn't confuse this comparison. Each copy's side is checked at the end.
+
+The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0.0005, goes on for 24,000 more at 0.0001, as [the student did](#continuing-the-student-in-self-play-for-24000-more-updates). There are four copies: two sets of pieces from there on ([`tools/new_pieces.py`](tools/new_pieces.py)), each with the survival loss as before and with it off (`-DSURVIVAL=0`). [`tools/carry.py`](tools/carry.py), averages with time constants of 300, 1,000 and 3,000 updates.
+
+- **Main comparison:** the mean of all four copies after 24,000 more updates, their 3,000-update averages, against `onephase-2469936583-27800-avg1000`. Without search, blocks 0–31, paired by race. The ± counts races as the unit, after averaging the copies on each race. Each copy is also given apart.
+- **Second comparison:** the survival loss off against on, paired by pieces, so two differences. Two can't measure their own spread, so it is a hint and not a result unless both agree and are well beyond race luck.
+- **With search:** the copies against the record player at its record settings on blocks 0–7, at 12,000 and 24,000 updates. No copy, average or mark is chosen on these races and then quoted as a record. That needs fresh races.
+- **Also reported:** every mark (6,000, 12,000, 18,000, 24,000) and the 1,000-update averages.
+- **Control:** the same seed going on at 0.0005, run separately, at equal updates. Without it a gain could be from more training or from the lower rate. It is one run, with the survival loss on.
+
 ### A rate that falls from the start
 
-**No clear winner between lowering the rate smoothly over the whole run and holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). Every gain comes from a seed where the two schedules also put the well on different sides, so side and schedule can't be told apart here.
+**No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates.
 
 The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. Scores are % of max, raw points in brackets. ± covers race luck only unless it says otherwise.
 
@@ -2067,7 +2127,7 @@ The recipe above from random weights, same seeds and pieces on both sides. The f
 
 ![Constant against falling rates, by seed](results/falling/falling-rate-v2.png)
 
-- **Side and schedule moved together.** All four falling runs settled on a right well; three of the four constant ones settled on a left well. Falling is ahead exactly where the sides differ, and behind on the only seed where both are right. A [right well](#left-and-right-wells) may score better, a falling rate may help, or the seeds may just differ. A fair test needs pairs on the same side, or many more seeds.
+- **Side and schedule moved together.** All four falling runs settled on a right well; three of the four constant ones settled on a left well. Falling is ahead exactly where the sides differ, and behind on the only seed where both are right. The 0.91 ± 0.14 taken off for a left well was measured on the constant recipe at 8,200 updates, so the correction is approximate, above all for the longer runs. Different seeds with the same side agree: three right-well constant runs at 8,200–8,600 updates average 65.9% (26,870), the four falling ones 65.6% (26,768).
 - **The falling runs land closer together:** 0.45 points of max from lowest to highest, against 2.12 for the constant ones. That was noticed afterwards, and may also come from the sides.
 - **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 0.47 ± 0.15. The falling pair averages 67.1% of max (27,383), which is 0.82 ± 0.18 above run 1 of the generator and level with the first student (−0.16 ± 0.18). The constant pair averages 66.6% (27,190). No single network clearly passes the student; the best two are 0.16 ± 0.20 and 0.15 ± 0.20 above it.
 - **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 0.83 ± 0.16 and 0.70 ± 0.15.

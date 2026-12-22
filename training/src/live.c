@@ -111,13 +111,24 @@ static void trainer(unsigned seed,double seconds,const char *from){
  fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
 }
 // SEARCH=k in the environment looks one piece ahead: the k safest landings are judged again by the average,
-// over the next piece, of the safest reply.
+// over the next piece, of the safest reply. Most boards are nowhere near danger, so two limits save time.
+// SEARCH_ABOVE=x searches only when the safest landing's log risk is above x. SEARCH_WITHIN=f looks only at
+// landings within f times the safest one's risk. With one left there is nothing to search.
+static double searchAbove=-INFINITY,searchWithin=INFINITY;static long searched;
 static Board lookahead(const Board *b,int piece,const Base *base,int keep){
  Board c[MAXC],best;float v[MAXC];int n=choices(b,piece,c);double low=INFINITY;best.finished=1;
  for(int i=0;i<n;i++)if(!c[i].finished){c[i].horizon=1;v[i]=nearby(base,c+i,&s.target,&slow);}
+ double cut=INFINITY;
+ {
+  int k=-1;for(int i=0;i<n;i++)if(!c[i].finished&&(k<0||v[i]<v[k]))k=i;
+  if(k<0||START+v[k]<=searchAbove)keep=1;else cut=v[k]+log(searchWithin);
+  int left=0;for(int i=0;i<n;i++)left+=!c[i].finished&&v[i]<=cut;
+  if(keep==1||left<2)return k<0?best:c[k];
+ }
+ searched++;
  while(keep--){
   int k=-1;for(int i=0;i<n;i++)if(!c[i].finished&&(k<0||v[i]<v[k]))k=i;
-  if(k<0)break;
+  if(k<0||v[k]>cut)break;
   Base next;Cache scratch;Board out;double risk=0;prepare(c+k,&s.target,&slow,&next,&scratch);
   for(int q=0;q<7;q++)risk+=exp(safest(c+k,q,&s.target,&slow,&next,&out));
   if(risk<low){low=risk;best=c[k];}
@@ -127,6 +138,8 @@ static Board lookahead(const Board *b,int piece,const Base *base,int keep){
 }
 static void player(char **argv){
  int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;
+ if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
+ if(getenv("SEARCH_WITHIN"))searchWithin=atof(getenv("SEARCH_WITHIN"));
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  build(&s.target,&slow);int seed=atoi(argv[3]);long most=atol(argv[4]),limit=atol(argv[5]);
  ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
@@ -140,6 +153,7 @@ static void player(char **argv){
  }
  const char *name=strrchr(argv[2],'/');
  printf("%s,%d,%d,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%.2f\n",name?name+1:argv[2],CEILING,seed,pieces,died,points,clears[1],clears[2],clears[3],clears[4],(double)(clock()-start)/CLOCKS_PER_SEC);
+ if(search)fprintf(stderr,"searched %.1f%% of moves\n",100.*searched/pieces);
 }
 #ifndef TEST
 int main(int argc,char **argv){

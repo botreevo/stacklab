@@ -10,6 +10,8 @@ runs-long/cache) by build and model contents, so an interrupted run resumes. WID
   OUT.csv           one row per player and game
   OUT-paired.csv    each arm minus the first, with standard errors over seeds and over blocks
   OUT-survival.csv  share of races still alive, and deaths per million since the last row
+Deaths in a race's last 50 pieces are counted apart from earlier ones: with the end in sight, a player
+can risk its board for points, and has little left to lose.
 """
 import csv, hashlib, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 out, lengths = sys.argv[1], [int(x) for x in sys.argv[2].split(',') if int(x)]
+ENDING = 50
 blocks, width = int(os.environ.get('BLOCKS', 32)), os.environ.get('WIDTH', '32')
 assert blocks <= 100, 'blocks 100-115 are for final confirmation only'
 cache = Path(os.environ.get('LONG_CACHE', 'runs-long/cache')); cache.mkdir(parents=True, exist_ok=True)
@@ -74,7 +77,12 @@ for i, (p, r, play, kind, _) in enumerate(games):
         pieces, dead = x[:, 2].sum(), x[:, 1].sum()
         row.update(mean=round(per.mean(), 1), se_blocks=round(per.std(ddof=1) / blocks ** .5, 1), topped_pct=round(100 * x[:, 1].mean(), 2),
                    points_per_100=round(100 * x[:, 0].sum() / pieces, 1), deaths_per_million=round(1e6 * dead / pieces, 1), pieces=pieces)
+        cut = r - ENDING; mid = np.array([((y[:, 1] == 1) & (y[:, 2] <= cut)).sum() for y in part])
+        before = np.array([np.minimum(y[:, 2], cut).sum() for y in part])
+        row.update(mid_deaths_per_million=round(1e6 * mid.sum() / before.sum(), 1), topped_before_ending_pct=round(100 * mid.sum() / len(x), 2),
+                   topped_in_ending_pct=round(100 * (dead - mid.sum()) / len(x), 2))
         score[p['arm'], p['seed'], row['game'], 'points'] = per
+        score[p['arm'], p['seed'], row['game'], 'mid-game deaths per million'] = 1e6 * mid / before
         step = max(r // 20, 1)
         for a in range(0, r, step):
             z = min(a + step, r); alive = (x[:, 2] > a).sum()
@@ -85,7 +93,8 @@ for i, (p, r, play, kind, _) in enumerate(games):
         points, deaths = (np.array(v) for v in zip(*part))
         per = points / 200                        # 20,000 pieces a block
         row.update(mean=round(per.mean(), 1), se_blocks=round(per.std(ddof=1) / blocks ** .5, 1), topped_pct='',
-                   points_per_100=round(per.mean(), 1), deaths_per_million=round(deaths.mean() * 50, 1), pieces=20000 * blocks)
+                   points_per_100=round(per.mean(), 1), deaths_per_million=round(deaths.mean() * 50, 1), pieces=20000 * blocks,
+                   mid_deaths_per_million='', topped_before_ending_pct='', topped_in_ending_pct='')
         score[p['arm'], p['seed'], 'continuous', 'points per 100'] = per
         score[p['arm'], p['seed'], 'continuous', 'deaths per million'] = deaths * 50.
     table.append(row)

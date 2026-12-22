@@ -1,4 +1,4 @@
-network,trained_for,discount,direct_pieces,direct_deaths,share_of_cleared_lines_pct,tetrises_per_life
-tetris-rc-high-1000-1,life worth 1000 Tetrises,.997,2000000,15,58.3,133000
-tetris-rc-high-10-1,life worth 10 Tetrises,.997,2000000,324,65.8,6172
-tetris-rc-burned-20-1,burned line costs 1/20 life,.997,2000000,2288,70.8,59.6
+network,trained_for,discount,direct_pieces,direct_deaths,share_of_cleared_lines_pct,pieces_per_life,tetrises_per_life,tetrises_low,tetrises_high
+tetris-rc-high-1000-1,life worth 1000 Tetrises,0.997,2000000,15,58.3,133333,7773,5161,1.574e+04
+tetris-rc-high-10-1,life worth 10 Tetrises,0.997,2000000,324,65.8,6173,404.3,364.6,453.7
+tetris-rc-burned-20-1,burned line costs 1/20 life,0.997,2000000,2288,70.8,874,59.61,57.26,62.15

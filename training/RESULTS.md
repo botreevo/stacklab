@@ -829,7 +829,7 @@ The last 60 pieces alone, 1,600 positions from 335 races, 256 playouts a landing
 - **Neither figure is a hard ceiling.** Each counts one changed move, then the same play as before. Better play throughout could reach boards this player never sees. Rivals more than 75 points behind are left out, and the playouts are by a weaker player than the one being judged.
 - The run comes in pieces of 100 positions, and time limits cut some of them short, so it covers 1,795 of 2,400 planned. No position was left out for its result. A first version of this section, with 1,366 positions, had 3.1% at 100 pieces.
 
-[Whole races](results/headroom-whole.csv), [last 60 pieces](results/headroom-last60.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
+[Whole races](results/headroom-whole.csv), [last 60 pieces](results/headroom-last60.csv), [every landing with its board, playout means and errors](results/headroom-landings.csv.gz), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
 
 ### How much is left to gain, pilot
 

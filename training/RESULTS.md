@@ -777,7 +777,7 @@ SEEDS=325 COMPUTE_INPUT=build-averaged COMPUTE_OUTPUT=runs-averaged python3 tool
 
 The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. The higher rate was stopped at 14,620 updates. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
 
-Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. The second seed at 0.0001 is still running.
+Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay.
 
 | Learning rate | Updates | Constant rate | Decayed | Decayed, against the student | Decayed, against the generator |
 |---|---:|---:|---:|---:|---:|
@@ -789,7 +789,7 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 | 0.0005 | 14,620 | 26,404 | 26,816 | +561 ± 186 | −341 ± 169 |
 
 - **The lower rate has pulled ahead:** its later decayed copy leads the higher rate's by 707 ± 177. The two were level six thousand updates earlier. Since then it gained 606 ± 178, and the higher rate changed by −47 ± 172. With one run each, this could still be luck of the run.
-- **A second seed doesn't clearly repeat the win.** From the same fitted start at rate 0.0001, its decayed copies score 27,135 at 8,508 updates and 27,134 at 14,596. The second is level with the generator (−23 ± 173) and 389 ± 179 behind the first seed's. It is 879 ± 188 above the student it started from. The two seeds average 171 ± 148 above the generator at 14,596 updates; ± is race luck only. So self-play improves the student on both seeds, and the confirmed result above holds for that one network, not yet for the method.
+- **A second seed reaches the same level, more slowly.** From the same fitted start at rate 0.0001, its decayed copies score 27,135 at 8,508 updates, 27,134 at 14,596 (389 ± 179 behind the first seed) and 27,473 at 21,148 (36 ± 172 ahead). It was stopped there, as decided beforehand. That last copy is 315 ± 170 above the generator, and at that point the two seeds average 298 ± 148 above it. ± is race luck only, on development blocks. Only the first seed's copy has been confirmed on reserved blocks.
 - **It levels off after about two hours.** The decayed copy at 27,420 updates (3.45 h) is 1 ± 183 from the one at 14,596 (1.88 h), so the run was stopped there.
 - **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.

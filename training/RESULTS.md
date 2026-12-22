@@ -702,7 +702,8 @@ Andrew's idea: train several networks from scratch, combine their values into on
 - The teacher values 1,280,000 decisions. Four copies are fitted from their own random weights, 40,000 steps each, and each then plays itself for 9,600 updates at rate .0001 with its own pieces. The score is the average over about 1,000 updates, greedy, blocks 0–31.
 - Each copy is charged for everything: the whole cohort, the labels, its fit and its self-play. That is about 43,200 updates of training plus about an hour, near 50,000 updates in all.
 - It's compared with networks trained alone from scratch to 54,000 updates at a constant rate, averaged the same way. The result is the mean over copies minus the mean over those seeds, with the standard error over seeds. No network is picked or dropped. The four copies share a teacher, so that error leaves out the luck of the cohort.
-- The survival output stays in the copies' self-play, because the 54,000-update runs have it. Leaving it out can only be an extra arm (added at 13:31 UTC, before any copy was trained).
+- The survival output stays in the copies' self-play, because the 54,000-update runs have it. (Added at 13:31 UTC, before any copy was trained.)
+- Every network's well side is reported. A right well is worth [0.91 ± 0.14](#a-right-well-causes-a-higher-score), and of the two 54,000-update runs one is right and one left. So a second figure takes 0.91 off every right-well network on both sides. The gain counts as shown only if both figures are above two standard errors. (Added at 13:52 UTC, before any copy was trained.)
 - Averages over 3,000 updates, the falling-rate runs and longer self-play are reported beside it, and don't decide it.
 - Copies are compared with the original cohort for how alike they are: how often two choose the same move, and which side each keeps its well.
 

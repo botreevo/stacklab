@@ -2641,7 +2641,24 @@ Paired by race, mean of the two seeds, ± race luck:
 - **How.** An average moves towards the playing network every 40 updates and is never used for play or training. These began from the network at 22,800 updates, so at 27,800 the longest still had 19% of its weight there.
 - Development races only. Updates took 0.63 s on average over the 54,000, and machine speeds vary, so compare updates rather than hours with other runs.
 
-[Scores](results/averages/summary.csv), [races](results/averages/races.csv).
+**A falling rate over the same 54,000 updates ends up level with the constant rate's average, when both keep the same well.** The rate follows a cosine from 0.0005 to 0.00002. Same seeds and races, 9.5 core-hours each. Both falling runs keep a right well.
+
+| Updates | Network | Constant, 1717972484 (left) | Falling, 1717972484 (right) | Constant, 2469936583 (right) | Falling, 2469936583 (right) |
+|---:|---|---:|---:|---:|---:|
+| 27,800 | average over 1,000 | 66.43 | 68.16 | 68.03 | 68.56 |
+| 54,000 | own finish: decayed, or last | 66.35 | [68.80](models/onephase-falling-1717972484-54000.bin) | 68.38 | [69.00](models/onephase-falling-2469936583-54000.bin) |
+| 54,000 | average over 300 | 67.08 | 68.90 | 68.76 | 69.14 |
+| 54,000 | average over 1,000 | 67.20 | [68.86](models/onephase-falling-1717972484-54000-avg1000.bin) | 69.01 | [69.21](models/onephase-falling-2469936583-54000-avg1000.bin) (28,237) |
+| 54,000 | average over 3,000 | 67.40 | [68.81](models/onephase-falling-1717972484-54000-avg3000.bin) | 69.17 | [69.25](models/onephase-falling-2469936583-54000-avg3000.bin) (28,256) |
+
+![Finishes at 54,000 updates](results/averages/falling-54000-v1.png)
+
+- **The one fair pair is 2469936583**, right-welled both ways. Falling minus constant there: +0.20 ± 0.11 with the 1,000-update averages, +0.09 ± 0.17 with the 3,000. On the other seed falling leads by 1.67 ± 0.12 and 1.40 ± 0.12, but it also has the better well side, worth about 0.91.
+- **With a falling rate, averaging adds little at the end:** +0.14 ± 0.10 over the last network, mean of two seeds. The low rate has already done that job. Part-way, at 27,800, it still adds 1.00 ± 0.10.
+- **Against a decayed finish, falling is ahead even on the fair pair,** by 0.62 ± 0.18. So 1,000 updates of decay is the weakest of the three finishes at this length.
+- **Which to use:** the constant rate with an average, because it can be stopped or continued at any point. A falling run has to know its length beforehand.
+
+[Scores](results/averages/summary.csv), [constant races](results/averages/races.csv), [falling races](results/averages/falling-races.csv.gz).
 
 ### Why does the gain disappear with search? Not because of borrowed parts
 
@@ -2793,7 +2810,7 @@ Where longer training changed the choice without search, the record network's ow
 
 ### A rate that falls from the start
 
-**No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates.
+**No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates. [At 54,000](#twice-as-long-and-an-average-for-a-finish) falling does beat a decayed finish, and is level with a running average.
 
 The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. Scores are % of max, raw points in brackets. ± covers race luck only unless it says otherwise.
 

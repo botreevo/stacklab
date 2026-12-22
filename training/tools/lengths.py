@@ -7,6 +7,7 @@ usage: GEN=<turbostack-gen checkout> RUN1=<run1-gen11900.weights> python3 tools/
 Players are in PLAYERS below. Finished pieces of work are kept in RACES (default runs-lengths), so the same command
 resumes. A Zen network plans at most its own horizon ahead, and the 27K network is shown at
 most its 130 lines (about 340 pieces), as in RESULTS.md.
+pct_of_max is points over 120 a piece for the race's full length, which is what all Tetrises would earn.
 Blocks 100-131 are for confirming players already chosen, and are refused without CONFIRM=1. Give those a RACES_DIR of their own.
 """
 import csv, math, os, re, statistics as st, subprocess, sys
@@ -108,7 +109,7 @@ def table(target):
     rows.sort(key=lambda r: (r['length'], r['status'] != 'ok', -r['points']))
     with open(target, 'w', newline='') as f:
         w = csv.DictWriter(f, rows[0], lineterminator='\n'); w.writeheader(); w.writerows(rows)
-    for r in rows: print(f"{r['length']:>6} {r['player']:26} {r['races']:5} {r['points']:>9} ± {r['se']:<8} tet {r['tetris_rate_pct']:5} top {r['topped_pct']:5} dpm {r['deaths_per_million_before_last_50']:6} us {r['us_per_move']:5} vs best {r['minus_best']} ± {r['minus_best_se']}{'' if r['status'] == 'ok' else ' INVALID'}")
+    for r in rows: print(f"{r['length']:>6} {r['player']:26} {r['races']:5} {r['pct_of_max']:5}% ± {r['pct_se']:<5} {r['points']:>9} tet {r['tetris_rate_pct']:5} top {r['topped_pct']:5} dpm {r['deaths_per_million_before_last_50']:6} us {r['us_per_move']:5} vs best {r['minus_best_pct']} ± {r['minus_best_pct_se']}{'' if r['status'] == 'ok' else ' INVALID'}")
 def rank(status): # one row per player and length in RACES. Rows that aren't ok are compared with nothing
     rows = []; f = lambda x, d: '' if x == '' else round(x, d)
     for length in sorted({int(p.name) for n in PLAYERS if n not in CHECKS for p in (RACES / slug(n)).glob('*')}):
@@ -121,9 +122,9 @@ def rank(status): # one row per player and length in RACES. Rows that aren't ok 
             early = sum(x[1] and x[4] <= length - 50 for x in v); lived = sum(min(x[4], length - 50) for x in v); top = dead / k
             both = r.keys() & got[best].keys(); gap = mean([r[i][0] - got[best][i][0] for i in both]) if status == 'ok' and n != best and len(both) > 1 else ('', '')
             rows.append(dict(length=length, player=n, status=status, planning_horizon=horizon(n, length), us_per_move=idle(n, length) or '', networks_per_move=f(networks(n, length) or '', 1), races=k, blocks=' '.join(map(str, sorted({b for b, _ in r}))),
-                points=f(score, 1), se=f(se, 1), points_per_piece=f(score / length, 2), tetris_rate_pct=f(100 * rate, 2), tetris_rate_se=f(100 * spread, 2),
+                pct_of_max=f(score / length / 1.2, 2), pct_se=f(se / length / 1.2, 2), points=f(score, 1), se=f(se, 1), points_per_piece=f(score / length, 2), tetris_rate_pct=f(100 * rate, 2), tetris_rate_se=f(100 * spread, 2),
                 topped_pct=f(100 * top, 2), topped_se=f(100 * math.sqrt(top * (1 - top) / (k - 1)), 2), deaths_per_million_before_last_50=f(1e6 * early / lived, 1),
-                best_at_length=best if status == 'ok' else '', minus_best=f(gap[0], 1), minus_best_se=f(gap[1], 1), paired_races=len(both)))
+                best_at_length=best if status == 'ok' else '', minus_best_pct=f(gap[0] / length / 1.2 if gap[0] != '' else '', 2), minus_best_pct_se=f(gap[1] / length / 1.2 if gap[1] != '' else '', 2), minus_best=f(gap[0], 1), minus_best_se=f(gap[1], 1), paired_races=len(both)))
     return rows
 
 if __name__ == '__main__':

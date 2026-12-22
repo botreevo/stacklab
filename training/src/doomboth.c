@@ -2,9 +2,12 @@
    the same flags, and always LONG_CYCLE=1. PRICE in the environment is the price on dying.
 
    doomboth levels MODEL SEED PIECES                  doomboth spells MODEL SEED PIECES LEVEL OUT
+        spells also prints pieces,deaths,Tetrises,lines cleared
    doomboth replay MODEL SPELLS LEVEL TIMES SEED      as src/doom.c, where the risk is that of the landing this
         player picks, and not of the safest one. The search is both.c's.
-   doomboth rate MODEL SEED PIECES                    Tetrises a piece in greedy play */
+   doomboth rate MODEL SEED PIECES                    Tetrises a piece in greedy play
+   With SEARCHED=1 in the environment, levels, spells and rate play with the search too, so replays needn't start where
+   the search does. For players whose risk is seldom low enough to go without it. */
 #define TESTING
 #include "both.c"
 #if !LONG_CYCLE
@@ -22,23 +25,30 @@ static Board clean(Board b){b.linesCleared=b.score=b.tetrises=0;return b;}
 static float greedy(Board *b,int piece,Board *o){
  Base base;Cache z;b->horizon=1;ready(b,&s.target,&slow,&base,&z);float v=pick(b,piece,&s.target,&slow,&base,o).risk;return o->finished?0:v;
 }
+// A move with the search, if any, where the risk is above searchAbove. Returns what greedy does.
+static float played(Board *b,int piece,int search,Board *o){
+ float v=greedy(b,piece,o);
+ if(search&&v>searchAbove&&!o->finished){Base base;Cache z;ready(b,&s.target,&slow,&base,&z);pickAhead(b,piece,&base,search,o);}
+ return v;
+}
+static int always(void){if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));return getenv("SEARCHED")&&getenv("SEARCH")?atoi(getenv("SEARCH")):0;}
 static void show(FILE *f,const Board *b,int piece,long at){for(int r=0;r<20;r++)fprintf(f,"%03x",b->rows[r]);fprintf(f,",%d,%ld\n",piece,at);}
 static void levels(char **a,int write){
- openNet(a[2]);long n=atol(a[4]),above[21]={0},spells[21]={0},died=0;int in[21]={0},inside=0;
+ openNet(a[2]);int search=always();long n=atol(a[4]),above[21]={0},spells[21]={0},died=0,tet=0,lines=0;int in[21]={0},inside=0;
  double level=write?atof(a[5]):0;FILE *f=write?fopen(a[6],"w"):0;ENDLESS(rng,atoi(a[3]));Board b={0},o;
  for(long i=0;i<n;i++){
-  int piece=nextLongPiece(&rng);float v=greedy(&b,piece,&o);
+  int piece=nextLongPiece(&rng);float v=played(&b,piece,search,&o);tet+=o.linesCleared==4;lines+=o.linesCleared;
   if(write){if(v>level&&!inside){inside=1;show(f,&b,piece,i+1);}else if(v<=level-1)inside=0;}
   for(int x=1;x<=20;x++){if(v>-x){above[x]++;if(!in[x]){in[x]=1;spells[x]++;}}else if(v<=-x-1)in[x]=0;}
   if(o.finished){died++;o=(Board){0};inside=0;memset(in,0,sizeof in);}
   b=clean(o);
  }
- if(write)fclose(f);
+ if(write){fclose(f);printf("%ld,%ld,%ld,%ld\n",n,died,tet,lines);}
  for(int x=20;x&&!write;x--)printf("%d,%ld,%ld,%ld,%ld\n",-x,n,above[x],spells[x],died);
 }
 static void rate(char **a){
- openNet(a[2]);long n=atol(a[4]),t=0;ENDLESS(rng,atoi(a[3]));Board b={0},o;
- for(long i=0;i<n;i++){greedy(&b,nextLongPiece(&rng),&o);if(o.finished)o=(Board){0};t+=o.tetrises-b.tetrises;b=clean(o);}
+ openNet(a[2]);int search=always();long n=atol(a[4]),t=0;ENDLESS(rng,atoi(a[3]));Board b={0},o;
+ for(long i=0;i<n;i++){played(&b,nextLongPiece(&rng),search,&o);if(o.finished)o=(Board){0};t+=o.tetrises-b.tetrises;b=clean(o);}
  printf("%.7f\n",(double)t/n);
 }
 static void replay(char **a){
@@ -47,7 +57,7 @@ static void replay(char **a){
  double up=getenv("UP")?atof(getenv("UP")):INFINITY;FILE *out=getenv("OUT")?fopen(getenv("OUT"),"w"):0;
  // NEAR=file writes, for each death, one board from each of live.c's shelves of distance: distance,rows,price
  FILE *near=getenv("NEAR")?fopen(getenv("NEAR"),"w"):0;static uint16_t trail[Trail][20];Pieces luck={(uint32_t)seed};
- char line[200],rows[80];int first,g=0;assert(searchAbove>=level||!search);
+ char line[200],rows[80];int first,g=0;assert(searchAbove>=level||!search||getenv("SEARCHED"));
  while(fgets(line,sizeof line,f)){
   assert(sscanf(line,"%60[^,],%d",rows,&first)==2);Board start=fromRows(rows);int died=0;long n=0;clock_t t=clock();
   for(int k=0;k<times;k++){

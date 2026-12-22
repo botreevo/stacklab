@@ -435,6 +435,23 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 - **The gain comes from living longer, not from more Tetrises.** They live 2.9M and 4.0M pieces against 0.64M, but only 10% and 7% of lines are Tetrises, against 27–28%. At 500,000 the mean loss goes too far (estimated 10,200 Tetrises per life), so its best price is lower than the log loss's. Prices under 150,000 haven't been tried with both.
 - **Quick estimates are good for ranking, not for the last word.** For the mean loss's two seeds they gave 24,900 and 21,900, where direct play gave 18,014 and 26,591.
 
+**Weighting the bank's boards back towards ordinary play makes the player worse.** The bank makes risky boards far commoner in training than in play. `CORRECT=a` weights each board, for both outputs, by (how often clean play meets its risk region / how often training does) to the power a, with regions split at log risk -9, -6 and -3, and scales each batch to average 1. Mean loss, price 150,000, same start and length as above, greedy. All rows are [quick estimates](results/selfprice-quick.csv), not direct play. Intervals cover deaths only, not differences between training runs.
+
+| Training | Seed | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises |
+|---|---:|---:|---:|---:|
+| no bank | 1 | 24,900 (21,600–28,700) | 1,299,000 (1,126,000–1,499,000) | 19.1% |
+| no bank | 2 | 21,900 (19,200–25,100) | 1,177,000 (1,030,000–1,346,000) | 18.6% |
+| bank, a = 0 | 1 | 28,500 (24,300–33,300) | 2,926,000 (2,504,000–3,420,000) | 9.7% |
+| bank, a = 0 | 2 | 24,700 (20,900–29,200) | 3,765,000 (3,186,000–4,449,000) | 6.6% |
+| bank, a = 0.5 | 1 | 17,000 (14,700–19,600) | 1,783,000 (1,540,000–2,064,000) | 9.5% |
+| bank, a = 0.5 | 2 | 5,700 (4,900–6,700) | 2,808,000 (2,394,000–3,295,000) | 2.0% |
+| bank, a = 1 | 1 | 19 (17–22) | 355,000 (311,000–406,000) | 0.1% |
+| bank, a = 1 | 2 | 2,700 (2,400–3,100) | 88,000 (78,000–99,000) | 31.2% |
+
+- **Likely reason, not tested:** every board learns its risk from the boards after it, back from the ones about to die. At a = 1 those count about 1/3,000 as much as ordinary ones, so their risk is learned badly and the error spreads. The clean games beside training point the same way: at the end they died about 4 times as often as predicted at a = 1, and 1.6 to 1.8 times at a = 0.5.
+- **It corrects for the random spells too,** which every arm has, including the one without a bank. So a = 1 goes further than undoing the bank. Correcting only for the bank's extra boards is gentler and untested.
+- The recipe stays at the mean loss and the bank with no correction.
+
 **The larger shape agrees so far.** Rows and columns at 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, [quick estimates](results/selfprice-quick.csv), greedy: 379,000 (328,000–439,000) and 512,000 (440,000–597,000) Tetrises per life for two seeds of the mean loss and bank, against 261,000 (229,000–299,000) for a second seed of the log loss and 241,000 (179,000–325,000) for its first. Direct play on 100M pieces is running.
 
 ```sh

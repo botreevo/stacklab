@@ -1,0 +1,4 @@
+player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
+rc-v50000,15,40000000,32,1250000,885456,1827487,66.413,32.24,17.76,2.86,47.13,55.7,0.0471315,58914,41733,86132
+rc-v150000,15,40000000,18,2222222,1406086,3749552,47.247,38.55,25.89,8.46,27.1,57.8,0.0270972,60216,38101,101602
+rc-v500000,15,10000000,0,,2710850,,17.817,65.94,31.84,2.2,0.01,52.8,1.49e-05,,40,

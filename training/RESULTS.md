@@ -4,7 +4,7 @@ The primary metrics are points per piece and total points in a race of fixed len
 
 ## Best player at 340 pieces, confirmed
 
-The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
+The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, [four hours of one simple recipe](#the-best-from-scratch-player) with the same kind of search, averages **30,049 ± 54**, 72 ± 62 below it.
 
 These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability. The Tetris rate is the share of all lines that went in Tetrises, pooled over the races, with standard errors of 0.1–0.2.
 
@@ -27,6 +27,29 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
 - Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The three marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). Three ahead was first timed over 30 races a round at 1,482, too low; over 80 races, two of each at once, it took 4,475 µs beside the student's 5/3 at 4,230 (1,626), which gives 1,720. [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
+
+### The best from-scratch player
+
+**About 4.2 core-hours of one-phase self-play from random weights, plus search, scores 30,049 ± 54.** That is 318 ± 63 above the generator's best player, whose network took about 22 core-hours, and 72 ± 62 below the student's. The network is [seed 642556484 of the one-phase recipe](#rows-and-columns-from-random-weights-in-one-phase) after 26,800 + 1,000 updates, [the weights](models/onephase-642556484-27800.bin). Settings were fixed from blocks 0–7, then run once on blocks 100–115, 4,096 races each ([every race](results/confirmation-340-onephase-search.csv)).
+
+| search | points | over the generator's 5/3 (29,732) | over the student's three ahead (30,121) | Tetrises | Tetris rate | topped out | network evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| adaptive, price 0.002, two ahead | 29,844 ± 54 | +112 ± 65 | −277 ± 62 | 23.34 | 72.1% | 5.1% | 298 |
+| adaptive, price 0.001, up to three ahead | 30,049 ± 54 | +318 ± 63 | −72 ± 62 | 23.53 | 72.6% | 5.1% | 767 |
+
+- **The third piece adds 206 ± 58 here,** for 2.6 times the evaluations. Development races had it at +16 ± 85.
+- **One seed.** It was chosen for being the better of two in greedy races. Four seeds of the recipe [spread by about 300 points](#rows-and-columns-from-random-weights-in-one-phase) without search; how they spread with it is not known.
+- **Time per move isn't measured well yet:** the machine's speed was swinging too much. The student's three-ahead player makes 833 evaluations a move in 1.7 ms, so about 1.6 ms for this one, and roughly 0.6 ms for two ahead.
+- **Its own pruner wasn't needed.** Best 3 with [its pruner](models/pruner/onephase-642556484-27800-medium.net) to 80% is +5 ± 127 against unpruned (512 races) and +126 ± 106 against run 1's pruner (1,024). The [two-ahead table](models/adaptive/onephase-642556484-27800-two-ahead.txt) is its own, the three-ahead one is the generator's. Both fits came from `tools/refit.sh`. [Pruner quality](results/onephase-pruner-screen.csv).
+
+Development, blocks 0–7, 2,048 races each ([every race](results/onephase-search-4h.csv)):
+
+| search | points | Tetris rate | topped out |
+|---|---:|---:|---:|
+| greedy | 27,062 ± 100 | 65.0% | 13.6% |
+| best 3 | 29,285 ± 78 | 70.4% | 8.1% |
+| adaptive 0.002, two ahead | 29,810 ± 79 | 71.9% | 4.9% |
+| adaptive 0.001, three ahead | 29,826 ± 82 | 72.0% | 5.1% |
 
 ### What topping out costs
 
@@ -258,6 +281,28 @@ With nothing to earn from them, triples fall from 13% to 7% of lines at that sha
 
 The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Direct play of 100 million pieces takes about 29 core-minutes for 20%. `TIMES` sets how many replays it makes, so ranking can be quicker. Direct play on fresh pieces still decides what is reported.
 
+**The larger shape: rows and columns.** Turbo10's settings and survivor, one seed, 3,900 updates, greedy on fresh pieces (40 million for the first two). [Data](results/tetris-rc.csv).
+
+| V | Deaths | Tetrises per life | 95% interval | Pieces per life | Lines as Tetrises |
+|---:|---:|---:|---:|---:|---:|
+| 50,000 | 32 | 59,000 | 42,000–86,000 | 1,250,000 | 47% |
+| 150,000 | 18 | 60,000 | 38,000–102,000 | 2,222,000 | 27% |
+| 500,000 | 0 in 10M | – | – | over 2.7M | 0.01% |
+
+- The shape helps a lot: at V = 50,000 the small bands made 10,400.
+- The rule makes no clear difference here. The same shape trained on normal scores at 3e7, which is V = 25,000, made about 55,000 with 47% of lines as Tetrises.
+- Only V = 50,000 had a fair chance. All three began from a pure survivor. V = 50,000 took off after about 1,000 updates, 150,000 only after about 3,000, and 500,000 never did.
+
+**Starting from a network that already makes Tetrises.** The same three values, 3,900 more updates each from the V = 50,000 network above (`FROM_BOTH=1`), one seed. **These are estimates** from `tools/raredeaths.py`, with 95% intervals that are a little narrow. Look-ahead is `SEARCH=3:ABOVE=-10`. [Data](results/tetris-rc-rare.csv), networks `models/tetris-rc-next-V-1.bin`.
+
+| V | Lines as Tetrises | Tetrises per life, greedy | Pieces per life | Tetrises per life, look-ahead | Pieces per life |
+|---:|---:|---:|---:|---:|---:|
+| 50,000 | 49% | 70,000 (57,000–85,000) | 1,400,000 | 250,000 (190,000–320,000) | 5,100,000 |
+| 150,000 | 46% | 130,000 (110,000–160,000) | 2,900,000 | 670,000 (480,000–940,000) | 15,000,000 |
+| 500,000 | 40% | 240,000 (180,000–320,000) | 6,000,000 | 1,100,000 (660,000–1,900,000) | 28,000,000 |
+
+Now a higher V gives more Tetrises per life all the way up, for only a few points of Tetris share. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on 100 million fresh pieces decides what stands.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here
@@ -287,7 +332,7 @@ The best fixed prices so far, 150,000 and 500,000 Tetrises, reach 16,443 and 21,
 
 Squared error on the log of risk settles on a geometric mean, which is below the real one. `meanRisk` in [both.c](src/both.c) uses target/risk + log risk, which settles on the mean. **It closes roughly half of the gap at ordinary boards, not all of it.** These two networks ended at different prices and play differently, so the comparison is suggestive only. The rest may come from picking the landing whose risk is guessed lowest and then learning from that guess.
 
-**At fixed prices the new loss looks better, if the start is right.** Same training length, greedy, one row a network. Lifetimes are quick estimates from [raredeaths.py](tools/raredeaths.py), not direct play yet. [Data](results/selfprice-quick.csv).
+**At fixed prices, the start matters.** Same training length, greedy, one row a network. Lifetimes are quick estimates from [raredeaths.py](tools/raredeaths.py), not direct play; the first row is scored directly further down, and does worse. [Data](results/selfprice-quick.csv).
 
 | Price in Tetrises | Start | Targets | Seed | Pieces per life (95%) | Tetrises per life (95%) |
 |---:|---|---|---:|---:|---:|
@@ -300,9 +345,24 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 | 150,000 | survivor | several steps | 1 | 3,094,800 (2,584,000–3,706,600) | 330 (280–400) |
 | 150,000 | survivor | several steps | 2 | 4,017,800 (3,505,300–4,605,300) | 790 (690–910) |
 
-- **A high price traps a pure survivor.** At 150,000 both seeds from the survivor hardly make Tetrises, so they never learn what one is worth. From a network that already makes them, the same price gives the best small network so far. At 50,000 the start hardly matters.
-- **Against the log loss:** at 50,000 from the survivor, about 14,000 against 10,405 (8,721–12,520, direct play). At 150,000 there is no fair comparison yet, as the log-loss network (16,443) started from the survivor. That control is running.
+- **A high price traps a pure survivor.** At 150,000 both seeds from the survivor hardly make Tetrises, so they never learn what one is worth. From a network that already makes them, the same price works. At 50,000 the start hardly matters.
+- **Against the log loss:** at 50,000 from the survivor, about 14,000 against 10,405 (8,721–12,520, direct play). That is one seed each and two ways of measuring, and it doesn't hold at 150,000 (below).
 - **Targets that carry real deaths back several steps don't help.** At 50,000 from the points network they live 2.5 times as long but make a third of the Tetrises per life.
+
+**Direct play: neither better risk estimates nor the bank adds Tetrises.** Price 150,000, all from the points network at 1e8, the same training length, greedy, 40M fresh pieces each. The bank gives 16 of the 64 training games to the player's own near-death boards (`-bank16`, from [live.c](src/live.c)). [Data](results/selfprice.csv), [risk by level](results/selfprice-risk.csv).
+
+| Training | Seed | Deaths | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises | Points per piece | Real / predicted risk (95%) | On ordinary boards (-11) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| log loss | 1 | 62 | 17,589 (13,721–22,942) | 645,161 (503,264–841,484) | 27.3% | 46.9 | 4.3 (3.3–5.6) | 11.0 |
+| log loss | 2 | 63 | 17,790 (13,904–23,151) | 634,921 (496,251–826,260) | 28.0% | 47.7 | 4.8 (3.7–6.2) | 10.9 |
+| log loss + bank | 1 | 56 | 16,034 (12,347–21,226) | 714,286 (550,050–945,586) | 22.4% | 42.2 | 3.3 (2.5–4.3) | 8.0 |
+| log loss + bank | 2 | 36 | 19,969 (14,424–28,511) | 1,111,111 (802,582–1,586,423) | 18.0% | 37.9 | 2.6 (1.8–3.6) | 5.3 |
+| mean loss | 1 | 43 | 18,014 (13,374–24,892) | 930,233 (690,599–1,285,375) | 19.4% | 39.2 | 3.4 (2.5–4.6) | 5.9 |
+
+- **All five are level** within their intervals. Both seeds together, the log loss makes 17,690 (14,847–21,252) Tetrises per life without the bank and 17,573 (14,329–21,799) with it.
+- **Risk estimates do improve.** On ordinary boards real risk falls from 11 times the prediction to 5–8 with the bank and 6 with the mean loss. The player then lives longer and makes fewer Tetrises, as if the price had gone up.
+- **So risk estimates don't look like what limits these small networks.** From 150,000 to 500,000 Tetrises the peak is flat, at about 16,000–22,000 per life. The shape matters far more: rows and columns reach 123,953 and 170,903 on ordinary points at prices 1e8 and 3e8, in direct play ([frontier](results/endless-frontier.csv)).
+- **The quick estimate was too kind to one network.** It gave the mean loss 24,900 Tetrises per life where direct play gives 18,014. That was the highest of several, which is the one most likely to be flattered. The other four agree with direct play.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart
@@ -409,6 +469,28 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
   At 0.001 it takes about 1.4 times S's time, and it missed the 150 points set beforehand as the bar for more races. The pruner isn't the cause: at best 3, pruned minus unpruned is +9 ± 62. [Every race](results/average-search.csv).
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
+
+## Fitting to frozen sets of decisions, pilot
+
+**A frozen set works, and it can be reused about eight times without a visible loss. The student's own boards aren't needed in it.** Today's shape (16/24/16/64) fitted to the average of the student and the generator, 20,000 steps of 64 decisions, two seeds. Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Points are means over both seeds.
+
+| boards | passes | points | seed 1, seed 2 | Tetris rate | topped out |
+|---|---:|---:|---:|---:|---:|
+| fresh, half from the network being fitted | 1 | 27,193 ± 75 | 27,297, 27,089 | 65.0% | 8.5% |
+| fresh, all from the average's play | 1 | 27,154 ± 77 | 27,266, 27,042 | 64.7% | 7.6% |
+| frozen, 1.28 million | 1 | 26,882 ± 76 | 26,931, 26,834 | 64.0% | 8.1% |
+| frozen, 640,000 | 2 | 26,997 ± 76 | 27,004, 26,990 | 64.5% | 7.6% |
+| frozen, 160,000 | 8 | 27,008 ± 76 | 27,117, 26,899 | 64.5% | 8.0% |
+| frozen, 40,000 | 32 | 26,840 ± 78 | 26,837, 26,843 | 64.0% | 8.4% |
+| 640,000, then as many from the first fit's play | 1 | 26,892 ± 79 | 26,980, 26,805 | 64.3% | 8.7% |
+
+- **Own boards add nothing clear:** +39 ± 82 fresh, and +10 ± 87 as a second frozen round. So one set, made once, will do.
+- **Reuse:** eight passes over 160,000 is +125 ± 84 against one pass over 1.28 million, so reuse isn't what limits these fits. 32 passes over 40,000 is −167 ± 86 against eight over 160,000.
+- **One pass over a frozen set still trails fresh boards, by 271 ± 85.** They use equally many decisions of the same kind, each once. What differs is the order: a fresh fit starts on near-empty boards and they fill up as it goes, while a frozen one meets full boards from the first step and is far behind at step 2,000 (51 points lost a decision against 12). Whether an easier start closes the gap is being tested.
+- The errors are over races, for these fits. Other seeds would add to them, and gaps near 100 points here may be luck between fits.
+- **Cost:** the average values a decision in 0.27 ms and 95 bytes, so a million take about 4.5 core-minutes and 95 MB. Search labels take about 4.9 ms and 169 bytes, or 80 core-minutes and 170 MB a million.
+
+[Every race](results/frozen/pilot-races.csv). Program: [`fitted/frozen.c`](fitted/frozen.c).
 
 ## Averaging the student's weights
 
@@ -564,6 +646,7 @@ Races from empty: 512 of 1,000 pieces (blocks 0–1) and 256 of 10,000 (block 0)
 - **Generator against Zen, both with best 3:** +4,497 ± 545 at 1,000 pieces, but +8,707 ± 20,367 at 10,000, a tie. Zen scores less per piece and dies less often. Its search is unpruned, so it has five times the time a move.
 - **The student keeps no clear lead in long races.** Over the generator it is +1,435 ± 787 greedy, +484 ± 701 with the best 3 and −898 ± 733 adaptive at 1,000 pieces, then +46,312 ± 24,334, −174 ± 23,380 and −7,199 ± 22,570 at 10,000. It plans at most 340 pieces ahead. Its times are blank because it ran on a slower machine.
 - **The two [horizon-500 students](#horizon-500-for-long-play) score highest over 10,000 pieces.** Both use the horizon-340 student's pruner and search table, and plan 500 ahead. The mean of the two is +50,012 ± 20,367 over the student, +42,813 ± 18,217 over the generator's adaptive search and +39,221 ± 19,069 over its 3/2. Each lead is a little over two standard errors, on the same 256 games, so they want confirming on fresh ones. They score about 1.5% less a piece and die less often. The pruner has no measurable bias: best 3 pruned is +635 ± 583 and −810 ± 519 against unpruned, over 512 races of 1,000 pieces.
+- **Zen networks' pruned searches here used a mistaken pruner input.** While a race had more pieces left than the network plans ahead, `race.c` told the pruner that one line was left, so it kept far too many replies. Fixed on 22 December: over four games the horizon-500 student now values 130 networks a move, not about 500. Points can shift either way, and the student and horizon-500 adaptive rows are being replayed. Races no longer than the horizon, the generator's rows and unpruned play are unchanged.
 - 256 races leave about ±20,000 on any difference at 10,000 pieces. Separating the best players needs several times more.
 
 **How the generator is shown a long race.** It was trained on 130-line games and spends lines as a limited resource. Holding its input at 130 until the end approaches makes clearing a line look free, and it burns them: 66,452 points over 1,000 pieces on block 2, against 78,205 when the offset is set once a move from the board in play, so that each line cleared still costs one. The level shown makes no measurable difference from 70 to 130 lines (blocks 2–5). `race.c` does this for any race over 340 pieces.

@@ -2,6 +2,9 @@
 // schedule. The same average teacher and flags as `make distil-average`.
 // usage: frozen make SEED DECISIONS TEACHER.bin OUT.set [PLAYER.bin]   value decisions and store them
 //        frozen fit SEED STEPS OUT.bin SET [SET ...]                   64 decisions a step, in a new order each pass
+//                                                                 RAMP=500: steps for the learning rate to rise
+//                                                                 EASY=0: start with this many steps of decisions
+//                                                                 in order of filled cells, emptiest first
 //        frozen fresh SEED STEPS TEACHER.bin OUT.bin                   the control: as `make`, but never reusing a decision
 // Boards come from 4,096 races: half the teacher's play, half the teacher's with 5% random moves. With PLAYER, all
 // come from that network's greedy play: added to a first set of equal size, that gives distil_zen.c's mixture.
@@ -73,6 +76,9 @@ static void load(const uint8_t *q,Decision *d){
   memcpy(&d->h,q,sizeof d->h); _Float16 below[Most]; memcpy(below,q+sizeof d->h,2*d->h.count);
   for(int i=0;i<d->h.count;i++) d->y[i]=d->h.top-below[i];
 }
+static const uint8_t *sorting;
+static int cells(size_t q){ const Head *h=(const Head *)(sorting+q); int c=0; for(int i=0;i<20;i++) c+=__builtin_popcount(h->rows[i]); return c; }
+static int emptier(const void *a,const void *b){ return cells(*(const size_t *)a)-cells(*(const size_t *)b); }
 static void fit(unsigned seed,int steps,const uint8_t *data,size_t *where,long sets,const char *out){
   init(seed);
  // Hidden unit 0 starts as pieces left, worth about 27,500 over a race, so the level needn't be learned.
@@ -81,18 +87,23 @@ static void fit(unsigned seed,int steps,const uint8_t *data,size_t *where,long s
   for(int j=0;j<D;j++) s.net.residual[0][j]=0;
   s.net.dense[Spatial+14][0]=5; s.net.out[0]=5.5f*CAP/340; build(&s.net,&online);
   Pieces g={seed*7919u+18}; static Net grad; static Table dt; double t0=now(); long k=0;
+  float ramp=getenv("RAMP")?atof(getenv("RAMP")):500; long easy=getenv("EASY")?atol(getenv("EASY"))*Decisions:0; assert(easy<=sets);
+  if(easy){
+    for(long i=0;i<easy;i++){ long m=i+(long)(uniform(&g)*(sets-i)); size_t t=where[i]; where[i]=where[m]; where[m]=t; }
+    sorting=data; qsort(where,easy,sizeof *where,emptier);
+  }
   for(int step=1;step<=steps;step++){
     memset(&grad,0,sizeof grad); memset(&dt,0,sizeof dt);
     for(int j=0;j<Decisions;j++){
       Decision d;
       if(data){
         if(k==sets) k=0;
-        long m=k+(long)(uniform(&g)*(sets-k)); size_t t=where[k]; where[k]=where[m]; where[m]=t; load(data+where[k++],&d);
+        long m=(step-1)*(long)Decisions+j<easy?k:k+(long)(uniform(&g)*(sets-k)); size_t t=where[k]; where[k]=where[m]; where[m]=t; load(data+where[k++],&d);
       } else next(&d);
       learn(&d,&g,&grad,&dt);
     }
     kernelGradient(&grad,&dt);
-    learningRate=.002f*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));
+    learningRate=.002f*(step<ramp?step/ramp:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));
     update(&grad);
     if(step%(steps/10)==0){ printf("step %d %.0fs centred %.1f level %.1f regret %.2f\n",step,now()-t0,1000*sqrt(lc/count),1000*sqrt(ll/count),1000*lr/count); fflush(stdout); lc=ll=lr=count=0; }
   }

@@ -59,3 +59,13 @@ horizon-1000-seed1-adaptive-0.01,1000,2500,7,755364,9.3,3.5,0.61
 horizon-1000-seed1-adaptive-0.01,2500,5000,13,1229982,10.6,2.9,0.61
 horizon-1000-seed1-adaptive-0.01,5000,7500,10,1203946,8.3,2.6,0.61
 horizon-1000-seed1-adaptive-0.01,7500,9950,19,1152420,16.5,3.8,0.61
+horizon-500-seed1-adaptive-0.001-three-ahead,0,1000,5,253381,19.7,8.8,-0.43
+horizon-500-seed1-adaptive-0.001-three-ahead,1000,2500,10,367043,27.2,8.6,-0.43
+horizon-500-seed1-adaptive-0.001-three-ahead,2500,5000,10,587950,17.0,5.4,-0.43
+horizon-500-seed1-adaptive-0.001-three-ahead,5000,7500,7,567800,12.3,4.7,-0.43
+horizon-500-seed1-adaptive-0.001-three-ahead,7500,9950,13,532791,24.4,6.8,-0.43
+horizon-500-seed2-adaptive-0.001-three-ahead,0,1000,5,254243,19.7,8.8,-0.09
+horizon-500-seed2-adaptive-0.001-three-ahead,1000,2500,9,368045,24.5,8.2,-0.09
+horizon-500-seed2-adaptive-0.001-three-ahead,2500,5000,12,588224,20.4,5.9,-0.09
+horizon-500-seed2-adaptive-0.001-three-ahead,5000,7500,7,565232,12.4,4.7,-0.09
+horizon-500-seed2-adaptive-0.001-three-ahead,7500,9950,16,532805,30.0,7.5,-0.09

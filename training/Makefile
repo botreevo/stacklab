@@ -110,7 +110,7 @@ $(BUILD)/doomboth: src/doomboth.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/regions: src/regions.c FORCE | $(BUILD)
-	$(CC) $(FLAGS) $< -lm -o $@
+	$(CC) $(FLAGS) $< -lm -ldl -o $@
 
 $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@

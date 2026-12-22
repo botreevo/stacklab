@@ -40,6 +40,8 @@ Use separate build and output directories per configuration. WIDTH controls both
 
 To compare recipes at equal time, [`tools/timed.py`](tools/timed.py) trains by the clock instead of by update count, and finishes a decayed copy from each time mark. Update costs differ too much to guess: a width-32 update with seven-piece targets costs about 4.9 ordinary ones.
 
+[`tools/longgames.py`](tools/longgames.py) scores players in races of several lengths and in continuous play, on blocks 0–31, with differences paired by seed and by block. It also writes survival curves: how many races are still alive, and deaths per million, at each stage of a race.
+
 ## How Zen works
 
 - [Board and movement](src/board.h) use redundant row and column bitboards. For each orientation and horizontal origin, one integer represents legal vertical positions. Seed the unobstructed drops and propagate down, sideways and through both rotations to a fixed point. A resting piece can still move. Emit each reachable landing once, retaining the old drop-plus-one-action order and appending newly reachable tucks. This enumerates endpoints, not path histories. No upward motion, wall kicks or timing restrictions. Live boards have five clear spawn rows. Piece order is I O J L S Z T. A top-out is checked after line clears.

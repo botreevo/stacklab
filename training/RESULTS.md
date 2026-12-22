@@ -6,19 +6,19 @@ The primary metrics are points per piece and total points in a race of fixed len
 
 The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
 
-These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability.
+These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability. The Tetris rate is the share of all lines that went in Tetrises, pooled over the races, with standard errors of 0.1–0.2.
 
-| network | search | points | over generator, greedy | Tetrises | topped out | mean µs a move |
-|---|---|---:|---:|---:|---:|---:|
-| generator, run 1 | greedy | 27,050 ± 68 | | 20.64 | 9.2% | 44 |
-| generator, run 1 | best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 4.3% | 136 |
-| generator, run 1 | adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 3.5% | 644 |
-| generator, run 1 | best 5 then best 3, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 3.6% | 1,645 |
-| student | greedy | 27,447 ± 68 | +397 ± 86 | 21.05 | 12.4% | 44 * |
-| student | best 3, one piece ahead | 29,368 ± 56 | +2,318 ± 77 | 22.87 | 6.4% | 138 * |
-| student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 5.6% | 458 |
-| student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 5.7% | 1,626 |
-| student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 4.8% | 1,720 * |
+| network | search | points | over generator, greedy | Tetrises | Tetris rate | topped out | mean µs a move |
+|---|---|---:|---:|---:|---:|---:|---:|
+| generator, run 1 | greedy | 27,050 ± 68 | | 20.64 | 64.7% | 9.2% | 44 |
+| generator, run 1 | best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 69.5% | 4.3% | 136 |
+| generator, run 1 | adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 71.2% | 3.5% | 644 |
+| generator, run 1 | best 5 then best 3, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 71.5% | 3.6% | 1,645 |
+| student | greedy | 27,447 ± 68 | +397 ± 86 | 21.05 | 65.9% | 12.4% | 44 * |
+| student | best 3, one piece ahead | 29,368 ± 56 | +2,318 ± 77 | 22.87 | 70.6% | 6.4% | 138 * |
+| student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 72.2% | 5.6% | 458 |
+| student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 72.4% | 5.7% | 1,626 |
+| student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 72.6% | 4.8% | 1,720 * |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
 - **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, for about 6% more time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
@@ -116,6 +116,31 @@ Searching only risky boards keeps part of the gain at close to plain speed. The 
 
 The rule fixed beforehand (fewest deaths at under twice plain speed) picks -6: 4.5 times the lifetime for 1.4 times the cost. -7 does better, 6.9 times, but costs 2.05 times as much and just misses. Thresholds of -8 and -10 were planned too, but searched 95–100% of moves in a 100,000-piece check, so they couldn't qualify and weren't run.
 
+### 100 million fresh pieces each, and search on risky boards
+
+Long-cycle generator, streams 1001–1020, never played before by a survivor. Search is the setting fixed beforehand in [PLAN.md](PLAN.md#endless-games): the 3 safest landings, one piece ahead, only above a log risk of -6. [Data](results/survival-fresh.csv).
+
+| Player | Deaths | Pieces per life | 95% interval | Tetris rate (lines) | Tetrises per life | µs a piece |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed 1, greedy | 7 | 14.3M | 6.9M–35.5M | 0.03% | 404 | 7.6 |
+| Seed 1, search | 4 | 25.0M | 9.8M–91.8M | 0.03% | 728 | 7.8 |
+| Seed 2, greedy | 7 | 14.3M | 6.9M–35.5M | 0.02% | 296 | 7.7 |
+| Seed 2, search | 0 | | over 27.1M | 0.02% | over 575 | 7.8 |
+
+- Neither greedy player is "safe": that needs a lower limit of 10 million.
+- Over both seeds, search has 4 deaths in 200M against 14. On a strong network only about 1 move in 100,000 is above -6, so it costs 2% more time and has little to work on.
+
+### What kills a survivor
+
+All 14 greedy deaths above, from the 200 boards kept before each ([doom.c](src/doom.c)).
+
+- **No death was forced from far out.** Knowing the pieces to come, a wide search survives every game from 2 to 11 pieces before the fatal one, and on past it for 100 more. One piece later, trying every landing proves the game lost. The two meet exactly in all 14. [Data](results/survival-deaths-hindsight.csv).
+- **Mostly bad runs of pieces, for a player this good.** Over the last 120 pieces, replays split each rise in the chance of dying into the piece dealt and the landing chosen. Pieces account for 0.92 of it on average and landings for 0.07. The judge is the same network looking one piece ahead, choosing among its own 4 safest landings, with 60 plays each. So this rules out frequent blunders it could have seen. It doesn't show that a stronger player would have died. Noise makes single games unreliable: some shares fall outside 0 to 1. [Data](results/survival-deaths-luck.csv).
+- **O, S and Z do the damage.** They carry nearly all the bad luck. O was dealt 278 times in those 1,680 pieces, where 240 is normal. None of the 14 ends in a pure S and Z flood.
+- **S and Z floods aren't a practical limit.** From 10 ordinary boards, 200 random S and Z pieces were survivable each time for a player who knows them. Dealt the worst piece every time, our player dies after 25 to 34 pieces (8 games), and one particular run of 32 pieces comes up about once in 10^27. No ceiling near a billion follows from sequences like these. That isn't a proof that none exists.
+
+**A faster measure.** [`tools/raredeaths.py`](tools/raredeaths.py) replays risky moments many times over. In about a minute it gives 12.8M (11.0M–14.9M) for seed 1 and 14.1M (12.0M–16.4M) for seed 2, greedy, in line with the table. [Data](results/survival-raredeaths.csv).
+
 ### Adding points back
 
 A points network (`points-500`, the CAP 500 network with the most points per piece in continuous play) picks the move, but only among landings whose risk is within a factor of the safest one, as judged by `survive-2` ([brake.c](src/brake.c)). First look: 2.4 million pieces a row, or until 50 deaths in each of four streams. These streams include those used to pick `survive-2`. [Data](results/brake.csv).
@@ -182,6 +207,17 @@ Tetrises per life rises all the way to the highest V tried, so the peak may be h
 At the same share of Tetrises, the new rule may lengthen life a little: at 26%, 635,000 pieces per life (496,000–826,000) for V = 150,000 against 541,000 (431,000–688,000) for the normal-score network at 1e8. That could be chance. None lives nearly as long as the pure survivors, at about 13 million.
 
 With nothing to earn from them, triples fall from 13% to 7% of lines at that share, and singles and doubles take their place.
+
+**Looking ahead on risky boards multiplies all of them.** The same networks and the same 40 million pieces. When the best landing's log risk is above -10, the three best are judged again one piece ahead (`SEARCH=3:ABOVE=-10`).
+
+| V | Deaths, greedy → look-ahead | Tetrises per life | 95% interval | Pieces per life | 95% interval | Lines as Tetrises | µs a piece |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 15,000 | 234 → 24 | 66,935 | 44,985–104,468 | 1,667,000 | 1,120,000–2,601,000 | 40% | 13.4 → 51.9 |
+| 50,000 | 123 → 11 | 117,506 | 65,672–235,390 | 3,636,000 | 2,032,000–7,284,000 | 32% | 11.6 → 18.1 |
+| 150,000 | 63 → 3 | 347,239 | 118,819–1,683,793 | 13,333,000 | 4,562,000–64,655,000 | 26% | 10.9 → 15.2 |
+| 500,000 | 20 → 5 | 87,523 | 37,505–269,553 | 8,000,000 | 3,428,000–24,638,000 | 11% | 10.9 → 13.1 |
+
+**Fresh pieces brought the best row down.** It was the best of four and rested on 3 deaths, so V = 150,000 then played 100 million new pieces on the long-cycle generator: 24 deaths, **108,000 Tetrises per life (73,000–169,000)** and 4.2 million pieces per life (2.8–6.5 million). [Data](results/tetris-fresh.csv). Use that figure and not the 347,000 above. It is still about 6.6 times what the same network makes greedy, for 1.4 times the computing and with the same 26% share of Tetrises. It doesn't live as long as the pure survivors, at about 14 million greedy. The other three rows haven't been checked on fresh pieces, and which V is best with look-ahead is open.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
@@ -454,9 +490,9 @@ Each network's top placements by greedy value are revalued as the mean, over the
 
 ## Times on an idle machine
 
-Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xeon, one core busy. **The times on the frontier hold up: all are within 8.5% of these.** Players took turns in short slices, in reverse order every other round, for 20 rounds. ± is over slices, so for the searching players it includes how much races differ. [Summary](results/timing/frontier-idle.csv), [every slice](results/timing/slices.csv).
+Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xeon, one core busy. **The frontier's earlier times hold up: all are within 8.5% of these.** Players took turns in short slices, in reverse order every other round, for 20 rounds. ± is over slices, so for the searching players it includes how much races differ. [Summary](results/timing/frontier-idle.csv), [every slice](results/timing/slices.csv).
 
-| player | µs a move, idle | on the frontier | ratio |
+| player | µs a move, idle | listed before | ratio |
 |---|---:|---:|---:|
 | 27K network, greedy | 47.3 ± 0.3 | 44 | 1.07 |
 | 27K network, best 3 | 140.6 ± 0.5 | 136 | 1.03 |
@@ -475,7 +511,8 @@ Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xe
 - Greedy and best 3 had 640 races each (the 27K network greedy 1,280), the others 80. The adaptive players' races differ, so theirs are the least certain.
 - The student is timed in its own build (`DELTA=2`). Played through the generator's code (`student.h`) it is 2 to 4% faster and scores the same in all but 2 of 1,520 races.
 - The student's own two-ahead table, same races and method: 85 µs at price 0.1, 99 at 0.06, 154 at 0.03, 197 at 0.02, 315 at 0.01, 499 at 0.004 and 647 ± 11 at 0.002 ([CSV](results/timing/student-two-ahead-dial.csv)). Other jobs were paused for these.
-- `results/frontier.csv` is unchanged.
+- **[`results/frontier.csv`](results/frontier.csv) uses these times from 22 December, 07:10 UTC,** all nine switched at once. The old ones are in the summary CSV. No verdict of [`tools/frontier.py`](tools/frontier.py) changes, whether the student's five players are tested together against the 27K network or each player against the other eight.
+- **From now on, time a new player on an idle machine,** or beside a listed player with the ratio applied.
 
 **Four trainers at once are worth it.** One to four copies of the one-phase trainer continued the same saved state, 20 seconds a step, 1-2-3-4-4-3-2-1 twice:
 
@@ -496,7 +533,7 @@ A network that scores every placement of all seven pieces in one pass over a boa
 
 **Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
 
-**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,059 ± 284 points with best 3 to 80%, over 256 paired races. The other seed of that shape loses nothing measurable (+1 ± 232).
+**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,240 ± 198 points with best 3 to 80%, over 512 paired races, and still 444 ± 184 to 95%. The other seed of that shape loses nothing measurable (+8 ± 170 to 80%).
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
 
@@ -1172,7 +1209,19 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **Still undecided at matched cost.** At 5,400 updates, matched to the 2-hour control without counting decay, the deeper mean is 297 ± 44 higher. Every ± here covers race luck only. One seed gained 408 from 800 more updates and the other 4, so the two now differ by 434, and a two-seed mean can't settle a gap of this size. On blocks 0–3 the better one beats run 1 of the generator by 189 ± 172, paired, and the other trails it by 336 ± 185.
 - **Rule for the next two seeds, fixed before they start (22 December, 06:15 UTC).** Four seeds a side, blocks 0–31: deeper at 5,400 + 1,000 updates against row-and-column at about 15,100 + 1,000. Deeper earns its place if its mean over seeds leads by at least two standard errors, where the standard error is √(s²/4 + s′²/4) from the spread of the four seed scores on each side. The two seeds above count among the four.
 - **Ahead per update.** Averaged over the two seeds, its training score is higher at equal updates in every 400-update stretch up to 5,200 updates, by 260–790 points per 100 pieces up to 2,400 and 125–180 after that. Nine of the 108 points on the 50-update curve go the other way. This compares networks before decay.
-- **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
+- **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. It loses that too.
+
+**Inside a search, the extra convolution gains nothing for its time.** The matched-cost networks (row-and-column after 2 hours, deeper at 5,400 + 1,000 updates), looking one piece ahead over the best 3 placements with every reply valued. Blocks 0–1, 512 races:
+
+| Best 3, unpruned | First seed | Second seed | Mean | Time per move |
+|---|---:|---:|---:|---:|
+| Row-and-column | 29,005 | 28,810 | 28,908 ± 128 | 1.1 ms |
+| With the extra convolution | 28,579 | 29,332 | 28,955 ± 138 | 3.4 ms |
+
+- **Level at the same search,** +48 ± 128 over the two seeds, for three times the time. The seeds disagree: −426 ± 191 and +522 ± 182.
+- **The simple network has better uses for that time.** With adaptive search two ahead it scores [about 29,500](#search-on-the-one-phase-from-scratch-networks), on other development blocks, and the same shape takes about 0.5 ms for that.
+- **Pruned scores mislead here.** Run 1's pruner costs the second deeper seed [1,240 points](#pruning-the-searchs-replies), so a pruner of its own would be needed for a fair pruned comparison. Even without that loss, it would have to make up 2.5–3 times the time.
+- Times are from a slow spell, with both networks alternating on each core. [Every race](results/deep/search-races.csv), pruned ones and wider searches included, and [times](results/deep/search-times.csv).
 
 ### Network size in the row-and-column shape
 

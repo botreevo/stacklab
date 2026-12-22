@@ -10,8 +10,12 @@ most that times have varied between runs, or 1.1 if it was timed side by side
 with an old player, on the same machine at the same load. A point counts as new
 when it leads by two standard errors both ways. (A faster player that scores
 lower than every old one also extends the frontier, but this doesn't test it.) Only confirmed races (blocks 100-115) belong
-here. To add a player, append it with status "new"; once it is reported, make it
+here. Times are from an idle machine (results/timing), or taken beside a listed
+player with the ratio applied. To add a player, append it with status "new"; once it is reported, make it
 "base".
+
+The Tetris rate is the share of all lines cleared that went in Tetrises, pooled
+over the races. Its error counts each race as one sample.
 """
 import csv, math, statistics as st, sys
 from pathlib import Path
@@ -19,17 +23,26 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent / 'results'
 
 def races(name, key):
-    out = {}
+    out, clears = {}, []
     for r in csv.DictReader(open(R / name)):
         if r.get('player', key) == key:
             out[r['block'], r['race']] = int(r['points'])
-    return out
+            clears.append((4 * int(r['tetrises']), int(r['lines'])))
+    return out, tetris_rate(clears)
+
+def tetris_rate(clears):
+    """Percent of lines cleared in Tetrises, with its standard error, from (Tetris lines, lines) a race."""
+    n, lines = len(clears), sum(l for _, l in clears)
+    p = sum(t for t, _ in clears) / lines
+    return 100 * p, 100 * math.sqrt(n / (n - 1) * sum((t - p * l) ** 2 for t, l in clears)) / lines
 
 def mean(v):
     return st.mean(v), st.stdev(v) / math.sqrt(len(v))
 
-rows = [dict(r, us=float(r['us_per_move']), races=races(r['file'], r['key']))
-        for r in csv.DictReader(open(R / 'frontier.csv'))]
+rows = []
+for r in csv.DictReader(open(R / 'frontier.csv')):
+    points, rate = races(r['file'], r['key'])
+    rows.append(dict(r, us=float(r['us_per_move']), races=points, rate=rate))
 base = []
 for r in sorted((r for r in rows if r['status'] == 'base'), key=lambda r: (r['us'], -st.mean(r['races'].values()))):
     if not base or st.mean(r['races'].values()) > st.mean(base[-1]['races'].values()):
@@ -45,11 +58,11 @@ def old(us):
     w = math.log(us / a['us']) / math.log(b['us'] / a['us'])
     return {k: (1 - w) * a['races'][k] + w * b['races'][k] for k in a['races']}
 
-print('| player | µs a move | points | old frontier there | lead | lead if slower | new point |')
-print('|---|---:|---:|---:|---:|---:|---|')
+print('| player | µs a move | points | Tetris rate | old frontier there | lead | lead if slower | new point |')
+print('|---|---:|---:|---:|---:|---:|---:|---|')
 for r in rows:
     m, s = mean(list(r['races'].values()))
-    line = f"| {r['player']} | {r['us']:,.0f} | {m:,.0f} ± {s:.0f} |"
+    line = f"| {r['player']} | {r['us']:,.0f} | {m:,.0f} ± {s:.0f} | {r['rate'][0]:.1f}% ± {r['rate'][1]:.1f} |"
     if r['status'] == 'base':
         print(line + ' | | | |')
         continue

@@ -2664,6 +2664,11 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 | 24,000 updates | .001 | 1.18 ± 0.03 | +0.49 ± 0.21 | +0.49 ± 0.22 | +0.49 ± 0.19 |
 | **24,000 updates** | **.00115** | **1.03 ± 0.02** | **+0.55 ± 0.21** | **+0.33 ± 0.22** | **+0.44 ± 0.19** |
 
+**The confirmation, fixed on 22 December at 21:15 UTC before its first race.** Players: `five-pair-1-24000-avg3000` and `five-pair-2-24000-avg3000`, both with adaptive search at .00115 up to three ahead, `models/adaptive/run1-three-ahead.txt`, pruner `models/pruner/five-642556484-8200-medium.net` at `PRUNE=99,.8`. Races: blocks 100–115, 4,096 each, run once, paired with the record player's [stored races](results/confirmation-340-averaged.csv), which aren't replayed.
+- Main test: the mean of the two networks minus the record player. It counts as confirmed at two standard errors above zero.
+- Second test: seed 1 alone minus the record player. If that is also two standard errors above zero, seed 1 becomes the record player. Seed 2's score is reported but can't take the title.
+- Checked beforehand: the stored races have the same blocks and race numbers, the program to be used repeats 80 of 80 stored development races of the record player exactly, and neither network has been scored on these blocks.
+
 - **It beats simply training the record network for longer** by 0.81 ± 0.10 at 24,000 updates without search, on the same races (+1.00 ± 0.12 and +0.63 ± 0.12). It may also keep some of its lead with search, where the continued network's was −0.07 ± 0.19.
 - **The same settings aren't the same time.** The adaptive search chooses to look further more often with these networks, so they took 18% longer at .001. The price .00115 was picked from timing alone, before any race at it.
 - **The rows with search aren't independent.** All use the same record-player races. Two of the eight blocks give most of the last row: +1.11 and +1.46, against about +0.16 for the other six.

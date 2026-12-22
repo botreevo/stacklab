@@ -725,6 +725,30 @@ tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scra
 python3 tools/tetris_score.py results/selfprice.csv results/selfprice-risk.csv 40000000 NAME=MODEL:PRICE
 ```
 
+#### 115,670 weights at a price of 1,500,000
+
+**After 7,800 updates a larger network makes about as many Tetrises per life as the 51,898-weight ones, while scoring about 50% of max instead of 39%.** It loses its lead in Tetrises per life with longer training, but keeps a much higher Tetris rate. One lucky start may explain that, as below.
+
+Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, then prices of 50,000 (log loss), 500,000 and 1,500,000 (mean loss and bank). Greedy, two seeds. Tetrises per life are quick estimates with 95% intervals, all from one new seed. The rest is 1M pieces of direct play a network, without a death. [Data](results/tetris-larger.csv), networks `models/tetris-s24-36-24-96-1500000-SEED.bin` and `-long-1500000-SEED.bin`.
+
+| Weights | Updates at 1.5M | Seed | Tetrises per life | Million pieces per life | Lines as Tetrises | Of max | Main well column |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 51,898 | 3,900 | 1 | 649,000 (550,000–766,000) | 21.1 | 30.6% | 41.8% | 6 (50%) |
+| 51,898 | 3,900 | 2 | 661,000 (569,000–770,000) | 21.8 | 30.4% | 41.7% | 6 (39%) |
+| 115,670 | 3,900 | 1 | 974,000 (823,000–1,153,000) | 24.2 | 40.6% | 50.2% | 10 (93%) |
+| 115,670 | 3,900 | 2 | 779,000 (662,000–917,000) | 19.0 | 41.0% | 50.5% | 10 (95%) |
+| 51,898 | 7,800 | 1 | 1,106,000 (928,000–1,319,000) | 40.7 | 27.1% | 38.9% | 5 (79%) |
+| 51,898 | 7,800 | 2 | 999,000 (837,000–1,192,000) | 37.7 | 26.5% | 38.5% | 5 (35%) |
+| 115,670 | 7,800 | 1 | 1,208,000 (967,000–1,509,000) | 30.1 | 40.2% | 49.9% | 10 (90%) |
+| 115,670 | 7,800 | 2 | 1,018,000 (853,000–1,215,000) | 24.8 | 41.4% | 50.9% | 10 (96%) |
+
+- **By the rule set before training, it's no better in Tetrises per life at this length.** That needed both larger seeds ahead of both smaller ones. They were at 3,900 updates and aren't at 7,800.
+- **It doesn't look like the one still catching up.** From 3,900 to 7,800 it gained 24% and 31%; the smaller gained 70% and 51%.
+- **The two reach the same total differently.** The smaller lives longer and makes fewer Tetrises per piece. That the larger has the better trade-off was noticed in the results, not predicted.
+- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Testing it needs a smaller network with an edge well, or a larger one without.
+- **One of two starts failed.** At 50,000 the larger seed 1 never learned to make Tetrises, so by a fallback fixed before that stage ended, both seeds go on from seed 2's network. They are two finishes of one start, not two independent runs. The smaller pair shares its start too.
+- **Cost:** 57 µs a move against 34, both greedy, on one machine. Training to the 7,800 mark took about 4.9 core-hours a seed counting its shared start, and 12.1 for everything including the failed start and the 3,900 runs. An update takes 0.68 s against 0.37.
+
 ### Up to three pieces ahead, development races
 
 Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the generator. The price is in points a microsecond.

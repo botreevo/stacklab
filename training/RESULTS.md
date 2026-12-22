@@ -106,6 +106,53 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
 - **The best player's borrowed pruner is nearly as good as its own.** On 60,000 held-out boards of its own games, at 80%, the borrowed one loses 4.9% of best replies and keeps 1.87. Its own, fitted by the same recipe, loses 4.6% and keeps 1.80. Twice the labels and fitting time give 3.9% and 1.72. A pruner for the wrong side loses 18.8%. None has been raced, and one fit of each doesn't say how much is luck. [Every rule](results/averaged-pruner-screen.csv).
 
+## Playing to win, 130 lines
+
+Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
+
+### A forecast of the points still to come
+
+**The network gives a chance to each of 64 bands of points still to come, and those chances are right.** It's fitted to 600,000 finished games of the 27K network playing greedily, half of them starting from spoiled boards, and judged on 30,000 others:
+
+| positions | topped out later | ended below its 10% mark | below its 50% mark | below its 90% mark | error (CRPS) | error of a table by lines and height |
+|---|---:|---:|---:|---:|---:|---:|
+| all | 22.4% | 10.3% | 50.3% | 90.1% | 1,346 | 1,562 |
+| 1–4 lines left | 17.1% | 10.4% | 50.3% | 90.4% | 134 | 222 |
+| 31–60 lines left | 22.2% | 10.3% | 50.2% | 90.1% | 1,204 | 1,422 |
+| 101–130 lines left | 24.2% | 10.4% | 50.6% | 90.4% | 2,519 | 2,767 |
+| 12–15 rows high | 28.8% | 10.1% | 50.0% | 90.0% | 1,264 | 1,807 |
+| 10 holes or more | 60.4% | 10.2% | 50.8% | 90.2% | 1,389 | 3,566 |
+
+![Calibration and two games](results/win/forecast.png)
+
+- It holds within 0.8 points in every group by lines left, height and holes. [All groups](results/win/forecast.csv).
+- It's for that player. A stronger or weaker one needs its own fit, or a check.
+- Two fifths of the games gave nearly the same error (1,349), so more games won't help.
+- Weights: `models/win/forecast-130.pt`, and `.bin` for the C code. Games come from `src/total.c`, the fit and the judging from `win/total.py`.
+
+### Choosing moves by the chance to win
+
+**What failed: choosing by the forecast itself.** Taking the landing with the best chance to win, from the forecasts of both players, lost about 11 points of win share against playing for points. Landings differ little and the errors in their forecast spreads are larger, so the choice mostly finds errors. A forecast can be well calibrated and still too rough to rank landings.
+
+**What failed: training a network that sees the rival and gives points, spread and a win correction at once.** Its points output collapsed within 50 to 300 updates, even with the other two losses at 1% strength in the shared layers. The rival's inputs weren't the cause.
+
+**What works: the chance of reaching a score.** `src/goal.c` starts from the student's forecast of average points P. The log odds of still scoring a need N are 1.7 (P − N) / S + C, where S is the usual miss at that point in the game and C is a trained correction that begins at zero. Against a rival, that chance is averaged over 32 evenly likely final scores from the forecast above.
+
+Even with C = 0 it beats playing for points, only because it knows that some needs are out of reach with the lines left and that points past the need are worth nothing. Of 2,000 games from empty for each need, on the same pieces:
+
+| need (100% is 27,500) | playing for points reached it | C = 0 | difference |
+|---|---:|---:|---:|
+| 70% | 96.0% | 96.2% | +0.2 ± 0.1 |
+| 80% | 93.3% | 93.8% | +0.5 ± 0.2 |
+| 90% | 83.0% | 84.1% | +1.1 ± 0.3 |
+| 100% | 58.7% | 61.9% | +3.2 ± 0.5 |
+| 110% | 27.2% | 31.5% | +4.3 ± 0.5 |
+| 120% | 4.6% | 5.4% | +0.8 ± 0.2 |
+
+**In matches, C = 0 wins 53.3 ± 0.4% from 2,000 uneven starts and 56.5 ± 1.4% from 1,000 empty ones**, against the student playing for points, each start from both sides. It scores 217 and 122 fewer points a game. The uneven starts are pairs of fresh boards within ten lines of each other, half of them spoiled, with a lead that makes the forecast's chance to win anything from 5% to 95%.
+
+S must go by pieces left, not lines left. By lines, a player who is behind hoards lines to keep its S wide.
+
 ## Playing only to survive
 
 **A small network trained only to survive, for 25 minutes from random weights, lives about 5–6 million pieces.** That is six to eight times as long as BCTS, a strong hand-made player. It isn't yet "safe" by the rule fixed beforehand in [PLAN.md](PLAN.md#endless-games), a lower 95% limit of 10 million.
@@ -226,6 +273,17 @@ Sixteen greedy players that live 170,000 to 14 million pieces, six of them small
 **[`tools/raredeaths.py`](tools/raredeaths.py) is already this method,** staged by predicted risk in three steps, and stays the tool to use. Smaller steps are no better for the same play: on `tetris-15000-1` seven repeats of it spread by 5% at 3.3 million pieces each, and one round of this by 25% at 184,000, which is 6% at 3.3 million. Its own intervals are honest there ([repeats](results/regions/raredeaths-repeats.csv)), and on the 13 players both have judged it is 1.02 times the direct life on average, with a misfit of 8 where 13 is expected. So the one player it put 40% too high is within luck. The 32 further rounds behind that comparison, played after the direct life was known, give 171,000 (156,000–187,000).
 
 **Written down in advance:** the larger survivor `survive-rc-bank-1`, greedy, lives 1.76 billion pieces (1.39–2.23 billion), from 3 million pieces of play. A billion pieces of direct play should then show no deaths 57% of the time.
+
+**Measured again with fresh play, it lives 1.53 billion pieces, 1.47–1.59 billion.** Each row is 40 rounds of its own, nothing pooled ([data](results/regions/survive-rc-bank-1.csv)):
+
+| Plays start from | Life, pieces | 95% interval | Error | Pieces played |
+|---|---:|---:|---:|---:|
+| first estimate, 8 rounds | 1.76 billion | 1.39–2.23 | 10% | 3M |
+| **a level of its own predicted risk** | **1.53 billion** | **1.47–1.59** | 2% | 102M |
+| a level of risk predicted by `survive-long-1` | 1.65 billion | 1.43–1.89 | 7% | 14M |
+| a height | 2.47 billion | 1.53–3.98 | 24% | 60M |
+
+The three by risk agree. Height is 1.6 times higher, about 2 standard errors, from only 58 deaths. A further 60 rounds by height are being played. The errors are luck of the play only, and the method is checked against direct play only up to lives of 14 million pieces.
 
 Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
 
@@ -561,6 +619,7 @@ One network climbs through rising prices with the mean loss and the bank ([ladde
 - **At a Tetris rate of 36–38%,** 1,003 weights make about 2,100 Tetrises per life, 13,342 about 89,000 and 51,898 about 450,000. So 13 times the weights gave about 43 times the Tetrises, and 4 times more gave about 5 times. That mixes direct play with quick estimates.
 - **1,003 weights level off near 4,000,** whatever the price. From 20,000 to 60,000 the lifetime more than doubles but the Tetris rate halves, and seed 2 makes no more Tetrises.
 - **13,342 weights were still gaining at the highest price tried,** so 174,000 isn't their limit.
+- **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000. So this size with search passes the 51,898-weight networks without it.
 - **About 4,000 weights has no comparable row yet.** Small bands (4,993) made 27,804 and 27,270 above, but at a Tetris rate of only 7–10%. Rows and columns 4/8/4/16 on this schedule hardly ever make Tetrises after 4,000 updates at a first price of 3,000, in both seeds. That is the survivor trap, and it is being run again from 300.
 
 ```sh

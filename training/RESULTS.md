@@ -553,6 +553,15 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 | Separate, log loss | 500k | 40.2% | 0.25M | 1.0M (0.87–1.16M) | 25M |
 | Dial network, seeds 1 / 2 | 150k | 40.4 / 41.2% | 0.29 / 0.26M | 1.2 / 1.2M | 30 / 29M |
 
+**A billion pieces played directly agree with the estimate.** `tetris-rc-long-1500000-1` (price 1.5M, 7,800 updates, seed 1, search), chosen by its estimate, which was fixed before play. Streams 7001–7200, 5 million pieces each, all from empty boards. [Data](results/tetris-rc.csv).
+
+| | Deaths | Tetrises a life (95%) | Pieces a life (95%) | Tetris rate | Score | Time a move |
+|---|---:|---:|---:|---:|---:|---:|
+| Played, 1 billion pieces | 6 | **4.5M** (2.1–12.4M) | 167M (77–454M) | 27.3% | 39.0% of max | 42 µs |
+| Estimated | 6.2 expected | 4.4M (3.6–5.3M) | 161M (133–195M) | 27.3% | | |
+
+It is the most Tetrises a life of any player measured directly. The one before it, the log-loss network at 500,000 with search, made 1.8M (0.94–3.9M) from 9 deaths, so the lead is likely but not certain (one-sided p = 0.06), and it costs 13 points of Tetris rate.
+
 - **Search multiplies Tetrises a life by 3 to 7,** most at the highest prices.
 - **The mean loss and bank aren't a clear win over the log loss.** At 1.5M and equal training they make 1.12 and 1.44 times as many with search, but at 30–31% against 35%, so it could be a move along the same trade-off. The log loss has one seed.
 - **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. **Doubling it again, for seed 2, added nothing clear:** 3.8M (3.1–4.6M) after 15,600 updates against 3.5M (3.0–4.2M), and fewer without search (0.86M against 1.14M).

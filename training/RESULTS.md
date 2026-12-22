@@ -677,42 +677,54 @@ Code: [`fitted/distil_search.c`](fitted/distil_search.c) (arm `tune`) and [`fitt
 
 ## Fitted values: depth by depth to 20 pieces, for race endings
 
-One network for each number of pieces left, each fitted to a one-piece search on the one before, as at 1–4 pieces. The boards are from 1,200 separate races by the self-play student (`models/student-selfplay-14596.bin`), some after 1–4 random placements. **For the last 8–10 pieces these networks beat the student by about 40–50 points a race. By 16 they are no better, and by 20 much worse, because each depth adds to an overestimate.**
+One network for each number of pieces left, fitted to a one-piece search on the one before, as at 1–4 pieces. **With two networks a depth, handing over to them for the last 20 pieces gains 103 ± 17 points a race over the student playing greedily, and the gain is still growing.** With one network a depth, the gain peaks at 40–50 points around 8–10 pieces and is a loss by 18–20.
 
-The student plays the benchmark races (blocks 0–3, 1,024 races, greedy) until N pieces are left. Then the fitted networks take over, with the same pieces.
+The student (`models/student-selfplay-14596.bin`) plays the benchmark races (blocks 0–3, 1,024 races, greedy) until N pieces are left. Then the fitted networks take over, with the same pieces. Change a race:
 
-| last N pieces | change a race | topped out (student throughout: 12.3%) |
-|---:|---:|---:|
-| 2 | +11.2 ± 2.3 | 11.2% |
-| 4 | +27.0 ± 4.3 | 10.6% |
-| 6 | +35.3 ± 5.6 | 10.4% |
-| 8 | +41.8 ± 8.2 | 10.3% |
-| 10 | +51.1 ± 10.0 | 11.2% |
-| 12 | +25.6 ± 12.1 | 12.0% |
-| 14 | +8.9 ± 13.7 | 13.0% |
-| 16 | −11.8 ± 15.5 | 14.0% |
-| 18 | −51.2 ± 17.3 | 16.1% |
-| 20 | −124.8 ± 21.4 | 20.4% |
-
-What each network predicts for the boards it takes over, less what it then scores (16 random continuations a board). Taking the best of many noisy values inflates every stage:
-
-| last N pieces | races | fitted networks | student |
+| last N pieces | one network a depth | two, averaged | one of the two |
 |---:|---:|---:|---:|
-| 4 | 1,024 | +2.9 ± 4.2 | +7.1 ± 4.5 |
-| 8 | 1,024 | +63.3 ± 5.3 | +5.6 ± 5.7 |
-| 12 | 256 | +134.7 ± 13.7 | −25.4 ± 14.5 |
-| 20 | 256 | +429.9 ± 23.5 | −27.9 ± 15.3 |
+| 2 | +11.2 ± 2.3 | +11.8 ± 2.3 | |
+| 4 | +27.0 ± 4.3 | +27.5 ± 4.3 | +27.2 ± 4.2 |
+| 6 | +35.3 ± 5.6 | +45.3 ± 5.5 | +40.7 ± 5.5 |
+| 8 | +41.8 ± 8.2 | +52.8 ± 7.6 | +51.6 ± 8.1 |
+| 10 | +51.1 ± 10.0 | +69.6 ± 9.3 | +61.1 ± 9.3 |
+| 12 | +25.6 ± 12.1 | +82.8 ± 11.3 | +66.3 ± 11.1 |
+| 14 | +8.9 ± 13.7 | +83.9 ± 12.5 | |
+| 16 | −11.8 ± 15.5 | +91.8 ± 13.5 | +74.3 ± 13.0 |
+| 18 | −51.2 ± 17.3 | +97.3 ± 15.7 | |
+| 20 | −124.8 ± 21.4 | **+103.0 ± 17.3** | +82.1 ± 16.8 |
 
-**With one-piece search** on the best 3 placements, for the last 8 pieces only: student +34.1 ± 6.9, fitted networks +60.3 ± 8.5 over the student playing greedily, so the fitted networks are 26.2 ± 6.9 ahead with both searching. Not tested with two-piece search. By 12 pieces (256 races) there is no difference, −0.2 ± 20.5, and at 20 they are 215 ± 42 behind.
+Topped out: 12.3% with the student throughout, 8.7% with the pair for the last 20.
 
-These are development blocks and one chain. A version with two networks a depth, one choosing the placement and the other valuing it, is being fitted. [Every depth](results/fitted/endings/single-handover.jsonl), [fitting log](results/fitted/endings/single-log.txt).
+**Why one network fails.** Taking the best of many slightly wrong values favours the ones that are wrong upwards, and each depth learns from the last one's best. With two networks, fitted on boards from different races, one chooses the placement and the other values it, so the same error is not both chosen and believed. What each player predicts for the boards it takes over, less what it then scores (16 random continuations a board):
+
+| last N pieces | one network a depth | two, averaged | student |
+|---:|---:|---:|---:|
+| 4 | +2.9 ± 4.2 | −10.1 ± 4.2 | +7.1 ± 4.5 |
+| 8 | +63.3 ± 5.3 | +7.6 ± 5.1 | +5.6 ± 5.7 |
+| 12 | +134.7 ± 13.7 (256 races) | −5.7 ± 6.1 | −0.3 ± 6.6 |
+| 20 | +429.9 ± 23.5 (256 races) | +13.8 ± 10.5 (512 races) | −38.7 ± 11.0 (512 races) |
+
+**With one-piece search** on the best 3 placements over the same last pieces, change a race over the student playing greedily:
+
+| last N pieces | student | two networks, averaged | difference |
+|---:|---:|---:|---:|
+| 4 | +14.2 ± 3.8 | +31.8 ± 4.4 | +17.5 ± 2.9 |
+| 8 | +34.1 ± 6.9 | +70.4 ± 7.8 | +36.3 ± 6.0 |
+| 12 | +52.0 ± 10.1 | +100.7 ± 11.0 | +48.7 ± 9.6 |
+| 20 (512 races) | +107.1 ± 22.3 | +160.4 ± 25.7 | +53.2 ± 21.7 |
+
+These are development blocks and one run of each method. Not tested against two- or three-piece search. The averaged pair takes twice as long a move. Each depth of the pair took about 195 seconds on three cores. The boards are from 1,200 separate races by the student for each network, some after 1–4 random placements.
+
+Data: [one network](results/fitted/endings/single-handover.jsonl), [two](results/fitted/endings/double-handover.jsonl), [checks on two](results/fitted/endings/double-checks.jsonl), fitting logs [one](results/fitted/endings/single-log.txt) and [two](results/fitted/endings/double-log.txt).
 
 ```sh
 cd fitted
-python3 racepop.py
-python3 fitted.py position 1 --depth 20 --data race.npz
-python3 ends.py 0 3 position-1-all-race 2 4 8 10 20
-python3 check.py 0 3 position-1-all-race 4 8
+python3 racepop.py; python3 racepop.py 1
+python3 fitted.py position 1 --depth 20 --data race.npz   # one network: position-1-all-race
+python3 double.py 1 --depth 20                             # two: double-1, or double-1-a for one of them
+python3 ends.py 0 3 double-1 2 4 8 12 20
+python3 check.py 0 3 double-1 4 8 12
 ```
 
 ## Zen training and pooling

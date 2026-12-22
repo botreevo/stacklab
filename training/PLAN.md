@@ -2,6 +2,14 @@
 
 What the parallel training sessions are working towards, and the rules that keep their results comparable. The coordinator keeps this file current. Results go in [RESULTS.md](RESULTS.md).
 
+## What counts (decided by Andrew, 23 December Sydney)
+
+1. **The number of Tetrises is the score**, in races of every length, in 130-line games and in endless play. The maximum is one Tetris for every 10 pieces: 34 at 340 pieces, 100 at 1,000, 1,000 at 10,000. Quote the count, with the percentage of that maximum beside it.
+2. **The old measure is called "NES score"**, always by that name. It's a secondary curiosity: report it beside Tetrises, choose nothing by it.
+3. **New training for strength pays for Tetrises only.** Runs and tests already under way finish on the measure they declared, and report both. Everything below written in points or percentages of the maximum before this date is NES score.
+4. **Open question:** in strong play, does training for one measure cost anything on the other? Two pairs of networks, alike but for what they're paid for, will answer it.
+5. **Choosing the pieces is a main goal**: unkind pieces and kind ones, from one network, for handicaps and an easy mode. **How the odds change is not decided.** Measure whatever helps Andrew choose, and don't train or build around one rule until then.
+
 ## Goals
 
 1. **Best player at 340 pieces**, starting from an empty board. Andrew chose 340 as a rough equivalent of the older 130-line game, erring slightly short of its 346-piece average. Any training history is allowed.

@@ -29,6 +29,7 @@ First, how long can a player live if it is trained only to survive? Then, how ma
 - **Safe** means a lower 95% limit of at least **10 million pieces per life**, greedy, at the real ceiling of 15 rows, on piece streams not used for choosing. No deaths in 37 million pieces is enough.
 - If no survival-trained player reaches that, safe means a lower limit of at least half the best survivor's pieces per life.
 - Lifetimes projected from lower ceilings (8, 10 and 12 rows) are reported beside it, labelled as projections. They never make a player safe.
+- **So far (22 December):** two small networks trained only to survive live about 5.3 and 6.3 million pieces, at 17.8 points per piece. Surviving a million is achievable; neither has passed the 10 million rule yet.
 - Among safe players the best has the most **points per piece**. All singles is 16 and all Tetrises is 120.
 
 ## Where things stand

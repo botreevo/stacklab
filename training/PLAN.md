@@ -66,3 +66,4 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - Quote scoring rates as points per piece, not per 100. Older tables can stay as they are.
 - Publish null results too, briefly.
 - Andrew wants to see results as charts. Push the CSV behind every result (learning curves, score against time per move, paired differences) with standard errors, so it can be plotted.
+- **Side jobs next to a training run:** `nice` alone does nothing between separate shell sessions, because Linux gives each session an equal share of the CPU. Start the side job's shell with `echo 19 > /proc/self/autogroup`. Turbo11 measured a one-core side job slowing a 4-thread trainer from 0.67 to about 2.2 s an update with `nice` alone, and to 0.73 s with this.

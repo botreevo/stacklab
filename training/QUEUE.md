@@ -2,17 +2,19 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 01:00.
+Updated 22 Dec, 01:05.
 
 ## Running
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Training branch | 13 settings of the adaptive search dial, due about 01:10 | Races at 1,000 and 10,000 pieces. Confirm the best player on blocks 100–115. Record three pieces ahead, for the dial's 2–20 ms range | about 03:00 |
+| Training branch | Races at 1,000 and 10,000 pieces, due about 01:50. 13 settings of the adaptive search dial, 4 done | Confirm the best player on blocks 100–115. Record three pieces ahead, for the dial's 2–20 ms range | about 03:00, may slip |
 | Zen 1 | Four shapes continued with seven-piece targets, equal time, due 01:45–04:00 | | about 04:00 |
 | Zen 2 | One-phase recipe, 8 seeds, with ordinary targets at equal time, due about 03:30 | The same recipe from random weights in the row-and-column shape, copies at 1, 2 and 4 hours | about 08:30 |
 | Zen 3 | Student in self-play at two rates, next decayed copies about 02:00 | Self-play from boards spoiled by weakened play, in the cheap recipe | to be estimated |
 | Strategy | 16-shape screen, second seed | Distil search into the 27K network. Then a fixed board set from weakened play | about 05:00 |
+| Zen 4 (new) | Long games: does a longer training horizon help at 1,000–10,000 pieces without costing points at 340? | Work out what kills players, from the long races' survival curves | to be estimated |
+| Zen 5 (new) | Deeper networks in self-play: add the best screened deep shape to the trainer, with row-and-column runs as the control | Deeper against control, from scratch, equal time | to be estimated |
 
 The older Turbostack session needs Andrew's direct word before taking new work.
 
@@ -23,13 +25,11 @@ The older Turbostack session needs Andrew's direct word before taking new work.
 | 1 | Second round of distilling search: the improved network becomes the teacher, and gets a new pruning network | Most direct route to a stronger player at 340 | Strategy, with Training branch for the pruner | A gain in round one, confirmed |
 | 2 | Best screened shape, from scratch, one-phase recipe | A simple recipe at full strength | Zen 1 | Shape screen, Zen 1's comparison |
 | 3 | Second seed of the student's better rate | A new best player shouldn't rest on one run | Zen 3 | The student passing 27,158 |
-| 4 | Long games: what limits 1,000–10,000 pieces, and does training at a longer horizon or on spoiled boards fix it? | Andrew is very interested in ultra-long games | Zen 1 or Zen 3 | The first long races |
-| 5 | Deeper networks in self-play: more conv layers, 4×4 filters, an extra dense layer | Andrew's idea; shape is under-explored | Zen 1 | Shape screen |
-| 6 | Tune the one-phase recipe for the large shape: learning rate, batch, trace length | Its rate was chosen under ordinary targets | Zen 2 | The 1-hour copies |
-| 7 | Remove parts of the winning recipe one at a time | Goal 2: keep only what earns its place | Zen 2 | A recipe near 27,000 |
-| 8 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Training branch | Items 1–3 |
-| 9 | Time every player again on an idle machine | Times vary by up to 40% between runs | Any, 15 minutes | A quiet machine |
-| 10 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Zen 2 | Shape and targets settled |
+| 4 | Tune the one-phase recipe for the large shape: learning rate, batch, trace length | Its rate was chosen under ordinary targets | Zen 2 | The 1-hour copies |
+| 5 | Remove parts of the winning recipe one at a time | Goal 2: keep only what earns its place | Zen 2 | A recipe near 27,000 |
+| 6 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Training branch | Items 1–3 |
+| 7 | Time every player again on an idle machine | Times vary by up to 40% between runs | Any, 15 minutes | A quiet machine |
+| 8 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Zen 2 | Shape and targets settled |
 
 ## Dropped
 

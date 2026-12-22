@@ -25,6 +25,42 @@ The benchmark is 340 pieces from here on. Andrew chose it as a rough equivalent 
 - A row output depends on only 4 board rows and a column output on only 3 columns. Their shares of the dense layer are cached, since boards in a search differ by one piece. Cached values depend only on the key, so results do not depend on the order of evaluation.
 - **Any generator timing recorded before this is out of date.** `-DSLOW_VALUE=1` plays the old way. `turbostack-gen` needs to be at `fe3e174` or later.
 
+## Search and compute at 340 pieces
+
+Each network's top placements by greedy value are revalued as the mean, over the seven next pieces, of the best reply. Blocks 0–1, 512 races, no preview, no pruning, four jobs on one machine. Times vary by up to 40% between runs.
+
+| Network | Search | Points | µs a move |
+|---|---|---:|---:|
+| Band-pooled width 16, ordinary targets | greedy | 21,745 ± 229 | 25 |
+| Band-pooled width 16, ordinary targets | top 2 | 24,829 ± 167 | 323 |
+| Band-pooled width 16, ordinary targets | top 3 | 25,391 ± 148 | 483 |
+| Band-pooled width 16, ordinary targets | top 5 | 25,480 ± 163 | 709 |
+| Band-pooled width 16, ordinary targets | top 8 | 25,552 ± 161 | 1,348 |
+| Band-pooled width 16, ordinary targets | all | 25,660 ± 156 | 3,688 |
+| Band-pooled width 16, ordinary targets | top 3, then 2 replies, two pieces ahead | 26,476 ± 158 | 6,933 |
+| Band-pooled width 16, ordinary targets | top 5, then 3 replies, two pieces ahead | 26,829 ± 152 | 14,295 |
+| Band-pooled width 32, ordinary targets | greedy | 21,926 ± 260 | 46 |
+| Band-pooled width 32, ordinary targets | top 3 | 25,828 ± 167 | 936 |
+| Band-pooled width 32, ordinary targets | top 8 | 25,928 ± 160 | 2,444 |
+| Band-pooled width 32, ordinary targets | all | 25,997 ± 159 | 5,768 |
+| Band-pooled width 32, ordinary targets | top 5, then 3 replies, two pieces ahead | 27,167 ± 140 | 24,519 |
+| The same width 32 after an hour of seven-piece targets | greedy | 24,018 ± 235 | 26 |
+| The same width 32 after an hour of seven-piece targets | top 3 | 27,352 ± 165 | 677 |
+| The same width 32 after an hour of seven-piece targets | top 8 | 27,410 ± 173 | 1,712 |
+| The same width 32 after an hour of seven-piece targets | all | 27,452 ± 169 | 5,548 |
+| Generator network, cached evaluation | greedy | 27,169 ± 193 | 68 |
+| Generator network, cached evaluation | top 2 | 28,561 ± 199 | 661 |
+| Generator network, cached evaluation | top 3 | 28,729 ± 202 | 902 |
+| Generator network, cached evaluation | top 5 | 28,961 ± 196 | 1,493 |
+| Generator network, cached evaluation | top 3, then 2 replies, two pieces ahead | 29,714 ± 166 | 12,088 |
+
+- One piece ahead, the small networks level off: valuing every placement adds little over the top 3.
+- Seven-piece targets lift the whole width-32 curve by 1,500–2,100.
+- At equal time the generator network is ahead wherever it can run, and it is still gaining when searched two pieces ahead.
+- The band-pooled networks play with SYM=2, which doubles their evaluations, and their code hasn't had the caching the generator's has. The networks were picked on overlapping blocks. Not yet confirmed on blocks 100–115.
+
+[Summary](results/search-compute.csv), [per race](results/search-compute). The generator is `fgen`, and `s32` is the seven-piece width-32 network.
+
 ## Pruning the search's replies
 
 A network that scores every placement of all seven pieces in one pass over a board makes one-piece search about five times faster, with no measurable loss.

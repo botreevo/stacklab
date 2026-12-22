@@ -255,3 +255,12 @@ tetris-50000,risk,markov height,8,1589741,808.9,659,992.9,0.087
 tetris-50000,risk,weighted height,8,1589741,3.114e+05,2.564e+05,3.781e+05,0.082
 tetris-50000,risk,markov cells,8,1589741,2659,2212,3197,0.078
 tetris-50000,risk,weighted cells,8,1589741,3.136e+05,2.572e+05,3.824e+05,0.084
+survive-rc-bank-1,risk,staged,8,2999183,1.762e+09,1.393e+09,2.229e+09,0.099
+survive-rc-bank-1,risk,markov risk,8,2999183,2.257e+07,2.033e+07,2.504e+07,0.044
+survive-rc-bank-1,risk,weighted risk,8,2999183,1.761e+09,1.395e+09,2.222e+09,0.098
+survive-rc-bank-1,risk,markov fine,8,2999183,2.109e+07,1.899e+07,2.344e+07,0.045
+survive-rc-bank-1,risk,weighted fine,8,2999183,1.763e+09,1.398e+09,2.222e+09,0.098
+survive-rc-bank-1,risk,markov height,8,2999183,2432,2359,2507,0.013
+survive-rc-bank-1,risk,weighted height,8,2999183,1.767e+09,1.403e+09,2.225e+09,0.097
+survive-rc-bank-1,risk,markov cells,8,2999183,2.199e+04,2.086e+04,2.318e+04,0.022
+survive-rc-bank-1,risk,weighted cells,8,2999183,1.751e+09,1.361e+09,2.254e+09,0.107

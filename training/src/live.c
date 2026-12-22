@@ -1,6 +1,9 @@
 /* Train a network only to survive, from random weights, and measure how long it lives. Points play no part.
 
-   live train SEED SECONDS          writes model-SEED.bin and log-SEED.csv in the working directory
+   live train SEED SECONDS [STATE]  writes model-SEED.bin and log-SEED.csv in the working directory, the
+                                    network every tenth of the time as model-SEED-SECONDS.bin, and
+                                    state-SEED.bin where the learning rate starts to fall. Give a state
+                                    to carry on from there, for SECONDS more, in a fresh directory.
    live play MODEL SEED PIECES DEATHS   the same output as src/survive.c
 
    The network learns the log of a board's risk: R = the expected discount^(pieces until death). There is
@@ -70,13 +73,25 @@ static void learn(void){
  ema();
 }
 static float emptyRisk(void){Board b={0};b.horizon=1;Cache c;return forward(&b,&s.target,&slow,&c);}
-static void trainer(unsigned seed,double seconds){
- init(seed);chance.state=seed^0x91e10da5u;char name[80];
+static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1&&!fclose(f));}
+// Everything training depends on, written or read back.
+static void state(const char *name,int write){
+ struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
+  {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor}};
+ FILE *f=fopen(name,write?"wb":"rb");assert(f);
+ for(size_t i=0;i<sizeof part/sizeof *part;i++)assert((write?fwrite(part[i].at,part[i].size,1,f):fread(part[i].at,part[i].size,1,f))==1);
+ assert(write||fgetc(f)==EOF);assert(!fclose(f));
+ if(!write){build(&s.net,&online);build(&s.target,&slow);}
+}
+static void trainer(unsigned seed,double seconds,const char *from){
+ init(seed);chance.state=seed^0x91e10da5u;char name[80];if(from)state(from,0);
  sprintf(name,"log-%u.csv",seed);FILE *log=fopen(name,"w");assert(log);
  fprintf(log,"update,seconds,deaths_per_1000,spoiled_pct,height,rms_error,log_risk_empty\n");
- double start=now();
+ double start=now();int tenth=1,kept=0;
  for(int r=1;;r++){
   double left=1-(now()-start)/seconds;if(left<=0)break;
+  if(left<=.25&&!kept){kept=1;sprintf(name,"state-%u.bin",seed);state(name,1);}
+  if(1-left>=tenth/10.){sprintf(name,"model-%u-%.0f.bin",seed,seconds*tenth/10);save(name);tenth++;}
   learningRate=baseRate*(left>.25?1:.03+.97*left/.25); // decay over the last quarter
   gather();learn();
   if(r%100==0){
@@ -84,7 +99,7 @@ static void trainer(unsigned seed,double seconds){
    deaths=spoiled=0;heightSum=errorSum=0;
   }
  }
- fclose(log);sprintf(name,"model-%u.bin",seed);FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1&&!fclose(f));
+ fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
 }
 static void player(char **argv){
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
@@ -102,8 +117,8 @@ static void player(char **argv){
 }
 #ifndef TEST
 int main(int argc,char **argv){
- if(argc==4&&!strcmp(argv[1],"train"))trainer(strtoul(argv[2],0,10),atof(argv[3]));
+ if((argc==4||argc==5)&&!strcmp(argv[1],"train"))trainer(strtoul(argv[2],0,10),atof(argv[3]),argc==5?argv[4]:0);
  else if(argc==6&&!strcmp(argv[1],"play"))player(argv);
- else{fprintf(stderr,"usage: %s train SEED SECONDS | play MODEL SEED PIECES DEATHS\n",argv[0]);return 2;}
+ else{fprintf(stderr,"usage: %s train SEED SECONDS [STATE] | play MODEL SEED PIECES DEATHS\n",argv[0]);return 2;}
 }
 #endif

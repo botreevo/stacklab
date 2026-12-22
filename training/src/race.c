@@ -104,6 +104,7 @@ static int favourites(const Board *b,int piece,const float *z,int most,float mas
 }
 #endif
 // scores: the pruner's pass over b, or null to value every landing. root says which limits apply.
+static int landings; // placements valued by the last call of ranked
 static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *order,int keep,const float *scores,int root){
  int n;
 #if PRUNER
@@ -120,7 +121,7 @@ static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *ord
   u[j]=(a[j].score-b->score)+value(a[j],future);
   networkCalls+=!a[j].finished&&future>0;
  }
- if(keep>n)keep=n;
+ landings=n;if(keep>n)keep=n;
  for(int i=0;i<keep;i++){
   int best=-1;
   for(int j=0;j<n;j++){
@@ -131,7 +132,7 @@ static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *ord
  }
  return keep;
 }
-// Expected points from here with h pieces still to place, looking one piece ahead, or two with deeper set.
+// Expected points from here with h pieces still to place, looking one piece ahead, and deeper more.
 static float ahead(Board b,int h,int deeper){
  if(b.finished||h<=0)return 0;
  float sum=0,*scores=0;
@@ -145,14 +146,21 @@ static float ahead(Board b,int h,int deeper){
   float top=-INFINITY;
   for(int i=0;i<k;i++){
    Board *c=a+order[i];
-   float v=deeper?(c->score-b.score)+ahead(*c,plan-1,0):u[order[i]];
+   float v=deeper?(c->score-b.score)+ahead(*c,plan-1,deeper-1):u[order[i]];
    if(v>top)top=v;
   }
   sum+=top;
  }
  return sum/7;
 }
+// ADAPTIVE=1 spends time where it is worth most instead of using a fixed SEARCH and depth: see adaptive.h.
+#if ADAPTIVE
+#include "adaptive.h"
+#endif
 static Board decide(Board b,int piece,int h){
+#if ADAPTIVE
+ return adaptive(b,piece,h);
+#endif
 #if SEARCH
  float *scores=0;
 #if PRUNER
@@ -188,13 +196,32 @@ int main(int argc,char **argv){
 #if PRUNER
  pruneSetup();
 #endif
+#if ADAPTIVE
+ adaptiveSetup();
+#endif
+ // TIMES=file records every move: pieces left, stack height, microseconds, points scored, and the board before it.
+ FILE *times=getenv("TIMES")?fopen(getenv("TIMES"),"w"):0;
+ if(times)fprintf(times,"block,race,left,piece,height,us,points,rows\n");
  long moves=0;clock_t start=clock();
  printf("block,race,points,topped,tetrises,lines,pieces\n");
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=0;i<256;i++){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H;
-  for(;h>0&&!b.finished;h--){b=decide(b,nextPiece(&r),h<PLAN?h:PLAN);moves++;}
+  for(;h>0&&!b.finished;h--){
+   int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
+   if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
+   b=decide(b,piece,h<PLAN?h:PLAN);moves++;
+   if(times){
+    clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t1);
+    fprintf(times,"%d,%d,%d,%d,%d,%.1f,%d,",j,i,h,piece,maxHeight(&before),(t1.tv_sec-t0.tv_sec)*1e6+(t1.tv_nsec-t0.tv_nsec)*1e-3,b.score-before.score);
+    for(int y=20-maxHeight(&before);y<20;y++)fprintf(times,"%03x",before.rows[y]);
+    fputc('\n',times);
+   }
+  }
   printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-h);
  }
+#if ADAPTIVE
+ fprintf(stderr,"%.2f %.2f %.2f looks/move at depths 1-3, ",(double)looks[0]/moves,(double)looks[1]/moves,(double)looks[2]/moves);
+#endif
 #if PRUNER
  fprintf(stderr,"%.1f passes/move, ",(double)passes/moves);
 #endif

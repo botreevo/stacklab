@@ -60,7 +60,7 @@ Each network's top placements by greedy value are revalued as the mean, over the
 
 ## Pruning the search's replies
 
-A network that scores every placement of all seven pieces in one pass over a board makes one-piece search about five times faster, with no measurable loss.
+A network that scores every placement of all seven pieces in one pass over a board makes one-piece search about five times faster, with no measurable loss. **The race scores below had a fault and are being rerun** (see the correction at the end of this section); the screen is not affected.
 
 `SEARCH=K` revalues the K best placements over all seven next pieces, which takes about 23 evaluations a piece. The pruning network ([`src/pruner.h`](src/pruner.h)) runs once on each of those K boards, and only the replies it favours are valued. It has the generator network's trunk with a 128-wide dense layer and one output for each orientation, left edge and drop-or-tuck, 150,000 parameters in all.
 
@@ -94,7 +94,7 @@ A 423,000-parameter version was slightly better at every probability setting (0.
 - **Stopping at 80% costs nothing measurable.** Its scores are the highest in each column, but none is two standard errors above the unpruned search, so do not read that as a gain.
 - **Keeping only one reply** scores lower in all three columns, though no single difference is clear.
 - The scores share the same 512 races, so the columns are not independent evidence.
-- [Summary](results/pruned-search.csv) and [every race](results/pruned-search-races.csv).
+- **Superseded:** these races had the horizon fault described below. [Summary](results/search-compute/superseded/pruned-search.csv) and [every race](results/search-compute/superseded/pruned-search-races.csv), until the reruns land.
 
 ```sh
 G=../../turbostack-gen
@@ -106,7 +106,7 @@ make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DSEARCH=3" BUILD=build-prune b
 PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-gen11900.weights > races.csv
 ```
 
-> **Correction, 22 December.** Until this commit, generator searches (`SEARCH`, `REPLIES`) in `race.c` valued every board below the root as if at most 100 pieces were left, because the build's `CAP` (100 by default) also limited the generator. Greedy scores and Zen networks are not affected, nor is anything built with `CAP` of at least 340. The pruned and unpruned searches in the table above shared the fault, so they are comparable with each other, but they are being rerun. First reruns: pruned `SEARCH=3` to 80% scores 28,980 ± 171 against 29,002 (−22 ± 199, 512 races), and unpruned `SEARCH=3` changes by +378 ± 319 on block 0.
+> **Correction, 22 December.** Until this commit, generator searches (`SEARCH`, `REPLIES`) in `race.c` valued every board below the root as if at most 100 pieces were left, because the build's `CAP` (100 by default) also limited the generator. Greedy scores and Zen networks are not affected, nor is anything built with `CAP` of at least 340. The pruned and unpruned searches in the table above shared the fault, so they are comparable with each other, but they are being rerun. First reruns: pruned `SEARCH=3` to 80% scores 28,980 ± 171 against 29,002 (−22 ± 199, 512 races), and unpruned `SEARCH=3` changes by +378 ± 319 on block 0. `tests/depths.c` now checks that a placement is worth about the same at every search depth.
 
 ## The 325-piece benchmark, Zen against the generator network
 

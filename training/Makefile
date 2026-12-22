@@ -32,9 +32,11 @@ test: all
 	$(BUILD)/test-cached
 	$(CC) $(FLAGS) -USLIDING -DSLIDING=1 -USPATIAL -DSPATIAL=0 -UDELTA -DDELTA=0 tests/sliding.c -lm -o $(BUILD)/test-slide
 	$(BUILD)/test-slide
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=100 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/depths.c -lm -o $(BUILD)/test-depths
+	$(BUILD)/test-depths models/zen-countdown-100.bin
 	python3 tools/check_models.py
 clean:
-	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached
+	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
 
 probes: $(BUILD)/mirror $(BUILD)/sweep
 $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)
@@ -58,6 +60,17 @@ ifdef GENERATOR
 else
 	$(CC) $(FLAGS) $< -lm -o $@
 endif
+
+# Positions for tools/adaptive.py. ADAPTIVE=1 PRUNER=1 SEARCH=1 REPLIES=3 in CFLAGS builds a race that uses the fit.
+$(BUILD)/searchrecord: src/searchrecord.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+
+# The same check for the generator network: make depths GENERATOR=<checkout> NETWORK=<weights>
+depths: FORCE | $(BUILD)
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 tests/depths.c $(BUILD)/value.o -lm -o $(BUILD)/test-depths-generator
+	$(BUILD)/test-depths-generator $(NETWORK)
 
 # Pruning network: training records, and held-out quality and speed. PRUNER=1 in CFLAGS lets race use one.
 $(BUILD)/prunedata: src/prunedata.c FORCE | $(BUILD)

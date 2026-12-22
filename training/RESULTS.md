@@ -696,6 +696,8 @@ Andrew's idea: train several networks from scratch, combine their values into on
 
 **Teacher.** Five ways to combine four networks are raced first, greedy, blocks 0–7: the plain average; each network's larger value over a board and its mirror image, then the average; the average with every network turned to the same well side; and the second with each network calibrated to real points, then averaged or the largest taken. The best on the one-hour cohort becomes its teacher.
 
+Chosen at 14:49 UTC: each network's larger value over both orientations, then the average. Calibrating first was level with it (+0.05 ± 0.17 after 1,536 of 2,048 races), and it's the simpler of the two.
+
 **Fair test, fixed on 22 December before the teacher was chosen or any copy trained:**
 
 - The cohort is the one-hour networks, all four seeds there are: 642556484, 1103189712, 1717972484 and 2469936583, at 8,200–8,600 updates with their decayed finish.

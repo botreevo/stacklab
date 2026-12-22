@@ -26,6 +26,7 @@
      MODIFIER=file         a modifier to begin from, or else a new one
      MODIFIER_LEARNS=0     leaves the modifier as it is
      MODIFIER_FIRST=n      the player waits for n updates while the modifier learns
+     BUDGET_ONLY=1         the player learns only its weights for the budget, so its play without one can't change
    It leaves modifier-SEED.bin beside model-SEED.bin. */
 #include <dlfcn.h>
 #define TEST
@@ -138,11 +139,12 @@ static void openDealer(unsigned seed){
  assert(begin&&dealerRisks);begin(getenv("JUDGE"));adversary=1;spite.state=seed^0x3c6ef372u; // adversary: keep spite in the state
 }
 #if BUDGETS
-static Rule *rule;static int modLearns=1;static long modFirst,updatesDone;static double modErrors[2],earned[3];static long dealtTo[3];
+static Rule *rule;static int modLearns=1,budgetOnly;static long modFirst,updatesDone;static double modErrors[2],earned[3];static long dealtTo[3];
 static struct {Board b;double y[14];int skip;} lesson[N];static Pieces modShuffle;
 static void openBudget(unsigned seed){
  rule=ruleOf(getenv("BUDGET_RULE"));budgetZero=getenv("BUDGET_ZERO")?atof(getenv("BUDGET_ZERO")):.5;assert(!dealerRisks&&!bankStreams&&!REBORN);
  if(getenv("MODIFIER_LEARNS"))modLearns=atoi(getenv("MODIFIER_LEARNS"));
+ if(getenv("BUDGET_ONLY"))budgetOnly=atoi(getenv("BUDGET_ONLY"));
  if(getenv("MODIFIER_FIRST"))modFirst=atol(getenv("MODIFIER_FIRST"));
  modInit(seed,START);if(getenv("MODIFIER"))modRead(getenv("MODIFIER"));
  budgetLuck.state=seed^0x1b873593u;modShuffle.state=seed^0x52dce729u;adversary=1;spite.state=seed^0x3c6ef372u;
@@ -231,7 +233,11 @@ static void learnBoth(void){
     if(!epoch){pointsError+=a*a;riskError+=d*d;}
     backBoth(&c,e->weight*a,e->weight*riskSlope(d),&g,&dt,&e->b);
    }
-   kernelGradient(&g,&dt);update(&g);
+   kernelGradient(&g,&dt);
+#if BUDGETS
+   if(budgetOnly){Net all=g;memset(&g,0,sizeof g);memcpy(g.dense[F-Lean],all.dense[F-Lean],Lean*sizeof g.dense[0]);}
+#endif
+   update(&g);
   }
  }
  ema();

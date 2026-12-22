@@ -74,6 +74,10 @@ static void training(const char *model){
   if(!way){plain=s.net;memcpy(end,live,sizeof end);}
   if(way==1){assert(!memcmp(&plain,&s.net,sizeof plain)&&!memcmp(end,live,sizeof end));puts("training: every budget 0 is ordinary training, bit for bit");}
  }
+ budgetOnly=1;begin(model,4);openBudget(4);{Net was=s.net,wasSlow=s.target;collectBoth();learnBoth();Net now=s.net,nowSlow=s.target;size_t size=Lean*sizeof was.dense[0];
+  assert(memcmp(now.dense[F-Lean],was.dense[F-Lean],size));memcpy(now.dense[F-Lean],was.dense[F-Lean],size);memcpy(nowSlow.dense[F-Lean],wasSlow.dense[F-Lean],size);
+  assert(!memcmp(&now,&was,sizeof now)&&!memcmp(&nowSlow,&wasSlow,sizeof now));puts("training: with BUDGET_ONLY nothing but the budget's weights moves");}
+ budgetOnly=0;
  // The mix of budgets, what is dealt, and the player's own step after a pass of learning.
  long none=0,n=0;double seen[2]={0},even=0;Pieces p={1};(void)p;
  for(int j=0;j<20000;j++){int g=budgetDraw();none+=!g;n++;even+=g?budgetScale(budgetOf[g]):0;}

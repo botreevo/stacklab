@@ -361,7 +361,7 @@ Choosing one: ten candidates, by the quick estimate, on a seed and rule fixed be
 
 Nine deaths against 12.5 expected is an ordinary result (p = 0.2). It rules out an estimate that is wrong by several times, not one that is off by half.
 
-**Three attempts to beat it, none clearly better.** Same starting states at 12,000 updates, same bank, both seeds, one new seed for every estimate. A clear win was defined beforehand: both seeds improve and the pooled ranges don't overlap. Life is in billions of pieces, by the quick estimate. [Data](results/survival-rc-recipes.csv), [calibration](results/survival-rc-calibration.csv).
+**Four attempts to beat it, none clearly better.** Same starting states at 12,000 updates except in the last row, same bank, both seeds, one new seed for every estimate. A clear win was defined beforehand: both seeds improve and the pooled ranges don't overlap. Life is in billions of pieces, by the quick estimate. [Data](results/survival-rc-recipes.csv), [calibration](results/survival-rc-calibration.csv).
 
 | Trainer, all with the bank | Seeds 1 and 2 | Pooled (95%) | Real over predicted risk near death | In ordinary play |
 |---|---:|---:|---:|---:|
@@ -369,10 +369,11 @@ Nine deaths against 12.5 expected is an ordinary result (p = 0.2). It rules out 
 | To 24,000 updates: the control | 1.47, 1.62 | 1.54 (1.20–1.98) | 1.05, 1.07 | 5.5, 3.1 |
 | To 24,000, an adversary removing the safest pieces | 0.74, 1.68 | 1.03 (0.76–1.38) | n/a | n/a |
 | To 24,000, fitting mean risk (`LOSS=mean`) | 2.72, 1.59 | 2.01 (1.53–2.64) | 1.04, 1.03 | 2.8, 6.0 |
+| To 15,800, fitting mean risk from random weights | 1.67, 1.13 | 1.35 (1.02–1.77) | 1.00, 1.01 | 1.9, 4.1 |
 
 - **Training longer:** no gain shows after 15,800 updates.
 - **The adversary** removes the safest 10% of piece draws while training. If anything it hurts. It predicts risk under the adversary, so its ratios on ordinary pieces mean nothing.
-- **Fitting mean risk** gave 1.30 times the control's life (0.90–1.89), but seed 2 didn't improve. Risk near death was already right with the bank alone, and ordinary play is still 3 to 6 times riskier than predicted. The new loss only had the last 12,000 updates to act; a run using it from the start is not tested.
+- **Fitting mean risk** gave 1.30 times the control's life (0.90–1.89), but seed 2 didn't improve. Risk near death was already right with the bank alone, and ordinary play is still 3 to 6 times riskier than predicted. Using it from random weights, with nothing else changed from the first row, didn't help: 0.74 times that row's life (0.47–1.15), and ordinary play is still 2 to 4 times riskier than predicted.
 - The ordinary-play ratios carry roughly ±40%, from the estimated deaths alone.
 
 **Does playing for Tetrises live as long? No.** The Tetris-only network with search on risky boards, clearing about 40% of its lines as Tetrises, died 9 times in 400 million fresh pieces: 44 million a life (23–97). This survivor, greedy, didn't die in a billion. With equal lifetimes a split that uneven would come up about once in 80,000 tries.

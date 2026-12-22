@@ -17,7 +17,8 @@ board=np.dtype([('cols','<u4',10),('rows','<u2',20),('rest','<i4',5)])
 raw=bytearray(open(args[0],'rb').read());a=16*n
 rest=4*BOARDS+4+4+4*BOARDS+4+4 # piece streams, shuffle, donors, clocks, cursor, updates done
 end=a+BOARDS*board.itemsize+rest;extra=len(raw)-end
-if extra not in (0,4*n):sys.exit(f'{args[0]}: {len(raw)} bytes, but this shape has {end}, or {end+4*n} with a running average')
+spread=4*4*(D+1)*112 # the outputs of SPREAD=1 builds, after the running average. They read hidden sums, which mirroring keeps
+if extra not in (0,4*n,4*n+spread):sys.exit(f'{args[0]}: {len(raw)} bytes, but this shape has {end}, or {end+4*n} with a running average')
 def turned(w):
     out=[];i=0
     for r,c in parts:out.append(w[i:i+r*c].reshape(r,c).copy());i+=r*c

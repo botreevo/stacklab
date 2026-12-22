@@ -320,8 +320,9 @@ The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Di
 | 50,000 | 49% | 70,000 (57,000–85,000) | 1,400,000 | 250,000 (190,000–320,000) | 5,100,000 |
 | 150,000 | 46% | 130,000 (110,000–160,000) | 2,900,000 | 670,000 (480,000–940,000) | 15,000,000 |
 | 500,000 | 40% | 240,000 (180,000–320,000) | 6,000,000 | 1,100,000 (660,000–1,900,000) | 28,000,000 |
+| 1,500,000 | 35% | 600,000 (400,000–900,000) | 17,000,000 | 3,300,000 (1,600,000–6,700,000) | 94,000,000 |
 
-Now a higher V gives more Tetrises per life all the way up, for only a few points of Tetris share. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on fresh pieces (streams 4001 on) decides what stands:
+V = 1,500,000 (`models/tetris-rc-third-1500000-1.bin`) began from the V = 500,000 network, so it has had 3,900 more updates than the others. Its look-ahead estimate rests on 8 deaths in replays, and nothing has been played directly. Now a higher V gives more Tetrises per life all the way up. The Tetris share falls from 49% to 35%. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on fresh pieces (streams 4001 on) decides what stands:
 
 | Play | Pieces | Deaths | Pieces per life (95%) | Tetrises per life (95%) | Lines as Tetrises | Score | Time per move |
 |---|---:|---:|---:|---:|---:|---:|---:|

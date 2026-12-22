@@ -4,7 +4,7 @@ The primary metrics are points per piece and total points in a race of fixed len
 
 ## Best player at 340 pieces, confirmed
 
-The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.5 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
+The row-and-column student with adaptive search up to three pieces ahead averages **30,121 ± 52** points over 340 pieces in about 1.7 ms a move, or **29,836 ± 59** in about 0.5 ms looking two ahead. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
 
 These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability.
 
@@ -18,15 +18,15 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | student | best 3, one piece ahead | 29,368 ± 56 | +2,318 ± 77 | 22.87 | 6.4% | 138 * |
 | student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 5.6% | 458 |
 | student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 5.7% | 1,626 |
-| student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 4.8% | 1,482 * |
+| student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 4.8% | 1,720 * |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
-- **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, in about 10% less time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
+- **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, for about 6% more time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
 - **All five student players are new points on the frontier** of score against time, by [`tools/frontier.py`](tools/frontier.py).
 - **The student tops out more often, mostly at the end, where it costs little.** Of its 5.7% at 5/3, 3.3% come in the last 20 pieces. The table below splits them.
 - **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
 - **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
-- Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The three marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). Three ahead took 3,267 µs beside the generator's 5/3 at 3,629 (1,645) and adaptive at 1,420 (644), and both give 1,482. [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
+- Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. The three marked * were measured on a slower machine beside the generator's matching player, two of each at once for three rounds, and converted: greedy 138.4 µs against 137.3 (44 on the old machine), best 3 401.7 against 395.8 (136). Three ahead was first timed over 30 races a round at 1,482, too low; over 80 races, two of each at once, it took 4,475 µs beside the student's 5/3 at 4,230 (1,626), which gives 1,720. [Every race](results/confirmation-340.csv), and [the student's greedy ones](results/confirmation-340-student.csv).
 
 ### What topping out costs
 
@@ -926,7 +926,7 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 
 ### Rows and columns from random weights in one phase
 
-The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one hour and two it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one, two and four hours it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
 
 | Seed | Training | Updates, with decay | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
 |---|---|---:|---:|---:|---:|
@@ -934,10 +934,12 @@ The row-and-column network (51,898 weights) trained on seven-piece targets from 
 | 1103189712 | 1 hour | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
 | [642556484](models/onephase-642556484-16000.bin) | 2 hours | 16,000 | 26,962 ± 48 | 26,805 | −352 ± 171 |
 | [1103189712](models/onephase-1103189712-16200.bin) | 2 hours | 16,200 | 26,809 ± 49 | 26,811 | −346 ± 176 |
+| [642556484](models/onephase-642556484-27800.bin) | 4 hours | 27,800 | 27,212 ± 48 | 27,015 | −143 ± 170 |
+| [1103189712](models/onephase-1103189712-27800.bin) | 4 hours | 27,800 | 27,023 ± 49 | 27,109 | −48 ± 169 |
 
-The second hour added 377 and 60. With decay the copies took 72 minutes and 2.2 hours. The machine's speed varied by up to about 1.5 times during these runs, so compare updates rather than seconds between runs.
+The second hour added 377 and 60, the next two 250 and 214. With decay the copies took 72 minutes, 2.2 hours and 4.2 hours. The machine's speed varied by up to about 1.5 times during these runs, so compare updates rather than seconds between runs.
 
-The generator scores 27,158 on blocks 0–3 after about 22 core-hours. The runs were interrupted once and continued from saved states; seconds count training only.
+The generator scores 27,158 on blocks 0–3 after about 22 core-hours. On those races both 4-hour copies are within one standard error of it. The runs were interrupted once and continued from saved states; seconds count training only.
 
 ```sh
 F="ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"

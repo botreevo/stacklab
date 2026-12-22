@@ -2550,7 +2550,7 @@ Paired by race, mean of the two seeds, ± race luck:
 
 ### Why does the gain disappear with search? Not because of borrowed parts
 
-**Neither the borrowed pruner nor the borrowed price table is what takes the gain away.** With a table fitted to each network the improved one still doesn't lead (−0.13 ± 0.21 points of max), and the pruner fits both networks equally well. Much of the lead has already gone one piece ahead with nothing borrowed. One setting is still racing: two ahead with nothing borrowed.
+**Neither the borrowed pruner nor the borrowed price table is what takes the gain away.** With a table fitted to each network the improved one still doesn't lead (−0.13 ± 0.21 points of max), and the pruner fits both networks equally well. Much of the lead has already gone one piece ahead with nothing borrowed. I stopped the last setting, two ahead with nothing borrowed, before it had enough games to say anything.
 
 | Setting | Record network | First copy's lead | Second copy's lead |
 |---|---:|---:|---:|

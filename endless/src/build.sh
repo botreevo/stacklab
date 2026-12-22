@@ -8,7 +8,7 @@ clang -O3 -ffp-contract=off -Wall -Wextra -o native native.c -lm
 # TRAINING=<turbostack/training> also builds the comparison with the trainer's own player. It needs GCC and AVX-512.
 if [ -n "$TRAINING" ]; then
   clang -O3 -ffp-contract=off -c -o player.o player.c
-  objcopy $(for s in network networkSize judgeNetwork judgeSize rankPieces state played room ready resume begin play playPicked; do echo "--redefine-sym $s=P_$s"; done) player.o
+  objcopy $(for s in network networkSize judgeNetwork judgeSize rankPieces state played room ready resume begin play playPicked foresee; do echo "--redefine-sym $s=P_$s"; done) player.o
   for only in 0 1; do
     gcc -std=gnu11 -O3 -march=native -fopenmp-simd -mprefer-vector-width=512 -w -I"$TRAINING/src" -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DDECAY=0 \
       -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DFAST=1 -DTETRIS_ONLY=$only -o $([ $only = 1 ] && echo trainer-tetrises || echo trainer) trainer.c player.o -lm -ldl

@@ -266,5 +266,12 @@ EXPORT(play) int play(int n,double strength){
  }
  return n;
 }
+// Where each of the seven pieces would go on the board as it stands, without playing any: exactly what playPicked would do.
+EXPORT(foresee) void *foresee(void){
+ static struct {int8_t slot,row,col,lines;int32_t flags;float risk;} seen[7];
+ for(int q=0;q<7;q++){int searched;float risk;Board a;int alive=choose(&board,q,&a,&risk,&searched);
+  seen[q].slot=a.slot;seen[q].row=a.row;seen[q].col=a.col;seen[q].lines=a.lines;seen[q].flags=searched|!alive<<1;seen[q].risk=risk;}
+ return seen;
+}
 // Plays one piece picked by a person. The random pieces wait where they were.
 EXPORT(playPicked) int playPicked(int piece){turn(0,piece);return 1;}

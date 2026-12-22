@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<main>
+<main class="wide">
 <nav class="top"><a class="logo" href="../">Stack<i>Lab</i></a><a href="../">All demos</a></nav>
 <h1>Endless Tetris, played live</h1>
 <p id="problem" role="alert"></p>
@@ -23,19 +23,8 @@
 <div class="picker" id="picker" role="group" aria-label="Pick the next piece" hidden></div>
 <p class="note" id="change" aria-live="polite" hidden></p>
 </div>
-<div class="panel">
-<section class="card">
-<div class="head"><h2><label for="speed">Speed</label></h2><output id="speedOut"></output></div>
-<input id="speed" type="range" min="0" max="100" value="18">
-<p class="note keys">Keys: space plays and pauses, → plays one piece, ↑ ↓ change speed, F goes flat out. When you pick, press a piece’s letter: I O J L S Z T.</p>
-</section>
-<section class="card">
-<div class="head"><h2><label for="dial">Unkind pieces</label></h2><output id="dialOut"></output></div>
-<input id="dial" type="range" min="0" value="0" step="1">
-<div class="marks" id="marks"></div>
-<div class="odds" id="odds" role="img" aria-label="Odds of the next piece"></div>
-<p class="note" id="dialNote"></p>
-</section>
+<div class="panels">
+<div class="panel side">
 <section class="card">
 <h2>Its view of the board</h2>
 <dl class="moves"><div><dt>Risk</dt><dd id="risk">–</dd></div><div><dt>Thinking</dt><dd id="search">–</dd></div><div><dt>Score</dt><dd id="ppp">–</dd></div></dl>
@@ -44,6 +33,20 @@
 <h2>Its risk of dying soon</h2>
 <div class="views"><button id="recent" aria-pressed="true">Last 600 pieces</button><button id="whole" aria-pressed="false">Whole game</button></div>
 <canvas id="chart" role="img" aria-label="The network's risk estimate over time"></canvas>
+</section>
+</div>
+<div class="panel more">
+<section class="card speed">
+<div class="head"><h2><label for="speed">Speed</label></h2><output id="speedOut"></output></div>
+<input id="speed" type="range" min="0" max="100" value="18">
+<p class="note keys">Keys: space plays and pauses, → plays one piece, ↑ ↓ change speed, F goes flat out. When you pick, press a piece’s letter: I O J L S Z T.</p>
+</section>
+<section class="card dial">
+<div class="head"><h2><label for="dial">Unkind pieces</label></h2><output id="dialOut"></output></div>
+<input id="dial" type="range" min="0" value="0" step="1">
+<div class="marks" id="marks"></div>
+<div class="odds" id="odds" role="img" aria-label="Odds of the next piece"></div>
+<p class="note" id="dialNote"></p>
 </section>
 <section class="card">
 <h2>Your browser’s tally<span id="whose"></span></h2>
@@ -54,6 +57,7 @@
 <p class="note"><button class="link" id="reset" disabled>Clear the tally and start again</button></p>
 </section>
 <section class="card about" id="notes"></section>
+</div>
 </div>
 </div>
 </main>

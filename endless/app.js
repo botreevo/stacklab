@@ -21,7 +21,8 @@ const nothing=()=>({pieces:0,lines:0,quads:0,points:0,searched:0});
 // strength: what every piece so far was dealt at. mixed: the dial moved during the game, so it counts in no total.
 const fresh=seed=>({seed,strength,mixed:false,...nothing(),recent:[],whole:[],size:1,part:0,high:-99});
 let config,player,key,saving=false,loading=-1,game,board,random,last=null,done={},past=[],over=false,ranks=[4,4,4,4,4,4,4],strength=0;
-let picking=false,wanted=[],before=null; // the pieces tapped and not yet dealt, and the risk before the last one
+let picking=false,wanted=[],before=null; // the pieces picked and not yet dealt, and the risk before the last one
+let plans=null,aim=-1,armed=false; // where each piece would go, the piece shown on the board, and whether a tap put it there
 const none={games:0,longest:0,...nothing()},tally=()=>done[strength]||none;
 let playing=false,flat=false,speed=6,view='recent',falling=null,rateNow=0,busy=false;
 const worker=new Worker('worker.js');let answer=null,refuse=null;
@@ -41,14 +42,14 @@ function commit(r){
    if(game.whole.length===BUCKETS){const w=[];for(let i=0;i<BUCKETS;i+=2)w.push(Math.max(game.whole[i],game.whole[i+1]));game.whole=w;game.size*=2}}
  }
  if(game.recent.length>RECENT)game.recent.splice(0,game.recent.length-RECENT);
- last=r.moves[r.moves.length-1];board=r.color;random=r.random;ranks=r.ranks;falling=null;over=r.over;
+ last=r.moves[r.moves.length-1];board=r.color;random=r.random;ranks=r.ranks;plans=r.next?unpack(r.next):null;falling=null;over=r.over;
  if(over){past.unshift({seed:game.seed,strength:game.strength,mixed:game.mixed,pieces:game.pieces});past.length=Math.min(past.length,10);
   if(!game.mixed){const d=done[game.strength]||(done[game.strength]={...none});d.games++;d.longest=Math.max(d.longest,game.pieces);for(const k in nothing())d[k]+=game[k]}
   save()}}
 const counts=()=>!over&&!game.mixed&&(game.strength===strength||!game.pieces),total=k=>tally()[k]+(counts()?game[k]:0);
 const CHOICE='stacklab-endless:player';
 const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
-async function newGame(){game=fresh(seed());({color:board,random,ranks}=await ask({begin:game.seed}));over=false;last=falling=before=null;save()}
+async function newGame(){game=fresh(seed());const r=await ask({begin:game.seed,peek:picking});({color:board,random,ranks}=r);plans=r.next?unpack(r.next):null;over=false;last=falling=before=null;save()}
 const kept={}; // each player's game and tally, so that going back to one carries on
 function save(){const all=JSON.stringify({game,board:Array.from(board).join(''),random,over,done,past,strength,speed:$('speed').value});kept[key]=all;if(!saving)return;try{localStorage.setItem(key,all);localStorage.setItem(CHOICE,player.id)}catch{saving=false;tell('This browser won’t store the tally, so it will be lost when the page closes.')}}
 const tell=s=>{$('problem').textContent=s};
@@ -59,6 +60,7 @@ function size(c,x){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Mat
 const cell=(faces,v,x,y)=>g.drawImage(faces[v-1],Math.round(x*CELL),Math.round((y-TOP)*CELL));
 const pill=(text,colour)=>{const p=$('pill');if(p.textContent!==text)p.textContent=text;p.style.color=colour||''};
 // falling: {move, way, phase}. Phase 0 to .7 is the drop and any tuck, then its lines clear.
+const shownPlan=()=>picking&&aim>=0&&!over&&!falling&&plans?plans[aim]:null;
 function drawBoard(){
  for(let i=0;i<ROWS;i++)for(let j=0;j<10;j++)g.drawImage(i?EMPTY:RED,j*CELL,i*CELL);
  if(!board)return;
@@ -70,7 +72,11 @@ function drawBoard(){
   for(const[y,x]of CELLS[m.slot])cell(GHOST,1+(m.slot>>2),m.col+x,m.row+y);
   for(const[y,x]of CELLS[slot])cell(SOLID,1+(slot>>2),col+x,row+y);
  }
- if(!f&&last&&!last.lines){g.strokeStyle='#fff';g.lineWidth=3;for(const[y,x]of CELLS[last.slot])g.strokeRect((last.col+x)*CELL+2.5,(last.row+y-TOP)*CELL+2.5,CELL-6,CELL-6)}
+ const plan=!f&&shownPlan();
+ if(plan){
+  for(const i of fullRows(put(board,plan))){g.fillStyle='rgba(254,198,101,.45)';g.fillRect(0,(i-TOP)*CELL,240,CELL)}
+  g.strokeStyle='#fff';g.lineWidth=2;for(const[y,x]of CELLS[plan.slot]){cell(GHOST,1+(plan.slot>>2),plan.col+x,plan.row+y);g.globalAlpha=.4;cell(SOLID,1+(plan.slot>>2),plan.col+x,plan.row+y);g.globalAlpha=1;g.strokeRect((plan.col+x)*CELL+2,(plan.row+y-TOP)*CELL+2,CELL-5,CELL-5)}
+ }else if(!f&&last&&!last.lines){g.strokeStyle='#fff';g.lineWidth=3;for(const[y,x]of CELLS[last.slot])g.strokeRect((last.col+x)*CELL+2.5,(last.row+y-TOP)*CELL+2.5,CELL-6,CELL-6)}
  const four=full.length===4;
  if(full.length){g.globalAlpha=1-(f.phase-.7)/.3*.5;g.fillStyle=four?GOLD:'#faf3df';for(const i of full)g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1}
  g.fillStyle=Blocks.css(Blocks.ENDING);g.fillRect(0,CELL,240,2);
@@ -87,6 +93,10 @@ function drawChart(){
  if(recent){h.fillStyle=GOLD;data.forEach((v,i)=>{if(v>50)h.fillRect(x(i)-.6,bottom+3,1.2,10)})}}
 const chance=r=>{const p=10**r;return p>=.0995?Math.round(p*100)+'%':p>=.001?(p*100).toPrecision(2)+'%':'1 in '+Number((1/p).toPrecision(2)).toLocaleString('en')};
 const percent=(a,b)=>b?(100*a/b).toFixed(1)+'%':'–',ofMax=(points,pieces)=>percent(points,120*pieces); // all Tetrises: 1,200 points for every 10 pieces
+function said(){
+ const p=shownPlan();
+ if(p)return(p.over?`${NAMES[aim]} would end the game.`:`${NAMES[aim]}${last?`: risk ${chance(last.risk)} to ${chance(p.risk)}`:` would go here`}${p.lines===4?', a Tetris':p.lines?`, clears ${p.lines} line${p.lines>1?'s':''}`:''}.`)+(armed?' Tap again to place it.':'');
+ return over?'It topped out. Pick a piece to start another game.':aim>=0&&!falling&&!plans?'Thinking…':before!=null&&last&&!falling?`Its risk went from ${chance(before)} to ${chance(last.risk)}.`:'Pick the piece it has to place next.'}
 function drawNumbers(){
  const now=falling?falling.move:last;
  $('pieces').textContent=fmt(game.pieces);$('quads').textContent=fmt(game.quads);$('rate').textContent=percent(4*game.quads,game.lines);$('ppp').innerHTML=ofMax(game.points,game.pieces)+'<small>of the maximum</small>';
@@ -100,7 +110,7 @@ function drawNumbers(){
  $('whose').textContent=config.players.length>1?': '+player.name:'';$('allHead').textContent=strength?'All at '+strength:'All games';
  $('mixed').textContent=game.picked?'You picked pieces in this game, so it won’t count in any total.':game.mixed?'The dial moved during this game, so it won’t count in any total.':game.pieces&&game.strength!==strength?'This game was dealt at '+game.strength+' so far. If it goes on at '+strength+', it won’t count in any total.':'';
  $('fresh').hidden=!game.mixed;$('pick').setAttribute('aria-pressed',picking);
- $('change').textContent=over?'It topped out. Pick a piece to start another game.':before!=null&&last&&!falling?`Its risk went from ${chance(before)} to ${chance(last.risk)}.`:'Pick the piece it has to place next.';
+ $('change').textContent=said();[...$('picker').children].forEach((b,k)=>b.classList.toggle('aimed',k===aim));
  $('past').textContent=`This game’s seed is ${game.seed}.`+(past.length?' Last to top out: '+past.slice(0,5).map(p=>`${fmt(p.pieces)} pieces (${p.mixed?'not counted':'at '+p.strength})`).join(', ')+'.':'')}
 // The odds of the piece after the one now falling.
 const bars=NAMES.split('').map((n,k)=>{const d=document.createElement('div'),b=document.createElement('div'),i=document.createElement('i'),t=document.createElement('span');b.className='bar';i.style.background=Blocks.css(Blocks.COLOURS[k]);b.append(i);d.append(b,Blocks.badge(k),t);$('odds').append(d);return[i,t]});
@@ -108,7 +118,7 @@ function drawOdds(){const now=falling?falling.result.ranks:ranks;bars.forEach(([
 const draw=()=>{drawBoard();drawOdds();if(game){drawNumbers();drawChart()}};
 // ---------------------------------------------------------------- playing. A hidden tab gets no frames, so it stops by itself.
 const frame=()=>new Promise(requestAnimationFrame);
-async function get(pieces,ms){const at=strength,r=await ask({run:pieces,ms,strength:at});r.strength=at;r.moves=unpack(r.moves);return r}
+async function get(pieces,ms){const at=strength,r=await ask({run:pieces,ms,strength:at,peek:picking});r.strength=at;r.moves=unpack(r.moves);return r}
 async function run(){
  if(busy)return;busy=true;
  try{
@@ -132,15 +142,23 @@ async function run(){
 function toggle(){if(!game||loading>=0)return;setPicking(false);playing=!playing;rateNow=0;if(playing)run();draw()}
 function setDial(){strength=STRENGTHS[+$('dial').value];$('dialOut').textContent=strength||'off';
  $('dialNote').textContent=strength?`Another network judges which pieces would hurt this board most. The worst is dealt ${Number(((1+strength)/(1-strength)).toPrecision(3))} times as often as the best.`:'Off: every piece is equally likely, as in the real game. Turn it up to be dealt more of the pieces that hurt.';if(game)draw()}
-// You pick: each tap deals one piece, and the network finds out what it is only then.
-function setPicking(on){if(picking===on)return;picking=on;wanted=[];if(on)playing=flat=false;document.body.classList.toggle('picking',on);$('picker').hidden=$('change').hidden=!on;draw()}
+// You pick: hovering over a piece, or a first tap, shows where the network would put it. A click, a key or a second tap deals it.
+function look(k,tapped=false){if(k===aim&&tapped===armed)return;aim=k;armed=tapped;if(game)draw()}
+async function setPicking(on){
+ if(picking===on)return;
+ picking=on;wanted=[];aim=-1;armed=false;if(on)playing=flat=false;document.body.classList.toggle('picking',on);$('picker').hidden=$('change').hidden=!on;draw();
+ if(!on)return;
+ while(busy)await frame();
+ if(!picking||plans)return;
+ busy=true;try{if(falling)commit(falling.result);if(!over)plans=unpack((await ask({peek:true})).next)}catch(e){tell(e.message)}
+ busy=false;draw();if(playing)run();else if(wanted.length)deal()}
 async function deal(){
  if(busy)return;busy=true;
  try{
   while(picking&&wanted.length){
    if(falling)commit(falling.result);
    if(over)await newGame();
-   const b=board,r=await ask({pick:wanted.shift()});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;
+   const b=board,r=await ask({pick:wanted.shift(),peek:true});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;
    falling={result:r,move:r.moves[0],way:route(b,r.moves[0]),phase:.001};let then=await frame();
    while(falling.phase<1){draw();const t=await frame();falling.phase+=Math.min(.1,(t-then)/1000)*Math.max(2,Math.min(QUICK,wanted.length?QUICK:speed));then=t}
    commit(r);if(over)wanted=[]; // so that a run of taps doesn't hurry past the end
@@ -154,7 +172,18 @@ function setSpeed(){speed=2*Math.pow(250,$('speed').value/100);speed=speed<10?Ma
 function goFlat(){if(!game||loading>=0)return;setPicking(false);flat=!flat;rateNow=0;if(flat&&!playing)toggle();else draw()}
 const show=v=>{view=v;$('recent').setAttribute('aria-pressed',v==='recent');$('whole').setAttribute('aria-pressed',v==='whole');drawChart()};
 $('play').onclick=toggle;$('step').onclick=step;$('pick').onclick=()=>setPicking(!picking);
-NAMES.split('').forEach((n,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Deal '+n);b.append(Blocks.badge(k));b.onclick=()=>pick(k);$('picker').append(b)});
+NAMES.split('').forEach((n,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Deal '+n);b.append(Blocks.badge(k));
+ // How a click was made decides what it does, not the size of the screen. A click with no pointer behind it came from the keyboard.
+ let by='';b.onpointerdown=e=>{by=e.pointerType};
+ b.onpointerenter=e=>{if(e.pointerType==='mouse')look(k)};b.onpointerleave=e=>{if(e.pointerType==='mouse'&&aim===k)look(-1)};
+ b.onfocus=()=>{if(b.matches(':focus-visible'))look(k)};b.onblur=()=>{if(aim===k&&!armed)look(-1)};
+ b.onclick=async e=>{
+  if(!e.detail||by==='mouse')return pick(k);
+  if(busy)return look(k,true); // it can't have been seen yet
+  if(over){busy=true;try{await newGame()}catch(e){tell(e.message)}busy=false;save();aim=-1;return look(k,true)}
+  if(armed&&aim===k&&plans){look(-1);pick(k)}else look(k,true)};
+ $('picker').append(b)});
+addEventListener('pointerdown',e=>{if(armed&&!$('picker').contains(e.target))look(-1)});
 $('flat').onclick=goFlat;$('speed').oninput=setSpeed;$('dial').max=STRENGTHS.length-1;$('dial').oninput=setDial;$('recent').onclick=()=>show('recent');$('whole').onclick=()=>show('whole');
 // Another player: this one's game and tally wait where they are.
 async function take(i){
@@ -163,7 +192,7 @@ async function take(i){
  if(old?.board.length!==200)old=null;
  const now=old||{game:fresh(seed()),done:{},past:[],over:false},r=await ask(old?{restore:{color:Uint8Array.from(old.board,Number),random:old.random}}:{begin:now.game.seed});
  // Nothing waits from here on, so a save can't mix two players up.
- player=p;key=k;({game,done,past,over}=now);({color:board,random,ranks}=r);last=falling=before=null;rateNow=0;
+ player=p;key=k;({game,done,past,over}=now);({color:board,random,ranks}=r);last=falling=before=plans=null;rateNow=0;
  if(old)$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));setDial();describe();save();return old}
 async function change(i){
  if(loading>=0||!game||config.players[i]===player)return;
@@ -191,7 +220,7 @@ function describe(){
   `<strong>${many?`${player.name}: how good it really is.`:'How good it really is.'}</strong> ${many?player.aim+' ':''}On ordinary pieces it averaged ${million(+m.perGame.toPrecision(2))} pieces a game, with ${m.tetrisRate}% of its lines cleared as Tetrises and ${m.ofMax}% of the maximum score. That is from ${million(m.pieces)} pieces with ${m.toppedOut} top-outs, so the true average is probably between ${million(m.low)} and ${million(m.high)} pieces a game.${m.tetrisesPerGame?` It made about ${million(m.tetrisesPerGame)} Tetrises a game (${million(m.tetrisesLow)} to ${million(m.tetrisesHigh)}).`:''} Without that thinking, the same network averages ${million(w.perGame)} (${million(w.low)} to ${million(w.high)}). Your own tally will take many games to settle${m.perGame>1e7?', and one average game can take an hour or more flat out':''}.`,
   `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers.${many?' Each player has its own scale, so don’t compare one’s risk with the other’s.':''} Above the green dashed line it stops to think.`,
   `<strong>Unkind pieces.</strong> Another network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700. The player wasn’t trained for unkind pieces.`,
-  `<strong>You pick.</strong> You can choose the pieces yourself, one at a time, and hand back to chance whenever you like. The network still finds out what each piece is only when it is dealt.`,
+  `<strong>You pick.</strong> You can choose the pieces yourself, one at a time, and hand back to chance whenever you like. Hover over a piece, or tap it once, to see exactly where the network would put it. It never learns that you looked: it still finds out what each piece is only when it is dealt.`,
   `<strong>The maximum score</strong> is what clearing every line in a Tetris would earn: 120 points a piece.`,
   `Everything runs on your device. It stops while the tab is hidden, and flat out it uses one processor core and more battery.`];
  if(many)p.splice(2,0,`<strong>Changing player</strong> starts a separate game with its own tally. Go back and the other one carries on where it was.`);

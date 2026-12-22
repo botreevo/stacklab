@@ -55,6 +55,7 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - Pull before pushing to `training`, and merge rather than force-push. Give each experiment its own section and files.
 - Commit code, tables and small models here. Raw runs and large checkpoints go in the private lab repo. Session disks are temporary, so push anything worth keeping as soon as a run ends.
 - Keep every long run attached to your session: start it, or a watcher that waits for it, as a background task. A run that is only detached stops when an idle session loses its machine. This helps you notice a restart but doesn't prevent one: two watched machines restarted on 22 December. So save resumable state every few minutes, have one command that restarts whatever is missing, set a reminder near each expected finish, and push state to the lab repo at each checkpoint.
+- Check speed after a restart. Replacement machines have been 2 to 3 times slower, so "equal time" across a restart isn't equal. Report updates and seconds per update, and compare arms that ran side by side or at matched cost.
 - Quote scoring rates as points per piece, not per 100. Older tables can stay as they are.
 - Publish null results too, briefly.
 - Andrew wants to see results as charts. Push the CSV behind every result (learning curves, score against time per move, paired differences) with standard errors, so it can be plotted.

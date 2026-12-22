@@ -30,6 +30,7 @@ First, how long can a player live if it is trained only to survive? Then, how ma
 - If no survival-trained player reaches that, safe means a lower limit of at least half the best survivor's pieces per life.
 - Lifetimes projected from lower ceilings (8, 10 and 12 rows) are reported beside it, labelled as projections. They never make a player safe.
 - **So far (22 December):** two small networks trained only to survive live about 5.3 and 6.3 million pieces, at 17.8 points per piece. Surviving a million is achievable; neither has passed the 10 million rule yet.
+- **Choosing when to search** (fixed 22 December, before the sweep): a weak survivor plays the same 40 million pieces greedy and searching only when its log risk is above -10, -8, -7, -6, -5 or -4. Of the settings that cost under twice plain speed, the one with the fewest deaths goes to the best survivor unchanged. That run is at least 100 million fresh pieces, then 1 billion if deaths are still rare, on the long-cycle generator (no two of its first 2,000 streams start within 3.9 trillion pieces of each other). It's reported apart from the greedy rule.
 - Among safe players the best has the most **points per piece**. All singles is 16 and all Tetrises is 120.
 
 ## Where things stand
@@ -39,7 +40,7 @@ First, how long can a player live if it is trained only to survive? Then, how ma
 - **Best player, confirmed on blocks 100–115:** the student (below) with pruned two-ahead search, 29,977 ± 56 at 1.6 ms a move. The adaptive dial gets 29,836 ± 59 in under a third of the time.
 - **Best from-scratch player, same blocks:** the 27K network (run 1 of the generator) with the same search, 29,732 ± 54; greedy it scores 27,050 ± 68. The student leads it by 245 ± 64 but tops out more often, 5.7% against 3.6%.
 - **Best greedy player, confirmed on the same blocks:** a row-and-column student, fitted to the 27K network's values and then improved by self-play, 27,447 ± 68. That is +397 ± 86 over its teacher, but it is the better of two runs: the second reached 27,134 ± 143 on blocks 0–3, level with its teacher. The method lifts the fitted copy by about 900–1,300 points; whether it reliably passes the teacher is open.
-- **Best cheap from-scratch recipe:** a row-and-column network trained in one phase on seven-piece targets, at a horizon of 340 and a constant rate of .0005, with a short decayed finish. After about 70 core-minutes, two seeds score 26,585 ± 52 and 26,749 ± 50 greedy (blocks 0–31). Paired on blocks 0–3, that is 766 ± 188 and 432 ± 184 behind the 27K network, which took about 22 core-hours. Longer copies and more seeds are on the way.
+- **Best cheap from-scratch recipe:** a row-and-column network trained in one phase on seven-piece targets, at a horizon of 340 and a constant rate of .0005, with a short decayed finish. After about 70 core-minutes, two seeds score 26,585 ± 52 and 26,749 ± 50 greedy (blocks 0–31). Paired on blocks 0–3, that is 766 ± 188 and 432 ± 184 behind the 27K network, which took about 22 core-hours. Longer copies and more seeds are on the way. After 2 hours the two seeds score 26,962 and 26,809. With pruned search they are within about 100–230 points of the 27K network with the same search (blocks 4–7, differences not clear).
 
 Closing the rest of that gap from scratch is the main thing for goal 2. What we know about it:
 

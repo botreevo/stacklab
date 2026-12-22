@@ -11,14 +11,25 @@ def student():
         b = np.ascontiguousarray(boards, np.uint16); o = np.empty(len(b), np.float32); S.values(ptr(b), ctypes.c_long(len(b)), n, ptr(o)); return o
     value.lib = S; return value
 
-def step(value, b, total, dead, piece, left):
-    """Place one piece on every live board. value(boards, n) with n pieces left; left counts this one."""
+def look(value, boards, n):
+    """The mean over the next piece of its best placement, with n pieces left on these boards."""
+    child, r, over, start = expand(boards); q = r.copy(); live = ~over
+    if n > 1: q[live] += value(child[live], n - 1)
+    return np.maximum.reduceat(q, start[:-1]).reshape(-1, 7).mean(1)
+
+def step(value, b, total, dead, piece, left, search=0):
+    """Place one piece on every live board. value(boards, n) with n pieces left; left counts this one.
+    search=k chooses among the best k placements by looking one piece ahead."""
     on = np.flatnonzero(~dead)
     if not len(on): return
     child, r, over, start = expand(b[on]); g = np.arange(len(on)) * 7 + piece[on]
     size = start[g + 1] - start[g]; end = np.cumsum(size); idx = np.repeat(start[g] - (end - size), size) + np.arange(end[-1])
     q = r[idx].copy(); live = ~over[idx]
     if left > 1: q[live] += value(child[idx][live], left - 1)
+    if search and left > 1:
+        best = np.concatenate([a + np.argsort(-q[a:z], kind='stable')[:search] for a, z in zip(end - size, end)])
+        deep = r[idx[best]].copy(); up = live[best]; deep[up] += look(value, child[idx[best[up]]], left - 1)
+        q[:] = -np.inf; q[best] = deep
     for k, a, z in zip(on, end - size, end):
         i = idx[a + q[a:z].argmax()]; total[k] += r[i]; dead[k] = over[i]; b[k] = child[i]
 

@@ -32,8 +32,8 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 22 | Filters | 16, 4 high and 3 wide, keeping their position | | size sweep under way |
 | 23 | Rows and columns | 24 numbers a row and 16 a column, weights shared along each axis | rows only | being tested |
 | 24 | Hidden layer | 64 | | size sweep under way |
-| 25 | Residual layer | a second 64-wide layer added to the first | leave it out | running (`noresidual`) |
-| 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | running (`relu`) |
+| 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **candidate to drop**: removing it costs 0.21 ± 0.11 |
+| 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.25 ± 0.11 |
 | 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | running (`plainclock`) |
 | 28 | Starting weights | uniform, scaled by inputs; biases zero; the output small but not zero | | zero is known to fail: every value ties, so every board tops out |
 
@@ -54,6 +54,23 @@ Each arm changes one thing and trains for 7,200 updates plus the 1,000-update fi
 ## Results
 
 Scores are the share of the maximum possible, 120 points for each of the 340 pieces (40,800). Differences are in percentage points, so 100 points is 0.25. Raw points are in the CSVs.
+
+### Removals, one at a time
+
+Each against the unchanged recipe on the same seed, 8,192 paired greedy races, blocks 0–31. ± is race luck only. Both of these used the decayed finish on each side.
+
+| Arm | Seed | Score, of max | Against unchanged | Topped out | Unchanged |
+|---|---|---:|---:|---:|---:|
+| no residual layer | 642556484 | 65.0% | −0.15 ± 0.16 | 15.6% | 13.9% |
+| no residual layer | 1103189712 | 65.3% | −0.27 ± 0.15 | 12.9% | 14.3% |
+| **no residual layer** | **mean** | | **−0.21 ± 0.11** | | |
+| plain ReLU | 642556484 | 63.4% | −1.71 ± 0.16 | 19.3% | 13.9% |
+| plain ReLU | 1103189712 | 64.8% | −0.79 ± 0.16 | 12.4% | 14.3% |
+| **plain ReLU** | **mean** | | **−1.25 ± 0.11** | | |
+
+- **The leak earns its place.** Plain ReLU loses clearly on both seeds. Why wasn't tested.
+- **The residual layer is a candidate to drop.** It costs less than the 0.25 cutoff, though both seeds lean the same way. The four-seed test decides.
+- [Every race](results/ablations/removals-races.csv).
 
 ### The finish: a running average beats it
 

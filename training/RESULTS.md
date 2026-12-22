@@ -725,6 +725,30 @@ tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scra
 python3 tools/tetris_score.py results/selfprice.csv results/selfprice-risk.csv 40000000 NAME=MODEL:PRICE
 ```
 
+#### 115,670 weights at a price of 1,500,000
+
+**After 7,800 updates a larger network makes about as many Tetrises per life as the 51,898-weight ones, while scoring about 50% of max instead of 39%.** It loses its lead in Tetrises per life with longer training, but keeps a much higher Tetris rate. One lucky start may explain that, as below.
+
+Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, then prices of 50,000 (log loss), 500,000 and 1,500,000 (mean loss and bank). Greedy, two seeds. Tetrises per life are quick estimates with 95% intervals, all from one new seed. The rest is 1M pieces of direct play a network, without a death. [Data](results/tetris-larger.csv), networks `models/tetris-s24-36-24-96-1500000-SEED.bin` and `-long-1500000-SEED.bin`.
+
+| Weights | Updates at 1.5M | Seed | Tetrises per life | Million pieces per life | Lines as Tetrises | Of max | Main well column |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 51,898 | 3,900 | 1 | 649,000 (550,000–766,000) | 21.1 | 30.6% | 41.8% | 6 (50%) |
+| 51,898 | 3,900 | 2 | 661,000 (569,000–770,000) | 21.8 | 30.4% | 41.7% | 6 (39%) |
+| 115,670 | 3,900 | 1 | 974,000 (823,000–1,153,000) | 24.2 | 40.6% | 50.2% | 10 (93%) |
+| 115,670 | 3,900 | 2 | 779,000 (662,000–917,000) | 19.0 | 41.0% | 50.5% | 10 (95%) |
+| 51,898 | 7,800 | 1 | 1,106,000 (928,000–1,319,000) | 40.7 | 27.1% | 38.9% | 5 (79%) |
+| 51,898 | 7,800 | 2 | 999,000 (837,000–1,192,000) | 37.7 | 26.5% | 38.5% | 5 (35%) |
+| 115,670 | 7,800 | 1 | 1,208,000 (967,000–1,509,000) | 30.1 | 40.2% | 49.9% | 10 (90%) |
+| 115,670 | 7,800 | 2 | 1,018,000 (853,000–1,215,000) | 24.8 | 41.4% | 50.9% | 10 (96%) |
+
+- **By the rule set before training, it's no better in Tetrises per life at this length.** That needed both larger seeds ahead of both smaller ones. They were at 3,900 updates and aren't at 7,800.
+- **It doesn't look like the one still catching up.** From 3,900 to 7,800 it gained 24% and 31%; the smaller gained 70% and 51%.
+- **The two reach the same total differently.** The smaller lives longer and makes fewer Tetrises per piece. That the larger has the better trade-off was noticed in the results, not predicted.
+- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Testing it needs a smaller network with an edge well, or a larger one without.
+- **One of two starts failed.** At 50,000 the larger seed 1 never learned to make Tetrises, so by a fallback fixed before that stage ended, both seeds go on from seed 2's network. They are two finishes of one start, not two independent runs. The smaller pair shares its start too.
+- **Cost:** 57 µs a move against 34, both greedy, on one machine. Training to the 7,800 mark took about 4.9 core-hours a seed counting its shared start, and 12.1 for everything including the failed start and the 3,900 runs. An update takes 0.68 s against 0.37.
+
 ### Up to three pieces ahead, development races
 
 Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the generator. The price is in points a microsecond.
@@ -2617,7 +2641,24 @@ Paired by race, mean of the two seeds, ± race luck:
 - **How.** An average moves towards the playing network every 40 updates and is never used for play or training. These began from the network at 22,800 updates, so at 27,800 the longest still had 19% of its weight there.
 - Development races only. Updates took 0.63 s on average over the 54,000, and machine speeds vary, so compare updates rather than hours with other runs.
 
-[Scores](results/averages/summary.csv), [races](results/averages/races.csv).
+**A falling rate over the same 54,000 updates ends up level with the constant rate's average, when both keep the same well.** The rate follows a cosine from 0.0005 to 0.00002. Same seeds and races, 9.5 core-hours each. Both falling runs keep a right well.
+
+| Updates | Network | Constant, 1717972484 (left) | Falling, 1717972484 (right) | Constant, 2469936583 (right) | Falling, 2469936583 (right) |
+|---:|---|---:|---:|---:|---:|
+| 27,800 | average over 1,000 | 66.43 | 68.16 | 68.03 | 68.56 |
+| 54,000 | own finish: decayed, or last | 66.35 | [68.80](models/onephase-falling-1717972484-54000.bin) | 68.38 | [69.00](models/onephase-falling-2469936583-54000.bin) |
+| 54,000 | average over 300 | 67.08 | 68.90 | 68.76 | 69.14 |
+| 54,000 | average over 1,000 | 67.20 | [68.86](models/onephase-falling-1717972484-54000-avg1000.bin) | 69.01 | [69.21](models/onephase-falling-2469936583-54000-avg1000.bin) (28,237) |
+| 54,000 | average over 3,000 | 67.40 | [68.81](models/onephase-falling-1717972484-54000-avg3000.bin) | 69.17 | [69.25](models/onephase-falling-2469936583-54000-avg3000.bin) (28,256) |
+
+![Finishes at 54,000 updates](results/averages/falling-54000-v1.png)
+
+- **The one fair pair is 2469936583**, right-welled both ways. Falling minus constant there: +0.20 ± 0.11 with the 1,000-update averages, +0.09 ± 0.17 with the 3,000. On the other seed falling leads by 1.67 ± 0.12 and 1.40 ± 0.12, but it also has the better well side, worth about 0.91.
+- **With a falling rate, averaging adds little at the end:** +0.14 ± 0.10 over the last network, mean of two seeds. The low rate has already done that job. Part-way, at 27,800, it still adds 1.00 ± 0.10.
+- **Against a decayed finish, falling is ahead even on the fair pair,** by 0.62 ± 0.18. So 1,000 updates of decay is the weakest of the three finishes at this length.
+- **Which to use:** the constant rate with an average, because it can be stopped or continued at any point. A falling run has to know its length beforehand.
+
+[Scores](results/averages/summary.csv), [constant races](results/averages/races.csv), [falling races](results/averages/falling-races.csv.gz).
 
 ### Why does the gain disappear with search? Not because of borrowed parts
 
@@ -2769,7 +2810,7 @@ Where longer training changed the choice without search, the record network's ow
 
 ### A rate that falls from the start
 
-**No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates.
+**No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates. [At 54,000](#twice-as-long-and-an-average-for-a-finish) falling does beat a decayed finish, and is level with a running average.
 
 The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. Scores are % of max, raw points in brackets. ± covers race luck only unless it says otherwise.
 

@@ -1,0 +1,70 @@
+/* The parts of src/doom.c that tools/raredeaths.py needs, for players from src/both.c. Build as src/both.c, with
+   the same flags, and always LONG_CYCLE=1. PRICE in the environment is the price on dying.
+
+   doomboth levels MODEL SEED PIECES                  doomboth spells MODEL SEED PIECES LEVEL OUT
+   doomboth replay MODEL SPELLS LEVEL TIMES SEED      as src/doom.c, where the risk is that of the landing this
+        player picks, and not of the safest one. The search is both.c's.
+   doomboth rate MODEL SEED PIECES                    Tetrises a piece in greedy play */
+#define TESTING
+#include "both.c"
+#if !LONG_CYCLE
+#error "build with LONG_CYCLE=1"
+#endif
+static void openNet(const char *name){
+ initTables();initBasis();FILE *f=fopen(name,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
+ assert(getenv("PRICE"));price=atof(getenv("PRICE"));
+}
+static Board fromRows(const char *x){
+ Board b={0};for(int i=0;i<20;i++){int r;assert(sscanf(x+3*i,"%3x",&r)==1);for(int j=0;j<10;j++)if(r>>(9-j)&1)flip(&b,i,j);}return b;
+}
+static Board clean(Board b){b.linesCleared=b.score=b.tetrises=0;return b;}
+// One greedy move: the log risk of the landing picked, 0 if it kills, and the board after in *o.
+static float greedy(Board *b,int piece,Board *o){
+ Base base;Cache z;b->horizon=1;ready(b,&s.target,&slow,&base,&z);float v=pick(b,piece,&s.target,&slow,&base,o).risk;return o->finished?0:v;
+}
+static void show(FILE *f,const Board *b,int piece,long at){for(int r=0;r<20;r++)fprintf(f,"%03x",b->rows[r]);fprintf(f,",%d,%ld\n",piece,at);}
+static void levels(char **a,int write){
+ openNet(a[2]);long n=atol(a[4]),above[21]={0},spells[21]={0},died=0;int in[21]={0},inside=0;
+ double level=write?atof(a[5]):0;FILE *f=write?fopen(a[6],"w"):0;ENDLESS(rng,atoi(a[3]));Board b={0},o;
+ for(long i=0;i<n;i++){
+  int piece=nextLongPiece(&rng);float v=greedy(&b,piece,&o);
+  if(write){if(v>level&&!inside){inside=1;show(f,&b,piece,i+1);}else if(v<=level-1)inside=0;}
+  for(int x=1;x<=20;x++){if(v>-x){above[x]++;if(!in[x]){in[x]=1;spells[x]++;}}else if(v<=-x-1)in[x]=0;}
+  if(o.finished){died++;o=(Board){0};inside=0;memset(in,0,sizeof in);}
+  b=clean(o);
+ }
+ if(write)fclose(f);
+ for(int x=20;x&&!write;x--)printf("%d,%ld,%ld,%ld,%ld\n",-x,n,above[x],spells[x],died);
+}
+static void rate(char **a){
+ openNet(a[2]);long n=atol(a[4]),t=0;ENDLESS(rng,atoi(a[3]));Board b={0},o;
+ for(long i=0;i<n;i++){greedy(&b,nextLongPiece(&rng),&o);if(o.finished)o=(Board){0};t+=o.tetrises-b.tetrises;b=clean(o);}
+ printf("%.7f\n",(double)t/n);
+}
+static void replay(char **a){
+ openNet(a[2]);FILE *f=fopen(a[3],"r");assert(f);double level=atof(a[4]);int times=atoi(a[5]),search=getenv("SEARCH")?atoi(getenv("SEARCH")):0,seed=atoi(a[6]);
+ if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
+ double up=getenv("UP")?atof(getenv("UP")):INFINITY;FILE *out=getenv("OUT")?fopen(getenv("OUT"),"w"):0;
+ char line[200],rows[80];int first,g=0;assert(searchAbove>=level||!search);
+ while(fgets(line,sizeof line,f)){
+  assert(sscanf(line,"%60[^,],%d",rows,&first)==2);Board start=fromRows(rows);int died=0;long n=0;clock_t t=clock();
+  for(int k=0;k<times;k++){
+   LongPieces rng={mix64(mix64(seed)+(uint64_t)g*1000003+k)};Board b=start,o;
+   for(int piece=first;;piece=nextLongPiece(&rng)){
+    n++;float v=greedy(&b,piece,&o);if(v<=level-1)break;
+    if(v>up&&!o.finished){died++;if(out)show(out,&b,piece,g);break;}
+    if(search&&v>searchAbove&&!o.finished){Base base;Cache z;ready(&b,&s.target,&slow,&base,&z);pickAhead(&b,piece,&base,search,&o);}
+    if(o.finished){died++;break;}
+    b=clean(o);
+   }
+  }
+  printf("%d,%d,%d,%ld,%.3f\n",g++,times,died,n,(double)(clock()-t)/CLOCKS_PER_SEC);
+ }
+}
+int main(int argc,char **argv){
+ if(argc==5&&!strcmp(argv[1],"levels"))levels(argv,0);
+ else if(argc==7&&!strcmp(argv[1],"spells"))levels(argv,1);
+ else if(argc==7&&!strcmp(argv[1],"replay"))replay(argv);
+ else if(argc==5&&!strcmp(argv[1],"rate"))rate(argv);
+ else{fprintf(stderr,"see the top of src/doomboth.c\n");return 2;}
+}

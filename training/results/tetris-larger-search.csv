@@ -1,0 +1,3 @@
+player,level,deaths_per_piece,pieces_per_life,low,high,rel_se,stages,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
+large-7800-1-search,-13,1.22e-08,82148647,64086758,105301008,0.127,2559/44510 1257/20480 78/50320,0.039987,3284878,2562637,4210671
+large-7800-2-search,-13,1.23e-08,81075999,63906396,102858525,0.121,2570/44890 1279/20560 79/51200,0.0408,3307901,2607381,4196628

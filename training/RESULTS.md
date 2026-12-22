@@ -700,7 +700,7 @@ One network climbs through rising prices with the mean loss and the bank ([ladde
 - **At a Tetris rate of 36–38%,** 1,003 weights make about 2,100 Tetrises per life, 13,342 about 89,000 and 51,898 about 450,000. So 13 times the weights gave about 43 times the Tetrises, and 4 times more gave about 5 times. That mixes direct play with quick estimates.
 - **1,003 weights level off near 4,000,** whatever the price. From 20,000 to 60,000 the lifetime more than doubles but the Tetris rate halves, and seed 2 makes no more Tetrises.
 - **13,342 weights gain less above 300,000.** At 1,000,000 seed 1 makes 190,000 (150,000–241,000), not clearly more than its 174,000, and seed 2 makes 283,000 (238,000–337,000). Both get there on a lower Tetris rate.
-- **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000, and 1,231,000 (983,000–1,541,000) and 1,791,000 (1,415,000–2,268,000) at 1,000,000. So this size with search passes the 51,898-weight networks without it.
+- **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000, and 1,231,000 (983,000–1,541,000) and 1,791,000 (1,415,000–2,268,000) at 1,000,000. So this size with search passes the 51,898-weight networks without it. Direct play agrees at 300,000: **870,000 (486,000–1,742,000) and 795,000 (445,000–1,593,000)** Tetrises a life, 11 deaths in 300M pieces for each seed, against 228,000 and 162,000 without search.
 - **With the same search, 4,161 weights make 249,000, 276,000 and 342,000** (seeds 1, 3, 4 at 100,000, quick), 7 to 11 times as many as without. The quick estimates take the Tetrises a piece from play without search. Playing 2M pieces both ways, the same pieces, search changed that by 1.4% at most in these seven networks ([counts](results/search-tetris-rate.csv)).
 - **Search helps 1,003 weights most,** 13 to 33 times. The same networks and search, played directly ([rows](results/endless-size-search.csv)):
 
@@ -749,9 +749,36 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 - **By the rule set before training, it's no better in Tetrises per life at this length.** That needed both larger seeds ahead of both smaller ones. They were at 3,900 updates and aren't at 7,800.
 - **It doesn't look like the one still catching up.** From 3,900 to 7,800 it gained 24% and 31%; the smaller gained 70% and 51%.
 - **The two reach the same total differently.** The smaller lives longer and makes fewer Tetrises per piece. That the larger has the better trade-off was noticed in the results, not predicted.
-- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Testing it needs a smaller network with an edge well, or a larger one without.
+- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Trying for a smaller network with an edge well [failed](#51898-weights-dont-keep-an-edge-well-in-this-training).
 - **One of two starts failed.** At 50,000 the larger seed 1 never learned to make Tetrises, so by a fallback fixed before that stage ended, both seeds go on from seed 2's network. They are two finishes of one start, not two independent runs. The smaller pair shares its start too.
 - **Cost:** 57 µs a move against 34, both greedy, on one machine. Training to the 7,800 mark took about 4.9 core-hours a seed counting its shared start, and 12.1 for everything including the failed start and the 3,900 runs. An update takes 0.68 s against 0.37.
+
+**With search on risky boards the larger network makes an estimated 3.3M Tetrises per life at a 40–41% Tetris rate.** Three best landings, one piece ahead, when log risk is above -10; both networks after 7,800 updates. [Data](results/tetris-larger-search.csv).
+
+| Network | Tetrises per life, search | Pieces per life | Lines as Tetrises |
+|---|---:|---:|---:|
+| 115,670, seed 1 | 3.28M (2.56–4.21M) | 82M | 40.0% |
+| 115,670, seed 2 | 3.31M (2.61–4.20M) | 81M | 40.8% |
+| [Dial network](#higher-prices-on-dying-with-and-without-search), 51,898, seeds 1 / 2 | 1.2 / 1.2M | 30 / 29M | 40.4 / 41.2% |
+| 51,898, 7,800 updates at 1.5M, seeds 1 / 2 | 4.4 / 3.5M | 161 / 134M | 27.3 / 26.4% |
+
+Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match. Direct play of seed 2 is running.
+
+#### 51,898 weights don't keep an edge well in this training
+
+**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. **Whether it's the well or the size stays open:** there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
+
+| Start | Scoring at price 50,000 | Main well column after 50,000 | After 500,000 (normal scoring) |
+|---|---|---|---|
+| 12 | normal | 1 (42%) | 5 (33%; column 1: 3%) |
+| 13 | normal | 1, barely (20%) | 6 (43%; column 1: 1%) |
+| 11, 15, 17 | normal | 6, 5, 6 (21%, 17%, 21%) | not run |
+| 21, 22 | middle Tetrises pay 300 | hardly any Tetrises | not run |
+| Larger network | normal | 10 (45%) | 10 (93%, 94%, two finishes) |
+
+- **It hints that size helps to hold an edge well, no more.** One larger start went to the edge and one clear smaller start left it.
+- **Paying less for middle Tetrises stopped learning:** 32 and 93 Tetrises in 300,000 pieces, against about 14,000 for the normal starts. It might work on a network that already makes Tetrises; not tried.
+- **A start's well at price 50,000 doesn't tell where it ends up,** so choose by the next stage. The rule was changed for that after start 12 drifted, before any score was looked at.
 
 ### Up to three pieces ahead, development races
 
@@ -1016,11 +1043,21 @@ Averages over 3,000 updates give 68.44 ± 0.08 for the copies and 68.29 for the 
 - **How alike they are.** Two copies choose the same move 89% of the time, against 92% as fitted and 85% for the original four turned to one side ([`src/agree.c`](src/agree.c), 20 races). So their own random starts and pieces are enough to make them differ.
 - [Every race](results/cohort/round1-races.csv.gz), [each network against its mirror image](results/cohort/orientation.csv).
 
-**With the best player's search, copy 1 is level with the best player:** 74.32 ± 0.19% of max against 74.28% for `onephase-2469936583-27800-avg1000` on the same 2,048 races (blocks 0–7), +0.04 ± 0.21. Its Tetris rate is 73.1% and it topped out in 4.2% of races. Search is adaptive at .001, up to three pieces ahead, with the best player's own table and pruner, neither refitted to the copy.
+**With search, all four copies are level with the previous record player.** 340 pieces, blocks 0–7, the same 2,048 races each; ± is race luck.
 
-- Copy 1 was named before racing, but it is one copy. Copies 2–4 are being raced the same way and the claim will rest on the mean of the four. The best player is the best of the three networks we have searched, on these same blocks.
-- It isn't a cheaper route: a copy costs about 50,000 updates in all, and the best player had 27,800.
-- [Every race](results/cohort/round1-search-races.csv).
+| | Tetrises | of 34 | over the previous record player | NES score, of max | Tetris rate | topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy 1 | 23.78 ± 0.07 | 69.9% | +0.03 ± 0.08 | 74.32% | 73.1% | 4.2% |
+| Copy 2 | 23.86 ± 0.07 | 70.2% | +0.12 ± 0.08 | 74.52% | 73.3% | 4.1% |
+| Copy 3 | 23.79 ± 0.07 | 70.0% | +0.04 ± 0.08 | 74.33% | 73.1% | 4.4% |
+| Copy 4 | 23.75 ± 0.07 | 69.9% | +0.00 ± 0.08 | 74.27% | 73.0% | 4.0% |
+| **Mean copy** | **23.80** | **70.0%** | **+0.05 ± 0.06** | **74.36%** | 73.1% | 4.2% |
+| Previous record player, `onephase-2469936583-27800-avg1000` | 23.75 ± 0.07 | 69.8% | | 74.28% | 73.0% | 3.5% |
+
+- **The gain is in repeatability.** Any of the four would do as well as the best of the three networks trained alone that have been searched, which were picked on these same blocks and spread over 72.4–74.3% (one at a different search setting). Four copies share one cohort, so another cohort could land elsewhere.
+- Search is adaptive at .001, up to three ahead, with the previous record player's table and pruner. Nothing was refitted.
+- It isn't a cheaper route: a copy costs about 50,000 updates in all, against 27,800.
+- [Every race](results/cohort/round1-search-races.csv.gz).
 
 ### Round 2, and its test: running
 
@@ -2995,6 +3032,7 @@ Where longer training changed the choice without search, the record network's ow
   | ordinary training, against the start | +0.52 ± 0.15, +0.75 ± 0.15 | +0.17 ± 0.09, −0.04 ± 0.10 |
 
   The networks that played by search lose 0.67 ± 0.10 in races, and the judge has them 0.11 ± 0.10 ahead. They top out in 15.3% of races against 12.5% and 13.0%. Two possible reasons, not separated: the judge looks only three pieces ahead, so it can favour whatever agrees with a short search; and its boards come from the record network's games, so it never sees the boards these networks lead themselves into. [Judgements](results/agree/judged-self-search.txt.gz).
+- **At 12,000 updates it missed most of the same loss again.** This time its marks were saved before any race score was seen. Without search, both sets of pieces together, 3,000-update averages: networks taught by targets one piece deeper are −0.29 ± 0.10 in races and −0.12 ± 0.07 by the judge; those that also play by that search are −0.67 ± 0.10 and −0.10 ± 0.08. Every sign is right this time, but it puts the two ways level where races have them 0.38 apart. [Judgements](results/agree/judged-self-search-39800.txt.gz).
 - So neither a good nor a bad mark from it settles anything about a new recipe: race those, with search. It's still useful for asking where two networks differ. [Every player](results/agree/known-players.csv).
 
 ### Targets that reach further don't help with search

@@ -55,6 +55,9 @@ typedef struct {
   uint32_t cols[10];
   uint16_t rows[20];
   int linesCleared, horizon, finished, score, tetrises;
+#if BUDGETS
+  int budget; // a setting: see BUDGETS in net.h
+#endif
 } Board;
 
 static int bitLength(uint32_t v) { return v ? 32 - __builtin_clz(v) : 0; }

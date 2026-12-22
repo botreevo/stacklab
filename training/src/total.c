@@ -1,4 +1,5 @@
-// Plays 130-line games with the 27K network, greedily, and records positions with the points still to come from each.
+// Plays 130-line games and records positions with the Tetrises still to come from each, as `points`, 1200 a Tetris. With
+// GENERATOR=1 the player is the 27K network, without search.
 // usage: total FIRST_SEED GAMES KEEP DAMAGED NET > records       (GENERATOR=1, linked with turbostack-gen's value.c)
 // KEEP positions are kept from each game, chosen evenly over it. A share DAMAGED of the games starts from a board spoiled
 // by random landings, with 1 to 130 lines left; the rest start empty with 130.
@@ -59,17 +60,17 @@ int main(int argc,char **argv){
   int end=left;
   while(!b.finished&&b.linesCleared<end){
    assert(n<2048);
-   r[n]=(Record){.game=first+g,.lines=end-b.linesCleared,.damaged=bad,.slips=slips,.points=b.score,.piece=n};
+   r[n]=(Record){.game=first+g,.lines=end-b.linesCleared,.damaged=bad,.slips=slips,.points=1200*b.tetrises,.piece=n};
    memcpy(r[n].rows,b.rows,sizeof r[n].rows);n++;
    b=best130(b,nextPiece(&rng),end);
   }
-  if(!bad){total+=b.score;tops+=b.finished;full++;}
+  if(!bad){total+=b.tetrises;tops+=b.finished;full++;}
   // The first position always, then a random choice of the rest.
   for(int i=0;i<n&&i<keep;i++){
    int k=i?i+(int)(uniform(&dice)*(n-i)):0;Record t=r[i];r[i]=r[k];r[k]=t;
-   r[i].points=b.score-r[i].points;r[i].topped=b.finished;
+   r[i].points=1200*b.tetrises-r[i].points;r[i].topped=b.finished;
    assert(fwrite(r+i,sizeof *r,1,stdout)==1);
   }
  }
- fprintf(stderr,"%ld games from empty: %.0f points, %.2f%% topped out\n",full,total/full,100.*tops/full);
+ fprintf(stderr,"%ld games from empty: %.2f Tetrises, %.2f%% topped out\n",full,total/full,100.*tops/full);
 }

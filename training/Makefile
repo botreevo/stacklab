@@ -72,6 +72,10 @@ test: all
 	$(BUILD)/test-live-rc
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/both.c -lm -o $(BUILD)/test-both-rc
 	$(BUILD)/test-both-rc
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=59 -UCOLUMNS -DCOLUMNS=3 -DBUMPS=0 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 -DSTART=-10 -DTETRIS_ONLY=1 -DBUDGETS=25 tests/budget.c -lm -ldl -o $(BUILD)/test-budget-columns
+	$(BUILD)/test-budget-columns models/tetris-c59-5000-1.bin
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=8 -DROWF=12 -DCOLF=8 -DHID=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DBUDGETS=25 tests/budget.c -lm -ldl -o $(BUILD)/test-budget
+	$(BUILD)/test-budget models/tetris-s8-12-8-32-300000-1.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DDIAL=64 tests/dial.c -lm -o $(BUILD)/test-dial
 	$(BUILD)/test-dial models/tetris-rc-mean-bank16-500000-1.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DDIAL=64 -DTETRIS_ONLY=1 -DCLOCKED=500 -DREBORN=1 -DDISCOUNT=.997 '-DDIAL_LOW=1200*3.' '-DDIAL_HIGH=1200*6e4' tests/clock.c -lm -o $(BUILD)/test-clock
@@ -240,15 +244,17 @@ $(BUILD)/total: src/total.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
 
-# The same records from the searching player: make $(BUILD)/total-search
+# The same records from the searching player, which plays for Tetrises or, with TETRIS_ONLY=0, for points by the NES rule:
+# make $(BUILD)/total-search. PRICE=1e9 is play without search.
+TETRIS_ONLY=1
 GOAL=$(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2
 SEARCHER=-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3
 $(BUILD)/total-search: src/total.c src/searcher.c FORCE | $(BUILD)
-	$(CC) $(GOAL) $(SEARCHER) $< -lm -o $@
+	$(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$(TETRIS_ONLY) $< -lm -o $@
 
 # Playing for a score, and to win, in 130-line games: make goal
 .PHONY: goal
 goal: $(BUILD)/goal
 $(BUILD)/goal: src/goal.c src/searcher.c FORCE | $(BUILD)
-	$(CC) $(GOAL) $(SEARCHER) -c src/searcher.c -o $(BUILD)/searcher.o
-	$(CC) $(GOAL) $< $(BUILD)/searcher.o -lm -o $@
+	for x in "nes 0" "rival 1" "mine 1"; do set -- $$x; $(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$$2 $$(for f in Open Move Miss Win; do echo -DsearcherX$$f=$$1$$f; done | sed s/searcherX/searcher/) -c src/searcher.c -o $(BUILD)/searcher-$$1.o || exit 1; done
+	$(CC) $(GOAL) -DTETRIS_ONLY=1 $< $(BUILD)/searcher-*.o -lm -o $@

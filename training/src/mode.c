@@ -47,7 +47,7 @@ static int hand,search;static double lapse;static Pieces slips;static int mistak
 static void openPlayer(const char *name){
  initTables();hand=atoi(name);search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;
 #if KIND!=2
- initBasis();FILE *f=fopen(name,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
+ initBasis();readNet(name,&s.target);build(&s.target,&slow);
 #endif
 #if KIND==0
  setPrice(atof(getenv("PRICE")));if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
@@ -55,6 +55,7 @@ static void openPlayer(const char *name){
  assert(!search);
 #endif
 }
+static int toCome=CAP-1; // KIND 3's pieces still to come after this one
 static Board place(Board b,int piece){
  Board a;
  int wrong=lapse&&uniform(&slips)<lapse;
@@ -73,7 +74,7 @@ static Board place(Board b,int piece){
   double v=judge(&b,&x,g[k],r[k],WEIGHTS[hand]);if(v>top){top=v;a=x;}
  }
 #else
- a=move(b,piece,CAP-1);
+ a=move(b,piece,toCome);
 #endif
  if(wrong&&!a.finished){
 #if KIND==0 || KIND==3
@@ -84,7 +85,7 @@ static Board place(Board b,int piece){
     Pair p={0,0};if(!all[i].finished)p.points=bothAt(&base,all+i,&s.target,&slow,&p.risk);
     v[i]=all[i].finished?-INFINITY:all[i].score-b.score+1000.*p.points-price*exp(p.risk);
 #else
-    v[i]=all[i].score-b.score+forecast(all[i],CAP-1,NULL);
+    v[i]=all[i].score-b.score+forecast(all[i],toCome,NULL);
 #endif
    }
    for(;;){int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;if(v[k]==-INFINITY)break;a=all[k];v[k]=-INFINITY;if(!skip--)break;}

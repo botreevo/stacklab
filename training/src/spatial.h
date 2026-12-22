@@ -187,10 +187,15 @@ static float nearby(const Base *z,const Board *b,const Net *net,const Table *tab
 #define WAYS 256
 #endif
 enum {Ways=WAYS};
+#ifndef CACHES // networks cached at once, for averages in eval.c. cacheAt picks one.
+#define CACHES 1
+#endif
+static int cacheAt;
 static struct {
  float row[10][Patterns][R],col[18][Patterns][C],rowPart[18][Ways][D],colPart[10][Ways][D];
  uint64_t rowKey[18][Ways],colKey[10][Ways];
-} cache __attribute__((aligned(64)));
+} caches[CACHES] __attribute__((aligned(64)));
+#define cache caches[cacheAt]
 static void tabulate(const Net *net,const Table *table){
  memset(cache.rowKey,0,sizeof cache.rowKey);memset(cache.colKey,0,sizeof cache.colKey);
  for(int x=0;x<10;x++)for(int p=0;p<Patterns;p++){

@@ -16,13 +16,17 @@ static struct {float conv[13][PH],rows[10*PH+1][PR],cols[18*PH+1][PH],d1[PJ+1][P
 #define WL 0.f
 #include "window.h"
 static int slotOf[28],leftOf[28];
-static int prunerLoad(const char *path){
- int n=0,size[3];FILE *f=fopen(path,"rb");
+static void indexLandings(void){
+ int n=0;
  for(int s=0;s<28;s++){
   int first=s/4*4+FIRST[s];slotOf[s]=s==first?n++:slotOf[first];
   leftOf[s]=4;for(int j=0;j<4;j++)if(CELLS[s*8+2*j+1]<leftOf[s])leftOf[s]=CELLS[s*8+2*j+1];
  }
- if(!f||n!=19||fread(size,4,3,f)!=3||size[0]!=PH||size[1]!=PR||size[2]!=PD||fread(&pruner,sizeof pruner,1,f)!=1)return 0;
+ if(n!=19)abort();
+}
+static int prunerLoad(const char *path){
+ int size[3];FILE *f=fopen(path,"rb");indexLandings();
+ if(!f||fread(size,4,3,f)!=3||size[0]!=PH||size[1]!=PR||size[2]!=PD||fread(&pruner,sizeof pruner,1,f)!=1)return 0;
  fclose(f);
  prunerTrunk_setup(pruner.conv[0],pruner.conv[12],pruner.rows[0],pruner.rows[10*PH],pruner.cols[0],pruner.cols[18*PH],
   pruner.d1[0],pruner.d1[PJ],pruner.d2[0],pruner.d2[PD]);

@@ -59,6 +59,13 @@ else
 	$(CC) $(FLAGS) $< -lm -o $@
 endif
 
+# Pruning network: training records, and held-out quality and speed. PRUNER=1 in CFLAGS lets race use one.
+$(BUILD)/prunedata: src/prunedata.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+$(BUILD)/prunescreen: src/prunescreen.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 # Fit students to turbostack-gen's network. GENERATOR=<turbostack-gen checkout>
 FIT = -std=gnu11 -O3 -march=$(ARCH) -ffast-math -fno-finite-math-only -fopenmp $(CFLAGS)
 .PHONY: distil

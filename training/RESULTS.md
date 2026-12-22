@@ -25,6 +25,54 @@ The benchmark is 340 pieces from here on. Andrew chose it as a rough equivalent 
 - A row output depends on only 4 board rows and a column output on only 3 columns. Their shares of the dense layer are cached, since boards in a search differ by one piece. Cached values depend only on the key, so results do not depend on the order of evaluation.
 - **Any generator timing recorded before this is out of date.** `-DSLOW_VALUE=1` plays the old way. `turbostack-gen` needs to be at `fe3e174` or later.
 
+## Pruning the search's replies
+
+A network that scores every placement of all seven pieces in one pass over a board makes one-piece search about five times faster, with no measurable loss.
+
+`SEARCH=K` revalues the K best placements over all seven next pieces, which takes about 23 evaluations a piece. The pruning network ([`src/pruner.h`](src/pruner.h)) runs once on each of those K boards, and only the replies it favours are valued. It has the generator network's trunk with a 128-wide dense layer and one output for each orientation, left edge and drop-or-tuck, 150,000 parameters in all.
+
+**Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
+
+**Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
+
+| keep | replies kept | best lost | mean regret | 99th percentile | Tetrises missed |
+|---|---:|---:|---:|---:|---:|
+| best 1 | 1.0 | 17.3% | 40.4 | 724 | 122 |
+| best 3 | 3.0 | 2.6% | 4.3 | 108 | 0 |
+| best 5 | 5.0 | 0.9% | 1.3 | 0 | 0 |
+| to 80% probability | 1.8 | 4.4% | 8.4 | 220 | 16 |
+| to 90% | 2.2 | 2.3% | 4.3 | 100 | 7 |
+| to 95% | 2.8 | 1.2% | 2.1 | 19 | 2 |
+| to 99% | 4.5 | 0.3% | 0.5 | 0 | 0 |
+
+A 423,000-parameter version was slightly better at every probability setting (0.3 at 99%) and took over twice as long a pass.
+
+**Races**, 340 pieces, blocks 0–1 (512 races), every landing allowed. Points, then µs a move on one core of a 2.1 GHz AVX-512 Xeon with four jobs running, then the paired difference from the same search unpruned.
+
+| replies valued | K=2 | K=3 | K=5 |
+|---|---|---|---|
+| all | 28,561, 488 µs | 28,729, 700 µs | 28,961, 1,193 µs |
+| to 99% | 28,565, 159 µs, +4 ± 33 | 28,734, 222 µs, +5 ± 49 | 28,888, 343 µs, −73 ± 35 |
+| to 95% | 28,635, 134 µs, +74 ± 100 | 28,803, 190 µs, +74 ± 105 | 28,884, 267 µs, −78 ± 114 |
+| to 90% | 28,736, 120 µs, +176 ± 125 | 28,908, 146 µs, +179 ± 145 | 28,905, 231 µs, −56 ± 138 |
+| to 80% | 28,847, 103 µs, +287 ± 180 | 29,002, 142 µs, +272 ± 163 | 29,051, 198 µs, +90 ± 186 |
+| best 1 | 28,428, 94 µs, −133 ± 231 | 28,354, 121 µs, −375 ± 237 | 28,552, 167 µs, −409 ± 219 |
+
+- **Stopping at 80% costs nothing measurable.** Its scores are the highest in each column, but none is two standard errors above the unpruned search, so do not read that as a gain.
+- **Keeping only one reply** scores lower in all three columns, though no single difference is clear.
+- The scores share the same 512 races, so the columns are not independent evidence.
+- [Summary](results/pruned-search.csv) and [every race](results/pruned-search-races.csv).
+
+```sh
+G=../../turbostack-gen
+make ARCH=native GENERATOR=$G BUILD=build-prune build-prune/prunedata build-prune/prunescreen
+build-prune/prunedata 777000001 540 run1-gen11900.weights > a.bin   # seed, seconds; the fit used two of these
+python3 tools/pruner.py pruner.net 16 24 128 900 40 a.bin b.bin
+build-prune/prunescreen pruner.net held-out.bin
+make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DSEARCH=3" BUILD=build-prune build-prune/race
+PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-gen11900.weights > races.csv
+```
+
 ## The 325-piece benchmark, Zen against the generator network
 
 Greedy races of 325 pieces from empty on Zen's rules, blocks 0–3 (1,024 races, the same pieces for every player). ± is the standard error over races. Time is one core of a 2.1 GHz AVX-512 Xeon with four players running at once. [Per-race data](results/race-325.csv).

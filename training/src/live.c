@@ -23,6 +23,12 @@
 #ifndef SPELL // pieces of good play between random spells, on average
 #define SPELL 50
 #endif
+#ifndef START
+#define START 0
+#endif
+// START=x adds x to the network's output. A new network gives about 0, so every board starts at log risk x.
+// From 0, certain death, safety spreads by a factor of DISCOUNT a step, which is slow. From well below
+// the truth it is danger that spreads instead, down from boards about to die.
 #if SPATIAL || SLIDING || SYM || CAP!=1
 #error "live.c is for the band network with SYM=0. Build with CAP=1, as there is no clock"
 #endif
@@ -31,7 +37,7 @@ static float safest(const Board *b,int piece,const Net *net,const Table *table,c
  Board c[MAXC];int n=choices(b,piece,c),best=-1;float low=INFINITY;
  for(int i=0;i<n;i++){
   if(c[i].finished)continue;
-  c[i].horizon=1;float v=nearby(base,c+i,net,table);if(v<low){low=v;best=i;}
+  c[i].horizon=1;float v=nearby(base,c+i,net,table)+START;if(v<low){low=v;best=i;}
  }
  if(best<0){*out=*b;out->finished=1;return 0;}
  *out=c[best];return low<0?low:0;
@@ -63,7 +69,7 @@ static void learn(void){
   for(int i=0;i<N;i+=100){
    Table dt={0};Net g={0};
    for(int j=i;j<i+100;j++){
-    Example *e=buf+j;Cache c;float y=forward(&e->b,&s.net,&online,&c),d=y-e->y;if(!epoch)errorSum+=d*d;
+    Example *e=buf+j;Cache c;float y=forward(&e->b,&s.net,&online,&c)+START,d=y-e->y;if(!epoch)errorSum+=d*d;
     // The survival output is unused: label it with its own value, so that it gives no gradient.
     back(&c,d,probability(&s.net,&c),&g,&dt,&e->b);
    }
@@ -72,7 +78,7 @@ static void learn(void){
  }
  ema();
 }
-static float emptyRisk(void){Board b={0};b.horizon=1;Cache c;return forward(&b,&s.target,&slow,&c);}
+static float emptyRisk(void){Board b={0};b.horizon=1;Cache c;return forward(&b,&s.target,&slow,&c)+START;}
 static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1&&!fclose(f));}
 // Everything training depends on, written or read back.
 static void state(const char *name,int write){

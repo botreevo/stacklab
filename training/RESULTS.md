@@ -227,6 +227,17 @@ Sixteen greedy players that live 170,000 to 14 million pieces, six of them small
 
 **Written down in advance:** the larger survivor `survive-rc-bank-1`, greedy, lives 1.76 billion pieces (1.39–2.23 billion), from 3 million pieces of play. A billion pieces of direct play should then show no deaths 57% of the time.
 
+Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
+
+| Player | Estimated life, pieces | 95% interval |
+|---|---:|---:|
+| `rc-short-2000` | 12.6M | 11.4–14.0M |
+| `rc-short-2800` | 18.1M | 16.9–19.3M |
+| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M |
+| `rc-3900-2` | 55M | 49–62M |
+
+The two rc-3900 players aren't blind: earlier `raredeaths.py` estimates, 58 and 64 million, had been seen.
+
 Programs: [`regions.c`](src/regions.c), [`regions.py`](tools/regions.py), [`regions_check.py`](tools/regions_check.py).
 
 ```sh

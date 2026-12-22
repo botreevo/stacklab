@@ -1,0 +1,5 @@
+player,levels,method,rounds,pieces_played,pieces_per_life,low,high,rel_se
+rc-short-2000,risk,staged,16,8651381,1.264e+07,1.141e+07,1.401e+07,0.048
+rc-short-2800,risk,staged,16,10594937,1.807e+07,1.689e+07,1.932e+07,0.031
+survive-rc-1,risk,staged,16,9988319,7.131e+07,6.526e+07,7.793e+07,0.042
+survive-rc-2,risk,staged,16,9895186,5.505e+07,4.886e+07,6.201e+07,0.056

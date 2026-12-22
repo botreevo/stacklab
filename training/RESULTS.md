@@ -569,7 +569,24 @@ The likely reason is that the fit improves the values without improving the choi
 | squared error close to the best landing only | 493k | 27,078 | −80 ± 178 | 9.8% | 4.78 |
 | best 4 landings only, level weight 0.01 | 493k | 27,016 | −141 ± 188 | 8.5% | 4.60 |
 
-With this many decisions, the choice term gets to only 3.95 on the boards it trains on, close to the 4.21 held out. So overfitting is no longer the main limit. The network may be too small, or the fits too short. Wider networks and longer fits are running. [Races and logs](results/fitted/search/loss/).
+With this many decisions, the choice term gets to only 3.95 on the boards it trains on, close to the 4.21 held out. So overfitting is no longer the main limit. [Races and logs](results/fitted/search/loss/).
+
+**Nor does a longer fit, a wider dense layer or a deeper label change that.** All use the choice term. The wider network starts out equal to run 1, with no weights out of its extra units. The last row's labels value each decision's best 4 landings one piece deeper, on 175,374 decisions.
+
+| fit | CPU-seconds | points, blocks 0–3 | change from run 1 | points lost a decision: held out | change from run 1 | on its own training boards |
+|---|---:|---:|---:|---:|---:|---:|
+| run 1, before | | 27,158 | | 5.50 | | 4.30 |
+| same size, 5.7M decisions seen | 2,700 | 27,221 | +63 ± 173 | 5.24 | −0.26 ± 0.12 | 3.61 |
+| dense layers of 192 | 2,700 | 27,127 | −31 ± 172 | 5.14 | −0.36 ± 0.12 | 3.71 |
+| two-piece labels | 1,600 | 27,396 | +238 ± 165 | 5.78 | +0.28 ± 0.13 | see below |
+
+- "Held out" pools 334 games with no, some and heavy weakening, under one-piece labels. Errors are across games.
+- **Width:** the wider dense layers are 0.10 ± 0.08 points a decision ahead of the same size for the same time, which is not clear.
+- **Deeper labels:** against two-piece labels on 42 held-out games, that fit loses 6.51 a decision and the same-size fit on one-piece labels 6.44. On its own training boards it went from 7.95 to 5.39, so it mostly memorised them.
+- **What is learned is worth little.** 0.26 points a decision is about 90 points over 340 pieces, too small for these races to show, and about 5% of what one-piece search finds on the same boards.
+- A network widened throughout (32 filters, 48 per row, 32 per column, dense 192) is still being fitted.
+
+[Races, logs and every game's points lost](results/fitted/search/size/).
 
 Code: [`fitted/distil_search.c`](fitted/distil_search.c) (arm `tune`) and [`fitted/fixed_search.c`](fitted/fixed_search.c).
 
@@ -703,7 +720,7 @@ SEEDS=325 COMPUTE_INPUT=build-averaged COMPUTE_OUTPUT=runs-averaged python3 tool
 
 The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. The higher rate was stopped at 14,620 updates. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
 
-Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. A second seed at 0.0001, from the same fitted start, is running.
+Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. The second seed at 0.0001 is still running.
 
 | Learning rate | Updates | Constant rate | Decayed | Decayed, against the student | Decayed, against the generator |
 |---|---:|---:|---:|---:|---:|
@@ -715,6 +732,7 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 | 0.0005 | 14,620 | 26,404 | 26,816 | +561 ± 186 | −341 ± 169 |
 
 - **The lower rate has pulled ahead:** its later decayed copy leads the higher rate's by 707 ± 177. The two were level six thousand updates earlier. Since then it gained 606 ± 178, and the higher rate changed by −47 ± 172. With one run each, this could still be luck of the run.
+- **A second seed doesn't clearly repeat the win.** From the same fitted start at rate 0.0001, its decayed copies score 27,135 at 8,508 updates and 27,134 at 14,596. The second is level with the generator (−23 ± 173) and 389 ± 179 behind the first seed's. It is 879 ± 188 above the student it started from. The two seeds average 171 ± 148 above the generator at 14,596 updates; ± is race luck only. So self-play improves the student on both seeds, and the confirmed result above holds for that one network, not yet for the method.
 - **It levels off after about two hours.** The decayed copy at 27,420 updates (3.45 h) is 1 ± 183 from the one at 14,596 (1.88 h), so the run was stopped there.
 - **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
@@ -722,12 +740,16 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 
 ### Rows and columns from random weights in one phase
 
-The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about an hour it was copied and finished with 1,000 updates of learning-rate decay, 72 minutes in all. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one hour and two it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
 
-| Seed | Updates | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
-|---|---:|---:|---:|---:|
-| 642556484 | 8,200 | 26,585 ± 52 | 26,392 | −766 ± 188 |
-| 1103189712 | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
+| Seed | Training | Updates, with decay | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
+|---|---|---:|---:|---:|---:|
+| 642556484 | 1 hour | 8,200 | 26,585 ± 52 | 26,392 | −766 ± 188 |
+| 1103189712 | 1 hour | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
+| [642556484](models/onephase-642556484-16000.bin) | 2 hours | 16,000 | 26,962 ± 48 | 26,805 | −352 ± 171 |
+| [1103189712](models/onephase-1103189712-16200.bin) | 2 hours | 16,200 | 26,809 ± 49 | 26,811 | −346 ± 176 |
+
+The second hour added 377 and 60. With decay the copies took 72 minutes and 2.2 hours. The machine's speed varied by up to about 1.5 times during these runs, so compare updates rather than seconds between runs.
 
 The generator scores 27,158 on blocks 0–3 after about 22 core-hours. The runs were interrupted once and continued from saved states; seconds count training only.
 

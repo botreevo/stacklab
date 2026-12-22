@@ -38,8 +38,8 @@ First, how long can a player live if it is trained only to survive? Then, how ma
 
 - **Best player, confirmed on blocks 100–115:** the student (below) with pruned two-ahead search, 29,977 ± 56 at 1.6 ms a move. The adaptive dial gets 29,836 ± 59 in under a third of the time.
 - **Best from-scratch player, same blocks:** the 27K network (run 1 of the generator) with the same search, 29,732 ± 54; greedy it scores 27,050 ± 68. The student leads it by 245 ± 64 but tops out more often, 5.7% against 3.6%.
-- **Best greedy player, confirmed on the same blocks:** a row-and-column student, fitted to the 27K network's values and then improved by self-play, 27,447 ± 68. That is +397 ± 86 over its teacher, from one run.
-- **Best cheap from-scratch recipe:** a row-and-column network trained in one phase on seven-piece targets, at a horizon of 340 and a constant rate of .0005, with a short decayed finish. After about 70 core-minutes, two seeds score 26,585 ± 52 and 26,749 ± 50 greedy (blocks 0–31). Paired on blocks 0–3, that is 766 ± 188 and 432 ± 184 behind the 27K network, which took about 22 core-hours. Longer copies and more seeds are on the way.
+- **Best greedy player, confirmed on the same blocks:** a row-and-column student, fitted to the 27K network's values and then improved by self-play, 27,447 ± 68. That is +397 ± 86 over its teacher, but it is the better of two runs: the second reached 27,134 ± 143 on blocks 0–3, level with its teacher. The method lifts the fitted copy by about 900–1,300 points; whether it reliably passes the teacher is open.
+- **Best cheap from-scratch recipe:** a row-and-column network trained in one phase on seven-piece targets, at a horizon of 340 and a constant rate of .0005, with a short decayed finish. After about 70 core-minutes, two seeds score 26,585 ± 52 and 26,749 ± 50 greedy (blocks 0–31). Paired on blocks 0–3, that is 766 ± 188 and 432 ± 184 behind the 27K network, which took about 22 core-hours. Longer copies and more seeds are on the way. After 2 hours the two seeds score 26,962 and 26,809.
 
 Closing the rest of that gap from scratch is the main thing for goal 2. What we know about it:
 
@@ -55,6 +55,7 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - Pull before pushing to `training`, and merge rather than force-push. Give each experiment its own section and files.
 - Commit code, tables and small models here. Raw runs and large checkpoints go in the private lab repo. Session disks are temporary, so push anything worth keeping as soon as a run ends.
 - Keep every long run attached to your session: start it, or a watcher that waits for it, as a background task. A run that is only detached stops when an idle session loses its machine. This helps you notice a restart but doesn't prevent one: two watched machines restarted on 22 December. So save resumable state every few minutes, have one command that restarts whatever is missing, set a reminder near each expected finish, and push state to the lab repo at each checkpoint.
+- Check speed after a restart. Replacement machines have been 2 to 3 times slower, so "equal time" across a restart isn't equal. Report updates and seconds per update, and compare arms that ran side by side or at matched cost.
 - Quote scoring rates as points per piece, not per 100. Older tables can stay as they are.
 - Publish null results too, briefly.
 - Andrew wants to see results as charts. Push the CSV behind every result (learning curves, score against time per move, paired differences) with standard errors, so it can be plotted.

@@ -4,6 +4,7 @@
 #define DECAY 0
 #endif
 // The environment variable TRAIN_RATE replaces the base rate for one invocation, so a driver can schedule it.
+// TRAIN_STOP=n saves the state and exits after update n, leaving the rest of ROUNDS (and its decay) for a later resume.
 static float startRate=RATE;
 static float rateAt(int r,int rounds){
  int late=r-(rounds-DECAY);
@@ -20,6 +21,7 @@ int main(int argc,char**argv){
  // directory, and continues its elapsed time and cumulative counters.
  int resume=argc==4 && strcmp(argv[1],"--resume")==0;
  assert(argc==3 || resume);int rounds=atoi(argv[resume?3:2]),done=0;assert(rounds>0&&rounds%4==0&&rounds>=DECAY);
+ int end=getenv("TRAIN_STOP")?atoi(getenv("TRAIN_STOP")):rounds;assert(end>0&&end%4==0&&end<=rounds);
  double start=now();int stalled=0;
  if(getenv("TRAIN_RATE")){startRate=strtof(getenv("TRAIN_RATE"),NULL);assert(startRate>0&&startRate<=baseRate);}
  if(resume){
@@ -33,7 +35,7 @@ int main(int argc,char**argv){
   assert(fread(&coins,sizeof coins,1,f)==1);
 #endif
   assert(fgetc(f)==EOF);
-  assert(!fclose(f));assert(done<rounds);
+  assert(!fclose(f));assert(done<end);
   build(&s.net,&online);build(&s.target,&slow);
   FILE *log=fopen("training.csv","r");assert(log);
   char line[256];int u=0;double sec=0;long long topouts;assert(fgets(line,sizeof line,log));
@@ -46,7 +48,7 @@ int main(int argc,char**argv){
  }else init(strtoul(argv[1],NULL,10));
  FILE *logfile=fopen("training.csv",resume?"a":"w");assert(logfile);
  if(!resume)fprintf(logfile,"update,seconds,points,topouts,tetrises,height_sum,empty_visits\n");
- for(int r=done+1;r<=rounds;r++){
+ for(int r=done+1;r<=end;r++){
   long long before=train_deaths;
   learningRate=rateAt(r,rounds);
   train();
@@ -54,7 +56,7 @@ int main(int argc,char**argv){
   if(stalled>=100){printf("collapsed,%d\n",r);return 42;}
   double elapsed=now()-start;
   fprintf(logfile,"%d,%.6f,%d,%lld,%d,%d,%lld\n",r,elapsed,points,train_deaths-before,quads,heights,empty_visits);
-  if(r==rounds || r%1000==0 || r==10 || r==25 || r==50 || r==100 || r==200 || r==400 || r==800){
+  if(r==end || r%1000==0 || r==10 || r==25 || r==50 || r==100 || r==200 || r==400 || r==800){
    assert(!fflush(logfile));
    char name[80];sprintf(name,"model-%d.bin",r);
    FILE *out=fopen(name,"wb");assert(out && fwrite(&s.target,sizeof(Net),1,out)==1);
@@ -66,7 +68,7 @@ int main(int argc,char**argv){
  assert(fwrite(&s,sizeof s,1,f)==1 && fwrite(live,sizeof live,1,f)==1 &&
  fwrite(stream,sizeof stream,1,f)==1 && fwrite(&shuffle,sizeof shuffle,1,f)==1 &&
  fwrite(&donors,sizeof donors,1,f)==1 && fwrite(phase,sizeof phase,1,f)==1 &&
- fwrite(&cursor,sizeof cursor,1,f)==1 && fwrite(&rounds,sizeof rounds,1,f)==1);
+ fwrite(&cursor,sizeof cursor,1,f)==1 && fwrite(&end,sizeof end,1,f)==1);
 #if SYM==4 || SYM==5
  assert(fwrite(&coins,sizeof coins,1,f)==1);
 #endif

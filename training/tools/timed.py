@@ -14,6 +14,8 @@ only the last one is a finished network. rates.csv holds the schedule as it was 
 
 The same command again continues an interrupted pool from its last finished chunk, with the same result.
 
+WORKERS=n (default 4) trains n at once. Machines change speed, so run pools to be compared at equal time side by side.
+
 BY=updates counts marks and the schedule in updates instead of seconds, to match a run from another machine.
 """
 import json,math,os,random,shutil,subprocess,sys
@@ -74,19 +76,27 @@ def main(i,attempt=0):
         keep(out/f'at-{mark}',{k:d/f for k,f in files.items()})
         print(out.name,seed,mark,done,s,flush=True)
 def branch(at):
-    start=at/'start'
     if (at/'times.json').exists():return
-    if not start.exists():keep(start,{f:at/f for f in ('state.bin','training.csv')})
-    for f in start.iterdir():shutil.copyfile(f,at/f.name)
-    u,s=last(at)
-    subprocess.run([finish,'--resume','state.bin',str(u+decay)],cwd=at,stdout=subprocess.DEVNULL,check=True)
-    (at/f'model-{u+decay}.bin').replace(at/'decayed.bin')
+    parts=sorted(int(p.name[5:]) for p in at.glob('part-*') if p.suffix!='.tmp')
+    if parts:
+        for f in (at/f'part-{parts[-1]}').iterdir():shutil.copyfile(f,at/f.name)
+    else:
+        (at/'start.json').write_text(json.dumps(last(at)))
+        keep(at/f'part-{last(at)[0]}',{f:at/f for f in ('state.bin','training.csv','start.json')})
+    u,s=json.loads((at/'start.json').read_text());done=parts[-1] if parts else u;end=u+decay
+    while done<end:
+        done=min(done+chunk,end)
+        subprocess.run([finish,'--resume','state.bin',str(end)],cwd=at,env={**os.environ,'TRAIN_STOP':str(done)},stdout=subprocess.DEVNULL,check=True)
+        keep(at/f'part-{done}',{f:at/f for f in ('state.bin','training.csv','start.json',f'model-{done}.bin')})
+        for p in at.glob('part-*'):
+            if p.name!=f'part-{done}':shutil.rmtree(p)
+    (at/f'model-{end}.bin').replace(at/'decayed.bin')
     for m in at.glob('model-*.bin'):m.unlink()
-    u2,s2=last(at);assert u2==u+decay
+    u2,s2=last(at);assert u2==end
     (at/'times.tmp').write_text(json.dumps(dict(constant=[u,s],decayed=[u2,s2])));(at/'times.tmp').rename(at/'times.json')
-    shutil.rmtree(start)
+    shutil.rmtree(at/f'part-{end}');(at/'start.json').unlink()
     print(at.parent.name,at.name,'decayed',u2,s2,flush=True)
-with ThreadPoolExecutor(4) as pool:
+with ThreadPoolExecutor(int(os.environ.get('WORKERS',4))) as pool:
     list(pool.map(main,range(count)))
     if decay:list(pool.map(branch,[root/f'run-{i:03}'/f'at-{m}' for m in marks for i in range(count)]))
 print('complete',flush=True)

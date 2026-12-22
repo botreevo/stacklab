@@ -241,3 +241,12 @@ $(BUILD)/total: src/total.c FORCE | $(BUILD)
 goal: $(BUILD)/goal
 $(BUILD)/goal: src/goal.c FORCE | $(BUILD)
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 $< -lm -o $@
+
+# Do search and longer training fix the same mistakes? See the top of src/agree.c.
+$(BUILD)/agree: src/agree.c FORCE | $(BUILD)
+ifdef GENERATOR
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+else
+	$(CC) $(FLAGS) $< -lm -o $@
+endif

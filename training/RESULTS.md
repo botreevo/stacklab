@@ -361,7 +361,7 @@ Choosing one: ten candidates, by the quick estimate, on a seed and rule fixed be
 
 Nine deaths against 12.5 expected is an ordinary result (p = 0.2). It rules out an estimate that is wrong by several times, not one that is off by half.
 
-**Three attempts to beat it, none clearly better.** Same starting states at 12,000 updates, same bank, both seeds, one new seed for every estimate. A clear win was defined beforehand: both seeds improve and the pooled ranges don't overlap. Life is in billions of pieces, by the quick estimate. [Data](results/survival-rc-recipes.csv), [calibration](results/survival-rc-calibration.csv).
+**Four attempts to beat it, none clearly better.** Same starting states at 12,000 updates except in the last row, same bank, both seeds, one new seed for every estimate. A clear win was defined beforehand: both seeds improve and the pooled ranges don't overlap. Life is in billions of pieces, by the quick estimate. [Data](results/survival-rc-recipes.csv), [calibration](results/survival-rc-calibration.csv).
 
 | Trainer, all with the bank | Seeds 1 and 2 | Pooled (95%) | Real over predicted risk near death | In ordinary play |
 |---|---:|---:|---:|---:|
@@ -369,10 +369,11 @@ Nine deaths against 12.5 expected is an ordinary result (p = 0.2). It rules out 
 | To 24,000 updates: the control | 1.47, 1.62 | 1.54 (1.20–1.98) | 1.05, 1.07 | 5.5, 3.1 |
 | To 24,000, an adversary removing the safest pieces | 0.74, 1.68 | 1.03 (0.76–1.38) | n/a | n/a |
 | To 24,000, fitting mean risk (`LOSS=mean`) | 2.72, 1.59 | 2.01 (1.53–2.64) | 1.04, 1.03 | 2.8, 6.0 |
+| To 15,800, fitting mean risk from random weights | 1.67, 1.13 | 1.35 (1.02–1.77) | 1.00, 1.01 | 1.9, 4.1 |
 
 - **Training longer:** no gain shows after 15,800 updates.
 - **The adversary** removes the safest 10% of piece draws while training. If anything it hurts. It predicts risk under the adversary, so its ratios on ordinary pieces mean nothing.
-- **Fitting mean risk** gave 1.30 times the control's life (0.90–1.89), but seed 2 didn't improve. Risk near death was already right with the bank alone, and ordinary play is still 3 to 6 times riskier than predicted. The new loss only had the last 12,000 updates to act; a run using it from the start is not tested.
+- **Fitting mean risk** gave 1.30 times the control's life (0.90–1.89), but seed 2 didn't improve. Risk near death was already right with the bank alone, and ordinary play is still 3 to 6 times riskier than predicted. Using it from random weights, with nothing else changed from the first row, didn't help: 0.74 times that row's life (0.47–1.15), and ordinary play is still 2 to 4 times riskier than predicted.
 - The ordinary-play ratios carry roughly ±40%, from the estimated deaths alone.
 
 **Does playing for Tetrises live as long? No.** The Tetris-only network with search on risky boards, clearing about 40% of its lines as Tetrises, died 9 times in 400 million fresh pieces: 44 million a life (23–97). This survivor, greedy, didn't die in a billion. With equal lifetimes a split that uneven would come up about once in 80,000 tries.
@@ -528,17 +529,20 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 
 ### Higher prices on dying, with and without search
 
-**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M and 7.6M, but at a Tetris rate of only 16–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow, not direct play. Search looks one piece ahead at the three best landings when the log risk is above -10.
+**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow, not direct play. Search looks one piece ahead at the three best landings when the log risk is above -10.
 
 | Player | Price | Tetris rate | Tetrises a life, no search | Tetrises a life, search | Pieces a life, search |
 |---|---:|---:|---:|---:|---:|
 | [Dial network](results/dial/dial.csv), seed 1 | 5M | 16.2% | 1.30M | **7.6M** (5.4–10.7M) | 471M |
 | Dial network, seed 2 | 5M | 18.1% | 1.35M | 5.8M (4.3–7.8M) | 320M |
+| Separate, 7,800 updates, seed 1 | 5M | 18.1% | 1.43M | 6.8M (4.1–11.3M) | 377M |
+| Separate, 7,800 updates, seed 2 | 5M | 15.4% | 1.19M | 6.2M (4.0–9.6M) | 400M |
 | Normal scores, `both-rc-1e10` | 8.33M | 16.7% | 1.10M | 6.6M (4.5–9.6M) | 395M |
-| Separate, seed 1 | 5M | 20.6% | 1.15M | 5.1M (3.8–6.8M) | 246M |
-| Separate, seed 2 | 5M | 19.6% | 0.80M | 3.4M (2.5–4.6M) | 172M |
+| Separate, 3,900 updates, seed 1 | 5M | 20.6% | 1.15M | 5.1M (3.8–6.8M) | 246M |
+| Separate, 3,900 updates, seed 2 | 5M | 19.6% | 0.80M | 3.4M (2.5–4.6M) | 172M |
 | Separate, 7,800 updates, seed 1 | 1.5M | 27.3% | 1.08M | **4.4M** (3.6–5.3M) | 161M |
 | Separate, 7,800 updates, seed 2 | 1.5M | 26.4% | 1.14M | 3.5M (3.0–4.2M) | 134M |
+| Separate, 15,600 updates, seed 2 | 1.5M | 29.8% | 0.86M | 3.8M (3.1–4.6M) | 126M |
 | Dial network, seeds 1 / 2 | 1.5M | 27.1 / 29.1% | 0.88 / 0.81M | 3.1 / 3.7M | 114 / 128M |
 | Separate, 3,900 updates, seeds 1 / 2 | 1.5M | 30.5 / 30.6% | 0.44 / 0.61M | 2.1 / 2.7M | 68 / 87M |
 | Separate, 3,900 updates, log loss, no bank | 1.5M | 35.0% | 0.52M | 1.8M (1.6–2.2M) | 53M |
@@ -549,7 +553,9 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 
 - **Search multiplies Tetrises a life by 3 to 7,** most at the highest prices.
 - **The mean loss and bank aren't a clear win over the log loss.** At 1.5M and equal training they make 1.12 and 1.44 times as many with search, but at 30–31% against 35%, so it could be a move along the same trade-off. The log loss has one seed.
-- **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
+- **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. **Doubling it again, for seed 2, added nothing clear:** 3.8M (3.1–4.6M) after 15,600 updates against 3.5M (3.0–4.2M), and fewer without search (0.86M against 1.14M).
+- **Longer training at 5M made 1.3 and 1.8 times as many with search,** at 2.5–4 points less Tetris rate, but each pair's ranges overlap. The longer pair had 7,800 updates at 5M after 7,800 at 1.5M, the shorter pair 3,900 after 3,900. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
+- **The top five can't be told apart.** Their ranges with search all overlap, and those at 5M with 7,800 updates rest on 17 and 20 deaths at the last stage. The first of them is playing a billion pieces directly.
 - **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance, so the estimates may run low.
 - **The 3.3M given above for the log-loss network rested on 8 deaths.** With 203 it is 1.8M.
 - Each stage starts from the network trained at the price below it. [Every estimate](results/tetris-high-prices.csv).
@@ -2517,9 +2523,24 @@ Paired by race, mean of the two seeds, ± race luck:
 
 [Scores](results/averages/summary.csv), [races](results/averages/races.csv).
 
-### Why does the gain disappear with search? Are borrowed parts the limit: running
+### Why does the gain disappear with search? Not because of borrowed parts
 
-Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). Each uses a pruner or a price table that wasn't fitted to it. Written at 17:12 UTC on 22 December, before any of these races.
+**Neither the borrowed pruner nor the borrowed price table is what takes the gain away.** With a table fitted to each network the improved one still doesn't lead (−0.13 ± 0.21 points of max), and the pruner fits both networks equally well. Much of the lead has already gone one piece ahead with nothing borrowed. One setting is still racing: two ahead with nothing borrowed.
+
+| Setting | Record network | First copy's lead | Second copy's lead |
+|---|---:|---:|---:|
+| no search | 67.9% | +1.22 ± 0.27 | +0.90 ± 0.28 |
+| 1. best 3, one ahead, no pruner or table | 72.4% | +0.54 ± 0.22 | +0.02 ± 0.23 |
+| the record setting | 74.3% | −0.06 ± 0.22 | −0.07 ± 0.21 |
+| 2. the record setting, own tables | 74.3% | −0.13 ± 0.21 | |
+
+- **Setting 2 against the record setting:** the first copy's lead changes by −0.06 ± 0.24, so a gain of more than about 0.4 from refitting is unlikely.
+- **The two networks' tables are nearly the same.** How far a deeper look moves their values differs by a few percent in most bands. So search sees about as much to correct in one as in the other.
+- **What each choice costs, by the network's own two-ahead values,** on about 28,000 positions each: the instant choice loses 5.03 ± 0.17 points a move for the record network and 4.82 ± 0.14 for the copy. Over a race that is 0.18 ± 0.18 points of max, far less than the lead of about 1.2 without search. So this doesn't show where the greedy gain comes from. A network can't see its own blind spots this way.
+- Tops out, in % of races, record network and first copy: 13.2 and 10.7 without search, 7.5 and 7.0 one ahead, 3.5 and 4.4 at the record setting, 4.6 and 5.1 with own tables.
+- The pruner check covers one reply deep. [Every race](results/tune/borrowed-parts-races.csv).
+
+**The plan.** Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). Each uses a pruner or a price table that wasn't fitted to it. Written at 17:12 UTC on 22 December, before any of these races.
 
 The first copy (pieces a, 39,800 updates, 3,000-update average) against the record network, blocks 0–7, 2,048 paired races a setting:
 
@@ -2546,12 +2567,65 @@ The first copy (pieces a, 39,800 updates, 3,000-update average) against the reco
 † With all four cores busy. About twice the times on an idle machine.
 
 - **From no search to the record setting the gain falls by 0.98 ± 0.36,** paired by race. The steps in between are too small to tell apart at this many races: one piece ahead takes 0.58 ± 0.38 of it.
-- **It fits search correcting the same mistakes that longer training does,** but doesn't prove it. Whether the borrowed parts play any role is [tested separately](#why-does-the-gain-disappear-with-search-are-borrowed-parts-the-limit-running).
+- **It fits search correcting the same mistakes that longer training does,** and [comparing choices](#search-and-longer-training-fix-the-same-mistakes) shows that directly. Whether the borrowed parts play any role is [tested separately](#why-does-the-gain-disappear-with-search-are-borrowed-parts-the-limit-running).
 - **At two ahead, the longer training is worth about as much as doubling the time:** +0.49 at .002, where going from .01 to .002 gives the record network +0.59.
 - **Topping out isn't where it goes.** At the record setting the 54,000 network tops out more often, but 77 of its 101 deaths are in the last 40 pieces (38 of 71 for the record), when little is left to lose. Races only it loses cost 0.57 ± 0.10, and races only the record network loses give back 0.55 ± 0.11. Where neither tops out, the gain is +0.20 ± 0.15 of the total, against +0.64 ± 0.17 without search.
 - **The 1,000-update average says the same** at the record setting: 74.49 ± 0.18, +0.21 ± 0.21. No confirmation is planned for either.
 
 [Every race](results/longer-training-with-search.csv).
+
+#### At faster settings, longer training is worth having
+
+**From about 50 to 900 µs a move, the 54,000-update network leads the record network by 0.6 points at the same settings, and the student by 0.6 to 1.3 at equal time.** At about 780 µs it already matches the record player, which takes 1,800. Development races, blocks 0–7, 2,048 a setting, so this isn't confirmed.
+
+| Search | µs a move, idle † | % of max | Topped out | Over the record network, same setting | Over the student at equal time ‡ |
+|---|---:|---:|---:|---:|---:|
+| None | 48 | 69.07 ± 0.23 | 12.3% | +1.18 ± 0.30 | +1.04 ± 0.27 |
+| .1, two ahead | 115 | 72.64 ± 0.18 | 6.2% | +0.88 ± 0.22 | +1.25 ± 0.20 |
+| Best 3, one ahead | 146 | 72.95 ± 0.19 | 7.0% | +0.60 ± 0.23 | +1.27 ± 0.22 |
+| .02, two ahead | 331 | 73.47 ± 0.17 | 6.1% | +0.74 ± 0.22 | +0.73 ± 0.21 |
+| .01, two ahead | 467 | 73.74 ± 0.18 | 5.4% | +0.50 ± 0.22 | +0.64 ± 0.20 |
+| .004, two ahead | 778 | 74.27 ± 0.17 | 4.5% | +0.56 ± 0.21 | +0.90 ± 0.19 |
+| .002, two ahead | 899 | 74.32 ± 0.18 | 4.6% | +0.49 ± 0.21 | +0.92 ± 0.19 |
+
+† Estimated: the student's idle time at the same setting, times the ratio from 16 rounds of alternating turns beside it on a busy machine. The ratios are good to about 7%.
+‡ The student's scores at its own settings, interpolated in log time, paired by race. With 10% more time counted against the longer network, every lead stays above two standard errors, the smallest being +0.53 ± 0.25.
+
+- **Mean lead over the record network** at five adaptive two-ahead prices (.1, .03, .02, .01, .004): +0.60 ± 0.12, paired by race. At .03 alone it is +0.31 ± 0.24.
+- **Against the record player at its own .001, three ahead:** −0.01 ± 0.21 at .004 and +0.04 ± 0.21 at .002.
+- **Its tables are borrowed.** With run 1's two-ahead table it spends 1.4 to 1.7 times as long as the student does with its own at the same price. A fitted table might do better.
+- [Turns timed](results/timing/longer-training-fast.csv). The races are in the same file as above.
+
+#### Search and longer training fix the same mistakes
+
+**All of the gain from longer training comes on moves where search already makes the same correction.** The same two networks each chose a landing on 33,555 boards from their own searching games (400 races, .002 two ahead). Every landing either picked was then valued by a judge related to neither: the average of the [two 5x networks](#five-times-the-arithmetic-from-random-weights), looking three pieces ahead and keeping replies to 95%. There is no luck of the pieces, but it all rests on the judge. Values are % of the maximum score if every move were like these, ± over races.
+
+| Search | Choices differ | Longer training's gain | Record network loses † | At 54,000 loses † |
+|---|---:|---:|---:|---:|
+| None | 7.1% | +0.80 ± 0.11 | 5.41 | 4.61 |
+| Best 3, one ahead | 5.2% | +0.35 ± 0.08 | 2.01 | 1.67 |
+| .01, two ahead | 4.2% | +0.32 ± 0.05 | 1.18 | 0.86 |
+| .002, two ahead | 3.8% | +0.21 ± 0.06 | 0.76 | 0.55 |
+| .001, three ahead | 3.4% | +0.12 ± 0.05 | 0.52 | 0.40 |
+
+† Against the best landing any of the ten players picked, by the judge.
+
+Where longer training changed the choice without search, the record network's own search at the record setting:
+
+| It | Share of the changes | Longer training gained |
+|---|---:|---:|
+| makes the same change | 46% | +1.63 ± 0.09 |
+| keeps the old choice | 42% | −0.89 ± 0.06 |
+| picks a third landing | 12% | +0.06 ± 0.03 |
+
+- **Search fixes three times as much.** It changes 13.1% of the record network's moves, worth +4.89 ± 0.15. Longer training makes a quarter of those same changes without search, worth 1.63.
+- **The fall matches the races** [above](#the-gain-from-longer-training-shrinks-as-search-looks-further) at every setting: 0.80, 0.35, 0.32, 0.21, 0.12 here and 1.18, 0.60, 0.50, 0.49, 0.20 there.
+- **A small gain is left at the record setting,** +0.12 ± 0.05. That would take about 25,000 paired races to see at two standard errors.
+- **What limits a searching player is what its values get wrong beyond the search.** Greedy scores mostly measure mistakes that search removes.
+- **How good is the judge?** Against [playouts](#how-much-is-left-to-gain-at-340-pieces) of 1,183 rival landings, turned round to put the well on its side, its gaps correlate at 0.49 with 30-piece playouts, more than the record network's own three-ahead values do (0.39). The playouts show about 0.8 of the gap it gives. The playouts themselves are noisy. It has the same shape of input as the two networks and may share their blind spots, so mistakes all of them make don't show here.
+- "Makes the same change" picks out changes two players agree on, which are the better ones on average. The table by setting has no such selection.
+
+[Every position](results/agree), [`src/agree.c`](src/agree.c), [`tools/agree.py`](tools/agree.py).
 
 ### A rate that falls from the start
 

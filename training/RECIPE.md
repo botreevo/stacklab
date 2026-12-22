@@ -5,7 +5,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | # | Part | What it is now | Simplest alternative | Status |
 |---|---|---|---|---|
 | | **Practice games** | | | |
-| 1 | Boards at once | 64, played in turn | fewer, or one | 256 and 1,024 being tried |
+| 1 | Boards at once | 64, played in turn | fewer, or one | **fewer tested**: [32 is no better and about a quarter slower, 16 collapse](RESULTS.md#boards-at-once). 256 and 1,024 being tried |
 | 2 | Decisions an update | 1,000 | | being tuned |
 | 3 | Clock | every board counts down from 340 pieces and starts again on the same board at 0 | separate 340-piece games | running (`games`) |
 | 4 | Staggered clocks | the 64 clocks start spread over 1–340 | all start at 340 | running, with 3 |

@@ -1645,6 +1645,19 @@ After 2,400 + 1,000 updates the order was different, so short runs can't pick a 
 - The lower rate closed most of its gap between the two marks. Whether it passes 0.0005 in a longer run is untested.
 - These compare constant rates only. [A falling one](#a-rate-that-falls-from-the-start) is below.
 
+### Boards at once
+
+**64 boards stay.** Half as many boards, each update half the size, scores no better after the same number of decisions and takes about a quarter more time.
+
+| seed | 64 boards | 32 boards, against it | seconds, 64 | seconds, 32 |
+|---|---:|---:|---:|---:|
+| 642556484 | 65.2% (26,585) | −0.11 ± 0.16 | 4,331 | 5,388 |
+| 1103189712 | 65.6% (26,749) | −0.44 ± 0.15 | 4,359 | 5,433 |
+
+- 32 boards, 500 decisions an update and 50 a step, for 14,400 + 2,000 updates, against 7,200 + 1,000. The target network moves the same distance per decision (`FOLLOW=.0513167`) and the rate is scaled by the square root of the step size, to 0.00035355. No other rate was tried with 32.
+- The gap is too small for two seeds to say that 32 is worse. The time was measured with four jobs running, on different hours, so take the quarter as rough.
+- **16 boards collapse** by about update 130: on 4 of 4 seeds at rate 0.00025 and 3 of 4 at 0.0005. A board that tops out is replaced by a copy of another, and with 16 they all end up doomed. Starting from an empty board instead (`RESTART=1`) prevented it on 4 of 4 seeds through 400 updates. It was not trained further.
+
 ### A rate that falls from the start
 
 **Lowering the rate smoothly over the whole run scores a little higher on average than holding it constant and decaying at the end, but four seeds can't settle it.** After about 8,400 updates it is 156 points ahead, ± 148 over seeds. At about 23,600 updates it is 135 ahead over two seeds. Most of the gain is on one weak seed.

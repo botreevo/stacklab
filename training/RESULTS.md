@@ -382,23 +382,23 @@ The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Di
 - The rule makes no clear difference here. The same shape trained on normal scores at 3e7, which is V = 25,000, made about 55,000 with 47% of lines as Tetrises.
 - Only V = 50,000 had a fair chance. All three began from a pure survivor. V = 50,000 took off after about 1,000 updates, 150,000 only after about 3,000, and 500,000 never did.
 
-**Starting from a network that already makes Tetrises.** The same three values, 3,900 more updates each from the V = 50,000 network above (`FROM_BOTH=1`), one seed. **These are estimates** from `tools/raredeaths.py`, with 95% intervals that are a little narrow. Look-ahead is `SEARCH=3:ABOVE=-10`. [Data](results/tetris-rc-rare.csv), networks `models/tetris-rc-next-V-1.bin`.
+**Starting from a network that already makes Tetrises.** The same three values, 3,900 more updates each from the V = 50,000 network above (`FROM_BOTH=1`), one seed. **These are estimates** from `tools/raredeaths.py`, with 95% intervals that are a little narrow. Search is `SEARCH=3:ABOVE=-10`. [Data](results/tetris-rc-rare.csv), networks `models/tetris-rc-next-V-1.bin`.
 
-| V | Lines as Tetrises | Tetrises per life, greedy | Pieces per life | Tetrises per life, look-ahead | Pieces per life |
+| V | Lines as Tetrises | Tetrises per life, greedy | Pieces per life | Tetrises per life, with search | Pieces per life |
 |---:|---:|---:|---:|---:|---:|
 | 50,000 | 49% | 70,000 (57,000–85,000) | 1,400,000 | 250,000 (190,000–320,000) | 5,100,000 |
 | 150,000 | 46% | 130,000 (110,000–160,000) | 2,900,000 | 670,000 (480,000–940,000) | 15,000,000 |
 | 500,000 | 40% | 240,000 (180,000–320,000) | 6,000,000 | 1,100,000 (660,000–1,900,000) | 28,000,000 |
 | 1,500,000 | 35% | 600,000 (400,000–900,000) | 17,000,000 | 3,300,000 (1,600,000–6,700,000) | 94,000,000 |
 
-V = 1,500,000 (`models/tetris-rc-third-1500000-1.bin`) began from the V = 500,000 network, so it has had 3,900 more updates than the others. Its look-ahead estimate rests on 8 deaths in replays, and nothing has been played directly. Now a higher V gives more Tetrises per life all the way up. The Tetris share falls from 49% to 35%. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on fresh pieces (streams 4001 on) decides what stands:
+V = 1,500,000 (`models/tetris-rc-third-1500000-1.bin`) began from the V = 500,000 network, so it has had 3,900 more updates than the others. Its estimate with search rests on 8 deaths in replays, and nothing has been played directly. Now a higher V gives more Tetrises per life all the way up. The Tetris share falls from 49% to 35%. The estimator was checked on this shape with the normal-score 3e7 network with search: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on fresh pieces (streams 4001 on) decides what stands:
 
 | Play | Pieces | Deaths | Pieces per life (95%) | Tetrises per life (95%) | Lines as Tetrises | Score | Time per move |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Greedy | 100M | 9 | 11,000,000 (5,900,000–24,000,000) | 450,000 (230,000–980,000) | 40.1% | 49.5% of max | 49 µs |
-| Look-ahead | 400M | 9 | 44,000,000 (23,000,000–97,000,000) | 1,800,000 (940,000–3,900,000) | 40.2% | 49.5% of max | 51 µs |
+| With search | 400M | 9 | 44,000,000 (23,000,000–97,000,000) | 1,800,000 (940,000–3,900,000) | 40.2% | 49.5% of max | 51 µs |
 
-The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. With look-ahead it implied 14 deaths in 400M and there were 9. **Look-ahead makes this player live about 4 times as long** (9 deaths in 400M against 9 in 100M, p = 0.004) and costs no Tetrises. [Data](results/tetris-rc.csv).
+The estimate implied about 17 deaths, or 12 at the top of its interval, so 9 is on the low side but not proof that the estimate is wrong. With search it implied 14 deaths in 400M and there were 9. **Search makes this player live about 4 times as long** (9 deaths in 400M against 9 in 100M, p = 0.004) and costs no Tetrises. [Data](results/tetris-rc.csv).
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live

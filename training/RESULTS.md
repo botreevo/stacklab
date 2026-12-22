@@ -2115,7 +2115,7 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 | `onephase-2469936583-27800-avg1000` (right well) | none | 8,192 | 68.0% | −1.89 ± 0.16 | −0.40 ± 0.11 |
 
 - **Time a move** with search, on a machine with nothing else running, 12 races twice: 1.8 ms as it is, 1.6 mirrored, 5.7 for the larger. Each board is valued twice, and the pruner keeps the union of both orientations' replies.
-- **Not a new record.** It costs three times as much, and the same time spent on a lower price hasn't been raced. A price of .0001 takes 6.3 ms.
+- **Not a new record.** It costs three times as much, and the same time spent on a lower price hasn't been raced. A price of .0001 takes 6.3 ms. Queued: the student as it is at .00012, chosen to take about 5.7 ms, on the same blocks 0–7, against the larger of the two. The result is the paired difference, whichever way it goes.
 - **It isn't general.** A right-well network loses when mirrored, because the mirror image gives up the [landings a right well has more of](#left-and-right-wells), and the larger of the two loses as well.
 - With search, `PRUNE_VIEW` turns the pruner to match. [Every race](results/tune/best-player-mirrored.csv).
 

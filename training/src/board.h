@@ -34,6 +34,12 @@ static const int LINE_SCORES[5] = {0, 0, 0, 0, 1200};
 static const int LINE_SCORES[5] = {0, 40, 100, 300, 1200};
 #endif
 
+// CENTRED=1 pays only 300, a triple's points, for a Tetris outside the middle two columns: a training option, to see
+// where the well goes. Judge the networks with a build that leaves it out.
+#ifndef CENTRED
+#define CENTRED 0
+#endif
+
 static void initTables(void) {
   for (int s = 0; s < 28; s++) {
     int g = GRIDS[s], n = 0;
@@ -99,6 +105,12 @@ static Board after(const Board *src, int grid, int row, int col) {
     flip(&b, i, col + k % 4);
   }
   clearLines(&b);
+#if CENTRED
+  if (b.tetrises > src->tetrises) { // only an upright I clears four rows, and all its cells share a column
+    int k = 0;while (!(grid & (1 << (15 - k)))) k++;
+    int well = col + k % 4;if (well < 4 || well > 5) b.score -= 900;
+  }
+#endif
   for (int j = 0; j < 10; j++) if (bitLength(b.cols[j]) > CEILING) b.finished = 1;
   return b;
 }

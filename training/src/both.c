@@ -14,7 +14,7 @@
    SURVIVOR is a network from live.c to begin from: its risk is kept, and Q begins at nothing. With FROM_BOTH=1 in
    the environment it is one from both.c, and both outputs are kept. At a high price a survivor may take
    thousands of updates to find Tetrises, or never do.
-   LOSS=mean fits `run`'s risk to the mean of its targets: see meanRisk.
+   LOSS=mean fits `run`'s risk to the mean of its targets: see meanRisk in live.c.
    TILT=s in the environment trains `run` for the game of fixed difficulty in mode.c: pieces come at tilt.h's odds,
    ranked by a fixed judge, not by this player's own risk as live.c's TILT does. JUDGE_LIB is judge.so (judge.c, in the
    judge's own shape) and JUDGE its network. Targets average over the same odds. */
@@ -103,11 +103,6 @@ static void collectBoth(void){
   live[j]=follow(b,next[piece],piece,j,buf[i].alive);
  }
 }
-// Fitting the log of the risk by squares learns the geometric mean of the targets of boards the network can't tell
-// apart, which is below their mean, and each step back from death adds to the shortfall: src/calibrate.c shows it.
-// With meanRisk the loss is target/risk + log risk instead. It is still relative, but smallest at the mean.
-static int meanRisk;
-static float riskSlope(float error){return meanRisk?fmaxf(1-expf(-error),-20):error;} // error: log risk less log target
 static void learnBoth(void){
  for(int epoch=0;epoch<3;epoch++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}

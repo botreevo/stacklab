@@ -5,6 +5,7 @@
                                     state-SEED.bin where the learning rate starts to fall. Give a state
                                     to carry on from there, for SECONDS more, in a fresh directory.
    live run SEED UPDATES FALL KEEP [FROM]   the same by update count, and resumable: see runner
+                                    With LOSS=mean it fits the mean risk and not the log's: see meanRisk
    live play MODEL SEED PIECES DEATHS   the same output as src/survive.c
 
    With LAST_BOARDS=file in the environment, play also writes the last KEPT boards before each death.
@@ -187,6 +188,11 @@ static void gather(void){
  }
  if(bankStreams&&!bankOwn)hunt(hunts);
 }
+// Fitting the log of the risk by squares learns the geometric mean of the targets of boards the network can't tell
+// apart, which is below their mean, and each step back from death adds to the shortfall: src/calibrate.c shows it.
+// With meanRisk the loss is target/risk + log risk instead. It is still relative, but smallest at the mean.
+static int meanRisk;
+static float riskSlope(float error){return meanRisk?fmaxf(1-expf(-error),-20):error;} // error: log risk less log target
 static void learn(void){
  for(int epoch=0;epoch<3;epoch++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
@@ -195,7 +201,7 @@ static void learn(void){
    for(int j=i;j<i+100;j++){
     Example *e=buf+j;Cache c;float y=forward(&e->b,&s.net,&online,&c)+START,d=y-e->y;if(!epoch)errorSum+=d*d;
     // The survival output is unused: label it with its own value, so that it gives no gradient.
-    back(&c,d,probability(&s.net,&c),&g,&dt,&e->b);
+    back(&c,riskSlope(d),probability(&s.net,&c),&g,&dt,&e->b);
    }
    kernelGradient(&g,&dt);update(&g);
   }
@@ -242,7 +248,7 @@ static double filterStrength(void){
  return f<6/7.?f:6/7.;
 }
 static void runner(unsigned seed,long updates,long fall,long keep,const char *from){
- init(seed);chance.state=seed^0x91e10da5u;openBank(seed);char resume[80],name[80];Progress p={0};
+ init(seed);chance.state=seed^0x91e10da5u;openBank(seed);meanRisk=getenv("LOSS")&&!strcmp(getenv("LOSS"),"mean");char resume[80],name[80];Progress p={0};
  const double full=filterStrength();const int falls=getenv("FILTER_FALLS")&&atoi(getenv("FILTER_FALLS"));
  strength=full;adversary=full>0;spite.state=seed^0x3c6ef372u;
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);

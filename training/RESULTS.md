@@ -694,6 +694,32 @@ At 340 pieces, planning 340 ahead shows no sign of being worse than 500. The sam
 
 Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for eleven players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 61–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
 
+## 1,000 pieces, confirmed
+
+**The student at search depth 3 is the best player we have at 1,000 pieces: 74.27 ± 0.13% of the maximum score, at about 1.8 ms a move.** Five players and four paired tests were fixed beforehand, then played once: 4,096 races each from empty, blocks 116–131, the same pieces for all, fixed pruner.
+
+| player | % of max | Tetris rate | topped out | µs a move |
+|---|---:|---:|---:|---:|
+| Student, search depth 3, price .001 | **74.27 ± 0.13** | 71.5% | 6.5% | 1,817 |
+| Student, adaptive .002 | 73.59 ± 0.14 | 71.1% | 7.2% | 639 |
+| Student, adaptive .01 | 73.15 ± 0.14 | 70.5% | 7.7% | 330 |
+| 27K network, adaptive .004 | 73.05 ± 0.14 | 70.3% | 5.5% | 706 |
+| Student, adaptive .1 | 71.18 ± 0.15 | 68.6% | 11.3% | 85 |
+
+| test, in points of max | difference |
+|---|---:|
+| Depth 3 against .002: does the third piece help? | +0.68 ± 0.17 |
+| Student .002 against the 27K at .004, about equal time | +0.54 ± 0.19 |
+| Depth 3 against the 27K | +1.21 ± 0.18 |
+| Student .01 against the 27K at .004, about half the time | +0.09 ± 0.18 |
+
+- The third piece helps, for nearly three times the time. The first three differences are clear; the last is level, so the student matches the 27K network at under half the time.
+- The 27K network still tops out least. The student is ahead in spite of that.
+- All five scores are within 0.3 points of the 2,048 development races that picked them.
+- Not covered: the networks continued at horizon 500, which trailed the student here in development but lead it at 10,000 pieces.
+
+[Every race](results/confirmation-1000.csv) · [Development races, more players](results/length-frontier.csv) · [Times](results/timing/lengths.csv)
+
 ## Long races: 1,000 and 10,000 pieces
 
 **With search, the two students continued at horizon 500 are our best players over 10,000 pieces:** 67.2% and 67.5% of the maximum score, against 63.3% for the student and 62.1% for the generator with the same search. Search helps long races mostly by keeping the player alive.

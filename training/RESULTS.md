@@ -762,7 +762,23 @@ At the end, by seed (the student scores 67.4%):
 - **The slow average beats the decayed finish again,** by 0.56 ± 0.10 (0.36 and 0.76 by seed), after [the same result at 6,000 updates](#a-slow-average-instead-of-a-decayed-finish).
 - **The falling rate does what it should to noise:** its last network beats the constant rate's by 0.38 ± 0.10 and is level with its own average. But it ends 0.47 ± 0.10 behind the constant rate's slow average. The rate, the batch and the number of steps all changed together, so this doesn't say which one cost it.
 - **The gain is slow:** about 0.02 points of max for each 1,000 updates, or about 13 core-minutes.
-- The student itself was picked on blocks 0–3. ± is race luck only. The final networks haven't been raced with search; the 6,000-update ones [gained nothing there](#a-slow-average-instead-of-a-decayed-finish).
+- The student itself was picked on blocks 0–3. ± is race luck only. With search, see below.
+
+**With the best search settings, half the greedy gain is left: +0.61 ± 0.17 over the student for both seeds together. The better one is level with today's best player, not ahead of it.** Adaptive search up to three ahead at price .001, 2,048 paired races on blocks 0–7:
+
+| Network | % of max | Topped out | Over the student | Over the best player |
+|---|---:|---:|---:|---:|
+| seed 1 at 51,420, slow average | 74.36 ± 0.18 | 4.5% | +0.82 ± 0.20 | +0.08 ± 0.22 |
+| seed 2 at 45,148, slow average | 73.93 ± 0.19 | 4.1% | +0.39 ± 0.20 | −0.35 ± 0.21 |
+| best player: `onephase-2469936583-27800-avg1000` | 74.28 ± 0.19 | 3.5% | +0.74 ± 0.21 | |
+| student | 73.54 ± 0.18 | 3.9% | | |
+
+- **No confirmation is planned.** Neither looks ahead of the best player, and both that player and seed 1 are the better of two on these races.
+- All use run 1's three-level table. The first two and the student use the student's pruner, which loses their best landing in 4.8%, 4.8% and 4.5% of cases. The best player uses the one for its own well side.
+- The student does a little better with its own table at .0005, 73.80. These networks weren't tried there.
+- The first quarter's networks showed no gain with search (−0.05 ± 0.24), on half as many races. That and this don't clearly disagree with a small, growing gain.
+
+[Every search race](results/long-self-play-search.csv); the student's on blocks 4–7 are in [three-ahead.csv](results/three-ahead.csv).
 
 [Every race](results/long-self-play.csv.gz), with the first quarter's in [slow-averages.csv](results/slow-averages.csv). Slow averages at the end, for development and not confirmed: [seed 1](models/student-slow3000-seed1-51420-development.bin), [seed 2](models/student-slow3000-seed2-45148-development.bin). Run with [`tools/carry.py`](tools/carry.py).
 

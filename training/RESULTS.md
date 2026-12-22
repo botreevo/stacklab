@@ -130,6 +130,14 @@ Long-cycle generator, streams 1001–1020, never played before by a survivor. Se
 - Neither greedy player is "safe": that needs a lower limit of 10 million.
 - Over both seeds, search has 4 deaths in 200M against 14. On a strong network only about 1 move in 100,000 is above -6, so it costs 2% more time and has little to work on.
 
+### A billion pieces
+
+Survivor seed 1 with the search fixed beforehand (3 safest landings, one piece ahead, above -6) played 1 billion pieces: long-cycle streams 1001–1200, 5 million each, starting from an empty board. The seed was fixed before any of these pieces were played, so the first 100 million, in the table above, count too. [Data](results/survival-billion.csv).
+
+**29 deaths: 34.5 million pieces per life, 95% interval 24.0–51.5 million.** It clears 0.03% of its lines as Tetrises, 979 Tetrises a life (682–1,462), at 17.8 points per piece and 7.8 µs a piece. That is about 42 times as long as BCTS (820,000). Deaths fell evenly over the streams: 6, 6, 7, 5 and 5 in each fifth.
+
+A clean billion would take a player that lives some 30 times longer still.
+
 ### What kills a survivor
 
 All 14 greedy deaths above, from the 200 boards kept before each ([doom.c](src/doom.c)).

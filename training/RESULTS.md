@@ -2513,6 +2513,20 @@ Paired by race, mean of the two seeds, ± race luck:
 
 [Scores](results/averages/summary.csv), [races](results/averages/races.csv).
 
+### Why does the gain disappear with search? Are borrowed parts the limit: running
+
+Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). All of them use a pruner and a price table fitted to other networks. Written at 17:12 UTC on 22 December, before any of these races.
+
+The first copy (pieces a, 39,800 updates, 3,000-update average) against the record network, blocks 0–7, 2,048 paired races a setting:
+
+1. Best 3, one piece ahead, no pruner and no table (`SEARCH=3 REPLIES=0`). The second copy plays this too.
+2. The record setting with a table refitted to each network (`tools/adaptive.py`, `tools/adaptive3.py`), price .001 for both.
+3. Best 3, two pieces ahead with the best reply, no pruner and no table (`SEARCH=3 REPLIES=1`).
+
+**Readout:** the lead at each setting minus the lead at the record setting, paired by race. Borrowed parts are the likely limit if the lead comes back in 2 or 3 by more than twice its error. If it is gone in 1 or 3 as well, they aren't, since those settings borrow nothing. Setting 1 also searches less, so a lead there alone says nothing about parts.
+
+**Pruner, checked first:** on 60,000 held-out boards from each network's own games it loses 4.92% of the record network's best replies and 4.93% of the copy's. So it suits both equally well.
+
 ### A rate that falls from the start
 
 **No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates.

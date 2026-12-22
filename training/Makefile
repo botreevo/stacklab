@@ -55,6 +55,14 @@ test: all
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/both.c -lm -o $(BUILD)/test-both-rc
 	$(BUILD)/test-both-rc
 	python3 tools/check_models.py
+# CFLAGS="-DEXPECT=1 -DTHREADS=4 -fopenmp" splits a row-and-column update between threads.
+.PHONY: test-threads
+SPLIT = $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -DEXPECT=1
+test-threads: | $(BUILD)
+	$(CC) $(SPLIT) src/pool.c -lm -o $(BUILD)/threads1
+	$(CC) $(SPLIT) -DTHREADS=4 -fopenmp src/pool.c -lm -o $(BUILD)/threads4
+	python3 tests/threads.py $(BUILD)/threads1 $(BUILD)/threads4
+
 clean:
 	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
 

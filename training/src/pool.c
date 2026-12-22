@@ -3,9 +3,11 @@
 #ifndef DECAY
 #define DECAY 0
 #endif
+// The environment variable TRAIN_RATE replaces the base rate for one invocation, so a driver can schedule it.
+static float startRate=RATE;
 static float rateAt(int r,int rounds){
  int late=r-(rounds-DECAY);
- return DECAY && late>0?baseRate*(1-.97f*late/(float)(DECAY?DECAY:1)):baseRate;
+ return DECAY && late>0?startRate*(1-.97f*late/(float)(DECAY?DECAY:1)):startRate;
 }
 int main(int argc,char**argv){
  if(argc==2 && strcmp(argv[1],"--config")==0){
@@ -19,6 +21,7 @@ int main(int argc,char**argv){
  int resume=argc==4 && strcmp(argv[1],"--resume")==0;
  assert(argc==3 || resume);int rounds=atoi(argv[resume?3:2]),done=0;assert(rounds>0&&rounds%4==0&&rounds>=DECAY);
  double start=now();int stalled=0;
+ if(getenv("TRAIN_RATE")){startRate=strtof(getenv("TRAIN_RATE"),NULL);assert(startRate>0&&startRate<=baseRate);}
  if(resume){
   initTables();initBasis();
   FILE *f=fopen(argv[2],"rb");assert(f);

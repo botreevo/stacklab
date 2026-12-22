@@ -36,7 +36,9 @@ All three matter:
 |---|---|
 | Best player | How far does the generator network improve when trained on races of this length? |
 | Student in self-play | Does the 26,256-point Zen-format student pass its teacher when it continues with seven-piece targets? |
-| Pruning network | Can one pass per board, scoring every placement of all seven next pieces, cut the generator's search time several times over without losing score? |
+| Pruning network | Done one piece ahead: about 4 times faster, no measurable loss. Two pieces ahead is next. |
+| Adaptive search | One effort dial, the price of time in points per µs, with effort varying by position. Does its score-against-compute curve sit above the fixed settings? |
+| Distil search | How much of what search adds can greedy play absorb, if a network is fitted to search values? |
 | Strength for compute | With the same search and equal time per move, do small Zen networks catch the generator network? |
 | Seven-piece targets | Does a long phase of targets averaged over all seven next pieces lift small Zen networks well past 22,000, and where do they level off? |
 | Network shape | Does a network that knows rows and columns beat the band-pooled one in self-play? Do deeper ones: more conv layers, 4×4 filters, no bands, an extra dense layer? The comparison that counts gives every shape seven-piece targets for equal time, since ordinary targets may hold them all back. Shapes are also screened cheaply on fitted values first, and the best for their cost go to self-play. |

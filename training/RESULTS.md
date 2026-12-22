@@ -183,6 +183,17 @@ At the same share of Tetrises, the new rule may lengthen life a little: at 26%, 
 
 With nothing to earn from them, triples fall from 13% to 7% of lines at that share, and singles and doubles take their place.
 
+**Looking ahead on risky boards multiplies all of them.** The same networks and the same 40 million pieces. When the best landing's log risk is above -10, the three best are judged again one piece ahead (`SEARCH=3:ABOVE=-10`).
+
+| V | Deaths, greedy → look-ahead | Tetrises per life | 95% interval | Pieces per life | 95% interval | Lines as Tetrises | µs a piece |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 15,000 | 234 → 24 | 66,935 | 44,985–104,468 | 1,667,000 | 1,120,000–2,601,000 | 40% | 13.4 → 51.9 |
+| 50,000 | 123 → 11 | 117,506 | 65,672–235,390 | 3,636,000 | 2,032,000–7,284,000 | 32% | 11.6 → 18.1 |
+| 150,000 | 63 → 3 | 347,239 | 118,819–1,683,793 | 13,333,000 | 4,562,000–64,655,000 | 26% | 10.9 → 15.2 |
+| 500,000 | 20 → 5 | 87,523 | 37,505–269,553 | 8,000,000 | 3,428,000–24,638,000 | 11% | 10.9 → 13.1 |
+
+The best, V = 150,000, makes about 20 times as many Tetrises per life as it does greedy, for 1.4 times the computing, and lives about as long as the greedy pure survivors (13 million). It gives up no Tetrises for it. That row has only 3 deaths and is the best of four, so it needs fresh pieces before the number is trusted.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here

@@ -8,11 +8,14 @@ built with DECAY=n, and adds n updates to a copy of the state at UPDATES. Withou
 that train saves at UPDATES is raced as it is, which suits AVERAGE=n builds. The same arm and seed with
 more UPDATES continues the longest finished one. The same command again resumes after an interruption,
 exactly, losing at most a chunk (CHUNK updates, default 200). Races are blocks 0-31, in races.csv.
+STEER=2400 puts every run's well on the right: at that update a run that has settled on the left is mirrored, and one
+that has settled on neither side is asked again every 400 updates (mirror_state.py --if-left, for the usual shape of
+16 filters, 24, 16 and 64). steer.txt in the run's folder says what was done. Runs already past it are left alone.
 """
 import fcntl,json,os,shutil,subprocess,sys,threading,time
 from pathlib import Path
 root=Path(sys.argv[1]).resolve();workers=int(sys.argv[2]) if len(sys.argv)>2 else os.cpu_count()
-chunk=int(os.environ.get('CHUNK',200));lock=threading.Lock();taken=set()
+chunk=int(os.environ.get('CHUNK',200));steering=int(os.environ.get('STEER',0));lock=threading.Lock();taken=set()
 guard=open(root/'lock','w');fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB) # one driver at a time
 def say(*a):print(time.strftime('%H:%M:%S',time.gmtime()),*a,flush=True)
 def last(d):
@@ -20,18 +23,29 @@ def last(d):
 def keep(d,name): # a complete copy of the state, or none
     tmp=d/(name+'.tmp');shutil.rmtree(tmp,ignore_errors=True);tmp.mkdir()
     model=f"model-{name[5:]}.bin"
-    for f in ('state.bin','training.csv',model):shutil.copyfile(d/f,tmp/f)
+    for f in ('state.bin','training.csv',model,'steer.txt'):
+        if f!='steer.txt' or (d/f).exists():shutil.copyfile(d/f,tmp/f)
     os.sync();tmp.rename(d/name)
+def steer(d,done): # called before the save, so that a save holds either both the state and its note or neither
+    note=d/'steer.txt'
+    if not steering or done<steering or (done-steering)%400 or (done>steering and not note.exists()):return
+    if note.exists() and note.read_text().split()[1]!='waiting':return
+    p=subprocess.run([sys.executable,Path(__file__).parent/'mirror_state.py',d/'state.bin',d/'state.new','16','24','16','64','--if-left'],capture_output=True,text=True)
+    if p.returncode==3:did='waiting'
+    elif p.returncode:raise RuntimeError(p.stdout+p.stderr)
+    else:(d/'state.new').rename(d/'state.bin');did=p.stdout.split('\n')[1]
+    note.write_text(f'{done} {did}\n');say(d,'steered at',done,p.stdout.replace('\n','; '))
 def advance(d,program,seed,end,stop): # train the run in d to update stop, of end in total
     saves=sorted(int(p.name[5:]) for p in d.glob('save-*') if p.suffix!='.tmp');done=0
     if saves:
         done=saves[-1]
+        (d/'steer.txt').unlink(missing_ok=True)
         for f in (d/f'save-{done}').iterdir():shutil.copyfile(f,d/f.name)
     while done<stop:
         to=min(done+chunk,stop)
         args=['--resume','state.bin'] if done else [seed]
         subprocess.run([program,*args,str(end)],cwd=d,env={**os.environ,'TRAIN_STOP':str(to)},stdout=subprocess.DEVNULL,check=True)
-        keep(d,f'save-{to}')
+        steer(d,to);keep(d,f'save-{to}')
         if done:shutil.rmtree(d/f'save-{done}')
         done=to
 def run(arm,seed,updates):

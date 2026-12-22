@@ -76,6 +76,10 @@ $(BUILD)/sweep: src/eval.c FORCE | $(BUILD)
 $(BUILD)/live: src/live.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+# Why survivors die, and where their risky boards come from. Needs CFLAGS with LONG_CYCLE=1 and the network's START.
+$(BUILD)/doom: src/doom.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

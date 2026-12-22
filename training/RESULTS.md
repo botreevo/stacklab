@@ -227,6 +227,17 @@ Sixteen greedy players that live 170,000 to 14 million pieces, six of them small
 
 **Written down in advance:** the larger survivor `survive-rc-bank-1`, greedy, lives 1.76 billion pieces (1.39–2.23 billion), from 3 million pieces of play. A billion pieces of direct play should then show no deaths 57% of the time.
 
+Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
+
+| Player | Estimated life, pieces | 95% interval |
+|---|---:|---:|
+| `rc-short-2000` | 12.6M | 11.4–14.0M |
+| `rc-short-2800` | 18.1M | 16.9–19.3M |
+| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M |
+| `rc-3900-2` | 55M | 49–62M |
+
+The two rc-3900 players aren't blind: earlier `raredeaths.py` estimates, 58 and 64 million, had been seen.
+
 Programs: [`regions.c`](src/regions.c), [`regions.py`](tools/regions.py), [`regions_check.py`](tools/regions_check.py).
 
 ```sh
@@ -718,9 +729,30 @@ The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.
 
-**Teacher.** Five ways to combine four networks are raced first, greedy, blocks 0–7: the plain average; each network's larger value over a board and its mirror image, then the average; the average with every network turned to the same well side; and the second with each network calibrated to real points, then averaged or the largest taken. The best on the one-hour cohort becomes its teacher.
+### Which way of combining plays best
 
-Chosen at 14:49 UTC: each network's larger value over both orientations, then the average. Calibrating first was level with it (+0.05 ± 0.17 after 1,536 of 2,048 races), and it's the simpler of the two.
+**Four networks combined play 1.9 points of max better than their average member, without search, if each may look at a board either way round. A plain average loses 0.7 to 2.2,** because one of the four keeps its well on the other side. The four-hour cohort's teacher scores 68.5%, against 67.9% for its best member and 67.5% for the best student on the same races.
+
+Greedy, blocks 0–7, 2,048 paired races each. The cohorts are the same four seeds after about one hour (8,200–8,600 updates) and about four (27,800). ± is race luck only; there is one cohort of each age.
+
+| Four networks combined by | One hour, of max | over the mean member | Topped out | Four hours, of max | over the mean member | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Mean member, alone | 65.2% | | 14.1% | 66.7% | | 15.4% |
+| Plain average | 64.6% | −0.65 ± 0.23 | 12.2% | 64.5% | −2.23 ± 0.23 | 16.5% |
+| **Each one's larger value of a board and its mirror image, then the average** | **67.1%** | +1.86 ± 0.22 | 11.5% | 68.5% | +1.79 ± 0.23 | 10.9% |
+| Left-well networks mirrored, then the average | 66.7% | +1.44 ± 0.23 | 12.2% | **68.6%** | +1.84 ± 0.22 | 12.1% |
+| Larger value, calibrated, then the average | 67.1% | +1.82 ± 0.22 | 10.0% | 68.5% | +1.74 ± 0.23 | 10.3% |
+| Larger value, calibrated, then the largest | 66.3% | +1.05 ± 0.24 | 10.0% | 68.0% | +1.22 ± 0.23 | 11.3% |
+
+- **One network on the other side is enough to spoil a plain average.** Three keep the well left, one right.
+- **Turning them all the same way does about as well for half the time.** It trails by 0.41 ± 0.22 at one hour and leads by 0.04 ± 0.19 at four.
+- **Calibrating changes nothing** (−0.04 ± 0.14 and −0.06 ± 0.13). The networks are close to right already: against the points really scored by the combined player, their slopes are 0.92 to 1.00. They expect up to 825 points too few early in a race, partly because the combined player is better than they are.
+- **Taking the largest is worse than averaging,** by 0.81 ± 0.28 and 0.58 ± 0.28, as expected: it follows whichever network is most hopeful.
+- [Every race](results/cohort/teachers.csv), [calibration](results/cohort/calibration.log), [`src/cohort.c`](src/cohort.c), [`tools/cohort.py`](tools/cohort.py). The ways to combine are flags in [`src/eval.c`](src/eval.c).
+
+### One round from the one-hour cohort: running
+
+The teacher was chosen at 14:49 UTC: each network's larger value over both orientations, then the average. Calibrating first was level with it, and it's the simpler of the two.
 
 **Fair test, fixed on 22 December before the teacher was chosen or any copy trained:**
 
@@ -1943,6 +1975,27 @@ Scores in % of max. The differences are in points of max, with the two seeds (64
 - **Scores between [measured settings](results/size/search.csv) are interpolated** on the logarithm of time.
 - **Each network has a pruner that keeps the same well side:** `models/pruner/five-642556484-8200-medium.net` for the right-well ones (second seed of the 13,342, first of the 115,670), `student-medium.net` for the rest. With the wrong side the 13,342 lost 1,105 ± 130 raw points; with the right one, pruned best 3 matches unpruned (−6 ± 106).
 - Every setting uses `PRUNE=99,.8` and up to three pieces ahead, with an effort table fitted to one seed of each size. Times are medians of three with `FAST=1`, the three sizes side by side on a busy machine; .5 and .002 were timed earlier. Expect 5–10% error in any one. [Races](results/size/search-races.csv).
+
+### The shape for 4,000 weights
+
+**Rows and columns, 4/8/4/16, is the best of six shapes tried, though one seed in six learned badly.** Five of its six seeds score 59.5–62.0% of max after 10,000 updates; five-row bands reach 57.8–58.4% and need 40,000 updates to pass 60%. It also takes about half the bands' time per move. From random weights, 340 pieces without search, blocks 0–31 (8,192 races a network). Race luck is ± 0.14–0.18. [Summary](results/size4000/summary.csv).
+
+| Shape | Weights used | Time per move, against rows and columns | 10,000 updates, % of max | 40,000 updates |
+|---|---:|---:|---|---|
+| **Rows and columns 4/8/4/16**, rate .0015 | 4,161 | 1 | L 62.0, L 61.8, R 60.8, L 60.1, L 59.5, R 49.4 | L 63.3, L 62.5, L 61.3, R 57.5 |
+| the same, rate .0005 | 4,161 | 1 | R 57.4, neither 44.6 | |
+| Bands of 5 rows, 28 filters | 3,892 | 2.0 | R 58.4, R 57.8 | R 60.9, R 60.1 |
+| Bands of 2 rows, 18 filters | | | R 57.4, R 55.0 | |
+| `COLUMNS=4`, 75 filters | | 0.5 | L 57.6, L 57.1 | running |
+| `COLUMNS=2`, 125 filters | | | 53.8, 51.4 | |
+| `COLUMNS=3`, 235 filters | | | 55.0, 32.5 | |
+
+- **L and R are the side the well settled on.** At 51,898 weights a right well is [worth 0.91 points](#a-right-well-causes-a-higher-score). So the bands had the better side, and most of the rows-and-columns seeds the worse.
+- **The 40,000 column flatters rows and columns.** Seeds 642556484 and 1103189712 were fixed beforehand; the two best came from extra seeds, continued because they looked good. On the two fixed seeds alone the bands lead, 60.5 against 59.4, because of the weak seed. The other two extra seeds and two more band seeds are being trained so that all of them count.
+- **The weak seed is recovering slowly,** 49.4 to 57.5, and still improving. Its cause isn't known. At .0005 the same seed never settled its well on either side.
+- `COLUMNS=4` is 0.8 points behind the bands at 10,000 updates on the worse side, so those two are undecided.
+- Everything uses a running average (`AVERAGE=1000`) instead of a decayed finish. The rate was tuned only for rows and columns, and only at two values. `COLUMNS=2` and `3` hold about 5,900 and 7,500 weights in the file, about 4,000 of them used.
+- Still to come: two fresh seeds steered to a right well at 2,400 updates.
 
 ### Strength against number of weights
 

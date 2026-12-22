@@ -68,8 +68,12 @@ endif
 
 # Positions for tools/adaptive.py. ADAPTIVE=1 PRUNER=1 SEARCH=1 REPLIES=3 in CFLAGS builds a race that uses the fit.
 $(BUILD)/searchrecord: src/searchrecord.c FORCE | $(BUILD)
+ifdef GENERATOR
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+else
+	$(CC) $(FLAGS) $< -lm -o $@
+endif
 
 # The same check for the generator network: make depths GENERATOR=<checkout> NETWORK=<weights>
 depths: FORCE | $(BUILD)
@@ -79,8 +83,12 @@ depths: FORCE | $(BUILD)
 
 # Pruning network: training records, and held-out quality and speed. PRUNER=1 in CFLAGS lets race use one.
 $(BUILD)/prunedata: src/prunedata.c FORCE | $(BUILD)
+ifdef GENERATOR
 	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
 	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+else
+	$(CC) $(FLAGS) $< -lm -o $@
+endif
 $(BUILD)/prunescreen: src/prunescreen.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

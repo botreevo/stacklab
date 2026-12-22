@@ -1122,12 +1122,12 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 **The student continued at horizon 500 (seed 2) scores 67.30 ± 0.52% of the maximum over 10,000 pieces, 4.75 ± 0.86 points more than the student with the same search.** Four players and two paired tests were [fixed beforehand](PLAN.md), then played once: 1,024 races each from empty, blocks 132–135, the same pieces for all, adaptive search two ahead at .01, pruned.
 
-| player | plans ahead | % of max | Tetris rate | topped out | µs a move † |
+| player | plans ahead, pieces | % of max | Tetris rate | topped out | µs a move † |
 |---|---:|---:|---:|---:|---:|
 | Student continued at horizon 500, seed 2 | 500 | **67.30 ± 0.52** | 68.6% | 21.5% | 517 |
 | Best 340-piece player (from scratch, slow average) | 340 | 64.75 ± 0.64 | 70.6% | 32.6% | 706 |
 | Student | 340 | 62.55 ± 0.70 | 70.0% | 33.2% | 484 |
-| 27K network | 340 | 62.17 ± 0.69 | 69.5% | 32.9% | 687 |
+| 27K network | 130 lines, about 325 | 62.17 ± 0.69 | 69.5% | 32.9% | 687 |
 
 † Timed three at a time on a busy machine, so compare them only with each other, and roughly.
 

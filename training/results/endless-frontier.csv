@@ -16,7 +16,7 @@ tetris-only V 50k + risky,small bands,tetrises,3 landings above -10,40000000,11,
 tetris-only V 150k + risky,small bands,tetrises,3 landings above -10,40000000,3,13333333,4562422,64654602,26.04,347239,45.711,1,development
 tetris-only V 150k + risky,small bands,tetrises,3 landings above -10,100000000,24,4166667,2800328,6503112,26.0,108352,45.673,1,confirmed on 100M
 tetris-only V 500k + risky,small bands,tetrises,3 landings above -10,40000000,5,8000000,3428082,24638334,10.94,87523,30.714,1,development
-points price 1e7,rows and columns,points,none,20000000,40,500000,367000,700000,50,25000,70.6,1,development
+points price 1e7,rows and columns,points,none,40000000,66,606061,476371,783632,50.54,30631,70.576,1,40M fresh pieces (streams 1-8)
 points price 3e7,rows and columns,points,none,40000000,38,1052632,766901,1487483,47.20,49682,67.274,1,40M fresh pieces (streams 1-8)
 survivor seed 1,small bands,survival,none,100000000,7,14285714,6900000,36000000,0.03,400,17.8,1,100M fresh pieces
 survivor seed 2,small bands,survival,none,100000000,7,14285714,6900000,36000000,0.02,300,17.8,1,100M fresh pieces

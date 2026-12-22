@@ -288,12 +288,14 @@ The three by risk agree. The first height set came out about 2 standard errors h
 
 Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
 
-| Player | Estimated life, pieces | 95% interval |
-|---|---:|---:|
-| `rc-short-2000` | 12.6M | 11.4–14.0M |
-| `rc-short-2800` | 18.1M | 16.9–19.3M |
-| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M |
-| `rc-3900-2` | 55M | 49–62M |
+| Player | Estimated life, pieces | 95% interval | Direct life | Deaths, expected and seen |
+|---|---:|---:|---:|---:|
+| `rc-short-2000` | 12.6M | 11.4–14.0M | 20.0M (8.6–61.6M) | 7.9, 5 |
+| `rc-short-2800` | 18.1M | 16.9–19.3M | 25.0M (9.8–91.8M) | 5.5, 4 |
+| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M | running | |
+| `rc-3900-2` | 55M | 49–62M | running | |
+
+The short pair's [direct play](results/survival-rc-short.csv), 100 million pieces each, came after the estimates: 9 deaths where 13.4 were expected (p = 0.14). That agrees, but so few deaths would also allow lives twice as long.
 
 The two rc-3900 players aren't blind: earlier `raredeaths.py` estimates, 58 and 64 million, had been seen.
 

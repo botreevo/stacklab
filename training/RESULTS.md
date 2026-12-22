@@ -837,9 +837,21 @@ A network that scores every placement of all seven pieces in one pass over a boa
 
 `SEARCH=K` revalues the K best placements over all seven next pieces, which takes about 23 evaluations a piece. The pruning network ([`src/pruner.h`](src/pruner.h)) runs once on each of those K boards, and only the replies it favours are valued. It has the generator network's trunk with a 128-wide dense layer and one output for each orientation, left edge and drop-or-tuck, 150,000 parameters in all.
 
-**Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
+**Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is fitted to run 1's values.
 
-**Check it before using it with another network.** `prunescreen` shows trouble in a minute, without races: on held-out boards of a network with [five times the arithmetic](#five-times-the-arithmetic-from-random-weights), this shape of pruner fitted to today's network loses the best reply 22% of the time at 80%, against 5% for one fitted to its own values. In races the borrowed one costs that network 1,268 ± 193 points and its own 174 ± 163 (best 3, 512 races). Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,240 ± 198 points with best 3 to 80%, over 512 paired races, and still 444 ± 184 to 95%. The other seed of that shape loses nothing measurable (+8 ± 170 to 80%).
+**A pruner suits networks that keep their well on the same side.** Networks trained from random weights settle on a left or a right well, and a pruner fitted to one side fails on the other. Best replies lost at 80%, on held-out boards:
+
+| network | its well | today's pruner (left) | today's, boards mirrored | the 5x network's pruner (right) |
+|---|---|---:|---:|---:|
+| [five times the arithmetic](#five-times-the-arithmetic-from-random-weights) | right | 22.1% | 8.3% | 5.1% (its own) |
+| [extra convolution](#an-extra-convolution-from-random-weights), seed 3791790949 | right | 23.7% | 8.4% | 6.2% |
+| extra convolution, seed 642556484 | left | 5.8% | 21.0% | 22.8% |
+| today's, seed 642556484 | left | 4.9% (its own) | 19.1% | 21.1% |
+
+- **The side matters far more than the shape.** The 5x network's pruner suits a right-well network of another shape without refitting. An earlier version of this section blamed the shape.
+- **In races**, a pruner for the wrong side costs the 5x network 1,268 ± 193 points, against 174 ± 163 for its own (best 3, 512 races). It costs the right-well extra-convolution seed 1,240 ± 198, and still 444 ± 184 when keeping 95%. The left-well seed loses nothing measurable (+8 ± 170), nor did four other networks checked.
+- **Before borrowing one,** run `prunescreen` for every seed. If the side differs, flip the network with [`mirror_model.py`](tools/mirror_model.py) or fit a pruner to it. I haven't raced a flipped network here.
+- [Every combination](results/pruner-well-side.csv). [`mirrorboards.c`](src/mirrorboards.c) flips the held-out boards.
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
 
@@ -1579,7 +1591,7 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 
 - **Level at the same search,** +48 ± 128 over the two seeds, for three times the time. The seeds disagree: −426 ± 191 and +522 ± 182.
 - **The simple network has better uses for that time.** With adaptive search two ahead it scores [about 29,500](#search-on-the-one-phase-from-scratch-networks), on other development blocks, and the same shape takes about 0.5 ms for that.
-- **Pruned scores mislead here.** Run 1's pruner costs the second deeper seed [1,240 points](#pruning-the-searchs-replies), so a pruner of its own would be needed for a fair pruned comparison. Even without that loss, it would have to make up 2.5–3 times the time.
+- **Pruned scores mislead here.** Run 1's pruner costs the second deeper seed [1,240 points](#pruning-the-searchs-replies), because that seed's well is on the other side. A fair pruned comparison would need a right-well pruner. Even without that loss, it would have to make up 2.5–3 times the time.
 - Times are from a slow spell, with both networks alternating on each core. [Every race](results/deep/search-races.csv), pruned ones and wider searches included, and [times](results/deep/search-times.csv).
 
 ### Network size in the row-and-column shape
@@ -1668,7 +1680,7 @@ Five times minus today's, points of max, paired by race:
 - **Cost:** 6.75 µs an evaluation against 1.52, and about 138 µs for the first look at a new board against 23, so 5.3–5.6 times in a two-ahead search. If the first look cost no more, in evaluations, than today's, it would save about 16% of its time, worth about 0.1 points of max.
 - **Tetris rate** 71.8% and 72.7% at the two points, against 72.0% and 72.5% for the 4-hour network.
 - **Times** come from 16 rounds of short turns on all four cores, the same races for every player: the larger network took 0.95 of the 4-hour network's time at the short point and 1.02 at the long one (each ± about 7%). Prices were set from time alone. The ms are converted from evaluation counts to this machine's faster state; it ran about 1.5 times slower here.
-- It uses [its own pruner](models/pruner/five-642556484-8200-medium.net), since today's costs it 3.1 points of max, and [its own table](models/adaptive/five-642556484-8200-three-ahead.txt), whose third level is the generator's rescaled. Its own pruner may still cost it a little (−174 ± 163 points against unpruned best 3).
+- It uses [its own pruner](models/pruner/five-642556484-8200-medium.net), since today's costs it 3.1 points of max ([its well is on the other side](#pruning-the-searchs-replies)), and [its own table](models/adaptive/five-642556484-8200-three-ahead.txt), whose third level is the generator's rescaled. Its own pruner may still cost it a little (−174 ± 163 points against unpruned best 3).
 - One training seed a shape, and ± is race luck only. [Summary](results/five/search.csv), [every race](results/five/search-races.csv).
 
 ## Tuning the from-scratch recipe

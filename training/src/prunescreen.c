@@ -6,6 +6,7 @@ typedef struct {uint16_t rows[20],lines,left;_Float16 g[380];} Rec;
 static void columns(const Rec *d,uint32_t *c){memset(c,0,40);for(int j=0;j<10;j++)for(int y=0;y<20;y++)c[j]|=(uint32_t)(d->rows[y]>>(9-j)&1)<<(19-y);}
 static void one(const Rec *d,float *z){uint32_t c[10];columns(d,c);prunerPass(c,d->rows,d->lines,z);}
 static int cmp(const void *a,const void *b){float x=*(float*)a,y=*(float*)b;return (x>y)-(x<y);}
+static long gone,all;
 int main(int c,char **v){
  initTables();if(!prunerLoad(v[1]))return 1;
  FILE *f=fopen(v[2],"rb");Rec *d=malloc(sizeof(Rec)*60000);int n=fread(d,sizeof(Rec),60000,f);
@@ -22,7 +23,7 @@ int main(int c,char **v){
   for(int p=0;p<7;p++){
    int g[MAXC],row[MAXC],col[MAXC],h[10],o[MAXC],k=placements(&b,p,g,row,col,h);if(!k)continue;
    float y[MAXC],e[MAXC];int tet=0;
-   for(int j=0;j<k;j++){int s=landing(h,p,g[j],row[j],col[j]);y[j]=z[i][s];e[j]=d[i].g[s];if(e[j]<0)abort();
+   for(int j=0;j<k;j++){int s=landing(h,p,g[j],row[j],col[j]);y[j]=z[i][s];e[j]=d[i].g[s];if(e[j]<0){gone++;j--;k--;memmove(g+j+1,g+j+2,4*(k-j-1));memmove(row+j+1,row+j+2,4*(k-j-1));memmove(col+j+1,col+j+2,4*(k-j-1));continue;}all++;
     if(e[j]==0&&after(&b,g[j],row[j],col[j]).score==1200)tet=1;}
    tets+=tet;
    for(int q=0;q<Q;q++){int m=prunerKeep(y,k,rule[q].k,rule[q].m,o);float x=INFINITY;for(int j=0;j<m;j++)if(e[o[j]]<x)x=e[o[j]];
@@ -30,6 +31,7 @@ int main(int c,char **v){
    cases++;
   }
  }
+ printf("skipped %ld of %ld\n",gone,all+gone);
  printf("rule,kept,best_lost_pct,mean_regret,p99_regret,tetrises_missed_of_%d\n",tets);
  for(int q=0;q<Q;q++){double s=0;for(int i=0;i<cases;i++)s+=r[q][i];qsort(r[q],cases,4,cmp);
   printf("top %d mass %.3f,%.2f,%.2f,%.1f,%.0f,%ld\n",rule[q].k,rule[q].m,(double)kept[q]/cases,100.*lost[q]/cases,s/cases,r[q][(int)(cases*.99)],missed[q]);}

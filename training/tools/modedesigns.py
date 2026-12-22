@@ -11,7 +11,7 @@ GAMES, PIECES, WORKERS = (int(x) for x in (sys.argv[4:] + ['100', '1500000', '2'
 M = Path('models'); z = lambda e: ('zen100', M / 'zen-countdown-100.bin', {'LAPSE': e}); rc = lambda p, e='0': ('bothrc', M / f'both-rc-{p}.bin', {'PRICE': p, 'LAPSE': e})
 near = lambda p, how='near': (p[0], p[1], {**p[2], 'MISTAKE': how}) # see MISTAKE in mode.c
 PLAYERS = {'points 100, 3% slips': z('.03'), 'points 100, 1% slips': z('.01'), 'points 100': z('0'), 'points 500': ('zen500', M / 'zen-countdown-500.bin', {}),
-  'price 1e7, 4% slips': rc('1e7', '.04'), 'price 1e7, 3% slips': rc('1e7', '.03'), 'price 1e7, 1% slips': rc('1e7', '.01'), 'price 3e7': rc('3e7'),
+  'price 1e7, 5% slips': rc('1e7', '.05'), 'price 1e7, 4% slips': rc('1e7', '.04'), 'price 1e7, 3% slips': rc('1e7', '.03'), 'price 1e7, 1% slips': rc('1e7', '.01'), 'price 3e7': rc('3e7'),
   'BCTS, 1% slips': ('hand', '1', {'LAPSE': '.01'}), 'points 100, 3% near misses': near(z('.03')), 'price 1e7, 3% near misses': near(rc('1e7', '.03')),
   'price 1e7, 10% lesser choices': near(rc('1e7', '.1'), 'lesser'), 'price 1e7, 0.1% slips': rc('1e7', '.001'), 'price 1e7, 0.05% slips': rc('1e7', '.0005'), 'price 1e7, 0.02% slips': rc('1e7', '.0002'), 'price 1e8': rc('1e8'), 'Tetrises 500000': ('tetrisrc', M / 'tetris-rc-next-500000-1.bin', {'PRICE': '6e8'}), 'Tetrises 15000': ('tetrisband', M / 'tetris-15000-1.bin', {'PRICE': '1.8e7'}), 'Tetrises 50000': ('tetrisband', M / 'tetris-50000-1.bin', {'PRICE': '6e7'}),
   'Tetrises 150000': ('tetrisband', M / 'tetris-150000-1.bin', {'PRICE': '1.8e8'})}

@@ -135,6 +135,15 @@ distil-average: | $(BUILD)
 	$(CC) $(FLAGS) -c $(WITHGEN)/value.c -o $(BUILD)/value.o
 	$(CC) $(filter-out -DWIDTH=% -DDELTA=% -DROWF=% -DCOLF=% -DHID=%,$(FLAGS)) -DWIDTH=16 -DDELTA=2 -DWITHGEN=1 -c fitted/teacher_average.c -o $(BUILD)/teacher.o
 	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 -DAVERAGE=1 fitted/distil_zen.c $(BUILD)/teacher.o $(BUILD)/value.o -lm -o $(BUILD)/distil-average
+	$(CC) $(filter-out -DDELTA=%,$(FLAGS)) -DDELTA=0 -DAVERAGE=1 fitted/frozen.c $(BUILD)/teacher.o $(BUILD)/value.o -lm -o $(BUILD)/frozen
+
+# Freeze decisions for fitting, valued by the average (needs WITHGEN) or by search: see fitted/freeze.c.
+# make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS=-DFAST=1 WITHGEN=<turbostack-gen checkout> freeze
+.PHONY: freeze
+freeze: | $(BUILD)
+	$(CC) $(FLAGS) -c $(WITHGEN)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DWITHGEN=1 fitted/freeze.c $(BUILD)/value.o -lm -o $(BUILD)/freeze-average
+	$(CC) $(FLAGS) -DPRUNER=1 -DSEARCH=3 -DREPLIES=3 fitted/freeze.c -lm -o $(BUILD)/freeze-search
 
 # Fit students to turbostack-gen's network. GENERATOR=<turbostack-gen checkout>
 FIT = -std=gnu11 -O3 -march=$(ARCH) -ffast-math -fno-finite-math-only -fopenmp $(CFLAGS)

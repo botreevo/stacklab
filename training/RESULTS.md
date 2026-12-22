@@ -544,12 +544,13 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 | Separate, 3,900 updates, log loss, no bank | 1.5M | 35.0% | 0.52M | 1.8M (1.6–2.2M) | 53M |
 | Dial network, seeds 1 / 2 | 500k | 34.8 / 35.7% | 0.59 / 0.48M | **2.1 / 1.7M** | 59 / 48M |
 | Separate, seeds 1 / 2 | 500k | 36.5 / 36.6% | 0.37 / 0.48M | 1.6 / 1.6M | 44 / 44M |
+| Separate, log loss | 500k | 40.2% | 0.25M | 1.0M (0.87–1.16M) | 25M |
 | Dial network, seeds 1 / 2 | 150k | 40.4 / 41.2% | 0.29 / 0.26M | 1.2 / 1.2M | 30 / 29M |
 
 - **Search multiplies Tetrises a life by 3 to 7,** most at the highest prices.
 - **The mean loss and bank aren't a clear win over the log loss.** At 1.5M and equal training they make 1.12 and 1.44 times as many with search, but at 30–31% against 35%, so it could be a move along the same trade-off. The log loss has one seed.
 - **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
-- **One rival near 40% has been played directly:** the [log-loss network at 500,000](#only-tetrises-score), at 1.8M (0.94–3.9M) with search from 9 deaths. Its older estimate was 1.1M, so it can't be ranked against these until it's estimated at the same settings.
+- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance, so the estimates may run low.
 - **The 3.3M given above for the log-loss network rested on 8 deaths.** With 203 it is 1.8M.
 - Each stage starts from the network trained at the price below it. [Every estimate](results/tetris-high-prices.csv).
 

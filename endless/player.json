@@ -1,81 +1,110 @@
 {
  "judge": "judge.bin",
- "players": [
+ "id": "dial-1",
+ "start": 40,
+ "searchAbove": -10,
+ "searchTop": 3,
+ "networks": [
   {
-   "id": "rows-columns-3e7-look3",
-   "name": "Higher Tetris rate",
    "network": "network.bin",
-   "priceOfDying": 30000000.0,
-   "searchAbove": -10,
-   "searchTop": 3,
-   "onlyTetrises": false,
-   "aim": "It was trained on the normal scores with a high price on dying, so it plays for Tetrises and takes a few more chances.",
-   "measured": {
-    "perGame": 4000000,
-    "low": 2600000,
-    "high": 6500000,
-    "pieces": 80000000,
-    "toppedOut": 20,
-    "tetrisRate": 47.3,
-    "ofMax": 56.2,
-    "tetrisesPerGame": 189303,
-    "tetrisesLow": 122600,
-    "tetrisesHigh": 309900
-   },
-   "withoutSearch": {
-    "perGame": 1050000,
-    "low": 770000,
-    "high": 1490000
-   },
-   "checked": {
-    "pieces": 1000000,
-    "searched": 16499,
-    "trainerPieces": 1000000,
-    "differ": 2,
-    "dial": 0.5,
-    "dialPieces": 200000,
-    "dealtPieces": 200000,
-    "dealtDiffer": 20
-   },
-   "marks": []
-  },
-  {
-   "id": "only-tetrises-6e8-look3",
-   "name": "Longer games",
-   "network": "network-lasting.bin",
-   "priceOfDying": 600000000.0,
-   "searchAbove": -10,
-   "searchTop": 3,
-   "onlyTetrises": true,
-   "aim": "It was trained in a game where only Tetrises score, and where dying costs as much as 500,000 of them. It takes the safe landing more often, so it makes fewer Tetrises but lives long enough to make more of them in a game.",
-   "measured": {
-    "perGame": 44444444,
-    "low": 23412619,
-    "high": 97196534,
-    "pieces": 400000000,
-    "toppedOut": 9,
-    "tetrisRate": 40.2,
-    "ofMax": 49.5,
-    "tetrisesPerGame": 1784482,
-    "tetrisesLow": 940037,
-    "tetrisesHigh": 3902523
-   },
-   "withoutSearch": {
-    "perGame": 11111111,
-    "low": 5853155,
-    "high": 24299133
-   },
-   "checked": {
-    "pieces": 3000000,
-    "searched": 7788,
-    "trainerPieces": 1000000,
-    "differ": 7,
-    "dial": 0.5,
-    "dialPieces": 200000,
-    "dealtPieces": 200000,
-    "dealtDiffer": 28
-   },
-   "marks": []
+   "low": 48000000.0,
+   "high": 14400000000.0,
+   "rates": [
+    15,
+    44
+   ],
+   "prices": [
+    8352864802,
+    7554606952,
+    6887952583,
+    6287698212,
+    5702889253,
+    5134116014,
+    4612893311,
+    4130940275,
+    3697488006,
+    3306902051,
+    2957219554,
+    2644079077,
+    2375777539,
+    2146938832,
+    1900539670,
+    1603425341,
+    1435979843,
+    1283244281,
+    1046164403,
+    850230279,
+    690876519,
+    575553802,
+    481847742,
+    395913368,
+    314920705,
+    250018570,
+    198027165,
+    151486571,
+    110884268,
+    60609452
+   ],
+   "lives": [
+    [
+     18.1,
+     5809000.0,
+     4343000.0,
+     7770000.0,
+     320500000.0
+    ],
+    [
+     29.1,
+     3737000.0,
+     3055000.0,
+     4572000.0,
+     128200000.0
+    ],
+    [
+     35.7,
+     1701000.0,
+     1466000.0,
+     1973000.0,
+     47670000.0
+    ],
+    [
+     41.2,
+     1179000.0,
+     1020000.0,
+     1364000.0,
+     28640000.0
+    ]
+   ]
   }
- ]
+ ],
+ "checked": {
+  "ratePieces": 2000000,
+  "rates": [
+   [
+    15,
+    15.1
+   ],
+   [
+    20,
+    19.7
+   ],
+   [
+    30,
+    30.1
+   ],
+   [
+    40,
+    40.2
+   ],
+   [
+    44,
+    43.9
+   ]
+  ],
+  "pieces": 200000,
+  "dial": 0.5,
+  "trainerPieces": 100000,
+  "differ": 2
+ },
+ "marks": []
 }

@@ -19,7 +19,7 @@ typedef float f4 __attribute__((vector_size(16)));
 typedef float f4u __attribute__((vector_size(16),aligned(4),may_alias)); // the weights aren't all aligned
 typedef int32_t i4 __attribute__((vector_size(16)));
 enum {H=16,R=24,C=16,D=64,F=18*R+10*C+16,Patterns=4096,Ways=256,Ceiling=15,MaxC=256};
-static int worth[5]={0,40,100,300,1200}; // or only the last, for a network trained where only Tetrises score
+static const int worth[5]={0,0,0,0,1200}; // only Tetrises score, as where the network was trained
 
 // ---------------------------------------------------------------- the rules
 // Pieces I O J L S Z T with four turns each, as 4x4 grids read from the top left.
@@ -111,9 +111,19 @@ static void tabulate(void){
  for(int p=0;p<Patterns;p++)for(int j=0;j<H;j++){float z=net.kernel[12][j];for(int i=0;i<12;i++)if(p>>i&1)z+=net.kernel[i][j];filters[p][j]=z>0?z:.05f*z;}
  for(int x=0;x<10;x++)for(int p=0;p<Patterns;p++)for(int i=0;i<H;i++)for(int j=0;j<R;j+=4)*(f4u*)(rowTable[x][p]+j)+=all(filters[p][i])*at(net.rows[x*H+i]+j);
  for(int y=0;y<18;y++)for(int p=0;p<Patterns;p++)for(int i=0;i<H;i++)for(int j=0;j<C;j+=4)*(f4u*)(colTable[y][p]+j)+=all(filters[p][i])*at(net.cols[y*H+i]+j);
- // It was trained with a clock for fixed-length games. Endless play holds that at one setting.
- float clock[16];for(int j=0;j<14;j++)clock[j]=power(-.5*(j-13)*(j-13));clock[14]=clock[15]=1;
- memset(start,0,sizeof start);product(16,clock,net.dense[F-16],start);
+}
+static double logarithm(double x){ // the y at which power(y) is x, for x above 0
+ union {double d;uint64_t i;} u={x};double y=((int)(u.i>>52)-1023)*.6931471805599453;
+ for(int i=0;i<8;i++){double e=power(y);y+=2*(x-e)/(x+e);}
+ return y;
+}
+// The network plays for whatever price it is told dying has. That enters as its place on a log scale from low to high,
+// -1 to 1, and 9 bumps along it.
+static double low,high;
+static void dial(double x){
+ double u=2*logarithm(x/low)/logarithm(high/low)-1;float told[16]={0};told[0]=u;told[15]=1;
+ for(int j=0;j<9;j++){double d=(u-(j-4)/4.)*4;told[1+j]=power(-.5*d*d);}
+ memset(start,0,sizeof start);product(16,told,net.dense[F-16],start);
 }
 static inline int cells(const Board *b,int y){return y==20?4095:2049|b->rows[y]<<1;} // with walls
 static inline int window(const Board *b,int y,int x){return (cells(b,y)>>x&7)|(cells(b,y+1)>>x&7)<<3|(cells(b,y+2)>>x&7)<<6|(cells(b,y+3)>>x&7)<<9;}
@@ -230,12 +240,13 @@ EXPORT(judgeSize) int judgeSize(void){return sizeof judgeNet;}
 // Ranks the seven pieces for the board as it stands, 1 the kindest.
 EXPORT(rankPieces) double *rankPieces(void){rank(&board,ranks);return ranks;}
 EXPORT(room) int room(void){return Room;}
-// Call when the weights are in place, and again after changing them.
-EXPORT(ready) void ready(double priceOfDying,double searchAbove,int searchTop,int onlyTetrises){
- price=priceOfDying;above=searchAbove;keep=searchTop;worth[1]=onlyTetrises?0:40;worth[2]=onlyTetrises?0:100;worth[3]=onlyTetrises?0:300;
+// Call when the weights are in place, and again after changing them. Then setPrice, which can move at any time.
+EXPORT(ready) void ready(double searchAbove,int searchTop,double lowest,double highest){
+ above=searchAbove;keep=searchTop;low=lowest;high=highest;
  for(int s=0;s<28;s++)for(int k=0,n=0;k<16;k++)if(GRIDS[s]>>(15-k)&1){cellY[s][n]=k/4;cellX[s][n++]=k%4;}
  tabulate();tabulateJudge();
 }
+EXPORT(setPrice) void setPrice(double x){price=x;dial(x);} // the price of dying, in points
 EXPORT(resume) void resume(void){ // after writing to state()
  memset(&board,0,sizeof board);
  for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(game.color[i*10+j]){board.rows[i]|=1<<(9-j);board.cols[j]|=1u<<(19-i);}

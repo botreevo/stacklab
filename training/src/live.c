@@ -164,16 +164,7 @@ static int deal(const int *order){
 // A gentler adversary, TILT=s with 0 <= s < 1, blocks nothing. The piece ranked r of seven, 1 the safest for the
 // player and 7 the riskiest, comes with chance (1 + s (r-4)/3) / 7. Pieces of equal risk share theirs equally.
 static int tilting;
-static void tilted(const double *x,double s,double *p){
- for(int i=0;i<7;i++){
-  int below=0,same=0;for(int j=0;j<7;j++){below+=x[j]<x[i];same+=x[j]==x[i];}
-  p[i]=(1+s*(below+(same+1)/2.-4)/3)/7;
- }
-}
-// The piece it deals, given the seven risks.
-static int dealTilted(const double *x,double s,Pieces *rng){
- double p[7],u=uniform(rng);tilted(x,s,p);for(int i=0;i<6;i++)if((u-=p[i])<0)return i;return 6;
-}
+#include "tilt.h"
 // Either adversary at the present strength: the expected risk of the piece dealt, and that piece.
 static double faced(const double *x){
  int order[7];if(!tilting)return filtered(x,order);

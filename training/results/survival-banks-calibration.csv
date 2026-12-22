@@ -1,0 +1,9 @@
+trainer,seed,boards,predicted_near_death,real_near_death,real_over_predicted,over_25_before_real_over_predicted,mean_predicted_ordinary_1M_pieces
+start,1,100,0.1724,0.2267,1.32,2.23,5.32e-07
+start,2,100,0.1738,0.2462,1.42,2.12,1.54e-06
+baseline,1,100,0.1672,0.2245,1.34,2.31,4.00e-07
+baseline,2,100,0.1384,0.2401,1.74,2.47,3.01e-07
+own,1,100,0.2201,0.2326,1.06,1.27,2.40e-06
+own,2,100,0.1892,0.2274,1.20,1.26,2.18e-06
+adversary,1,100,0.2070,0.2327,1.12,1.78,1.55e-06
+adversary,2,100,0.1823,0.2311,1.27,1.57,1.63e-06

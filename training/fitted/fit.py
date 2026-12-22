@@ -54,6 +54,9 @@ class Set:
         s.file = np.concatenate([parts[0]] + [x[16:] for x in parts[1:]]); size = ctypes.c_long(len(s.file)); n = s.c.scan(s.p(s.file), size, None); assert n > 0, 'the file ends inside a decision'
         s.at = np.empty(n, np.int64); s.c.scan(s.p(s.file), size, s.p(s.at)); s.n = n
     p = staticmethod(lambda a: a.ctypes.data_as(ctypes.c_void_p))
+    def cells(s, d, part=100000):
+        """Filled cells before each decision."""
+        return np.concatenate([np.unpackbits(s.file[s.at[d[i:i + part], None] + np.arange(40)], axis=1).sum(1, dtype=np.int32) for i in range(0, len(d), part)])
     def batch(s, d):
         at = s.at[d]; most = int(s.file[at + 43].sum()); z = dict(rows=np.empty((most, 20), np.uint16), left=np.empty(most, np.int16), points=np.empty(most, np.float32),
             value=np.empty(most, np.float32), alive=np.empty(most, np.uint8), which=np.empty(most, np.int32), depth=np.empty(most, np.uint8), game=np.empty(len(d), np.uint32))
@@ -64,11 +67,15 @@ def send(z, device):
     f = lambda k, t: (torch.from_numpy(z[k]).pin_memory().to(device, non_blocking=True) if device != 'cpu' else torch.from_numpy(z[k])).to(t)
     return f('rows', torch.int32), f('left', torch.long), f('points', torch.float32), f('value', torch.float32), f('alive', torch.bool), f('which', torch.long)
 
-def picks(n, size, seed, ordered, first):
-    """Batch after batch of decisions, from batch number first. Every pass takes all of them in a new order."""
+def picks(n, size, seed, ordered, first, easy=0, cells=None):
+    """Batch after batch of decisions, from batch number first. Every pass takes all of them in a new order.
+    With easy, the decisions of that many first batches are taken emptiest board first."""
+    assert easy * size <= n, '--easy needs more decisions than the set has'
     kept = {}
     def order(k):
-        if k not in kept: kept.clear(); kept[k] = np.arange(n) if ordered else np.random.default_rng([seed, k]).permutation(n)
+        if k not in kept:
+            kept.clear(); kept[k] = np.arange(n) if ordered else np.random.default_rng([seed, k]).permutation(n)
+            if easy and k == 0: e = kept[k][:easy * size].copy(); kept[k][:easy * size] = e[np.argsort(cells(e), kind='stable')]
         return kept[k]
     at = first * size
     while True:
@@ -127,13 +134,14 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('set'); p.add_argument('out'); p.add_argument('nets', nargs='*', default=['16/24/16/64:1']); p.add_argument('--held')
     p.add_argument('--steps', type=int, default=20000); p.add_argument('--decisions', type=int, default=64); p.add_argument('--seed', type=int, default=1, help='of the order of the decisions')
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu'); p.add_argument('--compile', action='store_true'); p.add_argument('--every', type=float, default=300, help='seconds between saves')
+    p.add_argument('--ramp', type=int, default=500, help='steps for the learning rate to rise'); p.add_argument('--easy', type=int, default=0, help='take the decisions of this many first steps emptiest board first')
     p.add_argument('--init', help='start every network from these weights'); p.add_argument('--ordered', action='store_true', help='take decisions as stored, to compare with distil_zen'); a = p.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); data = Set(a.set); held = Set(a.held) if a.held else None; nets = []; opts = []; rates = []; names = []
     for name in a.nets:
         shape, seed, rate = (name.split(':') + ['1', '.002'][name.count(':'):])
         net = Net(*map(int, shape.split('/'))); net.load(a.init) if a.init else net.start(int(seed)); nets.append(net.to(a.device)); opts.append(Adam(net)); rates.append(float(rate)); names.append(name.replace('/', '-').replace(':', '_'))
     assert len(set(names)) == len(names), 'the same network twice'
-    same = dict(nets=a.nets, steps=a.steps, decisions=a.decisions, seed=a.seed, count=data.n); done = 0; state = out / 'state.pt'
+    same = dict(nets=a.nets, steps=a.steps, decisions=a.decisions, seed=a.seed, count=data.n, ramp=a.ramp, easy=a.easy); done = 0; state = out / 'state.pt'
     if state.exists():
         z = torch.load(state, map_location=a.device); assert z['same'] == same, 'OUTDIR holds a different run'; done = z['done']
         for net, opt, x in zip(nets, opts, z['nets']):
@@ -141,12 +149,12 @@ if __name__ == '__main__':
     def save():
         torch.save(dict(same=same, done=done, nets=[dict(net=n.state_dict(), m=o.m, v=o.v) for n, o in zip(nets, opts)]), out / 'state.tmp'); os.replace(out / 'state.tmp', state)
     run = [torch.compile(n) if a.compile else n for n in nets]; print(f'{data.n:,} decisions, {a.steps * a.decisions / data.n:.1f} passes, from step {done}', flush=True)
-    start = saved = time.time(); seen = 0; kept = [[] for _ in nets]; source = ahead(data, picks(data.n, a.decisions, a.seed, a.ordered, done))
+    start = saved = time.time(); seen = 0; kept = [[] for _ in nets]; source = ahead(data, picks(data.n, a.decisions, a.seed, a.ordered, done, a.easy, data.cells))
     while done < a.steps:
         z = next(source); b = send(z, a.device); done += 1; seen += len(z['left'])
         for net, f, opt, rate, k in zip(nets, run, opts, rates, kept):
             l, lost = loss(f, b, a.decisions); net.zero_grad(); l.backward(); k.append(lost.mean())
-            opt.step(rate * min(done / 500, 1) * (.02 + .98 * .5 * (1 + math.cos(math.pi * done / a.steps))))
+            opt.step(rate * min(done / a.ramp, 1) * (.02 + .98 * .5 * (1 + math.cos(math.pi * done / a.steps))))
         if done % max(1, a.steps // 20) == 0 or done == a.steps:
             line = dict(step=done, seconds=round(time.time() - start), landings_a_second=round(seen / (time.time() - start)), lost={n: round(float(torch.stack(k).mean()), 3) for n, k in zip(names, kept)})
             if held: line['held_out'] = dict(zip(names, judge(run, held, a.device)))

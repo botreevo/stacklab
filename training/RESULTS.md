@@ -293,6 +293,16 @@ The look-ahead estimate took 14 minutes on one busy core, for an error of 6%. Di
 - The rule makes no clear difference here. The same shape trained on normal scores at 3e7, which is V = 25,000, made about 55,000 with 47% of lines as Tetrises.
 - Only V = 50,000 had a fair chance. All three began from a pure survivor. V = 50,000 took off after about 1,000 updates, 150,000 only after about 3,000, and 500,000 never did.
 
+**Starting from a network that already makes Tetrises.** The same three values, 3,900 more updates each from the V = 50,000 network above (`FROM_BOTH=1`), one seed. **These are estimates** from `tools/raredeaths.py`, with 95% intervals that are a little narrow. Look-ahead is `SEARCH=3:ABOVE=-10`. [Data](results/tetris-rc-rare.csv), networks `models/tetris-rc-next-V-1.bin`.
+
+| V | Lines as Tetrises | Tetrises per life, greedy | Pieces per life | Tetrises per life, look-ahead | Pieces per life |
+|---:|---:|---:|---:|---:|---:|
+| 50,000 | 49% | 70,000 (57,000–85,000) | 1,400,000 | 250,000 (190,000–320,000) | 5,100,000 |
+| 150,000 | 46% | 130,000 (110,000–160,000) | 2,900,000 | 670,000 (480,000–940,000) | 15,000,000 |
+| 500,000 | 40% | 240,000 (180,000–320,000) | 6,000,000 | 1,100,000 (660,000–1,900,000) | 28,000,000 |
+
+Now a higher V gives more Tetrises per life all the way up, for only a few points of Tetris share. The estimator was checked on this shape with the normal-score 3e7 network with look-ahead: 3.4 million pieces per life (2.7–4.4) against 4.0 million (2.6–6.5) in 80 million played. Direct play of V = 500,000 on 100 million fresh pieces decides what stands.
+
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live
 build-live/live train 1 1500      # seed and seconds; writes model-1.bin and checkpoints here
@@ -460,7 +470,7 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 | 640,000, then as many from the first fit's play | 1 | 26,892 ± 79 | 26,980, 26,805 | 64.3% | 8.7% |
 
 - **Own boards add nothing clear:** +39 ± 82 fresh, and +10 ± 87 as a second frozen round. So one set, made once, will do.
-- **Reuse:** eight passes over 160,000 is +126 ± 85 against one pass over 1.28 million, so reuse isn't what limits these fits. 32 passes over 40,000 is −167 ± 86 against eight over 160,000.
+- **Reuse:** eight passes over 160,000 is +125 ± 84 against one pass over 1.28 million, so reuse isn't what limits these fits. 32 passes over 40,000 is −167 ± 86 against eight over 160,000.
 - **One pass over a frozen set still trails fresh boards, by 271 ± 85.** They use equally many decisions of the same kind, each once. What differs is the order: a fresh fit starts on near-empty boards and they fill up as it goes, while a frozen one meets full boards from the first step and is far behind at step 2,000 (51 points lost a decision against 12). Whether an easier start closes the gap is being tested.
 - The errors are over races, for these fits. Other seeds would add to them, and gaps near 100 points here may be luck between fits.
 - **Cost:** the average values a decision in 0.27 ms and 95 bytes, so a million take about 4.5 core-minutes and 95 MB. Search labels take about 4.9 ms and 169 bytes, or 80 core-minutes and 170 MB a million.

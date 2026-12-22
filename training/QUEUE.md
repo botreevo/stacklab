@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 11:06. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
+Updated 22 Dec, 11:16. Scores are a percentage of the maximum possible, as in [PLAN.md](PLAN.md).
 
 ## Running
 
@@ -37,6 +37,7 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | 10 | The game mode: how much does each adversary strength cut the best network's Tetrises, and the best small network's? The first round found that a player's normal lifetime and Tetrises together predict the cut within 1.2–1.4 times. Andrew wants a flat multiplier from the best networks, then people matched to network sizes | Lets a person measure ultra-long survival in one sitting | Turbo10, Turbo4, Turbo13 | Running |
 | 11 | A larger survivor, or a larger player at a high price, trained against an adversary that picks bad pieces at the 10% filter setting (Andrew's idea), beside an equal control from the same start, two seeds each. On the small shape, one seed: about 1.5 times the control's estimated lifetime (1.2–2.0) | Could lengthen endless play at no cost in time per move. A hint so far, since seeds can differ by as much | Turbo14 | Turbo14's billion, about 12:20 |
 | 12 | A larger survivor with the new loss and the near-death bank, two seeds, against the old loss. The new loss brings real deaths to about 1.5 times the predicted number, from more than 4 times | Longer life, and risk numbers good enough to judge pieces by in the game mode | Turbo14 | Item 11 |
+| 13 | The game mode without an adversary: start a player on risky boards saved from their own ordinary games, count how often they recover, and multiply the chances through to a normal lifetime. No multiplier needed. Tested on networks first, with only 2,000 to 5,000 pieces of play, against the adversary's error for the same play | A possible alternative to the adversary; Andrew agreed to considering it | Turbo10 | Its small-network games, about 12:45 |
 
 ## Dropped
 

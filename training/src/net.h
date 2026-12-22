@@ -27,8 +27,13 @@ enum {me=0};
 #ifndef BUMPS // BUMPS=0 tells the network the pieces left as one number, n/CAP, instead of 14 bumps on a log scale beside it
 #define BUMPS 1
 #endif
+#ifndef COLUMNS // COLUMNS=n reads hand-made numbers about the board instead of filters: see columns.h
+#define COLUMNS 0
+#endif
 #if SPATIAL
 #include "spatial.h"
+#elif COLUMNS
+#include "columns.h"
 #else
 #ifndef BANDROWS
 #define BANDROWS 5
@@ -220,10 +225,12 @@ static float probability(const Net *net,const Cache *c){
   return 1.f/(1.f+expf(-logit(net,c)));
 }
 // Apply PARAM to every weight.
-#if SPATIAL
 #define MATRIX(field,n,m) for(int i=0;i<(n);i++)for(int j=0;j<(m);j++)PARAM(field[i][j])
+#if SPATIAL
 #define EACH_PARAM do{MATRIX(kernel,Bits+1,H);for(int l=0;l<DEEP;l++)MATRIX(conv[l],9*H+1,H);MATRIX(rows,10*H+1,R);MATRIX(cols,18*H+1,C);MATRIX(dense,F,D);\
  MATRIX(residual,D+1,D);for(int j=0;j<=D;j++){PARAM(out[j]);PARAM(win[j]);}}while(0)
+#elif COLUMNS
+#define EACH_PARAM do{MATRIX(dense,F,H);for(int j=0;j<H;j++){PARAM(out[j]);PARAM(win[j]);}PARAM(win[H]);}while(0)
 #else
 #define EACH_PARAM do{for(int j=0;j<H;j++){PARAM(out[j]);PARAM(win[j]);\
  for(int i=0;i<F;i++)PARAM(dense[i][j]);for(int i=0;i<10;i++)PARAM(kernel[i][j]);}PARAM(win[H]);}while(0)
@@ -248,7 +255,7 @@ static void step(float *x, float *m, float *v, float d) {
   *x -= learningRate * *m / (sqrtf(*v) + 1e-6f);
 #endif
 }
-#if !SPATIAL
+#if !SPATIAL && !COLUMNS
 // Accumulate gradients by patch before differentiating the shared filters.
 static void kernelGradient(Net *g, const Table *dt) {
   for (int p = 0; p < Patterns; p++)

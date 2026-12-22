@@ -30,6 +30,7 @@ int main(int argc,char**argv){
    if(N!=1000||MINI!=100||TRACE!=.875f||MIRROR)printf(",\"batch\":%d,\"mini\":%d,\"trace\":%g,\"mirror\":%d",N,MINI,TRACE,MIRROR);
    if(Streams!=64||FOLLOW!=.1f)printf(",\"streams\":%d,\"follow\":%g",Streams,(double)(FOLLOW));
    if(AVERAGE)printf(",\"average\":%d",AVERAGE);
+   if(COLUMNS)printf(",\"columns\":%d",COLUMNS);
    if(THREADS>1)printf(",\"threads\":%d",THREADS);
    if(EPOCHS!=3||RESTART||SURVIVAL!=.1f||!BUMPS||PLAINADAM)printf(",\"epochs\":%d,\"restart\":%d,\"survival\":%g,\"bumps\":%d,\"plainadam\":%d",EPOCHS,RESTART,(double)(SURVIVAL),BUMPS,PLAINADAM);
 #if SPATIAL

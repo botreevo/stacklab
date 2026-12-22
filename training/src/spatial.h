@@ -11,6 +11,9 @@
 #ifndef HID
 #define HID 64
 #endif
+#ifndef LEAK
+#define LEAK .05f
+#endif
 #ifndef HEADINIT
 #define HEADINIT .1f
 #endif
@@ -33,8 +36,8 @@ static float logit(const Net *net,const Cache *c){
  for(int j=0;j<D;j++)z+=net->win[j]*c->sum[j];
  return z;
 }
-static float act(float x){return x>0?x:.05f*x;}
-static float deriv(float x){return x>0?1:.05f;}
+static float act(float x){return x>0?x:LEAK*x;}
+static float deriv(float x){return x>0?1:LEAK;}
 // Transposes of the online weights, for the backward pass.
 static struct {float rows[R][10*H],cols[C][18*H],dense[D][F],residual[D][D];} transposed;
 #if DELTA==2
@@ -83,7 +86,7 @@ static inline __attribute__((always_inline)) void mul(int n,int m,int stride,con
 }
 static inline void activate(int n,const float *restrict a,float *restrict z){
 #pragma omp simd
- for(int i=0;i<n;i++)z[i]=a[i]>0?a[i]:.05f*a[i];
+ for(int i=0;i<n;i++)z[i]=a[i]>0?a[i]:LEAK*a[i];
 }
 // Sums before activation, kept so that a nearby board can be valued by its differences.
 typedef struct {Board b;float rows[18*R],cols[10*C],h[D];} Base;
@@ -236,7 +239,7 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
  for(int i=0;i<D;i++)mul(1,D,1,c->h+i,db,g->residual[i]);
  for(int i=0;i<F;i++)mul(1,D,1,c->x+i,dh,g->dense[i]);
  mul(D,F,1,dh,(const float*)(transposed.dense+0),dx);
- for(int i=0;i<Spatial;i++)dx[i]*=c->x[i]>0?1:.05f;
+ for(int i=0;i<Spatial;i++)dx[i]*=c->x[i]>0?1:LEAK;
  for(int i=0;i<18*R;i++)g->rows[10*H][i%R]+=dx[i];
  for(int i=0;i<10*C;i++)g->cols[18*H][i%C]+=dx[18*R+i];
  float cells[18][10*H],columns[10][18*H];look(b,&online,cells,columns);
@@ -263,7 +266,7 @@ static void kernelGradient(Net *g,const Table *dt){
  static float d[Patterns][H];
  for(int p=0;p<Patterns;p++)
 #pragma omp simd
-  for(int j=0;j<H;j++)d[p][j]=dt->t[p][j]*(online.t[p][j]>0?1:.05f);
+  for(int j=0;j<H;j++)d[p][j]=dt->t[p][j]*(online.t[p][j]>0?1:LEAK);
  for(int p=Patterns-1;p>0;p--){
   int i=31-__builtin_clz(p);
 #pragma omp simd

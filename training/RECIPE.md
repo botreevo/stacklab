@@ -9,7 +9,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 2 | Decisions an update | 1,000 | | [500 is worse on both seeds](RESULTS.md#decisions-an-update); 2,000 to be tried |
 | 3 | Clock | every board counts down from 340 pieces and starts again on the same board at 0 | separate 340-piece games | running (`games`) |
 | 4 | Staggered clocks | the 64 clocks start spread over 1–340 | all start at 340 | running, with 3 |
-| 5 | After topping out | copy another live board at random, clock runs on | an empty board | **candidate to drop**: an empty board costs 0.21 ± 0.11, but the seeds disagree (+0.50 and −0.92) |
+| 5 | After topping out | copy another live board at random, clock runs on | an empty board | **tested, stays**: an empty board costs 0.67 ± 0.13, corrected for the well side |
 | 6 | Choosing moves | best points now plus the network's value after, no random moves | | already the simplest |
 | 7 | Who plays | the slow copy of the network (17), not the one being fitted | one network | **tested, stays**, with 17 |
 | | **Targets** | | | |
@@ -20,10 +20,10 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 11 | Passes | three shuffled passes over the 1,000 decisions, then thrown away | one pass | running (`onepass`) |
 | 12 | Boards a step | 100, gradients summed | | being tuned |
 | 13 | Points loss | half the squared error, in thousands of points | | already the simplest |
-| 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **drop it**: leaving it out gains 0.82 ± 0.11, on both seeds |
+| 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **candidate to drop**: removing it costs 0.10 ± 0.18 once the well side is taken off, two more seeds running |
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | running (`plainadam`) |
 | 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
-| 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | **tested, stays**: removing it costs 0.62 ± 0.11 |
+| 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | **tested, stays**: removing it costs 1.07 ± 0.13, corrected for the well side |
 | 18 | Finish | the network kept is a running average over about 1,000 updates (`-DAVERAGE=1000`), only watched while training | stop, and keep the last network | **tested**: beats the decayed finish it replaces, by 0.29 and 0.74 points of max. No finish costs 0.64. With search it leads by 0.56 |
 | 19 | Clipping | none | | already the simplest |
 | 20 | Collapse check | stop after 100 updates of nothing but top-outs, and try another seed | none | no collapse known in this shape |
@@ -33,11 +33,26 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 23 | Rows and columns | 24 numbers a row and 16 a column, weights shared along each axis | rows only | being tested |
 | 24 | Hidden layer | 64 | | size sweep under way |
 | 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **candidate to drop**: removing it costs 0.21 ± 0.11 |
-| 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.25 ± 0.11 |
+| 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.71 ± 0.13, corrected for the well side |
 | 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | running (`plainclock`) |
 | 28 | Starting weights | uniform, scaled by inputs; biases zero; the output small but not zero | | zero is known to fail: every value ties, so every board tops out |
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
+
+## Optional: steer the well to the right
+
+**A right well scores [0.91 ± 0.14 points of max more](RESULTS.md#a-right-well-causes-a-higher-score) than a left one, and chance picks the side.** So look once, at 2,400 updates, and mirror the whole training state if the well has settled on the left. About half of seeds need it, so expect about 0.45 on average, and less spread between seeds.
+
+```bash
+TRAIN_STOP=2400 build/train SEED 8200
+python3 tools/mirror_state.py state.bin state.bin 16 24 16 64 --if-left
+build/train --resume state.bin 8200
+```
+
+- **Known only for the baseline recipe at 8,200 updates**, on four seeds, with the decayed finish. Longer runs, other sizes and play with search are untested.
+- **If it says the well has settled on neither side** (exit status 3, nothing written), train on for 400 updates and ask again. Mirroring earlier is a gamble, because the leading side can still change. If it hasn't settled by half of the run, leave it alone and say so with the result: mirroring has only been tried at 2,400. All 12 runs checked with 64 boards and 1,000 decisions had settled by 1,600 updates; a run with 32 boards took until about 4,000.
+- It works with and without the running average (`-DAVERAGE=n`), which is mirrored too. `make test-mirror` checks the tool.
+- Mirror once only, and report which runs were mirrored.
 
 ## Removing them
 
@@ -77,10 +92,22 @@ Each against the unchanged recipe on the same seed, 8,192 paired greedy races, b
 | no survival output | 1103189712 | 66.6% | +0.88 ± 0.16 | 15.9% | 13.9% |
 | **no survival output** | **mean** | | **+0.82 ± 0.11** | | |
 
+**The well side has to be taken off.** Each network settles on a left or a right well, and [a right one is worth 0.91 ± 0.14](RESULTS.md#a-right-well-causes-a-higher-score) by itself. Both unchanged runs here are left. Taking 0.91 off each right-well run gives:
+
+| Arm | Wells, seed 642556484 then 1103189712 | Raw mean | Corrected, each seed | Corrected mean |
+|---|---|---:|---:|---:|
+| no residual layer | left, left | −0.21 | −0.15, −0.27 | **−0.21 ± 0.11** |
+| plain ReLU | left, right | −1.25 | −1.71, −1.70 | **−1.71 ± 0.13** |
+| empty board after topping out | left, right | −0.21 | −0.92, −0.41 | **−0.67 ± 0.13** |
+| no slow copy | right, left | −0.62 | −1.16, −0.98 | **−1.07 ± 0.13** |
+| no survival output | right, right | +0.82 | −0.16, −0.03 | **−0.10 ± 0.18** |
+
+This correction was chosen on 22 December at about 13:49 UTC, after these results, and was measured on the unchanged recipe only. ± is race luck and the correction's own error, not other luck between seeds. From here on the 0.25 rule applies to the corrected mean. [Sides](results/ablations/removals-sides.csv).
+
 - **The leak earns its place.** Plain ReLU loses clearly on both seeds. Why wasn't tested.
 - **The residual layer is a candidate to drop.** It costs less than the 0.25 cutoff, though both seeds lean the same way. The four-seed test decides.
-- **Starting again on an empty board is a candidate to replace the copied board**, by the rule set beforehand. One seed gained and the other lost almost twice as much, so two seeds say little here. The error above covers races, not seeds. The four-seed test decides. Turbo8 found the same change stops collapses with 16 boards.
-- **The survival output does harm.** Without it both seeds score more, though slightly more games top out. Nothing read it in play, so the likely cause is what its loss does to the shared layers.
+- **Starting again on an empty board is no longer a candidate.** The one seed that gained had also moved to a right well. Corrected, both seeds lose. Turbo8 found the same change stops collapses with 16 boards.
+- **The survival output probably makes no difference.** Without it both seeds score more, but both of those runs settled on a right well and both unchanged ones on a left. A right well alone is worth 0.91. Two more seeds are running.
 - **The slow copy stays.** Both seeds lost, and more games topped out.
 - [Every race](results/ablations/removals-races.csv).
 

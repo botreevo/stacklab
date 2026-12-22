@@ -32,6 +32,8 @@ test: all
 	$(BUILD)/test-train
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -DHARD=16 -UCORRECT -DCORRECT=1 tests/hard.c -lm -o $(BUILD)/test-hard
 	$(BUILD)/test-hard
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UMIRROR -UHARD -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -DSPREAD=1 -DSPREADWEIGHT=.1f tests/spread.c -lm -o $(BUILD)/test-spread
+	$(BUILD)/test-spread
 	$(CC) $(FLAGS) -UDELTA tests/gradient.c -lm -o $(BUILD)/test-gradient
 	$(BUILD)/test-gradient
 	$(CC) $(FLAGS) -UDELTA -USPATIAL -DSPATIAL=1 -USYM tests/cached.c -lm -o $(BUILD)/test-cached
@@ -73,6 +75,14 @@ test: all
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLUMNS -DWIDTH=16 -DSLIDING=0 -DSPATIAL=0 -DCOLUMNS=4 tests/columns.c -lm -o $(BUILD)/test-inputs
 	$(BUILD)/test-inputs
 	python3 tools/check_models.py
+# A mirrored training state (needs NumPy).
+.PHONY: test-mirror
+TURN = $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -USYM -UDEEP -UAVERAGE -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -UEXPECT -DEXPECT=1
+test-mirror: | $(BUILD)
+	$(CC) $(TURN) src/pool.c -lm -o $(BUILD)/turn1
+	$(CC) $(TURN) -DAVERAGE=1000 src/pool.c -lm -o $(BUILD)/turn2
+	$(CC) $(TURN) tests/mirrored.c -lm -o $(BUILD)/test-mirrored
+	python3 tests/mirror_state.py $(BUILD)/turn1 $(BUILD)/turn2 $(BUILD)/test-mirrored
 # CFLAGS="-DEXPECT=1 -DTHREADS=4 -fopenmp" splits a row-and-column update between threads.
 .PHONY: test-threads
 SPLIT = $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -DEXPECT=1
@@ -102,7 +112,7 @@ $(BUILD)/doomboth: src/doomboth.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/regions: src/regions.c FORCE | $(BUILD)
-	$(CC) $(FLAGS) $< -lm -o $@
+	$(CC) $(FLAGS) $< -lm -ldl -o $@
 
 $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@

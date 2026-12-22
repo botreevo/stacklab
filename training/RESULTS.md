@@ -2067,7 +2067,8 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 - The runs, the comparison and the rule for calling it (the interval excludes zero) were fixed at 11:50 UTC on 22 December, before any mirrored run had a score.
 - All four kept the well on the side they were mirrored to.
 - Greedy races, blocks 0–31, paired by race; the ± in the table is race luck. Tested only on the baseline recipe, at 8,200 updates. Whether the gap lasts through longer training is not known.
-- **What to do with it:** a run that settles on the left can be mirrored once, early, and continued. That should be worth about 0.9 to half of all seeds, so about 0.45 on average, and it removes a source of spread between seeds. Not yet adopted in the recipe. [Races](results/tune/flip.csv).
+- **What to do with it:** mirror a run once at 2,400 updates if it has settled on the left, and carry on. That should be worth about 0.9 to half of all seeds, so about 0.45 on average, and it removes a source of spread between seeds. It is now an [optional step of the recipe](RECIPE.md#optional-steer-the-well-to-the-right). [Races](results/tune/flip.csv).
+- **When a run settles:** call it settled when one edge is the lowest column on at least half the boards and the other edge on at most 15%. That line was drawn after seeing the runs. By it, all 12 runs with 64 boards and 1,000 decisions an update, at rates from 0.00025 to 0.002, had settled by 1,600 updates. Before that the leading side can still change. None of the 16 runs checked changed side after settling. Two slower recipes took longer: one of two seeds with 32 boards settled between 3,200 and 4,000 updates, and one of two with 500 decisions an update first passed at 2,000 and stayed above the line only from 3,200. [Shares](results/tune/settling.csv), from 12 greedy games a point.
 
 ### Random mirroring
 
@@ -2078,6 +2079,8 @@ A likely reason: the network never settled on a side. Its lowest column is at th
 ### Continuing the record network at a lower rate: planned
 
 Written at 13:20 UTC on 22 December and changed at 13:29, both before the runs started. The change: two copies without the survival loss replace the two of seed 1717972484, because `-DSURVIVAL=0` had since gained 0.82 ± 0.11 from scratch.
+
+**That reason has since gone, noted at 13:51 before the start.** Both no-survival runs had settled on a right well and both controls on a left one, so [the side](#a-right-well-causes-a-higher-score) probably explains the gain. With 0.91 taken off, −0.10 ± 0.18 is left. The four copies stay as planned, purely as a test: all continue one network that already has a right well, so the side shouldn't confuse this comparison. Each copy's side is checked at the end.
 
 The 340-piece record player's network, seed 2469936583 after 27,800 updates at 0.0005, goes on for 24,000 more at 0.0001, as [the student did](#continuing-the-student-in-self-play-for-24000-more-updates). There are four copies: two sets of pieces from there on ([`tools/new_pieces.py`](tools/new_pieces.py)), each with the survival loss as before and with it off (`-DSURVIVAL=0`). [`tools/carry.py`](tools/carry.py), averages with time constants of 300, 1,000 and 3,000 updates.
 

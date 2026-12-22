@@ -93,7 +93,7 @@ def lives():
         fs = sorted(fs, key=lambda f: int(f.stem.rsplit('.', 1)[1]))[:most]
         if len(fs) < most or (p, by, d.name if d.name == 'any' else 'staged', str(most)) in old: continue
         s = [staged(f) for f in fs]; pieces = int(sum(x[1] for x in s)); rows = [(d.name if d.name == 'any' else 'staged', *interval([x[0] for x in s]))]
-        tr = [] if d.name == 'any' else [runs(f.with_suffix('.trace')) for f in fs]
+        tr = [] if d.name == 'any' or not fs[0].with_suffix('.trace').exists() else [runs(f.with_suffix('.trace')) for f in fs]
         for kind in {'height': ['height', 'cells'], 'holes': ['cells', 'height'], 'risk': ['risk', 'fine', 'height', 'cells']}[by] if tr else []:
            for how in ('markov', 'weighted'):
             c = [counts(kind, t) for t in tr]; tables = [table(x[0], natural(f, t, by) if how == 'weighted' else None) for x, f, t in zip(c, fs, tr)]; start = c[0][1]; whole = life(tables, start)

@@ -1249,14 +1249,15 @@ Running, one seed so far. 40 filters / 56 per row / 32 per column / 160 hidden: 
 
 | Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |
 |---|---:|---:|---:|---:|
+| Equal updates | 2,400 + 1,000 | not measured | +708 ± 67 | +661 ± 64 |
 | 1 hour | 7,200 + 1,000 | 1.2 | +60 ± 66 | −105 ± 65 |
 | 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | −317 ± 63 | −165 ± 64 |
 
-- **Ahead at equal updates, so far.** Turbo8's copies of today's network at 2,400 + 1,000 updates score 25,937 and 25,984, about 680 lower. Seeds can differ by hundreds this early, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
+- **Ahead at equal updates, so far.** Turbo8's copies of today's network at the same mark score 25,937 and 25,984. An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 at this mark, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
 - **Behind at equal core-hours,** by about 240 against the 2-hour copies. The machines differ, and four threads waste some of their time.
 - **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
 
-Run with `tools/five.sh 642556484 OUTDIR`.
+Run with `tools/five.sh 642556484 OUTDIR` and pair with `tools/five.py 642556484=OUTDIR`.
 
 ## Learning-rate decay
 

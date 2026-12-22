@@ -21,15 +21,24 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 - **Always** compare frozen networks on the same streams, with paired differences and standard errors. Say how many seeds, and whether the player was picked from several. Training score is a poor guide.
 - A network trained to horizon H plans min(pieces left, H) ahead. State CAP, PLAY_H and RACE_H.
 
+### Endless games
+
+First, how long can a player live if it is trained only to survive? Then, how many points a piece can it score while staying that safe? The second question needs a rule for "that safe". This one was fixed on 22 December, before any survival-trained network had been measured:
+
+- **Safe** means a lower 95% limit of at least **10 million pieces per life**, greedy, at the real ceiling of 15 rows, on piece streams not used for choosing. No deaths in 37 million pieces is enough.
+- If no survival-trained player reaches that, safe means a lower limit of at least half the best survivor's pieces per life.
+- Lifetimes projected from lower ceilings (8, 10 and 12 rows) are reported beside it, labelled as projections. They never make a player safe.
+- Among safe players the best has the most **points per piece**. All singles is 16 and all Tetrises is 120.
+
 ## Where things stand
 
 340-piece races ([details](RESULTS.md)):
 
 - **Best player, confirmed on blocks 100–115:** the 27K network (run 1 of the from-scratch generator) with pruned two-ahead search, 29,732 ± 54 at 1.6 ms a move. The adaptive dial gets 29,643 ± 52 in 40% of the time. Greedy, the same network scores 27,050 ± 68.
 - **Best greedy player, confirmed on the same blocks:** a row-and-column student, fitted to the 27K network's values and then improved by self-play, 27,447 ± 68. That is +397 ± 86 over its teacher, from one run. Not yet tried with search.
-- **Best from-scratch recipe that is cheap:** a row-and-column network reaches 24,920 ± 134 greedy in about 97 core-minutes (4 seeds, blocks 0–7). The 27K network took about 22 core-hours.
+- **Best cheap from-scratch recipe:** a row-and-column network trained in one phase on seven-piece targets, at a horizon of 340 and a constant rate of .0005, with a short decayed finish. After about 70 core-minutes, two seeds score 26,585 ± 52 and 26,749 ± 50 greedy (blocks 0–31). Paired on blocks 0–3, that is 766 ± 188 and 432 ± 184 behind the 27K network, which took about 22 core-hours. Longer copies and more seeds are on the way.
 
-The greedy gap between those two is the main thing for goal 2 to close. What we know about it:
+Closing the rest of that gap from scratch is the main thing for goal 2. What we know about it:
 
 - **Targets.** After an hour each and a decayed finish, two band-pooled width-32 networks trained on seven-piece targets score about 24,040, about 1,500 above the same networks trained on ordinary targets (blocks 16–19). Always compare decayed networks: ordinary targets lose about 2,000 without it.
 - **Size and shape.** Students fitted to the generator's values tie at about 4,000 weights, whatever their shape. At about 40,000, rows and columns lead bands by about 2,000. This ranks shapes; it doesn't show their ceilings.

@@ -14,7 +14,7 @@ Updated 22 Dec, 01:05.
 | Zen 3 | Student in self-play at two rates, next decayed copies about 02:00. Self-play from boards spoiled by weakened play: none, 1 in 100 and 1 in 25 moves, 4 seeds each, first read about 03:05 | | about 05:15 |
 | Strategy | 16-shape screen, second seed, due about 02:00. Distil search into the 27K network: arm C seed 1 scored about 02:00, C seed 2 with A and B about 02:55 | Fixed board sets from weakened play, three levels, three fits each | about 04:15 |
 | Zen 4 | Horizon 100 against 500 with seven-piece targets, from scratch, 4 seeds each, scored at 340 and 1,000 pieces and in continuous play, due about 02:15 | 4 more seeds each if 340 needs them. 10,000 pieces for the better arm. Work out what kills players, from the long races' survival curves | about 03:30 |
-| Zen 5 | Row-and-column control, 2 seeds, copies at 1, 1.5, 2 and 4 hours. Adding `DEEP=n`, extra residual 3×3 convolutions | `DEEP=1` against the control, 54,218 weights against 51,898, equal time, 2 seeds and then 2 more | to be estimated |
+| Zen 5 | One extra residual convolution (`DEEP=1`, 54,218 weights) against row-and-column (51,898), from scratch, 2 seeds each, first look at 1 hour of training, about 02:45 | 2-hour copies, then 4-hour ones about 07:00. 2 more deeper seeds if it earns them | 07:00 to 11:30, sooner if deeper is clearly behind |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

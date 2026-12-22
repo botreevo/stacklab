@@ -765,7 +765,13 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 | Row-and-column | 7,200 + 1,000 | 4,331, 4,359 | 26,585, 26,749 | 43 µs |
 | With the extra convolution | 2,600 + 1,000 | 4,961, 4,986 | 26,432, 26,649 | 121 µs |
 
-- **Undecided at equal time.** The deeper mean is 126 ± 45 points lower. That covers race luck only, and seeds of the same shape differ by 160–220. The deeper copies also had about 14% more time in total, because their decay is slower.
+| After 2 hours, then decayed | Updates | Seconds, with decay | Blocks 0–31, by seed | Time per move |
+|---|---:|---:|---:|---:|
+| Row-and-column | 15,000, 15,200 + 1,000 | 7,894, 7,977 | 26,962, 26,809 | 62, 65 µs |
+| With the extra convolution | 4,600 + 1,000 | 8,951, 9,010 | 26,961, 26,991 | 169, 175 µs |
+
+- **Undecided at equal time.** The deeper mean is 126 ± 45 points lower after 1 hour and 91 ± 43 higher after 2. That covers race luck only, and seeds of the same shape differ by up to 220.
+- **The machine slowed during the second hour,** and the deeper runs took more of the slow stretch. An update with the extra convolution costs 2.7–2.8 times as much. Counting decay, the 2-hour deeper copies therefore had about 4% less computing than the row-and-column ones, not the 13% more that their seconds suggest. A deeper copy at 5,400 updates, matched without counting decay, is next. The slowdown also inflates both times per move at 2 hours.
 - **Ahead per update.** Its training score is higher at equal updates, on average over the two seeds, at every point up to 2,600. This compares networks before decay.
 - **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
 

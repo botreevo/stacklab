@@ -73,6 +73,31 @@ Greedy, no lookahead, the real ceiling (a column above 15 after lines clear ends
 - **Looking further ahead needs more training.** With 0.998 in place of 0.99, two seeds live 27,000 and 14,000 pieces, but were still improving 8- to 12-fold between minutes 10 and 20. Every board starts out as certain death, and safety spreads from there slowly.
 - **Lower ceilings mislead.** Projected from 8, 10 and 12 rows, BCTS looked like 1.2–2 million pieces. It is 820,000. A network trained for 15 rows also plays badly under a lower ceiling.
 
+### Starting from safe instead of dead
+
+A new network gives every board about the same risk. Starting that at certain death (log risk 0), safety has to spread down one factor of the discount at a time. Started very safe instead (`START=-10`), danger spreads from boards about to die, which is faster. Same 25 minutes, same seeds. [Checkpoints](results/survival-checkpoints.csv).
+
+| Network | Deaths in 4M pieces, 5 min of training | 25 min | Deaths in 40M fresh pieces | Pieces per life | 95% interval |
+|---|---:|---:|---:|---:|---:|
+| 0.99 from dead, seeds 1 and 2 | stopped at 100 each, about 8,000 pieces per life | 3 and 0 | see above | 5.3M and 6.3M | 3.4M–8.7M and 3.8M–10.9M |
+| 0.99 from safe, seed 1 | 5 | 1 | 3 | 13M | 4.6M–65M |
+| 0.99 from safe, seed 2 | 0 | 0 | 5 | 8.0M | 3.4M–25M |
+| 0.998 from safe, seed 1 | 6 | 1 | 7 | 5.7M | 2.8M–14M |
+| 0.998 from safe, seed 2 | 25 | 1 | 28 | 1.4M | 1.0M–2.1M |
+
+After 25 minutes the 0.99 networks from safe aren't clearly better than those from dead; they get there sooner. None is "safe" yet: the 40 million pieces were a selection round, and only a separate run of at least 100 million can decide that.
+
+### Looking one piece ahead
+
+Search multiplies a survival network's lifetime. The three safest landings are judged again by the average, over the next piece, of the safest reply. Tested on a weaker network, where deaths are common enough to count (0.99 from dead, seed 2, after 10 minutes): 4 million fresh pieces each. [Data](results/survival-search.csv).
+
+| Player | Deaths | Pieces per life | 95% interval | µs a piece |
+|---|---:|---:|---:|---:|
+| Greedy | 101 | 40,000 | 33,000–49,000 | 11 |
+| Best 3, one ahead | 5 | 800,000 | 343,000–2.5M | 260 |
+
+That is 20 times as long, with a 95% interval of 8 to 63 times. It may be less for a stronger network, which has fewer mistakes for search to catch. The "safe" rule is for greedy play, so search is reported separately.
+
 ### Adding points back
 
 A points network (`points-500`, the CAP 500 network with the most points per piece in continuous play) picks the move, but only among landings whose risk is within a factor of the safest one, as judged by `survive-2` ([brake.c](src/brake.c)). First look: 2.4 million pieces a row, or until 50 deaths in each of four streams. These streams include those used to pick `survive-2`. [Data](results/brake.csv).
@@ -95,6 +120,23 @@ build-live/live train 1 1500      # seed and seconds; writes model-1.bin and che
 FIRST=101 SEEDS=20 python3 tools/lifetimes.py out.csv 5000000 1000 15 net=model-1.bin
 python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.bin:models/survive-2.bin:1.5:-inf
 ```
+
+## Search on the one-phase from-scratch networks
+
+**Two hours of training on one core, then search, reaches about 29,500 points.** That is about 110 below the generator network, which trained for about 22 core-hours, and about 430 below the student, all with the same adaptive search.
+
+Both seeds of the [one-phase row-and-column recipe](#rows-and-columns-from-random-weights-in-one-phase), after about 2.2 hours including decay: [642556484](models/onephase-642556484-16000.bin) and [1103189712](models/onephase-1103189712-16200.bin). Neither was selected. 1,024 races of 340 pieces each on development blocks 4–7, with run 1's pruner and search table.
+
+| search | seed 642556484 | seed 1103189712 | generator, run 1 | student | seeds over generator |
+|---|---:|---:|---:|---:|---:|
+| greedy | 27,122 ± 128 | 26,868 ± 134 | 27,031 ± 136 | 27,570 ± 133 | +90 ± 164, −164 ± 171 |
+| best 3 | 28,969 ± 105 | 28,737 ± 128 | 28,824 ± 118 | 29,052 ± 133 | +145 ± 136, −87 ± 152 |
+| adaptive, 0.004 | 29,511 ± 105 | 29,494 ± 114 | 29,615 ± 109 | 29,933 ± 105 | −104 ± 125, −121 ± 125 |
+| 5/3 | 29,531 ± 104 | 29,393 ± 120 | 29,622 ± 111 | 29,952 ± 104 | −91 ± 123, −230 ± 129 |
+
+- **None of the eight differences from the generator is clear,** though all four with search two ahead are negative.
+- **The borrowed pruner costs nothing measurable:** best 3 pruned is −69 ± 96 and −41 ± 114 against unpruned. No refit is needed.
+- They haven't been run on the reserved blocks, so they are not on the frontier list. [Every race](results/onephase-search.csv).
 
 ## Training horizon with seven-piece targets: 100 against 500
 
@@ -695,7 +737,7 @@ SEEDS=325 COMPUTE_INPUT=build-averaged COMPUTE_OUTPUT=runs-averaged python3 tool
 
 The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. The higher rate was stopped at 14,620 updates. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
 
-Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. A second seed at 0.0001, from the same fitted start, is running.
+Development scores: 340-piece races, blocks 0–3, paired with the student and with run 1 of the generator (27,158). Decayed copies had 1,000 further updates. [All checkpoints](results/student-selfplay.csv), [learning curve of decayed copies](results/student-curve.csv), where hours exclude the decay. The second seed at 0.0001 is still running.
 
 | Learning rate | Updates | Constant rate | Decayed | Decayed, against the student | Decayed, against the generator |
 |---|---:|---:|---:|---:|---:|
@@ -707,6 +749,7 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 | 0.0005 | 14,620 | 26,404 | 26,816 | +561 ± 186 | −341 ± 169 |
 
 - **The lower rate has pulled ahead:** its later decayed copy leads the higher rate's by 707 ± 177. The two were level six thousand updates earlier. Since then it gained 606 ± 178, and the higher rate changed by −47 ± 172. With one run each, this could still be luck of the run.
+- **A second seed doesn't clearly repeat the win.** From the same fitted start at rate 0.0001, its decayed copies score 27,135 at 8,508 updates and 27,134 at 14,596. The second is level with the generator (−23 ± 173) and 389 ± 179 behind the first seed's. It is 879 ± 188 above the student it started from. The two seeds average 171 ± 148 above the generator at 14,596 updates; ± is race luck only. So self-play improves the student on both seeds, and the confirmed result above holds for that one network, not yet for the method.
 - **It levels off after about two hours.** The decayed copy at 27,420 updates (3.45 h) is 1 ± 183 from the one at 14,596 (1.88 h), so the run was stopped there.
 - **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
@@ -714,12 +757,16 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 
 ### Rows and columns from random weights in one phase
 
-The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about an hour it was copied and finished with 1,000 updates of learning-rate decay, 72 minutes in all. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one hour and two it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
 
-| Seed | Updates | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
-|---|---:|---:|---:|---:|
-| 642556484 | 8,200 | 26,585 ± 52 | 26,392 | −766 ± 188 |
-| 1103189712 | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
+| Seed | Training | Updates, with decay | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
+|---|---|---:|---:|---:|---:|
+| 642556484 | 1 hour | 8,200 | 26,585 ± 52 | 26,392 | −766 ± 188 |
+| 1103189712 | 1 hour | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
+| [642556484](models/onephase-642556484-16000.bin) | 2 hours | 16,000 | 26,962 ± 48 | 26,805 | −352 ± 171 |
+| [1103189712](models/onephase-1103189712-16200.bin) | 2 hours | 16,200 | 26,809 ± 49 | 26,811 | −346 ± 176 |
+
+The second hour added 377 and 60. With decay the copies took 72 minutes and 2.2 hours. The machine's speed varied by up to about 1.5 times during these runs, so compare updates rather than seconds between runs.
 
 The generator scores 27,158 on blocks 0–3 after about 22 core-hours. The runs were interrupted once and continued from saved states; seconds count training only.
 

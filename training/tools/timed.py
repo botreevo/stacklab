@@ -14,6 +14,8 @@ only the last one is a finished network. rates.csv holds the schedule as it was 
 
 The same command again continues an interrupted pool from its last finished chunk, with the same result.
 
+WORKERS=n (default 4) trains n at once. Machines change speed, so run pools to be compared at equal time side by side.
+
 BY=updates counts marks and the schedule in updates instead of seconds, to match a run from another machine.
 """
 import json,math,os,random,shutil,subprocess,sys
@@ -94,7 +96,7 @@ def branch(at):
     (at/'times.tmp').write_text(json.dumps(dict(constant=[u,s],decayed=[u2,s2])));(at/'times.tmp').rename(at/'times.json')
     shutil.rmtree(at/f'part-{end}');(at/'start.json').unlink()
     print(at.parent.name,at.name,'decayed',u2,s2,flush=True)
-with ThreadPoolExecutor(4) as pool:
+with ThreadPoolExecutor(int(os.environ.get('WORKERS',4))) as pool:
     list(pool.map(main,range(count)))
     if decay:list(pool.map(branch,[root/f'run-{i:03}'/f'at-{m}' for m in marks for i in range(count)]))
 print('complete',flush=True)

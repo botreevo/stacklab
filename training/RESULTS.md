@@ -2482,13 +2482,14 @@ All these networks were trained for NES score, before Tetrises became the measur
 
 ![Best known player at each network size](results/size-frontier.png)
 
-The best known player at each size, at 340 pieces without search, collected from the experiments in this file. [Data](results/size-frontier.csv), drawn by [`tools/size_chart.py`](tools/size_chart.py).
+The best known player at each size, at 340 pieces without search, in Tetrises, of which 34 is the maximum. Collected from the experiments in this file. [Data, with NES scores](results/size-frontier.csv), [networks raced again for their Tetrises](results/size-frontier-races.csv), drawn by [`tools/size_chart.py`](tools/size_chart.py). Every network here was trained for NES score, before Tetrises became the measure.
 
-- **From random weights, more weights still help, but less and less at the top:** 57.8% at 1,473 weights, 62.0% at 4,178, 64.8% at 13,342, 68.3% at 51,898 and 69.0% at 287,170. Per doubling of weights that is about 2.8, 1.7, 1.8 and 0.3 points. The three largest are undertrained, so the flat end isn't a ceiling yet.
-- **The dip at 115,670 is probably training, not size.** That size had 7,200 updates, against 54,000 for the 51,898 and 26,800 for the 287,170. Its points and the 13,342's also finish with a falling rate instead of a running average, which scored 0.3 to 1.0 points better in the direct comparisons at other sizes.
-- **Starting from a copy of stronger networks is now only 0.3 points ahead at 51,898** (68.6% against 68.3%), as the networks from random weights have trained longer. The seeds differ by more than that. At about 4,000 the copy is worse than a network trained from random weights, but it's bands and had no self-play afterwards.
-- The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses.
-- Shape changes along the line too: bands at 1,473 weights, rows and columns from 4,178 up. The 4,993-weight bands (60.3%) are left out, since the smaller rows and columns now beat them. Race sets, seeds and recipes differ between points, so gaps under about a point mean little.
+- **From random weights, more weights help, but less and less at the top:** 17.5 Tetrises at 1,473 weights, 19.0 at 4,178, 20.1 at 13,342, 21.4 at 51,898 and 21.7 at 287,170. Per doubling of weights that is about 1.0, 0.6, 0.7 and 0.1. The three largest are undertrained, so the flat end isn't a ceiling yet.
+- **The best without search is a 51,898-weight network [taught by the two largest](#taught-by-the-two-5x-networks): 22.1 Tetrises.** That is 0.4 more than its teachers and 0.6 more than the same size from random weights. The better of the two random-weight seeds makes 21.8, so part of that second gap is seeds.
+- **The dip at 115,670 is probably training, not size.** That size had 7,200 updates, against 54,000 for the 51,898 and 26,800 for the 287,170. It and the 13,342 also finish with a falling rate instead of a running average, which scored 0.3 to 1.0 points of NES score better in the direct comparisons at other sizes.
+- The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses. The 3,969-weight copy has no Tetris count, so it's in the data but not on the chart.
+- Shape changes along the line too: bands at 1,473 weights, rows and columns from 4,178 up. Race sets, seeds and recipes differ between points, so gaps under about 0.3 Tetrises mean little.
+- The four 1,473-weight networks score 58.2% by NES score here, against 57.8% when they were first raced. I haven't looked for the reason.
 
 ### Five times the arithmetic, from random weights
 
@@ -3052,6 +3053,7 @@ Where longer training changed the choice without search, the record network's ow
   | ordinary training, against the start | +0.52 ± 0.15, +0.75 ± 0.15 | +0.17 ± 0.09, −0.04 ± 0.10 |
 
   The networks that played by search lose 0.67 ± 0.10 in races, and the judge has them 0.11 ± 0.10 ahead. They top out in 15.3% of races against 12.5% and 13.0%. Two possible reasons, not separated: the judge looks only three pieces ahead, so it can favour whatever agrees with a short search; and its boards come from the record network's games, so it never sees the boards these networks lead themselves into. [Judgements](results/agree/judged-self-search.txt.gz).
+- **At 12,000 updates it missed most of the same loss again.** This time its marks were saved before any race score was seen. Without search, both sets of pieces together, 3,000-update averages: networks taught by targets one piece deeper are −0.29 ± 0.10 in races and −0.12 ± 0.07 by the judge; those that also play by that search are −0.67 ± 0.10 and −0.10 ± 0.08. Every sign is right this time, but it puts the two ways level where races have them 0.38 apart. [Judgements](results/agree/judged-self-search-39800.txt.gz).
 - So neither a good nor a bad mark from it settles anything about a new recipe: race those, with search. It's still useful for asking where two networks differ. [Every player](results/agree/known-players.csv).
 
 ### Targets that reach further don't help with search

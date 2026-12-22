@@ -10,6 +10,7 @@
 // DUMP=file also writes every decision trained on, for fit.py, and the starting weights to init.bin.
 // SAVE=n (not with FROZEN or DUMP) keeps everything in OUT_DIR/fit.save every n steps, and goes on from it if it's there: the same result as without a stop.
 // INIT=net.bin starts from that network, of the student's own shape, and not from random weights.
+// PEAK is the highest learning rate, .002 unless given. A start from INIT may want less.
 // KEEP=1 learns from every landing instead of a random share of the poor ones, so that fit.py can match it.
 #include "../src/zen.c"
 // One decision as in frozen_read.c. Labels are rounded to what the file holds, so that fit.py learns from the same ones.
@@ -39,7 +40,7 @@ static float teach(const Board *b,int n){ // pieces left to lines left as in src
 }
 typedef struct { Board b; int n; Pieces p; int by; } Slot; // by: 0 teacher, 1 teacher with random moves, 2 and 3 student
 int main(int argc,char **argv){
-  assert(argc==5); unsigned seed=atoi(argv[1]); int steps=atoi(argv[2]); init(seed);
+  assert(argc==5); float peak=getenv("PEAK")?atof(getenv("PEAK")):.002f; unsigned seed=atoi(argv[1]); int steps=atoi(argv[2]); init(seed);
 #if AVERAGE
   average_load(argv[3]);
 #else
@@ -102,7 +103,7 @@ int main(int argc,char **argv){
     }
     if(step<=0) continue;
     kernelGradient(&grad,&dt);
-    learningRate=.002f*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));
+    learningRate=peak*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));
     update(&grad);
     if(step%(steps/10)==0){ printf("step %d %.0fs centred %.1f level %.1f regret %.2f\n",step,now()-t0,1000*sqrt(lc/count),1000*sqrt(ll/count),1000*lr/count); fflush(stdout); lc=ll=lr=count=0; }
     if(every&&step%every==0){ int head[3]={step,(int)seed,steps}; before=now()-t0; FILE *f=fopen(part,"wb"); assert(f&&fwrite(head,sizeof head,1,f)==1&&fwrite(&s,sizeof s,1,f)==1&&fwrite(slot,sizeof slot,1,f)==1&&

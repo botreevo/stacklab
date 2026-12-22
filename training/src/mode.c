@@ -2,7 +2,7 @@
    Can short, hard games tell how a player would do in ordinary endless play?
 
    mode JUDGE.so JUDGE.bin PLAYER STRENGTH SEED PIECES GAMES
-   PLAYER for KIND=0 is a both.c network (PRICE in the environment, SEARCH and SEARCH_ABOVE as in both.c), for KIND=1
+   PLAYER for KIND=0 is a both.c network (built with the TETRIS_ONLY it was trained with; PRICE in the environment, SEARCH and SEARCH_ABOVE as in both.c), for KIND=1
    a live.c one, for KIND=2 0 or 1 as in survive.c, and for KIND=3 a points network with CAP ahead on its clock.
 
    A line for each game: strength,seed,game,pieces,tetrises,died, then for each stretch L three sums over its pieces:

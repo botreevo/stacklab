@@ -1,34 +1,34 @@
 play_measured_by,top,new_game,cases,share_lowering_over_5pct,ratio_5th_pct,worst_ratio,median_ratio
-games,1,new best,278,0.0,1.02,1.0,1.35
-games,1,misses top,6922,0.0,0.98,0.961,0.98
-games,3,new best,277,0.0,1.04,1.0,1.2
-games,3,enters top,586,0.00171,1.0,0.942,1.11
-games,3,misses top,6337,0.018,0.961,0.923,0.98
-games,5,new best,271,0.0,1.04,1.0,1.17
-games,5,enters top,1273,0.00157,0.98,0.942,1.06
-games,5,misses top,5656,0.0636,0.942,0.923,0.98
-games,10,new best,265,0.0,1.06,1.04,1.17
-games,10,enters top,2755,0.045,0.961,0.905,1.02
-games,10,misses top,4180,0.0938,0.942,0.905,0.98
-tetrises,1,new best,284,0.00704,0.98,0.923,1.38
-tetrises,1,misses top,6916,0.023,0.961,0.905,1.0
-tetrises,3,new best,269,0.00743,1.02,0.644,1.25
-tetrises,3,enters top,622,0.154,0.756,0.32,1.04
-tetrises,3,misses top,6309,0.00523,0.961,0.905,1.0
-tetrises,5,new best,304,0.00987,1.04,0.726,1.2
-tetrises,5,enters top,1176,0.236,0.756,0.507,1.02
-tetrises,5,misses top,5720,0.0,0.98,0.961,1.0
-tetrises,10,new best,285,0.0561,0.942,0.549,1.22
-tetrises,10,enters top,2673,0.307,0.741,0.468,1.0
-tetrises,10,misses top,4242,0.0033,0.98,0.549,1.0
-other Tetrises,1,new best,272,0.0257,0.961,0.905,1.4
-other Tetrises,1,misses top,6928,0.0582,0.942,0.487,0.98
-other Tetrises,3,new best,286,0.0035,1.02,0.942,1.22
-other Tetrises,3,enters top,660,0.0667,0.942,0.887,1.11
-other Tetrises,3,misses top,6254,0.111,0.923,0.67,0.98
-other Tetrises,5,new best,293,0.00341,1.02,0.942,1.2
-other Tetrises,5,enters top,1237,0.101,0.923,0.803,1.06
-other Tetrises,5,misses top,5670,0.141,0.923,0.741,0.98
-other Tetrises,10,new best,258,0.0,1.04,1.02,1.17
-other Tetrises,10,enters top,2670,0.143,0.923,0.852,1.02
-other Tetrises,10,misses top,4272,0.166,0.923,0.835,0.98
+games,1,new best,268,0.0,1.0,0.98,1.3
+games,1,misses top,6932,0.0,0.98,0.961,0.98
+games,3,new best,286,0.0,1.04,0.98,1.17
+games,3,enters top,609,0.0,1.0,0.961,1.11
+games,3,misses top,6305,0.0192,0.961,0.923,0.98
+games,5,new best,253,0.0,1.06,1.02,1.2
+games,5,enters top,1243,0.00402,0.98,0.923,1.06
+games,5,misses top,5704,0.0572,0.942,0.923,0.98
+games,10,new best,272,0.0,1.06,1.04,1.17
+games,10,enters top,2704,0.0425,0.961,0.905,1.02
+games,10,misses top,4224,0.099,0.942,0.905,0.98
+tetrises,1,new best,280,0.0107,0.98,0.942,1.32
+tetrises,1,misses top,6920,0.0223,0.961,0.887,1.0
+tetrises,3,new best,291,0.00344,1.04,0.819,1.27
+tetrises,3,enters top,626,0.137,0.756,0.326,1.06
+tetrises,3,misses top,6283,0.0078,0.961,0.942,1.0
+tetrises,5,new best,280,0.0464,0.979,0.712,1.22
+tetrises,5,enters top,1179,0.237,0.741,0.507,1.02
+tetrises,5,misses top,5741,0.0,0.98,0.961,1.0
+tetrises,10,new best,277,0.0505,0.957,0.756,1.25
+tetrises,10,enters top,2679,0.306,0.741,0.468,1.02
+tetrises,10,misses top,4244,0.00353,0.98,0.644,1.0
+other Tetrises,1,new best,261,0.0268,0.961,0.905,1.32
+other Tetrises,1,misses top,6939,0.0579,0.942,0.741,0.98
+other Tetrises,3,new best,288,0.0139,1.02,0.942,1.22
+other Tetrises,3,enters top,615,0.0699,0.942,0.771,1.11
+other Tetrises,3,misses top,6297,0.111,0.923,0.67,0.98
+other Tetrises,5,new best,263,0.0,1.02,0.98,1.17
+other Tetrises,5,enters top,1209,0.106,0.923,0.803,1.06
+other Tetrises,5,misses top,5728,0.135,0.923,0.741,0.98
+other Tetrises,10,new best,262,0.0,1.04,0.98,1.16
+other Tetrises,10,enters top,2700,0.153,0.922,0.835,1.02
+other Tetrises,10,misses top,4238,0.161,0.923,0.835,0.98

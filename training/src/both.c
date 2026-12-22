@@ -233,23 +233,76 @@ static void playBoth(char **argv){
  if(moves)fclose(moves);
  printf("both,%d,%d,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%.2f\n",CEILING,seed,pieces,died,points,clears[1],clears[2],clears[3],clears[4],(double)(clock()-start)/CLOCKS_PER_SEC);
 }
+// Two ways to race a dial, whose own game has no end:
+// MOVE=k with RATES=table.csv (tools/dialrates.py) makes a life worth k times the Tetrises still to come, before every
+// piece: with n pieces left and the Tetris rate r the dial plays at that worth, n r / 10. FIXED=1 does it once, at the start.
+// HAND=n:PLAN:MODEL gives the last n pieces to a race network, shown min(pieces left, PLAN) on its clock (CLOCK=340's
+// scale). HAND_TURNED=1 turns the board round first, for a network whose well is on the other side.
+static double rateAt[200][2];static int rateCount;
+static void readRates(const char *path){
+ FILE *f=fopen(path,"r");assert(f);char line[300];assert(fgets(line,sizeof line,f)&&!strncmp(line,"value_of_life,seed,pieces,deaths,tetrises,rate_pct",50));
+ while(fgets(line,sizeof line,f)){double *r=rateAt[rateCount++];assert(rateCount<200&&sscanf(line,"%lf,%*d,%*d,%*d,%*d,%lf",r,r+1)==2);}
+ fclose(f);assert(rateCount>1);
+}
+static double rateOf(double v){ // percent, straight lines in log worth, the nearest end outside the table
+ if(v<=rateAt[0][0])return rateAt[0][1];
+ for(int i=1;i<rateCount;i++)if(v<=rateAt[i][0]){double f=log(v/rateAt[i-1][0])/log(rateAt[i][0]/rateAt[i-1][0]);return rateAt[i-1][1]*(1-f)+rateAt[i][1]*f;}
+ return rateAt[rateCount-1][1];
+}
+static double toCome(double pieces,double scale){ // the worth v = scale x pieces x rate(v) / 10, kept inside the table
+ double lo=log(rateAt[0][0]),hi=log(rateAt[rateCount-1][0]);
+ for(int i=0;i<40;i++){double m=(lo+hi)/2;if(exp(m)<scale*pieces*rateOf(exp(m))/1000)lo=m;else hi=m;}
+ return exp((lo+hi)/2);
+}
+#if SPATIAL && !COLUMNS
+static Net racer;static Table racerTable;
+static void raceNext(const Board *b,int piece,int left,Board *out){ // left counts the piece in hand
+ static const int worth[5]={0,40,100,300,1200};
+ Board c[MAXC];int n=choices(b,piece,c),best=-1;float top=-INFINITY;Cache scratch;
+ if(left>1)clockAt(left-1,340,basis[1]);
+ for(int i=0;i<n;i++){c[i].horizon=1;float v=worth[c[i].linesCleared];if(!c[i].finished&&left>1)v+=1000*forward(c+i,&racer,&racerTable,&scratch);if(v>top){top=v;best=i;}}
+ if(best<0){*out=*b;out->finished=1;}else *out=c[best];
+}
+#endif
 static void raceBoth(char **argv){
  initTables();initBasis();FILE *f=fopen(argv[4],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0,length=atoi(argv[6]),from=0,to=255;if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
  if(getenv("RACES"))assert(sscanf(getenv("RACES"),"%d-%d",&from,&to)==2&&from>=0&&to<256);
- build(&s.target,&slow);long moves=0;clock_t start=clock();static const int worth[5]={0,40,100,300,1200};
+ double scale=getenv("MOVE")?atof(getenv("MOVE")):0,given=price;int fixed=getenv("FIXED")&&atoi(getenv("FIXED")),hand=0,plan=0,turn=getenv("HAND_TURNED")&&atoi(getenv("HAND_TURNED"));
+ if(scale)readRates(getenv("RATES"));
+#if SPATIAL && !COLUMNS
+ if(getenv("HAND")){
+  char path[500];assert(sscanf(getenv("HAND"),"%d:%d:%499s",&hand,&plan,path)==3);
+  f=fopen(path,"rb");assert(f&&fread(&racer,sizeof racer,1,f)==1&&fgetc(f)==EOF);fclose(f);build(&racer,&racerTable);build(&s.target,&slow);
+ }
+#endif
+ build(&s.target,&slow);long moves=0,wells[2][10]={{0}};clock_t start=clock();static const int worth[5]={0,40,100,300,1200};
  printf("block,race,points,topped,tetrises,lines,pieces\n");
  for(int j=atoi(argv[2]);j<=atoi(argv[3]);j++)for(int i=from;i<=to;i++){
-  Pieces r={47319980+j*256+i};Board b={0};int left=length,points=0,tetrises=0,lines=0,topped=0;
+  Pieces r={47319980+j*256+i};Board b={0};int left=length,points=0,tetrises=0,lines=0,topped=0,handed=0;
+  if(scale||hand)setPrice(scale?1200*toCome(length,scale):given);
+  if(REBORN)refresh();
   while(left>0&&!topped){
-   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
-   int piece=nextPiece(&r);left--;moves++;
-   if(search)pickAhead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
+   Board a;b.horizon=1;int piece=nextPiece(&r);moves++;
+#if SPATIAL && !COLUMNS
+   if(left<=hand){
+    static const int other[7]={0,1,3,2,5,4,6};
+    if(!handed){handed=1;if(turn)b=flipped(b);}
+    raceNext(&b,turn?other[piece]:piece,left<plan?left:plan,&a);left--;
+   }else
+#endif
+   {
+    if(scale&&!fixed){setPrice(1200*toCome(left,scale));if(REBORN)refresh();}
+    Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);left--;
+    if(search)pickAhead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
+   }
+   if(a.linesCleared==4)for(int x=0;x<10;x++){int open=0;for(int y=0;y<20;y++)open+=__builtin_popcount(b.rows[y])==9&&!getCell(&b,y,x);if(open>=4){wells[handed][x]++;break;}}
    points+=worth[a.linesCleared];tetrises+=a.linesCleared==4;lines+=a.linesCleared;topped=a.finished;
    b=a;b.linesCleared=b.score=b.tetrises=0;
   }
   printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,points,topped,tetrises,lines,length-left);fflush(stdout);
  }
+ for(int h=0;h<2;h++){fprintf(stderr,"Tetrises by column%s:",h?" after the handover":"");for(int x=0;x<10;x++)fprintf(stderr," %ld",wells[h][x]);fputc('\n',stderr);}
  fprintf(stderr,"%.2f us/move, %ld moves\n",1e6*(clock()-start)/CLOCKS_PER_SEC/moves,moves);
 }
 int main(int argc,char **argv){

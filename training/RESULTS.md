@@ -546,7 +546,7 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 
 ### Higher prices on dying, with and without search
 
-**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow, not direct play. Search looks one piece ahead at the three best landings when the log risk is above -10.
+**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow; two of the players have also been played directly (below). Search looks one piece ahead at the three best landings when the log risk is above -10.
 
 | Player | Price | Tetris rate | Tetrises a life, no search | Tetrises a life, search | Pieces a life, search |
 |---|---:|---:|---:|---:|---:|
@@ -568,12 +568,21 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 | Separate, log loss | 500k | 40.2% | 0.25M | 1.0M (0.87–1.16M) | 25M |
 | Dial network, seeds 1 / 2 | 150k | 40.4 / 41.2% | 0.29 / 0.26M | 1.2 / 1.2M | 30 / 29M |
 
+**A billion pieces played directly agree with the estimate.** `tetris-rc-long-1500000-1` (price 1.5M, 7,800 updates, seed 1, search), chosen by its estimate, which was fixed before play. Streams 7001–7200, 5 million pieces each, all from empty boards. [Data](results/tetris-rc.csv).
+
+| | Deaths | Tetrises a life (95%) | Pieces a life (95%) | Tetris rate | Score | Time a move |
+|---|---:|---:|---:|---:|---:|---:|
+| Played, 1 billion pieces | 6 | **4.5M** (2.1–12.4M) | 167M (77–454M) | 27.3% | 39.0% of max | 42 µs |
+| Estimated | 6.2 expected | 4.4M (3.6–5.3M) | 161M (133–195M) | 27.3% | | |
+
+It is the most Tetrises a life of any player measured directly. The one before it, the log-loss network at 500,000 with search, made 1.8M (0.94–3.9M) from 9 deaths, so the lead is likely but not certain (one-sided p = 0.06), and it costs 13 points of Tetris rate.
+
 - **Search multiplies Tetrises a life by 3 to 7,** most at the highest prices.
 - **The mean loss and bank aren't a clear win over the log loss.** At 1.5M and equal training they make 1.12 and 1.44 times as many with search, but at 30–31% against 35%, so it could be a move along the same trade-off. The log loss has one seed.
 - **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. **Doubling it again, for seed 2, added nothing clear:** 3.8M (3.1–4.6M) after 15,600 updates against 3.5M (3.0–4.2M), and fewer without search (0.86M against 1.14M).
 - **Longer training at 5M made 1.3 and 1.8 times as many with search,** at 2.5–4 points less Tetris rate, but each pair's ranges overlap. The longer pair had 7,800 updates at 5M after 7,800 at 1.5M, the shorter pair 3,900 after 3,900. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
 - **The top five can't be told apart.** Their ranges with search all overlap, and those at 5M with 7,800 updates rest on 17 and 20 deaths at the last stage. The first of them is playing a billion pieces directly.
-- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance, so the estimates may run low.
+- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance. The billion pieces above matched their estimate, but with 6 deaths they could also fit one 1.7 times too low (16%), so whether the estimates run low is open.
 - **The 3.3M given above for the log-loss network rested on 8 deaths.** With 203 it is 1.8M.
 - Each stage starts from the network trained at the price below it. [Every estimate](results/tetris-high-prices.csv).
 
@@ -2606,7 +2615,7 @@ Paired by race, mean of the two seeds, ± race luck:
 
 ### Why does the gain disappear with search? Not because of borrowed parts
 
-**Neither the borrowed pruner nor the borrowed price table is what takes the gain away.** With a table fitted to each network the improved one still doesn't lead (−0.13 ± 0.21 points of max), and the pruner fits both networks equally well. Much of the lead has already gone one piece ahead with nothing borrowed. One setting is still racing: two ahead with nothing borrowed.
+**Neither the borrowed pruner nor the borrowed price table is what takes the gain away.** With a table fitted to each network the improved one still doesn't lead (−0.13 ± 0.21 points of max), and the pruner fits both networks equally well. Much of the lead has already gone one piece ahead with nothing borrowed. I stopped the last setting, two ahead with nothing borrowed, before it had enough games to say anything.
 
 | Setting | Record network | First copy's lead | Second copy's lead |
 |---|---:|---:|---:|
@@ -2718,7 +2727,7 @@ Where longer training changed the choice without search, the record network's ow
 
 [Every position](results/agree), [`src/agree.c`](src/agree.c), [`tools/agree.py`](tools/agree.py).
 
-**Can the judge screen new networks? Yes within one family. Networks from other seeds or with a left well look about 1.1 points worse than they are.** The same 33,555 boards, against the record player at .001. Left-well networks saw boards and pieces turned round, chose with their usual pruner, and had their landings turned back.
+**Can the judge screen new networks? Not when the training itself has changed. It ordered ordinary longer training correctly, but missed a loss of 0.67 points in networks taught by search. Networks from other seeds or with a left well look about 1.1 points worse than they are.** The same 33,555 boards, against the record player at .001. Left-well networks saw boards and pieces turned round, chose with their usual pruner, and had their landings turned back.
 
 | Player | Search | Judged | In races § |
 |---|---|---:|---:|
@@ -2741,7 +2750,16 @@ Where longer training changed the choice without search, the record network's ow
 - **The order is right in each group,** as far as races can tell. In the record network's family the judge gives about three quarters of the gap that races do.
 - **Never compare across the groups.** The student is 1.80 behind by the judge and 0.5 to 0.7 in races. The cause isn't known: the boards come from the record network's family, the left-well players see them turned round, and both networks in the judge keep a right well.
 - **Never judge a network taught by the judge,** or a 5x network with it. It would look too good.
-- So it's a cheap first screen for copies continued from the record network, with races for anything that passes. [Every player](results/agree/known-players.csv).
+- **It got a changed way of training wrong.** Turbo12 continued the record network for 6,000 updates in three ways, on two sets of pieces each. Without search, over blocks 0–31 (8,192 paired races, 1,000-update averages, [every race](results/self-search.csv.gz)):
+
+  | Compared | Races | Judged |
+  |---|---:|---:|
+  | taught by targets one piece deeper, against ordinary training | −0.10 ± 0.14, −0.33 ± 0.14 | −0.09 ± 0.12, −0.02 ± 0.11 |
+  | the same, and playing by that search, against ordinary training | −0.38 ± 0.15, −0.95 ± 0.15 | +0.01 ± 0.11, +0.22 ± 0.13 |
+  | ordinary training, against the start | +0.52 ± 0.15, +0.75 ± 0.15 | +0.17 ± 0.09, −0.04 ± 0.10 |
+
+  The networks that played by search lose 0.67 ± 0.10 in races, and the judge has them 0.11 ± 0.10 ahead. They top out in 15.3% of races against 12.5% and 13.0%. Two possible reasons, not separated: the judge looks only three pieces ahead, so it can favour whatever agrees with a short search; and its boards come from the record network's games, so it never sees the boards these networks lead themselves into. [Judgements](results/agree/judged-self-search.txt.gz).
+- So neither a good nor a bad mark from it settles anything about a new recipe: race those, with search. It's still useful for asking where two networks differ. [Every player](results/agree/known-players.csv).
 
 ### A rate that falls from the start
 

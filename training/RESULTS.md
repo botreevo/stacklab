@@ -728,7 +728,7 @@ Both seeds of the student continued in self-play from their last states at the s
 | average over 1,000 updates | 68.1% ± 0.13 | +0.73 ± 0.17 | 12.5% | 68.2% ± 0.13 | +0.84 ± 0.17 | 12.0% |
 | **average over 3,000 updates** | 68.4% ± 0.13 | +1.05 ± 0.16 | 11.3% | 68.1% ± 0.13 | +0.76 ± 0.17 | 12.6% |
 
-- **On blocks 0–7 first** (2,048 races), against the decayed finish over both seeds: +0.31 ± 0.20 for 300 updates, +0.51 ± 0.21 for 1,000 and +0.65 ± 0.19 for 3,000. On the fresh blocks 1,000 updates gives +0.50 ± 0.12..
+- **On blocks 0–7 first** (2,048 races), against the decayed finish over both seeds: +0.31 ± 0.20 for 300 updates, +0.51 ± 0.21 for 1,000 and +0.65 ± 0.19 for 3,000. On the fresh blocks 1,000 updates gives +0.50 ± 0.12.
 - **1,000 or 3,000 isn't settled.** Seed 1 prefers the longer and seed 2 shows no difference. Both runs were already strong, so an average reached back only over good networks. From scratch, 3,000 may be too long.
 - **The older runs agree.** Averaging the last three archived constant-rate copies, spread over 3,300 updates, gains 0.96 ± 0.29 and 0.96 ± 0.30 over the last copy, level with those runs' decayed finishes (+0.24 ± 0.28 and −0.23 ± 0.28). Those are the best of five averages, on blocks 0–7. Averaging nine copies was no better.
 - **These races alone don't show that the student is still improving,** since its last networks score the same as before. [The longer runs](#continuing-the-student-in-self-play-for-24000-more-updates) do.

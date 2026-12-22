@@ -692,46 +692,48 @@ At 340 pieces, planning 340 ahead shows no sign of being worse than 500. The sam
 
 ### Deaths come at a steady rate
 
-Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for six players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 61–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
+Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for eleven players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 61–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
 
 ## Long races: 1,000 and 10,000 pieces
 
-Search helps long races mostly by keeping the player alive. With it, the generator network, and the student within error, average about 87,000 points over 1,000 pieces and about 760,000 over 10,000.
+**With search, the two students continued at horizon 500 are our best players over 10,000 pieces:** 67.2% and 67.5% of the maximum score, against 63.3% for the student and 62.1% for the generator with the same search. Search helps long races mostly by keeping the player alive.
 
-Races from empty: 512 of 1,000 pieces (blocks 0–1) and 256 of 10,000 (block 0), the same pieces for every player. Generator is run 1, with pruned search to 80%; adaptive is at price 0.01. Zen is `seven-051-2h-decayed`, the small width-32 network, planning up to 500 pieces, with unpruned search. Deaths leave out the last 50 pieces, where topping out costs little.
+Races from empty, the same pieces for every player: blocks 0–1 at 1,000 pieces, and block 0, or blocks 0–1 for the players with 512 races, at 10,000. The maximum is 120 points a piece over the whole race, topped out or not. Generator is run 1, with pruned search to 80%; adaptive is two ahead at price 0.01. Zen is `seven-051-2h-decayed`, the small width-32 network, planning up to 500 pieces, with unpruned search. Tetris rate is the share of lines cleared by Tetrises. Deaths leave out the last 50 pieces, where topping out costs little.
 
-| player | race | points | points per piece of the race | points per piece placed | topped out | deaths per million pieces | µs a move |
+| player | pieces | races | % of max | Tetris rate | topped out | deaths per million pieces | µs a move |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Generator, greedy | 1,000 | 79,095 ± 607 | 79.1 | 82.2 | 14.5% | 96 | 38 |
-| Generator, best 3, one ahead | 1,000 | 85,770 ± 516 | 85.8 | 87.5 | 5.7% | 44 | 129 |
-| Generator, adaptive | 1,000 | 87,253 ± 473 | 87.3 | 88.8 | 6.2% | 42 | 450 |
-| Generator, 3/2, two ahead | 1,000 | 87,091 ± 543 | 87.1 | 89.0 | 7.6% | 48 | 928 |
-| Student, greedy | 1,000 | 80,530 ± 593 | 80.5 | 83.2 | 16.2% | 80 |  |
-| Student, best 3, one ahead | 1,000 | 86,254 ± 504 | 86.3 | 87.9 | 9.6% | 38 |  |
-| Student, adaptive | 1,000 | 86,356 ± 604 | 86.4 | 89.1 | 10.7% | 76 |  |
-| Zen, greedy | 1,000 | 69,972 ± 762 | 70.0 | 75.1 | 31.8% | 166 | 35 |
-| Zen, best 3, one ahead | 1,000 | 81,273 ± 312 | 81.3 | 81.9 | 14.8% | 27 | 698 |
-| Generator, greedy | 10,000 | 569,878 ± 17,792 | 57.0 | 82.8 | 60.9% | 85 | 46 |
-| Generator, best 3, one ahead | 10,000 | 731,641 ± 16,487 | 73.2 | 88.1 | 32.8% | 37 | 131 |
-| Generator, adaptive | 10,000 | 756,791 ± 15,888 | 75.7 | 89.4 | 30.5% | 35 | 452 |
-| Generator, 3/2, two ahead | 10,000 | 760,383 ± 16,160 | 76.0 | 89.8 | 31.2% | 34 | 914 |
-| Student, greedy | 10,000 | 616,190 ± 18,264 | 61.6 | 84.0 | 53.5% | 66 |  |
-| Student, best 3, one ahead | 10,000 | 731,467 ± 17,213 | 73.1 | 88.7 | 35.5% | 39 |  |
-| Student, adaptive | 10,000 | 749,592 ± 17,694 | 75.0 | 89.8 | 30.5% | 33 |  |
-| Student continued at horizon 500, seed 1, adaptive | 10,000 | 797,766 ± 12,835 | 79.8 | 88.4 | 27.0% | 25 |  |
-| Student continued at horizon 500, seed 2, adaptive | 10,000 | 801,441 ± 13,338 | 80.1 | 88.3 | 21.9% | 19 |  |
-| Zen, greedy | 10,000 | 445,820 ± 17,451 | 44.6 | 74.4 | 77.7% | 118 | 34 |
-| Zen, best 3, one ahead | 10,000 | 722,934 ± 13,369 | 72.3 | 82.0 | 34.4% | 27 | 698 |
+| Generator, greedy | 1,000 | 512 | 65.9 ± 0.5 | 63.6% | 14.5% | 96 | 38 |
+| Generator, best 3, one ahead | 1,000 | 512 | 71.5 ± 0.4 | 68.7% | 5.7% | 44 | 129 |
+| Generator, adaptive | 1,000 | 512 | 72.7 ± 0.4 | 70.0% | 6.2% | 42 | 450 |
+| Generator, 3/2, two ahead | 1,000 | 512 | 72.6 ± 0.5 | 70.2% | 7.6% | 48 | 928 |
+| Student, greedy | 1,000 | 512 | 67.1 ± 0.5 | 64.6% | 16.2% | 80 |  |
+| Student, best 3, one ahead ‡ | 1,000 | 512 | 71.9 ± 0.4 | 69.1% | 9.6% | 38 |  |
+| Student, adaptive ‡ | 1,000 | 512 | 72.0 ± 0.5 | 70.3% | 10.7% | 76 |  |
+| Zen, greedy | 1,000 | 512 | 58.3 ± 0.6 | 56.5% | 31.8% | 166 | 35 |
+| Zen, best 3, one ahead | 1,000 | 512 | 67.7 ± 0.3 | 63.1% | 14.8% | 27 | 698 |
+| Generator, greedy | 10,000 | 256 | 47.5 ± 1.5 | 63.1% | 60.9% | 85 | 46 |
+| Generator, best 3, one ahead | 10,000 | 256 | 61.0 ± 1.4 | 68.3% | 32.8% | 37 | 131 |
+| Generator, adaptive | 10,000 | 512 | 62.1 ± 1.0 | 69.5% | 33.0% | 38 | 452 |
+| Generator, 3/2, two ahead | 10,000 | 256 | 63.4 ± 1.3 | 69.9% | 31.2% | 34 | 914 |
+| Student, greedy | 10,000 | 256 | 51.3 ± 1.5 | 64.3% | 53.5% | 66 |  |
+| Student, best 3, one ahead ‡ | 10,000 | 256 | 61.0 ± 1.4 | 68.9% | 35.5% | 39 |  |
+| Student, adaptive | 10,000 | 512 | 63.3 ± 1.0 | 70.0% | 31.8% | 35 | 330 † |
+| Student continued at horizon 500, seed 1, adaptive | 10,000 | 512 | 67.2 ± 0.7 | 68.6% | 23.0% | 21 | 360 † |
+| Student continued at horizon 500, seed 2, adaptive | 10,000 | 512 | 67.5 ± 0.7 | 68.6% | 19.9% | 18 | 350 † |
+| Zen, greedy | 10,000 | 256 | 37.2 ± 1.5 | 54.8% | 77.7% | 118 | 34 |
+| Zen, best 3, one ahead | 10,000 | 256 | 60.2 ± 1.1 | 62.1% | 34.4% | 27 | 698 |
 
-- **At 10,000 pieces dying is the limit for every greedy player.** The generator's greedy races that finish average 833,055, so deaths cost it 263,000 points, about a third. With best-3 search they cost 151,000, about a sixth. Zen's cost it 303,000 greedy and 99,000 with search.
-- **Search with the generator:** best 3 over greedy is +161,763 ± 23,954 at 10,000 pieces. Two pieces ahead over one is not settled there (+28,742 ± 22,621), though it is ahead at 1,000 (+1,321 ± 676), as is the adaptive dial (+1,484 ± 665).
-- **Generator against Zen, both with best 3:** +4,497 ± 545 at 1,000 pieces, but +8,707 ± 20,367 at 10,000, a tie. Zen scores less per piece and dies less often. Its search is unpruned, so it has five times the time a move.
-- **The student keeps no clear lead in long races.** Over the generator it is +1,435 ± 787 greedy, +484 ± 701 with the best 3 and −898 ± 733 adaptive at 1,000 pieces, then +46,312 ± 24,334, −174 ± 23,380 and −7,199 ± 22,570 at 10,000. It plans at most 340 pieces ahead. Its times are blank because it ran on a slower machine.
-- **The two [horizon-500 students](#horizon-500-for-long-play) score highest over 10,000 pieces.** Both use the horizon-340 student's pruner and search table, and plan 500 ahead. The mean of the two is +50,012 ± 20,367 over the student, +42,813 ± 18,217 over the generator's adaptive search and +39,221 ± 19,069 over its 3/2. Each lead is a little over two standard errors, on the same 256 games, so they want confirming on fresh ones. They score about 1.5% less a piece and die less often. The pruner has no measurable bias: best 3 pruned is +635 ± 583 and −810 ± 519 against unpruned, over 512 races of 1,000 pieces.
-- **Zen networks' pruned searches here used a mistaken pruner input.** While a race had more pieces left than the network plans ahead, `race.c` told the pruner that one line was left, so it kept far too many replies. Fixed on 22 December: over four games the horizon-500 student now values 130 networks a move, not about 500. Points can shift either way, and the student and horizon-500 adaptive rows are being replayed. Races no longer than the horizon, the generator's rows and unpruned play are unchanged.
-- 256 races leave about ±20,000 on any difference at 10,000 pieces. Separating the best players needs several times more.
+† Timed beside the generator's adaptive search in interleaved races on a slower machine (474, 524 and 504 µs against its 658), and scaled to its 452. ‡ Played with the pruner fault described below.
 
-**How the generator is shown a long race.** It was trained on 130-line games and spends lines as a limited resource. Holding its input at 130 until the end approaches makes clearing a line look free, and it burns them: 66,452 points over 1,000 pieces on block 2, against 78,205 when the offset is set once a move from the board in play, so that each line cleared still costs one. The level shown makes no measurable difference from 70 to 130 lines (blocks 2–5). `race.c` does this for any race over 340 pieces.
+- **Horizon 500 over 10,000 pieces, in percentage points.** The mean of the two seeds is **+4.05 ± 1.13 over the student** and +5.27 ± 1.17 over the generator, both with the same search, over 512 paired races. Block 1 was raced after block 0 had suggested this, and gives +3.45 ± 1.56 and +6.21 ± 1.69 alone. Each seed leads the student (+3.92 ± 1.24 and +4.18 ± 1.25). Their Tetris rate is slightly lower, and they die about half as often. Both [grew from one network](#horizon-500-for-long-play), and use the horizon-340 student's pruner and search table. These are development blocks.
+- **At 10,000 pieces dying is the limit for every greedy player.** The generator's greedy races that finish average 69.4%, so deaths cost it 21.9 points, about a third. With best-3 search they cost 12.6, about a sixth. Zen's cost it 25.3 greedy and 8.3 with search.
+- **Search with the generator:** best 3 over greedy is +13.5 ± 2.0 at 10,000 pieces. Two pieces ahead over one is not settled there (+2.4 ± 1.9), though it is ahead at 1,000 (+1.1 ± 0.6), as is the adaptive dial (+1.2 ± 0.6).
+- **Generator against Zen, both with best 3:** +3.7 ± 0.5 at 1,000 pieces, but +0.7 ± 1.7 at 10,000, a tie. Zen scores less per piece and dies less often. Its search is unpruned, so it has five times the time a move.
+- **The student keeps no clear lead over the generator in long races.** It is +1.2 ± 0.7 greedy at 1,000 pieces, and +3.9 ± 2.0 greedy and +1.2 ± 1.3 adaptive at 10,000. It plans at most 340 pieces ahead.
+- **A fault in the pruned searches of Zen networks, fixed on 22 December.** While a race had more pieces left than the network plans ahead, `race.c` told the pruner that one line was left, so it kept far too many replies. The three Zen players' adaptive races at 10,000 pieces are replayed here with the fix. They value about 130 networks a move instead of about 500, taking about a third of the time, and score no differently: +0.6 ± 0.9 on average over the 256 races of block 0. The faulty ones are in [`superseded`](results/superseded/long-races-one-line-left.csv). Rows marked ‡ still have the fault. The generator, greedy play, unpruned search and races no longer than the plan never had it. `tests/planned.c` guards against it.
+- 256 races leave about ±1.7 points on any difference at 10,000 pieces.
+
+**How the generator is shown a long race.** It was trained on 130-line games and spends lines as a limited resource. Holding its input at 130 until the end approaches makes clearing a line look free, and it burns them: 55.4% over 1,000 pieces on block 2, against 65.2% when the offset is set once a move from the board in play, so that each line cleared still costs one. The level shown makes no measurable difference from 70 to 130 lines (blocks 2–5). `race.c` does this for any race over 340 pieces.
 
 [Every race](results/long-races.csv) and [share alive over the race](results/long-races-survival.csv).
 
@@ -1455,25 +1457,25 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 
 #### Horizon 500 for long play
 
-**Continuing the student at horizon 500 makes it better over 10,000 pieces, by about 11% on average, at a small cost over 340.** Two seeds continued from the first seed's constant-rate state at 14,596 updates with `CAP=500 CLOCK=340`, so the clock inputs kept their old scale, and with the 64 streams' clocks spread over 1–500. Rate 0.0001, and 1,000 further updates of decay for each copy scored. Every copy is listed; none was picked. 340 pieces: blocks 0–3 (1,024 races). 10,000 pieces: block 0 (256 races). Greedy, and each network plans as far ahead as it was trained for. Changes are paired with the first row; ± is race luck only. [Every race](results/student-horizon-500.csv).
+**Continuing the student at horizon 500 makes it better over 10,000 pieces, by 5.4 points of the maximum score on average, at a small cost over 340.** Two seeds continued from the first seed's constant-rate state at 14,596 updates with `CAP=500 CLOCK=340`, so the clock inputs kept their old scale, and with the 64 streams' clocks spread over 1–500. Rate 0.0001, and 1,000 further updates of decay for each copy scored. Every copy is listed; none was picked. 340 pieces: blocks 0–3 (1,024 races). 10,000 pieces: block 0 (256 races). Greedy, and each network plans as far ahead as it was trained for. Changes are paired with the first row; ± is race luck only. [Every race](results/student-horizon-500.csv).
 
-| Horizon | Seed | Updates | 340 pieces | Change | 10,000 pieces | Change | Topped out in 10,000 |
+| Horizon | Seed | Updates | 340 pieces, % of max (points) | Change | 10,000 pieces, % of max | Change | Topped out in 10,000 |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 340 | 1 | 14,596 | 27,523 |  | 616,190 |  | 54% |
-| 340 | 1 | 21,148 | 27,437 | −86 ± 176 | 559,636 | −56,554 ± 25,668 | 61% |
-| 340 | 1 | 27,420 | 27,524 | +1 ± 183 | 542,404 | −73,786 ± 24,962 | 66% |
-| 340 | 2 | 14,596 | 27,134 | −389 ± 179 | 614,164 | −2,027 ± 26,510 | 51% |
-| 340 | 2 | 21,148 | 27,473 | −50 ± 173 | 625,138 | +8,948 ± 24,840 | 57% |
-| 500 | 1 | 20,596 | 27,098 | −425 ± 180 | 679,808 | +63,618 ± 23,071 | 45% |
-| 500 | 1 | 26,596 | 27,334 | −190 ± 184 | 641,151 | +24,961 ± 24,971 | 54% |
-| 500 | 1 | 32,596 | 27,256 | −268 ± 167 | 676,520 | +60,330 ± 23,541 | 45% |
-| 500 | 2 | 20,596 | 27,264 | −259 ± 169 | 664,326 | +48,136 ± 25,153 | 40% |
-| 500 | 2 | 26,596 | 27,242 | −281 ± 169 | 621,771 | +5,581 ± 25,496 | 54% |
+| 340 | 1 | 14,596 | 67.5 (27,523) |  | 51.3 |  | 54% |
+| 340 | 1 | 21,148 | 67.2 (27,437) | −0.21 ± 0.43 | 46.6 | −4.71 ± 2.14 | 61% |
+| 340 | 1 | 27,420 | 67.5 (27,524) | +0.00 ± 0.45 | 45.2 | −6.15 ± 2.08 | 66% |
+| 340 | 2 | 14,596 | 66.5 (27,134) | −0.95 ± 0.44 | 51.2 | −0.17 ± 2.21 | 51% |
+| 340 | 2 | 21,148 | 67.3 (27,473) | −0.12 ± 0.42 | 52.1 | +0.75 ± 2.07 | 57% |
+| 500 | 1 | 20,596 | 66.4 (27,098) | −1.04 ± 0.44 | 56.7 | +5.30 ± 1.92 | 45% |
+| 500 | 1 | 26,596 | 67.0 (27,334) | −0.47 ± 0.45 | 53.4 | +2.08 ± 2.08 | 54% |
+| 500 | 1 | 32,596 | 66.8 (27,256) | −0.66 ± 0.41 | 56.4 | +5.03 ± 1.96 | 45% |
+| 500 | 2 | 20,596 | 66.8 (27,264) | −0.63 ± 0.41 | 55.4 | +4.01 ± 2.10 | 40% |
+| 500 | 2 | 26,596 | 66.8 (27,242) | −0.69 ± 0.41 | 51.8 | +0.47 ± 2.12 | 54% |
 
-- **The averages at 10,000 pieces are 656,715 and 591,506, a gap of 65,209 ± 10,695.** The two ranges overlap: the weakest horizon-500 copy is just below the best horizon-340 one.
-- **Don't plan further ahead than a network was trained for.** An earlier version of this table had the horizon-340 copies planning 500. That cost four of the five 49,000 to 167,000 points, and made the gap look like 177,000. The first seed's 14,596 copy lost least (17,000 ± 24,000). Those races are in the file too, marked by `planning_horizon`.
-- Part of the gap may be the start: both horizon-500 seeds began from the training state behind the first row. They end 6,000 to 64,000 above it, where the same run continued at horizon 340 fell by 57,000 to 74,000.
-- At 340 pieces they average 180 below the horizon-340 copies, so horizon 340 remains the choice for those races.
+- **The averages at 10,000 pieces are 54.7% and 49.3% of the maximum, a gap of 5.4 ± 0.9 points.** The two ranges overlap: the weakest horizon-500 copy is just below the best horizon-340 one.
+- **Don't plan further ahead than a network was trained for.** An earlier version of this table had the horizon-340 copies planning 500. That cost four of the five 4 to 14 points of the maximum, and made the gap look almost three times as big. The first seed's 14,596 copy lost least (1.4 ± 2.0). Those races are in the file too, marked by `planning_horizon`.
+- Part of the gap may be the start: both horizon-500 seeds began from the training state behind the first row. They end 0.5 to 5.3 points above it, where the same run continued at horizon 340 fell by 4.7 to 6.1.
+- At 340 pieces they average 0.4 points (180) below the horizon-340 copies, so horizon 340 remains the choice for those races.
 - More training past 20,596 updates isn't helping: the first seed's three copies show no trend, and the second seed's later copy is the weaker.
 - Over 1,000 pieces no horizon-500 copy is clearly different from the reference.
 - **With adaptive search they are also our best players over 10,000 pieces:** see [long races](#long-races-1000-and-10000-pieces).
@@ -1736,29 +1738,54 @@ After 2,400 + 1,000 updates the order was different, so short runs can't pick a 
 
 Two things differ, and this doesn't separate them: how fresh the decisions are, and how far the trace reaches. It stops at the update's edge, which is about 8 pieces for each board with 500 decisions and 16 with 1,000. 2,000 decisions is still to be tried.
 
+### Left and right wells
+
+**The game isn't symmetric, and networks that keep the well on the right have learned to use it.** Some landings exist on a board and not on its reflection. Only I, S and Z lying flat differ, on 2–3% of boards. Their upright orientation is off-centre, so turning flat inside the stack reaches further left than right, and a gap under an overhang on the left can be filled when its mirror image can't. A right well leaves more of those. [`tests/sides.c`](tests/sides.c) counts them.
+
+Eight of the hour-long networks above, each raced as trained and mirrored exactly, on the same pieces. Changes are in percentage points of the maximum, ± race luck:
+
+| well | rate | seed | mirrored, against as trained |
+|---|---|---|---:|
+| right | 0.00025 | 3626284108 | −0.24 ± 0.15 |
+| right | 0.00025 | 642556484 | −0.57 ± 0.16 |
+| right | 0.0005 | 1285976916 | −1.67 ± 0.16 |
+| right | 0.0005 | 3626284108 | −1.21 ± 0.16 |
+| left | 0.00025 | 1103189712 | +0.12 ± 0.16 |
+| left | 0.00025 | 1285976916 | +0.09 ± 0.16 |
+| left | 0.001 | 1103189712 | −0.05 ± 0.16 |
+| left | 0.001 | 642556484 | +0.24 ± 0.17 |
+
+- **Right-well networks lose 0.92 ± 0.32 when mirrored; left-well ones change by +0.10 ± 0.06** (standard errors over four networks each).
+- Training settles on either side by chance: 4 of these 8 went right.
+- **This doesn't show that a right well is stronger.** At rate 0.0005 the two right-well seeds score 65.5% and 65.9% of max and the two left-well ones 65.2% and 65.6%.
+- [Races](results/tune/mirrored.csv).
+
 ### A rate that falls from the start
 
-**Lowering the rate smoothly over the whole run scores a little higher on average than holding it constant and decaying at the end, but four seeds can't settle it.** After about 8,400 updates it is 156 points ahead, ± 148 over seeds. At about 23,600 updates it is 135 ahead over two seeds. Most of the gain is on one weak seed.
+**No clear winner between lowering the rate smoothly over the whole run and holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). Every gain comes from a seed where the two schedules also put the well on different sides, so side and schedule can't be told apart here.
 
-The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. ± covers race luck only.
+The recipe above from random weights, same seeds and pieces on both sides. The falling rate follows a cosine from 0.0005 to 0.00002 with no separate decay; the constant one has the usual 1,000 updates of decay. Greedy, blocks 0–31, 8,192 races a network. Scores are % of max, raw points in brackets. ± covers race luck only unless it says otherwise.
 
-| Updates (constant / falling) | Seed | Constant | Falling | Falling − constant |
-|---|---|---:|---:|---:|
-| 8,600 / 8,600 | 1717972484 | 26,125 | 26,696 | +571 ± 74 |
-| 8,600 / 8,600 | 2469936583 | 26,990 | 26,856 | −134 ± 61 |
-| 8,200 / 8,200 | 642556484 | 26,585 | 26,672 | +87 ± 53 |
-| 8,200 / 8,200 | 1103189712 | 26,749 | 26,848 | +99 ± 86 |
-| **mean of four** | | **26,612** | **26,768** | **+156** ± 148 over seeds |
-| 23,800 / 23,400 | 1717972484 | [26,834](models/onephase-1717972484-23800.bin) | [27,161](models/onephase-falling-1717972484-23400.bin) | +326 ± 63 |
-| 23,800 / 23,400 | 2469936583 | [27,514](models/onephase-2469936583-23800.bin) | [27,457](models/onephase-falling-2469936583-23400.bin) | −57 ± 54 |
-| **mean of two** | | **27,174** | **27,309** | **+135** ± 43 (race luck) |
+| Updates (constant / falling) | Seed | Constant | Its well | Falling | Its well | Falling − constant |
+|---|---|---:|---|---:|---|---:|
+| 8,600 / 8,600 | 1717972484 | 64.0% (26,125) | left | 65.4% (26,696) | right | +1.40 ± 0.18 |
+| 8,200 / 8,200 | 642556484 | 65.2% (26,585) | left* | 65.4% (26,672) | right | +0.21 ± 0.13 |
+| 8,200 / 8,200 | 1103189712 | 65.6% (26,749) | left* | 65.8% (26,848) | right | +0.24 ± 0.21 |
+| 8,600 / 8,600 | 2469936583 | 66.2% (26,990) | right | 65.8% (26,856) | right | −0.33 ± 0.15 |
+| **mean of four** | | **65.2%** (26,612) | | **65.6%** (26,768) | | **+0.38** ± 0.36 over seeds |
+| 23,800 / 23,400 | 1717972484 | [65.8% (26,834)](models/onephase-1717972484-23800.bin) | left | [66.6% (27,161)](models/onephase-falling-1717972484-23400.bin) | right | +0.80 ± 0.15 |
+| 23,800 / 23,400 | 2469936583 | [67.4% (27,514)](models/onephase-2469936583-23800.bin) | right | [67.3% (27,457)](models/onephase-falling-2469936583-23400.bin) | right | −0.14 ± 0.13 |
+| **mean of two** | | **66.6%** (27,174) | | **66.9%** (27,309) | | **+0.33** ± 0.11 (race luck) |
 
-![Constant against falling rates, by seed](results/falling/falling-rate-v1.png)
+\* Read from the same seed's later copies, at 16,000 and 16,200 updates.
 
-- **The falling runs land closer together.** At about 8,400 updates they span 184 points and the constant ones 865. That was noticed afterwards, on four seeds, so treat it as a hint.
-- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 192 ± 61. The falling pair averages 27,383, which is 333 ± 73 above run 1 of the generator and level with the first student (−64 ± 72). The constant pair averages 27,190. No single network clearly passes the student; the best two are 66 ± 83 and 62 ± 82 above it.
-- **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 339 ± 66 and 287 ± 63.
-- **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 214 to 516 points; the fourth is level.
+![Constant against falling rates, by seed](results/falling/falling-rate-v2.png)
+
+- **Side and schedule moved together.** All four falling runs settled on a right well; three of the four constant ones settled on a left well. Falling is ahead exactly where the sides differ, and behind on the only seed where both are right. A [right well](#left-and-right-wells) may score better, a falling rate may help, or the seeds may just differ. A fair test needs pairs on the same side, or many more seeds.
+- **The falling runs land closer together:** 0.45 points of max from lowest to highest, against 2.12 for the constant ones. That was noticed afterwards, and may also come from the sides.
+- **On fresh races** (blocks 100–115, all four longer networks, raced once), falling is ahead by 0.47 ± 0.15. The falling pair averages 67.1% of max (27,383), which is 0.82 ± 0.18 above run 1 of the generator and level with the first student (−0.16 ± 0.18). The constant pair averages 66.6% (27,190). No single network clearly passes the student; the best two are 0.16 ± 0.20 and 0.15 ± 0.20 above it.
+- **Longer still helps.** With the constant rate, going from about 14,000 to 23,800 updates added 0.83 ± 0.16 and 0.70 ± 0.15.
+- **Judge a falling run only at its end.** Part-way, three of four of its networks trail the constant run's decayed copy from about the same time, by 0.52 to 1.26; the fourth is level.
 - **Clocks.** The longer falling runs followed time, not updates, and the machine slowed to about half speed after 5,400 to 5,600 updates. Their rate therefore fell faster per update from there than an even cosine. Both kinds took about 4.2 core-hours. The shorter ones followed updates. Compare updates, not hours, with other runs.
 - The constant scores for seeds 642556484 and 1103189712 are from [the runs for hours](results/deep/races.csv).
 

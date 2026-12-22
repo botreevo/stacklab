@@ -61,6 +61,7 @@ static void replay(char **a){
   printf("%d,%d,%d,%ld,%.3f\n",g++,times,died,n,(double)(clock()-t)/CLOCKS_PER_SEC);
  }
 }
+#ifndef NO_MAIN
 int main(int argc,char **argv){
  if(argc==5&&!strcmp(argv[1],"levels"))levels(argv,0);
  else if(argc==7&&!strcmp(argv[1],"spells"))levels(argv,1);
@@ -68,3 +69,4 @@ int main(int argc,char **argv){
  else if(argc==5&&!strcmp(argv[1],"rate"))rate(argv);
  else{fprintf(stderr,"see the top of src/doomboth.c\n");return 2;}
 }
+#endif

@@ -1,0 +1,257 @@
+player,levels,method,rounds,pieces_played,pieces_per_life,low,high,rel_se
+log-s1,height,any,8,1979858,5.171e+04,2.87e+04,9.317e+04,0.249
+log-s1,risk,any,8,2126962,1.077e+05,8.792e+04,1.319e+05,0.086
+mean-bank-s1,height,any,8,3057328,8.33e+04,5.804e+04,1.195e+05,0.153
+mean-bank-s1,risk,any,8,2424179,3.183e+05,2.659e+05,3.81e+05,0.076
+rc-1e8,height,any,8,1306248,1.946e+05,3.057e+04,1.239e+06,0.783
+rc-1e8,risk,any,8,2122631,3.504e+05,3.079e+05,3.987e+05,0.055
+survive-1,height,any,8,5683673,6.665e+04,4.242e+04,1.047e+05,0.191
+survive-1,risk,any,8,2998720,3.639e+05,3.049e+05,4.344e+05,0.075
+tetris-15000,height,any,8,1412455,2.512e+04,1.713e+04,3.685e+04,0.162
+tetris-15000,risk,any,8,1803844,3.234e+04,2.736e+04,3.822e+04,0.071
+tetris-150000,height,any,8,2040347,2.852e+04,1.42e+04,5.73e+04,0.295
+tetris-150000,risk,any,8,2099508,8.764e+04,8.151e+04,9.423e+04,0.031
+log-s1,height,staged,8,1535349,8.734e+05,4.826e+05,1.581e+06,0.251
+log-s1,height,markov height,8,1535349,6.836e+05,3.331e+05,1.403e+06,0.304
+log-s1,height,weighted height,8,1535349,8.732e+05,4.726e+05,1.614e+06,0.260
+log-s1,height,markov cells,8,1535349,5.067e+05,2.344e+05,1.095e+06,0.326
+log-s1,height,weighted cells,8,1535349,8.837e+05,4.955e+05,1.576e+06,0.245
+log-s1,risk,staged,8,1705971,6.655e+05,5.513e+05,8.033e+05,0.080
+log-s1,risk,markov risk,8,1705971,6.423e+04,5.722e+04,7.21e+04,0.049
+log-s1,risk,weighted risk,8,1705971,6.662e+05,5.498e+05,8.073e+05,0.081
+log-s1,risk,markov fine,8,1705971,6.286e+04,5.582e+04,7.078e+04,0.050
+log-s1,risk,weighted fine,8,1705971,6.656e+05,5.494e+05,8.064e+05,0.081
+log-s1,risk,markov height,8,1705971,1131,1045,1224,0.033
+log-s1,risk,weighted height,8,1705971,6.639e+05,5.46e+05,8.073e+05,0.083
+log-s1,risk,markov cells,8,1705971,4046,3840,4263,0.022
+log-s1,risk,weighted cells,8,1705971,6.501e+05,5.364e+05,7.88e+05,0.081
+mean-bank-s1,height,staged,8,1909499,3.281e+06,1.944e+06,5.538e+06,0.221
+mean-bank-s1,height,markov height,8,1909499,2.132e+06,1.125e+06,4.039e+06,0.270
+mean-bank-s1,height,weighted height,8,1909499,3.28e+06,1.933e+06,5.563e+06,0.223
+mean-bank-s1,height,markov cells,8,1909499,1.599e+06,7.086e+05,3.609e+06,0.344
+mean-bank-s1,height,weighted cells,8,1909499,3.23e+06,1.901e+06,5.486e+06,0.224
+mean-bank-s1,risk,staged,8,1909335,2.556e+06,2.164e+06,3.019e+06,0.070
+mean-bank-s1,risk,markov risk,8,1909335,1.273e+05,1.166e+05,1.39e+05,0.037
+mean-bank-s1,risk,weighted risk,8,1909335,2.554e+06,2.166e+06,3.012e+06,0.070
+mean-bank-s1,risk,markov fine,8,1909335,1.259e+05,1.149e+05,1.38e+05,0.039
+mean-bank-s1,risk,weighted fine,8,1909335,2.557e+06,2.168e+06,3.017e+06,0.070
+mean-bank-s1,risk,markov height,8,1909335,1891,1687,2120,0.048
+mean-bank-s1,risk,weighted height,8,1909335,2.566e+06,2.154e+06,3.056e+06,0.074
+mean-bank-s1,risk,markov cells,8,1909335,8724,7322,1.039e+04,0.074
+mean-bank-s1,risk,weighted cells,8,1909335,2.576e+06,2.187e+06,3.035e+06,0.069
+rc-1e8,height,staged,8,1256852,2.617e+06,8.124e+05,8.432e+06,0.495
+rc-1e8,height,markov height,8,1256852,2.612e+06,5.635e+05,1.211e+07,0.649
+rc-1e8,height,weighted height,8,1256852,2.614e+06,6.211e+05,1.1e+07,0.608
+rc-1e8,height,markov cells,8,1256852,2.389e+06,5.447e+05,1.048e+07,0.625
+rc-1e8,height,weighted cells,8,1256852,2.626e+06,6.23e+05,1.107e+07,0.608
+rc-1e8,risk,staged,8,1711810,2.134e+06,1.621e+06,2.811e+06,0.116
+rc-1e8,risk,markov risk,8,1711810,1.905e+05,1.099e+05,3.303e+05,0.233
+rc-1e8,risk,weighted risk,8,1711810,2.136e+06,1.604e+06,2.845e+06,0.121
+rc-1e8,risk,markov fine,8,1711810,1.857e+05,1.072e+05,3.219e+05,0.233
+rc-1e8,risk,weighted fine,8,1711810,2.137e+06,1.608e+06,2.84e+06,0.120
+rc-1e8,risk,markov height,8,1711810,1187,1119,1259,0.025
+rc-1e8,risk,weighted height,8,1711810,2.129e+06,1.598e+06,2.836e+06,0.121
+rc-1e8,risk,markov cells,8,1711810,3736,3419,4082,0.037
+rc-1e8,risk,weighted cells,8,1711810,2.105e+06,1.541e+06,2.876e+06,0.132
+survive-1,height,staged,8,2750359,4.525e+06,3.227e+06,6.346e+06,0.143
+survive-1,height,markov height,8,2750359,2.243e+06,1.539e+06,3.269e+06,0.159
+survive-1,height,weighted height,8,2750359,4.538e+06,3.203e+06,6.429e+06,0.147
+survive-1,height,markov cells,8,2750359,1.43e+06,9.967e+05,2.053e+06,0.153
+survive-1,height,weighted cells,8,2750359,4.561e+06,3.245e+06,6.412e+06,0.144
+survive-1,risk,staged,8,2209776,3.972e+06,3.235e+06,4.877e+06,0.087
+survive-1,risk,markov risk,8,2209776,2.078e+05,1.703e+05,2.536e+05,0.084
+survive-1,risk,weighted risk,8,2209776,3.975e+06,3.237e+06,4.881e+06,0.087
+survive-1,risk,markov fine,8,2209776,2.009e+05,1.666e+05,2.423e+05,0.079
+survive-1,risk,weighted fine,8,2209776,3.969e+06,3.239e+06,4.865e+06,0.086
+survive-1,risk,markov height,8,2209776,1988,1539,2569,0.108
+survive-1,risk,weighted height,8,2209776,3.985e+06,3.227e+06,4.92e+06,0.089
+survive-1,risk,markov cells,8,2209776,1.371e+04,1.085e+04,1.732e+04,0.099
+survive-1,risk,weighted cells,8,2209776,3.987e+06,3.26e+06,4.877e+06,0.085
+tetris-15000,height,staged,8,1308724,1.623e+05,1.048e+05,2.516e+05,0.185
+tetris-15000,height,markov height,8,1308724,1.622e+05,9.657e+04,2.724e+05,0.219
+tetris-15000,height,weighted height,8,1308724,1.626e+05,1.036e+05,2.553e+05,0.191
+tetris-15000,height,markov cells,8,1308724,1.382e+05,8.53e+04,2.239e+05,0.204
+tetris-15000,height,weighted cells,8,1308724,1.635e+05,1.039e+05,2.574e+05,0.192
+tetris-15000,risk,staged,8,1496262,1.432e+05,1.295e+05,1.583e+05,0.042
+tetris-15000,risk,markov risk,8,1496262,2.301e+04,2.172e+04,2.438e+04,0.024
+tetris-15000,risk,weighted risk,8,1496262,1.427e+05,1.294e+05,1.573e+05,0.041
+tetris-15000,risk,markov fine,8,1496262,2.285e+04,2.156e+04,2.421e+04,0.024
+tetris-15000,risk,weighted fine,8,1496262,1.427e+05,1.294e+05,1.573e+05,0.041
+tetris-15000,risk,markov height,8,1496262,672.7,636.5,711,0.023
+tetris-15000,risk,weighted height,8,1496262,1.427e+05,1.293e+05,1.575e+05,0.042
+tetris-15000,risk,markov cells,8,1496262,2033,1963,2105,0.015
+tetris-15000,risk,weighted cells,8,1496262,1.422e+05,1.296e+05,1.561e+05,0.039
+tetris-150000,height,staged,8,1551690,4.36e+05,1.775e+05,1.071e+06,0.380
+tetris-150000,height,markov height,8,1551690,3.7e+05,1.268e+05,1.08e+06,0.453
+tetris-150000,height,weighted height,8,1551690,4.354e+05,1.629e+05,1.164e+06,0.416
+tetris-150000,height,markov cells,8,1551690,2.716e+05,9.748e+04,7.569e+05,0.433
+tetris-150000,height,weighted cells,8,1551690,4.306e+05,1.621e+05,1.144e+06,0.413
+tetris-150000,risk,staged,8,1692589,5.946e+05,5.169e+05,6.838e+05,0.059
+tetris-150000,risk,markov risk,8,1692589,5.577e+04,4.687e+04,6.636e+04,0.074
+tetris-150000,risk,weighted risk,8,1692589,5.945e+05,5.175e+05,6.83e+05,0.059
+tetris-150000,risk,markov fine,8,1692589,5.46e+04,4.595e+04,6.487e+04,0.073
+tetris-150000,risk,weighted fine,8,1692589,5.94e+05,5.163e+05,6.834e+05,0.059
+tetris-150000,risk,markov height,8,1692589,1119,1059,1182,0.023
+tetris-150000,risk,weighted height,8,1692589,5.952e+05,5.179e+05,6.839e+05,0.059
+tetris-150000,risk,markov cells,8,1692589,3859,3551,4194,0.035
+tetris-150000,risk,weighted cells,8,1692589,5.919e+05,5.104e+05,6.863e+05,0.063
+both-1e8,height,any,8,2051097,3.058e+04,1.439e+04,6.495e+04,0.319
+both-1e8,risk,any,8,2032155,9.204e+04,7.395e+04,1.145e+05,0.093
+log-bank-s1,height,any,8,3338762,2.341e+04,1.815e+04,3.02e+04,0.108
+log-bank-s1,risk,any,8,2245053,1.148e+05,9.116e+04,1.445e+05,0.097
+log-s2,height,any,8,2049841,2.293e+04,9723,5.407e+04,0.363
+log-s2,risk,any,8,2139115,9.893e+04,8.8e+04,1.112e+05,0.050
+mean-bank-s2,height,any,8,3068855,5.738e+04,2.629e+04,1.252e+05,0.330
+mean-bank-s2,risk,any,8,2564698,4.135e+05,3.342e+05,5.116e+05,0.090
+mean-s1,height,any,8,2856700,3.427e+04,1.875e+04,6.265e+04,0.255
+mean-s1,risk,any,8,2262574,1.295e+05,1.119e+05,1.498e+05,0.062
+rc-1e7,height,any,8,1250696,5.01e+04,1.198e+04,2.095e+05,0.605
+rc-1e7,risk,any,8,1800859,9.079e+04,7.678e+04,1.074e+05,0.071
+rc-3e7,height,any,8,1317594,1.193e+05,3.396e+04,4.19e+05,0.531
+rc-3e7,risk,any,8,1952222,1.771e+05,1.417e+05,2.214e+05,0.094
+rc-3e8,height,any,8,1359952,1.754e+05,4.401e+04,6.994e+05,0.585
+rc-3e8,risk,any,8,2365346,7.211e+05,6.105e+05,8.517e+05,0.070
+survive-long-1,height,any,8,5717070,1.551e+05,8.039e+04,2.991e+05,0.278
+survive-long-1,risk,any,8,3374292,9.525e+05,7.562e+05,1.2e+06,0.098
+tetris-50000,height,any,8,2006361,1.374e+04,7514,2.514e+04,0.255
+tetris-50000,risk,any,8,1954579,5.526e+04,4.719e+04,6.47e+04,0.067
+both-1e8,height,staged,8,1558374,9.63e+05,4.226e+05,2.195e+06,0.348
+both-1e8,height,markov height,8,1558374,8.406e+05,2.8e+05,2.524e+06,0.465
+both-1e8,height,weighted height,8,1558374,9.645e+05,3.699e+05,2.515e+06,0.405
+both-1e8,height,markov cells,8,1558374,6.932e+05,1.874e+05,2.564e+06,0.553
+both-1e8,height,weighted cells,8,1558374,9.672e+05,3.655e+05,2.559e+06,0.412
+both-1e8,risk,staged,8,1641271,5.539e+05,4.662e+05,6.582e+05,0.073
+both-1e8,risk,markov risk,8,1641271,5.177e+04,3.382e+04,7.922e+04,0.180
+both-1e8,risk,weighted risk,8,1641271,5.545e+05,4.694e+05,6.55e+05,0.070
+both-1e8,risk,markov fine,8,1641271,5.071e+04,3.3e+04,7.793e+04,0.182
+both-1e8,risk,weighted fine,8,1641271,5.546e+05,4.692e+05,6.555e+05,0.071
+both-1e8,risk,markov height,8,1641271,983,797.3,1212,0.089
+both-1e8,risk,weighted height,8,1641271,5.561e+05,4.706e+05,6.573e+05,0.071
+both-1e8,risk,markov cells,8,1641271,3441,2875,4118,0.076
+both-1e8,risk,weighted cells,8,1641271,5.562e+05,4.637e+05,6.671e+05,0.077
+log-bank-s1,height,staged,8,1902658,1.064e+06,7.643e+05,1.482e+06,0.140
+log-bank-s1,height,markov height,8,1902658,6.971e+05,4.916e+05,9.885e+05,0.148
+log-bank-s1,height,weighted height,8,1902658,1.065e+06,7.636e+05,1.484e+06,0.140
+log-bank-s1,height,markov cells,8,1902658,6.499e+05,4.949e+05,8.535e+05,0.115
+log-bank-s1,height,weighted cells,8,1902658,1.053e+06,7.693e+05,1.442e+06,0.133
+log-bank-s1,risk,staged,8,1780108,8.604e+05,7.109e+05,1.041e+06,0.081
+log-bank-s1,risk,markov risk,8,1780108,7.754e+04,6.876e+04,8.744e+04,0.051
+log-bank-s1,risk,weighted risk,8,1780108,8.606e+05,7.11e+05,1.042e+06,0.081
+log-bank-s1,risk,markov fine,8,1780108,7.556e+04,6.677e+04,8.551e+04,0.052
+log-bank-s1,risk,weighted fine,8,1780108,8.611e+05,7.12e+05,1.041e+06,0.080
+log-bank-s1,risk,markov height,8,1780108,1373,1252,1505,0.039
+log-bank-s1,risk,weighted height,8,1780108,8.661e+05,7.165e+05,1.047e+06,0.080
+log-bank-s1,risk,markov cells,8,1780108,5615,5172,6095,0.035
+log-bank-s1,risk,weighted cells,8,1780108,8.573e+05,7.124e+05,1.032e+06,0.078
+log-s2,height,staged,8,1540677,1.026e+06,6.08e+05,1.73e+06,0.221
+log-s2,height,markov height,8,1540677,9.24e+05,5.21e+05,1.639e+06,0.242
+log-s2,height,weighted height,8,1540677,1.026e+06,6.017e+05,1.75e+06,0.226
+log-s2,height,markov cells,8,1540677,9.367e+05,4.403e+05,1.993e+06,0.319
+log-s2,height,weighted cells,8,1540677,1.023e+06,5.84e+05,1.792e+06,0.237
+log-s2,risk,staged,8,1686899,6.319e+05,4.923e+05,8.11e+05,0.106
+log-s2,risk,markov risk,8,1686899,6.125e+04,5.626e+04,6.667e+04,0.036
+log-s2,risk,weighted risk,8,1686899,6.341e+05,4.915e+05,8.18e+05,0.108
+log-s2,risk,markov fine,8,1686899,6.035e+04,5.525e+04,6.592e+04,0.037
+log-s2,risk,weighted fine,8,1686899,6.332e+05,4.912e+05,8.162e+05,0.107
+log-s2,risk,markov height,8,1686899,1072,1013,1134,0.024
+log-s2,risk,weighted height,8,1686899,6.324e+05,4.905e+05,8.152e+05,0.107
+log-s2,risk,markov cells,8,1686899,4092,3819,4384,0.029
+log-s2,risk,weighted cells,8,1686899,6.156e+05,4.717e+05,8.035e+05,0.113
+mean-bank-s2,height,staged,8,1921612,2.5e+06,1.32e+06,4.737e+06,0.270
+mean-bank-s2,height,markov height,8,1921612,2.344e+06,1.187e+06,4.629e+06,0.288
+mean-bank-s2,height,weighted height,8,1921612,2.495e+06,1.287e+06,4.837e+06,0.280
+mean-bank-s2,height,markov cells,8,1921612,1.989e+06,9.538e+05,4.148e+06,0.311
+mean-bank-s2,height,weighted cells,8,1921612,2.539e+06,1.296e+06,4.974e+06,0.284
+mean-bank-s2,risk,staged,8,2015213,3.503e+06,2.982e+06,4.115e+06,0.068
+mean-bank-s2,risk,markov risk,8,2015213,1.703e+05,1.533e+05,1.892e+05,0.045
+mean-bank-s2,risk,weighted risk,8,2015213,3.501e+06,2.984e+06,4.108e+06,0.068
+mean-bank-s2,risk,markov fine,8,2015213,1.668e+05,1.507e+05,1.845e+05,0.043
+mean-bank-s2,risk,weighted fine,8,2015213,3.505e+06,2.986e+06,4.114e+06,0.068
+mean-bank-s2,risk,markov height,8,2015213,1797,1664,1940,0.033
+mean-bank-s2,risk,weighted height,8,2015213,3.5e+06,2.992e+06,4.094e+06,0.066
+mean-bank-s2,risk,markov cells,8,2015213,8580,8140,9043,0.022
+mean-bank-s2,risk,weighted cells,8,2015213,3.464e+06,2.892e+06,4.15e+06,0.076
+mean-s1,height,staged,8,1798140,1.168e+06,7.487e+05,1.821e+06,0.188
+mean-s1,height,markov height,8,1798140,8.576e+05,4.927e+05,1.493e+06,0.234
+mean-s1,height,weighted height,8,1798140,1.167e+06,7.525e+05,1.81e+06,0.186
+mean-s1,height,markov cells,8,1798140,7.145e+05,3.87e+05,1.319e+06,0.259
+mean-s1,height,weighted cells,8,1798140,1.18e+06,7.605e+05,1.832e+06,0.186
+mean-s1,risk,staged,8,1795171,1.076e+06,8.98e+05,1.288e+06,0.076
+mean-s1,risk,markov risk,8,1795171,7.208e+04,6.636e+04,7.828e+04,0.035
+mean-s1,risk,weighted risk,8,1795171,1.073e+06,8.973e+05,1.283e+06,0.076
+mean-s1,risk,markov fine,8,1795171,7.05e+04,6.501e+04,7.645e+04,0.034
+mean-s1,risk,weighted fine,8,1795171,1.072e+06,8.964e+05,1.282e+06,0.076
+mean-s1,risk,markov height,8,1795171,1242,1163,1327,0.028
+mean-s1,risk,weighted height,8,1795171,1.074e+06,8.961e+05,1.288e+06,0.077
+mean-s1,risk,markov cells,8,1795171,5027,4693,5384,0.029
+mean-s1,risk,weighted cells,8,1795171,1.067e+06,8.93e+05,1.275e+06,0.075
+rc-1e7,height,staged,8,1212845,4.162e+05,1.829e+05,9.47e+05,0.348
+rc-1e7,height,markov height,8,1212845,4.147e+05,1.81e+05,9.505e+05,0.351
+rc-1e7,height,weighted height,8,1212845,4.161e+05,1.658e+05,1.044e+06,0.389
+rc-1e7,height,markov cells,8,1212845,4.322e+05,1.94e+05,9.628e+05,0.339
+rc-1e7,height,weighted cells,8,1212845,4.093e+05,1.622e+05,1.033e+06,0.392
+rc-1e7,risk,staged,8,1483751,4.412e+05,3.931e+05,4.951e+05,0.049
+rc-1e7,risk,markov risk,8,1483751,5.722e+04,5.334e+04,6.139e+04,0.030
+rc-1e7,risk,weighted risk,8,1483751,4.4e+05,3.916e+05,4.944e+05,0.049
+rc-1e7,risk,markov fine,8,1483751,5.746e+04,5.324e+04,6.202e+04,0.032
+rc-1e7,risk,weighted fine,8,1483751,4.4e+05,3.915e+05,4.945e+05,0.049
+rc-1e7,risk,markov height,8,1483751,923.5,677.4,1259,0.131
+rc-1e7,risk,weighted height,8,1483751,4.408e+05,3.923e+05,4.953e+05,0.049
+rc-1e7,risk,markov cells,8,1483751,2586,2037,3283,0.101
+rc-1e7,risk,weighted cells,8,1483751,4.513e+05,3.979e+05,5.117e+05,0.053
+rc-3e7,height,staged,8,1269941,1.666e+06,1.052e+06,2.64e+06,0.195
+rc-3e7,height,markov height,8,1269941,1.967e+06,1.225e+06,3.161e+06,0.200
+rc-3e7,height,weighted height,8,1269941,1.668e+06,1.042e+06,2.67e+06,0.199
+rc-3e7,height,markov cells,8,1269941,1.943e+06,9.631e+05,3.918e+06,0.297
+rc-3e7,height,weighted cells,8,1269941,1.651e+06,1.029e+06,2.647e+06,0.200
+rc-3e7,risk,staged,8,1591700,1.02e+06,8.519e+05,1.222e+06,0.076
+rc-3e7,risk,markov risk,8,1591700,1.114e+05,8.106e+04,1.532e+05,0.135
+rc-3e7,risk,weighted risk,8,1591700,1.019e+06,8.531e+05,1.217e+06,0.075
+rc-3e7,risk,markov fine,8,1591700,1.103e+05,8.064e+04,1.51e+05,0.133
+rc-3e7,risk,weighted fine,8,1591700,1.018e+06,8.525e+05,1.217e+06,0.075
+rc-3e7,risk,markov height,8,1591700,1386,1263,1521,0.039
+rc-3e7,risk,weighted height,8,1591700,1.02e+06,8.537e+05,1.22e+06,0.075
+rc-3e7,risk,markov cells,8,1591700,4055,3795,4334,0.028
+rc-3e7,risk,weighted cells,8,1591700,1.018e+06,8.471e+05,1.225e+06,0.078
+rc-3e8,height,staged,8,1276178,3.177e+06,6.302e+05,1.602e+07,0.684
+rc-3e8,height,markov height,8,1276178,2.593e+06,1.169e+05,5.751e+07,1.311
+rc-3e8,height,weighted height,8,1276178,3.182e+06,2.639e+05,3.836e+07,1.053
+rc-3e8,height,markov cells,8,1276178,2.889e+06,1.602e+05,5.212e+07,1.223
+rc-3e8,height,weighted cells,8,1276178,3.267e+06,2.801e+05,3.811e+07,1.039
+rc-3e8,risk,staged,8,1826484,5.312e+06,4.591e+06,6.145e+06,0.062
+rc-3e8,risk,markov risk,8,1826484,3.379e+05,1.904e+05,5.995e+05,0.243
+rc-3e8,risk,weighted risk,8,1826484,5.329e+06,4.591e+06,6.186e+06,0.063
+rc-3e8,risk,markov fine,8,1826484,3.279e+05,1.851e+05,5.81e+05,0.242
+rc-3e8,risk,weighted fine,8,1826484,5.326e+06,4.588e+06,6.183e+06,0.063
+rc-3e8,risk,markov height,8,1826484,1145,940.2,1394,0.083
+rc-3e8,risk,weighted height,8,1826484,5.3e+06,4.559e+06,6.16e+06,0.064
+rc-3e8,risk,markov cells,8,1826484,4709,3699,5995,0.102
+rc-3e8,risk,weighted cells,8,1826484,5.451e+06,4.584e+06,6.482e+06,0.073
+survive-long-1,height,staged,8,2674380,2.015e+07,1.309e+07,3.1e+07,0.182
+survive-long-1,height,markov height,8,2674380,1.178e+07,7.047e+06,1.968e+07,0.217
+survive-long-1,height,weighted height,8,2674380,2.013e+07,1.313e+07,3.088e+07,0.181
+survive-long-1,height,markov cells,8,2674380,4.433e+06,3.049e+06,6.445e+06,0.158
+survive-long-1,height,weighted cells,8,2674380,2.001e+07,1.309e+07,3.059e+07,0.179
+survive-long-1,risk,staged,8,2441698,1.412e+07,1.11e+07,1.797e+07,0.102
+survive-long-1,risk,markov risk,8,2441698,4.092e+05,2.351e+05,7.12e+05,0.234
+survive-long-1,risk,weighted risk,8,2441698,1.413e+07,1.112e+07,1.795e+07,0.101
+survive-long-1,risk,markov fine,8,2441698,3.914e+05,2.267e+05,6.757e+05,0.231
+survive-long-1,risk,weighted fine,8,2441698,1.412e+07,1.112e+07,1.792e+07,0.101
+survive-long-1,risk,markov height,8,2441698,1800,1697,1910,0.025
+survive-long-1,risk,weighted height,8,2441698,1.395e+07,1.095e+07,1.778e+07,0.102
+survive-long-1,risk,markov cells,8,2441698,1.394e+04,1.283e+04,1.516e+04,0.035
+survive-long-1,risk,weighted cells,8,2441698,1.406e+07,1.078e+07,1.833e+07,0.112
+tetris-50000,height,staged,8,1530453,3.578e+05,1.977e+05,6.475e+05,0.251
+tetris-50000,height,markov height,8,1530453,3.302e+05,1.738e+05,6.272e+05,0.271
+tetris-50000,height,weighted height,8,1530453,3.572e+05,1.922e+05,6.639e+05,0.262
+tetris-50000,height,markov cells,8,1530453,2.564e+05,1.24e+05,5.302e+05,0.307
+tetris-50000,height,weighted cells,8,1530453,3.571e+05,1.939e+05,6.576e+05,0.258
+tetris-50000,risk,staged,8,1589741,3.112e+05,2.566e+05,3.773e+05,0.082
+tetris-50000,risk,markov risk,8,1589741,3.713e+04,3.436e+04,4.012e+04,0.033
+tetris-50000,risk,weighted risk,8,1589741,3.094e+05,2.544e+05,3.763e+05,0.083
+tetris-50000,risk,markov fine,8,1589741,3.655e+04,3.402e+04,3.926e+04,0.030
+tetris-50000,risk,weighted fine,8,1589741,3.096e+05,2.547e+05,3.764e+05,0.083
+tetris-50000,risk,markov height,8,1589741,808.9,659,992.9,0.087
+tetris-50000,risk,weighted height,8,1589741,3.114e+05,2.564e+05,3.781e+05,0.082
+tetris-50000,risk,markov cells,8,1589741,2659,2212,3197,0.078
+tetris-50000,risk,weighted cells,8,1589741,3.136e+05,2.572e+05,3.824e+05,0.084

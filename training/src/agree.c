@@ -42,6 +42,7 @@ int main(int argc,char **argv){
   }
   return 0;
  }
+#if !GENERATOR
  assert(!strcmp(mode,"judge"));int depth=atoi(argv[3]),nets_=0;while(4+nets_<argc&&strstr(argv[4+nets_],".bin"))nets_++;
  char *args[66]={"","0"};for(int i=0;i<nets_;i++)args[i+2]=argv[4+i];setup(nets_+2,args);pruneSetup();
  int files=argc-4-nets_;FILE *in[8];assert(files>0&&files<=8);for(int i=0;i<files;i++)assert((in[i]=fopen(argv[4+nets_+i],"r")));
@@ -60,4 +61,5 @@ int main(int argc,char **argv){
   for(int k=0;k<n;k++){Board a=fromRows(seen[k]);if(n>1)v[k]=points[k]+(over[k]?0:ahead(a,left-1,depth-1));printf(" %.2f",v[k]);}
   putchar('\n');fflush(stdout);
  }
+#endif
 }

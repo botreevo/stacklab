@@ -244,4 +244,9 @@ $(BUILD)/goal: src/goal.c FORCE | $(BUILD)
 
 # Do search and longer training fix the same mistakes? See the top of src/agree.c.
 $(BUILD)/agree: src/agree.c FORCE | $(BUILD)
+ifdef GENERATOR
+	$(CC) $(FLAGS) -c $(GENERATOR)/value.c -o $(BUILD)/value.o
+	$(CC) $(FLAGS) -DGENERATOR=1 $< $(BUILD)/value.o -lm -o $@
+else
 	$(CC) $(FLAGS) $< -lm -o $@
+endif

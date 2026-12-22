@@ -2559,6 +2559,28 @@ The first copy (pieces a, 39,800 updates, 3,000-update average) against the reco
 
 [Every race](results/longer-training-with-search.csv).
 
+#### At faster settings, longer training is worth having
+
+**From about 50 to 900 µs a move, the 54,000-update network leads the record network by 0.6 points at the same settings, and the student by 0.6 to 1.3 at equal time.** At about 780 µs it already matches the record player, which takes 1,800. Development races, blocks 0–7, 2,048 a setting, so this isn't confirmed.
+
+| Search | µs a move, idle † | % of max | Topped out | Over the record network, same setting | Over the student at equal time ‡ |
+|---|---:|---:|---:|---:|---:|
+| None | 48 | 69.07 ± 0.23 | 12.3% | +1.18 ± 0.30 | +1.04 ± 0.27 |
+| .1, two ahead | 115 | 72.64 ± 0.18 | 6.2% | +0.88 ± 0.22 | +1.25 ± 0.20 |
+| Best 3, one ahead | 146 | 72.95 ± 0.19 | 7.0% | +0.60 ± 0.23 | +1.27 ± 0.22 |
+| .02, two ahead | 331 | 73.47 ± 0.17 | 6.1% | +0.74 ± 0.22 | +0.73 ± 0.21 |
+| .01, two ahead | 467 | 73.74 ± 0.18 | 5.4% | +0.50 ± 0.22 | +0.64 ± 0.20 |
+| .004, two ahead | 778 | 74.27 ± 0.17 | 4.5% | +0.56 ± 0.21 | +0.90 ± 0.19 |
+| .002, two ahead | 899 | 74.32 ± 0.18 | 4.6% | +0.49 ± 0.21 | +0.92 ± 0.19 |
+
+† Estimated: the student's idle time at the same setting, times the ratio from 16 rounds of alternating turns beside it on a busy machine. The ratios are good to about 7%.
+‡ The student's scores at its own settings, interpolated in log time, paired by race. With 10% more time counted against the longer network, every lead stays above two standard errors, the smallest being +0.53 ± 0.25.
+
+- **Mean lead over the record network** at five adaptive two-ahead prices (.1, .03, .02, .01, .004): +0.60 ± 0.12, paired by race. At .03 alone it is +0.31 ± 0.24.
+- **Against the record player at its own .001, three ahead:** −0.01 ± 0.21 at .004 and +0.04 ± 0.21 at .002.
+- **Its tables are borrowed.** With run 1's two-ahead table it spends 1.4 to 1.7 times as long as the student does with its own at the same price. A fitted table might do better.
+- [Turns timed](results/timing/longer-training-fast.csv). The races are in the same file as above.
+
 #### Search and longer training fix the same mistakes
 
 **All of the gain from longer training comes on moves where search already makes the same correction.** The same two networks each chose a landing on 33,555 boards from their own searching games (400 races, .002 two ahead). Every landing either picked was then valued by a judge related to neither: the average of the [two 5x networks](#five-times-the-arithmetic-from-random-weights), looking three pieces ahead and keeping replies to 95%. There is no luck of the pieces, but it all rests on the judge. Values are % of the maximum score if every move were like these, ± over races.

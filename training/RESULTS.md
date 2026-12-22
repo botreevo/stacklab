@@ -329,7 +329,17 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
 - **More members don't help:** all five are no better than two.
 - **Not fitted to one network.** An earlier fit to the generator's values scored about 900 points below it before self-play, much more than this average gains.
-- An average needs every member's time, so it is not a frontier player. Search was not tried on it.
+- An average needs every member's time, so it is not a frontier player.
+- **Search recovers most of what averaging gives.** S+G against S, both with S's pruner:
+
+| search | races | S+G | Tetris rate | over S |
+|---|---:|---:|---:|---:|
+| greedy, blocks 8–31 | 6,144 | 27,718 ± 52 | | +248 ± 67 |
+| best 3, blocks 0–7 | 2,048 | 29,424 ± 75 | 70.6% | +218 ± 95 |
+| adaptive 0.002, three ahead, blocks 4–7 | 1,024 | 30,090 ± 98 | 72.2% | +155 ± 115 |
+| adaptive 0.001, three ahead, blocks 4–7 | 1,024 | 30,094 ± 106 | 72.2% | +2 ± 110 |
+
+  At 0.001 it takes about 1.4 times S's time, and it missed the 150 points set beforehand as the bar for more races. The pruner isn't the cause: at best 3, pruned minus unpruned is +9 ± 62. [Every race](results/average-search.csv).
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
 
 ## Averaging the student's weights

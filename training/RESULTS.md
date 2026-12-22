@@ -2985,7 +2985,7 @@ Paired by race, mean of the two seeds, ± race luck:
 - **How.** An average moves towards the playing network every 40 updates and is never used for play or training. These began from the network at 22,800 updates, so at 27,800 the longest still had 19% of its weight there.
 - Development races only. Updates took 0.63 s on average over the 54,000, and machine speeds vary, so compare updates rather than hours with other runs.
 
-**Seed 2469936583 wasn't lucky.** Two new seeds, trained the same way to 27,800 updates, score as well or better. Both chose a right well by themselves, so no steering was needed.
+**Seed 2469936583 wasn't lucky.** Two new seeds, trained the same way to 27,800 updates, match it, without search and at the record search settings. Both chose a right well by themselves, so no steering was needed.
 
 | Seed, all right well | 8,200, average over 1,000 | 27,800, average over 1,000 | 27,800, average over 3,000 |
 |---|---:|---:|---:|
@@ -2995,7 +2995,17 @@ Paired by race, mean of the two seeds, ± race luck:
 
 - With the 1,000-update average the two new ones lead it by 0.15 ± 0.13 and 0.38 ± 0.13. With the 3,000 they are level. That average began at 22,800 updates for 2469936583 and at the start for the others.
 - The three right-well seeds are within 0.4 of each other, and 1.6 to 2.0 above the only left-well one, 1717972484 (66.43). That is more than the 0.91 measured by mirroring at 8,200 updates, but one left-well seed can't say why.
-- Without search only. [Races](results/averages/new-seeds-races.csv.gz).
+- In Tetrises, without search: 21.33, 21.42 and 21.48 of 34, in the table's order. The table shows % of max NES score.
+- **With search at .001, three ahead,** the settings of the 340-piece player confirmed on 22 December, on development blocks 0–7 (2,048 races each, the same pieces):
+
+| Seed, average over 1,000 at 27,800 | Tetrises of 34 | Minus 2469936583 | NES score | Topped out |
+|---|---:|---:|---:|---:|
+| 2469936583 | 23.75 (69.8%) | | 30,306 (74.28%) | 3.5% |
+| 2501002904 | 23.69 (69.7%) | −0.06 ± 0.08 | 30,214 (74.05%) | 5.0% |
+| 1275129357 | 23.70 (69.7%) | −0.04 ± 0.08 | 30,238 (74.11%) | 5.8% |
+
+- So the one-phase recipe reached that player's level on all three seeds that kept a right well, in 4.4 to 5 core-hours each. ± is race luck. Pruner and effort table are the ones that player borrows.
+- [Races without search](results/averages/new-seeds-races.csv.gz), [with it](results/averages/new-seeds-record-search.csv.gz).
 
 **A falling rate over the same 54,000 updates ends up level with the constant rate's average, when both keep the same well.** The rate follows a cosine from 0.0005 to 0.00002. Same seeds and races, 9.5 core-hours each. Both falling runs keep a right well.
 

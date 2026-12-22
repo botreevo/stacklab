@@ -241,7 +241,7 @@ int main(int argc,char **argv){
   for(;h>0&&!b.finished;h--){
    int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
 #if GENERATOR || PRUNER || WITHGEN
-   showGame(&b,h);
+   showGame(&b,h<PLAN?h:PLAN); // the plan, not the race: the search counts lines from the clamped h
 #endif
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
    b=decide(b,piece,h<PLAN?h:PLAN);moves++;

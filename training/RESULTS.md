@@ -1239,6 +1239,25 @@ Running. Cost before training, each size beside the current one on the same mach
 - These are provisional. Updates are 101–200 of one run each. Moves are three short timings of those barely trained networks, which don't play the same boards, so the ratios should be measured again on trained ones.
 - Sizes are set with `WIDTH=` and `CFLAGS="-DROWF= -DCOLF= -DHID="`. Gradients and cached values check at all five.
 
+### Five times the arithmetic, from random weights
+
+Running, one seed so far. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
+
+| Seed 642556484 at 2,400 + 1,000 updates | Score | Core-hours |
+|---|---:|---:|
+| Five times the arithmetic | 26,644 ± 52 | 2.4 |
+
+| Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |
+|---|---:|---:|---:|---:|
+| 1 hour | 7,200 + 1,000 | 1.2 | +60 ± 66 | −105 ± 65 |
+| 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | −317 ± 63 | −165 ± 64 |
+
+- **Ahead at equal updates, so far.** Turbo8's copies of today's network at 2,400 + 1,000 updates score 25,937 and 25,984, about 680 lower. Seeds can differ by hundreds this early, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
+- **Behind at equal core-hours,** by about 240 against the 2-hour copies. The machines differ, and four threads waste some of their time.
+- **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
+
+Run with `tools/five.sh 642556484 OUTDIR`.
+
 ## Learning-rate decay
 
 Eight width-16 horizon-100 networks were trained for 16,000 updates, then each was continued several ways from the same saved state. Frozen networks, blocks 0–3 (80,000 continuous pieces and 1,024 races each), the same streams for every network. ± is the standard error over seeds. [Per-block data](results/decay-w16.csv).

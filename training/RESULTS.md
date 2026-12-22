@@ -1173,6 +1173,20 @@ They are worth much less to a player that searches. The student's best players, 
 
 `ENDINGS=file,19` makes `race` value boards with up to 19 pieces left by the pair ([`src/ending.h`](src/ending.h)), and `ENDINGS=file,19,1` by the first of each pair. `fitted/export.py` writes the file. [Every race](results/fitted/endings/search-races.csv).
 
+## Fitted values: copying the average of our two best networks
+
+**Today's shape, fitted for 27 minutes to the average of the student and the 27K network, scores 27,327 with no self-play. A network more than twice its size does no better.** The student itself began from a fit to the 27K network alone, at 26,256. Fresh boards, 40,000 steps of 64 decisions, one core, one seed each. Greedy, 340 pieces, blocks 0–3 (1,024 paired races). [Every race](results/fitted-average.csv).
+
+| Player | Weights | Time | Points | Topped out | Against the teacher | Against the student |
+|---|---:|---:|---:|---:|---:|---:|
+| Teacher: the average, played directly | | | 27,992 | 7.1% | | +469 ± 170 |
+| 16/24/16/64, today's shape | 51,898 | 27 min | 27,327 ± 133 | 8.1% | −666 ± 154 | −197 ± 171 |
+| 24/36/24/96 | 115,670 | 69 min | 27,384 ± 133 | 6.3% | −609 ± 159 | −140 ± 168 |
+
+- **Size isn't what holds the copy back at this length of fit.** The larger is +57 ± 161 over the smaller, and their errors matched at every step count. Both were still improving when the learning rate ran out, so longer fits could still separate them.
+- Self-play continues from today's shape only: the larger needed a lead of 150, set before its score was seen.
+- Built with `make distil-average`.
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |

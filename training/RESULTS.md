@@ -1393,7 +1393,18 @@ Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,17
 | Seed 642556484 | 26,644 ± 52 | 2.4 | 25,937 | +708 ± 67 |
 | Seed 1103189712 | 26,512 ± 51 | 3.0 | 25,984 | +528 ± 63 |
 
-The first seed against today's network at each length:
+**After 7,200 + 1,000 updates, first seed: 27,121 ± 50, topping out in 17.4% of races.**
+
+| Today's network | Updates | Core-hours | Five times (6.4 core-hours) minus it, seed 642556484 | Seed 1103189712 |
+|---|---:|---:|---:|---:|
+| Equal updates | 7,200 + 1,000 | 1.2 | +536 ± 65 | +372 ± 64 |
+| 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | +159 ± 61 | +312 ± 63 |
+| 4 hours | 26,800 + 1,000 | 4.2 | −91 ± 61 | +98 ± 62 |
+
+- **Still ahead at equal updates, by 454 on average,** one seed against two.
+- **Not ahead for its cost.** It's level with the 4-hour copies, which had two thirds of the core-hours. There's no copy of today's network at 6.4 core-hours to compare with. About five minutes of the training shared the machine with another job.
+
+The first seed's 2,400 copy against today's network at each length:
 
 | Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |
 |---|---:|---:|---:|---:|

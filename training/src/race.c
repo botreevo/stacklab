@@ -114,21 +114,49 @@ static long networkCalls;
 // fewer once their probabilities reach p. PRUNE_ROOT does the same for the piece in hand. PRUNER_NET is the file.
 #if PRUNER
 #include "pruner.h"
+// PRUNE_VIEW=1 shows the pruner the mirror image of each board, for a network whose well is on the other side (m: model
+// paths). PRUNE_VIEW=2 asks both ways and keeps the union of the two lists, for SYM=2: two passes and up to twice the values.
+static int pruneView,turnedLanding[LANDINGS];enum {Scores=2*LANDINGS};
+static void turnLandings(void){
+ static const int other[7]={0,1,3,2,5,4,6};
+ for(int s=0;s<28;s++){
+  int lo=4,hi=0,top=4,at=-1;for(int c=0;c<4;c++){int i=CELLS[s*8+2*c],j=CELLS[s*8+2*c+1];if(j<lo)lo=j;if(j>hi)hi=j;if(i<top)top=i;}
+  for(int t=other[s/4]*4;t<other[s/4]*4+4&&at<0;t++){ // the orientation with the mirrored cells, wherever it sits in its box
+   int lo2=4,top2=4,hit=0;for(int c=0;c<4;c++){if(CELLS[t*8+2*c]<top2)top2=CELLS[t*8+2*c];if(CELLS[t*8+2*c+1]<lo2)lo2=CELLS[t*8+2*c+1];}
+   for(int c=0;c<4;c++)for(int d=0;d<4;d++)hit+=CELLS[s*8+2*c]-top==CELLS[t*8+2*d]-top2&&hi-CELLS[s*8+2*c+1]==CELLS[t*8+2*d+1]-lo2;
+   if(hit==4)at=t;
+  }
+  assert(at>=0);int width=hi-lo+1;
+  for(int x=0;x<=10-width;x++)for(int k=0;k<2;k++)turnedLanding[(slotOf[s]*10+x)*2+k]=(slotOf[at]*10+10-width-x)*2+k;
+ }
+}
 static int pruneReplies,pruneRoot;static float massReplies=2,massRoot=2;static long passes;
 static void pruneSetup(void){
  const char *s;
  if((s=getenv("PRUNE")))sscanf(s,"%d,%f",&pruneReplies,&massReplies);
  if((s=getenv("PRUNE_ROOT")))sscanf(s,"%d,%f",&pruneRoot,&massRoot);
  if(pruneReplies||pruneRoot)assert(prunerLoad(getenv("PRUNER_NET")));
+ if((s=getenv("PRUNE_VIEW"))){pruneView=atoi(s);assert(pruneView>=0&&pruneView<=2&&(pruneReplies||pruneRoot));turnLandings();}
 }
-static void prunePass(const Board *b,int n,float *z){passes++;prunerPass(b->cols,b->rows,linesFor(b,n),z);}
+static void prunePass(const Board *b,int n,float *z){ // z has room for Scores
+ if(pruneView!=1){passes++;prunerPass(b->cols,b->rows,linesFor(b,n),z);}
+ if(pruneView){
+  float y[LANDINGS],*to=pruneView==2?z+LANDINGS:z;Board m=flipped(*b);passes++;prunerPass(m.cols,m.rows,linesFor(b,n),y);
+  for(int i=0;i<LANDINGS;i++)to[i]=y[turnedLanding[i]];
+ }
+}
 static int favourites(const Board *b,int piece,const float *z,int most,float mass,Board *a){
  int g[MAXC],r[MAXC],c[MAXC],h[10],o[MAXC];float y[MAXC];int n=placements(b,piece,g,r,c,h);
 #if ONE_ACTION
  n=placedOneAction;
 #endif
  for(int j=0;j<n;j++)y[j]=z[landing(h,piece,g[j],r[j],c[j])];
- n=prunerKeep(y,n,most,mass,o);
+ int all=n;n=prunerKeep(y,all,most,mass,o);
+ if(pruneView==2){
+  int o2[MAXC],k;for(int j=0;j<all;j++)y[j]=z[LANDINGS+landing(h,piece,g[j],r[j],c[j])];
+  k=prunerKeep(y,all,most,mass,o2);
+  for(int i=0,first=n;i<k;i++){int have=0;for(int j=0;j<first;j++)have|=o[j]==o2[i];if(!have)o[n++]=o2[i];}
+ }
  for(int j=0;j<n;j++)a[j]=after(b,g[o[j]],r[o[j]],c[o[j]]);
  return n;
 }
@@ -170,7 +198,7 @@ static float ahead(Board b,int h,int deeper){
  if(b.finished||h<=0)return 0;
  float sum=0,*scores=0;
 #if PRUNER
- float z[LANDINGS];if(pruneReplies)prunePass(&b,h,scores=z);
+ float z[Scores];if(pruneReplies)prunePass(&b,h,scores=z);
 #endif
  for(int q=0;q<7;q++){
   Board a[MAXC];float u[MAXC];int order[MAXC];
@@ -200,7 +228,7 @@ static Board decide(Board b,int piece,int h){
 #if SEARCH
  float *scores=0;
 #if PRUNER
- float z[LANDINGS];if(pruneRoot)prunePass(&b,h,scores=z);
+ float z[Scores];if(pruneRoot)prunePass(&b,h,scores=z);
 #endif
  Board a[MAXC];float u[MAXC];int order[MAXC];
  int k=ranked(&b,piece,h-1,a,u,order,SEARCH,scores,1),best=0;if(!k){b.finished=1;return b;}

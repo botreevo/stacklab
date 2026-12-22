@@ -9,9 +9,9 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 2 | Decisions an update | 1,000 | | [500 is worse on both seeds](RESULTS.md#decisions-an-update); 2,000 to be tried |
 | 3 | Clock | every board counts down from 340 pieces and starts again on the same board at 0 | separate 340-piece games | running (`games`) |
 | 4 | Staggered clocks | the 64 clocks start spread over 1–340 | all start at 340 | running, with 3 |
-| 5 | After topping out | copy another live board at random, clock runs on | an empty board | running (`empty`) |
+| 5 | After topping out | copy another live board at random, clock runs on | an empty board | **candidate to drop**: an empty board costs 0.21 ± 0.11, but the seeds disagree (+0.50 and −0.92) |
 | 6 | Choosing moves | best points now plus the network's value after, no random moves | | already the simplest |
-| 7 | Who plays | the slow copy of the network (17), not the one being fitted | one network | running, with 17 |
+| 7 | Who plays | the slow copy of the network (17), not the one being fitted | one network | **tested, stays**, with 17 |
 | | **Targets** | | | |
 | 8 | Seven-piece averages | each target averages over all seven next pieces | the piece drawn | tested in the band shape: worth about 2,100 |
 | 9 | Trace | 7/8 of the correction at the next decision is passed back, up to the update's edge | none | to be tested with trace length |
@@ -23,7 +23,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | running (`nosurvival`) |
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | running (`plainadam`) |
 | 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
-| 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | running (`notarget`) |
+| 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | **tested, stays**: removing it costs 0.62 ± 0.11 |
 | 18 | Finish | the network kept is a running average over about 1,000 updates (`-DAVERAGE=1000`), only watched while training | stop, and keep the last network | **tested**: beats the decayed finish it replaces, by 0.29 and 0.74 points of max. No finish costs 0.64. With search it leads by 0.56 |
 | 19 | Clipping | none | | already the simplest |
 | 20 | Collapse check | stop after 100 updates of nothing but top-outs, and try another seed | none | no collapse known in this shape |
@@ -57,7 +57,7 @@ Scores are the share of the maximum possible, 120 points for each of the 340 pie
 
 ### Removals, one at a time
 
-Each against the unchanged recipe on the same seed, 8,192 paired greedy races, blocks 0–31. ± is race luck only. Both of these used the decayed finish on each side.
+Each against the unchanged recipe on the same seed, 8,192 paired greedy races, blocks 0–31. ± is race luck only. The first two used the decayed finish on both sides, the rest the running average.
 
 | Arm | Seed | Score, of max | Against unchanged | Topped out | Unchanged |
 |---|---|---:|---:|---:|---:|
@@ -67,9 +67,17 @@ Each against the unchanged recipe on the same seed, 8,192 paired greedy races, b
 | plain ReLU | 642556484 | 63.4% | −1.71 ± 0.16 | 19.3% | 13.9% |
 | plain ReLU | 1103189712 | 64.8% | −0.79 ± 0.16 | 12.4% | 14.3% |
 | **plain ReLU** | **mean** | | **−1.25 ± 0.11** | | |
+| empty board after topping out | 642556484 | 64.7% | −0.92 ± 0.16 | 13.4% | 11.3% |
+| empty board after topping out | 1103189712 | 66.2% | +0.50 ± 0.16 | 13.9% | 13.9% |
+| **empty board after topping out** | **mean** | | **−0.21 ± 0.11** | | |
+| no slow copy | 642556484 | 65.4% | −0.25 ± 0.15 | 17.3% | 11.3% |
+| no slow copy | 1103189712 | 64.7% | −0.98 ± 0.16 | 16.6% | 13.9% |
+| **no slow copy** | **mean** | | **−0.62 ± 0.11** | | |
 
 - **The leak earns its place.** Plain ReLU loses clearly on both seeds. Why wasn't tested.
 - **The residual layer is a candidate to drop.** It costs less than the 0.25 cutoff, though both seeds lean the same way. The four-seed test decides.
+- **Starting again on an empty board is a candidate to replace the copied board**, by the rule set beforehand. One seed gained and the other lost almost twice as much, so two seeds say little here. The error above covers races, not seeds. The four-seed test decides. Turbo8 found the same change stops collapses with 16 boards.
+- **The slow copy stays.** Both seeds lost, and more games topped out.
 - [Every race](results/ablations/removals-races.csv).
 
 ### The finish: a running average beats it

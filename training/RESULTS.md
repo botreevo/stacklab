@@ -81,6 +81,23 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Pruning costs the student nothing measurable either: best 3 is −132 ± 108 against unpruned best 3 (29,184 ± 121), in a fifth of the time.
 - [Every race](results/student-search.csv), [pruner quality on held-out boards](results/student-pruner-screen.csv).
 
+
+### Averaged from-scratch networks, with search
+
+**One of two averaged networks leads every player here on development races, and the other trails.** Both had 27,800 updates at a constant rate from random weights, kept as a running average over about 1,000 updates in place of the decayed finish ([from another session](models/)). 2,048 races each on blocks 0–7. Differences are paired, in points of max, and ± is race luck only.
+
+| Network | Search | % of max | Tetris rate | Topped out | Against 642556484, decayed |
+|---|---|---:|---:|---:|---:|
+| 1717972484, averaged | .002, two ahead | 72.41 ± 0.22 | 71.6% | 8.2% | −0.66 ± 0.24 |
+| 2469936583, averaged | .002, two ahead | 73.76 ± 0.18 | 72.5% | 4.3% | +0.70 ± 0.22 |
+| 2469936583, averaged | .001, three ahead | 74.28 ± 0.19 | 73.0% | 3.5% | +1.18 ± 0.23 |
+
+- The last row is also +0.48 ± 0.22 over the student's record settings on the same races. It is the better of two networks, so expect less on fresh races.
+- **Confirmation, planned before running (22 December):** `onephase-2469936583-27800-avg1000`, adaptive search at .001 up to three ahead, `models/adaptive/run1-three-ahead.txt`, pruner `models/pruner/five-642556484-8200-medium.net` at `PRUNE=99,.8`; 4,096 races on blocks 100–115, once. Main test: paired difference from the student's record (73.83% of max). Second test: paired difference from the confirmed from-scratch player (73.65%). Both are reported whichever way they go.
+- **This doesn't show that averaging beats decay.** The two average +0.02 ± 0.19 against the decayed network, which is a third seed. The seeds come in the same order [without search and with decay](#rows-and-columns-from-random-weights-in-one-phase), so much of the gap is the seed.
+- Both settings were fixed beforehand, and only the better network went on to the second.
+- Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
+
 ## Playing only to survive
 
 **A small network trained only to survive, for 25 minutes from random weights, lives about 5–6 million pieces.** That is six to eight times as long as BCTS, a strong hand-made player. It isn't yet "safe" by the rule fixed beforehand in [PLAN.md](PLAN.md#endless-games), a lower 95% limit of 10 million.
@@ -232,7 +249,12 @@ Andrew's idea: dying matters a lot and happens rarely, so train on the boards wh
 
 ### Larger survivors
 
-**A row-and-column network trained only to survive had no deaths in 200 million fresh pieces, greedy.** That is at least 54 million pieces per life (95%), so it's the first player to pass the "safe" rule in [PLAN.md](PLAN.md#endless-games). It scores 15% of max, clears about 0.001% of its lines as Tetrises and takes 33 µs a piece. [Data](results/survival-rc-200M.csv). The same run is going on to a billion.
+**A row-and-column network trained only to survive played a billion fresh pieces, greedy, with no deaths.** That is at least 271 million pieces per life (95%). The best small network, with search on risky boards, died 29 times in its own billion: 34.5 million a life (24.0–51.5). [Data](results/survival-rc-billion.csv).
+
+- It doesn't show that a life lasts a billion. The quick estimate below, 1.52 billion, expected 0.7 deaths, so none was about an even chance. It fits that estimate and also much longer or somewhat shorter lives.
+- It plays 200 games of 5 million pieces, each from an empty board, so no single game was a billion long.
+- It gets there by avoiding risk: 15% of max, and 0.002% of its lines cleared as Tetrises. It takes about 34 µs a piece.
+- The first 200 million were fixed in advance as the test of the "safe" rule in [PLAN.md](PLAN.md#endless-games), and it was the first player to pass. [Data](results/survival-rc-200M.csv).
 
 It has 51,898 weights (`WIDTH=16 SPATIAL=1 DELTA=2`), against about 5,000 for the small bands. Turbo10 trained both seeds from random weights for 12,000 updates. Each was then finished to 15,800 with the rate falling, or averaged over its last updates.
 
@@ -435,7 +457,36 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 - **The gain comes from living longer, not from more Tetrises.** They live 2.9M and 4.0M pieces against 0.64M, but only 10% and 7% of lines are Tetrises, against 27–28%. At 500,000 the mean loss goes too far (estimated 10,200 Tetrises per life), so its best price is lower than the log loss's. Prices under 150,000 haven't been tried with both.
 - **Quick estimates are good for ranking, not for the last word.** For the mean loss's two seeds they gave 24,900 and 21,900, where direct play gave 18,014 and 26,591.
 
-**The larger shape agrees so far.** Rows and columns at 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, [quick estimates](results/selfprice-quick.csv), greedy: 379,000 (328,000–439,000) and 512,000 (440,000–597,000) Tetrises per life for two seeds of the mean loss and bank, against 261,000 (229,000–299,000) for a second seed of the log loss and 241,000 (179,000–325,000) for its first. Direct play on 100M pieces is running.
+**Weighting the bank's boards back towards ordinary play makes the player worse.** The bank makes risky boards far commoner in training than in play. `CORRECT=a` weights each board, for both outputs, by (how often clean play meets its risk region / how often training does) to the power a, with regions split at log risk -9, -6 and -3, and scales each batch to average 1. Mean loss, price 150,000, same start and length as above, greedy. All rows are [quick estimates](results/selfprice-quick.csv), not direct play. Intervals cover deaths only, not differences between training runs.
+
+| Training | Seed | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises |
+|---|---:|---:|---:|---:|
+| no bank | 1 | 24,900 (21,600–28,700) | 1,299,000 (1,126,000–1,499,000) | 19.1% |
+| no bank | 2 | 21,900 (19,200–25,100) | 1,177,000 (1,030,000–1,346,000) | 18.6% |
+| bank, a = 0 | 1 | 28,500 (24,300–33,300) | 2,926,000 (2,504,000–3,420,000) | 9.7% |
+| bank, a = 0 | 2 | 24,700 (20,900–29,200) | 3,765,000 (3,186,000–4,449,000) | 6.6% |
+| bank, a = 0.5 | 1 | 17,000 (14,700–19,600) | 1,783,000 (1,540,000–2,064,000) | 9.5% |
+| bank, a = 0.5 | 2 | 5,700 (4,900–6,700) | 2,808,000 (2,394,000–3,295,000) | 2.0% |
+| bank, a = 1 | 1 | 19 (17–22) | 355,000 (311,000–406,000) | 0.1% |
+| bank, a = 1 | 2 | 2,700 (2,400–3,100) | 88,000 (78,000–99,000) | 31.2% |
+
+- **Likely reason, not tested:** every board learns its risk from the boards after it, back from the ones about to die. At a = 1 those count about 1/3,000 as much as ordinary ones, so their risk is learned badly and the error spreads. The clean games beside training point the same way: at the end they died about 4 times as often as predicted at a = 1, and 1.6 to 1.8 times at a = 0.5.
+- **It corrects for the random spells too,** which every arm has, including the one without a bank. So a = 1 goes further than undoing the bank. Correcting only for the bank's extra boards is gentler and untested.
+- The recipe stays at the mean loss and the bank with no correction.
+
+**The larger shape: more Tetrises per life at the same price, but not shown to beat the trade-off.** Rows and columns at price 500,000, 3,900 updates from `tetris-rc-50000-1.bin`, greedy. Direct play is on 100M fresh pieces a network. [Direct](results/selfprice-rc.csv), [risk by level](results/selfprice-rc-risk.csv), [quick estimates](results/selfprice-quick.csv). The log loss's first seed is Turbo4's, from [the frontier table](results/endless-frontier.csv).
+
+| Training | Seed | Deaths | Tetrises per life, direct (95%) | Pieces per life, direct (95%) | Lines as Tetrises | Score, of max | Real / predicted risk (95%) | Tetrises per life, quick (95%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| log | 1 | 9 | 445,958 (234,900–975,300) | 11.1M (5.9M–24.3M) | 40.1% | 49.5% | | 241,000 (179,000–325,000) |
+| log | 2 | 15 | 270,972 (164,291–484,145) | 6.7M (4.0M–11.9M) | 40.7% | 49.9% | 2.6 (1.4–4.2) | 261,000 (229,000–299,000) |
+| mean + bank | 1 | 7 | 524,294 (254,464–1,304,045) | 14.3M (6.9M–35.5M) | 36.7% | 46.7% | 1.3 (0.5–2.7) | 379,000 (328,000–439,000) |
+| mean + bank | 2 | | not played | | 36.6% (quick) | | | 512,000 (440,000–597,000) |
+
+- **Direct play can't separate them:** 1.56 times the Tetrises per life of the log loss's two seeds together (95% 0.65–4.28, from deaths alone). The quick estimates favour the mean loss and bank in both seeds, by about 1.8 times on average.
+- **The Tetris rate is 3.7 points lower,** and moving along a price series buys lifetime the same way. Over earlier players of this shape, that much Tetris rate went with about 1.3 to 2.6 times the Tetrises per life. So the gain may be the same trade-off at a different point. No log-loss network at this price has a rate near 37%.
+- **The log loss at a higher price does as well, by quick estimate:** `tetris-rc-third-1500000-1.bin`, one seed at price 1,500,000, makes 597,000 (396,000–901,000) [without search](results/tetris-rc-rare.csv) at a 35.0% Tetris rate, against 379,000 and 512,000 here at about 36.6%. It has had 3,900 more updates, so this isn't an even match either.
+- To settle it, compare the losses at matched Tetris rates and equal training, or each at its own best price.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart
@@ -613,26 +664,28 @@ At 2,400 positions from 245 races by the record player, its choice was compared 
 
 [Every race](results/frozen/pilot-races.csv). Program: [`fitted/frozen.c`](fitted/frozen.c).
 
+The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by search, and 150,000 held out, 1.8 GB together. Every decision was read back through the GPU fit's own loader. [What is in them](results/frozen/sets/README.md).
+
 ## Averaging the student's weights
 
-**Averaging the two seeds' weights is worse than either, by about 1,000 points halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.
+**Averaging the two seeds' weights is worse than either, by about 2.4 points of max halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.
 
 Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Nothing was picked from this table. The copies averaged are the decayed ones.
 
-| weights | points | over seed 1 at 14,596 | topped out |
+| weights | of max | over seed 1 at 14,596 | topped out |
 |---|---:|---:|---:|
-| seed 1 at 14,596 (the student) | 27,547 ± 98 | | 12.5% |
-| 75% seed 1, 25% seed 2 | 27,037 ± 83 | −510 ± 109 | 8.6% |
-| 50% each | 26,562 ± 82 | −985 ± 112 | 9.1% |
-| 25% seed 1, 75% seed 2 | 26,508 ± 88 | −1,038 ± 114 | 8.4% |
-| seed 2 at 21,148 | 27,605 ± 93 | +58 ± 118 | 14.8% |
-| five late copies, both seeds | 26,734 ± 84 | −813 ± 115 | 9.1% |
-| seed 1 at 21,148 | 27,469 ± 95 | −78 ± 119 | 13.8% |
-| seed 1 at 27,420 | 27,656 ± 98 | +110 ± 121 | 14.9% |
-| seed 1, 14,596 and 21,148 | 27,392 ± 101 | −154 ± 126 | 9.5% |
-| seed 1, 14,596, 21,148 and 27,420 | 27,377 ± 109 | −170 ± 128 | 10.1% |
-| seed 1, all four from 8,508 | 27,450 ± 93 | −97 ± 118 | 8.1% |
-| seed 2, 14,596 and 21,148 | 27,625 ± 87 | +79 ± 112 | 11.8% |
+| seed 1 at 14,596 (the student) | 67.5% ± 0.24 | | 12.5% |
+| 75% seed 1, 25% seed 2 | 66.3% ± 0.20 | −1.25 ± 0.27 | 8.6% |
+| 50% each | 65.1% ± 0.20 | −2.41 ± 0.27 | 9.1% |
+| 25% seed 1, 75% seed 2 | 65.0% ± 0.22 | −2.54 ± 0.28 | 8.4% |
+| seed 2 at 21,148 | 67.7% ± 0.23 | +0.14 ± 0.29 | 14.8% |
+| five late copies, both seeds | 65.5% ± 0.21 | −1.99 ± 0.28 | 9.1% |
+| seed 1 at 21,148 | 67.3% ± 0.23 | −0.19 ± 0.29 | 13.8% |
+| seed 1 at 27,420 | 67.8% ± 0.24 | +0.27 ± 0.30 | 14.9% |
+| seed 1, 14,596 and 21,148 | 67.1% ± 0.25 | −0.38 ± 0.31 | 9.5% |
+| seed 1, 14,596, 21,148 and 27,420 | 67.1% ± 0.27 | −0.42 ± 0.31 | 10.1% |
+| seed 1, all four from 8,508 | 67.3% ± 0.23 | −0.24 ± 0.29 | 8.1% |
+| seed 2, 14,596 and 21,148 | 67.7% ± 0.21 | +0.19 ± 0.27 | 11.8% |
 
 - **The seeds have moved apart.** Seed 2 at 21,148 is as far from seed 1 at 14,596 (26.2, by the size of the weight difference) as each is from their common start (32.7 and 27.3).
 - **Averages top out less often** than the networks in them, and score fewer Tetrises.
@@ -640,34 +693,68 @@ Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Nothing was picked from 
 
 [Every race](results/weight-averages.csv). Made with [`tools/mix.py`](tools/mix.py) and [`tools/paired.py`](tools/paired.py).
 
+## Continuing the student in self-play for 24,000 more updates
+
+**The student hadn't levelled off. At a constant rate its slow average is still climbing, by 0.38 ± 0.10 points of max over the last 18,000 updates, and now leads the student by 1.25 ± 0.13, greedy. A long falling rate with bigger batches does worse.** Scores are percentages of the maximum, 40,800 points. Differences are in percentage points, averaged over both seeds, over 8,192 paired races on blocks 0–31.
+
+Both seeds continued from their last states (27,420 and 21,148 updates) at horizon 340, for about five hours on one core each:
+
+- **Constant:** rate .0001, 1,000 decisions an update.
+- **Falling:** 4,000 decisions an update, 400 boards a step, and a rate falling on a cosine from .0002 to .000006. It has a quarter of the updates, so equal decisions, and takes the same time.
+
+| Updates added (constant) | Constant, slow average, over the student | Falling, slow average, over the student |
+|---:|---:|---:|
+| 6,000 | +0.87 ± 0.13 | |
+| 12,000 | +0.95 ± 0.12 | +0.72 ± 0.13 |
+| 18,000 | +1.07 ± 0.13 | +0.79 ± 0.13 |
+| 24,000 | **+1.25 ± 0.13** | +0.88 ± 0.12 |
+
+At the end, by seed (the student scores 67.4%):
+
+| Network | seed 1 | over the student | seed 2 | over the student |
+|---|---:|---:|---:|---:|
+| **constant, average over 3,000 updates** | 68.8% (28,053) | +1.38 ± 0.15 | 68.5% (27,945) | +1.12 ± 0.14 |
+| constant, average over 1,000 | 68.4% | +1.07 ± 0.15 | 68.3% | +0.95 ± 0.14 |
+| constant, decayed finish | 68.4% | +1.03 ± 0.14 | 67.7% | +0.35 ± 0.15 |
+| constant, last network | 68.0% | +0.67 ± 0.15 | 67.5% | +0.12 ± 0.15 |
+| falling, average over 3,000 | 68.4% | +1.06 ± 0.14 | 68.1% | +0.71 ± 0.14 |
+| falling, last network | 68.2% | +0.83 ± 0.14 | 68.1% | +0.72 ± 0.15 |
+
+- **The slow average beats the decayed finish again,** by 0.56 ± 0.10 (0.36 and 0.76 by seed), after [the same result at 6,000 updates](#a-slow-average-instead-of-a-decayed-finish).
+- **The falling rate does what it should to noise:** its last network beats the constant rate's by 0.38 ± 0.10 and is level with its own average. But it ends 0.47 ± 0.10 behind the constant rate's slow average. The rate, the batch and the number of steps all changed together, so this doesn't say which one cost it.
+- **The gain is slow:** about 0.02 points of max for each 1,000 updates, or about 13 core-minutes.
+- The student itself was picked on blocks 0–3. ± is race luck only. The final networks haven't been raced with search; the 6,000-update ones [gained nothing there](#a-slow-average-instead-of-a-decayed-finish).
+
+[Every race](results/long-self-play.csv.gz), with the first quarter's in [slow-averages.csv](results/slow-averages.csv). Slow averages at the end, for development and not confirmed: [seed 1](models/student-slow3000-seed1-51420-development.bin), [seed 2](models/student-slow3000-seed2-45148-development.bin). Run with [`tools/carry.py`](tools/carry.py).
+
 ## A slow average instead of a decayed finish
 
-**A slow-moving average of the weights beats the decayed finish by 254 ± 49 points over two seeds, and costs no extra updates.** It leads the student by 370 ± 59, greedy, at the same time a move. These are 6,144 races on blocks 8–31, run after blocks 0–7 had picked the average.
+**A slow-moving average of the weights beats the decayed finish by 0.62 ± 0.12 points over two seeds, and costs no extra updates.** It leads the student by 0.91 ± 0.14, greedy, at the same time a move. These are 6,144 races on blocks 8–31, run after blocks 0–7 had picked the average.
 
 Both seeds of the student continued in self-play from their last states at the same constant rate, .0001, for 6,000 more updates (75 minutes). [`tools/carry.py`](tools/carry.py) keeps the averages: after every 40 updates each moves towards the playing network, with a time constant of 300, 1,000 or 3,000 updates. Play and training never use them. The decayed copies had the usual 1,000 further updates.
 
 | 340 pieces, greedy, blocks 8–31 | seed 1 (33,420) | over the student | topped out | seed 2 (27,148) | over the student | topped out |
 |---|---:|---:|---:|---:|---:|---:|
-| constant rate, last network | 27,425 ± 55 | −45 ± 69 | 16.3% | 27,491 ± 59 | +21 ± 72 | 13.5% |
-| decayed finish | 27,704 ± 55 | +233 ± 69 | 11.8% | 27,469 ± 57 | −2 ± 70 | 12.5% |
-| average over 1,000 updates | 27,769 ± 54 | +299 ± 68 | 12.5% | 27,812 ± 55 | +342 ± 68 | 12.0% |
-| **average over 3,000 updates** | 27,898 ± 54 | +428 ± 67 | 11.3% | 27,782 ± 55 | +312 ± 69 | 12.6% |
+| constant rate, last network | 67.2% ± 0.13 | −0.11 ± 0.17 | 16.3% | 67.4% ± 0.14 | +0.05 ± 0.18 | 13.5% |
+| decayed finish | 67.9% ± 0.13 | +0.57 ± 0.17 | 11.8% | 67.3% ± 0.14 | −0.00 ± 0.17 | 12.5% |
+| average over 1,000 updates | 68.1% ± 0.13 | +0.73 ± 0.17 | 12.5% | 68.2% ± 0.13 | +0.84 ± 0.17 | 12.0% |
+| **average over 3,000 updates** | 68.4% ± 0.13 | +1.05 ± 0.16 | 11.3% | 68.1% ± 0.13 | +0.76 ± 0.17 | 12.6% |
 
-- **On blocks 0–7 first** (2,048 races), against the decayed finish over both seeds: +128 ± 80 for 300 updates, +210 ± 86 for 1,000 and +267 ± 79 for 3,000. On the fresh blocks 1,000 updates gives +205 ± 48.
+- **On blocks 0–7 first** (2,048 races), against the decayed finish over both seeds: +0.31 ± 0.20 for 300 updates, +0.51 ± 0.21 for 1,000 and +0.65 ± 0.19 for 3,000. On the fresh blocks 1,000 updates gives +0.50 ± 0.12.
 - **1,000 or 3,000 isn't settled.** Seed 1 prefers the longer and seed 2 shows no difference. Both runs were already strong, so an average reached back only over good networks. From scratch, 3,000 may be too long.
-- **The older runs agree.** Averaging the last three archived constant-rate copies, spread over 3,300 updates, gains 393 ± 117 and 390 ± 122 over the last copy, level with those runs' decayed finishes (+98 ± 115 and −94 ± 114). Those are the best of five averages, on blocks 0–7. Averaging nine copies was no better.
-- **This doesn't show that the student is still improving.** Its last networks score the same as before these 6,000 updates. The gain could all come from averaging. The runs continue to 24,000 updates, which should tell.
+- **The older runs agree.** Averaging the last three archived constant-rate copies, spread over 3,300 updates, gains 0.96 ± 0.29 and 0.96 ± 0.30 over the last copy, level with those runs' decayed finishes (+0.24 ± 0.28 and −0.23 ± 0.28). Those are the best of five averages, on blocks 0–7. Averaging nine copies was no better.
+- **These races alone don't show that the student is still improving,** since its last networks score the same as before. [The longer runs](#continuing-the-student-in-self-play-for-24000-more-updates) do.
 - ± covers race luck only, not luck of the run. This is not yet a confirmed player.
 
-**With the best player's search the gain doesn't show: −19 ± 98 over both seeds.** Adaptive search up to three pieces ahead at price .001, with the pruner fitted to the student, 1,024 paired races on blocks 4–7:
+**With the best player's search the gain doesn't show: −0.05 ± 0.24 over both seeds.** Adaptive search up to three pieces ahead at price .001, with the pruner fitted to the student, 1,024 paired races on blocks 4–7:
 
 | 340 pieces, blocks 4–7 | with search | over the student | topped out | greedy, over the student |
 |---|---:|---:|---:|---:|
-| student | 30,092 ± 100 | | 3.4% | |
-| seed 1's slow average | 30,071 ± 122 | −21 ± 119 | 5.0% | +247 ± 159 |
-| seed 2's slow average | 30,075 ± 113 | −17 ± 121 | 4.0% | +200 ± 161 |
+| student | 73.8% ± 0.25 | | 3.4% | |
+| seed 1's slow average | 73.7% ± 0.30 | −0.05 ± 0.29 | 5.0% | +0.61 ± 0.39 |
+| seed 2's slow average | 73.7% ± 0.28 | −0.04 ± 0.30 | 4.0% | +0.49 ± 0.39 |
 
-These races are too few to rule out a gain of up to about 180. Search may already correct the errors that averaging removes, or the pruner may suit the student better; neither has been tested. [Every race](results/slow-averages-search.csv), with the student's in [three-ahead.csv](results/three-ahead.csv).
+These races are too few to rule out a gain of up to about 0.4. The pruner isn't the reason: on each network's own boards it prunes away the best landing in 4.5% of cases for the student, 4.6% for seed 1 and 4.8% for seed 2 ([screen](results/slow-averages-pruner.csv)), and all three keep the well on the same side. Search may already correct the errors that averaging removes, which is untested. [Every race](results/slow-averages-search.csv), with the student's in [three-ahead.csv](results/three-ahead.csv).
 
 [Every race](results/slow-averages.csv). The two 3,000-update averages, for development only and not confirmed: [seed 1](models/student-slow3000-seed1-33420-development.bin), [seed 2](models/student-slow3000-seed2-27148-development.bin). Build with `SPATIAL=1 WIDTH=16 CAP=340`.
 
@@ -731,7 +818,7 @@ At 340 pieces, planning 340 ahead shows no sign of being worse than 500. The sam
 
 ### Deaths come at a steady rate
 
-Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for eleven players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 61–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
+Do long games end because the board slowly gets worse? The 10,000-piece races [below](#long-races-1000-and-10000-pieces) say no. Split into five stages, no player's death rate rises measurably with age: z between −1.0 and +1.3 for twelve players, comparing deaths before and after piece 5,000. Games that ended in death had scored about 1% less a piece than games that survived. That looks like sudden accidents, not decline. With 55–180 deaths a player, a small rise could be missed. [By stage](results/long-races-hazard.csv), from `tools/hazard.py`.
 
 ## 1,000 pieces, confirmed
 
@@ -785,12 +872,14 @@ Races from empty, the same pieces for every player: blocks 0–1 at 1,000 pieces
 | Student, adaptive | 10,000 | 512 | 63.3 ± 1.0 | 70.0% | 31.8% | 35 | 330 † |
 | Student continued at horizon 500, seed 1, adaptive | 10,000 | 512 | 67.2 ± 0.7 | 68.6% | 23.0% | 21 | 360 † |
 | Student continued at horizon 500, seed 2, adaptive | 10,000 | 512 | 67.5 ± 0.7 | 68.6% | 19.9% | 18 | 350 † |
+| Student continued at horizon 1,000, adaptive | 10,000 | 512 | 67.9 ± 0.6 | 65.7% | 15.6% | 11 |  |
 | Zen, greedy | 10,000 | 256 | 37.2 ± 1.5 | 54.8% | 77.7% | 118 | 34 |
 | Zen, best 3, one ahead | 10,000 | 256 | 60.2 ± 1.1 | 62.1% | 34.4% | 27 | 698 |
 
 † Timed beside the generator's adaptive search in interleaved races on a slower machine (474, 524 and 504 µs against its 658), and scaled to its 452. ‡ Played with the pruner fault described below.
 
 - **Horizon 500 over 10,000 pieces, in percentage points.** The mean of the two seeds is **+4.05 ± 1.13 over the student** and +5.27 ± 1.17 over the generator, both with the same search, over 512 paired races. Block 1 was raced after block 0 had suggested this, and gives +3.45 ± 1.56 and +6.21 ± 1.69 alone. Each seed leads the student (+3.92 ± 1.24 and +4.18 ± 1.25). Their Tetris rate is slightly lower, and they die about half as often. Both [grew from one network](#horizon-500-for-long-play), and use the horizon-340 student's pruner and search table. These are development blocks.
+- **Horizon 1,000 is level with 500 over 10,000 pieces.** One seed, same search: +0.55 ± 0.72 over the mean of the two horizon-500 seeds, and +4.60 ± 1.08 over the student. It scores [measurably less at 340 and 1,000 pieces](#horizon-500-for-long-play).
 - **At 10,000 pieces dying is the limit for every greedy player.** The generator's greedy races that finish average 69.4%, so deaths cost it 21.9 points, about a third. With best-3 search they cost 12.6, about a sixth. Zen's cost it 25.3 greedy and 8.3 with search.
 - **Search with the generator:** best 3 over greedy is +13.5 ± 2.0 at 10,000 pieces. Two pieces ahead over one is not settled there (+2.4 ± 1.9), though it is ahead at 1,000 (+1.1 ± 0.6), as is the adaptive dial (+1.2 ± 0.6).
 - **Generator against Zen, both with best 3:** +3.7 ± 0.5 at 1,000 pieces, but +0.7 ± 1.7 at 10,000, a tie. Zen scores less per piece and dies less often. Its search is unpruned, so it has five times the time a move.

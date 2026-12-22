@@ -16,7 +16,7 @@
 enum {Marks=6,Most=4};
 static const int mark[Marks]={0,1,3,10,30,RACE_H};
 static float pieceValues(const Board *b,int left,float *f){ // as ahead(b,left,0), keeping each piece's value
- float z[LANDINGS],*scores=0,sum=0;if(b->finished||left<=0){memset(f,0,7*sizeof*f);return 0;}
+ float z[Scores],*scores=0,sum=0;if(b->finished||left<=0){memset(f,0,7*sizeof*f);return 0;}
  if(pruneReplies)prunePass(b,left,scores=z);
  for(int q=0;q<7;q++){Board a[MAXC];float u[MAXC];int o[1];f[q]=ranked(b,q,left-1,a,u,o,1,scores,0)?u[o[0]]:0;sum+=f[q];}
  return sum/7;

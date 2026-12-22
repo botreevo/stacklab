@@ -44,3 +44,5 @@ tetris-only V 500k from V 50k + risky,rows and columns,tetrises,3 landings above
 "tetris-only V 150k, mean loss + bank of near-death boards, from points price 1e8, seed 2",small bands,tetrises,none,100000000,25,4000000,2709665,6180973,6.8,27270,26.2,1,fresh pieces
 points price 1e9,rows and columns,points,none,40000000,4,10000000,3905644,36701781,33.71,337114,54.004,1,40M fresh pieces (streams 1-8)
 points price 1e9 + risky,rows and columns,points,3 landings above -10,40000000,0,,10843401,,33.69,,53.979,1,40M fresh pieces (streams 1-8); no deaths so at least 365261 Tetrises a life
+"tetris-only V 500k, mean loss + bank of near-death boards, from V 50k, seed 1",rows and columns,tetrises,none,100000000,7,14285714,6933526,35532018,36.70,524294,56.031,1,100M fresh pieces (streams 3201-3250)
+"tetris-only V 500k, log loss, from V 50k, seed 2",rows and columns,tetrises,none,100000000,15,6666667,4042001,11911304,40.65,270972,59.876,1,100M fresh pieces (streams 3201-3250)

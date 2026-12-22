@@ -1322,11 +1322,14 @@ Running. Cost before training, each size beside the current one on the same mach
 
 ### Five times the arithmetic, from random weights
 
-Running, one seed so far. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
+Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
 
-| Seed 642556484 at 2,400 + 1,000 updates | Score | Core-hours |
-|---|---:|---:|
-| Five times the arithmetic | 26,644 ± 52 | 2.4 |
+| Five times the arithmetic, 2,400 + 1,000 updates | Score | Core-hours | Today's, same seed and updates | Difference |
+|---|---:|---:|---:|---:|
+| Seed 642556484 | 26,644 ± 52 | 2.4 | 25,937 | +708 ± 67 |
+| Seed 1103189712 | 26,512 ± 51 | 3.0 | 25,984 | +528 ± 63 |
+
+The first seed against today's network at each length:
 
 | Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |
 |---|---:|---:|---:|---:|
@@ -1334,11 +1337,11 @@ Running, one seed so far. 40 filters / 56 per row / 32 per column / 160 hidden: 
 | 1 hour | 7,200 + 1,000 | 1.2 | +60 ± 66 | −105 ± 65 |
 | 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | −317 ± 63 | −165 ± 64 |
 
-- **Ahead at equal updates, so far.** Turbo8's copies of today's network at the same mark score 25,937 and 25,984. An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 at this mark, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
-- **Behind at equal core-hours,** by about 240 against the 2-hour copies. The machines differ, and four threads waste some of their time.
+- **Ahead at equal updates on both seeds, so far.** An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 at this mark, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
+- **Behind at equal core-hours,** by about 240 for the first seed against the 2-hour copies. The second, at 3.0 core-hours, is 297 and 449 behind them. The machines differ, and four threads waste some of their time.
 - **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
 
-Run with `tools/five.sh 642556484 OUTDIR` and pair with `tools/five.py 642556484=OUTDIR`.
+Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. Updates of the second seed slowed from 0.70 s to 0.84 s by update 2,200, as the network learned to survive.
 
 ## Learning-rate decay
 

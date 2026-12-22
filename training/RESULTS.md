@@ -1212,7 +1212,17 @@ The second hour added 377 and 60, the next two 250 and 214. With decay the copie
 | 1103189712 | 27,142 ± 68 | +93 ± 84 | −304 ± 83 | 16.0% |
 | Mean of both | 27,238 | +189 ± 75 | −209 ± 72 | |
 
-So about 4.2 core-hours from random weights at least match run 1, which took about 22. ± covers race luck only, not the spread between seeds. The student began by copying run 1, so its cost includes run 1's.
+So these two, after about 4.2 core-hours from random weights, at least match run 1, which took about 22. ± covers race luck only. The student began by copying run 1, so its cost includes run 1's.
+
+**Seeds differ more than those two suggest.** Two more runs of the same recipe, by another session on a slower machine, are 100–720 points apart from them after 4 hours. Blocks 0–31, with ± the standard error over the four seeds ([every score](results/onephase-seeds.csv)):
+
+| Training | 642556484 | 1103189712 | 1717972484 | 2469936583 | Mean of four |
+|---|---:|---:|---:|---:|---:|
+| 1 hour | 26,585 | 26,749 | 26,125 | 26,990 | 26,612 ± 182 |
+| 2 hours | 26,962 | 26,809 | 26,495 | 27,227 | 26,873 ± 153 |
+| 4 hours | 27,212 | 27,023 | 26,834 | 27,514 | 27,146 ± 145 |
+
+The later pair had 12–16% fewer updates at 2 and 4 hours. One run is one draw from a spread of about 300 points, so a single seed can land on either side of run 1.
 
 The generator scores 27,158 on blocks 0–3 after about 22 core-hours. On those races both 4-hour copies are within one standard error of it. The runs were interrupted once and continued from saved states; seconds count training only.
 
@@ -1278,7 +1288,7 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **Undecided at equal time.** The deeper mean is 126 ± 45 points lower after 1 hour and 91 ± 43 higher after 2.
 - **The machine slowed during the second hour,** and the deeper runs took more of the slow stretch. An update with the extra convolution costs 2.7–2.8 times as much. Counting decay, the 2-hour deeper copies therefore had about 4% less computing than the row-and-column ones, not the 13% more that their seconds suggest. The slowdown also inflates both times per move at 2 hours.
 - **Still undecided at matched cost.** At 5,400 updates, matched to the 2-hour control without counting decay, the deeper mean is 297 ± 44 higher. Every ± here covers race luck only. One seed gained 408 from 800 more updates and the other 4, so the two now differ by 434, and a two-seed mean can't settle a gap of this size. On blocks 0–3 the better one beats run 1 of the generator by 189 ± 172, paired, and the other trails it by 336 ± 185.
-- **Rule for the next two seeds, fixed before they start (22 December, 06:15 UTC).** Four seeds a side, blocks 0–31: deeper at 5,400 + 1,000 updates against row-and-column at about 15,100 + 1,000. Deeper earns its place if its mean over seeds leads by at least two standard errors, where the standard error is √(s²/4 + s′²/4) from the spread of the four seed scores on each side. The two seeds above count among the four.
+- **The two extra seeds planned here were dropped** once the search result below was in, so greedy strength at matched cost stays unsettled. The row-and-column recipe has since shown a [spread of about 300 points between seeds](#rows-and-columns-from-random-weights-in-one-phase), enough to explain the 297.
 - **Ahead per update.** Averaged over the two seeds, its training score is higher at equal updates in every 400-update stretch up to 5,200 updates, by 260–790 points per 100 pieces up to 2,400 and 125–180 after that. Nine of the 108 points on the 50-update curve go the other way. This compares networks before decay.
 - **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. It loses that too.
 

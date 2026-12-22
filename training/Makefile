@@ -97,7 +97,7 @@ $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/both: src/both.c FORCE | $(BUILD)
-	$(CC) $(FLAGS) $< -lm -o $@
+	$(CC) $(FLAGS) $< -lm -ldl -o $@
 
 # One fixed judge deals to players of any shape: see src/mode.c. KIND=0 to 3 picks the kind of player.
 $(BUILD)/judge.so: src/judge.c FORCE | $(BUILD)

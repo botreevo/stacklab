@@ -13,7 +13,11 @@
    In the long run the rule earns the most points per piece less PRICE times deaths per piece.
    SURVIVOR is a network from live.c to begin from: its risk is kept, and Q begins at nothing. With FROM_BOTH=1 in
    the environment it is one from both.c, and both outputs are kept. At a high price a survivor may take
-   thousands of updates to find Tetrises, or never do. */
+   thousands of updates to find Tetrises, or never do.
+   TILT=s in the environment trains `run` for the game of fixed difficulty in mode.c: pieces come at tilt.h's odds,
+   ranked by a fixed judge, not by this player's own risk as live.c's TILT does. JUDGE_LIB is judge.so (judge.c, in the
+   judge's own shape) and JUDGE its network. Targets average over the same odds. */
+#include <dlfcn.h>
 #define TEST
 #include "live.c"
 #undef TEST
@@ -77,14 +81,25 @@ static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *
  }
 }
 static double pointsError,riskError,reward;
+static void (*dealerRisks)(const uint16_t*,double*); // set when a judge deals
+static void openDealer(unsigned seed){
+ if(!getenv("TILT"))return;
+ strength=atof(getenv("TILT"));assert(strength>=0&&strength<=1&&getenv("JUDGE_LIB")&&getenv("JUDGE"));
+ void *lib=dlopen(getenv("JUDGE_LIB"),RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());exit(1);}
+ void (*begin)(const char*)=(void(*)(const char*))dlsym(lib,"judgeOpen");dealerRisks=(void(*)(const uint16_t*,double*))dlsym(lib,"judgeRisks");
+ assert(begin&&dealerRisks);begin(getenv("JUDGE"));adversary=1;spite.state=seed^0x3c6ef372u; // adversary: keep spite in the state
+}
 static void collectBoth(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
-  Board next[7];double q=0,r=0;
-  for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=x.points;r+=exp(x.risk);reward+=(next[p].score-b.score)/7.;}
+  Board next[7];double q=0,r=0,bad[7],odds[7]; // odds: 7 times each piece's chance
+  for(int p=0;p<7;p++)odds[p]=1;
+  if(dealerRisks){dealerRisks(b.rows,bad);tilted(bad,strength,odds);for(int p=0;p<7;p++)odds[p]*=7;}
+  for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
-  int piece=nextPiece(&stream[j]);live[j]=follow(b,next[piece],piece,j,buf[i].alive);
+  int piece=nextPiece(&stream[j]);if(dealerRisks)piece=dealTilted(bad,strength,&spite);
+  live[j]=follow(b,next[piece],piece,j,buf[i].alive);
  }
 }
 // Fitting the log of the risk by squares learns the geometric mean of the targets of boards the network can't tell
@@ -122,7 +137,7 @@ static void adopt(const char *from){
 }
 // By update count and resumable, as runner in live.c: rate falls over the last FALL updates.
 static void runBoth(unsigned seed,long updates,long fall,long keep,const char *from){
- init(seed);chance.state=seed^0x91e10da5u;char resume[80],name[80];Progress p={0};
+ init(seed);chance.state=seed^0x91e10da5u;openDealer(seed);char resume[80],name[80];Progress p={0};
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
  FILE *f=fopen(resume,"rb"),*log;
  if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}

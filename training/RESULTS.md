@@ -2531,6 +2531,28 @@ The first copy (pieces a, 39,800 updates, 3,000-update average) against the reco
 
 **Pruner, checked first:** on 60,000 held-out boards from each network's own games it loses 4.92% of the record network's best replies and 4.93% of the copy's. So it suits both equally well.
 
+### The gain from longer training shrinks as search looks further
+
+**The first piece of search takes away about half of what longer training gained, and the record setting leaves no measurable gain.** The network at 54,000 updates (its 3,000-update average) against the record player's network, the same run at 27,800. 340 pieces, blocks 0–7, 2,048 paired races a setting, in % of max. Both use the same borrowed right-well pruner and run 1's price tables.
+
+| Search | Record network | At 54,000 | Gain | Topped out, record / 54,000 | ms a move † |
+|---|---:|---:|---:|---:|---:|
+| None | 67.89 | 69.07 | +1.18 ± 0.30 | 13.2% / 12.3% | |
+| Best 3, one piece ahead | 72.35 | 72.95 | +0.60 ± 0.23 | 7.4% / 7.0% | 0.2 |
+| Adaptive .01, two ahead | 73.24 | 73.74 | +0.50 ± 0.22 | 5.5% / 5.4% | 0.8 |
+| Adaptive .002, two ahead | 73.83 | 74.32 | +0.49 ± 0.21 | 4.7% / 4.6% | 1.5 |
+| Adaptive .001, three ahead (record) | 74.28 | 74.48 | +0.20 ± 0.21 | 3.5% / 4.9% | 3.7 |
+
+† With all four cores busy. About twice the times on an idle machine.
+
+- **From no search to the record setting the gain falls by 0.98 ± 0.36,** paired by race. The steps in between are too small to tell apart at this many races: one piece ahead takes 0.58 ± 0.38 of it.
+- **It fits search correcting the same mistakes that longer training does,** but doesn't prove it. Whether the borrowed parts play any role is [tested separately](#why-does-the-gain-disappear-with-search-are-borrowed-parts-the-limit-running).
+- **At two ahead, the longer training is worth about as much as doubling the time:** +0.49 at .002, where going from .01 to .002 gives the record network +0.59.
+- **Topping out isn't where it goes.** At the record setting the 54,000 network tops out more often, but 77 of its 101 deaths are in the last 40 pieces (38 of 71 for the record), when little is left to lose. Races only it loses cost 0.57 ± 0.10, and races only the record network loses give back 0.55 ± 0.11. Where neither tops out, the gain is +0.20 ± 0.15 of the total, against +0.64 ± 0.17 without search.
+- **The 1,000-update average says the same** at the record setting: 74.49 ± 0.18, +0.21 ± 0.21. No confirmation is planned for either.
+
+[Every race](results/longer-training-with-search.csv).
+
 ### A rate that falls from the start
 
 **No sign that lowering the rate smoothly over the whole run beats holding it constant with a decayed finish.** The falling runs average 0.38 ± 0.36 points of max more after about 8,400 updates (± over four seeds). But every gain comes from a seed where the falling run also kept its well on the right and the constant one on the left, and [a right well alone is worth about 0.91](#a-right-well-causes-a-higher-score). Taking that off leaves −0.30 ± 0.28, and about −0.1 at 23,600 updates.

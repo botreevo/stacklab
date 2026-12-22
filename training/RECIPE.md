@@ -22,7 +22,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 13 | Points loss | half the squared error, in thousands of points | | already the simplest |
 | 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | running (`nosurvival`) |
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | running (`plainadam`) |
-| 16 | Learning rate | 0.0005, constant | | being tuned |
+| 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
 | 17 | Slow copy | moves 10% towards the fitted network after each update. It plays, makes targets and is the network kept | none | running (`notarget`) |
 | 18 | Finish | 1,000 more updates, rate falling in a line to 3% | average late copies, or stop | **tested**: averaging three copies does as well; stopping costs about 260 |
 | 19 | Clipping | none | | already the simplest |

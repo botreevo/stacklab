@@ -1535,6 +1535,33 @@ The first seed's 2,400 copy against today's network at each length:
 
 Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. The second seed's updates took 0.74 s early on, 0.82–0.85 s from 2,000 to 5,200, and 0.59–0.67 s after that. The machine's speed varies, so that range is as near as this gets to a settled cost.
 
+## Tuning the from-scratch recipe
+
+The row-and-column network from random weights, seven-piece targets, one core, a constant learning rate and then a copy finished with 1,000 updates of decay. Greedy 340-piece races on blocks 0–31, 8,192 a network, same training seeds and same pieces in every arm. No seeds were picked or dropped. [Races](results/tune/races.csv); the 0.0005 row at 7,200 updates on seeds 642556484 and 1103189712 is `control`, mark 3600, in [the runs for hours](results/deep/races.csv).
+
+### Learning rate
+
+**0.0005 stays.** After about an hour it is ahead of 0.00025 on all four seeds, by 281 ± 71 (standard error over seeds), and ahead of 0.001 on both of two.
+
+After 7,200 + 1,000 updates, about an hour. ± covers race luck only:
+
+| seed | 0.0005 | 0.00025, against it | 0.001, against it |
+|---|---:|---:|---:|
+| 642556484 | 26,585 | −176 ± 65 | −562 ± 66 |
+| 1103189712 | 26,749 | −238 ± 64 | −365 ± 64 |
+| 3626284108 | 26,716 | −221 ± 63 | |
+| 1285976916 | 26,905 | −489 ± 64 | |
+
+After 2,400 + 1,000 updates the order was different, so short runs can't pick a rate:
+
+| seed | 0.0005 | 0.00025, against it | 0.001, against it | 0.002, against it |
+|---|---:|---:|---:|---:|
+| 642556484 | 25,937 | −472 ± 68 | +168 ± 63 | −527 ± 68 |
+| 1103189712 | 25,984 | −2,107 ± 67 | −330 ± 65 | −2,613 ± 65 |
+
+- The lower rate closed most of its gap between the two marks. Whether it passes 0.0005 in a longer run is untested.
+- These compare constant rates only. A falling one is a separate question.
+
 ## Learning-rate decay
 
 Eight width-16 horizon-100 networks were trained for 16,000 updates, then each was continued several ways from the same saved state. Frozen networks, blocks 0–3 (80,000 continuous pieces and 1,024 races each), the same streams for every network. ± is the standard error over seeds. [Per-block data](results/decay-w16.csv).

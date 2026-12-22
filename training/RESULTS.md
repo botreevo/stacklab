@@ -948,6 +948,27 @@ These races are too few to rule out a gain of up to about 0.4. The pruner isn't 
 
 [Every race](results/slow-averages.csv). The two 3,000-update averages, for development only and not confirmed: [seed 1](models/student-slow3000-seed1-33420-development.bin), [seed 2](models/student-slow3000-seed2-27148-development.bin). Build with `SPATIAL=1 WIDTH=16 CAP=340`.
 
+## Training more on difficult positions
+
+**No version beat the ordinary recipe.** Andrew's idea: spend more of training on difficult positions, and lower their weight in the loss so that easy decisions keep their importance. A quarter of the 64 boards (`-DHARD=16`) started from hard boards that ordinary play had just reached. Two meanings of hard were tried: the last 60 pieces, and close calls (the best two landings within 75 points of each other for at least four of the seven pieces, played for one piece each). Each decision's loss was weighted by (its kind's share of ordinary play / its share of training)^*a*. *a* = 0 is no correction and 1 undoes the oversampling.
+
+Without search, percentage points of the maximum against the same seed's ordinary recipe (65.61% and 65.70%), 8,192 paired races each; ± is race luck:
+
+| hard means | correction *a* | hard share, ordinary play → training | seed 642556484 | seed 1103189712 | topped out |
+|---|---:|---:|---:|---:|---:|
+| ordinary recipe | | | 0 | 0 | 11.3%, 13.9% |
+| last 60 pieces | 0 | 18% → 39% | −0.10 ± 0.15 | −0.04 ± 0.16 | 10.0%, 9.4% |
+| last 60 pieces | 0.5 | 18% → 39% | −0.53 ± 0.16 | −0.16 ± 0.15, right well | 12.0%, 14.6% |
+| last 60 pieces | 1 | 18% → 39% | −0.99 ± 0.16 | −0.99 ± 0.16 | 23.3%, 15.9% |
+| close calls | 0.5 | 28–30% → 45–46% | −0.69 ± 0.16 | −0.38 ± 0.16 | 12.8%, 11.5% |
+
+- **Correcting the weights made it worse, not better.** With the last 60 pieces, the more correction the lower the score.
+- **Without correction it is level, with fewer top-outs on both seeds.** The fewer top-outs didn't bring more points.
+- **One run isn't a fair pair.** Half correction on seed 1103189712 settled on a right well, which is [worth 0.91 ± 0.14 by itself](#a-right-well-causes-a-higher-score), so its −0.16 flatters it. The other seven keep a left well, as the ordinary recipe does with both seeds. The control's side was read from the published networks of the same runs, not from the averages raced here.
+- **What this doesn't cover:** other shares of hard boards, close calls with other corrections, longer training or stronger networks. Close calls are also hard to concentrate, because one move later most boards are ordinary again.
+- All runs are from scratch, 8,200 updates at .0005 and an average over 1,000 updates, two seeds an arm, on blocks 0–31. Close calls were added after the first results on the last 60 pieces. [Every race](results/hard-positions.csv.gz); the controls are `avg1000` at 8,200 in [`averages-races.csv`](results/ablations/averages-races.csv).
+- To repeat: `make SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DEXPECT=1 -DAVERAGE=1000 -DHARD=16 -DCORRECT=.5" build/train`, adding `-DHARDGAP=75 -DHARDRUN=1` for close calls.
+
 ## Search on the one-phase from-scratch networks
 
 **Two hours of training on one core, then search, reaches about 29,500 points.** That is about 110 below the generator network, which trained for about 22 core-hours, and about 430 below the student, all with the same adaptive search.

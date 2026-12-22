@@ -8,6 +8,15 @@ What the parallel training sessions are working towards, and the rules that keep
 2. **The simplest from-scratch recipe that gets there.** Random weights, no imported boards, labels or weights, one command. Whatever wins under goal 1 is a target for this to reproduce. Every part has to earn its place: once a recipe works, remove its parts one at a time and drop any that make no measurable difference.
 3. **Good play at other lengths**, 1,000 pieces above all, up to 10,000 and eventually endless games. Second to 340 (Andrew, repeated 22 December). Race length, time per move and score make a three-dimensional frontier, looked at in slices: score against time at 340, 1,000 and 10,000 pieces, and percentage of the maximum score against length at a fixed time per move. Andrew's open question: can a player be trained to survive longer than we can simulate, and if so, what is the highest average points per piece it can score while keeping that property? All singles is 16 points per piece, all Tetrises 120, and today's best about 90. Start with a player trained only to survive.
 
+## Goal: the best strength for each number of parameters
+
+Added by Andrew on 22 December: "find the best possible shape and the best possible training to get the strength that we want out of that number of parameters", across all our objectives. It tells us what size and shape we need, gives the app opponents at a person's level, and models weaker players for the game mode.
+
+- **Sizes:** about 250, 1,000, 4,000, 13,342, 51,898 (today's), 115,670 and 287,170 weights. Shape and training are chosen separately at each size.
+- **Report** each size without search and with it, with time per move, because search can make up for a small network. Data goes in `results/size-frontier.csv`.
+- **Order:** 340 pieces first, then endless Tetrises, then 1,000 pieces and survival.
+- **Game mode:** at each adversary strength, the multiplier is the most Tetrises a life any network makes in normal play over the most any makes at that strength, trained for it if that helps. It's applied flat. The same curve for smaller networks lets a person's results be matched to the size that plays like them.
+
 ## Open question: network size
 
 Andrew's earlier experiments found that small networks top out around 22,000–23,000 in greedy 130-line games, against 27,000 for the larger position-aware generator network, but that with search added the two gave about the same strength for the same compute. He settled on small networks because they are simpler and seem easier to train. That is worth revisiting. The width sweep found no gain from size, but it only added filters to the band-pooled shape, so it does not show that larger networks in general stop improving.

@@ -1736,6 +1736,28 @@ After 2,400 + 1,000 updates the order was different, so short runs can't pick a 
 
 Two things differ, and this doesn't separate them: how fresh the decisions are, and how far the trace reaches. It stops at the update's edge, which is about 8 pieces for each board with 500 decisions and 16 with 1,000. 2,000 decisions is still to be tried.
 
+### Left and right wells
+
+**The game isn't symmetric, and networks that keep the well on the right have learned to use it.** Some landings exist on a board and not on its reflection. Only I, S and Z lying flat differ, on 2–3% of boards. Their upright orientation is off-centre, so turning flat inside the stack reaches further left than right, and a gap under an overhang on the left can be filled when its mirror image can't. A right well leaves more of those. [`tests/sides.c`](tests/sides.c) counts them.
+
+Eight of the hour-long networks above, each raced as trained and mirrored exactly, on the same pieces. Changes are in percentage points of the maximum, ± race luck:
+
+| well | rate | seed | mirrored, against as trained |
+|---|---|---|---:|
+| right | 0.00025 | 3626284108 | −0.24 ± 0.15 |
+| right | 0.00025 | 642556484 | −0.57 ± 0.16 |
+| right | 0.0005 | 1285976916 | −1.67 ± 0.16 |
+| right | 0.0005 | 3626284108 | −1.21 ± 0.16 |
+| left | 0.00025 | 1103189712 | +0.12 ± 0.16 |
+| left | 0.00025 | 1285976916 | +0.09 ± 0.16 |
+| left | 0.001 | 1103189712 | −0.05 ± 0.16 |
+| left | 0.001 | 642556484 | +0.24 ± 0.17 |
+
+- **Right-well networks lose 0.92 ± 0.32 when mirrored; left-well ones change by +0.10 ± 0.06** (standard errors over four networks each).
+- Training settles on either side by chance: 4 of these 8 went right.
+- **This doesn't show that a right well is stronger.** At rate 0.0005 the two right-well seeds score 65.5% and 65.9% of max and the two left-well ones 65.2% and 65.6%.
+- [Races](results/tune/mirrored.csv).
+
 ### A rate that falls from the start
 
 **Lowering the rate smoothly over the whole run scores a little higher on average than holding it constant and decaying at the end, but four seeds can't settle it.** After about 8,400 updates it is 156 points ahead, ± 148 over seeds. At about 23,600 updates it is 135 ahead over two seeds. Most of the gain is on one weak seed.

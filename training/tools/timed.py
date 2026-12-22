@@ -12,6 +12,8 @@ FALL=r instead lowers the rate from TRAIN's to r on a cosine over the last mark'
 chunk, with no separate decay (pass TRAIN again as DECAYTRAIN and DECAY 0). Every mark keeps falling.bin;
 only the last one is a finished network. rates.csv holds the schedule as it was run.
 
+The same command again continues an interrupted pool from its last finished chunk, with the same result.
+
 BY=updates counts marks and the schedule in updates instead of seconds, to match a run from another machine.
 """
 import json,math,os,random,shutil,subprocess,sys
@@ -21,20 +23,34 @@ count=int(sys.argv[1]);train,finish=(str(Path(p).resolve()) for p in sys.argv[2:
 decay=int(sys.argv[4]);marks=sorted(map(int,sys.argv[5:]));chunk=int(os.environ.get('CHUNK',200))
 fall=float(os.environ.get('FALL',0));final='falling.bin' if fall else 'constant.bin'
 byupdates=os.environ.get('BY')=='updates'
-root=Path(os.environ['COMPUTE_OUTPUT']).resolve();root.mkdir(parents=True)
+root=Path(os.environ['COMPUTE_OUTPUT']).resolve();root.mkdir(parents=True,exist_ok=True)
 config=lambda b:json.loads(subprocess.check_output([b,'--config']))
 a,b=config(train),config(finish)
 assert (decay==0)==bool(fall) and fall<a['rate']
 assert a['decay']==0 and b['decay']==decay and {**a,'decay':0}=={**b,'decay':0},'builds differ in more than decay'
 seeds=random.Random(int(os.environ['SEEDS'])).sample(range(1,2**32),count*16)
-(root/'config.json').write_text(json.dumps(dict(train=a,finish=b,marks=marks,by='updates' if byupdates else 'seconds',fall=fall,seeds=seeds),indent=2))
+text=json.dumps(dict(train=a,finish=b,marks=marks,by='updates' if byupdates else 'seconds',fall=fall,seeds=seeds),indent=2)
+if (root/'config.json').exists():assert (root/'config.json').read_text()==text,'COMPUTE_OUTPUT holds a different pool'
+else:(root/'config.json').write_text(text)
+def keep(target,files): # a directory of copies that is either complete or absent
+    tmp=target.with_name(target.name+'.tmp');shutil.rmtree(tmp,ignore_errors=True);tmp.mkdir()
+    for name,f in files.items():shutil.copyfile(f,tmp/name)
+    tmp.rename(target)
 def last(d):
     u,s=(d/'training.csv').read_text().splitlines()[-1].split(',')[:2];return int(u),float(s)
 def main(i,attempt=0):
-    seed=seeds[i+attempt*count];out=root/f'run-{i:03}';d=out/f'work-{attempt}';d.mkdir(parents=True)
+    out=root/f'run-{i:03}'
+    while (out/f'work-{attempt+1}').exists():attempt+=1
+    seed=seeds[i+attempt*count];d=out/f'work-{attempt}';d.mkdir(parents=True,exist_ok=True)
     done=0;s=0.
+    saved=sorted((int(p.name[5:]) for p in d.glob('save-*') if p.suffix!='.tmp'))
+    if saved:
+        done=saved[-1]
+        for f in (d/f'save-{done}').iterdir():shutil.copyfile(f,d/f.name)
+        u,s=last(d);assert u==done;print(out.name,'continues from',done,s,flush=True)
     for mark in marks:
-        while True:
+        if (out/f'at-{mark}').exists():continue
+        while not done or (done if byupdates else s)<mark:
             args=['--resume','state.bin'] if done else [str(seed)]
             env=dict(os.environ)
             if fall:
@@ -49,19 +65,26 @@ def main(i,attempt=0):
             done+=chunk;u,s=last(d);assert u==done
             for m in d.glob('model-*.bin'):
                 if m.name!=f'model-{done}.bin':m.unlink()
-            if (done if byupdates else s)>=mark:break
-        at=out/f'at-{mark}';at.mkdir()
-        for f in ('state.bin','training.csv'):shutil.copyfile(d/f,at/f)
-        shutil.copyfile(d/f'model-{done}.bin',at/final)
-        if fall:(at/'times.json').write_text(json.dumps(dict(falling=[done,s])));shutil.copyfile(d/'rates.csv',at/'rates.csv')
+            keep(d/f'save-{done}',{f:d/f for f in ['state.bin','training.csv',f'model-{done}.bin']+['rates.csv']*bool(fall)})
+            for p in d.glob('save-*'):
+                if p.name!=f'save-{done}':shutil.rmtree(p)
+        if fall:(d/'times.json').write_text(json.dumps(dict(falling=[done,s])))
+        files={'state.bin':'state.bin','training.csv':'training.csv',final:f'model-{done}.bin'}
+        if fall:files.update({'times.json':'times.json','rates.csv':'rates.csv'})
+        keep(out/f'at-{mark}',{k:d/f for k,f in files.items()})
         print(out.name,seed,mark,done,s,flush=True)
 def branch(at):
+    start=at/'start'
+    if (at/'times.json').exists():return
+    if not start.exists():keep(start,{f:at/f for f in ('state.bin','training.csv')})
+    for f in start.iterdir():shutil.copyfile(f,at/f.name)
     u,s=last(at)
     subprocess.run([finish,'--resume','state.bin',str(u+decay)],cwd=at,stdout=subprocess.DEVNULL,check=True)
     (at/f'model-{u+decay}.bin').replace(at/'decayed.bin')
     for m in at.glob('model-*.bin'):m.unlink()
     u2,s2=last(at);assert u2==u+decay
-    (at/'times.json').write_text(json.dumps(dict(constant=[u,s],decayed=[u2,s2])))
+    (at/'times.tmp').write_text(json.dumps(dict(constant=[u,s],decayed=[u2,s2])));(at/'times.tmp').rename(at/'times.json')
+    shutil.rmtree(start)
     print(at.parent.name,at.name,'decayed',u2,s2,flush=True)
 with ThreadPoolExecutor(4) as pool:
     list(pool.map(main,range(count)))

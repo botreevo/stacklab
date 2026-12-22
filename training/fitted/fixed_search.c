@@ -1,6 +1,8 @@
 // Continue the generator network on a fixed set of boards labelled once by search, passed over several times.
 // usage: fixed_search label WEAKEN SEED SECONDS TEACHER.weights OUT.set
 //        fixed_search fit SET.set ORDER SECONDS TEACHER.weights OUT.weights [LEARNING_RATE [LEVEL_WEIGHT]]
+//        fixed_search eval SET.set - - NETWORK.weights OUT   points lost to the labels' choices, by game
+//          For a network of the generator's size OUT is -. A wider one is OUT, with any generator file before it.
 //   WEAKEN 0: every move is the teacher's or the search's
 //          1: 5% random moves in the weak stretches
 //          2: in the weak stretches of each game, 10-50% random moves or a draw among the better landings
@@ -11,6 +13,8 @@
 // SECONDS is CPU time. fit also reads HELD, a list of sets it must not learn from, and reports on each.
 // FALLOFF=f,floor and REGRET=weight,softness and SHORTLIST=k change the loss: see distil_search.c.
 // RACES=file races the result greedily on blocks 0-3. Needed for a wider network, which race can't load.
+// STATE=file saves the fit there every minute, and carries on from it if it exists.
+// A set is the same every time for the same arguments, but for how many games fit in SECONDS.
 // BOARDS=n uses only the first n boards of the set.
 // When labelling, DEEPEST=k values the best k landings one piece deeper. Build with -DREPLIES=2 or 3 for that.
 // Set PRUNER_NET and PRUNE as for race when labelling.
@@ -92,6 +96,14 @@ static void raceOurs(const char *path){
   }
   fclose(f);
 }
+// Everything a fit needs to carry on after the machine restarts, written once a minute of CPU time.
+typedef struct { int step,mark,at; long seen; double spent; Pieces g; } Progress;
+static int checkpoint(const char *path,Progress *z,int *order,int n,int out){
+  char part[600]; snprintf(part,sizeof part,"%s.part",path); FILE *f=fopen(out?part:path,out?"wb":"rb"); if(!f) return 0;
+#define PASS(p,size,k) assert((out?fwrite(p,size,k,f):fread(p,size,k,f))==(size_t)(k))
+  PASS(z,sizeof*z,1); PASS(&s,sizeof s,1); PASS(order,sizeof*order,n);
+  fclose(f); if(out) assert(!rename(part,path)); return 1;
+}
 static Set held[8]; static char *name[8]; static int sets;
 static void test(Pieces *p){
   for(int k=0;k<sets;k++){ for(int i=0;i<held[k].n;i++) learn(held+k,i,0,0,p); printf("  held out %s: ",name[k]); report(); puts(""); }
@@ -104,6 +116,14 @@ int main(int argc,char **argv){
     double height=0; for(int i=0;i<q.n;i++) height+=maxHeight(&q.s[i].b);
     printf("%d boards, %.1f labels each, %d games, %d top-outs, mean height %.2f\n",q.n,(double)q.used/q.n,q.games,q.deaths,height/q.n); return 0;
   }
+  if(!strcmp(argv[1],"eval")){
+    load(); FILE *f; Set q=fetch(argv[2]); if(getenv("BOARDS")&&atoi(getenv("BOARDS"))<q.n) q.n=atoi(getenv("BOARDS"));
+    if(WIDE&&strcmp(argv[6],"-")){ f=fopen(argv[6],"rb"); assert(f&&fread(&s.net,sizeof s.net,1,f)==1&&fgetc(f)==EOF); fclose(f); build(&s.net,&online); }
+    Pieces p={1}; puts("game,decisions,regret"); int game=0;
+    for(int i=0;i<q.n;i++){ learn(&q,i,0,0,&p); // pieces left only goes up between games
+      if(i+1==q.n||q.s[i+1].left>q.s[i].left){ printf("%d,%ld,%.4f\n",game++,count,1000*regret); count=regret=0; } }
+    return 0;
+  }
   assert(!strcmp(argv[1],"fit")); load(); unsigned seed=atoi(argv[3]); Pieces g={seed*7919u+17}; double budget=atof(argv[4]);
   float rate=argc>7?atof(argv[7]):.0003f; if(argc>8) levelWeight=atof(argv[8]);
   char *t; if((t=getenv("FALLOFF"))) sscanf(t,"%f,%f",&falloff,&floorWeight); if((t=getenv("SHORTLIST"))) shortlist=atoi(t); if((t=getenv("REGRET"))) sscanf(t,"%f,%f",&regretWeight,&softness);
@@ -111,8 +131,10 @@ int main(int argc,char **argv){
   char *list=getenv("HELD"); if(list) for(char *t=strtok(strdup(list)," ");t;t=strtok(0," ")){ assert(sets<8); name[sets]=t; held[sets++]=fetch(t); }
   puts("before"); test(&g);
   int *order=malloc(q.n*sizeof*order); for(int i=0;i<q.n;i++) order[i]=i;
-  static Net grad; static Table dt; double spent=0; int mark=0,at=q.n; long seen=0; float done=0;
-  for(int step=1;done<1;step++){
+  static Net grad; static Table dt; double spent=0,saved=0; int mark=0,at=q.n,first=1; long seen=0; float done=0;
+  const char *state=getenv("STATE"); Progress z;
+  if(state&&checkpoint(state,&z,order,q.n,0)){ first=z.step+1; mark=z.mark; at=z.at; seen=z.seen; saved=spent=z.spent; g=z.g; done=fmin(1,spent/budget); build(&s.net,&online); printf("carrying on from step %d\n",z.step); }
+  for(int step=first;done<1;step++){
     double t=cpu(); memset(&grad,0,sizeof grad); memset(&dt,0,sizeof dt);
     for(int j=0;j<Decisions;j++){
       if(at==q.n){ at=0; for(int i=q.n-1;i>0;i--){ int k=(int)(uniform(&g)*(i+1)),o=order[i]; order[i]=order[k]; order[k]=o; } }
@@ -120,6 +142,7 @@ int main(int argc,char **argv){
     }
     update(&grad,&dt,step,rate,done); spent+=cpu()-t; done=fmin(1,spent/budget);
     if((int)(done*5)>mark){ mark=done*5; printf("step %d, %.2f passes, ",step,(double)seen/q.n); report(); puts(""); test(&g); }
+    if(state&&spent-saved>60){ saved=spent; z=(Progress){step,mark,at,seen,spent,g}; checkpoint(state,&z,order,q.n,1); }
   }
   save(&s.net,argv[5],argv[6]); if(getenv("RACES")) raceOurs(getenv("RACES"));
 }

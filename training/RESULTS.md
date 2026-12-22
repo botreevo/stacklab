@@ -2754,6 +2754,17 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 - **Against the 54,000-update network** at the same settings it leads by 1.18 ± 0.27 without search, 0.60 ± 0.24 at .1, 0.50 ± 0.22 at .02 and 0.03 ± 0.21 at .004, where it is also 9% faster.
 - [Races](results/taught/fast-races.csv), [times](results/timing/taught-fast.csv).
 
+### Training for Tetrises against training for NES score
+
+Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's choice, and the NES rule's score is secondary. In strong play, does it matter which one a network trains for? **Plan and tests, fixed on 22 December before the training starts:**
+
+- **Four runs.** Both [taught networks](#taught-by-the-two-5x-networks) go on from their last saved state for 24,000 more updates at .0001, each two ways: by NES score as before (40, 100, 300, 1200), and by Tetrises only (0, 0, 0, 1200, `-DTETRIS_ONLY=1`). The trainer, its settings, the starting state and the piece streams are the same. Judged: the average over the last 3,000 updates, with nothing picked on the way.
+- **Each plays for what it trained for.** The Tetris-trained networks also choose landings by Tetrises only, in direct play and in search. Every race reports both measures, from [`src/race.c`](src/race.c).
+- **Races:** without search on blocks 0–31 (8,192 a network), and with search at equal time on blocks 0–15 (4,096).
+- **Main test:** Tetris-trained minus NES-trained, the mean of the two paired seeds, in Tetrises a race, with search. A difference counts at two standard errors of race luck with both seeds on the same side. The same without search is reported beside it. **Second:** the same pairs in NES score.
+- **Search:** both sides use the record player's price table and pruner, which were fitted to NES scoring, so any bias is against the Tetris-trained ones. Prices are set from timing alone, before the races, so that the two sides take equal time. Afterwards, whether the Tetris-trained ones want a pruner or table of their own.
+- **Limit:** two seeds, each from a network that had trained for NES score throughout. A null would mean that 24,000 updates of a changed goal make no difference from here, not that training for Tetrises from the start wouldn't.
+
 ### Twice as long, and an average for a finish
 
 **Going on to 54,000 updates adds about a point of max, and a running average beats the decayed finish at both lengths, on both seeds.** The one-phase recipe at a constant 0.0005, two seeds, one core each. Greedy 340-piece races, blocks 0–31, 8,192 a network, % of max. Race luck is about ±0.12 on each score.

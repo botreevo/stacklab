@@ -1041,6 +1041,15 @@ Fixed at 19:20 UTC on 22 December, before any label was made. The teacher is the
 - Averages over 3,000 updates, the falling-rate runs and longer self-play are reported beside it, and don't decide it.
 - Copies are compared with the original cohort for how alike they are: how often two choose the same move, and which side each keeps its well.
 
+### Does averaging still help with search? Fixed before any race, 22 December, 22:05 UTC
+
+- **Player:** the plain average of round 1's four copies, each carried on alone to 24,000 updates (averages over 1,000 updates). Without search it makes 22.26 Tetrises at 340 pieces against 21.78 for the mean copy.
+- **Search:** adaptive, up to three ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`, nothing refitted. Blocks 0–7, 2,048 races each.
+- **Two prices:** .001, and the price at which its time a move matches the previous record player's at .001, chosen by time alone, before looking at any score.
+- **Question 1, does the gain survive search?** The average at .001 minus the mean of its four copies, each raced alone at .001.
+- **Question 2, is it a better player for the time?** The average at the matched price against the previous record player at .001 and the taught network at .00115, on the same races.
+- **Measure:** Tetrises, with NES score beside it. A no to question 2 doesn't settle whether it's a better teacher.
+
 ## Averaging the student's weights
 
 **Averaging the two seeds' weights is worse than either, by about 2.4 points of max halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.
@@ -2728,7 +2737,22 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 
 #### The same network at faster settings
 
-**Seed 1 beats the student by 0.9 to 2.7 points of max at no more than 5% extra time, and by itself reaches the level of the previous record player in about a quarter of the time.** Development races, blocks 0–7, 2,048 a setting, so not confirmed. Search is adaptive, up to two pieces ahead, with [a table fitted to it](models/adaptive/taught-five-pair-1-24000-avg3000-two-ahead.txt) and `five-642556484-8200-medium.net`.
+**Confirmed: seed 1 is the best player we have at each of four faster settings, from 42 to 475 µs a move. It makes 0.37 to 1.17 more Tetrises a race than the student in about the same time or less.** Four settings and four paired tests were [fixed beforehand](PLAN.md), then played once: 340 pieces, 4,096 races each, blocks 100–115. The most possible is 34 Tetrises.
+
+| Search | µs a move | Tetrises | % of 34 | NES score, % of max | Topped out | Against the student at | Tetrises | NES score |
+|---|---:|---:|---:|---:|---:|---|---:|---:|
+| None | 42 | **22.22 ± 0.06** | 65.4% | 70.29 ± 0.16 | 10.2% | no search, 42 µs | +1.17 ± 0.07 | +3.02 ± 0.20 |
+| .1 | 83 | **23.20 ± 0.05** | 68.2% | 72.76 ± 0.14 | 7.7% | .1, 79 µs | +0.67 ± 0.06 | +1.69 ± 0.17 |
+| .02 | 211 | **23.61 ± 0.05** | 69.4% | 73.83 ± 0.13 | 6.2% | .01, about 300 µs | +0.39 ± 0.06 | +0.99 ± 0.15 |
+| .004 | 475 | **23.79 ± 0.05** | 70.0% | 74.30 ± 0.13 | 5.0% | .002, about 610 µs | +0.37 ± 0.06 | +0.96 ± 0.17 |
+
+- **At .1 the new player takes 5% more time than the student.** The other three take the same time or less.
+- **At .004 it equals the previous record player in about a quarter of its time:** −0.01 ± 0.06 Tetrises, −0.05 ± 0.16 of NES score. This comparison was declared without a test. The current record player, the same network at .00115 and three ahead, makes 24.03, or 0.24 ± 0.05 more.
+- The tests were declared on NES score, before Tetrises became the main measure. Both agree.
+- Every result is within 0.3 points of its development score.
+- The student's races are those stored from [earlier confirmations](results/confirmation-340-dial.csv). [Every race](results/confirmation-340-taught-fast.csv).
+
+**The development races behind it.** Blocks 0–7, 2,048 a setting, in NES score. Search is adaptive, up to two pieces ahead, with [a table fitted to it](models/adaptive/taught-five-pair-1-24000-avg3000-two-ahead.txt) and `five-642556484-8200-medium.net`.
 
 | Search | µs a move † | % of max | Topped out | Against the student, which takes |
 |---|---:|---:|---:|---:|
@@ -2744,6 +2768,17 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 - **With run 1's table** it scores 73.03, 73.78 and 74.43 at .1, .02 and .004, in 110, 352 and 780 µs: higher at the same price, no better for the time.
 - **Against the 54,000-update network** at the same settings it leads by 1.18 ± 0.27 without search, 0.60 ± 0.24 at .1, 0.50 ± 0.22 at .02 and 0.03 ± 0.21 at .004, where it is also 9% faster.
 - [Races](results/taught/fast-races.csv), [times](results/timing/taught-fast.csv).
+
+### Training for Tetrises against training for NES score
+
+Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's choice, and the NES rule's score is secondary. In strong play, does it matter which one a network trains for? **Plan and tests, fixed on 22 December before the training starts:**
+
+- **Four runs.** Both [taught networks](#taught-by-the-two-5x-networks) go on from their last saved state for 24,000 more updates at .0001, each two ways: by NES score as before (40, 100, 300, 1200), and by Tetrises only (0, 0, 0, 1200, `-DTETRIS_ONLY=1`). The trainer, its settings, the starting state and the piece streams are the same. Judged: the average over the last 3,000 updates, with nothing picked on the way.
+- **Each plays for what it trained for.** The Tetris-trained networks also choose landings by Tetrises only, in direct play and in search. Every race reports both measures, from [`src/race.c`](src/race.c).
+- **Races:** without search on blocks 0–31 (8,192 a network), and with search at equal time on blocks 0–15 (4,096).
+- **Main test:** Tetris-trained minus NES-trained, the mean of the two paired seeds, in Tetrises a race, with search. A difference counts at two standard errors of race luck with both seeds on the same side. The same without search is reported beside it. **Second:** the same pairs in NES score.
+- **Search:** both sides use the record player's price table and pruner, which were fitted to NES scoring, so any bias is against the Tetris-trained ones. Prices are set from timing alone, before the races, so that the two sides take equal time. Afterwards, whether the Tetris-trained ones want a pruner or table of their own.
+- **Limit:** two seeds, each from a network that had trained for NES score throughout. A null would mean that 24,000 updates of a changed goal make no difference from here, not that training for Tetrises from the start wouldn't.
 
 ### Twice as long, and an average for a finish
 

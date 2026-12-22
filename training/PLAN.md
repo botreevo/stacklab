@@ -26,6 +26,7 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 340-piece races ([details](RESULTS.md)):
 
 - **Best player, confirmed on blocks 100–115:** the 27K network (run 1 of the from-scratch generator) with pruned two-ahead search, 29,732 ± 54 at 1.6 ms a move. The adaptive dial gets 29,643 ± 52 in 40% of the time. Greedy, the same network scores 27,050 ± 68.
+- **Best greedy player, confirmed on the same blocks:** a row-and-column student, fitted to the 27K network's values and then improved by self-play, 27,447 ± 68. That is +397 ± 86 over its teacher, from one run. Not yet tried with search.
 - **Best from-scratch recipe that is cheap:** a row-and-column network reaches 24,920 ± 134 greedy in about 97 core-minutes (4 seeds, blocks 0–7). The 27K network took about 22 core-hours.
 
 The greedy gap between those two is the main thing for goal 2 to close. What we know about it:

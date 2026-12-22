@@ -134,9 +134,11 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('set'); p.add_argument('out'); p.add_argument('nets', nargs='*', default=['16/24/16/64:1']); p.add_argument('--held')
     p.add_argument('--steps', type=int, default=20000); p.add_argument('--decisions', type=int, default=64); p.add_argument('--seed', type=int, default=1, help='of the order of the decisions')
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu'); p.add_argument('--compile', action='store_true'); p.add_argument('--every', type=float, default=300, help='seconds between saves')
-    p.add_argument('--ramp', type=int, default=500, help='steps for the learning rate to rise'); p.add_argument('--easy', type=int, default=0, help='take the decisions of this many first steps emptiest board first')
+    p.add_argument('--ramp', type=int, default=500, help='steps for the learning rate to rise'); p.add_argument('--easy', type=int, help='take the decisions of this many first steps emptiest board first: a tenth of the steps unless given, or none with --init or --ordered')
     p.add_argument('--init', help='start every network from these weights'); p.add_argument('--ordered', action='store_true', help='take decisions as stored, to compare with distil_zen'); a = p.parse_args()
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True); data = Set(a.set); held = Set(a.held) if a.held else None; nets = []; opts = []; rates = []; names = []
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True); data = Set(a.set); held = Set(a.held) if a.held else None
+    if a.easy is None: a.easy = 0 if a.init or a.ordered else min(a.steps // 10, data.n // a.decisions)
+    nets = []; opts = []; rates = []; names = []
     for name in a.nets:
         shape, seed, rate = (name.split(':') + ['1', '.002'][name.count(':'):])
         net = Net(*map(int, shape.split('/'))); net.load(a.init) if a.init else net.start(int(seed)); nets.append(net.to(a.device)); opts.append(Adam(net)); rates.append(float(rate)); names.append(name.replace('/', '-').replace(':', '_'))

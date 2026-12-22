@@ -1561,6 +1561,7 @@ The best known player at each size, at 340 pieces without search, collected from
 
 - **From random weights the curve is steep up to about 13,000 weights and nearly flat after that.** Every larger point is probably undertrained, so the flat part isn't a ceiling yet.
 - **Starting from a copy of stronger networks reaches higher at 51,898** (68.2% against 66.5%). At about 4,000 the copy is worse than a slightly larger network trained from random weights, but it had no self-play afterwards.
+- The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses.
 - Shape changes along the line too: bands below 5,000 weights, rows and columns above. Race sets, seeds and recipes differ between points, so gaps under about a point mean little.
 
 ### Five times the arithmetic, from random weights

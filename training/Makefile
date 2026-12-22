@@ -82,6 +82,12 @@ $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 $(BUILD)/both: src/both.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+$(BUILD)/calibrate: src/calibrate.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/selfprice: src/selfprice.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/survive: src/survive.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

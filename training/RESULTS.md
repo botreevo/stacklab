@@ -598,6 +598,32 @@ Runs 22 and 51 of the width-32 horizon-500 pool, continued from 30,000 updates w
 - Most of the gain comes in the first 15 minutes. The second hour added 349 and 597 to the decayed copies.
 - **Compare decayed copies.** Decay adds about 1,800–2,100 points to the plain networks and up to about 450 to the seven-piece ones. At one hour, undecayed checkpoints made the gap look like 3,000–3,600.
 
+### From random weights: when to start
+
+Averaging over the seven next pieces from the first update beats plain targets by 2,089 ± 164 points at equal time, and no later switch from plain targets does better. So the simplest recipe is one phase with nothing to switch.
+
+Width-32 band networks, `CAP=500`, rate 0.0015, eight seeds shared by every arm, all finished with 4,000 updates of decay. Greedy 340-piece races on blocks 0–7, 2,048 per network, no mirroring. ± is the standard error over networks. No run collapsed. [Per network](results/recipe-switch-point.csv), [chart](results/recipe-switch-point.png).
+
+| Targets | Updates | Seconds a network | 340-piece races | Against plain, paired | Continuous, per 100 pieces |
+|---|---:|---:|---:|---:|---:|
+| Averaged from the start | 22,900 | 1,578 | 23,438 ± 152 | +2,089 ± 164 | 7,354 ± 56 |
+| Plain, switch at 2,000 | 24,300 | 1,532 | 23,206 ± 260 | +1,856 ± 392 | 7,293 ± 82 |
+| Plain, switch at 8,000 | 28,400 | 1,504 | 23,171 ± 251 | +1,822 ± 310 | 7,256 ± 65 |
+| Plain, switch at 30,000 | 43,400 | 1,342 | 23,111 ± 173 | +1,761 ± 166 | 7,258 ± 44 |
+| Plain throughout | 113,000 | 1,596 | 21,349 ± 189 | | 6,770 ± 77 |
+| Plain, less time | 72,000 | 1,008 | 21,441 ± 237 | +91 ± 110 | 6,765 ± 98 |
+
+- **Plain targets had stopped improving.** 58% more time changed them by −91 ± 110. Averaged targets won with a fifth of the updates, each costing about 4.9 plain ones.
+- **Against averaging from the start,** switching at 2,000, 8,000 and 30,000 updates scored −232 ± 298, −267 ± 288 and −327 ± 154. The last had 15% less time, so that isn't evidence that it is worse.
+- **Averaged networks top out in more races,** 32% against 29%, yet die less often in continuous play, 172 ± 12 against 230 ± 18 deaths per million pieces.
+- The arms were first sized by update count with the wrong cost ratio, which gave plain targets a third less time. The 113,000-update arm corrects that. It continues the same networks from 30,000 updates.
+- `CAP=500` was chosen before the horizon comparison above. The rate and decay length weren't tuned for averaged targets.
+
+```sh
+make ARCH=native WIDTH=32 CAP=500 DELTA=1 DECAY=4000 CFLAGS=-DEXPECT=1 BUILD=build-averaged build-averaged/train
+SEEDS=325 COMPUTE_INPUT=build-averaged COMPUTE_OUTPUT=runs-averaged python3 tools/pool.py 4 22900   # and SEEDS=326
+```
+
 ### The row-and-column student in self-play
 
 The generator's student (`zen-shape`, 26,256) continued with seven-piece self-play from empty boards at two constant learning rates, one run each. The higher rate was stopped at 14,620 updates. After about two hours on one core, a decayed copy at rate 0.0001 **beats its teacher in greedy play: 27,447 ± 68 against 27,050 ± 68, a gain of 397 ± 86**. That is 4,096 paired races on blocks 100–115, run once on this copy after it was picked on blocks 0–3. [Every race](results/confirmation-340-student.csv), [weights](models/student-selfplay-14596.bin).
@@ -671,7 +697,7 @@ Eight width-16 horizon-100 networks were trained for 16,000 updates, then each w
 
 - **Decay helps at no cost.** Against the same updates at a constant rate, paired by seed: +147 ± 46 in races and +126 ± 58 in continuous play, with a third fewer deaths. Fresh blocks 4–7 gave +143 ± 40 and +132 ± 58 for the same networks. Part of the plateau is therefore noise from a rate that never falls. Not yet tested on new seeds, at width 32, at other horizons or with other decay lengths.
 - **Training score hides it.** Over the final 1,000 updates it reads 6,452 with decay against 6,409 without.
-- **Seven-piece targets** replace each one-step backup by its mean over all seven pieces and keep the λ = 0.875 trace of those corrections. They gain about as much as decay and add nothing to it (+27 ± 52 in races), so both seem to remove the same noise. Decay takes half the time. One from-scratch attempt with these targets collapsed. A much longer run is untested.
+- **Seven-piece targets** replace each one-step backup by its mean over all seven pieces and keep the λ = 0.875 trace of those corrections. They gain about as much as decay and add nothing to it (+27 ± 52 in races), so both seem to remove the same noise. Decay takes half the time. One from-scratch attempt with these targets collapsed. Eight later ones [did not](#from-random-weights-when-to-start). A much longer run is untested.
 - **Per-column features** add each filter's sum over each column to the hidden layer's input. With decay on both sides they make no difference (−9 ± 70 in races, +49 ± 83 continuous). One architecture at one training length does not settle whether position matters.
 
 Build with `DECAY=6000` ([usage](README.md#build-and-run)). Seven-piece targets are `CFLAGS=-DEXPECT=1`. The per-column variant is not in this branch.

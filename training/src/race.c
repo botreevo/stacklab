@@ -273,15 +273,14 @@ int main(int argc,char **argv){
  // RACES=32-63 plays only those races of each block, so a long run can be split and resumed.
  int from=0,to=255;if(getenv("RACES"))assert(sscanf(getenv("RACES"),"%d-%d",&from,&to)==2&&from>=0&&to<256);
  long moves=0;clock_t start=clock();
- // points is always the NES score, whatever the network was paid for: a TETRIS_ONLY build chooses by Tetrises alone.
- static const int NES_POINTS[5]={0,40,100,300,1200};
- printf("block,race,points,topped,tetrises,lines,pieces\n");
+ // With TETRIS_ONLY, points are 1200 a Tetris, so the score by the NES rule (40, 100, 300, 1200) is added as a last column.
+ printf(TETRIS_ONLY?"block,race,points,topped,tetrises,lines,pieces,nes\n":"block,race,points,topped,tetrises,lines,pieces\n");
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
-  Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;
+  Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;static const int rule[5]={0,40,100,300,1200};
   for(;h>0&&!b.finished;h--){
    int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
-   b=decide(b,piece,h<PLAN?h:PLAN);moves++;nes+=NES_POINTS[b.linesCleared-before.linesCleared];
+   b=decide(b,piece,h<PLAN?h:PLAN);moves++;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){
     clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t1);
     fprintf(times,"%d,%d,%d,%d,%d,%.1f,%d,",j,i,h,piece,maxHeight(&before),(t1.tv_sec-t0.tv_sec)*1e6+(t1.tv_nsec-t0.tv_nsec)*1e-3,b.score-before.score);
@@ -289,7 +288,9 @@ int main(int argc,char **argv){
     fputc('\n',times);
    }
   }
-  printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,nes,b.finished,b.tetrises,b.linesCleared,RACE_H-h);fflush(stdout);
+  printf("%d,%d,%d,%d,%d,%d,%d",j,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-h);
+  if(TETRIS_ONLY)printf(",%d",nes);else assert(CENTRED||nes==b.score);
+  putchar('\n');fflush(stdout);
  }
 #if ADAPTIVE
  fprintf(stderr,"%.2f %.2f %.2f looks/move at depths 1-3, ",(double)looks[0]/moves,(double)looks[1]/moves,(double)looks[2]/moves);

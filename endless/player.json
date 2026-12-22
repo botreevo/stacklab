@@ -1,0 +1,32 @@
+{
+ "id": "rows-columns-3e7-look3",
+ "network": "network.bin",
+ "judge": "judge.bin",
+ "priceOfDying": 30000000.0,
+ "lookAbove": -10,
+ "lookAt": 3,
+ "measured": {
+  "perGame": 4000000,
+  "low": 2600000,
+  "high": 6500000,
+  "pieces": 80000000,
+  "toppedOut": 20,
+  "tetrisRate": 47.3
+ },
+ "withoutLooking": {
+  "perGame": 1050000,
+  "low": 770000,
+  "high": 1490000
+ },
+ "checked": {
+  "pieces": 1000000,
+  "looked": 16499,
+  "trainerPieces": 1000000,
+  "differ": 2,
+  "dial": 0.5,
+  "dialPieces": 200000,
+  "dealtPieces": 200000,
+  "dealtDiffer": 20
+ },
+ "marks": []
+}

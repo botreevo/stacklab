@@ -1,0 +1,164 @@
+'use strict';
+const $=id=>document.getElementById(id),fmt=x=>Math.round(x).toLocaleString('en');
+// ---------------------------------------------------------------- the board, as the player sees it
+const GRIDS=[0x00F0,0x2222,0x00F0,0x2222,0x0660,0x0660,0x0660,0x0660,0x0E20,0x44C0,0x8E00,0x6440,0x0E80,0xC440,0x2E00,0x4460,0x06C0,0x4620,0x06C0,0x4620,0x0C60,0x2640,0x0C60,0x2640,0x0E40,0x4C40,0x4E00,0x4640];
+const CELLS=GRIDS.map(g=>{const c=[];for(let k=0;k<16;k++)if(g>>(15-k)&1)c.push([k>>2,k&3]);return c});
+const NAMES='IOJLSZT',WORTH=[0,40,100,300,1200],TOP=4,ROWS=16,CELL=24,RECENT=600,BUCKETS=400,QUICK=12; // rows 4 to 19 are drawn, as in the app
+// The adversary's strengths. Games shorten so fast with strength that the steps near 0 are finer.
+const STRENGTHS=[0,.01,.02,.03,.05,.07,.1,.15,.2,.25,.3,.4,.5,.6,.7,.8,.9,.99];
+const put=(b,m)=>{const c=b.slice();for(const[y,x]of CELLS[m.slot])if(m.row+y>=0)c[(m.row+y)*10+m.col+x]=1+(m.slot>>2);return c};
+const fullRows=b=>{const f=[];for(let i=0;i<20;i++)if(b.subarray(i*10,i*10+10).every(v=>v))f.push(i);return f};
+const blocked=(b,slot,row,col)=>CELLS[slot].some(([y,x])=>{const i=row+y,j=col+x;return j<0||j>9||i>19||i>=0&&b[i*10+j]});
+const open=(b,slot,row,col)=>{for(let r=row;r>-4;r--)if(blocked(b,slot,r,col))return false;return true};
+// The shortest way in: straight down if the sky is clear, else back from the landing (up, sideways, turning) to where it is.
+function route(b,m){
+ const base=m.slot&~3,turns=[2,1,4,4,2,2,4][m.slot>>2],end=[m.slot,m.row,m.col],q=[[end,null]],seen=new Set([end.join()]);
+ for(let i=0;i<q.length;i++){const[p]=q[i];if(open(b,...p)){const path=[];for(let n=q[i];n;n=n[1])path.push(n[0]);return path}
+  const t=p[0]-base;for(const n of[[p[0],p[1]-1,p[2]],[p[0],p[1],p[2]-1],[p[0],p[1],p[2]+1],[base+(t+1)%turns,p[1],p[2]],[base+(t+turns-1)%turns,p[1],p[2]]]){const k=n.join();if(n[1]>-4&&!seen.has(k)&&!blocked(b,...n)){seen.add(k);q.push([n,q[i]])}}}
+ return[end]}
+// ---------------------------------------------------------------- state
+const nothing=()=>({pieces:0,lines:0,quads:0,points:0,looked:0});
+// strength: what every piece so far was dealt at. mixed: the dial moved during the game, so it counts in no total.
+const fresh=seed=>({seed,strength,mixed:false,...nothing(),recent:[],whole:[],size:1,part:0,high:-99});
+let config,key,saving=false,game,board,random,last=null,done={},past=[],over=false,ranks=[4,4,4,4,4,4,4],strength=0;
+const none={games:0,longest:0,...nothing()},tally=()=>done[strength]||none;
+let playing=false,flat=false,speed=6,view='recent',falling=null,rateNow=0,busy=false;
+const worker=new Worker('worker.js');let answer=null,refuse=null;
+worker.onmessage=({data})=>{const[a,r]=[answer,refuse];answer=refuse=null;if(data.error)r(new Error(data.error));else a(data)};
+worker.onerror=e=>{const r=refuse;answer=refuse=null;if(r)r(new Error(e.message||'The player could not start'))};
+const ask=m=>new Promise((a,r)=>{answer=a;refuse=r;worker.postMessage(m)});
+function unpack(buffer){const v=new DataView(buffer),out=[];for(let i=0;i<v.byteLength;i+=12){const f=v.getInt32(i+4,true);out.push({slot:v.getInt8(i),row:v.getInt8(i+1),col:v.getInt8(i+2),lines:v.getInt8(i+3),looked:f&1,over:!!(f&2),risk:Math.max(-7,v.getFloat32(i+8,true)/Math.LN10)})}return out}
+// Takes in pieces that have now been shown. Only these are ever saved, so a reload replays the one it interrupted.
+function commit(r){
+ if(!game.pieces)game.strength=r.strength;else if(game.strength!==r.strength)game.mixed=true;
+ for(const m of r.moves){
+  game.pieces++;game.lines+=m.lines;game.quads+=m.lines===4;game.points+=WORTH[m.lines];game.looked+=m.looked;
+  game.recent.push(Math.round(m.risk*100)/100+(m.lines===4?100:0));game.high=Math.max(game.high,m.risk);
+  if(++game.part===game.size){game.whole.push(Math.round(game.high*100)/100);game.part=0;game.high=-99;
+   if(game.whole.length===BUCKETS){const w=[];for(let i=0;i<BUCKETS;i+=2)w.push(Math.max(game.whole[i],game.whole[i+1]));game.whole=w;game.size*=2}}
+ }
+ if(game.recent.length>RECENT)game.recent.splice(0,game.recent.length-RECENT);
+ last=r.moves[r.moves.length-1];board=r.color;random=r.random;ranks=r.ranks;falling=null;over=r.over;
+ if(over){past.unshift({seed:game.seed,strength:game.strength,mixed:game.mixed,pieces:game.pieces});past.length=Math.min(past.length,10);
+  if(!game.mixed){const d=done[game.strength]||(done[game.strength]={...none});d.games++;d.longest=Math.max(d.longest,game.pieces);for(const k in nothing())d[k]+=game[k]}
+  save()}}
+const counts=()=>!over&&!game.mixed&&(game.strength===strength||!game.pieces),total=k=>tally()[k]+(counts()?game[k]:0);
+async function newGame(){game=fresh(crypto.getRandomValues(new Uint32Array(1))[0]);({color:board,random,ranks}=await ask({begin:game.seed}));over=false;last=falling=null;save()}
+function save(){if(!saving)return;try{localStorage.setItem(key,JSON.stringify({game,board:Array.from(board).join(''),random,over,done,past,strength,speed:$('speed').value}))}catch{saving=false;tell('This browser won’t store the tally, so it will be lost when the page closes.')}}
+const tell=s=>{$('problem').textContent=s};
+// ---------------------------------------------------------------- drawing
+const canvas=$('board'),chart=$('chart'),g=canvas.getContext('2d'),h=chart.getContext('2d'),SOLID=Blocks.solid(CELL),GHOST=Blocks.ghost(CELL),EMPTY=Blocks.empty(CELL),RED=Blocks.empty(CELL,Blocks.RED);
+const GOLD='#fec665',INK='#b9bcc4',LINE='rgba(232,236,241,.2)',RISK='#5aa2f0',AHEAD='#5cbf5a'; // the app's graph colours
+function size(c,x){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),t=Math.round(r.height*d);if(c.width!==w||c.height!==t){c.width=w;c.height=t}x.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+const cell=(faces,v,x,y)=>g.drawImage(faces[v-1],Math.round(x*CELL),Math.round((y-TOP)*CELL));
+const pill=(text,colour)=>{const p=$('pill');if(p.textContent!==text)p.textContent=text;p.style.color=colour||''};
+// falling: {move, way, phase}. Phase 0 to .7 is the drop and any tuck, then its lines clear.
+function drawBoard(){
+ for(let i=0;i<ROWS;i++)for(let j=0;j<10;j++)g.drawImage(i?EMPTY:RED,j*CELL,i*CELL);
+ if(!board)return;
+ const f=falling&&falling.phase>0?falling:null,landed=f&&f.phase>=.7,shown=landed?put(board,f.move):board,full=landed?fullRows(shown):[];
+ for(let i=TOP;i<20;i++)for(let j=0;j<10;j++){const v=shown[i*10+j];if(v)cell(SOLID,v,j,i)}
+ if(f&&!landed){
+  const m=f.move,way=f.way,p=Math.min(1,f.phase/.62),tuck=way.length>1?.35:0;let[slot,row,col]=way[0];
+  if(!tuck||p<1-tuck){const d=p/(1-tuck);row+=(1-row)*(1-d*d)}else[slot,row,col]=way[Math.min(way.length-1,Math.round((p-1+tuck)/tuck*(way.length-1)))];
+  for(const[y,x]of CELLS[m.slot])cell(GHOST,1+(m.slot>>2),m.col+x,m.row+y);
+  for(const[y,x]of CELLS[slot])cell(SOLID,1+(slot>>2),col+x,row+y);
+ }
+ if(!f&&last&&!last.lines){g.strokeStyle='#fff';g.lineWidth=3;for(const[y,x]of CELLS[last.slot])g.strokeRect((last.col+x)*CELL+2.5,(last.row+y-TOP)*CELL+2.5,CELL-6,CELL-6)}
+ const four=full.length===4;
+ if(full.length){g.globalAlpha=1-(f.phase-.7)/.3*.5;g.fillStyle=four?GOLD:'#faf3df';for(const i of full)g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1}
+ g.fillStyle=Blocks.css(Blocks.ENDING);g.fillRect(0,CELL,240,2);
+ if(four||!f&&!flat&&speed<=QUICK&&last&&last.lines===4)pill('Tetris!',GOLD);else if(over)pill('Game over','#ef6b63');else if(f&&f.move.looked&&!flat)pill('Looking ahead','#71c8ce');else pill('')}
+const LO=-7,AX=54,PAD=5;
+function drawChart(){
+ const[w,t]=size(chart,h),bottom=t-(view==='recent'?16:8),y=v=>8+(bottom-8)*(1-(Math.max(LO,v)-LO)/-LO);h.clearRect(0,0,w,t);
+ h.font='11px RallyText,sans-serif';h.textBaseline='middle';h.textAlign='right';for(const[v,s]of[[0,'100%'],[-2,'1%'],[-4,'1 in 10k'],[-6,'1 in 1M']]){h.fillStyle=LINE;h.fillRect(AX,y(v)-.5,w-AX-PAD,1);h.fillStyle=INK;h.fillText(s,AX-4,y(v))}
+ if(!game)return;
+ // looks ahead above this line
+ const mark=y(config.lookAbove/Math.LN10);h.strokeStyle=AHEAD;h.setLineDash([3,4]);h.lineWidth=1;h.beginPath();h.moveTo(AX,mark);h.lineTo(w-PAD,mark);h.stroke();h.setLineDash([]);
+ const recent=view==='recent',data=recent?game.recent:game.part?[...game.whole,game.high]:game.whole,n=recent?RECENT:Math.max(data.length,2),x=i=>AX+(w-AX-PAD)*(recent?i+n-data.length:i)/(n-1);
+ h.strokeStyle=RISK;h.lineWidth=1.3;h.beginPath();data.forEach((v,i)=>h[i?'lineTo':'moveTo'](x(i),y(v>50?v-100:v)));h.stroke();
+ if(recent){h.fillStyle=GOLD;data.forEach((v,i)=>{if(v>50)h.fillRect(x(i)-.6,bottom+3,1.2,10)})}}
+const chance=r=>{const p=10**r;return p>=.0995?Math.round(p*100)+'%':p>=.001?(p*100).toPrecision(2)+'%':'1 in '+Number((1/p).toPrecision(2)).toLocaleString('en')};
+const percent=(a,b)=>b?(100*a/b).toFixed(1)+'%':'–',each=(a,b)=>b?(a/b).toFixed(1):'–';
+function drawNumbers(){
+ const now=falling?falling.move:last;
+ $('pieces').textContent=fmt(game.pieces);$('quads').textContent=fmt(game.quads);$('rate').textContent=percent(4*game.quads,game.lines);$('ppp').textContent=each(game.points,game.pieces);
+ $('risk').textContent=now?chance(now.risk):'–';$('risk').className=now&&now.risk>-2?'hot':'';
+ const looking=now&&now.looked&&!flat&&speed<=QUICK;$('look').innerHTML=percent(game.looked,game.pieces)+`<small>${looking?'yes, this move':'of moves'}</small>`;$('look').className=looking?'on':'';
+ $('play').textContent=playing?'Pause':'Play';$('step').disabled=playing||busy;$('flat').setAttribute('aria-pressed',flat);$('speed').disabled=flat;
+ $('speedOut').textContent=flat?(playing&&rateNow?fmt(Number(rateNow.toPrecision(2)))+' pieces/s':'flat out'):speed+' pieces/s';
+ const rows=[['Pieces',fmt(game.pieces),fmt(total('pieces'))],['Lines',fmt(game.lines),fmt(total('lines'))],['Tetrises',fmt(game.quads),fmt(total('quads'))],['Tetris rate',percent(4*game.quads,game.lines),percent(4*total('quads'),total('lines'))],
+  ['Points per piece',each(game.points,game.pieces),each(total('points'),total('pieces'))],['Games topped out',over?'1':'0',fmt(tally().games)],['Longest game','',fmt(Math.max(tally().longest,counts()?game.pieces:0))]];
+ $('rows').innerHTML=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ $('allHead').textContent=strength?'All at '+strength:'All games';
+ $('mixed').textContent=game.mixed?'The dial moved during this game, so it won’t count in any total.':game.pieces&&game.strength!==strength?'This game was dealt at '+game.strength+' so far. If it goes on at '+strength+', it won’t count in any total.':'';
+ $('fresh').hidden=!game.mixed;
+ $('past').textContent=`This game’s seed is ${game.seed}.`+(past.length?' Last to top out: '+past.slice(0,5).map(p=>`${fmt(p.pieces)} pieces (${p.mixed?'mixed, not counted':'at '+p.strength})`).join(', ')+'.':'')}
+// The odds of the piece after the one now falling.
+const bars=NAMES.split('').map((n,k)=>{const d=document.createElement('div'),b=document.createElement('div'),i=document.createElement('i'),t=document.createElement('span');b.className='bar';i.style.background=Blocks.css(Blocks.COLOURS[k]);b.append(i);d.append(b,Blocks.badge(k),t);$('odds').append(d);return[i,t]});
+function drawOdds(){const now=falling?falling.result.ranks:ranks;bars.forEach(([i,t],k)=>{const p=(1+strength*(now[k]-4)/3)/7,s=(100*p).toFixed(p<.0995?1:0)+'%';if(t.textContent!==s){t.textContent=s;i.style.height=p*7/2*100+'%'}})}
+const draw=()=>{drawBoard();drawOdds();if(game){drawNumbers();drawChart()}};
+// ---------------------------------------------------------------- playing. A hidden tab gets no frames, so it stops by itself.
+const frame=()=>new Promise(requestAnimationFrame);
+async function get(pieces,ms){const at=strength,r=await ask({run:pieces,ms,strength:at});r.strength=at;r.moves=unpack(r.moves);return r}
+async function run(){
+ if(busy)return;busy=true;
+ try{
+  let then=await frame(),owed=0,saved=then;
+  while(playing){
+   if(over){draw();const until=performance.now()+2500;while(playing&&performance.now()<until)await frame();if(!playing)break;await newGame()}
+   if(flat||speed>QUICK){
+    if(falling)commit(falling.result);else{
+     const t0=performance.now();let r=null;
+     if(flat)r=await get(1e9,60);else if((owed=Math.min(owed,speed/4))>=1){r=await get(Math.floor(owed));owed-=r.n}
+     if(r){commit(r);const s=r.n/(performance.now()-t0)*1000;rateNow=rateNow?rateNow*.9+s*.1:s}}
+   }else{
+    if(!falling){const r=await get(1);falling={result:r,move:r.moves[0],way:route(board,r.moves[0]),phase:.001}}
+    else if(falling.phase>=1){const rest=falling.phase-1;commit(falling.result);if(!over){const r=await get(1);falling={result:r,move:r.moves[0],way:route(board,r.moves[0]),phase:Math.max(.001,Math.min(rest,.5))}}}
+   }
+   draw();const t=await frame(),dt=Math.min(.1,(t-then)/1000);then=t;owed+=dt*speed;if(falling)falling.phase+=dt*speed;
+   if(t-saved>2000){save();saved=t}
+  }
+ }catch(e){playing=false;tell(e.message)}
+ busy=false;save();draw()}
+function toggle(){if(!game)return;playing=!playing;rateNow=0;if(playing)run();draw()}
+function setDial(){strength=STRENGTHS[+$('dial').value];$('dialOut').textContent=strength||'off';
+ $('dialNote').textContent=strength?`Another network judges which pieces would hurt this board most. The worst is dealt ${Number(((1+strength)/(1-strength)).toPrecision(3))} times as often as the best.`:'Off: every piece is equally likely, as in the real game. Turn it up to be dealt more of the pieces that hurt.';if(game)draw()}
+async function step(){if(busy||playing||!game)return;busy=true;try{if(falling)commit(falling.result);else if(over)await newGame();else commit(await get(1))}catch(e){tell(e.message)}busy=false;save();draw();if(playing)run()}
+function setSpeed(){speed=2*Math.pow(250,$('speed').value/100);speed=speed<10?Math.round(speed*2)/2:Math.round(speed);if(game)draw()}
+function goFlat(){if(!game)return;flat=!flat;rateNow=0;if(flat&&!playing)toggle();else draw()}
+const show=v=>{view=v;$('recent').setAttribute('aria-pressed',v==='recent');$('whole').setAttribute('aria-pressed',v==='whole');drawChart()};
+$('play').onclick=toggle;$('step').onclick=step;$('flat').onclick=goFlat;$('speed').oninput=setSpeed;$('dial').max=STRENGTHS.length-1;$('dial').oninput=setDial;$('recent').onclick=()=>show('recent');$('whole').onclick=()=>show('whole');
+async function restart(){playing=false;while(busy)await frame();busy=true;try{await newGame()}catch(e){tell(e.message)}busy=false;draw()}
+$('fresh').onclick=restart;$('reset').onclick=async()=>{if(!confirm('Clear every game counted in this browser?'))return;playing=false;while(busy)await frame();done={};past=[];await restart()};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,on=e.target;
+ if(k===' '){if(on.tagName==='BUTTON')return;toggle()}else if(on.type==='range')return;else if(k==='ArrowRight')step();else if(k==='f'||k==='F')goFlat();
+ else if((k==='ArrowUp'||k==='ArrowDown')&&!flat){$('speed').value=+$('speed').value+(k==='ArrowUp'?5:-5);setSpeed()}else return;e.preventDefault()});
+addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);addEventListener('resize',()=>draw());
+// ---------------------------------------------------------------- starting
+function describe(){
+ const m=config.measured,w=config.withoutLooking,c=config.checked,big=x=>x>=1e6?(x/1e6).toFixed(x%1e6?1:0)+' million':fmt(x);
+ const p=[`A small network plays, and never sees the next piece. When a board looks risky it weighs up what each possible next piece would allow. A game ends when a column is above 15 rows once lines have cleared, and then the next one starts.`,
+  `<strong>How good it really is.</strong> On ordinary pieces it averaged ${big(m.perGame)} pieces a game, with ${m.tetrisRate}% of its lines cleared as Tetrises. That is from ${big(m.pieces)} pieces with ${m.toppedOut} top-outs, so the true average is probably between ${big(m.low)} and ${big(m.high)} pieces a game. Without looking ahead, the same network averages ${(w.perGame/1e6).toFixed(2)} million (${(w.low/1e6).toFixed(2)} to ${(w.high/1e6).toFixed(2)} million). Your own tally will take many games to settle.`,
+  `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers. Above the green dashed line it looks ahead: it takes its ${config.lookAt} best landings and judges each by the best reply to all seven possible next pieces.`,
+  `<strong>Unkind pieces.</strong> A second network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700.`,
+  `Everything runs on your device. It stops while the tab is hidden, and flat out it uses one processor core and more battery.`];
+ if(c)p.push(`<strong>Checked against the original.</strong> The program on this page made exactly the same moves as a native build of the same code over ${big(c.pieces)} pieces, ${fmt(c.looked)} of them with look-ahead, and over ${fmt(c.dialPieces)} more with the dial at ${c.dial}. The program that trained the network adds up its numbers in a different order. Asked about the same ${big(c.trainerPieces)} boards, it chose differently on ${fmt(c.differ)}. At ${c.dial} the original judge would have dealt a different piece on ${fmt(c.dealtDiffer)} of ${fmt(c.dealtPieces)} boards.`);
+ for(const k of config.marks){const e=document.createElement('span');let i=0;while(i<STRENGTHS.length-2&&STRENGTHS[i+1]<k.at)i++;e.style.left=(i+(k.at-STRENGTHS[i])/(STRENGTHS[i+1]-STRENGTHS[i]))/(STRENGTHS.length-1)*100+'%';e.textContent=k.label;$('marks').append(e)}
+ $('notes').innerHTML='<h2>About</h2>'+p.map(x=>`<p>${x}</p>`).join('')}
+(async()=>{
+ setSpeed();setDial();draw();document.fonts.ready.then(draw);
+ try{
+  ({config}=await ask({load:true}));key='stacklab-endless:'+config.id;describe();
+  // One tab at a time keeps the tally, so that two can't overwrite each other.
+  // A page being reloaded may take a moment to let go.
+  const own=()=>new Promise(ok=>{navigator.locks.request(key,{ifAvailable:true},lock=>{ok(!!lock);return lock?new Promise(()=>{}):undefined}).catch(()=>ok(true))});
+  saving=!navigator.locks;for(let i=0;i<6&&!saving;i++)if(!(saving=await own()))await new Promise(r=>setTimeout(r,200));
+  let old=null;if(saving)try{old=JSON.parse(localStorage.getItem(key))}catch{}
+  if(!saving)tell('This demo is open in another tab, which is keeping the tally. Games here won’t be saved.');
+  if(old&&old.board.length===200){game=old.game;done=old.done;past=old.past;over=old.over;$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));setDial();board=Uint8Array.from(old.board,Number);random=old.random;if(old.speed!=null){$('speed').value=old.speed;setSpeed()}({ranks}=await ask({restore:{color:board,random}}))}
+  else await newGame();
+  for(const id of['play','step','flat','reset'])$(id).disabled=false;draw();
+ }catch(e){tell('The player could not start: '+e.message+'. It needs a browser from about 2023 or later.')}
+})();

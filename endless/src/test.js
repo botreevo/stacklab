@@ -1,0 +1,51 @@
+// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial]
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],dir=path.join(__dirname,'..'),site=path.join(dir,'..');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.bin':'application/octet-stream','.svg':'image/svg+xml','.woff':'font/woff'};
+(async()=>{
+ const server=http.createServer((q,r)=>{const f=path.join(site,q.url.endsWith('/')?q.url+'index.html':q.url);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]});r.end(fs.readFileSync(f))}).listen(0);
+ const root=`http://localhost:${server.address().port}/`,url=root+'endless/',b=await chromium.launch();
+ const open=async(o)=>{const c=await b.newContext({deviceScaleFactor:2,...o});const p=await c.newPage();p.errors=[];watch(p);await p.goto(url);await ready(p);return p};
+ const watch=p=>{p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&p.errors.push(m.text()));p.on('request',r=>{if(!r.url().startsWith(root)&&!r.url().startsWith('data:'))p.errors.push('request '+r.url())})};
+ const ready=p=>p.waitForFunction(()=>!document.getElementById('play').disabled),count=p=>p.evaluate(()=>game.pieces),stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem(key)));
+ const shot=(p,n,o)=>p.evaluate(()=>scrollTo(0,0)).then(()=>p.screenshot({path:`${out}/live-${n}.png`,...o}));
+ const w=(await WebAssembly.instantiate(fs.readFileSync(dir+'/player.wasm'))).instance.exports,config=JSON.parse(fs.readFileSync(dir+'/player.json')),net=fs.readFileSync(dir+'/'+config.network);
+ new Uint8Array(w.memory.buffer).set(net,w.network());new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+config.judge),w.judgeNetwork());w.ready(config.priceOfDying,config.lookAbove,config.lookAt);
+ function again(s){w.begin(s.game.seed);for(let n=0;n<s.game.pieces;)n+=w.play(Math.min(1024,s.game.pieces-n),s.game.strength);const v=new DataView(w.memory.buffer),a=w.state();return[v.getBigUint64(a,true).toString(),Array.from(new Uint8Array(w.memory.buffer,a+8,200)).join('')]}
+ const wide=async()=>{
+  const p=await open({viewport:{width:1280,height:800},colorScheme:'light'});
+  await p.keyboard.press('ArrowRight');await p.waitForFunction(()=>game.pieces===1);
+  await p.keyboard.press(' ');await p.waitForTimeout(1500);await p.keyboard.press(' ');await p.waitForFunction(()=>!busy);const slow=await count(p);assert(slow>3&&slow<15,'slow '+slow);
+  await p.fill('#speed','60');await p.click('#play');await p.waitForTimeout(1000);const mid=await count(p);assert(mid>slow+20,'mid '+mid);
+  await p.click('#flat');await p.waitForTimeout(5000);const flat=await count(p);console.log('flat out in the page:',await p.textContent('#speedOut'));assert(flat>mid+3000,'flat '+flat);await shot(p,'wide-flat');
+  await p.click('#play');await p.waitForFunction(()=>!busy);let s=await stored(p);assert.deepEqual(again(s),[s.random,s.board]);
+  await p.reload();await ready(p);assert.equal(await count(p),s.game.pieces,'reload');assert.equal(await p.textContent('#problem'),'');
+  // a second tab must not touch the tally
+  const q=await p.context().newPage();q.errors=[];watch(q);await q.goto(url);await ready(q);assert((await q.textContent('#problem')).includes('another tab'));await q.keyboard.press('ArrowRight');await q.close();
+  await p.click('#flat');await p.waitForTimeout(1500);await p.reload();await ready(p); // interrupted while playing
+  s=await stored(p);assert.deepEqual(again(s),[s.random,s.board],'after an interruption');assert(s.game.pieces>flat);
+  await p.click('#whole');await shot(p,'wide-whole',{fullPage:true});await p.click('#recent');
+  // a hopeless board must end the game, count it and start another
+  await p.evaluate(()=>{saving=false;const s=JSON.parse(localStorage.getItem(key));s.board=Array.from({length:200},(_,i)=>i>=60&&(i+(i/10|0))%2?3:0).join('');localStorage.setItem(key,JSON.stringify(s))});await p.reload();await ready(p);
+  await p.fill('#speed','30');await p.click('#play');await p.waitForFunction(()=>over);await shot(p,'wide-over');await p.waitForFunction(()=>!over&&game.pieces>3,null,{timeout:15000});
+  s=await p.evaluate(()=>({done,past,pieces:game.pieces}));assert.equal(s.done[0].games,1);assert.equal(s.past.length,1);assert(s.pieces<100);assert.deepEqual(p.errors,[]);console.log('wide ok')};
+ const phone=async()=>{
+  const p=await open({viewport:{width:390,height:844},colorScheme:'dark',isMobile:true,hasTouch:true});
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'sideways scroll');assert(await p.evaluate(()=>document.getElementById('play').getBoundingClientRect().bottom<=innerHeight),'Play is off the first screen');
+  await p.tap('#flat');await p.waitForTimeout(1500);await p.tap('#flat');await p.fill('#speed','10');await p.waitForTimeout(600);
+  await p.waitForFunction(()=>falling&&falling.move.looked&&falling.phase>.3&&falling.phase<.6,null,{timeout:200,polling:10}).catch(()=>{});await shot(p,'phone');
+  // find a move that looks ahead, and stop in it
+  await p.evaluate(async()=>{playing=false;while(busy)await frame();busy=true;for(;;){const b=board,r=falling?falling.result:await get(1);if(over||r.over){await newGame();continue}if(r.moves[0].looked){falling={result:r,move:r.moves[0],way:route(b,r.moves[0]),phase:.45};break}commit(r)}busy=false;speed=2;flat=false;draw()});await shot(p,'phone-look',{fullPage:true});
+  assert.deepEqual(p.errors,[]);console.log('phone ok')};
+ // The dial: a game played at two strengths counts nowhere, and whole games at one strength are counted there and replay exactly.
+ const dial=async()=>{
+  const p=await open({viewport:{width:1280,height:800},colorScheme:'dark'}),turn=v=>p.evaluate(v=>{$('dial').value=STRENGTHS.indexOf(v);$('dial').oninput()},v),odds=()=>p.$$eval('#odds span',a=>a.map(x=>parseFloat(x.textContent)));
+  assert.deepEqual(await odds(),Array(7).fill(14));await turn(.5);const o=await odds();assert(Math.abs(o.reduce((a,b)=>a+b)-100)<2&&Math.max(...o)>19&&Math.min(...o)<8.1,'odds '+o);
+  await p.click('#flat');await p.waitForFunction(()=>(done[.5]||none).games>=3,null,{timeout:40000});await p.click('#play');await p.waitForFunction(()=>!busy);
+  for(let i=0;i<2;i++)if(await p.evaluate(()=>over||!game.pieces)){await p.click('#step');await p.waitForFunction(()=>!busy)}
+  let s=await stored(p);assert.equal(s.game.mixed,false);assert.equal(s.game.strength,.5);assert.deepEqual(again(s),[s.random,s.board],'replay at .5');
+  await shot(p,'dial',{fullPage:true});const n=s.done[.5].games;await turn(.99);await p.click('#step');await p.waitForFunction(()=>game.mixed);await p.click('#play');await p.waitForFunction(()=>(done[.99]||none).games>=1,null,{timeout:40000});
+  await p.click('#play');await p.waitForFunction(()=>!busy);s=await stored(p);assert.equal(s.done[.5].games,n,'the mixed game was counted');assert(s.past.some(x=>x.mixed));
+  await p.reload();await ready(p);assert.equal(await p.evaluate(()=>strength),.99);console.log('at .5:',JSON.stringify(s.done[.5]),'at .99:',JSON.stringify(s.done[.99]));assert.deepEqual(p.errors,[]);
+  const q=await p.context().newPage();q.errors=[];watch(q);await q.setViewportSize({width:390,height:844});await q.goto(root);await q.screenshot({path:out+'/live-index.png'});await q.click('.choice');await ready(q);assert.deepEqual(q.errors,[]);console.log('dial ok')};
+ const only=process.argv[3];if(only){await({wide,phone,dial})[only]();await b.close();return server.close()}
+ await dial();await wide();await phone();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});

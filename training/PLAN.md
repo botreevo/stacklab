@@ -34,8 +34,9 @@ First, how long can a player live if it is trained only to survive? Then, how ma
 
 340-piece races ([details](RESULTS.md)):
 
-- **Best player, confirmed on blocks 100–115:** the 27K network (run 1 of the from-scratch generator) with pruned two-ahead search, 29,732 ± 54 at 1.6 ms a move. The adaptive dial gets 29,643 ± 52 in 40% of the time. Greedy, the same network scores 27,050 ± 68.
-- **Best greedy player, confirmed on the same blocks:** a row-and-column student, fitted to the 27K network's values and then improved by self-play, 27,447 ± 68. That is +397 ± 86 over its teacher, from one run. Not yet tried with search.
+- **Best player, confirmed on blocks 100–115:** the student (below) with pruned two-ahead search, 29,977 ± 56 at 1.6 ms a move. The adaptive dial gets 29,836 ± 59 in under a third of the time.
+- **Best from-scratch player, same blocks:** the 27K network (run 1 of the generator) with the same search, 29,732 ± 54; greedy it scores 27,050 ± 68. The student leads it by 245 ± 64 but tops out more often, 5.7% against 3.6%.
+- **Best greedy player, confirmed on the same blocks:** a row-and-column student, fitted to the 27K network's values and then improved by self-play, 27,447 ± 68. That is +397 ± 86 over its teacher, from one run.
 - **Best cheap from-scratch recipe:** a row-and-column network trained in one phase on seven-piece targets, at a horizon of 340 and a constant rate of .0005, with a short decayed finish. After about 70 core-minutes, two seeds score 26,585 ± 52 and 26,749 ± 50 greedy (blocks 0–31). Paired on blocks 0–3, that is 766 ± 188 and 432 ± 184 behind the 27K network, which took about 22 core-hours. Longer copies and more seeds are on the way.
 
 Closing the rest of that gap from scratch is the main thing for goal 2. What we know about it:

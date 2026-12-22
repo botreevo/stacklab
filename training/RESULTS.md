@@ -1,24 +1,57 @@
 # Experiment record
 
-The primary metrics are points per 100 drops under continuous play and total points in a 100-piece countdown race. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
+The primary metrics are points per piece and total points in a race of fixed length. Some older tables give points per 100 pieces. Always specify the horizon schedule, starting distribution, survivor replacement and score unit. Fixed 130-line historical games have a different objective.
 
 ## Best player at 340 pieces, confirmed
 
-The from-scratch generator network with pruned search averages **29,732 ± 54** points over 340 pieces, or **29,643 ± 52** in 40% of the time with the adaptive dial. Both beat greedy play by about 2,600.
+The row-and-column student with pruned search averages **29,977 ± 56** points over 340 pieces, or **29,836 ± 59** in under a third of the time with the adaptive dial. The best from-scratch player, the generator network the student first learned from, averages **29,732 ± 54**.
 
-These are 4,096 races on blocks 100–115, reserved for this and not used to choose anything. The four players were fixed beforehand, from results on blocks 0–1. All use run 1 of the generator network and allow every landing.
+These are 4,096 races on blocks 100–115. Each player and its settings were fixed beforehand from development blocks, then run once. The student is [`student-selfplay-14596.bin`](models/student-selfplay-14596.bin): fitted to run 1's values, then about two hours of seven-piece self-play. All players allow every landing and prune to 80% probability.
 
-| player | points | over greedy | Tetrises | topped out | mean µs a move |
-|---|---:|---:|---:|---:|---:|
-| greedy | 27,050 ± 68 | | 20.64 | 9.2% | 44 |
-| pruned, best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 4.3% | 136 |
-| adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 3.5% | 644 |
-| pruned, best 5 then best 3 replies, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 3.6% | 1,645 |
+| network | search | points | over generator, greedy | Tetrises | topped out | mean µs a move |
+|---|---|---:|---:|---:|---:|---:|
+| generator, run 1 | greedy | 27,050 ± 68 | | 20.64 | 9.2% | 44 |
+| generator, run 1 | best 3, one piece ahead | 28,975 ± 59 | +1,925 ± 78 | 22.47 | 4.3% | 136 |
+| generator, run 1 | adaptive, price 0.004 | 29,643 ± 52 | +2,594 ± 73 | 23.11 | 3.5% | 644 |
+| generator, run 1 | best 5 then best 3, two ahead | 29,732 ± 54 | +2,682 ± 76 | 23.20 | 3.6% | 1,645 |
+| student | adaptive, price 0.004 | 29,836 ± 59 | +2,786 ± 77 | 23.35 | 5.6% | 458 |
+| student | best 5 then best 3, two ahead | 29,977 ± 56 | +2,927 ± 76 | 23.47 | 5.7% | 1,626 |
 
-- **Fixed 5/3 is ahead of the adaptive player by 88 ± 40,** which is small and takes 2.5 times as long.
-- **Two pieces ahead beats one:** the adaptive player is +668 ± 64 over the best 3 at one piece.
-- The development scores held up: 28,980, 29,746 and 29,794 on blocks 0–1 for the three searches.
-- Pruning is to 80% probability. Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. [Every race](results/confirmation-340.csv).
+- **Student over generator, same search:** +245 ± 64 at 5/3 and +192 ± 65 with the adaptive dial. Its greedy lead was +397 ± 86, so search closes some of the gap.
+- **The student tops out more often, mostly at the end, where it costs little.** Of its 5.7% at 5/3, 3.3% come in the last 20 pieces. The table below splits them.
+- **Fixed 5/3 is ahead of the adaptive player** by 141 ± 48 with the student and 88 ± 40 with the generator, for about three times the time.
+- **Two pieces ahead beats one:** with the generator, adaptive is +668 ± 64 over the best 3 at one piece.
+- Times are one core of a 2.1 GHz AVX-512 Xeon with four jobs running. [Every race](results/confirmation-340.csv).
+
+### What topping out costs
+
+Both networks at 5/3, on the same 4,096 races. A race that ends with pieces left is charged those pieces at the average rate of races that finish, 89.5 points a piece for the student and 88.3 for the generator. Losses are averaged over all races.
+
+| pieces placed when it topped out | student, share | student, points lost | generator, share | generator, points lost |
+|---|---:|---:|---:|---:|
+| under 100 | 0.20% | 48 | 0.24% | 58 |
+| 100–199 | 0.81% | 134 | 0.42% | 67 |
+| 200–289 | 0.68% | 56 | 0.78% | 61 |
+| 290–319 | 0.66% | 21 | 0.34% | 10 |
+| 320–340 | 3.34% | 19 | 1.81% | 5 |
+| all | 5.7% | 278 | 3.6% | 201 |
+
+The late deaths cost the student about 19 points a race and may be gambles worth taking. Never topping out would be worth about 280 points at most, and only if the safer play cost nothing. The student's extra cost over the generator is about 80, mostly from 33 deaths against 17 between pieces 100 and 199, too few to be sure of.
+
+### Refitting the pruner and the dial to the student
+
+`tools/refit.sh` fits both to the student's own values in about 35 minutes. That gives [its pruner](models/pruner/student-medium.net) and [its search table](models/adaptive/student-two-ahead.txt). Development races on blocks 4–7, 1,024 per player:
+
+| search | generator | student, run 1's pruner | student, its own | own, over generator |
+|---|---:|---:|---:|---:|
+| greedy | 27,031 ± 136 | | 27,570 ± 133 | +539 ± 169 |
+| best 3 | 28,824 ± 118 | 29,084 ± 126 | 29,052 ± 133 | +228 ± 148 |
+| 5/3 | 29,622 ± 111 | 29,871 ± 110 | 29,952 ± 104 | +329 ± 126 |
+| adaptive, 0.004 | 29,615 ± 109 | | 29,933 ± 105 | +318 ± 123 |
+
+- **The new pruner makes no measurable difference:** +81 ± 113 at 5/3 and −32 ± 117 at best 3 over run 1's. A pruner can be borrowed between networks this similar.
+- Pruning costs the student nothing measurable either: best 3 is −132 ± 108 against unpruned best 3 (29,184 ± 121), in a fifth of the time.
+- [Every race](results/student-search.csv), [pruner quality on held-out boards](results/student-pruner-screen.csv).
 
 ## Training horizon with seven-piece targets: 100 against 500
 
@@ -566,6 +599,24 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 - **The extra top-outs come at the very end.** It tops out in 12.4% of races against the generator's 9.2%. Of the 4,096 races, 327 against 206 end in the last 20 pieces, and 181 against 170 before that. It gets more Tetrises, 21.05 against 20.64. Dying that late costs little, so this may be a deliberate gamble, but that is untested.
 - It is behind every searching player in the confirmed table, by 1,528 ± 77 or more. It hasn't been tried with search.
 - It started from the generator's values, so this is not a from-scratch result.
+
+### Rows and columns from random weights in one phase
+
+The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about an hour it was copied and finished with 1,000 updates of learning-rate decay, 72 minutes in all. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. Still running. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).
+
+| Seed | Updates | Blocks 0–31 | Blocks 0–3 | Against run 1 of the generator, paired |
+|---|---:|---:|---:|---:|
+| 642556484 | 8,200 | 26,585 ± 52 | 26,392 | −766 ± 188 |
+| 1103189712 | 8,200 | 26,749 ± 50 | 26,726 | −432 ± 184 |
+
+The generator scores 27,158 on blocks 0–3 after about 22 core-hours. The runs were interrupted once and continued from saved states; seconds count training only.
+
+```sh
+F="ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"
+make $F CFLAGS="-DEXPECT=1 -DRATE=.0005f" BUILD=build-g build-g/train build-g/race
+make $F DECAY=1000 CFLAGS="-DEXPECT=1 -DRATE=.0005f" BUILD=build-gd build-gd/train
+build-g/train 642556484 7200 && build-gd/train --resume state.bin 8200 && build-g/race 0 31 model-8200.bin > races.csv
+```
 
 ## Learning-rate decay
 

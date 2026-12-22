@@ -2,15 +2,15 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 02:00.
+Updated 22 Dec, 02:57.
 
 ## Running
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Training branch | Refitting the pruner and adaptive table to Zen 3's student, due about 02:40. With run 1's pruner it leads the generator by 248 ± 128 at 5/3 | Refitted searches on blocks 4–7, about 03:10. Confirm about 03:45 if it leads | about 03:45 |
+| Training branch | The student in 1,000- and 10,000-piece races, on the blocks the earlier long races used. It tops out more often, so its lead may shrink there. Due about 03:20 | Adaptive dial with three pieces ahead (was item 7) | about 04:30–05:00, not yet timed |
 | Zen 1 | 5-row bands at width 16 with seven-piece targets, due about 03:00. Then width-32 bands given the same total time as rows and columns (97 minutes), due about 04:35 | Time per move for each shape. Then rows only (`COLF=0`) against rows and columns, from scratch, 4 seeds each | about 08:30 |
-| Zen 2 | One-phase recipe, 8 seeds, with ordinary targets at equal time, due about 03:30 | The same recipe from random weights in the row-and-column shape, all four seeds at a horizon of 340, copies at 1, 2 and 4 hours | about 08:30 |
+| Zen 2 | One-phase recipe at width 32: no switch from ordinary to averaged targets beats averaging from the start (8 seeds). Ordinary targets at equal time, due about 03:30 | The recipe from random weights in the row-and-column shape, horizon 340: 2 seeds at a constant rate and the same 2 with a rate falling over the whole run, 4 hours, due about 08:00. Then a 1-hour falling rate on 4 seeds | about 09:15 |
 | Zen 3 | Student in self-play at 0.0001: the first run may be levelling off (27,437 ± 137 after 2.7 hours), next copy about 03:40. A second seed, comparable copy about 04:00. Self-play from boards spoiled by weakened play, first read about 03:05 | If the first run has levelled off, continue the student at a horizon of 500 | about 05:15 for weakened play |
 | Strategy | Eight fits comparing losses for distilling search, on one set of 500,000 decisions, due about 02:55. The first arm, with a squared error on values, gained nothing (−151 ± 181). The 18-shape screen is done | Three fits of the best loss. Then deeper labels, starting from Zen 3's student. Then weakened-play boards | after 02:55, depending on the losses |
 | Zen 4 | How long a player lasts when trained only to survive. A hand-made player measured at 15 rows, about 03:00; the first networks scored about 04:15 | The most points per piece while staying that safe. Then training with a price on dying, and horizon 1,000 | after 04:15 |
@@ -28,7 +28,6 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | 4 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Training branch | Items 1 and 2 |
 | 5 | Time every player again on an idle machine | Times vary by up to 40% between runs | Any, 15 minutes | A quiet machine |
 | 6 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Zen 2 | Shape and targets settled |
-| 7 | Adaptive dial with three pieces ahead | Fills the 2–20 ms range, but recorded positions suggest only about 130 points | Training branch | The student's search |
 
 ## Dropped
 

@@ -160,7 +160,7 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 
 ### Predicting the spread of points still to come, for training only
 
-**No gain so far at weight 0.1 or 1, on two seeds each.** The survival output is replaced by 112 outputs that predict how the points still to come are distributed (`-DSURVIVAL=0 -DSPREAD=1 -DSPREADWEIGHT=.1f` or `1.f`). They only shape the shared layers in training, and never choose a move. Points of max, 8,192 paired greedy races a seed, blocks 0–31, every run with a right well. ± on a seed is race luck, on a mean the spread between two seeds, which is a poor guide with only two.
+**Closed: no gain at weight 0.1 or 1 on this recipe.** Weight 1 comes to +0.05 ± 0.29 points of max over four seeds, weight 0.1 to −0.31 ± 0.19 over two. The survival output is replaced by 112 outputs that predict how the points still to come are distributed (`-DSURVIVAL=0 -DSPREAD=1 -DSPREADWEIGHT=.1f` or `1.f`). They only shape the shared layers in training, and never choose a move. Points of max, 8,192 paired greedy races a seed, blocks 0–31, every run with a right well. ± on a seed is race luck, on a mean the spread between its seeds, which is a poor guide at weight 0.1, with only two.
 
 | Weight | Seed | Score, of max | Against unchanged | Against no survival output | Topped out |
 |---|---|---:|---:|---:|---:|
@@ -169,11 +169,15 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 | **0.1** | **mean** | | **−0.31 ± 0.19** | **−0.13** | |
 | 1 | 642556484 | 66.1% | −0.66 ± 0.15 | −0.26 ± 0.16 | 11.6% |
 | 1 | 1103189712 | 66.5% | −0.05 ± 0.16 | −0.07 ± 0.16 | 13.6% |
-| **1** | **mean** | | **−0.35 ± 0.31** | **−0.17** | |
+| 1 | 3626284108 | 66.7% | +0.74 ± 0.16 | +0.37 ± 0.17 | 13.6% |
+| 1 | 1285976916 | 66.3% | +0.18 ± 0.16 | +1.37 ± 0.16 | 10.8% |
+| **1** | **mean of 4** | | **+0.05 ± 0.29** | **+0.35 ± 0.37** | |
 
-- **It isn't clearly worse either.** The no-survival test above varied by 0.67 between seeds, so two seeds can't see an effect this small. Seeds 3626284108 and 1285976916 follow at weight 1.
-- **The outputs did learn.** Played on from 64 training boards, 1,280 games a network, the results fall close to evenly over the predicted spread: 12–16% in the lowest tenth and 5–8% in the highest, where 10% would be perfect.
-- **Their pull is real at weight 1.** On the last shared layer it is 26% and 75% of the points output's, against 4% and 5% at weight 0.1. Weight 0.01 would be about 0.5%, so those runs were stopped partway, before any race.
+- **A gain or loss of about 0.5 could still hide in this.** It would take many more seeds to see, and the outputs are an extra part, so they'd have to earn their place.
+- **Fewer races topped out at weight 1:** 11.6%, 13.6%, 13.6% and 10.8%, against 11.8%, 20.3%, 20.1% and 16.8% unchanged. That was noticed afterwards and made no difference to the score.
+- **It says nothing about other starting points.** The outputs may still help a weaker recipe, or another kind of training.
+- **The outputs did learn.** Played on from 64 training boards, 1,280 games a network, the results fall close to evenly over the predicted spread: 10–16% in the lowest tenth and 5–8% in the highest, where 10% would be perfect.
+- **Their pull is real at weight 1.** On the last shared layer it is 26% to 75% of the points output's, against 4% and 5% at weight 0.1. Weight 0.01 would be about 0.5%, so those runs were stopped partway, before any race.
 - [Every race](results/ablations/steered-races.csv).
 
 ### Everything droppable together: the rule, written before the runs

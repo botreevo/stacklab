@@ -512,6 +512,27 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 - **The log loss at a higher price does as well, by quick estimate:** `tetris-rc-third-1500000-1.bin`, one seed at price 1,500,000, makes 597,000 (396,000–901,000) [without search](results/tetris-rc-rare.csv) at a 35.0% Tetris rate, against 379,000 and 512,000 here at about 36.6%. It has had 3,900 more updates, so this isn't an even match either.
 - To settle it, compare the losses at matched Tetris rates and equal training, or each at its own best price.
 
+#### Tetrises per life against size
+
+One network climbs through rising prices with the mean loss and the bank ([ladder.sh](tools/ladder.sh)), 4,000 updates a price from random weights, two seeds, greedy. 1,003 weights is 14 hand-made totals (`c59`), 13,342 is rows and columns (`s8-12-8-32`). The last row is the larger shape above, trained differently. The smallest dies too often for quick estimates, so it was played directly, 10M to 40M pieces a network. [Direct](results/endless-size.csv), [quick](results/selfprice-quick.csv). The networks are `models/tetris-c59-PRICE-SEED.bin` and `models/tetris-s8-12-8-32-PRICE-SEED.bin`.
+
+| Weights | Price in Tetrises | Tetrises per life, seed 1 | Seed 2 | Lines as Tetrises | Measured |
+|---:|---:|---:|---:|---:|---|
+| 1,003 | 1,000 | 808 | 1,015 | 41%, 41% | direct |
+| 1,003 | 5,000 | 2,038 | 2,130 | 36%, 36% | direct |
+| 1,003 | 20,000 | 3,675 | 3,966 | 27%, 25% | direct |
+| 1,003 | 60,000 | 4,553 | 3,664 | 13%, 9% | direct |
+| 13,342 | 3,000 | 9,540 | 7,420 | 48%, 45% | quick |
+| 13,342 | 20,000 | 32,800 | 33,100 | 45%, 43% | quick |
+| 13,342 | 100,000 | 86,100 | 92,100 | 38%, 38% | quick |
+| 13,342 | 300,000 | 174,000 | 174,000 | 32%, 29% | quick |
+| 51,898 | 500,000 | 379,000 | 512,000 | 36%, 37% | quick |
+
+- **At a Tetris rate of 36–38%,** 1,003 weights make about 2,100 Tetrises per life, 13,342 about 89,000 and 51,898 about 450,000. So 13 times the weights gave about 43 times the Tetrises, and 4 times more gave about 5 times. That mixes direct play with quick estimates.
+- **1,003 weights level off near 4,000,** whatever the price. From 20,000 to 60,000 the lifetime more than doubles but the Tetris rate halves, and seed 2 makes no more Tetrises.
+- **13,342 weights were still gaining at the highest price tried,** so 174,000 isn't their limit.
+- **About 4,000 weights has no comparable row yet.** Small bands (4,993) made 27,804 and 27,270 above, but at a Tetris rate of only 7–10%. Rows and columns 4/8/4/16 on this schedule hardly ever make Tetrises after 4,000 updates at a first price of 3,000, in both seeds. That is the survivor trap, and it is being run again from 300.
+
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart
 python3 tools/tetris_score.py results/selfprice.csv results/selfprice-risk.csv 40000000 NAME=MODEL:PRICE

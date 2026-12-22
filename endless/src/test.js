@@ -9,7 +9,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  const ready=p=>p.waitForFunction(()=>!document.getElementById('play').disabled),count=p=>p.evaluate(()=>game.pieces),stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem(key)));
  const shot=(p,n,o)=>p.evaluate(()=>scrollTo(0,0)).then(()=>p.screenshot({path:`${out}/live-${n}.png`,...o}));
  const w=(await WebAssembly.instantiate(fs.readFileSync(dir+'/player.wasm'))).instance.exports,config=JSON.parse(fs.readFileSync(dir+'/player.json')),net=fs.readFileSync(dir+'/'+config.network);
- new Uint8Array(w.memory.buffer).set(net,w.network());new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+config.judge),w.judgeNetwork());w.ready(config.priceOfDying,config.lookAbove,config.lookAt);
+ new Uint8Array(w.memory.buffer).set(net,w.network());new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+config.judge),w.judgeNetwork());w.ready(config.priceOfDying,config.searchAbove,config.searchTop);
  function again(s){w.begin(s.game.seed);for(let n=0;n<s.game.pieces;)n+=w.play(Math.min(1024,s.game.pieces-n),s.game.strength);const v=new DataView(w.memory.buffer),a=w.state();return[v.getBigUint64(a,true).toString(),Array.from(new Uint8Array(w.memory.buffer,a+8,200)).join('')]}
  const wide=async()=>{
   const p=await open({viewport:{width:1280,height:800},colorScheme:'light'});
@@ -18,7 +18,8 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await p.fill('#speed','60');await p.click('#play');await p.waitForTimeout(1000);const mid=await count(p);assert(mid>slow+20,'mid '+mid);
   await p.click('#flat');await p.waitForTimeout(5000);const flat=await count(p);console.log('flat out in the page:',await p.textContent('#speedOut'));assert(flat>mid+3000,'flat '+flat);await shot(p,'wide-flat');
   await p.click('#play');await p.waitForFunction(()=>!busy);let s=await stored(p);assert.deepEqual(again(s),[s.random,s.board]);
-  await p.reload();await ready(p);assert.equal(await count(p),s.game.pieces,'reload');assert.equal(await p.textContent('#problem'),'');
+  await p.evaluate(()=>{saving=false;localStorage.setItem(key,localStorage.getItem(key).replaceAll('"searched"','"looked"'))}); // as the first version saved it
+  await p.reload();await ready(p);assert.equal(await count(p),s.game.pieces,'reload');assert.equal(await p.evaluate(()=>game.searched),s.game.searched);assert.equal(await p.textContent('#problem'),'');
   // a second tab must not touch the tally
   const q=await p.context().newPage();q.errors=[];watch(q);await q.goto(url);await ready(q);assert((await q.textContent('#problem')).includes('another tab'));await q.keyboard.press('ArrowRight');await q.close();
   await p.click('#flat');await p.waitForTimeout(1500);await p.reload();await ready(p); // interrupted while playing
@@ -32,9 +33,9 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   const p=await open({viewport:{width:390,height:844},colorScheme:'dark',isMobile:true,hasTouch:true});
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'sideways scroll');assert(await p.evaluate(()=>document.getElementById('play').getBoundingClientRect().bottom<=innerHeight),'Play is off the first screen');
   await p.tap('#flat');await p.waitForTimeout(1500);await p.tap('#flat');await p.fill('#speed','10');await p.waitForTimeout(600);
-  await p.waitForFunction(()=>falling&&falling.move.looked&&falling.phase>.3&&falling.phase<.6,null,{timeout:200,polling:10}).catch(()=>{});await shot(p,'phone');
-  // find a move that looks ahead, and stop in it
-  await p.evaluate(async()=>{playing=false;while(busy)await frame();busy=true;for(;;){const b=board,r=falling?falling.result:await get(1);if(over||r.over){await newGame();continue}if(r.moves[0].looked){falling={result:r,move:r.moves[0],way:route(b,r.moves[0]),phase:.45};break}commit(r)}busy=false;speed=2;flat=false;draw()});await shot(p,'phone-look',{fullPage:true});
+  await p.waitForFunction(()=>falling&&falling.move.searched&&falling.phase>.3&&falling.phase<.6,null,{timeout:200,polling:10}).catch(()=>{});await shot(p,'phone');
+  // find a move that searches, and stop in it
+  await p.evaluate(async()=>{playing=false;while(busy)await frame();busy=true;for(;;){const b=board,r=falling?falling.result:await get(1);if(over||r.over){await newGame();continue}if(r.moves[0].searched){falling={result:r,move:r.moves[0],way:route(b,r.moves[0]),phase:.45};break}commit(r)}busy=false;speed=2;flat=false;draw()});await shot(p,'phone-search',{fullPage:true});
   assert.deepEqual(p.errors,[]);console.log('phone ok')};
  // The dial: a game played at two strengths counts nowhere, and whole games at one strength are counted there and replay exactly.
  const dial=async()=>{

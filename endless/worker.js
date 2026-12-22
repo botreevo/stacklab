@@ -8,7 +8,7 @@ async function load(){
  const config=await get('player.json','json'),[code,net,judge]=await Promise.all([get('player.wasm','arrayBuffer'),get(config.network,'arrayBuffer'),get(config.judge,'arrayBuffer')]);
  w=(await WebAssembly.instantiate(code)).instance.exports;
  if(net.byteLength!==w.networkSize()||judge.byteLength!==w.judgeSize())throw new Error('The network file has the wrong size');
- new Uint8Array(w.memory.buffer).set(new Uint8Array(net),w.network());new Uint8Array(w.memory.buffer).set(new Uint8Array(judge),w.judgeNetwork());w.ready(config.priceOfDying,config.lookAbove,config.lookAt);
+ new Uint8Array(w.memory.buffer).set(new Uint8Array(net),w.network());new Uint8Array(w.memory.buffer).set(new Uint8Array(judge),w.judgeNetwork());w.ready(config.priceOfDying,config.searchAbove,config.searchTop);
  view=new DataView(w.memory.buffer);at=w.state();moves=w.played();room=w.room();return config}
 onmessage=async({data:m})=>{try{
  if(m.load)return postMessage({config:await load()});

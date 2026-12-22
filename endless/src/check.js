@@ -4,10 +4,10 @@ const fs=require('fs'),[,,file,judge,price,above,keep,first,most,strength]=proce
  const w=(await WebAssembly.instantiate(fs.readFileSync(__dirname+'/../player.wasm'))).instance.exports,net=fs.readFileSync(file);
  if(net.length!==w.networkSize())throw 'wrong size';
  new Uint8Array(w.memory.buffer).set(net,w.network());new Uint8Array(w.memory.buffer).set(fs.readFileSync(judge),w.judgeNetwork());w.ready(+price,+above,+keep);
- let seed=+first,looked=0,lines=0,quads=0,over=0;const view=new DataView(w.memory.buffer),check=w.state()+208,moves=w.played();w.begin(seed);
+ let seed=+first,searched=0,lines=0,quads=0,over=0;const view=new DataView(w.memory.buffer),check=w.state()+208,moves=w.played();w.begin(seed);
  for(let n=0;n<+most;){
   const k=w.play(Math.min(1000,most-n),+strength),c=view.getUint32(check,true);
-  for(let i=0;i<k;i++){const m=moves+i*12;looked+=view.getInt32(m+4,true)&1;const l=view.getInt8(m+3);lines+=l;quads+=l===4}
+  for(let i=0;i<k;i++){const m=moves+i*12;searched+=view.getInt32(m+4,true)&1;const l=view.getInt8(m+3);lines+=l;quads+=l===4}
   n+=k;if(view.getInt32(moves+(k-1)*12+4,true)&2){over++;console.log(`over ${seed} ${n}`);w.begin(++seed);view.setUint32(check,c,true)}
-  if(n%100000<k)console.log(n,seed,view.getUint32(check,true).toString(16).padStart(8,'0'),looked,lines,quads,over)}
+  if(n%100000<k)console.log(n,seed,view.getUint32(check,true).toString(16).padStart(8,'0'),searched,lines,quads,over)}
 })();

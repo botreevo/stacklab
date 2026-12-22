@@ -3,8 +3,8 @@
  "network": "network.bin",
  "judge": "judge.bin",
  "priceOfDying": 30000000.0,
- "lookAbove": -10,
- "lookAt": 3,
+ "searchAbove": -10,
+ "searchTop": 3,
  "measured": {
   "perGame": 4000000,
   "low": 2600000,
@@ -13,14 +13,14 @@
   "toppedOut": 20,
   "tetrisRate": 47.3
  },
- "withoutLooking": {
+ "withoutSearch": {
   "perGame": 1050000,
   "low": 770000,
   "high": 1490000
  },
  "checked": {
   "pieces": 1000000,
-  "looked": 16499,
+  "searched": 16499,
   "trainerPieces": 1000000,
   "differ": 2,
   "dial": 0.5,

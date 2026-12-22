@@ -1,4 +1,4 @@
-/* A Tetris player: the rules, a small neural network and its look-ahead, with no libraries, so that the same file
+/* A Tetris player: the rules, a small neural network and its search, with no libraries, so that the same file
    builds as WebAssembly for the page and as a native program to check it against (see build.sh).
 
    Both builds must play identically. Every float operation is written out in one order with vectors of four, never
@@ -218,7 +218,7 @@ static int deal(const double *ranks,double strength,double u){
 // ---------------------------------------------------------------- a game in progress
 enum {Room=1024};
 static struct {uint64_t random;uint8_t color[200];uint32_t check;} game; // color: 0 empty, else 1 + piece, from the top left
-static struct {int8_t slot,row,col,lines;int32_t flags;float risk;} moves[Room]; // flags: 1 looked ahead, 2 topped out
+static struct {int8_t slot,row,col,lines;int32_t flags;float risk;} moves[Room]; // flags: 1 searched, 2 topped out
 static Board board;
 static double ranks[7];
 EXPORT(network) void *network(void){return &net;}
@@ -231,8 +231,8 @@ EXPORT(judgeSize) int judgeSize(void){return sizeof judgeNet;}
 EXPORT(rankPieces) double *rankPieces(void){rank(&board,ranks);return ranks;}
 EXPORT(room) int room(void){return Room;}
 // Call once the weights are in place.
-EXPORT(ready) void ready(double priceOfDying,double lookAbove,int lookAt){
- price=priceOfDying;above=lookAbove;keep=lookAt;
+EXPORT(ready) void ready(double priceOfDying,double searchAbove,int searchTop){
+ price=priceOfDying;above=searchAbove;keep=searchTop;
  for(int s=0;s<28;s++)for(int k=0,n=0;k<16;k++)if(GRIDS[s]>>(15-k)&1){cellY[s][n]=k/4;cellX[s][n++]=k%4;}
  tabulate();tabulateJudge();
 }

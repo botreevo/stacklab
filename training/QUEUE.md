@@ -12,7 +12,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Round 2 of the cohort, being scored, about 23:20 | The average of four copies with search. The lab repo's rewrite is ready and waits for Andrew | about 01:30 |
+| Turbo7 | The average of four cohort networks as one searching player, at the record's price and at equal time, about 00:45. The switch: rehearsed, waits for Andrew's own message | Train recipe removals for Turbo15 | about 00:45 |
 | Turbo1 | Item 15, rebuilt for Tetrises and the tie-break. Under NES score, aiming to win with search beat the same search for points by 4.3 ± 1.3% of games. A forecast of the new record player's Tetrises about 23:30 | The win player with search about 00:15; trained on Turbo11's final networks | about 04:00 |
 | Turbo2 | Item 26, the centred well: 99% of Tetrises in column 5 by 800 updates. First scores about 22:15, well movement from about 23:20 | The two new ordinary seeds with search, about 00:00–00:30; two more centred seeds if worth it | about 01:10 |
 | Turbo3 | A stronger teacher at 287,170 weights, paid for Tetrises: two cheap routes compared about 23:30 | The 1,000-piece confirmation of the 340 record network, blocks 116–131; then the teacher's long run | about 03:30 |
@@ -49,6 +49,7 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 
 ## Dropped
 
+- **Further cohort-only rounds:** round 2 came out +0.05 ± 0.08 Tetrises against carrying on the first round's copies for the same cost, and its average is a worse teacher (−0.11 ± 0.05).
 - **Training targets that reach further ahead** (item 24), in continued training: −0.23 ± 0.11 points of max at 14 pieces and −0.32 ± 0.13 at 22, with search. Not tested from random weights.
 - **Predicting the distribution of points still to come as an extra goal** (item 19, Andrew's idea): +0.05 ± 0.29 over four seeds with the current recipe. It may still help a weaker one.
 - A larger survivor with the new loss (item 12): no gain, from the bank or from random weights.

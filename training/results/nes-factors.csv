@@ -1,0 +1,12 @@
+even,nes,how,same,life_even,life_nes,life_factor,life_factor_low,life_factor_high,rate_even_pct,rate_nes_pct,tetrises_even,tetrises_nes,tetrises_factor,tetrises_factor_low,tetrises_factor_high
+dellacherie-nes0,dellacherie-nes1,direct,,500000,3539823,7.08,4.81,10.24,0.07,0.04,33,155,4.69,3.18,6.78
+bcts-nes0,bcts-nes1,direct,,769231,6349206,8.25,5.6,12.11,0.16,0.11,120,687,5.73,3.89,8.4
+small-t15000-nes0,small-t15000-nes1,direct,setting,160000,1290323,8.06,5.24,12.68,38.52,44.42,6164,57313,9.3,6.04,14.62
+small-t15000-nes0,small-t15000-at30000-nes1,direct,rate,160000,1724138,10.78,7.95,14.53,38.52,39.42,6164,67970,11.03,8.14,14.87
+small-t50000-nes0,small-t50000-nes1,direct,setting,312500,2400000,7.68,5.22,11.35,32.03,37.46,10010,89900,8.98,6.11,13.27
+small-t50000-nes0,small-t50000-nes1,estimate,setting,336560,2784116,8.27,7.27,9.41,31.84,37.16,10718,103461,9.65,8.49,10.98
+survive-1-nes0,survive-1-nes1,estimate,,4535035,67759211,14.94,12.85,17.38,,,,,,,
+dial-v150000-nes0,dial-v150000-nes1,estimate,setting,7685294,140748742,18.31,16.04,20.91,40.22,45.91,309118,6462478,20.91,18.31,23.87
+dial-v150000-nes0,dial-v500000-nes1,estimate,rate,7685294,362529246,47.17,39.39,56.5,40.22,40.4,309118,14645275,47.38,39.56,56.74
+survive-1-nes0,survive-1-nes2,estimate,,4535035,51436609,11.34,9.97,12.91,,,,,,,
+dial-v150000-nes0,dial-v150000-nes2,estimate,setting,7685294,110230294,14.34,12.53,16.42,40.22,45.06,309118,4967418,16.07,14.04,18.39

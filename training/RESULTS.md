@@ -397,9 +397,30 @@ Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Nothing was picked from 
 
 - **The seeds have moved apart.** Seed 2 at 21,148 is as far from seed 1 at 14,596 (26.2, by the size of the weight difference) as each is from their common start (32.7 and 27.3).
 - **Averages top out less often** than the networks in them, and score fewer Tetrises.
-- Decay already averages out noise within a run, so this doesn't test averaging copies at a constant rate. That is running.
+- Decay already averages out noise within a run. Averaging copies made at a constant rate [does help](#a-slow-average-instead-of-a-decayed-finish).
 
 [Every race](results/weight-averages.csv). Made with [`tools/mix.py`](tools/mix.py) and [`tools/paired.py`](tools/paired.py).
+
+## A slow average instead of a decayed finish
+
+**A slow-moving average of the weights beats the decayed finish by 254 ± 49 points over two seeds, and costs no extra updates.** It leads the student by 370 ± 59, greedy, at the same time a move. These are 6,144 races on blocks 8–31, run after blocks 0–7 had picked the average.
+
+Both seeds of the student continued in self-play from their last states at the same constant rate, .0001, for 6,000 more updates (75 minutes). [`tools/carry.py`](tools/carry.py) keeps the averages: after every 40 updates each moves towards the playing network, with a time constant of 300, 1,000 or 3,000 updates. Play and training never use them. The decayed copies had the usual 1,000 further updates.
+
+| 340 pieces, greedy, blocks 8–31 | seed 1 (33,420) | over the student | topped out | seed 2 (27,148) | over the student | topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| constant rate, last network | 27,425 ± 55 | −45 ± 69 | 16.3% | 27,491 ± 59 | +21 ± 72 | 13.5% |
+| decayed finish | 27,704 ± 55 | +233 ± 69 | 11.8% | 27,469 ± 57 | −2 ± 70 | 12.5% |
+| average over 1,000 updates | 27,769 ± 54 | +299 ± 68 | 12.5% | 27,812 ± 55 | +342 ± 68 | 12.0% |
+| **average over 3,000 updates** | 27,898 ± 54 | +428 ± 67 | 11.3% | 27,782 ± 55 | +312 ± 69 | 12.6% |
+
+- **On blocks 0–7 first** (2,048 races), against the decayed finish over both seeds: +128 ± 80 for 300 updates, +210 ± 86 for 1,000 and +267 ± 79 for 3,000. On the fresh blocks 1,000 updates gives +205 ± 48.
+- **1,000 or 3,000 isn't settled.** Seed 1 prefers the longer and seed 2 shows no difference. Both runs were already strong, so an average reached back only over good networks. From scratch, 3,000 may be too long.
+- **The older runs agree.** Averaging the last three archived constant-rate copies, spread over 3,300 updates, gains 393 ± 117 and 390 ± 122 over the last copy, level with those runs' decayed finishes (+98 ± 115 and −94 ± 114). Those are the best of five averages, on blocks 0–7. Averaging nine copies was no better.
+- **This doesn't show that the student is still improving.** Its last networks score the same as before these 6,000 updates. The gain could all come from averaging. The runs continue to 24,000 updates, which should tell.
+- ± covers race luck only, not luck of the run. This is not yet a confirmed player.
+
+[Every race](results/slow-averages.csv). The two 3,000-update averages, for development only and not confirmed: [seed 1](models/student-slow3000-seed1-33420-development.bin), [seed 2](models/student-slow3000-seed2-27148-development.bin). Build with `SPATIAL=1 WIDTH=16 CAP=340`.
 
 ## Search on the one-phase from-scratch networks
 
@@ -1323,11 +1344,14 @@ Running. Cost before training, each size beside the current one on the same mach
 
 ### Five times the arithmetic, from random weights
 
-Running, one seed so far. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
+Running, two seeds. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
 
-| Seed 642556484 at 2,400 + 1,000 updates | Score | Core-hours |
-|---|---:|---:|
-| Five times the arithmetic | 26,644 ± 52 | 2.4 |
+| Five times the arithmetic, 2,400 + 1,000 updates | Score | Core-hours | Today's, same seed and updates | Difference |
+|---|---:|---:|---:|---:|
+| Seed 642556484 | 26,644 ± 52 | 2.4 | 25,937 | +708 ± 67 |
+| Seed 1103189712 | 26,512 ± 51 | 3.0 | 25,984 | +528 ± 63 |
+
+The first seed against today's network at each length:
 
 | Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |
 |---|---:|---:|---:|---:|
@@ -1335,11 +1359,11 @@ Running, one seed so far. 40 filters / 56 per row / 32 per column / 160 hidden: 
 | 1 hour | 7,200 + 1,000 | 1.2 | +60 ± 66 | −105 ± 65 |
 | 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | −317 ± 63 | −165 ± 64 |
 
-- **Ahead at equal updates, so far.** Turbo8's copies of today's network at the same mark score 25,937 and 25,984. An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 at this mark, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
-- **Behind at equal core-hours,** by about 240 against the 2-hour copies. The machines differ, and four threads waste some of their time.
+- **Ahead at equal updates on both seeds, so far.** An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 at this mark, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
+- **Behind at equal core-hours,** by about 240 for the first seed against the 2-hour copies. The second, at 3.0 core-hours, is 297 and 449 behind them. The machines differ, and four threads waste some of their time.
 - **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
 
-Run with `tools/five.sh 642556484 OUTDIR` and pair with `tools/five.py 642556484=OUTDIR`.
+Run with `tools/five.sh SEED OUTDIR` and pair with `tools/five.py SEED=OUTDIR`, which keeps the other seed's rows. Updates of the second seed slowed from 0.70 s to 0.84 s by update 2,200, as the network learned to survive.
 
 ## Learning-rate decay
 

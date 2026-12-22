@@ -11,7 +11,9 @@
      Q(board) = DISCOUNT * mean of r + Q(a),   R(board) = DISCOUNT * mean of R(a),   R(dead) = 1.
    So R is this player's own risk, and not that of a player who turns careful afterwards, as with brake.c.
    In the long run the rule earns the most points per piece less PRICE times deaths per piece.
-   SURVIVOR is a network from live.c to begin from: its risk is kept, and Q begins at nothing. */
+   SURVIVOR is a network from live.c to begin from: its risk is kept, and Q begins at nothing. With FROM_BOTH=1 in
+   the environment it is one from both.c, and both outputs are kept. At a high price a survivor may take
+   thousands of updates to find Tetrises, or never do. */
 #define TEST
 #include "live.c"
 #undef TEST
@@ -108,6 +110,7 @@ static void learnBoth(void){
 #ifndef TESTING
 static void adopt(const char *from){
  FILE *f=fopen(from,"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+ if(getenv("FROM_BOTH")){s.target=s.net;build(&s.net,&online);build(&s.target,&slow);return;}
 #if SPATIAL
  float bias=s.net.out[D]+START;
 #else

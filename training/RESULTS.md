@@ -2469,6 +2469,7 @@ A likely reason: the network never settled on a side. Its lowest column is at th
 | control: one run at 0.0005 | | +0.56 ± 0.15 |
 
 - **Most of the gain so far is from more training;** the lower rate adds about a third. The control is one run, and how much such runs vary isn't in the ±. The two copies that share its survival loss lead it by 0.38 ± 0.13.
+- **None of it shows with search:** −0.07 ± 0.19 at 39,800 updates, for the two copies with the survival loss (−0.06 ± 0.22 and −0.07 ± 0.21) against the record player's 74.28%. These are 2,048 paired races on blocks 0–7 at its record settings. Without search the same two copies lead by 1.06 ± 0.25 on those races, so search takes the gain away and race luck doesn't explain it. A true gain above about 0.3 with search is unlikely here. The copies top out in 4.6% of races against 3.5%, a difference of 1.1 ± 0.5. Why isn't tested. One possibility is that search already corrects the mistakes that more training removes. [Races](results/tune/continued-search-races.csv).
 - **Leaving out the survival loss doesn't help:** 0.00 ± 0.10, then −0.15 ± 0.10.
 - The 1,000-update averages give +0.61 and +0.93, and the control's gives +0.70.
 - [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).

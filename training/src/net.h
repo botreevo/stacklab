@@ -239,8 +239,12 @@ static void update(Net *g){
 #undef PARAM
  build(&s.net,&online);
 }
+// How far the target network moves towards the learner after each update.
+#ifndef FOLLOW
+#define FOLLOW .1f
+#endif
 static void ema(void){
-#define PARAM(x) s.target.x+=.1f*(s.net.x-s.target.x)
+#define PARAM(x) s.target.x+=(FOLLOW)*(s.net.x-s.target.x)
  EACH_PARAM;
 #undef PARAM
  build(&s.target,&slow);

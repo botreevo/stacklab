@@ -11,3 +11,4 @@ date,player,us_per_move,time_margin,file,key,status
 2026-12-22,"student, adaptive 0.1",85.2,1.1,confirmation-340-dial.csv,student-adaptive-0.1,new
 2026-12-22,"student, adaptive 0.01",314.5,1.1,confirmation-340-dial.csv,student-adaptive-0.01,new
 2026-12-22,"student, adaptive 0.002",647.3,1.1,confirmation-340-dial.csv,student-adaptive-0.002,new
+2026-12-22,"averaged from-scratch network, adaptive .001, three ahead",1817,1.1,confirmation-340-averaged.csv,averaged-adaptive-0.001-three-ahead,new

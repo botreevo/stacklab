@@ -9,7 +9,10 @@ _Static_assert(PLAY_H>=1 && PLAY_H<=CAP, "choose a playing horizon within the mo
 static Net nets[64];static Table tab[64];static int count;static int reflect[64];
 /* SYM=1 averages each network's value of a board and its mirror image, SYM=2 takes the larger.
    SYM=3 averages all networks for each orientation, then takes the larger average.
-   A model path prefixed m: sees the mirror image (no effect with SYM=1 or 2). */
+   A model path prefixed m: sees the mirror image (no effect with SYM=1 or 2).
+   CALIBRATED=1 first puts each network's value on the scale of real points (tools/cohort.py fits the file named by
+   CALIBRATION: a line a network, its slope and then what to add at each knot of pieces left). MOST=1 takes the largest
+   of the networks' values instead of their mean. */
 #if SYM>3
 #error "SYM=4 and 5 are training options; evaluate those networks with SYM=0 or 2"
 #endif
@@ -35,6 +38,23 @@ static float generatorValue(const Board *b,int lines){
  return v*1000;
 }
 #endif
+#if CALIBRATED
+enum {Knots=9};static const int knot[Knots]={1,5,10,20,40,80,160,240,340};static float slope[64],shift[64][Knots],shiftAt[64][CAP+1];
+static void readCalibration(void){
+ FILE *f=fopen(getenv("CALIBRATION"),"r");assert(f);
+ for(int j=0;j<count;j++){
+  assert(fscanf(f,"%f",slope+j)==1);for(int k=0;k<Knots;k++)assert(fscanf(f,"%f",shift[j]+k)==1);
+  for(int n=1;n<=CAP;n++){int k=0;while(k<Knots-2&&n>knot[k+1])k++;float t=(n-knot[k])/(float)(knot[k+1]-knot[k]);shiftAt[j][n]=shift[j][k]+t*(shift[j][k+1]-shift[j][k]);}
+ }
+ fclose(f);
+}
+#endif
+#if (CALIBRATED||MOST)&&(SYM!=2||WITHGEN)
+#error "calibrating and taking the largest are written for SYM=2"
+#endif
+#ifndef MOST
+#define MOST 0
+#endif
 static float value(Board b,int h){
  if(b.finished||!h)return 0;
  b.horizon=h;double total=0;
@@ -47,7 +67,14 @@ static float value(Board b,int h){
   other+=1000.f*network(reflect[j]?&b:&m,j,&c);
 #elif SYM
   float v1=network(&b,j,&c),v2=network(&m,j,&c);
-  total+=1000.f*(SYM==1?(v1+v2)/2:(v1>v2?v1:v2));
+  float v=1000.f*(SYM==1?(v1+v2)/2:(v1>v2?v1:v2));
+#if CALIBRATED
+  v=slope[j]*v+shiftAt[j][h];
+#endif
+#ifdef SAW // lets a program that includes this file see each network's value
+  SAW(j,v);
+#endif
+  if(!MOST)total+=v;else if(!j||v>total)total=v;
 #else
   total+=1000.f*network(reflect[j]?&m:&b,j,&c);
 #endif
@@ -58,7 +85,7 @@ static float value(Board b,int h){
 #if WITHGEN // the generator network (turbostack-gen's value.c, loaded from the file named by GENERATOR_NET) joins the average
  return (total+generatorValue(&b,linesFor(&b,h)))/(count+1);
 #endif
- return total/count;
+ return MOST?total:total/count;
 }
 static Board play(Board b,int p,int h){
  Board a[MAXC];int n=choices(&b,p,a);if(!n){b.finished=1;return b;}
@@ -82,6 +109,9 @@ static void setup(int argc,char **argv){
   FILE*f=fopen(path,"rb");assert(f&&fread(nets+i,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
   build(nets+i,tab+i);
  }
+#if CALIBRATED
+ readCalibration();
+#endif
 #if DELTA==2
  for(cacheAt=0;cacheAt<count&&cacheAt<CACHES;cacheAt++)tabulate(nets+cacheAt,tab+cacheAt);
  cacheAt=0;

@@ -34,6 +34,7 @@ def judge(p):
         table = [list(map(int, x.split(','))) for x in doom('levels', model, seed + 500, 300000).split()]
         base = next(r[0] for r in table if r[2] <= .015 * r[1])
         if int(env.get('SEARCH', 0)) > 1: base = min(base, math.floor(float(env.get('SEARCH_ABOVE', -20))))
+        if base + 6 >= 0: raise SystemExit(f'{name}: too frail for this method (first level {base}). Play it directly: tools/tetris_score.py')
         f = Path(tmp) / 'spells'; doom('spells', model, seed + 600, pieces, base, f)
         starts = f.read_text().splitlines(); rate = len(starts) / int(pieces); var = 1 / max(1, len(starts)); shown = []
         for k, up in enumerate((base + 3, base + 6, None)):

@@ -24,8 +24,10 @@ static float teach(const Board *b,int n){ // pieces left to lines left as in src
 #if AVERAGE
   return average_value(b,n);
 #endif
+#if !COHORT
   int c=4*n-LEFTOVER; for(int i=0;i<20;i++) c+=__builtin_popcount(b->rows[i]);
   c/=10; return .001f*gen_value(b->cols,b->rows,c>130?130:c<1?1:c);
+#endif
 }
 typedef struct { Board b; int n; Pieces p; int by; } Slot; // by: 0 teacher, 1 teacher with random moves, 2 the player
 typedef struct { uint16_t rows[20],left; uint8_t piece,count; float top; } Head;

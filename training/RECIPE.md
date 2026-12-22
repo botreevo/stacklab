@@ -20,7 +20,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 11 | Passes | three shuffled passes over the 1,000 decisions, then thrown away | one pass | running (`onepass`) |
 | 12 | Boards a step | 100, gradients summed | | being tuned |
 | 13 | Points loss | half the squared error, in thousands of points | | already the simplest |
-| 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | running (`nosurvival`) |
+| 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **drop it**: leaving it out gains 0.82 ± 0.11, on both seeds |
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | running (`plainadam`) |
 | 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
 | 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | **tested, stays**: removing it costs 0.62 ± 0.11 |
@@ -73,10 +73,14 @@ Each against the unchanged recipe on the same seed, 8,192 paired greedy races, b
 | no slow copy | 642556484 | 65.4% | −0.25 ± 0.15 | 17.3% | 11.3% |
 | no slow copy | 1103189712 | 64.7% | −0.98 ± 0.16 | 16.6% | 13.9% |
 | **no slow copy** | **mean** | | **−0.62 ± 0.11** | | |
+| no survival output | 642556484 | 66.4% | +0.75 ± 0.15 | 12.9% | 11.3% |
+| no survival output | 1103189712 | 66.6% | +0.88 ± 0.16 | 15.9% | 13.9% |
+| **no survival output** | **mean** | | **+0.82 ± 0.11** | | |
 
 - **The leak earns its place.** Plain ReLU loses clearly on both seeds. Why wasn't tested.
 - **The residual layer is a candidate to drop.** It costs less than the 0.25 cutoff, though both seeds lean the same way. The four-seed test decides.
 - **Starting again on an empty board is a candidate to replace the copied board**, by the rule set beforehand. One seed gained and the other lost almost twice as much, so two seeds say little here. The error above covers races, not seeds. The four-seed test decides. Turbo8 found the same change stops collapses with 16 boards.
+- **The survival output does harm.** Without it both seeds score more, though slightly more games top out. Nothing read it in play, so the likely cause is what its loss does to the shared layers.
 - **The slow copy stays.** Both seeds lost, and more games topped out.
 - [Every race](results/ablations/removals-races.csv).
 

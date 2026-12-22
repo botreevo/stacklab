@@ -997,7 +997,7 @@ Without search, percentage points of the maximum against the same seed's ordinar
 | close calls | 0.5 | 28–30% → 45–46% | −0.69 ± 0.16 | −0.38 ± 0.16 | 12.8%, 11.5% |
 
 - **Correcting the weights made it worse, not better.** With the last 60 pieces, the more correction the lower the score.
-- **Without correction it is level, with fewer top-outs on both seeds.** The fewer top-outs didn't bring more points.
+- **Without correction it looks like a safer player at no measurable cost.** The score is level, and 1.2 ± 0.5 and 4.5 ± 0.5 points fewer of the races top out. That is well beyond race luck on both seeds. But it is only two runs, and other arms' top-outs moved by up to 2.4 either way between seeds without a pattern, so it is a lead and not a confirmed effect.
 - **One run isn't a fair pair.** Half correction on seed 1103189712 settled on a right well, which is [worth 0.91 ± 0.14 by itself](#a-right-well-causes-a-higher-score), so its −0.16 flatters it. The other seven keep a left well, as the ordinary recipe does with both seeds. The control's side was read from the published networks of the same runs, not from the averages raced here.
 - **What this doesn't cover:** other shares of hard boards, close calls with other corrections, longer training or stronger networks. Close calls are also hard to concentrate, because one move later most boards are ordinary again.
 - All runs are from scratch, 8,200 updates at .0005 and an average over 1,000 updates, two seeds an arm, on blocks 0–31. Close calls were added after the first results on the last 60 pieces. [Every race](results/hard-positions.csv.gz); the controls are `avg1000` at 8,200 in [`averages-races.csv`](results/ablations/averages-races.csv).

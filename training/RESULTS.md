@@ -171,7 +171,7 @@ Run 1 was continued the same way on 340-piece races with the benchmark's lines-l
 | + 500 generations from 0.0003 | 27,286 ± 136 | +200 ± 169 | 14.0% |
 
 - **No clear gain,** but the loss at 340 from training at 325 is gone, which supports the mismatch as its cause.
-- Another 500 generations of the same training is worth at most a few hundred points. Search adds about ten times that.
+- Another 500 generations of the same training is worth at most a few hundred points. The best pruned two-piece search adds about 2,600 over greedy (blocks 0–1).
 
 ## Fitted values: exact answers at 1–4 pieces
 

@@ -6,15 +6,17 @@ Updated 22 Dec, 02:57.
 
 ## Running
 
+Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is Turbo6 and Training branch is Turbo7. Older notes and results use the old names.
+
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Training branch | Confirming three pieces ahead at price .001, and averaging networks: student plus 27K network leads the student by 470 ± 170 on blocks 0–3, now repeating on 4–7. Both about 05:50 | If the average holds, fit one network to it, then Zen 3 continues it in self-play | about 05:50 |
-| Zen 1 | Width-32 bands given the same work as rows and columns (108,184 updates, about 94 minutes at the old speed). Its machine now runs at half speed, so due about 06:25 | Time per move for each shape. Then rows only (`COLF=0`) against rows and columns, side by side, from scratch: 2 seeds each, then 2 more if it's close | about 09:15 for the first 2 seeds, 11:55 for all 4 |
-| Zen 2 | The one-phase recipe in the row-and-column shape, horizon 340: 2 seeds at a constant rate and the same 2 with a rate falling over the whole run, 4 hours, due about 08:00–08:30. Its machine restarted at 03:59 and now trains at half speed, so about 22,000 updates instead of 38,000 | A falling rate over 1 hour's worth of updates, 4 seeds | about 10:30 |
-| Zen 3 | Student continued at a horizon of 500: no gain at 340 or 1,000 pieces yet, about half the deaths in continuous play; next copy about 06:40. Boards spoiled by weakened play hurt in every form, and a control shows the boards are the cause; second seed about 06:05. Last copy of the second student about 05:35 | Self-play from a network fitted to the average, if it holds; else a second horizon-500 seed | about 06:40 |
-| Strategy | Networks built depth by depth from the last pieces of a race, now with two at each depth, one to pick and one to judge. At 8 pieces that cures the overrating (+7.6 ± 5.1, was +63.3 ± 5.3) and gains 52.8 ± 7.6 greedy. With one-piece search on both it's 36.3 ± 6.0 ahead of the student | Score depth 20, where the single chain fell to −125 ± 21. If it still helps, test under two-piece search | about 06:05, stop about 06:30 |
-| Zen 4 | Survival-only networks now live about 8–13M pieces after 25 minutes (3 and 5 deaths in 40M), not yet proven past 10M. One piece of lookahead multiplied a weaker network's life by about 20. Training both for 50 more minutes, and one network for points and survival at 4 prices on dying | The best survivor with one piece of lookahead over 40M pieces. Then a 100M confirmation | about 05:25 |
-| Zen 5 | Row-and-column from scratch, 2 seeds: 26,962 and 26,809 after 2 hours; 4-hour copies about 06:35. One extra convolution (`DEEP=1`): 26,961 and 26,991 at about equal computing, so level, at 2.7 times the time per move. Another copy about 06:15 | Both networks in search at equal time per move, which decides the deeper shape | about 07:00 |
+| Turbo7 | Confirming three pieces ahead at price .001, and averaging networks: student plus 27K network leads the student by 470 ± 170 on blocks 0–3, now repeating on 4–7. Both about 05:50 | If the average holds, fit one network to it, then Turbo3 continues it in self-play | about 05:50 |
+| Turbo1 | Width-32 bands given the same work as rows and columns (108,184 updates, about 94 minutes at the old speed). Its machine now runs at half speed, so due about 06:25 | Time per move for each shape. Then rows only (`COLF=0`) against rows and columns, side by side, from scratch: 2 seeds each, then 2 more if it's close | about 09:15 for the first 2 seeds, 11:55 for all 4 |
+| Turbo2 | The one-phase recipe in the row-and-column shape, horizon 340: 2 seeds at a constant rate and the same 2 with a rate falling over the whole run, 4 hours, due about 08:00–08:30. Its machine restarted at 03:59 and now trains at half speed, so about 22,000 updates instead of 38,000 | A falling rate over 1 hour's worth of updates, 4 seeds | about 10:30 |
+| Turbo3 | Student continued at a horizon of 500: no gain at 340 or 1,000 pieces yet, about half the deaths in continuous play; next copy about 06:40. Boards spoiled by weakened play hurt in every form, and a control shows the boards are the cause; second seed about 06:05. Last copy of the second student about 05:35 | Self-play from a network fitted to the average, if it holds; else a second horizon-500 seed | about 06:40 |
+| Turbo6 | Networks built depth by depth from the last pieces of a race, now with two at each depth, one to pick and one to judge. At 8 pieces that cures the overrating (+7.6 ± 5.1, was +63.3 ± 5.3) and gains 52.8 ± 7.6 greedy. With one-piece search on both it's 36.3 ± 6.0 ahead of the student | Score depth 20, where the single chain fell to −125 ± 21. If it still helps, test under two-piece search | about 06:05, stop about 06:30 |
+| Turbo4 | Survival-only networks now live about 8–13M pieces after 25 minutes (3 and 5 deaths in 40M), not yet proven past 10M. One piece of lookahead multiplied a weaker network's life by about 20. Training both for 50 more minutes, and one network for points and survival at 4 prices on dying | The best survivor with one piece of lookahead over 40M pieces. Then a 100M confirmation | about 05:25 |
+| Turbo5 | Row-and-column from scratch, 2 seeds: 26,962 and 26,809 after 2 hours; 4-hour copies about 06:35. One extra convolution (`DEEP=1`): 26,961 and 26,991 at about equal computing, so level, at 2.7 times the time per move. Another copy about 06:15 | Both networks in search at equal time per move, which decides the deeper shape | about 07:00 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 
@@ -22,11 +24,11 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 
 | | Item | Why it matters | Best fit | Waits for |
 |---|---|---|---|---|
-| 2 | Tune the one-phase recipe for the large shape: learning rate, batch, trace length | Its rate was chosen under ordinary targets | Zen 2 | The 1-hour copies |
-| 3 | Remove parts of the winning recipe one at a time | Goal 2: keep only what earns its place | Zen 2 | A recipe near 27,000 |
-| 4 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Training branch | A new best network |
+| 2 | Tune the one-phase recipe for the large shape: learning rate, batch, trace length | Its rate was chosen under ordinary targets | Turbo2 | The 1-hour copies |
+| 3 | Remove parts of the winning recipe one at a time | Goal 2: keep only what earns its place | Turbo2 | A recipe near 27,000 |
+| 4 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Turbo7 | A new best network |
 | 5 | Time every player again on an idle machine | Times vary by up to 40% between runs | Any, 15 minutes | A quiet machine |
-| 6 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Zen 2 | Shape and targets settled |
+| 6 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Turbo2 | Shape and targets settled |
 
 ## Dropped
 

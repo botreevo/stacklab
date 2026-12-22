@@ -484,8 +484,9 @@ Squared error on the log of risk settles on a geometric mean, which is below the
 | mean + bank | 2 | | not played | | 36.6% (quick) | | | 512,000 (440,000–597,000) |
 
 - **Direct play can't separate them:** 1.56 times the Tetrises per life of the log loss's two seeds together (95% 0.65–4.28, from deaths alone). The quick estimates favour the mean loss and bank in both seeds, by about 1.8 times on average.
-- **The Tetris rate is 3.7 points lower,** and moving along a price series buys lifetime the same way. Over earlier players of this shape, that much Tetris rate went with about 1.3 to 2.6 times the Tetrises per life. So the gain may be the same trade-off at a different point. No log-loss network here has a rate near 37%, so there is no direct match.
-- To settle it, compare each loss at its own best price. That needs prices above and below 500,000 for both.
+- **The Tetris rate is 3.7 points lower,** and moving along a price series buys lifetime the same way. Over earlier players of this shape, that much Tetris rate went with about 1.3 to 2.6 times the Tetrises per life. So the gain may be the same trade-off at a different point. No log-loss network at this price has a rate near 37%.
+- **The log loss at a higher price does as well, by quick estimate:** `tetris-rc-third-1500000-1.bin`, one seed at price 1,500,000, makes 597,000 (396,000–901,000) [without search](results/tetris-rc-rare.csv) at a 35.0% Tetris rate, against 379,000 and 512,000 here at about 36.6%. It has had 3,900 more updates, so this isn't an even match either.
+- To settle it, compare the losses at matched Tetris rates and equal training, or each at its own best price.
 
 ```sh
 tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart

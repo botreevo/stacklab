@@ -26,6 +26,8 @@ $(BUILD)/eval: src/eval.c FORCE | $(BUILD)
 test: all
 	$(CC) $(FLAGS) tests/reach.c -lm -o $(BUILD)/reach
 	$(BUILD)/reach
+	$(CC) $(FLAGS) tests/designs.c -lm -o $(BUILD)/test-designs
+	$(BUILD)/test-designs
 	$(CC) $(FLAGS) tests/training.c -lm -o $(BUILD)/test-train
 	$(BUILD)/test-train
 	$(CC) $(FLAGS) -UDELTA tests/gradient.c -lm -o $(BUILD)/test-gradient
@@ -95,6 +97,8 @@ $(BUILD)/both: src/both.c FORCE | $(BUILD)
 
 # One fixed judge deals to players of any shape: see src/mode.c. KIND=0 to 3 picks the kind of player.
 $(BUILD)/judge.so: src/judge.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) -shared -fPIC -fvisibility=hidden $< -lm -o $@
+$(BUILD)/judgeboth.so: src/judgeboth.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) -shared -fPIC -fvisibility=hidden $< -lm -o $@
 $(BUILD)/mode: src/mode.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -ldl -o $@

@@ -21,6 +21,15 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 - **Always** compare frozen networks on the same streams, with paired differences and standard errors. Say how many seeds, and whether the player was picked from several. Training score is a poor guide.
 - A network trained to horizon H plans min(pieces left, H) ahead. State CAP, PLAY_H and RACE_H.
 
+### Endless games
+
+First, how long can a player live if it is trained only to survive? Then, how many points a piece can it score while staying that safe? The second question needs a rule for "that safe". This one was fixed on 22 December, before any survival-trained network had been measured:
+
+- **Safe** means a lower 95% limit of at least **10 million pieces per life**, greedy, at the real ceiling of 15 rows, on piece streams not used for choosing. No deaths in 37 million pieces is enough.
+- If no survival-trained player reaches that, safe means a lower limit of at least half the best survivor's pieces per life.
+- Lifetimes projected from lower ceilings (8, 10 and 12 rows) are reported beside it, labelled as projections. They never make a player safe.
+- Among safe players the best has the most **points per piece**. All singles is 16 and all Tetrises is 120.
+
 ## Where things stand
 
 340-piece races ([details](RESULTS.md)):

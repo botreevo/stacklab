@@ -82,10 +82,16 @@ $(BUILD)/live: src/live.c FORCE | $(BUILD)
 $(BUILD)/doom: src/doom.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+$(BUILD)/doomboth: src/doomboth.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/both: src/both.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
+$(BUILD)/closecalls: src/closecalls.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
 $(BUILD)/calibrate: src/calibrate.c FORCE | $(BUILD)

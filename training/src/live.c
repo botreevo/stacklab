@@ -161,15 +161,37 @@ static double filtered(const double *x,int *order){
 static int deal(const int *order){
  int n=(int)(7*strength);n+=uniform(&spite)<7*strength-n;return order[(int)(uniform(&spite)*(7-n))];
 }
+// A gentler adversary, TILT=s with 0 <= s < 1, blocks nothing. The piece ranked r of seven, 1 the safest for the
+// player and 7 the riskiest, comes with chance (1 + s (r-4)/3) / 7. Pieces of equal risk share theirs equally.
+static int tilting;
+static void tilted(const double *x,double s,double *p){
+ for(int i=0;i<7;i++){
+  int below=0,same=0;for(int j=0;j<7;j++){below+=x[j]<x[i];same+=x[j]==x[i];}
+  p[i]=(1+s*(below+(same+1)/2.-4)/3)/7;
+ }
+}
+// The piece it deals, given the seven risks.
+static int dealTilted(const double *x,double s,Pieces *rng){
+ double p[7],u=uniform(rng);tilted(x,s,p);for(int i=0;i<6;i++)if((u-=p[i])<0)return i;return 6;
+}
+// Either adversary at the present strength: the expected risk of the piece dealt, and that piece.
+static double faced(const double *x){
+ int order[7];if(!tilting)return filtered(x,order);
+ double p[7],risk=0;tilted(x,strength,p);for(int i=0;i<7;i++)risk+=p[i]*x[i];return risk;
+}
+static int dealt(const double *x){
+ int order[7];if(tilting)return dealTilted(x,strength,&spite);
+ filtered(x,order);return deal(order);
+}
 static void gather(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
-  Board next[7];double risk=0,x[7];int order[7];
+  Board next[7];double risk=0,x[7];
   for(int q=0;q<7;q++)risk+=x[q]=exp(safest(&b,q,&s.target,&slow,&base,next+q));
-  if(strength>0)risk=7*filtered(x,order);
+  if(strength>0)risk=7*faced(x);
   buf[i].b=b;buf[i].y=log(DISCOUNT*risk/7);assert(isfinite(buf[i].y));heightSum+=maxHeight(&b);
-  int piece=nextPiece(&stream[j]);if(strength>0)piece=deal(order);
+  int piece=nextPiece(&stream[j]);if(strength>0)piece=dealt(x);
   live[j]=follow(b,next[piece],piece,j,buf[i].y);
  }
  if(bankStreams&&!bankOwn)hunt(hunts);
@@ -213,7 +235,7 @@ static void state(const char *name,int write){
 #ifndef SAVE_EVERY // seconds
 #define SAVE_EVERY 120
 #endif
-// FILTER=f in the environment trains against an adversary of strength f. With FILTER_FALLS=1 that falls steadily
+// FILTER=f or TILT=s in the environment trains against that adversary. With FILTER_FALLS=1 its strength falls steadily
 // to 0 by the time the rate starts to fall, so the run finishes on the real game.
 typedef struct {long update,logged;double seconds;} Progress;
 static void keepState(const char *name,Progress p){
@@ -224,7 +246,9 @@ static Progress readState(const char *name){
  Progress p;FILE *f=fopen(name,"rb");assert(f&&fread(&p,sizeof p,1,f)==1);parts(f,0);assert(fgetc(f)==EOF);fclose(f);return p;
 }
 static double filterStrength(void){
- double f=getenv("FILTER")?atof(getenv("FILTER")):0;assert(f>=0&&f<=1);return f<6/7.?f:6/7.;
+ double f=getenv("FILTER")?atof(getenv("FILTER")):0;assert(f>=0&&f<=1);
+ if(getenv("TILT")){assert(!f);tilting=1;f=atof(getenv("TILT"));assert(f>=0&&f<1);return f;}
+ return f<6/7.?f:6/7.;
 }
 static void runner(unsigned seed,long updates,long fall,long keep,const char *from){
  init(seed);chance.state=seed^0x91e10da5u;openBank(seed);char resume[80],name[80];Progress p={0};
@@ -348,12 +372,12 @@ static void player(char **argv){
  initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  build(&s.target,&slow);int seed=atoi(argv[3]);long most=atol(argv[4]),limit=atol(argv[5]);
  FILE *last=getenv("LAST_BOARDS")?fopen(getenv("LAST_BOARDS"),"w"):0;if(last)fprintf(last,"seed,pieces,age,left,piece,rows\n");
- strength=filterStrength();spite.state=seed*2654435761u^0x3c6ef372u; // FILTER=f also deals to the player
+ strength=filterStrength();spite.state=seed*2654435761u^0x3c6ef372u; // FILTER=f or TILT=s also deals to the player
  ENDLESS(rng,seed);Board b={0};long age=0,pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
   int piece=endlessPiece(&rng);pieces++;
-  if(strength>0){double x[7];int order[7];Board to;for(int q=0;q<7;q++)x[q]=exp(safest(&b,q,&s.target,&slow,&base,&to));filtered(x,order);piece=deal(order);}recent[age++%KEPT]=(Moment){b,piece};
+  if(strength>0){double x[7];Board to;for(int q=0;q<7;q++)x[q]=exp(safest(&b,q,&s.target,&slow,&base,&to));piece=dealt(x);}recent[age++%KEPT]=(Moment){b,piece};
   if(search)a=lookahead(&b,piece,&base,search);else safest(&b,piece,&s.target,&slow,&base,&a);
   if(a.finished){if(last)lastBoards(last,seed,pieces,age);age=0;died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];

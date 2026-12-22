@@ -1,0 +1,17 @@
+player,strength,pieces,deaths,pieces_per_life
+survive-long-1,0.1,500000,1,500000
+survive-long-2,0.1,500000,1,500000
+survive-long-1,0.25,500000,20,25000
+survive-long-2,0.25,500000,12,41667
+survive-long-1,0.28,700000,81,8642
+survive-long-2,0.28,700000,56,12500
+survive-long-1,0.31,700000,117,5983
+survive-long-2,0.31,700000,105,6667
+survive-long-1,0.5,115509,200,578
+survive-long-2,0.5,102745,200,514
+survive-long-1,0.75,35041,200,175
+survive-long-2,0.75,34640,200,173
+survive-long-1,0.9,22627,200,113
+survive-long-2,0.9,23001,200,115
+survive-long-1,0.99,20250,200,101
+survive-long-2,0.99,19908,200,100

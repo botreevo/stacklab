@@ -158,7 +158,20 @@ Both from-scratch generator networks were continued with the second-phase recipe
 - **At 325,** only run 2 with decay is ahead, by 2.5 standard errors. It is the best of four comparisons on development blocks, so it has not been confirmed. It is not worth confirming, as it does not carry over to 340.
 - **Decay against constant** at 325: −21 ± 170 from run 1, +303 ± 169 from run 2. Not settled.
 - **Why 340 suffers:** the extra deaths come at the end. Of 710 deaths for run 1 + constant, 44 are before piece 300 (39 for run 1 itself) and 550 are after piece 325. At 340 pieces the lines-left input assumes 60 cells stay on the board, so with the same board and input a network trained at 325 would conclude the race ends 15 pieces sooner than it does. Stacking to the top costs little when the race is about to end, and these networks appear to have learned that.
-- **So a network trained on races should be trained with the length and lines-left mapping it will be tested on.** Continuations on 340-piece races with the benchmark's mapping are the next step.
+- **So a network trained on races should be trained with the length and lines-left mapping it will be tested on.** The next section does that.
+
+### On 340-piece races, as tested
+
+Run 1 was continued the same way on 340-piece races with the benchmark's lines-left mapping, 500 generations with the rate falling to 3%, one seed each. Greedy, one-action landings, blocks 0–3 (1,024 races).
+
+| network | points | change from run 1 | topped out |
+|---|---:|---:|---:|
+| run 1 | 27,086 ± 140 | | 7.7% |
+| + 500 generations from 0.001 | 27,219 ± 141 | +133 ± 177 | 16.5% |
+| + 500 generations from 0.0003 | 27,286 ± 136 | +200 ± 169 | 14.0% |
+
+- **No clear gain,** but the loss at 340 from training at 325 is gone, which supports the mismatch as its cause.
+- Another 500 generations of the same training is worth at most a few hundred points. Search adds about ten times that.
 
 ## Fitted values: exact answers at 1–4 pieces
 

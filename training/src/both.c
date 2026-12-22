@@ -15,17 +15,33 @@
 #undef TEST
 typedef struct {float points,risk;} Pair; // points in thousands, risk as a log
 static double price;
+#if SPATIAL
+static float bothAt(const Base *base,const Board *b,const Net *net,const Table *table,float *logRisk){
+ Cache c;float q;
+#if DELTA==2
+ if(net==&s.target)q=cached(b,net,&c);else
+#endif
+ {q=forward(b,net,table,&c);}
+ float l=logit(net,&c);*logRisk=l<0?l:0;return q;
+}
+enum {Last=D}; // the bias of the second output
+#else
+enum {Last=H};
 static float mostAt(const Net *net,const float *h,float *logRisk){
  float q=0,l=net->win[H];
 #pragma omp simd reduction(+:q,l)
  for(int j=0;j<H;j++){float x=act(h[j]);q+=x*net->out[j];l+=x*net->win[j];}
  *logRisk=l<0?l:0;return q;
 }
+static float bothAt(const Base *base,const Board *b,const Net *net,const Table *table,float *logRisk){
+ float h[H];shifted(base,b,net,table,h);return mostAt(net,h,logRisk);
+}
+#endif
 static Pair pick(const Board *b,int piece,const Net *net,const Table *table,const Base *base,Board *out){
  Board c[MAXC];int n=choices(b,piece,c),best=-1;double top=-INFINITY;Pair kept={0,0};
  for(int i=0;i<n;i++){
   double r=c[i].score-b->score;Pair p={0,0};
-  if(!c[i].finished){float h[H];shifted(base,c+i,net,table,h);p.points=mostAt(net,h,&p.risk);}
+  if(!c[i].finished)p.points=bothAt(base,c+i,net,table,&p.risk);
   double v=r+1000.*p.points-price*exp(p.risk);
   if(v>top){top=v;best=i;kept=p;kept.points+=r*.001f;}
  }
@@ -36,7 +52,7 @@ static double pointsError,riskError,reward;
 static void collectBoth(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
-  Base base;Cache scratch;prepare(&b,&s.target,&slow,&base,&scratch);
+  Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
   Board next[7];double q=0,r=0;
   for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=x.points;r+=exp(x.risk);reward+=(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
@@ -59,12 +75,44 @@ static void learnBoth(void){
  ema();
 }
 #ifndef TESTING
+static void adopt(const char *from){
+ FILE *f=fopen(from,"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+#if SPATIAL
+ float bias=s.net.out[D]+START;
+#else
+ float bias=START;
+#endif
+ for(int j=0;j<Last;j++)s.net.win[j]=s.net.out[j];
+ memset(s.net.out,0,sizeof s.net.out);s.net.win[Last]=bias;
+ s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
+}
+// By update count and resumable, as runner in live.c: rate falls over the last FALL updates.
+static void runBoth(unsigned seed,long updates,long fall,long keep,const char *from){
+ init(seed);chance.state=seed^0x91e10da5u;char resume[80],name[80];Progress p={0};
+ sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);
+ FILE *f=fopen(resume,"rb"),*log;
+ if(f){fclose(f);p=readState(resume);log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));}
+ else{
+  adopt(from);log=fopen(name,"w");assert(log);
+  fprintf(log,"update,seconds,deaths_per_1000,height,points_per_piece,points_error,risk_error,log_risk_empty\n");
+ }
+ double start=now()-p.seconds,saved=now();
+ while(p.update<updates){
+  long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
+  collectBoth();learnBoth();
+  if(r%100)continue;
+  Board b={0};b.horizon=1;Cache c;forward(&b,&s.target,&slow,&c);
+  fprintf(log,"%ld,%.1f,%.3f,%.2f,%.2f,%.3f,%.3f,%.3f\n",r,now()-start,deaths/100.,heightSum/1e5,reward/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),logit(&s.target,&c));fflush(log);
+  deaths=0;heightSum=reward=pointsError=riskError=0;p.logged=ftell(log);p.seconds=now()-start;
+  if(keep&&r%keep==0){sprintf(name,"model-%u-%ld.bin",seed,r);save(name);}
+  if(now()-saved>SAVE_EVERY){keepState(resume,p);saved=now();}
+ }
+ fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
+}
 static void trainBoth(unsigned seed,double seconds,const char *from){
  init(seed);chance.state=seed^0x91e10da5u;char name[80];
  if(from){
-  FILE *f=fopen(from,"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
-  memcpy(s.net.win,s.net.out,sizeof s.net.out);memset(s.net.out,0,sizeof s.net.out);s.net.win[H]=START;
-  s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
+  adopt(from);
  }
  sprintf(name,"log-%u.csv",seed);FILE *log=fopen(name,"w");assert(log);
  fprintf(log,"update,seconds,deaths_per_1000,height,points_per_piece,points_error,risk_error,log_risk_empty\n");
@@ -87,7 +135,7 @@ static void playBoth(char **argv){
  build(&s.target,&slow);int seed=atoi(argv[4]);long most=atol(argv[5]),limit=atol(argv[6]);
  ENDLESS(rng,seed);Board b={0};long pieces=0,died=0,points=0,clears[5]={0};clock_t start=clock();
  while(pieces<most&&died<limit){
-  Base base;Cache c;Board a;b.horizon=1;prepare(&b,&s.target,&slow,&base,&c);
+  Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
   pick(&b,endlessPiece(&rng),&s.target,&slow,&base,&a);pieces++;
   if(a.finished){died++;b=(Board){0};continue;}
   clears[a.linesCleared]++;points+=LINE_SCORES[a.linesCleared];
@@ -97,7 +145,8 @@ static void playBoth(char **argv){
 }
 int main(int argc,char **argv){
  if((argc==5||argc==6)&&!strcmp(argv[1],"train")){price=atof(argv[4]);trainBoth(strtoul(argv[2],0,10),atof(argv[3]),argc==6?argv[5]:0);}
+ else if(argc==8&&!strcmp(argv[1],"run")){price=atof(argv[6]);runBoth(strtoul(argv[2],0,10),atol(argv[3]),atol(argv[4]),atol(argv[5]),argv[7]);}
  else if(argc==7&&!strcmp(argv[1],"play")){price=atof(argv[3]);playBoth(argv);}
- else{fprintf(stderr,"usage: %s train SEED SECONDS PRICE [SURVIVOR] | play MODEL PRICE SEED PIECES DEATHS\n",argv[0]);return 2;}
+ else{fprintf(stderr,"usage: %s train SEED SECONDS PRICE [SURVIVOR] | run SEED UPDATES FALL KEEP PRICE SURVIVOR | play MODEL PRICE SEED PIECES DEATHS\n",argv[0]);return 2;}
 }
 #endif

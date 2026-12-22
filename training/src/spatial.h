@@ -231,8 +231,9 @@ static float cached(const Board *b,const Net *net,Cache *c){
  return finish(net,h,c);
 }
 #endif
-static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
- float d=.1f*(1.f/(1.f+expf(-logit(&s.net,c)))-label),db[D],dh[D],dx[F]={0};
+// Gradients for errors e in the value and d in the second output.
+static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
+ float db[D],dh[D],dx[F]={0};
  g->out[D]+=e;g->win[D]+=d;
  for(int j=0;j<D;j++){
   g->out[j]+=e*c->sum[j];g->win[j]+=d*c->sum[j];
@@ -266,6 +267,9 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
 #pragma omp simd
   for(int k=0;k<H;k++)w[k]+=cells[y][x*H+k]+columns[x][y*H+k];
  }
+}
+static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
+ backBoth(c,e,.1f*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
 }
 // Gradient by pattern to gradient by filter weight: fold one input bit at a time.
 static void kernelGradient(Net *g,const Table *dt){

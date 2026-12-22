@@ -9,11 +9,11 @@ Updated 22 Dec, 02:00.
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Training branch | Refitting the pruner and adaptive table to Zen 3's student, due about 02:40. With run 1's pruner it leads the generator by 248 ± 128 at 5/3 | Refitted searches on blocks 4–7, about 03:10. Confirm about 03:45 if it leads | about 03:45 |
-| Zen 1 | Bands with seven-piece targets, at equal time to the row-and-column runs (24,920 ± 134) | The row-and-column runs continued on ordinary targets, as a control | about 04:15, after timing each shape on idle cores |
+| Zen 1 | Bands with seven-piece targets, at equal time to the row-and-column runs (24,920 ± 134), then a control on ordinary targets, due about 04:00 | Rows only against rows and columns, from scratch: the screen's simpler contender, 40% faster to play | to be estimated |
 | Zen 2 | One-phase recipe, 8 seeds, with ordinary targets at equal time, due about 03:30 | The same recipe from random weights in the row-and-column shape, copies at 1, 2 and 4 hours | about 08:30 |
 | Zen 3 | Student in self-play at 0.0001: the first run continues, and a second seed checks the gain repeats. Self-play from boards spoiled by weakened play: none, 1 in 100 and 1 in 25 moves, 4 seeds each, first read about 03:05 | | about 05:15 |
-| Strategy | 16-shape screen, second seed, due about 02:25. Seven fits comparing losses for distilling search, on one set of 500,000 decisions, due about 02:55. The first arm, with a squared error on values, gained nothing (−151 ± 181) | Three fits of the best loss. Then deeper labels, starting from Zen 3's student. Then weakened-play boards | after 02:55, depending on the losses |
-| Zen 4 | Planning 500 ahead beats 100 at every length (+724 ± 133 at 340 pieces, 3.9 times fewer deaths). Now horizons of 340 and 1,000, due about 03:15, and a price on dying added at play time | Train with the price on dying. Then continue Zen 3's student at a horizon of 500 | to be estimated |
+| Strategy | Eight fits comparing losses for distilling search, on one set of 500,000 decisions, due about 02:55. The first arm, with a squared error on values, gained nothing (−151 ± 181). The 18-shape screen is done | Three fits of the best loss. Then deeper labels, starting from Zen 3's student. Then weakened-play boards | after 02:55, depending on the losses |
+| Zen 4 | Horizon 340 against 500, due about 02:50, then 1,000, about 03:45. A price on dying made play worse when added only at play time | Train with the price on dying. Then continue Zen 3's student at a horizon of 500 | to be estimated |
 | Zen 5 | One extra residual convolution (`DEEP=1`, 54,218 weights) against row-and-column (51,898), from scratch, 2 seeds each. Lost 33 minutes to a restart. First look at 1 hour of training, about 03:20 | 2-hour decision about 04:50, then 4-hour copies about 07:15. 2 more deeper seeds if it earns them | 04:50 if deeper is clearly behind, else 07:15 or later |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
@@ -23,13 +23,12 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | | Item | Why it matters | Best fit | Waits for |
 |---|---|---|---|---|
 | 1 | Second round of distilling search: label each decision's best few landings two pieces deep, once, then fit several batch orders. The improved network becomes the teacher, with a new pruner | Most direct route to a stronger player at 340, if a first round works | Strategy, with Training branch for the pruner | A gain in round one, confirmed |
-| 2 | Best screened shape, from scratch, one-phase recipe | A simple recipe at full strength | Zen 1 | Shape screen, Zen 1's comparison |
-| 3 | Tune the one-phase recipe for the large shape: learning rate, batch, trace length | Its rate was chosen under ordinary targets | Zen 2 | The 1-hour copies |
-| 4 | Remove parts of the winning recipe one at a time | Goal 2: keep only what earns its place | Zen 2 | A recipe near 27,000 |
-| 5 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Training branch | Items 1 and 2 |
-| 6 | Time every player again on an idle machine | Times vary by up to 40% between runs | Any, 15 minutes | A quiet machine |
-| 7 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Zen 2 | Shape and targets settled |
-| 8 | Adaptive dial with three pieces ahead | Fills the 2–20 ms range, but recorded positions suggest only about 130 points | Training branch | The student's search |
+| 2 | Tune the one-phase recipe for the large shape: learning rate, batch, trace length | Its rate was chosen under ordinary targets | Zen 2 | The 1-hour copies |
+| 3 | Remove parts of the winning recipe one at a time | Goal 2: keep only what earns its place | Zen 2 | A recipe near 27,000 |
+| 4 | Adaptive search and pruning for whichever network ends up best | Search should follow the best network | Training branch | Items 1 and 2 |
+| 5 | Time every player again on an idle machine | Times vary by up to 40% between runs | Any, 15 minutes | A quiet machine |
+| 6 | Mirror boards at random during training | Andrew's idea. Small expected gain: symmetric training gave none | Zen 2 | Shape and targets settled |
+| 7 | Adaptive dial with three pieces ahead | Fills the 2–20 ms range, but recorded positions suggest only about 130 points | Training branch | The student's search |
 
 ## Dropped
 

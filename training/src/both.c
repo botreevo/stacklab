@@ -1,6 +1,8 @@
 /* One network for points and survival, with a price on dying.
 
    both train SEED SECONDS PRICE [SURVIVOR]     both play MODEL PRICE SEED PIECES DEATHS
+   both race FIRST LAST MODEL PRICE LENGTH      race.c's races and output, on the same pieces. RACES=32-63 as there.
+                                                Points use the normal scores even with TETRIS_ONLY=1.
 
    Two outputs, neither with a clock: the points still to come, Q, and the log of the risk, R, as in live.c.
    Both look ahead through the same DISCOUNT. A move earning r and leaving board a is worth
@@ -174,8 +176,28 @@ static void playBoth(char **argv){
  }
  printf("both,%d,%d,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%.2f\n",CEILING,seed,pieces,died,points,clears[1],clears[2],clears[3],clears[4],(double)(clock()-start)/CLOCKS_PER_SEC);
 }
+static void raceBoth(char **argv){
+ initTables();initBasis();FILE *f=fopen(argv[4],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+ int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0,length=atoi(argv[6]),from=0,to=255;if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
+ if(getenv("RACES"))assert(sscanf(getenv("RACES"),"%d-%d",&from,&to)==2&&from>=0&&to<256);
+ build(&s.target,&slow);long moves=0;clock_t start=clock();static const int worth[5]={0,40,100,300,1200};
+ printf("block,race,points,topped,tetrises,lines,pieces\n");
+ for(int j=atoi(argv[2]);j<=atoi(argv[3]);j++)for(int i=from;i<=to;i++){
+  Pieces r={47319980+j*256+i};Board b={0};int left=length,points=0,tetrises=0,lines=0,topped=0;
+  while(left>0&&!topped){
+   Base base;Cache c;Board a;b.horizon=1;ready(&b,&s.target,&slow,&base,&c);
+   int piece=nextPiece(&r);left--;moves++;
+   if(search)pickAhead(&b,piece,&base,search,&a);else pick(&b,piece,&s.target,&slow,&base,&a);
+   points+=worth[a.linesCleared];tetrises+=a.linesCleared==4;lines+=a.linesCleared;topped=a.finished;
+   b=a;b.linesCleared=b.score=b.tetrises=0;
+  }
+  printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,points,topped,tetrises,lines,length-left);fflush(stdout);
+ }
+ fprintf(stderr,"%.2f us/move, %ld moves\n",1e6*(clock()-start)/CLOCKS_PER_SEC/moves,moves);
+}
 int main(int argc,char **argv){
- if((argc==5||argc==6)&&!strcmp(argv[1],"train")){price=atof(argv[4]);trainBoth(strtoul(argv[2],0,10),atof(argv[3]),argc==6?argv[5]:0);}
+ if(argc==7&&!strcmp(argv[1],"race")){price=atof(argv[5]);raceBoth(argv);}
+ else if((argc==5||argc==6)&&!strcmp(argv[1],"train")){price=atof(argv[4]);trainBoth(strtoul(argv[2],0,10),atof(argv[3]),argc==6?argv[5]:0);}
  else if(argc==8&&!strcmp(argv[1],"run")){price=atof(argv[6]);runBoth(strtoul(argv[2],0,10),atol(argv[3]),atol(argv[4]),atol(argv[5]),argv[7]);}
  else if(argc==7&&!strcmp(argv[1],"play")){price=atof(argv[3]);playBoth(argv);}
  else{fprintf(stderr,"usage: %s train SEED SECONDS PRICE [SURVIVOR] | run SEED UPDATES FALL KEEP PRICE SURVIVOR | play MODEL PRICE SEED PIECES DEATHS\n",argv[0]);return 2;}

@@ -226,6 +226,33 @@ FIRST=101 SEEDS=20 python3 tools/lifetimes.py out.csv 5000000 1000 15 net=model-
 python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.bin:models/survive-2.bin:1.5:-inf
 ```
 
+### A price on dying that finds its own level
+
+In theory the right price on dying when only Tetrises score is the player's own Tetrises per life. [selfprice.c](src/selfprice.c) measures that in clean games beside training and moves the price towards it. **It settles near the player's own score, within about 30% in the three runs from trained networks, but far too low to play well.** From scratch it fell to the lower limit early on and was still climbing at the end. One seed each, 15,400 updates (about 31 minutes, four at once), greedy, 40M fresh pieces on the long-cycle generator. [Data](results/selfprice.csv).
+
+| Loss on risk | Start | Price it settled at, in Tetrises | Tetrises per life (95%) | Pieces per life (95%) | Lines as Tetrises | Points per piece | Real risk / predicted (95%) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| mean | survivor | 7,951 | 6,523 (5,735–7,451) | 172,414 (151,599–196,943) | 37.8% | 57.3 | 2.5 (2.2–2.9) |
+| log | survivor | 3,990 | 3,648 (3,330–4,005) | 86,393 (78,871–94,836) | 42.2% | 61.8 | 3.7 (3.4–4.1) |
+| mean | points, price 1e8 | 10,805 | 8,514 (7,351–9,917) | 224,719 (194,027–261,762) | 37.9% | 57.4 | 2.5 (2.2–2.9) |
+| mean | scratch | 712 | 1,829 (1,717–1,950) | 41,365 (38,838–44,101) | 44.3% | 63.9 | 2.2 (2.0–2.3) |
+
+The best fixed prices so far, 150,000 and 500,000 Tetrises, reach 16,443 and 21,882 with the log loss. The likely reason is that the network's risk is too low, so an honest price buys too little safety. The rule would need correct risks, or a price some way above the player's own score.
+
+**Where the risk goes wrong.** [calibrate.c](src/calibrate.c) compares the predicted risk of each landing chosen in clean play with the discounted deaths that followed. In every network checked so far, the shortfall is small next to death and grows with distance from it. [By level](results/selfprice-risk.csv).
+
+| Log risk predicted | 0 | -2 | -4 | -6 | -8 |
+|---|---:|---:|---:|---:|---:|
+| Real / predicted, log loss | 1.3 | 2.1 | 3.2 | 4.4 | 5.6 |
+| Real / predicted, mean loss | 1.1 | 1.7 | 2.7 | 2.9 | 3.1 |
+
+Squared error on the log of risk settles on a geometric mean, which is below the real one. `meanRisk` in [both.c](src/both.c) uses target/risk + log risk, which settles on the mean. **It closes roughly half of the gap at ordinary boards, not all of it.** These two networks ended at different prices and play differently, so the comparison is suggestive only; one at equal fixed prices is running. The rest may come from picking the landing whose risk is guessed lowest and then learning from that guess. Targets that carry real deaths back several steps (`TRACE`) are being tested for that.
+
+```sh
+tools/selfprice.sh runs-self mean-survivor:1 log-survivor:1 mean-1e8:1 mean-scratch:1   # repeat after a restart
+python3 tools/tetris_score.py results/selfprice.csv results/selfprice-risk.csv 40000000 NAME=MODEL:PRICE
+```
+
 ### Up to three pieces ahead, development races
 
 Student, blocks 4–7, 1,024 races each, with its own pruner and a [three-level table](models/adaptive/run1-three-ahead.txt) fitted on the generator. The price is in points a microsecond.
@@ -302,7 +329,17 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
 - **More members don't help:** all five are no better than two.
 - **Not fitted to one network.** An earlier fit to the generator's values scored about 900 points below it before self-play, much more than this average gains.
-- An average needs every member's time, so it is not a frontier player. Search was not tried on it.
+- An average needs every member's time, so it is not a frontier player.
+- **Search recovers most of what averaging gives.** S+G against S, both with S's pruner:
+
+| search | races | S+G | Tetris rate | over S |
+|---|---:|---:|---:|---:|
+| greedy, blocks 8–31 | 6,144 | 27,718 ± 52 | | +248 ± 67 |
+| best 3, blocks 0–7 | 2,048 | 29,424 ± 75 | 70.6% | +218 ± 95 |
+| adaptive 0.002, three ahead, blocks 4–7 | 1,024 | 30,090 ± 98 | 72.2% | +155 ± 115 |
+| adaptive 0.001, three ahead, blocks 4–7 | 1,024 | 30,094 ± 106 | 72.2% | +2 ± 110 |
+
+  At 0.001 it takes about 1.4 times S's time, and it missed the 150 points set beforehand as the bar for more races. The pruner isn't the cause: at best 3, pruned minus unpruned is +9 ± 62. [Every race](results/average-search.csv).
 - Values agree in scale near the best landings (spread 90–99 points in each), any two of S, A, B and G choose the same move 83–86% of the time, and S, S2, A and B all keep the well on the same side. [Every race](results/averages-greedy.csv).
 
 ## Averaging the student's weights
@@ -533,7 +570,7 @@ A network that scores every placement of all seven pieces in one pass over a boa
 
 **Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
 
-**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,059 ± 284 points with best 3 to 80%, over 256 paired races. The other seed of that shape loses nothing measurable (+1 ± 232).
+**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,240 ± 198 points with best 3 to 80%, over 512 paired races, and still 444 ± 184 to 95%. The other seed of that shape loses nothing measurable (+8 ± 170 to 80%).
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
 
@@ -1209,7 +1246,19 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 - **Still undecided at matched cost.** At 5,400 updates, matched to the 2-hour control without counting decay, the deeper mean is 297 ± 44 higher. Every ± here covers race luck only. One seed gained 408 from 800 more updates and the other 4, so the two now differ by 434, and a two-seed mean can't settle a gap of this size. On blocks 0–3 the better one beats run 1 of the generator by 189 ± 172, paired, and the other trails it by 336 ± 185.
 - **Rule for the next two seeds, fixed before they start (22 December, 06:15 UTC).** Four seeds a side, blocks 0–31: deeper at 5,400 + 1,000 updates against row-and-column at about 15,100 + 1,000. Deeper earns its place if its mean over seeds leads by at least two standard errors, where the standard error is √(s²/4 + s′²/4) from the spread of the four seed scores on each side. The two seeds above count among the four.
 - **Ahead per update.** Averaged over the two seeds, its training score is higher at equal updates in every 400-update stretch up to 5,200 updates, by 260–790 points per 100 pieces up to 2,400 and 125–180 after that. Nine of the 108 points on the 50-update curve go the other way. This compares networks before decay.
-- **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. Not yet run.
+- **About 2.8 times the time per move,** so search is the fairer comparison at equal compute. It loses that too.
+
+**Inside a search, the extra convolution gains nothing for its time.** The matched-cost networks (row-and-column after 2 hours, deeper at 5,400 + 1,000 updates), looking one piece ahead over the best 3 placements with every reply valued. Blocks 0–1, 512 races:
+
+| Best 3, unpruned | First seed | Second seed | Mean | Time per move |
+|---|---:|---:|---:|---:|
+| Row-and-column | 29,005 | 28,810 | 28,908 ± 128 | 1.1 ms |
+| With the extra convolution | 28,579 | 29,332 | 28,955 ± 138 | 3.4 ms |
+
+- **Level at the same search,** +48 ± 128 over the two seeds, for three times the time. The seeds disagree: −426 ± 191 and +522 ± 182.
+- **The simple network has better uses for that time.** With adaptive search two ahead it scores [about 29,500](#search-on-the-one-phase-from-scratch-networks), on other development blocks, and the same shape takes about 0.5 ms for that.
+- **Pruned scores mislead here.** Run 1's pruner costs the second deeper seed [1,240 points](#pruning-the-searchs-replies), so a pruner of its own would be needed for a fair pruned comparison. Even without that loss, it would have to make up 2.5–3 times the time.
+- Times are from a slow spell, with both networks alternating on each core. [Every race](results/deep/search-races.csv), pruned ones and wider searches included, and [times](results/deep/search-times.csv).
 
 ### Network size in the row-and-column shape
 
@@ -1226,6 +1275,26 @@ Running. Cost before training, each size beside the current one on the same mach
 - **Time per move changes much less than size:** nearly nine times the weights costs about twice the time.
 - These are provisional. Updates are 101–200 of one run each. Moves are three short timings of those barely trained networks, which don't play the same boards, so the ratios should be measured again on trained ones.
 - Sizes are set with `WIDTH=` and `CFLAGS="-DROWF= -DCOLF= -DHID="`. Gradients and cached values check at all five.
+
+### Five times the arithmetic, from random weights
+
+Running, one seed so far. 40 filters / 56 per row / 32 per column / 160 hidden: 287,170 weights, the same recipe and rate (.0005), on four cores. Decayed copies come at 2,400, 7,200, 15,000 and 26,800 updates, each plus 1,000. Greedy 340-piece races, blocks 0-31, paired by race. ± is race luck only. [Differences](results/five/paired.csv), [races](results/five/races.csv).
+
+| Seed 642556484 at 2,400 + 1,000 updates | Score | Core-hours |
+|---|---:|---:|
+| Five times the arithmetic | 26,644 ± 52 | 2.4 |
+
+| Today's network | Updates | Core-hours | Five times minus it, seed 642556484 | Seed 1103189712 |
+|---|---:|---:|---:|---:|
+| Equal updates | 2,400 + 1,000 | not measured | +708 ± 67 | +661 ± 64 |
+| 1 hour | 7,200 + 1,000 | 1.2 | +60 ± 66 | −105 ± 65 |
+| 2 hours | 15,000 or 15,200 + 1,000 | 2.2 | −317 ± 63 | −165 ± 64 |
+
+- **Ahead at equal updates, so far.** Turbo8's copies of today's network at the same mark score 25,937 and 25,984. An update takes 0.67 s on four cores here, against about 0.46 s on one core there. Two seeds of one rate have differed by as much as 2,000 at this mark, so this is a check for trouble, not a verdict. The copy at 7,200 is the first to decide on.
+- **Behind at equal core-hours,** by about 240 against the 2-hour copies. The machines differ, and four threads waste some of their time.
+- **About 5 to 6.5 times the time per move:** 177 and 197 µs against 27 and 40, timed in pairs with training running beside them.
+
+Run with `tools/five.sh 642556484 OUTDIR` and pair with `tools/five.py 642556484=OUTDIR`.
 
 ## Learning-rate decay
 

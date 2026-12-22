@@ -90,8 +90,9 @@ static float forward(const Board *b,const Net *net,const Table *table,Cache *c){
 typedef struct {int horizon;} Base;
 static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cache *c){(void)net;(void)table;(void)c;z->horizon=b->horizon;}
 static float nearby(const Base *z,const Board *b,const Net *net,const Table *table){Board a=*b;a.horizon=z->horizon;Cache c;return forward(&a,net,table,&c);}
-static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
- (void)dt;(void)b;float d=SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,c)))-label),q[H];
+// Gradients for errors e in the value and d in the second output.
+static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
+ (void)dt;(void)b;float q[H];
  g->win[H]+=d;
  for(int j=0;j<H;j++){
   g->win[j]+=d*c->h[j];g->out[j]+=e*c->h[j];
@@ -100,6 +101,9 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
  for(int i=0;i<F;i++)if(c->x[i]!=0)
 #pragma omp simd
   for(int j=0;j<H;j++)g->dense[i][j]+=c->x[i]*q[j];
+}
+static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
+ backBoth(c,e,SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,c)))-label),g,dt,b);
 }
 static void kernelGradient(Net *g,const Table *dt){(void)g;(void)dt;}
 static void initNet(Net *net,Pieces *gen){

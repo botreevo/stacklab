@@ -24,7 +24,7 @@
 #undef TEST
 typedef struct {float points,risk;} Pair; // points in thousands, risk as a log
 static double price;
-#if SPATIAL
+#if SPATIAL || COLUMNS
 static float bothAt(const Base *base,const Board *b,const Net *net,const Table *table,float *logRisk){
  Cache c;float q;
 #if DELTA==2
@@ -33,9 +33,7 @@ static float bothAt(const Base *base,const Board *b,const Net *net,const Table *
  {q=forward(b,net,table,&c);}
  float l=logit(net,&c);*logRisk=l<0?l:0;return q;
 }
-enum {Last=D}; // the bias of the second output
 #else
-enum {Last=H};
 static float mostAt(const Net *net,const float *h,float *logRisk){
  float q=0,l=net->win[H];
 #pragma omp simd reduction(+:q,l)
@@ -45,6 +43,11 @@ static float mostAt(const Net *net,const float *h,float *logRisk){
 static float bothAt(const Base *base,const Board *b,const Net *net,const Table *table,float *logRisk){
  float h[H];shifted(base,b,net,table,h);return mostAt(net,h,logRisk);
 }
+#endif
+#if SPATIAL
+enum {Last=D}; // the bias of the second output
+#else
+enum {Last=H};
 #endif
 static Pair pick(const Board *b,int piece,const Net *net,const Table *table,const Base *base,Board *out){
  Board c[MAXC];int n=choices(b,piece,c),best=-1;double top=-INFINITY;Pair kept={0,0};
@@ -98,7 +101,7 @@ static void collectBoth(void){
   for(int p=0;p<7;p++)odds[p]=1;
   if(dealerRisks){dealerRisks(b.rows,bad);tilted(bad,strength,odds);for(int p=0;p<7;p++)odds[p]*=7;}
   for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
-  buf[i].b=b;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
+  buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
   int piece=nextPiece(&stream[j]);if(dealerRisks)piece=dealTilted(bad,strength,&spite);
   live[j]=follow(b,next[piece],piece,j,buf[i].alive);
  }
@@ -111,7 +114,7 @@ static void learnBoth(void){
    for(int j=i;j<i+100;j++){
     Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
     if(!epoch){pointsError+=a*a;riskError+=d*d;}
-    backBoth(&c,a,riskSlope(d),&g,&dt,&e->b);
+    backBoth(&c,e->weight*a,e->weight*riskSlope(d),&g,&dt,&e->b);
    }
    kernelGradient(&g,&dt);update(&g);
   }

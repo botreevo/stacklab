@@ -30,6 +30,8 @@ test: all
 	$(BUILD)/test-designs
 	$(CC) $(FLAGS) tests/training.c -lm -o $(BUILD)/test-train
 	$(BUILD)/test-train
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -DHARD=16 -UCORRECT -DCORRECT=1 tests/hard.c -lm -o $(BUILD)/test-hard
+	$(BUILD)/test-hard
 	$(CC) $(FLAGS) -UDELTA tests/gradient.c -lm -o $(BUILD)/test-gradient
 	$(BUILD)/test-gradient
 	$(CC) $(FLAGS) -UDELTA -USPATIAL -DSPATIAL=1 -USYM tests/cached.c -lm -o $(BUILD)/test-cached
@@ -56,6 +58,10 @@ test: all
 	$(BUILD)/test-both
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 -DSTART=-10 tests/traced.c -lm -o $(BUILD)/test-traced
 	$(BUILD)/test-traced
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/bothgrad.c -lm -o $(BUILD)/test-bothgrad
+	$(BUILD)/test-bothgrad
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=59 -UCOLUMNS -DCOLUMNS=3 -DBUMPS=0 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/bothgrad.c -lm -o $(BUILD)/test-bothgrad-columns
+	$(BUILD)/test-bothgrad-columns
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/live.c -lm -o $(BUILD)/test-live-rc
 	$(BUILD)/test-live-rc
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/both.c -lm -o $(BUILD)/test-both-rc

@@ -2,7 +2,7 @@
 # One network through a rising series of prices on dying, each stage starting from the last (src/selfprice.c). A high
 # price traps a player that doesn't make Tetrises yet, so the first stage starts from random weights at a low one.
 #   tools/ladder.sh DIR SHAPE SEED V:UPDATES [V:UPDATES ...]      V in Tetrises. Resumes: run it again after a restart.
-# SHAPE is bWIDTH (bands of five rows) or sWIDTH-ROWF-COLF-HID (rows and columns). In the environment: LOSS=log or mean,
+# SHAPE is bWIDTH (bands of five rows), cHID (14 hand-made totals, src/columns.h) or sWIDTH-ROWF-COLF-HID (rows and columns). In the environment: LOSS=log or mean,
 # RATE (.0015), and BANK=n with BANK_BOARDS and BANK_SAFE for live.c's bank from the second stage on.
 # Each stage leaves DIR/SHAPE-sSEED/V/final-SEED-PRICE.bin. The rate falls over the last quarter of every stage.
 set -e
@@ -10,6 +10,7 @@ here=$(cd "$(dirname "$0")/.." && pwd); mkdir -p "$1"; dir=$(cd "$1" && pwd); sh
 flags="-DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DRATE=${RATE:-.0015}f"
 case $shape in
  b*) make=(WIDTH=${shape#b});;
+ c*) make=(WIDTH=${shape#c}); flags+=" -DCOLUMNS=3 -DBUMPS=0";;
  s*) IFS=- read -r w r c h <<< "${shape#s}"; make=(WIDTH=$w SPATIAL=1 DELTA=2); flags+=" -DROWF=$r -DCOLF=$c -DHID=$h"; [ $((h%16+r%2+c%2)) = 0 ] && flags+=" -DFAST=1 -mprefer-vector-width=512";;
 esac
 bin=$dir/$shape-${RATE:-.0015}; exec 9> "$bin.lock"; flock 9

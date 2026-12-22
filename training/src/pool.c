@@ -36,6 +36,7 @@ int main(int argc,char**argv){
 #if SPATIAL
    if(!RESIDUAL||LEAK!=.05f)printf(",\"residual\":%d,\"leak\":%g",RESIDUAL,(double)(LEAK));
 #endif
+   if(HARD)printf(",\"hard\":%d,\"hardleft\":%d,\"hardgap\":%d,\"hardclose\":%d,\"hardrun\":%d,\"correct\":%g",HARD,HARDLEFT,HARDGAP,HARDCLOSE,HARDRUN,(double)(CORRECT));
    puts("}");
    return 0;
  }
@@ -59,6 +60,9 @@ int main(int argc,char**argv){
 #endif
 #if AVERAGE
   assert(fread(&average,sizeof average,1,f)==1);
+#endif
+#if HARD
+  assert(fread(&hard,sizeof hard,1,f)==1);
 #endif
   assert(fgetc(f)==EOF);
   assert(!fclose(f));assert(done<end);
@@ -90,6 +94,9 @@ int main(int argc,char**argv){
   if(stalled>=100){printf("collapsed,%d\n",r);return 42;}
   double elapsed=now()-start;
   fprintf(logfile,"%d,%.6f,%d,%lld,%d,%d,%lld\n",r,elapsed,points,train_deaths-before,quads,heights,empty_visits);
+#if HARD
+  if(r%100==0){printf("hard,%d,%.4f,%.4f,%d\n",r,hard.ordinary,hard.training,hard.count);fflush(stdout);}
+#endif
   if(r==end || r%1000==0 || r==10 || r==25 || r==50 || r==100 || r==200 || r==400 || r==800){
    assert(!fflush(logfile));
    char name[80];sprintf(name,"model-%d.bin",r);
@@ -108,6 +115,9 @@ int main(int argc,char**argv){
 #endif
 #if AVERAGE
  assert(fwrite(&average,sizeof average,1,f)==1);
+#endif
+#if HARD
+ assert(fwrite(&hard,sizeof hard,1,f)==1);
 #endif
  assert(!fclose(f));assert(!fclose(logfile));
 }

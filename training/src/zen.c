@@ -29,13 +29,44 @@
 #ifndef RESTART
 #define RESTART 0
 #endif
-enum {Streams=STREAMS, N=BATCH};
+// HARD=n gives n of the boards over to hard positions: they start from boards that the ordinary ones reached lately,
+// with the pieces left they had there, and are dealt ordinary pieces. When such a game ends it starts from another.
+// HARDGAP=0: hard means the last HARDLEFT pieces, and those games start with exactly HARDLEFT to go.
+// HARDGAP=g: hard means that for at least HARDCLOSE of the seven pieces the two best landings are within g points,
+// and those games last HARDRUN pieces.
+// Each decision's loss is weighted by (its region's share of ordinary play / its share of training)^CORRECT, scaled to
+// average 1. CORRECT=0 is plain oversampling and 1 undoes it. Scores in training.csv count ordinary boards only.
+#ifndef HARD
+#define HARD 0
+#endif
+#ifndef HARDLEFT
+#define HARDLEFT 60
+#endif
+#ifndef HARDGAP
+#define HARDGAP 0
+#endif
+#ifndef HARDCLOSE
+#define HARDCLOSE 4
+#endif
+#ifndef HARDRUN
+#define HARDRUN 20
+#endif
+#ifndef CORRECT
+#define CORRECT 0
+#endif
+enum {Streams=STREAMS, N=BATCH, Ordinary=Streams-HARD};
 _Static_assert(N%MINI==0&&N>Streams,"BATCH must be a multiple of MINI and exceed STREAMS");
 #ifndef EXPECT
 #define EXPECT 0
 #endif
 // With THREADS=n, a minibatch's gradient is the sum of n parts, so results depend on n but not on how many threads
 // run (OMP_NUM_THREADS up to n) or on their timing. Moves and targets are the same as with one thread.
+#if HARD
+_Static_assert(EXPECT&&THREADS==1&&!RESTART&&!ROLL&&Ordinary>1&&HARDLEFT<CAP,"HARD needs EXPECT=1, THREADS=1, RESTART=0 and ROLL=0");
+enum {Kept=256}; // the latest hard boards of ordinary play
+static struct {Board b[Kept];int count,run[Streams];float ordinary,training;} hard; // run: pieces left in a hard game, 0 for an ordinary one
+static float gap; // between the two best landings of the last move
+#endif
 #if THREADS>1
 _Static_assert(SPATIAL&&!DEEP&&!SYM&&DELTA==2&&EXPECT,"THREADS needs SPATIAL=1, DEEP=0, SYM=0, DELTA=2 and EXPECT=1");
 #define EACH(i,n,size) _Pragma("omp parallel num_threads(team())") {me=omp_get_thread_num();_Pragma(size) for(int i=0;i<(n);i++)
@@ -97,8 +128,14 @@ static float forecast(Board b,int n,float *survive){
 #endif
 static Board move(Board b,int piece,int future){
  Board cand[MAXC];int n=choices(&b,piece,cand),best=0;
+#if HARD
+ gap=INFINITY;
+#endif
  if(!n){b.finished=1;return b;}
  float top=-INFINITY;toss();
+#if HARD
+ float second=-INFINITY;
+#endif
 #if DELTA==1
  Base base;Cache scratch;
  if(future){b.horizon=future;prepare(&b,&s.target,&slow,&base,&scratch);}
@@ -109,11 +146,21 @@ static Board move(Board b,int piece,int future){
 #else
   float v=cand[i].score-b.score+forecast(cand[i],future,NULL);
 #endif
+#if HARD
+  if(v>top)second=top;else if(v>second)second=v;
+#endif
   if(v>top){best=i;top=v;}
  }
+#if HARD
+ gap=top-second;
+#endif
  return cand[best];
 }
-typedef struct {Board b; float y,alive;} Example;
+typedef struct {Board b; float y,alive,weight; // weight: only both.c and HARD use it
+#if HARD
+ int slot,close;
+#endif
+} Example;
 static Example buf[N];
 static Board live[Streams];
 static Pieces stream[Streams],shuffle;
@@ -125,10 +172,19 @@ static int points,quads,heights;
 // about seven times the move choices per update. The trace carries those averaged corrections:
 // target_i = E[backup_i] + TRACE * (target_k - value_k), k the same slot's next decision.
 #if EXPECT
+#if HARD
+static int closeCalls; // of the seven pieces, in the last board expected() saw
+#endif
 static float expected(Board b,float *alive){
+#if HARD
+ closeCalls=0;
+#endif
  int left=b.horizon-1;float sum=0,live=0;
  for(int q=0;q<7;q++){
   Board a=move(b,q,(ROLL?CAP:b.horizon)-1);
+#if HARD
+  closeCalls+=gap<HARDGAP;
+#endif
   float p=!a.finished,v=0;
   if(!a.finished&&left){toss();v=forecast(a,left,&p);}
   sum+=a.score-b.score+v;live+=p;
@@ -149,10 +205,37 @@ static void averagedTargets(const int *death){
   float p,y=expected(buf[i].b,&p);
   toss();V[i]=forecast(buf[i].b,left+1,&P[i])*.001f;
 #endif
+#if HARD
+  buf[i].close=closeCalls;
+#endif
   if(!death[i]&&left&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
   buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
   assert(isfinite(y));
  }
+}
+#endif
+#if HARD
+static int isHard(const Example *e){return HARDGAP?e->close>=HARDCLOSE:e->b.horizon<=HARDLEFT;}
+static void keepHard(Board b){hard.b[hard.count++%Kept]=b;}
+// Whether board j's game is over and another hard one should start on it. a is the board after this move.
+static int nextHard(int j,int over,Board *a){
+ if(j<Ordinary)return 0;
+ if(hard.run[j]&&--hard.run[j]==0)over=1;
+ if(!over||hard.count<Streams)return 0;
+ *a=hard.b[(int)(uniform(&donors)*(hard.count<Kept?hard.count:Kept))];
+ phase[j]=a->horizon;hard.run[j]=HARDGAP?HARDRUN:a->horizon;
+ return 1;
+}
+static void weigh(void){
+ int all=0,own=0,ownHard=0;
+ for(int i=0;i<N;i++){int h=isHard(buf+i),o=buf[i].slot<Ordinary;all+=h;own+=o;ownHard+=o&&h;}
+ // Shares of the hard region, averaged over about 100 updates.
+ float p=(float)ownHard/own,q=(float)all/N;
+ if(hard.training==0){hard.ordinary=p;hard.training=q;}
+ hard.ordinary+=.01f*(p-hard.ordinary);hard.training+=.01f*(q-hard.training);
+ p=hard.ordinary;q=hard.training;
+ float in=q>0?powf(p/q,CORRECT):1,out=q<1?powf((1-p)/(1-q),CORRECT):1,mean=q*in+(1-q)*out;
+ for(int i=0;i<N;i++)buf[i].weight=(isHard(buf+i)?in:out)/mean;
 }
 #endif
 static void collect(void){
@@ -178,18 +261,30 @@ static void collect(void){
   Board a=move(b,nextPiece(&stream[j]),(ROLL?CAP:b.horizon)-1);
 #endif
   reward[i]=a.score-b.score;death[i]=a.finished;
-  points+=reward[i];quads+=reward[i]==1200;heights+=maxHeight(&b);
+#if HARD
+  buf[i].slot=j;
+  if(j<Ordinary)
+#endif
+  {points+=reward[i];quads+=reward[i]==1200;heights+=maxHeight(&b);}
   if(a.finished){
 #if RESTART
    a=(Board){0};
 #else
-   int donor=(int)(uniform(&donors)*(Streams-1));
+   // Ordinary boards copy only each other, so the hard ones never change which boards ordinary play meets.
+   int others=j<Ordinary?Ordinary-1:Ordinary,donor=(int)(uniform(&donors)*others);
    donor+=donor>=j;
-   assert(donor!=j && donor<Streams && !live[donor].finished);
+   assert(donor!=j && donor<Ordinary && !live[donor].finished);
    a=live[donor];
+#endif
+#if HARD
+   if(j<Ordinary)
 #endif
    train_deaths++;
   }
+#if HARD
+  if(nextHard(j,death[i]||b.horizon==1,&a))death[i]=1; // ends the trace: the next board isn't this one's future
+  else if(!HARDGAP&&j<Ordinary&&!death[i]&&phase[j]==HARDLEFT){Board k=a;k.horizon=HARDLEFT;k.score=k.linesCleared=k.tetrises=0;keepHard(k);}
+#endif
 #if RESTART==2
   if(death[i]||b.horizon==1){a=(Board){0};phase[j]=CAP;}
 #endif
@@ -199,6 +294,10 @@ static void collect(void){
  }
 #if EXPECT
  averagedTargets(death);
+#if HARD
+ if(HARDGAP)for(int i=0;i<N;i++)if(buf[i].slot<Ordinary&&isHard(buf+i))keepHard(buf[i].b);
+ weigh();
+#endif
  return;
 #endif
  for(int i=N-1;i>=0;i--){
@@ -247,7 +346,11 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
    Table dt={0};Net g={0};
    for(int j=i;j<i+MINI;j++){
     Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);float y=evaluate(&b,&s.net,&online,&c);
+#if HARD
+    backBoth(&c,e->weight*(y-e->y),e->weight*SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,&c)))-e->alive),&g,&dt,&b);
+#else
     back(&c,y-e->y,e->alive,&g,&dt,&b);
+#endif
    }
    kernelGradient(&g,&dt);update(&g);
   }

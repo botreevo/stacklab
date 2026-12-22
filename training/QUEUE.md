@@ -24,7 +24,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | Item 14, second batch, about 15:35, including practice on close calls. In the first, nothing beat the ordinary recipe | Ends there if nothing beats it | after 16:00 |
 | Turbo13 | Endless Tetrises against number of parameters. At a 36–38% Tetris rate: about 2,100 a life for 1,003 weights, 89,000 for 13,342 and 450,000 for 51,898. A 4,000-weight size is training | The same with search | times to come |
 | Turbo14 | A 115,670-weight Tetris-only network, two seeds, against 51,898 at V = 1.5M, about 20:00. Beside it, item 12 from random weights, trained about 17:15 | The small network's second billion | after 20:00 |
-| Turbo15 | Item 19. Removals from [RECIPE.md](RECIPE.md), now all steered to a right well: no survival output on four seeds about 16:20. The residual layer is the other candidate to drop | The distribution test, 16:55 and 17:45. Then the last three removals, and everything droppable together | after 20:00 |
+| Turbo15 | Item 19. Removals from [RECIPE.md](RECIPE.md), now all steered to a right well: no survival output costs 0.30 ± 0.34 over four seeds, so it stays for now. The residual layer is the only candidate to drop | The distribution test, 16:55 and 17:45. Then the last three removals, and everything droppable together | after 20:00 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

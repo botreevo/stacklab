@@ -28,7 +28,7 @@ static Table online,slow;
 #ifndef CLOCK
 #define CLOCK CAP
 #endif
-static float basis[CAP+1][16];
+static float basis[CAP+1+DIAL][16];
 static float logit(const Net *net,const Cache *c){float z=net->win[H];for(int j=0;j<H;j++)z+=net->win[j]*c->h[j];return z;}
 static float act(float x){return x>0?x:.05f*x;}
 static float deriv(float x){return x>0?1:.05f;}

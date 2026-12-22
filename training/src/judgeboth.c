@@ -4,7 +4,7 @@
 #include "both.c"
 #undef TESTING
 __attribute__((visibility("default"))) void judgeOpen(const char *model){
- price=atof(getenv("JUDGE_PRICE"));
+ setPrice(atof(getenv("JUDGE_PRICE")));
  initTables();initBasis();FILE *f=fopen(model,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
 }
 __attribute__((visibility("default"))) void judgeRisks(const uint16_t *rows,double *x){

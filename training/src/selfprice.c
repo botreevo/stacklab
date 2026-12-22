@@ -3,7 +3,9 @@
    selfprice run SEED UPDATES FALL KEEP PRICE FROM     resumable: the same command carries on
 
    Build with TETRIS_ONLY=1 (without it, a life's worth is in points). PRICE is where the price starts. FROM is
-   scratch, survivor:MODEL (a live.c network, as in both.c) or both:MODEL (both outputs kept).
+   scratch, survivor:MODEL (a live.c network, as in both.c) or both:MODEL (both outputs kept). With DIAL=n (net.h) the
+   network learns every price at once, needs ADAPT=0, and PRICE is only the one measured in the log. dial:MODEL begins
+   from a network for one price, which plays exactly as before until it learns to use the dial.
    In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
    fixed, but still measures.
 
@@ -107,7 +109,16 @@ static void begin(const char *from){
   for(int j=0;j<Last;j++)s.net.win[j]=s.net.out[j];
   memset(s.net.out,0,sizeof s.net.out);s.net.win[Last]=bias;
  }else if(!strcmp(from,"scratch"))s.net.win[Last]=START;
- else assert(!strncmp(from,"both:",5));
+ else assert(!strncmp(from,"both:",5)||!strncmp(from,"dial:",5));
+ if(!strncmp(from,"dial:",5)){ // a finished network for one price, given a dial that does nothing yet
+#if DIAL && SPATIAL
+  float clock[16],all[D]={0};clockInputs(1,clock);
+  for(int j=0;j<16;j++)for(int k=0;k<D;k++){all[k]+=clock[j]*s.net.dense[Spatial+j][k];s.net.dense[Spatial+j][k]=0;}
+  memcpy(s.net.dense[Spatial+15],all,sizeof all);
+#else
+  assert(!"build with DIAL");
+#endif
+ }
  s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
 }
 // As keepState in live.c, with the measurements and the price as well.
@@ -118,7 +129,7 @@ static void keep(const char *name,Progress p){
 #ifndef CHECKING
 int main(int argc,char **argv){
  if(argc!=8||strcmp(argv[1],"run")){fprintf(stderr,"usage: %s run SEED UPDATES FALL KEEP PRICE FROM\n",argv[0]);return 2;}
- unsigned seed=strtoul(argv[2],0,10);long updates=atol(argv[3]),fall=atol(argv[4]),every=atol(argv[5]);price=atof(argv[6]);
+ unsigned seed=strtoul(argv[2],0,10);long updates=atol(argv[3]),fall=atol(argv[4]),every=atol(argv[5]);setPrice(atof(argv[6]));
  const char *loss=getenv("LOSS");meanRisk=loss&&!strcmp(loss,"mean");int adapt=!getenv("ADAPT")||atoi(getenv("ADAPT"));
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
@@ -134,6 +145,10 @@ int main(int argc,char **argv){
   begin(argv[7]);log=fopen(name,"w");assert(log);
   fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises\n");
  }
+#if DIAL
+ assert(!adapt&&!trace&&!risky);
+ if(!p.update){dialLuck.state=seed^0x7a3c91e5u;for(int j=0;j<Streams;j++)live[j].horizon=dialDraw();}
+#endif
  if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();
  while(p.update<updates){

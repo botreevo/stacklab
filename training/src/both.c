@@ -24,6 +24,14 @@
 #undef TEST
 typedef struct {float points,risk;} Pair; // points in thousands, risk as a log
 static double price;
+#if DIAL
+// One network for every price: see DIAL in net.h. A board is judged at its own setting's price.
+#define PRICE_OF(b) ((b)->horizon==1?price:dialPrice[(b)->horizon])
+static void setPrice(double x){price=x;dialInputs(x,basis[1]);}
+#else
+#define PRICE_OF(b) price
+static void setPrice(double x){price=x;}
+#endif
 #if SPATIAL || COLUMNS
 static float bothAt(const Base *base,const Board *b,const Net *net,const Table *table,float *logRisk){
  Cache c;float q;
@@ -50,11 +58,11 @@ enum {Last=D}; // the bias of the second output
 enum {Last=H};
 #endif
 static Pair pick(const Board *b,int piece,const Net *net,const Table *table,const Base *base,Board *out){
- Board c[MAXC];int n=choices(b,piece,c),best=-1;double top=-INFINITY;Pair kept={0,0};
+ Board c[MAXC];int n=choices(b,piece,c),best=-1;double top=-INFINITY,cost=PRICE_OF(b);Pair kept={0,0};
  for(int i=0;i<n;i++){
   double r=c[i].score-b->score;Pair p={0,0};
   if(!c[i].finished)p.points=bothAt(base,c+i,net,table,&p.risk);
-  double v=r+1000.*p.points-price*exp(p.risk);
+  double v=r+1000.*p.points-cost*exp(p.risk);
   if(v>top){top=v;best=i;kept=p;kept.points+=r*.001f;}
  }
  if(best<0){*out=*b;out->finished=1;return kept;}
@@ -95,7 +103,7 @@ static void openDealer(unsigned seed){
 }
 static void collectBoth(void){
  for(int i=0;i<N;i++){
-  int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
+  int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
   Board next[7];double q=0,r=0,bad[7],odds[7]; // odds: 7 times each piece's chance
   for(int p=0;p<7;p++)odds[p]=1;
@@ -220,10 +228,10 @@ static void raceBoth(char **argv){
  fprintf(stderr,"%.2f us/move, %ld moves\n",1e6*(clock()-start)/CLOCKS_PER_SEC/moves,moves);
 }
 int main(int argc,char **argv){
- if(argc==7&&!strcmp(argv[1],"race")){price=atof(argv[5]);raceBoth(argv);}
- else if((argc==5||argc==6)&&!strcmp(argv[1],"train")){price=atof(argv[4]);trainBoth(strtoul(argv[2],0,10),atof(argv[3]),argc==6?argv[5]:0);}
- else if(argc==8&&!strcmp(argv[1],"run")){price=atof(argv[6]);runBoth(strtoul(argv[2],0,10),atol(argv[3]),atol(argv[4]),atol(argv[5]),argv[7]);}
- else if(argc==7&&!strcmp(argv[1],"play")){price=atof(argv[3]);playBoth(argv);}
+ if(argc==7&&!strcmp(argv[1],"race")){setPrice(atof(argv[5]));raceBoth(argv);}
+ else if((argc==5||argc==6)&&!strcmp(argv[1],"train")){setPrice(atof(argv[4]));trainBoth(strtoul(argv[2],0,10),atof(argv[3]),argc==6?argv[5]:0);}
+ else if(argc==8&&!strcmp(argv[1],"run")){setPrice(atof(argv[6]));runBoth(strtoul(argv[2],0,10),atol(argv[3]),atol(argv[4]),atol(argv[5]),argv[7]);}
+ else if(argc==7&&!strcmp(argv[1],"play")){setPrice(atof(argv[3]));playBoth(argv);}
  else{fprintf(stderr,"usage: %s train SEED SECONDS PRICE [SURVIVOR] | run SEED UPDATES FALL KEEP PRICE SURVIVOR | play MODEL PRICE SEED PIECES DEATHS\n",argv[0]);return 2;}
 }
 #endif

@@ -39,7 +39,7 @@ static Table online,slow;
 #ifndef CLOCK
 #define CLOCK CAP
 #endif
-static float basis[CAP+1][16];
+static float basis[CAP+1+DIAL][16];
 static float logit(const Net *net,const Cache *c){
  float z=net->win[D];
  for(int j=0;j<D;j++)z+=net->win[j]*c->sum[j];

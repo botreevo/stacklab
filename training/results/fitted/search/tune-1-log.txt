@@ -1,0 +1,10 @@
+step 2078 240s, labels 184s, centred 81.2 level 62.8 regret 3.38
+step 4120 480s, labels 372s, centred 119.2 level 86.7 regret 4.68
+step 6117 720s, labels 560s, centred 122.8 level 88.7 regret 4.90
+step 8179 960s, labels 747s, centred 120.9 level 91.3 regret 4.83
+step 10275 1200s, labels 935s, centred 119.6 level 82.2 regret 4.79
+step 12366 1440s, labels 1123s, centred 122.1 level 89.3 regret 4.96
+step 14273 1680s, labels 1311s, centred 120.6 level 79.9 regret 4.83
+step 15817 1920s, labels 1499s, centred 122.0 level 83.9 regret 4.82
+step 17516 2160s, labels 1687s, centred 120.2 level 80.4 regret 4.68
+step 18904 2400s, labels 1876s, centred 120.7 level 76.9 regret 4.86

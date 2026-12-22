@@ -9,6 +9,8 @@
 // stretches are kept, so some come just after the mistakes and some after a recovery. The moves themselves
 // are never a target: a board is learned from the search's values for all its landings.
 // SECONDS is CPU time. fit also reads HELD, a list of sets it must not learn from, and reports on each.
+// FALLOFF=f,floor and REGRET=weight,softness and SHORTLIST=k change the loss: see distil_search.c.
+// BOARDS=n uses only the first n boards of the set.
 // Set PRUNER_NET and PRUNE as for race when labelling.
 #define DISTIL_MAIN distil_main
 #include "distil_search.c"
@@ -77,7 +79,9 @@ int main(int argc,char **argv){
   }
   assert(!strcmp(argv[1],"fit")); load(); unsigned seed=atoi(argv[3]); Pieces g={seed*7919u+17}; double budget=atof(argv[4]);
   float rate=argc>7?atof(argv[7]):.0003f; if(argc>8) levelWeight=atof(argv[8]);
-  Set q=fetch(argv[2]); char *list=getenv("HELD"); if(list) for(char *t=strtok(strdup(list)," ");t;t=strtok(0," ")){ assert(sets<8); name[sets]=t; held[sets++]=fetch(t); }
+  char *t; if((t=getenv("FALLOFF"))) sscanf(t,"%f,%f",&falloff,&floorWeight); if((t=getenv("SHORTLIST"))) shortlist=atoi(t); if((t=getenv("REGRET"))) sscanf(t,"%f,%f",&regretWeight,&softness);
+  Set q=fetch(argv[2]); if((t=getenv("BOARDS"))&&atoi(t)<q.n) q.n=atoi(t); // whole games in order, but for the last
+  char *list=getenv("HELD"); if(list) for(char *t=strtok(strdup(list)," ");t;t=strtok(0," ")){ assert(sets<8); name[sets]=t; held[sets++]=fetch(t); }
   puts("before"); test(&g);
   int *order=malloc(q.n*sizeof*order); for(int i=0;i<q.n;i++) order[i]=i;
   static Net grad; static Table dt; double spent=0; int mark=0,at=q.n; long seen=0; float done=0;

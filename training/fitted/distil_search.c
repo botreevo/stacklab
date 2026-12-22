@@ -69,6 +69,11 @@ static void label(const Board *a,int n,int left,int greedy,float *y){
   for(int i=0;i<n;i++) y[i]=a[i].finished||!left?0:.001f*(greedy?value(a[i],left):ahead(a[i],left,0));
 }
 static float levelWeight=.1f; // against 1 for differences between the landings of one decision
+static int shortlist=0; // if set, learn only from this many of the best landings, equally weighted
+static float falloff=.3f,floorWeight=.05f; // weight of a landing by how far it is below the best, in thousands of points
+// Optional: also minimise the expected loss from playing the network's softmax at this temperature. The
+// squared error spends itself on landings nobody would play; this looks only at the choice.
+static float regretWeight=0,softness=.05f;
 static double centred,level,regret; static long count; // totals since the last report
 // Value every landing with the network, compare with the labels y, and add to the gradient if there is one.
 // bt and bs are the landings the labels and the network prefer. Random numbers come from p.
@@ -79,10 +84,19 @@ static void decision(const Board *from,Board *a,int n,int left,const float *y,Ne
     if(!a[i].finished&&left){ a[i].horizon=ourTime(a+i,left); e[i]=forward(a+i,&s.net,&online,c+i)-y[i]; w[i]=1; }
     float u=r+y[i]; if(u>ut){ ut=u; *bt=i; } if(u+e[i]>us){ us=u+e[i]; *bs=i; ub=u; }
   }
-  for(int i=0;i<n;i++) if(w[i]>0){ w[i]=.05f+expf((.001f*(a[i].score-from->score)+y[i]-ut)/.3f); W+=w[i]; mean+=w[i]*e[i]; }
+  for(int i=0;i<n;i++) if(w[i]>0){ w[i]=floorWeight+expf((.001f*(a[i].score-from->score)+y[i]-ut)/falloff);
+    if(shortlist){ int above=0; for(int j=0;j<n;j++) above+=.001f*(a[j].score-a[i].score)+y[j]-y[i]>0; w[i]=above<shortlist; }
+    W+=w[i]; mean+=w[i]*e[i]; }
+  float pull[200]={0};
+  if(W>0&&regretWeight>0&&grad){
+    float q[200],Q=0,cost=0;
+    for(int i=0;i<n;i++) Q+=q[i]=expf((.001f*(a[i].score-from->score)+y[i]+e[i]-us)/softness);
+    for(int i=0;i<n;i++) cost+=(q[i]/=Q)*(ut-(.001f*(a[i].score-from->score)+y[i]));
+    for(int i=0;i<n;i++) pull[i]=regretWeight*q[i]*(ut-(.001f*(a[i].score-from->score)+y[i])-cost)/softness;
+  }
   if(W>0){ mean/=W; level+=mean*mean; for(int i=0;i<n;i++) if(w[i]>0){
     float d=e[i]-mean,keep=w[i]>.25f?1:w[i]/.25f; centred+=w[i]/W*d*d;
-    if(grad&&uniform(p)<keep) back(c+i,(float)(w[i]/W*(d+levelWeight*mean)/Decisions/keep),1/(1+expf(-logit(&s.net,c+i))),grad,dt,a+i); } } // the survival head is left alone
+    if(grad&&uniform(p)<keep) back(c+i,(float)((w[i]/W*(d+levelWeight*mean)+pull[i])/Decisions/keep),1/(1+expf(-logit(&s.net,c+i))),grad,dt,a+i); } } // the survival head is left alone
   if(n){ regret+=ut-ub; count++; }
 }
 static void report(void){ printf("centred %.1f level %.1f regret %.2f",1000*sqrt(centred/count),1000*sqrt(level/count),1000*regret/count); centred=level=regret=count=0; }

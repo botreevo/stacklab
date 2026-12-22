@@ -323,6 +323,21 @@ make ARCH=native CFLAGS=-mprefer-vector-width=512 GENERATOR=../../turbostack-gen
 OMP_NUM_THREADS=1 build/distil c3x16/r24c16/d64 1 20000 run1-gen11900.weights student.bin
 ```
 
+## Fitted values: teaching the network its own search
+
+Searching one piece ahead adds about 1,700 points to generator run 1 at 340 pieces. Can the network learn that, and play as well without the search? **Not with a squared-error fit to the search's values.**
+
+| network, greedy, blocks 0–3 | points | change from run 1 | topped out |
+|---|---:|---:|---:|
+| run 1 | 27,158 ± 140 | | |
+| + 40 CPU-minutes on search labels, one seed | 27,006 ± 147 | −151 ± 181 | 9.7% |
+
+Every landing of a decision was labelled with the mean over the seven next pieces of the best reply, using the pruned search (`PRUNE=99,.95`). Fresh boards each step, learning rate 0.0003 falling to 2%, 18,904 steps of 64 decisions. [Races](results/fitted/search/tune-1-races.csv), [log](results/fitted/search/tune-1-log.txt).
+
+The likely reason is that the fit improves the values without improving the choices. On a small fixed set of 3,441 decisions, 27 passes cut the error between landings of the same decision from 214 to 128 points, but the points lost per decision by playing the network's choice did not fall, even on those same boards (3.7 before, 4.1 after). The gain from searching is only about 5 points a decision, and it sits in near-ties. Adding a term for the expected loss of the network's own softmax choice brought it to 1.7 on those boards and no lower on held-out games, so it needs far more boards. That comparison is running.
+
+Code: [`fitted/distil_search.c`](fitted/distil_search.c) (arm `tune`) and [`fitted/fixed_search.c`](fitted/fixed_search.c).
+
 ## Zen training and pooling
 
 | Self-play configuration | Completed seeds | Mean training time | Points/100 at 13–14 min | Final million decisions | Top-outs per final million |

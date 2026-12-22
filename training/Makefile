@@ -99,6 +99,9 @@ $(BUILD)/doom: src/doom.c FORCE | $(BUILD)
 $(BUILD)/doomboth: src/doomboth.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+$(BUILD)/regions: src/regions.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+
 $(BUILD)/brake: src/brake.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

@@ -1,0 +1,5 @@
+player,levels,method,rounds,pieces_played,pieces_per_life,low,high,rel_se
+survive-rc-bank-1,own risk,staged,40,102193961,1.526e+09,1.465e+09,1.59e+09,0.020
+survive-rc-bank-1,risk by survive-long-1,staged,40,13781128,1.647e+09,1.432e+09,1.894e+09,0.069
+survive-rc-bank-1,height,staged,40,59812533,2.465e+09,1.528e+09,3.978e+09,0.237
+survive-rc-bank-1,"height, further rounds",staged,60,113371507,1.036e+09,6.431e+08,1.669e+09,0.238

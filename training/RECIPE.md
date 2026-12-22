@@ -17,10 +17,10 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 9 | Trace | 7/8 of the correction at the next decision is passed back, up to the update's edge | none | to be tested with trace length |
 | 10 | Horizon | targets count points to the end of the clock, no discount | | already the simplest |
 | | **Fitting** | | | |
-| 11 | Passes | three shuffled passes over the 1,000 decisions, then thrown away | one pass | running (`onepass`) |
+| 11 | Passes | three shuffled passes over the 1,000 decisions, then thrown away | one pass | **earns its place**: one pass costs 3.09 ± 0.22 over two seeds, all with a right well |
 | 12 | Boards a step | 100, gradients summed | | being tuned |
 | 13 | Points loss | half the squared error, in thousands of points | | already the simplest |
-| 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **candidate to drop**: removing it costs 0.10 ± 0.18 once the well side is taken off, two more seeds running |
+| 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **stays for now, unresolved**: removing it costs 0.30 ± 0.34 over four seeds, all with a right well |
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | **tested, stays**: Adam as published costs 0.59 ± 0.11 |
 | 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
 | 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | **tested, stays**: removing it costs 1.07 ± 0.13, corrected for the well side |
@@ -111,11 +111,65 @@ This correction was chosen on 22 December at about 13:49 UTC, after these result
 - **The leak earns its place.** Plain ReLU loses clearly on both seeds. Why wasn't tested.
 - **The residual layer is a candidate to drop.** It costs less than the 0.25 cutoff, though both seeds lean the same way. The four-seed test decides.
 - **Starting again on an empty board is no longer a candidate.** The one seed that gained had also moved to a right well. Corrected, both seeds lose. Turbo8 found the same change stops collapses with 16 boards.
-- **The survival output probably makes no difference.** Without it both seeds score more, but both of those runs settled on a right well and both unchanged ones on a left. A right well alone is worth 0.91. Two more seeds are running.
+- **The survival output wasn't settled here.** Without it both seeds score more, but both of those runs settled on a right well and both unchanged ones on a left. [Four seeds with right wells throughout](#the-survival-output-again-every-run-with-a-right-well) are the better test.
 - **The slow copy stays.** Both seeds lost, and more games topped out.
 - **Adam stays as it is here**, without bias correction and with an epsilon of 1e-6. The published version changes both at once, so this doesn't say which one matters.
 - **From here on every run is steered to a right well** at 2,400 updates (`STEER=2400` in [sweep.py](tools/sweep.py)), the unchanged recipe included, and compared with steered runs. No correction is needed.
 - [Every race](results/ablations/removals-races.csv).
+
+### The survival output again, every run with a right well
+
+**Removing the survival output cost 0.30 ± 0.34 points of max over four seeds: not shown to be free, and not shown to cost anything.** All eight runs have a right well, so no correction is needed. ± on a seed is race luck only; on the mean it is the spread between the four seeds.
+
+| Seed | Without it, of max | Unchanged | Difference | Topped out | Unchanged |
+|---|---:|---:|---:|---:|---:|
+| 642556484 | 66.4% | 66.8% | −0.40 ± 0.16 | 12.9% | 11.8% |
+| 1103189712 | 66.6% | 66.6% | +0.02 ± 0.16 | 15.9% | 20.3% |
+| 3626284108 | 66.3% | 65.9% | +0.37 ± 0.16 | 12.8% | 20.1% |
+| 1285976916 | 64.9% | 66.1% | −1.19 ± 0.16 | 14.5% | 16.8% |
+| **mean** | | | **−0.30 ± 0.34** | | |
+
+- **It stays for now.** 0.30 is over the 0.25 cutoff, but only just. Without the last seed the mean would be about zero, and that is no reason to leave the seed out.
+- **Luck between seeds is much bigger than race luck.** The difference varies by 0.67 from seed to seed. If other arms vary as much, a two-seed mean has an error of about 0.5, not the 0.11 to 0.18 shown in the tables above. ReLU (1.71) and no slow copy (1.07) are still clear or likely losses. The residual layer (0.21), the empty board (0.67) and Adam as published (0.59) are not settled by two seeds.
+- Seeds 642556484 and 1103189712 without the output settled right by themselves and weren't steered. The other six were steered at 2,400 updates.
+- [Every race, controls included](results/ablations/steered-races.csv).
+
+### One pass, every run with a right well
+
+**One pass instead of three costs 3.09 ± 0.22 points of max, so three passes stay.** Seed 642556484 scores 63.9% against 66.8% (−2.87 ± 0.16 race luck), seed 1103189712 63.2% against 66.6% (−3.32 ± 0.15). ± on the mean is the spread between two seeds. It took about 5,000 seconds of training against 5,300, on a shared machine, so it saves little time. It was tried at the same number of updates and the same rate only; a higher rate might recover some of it. [Every race](results/ablations/steered-races.csv).
+
+### Predicting the spread of points still to come, for training only
+
+**No gain so far at weight 0.1 or 1, on two seeds each.** The survival output is replaced by 112 outputs that predict how the points still to come are distributed (`-DSURVIVAL=0 -DSPREAD=1 -DSPREADWEIGHT=.1f` or `1.f`). They only shape the shared layers in training, and never choose a move. Points of max, 8,192 paired greedy races a seed, blocks 0–31, every run with a right well. ± on a seed is race luck, on a mean the spread between two seeds, which is a poor guide with only two.
+
+| Weight | Seed | Score, of max | Against unchanged | Against no survival output | Topped out |
+|---|---|---:|---:|---:|---:|
+| 0.1 | 642556484 | 66.3% | −0.50 ± 0.15 | −0.11 ± 0.16 | 13.5% |
+| 0.1 | 1103189712 | 66.4% | −0.12 ± 0.16 | −0.15 ± 0.16 | 14.0% |
+| **0.1** | **mean** | | **−0.31 ± 0.19** | **−0.13** | |
+| 1 | 642556484 | 66.1% | −0.66 ± 0.15 | −0.26 ± 0.16 | 11.6% |
+| 1 | 1103189712 | 66.5% | −0.05 ± 0.16 | −0.07 ± 0.16 | 13.6% |
+| **1** | **mean** | | **−0.35 ± 0.31** | **−0.17** | |
+
+- **It isn't clearly worse either.** The no-survival test above varied by 0.67 between seeds, so two seeds can't see an effect this small. Seeds 3626284108 and 1285976916 follow at weight 1.
+- **The outputs did learn.** Played on from 64 training boards, 1,280 games a network, the results fall close to evenly over the predicted spread: 12–16% in the lowest tenth and 5–8% in the highest, where 10% would be perfect.
+- **Their pull is real at weight 1.** On the last shared layer it is 26% and 75% of the points output's, against 4% and 5% at weight 0.1. Weight 0.01 would be about 0.5%, so those runs were stopped partway, before any race.
+- [Every race](results/ablations/steered-races.csv).
+
+### Everything droppable together: the rule, written before the runs
+
+Written on 22 December at 18:53 UTC, before either arm had started. Two arms, on the four seeds of the survival test, 8,200 updates, every run steered to a right well, against the same four steered unchanged runs, 8,192 paired greedy races a seed on blocks 0–31:
+
+- **A** drops the residual layer and the survival output: `-DRESIDUAL=0 -DSURVIVAL=0`.
+- **B** also restarts on an empty board and uses Adam as published: `-DRESTART=1 -DPLAINADAM=1` as well. Those two had the worst means of the unsettled removals.
+
+The error is the spread between the four seeds. For each arm, on the mean difference from unchanged:
+
+- **Level: −0.25 or better.** The parts go.
+- **Worse: below −0.25, and more than twice its error below zero.** The parts stay.
+- **Anything else is unresolved.** Four new seeds are added to that arm and to the unchanged recipe, and the mean of all eight alone decides, at −0.25. No seeds are added after that.
+
+If both are level, B is the recipe. If only one is, that one is. Both means are reported whatever they say. With four seeds the error is likely to be about 0.3, so "level" will mean no loss was seen, not that there is none.
 
 ### The finish: a running average beats it
 

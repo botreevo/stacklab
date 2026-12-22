@@ -40,6 +40,7 @@ int main(int argc,char**argv){
    if(!RESIDUAL||LEAK!=.05f)printf(",\"residual\":%d,\"leak\":%g",RESIDUAL,(double)(LEAK));
 #endif
    if(HARD)printf(",\"hard\":%d,\"hardleft\":%d,\"hardgap\":%d,\"hardclose\":%d,\"hardrun\":%d,\"correct\":%g",HARD,HARDLEFT,HARDGAP,HARDCLOSE,HARDRUN,(double)(CORRECT));
+   if(LOOK)printf(",\"look\":%d,\"lookgap\":%g,\"lookkeep\":%d,\"lookmass\":%g,\"lookplay\":%d",LOOK,(double)(LOOKGAP),LOOKKEEP,(double)(LOOKMASS),LOOKPLAY);
    puts("}");
    return 0;
  }
@@ -87,6 +88,9 @@ int main(int argc,char**argv){
   average=s.target;
 #endif
  }
+#if LOOK // after the piece tables are made, which it reads
+ assert(getenv("PRUNER_NET")&&prunerLoad(getenv("PRUNER_NET")));
+#endif
  FILE *logfile=fopen("training.csv",resume?"a":"w");assert(logfile);
  if(!resume)fprintf(logfile,"update,seconds,points,topouts,tetrises,height_sum,empty_visits\n");
  for(int r=done+1;r<=end;r++){
@@ -102,6 +106,9 @@ int main(int argc,char**argv){
   fprintf(logfile,"%d,%.6f,%d,%lld,%d,%d,%lld\n",r,elapsed,points,train_deaths-before,quads,heights,empty_visits);
 #if HARD
   if(r%100==0){printf("hard,%d,%.4f,%.4f,%d\n",r,hard.ordinary,hard.training,hard.count);fflush(stdout);}
+#endif
+#if LOOK
+  if(r==end)printf("look,%d,%.2f,%.2f\n",r,(double)lookedAt/((end-done)*(double)N*7),(double)replyValues/lookedAt/7); // landings a piece, replies a landing and piece
 #endif
   if(r==end || r%1000==0 || r==10 || r==25 || r==50 || r==100 || r==200 || r==400 || r==800){
    assert(!fflush(logfile));

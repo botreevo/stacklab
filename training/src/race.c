@@ -273,13 +273,13 @@ int main(int argc,char **argv){
  // RACES=32-63 plays only those races of each block, so a long run can be split and resumed.
  int from=0,to=255;if(getenv("RACES"))assert(sscanf(getenv("RACES"),"%d-%d",&from,&to)==2&&from>=0&&to<256);
  long moves=0;clock_t start=clock();
- printf("block,race,points,topped,tetrises,lines,pieces\n");
+ printf("block,race,points,topped,tetrises,lines,pieces%s\n",TETRIS_ONLY?",nes":""); // nes: the usual score, when the network is paid otherwise
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
-  Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H;
+  Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;
   for(;h>0&&!b.finished;h--){
    int piece=nextPiece(&r);Board before=b;struct timespec t0,t1;
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
-   b=decide(b,piece,h<PLAN?h:PLAN);moves++;
+   b=decide(b,piece,h<PLAN?h:PLAN);moves++;nes+=(const int[]){0,40,100,300,1200}[b.linesCleared-before.linesCleared];
    if(times){
     clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t1);
     fprintf(times,"%d,%d,%d,%d,%d,%.1f,%d,",j,i,h,piece,maxHeight(&before),(t1.tv_sec-t0.tv_sec)*1e6+(t1.tv_nsec-t0.tv_nsec)*1e-3,b.score-before.score);
@@ -287,7 +287,9 @@ int main(int argc,char **argv){
     fputc('\n',times);
    }
   }
-  printf("%d,%d,%d,%d,%d,%d,%d\n",j,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-h);fflush(stdout);
+  printf("%d,%d,%d,%d,%d,%d,%d",j,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-h);
+  if(TETRIS_ONLY)printf(",%d",nes);
+  puts("");fflush(stdout);
  }
 #if ADAPTIVE
  fprintf(stderr,"%.2f %.2f %.2f looks/move at depths 1-3, ",(double)looks[0]/moves,(double)looks[1]/moves,(double)looks[2]/moves);

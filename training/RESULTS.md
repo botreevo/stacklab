@@ -544,12 +544,13 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 | Separate, 3,900 updates, log loss, no bank | 1.5M | 35.0% | 0.52M | 1.8M (1.6–2.2M) | 53M |
 | Dial network, seeds 1 / 2 | 500k | 34.8 / 35.7% | 0.59 / 0.48M | **2.1 / 1.7M** | 59 / 48M |
 | Separate, seeds 1 / 2 | 500k | 36.5 / 36.6% | 0.37 / 0.48M | 1.6 / 1.6M | 44 / 44M |
+| Separate, log loss | 500k | 40.2% | 0.25M | 1.0M (0.87–1.16M) | 25M |
 | Dial network, seeds 1 / 2 | 150k | 40.4 / 41.2% | 0.29 / 0.26M | 1.2 / 1.2M | 30 / 29M |
 
 - **Search multiplies Tetrises a life by 3 to 7,** most at the highest prices.
 - **The mean loss and bank aren't a clear win over the log loss.** At 1.5M and equal training they make 1.12 and 1.44 times as many with search, but at 30–31% against 35%, so it could be a move along the same trade-off. The log loss has one seed.
 - **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
-- **One rival near 40% has been played directly:** the [log-loss network at 500,000](#only-tetrises-score), at 1.8M (0.94–3.9M) with search from 9 deaths. Its older estimate was 1.1M, so it can't be ranked against these until it's estimated at the same settings.
+- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance, so the estimates may run low.
 - **The 3.3M given above for the log-loss network rested on 8 deaths.** With 203 it is 1.8M.
 - Each stage starts from the network trained at the price below it. [Every estimate](results/tetris-high-prices.csv).
 
@@ -663,6 +664,7 @@ One network climbs through rising prices with the mean loss and the bank ([ladde
 - **1,003 weights level off near 4,000,** whatever the price. From 20,000 to 60,000 the lifetime more than doubles but the Tetris rate halves, and seed 2 makes no more Tetrises.
 - **13,342 weights were still gaining at the highest price tried,** so 174,000 isn't their limit.
 - **Search on risky boards multiplies 13,342 weights by about 5 to 6** (three best landings judged one piece ahead when log risk is above -10; quick estimates): 508,000 and 579,000 at a price of 100,000, 917,000 and 1,096,000 at 300,000. So this size with search passes the 51,898-weight networks without it.
+- **With the same search, 4,161 weights make 249,000, 276,000 and 342,000** (seeds 1, 3, 4 at 100,000, quick), 7 to 11 times as many as without. The quick estimates take the Tetrises a piece from play without search. Playing 2M pieces both ways, the same pieces, search changed that by 1.4% at most in these seven networks ([counts](results/search-tetris-rate.csv)).
 - **Direct play agrees with the quick estimates for 13,342 weights at 300,000:** 227,603 (135,653 to 416,314, 14 deaths) and 161,903 (102,442 to 273,179, 18 deaths), at 43% and 40% of max. Real risk is 1.4 and 1.9 times what the networks predict.
 - **About 4,000 weights (4,161) falls between,** in the three seeds that learned to make Tetrises:
 
@@ -2457,22 +2459,24 @@ A likely reason: the network never settled on a side. Its lowest column is at th
 
 ### Continuing the record network at a lower rate: half way
 
-**Half way through, going on at 0.0001 beats the record player's network by 0.86 ± 0.12 points of max without search, and the same network going on at 0.0005 by 0.30 ± 0.12.** The planned main comparison is at 51,800 updates, so this is an early look. Change from the record network (68.0%), 3,000-update averages, 8,192 paired races on blocks 0–31, ± race luck:
+**The lower rate gets there sooner, not further.** Going on at 0.0001 led the same network going on at 0.0005 by 0.30 ± 0.12 points of max at 39,800 updates, but at 45,800 they are level (−0.08 ± 0.13). Both are then about 0.9 above the record player's network without search. The planned main comparison is at 51,800, so this isn't final. Change from the record network (68.0%), 3,000-update averages, 8,192 paired races on blocks 0–31, ± race luck:
 
-| Copy | 33,800 updates | 39,800 updates |
-|---|---:|---:|
-| pieces a | +0.48 ± 0.14 | +0.99 ± 0.14 |
-| pieces b | +0.61 ± 0.15 | +0.88 ± 0.14 |
-| pieces a, no survival loss | +0.57 ± 0.14 | +0.83 ± 0.14 |
-| pieces b, no survival loss | +0.52 ± 0.15 | +0.74 ± 0.15 |
-| **mean of four** | **+0.55 ± 0.12** | **+0.86 ± 0.12** |
-| control: one run at 0.0005 | | +0.56 ± 0.15 |
+| Copy | 33,800 updates | 39,800 updates | 45,800 updates |
+|---|---:|---:|---:|
+| pieces a | +0.48 ± 0.14 | +0.99 ± 0.14 | +0.96 ± 0.15 |
+| pieces b | +0.61 ± 0.15 | +0.88 ± 0.14 | +0.82 ± 0.15 |
+| pieces a, no survival loss | +0.57 ± 0.14 | +0.83 ± 0.14 | stopped |
+| pieces b, no survival loss | +0.52 ± 0.15 | +0.74 ± 0.15 | stopped |
+| **mean of the copies** | **+0.55 ± 0.12** | **+0.86 ± 0.12** | **+0.89 ± 0.13** |
+| control: one run at 0.0005 | | +0.56 ± 0.15 | +0.97 ± 0.15 |
 
-- **Most of the gain so far is from more training;** the lower rate adds about a third. The control is one run, and how much such runs vary isn't in the ±. The two copies that share its survival loss lead it by 0.38 ± 0.13.
+- **A change to the plan:** the two copies without the survival loss were stopped at 17:08, at about 43,700 updates, to free cores. So from 45,800 on, the mean is of two copies. They were 0.15 ± 0.10 behind their partners at 39,800.
+- The control is one run, and how much such runs vary isn't in the ±.
+- **The copies gained nothing from 39,800 to 45,800,** while the control went on improving.
+- The 1,000-update averages give +0.61, +0.93 and +0.84, and the control's +0.70 and +0.88.
+- [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).
 - **None of it shows with search:** −0.07 ± 0.19 at 39,800 updates, for the two copies with the survival loss (−0.06 ± 0.22 and −0.07 ± 0.21) against the record player's 74.28%. These are 2,048 paired races on blocks 0–7 at its record settings. Without search the same two copies lead by 1.06 ± 0.25 on those races, so search takes the gain away and race luck doesn't explain it. A true gain above about 0.3 with search is unlikely here. The copies top out in 4.6% of races against 3.5%, a difference of 1.1 ± 0.5. Why isn't tested. One possibility is that search already corrects the mistakes that more training removes. [Races](results/tune/continued-search-races.csv).
 - **Leaving out the survival loss doesn't help:** 0.00 ± 0.10, then −0.15 ± 0.10.
-- The 1,000-update averages give +0.61 and +0.93, and the control's gives +0.70.
-- [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).
 
 **The plan.** Written at 13:20 UTC on 22 December and changed at 13:29, both before the runs started. The change: two copies without the survival loss replace the two of seed 1717972484, because `-DSURVIVAL=0` had since gained 0.82 ± 0.11 from scratch.
 
@@ -2515,7 +2519,7 @@ Paired by race, mean of the two seeds, ± race luck:
 
 ### Why does the gain disappear with search? Are borrowed parts the limit: running
 
-Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). All of them use a pruner and a price table fitted to other networks. Written at 17:12 UTC on 22 December, before any of these races.
+Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). Each uses a pruner or a price table that wasn't fitted to it. Written at 17:12 UTC on 22 December, before any of these races.
 
 The first copy (pieces a, 39,800 updates, 3,000-update average) against the record network, blocks 0–7, 2,048 paired races a setting:
 

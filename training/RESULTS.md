@@ -288,12 +288,14 @@ The three by risk agree. The first height set came out about 2 standard errors h
 
 Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
 
-| Player | Estimated life, pieces | 95% interval |
-|---|---:|---:|
-| `rc-short-2000` | 12.6M | 11.4–14.0M |
-| `rc-short-2800` | 18.1M | 16.9–19.3M |
-| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M |
-| `rc-3900-2` | 55M | 49–62M |
+| Player | Estimated life, pieces | 95% interval | Direct life | Deaths, expected and seen |
+|---|---:|---:|---:|---:|
+| `rc-short-2000` | 12.6M | 11.4–14.0M | 20.0M (8.6–61.6M) | 7.9, 5 |
+| `rc-short-2800` | 18.1M | 16.9–19.3M | 25.0M (9.8–91.8M) | 5.5, 4 |
+| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M | running | |
+| `rc-3900-2` | 55M | 49–62M | running | |
+
+The short pair's [direct play](results/survival-rc-short.csv), 100 million pieces each, came after the estimates: 9 deaths where 13.4 were expected (p = 0.14). That agrees, but so few deaths would also allow lives twice as long.
 
 The two rc-3900 players aren't blind: earlier `raredeaths.py` estimates, 58 and 64 million, had been seen.
 
@@ -347,8 +349,17 @@ Choosing one: ten candidates, by the quick estimate, on a seed and rule fixed be
 | Averaged over 3,000 | 0.93 (0.64–1.35) | 1.04 (0.72–1.51) |
 | After only 3,900 updates | 0.064 | 0.058 |
 
-- All ten overlap, so none is a proven best. The estimate itself hasn't been checked against direct play at lives this long.
+- All ten overlap, so none is a proven best. The estimate was checked on this shape at shorter lives only (below).
 - Size and time both matter: 58–64 million after 3,900 updates and about a billion after 15,800, where the small networks stay near 14 million however long they train.
+
+**The quick estimate holds up on this shape, at lives of 10 to 25 million.** Two networks trained briefly so that their deaths could be counted, 100 million fresh pieces each, greedy. The estimates were fixed first. [Data](results/survival-rc-short.csv).
+
+| Updates | Estimated life | Deaths expected | Deaths seen | Life played (95%) |
+|---:|---:|---:|---:|---:|
+| 2,000 | 12.4M (10.1–15.2M) | 8.1 | 5 | 20.0M (8.6–61.6M) |
+| 2,800 | 22.3M (18.7–26.7M) | 4.5 | 4 | 25.0M (9.8–91.8M) |
+
+Nine deaths against 12.5 expected is an ordinary result (p = 0.2). It rules out an estimate that is wrong by several times, not one that is off by half.
 
 **Three attempts to beat it, none clearly better.** Same starting states at 12,000 updates, same bank, both seeds, one new seed for every estimate. A clear win was defined beforehand: both seeds improve and the pooled ranges don't overlap. Life is in billions of pieces, by the quick estimate. [Data](results/survival-rc-recipes.csv), [calibration](results/survival-rc-calibration.csv).
 
@@ -2459,6 +2470,7 @@ A likely reason: the network never settled on a side. Its lowest column is at th
 | control: one run at 0.0005 | | +0.56 ± 0.15 |
 
 - **Most of the gain so far is from more training;** the lower rate adds about a third. The control is one run, and how much such runs vary isn't in the ±. The two copies that share its survival loss lead it by 0.38 ± 0.13.
+- **None of it shows with search:** −0.07 ± 0.19 at 39,800 updates, for the two copies with the survival loss (−0.06 ± 0.22 and −0.07 ± 0.21) against the record player's 74.28%. These are 2,048 paired races on blocks 0–7 at its record settings. Without search the same two copies lead by 1.06 ± 0.25 on those races, so search takes the gain away and race luck doesn't explain it. A true gain above about 0.3 with search is unlikely here. The copies top out in 4.6% of races against 3.5%, a difference of 1.1 ± 0.5. Why isn't tested. One possibility is that search already corrects the mistakes that more training removes. [Races](results/tune/continued-search-races.csv).
 - **Leaving out the survival loss doesn't help:** 0.00 ± 0.10, then −0.15 ± 0.10.
 - The 1,000-update averages give +0.61 and +0.93, and the control's gives +0.70.
 - [Scores](results/tune/continued.csv), [every race](results/tune/continued-races.csv).
@@ -2501,6 +2513,20 @@ Paired by race, mean of the two seeds, ± race luck:
 - Development races only. Updates took 0.63 s on average over the 54,000, and machine speeds vary, so compare updates rather than hours with other runs.
 
 [Scores](results/averages/summary.csv), [races](results/averages/races.csv).
+
+### Why does the gain disappear with search? Are borrowed parts the limit: running
+
+Three improved networks lead the record player by about 1 point of max without search and by nothing measurable with it: the 5x networks, the 54,000-update network, and [the copies above](#continuing-the-record-network-at-a-lower-rate-half-way). All of them use a pruner and a price table fitted to other networks. Written at 17:12 UTC on 22 December, before any of these races.
+
+The first copy (pieces a, 39,800 updates, 3,000-update average) against the record network, blocks 0–7, 2,048 paired races a setting:
+
+1. Best 3, one piece ahead, no pruner and no table (`SEARCH=3 REPLIES=0`). The second copy plays this too.
+2. The record setting with a table refitted to each network (`tools/adaptive.py`, `tools/adaptive3.py`), price .001 for both.
+3. Best 3, two pieces ahead with the best reply, no pruner and no table (`SEARCH=3 REPLIES=1`).
+
+**Readout:** the lead at each setting minus the lead at the record setting, paired by race. Borrowed parts are the likely limit if the lead comes back in 2 or 3 by more than twice its error. If it is gone in 1 or 3 as well, they aren't, since those settings borrow nothing. Setting 1 also searches less, so a lead there alone says nothing about parts.
+
+**Pruner, checked first:** on 60,000 held-out boards from each network's own games it loses 4.92% of the record network's best replies and 4.93% of the copy's. So it suits both equally well.
 
 ### A rate that falls from the start
 

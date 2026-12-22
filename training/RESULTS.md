@@ -172,6 +172,45 @@ All 14 greedy deaths above, from the 200 boards kept before each ([doom.c](src/d
 
 **A faster measure.** [`tools/raredeaths.py`](tools/raredeaths.py) replays risky moments many times over. In about a minute it gives 12.8M (11.0M–14.9M) for seed 1 and 14.1M (12.0M–16.4M) for seed 2, greedy, in line with the table. [Data](results/survival-raredeaths.csv).
 
+### Lifetimes from regions of boards
+
+Andrew's idea: divide boards into regions such as heights, measure how a player moves between them, and work out its life from that. **It recovers known lives from about 1.8 million pieces a player, if play restarts from boards as they first reach a region. Restarting from any board of that region, the plain Markov version, makes lives 7 to 24 times too short.**
+
+Sixteen greedy players that live 170,000 to 14 million pieces, six of them small networks from the [self-adjusting price](#a-price-on-dying-that-finds-its-own-level) runs. A stretch of ordinary play finds boards entering the first region, which at most 1.5% of boards reach. From those, many short plays on fresh pieces show how often it gets worse before it gets better, and so on up. Eight separate rounds give the error. The estimates were [committed](results/regions/estimates.csv) before the direct lives were opened, except for `survive-1` and `survive-long-1`, whose direct lives were already known. [Every comparison](results/regions/against-direct.csv).
+
+| Plays start from | Estimate over direct life, average | Misfit (16 expected) | Typical error, one player | Pieces |
+|---|---:|---:|---:|---:|
+| boards first reaching a level of predicted risk | 0.95 | 17 | 8% | 1.8M |
+| boards first reaching a height | 1.08 | 21 | 25% | 1.7M |
+| any board at that risk | 0.14 | 2,286 | | 2.3M |
+| any board at that height | 0.04 | 1,832 | | 2.5M |
+
+| Player | Direct life | By risk | By height | Any board at that height |
+|---|---:|---:|---:|---:|
+| `tetris-15000-1` | 171,000 (150,000–195,000) | 143,000 | 162,000 | 25,000 |
+| `tetris-log-s1-150000` | 645,000 (503,000–841,000) | 666,000 | 873,000 | 52,000 |
+| `tetris-mean-bank16-150000-1` | 2.9M (2.1M–4.1M) | 2.6M | 3.3M | 83,000 |
+| `survive-long-1` | 14.3M (6.9M–35.5M) | 14.1M | 20.2M | 155,000 |
+
+- **Why any board won't do:** a doomed game lingers at a height, so most boards there are about to die. The error multiplies at every level. Dividing more finely, by risk and height together, doesn't help.
+- **Regions add nothing of their own.** If each board counts as often as ordinary play would meet it, every division gives back the staged estimate, even height alone. In the same way, a chain fitted to ordinary play that contains the deaths gives pieces over deaths, and one without deaths says forever. What matters is which boards the plays start from.
+- **Height is enough to be right, but not to be cheap.** It needs about 10 times the play for the same error. Rows stop at 15 and nearly every visit there survives, so the last step is still a rare one, while risk goes on dividing it.
+- **Direct play needs about 170 deaths for an 8% error:** 100 million pieces for a life of 600,000.
+- **Predicting ordinary climbs, height does well.** The chance of reaching the height that 0.1% of boards reach, within 1,000 pieces of a usual board, is 60% against a real 54%, 63% against 65%, 48% against 46% and 49% against 49% for four players. Learned from half of the play, tested on the other. Bands of predicted risk overstate the same kind of chance by 1.1 to 1.6 times. [Data](results/regions/many-pieces-later.csv).
+
+**[`tools/raredeaths.py`](tools/raredeaths.py) is already this method,** staged by predicted risk in three steps, and stays the tool to use. Smaller steps are no better for the same play: on `tetris-15000-1` seven repeats of it spread by 5% at 3.3 million pieces each, and one round of this by 25% at 184,000, which is 6% at 3.3 million. Its own intervals are honest there ([repeats](results/regions/raredeaths-repeats.csv)), and on the 13 players both have judged it is 1.02 times the direct life on average, with a misfit of 8 where 13 is expected. So the one player it put 40% too high is within luck. The 32 further rounds behind that comparison, played after the direct life was known, give 171,000 (156,000–187,000).
+
+**Written down in advance:** the larger survivor `survive-rc-bank-1`, greedy, lives 1.76 billion pieces (1.39–2.23 billion), from 3 million pieces of play. A billion pieces of direct play should then show no deaths 57% of the time.
+
+Programs: [`regions.c`](src/regions.c), [`regions.py`](tools/regions.py), [`regions_check.py`](tools/regions_check.py).
+
+```sh
+F="ARCH=native WIDTH=32 CAP=1 BUILD=build-regions"
+make $F CFLAGS="-DSTART=-10 -DLONG_CYCLE=1 -DBOTH=1 -DTETRIS_ONLY=1" build-regions/regions
+mkdir -p d; for r in 1 2 3 4 5 6 7 8; do PRICE=1.8e7 build-regions/regions split models/tetris-15000-1.bin $r 100000 600 risk d/tetris-15000.risk.$r.trace > d/tetris-15000.risk.$r.csv; done
+python3 tools/regions.py life d estimates.csv
+```
+
 ### Training on the player's own risky boards
 
 Andrew's idea: dying matters a lot and happens rarely, so train on the boards where it happens. **It fixes much of the network's misjudged risk, but no gain in lifetime shows.**

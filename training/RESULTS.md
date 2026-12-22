@@ -1324,6 +1324,30 @@ Races from empty, the same pieces for every player: blocks 0–1 at 1,000 pieces
 - **A fault in the pruned searches of Zen networks, fixed on 22 December.** While a race had more pieces left than the network plans ahead, `race.c` told the pruner that one line was left, so it kept far too many replies. The three Zen players' adaptive races at 10,000 pieces are replayed here with the fix. They value about 130 networks a move instead of about 500, taking about a third of the time, and score no differently: +0.6 ± 0.9 on average over the 256 races of block 0. The faulty ones are in [`superseded`](results/superseded/long-races-one-line-left.csv). The student's adaptive races at 1,000 pieces are replayed too: 72.7% against 72.0%, level with the generator (−0.0 ± 0.5). Rows marked ‡ still have the fault. The generator, greedy play, unpruned search and races no longer than the plan never had it. `tests/planned.c` guards against it.
 - 256 races leave about ±1.7 points on any difference at 10,000 pieces.
 
+### From random weights to horizon 500
+
+**A network trained from random weights reaches the level of the best confirmed 10,000-piece player when its training is continued at horizon 500, and it is about a point better at 340 and 1,000 pieces.** The [54,000-update run](#the-gain-from-longer-training-shrinks-as-search-looks-further) of seed 2469936583 went on for 18,000 updates at rate 0.0001 with `CAP=500 CLOCK=340`, the streams' clocks spread over 1–500. Two copies, on different pieces. The network scored is the average over the last 3,000 updates, fixed beforehand, and both copies are shown. Adaptive search two ahead at .01, % of max, development blocks: 0–7 at 340 pieces (2,048 races), 0–3 at 1,000 (1,024), 0–1 at 10,000 (512).
+
+| Player | Plans ahead | 340 pieces | 1,000 pieces | 10,000 pieces | Topped out in 10,000 |
+|---|---:|---:|---:|---:|---:|
+| Copy 1 | 500 | 73.46 ± 0.18 | 74.03 ± 0.23 | 67.85 ± 0.81 | 21.1% |
+| Copy 2 | 500 | 73.73 ± 0.19 | 73.44 ± 0.27 | 67.89 ± 0.81 | 20.7% |
+| Where they started, 54,000 updates (3,000-update average) | 340 | 73.74 ± 0.18 | 73.92 ± 0.27 | 64.71 ± 0.96 | 30.5% |
+| Student continued at horizon 500, seed 2 ([confirmed](#10000-pieces-confirmed)) | 500 | 72.55 ± 0.19 | 72.72 ± 0.23 | 67.49 ± 0.75 | 19.9% |
+
+| Mean of the two copies, paired | 340 | 1,000 | 10,000 |
+|---|---:|---:|---:|
+| against their start | −0.15 ± 0.18 | −0.19 ± 0.29 | **+3.16 ± 1.08** |
+| against the student at horizon 500 | **+1.04 ± 0.19** | **+1.01 ± 0.25** | +0.38 ± 0.90 |
+
+- **One network does well at all three lengths.** With search, planning to 500 costs little or nothing at 340 pieces.
+- **The gain at 10,000 is from staying alive:** the copies top out in 21% of races against 30.5%.
+- **The start isn't a control.** It had 18,000 fewer updates. Continuing at horizon 340 instead wasn't raced, but in earlier runs, scored without search, it [made 10,000-piece races worse or left them the same](#horizon-500-for-long-play).
+- Some of the lead over the student may be the side of the well: these keep a right well and the student a left one. The student also has its own pruner and table.
+- ± covers race luck only. The two copies share their first 54,000 updates, so this is one seed from random weights, and development blocks only.
+
+[Every race](results/horizon-500-from-scratch.csv). Networks: [copy 1](models/onephase-2469936583-h500-72000-copy1-avg3000.bin), [copy 2](models/onephase-2469936583-h500-72000-copy2-avg3000.bin), with `models/pruner/five-642556484-8200-medium.net` and `models/adaptive/run1-two-ahead.txt`.
+
 **How the generator is shown a long race.** It was trained on 130-line games and spends lines as a limited resource. Holding its input at 130 until the end approaches makes clearing a line look free, and it burns them: 55.4% over 1,000 pieces on block 2, against 65.2% when the offset is set once a move from the board in play, so that each line cleared still costs one. The level shown makes no measurable difference from 70 to 130 lines (blocks 2–5). `race.c` does this for any race over 340 pieces.
 
 [Every race](results/long-races.csv) and [share alive over the race](results/long-races-survival.csv).

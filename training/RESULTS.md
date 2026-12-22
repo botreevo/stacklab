@@ -149,6 +149,25 @@ All 14 greedy deaths above, from the 200 boards kept before each ([doom.c](src/d
 
 **A faster measure.** [`tools/raredeaths.py`](tools/raredeaths.py) replays risky moments many times over. In about a minute it gives 12.8M (11.0M–14.9M) for seed 1 and 14.1M (12.0M–16.4M) for seed 2, greedy, in line with the table. [Data](results/survival-raredeaths.csv).
 
+### Training on the player's own risky boards
+
+Andrew's idea: dying matters a lot and happens rarely, so train on the boards where it happens. **It fixes much of the network's misjudged risk, but no gain in lifetime shows.**
+
+**The boards were missing.** Today's trainer finds danger with spells of random landings. On 200 boards it learns from, real risk matches the prediction (0.102 against 0.093; risk is the average of 0.99^pieces until death). On the player's own boards before a death, real risk is higher than predicted: 1.4 times within 10 pieces, 2.2 at 11–25, 2.0 at 26–60 and 3.5 at 61–200, from 19–40 boards each. Boards picked because a death followed lean towards ones the network misjudges.
+
+**Three trainers**, small bands, 2 seeds, from the same states at 75% of the long runs, 16,000 updates at equal time (15,000 for the adversary's). In two of them 16 of the 64 games start from a bank of risky boards, sorted by distance from death and refreshed during training, and go on with ordinary random pieces. The boards come from the player's own near-deaths, or from play where 20% of the pieces are the worst of the seven. Lifetimes are estimates from `tools/raredeaths.py`, in millions of pieces, about ±15% greedy and ±30% with search. [Data](results/survival-banks.csv), [calibration](results/survival-banks-calibration.csv).
+
+| Trainer | Greedy, seeds 1 and 2 | With search | Real over predicted risk near death | In ordinary play, roughly |
+|---|---:|---:|---:|---:|
+| Baseline | 15.5, 11.8 | 304, 197 | 1.34, 1.74 | 16, 28 |
+| Own near-deaths | 13.0, 15.6 | 276, 324 | 1.06, 1.20 | 3, 3 |
+| Adversary's boards | 14.0, 14.2 | 276, 324 | 1.12, 1.27 | 4.5, 4.5 |
+
+- Search here looks one piece ahead at the 3 safest landings on roughly the riskiest 1% of moves. It multiplies every network's lifetime by about 17 to 23.
+- With search, both banks average about 1.2 times the baseline, but the seeds disagree. That isn't a clear gain.
+- Near-death boards in the last test were in no bank. Ordinary play compares the average prediction over 1M pieces with the estimated death rate.
+- A survivor only needs its landings in the right order, which may be why better-sized risks don't help it. A player that trades risk against points uses the size too, so the bank may still help there. Not tested.
+
 ### Adding points back
 
 A points network (`points-500`, the CAP 500 network with the most points per piece in continuous play) picks the move, but only among landings whose risk is within a factor of the safest one, as judged by `survive-2` ([brake.c](src/brake.c)). First look: 2.4 million pieces a row, or until 50 deaths in each of four streams. These streams include those used to pick `survive-2`. [Data](results/brake.csv).

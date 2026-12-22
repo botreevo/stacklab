@@ -159,6 +159,9 @@ ifdef GENERATOR
 else
 	$(CC) $(FLAGS) $< -lm -o $@
 endif
+$(BUILD)/trueworth: src/trueworth.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) -DREPLIES=3 $< -lm -o $@
+
 $(BUILD)/prunescreen: src/prunescreen.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

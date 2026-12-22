@@ -757,7 +757,7 @@ A network that scores every placement of all seven pieces in one pass over a boa
 
 **Training:** 2.7 million boards that a one- or two-piece search would meet in run 1's own races, with every reply valued by run 1. Cross-entropy against softmax(−regret/40), 15 minutes on one core, one seed. [The network](models/pruner/run1-medium.net) is specific to run 1.
 
-**Check pruned against unpruned before using it with another network.** Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,240 ± 198 points with best 3 to 80%, over 512 paired races, and still 444 ± 184 to 95%. The other seed of that shape loses nothing measurable (+8 ± 170 to 80%).
+**Check it before using it with another network.** `prunescreen` shows trouble in a minute, without races: on held-out boards of a network with [five times the arithmetic](#five-times-the-arithmetic-from-random-weights), this shape of pruner fitted to today's network loses the best reply 22% of the time at 80%, against 5% for one fitted to its own values. In races the borrowed one costs that network 1,268 ± 193 points and its own 174 ± 163 (best 3, 512 races). Of five others checked, it cost four nothing measurable, but one [network with an extra convolution](#an-extra-convolution-from-random-weights) (seed 3791790949) loses 1,240 ± 198 points with best 3 to 80%, over 512 paired races, and still 444 ± 184 to 95%. The other seed of that shape loses nothing measurable (+8 ± 170 to 80%).
 
 **Screen**, on 35,178 boards from games not used in training, 12,032 of whose best replies are Tetrises. Regret is the value lost, in points, by the best reply kept.
 
@@ -804,6 +804,30 @@ build-prune/prunescreen pruner.net held-out.bin
 make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DSEARCH=3" BUILD=build-prune build-prune/race
 PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-gen11900.weights > races.csv
 ```
+
+## Is the student wrong about the boards search asks for?
+
+**Not in any way found here.** Andrew noticed that endless survivors never practise on the boards that kill them. At 340 pieces the networks learn from greedy play, but the best player uses them inside a search, so it could be asking about boards they never learned. 9,482 boards from 628 games were each played on, with fresh pieces, twice by the searching player (the student, adaptive 0.002, two ahead) and four times by the greedy one.
+
+Average result minus the student's value, ± clustered by game:
+
+| boards | played on by | under 20 pieces left | 20–59 | 60–159 | 160 or more |
+|---|---|---:|---:|---:|---:|
+| the greedy player's own | greedy | +29 ± 32 | +80 ± 35 | +26 ± 40 | −95 ± 52 |
+| the searching player's own | greedy | +70 ± 30 | +15 ± 33 | +79 ± 37 | +16 ± 51 |
+| best replies its search relied on | greedy | +19 ± 33 | +84 ± 34 | −20 ± 42 | −96 ± 57 |
+| any board its search valued | greedy | +40 ± 34 | +71 ± 37 | +22 ± 41 | −13 ± 56 |
+| the greedy player's own | searching | +133 ± 41 | +259 ± 52 | +754 ± 49 | +1,755 ± 61 |
+| the searching player's own | searching | +141 ± 40 | +410 ± 46 | +725 ± 48 | +1,775 ± 60 |
+| best replies its search relied on | searching | −28 ± 47 | +331 ± 51 | +739 ± 54 | +1,848 ± 59 |
+| any board its search valued | searching | +69 ± 41 | +374 ± 50 | +755 ± 52 | +1,759 ± 67 |
+
+- **It predicts greedy play, and does so to within about 100 points on boards search visits** as well as on its own.
+- **The searching player beats every prediction, by about the same amount for all boards with the same pieces left.** A shift like that can't change a choice. No trend with stack height was found either, where the groups are large enough to tell (within about 100 points from 5 to 13 rows).
+- **One possible exception, near the end.** With under 20 pieces left, the best replies come out 146 ± 62 worse for the searching player than the greedy player's boards do. That's one of twelve such comparisons, and greedy play from the same boards shows −9 ± 46.
+- **What it can't see.** Errors that vary from board to board could still have a spread of up to about 340 points on search's boards (95% limit), because one game's luck is about 1,800. Choices can turn on tens of points. A correction by height, holes, pieces left and value, learned on some games and tested on others, didn't clearly help (squared error down 29,000 ± 38,000 of about 3.1 million).
+
+[Every board](results/value-check-student.csv). `make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 build/trueworth`, run it like the adaptive player with a seed, seconds and a network, then `tools/trueworth.py samples.csv`.
 
 ## Adaptive search: one effort dial
 

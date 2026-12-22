@@ -671,7 +671,37 @@ Members: S is `student-selfplay-14596`, S2 `student-selfplay-seed2-21148`, A and
 
 [Table](models/adaptive/student-three-ahead.txt), [every race](results/student-three-ahead-races.csv).
 
-## How much is left to gain at 340 pieces, pilot
+## How much is left to gain at 340 pieces
+
+**Perfect choices, one move at a time, would add about 2.5 to 3% of the maximum score to the record player's 73.8%, so about 76 to 77%.** The 90% range is 1.9 to 3.3 when played on for 30 pieces and 1.8 to 4.4 for 100. **A measured part, not an estimate: +0.85 ± 0.21,** from choosing by the playouts themselves. Only about 0.5% is in the last 60 pieces; the rest is spread evenly over the race.
+
+Positions come from the record player's own races. Its choice is compared with up to three rivals within 75 points, each played on with the same pieces by the student's cheaper two-ahead search. The method is [the pilot's](#how-much-is-left-to-gain-pilot), with 192 playouts a landing instead of 64 and up to 100 pieces instead of 30. 1,366 positions, 145 races; 43% have a rival.
+
+| pieces played on | typical error in the search's gaps | gain from choosing by playouts, measured | gain from perfect choices, estimated |
+|---|---:|---:|---:|
+| 3 | 21 points | +0.42 ± 0.10% of max | 0.7% (0.5 to 0.9) |
+| 10 | 33 points | +0.85 ± 0.21% | 1.9% (1.4 to 2.6) |
+| 30 | 37 points | +0.72 ± 0.28% | 2.6% (1.9 to 3.3) |
+| 100 | 40 points | +0.77 ± 0.51% | 3.1% (1.8 to 4.4) |
+
+The last 60 pieces alone, 1,600 positions from 335 races, 256 playouts a landing. Here % of max counts only those 60 moves, and 100 pieces is to the end of the race:
+
+| pieces played on | gain from choosing by playouts, measured | gain from perfect choices, estimated |
+|---|---:|---:|
+| 3 | +0.13 ± 0.03% of max | 0.23% (0.18 to 0.28) |
+| 10 | +0.26 ± 0.04% | 0.44% (0.37 to 0.51) |
+| 30 | +0.22 ± 0.04% | 0.45% (0.37 to 0.51) |
+| 100 | +0.24 ± 0.04% | 0.47% (0.39 to 0.56) |
+
+- **The search looks three pieces ahead, and most of what it misses shows up between 3 and 30.** Beyond that the error grows little, if at all. Closing the gap needs a network whose values already hold what happens over those 30 pieces, or far deeper search.
+- **Endings: real, small and settled.** Half of what there is can be found by playouts, and nothing more appears after 10 pieces. That is 3.2 points a move, against 3.1 to 3.7 averaged over the whole race, so the pilot's hint that endings matter most was noise.
+- **"Measured" chooses with 7/8 of the playouts and scores on the other 1/8.** It's a lower limit on what perfect choices would give, since the playouts are still noisy.
+- **Neither figure is a hard ceiling.** Each counts one changed move, then the same play as before. Better play throughout could reach boards this player never sees. Rivals more than 75 points behind are left out, and the playouts are by a weaker player than the one being judged.
+- The run comes in pieces of 100 positions. Four were cut short by a time limit and four more were still going when this was worked out, so it covers 1,366 of 2,400 planned. No position was left out for its result.
+
+[Whole races](results/headroom-whole.csv), [last 60 pieces](results/headroom-last60.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
+
+### How much is left to gain, pilot
 
 **Better choices, one move at a time, look worth about 1 to 2.5% of the maximum score, so the record's 73.8% might reach about 76%.** That is an estimate with wide errors. It isn't a hard ceiling, for the reasons below.
 
@@ -690,7 +720,7 @@ At 2,400 positions from 245 races by the record player, its choice was compared 
 - **The last 60 pieces matter most:** about 6 points a move there against 1 to 2 earlier, at 30 pieces. This split is rough.
 - It counts changing one move and then playing as before. Playing better throughout could be worth more, and boards the player never reaches aren't counted. Rivals more than 75 points behind are left out.
 
-[Every position](results/headroom.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
+[Every position](results/headroom-pilot.csv), [`src/headroom.c`](src/headroom.c), [`tools/headroom.py`](tools/headroom.py).
 
 ## Fitting to frozen sets of decisions, pilot
 

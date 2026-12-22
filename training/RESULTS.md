@@ -3031,6 +3031,7 @@ Where longer training changed the choice without search, the record network's ow
   | ordinary training, against the start | +0.52 ± 0.15, +0.75 ± 0.15 | +0.17 ± 0.09, −0.04 ± 0.10 |
 
   The networks that played by search lose 0.67 ± 0.10 in races, and the judge has them 0.11 ± 0.10 ahead. They top out in 15.3% of races against 12.5% and 13.0%. Two possible reasons, not separated: the judge looks only three pieces ahead, so it can favour whatever agrees with a short search; and its boards come from the record network's games, so it never sees the boards these networks lead themselves into. [Judgements](results/agree/judged-self-search.txt.gz).
+- **At 12,000 updates it missed most of the same loss again.** This time its marks were saved before any race score was seen. Without search, both sets of pieces together, 3,000-update averages: networks taught by targets one piece deeper are −0.29 ± 0.10 in races and −0.12 ± 0.07 by the judge; those that also play by that search are −0.67 ± 0.10 and −0.10 ± 0.08. Every sign is right this time, but it puts the two ways level where races have them 0.38 apart. [Judgements](results/agree/judged-self-search-39800.txt.gz).
 - So neither a good nor a bad mark from it settles anything about a new recipe: race those, with search. It's still useful for asking where two networks differ. [Every player](results/agree/known-players.csv).
 
 ### Targets that reach further don't help with search

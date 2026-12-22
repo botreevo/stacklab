@@ -525,6 +525,8 @@ Races from empty: 512 of 1,000 pieces (blocks 0–1) and 256 of 10,000 (block 0)
 | Student, greedy | 10,000 | 616,190 ± 18,264 | 61.6 | 84.0 | 53.5% | 66 |  |
 | Student, best 3, one ahead | 10,000 | 731,467 ± 17,213 | 73.1 | 88.7 | 35.5% | 39 |  |
 | Student, adaptive | 10,000 | 749,592 ± 17,694 | 75.0 | 89.8 | 30.5% | 33 |  |
+| Student continued at horizon 500, seed 1, adaptive | 10,000 | 797,766 ± 12,835 | 79.8 | 88.4 | 27.0% | 25 |  |
+| Student continued at horizon 500, seed 2, adaptive | 10,000 | 801,441 ± 13,338 | 80.1 | 88.3 | 21.9% | 19 |  |
 | Zen, greedy | 10,000 | 445,820 ± 17,451 | 44.6 | 74.4 | 77.7% | 118 | 34 |
 | Zen, best 3, one ahead | 10,000 | 722,934 ± 13,369 | 72.3 | 82.0 | 34.4% | 27 | 698 |
 
@@ -532,6 +534,7 @@ Races from empty: 512 of 1,000 pieces (blocks 0–1) and 256 of 10,000 (block 0)
 - **Search with the generator:** best 3 over greedy is +161,763 ± 23,954 at 10,000 pieces. Two pieces ahead over one is not settled there (+28,742 ± 22,621), though it is ahead at 1,000 (+1,321 ± 676), as is the adaptive dial (+1,484 ± 665).
 - **Generator against Zen, both with best 3:** +4,497 ± 545 at 1,000 pieces, but +8,707 ± 20,367 at 10,000, a tie. Zen scores less per piece and dies less often. Its search is unpruned, so it has five times the time a move.
 - **The student keeps no clear lead in long races.** Over the generator it is +1,435 ± 787 greedy, +484 ± 701 with the best 3 and −898 ± 733 adaptive at 1,000 pieces, then +46,312 ± 24,334, −174 ± 23,380 and −7,199 ± 22,570 at 10,000. It plans at most 340 pieces ahead. Its times are blank because it ran on a slower machine.
+- **The two [horizon-500 students](#horizon-500-for-long-play) score highest over 10,000 pieces.** Both use the horizon-340 student's pruner and search table, and plan 500 ahead. The mean of the two is +50,012 ± 20,367 over the student, +42,813 ± 18,217 over the generator's adaptive search and +39,221 ± 19,069 over its 3/2. Each lead is a little over two standard errors, on the same 256 games, so they want confirming on fresh ones. They score about 1.5% less a piece and die less often. The pruner has no measurable bias: best 3 pruned is +635 ± 583 and −810 ± 519 against unpruned, over 512 races of 1,000 pieces.
 - 256 races leave about ±20,000 on any difference at 10,000 pieces. Separating the best players needs several times more.
 
 **How the generator is shown a long race.** It was trained on 130-line games and spends lines as a limited resource. Holding its input at 130 until the end approaches makes clearing a line look free, and it burns them: 66,452 points over 1,000 pieces on block 2, against 78,205 when the offset is set once a move from the board in play, so that each line cleared still costs one. The level shown makes no measurable difference from 70 to 130 lines (blocks 2–5). `race.c` does this for any race over 340 pieces.
@@ -1219,13 +1222,16 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 | 340 | 2 | 21,148 | 27,473 | −50 ± 173 | 625,138 | +8,948 ± 24,840 | 57% |
 | 500 | 1 | 20,596 | 27,098 | −425 ± 180 | 679,808 | +63,618 ± 23,071 | 45% |
 | 500 | 1 | 26,596 | 27,334 | −190 ± 184 | 641,151 | +24,961 ± 24,971 | 54% |
+| 500 | 1 | 32,596 | 27,256 | −268 ± 167 | 676,520 | +60,330 ± 23,541 | 45% |
 | 500 | 2 | 20,596 | 27,264 | −259 ± 169 | 664,326 | +48,136 ± 25,153 | 40% |
 
-- **The averages at 10,000 pieces are 661,762 and 591,506, a gap of 70,255 ± 12,297.** All three horizon-500 copies score above all five horizon-340 copies.
+- **The averages at 10,000 pieces are 665,451 and 591,506, a gap of 73,945 ± 10,949.** All four horizon-500 copies score above all five horizon-340 copies.
 - **Don't plan further ahead than a network was trained for.** An earlier version of this table had the horizon-340 copies planning 500. That cost four of the five 49,000 to 167,000 points, and made the gap look like 177,000. The first seed's 14,596 copy lost least (17,000 ± 24,000). Those races are in the file too, marked by `planning_horizon`.
 - Part of the gap may be the start: both horizon-500 seeds began from the training state behind the first row. They improved on it by 25,000 to 64,000, where the same run continued at horizon 340 fell by 57,000 to 74,000.
-- At 340 pieces they average 186 below the horizon-340 copies, so horizon 340 remains the choice for those races.
+- At 340 pieces they average 181 below the horizon-340 copies, so horizon 340 remains the choice for those races.
+- The first seed's three copies show no trend, so more training past 20,596 updates isn't helping it.
 - Over 1,000 pieces no horizon-500 copy is clearly different from the reference.
+- **With adaptive search they are also our best players over 10,000 pieces:** see [long races](#long-races-1000-and-10000-pieces).
 
 ### Rows and columns from random weights in one phase
 

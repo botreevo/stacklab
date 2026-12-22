@@ -121,6 +121,23 @@ FIRST=101 SEEDS=20 python3 tools/lifetimes.py out.csv 5000000 1000 15 net=model-
 python3 tools/lifetimes.py out.csv 600000 50 15 braked=brake:models/points-500.bin:models/survive-2.bin:1.5:-inf
 ```
 
+## Search on the one-phase from-scratch networks
+
+**Two hours of training on one core, then search, reaches about 29,500 points.** That is about 110 below the generator network, which trained for about 22 core-hours, and about 430 below the student, all with the same adaptive search.
+
+Both seeds of the [one-phase row-and-column recipe](#rows-and-columns-from-random-weights-in-one-phase), after about 2.2 hours including decay: [642556484](models/onephase-642556484-16000.bin) and [1103189712](models/onephase-1103189712-16200.bin). Neither was selected. 1,024 races of 340 pieces each on development blocks 4–7, with run 1's pruner and search table.
+
+| search | seed 642556484 | seed 1103189712 | generator, run 1 | student | seeds over generator |
+|---|---:|---:|---:|---:|---:|
+| greedy | 27,122 ± 128 | 26,868 ± 134 | 27,031 ± 136 | 27,570 ± 133 | +90 ± 164, −164 ± 171 |
+| best 3 | 28,969 ± 105 | 28,737 ± 128 | 28,824 ± 118 | 29,052 ± 133 | +145 ± 136, −87 ± 152 |
+| adaptive, 0.004 | 29,511 ± 105 | 29,494 ± 114 | 29,615 ± 109 | 29,933 ± 105 | −104 ± 125, −121 ± 125 |
+| 5/3 | 29,531 ± 104 | 29,393 ± 120 | 29,622 ± 111 | 29,952 ± 104 | −91 ± 123, −230 ± 129 |
+
+- **None of the eight differences from the generator is clear,** though all four with search two ahead are negative.
+- **The borrowed pruner costs nothing measurable:** best 3 pruned is −69 ± 96 and −41 ± 114 against unpruned. No refit is needed.
+- They haven't been run on the reserved blocks, so they are not on the frontier list. [Every race](results/onephase-search.csv).
+
 ## Training horizon with seven-piece targets: 100 against 500
 
 **Training to plan 500 pieces ahead beats 100 at every length tested, including 340 pieces.** It cuts deaths in continuous play about four-fold with no measurable loss in scoring rate.

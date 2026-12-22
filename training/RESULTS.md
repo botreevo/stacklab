@@ -1978,7 +1978,7 @@ Scores in % of max. The differences are in points of max, with the two seeds (64
 
 ### The shape for 4,000 weights
 
-**Rows and columns, 4/8/4/16, is the best of seven shapes tried, though one seed in six learned badly.** Five of its six seeds score 59.5–62.0% of max after 10,000 updates; five-row bands reach 57.8–58.4% and need 40,000 updates to pass 60%. It also takes about half the bands' time per move. From random weights, 340 pieces without search, blocks 0–31 (8,192 races a network). Race luck is ± 0.14–0.18. [Summary](results/size4000/summary.csv).
+**Rows and columns, 4/8/4/16, is the best of six shapes tried, though one seed in six learned badly.** Five of its six seeds score 59.5–62.0% of max after 10,000 updates; five-row bands reach 57.8–58.4% and need 40,000 updates to pass 60%. It also takes about half the bands' time per move. From random weights, 340 pieces without search, blocks 0–31 (8,192 races a network). Race luck is ± 0.14–0.18. [Summary](results/size4000/summary.csv).
 
 | Shape | Weights used | Time per move, against rows and columns | 10,000 updates, % of max | 40,000 updates |
 |---|---:|---:|---|---|

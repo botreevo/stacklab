@@ -1,0 +1,5 @@
+player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
+long-seed1,15,100000000,7,14285714,6933526,35532018,17.802,64.16,34.11,1.7,0.03,7.6,2.83e-05,404,196,1006
+long-seed1-search,15,100000000,4,25000000,9764110,91754452,17.802,64.17,34.1,1.7,0.03,7.8,2.91e-05,728,284,2670
+long-seed2,15,100000000,7,14285714,6933526,35532018,17.788,64.67,33.54,1.77,0.02,7.7,2.07e-05,296,144,736
+long-seed2-search,15,100000000,0,,27108503,,17.787,64.66,33.55,1.76,0.02,7.8,2.12e-05,,575,

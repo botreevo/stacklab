@@ -104,6 +104,7 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - **This doesn't show that averaging beats decay.** The two average +0.02 ± 0.19 against the decayed network, which is a third seed. The seeds come in the same order [without search and with decay](#rows-and-columns-from-random-weights-in-one-phase), so much of the gap is the seed.
 - Both settings were fixed beforehand, and only the better network went on to the second.
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
+- **The best player's borrowed pruner is nearly as good as its own.** On 60,000 held-out boards of its own games, at 80%, the borrowed one loses 4.9% of best replies and keeps 1.87. Its own, fitted by the same recipe, loses 4.6% and keeps 1.80. Twice the labels and fitting time give 3.9% and 1.72. A pruner for the wrong side loses 18.8%. None has been raced, and one fit of each doesn't say how much is luck. [Every rule](results/averaged-pruner-screen.csv).
 
 ## Playing only to survive
 

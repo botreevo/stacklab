@@ -39,9 +39,10 @@ static float fastValue(const Board *b,int lines){
 // That network was trained on lines left in a 130-line game, so its input must stay within 1..130.
 // A race is matched to such a game by assuming LEFTOVER cells are still on the board at the end:
 // with n pieces left, (4n + cells on the board - LEFTOVER) / 10 lines are still to come. The
-// default makes a RACE_H-piece race start at 130.
+// default makes a race of up to 340 pieces start at 130. A longer race stays at 130 until about its
+// last 340 pieces.
 #ifndef LEFTOVER
-#define LEFTOVER (4*RACE_H>1300?4*RACE_H-1300:0)
+#define LEFTOVER (RACE_H<=325?0:RACE_H>=340?60:4*RACE_H-1300)
 #endif
 static int linesFor(const Board *b,int n){
  int cells=4*n-LEFTOVER;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);

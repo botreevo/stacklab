@@ -8,6 +8,7 @@ DECAY ?= 0
 # Network shape: BANDROWS rows per band, or SPATIAL=1 for the row-and-column network.
 BANDROWS ?= 5
 SPATIAL ?= 0
+# CFLAGS=-DDEEP=n adds n residual 3x3 convolutions to SPATIAL=1 (src/deep.h).
 # DELTA=1 values candidates incrementally: faster, same function, different rounding.
 # DELTA=2 (SPATIAL=1 only) caches parts of the target network's sums: faster still.
 DELTA ?= 0
@@ -30,13 +31,17 @@ test: all
 	$(BUILD)/test-gradient
 	$(CC) $(FLAGS) -UDELTA -USPATIAL -DSPATIAL=1 -USYM tests/cached.c -lm -o $(BUILD)/test-cached
 	$(BUILD)/test-cached
+	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DDEEP=1 tests/gradient.c -lm -o $(BUILD)/test-deep
+	$(BUILD)/test-deep
+	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DDEEP=2 tests/cached.c -lm -o $(BUILD)/test-deep-cached
+	$(BUILD)/test-deep-cached
 	$(CC) $(FLAGS) -USLIDING -DSLIDING=1 -USPATIAL -DSPATIAL=0 -UDELTA -DDELTA=0 tests/sliding.c -lm -o $(BUILD)/test-slide
 	$(BUILD)/test-slide
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=100 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/depths.c -lm -o $(BUILD)/test-depths
 	$(BUILD)/test-depths models/zen-countdown-100.bin
 	python3 tools/check_models.py
 clean:
-	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
+	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-depths-generator
 
 probes: $(BUILD)/mirror $(BUILD)/sweep
 $(BUILD)/mirror: src/mirror.c FORCE | $(BUILD)

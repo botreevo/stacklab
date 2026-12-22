@@ -16,9 +16,14 @@
 #endif
 enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+16 };
 typedef struct {
- float kernel[Bits+1][H],rows[10*H+1][R],cols[18*H+1][C],dense[F][D],residual[D+1][D],out[D+1],win[D+1];
+ float kernel[Bits+1][H],conv[DEEP][9*H+1][H],rows[10*H+1][R],cols[18*H+1][C],dense[F][D],residual[D+1][D],out[D+1],win[D+1];
 } Net;
-typedef struct {float x[F],h[D],branch[D],sum[D];} Cache;
+typedef float Cells[10*H]; // a row of filter outputs
+typedef struct {float x[F],h[D],branch[D],sum[D];
+#if DEEP
+ Cells layers[DEEP+1][18];
+#endif
+} Cache;
 typedef struct {float t[Patterns][H];} Table;
 static struct {Net net,target,m,v;} s;
 static Table online,slow;
@@ -35,8 +40,14 @@ static struct {float rows[R][10*H],cols[C][18*H],dense[D][F],residual[D][D];} tr
 #if DELTA==2
 static void tabulate(const Net *net,const Table *table);
 #endif
+#if DEEP
+static void mirror(const Net *net);
+#endif
 static void build(const Net *net,Table *table){
  if(net==&s.net){
+#if DEEP
+  mirror(net);
+#endif
   for(int i=0;i<10*H;i++)for(int j=0;j<R;j++)transposed.rows[j][i]=net->rows[i][j];
   for(int i=0;i<18*H;i++)for(int j=0;j<C;j++)transposed.cols[j][i]=net->cols[i][j];
   for(int i=0;i<F;i++)for(int j=0;j<D;j++)transposed.dense[j][i]=net->dense[i][j];
@@ -86,14 +97,27 @@ static float finish(const Net *net,const float *h,Cache *c){
  for(int j=0;j<D;j++){c->sum[j]=c->h[j]+c->branch[j];v+=c->sum[j]*net->out[j];}
  return v;
 }
+#if DEEP
+static void gather(Cells *layer,float cells[18][10*H],float columns[10][18*H]){
+ memcpy(cells,layer,18*sizeof(Cells));
+ for(int x=0;x<10;x++)for(int y=0;y<18;y++)memcpy(columns[x]+y*H,layer[y]+x*H,H*sizeof(float));
+}
+#endif
 static void look(const Board *b,const Table *table,float cells[18][10*H],float columns[10][18*H]){
  for(int y=0;y<18;y++)for(int x=0;x<10;x++){
   const float *a=table->t[window(b,y,x)];
   memcpy(cells[y]+x*H,a,H*sizeof(float));memcpy(columns[x]+y*H,a,H*sizeof(float));
  }
 }
+#if DEEP
+static void deepen(const Net *net,Cells layers[DEEP+1][18]);
+static void shallower(Cells layers[DEEP+1][18],Cells d[18],Net *g);
+#endif
 static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cache *c){
  float cells[18][10*H],columns[10][18*H];look(b,table,cells,columns);
+#if DEEP
+ memcpy(c->layers[0],cells,sizeof cells);deepen(net,c->layers);gather(c->layers[DEEP],cells,columns);
+#endif
  z->b=*b;
  for(int y=0;y<18;y++){
   memcpy(z->rows+y*R,net->rows[10*H],sizeof net->rows[0]);
@@ -113,6 +137,7 @@ static float forward(const Board *b,const Net *net,const Table *table,Cache *c){
  Base z;prepare(b,net,table,&z,c);
  return finish(net,z.h,c);
 }
+#if !DEEP
 // Value b, which has the base's horizon, by the windows in which it differs from the base.
 static float nearby(const Base *z,const Board *b,const Net *net,const Table *table){
  if(b->finished)return 0;
@@ -141,7 +166,10 @@ static float nearby(const Base *z,const Board *b,const Net *net,const Table *tab
  }
  Cache c;return finish(net,h,&c);
 }
-#if DELTA==2
+#endif
+#if DEEP
+#include "deep.h"
+#elif DELTA==2
 // The target network's values, from tables and caches rebuilt whenever it changes. A window's share of
 // a row or column sum is a lookup. A row's share of the hidden sums depends on 4 board rows, and a
 // column's on 3 board columns, so both are cached: candidate boards differ by one piece. An entry
@@ -212,11 +240,18 @@ static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){
  for(int i=0;i<18*R;i++)g->rows[10*H][i%R]+=dx[i];
  for(int i=0;i<10*C;i++)g->cols[18*H][i%C]+=dx[18*R+i];
  float cells[18][10*H],columns[10][18*H];look(b,&online,cells,columns);
+#if DEEP
+ gather(c->layers[DEEP],cells,columns);
+#endif
  for(int i=0;i<10*H;i++)mul(18,R,10*H,(const float*)cells+i,dx,g->rows[i]);
  for(int i=0;i<18*H;i++)mul(10,C,18*H,(const float*)columns+i,dx+18*R,g->cols[i]);
  memset(cells,0,sizeof cells);memset(columns,0,sizeof columns);
  for(int y=0;y<18;y++)mul(R,10*H,1,dx+y*R,(const float*)(transposed.rows+0),cells[y]);
  for(int x=0;x<10;x++)mul(C,18*H,1,dx+18*R+x*C,(const float*)(transposed.cols+0),columns[x]);
+#if DEEP
+ for(int y=0;y<18;y++)for(int x=0;x<10;x++)for(int k=0;k<H;k++){cells[y][x*H+k]+=columns[x][y*H+k];columns[x][y*H+k]=0;}
+ shallower(c->layers,cells,g);
+#endif
  for(int y=0;y<18;y++)for(int x=0;x<10;x++){
   float *w=dt->t[window(b,y,x)];
 #pragma omp simd
@@ -240,7 +275,7 @@ static void kernelGradient(Net *g,const Table *dt){
 // value picks the same landing every time and every board tops out.
 static void initNet(Net *net,Pieces *rng){
 #define INIT(field,n,m) for(int i=0;i<(n);i++)for(int j=0;j<(m);j++)net->field[i][j]=sqrtf(6.f/(n))*(uniform(rng)-.5f)
- INIT(kernel,Bits,H);INIT(rows,10*H,R);INIT(cols,18*H,C);INIT(dense,F-1,D);INIT(residual,D,D);
+ INIT(kernel,Bits,H);for(int l=0;l<DEEP;l++)INIT(conv[l],9*H,H);INIT(rows,10*H,R);INIT(cols,18*H,C);INIT(dense,F-1,D);INIT(residual,D,D);
  for(int j=0;j<D;j++)net->out[j]=HEADINIT*(uniform(rng)-.5f);
 #undef INIT
 }

@@ -563,16 +563,18 @@ Every player on the frontier, timed alone on an idle machine: 2.1 GHz AVX-512 Xe
 - **[`results/frontier.csv`](results/frontier.csv) uses these times from 22 December, 07:10 UTC,** all nine switched at once. The old ones are in the summary CSV. No verdict of [`tools/frontier.py`](tools/frontier.py) changes, whether the student's five players are tested together against the 27K network or each player against the other eight.
 - **From now on, time a new player on an idle machine,** or beside a listed player with the ratio applied.
 
-**Four trainers at once are worth it.** One to four copies of the one-phase trainer continued the same saved state, 20 seconds a step, 1-2-3-4-4-3-2-1 twice:
+**Run four trainers at once, but expect 2.3 to 3.8 times the work of one, not 4.** One to four copies of the one-phase trainer continued the same saved state. First 20 seconds a step, 1-2-3-4-4-3-2-1 twice, then an hour later 8 seconds a step, each copy pinned to its own core:
 
-| copies | updates a second, all copies | against one copy |
-|---:|---|---:|
-| 1 | 2.24, 2.25, 2.32, 2.26 | 1 |
-| 2 | 3.69, 4.60, 4.62, 4.20 | 1.89 |
-| 3 | 5.23, 4.99, 6.69, 6.74 | 2.61 |
-| 4 | 5.99, 8.59, 8.52, 8.07 | 3.43 |
+| copies | updates a second, all copies | an hour later, pinned |
+|---:|---|---|
+| 1 | 2.24, 2.25, 2.32, 2.26 | 2.25, 2.37 |
+| 2 | 3.69, 4.60, 4.62, 4.20 | 4.62, 3.37, 4.50, 4.50, 4.75, 4.50 |
+| 3 | 5.23, 4.99, 6.69, 6.74 | |
+| 4 | 5.99, 8.59, 8.52, 8.07 | 5.50, 5.25 |
 
-The last column compares means. The slowest four-copy step was followed directly by the fastest, so the spread is drift. One machine, five minutes. [Every step](results/timing/copies.csv).
+- **The "cores" share hardware some of the time.** A fixed one-core loop takes about 530 ms with everything else paused and about 930 beside a single busy job, when the two seem to share a physical core. Which ones share changes within minutes, so pinning doesn't help. Steal stays near zero throughout.
+- So four at once always did more than two, by 1.1 to 2.5 times, but an update can take 1.75 times as long for no visible reason. **Compare runs by updates, and time players alone.**
+- One machine. [First run](results/timing/copies.csv), [pinned](results/timing/pinned.csv), [the loop](results/timing/sharing.csv).
 
 ## Pruning the search's replies
 

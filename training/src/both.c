@@ -24,7 +24,7 @@
 #undef TEST
 typedef struct {float points,risk;} Pair; // points in thousands, risk as a log
 static double price;
-#if SPATIAL
+#if SPATIAL || COLUMNS
 static float bothAt(const Base *base,const Board *b,const Net *net,const Table *table,float *logRisk){
  Cache c;float q;
 #if DELTA==2
@@ -33,9 +33,7 @@ static float bothAt(const Base *base,const Board *b,const Net *net,const Table *
  {q=forward(b,net,table,&c);}
  float l=logit(net,&c);*logRisk=l<0?l:0;return q;
 }
-enum {Last=D}; // the bias of the second output
 #else
-enum {Last=H};
 static float mostAt(const Net *net,const float *h,float *logRisk){
  float q=0,l=net->win[H];
 #pragma omp simd reduction(+:q,l)
@@ -45,6 +43,11 @@ static float mostAt(const Net *net,const float *h,float *logRisk){
 static float bothAt(const Base *base,const Board *b,const Net *net,const Table *table,float *logRisk){
  float h[H];shifted(base,b,net,table,h);return mostAt(net,h,logRisk);
 }
+#endif
+#if SPATIAL
+enum {Last=D}; // the bias of the second output
+#else
+enum {Last=H};
 #endif
 static Pair pick(const Board *b,int piece,const Net *net,const Table *table,const Base *base,Board *out){
  Board c[MAXC];int n=choices(b,piece,c),best=-1;double top=-INFINITY;Pair kept={0,0};

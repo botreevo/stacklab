@@ -1545,6 +1545,32 @@ Development scores: 340-piece races, blocks 0–3, paired with the student and w
 - Over 1,000 pieces no horizon-500 copy is clearly different from the reference.
 - **With adaptive search they are also our best players over 10,000 pieces:** see [long races](#long-races-1000-and-10000-pieces).
 
+**Slow averages of the horizon-500 students are no clear substitute for decay, except over 1,000 pieces.** Each seed ran another 6,000 updates at rate 0.0001, to 42,096 (seed 1) and 34,096 (seed 2), while the playing network was averaged every 40 updates over the last 1,000 or 3,000 updates or so. The decayed copy had 1,000 further updates from the same end state. Greedy, same races as above, % of max. [Every race](results/horizon-500-averages.csv).
+
+| Seed | Network | 340 pieces | 1,000 pieces | 10,000 pieces |
+|---:|---|---:|---:|---:|
+| 1 | average over 3,000 | 67.2 | 68.0 | 52.1 |
+| 1 | average over 1,000 | 67.6 | 68.1 | 51.7 |
+| 1 | decayed | 67.8 | 67.1 | 54.1 |
+| 1 | last | 67.0 | 66.7 | 53.4 |
+| 2 | average over 3,000 | 67.3 | 67.4 | 56.7 |
+| 2 | average over 1,000 | 67.0 | 67.3 | 52.9 |
+| 2 | decayed | 66.8 | 66.3 | 53.0 |
+| 2 | last | 66.5 | 65.9 | 51.0 |
+
+- **Over 1,000 pieces the average over 3,000 updates beats decay by +0.97 ± 0.28**, mean of the two seeds, and both seeds agree. At 340 it is −0.06 ± 0.29, and at 10,000 +0.78 ± 1.42, with the seeds on opposite sides (−2.1 ± 2.1 and +3.6 ± 1.9).
+- **No later copy is measurably better over 10,000 pieces than the decayed copies at 20,596** (56.7 and 55.4), so those remain the ones to play there.
+
+**Horizon 1,000 costs more in short races, and hasn't clearly beaten 500 in long ones.** One seed, from the same state as the horizon-500 runs, with `CAP=1000 CLOCK=340` and clocks spread over 1–1,000, scored at 20,596 updates with 1,000 of decay. Greedy, planning up to 1,000. [Every race](results/student-horizon-1000.csv).
+
+| Pieces | % of max | Against horizon 500, seed 1 | Against horizon 500, seed 2 | Against the student |
+|---:|---:|---:|---:|---:|
+| 340 | 64.7 | −1.70 ± 0.42 | −2.11 ± 0.41 | −2.74 ± 0.45 |
+| 1,000 | 65.3 | −1.00 ± 0.42 | −1.72 ± 0.38 | −1.28 ± 0.45 |
+| 10,000 | 57.6 | +0.93 ± 1.68 | +2.22 ± 1.85 | +6.23 ± 1.82 |
+
+Planning only 500 pieces ahead over 10,000 scores 54.3, or 3.3 ± 1.7 less.
+
 ### Rows and columns from random weights in one phase
 
 The row-and-column network (51,898 weights) trained on seven-piece targets from its first update, from random weights and empty boards, on one core. After about one, two and four hours it was copied and finished with 1,000 updates of learning-rate decay. Greedy 340-piece races. Two seeds, neither selected. ± covers race luck only. [Scores](results/deep/summary.csv), [races](results/deep/races.csv), [learning curves](results/deep/curves.csv).

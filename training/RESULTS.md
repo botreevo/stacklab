@@ -147,7 +147,7 @@ Points and lifetime trade smoothly: with this brake, Tetrises are the first thin
 
 At a price of 3e7 it scores more than the brake at 3 times (53.7 against 45.7) and lives about 8 times as long. Up to a price of 3e8, lifetime rises 20-fold and more than a third of the points go; Tetrises fade but don't vanish. Between 3e8 and 1e9 they nearly do, from 18% of lines to 1.4%, and points fall from 40 to 23. At 3e9 it plays almost like a pure survivor. No row meets the safe rule.
 
-**These networks underprice dying.** Judged by its own aim, points per piece less price times deaths per piece, no network from 1e6 to 1e9 is the best one for its own price: another, trained at 3 to 10 times that price, does better (at 1e6, the 1e7 network makes 51.6 against 36.9). So these points aren't the best possible trade. Better risk estimates, longer training or search on risky boards could all move them out.
+**These networks underprice dying.** Judged by its own aim, points per piece less price times deaths per piece, no network from 1e6 to 1e9 is the best one for its own price: one trained at 3 to about 30 times that price does better (at 1e6, the 1e7 network makes 51.6 against 36.9). So these points aren't the best possible trade. Better risk estimates, longer training or search on risky boards could all move them out.
 
 ```sh
 make ARCH=native WIDTH=32 CAP=1 BUILD=build-live build-live/live

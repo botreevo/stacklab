@@ -327,6 +327,31 @@ These games were used for nothing else. The players had the same deals, starting
 
 [Every live game](results/ten.csv.gz), [where the others were lost](results/ten-lost.csv), [the networks](models/hundred). `make test-ten` makes the table (about 7 minutes on 4 cores) and checks it against play. The code is [`src/ten.h`](src/ten.h) and [`src/tenplay.c`](src/tenplay.c).
 
+### Perfect tens: how much is left to teach
+
+**Perfect choices would make roughly twice as many tens, so there's plenty left to teach.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
+
+| Pieces to come | What happens / what search says | Perfect choices add, % of all tens, by the size of the errors |
+|---|---:|---:|
+| 1-10 | 1.30 ± 0.04 | 12 ± 3 |
+| 11-20 | 1.39 ± 0.02 | 10 ± 2 |
+| 21-30 | 1.51 ± 0.01 | 14 ± 3 |
+| 31-40 | 1.60 ± 0.01 | 8 ± 4 |
+| 41-50 | 1.65 ± 0.01 | 16 ± 4 |
+| 51-60 | 1.70 ± 0.01 | 14 ± 4 |
+| 61-70 | 1.77 ± 0.01 | 12 ± 5 |
+| 71-80 | 1.81 ± 0.01 | 9 ± 4 |
+| 81-90 | 1.87 ± 0.01 | 5 ± 3 |
+| 91-100 | 1.93 ± 0.01 | 0 ± 3 |
+
+- **The two estimates, checked after seeing them disagree:** I gave the same boards made-up errors of a known size, with the real noise. When perfect choices would really add 97%, the second estimate (pick by half the playouts, score by the other half) shows 12 ± 11% and the first 96 ± 19%. When they'd add 31%, the first shows 38 ± 11%. So what was seen fits a gain near 100%, and hardly one of 31%. The plan's rule used the mean of the two, 51 ± 9%. That passes too, but it isn't a good estimate of anything.
+- **The first estimate leans on a model:** bell-shaped errors, separate for each landing, of the same typical size on every board within ten pieces. If the errors sit on a few boards, the gain is different. With 91 to 100 pieces to come their estimated square came out below zero, so they count as none.
+- **The player does better than its search says, by more the earlier it is:** 1.3 times at the end, 1.9 at the start. An error shared by all landings changes no choice.
+- **Not counted:** later moves getting better too, and landings outside the best four.
+- **This is a ceiling.** At 340 pieces, teaching from playouts got about a quarter of what perfect choices would have.
+
+[By pieces to come](results/ten-headroom.csv), [the check](results/ten-headroom-check.csv). Code: [`src/tenheadroom.c`](src/tenheadroom.c), [`tools/ten_headroom.py`](tools/ten_headroom.py). Boards from 10,000 games, seeds 11,510,000 on, 3.5 million playouts.
+
 ## Playing to win, 130 lines
 
 **Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
@@ -1794,7 +1819,7 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 | **Together** | **6.20M (5.31–7.24M)** | **2.92M (2.45–3.49M)** | **3.01M (2.54–3.55M)** |
 
 - **By the rule set before training it's "as good or better"** (at least 2.94M on seed 47). Seeds 48 and 49 were added after seeing 47, because the lead was large and only 67 replayed deaths were behind it. Both are reported in full.
-- **Score:** 49.7% of max at a 39.9% rate, 1M pieces with search, no deaths ([data](results/tetris-larger-steady40-play.csv)). The dials score 49.6 and 49.7%. Same shape and search, so the same work a move.
+- **Score:** 49.7% of max at a 39.9% rate, 1M pieces with search, no deaths ([data](results/tetris-larger-steady40-play.csv)). The dials score 49.6 and 49.7%. Same shape and search, so the same work a move. The price in play is 2,855,364,594 points a life (2.38M Tetrises), from its [rate table](results/tetris-larger-steady40-rates.csv), not training's last one.
 - **A quarter of the way, at 12,500 updates, it made 1.24M (1.01–1.54M).** The learning rate falls over the last 12,500.
 - **How it works:** the [price on dying](tools/endless40.sh) moves by itself to hold clean play at a 40% Tetris rate (`AIM=.4`). It fell from 1,000 Tetrises to its floor of 300, then climbed to 6.4M at most, and ended at 2.7M. There is no survivor, no series of prices, no dial, and no boards from other networks: the bank of near-death boards fills from its own deaths. [Log](results/tetris-larger-steady40-log.csv).
 - **It isn't an even match with a dial,** which plays many rates with one network. The two networks trained at one price near this rate [made 3.28M and 3.31M](#115670-weights-at-a-price-of-1500000), on other replays.
@@ -1805,28 +1830,34 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 
 #### More search for the 115,670-weight dial
 
-**Searching more boards makes about 1.75 times the Tetrises a life at a 40% Tetris rate (1.57 and 1.94 on the two seeds), for 43% more time a move.** These are replay estimates. Whether the time is better spent this way than on the usual search with a lower threshold isn't known yet. Direct play is running, with its rule below.
+**Searching more boards, not more landings on each, makes about twice the Tetrises a life at a 40% Tetris rate, for 42% more time a move.** Keep the usual best 3, one piece ahead, and lower the log risk it starts at from -10 to -13.6. At equal time that does at least as well as best 6 above -13, the setting that was in the lead. Replay estimates, both dial seeds, replay seed 47, 95% intervals.
 
-| Search, at the 40% setting | Seed 1 | Seed 2 | Times the usual | µs a move |
+| Search, at the 40% setting | Seed 1 | Seed 2 | Times the usual, both seeds | µs a move |
 |---|---:|---:|---:|---:|
-| Best 3, one ahead, above log risk -10 (the usual) | 2.79M (2.19–3.56M) | 3.09M (2.44–3.91M) | 1 | 55 |
-| Best 3, two ahead with 3 replies, above -10 | 4.84M (3.6–6.4M) | not finished | 1.73 | 73 |
-| **Best 6, one ahead, above -13** | **5.42M (4.21–6.97M)** | **4.86M (3.81–6.19M)** | **1.94, 1.57** | **79** |
+| Best 3 above -10 (the usual) | 2.79M (2.19–3.56M) | 3.09M (2.44–3.91M) | 1 | 55.0 |
+| **Best 3 above -13.6** | **5.67M (4.41–7.30M)** | **6.47M (5.00–8.37M)** | **2.06 (1.6–2.6)** | **78.3** |
+| Best 6 above -13 | 5.42M (4.21–6.97M) | 4.86M (3.81–6.19M) | 1.75 (1.4–2.2) | 78.5 |
+| Best 3 above -10, two ahead with 3 replies | 4.84M (3.6–6.4M) | not finished | 1.73 (seed 1) | 73 |
 
-Same dial networks, same prices and same replay seed (47) as above; both seeds together give 1.75 (1.4–2.2). [Data](results/tetris-larger-dial-search.csv). Times are one core with the others idle, seed 1, 2M pieces ([data](results/tetris-larger-dial-search-times.csv)). On a busy machine every search looked about as fast as the others, which was wrong.
+Same networks and prices as above. [Data](results/tetris-larger-dial-search.csv). Times are seed 1 on one core with the others idle, 2M pieces, without `SWIFT` ([data](results/tetris-larger-dial-search-times.csv)). On a busy machine every search looked about as fast as the others, which was wrong.
 
-- **The Tetris rate holds:** 40.0% with the usual search, 40.1% with the wider one, on the same 2M pieces.
+- **At equal time, best 6 above -13 makes 0.85 times (0.66–1.09) as many as best 3 above -13.6.** The question was whether it led by 1.5 times, and that is ruled out.
+- **The Tetris rate holds:** 40.0% with the usual search, 40.1% with either of the others, on the same 2M pieces.
 - **The threshold costs the time, not the number of landings.** Above -10, best 6 takes no longer than best 3 (56 µs), and hardly longer than no search (55).
-- **Two ahead is dropped.** It matches the wider search on seed 1 and is much slower to replay. Two ahead on top of the wider search takes 127 µs.
+- **Two ahead was dropped.** It is much slower to replay. Two ahead on top of best 6 above -13 takes 127 µs.
+- **Below -13 the replays still start at -13,** with the search also on in the play that finds the boards (`SEARCHED=1`). Starting them at -14 doesn't work: ordinary boards sit there, so a replay hardly ever ends. A first try did that and was thrown away unfinished.
 
-**Direct play with the wider search: 3 deaths in 500M pieces, 6.65M (2.28–32.3M) Tetrises a life at a 39.9% rate and 49.6% of max.** 2 deaths in 250M pieces on seed 1, 1 in 250M on seed 2. The equal-time search is still to play, so there is no verdict yet. [Totals](results/tetris-larger-dial-search-direct.csv), [streams](results/tetris-larger-dial-search-streams.csv).
+**Direct play with best 6 above -13: 3 deaths in 500M pieces, 6.65M (2.28–32.3M) Tetrises a life at a 39.9% rate and 49.6% of max.** 2 deaths in 250M pieces on seed 1, 1 in 250M on seed 2, which agrees with the replays. [Totals](results/tetris-larger-dial-search-direct.csv), [streams](results/tetris-larger-dial-search-streams.csv).
 
-Direct play, rule set on 23 December before any of it ran:
+The rule, set on 23 December before the direct play, was to combine a direct comparison of the two equal-time searches, 500M pieces each, with the replays: confirmed at 1.5 or more, no useful gain under 1.2. The direct play of best 3 above -13.6 was stopped in its first minutes, before any stream had ended, to give the cores to the player below. So the verdict is the replays' alone. The direct ratio would have carried only a few per cent of the weight.
 
-- **Two searches at about equal time:** best 6 above -13 (79 µs) and best 3 above -13.6 (about 77, between 74 measured at -13.5 and 93 at -14). 250M pieces on each dial seed, so 500M a search, on the same streams: 9801–9850 for seed 1, 9851–9900 for seed 2. The second search also gets the replay estimates above.
-- **Direct play can't settle this alone.** It should see about 4 deaths against 7 if the gain is 1.75, and with no gain at all it would show 1.5 or more about a quarter of the time. So the verdict combines the ratio of deaths a piece in direct play (adding half a death to each) with the ratio from the replays, weighted by their errors.
-- **Confirmed at equal time** if the combined ratio is at least 1.5, its 95% interval is above 1, and direct play alone is above 1. **No useful gain** if it is under 1.2. Anything else is a smaller or unsettled lead, and is reported as that.
-- **The figure to beat is 3.42M Tetrises a life at 41%** (6 deaths), from the network trained at one price. Deaths and pieces are given for each search and seed.
+#### More boards searched for the one-stage 40% player
+
+Plan, set on 23 December before any of its lives were estimated with more search. The player is `models/tetris-s24-36-24-96-steady40-54.bin`, 6.20M at 39.9% with the usual search ([above](#one-stage-from-random-weights-held-at-a-40-tetris-rate)).
+
+- **Life against time a move:** best 3, one ahead, above log risk -10 (usual), -13, -14, -14.6 and -15. They search about 0.01%, 0.5%, 1.8%, 3.4% and 8.4% of moves. Replay estimates on seeds 47 and 48, with the Tetris rate beside each. Built with `SWIFT=1`, timed on an idle machine, with the ordinary build's time for two of them.
+- **Do lives level off?** Said only if the step from one threshold to the next is under 1.15 times on the two seeds together, for that step and every later one. The errors are about ±20% a setting, so a small step can't be told from none.
+- **Direct play** goes to the setting with the most Tetrises a life on both seeds together, unless one that is at least 20% faster makes at least 0.85 times as many: then to the fastest such one. 500M pieces, or as many as fit in four hours if fewer, on streams from 10001 that nothing here has used. It is reported however it comes out.
 
 #### A dial at 287,170 weights
 

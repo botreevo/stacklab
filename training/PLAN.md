@@ -388,7 +388,19 @@ The [four rows-only networks](RECIPE.md#rows-only-at-full-length) gained 0.097 �
 - **Prices, fixed at 19:05 UTC from timing alone, before any search race:**
   - **.00048 for the first comparison.** Over 40 rounds taking turns, the 79,200 set takes 1.02 ± 0.02 times the 52,800 set's time a move and the 105,600 set 1.03 ± 0.03. The first 16 rounds had given 1.11 ± 0.03 for 105,600, so I timed 24 more on other races before deciding.
   - **.000058 against the best player.** Rows only takes 0.94 ± 0.02 of its time at .000065 and 1.08 ± 0.03 at .00005, and this is the point between them. The best player's stored races on blocks 0–7 are used: my build repeats eight of them exactly.
+- **Gap to the best player, 21:30 UTC:** −0.265 ± 0.023 at equal time (0.99 ± 0.02, timed afterwards at the exact price). [Table](RECIPE.md#the-gap-to-the-best-player).
 - A run that collapses is reported as it is. No seeds are added.
+
+## Rows only: a finish at a falling rate (fixed 23 December, 21:50 UTC, before training)
+
+The four rows-only networks trained at .0005 throughout, and [the last stretches added little](RECIPE.md#where-rows-only-tops-out). Is that the rate's ceiling? Requested by the coordinator.
+
+- **Training:** from the saved states at 105,600, 12,000 more updates, to 117,600. The rate falls in a straight line from .0005 to .000015 (`-DDECAY=12000`, the trainer's own finish, which ends at 3%). Everything else is unchanged, and the network scored is still the 1,000-update average. Nothing else is tried, whatever it gives.
+- **Races with search:** as [before](#where-does-rows-only-top-out-fixed-23-december-1450-utc-before-training): 340 pieces, blocks 0–7, 2,048 a network, once, luck out with taught seed 1 as the judge, price .00048. The other side is the same seeds at 105,600, whose races there are stored. The error is the spread between the four pairs. If timing on block 60 puts the new set more than 5% from the old set's time a move, it gets a price of its own before any score is seen.
+- **It joins the recipe** if it gains at least +0.03 and more than twice its error. Otherwise it doesn't.
+- **What this can't tell apart:** the falling rate and the 12,000 updates themselves. The last 26,400 at .0005 gave +0.022 ± 0.008, so 12,000 more might give about +0.01.
+- **Beside it, deciding nothing:** the gain without search (blocks 0–31, 8,192 races), NES score, Tetris rate and topping out.
+- **Expected:** +0.02 to +0.04. Turbo4 got +0.029 ± 0.018 from 24,000 updates at a flat .0001. A sharp finish [lost to averaging](RECIPE.md#the-finish-a-running-average-beats-it) in the older recipe, but that was instead of the average and not with it.
 
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
 
@@ -1288,6 +1300,26 @@ The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and i
 - **The races:** `LATER=1` as [above](#a-better-1000-piece-player-and-what-a-death-costs-beyond-the-plan-fixed-23-december-1411-utc-before-any-scored-race), at .0004, with `LATER_WORTH` 44, 88 and 176. The full worth is 88. The dial gives about half the deaths that searched play has, so 176 may be nearer. 1,024 races each on blocks 0–3 against LP's stored ones.
 - **Then the same rules as in step 1:** over 2 standard errors behind LP stops, the best two of the rest (H14 counts as one of them) play blocks 4–7, and the best over all 2,048, if ahead of LP, is checked on blocks 8–23 at equal time.
 - That's seven arms in all on blocks 0–3, so the best one's lead there will flatter it. Only blocks 8–23 count.
+
+**Done, 21:28 UTC: no record attempt by the rule.** H14 stopped at −0.03 ± 0.12 over blocks 0–7. Of the death prices, 176 stopped, and 44 was the best over blocks 0–7, +0.10 ± 0.12. On blocks 8–23 it leads Tetris-only 1 by +0.365 ± 0.081, over the 0.25, but LP by only +0.123 ± 0.086, under 2 standard errors ([results](RESULTS.md#fewer-early-deaths-at-1000-pieces-not-confirmed)).
+
+## Second record attempt at 1,000 pieces (fixed 23 December, 21:30 UTC, before any race; approved by the coordinator at 21:29)
+
+**The earlier rule wasn't met, and this is an exception to it, made after seeing the result.** [The plan above](#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race) allowed a record attempt only if the player led Tetris-only 1 by at least 0.25 and also the same network without the death price by more than 2 standard errors. On blocks 8–23 it led by +0.365 ± 0.081 and by +0.123 ± 0.086. Turbo2 had added the second condition. The coordinator dropped it for this one attempt. The reason: that condition is about whether the death price is worth having. Who the best player is depends only on the lead over the record player.
+
+| | Candidate | Current record player | Beside it |
+|---|---|---|---|
+| Network | `models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin` | `models/taught/tetris-only-1-24000-avg3000.bin` | `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` |
+| Death price, `LATER_WORTH` | 44 | none | none |
+| Price | .0004 | .0003 | .0004 |
+
+- **All three:** `models/pruner/tetris-only-1-24000-avg3000-medium.net` at `PRUNE=99,.8`, `models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt`, up to three ahead. Built as the record player, with `-DLATER=1` for the two new ones.
+- **Races:** 4,096 of 1,000 pieces each, once, on blocks 138–153. **Used once before at 1,000 pieces,** to confirm the current record player against the one before it. Its stored races from then are its side here. Neither the candidate nor any part of it was trained, chosen or tried there. Blocks 116–131 have been used twice.
+- **The one test:** Tetrises a race, candidate less record player, paired, luck out, judged by taught seed 1 without search. It's the new best player if the lead is more than 2 standard errors. Expected error ±0.08.
+- **Reported beside it:** the plain difference, and if it's more than 2 of its own errors from the other, that's said. Also Tetris rate, NES score, topping out, deaths by pieces left, average luck, evaluations a move.
+- **The third player can't become the record from this run,** whatever it shows. It's there to learn whether the death price helps.
+- **Equal time:** the candidate takes 0.990 ± 0.015 of the record player's time a move and the third 0.977 ± 0.013, by 192 races each on block 60, taking turns.
+- **One run. No partial results are read, nothing is chosen from these races,** and whatever they show is published.
 
 ## The larger dial at 1,000 pieces with a cheaper life (fixed 23 December, 19:51 UTC, before any scored race)
 

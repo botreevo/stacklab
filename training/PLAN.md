@@ -439,8 +439,8 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 - **Build:** the faster one for both sides, `-DFAST=1 -DSWIFT=1 -DMEMO=18 -mprefer-vector-width=512`. It plays the same games as without `SWIFT` at every shape tried, and repeats eight of the best player's stored races.
 - **It changes the costs a little.** Of the best player's time a move at its price: 32,809 takes 0.56 ± 0.01, 92,497 takes 0.73 ± 0.01, 24/40/144 takes 0.93 ± 0.01 and 24/48/160 takes 1.11 ± 0.02. So the equal-time shape is now between the last two, nearer 24/40/144, and step 2 would need its shape set again.
 - **Price of the 32,809 sets: .00005,** where the 52,800 set takes 0.995 ± 0.017 of the best player's time and the 79,200 set 1.003 ± 0.017.
-- **The error, fixed at 23:12 UTC before any score:** the three 92,497 networks have seeds 642556484, 1103189712 and 3626284108, and only the first is among the 32,809's four. So each side's mean is over its own seeds, and the error of the difference is the two spreads between seeds combined (the root of the sum of their squares). All play the same races and pieces, luck out.
-- **The 92,497's price** is set the same way, within 5% by timing alone, before any of its scores.
+- **The error, fixed at 23:10 UTC before any score was read:** the three 92,497 networks have seeds 642556484, 1103189712 and 3626284108, and only the first is among the 32,809's four. So each side's mean is over its own seeds, and the error of the difference is the two spreads between seeds combined (the root of the sum of their squares). All play the same races and pieces, luck out.
+- **The 92,497's price: .000117,** fixed at 23:50 UTC before any of its scores. It takes 0.993 ± 0.014 of the best player's time a move there.
 
 **Step 2, only if step 1 says go: 24 / 48 / 160, two seeds to 52,800 updates,** 31 core-hours, about 16 hours by the clock. Four seeds would take 62 core-hours in the same 16 hours on four cores.
 

@@ -894,6 +894,7 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **Second number: the gap** to Tetris-only 1 and to the record network (`models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`), at evaluations matched to Tetris-only 1's in the same way, on the same blocks. Reported with core-hours from random weights. "Reaches the record" means a mean gap of −0.05 or better.
 - **These are development races.** The starts and Tetris-only 1 have already played blocks 16–23 here, but the starts weren't picked by that. Tetris-only 1 was picked over taught seed 1 on 24–31. As far as I can find, the record network was chosen on blocks 0–15. The search here isn't the record's: that has Tetris-only 1's own pruner and table, so scores will be lower than the record's.
 - **Expected, before any label:** a gain of +0.05 to +0.10, which would leave it 0.05 to 0.10 behind Tetris-only 1 and more behind the record network.
+- **First network, set 18:37 UTC before its races:** 105,674 positions were labelled. It races at .00088. Over 128 races on block 60 its start makes 1,022 network evaluations a move at .00079, and it makes 1,133 at .00079 and 1,005 at .0009.
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 

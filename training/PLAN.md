@@ -638,6 +638,7 @@ Asked by the coordinator. The [finished pair](RESULTS.md#a-player-for-n-or-more-
 - **The test, once:** seeds 10,000,000 on, no search and the three settings on the same deals. 20,000 games a goal for 5 to 9 and 10,000 for 1 to 4. Ten: 40,000 games by exact chance times 12.25 for the kinder ending.
 - **Reported:** the share of games that make each goal, with paired gains; time a move; and pieces for each goal made, both playing every game out and with the best rule for starting again (`tools/newgame.py paths`), found on the first half of the games and scored on the second.
 - The fitted chances were made for play without search, so they won't be right for these players. That's not tested here.
+- **Chosen by that rule** (18:08 UTC, before any test game; [all 22](results/goals-search/settings.csv)). Development gain in the mean over 7 to 9, each ± 0.5: **0.10 ms, +6.4:** 3 landings, one piece further, margin .5, up to 4 replies or .8 of the pruner's odds. **0.50 ms, +8.3:** 3 landings, two pieces further with 2 replies, margin .2, the same pruning. **1.4 ms, +8.5:** 3 landings, two pieces further with 3 replies, margin 1, up to 8 replies or .95. Nothing tried between that and 2 ms was better. The last two can't be told apart yet, and the picks flatter these gains a little.
 
 ## Players of any skill, going for n (design for step 2 of the live forecast, 23 December; only provisional runs so far)
 

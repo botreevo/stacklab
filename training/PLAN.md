@@ -190,6 +190,28 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Races:** both seeds, whatever the test says, 4,096 each on blocks 0–15 against Tetris-only 1's races above, with the record's search. Each is raced at the price that gives it Tetris-only 1's network evaluations a move, within 3%, set on block 60 without looking at scores (changed at 06:25 UTC from clock times, at the coordinator's request). The fit is also scored on the validation races at two and three times the labels, with the steps in proportion, to stop early if it flattens. Luck out by taught seed 1, plain beside it.
 - **Main result:** the mean of the two seeds' leads. It's worth a second round, labels from the new network's own play, if that is more than the 0.09 of the first fit. The better seed isn't picked for a record on these races alone.
 
+## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
+
+[Labels from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) made by Tetris-only 1 taught it to search better. Do labels made by the improved network, on positions it reaches itself, teach more than the same number of further labels from Tetris-only 1? This decides which kind to make next. Turbo2 makes the labels and the test, Turbo3 the fits.
+
+- **Only if there is a better network:** seed 1 of the four-times fit above, called N1, leads Tetris-only 1 in its races by more than two standard errors, or passes on error by 15%. It's seed 1 whichever seed does better. If it does neither, this isn't run.
+- **New labels:** 200 chunks of 1,000 positions by N1 from its own races, seeds 14001 on, by [`tools/playout_labels.sh`](tools/playout_labels.sh) with only the network changed.
+- **Old labels:** 200 chunks by Tetris-only 1 that N1 hasn't been trained on, the first complete ones of Turbo2's made after the four-times set closes.
+- **Fits:** both kinds separately, each from N1 with its stored search values and leaves remade by N1. Settings as for four times the labels, 5,500 steps, two seeds each.
+- **Test:** 7,200 positions with a rival from N1's own races, seeds 50001 on, with the settings of the first test: races at .00115 up to three ahead, 64 playouts a landing at .01 two ahead, `STEP=12 GAP=75`, 10 pieces. Every third chunk is played on for 30 pieces, and gives the values at both 10 and 30.
+- **Main test:** [`tools/playfit.py`](tools/playfit.py)'s error variance against N1's own, after 10 pieces. How many points further does it fall with new labels than with old, mean of the two seeds, errors by resampling races?
+- **Second:** the same after 30 pieces, on the chunks that go that far. The main test is tilted towards the new labels, since its playouts and the new labels both end in N1's own values. After 30 pieces that matters less.
+
+| Main test | After 30 pieces | Then |
+|---|---|---|
+| New ahead by more than two standard errors | New not behind | The next full set is made by N1 |
+| New ahead by more than two standard errors | New behind | Race the two fits before making more labels |
+| Anything else | | Go on with labels from Tetris-only 1 |
+
+- **If neither kind lowers N1's error by two standard errors,** neither is worth making more of, and the coordinator decides.
+- **An unclear result isn't "no difference".** The error on the difference should be about ±1 point, and 200 chunks add only a fifth to the 1,040 N1 has seen, so a true lead under about 2 points will probably come out unclear.
+- This measures error, not Tetrises. A better network still has to win its races.
+
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 
 On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made 657.3 ± 2.1 Tetrises and 70.87% of the maximum score, against 622.3 ± 5.1 and 67.01% for the player [confirmed before](RESULTS.md#10000-pieces-confirmed). It takes about twice that player's time a move. This confirms it once, on blocks 136–137. No saved result, script or note in this repo had used them. The coordinator approved this run before the start.

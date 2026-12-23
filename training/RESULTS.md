@@ -5375,6 +5375,26 @@ The first rule made the final counts themselves come up as often as luck asks, s
 
 The odds use one fixed player, averaging 4.2, for everyone. On fresh games luck from -2 to +2 then arrives within .18 for seven players averaging 2.9 to 6.4, but for bad luck at 2.9: [the tables](browser/README.md). [Both rules](results/luck/browser-rules.csv), [every setting](results/luck/browser-luck.csv). `RULE=steady` in [`src/level.c`](src/level.c).
 
+#### Luck in the TurboStack app's game
+
+**The app's own Zen network can deal luck as it is, and a typical game comes out about as rare as asked: within .4 of every level from -2 to +2 for four players averaging 5.6 to 21 Tetrises.** The game ends at 130 lines and scores points, so nothing was carried over from 340 pieces but the rule: odds in proportion to exp(pull x worth). The calculation, the table of pulls and what each level does are in [`app-luck/`](app-luck/README.md).
+
+| Player | Tetrises | Asked -2 | -1 | +1 | +2 |
+|---|---:|---:|---:|---:|---:|
+| strong | 21.0 | -2.25 | -1.24 | +1.00 | +1.91 |
+| good | 15.7 | -1.97 | -1.12 | +.88 | +1.79 |
+| strong, slips 2% | 13.1 | -1.78 | -1.10 | +1.21 | +2.10 |
+| strong, slips 5% | 5.6 | -1.60 | -.84 | +.99 | +2.13 |
+| strong, slips 10% | 1.4 | **-1.27** | **-.64** | **+.73** | +1.67 |
+
+The typical game's place among 3,500 ordinary ones by the luck of its pieces, on the bell curve, 1,000 fresh games a level, errors .02 to .05. The pulls were fixed on other games first.
+
+- **Judged in points.** They and Tetrises rank games almost alike: the two correlate at .98 to .99 for players averaging 5 or more, .96 at 1.3 and .92 at .25.
+- **Which judge.** On 600 games each, dist5's luck follows a strong player's score better than Zen's, .86 against .69. For the one slipping 5% it's the other way round, .43 against .50. Zen is a tenth of the size and dist5 is to be replaced, so it's Zen.
+- **It needn't know that the game ends.** On the same pieces, telling Zen the pieces left changed the average by 165 ± 75 points at -2 and 149 ± 58 at +2, in both cases towards weaker luck.
+
+[Every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
+
 #### What each player will finish on, shown live
 
 **One small network gives honest chances of every final count for any steady player, from strong to very weak, once it knows roughly how many Tetrises they usually make. Three games are nearly enough to know that, and ten are plenty. It's wrong for a player who is careful in some games and careless in others.** Andrew's idea, for the 100-piece game with a known last I. Rules and measures were [fixed beforehand](PLAN.md).

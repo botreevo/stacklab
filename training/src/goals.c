@@ -12,6 +12,9 @@
        the most Tetrises that have an even chance, or one.
        TRACK=file adds 101 float32 a game: the chance of reaching the goal with 100, 99, ... 1 pieces to come, before the piece is seen
        (-1 once the game has been decided), then the pieces played until it was. For working out when to restart.
+       DEALS=file plays given pieces, a game a line, its first 97 letters from IOJLSZT, from line FIRST+1. The last three follow the rule.
+       SHOW=1 plays on as BOARDS does and adds to each line: the pieces dealt, the final count, topped out, and with 10 pieces to
+       come the Tetrises made and the chance of each final count or more, 1 to 10, each for a player who goes for it from there.
      goals ask MODEL                            for boards on stdin (left, then 20 rows of 3 hex digits), the ten chances
    KNOWNI=1 is the game whose last piece is an I and the player knows it. TEN_TABLE names tools/finishall.cpp's ten-piece table.
    Every decision teaches all ten outputs. Each target is the mean over the seven pieces of the chance after the landing that is best for
@@ -184,20 +187,26 @@ static int playGames(int argc,char **argv){
  initTables();initBasis();tableSetup();model(argv[6]);build(&s.target,&slow);
  int pruned=getenv("PRUNED")&&atoi(getenv("PRUNED"));assert(!pruned||KNOWNI);
  FILE *boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;typedef struct {uint16_t rows[20];uint8_t left,made,final,topped;float goal;uint32_t game;} Record;_Static_assert(sizeof(Record)==52,"");
- FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;assert(!track||!boards);
- printf("game,goal,made,won,exact");for(int h=CAP;h>0;h-=10)printf(",at%d",h);putchar('\n');
+ FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
+ FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"r"):0;char line[200];assert(!getenv("DEALS")||deals);if(deals)for(int i=0;i<first;i++)assert(fgets(line,sizeof line,deals));
+ int show=getenv("SHOW")&&atoi(getenv("SHOW")),on=boards||show;assert(!track||!on);
+ printf("game,goal,made,won,exact");for(int h=CAP;h>0;h-=10)printf(",at%d",h);if(show){printf(",dealt,final,topped,made10");for(int k=1;k<=K;k++)printf(",p%d",k);}putchar('\n');
  for(int g=first;g<first+count;g++){
-  Pieces r={mix64(g+0x7e4ull)};Board b={0};float seen[11];for(int i=0;i<11;i++)seen[i]=-1;double exact=-1;int over=0,won=0,made=0;static Record kept[CAP];int records=0;float trail[CAP+1];for(int i=0;i<CAP;i++)trail[i]=-1;trail[CAP]=0;
+  if(deals)assert(fgets(line,sizeof line,deals)&&strspn(line,"IOJLSZT")>=CAP-3);
+  char dealt[CAP+1]={0};float ten[K];int madeTen=-1;Pieces r={mix64(g+0x7e4ull)};Board b={0};float seen[11];for(int i=0;i<11;i++)seen[i]=-1;double exact=-1;int over=0,won=0,made=0;static Record kept[CAP];int records=0;float trail[CAP+1];for(int i=0;i<CAP;i++)trail[i]=-1;trail[CAP]=0;
   for(int h=CAP;h>0;h--){
    int k=want-b.tetrises;float p[K];int most=chances(&b,h,p);
    if(boards){Record *z=kept+records++;for(int y=0;y<20;y++){z->rows[y]=0;for(int x=0;x<10;x++)z->rows[y]|=(b.rows[y]>>(9-x)&1)<<x;}z->left=h;z->made=b.tetrises;z->goal=want;z->game=g;}
+   if(h==10){memcpy(ten,p,sizeof ten);madeTen=b.tetrises;}
    if(track)trail[CAP-h]=p[k-1];
    if(over){k=1;while(k<K&&p[k]>=.5f)k++;goto choose;}
    if(h%10==0)seen[h/10]=p[k-1];
    if(exact<0&&most<k)exact=p[k-1]; // from here the chance is known
-   if(p[k-1]==0){if(!boards)break;over=1;made=b.tetrises;k=1;while(k<K&&p[k]>=.5f)k++;}
+   if(p[k-1]==0){if(!on)break;over=1;made=b.tetrises;k=1;while(k<K&&p[k]>=.5f)k++;}
    choose:;
    int q=pruned&&(h==2||h==3)?dealPruned(&b,h,&r):nextPiece(&r);if(KNOWNI&&h==1)q=0;
+   if(deals&&h>3)q=(int)strcspn("IOJLSZT",(char[]){line[CAP-h],0});
+   dealt[CAP-h]="IOJLSZT"[q];
    Board a[MAXC];float u[MAXC];int m=choices(&b,q,a),best=0;if(!m){b.finished=1;break;}
    for(int j=0;j<m;j++){float v[K];afterLanding(&b,a+j,h,v);u[j]=v[k-1];if(u[j]>u[best])best=j;}
    if(look&&u[best]>0&&u[best]<1){
@@ -206,11 +215,12 @@ static int playGames(int argc,char **argv){
      int left1=k-(a[i].tetrises>b.tetrises);float v=left1?a[i].finished?0:reply(a+i,h-1,left1):1;if(v>top){top=v;pick=i;}}
     best=pick;
    }
-   b=a[best];trail[CAP]=CAP-h+1;if(!over&&b.tetrises>=want){won=over=1;made=want;if(!boards)break;}
+   b=a[best];trail[CAP]=CAP-h+1;if(!over&&b.tetrises>=want){won=over=1;made=want;if(!on)break;}
    if(b.finished)break;
   }
   printf("%d,%d,%d,%d,%.7g",g,want,over?made:b.tetrises,won,exact<0?(double)won:exact);
   for(int i=10;i>0;i--){if(seen[i]<0)putchar(',');else printf(",%.5g",seen[i]);}
+  if(show){printf(",%s,%d,%d,%d",dealt,b.tetrises,b.finished,madeTen);for(int k=1;k<=K;k++)printf(",%.5g",madeTen<0?0:k<=madeTen?1:ten[k-1-madeTen]);}
   putchar('\n');if(track)assert(fwrite(trail,sizeof trail,1,track)==1);
   if(boards)for(int i=0;i<records;i++){kept[i].final=b.tetrises;kept[i].topped=b.finished;assert(fwrite(kept+i,sizeof(Record),1,boards)==1);}
  }

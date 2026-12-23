@@ -300,9 +300,9 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 
 **Done:** clear on both tests, +19.6 ± 2.4 Tetrises less luck (+21.4 ± 7.2 plain) at equal time and +37.3 ± 2.8 (+49.8 ± 8.3) over the player as it was ([results](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces)). So 136–137 now counts as used at 10,000 pieces.
 
-## The larger dial at 10,000 pieces (fixed 23 December, 16:40 UTC, before any race)
+## The larger dial at 10,000 pieces (fixed 23 December, 16:35 UTC, before any race)
 
-In development the [larger high-rate dial](results/dial/larger-high-plan.md) with its own pruner, searching two ahead, made 682.7 ± 5.9 Tetrises. This tests it once against the [record player](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces) at equal time. **It waits for the coordinator's yes.**
+In development the [larger high-rate dial](results/dial/larger-high-plan.md) with its own pruner, searching two ahead, made 682.7 ± 5.9 Tetrises. This tests it once against the [record player](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces) at equal time. The coordinator approved this one run at 16:36 UTC, before the start.
 
 **Players,** 1,024 races each, all of blocks 132–135, 10,000 pieces, the same pieces for both, each played once:
 
@@ -311,7 +311,7 @@ In development the [larger high-rate dial](results/dial/larger-high-plan.md) wit
 | 1. larger | `models/tetris-s24-36-24-96-high-dial-1.bin` | best 3 landings, two pieces ahead with 1 reply each, `models/pruner/larger-high-dial-1.net` at `PRUNE=99,.8` | 1.01 ms |
 | 2. record | `models/tetris-rc-high-dial-1.bin` | best 4 landings, one piece ahead (`SEARCH=4`) | 1.04 ms |
 
-- The record player was confirmed with its best 3, at 0.79 ms. It gets a fourth so that it has at least as much time.
+- The record player was confirmed with its best 3, at 0.79 ms. It gets a fourth so that it has at least as much time. **That doesn't weaken it:** best 4 less best 3 is −1.1 ± 1.7 Tetrises less luck (−5.3 ± 7.3 plain) on 160 paired development races, block 1, races 0–159 ([races](results/dial/larger-high-10000.csv)). The coordinator's rule was to keep best 3 only if best 4 was worse by more than 2 errors.
 - Each player's price of a life is pieces left × Tetrises a piece at that price, from its own table: `results/dial/rate-table-larger-high-1.csv` and `results/dial/rate-table-high-1.csv`.
 - **Blocks 132–135 were used once before,** at 10,000 pieces, to confirm the horizon-500 network. No dial, pruner or search setting here was trained, picked or tried on them. **136–137 are left out** because the record player earned its record there.
 
@@ -322,6 +322,7 @@ In development the [larger high-rate dial](results/dial/larger-high-plan.md) wit
 - **Expected errors:** about ±1 less luck and ±3.5 plain.
 - **No partial results are read.** `tools/largerconfirm.py` holds the rule and refuses to run on fewer than all 2,048 races.
 - A win confirms this network with its pruner and search, not the recipe. There is no second seed yet.
+- **Topping out:** the two-ahead players topped out in 13–14% of the deciding races on block 1, against 5% for high dial 1 on block 3. Harder pieces don't explain it: the record player topped out in 7.5% on both sets. Races that swap the players across the two sets are half done and finish after this run.
 
 ## The better search at 1,000 pieces (fixed 23 December, 03:31 UTC, before any scored race)
 

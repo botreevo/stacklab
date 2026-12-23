@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 16:58. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 17:19. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -22,7 +22,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo8 | **340:** labelling with playouts the moves where the new record network and its near-equals disagree, tested on the same set as Turbo3 | Fit on those labels and race it | about 17:45, read together with Turbo3's |
 | Turbo9 | How kind a deal is, for n or more Tetrises at every n below ten; started 14:19. Done: with search, the player's chance of a ten on a deal is 1.57 times the one without, slightly less on the kindest deals | The same with Turbo12's new pair | about 19:00 |
 | Turbo10 | **10,000 pieces:** the larger dial with its own pruner won the deciding races, 682.7 ± 5.9 against 670.3 ± 6.1 (+10.2 ± 2.3 with luck out). Confirming it against the record player, 1,024 reserved pairs, approved 16:39 | A second seed of the larger dial, about 4 hours: at 60% rate it makes about 60,000 Tetrises a life without search, against 15,400 | about 18:45 |
-| Turbo11 | **340:** the first look at repeating the playout step from the new record network, half the labels on close calls. Teaching from networks of our own strength is closed: +0.016 ± 0.013 | The full step, if it pays | about 17:30 |
+| Turbo11 | Its half of repeating the playout step is finished and tested; read with the rest at about 17:45. Meanwhile the second seed of the larger high-rate dial, for Turbo10 | The full step at 340, if the read passes | dial about 21:30 |
 | Turbo12 | **Step 1 of the forecast is finished and passed its final test.** Done too: a picture of two ways to weaken the player, with Andrew for a decision. The kinder ending's exact chances are done too. Now training with restarts, judged by pieces per goal | To be decided on the result | cheap check about 17:45; if it passes, trained and tested about 23:30 |
 | Turbo13 | A clean repeat of the goals 1 to 9 network from scratch; the first repeat did as well. Step 2's runs start provisionally on the choices we recommended, to be thrown away if Andrew chooses differently | **Step 2's training,** 7 to 9 hours, once Andrew has answered; then a player's level and the predictions | repeat scored about 17:30, provisional runs about 02:30 on the 24th |
 | Turbo14 | **40% rate, long lives:** an independent start for the 115,670-weight player in one stage from random weights, the price on dying adjusting itself to hold a 40% Tetris rate. All four short starts took off, and one with an edge well goes on. Stops at the quarter mark if under 0.7M Tetrises a life | To be decided on the result | passed the quarter mark with 1.24M Tetrises a life; verdict 22:00 |

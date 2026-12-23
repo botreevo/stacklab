@@ -1,0 +1,19 @@
+comparison,setting,set_gap,set_se,race_gap,race_se,races,order
+taught seed 1 less record,.001 three ahead,0.458,0.058,0.49,0.21,2048,race first
+taught seed 2 less record,.001 three ahead,0.371,0.058,0.49,0.22,2048,race first
+54000 less record,.001 three ahead,0.255,0.050,0.20,0.21,2048,race first
+flipped 642556484 at 8200 less record,.001 three ahead,-0.845,0.067,-0.74,0.22,2048,set first
+record-a and -b at 39800 less record,.001 three ahead,0.157,0.037,-0.07,0.19,2048,race first
+trace .875 less controls,.001 three ahead,0.006,0.034,-0.02,0.13,4096,race first
+trace .95 less controls,.001 three ahead,-0.105,0.030,-0.23,0.11,4096,race first
+trace .98 less controls,.001 three ahead,-0.265,0.049,-0.32,0.13,4096,race first
+self-play by search less ordinary at 39800,.001 three ahead,0.182,0.039,0.215,0.051,2048 a pair with luck out,set first
+taught mean less record,no search,1.046,0.086,1.88,0.13,8192,race first
+54000 less record,no search,0.664,0.080,1.14,0.15,8192,race first
+record-a and -b at 39800 less record,no search,0.404,0.064,0.93,0.13,8192,race first
+trace .98 less controls,no search,-0.650,0.071,-0.76,0.13,8192,race first
+flipped 642556484 at 8200 less record,no search,-2.395,0.115,-1.87,0.15,8192,set first
+self-play by search less ordinary at 33800,no search,0.019,0.055,-0.67,0.10,8192,race first
+record .002 two ahead less .001,settings,-0.416,0.036,-0.45,,2048,race first
+record .01 two ahead less .001,settings,-0.898,0.052,-1.04,,2048,race first
+record no search less .001,settings,-5.101,0.109,-6.25,,2048,race first

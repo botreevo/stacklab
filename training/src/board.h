@@ -27,7 +27,7 @@ static int FIRST[28];
 // run that is the same game, except that the rows left at a death cost nothing. Then the price on dying is all a death
 // costs, so it can go lower without a fast death paying for itself. A price of 300 / c makes a death worth 1/c lines.
 // NESFIRST=n, with TETRIS_ONLY=1, makes the trainer (pool.c) pay the usual 40, 100, 300 and 1200 for its first n updates.
-// From random weights Tetrises are too rare to learn from. Everything else, race included, pays for Tetrises only.
+// From random weights Tetrises are rare at first, and a run can lock up with every board full. Everything else, race included, pays for Tetrises only.
 #ifndef NESFIRST
 #define NESFIRST 0
 #endif
@@ -66,6 +66,9 @@ typedef struct {
   int linesCleared, horizon, finished, score, tetrises;
 #if BUDGETS
   int budget; // a setting: see BUDGETS in net.h
+#endif
+#if NES
+  int last; // 1 + the piece dealt last, 0 if unknown, which sets the odds of the next
 #endif
 } Board;
 
@@ -211,6 +214,9 @@ static int choices(const Board *b, int piece, Board *out) {
   int pg[MAXC], pr[MAXC], pc[MAXC], h[10];
   int n = placements(b, piece, pg, pr, pc, h);
   for (int k = 0; k < n; k++) out[k] = after(b, pg[k], pr[k], pc[k]);
+#if NES
+  for (int k = 0; k < n; k++) out[k].last = piece + 1;
+#endif
   return n;
 }
 
@@ -244,9 +250,6 @@ static int nextLongPiece(LongPieces *p) { p->state += 0x9e3779b97f4a7c15ull; ret
 // from the seven, and keep it. NES=2 also has the console's uneven second roll: (0-7 + the last piece's number) mod 7
 // in the console's own order of pieces, so one piece of the seven comes twice as often. FOLLOWS(rng, piece) says what
 // was dealt last, for play that starts in the middle of a game.
-#ifndef NES
-#define NES 0
-#endif
 #if NES
 #if !LONG_CYCLE
 #error "NES needs LONG_CYCLE=1"
@@ -267,6 +270,16 @@ static int nextNesPiece(NesPieces *p) {
 #define LongPieces NesPieces
 #define nextLongPiece nextNesPiece
 #define FOLLOWS(rng, piece) ((rng).last = (piece) + 1)
+#if NES == 1
+// 7 times each piece's chance after `last`, and a piece by those odds.
+static void nesOdds(int last, double *odds) { for (int p = 0; p < 7; p++) odds[p] = !last ? 1 : p + 1 == last ? 1 / 4. : 9 / 8.; }
+static int nesDeal(int last, Pieces *luck) {
+  double odds[7], u = 7 * uniform(luck); int p = 0;
+  nesOdds(last, odds);
+  while (p < 6 && (u -= odds[p]) >= 0) p++;
+  return p;
+}
+#endif
 #else
 #define FOLLOWS(rng, piece) ((void)0)
 #endif

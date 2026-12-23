@@ -257,7 +257,7 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
   luck:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true};
    // Only for the deal the network knows. And nothing is fetched, or worked out, until luck is wanted.
-   {const p=await open(phone,'?luck=1&pieces=50');assert(await p.isHidden('#luckBox'));assert.equal(await p.evaluate(()=>settings.luck),0);const asked=[];p.on('request',r=>asked.push(r.url()));await p.goto(root+'tricks/');await tap(p,await finger(p));assert(asked.length>5&&!asked.some(u=>/model|worker|bin/.test(u)),asked.join());assert.equal(await p.evaluate(()=>worker),null)}
+   {const p=await open(phone,'?luck=1&pieces=50');assert(await p.isHidden('#luckBox'));assert.equal(await p.evaluate(()=>settings.luck),0);const asked=[];p.on('request',r=>asked.push(r.url()));await p.goto(root+'tricks/?forecast=off');await tap(p,await finger(p));await p.waitForTimeout(500);assert(asked.length>5&&!asked.some(u=>/model|worker|bin/.test(u)),asked.join());assert.equal(await p.evaluate(()=>worker),null)}
    const p=await open(phone,'?odds=on'),f=await finger(p),state=()=>p.evaluate(()=>({board:game.board.join(''),pieces:game.pieces.join(),luck:settings.luck,variant,odds:game.odds})),say=async()=>{await near(p);return p.textContent('#say')};
    const put=async k=>{await p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k);await dealt(p)},V='{"pieces":100,"last":true,"guarantees":false,"finish":2';
    assert.deepEqual((await state()).odds.map(o=>Math.round(o*1000)),Array(7).fill(143));await p.evaluate(()=>scrollTo(0,9999));await shot(p,'luck-off');
@@ -332,30 +332,33 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
    const at=(width,height)=>({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:2}),V='{"pieces":100,"last":true,"guarantees":false,"finish":2}',put=(p,k)=>p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k),plain=async(p,until)=>{while(!await p.evaluate(()=>game.over)&&!await p.evaluate(until))await put(p,(await choose(p)).k)};
    const ready=p=>p.waitForFunction(()=>outlook&&!wonder&&!busy),goals=async p=>{await ready(p);return p.evaluate(()=>[...document.querySelectorAll('#goals dt')].map(e=>[e.textContent,e.nextSibling.textContent]))},level=async(p,tricks)=>{await p.evaluate(([V,tricks])=>localStorage.setItem('tricks',JSON.stringify({carried:true,dragged:true,best:{[V]:{tricks,times:Array(tricks).fill(5),ms:9,count:3}}})),[V,tricks]);await p.reload()};
    const fits=p=>p.evaluate(()=>[...document.querySelectorAll('#forecast *')].every(e=>{const a=e.getBoundingClientRect(),b=document.getElementById('forecast').getBoundingClientRect();return !a.width||a.top>=b.top-1&&a.bottom<=b.bottom+1&&a.right<=b.right+1})&&document.documentElement.scrollWidth<=innerWidth&&document.getElementById('rotate').getBoundingClientRect().bottom<=innerHeight),off=p=>p.evaluate(()=>!outlook&&document.getElementById('forecast').classList.contains('off'));
-   // Nothing of it unless it is asked for.
-   {const p=await open(at(390,664));assert(await p.isHidden('#forecast'));assert(!await p.evaluate(()=>worker||foreseeing||document.body.classList.contains('foreseeing')))}
-   const p=await open(at(390,664),'?forecast=on&seed=347');
+   // It comes after the page is up, which can be played before. With ?forecast=off nothing is fetched.
+   {const p=await open(at(390,664),'?forecast=off');await p.waitForTimeout(500);assert(await p.isHidden('#forecast'));assert(!await p.evaluate(()=>worker||document.body.classList.contains('foreseeing')));
+    let let1=null;meddle=(u,r)=>{if(!u.endsWith('luck.bin')||let1)return false;let1=()=>{r.writeHead(200);r.end(fs.readFileSync(path.join(site,'tricks/luck.bin')))};return true};await p.goto(root+'tricks/');await tap(p,await finger(p));await p.waitForTimeout(400);assert(await off(p));assert.equal(await p.evaluate(()=>game.placed),1);let1();await ready(p);assert(!await off(p));meddle=null;
+    // The check that links with luck need isn't made for it, but it is once there is luck.
+    assert(!await p.evaluate(()=>comparing||agrees()!==undefined));await p.evaluate(()=>{again(newSeed())});await p.evaluate(()=>change(1));assert(await p.evaluate(()=>!!comparing));assert(await p.isHidden('#forecast'));assert.deepEqual(p.errors,[])}
+   const p=await open(at(390,664),'?seed=347');
    // What the worker is told: the board, the piece in hand, the pieces left and the tricks, and once a game the games before it. Not the pieces to come.
-   await p.evaluate(()=>{window.sent=[];const post=worker.postMessage.bind(worker);worker.postMessage=m=>{sent.push([Object.keys(m).sort().join(),Object.keys(m.state).sort().join(),m.state.left===100-game.placed&&m.piece===game.piece]);post(m)}});
+   await ready(p);await p.evaluate(()=>{window.sent=[];const post=worker.postMessage.bind(worker);worker.postMessage=m=>{sent.push([Object.keys(m).sort().join(),Object.keys(m.state).sort().join(),m.state.left===100-game.placed&&m.piece===game.piece]);post(m)}});
    assert.deepEqual(await goals(p),[],'no level yet');await p.waitForTimeout(400);await shot(p,'forecast-new');await plain(p,()=>game.placed>=30);await ready(p);assert(await p.evaluate(()=>sent.length>5&&sent.every(([m,s,same])=>m==='key,piece,state'&&s==='board,left,pieces,tricks'&&same)));
    assert(await p.evaluate(()=>Math.abs(outlook.reduce((a,b)=>a+b)-1)<1e-9&&outlook.slice(0,game.tricks).every(x=>!x)));assert(await fits(p));
    // The numbers are the network's own, worked out apart from the page.
    {const[x,shown]=await p.evaluate(()=>[{board:[...game.board],left:100-game.placed,tetrises:game.tricks,piece:game.piece,games:Forecast.games(kept(),USUAL)},outlook]),m=require('../luck-model.js')(new Uint8Array(fs.readFileSync(path.join(site,'tricks/luck.bin'))).buffer),y=m.chances(x,m.level(x.games),x.piece);y.forEach((v,n)=>assert(Math.abs(v-shown[n])<1e-9,n+''))}
    // Against a level: before it, at it and past it.
-   await level(p,2);await p.goto(root+'tricks/?forecast=on&seed=1921');let g=await goals(p);assert.deepEqual(g.map(x=>x[0]),['Match','Level up']);assert(g.every(x=>/^[<>~]?\d+%$/.test(x[1])));await plain(p,()=>game.tricks===1);await ready(p);await p.waitForTimeout(400);assert(await fits(p));await shot(p,'forecast');
+   await level(p,2);await p.goto(root+'tricks/?seed=1921');let g=await goals(p);assert.deepEqual(g.map(x=>x[0]),['Match','Level up']);assert(g.every(x=>/^[<>~]?\d+%$/.test(x[1])));await plain(p,()=>game.tricks===1);await ready(p);await p.waitForTimeout(400);assert(await fits(p));await shot(p,'forecast');
    await plain(p,()=>game.tricks===2);g=await goals(p);assert.deepEqual(g[0],['Match','✓']);assert.equal(g[1][0],'Level up');await plain(p,()=>game.tricks===3);g=await goals(p);assert.deepEqual(g[0],['Level up','✓']);assert.equal(g[1][0],'One more');await p.waitForTimeout(400);assert(await fits(p));await shot(p,'forecast-up');
-   // None while the dealing keeps a myth possible, nor once it is over, nor in practice.
-   await plain(p,()=>game.hope);assert(await p.evaluate(()=>game.hope));assert(await off(p),'none at the end of a possible myth');await plain(p,()=>false);await p.tap('#mythOn');assert(await off(p));
-   await p.waitForTimeout(800);assert(!(await p.getAttribute('#link','href')).includes('forecast'));await p.tap('#same');await plain(p,()=>game.placed>=9);await p.waitForTimeout(200);assert(await p.evaluate(()=>practice)&&await off(p));
+   // None in the last pieces, where nobody has shown that it is sound, nor once it is over, nor in practice.
+   await plain(p,()=>game.placed===90);await ready(p);await plain(p,()=>game.placed===91);assert(await off(p),'none in the last pieces');await plain(p,()=>false);await p.tap('#mythOn');assert(await off(p));
+   await p.waitForTimeout(800);await p.tap('#same');await plain(p,()=>game.placed>=9);await p.waitForTimeout(200);assert(await p.evaluate(()=>practice)&&await off(p)&&await p.isHidden('#forecast'));
    // Nor with luck, and it comes back without.
-   await p.goto(root+'tricks/?forecast=on&seed=5');await ready(p);await p.tap('#more');assert(await off(p));await p.tap('#less');await ready(p);assert.equal(await p.evaluate(()=>settings.luck),0);
+   await p.goto(root+'tricks/?seed=5');await ready(p);await p.tap('#more');assert(await off(p));await p.tap('#less');await ready(p);assert.equal(await p.evaluate(()=>settings.luck),0);
    // The myth: nothing above it.
-   await level(p,10);await p.goto(root+'tricks/?forecast=on&seed=8');assert.deepEqual((await goals(p)).map(x=>x[0]),['Match']);
-   for(const q of['finish=off','pieces=50','demo=finish']){await p.goto(root+'tricks/?forecast=on&'+q);assert(await p.isHidden('#forecast'),q)}
-   for(const[w,h]of[[320,568],[430,820],[360,640],[740,360]]){const c=await open(at(w,h),'?forecast=on');await level(c,8);await ready(c);await plain(c,()=>game.placed>=8);await ready(c);await c.waitForTimeout(400);assert(await fits(c),w+'');await shot(c,'forecast-'+w);assert.deepEqual(c.errors,[])}
-   const d=await open({viewport:{width:1280,height:800},colorScheme:'dark'},'?forecast=on');await level(d,4);await ready(d);await d.waitForTimeout(400);await shot(d,'forecast-desktop');
+   await level(p,10);await p.goto(root+'tricks/?seed=8');assert.deepEqual((await goals(p)).map(x=>x[0]),['Match']);
+   for(const q of['finish=off','pieces=50','demo=finish']){await p.goto(root+'tricks/?'+q);assert(await p.isHidden('#forecast'),q)}
+   for(const[w,h]of[[320,568],[430,820],[360,640],[740,360]]){const c=await open(at(w,h));await level(c,8);await ready(c);await plain(c,()=>game.placed>=8);await ready(c);await c.waitForTimeout(400);assert(await fits(c),w+'');await shot(c,'forecast-'+w);assert.deepEqual(c.errors,[])}
+   const d=await open({viewport:{width:1280,height:800},colorScheme:'dark'});await level(d,4);await ready(d);await d.waitForTimeout(400);await shot(d,'forecast-desktop');
    // Without the network there is none, and the game plays on.
-   meddle=(u,r)=>u.endsWith('luck.bin')&&(r.writeHead(500),r.end(),true);const c=await open(at(390,664),'?forecast=on');await tap(c,await finger(c));await c.waitForTimeout(300);meddle=null;assert(await off(c)&&!(await c.textContent('#say')).includes('Luck'));assert.deepEqual([...p.errors,...d.errors],[])},
+   meddle=(u,r)=>u.endsWith('luck.bin')&&(r.writeHead(500),r.end(),true);const c=await open(at(390,664));await tap(c,await finger(c));await c.waitForTimeout(300);meddle=null;assert(await off(c)&&!(await c.textContent('#say')).includes('Luck'));assert.deepEqual([...p.errors,...d.errors],[])},
   // Saving the games to a file. Whatever is played in between, what was in one file is the same in the next, and nothing is in it twice.
   file:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},V='{"pieces":100,"last":true,"guarantees":false,"finish":2}',L=V.replace('}',',"luck":1}'),sum=a=>a.reduce((x,y)=>x+y,0);

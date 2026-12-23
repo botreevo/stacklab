@@ -86,7 +86,7 @@ const newSeed=()=>{for(;;){const seed=crypto.getRandomValues(new Uint32Array(1))
 // With luck the pieces depend on the board, so practice deals the ones that came before, from whichever game went furthest, and new ones after.
 function rehearse(seed,known){const games=demo?[]:playedBefore(seed,variant);practice=!!known||games.length>0;trail=practice?Trail.build(games):null;
  return settings.luck&&games.length?Trail.types(games.map(e=>e.pieces).reduce((a,b)=>b.length>a.length?b:a)):undefined}
-function begin(seed,known){const script=rehearse(seed,known);waiting=null;if(settings.luck)load();game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings,script);if(settings.luck)game.model=Luck.VERSION;spent=0;since=null;times=[];flash=null;$('end').hidden=$('ask').hidden=true;ready()}
+function begin(seed,known){without=false;const script=rehearse(seed,known);waiting=null;if(settings.luck)load();game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings,script);if(settings.luck)game.model=Luck.VERSION;spent=0;since=null;times=[];flash=null;$('end').hidden=$('ask').hidden=true;ready()}
 function ready(){lock=foreseen=-1;ps=game.over?[]:Rules.placements(game.board,game.piece);
  ghosts=trail?Trail.from(trail,game).flatMap(m=>{const k=ps.findIndex(p=>p.turn===m.turn&&p.row===m.row&&p.col===m.col);return k<0?[]:[{k,tricks:game.tricks+m.more}]}):[];
  centres=ps.map(m=>Aim.centre(Rules.cellsOf(game.piece,m)));targets=Aim.spread(centres);disarm();dirty=true;show()}
@@ -133,9 +133,9 @@ $('less').onclick=()=>change(-.5);$('more').onclick=()=>change(.5);$('luckBox').
 let worker=null,able=false,trouble=false,busy=false,next=null,waiting=null; // waiting: the placement waiting for its odds
 const known=new Map(),keyOf=(s,luck)=>luck+'/'+s.left+'/'+s.tricks+'/'+s.board.map(v=>v?1:0).join('');
 function load(){
- if(worker||demo)return;trouble=able=busy=false;dirty=true;const failed=()=>{if(worker!==mine)return;wonder=since0=null;tell(null);if(mine)mine.terminate();worker=waiting=null;able=busy=false;trouble=dirty=true};let mine=null;
- try{mine=worker=new Worker('luck-worker.js?v='+Luck.VERSION)}catch{failed();return}
- mine.onerror=failed;mine.onmessage=({data})=>{if(worker!==mine)return;if(data.failed){failed();return}if(data.ready){able=dirty=true;if(agrees()===undefined)compare();return}
+ const checked=()=>{if((settings.luck||wanted)&&agrees()===undefined)compare()};if(worker&&able)checked();if(worker||demo)return;trouble=able=busy=false;dirty=true;const failed=()=>{if(worker!==mine)return;wonder=since0=null;without=true;tell(null);if(mine)mine.terminate();worker=waiting=null;able=busy=false;trouble=dirty=true};let mine=null;
+ try{mine=worker=new Worker('luck-worker.js?v='+Luck.FILES)}catch{failed();return}
+ mine.onerror=failed;mine.onmessage=({data})=>{if(worker!==mine)return;if(data.failed){failed();return}if(data.ready){able=dirty=true;checked();return}
   busy=false;if(data.chances){if(data.key===wondered)tell(data.chances);ask();return}known.set(data.key,data.odds);ask();if(waiting&&known.has(waiting.key))drop()}}
 // A link to a game with luck is only that game where the odds are the same to the last digit. Each browser finds out once, for each model, apart
 // from the play. Until it has, there are no such links here. Whoever plays without them loses nothing if it fails.
@@ -143,7 +143,7 @@ const agrees=()=>{const c=read().check;return isObject(c)&&c.model===Luck.VERSIO
 let comparing=null;
 function compare(then=()=>{}){
  if(comparing)return;const done=({data})=>{comparing.terminate();comparing=null;if(!data.failed)write({check:{model:Luck.VERSION,browser:navigator.userAgent,same:data.same}});showLink();then(data.same)};
- try{comparing=new Worker('luck-worker.js?v='+Luck.VERSION+'&check')}catch{then();return}comparing.onmessage=done;comparing.onerror=()=>done({data:{failed:true}})}
+ try{comparing=new Worker('luck-worker.js?v='+Luck.FILES+'&check')}catch{then();return}comparing.onmessage=done;comparing.onerror=()=>done({data:{failed:true}})}
 function showLink(){$('link').parentElement.hidden=demo==='myth'||!demo&&!!settings.luck&&!agrees()}
 function ask(){if(!worker||busy||!next&&!wonder)return;busy=true;if(next){worker.postMessage(next);next=null}else{worker.postMessage(wonder);wonder=null}} // the odds come first: a piece may be waiting for them
 // What has to be worked out before this placement can be made, or null if the next piece doesn't hang on it.
@@ -152,15 +152,17 @@ function wish(k){
  const r=Rules.after(game.board,game.piece,ps[k]);if(r.topped)return null;const state=Rules.stateOf(r.board,settings,game.dealt,game.tricks+(r.full.length===4));return{key:keyOf(state,settings.luck),state,luck:settings.luck}}
 function foresee(k){const w=wish(k);if(!w||known.has(w.key)){next=null;return}next=w;ask()}
 Rules.useLuck((state,luck)=>{if(state.left===state.pieces)return Luck.FIRST[luck];const odds=known.get(keyOf(state,luck));if(!odds)throw Error('a piece was wanted before its odds');known.clear();return odds});
-// ?forecast=on: what the game may come to, from the board, the piece in hand, the pieces left, the tricks so far and the player's games before
+// The forecast: what the game may come to, from the board, the piece in hand, the pieces left, the tricks so far and the player's games before
 // this one: nothing the player can't see. Play never waits for it: the last one stays up until the next is there. There is none with luck,
-// which it doesn't allow for, nor in practice, where the pieces are known already, nor at the very end while a myth is possible, as the dealing
-// then keeps it so and the network doesn't know that, nor for other deals than the usual one, which it knows nothing about.
-const USUAL=variantOf(Rules.DEFAULTS),foreseeing=query.get('forecast')==='on'&&!demo&&variantOf({...settings,luck:0})===USUAL;let wonder=null,wondered='',outlook=null,since0=null; // since0: the game that the worker has the player's level for
-document.body.classList.toggle('foreseeing',foreseeing);document.body.classList.toggle('readout',query.get('odds')==='on');$('forecast').hidden=!foreseeing;
+// which it doesn't allow for, nor in practice, where the pieces are known already, nor for other deals than the usual one, which it knows nothing
+// about. Its numbers have been found sound up to ten pieces from the end, so there it stops. If it can't be had there is just none.
+const USUAL=variantOf(Rules.DEFAULTS),SOUND=10,foreseeing=query.get('forecast')!=='off'&&!demo&&variantOf({...settings,luck:0})===USUAL;
+let wonder=null,wondered='',outlook=null,since0=null,settled=false,without=false; // since0: the game that the worker has the player's level for. settled: the page is up, and can be played. without: it couldn't be had in this game
+document.body.classList.toggle('readout',query.get('odds')==='on');
 const COLUMNS=Array.from({length:11},(_,n)=>{const e=document.createElement('span'),bar=document.createElement('i'),b=document.createElement('b');b.textContent=n;e.append(bar,b);$('chances').append(e);return e});
 function lookAhead(){
- if(!foreseeing)return;if(barred||practice||settings.luck||game.over||game.hope){if(wonder&&wonder.games)since0=null;wonder=null;wondered='';tell(null);return}
+ const on=foreseeing&&!barred&&!practice&&!settings.luck;$('forecast').hidden=!on;document.body.classList.toggle('foreseeing',on);
+ if(!on||!settled||without||game.over||settings.pieces-game.placed<SOUND){if(wonder&&wonder.games)since0=null;wonder=null;wondered='';tell(null);return}
  load();const state=Rules.stateOf(game.board,settings,game.placed,game.tricks),fresh=since0!==game.seed;if(fresh)tell(null);
  wondered=[game.seed,keyOf(state,0)].join();wonder={key:wondered,state,piece:game.piece,...(fresh||wonder&&wonder.games)&&{games:fresh?Forecast.games(kept(),USUAL):wonder.games}};since0=game.seed;ask()}
 function tell(chances){
@@ -378,3 +380,4 @@ function gate(){
 $('barOn').onclick=()=>{const url=new URL(location);unlink(url);url.searchParams.delete('luck');location.replace(url)};
 if(!gate())enter();
 requestAnimationFrame(frame);
+const whenUp=()=>setTimeout(()=>{settled=true;lookAhead()},200);if(document.readyState==='complete')whenUp();else addEventListener('load',whenUp);

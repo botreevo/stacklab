@@ -1,11 +1,13 @@
 'use strict';
 // Luck: how the odds of the seven pieces lean, given the board. luck-model.js works them out with the network in luck.bin, always in
-// luck-worker.js, as it takes too long to do between two frames. Nothing is fetched until a game with luck is wanted.
+// luck-worker.js, as it takes too long to do between two frames. It is fetched once a game with luck, or the forecast, is wanted.
 // What the page needs to know without the network is here. Loaded by the page, by the worker and by src/rules-test.js.
 const Luck=(()=>{
  // Which odds these are: the checksum of the model, from luck-check.js. Kept with every game that has luck, and part of the address the
  // files are fetched from, so that an old copy of one is never used with a new copy of another. A new model needs a new one, and new FIRST.
  const VERSION='4eb08e9e';
+ // Which files these are, for their address: it goes up when they change though the odds don't.
+ const FILES=VERSION+'-2';
  // The network only knows this deal.
  const fits=s=>s.pieces===100&&s.last&&!s.longs&&!s.evens;
  // The odds of the first piece at each setting, so that a game can start before the network is here. In the order I O J L S Z T.
@@ -24,5 +26,5 @@ const Luck=(()=>{
   const model=make(bytes),odds=({board,left,tricks},luck)=>model.odds({board,left,tetrises:tricks},luck),empty={board:new Uint8Array(200),left:100,tricks:0};
   for(const luck of[-2,1])if(odds(empty,luck).some((o,p)=>!(Math.abs(o-FIRST[luck][p])<1e-9)))throw Error('these are not the odds they should be');
   return odds}
- return{VERSION,FIRST,fits,open}})();
+ return{VERSION,FILES,FIRST,fits,open}})();
 if(typeof module!=='undefined')module.exports=Luck;

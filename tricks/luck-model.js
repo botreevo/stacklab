@@ -4,7 +4,8 @@
 //   const luck = makeLuck(arrayBuffer);         // the bytes of luck.bin
 //   luck.odds(state, z)                         // 7 odds adding up to 1, for I O J L S Z T
 //   luck.chances(state, player[, piece])        // the chance of each final count, 0 to 10 Tetrises. player: their average, or what level() gives
-//   luck.level(games)                           // how good a player is, from their games, oldest first
+//   luck.restart(state, player, goal)           // whether a new game is the better bet for `goal` or more Tetrises
+//   luck.level(games[, {varying}])              // how good a player is, from their games, oldest first
 // state: {board: 200 cells from the top left, row by row, 0 = empty; left: pieces still to be dealt, this one included; tetrises: made so far}
 (function (root) {
   'use strict';
@@ -56,7 +57,7 @@
     const bytes = new DataView(buffer), all = new Float32Array(buffer.byteLength >> 2); for (let i = 0; i < all.length; i++) all[i] = bytes.getFloat32(4 * i, true); // whatever the device's byte order
     let at = 0; const take = n => all.subarray(at, at += n);
     const kernel = take(13 * H), byRow = take((10 * H + 1) * R), byCol = take((18 * H + 1) * C), dense = take(F * D), residual = take((D + 1) * D), out = take(D + 1);
-    const mean = take(OWN), scale = take(OWN), first = take((IN + 1) * HIDDEN), second = take((HIDDEN + 1) * COUNTS), settingFor = take(17), reference = take(1)[0], settings = take(1)[0], zs = take(settings), pulls = take(settings), places = take(COUNTS), clocks = take(100 * CLOCK);
+    const mean = take(OWN), scale = take(OWN), first = take((IN + 1) * HIDDEN), second = take((HIDDEN + 1) * COUNTS), settingFor = take(17), reference = take(1)[0], settings = take(1)[0], zs = take(settings), pulls = take(settings), places = take(COUNTS), clocks = take(100 * CLOCK), kindMean = take(OWN), kindScale = take(OWN), kindFirst = take((IN + 1) * HIDDEN), kindSecond = take((HIDDEN + 1) * COUNTS), kindGames = take(COUNTS), chanceSteady = take(1)[0], shapes = take(1)[0], spreads = take(shapes * 29);
     if (at !== all.length) throw new Error('luck.bin is the wrong size');
     // What every window at every place adds to its row and to its column
     const rowPart = new Float32Array(10 * 4096 * R), colPart = new Float32Array(18 * 4096 * C), seen = new Float64Array(H);
@@ -94,15 +95,20 @@
         own.set(time, 2 * D); own[OWN - 1] = value; return { value, own };
       };
     }
-    // The chance of each final count from a judged board, for a player at setting `level`
-    function finals(rows, left, tetrises, own, level) {
-      const x = Float64Array.from(own), h = new Float64Array(HIDDEN), p = new Float64Array(COUNTS), final = new Array(COUNTS).fill(0);
+    // A small network on what the big one makes of a board, and one number more: 11 sums
+    function small(own, extra, mean, scale, first, second) {
+      const x = Float64Array.from(own), h = new Float64Array(HIDDEN), p = new Float64Array(COUNTS);
       for (let i = 0; i < OWN; i++) x[i] = (x[i] - mean[i]) * scale[i];
-      for (let i = 0; i < BUMPS; i++) { const d = level * (BUMPS - 1) / 8 - i; x[OWN + i] = exp(-0.5 * d * d); }
+      for (let i = 0; i < BUMPS; i++) { const d = extra * (BUMPS - 1) - i; x[OWN + i] = exp(-0.5 * d * d); }
       for (let j = 0; j < HIDDEN; j++) h[j] = first[IN * HIDDEN + j];
       for (let i = 0; i < IN; i++) for (let j = 0; j < HIDDEN; j++) h[j] += x[i] * first[i * HIDDEN + j];
       for (let c = 0; c < COUNTS; c++) p[c] = second[HIDDEN * COUNTS + c];
       for (let j = 0; j < HIDDEN; j++) for (let c = 0, v = leak(h[j]); c < COUNTS; c++) p[c] += v * second[j * COUNTS + c];
+      return p;
+    }
+    // The chance of each final count from a judged board, for a player at setting `level`
+    function finals(rows, left, tetrises, own, level) {
+      const p = small(own, level / 8, mean, scale, first, second), final = new Array(COUNTS).fill(0);
       let cells = 0; for (const r of rows) cells += popcount(r);
       const most = Math.min(10, Math.floor((cells + 4 * left) / 40)); let top = -Infinity, sum = 0; // no more Tetrises than there are cells for
       for (let c = 0; c <= most; c++) top = Math.max(top, p[c]);
@@ -139,36 +145,61 @@
       const o = worth.map(v => exp(pull * (v - mean))), sum = o.reduce((a, b) => a + b, 0); return o.map(v => v / sum);
     }
     const averageOf = average => { const a = 2 * Math.min(8, Math.max(0, average)), i = Math.min(15, Math.floor(a)); return settingFor[i] + (a - i) * (settingFor[i + 1] - settingFor[i]); };
-    // How good a player is: the chance that they average 0, .25, ... 7 Tetrises, each as likely as the next before any game is seen. A game quit
-    // unfinished counts as the chances of how it could have ended, worked out again as the level settles. A game counts half as much as one HALF later.
-    const LEVELS = Array.from({ length: 29 }, (_, i) => i / 4), SETTINGS = LEVELS.map(averageOf), HALF = 20, MOST = 200; let starts = null;
-    function atEvery(state) { const rows = read(state), own = judge(state.left)(rows).own; return SETTINGS.map(t => finals(rows, state.left, state.tetrises, own, t)); }
-    function level(games, half = HALF) {
-      if (!starts) starts = atEvery({ board: new Array(200).fill(0), left: 100, tetrises: 0 }).map(f => f.map(v => Math.log(Math.max(v, 1e-9))));
-      const seeds = new Set(), used = [];
+    // How good a game is: LEVELS, averages of 0, .25, ... 7 Tetrises. A steady player's games are all at one level. One who varies draws the level of every
+    // game from a spread of them: KINDS has steady players of every level, then five widths of spread, and how likely each is before any game is seen.
+    const LEVELS = Array.from({ length: 29 }, (_, i) => i / 4), SETTINGS = LEVELS.map(averageOf), HALF = 20, MOST = 200;
+    const KINDS = LEVELS.map((_, i) => ({ before: chanceSteady / 29, draws: LEVELS.map((_, t) => t === i ? 1 : 0) })); for (let i = 0; i < shapes; i++) KINDS.push({ before: (1 - chanceSteady) / shapes, draws: Array.from(spreads.subarray(i * 29, i * 29 + 29)) });
+    // How well the game in hand fits every level, by its board, pieces left and Tetrises so far
+    function fits(state, own) {
+      if (state.left === 100) return LEVELS.map(() => 1);
+      const p = small(own, state.tetrises / 8, kindMean, kindScale, kindFirst, kindSecond), top = Math.max(...p); let last = 0, best = -Infinity; const l = Array.from(p, (v, k) => { if (kindGames[k] > 0) last = k; return Math.max(v - top, -20.7) - kindGames[k]; });
+      for (let k = last + 1; k < COUNTS; k++) l[k] = l[last]; // the network has seen no player that good
+      const f = LEVELS.map(a => { const k = Math.min(9, Math.floor(a / 0.7)), w = a / 0.7 - k, v = l[k] * (1 - w) + l[k + 1] * w; best = Math.max(best, v); return v; }); return f.map(v => exp(v - best));
+    }
+    // What a list of games, oldest first, says of the player: the chances of the level of their next game. An abandoned game counts as how it
+    // could have ended, worked out again as the level settles. A game counts half as much as one HALF later.
+    let starts = null;
+    function level(games, { varying = true, half = HALF } = {}) {
+      if (!starts) { const rows = new Int32Array(20), own = judge(100)(rows).own; starts = SETTINGS.map(t => finals(rows, 100, 0, own, t)); }
+      const seeds = new Set(), used = [], kinds = varying ? KINDS : KINDS.slice(0, 29), log = kinds.map(k => Math.log(k.before));
       for (const g of games) { // the first game on a seed counts, and only at even odds
         if (g.practice || g.luck || g.seed !== undefined && seeds.has(g.seed)) continue;
         if (g.seed !== undefined) seeds.add(g.seed); if (g.finished || g.left < 100) used.push(g);
       }
       const recent = used.slice(-MOST), fixed = new Array(COUNTS).fill(0), open = [];
-      recent.forEach((g, i) => { const w = 0.5 ** ((recent.length - 1 - i) / half); if (g.finished || g.left === 0) fixed[Math.min(10, g.tetrises)] += w; else open.push({ w, ends: atEvery(g) }); });
-      const weigh = h => { const l = starts.map(s => s.reduce((sum, v, c) => sum + h[c] * v, 0)), top = Math.max(...l), p = l.map(v => exp(v - top)), all = p.reduce((a, b) => a + b, 0); return p.map(v => v / all); };
-      let weights = weigh(fixed);
-      for (let i = 0; open.length && i < 40; i++) { const h = fixed.slice(); for (const { w, ends } of open) ends.forEach((f, t) => f.forEach((v, c) => { h[c] += w * weights[t] * v; })); weights = weigh(h); }
-      return { average: weights.reduce((sum, w, t) => sum + w * LEVELS[t], 0), weights, games: recent.length };
+      recent.forEach((g, i) => {
+        const weight = 0.5 ** ((recent.length - 1 - i) / half); if (g.finished || g.left === 0) { fixed[Math.min(10, g.tetrises)] += weight; return; }
+        const rows = read(g), own = judge(g.left)(rows).own; open.push({ weight, ends: SETTINGS.map(t => finals(rows, g.left, g.tetrises, own, t)) });
+      });
+      const counts = kinds.map(k => starts[0].map((_, c) => { let v = 0; for (let t = 0; t < 29; t++) v += k.draws[t] * starts[t][c]; return Math.log(Math.max(v, 1e-9)); }));
+      let weights, steady;
+      const settle = h => { // from how many games ended on each count
+        const l = log.map((v, j) => counts[j].reduce((sum, q, c) => sum + h[c] * q, v)), top = Math.max(...l); let all = 0; weights = new Array(29).fill(0); steady = 0;
+        kinds.forEach((k, j) => { const p = exp(l[j] - top); all += p; if (j < 29) steady += p; k.draws.forEach((v, t) => { weights[t] += p * v; }); }); steady /= all; weights = weights.map(v => v / all);
+      };
+      settle(fixed);
+      for (let i = 0; open.length && i < 40; i++) { const h = fixed.slice(); for (const { weight, ends } of open) ends.forEach((f, t) => f.forEach((v, c) => { h[c] += weight * weights[t] * v; })); settle(h); }
+      return { average: weights.reduce((sum, w, t) => sum + w * LEVELS[t], 0), steady, varying, weights, games: recent.length };
     }
-    function forPlayer(player, f) { // f of a setting, averaged over how good the player may be
+    function forPlayer(player, state, own, f) { // f of a setting, averaged over how good this game may be, given how it's going
       if (typeof player === 'number') return f(averageOf(player));
-      const sum = new Array(COUNTS).fill(0); player.weights.forEach((w, t) => { if (w > 1e-6) f(SETTINGS[t]).forEach((v, c) => { sum[c] += w * v; }); }); const all = sum.reduce((a, b) => a + b, 0); return sum.map(v => v / all);
+      const fit = player.varying ? fits(state, own) : player.weights.map(() => 1), w = player.weights.map((v, t) => v * fit[t]), all = w.reduce((a, b) => a + b, 0), sum = new Array(COUNTS).fill(0); let used = 0;
+      w.forEach((v, t) => { if (v > 1e-6 * all) { used += v; f(SETTINGS[t]).forEach((q, c) => { sum[c] += v * q; }); } }); return sum.map(v => v / used);
     }
     function now(state, level) { const rows = read(state); return finals(rows, state.left, state.tetrises, judge(state.left)(rows).own, level); }
     // Before the piece is known, or with `piece` (0 to 6) once it is known and not yet placed.
     function chances(state, player, piece) {
-      const rows = read(state), { left, tetrises } = state;
-      if (piece === undefined) { const own = judge(left)(rows).own; return forPlayer(player, t => finals(rows, left, tetrises, own, t)); }
-      const placed = place(rows, left, tetrises, piece, left > 1 ? judge(left - 1) : null); return Array.isArray(placed) ? placed : forPlayer(player, placed);
+      const rows = read(state), { left, tetrises } = state, own = judge(left)(rows).own;
+      if (piece === undefined) return forPlayer(player, state, own, t => finals(rows, left, tetrises, own, t));
+      const placed = place(rows, left, tetrises, piece, left > 1 ? judge(left - 1) : null); return Array.isArray(placed) ? placed : forPlayer(player, state, own, placed);
     }
-    return { odds, chances, level, now, after }; // now and after take the network's own setting, for the tests
+    // The fewest pieces a hit, over games that may be quit and started again: go on while the chance is at least .6 x a new game's x pieces left / 100.
+    function restart(state, player, goal) {
+      const atLeast = s => chances(s, player).reduce((sum, v, c) => c >= goal ? sum + v : sum, 0), fresh = atLeast({ board: new Array(200).fill(0), left: 100, tetrises: 0 });
+      if (state.tetrises >= goal) return { chance: 1, fresh, goOnFrom: 0, restart: false };
+      const chance = atLeast(state), goOnFrom = 0.6 * fresh * state.left / 100; return { chance, fresh, goOnFrom, restart: chance === 0 || chance < goOnFrom };
+    }
+    return { odds, chances, level, restart, now, after, fits: state => fits(state, judge(state.left)(read(state)).own) }; // now and after take the network's own setting, for the tests
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = makeLuck; else root.makeLuck = makeLuck;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

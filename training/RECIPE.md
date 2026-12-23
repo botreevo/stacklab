@@ -301,6 +301,27 @@ Steering the well is [one more step](#optional-steer-the-well-to-the-right), and
 - **Beside it:** seconds an update with both trainers side by side, and time a move with search.
 - No seeds or races are added.
 
+**Without search: worse, by 0.16 ± 0.04 Tetrises a race,** and behind on seven seeds of eight. That's under the 0.50 at which the search races would be skipped, so they come next and decide it. 8,200 updates, 8,192 paired races a seed, blocks 0–31. ± on a seed is race luck, on the mean the spread between seeds.
+
+| Seed | Rows and columns (RS) | Rows only | Difference | NES score, points of max | RS topped out | Rows only |
+|---|---:|---:|---:|---:|---:|---:|
+| 642556484 | 20.74 | 20.52 | −0.22 ± 0.06 | −0.47 | 24.3% | 28.3% |
+| 1103189712 | 21.07 | 20.95 | −0.11 ± 0.06 | −0.29 | 26.1% | 27.9% |
+| 3626284108 | 20.85 | 20.90 | +0.05 ± 0.06 | +0.10 | 29.8% | 24.7% |
+| 1285976916 | 20.65 | 20.47 | −0.17 ± 0.06 | −0.45 | 23.6% | 24.4% |
+| 1414213562 | 20.83 | 20.49 | −0.34 ± 0.06 | −0.89 | 26.4% | 26.0% |
+| 1732050807 | 20.81 | 20.60 | −0.21 ± 0.06 | −0.52 | 25.8% | 29.3% |
+| 2236067977 | 20.92 | 20.82 | −0.10 ± 0.06 | −0.17 | 28.5% | 24.1% |
+| 2645751311 | 20.93 | 20.71 | −0.21 ± 0.06 | −0.51 | 23.7% | 25.1% |
+| **mean** | **20.85** | **20.68** | **−0.16 ± 0.04** | **−0.40 ± 0.10** | **26.0%** | **26.2%** |
+
+That's 60.8% of the most possible against 61.3%. All eight have a right well, checked in their races, and none collapsed.
+
+- **An update takes 0.46 times as long:** 600 updates from the start in 120 seconds against 261, two of each at once on one machine. So this is a comparison at equal updates, not at equal training time, where rows only could do about twice as many.
+- **Price for the search races, fixed at 07:12 UTC from [timing](results/tetris-recipe/rows-search-timing.csv) alone, before any race:** .00042 for rows only, at 1.010 ± 0.022 of RS's time a move at .00068. At .0004 it was 1.041 and at .00038 1.069. RS's side is [its races above](#with-search-at-equal-time), already run on the same pieces: blocks 0–3, 1,024 a network.
+
+[Every race](results/tetris-recipe): `rows-SEED`.
+
 ### The finish: a running average beats it
 
 **Averaging the network over about the last 1,000 updates beats the decayed finish at the same number of updates, on both seeds and at both lengths,** by 0.29 and 0.74 points of max. Reaching back 3,000 is much worse on one seed. A copy was kept every 40 updates of the constant-rate runs from 2,400 on, and the averages were worked out afterwards, so training was untouched. Both time constants and both lengths were fixed before any race. 8,192 paired greedy races each, blocks 0–31; ± is race luck only.

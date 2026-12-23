@@ -39,6 +39,8 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
 
+**How long to train depends on whether it will play with search.** Going from 27,800 updates to 51,800 at a fifth of the rate (.0001) added 0.28 ± 0.03 Tetrises a race without search but only [0.03 ± 0.02 with it](#trained-on-for-24000-more-updates). At the full rate, rows only did gain with search from about as many more updates, [0.10 ± 0.01](#reading-the-board-by-rows-only). So a gain seen without search isn't a reason by itself to train on.
+
 ## Optional: steer the well to the right
 
 **A right well scores [0.91 ± 0.14 points of max more](RESULTS.md#a-right-well-causes-a-higher-score) than a left one, and chance picks the side.** So look once, at 2,400 updates, and mirror the whole training state if the well has settled on the left. About half of seeds need it, so expect about 0.45 on average, and less spread between seeds.

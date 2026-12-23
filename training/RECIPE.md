@@ -256,7 +256,7 @@ RS makes 20.85 Tetrises, 61.3% of the most possible. In NES score R is +0.05 ± 
 
 - **Level, not better.** The mean of RS is less than one error above zero, and single seeds run from −0.19 to +0.38.
 - **Only without search, and only at 8,200 updates.** Neither has been tried with search or in a longer run.
-- **The network gets smaller:** 47,673 of the 51,898 weights are still used. The model file keeps its size, so `race` must be built with `-DRESIDUAL=0` too. Without it, the untrained layer joins in and the player is far worse, with no warning.
+- **The network gets smaller:** 47,673 of the 51,898 weights are still used. The model file keeps its size, with zeros for the parts left out, so any program built for this shape plays it correctly. These 16 networks were saved before that: they hold untrained weights in the missing layer, and need `-DRESIDUAL=0` in `race`.
 
 So this is the recipe to simplify from here:
 

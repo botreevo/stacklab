@@ -327,3 +327,14 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Beside it:** plain Tetrises, NES score, topping out and each player's average luck.
 - **Equal time:** 0.983 ± 0.015 of the confirmed player's, by 156 races each on block 60, taking turns on each core, measured before the plan.
 - **No partial results are read, nothing is chosen from these races,** and whatever they show is published.
+
+## Teach the network the search's opinion of the boards the search ends on (written 23 December, 06:15 UTC, before any bulk label)
+
+[Better targets on the boards of play did nothing](RESULTS.md#better-targets-and-why-they-dont-help-by-themselves), and [Turbo3's labels helped only when they corrected the boards at the end of the search's look](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later). This puts the two together. The network is `tetris-only-1-24000-avg3000`, for Tetrises only.
+
+- **Boards:** the 49 at the end of a look two pieces ahead, for each landing in Turbo3's 110,000 training positions ([`src/leaves.c`](src/leaves.c)). **Labels:** each board's value backed up from three pieces ahead with one reply a step, the network's own pruner at 80% ([`src/leaflabels.c`](src/leaflabels.c)), about 0.5 ms a board.
+- **Fit:** [`fitted/leaffit.c`](fitted/leaffit.c). Settings and stopping point are chosen on Turbo3's validation positions, `v.txt`.
+- **Judge, through the search:** [`tools/playfit.py`](tools/playfit.py), the error variance of the search's gaps against 64 playouts of 10 pieces. **The final test is once, on `te.txt`,** which Turbo3 has used once and nothing here was chosen on.
+- **The ceiling, measured first on `v.txt`:** with every label learned perfectly the error variance falls by 51 ± 5% (53 ± 5% with three replies), and the changed choices are worth +2.5 ± 0.6 points a position.
+- **The pass mark is set after Turbo3's network is raced, and before any bulk label.** 15% stands if that race shows a gain. If it shows nothing clear, nothing is labelled until the coordinator decides, because the measure is in doubt.
+- **If it passes,** two fits with other seeds are raced with search against the network itself, luck out.

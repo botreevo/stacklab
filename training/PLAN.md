@@ -260,7 +260,7 @@ Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-
 - **Measure:** Tetrises a race, smaller less unchanged, paired by seed, with the luck out and `models/taught/five-pair-1-24000-avg3000.bin` as the judge. The error is the spread between the eight pairs. The plain difference, NES score, topping out and each side's average luck are given beside it.
 - **Rule, the same as without search.** Level: -0.10 or better, and the parts stay out. Worse: below -0.10 and more than twice the error below zero, and they go back in for play with search. Anything else is unresolved, and the write-up says so. No races or seeds are added.
 
-## Record attempt at 340 pieces (written 23 December, 05:00 UTC; proposed, waiting for the coordinator's yes, no race played)
+## Record attempt at 340 pieces (fixed 23 December, 04:58 UTC, before any race; approved by the coordinator at 04:59)
 
 [It leads the record setting by 0.32 ± 0.03 Tetrises on development blocks](RESULTS.md#which-network-goes-for-the-record). This confirms it once on blocks 100–115.
 

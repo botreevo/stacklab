@@ -4248,7 +4248,7 @@ The odds use one fixed player, averaging 4.2, for everyone. On fresh games luck 
 
 #### Players who are careful in some games and careless in others
 
-**Two additions together fix the forecast for players who vary from game to game: a spread beside the player's average, and a look at how the game in hand is going. The worst gap goes from 14.0 points to 2.4 with 30 games known. Neither works alone.** They narrowly missed the bar I'd set for steady players, so the [browser package](browser/README.md) has them switched off. Method, measures and bar were [fixed beforehand](PLAN.md).
+**Two additions together fix the forecast for players who vary from game to game: a spread beside the player's average, and a look at how the game in hand is going. The worst gap goes from 14.0 points to 2.4 with 30 games known. Neither works alone.** They narrowly missed the bar I'd set for steady players. The coordinator chose to switch them on in the [browser package](browser/README.md) all the same, because real people's games surely differ, and under a point is a fair price for someone who almost never makes a Tetris. Method, measures and bar were [fixed beforehand](PLAN.md).
 
 The spread says that a game's level is drawn from a range, which is learned from the player's final counts. A second small network, fitted on boards of 352,000 games by three networks, says how well a board, its pieces left and its Tetrises so far fit each level. Worst gap in points up to ten pieces from the end, 30 games known, fresh games of every player:
 

@@ -159,7 +159,7 @@
     // What a list of games, oldest first, says of the player: the chances of the level of their next game. An abandoned game counts as how it
     // could have ended, worked out again as the level settles. A game counts half as much as one HALF later.
     let starts = null;
-    function level(games, { varying = false, half = HALF } = {}) {
+    function level(games, { varying = true, half = HALF } = {}) {
       if (!starts) { const rows = new Int32Array(20), own = judge(100)(rows).own; starts = SETTINGS.map(t => finals(rows, 100, 0, own, t)); }
       const seeds = new Set(), used = [], kinds = varying ? KINDS : KINDS.slice(0, 29), log = kinds.map(k => Math.log(k.before));
       for (const g of games) { // the first game on a seed counts, and only at even odds

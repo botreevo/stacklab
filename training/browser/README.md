@@ -57,7 +57,7 @@ Abandoning every game whose chance of a good result fell to a third of what it w
 
 ### Players who vary from game to game
 
-`luck.level(games, { varying: true })` allows for someone who is careful in some games and careless in others. It's **off unless asked for**. It adds two things, and neither works without the other:
+`luck.level` allows for someone who is careful in some games and careless in others. It's **on unless switched off** with `luck.level(games, { varying: false })`. It adds two things, and neither works without the other:
 - the player's level gets a spread as well as an average, both learned from their final counts. `steady` is then the chance that there's no spread;
 - `chances` notices how the game in hand is going, from its board, pieces left and Tetrises so far, and leans towards the levels that fit.
 
@@ -71,7 +71,7 @@ The worst gap between what the chances say and what happens, up to ten pieces fr
 | 1,003 weights in some games, 13,342 slipping 5% in others | 1.7 | 1.9 |
 | Eight steady players | 0.4 to 2.8 | 0.6 to 2.9 |
 
-It's off because it missed the bar set for it beforehand: no steady player more than half a point worse. The one making 0.18 Tetrises a game goes from 0.8 to 1.9. [Every player](../results/luck/browser-varying.csv).
+It missed the bar set for it beforehand: no steady player more than half a point worse. The one making 0.18 Tetrises a game goes from 0.8 to 1.9. The coordinator of this work chose to have it on all the same: real people's games surely differ, and that's a fair price. [Every player](../results/luck/browser-varying.csv).
 
 ## When to start again
 
@@ -170,7 +170,7 @@ All the steady players together:
 | 90-100% | 95% | 96% |
 
 - **It's honest for steady players at every level**, within 2.3 points at every stretch. The exceptions are the two who make almost nothing: near the end they have very few chances left to judge, and the 4.5 and 7.9 rest on those.
-- **It's wrong for a player who is careful in some games and careless in others,** by up to 14 points, unless [`varying`](#players-who-vary-from-game-to-game) is on.
+- **It's wrong for a player who is careful in some games and careless in others,** by up to 14 points, if [`varying`](#players-who-vary-from-game-to-game) is switched off or the player is given as a plain average.
 - **The players are networks, with slips added to some. No person has been measured.** A person's mistakes may not look like slips.
 - **The chances assume even odds from here on.** With luck on, a player does better or worse than they say. Hide them, or say so, when luck isn't 0.
 - **In the last three pieces** they assume even odds too, so a rule that prunes the ending changes them on boards that can still make ten.

@@ -3547,7 +3547,7 @@ The aim was to rank networks cheaply on boards nobody had trained on. It holds 1
 
 ### Better search with the same network
 
-**The taught network makes 0.165 ± 0.025 more Tetrises a race with a better search, in about the same time a move.** That's the one check on blocks 24–31, luck out; plain it's +0.18 ± 0.07, and the NES score rises by 0.42 ± 0.07 points of max. It isn't confirmed on the reserved blocks.
+**The taught network makes 0.165 ± 0.025 more Tetrises a race with a better search, in 1.11 ± 0.02 times the time a move.** Races at a price of .00025, which takes equal time, are under way. The figure is from the one check on blocks 24–31, luck out; plain it's +0.18 ± 0.07, and the NES score rises by 0.42 ± 0.07 points of max. It isn't confirmed on the reserved blocks.
 
 | Player, 2,048 races | Tetrises, luck out | Gain | Gain, plain | Average luck, points |
 |---|---:|---:|---:|---:|
@@ -3562,13 +3562,13 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 | with `-DFAST=1 -DWAYS=1024` | 0 | 0.73 |
 | A pruner fitted to this network's own games, same price | +0.112 | 0.70 |
 | The saved time spent on a lower price, .0007 | +0.155 | 0.98 |
-| A three-level table from its own games, price .0002 | **+0.180** | 1.05 ± 0.03 |
+| A three-level table from its own games, price .0002 | **+0.180** | 1.11 ± 0.02 |
 
 - **The pruner was the weak part.** On 46,203 held-out boards the borrowed one loses the best reply 6.1% of the time and keeps 1.87 replies. Its own loses 3.8% and keeps 1.83.
 - **Loosening the borrowed pruner helps, but costs too much.** Keeping 98% instead of 80% gives +0.167 for about 2.5 times the time. At matched time a looser pruner gave +0.02 to +0.07.
 - **No gain from:** looking deeper at two replies instead of three (+0.009 ± 0.016 against the final choice) or five (−0.007 ± 0.010). Averaging both taught networks is worse at about equal time (−0.079 ± 0.025).
 - **What's left is probably in the network.** On recorded boards a full look three ahead finds only 0.28 points a move beyond the two-ahead choice.
-- **Time isn't exactly equal.** The new search took 1.01 ± 0.04 and 1.07 ± 0.04 times as long in two quiet runs, and 1.01 to 1.04 with four at once. During the check's own races it took 1.53 times the remembering build's time, where 1.26 was expected, with other work on the machine. From .0005 to .0002 the gain grew by 0.08 for 0.4 of the time, so 5% is worth about 0.01.
+- **Corrected on 23 December at 03:30 UTC: the check wasn't at equal time.** Short timings gave 1.01 ± 0.04 and 1.07 ± 0.04, and this said "about the same time". Over 240 races, taking turns, the new search at .0002 takes 1.106 ± 0.021 times as long as the record build, and at .00025 1.001 ± 0.021. By the slope from .0005 to .0002, the extra tenth is worth about 0.02 Tetrises.
 - **Limit:** one network, and sixteen settings tried before the check.
 - **To build it:** `make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DMEMO=18 -DFAST=1 -DWAYS=1024"`, then race with `PRICE=.0002 PRUNE=99,.8`, `ADAPT` set to the table and `PRUNER_NET` to the pruner.
 - [Every setting](results/better-search/arms.csv), [every race](results/better-search/races.csv.gz), [timing](results/better-search/timing.csv). Pruner: `src/prunedata.c` for 900 s on seeds 777000001 and 777000002, then `tools/pruner.py OUT 16 24 128 3000 40`. Table: `src/searchrecord.c` with `-DTHIRD=1` and the new pruner on seeds 990000001–4, 138,341 positions, then `tools/adaptive.py` and `tools/adaptive3.py`.

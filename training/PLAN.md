@@ -690,7 +690,7 @@ Asked by the coordinator. The [finished pair](RESULTS.md#a-player-for-n-or-more-
 - The fitted chances were made for play without search, so they won't be right for these players. That's not tested here.
 - **Chosen by that rule** (18:08 UTC, before any test game; [all 22](results/goals-search/settings.csv)). Development gain in the mean over 7 to 9, each ± 0.5: **0.10 ms, +6.4:** 3 landings, one piece further, margin .5, up to 4 replies or .8 of the pruner's odds. **0.50 ms, +8.3:** 3 landings, two pieces further with 2 replies, margin .2, the same pruning. **1.4 ms, +8.5:** 3 landings, two pieces further with 3 replies, margin 1, up to 8 replies or .95. Nothing tried between that and 2 ms was better. The last two can't be told apart yet, and the picks flatter these gains a little.
 
-## A player weakened by dropping units (fixed 23 December, 22:52 UTC, after a first look and before any curve was read)
+## A player weakened by dropping units (fixed 23 December, 22:50 UTC, after a first look and before any curve was read)
 
 Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), first part. The player is [step 1's network](models/hundred/goals-known-evenly-48000-avg3000.bin) with a share of its units giving nothing while it plays: [`src/dropplay.c`](src/dropplay.c). A unit dropped at one share is dropped at every larger one, so turning the slider up only ever takes more away. The predicting network is Turbo12's part.
 
@@ -708,7 +708,7 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), first p
 
 ## Dropped: players of any skill, going for n (23 December)
 
-**Dropped at 22:43 UTC, 23 December, by Andrew,** who prefers [players that are really weakened](#a-player-weakened-by-dropping-units-fixed-23-december-2252-utc-after-a-first-look-and-before-any-curve-was-read). The provisional runs stopped there and never became step 2: choice (a) at 35,520 and 34,960 updates of 48,000, choice (d) at 12,000 of 48,000. The notes as they were:
+**Dropped at 22:43 UTC, 23 December, by Andrew,** who prefers [players that are really weakened](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read). The provisional runs stopped there and never became step 2: choice (a) at 35,520 and 34,960 updates of 48,000, choice (d) at 12,000 of 48,000. The notes as they were:
 
 Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the network from step 1, weakened by skill, whose chances assume that the rest of the game is played at the same skill. Step 1 is finished, and training proper starts when Andrew has agreed the design.
 

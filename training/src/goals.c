@@ -19,6 +19,8 @@
    QUIT=n:PRICE in the environment, for init, training and play: a game may be given up for a new one, and only goal n matters. An output is
    then the chance less PRICE for every piece still played, or 0 if giving up is better. TRACK holds that value instead of the chance.
    Where the chance is known without the network, all the pieces left are charged. The goal of every 100-piece training game is n.
+   TENTEACHER=file in the environment while training, with KNOWNI and built with CACHES=2: a network from src/ten.h's game sets the target of
+   the output that needs every remaining cell, on boards where that is still possible: the mean over the pieces of its own best landing.
    KNOWNI=1 is the game whose last piece is an I and the player knows it. TEN_TABLE names tools/finishall.cpp's ten-piece table.
    Every decision teaches all ten outputs. Each target is the mean over the seven pieces of the chance after the landing that is best for
    that output. TRACE of the next decision's correction is added for the outputs whose best landing was the one played.
@@ -100,6 +102,19 @@ static void afterLanding(const Board *b,const Board *a,int n,float *q){
  float p[K];chances(a,n-1,p);
  if(a->tetrises>b->tetrises){q[0]=1;memcpy(q+1,p,(K-1)*sizeof *q);}else memcpy(q,p,K*sizeof *q);
 }
+#if CACHES>1
+static Net tenNet;static Table tenTable;static int taught;
+static float tenSays(const Board *b,int n){ // every cell is needed
+ float p[K];int most=known(b,n,p),need=0;for(int i=0;i<20;i++)need+=__builtin_popcount(b->rows[i]);need=(need+4*n)/40;
+ if(b->finished||!need)return 0;
+ if(most<need)return p[need-1];
+ Board x=*b;x.horizon=n;Cache c;cacheAt=1;float z=cached(&x,&tenNet,&c);cacheAt=0;return expf((z<-8?-8:z>10?10:z)-10);
+}
+static void tenTeacher(void){
+ const char *name=getenv("TENTEACHER");if(!name)return;
+ assert(KNOWNI);FILE *f=fopen(name,"rb");assert(f&&fread(&tenNet,sizeof tenNet,1,f)==1&&fgetc(f)==EOF);fclose(f);cacheAt=1;build(&tenNet,&tenTable);cacheAt=0;taught=1;
+}
+#endif
 typedef struct {Board b;int most;float y[K],v[K];} Example;
 static Example buf[N];static Board live[Streams];static Pieces stream[Streams],shuffle,donors;
 static int cursor,left[Streams],goal[Streams];static long long wins,games;
@@ -118,13 +133,21 @@ static void collect(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];int n=left[j],piece=nextPiece(&stream[j]);Example *e=buf+i;Board go=b;go.finished=1;int g=goal[j]-1;
   b.horizon=n;e->b=b;e->most=chances(&b,n,e->v);memset(e->y,0,sizeof e->y);memset(same[i],0,sizeof same[i]);
+  int all=0;float ten=0;
+#if CACHES>1
+  if(taught&&e->most){int cells=4*n;for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);if(cells==40*e->most)all=1;}
+#endif
   for(int q=0;q<7;q++){
    Board a[MAXC];float u[MAXC][K],top[K]={0};int m=choices(&b,q,a),of[K]={0};
    for(int c=0;c<m;c++){afterLanding(&b,a+c,n,u[c]);for(int k=0;k<K;k++)if(u[c][k]>top[k]){top[k]=u[c][k];of[k]=c;}}
+#if CACHES>1
+   if(all){float best=0;for(int c=0;c<m;c++){int d=a[c].linesCleared-b.linesCleared,t=a[c].tetrises>b.tetrises;if(d&&!t)continue;float v=t&&e->most==1?1:tenSays(a+c,n-1);if(v>best)best=v;}ten+=best/7;}
+#endif
    for(int k=0;k<K;k++)e->y[k]+=top[k]/7;
    if(q==piece&&m){int k0=g;while(k0>0&&top[k0]==0)k0--;int pick=of[k0];go=a[pick];for(int k=0;k<K;k++)same[i][k]=u[pick][k]>=top[k];}
   }
   if(price)for(int k=0;k<K;k++)e->y[k]=e->y[k]>price?e->y[k]-price:0;
+  if(all){e->y[e->most-1]=ten;for(int k=e->most-1;k<K;k++)same[i][k]=0;}
   int t=go.tetrises>b.tetrises;made[i]=t;next[i]=0;goal[j]-=t;left[j]--;
   go.score=go.linesCleared=go.tetrises=0;live[j]=go;
   if(go.finished||left[j]<2){begin(j);continue;}
@@ -254,6 +277,11 @@ int main(int argc,char **argv){
   return 0;
  }
  assert(argc==4&&!strcmp(argv[1],"--resume"));int end=atoi(argv[3]);initTables();initBasis();tableSetup();
+#if CACHES>1
+ tenTeacher();
+#else
+ assert(!getenv("TENTEACHER"));
+#endif
  FILE *h=fopen(argv[2],"rb");assert(h&&STATE(fread)&&fgetc(h)==EOF);fclose(h);assert(done<end);build(&s.net,&online);build(&s.target,&slow);
  FILE *log=fopen("training.csv","a");assert(log);struct timespec a,b;clock_gettime(CLOCK_MONOTONIC,&a);
  learningRate=getenv("TRAIN_RATE")?strtof(getenv("TRAIN_RATE"),0):baseRate;assert(learningRate>0);

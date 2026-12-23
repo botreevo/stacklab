@@ -392,6 +392,17 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Chosen at 09:01 UTC, before the test:** sixteen fits were judged on `v.txt`. The one to test is `d4`: 100,000 steps of 6 positions at rate .0002, `LEAF=1 GAP=5 HOLD=.03`, on the 194,333 positions of Turbo3's first set and chunks 12001–12100 and 15001–15100. Its error variance falls by 17.7 ± 1.9% there. Three others with nearly the same settings give 15.1 to 17.6%.
 - **The races, fixed at the same time:** the same fit with seeds 2 and 3, 4,096 races each on blocks 0–15, set up as [Turbo3's four-times fits](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label): the record's search with Tetris-only 1's own pruner and table, against its stored races, each at the price that gives it Tetris-only 1's network evaluations a move within 3%, set on block 60 without looking at scores. Judged by taught seed 1, plain beside it. The result is the mean of the two leads, and it counts if that is more than two standard errors above 0.
 
+## One network taught by both the search's opinion and playouts (written 23 December, 09:09 UTC, before any combined fit)
+
+[Playouts](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label) and [the search's own opinion](#teach-the-network-the-searchs-opinion-of-the-boards-the-search-ends-on-written-23-december-0615-utc-before-any-bulk-label) each cut the search's error by about 15%. Do they add up? Two ways are tried:
+
+- **At once (Turbo8):** one fit from Tetris-only 1 with [`fitted/leaffit.c`](fitted/leaffit.c). Its loss is that of the chosen leaf-label fit, plus `PLAY` times the square of what the search's gaps between rivals still miss of the playouts' after 10 pieces. The positions are those the playout fits had. Those without the search's labels are taught by their playouts only.
+- **One after the other (Turbo3):** from `models/leaves/tetris-only-1-leaffit-1.bin`, with leaves and search values remade by it, then fitted to all the playouts.
+- **Choosing:** the weight, length and other settings are chosen on `v.txt`, by the error variance through the search. One network of each way goes to the test. Every fit is reported.
+- **The test, once:** new positions, seeds 41001 on, made by Turbo3 as the 40001 set was. Nobody looks at them before both networks are chosen. The two are scored there together with their parents: the playout fits 440k-1 and 440k-2, and the leaf-label fits with seeds 1, 2 and 3.
+- **Combining works** if the network's error variance is lower than the mean of each kind of parent by more than two standard errors, resampling races. The changed choices mustn't lose.
+- **The one with the lower error variance is the record candidate** and gets its own pruner and table. If neither beats the parents, the coordinator decides which network goes on. This rule measures error, not Tetrises. The candidate still has to win its races.
+
 ## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:19 UTC, before any scored race)
 
 `models/tetris-rc-longer-dial-{1,2}.bin` are the two high dials trained 11,700 updates more ([arm C](results/dial/fused-plan.md)). Without search each plays 340 to 10,000 pieces better than, or level with, the dial it came from. Does either beat Tetris-only 1 at 1,000, and so go for that record instead?

@@ -234,6 +234,28 @@ Labels from playouts cut the search's error on test positions by 10%, and four t
 - **An unclear result isn't "no difference".** The error on the difference should be about ±1 point, and 200 chunks add only a fifth to the 1,040 N1 has seen, so a true lead under about 2 points will probably come out unclear.
 - This measures error, not Tetrises. A better network still has to win its races.
 
+## Does the best player misjudge boards in trouble? (fixed 23 December, 09:55 UTC, before any run but a 24-race test of the program)
+
+Races that top out with 20 or more pieces left cost the improved players up to about 0.22 Tetrises a race, 0.15 of it from the 1.2% that die with 100 or more left. For networks trained by NES score it's about 0.13 in all. (Each lost piece is charged at the player's average in finished races, so these are rough upper estimates.) Is that bad luck, or does the player get it wrong? Such boards are rare in training.
+
+- **Player:** `models/playouts/tetris-only-1-searchfit-440k-1.bin` with the record's search at .00026.
+- **In trouble** means at least one hole and the second-lowest column at 10 or more. The rule looks only at the board. In 8,192 stored races of four other networks it held on 1.0% of moves and in 39% of games with 60 or more pieces left, and came before 127 of 128 deaths there, by 18 pieces in the middle case. The other rules tried were by height, holes, lowest column and filled cells.
+- **Boards:** the first in trouble with 60 or more pieces left in each of 4,800 races (seeds 60001–60048 of [`tools/trouble.sh`](tools/trouble.sh)), about 1,800, and an ordinary board with the same pieces left from the next race. None of these may later train a network.
+- **Played on** four times each to the end of the race, with the same fresh pieces for every way of playing and the luck out. They differ only on boards in trouble, every time one comes up: the player; its price a 10th and a 100th; the NES-trained network, taught seed 1, choosing with its own search; and, without search anywhere, the player and the NES-trained network.
+
+**1. Does the network overrate trouble?** The result less the network's value, for boards in trouble less ordinary ones, with and without search. Search beats the network's values on every board, so only the difference counts. Times the share of races that get into trouble, that's Tetrises a race.
+**2. What is reachable?** Each other way less the player, times the same share: Tetrises a race that changing only those moves would give.
+
+| Result | Then |
+|---|---|
+| With search, trouble is overrated by 0.03 Tetrises a race or more, and by more than two standard errors | Train on with a quarter of the games starting on such boards, against a control |
+| The NES-trained network's choices gain as much, with search | The same |
+| More search there gains as much | Race it at equal time. It needs no training |
+| None | Stop: early deaths are mostly luck or fair risks |
+
+- Errors are from resampling races. Three ways are tried against the player with search, so one barely over two standard errors is weak, and a race decides.
+- **Overrating isn't the same as Tetrises to be won.** It says how surprised the network is, not whether a better choice existed. The second part measures choices, but only once in trouble, not the ones that led there.
+
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 
 On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made 657.3 ± 2.1 Tetrises and 70.87% of the maximum score, against 622.3 ± 5.1 and 67.01% for the player [confirmed before](RESULTS.md#10000-pieces-confirmed). It takes about twice that player's time a move. This confirms it once, on blocks 136–137. No saved result, script or note in this repo had used them. The coordinator approved this run before the start.

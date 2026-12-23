@@ -78,6 +78,9 @@ typedef struct {uint16_t rows[20];
 #if DIAL
  uint16_t dial;
 #endif
+#if NES
+ uint16_t last;
+#endif
 } Rows;
 typedef struct {Rows at[Trail];int age;} Path;
 static int bankStreams;
@@ -110,6 +113,9 @@ static Board unpack(const Rows *r){Board b={0};for(int i=0;i<20;i++)for(int j=0;
 #if DIAL
  b.horizon=r->dial;
 #endif
+#if NES
+ b.last=r->last;
+#endif
  return b;}
 static void shelve(const Rows *rows,int distance){
  int k=0;while(k<Shelves-1&&distance>shelfEnd[k+1])k++;
@@ -119,6 +125,9 @@ static void walk(Path *p,const Board *b){
  Rows *r=p->at+p->age++%Trail;memcpy(r->rows,b->rows,sizeof r->rows);
 #if DIAL
  r->dial=b->horizon; // boards stay at the value of life they were met at
+#endif
+#if NES
+ r->last=b->last;
 #endif
 }
 // After a death, keep one board from each shelf's distances that the path reaches back to.
@@ -159,7 +168,7 @@ static void openBank(unsigned seed){
 static void fillBank(void){ // once, at the start of a run
  if(bankOwn){
   FILE *f=fopen(getenv("BANK_BOARDS"),"r");assert(f);char line[100],hex[80];int d;
-  while(fgets(line,sizeof line,f)){assert(sscanf(line,"%d,%60s",&d,hex)==2);Rows r;for(int i=0;i<20;i++){int v;assert(sscanf(hex+3*i,"%3x",&v)==1);r.rows[i]=v;}
+  while(fgets(line,sizeof line,f)){assert(sscanf(line,"%d,%60s",&d,hex)==2);Rows r={0};for(int i=0;i<20;i++){int v;assert(sscanf(hex+3*i,"%3x",&v)==1);r.rows[i]=v;}
 #if DIAL
    char *v=strchr(strchr(line,',')+1,','); // a third number is the price the board was met at
    r.dial=v?fmin(DIAL+1,fmax(2,2.5+(DIAL-1)*log(atof(v+1)/(DIAL_LOW))/log((DIAL_HIGH)/(DIAL_LOW)))):dialDraw();

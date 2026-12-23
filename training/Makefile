@@ -78,6 +78,8 @@ test: all
 	$(BUILD)/test-budget-columns models/tetris-c59-5000-1.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=8 -DROWF=12 -DCOLF=8 -DHID=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DBUDGETS=25 tests/budget.c -lm -ldl -o $(BUILD)/test-budget
 	$(BUILD)/test-budget models/tetris-s8-12-8-32-300000-1.bin
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=8 -DROWF=12 -DCOLF=8 -DHID=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DNES=1 -DTOLD=1 tests/told.c -lm -o $(BUILD)/test-told
+	$(BUILD)/test-told models/tetris-s8-12-8-32-300000-1.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/forecast.c -lm -o $(BUILD)/test-forecast
 	$(BUILD)/test-forecast
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DDIAL=64 tests/dial.c -lm -o $(BUILD)/test-dial

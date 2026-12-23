@@ -3029,6 +3029,46 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Every race and its luck](results/confirmation-1000-tetris-only)
 
+### Fewer early deaths at 1,000 pieces, not confirmed
+
+**A death price with a corrected survival output leads the 1,000-piece record by 0.37 ± 0.08 Tetrises a race with luck out, in equal time, and cuts early deaths from 2.5% to 1.6%. But it isn't shown to beat the same network without the price: +0.12 ± 0.09.** Plain, the leads are +0.38 ± 0.17 and +0.27 ± 0.18. The [plan](PLAN.md#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race) asked for more than 2 standard errors on the second as well, so no record attempt is proposed.
+
+| 1,000 pieces, 4,096 paired races, blocks 8–23 | With the death price | [Without](#the-340-piece-records-network-at-1000-pieces-not-confirmed) | Tetris-only 1, the record |
+|---|---:|---:|---:|
+| **Tetrises, luck out** | **72.00 ± 0.06** | 71.88 ± 0.07 | 71.64 ± 0.06 |
+| Tetrises, plain | 72.11 ± 0.13 | 71.84 ± 0.15 | 71.73 ± 0.14 |
+| Tetris rate | 74.5% | 74.7% | 74.4% |
+| NES score, % of max, plain | 75.98 ± 0.13 | 75.65 ± 0.15 | 75.61 ± 0.14 |
+| Topped out | 19.4% | 19.4% | 16.8% |
+| with over 340 pieces left | **1.6%** | 2.5% | 2.1% |
+| Tetrises in races survived | 73.52 | 73.78 | 73.35 |
+| Average luck, points | +108 ± 118 | −37 ± 127 | +86 ± 122 |
+
+- **The fall in early deaths is clear,** 0.93 ± 0.31 points. Playing safer costs 0.26 Tetrises in the races it survives, which takes back much of it.
+- **The same size as before:** +0.10 ± 0.12 over no price on blocks 0–7, where it was chosen.
+- **The player:** [this network](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at .0004 with `LATER_WORTH=44`, half the full worth. Time a move is 0.990 ± 0.015 of the record's (192 races each, taking turns).
+
+**The network's own survival output is wrong for searched play.** On 33,668 boards of 1,024 races it gives a 24.7% chance of dying within 340 pieces, and 1.8% did. It's about as far off at every height, so [pricing deaths with it](#pricing-a-death-by-the-pieces-still-left) mostly added noise. The [larger high-rate dial](results/dial/larger-high-plan.md) gives 0.8%. So the 65 weights of that output were refitted to the dial's chances ([tool](tools/riskhead.py)); the network's values and its time a board don't change.
+
+**Early deaths are mostly not visible in advance.** Even the dial gives nearly every board about the same small chance. Its riskiest 1% of boards hold about 12% of the risk it gives.
+
+**Everything tried,** against the same network alone, luck out, blocks 0–3 (1,024 races) or 0–7 (2,048):
+
+| | Races | Tetrises, luck out | Tetrises, plain | Died with over 340 left |
+|---|---:|---:|---:|---:|
+| The network alone | 2,048 | | | 2.7% |
+| Death price 44 | 2,048 | +0.10 ± 0.12 | −0.22 ± 0.26 | 2.2% |
+| Death price 88, the full worth | 2,048 | −0.05 ± 0.12 | +0.12 ± 0.25 | 1.7% |
+| Death price 176 | 1,024 | −0.64 ± 0.17 | −1.10 ± 0.35 | 1.9% |
+| The larger dial plays until 340 are left | 1,024 | −0.61 ± 0.15 | −0.85 ± 0.34 | 1.5% |
+| until 600 are left | 1,024 | −0.33 ± 0.16 | −0.50 ± 0.35 | 1.7% |
+| until 340, only at 12 rows or higher | 1,024 | −0.33 ± 0.16 | −0.54 ± 0.34 | 2.0% |
+| until 340, only at 14 rows or higher | 2,048 | −0.03 ± 0.12 | +0.02 ± 0.25 | 1.9% |
+
+On blocks 0–3 alone, the network alone died early in 2.3% of races. Two players in one race is `PARTNER=1` in [`src/race.c`](src/race.c).
+
+[Choosing races](results/longer-1000/races-early-deaths.csv.gz) · [checking races](results/longer-1000/races-early-deaths-check.csv.gz) · [survival check](results/longer-1000/survival-check.csv.gz)
+
 ### The 340-piece record's network at 1,000 pieces, not confirmed
 
 **It leads the 1,000-piece record by 0.24 ± 0.09 Tetrises a race with luck out, in equal time. That's just short of the 0.25 fixed beforehand for a record attempt, so none is proposed.** Plain it's +0.11 ± 0.19, which shows nothing alone.
@@ -3068,7 +3108,7 @@ The network is [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tet
 | 44 | 47.64 ± 0.39 | **−24.24 ± 0.40** | −24.23 ± 0.48 | 53.0% | 54.06 | 26.6% | 9.5% |
 
 - **It barely buys any safety.** At 22, early deaths fall by 0.6 ± 0.5 points, and races that survive make 2.1 fewer Tetrises. At 44 it dies early more than three times as often.
-- **The likely reason is the survival output, not the idea.** It learnt from play without search, which dies far more often, and later teaching changed the layers under it without training it. I haven't tested that. A survival output taught from searched play would be the way to try again.
+- **The likely reason is the survival output, not the idea.** It learnt from play without search, which dies far more often, and later teaching changed the layers under it without training it. [Tested since:](#fewer-early-deaths-at-1000-pieces-not-confirmed) it is wrong, and with it corrected 44 no longer loses.
 - **What there is to win stays about a Tetris a race:** early deaths cost 1.1 to 1.4.
 - Average luck was −21, −175, −277 and −13 points a race, each ± about 180. At 22, the extra term also changed evaluations a move from 828 to 770.
 - [`both-play15`](models/leaves/tetris-only-1-both-play15.bin), raced beside these without the term, made 71.77 ± 0.09 with luck out: −0.10 ± 0.12 against the 340-piece record's network. It tops out less, 16.3% against 20.5%. So the 340-piece record's network goes on to [step 2](#the-340-piece-records-network-at-1000-pieces-not-confirmed), against the 1,000-piece record on other blocks.

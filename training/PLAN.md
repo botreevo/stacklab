@@ -206,6 +206,8 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 
 ## Why doesn't less error make more Tetrises? (fixed 23 December, 09:44 UTC, before any of its positions)
 
+**Done:** past the first playout fit, less error bought almost nothing: +0.013 ± 0.006 Tetrises a race for four times the labels and −0.010 ± 0.008 for adding the search's opinion. Next I'd label the moves where networks disagree ([results](RESULTS.md#where-less-error-goes-move-by-move)).
+
 Labels from playouts cut the search's error on test positions by 10%, and four times as many by 16%. The races don't follow: +0.090 ± 0.018 Tetrises for the first network, +0.074 ± 0.016 for the second two. Where does it go, and what would pay better?
 
 **What's already known, before anything new is played.** The changed choices on 3,418 test positions are worth 0.57 ± 0.2 points each for the second networks. 42% of moves have a rival, so that's about 80 points a race, 0.07 Tetrises, just what they raced. For the first network it's 0.16 ± 0.22, about 0.02, and it raced 0.09. So the second networks aren't short of what the test says. The odd one is the first network's race, which may have been lucky. Topping out isn't it either: the extra races that top out do so with 0 to 10 pieces to come, and those with more than 40 to come number 79 and 98 against 83.

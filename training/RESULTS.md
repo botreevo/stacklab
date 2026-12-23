@@ -2078,6 +2078,8 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 
 [Every race](results/playouts/races-leaffit-then-playouts.csv.gz)
 
+[Every fit](results/both-labels.csv) · [every race](results/both-labels-races.csv.gz) · [the networks](models/leaves/) · [test landings](results/both-labels-test.csv.gz), scored by [`playfits.py`](tools/playfits.py)
+
 ### The record candidate with its own pruner
 
 **Its own pruner and table win nothing: +0.000 ± 0.012 Tetrises a race, luck out.** The candidate is the network taught by the search's opinion and then by playouts, seed 1. 8,192 paired races on blocks 0–31, the same pieces for both, at equal network evaluations ([plan](PLAN.md#the-record-candidate-with-its-own-pruner-fixed-23-december-1142-utc-before-its-pruner-was-made-and-before-any-race)). I expected +0.02 to +0.05.
@@ -2093,7 +2095,35 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 
 [Every race](results/playouts/races-candidate-own-pruner.csv.gz) · [pruner quality](results/playouts/candidate-pruner-screen.csv)
 
-[Every fit](results/both-labels.csv) · [every race](results/both-labels-races.csv.gz) · [the networks](models/leaves/) · [test landings](results/both-labels-test.csv.gz), scored by [`playfits.py`](tools/playfits.py)
+### Where less error goes, move by move
+
+**Once playouts have taught a network, cutting its error further buys almost nothing.** Four times the labels gain 0.013 ± 0.006 Tetrises a race over the first playout fit. Adding the search's opinion gains −0.010 ± 0.008 over that. Every taught network does beat Tetris-only 1, by 0.04 to 0.07.
+
+Wherever two networks choose differently in the new one's races, both landings are played on 16 times for 30 pieces, luck out, by the player that made the labels. 1,500 races a pair, seed 42001 ([plan](PLAN.md#why-doesnt-less-error-make-more-tetrises-fixed-23-december-0944-utc-before-any-of-its-positions)).
+
+| New network over old | Moves changed, a race | Gain a race after 10 pieces | **After 30 pieces** | In the races, blocks 0–15 |
+|---|---:|---:|---:|---:|
+| First playout fit over Tetris-only 1 | 9.4 | +0.035 ± 0.005 | **+0.070 ± 0.008** | +0.090 ± 0.018 |
+| Four times the labels over Tetris-only 1 | 9.8 | +0.033 ± 0.005 | **+0.051 ± 0.008** | +0.076 ± 0.017 |
+| Both kinds of label over Tetris-only 1 | 10.5 | +0.035 ± 0.006 | **+0.044 ± 0.008** | +0.077 ± 0.018 |
+| Four times the labels over the first fit | 5.6 | +0.006 ± 0.004 | **+0.013 ± 0.006** | −0.012 ± 0.017 |
+| Both kinds over four times the labels | 7.1 | −0.003 ± 0.005 | **−0.010 ± 0.008** | +0.001 ± 0.017 |
+
+- **By the [rule](PLAN.md), adding the search's opinion made no more Tetrises.** Four times the labels falls between the rule's two answers: far under 0.03, but 2.2 errors from 0. So any gain there is small.
+- **Many of the changes are for the worse.** Of the changes from Tetris-only 1, 39 to 46% (each ± 3 to 6) lose, and together they cost 0.09 to 0.12 Tetrises a race, more than the whole gain. Always choosing the better of the two landings would win that back.
+- **Half the later changes are between near-equals and win nothing.** Where the old search puts the two landings under 10 points apart, four times the labels gains 0.007 ± 0.004 over Tetris-only 1 and both kinds 0.002 ± 0.004, from 4.8 and 4.9 changes a race. The first fit gains 0.017 ± 0.004 there.
+- **No part of the race stands out.** Against Tetris-only 1 the gain is spread over the whole race; 13 to 29% of it comes in the last 60 pieces. Positions under the holes rule give 31 to 52% of it.
+- **Averaging two networks doesn't look useful.** Most of the gain, 70 to 81%, is where the average of the two networks' values would have kept the old choice.
+- **Longer playouts don't look useful either.** Whether a change is good after 10 pieces nearly settles whether it is after 30 (correlation 0.9 to 1.0, noise removed), and 30 pieces have 1.7 times the noise.
+
+**What I'd do next:**
+
+1. **Label the moves where networks disagree,** in the new network's own races, with 64 playouts or more. They are about 10 moves a race, against about 140 with a rival. The most it could win is the 0.1 above; I'd expect 0.02 to 0.04, which is a guess.
+2. **Don't buy more labels of the same kind.** I'd expect 0.01 or less from another four times as many.
+
+**Weak points.** The method has a bias of its own: the first fit's gain plus four times' gain over it should equal four times' gain over Tetris-only 1, and it's 0.033 ± 0.011 too much. The old network plays on and values the end, so gains only the new one can see are missed, and all three gains over Tetris-only 1 are below the races'. The share and cost of bad changes, and the 10 against 30 comparison, were worked out after seeing the main result, and take the true gains as normally spread. One network of each kind.
+
+[Every split](results/changed-choices.csv) · [bad changes](results/changed-choices-worse.csv) · made by [`changes.sh`](tools/changes.sh), [`changes.py`](tools/changes.py) and [`changesworse.py`](tools/changesworse.py)
 
 ## Learning from a cohort
 

@@ -1,0 +1,6 @@
+pair,cost_of_worse_a_race,error,share_worse_pct,error,correlation_10_30,noise_points_10,noise_points_30
+FO,0.092,0.029,39,6,1.00,69,115
+NO,0.108,0.016,45,3,0.90,66,109
+NF,0.072,0.010,48,5,0.97,65,104
+BO,0.123,0.017,46,5,0.98,67,111
+BN,0.106,0.019,77,12,0.92,66,110

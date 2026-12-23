@@ -634,6 +634,8 @@ This replaces "Training for restarts, after the network is finished" above. That
 
 ## How much search adds to the players for n or more (fixed 23 December, 16:40 UTC, before any development or test game)
 
+**Done, 20:43 UTC:** search adds 5.0 points at 0.1 ms, 6.2 at 0.5 ms and 7.0 at 1.5 ms, averaged over goals 5 to 9 ([results](RESULTS.md#goals-with-search)).
+
 Asked by the coordinator. The [finished pair](RESULTS.md#a-player-for-n-or-more-tetrises-finished) plays without search. How much more often does it make each goal with search, at about 0.1, 0.5 and 2 ms a move? It may run on phones, so small times matter. Turbo6.
 
 - **The search** ([`src/goalsearch.h`](src/goalsearch.h), in `src/goals.c` and `src/tenplay.c`): the few best landings are valued again by the mean over the next piece of its best reply, as the ten player's search does. New: the best replies can be valued the same way, one piece further. Landings well behind the best aren't looked at again. And replies come from Tetris-only 1's pruning network, as in the record players. It wasn't trained for goals, so the test includes keeping more replies.

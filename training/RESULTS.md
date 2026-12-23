@@ -364,6 +364,47 @@ Goals 5 to 9 gain the most: 9 or more comes 2.2 times as often. The network was 
 
 [Strength](results/goals-final-strength.csv), [chances](results/goals-final-chances.csv), [final counts](results/goals-final-counts.csv). [`src/goals.c`](src/goals.c) with `TENPLAYER`, [`tools/ending_head.py`](tools/ending_head.py), [`tools/goals_final.sh`](tools/goals_final.sh).
 
+### Goals with search
+
+**Search makes every hard goal clearly more often, and most of the gain comes at 0.1 ms a move.** At 9 or more that takes the [finished pair](#a-player-for-n-or-more-tetrises-finished) from 17.6% of games to 23.4%, and at ten from 1 game in 191 to 1 in 128. At 1.5 ms it's 25.5% and 1 in 107. No new training. The settings were [fixed first](PLAN.md#how-much-search-adds-to-the-players-for-n-or-more-fixed-23-december-1640-utc-before-any-development-or-test-game), and these deals were used once.
+
+| Goal, or more | No search, 0.04 ms | 0.1 ms | 0.5 ms | 1.5 ms | Gain at 0.1 ms, points | At 0.5 ms | At 1.5 ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 99.92% | 99.96% | 99.99% | 100.00% | +0.04 ± 0.03 | +0.07 ± 0.03 | +0.08 ± 0.03 |
+| 2 | 99.84% | 99.96% | 99.99% | 99.99% | +0.12 ± 0.04 | +0.15 ± 0.04 | +0.15 ± 0.04 |
+| 3 | 99.50% | 99.88% | 99.89% | 99.86% | +0.38 ± 0.08 | +0.39 ± 0.08 | +0.36 ± 0.08 |
+| 4 | 98.4% | 99.4% | 99.5% | 99.6% | +1.0 ± 0.1 | +1.1 ± 0.1 | +1.2 ± 0.1 |
+| 5 | 95.3% | 97.3% | 97.5% | 97.8% | +2.0 ± 0.2 | +2.2 ± 0.2 | +2.5 ± 0.2 |
+| 6 | 87.2% | 91.3% | 92.2% | 92.7% | +4.1 ± 0.3 | +5.0 ± 0.3 | +5.5 ± 0.3 |
+| 7 | 70.9% | 76.7% | 78.7% | 79.7% | +5.8 ± 0.4 | +7.8 ± 0.4 | +8.8 ± 0.4 |
+| 8 | 45.9% | 53.1% | 54.8% | 56.1% | +7.2 ± 0.4 | +8.9 ± 0.4 | +10.2 ± 0.4 |
+| 9 | 17.6% | 23.4% | 24.8% | 25.5% | +5.8 ± 0.3 | +7.2 ± 0.4 | +7.9 ± 0.4 |
+| 10 | 0.524% | 0.780% | 0.847% | 0.937% | +0.256 ± 0.030 | +0.324 ± 0.032 | +0.413 ± 0.033 |
+
+Last piece a known I, kinder ending, the same deals in each row: 20,000 games a goal for 5 to 9, 10,000 for 1 to 4. Ten: 40,000, by exact chance times 12.25.
+
+- **More time keeps helping, but slowly.** Averaged over 5 to 9, 0.1 ms gains 4.98 ± 0.15 points, 0.5 ms another 1.26 ± 0.13 and 1.5 ms another 0.74 ± 0.10. So 0.1 ms has 71% of what 1.5 ms gets.
+- **Ten gains most for its size:** 1.5, 1.6 and 1.8 times as many tens. The steps from 0.1 to 0.5 ms and on to 1.5 ms are each only 2 to 3 times their error.
+- **How it searches:** the best 3 landings, if they're close, are valued again by the mean over the next piece of the best reply. At 0.5 and 1.5 ms the best 2 or 3 replies are looked at one piece further too. The replies come from Tetris-only 1's pruning network, which saves most of the time.
+- **Time** is for one core of this machine. In turns on seeds 5,300,000 on, going for 5 and 8, the settings took 0.11 to 0.12, 0.44 to 0.65 and 1.5 to 1.8 ms a move. The plan's 1.4 ms is the slowest one's fastest run. No phone has been timed.
+- **The [fitted chances](models/hundred/goals-pair-chances.f32) were made without search,** so they should read too low for these players. That needs a new fit before they're shown beside a searching player.
+
+**Search also saves pieces when games can be given up.** Pieces for each goal made: every game kept until the goal is made or lost → the best rule for starting again.
+
+| Goal, or more | No search | 0.1 ms | 0.5 ms | 1.5 ms |
+|---:|---:|---:|---:|---:|
+| 5 | 86.3 → 85.9 ± 0.2 | 83.4 → 83.3 ± 0.2 | 83.0 → 82.9 ± 0.2 | 82.3 → 82.3 ± 0.2 |
+| 6 | 101.0 → 99.6 ± 0.4 | 95.8 → 95.2 ± 0.3 | 94.7 → 94.3 ± 0.3 | 94.0 → 93.7 ± 0.3 |
+| 7 | 127.8 → 123.5 ± 0.7 | 118.4 → 116.0 ± 0.6 | 115.6 → 113.7 ± 0.5 | 114.0 → 112.3 ± 0.5 |
+| 8 | 192.1 → 176.0 ± 1.7 | 168.2 → 158.9 ± 1.3 | 161.4 → 154.2 ± 1.2 | 159.6 → 152.3 ± 1.2 |
+| 9 | 444 → 379 ± 8 | 344 → 306 ± 5 | 326 → 291 ± 5 | 320 → 288 ± 5 |
+| 10 | 12,670 → 11,365 ± 644 | 9,123 → 8,397 ± 386 | 7,859 → 7,036 ± 315 | 7,191 → 6,630 ± 284 |
+
+- **At 9, search at 0.1 ms saves more pieces than the best rule does,** 100 against 65, and together they take 444 to 306. Below 7 the rule hardly matters.
+- The rule was found on the first half of the games and scored on the second, by [`tools/newgame.py`](tools/newgame.py). It uses the network's own chance, not the search's. Every piece counts, also in games given up. Going on to piece 100 after the goal is lost would cost more: about 19,100 pieces for a ten without search, and 10,700 at 1.5 ms.
+
+[Every number](results/goals-search/test.csv), [all restart rules](results/goals-search/restarts.csv), [the 22 settings tried](results/goals-search/settings.csv), [`src/goalsearch.h`](src/goalsearch.h).
+
 ### Two ways to weaken it
 
 **Weakened by the logarithm of the odds, the player slips when the goal is in the balance and concentrates when it's safe. Weakened by the plain chance, it's careless when the goal is safe and plays nearly at random when it's hopeless.** For step 2's design, which Andrew hasn't settled. It's only a stand-in: the finished network's chances assume best play afterwards, and step 2's won't. Each landing is played with odds in proportion to exp(skill x worth).

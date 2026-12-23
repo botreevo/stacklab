@@ -1976,7 +1976,19 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 - **By the [rule](PLAN.md), combining works on this measure.** Both at once is 4.7 ± 1.4 points better than playouts and 5.8 ± 1.4 better than the search's opinion. One after the other is 8.2 ± 1.1 and 9.3 ± 1.5 better.
 - **One after the other beats both at once,** by 3.5 ± 1.5 points. That isn't only the order: it had playouts of 1,848 chunks, against 1,040.
 - Every network falls by less here than on the earlier test positions or on validation. Compare within this table only.
-- Races decide, not this. One after the other is being raced.
+
+**In races, one after the other is level with both at once: +0.015 ± 0.017 Tetrises.** It leads Tetris-only 1 by 0.092 ± 0.018. 4,096 paired races each on blocks 0–15 at price .00028, which gives 965 and 967 network evaluations a move against 968 (counted on blocks 0–7). Turbo3 played blocks 0–7 and Turbo8 blocks 8–15.
+
+| | Tetrises, luck out | Lead, luck out | Lead, plain | NES score, % of max | Topped out | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|
+| **One after the other, seed 1 (the choice)** | 24.37 ± 0.01 | +0.092 ± 0.018 | +0.120 ± 0.057 | 75.22 | 17.4% | +41 ± 63 |
+| the same, seed 2 | 24.35 ± 0.01 | +0.079 ± 0.018 | +0.195 ± 0.056 | 75.44 | 16.7% | +155 ± 61 |
+| Mean of the two | | +0.086 ± 0.017 | +0.157 ± 0.052 | 75.33 | 17.0% | |
+
+- **Error left and Tetrises have come apart.** Networks that cut the error on the test above by 12.5 to 20.9% all lead by 0.07 to 0.09, and so does the first playout fit. These two less the four-times pair is +0.011 ± 0.014.
+- By the rule the two ways are level, so the coordinator chooses the candidate.
+
+[Every race](results/playouts/races-leaffit-then-playouts.csv.gz)
 
 [Every fit](results/both-labels.csv) · [every race](results/both-labels-races.csv.gz) · [the networks](models/leaves/) · [test landings](results/both-labels-test.csv.gz), scored by [`playfits.py`](tools/playfits.py)
 

@@ -219,6 +219,9 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 - **It helps** if the gain with luck out is more than 2 standard errors above 0 and the plain gain is within 2 of its own standard errors of it. If so, a confirmation on reserved blocks is proposed to the coordinator.
 - `MEMO` now works when a race is longer than the plan: the game shown to the pruner is part of what's remembered. Play is the same with and without it, move for move, over 4,000 moves.
 - No partial results are read.
+- **Done, 04:55 UTC: it helps.** +0.31 ± 0.08 Tetrises with luck out, +0.19 ± 0.17 plain ([results](RESULTS.md#better-search-at-1000-pieces-not-confirmed-yet)). The first start, at 03:31, was stopped after about two minutes, unread, because the luck step couldn't find its network. The run counted here started from nothing at 03:34.
+
+**Proposed confirmation, waiting for the coordinator's yes.** The same two players and settings, blocks 138–153, which no note or saved race has used: 4,096 races of 1,000 pieces each, once. The test is the same: Tetrises, paired, luck out, same judge. It's confirmed if that's more than 2 standard errors above 0 and the plain gain is within 2 of its own standard errors of it. Expected error ±0.08, so a true gain of 0.31 passes the first part about 97 times in 100, and one of 0.2 about 7 in 10. It takes about 80 minutes on four cores.
 
 ## The simple recipe at full length, paid for Tetrises (fixed 23 December, before any race)
 

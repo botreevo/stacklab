@@ -1832,6 +1832,26 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Every race](results/confirmation-1000-taught.csv)
 
+### Better search at 1,000 pieces, not confirmed yet
+
+**The [better search](#better-search-with-the-same-network) helps at 1,000 pieces too: 0.31 ± 0.08 more Tetrises a race with luck out, in equal time.** Without taking luck out it's +0.19 ± 0.17, which couldn't show it alone. Both players are the record network. The [plan](PLAN.md#the-better-search-at-1000-pieces-fixed-23-december-0331-utc-before-any-scored-race) was committed first and run once, on development blocks 0–15.
+
+| 1,000 pieces, 4,096 paired races | Better search, .0004 | Record's search, .0014 | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **71.12 ± 0.05** | 70.81 ± 0.06 | **+0.31 ± 0.08** |
+| Tetrises, plain | 71.12 ± 0.14 | 70.93 ± 0.13 | +0.19 ± 0.17 |
+| NES score, % of max, luck out | 75.53 ± 0.06 | 75.30 ± 0.07 | +0.24 ± 0.09 |
+| NES score, % of max, plain | 75.53 ± 0.13 | 75.40 ± 0.13 | +0.13 ± 0.17 |
+| Topped out | 6.0% | 6.2% | −0.1 ± 0.5 points |
+| Average luck, points | −10 ± 118 | +119 ± 113 | |
+
+- **It passes both parts of the rule:** luck out, it's 4.1 standard errors above 0, and the plain gain is within one of its own standard errors of the luck-out one.
+- **Time is equal:** 1.02 ± 0.02 in the timing races, and 2.08 against 2.07 ms a move over these ones. It looks at 827 boards a move against 768.
+- **Taking luck out was worth 4.9 times as many races** here. The error came out at 0.08, not the 0.12 the plan expected.
+- **Limit:** one network and one price, set by timing alone.
+
+[Races and luck](results/better-search-1000)
+
 ### The earlier confirmation, 22 December
 
 **The student at search depth 3 was the best player we had at 1,000 pieces: 74.27 ± 0.13% of the maximum score, at about 1.8 ms a move.** Five players and four paired tests were fixed beforehand, then played once: 4,096 races each from empty, blocks 116–131, the same pieces for all, fixed pruner.

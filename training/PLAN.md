@@ -1094,7 +1094,26 @@ The best 340 player, but at each close call it plays its best landings out while
 - **Cost:** about 55 and 155 core-seconds a race, 30 core-hours in all. [`tools/playrace.sh`](tools/playrace.sh), 4 races a file, resumable; [`tools/playrace.py`](tools/playrace.py) prints nothing until a setting's races are all there.
 - **Expected:** +0.2 and +0.3. The labels' gaps and errors would give up to 0.44 and 0.57, but they come from a cheaper player's races, and rivals were added up as if independent.
 
-**Done, read at 21:01 UTC (the cheap setting at 20:35): no clear answer.** Luck out, +0.117 ± 0.051 with 64 playouts a landing and +0.230 ± 0.055 with 256, which is ahead of 64 by 0.114 ± 0.053 ([results](RESULTS.md#playing-close-calls-out-while-it-plays)). As the rule says, more races on blocks 2–3 are proposed to the coordinator.
+**Done, read at 21:01 UTC (the cheap setting at 20:35): no clear answer.** Luck out, +0.117 ± 0.051 with 64 playouts a landing and +0.230 ± 0.055 with 256, which is ahead of 64 by 0.114 ± 0.053 ([results](RESULTS.md#playing-close-calls-out-while-it-plays)). As the rule says, more races on blocks 2–3 are proposed to the coordinator. The coordinator decided against them, as 0.2 or 0.3 wouldn't change the next step, and asked the question below.
+
+### Can a network learn what the playouts know? (fixed 23 December, 21:05 UTC, before any of its fits)
+
+Is it labels or size that keeps a network from learning the quarter of a Tetris above? Requested by the coordinator. No races.
+
+- **The played-out calls above weren't kept.** The program wrote each race's totals, not each landing's playouts. The same seeds would make them again, for 11 core-hours at 64 playouts or 24 at 256. That's put to the coordinator, not started. The labels here are ones we already have.
+- **Labels:** the 781,118 positions with playouts from Tetris-only 1's races, 6 playouts a landing. An eighth, a quarter, a half and all of them, nested, in whole chunks, so split by race.
+- **Start:** `models/leaves/tetris-only-1-leaffit-1.bin`, the network the best player's was made from, which had seen no playouts. Starting from the best player's own network would hide the curve, as it has seen them all.
+- **Two sizes:** the record's, 51,898 weights, and Turbo3's 48/32/64, 98,274, the same start widened by [`tools/widen.py`](tools/widen.py). Turbo3's own wide fits start from the best player's network and are read in its test above. They're put beside these once it has read them.
+- **Fits:** the best player's recipe, `RATE=3e-4 HOLD=.01 LEVEL=.1 FREE=1 MARK=10`, with 21,303 steps for all labels and in proportion for fewer. Seeds 1 and 2. At the record's size, all labels are the best player's network and its second seed, already there. So 14 new fits.
+- **Held out:** 15,367 positions with a rival from 1,325 other races, 64 playouts a landing. Every network's search chooses again there, and the playouts say what the changed choices are worth, in Tetrises a race at 142.8 such positions a race. The choices never saw these playouts, so their noise adds error but no bias.
+- **100% is a perfect learner,** who knows every landing's true mean. Choosing by half the playouts and valuing by the other half can be measured. A model of the search's errors says how many times more a perfect learner gets: 2.3. From the best player's network that is 0.44 ± 0.04 Tetrises a race, worked out before this plan and without any new fit. The playing player above got 0.23 of it, with rivals only within 35 points. [`tools/learnable.py`](tools/learnable.py)
+- **More labels would help** if all labels beat half of them, at the record's size, by more than two standard errors, or if the mean step from each doubling does over the last two. How many it would take is then read off a line through share against the logarithm of the labels: a guess, given with its range and not past 16 times. It's worth proposing if a doubling brings 0.03 Tetrises a race or more. A doubling costs about 20 core-hours.
+- **Size is what's missing** if the larger network, given all labels, captures more than the record's size by over two standard errors and at least 0.03.
+- **Neither:** then these close calls hold little that this kind of network learns from this kind of label.
+- **What the calls have in common:** on the same held-out positions, what the playouts gain over the best player's network, by piece, height, holes, pieces left, the search's gap, and what the landings do. This is looking around, with many groups, so only large differences are named.
+- **Weak points:** the held-out positions come from Tetris-only 1's races, and the best player's network was compared with others on some of them, which flatters it slightly. Labels end 10 pieces on, in the old network's values. Fewer labels also means fewer steps.
+- **Cost:** about 8 core-hours, two to three hours on four cores. [`tools/learn.sh`](tools/learn.sh)
+- **Expected:** the record's size captures about 20% with all labels and gains 2 or 3 points a doubling. The larger one adds 2 points.
 
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 

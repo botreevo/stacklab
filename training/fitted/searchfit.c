@@ -8,6 +8,8 @@
 // CHOICE=W adds W*HEAT times what a soft choice between the landings (softmax of the search's values, HEAT points wide) gives up against
 // the playouts, and SQUARES=G weighs the squared gaps, 1 if not given. So SQUARES=0 CHOICE=1 teaches only which landing is better.
 // The playouts enter that loss linearly, so their noise doesn't bias it.
+// NEAR=H fits each rival's gap to the player's choice by itself, weighted by exp(-(gap/H)^2/2), the gap being IN.bin's search's, in points, and
+// the weights averaging 1. They don't depend on the playouts, so the values aimed at stay the true ones: close calls just count for more.
 // EVERY steps it prints, on VALID, the variance of what the network's plain gaps miss of the 10-piece playouts' gaps, without the playouts' noise:
 // halves are multiplied, after the best line through the network's gap. Points squared.
 #include "../src/zen.c"
@@ -36,10 +38,11 @@ static double missed(const Position *p,long n,Leaf (*l)[49],const Net *net,const
 }
 int main(int argc,char **argv){
  assert(argc==9);unsigned seed=atoi(argv[1]);long steps=atol(argv[2]);initTables();initBasis();init(seed);
- float peak=getenv("RATE")?atof(getenv("RATE")):1e-4f,hold=getenv("HOLD")?atof(getenv("HOLD")):1,level=getenv("LEVEL")?atof(getenv("LEVEL")):0;int loose=getenv("FREE")&&atoi(getenv("FREE"));int per=getenv("PER")?atoi(getenv("PER")):64,mark=getenv("MARK")?atoi(getenv("MARK")):10;float gap=getenv("SQUARES")?atof(getenv("SQUARES")):1,choose=getenv("CHOICE")?atof(getenv("CHOICE")):0,heat=(getenv("HEAT")?atof(getenv("HEAT")):20)*.001f;long every=getenv("EVERY")?atol(getenv("EVERY")):500;
+ float peak=getenv("RATE")?atof(getenv("RATE")):1e-4f,hold=getenv("HOLD")?atof(getenv("HOLD")):1,level=getenv("LEVEL")?atof(getenv("LEVEL")):0;int loose=getenv("FREE")&&atoi(getenv("FREE"));int per=getenv("PER")?atoi(getenv("PER")):64,mark=getenv("MARK")?atoi(getenv("MARK")):10;float gap=getenv("SQUARES")?atof(getenv("SQUARES")):1,choose=getenv("CHOICE")?atof(getenv("CHOICE")):0,heat=(getenv("HEAT")?atof(getenv("HEAT")):20)*.001f,near=(getenv("NEAR")?atof(getenv("NEAR")):0)*.001f,scale=1;long every=getenv("EVERY")?atol(getenv("EVERY")):500;
  FILE *f=fopen(argv[3],"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);memset(&s.m,0,sizeof s.m);memset(&s.v,0,sizeof s.v);build(&s.net,&online);
  static Net old;static Table before;old=s.net;before=online;
  long n,nv;Position *p=0,*v=0;Leaf (*L)[49],(*Lv)[49];p=load(argv[5],argv[7],mark,&n,&L);v=load(argv[6],argv[8],10,&nv,&Lv);for(int w=0;w<2;w++)for(long i=0;i<(w?nv:n);i++)for(int j=0;j<(w?v:p)[i].k;j++)(w?v:p)[i].was[j]=leafSum((w?Lv:L)[(w?v:p)[i].at+j],&old,&before);
+ if(near){double sum=0,m=0;for(long i=0;i<n;i++)for(int j=1;j<p[i].k;j++,m++){float g=(p[i].own[j]-p[i].own[0])/near;sum+=exp(-g*g/2);}scale=m/sum;printf("near gaps count %.2f times\n",scale);}
  double line,e=missed(v,nv,Lv,&s.net,&online,&line);
  printf("%ld positions, %ld to check\nstep 0 missed %.0f slope %.3f\n",n,nv,e,line);fflush(stdout);
  Pieces g={seed*7919u+18};long k=0;double fitted=0,held=0;long shown=0;
@@ -52,7 +55,9 @@ int main(int argc,char **argv){
     now-=q.was[j];shift+=now/q.k;u[j]=q.own[j]+now;e[j]=u[j]-q.y[j];mean+=e[j]/q.k;}
    {float top=u[0],z=0;for(int j=1;j<q.k;j++)top=fmaxf(top,u[j]);for(int j=0;j<q.k;j++)z+=soft[j]=expf((u[j]-top)/heat);for(int j=0;j<q.k;j++)worth+=(soft[j]/=z)*q.y[j];}
    rise=loose?mean:shift;if(!loose)shift=0;
-   for(int j=0;j<q.k;j++){float d=e[j]-mean;fitted+=d*d/q.k;d=(gap*d-choose*soft[j]*(q.y[j]-worth)+level*rise)/per/49;Leaf *l=L[q.at+j];for(int i=0;i<49;i++)if(l[i].left)back(c[j]+i,d,probability(&s.net,c[j]+i),&grad,&dt,b[j]+i);}
+   float pull[Most];for(int j=0;j<q.k;j++)pull[j]=e[j]-mean;
+   if(near){pull[0]=0;for(int j=1;j<q.k;j++){float g=(q.own[j]-q.own[0])/near;pull[j]=scale*expf(-g*g/2)*(e[j]-e[0])/2;pull[0]-=pull[j];}} // for one rival and weight 1, as without NEAR
+   for(int j=0;j<q.k;j++){float d=e[j]-mean;fitted+=d*d/q.k;d=(gap*pull[j]-choose*soft[j]*(q.y[j]-worth)+level*rise)/per/49;Leaf *l=L[q.at+j];for(int i=0;i<49;i++)if(l[i].left)back(c[j]+i,d,probability(&s.net,c[j]+i),&grad,&dt,b[j]+i);}
    if(hold>0){ // other landings, of a random piece on the board before: keep what the network said
     Board z=board(q.before,q.left+1),a[MAXC];int count=choices(&z,(int)(uniform(&g)*7),a);
     for(int j=0;j<Held&&count;j++){Board *x=a+(int)(uniform(&g)*count);if(x->finished)continue;x->horizon=q.left;Cache o,w;float d=forward(x,&s.net,&online,&w)-forward(x,&old,&before,&o)-shift;held+=d*d/Held;back(&w,hold*d/per/Held,probability(&s.net,&w),&grad,&dt,x);}

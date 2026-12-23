@@ -20,6 +20,7 @@ static double exact(const Board *b,int n){
  for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);double top=0;for(int j=0;j<m;j++){double u=exact(a+j,n-1);if(u>top)top=u;}sum+=top;}
  return sum/7;
 }
+#ifndef TENPLAY_MAIN // src/tensettled.c has its own
 int main(int argc,char **argv){
  assert(argc==5);setup(argc-2,argv+2);tenSetup();int first=atoi(argv[1]),games=atoi(argv[2]),look=atoi(argv[3]);
  puts("game,left,made,chance,ten");
@@ -50,3 +51,4 @@ int main(int argc,char **argv){
  }
  assert(!track||!fclose(track));assert(!whole||!fclose(whole));
 }
+#endif

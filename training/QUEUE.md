@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 12:00. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 13:00. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -13,20 +13,20 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | Rows only at full length: at equal updates (27,800), then at equal training time (52,800). Dropping the residual layer and the survival output cost 0.07 ± 0.03 with search, within the limit, so both are out of the simple recipe | The simple recipe written down in its final form | training about 13:00, races about 15:00 |
-| Turbo1 | Playing to win beats the new record player itself, 52.1 ± 0.5% with luck out. Now a rival's forecast made from the new record player's own games, tried on development starts | A fresh test if it clearly gains; otherwise closed | about 13:00 |
+| Turbo1 | **340:** weighting positions by what a wrong choice costs ([PLAN.md](PLAN.md), What could get past +0.09?). Playing to win is done for now: it beats the new record player 52 to 48, and a refitted forecast added nothing | Playing to win on the new 340 network once it's confirmed | time to be given |
 | Turbo2 | The combined network's own pruner and table (Turbo8's), then 8,192 races against the borrowed pruner. Boards in trouble turned out not to be misjudged, so training on them is dropped | To be decided on the result | about 14:00 |
 | Turbo3 | **The 340 record candidate:** its combined network leads the record network by 0.09 ± 0.02 with luck out. Now its own pruner and table, then 8,192 races | Weight positions by what a wrong choice costs; then a first look at repeating the whole step from the new network | about 14:15 |
-| Turbo6 | Done: playouts help at 1,000 pieces too, +0.27 ± 0.08 with luck out. **Joining step 1 with Turbo12:** a larger n-or-more network, unless size is ruled out | Whatever step 1 needs | time to be given |
-| Turbo4 | **Are teachers needed for the record?** Its four networks from random weights, paid for Tetrises, train on for 24,000 updates as the record network did, then race it at equal time | The best one's own pruner and table, if it's within 0.10 | about 15:45 |
+| Turbo6 | **Step 1:** a second seed and a larger network with errors in chances counted evenly, and measuring for Turbo12 | Whatever step 1 or 2 needs | second seed's check 14:00, larger one's 15:20 |
+| Turbo4 | **Are teachers needed for the record?** Its four networks from random weights, paid for Tetrises, train on for 24,000 updates as the record network did, then race it at equal time | The best one's own pruner and table, if it's within 0.10 | about 16:50 |
 | Turbo5 | The endless dial at 287,170 weights is no better than the 115,670 one (1.07 times the Tetrises a life, asked for 1.5), so that size is closed. Now two pieces ahead on risky boards for both 115,670 dials, at 40% and 35% | Direct play of the best setting, if it's clearly ahead | first result about 11:30 |
 | Turbo8 | Why less error doesn't make more Tetrises: what the changed choices are worth. Every network taught from playouts or both kinds of label stops at +0.07 to +0.09 | Help with the record candidate | about 14:20 |
-| Turbo9 | The share of the settled 100-piece deals where some play keeps ten possible: at least 56% on the first 200. Then 4,000 deals | The chance of ten from the pieces, for the player with search; then every n below ten | about 12:05 |
-| Turbo10 | The larger high-rate dial (115,670 weights) leads by 33 ± 3 Tetrises over 10,000 pieces without search at half training. Its own pruner didn't make adaptive search beat best 3 for the smaller one | Equal-time races with search, and lives at 50% and 60% | training about 12:35 |
+| Turbo9 | Deals where some play keeps ten possible: at least 58% of 4,000 settled deals, at most 81%. Now the best board before the last three pieces, and more search on the open deals | The chance of ten from the pieces, for the player with search; then every n below ten | about 13:15 |
+| Turbo10 | **10,000 pieces:** the high-rate dial with its own pruner and best 3 two pieces ahead makes 678 against 656 for the record player on development races, +15.1 ± 1.6 with luck out. Waiting for the larger dial, so one confirmation covers the best | Confirmation on reserved races | about 15:00 |
 | Turbo11 | Two students taught by the four best networks, against two networks simply trained for longer; a student must win by 0.05. Racing | The better one with search | about 13:00 |
-| Turbo12 | **Item 33, step 1 of the forecast** ([PLAN.md](PLAN.md), point 11): round two of the n-or-more network, all the measuring, ten taught by the separate ten player, and the chance of each final count | Step 2, the network weakened by skill | round two about 13:00; about 17:00 if a fix is needed |
-| Turbo13 | **With Turbo12 on step 1:** why goals 6 to 8 fall short. Four trainings from the first round's state (goal 7 only; 6 to 8 only; the game's own output counting nine times; errors in chances counted evenly). Step 2's [design](PLAN.md) is written | Step 2's training, 7 to 9 hours once step 1 is finished; then a player's level and the predictions | first answer on 6 to 8 about 12:15 |
+| Turbo12 | **Item 33, step 1 of the forecast** ([PLAN.md](PLAN.md), point 11): errors counted evenly beat the ordinary player at goals 5 to 9. Teaching the network ten; then honest chances and the final test. If ten fails, two networks | Step 2, the network weakened by skill | about 15:30 |
+| Turbo13 | **With Turbo12 on step 1:** the winning recipe trained on to 48,000 updates, and another from scratch. Step 2's trainer is built and tested | Step 2's training, 7 to 9 hours once step 1 is finished; then a player's level and the predictions | about 13:45 |
 | Turbo14 | Whether the endless gain is the well or the size: the larger network with a middle well passed its checkpoint, and both dials are training | The rest of the small network's billion pieces | about 15:00 |
-| Turbo15 | The column half of the network goes: level with search (0.00 ± 0.01), in under half the training time. The output's starting scale and the staggered clocks can each go too: level without search and with it (−0.02 ± 0.03, −0.01 ± 0.02). Now eight runs without both | The same with search | about 14:20 |
+| Turbo15 | The output's starting scale and the staggered clocks can each go: level with search, eight seeds each. Now both together | The simple recipe in its final form, with Turbo7 | about 14:20 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

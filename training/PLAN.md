@@ -679,3 +679,28 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
 - **What follows:** if it helps, the record candidate plays with it. If it's level or worse, the candidate keeps the borrowed pruner. If Turbo3's combined network then clearly beats this one, that one gets a refit of its own.
 - **Not a record attempt.** That needs its own plan, on unused blocks. No partial results are read, and whatever this shows is published.
+
+## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
+
+The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.
+
+- **Its own pruner and table:** [`tools/refit.sh`](tools/refit.sh) at its usual settings, with `FLAGS=-DTETRIS_ONLY=1`, up to three ahead. One is made, and it's raced whatever its held-out quality.
+- **Against:** the same network with Tetris-only 1's pruner and table at .00028. Everything else is the record player's: `PRUNE=99,.8`, the same build. Its races on blocks 0–15 are stored; 16–31 are new.
+- **Equal evaluations:** the new side's price gives as many network evaluations a move, to within 1.5%, over 128 races on block 60. The scores there aren't looked at.
+- **Races:** 8,192 a side at 340 pieces, blocks 0–31, once, the same pieces for both. No partial results are read.
+- **Test:** Tetrises a race, paired, luck out, judged by taught seed 1. Its own pruner helps if it leads by more than 2 standard errors; then the record attempt is played with it. Otherwise it's played with the borrowed one. Turbo2's result for `both-play15` is given beside it. If the two disagree, that is said.
+- **Beside it:** plain difference, NES score, topping out, average luck, and time a move.
+- **Expected:** +0.02 to +0.05.
+- **The record attempt** isn't part of this. It needs its own plan and the coordinator's yes to unused blocks. Its main result is the paired, luck-out comparison with the current record player, with the unpaired score beside it.
+
+## What could get past +0.09? (written 23 December, 11:42 UTC: ideas only, nothing here is approved or running)
+
+Seven networks taught by playouts, by the search's opinion or by both have been raced with search. Those with playouts lead Tetris-only 1 by 0.07 to 0.09 Tetrises, whatever error they left. Perfect choices over the next 30 pieces would be worth about 0.5. The gains below are guesses.
+
+1. **Repeat the whole step from the new network.** All labels so far come from Tetris-only 1's races and end in its values. The new network reaches other boards, and its playouts end in better values. Both kinds of label would be made again by it, and the fit would start from it. Perhaps +0.03 to +0.08, if a second step gives up to as much as the first. It costs about 30 core-hours for 2,000 chunks of playouts. Cheap first look: 400 chunks, and the worth of the changed choices on new positions from its own races.
+2. **Teach the choice, not the gap.** The fit spends its effort on every gap between rivals, while only a gap with the wrong sign costs anything. Weight each position by what a wrong choice there costs, or fit the chance of choosing each landing. This uses labels that exist, so it takes about 90 minutes to try. Perhaps +0.00 to +0.04.
+3. **Label where the network and a deeper search disagree,** in place of any position with a rival within 75 points. Only about 7 to 9% of labelled positions change choice after the fit, so most labels teach nothing about choices. Perhaps twice the gain a label.
+4. **Longer playouts.** Ten pieces and then the old network's value can't teach what that value gets wrong. Thirty pieces cost three times as much and are noisier. I'd try this on idea 1's test positions first, as a check on the labels.
+5. **Judge fits by the worth of their changed choices** beside the error. For the candidate it was 0.80 ± 0.18 points a position. With a rival on 42% of moves that is about 0.09 Tetrises a race, as raced. It needs a larger test, since its errors are wide.
+
+**My order:** 2, because it's nearly free; then the cheap look at 1; then 3 as part of 1.

@@ -27,3 +27,20 @@ Handing over the finish gains 1.04 ± .15 on the dial alone. The rest of the gap
 2. 1,000: not behind it by more than 2 standard errors. Ahead by more than 2 is the prize, and earns a test with search.
 3. 10,000: not behind the control by more than 2 standard errors.
 4. Endless at Tetris rates of 50% and 60%: Tetrises a life not below the longer-trained dial's beyond the two 95% intervals.
+
+## Stage 1: both ways fail the gate
+
+23 December, 07:01 UTC. [Races and luck](kept-stage1.csv). 340 pieces without search, Tetrises a race less Tetris-only 1's, luck out:
+
+| Updates | Held | Free | Races |
+|---:|---:|---:|---:|
+| 0 | the same play | the same play | 64 |
+| 500 | −5.91 ± .15 | −8.69 ± .16 | 512 |
+| 1,000 | −4.67 ± .13 | −6.21 ± .14 | 512 |
+| **1,500, the gate** | **−4.41 ± .06** | **−5.34 ± .07** | 2,048 |
+
+Tetris-only 1 makes 22.38 ± .03 less luck. The gate was −0.10. At 1,000 pieces, playing by the dial until 340 are left, both were about 14 Tetrises behind it (plain, 1,024 races). So stage 2 doesn't start.
+
+- **Holding the clock's targets doesn't protect the play.** Held was taught Tetris-only 1's own values and still lost 5.9 Tetrises in 500 updates.
+- **The damage comes at once and then slowly heals.** That looks like a shock from the start, not a lasting clash between clock and dial. The dial's new parts begin at nothing, so their first errors are large, and they pull on the weights that both ways to play share. The rate was .0005. Tetris-only 1 was last trained at .0001. Which of these matters isn't tested.
+- The runs weren't stopped early for this: the races at 500 and 1,000 updates were played after the gate, to see which way they were going.

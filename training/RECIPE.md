@@ -269,7 +269,7 @@ Steering the well is [one more step](#optional-steer-the-well-to-the-right), and
 
 ### Reading the board by rows only: the rule, written before the runs
 
-**Written at 04:42 UTC on 23 December, before any of these runs.** The network reads the board twice, by rows and by columns. Can the column half go? `-DCOLF=0`, on top of [the recipe without the residual layer and the survival output](#paid-for-tetrises-only) (RS), which is the unchanged side here. That leaves about 32,800 weights of 47,673. If RS turns out worse with search in the races now running, this waits.
+**Written at 04:40 UTC on 23 December, before any of these runs.** The network reads the board twice, by rows and by columns. Can the column half go? `-DCOLF=0`, on top of [the recipe without the residual layer and the survival output](#paid-for-tetrises-only) (RS), which is the unchanged side here. That leaves about 32,800 weights of 47,673. If RS turns out worse with search in the races now running, this waits.
 
 - **Runs:** the same eight seeds, 8,200 updates, steered to a right well at 2,400, as before. Nothing is chosen on the way.
 - **Declared test: equal updates, without search.** Tetrises a race, 8,192 paired races a seed, blocks 0–31, with the spread between the eight seeds as the error. Level is −0.10 or better. Worse is below −0.10 and more than twice the error below zero. Anything else is unresolved.

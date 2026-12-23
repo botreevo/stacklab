@@ -5,7 +5,8 @@ For the 100-piece deal: even odds, the last piece always an I. Luck changes the 
 | File | What it is |
 |---|---|
 | `luck.js` | the code: one plain script, no dependencies. `makeLuck` is a global in a page or a worker, and the export in Node |
-| `luck.bin` | the weights, 293 KB of little-endian 32-bit floats |
+| `luck.bin` | the weights, 300 KB of little-endian 32-bit floats |
+| `check.js` | whether a device gives exactly the same odds as every other |
 | `examples.json` | 11 worked examples with full-precision answers |
 
 ```js
@@ -20,6 +21,7 @@ luck.level(games);                           // how good a player is, from their
 - **`z`** is luck from -2 to +2. Beyond that it stays at the end. 0 gives exactly 1/7 each without running the network, and so do the last three pieces at any luck.
 - **`player`** is what `level` returns, or just the number of Tetrises they make in a usual game, 0 to 8. Only the chances use it. The odds never do, so the same moves meet the same odds for every player and in every replay.
 - **Same in, same out.** There are no random numbers and nothing is kept between calls.
+- **The same on every device, to the last bit.** The odds and the chances use only `+ - * /`, `Math.floor`, `Math.min` and `Math.max`, which the language defines exactly. `exp` is our own, and what depends on the pieces left is a table in `luck.bin`. To check a device, load `check.js` too: `luckCheck(luck, 300)` must return `LUCK_CHECK[300]`, `4eb08e9e`. It takes 2 to 8 s. The thorough one, 3,000 boards, is `b1a9dbbb`. Both match in Chromium, Node and Bun, which runs Safari's engine. Firefox hasn't been tried. `level` does use `Math.log`, so its last digits can differ, but no piece depends on it.
 - **Speed.** `odds` takes about 15 ms on a shared server core and at most 30. A phone will be slower: run it in a worker. `chances` without a piece judges one board and takes under 1 ms.
 
 ## The player's level

@@ -1,5 +1,6 @@
 // Luck by the pieces for the 100-piece deal: the odds of the seven pieces, for a board, the pieces left, the Tetrises so far and a luck setting.
 // How it works and what was measured: README.md beside this file. No dependencies, no random numbers, and nothing is kept between calls.
+// odds and chances use only arithmetic that the language defines to the last bit, so they're the same on every device: check.js tests that.
 //   const luck = makeLuck(arrayBuffer);         // the bytes of luck.bin
 //   luck.odds(state, z)                         // 7 odds adding up to 1, for I O J L S Z T
 //   luck.chances(state, player[, piece])        // the chance of each final count, 0 to 10 Tetrises. player: their average, or what level() gives
@@ -13,6 +14,14 @@
   // Rotations of I O J L S Z T: 4 by 4 grids, first bit top left
   const TURNS = [[0x00F0, 0x2222], [0x0660], [0x0E20, 0x44C0, 0x8E00, 0x6440], [0x0E80, 0xC440, 0x2E00, 0x4460], [0x06C0, 0x4620], [0x0C60, 0x2640], [0x0E40, 0x4C40, 0x4E00, 0x4640]]
     .map(turns => turns.map(grid => { const cells = []; for (let k = 0; k < 16; k++) if (grid >> 15 - k & 1) cells.push([k >> 2, k & 3]); return cells; }));
+  // e^x from + - * / alone. Math.exp may differ in its last digits between browsers, and the same game must deal the same pieces everywhere.
+  function exp(x) {
+    if (x < -700) return 0; if (x > 700) throw new Error('exp out of range');
+    const n = Math.floor(x * 1.4426950408889634 + 0.5), r = x - n * 0.693147180369123816490 - n * 1.90821492927058770002e-10; let sum = 1, two = n < 0 ? 0.5 : 2, scale = 1; // ln 2 in two parts
+    for (let k = 14; k > 0; k--) sum = 1 + sum * r / k;
+    for (let k = n < 0 ? -n : n; k; k >>= 1) { if (k & 1) scale *= two; two *= two; }
+    return sum * scale;
+  }
   const leak = x => x > 0 ? x : 0.05 * x;
   const popcount = r => { let n = 0; for (; r; r &= r - 1) n++; return n; };
 
@@ -44,10 +53,10 @@
   }
 
   function makeLuck(buffer) {
-    if (new Uint8Array(new Uint32Array([1]).buffer)[0] !== 1) throw new Error('luck.bin is little-endian');
-    let at = 0; const all = new Float32Array(buffer), take = n => all.subarray(at, at += n);
+    const bytes = new DataView(buffer), all = new Float32Array(buffer.byteLength >> 2); for (let i = 0; i < all.length; i++) all[i] = bytes.getFloat32(4 * i, true); // whatever the device's byte order
+    let at = 0; const take = n => all.subarray(at, at += n);
     const kernel = take(13 * H), byRow = take((10 * H + 1) * R), byCol = take((18 * H + 1) * C), dense = take(F * D), residual = take((D + 1) * D), out = take(D + 1);
-    const mean = take(OWN), scale = take(OWN), first = take((IN + 1) * HIDDEN), second = take((HIDDEN + 1) * COUNTS), settingFor = take(17), reference = take(1)[0], settings = take(1)[0], zs = take(settings), pulls = take(settings), places = take(COUNTS);
+    const mean = take(OWN), scale = take(OWN), first = take((IN + 1) * HIDDEN), second = take((HIDDEN + 1) * COUNTS), settingFor = take(17), reference = take(1)[0], settings = take(1)[0], zs = take(settings), pulls = take(settings), places = take(COUNTS), clocks = take(100 * CLOCK);
     if (at !== all.length) throw new Error('luck.bin is the wrong size');
     // What every window at every place adds to its row and to its column
     const rowPart = new Float32Array(10 * 4096 * R), colPart = new Float32Array(18 * 4096 * C), seen = new Float64Array(H);
@@ -56,7 +65,7 @@
       for (let x = 0; x < 10; x++) for (let j = 0; j < R; j++) { let v = 0; for (let k = 0; k < H; k++) v += seen[k] * byRow[(x * H + k) * R + j]; rowPart[(x * 4096 + p) * R + j] = v; }
       for (let y = 0; y < 18; y++) for (let j = 0; j < C; j++) { let v = 0; for (let k = 0; k < H; k++) v += seen[k] * byCol[(y * H + k) * C + j]; colPart[(y * 4096 + p) * C + j] = v; }
     }
-    const clock = left => { const x = new Float64Array(CLOCK); for (let j = 0; j < 14; j++) { const d = j - 13 * Math.log1p(left) / Math.log1p(340); x[j] = Math.exp(-0.5 * d * d); } x[14] = left / 340; x[15] = 1; return x; };
+    const clock = left => Float64Array.from(clocks.subarray((left - 1) * CLOCK, left * CLOCK)); // what the network is told of the pieces left
     const windowAt = (rows, y, x) => { let p = 0; for (let i = 0; i < 4; i++) p |= ((y + i === 20 ? 4095 : 2049 | rows[y + i] << 1) >> x & 7) << 3 * i; return p; };
 
     // Judges boards with the same number of pieces left. The first is judged in full and the rest by where they differ from it.
@@ -89,7 +98,7 @@
     function finals(rows, left, tetrises, own, level) {
       const x = Float64Array.from(own), h = new Float64Array(HIDDEN), p = new Float64Array(COUNTS), final = new Array(COUNTS).fill(0);
       for (let i = 0; i < OWN; i++) x[i] = (x[i] - mean[i]) * scale[i];
-      for (let i = 0; i < BUMPS; i++) { const d = level * (BUMPS - 1) / 8 - i; x[OWN + i] = Math.exp(-0.5 * d * d); }
+      for (let i = 0; i < BUMPS; i++) { const d = level * (BUMPS - 1) / 8 - i; x[OWN + i] = exp(-0.5 * d * d); }
       for (let j = 0; j < HIDDEN; j++) h[j] = first[IN * HIDDEN + j];
       for (let i = 0; i < IN; i++) for (let j = 0; j < HIDDEN; j++) h[j] += x[i] * first[i * HIDDEN + j];
       for (let c = 0; c < COUNTS; c++) p[c] = second[HIDDEN * COUNTS + c];
@@ -97,13 +106,13 @@
       let cells = 0; for (const r of rows) cells += popcount(r);
       const most = Math.min(10, Math.floor((cells + 4 * left) / 40)); let top = -Infinity, sum = 0; // no more Tetrises than there are cells for
       for (let c = 0; c <= most; c++) top = Math.max(top, p[c]);
-      for (let c = 0; c <= most; c++) sum += p[c] = Math.exp(p[c] - top);
+      for (let c = 0; c <= most; c++) sum += p[c] = exp(p[c] - top);
       for (let c = 0; c <= most; c++) final[Math.min(10, c + tetrises)] += p[c] / sum;
       return final;
     }
     function read(state) {
       const { board, left, tetrises } = state, rows = new Int32Array(20);
-      if (!board || board.length !== 200 || !(left >= 1 && left <= 100) || !(tetrises >= 0 && tetrises <= 10)) throw new Error('not a state of the 100-piece deal');
+      if (!board || board.length !== 200 || !(left >= 1 && left <= 100 && left === Math.floor(left)) || !(tetrises >= 0 && tetrises <= 10)) throw new Error('not a state of the 100-piece deal');
       for (let i = 0; i < 200; i++) if (board[i]) rows[i / 10 | 0] |= 512 >> i % 10;
       return rows;
     }
@@ -127,7 +136,7 @@
       let i = 0; const to = Math.min(Math.max(z, zs[0]), zs[settings - 1]); while (i < settings - 2 && zs[i + 1] < to) i++;
       const pull = pulls[i] + (to - zs[i]) / (zs[i + 1] - zs[i]) * (pulls[i + 1] - pulls[i]);
       const worth = after(state, reference).map(f => f.reduce((sum, v, c) => sum + v * places[c], 0)), mean = worth.reduce((a, b) => a + b, 0) / 7;
-      const o = worth.map(v => Math.exp(pull * (v - mean))), sum = o.reduce((a, b) => a + b, 0); return o.map(v => v / sum);
+      const o = worth.map(v => exp(pull * (v - mean))), sum = o.reduce((a, b) => a + b, 0); return o.map(v => v / sum);
     }
     const averageOf = average => { const a = 2 * Math.min(8, Math.max(0, average)), i = Math.min(15, Math.floor(a)); return settingFor[i] + (a - i) * (settingFor[i + 1] - settingFor[i]); };
     // How good a player is: the chance that they average 0, .25, ... 7 Tetrises, each as likely as the next before any game is seen. A game quit
@@ -143,7 +152,7 @@
       }
       const recent = used.slice(-MOST), fixed = new Array(COUNTS).fill(0), open = [];
       recent.forEach((g, i) => { const w = 0.5 ** ((recent.length - 1 - i) / half); if (g.finished || g.left === 0) fixed[Math.min(10, g.tetrises)] += w; else open.push({ w, ends: atEvery(g) }); });
-      const weigh = h => { const l = starts.map(s => s.reduce((sum, v, c) => sum + h[c] * v, 0)), top = Math.max(...l), p = l.map(v => Math.exp(v - top)), all = p.reduce((a, b) => a + b, 0); return p.map(v => v / all); };
+      const weigh = h => { const l = starts.map(s => s.reduce((sum, v, c) => sum + h[c] * v, 0)), top = Math.max(...l), p = l.map(v => exp(v - top)), all = p.reduce((a, b) => a + b, 0); return p.map(v => v / all); };
       let weights = weigh(fixed);
       for (let i = 0; open.length && i < 40; i++) { const h = fixed.slice(); for (const { w, ends } of open) ends.forEach((f, t) => f.forEach((v, c) => { h[c] += w * weights[t] * v; })); weights = weigh(h); }
       return { average: weights.reduce((sum, w, t) => sum + w * LEVELS[t], 0), weights, games: recent.length };

@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 06:00. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 07:00. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -13,17 +13,17 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | The same full-length recipe without the residual layer and the survival output, on the same four seeds as Turbo4 | Judged by the plan Turbo4 wrote | about 13:00 |
-| Turbo1 | Playing to win at equal time with search: +0.7 ± 1.6 points of win share from an empty board, +1.2 ± 0.8 from uneven ones. Now one correction network instead of four, trained longer | Closed unless it clearly gains; then races between networks that see rows only | about 06:15 |
-| Turbo2 | Training while searching, paid for Tetrises: level with Tetris-only 1 after 4,000 updates (0.00 ± 0.02 with luck out). Now to 12,000 updates, with controls trained the ordinary way | Fresh blocks, if it leads the controls and both best networks | about 08:00 |
-| Turbo3 | Teaching board values from low-noise playouts: 10.4 ± 1.7% less error, below the 15% set beforehand. One race to see whether that is worth any Tetrises | Four times the labels if it gains at least 0.04, otherwise closed | about 06:45 |
-| Turbo6 | Tetris-only 1 leads at 1,000 pieces: +0.49 ± 0.08 Tetrises with luck out at equal time. The survivor's billion pieces while network C is compared | One confirmation of the leader on blocks 138-153 | after Turbo10 |
-| Turbo4 | The simple recipe at full length paid for Tetrises, four seeds at a constant rate, against the networks paid for NES score | Back to the 340 record | about 12:30 |
+| Turbo1 | Playing to win at equal time with search: one correction network gains on both kinds of start in development games (+1.2 ± 0.7 and +3.8 ± 1.1 points of win share, luck out), best of several tried. One fresh test, fixed beforehand | The same on top of the new record search if it passes, otherwise closed | about 07:45 |
+| Turbo2 | Searching while training: +0.06 ± 0.02 over ordinary training per update, but no gain per hour, so stopped. Now making playout labels with Turbo3, four times as many as before | Whether a second round, with the improved network's own playouts, gains again | about 08:10, eight times by 12:00 |
+| Turbo3 | Taught by low-noise playouts: +0.090 ± 0.018 Tetrises over the record network with luck out. Now four times the labels, two seeds | Eight times, or a second round | about 10:00 |
+| Turbo6 | Confirming Tetris-only 1 with the better search at 1,000 pieces, blocks 138-153, played once | The survivor's billion pieces | about 08:15 |
+| Turbo4 | The simple recipe at full length paid for Tetrises, four seeds at a constant rate, against the networks paid for NES score | Back to the 340 record | about 11:00 |
 | Turbo5 | The endless dial at 287,170 weights, first seed. The 115,670 one passes 25 million pieces a life at 40% | A second seed at 1.5 times the smaller network; the smaller network with more search | about 10:00 |
-| Turbo8 | Confirmed the 340 record: 24.25 ± 0.05 Tetrises. Now a pruner for the 13,342-weight network, then whether the search's own values are better targets | Training on them if they are; search files for the networks due today | about 08:30 |
+| Turbo8 | Teaching the record network the search's own values where its search ends, a cheaper version of Turbo3's method; it must cut error by 15% before any race | One network taught by both ways | about 08:30 |
 | Turbo9 | Small network with search leads from 38 to 55 µs a move; the hand-written player makes 11.4 and is closed. Now new copies of the two best networks at 13,342 weights | Their curve from 20 to 100 µs | about 08:45 |
-| Turbo10 | Network C at 10,000 pieces, then at 1,000 against Tetris-only 1, which decides who goes for that record | C at 340, then whether to train it further | to be given |
+| Turbo10 | Network C is behind at 340 and 1,000 pieces, level or slightly ahead at 10,000. Now Tetris-only 1 with a survival dial added, two ways, which must stay within 0.10 Tetrises at 340 | Two seeds at full length if it passes | about 08:15 |
 | Turbo11 | Two students taught by the four best networks, against two networks simply trained for longer; a student must win by 0.05 | The better one with search | about 10:45 |
-| Turbo12 | A network trained only to make ten Tetrises in 100 pieces: with search, 1 game in 140 with the forgiving ending. Now trained for longer | How far that is from the most any player could do | about 05:45 |
+| Turbo12 | The make-ten player is finished: 1 game in 116 with search and the forgiving ending. Now how much the record player loses in its last 30 pieces | Winning it back if it is at least 0.05 Tetrises | about 08:30 |
 | Turbo13 | **Item 31, first half, done:** [what share of 100-piece deals allow ten Tetrises](RESULTS.md#what-share-of-deals-allow-ten-tetrises). **[Luck by the pieces](RESULTS.md#luck-by-the-pieces-for-anyone)** and **item 32, [shared luck](RESULTS.md#sharing-luck-instead-of-pieces)** done too | Why unlucky endless lives are too short, and a second network | about 08:00 |
 | Turbo14 | The dial at 115,670 weights passed: over twice the Tetrises a life at 40% and 35%. Now what the dial costs against a fixed rate, and putting it in the demo | Whether the gain is the well or the size | about 08:30 |
 | Turbo15 | Without the residual layer and survival output the recipe is level with search too (0.00 ± 0.04). Now without the column half of the network | Two smaller parts overnight | about 07:00 |

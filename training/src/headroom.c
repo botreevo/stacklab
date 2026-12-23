@@ -10,6 +10,8 @@
 // STEP=34 is the pieces between positions; LAST=60 takes them only from a race's last 60.
 // BOARDS=file also writes a line a landing: position,race,left,piece,candidate,search value,points of the move, the board before
 // and the board after it, each 20 rows of 3 hex digits from the top, bit 9-x for column x. With PLAYOUTS 0 it writes only those.
+// DEEP=file,PRICE,MASS also asks the player's search at that price, pruning to MASS, for its choice at each position. It joins the
+// landings if it isn't one already, and the file gets position,race,left,candidate (0: the same as the player's).
 #define main race_main
 #include "race.c"
 #undef main
@@ -17,6 +19,11 @@
 #error "build with -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3"
 #endif
 enum {Marks=6,Most=4};
+static void forget(void){ // values worked out with other pruning
+#if MEMO
+ memset(memo,0,sizeof memo);
+#endif
+}
 static const int mark[Marks]={0,3,10,30,100,RACE_H};
 static float pieceValues(const Board *b,int left,float *f){ // as ahead(b,left,0), keeping each piece's value
  float z[Scores],*scores=0,sum=0;if(b->finished||left<=0){memset(f,0,7*sizeof*f);return 0;}
@@ -30,17 +37,25 @@ int main(int argc,char **argv){
  adaptiveSetup();__typeof__(fitted) cheap=fitted;float cheapPrice=price;
  uint32_t seed=atoi(argv[1]);int want=atoi(argv[2]),playouts=atoi(argv[3]),within=getenv("WITHIN")?atoi(getenv("WITHIN")):RACE_H;int from=getenv("LAST")?RACE_H-atoi(getenv("LAST")):0,step=getenv("STEP")?atoi(getenv("STEP")):34;float gap=getenv("GAP")?atof(getenv("GAP")):INFINITY;
  FILE *boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"w"):0;
+ FILE *deep=0;float deepPrice=0,deepMass=0,mass=massReplies;
+ if(getenv("DEEP")){char path[400];assert(sscanf(getenv("DEEP"),"%399[^,],%f,%f",path,&deepPrice,&deepMass)==3);deep=fopen(path,"w");assert(deep);}
  Pieces g={(uint32_t)mix64(seed+0x4ead400dull)};
  for(int position=0,race=0;position<want;race++){
   Pieces p={(uint32_t)mix64(((uint64_t)seed<<32)+race+0x51ull)};Board b={0};int next=from+(int)(uniform(&g)*step);
   for(int h=RACE_H;h>1&&!b.finished&&position<want;h--){
    int piece=nextPiece(&p);showGame(&b,h);fitted=strong;price=strongPrice;Board chosen=adaptive(b,piece,h);
    if(RACE_H-h==next&&!chosen.finished){
-    next+=step;Board a[MAXC],c[Most]={chosen};float v[MAXC],own[Most];int n=choices(&b,piece,a),k=1;
+    next+=step;Board a[MAXC],c[Most+1]={chosen};float v[MAXC],own[Most+1];int n=choices(&b,piece,a),k=1;
     for(int i=0;i<n;i++)v[i]=a[i].finished?-INFINITY:(a[i].score-b.score)+ahead(a[i],h-1,1);
     own[0]=(chosen.score-b.score)+ahead(chosen,h-1,1);
     for(int i=0;i<n;i++)if(!memcmp(a[i].rows,chosen.rows,sizeof chosen.rows))v[i]=-INFINITY;
     while(k<Most){int m=0;for(int i=0;i<n;i++)if(v[i]>v[m])m=i;if(!(v[m]>own[0]-gap))break;c[k]=a[m];own[k++]=v[m];v[m]=-INFINITY;}
+    if(deep){
+     price=deepPrice;massReplies=deepMass;forget();Board d=adaptive(b,piece,h);price=strongPrice;massReplies=mass;forget();int j=0;
+     while(j<k&&memcmp(c[j].rows,d.rows,sizeof d.rows))j++;
+     if(j==k){c[k]=d;own[k++]=d.finished?-1e6f:(d.score-b.score)+ahead(d,h-1,1);}
+     fprintf(deep,"%d,%d,%d,%d\n",position,race,h,j);fflush(deep);
+    }
     int hi=maxHeight(&b),holes=0;for(int j=0;j<10;j++)holes+=bitLength(b.cols[j])-__builtin_popcount(b.cols[j]);
     if(boards)for(int i=0;i<k;i++){
      fprintf(boards,"%d,%d,%d,%d,%d,%.1f,%d,",position,race,h,piece,i,own[i],c[i].score-b.score);

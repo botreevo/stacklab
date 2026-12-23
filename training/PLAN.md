@@ -154,6 +154,8 @@ Andrew's question: "what if we forced a 340 player to learn centred wells? We co
   - **Changed 23 December, 06:00 UTC, before any score at 12,000 was read:** the prices match network evaluations a move, not seconds. The timing was too noisy, ± 6% a pair, and would have given the searching runs about 20% less search. Counts are exact, and on a quiet stretch 3.4% more of them took about 3.5% longer. Over 128 races on block 16, taught seed 1 at .00115 uses 963 a move. The searching runs match that at **.00106** and the controls at **.00102**. Tetris-only 1 at its stored .001 uses 6% more, which counts against the searching runs.
   - **Third yardstick:** the two searching runs less Tetris-only 1, now the best network, from the same stored races (price .001). A new record needs this lead too, so blocks 8–15 are raced only if all three comparisons lead by more than two standard errors.
 
+**Done, 23 December, 06:45 UTC:** it beats its controls by 0.059 ± 0.019 and taught seed 1 by 0.192 ± 0.024, but Tetris-only 1 by only 0.023 ± 0.023, luck out. By the rule above, no races on blocks 8–15 and no reserved races ([results](RESULTS.md#a-searching-finish-for-the-record-network)).
+
 ## Is the four-network teacher better with search? (fixed 23 December, 03:00 UTC, before any race)
 
 Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking-for-a-stronger-teacher), but gains from averaging have mostly vanished [once the player searches](RESULTS.md#averaging-doesnt-help-with-search). This decides what teaches the next round.
@@ -173,7 +175,7 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Labels** ([`src/headroom.c`](src/headroom.c)): at positions from its own races, the search's choice and up to three rivals within 75 points, valued two pieces ahead, are each played on for 10 pieces with the same pieces by the cheap search (two ahead, .01). Luck is taken out, and the network's value stands for the rest. A few playouts a landing, on as many positions as an hour on four cores gives.
 - **Fits** start from the network and learn the differences between the landings of a position, held to the network's own values elsewhere. Two kinds: labels after 3 pieces and after 10. Settings, stopping point and kind are chosen on validation races, never on the test.
 - **Test:** positions from separate races, only those with a rival, played by the record search (.00115, up to three ahead), with 64 playouts a landing. For the gap between each rival and the choice, what does the two-ahead search miss, compared with the playouts? Its error variance has the playouts' own noise removed (halves multiplied) and is measured after the best straight line for each network, so that shrinking all gaps earns nothing.
-- **Pass: with the new network that error variance falls by at least 15%, and by more than two standard errors over races.** Perfect choices at 10 pieces were estimated at about 1.9% of the maximum, 0.65 Tetrises. The loss from near-ties goes roughly as the error variance, so 15% would be worth about 0.1 Tetrises.
+- **Pass: with the new network that error variance falls by at least 15%, and by more than two standard errors over races.** Perfect choices at 10 pieces were estimated at about 1.9% of the maximum, 0.65 Tetrises. (Corrected at 07:03 UTC, after the test: 1.1%, 0.37 Tetrises, so 15% would be worth about 0.06.) The loss from near-ties goes roughly as the error variance, so 15% would be worth about 0.1 Tetrises.
 - **Also needed:** choosing by the new network's two-ahead values mustn't lose, by the test's playouts, against choosing by the old one's (the mean change is at least 0). It's too noisy to ask for more.
 - **If it passes,** two fits with other seeds are raced with search, luck out, against the network itself. **If not, it stops there.**
 
@@ -187,6 +189,29 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Test:** the error variance on 3,000 or more new test positions, seeds 40001 on, for each seed. Expected about 15%.
 - **Races:** both seeds, whatever the test says, 4,096 each on blocks 0–15 against Tetris-only 1's races above, with the record's search. Each is raced at the price that gives it Tetris-only 1's network evaluations a move, within 3%, set on block 60 without looking at scores (changed at 06:25 UTC from clock times, at the coordinator's request). The fit is also scored on the validation races at two and three times the labels, with the steps in proportion, to stop early if it flattens. Luck out by taught seed 1, plain beside it.
 - **Main result:** the mean of the two seeds' leads. It's worth a second round, labels from the new network's own play, if that is more than the 0.09 of the first fit. The better seed isn't picked for a record on these races alone.
+- **Expected, written at 07:05 UTC before any of these fits:** a lead of +0.06 to +0.13 Tetrises.
+
+## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
+
+[Labels from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) made by Tetris-only 1 taught it to search better. Do labels made by the improved network, on positions it reaches itself, teach more than the same number of further labels from Tetris-only 1? This decides which kind to make next. Turbo2 makes the labels and the test, Turbo3 the fits.
+
+- **Only if there is a better network:** seed 1 of the four-times fit above, called N1, leads Tetris-only 1 in its races by more than two standard errors, or passes on error by 15%. It's seed 1 whichever seed does better. If it does neither, this isn't run.
+- **New labels:** 200 chunks of 1,000 positions by N1 from its own races, seeds 14001 on, by [`tools/playout_labels.sh`](tools/playout_labels.sh) with only the network changed.
+- **Old labels:** 200 chunks by Tetris-only 1 that N1 hasn't been trained on, the first complete ones of Turbo2's made after the four-times set closes.
+- **Fits:** both kinds separately, each from N1 with its stored search values and leaves remade by N1. Settings as for four times the labels, 5,500 steps, two seeds each.
+- **Test:** 7,200 positions with a rival from N1's own races, seeds 50001 on, with the settings of the first test: races at .00115 up to three ahead, 64 playouts a landing at .01 two ahead, `STEP=12 GAP=75`, 10 pieces. Every third chunk is played on for 30 pieces, and gives the values at both 10 and 30.
+- **Main test:** [`tools/playfit.py`](tools/playfit.py)'s error variance against N1's own, after 10 pieces. How many points further does it fall with new labels than with old, mean of the two seeds, errors by resampling races?
+- **Second:** the same after 30 pieces, on the chunks that go that far. The main test is tilted towards the new labels, since its playouts and the new labels both end in N1's own values. After 30 pieces that matters less.
+
+| Main test | After 30 pieces | Then |
+|---|---|---|
+| New ahead by more than two standard errors | New not behind | The next full set is made by N1 |
+| New ahead by more than two standard errors | New behind | Race the two fits before making more labels |
+| Anything else | | Go on with labels from Tetris-only 1 |
+
+- **If neither kind lowers N1's error by two standard errors,** neither is worth making more of, and the coordinator decides.
+- **An unclear result isn't "no difference".** The error on the difference should be about ±1 point, and 200 chunks add only a fifth to the 1,040 N1 has seen, so a true lead under about 2 points will probably come out unclear.
+- This measures error, not Tetrises. A better network still has to win its races.
 
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 
@@ -367,3 +392,5 @@ How many Tetrises does the [confirmed player](#record-attempt-at-340-pieces-fixe
 2. **Values or search?** At the same positions, the choice at a price of .00001 with 95% pruning is scored by the same playouts. What that wins is search. The rest is the values.
 3. **Rule: go on only if the last 30 pieces hold at least 0.05 Tetrises a race,** by the estimate for perfect choices. If the measured gain is under 0.05 while the estimate is over, both are said.
 4. **Then two fixes, raced apart** on blocks 16–31 with the luck out, at equal time over the race: values corrected for the last pieces, and a lower search price near the end paid for by a higher one before it.
+
+**Done: about 0.04 Tetrises, so no fix was tried.** The estimate named in step 3 turned out to be faulty and was replaced ([results](RESULTS.md#what-the-best-player-loses-in-the-last-30-pieces)).

@@ -1194,6 +1194,14 @@ The same dial recipe as `tetris-rc-dial-SEED`, but for values of a life from 40,
 - **Whether it's the well or the size stays open.** The larger networks keep their well at the right edge, today's dial near the middle.
 - **Cost:** about 57 µs a move against 34, greedy, and 2 core-hours a seed for the dial stage alone (0.9 s an update on one core, against the clock on a busy machine).
 
+#### A dial at 287,170 weights, in training
+
+The rule, set on 23 December before its first score. The 40/56/32/160 shape gets [the same chain](tools/endlessdial.sh) from random weights as the 115,670-weight dials above, on four threads, one seed. It is then scored as they were: replay estimates on seed 47, the same search, at Tetris rates of 40% and 35%. The multiple is over the geometric mean of the two 115,670 seeds, 2.94M and 4.72M.
+
+- **A second seed is worth it if the multiple is at least 1.5 on average over the two rates, and at least 1.25 at each.** From 51,898 to 115,670 weights it was 2.4 and 2.3.
+- **It only counts as a gain if it also leads at equal time a move,** with the 115,670 given more search on risky boards until it takes as long.
+- Direct play follows only if it leads on both counts.
+
 #### 51,898 weights don't keep an edge well in this training
 
 **Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. **Whether it's the well or the size stays open:** there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).

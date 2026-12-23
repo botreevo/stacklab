@@ -147,6 +147,16 @@ Andrew's question: "what if we forced a 340 player to learn centred wells? We co
 - **If both tests lead by more than two standard errors,** repeat on blocks 8–15 before asking for reserved races.
 - Scores without search are expected to fall and decide nothing.
 
+## Is the four-network teacher better with search? (fixed 23 December, 03:00 UTC, before any race)
+
+Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking-for-a-stronger-teacher), but gains from averaging have mostly vanished [once the player searches](RESULTS.md#averaging-doesnt-help-with-search). This decides what teaches the next round.
+
+- **Players,** 340 pieces, blocks 0–7, 2,048 races each: taught 1, taught 2, Tetris-only 1, Tetris-only 2 (`models/taught/{five-pair,tetris-only}-{1,2}-24000-avg3000.bin`), the taught pair averaged, the Tetris-only pair averaged, and all four averaged.
+- **Same search for all, not equal time:** price .00115, up to three ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`. Time a move is reported. The taught networks and their pair play by the NES scores they were trained on; every player with a Tetris-only network in it plays for Tetrises only.
+- **Luck is taken out** with taught 1 as the judge, and the plain numbers are given beside it.
+- **It passes if all four together beat the best single network by at least 0.10 Tetrises and by more than two standard errors,** luck out. The best single is the one with the highest score here, luck out. Picking it on the same races favours the single slightly, so a pass is safe.
+- The pairs are there to explain the answer; they don't decide it.
+
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 
 On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made 657.3 ± 2.1 Tetrises and 70.87% of the maximum score, against 622.3 ± 5.1 and 67.01% for the player [confirmed before](RESULTS.md#10000-pieces-confirmed). It takes about twice that player's time a move. This confirms it once, on blocks 136–137. No saved result, script or note in this repo had used them. The coordinator approved this run before the start.

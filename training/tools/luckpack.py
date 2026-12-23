@@ -33,6 +33,7 @@ def pack(pulls): # one file: the strong network, the seven pieces' network, the 
     said = np.maximum.accumulate(table('level') @ np.arange(11)); marks = np.arange(17) / 2; scale = 8 * np.interp(marks, said, np.arange(201) / 200) # the setting at which the network expects 0, .5, ... 8 from an empty board
     print('settings for averages of 0, .5, ... 8:', np.round(scale, 2))
     G, before = V.draws(); games = np.loadtxt(f'{D}/n/kinds-games.txt'); kinds = np.concatenate([np.fromfile(V.KINDS, '<f4'), np.where(games > 0, np.log(np.maximum(games, 1)), 0), [V.SEEDS[4], len(G) - 29], G[29:].ravel()])
+    import strength; S = strength.Levels(), strength.Luck(); kinds = np.concatenate([kinds, *(v.ravel() for f in S for v in (f.start, f.pieces)), S[1].w.ravel(), S[1].z, [8 * strength.STRONG]]) # the kinds of strength: tools/strength.py
     np.concatenate([net, level, scale, [8 * REFERENCE, len(HALVES)], HALVES, pulls, u, clock.ravel(), kinds]).astype('<f4').tofile(PACK + '/luck.bin')
     print('chances of each count for the reference:', np.round(p, 4), 'average', p @ np.arange(11), 'pulls', dict(zip(HALVES, pulls)))
 AT = 51833 + 21421 + 17 + 2 + 9 # where the pulls are in luck.bin

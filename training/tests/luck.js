@@ -18,6 +18,11 @@ const sum = luckCheck(luck, 300); luck.chances({ board: new Array(200).fill(0), 
 if (sum !== LUCK_CHECK[300]) process.exit(1);
 const done = t => t.map((tetrises, seed) => ({ finished: true, tetrises, seed })), averages = [[], done([0, 0, 0]), done([4, 4, 4]), done([7, 7, 7])].map(g => luck.level(g).average), same = luck.level([...done([4, 4, 4]), { finished: true, tetrises: 0, seed: 1 }, { finished: true, tetrises: 0, practice: true }, { finished: true, tetrises: 9, luck: 1 }]).average;
 console.log('levels from no games, three of 0, of 4 and of 7:', averages.map(v => v.toFixed(2)).join(' '));
+for (const { id } of luck.kinds) { // strength from three numbers: sensible for someone new, higher for a better best, and for the same best in fewer pieces or more often
+  const a = (best, times, pieces) => luck.player({ kind: id, best, times, pieces }).average, start = { board: new Array(200).fill(0), left: 100, tetrises: 0 }, sum = luck.chances(start, luck.player({ kind: id, best: 7, times: 3, pieces: 5000 })).reduce((x, y) => x + y, 0);
+  console.log(`strength (${id}): nothing played ${a(0, 0, 0).toFixed(2)}, none in 500 pieces ${a(0, 0, 500).toFixed(2)}, 4x1 in 500 ${a(4, 1, 500).toFixed(2)}, 7x3 in 5,000 ${a(7, 3, 5000).toFixed(2)}, ${luck.player({ kind: id, best: 7, times: 3, pieces: 5000 }).strengthText}`);
+  if (Math.abs(a(0, 0, 0) - 3.5) > 1e-9 || a(0, 0, 500) > 1 || !(a(4, 1, 500) < a(6, 1, 500)) || !(a(7, 3, 5000) > a(7, 1, 5000)) || !(a(7, 3, 5000) > a(7, 3, 50000)) || Math.abs(sum - 1) > 1e-9) process.exit(1);
+}
 const empty = { board: new Array(200).fill(0), left: 100, tetrises: 0 }, late = luck.restart({ ...empty, left: 30 }, 4, 5), early = luck.restart(empty, 4, 5), made = luck.restart({ ...empty, left: 30, tetrises: 5 }, 4, 5);
 if (early.restart || !late.restart || late.chance !== 0 || made.restart || made.chance !== 1 || !(early.chance > .3 && early.chance < .6)) { console.log(early, late, made); process.exit(1); }
 if (Math.abs(averages[0] - 3.5) > 1e-9 || !(averages[1] < averages[2] && averages[2] < averages[3]) || same !== averages[2]) process.exit(1);

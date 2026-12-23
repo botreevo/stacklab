@@ -4383,6 +4383,26 @@ The spread says that a game's level is drawn from a range, which is learned from
 
 [First scoring](results/luck/forecast-varying-1.csv), [second](results/luck/forecast-varying-2.csv), [the browser package itself](results/luck/browser-varying.csv). [`tools/levelvary.py`](tools/levelvary.py).
 
+#### Strength from the best result
+
+**A player's best result, how often they've had it and the pieces they've played place them within about 0.7 Tetrises a game after 3,000 pieces, against 0.3 when every count is used. It says nothing about improving or careless games: someone careless in half their games is judged by their good ones.** Andrew wants the strength to come from those three numbers only. Typical miss in average Tetrises a game, over seven steady players from 1.0 to 6.4:
+
+| Pieces played | 100 | 300 | 1,000 | 3,000 | 10,000 |
+|---|---:|---:|---:|---:|---:|
+| Three numbers, plays every game out | 1.2 | 1.1 | 0.9 | 0.7 | 0.7 |
+| Three numbers, quits by the rule | 1.3 | 1.1 | 0.9 | 0.7 | 0.6 |
+| Every count, the last 20 games weighing most (before) | 1.2 | 0.8 | 0.5 | 0.3 | 0.3 |
+
+- **What's lost.** At 3,000 pieces the forecast from a board is off by 2.3 points on average where it was 0.9. More play helps slowly, because a best result only changes now and then.
+- **Improving players come out too low.** From 1.0 to 5.8 over 3,000 pieces: judged 3.9 to 4.4. The old way said 3.7 there, and 4.9 against 4.2 to 4.6 at 10,000.
+- **Careless in half their games** (1.0 or 6.4, 3.7 in all): judged 5.3 at 3,000 pieces, and 5.9 if they quit the bad ones. That isn't cured, as a best result comes from the good games. For 2.9 or 4.8 it's 3.9 and 4.7, against 3.8.
+- **Quitting.** Someone who quits by the rule needs 30 to 60% fewer pieces for a rare result. Taking everyone to play games out puts such a player 0.4 too high at 3,000 pieces. Taking everyone to quit puts the others 0.6 too low. With half the weight on each it's 0.1 too high and 0.3 too low, so that's what it does.
+- **Each kind of strength starts alike.** Our best player held back by bad luck, and the family of many kinds of player, spread their results almost the same way at the same average: 7 or more in 25% and 26% of games at an average of 5, 5% and 5.5% at 3. So the three numbers give nearly the same average with either.
+- **They differ from a board.** On these players the luck scale loses more from a given board: 0.075 a board in log loss at 3,000 pieces against 0.028. But they slip like those the family was taught on, so it has the home advantage. Real games would settle it.
+- Ten is counted from games, not from the network's opening forecast, which says it far too often and made strong players look 0.2 weaker.
+
+Players and games are those of the next section. 200 histories a row: [every one](results/luck/strength.csv), [`tools/strength.py`](tools/strength.py).
+
 #### When to start again
 
 **A player after n or more Tetrises, who may quit and start again, should do so when the chance of making it falls below 0.6 x the starting chance x pieces left / 100. That's within 1% of the best rule on average, for players and goals of every level. For a goal made in under a quarter of games it takes 30 to 60% fewer pieces than playing every game out.** The measure is Andrew's: pieces played for each hit, every piece counted. The strong network slipping on 10% of moves, 1.52 Tetrises a game, with a forecast of its own:

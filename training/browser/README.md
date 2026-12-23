@@ -15,17 +15,36 @@ luck.odds(state, z);                         // 7 odds that add up to 1, for I O
 luck.chances(state, player);                 // 11 chances, of finishing with 0, 1, ... 10 Tetrises, before the next piece is known
 luck.chances(state, player, piece);          // the same once the piece (0 to 6) is known but not yet placed
 luck.restart(state, player, goal);           // whether a new game is the better bet for `goal` or more Tetrises
-luck.level(games);                           // how good a player is, from their stored games: pass the result as `player`
+luck.player({ best: 7, times: 3, pieces: 5000 }); // how good a player is: pass the result as `player`
 ```
 
 - **`state`** is `{board, left, tetrises}`. `board` is 200 cells from the top left, row by row, 0 = empty. `left` counts the piece about to be dealt, so 100 before the first piece and 4 for the last one luck touches. `tetrises` is how many have been made.
 - **`z`** is luck from -2 to +2. Beyond that it stays at the end. 0 gives exactly 1/7 each without running the network, and so do the last three pieces at any luck.
-- **`player`** is what `level` returns, or just the number of Tetrises they make in a usual game, 0 to 8. Only the chances use it. The odds never do, so the same moves meet the same odds for every player and in every replay.
+- **`player`** is what `luck.player` returns, or just the number of Tetrises they make in a usual game, 0 to 8. Only the chances use it. The odds never do, so the same moves meet the same odds for every player and in every replay.
 - **Same in, same out.** There are no random numbers and nothing is kept between calls.
 - **The same on every device, to the last bit.** The odds and the chances use only `+ - * /`, `Math.floor`, `Math.min` and `Math.max`, which the language defines exactly. `exp` is our own, and what depends on the pieces left is a table in `luck.bin`. To check a device, load `check.js` too: `luckCheck(luck, 300)` must return `LUCK_CHECK[300]`, `4eb08e9e`. It takes 2 to 8 s. The thorough one, 3,000 boards, is `b1a9dbbb`. Both match in Chromium, Node and Bun, which runs Safari's engine. Firefox hasn't been tried. `level` does use `Math.log`, so its last digits can differ, but no piece depends on it.
 - **Speed.** `odds` takes about 15 ms on a shared server core and at most 30. A phone will be slower: run it in a worker. `chances` without a piece judges one board and takes under 1 ms.
 
-## The player's level
+## How good a player is
+
+`luck.player({ kind, best, times, pieces })` works it out from three numbers and nothing else (Andrew's choice): `best`, the most Tetrises they've made in a game, `times`, how many games came to exactly that, and `pieces`, all the pieces they've played. 7x3 in 5,000 pieces is `{ best: 7, times: 3, pieces: 5000 }`. What it returns goes into `chances` and `restart` as `player`:
+
+| | |
+|---|---|
+| `kind` | the kind used |
+| `strength`, `strengthText` | the kind's own setting, as a number and to show, like `luck −1.9` |
+| `average` | the Tetrises a game it stands for |
+| `weights` | the chance of each average from 0 to 7, by quarters |
+
+- **`luck.kinds`** lists the ways to describe a player, `[{ id, name, default }]`. Leave `kind` out for the default. More will come, with nothing else changed.
+- **Someone new:** with no pieces, every average from 0 to 7 is as likely, 3.5 in the middle. With pieces but no Tetris yet, leave `best` at 0.
+- **Count a game when it's over or quit:** its pieces, and its Tetrises as a result. Leave the game in hand out of all three, or its pieces count against the player before its result can count for them.
+- **It never looks at the game in hand** to judge the player, so their strength stays put during a game.
+- **It works from how likely it is** that a player of each strength has that best, that many times, and nothing better, in that many pieces. Someone who quits by `restart` needs fewer pieces for a rare result. It doesn't know who quits, so it gives half the weight to each. [How well it does](../RESULTS.md#strength-from-the-best-result).
+
+## The older level, from every game
+
+Not for the game any more: studies still use it.
 
 `luck.level(games)` returns `{average, steady, varying, weights, games}`. `average` is the one to show, `weights` the chance of each level (averages of 0, .25, ... 7) and `games` how many it used. It works with no games at all, when every level is as likely as the next and `average` is 3.5. `chances` averages over the levels, so it's never too sure of a new player.
 

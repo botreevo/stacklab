@@ -386,6 +386,28 @@ Goals 5 to 9 gain the most: 9 or more comes 2.2 times as often. The network was 
 
 5,000 games a row. [Final counts](results/goals-weakened-counts.csv), [mistakes](results/goals-weakened-mistakes.csv), [after the goal is lost](results/goals-weakened-after.csv), [`src/weakplay.c`](src/weakplay.c), [`tools/weak_picture.py`](tools/weak_picture.py).
 
+
+### A weak player who aims high makes less of everything
+
+**A weakened player who goes for 2, then one more each time, can make 4 or more far more often than the same player going for 4 from the start.** It's in the design, not in unfinished training. The two provisional runs that were checked (a third is training) aren't step 2; they had 12,000 of 48,000 updates. 1,000 games for each skill and goal on the same deals, worth as the logarithm of the odds, plain ending:
+
+| The player judges landings by | Skill t | Makes 4 or more, going for 4 | Going for 2 | Gap |
+|---|---:|---:|---:|---:|
+| Its chances at its own weak play, even counting | .4 | 29% | 59% | +30 ± 2 |
+| | .5 | 77% | 85% | +9 ± 2 |
+| The same, power .5 | .4 | 26% | 47% | +21 ± 2 |
+| | .5 | 81% | 84% | +3 ± 2 |
+| Step 1's chances, which assume best play | .3 | 6% | 18% | +12 ± 1 |
+| | .35 | 28% | 40% | +13 ± 2 |
+| | .4 | 62% | 56% | −5 ± 2 |
+
+- **The network knows it.** At t = .4 the first run claims 62% for 4 or more going for 2, and 38% going for 4. 59% and 29% happen. Its claims of each final count are off by 0.7 points on average at these three skills, the other run's by 1.0.
+- **Part of it feeds on itself.** With its own weak play ahead, a far goal seems to depend less on this landing, so the player is looser, so the goal is further still. Judged by step 1's chances instead, the gap is about half as large for players who make 4 equally often.
+- **The rest probably comes from the logarithm of the odds,** which makes a player careful when its goal looks safe and looser when it doesn't. I haven't tested that.
+- **Who it touches:** players who make their goal in fewer than about 8 games in 10, or 6 in 10 when judging by step 1's chances. At 6 and above from t = .5 up, going for n is best.
+
+Numbers: [results/goals-weak-aims.csv](results/goals-weak-aims.csv).
+
 ### Playing for restarts, without training for them
 
 If a game may be given up for a new one, what counts is pieces played for each goal made. The [finished network](#a-player-for-n-or-more-tetrises-finished) plays for the chance alone, and a rule on top gives up. Would play that knows about restarts do better? This check came before any training for it ([plan](PLAN.md#training-for-restarts-set-out-again-23-december-1648-utc-before-any-game-or-training-for-it)).

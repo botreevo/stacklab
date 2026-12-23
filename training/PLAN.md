@@ -679,6 +679,11 @@ The first two would make one person's skill mean different things for different 
 2. **Its chances come true.** At t = .05, .1, .2, .4, .6, .8 and 1, going for each of 2, 4, 6, 8 and 9: with 100, 90, ... 10 pieces to come, the mean chance of each final count is within 2 points of what happens, and within 3 in each band of claims with 1,000 boards or more. Twice the error is allowed on top. 4,000 games each.
 3. **So do the differences between landings,** since they are all the player goes by. On 1,000 boards, two landings are played on 64 times each at the same skill, and the claimed gap in worth has to match on average, in five bands of gap.
 4. **Skill means the same everywhere:** at each of those skills going for n makes n at least as often as going for any other goal, and more skill never makes a goal less likely, within twice the errors.
+   **The first half of this fails by design for weak players** (18:55 UTC, 23 December, seen in the provisional runs: [a weak player who aims high makes less of everything](RESULTS.md#a-weak-player-who-aims-high-makes-less-of-everything)). Nothing is changed until Andrew has decided. The choices:
+   - (a) Accept it: this is what a player weakened this way does. Costs nothing, and the provisional runs stand. The check is then reported, not required.
+   - (b) The player aims for whichever goal gives the most games at n or more, picked once at the start. No new training, since the network already answers for every aim. It adds a rule, and hides the effect.
+   - (c) Make the skill larger for harder goals. It needs a made-up scale and new training, about 8 hours.
+   - (d) Judge landings by step 1's chances, and let only the stated chances assume weak play. About half the gap goes. New training, about 8 hours.
 5. **Skill 0 is even odds,** by comparing with landings dealt evenly.
 
 The final checks are played on seeds 7,600,000-7,999,999, left over from step 1's test and unplayed. The choice between the three runs is made on seeds 9,400,000-9,799,999, so it never sees them.

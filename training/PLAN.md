@@ -1164,9 +1164,9 @@ This selection is part of the recipe. Its cost, all starts together, is in the t
 - One start can't show that the recipe is reliable. A second would be next if it isn't worse.
 - **It gets more updates:** 50,000 against 19,500. So a win would be for the recipe with its length, not for the single stage alone. Core-hours of both are reported.
 
-**Result (21:05 UTC): as good or better.** 6.39M Tetrises a life on seed 47, and 6.20M over three replay seeds, against 2.96M for the edge-well dials: [results](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
+**Result (20:59 UTC): as good or better.** 6.39M Tetrises a life on seed 47, and 6.20M over three replay seeds, against 2.96M for the edge-well dials: [results](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
 
-### A second start, and the same length as the dials (fixed 23 December, 21:05 UTC, before any of these starts)
+### A second start, and the same length as the dials (fixed 23 December, 20:59 UTC, before any of these starts)
 
 Two questions: does the recipe do it again, and is it the recipe or the 50,000 updates?
 

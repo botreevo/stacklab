@@ -165,7 +165,7 @@ Games out of 4,096 with each number of Tetrises:
 | | | previous, small | 24.2 / 22.7 | 12.0 / 10.5 | 1.1 / 0.7 |
 | | Different | any two | 18–20 / 18–20 | 0.9–1.0 / 4.2–4.8 | 0.0 / 0.0 |
 
-- **On the same deal the first rule settles only 40 to 57% of the ties,** as both players often finish on the same I. A known last I makes that common on different deals too: about half of all games then end on a Tetris.
+- **On the same deal the first rule settles only 38 to 54% of the ties,** as both players often finish on the same I. A known last I makes that common on different deals too: about half of all games then end on a Tetris.
 - **Stronger players draw more.** What the second rule leaves are games where both made every Tetris on the same pieces, so no rule about when Tetrises came can split them.
 - **Small leads win games.** Under the second rule, with search and even odds, best beats previous in 49.7% of games and loses 44.3%, on a lead of 0.09 Tetrises. Against small it's 56.6% and 40.1%.
 

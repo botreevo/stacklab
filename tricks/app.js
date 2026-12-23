@@ -89,10 +89,11 @@ const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden&&['sta
 // The page may be open in more than one tab, and there is one game in hand between them. seen is how this tab last saw it stored: if that has
 // changed, another tab has played on, and this one must follow it before it does anything, and never save over it.
 const stored=()=>JSON.stringify(read().game||null);let seen=null;const overtaken=()=>!demo&&stored()!==seen;
-const save=()=>{if(demo||barred||overtaken())return;write({game:game.over?null:{id:game.id,seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,pieces:Trail.pack(game).pieces,...game.model&&{model:game.model}}});seen=stored()};
+const save=()=>{if(demo||barred||overtaken())return;plain();write({game:game.over?null:{id:game.id,seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,pieces:Trail.pack(game).pieces,...game.model&&{model:game.model}}});seen=stored()};
 // True if there was something to follow. asked: the player has done something here, so an end card can give way too, and a game of another
 // variant is dealt with as it is when the page is opened.
 function catchUp(asked){
+ recall();showLuck();
  if(barred||!overtaken())return false;const s=read().game;
  if(!s){if(!game.over||asked){seen=stored();adopt(wanted);begin(newSeed())}return true}
  if(game.over&&!asked)return true;const there=settingsOf(s.variant),g=variantOf({...there,luck:0})===variantOf({...settings,luck:0})?replay(s,there):null;
@@ -137,17 +138,22 @@ function resume(s){
 function carryOn(s,g){begin(s.seed,s.practice,s.id);const{script,model,id}=game;game=g;g.script=script;g.id=id;if(model&&!g.model.includes(model))g.model+='+'+model;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready();
  // Played in another tab since.
  if(practice&&!s.practice&&stored()===JSON.stringify(s)){recount(s.variant,g.pieces.slice(0,g.placed));write({game:{...s,practice}});seen=stored();dirty=true}}
-const unlink=url=>{url.searchParams.delete('seed');url.searchParams.delete('model')};
+const unlink=url=>{for(const k of['seed','model','luck'])url.searchParams.delete(k)};
 const linked=()=>{const n=parseInt(query.get('seed'),10);return Number.isFinite(n)?n>>>0:newSeed()};
 // ---------------------------------------------------------------- luck
-// The game in hand keeps the luck it began with: a change waits for the next one, unless nothing has been placed. The address follows.
-let wanted=settings.luck;
+// The game in hand keeps the luck it began with: a change waits for the next one, unless nothing has been placed. What the player chose last is
+// remembered here, for every new game. A link with luck, or a game gone on with, has its own for that game only.
+let wanted=0;
+function recall(){const luck=read().luck;if(!demo&&Luck.fits(settings)&&typeof luck==='number'&&Math.abs(luck)<=2&&Number.isInteger(luck*2))wanted=luck}
+recall();if(!query.has('luck')&&!query.has('seed')&&wanted){settings.luck=wanted;variant=variantOf(settings)}
+// The address has the luck only for as long as it has the pieces: without them it would set it again for the game after.
 function adopt(luck){
- wanted=luck;if(luck!==settings.luck){settings={...settings,luck};variant=variantOf(settings);const url=new URL(location);if(luck)url.searchParams.set('luck',luck);else url.searchParams.delete('luck');history.replaceState(null,'',url)}
+ if(luck!==settings.luck){settings={...settings,luck};variant=variantOf(settings);const url=new URL(location);if(luck&&url.searchParams.has('seed'))url.searchParams.set('luck',luck);else url.searchParams.delete('luck');history.replaceState(null,'',url)}
  showLuck()}
+function plain(){const url=new URL(location);if(!url.searchParams.has('luck')||url.searchParams.has('seed'))return;url.searchParams.delete('luck');history.replaceState(null,'',url)}
 function showLuck(){$('luck').textContent=signed(wanted);$('less').disabled=wanted<=-2;$('more').disabled=wanted>=2;$('luckNote').textContent=wanted===settings.luck?'':'from the next game';
  $('settingsOpen').textContent='Settings'+(wanted!==settings.luck?` · Luck ${signed(settings.luck)}, then ${signed(wanted)}`:wanted?` · Luck ${signed(wanted)}`:'')}
-function change(by){wanted=Math.max(-2,Math.min(2,wanted+by));if(wanted)load();if(!game.placed&&!game.over&&!overtaken()){const seed=game.seed;adopt(wanted);again(seed,true)}showLuck()}
+function change(by){recall();wanted=Math.max(-2,Math.min(2,wanted+by));write({luck:wanted});if(wanted)load();if(!game.placed&&!game.over&&!overtaken()){const seed=game.seed;adopt(wanted);again(seed,true)}showLuck()}
 $('less').onclick=()=>change(-.5);$('more').onclick=()=>change(.5);$('settingsOpen').hidden=!Luck.fits(settings)||!!demo;
 // The odds after a placement are worked out by a worker while it is being aimed at. If they aren't there when it is made, the placement is
 // held until they are, and the page goes on drawing. No piece is ever dealt at other odds than these: if the network can't be had, the game
@@ -287,7 +293,7 @@ function finish(done=demo?{}:settle(game,variant,result(),practice)){
  $('detail').textContent=demo?'This ending was set up for you.':`${named&&!higher?tricks+'. ':''}${took}${game.tricks?`, last trick at ${fine(last(now))}`:''}.${same&&game.tricks?better(now,old)?' Your quickest yet.':` Your quickest: ${fine(last(mine))}.`:''}`;
  const url=new URL(location);for(const k of['demo','forecast'])url.searchParams.delete(k);url.searchParams.set('seed',game.seed);
  if(demo){url.searchParams.delete('seed');url.searchParams.set('finish',settings.finish);$('link').textContent='Play a whole game'}else $('link').textContent=settings.luck?'Copy a link to this deal':'Copy a link to these pieces'; // with luck the pieces also depend on the moves
- if(settings.luck)url.searchParams.set('model',Luck.VERSION);$('link').href=url;showLink();$('lifetime').hidden=!!demo;$('lifetime').textContent=many(life.all,'piece')+' so far';$('same').hidden=!!demo;showLeft();
+ if(settings.luck){url.searchParams.set('luck',settings.luck);url.searchParams.set('model',Luck.VERSION)}$('link').href=url;showLink();$('lifetime').hidden=!!demo;$('lifetime').textContent=many(life.all,'piece')+' so far';$('same').hidden=!!demo;showLeft();
  // The tap that ended the game may have another right behind it.
  $('end').hidden=false;$('end').classList.add('wait');setTimeout(()=>$('end').classList.remove('wait'),700);
  if(game.myth&&named&&!done.practice)myth()}

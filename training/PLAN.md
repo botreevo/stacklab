@@ -705,6 +705,12 @@ Asked by the coordinator. The app needs step 1's player, and step 2's at every s
 
 **First, without any training: today's network in 16 and 8 bits.** Each block of weights gets one scale for each of its outputs. The finished network plays goals 5 to 9 that way, 20,000 games a goal, seeds 8,260,000 on, paired with itself unrounded. If 8 bits lose less than a tenth of its lead over the ordinary player, that's the one for a small network to beat.
 
+**Set out in full** (18:12 UTC, before any of its games; [`tools/round_goals.py`](tools/round_goals.py)):
+- On 16,769 development boards the shown chances move by .04 points in 16 bits (typical size, 0.1 for 99 boards in 100) and by 1.2 in 8 (3.8). Most of that comes from the outputs and the last sums. So there's a third form, chosen on those boards: 8 bits, with 16 for those layers. Its chances move by .2 (0.7).
+- Played: unrounded, 16, 8 and mixed, on the same deals: goals 5 to 9 with 20,000 games each, seeds 8,260,000 to 8,279,999. Ten with its own network, 100,000 each, seeds 8,300,000 to 8,399,999.
+- Reported: how often each makes its goal, paired. Whether the shown chances still come true. File sizes for both networks and the chances. A browser unpacks the small file into the same 32-bit floats as now, so a move should take as long as it did.
+- The coordinator's word (18:10 UTC): there's no download size to aim for, and if 8 bits loses almost nothing, nothing smaller is trained unless Andrew asks.
+
 **Then the two small sizes, once step 2's network is finished:**
 1. **Copies of it.** Earlier, [a copy at 13,342 weights](RESULTS.md#13342-weights-from-a-copy-of-a-stronger-network) was worth 1.1 Tetrises over random weights. At [4,161](RESULTS.md#4000-weights-from-a-copy-of-a-stronger-network) one copy was good and one bad. So four copies a size, from different random weights, each learning all 100 of step 2's chances on 1.3 million boards from its games, at every skill and goal, landings that weren't chosen included.
 2. **The best two of each four,** by the mean over goals 5 to 9 at best play and at t = .4, 4,000 games a goal, seeds 8,280,000 on. (8,290,000 to 8,290,199 are used.)

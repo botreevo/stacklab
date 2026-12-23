@@ -3050,6 +3050,30 @@ How it works: a small extra network reads the player's own two hidden layers and
 
 [Every setting](results/luck/dealt.csv), [every race](results/luck/dealt-races.csv.gz), [the ordinary races](results/luck/taught-table.csv). [`src/forecast.h`](src/forecast.h), [`src/judgeluck.c`](src/judgeluck.c), [`tools/luckbuild.sh`](tools/luckbuild.sh), [`tools/luckcheck.py`](tools/luckcheck.py). The forecast is `models/luck/five-pair-1-24000-forecast.net`.
 
+#### In endless play
+
+**Luck works in a game with no end: every piece is dealt as the first of a fresh 340, and the stretches of 340 come out as lucky as asked, with the right spread. Lives get longer or shorter with it. On the unlucky side, one setting can't yet give both the luck asked for and the length of life it should mean.**
+
+The player is the 4,161-weight network that lives about 101,000 pieces (V 3,000, seed 1, no search). A stretch's luck is its place among the player's even-odds stretches by Tetrises made plus what the board is worth, a death at the bottom. No forecast has to be learned: the player's own network supplies the value and the risk of each piece. Its average risk was right to begin with, 1.01 to 1.09 per 1,000 in three runs against 0.99 expected.
+
+| luck asked | dealt, mean / spread | pieces a life (95%) | should be | Tetrises in 100 pieces | Tetrises a life | deaths |
+|---:|---|---|---:|---:|---:|---:|
+| **Scale corrected** | | | | | | |
+| -0.5 | -0.54 / 1.01 | 17,900 (16,400–19,400) | 25,100 | 3.27 | 583 | 560 |
+| -0.25 | -0.27 / 1.01 | 39,100 (35,800–42,700) | 48,900 | 3.50 | 1,370 | 512 |
+| 0 | 0 / 1 | 102,400 (91,300–115,200) | 101,000 | 3.74 | 3,830 | 293 |
+| +0.25 | +0.26 / 1.00 | 240,900 (207,000–282,300) | 220,900 | 3.97 | 9,560 | 166 |
+| **As first planned** | | | | | | |
+| -0.5 | -0.34 / 1.01 | 26,200 (22,700–30,300) | 25,100 | 3.45 | 902 | 191 |
+| +0.25 | +0.14 / 1.01 | 161,300 (113,600–237,400) | 220,900 | 3.87 | 6,240 | 31 |
+
+- **As first planned, rolling adds up to about two thirds of the luck asked.** The network foresees only 63% of how much a stretch varies. Dealing 1.6 times harder on Tetrises makes up for it, and that scale was set from even-odds play before any lucky life was dealt.
+- **Corrected, unlucky lives are too short:** 29% shorter than they should be at -0.5 and 20% at -0.25. As first planned the -0.5 lives were right and the luck too weak. My guess is that dealing harder against Tetrises also builds more dangerous boards, on top of the deaths dealt for. I haven't tested that. Lucky lives fit.
+- **It's gentle.** At ±0.25 the rarest piece in a typical stretch still had a 13.0 to 13.5% chance somewhere, against 14.3%, and never fell under 7%. At -0.5 those are 11.8% and 3.8%.
+- **A small luck is a lot in endless play:** +0.25 is 2.5 times the Tetrises a life, and -0.5 a seventh.
+
+[Every setting](results/luck/endless.csv). [`src/luckylive.c`](src/luckylive.c), [`tools/luckylive.py`](tools/luckylive.py). One network, one seed.
+
 ### A fixed test set judged by playing on, closed
 
 **With search the test set was right, including on a new way of training. Without search it wasn't, and nobody should use it there. It's kept only as a record: races with [the luck taken out](#taking-the-luck-out) cost about as much, have no blind spot and count Tetrises.** All gaps here are NES score, in points of max.

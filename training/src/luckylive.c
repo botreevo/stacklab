@@ -9,7 +9,8 @@
      alive, the outcome moves by what the piece is worth in Tetrises, v, against the SIGMA it usually varies by.
    Piece i is dealt in proportion to (1-r) A exp(z (v - average v) / SIGMA) + r k, where k = Phi(Phi^-1(p) - z) / p is what luck z
    multiplies the chance of a death by, and A does the same for staying alive. The player should then die k times as often. Z = 0 is
-   even odds whatever SIGMA is. PIECES are dealt in all, and the life under way at the end is unfinished.
+   even odds whatever SIGMA is. If the network foresees only part of that, SIGMA should be the square of the first number on stderr over
+   the true spread, or the luck dealt falls short. PIECES are dealt in all, and the life under way at the end is unfinished.
 
    A line for each stretch of up to H pieces, cut short by a death: life,pieces,tetrises,value gained by the board,luck,died,
    lowest odds of any piece,highest,nats. Values and luck are in Tetrises; luck is the sum of v - average v over the pieces dealt. An average v is over the pieces

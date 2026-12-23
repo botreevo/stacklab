@@ -639,6 +639,27 @@ The NES rolls 0–7. On a 7 or a repeat of the last piece it rolls again, and ke
 - **The console's second roll isn't quite even:** it adds the last piece's number, so one piece of the seven comes twice as often. With that, the factors are 11 (10–13) for the survivor and 14 (13–16) for the dial. I wrote that table from memory and couldn't check it against a disassembly, so it's left out above.
 - Build with `-DNES=1`, or `NES=2` for the console's second roll ([board.h](src/board.h), [test](tests/nes.c)). [Direct play](results/nes-direct.csv), [estimates](results/nes-estimates.csv), [factors](results/nes-factors.csv), recomputed by [nes.py](tools/nes.py).
 
+#### Networks trained on the NES odds
+
+**Training on the NES odds pays, telling the network the last piece shows no gain.** The last piece sets the odds of the next, so a player could use it. The 13,342-weight network was trained on NES odds from today's price-3,000 networks through rising prices, 4,000 updates a price, with and without seven inputs for the last piece (`TOLD=1`, [test](tests/told.c)). Two seeds. All rows are played under NES odds without search, and all are estimates, two streams pooled, with ranges of about 10–30% either way.
+
+| Trained on | Price | Updates | Tetris rate, seed 1 / 2 | Tetrises a life, millions |
+|---|---:|---:|---:|---:|
+| Even odds | 100,000 | 20,000 | 44 / 42% | 1.47 / 1.67 |
+| NES odds | 3M | 24,000 | 46 / 44% | 2.30 / 1.66 |
+| Even odds | 300,000 | 24,000 | 39 / 34% | 2.51 / 2.98 |
+| NES odds | 10M | 28,000 | 39 / 37% | 5.31 / 4.11 |
+| NES odds, told the last piece | 10M | 28,000 | 39 / 33% | 5.18 / 3.81 |
+| NES odds | 30M | 32,000 | 34 / 30% | **8.58 / 7.35** |
+| Even odds, today's | 1M | 20,000 | 28 / 20% | 2.40 / 7.27 |
+
+- **NES odds against even odds, for the best network of this size at each Tetris rate: about 60 times the Tetrises a life at 45%, 50 times at 38% and 45 times at 31%.** That is 33,000, 89,000 and 174,000 with [even odds](#tetrises-per-life-against-size) against 1.95M, 4.7M and 7.9M here (means of two seeds). The NES networks have had two to three times the training, which flatters the factor a little.
+- **Training on the odds it plays is worth about 1.7 times at 38%, and perhaps 1.2 times at 45%,** where the two seeds disagree. Rates and updates are only roughly matched, a little in the NES networks' favour on updates.
+- **Told the last piece against not told, seed 1 / 2:** 1.00 / 0.79 at a price of 100,000, 1.02 / 0.66 at 300,000, 1.15 / 0.62 at 1M, 1.23 / 1.16 at 3M and 0.98 / 0.93 at 10M. A gain under about 20% could hide in that. Not confirmed by direct play, since the seeds differ by more than play would settle.
+- **The price has to be much higher.** At one price these networks take more risk than today's, because deaths are rarer. At 3M even-odds training gives up Tetrises (0.2% and less), while NES training still makes 34% and 30% at 30M. More might be left above that.
+- **From random weights at a price of 3,000 the NES odds trapped both networks tried** (one told, one not) into surviving without Tetrises. So these start from networks that make them.
+- [Every network](results/nes-trained.csv), [every estimate](results/nes-trained-estimates.csv). Models are `tetris-s8-12-8-32-nes-PRICE-SEED.bin` and `-nestold-`. Trained by [ladder.sh](tools/ladder.sh) with `NES=1` and `FROM`.
+
 ### How much the next piece matters, and whether a judge knows
 
 **One piece moves the next 100 pieces by about half a Tetris from worst to best, and half of that is on a quarter of the boards.** On each board all seven pieces are dealt in turn, then 99 even-odds pieces, 800 times each with the same later pieces ([orders.c](src/orders.c)). Boards come from the player's own even-odds games. The weak player is the points network with 100 pieces to plan, about 1,400 pieces a life. The middling one is the small Tetris network at V = 15,000, 160,000 a life. "In danger" are its boards where the survival judge's log risk is above -6.

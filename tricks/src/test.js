@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record|tabs|damaged|page|quit|model|forecast|file|resume|hint|numbers]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record|tabs|damaged|page|quit|model|forecast|file|resume|hint|numbers|settings]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff','.bin':'application/octet-stream'};
 let meddle=null; // (path, response) => true if it has answered instead, for a file that is slow or missing
@@ -8,6 +8,8 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
  const open=async(o,q='')=>{const c=await b.newContext(o),p=await c.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&p.errors.push(m.text()));p.on('request',r=>{if(!r.url().startsWith(root))p.errors.push('request '+r.url())});await p.goto(root+'tricks/'+q);await p.evaluate(()=>document.fonts.ready);return p};
  // With luck a placement may wait for its odds.
  const dealt=p=>p.waitForFunction(()=>!waiting);
+ // Luck is set in the settings.
+ const luck=async(p,id)=>{await p.tap('#settingsOpen');await p.tap(id);await p.tap('#settingsClose')};
  const shot=(p,n)=>p.screenshot({path:`${out}/tricks-${n}.png`}),near=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  // A plain player: keeps the last column open for long pieces while the stack is low, and otherwise avoids holes and height.
  const choose=p=>p.evaluate(()=>{let best=-1,most=-Infinity;ps.forEach((m,k)=>{const r=Rules.after(game.board,game.piece,m),h=[];let holes=0,rough=0,wells=0;
@@ -177,6 +179,15 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
    await put(B,12);const b1=await at(B);await A.waitForTimeout(150);assert(await A.isVisible('#end'),'the card stays up');await hide(A);await A.close();await B.close();A=await tab();assert.equal(await at(A),b1);
    // Play again there takes up the game in hand.
    await A.evaluate(()=>{while(!game.over){lock=ps[0].turn;aim(...centres[0]);drop()}});B=await tab();await put(B,4);await A.waitForTimeout(900);await A.click('#again');assert.equal(await at(A),await at(B));assert.equal((await log(A)).length,2);
+   // Pieces dealt here, and played in another tab while this one slept: this one is dealt others. If it's found out only later, they are taken
+   // off the play count, once, and the game is no result.
+   {const c3=await b.newContext({viewport:{width:1280,height:800}}),op=async(q='')=>{const p=await c3.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));await p.goto(root+'tricks/'+q);return p},sum=p=>p.evaluate(()=>{const t=Object.values(tally()||{})[0];return t?[t.play,t.practice].map(a=>a.reduce((x,y)=>x+y,0)):[0,0]}),X=await op();
+    await X.evaluate(()=>{for(const t of['storage','focus','pageshow'])window.addEventListener(t,e=>e.stopImmediatePropagation(),true);catchUp=(was=>asked=>asked?was(asked):false)(catchUp)});const seed=await X.evaluate(()=>game.seed),Y=await op('?seed='+seed);await Y.evaluate(()=>{while(!game.over)drop()});const n=await Y.evaluate(()=>game.placed);assert.deepEqual(await sum(Y),[n,0]);
+    assert.equal(await X.evaluate(()=>game.seed),seed,'it slept through that');await X.evaluate(()=>{seen=stored();drop()});assert.notEqual(await X.evaluate(()=>game.seed),seed);assert.equal(await X.evaluate(()=>practice),false);await X.evaluate(()=>drop());assert.deepEqual(await sum(X),[n+1,0]);
+    for(const again of[false,true]){await X.evaluate(()=>{fresh();for(let i=0;i<6;i++)drop();const e=kept()[0];localStorage.setItem(LOG,JSON.stringify([...logged(),{...e,id:randomId(),seed:game.seed}]))});const[play,before]=await sum(X);
+     if(again){await X.reload();assert.equal(await X.evaluate(()=>practice),true);assert.deepEqual(await sum(X),[play-6,before+6]);await X.reload()}
+     const best=await X.evaluate(()=>JSON.stringify(read().best));await X.evaluate(()=>{fresh()});assert.deepEqual(await sum(X),[play-6,before+6]);assert.equal(await X.evaluate(()=>JSON.stringify(read().best)),best);assert.equal(await X.evaluate(()=>kept().at(-1).practice),true)}
+    assert.deepEqual([...X.errors,...Y.errors],[]);await c3.close()}
    // Another variant in another tab: a press here opens the page afresh, and that game is kept as given up.
    const D=await tab('?pieces=20');await put(D,2);const d=await D.evaluate(()=>game.seed);assert.equal((await log(D)).length,3);await A.waitForTimeout(150);await hide(A);assert.equal(await D.evaluate(()=>read().game.seed),d);
    await Promise.all([A.waitForNavigation(),A.evaluate(()=>{drop()})]);assert.deepEqual((await log(A)).at(-1),[d,2]);assert.equal((await log(A)).length,4);assert.deepEqual([...A.errors,...B.errors,...D.errors],[]);await c.close()},
@@ -257,22 +268,22 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
   luck:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true};
    // Only for the deal the network knows. And nothing is fetched, or worked out, until luck is wanted.
-   {const p=await open(phone,'?luck=1&pieces=50');assert(await p.isHidden('#luckBox'));assert.equal(await p.evaluate(()=>settings.luck),0);const asked=[];p.on('request',r=>asked.push(r.url()));await p.goto(root+'tricks/?forecast=off');await tap(p,await finger(p));await p.waitForTimeout(500);assert(asked.length>5&&!asked.some(u=>/model|worker|bin/.test(u)),asked.join());assert.equal(await p.evaluate(()=>worker),null)}
+   {const p=await open(phone,'?luck=1&pieces=50');assert(await p.isHidden('#settingsOpen'));assert.equal(await p.evaluate(()=>settings.luck),0);const asked=[];p.on('request',r=>asked.push(r.url()));await p.goto(root+'tricks/?forecast=off');await tap(p,await finger(p));await p.waitForTimeout(500);assert(asked.length>5&&!asked.some(u=>/model|worker|bin/.test(u)),asked.join());assert.equal(await p.evaluate(()=>worker),null)}
    const p=await open(phone,'?odds=on'),f=await finger(p),state=()=>p.evaluate(()=>({board:game.board.join(''),pieces:game.pieces.join(),luck:settings.luck,variant,odds:game.odds})),say=async()=>{await near(p);return p.textContent('#say')};
    const put=async k=>{await p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k);await dealt(p)},V='{"pieces":100,"last":true,"guarantees":false,"finish":2';
    assert.deepEqual((await state()).odds.map(o=>Math.round(o*1000)),Array(7).fill(143));await p.evaluate(()=>scrollTo(0,9999));await shot(p,'luck-off');
    // Before anything is placed a change is at once; after that it waits for the next game.
-   await p.tap('#more');await p.tap('#more');assert.equal(await p.textContent('#luck'),'+1');assert.equal(await p.textContent('#luckNote'),'');let s=await state();assert.equal(s.luck,1);assert.equal(s.variant,V+',"luck":1}');assert(p.url().includes('luck=1'));
+   await luck(p,'#more');await luck(p,'#more');assert.equal(await p.textContent('#luck'),'+1');assert.equal(await p.textContent('#luckNote'),'');let s=await state();assert.equal(s.luck,1);assert.equal(s.variant,V+',"luck":1}');assert(p.url().includes('luck=1'));
    await p.waitForFunction(()=>able);await p.evaluate(()=>scrollTo(0,0));for(let n=0;n<14;n++){const w=await choose(p);await dragTo(p,f,w);await p.waitForTimeout(60);await tap(p,f)}
-   assert((await state()).odds.some(o=>Math.abs(o-1/7)>1e-9));await p.tap('#less');assert.equal(await p.textContent('#luckNote'),'from the next game');assert.equal((await state()).luck,1);await near(p);await p.evaluate(()=>scrollTo(0,0));assert(await p.evaluate(()=>document.getElementById('rotate').getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth));await shot(p,'luck-on');await p.tap('#more');
+   assert((await state()).odds.some(o=>Math.abs(o-1/7)>1e-9));await luck(p,'#less');assert.equal(await p.textContent('#luckNote'),'from the next game');assert.equal((await state()).luck,1);await near(p);await p.evaluate(()=>scrollTo(0,0));assert(await p.evaluate(()=>document.getElementById('rotate').getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth));await shot(p,'luck-on');await luck(p,'#more');
    s={...await state(),odds:null};await p.reload();assert.deepEqual(await state(),s,'a reload carries on');await p.goto(root+'tricks/?odds=on');assert.deepEqual(await state(),s,'so does the plain address');assert(p.url().includes('luck=1'));
    // Its own level.
    while(!await p.evaluate(()=>game.over))await put((await choose(p)).k);await p.evaluate(()=>document.getElementById('myth').hidden=true);const b=await p.evaluate(()=>read().best),t=await p.evaluate(()=>game.tricks);assert.deepEqual(Object.keys(b),[V+',"luck":1}']);assert((await p.textContent('#level')).length);await p.waitForTimeout(800);await shot(p,'luck-end');
    // Practice: the same moves give the same pieces, whatever luck is set for the next game.
-   s=await state();await p.tap('#less');await p.tap('#same');assert.equal((await state()).luck,1);while(!await p.evaluate(()=>game.over)){const g=await p.evaluate(()=>ghosts.map(g=>g.k));assert.equal(g.length,1);await put(g[0])}assert.deepEqual([(await state()).pieces,(await state()).board],[s.pieces,s.board]);
+   s=await state();await luck(p,'#less');await p.tap('#same');assert.equal((await state()).luck,1);while(!await p.evaluate(()=>game.over)){const g=await p.evaluate(()=>ghosts.map(g=>g.k));assert.equal(g.length,1);await put(g[0])}assert.deepEqual([(await state()).pieces,(await state()).board],[s.pieces,s.board]);
    assert.equal(await p.evaluate(()=>game.tricks),t);await p.evaluate(()=>document.getElementById('myth').hidden=true);await p.waitForTimeout(800);await p.tap('#again');assert.equal((await state()).luck,.5);assert.match(await say(),/^[\d]+ pieces$/,'the setting says it already');assert.equal(await p.evaluate(()=>getComputedStyle(document.getElementById('rules')).visibility),'hidden','and the rules are on the board');
-   await p.goto(root+'tricks/?luck=0');s=await state();assert.equal(s.variant,V+'}');assert.match(await say(),/^\d+ pieces$/);assert(await p.isHidden('#odds'));assert(await p.isVisible('#luckBox'));
-   for(let n=0;n<9;n++)if(await p.isEnabled('#less'))await p.tap('#less');assert.equal(await p.textContent('#luck'),'−2');assert.equal((await state()).luck,-2);assert.deepEqual(p.errors,[]);
+   await p.goto(root+'tricks/?luck=0');s=await state();assert.equal(s.variant,V+'}');assert.match(await say(),/^\d+ pieces$/);assert(await p.isHidden('#odds'));assert(await p.isVisible('#settingsOpen'));
+   for(let n=0;n<9;n++)if(await p.evaluate(()=>!document.getElementById('less').disabled))await luck(p,'#less');assert.equal(await p.textContent('#luck'),'−2');assert.equal((await state()).luck,-2);assert.deepEqual(p.errors,[]);
    {const c=await open(phone,'?luck=1');await c.waitForFunction(()=>able);await c.tap('#board');await c.waitForFunction(()=>game.placed===1&&!waiting);await near(c);assert.match(await c.textContent('#say'),/^Luck \+1 · 1 piece$/,'once a piece is down');assert.equal(await c.evaluate(()=>getComputedStyle(document.getElementById('rules')).visibility),'visible')}
    // Every game carries its luck: finished, given up, practice and in hand. One that says nothing has none.
    const lucks=()=>p.evaluate(()=>[...kept(),read().game].filter(x=>x).map(e=>settingsOf(e.variant).luck)),h=await p.evaluate(()=>kept().length),drops=n=>p.evaluate(async n=>{for(let i=0;i<n&&!game.over;i++){drop();while(waiting)await new Promise(r=>setTimeout(r,2))}},n);
@@ -351,7 +362,7 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
    await plain(p,()=>game.placed===90);await ready(p);await plain(p,()=>game.placed===91);assert(await off(p),'none in the last pieces');await plain(p,()=>false);await p.tap('#mythOn');assert(await off(p));
    await p.waitForTimeout(800);await p.tap('#same');await plain(p,()=>game.placed>=9);await p.waitForTimeout(200);assert(await p.evaluate(()=>practice)&&await off(p)&&await p.isHidden('#forecast'));
    // Nor with luck, and it comes back without.
-   await p.goto(root+'tricks/?seed=5');await ready(p);await p.tap('#more');assert(await off(p));await p.tap('#less');await ready(p);assert.equal(await p.evaluate(()=>settings.luck),0);
+   await p.goto(root+'tricks/?seed=5');await ready(p);await luck(p,'#more');assert(await off(p));await luck(p,'#less');await ready(p);assert.equal(await p.evaluate(()=>settings.luck),0);
    // The myth: nothing above it.
    await level(p,10);await p.goto(root+'tricks/?seed=8');assert.deepEqual((await goals(p)).map(x=>x[0]),['Match']);
    for(const q of['finish=off','pieces=50','demo=finish']){await p.goto(root+'tricks/?'+q);assert(await p.isHidden('#forecast'),q)}
@@ -461,6 +472,34 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
      assert.equal(new Set(s.file.records.map(r=>r.id)).size,s.file.records.length)}
     assert.deepEqual(p.errors,[]);await p.context().close()}
    console.log('done',JSON.stringify(did))},
+  // Luck and the forecast, and behind seven taps on the heading, the player's record as it stands.
+  settings:async()=>{
+   const phone=(w=390,h=664)=>({viewport:{width:w,height:h},isMobile:true,hasTouch:true,deviceScaleFactor:2}),V='{"pieces":100,"last":true,"guarantees":false,"finish":2}',OLD='{"pieces":100,"last":true,"guarantees":true}';
+   const known=p=>p.waitForFunction(()=>outlook&&!wonder&&!busy),play=(p,n)=>p.evaluate(n=>{for(let i=0;i<n;i++)drop()},n),taps=async(p,n)=>{for(let i=0;i<n;i++)await p.tap('#settingsTitle')},dev=p=>p.textContent('#devPlayer');
+   const p=await open(phone(320,568));await p.evaluate(V=>write({best:{[V]:{tricks:2,times:[5,5],ms:9,count:3}},told:true}),V);await p.reload();await play(p,5);await known(p);assert.equal(await p.textContent('#settingsOpen'),'Settings');await p.tap('#settingsOpen');assert(await p.isHidden('#dev'));const clock=await p.evaluate(()=>elapsed()),was=await p.evaluate(()=>JSON.stringify([game.board,game.moves,kept(),tally(),read().best]));
+   // Six taps don't show it, nor two goes that come to seven. Seven do, and put it away again, and it's remembered.
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'settingsTitle');await shot(p,'settings');await taps(p,6);assert(await p.isHidden('#dev'));await p.waitForTimeout(900);await taps(p,6);assert(await p.isHidden('#dev'),'not two goes together');await taps(p,1);assert(await p.isVisible('#dev'));
+   assert.equal(await p.evaluate(()=>String(getSelection())+visualViewport.scale),'1');assert.equal(await dev(p),'Best 2, 3 times · 0 pieces','not the game in hand');await shot(p,'dev-320');
+   assert.equal(await p.evaluate(()=>elapsed()),clock,'the clock stands still');assert.equal(await p.evaluate(()=>JSON.stringify([game.board,game.moves,kept(),tally(),read().best])),was);
+   await p.tap('#settingsClose');await p.evaluate(()=>fresh());await p.tap('#settingsOpen');assert.equal(await dev(p),'Best 2, 3 times · 5 pieces');
+   // Gone on with: the five stay in, and the rest once it's left again.
+   await p.tap('#settingsClose');await p.evaluate(()=>{goOn(kept()[0].id)});await play(p,4);await p.tap('#settingsOpen');assert.equal(await dev(p),'Best 2, 3 times · 5 pieces');await p.tap('#settingsClose');await p.evaluate(()=>fresh());await p.tap('#settingsOpen');assert.equal(await dev(p),'Best 2, 3 times · 9 pieces');
+   await p.reload();await p.tap('#settingsOpen');assert(await p.isVisible('#dev'));await taps(p,7);assert(await p.isHidden('#dev'));
+   // The forecast, off and on, and kept.
+   await p.tap('#forecastOn');assert.equal(await p.getAttribute('#forecastOn','aria-checked'),'false');assert(await p.isHidden('#forecast'));await p.reload();await near(p);assert(await p.isHidden('#forecast'));await p.tap('#settingsOpen');await p.tap('#forecastOn');await known(p);assert(await p.isVisible('#forecast'));await p.reload();await known(p);
+   await p.goto(root+'tricks/?forecast=off');assert(await p.isHidden('#forecast'));await p.tap('#settingsOpen');await p.tap('#forecastOn');assert(!p.url().includes('forecast'));await known(p);
+   // The page says when there is luck, now or next.
+   await p.tap('#settingsClose');await play(p,1);await p.tap('#settingsOpen');await p.tap('#more');assert.equal(await p.textContent('#settingsOpen'),'Settings · Luck 0, then +0.5');await p.tap('#settingsClose');await p.evaluate(()=>fresh());assert.equal(await p.textContent('#settingsOpen'),'Settings · Luck +0.5');assert.deepEqual(p.errors,[]);
+   for(const[w,h]of[[320,568],[390,664],[740,360]]){
+    const q=await open(phone(w,h));await q.evaluate(()=>write({dev:true}));await q.reload();await q.tap('#settingsOpen');assert.equal(await dev(q),'No best yet · 0 pieces');
+    assert(await q.evaluate(()=>{const c=document.querySelector('#settings .card'),r=c.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&c.scrollWidth<=c.clientWidth&&c.scrollHeight<=c.clientHeight+1}),w+'');
+    if(w===390){await q.keyboard.press('Escape');assert(await q.isHidden('#settings'));await q.focus('#settingsOpen');await q.keyboard.press('Enter');for(let i=0;i<7;i++)await q.keyboard.press('Enter');assert(await q.isHidden('#dev'));await q.keyboard.press('Tab');assert.notEqual(await q.evaluate(()=>document.activeElement.id),'settingsTitle')}
+    assert.deepEqual(q.errors,[]);await q.context().close()}
+   // The pieces placed under the first deal go with the results that came from it, once, and stay where they are in the counts by type.
+   const f=await open(phone()),seven=n=>[n,1,1,1,1,1,1],start=(best,t)=>f.evaluate(([best,t])=>{localStorage.setItem('tricks',JSON.stringify({best,dev:true}));localStorage.setItem('tricks-pieces',JSON.stringify(t))},[best,t]),b={tricks:3,ms:9,times:[1,2,3],count:2},P=(a,c)=>({play:seven(a),practice:seven(c)});
+   await f.goto(root+'icon.svg');await start({[OLD]:b,[V]:{...b,count:1}},{[OLD]:P(100,40),[V]:P(10,70)});await f.goto(root+'tricks/');for(let i=0;i<2;i++){await f.tap('#settingsOpen');assert.equal(await dev(f),'Best 3, 3 times · 122 pieces');assert.equal(await f.evaluate(()=>life.all),244);await f.reload()}
+   await f.goto(root+'icon.svg');await start({[V]:b},{[OLD]:P(100,40),[V]:P(10,70)});await f.goto(root+'tricks/');await f.tap('#settingsOpen');assert.equal(await dev(f),'Best 3, 2 times · 16 pieces','nothing carried over');
+   const d=await open({viewport:{width:900,height:700}},'?pieces=50');assert(await d.isHidden('#settingsOpen'));assert.deepEqual([...f.errors,...d.errors],[])},
   // A game that was left is gone on with exactly as it was, and stays one game. Practising its pieces closes it.
   resume:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},p=await open(phone,'?seed=347'),wait=(q=p)=>q.waitForTimeout(520);
@@ -490,7 +529,7 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
    await q.goto(link);await q.tap('#knownBack');same(await all(q),c,'by the link');assert(!q.url().includes('seed'));assert.deepEqual(await q.evaluate(()=>leftGames().map(e=>[e.id,e.placed])),[[d.id,3]]);await q.reload();assert.equal((await all(q)).id,c.id);
    await leave(q);await q.goto(link);await q.tap('#knownOn');assert.deepEqual(await q.evaluate(()=>[game.seed,game.placed,practice,ghosts.length]),[21,0,true,1]);assert(!(await q.evaluate(()=>leftGames().map(e=>e.id))).includes(c.id));await q.goto(link);assert(await q.isHidden('#known'),'it asks no more');{const r=JSON.parse(await q.evaluate(()=>games())).records;assert.deepEqual(r.filter(r=>r.id===c.id).map(r=>[r.closed,r.ended]),[[true,0]]);assert(r.some(r=>r.id===d.id&&!r.closed));fs.writeFileSync(out+'/closed.json',JSON.stringify(r))}
    // With luck: the same pieces, the same luck, whatever is set now. One of another version is shown, and can't be pressed.
-   const w=await open(phone,'?luck=1');await play(w,9);const x=await all(w);await leave(w);await w.tap('#less');await w.tap('#less');await w.evaluate(()=>again(newSeed()));assert.equal(await w.evaluate(()=>settings.luck),0);await play(w,2);
+   const w=await open(phone,'?luck=1');await play(w,9);const x=await all(w);await leave(w);await luck(w,'#less');await luck(w,'#less');await w.evaluate(()=>again(newSeed()));assert.equal(await w.evaluate(()=>settings.luck),0);await play(w,2);
    await list(w);assert((await w.textContent('.left small')).includes('luck +1'),await w.textContent('.left small'));await w.tap('.left');same(await all(w),x,'with luck');assert.equal(await w.evaluate(()=>game.model),await w.evaluate(()=>Luck.VERSION));await play(w,3);await leave(w);
    await w.evaluate(id=>mark(id,{model:'00000000'}),x.id);await list(w);await shot(w,'resume-stale');assert(await w.isDisabled(`.left[data-id="${x.id}"]`));assert((await w.textContent(`.left[data-id="${x.id}"]`)).includes('can’t be resumed'));await w.tap('#leftClose');
    // Hundreds. Those worth it come first by chance, the rest newest first, and nothing can be pressed before the order is settled.

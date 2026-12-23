@@ -138,10 +138,11 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 .foreseeing.readout{--round:288px}
 @media (orientation:landscape) and (max-height:520px){.foreseeing #board{height:max(200px,100svh - 56px)}}
 .say.back{text-decoration:underline;text-underline-offset:3px}
-.link#leftOpen{min-height:32px;font-size:.88rem;color:var(--muted)}
+.quiet .link{min-height:32px;color:var(--muted)}
 /* The games left part way */
-#leftList{position:fixed;z-index:9;border-radius:0}
-.stats#leftList .card{position:static;transform:none;width:min(94%,360px);max-height:calc(100svh - 24px);overflow:hidden;box-sizing:border-box;grid-template-rows:auto minmax(0,1fr) auto auto}
+.stats.sheet{position:fixed;z-index:9;border-radius:0}
+.stats.sheet .card{position:static;transform:none;width:min(94%,360px);max-height:calc(100svh - 24px);overflow:auto;box-sizing:border-box}
+#leftList .card{overflow:hidden;grid-template-rows:auto minmax(0,1fr) auto auto}
 #leftRows{overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:6px;text-align:left}
 #leftRows h3{margin:4px 2px 0;font-size:.82rem;font-weight:700}
 .stats #leftRows button{margin:0}
@@ -155,3 +156,12 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 /* A new game is the better bet now. Nothing moves. */
 #restart{transition:border-color .8s,box-shadow .8s}
 #restart.better{border-color:#f1ac39;box-shadow:inset 0 -5px #f1ac39,0 3px var(--shade)}
+#settings .card{padding:14px;gap:12px}
+#settings .stats button,#settings button{margin:0}
+#settingsTitle{touch-action:manipulation;-webkit-user-select:none;user-select:none;outline-offset:4px}
+.set,#luckBox{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;color:inherit;font-size:1rem;text-align:left}
+#luckBox{grid-template-columns:1fr 44px 44px 44px}
+#luckBox small{text-align:right;color:var(--muted);font-size:.8rem}#luckBox small:empty{display:none}
+#forecastOn{min-width:76px}
+#dev{border-top:1px solid var(--rule);padding-top:8px;display:grid;gap:6px;font-size:.88rem;text-align:left}
+#dev[hidden]{display:none}#dev h3{margin:0;font-size:.88rem}#dev p{font-weight:400}

@@ -26,7 +26,12 @@
 <p class="up" id="up" hidden>Level up</p><h1 id="result"></h1><div class="pips" id="pips"></div><p class="level" id="level"></p><p class="note" id="detail"></p>
 <button id="again" class="primary">Play again</button><button id="same">Practice same pieces</button><p class="note"><a id="link">Copy a link to these pieces</a></p><p class="links"><button class="link" id="lifetime"></button><button class="link toLeft" hidden></button></p></div>
 <div class="stats" id="stats" role="dialog" aria-labelledby="statsAll" hidden><div class="card"><h2 id="statsAll"></h2><p id="statsLevel"></p><ul id="types"></ul><p class="note" id="statsNote"></p><button id="statsClose">Close</button><button class="link toLeft" hidden></button><button class="link" id="toFile"></button></div></div>
-<div class="stats" id="leftList" role="dialog" aria-labelledby="leftTitle" hidden><div class="card"><h2 id="leftTitle"></h2><div id="leftRows"></div><p class="note" id="leftNote" role="status"></p><button id="leftClose">Close</button></div></div>
+<div class="stats sheet" id="settings" role="dialog" aria-labelledby="settingsTitle" hidden><div class="card"><h2 id="settingsTitle" tabindex="-1">Settings</h2>
+<div class="luck" id="luckBox" role="group" aria-label="Luck"><span>Luck</span><button id="less" aria-label="Less luck">−</button><output id="luck">0</output><button id="more" aria-label="More luck">+</button><small id="luckNote"></small></div>
+<div class="set"><span id="forecastName">Forecast</span><button id="forecastOn" role="switch" aria-labelledby="forecastName"></button></div>
+<div id="dev" hidden><h3>Dev</h3><p id="devPlayer"></p></div>
+<button id="settingsClose">Close</button></div></div>
+<div class="stats sheet" id="leftList" role="dialog" aria-labelledby="leftTitle" hidden><div class="card"><h2 id="leftTitle"></h2><div id="leftRows"></div><p class="note" id="leftNote" role="status"></p><button id="leftClose">Close</button></div></div>
 <div class="stats ask" id="ask" role="dialog" aria-labelledby="askText" hidden><div class="card"><p id="askText"></p><button id="askYes" class="primary">New game</button><button id="askNo">Keep playing</button></div></div>
 <div class="stats ask" id="known" role="dialog" aria-labelledby="knownText" hidden><div class="card"><p id="knownText"></p><button id="knownBack" class="primary">Go back to it</button><button id="knownOn">Practice these pieces</button><p class="note">Practice shows you what’s coming, so you can’t go back to that game afterwards.</p></div></div>
 <div class="stats ask" id="bar" role="dialog" aria-labelledby="barText" hidden><div class="card"><p id="barText"></p><button id="barOn">Play without the link</button></div></div>
@@ -34,8 +39,7 @@
 <div class="saybox" id="sayBox" aria-live="polite"><button class="say" id="say" disabled></button></div>
 <div class="actions"><button id="rotate" aria-pressed="false">Rotate</button><button id="restart">New game</button></div>
 <p class="note rules" id="rules">Clear four lines at once: that’s a trick, and nothing else scores.</p>
-<button class="link toLeft" id="leftOpen" hidden></button>
-<div class="luck" id="luckBox" role="group" aria-label="Luck" hidden><span>Luck</span><button id="less" aria-label="Less luck">−</button><output id="luck">0</output><button id="more" aria-label="More luck">+</button><small id="luckNote"></small></div>
+<p class="links quiet"><button class="link toLeft" id="leftOpen" hidden></button><button class="link" id="settingsOpen" hidden>Settings</button></p>
 </div>
 </main>
 <div class="myth" id="myth" hidden><canvas id="rain"></canvas><div><b>Myth</b><span id="mythText"></span><button id="mythOn" class="primary">Go on</button></div></div>

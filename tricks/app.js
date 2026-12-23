@@ -36,6 +36,8 @@ const TALLY='tricks-pieces',tally=()=>{const all=fetched(TALLY),seven=a=>Array.i
 function count(v,practice,pieces,t=tally()||{}){
  const of=t[v]=t[v]||{play:Array(7).fill(0),practice:Array(7).fill(0)};for(const p of pieces)of[practice?'practice':'play'][p]++;
  try{localStorage.setItem(TALLY,JSON.stringify(t))}catch{}return t}
+// Pieces that were counted as play, and turn out to have been practice.
+function recount(v,pieces){const t=tally(),of=t&&t[v];if(!of)return;for(const p of pieces)if(of.play[p]){of.play[p]--;of.practice[p]++}try{localStorage.setItem(TALLY,JSON.stringify(t))}catch{}}
 function countKept(){
  const hand=read().game;let t={};for(const e of kept())if(!hand||e.id!==hand.id)t=count(e.variant,e.practice,Trail.types(e.pieces.slice(0,e.placed)),t);
  const s=read().game;if(!s)return;const there=settingsOf(s.variant),g=replay(s,there);if(g)count(s.variant,s.practice,g.pieces.slice(0,g.placed),t)}
@@ -48,6 +50,11 @@ function carry(){
   const to=JSON.stringify({...s,guarantees:false,finish:2}),now=all[to],count=b=>b.count||1;
   all[to]=!now||was.tricks>now.tricks?was:was.tricks<now.tricks?now:{...better(was,now)?was:now,count:count(was)+count(now)}}
  write({best:all,carried:true})}
+// Its pieces go with those results into the record, once. They stay where they are in the counts by type.
+function first(){
+ const all=read().best||{},t=tally()||{};let n=0;
+ for(const v in all){const s=JSON.parse(v);if(s.guarantees&&!s.finish&&JSON.stringify({...s,guarantees:false,finish:2})===USUAL&&t[v])n+=t[v].play.reduce((x,y)=>x+y,0)}
+ write({first:n})}
 // Games were kept without the times of their tricks at first, and without an id. The best ones had the times, so they are given back, once. The ids
 // are what a saved file called them before they had any of their own: this browser's name, and when they ended.
 function christen(){
@@ -73,7 +80,7 @@ let barred=false; // a link that can't be played here, or not yet
 let practice=false,trail=null,ghosts=[],news=''; // practice: these pieces have been played here before. ghosts: where, from this board. news: what a game left by opening this page came to
 let spent=0,since=null,times=[]; // times: when each trick came, in ms on the clock. the clock runs from the first piece placed, while the page can be seen
 const elapsed=()=>spent+(since===null?0:performance.now()-since);
-const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden&&$('stats').hidden&&$('ask').hidden&&$('leftList').hidden&&!waiting)since=performance.now()},rest=()=>{spent=elapsed();since=null};
+const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden&&['stats','ask','leftList','settings'].every(id=>$(id).hidden)&&!waiting)since=performance.now()},rest=()=>{spent=elapsed();since=null};
 // The page may be open in more than one tab, and there is one game in hand between them. seen is how this tab last saw it stored: if that has
 // changed, another tab has played on, and this one must follow it before it does anything, and never save over it.
 const stored=()=>JSON.stringify(read().game||null);let seen=null;const overtaken=()=>!demo&&stored()!==seen;
@@ -122,7 +129,9 @@ function resume(s){
  carryOn(s,g);return true}
 // The clock waits for the player to do something.
 // With luck it goes on with the pieces it was saved with. If the model has changed since, both are kept with it.
-function carryOn(s,g){begin(s.seed,s.practice,s.id);const{script,model,id}=game;game=g;g.script=script;g.id=id;if(model&&!g.model.includes(model))g.model+='+'+model;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready()}
+function carryOn(s,g){begin(s.seed,s.practice,s.id);const{script,model,id}=game;game=g;g.script=script;g.id=id;if(model&&!g.model.includes(model))g.model+='+'+model;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready();
+ // Played in another tab since.
+ if(practice&&!s.practice&&stored()===JSON.stringify(s)){recount(s.variant,g.pieces.slice(0,g.placed));write({game:{...s,practice}});seen=stored();dirty=true}}
 const unlink=url=>{url.searchParams.delete('seed');url.searchParams.delete('model')};
 const linked=()=>{const n=parseInt(query.get('seed'),10);return Number.isFinite(n)?n>>>0:newSeed()};
 // ---------------------------------------------------------------- luck
@@ -131,9 +140,10 @@ let wanted=settings.luck;
 function adopt(luck){
  wanted=luck;if(luck!==settings.luck){settings={...settings,luck};variant=variantOf(settings);const url=new URL(location);if(luck)url.searchParams.set('luck',luck);else url.searchParams.delete('luck');history.replaceState(null,'',url)}
  showLuck()}
-function showLuck(){$('luck').textContent=signed(wanted);$('less').disabled=wanted<=-2;$('more').disabled=wanted>=2;$('luckNote').textContent=wanted===settings.luck?'':'from the next game'}
+function showLuck(){$('luck').textContent=signed(wanted);$('less').disabled=wanted<=-2;$('more').disabled=wanted>=2;$('luckNote').textContent=wanted===settings.luck?'':'from the next game';
+ $('settingsOpen').textContent='Settings'+(wanted!==settings.luck?` · Luck ${signed(settings.luck)}, then ${signed(wanted)}`:wanted?` · Luck ${signed(wanted)}`:'')}
 function change(by){wanted=Math.max(-2,Math.min(2,wanted+by));if(wanted)load();if(!game.placed&&!game.over&&!overtaken()){const seed=game.seed;adopt(wanted);again(seed,true)}showLuck()}
-$('less').onclick=()=>change(-.5);$('more').onclick=()=>change(.5);$('luckBox').hidden=!Luck.fits(settings)||!!demo;
+$('less').onclick=()=>change(-.5);$('more').onclick=()=>change(.5);$('settingsOpen').hidden=!Luck.fits(settings)||!!demo;
 // The odds after a placement are worked out by a worker while it is being aimed at. If they aren't there when it is made, the placement is
 // held until they are, and the page goes on drawing. No piece is ever dealt at other odds than these: if the network can't be had, the game
 // waits, and says so, and the next try to place a piece tries again.
@@ -164,7 +174,8 @@ Rules.useLuck((state,luck)=>{if(state.left===state.pieces)return Luck.FIRST[luck
 // this one: nothing the player can't see. Play never waits for it: the last one stays up until the next is there. There is none with luck,
 // which it doesn't allow for, nor in practice, where the pieces are known already, nor for other deals than the usual one, which it knows nothing
 // about. Its numbers have been found sound up to ten pieces from the end, so there it stops. If it can't be had there is just none.
-const USUAL=variantOf(Rules.DEFAULTS),SOUND=10,foreseeing=query.get('forecast')!=='off'&&!demo&&variantOf({...settings,luck:0})===USUAL;
+const USUAL=variantOf(Rules.DEFAULTS),SOUND=10;
+let foreseeing=!demo&&variantOf({...settings,luck:0})===USUAL&&(query.has('forecast')?query.get('forecast')!=='off':read().forecast!==false);
 let wonder=null,wondered='',outlook=null,since0=null,settled=false,without=false; // since0: the game that the worker has the player's level for. settled: the page is up, and can be played. without: it couldn't be had in this game
 document.body.classList.toggle('readout',query.get('odds')==='on');
 // How good the player is, for the chances: all the page says about that, wherever the network is asked. The worker makes of it what the model wants.
@@ -236,6 +247,7 @@ function rotate(){if(waiting)return;run();const k=hovered();if(k<0)return;lock=(
 function drop(){
  if(catchUp(true))return;const k=hovered();if(k<0||game.over)return;
  const w=wish(k);if(w&&!known.has(w.key)){if(waiting)return;rest();waiting={k,key:w.key,at:performance.now()};load();next=w;ask();setTimeout(()=>{dirty=true},SLOW+20);return}waiting=null;
+ if(!demo&&!game.placed&&!practice&&playedBefore(game.seed,variant,game.id).length){begin(query.has('seed')?game.seed:newSeed());return} // another tab has played these pieces since they were dealt here
  news='';if(!demo)count(variant,practice,[game.piece]);const r=Rules.place(game,ps[k]);
  if(r.full.length===4)times.push(elapsed());
  if(r.full.length)flash={rows:r.full,trick:r.full.length===4,at:performance.now()};
@@ -249,12 +261,13 @@ const clock=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(
 const best=()=>(read().best||{})[variant],title=(n,names=named)=>names?LEVELS[n]:many(n,'trick'),standing=(b,names=named)=>title(b.tricks,names)+(names&&b.count>1?` ×${b.count}`:'');
 // Counts a game towards the player's level, finished or given up, and keeps it. Pieces that have been played here before are practice, whatever
 // the game was begun as, so none can count twice. One given up with nothing made counts for nothing.
-function settle(g,v,now,practice,quit){
- practice=practice||playedBefore(g.seed,v,g.id).length>0;
+function settle(g,v,now,given,quit){
+ const practice=given||playedBefore(g.seed,v,g.id).length>0;
  // If it was left before, what it had come to then has been counted.
  const was=g.id&&kept().find(e=>e.id===g.id),old=(read().best||{})[v];if(was&&quit&&was.placed===g.placed)return{old,mine:old,practice};
  const counts=!practice&&(now.tricks>0||!quit)&&!(was&&!was.practice&&was.tricks===now.tricks&&(was.tricks||!was.abandoned)),up=counts&&(!old||now.tricks>old.tricks),same=counts&&!up&&now.tricks===old.tricks;
  const mine=up?{...now,count:1}:same?{...better(now,old)?now:old,count:(old.count||1)+1}:old;
+ if(practice&&!given)recount(v,g.pieces.slice(0,g.placed));
  keep(g,v,now.ms,practice,quit,now.times||[]);if(up||same)write({best:{...read().best,[v]:mine}});
  return{old,mine,up,same,practice}}
 const result=()=>({tricks:game.tricks,times,ms:spent});
@@ -366,7 +379,26 @@ $('lifetime').onclick=()=>stats(true);$('say').onclick=()=>{if(!offering())stats
 $('toFile').onclick=()=>{
  const text=games();if(!text){$('toFile').textContent='No room to do that in this browser';return}
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.href=url;a.download='my-games.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)};
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('stats').hidden)stats(false);if(!$('ask').hidden)warn(false);if(!$('leftList').hidden)leftList(false)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('stats').hidden)stats(false);if(!$('ask').hidden)warn(false);if(!$('leftList').hidden)leftList(false);if(!$('settings').hidden)setup(false)});
+// ---------------------------------------------------------------- settings
+function setup(open){
+ $('settings').hidden=!open;if(!open){answeredAt=performance.now();run();return}
+ rest();showSwitch();showDev();$('settingsTitle').focus({preventScroll:true})}
+function showSwitch(){$('forecastOn').setAttribute('aria-checked',foreseeing);$('forecastOn').textContent=foreseeing?'On':'Off'}
+$('settingsOpen').onclick=()=>{if(!catchUp())setup(true)};$('settingsClose').onclick=()=>setup(false);
+$('forecastOn').onclick=()=>{foreseeing=!foreseeing;write({forecast:foreseeing});if(query.has('forecast')){query.delete('forecast');const url=new URL(location);url.searchParams.delete('forecast');history.replaceState(null,'',url)}showSwitch();without=false;lookAhead()};
+// Seven taps on the heading, or Enter seven times, show the dev section or put it away.
+let taps=0,tappedAt=0;const TAPS=7,APART=800;
+function tapped(){const now=performance.now();taps=now-tappedAt<APART?taps+1:1;tappedAt=now;if(taps<TAPS)return;taps=0;write({dev:!read().dev});showDev()}
+$('settingsTitle').onclick=tapped;$('settingsTitle').onkeydown=e=>{if(e.key==='Enter'&&!e.repeat)tapped()};
+// How the player has done at the usual deal: the best, how many times, and the pieces placed outside practice. The game in hand isn't in it
+// until it's over or left, but for what it had come to if it was left before.
+function record(){
+ const all=read(),b=(all.best||{})[USUAL],t=(tally()||{})[USUAL],s=all.game,was=s&&kept().find(e=>e.id===s.id),hand=s&&s.variant===USUAL&&!s.practice?s.moves.length-(was&&!was.practice?was.placed:0):0;
+ return{...b&&{best:b.tricks,times:b.count||1},pieces:Math.max(0,(t?t.play.reduce((x,y)=>x+y,0):0)-hand)+(all.first||0)}}
+function showDev(){
+ const on=!!read().dev,{best,times,pieces}=on?record():{};$('dev').hidden=!on;if(!on)return;
+ $('devPlayer').textContent=(best===undefined?'No best yet':`Best ${best}, ${many(times,'time')}`)+' · '+many(pieces,'piece')}
 // ---------------------------------------------------------------- games left part way
 const leftGames=()=>Left.list(kept(),variant,Luck.VERSION,game.over?null:game.id);
 function showLeft(){const n=demo?0:leftGames().length;for(const e of document.querySelectorAll('.toLeft')){e.hidden=!n;e.textContent=many(n,'unfinished game')}}
@@ -414,6 +446,7 @@ $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 // ----------------------------------------------------------------
 if(!demo&&!read().carried)carry();
 if(!demo&&!tally())countKept();
+if(!demo&&read().first===undefined)first();
 if(!demo)christen();if(!demo&&!read().timed)timed();
 function enter(){if(demo)begin(newSeed());else if(leftBefore())return;else if(!resume(read().game))begin(linked());seen=stored()}
 // Opened from a link to a game with luck that hasn't been played here: it has to be the same game here. Until that is known, and if it isn't,

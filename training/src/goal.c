@@ -246,16 +246,26 @@ static void moveSide(Side *x,int piece,int turn,int rule,const Side *rival){
  Board c[MAXC];int best=choose(&x->b,x->end,w,c,choices(&x->b,piece,c),&chance,&mean);if(best<0){x->b.finished=1;return;}
  if(rule>=0){moves++;changed+=best!=mean;}landed(x,c+best,turn);
 }
+/* LUCK in the environment: how lucky each piece was. The value is the chance to win once both sides have placed the piece, each
+   by the points network without search and by the forecasts with C = 0. A piece's luck is its value less the average over all
+   seven, so luck averages to nothing whatever the value is worth, and a win less its luck has the same average with less noise. */
+static float standing(const Side *x,const Side *y){float w[Made][Most];weigh(x,y,w);if(done(x))return w[0][0];Board b=x->b;int lines=x->end-b.linesCleared;float e=forecast(&b,lines);return reachAll(&b,lines,w[0],e+bias[b.horizon]);}
+static void place(Side *x,int piece,int turn){if(done(x))return;Board c[MAXC];float chance;int mean;trained=-1;int best=choose(&x->b,x->end,0,c,choices(&x->b,piece,c),&chance,&mean);if(best<0)x->b.finished=1;else landed(x,c+best,turn);}
+static double luckOf(const Side *x,const Side *y,int piece,int turn){
+ int was=trained;double v[7],sum=0;
+ for(int q=0;q<7;q++){Side a=*x,b=*y;place(&a,q,turn);place(&b,q,turn);trained=0;sum+=v[q]=standing(&a,&b);}
+ trained=was;return v[piece]-sum/7;
+}
 static double spent[2],played[2]; // seconds and moves of each side
 static void matches(int rule,const char *starts,int first,int count){ // a start is two records with their head starts in `points`, 1200 a Tetris
- FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,tetrises,rival_tetrises,last,rival_last,topped,rival_topped,pieces\n");
+ FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,tetrises,rival_tetrises,last,rival_last,topped,rival_topped,pieces,luck\n");int measure=getenv("LUCK")!=0;
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++)for(int seat=0;seat<2;seat++){
   if(seat&&!memcmp(r[0].rows,r[1].rows,sizeof r[0].rows)&&r[0].lines==r[1].lines&&r[0].points==r[1].points)break; // the same match again
   Side x[2];for(int k=0;k<2;k++){Record *a=r+(k^seat);x[k]=(Side){boardOf(a->rows),a->lines,a->points/Unit,0};}
   Pieces rng={r[0].game}; // both move on the same piece, neither seeing the other's landing for it
-  int turn=0;while(!done(x)||!done(x+1)){int p=nextPiece(&rng);Side was=x[0];turn++;double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(rivals)moveRival(x+1,p,turn);else moveSide(x+1,p,turn,-1,&was);
+  int turn=0;double luck=0;while(!done(x)||!done(x+1)){int p=nextPiece(&rng);Side was=x[0];turn++;if(measure)luck+=luckOf(x,x+1,p,turn);double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(rivals)moveRival(x+1,p,turn);else moveSide(x+1,p,turn,-1,&was);
    if(live){spent[0]+=t1-t0;played[0]++;}if(liveRival){spent[1]+=now()-t1;played[1]++;}}
-  printf("%d,%d,%.1f,%d,%d,%d,%d,%d,%d,%d\n",first+i,seat,result(x,x+1),x[0].count,x[1].count,x[0].last,x[1].last,x[0].b.finished,x[1].b.finished,turn);
+  printf("%d,%d,%.1f,%d,%d,%d,%d,%d,%d,%d,%.4f\n",first+i,seat,result(x,x+1),x[0].count,x[1].count,x[0].last,x[1].last,x[0].b.finished,x[1].b.finished,turn,luck);
  }
  fprintf(stderr,"%.1f%% of moves differ from playing for points; ms a move %.3f, rival %.3f\n",100.*changed/moves,1e3*spent[0]/played[0],1e3*spent[1]/played[1]);
 }

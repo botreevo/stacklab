@@ -1311,7 +1311,7 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
-## Longer training for the larger high-rate dials (fixed 23 December, 20:45 UTC, before any of its training or replays)
+## Longer training for the larger high-rate dials (fixed 23 December, 20:33 UTC, before any of its training or replays)
 
 Does training `models/tetris-s24-36-24-96-high-dial-{1,2}.bin` for longer keep helping? They have had 23,400 updates at high rates, [in two halves](results/dial/larger-high-plan.md). A 40% player trained in one stage for 50,000 updates provisionally lives about 2.2 times as long as the two 40% dials that had 19,500, and length may be why. Nobody has tried it at high rates.
 

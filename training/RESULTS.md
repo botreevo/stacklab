@@ -4988,6 +4988,39 @@ Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's 
 - **Luck, added on 23 December at 01:43 UTC,** with the search races under way and none of them read. The same difference is also given with [the luck of the pieces taken out](#taking-the-luck-out), judged by the usual network (`five-pair-1-24000-avg3000`, NES scoring) for both sides. The plain difference remains the declared test.
 - **Limit:** two seeds, each from a network that had trained for NES score throughout. A null would mean that 24,000 updates of a changed goal make no difference from here, not that training for Tetrises from the start wouldn't.
 
+### Round two of teaching: networks of our own strength
+
+**Teaching from networks of our own strength brings nothing over training for longer, so it's closed.** Two new networks, taught by our four best and then trained by self-play, make 0.016 ± 0.013 more Tetrises a race than two controls that took the same core time, luck out. The [rule fixed beforehand](PLAN.md#round-two-of-teaching-can-networks-of-our-own-strength-teach-fixed-23-december-0420-utc-before-training) asked for 0.05. The plain difference is +0.081 ± 0.042, but the students drew the better luck.
+
+**Longer self-play isn't shown to bring anything either.** The controls had 36,920 more updates than Tetris-trained 1 and lead it by 0.012 ± 0.015.
+
+Search, 340 pieces (34 Tetrises at most), 4,096 paired races each on blocks 16–31, ± race luck. All play for Tetrises only at price .001:
+
+| Network | Tetrises | Luck out | NES score | Tetris rate | Topped out | with 20+ pieces left | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Student, seed 3](models/taught/mixed-teacher-3-24000-avg3000.bin) | 24.21 ± 0.05 | 24.19 ± 0.01 | 74.78% | 75.8% | 17.1% | 2.7% | +26 ± 61 |
+| [Student, seed 4](models/taught/mixed-teacher-4-24000-avg3000.bin) | 24.16 ± 0.05 | 24.19 ± 0.01 | 74.64% | 75.6% | 18.1% | 2.9% | −40 ± 62 |
+| [Control 1](models/taught/tetris-only-1-60920-avg3000.bin), Tetris-trained 1 carried on | 24.08 ± 0.05 | 24.19 ± 0.01 | 74.43% | 75.6% | 15.9% | 3.2% | −137 ± 64 |
+| [Control 2](models/taught/tetris-only-2-60920-avg3000.bin), Tetris-trained 2 carried on | 24.12 ± 0.05 | 24.16 ± 0.01 | 74.54% | 75.6% | 14.0% | 3.2% | −43 ± 64 |
+| [Tetris-trained 1](models/taught/tetris-only-1-24000-avg3000.bin) | 24.13 ± 0.05 | 24.16 ± 0.01 | 74.59% | 75.5% | 14.8% | 2.7% | −37 ± 60 |
+
+| Paired by race | Tetrises, luck out | Tetrises, plain | NES score, luck out | NES score, plain |
+|---|---:|---:|---:|---:|
+| **Students less controls (main test)** | **+0.016 ± 0.013** | +0.081 ± 0.042 | +0.03 ± 0.04 | +0.23 ± 0.12 |
+| Student 3 less controls | +0.015 ± 0.016 | +0.108 ± 0.050 | +0.02 ± 0.05 | +0.30 ± 0.14 |
+| Student 4 less controls | +0.017 ± 0.016 | +0.055 ± 0.052 | +0.04 ± 0.05 | +0.16 ± 0.14 |
+| Controls less Tetris-trained 1 | +0.012 ± 0.015 | −0.030 ± 0.049 | +0.02 ± 0.05 | −0.11 ± 0.14 |
+| Students less Tetris-trained 1 | +0.028 ± 0.016 | +0.051 ± 0.050 | +0.05 ± 0.05 | +0.12 ± 0.14 |
+
+- **All five are within 0.03 Tetrises of each other, luck out,** by two quite different routes. With this search, more self-play of this kind looks used up at this size. [Learning what happens 3 to 30 pieces later](#teaching-the-network-what-happens-3-to-30-pieces-later) did move the same network, by about 0.09.
+- **Teaching does work as a short cut.** From random weights, the students were level with Tetris-trained 1 after 1.8 hours of fitting and 4.1 of self-play on one core each. That leaves out what the four teachers cost.
+- **Why plain and luck-out differ:** the students drew 83 ± 52 points more luck than the controls. Control 1's own average luck is 2.1 standard errors below even, the largest of the five.
+- **The match in core time:** students and controls trained side by side, a core each. While the students were fitted and played themselves, the controls did 36,920 updates, so they're judged there. This was [written down](PLAN.md) before any race.
+- **Time a move was level:** students took 0.997 times as long on total time, 1.021 ± 0.016 averaged by set. The first 24 sets gave 1.037 ± 0.027, too noisy to settle the 3% rule, so 168 more were timed before any score was read ([first](results/teaching-round-two/timing-1.csv), [all the rest](results/teaching-round-two/timing-2.csv)). In the races themselves it was 0.995.
+- **Limits:** two seeds a side, and the ± leaves out the spread between seeds. The pruner and price table were fitted to NES scoring. Tetris-trained 2, where control 2 started, wasn't raced here, so what longer training brought that seed isn't known.
+
+[Every race and its luck](results/teaching-round-two/races.csv.gz).
+
 ### A searching finish for the record network
 
 **Self-play that searches beats ordinary self-play again, by 0.059 ± 0.019 Tetrises a race with the luck out, but it doesn't beat the best network: +0.023 ± 0.023 against Tetris-trained 1.** So it's not a new record. Both kinds carry on [taught seed 1](#taught-by-the-two-5x-networks) for 12,000 updates, paid for Tetrises only, on two sets of pieces.

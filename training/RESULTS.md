@@ -2129,7 +2129,7 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 | Tetris-only 1's | .00025 | 24.37 ± 0.01 | 24.41 ± 0.04 | 76.2% | 75.28 | 17.1% | +42 ± 43 | 962 |
 
 - **Behind by less than two standard errors, so level by the rule,** and the borrowed pruner stays. Plain, −0.033 ± 0.035.
-- **The new pruner is better at its own job.** On the same boards from this network's own races, about 180,000 of them, it drops the best reply 4.4% of the time, against 5.0%. That didn't turn into Tetrises.
+- **The new pruner is better at its own job.** On the same boards from this network's own races, about 194,000 of them, it drops the best reply 4.4% of the time, against 5.0%. That didn't turn into Tetrises.
 - **It tops out less often,** by 1.7 ± 0.5 points, without making more Tetrises. The candidate's own pruner didn't do that, so it may be this one fit.
 - With the candidate's result above, that's two networks and two separate refits, neither with a gain. The borrowed pruner isn't what holds these networks at +0.07 to +0.09.
 - Time a move was within about 1% over 128 races on block 60, not taking turns, so that's rough.

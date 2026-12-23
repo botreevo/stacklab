@@ -339,7 +339,7 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **The pass mark is set after Turbo3's network is raced, and before any bulk label.** 15% stands if that race shows a gain. If it shows nothing clear, nothing is labelled until the coordinator decides, because the measure is in doubt.
 - **If it passes,** two fits with other seeds are raced with search against the network itself, luck out.
 
-## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:30 UTC, before any scored race)
+## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:19 UTC, before any scored race)
 
 `models/tetris-rc-longer-dial-{1,2}.bin` are the two high dials trained 11,700 updates more ([arm C](results/dial/fused-plan.md)). Without search each plays 340 to 10,000 pieces better than, or level with, the dial it came from. Does either beat Tetris-only 1 at 1,000, and so go for that record instead?
 

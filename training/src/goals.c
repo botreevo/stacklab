@@ -6,7 +6,8 @@
        piece of the best reply (more settings: goalsearch.h). Time a move, while the goal is open, goes to stderr. A line a game: game,goal,made,won,exact, then the network's chance with 100, 90, ... 10 pieces to
        come, before the piece is seen (empty once the game is decided). exact: see below.
        PRUNED=1, with KNOWNI: while ten is still possible, three piece types that can't lead to it aren't dealt third from last, and
-       none of those second from last. exact isn't usable then: some of it is worked out after those deals.
+       none of those second from last. For goal 10 exact then counts the kinder
+       ending: 12.25 times the plain chance with three or more pieces to come, 7 times with two (tests/kinder.c).
        BOARDS=file adds a record for each board before its piece: 20 x uint16 rows (row 0 the top, bit 0 the leftmost column), uint8
        pieces to come, made, final count, topped out, float32 goal, uint32 game. Games then go on: for one more
        Tetris once the goal is reached, and for the most that have an even chance, or one, once it's lost.
@@ -286,7 +287,7 @@ static int playGames(int argc,char **argv){
    if(track)trail[CAP-h]=p[k-1];
    if(over){k=1;while(!won&&k<K&&p[k]>=.5f)k++;goto choose;}
    if(h%10==0)seen[h/10]=p[k-1];
-   if(exact<0&&most<k)exact=p[k-1]; // from here the chance is known
+   if(exact<0&&most<k)exact=p[k-1]*(pruned&&want==K?h>2?12.25:h>1?7:1:1); // from here the chance is known
    if(p[k-1]==0){if(!on)break;over=1;made=b.tetrises;k=1;while(k<K&&p[k]>=.5f)k++;}
    choose:;
    int q=pruned&&(h==2||h==3)?dealPruned(&b,h,&r):nextPiece(&r);if(KNOWNI&&h==1)q=0;

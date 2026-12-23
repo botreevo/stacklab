@@ -1490,7 +1490,7 @@ The [confirmed player](#a-new-record-in-tetrises) played 560 races. At 1,541 pos
 | | 30 | 0.45 | 0.46 | 0.28 (0.23 to 0.35) | 0.22 ± 0.04 |
 | | 100 | 0.47 | 0.52 | 0.29 (0.21 to 0.41) | 0.24 ± 0.04 |
 
-1% of the maximum is 0.34 Tetrises, so 30 pieces ahead there's about 0.5 a race to find, not 0.85. The new estimate lets the true differences follow any distribution, and picks the one that makes the playouts likeliest. Its lower ends are firm, since the measured gains need no model. At 100 pieces the noise is too large to say much.
+1% of the maximum is 0.34 Tetrises, so 30 pieces ahead there's about 0.5 a race to find, not 0.85. The new estimate lets the true differences follow any distribution, and picks the one that makes the playouts likeliest. The measured gains need no such model. At 100 pieces the noise is too large to say much.
 
 [Every rival](results/endings-340.csv), [`src/headroom.c`](src/headroom.c) with `LAST=30 STEP=10 DEEP`, [`tools/endings.py`](tools/endings.py), [`tools/headroom_limits.py`](tools/headroom_limits.py) for the earlier study.
 
@@ -4179,7 +4179,7 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 | .00005 | 1.8 times | +0.040 ± 0.022 | +0.020 ± 0.072 |
 | .00005, pruning to 95% | 3.8 times, about 3.1 times the time | +0.115 ± 0.032 | +0.017 ± 0.107 |
 
-So a better way of spending the same time can win at most about 0.1 while it looks at most three ahead. My guess is half that. [Perfect choices over the next 10 pieces](#how-much-is-left-to-gain-at-340-pieces) were put at about 0.65, so most of the loss is in what the network thinks of the boards at the end of the look. [Every race](results/which-network/ceiling.csv).
+So a better way of spending the same time can win at most about 0.1 while it looks at most three ahead. My guess is half that. [Perfect choices over the next 10 pieces](#how-much-is-left-to-gain-at-340-pieces) were put at about 0.65, [since corrected to about 0.37](#the-same-fault-in-the-earlier-study), so most of the loss is in what the network thinks of the boards at the end of the look. [Every race](results/which-network/ceiling.csv).
 
 ### Training for Tetrises against training for NES score
 

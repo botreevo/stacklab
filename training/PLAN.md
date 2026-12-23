@@ -349,6 +349,17 @@ Paid for Tetrises only after 1,000 updates on line scores, the [simple recipe](R
 - **At equal training time,** rows only is called better if it averages at least +0.10 with three of the four pairs ahead. Anything else is "not shown to be better". This can't overturn the rule above.
 - **Beside it:** the difference without search (blocks 0–31, 8,192 races), Tetris rate, topping out and NES score. A run that locks up with every board full is reported as a failure of the recipe. Four seeds, and none are added.
 
+## Where does rows only top out? (fixed 23 December, 14:50 UTC, before training)
+
+The [four rows-only networks](RECIPE.md#rows-only-at-full-length) gained 0.097 ± 0.010 Tetrises a race with search from 27,800 to 52,800 updates. The same four carry on from their saved states, nothing changed.
+
+- **Marks:** 79,200 updates (1.5 times 52,800) for the shape of the curve, and 105,600 (twice) for the rule. The network scored is the 1,000-update average.
+- **The learning rate stays at .0005 the whole way.** It was constant from the start, with no schedule that ends at 52,800, so a plateau wouldn't be a schedule running out. It could still be this rate's own ceiling: a lower rate late on might go further, and this doesn't test that.
+- **Races with search:** as before, 340 pieces, blocks 0–7, 2,048 a network, once, luck out with taught seed 1 as the judge, the spread between the four seeds as the error, against the same seeds at 52,800. Price .00048 as theirs, if timing on block 60 puts each new set within 5% of their time a move. Otherwise a price is set from timing before any score is seen.
+- **Topped out** means that 105,600 less 52,800 is below +0.05, about half of what the last doubling gave, and that adding twice its error still leaves it below +0.05. **Still climbing** means at least +0.05 and more than twice its error above zero. Anything else is unresolved. The gain without search (blocks 0–31, 8,192 races) and the 79,200 mark are given beside it and decide nothing.
+- **The gap to the best player:** one comparison, the four at 105,600 against `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` on the same races. The best player keeps its own settings: price .00028 with Tetris-only 1's pruner and table. The four use the same pruner and table, at one price that takes the same time a move by the clock within 5%, set side by side on block 60 before any score. So only the networks differ. It describes the gap and decides nothing.
+- A run that collapses is reported as it is. No seeds are added.
+
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
 
 The four-network teacher missed the [rule set for it](#is-the-four-network-teacher-better-with-search-fixed-23-december-0300-utc-before-any-race) with search. But the 5x teachers were also level under search, and their students set the record. So this tries it, against simply training for longer.

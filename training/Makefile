@@ -131,6 +131,18 @@ test-ten: $(BUILD)/table10.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DRACE_H=100 -DPLAY_H=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DTEN=1 tests/ten.c -lm -o $(BUILD)/test-ten
 	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-ten
 
+# Players for n or more Tetrises in 100 pieces (src/goals.c), with even odds and with the last piece a known I.
+GOALS = $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=100 -DCLOCK=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DSPREAD=1 -DTETRIS_ONLY=1
+.PHONY: goals test-goals
+goals: | $(BUILD)
+	$(CC) $(GOALS) -DKNOWNI=0 src/goals.c -lm -o $(BUILD)/goals-even
+	$(CC) $(GOALS) -DKNOWNI=1 src/goals.c -lm -o $(BUILD)/goals-known
+test-goals: $(BUILD)/table10.bin
+	$(CC) $(GOALS) -DKNOWNI=0 tests/goals.c -lm -o $(BUILD)/test-goals-even
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-goals-even
+	$(CC) $(GOALS) -DKNOWNI=1 tests/goals.c -lm -o $(BUILD)/test-goals-known
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-goals-known
+
 clean:
 	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-planned $(BUILD)/test-depths-generator
 

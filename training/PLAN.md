@@ -394,3 +394,14 @@ How many Tetrises does the [confirmed player](#record-attempt-at-340-pieces-fixe
 4. **Then two fixes, raced apart** on blocks 16–31 with the luck out, at equal time over the race: values corrected for the last pieces, and a lower search price near the end paid for by a higher one before it.
 
 **Done: about 0.04 Tetrises, so no fix was tried.** The estimate named in step 3 turned out to be faulty and was replaced ([results](RESULTS.md#what-the-best-player-loses-in-the-last-30-pieces)).
+
+## Players for n or more Tetrises (fixed 23 December, 07:56 UTC, before any rate of a finished network)
+
+Andrew wants players that go for n or more Tetrises out of 10 in 100 pieces, for every n: with even odds, with a known last I, and with the kinder ending (while ten is still possible, three pieces that can't lead to it aren't dealt third from last, and none of those second from last).
+
+- **One network, ten outputs** ([`src/goals.c`](src/goals.c)): the chance of at least k more Tetrises, each for a player who goes for exactly that. Every decision teaches all ten. Two runs for even odds and two for the known last I, from the [100-piece networks](models/hundred), 12,000 updates each, one of each pair with a trace of .5 and one with .875.
+- **Picking:** for each game, one network from its two runs and three averages, on 4,000 games a goal, seeds 5,000,000 on. It's the one with the best mean over n = 5 to 10 of its rate over the ordinary player's. A goal isn't given its own network.
+- **Measured on fresh games,** seeds 6,000,000 on: 20,000 a goal without search and 4,000 with (best four landings, one piece further). For ten, 400,000 and 40,000, each game counted by its exact chance once that's known. Beside each, on the same deals, the ordinary 100-piece player's share of games with n or more.
+- **Are its chances right?** Its claim with 100, 90, ... 10 pieces to come against what then happened, in bands of the claim, for each goal.
+- **The kinder ending** is played, not only calculated. For n of 9 or fewer, is it also kinder to a player who doesn't mean to make ten?
+- **Restarts:** pieces played per n-or-better, counting games given up, without restarts, restarting once the goal is impossible, and by the best rule on the player's own chance. The rule is worked out on one set of games and measured on another.

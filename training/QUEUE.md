@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 14:21. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 14:25. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -21,7 +21,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo5 | **40% rate, long lives:** two pieces ahead on risky boards gives 1.73 times the Tetrises a life (1.2 to 2.5) on one dial. Now a wider one-ahead search at the same time a move, then the second dial | Direct play of 500M pieces, if the gain holds at 1.5 or more | about 14:15, then 16:00 |
 | Turbo8 | **340:** labelling with playouts the moves where the new record network and its near-equals disagree, tested on the same set as Turbo3 | Fit on those labels and race it | about 17:45, read together with Turbo3's |
 | Turbo9 | How kind a deal is, for n or more Tetrises at every n below ten; started 14:19. Done: with search, the player's chance of a ten on a deal is 1.57 times the one without, slightly less on the kindest deals | The same with Turbo12's new pair | time to come |
-| Turbo10 | **10,000 pieces:** the high-rate dial with its own pruner and best 3 two pieces ahead makes 678 against 656 for the record player on development races, +15.1 ± 1.6 with luck out. Waiting for the larger dial, so one confirmation covers the best | Confirmation on reserved races | about 15:00 |
+| Turbo10 | **10,000 pieces:** the larger dial (675) and the smaller one with its own pruner and best 3 two pieces ahead (678) are level, the larger taking twice the time. It now gets its own pruner and the same search, and 160 pairs decide which one to confirm | Confirmation on reserved races | about 16:15 |
 | Turbo11 | **340:** the first look at repeating the playout step from the new record network, half the labels on close calls. Teaching from networks of our own strength is closed: +0.016 ± 0.013 | The full step, if it pays | about 17:30 |
 | Turbo12 | **Item 33, step 1 of the forecast** ([PLAN.md](PLAN.md), point 11): teaching the network ten, then honest chances and the final test. One network if goals 5 to 9 stay within about a point of even counting, otherwise two | Step 2, the network weakened by skill | one or two known about 14:45; written up about 17:15 |
 | Turbo13 | **With Turbo12 on step 1:** the winning recipe trained on to 48,000 updates, and another from scratch. Step 2's trainer is built and tested | Step 2's training, 7 to 9 hours once step 1 is finished; then a player's level and the predictions | about 16:00; from scratch about 20:00 |

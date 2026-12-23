@@ -3428,6 +3428,35 @@ At equal time, between settings on the logarithm of time:
 
 ### Second generation at 13,342 weights: does a better network to copy carry through?
 
+**Yes, by the rule set beforehand. Copies of either better network make about 0.25 to 0.3 more Tetrises than the first copies, 21.5 against 21.2, and the best makes 21.7.** Which of the two is better to copy isn't settled. 340 pieces, where the maximum is 34, no search, blocks 0–31, 8,192 races a network.
+
+| Copy of | Network | The copy itself | After self-play | Luck out | NES score, % | Topped out |
+|---|---|---:|---:|---:|---:|---:|
+| 54,000-update network, first generation | copy 1 | 20.41 | 21.25 | 21.27 | 67.2 | 23% |
+| | copy 2 | 20.50 | 21.16 | 21.20 | 67.0 | 26% |
+| Taught seed 1 | [copy 1](results/size/xs2-taught-1-20000.bin) | 20.48 | 21.47 | 21.40 | 67.7 | 26% |
+| | [copy 4](results/size/xs2-taught-4-20000.bin) | 20.74 | 21.57 | 21.58 | 68.0 | 26% |
+| Tetris-only 1 | [copy 1](results/size/xs2-tetris-1-20000.bin) | 21.02 | 21.39 | 21.35 | 67.6 | 25% |
+| | **[copy 4](results/size/xs2-tetris-4-20000.bin)** | 21.22 | 21.64 | **21.71** | 68.2 | 28% |
+
+Race luck is ± 0.05 plain and ± 0.02 with luck out. The rule uses luck out:
+
+| Pair | Against | Difference | Each beats both? | Verdict |
+|---|---|---:|---|---|
+| Copies of taught seed 1 | first generation | +0.25 ± 0.02 | yes | carries through |
+| Copies of Tetris-only 1 | first generation | +0.29 ± 0.02 | yes | carries through |
+| Copies of Tetris-only 1 | copies of taught seed 1 | +0.05 ± 0.02 | no | not told apart |
+
+- **Part of the gain is probably from choosing.** The new pairs are the best two of four, the first pair was the only two. Before self-play all four copies of taught seed 1 average 20.5, level with the first two, so that pair's gain rests on self-play from the chosen two. All four copies of Tetris-only 1 average 20.9, ahead by 0.4.
+- **Copying Tetris-only 1 gives a head start, not clearly a better finish.** Its copies already count only Tetrises, and gain 0.4 from self-play, where the copies of taught seed 1 gain 0.8 to 1.0.
+- **The ± leaves out the difference between copies,** which is 0.2 to 0.4 within each new pair. With two a side, a difference of 0.05 says nothing.
+- **Two steps of the same recipe, 20.1 to 21.7:** this size from random weights makes [19.9 to 20.1](#13342-weights-from-a-copy-of-a-stronger-network). The best copy is 0.8 behind the network it imitates, which makes 22.4 on the same races with four times the weights.
+- All four keep a right well.
+
+[Summary with all eight copies](results/size/second-generation.csv), [every race](results/size/second-generation-races.csv.gz).
+
+<details><summary>The rule as written beforehand</summary>
+
 **Rule, written at 05:26 UTC on 23 December, before any of these networks existed.** The first copies imitate the 54,000-update network (21.8 Tetrises without search) and reach 21.2. Two better networks are now copied: [taught seed 1](models/taught/five-pair-1-24000-avg3000.bin), paid for NES score, and [Tetris-only 1](models/taught/tetris-only-1-24000-avg3000.bin), trained on from it for Tetrises only.
 
 - **Making them:** four copies of each, 80,000 steps on 1.28 million decisions as before. Tetris-only 1's copies count only Tetrises from the start. The four are raced on blocks 6000–6015, used for nothing else, and the best two of each play themselves for 20,000 updates at .0001, paid for Tetrises only, with an average over 1,000 updates.
@@ -3437,6 +3466,8 @@ At equal time, between settings on the logarithm of time:
 - **Choosing two of four favours the new ones,** because the first two were the only two made. So all eight are also compared before self-play with the first two, unchosen.
 - **After that:** the equal-time curve from 20 to 100 µs a move for the copy with the most Tetrises, against the better of the two large networks at each time.
 
+</details>
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)
@@ -3445,7 +3476,7 @@ The best known player at each size, at 340 pieces without search, in Tetrises, o
 
 - **From random weights, more weights help, but less and less at the top:** 17.5 Tetrises at 1,473 weights, 19.0 at 4,178, 20.1 at 13,342, 21.4 at 51,898 and 21.7 at 287,170. Per doubling of weights that is about 1.0, 0.6, 0.7 and 0.1. The three largest are undertrained, so the flat end isn't a ceiling yet.
 - **The best without search is a 51,898-weight network [taught by the two largest](#taught-by-the-two-5x-networks): 22.1 Tetrises.** That is 0.4 more than its teachers and 0.6 more than the same size from random weights. The better of the two random-weight seeds makes 21.8, so part of that second gap is seeds.
-- **Copying helps at 13,342 weights.** There [it is worth about 1.1 Tetrises](#13342-weights-from-a-copy-of-a-stronger-network), and brings that size level with the 51,898 from random weights: 21.2 against 21.4. At [4,161](#4000-weights-from-a-copy-of-a-stronger-network) it showed no gain on average, over one good copy and one bad.
+- **Copying helps at 13,342 weights.** There [it is worth about 1.1 Tetrises](#13342-weights-from-a-copy-of-a-stronger-network), and [copies of better networks](#second-generation-at-13342-weights-does-a-better-network-to-copy-carry-through) bring that size level with the 51,898 from random weights: 21.5 over four copies against 21.4. At [4,161](#4000-weights-from-a-copy-of-a-stronger-network) it showed no gain on average, over one good copy and one bad.
 - **The dip at 115,670 is probably training, not size.** That size had 7,200 updates, against 54,000 for the 51,898 and 26,800 for the 287,170. It and the 13,342 also finish with a falling rate instead of a running average, which scored 0.3 to 1.0 points of NES score better in the direct comparisons at other sizes.
 - The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses. The 3,969-weight copy has no Tetris count, so it's in the data but not on the chart.
 - Shape changes along the line too: bands at 1,473 weights, rows and columns from 4,178 up. Race sets, seeds and recipes differ between points, so gaps under about 0.3 Tetrises mean little.

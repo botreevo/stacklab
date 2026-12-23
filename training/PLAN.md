@@ -1209,6 +1209,18 @@ The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and i
 - **Then the same rules as in step 1:** over 2 standard errors behind LP stops, the best two of the rest (H14 counts as one of them) play blocks 4–7, and the best over all 2,048, if ahead of LP, is checked on blocks 8–23 at equal time.
 - That's seven arms in all on blocks 0–3, so the best one's lead there will flatter it. Only blocks 8–23 count.
 
+## The larger dial alone at 1,000 pieces (fixed 23 December, 19:50 UTC, before any scored race)
+
+The [larger dial](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-pieces) is the best at 10,000 pieces. Is it at 1,000? The coordinator asked for three arms: the dial alone, and the dial until 340 or 600 pieces are left with the 340 record's network (LP) after that. **The last two have been played.** The dial in D340 and D600 [above](#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race) was this one, with its own pruner, and they lost by 0.61 ± 0.15 and 0.33 ± 0.16. So only the dial alone is left.
+
+- **The dial:** `models/tetris-s24-36-24-96-high-dial-1.bin`, `models/pruner/larger-high-dial-1.net` at `PRUNE=99,.8`, its best 6 landings two ahead with 1 reply, every move, each life priced at the pieces left times `results/dial/rate-table-larger-high-1.csv`.
+- **The baseline:** LP's stored races at .00037 ([`races-step1.csv.gz`](results/longer-1000/races-step1.csv.gz)). Four of them replayed here came out the same, luck included.
+- **Time:** the dial takes 1.04 times LP's on 48 races each of block 60, taking turns, scores not looked at. Best 5 would take 0.85 ([times](results/larger-1000/timing.csv)).
+- **Races:** 1,024 on blocks 0–3, paired, luck out by taught seed 1. The error should be about ±0.15.
+- **Rule:** more than 2 standard errors behind LP and it stops. Otherwise it plays blocks 4–7, then, if ahead over all 2,048, blocks 8–23. A record attempt is proposed only if it leads Tetris-only 1 there by at least 0.25 and LP by more than 2 standard errors.
+- **My guess: it loses,** by more than D340, because the more pieces that dial played the more it lost.
+- Plain difference, NES score, Tetris rate and topping out are given beside it. No partial results are read. No reserved blocks.
+
 ## Handicapped games, first round (fixed 23 December, 16:20 UTC, before any scored game)
 
 How large a handicap makes the player that aims to win and the same network aiming for Tetrises an even match? And does aiming to win gain more or less as the handicap grows?

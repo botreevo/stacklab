@@ -535,7 +535,7 @@ Andrew wants players that go for n or more Tetrises out of 10 in 100 pieces, for
 - **Are its chances right?** Its claim with 100, 90, ... 10 pieces to come against what then happened, in bands of the claim, for each goal.
 - **The kinder ending** is played, not only calculated. For n of 9 or fewer, is it also kinder to a player who doesn't mean to make ten?
 - **Restarts:** pieces played per n-or-better, counting games given up, without restarts, restarting once the goal is impossible, and by the best rule on the player's own chance. The rule is worked out on one set of games and measured on another.
-- **Finished means** (fixed 10:16 UTC, before any second-round network was played; the known last I with the kinder ending, no search). On fresh games, 40,000 a goal:
+- **Finished means** (fixed 10:16 UTC, before any second-round network was played; the known last I with the kinder ending, no search). On fresh games, 50,000 a goal and 200,000 at 1 and 2 (40,000 until 12:12 UTC; raised so that the error is under 0.3 at every goal):
   - Goals 1 to 9: at least the ordinary player's share on the same deals. The difference may not be under 0 by more than twice its error, and that error is to be 0.3 points or less.
   - Ten: 0.039% or more by exact chance on 400,000 games, nine tenths of the separate ten player's, or a tested reason why one network can't.
   - Honest: for each goal, with 100, 90, ... 10 pieces to come, the mean claim is within 2 points of what happens. In every tenth of the claims with 1,000 boards or more it's within 3 points. Twice the error is allowed on top. For ten the claim before the first piece is within a third of the real chance.

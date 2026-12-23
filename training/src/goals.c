@@ -17,6 +17,7 @@
        come the Tetrises made and the chance of each final count or more, 1 to 10, each for a player who goes for it from there.
        HIDDEN=file plays on as BOARDS does and adds one board in five: uint32 game, uint8 left, made, goal, lost (the goal
        can't be reached any more), final count, how many outputs are the network's to say, 2 spare, then the D sums the outputs are taken from. For tools/ending_head.py.
+       With STOP=1 games end once they're decided, and the final count is the one then.
      goals ask MODEL                            for boards on stdin (left, then 20 rows of 3 hex digits), the ten chances
    QUIT=n:PRICE in the environment, for init, training and play: a game may be given up for a new one, and only goal n matters. An output is
    then the chance less PRICE for every piece still played, or 0 if giving up is better. TRACK holds that value instead of the chance.
@@ -242,7 +243,7 @@ static int playGames(int argc,char **argv){
  FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
  FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"r"):0;char line[200];assert(!getenv("DEALS")||deals);if(deals)for(int i=0;i<first;i++)assert(fgets(line,sizeof line,deals));
  FILE *hidden=getenv("HIDDEN")?fopen(getenv("HIDDEN"),"wb"):0;typedef struct {uint32_t game;uint8_t left,made,goal,over,final,open,spare[2];float h[D];} Hidden;
- int show=getenv("SHOW")&&atoi(getenv("SHOW")),on=boards||show||hidden;assert(!track||!on);
+ int show=getenv("SHOW")&&atoi(getenv("SHOW")),on=boards||show||(hidden&&!getenv("STOP"));assert(!track||!on);
  printf("game,goal,made,won,exact");for(int h=CAP;h>0;h-=10)printf(",at%d",h);if(show){printf(",dealt,final,topped,made10");for(int k=1;k<=K;k++)printf(",p%d",k);}putchar('\n');
  for(int g=first;g<first+count;g++){
   if(deals)assert(fgets(line,sizeof line,deals)&&strspn(line,"IOJLSZT")>=CAP-3);

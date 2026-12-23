@@ -91,6 +91,7 @@ test: all
 	$(BUILD)/test-told models/tetris-s8-12-8-32-300000-1.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/forecast.c -lm -o $(BUILD)/test-forecast
 	$(BUILD)/test-forecast
+	if command -v node > /dev/null; then node tests/luck.js; fi
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DDIAL=64 tests/dial.c -lm -o $(BUILD)/test-dial
 	$(BUILD)/test-dial models/tetris-rc-mean-bank16-500000-1.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DDIAL=64 -DTETRIS_ONLY=1 -DCLOCKED=500 -DREBORN=1 -DDISCOUNT=.997 '-DDIAL_LOW=1200*3.' '-DDIAL_HIGH=1200*6e4' tests/clock.c -lm -o $(BUILD)/test-clock

@@ -1,0 +1,15 @@
+// browser/luck.js against the C, on the boards of a file from tools/luckpack.py compare, or against its worked examples: node tests/luck.js [FILE]
+const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../browser'), bytes = fs.readFileSync(path.join(dir, 'luck.bin'));
+let t = process.hrtime.bigint(); const ms = () => { const n = process.hrtime.bigint(), d = Number(n - t) / 1e6; t = n; return d; };
+const luck = require(path.join(dir, 'luck.js'))(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length)), setUp = ms();
+const all = JSON.parse(fs.readFileSync(process.argv[2] || path.join(dir, 'examples.json'))), far = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+let after = [], now = [], odds = [], sums = 0, worst; const cells = e => typeof e.board === 'string' ? [...e.board].map(Number) : e.board;
+for (const e of all) {
+  const s = { board: cells(e), left: e.left, tetrises: e.tetrises }, o = luck.odds(s, e.z);
+  if (e.after) after.push(far(luck.after(s, 4.5).flat(), e.after.flat())); if (e.now) now.push(far(luck.now(s, 4.5), e.now));
+  odds.push(far(o, e.odds)); sums = Math.max(sums, Math.abs(o.reduce((a, b) => a + b) - 1));
+}
+const top = a => a.length ? Math.max(...a).toExponential(1) : '-';
+ms(); const N = 500, slow = []; for (let i = 0; i < N; i++) { const e = all[i % all.length], s = { board: cells(e), left: Math.max(4, e.left), tetrises: e.tetrises }; ms(); luck.odds(s, 1); slow.push(ms()); } slow.sort((a, b) => a - b);
+console.log(`${all.length} boards. Largest difference in the chances now ${top(now)}, after a piece ${top(after)} (over .0001 on ${after.filter(v => v > 1e-4).length}), in the odds ${top(odds)}; odds add up to 1 within ${sums.toExponential(1)}\nset up in ${setUp.toFixed(0)} ms, then a call takes ${slow[N / 2].toFixed(1)} ms, at most ${slow[N - 1].toFixed(1)}`);
+if (Math.max(...odds, ...now, ...after) > 1e-4 || sums > 1e-12) process.exit(1);

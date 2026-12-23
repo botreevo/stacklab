@@ -51,8 +51,8 @@ def byKeep(keep, rich):
     return rule
 def rate(got, end): # per 1,000 pieces, and its error
     r = got.sum() / end.sum(); return 1000 * r, 1000 * np.std(got - r * end) * len(end) ** .5 / end.sum()
-def paths(name): # 102 float32 a game: the chance with 100, 99, ... 1 pieces to come, before the piece is seen, -1 once decided; pieces played until then; hit or not
-    a = np.fromfile(name, '<f4').reshape(-1, 102); p = np.concatenate([a[:, :100], np.zeros((len(a), 1), 'f4')], 1); assert a[:, 100].min() >= 1 and a[:, 100].max() <= 100; return np.maximum(p, 0), a[:, 100].astype(int), a[:, 101] > .5, np.zeros_like(p)
+def paths(name): # 102 float32 a game: the chance with 100, 99, ... 1 pieces to come, before the piece is seen, -1 once decided; pieces played until then; hit or not, or the chance of one if that is known exactly by then (the pieces it still takes count too, on average)
+    a = np.fromfile(name, '<f4').reshape(-1, 102); p = np.concatenate([a[:, :100], np.zeros((len(a), 1), 'f4')], 1); assert a[:, 100].min() >= 1 and a[:, 100].max() <= 100; return np.maximum(p, 0), a[:, 100].astype(int), a[:, 101], np.zeros_like(p)
 def report(name, TA, TB, rich):
     r, keep = solve(TA); start = float(np.median(TA[0][:, 0])); rows = []
     flat = max(np.geomspace(.2, 5, 60), key=lambda m: rate(*play(TA, lambda i, q, h: q >= m * start * (100 - i) / 100))[0])

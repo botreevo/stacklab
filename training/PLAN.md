@@ -1094,6 +1094,8 @@ The best 340 player, but at each close call it plays its best landings out while
 - **Cost:** about 55 and 155 core-seconds a race, 30 core-hours in all. [`tools/playrace.sh`](tools/playrace.sh), 4 races a file, resumable; [`tools/playrace.py`](tools/playrace.py) prints nothing until a setting's races are all there.
 - **Expected:** +0.2 and +0.3. The labels' gaps and errors would give up to 0.44 and 0.57, but they come from a cheaper player's races, and rivals were added up as if independent.
 
+**Done, read at 21:01 UTC (the cheap setting at 20:35): no clear answer.** Luck out, +0.117 ± 0.051 with 64 playouts a landing and +0.230 ± 0.055 with 256, which is ahead of 64 by 0.114 ± 0.053 ([results](RESULTS.md#playing-close-calls-out-while-it-plays)). As the rule says, more races on blocks 2–3 are proposed to the coordinator.
+
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
 How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.

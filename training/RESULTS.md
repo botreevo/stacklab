@@ -2574,6 +2574,26 @@ The best player's network, C, made new labels from its own races, with equal com
 
 [Every race](results/again-changes.csv.gz) · made by [`again_labels.sh`](tools/again_labels.sh), [`disagree_labels.sh`](tools/disagree_labels.sh), [`again_fit.sh`](tools/again_fit.sh) and [`again_test.sh`](tools/again_test.sh), read once by [`again_read.py`](tools/again_read.py)
 
+### Playing close calls out while it plays
+
+**A player that plays its close calls out before choosing gains 0.23 ± 0.06 Tetrises a race. That falls between the plan's two answers, so it doesn't settle whether better judgement is worth chasing.** The [rule](PLAN.md#how-many-tetrises-are-left-to-win-by-judging-moves-better-fixed-23-december-1743-utc-before-any-of-its-test-races) wanted 0.3 for yes and 0.15 for no.
+
+The best 340 player, with nothing taught. Where rivals are within 35 points of its choice, it plays them all on for 10 pieces, the same pieces for each, and takes the best. 512 paired races on blocks 0–1.
+
+| Most playouts a landing | Tetrises, luck out | **Lead, luck out** | Lead, plain | NES score, % of max | Topped out | Average luck, points | Choices changed, a race | Core-seconds a race |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| None (the best player) | 24.32 ± 0.04 | | | 74.88 | 18.4% | −69 ± 180 | | about 0.6 |
+| 64 | 24.43 ± 0.04 | **+0.117 ± 0.051** | +0.18 ± 0.16 | 75.37 | 17.4% | +12 ± 183 | 14.7 | 78 |
+| 256 | 24.53 ± 0.04 | **+0.230 ± 0.055** | +0.40 ± 0.16 | 75.93 | 18.2% | +159 ± 165 | 15.7 | 168 |
+
+- **Probably still rising.** 256 playouts beat 64 by 0.114 ± 0.053, just past the two standard errors asked for. They change only one more choice a race, so the rest of the gain comes from choosing better among about the same number of changes.
+- **Both came out below the guesses,** +0.2 and +0.3. The better of two settings also flatters itself by about 0.02.
+- **Not a way to play.** It takes roughly 300 times as long as the ordinary player, and three times the ordinary search time buys about 0.12.
+- **A lower limit on perfect choices.** The player that plays on is weaker than the one it helps, and after 10 pieces it trusts the same network.
+- **Topping out** doesn't differ measurably: one point is five races.
+
+[Every race](results/playouts/races-playrace.csv.gz) · played by [`playrace.sh`](tools/playrace.sh), read by [`playrace.py`](tools/playrace.py)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

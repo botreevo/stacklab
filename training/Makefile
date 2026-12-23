@@ -146,7 +146,12 @@ test-goals: $(BUILD)/table10.bin
 	$(CC) $(GOALS) -DKNOWNI=1 tests/goals.c -lm -o $(BUILD)/test-goals-known
 	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-goals-known
 
-# The same for a player of any skill (src/skill.c).
+# What the kinder ending does to the chance of ten, on every board near the end. Takes seven minutes.
+.PHONY: test-kinder
+test-kinder: $(BUILD)/table10.bin
+	$(CC) $(GOALS) -DKNOWNI=1 tests/kinder.c -lm -o $(BUILD)/test-kinder
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-kinder
+# The same as goals for a player of any skill (src/skill.c).
 .PHONY: skill test-skill
 skill: | $(BUILD)
 	$(CC) $(GOALS) -DKNOWNI=1 -DBUDGETS=65 src/skill.c -lm -o $(BUILD)/skill

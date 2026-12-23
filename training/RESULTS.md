@@ -560,8 +560,24 @@ The win shares have luck out too.
 - **More time isn't the reason.** As a check added after seeing those times, the newest best player got 21% more time (price .00014) in the direct match. It won 50.1 ± 0.2% plain and 50.4 ± 0.4% with luck out. Aiming to win is still 1.7 ± 0.4 points above that.
 - **It gains about the same from any lead** on these uneven starts, luck out: +2.6 ± 0.8 two or more Tetrises behind, +2.0 ± 0.8 within one, +2.1 ± 0.9 two or more ahead. The smaller gain when ahead in the first test didn't repeat.
 - **It still wins with fewer Tetrises:** 24.07 a game from empty against 24.57, topping out in 29% of games, not 23%.
-- **Its forecast is of the older best player's games,** in the direct match too. One made from the newest player's own games might do better. Not tried.
+- **Its forecast is of the older best player's games,** in the direct match too. One made from the newest player's own games [did no better](#refitting-its-forecasts-to-the-newest-best-player-no-gain).
 - [Every game](results/win/playing-to-win-newest-search.csv.gz).
+
+### Refitting its forecasts to the newest best player: no gain
+
+**The player that aims to win leans on two older measurements, and redoing them for the newest best player doesn't help.** Development starts: 1,000 uneven, both seats, against the newest best player itself, price .0021, which takes about equal time here (2.62 ms a move against 2.55). Gains are against the version as it was, which wins 51.3 ± 0.7% with luck out:
+
+| change | gain, luck out | gain, plain |
+|---|---:|---:|
+| the rival's forecast fitted to 6,400 of the newest player's own games | −0.5 ± 0.5 | +0.6 ± 0.5 |
+| its own misses measured on its games with search, not without | 0.0 ± 0.4 | −0.1 ± 0.5 |
+| the same, with the average miss added to its forecasts | −1.2 ± 0.7 | −0.5 ± 0.8 |
+
+- **The old forecast was already nearly right.** On 800 held-out games of the newest player its average error (CRPS) is 1.068 Tetrises, against 1.058 for the new one. Knowing only the lines left and the height gives 1.383. Fitting for 1.5 minutes instead of 0.6 overfits, 1.084.
+- **Correcting a real bias didn't help either.** With search the player makes 24.4 Tetrises from empty and without it 22.2, and its forecasts are of play without search. Yet adding the difference looks worse, if anything.
+- So nothing here went to a fresh test, and the version confirmed above stands. [Every game](results/win/playing-to-win-refits.csv.gz).
+
+**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two and a quarter hours on four cores. The rival's forecast can stay as it is.
 
 ## Playing only to survive
 
@@ -1691,6 +1707,24 @@ The [confirmed player](#a-new-record-in-tetrises) played 560 races. At 1,541 pos
 
 [Every rival](results/endings-340.csv), [`src/headroom.c`](src/headroom.c) with `LAST=30 STEP=10 DEEP`, [`tools/endings.py`](tools/endings.py), [`tools/headroom_limits.py`](tools/headroom_limits.py) for the earlier study.
 
+### Counting errors in chances evenly
+
+The first two rounds of the network for n or more divided each error in a chance p by p(1-p), so that rare goals would count as much as likely ones. That was a mistake for goals 5 to 9. With plain cross-entropy, where an error counts the same whether the goal is likely or not, the same training makes every one of them more often and claims much closer to what happens at 7 and 8. Four trainings went on from the same state for 12,000 updates at the same rates as the second round. Known last I, no search, 10,000 games a goal on the same deals, share of games that make the goal:
+
+| Goal | Ordinary player | Second round, same updates | Errors counted evenly | Gain on the second round | Its claim at the first piece |
+|---|---:|---:|---:|---:|---:|
+| 5 or more | 90.7% | 92.7% | **94.0%** | +1.4 ± 0.3 | 95.8% |
+| 6 or more | 81.7% | 82.8% | **85.8%** | +3.0 ± 0.4 | 87.8% |
+| 7 or more | 64.3% | 64.2% | **69.0%** | +4.8 ± 0.6 | 69.7% |
+| 8 or more | 35.8% | 39.8% | **44.0%** | +4.2 ± 0.6 | 43.9% |
+| 9 or more | 7.9% | 14.4% | **17.2%** | +2.8 ± 0.5 | 15.7% |
+
+Of the others, training for 7 alone gains 2.8 ± 0.6 points at 7, and for 6 to 8 alone 0.3, 2.5 and 1.6. So sharing one network among ten goals has a cost, but the weights cost more. Counting the game's own goal nine times loses 1.2 to 2.1 points at each of 6, 7 and 8.
+
+**It's much worse at ten.** Over 200,000 games by exact chance it makes ten in 0.0056% ± 0.0003, against 0.0224% ± 0.0012 for the second round at the same updates. Its claim at the first piece is 0.33%, about 60 times too high. The chance of ten is so small that evenly counted errors hardly teach it. So ten needs the old weights, its own teacher or its own player. At goals 1 to 4 nothing is lost: 99.9%, 99.8%, 99.3% and 98.0%, against 99.9%, 99.8%, 99.2% and 97.3%.
+
+That's one seed. Turbo12 finds the same lead over the ordinary player on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
+
 ### Boards in trouble aren't misjudged
 
 **Early deaths are nearly all bad luck or fair risks by the time the board is in trouble. Searching 10 or 100 times harder there gains 0.001 ± 0.002 Tetrises a race, and the network doesn't overrate such boards when it plays with search.** So training on more of them isn't worth trying for this reason, and [the plan](PLAN.md) stops here.
@@ -2409,6 +2443,28 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - The [longer-trained dials](PLAN.md#the-longer-trained-dials-at-1000-pieces-fixed-23-december-0630-utc-before-any-scored-race) were about one Tetris behind it on 1,024 development races, so they weren't entered.
 
 [Every race and its luck](results/confirmation-1000-tetris-only)
+
+### Teaching from playouts helps at 1,000 pieces too
+
+**The two [playout-taught networks](#teaching-the-network-what-happens-3-to-30-pieces-later) make 0.27 ± 0.08 more Tetrises a race than Tetris-only 1 on average, with the same search and equal network evaluations.** Plain it's +0.32 ± 0.17. At 340 pieces they led by 0.074 ± 0.016, which in proportion would be 0.22 here. The [plan](PLAN.md#the-playout-taught-networks-at-1000-pieces-fixed-23-december-0940-utc-before-their-340-piece-result-was-seen-and-before-any-race-here) was fixed first: 4,096 races each on blocks 232–247, which nothing had used.
+
+| 1,000 pieces, 4,096 paired races | Tetris-only 1 | Playouts, seed 1 | Playouts, seed 2 | Mean lead |
+|---|---:|---:|---:|---:|
+| **Tetrises, luck out** (the test) | 71.49 ± 0.06 | 71.72 ± 0.07 | 71.78 ± 0.06 | **+0.27 ± 0.08** |
+| Lead of each seed, luck out | | +0.24 ± 0.09 | +0.30 ± 0.09 | |
+| Tetrises, plain | 71.55 ± 0.15 | 71.72 ± 0.16 | 72.01 ± 0.15 | +0.32 ± 0.17 |
+| Tetris rate | 74.33% | 74.75% | 74.75% | +0.42 ± 0.07 points |
+| NES score, % of max, plain | 75.42 | 75.52 | 75.83 | +0.25 ± 0.18 |
+| Topped out | 16.5% | 21.3% | 20.1% | +4.2 ± 0.7 points |
+| with more than 20 pieces left | 5.2% | 6.0% | 5.5% | |
+| Average luck, points | +58 ± 124 | −2 ± 132 | +220 ± 125 | |
+| Network evaluations a move | 797 | 790 | 794 | |
+
+- **They top out more, and it doesn't cost them the lead.** Most of the extra comes in the last 20 pieces.
+- **Limit:** two fits of one recipe, from one starting network, with that network's pruner and table. The ± is race luck only.
+- **Not a record.** The [record](#1000-pieces-confirmed) stands until one of these is confirmed on unused blocks by a plan of its own.
+
+[Every race and its luck](results/playout-1000), compared by [`tools/luckmean.py`](tools/luckmean.py).
 
 ### The previous best, confirmed 22 December
 

@@ -2359,7 +2359,7 @@ The best player's network, C, made new labels from its own races, with equal com
 | Disagreement: other good networks choose another landing | 31,829 | 11.4 | −0.056 ± 0.005 | **−0.043 ± 0.008** | −0.042, −0.043 |
 
 - **The first two are level with C or slightly behind,** and with each other (0.001 ± 0.010). The guesses beforehand were +0.02 and +0.03.
-- **Disagreement labels do harm.** They're behind the other two by three standard errors, and both seeds agree. A likely reason, not tested: few positions, each gone over about 11 times, with labels noisier than the gaps they should teach.
+- **Disagreement labels do harm.** They're behind the other two by three standard errors, and both seeds agree. Why isn't known. Two suspects, neither tested: labels noisier than the gaps they should teach, on few positions that each fit went over about 11 times, and choices spoiled where there were no labels.
 - **About as many labels as here gave Tetris-only 1 +0.070 ± 0.008 on [this kind of test](#where-less-error-goes-move-by-move).** So the gain was there to take once. Together with [four times the labels](#four-times-the-labels), it looks as if this network has learned most of what 10-piece playouts can teach it.
 - **What this doesn't show.** C had 781,118 positions and each fit only a fraction of that, without the old ones mixed in, so a fit may have lost some of what C had learned. A full set, or old and new labels together, wasn't tried. C also plays on and values the end, so the test leans towards C, and a gain that only the fit can see is missed. The small minus of the first two may be partly that.
 

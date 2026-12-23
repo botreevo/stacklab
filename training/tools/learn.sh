@@ -20,7 +20,7 @@ fi
 for n in 1 2 4 8; do echo "$n eighths: $(cut -d, -f1 $W/$n.txt | uniq | sort -u | wc -l) chunks, $(awk -F, '$5==0' $W/$n.txt | wc -l) positions"; done
 if [ ! -f $W/few.leaves ]; then awk -F, '$5==0{n++}n>200{exit}{print}' $W/1.txt > $W/few; $W/leaves $S < $W/few > $W/few.tmp; mv $W/few.tmp $W/few.leaves; fi # searchfit wants a set to print progress on; nothing is chosen by it
 for s in 1 2; do cp $S $W/same-$s.start; python3 tools/widen.py $S $W/wide-$s.start 48 32 64 $s; done
-fit(){ k=$1 n=$2 s=$3 o=$W/$1-$2-$3; [ -f $o.bin ] || { SQUARES=1 CHOICE=0 RATE=3e-4 HOLD=.01 LEVEL=.1 FREE=1 MARK=10 EVERY=99999 $W/fit-$k $s $((21303*n/8)) $W/$k-$s.start $o.tmp $W/$n.txt $W/few $W/$n.leaves $W/few.leaves > $o.log && mv $o.tmp $o.bin; }; }
+fit(){ k=$1 n=$2 s=$3 o=$W/$1-$2-$3; [ -f $o.bin ] || { SAVE=$o.state SQUARES=1 CHOICE=0 RATE=3e-4 HOLD=.01 LEVEL=.1 FREE=1 MARK=10 EVERY=99999 $W/fit-$k $s $((21303*n/8)) $W/$k-$s.start $o.tmp $W/$n.txt $W/few $W/$n.leaves $W/few.leaves >> $o.log && mv $o.tmp $o.bin && rm -f $o.state; }; }
 value(){ o=$W/big-$1; [ -f $o.csv ] || { $W/revalue-${3:-same} $2 < $BIG > $o.tmp && mv $o.tmp $o.csv; }; }; export -f fit value; export BIG=$(realpath $3)
 for s in 1 2; do for k in wide; do echo fit $k 8 $s; done; done > $W/jobs; for n in 4 2 1; do for s in 1 2; do for k in wide same; do echo fit $k $n $s; done; done; done >> $W/jobs
 xargs -P4 -L1 bash -c '$0 "$@"' < $W/jobs; sha1sum $W/*-[1248]-[12].bin

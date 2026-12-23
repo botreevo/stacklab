@@ -3040,7 +3040,32 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 ## 1,000 pieces, confirmed
 
-**The best player at 1,000 pieces makes 71.59 ± 0.14 Tetrises a race, 72% of the maximum. That is 0.89 ± 0.18 more than the previous best on the same pieces, in equal time a move, or 0.83 ± 0.08 more with luck taken out.** It is [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin), trained for Tetrises only, with the [better search](#better-search-with-the-same-network) at a price of .0003. The [plan](PLAN.md#record-attempt-at-1000-pieces-fixed-23-december-0603-utc-before-any-race-approved-by-the-coordinator-at-0553-on-condition-that-network-c-doesnt-overtake) was committed before the first race and run once on 23 December: 4,096 races from empty on blocks 138–153, which nothing had used.
+**The best player at 1,000 pieces makes 72.06 ± 0.13 Tetrises a race, 72% of the maximum. That is 0.33 ± 0.08 more than the previous best on the same pieces with luck taken out, the test fixed beforehand, in equal time a move.** Plain, the lead is 0.47 ± 0.17. It's the [340-piece record's network](#best-player-at-340-pieces-confirmed) with [a price on dying early](#fewer-early-deaths-at-1000-pieces), [`tetris-only-1-leaffit-then-playouts-1-dial-risk.bin`](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44` and a price of .0004. The [plan](PLAN.md#second-record-attempt-at-1000-pieces-fixed-23-december-2130-utc-before-any-race-approved-by-the-coordinator-at-2129) was committed before the first race and run once on 23 December, done at 23:10 UTC: 4,096 races from empty on blocks 138–153.
+
+| 1,000 pieces, 4,096 paired races | New best | Previous best, Tetris-only 1 | Difference | Beside it: no death price |
+|---|---:|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **71.98 ± 0.05** | 71.65 ± 0.06 | **+0.33 ± 0.08** | 71.84 ± 0.07 |
+| Tetrises, plain | 72.06 ± 0.13 | 71.59 ± 0.14 | +0.47 ± 0.17 | 71.96 ± 0.15 |
+| Tetris rate | 74.4% | 74.3% | | 74.7% |
+| NES score, % of max, plain | 75.95 ± 0.12 | 75.48 ± 0.14 | +0.47 ± 0.17 | 75.78 ± 0.15 |
+| Topped out | 20.0% | 16.5% | +3.5 ± 0.8 points | 20.8% |
+| with under 20 pieces left | 15.5% | 11.5% | | 15.3% |
+| with 20 to 340 left | 2.9% | 2.6% | | 3.2% |
+| with over 340 left | **1.6%** | 2.4% | −0.8 ± 0.3 points | 2.3% |
+| Average luck, points | +67 ± 115 | −57 ± 125 | | +119 ± 123 |
+
+- **It repeats what development races showed:** +0.37 ± 0.08 on blocks 8–23.
+- **This attempt was an exception.** The rule fixed earlier also asked for a clear lead over the same network without the death price, which it didn't have. The coordinator dropped that condition after seeing the result and before these races, because the best player is decided by the lead over the record alone.
+- **The death price itself still isn't proven.** Here it's worth +0.14 ± 0.08 with luck out and +0.09 ± 0.17 plain. That's 1.7 standard errors, much as before (+0.12 ± 0.09 on blocks 8–23). The fall in early deaths did repeat: 0.7 ± 0.3 points here, 0.9 ± 0.3 there.
+- **The player without it** leads the previous best by 0.19 ± 0.09 with luck out and 0.38 ± 0.18 plain. By the plan it couldn't become the record from this run.
+- **The blocks had been used once before,** to confirm the previous best, whose stored races from then are its side here. The new player wasn't trained, chosen or tried on them.
+- **Equal time:** 0.990 ± 0.015 of the previous best's a move, by 192 races each taking turns. It makes 790 network evaluations a move.
+
+[Every race and its luck](results/confirmation-1000-death-price/races.csv.gz)
+
+### The previous best at 1,000 pieces
+
+**The previous best makes 71.59 ± 0.14 Tetrises a race. That is 0.89 ± 0.18 more than the best before it on the same pieces, in equal time a move, or 0.83 ± 0.08 more with luck taken out.** It is [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin), trained for Tetrises only, with the [better search](#better-search-with-the-same-network) at a price of .0003. The [plan](PLAN.md#record-attempt-at-1000-pieces-fixed-23-december-0603-utc-before-any-race-approved-by-the-coordinator-at-0553-on-condition-that-network-c-doesnt-overtake) was committed before the first race and run once on 23 December: 4,096 races from empty on blocks 138–153, which nothing had used.
 
 | 1,000 pieces, 4,096 paired races | Tetris-only 1, better search | Previous best | Difference |
 |---|---:|---:|---:|
@@ -3060,7 +3085,9 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Every race and its luck](results/confirmation-1000-tetris-only)
 
-### Fewer early deaths at 1,000 pieces, not confirmed
+### Fewer early deaths at 1,000 pieces
+
+**Since then: this player is the [record at 1,000 pieces](#1000-pieces-confirmed),** by a later run approved as an exception. The rest is as written before it.
 
 **A death price with a corrected survival output leads the 1,000-piece record by 0.37 ± 0.08 Tetrises a race with luck out, in equal time, and cuts early deaths from 2.5% to 1.6%. But it isn't shown to beat the same network without the price: +0.12 ± 0.09.** Plain, the leads are +0.38 ± 0.17 and +0.27 ± 0.18. The [plan](PLAN.md#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race) asked for more than 2 standard errors on the second as well, so no record attempt is proposed.
 
@@ -3102,7 +3129,7 @@ On blocks 0–3 alone, the network alone died early in 2.3% of races. Two player
 
 ### The 340-piece record's network at 1,000 pieces, not confirmed
 
-**It leads the 1,000-piece record by 0.24 ± 0.09 Tetrises a race with luck out, in equal time. That's just short of the 0.25 fixed beforehand for a record attempt, so none is proposed.** Plain it's +0.11 ± 0.19, which shows nothing alone.
+**It leads the 1,000-piece record by 0.24 ± 0.09 Tetrises a race with luck out, in equal time. That's just short of the 0.25 fixed beforehand for a record attempt, so none is proposed.** ("The record" here is the [previous best](#the-previous-best-at-1000-pieces).) Plain it's +0.11 ± 0.19, which shows nothing alone.
 
 The network is [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin), chosen on [other blocks](#pricing-a-death-by-the-pieces-still-left). Both players use Tetris-only 1's pruner and table ([plan](PLAN.md#a-better-1000-piece-player-and-what-a-death-costs-beyond-the-plan-fixed-23-december-1411-utc-before-any-scored-race)).
 
@@ -3139,7 +3166,7 @@ The network is [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tet
 | 44 | 47.64 ± 0.39 | **−24.24 ± 0.40** | −24.23 ± 0.48 | 53.0% | 54.06 | 26.6% | 9.5% |
 
 - **It barely buys any safety.** At 22, early deaths fall by 0.6 ± 0.5 points, and races that survive make 2.1 fewer Tetrises. At 44 it dies early more than three times as often.
-- **The likely reason is the survival output, not the idea.** It learnt from play without search, which dies far more often, and later teaching changed the layers under it without training it. [Tested since:](#fewer-early-deaths-at-1000-pieces-not-confirmed) it is wrong, and with it corrected 44 no longer loses.
+- **The likely reason is the survival output, not the idea.** It learnt from play without search, which dies far more often, and later teaching changed the layers under it without training it. [Tested since:](#fewer-early-deaths-at-1000-pieces) it is wrong, and with it corrected 44 no longer loses.
 - **What there is to win stays about a Tetris a race:** early deaths cost 1.1 to 1.4.
 - Average luck was −21, −175, −277 and −13 points a race, each ± about 180. At 22, the extra term also changed evaluations a move from 828 to 770.
 - [`both-play15`](models/leaves/tetris-only-1-both-play15.bin), raced beside these without the term, made 71.77 ± 0.09 with luck out: −0.10 ± 0.12 against the 340-piece record's network. It tops out less, 16.3% against 20.5%. So the 340-piece record's network goes on to [step 2](#the-340-piece-records-network-at-1000-pieces-not-confirmed), against the 1,000-piece record on other blocks.
@@ -3164,13 +3191,13 @@ The network is [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tet
 
 - **They top out more, and it doesn't cost them the lead.** Most of the extra comes in the last 20 pieces.
 - **Limit:** two fits of one recipe, from one starting network, with that network's pruner and table. The ± is race luck only.
-- **Not a record.** The [record](#1000-pieces-confirmed) stands until one of these is confirmed on unused blocks by a plan of its own.
+- **Not a record.** The [record then](#the-previous-best-at-1000-pieces) stands until one of these is confirmed on unused blocks by a plan of its own.
 
 [Every race and its luck](results/playout-1000), compared by [`tools/luckmean.py`](tools/luckmean.py).
 
 ### The previous best, confirmed 22 December
 
-**The previous best player at 1,000 pieces makes 70.72 ± 0.14 Tetrises a race, 71% of the maximum. That is 1.13 ± 0.17 more than the student, the previous best, for about equal work a move.** It is the same network as the [best player at 340 pieces](#best-player-at-340-pieces-confirmed), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), searching up to three pieces ahead at a price of .0014. The plan was [committed before the first race](PLAN.md) and run once on 22 December: 4,096 races from empty, blocks 116–131, against the student's stored races with the same pieces.
+**The best before that at 1,000 pieces makes 70.72 ± 0.14 Tetrises a race, 71% of the maximum. That is 1.13 ± 0.17 more than the student, the previous best, for about equal work a move.** It is the same network as the [best player at 340 pieces](#best-player-at-340-pieces-confirmed), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), searching up to three pieces ahead at a price of .0014. The plan was [committed before the first race](PLAN.md) and run once on 22 December: 4,096 races from empty, blocks 116–131, against the student's stored races with the same pieces.
 
 | 1,000 pieces, 4,096 paired races | Taught by the 5x pair, .0014 | Student, .001 | Difference |
 |---|---:|---:|---:|
@@ -6325,3 +6352,17 @@ The proposed distillation loop remains untested. Keep A–D independent, teach f
 - [Realised excess](results/excess.csv) was seed-sensitive. Separating a TD mean for play from a realised excess curve gave a four-seed mean of 21,530. [Seed 1](legacy/split) scored 22,179 with TD and 22,212 playing by excess at zero. Its TD forecast from empty was 23,636, so bias remained. See [diagnostics](results/split.csv).
 - [Gradual win-head control](results/gradual.csv) beat 18k in 50.65% of games versus 80.45% for initial greedy play. Direct immediate control gave 37.53%. No convincing advantage.
 - [Rolling 70th-percentile training](results/p70.csv) should be graded by [held-out 70th percentile](results/percentiles.csv). The four goal players ranged from 21,500 to 25,500 versus 24,520 to 25,560 for the split-head TD controls. These are the 700th ordered scores in 1,000 games per player. One promising seed did not establish a repeatable advantage.
+
+## Networks for the TurboStack app
+
+**The network taught by the two 5x networks for NES points, `five-pair-1`, beats the app's dist5 at the app's own game by 798 ± 75 points a game, at the same search.** 4,000 fresh games, 130 lines each, the app's piece sequences; 30,300 against 29,503 points, 23.76 against 23.02 Tetrises, and it tops out in 8.5% of games against 14.4%. The files, what the app needs to run them and every figure for the app are in [app/README.md](app/README.md). [Every game](results/app/games.csv.gz), [program](src/appgame.c), [plan](PLAN.md#which-networks-should-the-turbostack-app-use-fixed-23-december-2250-utc-before-any-of-its-scores).
+
+What may matter to later research:
+
+- **The end in lines, not pieces, costs little if the network is told a likely number of pieces left, not the least possible.** Told the least, it was no better than dist5 and topped out in 22% of games. Counting 84 cells left over at the end was best of four. A network that takes lines left hasn't been tried.
+- **The record Tetris-only network makes level NES points** (+768 ± 80) but tops out in 34.1% of games. That was told 60 cells left over. Told 84, 23.8% on other games, for much the same points.
+- **The pruner does the same for a game that ends in lines:** 61 boards a move with it gain 504 ± 136 points over dist5, and 489 without it 627 ± 134 (games 1–1,000).
+- **A pruner only serves players whose well is on its own side.** dist5 keeps its well on the left. With our pruner two pieces ahead it fell about 2,000 points below its usual play; shown the board in a mirror, the pruner served it well.
+- **Its forecast is low early in a game (−1,203 at 101 to 130 lines left), since it plays better with search than it did in training.** A table of eight numbers by lines left brings every stage within 140 points on its own play. On dist5's boards it stays about 700 low in the last 40 lines.
+- **For 100 pieces ahead it is within 80 points on its own play, where Zen #38 is 1,541 low.** The part that isn't a constant is nearly all luck, for both.
+- **16-bit weights change nothing. 8-bit ones, a scale to each output, lose 313 ± 127 points** in the value network and nothing measurable in the pruner.

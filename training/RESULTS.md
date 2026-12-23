@@ -761,11 +761,30 @@ The win shares have luck out too.
 
 - **The new correction is no better than the old one:** 0.7 ± 0.5 points behind it on the same starts, luck out, and 0.9 ± 0.6 plain. That's too little to call it worse. The old one also gained 1.7 ± 0.7 on 1,000 development starts against this rival.
 - **But the old correction doesn't carry over without search.** From empty boards, 6,000 games each on the same pieces against the same network aiming for Tetrises, neither searching: the new correction wins 52.5 ± 0.6% and the old one 48.7 ± 0.6%, worse than not aiming to win at all. The new one is 3.8 ± 0.8 points better. (Checked after the test, 16:16 UTC, plain shares. [Every game](results/win/playing-to-win-corrections-no-search.csv.gz).)
-- **So train a correction for each new network,** an hour and a quarter of the script below, unless it's only for play with search from uneven starts. Search may hide a poor correction, or empty boards may show it up. The [first handicap round](PLAN.md#handicapped-games-first-round-fixed-23-december-1620-utc-before-any-scored-game) has both corrections on empty boards with search.
-- **Not tested here:** empty boards. The gain there was +3.0 ± 0.6 [with the player before](#aiming-to-win-with-the-newest-best-players-search).
+- **So a new network needs its own correction for play without search.** With search the old one has done as well on uneven starts and [from empty boards](#handicapped-games-first-round), and skipping the training saves an hour and a quarter of the script below. Both networks are from one line, so one from elsewhere may still need its own.
+- **Empty boards** weren't part of this test. The gain there was +3.0 ± 0.6 [with the player before](#aiming-to-win-with-the-newest-best-players-search), and only +0.9 ± 1.1 [with this one](#handicapped-games-first-round).
 - [Every game](results/win/playing-to-win-new-best-network.csv.gz). The new correction is `models/win/goal-tetris-leaffit-65.bin`.
 
-**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction should be trained](#playing-to-win-with-the-new-best-network).
+### Handicapped games, first round
+
+**A tiny handicap cancels playing to win. Two of the best 340 network, one aiming to win and one for Tetrises, are even at a favour of 0 to the rival, 0.02 at most (95%), while a favour of .25 is worth 20 points of win share. Whether the edge grows or shrinks with the handicap stays open.** From empty boards the edge is so small here that this round couldn't measure how it changes. [The plan](PLAN.md#handicapped-games-first-round-fixed-23-december-1620-utc-before-any-scored-game) was fixed first. Favour is kinder pieces for one side. 130 lines, search up to three ahead, about equal time, price .0017 to aim to win, 1,200 games at favour 0 and 900 at each other setting, once. Games won, luck out, then plain:
+
+| favour | who has it | aiming for Tetrises | aiming to win | edge, luck out | edge, plain |
+|---|---|---:|---:|---:|---:|
+| 0 | nobody | 50%, by symmetry | 50.9 ± 1.1%, 50.8 | +0.9 ± 1.1 | +0.8 ± 1.4 |
+| .25 | the rival | 29.4 ± 1.2%, 29.6 | 31.6 ± 1.2%, 33.4 | +2.3 ± 1.3 | +3.8 ± 1.8 |
+| .25 | the player itself | 70.6 ± 1.2%, 70.4 | 71.1 ± 1.3%, 71.2 | +0.5 ± 1.8 | +0.8 ± 1.7 |
+| .75 | the rival | 12.3 ± 0.9%, 13.1 | 14.5 ± 1.0%, 13.7 | +2.2 ± 1.0 | +0.6 ± 1.3 |
+| .75 | the player itself | 87.7 ± 0.9%, 86.9 | 86.8 ± 1.2%, 88.7 | −1.0 ± 1.5 | +1.8 ± 1.2 |
+
+- **Grow or shrink: no change seen.** The mean edge over both ways is +1.4 ± 1.0 at .25 and +0.6 ± 0.8 at .75. At .75 it's 0.2 ± 1.4 less than at 0, so a change of 2 or 3 points either way isn't ruled out.
+- **From empty boards, the edge isn't shown for this network.** +0.9 ± 1.1 fits both nothing and the 2 points confirmed [on uneven starts](#playing-to-win-with-the-new-best-network). The network before it gained [+3.0 ± 0.6 from empty](#aiming-to-win-with-the-newest-best-players-search), against an older rival.
+- **The older correction isn't worse here:** 51.5 ± 1.1%, 0.6 ± 1.1 more than the new one on the same games (plain 3.2 ± 1.6 more). So what hurt it without search was the lack of search, not the empty boards.
+- **A hint, looked for afterwards:** the gain may come from the side that's behind. With luck out it's a little over 2 points at both handicaps when the rival is favoured, and about 0 when the player is. Plain shares don't show it at .75. It needs new games before anyone relies on it.
+- **Limits:** neither player is told of the favour, and the forecast of the rival is of even pieces. A player that knew it was outmatched might gain more.
+- About 98% of turns deal both sides the same piece at .25, and 94% at .75. [Every game](results/win/handicap-1.csv.gz), [`tools/handicap.sh`](tools/handicap.sh).
+
+**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive
 

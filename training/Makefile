@@ -34,6 +34,8 @@ test: all
 	$(BUILD)/test-hard
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -UBATCH -DBATCH=200 -ULOOK -DLOOK=99 -ULOOKGAP -DLOOKGAP=1e9f -ULOOKMASS -DLOOKMASS=2 tests/look.c -lm -o $(BUILD)/test-look
 	$(BUILD)/test-look
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -UBATCH -DBATCH=200 -ULOOK -DLOOK=99 -ULOOKGAP -DLOOKGAP=1e9f -ULOOKMASS -DLOOKMASS=2 -DLOOKDEEPER=1 tests/look.c -lm -o $(BUILD)/test-look-deeper
+	$(BUILD)/test-look-deeper
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UMIRROR -UHARD -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -DSPREAD=1 -DSPREADWEIGHT=.1f tests/spread.c -lm -o $(BUILD)/test-spread
 	$(BUILD)/test-spread
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -UCENTRED -DCENTRED=1 tests/centred.c -lm -o $(BUILD)/test-centred
@@ -117,6 +119,15 @@ test-threads: | $(BUILD)
 	$(CC) $(SPLIT) src/pool.c -lm -o $(BUILD)/threads1
 	$(CC) $(SPLIT) -DTHREADS=4 -fopenmp src/pool.c -lm -o $(BUILD)/threads4
 	python3 tests/threads.py $(BUILD)/threads1 $(BUILD)/threads4
+
+# Perfect tens (src/ten.h). The ten-piece table is 241 MB, so it is made here, in about 7 minutes on 4 cores, and not kept in the repo.
+.PHONY: test-ten
+$(BUILD)/table10.bin: tools/finishall.cpp | $(BUILD)
+	$(CXX) -O3 -fopenmp -march=$(ARCH) -fpermissive -w -Isrc -o $(BUILD)/finishall $<
+	$(BUILD)/finishall 10 1 $@
+test-ten: $(BUILD)/table10.bin
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DRACE_H=100 -DPLAY_H=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DTEN=1 tests/ten.c -lm -o $(BUILD)/test-ten
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-ten
 
 clean:
 	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-planned $(BUILD)/test-depths-generator
@@ -275,6 +286,11 @@ goal: $(BUILD)/goal
 $(BUILD)/goal: src/goal.c src/searcher.c FORCE | $(BUILD)
 	for x in "nes 0" "rival 1" "mine 1"; do set -- $$x; $(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$$2 $$(for f in Open Move Miss Win Judge Aim; do echo -DsearcherX$$f=$$1$$f; done | sed s/searcherX/searcher/) -c src/searcher.c -o $(BUILD)/searcher-$$1.o || exit 1; done
 	$(CC) $(GOAL) -DTETRIS_ONLY=1 $< $(BUILD)/searcher-*.o -lm -o $@
+# The boards at the end of a look two pieces ahead, and what the search thinks of them. Flags as for a searching race.
+$(BUILD)/leaves: src/leaves.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+$(BUILD)/leaflabels: src/leaflabels.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
 # What a searching player thinks each board is worth, by how far it looks: src/targets.c. Flags as for a searching race.
 $(BUILD)/targets: src/targets.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@

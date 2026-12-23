@@ -402,6 +402,36 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 - **Beside it, deciding nothing:** the gain without search (blocks 0–31, 8,192 races), NES score, Tetris rate and topping out.
 - **Expected:** +0.02 to +0.04. Turbo4 got +0.029 ± 0.018 from 24,000 updates at a flat .0001. A sharp finish [lost to averaging](RECIPE.md#the-finish-a-running-average-beats-it) in the older recipe, but that was instead of the average and not with it.
 
+## What size should rows only be? (a proposal, 23 December, 22:35 UTC: timing only, nothing trained, not approved)
+
+**About 153,000 weights, 24 filters / 48 row / 160 hidden, takes the best player's network's time a move at the same price.** That's 4.7 times the weights of rows only now and 4.3 times the training time an update. Whether it's stronger for the time isn't known, and there's a cheap test before paying for it.
+
+**How it was timed.** A trained rows-only network is [padded with weights of zero](tools/pad_shape.py) to each shape. It then plays identical games with the same evaluations a move (checked), so only the cost of the shape differs. 24 rounds of four races on block 60, taking turns with the best player's network, one core each, all at its price of .00028 with its pruner and table. Training is seconds an update over updates 121 to 240 from random weights, four at once. [Every timing](results/recipe-size/equal-time-shapes.csv).
+
+| Filters / row / hidden | Weights | Time a move, best player = 1 | Training an update, 32,809 = 1 | Core-hours for 27,800 | for 52,800 |
+|---|---:|---:|---:|---:|---:|
+| 16 / 24 / 64 | 32,809 | 0.57 ± 0.01 | 1 | 1.9 | 3.6 |
+| 24 / 32 / 96 | 64,953 | 0.68 ± 0.02 | | | |
+| 24 / 40 / 112 | 92,497 | 0.75 ± 0.02 | 2.29 | 4.3 | 8.2 |
+| 24 / 40 / 144 | 116,081 | 0.84 ± 0.02 | 3.08 | 5.9 | 11.1 |
+| 24 / 48 / 128 | 124,649 | 0.85 ± 0.02 | | | |
+| **24 / 48 / 160** | **152,841** | **0.95 ± 0.02** | **4.26** | **8.1** | **15.4** |
+| 32 / 48 / 160 | 156,785 | 0.95 ± 0.02 | 4.45 | 8.4 | 16.0 |
+
+- **More filters are nearly free to play with,** and the row and hidden widths are what cost.
+- **Core-hours** scale from the four real runs, 7.2 for 105,600 updates. Updates from random weights stand in for the whole run, so treat them as rough.
+- **The padded network makes 0.82 times the best player's evaluations a move at this price.** A larger trained network would make its own number, so its price still needs its own timing.
+
+**Reasons to doubt it.** In the older recipe the 115,670-weight network [was never ahead with search](RESULTS.md#network-size-with-search) up to 0.6 ms a move, and one with five times the arithmetic was [level at about 1.6 ms](RESULTS.md#five-times-the-arithmetic-inside-a-search). The 92,497 at 8,200 updates makes [23.75 with search](RECIPE.md#strength-against-size), but its updates cost 2.3 times as much. That's 1.3 core-hours, against 1.9 for the 32,809 at 27,800. So it's good for its cost, but by less than the updates suggest.
+
+**Step 1, no training: about 6 core-hours.** Race Turbo15's three 92,497-weight networks at 27,800 updates, once they exist, in the best player's time a move, on blocks 0–7 with its pruner and table. The other side is the 32,809 at about equal core-hours: 27,800 there costs as much as 63,600 here, so the four at 52,800 and at 79,200 bracket it, and both need races at that price.
+
+- **Go on** if the 92,497 averages at least 0.05 Tetrises above the 79,200 set, which had more training, and by more than twice the error.
+- **Stop** if it's below the 52,800 set, which had less.
+- **In between, no larger shape is trained without a new decision.**
+
+**Step 2, only if step 1 says go: 24 / 48 / 160, two seeds to 52,800 updates,** 31 core-hours, about 16 hours by the clock. Four seeds would take 62 core-hours in the same 16 hours on four cores.
+
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
 
 The four-network teacher missed the [rule set for it](#is-the-four-network-teacher-better-with-search-fixed-23-december-0300-utc-before-any-race) with search. But the 5x teachers were also level under search, and their students set the record. So this tries it, against simply training for longer.

@@ -1,5 +1,5 @@
 """Luck by the pieces for a browser: see browser/README.md. Follows tools/level.py DIR fit, whose games and networks it uses. DIR is from tools/levelbuild.sh.
-usage: python3 tools/luckpack.py DIR strengths [GAMES] | pack PULLS | compare [BOARDS] | examples | honest BOARDS OUT.csv | check PULLS GAMES OUT.csv"""
+usage: python3 tools/luckpack.py DIR strengths [GAMES] | pack PULLS | compare [BOARDS] | examples | honest BOARDS OUT.csv | levels OUT.csv | check PULLS GAMES OUT.csv"""
 import csv, json, os, subprocess, sys
 import numpy as np
 from level import *
@@ -76,7 +76,33 @@ def honest(n, out): # what the browser version says against what happened, on n 
             k = np.minimum((e * 10).astype(int), 9) == i
             if k.sum() >= 50: bins.append(dict(player=PLAYERS[p], said=f'{i}0-{i + 1}0%', events=k.sum(), said_mean=f'{100 * e[k].mean():.1f}', happened=f'{100 * o[k].mean():.1f}'))
     for name, R in ((out, rows), (out[:-4] + '-bins.csv', bins)): w = csv.DictWriter(open(name, 'w', newline=''), list(R[0]), lineterminator='\n'); w.writeheader(); w.writerows(R)
+def levels(out, histories=150): # the browser version's level against the truth: from finished games, with bad games quit, and for a player getting better
+    rng = np.random.default_rng(4); lines = [[] for _ in range(4)]; add = lambda *a: lines[rng.integers(4)].append(json.dumps(a))
+    for p in PLAYERS:
+        b = boards(f'test{p}-7001'); average = counts(f'set{p}-7101')[:, 1].mean(); g = b['game'].astype(int); n = g.max() + 1; final = np.zeros(n, int); final[g] = b['final']; goal = min(9, int(np.ceil(average)) + 1)
+        i = int(np.abs(table('level') @ np.arange(11) - average).argmin()); q = judge('level', b, i / 200)[:, goal:].sum(1); bad = (q < q[b['left'] == 100].mean() / 3) & (b['made'] < goal) & (b['left'] < 100); at = np.full(n, -1)
+        for k in np.nonzero(bad)[0]: at[g[k]] = k if at[g[k]] < 0 or b['left'][k] > b['left'][at[g[k]]] else at[g[k]]
+        quits = {}
+        for games in (1, 3, 10, 30, 100, 300):
+            for _ in range(histories):
+                s = rng.choice(n, games); add(PLAYERS[p] + '|finished', average, 20, final[s].tolist())
+                if games in (10, 100): add(PLAYERS[p] + '|quits', average, 20, [int(final[j]) if at[j] < 0 else quits.setdefault(j, [int(b['left'][at[j]]), int(b['made'][at[j]]), ''.join(map(str, (b['rows'][at[j]][:, None] >> np.arange(9, -1, -1) & 1).ravel()))]) for j in s])
+    c = np.concatenate([counts(f'any-taught-{s}') for s in MIX]); c = c[np.argsort(c[:, 0])]; m = levelMap('taught', MIX)
+    slips = lambda t: np.interp(-t, -np.minimum.accumulate(m(slipT(np.linspace(0, .5, 501)))), np.linspace(0, .5, 501))
+    for games, lo, hi in ((100, 2, 5), (300, 2, 5), (300, 4, 4)):
+        for half in (10, 20, 40, 1e9):
+            for _ in range(histories): t = np.linspace(lo, hi, games); k = np.clip(np.searchsorted(c[:, 0], slips(t)) + rng.integers(-300, 301, games), 0, len(c) - 1); add(f'from {lo} to {hi} over {games} games|finished', hi, half, c[k, 1].astype(int).tolist())
+    f = f'{D}/n/levels'
+    for i, l in enumerate(lines): open(f'{f}-{i}.txt', 'w').write('\n'.join(l) + '\n')
+    shell([f'node {HERE}/tools/lucklevel.js {f}-{i}.txt > {f}-{i}.csv' for i in range(4)]); R = {}
+    for i in range(4):
+        for l in open(f'{f}-{i}.csv'): name, truth, half, games, got = l.strip().split(';'); R.setdefault((name, float(truth), half, int(games)), []).append(float(got))
+    rows = [dict(player=k[0].split('|')[0], games_are=k[0].split('|')[1], average=f'{k[1]:.2f}', half=k[2], games=k[3], level=f'{np.mean(v):.2f}', error=f'{np.sqrt(np.mean((np.array(v) - k[1]) ** 2)):.2f}') for k, v in sorted(R.items())]
+    w = csv.DictWriter(open(out, 'w', newline=''), list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
+    for r in rows: print(*r.values(), sep=' | ')
+MIX = range(101, 109)
 if __name__ == '__main__':
+    if sys.argv[2] == 'levels': levels(sys.argv[3])
     if sys.argv[2] == 'honest': honest(int(sys.argv[3]), sys.argv[4])
     if sys.argv[2] == 'pack': pack([float(v) for v in sys.argv[3].split(',')])
     if sys.argv[2] == 'compare': n = int(sys.argv[3]) if len(sys.argv) > 3 else 1000; compare(boardsOf(n), HALVES[np.arange(n) % 9])

@@ -12,4 +12,7 @@ for (const e of all) {
 const top = a => a.length ? Math.max(...a).toExponential(1) : '-';
 ms(); const N = 500, slow = []; for (let i = 0; i < N; i++) { const e = all[i % all.length], s = { board: cells(e), left: Math.max(4, e.left), tetrises: e.tetrises }; ms(); luck.odds(s, 1); slow.push(ms()); } slow.sort((a, b) => a - b);
 console.log(`${all.length} boards. Largest difference in the chances now ${top(now)}, after a piece ${top(after)} (over .0001 on ${after.filter(v => v > 1e-4).length}), in the odds ${top(odds)}; odds add up to 1 within ${sums.toExponential(1)}\nset up in ${setUp.toFixed(0)} ms, then a call takes ${slow[N / 2].toFixed(1)} ms, at most ${slow[N - 1].toFixed(1)}`);
+const done = t => t.map((tetrises, seed) => ({ finished: true, tetrises, seed })), averages = [[], done([0, 0, 0]), done([4, 4, 4]), done([7, 7, 7])].map(g => luck.level(g).average), same = luck.level([...done([4, 4, 4]), { finished: true, tetrises: 0, seed: 1 }, { finished: true, tetrises: 0, practice: true }, { finished: true, tetrises: 9, luck: 1 }]).average;
+console.log('levels from no games, three of 0, of 4 and of 7:', averages.map(v => v.toFixed(2)).join(' '));
+if (Math.abs(averages[0] - 3.5) > 1e-9 || !(averages[1] < averages[2] && averages[2] < averages[3]) || same !== averages[2]) process.exit(1);
 if (Math.max(...odds, ...now, ...after) > 1e-4 || sums > 1e-12) process.exit(1);

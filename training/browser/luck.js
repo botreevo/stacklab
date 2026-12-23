@@ -2,7 +2,8 @@
 // How it works and what was measured: README.md beside this file. No dependencies, no random numbers, and nothing is kept between calls.
 //   const luck = makeLuck(arrayBuffer);         // the bytes of luck.bin
 //   luck.odds(state, z)                         // 7 odds adding up to 1, for I O J L S Z T
-//   luck.chances(state, average[, piece])       // the chance of each final count, 0 to 10 Tetrises, for a player who averages that many
+//   luck.chances(state, player[, piece])        // the chance of each final count, 0 to 10 Tetrises. player: their average, or what level() gives
+//   luck.level(games)                           // how good a player is, from their games, oldest first
 // state: {board: 200 cells from the top left, row by row, 0 = empty; left: pieces still to be dealt, this one included; tetrises: made so far}
 (function (root) {
   'use strict';
@@ -107,16 +108,18 @@
       return rows;
     }
     // Once `piece` is known: the strongest network places it, and the forecast judges what's left. The last piece goes where it clears most.
-    function afterPiece(rows, left, tetrises, piece, level, look) {
+    // Gives the chances if they're already settled, or else a function from a setting to them.
+    function place(rows, left, tetrises, piece, look) {
       const end = n => Array.from({ length: COUNTS }, (_, c) => c === n ? 1 : 0), boards = landings(rows, piece); let best = null, top = -Infinity;
       if (left === 1) return end(Math.min(10, tetrises + (boards.some(b => b.lines === 4 && !b.over) ? 1 : 0)));
+      if (look) look(rows);
       for (const b of boards) { const seen = b.over ? null : look(b.rows), v = POINTS[b.lines] + (seen ? 1000 * seen.value : 0); if (v > top) { top = v; best = { b, seen }; } }
       if (!best || best.b.over) return end(tetrises);
-      return finals(best.b.rows, left - 1, Math.min(10, tetrises + (best.b.lines === 4 ? 1 : 0)), best.seen.own, level);
+      return level => finals(best.b.rows, left - 1, Math.min(10, tetrises + (best.b.lines === 4 ? 1 : 0)), best.seen.own, level);
     }
     function after(state, level) { // 7 lists, for each piece that could come now
-      const rows = read(state), look = state.left > 1 ? judge(state.left - 1) : null; if (look) look(rows);
-      return [0, 1, 2, 3, 4, 5, 6].map(q => afterPiece(rows, state.left, state.tetrises, q, level, look));
+      const rows = read(state), look = state.left > 1 ? judge(state.left - 1) : null;
+      return [0, 1, 2, 3, 4, 5, 6].map(q => { const p = place(rows, state.left, state.tetrises, q, look); return Array.isArray(p) ? p : p(level); });
     }
     // Odds of I O J L S Z T at luck z. They're exactly even at 0, and for the last three pieces, which luck leaves alone.
     function odds(state, z) {
@@ -126,15 +129,37 @@
       const worth = after(state, reference).map(f => f.reduce((sum, v, c) => sum + v * places[c], 0)), mean = worth.reduce((a, b) => a + b, 0) / 7;
       const o = worth.map(v => Math.exp(pull * (v - mean))), sum = o.reduce((a, b) => a + b, 0); return o.map(v => v / sum);
     }
+    const averageOf = average => { const a = 2 * Math.min(8, Math.max(0, average)), i = Math.min(15, Math.floor(a)); return settingFor[i] + (a - i) * (settingFor[i + 1] - settingFor[i]); };
+    // How good a player is: the chance that they average 0, .25, ... 7 Tetrises, each as likely as the next before any game is seen. A game quit
+    // unfinished counts as the chances of how it could have ended, worked out again as the level settles. A game counts half as much as one HALF later.
+    const LEVELS = Array.from({ length: 29 }, (_, i) => i / 4), SETTINGS = LEVELS.map(averageOf), HALF = 20, MOST = 200; let starts = null;
+    function atEvery(state) { const rows = read(state), own = judge(state.left)(rows).own; return SETTINGS.map(t => finals(rows, state.left, state.tetrises, own, t)); }
+    function level(games, half = HALF) {
+      if (!starts) starts = atEvery({ board: new Array(200).fill(0), left: 100, tetrises: 0 }).map(f => f.map(v => Math.log(Math.max(v, 1e-9))));
+      const seeds = new Set(), used = [];
+      for (const g of games) { // the first game on a seed counts, and only at even odds
+        if (g.practice || g.luck || g.seed !== undefined && seeds.has(g.seed)) continue;
+        if (g.seed !== undefined) seeds.add(g.seed); if (g.finished || g.left < 100) used.push(g);
+      }
+      const recent = used.slice(-MOST), fixed = new Array(COUNTS).fill(0), open = [];
+      recent.forEach((g, i) => { const w = 0.5 ** ((recent.length - 1 - i) / half); if (g.finished || g.left === 0) fixed[Math.min(10, g.tetrises)] += w; else open.push({ w, ends: atEvery(g) }); });
+      const weigh = h => { const l = starts.map(s => s.reduce((sum, v, c) => sum + h[c] * v, 0)), top = Math.max(...l), p = l.map(v => Math.exp(v - top)), all = p.reduce((a, b) => a + b, 0); return p.map(v => v / all); };
+      let weights = weigh(fixed);
+      for (let i = 0; open.length && i < 40; i++) { const h = fixed.slice(); for (const { w, ends } of open) ends.forEach((f, t) => f.forEach((v, c) => { h[c] += w * weights[t] * v; })); weights = weigh(h); }
+      return { average: weights.reduce((sum, w, t) => sum + w * LEVELS[t], 0), weights, games: recent.length };
+    }
+    function forPlayer(player, f) { // f of a setting, averaged over how good the player may be
+      if (typeof player === 'number') return f(averageOf(player));
+      const sum = new Array(COUNTS).fill(0); player.weights.forEach((w, t) => { if (w > 1e-6) f(SETTINGS[t]).forEach((v, c) => { sum[c] += w * v; }); }); const all = sum.reduce((a, b) => a + b, 0); return sum.map(v => v / all);
+    }
     function now(state, level) { const rows = read(state); return finals(rows, state.left, state.tetrises, judge(state.left)(rows).own, level); }
     // Before the piece is known, or with `piece` (0 to 6) once it is known and not yet placed.
-    function chances(state, average, piece) {
-      const rows = read(state), i = Math.min(15, Math.floor(2 * Math.min(8, Math.max(0, average)))), t = settingFor[i] + (2 * Math.min(8, Math.max(0, average)) - i) * (settingFor[i + 1] - settingFor[i]);
-      if (piece === undefined) return now(state, t);
-      const look = state.left > 1 ? judge(state.left - 1) : null; if (look) look(rows);
-      return afterPiece(rows, state.left, state.tetrises, piece, t, look);
+    function chances(state, player, piece) {
+      const rows = read(state), { left, tetrises } = state;
+      if (piece === undefined) { const own = judge(left)(rows).own; return forPlayer(player, t => finals(rows, left, tetrises, own, t)); }
+      const placed = place(rows, left, tetrises, piece, left > 1 ? judge(left - 1) : null); return Array.isArray(placed) ? placed : forPlayer(player, placed);
     }
-    return { odds, chances, now, after }; // now and after take the network's own setting, for the tests
+    return { odds, chances, level, now, after }; // now and after take the network's own setting, for the tests
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = makeLuck; else root.makeLuck = makeLuck;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

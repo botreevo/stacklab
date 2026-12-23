@@ -11,15 +11,46 @@ For the 100-piece deal: even odds, the last piece always an I. Luck changes the 
 ```js
 const luck = makeLuck(arrayBuffer);          // the bytes of luck.bin, once: about 0.2 s
 luck.odds(state, z);                         // 7 odds that add up to 1, for I O J L S Z T
-luck.chances(state, average);                // 11 chances, of finishing with 0, 1, ... 10 Tetrises, before the next piece is known
-luck.chances(state, average, piece);         // the same once the piece (0 to 6) is known but not yet placed
+luck.chances(state, player);                 // 11 chances, of finishing with 0, 1, ... 10 Tetrises, before the next piece is known
+luck.chances(state, player, piece);          // the same once the piece (0 to 6) is known but not yet placed
+luck.level(games);                           // how good a player is, from their stored games: pass the result as `player`
 ```
 
 - **`state`** is `{board, left, tetrises}`. `board` is 200 cells from the top left, row by row, 0 = empty. `left` counts the piece about to be dealt, so 100 before the first piece and 4 for the last one luck touches. `tetrises` is how many have been made.
 - **`z`** is luck from -2 to +2. Beyond that it stays at the end. 0 gives exactly 1/7 each without running the network, and so do the last three pieces at any luck.
-- **`average`** is how many Tetrises the player makes in a usual game, 0 to 8. Only the chances use it. The odds never do, so the same moves meet the same odds for every player and in every replay.
+- **`player`** is what `level` returns, or just the number of Tetrises they make in a usual game, 0 to 8. Only the chances use it. The odds never do, so the same moves meet the same odds for every player and in every replay.
 - **Same in, same out.** There are no random numbers and nothing is kept between calls.
 - **Speed.** `odds` takes about 15 ms on a shared server core and at most 30. A phone will be slower: run it in a worker. `chances` without a piece judges one board and takes under 1 ms.
+
+## The player's level
+
+`luck.level(games)` returns `{average, weights, games}`: the likeliest average to show, the chance of each level (averages of 0, .25, ... 7), and how many games it used. It works with no games at all, when every level is as likely as the next and `average` is 3.5. `chances` averages over the levels, so it's never too sure of a new player.
+
+`games` is a list, **oldest first**, of games of the 100-piece deal only. Each is an object:
+
+| Field | Meaning |
+|---|---|
+| `finished` | true if it was played out or topped out, false if abandoned |
+| `tetrises` | Tetrises made |
+| `left`, `board` | only needed for an abandoned game: pieces still to be dealt, and the 200 cells, where it was left |
+| `luck` | the luck setting. Anything but 0 leaves the game out |
+| `practice` | true leaves the game out |
+| `seed` | only the first game on a seed counts, so replays are left out even when they're stored as ordinary games. Leave it undefined if unknown |
+
+- **An abandoned game counts as how it could have ended** from there, not as its count so far. Those abandoned before the first piece are left out.
+- **Recent games count for more:** a game counts half as much as one 20 games later, and only the latest 200 are used. That's a compromise. It leaves an error of about .25 however many games there are, against .17 with no fading. But for a player who rose from 2 to 5 over the last 100 games it says 4.25, where counting all alike says 3.5.
+- **Call it once per game started, not per piece.** 200 abandoned games take 0.25 s, finished ones next to nothing.
+- **What it can't see:** a game in hand that isn't in the list yet. Someone who walks away from bad games and leaves them there looks slightly better than they are.
+
+How far off the average is, for the nine test players, typical error over 150 histories each:
+
+| Games | 1 | 3 | 10 | 30 | 100 |
+|---|---:|---:|---:|---:|---:|
+| Players averaging 1.5 to 6 | 1.1 to 1.4 | .9 to 1.0 | .5 to .6 | .3 to .4 | .2 to .3 |
+| Players averaging under 1 | 1.2 to 1.4 | .5 to .9 | .2 to .4 | .1 to .3 | .1 to .2 |
+| Slips on 2% or 30% by the game | 1.7 | 1.4 | 1.0 | .5 | .4 |
+
+Abandoning every game whose chance of a good result fell to a third of what it was changes the average found by .1 at most for steady players. [Every number](../results/luck/browser-levels.csv).
 
 ## How it works
 
@@ -62,7 +93,7 @@ Players averaging 4.5 to 5 gain about 1.1 Tetrises at +1 and 2.3 at +2, and lose
 
 ## Are the chances honest?
 
-How far the chances are from what happened, in percentage points, at each stretch of the game. This was measured with these files, on 10,000 boards a player from fresh games, given only the player's average. Events are "finishes with n or more" for every n not yet settled.
+How far the chances are from what happened, in percentage points, at each stretch of the game. This was measured with these files, on 10,000 boards a player from fresh games, given only the player's true average. Events are "finishes with n or more" for every n not yet settled.
 
 | Player | Average | 100 left | 90–70 | 60–40 | 30–10 | 5–2 | Mean count said | Made |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

@@ -560,7 +560,7 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the net
 
 The first two would make one person's skill mean different things for different goals, and a level measured on an old best would be wrong for the next one. In these tests the chances assumed best play afterwards, so a weak player thinks an easy goal is safe when it isn't. That may be what goes wrong at skill 3, and it's what step 2's training changes. The finished player has to pass the same check at every skill (4 below).
 - **What it can't do:** a landing that makes the goal certain is always played, and one that makes it impossible never is unless all do. That holds at any skill above 0. For a goal of ten it means never clearing a line that isn't part of a Tetris. It should hardly matter for goals people have, and I'll count how often it decides a move.
-- **After the goal is made** the player goes for one more, since every further Tetris is a new best. **Once it can't be made** it goes for the most that still can be. Both are my proposals: Andrew's definition doesn't cover them, and they matter only for the parts of the forecast above and below the goal.
+- **After the goal is made** the player goes for one more, since every further Tetris is a new best. **Once it can't be made** it goes for the goal that gives the most Tetrises on average from there. (My first proposal, the most still possible, would chase long shots, as Turbo12 pointed out. Turbo12's games go for the most with at least an even chance.) Andrew's definition doesn't cover either case, so both are open questions for them. They matter only for the parts of the forecast above and below the goal.
 
 **Training.** Like step 1's, from step 1's finished state, with "the best landing" replaced by "the mean over landings at their odds":
 - Each decision's target, for each goal, is the mean over the seven pieces and over all landings, by their odds, of the slow copy's chances after the landing. Nothing is learned from how single games were dealt, which is what made my earlier head too noisy to play by.
@@ -571,7 +571,7 @@ The first two would make one person's skill mean different things for different 
 
 **Finished means** (fixed 10:42 UTC, before any code for it):
 1. **At the top** it's as good as step 1's network at every goal: not behind by more than twice the error, 40,000 games a goal.
-2. **Its chances come true.** At t = .2, .4, .6, .8 and 1, going for each of 2, 4, 6, 8 and 9: with 100, 90, ... 10 pieces to come, the mean chance of each final count is within 2 points of what happens, and within 3 in each band of claims with 1,000 boards or more. Twice the error is allowed on top. 4,000 games each.
+2. **Its chances come true.** At t = .05, .1, .2, .4, .6, .8 and 1, going for each of 2, 4, 6, 8 and 9: with 100, 90, ... 10 pieces to come, the mean chance of each final count is within 2 points of what happens, and within 3 in each band of claims with 1,000 boards or more. Twice the error is allowed on top. 4,000 games each.
 3. **So do the differences between landings,** since they are all the player goes by. On 1,000 boards, two landings are played on 64 times each at the same skill, and the claimed gap in worth has to match on average, in five bands of gap.
 4. **Skill means the same everywhere:** at each of those skills going for n makes n at least as often as going for any other goal, and more skill never makes a goal less likely, within twice the errors.
 5. **Skill 0 is even odds,** by comparing with landings dealt evenly.

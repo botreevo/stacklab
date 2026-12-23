@@ -1491,6 +1491,37 @@ The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by
 
 [Every race](results/taught/teacher-with-search.csv.gz)
 
+## Teaching the network what happens 3 to 30 pieces later
+
+**It learns some of it, but not enough: with the new network, the error variance of the search's gaps between rival landings falls by 10.4 ± 1.7%, and the [mark set beforehand](PLAN.md) was 15%. So it wasn't raced.** The gain was still growing with more labels when the hour of labelling was up.
+
+The network is Tetris-only 1, playing for Tetrises only. Test: 3,579 positions with a rival within 75 points, from 310 separate races by the record search, 64 playouts of 10 pieces a landing, luck out. Used once, on one network.
+
+| Test | Before | After | Change |
+|---|---:|---:|---:|
+| Search's typical error in a gap, points | 32.0 | 30.3 | |
+| Error variance (the test) | 1,022 | 915 | **−10.4 ± 1.7%** |
+| Worth of the changed choices, points a position | | | +0.16 ± 0.22 |
+
+**More labels kept helping, by about 2.5 percentage points for each doubling.** Validation races (1,656 positions, 144 races), all trained through the search with the same rate and weights; the last row also had twice the steps:
+
+| Positions labelled | Error variance falls by |
+|---:|---:|
+| 13,656 | 2.6 ± 3.0% |
+| 27,363 | 4.6 ± 2.4% |
+| 54,721 | 7.2 ± 1.9% |
+| 109,678 | 10.0 ± 2.2% |
+
+If that goes on, 15% on the test needs about four times the labels, so about three more hours on four cores. That's a guess from four noisy points.
+
+- **Two ways to use a label.** Teaching the network the labelled landings themselves ([`playfit.c`](fitted/playfit.c)) gave at most 8.0 ± 2.2% on 43,000 positions, and its changed choices were worth nothing. Training through the search ([`searchfit.c`](fitted/searchfit.c)) corrects the 49 boards that a landing's two-ahead value is averaged from. It gave 8.3 ± 2.6% on 55,000, and more with all the labels. On the same labels the two weren't compared.
+- **Left free, the network's own gaps improve much more, and search gets worse.** With nothing holding its other values, what its plain gaps miss fell by 38%, but the search's error rose by 9.4 ± 3.5% and its choices lost 2.3 ± 0.7 points a position. Better values on the boards you label aren't better values where search looks. The fits here hold a few random other landings near their old values.
+- **Labels after 3 pieces did worse than after 10**, though not clearly: 5.0 against 6.3% on the landings, 4.9 against 7.2% through the search, where the learning rate differed too.
+- **Choosing the fit.** 25 fits were tried on validation. The one tested was tied for best there (11.3%, against 11.4%) and moved other values less. Validation flattered it only a little.
+- **The choices can't settle it.** 6.6% changed, worth +0.16 ± 0.22 points a position. That doesn't lose, which the plan asked, but it doesn't show a gain either. Whether a 10% cut shows in races wasn't tested.
+
+[Test landings](results/playouts/test.csv.gz) · [every fit on validation](results/playouts/validation.csv) · [the network tested](models/playouts/tetris-only-1-searchfit.bin), not raced. Labels come from [`headroom.c`](src/headroom.c) through [`playout_labels.py`](tools/playout_labels.py), are revalued by [`revalue.c`](src/revalue.c) and scored by [`playfit.py`](tools/playfit.py).
+
 ## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.

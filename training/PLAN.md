@@ -176,6 +176,8 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Also needed:** choosing by the new network's two-ahead values mustn't lose, by the test's playouts, against choosing by the old one's (the mean change is at least 0). It's too noisy to ask for more.
 - **If it passes,** two fits with other seeds are raced with search, luck out, against the network itself. **If not, it stops there.**
 
+**Done: it doesn't pass,** −10.4 ± 1.7% ([results](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later)).
+
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 
 On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made 657.3 ± 2.1 Tetrises and 70.87% of the maximum score, against 622.3 ± 5.1 and 67.01% for the player [confirmed before](RESULTS.md#10000-pieces-confirmed). It takes about twice that player's time a move. This confirms it once, on blocks 136–137. No saved result, script or note in this repo had used them. The coordinator approved this run before the start.

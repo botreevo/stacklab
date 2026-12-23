@@ -291,7 +291,7 @@ Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-
 
 **Done: it passes,** +0.228 ± 0.057 plain and +0.322 ± 0.018 with the luck out ([results](RESULTS.md#a-new-record-in-tetrises)).
 
-## Are the search's own values better targets? (fixed 23 December, 05:42 UTC, before any value was computed)
+## Are the search's own values better targets? (fixed 23 December, 05:40 UTC, before any value was computed)
 
 The coordinator's idea: carry on Tetris-only 1 with targets backed up by the search from three pieces ahead, whoever plays the moves. Training on values from one piece deeper [showed no gain with search](RESULTS.md#self-play-that-learns-the-searching-players-values), +0.02 ± 0.05, so there are cheap checks first.
 

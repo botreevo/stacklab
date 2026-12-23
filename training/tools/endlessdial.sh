@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."; T=$PWD; s=$1; mkdir -p "$2"; O=$(cd "$2" && pwd); k=${S
 u=$((3900/k)); f=$((975/k)); keep=$((1000/k)); B=$O/build-$H-$R-$C-$D${THREADS:+-t$THREADS}
 exec 8>"$O/build.lock"; flock 8
 if [ ! -e "$B/ok" ]; then
- shape="-DROWF=$R -DCOLF=$C -DHID=$D -DSTART=-10 -DFAST=1 -mprefer-vector-width=512${THREADS:+ -DTHREADS=$THREADS -DEXPECT=1 -fopenmp}"; tet="-DTETRIS_ONLY=1 -DLONG_CYCLE=1"; mk="make -s ARCH=native CAP=1 WIDTH=$H SPATIAL=1 DELTA=2"
+ shape="-DROWF=$R -DCOLF=$C -DHID=$D -DSTART=-10 -DFAST=1 -DSWIFT=${SWIFT:-0} -mprefer-vector-width=512${THREADS:+ -DTHREADS=$THREADS -DEXPECT=1 -fopenmp}"; tet="-DTETRIS_ONLY=1 -DLONG_CYCLE=1"; mk="make -s ARCH=native CAP=1 WIDTH=$H SPATIAL=1 DELTA=2"
  $mk CFLAGS="$shape" BUILD="$B/risk" "$B/risk/live"; $mk CFLAGS="$shape $tet" BUILD="$B/one" "$B/one/both" "$B/one/selfprice"
  $mk CFLAGS="$shape $tet -DDIAL=64 -DDIAL_HIGH=1200*4e7" BUILD="$B/dial" "$B/dial/both" "$B/dial/selfprice"; touch "$B/ok"
 fi

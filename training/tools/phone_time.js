@@ -1,5 +1,6 @@
 // How long a goals network of any size takes to choose a move in a browser, in plain JavaScript as browser/luck.js.
 //   node tools/phone_time.js check MODEL ASK       the full-size network's chances against src/goals.c's: ASK is lines of "n hexboard,chance1,...,chance10"
+//   node tools/phone_time.js unpack MODEL PACKED BITS    a packed file of tools/round_goals.py (BITS 16, 8 or mixed) against the same in MODEL, and the time it takes
 //   node tools/phone_time.js time MODEL BOARDS [chrome]   a move for each size, on boards from BOARDS= of src/goals.c, in Node or in Chromium
 // Time depends on the size and not on the weights, so the smaller sizes are the full network's first filters, sums and units: they play badly.
 'use strict';
@@ -54,6 +55,15 @@ function race(all, boards, sizes, full, landings, rounds) { // microseconds a mo
   for (let r = 0; r < rounds; r++) for (const [n, p] of [['landings alone', null], ...names.map((n, i) => [n, P[i]])]) { const t = now(), c = move(p), e = 1000 * (now() - t) / boards.length; if (e < out[n].move) out[n].move = e; out.landings = c / boards.length; }
   out.kept = kept; return out;
 }
+function unpack(bytes, bits) { // a packed goals network as the 32-bit floats of the usual file
+  const [H, R, C, D] = [16, 24, 16, 64], shapes = [[12, H, 0], [10 * H, R, 0], [18 * H, C, 0], [18 * R + 10 * C, D, 15], [D, D, 0], [D, 10, 0]], small = i => bits === '8' || bits === 'mixed' && i < 4, view = new DataView(bytes); let at = 0;
+  const half = () => { const v = view.getUint16(at, true), e = v >> 10 & 31, m = v & 1023; at += 2; return (v >> 15 ? -1 : 1) * (e ? (1 + m / 1024) * 2 ** (e - 15) : m * 2 ** -24); }, float = () => { at += 4; return view.getFloat32(at - 4, true); };
+  const L = shapes.map(([i, o, t]) => new Float32Array((i + t + 1) * o)), scales = [], row = (l, r, o, f) => { for (let j = 0; j < o; j++) l[r * o + j] = f(j); };
+  shapes.forEach(([i, o, t], n) => { if (!small(n)) return; row(L[n], i + t, o, float); scales[n] = [i, t].map(k => k ? Float32Array.from({ length: o }, float) : null); });
+  shapes.forEach(([i, o, t], n) => { if (!small(n)) for (let r = 0; r < i + t + 1; r++) row(L[n], r, o, half); });
+  shapes.forEach(([i, o, t], n) => { if (small(n)) for (let r = 0; r < i + t; r++) row(L[n], r, o, j => view.getInt8(at++) * scales[n][r < i ? 0 : 1][j]); });
+  const all = new Float32Array(L.reduce((s, l) => s + l.length, 130)); let to = 0; L.forEach((l, n) => { if (n === 5) to += 130; all.set(l, to); to += l.length; }); if (at !== bytes.byteLength) throw new Error('wrong size'); return all;
+}
 const [what, model, file, where] = process.argv.slice(2), raw = fs.readFileSync(model), all = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), FULL = SIZES['full 16/24/16/64'];
 if (what === 'check') {
   const p = player(all, FULL, FULL); let worst = 0, n = 0;
@@ -63,6 +73,9 @@ if (what === 'check') {
     if ((cells + 4 * left) % 40 === 0) continue; look(rows, [...Array(most).keys()]).forEach((v, k) => { worst = Math.max(worst, Math.abs(v - c[k])); }); n++;
   }
   console.log(`${n} boards, furthest apart ${worst.toExponential(1)}`);
+} else if (what === 'unpack') {
+  const b = fs.readFileSync(file), bytes = b.buffer.slice(b.byteOffset, b.byteOffset + b.length); let t = performance.now(), got = unpack(bytes, where), took = performance.now() - t, off = 0; for (let i = 0; i < 20; i++) { t = performance.now(); unpack(bytes, where); took = Math.min(took, performance.now() - t); }
+  got.forEach((v, i) => { if (v !== all[i] && !(i >= 51768 && i < 51898)) off++; }); console.log(`${b.length} bytes, ${off} weights differ, ${took.toFixed(1)} ms`);
 } else (async () => {
   const b = fs.readFileSync(file), boards = []; for (let o = 0; o + 52 <= b.length && boards.length < 2000; o += 52 * 7) { // every seventh board
     const left = b[o + 40], k = b.readFloatLE(o + 44) - b[o + 41] - 1; if (left < 2 || k < 0) continue;

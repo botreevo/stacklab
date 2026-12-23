@@ -3,13 +3,15 @@
 const Rules=(()=>{
  // Every variant is a change to these. The address can override each: ?pieces=50&last=off&longs=on&evens=on&finish=off
  // last: the last piece is long. longs: enough long pieces for every trick. evens: an even number of Ts. finish: see below.
+ // luck: from -2 to 2 in halves, how far the odds lean by what the board could use, until the last three pieces. 0 leaves them alone.
  // ?guarantees= sets both longs and evens.
- const DEFAULTS={pieces:100,last:true,longs:false,evens:false,finish:2};
+ const DEFAULTS={pieces:100,last:true,longs:false,evens:false,finish:2,luck:0};
  // The first deal: an address that says anything about longs, evens or the finish is a change to this one, so links from then still mean
  // the same. ?finish=off is the whole of it.
  const FIRST={longs:true,evens:true,finish:0};
  const LONG=0,T=6; // pieces are in the order I O J L S Z T
  function settings(query){const q=new URLSearchParams(query),s={...DEFAULTS},n=parseInt(q.get('pieces'),10);if(n>=1&&n<=1000)s.pieces=n;
+  s.luck=Math.max(-2,Math.min(2,Math.round((parseFloat(q.get('luck'))||0)*2)/2))||0;
   if(['finish','guarantees','longs','evens'].some(k=>q.has(k)))Object.assign(s,FIRST);
   const on=k=>!['off','0','false','no'].includes(q.get(k));if(q.has('guarantees'))s.longs=s.evens=on('guarantees');
   for(const k of['last','longs','evens'])if(q.has(k))s[k]=on(k);if(q.has('finish'))s.finish=q.get('finish')==='3'?3:on('finish')?2:0;
@@ -29,16 +31,23 @@ const Rules=(()=>{
   return table[n][k*2+t]}
  // Every piece comes from here. The game says what has been dealt so far (pieces, longs, ts) and holds the board. Each piece is
  // as likely as it would be among random games that end up keeping the guarantees, so nothing is patched in late.
+ // game.odds is left as the odds the piece was dealt at.
+ let lean=null; // what gives the odds with luck: see luck.js
+ const evenly=types=>[0,1,2,3,4,5,6].map(p=>types.includes(p)?1/types.length:0);
+ const stateOf=(board,s,dealt,tricks)=>({board,left:s.pieces-dealt,tricks,pieces:s.pieces});
+ const lucky=(s,dealt)=>s.luck!==0&&s.pieces-dealt>3;
  function deal(game,s,random){
   const free=s.pieces-game.dealt-(s.last?1:0),u=random();
-  if(s.last&&free===0)return LONG;
-  if(s.finish){const types=finishers(game,s);if(types.length)return pickFinisher(types,u)}
+  if(s.last&&free===0){game.odds=evenly([LONG]);return LONG}
+  if(s.finish){const types=finishers(game,s);if(types.length){game.odds=evenly(types);return pickFinisher(types,u)}}
   const need=s.longs?Math.max(0,most(s)-(s.last?1:0)-game.longs):0,order=ranks(game,s);
-  if(order!==IN_ORDER&&!s.evens&&need<2)return order[Math.floor(u*ROOM)];
+  if(order!==IN_ORDER&&!s.evens&&need<2){const works=working(game.board,most(s)-game.tricks,3),n=works.length;game.odds=IN_ORDER.map(p=>!n?1/7:works.includes(p)?1/ROOM:(1-n/ROOM)/(7-n));return order[Math.floor(u*ROOM)]}
   // The ordinary odds of each type. The type dealt is where their running total passes u, and only the order they are added up in can vary.
   const odd=game.ts&1,weights=[];
   for(let p=0;p<7;p++){const k=Math.max(0,need-(p===LONG)),t=p===T?1-odd:odd;weights.push(!s.longs&&!s.evens?1:chance(free-1,k,t)+(s.evens?0:chance(free-1,k,1-t)))}
-  let at=u*weights.reduce((a,b)=>a+b),pick=-1;
+  if(lucky(s,game.dealt)){const odds=lean(stateOf(game.board,s,game.dealt,game.tricks),s.luck);for(let p=0;p<7;p++)weights[p]*=odds[p]}
+  const sum=weights.reduce((a,b)=>a+b);game.odds=weights.map(w=>w/sum);
+  let at=u*sum,pick=-1;
   for(const p of order)if(weights[p]>0){pick=p;if((at-=weights[p])<0)break}
   return pick}
 
@@ -106,12 +115,13 @@ const Rules=(()=>{
  // ---------------------------------------------------------------- a game
  // dealt counts the piece in hand; placed does not.
  function start(seed,s){const g={seed,settings:s,random:mulberry32(seed),order:shuffled(seed),board:new Uint8Array(200),piece:-1,dealt:0,placed:0,longs:0,ts:0,tricks:0,pieces:[],moves:[],over:false,topped:false,myth:false,hope:false};next(g);return g}
- function next(g){g.piece=deal(g,g.settings,g.random);g.dealt++;g.pieces.push(g.piece);g.longs+=g.piece===LONG;g.ts+=g.piece===T;g.hope=hope(g)}
- function place(g,m){
+ function next(g,known){if(known===undefined)g.piece=deal(g,g.settings,g.random);else{g.random();g.piece=known;g.odds=null}g.dealt++;g.pieces.push(g.piece);g.longs+=g.piece===LONG;g.ts+=g.piece===T;g.hope=hope(g)}
+ // known: the piece that comes next, when a kept game is gone through again, which saves working out its odds.
+ function place(g,m,known){
   const r=after(g.board,g.piece,m);g.board=r.board;g.placed++;g.moves.push([m.turn,m.row,m.col]);g.tricks+=r.full.length===4;g.topped=r.topped;
   g.over=r.topped||g.placed===g.settings.pieces;
   // As many tricks as the pieces could make, with none left over, is an empty board.
   g.myth=g.over&&!r.topped&&g.tricks*10===g.settings.pieces;
-  g.hope=false;if(!g.over)next(g);return r}
- return{DEFAULTS,LONG,T,TOP,GRIDS,settings,most,mulberry32,chance,deal,cellsOf,placements,after,canFinish,finishes,keeps,working,finishers,shuffled,ROOM,start,next,place}})();
+  g.hope=false;if(!g.over)next(g,known);return r}
+ return{DEFAULTS,LONG,T,TOP,GRIDS,settings,most,mulberry32,chance,deal,cellsOf,placements,after,canFinish,finishes,keeps,working,finishers,shuffled,ROOM,start,next,place,lucky,stateOf,useLuck:f=>{lean=f}}})();
 if(typeof module!=='undefined')module.exports=Rules;

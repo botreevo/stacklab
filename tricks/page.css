@@ -65,3 +65,12 @@
 @media (orientation:landscape) and (max-height:520px){.play{gap:3px}#board{height:max(200px,100svh - 90px)}}
 .ghosts path{fill:none;stroke-linejoin:round}
 .ghosts text{font:700 12px sans-serif;fill:#1b2226;text-anchor:middle}
+.luck{display:grid;grid-template-columns:auto 40px 40px 40px auto;justify-content:center;align-items:center;gap:6px;color:var(--muted);font-size:.88rem}
+.luck[hidden],.odds[hidden],.top[hidden]{display:none}
+.luck button{min-height:36px;padding:0;font-size:1.1rem}
+.luck output{text-align:center;font-weight:600}
+.luck small{grid-column:1/-1;text-align:center;min-height:1.4em}
+.odds{display:flex;justify-content:center;gap:4px;margin:0;font-size:12px;color:var(--muted)}
+.odds span{display:grid;justify-items:center;padding:4px 3px;border-radius:8px;min-width:42px}
+.odds .on{background:var(--card);box-shadow:0 0 0 1px var(--rule)}
+.odds canvas{width:32px;height:16px}

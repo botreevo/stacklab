@@ -1,13 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id),{LONG,most}=Rules,query=new URLSearchParams(location.search),demo=['myth','finish'].find(d=>d===query.get('demo'))||'';
 if(demo==='finish'&&!query.has('finish'))query.set('finish','2');
-const settings=Rules.settings(query.toString());
-if(demo)Object.assign(settings,{pieces:100,last:true,finish:demo==='finish'?settings.finish||2:0});
+let settings=Rules.settings(query.toString());if(!Luck.ready)settings.luck=0;
+if(demo)Object.assign(settings,{luck:0,pieces:100,last:true,finish:demo==='finish'?settings.finish||2:0});
 const CELL=24,TOP=4,ROWS=16,GOLD='#fec665',NEAR=10; // rows 4 to 19 are drawn, as in the app. NEAR: pieces left when the last long one is announced
-const key='tricks',variant=(({pieces,last,longs,evens,finish:f})=>JSON.stringify({pieces,last,...longs===evens?{guarantees:longs}:{longs,evens},finish:f===3||f||undefined}))(settings); // written as the first versions did, so bests from then still count
+const key='tricks',variantOf=({pieces,last,longs,evens,finish:f,luck})=>JSON.stringify({pieces,last,...longs===evens?{guarantees:longs}:{longs,evens},finish:f===3||f||undefined,luck:luck||undefined});let variant=variantOf(settings); // written as the first versions did, so bests from then still count
 const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return{}}},write=change=>{try{localStorage.setItem(key,JSON.stringify({...read(),...change}))}catch{}};
 // The settings such a string stands for.
-const settingsOf=v=>{const{guarantees,finish,...rest}=JSON.parse(v);return{...rest,...guarantees===undefined?{}:{longs:guarantees,evens:guarantees},finish:finish===true?3:finish||0}};
+const settingsOf=v=>{const{guarantees,finish,...rest}=JSON.parse(v);return{...rest,...guarantees===undefined?{}:{longs:guarantees,evens:guarantees},finish:finish===true?3:finish||0,luck:rest.luck||0}};
+const signed=n=>n>0?'+'+n:n<0?'−'+-n:'0',withLuck=n=>n?` at luck ${signed(n)}`:'';
 const named=settings.pieces===100; // levels are for the full game: with any other number of pieces a result is only its tricks
 // Every game ever played here, for the ghosts in practice and for fitting a forecast to later. One given up has what it was left at too.
 const LOG='tricks-games',LOGGED=4000,kept=()=>{try{return JSON.parse(localStorage.getItem(LOG))||[]}catch{return[]}};
@@ -30,26 +31,52 @@ let practice=false,trail=null,ghosts=[],news=''; // practice: these pieces have 
 let spent=0,since=null,times=[]; // times: when each trick came, in ms on the clock. the clock runs from the first piece placed, while the page can be seen
 const elapsed=()=>spent+(since===null?0:performance.now()-since);
 const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden)since=performance.now()},rest=()=>{spent=elapsed();since=null};
-const save=()=>{if(!demo)write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice}})};
+const save=()=>{if(!demo)write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,...settings.luck&&{pieces:Trail.pack(game).pieces}}})};
 const newSeed=()=>{for(;;){const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1e6;if(demo||!playedBefore(seed,variant).length)return seed}};
 function rehearse(seed,known){const games=demo?[]:playedBefore(seed,variant);practice=!!known||games.length>0;trail=practice?Trail.build(games):null}
 function begin(seed,known){rehearse(seed,known);game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings);spent=0;since=null;times=[];flash=null;$('end').hidden=true;ready()}
-function ready(){lock=-1;ps=game.over?[]:Rules.placements(game.board,game.piece);
+function ready(){lock=foreseen=-1;ps=game.over?[]:Rules.placements(game.board,game.piece);
  ghosts=trail?Trail.from(trail,game).flatMap(m=>{const k=ps.findIndex(p=>p.turn===m.turn&&p.row===m.row&&p.col===m.col);return k<0?[]:[{k,tricks:game.tricks+m.more}]}):[];
  centres=ps.map(m=>Aim.centre(Rules.cellsOf(game.piece,m)));targets=Aim.spread(centres);disarm();dirty=true;show()}
 // A game left part way through is played again from its moves. Null if they no longer fit, as when the dealing has changed since.
 function replay(s,settings){
  const g=Rules.start(s.seed,settings);
- for(const[turn,row,col]of s.moves){if(g.over||!Rules.placements(g.board,g.piece).some(m=>m.turn===turn&&m.row===row&&m.col===col))return null;Rules.place(g,{turn,row,col})}
+ const known=s.pieces&&Trail.types(s.pieces);let n=0; // all but the one in hand
+ for(const[turn,row,col]of s.moves){if(g.over||!Rules.placements(g.board,g.piece).some(m=>m.turn===turn&&m.row===row&&m.col===col))return null;n++;Rules.place(g,{turn,row,col},known&&n<s.moves.length?known[n]:undefined)}
  return g.over?null:g}
 function resume(s){
- if(!s)return false;const there=settingsOf(s.variant),g=replay(s,there);if(!g)return false;
+ if(!s)return false;const there=settingsOf(s.variant);if(there.luck&&!Luck.ready)return false;const g=replay(s,there);if(!g)return false;
+ // An address that says nothing about luck carries on whatever game there is.
+ if(!query.has('luck')&&variantOf({...there,luck:0})===variantOf({...settings,luck:0})&&!(query.has('seed')&&s.seed!==linked()))adopt(there.luck);
  if(s.variant!==variant||query.has('seed')&&s.seed!==linked()){
   if(g.placed){const ts=s.times||Array(g.tricks).fill(s.spent),{mine,up,same}=settle(g,s.variant,{tricks:g.tricks,times:ts,ms:s.spent},s.practice,true),names=there.pieces===100;
-   write({game:null});news=up?`${names?'Level up':'New best'} from the game you left: ${standing(mine,names)}`:same?`The game you left counted: ${standing(mine,names)}`:''}
+   write({game:null});news=up?`${names?'Level up':'New best'} from the game you left${withLuck(there.luck)}: ${standing(mine,names)}`:same?`The game you left${withLuck(there.luck)} counted: ${standing(mine,names)}`:''}
   return false}
  begin(s.seed,s.practice);game=g;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready();run();return true}
 const linked=()=>{const n=parseInt(query.get('seed'),10);return Number.isFinite(n)?n>>>0:newSeed()};
+// ---------------------------------------------------------------- luck
+// The game in hand keeps the luck it began with: a change waits for the next one, unless nothing has been placed. The address follows.
+let wanted=settings.luck;
+function adopt(luck){
+ wanted=luck;if(luck!==settings.luck){settings={...settings,luck};variant=variantOf(settings);const url=new URL(location);if(luck)url.searchParams.set('luck',luck);else url.searchParams.delete('luck');history.replaceState(null,'',url)}
+ showLuck()}
+function showLuck(){$('luck').textContent=signed(wanted);$('less').disabled=wanted<=-2;$('more').disabled=wanted>=2;$('luckNote').textContent=wanted===settings.luck?'':'from the next game'}
+function change(by){wanted=Math.max(-2,Math.min(2,wanted+by));if(!game.placed&&!game.over){const seed=game.seed;adopt(wanted);again(seed,true)}showLuck()}
+$('less').onclick=()=>change(-.5);$('more').onclick=()=>change(.5);$('luckBox').hidden=!Luck.ready||!!demo;
+// The odds after a placement are worked out by a worker while it is being aimed at. If they aren't there when it is made, or there is no
+// worker, they are worked out then: the same code gives the same odds.
+const known=new Map(),keyOf=(s,luck)=>luck+'/'+s.left+'/'+s.tricks+'/'+s.board.map(v=>v?1:0).join('');let worker=null,busy=false,next=null,late=0;
+if(Luck.ready&&!demo)try{worker=new Worker('luck-worker.js');worker.onmessage=e=>{busy=false;known.set(e.data.key,e.data.odds);ask()};worker.onerror=()=>{worker=null}}catch{}
+function ask(){if(!worker||busy||!next)return;busy=true;worker.postMessage(next);next=null}
+function foresee(k){
+ if(!worker||k<0||!Rules.lucky(settings,game.dealt))return;
+ const r=Rules.after(game.board,game.piece,ps[k]),state=Rules.stateOf(r.board,settings,game.dealt,game.tricks+(r.full.length===4)),key=keyOf(state,settings.luck);
+ if(r.topped||known.has(key)){next=null;return}next={key,state,luck:settings.luck};ask()}
+Rules.useLuck((state,luck)=>{const key=keyOf(state,luck);let odds=known.get(key);if(!odds){late++;odds=Luck.odds(state,luck)}known.clear();return odds});
+// ?odds=on: what the piece in hand was dealt at.
+$('odds').hidden=query.get('odds')!=='on';document.querySelector('.top').hidden=!$('odds').hidden; // it takes the place of the page's header, to keep everything on a phone's screen
+const ODDS=[0,1,2,3,4,5,6].map(p=>{const e=document.createElement('span'),c=document.createElement('canvas'),b=document.createElement('b');c.width=64;c.height=32;e.append(c,b);$('odds').append(e);return e});
+function showOdds(){ODDS.forEach((e,p)=>{e.lastChild.textContent=game.odds&&!game.over?Math.round(100*game.odds[p])+'%':'–';e.className=p===game.piece&&!game.over?'on':''})}
 // ---------------------------------------------------------------- choosing a placement, as in the app
 let aimI=19.5,aimJ=5,placeI=19.5,placeJ=5,held=false,finger=null,drag=null,mouse=false,moved=false,dragged=!!read().dragged;
 let x0=0,y0=0,x=0,y=0,px=0,py=0,i0=0,j0=0,downAt=0;
@@ -111,8 +138,8 @@ function finish(done=demo?{}:settle(game,variant,result(),practice),quit){
  $('up').hidden=!higher;$('up').textContent=named?'Level up':'New best';$('end').classList.toggle('higher',higher);
  $('result').textContent=title(game.tricks);
  $('pips').replaceChildren(...Array.from({length:Math.min(100,most(settings))},(_,i)=>{const e=document.createElement('i');e.className=i<game.tricks?'on':'';return e}));
- const what=named?'level':'best',tricks=many(game.tricks,'trick');
- $('level').textContent=demo?tricks:done.practice?`Practice${mine?`. Your ${what}: ${standing(mine)}`:''}`:higher?old?`${named?tricks+'. ':''}You were at ${standing(old)}.`:named?tricks:'':same?`Matched your ${what}: ${standing(mine)}`:`Your ${what}: ${standing(mine)}`;
+ const what=(named?'level':'best')+withLuck(settings.luck),tricks=many(game.tricks,'trick');
+ $('level').textContent=demo?tricks:done.practice?`Practice${mine?`. Your ${what}: ${standing(mine)}`:''}`:higher?old?`${named?tricks+withLuck(settings.luck)+'. ':''}You were at ${standing(old)}.`:named?tricks+withLuck(settings.luck):'':same?`Matched your ${what}: ${standing(mine)}`:`Your ${what}: ${standing(mine)}`;
  const last=b=>timesOf(b).at(-1),took=quit?`Stopped with ${many(settings.pieces-game.placed,'piece')} left, after ${clock(spent)}`:game.topped?`Topped out on piece ${game.placed}, after ${clock(spent)}`:`All ${settings.pieces} pieces in ${clock(spent)}`;
  $('detail').textContent=demo?'This ending was set up for you.':`${named&&!higher?tricks+'. ':''}${took}${game.tricks?`, last trick at ${fine(last(now))}`:''}.${same&&game.tricks?better(now,old)?' Your quickest yet.':` Your quickest: ${fine(last(mine))}.`:''}`;
  const url=new URL(location);url.searchParams.delete('demo');url.searchParams.set('seed',game.seed);
@@ -125,15 +152,15 @@ function finish(done=demo?{}:settle(game,variant,result(),practice),quit){
 function giveUp(){
  rest();const done=settle(game,variant,result(),practice,true);if(!done.up&&!done.same)return false;
  game.over=true;save();ready();finish(done,true);return true}
-function again(seed,link,known){if(demo==='myth'){location.search='';return}if(demo){begin(seed);return}const url=new URL(location);if(!link)url.searchParams.delete('seed');query.delete('seed');history.replaceState(null,'',url);news='';begin(seed,known);save()}
-$('again').onclick=()=>again(newSeed());
+function again(seed,link,known){if(demo==='myth'){location.search='';return}if(demo){begin(seed);return}if(!known)adopt(wanted);const url=new URL(location);if(!link)url.searchParams.delete('seed');query.delete('seed');history.replaceState(null,'',url);news='';begin(seed,known);save()}
+$('again').onclick=()=>{adopt(wanted);again(newSeed())};
 $('same').onclick=()=>again(game.seed,true,true);
 function disarm(){clearTimeout(armed);armed=0;$('restart').textContent='New game'}
-$('restart').onclick=()=>{if(armed||game.over||!game.placed){disarm();if(game.placed&&!game.over&&!demo&&giveUp())return;again(newSeed())}else{$('restart').textContent='Sure?';armed=setTimeout(disarm,2500)}};
+$('restart').onclick=()=>{if(armed||game.over||!game.placed){disarm();if(game.placed&&!game.over&&!demo&&giveUp())return;adopt(wanted);again(newSeed())}else{$('restart').textContent='Sure?';armed=setTimeout(disarm,2500)}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){rest();save()}else run()});
 addEventListener('pagehide',()=>save());
 // ---------------------------------------------------------------- drawing
-const g=canvas.getContext('2d'),SOLID=Blocks.solid(CELL),GHOST=Blocks.ghost(CELL),EMPTY=Blocks.empty(CELL),RED=Blocks.empty(CELL,Blocks.RED),BADGES=Blocks.COLOURS.map((_,k)=>Blocks.badge(k));
+const g=canvas.getContext('2d'),SOLID=Blocks.solid(CELL),GHOST=Blocks.ghost(CELL),EMPTY=Blocks.empty(CELL),RED=Blocks.empty(CELL,Blocks.RED),BADGES=Blocks.COLOURS.map((_,k)=>Blocks.badge(k));ODDS.forEach((e,p)=>e.firstChild.getContext('2d').drawImage(BADGES[p],0,0));
 const put=(face,i,j)=>{if(i>=TOP)g.drawImage(face,j*CELL,(i-TOP)*CELL)};
 // Where a piece went before: a dashed line round the whole of it, inside its edge, where the one in hand has every cell outlined in its own
 // colour. Each has its own colour and depth, so that ones that overlap can be told apart, and turns solid while the aim is on it. Where they
@@ -147,7 +174,7 @@ function outline(cells,d){
   next.set(end(-1),end(1))}
  const start=next.keys().next().value,path=[start];for(let at=next.get(start);at!==start;at=next.get(at))path.push(at);
  return'M'+path.join('L')+'Z'}
-let traced='';
+let traced='',foreseen=-1;
 function trace(k){
  const now=ghosts.length?JSON.stringify([game.placed,game.piece,ghosts,ghosts.findIndex(m=>m.k===k)]):'';if(now===traced)return;traced=now;
  const make=(name,at,text)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const a in at)e.setAttribute(a,at[a]);if(text!==undefined)e.textContent=text;return e},lines=[],marks=[],all=ghosts.map(m=>Rules.cellsOf(game.piece,ps[m.k]));
@@ -166,17 +193,18 @@ function draw(now){
   for(const[i,j]of cells){put(GHOST[game.piece],i,j);if(ending&&i>=TOP){g.fillStyle='rgba(229,83,75,.6)';g.fillRect(j*CELL,(i-TOP)*CELL,CELL-1,CELL-1)}}
   const place=(e,a,b,i,j)=>{e.setAttribute(a,j*10+'%');e.setAttribute(b,(i-TOP)/ROWS*100+'%')};
   place($('aimLine'),'x1','y1',aimI,aimJ);place($('aimLine'),'x2','y2',...centres[k]);place($('aimDot'),'cx','cy',aimI,aimJ)}
- trace(k);
+ trace(k);if(k!==foreseen){foreseen=k;foresee(k)}
  $('aim').classList.toggle('off',k<0);
  g.fillStyle=Blocks.css(Blocks.ENDING);g.fillRect(0,CELL,240,2);
  // Where lines were cleared, fading over the board as it is now: the next piece can be placed at once.
  if(flash){const age=(now-flash.at)/(flash.trick?900:350);if(age>=1)flash=null;else{g.globalAlpha=(1-age)*(flash.trick?.9:.45);g.fillStyle=flash.trick?GOLD:'#faf3df';for(const i of flash.rows)g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1}}
  const trick=!!(flash&&flash.trick),left=settings.pieces-game.placed,pill=trick?'Trick!':'';
  if($('pill').textContent!==pill)$('pill').textContent=pill;$('pill').classList.toggle('trick',trick);
- const mine=demo?null:best(),coming=settings.last&&!game.over&&left<=NEAR,say=ending?'Red zone · This move ends the game':game.hope&&named?'A myth is still possible':!coming&&news?news:!coming&&practice&&!game.over?'Practice'+(ghosts.length>1?' · numbers: tricks made that way':ghosts.length?' · dashed: where you played before':''):!coming?game.over||!mine?'':`Your ${named?'level':'best'}: ${standing(mine)}`:left===1?'The last piece, and it’s long':`The last long piece is ${left-1} away`;
+ const mine=demo?null:best(),coming=settings.last&&!game.over&&left<=NEAR,say=ending?'Red zone · This move ends the game':game.hope&&named?'A myth is still possible':!coming&&news?news:!coming&&practice&&!game.over?'Practice'+(ghosts.length>1?' · numbers: tricks made that way':ghosts.length?' · dashed: where you played before':''):!coming?game.over||!mine?'':`Your ${named?'level':'best'}${withLuck(settings.luck)}: ${standing(mine)}`:left===1?'The last piece, and it’s long':`The last long piece is ${left-1} away`;
  if($('say').textContent!==say)$('say').textContent=say;$('say').className='say'+(ending?' warn':game.hope&&named?' hope':coming?' near':' quiet');
  $('rotate').setAttribute('aria-pressed',lock>=0);$('hint').hidden=dragged||game.over||game.moves.length>0}
 function show(){
+ showOdds();
  const left=settings.pieces-game.placed,b=$('piece').getContext('2d');b.clearRect(0,0,64,32);if(!game.over)b.drawImage(BADGES[game.piece],0,0);
  $('tricks').textContent=game.tricks;$('most').textContent='/'+most(settings);$('left').textContent=left;$('longs').textContent=game.longs;
  $('gone').style.width=100*game.placed/settings.pieces+'%';$('track').className='track'+(settings.last?'':' none')+(settings.last&&left<=NEAR&&!game.over?' near':'');

@@ -6,6 +6,7 @@ const Trail=(()=>{
  // A game as it is kept: the pieces as letters, and each move as two.
  const pack=g=>({pieces:g.pieces.map(p=>LETTERS[p]).join(''),moves:g.moves.map(([t,r,c])=>((t*24+r+4)*12+c+2).toString(36).padStart(2,'0')).join('')});
  const unpack=moves=>(moves.match(/../g)||[]).map(s=>{const n=parseInt(s,36),k=Math.floor(n/12);return{turn:Math.floor(k/24),row:k%24-4,col:n%12-2}});
+ const types=pieces=>[...pieces].map(c=>LETTERS.indexOf(c));
  // Where in a game this is: how many pieces are down, the one in hand, and which cells are filled. Two games that get to the same board
  // by different ways are at the same place, because all that can follow is the same.
  const place=(n,piece,board)=>n+LETTERS[piece]+board.map(v=>v?1:0).join('');
@@ -18,5 +19,5 @@ const Trail=(()=>{
     board=r.board;made+=r.full.length===4})}
   return trail}
  const from=(trail,g)=>g.over?[]:[...(trail.get(place(g.placed,g.piece,g.board))||new Map()).values()];
- return{pack,unpack,build,from}})();
+ return{pack,unpack,types,build,from}})();
 if(typeof module!=='undefined')module.exports=Trail;

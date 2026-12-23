@@ -1,10 +1,12 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
+let standIn=false; // whether luck is worked out by src/luck-stand-in.js
 (async()=>{
- const server=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(site,u.endsWith('/')?u+'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]});r.end(fs.readFileSync(f))}).listen(0);
+ const server=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=standIn&&u==='/tricks/luck.js'?path.join(__dirname,'luck-stand-in.js'):path.join(site,u.endsWith('/')?u+'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]});r.end(fs.readFileSync(f))}).listen(0);
  const root=`http://localhost:${server.address().port}/`,b=await chromium.launch();
  const open=async(o,q='')=>{const c=await b.newContext(o),p=await c.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&p.errors.push(m.text()));p.on('request',r=>{if(!r.url().startsWith(root))p.errors.push('request '+r.url())});await p.goto(root+'tricks/'+q);await p.evaluate(()=>document.fonts.ready);return p};
+ const b2=async o=>{const c=await b.newContext(o),p=await c.newPage();await p.addInitScript(()=>{delete window.Worker});await p.goto(root+'tricks/?luck=1&seed=4');return p};
  const shot=(p,n)=>p.screenshot({path:`${out}/tricks-${n}.png`}),near=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  // A plain player: keeps the last column open for long pieces while the stack is low, and otherwise avoids holes and height.
  const choose=p=>p.evaluate(()=>{let best=-1,most=-Infinity;ps.forEach((m,k)=>{const r=Rules.after(game.board,game.piece,m),h=[];let holes=0,rough=0,wells=0;
@@ -153,6 +155,26 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    // Two pages with the same game half played: it counts once.
    const d=await open(phone,'?seed=1921');await plain(d,()=>game.placed>=50);const e=await d.context().newPage();await e.goto(root+'tricks/?seed=1921');assert.equal(await e.evaluate(()=>game.placed),50);
    await plain(d,()=>false);await plain(e,()=>false);assert.deepEqual(await best(d),[10,1]);assert.deepEqual([...p.errors,...q.errors,...c.errors,...d.errors],[])},
+  luck:async()=>{
+   const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true},own=require('../luck.js').ready;
+   if(!own){const p=await open(phone,'?luck=1');assert(await p.isHidden('#luckBox'));assert.equal(await p.evaluate(()=>settings.luck),0);standIn=true}
+   const p=await open(phone,'?odds=on'),f=await finger(p),state=()=>p.evaluate(()=>({board:game.board.join(''),pieces:game.pieces.join(),luck:settings.luck,variant,odds:game.odds})),say=async()=>{await near(p);return p.textContent('#say')};
+   const put=k=>p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k),V='{"pieces":100,"last":true,"guarantees":false,"finish":2';
+   assert.deepEqual((await state()).odds.map(o=>Math.round(o*1000)),Array(7).fill(143));await p.evaluate(()=>scrollTo(0,9999));await shot(p,'luck-off');
+   // Before anything is placed a change is at once; after that it waits for the next game.
+   await p.tap('#more');await p.tap('#more');assert.equal(await p.textContent('#luck'),'+1');assert.equal(await p.textContent('#luckNote'),'');let s=await state();assert.equal(s.luck,1);assert.equal(s.variant,V+',"luck":1}');assert(p.url().includes('luck=1'));
+   await p.evaluate(()=>{scrollTo(0,0);late=0});for(let n=0;n<14;n++){const w=await choose(p);await dragTo(p,f,w);await p.waitForTimeout(60);await tap(p,f)}assert((await p.evaluate(()=>late))<=2,'the odds are there when the piece is placed: '+await p.evaluate(()=>late));
+   assert((await state()).odds.some(o=>Math.abs(o-1/7)>.01));await p.tap('#less');assert.equal(await p.textContent('#luckNote'),'from the next game');assert.equal((await state()).luck,1);await near(p);await p.evaluate(()=>scrollTo(0,0));assert(await p.evaluate(()=>document.getElementById('rotate').getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth));await shot(p,'luck-on');await p.tap('#more');
+   s=await state();await p.reload();assert.deepEqual(await state(),s,'a reload carries on');await p.goto(root+'tricks/?odds=on');assert.deepEqual(await state(),s,'so does the plain address');assert(p.url().includes('luck=1'));
+   // Its own level.
+   while(!await p.evaluate(()=>game.over))await put((await choose(p)).k);await p.evaluate(()=>document.getElementById('myth').hidden=true);const b=await p.evaluate(()=>read().best),t=await p.evaluate(()=>game.tricks);assert.deepEqual(Object.keys(b),[V+',"luck":1}']);assert((await p.textContent('#level')).length);await p.waitForTimeout(800);await shot(p,'luck-end');
+   // Practice: the same moves give the same pieces, whatever luck is set for the next game.
+   s=await state();await p.tap('#less');await p.tap('#same');assert.equal((await state()).luck,1);while(!await p.evaluate(()=>game.over)){const g=await p.evaluate(()=>ghosts.map(g=>g.k));assert.equal(g.length,1);await put(g[0])}assert.deepEqual([(await state()).pieces,(await state()).board],[s.pieces,s.board]);
+   assert.equal(await p.evaluate(()=>game.tricks),t);await p.evaluate(()=>document.getElementById('myth').hidden=true);await p.waitForTimeout(800);await p.tap('#again');assert.equal((await state()).luck,.5);assert.equal(await say(),'');
+   await p.goto(root+'tricks/?luck=0');s=await state();assert.equal(s.variant,V+'}');assert.equal(await say(),'');assert(await p.isHidden('#odds'));assert(await p.isVisible('#luckBox'));
+   for(let n=0;n<9;n++)if(await p.isEnabled('#less'))await p.tap('#less');assert.equal(await p.textContent('#luck'),'−2');assert.equal((await state()).luck,-2);assert.deepEqual(p.errors,[]);
+   // Without a worker everything is the same, only worked out later.
+   const c=await b2(phone);assert.equal(await c.evaluate(()=>worker),null);for(let n=0;n<5;n++)await tap(c,await finger(c));assert((await c.evaluate(()=>late))>=5);standIn=false},
   rotate:async()=>{const p=await open({viewport:{width:1280,height:800}},'?seed=1');
    // A piece with four turns: each way of rotating steps once through them, holds the turn while aiming, and lets go for the next piece.
    await p.evaluate(()=>{game.piece=6;ready()});const r=await box(p),turn=()=>near(p).then(()=>p.evaluate(()=>ps[hovered()].turn));await p.mouse.move(r.x+r.width/2,r.y+r.height*.9);
@@ -160,7 +182,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    for(const x of[.1,.35,.8]){await p.mouse.move(r.x+r.width*x,r.y+r.height*.9);assert.equal(await turn(),was)}
    await p.mouse.down();await p.mouse.up();assert.equal(await p.evaluate(()=>game.moves[0][0]),was);assert.equal(await p.evaluate(()=>lock),-1);
    const q=await open({viewport:{width:390,height:664},isMobile:true,hasTouch:true});await q.evaluate(()=>{game.piece=6;ready()});await near(q);const a=await q.evaluate(()=>ps[hovered()].turn);await q.tap('#rotate');assert.equal(await q.evaluate(()=>ps[hovered()].turn),(a+1)%4);assert.deepEqual([...p.errors,...q.errors],[])},
-  variants:async()=>{const p=await open({viewport:{width:900,height:700}},'?pieces=20&last=off&guarantees=off&seed=3');assert.deepEqual(await p.evaluate(()=>settings),{pieces:20,last:false,longs:false,evens:false,finish:0});await shot(p,'variant');
+  variants:async()=>{const p=await open({viewport:{width:900,height:700}},'?pieces=20&last=off&guarantees=off&seed=3');assert.deepEqual(await p.evaluate(()=>settings),{pieces:20,last:false,longs:false,evens:false,finish:0,luck:0});await shot(p,'variant');
    const first=await p.evaluate(()=>game.piece);await p.goto(root+'tricks/?pieces=20&last=off&guarantees=off&seed=3');assert.equal(await p.evaluate(()=>game.piece),first);
    await p.goto(root);await shot(p,'index');assert.deepEqual(p.errors,[])}};
  for(const k in parts)if(!process.argv[3]||process.argv[3]===k){await parts[k]();console.log(k,'ok')}

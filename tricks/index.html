@@ -13,6 +13,7 @@
 <main>
 <nav class="top"><a class="logo" href="../">Stack<i>Lab</i></a><a href="../">All demos</a></nav>
 <div class="play">
+<p class="odds" id="odds" hidden></p>
 <dl class="hud"><div class="now"><dt>Piece</dt><dd><canvas id="piece" width="64" height="32"></canvas></dd></div><div><dt>Tricks</dt><dd><span id="tricks"></span><small id="most"></small></dd></div><div><dt>Left</dt><dd id="left"></dd></div><div><dt>Long</dt><dd id="longs"></dd></div></dl>
 <div class="track" id="track"><i id="gone"></i><b id="wand"></b></div>
 <div class="boardwrap" id="wrap"><canvas id="board" width="240" height="384" role="img" aria-label="The board"></canvas>
@@ -26,10 +27,12 @@
 <p class="say" id="say" aria-live="polite"></p>
 <div class="actions"><button id="rotate" aria-pressed="false">Rotate</button><button id="restart">New game</button></div>
 <p class="note rules" id="rules">Clear four lines at once: that’s a trick, and nothing else scores.</p>
+<div class="luck" id="luckBox" role="group" aria-label="Luck" hidden><span>Luck</span><button id="less" aria-label="Less luck">−</button><output id="luck">0</output><button id="more" aria-label="More luck">+</button><small id="luckNote"></small></div>
 </div>
 </main>
 <div class="myth" id="myth" hidden><canvas id="rain"></canvas><div><b>Myth</b><span id="mythText"></span><button id="mythOn" class="primary">Go on</button></div></div>
 <script src="../blocks.js"></script>
+<script src="luck.js"></script>
 <script src="rules.js"></script>
 <script src="trail.js"></script>
 <script src="demos.js"></script>

@@ -1,4 +1,4 @@
-// Checks the dealing and the moves. usage: node rules-test.js [deal|moves|myth|drag|finish|ending|tail|luck|trail] [games]. With no part named, all of them.
+// Checks the dealing and the moves. usage: node rules-test.js [deal|moves|myth|drag|finish|ending|tail|luck|trail|lean] [games]. With no part named, all of them.
 const R=global.Rules=require('../rules.js'),Demos=require('../demos.js'),Aim=require('../aim.js'),assert=require('assert'),part=process.argv[2]||'',games=+process.argv[3]||200000,parts={};
 const S=R.settings('finish=off');assert(Math.abs(R.chance(99,9,0)-.4774)<5e-5,'chance '+R.chance(99,9,0));
 const sequence=(seed,s)=>{const r=R.mulberry32(seed),g={dealt:0,longs:0,ts:0},out=[];while(g.dealt<s.pieces){const p=R.deal(g,s,r);g.dealt++;g.longs+=p===0;g.ts+=p===6;out.push(p)}return out};
@@ -18,10 +18,10 @@ const u=sample(dealt(20000,R.settings('guarantees=off&last=off')));assert(Math.a
 // Each guarantee on its own, against whole random games thrown away unless they keep it.
 for(const[q,keep]of[['evens=off',a=>count(a,0)>=10],['longs=off',a=>count(a,6)%2===0]]){const v=R.settings(q),m=30000,x=sample(dealt(m,v)),y=sample(function*(){for(let n=0;n<m;){const a=Array.from({length:99},()=>Math.floor(Math.random()*7));a.push(0);if(keep(a)){n++;yield a}}}());
  for(const a of dealt(5000,v))assert(keep(a));assert(Math.abs(x.mean-y.mean)<.12&&Math.abs(x.meanT-y.meanT)<.12,q);if(q==='evens=off')assert(Object.keys(x.ts).some(t=>t%2));console.log(q,x.mean.toFixed(2),y.mean.toFixed(2),x.meanT.toFixed(2),y.meanT.toFixed(2))}
-assert.deepEqual([R.settings('guarantees=off'),R.settings('finish=on').finish,R.settings('finish=3').finish,R.settings('finish=off').finish],[{pieces:100,last:true,longs:false,evens:false,finish:0},2,3,0]);
+assert.deepEqual([R.settings('guarantees=off'),R.settings('finish=on').finish,R.settings('finish=3').finish,R.settings('finish=off').finish],[{pieces:100,last:true,longs:false,evens:false,finish:0,luck:0},2,3,0]);
 assert.deepEqual(['','finish=off','finish=2','finish=2&evens=on','finish=2&longs=on','finish=3','finish=2&guarantees=on'].map(q=>[+R.settings(q).longs,+R.settings(q).evens].join('')),['00','11','00','01','10','11','11']);
 // The usual game: any address that says nothing about the deal has it, and one that does means what it did before it was the usual one.
-const usual={pieces:100,last:true,longs:false,evens:false,finish:2},first={...usual,longs:true,evens:true,finish:0};
+const usual={pieces:100,last:true,longs:false,evens:false,finish:2,luck:0},first={...usual,longs:true,evens:true,finish:0};
 for(const[q,s]of[['',usual],['seed=7',usual],['finish=2',usual],['pieces=50',{...usual,pieces:50}],['last=off',{...usual,last:false}],['finish=off',first],['finish=off&guarantees=on',first],['guarantees=on',first],['evens=off',{...first,evens:false}],['pieces=50&longs=off',{...first,pieces:50,longs:false}],['finish=3',{...first,finish:3}]])assert.deepEqual(R.settings(q),s,q);
 // Where no myth is possible its pieces are even odds throughout, but for the last.
 {const at=[0,96,97,98].map(i=>[i,Array(7).fill(0)]);let few=0,n=12000;for(let i=0;i<n;i++){const r=R.mulberry32(i),g={dealt:0,longs:0,ts:0,tricks:0,board:new Uint8Array(200),order:R.shuffled(i)},a=[];while(g.dealt<100){const p=R.deal(g,usual,r);g.dealt++;a.push(p)}assert.equal(a[99],0);few+=count(a,0)<10;for(const[k,c]of at)c[a[k]]++}
@@ -126,4 +126,17 @@ parts.trail=()=>{const T=require('../trail.js'),r=R.mulberry32(9),keep=(g,seed)=
   const ways=T.from(forks,g),want=new Map();for(const e of all){const m=code(T.unpack(e.moves)[at]);want.set(m,Math.max(want.get(m)||0,e.tricks))}assert.deepEqual(new Map(ways.map(w=>[code(w),g.tricks+w.more])),want);
   const fresh=R.placements(g.board,g.piece).find(m=>!want.has(code(m)));R.place(g,fresh);assert.equal(T.from(forks,g).length,0)}
  assert(ended>40&&myths);console.log('trail ok:',steps,'moves followed,',ended,'games to the last piece,',myths,'to a myth')};
+// Luck: nothing at 0, the odds asked for otherwise, never in the last three, and all of it settled by the seed. With the network if it is there.
+parts.lean=()=>{const own=require('../luck.js'),L=own.ready?own:require('./luck-stand-in.js'),r=R.mulberry32(11);let asked=0;R.useLuck((x,l)=>{asked++;return L.odds(x,l)});
+ assert.deepEqual(['','luck=1','luck=-2','luck=9','luck=-9','luck=.6','luck=x','luck=-0.1'].map(q=>R.settings(q).luck),[0,1,-2,2,-2,.5,0,0]);
+ const random=g=>{const ps=R.placements(g.board,g.piece);let best=ps[0],low=-99;for(const m of ps){const x=R.after(g.board,g.piece,m),t=x.board.findIndex(v=>v),v=(t<0?200:t)+r()*25;if(v>low){low=v;best=m}}return best};
+ const zero=R.settings('luck=0');for(let seed=0;seed<30;seed++){const g=R.start(seed,zero),pieces=[];while(!g.over){assert(g.odds.every((o,p)=>Math.abs(o-(g.placed===99?+(p===0):1/7))<1e-12||g.placed>96));R.place(g,random(g))}}assert.equal(asked,0);
+ for(const l of[-2,-.5,1,2]){const s=R.settings('luck='+l),got=Array(7).fill(0),want=Array(7).fill(0);let n=0,var_=Array(7).fill(0);
+  for(let seed=0;seed<40;seed++){const g=R.start(seed,s);while(!g.over){assert(Math.abs(g.odds.reduce((a,b)=>a+b)-1)<1e-9);const left=100-g.placed;if(left>3){const o=L.odds(R.stateOf(g.board,s,g.placed,g.tricks),l);o.forEach((x,p)=>{assert(Math.abs(x-g.odds[p])<1e-12);want[p]+=x;var_[p]+=x*(1-x)});got[g.piece]++;n++}R.place(g,random(g))}
+   if(seed<5){const h=R.start(seed,s);for(const[turn,row,col]of g.moves)R.place(h,{turn,row,col});assert.deepEqual([h.pieces,h.board.join()],[g.pieces,g.board.join()]);
+    const k=R.start(seed,s);g.moves.forEach(([turn,row,col],i)=>R.place(k,{turn,row,col},i+2<g.moves.length?g.pieces[i+1]:undefined));assert.deepEqual([k.pieces,k.board.join(),k.random()],[g.pieces,g.board.join(),h.random()],'gone through with its pieces known')}}
+  got.forEach((x,p)=>assert(Math.abs(x-want[p])<=4.5*Math.sqrt(var_[p])+1,`luck ${l} piece ${p}: ${x} ${want[p]}`))}
+ // The last three: no luck, whatever the setting.
+ {const s=R.settings('luck=2');for(let seed=0;seed<20;seed++){const b=new Uint8Array(200).fill(1,170,199),a={...R.start(seed,s),board:b,dealt:97,placed:97,tricks:9},c={...a,settings:zero},was=asked;for(const left of[3,2,1]){a.dealt=c.dealt=100-left;for(let k=0;k<20;k++)assert.equal(R.deal(a,s,()=>k/20),R.deal(c,zero,()=>k/20))}assert.equal(asked,was)}}
+ console.log('lean ok:',asked,'odds worked out, by',own.ready?'the network':'the stand-in')};
 for(const k in parts)if(!part||part===k)parts[k]();

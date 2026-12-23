@@ -1176,6 +1176,24 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 
 Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match. Direct play of seed 2 is running.
 
+#### A Tetris-rate dial at 115,670 weights
+
+**One larger network with a dial makes more Tetrises per life than today's dial at 30%, 35% and 40% Tetris rates: over twice as many at 35% and 40%.** That passes the rule fixed before training: both larger seeds ahead of the better of today's two at all three rates. At 30% seed 2 passes only narrowly, by 16%, well inside the error.
+
+The same dial recipe as `tetris-rc-dial-SEED`, but for values of a life from 40,000 to 40M Tetrises instead of 12M, 7,800 updates from the larger networks at 500,000. Tetrises per life are quick estimates with 95% intervals, with search (three best landings, one piece ahead, when log risk is above -10), all on one replay seed not used to choose anything. [Data](results/tetris-larger-dial.csv), networks `models/tetris-s24-36-24-96-dial-SEED.bin`, recipe [endlessdial.sh](tools/endlessdial.sh).
+
+| Tetris rate | 115,670, seed 1 | 115,670, seed 2 | 51,898, seed 1 | 51,898, seed 2 |
+|---:|---:|---:|---:|---:|
+| 40% | 2.79M (2.19–3.56M) | 3.09M (2.44–3.91M) | 1.24M (1.07–1.44M) | 1.21M (1.05–1.40M) |
+| 35% | 4.45M (3.49–5.67M) | 5.01M (3.90–6.43M) | 2.09M (1.80–2.44M) | 2.10M (1.81–2.43M) |
+| 30% | 7.47M (5.00–11.15M) | 3.84M (2.79–5.28M) | 2.94M (2.49–3.47M) | 3.30M (2.70–4.03M) |
+
+- **The 30% row is the weakest.** The two larger seeds are a factor of two apart there, from 26 and 42 replayed deaths, so don't read a size of gain from it.
+- **It covers 51% down to 14% (seed 1) or 9% (seed 2)**, falling steadily with no jumps. Seed 1 on [its table](results/dial/rate-table-larger-1.csv), seed 2 on [its own](results/dial/rate-table-larger-2.csv). On fresh pieces every target from 15% to 40% came within 0.4 points ([1](results/dial/rate-check-larger-1.csv), [2](results/dial/rate-check-larger-2.csv)). Rates above about 45% weren't tested for lives.
+- **The two larger seeds share a start**, as [above](#115670-weights-at-a-price-of-1500000), so they aren't fully independent.
+- **Whether it's the well or the size stays open.** The larger networks keep their well at the right edge, today's dial near the middle.
+- **Cost:** about 57 µs a move against 34, greedy, and 2 core-hours a seed for the dial stage alone (0.9 s an update on one core, against the clock on a busy machine).
+
 #### 51,898 weights don't keep an edge well in this training
 
 **Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. **Whether it's the well or the size stays open:** there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).

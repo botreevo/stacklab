@@ -1438,12 +1438,3 @@ How much would a faster player gain, and can we have one? [Playing close calls o
 The code goes into the shared evaluation files behind a build switch, off by default, and the default build must play exactly as before.
 
 **Done, stopped after step 1.** Twice the time gains 0.019 ± 0.020 Tetrises, under 0.05 ([results](RESULTS.md#more-time-for-the-record-player-nothing-to-gain)). Steps 2 and 3 had been started while those races ran, so there's also [a build that plays the same in 24% less time](RESULTS.md#the-same-play-in-a-quarter-less-time).
-
-## Is it the side behind that gains by playing to win? (fixed 23 December, 21:10 UTC, before any of these games)
-
-[The first handicap round](RESULTS.md#handicapped-games-first-round) gave a hint, found afterwards: with luck out, aiming to win gained about 2 points when the rival had the kinder pieces and nothing when the player had them. Is that so on new games?
-
-- **Players** as in that round, with the price for equal time set again on the same development games, as the faster build changes the times. That build (`SWIFT=1`) plays the same.
-- **Games:** from empty boards at favour .5, new games from 4020000000 on, 4,000 of each: aiming to win against a favoured rival, aiming to win while favoured, and aiming for Tetrises against a favoured rival. Played once, by `tools/handicap.sh OUT behind`, which was tried first on 8 development games of each.
-- **Measure:** the edge over aiming for Tetrises when the rival is favoured, less the edge when the player is, luck out. The hint holds if that's over two standard errors. The error should be about 1.0 points, and the first round had 1.8 and 3.2.
-- **Beside it, deciding nothing:** the same split by who is ahead in Tetrises on the 2,000 [uneven starts](RESULTS.md#playing-to-win-with-the-new-best-network) already played from both sides. All that's missing is two copies aiming for Tetrises on them. An older player gained about the same behind (2.6 ± 0.8 points) as ahead (2.1 ± 0.9), so a handicap in pieces may differ from one in Tetrises.

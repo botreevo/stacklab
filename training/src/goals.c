@@ -55,6 +55,12 @@
 #ifndef EVENLY
 #define EVENLY 0
 #endif
+// SOFTEN=x: between the two. Errors are divided by v(1-v) to the power x, v the chance: 0 is EVENLY=1, 1 is the old way.
+#ifdef SOFTEN
+#define WEIGH(w) powf(w,SOFTEN)
+#else
+#define WEIGH(w) (EVENLY?1:(w))
+#endif
 #ifndef LOWEST
 #define LOWEST 0
 #define HIGHEST 0
@@ -193,7 +199,7 @@ static void train(void){
     Example *e=buf+j;if(!e->most)continue;
     Cache c;forward(&e->b,&s.net,&online,&c);float p[K],d[K]={0};answers(&head.net,&c,e->most,p);
     // Cross-entropy's gradient over the output's variance: errors count in proportion to how likely the goal is.
-    for(int k=0;k<e->most;k++){float v=e->v[k],w=(v>1e-6f?v:1e-6f)*(1-v>.01f?1-v:.01f);d[k]=(p[k]-e->y[k])/(EVENLY&&k!=e->taught?1:w);d[k]=d[k]>5?5:d[k]<-5?-5:d[k];if(k==e->taught)d[k]*=tenWeight;if(k==e->own)d[k]*=OWN;else if(ONLY)d[k]=0;if(!epoch)loss+=fabsf(d[k])/N;}
+    for(int k=0;k<e->most;k++){float v=e->v[k],w=(v>1e-6f?v:1e-6f)*(1-v>.01f?1-v:.01f);d[k]=(p[k]-e->y[k])/(k==e->taught?w:WEIGH(w));d[k]=d[k]>5?5:d[k]<-5?-5:d[k];if(k==e->taught)d[k]*=tenWeight;if(k==e->own)d[k]*=OWN;else if(ONLY)d[k]=0;if(!epoch)loss+=fabsf(d[k])/N;}
     for(int k=0;k<K;k++)gh.w[D][k]+=d[k];
     for(int h=0;h<D;h++){float a=0;for(int k=0;k<K;k++){a+=d[k]*head.net.w[h][k];gh.w[h][k]+=d[k]*c.sum[h];}pull[h]=a;}
     backBoth(&c,0,0,&g,&dt,&e->b);

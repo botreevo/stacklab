@@ -80,6 +80,18 @@ static float knownEnd(const Board *b,int h){
 #endif
 #include "ten.h"
 #endif
+// LATER=1, for races longer than the plan: a board is also worth its chance of surviving the plan, by the network's own survival
+// output, times what the pieces after the plan are worth. race.c sets that once a move from the pieces left: LATER_WORTH in the
+// environment is points a piece. Without it a death costs no more than the pieces within the plan.
+#ifndef LATER
+#define LATER 0
+#endif
+#if LATER
+#if SYM||TEN||LASTI||WITHGEN||SPREAD||!SPATIAL||defined LINES
+#error "LATER is written for one plain network"
+#endif
+static float laterWorth;
+#endif
 static float value(Board b,int h){
 #if TEN
  {float known;if(tenKnown(&b,h,&known))return TENPAY*known;}
@@ -112,6 +124,9 @@ static float value(Board b,int h){
   if(!MOST)total+=v;else if(!j||v>total)total=v;
 #else
   total+=1000.f*network(reflect[j]?&m:&b,j,&c);
+#if LATER
+  if(laterWorth)total+=laterWorth*probability(nets+j,&c);
+#endif
 #endif
  }
 #if SYM==3

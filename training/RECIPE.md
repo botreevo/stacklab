@@ -267,6 +267,17 @@ build/train SEED 8200
 
 Steering the well is [one more step](#optional-steer-the-well-to-the-right), and these results include it. Every race: `R-SEED`, `RS-SEED` and, for the four new seeds, `unchanged-SEED` in [results/tetris-recipe](results/tetris-recipe). The other four unchanged seeds are `tetrises-after-1000` in [races.csv](results/tetris-recipe/races.csv).
 
+### Reading the board by rows only: the rule, written before the runs
+
+**Written at 04:42 UTC on 23 December, before any of these runs.** The network reads the board twice, by rows and by columns. Can the column half go? `-DCOLF=0`, on top of [the recipe without the residual layer and the survival output](#paid-for-tetrises-only) (RS), which is the unchanged side here. That leaves about 32,800 weights of 47,673. If RS turns out worse with search in the races now running, this waits.
+
+- **Runs:** the same eight seeds, 8,200 updates, steered to a right well at 2,400, as before. Nothing is chosen on the way.
+- **Declared test: equal updates, without search.** Tetrises a race, 8,192 paired races a seed, blocks 0–31, with the spread between the eight seeds as the error. Level is −0.10 or better. Worse is below −0.10 and more than twice the error below zero. Anything else is unresolved.
+- **Then with search at equal time,** set up and judged as in [the plan for RS](PLAN.md#the-simple-recipe-with-parts-left-out-with-search-at-8200-updates-fixed-23-december-0424-utc-before-any-race), with a price set from timing alone. It's skipped only if the loss without search is more than 0.50.
+- **The columns go** if they're level with search, unless they're worse without it by more than 0.50. If they're level without search but not with it, they stay.
+- **Beside it:** seconds an update with both trainers side by side, and time a move with search.
+- No seeds or races are added.
+
 ### The finish: a running average beats it
 
 **Averaging the network over about the last 1,000 updates beats the decayed finish at the same number of updates, on both seeds and at both lengths,** by 0.29 and 0.74 points of max. Reaching back 3,000 is much worse on one seed. A copy was kept every 40 updates of the constant-rate runs from 2,400 on, and the averages were worked out afterwards, so training was untouched. Both time constants and both lengths were fixed before any race. 8,192 paired greedy races each, blocks 0–31; ± is race luck only.

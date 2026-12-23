@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 09:45. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 09:58. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -21,7 +21,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo5 | The endless dial at 287,170 weights is no better than the 115,670 one (1.07 times the Tetrises a life, asked for 1.5), so that size is closed. Now two pieces ahead on risky boards for both 115,670 dials, at 40% and 35% | Direct play of the best setting, if it's clearly ahead | first result about 11:30 |
 | Turbo8 | The network taught the search's own values passes: 15.3 ± 1.9% of the error on its one test. Two more seeds, then races at equal evaluations | One fit on both sets of labels at once. The better of this and Turbo3's becomes the 340 record candidate, and Turbo8 makes its pruner | seeds 09:30, then time to be given |
 | Turbo9 | **Item 35:** the chance of ten Tetrises from the piece sequence alone, starting with the perfect-ten player we have | Outright counts of each piece against a network | time to be given |
-| Turbo10 | One network for every length fails its gate at 340 pieces, closed for now. Now a larger high-rate dial for 10,000 pieces | A pruner of its own for the dial there | time to be given |
+| Turbo10 | A pruner of its own for the 10,000-piece record dial: it drops the best move 4.6% of the time, the borrowed one 19.8%. Timed, then raced at equal time. A larger high-rate dial (115,670 weights) is training | Confirm on reserved races if it leads by 5 or more | races about 11:30, dial about 13:30 |
 | Turbo11 | Two students taught by the four best networks, against two networks simply trained for longer; a student must win by 0.05 | The better one with search | about 11:45 |
 | Turbo12 | **Item 33:** the first network that aims for n or more helps at 8 (+2.7 points) and 9 (+3.2) with even odds, not at 5 to 7. A second round three times as long is running; pieces per ten and the goals with search meanwhile | Training with restarts, from the second round | pieces per ten 10:20, with search 10:45, second round 13:00 |
 | Turbo13 | New test positions (seeds 41001–41032), done about 10:15. Then [why less error doesn't make more Tetrises](PLAN.md) at 340 pieces, move by move | A change to targets or weights that should gain | about 12:15 |

@@ -364,6 +364,28 @@ Goals 5 to 9 gain the most: 9 or more comes 2.2 times as often. The network was 
 
 [Strength](results/goals-final-strength.csv), [chances](results/goals-final-chances.csv), [final counts](results/goals-final-counts.csv). [`src/goals.c`](src/goals.c) with `TENPLAYER`, [`tools/ending_head.py`](tools/ending_head.py), [`tools/goals_final.sh`](tools/goals_final.sh).
 
+### Two ways to weaken it
+
+**Weakened by the logarithm of the odds, the player slips when the goal is in the balance and concentrates when it's safe. Weakened by the plain chance, it's careless when the goal is safe and plays nearly at random when it's hopeless.** For step 2's design, which Andrew hasn't settled. It's only a stand-in: the finished network's chances assume best play afterwards, and step 2's won't. Each landing is played with odds in proportion to exp(skill x worth).
+
+![How the two weakened players end their games, when they make mistakes, and three example boards](results/goals-weakened.png)
+
+| | Skill | Goal | Makes it | Average | Tops out | Tetris rate |
+|---|---:|---:|---:|---:|---:|---:|
+| Plain chance | 100 | 5 | 59.0% | 3.91 | 44% | 55% |
+| Log of the odds | 9.5 | 5 | 55.1% | 3.98 | 41% | 56% |
+| Plain chance | 100 | 8 | 27.7% | 4.28 | 67% | 84% |
+| Log of the odds | 20 | 8 | 28.5% | 4.85 | 56% | 79% |
+| Log of the odds | 9.5 | 8 | 5.8% | 2.78 | 82% | 64% |
+| Best play | | 5 | 95.3% | 5.87 | 6% | 69% |
+| Best play | | 8 | 47.2% | 5.96 | 39% | 85% |
+
+- **The log-odds player looks more like a person to me,** because a person who's nearly out of the running still stacks sensibly, and doesn't relax while there's a Tetris to build. That's a judgement. No human games were compared.
+- **For the plain-chance player,** being a little careless when safe is human too. And it needs one skill for both goals, where log odds needs 9.5 to make 5 as often and 20 to make 8 as often. Which of these fits real players isn't known.
+- **What it does once the goal is lost hardly matters.** In the games where it was lost, on the same deals, the three rules average: the most with at least an even chance 4.03, the best average 4.00, the next goal down 3.93, each ± 0.04, for best play going for 8. Going for 5 at log odds 9.5 they average 2.05, 2.04 and 2.00, each ± 0.03. The next goal down tops out most often. "Lost" means that it can't be reached by count. A goal with a tiny chance is still chased.
+
+5,000 games a row. [Final counts](results/goals-weakened-counts.csv), [mistakes](results/goals-weakened-mistakes.csv), [after the goal is lost](results/goals-weakened-after.csv), [`src/weakplay.c`](src/weakplay.c), [`tools/weak_picture.py`](tools/weak_picture.py).
+
 ### Playing for n or more Tetrises, first round
 
 **A player that aims for n or more gets 9 or more in 13.8% of games against the ordinary player's 8.4%, and is no better at 6 or 7 or more. It was still improving when training stopped.** One network for each game, ten outputs ([`src/goals.c`](src/goals.c)), 12,000 updates from the [100-piece networks](models/hundred). A second round is running. No search, 20,000 fresh games a goal, both players on the same deals. [Every number](results/goals-round1.csv).

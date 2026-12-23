@@ -517,3 +517,17 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
 - No partial results are read. Whatever it shows is published.
 - **Done, 09:32 UTC: confirmed at all three times,** by 0.18, 0.20 and 0.16 ± 0.02 Tetrises with luck out ([results](RESULTS.md#the-same-comparison-on-fresh-races)).
+
+## The playout-taught networks at 1,000 pieces (fixed 23 December, 09:40 UTC, before their 340-piece result was seen and before any race here)
+
+Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) help at 1,000 pieces, where Tetris-only 1 holds [the record](RESULTS.md#1000-pieces-confirmed)?
+
+- **Only if they win at 340 pieces.** Otherwise nothing is raced.
+- **Players:** `models/playouts/tetris-only-1-searchfit-440k-1.bin` and `-2.bin`, two seeds of one fit, against `models/taught/tetris-only-1-24000-avg3000.bin`. All have the record's search: Tetris-only 1's pruner and table, up to three ahead, built as for the record.
+- **Equal network evaluations:** Tetris-only 1 at .0003 makes 806 a move, and the two at .00037 make 794 and 799, over 128 races of 1,000 pieces each on block 60. Their scores weren't looked at.
+- **Races:** 4,096 each on **blocks 232–247, which nothing has used**, the same pieces for all three. **They count as used at 1,000 pieces once this starts.** If time runs short, seed 2 stops first and seed 1 is reported alone.
+- **Main test:** the mean of the two seeds' leads in Tetrises, paired, luck out, judged by taught seed 1 without search. It helps if that is more than 2 standard errors above 0. Each seed's lead, plain differences, Tetris rate, NES score, topping out and average luck are given beside it.
+- **Size:** each lead should be good to about ±0.08 and the mean to about ±0.07. A lead of 0.09 at 340 pieces would be about 0.26 here if it grew with length.
+- **Not a record attempt.** That would need its own plan and unused blocks. The better seed isn't picked for one on these races alone.
+- No partial results are read.
+- **Started at 09:41 UTC.** Both won at 340 pieces, by 0.074 ± 0.016 Tetrises on average with luck out. In proportion that would be 0.22 here, about 3 standard errors.

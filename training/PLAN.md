@@ -637,3 +637,16 @@ Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-h
 - **Not a record attempt.** That would need its own plan and unused blocks. The better seed isn't picked for one on these races alone.
 - No partial results are read.
 - **Started at 09:41 UTC.** Both won at 340 pieces, by 0.074 ± 0.016 Tetrises on average with luck out. In proportion that would be 0.22 here, about 3 standard errors.
+
+## Are the teachers needed for the record? The simple recipe trained on for longer (fixed 23 December, 11:05 UTC, before any race)
+
+The best network at 340 pieces, `tetris-only-1-24000`, learnt from two 5x networks, played itself for 24,000 updates paid for NES score, then 24,000 more paid for Tetrises only. The [simple recipe](RECIPE.md#at-full-length-with-search) starts from random weights, and at 27,800 updates is level with taught seed 1, the network Tetris-only 1 was continued from. If it's continued in the same way, does it catch Tetris-only 1 too?
+
+- **Training:** the four networks `models/onephase-tetris-SEED-27800-avg1000.bin` go on from their last states for 24,000 updates at .0001, paid for Tetrises only, with [`tools/carry.py`](tools/carry.py), as Tetris-only 1 did. The network scored is the average over the last 3,000 updates, whatever the curves show. They end at 51,800 updates. The taught ones had 48,000 of self-play and their fitting.
+- **Races:** 340 pieces, blocks 16–23, 2,048 a network, once, the same pieces for all. My networks haven't played them. Standard search on every side: up to three pieces ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`, `TETRIS_ONLY=1`.
+- **Against:** Tetris-only 1 and, beside it, Tetris-only 2, its partner from the other taught seed. One network says little about a way of training, so the mean of the two is the fairer picture. Tetris-only 1 is also the better of the two on older blocks.
+- **Equal time.** Tetris-only 1 and 2 play at .001. The recipe's four get one price, set by timing on block 60 to within 5% of the two's time a move, before any score is looked at. It starts at .001.
+- **Measure:** Tetrises a race, luck out, with taught seed 1 as the judge. The error is the spread between the four seeds. Plain difference, NES score, Tetris rate and topping out beside it.
+- **Rule for the way of training,** on the mean of the four less Tetris-only 1. At −0.05 or better, the teachers aren't needed. Below −0.05 by more than twice the error, they still are, at this length. Anything else is unresolved.
+- **Rule for the next step,** from the coordinator: if the best of the four is within 0.10 of Tetris-only 1, it gets its own pruner and table (`tools/refit.sh`) and meets the best player on fresh blocks. The best of four flatters itself, so only those fresh races would count for it.
+- **Also reported, deciding nothing:** what the 24,000 updates added, without search on blocks 0–31.

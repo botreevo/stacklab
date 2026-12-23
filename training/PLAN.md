@@ -1005,7 +1005,7 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 - **Weak points:** C plays on and values the end, so the test leans towards C and against both arms. The new units have only this one fit to learn in. A shape with more hidden units might do better; it isn't tried here.
 - **Expected:** +0.01 for the wider one, 0.00 for the control. The guess is that it holds more and wins little.
 
-### The same test with more hidden units: 36/24/96 (fixed 23 December, 18:12 UTC, before any fit)
+### The same test with more hidden units: 36/24/96 (fixed 23 December, 18:10 UTC, before any fit)
 
 The test above widens the features and keeps 64 hidden units. Hidden units may be what matters. Requested by the coordinator, at Turbo3's suggestion.
 

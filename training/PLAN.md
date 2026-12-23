@@ -290,3 +290,13 @@ Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-
 - **Nothing is chosen from these races,** and whatever they show is published.
 
 **Done: it passes,** +0.228 ± 0.057 plain and +0.322 ± 0.018 with the luck out ([results](RESULTS.md#a-new-record-in-tetrises)).
+
+## Are the search's own values better targets? (fixed 23 December, 05:42 UTC, before any value was computed)
+
+The coordinator's idea: carry on Tetris-only 1 with targets backed up by the search from three pieces ahead, whoever plays the moves. Training on values from one piece deeper [showed no gain with search](RESULTS.md#self-play-that-learns-the-searching-players-values), +0.02 ± 0.05, so there are cheap checks first.
+
+1. **Are they closer to the truth?** On the [playouts already stored](results/headroom-landings.csv.gz) (whole races, 192 a landing, student network), take each rival's gap to the chosen landing by four values: the student's own, and backed up from one, two and three pieces ahead with its pruner. The error is what's left of the playouts' gap after 10 pieces, after the best straight line, with the playouts' own noise removed. **Pass: three ahead has at least 25% less error variance than one ahead, the ordinary target's look, by more than two standard errors over races.** After 3 and 30 pieces it's given beside it.
+2. **Did the earlier try do anything?** The two networks trained on the one-deeper targets alone are raced with search on blocks 8–15 with the luck out, against their ordinary controls. That's 2,048 races each, ± 0.018 on the mean. **Pass: more than two standard errors above 0.**
+3. **What would an update cost?** Seconds an update with three-ahead targets against ordinary ones.
+
+Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in front of them.

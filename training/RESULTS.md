@@ -448,12 +448,36 @@ It meets the rule set beforehand: at least 18 of 20 equal groups within two erro
 | 9 | 1.09% | 1.09% | 1.53 ± 0.14% | 0.98% | 7.5 | 17.9% |
 | 10 | 3.01% | 2.96% | 4.69 ± 0.26% | 2.69% | 7.7 | 23.7% |
 
-- **With search the same deals are kind,** in the same order. Search makes 1.6 times as many tens on these 40,000 deals. The network's number is for the player without search, so with search a deal's chance is about 1.6 times what it says.
+- **With search the same deals are kind,** in the same order. Search makes 1.6 times as many tens on these 40,000 deals. The network's number is for the player without search, so with search a deal's chance is about 1.6 times what it says, [tested below](#and-for-the-player-with-search).
 - **The ordinary known-I player,** which wants the most Tetrises, not ten, also does better on them, 7.7 against 4.9 on average. The earlier network is the same player after 6,000 updates, so that isn't an independent check.
 
 **To use it:** [`browser/kind.js`](browser/kind.js) with [`browser/kind.bin`](browser/kind.bin), 57 KB. It takes 97 pieces as numbers 0 to 6 for I O J L S Z T and gives one chance between 0 and 1, in 4 ms here. It agrees with the C to 5 parts in a million on 300 deals. It says nothing useful before 97 pieces are known, and it's about this player, not a person.
 
 [By count of every piece](results/kind/counts.csv), [I with even and odd T](results/kind/i-and-t.csv), [by what it says](results/kind/top.csv), [twenty groups for each step](results/kind/groups.csv), [tenths](results/kind/tenths.csv), [every test deal still alive after 97](results/kind/alive.csv.gz). The network is [`models/hundred/kind-ten.net`](models/hundred/kind-ten.net), by [`src/kind.c`](src/kind.c), [`tools/kind.py`](tools/kind.py) and [`tools/kindmore.py`](tools/kindmore.py). The rule is in [PLAN.md](PLAN.md). One detail was settled on the setting-choosing deals, before the test: a group with no ten at all takes its error from the predicted chance, as its own would be zero.
+
+#### And for the player with search
+
+**Multiply by 1.57. One factor passes the test set beforehand, but on the kindest deals it says about a tenth too much.** The network's number is for the player without search. Search (the best four landings) makes more tens on every kind of deal.
+
+I played 175,740 new deals with search, 5,990 tens in all, with kind deals drawn far more often so that there are tens to count. 105,444 were used to fit, 17,574 to choose settings and 52,722 to test once. In the table each deal is weighted back, so the shares are for ordinary deals.
+
+| The network says | Test deals | Times 1.57 | What happens with search | Tens behind it | Errors apart |
+|---|---:|---:|---:|---:|---:|
+| below 0.3% | 4,826 | 0.095% | 0.082 ± 0.02% | 8 | −0.6 |
+| 0.3 to 0.75% | 7,857 | 0.77% | 0.85 ± 0.07% | 68 | 1.0 |
+| 0.75 to 1.5% | 11,628 | 1.67% | 1.65 ± 0.09% | 200 | −0.2 |
+| 1.5 to 2.5% | 10,610 | 3.01% | 3.08 ± 0.12% | 333 | 0.5 |
+| 2.5 to 4% | 9,517 | 4.90% | 4.60 ± 0.16% | 446 | −1.8 |
+| 4 to 6% | 5,649 | 7.57% | 7.09 ± 0.27% | 400 | −1.8 |
+| 6 to 9% | 2,238 | 11.2% | 10.4 ± 0.5% | 232 | −1.5 |
+| more than 9% | 397 | 16.3% | 13.3 ± 1.4% | 53 | −2.2 |
+
+- **The rule:** at least seven of the eight bands within two errors and all within three, and a line in the log odds no better by more than two errors. Seven are, the worst is 2.2, and the line is no better (0.6 errors worse on ordinary deals, 0.8 better counting each deal once).
+- **It isn't quite constant, though.** The top four bands all came out below what it says. That made me look at all 175,740 deals together, after the test and so not part of it: search multiplies the tens by 1.63 ± 0.03 where the network says less than 2.5%, 1.54 ± 0.02 from 2.5 to 6%, and 1.41 ± 0.04 above that. Kind deals leave search less to add.
+- **Training the network further on these games** did no better than the line by the rule: 1.5 errors ahead on ordinary deals. It was the most honest of the three, 20 of 20 equal groups within two errors, against 19 for the line and 17 for one factor. I haven't put it in the browser.
+- **To use it:** take `kind.js`'s number times 1.57. Where `kind.js` says more than 6%, expect the real chance to be about a tenth lower than that gives.
+
+[Bands for all three corrections](results/kind/search-bands.csv). [Rule](PLAN.md#how-kind-is-a-sequence-item-35-rule-fixed-23-december-before-the-players-network-existed).
 
 ### A forecast of the points still to come
 

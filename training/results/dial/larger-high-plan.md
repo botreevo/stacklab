@@ -66,3 +66,22 @@ None earns the block 3 race.
 So the pruner is sound, and the adaptive search spends its time badly for this player. The times are from different hours on a busy machine.
 
 **Next, fixed at 11:45 UTC before these are raced:** four cheaper versions of the last row on the same 64 races: 1 reply kept to 80% and to 95%, best 2 with 2 replies kept to 80%, and 2 replies kept to 60%. The one with the most Tetrises, luck out, among those within best 3's time (timed in turn with it on block 60) is raced on block 3, races 96–255. The bar is the one above: at least 5 over best 3 and more than 2 standard errors.
+
+**Results (12:55 UTC).** Block 2, races 0–63, luck out. Times are medians of five races each, taken in turn on block 60:
+
+| Every move, own pruner | less best 3 | ms a move (best 3: 1.02) |
+|---|---:|---:|
+| Best 3, two ahead, 1 reply, kept to 80% | **+13.6 ± 2.8** | **0.92** |
+| Best 3, two ahead, 1 reply, kept to 95% | +16.8 ± 2.7 | 1.28 |
+| Best 2, two ahead, 2 replies, kept to 80% | +5.0 ± 3.0 | 0.91 |
+| Best 3, two ahead, 2 replies, kept to 60% | +5.6 ± 2.5 | 0.99 |
+
+The first was chosen by the rule and raced on fresh races, block 3, 96–255, 160 pairs. **It passes:**
+
+| | Tetrises | less luck | NES score, % of max | topped out |
+|---|---:|---:|---:|---:|
+| High dial 1, best 3 two ahead, own pruner | **678.1 ± 2.5** | 672.3 ± 0.9 | 72.8% | 5.0% |
+| High dial 1, best 3 one ahead (the confirmed player) | 655.6 ± 5.3 | 657.2 ± 1.4 | 70.7% | 7.5% |
+| Lead | +22.5 ± 4.6 | **+15.1 ± 1.6** | +2.1 | |
+
+It isn't confirmed yet: these are development races. ([Races](own-pruner-10000.csv); pruner: `models/pruner/high-dial-1.net`.)

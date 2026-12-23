@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" font-family="system-ui,sans-serif" font-size="13"><rect width="920" height="560" fill="#fff"/>
+<text x="64.0" y="30.0" text-anchor="start" fill="#191919" font-size="18" font-weight="600" stroke="#fff" stroke-width="4" paint-order="stroke">How many piece sequences allow a perfect ten?</text>
+<text x="64.0" y="52.0" text-anchor="start" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">4,000 random sequences of each kind, known in advance, always opening the board the ten player likes best.</text>
+<circle cx="70" cy="77" r="6" fill="#257de0"/>
+<text x="82.0" y="81.5" text-anchor="start" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">First 97 pieces, settled ending: a ten is still possible</text>
+<circle cx="472.40000000000003" cy="77" r="6" fill="#f47230"/>
+<text x="484.4" y="81.5" text-anchor="start" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">All 100 pieces fixed, the last an I</text>
+<line x1="64" x2="880" y1="496.0" y2="496.0" stroke="#e7e7e7"/>
+<text x="56.0" y="500.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">0%</text>
+<line x1="64" x2="880" y1="432.0" y2="432.0" stroke="#e7e7e7"/>
+<text x="56.0" y="436.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">15%</text>
+<line x1="64" x2="880" y1="368.0" y2="368.0" stroke="#e7e7e7"/>
+<text x="56.0" y="372.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">30%</text>
+<line x1="64" x2="880" y1="304.0" y2="304.0" stroke="#e7e7e7"/>
+<text x="56.0" y="308.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">45%</text>
+<line x1="64" x2="880" y1="240.0" y2="240.0" stroke="#e7e7e7"/>
+<text x="56.0" y="244.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">60%</text>
+<line x1="64" x2="880" y1="176.0" y2="176.0" stroke="#e7e7e7"/>
+<text x="56.0" y="180.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">75%</text>
+<line x1="64" x2="880" y1="112.0" y2="112.0" stroke="#e7e7e7"/>
+<text x="56.0" y="116.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">90%</text>
+<text x="64.0" y="516.0" text-anchor="middle" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">1,000</text>
+<text x="290.7" y="516.0" text-anchor="middle" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">10,000</text>
+<text x="517.3" y="516.0" text-anchor="middle" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">100,000</text>
+<text x="744.0" y="516.0" text-anchor="middle" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">1 million</text>
+<text x="472.0" y="544.0" text-anchor="middle" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">Boards looked at for each sequence (log scale)</text>
+<text x="64.0" y="106.0" text-anchor="start" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">Share with a ten found</text>
+<line x1="64" x2="880" y1="150.8" y2="150.8" stroke="#257de0" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="880.0" y="143.8" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">At most 81%: the rest are proved impossible</text>
+<line x1="64" x2="880" y1="183.5" y2="183.5" stroke="#257de0" stroke-width="1.5"/>
+<text x="880.0" y="201.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">At least 73%, with a second, wide search</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" points="64.0,496.0 101.8,496.0 139.6,496.0 177.3,495.1 215.1,455.9 252.9,401.6 290.7,365.5 328.4,337.3 366.2,319.4 404.0,304.5 441.8,294.1 479.6,284.3 517.3,276.9 555.1,271.7 592.9,265.6 630.7,261.0 668.4,256.3 706.2,252.4 744.0,248.5"/>
+<circle cx="64.0" cy="496.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="177.3" cy="495.1" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="290.7" cy="365.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="404.0" cy="304.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="517.3" cy="276.9" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="630.7" cy="261.0" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="744.0" cy="248.5" r="5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="754.0" y="253.0" text-anchor="start" fill="#191919" font-size="13" font-weight="600" stroke="#fff" stroke-width="4" paint-order="stroke">58%</text>
+<line x1="64" x2="880" y1="420.5" y2="420.5" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="880.0" y="413.5" text-anchor="end" fill="#666" font-size="13" font-weight="400" stroke="#fff" stroke-width="4" paint-order="stroke">At most 18%: the rest are proved impossible</text>
+<polyline fill="none" stroke="#f47230" stroke-width="2" points="64.0,496.0 101.8,496.0 139.6,496.0 177.3,495.8 215.1,489.2 252.9,478.3 290.7,468.6 328.4,459.6 366.2,454.4 404.0,450.1 441.8,446.7 479.6,444.4 517.3,442.5 555.1,441.4 592.9,440.7 630.7,439.7 668.4,438.8 706.2,437.8 744.0,436.7 781.8,436.1 819.6,435.2"/>
+<circle cx="64.0" cy="496.0" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="177.3" cy="495.8" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="290.7" cy="468.6" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="404.0" cy="450.1" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="517.3" cy="442.5" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="630.7" cy="439.7" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="744.0" cy="436.7" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="819.6" cy="435.2" r="5" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="829.6" y="439.7" text-anchor="start" fill="#191919" font-size="13" font-weight="600" stroke="#fff" stroke-width="4" paint-order="stroke">14%</text>
+</svg>

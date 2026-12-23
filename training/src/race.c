@@ -88,6 +88,13 @@ static Board play(Board b,int p,int h){
 #else
 #include "eval.c"
 #endif
+#ifdef AIM // the searches rank by aimed(board, pieces left) in place of value: see searcher.c
+static float aimed(Board b,int n);
+#define value aimed
+#define ENDED(b) aimed(b,0)
+#else
+#define ENDED(b) 0
+#endif
 static void loadNetwork(const char *path){
 #if GENERATOR
  initTables();assert(gen_load(path));
@@ -222,10 +229,10 @@ static float ahead(Board b,int h,int deeper){
 // Expected points from here with h pieces still to place, looking one piece ahead, and deeper more.
 static float aheadAfresh(Board b,int h,int deeper){
 #ifdef LINES // see value in eval.c
- if(b.linesCleared>=LINES)return 0;
+ if(b.linesCleared>=LINES)return ENDED(b);
  if(h<1)h=1;
 #endif
- if(b.finished||h<=0)return 0;
+ if(b.finished||h<=0)return ENDED(b);
 #if LASTI
  if(h<=LASTI)return knownEnd(&b,h);
 #endif
@@ -236,7 +243,7 @@ static float aheadAfresh(Board b,int h,int deeper){
  for(int q=0;q<7;q++){
   Board a[MAXC];float u[MAXC];int order[MAXC];
   int plan=h<PLAY_H?h:PLAY_H,k=ranked(&b,q,plan-1,a,u,order,deeper?REPLIES:1,scores,0);
-  if(!k)continue;
+  if(!k){Board dead=b;dead.finished=1;sum+=ENDED(dead);continue;}
   float top=-INFINITY;
   for(int i=0;i<k;i++){
    Board *c=a+order[i];
@@ -275,6 +282,32 @@ static Board decide(Board b,int piece,int h){
  return play(b,piece,h);
 #endif
 }
+// PROMISE=k, with LASTI, deals games that all hold at least k I pieces, the last one included, and an even number of T, so that by
+// count k=RACE_H/10 Tetrises are always possible. A piece's odds are in proportion to the chance that an even finish after it still
+// keeps the promise. That is the same as dealing evenly and throwing away the games that break it. The player isn't told.
+#ifndef PROMISE
+#define PROMISE 0
+#endif
+#if PROMISE
+#if !LASTI
+#error "PROMISE needs LASTI"
+#endif
+static double keeps[RACE_H+1][PROMISE+1][2]; // pieces left, I pieces still needed, T pieces odd so far
+static void promiseSetup(void){
+ keeps[0][0][0]=1;
+ for(int n=1;n<=RACE_H;n++)for(int k=0;k<=PROMISE;k++)for(int t=0;t<2;t++){
+  double withI=keeps[n-1][k?k-1:0][t];
+  keeps[n][k][t]=n==1?withI:(withI+keeps[n-1][k][!t]+5*keeps[n-1][k][t])/7;
+ }
+}
+static int promised(Pieces *p,int n,int *need,int *odd){ // n pieces left, this one included
+ double u=uniform(p)*7*keeps[n][*need][*odd];int q;
+ if(n==1)q=0;
+ else for(q=0;q<6;q++){double w=q==0?keeps[n-1][*need?*need-1:0][*odd]:q==6?keeps[n-1][*need][!*odd]:keeps[n-1][*need][*odd];if((u-=w)<0)break;}
+ if(q==0&&*need)--*need;if(q==6)*odd=!*odd;
+ return q;
+}
+#endif
 #if GENERATOR
 enum {PLAN=RACE_H};
 #else
@@ -289,6 +322,9 @@ int main(int argc,char **argv){
 #endif
 #else
  setup(argc-1,argv+1);
+#endif
+#if PROMISE
+ promiseSetup();
 #endif
 #if PRUNER
  pruneSetup();
@@ -306,8 +342,17 @@ int main(int argc,char **argv){
  printf(TETRIS_ONLY?"block,race,points,topped,tetrises,lines,pieces,nes\n":"block,race,points,topped,tetrises,lines,pieces\n");
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;static const int rule[5]={0,40,100,300,1200};
+#if PROMISE
+  int need=0,odd=0;
+#endif
   for(;h>0&&!b.finished;h--){
-   int piece=nextPiece(&r);Board before=b;if(LASTI&&h==1)piece=0;struct timespec t0,t1;
+#if PROMISE
+   if(h==RACE_H){need=PROMISE;odd=0;}
+   int piece=promised(&r,h,&need,&odd);
+#else
+   int piece=nextPiece(&r);if(LASTI&&h==1)piece=0;
+#endif
+   Board before=b;struct timespec t0,t1;
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
    b=decide(b,piece,h<PLAN?h:PLAN);moves++;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){

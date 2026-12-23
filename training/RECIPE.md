@@ -209,6 +209,35 @@ If both are level, B is the recipe. If only one is, that one is. Both means are 
 
 Against the runs without the survival output, which still have the residual layer, it is −0.02 ± 0.24. So nothing here suggests that the residual layer is what costs. That comparison wasn't part of the rule. [Every race](results/ablations/steered-races.csv).
 
+### Paid for Tetrises only
+
+Tetrises are the score now, so this is the recipe to simplify from here on: the same recipe with `-DTETRIS_ONLY=1 -DNESFIRST=1000`. It is paid the usual line scores for its first 1,000 updates and for Tetrises only after that, in the targets and in the choice of moves.
+
+**It makes 0.17 ± 0.06 more Tetrises a race than the same recipe paid for NES score throughout, and is ahead on all four seeds.** Its NES score is 0.25 ± 0.12 points of max lower, and it tops out more: 29% of races against 17%. 8,200 updates, right wells, 8,192 paired greedy 340-piece races a seed, blocks 0–31. ± on a seed is race luck, on a mean the spread between seeds. Four seeds make this likely, not certain.
+
+| Seed | Tetrises a race | Paid for NES score | Difference | NES score, of max | Difference | Topped out | Paid for NES score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 642556484 | 20.92 | 20.84 | +0.08 ± 0.06 | 66.3% | −0.47 | 29.2% | 11.8% |
+| 1103189712 | 20.84 | 20.78 | +0.06 ± 0.06 | 66.1% | −0.44 | 29.2% | 20.3% |
+| 3626284108 | 20.83 | 20.51 | +0.32 ± 0.06 | 66.0% | +0.05 | 34.4% | 20.1% |
+| 1285976916 | 20.79 | 20.58 | +0.21 ± 0.06 | 66.0% | −0.14 | 23.2% | 16.8% |
+| **mean** | **20.84** | **20.68** | **+0.17 ± 0.06** | | **−0.25 ± 0.12** | | |
+
+**The start on line scores is needed for reliability.** Paid for Tetrises only from random weights, seeds 642556484 and 1285976916 locked up for good: every board was full, and a dead board is replaced by a copy of another one. The other two took off, by about 200 and 600 updates. An empty board after a death stops the lock-up, but isn't enough: at 1,000 updates one seed of four had still not made a Tetris, and another had levelled off at about 20 per 1,000 pieces, where the rest made 40 to 50. With the start, all four seeds learned. Only 1,000 updates was tried. [Races](results/tetris-recipe/races.csv), [take-off](results/tetris-recipe/take-off.csv).
+
+**The rule for removing parts from it, written at 00:36 UTC on 23 December, before any of these runs.** Tetrises a race is the measure, over eight seeds: the four above and 1414213562, 1732050807, 2236067977 and 2645751311. Everything else is as above. Two arms:
+
+- **R** drops the residual layer: `-DRESIDUAL=0`.
+- **RS** drops the residual layer and the survival output: `-DRESIDUAL=0 -DSURVIVAL=0`.
+
+For each, on the mean difference from unchanged, with the spread between the eight seeds as the error:
+
+- **Level: −0.10 or better.** The parts go. (0.10 Tetrises is about 0.3 points of max on the old scale.)
+- **Worse: below −0.10, and more than twice the error below zero.** The parts stay.
+- **Anything else: unresolved, and the parts stay.** No seeds are added.
+
+If RS is level it is the recipe. If only R is, R is. The empty board and Adam as published aren't tried again: each lost about 0.6 points of max alone, and dropping both as well took one seed down by a whole Tetris.
+
 ### The finish: a running average beats it
 
 **Averaging the network over about the last 1,000 updates beats the decayed finish at the same number of updates, on both seeds and at both lengths,** by 0.29 and 0.74 points of max. Reaching back 3,000 is much worse on one seed. A copy was kept every 40 updates of the constant-rate runs from 2,400 on, and the averages were worked out afterwards, so training was untouched. Both time constants and both lengths were fixed before any race. 8,192 paired greedy races each, blocks 0–31; ± is race luck only.

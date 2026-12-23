@@ -50,7 +50,18 @@ enum {me=0};
 #ifndef BUDGETS
 #define BUDGETS 0
 #endif
-#if BUDGETS
+/* TOLD=1, with NES=1, adds seven inputs for the piece dealt last, on which the odds of the next depend: all 0 if unknown.
+   readNet gives an older network weights of 0 for them. tests/told.c */
+#ifndef TOLD
+#define TOLD 0
+#endif
+#if TOLD
+#if NES!=1 || BUDGETS || !SPATIAL || DELTA!=2
+#error "TOLD needs NES=1, SPATIAL=1 and DELTA=2, and no BUDGETS"
+#endif
+enum {Extra=7};
+#define SETTINGS(b,x) do{memcpy(x,basis[(b)->horizon],sizeof basis[0]);memset((x)+INPUTS,0,Extra*sizeof *(x));if((b)->last)(x)[INPUTS+(b)->last-1]=1;}while(0)
+#elif BUDGETS
 #include "budget.h"
 static float leaning[BUDGETS+2][Lean];static double budgetOf[BUDGETS+2];
 static void budgetTo(double x){budgetOf[1]=x;budgetInputs(x,leaning[1]);}
@@ -288,11 +299,11 @@ static void initBasis(void){
 }
 #endif
 #include <stddef.h>
-// A network from a file, which may be from before the budget's inputs. Those then begin at nothing.
+// A network from a file, which may be from before the inputs of BUDGETS or TOLD. Those then begin at nothing.
 static void readNet(const char *path,Net *net){
  FILE *f=fopen(path,"rb");assert(f);
-#if BUDGETS
- enum {New=Lean*sizeof net->dense[0],Before=offsetof(Net,dense)+sizeof net->dense-New,After=sizeof(Net)-Before-New};
+#if BUDGETS || TOLD
+ enum {New=Extra*sizeof net->dense[0],Before=offsetof(Net,dense)+sizeof net->dense-New,After=sizeof(Net)-Before-New};
  fseek(f,0,SEEK_END);long size=ftell(f);rewind(f);
  if(size==(long)(sizeof(Net)-New)){memset(net,0,sizeof *net);assert(fread(net,Before,1,f)==1&&fread((char*)net+Before+New,After,1,f)==1&&fgetc(f)==EOF);fclose(f);return;}
 #endif

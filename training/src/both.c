@@ -122,8 +122,17 @@ static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *
  while(keep--){
   int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
   if(v[k]==-INFINITY)break;
+#if NES==1
+  double odds[7];nesOdds(c[k].last,odds);
+#endif
   Base next;Cache scratch;Board reply;double sum=0;c[k].horizon=1;ready(c+k,&s.target,&slow,&next,&scratch);
-  for(int q=0;q<7;q++){Pair x=pick(c+k,q,&s.target,&slow,&next,&reply);sum+=1000.*x.points-price*exp(x.risk);}
+  for(int q=0;q<7;q++){Pair x=pick(c+k,q,&s.target,&slow,&next,&reply);
+#if NES==1
+   sum+=odds[q]*(1000.*x.points-price*exp(x.risk));}
+#else
+   sum+=1000.*x.points-price*exp(x.risk);}
+#endif
+
   sum=c[k].score-b->score+DISCOUNT*sum/7;
   if(sum>top){top=sum;*out=c[k];}
   v[k]=-INFINITY;
@@ -204,13 +213,21 @@ static void collectBoth(void){
 #endif
   Board next[7];double q=0,r=0,bad[7],odds[7]; // odds: 7 times each piece's chance
   for(int p=0;p<7;p++)odds[p]=1;
+#if NES==1
+  nesOdds(b.last,odds);
+#endif
   if(dealerRisks){dealerRisks(b.rows,bad);tilted(bad,strength,odds);for(int p=0;p<7;p++)odds[p]*=7;}
 #if BUDGETS
   if(b.budget){modOdds(&b,odds);for(int p=0;p<7;p++)odds[p]*=7;}
 #endif
   for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
-  int piece=nextPiece(&stream[j]);if(dealerRisks)piece=dealTilted(bad,strength,&spite);
+#if NES==1
+  int piece=nesDeal(b.last,&stream[j]);
+#else
+  int piece=nextPiece(&stream[j]);
+#endif
+  if(dealerRisks)piece=dealTilted(bad,strength,&spite);
 #if BUDGETS
   if(b.budget)piece=dealAt(odds);
   {int k=!b.budget?0:budgetOf[b.budget]>0?1:2;dealtTo[k]++;for(int p=0;p<7;p++)earned[k]+=odds[p]*(next[p].score-b.score)/7.;}

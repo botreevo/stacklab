@@ -6,7 +6,7 @@
        piece of the best reply. A line a game: game,goal,made,won,exact, then the network's chance with 100, 90, ... 10 pieces to
        come, before the piece is seen (empty once the game is decided). exact: see below.
        PRUNED=1, with KNOWNI: while ten is still possible, three piece types that can't lead to it aren't dealt third from last, and
-       none of those second from last. exact is still the chance without that.
+       none of those second from last. exact isn't usable then: some of it is worked out after those deals.
        BOARDS=file adds a record for each board before its piece: 20 x uint16 rows (row 0 the top, bit 0 the leftmost column), uint8
        pieces to come, made, final count, topped out, float32 goal, uint32 game. Games then go on when the goal is reached or lost, for
        the most Tetrises that have an even chance, or one.
@@ -16,6 +16,9 @@
        SHOW=1 plays on as BOARDS does and adds to each line: the pieces dealt, the final count, topped out, and with 10 pieces to
        come the Tetrises made and the chance of each final count or more, 1 to 10, each for a player who goes for it from there.
      goals ask MODEL                            for boards on stdin (left, then 20 rows of 3 hex digits), the ten chances
+   QUIT=n:PRICE in the environment, for init, training and play: a game may be given up for a new one, and only goal n matters. An output is
+   then the chance less PRICE for every piece still played, or 0 if giving up is better. TRACK holds that value instead of the chance.
+   Where the chance is known without the network, all the pieces left are charged. The goal of every 100-piece training game is n.
    KNOWNI=1 is the game whose last piece is an I and the player knows it. TEN_TABLE names tools/finishall.cpp's ten-piece table.
    Every decision teaches all ten outputs. Each target is the mean over the seven pieces of the chance after the landing that is best for
    that output. TRACE of the next decision's correction is added for the outputs whose best landing was the one played.
@@ -79,6 +82,8 @@ static int known(const Board *b,int n,float *p){
  }
  return most;
 }
+static int quitGoal;static float price;
+static void readQuit(void){const char *q=getenv("QUIT");if(q)assert(sscanf(q,"%d:%f",&quitGoal,&price)==2&&quitGoal>0&&quitGoal<=K&&price>=0&&price<1);}
 static float squash(float z){return z>30?1:z<-30?0:1/(1+expf(-z));}
 static void answers(const Head *h,const Cache *c,int most,float *p){
  float z[K];memcpy(z,h->w[D],sizeof z);mul(D,K,1,c->sum,(const float*)(h->w+0),z);
@@ -86,7 +91,8 @@ static void answers(const Head *h,const Cache *c,int most,float *p){
 }
 // The chances from a board with n pieces to come, by the playing network. Returns how many of them are the network's.
 static int chances(const Board *b,int n,float *p){
- int most=known(b,n,p);if(!most)return 0;
+ int most=known(b,n,p);if(price)for(int k=most;k<K;k++)p[k]=p[k]>price*n?p[k]-price*n:0;
+ if(!most)return 0;
  Board x=*b;x.horizon=n;Cache c;cached(&x,&s.target,&c);answers(&head.target,&c,most,p);return most;
 }
 // After landing a: the chance of k more counted from b, for k = 1 to K.
@@ -101,7 +107,7 @@ static void begin(int j){
  static const float less[K]={.3f,.2f,.14f,.1f,.08f,.06f,.05f,.04f,.02f,.01f}; // how far under the most possible the goal is
  live[j]=(Board){0};left[j]=uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));
  double u=uniform(&donors);int d=0;while(d<K-1&&(u-=less[d])>0)d++;
- goal[j]=left[j]/10-d;if(goal[j]<1)goal[j]=1;games++;
+ goal[j]=left[j]/10-d;if(quitGoal&&left[j]==CAP)goal[j]=quitGoal;if(goal[j]<1)goal[j]=1;games++;
 }
 static void newGoal(int j,const float *p){ // among those still open, else the likeliest
  int open[K],n=0;for(int k=0;k<K;k++)if(p[k]>.001f&&p[k]<.999f)open[n++]=k+1;
@@ -118,6 +124,7 @@ static void collect(void){
    for(int k=0;k<K;k++)e->y[k]+=top[k]/7;
    if(q==piece&&m){int k0=g;while(k0>0&&top[k0]==0)k0--;int pick=of[k0];go=a[pick];for(int k=0;k<K;k++)same[i][k]=u[pick][k]>=top[k];}
   }
+  if(price)for(int k=0;k<K;k++)e->y[k]=e->y[k]>price?e->y[k]-price:0;
   int t=go.tetrises>b.tetrises;made[i]=t;next[i]=0;goal[j]-=t;left[j]--;
   go.score=go.linesCleared=go.tetrises=0;live[j]=go;
   if(go.finished||left[j]<2){begin(j);continue;}
@@ -125,7 +132,7 @@ static void collect(void){
   next[i]=1;
   if(goal[j]<1){wins++;newGoal(j,p);}else if(p[goal[j]-1]<DECIDED)newGoal(j,p);
  }
- for(int i=N-1;i>=0;i--){int k2=i+Streams;if(next[i]&&k2<N)for(int k=made[i];k<K;k++)if(same[i][k])buf[i].y[k]+=TRACE*(buf[k2].y[k-made[i]]-buf[k2].v[k-made[i]]);}
+ for(int i=N-1;i>=0;i--){int k2=i+Streams;if(next[i]&&k2<N)for(int k=made[i];k<K;k++)if(same[i][k]){buf[i].y[k]+=TRACE*(buf[k2].y[k-made[i]]-buf[k2].v[k-made[i]]);if(price&&buf[i].y[k]<0)buf[i].y[k]=0;}}
 }
 static float loss;
 static void train(void){
@@ -228,7 +235,7 @@ static int playGames(int argc,char **argv){
  return 0;
 }
 int main(int argc,char **argv){
- if(argc>1&&!strcmp(argv[1],"play"))return playGames(argc,argv);
+ readQuit();if(argc>1&&!strcmp(argv[1],"play"))return playGames(argc,argv);
  if(argc>1&&!strcmp(argv[1],"ask")){
   assert(argc==3);initTables();initBasis();tableSetup();model(argv[2]);build(&s.target,&slow);int n;char hex[80];
   while(scanf("%d %79s",&n,hex)==2){

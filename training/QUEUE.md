@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 09:10. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 09:35. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -16,14 +16,14 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo1 | Playing to win on top of the new record search: fresh starts, then a direct match against the new record player | To be decided on the result | about 11:00 |
 | Turbo2 | Labels to test whether a second round of playouts, from the improved network's own play, gains again. Goes on only if Turbo3's network wins its races | Labels for eight times, or the second round proper | four fits can start 10:05, test set 11:00 |
 | Turbo3 | Taught by low-noise playouts, four times the labels: cuts error by 16.0 ± 1.9% and 16.6 ± 2.0% (two seeds) on fresh positions. Racing now | Starting from Turbo8's network: search values remade, then all the playout labels there are | races about 09:45 |
-| Turbo6 | Confirming on fresh races that the best 13,342-weight network beats the record network up to about 60 µs a move. The survivors' billion pieces are done: 42 and 53 million pieces a life | Turbo3's network at 1,000 pieces, if it wins | about 10:00 |
+| Turbo6 | Confirmed on fresh races: the best 13,342-weight network beats the record network by 0.16 to 0.20 Tetrises at 31 to 51 µs a move. Getting ready for Turbo3's network at 1,000 pieces | Playout labels, if Turbo3's network doesn't win | about 11:00 |
 | Turbo4 | The simple recipe at full length paid for Tetrises, four seeds at a constant rate, against the networks paid for NES score | Back to the 340 record | about 11:00 |
-| Turbo5 | The endless dial at 287,170 weights, first seed. The 115,670 one passes 25 million pieces a life at 40% | A second seed at 1.5 times the smaller network; the smaller network with more search | about 10:00 |
+| Turbo5 | The endless dial at 287,170 weights is no better than the 115,670 one (1.07 times the Tetrises a life, asked for 1.5), so that size is closed. Now two pieces ahead on risky boards for both 115,670 dials, at 40% and 35% | Direct play of the best setting, if it's clearly ahead | first result about 11:30 |
 | Turbo8 | The network taught the search's own values passes: 15.3 ± 1.9% of the error on its one test. Two more seeds, then races at equal evaluations | One fit on both sets of labels at once. The better of this and Turbo3's becomes the 340 record candidate, and Turbo8 makes its pruner | seeds 09:30, then time to be given |
 | Turbo9 | **Item 35:** the chance of ten Tetrises from the piece sequence alone, starting with the perfect-ten player we have | Outright counts of each piece against a network | time to be given |
 | Turbo10 | One network for every length fails its gate at 340 pieces, closed for now. Now a larger high-rate dial for 10,000 pieces | A pruner of its own for the dial there | time to be given |
 | Turbo11 | Two students taught by the four best networks, against two networks simply trained for longer; a student must win by 0.05 | The better one with search | about 11:45 |
-| Turbo12 | **Item 33:** training one network that aims for n or more Tetrises in 100 pieces, for every n | When to restart: pieces per n-or-better with no restarts, restarting when it is impossible, and the best rule (with Turbo13's `newgame.py`). Then training for restarts | network about 09:45, rates 10:00 to 10:45, restarts about 11:15 |
+| Turbo12 | **Item 33:** the first network that aims for n or more helps at 8 (+2.7 points) and 9 (+3.2) with even odds, not at 5 to 7. A second round three times as long is running; pieces per ten and the goals with search meanwhile | Training with restarts, from the second round | pieces per ten 10:20, with search 10:45, second round 13:00 |
 | Turbo13 | New test positions (seeds 41001–41032) to decide between the two combined networks, then playout labels 16001–16300 for Turbo3's eight-times set. **Item 34** is packaged: luck, live chances, a player's level and when to restart ([browser/](browser/)) | Perhaps luck aimed at the player's own goal, with Turbo12's network | about 12:00 |
 | Turbo14 | Whether the endless gain is the well or the size: the larger network trained with a middle well, stopping early if the well drifts. Direct play is done: 500M pieces at 41%, 6 deaths against 6.2 estimated | The rest of the small network's billion pieces | checkpoint 11:15, answer about 15:00 |
 | Turbo15 | The column half of the network goes too: level with search (0.00 ± 0.01), in under half the training time. Now two small parts, eight seeds each: the output's starting scale and the staggered clocks | The same with search for whichever are level | about 10:50 |

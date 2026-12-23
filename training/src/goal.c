@@ -54,6 +54,7 @@ static float odds(float gap){float x=-1.7f*gap;return x<-12?-12:x>12?12:x;}
 static float sigmoid(float x){return 1/(1+expf(-x));}
 // The chance that board b, with these lines to go, still scores `need`. expect is the points network's forecast.
 static int within=130; // WITHIN in the environment: C is used once this few lines are left
+static float skip=.001f; // SKIP in the environment: C is left out where it can hardly matter, the need's weight times p (1 - p) being below this
 static float trust=1; // TRUST in the environment: how much of C to use when playing
 static int trained=1; // 0: C = 0, -1: play for points
 static void hiddenSums(const Board *b,const Net *net,const float *clock,float *x){ // as cached() in spatial.h, but added to x
@@ -66,15 +67,20 @@ static void hiddenSums(const Board *b,const Net *net,const float *clock,float *x
   for(int j=0;j<D;j++)x[j]+=t[j];}
 }
 enum {Most=36,Made=4,Unit=1200}; // Made: how many Tetrises a search may make before its last board
+/* When playing, the need's share of the hidden layer comes from a table by the gap, 128 steps to one S. */
+enum {Fine=128};static float share1[8*Fine+1][D],share2[8*Fine+1][D];static int shared;
+static void tellAll(void){float k[K];for(int i=0;i<=8*Fine;i++){tell(i/(float)Fine-4,k);mul(K,D,1,k,(const float*)told.target.cond,share1[i]);mul(K,D,1,k,(const float*)secondTold.cond,share2[i]);}shared=1;}
 /* The average of w[n] times the chance of n or more Tetrises to come. */
 static float reachAll(Board *b,int lines,const float *w,float expect){
  float sum[D]={0},sum2[D]={0},total=w[0];int ready=0,most=b->finished||lines<=0?0:(lines+3)/4;
  for(int n=1;n<=most&&n<Most;n++){
   if(!w[n])continue;
-  float gap=(n*Unit-Unit/2-expect)/spread[b->horizon],x[D],k[K];if(trained<1||lines>within){total+=w[n]*sigmoid(odds(gap));continue;}
+  float gap=(n*Unit-Unit/2-expect)/spread[b->horizon],x[D],k[K],plain=sigmoid(odds(gap));if(trained<1||lines>within||w[n]*plain*(1-plain)<skip){total+=w[n]*plain;continue;}
   if(!ready){hiddenSums(b,&s.target,basis[b->horizon],sum);ready=1;if(pair){cacheAt=3;hiddenSums(b,&second,basis[b->horizon],sum2);cacheAt=0;}}
-  Cache c;memcpy(x,sum,sizeof x);tell(gap,k);mul(K,D,1,k,(const float*)told.target.cond,x);finish(&s.target,x,&c);float extra=logit(&s.target,&c);
-  if(pair){memcpy(x,sum2,sizeof x);mul(K,D,1,k,(const float*)secondTold.cond,x);finish(&second,x,&c);extra=(extra+logit(&second,&c))/2;}
+  Cache c;int at=0;if(shared)at=(int)lrintf(((gap<-4?-4:gap>4?4:gap)+4)*Fine);
+  if(shared)for(int j=0;j<D;j++)x[j]=sum[j]+share1[at][j];else{memcpy(x,sum,sizeof x);tell(gap,k);mul(K,D,1,k,(const float*)told.target.cond,x);}
+  finish(&s.target,x,&c);float extra=logit(&s.target,&c);
+  if(pair){for(int j=0;j<D;j++)x[j]=sum2[j]+share2[at][j];finish(&second,x,&c);extra=(extra+logit(&second,&c))/2;}
   total+=w[n]*sigmoid(odds(gap)+trust*extra);
  }
  return total;
@@ -264,7 +270,7 @@ static void compare(const char *positions,int count){
  }
 }
 int main(int argc,char **argv){
- assert(argc>=6);if(getenv("TRUST")&&strcmp(argv[1],"train"))trust=atof(getenv("TRUST"));if(getenv("WITHIN"))within=atoi(getenv("WITHIN"));openPoints(argv[2],argv[3]);
+ assert(argc>=6);if(getenv("TRUST")&&strcmp(argv[1],"train"))trust=atof(getenv("TRUST"));if(getenv("SKIP"))skip=atof(getenv("SKIP"));if(getenv("WITHIN"))within=atoi(getenv("WITHIN"));openPoints(argv[2],argv[3]);
  if(!strcmp(argv[1],"train")){train(strtoul(argv[4],0,10),atol(argv[5]));return 0;}
  if(!strcmp(argv[1],"check")){
   openTotal(argv[4]);FILE *f=fopen(argv[5],"rb");assert(f&&argc==7);Record r;
@@ -274,6 +280,7 @@ int main(int argc,char **argv){
  assert(argc>=8);trained=!strcmp(argv[4],"-")?-1:strcmp(argv[4],"0")!=0;
  if(trained>0){FILE *f=fopen(argv[4],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fread(&told.target,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
  if(trained>0&&getenv("SECOND")){FILE *f=fopen(getenv("SECOND"),"rb");assert(f&&fread(&second,sizeof(Net),1,f)==1&&fread(&secondTold,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);pair=1;build(&second,&secondTable);cacheAt=3;tabulate(&second,&secondTable);cacheAt=0;}
+ if(trained>0)tellAll();
  if(getenv("RIVAL")){FILE *f=fopen(getenv("RIVAL"),"rb");assert(f&&fread(&rivalNet,sizeof rivalNet,1,f)==1&&fgetc(f)==EOF);fclose(f);rivals=1;build(&rivalNet,&rivalTable);cacheAt=4;tabulate(&rivalNet,&rivalTable);cacheAt=0;}
  if(getenv("SEARCH_RIVAL")){(getenv("RIVAL_NES")?nesOpen:rivalOpen)(getenv("SEARCH_RIVAL"));rivals=searching=1;}
  nes=getenv("RIVAL_NES")!=0;

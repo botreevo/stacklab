@@ -2125,6 +2125,23 @@ Wherever two networks choose differently in the new one's races, both landings a
 
 [Every split](results/changed-choices.csv) · [bad changes](results/changed-choices-worse.csv) · made by [`changes.sh`](tools/changes.sh), [`changes.py`](tools/changes.py) and [`changesworse.py`](tools/changesworse.py)
 
+### Teaching the choice, not the gap: no better
+
+**Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:
+
+| Loss | Error variance falls by | Worth of the changed choices, points a position | Less the best player's |
+|---|---:|---:|---:|
+| Every gap alike (the best player's, two seeds) | 24.3 and 24.3 ± 1.2% | +0.97 ± 0.11 | |
+| Close calls count for more, 40 points wide | 24.3 ± 1.2% | +0.89 ± 0.11 | −0.08 ± 0.06 |
+| 20 points wide | 22.7 ± 1.2% | +0.87 ± 0.12 | −0.09 ± 0.07 |
+| 10 points wide | 20.3 ± 1.2% | +0.85 ± 0.11 | −0.12 ± 0.09 |
+| Every gap alike, plus what a soft choice gives up (`CHOICE=8 HEAT=20`) | 21.5 ± 1.2% | +0.79 ± 0.13 | −0.18 ± 0.07 |
+
+- **By the [rule fixed beforehand](PLAN.md#teach-the-choice-not-the-gap-fixed-23-december-1245-utc-before-any-full-size-fit) nothing was raced:** none was ahead.
+- **Far gaps seem to teach something that close ones need.** The narrower the weighting, the lower both columns, though the steps between widths are within the noise. It also leans on fewer labels, so their noise counts for more.
+- **Turbo3's smaller screen agrees on the soft choice** (110,000 positions, 3,000 steps, from Tetris-only 1). The old loss gives +0.30 ± 0.10. Adding the choice at (`CHOICE`, `HEAT`) = (2, 20), (4, 10), (8, 20) and (4, 50) gives +0.22, +0.24, +0.16 and −0.08, and the choice alone (4, 20) gives +0.04, each ± 0.10 to 0.12.
+- **The options stay** in [`fitted/searchfit.c`](fitted/searchfit.c): `NEAR`, `CHOICE`, `HEAT` and `SQUARES`.
+
 ## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.

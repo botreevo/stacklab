@@ -50,8 +50,8 @@ def fit(kind,learn,choose,out,hidden=32,epochs=8,batch=4096):
         l=nll(apply(w,px),py).mean();print(kind,rate,f'{l:.6f}, removes {100*(1-l/nll(np.full(len(py),m),py).mean()):.2f}%',flush=True)
         if best is None or l<best[0]:best=(l,dict(w,kind=kind))
     np.savez(out,**best[1])
-def groups(p,y,n):
-    o=np.argsort(p,kind='stable');return [(p[i].mean(),y[i].mean(),y[i].std()/len(i)**.5,len(i),y[i].sum()) for i in np.array_split(o,n)]
+def groups(p,y,n): # the error is the group's own, or what its predicted chance would give if that's more, for groups with no ten at all
+    o=np.argsort(p,kind='stable');size=(y**2).sum()/y.sum();return [(p[i].mean(),y[i].mean(),max(y[i].std(),(p[i].mean()*size)**.5)/len(i)**.5,len(i),y[i].sum()) for i in np.array_split(o,n)]
 def test(learn,name,*models):
     p,y=deals(name),np.array(chance(name),float);base=float(np.mean(chance(learn)));l0=nll(np.full(len(y),base),y);last=l0;print(f'{len(y)} deals, {100*y.mean():.4f} ± {100*y.std()/len(y)**.5:.4f}%, worth {y.sum():.0f} tens. A constant guess: {l0.mean():.6f}')
     for m in models:

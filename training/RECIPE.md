@@ -255,7 +255,7 @@ If RS is level it is the recipe. If only R is, R is. The empty board and Adam as
 RS makes 20.85 Tetrises, 61.3% of the most possible. In NES score R is +0.05 ± 0.17 points of max and RS +0.19 ± 0.19. RS tops out in 26% of races, R in 27% and unchanged in 31%. All 24 runs were steered at 2,400 updates and none collapsed.
 
 - **Level, not better.** The mean of RS is less than one error above zero, and single seeds run from −0.19 to +0.38.
-- **Only at 8,200 updates.** RS is level [with search too](#with-search-at-equal-time). Neither has been tried in a longer run.
+- **Only at 8,200 updates.** RS is level [with search too](#with-search-at-equal-time). At 27,800 updates RS [stays inside the limit with search](#at-full-length-without-the-residual-layer-and-the-survival-output), but it looks slightly behind there. R hasn't been tried in a longer run.
 - **The network gets smaller:** 47,673 of the 51,898 weights are still used. The model file keeps its size, with zeros for the parts left out, so any program built for this shape plays it correctly. These 16 networks were saved before that: they hold untrained weights in the missing layer, and need `-DRESIDUAL=0` in `race`.
 
 So this became the recipe to simplify from:
@@ -289,6 +289,47 @@ Steering the well is [one more step](#optional-steer-the-well-to-the-right), and
 - **Luck** averages −44 ± 46 points a race for RS and −58 ± 47 for unchanged, so the correction isn't leaning either way.
 
 [Every race with its luck](results/tetris-recipe/search-races.csv.gz), [timing](results/tetris-recipe/search-timing.csv).
+
+#### At full length, with search
+
+**Paid for Tetrises only, the simple recipe makes 0.22 ± 0.02 more Tetrises a race than the same recipe paid for NES score, and is ahead on all four seeds.** The 95% range is +0.15 to +0.29. The [plan](PLAN.md#the-simple-recipe-at-full-length-paid-for-tetrises-fixed-23-december-before-any-race) asked for +0.10 and three seeds of four, so this counts as better. It makes 23.95 of the 34 possible (70.4%) against 23.73 (69.8%). 27,800 updates, about 4 core-hours a network, right wells, search up to three pieces ahead at equal time, 2,048 paired races a network, blocks 0–7. Luck is taken out. ± on a seed is race luck, on a mean the spread between the four seeds.
+
+| Seed | Paid for Tetrises | Paid for NES score | Difference | Plain difference | Topped out | Paid for NES score |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 23.92 | 23.73 | +0.19 ± 0.03 | +0.10 ± 0.08 | 13.9% | 3.5% |
+| 2501002904 | 23.92 | 23.73 | +0.18 ± 0.03 | +0.20 ± 0.08 | 12.9% | 5.0% |
+| 1275129357 | 23.99 | 23.72 | +0.27 ± 0.03 | +0.26 ± 0.09 | 14.8% | 5.8% |
+| 642556484 | 23.99 | 23.75 | +0.23 ± 0.03 | +0.11 ± 0.08 | 15.9% | 3.7% |
+| **mean** | **23.95** | **23.73** | **+0.22 ± 0.02** | **+0.17 ± 0.04** | **14.4%** | **4.5%** |
+
+- **The cost is topping out,** three times as often. NES score is 0.19 ± 0.11 points of max lower. The Tetris rate is 74.8% against 73.0%.
+- **It's level with [taught seed 1](RESULTS.md#taught-by-the-two-5x-networks): 0.00 ± 0.02 Tetrises a race,** 95% range −0.07 to +0.07, two seeds ahead and two behind. Seed 1 plays at price .00115 on the same races. It needed two 5x networks to teach it, and this recipe starts from random weights. Seed 1 tops out in 3.7% of races and is 0.84 ± 0.06 points of max ahead in NES score. This ± leaves out that seed 1 is a single network. Without luck taken out the recipe is 0.09 ± 0.02 behind, so level rests on that correction.
+- **It isn't level with the [best player](RESULTS.md#best-player-at-340-pieces-confirmed).** That one is taught, trained for Tetrises, and uses a search fitted to it. They haven't raced each other. On other races it beat taught seed 1 by 0.32 ± 0.02.
+- **Time:** the price of the new networks, .00088, was set from [timing alone](results/tetris-full/timing.csv) before their races, at 1.02 ± 0.04 of the others' time a move. In the races themselves they asked the network 1.6% more often a move. Clock times there can't be compared, because the machine was busy with other work.
+- **Without search** the lead is about the same: +0.17, +0.19, +0.22 and +0.28 in the table's order, over blocks 0–31 (21.63 against 21.42 on average).
+- **Luck** averages −76 points a race for the new networks and −11 for the others, each within two standard errors of zero on every seed. That is why the plain lead is smaller.
+
+Networks: `models/onephase-tetris-SEED-27800-avg1000.bin` and `models/onephase-SEED-27800-avg1000.bin`. [Every race with its luck](results/tetris-full/races.csv.gz).
+
+#### At full length, without the residual layer and the survival output
+
+**The two parts can go at full length, by the rule, but probably at a small cost.** With search at equal time, RS makes 0.069 ± 0.029 fewer Tetrises a race than the unchanged recipe, and is behind on all four seeds. The [rule](PLAN.md#the-simple-recipe-at-full-length-paid-for-tetrises-fixed-23-december-before-any-race) let them go at −0.10 or better. The 95% range on four seeds is −0.16 to +0.02, so neither no loss nor a loss a little over the limit is ruled out. RS makes 23.88 of the 34 possible (70.2%), unchanged 23.95 (70.4%). Same seeds, races, search and judge as above, luck out, ± on a seed is race luck and on a mean the spread between the four seeds.
+
+| Seed | Unchanged | RS | Difference | Plain difference | Unchanged topped out | RS |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 23.92 | 23.89 | −0.02 ± 0.03 | +0.07 ± 0.08 | 13.9% | 13.9% |
+| 2501002904 | 23.92 | 23.89 | −0.03 ± 0.03 | −0.12 ± 0.09 | 12.9% | 14.6% |
+| 1275129357 | 23.99 | 23.84 | −0.15 ± 0.03 | −0.13 ± 0.08 | 14.8% | 12.8% |
+| 642556484 | 23.99 | 23.91 | −0.08 ± 0.03 | +0.06 ± 0.08 | 15.9% | 14.2% |
+| **mean** | **23.95** | **23.88** | **−0.07 ± 0.03** | **−0.03 ± 0.06** | **14.4%** | **13.9%** |
+
+- **Without search the loss is clearer: −0.21 ± 0.08.** RS makes 21.42 and unchanged 21.63, over 8,192 races a network, blocks 0–31. In the table's order the differences are +0.01, −0.27, −0.31 and −0.28. At 8,200 updates the two were level without search (+0.06 ± 0.08), so the parts may start to earn something in longer runs.
+- **What dropping them saves:** about 4,200 weights of 51,900 (8%), and 16% of the time an update (305 milliseconds against 363, one timing). With search a move takes less time at the same price, and RS spends that on more search.
+- **Against the others:** RS is 0.15 ± 0.01 ahead of the networks paid for NES score, and 0.07 ± 0.01 behind taught seed 1.
+- NES score is −0.09 ± 0.15 points of max and the Tetris rate 74.8% for both.
+- **Time:** price .0007, set from [timing alone](results/tetris-full/RS-timing.csv) before the races, at 0.996 of the time a move of the networks paid for NES score. The unchanged side was at 1.02 ± 0.04.
+
+Networks: `models/RS-SEED-27800-avg1000.bin`, with the residual layer's unused weights set to 0, so they play the same in either build. [Every race with its luck](results/tetris-full/RS-races.csv.gz), [races without search](results/tetris-recipe) as `RS-SEED-27800-races.csv.gz`.
 
 ### Reading the board by rows only
 
@@ -363,6 +404,26 @@ build/train SEED 8200
 - **Second test, with search, for an arm that's level:** the same price as rows only (.00042), as the network is the same size, 1,024 races a network on blocks 0–3, luck out, the same rule. The time a move is checked side by side. Level: the part goes. Otherwise it stays.
 - **If both go alone,** eight runs without both, and the same two tests. If those aren't level, only H is taken.
 - No seeds or races are added.
+
+**Without search, 23 December: both are level by the rule, so both go on to races with search.** Starting all the clocks together is ahead, by 0.17 ± 0.06 Tetrises a race. One rule for the starting weights is at −0.04 ± 0.09. ± on a seed is race luck, on a mean the spread between the eight seeds.
+
+| Seed | Rows only | H | Difference | K | Difference |
+|---|---:|---:|---:|---:|---:|
+| 642556484 | 20.52 | 20.73 | +0.21 ± 0.06 | 20.57 | +0.04 ± 0.06 |
+| 1103189712 | 20.95 | 20.90 | −0.05 ± 0.06 | 21.05 | +0.10 ± 0.06 |
+| 3626284108 | 20.90 | 20.74 | −0.15 ± 0.06 | 21.09 | +0.19 ± 0.06 |
+| 1285976916 | 20.47 | 20.49 | +0.01 ± 0.06 | 20.95 | +0.48 ± 0.06 |
+| 1414213562 | 20.49 | 20.76 | +0.27 ± 0.06 | 20.86 | +0.36 ± 0.06 |
+| 1732050807 | 20.60 | 20.65 | +0.05 ± 0.06 | 20.69 | +0.09 ± 0.06 |
+| 2236067977 | 20.82 | 20.30 | −0.53 ± 0.06 | 20.98 | +0.16 ± 0.06 |
+| 2645751311 | 20.71 | 20.61 | −0.10 ± 0.06 | 20.64 | −0.08 ± 0.06 |
+| **mean** | **20.68** | **20.65** | **−0.04 ± 0.09** | **20.85** | **+0.17 ± 0.06** |
+
+In NES score H is −0.10 ± 0.22 points of max and K +0.47 ± 0.17. H tops out in 25.9% of races, K in 27.6% and rows only in 26.2%. All sixteen have a right well, checked in their races, and none collapsed.
+
+**K being ahead wasn't expected,** and the rule only asks whether the part can go. One of two arms being nearly 3 errors ahead isn't proof that it's better.
+
+Every race: `head-SEED` is H and `clock-SEED` is K, in [results/tetris-recipe](results/tetris-recipe).
 
 ### The finish: a running average beats it
 

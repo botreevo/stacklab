@@ -4,7 +4,7 @@
      kind train PIECES CHANCES GOALS EPOCHS RATE SEED OUT [START]
      kind ask NETWORK GOALS < PIECES               float32 chances to stdout, GOALS a game
    CHANCES holds for each game and goal ten float32: the player's own chance after 10, 20, ... 90 pieces and after 97. The last is what the
-   network is for. The others teach it on the way, with a tenth of the weight between them (AUX). The network file is Net as it stands. */
+   network is for. The others teach it on the way, with half its weight between them (AUX). The network file is Net as it stands. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,12 +16,12 @@
 #define H 64
 #endif
 #ifndef AUX
-#define AUX .1f
+#define AUX .5f
 #endif
-enum {T=97,B=32,S=2,IN=7+2,X=H+IN,Marks=10,MaxG=10,Shards=8};
+enum {T=97,B=32,S=2,IN=7+3,X=H+IN,Marks=10,MaxG=10,Shards=8};
 typedef float V __attribute__((vector_size(64),aligned(64)));
 typedef V Row[S]; // one number for each of 32 games
-typedef struct {float w[3][H][X],out[MaxG][H],bias[MaxG][Marks];} Net; // update, reset, new; inputs: state, piece, time, one
+typedef struct {float w[3][H][X],out[MaxG][H],bias[MaxG][Marks];} Net; // update, reset, new; inputs: state, piece, time, T so far odd, one
 static Net net,m,v;static int G;
 static int mark(int t){return t==T?Marks-1:t%10==0?t/10-1:-1;}
 static V vexp(V x){ // to about 1e-6
@@ -46,7 +46,8 @@ typedef struct {Row h[T+1][H],x[T][X],y[T][X],z[T][H],r[T][H],c[T][H];} Run;
 static void inputs(Row *x,uint8_t (*p)[T],int t){
  for(int k=0;k<7;k++)for(int s=0;s<S;s++)x[H+k][s]=(V){0};
  for(int b=0;b<B;b++)x[H+p[b][t]][b/16][b%16]=1;
- for(int s=0;s<S;s++){x[H+7][s]=(V){0}+t/97.f;x[H+8][s]=(V){0}+1;}
+ for(int s=0;s<S;s++){x[H+7][s]=(V){0}+t/97.f;x[H+8][s]=(V){0};x[H+9][s]=(V){0}+1;}
+ for(int b=0;b<B;b++){int odd=0;for(int i=0;i<=t;i++)odd^=p[b][i]==6;x[H+8][b/16][b%16]=odd;}
 }
 static void forward(Run *u,uint8_t (*p)[T]){
  memset(u->h[0],0,sizeof u->h[0]);

@@ -3523,6 +3523,47 @@ Race luck is ± 0.05 plain and ± 0.02 with luck out. The rule uses luck out:
 
 </details>
 
+### The best small copy with search, against the record network
+
+![Tetrises against time per move, second generation](results/size/second-search.png)
+
+**The small network is the better player from 20 to 60 µs a move, and by most at 40 µs, 0.32 Tetrises of 34. From about 65 µs the large one is ahead.** The [first copies](#the-13342-weight-copies-with-search-against-the-record-network) led only from 38 to 55 µs, by 0.1 to 0.2, and against a weaker large network. The small player is the [best second-generation copy](#second-generation-at-13342-weights-does-a-better-network-to-copy-carry-through), [`xs2-tetris-4-20000.bin`](results/size/xs2-tetris-4-20000.bin), with 13,342 weights. It meets both large networks with search: Tetris-only 1, which is the record network, and taught seed 1. Tetris-only 1 is the better of those two at every time.
+
+| µs a move | 13,342 weights | Best large network | Small minus large |
+|---:|---:|---:|---:|
+| 20 | 21.7 | can't play this fast | |
+| 25 | 22.2 | can't play this fast | |
+| 32 | 22.7 | 22.4 | +0.23 |
+| 35 | 22.8 | 22.5 | +0.30 |
+| **40** | **23.0** | **22.7** | **+0.32** |
+| 45 | 23.1 | 22.8 | +0.24 |
+| 50 | 23.2 | 23.0 | +0.16 |
+| 55 | 23.2 | 23.1 | +0.08 |
+| 60 | 23.3 | 23.3 | +0.01 |
+| 65 | 23.3 | 23.4 | −0.06 |
+| 70 | 23.3 | 23.5 | −0.12 |
+| 75 | 23.4 | 23.5 | −0.15 |
+
+Race luck is about ± 0.02 on each difference, with the luck of the pieces taken out. These rows are read off straight lines between the measured settings below, on a log scale of time. Two pairs need no reading between points: at 38 µs the small one makes 22.94 and the large one 22.62, and at 45 to 47 µs it's 23.11 against 22.83.
+
+| Setting (price) | Small: µs | Tetrises | NES score, % | Topped out | Record network: µs | Tetrises | NES score, % | Topped out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| no search | 19.7 | 21.71 | 68.21 | 28% | 30.7 | 22.38 | 70.06 | 23% |
+| 1 | 23.5 | 22.07 | 69.50 | 26% | 38.7 | 22.62 | 70.59 | 22% |
+| 0.5 | 28.4 | 22.45 | 70.21 | 25% | 44.6 | 22.83 | 71.22 | 22% |
+| 0.3 | 33.5 | 22.74 | 71.24 | 23% | 51.1 | 23.03 | 71.81 | 20% |
+| 0.2 | 37.8 | 22.94 | 71.49 | 23% | 56.9 | 23.19 | 72.14 | 20% |
+| 0.1 | 46.6 | 23.11 | 71.91 | 20% | 67.7 | 23.42 | 72.85 | 18% |
+| 0.06 | 62.1 | 23.29 | 72.47 | 19% | 78.3 | 23.55 | 73.16 | 17% |
+| 0.04 | 79.9 | 23.39 | 72.71 | 18% | 101.6 | 23.64 | 73.51 | 17% |
+
+- **The record network needs about 31 µs for one look without search.** The small one needs 20, and by 28 µs its search already makes as many Tetrises as the large network does without.
+- **It tops out about as often,** 18 to 28% of races against the record network's 17 to 23%.
+- **Two sizes of pruner, little difference.** The table is the medium one. The small one is level with it or slightly ahead at 25 to 30 µs, and 0.03 to 0.07 behind from 36. Both were trained on a first-generation copy, and new ones for this network might do a little better.
+- **What this doesn't settle:** it's one network, the best of four, chosen on races that include these ones. It's on development blocks, not confirmed on fresh ones. Times are for one core here, taking the lower quartile of 24 rounds. The medians give the same crossing within a few µs. I haven't timed a phone.
+
+4,096 races a setting, blocks 0–15. [Summary](results/size/second-search.csv), [every race](results/size/second-search-races.csv.gz), [every timing](results/size/second-search-timing.csv), search settings with the [medium](models/adaptive/xs2-tetris-4-20000-two-ahead.txt) and [small](models/adaptive/xs2-tetris-4-20000-two-ahead-small-pruner.txt) pruner.
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)

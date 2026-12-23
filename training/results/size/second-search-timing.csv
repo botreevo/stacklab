@@ -1,0 +1,769 @@
+round,price,player,us_per_move,core
+0,none,13342 second,20.89,0
+0,none,"13342 second, small pruner",19.81,1
+0,none,51898 taught,31.04,2
+0,none,51898 tetris,31.04,3
+0,0.04,13342 second,80.09,0
+0,0.04,"13342 second, small pruner",95.55,1
+0,0.04,51898 taught,114.28,2
+0,0.04,51898 tetris,101.63,3
+0,0.06,13342 second,62.24,0
+0,0.06,"13342 second, small pruner",74.20,1
+0,0.06,51898 taught,84.98,2
+0,0.06,51898 tetris,78.23,3
+0,0.2,13342 second,37.67,0
+0,0.2,"13342 second, small pruner",40.33,1
+0,0.2,51898 taught,56.76,2
+0,0.2,51898 tetris,55.79,3
+0,0.3,13342 second,33.70,0
+0,0.3,"13342 second, small pruner",36.19,1
+0,0.3,51898 taught,51.30,2
+0,0.3,51898 tetris,51.17,3
+0,0.1,13342 second,45.98,0
+0,0.1,"13342 second, small pruner",51.37,1
+0,0.1,51898 taught,69.96,2
+0,0.1,51898 tetris,67.65,3
+0,0.5,13342 second,28.72,0
+0,0.5,"13342 second, small pruner",30.69,1
+0,0.5,51898 taught,45.74,2
+0,0.5,51898 tetris,44.29,3
+0,1,13342 second,23.50,0
+0,1,"13342 second, small pruner",25.05,1
+0,1,51898 taught,38.98,2
+0,1,51898 tetris,38.84,3
+1,1,13342 second,23.73,1
+1,1,"13342 second, small pruner",25.00,2
+1,1,51898 taught,38.92,3
+1,1,51898 tetris,38.47,0
+1,0.04,13342 second,79.23,1
+1,0.04,"13342 second, small pruner",95.49,2
+1,0.04,51898 taught,112.06,3
+1,0.04,51898 tetris,101.00,0
+1,0.06,13342 second,61.87,1
+1,0.06,"13342 second, small pruner",72.56,2
+1,0.06,51898 taught,83.57,3
+1,0.06,51898 tetris,77.81,0
+1,0.2,13342 second,37.49,1
+1,0.2,"13342 second, small pruner",39.96,2
+1,0.2,51898 taught,55.93,3
+1,0.2,51898 tetris,55.35,0
+1,0.3,13342 second,33.13,1
+1,0.3,"13342 second, small pruner",35.77,2
+1,0.3,51898 taught,49.92,3
+1,0.3,51898 tetris,49.49,0
+1,0.1,13342 second,45.69,1
+1,0.1,"13342 second, small pruner",50.27,2
+1,0.1,51898 taught,68.14,3
+1,0.1,51898 tetris,65.77,0
+1,0.5,13342 second,28.10,1
+1,0.5,"13342 second, small pruner",30.23,2
+1,0.5,51898 taught,44.85,3
+1,0.5,51898 tetris,43.48,0
+1,none,13342 second,19.54,1
+1,none,"13342 second, small pruner",19.52,2
+1,none,51898 taught,30.02,3
+1,none,51898 tetris,30.10,0
+2,0.5,13342 second,28.12,2
+2,0.5,"13342 second, small pruner",30.03,3
+2,0.5,51898 taught,44.69,0
+2,0.5,51898 tetris,44.28,1
+2,0.04,13342 second,76.60,2
+2,0.04,"13342 second, small pruner",90.74,3
+2,0.04,51898 taught,108.66,0
+2,0.04,51898 tetris,99.08,1
+2,0.06,13342 second,62.71,2
+2,0.06,"13342 second, small pruner",74.25,3
+2,0.06,51898 taught,86.19,0
+2,0.06,51898 tetris,79.66,1
+2,0.2,13342 second,40.60,2
+2,0.2,"13342 second, small pruner",43.10,3
+2,0.2,51898 taught,66.45,0
+2,0.2,51898 tetris,60.28,1
+2,0.3,13342 second,37.93,2
+2,0.3,"13342 second, small pruner",40.34,3
+2,0.3,51898 taught,100.27,0
+2,0.3,51898 tetris,100.19,1
+2,0.1,13342 second,51.85,2
+2,0.1,"13342 second, small pruner",53.98,3
+2,0.1,51898 taught,74.20,0
+2,0.1,51898 tetris,71.61,1
+2,none,13342 second,20.91,2
+2,none,"13342 second, small pruner",21.94,3
+2,none,51898 taught,32.66,0
+2,none,51898 tetris,36.76,1
+2,1,13342 second,43.08,2
+2,1,"13342 second, small pruner",45.37,3
+2,1,51898 taught,77.85,0
+2,1,51898 tetris,76.19,1
+3,0.3,13342 second,60.68,3
+3,0.3,"13342 second, small pruner",74.02,0
+3,0.3,51898 taught,55.70,1
+3,0.3,51898 tetris,54.61,2
+3,0.04,13342 second,123.64,3
+3,0.04,"13342 second, small pruner",142.40,0
+3,0.04,51898 taught,137.47,1
+3,0.04,51898 tetris,129.61,2
+3,0.06,13342 second,97.19,3
+3,0.06,"13342 second, small pruner",126.88,0
+3,0.06,51898 taught,130.99,1
+3,0.06,51898 tetris,125.81,2
+3,0.2,13342 second,64.44,3
+3,0.2,"13342 second, small pruner",68.83,0
+3,0.2,51898 taught,82.52,1
+3,0.2,51898 tetris,91.55,2
+3,none,13342 second,25.30,3
+3,none,"13342 second, small pruner",20.04,0
+3,none,51898 taught,31.09,1
+3,none,51898 tetris,31.70,2
+3,0.1,13342 second,100.10,3
+3,0.1,"13342 second, small pruner",98.62,0
+3,0.1,51898 taught,114.95,1
+3,0.1,51898 tetris,109.27,2
+3,0.5,13342 second,33.66,3
+3,0.5,"13342 second, small pruner",58.11,0
+3,0.5,51898 taught,69.93,1
+3,0.5,51898 tetris,49.59,2
+3,1,13342 second,27.15,3
+3,1,"13342 second, small pruner",25.44,0
+3,1,51898 taught,39.88,1
+3,1,51898 tetris,48.08,2
+4,0.2,13342 second,37.69,0
+4,0.2,"13342 second, small pruner",43.75,1
+4,0.2,51898 taught,57.46,2
+4,0.2,51898 tetris,66.82,3
+4,0.04,13342 second,80.18,0
+4,0.04,"13342 second, small pruner",104.41,1
+4,0.04,51898 taught,114.02,2
+4,0.04,51898 tetris,103.56,3
+4,0.06,13342 second,62.15,0
+4,0.06,"13342 second, small pruner",74.50,1
+4,0.06,51898 taught,85.62,2
+4,0.06,51898 tetris,79.23,3
+4,none,13342 second,19.87,0
+4,none,"13342 second, small pruner",20.02,1
+4,none,51898 taught,30.92,2
+4,none,51898 tetris,31.08,3
+4,0.3,13342 second,33.72,0
+4,0.3,"13342 second, small pruner",36.31,1
+4,0.3,51898 taught,51.69,2
+4,0.3,51898 tetris,51.44,3
+4,0.1,13342 second,59.31,0
+4,0.1,"13342 second, small pruner",64.11,1
+4,0.1,51898 taught,73.16,2
+4,0.1,51898 tetris,70.19,3
+4,0.5,13342 second,28.69,0
+4,0.5,"13342 second, small pruner",30.68,1
+4,0.5,51898 taught,46.55,2
+4,0.5,51898 tetris,45.08,3
+4,1,13342 second,23.73,0
+4,1,"13342 second, small pruner",25.38,1
+4,1,51898 taught,39.43,2
+4,1,51898 tetris,39.08,3
+5,0.1,13342 second,48.25,1
+5,0.1,"13342 second, small pruner",53.38,2
+5,0.1,51898 taught,71.46,3
+5,0.1,51898 tetris,68.36,0
+5,0.04,13342 second,82.94,1
+5,0.04,"13342 second, small pruner",96.08,2
+5,0.04,51898 taught,113.53,3
+5,0.04,51898 tetris,101.93,0
+5,0.06,13342 second,63.34,1
+5,0.06,"13342 second, small pruner",74.54,2
+5,0.06,51898 taught,86.59,3
+5,0.06,51898 tetris,80.02,0
+5,0.2,13342 second,42.94,1
+5,0.2,"13342 second, small pruner",40.90,2
+5,0.2,51898 taught,57.50,3
+5,0.2,51898 tetris,60.99,0
+5,0.3,13342 second,33.94,1
+5,0.3,"13342 second, small pruner",36.58,2
+5,0.3,51898 taught,51.30,3
+5,0.3,51898 tetris,51.44,0
+5,none,13342 second,19.67,1
+5,none,"13342 second, small pruner",19.86,2
+5,none,51898 taught,30.67,3
+5,none,51898 tetris,30.66,0
+5,0.5,13342 second,28.65,1
+5,0.5,"13342 second, small pruner",30.66,2
+5,0.5,51898 taught,45.87,3
+5,0.5,51898 tetris,44.65,0
+5,1,13342 second,23.41,1
+5,1,"13342 second, small pruner",24.87,2
+5,1,51898 taught,39.22,3
+5,1,51898 tetris,38.70,0
+6,0.06,13342 second,62.19,2
+6,0.06,"13342 second, small pruner",75.99,3
+6,0.06,51898 taught,85.95,0
+6,0.06,51898 tetris,79.30,1
+6,0.04,13342 second,79.64,2
+6,0.04,"13342 second, small pruner",94.96,3
+6,0.04,51898 taught,112.77,0
+6,0.04,51898 tetris,101.58,1
+6,none,13342 second,19.82,2
+6,none,"13342 second, small pruner",19.68,3
+6,none,51898 taught,31.12,0
+6,none,51898 tetris,30.78,1
+6,0.2,13342 second,37.71,2
+6,0.2,"13342 second, small pruner",40.63,3
+6,0.2,51898 taught,57.12,0
+6,0.2,51898 tetris,56.23,1
+6,0.3,13342 second,33.56,2
+6,0.3,"13342 second, small pruner",36.49,3
+6,0.3,51898 taught,51.01,0
+6,0.3,51898 tetris,53.92,1
+6,0.1,13342 second,46.56,2
+6,0.1,"13342 second, small pruner",51.55,3
+6,0.1,51898 taught,69.84,0
+6,0.1,51898 tetris,67.78,1
+6,0.5,13342 second,28.50,2
+6,0.5,"13342 second, small pruner",30.58,3
+6,0.5,51898 taught,45.93,0
+6,0.5,51898 tetris,44.46,1
+6,1,13342 second,23.49,2
+6,1,"13342 second, small pruner",25.14,3
+6,1,51898 taught,39.51,0
+6,1,51898 tetris,38.43,1
+7,0.04,13342 second,78.37,3
+7,0.04,"13342 second, small pruner",93.53,0
+7,0.04,51898 taught,111.78,1
+7,0.04,51898 tetris,99.73,2
+7,none,13342 second,19.66,3
+7,none,"13342 second, small pruner",19.41,0
+7,none,51898 taught,29.93,1
+7,none,51898 tetris,30.06,2
+7,0.06,13342 second,59.52,3
+7,0.06,"13342 second, small pruner",70.84,0
+7,0.06,51898 taught,81.55,1
+7,0.06,51898 tetris,75.07,2
+7,0.2,13342 second,36.74,3
+7,0.2,"13342 second, small pruner",39.14,0
+7,0.2,51898 taught,54.88,1
+7,0.2,51898 tetris,53.95,2
+7,0.3,13342 second,32.56,3
+7,0.3,"13342 second, small pruner",35.27,0
+7,0.3,51898 taught,49.23,1
+7,0.3,51898 tetris,49.05,2
+7,0.1,13342 second,44.67,3
+7,0.1,"13342 second, small pruner",49.69,0
+7,0.1,51898 taught,67.37,1
+7,0.1,51898 tetris,65.17,2
+7,0.5,13342 second,28.42,3
+7,0.5,"13342 second, small pruner",29.80,0
+7,0.5,51898 taught,44.41,1
+7,0.5,51898 tetris,43.29,2
+7,1,13342 second,22.65,3
+7,1,"13342 second, small pruner",24.40,0
+7,1,51898 taught,37.86,1
+7,1,51898 tetris,37.54,2
+8,none,13342 second,19.67,0
+8,none,"13342 second, small pruner",19.63,1
+8,none,51898 taught,30.32,2
+8,none,51898 tetris,30.63,3
+8,1,13342 second,24.00,0
+8,1,"13342 second, small pruner",25.59,1
+8,1,51898 taught,39.97,2
+8,1,51898 tetris,39.32,3
+8,0.2,13342 second,38.53,0
+8,0.2,"13342 second, small pruner",40.92,1
+8,0.2,51898 taught,58.13,2
+8,0.2,51898 tetris,57.72,3
+8,0.04,13342 second,125.30,0
+8,0.04,"13342 second, small pruner",96.26,1
+8,0.04,51898 taught,162.12,2
+8,0.04,51898 tetris,102.72,3
+8,0.5,13342 second,31.09,0
+8,0.5,"13342 second, small pruner",31.59,1
+8,0.5,51898 taught,48.88,2
+8,0.5,51898 tetris,45.14,3
+8,0.3,13342 second,35.23,0
+8,0.3,"13342 second, small pruner",37.29,1
+8,0.3,51898 taught,54.29,2
+8,0.3,51898 tetris,51.86,3
+8,0.06,13342 second,63.92,0
+8,0.06,"13342 second, small pruner",75.39,1
+8,0.06,51898 taught,109.18,2
+8,0.06,51898 tetris,103.04,3
+8,0.1,13342 second,47.68,0
+8,0.1,"13342 second, small pruner",77.40,1
+8,0.1,51898 taught,73.20,2
+8,0.1,51898 tetris,91.04,3
+9,1,13342 second,23.72,1
+9,1,"13342 second, small pruner",25.32,2
+9,1,51898 taught,39.72,3
+9,1,51898 tetris,39.68,0
+9,none,13342 second,20.18,1
+9,none,"13342 second, small pruner",38.09,2
+9,none,51898 taught,47.22,3
+9,none,51898 tetris,30.72,0
+9,0.2,13342 second,38.39,1
+9,0.2,"13342 second, small pruner",41.32,2
+9,0.2,51898 taught,103.47,3
+9,0.2,51898 tetris,103.25,0
+9,0.04,13342 second,81.28,1
+9,0.04,"13342 second, small pruner",110.52,2
+9,0.04,51898 taught,114.82,3
+9,0.04,51898 tetris,116.29,0
+9,0.5,13342 second,47.34,1
+9,0.5,"13342 second, small pruner",49.29,2
+9,0.5,51898 taught,62.02,3
+9,0.5,51898 tetris,61.06,0
+9,0.3,13342 second,33.55,1
+9,0.3,"13342 second, small pruner",55.90,2
+9,0.3,51898 taught,52.00,3
+9,0.3,51898 tetris,68.93,0
+9,0.06,13342 second,63.19,1
+9,0.06,"13342 second, small pruner",75.06,2
+9,0.06,51898 taught,86.90,3
+9,0.06,51898 tetris,79.75,0
+9,0.1,13342 second,46.77,1
+9,0.1,"13342 second, small pruner",52.26,2
+9,0.1,51898 taught,70.68,3
+9,0.1,51898 tetris,68.01,0
+10,1,13342 second,23.72,2
+10,1,"13342 second, small pruner",47.06,3
+10,1,51898 taught,57.62,0
+10,1,51898 tetris,40.64,1
+10,0.04,13342 second,79.88,2
+10,0.04,"13342 second, small pruner",95.39,3
+10,0.04,51898 taught,113.70,0
+10,0.04,51898 tetris,101.67,1
+10,0.5,13342 second,34.52,2
+10,0.5,"13342 second, small pruner",30.47,3
+10,0.5,51898 taught,45.28,0
+10,0.5,51898 tetris,50.13,1
+10,0.06,13342 second,62.08,2
+10,0.06,"13342 second, small pruner",73.78,3
+10,0.06,51898 taught,83.83,0
+10,0.06,51898 tetris,79.68,1
+10,0.1,13342 second,46.68,2
+10,0.1,"13342 second, small pruner",50.91,3
+10,0.1,51898 taught,69.54,0
+10,0.1,51898 tetris,67.03,1
+10,0.2,13342 second,37.78,2
+10,0.2,"13342 second, small pruner",40.38,3
+10,0.2,51898 taught,57.04,0
+10,0.2,51898 tetris,57.05,1
+10,0.3,13342 second,43.80,2
+10,0.3,"13342 second, small pruner",36.29,3
+10,0.3,51898 taught,59.99,0
+10,0.3,51898 tetris,52.32,1
+10,none,13342 second,23.51,2
+10,none,"13342 second, small pruner",31.73,3
+10,none,51898 taught,41.77,0
+10,none,51898 tetris,34.38,1
+11,1,13342 second,24.06,3
+11,1,"13342 second, small pruner",25.45,0
+11,1,51898 taught,39.21,1
+11,1,51898 tetris,38.70,2
+11,0.04,13342 second,84.05,3
+11,0.04,"13342 second, small pruner",96.68,0
+11,0.04,51898 taught,114.02,1
+11,0.04,51898 tetris,106.85,2
+11,0.3,13342 second,35.07,3
+11,0.3,"13342 second, small pruner",36.64,0
+11,0.3,51898 taught,53.11,1
+11,0.3,51898 tetris,51.38,2
+11,0.06,13342 second,61.98,3
+11,0.06,"13342 second, small pruner",73.81,0
+11,0.06,51898 taught,85.07,1
+11,0.06,51898 tetris,78.08,2
+11,0.1,13342 second,47.04,3
+11,0.1,"13342 second, small pruner",52.01,0
+11,0.1,51898 taught,71.13,1
+11,0.1,51898 tetris,67.82,2
+11,0.2,13342 second,38.46,3
+11,0.2,"13342 second, small pruner",40.81,0
+11,0.2,51898 taught,103.56,1
+11,0.2,51898 tetris,103.03,2
+11,0.5,13342 second,49.08,3
+11,0.5,"13342 second, small pruner",51.43,0
+11,0.5,51898 taught,83.01,1
+11,0.5,51898 tetris,81.61,2
+11,none,13342 second,19.66,3
+11,none,"13342 second, small pruner",19.60,0
+11,none,51898 taught,31.49,1
+11,none,51898 tetris,31.38,2
+12,1,13342 second,23.50,0
+12,1,"13342 second, small pruner",25.10,1
+12,1,51898 taught,41.01,2
+12,1,51898 tetris,40.59,3
+12,0.04,13342 second,80.27,0
+12,0.04,"13342 second, small pruner",95.33,1
+12,0.04,51898 taught,112.33,2
+12,0.04,51898 tetris,102.48,3
+12,0.2,13342 second,70.77,0
+12,0.2,"13342 second, small pruner",41.23,1
+12,0.2,51898 taught,58.03,2
+12,0.2,51898 tetris,86.67,3
+12,0.06,13342 second,62.12,0
+12,0.06,"13342 second, small pruner",82.64,1
+12,0.06,51898 taught,86.86,2
+12,0.06,51898 tetris,87.74,3
+12,0.1,13342 second,46.99,0
+12,0.1,"13342 second, small pruner",51.75,1
+12,0.1,51898 taught,73.21,2
+12,0.1,51898 tetris,71.56,3
+12,0.5,13342 second,28.55,0
+12,0.5,"13342 second, small pruner",30.62,1
+12,0.5,51898 taught,45.73,2
+12,0.5,51898 tetris,45.00,3
+12,0.3,13342 second,33.33,0
+12,0.3,"13342 second, small pruner",36.30,1
+12,0.3,51898 taught,51.82,2
+12,0.3,51898 tetris,51.15,3
+12,none,13342 second,37.92,0
+12,none,"13342 second, small pruner",31.15,1
+12,none,51898 taught,40.91,2
+12,none,51898 tetris,47.34,3
+13,1,13342 second,23.32,1
+13,1,"13342 second, small pruner",36.04,2
+13,1,51898 taught,39.18,3
+13,1,51898 tetris,47.49,0
+13,0.04,13342 second,91.49,1
+13,0.04,"13342 second, small pruner",94.62,2
+13,0.04,51898 taught,115.23,3
+13,0.04,51898 tetris,110.29,0
+13,0.1,13342 second,46.82,1
+13,0.1,"13342 second, small pruner",93.61,2
+13,0.1,51898 taught,106.81,3
+13,0.1,51898 tetris,70.32,0
+13,0.06,13342 second,87.28,1
+13,0.06,"13342 second, small pruner",72.80,2
+13,0.06,51898 taught,83.96,3
+13,0.06,51898 tetris,103.76,0
+13,0.5,13342 second,28.21,1
+13,0.5,"13342 second, small pruner",30.29,2
+13,0.5,51898 taught,52.92,3
+13,0.5,51898 tetris,51.57,0
+13,0.2,13342 second,38.18,1
+13,0.2,"13342 second, small pruner",40.80,2
+13,0.2,51898 taught,58.05,3
+13,0.2,51898 tetris,57.99,0
+13,0.3,13342 second,34.36,1
+13,0.3,"13342 second, small pruner",37.10,2
+13,0.3,51898 taught,52.22,3
+13,0.3,51898 tetris,51.60,0
+13,none,13342 second,19.58,1
+13,none,"13342 second, small pruner",19.74,2
+13,none,51898 taught,32.99,3
+13,none,51898 tetris,31.72,0
+14,1,13342 second,23.75,2
+14,1,"13342 second, small pruner",25.15,3
+14,1,51898 taught,39.24,0
+14,1,51898 tetris,38.65,1
+14,0.04,13342 second,79.88,2
+14,0.04,"13342 second, small pruner",95.22,3
+14,0.04,51898 taught,112.88,0
+14,0.04,51898 tetris,101.58,1
+14,0.06,13342 second,61.95,2
+14,0.06,"13342 second, small pruner",74.00,3
+14,0.06,51898 taught,115.37,0
+14,0.06,51898 tetris,109.09,1
+14,0.5,13342 second,28.56,2
+14,0.5,"13342 second, small pruner",42.66,3
+14,0.5,51898 taught,46.36,0
+14,0.5,51898 tetris,55.39,1
+14,0.1,13342 second,46.57,2
+14,0.1,"13342 second, small pruner",84.00,3
+14,0.1,51898 taught,97.80,0
+14,0.1,51898 tetris,67.91,1
+14,0.2,13342 second,38.22,2
+14,0.2,"13342 second, small pruner",41.04,3
+14,0.2,51898 taught,58.13,0
+14,0.2,51898 tetris,57.27,1
+14,0.3,13342 second,33.64,2
+14,0.3,"13342 second, small pruner",36.70,3
+14,0.3,51898 taught,51.38,0
+14,0.3,51898 tetris,51.56,1
+14,none,13342 second,19.91,2
+14,none,"13342 second, small pruner",19.89,3
+14,none,51898 taught,34.81,0
+14,none,51898 tetris,34.97,1
+15,1,13342 second,23.75,3
+15,1,"13342 second, small pruner",25.29,0
+15,1,51898 taught,39.90,1
+15,1,51898 tetris,39.07,2
+15,0.04,13342 second,80.59,3
+15,0.04,"13342 second, small pruner",95.27,0
+15,0.04,51898 taught,113.75,1
+15,0.04,51898 tetris,102.26,2
+15,none,13342 second,22.48,3
+15,none,"13342 second, small pruner",22.30,0
+15,none,51898 taught,33.04,1
+15,none,51898 tetris,33.12,2
+15,0.06,13342 second,62.62,3
+15,0.06,"13342 second, small pruner",73.27,0
+15,0.06,51898 taught,84.54,1
+15,0.06,51898 tetris,78.32,2
+15,0.1,13342 second,47.08,3
+15,0.1,"13342 second, small pruner",52.13,0
+15,0.1,51898 taught,70.87,1
+15,0.1,51898 tetris,67.48,2
+15,0.2,13342 second,38.58,3
+15,0.2,"13342 second, small pruner",41.19,0
+15,0.2,51898 taught,57.80,1
+15,0.2,51898 tetris,56.88,2
+15,0.3,13342 second,33.75,3
+15,0.3,"13342 second, small pruner",36.80,0
+15,0.3,51898 taught,51.77,1
+15,0.3,51898 tetris,50.88,2
+15,0.5,13342 second,28.41,3
+15,0.5,"13342 second, small pruner",30.79,0
+15,0.5,51898 taught,45.70,1
+15,0.5,51898 tetris,44.80,2
+16,1,13342 second,24.81,0
+16,1,"13342 second, small pruner",27.28,1
+16,1,51898 taught,41.32,2
+16,1,51898 tetris,38.93,3
+16,0.04,13342 second,80.20,0
+16,0.04,"13342 second, small pruner",123.34,1
+16,0.04,51898 taught,114.70,2
+16,0.04,51898 tetris,126.54,3
+16,0.5,13342 second,28.76,0
+16,0.5,"13342 second, small pruner",30.89,1
+16,0.5,51898 taught,46.19,2
+16,0.5,51898 tetris,45.50,3
+16,none,13342 second,21.13,0
+16,none,"13342 second, small pruner",21.17,1
+16,none,51898 taught,30.78,2
+16,none,51898 tetris,31.02,3
+16,0.1,13342 second,46.50,0
+16,0.1,"13342 second, small pruner",51.65,1
+16,0.1,51898 taught,69.78,2
+16,0.1,51898 tetris,67.35,3
+16,0.2,13342 second,38.22,0
+16,0.2,"13342 second, small pruner",40.78,1
+16,0.2,51898 taught,58.48,2
+16,0.2,51898 tetris,56.99,3
+16,0.06,13342 second,62.63,0
+16,0.06,"13342 second, small pruner",74.64,1
+16,0.06,51898 taught,86.07,2
+16,0.06,51898 tetris,79.97,3
+16,0.3,13342 second,33.44,0
+16,0.3,"13342 second, small pruner",36.67,1
+16,0.3,51898 taught,51.75,2
+16,0.3,51898 tetris,51.09,3
+17,1,13342 second,23.81,1
+17,1,"13342 second, small pruner",25.29,2
+17,1,51898 taught,39.38,3
+17,1,51898 tetris,38.81,0
+17,0.04,13342 second,95.24,1
+17,0.04,"13342 second, small pruner",114.75,2
+17,0.04,51898 taught,116.65,3
+17,0.04,51898 tetris,101.76,0
+17,0.3,13342 second,36.59,1
+17,0.3,"13342 second, small pruner",65.96,2
+17,0.3,51898 taught,77.54,3
+17,0.3,51898 tetris,51.86,0
+17,none,13342 second,24.01,1
+17,none,"13342 second, small pruner",23.69,2
+17,none,51898 taught,31.10,3
+17,none,51898 tetris,30.93,0
+17,0.1,13342 second,46.67,1
+17,0.1,"13342 second, small pruner",52.11,2
+17,0.1,51898 taught,70.65,3
+17,0.1,51898 tetris,69.17,0
+17,0.2,13342 second,43.83,1
+17,0.2,"13342 second, small pruner",46.68,2
+17,0.2,51898 taught,77.23,3
+17,0.2,51898 tetris,76.33,0
+17,0.06,13342 second,62.75,1
+17,0.06,"13342 second, small pruner",73.98,2
+17,0.06,51898 taught,85.89,3
+17,0.06,51898 tetris,78.98,0
+17,0.5,13342 second,28.72,1
+17,0.5,"13342 second, small pruner",35.00,2
+17,0.5,51898 taught,49.94,3
+17,0.5,51898 tetris,45.12,0
+18,1,13342 second,23.98,2
+18,1,"13342 second, small pruner",25.56,3
+18,1,51898 taught,39.90,0
+18,1,51898 tetris,39.33,1
+18,0.04,13342 second,84.43,2
+18,0.04,"13342 second, small pruner",98.69,3
+18,0.04,51898 taught,112.86,0
+18,0.04,51898 tetris,103.83,1
+18,0.2,13342 second,40.33,2
+18,0.2,"13342 second, small pruner",40.60,3
+18,0.2,51898 taught,57.10,0
+18,0.2,51898 tetris,56.97,1
+18,none,13342 second,19.90,2
+18,none,"13342 second, small pruner",19.76,3
+18,none,51898 taught,31.07,0
+18,none,51898 tetris,30.75,1
+18,0.1,13342 second,46.63,2
+18,0.1,"13342 second, small pruner",55.96,3
+18,0.1,51898 taught,68.97,0
+18,0.1,51898 tetris,70.56,1
+18,0.5,13342 second,28.44,2
+18,0.5,"13342 second, small pruner",32.13,3
+18,0.5,51898 taught,44.66,0
+18,0.5,51898 tetris,44.58,1
+18,0.06,13342 second,63.76,2
+18,0.06,"13342 second, small pruner",72.04,3
+18,0.06,51898 taught,82.51,0
+18,0.06,51898 tetris,76.96,1
+18,0.3,13342 second,32.72,2
+18,0.3,"13342 second, small pruner",36.09,3
+18,0.3,51898 taught,50.67,0
+18,0.3,51898 tetris,49.80,1
+19,1,13342 second,24.34,3
+19,1,"13342 second, small pruner",24.78,0
+19,1,51898 taught,38.52,1
+19,1,51898 tetris,38.11,2
+19,0.04,13342 second,78.94,3
+19,0.04,"13342 second, small pruner",94.17,0
+19,0.04,51898 taught,116.05,1
+19,0.04,51898 tetris,101.00,2
+19,0.1,13342 second,47.48,3
+19,0.1,"13342 second, small pruner",53.69,0
+19,0.1,51898 taught,71.57,1
+19,0.1,51898 tetris,68.61,2
+19,none,13342 second,20.34,3
+19,none,"13342 second, small pruner",20.32,0
+19,none,51898 taught,31.09,1
+19,none,51898 tetris,30.92,2
+19,0.5,13342 second,29.11,3
+19,0.5,"13342 second, small pruner",31.57,0
+19,0.5,51898 taught,48.44,1
+19,0.5,51898 tetris,50.72,2
+19,0.2,13342 second,38.68,3
+19,0.2,"13342 second, small pruner",41.28,0
+19,0.2,51898 taught,58.30,1
+19,0.2,51898 tetris,59.14,2
+19,0.06,13342 second,63.56,3
+19,0.06,"13342 second, small pruner",100.55,0
+19,0.06,51898 taught,86.77,1
+19,0.06,51898 tetris,103.02,2
+19,0.3,13342 second,33.92,3
+19,0.3,"13342 second, small pruner",48.36,0
+19,0.3,51898 taught,52.47,1
+19,0.3,51898 tetris,61.51,2
+20,0.5,13342 second,30.06,0
+20,0.5,"13342 second, small pruner",31.63,1
+20,0.5,51898 taught,46.16,2
+20,0.5,51898 tetris,45.15,3
+20,0.04,13342 second,80.29,0
+20,0.04,"13342 second, small pruner",96.28,1
+20,0.04,51898 taught,114.02,2
+20,0.04,51898 tetris,102.56,3
+20,none,13342 second,19.71,0
+20,none,"13342 second, small pruner",19.83,1
+20,none,51898 taught,30.68,2
+20,none,51898 tetris,30.69,3
+20,0.06,13342 second,61.80,0
+20,0.06,"13342 second, small pruner",73.63,1
+20,0.06,51898 taught,85.01,2
+20,0.06,51898 tetris,79.67,3
+20,0.1,13342 second,46.86,0
+20,0.1,"13342 second, small pruner",52.06,1
+20,0.1,51898 taught,70.28,2
+20,0.1,51898 tetris,67.67,3
+20,0.2,13342 second,37.94,0
+20,0.2,"13342 second, small pruner",40.47,1
+20,0.2,51898 taught,57.15,2
+20,0.2,51898 tetris,56.37,3
+20,0.3,13342 second,33.73,0
+20,0.3,"13342 second, small pruner",36.55,1
+20,0.3,51898 taught,53.32,2
+20,0.3,51898 tetris,52.34,3
+20,1,13342 second,23.97,0
+20,1,"13342 second, small pruner",26.05,1
+20,1,51898 taught,40.02,2
+20,1,51898 tetris,40.02,3
+21,0.5,13342 second,30.57,1
+21,0.5,"13342 second, small pruner",31.09,2
+21,0.5,51898 taught,46.25,3
+21,0.5,51898 tetris,46.26,0
+21,0.04,13342 second,83.17,1
+21,0.04,"13342 second, small pruner",99.22,2
+21,0.04,51898 taught,119.13,3
+21,0.04,51898 tetris,102.61,0
+21,0.3,13342 second,33.61,1
+21,0.3,"13342 second, small pruner",37.89,2
+21,0.3,51898 taught,52.69,3
+21,0.3,51898 tetris,51.31,0
+21,0.06,13342 second,66.89,1
+21,0.06,"13342 second, small pruner",75.47,2
+21,0.06,51898 taught,89.24,3
+21,0.06,51898 tetris,82.71,0
+21,0.1,13342 second,68.25,1
+21,0.1,"13342 second, small pruner",72.95,2
+21,0.1,51898 taught,71.19,3
+21,0.1,51898 tetris,69.55,0
+21,0.2,13342 second,38.12,1
+21,0.2,"13342 second, small pruner",41.02,2
+21,0.2,51898 taught,58.39,3
+21,0.2,51898 tetris,57.03,0
+21,none,13342 second,28.40,1
+21,none,"13342 second, small pruner",28.30,2
+21,none,51898 taught,31.08,3
+21,none,51898 tetris,31.01,0
+21,1,13342 second,23.50,1
+21,1,"13342 second, small pruner",25.23,2
+21,1,51898 taught,40.11,3
+21,1,51898 tetris,38.79,0
+22,0.5,13342 second,29.09,2
+22,0.5,"13342 second, small pruner",45.47,3
+22,0.5,51898 taught,47.90,0
+22,0.5,51898 tetris,57.17,1
+22,0.04,13342 second,80.64,2
+22,0.04,"13342 second, small pruner",171.10,3
+22,0.04,51898 taught,115.53,0
+22,0.04,51898 tetris,168.74,1
+22,0.2,13342 second,55.03,2
+22,0.2,"13342 second, small pruner",58.50,3
+22,0.2,51898 taught,58.08,0
+22,0.2,51898 tetris,60.25,1
+22,0.06,13342 second,63.42,2
+22,0.06,"13342 second, small pruner",75.08,3
+22,0.06,51898 taught,86.95,0
+22,0.06,51898 tetris,79.61,1
+22,0.1,13342 second,47.91,2
+22,0.1,"13342 second, small pruner",52.96,3
+22,0.1,51898 taught,72.24,0
+22,0.1,51898 tetris,69.20,1
+22,none,13342 second,35.32,2
+22,none,"13342 second, small pruner",35.33,3
+22,none,51898 taught,31.05,0
+22,none,51898 tetris,30.76,1
+22,0.3,13342 second,52.68,2
+22,0.3,"13342 second, small pruner",37.19,3
+22,0.3,51898 taught,51.92,0
+22,0.3,51898 tetris,68.52,1
+22,1,13342 second,24.77,2
+22,1,"13342 second, small pruner",25.37,3
+22,1,51898 taught,39.75,0
+22,1,51898 tetris,39.21,1
+23,0.5,13342 second,28.82,3
+23,0.5,"13342 second, small pruner",31.37,0
+23,0.5,51898 taught,73.98,1
+23,0.5,51898 tetris,73.03,2
+23,0.04,13342 second,135.93,3
+23,0.04,"13342 second, small pruner",154.19,0
+23,0.04,51898 taught,184.83,1
+23,0.04,51898 tetris,173.23,2
+23,0.1,13342 second,47.67,3
+23,0.1,"13342 second, small pruner",52.71,0
+23,0.1,51898 taught,72.23,1
+23,0.1,51898 tetris,69.67,2
+23,0.06,13342 second,85.95,3
+23,0.06,"13342 second, small pruner",74.09,0
+23,0.06,51898 taught,106.43,1
+23,0.06,51898 tetris,78.64,2
+23,none,13342 second,19.72,3
+23,none,"13342 second, small pruner",31.68,0
+23,none,51898 taught,41.49,1
+23,none,51898 tetris,30.94,2
+23,0.2,13342 second,38.49,3
+23,0.2,"13342 second, small pruner",41.33,0
+23,0.2,51898 taught,103.25,1
+23,0.2,51898 tetris,102.80,2
+23,0.3,13342 second,61.89,3
+23,0.3,"13342 second, small pruner",66.61,0
+23,0.3,51898 taught,77.17,1
+23,0.3,51898 tetris,77.09,2
+23,1,13342 second,24.05,3
+23,1,"13342 second, small pruner",25.25,0
+23,1,51898 taught,39.31,1
+23,1,51898 tetris,39.13,2

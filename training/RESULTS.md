@@ -3493,6 +3493,7 @@ Tetris-trained minus NES-trained, paired by race, ± race luck. Search at equal 
 | [Tetris-trained 2](models/taught/tetris-only-2-24000-avg3000.bin) | 24.03 ± 0.05 | 24.10 ± 0.01 | 74.33% | 75.3% | 15.0% | 3.0% | −85 ± 64 |
 
 - **The plain and luck-out figures sit further apart than usual.** The Tetris-trained side drew worse luck than its partner on the same pieces, by 111 ± 47 points, 2.4 standard errors. No player's own average is off by more than 1.4, every move was recorded, and the seven pieces came up evenly. The luck-out test was added after the plan, before the races were read. Races planned for the best of these with its own pruner and price table, on fresh blocks, will test it again.
+- **The judge doesn't matter.** With Tetris-trained 1 as the judge, counting Tetrises only, the luck-out gain is +0.123 ± 0.013 (+0.138 ± 0.017 and +0.109 ± 0.018). It's the same races, so it says nothing more about the draw.
 - **Most of the extra topping out is free.** It comes in the last 10 pieces, where a player paid only for Tetrises has nothing to lose. But about one race in a hundred more also ends with 20 or more pieces left, and that costs Tetrises.
 - **Time was equal to within 2%:** in the races themselves the Tetris-trained took 1.018 times as long a move (1.037 and 1.000).
 - The pruner and price table were fitted to NES scoring. Whether the Tetris-trained ones do better with their own isn't tested here.

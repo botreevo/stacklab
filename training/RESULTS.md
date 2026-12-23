@@ -2972,37 +2972,43 @@ All these networks were trained for NES score, before Tetrises became the measur
 
 ### 13,342 weights from a copy of a stronger network
 
-**Copying our strongest single network and then self-playing for 20,000 updates makes 21.2 Tetrises over two copies, 1.1 more than the two published networks of this size from random weights (20.1).** The copies already make 20.5 before any self-play, and self-play adds about 0.75. 340 pieces, where the maximum is 34, no search, blocks 0–31, 8,192 races a network. Race luck is about ± 0.05 Tetrises.
+**At 13,342 weights, starting as a copy of our strongest single network is worth about 1.1 Tetrises over random weights: 21.0 against 19.9, with the rest of the training matched. A lower rate, tried only from the copies, brings that to 21.2.** Even the worst of the four runs from copies beats the best of the four from random weights, by 0.6. The copies make 20.5 before any self-play. 340 pieces, where the maximum is 34, no search, blocks 0–31, 8,192 races a network. Race luck is about ± 0.05 Tetrises.
 
-**Not all of the 1.1 is the copy.** The random-weight networks were paid for NES score, finished with a falling rate and had 16,000 updates (32,400 was no better), and one keeps a left well. The copies' self-play was paid for Tetrises only and finished with a running average, and all have right wells. A matched control is running: four seeds from random weights with the copies' pay, finish, updates and well side.
+Every run in the table has 20,000 updates of self-play paid for Tetrises only, a finish by a running average over 1,000 updates, and a right well.
 
 | Start | Rate of self-play | The copy itself | 4,000 updates † | 12,000 † | 20,000 | NES score, % |
 |---|---:|---:|---:|---:|---:|---:|
 | Copy 1 | .0001 | 20.4 | 21.0 | 21.2 | **21.3** | 67.2 |
-| Copy 1 | .0005 | 20.4 | 20.9 | 21.1 | 21.0 | 66.6 |
 | Copy 2 | .0001 | 20.5 | 21.0 | 21.0 | **21.2** | 66.9 |
+| Copy 1 | .0005 | 20.4 | 20.9 | 21.1 | 21.0 | 66.6 |
 | Copy 2 | .0005 | 20.5 | 20.6 | 20.9 | 21.0 | 66.6 |
-| Random weights, right well, 16,000 updates | .0005, falling | | | | 20.1 | 65.1 |
-| Random weights, left well, 16,000 updates | .0005, falling | | | | 20.0 | 64.5 |
+| Random weights, seed 642556484 | .0005 | | 19.4 | 20.0 | 20.4 | 65.0 |
+| Random weights, seed 1285976916 ‡ | .0005 | | 19.0 | 19.7 | 20.2 | 64.3 |
+| Random weights, seed 3626284108 | .0005 | | 18.5 | 19.8 | 20.1 | 64.3 |
+| Random weights, seed 1103189712 | .0005 | | 16.5 | 18.3 | 19.1 | 61.5 |
 
-† 4,096 races, blocks 0–15.
+† 4,096 races, blocks 0–15. ‡ Its well was settling on the left, so its state was mirrored at 2,400 updates.
 
+- **The seeds from random weights average 19.9, ± 0.3 by the spread between them.** Without the slow one it's 20.2, and copying still wins by 0.8. Three of the four were still gaining 0.1 to 0.4 in the last 4,000 updates, so longer training might close some of the gap.
+- **It isn't free:** a copy needs a stronger network first, and that one took 54,000 updates at four times the size. Making the copy itself took about 20 minutes.
+- **Paying for Tetrises only shows no gain at this size:** the two published networks from random weights, paid for NES score, make 20.1 (20.1 with a right well and 20.0 with a left one). That comparison also differs in finish and length. The runs from random weights here were paid line scores for the first 1,000 updates, as in [RECIPE.md](RECIPE.md#paid-for-tetrises-only); the copies weren't.
 - **Both copies are good here,** 0.1 apart, where the two at [4,161 weights](#4000-weights-from-a-copy-of-a-stronger-network) were 7 apart. Two copies don't show how often a bad one happens at this size.
 - **The lower rate is ahead on both copies,** by 0.23 ± 0.06 and 0.13 ± 0.06 Tetrises. That fits the smaller size, where the lower of two rates was also better from a copy. Nothing below .0001 was tried.
 - **Most of the gain comes early.** The two at .0001 gain about 0.5 in the first 4,000 updates and 0.2 in the next 16,000.
-- They top out in 23% to 27% of races, against 13% and 17% for the random-weight networks.
+- They top out in 23% to 27% of races, and the four from random weights in 23% to 33%. The published two, paid for NES score, do in 13% and 17%.
 - The copies imitate `onephase-2469936583-54000-avg3000` (21.8 Tetrises, 51,898 weights): 80,000 steps on 1.28 million of its decisions. So they come within about 0.6 Tetrises of it with a quarter of the weights.
 
-[Every checkpoint](results/size/copies.csv), [every race](results/size/copies-races.csv.gz), networks `results/size/xs-copy*.bin`.
+Copies: [every checkpoint](results/size/copies.csv), [every race](results/size/copies-races.csv.gz), networks `results/size/xs-copy*.bin`. Random weights: [every checkpoint](results/size/copies-control.csv), [every race](results/size/copies-control-races.csv.gz), networks `results/size/xs-tetris-*.bin`.
 
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)
 
-The best known player at each size, at 340 pieces without search, in Tetrises, of which 34 is the maximum. Collected from the experiments in this file. [Data, with NES scores](results/size-frontier.csv), [networks raced again for their Tetrises](results/size-frontier-races.csv), drawn by [`tools/size_chart.py`](tools/size_chart.py). Every network here was trained for NES score, before Tetrises became the measure.
+The best known player at each size, at 340 pieces without search, in Tetrises, of which 34 is the maximum. Collected from the experiments in this file. [Data, with NES scores](results/size-frontier.csv), [networks raced again for their Tetrises](results/size-frontier-races.csv), drawn by [`tools/size_chart.py`](tools/size_chart.py). Every network here was trained for NES score, before Tetrises became the measure, except the 13,342-weight copies, whose self-play was paid for Tetrises only.
 
 - **From random weights, more weights help, but less and less at the top:** 17.5 Tetrises at 1,473 weights, 19.0 at 4,178, 20.1 at 13,342, 21.4 at 51,898 and 21.7 at 287,170. Per doubling of weights that is about 1.0, 0.6, 0.7 and 0.1. The three largest are undertrained, so the flat end isn't a ceiling yet.
 - **The best without search is a 51,898-weight network [taught by the two largest](#taught-by-the-two-5x-networks): 22.1 Tetrises.** That is 0.4 more than its teachers and 0.6 more than the same size from random weights. The better of the two random-weight seeds makes 21.8, so part of that second gap is seeds.
+- **Copying helps at 13,342 weights.** There [it is worth about 1.1 Tetrises](#13342-weights-from-a-copy-of-a-stronger-network), and brings that size level with the 51,898 from random weights: 21.2 against 21.4. At [4,161](#4000-weights-from-a-copy-of-a-stronger-network) it showed no gain on average, over one good copy and one bad.
 - **The dip at 115,670 is probably training, not size.** That size had 7,200 updates, against 54,000 for the 51,898 and 26,800 for the 287,170. It and the 13,342 also finish with a falling rate instead of a running average, which scored 0.3 to 1.0 points of NES score better in the direct comparisons at other sizes.
 - The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses. The 3,969-weight copy has no Tetris count, so it's in the data but not on the chart.
 - Shape changes along the line too: bands at 1,473 weights, rows and columns from 4,178 up. Race sets, seeds and recipes differ between points, so gaps under about 0.3 Tetrises mean little.

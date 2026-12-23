@@ -1864,6 +1864,46 @@ Same networks and prices as above. [Data](results/tetris-larger-dial-search.csv)
 
 The rule, set on 23 December before the direct play, was to combine a direct comparison of the two equal-time searches, 500M pieces each, with the replays: confirmed at 1.5 or more, no useful gain under 1.2. The direct play of best 3 above -13.6 was stopped in its first minutes, before any stream had ended, to give the cores to the player below. So the verdict is the replays' alone. The direct ratio would have carried only a few per cent of the weight.
 
+#### The dial for high Tetris rates, played endlessly with search
+
+**With search, the 115,670-weight dial for high Tetris rates makes about 127,000 Tetrises a life at a 60% rate, twice what it makes without.** At 54% it's about 458,000, 2.5 times. Direct play backs the 60% figure: 45 deaths in 100M pieces, where the replays predicted 47 (95% range 34–61).
+
+One network, `models/tetris-s24-36-24-96-high-dial-1.bin`. The usual search is best 3, one piece ahead, on risky boards. 95% intervals.
+
+| Tetris rate | Tetrises a life, usual search | From | Without search |
+|---:|---:|---|---:|
+| 64.1% | 30,500 (24,600–38,000) | direct play, 84 deaths in 40M pieces | not measured |
+| 60.1% | 127,000 (115,000–140,000) | replays; direct play gives 133,000 | 60,000 ± 13,000 |
+| 54.3% | 458,000 (410,000–512,000) | replays only | 184,000 (165,000–206,000) |
+
+**At 64% the replays were too low.** They gave 24,400 and predicted 105 deaths (85–126), and there were 84. By the rule fixed beforehand the direct figure is the one to quote.
+
+**Life against Tetris rate isn't one curve.** With the [other dial at 40% and 35%](#a-tetris-rate-dial-at-115670-weights), a straight line on a log scale misses by up to 1.7 times, and 1.3 was the limit. It bends: a point of Tetris rate given up buys less the lower the rate.
+
+| From | To | Longer life for each point given up |
+|---:|---:|---:|
+| 64% | 60% | 42% |
+| 60% | 54% | 25% |
+| 54% | 40% | 14% |
+| 40% | 35% | 10% |
+
+The third row crosses from one dial to the other, which was trained for other prices, so part of it may be the networks. The 51,898-weight players at [27%](#115670-weights-at-a-price-of-1500000) make 3.5–4.4M, fewer than the larger dial at 35%, but they're half the size.
+
+**More search adds about 30% at 60% and 54%, and little at 64%.** Unlike [at 40%](#more-search-for-the-115670-weight-dial), more boards and more landings come out level at about equal time. Replay estimates only:
+
+| Rate | Usual | Best 6 landings | Best 3 on more boards |
+|---:|---:|---:|---:|
+| 64% | 24,400 above -6 (77 µs) | 24,800 above -6 (90 µs) | 27,000 above -6.25 (88 µs) |
+| 60% | 127,000 above -7 (68 µs) | 165,000 above -8 (105 µs) | 166,000 above -8.15 (98 µs) |
+| 54% | 458,000 above -9 (73 µs) | 588,000 above -9.5 (87 µs) | 576,000 above -9.75 (86 µs) |
+
+- **There's little room for more boards here.** This network's risk has a floor, about -9 at 60% and -10 at 54%, that most boards sit on. A level that reaches it searches nearly all of them: above -8.5 at 60% a move takes 1,200 µs. Without search it's about 67.
+- **Times** are 200,000 pieces on two streams, one core with the others idle, without `SWIFT`.
+- **50% can't be played.** At its dearest life this dial still makes 52.7% of its lines as Tetrises.
+- **One training seed.** [A second](results/dial/larger-high-plan.md) is level with it without search, but wasn't run here.
+
+Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](results/dial/larger-high-lives-search-direct.csv), [times](results/dial/larger-high-lives-search-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
+
 #### More boards searched for the one-stage 40% player
 
 Plan, set on 23 December before any of its lives were estimated with more search. The player is `models/tetris-s24-36-24-96-steady40-54.bin`, 6.20M at 39.9% with the usual search ([above](#one-stage-from-random-weights-held-at-a-40-tetris-rate)).

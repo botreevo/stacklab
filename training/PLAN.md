@@ -1452,6 +1452,8 @@ The [larger dial](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-piec
 
 ## How long does the larger dial live with search at 54 to 64%? (fixed 23 December, 20:28 UTC, before any life)
 
+**Done, 23:40 UTC: about 127,000 Tetrises a life at 60% and 458,000 at 54% with the usual search, against 60,000 and 184,000 without. Not one curve** ([results](RESULTS.md#the-dial-for-high-tetris-rates-played-endlessly-with-search)). At 60% direct play backs the replays (45 deaths, 47 predicted). At 64% it doesn't quite (84, range 85–126), so 30,500 from direct play is quoted there. A straight line misses by up to 1.7 times.
+
 Played endlessly without search, `models/tetris-s24-36-24-96-high-dial-1.bin` makes about 60,000 Tetrises a life at a 60% Tetris rate and 184,000 at 54% ([lives](results/dial/larger-high-plan.md)). How many with search? And do our endless players' lives follow one curve against the Tetris rate? 50% can't be done: at its dearest life this dial still plays at 52.7%.
 
 **Two searches,** set by time alone on 200,000 pieces each, one core. The [40% players](RESULTS.md#more-search-for-the-115670-weight-dial) have the same two: the usual one costs 1.01 times playing without search, the wider one 1.44.

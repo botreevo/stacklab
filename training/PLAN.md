@@ -907,6 +907,17 @@ Every 115,670-weight endless player so far grew from one network that had found 
 2. If none counts, seeds 55 to 58 do the same with Tetrises outside columns 1 and 10 paid 300 for those 4,000 updates (`EDGE=1`), and normal pay after.
 3. If none counts then either, the start with the largest share in columns 1 and 10 goes on, and the result is reported as that.
 
+**Outcome of the starts (15:45 UTC, written before training went on).** All four make well over 20% Tetrises. Share of Tetrises by column, 300,000 pieces each:
+
+| Seed | Tetris rate | Column 1 | Column 10 | Together | Largest column between |
+|---|---:|---:|---:|---:|---:|
+| 51 | 48.4% | 6.6% | 21.1% | 27.7% | 15.1% (6) |
+| 52 | 45.6% | 32.1% | 11.9% | 44.0% | 10.4% (6) |
+| 53 | 48.3% | 39.6% | 14.5% | 54.1% | 7.5% (7) |
+| 54 | 51.8% | 16.0% | 51.7% | 67.7% | 6.5% (7) |
+
+**Seed 54 goes on.** Rule 1 turned out to be loosely worded, and this was settled after seeing the table. Read as one column holding half, only 54 counts. Read as the two together, 53 counts too and, being lower, would go on. I take the first reading: it's what the words say, and only 54 has settled on one well. 54 also has the highest Tetris rate, which wasn't a reason. If 54's main well leaves columns 1 and 10 by the quarter mark, 53 takes its place, once.
+
 This selection is part of the recipe. Its cost, all starts together, is in the training time reported.
 
 **Then to 50,000 updates,** four threads, the learning rate falling over the last 12,500.

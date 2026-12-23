@@ -8,10 +8,21 @@
    EVERY=file adds 102 float32 a game for tools/newgame.py, as TRACK in src/goals.c does, but the last is the exact chance.
    DEALS=file plays given pieces, 97 bytes a game, 0-6 for IOJLSZT, from game FIRST on. The last three still come from the game's number. */
 #define ONLYVAL 1
+#include <time.h>
 #include "eval.c"
-static float reply(const Board *b,int n){
+#include "goalsearch.h" // the margin is in the log of the chance, the same as log odds here
+static float reply(const Board *b,int n,int deeper){
  float v,sum=0;if(tenKnown(b,n,&v))return TENPAY*v;
- for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);float top=0;for(int j=0;j<m;j++){float u=value(a[j],n-1);if(u>top)top=u;}sum+=top;}
+ Favour f;favours(b,n,&f);
+ for(int q=0;q<7;q++){
+  Board a[MAXC];float w[MAXC];int m=candidates(b,q,&f,a);float top=0;for(int j=0;j<m;j++){w[j]=value(a[j],n-1);if(w[j]>top)top=w[j];}
+  if(deeper&&top>0){
+   float least=top*expf(-margin),best=0;
+   for(int c=0;c<replies&&c<m;c++){int i=0;for(int j=1;j<m;j++)if(w[j]>w[i])i=j;if(w[i]<=0||(c&&w[i]<least))break;w[i]=-1;float u=reply(a+i,n-1,0);if(u>best)best=u;}
+   top=best;
+  }
+  sum+=top;
+ }
  return sum/7;
 }
 // With 3 pieces or fewer to come it's quick to go on to boards in the table. Without this a few games would each count as 1.
@@ -23,6 +34,7 @@ static double exact(const Board *b,int n){
 #ifndef TENPLAY_MAIN // src/tensettled.c has its own
 int main(int argc,char **argv){
  assert(argc==5);setup(argc-2,argv+2);tenSetup();int first=atoi(argv[1]),games=atoi(argv[2]),look=atoi(argv[3]);
+ double spent=0;long long moves=0;searchSetup();
  puts("game,left,made,chance,ten");
  FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"rb"):0;assert(!getenv("DEALS")||(deals&&!fseek(deals,97L*first,SEEK_SET)));
  FILE *whole=getenv("EVERY")?fopen(getenv("EVERY"),"wb"):0;FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
@@ -34,13 +46,16 @@ int main(int argc,char **argv){
    if(whole)every[RACE_H-h]=value(b,h)/TENPAY;
    int p=nextPiece(&r);if(h==1)p=0;
    if(deals&&h>3)p=dealt[RACE_H-h];
+   struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
    Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;if(!m){b.finished=1;break;}
    for(int j=0;j<m;j++){u[j]=value(a[j],h-1);if(h==1)u[j]=a[j].tetrises==RACE_H/10;if(u[j]>u[best])best=j;}
    if(look&&at<0){
-    float top=-1;int pick=best;
-    for(int k=0;k<look&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY)break;u[i]=-INFINITY;float v=reply(a+i,h-1);if(v>top){top=v;pick=i;}}
+    float top=-1,least=u[best]*expf(-margin);int pick=best,close=0;for(int j=0;j<m;j++)close+=u[j]>=least;
+    if(margin==INFINITY||(close>1&&u[best]>0))
+    for(int k=0;k<look&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY||(k&&margin<INFINITY&&u[i]<least))break;u[i]=-INFINITY;float v=reply(a+i,h-1,replies>0);if(v>top){top=v;pick=i;}}
     best=pick;
    }
+   if(at<0){clock_gettime(CLOCK_MONOTONIC,&t1);spent+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);moves++;}
    b=a[best];every[RACE_H]=RACE_H-h+1;float known;
    if(track&&!b.finished&&h>3){if(h==4)trail[9]=exact(&b,3);else if((h-1)%10==0&&h>10)trail[9-(h-1)/10]=value(b,h-1)/TENPAY;}
    if(at<0&&h>1&&(tenKnown(&b,h-1,&known)||h<=4)){at=h-1;made=b.tetrises;chance=exact(&b,h-1);if(!chance)break;}
@@ -49,6 +64,7 @@ int main(int argc,char **argv){
   every[RACE_H+1]=at<0?0:chance;if(whole)assert(fwrite(every,sizeof every,1,whole)==1);
   if(track)assert(fwrite(trail,sizeof trail,1,track)==1);
  }
+ fprintf(stderr,"%lld moves, %.2f us each\n",moves,1e6*spent/moves);
  assert(!track||!fclose(track));assert(!whole||!fclose(whole));
 }
 #endif

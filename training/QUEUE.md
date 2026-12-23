@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 16:26. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 16:33. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -17,7 +17,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo2 | **1,000 pieces:** the best of the playout-taught networks, the new 340 record among them, and its price, against Tetris-only 1. Done: a second network's own pruner added nothing (-0.021 ± 0.012), so no more refits for networks this close | A record attempt on reserved races, if it leads clearly | choice about 16:45; checked 18:30 to 19:30 |
 | Turbo3 | **New 340 record, confirmed: 24.51 ± 0.05 Tetrises, +0.127 ± 0.018 over the last one with luck out.** Its own pruner added nothing. Now half the labels for repeating the step from the new network, with Turbo11 | The full step, if the first look pays | about 17:30 |
 | Turbo6 | **Goals with search:** what search adds to step 1's finished pair at each goal, at three speeds, in games made and pieces per goal. Paused: the larger network, better per update but level at equal training time and twice as slow to play | To be decided on the result | time to come |
-| Turbo4 | **Are teachers needed for the record?** Its four networks from random weights, paid for Tetrises, train on for 24,000 updates as the record network did, then race it at equal time | The best one's own pruner and table, if it's within 0.10 | races running, about 16:20 |
+| Turbo4 | **Are teachers needed for the record?** So far yes: four networks from random weights, trained as long as the record's parent, make 0.147 ± 0.015 fewer Tetrises a race. Now what the last 24,000 updates added | The record's last step, search then played-out games, on a network that never had a teacher | about 17:35 |
 | Turbo5 | **40% rate, long lives:** the wider one-ahead search gives 1.75 times the Tetrises a life over two dials (1.4 to 2.2, by replay) at the same rate, but takes 43% longer a move. Direct play of 500M pieces with it, then the usual search widened to the same time | To be decided on the verdict | 500M pieces about 18:50, verdict about 23:00 |
 | Turbo8 | **340:** labelling with playouts the moves where the new record network and its near-equals disagree, tested on the same set as Turbo3 | Fit on those labels and race it | about 17:45, read together with Turbo3's |
 | Turbo9 | How kind a deal is, for n or more Tetrises at every n below ten; started 14:19. Done: with search, the player's chance of a ten on a deal is 1.57 times the one without, slightly less on the kindest deals | The same with Turbo12's new pair | about 19:00 |

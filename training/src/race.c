@@ -275,6 +275,32 @@ static Board decide(Board b,int piece,int h){
  return play(b,piece,h);
 #endif
 }
+// PROMISE=k, with LASTI, deals games that all hold at least k I pieces, the last one included, and an even number of T, so that by
+// count k=RACE_H/10 Tetrises are always possible. A piece's odds are in proportion to the chance that an even finish after it still
+// keeps the promise. That is the same as dealing evenly and throwing away the games that break it. The player isn't told.
+#ifndef PROMISE
+#define PROMISE 0
+#endif
+#if PROMISE
+#if !LASTI
+#error "PROMISE needs LASTI"
+#endif
+static double keeps[RACE_H+1][PROMISE+1][2]; // pieces left, I pieces still needed, T pieces odd so far
+static void promiseSetup(void){
+ keeps[0][0][0]=1;
+ for(int n=1;n<=RACE_H;n++)for(int k=0;k<=PROMISE;k++)for(int t=0;t<2;t++){
+  double withI=keeps[n-1][k?k-1:0][t];
+  keeps[n][k][t]=n==1?withI:(withI+keeps[n-1][k][!t]+5*keeps[n-1][k][t])/7;
+ }
+}
+static int promised(Pieces *p,int n,int *need,int *odd){ // n pieces left, this one included
+ double u=uniform(p)*7*keeps[n][*need][*odd];int q;
+ if(n==1)q=0;
+ else for(q=0;q<6;q++){double w=q==0?keeps[n-1][*need?*need-1:0][*odd]:q==6?keeps[n-1][*need][!*odd]:keeps[n-1][*need][*odd];if((u-=w)<0)break;}
+ if(q==0&&*need)--*need;if(q==6)*odd=!*odd;
+ return q;
+}
+#endif
 #if GENERATOR
 enum {PLAN=RACE_H};
 #else
@@ -289,6 +315,9 @@ int main(int argc,char **argv){
 #endif
 #else
  setup(argc-1,argv+1);
+#endif
+#if PROMISE
+ promiseSetup();
 #endif
 #if PRUNER
  pruneSetup();
@@ -306,8 +335,17 @@ int main(int argc,char **argv){
  printf(TETRIS_ONLY?"block,race,points,topped,tetrises,lines,pieces,nes\n":"block,race,points,topped,tetrises,lines,pieces\n");
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;static const int rule[5]={0,40,100,300,1200};
+#if PROMISE
+  int need=0,odd=0;
+#endif
   for(;h>0&&!b.finished;h--){
-   int piece=nextPiece(&r);Board before=b;if(LASTI&&h==1)piece=0;struct timespec t0,t1;
+#if PROMISE
+   if(h==RACE_H){need=PROMISE;odd=0;}
+   int piece=promised(&r,h,&need,&odd);
+#else
+   int piece=nextPiece(&r);if(LASTI&&h==1)piece=0;
+#endif
+   Board before=b;struct timespec t0,t1;
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
    b=decide(b,piece,h<PLAN?h:PLAN);moves++;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){

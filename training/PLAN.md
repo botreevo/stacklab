@@ -991,6 +991,13 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **Beside it:** NES score, Tetris rate, topping out, and core-hours from random weights.
 - **Development races.** The record network and Tetris-only 1 were compared on blocks 0–15 when the record candidate was chosen, which flatters the record network slightly. Rows only has played 0–31 without search, but nothing was chosen by that.
 - **Expected, before any label:** a gain of 0.04 to 0.09, and a gap to the record network of 0.10 to 0.20 at equal time.
+- **Prices, set 22:39 UTC before any of its races:** evaluations a move over all 256 races of block 60, the counts with remembered boards (`MEMO=18`) for every player. The prices are read off between or just beyond the two nearest measured ones.
+
+| | Start, .000058 | Price for the gain | Price at the record network's boards (980 at .00028) |
+|---|---:|---:|---:|
+| 2469936583 | 1,440 | .0000734 (1,515 at .000064, 1,283 at .0001) | .000197 (995 at .00019) |
+| 2501002904 | 1,317 | .000072 (1,375 at .000064, 1,167 at .0001) | .000158 (1,001 at .00015) |
+
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 

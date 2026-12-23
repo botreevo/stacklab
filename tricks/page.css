@@ -93,8 +93,8 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 .odds span{display:grid;justify-items:center;padding:4px 3px;border-radius:8px;min-width:42px}
 .odds .on{background:var(--card);box-shadow:0 0 0 1px var(--rule)}
 .odds canvas{width:32px;height:16px}
-.link#lifetime{justify-self:center;min-height:22px;font-size:.88rem}
-.link#lifetime[hidden]{display:none}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin:0}
+.links .link{min-height:24px;font-size:.88rem}
 @media(max-height:600px){.link#lifetime{display:none}}
 .stats{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:rgba(20,22,28,.6);border-radius:12px}
 .stats[hidden]{display:none}
@@ -137,3 +137,18 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 #goals dd{margin:0;font:inherit;font-weight:700;color:var(--text);text-align:right}
 .foreseeing.readout{--round:288px}
 @media (orientation:landscape) and (max-height:520px){.foreseeing #board{height:max(200px,100svh - 56px)}}
+.say.back{text-decoration:underline;text-underline-offset:3px}
+.link#leftOpen{min-height:32px;font-size:.88rem;color:var(--muted)}
+/* The games left part way */
+#leftList{position:fixed;z-index:9;border-radius:0}
+.stats#leftList .card{position:static;transform:none;width:min(94%,360px);max-height:calc(100svh - 24px);overflow:hidden;box-sizing:border-box;grid-template-rows:auto minmax(0,1fr) auto auto}
+#leftRows{overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:6px;text-align:left}
+#leftRows h3{margin:4px 2px 0;font-size:.82rem;font-weight:700}
+.stats #leftRows button{margin:0}
+.stats #leftRows .left{display:flex;align-items:center;gap:10px;width:100%;height:76px;padding:5px 8px;text-align:left;font-weight:400}
+.left canvas{width:40px;height:64px;border-radius:3px;flex:none}
+.left span{display:grid;gap:2px;line-height:1.25}
+.left b{font-size:.95rem}
+.left small{color:var(--muted);font-size:.8rem}
+.stats #leftRows .worth{border-color:#f1ac39;box-shadow:inset 4px 0 #f1ac39;padding-left:12px}
+.left:disabled{opacity:.55}

@@ -1,4 +1,4 @@
-// Checks the dealing and the moves. usage: node rules-test.js [deal|moves|myth|drag|finish|ending|tail|luck|trail|lean|model|forecast] [games]. With no part named, all of them.
+// Checks the dealing and the moves. usage: node rules-test.js [deal|moves|myth|drag|finish|ending|tail|luck|trail|lean|model|forecast|left] [games]. With no part named, all of them.
 const R=global.Rules=require('../rules.js'),Demos=require('../demos.js'),Aim=require('../aim.js'),assert=require('assert'),part=process.argv[2]||'',games=+process.argv[3]||200000,parts={};
 const S=R.settings('finish=off');assert(Math.abs(R.chance(99,9,0)-.4774)<5e-5,'chance '+R.chance(99,9,0));
 const sequence=(seed,s)=>{const r=R.mulberry32(seed),g={dealt:0,longs:0,ts:0},out=[];while(g.dealt<s.pieces){const p=R.deal(g,s,r);g.dealt++;g.longs+=p===0;g.ts+=p===6;out.push(p)}return out};
@@ -7,6 +7,15 @@ function sample(deals){const longs={},ts={},where=Array.from({length:10},()=>Arr
 function*dealt(n,s){for(let i=0;i<n;i++)yield sequence(i,s)}
 // Whole random games thrown away unless they keep the guarantees: what the dealing must match.
 function*rejected(n){const r=Math.random;while(n){const a=Array.from({length:99},()=>Math.floor(r()*7));a.push(0);if(count(a,0)>=10&&count(a,6)%2===0){n--;yield a}}}
+// Games left part way: which can be gone on with, for what, and in what order.
+parts.left=()=>{
+ const Left=require('../left.js'),V=x=>JSON.stringify({pieces:100,last:true,...x}),e=(id,x)=>({id,at:+id,variant:V(),seed:+id,placed:2,left:98,tricks:0,pieces:'IOJ',abandoned:true,...x}),ids=(kept,hand)=>Left.list(kept,V(),'new',hand).map(e=>e.id+(e.stale?'!':'')).join();
+ assert.equal(ids([e('1'),e('3'),e('2')]),'3,2,1');assert.equal(ids([e('1'),e('2')],'2'),'1','not the one in hand');
+ for(const x of[{abandoned:false},{practice:true},{closed:true},{placed:0},{pieces:'IO'},{variant:V({finish:2})}])assert.equal(ids([e('1',x)]),'',JSON.stringify(x));
+ assert.equal(ids([e('1',{seed:7}),e('2',{seed:7,practice:true,abandoned:false})]),'','its pieces have been played again');assert.equal(ids([e('1',{seed:7}),e('2',{seed:7,variant:V({luck:1}),model:'new'})]),'2,1','with other luck they are other pieces');
+ assert.equal(ids([e('1',{variant:V({luck:1}),model:'old'}),e('2',{variant:V({luck:1}),model:'old+new'}),e('3',{stale:true}),e('4',{model:'old'})]),'4,3!,2,1!');
+ assert.deepEqual([[0,3],[2,3],[3,3],[5,3],[9,10],[10,10]].map(([t,b])=>Left.goal(t,b,10)),[3,3,4,6,10,10]);
+ const rows=Left.list(['1','2','3','4','5'].map(i=>e(i)),V(),'new'),o=Left.order(rows,{1:{chance:.5,restart:false},2:{chance:.9,restart:false},3:{chance:.1,restart:true},5:{chance:0,restart:true}});assert.deepEqual([o.worth,o.rest].map(a=>a.map(e=>e.id).join()),['2,1','5,4,3']);console.log('left ok')};
 parts.deal=()=>{
 for(const s of['','pieces=50','pieces=10','pieces=37','last=off','pieces=1','pieces=10&last=off']){const v=R.settings('finish=off&'+s);for(const a of dealt(s?20000:games,v)){assert(count(a,0)>=R.most(v)&&count(a,6)%2===0&&(!v.last||a[a.length-1]===0),s+' '+a)}}
 const a=sample(dealt(games,S)),b=sample(rejected(games));

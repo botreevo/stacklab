@@ -5,11 +5,12 @@ const Export=(()=>{
  const whole=n=>Number.isSafeInteger(n)&&n>=0,round=n=>Number.isFinite(n)&&n>0?Math.round(n):0,LETTERS='IOJLSZT';
  // Those with everything a record needs. The rest are part of the balance.
  const complete=e=>/^[\w-]{8,64}$/.test(e.id)&&whole(e.at)&&whole(e.seed)&&e.placed>0&&e.moves.length===2*e.placed&&e.pieces.length>=e.placed&&e.variant.length<=200;
- const record=e=>({id:e.id,variant:e.variant,seed:e.seed,pieces:e.pieces,moves:e.moves,times:Array.isArray(e.times)?e.times.map(round):[],ms:round(e.ms),began:Math.max(0,e.at-round(e.ms)),ended:e.at,practice:!!e.practice,rules:1,luck:e.model||''});
+ const record=e=>({id:e.id,variant:e.variant,seed:e.seed,pieces:e.pieces,moves:e.moves,times:Array.isArray(e.times)?e.times.map(round):[],ms:round(e.ms),began:whole(e.began)?e.began:Math.max(0,e.at-round(e.ms)),ended:e.at,practice:!!e.practice,rules:1,luck:e.model||''});
  // What was played before games were kept, or has been lost from them since: the totals and the bests, less the games there are. It is worked out
- // once and then kept, as later games would change it. hand: the game in hand, which will be a record of its own, so its pieces are left out.
+ // once and then kept, as later games would change it. hand: the game in hand, which will be a record of its own, so its pieces are left out,
+ // but for those that are in what was kept of it when it was left.
  function balance(log,best,tally,hand,id){
-  const out={},games=log.filter(complete),of=v=>out[v]=out[v]||{},count=e=>[...e.pieces.slice(0,e.placed)];
+  const out={},games=log.filter(complete),of=v=>out[v]=out[v]||{},was=hand&&games.find(e=>e.id===hand.id),count=e=>[...e.pieces.slice(e===hand&&was?was.placed:0,e.placed)];
   for(const[v,t]of Object.entries(tally)){
    const n={play:[...t.play],practice:[...t.practice]};for(const e of[...games,...hand?[hand]:[]])if(e.variant===v)for(const c of count(e))n[e.practice?'practice':'play'][LETTERS.indexOf(c)]--;
    // A game can have been found to be practice only as it ended, with its pieces counted already as the other kind.

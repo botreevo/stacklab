@@ -5,7 +5,9 @@ const v='?v='+new URLSearchParams(self.location.search).get('v'),check=self.loca
 importScripts('luck.js'+v,'luck-model.js'+v);if(check)importScripts('luck-check.js'+v);
 let odds=null,model=null,player=null;const asked=[];
 // Asked with a piece it gives the chances of the final count, for a player judged by the games last sent.
-function answer({key,state,luck,piece,games}){
+// Asked with games left part way it says which of them are worth going on with, by id, a few at a time, as a slow phone may not get to them all.
+function answer({key,state,luck,piece,games,left}){
+ if(left){const by=model.level(games);while(left.length){const marks={};for(const{id,board,left:n,tricks,goal}of left.splice(0,10)){const{chance,restart}=model.restart({board,left:n,tetrises:tricks},by,goal);marks[id]={chance,restart}}postMessage({key,marks,more:left.length>0})}return}
  if(piece===undefined){postMessage({key,odds:odds(state,luck)});return}
  if(games)player=model.level(games);postMessage({key,chances:model.chances({board:state.board,left:state.left,tetrises:state.tricks},player,piece)})}
 onmessage=e=>odds?answer(e.data):asked.push(e.data);

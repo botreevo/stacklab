@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | Networks trained on 100-piece games, with search: 6.67 Tetrises, 7.13 with a known I last, and the first two tens. Now deals with 10 or more I and an even number of T guaranteed | **Item 31**, a player trained to make ten | about 04:00 |
 | Turbo13 | **Item 31, first half:** about 2.5% of 100-piece deals allow ten Tetrises, 17% with an I last, 35–37% with 10 or more I and an even number of T as well. Last checks running | Luck by the pieces for people; **item 32**; then the unlucky side of endless luck | about 04:00 |
 | Turbo14 | The 115,670-weight dial with search against today's, about 04:15 (a restart cost time). The other large network played directly: 5 deaths in 345M pieces | The dial in the demo, if both seeds beat today's | about 04:15 |
-| Turbo15 | The simple recipe paid for Tetrises only, after 1,000 updates on NES score, makes +0.17 ± 0.06 Tetrises a race over NES score throughout, four seeds. Now removing its residual layer and survival output, eight seeds, with Turbo7 ([rule](RECIPE.md#paid-for-tetrises-only)) | The recipe without whatever is level | about 05:00 |
+| Turbo15 | The simple recipe paid for Tetrises loses nothing without its residual layer and survival output: +0.06 ± 0.08 Tetrises a race over eight seeds, without search. [Both are dropped](RECIPE.md#paid-for-tetrises-only) | Nothing agreed. Proposed: the same comparison with search | now |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

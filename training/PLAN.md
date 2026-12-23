@@ -216,6 +216,8 @@ Labels from playouts cut the search's error on test positions by 10%, and four t
 - **Splits, named now:** pieces to come (over 200, 60 to 200, under 60); [the holes rule](RESULTS.md#where-the-rest-of-the-headroom-is); how far apart the old network's search puts the two landings (under 10 points, 10 to 30, more). Also how many changes are for the worse, with the playouts' noise taken out.
 - **Weak points:** the player that plays on is weaker than the one that raced, and after 30 pieces the old network's value stands for the rest. So a gain that only it can't see is missed.
 - **Result to end with:** one or two changes to the targets, weights or search, with the gain I'd expect from each.
+- **Where it stands (stopped 10:15 UTC, handed to Turbo6):** races 0 to 124 of each pair are done, of 1,500; nothing is decided. They're in the lab store as `turbo13/changes-42001-part.tgz`. Unpack them into DIR/out, then `tools/changes.sh DIR FO NO NF` goes on from there and `python3 tools/changes.py DIR/out RACES OUT.csv` adds up. Races 0 to 49 of the first pair were added up once, only to test the script.
+- **Suggestions from others, untested:** labels may inherit an overrating of boards in trouble (Turbo2 is testing that below). Labels were made only where a rival was within 75 points, on the old network's races, and end in the old network's own value; the pruner and the table of settings are also the old network's (Turbo3).
 
 ## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
 

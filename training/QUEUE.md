@@ -12,7 +12,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | The same full-length recipe without the residual layer and the survival output, on the same four seeds as Turbo4 | Judged by the plan Turbo4 wrote | about 13:00 |
+| Turbo7 | The same full-length recipe without the residual layer and the survival output, on the same four seeds as Turbo4 | The same set reading the board by rows only, at full length, and at equal training time if it fits. The set running now is judged by the plan Turbo4 wrote | about 13:00 |
 | Turbo1 | Playing to win beats aiming for Tetrises at equal time with search, confirmed on fresh starts: +2.3 ± 0.6 points of win share from empty boards, +3.4 ± 0.5 from uneven ones. Now playout labels for Turbo3 | The same on top of the new record search, plan fixed | 09:45, then about 11:30 |
 | Turbo2 | Searching while training: +0.06 ± 0.02 over ordinary training per update, but no gain per hour, so stopped. Now making playout labels with Turbo3, four times as many as before | Whether a second round, with the improved network's own playouts, gains again | about 08:10, eight times by 12:00 |
 | Turbo3 | Taught by low-noise playouts: +0.090 ± 0.018 Tetrises over the record network with luck out. Now four times the labels, two seeds | Eight times, or a second round | about 10:00 |

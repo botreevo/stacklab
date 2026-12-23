@@ -16,7 +16,7 @@ for(const x of all){const b=board(x.board),n=x.need;
  if(!x.works||x.left<2)continue;
  // The page's deal, over every draw and many shuffles, against the odds the policy was checked with. Long pieces owed: as many as can be.
  if(process.argv[5]==='no-deal')continue;
- for(const[q,name]of[[2,'finish=2'],[4,'finish=2&evens=on'],[9,'finish=2&longs=on'],[3,'finish=3&guarantees=off'],[8,'']]){const s=R.settings(name),seen=Array(7).fill(0),pruned=x.left===3&&s.finish===2&&!s.evens&&!(s.longs&&n>2),shuffles=pruned?84:1,draws=pruned?4:s.finish&&x.left<4?84:1000;if(s.finish&&x.left===3&&all.indexOf(x)%4)continue; // where types are taken out only the shuffle and which quarter the draw is in matter
+ for(const[q,name]of[[2,''],[4,'finish=2&evens=on'],[9,'finish=2&longs=on'],[3,'finish=3&guarantees=off'],[8,'finish=off']]){const s=R.settings(name),seen=Array(7).fill(0),pruned=x.left===3&&s.finish===2&&!s.evens&&!(s.longs&&n>2),shuffles=pruned?84:1,draws=pruned?4:s.finish&&x.left<4?84:1000;if(s.finish&&x.left===3&&all.indexOf(x)%4)continue; // where types are taken out only the shuffle and which quarter the draw is in matter
   const g={board:b,settings:s,dealt:100-x.left,tricks:10-n,longs:10-n,ts:x.odd};
   for(let o=0;o<shuffles;o++){g.order=R.shuffled(o*7919+1);for(let k=0;k<draws;k++)seen[R.deal(g,s,()=>(k+.5)/draws)]++}
   seen.forEach((c,p)=>{const off=Math.abs(c/shuffles/draws-x.odds[q][p]);assert(off<(pruned?.16:.013),`${name}: ${x.board} ${p} ${off}`);worst[name]=Math.max(worst[name]||0,off)});deals++}}

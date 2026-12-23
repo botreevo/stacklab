@@ -17,6 +17,13 @@ function keep(g,variant,ms,abandoned){
   all.push({at:Date.now(),variant,of:g.settings.pieces,seed:g.seed,tricks:g.tricks,placed:g.placed,topped:g.topped,ms:Math.round(ms),pieces:g.pieces.map(p=>'IOJLSZT'[p]).join(''),moves:g.moves.map(([t,r,c])=>((t*24+r+4)*12+c+2).toString(36).padStart(2,'0')).join(''),
    ...abandoned&&{abandoned,left:g.settings.pieces-g.placed,board:Array.from(g.board,v=>v?1:0).join('')}});
   localStorage.setItem(LOG,JSON.stringify(all.slice(-LOGGED)))}catch{}}
+// The usual deal changed. What was reached under the first one carries over, once: the better of the two, or both counts if they are level.
+function carry(){
+ const all={...read().best};
+ for(const[v,was]of Object.entries(all)){const s=JSON.parse(v);if(!s.guarantees||s.finish)continue;
+  const to=JSON.stringify({...s,guarantees:false,finish:2}),now=all[to],count=b=>b.count||1;
+  all[to]=!now||was.tricks>now.tricks?was:was.tricks<now.tricks?now:{...better(was,now)?was:now,count:count(was)+count(now)}}
+ write({best:all,carried:true})}
 // ---------------------------------------------------------------- state
 let game,ps=[],centres=[],targets=[],lock=-1,dirty=true,flash=null,armed=0;
 let spent=0,since=null,times=[]; // times: when each trick came, in ms on the clock. the clock runs from the first piece placed, while the page can be seen
@@ -150,5 +157,6 @@ function myth(){
  rain=requestAnimationFrame(fall)}
 $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 // ----------------------------------------------------------------
+if(!demo&&!read().carried)carry();
 if(demo)begin(newSeed());else if(!resume(read().game))begin(linked());
 requestAnimationFrame(frame);

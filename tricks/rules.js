@@ -1,12 +1,16 @@
 'use strict';
 // The rules of the game, with nothing about the page: also loaded by src/rules-test.js.
 const Rules=(()=>{
- // Every variant is a change to these. The address can override each: ?pieces=50&last=off&longs=off&evens=off&finish=2
+ // Every variant is a change to these. The address can override each: ?pieces=50&last=off&longs=on&evens=on&finish=off
  // last: the last piece is long. longs: enough long pieces for every trick. evens: an even number of Ts. finish: see below.
- // ?guarantees=off turns off both longs and evens.
- const DEFAULTS={pieces:100,last:true,longs:true,evens:true,finish:0};
+ // ?guarantees= sets both longs and evens.
+ const DEFAULTS={pieces:100,last:true,longs:false,evens:false,finish:2};
+ // The first deal: an address that says anything about longs, evens or the finish is a change to this one, so links from then still mean
+ // the same. ?finish=off is the whole of it.
+ const FIRST={longs:true,evens:true,finish:0};
  const LONG=0,T=6; // pieces are in the order I O J L S Z T
  function settings(query){const q=new URLSearchParams(query),s={...DEFAULTS},n=parseInt(q.get('pieces'),10);if(n>=1&&n<=1000)s.pieces=n;
+  if(['finish','guarantees','longs','evens'].some(k=>q.has(k)))Object.assign(s,FIRST);
   const on=k=>!['off','0','false','no'].includes(q.get(k));if(q.has('guarantees'))s.longs=s.evens=on('guarantees');
   for(const k of['last','longs','evens'])if(q.has(k))s[k]=on(k);if(q.has('finish'))s.finish=q.get('finish')==='3'?3:on('finish')?2:0;
   if(s.finish===2&&!q.has('guarantees'))for(const k of['longs','evens'])if(!q.has(k))s[k]=false; // with either on it would change perfect play
@@ -61,7 +65,7 @@ const Rules=(()=>{
 
  // ---------------------------------------------------------------- the finish
  // If a myth is still possible when there are this many pieces left to deal, or fewer, the piece dealt is one that keeps it possible.
- // ?finish=2 has one rule for the whole ending: types that can't lead to a myth are taken out, as many as every board can spare, and the
+ // finish 2, which is the usual game, has one rule for the whole ending: types that can't lead to a myth are taken out, as many as every board can spare, and the
  // rest are equally likely. With 1 or 2 left no board has more than one type that works, so six go. With 3 left the most is four, so three
  // go, and it pays to leave room for more than one. With more left some boards take all seven. ?finish=3 deals the third-last outright.
  // need is how many tricks are still wanted, left how many pieces are to come. The last of them is long.

@@ -38,13 +38,14 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    assert.deepEqual(await p.evaluate(()=>game.moves[game.moves.length-1]),[before.m.turn,before.m.row,before.m.col],'the piece goes where the ghost was');
    if(!shots.trick&&await p.evaluate(()=>game.tricks)>before.t){shots.trick=1;await near(p);await shot(p,name+'-trick')}
    if(placed===30){const s=await p.evaluate(()=>[game.board.join(''),game.piece,game.placed,times]);await p.reload();assert.deepEqual(await p.evaluate(()=>[game.board.join(''),game.piece,game.placed,times]),s,'a reload carries on')}}
-  const e=await p.evaluate(()=>({placed:game.placed,tricks:game.tricks,longs:game.longs,ts:game.ts,topped:game.topped,best:read().best,times,text:document.getElementById('end').innerText}));
+  if(await p.isVisible('#myth')){await p.waitForTimeout(2400);await shot(p,name+'-myth');await p.tap('#mythOn')}
+  const e=await p.evaluate(()=>({level:document.getElementById('result').textContent,placed:game.placed,tricks:game.tricks,longs:game.longs,ts:game.ts,topped:game.topped,best:read().best,times,text:document.getElementById('end').innerText}));
   await p.waitForTimeout(800);await shot(p,name+'-end');console.log(name,'aimed straight',hit,'turned',turned,JSON.stringify(e));
-  assert(e.longs>=(e.topped?0:name==='small'?3:10)&&(e.topped||e.ts%2===0));assert(Object.keys(e.best).length===1&&e.times.length===e.tricks&&e.times.every((t,i)=>t>(e.times[i-1]||0))&&e.text.includes('last trick at'));
+  assert(e.topped||!q.includes('finish=off')||e.longs>=3&&e.ts%2===0);assert(Object.keys(e.best).length===1&&e.times.length===e.tricks&&e.times.every((t,i)=>t>(e.times[i-1]||0))&&e.text.includes('last trick at'));
   await p.tap('#same');assert.equal(await p.evaluate(()=>game.seed),seed);await p.tap('#restart');assert.equal(await p.evaluate(()=>game.placed),0);assert(!p.url().includes('seed'));assert.deepEqual(p.errors,[]);return e}
  const parts={
-  phone:async()=>{const e=await phone({viewport:{width:390,height:664}},'phone','?',111);assert.equal(e.placed,100);assert(e.tricks>=5)},
-  small:async()=>{await phone({viewport:{width:320,height:568}},'small','?pieces=30&',13)},
+  phone:async()=>{const e=await phone({viewport:{width:390,height:664}},'phone','?',1921);assert.deepEqual([e.placed,e.tricks,e.level],[100,10,'Myth'])}, // with these pieces the plain player gets there,
+  small:async()=>{await phone({viewport:{width:320,height:568}},'small','?pieces=30&finish=off&',13)},
   desktop:async()=>{
    const p=await open({viewport:{width:1280,height:800},colorScheme:'dark'},'?seed=13');const r=await box(p),to=([i,j])=>[r.x+j*r.cell,r.y+(i-4)*r.cell];let wheels=0;
    while(!await p.evaluate(()=>game.over)){const want=await choose(p);await p.mouse.move(...to(want.point));
@@ -71,7 +72,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    let want;while(!(want=await aimFor(false))){await p.evaluate(()=>begin(newSeed()))}await dragTo(p,f,want);await tap(p,f);assert.notEqual(await say(),'A myth is still possible');await shot(p,'finish-missed');
    while(!await p.evaluate(()=>game.over))await tap(p,f);await p.waitForTimeout(800);await shot(p,'finish-missed-end');assert(await p.isHidden('#myth'));assert.equal(await p.evaluate(()=>read().best),undefined);
    await p.tap('#link');await p.waitForURL(u=>u.search==='?finish=3');assert.equal(await p.evaluate(()=>game.placed+' '+settings.finish),'0 3');
-   assert.equal(await (await open({},'')).evaluate(()=>variant),'{"pieces":100,"last":true,"guarantees":true}');assert.deepEqual(p.errors,[])},
+   assert.equal(await (await open({},'')).evaluate(()=>variant),'{"pieces":100,"last":true,"guarantees":false,"finish":2}');assert.deepEqual(p.errors,[])},
   tail:async()=>{
    const p=await open({viewport:{width:390,height:664},isMobile:true,hasTouch:true},'?demo=finish'),f=await finger(p);
    assert.equal(await p.evaluate(()=>settings.finish+' '+(100-game.placed)),'2 4');await near(p);await shot(p,'tail-4');
@@ -82,10 +83,10 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    await shot(p,'tail-3');
    for(const left of[3,2,1]){const want=await p.evaluate(left=>{const k=ps.findIndex(m=>left===1?Rules.after(game.board,game.piece,m).full.length===4:Rules.keeps(game.board,game.piece,m,1,left));return{k,point:targets[k]}},left);assert.equal(await dragTo(p,f,want),want.k);await tap(p,f)}
    assert(await p.isVisible('#myth'));await p.waitForTimeout(2400);await p.tap('#mythOn');await p.tap('#link');await p.waitForURL(u=>u.search==='?finish=2');await near(p);await p.evaluate(()=>scrollTo(0,999));await shot(p,'tail-game');
-   const v=await Promise.all(['','?finish=3','?finish=on','?evens=off','?guarantees=off'].map(async q=>(await open({},q)).evaluate(()=>variant.slice(26)+'|'+document.getElementById('rules').textContent.trim())));
-   assert(v.every(x=>x.split('|')[1]==='Clear four lines at once: that’s a trick, and nothing else scores.'));assert.deepEqual(v.map(x=>x.split('|')[0]),['"guarantees":true}','"guarantees":true,"finish":true}','"guarantees":false,"finish":2}','"longs":true,"evens":false}','"guarantees":false}']); assert.deepEqual(p.errors,[]);console.log('boards tried',tries+1)},
+   const v=await Promise.all(['','?finish=2','?finish=off','?finish=off&guarantees=on','?finish=3','?finish=on','?evens=off','?guarantees=off'].map(async q=>(await open({},q)).evaluate(()=>variant.slice(26)+'|'+document.getElementById('rules').textContent.trim())));
+   assert(v.every(x=>x.split('|')[1]==='Clear four lines at once: that’s a trick, and nothing else scores.'));assert.deepEqual(v.map(x=>x.split('|')[0]),['"guarantees":false,"finish":2}','"guarantees":false,"finish":2}','"guarantees":true}','"guarantees":true}','"guarantees":true,"finish":true}','"guarantees":false,"finish":2}','"longs":true,"evens":false}','"guarantees":false}']); assert.deepEqual(p.errors,[]);console.log('boards tried',tries+1)},
   levels:async()=>{
-   const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true},V='{"pieces":100,"last":true,"guarantees":true}',text=(p,id)=>p.evaluate(id=>document.getElementById(id).textContent,id);
+   const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true},V='{"pieces":100,"last":true,"guarantees":false,"finish":2}',FIRST='{"pieces":100,"last":true,"guarantees":true}',text=(p,id)=>p.evaluate(id=>document.getElementById(id).textContent,id);
    const p=await open(phone);assert.equal(await text(p,'say'),'');
    // Ends the game in hand with a number of tricks, through the page's own finish.
    const end=async(p,tricks,last)=>{await p.evaluate(([tricks,last])=>{begin(5);game.tricks=tricks;game.placed=100;game.over=true;times=Array.from({length:tricks},(_,i)=>last-1000*(tricks-1-i));spent=last+500;ready();finish()},[tricks,last]);await p.waitForTimeout(20);return p.evaluate(()=>[document.getElementById('up').hidden?'':document.getElementById('up').textContent,...['result','level','detail'].map(i=>document.getElementById(i).textContent)])};
@@ -106,6 +107,14 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    assert.deepEqual((await end(p,1,9000)).slice(0,3),['New best','1 trick','']);assert.equal((await end(p,1,9000))[2],'Matched your best: 1 trick');await p.waitForTimeout(800);await shot(p,'level-plain');
    // A best kept before there were levels is that level, once.
    const q=await open(phone);await q.evaluate(V=>localStorage.setItem('tricks',JSON.stringify({best:{[V]:{tricks:7,topped:0,ms:61000}}})),V);await q.reload();await near(q);assert.equal(await text(q,'say'),'Your level: Sorcerer');assert.equal((await end(q,7,50000))[2],'Matched your level: Sorcerer ×2');
+   // What was reached under the first deal carries over to the usual one, once, and stays where it was too.
+   const old=(tricks,count,last)=>({tricks,times:Array.from({length:tricks},(_,i)=>last-1000*(tricks-1-i)),ms:last+500,...count&&{count}});
+   for(const[first,now,say,last]of[[old(6,3,60000),null,'Conjurer ×3',60000],[old(6,3,60000),old(5,9,40000),'Conjurer ×3',60000],[old(4,3,60000),old(5,2,40000),'Trickster ×2',40000],[old(5,3,60000),old(5,2,40000),'Trickster ×5',40000],[old(5,0,30000),old(5,2,40000),'Trickster ×3',30000]]){
+    const c=await open(phone);await c.evaluate(b=>localStorage.setItem('tricks',JSON.stringify({best:b})),{[FIRST]:first,...now&&{[V]:now}});
+    for(let n=0;n<2;n++){await c.reload();await near(c);assert.equal(await text(c,'say'),'Your level: '+say)}
+    assert.deepEqual(await c.evaluate(([V,F])=>[read().best[V].times.at(-1),read().best[F]],[V,FIRST]),[last,first]);
+    if(first.tricks===4){await end(c,3,9000);await c.goto(root+'tricks/?finish=off');await end(c,8,9000);await c.goto(root+'tricks/');await near(c);assert.equal(await text(c,'say'),'Your level: '+say,'only once')}assert.deepEqual(c.errors,[])}
+   {const c=await open(phone);await c.evaluate(()=>localStorage.setItem('tricks',JSON.stringify({best:{'{"pieces":50,"last":true,"guarantees":true}':{tricks:2,times:[1,2],ms:3}}})));await c.goto(root+'tricks/?pieces=50');await near(c);assert.equal(await text(c,'say'),'Your best: 2 tricks')}
    assert.deepEqual([...p.errors,...q.errors],[])},
   rotate:async()=>{const p=await open({viewport:{width:1280,height:800}},'?seed=1');
    // A piece with four turns: each way of rotating steps once through them, holds the turn while aiming, and lets go for the next piece.

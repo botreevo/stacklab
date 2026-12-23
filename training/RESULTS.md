@@ -1452,7 +1452,7 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 - **By the rule set before training, it's no better in Tetrises per life at this length.** That needed both larger seeds ahead of both smaller ones. They were at 3,900 updates and aren't at 7,800.
 - **It doesn't look like the one still catching up.** From 3,900 to 7,800 it gained 24% and 31%; the smaller gained 70% and 51%.
 - **The two reach the same total differently.** The smaller lives longer and makes fewer Tetrises per piece. That the larger has the better trade-off was noticed in the results, not predicted.
-- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Trying for a smaller network with an edge well [failed](#51898-weights-dont-keep-an-edge-well-in-this-training).
+- **Size and well position can't be separated here** ([a middle well for the larger network](#a-middle-well-for-the-larger-network) came later). The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Trying for a smaller network with an edge well [failed](#51898-weights-dont-keep-an-edge-well-in-this-training).
 - **One of two starts failed.** At 50,000 the larger seed 1 never learned to make Tetrises, so by a fallback fixed before that stage ended, both seeds go on from seed 2's network. They are two finishes of one start, not two independent runs. The smaller pair shares its start too.
 - **Cost:** 57 µs a move against 34, both greedy, on one machine. Training to the 7,800 mark took about 4.9 core-hours a seed counting its shared start, and 12.1 for everything including the failed start and the 3,900 runs. An update takes 0.68 s against 0.37.
 
@@ -1487,8 +1487,32 @@ The same dial recipe as `tetris-rc-dial-SEED`, but for values of a life from 40,
 - **The score is about the same as today's dial, or a little higher:** 49.6–49.7% of max at the 40% setting against 49.7–49.8%, 45.9–46.1% at 35% against 45.1–45.3%, and 41.5–42.0% at 30% against 41.3–41.6%. 1M pieces each, with search. [Data](results/tetris-larger-dial-scores.csv).
 - **It covers 51% down to 14% (seed 1) or 9% (seed 2)**, falling steadily with no jumps. Seed 1 on [its table](results/dial/rate-table-larger-1.csv), seed 2 on [its own](results/dial/rate-table-larger-2.csv). On fresh pieces every target from 15% to 40% came within 0.4 points ([1](results/dial/rate-check-larger-1.csv), [2](results/dial/rate-check-larger-2.csv)). Rates above about 45% weren't tested for lives.
 - **The two larger seeds share a start**, as [above](#115670-weights-at-a-price-of-1500000), so they aren't fully independent.
-- **Whether it's the well or the size stays open.** The larger networks keep their well at the right edge, today's dial near the middle.
+- **Size alone may not explain it.** The larger networks keep their well at the right edge, today's dial near the middle. With [a middle well for the larger network](#a-middle-well-for-the-larger-network), about half the gain is left.
 - **Cost:** about 57 µs a move against 34, greedy, and 2 core-hours a seed for the dial stage alone (0.9 s an update on one core, against the clock on a busy machine).
+
+#### A middle well for the larger network
+
+**With its well in the middle, the larger network still makes about 1.6 times the Tetrises per life of the 51,898-weight dial, but not the 2.3 times it makes with a well at the edge.** By the rule set before training that is "some of each, or not settled".
+
+All with search, on the replay seed used for the dials above. Quick estimates, 95% intervals. [Data](results/tetris-larger-middle-well.csv), networks `models/tetris-s24-36-24-96-middle-dial-SEED.bin`.
+
+| Tetris rate | Seed | 115,670, middle well | 115,670, edge well | 51,898 |
+|---:|---:|---:|---:|---:|
+| 40% | 1 | 2.01M (1.64–2.46M) | 2.79M (2.19–3.56M) | 1.24M (1.07–1.44M) |
+| 40% | 2 | 2.09M (1.76–2.50M) | 3.09M (2.44–3.91M) | 1.21M (1.05–1.40M) |
+| 35% | 1 | 3.27M (2.57–4.15M) | 4.45M (3.49–5.67M) | 2.09M (1.80–2.44M) |
+| 35% | 2 | 3.19M (2.42–4.20M) | 5.01M (3.90–6.43M) | 2.10M (1.81–2.43M) |
+| **All four, geometric mean** | | **2.57M** | **3.72M** | **1.60M** |
+| Main well column | | 6 (46–50%), then 5 (30–35%) | 10 (91–93%) | 4 (37–41%) seed 1, 5 (41–43%) seed 2 |
+
+- **Against the smaller network: 1.61 times (1.40–1.84).** The edge well against the middle one, at the same size: 1.45 times (1.23–1.71). The intervals cover the replays' error only, not how much training runs differ.
+- **On a log scale the middle well keeps 0.56 ± 0.08 of the edge well's gain** (seed 1 0.56, seed 2 0.57). The rule, fixed first: 0.75 or more, with both seeds at 0.5 or more, would have meant size explains it, and 0.25 or less, with both at 0.5 or less, the well. No finer split is claimed.
+- **Each pair shares a parent**, so the seeds agreeing says little about another start. Of the two middle-well starts, one made 0.05% of its lines as Tetrises after the first stage, so by the rule it went on from the other's network.
+- **The well may not be the only difference.** The middle one was taught by paying a triple's 300 points for Tetrises outside columns 5 and 6 (`CENTRED=1`) while a death cost 50,000 Tetrises, 3,900 updates. After that everything was the same as for the edge well. That stage could have cost something besides moving the well.
+- **It doesn't show what a small network with an edge well would do.** Those [didn't keep one](#51898-weights-dont-keep-an-edge-well-in-this-training).
+- **Score:** 49.3–49.9% of max at the 40% setting and 45.4–45.8% at 35%, about the same as both others. 1M pieces each, with search, no deaths.
+- **It stayed in the middle after normal scoring came back,** through 11,700 updates, but moves between columns 5 and 6: about half of its Tetrises are in the same column as the one before. Column 10 has under 1%. Wells are from 300,000 pieces without search.
+- Rates come from each network's table ([1](results/dial/rate-table-middle-1.csv), [2](results/dial/rate-table-middle-2.csv)). On fresh pieces every target from 20% to 40% came within 0.4 points ([1](results/dial/rate-check-middle-1.csv), [2](results/dial/rate-check-middle-2.csv)).
 
 #### A dial at 287,170 weights
 
@@ -1524,7 +1548,7 @@ It took roughly 1.7 times as long a move as the best 6 one ahead, on a busy mach
 
 #### 51,898 weights don't keep an edge well in this training
 
-**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. **Whether it's the well or the size stays open:** there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
+**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. There was no smaller network with an edge well to compare, so the test was turned round: [a middle well for the larger network](#a-middle-well-for-the-larger-network). Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
 
 | Start | Scoring at price 50,000 | Main well column after 50,000 | After 500,000 (normal scoring) |
 |---|---|---|---|

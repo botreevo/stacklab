@@ -15,7 +15,7 @@ parts.left=()=>{
  assert.equal(ids([e('1',{seed:7}),e('2',{seed:7,practice:true,abandoned:false})]),'','its pieces have been played again');assert.equal(ids([e('1',{seed:7}),e('2',{seed:7,variant:V({luck:1}),model:'new'})]),'2,1','with other luck they are other pieces');
  assert.equal(ids([e('1',{variant:V({luck:1}),model:'old'}),e('2',{variant:V({luck:1}),model:'old+new'}),e('3',{stale:true}),e('4',{model:'old'})]),'4,3!,2,1!');
  assert.deepEqual([[0,3],[2,3],[3,3],[5,3],[9,10],[10,10]].map(([t,b])=>Left.goal(t,b,10)),[3,3,4,6,10,10]);
- const rows=Left.list(['1','2','3','4','5'].map(i=>e(i)),V(),'new'),o=Left.order(rows,{1:{chance:.5,restart:false},2:{chance:.9,restart:false},3:{chance:.1,restart:true},5:{chance:0,restart:true}});assert.deepEqual([o.worth,o.rest].map(a=>a.map(e=>e.id).join()),['2,1','5,4,3']);console.log('left ok')};
+ const rows=Left.list(['1','2','3','4','5'].map(i=>e(i)),V(),'new'),o=Left.order(rows,{1:{chance:.5,restart:false},2:{chance:.9,restart:false},3:{chance:.1,restart:true},5:{chance:0,restart:true}});assert.deepEqual([o.worth,o.rest].map(a=>a.map(e=>e.id).join()),['2,1','5,4,3']);const hint=(was,chance,out)=>Left.suggest(was,{chance,goOnFrom:.1,restart:chance<.1},out);assert.deepEqual([hint(false,.11),hint(false,.09),hint(true,.11),hint(true,.14),hint(true,.16),hint(false,.5,true)],[false,true,true,true,false,true]);console.log('left ok')};
 parts.deal=()=>{
 for(const s of['','pieces=50','pieces=10','pieces=37','last=off','pieces=1','pieces=10&last=off']){const v=R.settings('finish=off&'+s);for(const a of dealt(s?20000:games,v)){assert(count(a,0)>=R.most(v)&&count(a,6)%2===0&&(!v.last||a[a.length-1]===0),s+' '+a)}}
 const a=sample(dealt(games,S)),b=sample(rejected(games));

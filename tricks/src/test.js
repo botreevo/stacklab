@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record|tabs|damaged|page|quit|model|forecast|file|resume]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record|tabs|damaged|page|quit|model|forecast|file|resume|hint]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff','.bin':'application/octet-stream'};
 let meddle=null; // (path, response) => true if it has answered instead, for a file that is slow or missing
@@ -416,6 +416,18 @@ let meddle=null; // (path, response) => true if it has answered instead, for a f
    await wait();await tap(q,await finger(q));
    const k=await open({viewport:{width:844,height:390}},'?seed=5&pieces=20');await k.evaluate(()=>drop());await k.click('#restart');assert.equal(await k.textContent('#askText'),'This game is kept. You can come back to it.');const c=await k.locator('#ask .card').boundingBox(),w=await box(k);assert(c.y>=w.y&&c.y+c.height<=w.y+w.height&&c.x>=w.x&&c.x+c.width<=w.x+w.width,JSON.stringify([c,w]));await shot(k,'quit-landscape');await k.keyboard.press('Escape');assert(await k.isHidden('#ask'));assert.equal(await k.evaluate(()=>game.placed),1);
    assert.deepEqual([...p.errors,...q.errors,...k.errors],[])},
+  // New game is marked once it is the better bet: as the network says, for matching the level, and then for beating it.
+  hint:async()=>{
+   const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},V='{"pieces":100,"last":true,"guarantees":false,"finish":2}',p=await open(phone),on=()=>p.evaluate(()=>document.getElementById('restart').classList.contains('better')),level=async tricks=>{await p.evaluate(([V,tricks])=>{localStorage.clear();localStorage.setItem('tricks',JSON.stringify({carried:true,dragged:true,told:true,best:{[V]:{tricks,times:Array(tricks).fill(5),ms:9,count:3}}}))},[V,tricks])};
+   const m=require('../luck-model.js')(new Uint8Array(fs.readFileSync(path.join(site,'tricks/luck.bin'))).buffer),known=()=>p.waitForFunction(()=>outlook&&!wonder&&!busy),play=async k=>{await p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k)},good=async()=>play((await choose(p)).k),poor=()=>play(0),is=()=>p.evaluate(()=>({board:[...game.board],left:100-game.placed,tetrises:game.tricks}));
+   await level(4);await p.goto(root+'tricks/?seed=1921');let seen=[],was=false,shot1=false,by=m.level([]);
+   while(await p.evaluate(()=>game.placed)<90&&!await p.evaluate(()=>game.over)){const n=await p.evaluate(()=>game.placed);await(n>=20&&n<30?poor():good());if(await p.evaluate(()=>game.over))break;await known();const s=await is(),x=m.restart(s,by,s.tetrises>=4?s.tetrises+1:4),want=was?x.restart||x.chance<1.5*x.goOnFrom:x.restart;const now=await on();assert.equal(now,want||4*s.left+s.board.filter(v=>v).length<40*((s.tetrises>=4?s.tetrises+1:4)-s.tetrises),JSON.stringify([n,x]));if(now!==was)seen.push([n+1,now]);was=now;if(now&&!shot1){shot1=true;await p.waitForTimeout(900);await shot(p,'hint')}}
+   console.log('marked',JSON.stringify(seen));assert(seen.length&&seen[0][0]>20&&seen[0][1]);assert.equal(await p.textContent('#restart'),'New game');
+   if(!await on()){while(!await on()&&!await p.evaluate(()=>game.over))await poor()}await p.waitForTimeout(550);await p.tap('#restart');assert(!await on(),'a new game starts without');
+   // None without a level, in practice, or with luck.
+   await p.evaluate(()=>localStorage.clear());await p.goto(root+'tricks/?seed=3');for(let i=0;i<6;i++)await poor();await known();assert(!await on());
+   for(const[q,out]of[['?seed=3&luck=1',0],['?seed=3&pieces=50',0]]){await level(9);await p.evaluate(()=>write({check:{model:Luck.VERSION,browser:navigator.userAgent,same:true}}));await p.goto(root+'tricks/'+q);for(let i=0;i<6;i++){await poor();await dealt(p)}await p.waitForTimeout(300);assert(!await on(),q)}
+   assert.deepEqual(p.errors,[])},
   // A game that was left is gone on with exactly as it was, and stays one game. Practising its pieces closes it.
   resume:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},p=await open(phone,'?seed=347'),wait=(q=p)=>q.waitForTimeout(520);

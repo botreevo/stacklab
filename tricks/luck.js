@@ -7,7 +7,7 @@ const Luck=(()=>{
  // files are fetched from, so that an old copy of one is never used with a new copy of another. A new model needs a new one, and new FIRST.
  const VERSION='4eb08e9e';
  // Which files these are, for their address: it goes up when they change though the odds don't.
- const FILES=VERSION+'-3';
+ const FILES=VERSION+'-4';
  // The network only knows this deal.
  const fits=s=>s.pieces===100&&s.last&&!s.longs&&!s.evens;
  // The odds of the first piece at each setting, so that a game can start before the network is here. In the order I O J L S Z T.

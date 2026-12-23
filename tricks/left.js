@@ -11,9 +11,12 @@ const Left=(()=>{
    .map(e=>({...e,luck:luckOf(e),stale:!!e.stale||!!luckOf(e)&&!`+${e.model}`.endsWith('+'+version)})).sort((a,b)=>b.at-a.at)}
  // What the player would go on for: to match their best, or to beat it where this game has matched it. At the top it stays there.
  const goal=(tricks,best,top)=>Math.min(top,tricks>=best?tricks+1:best);
+ // Whether to suggest a new game instead, from what the network makes of this one, and whether it was suggested already: then it stays, unless
+ // the chance has clearly come back, so that it doesn't come and go. out: the goal can't be reached any more, whatever comes.
+ const suggest=(was,{chance,goOnFrom,restart},out)=>out||(was?restart||chance<1.5*goOnFrom:restart);
  // With what the network makes of them, by id: {chance, restart}. Those worth it come first, the likeliest of them before the rest.
  function order(rows,marks){
   const worth=rows.filter(e=>!e.stale&&marks[e.id]&&!marks[e.id].restart).sort((a,b)=>marks[b.id].chance-marks[a.id].chance);
   return{worth,rest:rows.filter(e=>!worth.includes(e))}}
- return{list,goal,order,luckOf}})();
+ return{list,goal,suggest,order,luckOf}})();
 if(typeof module!=='undefined')module.exports=Left;

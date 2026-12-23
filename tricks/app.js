@@ -92,7 +92,7 @@ const newSeed=()=>{for(;;){const seed=crypto.getRandomValues(new Uint32Array(1))
 // With luck the pieces depend on the board, so practice deals the ones that came before, from whichever game went furthest, and new ones after.
 function rehearse(seed,known,id){const games=demo?[]:playedBefore(seed,variant,id);practice=!!known||games.length>0;trail=practice?Trail.build(games):null;
  return settings.luck&&games.length?Trail.types(games.map(e=>e.pieces).reduce((a,b)=>b.length>a.length?b:a)):undefined}
-function begin(seed,known,id){without=false;const script=rehearse(seed,known,id);waiting=null;if(settings.luck)load();game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings,script);if(settings.luck)game.model=Luck.VERSION;game.id=id||randomId();backTo=null;showLeft();spent=0;since=null;times=[];flash=null;$('end').hidden=$('ask').hidden=true;ready()}
+function begin(seed,known,id){without=false;const script=rehearse(seed,known,id);waiting=null;if(settings.luck)load();game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings,script);if(settings.luck)game.model=Luck.VERSION;game.id=id||randomId();backTo=null;hinted=false;$('restart').classList.remove('better');showLeft();spent=0;since=null;times=[];flash=null;$('end').hidden=$('ask').hidden=true;ready()}
 function ready(){lock=foreseen=-1;ps=game.over?[]:Rules.placements(game.board,game.piece);
  ghosts=trail?Trail.from(trail,game).flatMap(m=>{const k=ps.findIndex(p=>p.turn===m.turn&&p.row===m.row&&p.col===m.col);return k<0?[]:[{k,tricks:game.tricks+m.more}]}):[];
  centres=ps.map(m=>Aim.centre(Rules.cellsOf(game.piece,m)));targets=Aim.spread(centres);dirty=true;show()}
@@ -143,7 +143,7 @@ function load(){
  const checked=()=>{if((settings.luck||wanted)&&agrees()===undefined)compare()};if(worker&&able)checked();if(worker||demo)return;trouble=able=busy=false;dirty=true;const failed=()=>{if(worker!==mine)return;wonder=since0=null;without=true;tell(null);weigh=null;if(sorting)sorting(null);if(mine)mine.terminate();worker=waiting=null;able=busy=false;trouble=dirty=true};let mine=null;
  try{mine=worker=new Worker('luck-worker.js?v='+Luck.FILES)}catch{failed();return}
  mine.onerror=failed;mine.onmessage=({data})=>{if(worker!==mine)return;if(data.failed){failed();return}if(data.ready){able=dirty=true;checked();return}
-  if(data.marks){if(sorting)sorting(data);if(!data.more){busy=false;ask()}return}busy=false;if(data.chances){if(data.key===wondered)tell(data.chances);ask();return}known.set(data.key,data.odds);ask();if(waiting&&known.has(waiting.key))drop()}}
+  if(data.marks){if(sorting)sorting(data);if(!data.more){busy=false;ask()}return}busy=false;if(data.chances){if(data.key===wondered){tell(data.chances);advise(data.bet)}ask();return}known.set(data.key,data.odds);ask();if(waiting&&known.has(waiting.key))drop()}}
 // A link to a game with luck is only that game where the odds are the same to the last digit. Each browser finds out once, for each model, apart
 // from the play. Until it has, there are no such links here. Whoever plays without them loses nothing if it fails.
 const agrees=()=>{const c=read().check;return isObject(c)&&c.model===Luck.VERSION&&c.browser===navigator.userAgent?!!c.same:undefined};
@@ -171,9 +171,15 @@ const others=()=>kept().filter(e=>game.over||e.id!==game.id); // the player's ga
 const COLUMNS=Array.from({length:11},(_,n)=>{const e=document.createElement('span'),bar=document.createElement('i'),b=document.createElement('b');b.textContent=n;e.append(bar,b);$('chances').append(e);return e});
 function lookAhead(){
  const on=foreseeing&&!barred&&!practice&&!settings.luck;$('forecast').hidden=!on;document.body.classList.toggle('foreseeing',on);
- if(!on||!settled||without||game.over||settings.pieces-game.placed<SOUND){if(wonder&&wonder.games)since0=null;wonder=null;wondered='';tell(null);return}
+ if(!on||!settled||without||game.over||settings.pieces-game.placed<SOUND){if(wonder&&wonder.games)since0=null;wonder=null;wondered='';tell(null);advise(null);return}
  load();const state=Rules.stateOf(game.board,settings,game.placed,game.tricks),fresh=since0!==game.seed;if(fresh)tell(null);
- wondered=[game.seed,keyOf(state,0)].join();wonder={key:wondered,state,piece:game.piece,...(fresh||wonder&&wonder.games)&&{games:fresh?Forecast.games(others(),USUAL):wonder.games}};since0=game.seed;ask()}
+ wondered=[game.seed,keyOf(state,0)].join();const goal=aimFor();wonder={key:wondered,state,piece:game.piece,...goal&&game.placed&&{goal},...(fresh||wonder&&wonder.games)&&{games:fresh?Forecast.games(others(),USUAL):wonder.games}};since0=game.seed;ask()}
+// Once a new game is the better bet for matching the player's best, or for beating it in a game that has matched it, the New game button says so,
+// quietly. In the last pieces, where the forecast stops, it stays as it was, unless what is left can't be enough.
+let hinted=false;const aimFor=()=>{const mine=demo?null:best();return mine?Left.goal(game.tricks,mine.tricks,10):0};
+function advise(bet){
+ const on=foreseeing&&!barred&&!practice&&!settings.luck&&!game.over&&game.placed>0,goal=on?aimFor():0,out=goal>Forecast.most({board:game.board,left:settings.pieces-game.placed,tricks:game.tricks});
+ hinted=!!goal&&(bet||out?Left.suggest(hinted,bet||{},out):hinted);$('restart').classList.toggle('better',hinted)}
 function tell(chances){
  outlook=chances&&Forecast.honest(chances,{board:game.board,left:settings.pieces-game.placed,tricks:game.tricks});$('forecast').classList.toggle('off',!outlook);if(!outlook)return;
  const mine=best(),level=mine?mine.tricks:null,high=Math.max(...outlook),lines=Forecast.goals(outlook,level,game.tricks);

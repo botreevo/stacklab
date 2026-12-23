@@ -152,3 +152,6 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 .left small{color:var(--muted);font-size:.8rem}
 .stats #leftRows .worth{border-color:#f1ac39;box-shadow:inset 4px 0 #f1ac39;padding-left:12px}
 .left:disabled{opacity:.55}
+/* A new game is the better bet now. Nothing moves. */
+#restart{transition:border-color .8s,box-shadow .8s}
+#restart.better{border-color:#f1ac39;box-shadow:inset 0 -5px #f1ac39,0 3px var(--shade)}

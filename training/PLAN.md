@@ -198,6 +198,8 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 
 ## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
 
+**Changed at 09:42 UTC, before any fit:** the races gave a lead of 0.074 Tetrises, under the 0.09 a second round needed, so no more labels will be made whatever this says. The coordinator keeps it as information, and Turbo2 makes the four fits as well.
+
 [Labels from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) made by Tetris-only 1 taught it to search better. Do labels made by the improved network, on positions it reaches itself, teach more than the same number of further labels from Tetris-only 1? This decides which kind to make next. Turbo2 makes the labels and the test, Turbo3 the fits.
 
 - **Only if there is a better network:** seed 1 of the four-times fit above, called N1, leads Tetris-only 1 in its races by more than two standard errors, or passes on error by 15%. It's seed 1 whichever seed does better. If it does neither, this isn't run.
@@ -398,11 +400,11 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 [Playouts](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label) and [the search's own opinion](#teach-the-network-the-searchs-opinion-of-the-boards-the-search-ends-on-written-23-december-0615-utc-before-any-bulk-label) each cut the search's error by about 15%. Do they add up? Two ways are tried:
 
 - **At once (Turbo8):** one fit from Tetris-only 1 with [`fitted/leaffit.c`](fitted/leaffit.c). Its loss is that of the chosen leaf-label fit, plus `PLAY` times the square of what the search's gaps between rivals still miss of the playouts' after 10 pieces. The positions are those the playout fits had. Those without the search's labels are taught by their playouts only.
-- **One after the other (Turbo3):** from `models/leaves/tetris-only-1-leaffit-1.bin`, with leaves and search values remade by it, then fitted to all the playouts.
+- **One after the other (Turbo3):** from `models/leaves/tetris-only-1-leaffit-1.bin`, with leaves and search values remade by it, then fitted to all the playouts. Fixed at 09:44 UTC, before the fits: 1,848 chunks, about 780,000 positions, which are all there are. Settings as for [four times the labels](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label) but `HOLD=.01`, steps in proportion (3,000 for each 110,000 positions), seeds 1 and 2. The one with less error left on `v.txt` goes to the test.
 - **Choosing:** the weight, length and other settings are chosen on `v.txt`, by the error variance through the search. One network of each way goes to the test. Every fit is reported.
 - **The test, once:** new positions, seeds 41001 on, made by Turbo13 as the 40001 set was. Nobody looks at them before both networks are chosen. The two are scored there together with their parents: the playout fits 440k-1 and 440k-2, and the leaf-label fits with seeds 1, 2 and 3.
 - **Combining works** if the network's error variance is lower than the mean of each kind of parent by more than two standard errors, resampling races. The changed choices mustn't lose.
-- **The one with the lower error variance is the record candidate** and gets its own pruner and table. If neither beats the parents, the coordinator decides which network goes on. This rule measures error, not Tetrises. The candidate still has to win its races.
+- **Races choose the record candidate, not the error alone** (changed at 09:42 UTC by the coordinator, before either network was tested). [Four times the playout labels](RESULTS.md#four-times-the-labels) cut the error by 16% in place of 10%, without making more Tetrises. Both networks are raced at 340 pieces, luck out, and the better one there is the candidate and gets its own pruner and table. If neither beats the parents, the coordinator decides which network goes on.
 
 ## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:19 UTC, before any scored race)
 

@@ -952,7 +952,7 @@ Two seeds a size, the mean of both; each was scored on 400 lives on fresh seeds,
 
 ### Higher prices on dying, with and without search
 
-**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow; three of the players have also been played directly (below). Search looks one piece ahead at the three best landings when the log risk is above -10.
+**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow; four of the players have also been played directly (below). Search looks one piece ahead at the three best landings when the log risk is above -10.
 
 | Player | Price | Tetris rate | Tetrises a life, no search | Tetrises a life, search | Pieces a life, search |
 |---|---:|---:|---:|---:|---:|

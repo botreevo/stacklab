@@ -665,3 +665,17 @@ The best network at 340 pieces, `tetris-only-1-24000`, learnt from two 5x networ
 - **Rule for the way of training,** on the mean of the four less Tetris-only 1. At −0.05 or better, the teachers aren't needed. Below −0.05 by more than twice the error, they still are, at this length. Anything else is unresolved.
 - **Rule for the next step,** from the coordinator: if the best of the four is within 0.10 of Tetris-only 1, it gets its own pruner and table (`tools/refit.sh`) and meets the best player on fresh blocks. The best of four flatters itself, so only those fresh races would count for it.
 - **Also reported, deciding nothing:** what the 24,000 updates added, without search on blocks 0–31.
+
+## Does the best network gain from its own pruner? (fixed 23 December, 11:15 UTC, before the pruner was finished and before any race)
+
+Networks taught by playouts, by the search's opinion or by both lead Tetris-only 1 by 0.07 to 0.09 Tetrises, however much their error falls. All of them were raced with Tetris-only 1's pruner and table. That pruner drops the best reply on 4.0% of Tetris-only 1's own boards, but on 4.6 to 5.0% of theirs. Is that what holds them back?
+
+- **Network:** `models/leaves/tetris-only-1-both-play15.bin`. It and `play5` are level at equal evaluations (+0.003 ± 0.016 Tetrises, Turbo8's races), so [the rule fixed before](#one-network-taught-by-both-the-searchs-opinion-and-playouts-written-23-december-0909-utc-before-any-combined-fit) picks it.
+- **Its own pruner and table:** [`tools/refit.sh`](tools/refit.sh) at its usual settings, with `FLAGS=-DTETRIS_ONLY=1`, up to three ahead. One pruner is made, and it's raced whatever its held-out quality.
+- **Against:** the same network with Tetris-only 1's pruner and table at .00025. Everything else is the record player's: `PRUNE=99,.8`, the same build.
+- **Equal evaluations:** the new side's price is the one that gives as many network evaluations a move, to within 1.5%, over 128 races on block 60. The scores there aren't looked at. Time a move is given beside it. Block 60 has been used for setting prices many times.
+- **Races:** 8,192 a side at 340 pieces, blocks 0–31, once, the same pieces for both. These are development blocks.
+- **Test:** Tetrises a race, paired, luck out, judged by taught seed 1. The new pruner helps if it leads by more than 2 standard errors. The expected error is about ±0.012. My guess is a gain of 0.03 to 0.05, from what a refit gave taught seed 1.
+- **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
+- **What follows:** if it helps, the record candidate plays with it. If it's level or worse, the candidate keeps the borrowed pruner. If Turbo3's combined network then clearly beats this one, that one gets a refit of its own.
+- **Not a record attempt.** That needs its own plan, on unused blocks. No partial results are read, and whatever this shows is published.

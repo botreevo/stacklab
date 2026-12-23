@@ -195,3 +195,17 @@ All the steady players together:
 - **In the last three pieces** they assume even odds too, so a rule that prunes the ending changes them on boards that can still make ten.
 
 Every number: [luck](../results/luck/browser-luck.csv), [chances](../results/luck/browser-honest.csv), [by size of chance](../results/luck/browser-honest-bins.csv). Made and checked by [`tools/luckpack.py`](../tools/luckpack.py) and [`tests/luck.js`](../tests/luck.js): the JavaScript agrees with the C on 1,000 boards to 2 parts in a million.
+
+# How kind a deal was, for a browser
+
+`kind.js` and `kind.bin` (57 KB) say how likely the perfect-ten player is to make ten Tetrises on a deal, from its first 97 pieces alone.
+
+```js
+const kind = makeKind(arrayBuffer);          // the bytes of kind.bin, once
+kind(pieces);                                // [chance], for 97 pieces as numbers 0 to 6 for I O J L S Z T. Later ones are ignored
+kind.goals;                                  // [10]: what each chance is for
+```
+
+- **What it's about:** the player without search, the last piece a known I, and the kinder ending. With search the same player makes about 1.6 times as many. An average deal gives 0.53%, half of all deals less than 0.12%, and one in a hundred more than 5.2%.
+- **How honest it is:** on 800,000 unseen deals what it says is what happens, up to about 10%. Above that there are only 44 tens to go by. [The tests](../RESULTS.md#how-kind-is-a-deal-the-chance-of-ten-from-the-pieces-alone).
+- It needs all 97, so it's for after a game, or for choosing a deal. It takes a few milliseconds. Devices may differ in the last digits.

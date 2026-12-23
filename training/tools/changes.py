@@ -1,16 +1,18 @@
 """What one network gains over another, move by move: PLAN.md, "Why doesn't less error make more Tetrises?".
 usage: python3 tools/changes.py DIR RACES OUT.csv     DIR has PAIR-FIRST.csv from src/changes.c: play, then values by the old network and by the new one
-In each pair the first letter is the new network, whose races these are, and the second the old: F first fit, N four times the labels (seed 1), O Tetris-only 1.
+In each pair the first letter is the new network, whose races these are, and the second the old: F first fit, N four times the labels (seed 1),
+B those and the search's opinion (play15), O Tetris-only 1.
 Tetrises a race. Errors are over races."""
 import csv, glob, sys
 import numpy as np
-D, RACES, OUT = sys.argv[1], int(sys.argv[2]), sys.argv[3]; NAMES = dict(FO='first fit over Tetris-only 1', NO='four times over Tetris-only 1', NF='four times over first fit')
+D, RACES, OUT = sys.argv[1], int(sys.argv[2]), sys.argv[3]; NAMES = dict(FO='first fit over Tetris-only 1', NO='four times over Tetris-only 1', NF='four times over first fit', BO='both kinds over Tetris-only 1', BN='both kinds over four times')
 def holes(s): # empty cells with a filled one above
     r = [int(s[3 * y:3 * y + 3], 16) for y in range(20)]; top = n = 0
     for w in r: n += bin(top & ~w).count('1'); top |= w
     return n
 rows = []
 for pair, title in NAMES.items():
+    if not glob.glob(f'{D}/{pair}-*.csv'): continue
     R = [r for f in sorted(glob.glob(f'{D}/{pair}-*.csv')) for r in csv.reader(open(f)) if int(r[1]) < RACES]; race = np.array([int(r[1]) for r in R]); left = np.array([int(r[2]) for r in R]); over = np.array([int(r[6]) or int(r[8]) for r in R])
     seen = np.unique(np.concatenate([np.arange(int(f.split('-')[-1][:-4]), int(f.split('-')[-1][:-4]) + 25) for f in glob.glob(f'{D}/{pair}-*.csv')])); seen = seen[seen < RACES]; n = len(seen); at = np.searchsorted(seen, race)
     P = np.array([[float(v) for v in r[9:17]] for r in R]).reshape(-1, 4, 2) / 1200; topped = np.array([[int(r[17]), int(r[18])] for r in R]); V = np.array([[float(v) for v in r[19:23]] for r in R]); old = np.abs(V[:, 0] - V[:, 1]); both = (V[:, 0] - V[:, 1] + V[:, 2] - V[:, 3]) / 2; m = P.mean(2)

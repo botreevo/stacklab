@@ -29,3 +29,40 @@ Fixed 23 December 2026, 07:50 UTC, before the network trains or either is raced.
 So the deeper search is worth having and the borrowed pruner is what loses. `tools/refit.sh` fits both to high dial 1's own values, playing 10,000 pieces with its price of a life moving as in races.
 
 **The test:** block 3 races 96–255, up to two ahead. Prices and shares kept are chosen on block 2, at best 3's time or less. One setting is then raced on block 3. **It's worth confirming if it leads best 3 by at least 5 Tetrises and by more than 2 standard errors, luck out.** Reserved blocks only with the coordinator's yes.
+
+## Results so far (23 December, 11:10 UTC)
+
+**The larger dial passed its gate after 11,700 updates.** No search, 10,000 pieces, 256 paired races, block 0 ([races](larger-high-gate.csv)):
+
+| | Tetrises | less luck | topped out |
+|---|---:|---:|---:|
+| Larger dial, 11,700 updates | 623.0 ± 5.8 | 623.3 ± 2.0 | 15.6% |
+| High dial 1 | 584.2 ± 6.8 | 590.2 ± 1.9 | 18.0% |
+| Lead | +38.7 ± 7.6 | **+33.0 ± 2.8** | |
+
+It costs about 1.7 times as much a move, so this isn't at equal time. The second 11,700 updates are training.
+
+**The dial's own pruner is far better than the borrowed one, but adaptive search with it still trails best 3 at equal time.** It loses the dial's best reply 4.6% of the time when kept to 80%, against 19.8%. Block 2, races 0–63, luck out, all timed in the same runs:
+
+| Adaptive, up to two ahead, own pruner | less best 3 | ms a move (best 3: 0.96) |
+|---|---:|---:|
+| kept to 80%, price .08 | −6.3 ± 2.3 | 0.89 |
+| kept to 80%, price .12 | −14.1 ± 3.3 | 0.73 |
+| kept to 80%, price .25 | −19.8 ± 2.4 | 0.42 |
+| kept to 90%, price .12 | −11.9 ± 4.7 | 0.93 |
+| kept to 90%, price .25 | −16.1 ± 2.7 | 0.55 |
+
+None earns the block 3 race.
+
+**A fixed search two ahead does better than the adaptive one.** Same races and judge:
+
+| Every move, own pruner | less best 3 | ms a move (best 3: 0.96) |
+|---|---:|---:|
+| Best 3, one ahead, kept to 80% | −4.9 ± 2.8 | 0.22 |
+| Best 3, one ahead, kept to 99% | −1.0 ± 2.2 | 0.33 |
+| Best 8, one ahead, kept to 95% | −1.4 ± 3.1 | 0.60 |
+| Best 3, two ahead with 2 replies, kept to 80% | **+11.3 ± 3.0** (plain +3.0 ± 7.7) | 1.43 |
+
+So the pruner is sound, and the adaptive search spends its time badly for this player. The times are from different hours on a busy machine.
+
+**Next, fixed at 11:45 UTC before these are raced:** four cheaper versions of the last row on the same 64 races: 1 reply kept to 80% and to 95%, best 2 with 2 replies kept to 80%, and 2 replies kept to 60%. The one with the most Tetrises, luck out, among those within best 3's time (timed in turn with it on block 60) is raced on block 3, races 96–255. The bar is the one above: at least 5 over best 3 and more than 2 standard errors.

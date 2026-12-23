@@ -3124,7 +3124,7 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 - **Most of the lead is in how it plays.** In the 822 races both finish, it makes 24.8 ± 0.6 more.
 - **Two things changed at once,** the network and the search. This run doesn't separate them. In development, the two-ahead search with its own pruner gained the previous best's network 15.1 ± 1.6 less luck at about equal time. The larger dial then led that network by 10.2 ± 2.3, though the smaller one was pruned less and took 1.35 ms a move ([development races](results/dial/larger-high-plan.md)).
 - **The previous best got a fourth landing** so that it had at least as much time. In development that changed its score by −1.1 ± 1.7.
-- **This confirms one network, `models/tetris-s24-36-24-96-high-dial-1.bin`, with its pruner and search, not the recipe.** A second seed is being tested.
+- **This confirms one network, `models/tetris-s24-36-24-96-high-dial-1.bin`, with its pruner and search, not the recipe.** In development a [second seed](results/dial/larger-high-plan.md#the-second-seed-does-the-same-2030-utc) does as well: 2.0 ± 2.4 Tetrises ahead of this one with luck out, over 160 races, and it lives as long without search.
 - These blocks were used once before, for [other players](#10000-pieces-confirmed). Nothing here was picked on them.
 
 [Races](results/confirmation-10000-larger.csv), [luck of each](results/confirmation-10000-larger-judged.csv), and the [test](tools/largerconfirm.py).

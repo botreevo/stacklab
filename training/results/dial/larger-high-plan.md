@@ -122,3 +122,26 @@ The smaller dial had a third more time ([five rounds each on a quiet machine](la
 | at 54%, by replay ([lives](larger-high-lives-54.csv)) | 184,000 (165,000–206,000) | 83,000 (74,000–92,000) | 2.2 |
 
 So both tests pass and a second seed is worth training.
+
+## The second seed does the same (20:30 UTC)
+
+**It passes both tests, by as much as the first seed did, so the recipe repeats.** `models/tetris-s24-36-24-96-high-dial-2.bin` had the same training with seed 2, from `models/tetris-s24-36-24-96-dial-2.bin`, by the same trainer (commit f330c17), without the gate between the two halves. Its pruner is `models/pruner/larger-high-dial-2.net`. The tests are [one script](../../tools/larger-high-test.sh), with the bars set for seed 1.
+
+Block 1, races 0–159, 160 pairs, each with its own pruner, best 3 landings two ahead with one reply ([races](larger-high-10000.csv)):
+
+| | Tetrises | less luck | NES score, % of max | topped out |
+|---|---:|---:|---:|---:|
+| Larger high dial 2, kept to 80% | 682.4 ± 6.7 | 684.9 ± 1.7 | 72.8% | 10.6% |
+| less high dial 1, kept to 99% | +12.0 ± 9.2 | **+12.2 ± 2.3** | | |
+| less larger high dial 1, kept to 80% | −0.4 ± 9.1 | +2.0 ± 2.4 | | |
+
+The opponents' races are the stored ones, on the same pieces. The time a move wasn't measured again: the network and search have the same shape as seed 1's, which took 1.01 ms against high dial 1's 1.35.
+
+Lives, without search:
+
+| Tetrises a life | Larger high dial 2 | Larger high dial 1 | Longer-trained dial 1 | seed 2 over the last |
+|---|---:|---:|---:|---:|
+| at 60%, 20 million pieces ([lives](high-dial-lives-60.csv)) | 67,000 ± 16,000 (18 deaths) | 60,000 ± 13,000 (20 deaths) | 15,400 ± 1,700 | 4.3 times |
+| at 54%, by replay ([lives](larger-high-lives-54.csv)) | 210,000 (187,000–236,000) | 184,000 (165,000–206,000) | 83,000 (74,000–92,000) | 2.5 times |
+
+The two seeds are level within the errors on everything measured. At 60% they have 38 deaths in 40 million pieces between them, about 63,000 ± 10,000 Tetrises a life. ([Rate table](rate-table-larger-high-2.csv); training logs of the [first](log-larger-high-dial-2-stage1.csv) and [second](log-larger-high-dial-2-stage2.csv) half.)

@@ -1,0 +1,16 @@
+machine,rounds,arm,time_against_record_build,se
+quiet,first run,memo,0.851,0.006
+quiet,first run,memo+fast,0.732,0.005
+quiet,first run,o8,0.702,
+quiet,first run,o9,0.721,
+quiet,first run,o95,0.737,
+quiet,first run,m9p18 (fast build),0.707,
+quiet,second run,a07,0.983,0.05
+quiet,second run,w05,0.64,
+quiet,second run,w02,1.007,0.044
+quiet,40,memo,0.854,0.004
+quiet,40,w02,1.074,0.035
+four at once,24,w02,1.043,0.048
+four at once,24,w02,1.009,0.041
+four at once,24,w02,1.031,0.046
+four at once,24,w02,1.028,0.046

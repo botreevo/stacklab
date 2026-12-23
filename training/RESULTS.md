@@ -1307,6 +1307,29 @@ At 2,400 positions from 245 races by the record player, its choice was compared 
 
 The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by search, and 150,000 held out, 1.8 GB together. Every decision was read back through the GPU fit's own loader. [What is in them](results/frozen/sets/README.md).
 
+## Looking for a stronger teacher
+
+**The best teachers so far make 22.6 Tetrises without search, 0.22 ± 0.05 more than the pair taught by the 5x networks. The gain comes from the normal-sized networks trained for Tetrises only, not from more training at the 5x size.** Averages of networks, 340 pieces, no search, 8,192 races each on blocks 0–31, which have been used heavily for development:
+
+| Average of | Tetrises | Over the taught pair | Topped out |
+|---|---:|---:|---:|
+| Taught pair (the bar) | 22.38 ± 0.04 | | |
+| 5x pair, at the start | 22.09 ± 0.04 | | |
+| 5x pair + 2,500 updates for Tetrises only | 22.25 ± 0.04 | −0.13 ± 0.05 | 16.9% |
+| 5x pair + 5,000 updates for Tetrises only | 22.29 ± 0.04 | −0.08 ± 0.05 | 17.3% |
+| Tetris-only pair, normal size | 22.58 ± 0.04 | +0.20 ± 0.05 | 18.5% |
+| Taught pair + Tetris-only pair | 22.60 ± 0.04 | +0.22 ± 0.05 | 15.5% |
+| Tetris-only pair + 5x pair at 5,000 | 22.61 ± 0.04 | +0.23 ± 0.05 | 15.2% |
+| All six | 22.59 ± 0.04 | +0.21 ± 0.05 | 14.5% |
+
+- **The continued 5x pair adds nothing measurable:** +0.03 ± 0.05 to the Tetris-only pair, and −0.01 ± 0.05 to the four normal-sized networks.
+- **Its own gain was slowing.** It made +0.15 ± 0.05 in the first 2,500 updates and +0.05 ± 0.05 in the next 2,500, at a constant rate of .0001. The 5x networks were continued from 26,400 and 26,800 updates.
+- **Topping out rises early, then stays level.** One 5x network went from 11% to 19% within 1,400 updates of Tetris-only play. Averaging it with others brings it down.
+- **Fitting a 5x network to the taught pair for 5,000 steps gained nothing:** −0.01 ± 0.05 alone, and −0.07 ± 0.05 against the 5x pair when averaged with the other seed.
+- Whether a better teacher makes a better student isn't tested here.
+
+[Every race](results/taught/stronger-teacher.csv.gz) · the Tetris-only networks are `models/taught/tetris-only-{1,2}-24000-avg3000.bin`; the other pairs are described in [Taught by the two 5x networks](#taught-by-the-two-5x-networks).
+
 ## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.
@@ -3464,9 +3487,69 @@ The aim was to rank networks cheaply on boards nobody had trained on. It holds 1
 
 ### Better search with the same network
 
+**The taught network makes 0.165 ± 0.025 more Tetrises a race with a better search, in about the same time a move.** That's the one check on blocks 24–31, luck out; plain it's +0.18 ± 0.07, and the NES score rises by 0.42 ± 0.07 points of max. It isn't confirmed on the reserved blocks.
+
+| Player, 2,048 races | Tetrises, luck out | Gain | Gain, plain | Average luck, points |
+|---|---:|---:|---:|---:|
+| Record setting | 23.98 ± 0.02 | | | −94 ± 83 |
+| New search | **24.14 ± 0.02** | **+0.165 ± 0.025** | +0.177 ± 0.074 | −78 ± 81 |
+
+What changed, each step chosen on blocks 16–23. Gains there are against the record setting, luck out, all ± 0.026 or so. Time is against the record build on a quiet machine:
+
+| Step | Gain | Time |
+|---|---:|---:|
+| Remembering boards already searched (`-DMEMO=18`), same play | 0 | 0.85 |
+| with `-DFAST=1 -DWAYS=1024` | 0 | 0.73 |
+| A pruner fitted to this network's own games, same price | +0.112 | 0.70 |
+| The saved time spent on a lower price, .0007 | +0.155 | 0.98 |
+| A three-level table from its own games, price .0002 | **+0.180** | 1.05 ± 0.03 |
+
+- **The pruner was the weak part.** On 46,203 held-out boards the borrowed one loses the best reply 6.1% of the time and keeps 1.87 replies. Its own loses 3.8% and keeps 1.83.
+- **Loosening the borrowed pruner helps, but costs too much.** Keeping 98% instead of 80% gives +0.167 for about 2.5 times the time. At matched time a looser pruner gave +0.02 to +0.07.
+- **No gain from:** looking deeper at two replies instead of three (+0.009 ± 0.016 against the final choice) or five (−0.007 ± 0.010). Averaging both taught networks is worse at about equal time (−0.079 ± 0.025).
+- **What's left is probably in the network.** On recorded boards a full look three ahead finds only 0.28 points a move beyond the two-ahead choice.
+- **Time isn't exactly equal.** The new search took 1.01 ± 0.04 and 1.07 ± 0.04 times as long in two quiet runs, and 1.01 to 1.04 with four at once. During the check's own races it took 1.53 times the remembering build's time, where 1.26 was expected, with other work on the machine. From .0005 to .0002 the gain grew by 0.08 for 0.4 of the time, so 5% is worth about 0.01.
+- **Limit:** one network, and sixteen settings tried before the check.
+- **To build it:** `make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DMEMO=18 -DFAST=1 -DWAYS=1024"`, then race with `PRICE=.0002 PRUNE=99,.8`, `ADAPT` set to the table and `PRUNER_NET` to the pruner.
+- [Every setting](results/better-search/arms.csv), [every race](results/better-search/races.csv.gz), [timing](results/better-search/timing.csv). Pruner: `src/prunedata.c` for 900 s on seeds 777000001 and 777000002, then `tools/pruner.py OUT 16 24 128 3000 40`. Table: `src/searchrecord.c` with `-DTHIRD=1` and the new pruner on seeds 990000001–4, 138,341 positions, then `tools/adaptive.py` and `tools/adaptive3.py`.
+
+<details><summary>The check as written beforehand</summary>
+
 **The check, fixed on 23 December at 02:41 UTC before any of its races were played.** Sixteen settings of the search were tried on blocks 16–23 with the taught network, seed 1. The final choice is its own pruner and its own three-level table ([pruner](models/pruner/taught-five-pair-1-24000-avg3000-medium.net), [table](models/adaptive/taught-five-pair-1-24000-avg3000-three-ahead.txt)) at a price of .0002, `PRUNE=99,.8`, three replies. It's played once on blocks 24–31, 2,048 races, against the record setting (price .00115, run 1's table, the borrowed pruner). The measure is Tetrises a race, paired, with the luck taken out by `five-pair-1-24000-avg3000`; the plain difference and NES score are beside it. It holds if the gain is two standard errors above 0. Time a move is measured separately on a quiet machine.
 
+</details>
+
 ### Training for Tetrises against training for NES score
+
+**With search, the declared test shows no clear gain: networks trained for Tetrises only make 0.04 ± 0.04 more Tetrises a race than the same networks trained on for NES score. With the luck taken out it is +0.13 ± 0.01, ahead on both seeds. They give up 0.56 ± 0.11 points of max in NES score and top out in 14.7% of races, not 3.6%.** So in strong play the choice of goal matters little: about half a percent of the Tetrises.
+
+Tetris-trained minus NES-trained, paired by race, ± race luck. Search at equal time, 4,096 races a network on blocks 0–15; without search, 8,192 on blocks 0–31:
+
+| | Seed 1 | Seed 2 | Mean |
+|---|---:|---:|---:|
+| **Tetrises, search (main test)** | +0.084 ± 0.055 | −0.007 ± 0.056 | **+0.039 ± 0.039** |
+| Tetrises, search, luck out | +0.150 ± 0.018 | +0.109 ± 0.019 | +0.130 ± 0.013 |
+| NES score, search | −0.44 ± 0.15 | −0.68 ± 0.16 | −0.56 ± 0.11 |
+| NES score, search, luck out | −0.25 ± 0.05 | −0.33 ± 0.06 | −0.29 ± 0.04 |
+| Topped out, search, percentage points | +10.8 ± 0.6 | +11.5 ± 0.6 | +11.1 ± 0.4 |
+| Tetrises, no search | +0.177 | +0.182 | +0.180 ± 0.035 |
+| NES score, no search | −0.17 | −0.15 | −0.16 ± 0.10 |
+| Topped out, no search, percentage points | | | +13.0 ± 0.4 |
+
+| Network, with search | Tetrises | Luck out | NES score | Tetris rate | Topped out | with 20+ pieces left | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [NES-trained 1](models/taught/nes-score-1-48000-avg3000.bin) | 24.05 ± 0.05 | 23.99 ± 0.01 | 75.04% | 73.8% | 3.6% | 1.8% | +78 ± 55 |
+| [Tetris-trained 1](models/taught/tetris-only-1-24000-avg3000.bin) | 24.14 ± 0.05 | 24.14 ± 0.01 | 74.60% | 75.5% | 14.4% | 2.7% | −1 ± 61 |
+| [NES-trained 2](models/taught/nes-score-2-48000-avg3000.bin) | 24.04 ± 0.05 | 23.99 ± 0.01 | 75.01% | 73.8% | 3.5% | 1.6% | +58 ± 54 |
+| [Tetris-trained 2](models/taught/tetris-only-2-24000-avg3000.bin) | 24.03 ± 0.05 | 24.10 ± 0.01 | 74.33% | 75.3% | 15.0% | 3.0% | −85 ± 64 |
+
+- **The plain and luck-out figures sit further apart than usual.** The Tetris-trained side drew worse luck than its partner on the same pieces, by 111 ± 47 points, 2.4 standard errors. No player's own average is off by more than 1.4, every move was recorded, and the seven pieces came up evenly. The luck-out test was added after the plan, before the races were read. Races planned for the best of these with its own pruner and price table, on fresh blocks, will test it again.
+- **The judge doesn't matter.** With Tetris-trained 1 as the judge, counting Tetrises only, the luck-out gain is +0.123 ± 0.013 (+0.138 ± 0.017 and +0.109 ± 0.018). It's the same races, so it says nothing more about the draw.
+- **Most of the extra topping out is free.** It comes in the last 10 pieces, where a player paid only for Tetrises has nothing to lose. But about one race in a hundred more also ends with 20 or more pieces left, and that costs Tetrises.
+- **Time was equal to within 2%:** in the races themselves the Tetris-trained took 1.018 times as long a move (1.037 and 1.000).
+- The pruner and price table were fitted to NES scoring. Whether the Tetris-trained ones do better with their own isn't tested here.
+
+[Every race with search](results/tetrises-or-nes/search.csv.gz), [without](results/tetrises-or-nes/no-search.csv.gz). The plan, as fixed beforehand:
 
 Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's choice, and the NES rule's score is secondary. In strong play, does it matter which one a network trains for? **Plan and tests, fixed on 22 December before the training starts:**
 

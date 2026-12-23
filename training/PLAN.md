@@ -146,6 +146,17 @@ Andrew's question: "what if we forced a 340 player to learn centred wells? We co
 - **At 4,000 updates** the searching runs meet taught seed 1 in the same races. If their mean isn't ahead, the coordinator decides whether to go on.
 - **If both tests lead by more than two standard errors,** repeat on blocks 8–15 before asking for reserved races.
 - Scores without search are expected to fall and decide nothing.
+- **Corrected 23 December, 03:15 UTC:** the finished networks and their controls are trained for Tetrises only, so they must choose landings that way too (`TETRIS_ONLY=1`), at price .001, the price [already fixed from timing](RESULTS.md) for Tetris-trained networks. Taught seed 1 keeps NES scoring at .00115. The first look at 4,000 updates missed this and played them by NES scoring: −0.023 ± 0.023 Tetrises against taught seed 1 with luck out, −0.139 ± 0.065 plain, mean of the two. That look doesn't count. It is raced again the right way, on the same blocks, and none of those races had been read when this was written, apart from the scores of eight test races.
+
+## Is the four-network teacher better with search? (fixed 23 December, 03:00 UTC, before any race)
+
+Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking-for-a-stronger-teacher), but gains from averaging have mostly vanished [once the player searches](RESULTS.md#averaging-doesnt-help-with-search). This decides what teaches the next round.
+
+- **Players,** 340 pieces, blocks 0–7, 2,048 races each: taught 1, taught 2, Tetris-only 1, Tetris-only 2 (`models/taught/{five-pair,tetris-only}-{1,2}-24000-avg3000.bin`), the taught pair averaged, the Tetris-only pair averaged, and all four averaged.
+- **Same search for all, not equal time:** price .00115, up to three ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`. Time a move is reported. The taught networks and their pair play by the NES scores they were trained on; every player with a Tetris-only network in it plays for Tetrises only.
+- **Luck is taken out** with taught 1 as the judge, and the plain numbers are given beside it.
+- **It passes if all four together beat the best single network by at least 0.10 Tetrises and by more than two standard errors,** luck out. The best single is the one with the highest score here, luck out. Picking it on the same races favours the single slightly, so a pass is safe.
+- The pairs are there to explain the answer; they don't decide it.
 
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 

@@ -3692,6 +3692,37 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 
 </details>
 
+### Giving a new network its own search
+
+**Every stronger network should be raced with a pruner and table fitted to its own family.** The record setting's pruner came from another network and cost about 0.1 Tetrises. It takes about 1 hour 30 minutes on four cores, unattended, and then about 5 for the timing.
+
+1. **Fit both** ([`tools/refit.sh`](tools/refit.sh)). It carries on from the last finished step if stopped. `PYTHON` needs torch and numpy. Leave out `FLAGS` for a network that plays for NES score.
+
+   ```bash
+   FLAGS=-DTETRIS_ONLY=1 PYTHON=python3 tools/refit.sh models/NETWORK.bin fit "ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"
+   ```
+
+   | Step | Time | Cores |
+   |---|---:|---:|
+   | Label the network's own boards | 15 min | 2 |
+   | Fit the pruner | 50 min | 1 |
+   | Record its searches | 20 min | 4 |
+   | Fit the table | 1 min | 1 |
+
+   Check `fit/screen.csv`: at mass .8 the best reply should be lost about 4% of the time, keeping about 1.8. A borrowed one from another family loses 6 to 7%.
+
+2. **Build the player:**
+
+   ```bash
+   make -s ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1" BUILD=build-search build-search/race
+   ```
+
+3. **Set the price by timing alone** ([`tools/turns.py`](tools/turns.py)), against the player it has to match. Start at .0002 and .00025. Half as much again on the price saves roughly a sixth of the time.
+4. **Race it** with `PRICE=... PRUNE=99,.8 ADAPT=fit/three.txt PRUNER_NET=fit/pruner.net`.
+
+- **In a hurry, borrow from a close relative.** For Tetris-trained networks that's `tetris-only-1-24000-avg3000`, [pruner](models/pruner/tetris-only-1-24000-avg3000-medium.net) and [table](models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt). That network was only 0.02 Tetrises worse with taught seed 1's, at a price that takes a tenth longer. That's enough to choose between networks; fit the winner's own before a record attempt.
+- **A longer race than the network plans for** can't use `-DMEMO`, so its price needs its own timing.
+
 ### Which network goes for the record?
 
 **The test, fixed on 23 December at 04:45 UTC before its races.** Two players with the [better search](#better-search-with-the-same-network), each with a pruner and table fitted to its own games:

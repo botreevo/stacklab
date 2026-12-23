@@ -8,7 +8,12 @@
    T is the skill from 0 to 1: skill = 12 T/(1-T). 0 is even odds, 1 is best play. 12 only sets where on the scale a player falls.
    Once the goal is made the player wants one more. Once it can't be made it goes for the goal with the most Tetrises on average from there.
    Known without the network: what can't be reached by count, the last piece (an I), and for best play what src/goals.c knows.
+   JUDGE=1 with CACHES=2: worth comes from a network of src/goals.c that never changes, the file in JUDGE_NET, as its best player sees the board. The
+   player then knows nothing of its own weakness; only the chances it states do. Landings with odds under 1e-7 are never played.
    Build as goals.c with KNOWNI=1 and BUDGETS=65: the skill takes the place of the dealer's budget among the inputs, all 0 at T = 1. */
+#ifndef JUDGE
+#define JUDGE 0
+#endif
 #define main goals_main
 #include "goals.c"
 #undef main
@@ -18,6 +23,9 @@
 #ifndef GOALWEIGHT // how much more the chance of the goal itself counts than the other outputs
 #define GOALWEIGHT 1
 #endif
+#if JUDGE && CACHES<2
+#error "build with -DCACHES=2"
+#endif
 enum {O=K*K};
 typedef struct {float w[D+1][O];} Heads;
 static struct {Heads net,target,m,v;} heads;
@@ -26,15 +34,37 @@ static void setSkill(int i,double t){skillOf[i]=t<1?12*t/(1-t):INFINITY;for(int 
 static void initSkills(void){for(int i=0;i<BUDGETS;i++)setSkill(i+2,i/(BUDGETS-1.));}
 // What the player says of a board with n pieces to come. more[k][j]: the chance of at least j+1 more, wanting k+1 more. odds[k]: the logarithm of the
 // odds of making those k+1, INFINITY if certain and -INFINITY if it can't be. Rows that can't be are a copy of row `instead`, the goal it turns to.
-typedef struct {float more[K][K],odds[K];int most,instead;} View;
-static float logOdds(float p){return p<=0?-INFINITY:p>=1?INFINITY:logf(p/(1-p));}
+typedef struct {float more[K][K],odds[K];int most,instead;
+#if JUDGE
+ Board at;int left; // more isn't filled in yet, if left
+#endif
+} View;
 static void turnTo(View *v){
  float top=-1;v->instead=0;
  for(int k=0;k<K;k++)if(v->odds[k]>-INFINITY){float sum=0;for(int j=0;j<K;j++)sum+=v->more[k][j];if(sum>top){top=sum;v->instead=k;}}
  if(top<0)return;
  for(int k=0;k<K;k++)if(v->odds[k]==-INFINITY)memcpy(v->more[k],v->more[v->instead],sizeof v->more[k]);
 }
-static void view(const Board *b,int n,View *v){
+#if JUDGE
+static Net judgeNet;static Head judgeHead;static Table judgeTable;
+#endif
+static void answer(const Board *b,int n,View *v){ // more, from the playing network
+ float skill=skillOf[b->budget];int most=v->most;Board x=*b;x.horizon=n;Cache c;cached(&x,&s.target,&c);
+ float z[O];memcpy(z,heads.target.w[D],sizeof z);mul(D,O,1,c.sum,(const float*)(heads.target.w+0),z);
+ for(int k=0;k<most;k++){if(!JUDGE)v->odds[k]=z[k*K+k];for(int j=0;j<most;j++)v->more[k][j]=squash(z[k*K+j]);}
+ if(skill==INFINITY){float p[K];for(int k=known(b,n,p);k<most;k++){v->more[k][k]=p[k];v->odds[k]=logOdds(p[k]);}}
+ turnTo(v);
+}
+static void fill(View *v){
+#if JUDGE
+ if(v->left){int n=v->left;v->left=0;answer(&v->at,n,v);}
+#endif
+}
+// The odds at least; place() fills in the rest where it's needed.
+static void glance(const Board *b,int n,View *v){
+#if JUDGE
+ v->left=0;
+#endif
  memset(v->more,0,sizeof v->more);for(int k=0;k<K;k++)v->odds[k]=-INFINITY;
  v->most=v->instead=0;if(b->finished||n<=0)return;
  float skill=skillOf[b->budget];
@@ -46,15 +76,19 @@ static void view(const Board *b,int n,View *v){
  int cells=0;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);
  int most=(cells+4*n)/40;if(most>n)most=n;if(most>K)most=K;
  v->most=most;if(!most)return;
- Board x=*b;x.horizon=n;Cache c;cached(&x,&s.target,&c);
- float z[O];memcpy(z,heads.target.w[D],sizeof z);mul(D,O,1,c.sum,(const float*)(heads.target.w+0),z);
- for(int k=0;k<most;k++){v->odds[k]=z[k*K+k];for(int j=0;j<most;j++)v->more[k][j]=squash(z[k*K+j]);}
- if(skill==INFINITY){float p[K];for(int k=known(b,n,p);k<most;k++){v->more[k][k]=p[k];v->odds[k]=logOdds(p[k]);}}
- turnTo(v);
+#if JUDGE
+ float p[K],z[K];int open=known(b,n,p);Board x=*b;x.horizon=n;x.budget=0;Cache c;cacheAt=1;cached(&x,&judgeNet,&c);cacheAt=0;
+ memcpy(z,judgeHead.w[D],sizeof z);mul(D,K,1,c.sum,(const float*)(judgeHead.w+0),z);
+ for(int k=0;k<most;k++)v->odds[k]=k<open?z[k]:logOdds(p[k]);
+ v->at=*b;v->left=n;
+#else
+ answer(b,n,v);
+#endif
 }
+static void view(const Board *b,int n,View *v){glance(b,n,v);fill(v);}
 typedef void Sees(const Board *,int,View *);
 // The odds of each of the m landings of one piece, for every goal, and the chances that follow. after: what the player says after each.
-static void place(const Board *b,const Board *a,const View *after,int m,float part[K][MAXC],View *v){
+static void place(const Board *b,const Board *a,View *after,int m,float part[K][MAXC],View *v){
  float skill=skillOf[b->budget];memset(v,0,sizeof *v);
  for(int k=0;k<K;k++){
   float w[MAXC],top=-INFINITY,sum=0;
@@ -62,9 +96,10 @@ static void place(const Board *b,const Board *a,const View *after,int m,float pa
   v->odds[k]=top; // for turnTo: only whether it can be
   if(top==-INFINITY&&skill>0)continue;
   for(int c=0;c<m;c++)sum+=part[k][c]=skill==0?1:w[c]==top?1:skill==INFINITY||top==INFINITY||w[c]==-INFINITY?0:expf(skill*(w[c]-top));
+  if(JUDGE&&skill<INFINITY){sum=0;for(int c=0;c<m;c++){if(part[k][c]<1e-7f)part[k][c]=0;sum+=part[k][c];}}
   if(skill==INFINITY){int one=0;for(int c=0;c<m;c++){part[k][c]=part[k][c]&&!one;one|=part[k][c]>0;}sum=1;}
   for(int c=0;c<m;c++)if((part[k][c]/=sum)>0){
-   int t=a[c].tetrises-b->tetrises;const float *f=after[c].more[k<t?0:k-t];
+   fill(after+c);int t=a[c].tetrises-b->tetrises;const float *f=after[c].more[k<t?0:k-t];
    for(int j=0;j<K;j++)v->more[k][j]+=part[k][c]*(j<t?1:f[j-t]);
   }
  }
@@ -94,7 +129,7 @@ static void gather100(void){
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];int n=left[j],piece=nextPiece(&stream[j]);Lesson *e=lesson+i;View v;
   view(&b,n,&v);e->b=b;e->b.horizon=n;e->most=v.most;e->instead=v.instead;memcpy(e->v,v.more,sizeof e->v);
-  Board a[MAXC];float part[K][MAXC];int m;oneStep(&b,n,view,piece,e->y,a,part,&m);
+  Board a[MAXC];float part[K][MAXC];int m;oneStep(&b,n,glance,piece,e->y,a,part,&m);
   Board go=b;go.finished=1;int g=wants[j]-1;made[i]=0;memset(carry[i],0,sizeof carry[i]);
   if(m){int c=pickBy(part[g],m,&shuffle);go=a[c];made[i]=go.tetrises>b.tetrises;for(int k=0;k<K;k++){float x=part[k][c]/part[g][c];carry[i][k]=TRACE*(x<1?x:1);}}
   wants[j]-=made[i];if(wants[j]<1){wants[j]=1;wins++;}
@@ -144,7 +179,13 @@ static void fromGoals(const char *name){ // a model of src/goals.c, whose networ
  for(int i=0;i<=D;i++)for(int k=0;k<K;k++)for(int j=0;j<K;j++)heads.net.w[i][k*K+j]=one.w[i][j];
  s.target=s.net;heads.target=heads.net;
 }
-static void ready(void){initTables();initBasis();initSkills();tableSetup();}
+static void ready(void){
+ initTables();initBasis();initSkills();tableSetup();
+#if JUDGE
+ const char *name=getenv("JUDGE_NET");assert(name);fromGoals(name);judgeNet=s.net;for(int i=0;i<=D;i++)for(int k=0;k<K;k++)judgeHead.w[i][k]=heads.net.w[i][k];
+ cacheAt=1;build(&judgeNet,&judgeTable);tabulate(&judgeNet,&judgeTable);cacheAt=0;memset(&s,0,sizeof s);memset(&heads,0,sizeof heads);
+#endif
+}
 #ifndef SKILL_TEST
 int main(int argc,char **argv){
  if(argc==7&&!strcmp(argv[1],"play")){
@@ -156,7 +197,7 @@ int main(int argc,char **argv){
     if(h%10==0){View v;view(&b,h,&v);for(int k=0;k<K;k++)says[10-h/10][k]=k<b.tetrises?1:v.more[want-1][k-b.tetrises];}
     int q=nextPiece(&r);if(h==1)q=0;
     Board a[MAXC];static View after[MAXC];View v;float part[K][MAXC];int m=choices(&b,q,a);if(!m){b.finished=1;break;}
-    for(int c=0;c<m;c++)view(a+c,h-1,after+c);
+    for(int c=0;c<m;c++)glance(a+c,h-1,after+c);
     place(&b,a,after,m,part,&v);
     if(h==1&&skillOf[1]>0){int c=0;for(int i=0;i<m;i++)if(a[i].tetrises>b.tetrises)c=i;b=a[c];break;}
     int made=b.tetrises;b=a[pickBy(part[want-1],m,&luck)];want-=b.tetrises-made;if(want<1)want=1;

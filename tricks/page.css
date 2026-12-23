@@ -24,6 +24,8 @@
 @media (pointer:fine){.hint{display:none}}
 .say{min-height:22px;font-weight:600;text-align:center}
 .say.warn{color:var(--awful)}
+.say.hope{background:#242d33;color:#fec665;border-radius:999px;padding:1px 14px;box-shadow:0 0 0 1px #f1ac39,0 0 14px #f1ac39;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 1px #f1ac39,0 0 4px #f1ac39}}
 .say.near{color:var(--accent)}
 .rules{max-width:400px;margin-top:8px;text-align:center;-webkit-user-select:text;user-select:text}
 .end{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,300px);display:grid;gap:8px;text-align:center;padding:14px}

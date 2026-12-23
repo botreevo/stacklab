@@ -1,7 +1,8 @@
 'use strict';
-const $=id=>document.getElementById(id),{LONG,most}=Rules,query=new URLSearchParams(location.search),settings=Rules.settings(location.search),demo=query.get('demo')==='myth';
+const $=id=>document.getElementById(id),{LONG,most}=Rules,query=new URLSearchParams(location.search),settings=Rules.settings(location.search),demo=['myth','finish'].find(d=>d===query.get('demo'))||'';
+if(demo)Object.assign(settings,Rules.DEFAULTS,{finish:demo==='finish'});
 const CELL=24,TOP=4,ROWS=16,GOLD='#fec665',NEAR=10; // rows 4 to 19 are drawn, as in the app. NEAR: pieces left when the last long one is announced
-const key='tricks',variant=JSON.stringify(settings);
+const key='tricks',variant=JSON.stringify({...settings,finish:settings.finish||undefined}); // finish is left out when off, so bests from before it existed still count
 const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return{}}},write=change=>{try{localStorage.setItem(key,JSON.stringify({...read(),...change}))}catch{}};
 // ---------------------------------------------------------------- state
 let game,ps=[],centres=[],targets=[],lock=-1,dirty=true,flash=null,armed=0;
@@ -10,7 +11,7 @@ const elapsed=()=>spent+(since===null?0:performance.now()-since);
 const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden)since=performance.now()},rest=()=>{spent=elapsed();since=null};
 const save=()=>{if(!demo)write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed()}})};
 const newSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0]%1e6;
-function begin(seed){game=Rules.start(seed,settings);spent=0;since=null;times=[];flash=null;$('end').hidden=true;ready()}
+function begin(seed){game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings);spent=0;since=null;times=[];flash=null;$('end').hidden=true;ready()}
 function ready(){lock=-1;ps=game.over?[]:Rules.placements(game.board,game.piece);centres=ps.map(m=>Aim.centre(Rules.cellsOf(game.piece,m)));targets=Aim.spread(centres);disarm();dirty=true;show()}
 // A game left part way through is played again from its moves.
 function resume(s){
@@ -19,11 +20,6 @@ function resume(s){
  for(const[turn,row,col]of s.moves){if(game.over||!Rules.placements(game.board,game.piece).some(m=>m.turn===turn&&m.row===row&&m.col===col))return false;Rules.place(game,{turn,row,col})}
  if(game.over)return false;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready();run();return true}
 const linked=()=>{const n=parseInt(query.get('seed'),10);return Number.isFinite(n)?n>>>0:newSeed()};
-// One piece short of a myth, for seeing what a myth looks like.
-function nearMyth(){
- Object.assign(settings,Rules.DEFAULTS);begin(1);
- const rows=['OOLLJJOOI','OOLLJJOOI','OOLLJJOOI','OOLLJJOOI'];rows.forEach((r,i)=>[...r].forEach((c,j)=>{game.board[(16+i)*10+j]=1+'IOJLSZT'.indexOf(c)}));
- Object.assign(game,{piece:LONG,dealt:100,placed:99,longs:10,ts:12,tricks:9});ready()}
 // ---------------------------------------------------------------- choosing a placement, as in the app
 let aimI=19.5,aimJ=5,placeI=19.5,placeJ=5,held=false,finger=null,drag=null,mouse=false,moved=false,dragged=!!read().dragged;
 let x0=0,y0=0,x=0,y=0,px=0,py=0,i0=0,j0=0,downAt=0;
@@ -74,15 +70,17 @@ function finish(){
  if(record)write({best:{...all,[variant]:now}});
  $('result').textContent=game.myth?'Myth':many(game.tricks,'trick');
  $('pips').replaceChildren(...Array.from({length:Math.min(100,most(settings))},(_,i)=>{const e=document.createElement('i');e.className=i<game.tricks?'on':'';return e}));
- $('detail').textContent=game.topped?`Topped out on piece ${game.placed}, after ${clock(spent)}.`:demo?'This one was set up for you.':`All ${settings.pieces} pieces in ${clock(spent)}.`;
+ $('detail').textContent=game.topped?`Topped out on piece ${game.placed}, after ${clock(spent)}.`:demo?'This ending was set up for you.':`All ${settings.pieces} pieces in ${clock(spent)}.`;
  const last=b=>timesOf(b).at(-1),said=b=>many(b.tricks,'trick')+(b.tricks?`, the last at ${fine(last(b))}`:'');
  $('when').textContent=game.tricks&&!demo?`Last trick at ${fine(last(now))}`:'';
  $('best').textContent=demo?'':record?old?`Your best so far. It was ${said(old)}.`:'Your first game, so your best so far.':`Your best is ${said(old)}.`;
- const url=new URL(location);url.searchParams.delete('demo');url.searchParams.set('seed',game.seed);$('link').href=url;$('link').parentElement.hidden=$('same').hidden=demo;
+ const url=new URL(location);url.searchParams.delete('demo');url.searchParams.set('seed',game.seed);
+ if(demo){url.search='?finish=on';$('link').textContent='Play a whole game'}
+ $('link').href=url;$('link').parentElement.hidden=demo==='myth';$('same').hidden=!!demo;
  // The tap that ended the game may have another right behind it.
  $('end').hidden=false;$('end').classList.add('wait');setTimeout(()=>$('end').classList.remove('wait'),700);
  if(game.myth)myth()}
-function again(seed,link){if(demo){location.search='';return}const url=new URL(location);if(!link)url.searchParams.delete('seed');query.delete('seed');history.replaceState(null,'',url);begin(seed);save()}
+function again(seed,link){if(demo==='myth'){location.search='';return}if(demo){begin(seed);return}const url=new URL(location);if(!link)url.searchParams.delete('seed');query.delete('seed');history.replaceState(null,'',url);begin(seed);save()}
 $('again').onclick=()=>again(newSeed());
 $('same').onclick=()=>again(game.seed,true);
 function disarm(){clearTimeout(armed);armed=0;$('restart').textContent='New game'}
@@ -106,9 +104,9 @@ function draw(now){
  if(flash){const age=(now-flash.at)/(flash.trick?900:350);if(age>=1)flash=null;else{g.globalAlpha=(1-age)*(flash.trick?.9:.45);g.fillStyle=flash.trick?GOLD:'#faf3df';for(const i of flash.rows)g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1}}
  const trick=!!(flash&&flash.trick),left=settings.pieces-game.placed,pill=trick?'Trick!':'';
  if($('pill').textContent!==pill)$('pill').textContent=pill;$('pill').classList.toggle('trick',trick);
- const coming=settings.last&&!game.over&&left<=NEAR,say=ending?'Red zone · This move ends the game':!coming?'':left===1?'The last piece, and it’s long':`The last long piece is ${left-1} away`;
- if($('say').textContent!==say)$('say').textContent=say;$('say').className='say'+(ending?' warn':coming?' near':'');
- $('rotate').setAttribute('aria-pressed',lock>=0);$('hint').hidden=dragged||game.over||game.placed>0}
+ const coming=settings.last&&!game.over&&left<=NEAR,say=ending?'Red zone · This move ends the game':game.hope?'A myth is still possible':!coming?'':left===1?'The last piece, and it’s long':`The last long piece is ${left-1} away`;
+ if($('say').textContent!==say)$('say').textContent=say;$('say').className='say'+(ending?' warn':game.hope?' hope':coming?' near':'');
+ $('rotate').setAttribute('aria-pressed',lock>=0);$('hint').hidden=dragged||game.over||game.moves.length>0}
 function show(){
  const left=settings.pieces-game.placed,b=$('piece').getContext('2d');b.clearRect(0,0,64,32);if(!game.over)b.drawImage(BADGES[game.piece],0,0);
  $('tricks').textContent=game.tricks;$('most').textContent='/'+most(settings);$('left').textContent=left;$('longs').textContent=game.longs;$('ts').textContent=game.ts&1?'odd':'even';
@@ -131,6 +129,6 @@ function myth(){
  rain=requestAnimationFrame(fall)}
 $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 // ----------------------------------------------------------------
-$('rules').textContent=`Clear four lines at once: that’s a trick, and nothing else scores. ${settings.pieces} pieces are enough for ${most(settings)}.`+(settings.last?' The last piece is always the long one.':'')+(settings.guarantees?` You’ll get at least ${most(settings)} long pieces and an even number of Ts.`:'')+(settings.pieces%10?'':' Get every trick and the board ends up empty. That’s a myth.');
-if(demo)nearMyth();else if(!resume(read().game))begin(linked());
+$('rules').textContent=`Clear four lines at once: that’s a trick, and nothing else scores. ${settings.pieces} pieces are enough for ${most(settings)}.`+(settings.last?' The last piece is always the long one.':'')+(settings.guarantees?` You’ll get at least ${most(settings)} long pieces and an even number of Ts.`:'')+(settings.finish&&settings.last&&settings.pieces%10===0?' If a myth is still possible with three pieces left, the pieces for it will come.':'')+(settings.pieces%10?'':' Get every trick and the board ends up empty. That’s a myth.');
+if(demo)begin(newSeed());else if(!resume(read().game))begin(linked());
 requestAnimationFrame(frame);

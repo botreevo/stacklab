@@ -1315,6 +1315,21 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## Where does playing to win get its edge? (fixed 23 December, 21:05 UTC, before any of its test games)
+
+[Aiming to win](RESULTS.md#playing-to-win-with-the-new-best-network) beats the best 340 player 52 to 48 from uneven starts. From empty boards it's only shown to be [+0.9 ± 1.1](RESULTS.md#handicapped-games-first-round). Is there an edge from empty boards too, and does it arise when behind, level or ahead? Requested by the coordinator. Turbo6.
+
+- **Players:** as in the handicap round's games with even pieces. The best network at 340 pieces with its pruner and table, 130 lines, search up to three ahead. One aims for Tetrises at price .00028, the other to win with its own correction at .0017. On 200 development deals they took 2.85 and 2.89 ms a move.
+- **Taking over (`goal split` in [`src/goal.c`](src/goal.c)):** on each deal the player aiming to win plays the rival, and the Tetris player takes over from it after 0, 50, 100, ... pieces and finishes the game. Same pieces, same rival. Taking over at once makes a twin of the rival, so that's a draw. What each further 50 pieces of aiming to win adds is the difference between two such games, and the parts add up to the whole edge exactly.
+- **Each part goes to where it began:** behind, level or ahead in Tetrises made at the start of those 50 pieces.
+- **Games:** 8,000 deals from empty boards, new games from 4050000000 on, played once by [`tools/win_split.sh`](tools/win_split.sh). About 2 h 50 min on four cores. Games 4049000000 on were for development.
+- **Measure:** win share with luck out, less 50, and with the twin's luck used too. On the same pieces the twin's luck averages to nothing and goes with this player's, so taking out its fitted share (about −.44 on development deals) cuts the error by a tenth, to about ±0.4. Luck out as before, and plain, are shown beside it.
+- **Shown** if the edge is over two standard errors. A place has an edge if its part is over two standard errors, and the edge is *mostly* from there if its part is also over half of the whole.
+- **Beside these, deciding nothing:** the same by the chance of winning at the start of each part (under 40%, between, over 60%), by pieces played, and by the size of the lead. Being level is common, above all early, so each part is also given for each 50 pieces spent there.
+- **Then, if it's mostly from being behind** (or from ahead or level): what the two players do differently on the same boards there, in lines cleared, height and deaths, with example boards. Those are descriptions and not tests.
+- **Limits:** the rival is a copy of the same network, so both start with the same boards and play alike until something differs. The edge against another network may differ. A part counts what 50 pieces of aiming to win are worth when the Tetris player finishes the game.
+- **Expected:** +1 to +2 in all. I don't have a good guess at where. The development deals say ±2 for each place.
+
 ## Longer training for the larger high-rate dials (fixed 23 December, 20:33 UTC, before any of its training or replays)
 
 Does training `models/tetris-s24-36-24-96-high-dial-{1,2}.bin` for longer keep helping? They have had 23,400 updates at high rates, [in two halves](results/dial/larger-high-plan.md). A 40% player trained in one stage for 50,000 updates provisionally lives about 2.2 times as long as the two 40% dials that had 19,500, and length may be why. Nobody has tried it at high rates.

@@ -12,6 +12,7 @@
                                                 MINE_ADAPT and MINE_PRUNER give it its own table and pruner
                                                 FAVOUR=0,1 is each side's favour, this side first: see deal(). LUCK=1 works with it
                                                 BIAS=1 also takes POINTS' average miss on RECORDS into account
+   goal split POINTS RECORDS NET TOTAL STARTS FIRST N     where the edge over a copy of the rival arises: see split()
    goal solo POINTS RECORDS - TOTAL STARTS FIRST N        the rival's games alone
    goal compare POINTS RECORDS NET TOTAL POSITIONS N      the landing on one board when ahead and when behind
    goal check POINTS RECORDS TOTAL POSITIONS N            the forecast, to compare with total.py
@@ -299,6 +300,42 @@ static void matches(int rule,const char *starts,int first,int count){ // a start
  fprintf(stderr,"%.1f%% of moves differ from playing for points; ms a move %.3f, rival %.3f\n",100.*changed/moves,1e3*spent[0]/played[0],1e3*spent[1]/played[1]);
  if(favoured)fprintf(stderr,"same piece %.1f%%\n",100.*same/dealt);
 }
+/* The rival's own player (T) takes over from this one (W) after 0, STEP, 2 STEP, ... pieces, always on the same pieces against the same rival.
+   T for the whole game is the rival's twin, so it draws. T after k + 1 steps less T after k is what W's moves in that step are worth, and
+   the steps add up to W's whole edge. A line for each number of steps: the standing when T takes over, before the piece is seen (chance: of winning by the forecasts, the mean of both sides' view), then the game's
+   end with T playing on. The last line of a start is W to the end. LUCK is always measured. The rival's game doesn't depend on this side,
+   so it's played once. */
+enum {Longest=1000};
+static int alike(const Side *x,const Side *y){return !memcmp(x->b.rows,y->b.rows,sizeof x->b.rows)&&x->b.linesCleared==y->b.linesCleared&&x->b.finished==y->b.finished&&x->count==y->count&&x->last==y->last;}
+static int height(const Board *b){for(int i=0;i<20;i++)if(b->rows[i])return 20-i;return 0;}
+static void split(int rule,const char *starts,int first,int count){
+ static Side them[Longest+1],me[Longest+1];static double luck[Longest+1];static int piece[Longest+1];int step=getenv("STEP")?atoi(getenv("STEP")):50;assert(searching&&wide<0&&rule>=0);
+ FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));
+ printf("start,steps,piece,tetrises,rival_tetrises,last,rival_last,lines,rival_lines,height,rival_height,done,rival_done,chance,win,luck,final,rival_final,topped,rival_topped,same_as_next\n");
+ for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++){
+  assert(!memcmp(r[0].rows,r[1].rows,sizeof r[0].rows)&&r[0].lines==r[1].lines&&r[0].points==r[1].points);
+  Pieces rng={r[0].game};me[0]=them[0]=(Side){boardOf(r[0].rows),r[0].lines,r[0].points/Unit,0};int ends=0,own=0;luck[0]=0;
+  for(int t=1;t<=Longest;t++)piece[t]=nextPiece(&rng);
+  while(!done(them+ends)){assert(ends<Longest);them[ends+1]=them[ends];double t0=now();moveRival(them+ends+1,piece[ends+1],ends+1);spent[1]+=now()-t0;played[1]++;ends++;}
+#define THEM(t) (them+((t)<ends?(t):ends))
+  while(!done(me+own)){assert(own<Longest);int t=own+1;luck[t]=luck[own]+luckOf(me+own,THEM(own),piece[t],t);me[t]=me[own];double t0=now();moveSide(me+t,piece[t],t,rule,THEM(own));spent[0]+=now()-t0;played[0]++;own++;}
+  int steps=(own+step-1)/step;static struct {double win,luck;int final,topped,same;} end[Longest+1];
+  for(int k=steps;k>=0;k--){
+   int at=k*step<own?k*step:own,t=at,same=0;Side x=me[at];double sum=luck[at];
+   while(!done(&x)||t<ends){
+    if(t>at&&t%step==0&&t<own&&alike(&x,me+t)){same=t/step;break;}
+    t++;sum+=luckOf(&x,THEM(t-1),piece[t],t);if(!k)x=*THEM(t);else if(!done(&x))moveRival(&x,piece[t],t); // the twin's game is the rival's
+   }
+   if(same){end[k]=end[same];end[k].luck+=sum-luck[t];end[k].same=same==k+1;}else{end[k].win=result(&x,them+ends);end[k].luck=sum;end[k].final=x.count;end[k].topped=x.b.finished;end[k].same=0;}
+  }
+  for(int k=0;k<=steps;k++){
+   int t=k*step<own?k*step:own;const Side *x=me+t,*y=THEM(t);
+   printf("%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.4f,%.1f,%.4f,%d,%d,%d,%d,%d\n",first+i,k,t,x->count,y->count,x->last,y->last,x->end-x->b.linesCleared,y->end-y->b.linesCleared,height(&x->b),height(&y->b),done(x),done(y),
+    (standing(x,y)+1-standing(y,x))/2,end[k].win,end[k].luck,end[k].final,them[ends].count,end[k].topped,them[ends].b.finished,end[k].same);
+  }
+ }
+ fprintf(stderr,"ms a move %.3f, rival %.3f\n",1e3*spent[0]/played[0],1e3*spent[1]/played[1]);
+}
 static void solo(const char *starts,int first,int count){ // the first board of each start. With the same pieces, two such players make a match
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,tetrises,last,lines,topped,pieces\n");
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++){
@@ -340,6 +377,7 @@ int main(int argc,char **argv){
  if(!strcmp(argv[1],"solo")){assert(rivals&&argc==9);solo(argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(getenv("SEARCH_MINE")){if(!strcmp(getenv("SEARCH_MINE"),"adaptive"))wide=-1;else sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);char *own[][2]={{"MINE_PRICE","PRICE"},{"MINE_ADAPT","ADAPT"},{"MINE_PRUNER","PRUNER_NET"}};for(int i=0;i<3;i++)if(getenv(own[i][0]))setenv(own[i][1],getenv(own[i][0]),1);mineOpen(argv[2]);mineMiss(spread,bias);if(trained>0||getenv("JUDGE"))mineJudge(judge);}
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
+ if(!strcmp(argv[1],"split")){assert(argc==9);openTotal(argv[5]);split(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}
  assert(!strcmp(argv[1],"reach"));printf("game,need,tetrises,topped\n");
  for(int i=atoi(argv[5]);i<atoi(argv[5])+atoi(argv[6]);i++)for(int k=7;k<argc;k++){ // plays on after the need is met or lost

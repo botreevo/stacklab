@@ -577,9 +577,11 @@ Andrew wants players that go for n or more Tetrises out of 10 in 100 pieces, for
 - **Training for restarts, after the network is finished** (built, not started; written 09:42 UTC, before any such network was trained). Andrew suggested training this way. The value of a board is the chance of the goal less a price for every piece still played, never below 0, where giving up is worth 0. The right price is one over the pieces needed for each hit. It depends on the final goal, so each goal has its own network. Two of them, known last I: 8 or more at .0044 a piece and 9 or more at .0020, which is nine tenths of the right price for the first round's player with its best rule. At the full price a new game is worth exactly 0, and the network couldn't tell good openings from bad ones.
   They start from the first round's state and train as the second round does: 36,000 updates, the same rates. So the second round is the control. Picked among three averages by pieces a hit on 10,000 games, seeds 5,100,000 on, with the best rule by `tools/newgame.py`. Measured on 40,000 fresh games, seeds 7,500,000 on, the rule found on the first half and scored on the second, against the second round's network on the same deals.
 
-## Players of any skill, going for n (step 2 of the live forecast; design, 23 December, nothing trained)
+## Players of any skill, going for n (design for step 2 of the live forecast, 23 December; only provisional runs so far)
 
-Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the network from step 1, weakened by skill, whose chances assume that the rest of the game is played at the same skill. Training starts when step 1 is finished.
+Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the network from step 1, weakened by skill, whose chances assume that the rest of the game is played at the same skill. Step 1 is finished, and training proper starts when Andrew has agreed the design.
+
+**Provisional runs, started 16:16 UTC, 23 December.** Andrew hasn't agreed this design yet. Two choices below are mine and open: what a landing is worth, and what the player does once its goal is made or lost. The three runs assume both as written, to save the wait. They aren't step 2, and steps 3 and 4 don't use them, until Andrew agrees. If Andrew chooses differently they're stopped and training starts again. They also stop if Turbo12's comparison of the choices, which needs no training, shows that this worth makes strange weak players.
 
 **In:** the board, the pieces to come, and the skill. **Out:** for each number of Tetrises still wanted, 1 to 10, the chance of making at least 1, 2, ... 10 more. That's 100 numbers, and the chance of each final count is the differences between them. The goal isn't an input: each goal has its own ten outputs, as in step 1, so one look at a board answers for every goal.
 
@@ -615,6 +617,8 @@ The first two would make one person's skill mean different things for different 
 3. **So do the differences between landings,** since they are all the player goes by. On 1,000 boards, two landings are played on 64 times each at the same skill, and the claimed gap in worth has to match on average, in five bands of gap.
 4. **Skill means the same everywhere:** at each of those skills going for n makes n at least as often as going for any other goal, and more skill never makes a goal less likely, within twice the errors.
 5. **Skill 0 is even odds,** by comparing with landings dealt evenly.
+
+The final checks are played on seeds 7,600,000-7,999,999, left over from step 1's test and unplayed. The choice between the three runs is made on seeds 9,000,000-9,399,999, so it never sees them.
 
 If a separate layer of outputs is needed for honest chances, as in step 1, it's fitted for the forecast only. The odds of landings always come from the trained outputs.
 
@@ -706,6 +710,7 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **What is learned:** the player's own chance after 97 pieces, if on the choosing deals it's honest: at least 8 of 10 equal groups within two errors for each of 5 to 9. Otherwise whether the goal was made. The test counts goals made.
 - **Networks:** one for all nine, the same shape as for ten, beside the seven counts, and counts with quarters and waits, for 7, 8 and 9.
 - **Honest** and **adds something** mean the same as for ten. Chances that aren't in order, n+1 likelier than n, are counted.
+- **Changed at 16:20 UTC,** before any test game was looked at: the player is now the finished one, `goals-known-evenly-48000-avg3000.bin`, which came out at 16:13. The older one is about a point weaker at most goals. Everything that's judged uses the finished player: 200,000 deals to learn from (seeds 20,200,000 on), 50,000 to choose (30,000,000 on), 200,000 to test once (40,000,000 on). The network first learns from 200,000 deals already played by the older one, then from the finished one's. The older one's test games stay unread. The counts, and counts with waits, learn from the finished player's games only.
 
 ## The best small copy with search on fresh races (fixed 23 December, 09:08 UTC, before any scored race)
 
@@ -893,7 +898,7 @@ The best player at 340 pieces is now `models/playouts/tetris-only-1-leaffit-then
 - **Equal time on these starts:** the price is interpolated from three prices on 400 of them. Only times are read. The matches of that step aren't scored.
 - **Measure:** win share with luck out, less 50. The plain share beside it. It holds if both are over two standard errors.
 - **Beside it, deciding nothing:** the correction trained for the network before this one, `models/win/goal-tetris-65.bin`, on the same starts at the same price. On 1,000 development starts it already gained 1.7 ± 0.7 points against the new best player at equal time (2.47 ms a move against 2.43). If the two are level, a correction needn't be trained for every new network.
-- **Done, 15:58 UTC: it holds,** 52.1 ± 0.5% with luck out and 52.0 ± 0.5% plain, in 2% less time than the rival. The older correction won 52.8 ± 0.5%, so training a new one wasn't needed ([results](RESULTS.md#playing-to-win-with-the-new-best-network)).
+- **Done, 15:58 UTC: it holds,** 52.1 ± 0.5% with luck out and 52.0 ± 0.5% plain, in 2% less time than the rival. The older correction won 52.8 ± 0.5%, so with search a new one wasn't needed. Without search it was ([results](RESULTS.md#playing-to-win-with-the-new-best-network)).
 
 ## An independent start at a 40% Tetris rate (fixed 23 December, 14:29 UTC, before any of these starts)
 
@@ -929,6 +934,7 @@ This selection is part of the recipe. Its cost, all starts together, is in the t
 
 - **Quarter mark, 12,500 updates:** the main well again, and Tetrises a life at a 40% rate with search. **Stop if that is under 0.7M,** a quarter of the edge-well dials, or if no price gives 40%. The rate hasn't fallen yet at this mark, so it may well be under its final level.
 - **If the main well has left columns 1 and 10 by then,** the next start that counted takes its place, once. After the quarter mark it runs to the end whatever the well does.
+- **Two notes at the quarter mark (16:20 UTC, before its lives were measured).** The main well is column 10, with 96% of Tetrises. The price on dying reached a ceiling of 3M Tetrises in the code at 12,400 updates, with clean play still at 41.8%, so it could no longer hold 40%. The ceiling goes up to 40M, the top of the dials' range, from here to the end. That puts the plan back as written, whichever way the quarter mark comes out.
 
 **Judging.** As the edge-well dials were: replay estimates on seed 47, search at the 3 best landings, one ahead, when log risk is above -10, 2M pieces. The price in play is set to give 40%, from a table of rates on other pieces, and the rate with search is measured on 1M. They make 2.79M and 3.09M Tetrises a life, 2.94M together.
 
@@ -970,3 +976,15 @@ The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 
 - **A record attempt is proposed** if the player that's left leads Tetris-only 1 by at least 0.25 here. 4,096 reserved races give about ±0.09, so that would be nearly 3 standard errors.
 - **Beside every score:** plain difference, Tetris rate, NES score, average luck, topping out, and deaths by how many pieces were left.
 - No partial results are read. No reserved blocks are used.
+
+## Handicapped games, first round (fixed 23 December, 16:20 UTC, before any scored game)
+
+How large a handicap makes the player that aims to win and the same network aiming for Tetrises an even match? And does aiming to win gain more or less as the handicap grows?
+
+- **The handicap is favour** (items 6 and 7 at the top: odds in proportion to 1/x, spent fresh on each piece), given to one side only. Head starts in Tetrises aren't played, as [uneven starts](RESULTS.md#playing-to-win-with-the-new-best-network) already cover them. Neither player is told, and the forecast of the rival is of even pieces.
+- **Players:** the best network at 340 pieces with its pruner and table, up to three ahead. One aims for Tetrises at price .00028. The other aims to win with the correction trained for this network, at the price that takes equal time on 200 development games from empty boards.
+- **Games:** 130 lines from empty boards, new games from 4010000000 on, played once by [`tools/handicap.sh`](tools/handicap.sh). The script was tried first on 12 development games a match. Luck out is the measure, plain beside it. With favour, a piece's luck is its value less the average over the odds it was dealt by, for each side in turn.
+- **Even pieces, 1,200 games:** the edge with no handicap. The older correction plays them too, to see whether it carries over from empty boards with search.
+- **Favour .25 and .75, 900 games each way:** aiming to win against a favoured rival, aiming to win while favoured, and aiming for Tetrises against a favoured rival. Copies aiming for Tetrises win exactly half without favour.
+- **Even match:** the favour to the rival at which aiming to win gets half, from a straight line in log odds through the shares at 0, .25 and .75.
+- **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.

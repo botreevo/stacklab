@@ -4,9 +4,9 @@ For each policy (0: the goal is lost, else k more are still wanted, or 1 once it
 hidden sums: does the game end with at least m more Tetrises than now? Outputs for more than the board can still give aren't fitted: they're 0.
 With TENMODEL the games of goal 10 were played by the separate ten player (TENPLAYER in src/goals.c) until ten was lost: its boards are ten more policies,
 11 to 20 for 1 to 10 more wanted, on that network's sums."""
-import numpy as np,sys,csv
+import numpy as np,sys,csv,os
 T=np.dtype([('game','<u4'),('left','u1'),('made','u1'),('goal','u1'),('over','u1'),('final','u1'),('open','u1'),('spare','u1',2),('h','<f4',64)])
-def load(d,parts):return np.concatenate([np.fromfile(f'{d}/{g}-{i}.h',T) for g in range(1,11) for i in parts])
+def load(d,parts):return np.concatenate([np.fromfile(f'{d}/{g}-{i}.h',T) for g in range(1,11) for i in parts if os.path.exists(f'{d}/{g}-{i}.h')])
 def policy(z,two=False):
     k=np.where(z['over']==1,0,np.maximum(1,z['goal'].astype(int)-z['made']))
     return np.where(two&(z['over']==0)&(z['goal']==10),10+k,k)

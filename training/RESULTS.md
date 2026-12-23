@@ -329,9 +329,40 @@ These games were used for nothing else. The players had the same deals, starting
 
 ## Playing to win, 130 lines
 
-**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. Both tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
+**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
+
+### A player for n or more Tetrises, finished
+
+**Two networks make n or more Tetrises more often than the ordinary player at every n, and the chances they state come true from the first piece to the last.** This is step 1 of the [live forecast](PLAN.md#what-counts-decided-by-andrew-23-december-sydney). It passed every check of a [finish line](PLAN.md) fixed beforehand, on deals that no network, fit or choice had seen. 100 pieces, even odds, the last piece a known I and the kinder ending. No search.
+
+| Goal, or more | Makes it | Ordinary player, same deals | Difference, points | It says, before the first piece | With 41 to 50 pieces left: says / happens | Furthest its mean claim is off in any ten pieces, points |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | **99.91%** | 99.58% | +0.33 ± 0.02 | 99.93% | 99.5% / 99.5% | −0.4 |
+| 2 | **99.82%** | 98.90% | +0.92 ± 0.02 | 99.82% | 99.6% / 99.6% | −0.1 |
+| 3 | **99.54%** | 97.86% | +1.68 ± 0.07 | 99.58% | 99.3% / 99.4% | −0.4 |
+| 4 | **98.5%** | 95.7% | +2.8 ± 0.10 | 98.4% | 98.3% / 98.5% | −0.2 |
+| 5 | **95.2%** | 91.2% | +4.0 ± 0.14 | 95.2% | 95.2% / 95.3% | −0.2 |
+| 6 | **86.9%** | 81.6% | +5.3 ± 0.20 | 86.5% | 87.1% / 87.4% | −0.4 |
+| 7 | **70.7%** | 64.0% | +6.7 ± 0.25 | 70.1% | 71.8% / 72.3% | −0.7 |
+| 8 | **45.4%** | 36.0% | +9.5 ± 0.26 | 45.3% | 48.9% / 49.1% | −0.3 |
+| 9 | **18.2%** | 8.4% | +9.7 ± 0.19 | 17.4% | 22.0% / 22.6% | −0.9 |
+| 10 | **0.550 ± 0.017%** | 1 game in 200,000 | | 0.54% | 0.95% / 0.96% | −0.1 |
+
+50,000 games a goal, 200,000 for goals 1, 2 and 10.
+
+- **Goals 1 to 9** are played by one network that goes for exactly the goal it's given: [`goals-known-evenly-48000-avg3000.bin`](models/hundred/goals-known-evenly-48000-avg3000.bin), whose errors are [counted evenly](#counting-errors-in-chances-evenly).
+- **Ten** is played by the [separate ten player](models/hundred/ten-18000-avg1000.bin) until ten is lost, then by the first network. Without the kinder ending it makes ten in 0.0446 ± 0.0005% of 400,000 games, by exact chance. [One network couldn't do both](#one-network-for-all-ten-goals-with-the-ten-player-as-a-teacher).
+- **The chances come from a second set of outputs,** [`goals-pair-chances.f32`](models/hundred/goals-pair-chances.f32), fitted to how other games ended. They're only read, and never choose a move. The networks' own claims are up to 2.1 points too high at goals 5 to 8. The ten player's own is for the plain ending, so it says 0.033%.
+- **They also give the chance of every final count while going for any goal.** The furthest off is 1.4 ± 0.5 points, over 1,000 comparisons.
+- **470 checks of the chances, no miss.** For each goal and every ten pieces, the mean claim had to be within 2 points, and within 3 in each tenth of the scale with 1,000 boards or more, with twice the error allowed on top. One band used that allowance: with 1 to 10 pieces left going for 6, claims of 50 to 60% came true 4.0 ± 1.5 points more often.
+- **What isn't checked:** in about the last ten pieces of a ten, the chance is known exactly from a table, for the plain ending only. The fitted outputs don't cover those boards.
+- After the goal is made the player goes for one more. Once it's lost, it goes for the most Tetrises that still have an even chance, or one. That second rule is ours, and open for Andrew. It changes the final counts and not the chance of the goal.
+
+Goals 5 to 9 gain the most: 9 or more comes 2.2 times as often. The network was picked from five on development games. It's one training; a [second seed](#counting-errors-in-chances-evenly) matched it at 24,000 updates.
+
+[Strength](results/goals-final-strength.csv), [chances](results/goals-final-chances.csv), [final counts](results/goals-final-counts.csv). [`src/goals.c`](src/goals.c) with `TENPLAYER`, [`tools/ending_head.py`](tools/ending_head.py), [`tools/goals_final.sh`](tools/goals_final.sh).
 
 ### Playing for n or more Tetrises, first round
 
@@ -643,7 +674,22 @@ The win shares have luck out too.
 - **Correcting a real bias didn't help either.** With search the player makes 24.4 Tetrises from empty and without it 22.2, and its forecasts are of play without search. Yet adding the difference looks worse, if anything.
 - So nothing here went to a fresh test, and the version confirmed above stands. [Every game](results/win/playing-to-win-refits.csv.gz).
 
-**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two and a quarter hours on four cores. The rival's forecast can stay as it is.
+### Playing to win with the new best network
+
+**It holds for the new best network too: aiming to win beats that player itself 52 to 48, in the same time per move. With search, on uneven starts, the correction trained for the network before does as well.** The network is `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. The rival is the same network, pruner and table aiming for Tetrises at price .00028, the best player at 340 pieces. [The plan](PLAN.md#playing-to-win-with-the-new-best-network-fixed-23-december-1405-utc-before-its-correction-was-trained-and-before-any-of-these-starts) was fixed first. 2,000 new uneven starts, played once from both sides, price .0028 to aim to win:
+
+| correction (C) trained on games of | games won, luck out (fixed as the measure) | games won, plain | ms a move, against its rival's | Tetrises, against its rival's |
+|---|---:|---:|---:|---:|
+| this network (the test) | **52.1 ± 0.5%** | 52.0 ± 0.5% | 2.42 v 2.47 | 11.46 v 11.79 |
+| the network before it (beside the test, deciding nothing) | 52.8 ± 0.5% | 52.9 ± 0.5% | 2.63 v 2.62 | 11.41 v 11.79 |
+
+- **The new correction is no better than the old one:** 0.7 ± 0.5 points behind it on the same starts, luck out, and 0.9 ± 0.6 plain. That's too little to call it worse. The old one also gained 1.7 ± 0.7 on 1,000 development starts against this rival.
+- **But the old correction doesn't carry over without search.** From empty boards, 6,000 games each on the same pieces against the same network aiming for Tetrises, neither searching: the new correction wins 52.5 ± 0.6% and the old one 48.7 ± 0.6%, worse than not aiming to win at all. The new one is 3.8 ± 0.8 points better. (Checked after the test, 16:16 UTC, plain shares. [Every game](results/win/playing-to-win-corrections-no-search.csv.gz).)
+- **So train a correction for each new network,** an hour and a quarter of the script below, unless it's only for play with search from uneven starts. Search may hide a poor correction, or empty boards may show it up. The [first handicap round](PLAN.md#handicapped-games-first-round-fixed-23-december-1620-utc-before-any-scored-game) has both corrections on empty boards with search.
+- **Not tested here:** empty boards. The gain there was +3.0 ± 0.6 [with the player before](#aiming-to-win-with-the-newest-best-players-search).
+- [Every game](results/win/playing-to-win-new-best-network.csv.gz). The new correction is `models/win/goal-tetris-leaffit-65.bin`.
+
+**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction should be trained](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive
 
@@ -1848,6 +1894,8 @@ Of the others, training for 7 alone gains 2.8 ± 0.6 points at 7, and for 6 to 8
 
 Both claim about 2 points too much at 5 and 6, and about 1.5 too little at 9. So that comes from the recipe, not from one training. Ten wasn't measured for the second seed. Both start from the first round's state, so what that round learnt is shared.
 
+**A separate training gets there too, but it isn't a clean repeat.** It shares nothing with the first seed: it starts from the ordinary player's second seed. Errors were counted evenly from its first update, not from update 12,000. Its second round also ran at twice the intended rate, .001 falling to .00002, because I set it wrong. At 24,000 updates it makes goals 5 to 9 in 94.8%, 86.3%, 69.5%, 44.9% and 17.3% of the same deals. That's 0.56 ± 0.21 points above the first seed at 24,000 in the mean, and 3.79 ± 0.22 above the second round's old weights. So the gain doesn't hang on one start. Whether the extra half point comes from the rate, the earlier even counting or the seed can't be told from this. The same second round at the right rate is running from this training's own 12,000 updates (started 15:56 UTC, 23 December).
+
 **In between is in between.** Two more trainings, from the same state for the same 12,000 updates, divide each error by p(1-p) to a power. Power 0 is even counting and 1 is the second round. Goals 5 to 9 are 10,000 games each on the same deals, and ten is 200,000 games by exact chance:
 
 | Power | 5 | 6 | 7 | 8 | 9 | Mean, against even counting | Makes ten | Its claim of ten at the first piece |
@@ -2225,6 +2273,7 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 - **The new pruner is better at its own job.** On the same boards from this network's own races, about 194,000 of them, it drops the best reply 4.4% of the time, against 5.0%. That didn't turn into Tetrises.
 - **It tops out less often,** by 1.7 ± 0.5 points, without making more Tetrises. The candidate's own pruner didn't do that, so it may be this one fit.
 - With the candidate's result above, that's two networks and two separate refits, neither with a gain. The borrowed pruner isn't what holds these networks at +0.07 to +0.09.
+- **So no more pruner refits for networks this close to Tetris-only 1:** they race with its pruner and table, `models/pruner/tetris-only-1-24000-avg3000-medium.net` and `models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt`. A network of another size, or trained for another goal, may still need its own.
 - Time a move was within about 1% over 128 races on block 60, not taking turns, so that's rough.
 
 [Every race](results/playouts/races-both-play15-own-pruner.csv.gz) · [pruner quality](results/playouts/both-play15-pruner-screen.csv)

@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 07:55. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 08:05. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -23,8 +23,8 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo9 | New copies at 13,342 weights make up to 21.7 Tetrises without search (was 21.2). Now their curve from 20 to 100 µs with search | **Item 35:** how kind a piece sequence is | about 09:00 |
 | Turbo10 | One network for every length fails its gate at 340 pieces, closed for now. Now a larger high-rate dial for 10,000 pieces | A pruner of its own for the dial there | time to be given |
 | Turbo11 | Two students taught by the four best networks, against two networks simply trained for longer; a student must win by 0.05 | The better one with search | about 10:45 |
-| Turbo12 | **Item 33:** a player that aims for n or more Tetrises in 100 pieces, for every n; writing the plan while it makes playout labels with Turbo2 | Hands its labels to Turbo1, then trains the first network | time to be given |
-| Turbo13 | Packaging luck for the playable prototype | **Item 34:** when to suggest a new game, then the forecast tuned to the player | about 10:00 |
+| Turbo12 | **Item 33:** training one network that aims for n or more Tetrises in 100 pieces, for every n | When to restart: pieces per n-or-better with no restarts, restarting when it is impossible, and the best rule (with Turbo13's `newgame.py`). Then training for restarts | network about 09:45, rates 10:00 to 10:45, restarts about 11:15 |
+| Turbo13 | Packaging luck and the live forecast for the playable prototype: one network with the player's level as an input | **Item 34:** players who are careful in some games and careless in others, whom every forecast so far gets wrong; restart cut-offs for rarer targets | about 10:00 |
 | Turbo14 | The dial at 115,670 weights passed: over twice the Tetrises a life at 40% and 35%. Now what the dial costs against a fixed rate, and putting it in the demo | Whether the gain is the well or the size | about 08:30 |
 | Turbo15 | Without the residual layer and survival output the recipe is level with search too (0.00 ± 0.04). Now without the column half of the network | Two smaller parts overnight | about 07:00 |
 

@@ -1916,7 +1916,15 @@ Of the others, training for 7 alone gains 2.8 ± 0.6 points at 7, and for 6 to 8
 
 Both claim about 2 points too much at 5 and 6, and about 1.5 too little at 9. So that comes from the recipe, not from one training. Ten wasn't measured for the second seed. Both start from the first round's state, so what that round learnt is shared.
 
-**A separate training gets there too, but it isn't a clean repeat.** It shares nothing with the first seed: it starts from the ordinary player's second seed. Errors were counted evenly from its first update, not from update 12,000. Its second round also ran at twice the intended rate, .001 falling to .00002, because I set it wrong. At 24,000 updates it makes goals 5 to 9 in 94.8%, 86.3%, 69.5%, 44.9% and 17.3% of the same deals. That's 0.56 ± 0.21 points above the first seed at 24,000 in the mean, and 3.79 ± 0.22 above the second round's old weights. So the gain doesn't hang on one start. Whether the extra half point comes from the rate, the earlier even counting or the seed can't be told from this. The same second round at the right rate is running from this training's own 12,000 updates (started 15:56 UTC, 23 December).
+**A training that shares nothing with the first gets there too.** It starts from the ordinary player's second seed and counts errors evenly from its first update, not from update 12,000. Goals 5 to 9 at 24,000 updates, on the same deals:
+
+| Training | 5 | 6 | 7 | 8 | 9 | Mean, against the first seed | Mean, against the old weights |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| First seed | 94.0% | 85.8% | 69.0% | 44.0% | 17.2% | | +3.24 ± 0.22 |
+| Separate training, same rates | 94.8% | 86.2% | 70.2% | 45.4% | 18.1% | +0.94 ± 0.22 | +4.17 ± 0.22 |
+| The same, second round at twice the rate | 94.8% | 86.3% | 69.5% | 44.9% | 17.3% | +0.56 ± 0.21 | +3.79 ± 0.22 |
+
+So the gain doesn't hang on one start. The separate training is about a point ahead, perhaps because it counted evenly for twice as long, but one training can't show that. Twice the rate in the second round was a mistake of mine, .001 where the first seed had .0005. It gains nothing: −0.38 ± 0.21 points against the right rate, from the same 12,000 updates. Neither was trained on to 48,000.
 
 **In between is in between.** Two more trainings, from the same state for the same 12,000 updates, divide each error by p(1-p) to a power. Power 0 is even counting and 1 is the second round. Goals 5 to 9 are 10,000 games each on the same deals, and ten is 200,000 games by exact chance:
 

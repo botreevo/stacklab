@@ -699,6 +699,26 @@ If a separate layer of outputs is needed for honest chances, as in step 1, it's 
 
 **Time,** on four cores once step 1 is finished: about 1 hour to build and test, 4 to 6 hours for three runs side by side of 48,000 updates (as many as step 1's two rounds, at .3 to .45 seconds each), and 2 hours of checks. So 7 to 9 hours if the first round passes, and about 6 more if it needs a second, as step 1 did. The unknown is whether 64 sums made for best play can also hold what matters to a weak player. The first hour of training shows that at t = .2 and .4, and a wider network, which step 1 is already testing, is the answer if they can't.
 
+## Perfect tens: is there anything left to teach? (fixed 23 December, 20:58 UTC, before any of its numbers)
+
+Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.
+
+**The measurement** ([`src/tenheadroom.c`](src/tenheadroom.c)):
+- **The player:** the 18,000-update network with a cheap search: 3 landings looked at one piece further, margin .5, up to 4 replies or .8 of the pruner's odds. That was Turbo6's pick for .1 ms. Its strength at ten hasn't been measured properly.
+- **Boards:** from 10,000 of its games, seeds 11,510,000 on, those with a chance the table doesn't have yet. Drawn within each ten pieces to come, with odds in proportion to the chance the player sees. So a board counts by how much of a ten rests on it.
+- **Landings:** the four best by the network, leaving out those that search puts under .4 of the best. Each is played on by the same player, with the same pieces for all four, to the table's exact chance. That's .2 / (the chance seen) times, at least 64, in two halves.
+- **The luck of the pieces is taken out:** at each piece, what it was worth more than the mean of the seven, as the player sees it. That's 0 on average whatever the player thinks. On 18 trial boards it took out most of the variance.
+- **What perfect choices would add** is the sum, over the moves of a game, of the best landing's true chance less the chosen one's, as a share of all tens. Two estimates: (1) the landing is picked by one half and scored by the other, the claims helping by as much as they do on other boards. It's a little low, since half the playouts don't pick perfectly. (2) From the size of the claims' errors with the playouts' noise taken out (one half times the other), the gain if every error were known.
+- Also: says against happens for each ten pieces to come, and the size of the errors in the gaps between landings.
+
+**What it can't see:** every landing is followed by today's player. If all choices got better, some boards would be worth more than they are now. And a landing outside the four isn't looked at.
+
+**Then:**
+- **It stops there unless perfect choices would add at least 20% more tens,** by the mean of the two estimates, and more than twice its error. At 340 pieces playouts gave about a quarter of what perfect choices would have. A quarter of 20% is 5%, about the least that a test of an hour or two can see.
+- **If it goes on,** labels are made the same way, late boards first, and the network is fitted to the differences between landings and to the level. How many, and the fit's settings, are written here before they're made. The test: deals 11,600,000 on, both networks with the same search at equal time a move, by exact chance, paired.
+
+**Time:** about 2 hours on three cores for the measurement. If it goes on, 4 to 6 more.
+
 ## Goals networks for a phone (plan, 23 December, 18:10 UTC; no training until step 2's design is settled)
 
 Asked by the coordinator. The app needs step 1's player, and step 2's at every skill. How much of both fits in 13,000 or 4,000 weights? Turbo12.

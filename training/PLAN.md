@@ -344,6 +344,7 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Judge, through the search:** [`tools/playfit.py`](tools/playfit.py), the error variance of the search's gaps against 64 playouts of 10 pieces. **The final test is once, on `te.txt`,** which Turbo3 has used once and nothing here was chosen on.
 - **The ceiling, measured first on `v.txt`:** with every label learned perfectly the error variance falls by 51 ± 5% (53 ± 5% with three replies), and the changed choices are worth +2.5 ± 0.6 points a position.
 - **The pass mark is set after Turbo3's network is raced, and before any bulk label.** 15% stands if that race shows a gain. If it shows nothing clear, nothing is labelled until the coordinator decides, because the measure is in doubt.
+- **The mark is 15%, set at 06:21 UTC before any bulk label.** Turbo3's network, with a 10% cut, leads by 0.090 ± 0.018 Tetrises with search, luck out, so the measure does turn into Tetrises. The fall must also be more than two standard errors above 0, and the changed choices mustn't lose.
 - **If it passes,** two fits with other seeds are raced with search against the network itself, luck out.
 
 ## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:30 UTC, before any scored race)

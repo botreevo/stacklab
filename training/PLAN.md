@@ -432,6 +432,13 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 - **Stop** if it's below the 52,800 set, which had less.
 - **In between, no larger shape is trained without a new decision.**
 
+**Approved by the coordinator, 22:29 UTC, step 1 only. Build and prices fixed at 23:10 UTC, before any of its races:**
+
+- **Build:** the faster one for both sides, `-DFAST=1 -DSWIFT=1 -DMEMO=18 -mprefer-vector-width=512`. It plays the same games as without `SWIFT` at every shape tried, and repeats eight of the best player's stored races.
+- **It changes the costs a little.** Of the best player's time a move at its price: 32,809 takes 0.56 ± 0.01, 92,497 takes 0.73 ± 0.01, 24/40/144 takes 0.93 ± 0.01 and 24/48/160 takes 1.11 ± 0.02. So the equal-time shape is now between the last two, nearer 24/40/144, and step 2 would need its shape set again.
+- **Price of the 32,809 sets: .00005,** where the 52,800 set takes 0.995 ± 0.017 of the best player's time and the 79,200 set 1.003 ± 0.017.
+- **The 92,497's price** is set the same way, within 5% by timing alone, before any of its scores.
+
 **Step 2, only if step 1 says go: 24 / 48 / 160, two seeds to 52,800 updates,** 31 core-hours, about 16 hours by the clock. Four seeds would take 62 core-hours in the same 16 hours on four cores.
 
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)

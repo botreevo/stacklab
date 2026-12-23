@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 09:10. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 09:35. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -16,7 +16,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo1 | Playing to win on top of the new record search: fresh starts, then a direct match against the new record player | To be decided on the result | about 11:00 |
 | Turbo2 | Labels to test whether a second round of playouts, from the improved network's own play, gains again. Goes on only if Turbo3's network wins its races | Labels for eight times, or the second round proper | four fits can start 10:05, test set 11:00 |
 | Turbo3 | Taught by low-noise playouts, four times the labels: cuts error by 16.0 ± 1.9% and 16.6 ± 2.0% (two seeds) on fresh positions. Racing now | Starting from Turbo8's network: search values remade, then all the playout labels there are | races about 09:45 |
-| Turbo6 | Confirming on fresh races that the best 13,342-weight network beats the record network up to about 60 µs a move. The survivors' billion pieces are done: 42 and 53 million pieces a life | Turbo3's network at 1,000 pieces, if it wins | about 10:00 |
+| Turbo6 | Confirmed on fresh races: the best 13,342-weight network beats the record network by 0.16 to 0.20 Tetrises at 31 to 51 µs a move. Getting ready for Turbo3's network at 1,000 pieces | Playout labels, if Turbo3's network doesn't win | about 11:00 |
 | Turbo4 | The simple recipe at full length paid for Tetrises, four seeds at a constant rate, against the networks paid for NES score | Back to the 340 record | about 11:00 |
 | Turbo5 | The endless dial at 287,170 weights is no better than the 115,670 one (1.07 times the Tetrises a life, asked for 1.5), so that size is closed. Now two pieces ahead on risky boards for both 115,670 dials, at 40% and 35% | Direct play of the best setting, if it's clearly ahead | first result about 11:30 |
 | Turbo8 | The network taught the search's own values passes: 15.3 ± 1.9% of the error on its one test. Two more seeds, then races at equal evaluations | One fit on both sets of labels at once. The better of this and Turbo3's becomes the 340 record candidate, and Turbo8 makes its pruner | seeds 09:30, then time to be given |

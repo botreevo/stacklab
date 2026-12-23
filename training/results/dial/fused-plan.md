@@ -34,5 +34,6 @@ Two seeds are a first look. If B passes or comes close, two more seeds follow.
 
 - **B fails** parts 1 and 2 of its pass mark at every length, in both seeds. It gets no more seeds. The clock didn't just fail to help: the network plays worse with it than the dial does without.
 - **B also loses before its clock starts.** At 10,000 pieces it is 64 Tetrises behind C, and the clock runs only for the last 500, which hold about 30. So sharing the network with the clock made its ordinary play worse too.
+- **B's clock was trained on the wrong boards, so this isn't fair evidence against a clock and a dial sharing a network.** Found on 23 December by reading the code. A race network's training starts every race from an empty board. B's clock boards went on from whatever board the last race ended with, often tall, and had the random bad landings that teach survival. B was then tested on races from empty. How much of its loss comes from that isn't known.
 - **C, meant as the control, is the useful one.** More training alone brought it level with the record network at 340 pieces and ahead at 1,000. That network was the record when this was planned and isn't now: C hasn't met [today's](../../RESULTS.md#best-player-at-340-pieces-confirmed) here.
 - Endless play (part 3) is still running.

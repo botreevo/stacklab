@@ -160,6 +160,9 @@ static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *
  }
 }
 static double pointsError,riskError,reward;
+#if CLOCKED
+static Net *held;static Table heldTable; // HOLD=1: a clock board's target is what this network, the one begun from, makes of it
+#endif
 static void (*dealerRisks)(const uint16_t*,double*); // set when a judge deals
 static void openDealer(unsigned seed){
  if(!getenv("TILT"))return;
@@ -244,6 +247,7 @@ static void collectBoth(void){
 #if BUDGETS
    lesson[i].skip=1;
 #endif
+   if(held){Cache c;sum=7*forward(&b,held,&heldTable,&c);}
    buf[i].b=b;buf[i].weight=1;buf[i].y=sum/7;buf[i].alive=0;heightSum+=maxHeight(&b);
    int piece=nextPiece(&stream[j]);live[j]=follow(b,to[piece],piece,j,0);continue;
   }

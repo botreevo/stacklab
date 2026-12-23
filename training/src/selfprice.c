@@ -142,7 +142,15 @@ static void begin(const char *from){
   for(int j=0;j<Last;j++)s.net.win[j]=s.net.out[j];
   memset(s.net.out,0,sizeof s.net.out);s.net.win[Last]=bias;
  }else if(!strcmp(from,"scratch"))s.net.win[Last]=START;
- else assert(!strncmp(from,"both:",5)||!strncmp(from,"dial:",5)||!strncmp(from,"race",4)||!strncmp(from,"redial:",7));
+ else assert(!strncmp(from,"both:",5)||!strncmp(from,"dial:",5)||!strncmp(from,"race",4)||!strncmp(from,"redial:",7)||!strncmp(from,"clocked:",8));
+ if(!strncmp(from,"clocked:",8)){ // clocked:MODEL, a race network paid for Tetrises. On the clock it plays as before, off it as with a full clock
+#if CLOCKED && RACING && SPATIAL
+  memcpy(s.net.dense[Spatial+16],s.net.dense[Spatial],16*sizeof s.net.dense[0]);memset(s.net.dense[Spatial],0,16*sizeof s.net.dense[0]);
+  memset(s.net.win,0,sizeof s.net.win);s.net.win[Last]=START;
+#else
+  assert(!"build with CLOCKED and RACING");
+#endif
+ }
  if(!strncmp(from,"race",4)){ // raceN:MODEL, a points network with N pieces on its clock, held at N - 1. Its risk begins at START.
 #if SPATIAL
   int n=atoi(from+4);assert(n>1);float left[16],now[16],all[D]={0};clockAt(n-1,n,left);clockInputs(1,now);
@@ -182,6 +190,9 @@ static void begin(const char *from){
 #endif
  }
  s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
+#if CLOCKED
+ if(getenv("HOLD")&&atoi(getenv("HOLD"))){static Net first;first=s.net;held=&first;}
+#endif
 }
 // As keepState in live.c, with the measurements and the price as well.
 static void keep(const char *name,Progress p){
@@ -205,12 +216,18 @@ int main(int argc,char **argv){
  for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);FILE *f=fopen(resume,"rb"),*log;
  if(f){
+#if CLOCKED
+  if(getenv("HOLD")&&atoi(getenv("HOLD")))begin(argv[7]); // for the network held to. The rest is read over it
+#endif
   assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&regions,sizeof regions,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
   begin(argv[7]);log=fopen(name,"w");assert(log);
   fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises\n");
  }
+#if CLOCKED
+ if(held)build(held,&heldTable);
+#endif
 #if DIAL
  assert(!adapt&&!trace&&!risky);
  if(!p.update){dialLuck.state=seed^0x7a3c91e5u;for(int j=0;j<Streams;j++)live[j].horizon=firstSetting(j);}

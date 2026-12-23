@@ -95,6 +95,8 @@ test: all
 	$(BUILD)/test-dial models/tetris-rc-mean-bank16-500000-1.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DDIAL=64 -DTETRIS_ONLY=1 -DCLOCKED=500 -DREBORN=1 -DDISCOUNT=.997 '-DDIAL_LOW=1200*3.' '-DDIAL_HIGH=1200*6e4' tests/clock.c -lm -o $(BUILD)/test-clock
 	$(BUILD)/test-clock models/tetris-rc-high-dial-1.bin
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DDIAL=64 -DTETRIS_ONLY=1 -DCLOCKED=340 -DRACING=1 -DREBORN=1 -DDISCOUNT=.997 '-DDIAL_LOW=1200*3.' '-DDIAL_HIGH=1200*6e4' tests/clocked.c -lm -o $(BUILD)/test-clocked
+	$(BUILD)/test-clocked models/taught/tetris-only-1-24000-avg3000.bin
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLUMNS -DWIDTH=16 -DSLIDING=0 -DSPATIAL=0 -DCOLUMNS=4 tests/gradient.c -lm -o $(BUILD)/test-columns
 	$(BUILD)/test-columns
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLUMNS -DWIDTH=16 -DSLIDING=0 -DSPATIAL=0 -DCOLUMNS=4 tests/columns.c -lm -o $(BUILD)/test-inputs

@@ -188,6 +188,17 @@ static Board follow(Board b,Board a,int piece,int j,double target){
   if(target<bankSafe||p->age>=bankLive)return withdraw(p);
   a.score=a.linesCleared=a.tetrises=0;return a;
  }
+#if CLOCKED && RACING
+ if(onClock(j)){ // the next race starts empty, or from another stream's ordinary board, as a longer race's last pieces do
+  deaths+=a.finished;
+  if(a.finished||b.horizon==DIAL+2){
+   if(uniform(&dialLuck)<.5)a=(Board){0};
+   else{int donor;do donor=bankStreams+(int)(uniform(&donors)*(Streams-bankStreams));while(onClock(donor));a=live[donor];}
+   a.horizon=DIAL+1+CLOCKED;
+  }else a.horizon=b.horizon-1;
+  a.score=a.linesCleared=a.tetrises=0;return a;
+ }
+#endif
  if(!spoil[j]&&uniform(&chance)*SPELL<1)spoil[j]=1+(int)(uniform(&chance)*SPOIL);
  if(spoil[j]){
   spoil[j]--;spoiled++;

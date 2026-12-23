@@ -2061,6 +2061,25 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Every race](results/confirmation-1000.csv) · [Development races, more players](results/length-frontier.csv) · [Times](results/timing/lengths.csv)
 
+## The dials trained longer
+
+**11,700 more updates made both dials better, but they don't beat the best network at 1,000 pieces.** `models/tetris-rc-longer-dial-{1,2}.bin` are the two high dials after that training, with the settings unchanged ([plan, and results without search](results/dial/fused-plan.md)). All races here are on development blocks.
+
+| 1,000 pieces, better search, 1,024 paired races, blocks 0–3 | Tetrises less luck | less Tetris-only 1, less luck | plain |
+|---|---:|---:|---:|
+| Longer-trained dial 1 | 70.60 ± .09 | **−0.99 ± .16** | −0.52 ± .36 |
+| Longer-trained dial 2 | 70.47 ± .09 | **−1.11 ± .15** | −0.30 ± .34 |
+| [Tetris-only 1](models/taught/tetris-only-1-24000-avg3000.bin) | 71.59 ± .14 | | |
+
+Both seeds stopped there, as [planned](PLAN.md#the-longer-trained-dials-at-1000-pieces-fixed-23-december-0619-utc-before-any-scored-race). Time a move was only roughly equal. Dial 1 topped out in 7% of races and Tetris-only 1 in 18%.
+
+| 10,000 pieces, best 3 landings searched every move, 160 paired races, block 3 | Tetrises less luck | less the dial it came from, less luck | plain |
+|---|---:|---:|---:|
+| Longer-trained dial 1 | 660.7 ± 1.3 | +3.5 ± 1.9 | −0.6 ± 7.8 |
+| Longer-trained dial 2 | 656.9 ± 1.8 | +6.2 ± 2.4 | +10.3 ± 6.9 |
+
+**The pruner is wrong for the dials in long races.** Adaptive search two pieces ahead with `PRUNE=99,.8` made 35.1 ± 2.5 fewer Tetrises over 10,000 pieces than searching the best 3 landings one piece ahead, for about equal time (dial 1 before the extra training, 160 races, luck out). The pruner was trained on another player's choices. A test of wider settings isn't finished.
+
 ## The dial with search, confirmed at 10,000 pieces
 
 **The dial with search is the best player over 10,000 pieces, at equal time a move.** It makes 658.6 ± 3.0 Tetrises a race, 19.6 ± 2.4 more than the [player confirmed before](#10000-pieces-confirmed) given the same time, with luck taken out. It scores 70.98 ± 0.32% of the maximum. The players, the judge and the rule for reading the result were [fixed beforehand](PLAN.md#the-dial-with-search-at-10000-pieces-fixed-23-december-0115-utc-before-any-race), then each was played once: 512 races from empty, blocks 136–137, the same pieces for all.

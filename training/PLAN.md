@@ -393,6 +393,8 @@ The [four rows-only networks](RECIPE.md#rows-only-at-full-length) gained 0.097 Â
 
 ## Rows only: a finish at a falling rate (fixed 23 December, 21:50 UTC, before training)
 
+**Done, 23:00 UTC: no gain,** +0.000 Â± 0.018 with search, luck out. It doesn't join the recipe ([results](RECIPE.md#a-finish-at-a-falling-rate-gains-nothing)).
+
 The four rows-only networks trained at .0005 throughout, and [the last stretches added little](RECIPE.md#where-rows-only-tops-out). Is that the rate's ceiling? Requested by the coordinator.
 
 - **Training:** from the saved states at 105,600, 12,000 more updates, to 117,600. The rate falls in a straight line from .0005 to .000015 (`-DDECAY=12000`, the trainer's own finish, which ends at 3%). Everything else is unchanged, and the network scored is still the 1,000-update average. Nothing else is tried, whatever it gives.

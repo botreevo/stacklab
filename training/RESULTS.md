@@ -3172,6 +3172,17 @@ At equal time, between settings on the logarithm of time:
 
 [Summary](results/size/copies-search.csv), [every race with its luck](results/size/copies-search-races.csv.gz), [every timing](results/size/copies-search-timing.csv), drawn by [`tools/speed_chart.py`](tools/speed_chart.py).
 
+### Second generation at 13,342 weights: does a better network to copy carry through?
+
+**Rule, written at 05:30 UTC on 23 December, before any of these networks existed.** The first copies imitate the 54,000-update network (21.8 Tetrises without search) and reach 21.2. Two better networks are now copied: [taught seed 1](models/taught/five-pair-1-24000-avg3000.bin), paid for NES score, and [Tetris-only 1](models/taught/tetris-only-1-24000-avg3000.bin), trained on from it for Tetrises only.
+
+- **Making them:** four copies of each, 80,000 steps on 1.28 million decisions as before. Tetris-only 1's copies count only Tetrises from the start. The four are raced on blocks 6000–6015, used for nothing else, and the best two of each play themselves for 20,000 updates at .0001, paid for Tetrises only, with an average over 1,000 updates.
+- **Measure:** Tetrises without search, blocks 0–31, luck taken out by taught seed 1. The first generation is measured the same way.
+- **A better network carries through** if its two copies average at least 0.15 more than the first two, and each beats both of them.
+- **One network is better to copy than the other** if its pair averages at least 0.10 more, and each of its two beats both of the others. Otherwise they aren't told apart.
+- **Choosing two of four favours the new ones,** because the first two were the only two made. So all eight are also compared before self-play with the first two, unchosen.
+- **After that:** the equal-time curve from 20 to 100 µs a move for the copy with the most Tetrises, against the better of the two large networks at each time.
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)

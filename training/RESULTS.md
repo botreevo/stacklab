@@ -1943,7 +1943,9 @@ The higher the power, the more ten and the less of 5 to 9. No power tried gets b
 | 8 or more | 35.8% | 44.0% | **46.4%** | +10.6 ± 0.6 | 47.5% |
 | 9 or more | 7.9% | 17.2% | **17.7%** | +9.7 ± 0.4 | 18.2% |
 
-The chances it states are up to 2.7 points too high, a bit more so than at 24,000. More training did nothing for ten: 0.0054% ± 0.0003, with a claim of 0.40%.
+**The second seed is as good at 48,000 updates too:** 95.2, 86.7, 70.2, 44.9 and 18.3% at 5 to 9, or 0.16 ± 0.21 points less in the mean than the first. The one gap above 1.4 standard errors is at 8, 1.4 ± 0.6 points less. Its claims are too high by as much, up to 2.6 points. Network: [`goals-known-evenly-2-48000-avg3000.bin`](models/hundred/goals-known-evenly-2-48000-avg3000.bin).
+
+The chances the first one states are up to 2.7 points too high, a bit more so than at 24,000. More training did nothing for ten: 0.0054% ± 0.0003, with a claim of 0.40%.
 
 Turbo12 finds the same lead over the ordinary player for the first seed on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
 
@@ -2343,6 +2345,25 @@ Wherever two networks choose differently in the new one's races, both landings a
 **Weak points.** The method has a bias of its own: the first fit's gain plus four times' gain over it should equal four times' gain over Tetris-only 1, and it's 0.033 ± 0.011 too much. The old network plays on and values the end, so gains only the new one can see are missed, and all three gains over Tetris-only 1 are below the races'. The share and cost of bad changes, and the 10 against 30 comparison, were worked out after seeing the main result, and take the true gains as normally spread. One network of each kind.
 
 [Every split](results/changed-choices.csv) · [bad changes](results/changed-choices-worse.csv) · made by [`changes.sh`](tools/changes.sh), [`changes.py`](tools/changes.py) and [`changesworse.py`](tools/changesworse.py)
+
+### Repeating the step from the best player: no gain
+
+**Teaching the best player from its own playouts made it no better: all six networks come out below it, by 0.01 to 0.04 Tetrises a race.** None of the three kinds of label passes the [rule](PLAN.md#does-repeating-the-step-from-the-new-network-gain-again-a-first-look-fixed-23-december-1243-utc-before-any-of-its-labels), at least +0.02 and more than 2.5 standard errors, so a full set of labels won't be made and the idea is closed at this size.
+
+The best player's network, C, made new labels from its own races, with equal computing time for each kind. Each fit started from C, two seeds a kind. Wherever a fit's choice differs from C's in the fit's own 1,500 races (seed 46001), both landings are played on 16 times by C, luck out.
+
+| Labels | Positions | Moves changed, a race | Gain over C after 10 pieces | **After 30 pieces** | Seeds 1 and 2, after 30 |
+|---|---:|---:|---:|---:|---:|
+| As before: a rival within 75 points, every fourth move | 106,826 | 7.9 | −0.014 ± 0.005 | **−0.010 ± 0.007** | −0.006, −0.014 |
+| Close: a rival within 20 points, every move | 86,116 | 7.9 | −0.020 ± 0.005 | **−0.011 ± 0.008** | −0.009, −0.013 |
+| Disagreement: other good networks choose another landing | 31,829 | 11.4 | −0.056 ± 0.005 | **−0.043 ± 0.008** | −0.042, −0.043 |
+
+- **The first two are level with C or slightly behind,** and with each other (0.001 ± 0.010). The guesses beforehand were +0.02 and +0.03.
+- **Disagreement labels do harm.** They're behind the other two by three standard errors, and both seeds agree. Why isn't known. Two suspects, neither tested: labels noisier than the gaps they should teach, on few positions that each fit went over about 11 times, and choices spoiled where there were no labels.
+- **About as many labels as here gave Tetris-only 1 +0.070 ± 0.008 on [this kind of test](#where-less-error-goes-move-by-move).** So the gain was there to take once. Together with [four times the labels](#four-times-the-labels), it looks as if this network has learned most of what 10-piece playouts can teach it.
+- **What this doesn't show.** C had 781,118 positions and each fit only a fraction of that, without the old ones mixed in, so a fit may have lost some of what C had learned. A full set, or old and new labels together, wasn't tried. C also plays on and values the end, so the test leans towards C, and a gain that only the fit can see is missed. The small minus of the first two may be partly that.
+
+[Every race](results/again-changes.csv.gz) · made by [`again_labels.sh`](tools/again_labels.sh), [`disagree_labels.sh`](tools/disagree_labels.sh), [`again_fit.sh`](tools/again_fit.sh) and [`again_test.sh`](tools/again_test.sh), read once by [`again_read.py`](tools/again_read.py)
 
 ### Teaching the choice, not the gap: no better
 
@@ -2778,6 +2799,27 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - The [longer-trained dials](PLAN.md#the-longer-trained-dials-at-1000-pieces-fixed-23-december-0630-utc-before-any-scored-race) were about one Tetris behind it on 1,024 development races, so they weren't entered.
 
 [Every race and its luck](results/confirmation-1000-tetris-only)
+
+### Pricing a death by the pieces still left
+
+**Adding the pieces after the plan to a death's price makes fewer Tetrises, at every size tried.** The networks plan 340 pieces, so a death with 900 left is underpriced. `LATER_WORTH` adds that many points for each piece after the plan, times the network's own chance of surviving the plan. The full worth would be about 88.
+
+2,048 races of 1,000 pieces, blocks 0–7, the same pieces for all, the [better search](#better-search-with-the-same-network) at .00037 ([plan](PLAN.md#a-better-1000-piece-player-and-what-a-death-costs-beyond-the-plan-fixed-23-december-1411-utc-before-any-scored-race)). The network is the [340-piece record's](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin).
+
+| `LATER_WORTH` | Tetrises, luck out | Less none, luck out | Less none, plain | Tetris rate | NES score, % of max | Topped out | Died with over 340 left |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 71.88 ± 0.09 | | | 74.8% | 75.67 | 20.5% | 2.7% |
+| 9 | 71.73 ± 0.09 | −0.15 ± 0.13 | −0.32 ± 0.27 | 74.5% | 75.39 | 21.7% | 2.7% |
+| 22 | 70.10 ± 0.12 | **−1.77 ± 0.15** | −2.03 ± 0.28 | 72.5% | 73.96 | 20.6% | 2.2% |
+| 44 | 47.64 ± 0.39 | **−24.24 ± 0.40** | −24.23 ± 0.48 | 53.0% | 54.06 | 26.6% | 9.5% |
+
+- **It barely buys any safety.** At 22, early deaths fall by 0.6 ± 0.5 points, and races that survive make 2.1 fewer Tetrises. At 44 it dies early more than three times as often.
+- **The likely reason is the survival output, not the idea.** It learnt from play without search, which dies far more often, and later teaching changed the layers under it without training it. I haven't tested that. A survival output taught from searched play would be the way to try again.
+- **What there is to win stays about a Tetris a race:** early deaths cost 1.1 to 1.4.
+- Average luck was −21, −175, −277 and −13 points a race, each ± about 180. At 22, the extra term also changed evaluations a move from 828 to 770.
+- [`both-play15`](models/leaves/tetris-only-1-both-play15.bin), raced beside these without the term, made 71.77 ± 0.09 with luck out: −0.10 ± 0.12 against the 340-piece record's network. It tops out less, 16.3% against 20.5%. So the 340-piece record's network goes on to step 2, against the 1,000-piece record on fresh blocks.
+
+[Every race and its luck](results/longer-1000/races-step1.csv.gz)
 
 ### Teaching from playouts helps at 1,000 pieces too
 

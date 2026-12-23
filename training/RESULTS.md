@@ -1538,6 +1538,29 @@ All with search, on the replay seed used for the dials above. Quick estimates, 9
 - **It stayed in the middle after normal scoring came back,** through 11,700 updates, but moves between columns 5 and 6: about half of its Tetrises are in the same column as the one before. Column 10 has under 1%. Wells are from 300,000 pieces without search.
 - Rates come from each network's table ([1](results/dial/rate-table-middle-1.csv), [2](results/dial/rate-table-middle-2.csv)). On fresh pieces every target from 20% to 40% came within 0.4 points ([1](results/dial/rate-check-middle-1.csv), [2](results/dial/rate-check-middle-2.csv)).
 
+#### More search for the 115,670-weight dial
+
+**Searching more boards makes about 1.75 times the Tetrises a life at a 40% Tetris rate (1.57 and 1.94 on the two seeds), for 43% more time a move.** These are replay estimates. Whether the time is better spent this way than on the usual search with a lower threshold isn't known yet. Direct play is running, with its rule below.
+
+| Search, at the 40% setting | Seed 1 | Seed 2 | Times the usual | µs a move |
+|---|---:|---:|---:|---:|
+| Best 3, one ahead, above log risk -10 (the usual) | 2.79M (2.19–3.56M) | 3.09M (2.44–3.91M) | 1 | 55 |
+| Best 3, two ahead with 3 replies, above -10 | 4.84M (3.6–6.4M) | not finished | 1.73 | 73 |
+| **Best 6, one ahead, above -13** | **5.42M (4.21–6.97M)** | **4.86M (3.81–6.19M)** | **1.94, 1.57** | **79** |
+
+Same dial networks, same prices and same replay seed (47) as above; both seeds together give 1.75 (1.4–2.2). [Data](results/tetris-larger-dial-search.csv). Times are one core with the others idle, seed 1, 2M pieces ([data](results/tetris-larger-dial-search-times.csv)). On a busy machine every search looked about as fast as the others, which was wrong.
+
+- **The Tetris rate holds:** 40.0% with the usual search, 40.1% with the wider one, on the same 2M pieces.
+- **The threshold costs the time, not the number of landings.** Above -10, best 6 takes no longer than best 3 (56 µs), and hardly longer than no search (55).
+- **Two ahead is dropped.** It matches the wider search on seed 1 and is much slower to replay. Two ahead on top of the wider search takes 127 µs.
+
+Direct play, rule set on 23 December before any of it ran:
+
+- **Two searches at about equal time:** best 6 above -13 (79 µs) and best 3 above -13.6 (about 77, between 74 measured at -13.5 and 93 at -14). 250M pieces on each dial seed, so 500M a search, on the same streams: 9801–9850 for seed 1, 9851–9900 for seed 2. The second search also gets the replay estimates above.
+- **Direct play can't settle this alone.** It should see about 4 deaths against 7 if the gain is 1.75, and with no gain at all it would show 1.5 or more about a quarter of the time. So the verdict combines the ratio of deaths a piece in direct play (adding half a death to each) with the ratio from the replays, weighted by their errors.
+- **Confirmed at equal time** if the combined ratio is at least 1.5, its 95% interval is above 1, and direct play alone is above 1. **No useful gain** if it is under 1.2. Anything else is a smaller or unsettled lead, and is reported as that.
+- **The figure to beat is 3.42M Tetrises a life at 41%** (6 deaths), from the network trained at one price. Deaths and pieces are given for each search and seed.
+
 #### A dial at 287,170 weights
 
 **More weights stop paying here: the 287,170-weight dial makes about as many Tetrises a life as the 115,670-weight one, for more than twice the time a move.** It fails the rule below, so there is no second seed.

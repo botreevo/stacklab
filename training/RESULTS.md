@@ -1494,6 +1494,34 @@ The [confirmed player](#a-new-record-in-tetrises) played 560 races. At 1,541 pos
 
 [Every rival](results/endings-340.csv), [`src/headroom.c`](src/headroom.c) with `LAST=30 STEP=10 DEEP`, [`tools/endings.py`](tools/endings.py), [`tools/headroom_limits.py`](tools/headroom_limits.py) for the earlier study.
 
+### Where the rest of the headroom is
+
+**In decisions about holes. When a landing being compared would make a new hole, or the board already has two or more, better choices win about five times as much a decision. Those are 27% of the close decisions and hold 65 ± 4% of the gain.** Nothing else we split by comes near.
+
+These are the [playout labels](#teaching-the-network-what-happens-3-to-30-pieces-later): 126,400 positions with a rival within 0.06 Tetrises, by Tetris-only 1 looking two ahead, 6 playouts of 10 pieces a landing. A landing is chosen by half of the playouts and scored by the other half. That finds only part of what perfect choices would, so compare the kinds, not the sizes.
+
+| Kind of decision | Of close decisions | Of the gain | Points each |
+|---|---:|---:|---:|
+| **New hole on offer, or two or more now** | 27% | **65 ± 4%** | **3.8 ± 0.4** |
+| new hole on offer, two or more now | 3% | 20 ± 3% | 10.6 ± 2.0 |
+| no new hole on offer, two or more now | 6% | 16 ± 3% | 4.2 ± 0.9 |
+| new hole on offer, none or one now | 18% | 30 ± 3% | 2.7 ± 0.4 |
+| **Neither** | 73% | 35 ± 4% | 0.8 ± 0.1 |
+| Burn or not | 14% | 20 ± 3% | 2.1 ± 0.4 |
+| 13 rows high or more | 13% | 17 ± 4% | 2.1 ± 0.6 |
+| the same without the holes above | 7% | −1 ± 2% | −0.2 ± 0.3 |
+| 10 or more pieces since the last I | 18% | about 10% | about 0.8 |
+| Four or more rows ready for an I | 53% | 44 ± 4% | 1.3 ± 0.2 |
+| Last 60 pieces | 19% | 21 ± 3% | 1.7 ± 0.3 |
+
+- **Tall boards, burns and droughts aren't where it is.** Tall boards matter only when there are holes. Waiting long for an I has less than its share.
+- **A player that searches fully shows the same.** In the [earlier study's](#how-much-is-left-to-gain-at-340-pieces) 1,795 positions, looking up to three ahead with 192 playouts a landing, the holes rule covers 20% of all moves. It holds about 55% of the estimated gain after 10 pieces and 46% after 30.
+- **After 3 pieces it's 62 ± 2%,** so this isn't only noise from longer playouts.
+- **How the rule was found:** eight splits on the earlier study first, then these labels, where the two about holes stood out and were joined. So 65% may be a little flattered.
+- **For more labels:** `THIN=3` makes [`src/headroom.c`](src/headroom.c) play on only a third of the other positions. That should find about 1.5 times the gain per labelled position. It says nothing yet about whether a network learns more from them. [Training more on difficult positions](#training-more-on-difficult-positions) didn't help, though it meant other positions and another kind of training.
+
+[Every split, after 3 and 10 pieces](results/headroom-kinds.csv), [`tools/headroom_kinds.py`](tools/headroom_kinds.py).
+
 ## Fitting to frozen sets of decisions, pilot
 
 **A frozen set works, and it can be reused about eight times without a visible loss. The student's own boards aren't needed in it.** Today's shape (16/24/16/64) fitted to the average of the student and the generator, 20,000 steps of 64 decisions, two seeds. Greedy, 340 pieces, 2,048 paired races on blocks 0–7. Points are means over both seeds.

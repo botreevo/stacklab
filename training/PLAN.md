@@ -196,7 +196,7 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Fixed at 08:54 UTC, before the races:** the error variance falls by 16.0 ± 1.9% and 16.6 ± 2.0% on 3,418 fresh test positions. Both networks (`models/playouts/tetris-only-1-searchfit-440k-{1,2}.bin`) race at price .00026: 947 and 949 network evaluations a move against 961 for Tetris-only 1 at .0002, over 128 races on block 60.
 - **Result:** the mean lead is +0.074 ± 0.016 Tetrises, luck out, both seeds alike. That's in the expected range but under the 0.09 a second round needed ([results](RESULTS.md#four-times-the-labels)).
 
-## Why doesn't less error make more Tetrises? (fixed 23 December, 09:55 UTC, before any of its positions)
+## Why doesn't less error make more Tetrises? (fixed 23 December, 09:44 UTC, before any of its positions)
 
 Labels from playouts cut the search's error on test positions by 10%, and four times as many by 16%. The races don't follow: +0.090 ± 0.018 Tetrises for the first network, +0.074 ± 0.016 for the second two. Where does it go, and what would pay better?
 

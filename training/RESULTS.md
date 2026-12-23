@@ -4419,6 +4419,28 @@ Eight or more came up in 0.09% of games, too few to say.
 
 Rules were found on half of the games and scored on the other half. [Every rule](results/luck/newgame.csv), [the cut-off at every piece](results/luck/newgame-cutoffs.csv). [`tools/newgame.py`](tools/newgame.py) takes any player's chances and goal.
 
+#### Games set aside and resumed
+
+**The rule for restarting still holds, and resuming hardly moves a steady player's level. But quitting makes the level far too high for someone who plays carelessly in some games and quits those, by up to 2.5 Tetrises. Resuming isn't the cause, and I haven't found a fix.** The game lets players pick up abandoned games again, so two things were checked, with the players and games above, all quitting by the rule.
+
+- **Restarting:** the rule sets aside 44% of games that the best rule would have gone on with (the average over 57 pairs of player and goal, 78% at most). They're toss-ups: going back to all of them leaves the pieces played for each hit unchanged, 0.9% over the best on average and 7.1% at worst. So a game set aside is never worth going back to by itself. If the goal goes up by one, under 1.5% of those set aside become worth it.
+- **Level, steady players:** 100 games, 58 to 95% of them quit, the most promising third of those then finished. The level moves by −0.01 to +0.13 against leaving them, towards the truth. With all left, it's between 0.27 too low and 0.09 too high.
+- **If the third that would end best were finished,** which nobody can know, it would be 0.3 to 0.7 higher.
+- **Level, players of two moods:** half their games at one level and half at another, quitting by the rule. Averages of 30 or 100 games:
+
+| Good and bad games | True average | Level, all played out | Level, quitting by the rule |
+|---|---:|---:|---:|
+| 6.4 and 1.0 | 3.7 | 3.8 | **6.3** |
+| 4.9 and 1.0 | 3.0 | 3.0 | 4.8 |
+| 6.4 and 2.9 | 4.7 | 4.7 | 6.2 |
+| 4.9 and 2.1 | 3.5 | 3.5 | 4.8 |
+| 4.8 and 2.9 | 3.8 | 3.8 | 4.4 |
+
+  An abandoned game counts as how it could have ended for a player of their level. For these players it's nearly always a bad one, and it gets counted as an average one. Finishing the best third brings the level about 0.6 to 1.0 back down.
+- **Fixes tried:** ten ways to let the abandoned board say how well that game was going. Those that keep steady players right don't help these. The one that helps most still leaves 1.1, and puts a steady 4.9 at 4.05.
+
+[Restarting](results/luck/resume-rule.csv), [levels](results/luck/resume-level.csv), [`tools/resume.py`](tools/resume.py). The table comes from other games than the CSV, 160 histories a row.
+
 ### A fixed test set judged by playing on, closed
 
 **With search the test set was right, including on a new way of training. Without search it wasn't, and nobody should use it there. It's kept only as a record: races with [the luck taken out](#taking-the-luck-out) cost about as much, have no blind spot and count Tetrises.** All gaps here are NES score, in points of max.

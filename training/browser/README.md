@@ -40,7 +40,7 @@ luck.level(games);                           // how good a player is, from their
 | `practice` | true leaves the game out |
 | `seed` | only the first game on a seed counts, so replays are left out even when they're stored as ordinary games. Leave it undefined if unknown |
 
-- **An abandoned game counts as how it could have ended** from there, not as its count so far. Those abandoned before the first piece are left out.
+- **An abandoned game counts as how it could have ended** from there, not as its count so far. It's counted as a usual game of theirs, though. Someone who plays carelessly in some games and quits those comes out too high: [by 0.5 to 2.5 Tetrises](../RESULTS.md#games-set-aside-and-resumed) if they quit whenever `restart` says so. Those abandoned before the first piece are left out.
 - **Recent games count for more:** a game counts half as much as one 20 games later, and only the latest 200 are used. That's a compromise. It leaves an error of about .25 however many games there are, against .17 with no fading. But for a player who rose from 2 to 5 over the last 100 games it says 4.25, where counting all alike says 3.5.
 - **Call it once per game started, not per piece.** 200 abandoned games take 0.25 s, finished ones next to nothing.
 - **What it can't see:** a game in hand that isn't in the list yet. Someone who walks away from bad games and leaves them there looks slightly better than they are.

@@ -34,6 +34,10 @@ static void luckWeights(const char *path,int length,double z,double *w){
  }
  for(int k=0;k<=Most;k++){double p=n[k]/all,a=under(below),b=under(fmin(1,below+p));if(!k)a=-40;if(k==Most)b=40;w[k]=(tail(b-z)-tail(a-z))/p;below+=p;}
 }
+// What the same ranking makes of T itself: the average u over its stretch, 0 on average over the player's races.
+static void luckPlaces(const char *path,int length,double *place){
+ enum {Steps=1000};static double at[Most+1];double w[Most+1],h=1./Steps;luckWeights(path,length,h,w);luckWeights(path,length,-h,at);for(int k=0;k<=Most;k++)place[k]=(w[k]-at[k])/(2*h);
+}
 /* The average weight over how the race can go on from piece q, on b with `left` pieces to come after it and `made` Tetrises
    already: what luck deals q in proportion to. A player that slips (slips.h) with chance `lapse` lands elsewhere that often. */
 static double landedWorth(const Forecast *f,Board a,int left,int made,const double *w){

@@ -2875,7 +2875,7 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 
 - **The gain is from speed.** Rows only fits in about 1.8 times the updates in the same time. The comparison at equal updates wasn't made.
 - Each seed ran beside its rival at the same priority, so both saw the same machine speed. The second pair of seeds got fewer updates because other work was running.
-- One seed gives most of the lead (+773; the others are +45, +380 and +265).
+- **Half of the largest lead may be the side of the well.** The seeds are +773, +45, +380 and +265. In the +773 pair the rows-and-columns network keeps its well on the left and the rows-only one on the right, which is [worth about 0.91 points of max](#a-right-well-causes-a-higher-score) (371 points) by itself. All the other six have a right well. Taking that off leaves +273 ± 82 for the four, and the three fair pairs alone give +230 ± 98. This was noticed on 23 December, after the first report.
 - Build with `CFLAGS=-DCOLF=0`.
 
 ### Network size with search

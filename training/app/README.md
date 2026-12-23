@@ -17,7 +17,7 @@ Two networks are in the app today: **dist5** (`models/dist5.weights`) and **Zen 
 |---|---|---|---|
 | AI opponent | dist5 | `nes-value` | **798 ± 75 more points a game** and 0.74 more Tetrises, for the same work a move. It tops out in 8.5% of games, not 14.4% |
 | Ratings, best move, mistake warning, review grades | dist5 | `nes-value` | The same stronger player as judge. The grade limits can stay (below) |
-| Bad-move filter | dist5 | `nes-value` | The same, with new cut-offs (below) |
+| Bad-move filter | dist5 | `nes-value` | A stronger player's order of the landings |
 | Easier pieces | dist5 | `nes-value` | The same |
 | Race score in rooms and AI matches | Zen #38 | `nes-value`, told 100 pieces left | A forecast within 80 points on strong play, where Zen #38 is about 1,500 low. Races won't be much fairer: see "The race score" |
 
@@ -102,14 +102,9 @@ Subtracting the empty board removes a constant error, and most of what's left is
 
 Change it everywhere at once, or old recorded scores and new ones won't compare.
 
-## The bad-move filter
+## The bad-move filter and the grades
 
-The cut-offs depend on the network. These were made the way `tools/reachfit.wac` makes them, with the same games and temperature. For dist5 our copy of that method gives the app's present nine numbers exactly.
-
-| Filter | 10% | 20% | 30% | 40% | 50% | 60% | 70% | 80% | 90% |
-|---|---|---|---|---|---|---|---|---|---|
-| dist5, now | 2239 | 1524 | 1231 | 1025 | 854 | 697 | 538 | 356 | 96 |
-| `nes-value` | 2181 | 1468 | 1201 | 1015 | 858 | 711 | 558 | 379 | 113 |
+A filter that removes a fixed share of the landings on every move needs only their order: sort by points so far plus `nes-value`'s output, and drop the lowest. No cut-offs are needed.[^cut]
 
 **The grade limits can stay at 15, 100, 300 and 800 points.** To call the same share of landings Good, Inaccuracy and so on as dist5 does, they would be 16, 108, 313 and 802 (1,000 weakened games each).
 
@@ -174,3 +169,5 @@ The empty board at the start should give 28,371 before correction. **If yours is
 - **Tests in the app itself.** We played its game in our own C program, which repeats eight of the app's published games exactly. Nothing here has run in a browser.
 
 How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, and the plan and results are in [PLAN](../PLAN.md) and [RESULTS](../RESULTS.md#networks-for-the-turbostack-app). `nes-value` is `models/taught/five-pair-1-24000-avg3000.bin`, and the pruner is `models/pruner/five-642556484-8200-medium.net`.
+
+[^cut]: For the older filter, which goes by points short of the best, `tools/reachfit.wac`'s method gives 2181, 1468, 1201, 1015, 858, 711, 558, 379 and 113 for 10% to 90%.

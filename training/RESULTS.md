@@ -1943,7 +1943,9 @@ The higher the power, the more ten and the less of 5 to 9. No power tried gets b
 | 8 or more | 35.8% | 44.0% | **46.4%** | +10.6 ± 0.6 | 47.5% |
 | 9 or more | 7.9% | 17.2% | **17.7%** | +9.7 ± 0.4 | 18.2% |
 
-The chances it states are up to 2.7 points too high, a bit more so than at 24,000. More training did nothing for ten: 0.0054% ± 0.0003, with a claim of 0.40%.
+**The second seed is as good at 48,000 updates too:** 95.2, 86.7, 70.2, 44.9 and 18.3% at 5 to 9, or 0.16 ± 0.21 points less in the mean than the first. The one gap above 1.4 standard errors is at 8, 1.4 ± 0.6 points less. Its claims are too high by as much, up to 2.6 points. Network: [`goals-known-evenly-2-48000-avg3000.bin`](models/hundred/goals-known-evenly-2-48000-avg3000.bin).
+
+The chances the first one states are up to 2.7 points too high, a bit more so than at 24,000. More training did nothing for ten: 0.0054% ± 0.0003, with a claim of 0.40%.
 
 Turbo12 finds the same lead over the ordinary player for the first seed on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
 

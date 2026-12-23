@@ -324,6 +324,8 @@ In development the [larger high-rate dial](results/dial/larger-high-plan.md) wit
 - A win confirms this network with its pruner and search, not the recipe. There is no second seed yet.
 - **Topping out:** the two-ahead players topped out in 13–14% of the deciding races on block 1, against 5% for high dial 1 on block 3. Harder pieces don't explain it: the record player topped out in 7.5% on both sets. Races that swap the players across the two sets are half done and finish after this run.
 
+**Done, 19:44 UTC: a clear lead,** +27.8 ± 0.9 Tetrises less luck, +29.8 ± 3.3 plain ([results](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-pieces)). So 132–135 has now been used twice at 10,000 pieces.
+
 ## The better search at 1,000 pieces (fixed 23 December, 03:31 UTC, before any scored race)
 
 [The better search](RESULTS.md#better-search-with-the-same-network) makes 0.17 more Tetrises at 340 pieces in equal time. Does it help at 1,000? Both players are the record network, `models/taught/five-pair-1-24000-avg3000.bin`, planning 340 ahead.

@@ -3104,9 +3104,36 @@ Both seeds stopped there, as [planned](PLAN.md#the-longer-trained-dials-at-1000-
 
 That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 makes about 153,000 (138,000–170,000), estimated by [replaying dangerous boards](tools/raredeaths.py). ([Lives at 60%](results/dial/high-dial-lives-60.csv), [at 50%](results/dial/longer-dial-1-life-50.csv); each dial's rate tables and checks are [beside it](results/dial).)
 
+## The larger dial with search, confirmed at 10,000 pieces
+
+**The larger dial is the best player over 10,000 pieces, at equal time a move.** It makes 684.0 ± 2.0 Tetrises a race, 27.8 ± 0.9 more than the [previous best](#the-dial-with-search-confirmed-at-10000-pieces) with luck taken out, and scores 73.13 ± 0.22% of the maximum. The players, judge and rule were [fixed beforehand](PLAN.md#the-larger-dial-at-10000-pieces-fixed-23-december-1635-utc-before-any-race), then each was played once: 1,024 races from empty, blocks 132–135, the same pieces for both.
+
+| player | Tetrises a race | less luck | NES score, % of max | Tetris rate | topped out | ms a move † |
+|---|---:|---:|---:|---:|---:|---:|
+| Larger dial, best 3 landings, two pieces ahead | **684.0 ± 2.0** | **684.1 ± 0.6** | **73.13 ± 0.22** | 69.6% | 12.3% | 1.01 |
+| Previous best, best 4 landings, one piece ahead | 654.1 ± 2.6 | 656.3 ± 0.7 | 70.47 ± 0.28 | 67.1% | 8.8% | 1.04 |
+
+† On a quiet core, measured before these races. During them the larger dial took 0.96 times the other's time.
+
+| larger dial's lead, paired | Tetrises less luck (decides) | Tetrises, plain | NES score, points of max |
+|---|---:|---:|---:|
+| | **+27.8 ± 0.9** | +29.8 ± 3.3 | +2.66 ± 0.36 |
+
+- **The lead is clear with and without the luck taken out,** and positive in all four blocks, +25.4 to +28.9 less luck. The larger dial made more Tetrises in 920 of the 1,024 races.
+- **It leads although it tops out more,** by 3.5 ± 1.3 points. Half its top-outs come in the last 62 pieces, where dying costs almost nothing. The previous best's come earlier, half of them before piece 8,700, so it loses 242 pieces a race to topping out against 156.
+- **Most of the lead is in how it plays.** In the 822 races both finish, it makes 24.8 ± 0.6 more.
+- **Two things changed at once,** the network and the search. This run doesn't separate them. In development, the two-ahead search with its own pruner gained the previous best's network 15.1 ± 1.6 less luck at about equal time. The larger dial then led that network by 10.2 ± 2.3, though the smaller one was pruned less and took 1.35 ms a move ([development races](results/dial/larger-high-plan.md)).
+- **The previous best got a fourth landing** so that it had at least as much time. In development that changed its score by −1.1 ± 1.7.
+- **This confirms one network, `models/tetris-s24-36-24-96-high-dial-1.bin`, with its pruner and search, not the recipe.** A second seed is being tested.
+- These blocks were used once before, for [other players](#10000-pieces-confirmed). Nothing here was picked on them.
+
+[Races](results/confirmation-10000-larger.csv), [luck of each](results/confirmation-10000-larger-judged.csv), and the [test](tools/largerconfirm.py).
+
 ## The dial with search, confirmed at 10,000 pieces
 
-**The dial with search is the best player over 10,000 pieces, at equal time a move.** It makes 658.6 ± 3.0 Tetrises a race, 19.6 ± 2.4 more than the [player confirmed before](#10000-pieces-confirmed) given the same time, with luck taken out. It scores 70.98 ± 0.32% of the maximum. The players, the judge and the rule for reading the result were [fixed beforehand](PLAN.md#the-dial-with-search-at-10000-pieces-fixed-23-december-0115-utc-before-any-race), then each was played once: 512 races from empty, blocks 136–137, the same pieces for all.
+*Since beaten by the [larger dial](#the-larger-dial-with-search-confirmed-at-10000-pieces).*
+
+**The dial with search was the best player over 10,000 pieces when confirmed, at equal time a move.** It makes 658.6 ± 3.0 Tetrises a race, 19.6 ± 2.4 more than the [player confirmed before](#10000-pieces-confirmed) given the same time, with luck taken out. It scores 70.98 ± 0.32% of the maximum. The players, the judge and the rule for reading the result were [fixed beforehand](PLAN.md#the-dial-with-search-at-10000-pieces-fixed-23-december-0115-utc-before-any-race), then each was played once: 512 races from empty, blocks 136–137, the same pieces for all.
 
 | player | Tetrises a race | less luck | NES score, % of max | Tetris rate | topped out | ms a move † |
 |---|---:|---:|---:|---:|---:|---:|

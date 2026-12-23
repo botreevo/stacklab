@@ -1257,7 +1257,9 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 | [Dial network](#higher-prices-on-dying-with-and-without-search), 51,898, seeds 1 / 2 | 1.2 / 1.2M | 30 / 29M | 40.4 / 41.2% |
 | 51,898, 7,800 updates at 1.5M, seeds 1 / 2 | 4.4 / 3.5M | 161 / 134M | 27.3 / 26.4% |
 
-Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match. Direct play of seed 2 is running.
+Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match.
+
+**Direct play agrees: 6 deaths in 500M pieces, where the estimate for seed 2 predicted 6.2.** That is 3.42M Tetrises per life (1.57–9.32M) at a 41.0% Tetris rate and 50.6% of max, against an estimated 3.31M. The number of pieces was fixed beforehand. Six deaths can't rule out an estimate that is wrong by a factor of two. 87 µs a move with search. [Data](results/tetris-larger-direct.csv), [each stream](results/tetris-larger-direct-streams.csv).
 
 #### A Tetris-rate dial at 115,670 weights
 

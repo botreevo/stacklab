@@ -4,11 +4,12 @@
 usage: skillcheck.py play PROGRAM MODEL DIR FIRST GAMES [CORES]   plays every skill and goal on the same deals; run again to go on
        skillcheck.py read DIR [OUT.csv]                           the checks
 PROGRAM is src/skill.c, built. 2: do the stated chances of each final count come true? 4: is going for n the best way to make n, and does
-skill help at every goal? Goals are 2, 4, 6, 8 and 9. A miss is how far a mean is off beyond the allowance and twice its error.
+skill help at every goal? Goals are 2, 4, 6, 8 and 9.
+SKILLS in the environment plays other skills, as in SKILLS=".3 .5". A miss is how far a mean is off beyond the allowance and twice its error.
 """
 import concurrent.futures as cf,os,subprocess,sys
 import numpy as np
-T=(.05,.1,.2,.4,.6,.8,1);G=(2,4,6,8,9);PART=250
+T=[float(x) for x in os.environ.get('SKILLS','.05 .1 .2 .4 .6 .8 1').split()];G=(2,4,6,8,9);PART=250
 def play(program,model,out,first,games,cores=1):
     os.makedirs(out,exist_ok=True);jobs=[]
     for t in T:

@@ -28,6 +28,8 @@
 .rules{max-width:400px;margin-top:8px;text-align:center;-webkit-user-select:text;user-select:text}
 .end{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,300px);display:grid;gap:8px;text-align:center;padding:14px}
 .end h1{font-size:36px}
+.end #when{font-weight:700;font-size:17px}
+.end p:empty{display:none}
 .end.wait button{pointer-events:none;opacity:.5}
 .pips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .pips i{width:14px;height:14px;border-radius:3px;background:var(--shade)}

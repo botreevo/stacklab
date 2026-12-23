@@ -5,19 +5,19 @@ const key='tricks',variant=JSON.stringify(settings);
 const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return{}}},write=change=>{try{localStorage.setItem(key,JSON.stringify({...read(),...change}))}catch{}};
 // ---------------------------------------------------------------- state
 let game,ps=[],centres=[],targets=[],lock=-1,dirty=true,flash=null,armed=0;
-let spent=0,since=null; // the clock runs from the first piece placed, while the page can be seen
+let spent=0,since=null,times=[]; // times: when each trick came, in ms on the clock. the clock runs from the first piece placed, while the page can be seen
 const elapsed=()=>spent+(since===null?0:performance.now()-since);
 const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden)since=performance.now()},rest=()=>{spent=elapsed();since=null};
-const save=()=>{if(!demo)write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,spent:elapsed()}})};
+const save=()=>{if(!demo)write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed()}})};
 const newSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0]%1e6;
-function begin(seed){game=Rules.start(seed,settings);spent=0;since=null;flash=null;$('end').hidden=true;ready()}
+function begin(seed){game=Rules.start(seed,settings);spent=0;since=null;times=[];flash=null;$('end').hidden=true;ready()}
 function ready(){lock=-1;ps=game.over?[]:Rules.placements(game.board,game.piece);centres=ps.map(m=>Aim.centre(Rules.cellsOf(game.piece,m)));targets=Aim.spread(centres);disarm();dirty=true;show()}
 // A game left part way through is played again from its moves.
 function resume(s){
  if(!s||s.variant!==variant||query.has('seed')&&s.seed!==linked())return false;
  begin(s.seed);
  for(const[turn,row,col]of s.moves){if(game.over||!Rules.placements(game.board,game.piece).some(m=>m.turn===turn&&m.row===row&&m.col===col))return false;Rules.place(game,{turn,row,col})}
- if(game.over)return false;spent=s.spent;ready();run();return true}
+ if(game.over)return false;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready();run();return true}
 const linked=()=>{const n=parseInt(query.get('seed'),10);return Number.isFinite(n)?n>>>0:newSeed()};
 // One piece short of a myth, for seeing what a myth looks like.
 function nearMyth(){
@@ -61,18 +61,22 @@ function rotate(){const k=hovered();if(k<0)return;lock=(ps[k].turn+1)%Rules.GRID
 function drop(){
  const k=hovered();if(k<0||game.over)return;
  const r=Rules.place(game,ps[k]);
+ if(r.full.length===4)times.push(elapsed());
  if(r.full.length)flash={rows:r.full,trick:r.full.length===4,at:performance.now()};
  if(game.over)rest();else run();
  save();ready();if(game.over)finish()}
-const better=(a,b)=>!b||a.tricks>b.tricks||a.tricks===b.tricks&&(a.topped<b.topped||a.topped===b.topped&&a.ms<b.ms); // tricks, then lasting to the end, then time
-const clock=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},many=(n,one)=>`${n} ${one}${n===1?'':'s'}`;
+// More tricks, then the earlier last trick, then the earlier one before it, and so on. (Bests kept before times were have only the game's.)
+const timesOf=g=>g.times||(g.tricks?[g.ms]:[]);
+function better(a,b){if(!b||a.tricks!==b.tricks)return!b||a.tricks>b.tricks;const x=timesOf(a),y=timesOf(b);for(let n=1;n<=Math.min(x.length,y.length);n++)if(x.at(-n)!==y.at(-n))return x.at(-n)<y.at(-n);return false}
+const clock=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},fine=ms=>{const t=Math.floor(ms/100);return Math.floor(t/600)+':'+String(Math.floor(t/10)%60).padStart(2,'0')+'.'+t%10},many=(n,one)=>`${n} ${one}${n===1?'':'s'}`;
 function finish(){
- const now={tricks:game.tricks,topped:+game.topped,ms:spent},all=read().best||{},old=all[variant],record=!demo&&better(now,old);
+ const now={tricks:game.tricks,times,ms:spent},all=read().best||{},old=all[variant],record=!demo&&better(now,old);
  if(record)write({best:{...all,[variant]:now}});
  $('result').textContent=game.myth?'Myth':many(game.tricks,'trick');
  $('pips').replaceChildren(...Array.from({length:Math.min(100,most(settings))},(_,i)=>{const e=document.createElement('i');e.className=i<game.tricks?'on':'';return e}));
  $('detail').textContent=game.topped?`Topped out on piece ${game.placed}, after ${clock(spent)}.`:demo?'This one was set up for you.':`All ${settings.pieces} pieces in ${clock(spent)}.`;
- const said=b=>`${many(b.tricks,'trick')} in ${clock(b.ms)}`;
+ const last=b=>timesOf(b).at(-1),said=b=>many(b.tricks,'trick')+(b.tricks?`, the last at ${fine(last(b))}`:'');
+ $('when').textContent=game.tricks&&!demo?`Last trick at ${fine(last(now))}`:'';
  $('best').textContent=demo?'':record?old?`Your best so far. It was ${said(old)}.`:'Your first game, so your best so far.':`Your best is ${said(old)}.`;
  const url=new URL(location);url.searchParams.delete('demo');url.searchParams.set('seed',game.seed);$('link').href=url;$('link').parentElement.hidden=$('same').hidden=demo;
  // The tap that ended the game may have another right behind it.

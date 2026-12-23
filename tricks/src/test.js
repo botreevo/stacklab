@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
 (async()=>{
@@ -37,10 +37,10 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    const before=await p.evaluate(()=>({t:game.tricks,h:hovered(),m:ps[hovered()]}));await tap(p,f);
    assert.deepEqual(await p.evaluate(()=>game.moves[game.moves.length-1]),[before.m.turn,before.m.row,before.m.col],'the piece goes where the ghost was');
    if(!shots.trick&&await p.evaluate(()=>game.tricks)>before.t){shots.trick=1;await near(p);await shot(p,name+'-trick')}
-   if(placed===30){const s=await p.evaluate(()=>[game.board.join(''),game.piece,game.placed]);await p.reload();assert.deepEqual(await p.evaluate(()=>[game.board.join(''),game.piece,game.placed]),s,'a reload carries on')}}
-  const e=await p.evaluate(()=>({placed:game.placed,tricks:game.tricks,longs:game.longs,ts:game.ts,topped:game.topped,best:read().best,text:document.getElementById('end').innerText}));
+   if(placed===30){const s=await p.evaluate(()=>[game.board.join(''),game.piece,game.placed,times]);await p.reload();assert.deepEqual(await p.evaluate(()=>[game.board.join(''),game.piece,game.placed,times]),s,'a reload carries on')}}
+  const e=await p.evaluate(()=>({placed:game.placed,tricks:game.tricks,longs:game.longs,ts:game.ts,topped:game.topped,best:read().best,times,text:document.getElementById('end').innerText}));
   await p.waitForTimeout(800);await shot(p,name+'-end');console.log(name,'aimed straight',hit,'turned',turned,JSON.stringify(e));
-  assert(e.longs>=(e.topped?0:name==='small'?3:10)&&(e.topped||e.ts%2===0));assert(Object.keys(e.best).length===1);
+  assert(e.longs>=(e.topped?0:name==='small'?3:10)&&(e.topped||e.ts%2===0));assert(Object.keys(e.best).length===1&&e.times.length===e.tricks&&e.times.every((t,i)=>t>(e.times[i-1]||0))&&e.text.includes('Last trick at'));
   await p.tap('#same');assert.equal(await p.evaluate(()=>game.seed),seed);await p.tap('#restart');assert.equal(await p.evaluate(()=>game.placed),0);assert(!p.url().includes('seed'));assert.deepEqual(p.errors,[]);return e}
  const parts={
   phone:async()=>{const e=await phone({viewport:{width:390,height:664}},'phone','?',111);assert.equal(e.placed,100);assert(e.tricks>=5)},
@@ -57,6 +57,10 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    if(o.hasTouch){const f=await finger(p);assert.equal(await dragTo(p,f,want),want.k);await tap(p,f)}else{const r=await box(p);await p.mouse.click(r.x+want.point[1]*r.cell,r.y+(want.point[0]-4)*r.cell)}
    assert(await p.isVisible('#myth'));await p.waitForTimeout(3000);await shot(p,`myth-${name}`);await p.click('#mythOn');assert(await p.isHidden('#myth'));await shot(p,`myth-${name}-end`);
    assert.equal(await p.evaluate(()=>localStorage.getItem(key)&&read().best),o.hasTouch?undefined:null);await p.click('#again');await p.waitForURL(u=>!u.search);assert.equal(await p.evaluate(()=>game.placed),0);assert.deepEqual(p.errors,[])}},
+  best:async()=>{const p=await open({viewport:{width:1280,height:800}});
+   const wins=(a,b)=>p.evaluate(([a,b])=>[better(a,b),better(b,a)],[a,b]),g=(times,ms=0)=>({tricks:times.length,times,ms});
+   for(const[a,b,why]of[[g([50,90]),g([10]),'more tricks'],[g([50,80],999),g([10,90],100),'the last trick, whatever the total time'],[g([10,90]),g([20,90]),'the trick before'],[g([1,60]),{tricks:2,topped:0,ms:70},'a best kept before times were']])assert.deepEqual(await wins(a,b),[true,false],why);
+   assert.deepEqual(await wins(g([]),g([])),[false,false]);assert.equal(await p.evaluate(()=>better({tricks:0,times:[]},undefined)),true);assert.equal(await p.evaluate(()=>fine(59960)+' '+fine(125340)),'0:59.9 2:05.3');assert.deepEqual(p.errors,[])},
   rotate:async()=>{const p=await open({viewport:{width:1280,height:800}},'?seed=1');
    // A piece with four turns: each way of rotating steps once through them, holds the turn while aiming, and lets go for the next piece.
    await p.evaluate(()=>{game.piece=6;ready()});const r=await box(p),turn=()=>near(p).then(()=>p.evaluate(()=>ps[hovered()].turn));await p.mouse.move(r.x+r.width/2,r.y+r.height*.9);

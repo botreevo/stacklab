@@ -1,13 +1,19 @@
 /* Plays for ten Tetrises in 100 pieces, the last a known I (TEN=1, ten.h).
    tenplay FIRST GAMES LOOK MODEL    LOOK=0: the landing with the best value. LOOK=n: the best n of those are valued again by the
    mean over the next piece of its best reply. A line for each game: game,left,made,chance,ten. The chance is the exact one of the first
-   board that has it (0 if the game was lost before), left the pieces then to come and made the Tetrises by then. ten is
+   board that has it, or that has 3 pieces to come (0 if the game was lost before), left the pieces then to come and made the Tetrises by then. ten is
    how it ended. The mean chance and the mean of ten estimate the same thing, the first with far less noise. */
 #define ONLYVAL 1
 #include "eval.c"
 static float reply(const Board *b,int n){
  float v,sum=0;if(tenKnown(b,n,&v))return TENPAY*v;
  for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);float top=0;for(int j=0;j<m;j++){float u=value(a[j],n-1);if(u>top)top=u;}sum+=top;}
+ return sum/7;
+}
+// With 3 pieces or fewer to come it's quick to go on to boards in the table. Without this a few games would each count as 1.
+static double exact(const Board *b,int n){
+ float v;double sum=0;if(tenKnown(b,n,&v))return v;
+ for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);double top=0;for(int j=0;j<m;j++){double u=exact(a+j,n-1);if(u>top)top=u;}sum+=top;}
  return sum/7;
 }
 int main(int argc,char **argv){
@@ -25,7 +31,7 @@ int main(int argc,char **argv){
     best=pick;
    }
    b=a[best];float known;
-   if(at<0&&h>1&&tenKnown(&b,h-1,&known)){at=h-1;made=b.tetrises;chance=known;if(!known)break;}
+   if(at<0&&h>1&&(tenKnown(&b,h-1,&known)||h<=4)){at=h-1;made=b.tetrises;chance=exact(&b,h-1);if(!chance)break;}
   }
   printf("%d,%d,%d,%.7g,%d\n",g,at,made,chance,!b.finished&&b.tetrises==RACE_H/10);
  }

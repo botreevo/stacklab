@@ -411,6 +411,9 @@ static void weigh(void){
 #endif
 #if TEN
 // Half the games are whole ones. The rest start empty with 20 to 90 pieces to come, so that later boards aren't rare.
+#ifndef TENQUIT
+#define TENQUIT 2e-6f
+#endif
 static int tenStart(void){return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));}
 #endif
 static void collect(void){
@@ -468,6 +471,9 @@ static void collect(void){
 #endif
 #if TEN // points: a million times the exact chances that games ended with; tetrises: how many had one
   float known;if(!death[i]&&tenKnown(&a,b.horizon-1,&known)){death[i]=1;points+=(int)(1e6f*known);quads+=known>0;}
+  // Nine in ten of the boards that look over 150 times worse than an empty one at the start are given up, not played out.
+  // The board before keeps its target; only the trace ends.
+  if(!death[i]&&forecast(a,b.horizon-1,NULL)<TENPAY*TENQUIT&&uniform(&donors)<.9){death[i]=1;heights+=1000000;} // height_sum counts them in millions
   if(death[i]){a=(Board){0};phase[j]=tenStart();}
 #elif RESTART==2
   if(death[i]||b.horizon==1){a=(Board){0};phase[j]=CAP;}

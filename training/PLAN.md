@@ -1481,11 +1481,11 @@ The levels differ because this network's risk has a floor, about -9 at 60% and -
 
 There's little room to go lower: once the level reaches the floor, nearly every board is searched. The time then rises more than tenfold.
 
-## The one-stage recipe at a high Tetris rate, for 10,000 pieces (fixed 24 December, 00:15 UTC, before any of these starts)
+## The one-stage recipe at a high Tetris rate, for 10,000 pieces (fixed 23 December, 23:57 UTC, before any of these starts)
 
-The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) makes 1.4 times the Tetrises a life of the dials at a 40% rate, for the same updates. Does it also beat our best 10,000-piece player, the [larger dial](results/dial/larger-high-plan.md)? And does it live longer at the same rate? Turbo11 trains one at 60% beside this one, the same but for the rate, if they agree.
+The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) makes 1.4 times the Tetrises a life of the dials at a 40% rate, for the same updates. Does it also beat our best 10,000-piece player, the [larger dial](results/dial/larger-high-plan.md)? And does it live longer at the same rate? Turbo11 trains one at 60% beside this one, the same but for the rate, and the two may share a start.
 
-**The rate to hold is 65%, not 70%** (asked of the coordinator, not answered yet). The recipe holds play without search. The larger dial's 69.6% at 10,000 pieces is with search. Without it, its finished races are at 65.0% (216 of [these](results/dial/larger-high-gate.csv)), and its [rate table](results/dial/rate-table-larger-high-1.csv) at the prices of a race gives 65.0% as well. No price in that table gives more than 68.9%.
+**The rate to hold is 65%, not 70%**. The recipe holds play without search. The larger dial's 69.6% at 10,000 pieces is with search. Without it, its finished races are at 65.0% (216 of [these](results/dial/larger-high-gate.csv)), and its [rate table](results/dial/rate-table-larger-high-1.csv) at the prices of a race gives 65.0% as well. No price in that table gives more than 68.9%.
 
 **Settings,** [`endless40.sh`](tools/endless40.sh) with `AIM=.65 LEAST=10 GAIN=6 SWIFT=1 ALL=42900`:
 
@@ -1510,7 +1510,7 @@ The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tet
 
 **Limits:** one training seed. The recipe looks 100 pieces ahead (discount .99) and the larger dial 333 (.997), so a loss could be the recipe or that. No reserved blocks.
 
-**Times, UTC, rough:** starts 00:20 to 01:15, trained by about 04:00, the first read by 04:45.
+**Times, UTC, rough:** starts until about 00:50, trained by about 04:00, the first read by 04:45.
 
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
 

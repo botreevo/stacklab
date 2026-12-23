@@ -132,3 +132,14 @@ Andrew's question: "what if we forced a 340 player to learn centred wells? We co
 - **Strength** at 8,200, 16,400 and 27,800: the 1,000-update average, blocks 0–31, without search and with it, paired with the same two seeds trained ordinarily. Both of those keep a right well by themselves. Left-well controls exist only for other seeds, at 8,200.
 - Two seeds, so only a large difference will mean anything. The borrowed pruner never saw middle wells: its losses are measured on these networks before any search score is believed.
 - The two further seeds that were to test whether 2469936583 was lucky were dropped for this. That question now rests on two new seeds instead of four.
+
+## A searching finish for the 340 record network (fixed 23 December, 00:15 UTC, before any score)
+
+[Self-play that chooses its moves by search](RESULTS.md#self-play-that-learns-the-searching-players-values) beat ordinary training by 0.086 ± 0.018 Tetrises with search. This applies it to the best player's own network, `models/taught/five-pair-1-24000-avg3000.bin` (taught seed 1), paid for Tetrises only.
+
+- **Runs:** two, from that network with a fresh optimiser, empty boards and pieces 601 and 602. 12,000 updates at .0001. **Controls:** two more, the same in everything but the search, from the same two starting states.
+- **Judged:** the 3,000-update average, with the record search (.00115, up to three ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`), Tetrises a race, blocks 0–7, 2,048 races a player, luck out with taught seed 1 as the judge. The plain differences are given too.
+- **Main test:** the two searching runs less their controls at 12,000, mean of the two pairs. **Second:** the two searching runs less taught seed 1 itself, which is what a new record needs.
+- **At 4,000 updates** the searching runs meet taught seed 1 in the same races. If their mean isn't ahead, the coordinator decides whether to go on.
+- **If both tests lead by more than two standard errors,** repeat on blocks 8–15 before asking for reserved races.
+- Scores without search are expected to fall and decide nothing.

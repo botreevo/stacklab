@@ -213,6 +213,27 @@ Each average has an error of about ± 0.02. Paired differences in Tetrises a rac
 - **The first tens.** One game each by a known-I run and an even run, in 28,672 searched games with a known I. Both deals had 17 I pieces and an even number of T. That's 1 in about 14,000, too few to rank players by.
 - **Ties, with search:** two runs of the same training draw on Tetrises in 64–66% of games on the same deal, and 42–49% are still drawn under the second rule. Against the 340-piece network it's 40–43%, and 11–15% under the second rule. On different deals it's 21% (even odds) and 23% (known I), then 1.2% and 8–12% after the first rule, and none after the second.
 
+### Deals where ten is always possible by count
+
+**Guaranteeing at least 10 I pieces, a known last I and an even number of T adds only 0.07 Tetrises for the best player, and nobody made ten in 40,960 such games.** The guarantee rules out hopeless deals, but the players aren't told of it, and a perfect game is still very hard.
+
+These deals (`-DLASTI=1 -DPROMISE=10`) are spread as ordinary ones with the rest thrown away. Each player had 4,096 of them, on the seeds of blocks 0–15. Those give different pieces from the deals above, so a comparison across tables isn't paired. The known-I networks play for Tetrises only and the others for NES score, as each was trained. The games are in [the same file](results/hundred.csv.gz) as the first table's.
+
+| Search | Player | Tetrises | NES score, % of max | Topped out | 7 | 8 | 9 | 10 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Three ahead | known I, run 1 / run 2 | **7.20 / 7.21** | 72.0 / 72.1 | 6.1 / 5.4% | 28.6 / 28.4% | 33.1 / 33.5% | 14.1 / 14.3% | 0 |
+| | best | 7.06 | 74.4 | 1.7% | 30.1% | 31.0% | 10.7% | 0 |
+| | previous | 7.01 | 74.0 | 2.0% | 32.5% | 29.8% | 8.6% | 0 |
+| | small | 6.83 | 72.4 | 2.6% | 34.4% | 27.3% | 5.3% | 0 |
+| None | known I, run 1 / run 2 | 6.80 / 6.80 | 68.0 / 68.0 | 9.8 / 9.8% | 28.0 / 27.4% | 28.9 / 28.4% | 9.0 / 9.2% | 0 |
+| | best | 6.55 | 69.8 | 5.2% | 28.7% | 24.7% | 4.9% | 0 |
+| | previous | 6.34 | 68.0 | 6.7% | 29.5% | 20.8% | 3.5% | 0 |
+| | small | 6.01 | 65.2 | 8.1% | 27.7% | 15.2% | 1.6% | 0 |
+
+- Averages have errors of 0.02 to 0.03. The known-I pair leads best by 0.14 ± 0.02 with search and 0.25 ± 0.03 without.
+- **Spread:** with search a game's Tetrises have a standard deviation of 1.3 to 1.4, against 1.4 to 1.5 on ordinary known-I deals.
+- **Ties hardly change.** With search, best and previous are level on Tetrises in 32.9% of games on the same deal, 19.1% are drawn after the first rule and 4.2% after the second. On different deals it's 24%, 7% and none.
+
 ## Playing to win, 130 lines
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.

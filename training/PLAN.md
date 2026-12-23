@@ -892,6 +892,7 @@ The best player at 340 pieces is now `models/playouts/tetris-only-1-leaffit-then
 - **Equal time on these starts:** the price is interpolated from three prices on 400 of them. Only times are read. The matches of that step aren't scored.
 - **Measure:** win share with luck out, less 50. The plain share beside it. It holds if both are over two standard errors.
 - **Beside it, deciding nothing:** the correction trained for the network before this one, `models/win/goal-tetris-65.bin`, on the same starts at the same price. On 1,000 development starts it already gained 1.7 ± 0.7 points against the new best player at equal time (2.47 ms a move against 2.43). If the two are level, a correction needn't be trained for every new network.
+- **Done, 15:58 UTC: it holds,** 52.1 ± 0.5% with luck out and 52.0 ± 0.5% plain, in 2% less time than the rival. The older correction won 52.8 ± 0.5%, so training a new one wasn't needed ([results](RESULTS.md#playing-to-win-with-the-new-best-network)).
 
 ## An independent start at a 40% Tetris rate (fixed 23 December, 14:29 UTC, before any of these starts)
 

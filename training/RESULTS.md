@@ -1282,7 +1282,19 @@ The same dial recipe as `tetris-rc-dial-SEED`, but for values of a life from 40,
 - **Whether it's the well or the size stays open.** The larger networks keep their well at the right edge, today's dial near the middle.
 - **Cost:** about 57 µs a move against 34, greedy, and 2 core-hours a seed for the dial stage alone (0.9 s an update on one core, against the clock on a busy machine).
 
-#### A dial at 287,170 weights, in training
+#### A dial at 287,170 weights
+
+**More weights stop paying here: the 287,170-weight dial makes about as many Tetrises a life as the 115,670-weight one, for more than twice the time a move.** It fails the rule below, so there is no second seed.
+
+| Tetris rate | 287,170, seed 1 | 115,670, mean of two seeds | Multiple |
+|---:|---:|---:|---:|
+| 40% | 3.51M (2.76–4.47M) | 2.94M | 1.19 |
+| 35% | 4.50M (3.44–5.89M) | 4.72M | 0.95 |
+
+- The average multiple is 1.07, where 1.5 was asked for. Each step has its error of about 12%, so a gain of up to about 1.4 times isn't ruled out, but 1.5 on average is unlikely.
+- **It may be undertrained.** It had the same 19,500 updates as the 115,670, and that is one seed. Longer training was not tried.
+- **Time a move:** about 160–185 µs against 58–80, on a busy machine. So at equal time the smaller one has a lot of search to spend.
+- [Data](results/tetris-287k-dial.csv), [rate table](results/dial/rate-table-s40-56-32-160-1.csv), network `models/tetris-s40-56-32-160-dial-1.bin`. Training took 2 hours 15 minutes on four cores.
 
 The rule, set on 23 December before its first score. The 40/56/32/160 shape gets [the same chain](tools/endlessdial.sh) from random weights as the 115,670-weight dials above, on four threads, one seed. It is then scored as they were: replay estimates on seed 47, the same search, at Tetris rates of 40% and 35%. The multiple is over the geometric mean of the two 115,670 seeds, 2.94M and 4.72M.
 

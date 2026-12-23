@@ -393,6 +393,8 @@ The [four rows-only networks](RECIPE.md#rows-only-at-full-length) gained 0.097 �
 
 ## Rows only: a finish at a falling rate (fixed 23 December, 21:50 UTC, before training)
 
+**Done, 23:00 UTC: no gain,** +0.000 ± 0.018 with search, luck out. It doesn't join the recipe ([results](RECIPE.md#a-finish-at-a-falling-rate-gains-nothing)).
+
 The four rows-only networks trained at .0005 throughout, and [the last stretches added little](RECIPE.md#where-rows-only-tops-out). Is that the rate's ceiling? Requested by the coordinator.
 
 - **Training:** from the saved states at 105,600, 12,000 more updates, to 117,600. The rate falls in a straight line from .0005 to .000015 (`-DDECAY=12000`, the trainer's own finish, which ends at 3%). Everything else is unchanged, and the network scored is still the 1,000-update average. Nothing else is tried, whatever it gives.
@@ -429,6 +431,13 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 - **Go on** if the 92,497 averages at least 0.05 Tetrises above the 79,200 set, which had more training, and by more than twice the error.
 - **Stop** if it's below the 52,800 set, which had less.
 - **In between, no larger shape is trained without a new decision.**
+
+**Approved by the coordinator, 22:29 UTC, step 1 only. Build and prices fixed at 23:10 UTC, before any of its races:**
+
+- **Build:** the faster one for both sides, `-DFAST=1 -DSWIFT=1 -DMEMO=18 -mprefer-vector-width=512`. It plays the same games as without `SWIFT` at every shape tried, and repeats eight of the best player's stored races.
+- **It changes the costs a little.** Of the best player's time a move at its price: 32,809 takes 0.56 ± 0.01, 92,497 takes 0.73 ± 0.01, 24/40/144 takes 0.93 ± 0.01 and 24/48/160 takes 1.11 ± 0.02. So the equal-time shape is now between the last two, nearer 24/40/144, and step 2 would need its shape set again.
+- **Price of the 32,809 sets: .00005,** where the 52,800 set takes 0.995 ± 0.017 of the best player's time and the 79,200 set 1.003 ± 0.017.
+- **The 92,497's price** is set the same way, within 5% by timing alone, before any of its scores.
 
 **Step 2, only if step 1 says go: 24 / 48 / 160, two seeds to 52,800 updates,** 31 core-hours, about 16 hours by the clock. Four seeds would take 62 core-hours in the same 16 hours on four cores.
 
@@ -1578,3 +1587,13 @@ The code goes into the shared evaluation files behind a build switch, off by def
 
 Whatever fails stays off for that use, and the note on how to switch it on will say so. No block above 31 is used.
 
+
+## Which networks should the TurboStack app use? (fixed 23 December, 22:50 UTC, before any of its scores)
+
+Andrew wants the app's networks brought up to date. Its game is 130 lines from an empty board, scored in NES points, on its own piece sequences. Its judge and AI are dist5, a 51K-weight network with two outputs, looking one piece ahead from the best 3 landings. [`src/appgame.c`](src/appgame.c) plays that game with either side's networks. It gives the same eight games as the app's own record for its earlier network.
+
+1. **Choosing, games 1–1,000:** the taught networks for NES score, the ones for Tetrises only and the record network, all with the app's search. Also how pieces left should be worked out from lines left.
+2. **Confirming, games 100,001–104,000:** the choice against dist5, paired by game, at the same search and so about the same boards valued. Points first, then Tetrises and topping out. It's better at more than two standard errors.
+3. **The AI's match,** where nothing ends at 130 lines: 1,000 pieces on, both told what the app tells dist5 now, or 340 pieces left for ours. Points a piece and deaths, games 200,001–201,000.
+4. **Forecasts:** what each network says is still to come against what then came, by stage of the game, under the app's search. dist5's two outputs and the app's race score network (Zen #38, 100 pieces) are measured the same way. If ours is off, a small correction is fitted on games 1–1,000 and read on the confirming games.
+5. **Storage:** 16 and 8 bits, by change in values, choices and points.

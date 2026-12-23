@@ -12,6 +12,8 @@
 // and the board after it, each 20 rows of 3 hex digits from the top, bit 9-x for column x. With PLAYOUTS 0 it writes only those.
 // DEEP=file,PRICE,MASS also asks the player's search at that price, pruning to MASS, for its choice at each position. It joins the
 // landings if it isn't one already, and the file gets position,race,left,candidate (0: the same as the player's).
+// THIN=3 plays on only one in three of the positions that have fewer than two holes and where no landing compared makes a new one.
+// Those hold little of what better choices would win (RESULTS.md, "Where the rest of the headroom is"). The others print nothing.
 #define main race_main
 #include "race.c"
 #undef main
@@ -31,7 +33,9 @@ static float pieceValues(const Board *b,int left,float *f){ // as ahead(b,left,0
  for(int q=0;q<7;q++){Board a[MAXC];float u[MAXC];int o[1];f[q]=ranked(b,q,left-1,a,u,o,1,scores,0)?u[o[0]]:0;sum+=f[q];}
  return sum/7;
 }
+static int holesIn(const Board *b){int n=0;for(int j=0;j<10;j++)n+=bitLength(b->cols[j])-__builtin_popcount(b->cols[j]);return n;}
 int main(int argc,char **argv){
+ int thin=getenv("THIN")?atoi(getenv("THIN")):1;
  assert(argc==5);loadNetwork(argv[4]);pruneSetup();adaptiveSetup();
  __typeof__(fitted) strong=fitted;float strongPrice=price;setenv("ADAPT",getenv("ADAPT2"),1);setenv("PRICE",getenv("PRICE2"),1);
  adaptiveSetup();__typeof__(fitted) cheap=fitted;float cheapPrice=price;
@@ -56,7 +60,8 @@ int main(int argc,char **argv){
      if(j==k){c[k]=d;own[k++]=d.finished?-1e6f:(d.score-b.score)+ahead(d,h-1,1);}
      fprintf(deep,"%d,%d,%d,%d\n",position,race,h,j);fflush(deep);
     }
-    int hi=maxHeight(&b),holes=0;for(int j=0;j<10;j++)holes+=bitLength(b.cols[j])-__builtin_popcount(b.cols[j]);
+    int hi=maxHeight(&b),holes=holesIn(&b),risky=holes>1;for(int i=0;i<k;i++)risky|=holesIn(c+i)>holes;
+    int skip=k>1&&!risky&&mix64(((uint64_t)seed<<32)+position+0x7417ull)%thin!=0;
     if(boards)for(int i=0;i<k;i++){
      fprintf(boards,"%d,%d,%d,%d,%d,%.1f,%d,",position,race,h,piece,i,own[i],c[i].score-b.score);
      for(int y=0;y<20;y++)fprintf(boards,"%03x",b.rows[y]);
@@ -65,7 +70,7 @@ int main(int argc,char **argv){
     }
     fitted=cheap;price=cheapPrice;
     if(k==1)printf("%d,%d,%d,%d,%d,%d,1,0,%.1f,0,,,,,,\n",position,race,h,hi,holes,piece,own[0]);
-    else for(int r=0;r<playouts;r++)for(int i=0;i<k;i++){
+    else if(!skip)for(int r=0;r<playouts;r++)for(int i=0;i<k;i++){
      Pieces q={(uint32_t)mix64(((uint64_t)(seed*4096u+position)<<32)+r+0xabcull)};Board s=c[i];int left=h-1,at=0;
      float luck=0,f[7],out[Marks];
      for(int t=0;;t++){

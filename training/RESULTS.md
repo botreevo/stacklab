@@ -4179,7 +4179,7 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 | .00005 | 1.8 times | +0.040 ± 0.022 | +0.020 ± 0.072 |
 | .00005, pruning to 95% | 3.8 times, about 3.1 times the time | +0.115 ± 0.032 | +0.017 ± 0.107 |
 
-So a better way of spending the same time can win at most about 0.1 while it looks at most three ahead. My guess is half that. [Perfect choices over the next 10 pieces](#how-much-is-left-to-gain-at-340-pieces) were put at about 0.65, [since corrected to about 0.37](#the-same-fault-in-the-earlier-study), so most of the loss is in what the network thinks of the boards at the end of the look. [Every race](results/which-network/ceiling.csv).
+So a better way of spending the same time can win at most about 0.1 while it looks at most three ahead. My guess is half that. [Perfect choices over the next 10 pieces](#how-much-is-left-to-gain-at-340-pieces) are put at about 0.37 (first given as 0.65, since corrected), [since corrected to about 0.37](#the-same-fault-in-the-earlier-study), so most of the loss is in what the network thinks of the boards at the end of the look. [Every race](results/which-network/ceiling.csv).
 
 ### Training for Tetrises against training for NES score
 

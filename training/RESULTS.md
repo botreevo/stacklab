@@ -655,6 +655,7 @@ The 95% ranges are about 5–8 points either way for harm and help and 2–6 for
 
 - **At -3 the player gives up Tetrises when told,** even if the pieces are even: 1.3 in 1,000 pieces against 47.6. So most of the fall at -3 is the player's choice, not the dealer's doing. A likely reason is the price: a death costs 3,000 Tetrises at every favour, far more than a life at -3 can earn, so the player just survives. A price that falls with the favour would test that.
 - **At +3, being told is worth 5 Tetrises** with either dealing.
+- **On boards from play at +3 the dealer is no better.** There the dealer picks the later pieces too, 150 boards a seed, and the player makes 7.2 Tetrises in 100 pieces. Of what's possible at favour +3 the dealer's values get 59 / 55%, the player's own 94 / 99% and the V = 500,000 network's 74 / 78%. Ranges are about 7–8 points either way for the dealer and 4–6 for the player.
 - Boards at -3, with the dealer choosing the later pieces too, can't rank anyone: the player makes 0.01 and 0.08 Tetrises in 100 pieces, so no piece matters to its score.
 - [Shares](results/dealer-pilot.csv), [races](results/dealer-pilot-races.csv), [every batch](results/piece-order) (`pilot*`).
 

@@ -905,6 +905,8 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **These are development races.** The starts and Tetris-only 1 have already played blocks 16–23 here, but the starts weren't picked by that. Tetris-only 1 was picked over taught seed 1 on 24–31. As far as I can find, the record network was chosen on blocks 0–15. The search here isn't the record's: that has Tetris-only 1's own pruner and table, so scores will be lower than the record's.
 - **Expected, before any label:** a gain of +0.05 to +0.10, which would leave it 0.05 to 0.10 behind Tetris-only 1 and more behind the record network.
 - **First network, set 18:37 UTC before its races:** 105,674 positions were labelled. It races at .00088. Over 128 races on block 60 its start makes 1,022 network evaluations a move at .00079, and it makes 1,133 at .00079 and 1,005 at .0009.
+- **First result, 19:07 UTC:** a gain of 0.038 ± 0.018 over its own start, 2.06 standard errors, so the second network goes on, only just by the rule.
+- **Second network, set 20:11 UTC before its races:** 107,112 positions. It races at .00088: 1,101 evaluations a move on block 60 against its start's 1,097 at .00079. **The record network** races at .0013: 969 against Tetris-only 1's 973 at .001.
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 

@@ -22,6 +22,10 @@
 .hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;background:rgba(20,22,28,.78);color:#e8ecf1;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}
 [hidden]{display:none!important}
 @media (pointer:fine){.hint{display:none}}
+.saybox{min-height:22px;display:flex;justify-content:center}
+:where(button).say{all:unset;white-space:nowrap}
+.saybox .say{opacity:1}
+.say:enabled{cursor:pointer}
 .say{min-height:22px;font-weight:600;text-align:center}
 .say.warn{color:var(--awful)}
 .say.hope{background:#242d33;color:#fec665;border-radius:999px;padding:1px 14px;box-shadow:0 0 0 1px #f1ac39,0 0 14px #f1ac39;animation:glow 1.6s ease-in-out infinite}
@@ -74,3 +78,19 @@
 .odds span{display:grid;justify-items:center;padding:4px 3px;border-radius:8px;min-width:42px}
 .odds .on{background:var(--card);box-shadow:0 0 0 1px var(--rule)}
 .odds canvas{width:32px;height:16px}
+.link#lifetime{justify-self:center;min-height:22px;font-size:.88rem}
+.link#lifetime[hidden]{display:none}
+@media(max-height:600px){.link#lifetime{display:none}}
+.stats{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:rgba(20,22,28,.6);border-radius:12px}
+.stats[hidden]{display:none}
+.stats .card{width:min(94%,300px);padding:8px 12px;display:grid;gap:4px;line-height:1.3;text-align:center}
+.stats h2{all:unset;font:inherit;font-weight:700;font-size:1.25rem}
+.stats p{margin:0;font-weight:600}.stats p:empty{display:none}.stats p.note{font-weight:400}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:36px 1fr auto auto;align-items:center;gap:4px 6px}
+.stats li{display:contents;font-size:.88rem;text-align:right;font-variant-numeric:tabular-nums}
+.stats li canvas{width:36px;height:18px}
+.stats li>*{text-align:right;font-size:.88rem}
+.stats li i{height:6px;border-radius:3px;background:linear-gradient(var(--muted),var(--muted)) 0/var(--w) 100% no-repeat}
+.stats li span{color:var(--muted)}
+.stats button{min-height:38px}
+@media(max-height:600px){.stats .card{gap:2px}.stats button{min-height:34px}.stats ul{row-gap:2px}}

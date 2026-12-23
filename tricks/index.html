@@ -22,9 +22,10 @@
 <span class="pill" id="pill"></span><span class="hint" id="hint" hidden>Drag from here to aim · tap to place</span>
 <div class="end card" id="end" role="dialog" aria-labelledby="result" hidden>
 <p class="up" id="up" hidden>Level up</p><h1 id="result"></h1><div class="pips" id="pips"></div><p class="level" id="level"></p><p class="note" id="detail"></p>
-<button id="again" class="primary">Play again</button><button id="same">Practice same pieces</button><p class="note"><a id="link">Link to these pieces</a></p></div>
+<button id="again" class="primary">Play again</button><button id="same">Practice same pieces</button><p class="note"><a id="link">Link to these pieces</a></p><button class="link" id="lifetime"></button></div>
+<div class="stats" id="stats" role="dialog" aria-labelledby="statsAll" hidden><div class="card"><h2 id="statsAll"></h2><p id="statsLevel"></p><ul id="types"></ul><p class="note" id="statsNote"></p><button id="statsClose">Close</button></div></div>
 </div>
-<p class="say" id="say" aria-live="polite"></p>
+<div class="saybox" id="sayBox" aria-live="polite"><button class="say" id="say" disabled></button></div>
 <div class="actions"><button id="rotate" aria-pressed="false">Rotate</button><button id="restart">New game</button></div>
 <p class="note rules" id="rules">Clear four lines at once: that’s a trick, and nothing else scores.</p>
 <div class="luck" id="luckBox" role="group" aria-label="Luck" hidden><span>Luck</span><button id="less" aria-label="Less luck">−</button><output id="luck">0</output><button id="more" aria-label="More luck">+</button><small id="luckNote"></small></div>

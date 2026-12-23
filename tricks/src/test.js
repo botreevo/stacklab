@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
 let standIn=false; // whether luck is worked out by src/luck-stand-in.js
@@ -97,7 +97,7 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
    let e=await end(p,5,70000);assert.deepEqual(e.slice(0,3),['','Trickster','Matched your level: Trickster ×2']);assert(e[3].endsWith('Your quickest: 1:00.0.'),e[3]);await p.waitForTimeout(800);await shot(p,'level-matched');
    e=await end(p,5,50000);assert(e[2].endsWith('×3')&&e[3].endsWith('Your quickest yet.'));
    assert.deepEqual((await end(p,3,40000)).slice(0,3),['','Apprentice','Your level: Trickster ×3']);await p.waitForTimeout(800);await shot(p,'level-below');
-   await p.tap('#again');await near(p);assert.equal(await text(p,'say'),'Your level: Trickster ×3');await shot(p,'level-quiet');
+   await p.tap('#again');await near(p);assert.equal(await text(p,'say'),'Trickster ×3');await shot(p,'level-quiet');
    assert.deepEqual((await end(p,8,80000)).slice(0,3),['Level up','Rumour','8 tricks. You were at Trickster ×3.']);assert.deepEqual((await end(p,8,80000))[2],'Matched your level: Rumour ×2');
    const log=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('tricks-games')));assert.equal((await log()).length,7);
    // One left part way, by asking for a new game, then one by opening another variant.
@@ -108,15 +108,15 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
    // Other piece counts: tricks only.
    assert.deepEqual((await end(p,1,9000)).slice(0,3),['New best','1 trick','']);assert.equal((await end(p,1,9000))[2],'Matched your best: 1 trick');await p.waitForTimeout(800);await shot(p,'level-plain');
    // A best kept before there were levels is that level, once.
-   const q=await open(phone);await q.evaluate(V=>localStorage.setItem('tricks',JSON.stringify({best:{[V]:{tricks:7,topped:0,ms:61000}}})),V);await q.reload();await near(q);assert.equal(await text(q,'say'),'Your level: Sorcerer');assert.equal((await end(q,7,50000))[2],'Matched your level: Sorcerer ×2');
+   const q=await open(phone);await q.evaluate(V=>localStorage.setItem('tricks',JSON.stringify({best:{[V]:{tricks:7,topped:0,ms:61000}}})),V);await q.reload();await near(q);assert.equal(await text(q,'say'),'Sorcerer');assert.equal((await end(q,7,50000))[2],'Matched your level: Sorcerer ×2');
    // What was reached under the first deal carries over to the usual one, once, and stays where it was too.
    const old=(tricks,count,last)=>({tricks,times:Array.from({length:tricks},(_,i)=>last-1000*(tricks-1-i)),ms:last+500,...count&&{count}});
    for(const[first,now,say,last]of[[old(6,3,60000),null,'Conjurer ×3',60000],[old(6,3,60000),old(5,9,40000),'Conjurer ×3',60000],[old(4,3,60000),old(5,2,40000),'Trickster ×2',40000],[old(5,3,60000),old(5,2,40000),'Trickster ×5',40000],[old(5,0,30000),old(5,2,40000),'Trickster ×3',30000]]){
     const c=await open(phone);await c.evaluate(b=>localStorage.setItem('tricks',JSON.stringify({best:b})),{[FIRST]:first,...now&&{[V]:now}});
-    for(let n=0;n<2;n++){await c.reload();await near(c);assert.equal(await text(c,'say'),'Your level: '+say)}
+    for(let n=0;n<2;n++){await c.reload();await near(c);assert.equal(await text(c,'say'),say)}
     assert.deepEqual(await c.evaluate(([V,F])=>[read().best[V].times.at(-1),read().best[F]],[V,FIRST]),[last,first]);
-    if(first.tricks===4){await end(c,3,9000);await c.goto(root+'tricks/?finish=off');await end(c,8,9000);await c.goto(root+'tricks/');await near(c);assert.equal(await text(c,'say'),'Your level: '+say,'only once')}assert.deepEqual(c.errors,[])}
-   {const c=await open(phone);await c.evaluate(()=>localStorage.setItem('tricks',JSON.stringify({best:{'{"pieces":50,"last":true,"guarantees":true}':{tricks:2,times:[1,2],ms:3}}})));await c.goto(root+'tricks/?pieces=50');await near(c);assert.equal(await text(c,'say'),'Your best: 2 tricks')}
+    if(first.tricks===4){await end(c,3,9000);await c.goto(root+'tricks/?finish=off');await end(c,8,9000);await c.goto(root+'tricks/');await near(c);assert.equal(await text(c,'say'),say,'only once')}assert.deepEqual(c.errors,[])}
+   {const c=await open(phone);await c.evaluate(()=>localStorage.setItem('tricks',JSON.stringify({best:{'{"pieces":50,"last":true,"guarantees":true}':{tricks:2,times:[1,2],ms:3}}})));await c.goto(root+'tricks/?pieces=50');await near(c);assert.equal(await text(c,'say'),'Best: 2 tricks')}
    assert.deepEqual([...p.errors,...q.errors],[])},
   practice:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},p=await open(phone,'?seed=1921'),f=await finger(p),say=async()=>{await near(p);return p.textContent('#say')},ghosts=()=>p.evaluate(()=>ghosts.map(g=>[g.k,g.tricks]));
@@ -155,6 +155,28 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
    // Two pages with the same game half played: it counts once.
    const d=await open(phone,'?seed=1921');await plain(d,()=>game.placed>=50);const e=await d.context().newPage();await e.goto(root+'tricks/?seed=1921');assert.equal(await e.evaluate(()=>game.placed),50);
    await plain(d,()=>false);await plain(e,()=>false);assert.deepEqual(await best(d),[10,1]);assert.deepEqual([...p.errors,...q.errors,...c.errors,...d.errors],[])},
+  count:async()=>{
+   const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},p=await open(phone,'?seed=347'),line=async p=>{await near(p);return p.textContent('#say')},sum=a=>a.reduce((x,y)=>x+y,0);
+   const put=(p,k)=>p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k),plain=async(p,n)=>{while(!await p.evaluate(()=>game.over)&&await p.evaluate(()=>game.placed)<n)await put(p,(await choose(p)).k)},tallies=p=>p.evaluate(()=>tally());
+   const V='{"pieces":100,"last":true,"guarantees":false,"finish":2}',by=a=>[0,1,2,3,4,5,6].map(k=>a.filter(x=>x===k).length);
+   assert.equal(await line(p),'');await plain(p,1);assert.equal(await line(p),'1 piece');await plain(p,30);assert.equal(await line(p),'30 pieces');const pieces=await p.evaluate(()=>game.pieces.slice(0,30));
+   assert.deepEqual(await tallies(p),{[V]:{play:by(pieces),practice:Array(7).fill(0)}});await p.reload();assert.equal(await line(p),'30 pieces','a reload neither loses nor adds any');
+   // Finish, practise a little, give up, then another variant: all in one total, kept apart underneath.
+   await plain(p,100);const level=await p.evaluate(()=>LEVELS[game.tricks]);assert.equal(await p.textContent('#lifetime'),'100 pieces so far');await p.waitForTimeout(1600);await shot(p,'count-end');
+   await p.tap('#lifetime');assert(await p.isVisible('#stats'));await p.tap('#statsClose');await p.tap('#same');await plain(p,12);await p.tap('#restart');await p.tap('#restart');await near(p);assert.equal(await line(p),level+' · 112 pieces');
+   await plain(p,5);await p.goto(root+'tricks/?pieces=20');await plain(p,3);assert.match(await line(p),/120 pieces$/);let t=await tallies(p);assert.deepEqual(Object.values(t).map(x=>[sum(x.play),sum(x.practice)]),[[105,12],[3,0]]);
+   // The card. The clock stands still while it is open, and it can't be played through.
+   await p.goto(root+'tricks/');await plain(p,2);await p.waitForTimeout(400);await p.tap('#say');assert(await p.isVisible('#stats'));const at=await p.evaluate(()=>[elapsed(),game.placed]);await p.touchscreen.tap(195,540);await p.waitForTimeout(200);assert.deepEqual(await p.evaluate(()=>[elapsed(),game.placed]),at);
+   assert.equal(await p.textContent('#statsAll'),'122 pieces');assert.equal(await p.textContent('#statsNote'),'12 in practice');assert.equal(await p.textContent('#statsLevel'),level);
+   t=await tallies(p);const all=[0,1,2,3,4,5,6].map(k=>sum(Object.values(t).map(x=>x.play[k]+x.practice[k])));assert.deepEqual(await p.$$eval('#types b',e=>e.map(x=>+x.textContent)),all);assert(Math.abs(sum(await p.$$eval('#types span',e=>e.map(x=>parseFloat(x.textContent))))-100)<.5);await shot(p,'count-card');
+   await p.tap('#statsClose');assert(await p.isHidden('#stats'));await p.waitForTimeout(100);assert((await p.evaluate(()=>elapsed()))>at[0]);
+   // Big numbers, and a small phone.
+   const small=await open({viewport:{width:320,height:568},isMobile:true,hasTouch:true,deviceScaleFactor:2});await small.evaluate(V=>{localStorage.setItem('tricks-pieces',JSON.stringify({[V]:{play:[18000,17000,17500,17200,17900,17100,16800],practice:[1200,900,1000,1100,900,1000,950]}}));localStorage.setItem('tricks',JSON.stringify({carried:true,best:{[V]:{tricks:3,times:[1,2,3],ms:4,count:1000}}}))},V);await small.reload();
+   assert.equal(await line(small),'Apprentice ×1000 · 128,550 pieces');assert(await small.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.getElementById('rotate').getBoundingClientRect().bottom<=innerHeight));await small.tap('#say');await shot(small,'count-small');
+   assert(await small.evaluate(()=>{const a=document.querySelector('.stats .card').getBoundingClientRect(),b=document.getElementById('wrap').getBoundingClientRect();return a.top>=b.top-8&&a.bottom<=b.bottom+8}),'the card fits the board');
+   // From games kept before there was a total, the one in hand included.
+   const old=await p.evaluate(()=>{const was=tally();localStorage.removeItem('tricks-pieces');return was});await p.reload();assert.deepEqual(await tallies(p),old);
+   assert.deepEqual([...p.errors,...small.errors],[])},
   luck:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true},own=require('../luck.js').ready;
    if(!own){const p=await open(phone,'?luck=1');assert(await p.isHidden('#luckBox'));assert.equal(await p.evaluate(()=>settings.luck),0);standIn=true}
@@ -170,8 +192,8 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
    while(!await p.evaluate(()=>game.over))await put((await choose(p)).k);await p.evaluate(()=>document.getElementById('myth').hidden=true);const b=await p.evaluate(()=>read().best),t=await p.evaluate(()=>game.tricks);assert.deepEqual(Object.keys(b),[V+',"luck":1}']);assert((await p.textContent('#level')).length);await p.waitForTimeout(800);await shot(p,'luck-end');
    // Practice: the same moves give the same pieces, whatever luck is set for the next game.
    s=await state();await p.tap('#less');await p.tap('#same');assert.equal((await state()).luck,1);while(!await p.evaluate(()=>game.over)){const g=await p.evaluate(()=>ghosts.map(g=>g.k));assert.equal(g.length,1);await put(g[0])}assert.deepEqual([(await state()).pieces,(await state()).board],[s.pieces,s.board]);
-   assert.equal(await p.evaluate(()=>game.tricks),t);await p.evaluate(()=>document.getElementById('myth').hidden=true);await p.waitForTimeout(800);await p.tap('#again');assert.equal((await state()).luck,.5);assert.equal(await say(),'');
-   await p.goto(root+'tricks/?luck=0');s=await state();assert.equal(s.variant,V+'}');assert.equal(await say(),'');assert(await p.isHidden('#odds'));assert(await p.isVisible('#luckBox'));
+   assert.equal(await p.evaluate(()=>game.tricks),t);await p.evaluate(()=>document.getElementById('myth').hidden=true);await p.waitForTimeout(800);await p.tap('#again');assert.equal((await state()).luck,.5);assert.match(await say(),/^Luck \+0.5 · [\d]+ pieces$/);
+   await p.goto(root+'tricks/?luck=0');s=await state();assert.equal(s.variant,V+'}');assert.match(await say(),/^\d+ pieces$/);assert(await p.isHidden('#odds'));assert(await p.isVisible('#luckBox'));
    for(let n=0;n<9;n++)if(await p.isEnabled('#less'))await p.tap('#less');assert.equal(await p.textContent('#luck'),'−2');assert.equal((await state()).luck,-2);assert.deepEqual(p.errors,[]);
    // Without a worker everything is the same, only worked out later.
    const c=await b2(phone);assert.equal(await c.evaluate(()=>worker),null);for(let n=0;n<5;n++)await tap(c,await finger(c));assert((await c.evaluate(()=>late))>=5);standIn=false},

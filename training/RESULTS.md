@@ -1539,7 +1539,7 @@ The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by
 
 ## Teaching the network what happens 3 to 30 pieces later
 
-**It learns some of it, but not enough: with the new network, the error variance of the search's gaps between rival landings falls by 10.4 ± 1.7%, and the [mark set beforehand](PLAN.md) was 15%. So it wasn't raced.** The gain was still growing with more labels when the hour of labelling was up.
+**It learns some of it, but not enough: with the new network, the error variance of the search's gaps between rival landings falls by 10.4 ± 1.7%, and the [mark set beforehand](PLAN.md) was 15%.** But a race decided on afterwards has it 0.090 ± 0.018 Tetrises ahead with search, so more labels are being made. The gain was still growing with more labels when the hour of labelling was up.
 
 The network is Tetris-only 1, playing for Tetrises only. Test: 3,579 positions with a rival within 75 points, from 310 separate races by the record search, 64 playouts of 10 pieces a landing, luck out. Used once, on one network.
 
@@ -1564,9 +1564,21 @@ If that goes on, 15% on the test needs about four times the labels, so about thr
 - **Left free, the network's own gaps improve much more, and search gets worse.** With nothing holding its other values, what its plain gaps miss fell by 38%, but the search's error rose by 9.4 ± 3.5% and its choices lost 2.3 ± 0.7 points a position. Better values on the boards you label aren't better values where search looks. The fits here hold a few random other landings near their old values.
 - **Labels after 3 pieces did worse than after 10**, though not clearly: 5.0 against 6.3% on the landings, 4.9 against 7.2% through the search, where the learning rate differed too.
 - **Choosing the fit.** 25 fits were tried on validation. The one tested was tied for best there (11.3%, against 11.4%) and moved other values less. Validation flattered it only a little.
-- **The choices can't settle it.** 6.6% changed, worth +0.16 ± 0.22 points a position. That doesn't lose, which the plan asked, but it doesn't show a gain either. Whether a 10% cut shows in races wasn't tested.
+- **The choices can't settle it.** 6.6% changed, worth +0.16 ± 0.22 points a position. That doesn't lose, which the plan asked, but it doesn't show a gain either. The race below does.
 
-[Test landings](results/playouts/test.csv.gz) · [every fit on validation](results/playouts/validation.csv) · [the network tested](models/playouts/tetris-only-1-searchfit.bin), not raced. Labels come from [`headroom.c`](src/headroom.c) through [`playout_labels.py`](tools/playout_labels.py), are revalued by [`revalue.c`](src/revalue.c) and scored by [`playfit.py`](tools/playfit.py).
+**An exploratory race, decided after the test failed: the new network makes 0.090 ± 0.018 more Tetrises a race with luck out,** 0.076 ± 0.055 plain. So the error measure does turn into Tetrises, at roughly the rate guessed (about 0.07 for 10%). 4,096 paired races on blocks 0–15, both players with the record's search at price .0002. The bar for going on, set before the race, was 0.04 and two standard errors.
+
+| | Tetrises, luck out | Tetrises, plain | NES score, % of max | Topped out | Average luck, points |
+|---|---:|---:|---:|---:|---:|
+| Taught by playouts | 24.37 ± 0.02 | 24.36 ± 0.05 | 75.14 | 16.8% | −14 ± 63 |
+| Tetris-only 1, the record player | 24.28 ± 0.01 | 24.29 ± 0.05 | 74.98 | 13.8% | +4 ± 61 |
+
+- **Not quite equal time.** At the same price the new network looks at 11% more boards and took 8% longer on a shared machine. For the earlier record network, 10% more time was worth [about 0.01](#better-search-with-the-same-network), so that isn't the reason.
+- These are development races, one fit. It isn't a record or a confirmation. The pruner and the table were fitted to the old network.
+
+[Every race](results/playouts/races.csv.gz)
+
+[Test landings](results/playouts/test.csv.gz) · [every fit on validation](results/playouts/validation.csv) · [the network tested](models/playouts/tetris-only-1-searchfit.bin). Labels come from [`headroom.c`](src/headroom.c) through [`playout_labels.py`](tools/playout_labels.py), are revalued by [`revalue.c`](src/revalue.c) and scored by [`playfit.py`](tools/playfit.py).
 
 ## Learning from a cohort
 
@@ -1852,6 +1864,34 @@ Every run carries on the [record network](#averaged-from-scratch-networks-with-s
 - **At 6,000 updates,** without search and with 1,000-update averages, the two kinds were 0.09 ± 0.04 and 0.25 ± 0.04 Tetrises behind. The races with search planned there were dropped after [a judge](#search-and-longer-training-fix-the-same-mistakes) saw no gain, to save three hours. That judge missed the loss without search too.
 - The ± is race luck. Two sets of pieces from one starting network say little about how much such runs vary.
 - [Every race](results/self-search.csv.gz); blocks 8–15 are in [Turbo8's file](results/testset/check-races.csv.gz).
+
+### Better targets, and why they don't help by themselves
+
+**Values backed up by the search are much closer to the truth, but training on them alone adds nothing with search: −0.011 ± 0.017 Tetrises a race.** Letting the search pick the moves is what gave the 0.09. The checks were [fixed beforehand](PLAN.md#are-the-searchs-own-values-better-targets-fixed-23-december-0540-utc-before-any-value-was-computed).
+
+**1. Are they closer? Yes, it passes.** On 1,183 rivals at 785 positions of [stored playouts](#how-much-is-left-to-gain-at-340-pieces) (student network), the error variance of the gap between two landings after 10 more pieces, against one ahead:
+
+| Value from | Error left | Typical error, points | An update costs |
+|---|---:|---:|---:|
+| one ahead, the ordinary target | 1 | 37 | 1 |
+| two ahead (`LOOK=3`) | 0.78 ± 0.03 | 33 | 2.4 times |
+| three ahead (`LOOKDEEPER=1`) | **0.41 ± 0.03** | 24 | 11 times |
+| three ahead, one reply at each step | 0.57 ± 0.04 | 28 | |
+
+These are near-ties, chosen because the look two ahead puts them within 75 points, so the figures say little about other boards.
+
+**2. Did training on two-ahead targets help? No.** The networks above, raced again on blocks 8–15 with the luck out, 2,048 races each, less the ordinary run on the same pieces, in Tetrises:
+
+| | Pieces 1 | Pieces 2 | Both | Plain, each |
+|---|---:|---:|---:|---:|
+| Searched targets | +0.002 ± 0.024 | −0.024 ± 0.025 | **−0.011 ± 0.017** | −0.05 ± 0.07, −0.01 ± 0.08 |
+| Searched targets and play | +0.109 ± 0.025 | +0.065 ± 0.025 | **+0.087 ± 0.018** | +0.13 ± 0.08, +0.12 ± 0.08 |
+
+**3. An update with three-ahead targets costs 11 times an ordinary one,** or 8 with two landings and 80% pruning.
+
+- **What it suggests:** the boards a network trains on matter more than how good their targets are. A network this size may not be able to hold the better values, or it gets better on boards the search doesn't look at. [Turbo3's fits](#teaching-the-network-what-happens-3-to-30-pieces-later) show the second can happen. Neither is proved here.
+- Not tested: searched play with ordinary targets, and three-ahead targets in training.
+- [Errors](results/search-targets/error.csv), [cost](results/search-targets/cost.csv), [races](results/search-targets/races.csv.gz), [`src/targets.c`](src/targets.c), [`tools/targets.py`](tools/targets.py).
 
 ## Training more on difficult positions
 
@@ -3089,7 +3129,7 @@ Points at 340 pieces, blocks 0–7 (2,048 races), and 1,000 pieces, blocks 0–3
 
 - **The gain is from speed.** Rows only fits in about 1.8 times the updates in the same time. The comparison at equal updates wasn't made.
 - Each seed ran beside its rival at the same priority, so both saw the same machine speed. The second pair of seeds got fewer updates because other work was running.
-- One seed gives most of the lead (+773; the others are +45, +380 and +265).
+- **Half of the largest lead may be the side of the well.** The seeds are +773, +45, +380 and +265. In the +773 pair the rows-and-columns network keeps its well on the left and the rows-only one on the right, which is [worth about 0.91 points of max](#a-right-well-causes-a-higher-score) (371 points) by itself. All the other six have a right well. Taking that off leaves +273 ± 82 for the four, and the three fair pairs alone give +230 ± 98. This was noticed on 23 December, after the first report.
 - Build with `CFLAGS=-DCOLF=0`.
 
 ### Network size with search

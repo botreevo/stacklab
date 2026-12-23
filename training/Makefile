@@ -286,6 +286,11 @@ goal: $(BUILD)/goal
 $(BUILD)/goal: src/goal.c src/searcher.c FORCE | $(BUILD)
 	for x in "nes 0" "rival 1" "mine 1"; do set -- $$x; $(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$$2 $$(for f in Open Move Miss Win Judge Aim; do echo -DsearcherX$$f=$$1$$f; done | sed s/searcherX/searcher/) -c src/searcher.c -o $(BUILD)/searcher-$$1.o || exit 1; done
 	$(CC) $(GOAL) -DTETRIS_ONLY=1 $< $(BUILD)/searcher-*.o -lm -o $@
+# The boards at the end of a look two pieces ahead, and what the search thinks of them. Flags as for a searching race.
+$(BUILD)/leaves: src/leaves.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+$(BUILD)/leaflabels: src/leaflabels.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
 # What a searching player thinks each board is worth, by how far it looks: src/targets.c. Flags as for a searching race.
 $(BUILD)/targets: src/targets.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@

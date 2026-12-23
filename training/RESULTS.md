@@ -297,7 +297,7 @@ All 400 cells have to go in ten four-line clears. The board is empty at the end,
 - **All 100 fixed, on the same 4,000 deals as before:** the player's guide found 573, 14.3%, with up to 3 million boards. One of them is a deal the wide search had left open, so the bracket there goes from 16.9–17.7% to 17.0–17.7%. It missed 106 that the wide search had. The 29 left are still open after 20 million boards each.
 - **For speed the two are about level at first, and the wide one is better for more.** On 400 deals, with the same lists from the end: 46 solved in 9 seconds with the player and 6 with the wide search, then 61 in 31 seconds against 68 in 47.
 
-**Checks.** All 4,000 answers rest on proofs or on moves. Every ten found was replayed by the game's own rules, by [`src/tensettled.c`](src/tensettled.c): each landing is a legal one, only four lines clear at once, and the last board has a chance of ten above zero by adding up every ending. No deal solved here was among those proved impossible before.
+**Checks.** Every ten found was replayed by the game's own rules, by [`src/tensettled.c`](src/tensettled.c): each landing is a legal one, only four lines clear at once, and the last board has a chance of ten above zero by adding up every ending. No deal solved here was among those proved impossible before.
 
 [Every settled deal with its moves](results/tens/settled.csv.gz), [the best boards](results/tens/settled-best.csv), [share by budget](results/tens/guided.csv). The search is [`tools/tenshare.cpp`](tools/tenshare.cpp) built with `-DGUIDE` and [`src/tenguide.c`](src/tenguide.c).
 

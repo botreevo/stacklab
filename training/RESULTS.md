@@ -338,6 +338,84 @@ Two players have a board each and the same pieces, and the higher score after 13
 - **When:** with search, half of the games given up go by piece 41 and a quarter by piece 26. [The same for 8 and 9 or more](results/restarts-when.csv).
 - **Counting:** 600,000 games without search and 40,000 with, seeds 8,000,000 on. The rule comes from 300,000 of those without search and is scored on the others. Tens are counted by the exact chance once it's known, and the player's chance is held there from then on. The kinder figures are calculated. The factor itself was [checked by play](#playing-for-n-or-more-tetrises-first-round). [All rules](results/ten-restarts.csv).
 
+### How kind is a deal? The chance of ten from the pieces alone
+
+![Chance of ten by the number of I pieces, for an even and an odd number of T](results/kind/i-and-t.png)
+
+**Deals differ enormously, and the first 97 pieces show it. The kindest tenth of deals give the perfect-ten player a ten 2.96% of the time, 1 in 34, and hold 56% of all its tens. The unkindest half gives 0.03%, 1 in 3,800.** A network of 14,273 weights reads the pieces in order and says how likely a ten is, with no board and no play. On 800,000 deals it had never seen, what it says is what happens.
+
+The player is the [perfect-ten player](#playing-for-a-perfect-ten) without search. The last piece is a known I and the ending is the kinder one. It makes ten in 0.529 ± 0.006% of these deals, 1 in 189. The last three pieces aren't in the input, because the kinder ending chooses them by the player's board. Instead, the player's chance with three pieces to come is worked out exactly over every ending. So each deal counts with one exact chance, and "tens" below are sums of those.
+
+**By number of I pieces in the first 97:**
+
+| I pieces | Share of deals | Chance of ten | With an even number of T | With an odd number of T |
+|---:|---:|---:|---:|---:|
+| 8 or fewer | 5.3% | 0.001% | 0.001% | 0 |
+| 9–10 | 11.2% | 0.04 ± 0.00% | 0.06 ± 0.01% | 0.02 ± 0.00% |
+| 11–12 | 19.2% | 0.15 ± 0.01% | 0.23 ± 0.01% | 0.08 ± 0.01% |
+| 13–14 | 22.8% | 0.38 ± 0.01% | 0.56 ± 0.02% | 0.21 ± 0.01% |
+| 15–16 | 19.6% | 0.67 ± 0.02% | 0.97 ± 0.03% | 0.37 ± 0.02% |
+| 17–18 | 12.5% | 1.03 ± 0.02% | 1.45 ± 0.04% | 0.60 ± 0.02% |
+| 19–20 | 6.1% | 1.41 ± 0.04% | 2.06 ± 0.07% | 0.77 ± 0.04% |
+| 21–22 | 2.3% | 1.81 ± 0.07% | 2.61 ± 0.13% | 1.00 ± 0.07% |
+| 23 or more | 0.9% | 2.12 ± 0.13% | 3.12 ± 0.23% | 1.18 ± 0.12% |
+
+- **T has to come out even.** An even number of T among the 97 makes a ten 2.6 times as likely as an odd number. On a chessboard colouring only a T covers three squares of one colour, so ten Tetrises need an even number, and with an odd one a T has to be one of the two before the last I. No other piece's odd or even matters.
+- **S and Z hurt, J and L help, O hurts a little.** At the same number of I, the third of deals with the most S has 0.76 of the average chance, and the third with the fewest 1.21. Z is the same. For J and L it's 1.17 to 1.19 with the most and 0.85 with the fewest. For O it's 0.88 and 1.09.
+- **A long wait for an I hurts, even with the same number of them.** With 14 I pieces a ten comes 0.69% of the time if the longest wait is 16 pieces or fewer, and 0.23% if it's 23 to 30. After a wait of 37 or more there was none in 25,185 deals.
+- **I pieces are worth more late.** At the same total, many in the last quarter give 1.24 times the average chance, and many in the first quarter 0.81. S and Z do most harm in the last quarter too, and next to none in the first.
+
+**How much does each step add?** Each was fitted on 3 million other deals, with settings chosen on 200,000 more, and tested once.
+
+| What it reads | Log loss | Better than a constant guess by | Added by this step | Variance between games explained | Honest in |
+|---|---:|---:|---:|---:|---:|
+| Seven counts, and whether each is odd | 0.029888 | 9.4% | 9.4 ± 0.2 | 1.41 ± 0.05% | 18 of 20 groups, worst 3.0 errors |
+| Also counts by quarter, waits for I, repeats | 0.028144 | 14.7% | 5.3 ± 0.2 | 2.49 ± 0.08% | 16 of 20, worst 4.8 |
+| **All 97 pieces in order** | **0.027273** | **17.3%** | **2.6 ± 0.1** | **3.34 ± 0.11%** | **19 of 20, worst 2.5** |
+
+- **Counts alone don't do nearly as well.** They already say all that counts can: 2,000 deals, each shuffled 50 times and played, put that limit at 1.43 ± 0.22%. The order of the pieces adds more than that again.
+- **Most of it stays unknown.** Even the network explains only 3.3% of the difference between games. That is partly because a rare event is mostly chance, and partly because the player can't see what's coming. I haven't measured how much more a better reader could find.
+
+**Is it honest, at the top too?** Test deals by what the network says:
+
+| It says | Deals | On average it says | What happens | Tens behind it |
+|---|---:|---:|---:|---:|
+| 0 to 0.01% | 216,796 | 0.0017% | 0.0015 ± 0.0005% | 3 |
+| 0.01 to 0.1% | 167,019 | 0.0446% | 0.0486 ± 0.004% | 81 |
+| 0.1 to 0.5% | 196,255 | 0.257% | 0.265 ± 0.008% | 519 |
+| 0.5 to 1% | 92,109 | 0.718% | 0.725 ± 0.02% | 668 |
+| 1 to 2% | 72,970 | 1.41% | 1.42 ± 0.03% | 1036 |
+| 2 to 4% | 39,272 | 2.76% | 2.74 ± 0.06% | 1078 |
+| 4 to 6% | 10,768 | 4.82% | 4.58 ± 0.2% | 493 |
+| 6 to 8% | 3,372 | 6.82% | 6.72 ± 0.3% | 226 |
+| 8 to 10% | 1,062 | 8.79% | 7.67 ± 0.7% | 82 |
+| 10 to 13% | 329 | 11% | 11.2 ± 1% | 37 |
+| more than 13% | 48 | 14.5% | 14.6 ± 4% | 7 |
+
+It meets the rule set beforehand: at least 18 of 20 equal groups within two errors, and none further than four. Above 10% there are only 44 tens behind it, so it's right to within about 1.5 points there, not better. Its highest word on any of these deals is 19.9%.
+
+**Are they kind to every player?** Test deals in tenths by what the network says, unkindest first:
+
+| Tenth | It says | Without search | With search, 4,000 deals a tenth | An earlier network, 400,000 deals | Ordinary player: Tetrises | 9 or more |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0.00% | 0.00% | 0.00 ± 0.00% | 0.00% | 4.9 | 0.0% |
+| 2 | 0.00% | 0.00% | 0.00 ± 0.00% | 0.00% | 5.8 | 0.3% |
+| 3 | 0.01% | 0.01% | 0.01 ± 0.01% | 0.01% | 6.3 | 1.1% |
+| 4 | 0.03% | 0.03% | 0.04 ± 0.02% | 0.03% | 6.6 | 2.9% |
+| 5 | 0.08% | 0.09% | 0.11 ± 0.04% | 0.07% | 6.9 | 5.1% |
+| 6 | 0.17% | 0.18% | 0.37 ± 0.07% | 0.15% | 7.0 | 7.6% |
+| 7 | 0.32% | 0.31% | 0.56 ± 0.08% | 0.29% | 7.2 | 10.5% |
+| 8 | 0.59% | 0.62% | 0.96 ± 0.11% | 0.49% | 7.3 | 14.0% |
+| 9 | 1.09% | 1.09% | 1.53 ± 0.14% | 0.98% | 7.5 | 17.9% |
+| 10 | 3.01% | 2.96% | 4.69 ± 0.26% | 2.69% | 7.7 | 23.7% |
+
+- **With search the same deals are kind,** in the same order. Search makes 1.6 times as many tens on these 40,000 deals. The network's number is for the player without search, so with search a deal's chance is about 1.6 times what it says.
+- **The ordinary known-I player,** which wants the most Tetrises, not ten, also does better on them, 7.7 against 4.9 on average. The earlier network is the same player after 6,000 updates, so that isn't an independent check.
+
+**To use it:** [`browser/kind.js`](browser/kind.js) with [`browser/kind.bin`](browser/kind.bin), 57 KB. It takes 97 pieces as numbers 0 to 6 for I O J L S Z T and gives one chance between 0 and 1, in 4 ms here. It agrees with the C to 5 parts in a million on 300 deals. It says nothing useful before 97 pieces are known, and it's about this player, not a person.
+
+[By count of every piece](results/kind/counts.csv), [I with even and odd T](results/kind/i-and-t.csv), [by what it says](results/kind/top.csv), [twenty groups for each step](results/kind/groups.csv), [tenths](results/kind/tenths.csv), [every test deal still alive after 97](results/kind/alive.csv.gz). The network is [`models/hundred/kind-ten.net`](models/hundred/kind-ten.net), by [`src/kind.c`](src/kind.c), [`tools/kind.py`](tools/kind.py) and [`tools/kindmore.py`](tools/kindmore.py). The rule is in [PLAN.md](PLAN.md). One detail was settled on the setting-choosing deals, before the test: a group with no ten at all takes its error from the predicted chance, as its own would be zero.
+
 ### A forecast of the points still to come
 
 **The network gives a chance to each of 64 bands of points still to come, and those chances are right.** It's fitted to 600,000 finished games of the 27K network playing greedily, half of them starting from spoiled boards, and judged on 30,000 others:

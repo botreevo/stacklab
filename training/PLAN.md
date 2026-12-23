@@ -608,6 +608,8 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **With search:** the same player with search plays the deals in each tenth of predicted chance, as many of each as time allows, chosen before it plays. The kind deals should still be the kind ones, by the same rank order and about the same ratio between tenths.
 - **8 or more, and every n below ten,** waits for the new network, and is scored by real results.
 
+**Done for ten,** 23 December, 11:10 UTC: [the result](RESULTS.md#how-kind-is-a-deal-the-chance-of-ten-from-the-pieces-alone). Each n below ten is next.
+
 ## The best small copy with search on fresh races (fixed 23 December, 09:08 UTC, before any scored race)
 
 [The best 13,342-weight copy leads Tetris-only 1 up to about 60 µs a move](RESULTS.md#the-best-small-copy-with-search-against-the-record-network), but it was picked as the best of four partly on those same races. Does it lead on races nobody has used?

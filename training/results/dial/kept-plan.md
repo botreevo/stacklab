@@ -57,3 +57,24 @@ Adam as I'd built it has no bias correction, so its first few hundred steps are 
 **How it will be read:**
 - Step 2 passes the gate and beats step 1 at 1,000 pieces: stage 2 with that recipe.
 - Step 2 fails: the frozen network is worth going on with only if it's no more than 2 standard errors behind Tetris-only 1 at 1,000 pieces. If not, the one-network idea is closed for now.
+
+## Stage 1b: it fails too, so this is closed for now
+
+23 December, 07:40 UTC. One seed. Tetrises a race less Tetris-only 1's, no search, luck out. [340-piece races](kept-stage1.csv) (`gentle`), [1,000-piece races](kept-longer-races.csv) (`frozen`, `gentle1500`).
+
+| | 340 pieces | 1,000 | Topped out at 1,000 |
+|---|---:|---:|---:|
+| Tetris-only 1 itself | 22.4 | 65.2 | 27% |
+| Step 1, frozen | the same by construction | **−15.13 ± .39** | 37% |
+| Step 2, 500 updates | **−0.55 ± .07**, stopped | | |
+| Step 2, 1,000 updates | −0.38 ± .05 | | |
+| Step 2, 1,500 updates | −0.43 ± .05 | **−3.36 ± .23** | 30% |
+
+Plain, step 2 at 1,500 updates is −0.39 ± .15 Tetrises and −0.94 ± .41 points of NES at 340 pieces, and −3.61 ± .44 and −2.99 ± .46 at 1,000.
+
+- **Step 1: what Tetris-only 1 knows isn't enough for the dial.** With only the dial's own inputs and the risk output to train, it's 15 Tetrises behind at 1,000 pieces. At a Tetris rate of 60% it makes about 10 Tetrises a life (25,695 in 2,514 lives). The longer-trained dials make about 30,000 (240,098 in 8 lives).
+- **Step 2: the gentler start did most of what it was for.** The loss at 340 pieces after 1,500 updates went from 4.4 Tetrises to 0.4. But 0.4 is four times what the gate allows, and it didn't shrink between 1,000 and 1,500 updates. At 1,000 pieces the network is worse than the longer-trained dial 1, which is 1.85 ± .41 behind (plain).
+- Three things changed between stage 1 and step 2: the rate, Adam's correction and the frozen start. This doesn't say which one helped.
+- Not tested: whether many more updates would close the gap, a larger network, or more than one seed.
+
+**The checks didn't run as planned.** The trainer saves only on multiples of 100, so asking for every 250 updates gave every 500. The first check waited for a file that never came, and training had passed 1,400 updates before I noticed. The check at 500 fails the rule, so that is where step 2 stopped as a test. The races at 1,000 and 1,500 were played afterwards, to see where it was heading.

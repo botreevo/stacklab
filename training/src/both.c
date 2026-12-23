@@ -196,11 +196,27 @@ static void learnModifier(void){
  modFollow();
 }
 #endif
+#if THREADS>1 && (BUDGETS||CLOCKED||NES==1)
+#error "THREADS in both.c is without BUDGETS, CLOCKED and NES. Build it with EXPECT=1, which zen.c asks for"
+#endif
 static void collectBoth(void){
  refresh();
  for(int i=0;i<N;i++){
+#if THREADS>1
+  // A round moves every board once, and no board's landings depend on another's in the same round.
+  static struct {Board next[7];Pair x[7];} round[Streams];
+  if(i%Streams==0){
+   int size=N-i<Streams?N-i:Streams,from=cursor;
+   EACH(k,size,"omp for schedule(dynamic,1)"){
+    int j=(from+k)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
+    for(int p=0;p<7;p++)round[j].x[p]=pick(&b,p,&s.target,&slow,&base,round[j].next+p);
+   }DONE
+  }
+#endif
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;
+#if THREADS==1
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
+#endif
 #if CLOCKED
   if(b.horizon>DIAL+1){
    Board to[7];double sum=0;for(int p=0;p<7;p++){sum+=clockPick(b,p,b.horizon-DIAL-2,to+p).points;reward+=(to[p].score-b.score)/7.;}
@@ -220,7 +236,13 @@ static void collectBoth(void){
 #if BUDGETS
   if(b.budget){modOdds(&b,odds);for(int p=0;p<7;p++)odds[p]*=7;}
 #endif
-  for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
+  for(int p=0;p<7;p++){
+#if THREADS>1
+   Pair x=round[j].x[p];next[p]=round[j].next[p];
+#else
+   Pair x=pick(&b,p,&s.target,&slow,&base,next+p);
+#endif
+   q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
 #if NES==1
   int piece=nesDeal(b.last,&stream[j]);
@@ -244,6 +266,19 @@ static void learnBoth(void){
  for(int epoch=0;epoch<3;epoch++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
   for(int i=0;i<N;i+=100){
+#if THREADS>1
+   static Table dts[THREADS];static Net gs[THREADS];double off[THREADS][2]={{0}};
+   EACH(part,THREADS,"omp for schedule(static,1)"){
+    memset(dts+part,0,sizeof(Table));memset(gs+part,0,sizeof(Net));
+    for(int j=i+part*100/THREADS;j<i+(part+1)*100/THREADS;j++){
+     Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
+     off[part][0]+=a*a;off[part][1]+=d*d;backBoth(&c,e->weight*a,e->weight*riskSlope(d),gs+part,dts+part,&e->b);
+    }
+   }
+   POOL(gs,dts);DONE
+   if(!epoch)for(int k=0;k<THREADS;k++){pointsError+=off[k][0];riskError+=off[k][1];}
+   kernelGradient(gs,dts);update(gs);continue;
+#endif
    Table dt={0};Net g={0};
    for(int j=i;j<i+100;j++){
     Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=e->b.horizon>DIAL+1&&DIAL?0:logit(&s.net,&c)-e->alive;

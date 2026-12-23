@@ -70,6 +70,11 @@ test: all
 	$(BUILD)/test-traced
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/bothgrad.c -lm -o $(BUILD)/test-bothgrad
 	$(BUILD)/test-bothgrad
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DDIAL=64 -UEXPECT -DEXPECT=1 tests/boththreads.c -lm -ldl -o $(BUILD)/test-boththreads-1
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DDIAL=64 -UEXPECT -DEXPECT=1 -UTHREADS -DTHREADS=4 -fopenmp tests/boththreads.c -lm -ldl -o $(BUILD)/test-boththreads-4
+	$(BUILD)/test-boththreads-1 $(BUILD)/boththreads-1.bin
+	$(BUILD)/test-boththreads-4 $(BUILD)/boththreads-4.bin
+	$(BUILD)/test-boththreads-1 $(BUILD)/boththreads-1.bin $(BUILD)/boththreads-4.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=59 -UCOLUMNS -DCOLUMNS=3 -DBUMPS=0 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/bothgrad.c -lm -o $(BUILD)/test-bothgrad-columns
 	$(BUILD)/test-bothgrad-columns
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/live.c -lm -o $(BUILD)/test-live-rc

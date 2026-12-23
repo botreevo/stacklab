@@ -569,7 +569,7 @@ The first two would make one person's skill mean different things for different 
 - Skill enters as the dealer's budget does in [the 340-piece networks that are told theirs](src/spatial.h), beside the pieces to come, and starts at no effect.
 - Error weights, network size and what counts most follow whatever step 1 settles on.
 
-**Finished means** (fixed 10:45 UTC, before any code for it):
+**Finished means** (fixed 10:42 UTC, before any code for it):
 1. **At the top** it's as good as step 1's network at every goal: not behind by more than twice the error, 40,000 games a goal.
 2. **Its chances come true.** At t = .2, .4, .6, .8 and 1, going for each of 2, 4, 6, 8 and 9: with 100, 90, ... 10 pieces to come, the mean chance of each final count is within 2 points of what happens, and within 3 in each band of claims with 1,000 boards or more. Twice the error is allowed on top. 4,000 games each.
 3. **So do the differences between landings,** since they are all the player goes by. On 1,000 boards, two landings are played on 64 times each at the same skill, and the claimed gap in worth has to match on average, in five bands of gap.

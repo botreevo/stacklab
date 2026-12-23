@@ -221,7 +221,7 @@ static void tabulate(const Net *net,const Table *table){
 #endif
 #if FAST
 #include <immintrin.h>
-_Static_assert(R%2==0&&C%2==0&&D%16==0,"FAST needs even ROWF and COLF, and HID in sixteens");
+_Static_assert(R%2==0&&C%2==0,"FAST needs even ROWF and COLF");
 // The sum of n table rows of m floats, then activated.
 static inline __attribute__((always_inline)) void total(int m,const float *bias,int n,const float *const *t,float *out){
  for(int j=0;j<m;j+=16){
@@ -234,13 +234,16 @@ static inline __attribute__((always_inline)) void total(int m,const float *bias,
 }
 // h = x w for an n by D matrix, with two sums per output so that they overlap in the pipeline.
 static inline __attribute__((always_inline)) void product(int n,const float *x,const float *w,float *h){
- enum {V=D/16};__m512 a[V],b[V];for(int j=0;j<V;j++)a[j]=b[j]=_mm512_setzero_ps();
+ enum {V=(D+15)/16};const __mmask16 last=D%16?(1<<D%16)-1:0xffff; // the last sixteen may be part full
+#define Lane(j) ((j)==V-1?last:0xffff)
+ __m512 a[V],b[V];for(int j=0;j<V;j++)a[j]=b[j]=_mm512_setzero_ps();
  for(int i=0;i<n;i+=2){
   __m512 u=_mm512_set1_ps(x[i]),v=_mm512_set1_ps(x[i+1]);
 #pragma GCC unroll 8
-  for(int j=0;j<V;j++){a[j]=_mm512_fmadd_ps(u,_mm512_loadu_ps(w+i*D+j*16),a[j]);b[j]=_mm512_fmadd_ps(v,_mm512_loadu_ps(w+i*D+D+j*16),b[j]);}
+  for(int j=0;j<V;j++){a[j]=_mm512_fmadd_ps(u,_mm512_maskz_loadu_ps(Lane(j),w+i*D+j*16),a[j]);b[j]=_mm512_fmadd_ps(v,_mm512_maskz_loadu_ps(Lane(j),w+i*D+D+j*16),b[j]);}
  }
- for(int j=0;j<V;j++)_mm512_storeu_ps(h+j*16,_mm512_add_ps(a[j],b[j]));
+ for(int j=0;j<V;j++)_mm512_mask_storeu_ps(h+j*16,Lane(j),_mm512_add_ps(a[j],b[j]));
+#undef Lane
 }
 #endif
 static inline int way(uint64_t key){return (int)(key*0x9E3779B97F4A7C15ull>>40)%Ways;}

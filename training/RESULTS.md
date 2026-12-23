@@ -1947,6 +1947,20 @@ The chances it states are up to 2.7 points too high, a bit more so than at 24,00
 
 Turbo12 finds the same lead over the ordinary player for the first seed on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
 
+**A network 3.6 times the size makes them more often after as many updates: +1.12 ± 0.15 points in the mean over 5 to 9.** That's two networks of 188,844 weights against the two of 52,548, all at 24,000 updates, on the same 10,000 deals a goal. They start from the first round's state, widened with two different seeds.
+
+| Goal | Usual size, two seeds | Larger, two seeds | Gain, mean of two on mean of two | The larger ones' claims |
+|---|---:|---:|---:|---:|
+| 5 or more | 94.0 / 94.1% | 94.6 / 95.0% | +0.7 ± 0.2 | 95.9 / 96.0% |
+| 6 or more | 85.8 / 85.2% | 86.5 / 87.2% | +1.4 ± 0.3 | 88.1 / 88.1% |
+| 7 or more | 69.0 / 69.3% | 70.4 / 70.4% | +1.2 ± 0.4 | 71.1 / 71.1% |
+| 8 or more | 44.0 / 44.2% | 45.8 / 45.2% | +1.4 ± 0.4 | 45.5 / 45.6% |
+| 9 or more | 17.2 / 17.0% | 18.6 / 17.4% | +0.9 ± 0.3 | 16.3 / 16.5% |
+
+- **It isn't better for the time spent.** The usual size at 48,000 updates averages 63.2% over the five goals, and the larger ones at 24,000 average 63.2 and 63.0%. A larger update takes two to three times as long and a larger game about twice.
+- What the larger ones reach at 48,000 updates isn't known yet.
+- The errors are for the deals. Two trainings of each size are too few to give one for the training, but each larger network is ahead of each usual one. Ten wasn't measured.
+
 ### One network for all ten goals, with the ten player as a teacher
 
 **One network of this size can do ten or the other goals well, but not both.** Errors are counted evenly, except in the output for ten. While ten is still possible, the separate ten player says what that output should be, and its errors count the old way times a weight. Three weights, each for 12,000 updates more from the even network's state. Against the even network at 24,000 updates, on the same games without search:

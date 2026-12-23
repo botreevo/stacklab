@@ -4,10 +4,10 @@
 #        endless40.sh on OUT SEED [TO]     carries one on, four threads, to TO updates (50,000)      Rerun to resume either.
 # No survivor, no series of prices, no boards from other networks: AIM moves the price on dying by itself (src/selfprice.c), and the
 # bank fills from the player's own deaths. EDGE=1 pays 300 for a Tetris outside columns 1 and 10 during the short starts only.
-# START is their length (4,000 updates). AIM (.4) is the rate to hold. The shape is H/R/C/D (24/36/24/96, 115,670 weights).
+# ALL is the whole length (50,000), for a shorter finish. START is their length (4,000 updates). AIM (.4) is the rate to hold. The shape is H/R/C/D (24/36/24/96, 115,670 weights).
 set -e
 cd "$(dirname "$0")/.."; T=$PWD; what=$1; mkdir -p "$2"; O=$(cd "$2" && pwd); shift 2
-H=${H:-24}; R=${R:-36}; C=${C:-24}; D=${D:-96}; first=${START:-4000}; ALL=50000; B=$O/build
+H=${H:-24}; R=${R:-36}; C=${C:-24}; D=${D:-96}; first=${START:-4000}; ALL=${ALL:-50000}; B=$O/build
 exec 8>"$O/build.lock"; flock 8
 if [ ! -e "$B/ok" ]; then
  f="-DROWF=$R -DCOLF=$C -DHID=$D -DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DLONG_CYCLE=1"; mk="make -s ARCH=native CAP=1 WIDTH=$H SPATIAL=1 DELTA=2"

@@ -1164,6 +1164,20 @@ This selection is part of the recipe. Its cost, all starts together, is in the t
 - One start can't show that the recipe is reliable. A second would be next if it isn't worse.
 - **It gets more updates:** 50,000 against 19,500. So a win would be for the recipe with its length, not for the single stage alone. Core-hours of both are reported.
 
+**Result (21:05 UTC): as good or better.** 6.39M Tetrises a life on seed 47, and 6.20M over three replay seeds, against 2.96M for the edge-well dials: [results](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
+
+### A second start, and the same length as the dials (fixed 23 December, 21:05 UTC, before any of these starts)
+
+Two questions: does the recipe do it again, and is it the recipe or the 50,000 updates?
+
+- **Starts:** seeds 61 to 64, 4,000 updates each, as before. One counts if at least 20% of its lines are Tetrises and **columns 1 and 10 together** have at least half of them. That is the wider reading of the first rule, on purpose, because the narrow one passed only one start in four. The lowest seed that counts goes on. If none does, seeds 65 to 68 with `EDGE=1`, then the largest share, as before.
+- **Two finishes from the same state at 4,000 updates:** *short*, to 19,500, the dials' length, with the rate falling over the last 4,875. *Long*, to 50,000 as before. The short one runs first.
+- **Quarter mark for the long one,** 12,500 updates: only the main well. If it has left columns 1 and 10, that is reported and it still runs on, because one start in this recipe going that way is part of the answer.
+- **Judging:** as before, at a 40% rate with search, on replay seeds 47 and 48 together. The dials make 2.96M there.
+- **The recipe repeats** if the long finish makes at least 4.4M, 1.5 times the dials. From 2.96M to 4.4M it's better than the dials but the first start was a lucky one. Under 2.96M, one start in two did no better than the dials.
+- **It's the recipe, not only the length,** if the short finish makes at least 3.8M. From 2.3M to 3.8M it's level with the dials at equal updates, and the extra length did the rest. Under 2.3M it's worse at equal updates.
+- **Cost:** about 24 core-hours. Starts end about 22:20, the short finish about 23:40 and its score 00:20, the long finish about 04:00 and its score 04:40 UTC.
+
 ## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
 
 The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.

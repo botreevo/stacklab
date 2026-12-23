@@ -1780,6 +1780,29 @@ All with search, on the replay seed used for the dials above. Quick estimates, 9
 - **It stayed in the middle after normal scoring came back,** through 11,700 updates, but moves between columns 5 and 6: about half of its Tetrises are in the same column as the one before. Column 10 has under 1%. Wells are from 300,000 pieces without search.
 - Rates come from each network's table ([1](results/dial/rate-table-middle-1.csv), [2](results/dial/rate-table-middle-2.csv)). On fresh pieces every target from 20% to 40% came within 0.4 points ([1](results/dial/rate-check-middle-1.csv), [2](results/dial/rate-check-middle-2.csv)).
 
+#### One stage from random weights, held at a 40% Tetris rate
+
+**A new 115,670-weight player, trained from random weights in one stage, makes about 6.2M Tetrises a life at a 40% Tetris rate. That is about twice the edge-well dials (2.1 times, 1.7–2.5).** It is one start, and it had 50,000 updates against their 19,500, so this doesn't say whether the recipe or its length did it.
+
+All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](results/tetris-larger-steady40.csv), network `models/tetris-s24-36-24-96-steady40-54.bin`.
+
+| Replay seed | New player | Edge-well dial 1 | Edge-well dial 2 |
+|---:|---:|---:|---:|
+| 47, the one the rule used | 6.39M (4.89–8.35M) | 2.79M (2.19–3.56M) | 3.09M (2.44–3.91M) |
+| 48 | 6.48M (4.94–8.50M) | 3.08M (2.38–3.98M) | 2.92M (2.31–3.70M) |
+| 49 | 5.79M (4.45–7.53M) | | |
+| **Together** | **6.20M (5.31–7.24M)** | **2.92M (2.45–3.49M)** | **3.01M (2.54–3.55M)** |
+
+- **By the rule set before training it's "as good or better"** (at least 2.94M on seed 47). Seeds 48 and 49 were added after seeing 47, because the lead was large and only 67 replayed deaths were behind it. Both are reported in full.
+- **Score:** 49.7% of max at a 39.9% rate, 1M pieces with search, no deaths ([data](results/tetris-larger-steady40-play.csv)). The dials score 49.6 and 49.7%. Same shape and search, so the same work a move.
+- **A quarter of the way, at 12,500 updates, it made 1.24M (1.01–1.54M).** The learning rate falls over the last 12,500.
+- **How it works:** the [price on dying](tools/endless40.sh) moves by itself to hold clean play at a 40% Tetris rate (`AIM=.4`). It fell from 1,000 Tetrises to its floor of 300, then climbed to 6.4M at most, and ended at 2.7M. There is no survivor, no series of prices, no dial, and no boards from other networks: the bank of near-death boards fills from its own deaths. [Log](results/tetris-larger-steady40-log.csv).
+- **It isn't an even match with a dial,** which plays many rates with one network. The two networks trained at one price near this rate [made 3.28M and 3.31M](#115670-weights-at-a-price-of-1500000), on other replays.
+- **Choosing the start is part of the recipe.** All four short starts (seeds 51–54, 4,000 updates) learned to make Tetrises. Seed 54 went on because one edge column had over half of them. The rule was loosely worded and settled after seeing the wells; another reading would have picked 53 ([plan](PLAN.md)). The well stayed: column 10 has 78% at the end and column 9 has 20% ([data](results/tetris-larger-steady40-wells.csv)).
+- **Cost:** about 19 core-hours, 5 of them for the four starts. The edge-well dials took about 16 for the two, counting a failed start.
+- **Changed on the way:** the price met a 3M ceiling in the code at 12,400 updates. It was raised to 40M before any lives were measured.
+- **All lives here are replay estimates.** One such estimate was [checked in direct play](#115670-weights-at-a-price-of-1500000) and agreed, with 6 deaths.
+
 #### More search for the 115,670-weight dial
 
 **Searching more boards makes about 1.75 times the Tetrises a life at a 40% Tetris rate (1.57 and 1.94 on the two seeds), for 43% more time a move.** These are replay estimates. Whether the time is better spent this way than on the usual search with a lower threshold isn't known yet. Direct play is running, with its rule below.

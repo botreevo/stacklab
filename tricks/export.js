@@ -21,7 +21,11 @@ const Export=(()=>{
    const made=games.filter(e=>e.variant===v&&!e.practice&&(e.tricks||!e.abandoned)&&e.tricks===b.tricks).length,extra=(b.count||1)-made;
    if(extra>0)of(v).best={tricks:b.tricks,count:extra,ms:round(b.ms),times:(b.times||[]).map(round)}}
   return{id:'balance-'+id,balance:out}}
- const file=(log,before,at)=>{const games=log.filter(complete),of=e=>e.seed+' '+e.variant,times={};for(const e of log)if(e.placed)times[of(e)]=(times[of(e)]||0)+1;
-  return{app:'stackery',v:2,at,records:[...Object.keys(before.balance).length?[before]:[],...games.map(e=>record(e,e.abandoned&&(e.closed||e.practice||times[of(e)]>1)))]}};
- return{complete,record,balance,file}})();
+ // What a game came to, under its own id, for when there is no more room for the game itself.
+ const standIn=e=>({id:e.id,balance:{[e.variant]:{...!e.practice&&(e.tricks||!e.abandoned)&&{best:{tricks:e.tricks,count:1,ms:round(e.ms),times:Array.isArray(e.times)?e.times.map(round):[]}},
+  pieces:Object.fromEntries(['play','practice'].map(k=>[k,Array.from(LETTERS,c=>!!e.practice===(k==='practice')?e.pieces.slice(0,e.placed).split(c).length-1:0)]))}}});
+ // gone: the stand-ins. One isn't needed while the game itself is here.
+ const file=(log,before,at,gone=[])=>{const games=log.filter(complete),here=new Set(games.map(e=>e.id)),of=e=>e.seed+' '+e.variant,times={};for(const e of log)if(e.placed)times[of(e)]=(times[of(e)]||0)+1;
+  return{app:'stackery',v:2,at,records:[...Object.keys(before.balance).length?[before]:[],...gone.filter(b=>!here.has(b.id)),...games.map(e=>record(e,e.abandoned&&(e.closed||e.practice||times[of(e)]>1)))]}};
+ return{complete,record,balance,standIn,file}})();
 if(typeof module!=='undefined')module.exports=Export;

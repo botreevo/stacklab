@@ -29,7 +29,12 @@ function keep(g,variant,ms,practice,quit,times){
  const now=Date.now(),was=logged().find(e=>isObject(e)&&g.id&&e.id===g.id),all=logged().filter(e=>!isObject(e)||!g.id||e.id!==g.id);
  all.push({id:g.id||randomId(),began:was?was.began||was.at-was.ms:now-Math.round(ms),at:now,variant,of:g.settings.pieces,seed:g.seed,tricks:g.tricks,placed:g.placed,topped:g.topped,ms:Math.round(ms),times:times.map(t=>Math.round(t)),...Trail.pack(g),...practice&&{practice},...g.model&&{model:g.model},
   ...quit&&{abandoned:true,left:g.settings.pieces-g.placed,board:Array.from(g.board,v=>v?1:0).join('')}});
- for(let n=LOGGED;n>=1;n>>=1)try{localStorage.setItem(LOG,JSON.stringify(all.slice(-n)));return}catch{}} // if there is no room, the oldest go
+ for(let n=LOGGED;n>=1;n>>=1)try{localStorage.setItem(LOG,JSON.stringify(all.slice(-n)));letGo(all.slice(0,-n));return}catch{}} // if there is no room, the oldest go
+// What they came to stays, for the file. Until a file has been saved there is no need, as what came before the games is worked out only then.
+const GONE='tricks-gone',gone=()=>{const all=fetched(GONE);return Array.isArray(all)?all.filter(b=>isObject(b)&&isObject(b.balance)):[]};
+function letGo(games){
+ if(!games.length||!isObject(fetched(BEFORE)))return;const now=games.filter(e=>isObject(e)&&typeof e.pieces==='string'&&typeof e.moves==='string'&&typeof e.variant==='string'&&Export.complete(e)).map(Export.standIn),ids=new Set(now.map(b=>b.id));
+ try{localStorage.setItem(GONE,JSON.stringify([...gone().filter(b=>!ids.has(b.id)),...now]))}catch{}}
 // Every piece ever placed here, by type, kept apart for each variant and for practice. It goes up as they are placed, and only the first time is
 // it counted from the games kept, so it doesn't lose those that drop off the end of them.
 const TALLY='tricks-pieces',tally=()=>{const all=fetched(TALLY),seven=a=>Array.isArray(a)&&a.length===7&&a.every(isCount);return isObject(all)?Object.fromEntries(Object.entries(all).filter(([,t])=>isObject(t)&&seven(t.play)&&seven(t.practice))):null};
@@ -73,7 +78,7 @@ function games(){
  try{
   if(!isObject(before)){before=Export.balance(log,read().best||{},tally()||{},hand,id);localStorage.setItem(BEFORE,JSON.stringify(before))}
  }catch{return null}
- return JSON.stringify(Export.file(log,before,Date.now()))}
+ return JSON.stringify(Export.file(log,before,Date.now(),gone()))}
 // ---------------------------------------------------------------- state
 let game,ps=[],centres=[],targets=[],lock=-1,dirty=true,flash=null;
 let barred=false; // a link that can't be played here, or not yet

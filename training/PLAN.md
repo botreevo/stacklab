@@ -699,6 +699,7 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
 - **What follows:** if it helps, the record candidate plays with it. If it's level or worse, the candidate keeps the borrowed pruner. If Turbo3's combined network then clearly beats this one, that one gets a refit of its own.
 - **Not a record attempt.** That needs its own plan, on unused blocks. No partial results are read, and whatever this shows is published.
+- **Done, 14:06 UTC: no gain,** −0.021 ± 0.012 with the luck out ([results](RESULTS.md#the-same-question-for-play15)). The heading's time was typed five minutes ahead; this was pushed at 11:10.
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 

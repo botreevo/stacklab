@@ -2119,6 +2119,23 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 
 [Every race](results/playouts/races-candidate-own-pruner.csv.gz) · [pruner quality](results/playouts/candidate-pruner-screen.csv)
 
+### The same question for `PLAY=15`
+
+**Here too its own pruner and table win nothing: −0.021 ± 0.012 Tetrises a race, luck out.** The network is the one taught by both at once that went on, `both-play15`. 8,192 paired races on blocks 0–31, the same pieces for both, at equal network evaluations ([plan](PLAN.md#does-the-best-network-gain-from-its-own-pruner-fixed-23-december-1115-utc-before-the-pruner-was-finished-and-before-any-race)). I guessed +0.03 to +0.05.
+
+| | Price | Tetrises, luck out | Tetrises, plain | Tetris rate | NES score, % of max | Topped out | Average luck, points | Network evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Its own pruner and table | .000277 | 24.35 ± 0.01 | 24.37 ± 0.04 | 76.3% | 75.18 | 15.4% | +26 ± 44 | 964 |
+| Tetris-only 1's | .00025 | 24.37 ± 0.01 | 24.41 ± 0.04 | 76.2% | 75.28 | 17.1% | +42 ± 43 | 962 |
+
+- **Behind by less than two standard errors, so level by the rule,** and the borrowed pruner stays. Plain, −0.033 ± 0.035.
+- **The new pruner is better at its own job.** On the same boards from this network's own races, about 180,000 of them, it drops the best reply 4.4% of the time, against 5.0%. That didn't turn into Tetrises.
+- **It tops out less often,** by 1.7 ± 0.5 points, without making more Tetrises. The candidate's own pruner didn't do that, so it may be this one fit.
+- With the candidate's result above, that's two networks and two separate refits, neither with a gain. The borrowed pruner isn't what holds these networks at +0.07 to +0.09.
+- Time a move was within about 1% over 128 races on block 60, not taking turns, so that's rough.
+
+[Every race](results/playouts/races-both-play15-own-pruner.csv.gz) · [pruner quality](results/playouts/both-play15-pruner-screen.csv)
+
 ### Where less error goes, move by move
 
 **Once playouts have taught a network, cutting its error further buys almost nothing.** Four times the labels gain 0.013 ± 0.006 Tetrises a race over the first playout fit. Adding the search's opinion gains −0.010 ± 0.008 over that. Every taught network does beat Tetris-only 1, by 0.04 to 0.07.

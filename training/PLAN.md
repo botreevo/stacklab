@@ -687,6 +687,40 @@ If a separate layer of outputs is needed for honest chances, as in step 1, it's 
 
 **Time,** on four cores once step 1 is finished: about 1 hour to build and test, 4 to 6 hours for three runs side by side of 48,000 updates (as many as step 1's two rounds, at .3 to .45 seconds each), and 2 hours of checks. So 7 to 9 hours if the first round passes, and about 6 more if it needs a second, as step 1 did. The unknown is whether 64 sums made for best play can also hold what matters to a weak player. The first hour of training shows that at t = .2 and .4, and a wider network, which step 1 is already testing, is the answer if they can't.
 
+## Goals networks for a phone (plan, 23 December, 18:10 UTC; no training until step 2's design is settled)
+
+Asked by the coordinator. The app needs step 1's player, and step 2's at every skill. How much of both fits in 13,000 or 4,000 weights? Turbo12.
+
+**What a small network would save.** With step 2's 100 outputs and the inputs for skill, in KB:
+
+| Filters / row / column / hidden | Weights in step 1's form | In step 2's form | 32-bit | 16-bit | 8-bit | A move, in Chromium |
+|---|---:|---:|---:|---:|---:|---:|
+| 16 / 24 / 16 / 64, today's | 52,418 | 58,780 | 230 | 115 | 57 | .88 ms |
+| 8 / 12 / 8 / 32 | 13,606 | 16,832 | 66 | 33 | 16 | .32 ms |
+| 4 / 8 / 4 / 16 | 4,314 | 5,972 | 23 | 12 | 6 | .18 ms |
+
+- **Times are first ones,** in plain JavaScript as `browser/luck.js` is, on one core of a busy server. They'll be repeated on a quiet one. A phone will be slower. A move is every landing of one piece judged once, 23.5 on average. .04 ms of it is finding them. [`tools/phone_time.js`](tools/phone_time.js) agrees with the C to 1 part in a million, on 1,132 boards. Skill adds no time that matters: a move needs one output for each landing.
+- **So speed isn't a reason to go small, unless there's search or many games to play out.** Today's network answers in about a millisecond. Download size is a reason, but 8-bit weights save as much as the middle size does.
+- If honest chances need outputs of their own, as in step 1, add 6,500, 3,300 or 1,700 weights.
+
+**First, without any training: today's network in 16 and 8 bits.** Each block of weights gets one scale for each of its outputs. The finished network plays goals 5 to 9 that way, 20,000 games a goal, seeds 8,260,000 on, paired with itself unrounded. If 8 bits lose less than a tenth of its lead over the ordinary player, that's the one for a small network to beat.
+
+**Then the two small sizes, once step 2's network is finished:**
+1. **Copies of it.** Earlier, [a copy at 13,342 weights](RESULTS.md#13342-weights-from-a-copy-of-a-stronger-network) was worth 1.1 Tetrises over random weights. At [4,161](RESULTS.md#4000-weights-from-a-copy-of-a-stronger-network) one copy was good and one bad. So four copies a size, from different random weights, each learning all 100 of step 2's chances on 1.3 million boards from its games, at every skill and goal, landings that weren't chosen included.
+2. **The best two of each four,** by the mean over goals 5 to 9 at best play and at t = .4, 4,000 games a goal, seeds 8,280,000 on. (8,290,000 to 8,290,199 are used.)
+3. **Their own training,** as step 2's, 20,000 updates at a rate falling from .0001. From copies the lower rate did better at both sizes. The better one after that, by the same measure on 10,000 games a goal, is the size's network.
+
+**What gets reported,** on seeds 11,000,000 to 11,499,999, once:
+- **How much of step 1's lead each keeps,** goal by goal from 5 to 9 and on average: (small − ordinary) / (finished − ordinary), all without search on the same 20,000 deals a goal. The ordinary player is the full-size one of step 1's test, which it beat by 4.0, 5.3, 6.7, 9.5 and 9.7 points. A share is known to about 5 points of 100 at 5, and better at 9. Goals 1 to 4 are given in points, since there's little lead to keep.
+- **Whether skill means the same:** at t = .1, .2, .4, .6 and .8, going for 2, 4, 6 and 8, how often it makes the goal against step 2's network at the same t. A small network is a weaker player by itself, so it may need its own scale of skill.
+- **Whether its chances come true:** step 2's second check.
+- Size and time, as above, on a quiet core and in Chromium.
+- **Ten** isn't promised. Its own output is reported. If the app must have a real player for ten, the separate one has to be copied too.
+
+**What I'd recommend by:** the smallest download that keeps nine tenths of the lead on average over 5 to 9 and whose chances pass. It's a suggestion: what's worth a few dozen KB is for the app to say.
+
+**Time,** on four cores: about 30 minutes for the rounding, then once step 2 is finished about 1 hour to build and test the copying, 2 hours for eight copies, 4 to 6 for four runs of 20,000 updates and 1 for the test. So 8 to 10 hours, and the updates are the least sure part, since these sizes haven't been timed in step 2's trainer.
+
 ## A player's level, and the forecast from it (steps 3 and 4 of the live forecast; tools built 23 December, waiting for step 2)
 
 [`tools/forecast.py`](tools/forecast.py) takes a player's best, how many times they reached it, and the pieces they've played, and nothing else. It needs a table from step 2: for each skill and goal, the chance of each final count from an empty board, and the mean pieces a game takes. Until step 2 is trained it's tested on a stand-in: 1,000 games at each of 13 skills and 10 goals by step 2's untrained player.

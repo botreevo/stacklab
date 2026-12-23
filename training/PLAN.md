@@ -748,6 +748,7 @@ The best network at 340 pieces, `tetris-only-1-24000`, learnt from two 5x networ
 - **Rule for the way of training,** on the mean of the four less Tetris-only 1. At −0.05 or better, the teachers aren't needed. Below −0.05 by more than twice the error, they still are, at this length. Anything else is unresolved.
 - **Rule for the next step,** from the coordinator: if the best of the four is within 0.10 of Tetris-only 1, it gets its own pruner and table (`tools/refit.sh`) and meets the best player on fresh blocks. The best of four flatters itself, so only those fresh races would count for it.
 - **Also reported, deciding nothing:** what the 24,000 updates added, without search on blocks 0–31.
+- **Price, set 15:22 UTC before any race:** the recipe's four play at .00079. On block 60, all 256 races, they took 0.865 ± 0.015 of the two's time a move at .001 (one standard error), and 1.023 ± 0.019 at .00079. Times are in [`results/tetris-full/timing-on.csv`](results/tetris-full/timing-on.csv). All six networks keep their well on the right.
 
 ## Does the best network gain from its own pruner? (fixed 23 December, 11:15 UTC, before the pruner was finished and before any race)
 

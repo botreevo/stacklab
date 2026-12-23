@@ -23,6 +23,11 @@ static float expectedGain(int d,float gap,float spread){
 static Board adaptive(Board b,int piece,int h){
  Board a[MAXC];float value[MAXC],score[MAXC];int order[1],depth[MAXC]={0},n;
  ranked(&b,piece,h-1,a,value,order,1,0,1);n=landings;if(!n){b.finished=1;return b;}
+#ifdef AIM
+ float extra[MAXC];extras(a,n,h-1,extra);
+#else
+ static const float extra[MAXC];
+#endif
  int tall=maxHeight(&b),band=(tall>=4)+(tall>=8)+(tall>=11);band=band*3+(h>=12)+(h>=60);
  float moved[Levels]={0};int seen[Levels]={0},best=0;
  for(;;){
@@ -31,7 +36,7 @@ static Board adaptive(Board b,int piece,int h){
   for(int d=fitted.levels-1;d>=0;d--)
    later[d]=later[d+1]+(fitted.prior[d]*fitted.shift[d][band]+moved[d])/(fitted.prior[d]+seen[d]);
   int second=-1,pick=-1;best=0;
-  for(int i=0;i<n;i++){score[i]=value[i]+later[depth[i]];if(score[i]>score[best])best=i;}
+  for(int i=0;i<n;i++){score[i]=value[i]+later[depth[i]]+extra[i];if(score[i]>score[best])best=i;}
   for(int i=0;i<n;i++)if(i!=best&&(second<0||score[i]>score[second]))second=i;
   if(second<0)break;
   float top=price;

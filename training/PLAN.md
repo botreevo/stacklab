@@ -146,6 +146,7 @@ Andrew's question: "what if we forced a 340 player to learn centred wells? We co
 - **At 4,000 updates** the searching runs meet taught seed 1 in the same races. If their mean isn't ahead, the coordinator decides whether to go on.
 - **If both tests lead by more than two standard errors,** repeat on blocks 8–15 before asking for reserved races.
 - Scores without search are expected to fall and decide nothing.
+- **Corrected 23 December, 03:15 UTC:** the finished networks and their controls are trained for Tetrises only, so they must choose landings that way too (`TETRIS_ONLY=1`), at price .001, the price [already fixed from timing](RESULTS.md) for Tetris-trained networks. Taught seed 1 keeps NES scoring at .00115. The first look at 4,000 updates missed this and played them by NES scoring: −0.023 ± 0.023 Tetrises against taught seed 1 with luck out, −0.139 ± 0.065 plain, mean of the two. That look doesn't count. It is raced again the right way, on the same blocks, and none of those races had been read when this was written, apart from the scores of eight test races.
 
 ## Is the four-network teacher better with search? (fixed 23 December, 03:00 UTC, before any race)
 

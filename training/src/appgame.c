@@ -2,13 +2,17 @@
    by the app's network or one of ours with the app's search: the SEARCH=3 landings best by value are judged again one piece ahead.
    appgame play PLAYER FIRST LAST     games FIRST to LAST, a line each: seed,points,pieces,lines,tetrises,topped,boards valued,pruner passes,seconds
    appgame value PLAYER < BOARDS      a line a board, LINES_LEFT,ROWS (20 x 3 hex digits from the top, bit 9-x for column x): points still to come,
-                                      without search and, for the app's networks, with it
+                                      without search, for the app's networks with it, and looking one piece ahead
+   appgame gaps PLAYER TEMPERATURE FIRST LAST      what the app's tools/reachfit.wac play prints, move for move: the points each landing's value is short of
+                                      the best, by a player taking a landing with chance e^(-short/TEMPERATURE), for that tool's fit
    PLAYER is app:FILE.weights, a dual network of the app's (docs in src/value.wac there), or ours:FILE.bin, SPATIAL=1 WIDTH=16 CAP=340.
    Built with -DWIDTH=32 -DCAP=100 -DSPATIAL=0 -DDELTA=0 and PIECES=1 it values boards as the app's race score does, with models/38.bin.
    Ours take pieces left: (10 x lines left + LEFTOVER (60) - cells on the board) / 4, at least 1 and at most 340. PAY=tetris counts Tetrises only.
    PIECES=n plays n pieces with no end in lines, as in the app's matches: 130 lines are always left, and HOLD=340 pieces.
    AHEAD=1 or 2 with PRUNER_NET=file plays our own search instead: the SEARCH best landings are judged that many pieces ahead, with only the replies the
    pruner favours (KEEP=.8 of its probability), and two ahead goes on from the REPLIES (1) best of those to each piece.
+   MIRROR=1 shows the pruner the board in a mirror, for a player whose well is on the other side from the pruner's, such as dist5.
+   WEAK=n with TEMPERATURE: the first n pieces are placed carelessly, as gaps does, to value and play on from a messier board.
    BOARDS=file also writes every board after a landing: seed,piece number,lines left,points so far,tetrises so far,finished,rows. */
 #define main eval_main
 #include "eval.c"
@@ -55,9 +59,23 @@ static int choose(Board *a,int n,int look){
  }
  return first;
 }
+static int mirror,mirrored[LANDINGS]; // each landing's number in the mirror
+static void indexMirrored(void){
+ int low[28][4][2];
+ for(int s=0;s<28;s++)for(int m=0;m<2;m++){
+  int c[4],r=9,l=9;for(int i=0;i<4;i++){int y=CELLS[s*8+2*i],x=CELLS[s*8+2*i+1];if(m)x=3-x;c[i]=y*8+x;if(y<r)r=y;if(x<l)l=x;}
+  int bits=0;for(int i=0;i<4;i++)bits|=1<<(((c[i]>>3)-r)*4+(c[i]&7)-l);
+  low[s][m][0]=bits;
+ }
+ for(int s=0;s<28;s++){int t=0,width=0;while(low[t][0][0]!=low[s][1][0])t++;for(int i=0;i<4;i++){int x=CELLS[s*8+2*i+1]-leftOf[s]+1;if(x>width)width=x;}
+  for(int l=0;l+width<=10;l++)for(int k=0;k<2;k++)mirrored[(slotOf[s]*10+l)*2+k]=(slotOf[t]*10+10-width-l)*2+k;}
+}
 static float further(const Board *b,int depth){ // the average over the next piece of the best reply, less what b has earned
  float z[LANDINGS],sum=0;if(b->finished)return 0;
- passes++;prunerPass(b->cols,b->rows,linesLeft(b),z);
+ passes++;
+ if(!mirror)prunerPass(b->cols,b->rows,linesLeft(b),z);
+ else{Board m=*b;float y[LANDINGS];for(int x=0;x<10;x++)m.cols[x]=b->cols[9-x];for(int r=0;r<20;r++){m.rows[r]=0;for(int x=0;x<10;x++)m.rows[r]|=(b->rows[r]>>x&1)<<(9-x);}
+  prunerPass(m.cols,m.rows,linesLeft(b),y);for(int i=0;i<LANDINGS;i++)z[i]=y[mirrored[i]];}
  for(int q=0;q<7;q++){
   int pg[MAXC],pr[MAXC],pc[MAXC],h[10],kept[MAXC],m=placements(b,q,pg,pr,pc,h);float y[MAXC],v[MAXC],top=0;Board c[MAXC];if(!m)continue;
   for(int i=0;i<m;i++)y[i]=z[landing(h,q,pg[i],pr[i],pc[i])];
@@ -76,11 +94,31 @@ static int chooseAhead(Board *a,int n,int look){
  for(int k=0;k<look&&k<n;k++){int j=0;for(int i=1;i<n;i++)if(v[i]>v[j])j=i;v[j]=-INFINITY;float w=earned(a+j)+further(a+j,ahead);if(w>top){top=w;best=j;}}
  return best;
 }
+static int careless(const Board *a,int n,double temperature,int64_t *state){
+ float v[MAXC],best=-INFINITY;double w[MAXC],sum=0;for(int i=0;i<n;i++){v[i]=worth(a+i,0);if(v[i]>best)best=v[i];}
+ for(int i=0;i<n;i++)sum+=w[i]=exp((v[i]-(double)best)/temperature);
+ *state=*state*48271%2147483647;double at=*state/2147483647.*sum;int k=0;while(k<n-1&&at>=w[k])at-=w[k++];
+ return k;
+}
+static int gaps(double temperature,int first,int last){
+ for(int seed=first;seed<=last;seed++){
+  Pieces p={(uint32_t)seed};Board b={0},a[MAXC];int moves=0;double lost=0;int64_t state=(int64_t)seed*7919+1;
+  while(b.linesCleared<130){
+   int n=landings(&b,nextPiece(&p),a),best=0;if(!n)break;
+   float v[MAXC];double w[MAXC],sum=0;for(int i=0;i<n;i++){v[i]=worth(a+i,0);if(v[i]>v[best])best=i;}
+   for(int i=0;i<n;i++){double g=v[best]-v[i];sum+=w[i]=temperature>0?exp(-g/temperature):i==best;printf(i?" %d":"%d",(int)floor(g));}
+   putchar('\n');state=state*48271%2147483647;double at=state/2147483647.*sum;int k=0;while(k<n-1&&at>=w[k])at-=w[k++];
+   lost+=v[best]-v[k];b=a[k];moves++;if(b.finished)break;
+  }
+  printf("game %d %d %d %d %d\n",seed,b.score,b.linesCleared,moves,(int)floor(lost));
+ }
+ return 0;
+}
 int main(int argc,char **argv){
  assert(argc>=3);initTables();initBasis();ours=!strncmp(argv[2],"ours:",5);const char *path=strchr(argv[2],':')+1;
  if(ours){char *a[]={"","0",(char*)path};setup(3,a);}else{assert(!strncmp(argv[2],"app:",4));readApp(path);}
  int look=getenv("SEARCH")?atoi(getenv("SEARCH")):3;if(getenv("LEFTOVER"))leftover=atoi(getenv("LEFTOVER"));tetrisPay=getenv("PAY")&&!strcmp(getenv("PAY"),"tetris");
- if(getenv("AHEAD")&&(ahead=atoi(getenv("AHEAD"))))assert(prunerLoad(getenv("PRUNER_NET")));
+ if(getenv("AHEAD")&&(ahead=atoi(getenv("AHEAD")))){assert(prunerLoad(getenv("PRUNER_NET")));if((mirror=getenv("MIRROR")&&atoi(getenv("MIRROR"))))indexMirrored();}
  if(getenv("REPLIES"))replies=atoi(getenv("REPLIES"));
  if(getenv("KEEP"))keepMass=atof(getenv("KEEP"));
  if(getenv("PIECES"))pieces=atoi(getenv("PIECES"));
@@ -89,16 +127,20 @@ int main(int argc,char **argv){
   int lines;char rows[80];
   while(scanf("%d,%60s",&lines,rows)==2){
    Board b={0};for(int y=0;y<20;y++){int r;assert(sscanf(rows+3*y,"%3x",&r)==1);for(int x=0;x<10;x++)if(r>>(9-x)&1)flip(&b,y,x);}
-   printf("%.2f,%.2f\n",later(b,lines,0),later(b,lines,1));
+   float now=later(b,lines,0),with=later(b,lines,1);double sum=0;b.linesCleared=130-lines;
+   for(int q=0;q<7;q++){Board c[MAXC];int m=landings(&b,q,c);float u=m?-INFINITY:0;for(int i=0;i<m;i++){float w=worth(c+i,1);if(w>u)u=w;}sum+=u;}
+   printf("%.2f,%.2f,%.2f\n",now,with,sum/7);
   }
   return 0;
  }
+ if(!strcmp(argv[1],"gaps"))return gaps(atof(argv[3]),atoi(argv[4]),atoi(argv[5]));
+ int weak=getenv("WEAK")?atoi(getenv("WEAK")):0;double temperature=getenv("TEMPERATURE")?atof(getenv("TEMPERATURE")):75;
  assert(argc==5);FILE *boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"w"):0;
  for(int seed=atoi(argv[3]);seed<=atoi(argv[4]);seed++){
-  Pieces p={(uint32_t)seed};Board b={0},a[MAXC];int moves=0,over=0;clock_t t=clock();valued=passes=0;
+  Pieces p={(uint32_t)seed};Board b={0},a[MAXC];int moves=0,over=0;int64_t state=(int64_t)seed*7919+1;clock_t t=clock();valued=passes=0;
   while(pieces?moves<pieces:b.linesCleared<130){
    int n=landings(&b,nextPiece(&p),a);if(!n){over=1;break;}
-   b=a[ahead?chooseAhead(a,n,look):choose(a,n,look)];moves++;
+   b=a[moves<weak?careless(a,n,temperature,&state):ahead?chooseAhead(a,n,look):choose(a,n,look)];moves++;
    if(boards){fprintf(boards,"%d,%d,%d,%d,%d,%d,",seed,moves,linesLeft(&b),b.score,b.tetrises,b.finished);for(int y=0;y<20;y++)fprintf(boards,"%03x",b.rows[y]);fputc('\n',boards);}
    if(b.finished){over=pieces||b.linesCleared<130;break;}
   }

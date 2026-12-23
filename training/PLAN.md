@@ -1581,6 +1581,8 @@ Whatever fails stays off for that use, and the note on how to switch it on will 
 
 ## Which networks should the TurboStack app use? (fixed 23 December, 22:50 UTC, before any of its scores)
 
+**Done, except searching further: [results](RESULTS.md#networks-for-the-turbostack-app). The taught network for NES points replaces dist5.**
+
 Andrew wants the app's networks brought up to date. Its game is 130 lines from an empty board, scored in NES points, on its own piece sequences. Its judge and AI are dist5, a 51K-weight network with two outputs, looking one piece ahead from the best 3 landings. [`src/appgame.c`](src/appgame.c) plays that game with either side's networks. It gives the same eight games as the app's own record for its earlier network.
 
 1. **Choosing, games 1–1,000:** the taught networks for NES score, the ones for Tetrises only and the record network, all with the app's search. Also how pieces left should be worked out from lines left.

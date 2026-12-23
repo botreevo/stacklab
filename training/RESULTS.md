@@ -2410,6 +2410,28 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Every race and its luck](results/confirmation-1000-tetris-only)
 
+### Teaching from playouts helps at 1,000 pieces too
+
+**The two [playout-taught networks](#teaching-the-network-what-happens-3-to-30-pieces-later) make 0.27 ± 0.08 more Tetrises a race than Tetris-only 1 on average, with the same search and equal network evaluations.** Plain it's +0.32 ± 0.17. At 340 pieces they led by 0.074 ± 0.016, which in proportion would be 0.22 here. The [plan](PLAN.md#the-playout-taught-networks-at-1000-pieces-fixed-23-december-0940-utc-before-their-340-piece-result-was-seen-and-before-any-race-here) was fixed first: 4,096 races each on blocks 232–247, which nothing had used.
+
+| 1,000 pieces, 4,096 paired races | Tetris-only 1 | Playouts, seed 1 | Playouts, seed 2 | Mean lead |
+|---|---:|---:|---:|---:|
+| **Tetrises, luck out** (the test) | 71.49 ± 0.06 | 71.72 ± 0.07 | 71.78 ± 0.06 | **+0.27 ± 0.08** |
+| Lead of each seed, luck out | | +0.24 ± 0.09 | +0.30 ± 0.09 | |
+| Tetrises, plain | 71.55 ± 0.15 | 71.72 ± 0.16 | 72.01 ± 0.15 | +0.32 ± 0.17 |
+| Tetris rate | 74.33% | 74.75% | 74.75% | +0.42 ± 0.07 points |
+| NES score, % of max, plain | 75.42 | 75.52 | 75.83 | +0.25 ± 0.18 |
+| Topped out | 16.5% | 21.3% | 20.1% | +4.2 ± 0.7 points |
+| with more than 20 pieces left | 5.2% | 6.0% | 5.5% | |
+| Average luck, points | +58 ± 124 | −2 ± 132 | +220 ± 125 | |
+| Network evaluations a move | 797 | 790 | 794 | |
+
+- **They top out more, and it doesn't cost them the lead.** Most of the extra comes in the last 20 pieces.
+- **Limit:** two fits of one recipe, from one starting network, with that network's pruner and table. The ± is race luck only.
+- **Not a record.** The [record](#1000-pieces-confirmed) stands until one of these is confirmed on unused blocks by a plan of its own.
+
+[Every race and its luck](results/playout-1000), compared by [`tools/luckmean.py`](tools/luckmean.py).
+
 ### The previous best, confirmed 22 December
 
 **The previous best player at 1,000 pieces makes 70.72 ± 0.14 Tetrises a race, 71% of the maximum. That is 1.13 ± 0.17 more than the student, the previous best, for about equal work a move.** It is the same network as the [best player at 340 pieces](#best-player-at-340-pieces-confirmed), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), searching up to three pieces ahead at a price of .0014. The plan was [committed before the first race](PLAN.md) and run once on 22 December: 4,096 races from empty, blocks 116–131, against the student's stored races with the same pieces.

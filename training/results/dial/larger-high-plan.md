@@ -145,3 +145,25 @@ Lives, without search:
 | at 54%, by replay ([lives](larger-high-lives-54.csv)) | 210,000 (187,000–236,000) | 184,000 (165,000–206,000) | 83,000 (74,000–92,000) | 2.5 times |
 
 The two seeds are level within the errors on everything measured. At 60% they have 38 deaths in 40 million pieces between them, about 63,000 ± 10,000 Tetrises a life. ([Rate table](rate-table-larger-high-2.csv); training logs of the [first](log-larger-high-dial-2-stage1.csv) and [second](log-larger-high-dial-2-stage2.csv) half.)
+
+## Longer training doesn't help (23:59 UTC)
+
+**11,700 more updates, half as many again, didn't make either dial live longer.** Averaged over the two Tetris rates, seed 1 lives 0.96 times as long as before (95% 0.89–1.04) and seed 2 0.99 times (0.91–1.08). The [plan](../../PLAN.md#longer-training-for-the-larger-high-rate-dials-fixed-23-december-2033-utc-before-any-of-its-training-or-replays) was to stop here if neither gained, so the longer leg and the 10,000-piece races weren't run.
+
+No search, by replay, two replay seeds together ([all 16](longer-high-lives.csv)). The last three columns are moved to exactly 54% or 60%, along each network's own line between its two points:
+
+| Seed | Updates at high rates | Measured Tetrises a life, at rate | Rate compared at | Tetrises a life | Times the start (95%) |
+|---|---:|---:|---:|---:|---:|
+| 1 | 23,400 | 180,000 at 54.24% | 54% | 189,000 | |
+| 1 | 35,100 | 165,000 at 54.12% | 54% | 168,000 | 0.89 (0.80–0.99) |
+| 1 | 23,400 | 53,500 at 59.94% | 60% | 52,900 | |
+| 1 | 35,100 | 54,300 at 60.01% | 60% | 54,400 | 1.03 (0.92–1.15) |
+| 2 | 23,400 | 211,000 at 53.79% | 54% | 202,000 | |
+| 2 | 35,100 | 187,000 at 54.09% | 54% | 190,000 | 0.94 (0.84–1.06) |
+| 2 | 23,400 | 61,100 at 60.07% | 60% | 61,900 | |
+| 2 | 35,100 | 68,500 at 59.63% | 60% | 64,000 | 1.03 (0.91–1.18) |
+
+- **What it rules out:** a gain of more than about 8% from half as much training again, in this recipe, where each leg starts again at the full learning rate. It doesn't rule out a gain from one long stage, or from many times more.
+- **Direct play agrees as far as it can:** 20M pieces at 60% had 20 deaths on seed 1 (20 before) and 11 on seed 2 (18 before), the last at a rate of 59.7%.
+- **One fault on the way.** At 60% the replays of seed 2, before and after, never ended. The tool cuts play into risky spells that end when the risk has fallen 1 below a level, and it had picked a level this network's risk never falls 1 below. [`tools/raredeaths.py`](../../tools/raredeaths.py) now passes such a level over. Those four replays were run again. The other 12, already finished, were not affected.
+- The longer-trained networks aren't published, as nothing goes on from them.

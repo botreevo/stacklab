@@ -1,0 +1,66 @@
+/* Step 1's player (goals.c) weakened by dropping units of its network while it plays.
+     dropplay FIRST GAMES GOAL SHARE MODEL     a line a game: game,goal,made,won,final,topped,changed,moves. won: the goal was made. made: Tetrises when that was decided. final: at the end
+   SHARE of the units, 0 to 1, give nothing. 0 is the player as it was, and a unit dropped at one gone is dropped at every larger one.
+   In the environment:
+     UNITS=hidden   the 64 hidden units and the 64 of the layer after them (the default); features: the 592 row and column features before them; both
+     DRAW=move      which ones are drawn again for every piece, the same for all its landings (the default); landing: for every board looked at; game: once a game;
+          player    once, by PLAYER=n
+     RESCALE=1      what's left is multiplied by 1/(1-SHARE), so sums keep their size on average
+     EXACT=0        without what step 1's player knows for certain (the last piece, the ending table, goals out of reach): the network judges every landing that doesn't end the game
+     SHOW=file      boards before each piece of the first game: piece, rows, then rows after the landing chosen and after full strength's choice
+   changed, with CHANGED=1 or SHOW: moves on which it lands elsewhere than the whole network would. Once its goal is made it goes for one more, and once that's lost for the most Tetrises that it gives an even chance, or one. */
+#define main goalsMain
+#include "goals.c"
+#undef main
+enum{Hidden,Features,Both};static int units,exactly=1;static float gone,gain=1;static uint64_t drawn;
+static float keepX[F],keepH[D],keepB[D];
+static void draw(uint64_t seed){ // each unit's number depends only on the seed, so shares nest
+ for(int i=0;i<F;i++)keepX[i]=units!=Hidden&&i<Spatial?(mix64(seed+0x9e3779b97f4a7c15ull*(i+1))>>40)/16777216.f<gone?0:gain:1;
+ for(int i=0;i<D;i++){keepH[i]=units!=Features?(mix64(seed+0x9e3779b97f4a7c15ull*(i+5001))>>40)/16777216.f<gone?0:gain:1;keepB[i]=units!=Features?(mix64(seed+0x9e3779b97f4a7c15ull*(i+6001))>>40)/16777216.f<gone?0:gain:1;}
+}
+static int whole; // 1: nothing dropped
+static void outputs(const Board *b,int n,float *p,int most){
+ Board y=*b;y.horizon=n;float x[F],h[D],e[D],z[K];const Net *t=&s.target;
+ for(int r=0;r<18;r++){float v[R];memcpy(v,t->rows[10*H],sizeof v);for(int c=0;c<10;c++){const float *a=cache.row[c][window(b,r,c)];for(int i=0;i<R;i++)v[i]+=a[i];}activate(R,v,x+r*R);}
+ for(int c=0;c<10;c++){float v[C];memcpy(v,t->cols[18*H],sizeof v);for(int r=0;r<18;r++){const float *a=cache.col[r][window(b,r,c)];for(int i=0;i<C;i++)v[i]+=a[i];}activate(C,v,x+18*R+c*C);}
+ SETTINGS(&y,x+Spatial);if(!whole&&units!=Hidden)for(int i=0;i<Spatial;i++)x[i]*=keepX[i];
+ memset(h,0,sizeof h);mul(F,D,1,x,(const float*)(t->dense+0),h);activate(D,h,h);if(!whole)for(int i=0;i<D;i++)h[i]*=keepH[i];
+ memcpy(e,t->residual[D],sizeof e);mul(D,D,1,h,(const float*)(t->residual+0),e);activate(D,e,e);if(!whole)for(int i=0;i<D;i++)e[i]*=keepB[i];
+ for(int i=0;i<D;i++)e[i]+=h[i];memcpy(z,head.target.w[D],sizeof z);mul(D,K,1,e,(const float*)(head.target.w+0),z);for(int k=0;k<most;k++)p[k]=exactly?squash(z[k]):z[k]; // without what's exact, sums: they don't run out of digits
+}
+static void says(const Board *b,int n,float *p){
+ if(exactly){int m=known(b,n,p);if(m)outputs(b,n,p,m);return;}
+ for(int k=0;k<K;k++)p[k]=-1e9;if(!b->finished&&n>0)outputs(b,n,p,K);
+}
+static int perLanding;static uint64_t looks;
+static int choose(const Board *b,const Board *a,int m,int n,int k){
+ int best=0;float top=-INFINITY;
+ for(int j=0;j<m;j++){float p[K];int t=a[j].tetrises>b->tetrises;if(perLanding&&!whole)draw(mix64(drawn+ ++looks));
+  float v=t&&k==1?exactly?1:1e9:(says(a+j,n-1,p),p[k-1-t]);if(v>top)top=v,best=j;}
+ return best;
+}
+int main(int argc,char **argv){
+ assert(argc==6);int first=atoi(argv[1]),games=atoi(argv[2]),want=atoi(argv[3]);gone=atof(argv[4]);assert(gone>=0&&gone<=1&&want>0&&want<=K);
+ const char *u=getenv("UNITS"),*d=getenv("DRAW");units=!u||!strcmp(u,"hidden")?Hidden:!strcmp(u,"features")?Features:Both;int by=!d||!strcmp(d,"move")?0:!strcmp(d,"landing")?1:!strcmp(d,"game")?2:3;assert(by<3||!strcmp(d,"player"));
+ if(getenv("RESCALE")&&atoi(getenv("RESCALE"))&&gone<1)gain=1/(1-gone);if(getenv("EXACT"))exactly=atoi(getenv("EXACT"));perLanding=by==1;int compare=getenv("CHANGED")||getenv("SHOW");float even=exactly?.5f:0;
+ initTables();initBasis();tableSetup();model(argv[5]);build(&s.target,&slow);FILE *show=getenv("SHOW")?fopen(getenv("SHOW"),"w"):0;
+ if(by==3)draw(mix64(0xd209ull+atoi(getenv("PLAYER"))));
+ for(int g=first;g<first+games;g++){
+  Pieces r={mix64(g+0x7e4ull)};Board b={0};int over=0,won=0,made=0,changed=0,moves=0;if(by==2)draw(mix64(0x6a3eull+g));
+  for(int h=CAP;h>0;h--){
+   drawn=mix64(((uint64_t)g<<8|h)+0x51a95e11ull);if(by<2)draw(drawn);
+   int q=nextPiece(&r);if(h==1)q=0;Board a[MAXC];int m=choices(&b,q,a);if(!m){b.finished=1;break;}
+   int k=want-b.tetrises,cells=4*h;for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);
+   if(!over&&k<=0){over=won=1;made=want;}
+   if(!over&&k>cells/40){over=1;made=b.tetrises;}
+   if(over){float p[K];says(&b,h,p);k=1;if(!won)while(k<K&&p[k]>=even)k++;}
+   int c=choose(&b,a,m,h,k);
+   if(exactly&&!over){float p[K];int t=a[c].tetrises>b.tetrises;if(!(t&&k==1)){says(a+c,h-1,p);if(p[k-1-t]==0){over=1;made=b.tetrises;says(&b,h,p);k=1;while(k<K&&p[k]>=.5f)k++;c=choose(&b,a,m,h,k);}}}
+   int f=c;if(compare){whole=1;f=choose(&b,a,m,h,k);whole=0;}changed+=f!=c;moves++;
+   if(show&&g==first){fprintf(show,"%d %d ",h,q);for(int i=0;i<20;i++)fprintf(show,"%03x",b.rows[i]);fputc(' ',show);for(int i=0;i<20;i++)fprintf(show,"%03x",a[c].rows[i]);fputc(' ',show);for(int i=0;i<20;i++)fprintf(show,"%03x",a[f].rows[i]);fputc('\n',show);}
+   b=a[c];if(b.finished)break;
+  }
+  if(!over){won=b.tetrises>=want;made=won?want:b.tetrises;}
+  printf("%d,%d,%d,%d,%d,%d,%d,%d\n",g,want,made,won,b.tetrises,b.finished,changed,moves);
+ }
+}

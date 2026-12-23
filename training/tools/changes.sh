@@ -4,7 +4,7 @@
 # table and prices (the record's search); the playouts use the player that made the training labels.
 # 1,500 races a pair in chunks of 25, made in DIR/out. Finished chunks are kept, so it can be stopped and run again. LAST=475 stops at race 499; CORES=4.
 T=$(cd "$(dirname "$0")/.." && pwd); mkdir -p "$1"; export W=$(cd "$1" && pwd) M=$T/models; shift
-[ -x $W/changes ] || (cd $T && gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DEXPECT=1 -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DTETRIS_ONLY=1 -DRACE_H=340 -DMEMO=18 -DWAYS=1024 src/changes.c -lm -o $W/changes) || exit 1
+[ -x $W/changes ] || (cd $T && gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DSWIFT=${SWIFT:-0} -DEXPECT=1 -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DTETRIS_ONLY=1 -DRACE_H=340 -DMEMO=18 -DWAYS=1024 src/changes.c -lm -o $W/changes) || exit 1
 cd $W
 export PRUNE=99,.8 CHOOSER=$M/pruner/tetris-only-1-24000-avg3000-medium.net PRUNER_NET=$M/pruner/five-642556484-8200-medium.net THREE=$M/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt TWO=$M/adaptive/run1-two-ahead.txt
 one(){ set -o pipefail; P=$1; a=$2; o=$W/out/$P-$a; [ -f $o.csv ] && return; O=$M/taught/tetris-only-1-24000-avg3000.bin; F=$M/playouts/tetris-only-1-searchfit.bin; N=$M/playouts/tetris-only-1-searchfit-440k-1.bin; Y=$M/leaves/tetris-only-1-both-play15.bin

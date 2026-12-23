@@ -10,7 +10,7 @@
 #   compare  less high dial 1 with its own pruner (kept to 99%) on the same races, from results/dial/larger-high-10000.csv
 set -e
 net=$(realpath "$1"); seed=$2; mkdir -p "$3"; out=$(realpath "$3"); judge=models/tetris-rc-high-dial-1.bin; py=${PYTHON:-python3}
-dial="-DSTART=-10 -DLONG_CYCLE=1 -DFAST=1 -mprefer-vector-width=512 -DREBORN=1 -DDISCOUNT=.997 -DDIAL=64 -DDIAL_LOW=3600. -DDIAL_HIGH=72000000. -DTETRIS_ONLY=1"
+dial="-DSTART=-10 -DLONG_CYCLE=1 -DFAST=1 -mprefer-vector-width=512 -DREBORN=1 -DDISCOUNT=.997 -DDIAL=64 -DDIAL_LOW=3600. -DDIAL_HIGH=72000000. -DTETRIS_ONLY=1 -DSWIFT=${SWIFT:-0}"
 shape="-DROWF=36 -DCOLF=24 -DHID=96"
 cc="gcc -std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DCAP=1 -DSPATIAL=1 -DDELTA=2 $dial"
 case $4 in

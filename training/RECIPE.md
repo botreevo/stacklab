@@ -496,11 +496,46 @@ With search it's 2,048 paired races a network, blocks 0–7, luck out, price .00
 | **mean** | **23.95** | **23.99** | **24.02** | **+0.062 ± 0.011** | **+0.100 ± 0.032** | **+0.24 ± 0.03** |
 
 - **About a quarter of the gain without search shows up with it.** Turbo4's networks [trained on at .0001](#trained-on-for-24000-more-updates), a fifth of this rate, kept about a tenth. Those runs also differ in recipe and averaging, so this doesn't show that the rate is why.
-- **The learning rate was .0005 throughout.** The gains may be shrinking because of that rate. A lower one late on wasn't tried here.
+- **The learning rate was .0005 throughout.** A finish at a falling rate was tried next, and [gained nothing](#a-finish-at-a-falling-rate-gains-nothing).
 - **Time a move is about equal, not exactly.** On block 60 the 105,600 set takes 1.03 ± 0.03 times as long as the 52,800 set at the same price ([timing](results/tetris-full/rows-longer-timing.csv)).
 - **NES score:** +0.24 ± 0.09 points of max. **Topping out:** 14.4% of races against 12.9%. **Tetris rate:** 75.2% against 74.9%. No run collapsed.
 
 Every race: [with search](results/tetris-full/rows-longer-races.csv.gz), and `rows-SEED-UPDATES` without, in [results/tetris-recipe](results/tetris-recipe).
+
+##### A finish at a falling rate gains nothing
+
+**12,000 more updates with the rate falling from .0005 to .000015 add 0.000 ± 0.018 Tetrises a race with search, so this doesn't join the recipe.** The [plan](PLAN.md#rows-only-a-finish-at-a-falling-rate-fixed-23-december-2150-utc-before-training) asked for +0.03 and more than twice the error. Same races, price and judge as the table above, and the 1,000-update average is still what plays.
+
+| Seed | 105,600 | Finished, 117,600 | Difference | Plain | Without search |
+|---|---:|---:|---:|---:|---:|
+| 2469936583 | 24.07 | 24.08 | +0.00 ± 0.03 | +0.02 ± 0.07 | +0.03 ± 0.05 |
+| 2501002904 | 23.99 | 23.99 | +0.01 ± 0.03 | −0.14 ± 0.08 | −0.05 ± 0.05 |
+| 1275129357 | 23.97 | 23.92 | −0.05 ± 0.03 | −0.03 ± 0.08 | +0.05 ± 0.05 |
+| 642556484 | 24.03 | 24.07 | +0.04 ± 0.03 | +0.05 ± 0.08 | +0.11 ± 0.05 |
+| **mean** | **24.02** | **24.02** | **+0.000 ± 0.018** | **−0.024 ± 0.041** | **+0.037 ± 0.032** |
+
+- **What it leaves open:** with four seeds the 95% range is −0.06 to +0.06, so a small gain isn't ruled out. Only this length and end were tried.
+- **So this rate is probably not what holds rows only back.** The running average may already do what a falling rate would. That's a guess, not tested here.
+- **Time a move:** 1.01 ± 0.01 times the 105,600 set's ([timing](results/tetris-full/rows-longer-timing.csv)). **NES score:** −0.06 ± 0.11 points of max. **Topping out:** 14.5% against 14.4%.
+- Networks: `models/rows-SEED-117600fall-avg1000.bin`. [Every race with its luck](results/tetris-full/rows-falling-rate-races.csv.gz).
+
+##### The gap to the best player
+
+**The simplest recipe at 105,600 updates makes 0.27 ± 0.03 fewer Tetrises a race than the best player, in equal time and with the same pruner and table.** So the gap belongs to the networks, each looking as far as its speed allows. The best player's network, [`tetris-only-1-leaffit-then-playouts-1`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin), had teachers, more training, then lessons from its search and from playouts. Same 2,048 races, blocks 0–7, luck out.
+
+| Seed | Rows only | Best player | Difference | Plain | Topped out | Best player |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 24.16 | 24.38 | −0.21 ± 0.03 | −0.19 ± 0.08 | 14.9% | 17.2% |
+| 2501002904 | 24.08 | 24.38 | −0.29 ± 0.03 | −0.23 ± 0.08 | 14.1% | 17.2% |
+| 1275129357 | 24.06 | 24.38 | −0.31 ± 0.03 | −0.36 ± 0.09 | 12.9% | 17.2% |
+| 642556484 | 24.14 | 24.38 | −0.24 ± 0.03 | −0.27 ± 0.09 | 12.7% | 17.2% |
+| **mean** | **24.11** (70.9%) | **24.38** (71.7%) | **−0.265 ± 0.023** | **−0.263 ± 0.037** | **13.6%** | **17.2%** |
+
+- **Error:** ± on the mean is the spread between the four seeds, 0.023. They all meet the same 2,048 games of the best player, and their luck doesn't show in that spread. With it, the error is about 0.03.
+- **Equal time:** rows only plays at .000058 and the best player at its own .00028. Timed side by side on block 60, rows only takes 0.99 ± 0.02 times as long. That check of the exact price came after the races; the price was fixed before them, between two timed ones.
+- **NES score:** −0.60 ± 0.10 points of max. **Tetris rate:** 75.4% against 76.4%.
+- **The deeper search is worth 0.096 ± 0.004** to these networks, against their races at .00048 above. It takes longer and uses a different pruner and table, so it isn't all depth.
+- [Every race with its luck](results/tetris-full/rows-gap-races.csv.gz); the best player's are [stored](results/playouts/races-leaffit-then-playouts.csv.gz).
 
 ### The starting scale and the staggered clocks: the rule, written before the runs
 

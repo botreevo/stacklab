@@ -1,5 +1,6 @@
 // landings.h against board.h: the same landings in the same order, tucks as the pruner sees them, and the same boards after them.
 #include "board.h"
+static int cellDown[28][4],cellRight[28][4];
 #include "landings.h"
 #include <assert.h>
 #include <time.h>
@@ -15,7 +16,7 @@ static void compare(const Board *b,int piece){
  }
 }
 int main(void){
- initTables();swiftTables();Pieces rng={7};static Board b[2000];static int p[2000];
+ initTables();swiftTables();swiftTables();Pieces rng={7};static Board b[2000];static int p[2000];
  FILE *f=fopen("tests/boards.bin","rb");assert(f);for(int i=0;i<2000;i++){assert(fread(b+i,sizeof(Board),1,f)==1&&fread(p+i,sizeof(int),1,f)==1);}fclose(f);
  for(int i=0;i<2000;i++)for(int q=0;q<7;q++)compare(b+i,q);
  for(int i=0;i<40000;i++){ // random rubble, some rows nearly full, up to a height of 15

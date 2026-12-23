@@ -25,6 +25,8 @@
 
    A line for each race: race,tetrises,points,pieces,topped,singles,doubles,triples,last, with points on the normal scores and
    last the piece that made the last Tetris, from 1, or 0 for none.
+   SLIPS=n deals other slips to the same races, for telling a player's own accidents from the luck of the pieces.
+
    Pieces and slips depend only on the race and, for pieces, the board, so players and strengths share their luck.
    A KIND=3 network needs CAP of LENGTH or more, and counts its clock down as in a race. */
 #define PLAYERS_ONLY
@@ -32,6 +34,7 @@
 #include "budget.h"
 static uint32_t mixed(uint32_t x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^x>>16;}
 static double favour; // the log of RATIO
+static uint32_t otherSlips; // SLIPS=n
 static void byRatio(const double *x,double *p){
  double sum=0;
  for(int i=0;i<7;i++){int below=0,same=0;for(int j=0;j<7;j++){below+=x[j]<x[i];same+=x[j]==x[i];}sum+=p[i]=exp(favour*(4-below-(same+1)/2.)/6);}
@@ -51,6 +54,7 @@ static int dealMatched(int q,const double *theirs,const double *p,Pieces *rng){
  return last;
 }
 int main(int argc,char **argv){
+ if(getenv("SLIPS"))otherSlips=strtoul(getenv("SLIPS"),0,10)*2654435761u;
  assert(argc==8);
  void *lib=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());return 1;}
  void (*open)(const char*)=(void(*)(const char*))dlsym(lib,"judgeOpen");
@@ -70,7 +74,7 @@ int main(int argc,char **argv){
  FILE *trace=getenv("TRACE")?fopen(getenv("TRACE"),"w"):0,*other=matched?fopen(getenv("FOLLOW"),"r"):0;assert(!matched||other);
  static struct {int piece;double p[7];} theirs[20000];int theirCount=0,held=0,pr=-1,pn=0,pq=0;double pp[7];assert(length<=20000);
  for(int race=first;race<=last;race++){
-  Pieces dealer={mixed(race)|1u};slips.state=mixed(race^0x51a95e11)|1u;
+  Pieces dealer={mixed(race)|1u};slips.state=mixed(race^0x51a95e11^otherSlips)|1u;
   theirCount=0;
   while(other){ // the other player's game of this race
    if(!held){if(fscanf(other,"%d,%d,%d,%lf,%lf,%lf,%lf,%lf,%lf,%lf",&pr,&pn,&pq,pp,pp+1,pp+2,pp+3,pp+4,pp+5,pp+6)!=10)break;held=1;}

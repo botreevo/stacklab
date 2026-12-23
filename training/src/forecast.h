@@ -3,6 +3,7 @@
    And what luck z makes of that: see src/forecast.c. Include after zen.c or both.c, built in the player's shape (SPATIAL=1). */
 #pragma once
 #include "budget.h"
+#include "slips.h"
 enum {Most=34,FIn=2*D+INPUTS+1,FHid=128};
 typedef struct {float mean[FIn],scale[FIn],in[FIn+1][FHid],out[FHid+1][Most+1];} Forecast;
 typedef struct {float x[FIn],h[FHid],p[Most+1];} ForecastCache;
@@ -34,8 +35,12 @@ static void luckWeights(const char *path,int length,double z,double *w){
  for(int k=0;k<=Most;k++){double p=n[k]/all,a=under(below),b=under(fmin(1,below+p));if(!k)a=-40;if(k==Most)b=40;w[k]=(tail(b-z)-tail(a-z))/p;below+=p;}
 }
 /* The average weight over how the race can go on from piece q, on b with `left` pieces to come after it and `made` Tetrises
-   already: what luck deals q in proportion to. */
-static double luckWorth(const Forecast *f,Board b,int q,int left,int made,const double *w){
- Board a=move(b,q,left);int t=made+(!a.finished&&a.linesCleared==4);double m=0;if(a.finished||!left)return w[t<Most?t:Most];
+   already: what luck deals q in proportion to. A player that slips (slips.h) with chance `lapse` lands elsewhere that often. */
+static double landedWorth(const Forecast *f,Board a,int left,int made,const double *w){
+ int t=made+(!a.finished&&a.linesCleared==4);double m=0;if(a.finished||!left)return w[t<Most?t:Most];
  ForecastCache c;a.score=a.linesCleared=a.tetrises=0;forecastBoard(f,&a,left,&c);for(int k=0;k<=Most;k++)m+=c.p[k]*w[t+k<Most?t+k:Most];return m;
+}
+static double luckWorth(const Forecast *f,Board b,int q,int left,int made,const double *w,double lapse){
+ Board a=move(b,q,left),near[MAXC];double m=landedWorth(f,a,left,made,w),off=0;if(!lapse||a.finished)return m;
+ int n=nearLandings(&b,q,&a,near);if(!n)return m;for(int i=0;i<n;i++)off+=landedWorth(f,near[i],left,made,w)/n;return (1-lapse)*m+lapse*off;
 }

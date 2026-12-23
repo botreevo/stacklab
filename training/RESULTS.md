@@ -3132,6 +3132,8 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 - **Cost:** 200 µs a move, 9% of this search. Without search it's nearly five times the playing, and the gain at equal time is only 1.2.
 - Luck in points becomes Tetrises by the slope of Tetrises on luck, fitted on the other half of the races.
 
+- **It helps weaker players less.** Judged by the taught network, one player's own score needs 3.1 times fewer races at 1,003 weights, and only 1.07 times fewer for the taught network slipping one move in ten: most of its luck is its own slips (4,096 races each).
+
 [Every race](results/luck/races.csv.gz), [`src/luck.c`](src/luck.c), [`tools/luck.py`](tools/luck.py).
 
 ### Dealing luck
@@ -3163,6 +3165,69 @@ Standard errors are .02 to .03 on the luck dealt, .03 to .17 on its Tetrises and
 How it works: a small extra network reads the player's own two hidden layers and gives the chance of each number of Tetrises still to come. Each number of Tetrises at the end is ranked among the player's ordinary games, ties split at random, and a game of rarity u should come up exp(z u) times as often. Each piece is dealt in proportion to the average of that over how the game can go on. It needs no training of the player, but the forecast is for one player.
 
 [Every setting](results/luck/dealt.csv), [every race](results/luck/dealt-races.csv.gz), [the ordinary races](results/luck/taught-table.csv). [`src/forecast.h`](src/forecast.h), [`src/judgeluck.c`](src/judgeluck.c), [`tools/luckbuild.sh`](tools/luckbuild.sh), [`tools/luckcheck.py`](tools/luckcheck.py). The forecast is `models/luck/five-pair-1-24000-forecast.net`.
+
+#### In endless play
+
+**Luck works in a game with no end: every piece is dealt as the first of a fresh 340, and the stretches of 340 come out as lucky as asked, with the right spread. Lives get longer or shorter with it. On the unlucky side, one setting can't yet give both the luck asked for and the length of life it should mean.**
+
+The player is the 4,161-weight network that lives about 101,000 pieces (V 3,000, seed 1, no search). A stretch's luck is its place among the player's even-odds stretches by Tetrises made plus what the board is worth, a death at the bottom. No forecast has to be learned: the player's own network supplies the value and the risk of each piece. Its average risk was right to begin with, 1.01 to 1.09 per 1,000 in three runs against 0.99 expected.
+
+| luck asked | dealt, mean / spread | pieces a life (95%) | should be | Tetrises in 100 pieces | Tetrises a life | deaths |
+|---:|---|---|---:|---:|---:|---:|
+| **Scale corrected** | | | | | | |
+| -0.5 | -0.54 / 1.01 | 17,900 (16,400–19,400) | 25,100 | 3.27 | 583 | 560 |
+| -0.25 | -0.27 / 1.01 | 39,100 (35,800–42,700) | 48,900 | 3.50 | 1,370 | 512 |
+| 0 | 0 / 1 | 102,400 (91,300–115,200) | 101,000 | 3.74 | 3,830 | 293 |
+| +0.25 | +0.26 / 1.00 | 240,900 (207,000–282,300) | 220,900 | 3.97 | 9,560 | 166 |
+| **As first planned** | | | | | | |
+| -0.5 | -0.34 / 1.01 | 26,200 (22,700–30,300) | 25,100 | 3.45 | 902 | 191 |
+| +0.25 | +0.14 / 1.01 | 161,300 (113,600–237,400) | 220,900 | 3.87 | 6,240 | 31 |
+
+- **As first planned, rolling adds up to about two thirds of the luck asked.** The network foresees only 63% of how much a stretch varies. Dealing 1.6 times harder on Tetrises makes up for it, and that scale was set from even-odds play before any lucky life was dealt.
+- **Corrected, unlucky lives are too short:** 29% shorter than they should be at -0.5 and 20% at -0.25. As first planned the -0.5 lives were right and the luck too weak. My guess is that dealing harder against Tetrises also builds more dangerous boards, on top of the deaths dealt for. I haven't tested that. Lucky lives fit.
+- **It's gentle.** At ±0.25 the rarest piece in a typical stretch still had a 13.0 to 13.5% chance somewhere, against 14.3%, and never fell under 7%. At -0.5 those are 11.8% and 3.8%.
+- **A small luck is a lot in endless play:** +0.25 is 2.5 times the Tetrises a life, and -0.5 a seventh.
+
+[Every setting](results/luck/endless.csv). [`src/luckylive.c`](src/luckylive.c), [`tools/luckylive.py`](tools/luckylive.py). One network, one seed.
+
+#### For a weak player, and beside favour
+
+**A player that slips can't be given all of the luck asked for, because most of its bad games are its own doing. At the same average gain, luck and favour lead to nearly the same games by a different road: favour leans a little on every deal, luck leans hard on a few, mostly early ones.**
+
+The weak player is the taught network slipping one move in ten to a landing next to the one it meant: 1.7 Tetrises in 340 pieces, topping out in 99.6% of races. Luck uses a forecast fitted to 120,000 of its own games. 2,048 races a setting; standard errors .05 to .09 Tetrises.
+
+| luck asked | luck dealt | Tetrises | the luck asked would be |
+|---:|---:|---:|---:|
+| -1 | -0.35 | 1.0 | 0.5 |
+| +1 | +0.37 | 2.6 | 4.3 |
+| +1.66 | +0.54 | 3.1 | |
+| +2.5 | +0.80 | 3.9 | |
+| +3.5 | +0.98 | 4.6 | |
+
+- **Why it falls short:** the ordinary games that lucky contain few or badly timed slips as well as good pieces, and only the pieces can be dealt. The same 2,048 piece sequences played eight times with different slips share 7% of their variation in Tetrises. The dealing does better than that suggests, since it answers each slip as it happens.
+- **So for a person, luck should probably be ranked by the pieces and not by the result.** As it stands the number means less the more a player errs: +1 is about +0.9 for the strong player and +0.37 for this one.
+
+Matched on average gain, [all measures](results/luck/feel.csv):
+
+| | even odds | luck +1 | favour +0.5 | luck +2.7 | favour +1.4 |
+|---|---:|---:|---:|---:|---:|
+| Tetrises | 1.71 | 2.57 | 2.57 | 3.92 | 3.99 |
+| middle race; best tenth from | 1; 5 | 2; 6 | 2; 6 | 3; 9 | 3; 10 |
+| pieces a race | 110 | 128 | 129 | 161 | 159 |
+| deals where a piece is 1.5 times as likely, or under two thirds | 0% | 0.4% | 0% | 13% | 58% |
+| 3 times as likely, or under a third | 0% | 0% | 0% | 0.2% | 0% |
+| lowest chance any piece had | 14.3% | 8.1% | 10% | 0.5% | 6.5% |
+| longest wait for an I in a race, average | 20.2 | 20.0 | 20.5 | 19.9 | 21.0 |
+| longest run of one piece, average | 3.1 | 3.1 | 3.1 | 3.2 | 3.2 |
+| share of the help in the most helped tenth of deals | | 47% | 14% | 43% | 14% |
+| help in the last third of the race, against the first | | 0.2 | 1.0 | 0.2 | 1.0 |
+
+- **Droughts and repeats give neither away.** They're the same as with even odds.
+- **No late rescues from either.** Help doesn't rise in the last 20 deals before a top-out. Luck helps most at pieces 20 to 80 and then fades.
+- **Luck changes the odds less for the same gain:** 3.9 times less at the small gain and 1.6 times at the larger (in nats a deal).
+- One weak player, with one kind of slip.
+
+[Luck asked and dealt](results/luck/dealt-slips.csv), [every race](results/luck/slips-races.csv.gz), [`tools/dealfeel.py`](tools/dealfeel.py), [`src/slips.h`](src/slips.h).
 
 ### A fixed test set judged by playing on, closed
 

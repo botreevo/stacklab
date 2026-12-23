@@ -4182,6 +4182,40 @@ Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's 
 - **Luck, added on 23 December at 01:43 UTC,** with the search races under way and none of them read. The same difference is also given with [the luck of the pieces taken out](#taking-the-luck-out), judged by the usual network (`five-pair-1-24000-avg3000`, NES scoring) for both sides. The plain difference remains the declared test.
 - **Limit:** two seeds, each from a network that had trained for NES score throughout. A null would mean that 24,000 updates of a changed goal make no difference from here, not that training for Tetrises from the start wouldn't.
 
+### A searching finish for the record network
+
+**Self-play that searches beats ordinary self-play again, by 0.059 ± 0.019 Tetrises a race with the luck out, but it doesn't beat the best network: +0.023 ± 0.023 against Tetris-trained 1.** So it's not a new record. Both kinds carry on [taught seed 1](#taught-by-the-two-5x-networks) for 12,000 updates, paid for Tetrises only, on two sets of pieces.
+
+Search, 340 pieces (34 Tetrises at most), blocks 0–7, 2,048 races each, ± race luck:
+
+| Network | Tetrises | Luck out | NES score | Topped out | with 20+ pieces left | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|
+| Taught seed 1, the start | 23.98 ± 0.07 | 23.95 ± 0.02 | 30,529 | 3.7% | 1.8% | +31 ± 80 |
+| [Searching, pieces 601](models/taught/finish-searching-601-12000-avg3000.bin) | 24.06 ± 0.07 | 24.12 ± 0.02 | 30,378 | 13.7% | 2.5% | −81 ± 88 |
+| [Searching, pieces 602](models/taught/finish-searching-602-12000-avg3000.bin) | 24.15 ± 0.08 | 24.17 ± 0.02 | 30,458 | 15.7% | 3.2% | −26 ± 91 |
+| [Ordinary, pieces 601](models/taught/finish-ordinary-601-12000-avg3000.bin) | 23.99 ± 0.08 | 24.07 ± 0.02 | 30,295 | 14.1% | 2.9% | −97 ± 89 |
+| [Ordinary, pieces 602](models/taught/finish-ordinary-602-12000-avg3000.bin) | 24.14 ± 0.07 | 24.10 ± 0.02 | 30,468 | 13.6% | 2.3% | +52 ± 86 |
+| [Tetris-trained 1](models/taught/tetris-only-1-24000-avg3000.bin), 24,000 updates | 24.03 ± 0.08 | 24.12 ± 0.02 | 30,327 | 14.5% | 2.6% | −115 ± 90 |
+
+Paired by race, the mean of the two sets of pieces:
+
+| | Luck out | Plain | NES score |
+|---|---:|---:|---:|
+| **Searching less ordinary (main test)** | **+0.059 ± 0.019** | +0.035 ± 0.057 | +37 ± 65 |
+| Searching less taught seed 1 | +0.192 ± 0.024 | +0.124 ± 0.068 | −111 ± 77 |
+| Searching less Tetris-trained 1 | +0.023 ± 0.023 | +0.073 ± 0.074 | +91 ± 84 |
+| Ordinary less taught seed 1 | +0.133 ± 0.023 | +0.089 ± 0.068 | −148 ± 77 |
+
+- **Most of the gain over the start comes from the pay, not the search.** Ordinary training for Tetrises gives 0.133 of the 0.192.
+- **Both sets of pieces agree** on searching against ordinary: +0.048 ± 0.026 and +0.071 ± 0.028. An [earlier pair](#self-play-that-learns-the-searching-players-values), from another network and paid by NES score, gave +0.086 ± 0.018.
+- **It isn't shown at equal computing.** A searching update took about 1.9 times as long, so these runs took about as long as Tetris-trained 1's 24,000 ordinary updates would, and came out level with it.
+- **It rose early and then little.** At 4,000 updates the searching runs were already 0.167 ± 0.023 ahead of the start, at a price of .001.
+- **It stops here.** The plan needed a clear lead over all three before racing blocks 8–15, and the lead over Tetris-trained 1 is one standard error. Searching 602 alone is +0.049 ± 0.027 ahead, but it's the better of two.
+- **Limits:** one starting network and two sets of pieces, so the ± covers race luck and not how much such runs vary. Tetris-trained 1's races are [stored ones](#training-for-tetrises-against-training-for-nes-score) and use about 6% more network evaluations a move, which counts slightly against the searching runs.
+- **Equal search was set by counting network evaluations.** In the races a move took 950 for the start, 981 for the searching runs and 970 for the ordinary ones. Timing was too noisy, and [the change](PLAN.md) was made before any of these scores was read.
+
+Build: the ordinary trainer with `-DEXPECT=1 -DTETRIS_ONLY=1`, and for searching also `-DLOOK=3 -DLOOKPLAY=1 -DLOOKMASS=.9f`. Rate .0001, 3,000-update averages. Races: `-DTETRIS_ONLY=1`, price .00106 for searching and .00102 for ordinary, otherwise the record search; the start plays by NES score at .00115. [Every race](results/searching-finish/races.csv.gz), with the look at 4,000 updates.
+
 ### Twice as long, and an average for a finish
 
 **Going on to 54,000 updates adds about a point of max, and a running average beats the decayed finish at both lengths, on both seeds.** The one-phase recipe at a constant 0.0005, two seeds, one core each. Greedy 340-piece races, blocks 0–31, 8,192 a network, % of max. Race luck is about ±0.12 on each score.

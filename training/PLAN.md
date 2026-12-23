@@ -154,6 +154,8 @@ Andrew's question: "what if we forced a 340 player to learn centred wells? We co
   - **Changed 23 December, 06:00 UTC, before any score at 12,000 was read:** the prices match network evaluations a move, not seconds. The timing was too noisy, ± 6% a pair, and would have given the searching runs about 20% less search. Counts are exact, and on a quiet stretch 3.4% more of them took about 3.5% longer. Over 128 races on block 16, taught seed 1 at .00115 uses 963 a move. The searching runs match that at **.00106** and the controls at **.00102**. Tetris-only 1 at its stored .001 uses 6% more, which counts against the searching runs.
   - **Third yardstick:** the two searching runs less Tetris-only 1, now the best network, from the same stored races (price .001). A new record needs this lead too, so blocks 8–15 are raced only if all three comparisons lead by more than two standard errors.
 
+**Done, 23 December, 06:45 UTC:** it beats its controls by 0.059 ± 0.019 and taught seed 1 by 0.192 ± 0.024, but Tetris-only 1 by only 0.023 ± 0.023, luck out. By the rule above, no races on blocks 8–15 and no reserved races ([results](RESULTS.md#a-searching-finish-for-the-record-network)).
+
 ## Is the four-network teacher better with search? (fixed 23 December, 03:00 UTC, before any race)
 
 Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking-for-a-stronger-teacher), but gains from averaging have mostly vanished [once the player searches](RESULTS.md#averaging-doesnt-help-with-search). This decides what teaches the next round.

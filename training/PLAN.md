@@ -968,7 +968,7 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 - **Weak points:** C plays on and values the end, so the test leans towards C and against both arms. The new units have only this one fit to learn in. A shape with more hidden units might do better; it isn't tried here.
 - **Expected:** +0.01 for the wider one, 0.00 for the control. The guess is that it holds more and wins little.
 
-## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:46 UTC, before any of its test races)
+## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 
 The best 340 player, but at each close call it plays its best landings out while it plays, and takes the one that does best. No network is taught anything. Requested by the coordinator. [The earlier studies](RESULTS.md#how-much-is-left-to-gain-at-340-pieces) of an older player changed one move at a time and never raced such a player.
 

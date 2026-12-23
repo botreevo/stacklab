@@ -386,6 +386,42 @@ Goals 5 to 9 gain the most: 9 or more comes 2.2 times as often. The network was 
 
 5,000 games a row. [Final counts](results/goals-weakened-counts.csv), [mistakes](results/goals-weakened-mistakes.csv), [after the goal is lost](results/goals-weakened-after.csv), [`src/weakplay.c`](src/weakplay.c), [`tools/weak_picture.py`](tools/weak_picture.py).
 
+
+### A weak player who aims high makes less of everything
+
+**A weakened player who goes for 2, then one more each time, can make 4 or more far more often than the same player going for 4 from the start.** It's in the design, not in unfinished training. The two provisional runs that were checked (a third is training) aren't step 2; they had 12,000 of 48,000 updates. 1,000 games for each skill and goal on the same deals, worth as the logarithm of the odds, plain ending:
+
+| The player judges landings by | Skill t | Makes 4 or more, going for 4 | Going for 2 | Gap |
+|---|---:|---:|---:|---:|
+| Its chances at its own weak play, even counting | .4 | 29% | 59% | +30 ± 2 |
+| | .5 | 77% | 85% | +9 ± 2 |
+| The same, power .5 | .4 | 26% | 47% | +21 ± 2 |
+| | .5 | 81% | 84% | +3 ± 2 |
+| Step 1's chances, which assume best play | .3 | 6% | 18% | +12 ± 1 |
+| | .35 | 28% | 40% | +13 ± 2 |
+| | .4 | 62% | 56% | −5 ± 2 |
+
+- **The network knows it.** At t = .4 the first run claims 62% for 4 or more going for 2, and 38% going for 4. 59% and 29% happen. Its claims of each final count are off by 0.7 points on average at these three skills, the other run's by 1.0.
+- **Part of it feeds on itself.** With its own weak play ahead, a far goal seems to depend less on this landing, so the player is looser, so the goal is further still. Judged by step 1's chances instead, the gap is about half as large for players who make 4 equally often.
+- **The rest comes from the logarithm of the odds,** which makes a player careful when its goal looks safe and looser when it doesn't. Plain chance isn't the way out, though: there the gap turns round and is larger (next table).
+- **Who it touches:** players who make their goal in fewer than about 8 games in 10, or 6 in 10 when judging by step 1's chances. At 6 and above from t = .5 up, going for n is best.
+
+**With plain chance as the worth, aiming too high is best, for weak and strong players alike.** Step 1's network weakened both ways and judging by its own chances, 2,000 games each on the same deals, errors 1 point or less:
+
+| Worth | Skill | 2 or more: going for 2 | for 4 | for 6 | 4 or more: going for 2 | for 4 | for 6 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Chance | 60 | 38% | 57% | **72%** | 0% | 32% | **52%** |
+| | 100 | 60% | 80% | **89%** | 0% | 58% | **76%** |
+| | 150 | 72% | 89% | **94%** | 1% | 71% | **86%** |
+| Logarithm of the odds | 5 | **42%** | 16% | 13% | **14%** | 4% | 1% |
+| | 6.5 | **81%** | 55% | 38% | **38%** | 31% | 12% |
+| | 8 | **95%** | 80% | 61% | 59% | **60%** | 32% |
+| | 12 | **99%** | 97% | 86% | 74% | **91%** | 69% |
+
+The plain-chance player gets careless as soon as its goal looks safe, so a goal that's too far keeps it awake. With the logarithm of the odds the odd range is only the weak end, and by skill 8 (t = .4) it's gone.
+
+Numbers: [results/goals-weak-aims.csv](results/goals-weak-aims.csv) and [results/goals-worth-aims.csv](results/goals-worth-aims.csv), the second by [`src/skillplay.c`](src/skillplay.c).
+
 ### Playing for restarts, without training for them
 
 If a game may be given up for a new one, what counts is pieces played for each goal made. The [finished network](#a-player-for-n-or-more-tetrises-finished) plays for the chance alone, and a rule on top gives up. Would play that knows about restarts do better? This check came before any training for it ([plan](PLAN.md#training-for-restarts-set-out-again-23-december-1648-utc-before-any-game-or-training-for-it)).
@@ -1694,6 +1730,8 @@ Same dial networks, same prices and same replay seed (47) as above; both seeds t
 - **The Tetris rate holds:** 40.0% with the usual search, 40.1% with the wider one, on the same 2M pieces.
 - **The threshold costs the time, not the number of landings.** Above -10, best 6 takes no longer than best 3 (56 µs), and hardly longer than no search (55).
 - **Two ahead is dropped.** It matches the wider search on seed 1 and is much slower to replay. Two ahead on top of the wider search takes 127 µs.
+
+**Direct play with the wider search: 3 deaths in 500M pieces, 6.65M (2.28–32.3M) Tetrises a life at a 39.9% rate and 49.6% of max.** 2 deaths in 250M pieces on seed 1, 1 in 250M on seed 2. The equal-time search is still to play, so there is no verdict yet. [Totals](results/tetris-larger-dial-search-direct.csv), [streams](results/tetris-larger-dial-search-streams.csv).
 
 Direct play, rule set on 23 December before any of it ran:
 

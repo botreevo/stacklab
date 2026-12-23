@@ -647,7 +647,7 @@ Asked by the coordinator. The [finished pair](RESULTS.md#a-player-for-n-or-more-
 
 Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the network from step 1, weakened by skill, whose chances assume that the rest of the game is played at the same skill. Step 1 is finished, and training proper starts when Andrew has agreed the design.
 
-**Provisional runs, started 16:16 UTC, 23 December.** Andrew hasn't agreed this design yet. Two choices below are mine and open: what a landing is worth, and what the player does once its goal is made or lost. The three runs assume both as written, to save the wait. They aren't step 2, and steps 3 and 4 don't use them, until Andrew agrees. If Andrew chooses differently they're stopped and training starts again. They also stop if Turbo12's comparison of the choices, which needs no training, shows that this worth makes strange weak players.
+**Provisional runs, started 16:16 UTC, 23 December.** Andrew hasn't agreed this design yet. Two choices below are mine and open: what a landing is worth, and what the player does once its goal is made or lost. The three runs assume both as written, to save the wait. **From 18:50 UTC** the .25 run is stopped at 13,040 updates, and a run of choice (d) below takes its place (`-DJUDGE=1`): landings judged by step 1's network, errors counted evenly, the same start, seed and rates. The other two are choice (a) and go on. The coordinator has put (a) or (d) to Andrew; (b) and (c) are out. They aren't step 2, and steps 3 and 4 don't use them, until Andrew agrees. If Andrew chooses differently they're stopped and training starts again. They also stop if Turbo12's comparison of the choices, which needs no training, shows that this worth makes strange weak players.
 
 **In:** the board, the pieces to come, and the skill. **Out:** for each number of Tetrises still wanted, 1 to 10, the chance of making at least 1, 2, ... 10 more. That's 100 numbers, and the chance of each final count is the differences between them. The goal isn't an input: each goal has its own ten outputs, as in step 1, so one look at a board answers for every goal.
 
@@ -682,9 +682,14 @@ The first two would make one person's skill mean different things for different 
 2. **Its chances come true.** At t = .05, .1, .2, .4, .6, .8 and 1, going for each of 2, 4, 6, 8 and 9: with 100, 90, ... 10 pieces to come, the mean chance of each final count is within 2 points of what happens, and within 3 in each band of claims with 1,000 boards or more. Twice the error is allowed on top. 4,000 games each.
 3. **So do the differences between landings,** since they are all the player goes by. On 1,000 boards, two landings are played on 64 times each at the same skill, and the claimed gap in worth has to match on average, in five bands of gap.
 4. **Skill means the same everywhere:** at each of those skills going for n makes n at least as often as going for any other goal, and more skill never makes a goal less likely, within twice the errors.
+   **The first half of this fails by design for weak players** (18:45 UTC, 23 December, seen in the provisional runs: [a weak player who aims high makes less of everything](RESULTS.md#a-weak-player-who-aims-high-makes-less-of-everything)). Nothing is changed until Andrew has decided. The choices:
+   - (a) Accept it: this is what a player weakened this way does. Costs nothing, and the provisional runs stand. The check is then reported, not required.
+   - (b) The player aims for whichever goal gives the most games at n or more, picked once at the start. No new training, since the network already answers for every aim. It adds a rule, and hides the effect.
+   - (c) Make the skill larger for harder goals. It needs a made-up scale and new training, about 8 hours.
+   - (d) Judge landings by step 1's chances, and let only the stated chances assume weak play. About half the gap goes. New training, about 8 hours.
 5. **Skill 0 is even odds,** by comparing with landings dealt evenly.
 
-The final checks are played on seeds 7,600,000-7,999,999, left over from step 1's test and unplayed. The choice between the three runs is made on seeds 9,400,000-9,799,999, so it never sees them.
+The final checks are played on seeds 7,600,000-7,999,999, left over from step 1's test and unplayed. The choice between the three runs is made on seeds 9,410,000-9,799,999, so it never sees them.
 
 If a separate layer of outputs is needed for honest chances, as in step 1, it's fitted for the forecast only. The odds of landings always come from the trained outputs.
 
@@ -897,6 +902,7 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **Second number: the gap** to Tetris-only 1 and to the record network (`models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`), at evaluations matched to Tetris-only 1's in the same way, on the same blocks. Reported with core-hours from random weights. "Reaches the record" means a mean gap of −0.05 or better.
 - **These are development races.** The starts and Tetris-only 1 have already played blocks 16–23 here, but the starts weren't picked by that. Tetris-only 1 was picked over taught seed 1 on 24–31. As far as I can find, the record network was chosen on blocks 0–15. The search here isn't the record's: that has Tetris-only 1's own pruner and table, so scores will be lower than the record's.
 - **Expected, before any label:** a gain of +0.05 to +0.10, which would leave it 0.05 to 0.10 behind Tetris-only 1 and more behind the record network.
+- **First network, set 18:37 UTC before its races:** 105,674 positions were labelled. It races at .00088. Over 128 races on block 60 its start makes 1,022 network evaluations a move at .00079, and it makes 1,133 at .00079 and 1,005 at .0009.
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 

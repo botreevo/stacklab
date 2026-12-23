@@ -70,3 +70,23 @@ What that says:
 - The next try should be a small extra layer that learns beside the frozen network, starting from a race network with a clock, and paid in Tetrises.
 
 [Every number](trained.csv). The networks are `models/budget-s8-*`; the recipe is [`tools/budgettrain.sh`](../../tools/budgettrain.sh).
+
+## Two players on different budgets: how often the same piece?
+
+**In 93% of deals when a strong player meets a small network it's level with, and in 81 to 88% when the budgets are further apart. It stays the same from start to end. But for judging a match it's worth little: sharing pieces saves at most a quarter of the games.**
+
+Each race has one set of seven random numbers a piece, shared by both players, and each is dealt the piece whose number over its own odds is smallest. 2,048 games of 340 pieces a match, against dealing them separately. "Could be" is the most that any dealing could reach at those odds. The error is of 1,000 games; the level games are settled by the earlier last Tetris.
+
+| match, with budgets | first wins | same piece | could be | error of win share, shared / separate | of Tetris difference | drawn, shared / separate |
+|---|---:|---:|---:|---:|---:|---:|
+| 51,898 at 0, 1,003 at +1 | 49.9% | 92.8% | 93.4% | 1.54 / 1.58% | .138 / .157 | 4.7 / 0.5% |
+| 51,898 at -0.5, 1,003 at +0.5 | 23.6% | 92.2% | 94.9% | 1.32 / 1.37% | .172 / .187 | 2.0 / 0.2% |
+| 51,898 at -1, slipping 5% at +1 | 46.9% | 87.5% | 91.3% | 1.57 / 1.58% | .248 / .259 | 0.6 / 0.3% |
+| 51,898 at -3, slipping 10% at +1 | 49.6% | 81.4% | 85.0% | 1.53 / 1.54% | .141 / .146 | 5.9 / 4.7% |
+| 51,898 at 0, 1,003 at 0 | 90.2% | 100% | 100% | 0.92 / 1.09% | .170 / .193 | 1.3 / 0.1% |
+
+- **The same piece is as common in the last 140 pieces as in the first 20,** within a point, though the two boards have long since parted.
+- **Shared pieces make more draws,** up to 4.7% against 0.5%: with the same pieces both often make their last Tetris on the same I.
+- So the reason to share pieces is that it feels fair, not that it makes matches easier to measure.
+
+[All numbers](pairs.csv), [`tools/pairdeal.py`](../../tools/pairdeal.py).

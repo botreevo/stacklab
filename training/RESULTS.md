@@ -3173,14 +3173,15 @@ The weak player is the taught network slipping one move in ten to a landing next
 
 | luck asked | luck dealt | Tetrises | the luck asked would be |
 |---:|---:|---:|---:|
+| -1.66 | -0.58 | 0.65 | 0.14 |
 | -1 | -0.35 | 1.0 | 0.5 |
 | +1 | +0.37 | 2.6 | 4.3 |
-| +1.66 | +0.54 | 3.1 | |
+| +1.66 | +0.54 | 3.1 | 6.8 |
 | +2.5 | +0.80 | 3.9 | |
 | +3.5 | +0.98 | 4.6 | |
 
 - **Why it falls short:** the ordinary games that lucky contain few or badly timed slips as well as good pieces, and only the pieces can be dealt. The same 2,048 piece sequences played eight times with different slips share 7% of their variation in Tetrises. The dealing does better than that suggests, since it answers each slip as it happens.
-- **So for a person, luck should probably be ranked by the pieces and not by the result.** As it stands the number means less the more a player errs: +1 is about +0.9 for the strong player and +0.37 for this one.
+- **So for a person, luck should probably be ranked by the pieces and not by the result.** As it stands the number means less the more a player errs: +1 is about +0.9 for the strong player and +0.37 for this one. It should be the same dealing at another strength. If the pieces carry a share s of the variation as dealt, asking for z by the result gives s z, and by the pieces √s z. With s = .37 that means asking for ±1.66 here, expected to give ±.60: it gives +.54 and -.58, or 3.1 and 0.65 Tetrises against 1.7.
 
 Matched on average gain, [all measures](results/luck/feel.csv):
 

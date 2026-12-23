@@ -3130,6 +3130,48 @@ Every run in the table has 20,000 updates of self-play paid for Tetrises only, a
 
 Copies: [every checkpoint](results/size/copies.csv), [every race](results/size/copies-races.csv.gz), networks `results/size/xs-copy*.bin`. Random weights: [every checkpoint](results/size/copies-control.csv), [every race](results/size/copies-control-races.csv.gz), networks `results/size/xs-tetris-*.bin`.
 
+### The 13,342-weight copies with search, against the record network
+
+**At equal time a move, the small network that looks further wins only between about 38 and 55 µs, by 0.1 to 0.2 Tetrises. Below 31 µs it's the only one of the two that can play. From 65 µs up the record network is ahead, by up to 0.17.** The record network is taught seed 1, 51,898 weights. The small ones are the two [copies](#13342-weights-from-a-copy-of-a-stronger-network) at rate .0001. 340 pieces, where the maximum is 34, development blocks 0–15, 4,096 races a setting.
+
+![Tetrises against time per move](results/size/copies-search.png)
+
+| Search | 13,342: µs a move | Tetrises, luck out | Plain | NES score, % | Topped out | 51,898: µs a move | Tetrises, luck out | Plain | NES score, % | Topped out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| None | 20 | 21.24 | 21.24 | 67.2 | 24% | 31 | 22.15 | 22.21 | 70.3 | 10% |
+| .5 | 32 | 22.08 | 22.06 | 69.3 | 22% | 49 | 22.60 | 22.65 | 71.4 | 9% |
+| .2 | 43 | 22.65 | 22.65 | 70.8 | 18% | 62 | 22.94 | 22.91 | 72.0 | 8% |
+| .1 | 54 | 22.84 | 22.87 | 71.4 | 16% | 76 | 23.19 | 23.19 | 72.8 | 7% |
+| .06 | 73 | 23.03 | 23.01 | 71.7 | 16% | 88 | 23.28 | 23.29 | 73.0 | 6% |
+| .02 | 155 | 23.34 | 23.33 | 72.5 | 16% | 193 | 23.54 | 23.58 | 73.8 | 6% |
+| .01 | 244 | 23.51 | 23.52 | 73.0 | 14% | 308 | 23.69 | 23.67 | 74.0 | 5% |
+| .004 | 429 | 23.63 | 23.64 | 73.4 | 13% | 522 | 23.77 | 23.70 | 74.1 | 5% |
+
+± is 0.01 to 0.02 a network with luck out and 0.05 to 0.06 plain, both race luck only. [The taught network without search judges the luck](#taking-the-luck-out).
+
+At equal time, between settings on the logarithm of time:
+
+| µs a move | 13,342 | 51,898 | Difference | Copy 1 | Copy 2 |
+|---:|---:|---:|---:|---:|---:|
+| 35 | 22.27 | 22.27 | −0.00 ± 0.02 | +0.06 | −0.06 |
+| 40 | 22.54 | 22.41 | **+0.13 ± 0.02** | +0.19 | +0.07 |
+| 45 | 22.70 | 22.52 | **+0.18 ± 0.02** | +0.23 | +0.12 |
+| 50 | 22.79 | 22.64 | **+0.15 ± 0.02** | +0.20 | +0.09 |
+| 60 | 22.91 | 22.89 | +0.02 ± 0.02 | +0.07 | −0.02 |
+| 75 | 23.05 | 23.18 | −0.13 ± 0.02 | −0.09 | −0.16 |
+| 120 | 23.24 | 23.39 | −0.14 ± 0.01 | −0.13 | −0.16 |
+| 300 | 23.56 | 23.68 | −0.12 ± 0.02 | −0.09 | −0.14 |
+
+- **The win is small, and rests on interpolation.** Without it: the small network at .2 makes 0.05 more than the record network at .5, in 13% less time. The ± leaves out the difference between copies, which is about 0.1. Other settings of the record network near 40 µs weren't tried.
+- **The small network doesn't gain much time from its size once it searches.** It takes 65% of the record network's time without search and at .5, about 70% at .2 and .1, and about 80% from .06 down, because the pruner costs both the same and the small one looks a little more often.
+- **It tops out about twice as often or more at every setting.** Its self-play was paid for Tetrises only, and the record network's for NES score, so size isn't the only difference. On NES score it's slightly behind even around 45 µs.
+- **It beats the earlier 13,342-weight networks clearly:** [they made](#4000-weights-with-search) 21.06 at .5, 22.19 at .06 and 22.80 at .01, on blocks 0–7 and with their own table and pruner.
+- **On a phone the answer could differ,** because the pruner, the network and the rest of the search may slow down by different amounts. That hasn't been measured.
+- Times are the 25th percentile of 36 rounds, both players at the same moment on alternating cores of one machine. Rounds were up to twice as slow when the machine was busy elsewhere. Taking the fastest round or the median instead moves the differences by at most 0.03. These times run faster than the [confirmed ones](#the-same-network-at-faster-settings) for the same settings without search and near 80 and 200 µs, so compare within this table only.
+- Both use `five-642556484-8200-medium.net` as the pruner, and each size its own table. The small one's was [fitted to copy 1](models/adaptive/xs-copy1-0001-20000-two-ahead.txt) and used for both copies.
+
+[Summary](results/size/copies-search.csv), [every race with its luck](results/size/copies-search-races.csv.gz), [every timing](results/size/copies-search-timing.csv), drawn by [`tools/speed_chart.py`](tools/speed_chart.py).
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)
@@ -3143,6 +3185,31 @@ The best known player at each size, at 340 pieces without search, in Tetrises, o
 - The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses. The 3,969-weight copy has no Tetris count, so it's in the data but not on the chart.
 - Shape changes along the line too: bands at 1,473 weights, rows and columns from 4,178 up. Race sets, seeds and recipes differ between points, so gaps under about 0.3 Tetrises mean little.
 - The four 1,473-weight networks score 58.2% by NES score here, against 57.8% when they were first raced. I haven't looked for the reason.
+
+### A player written by hand
+
+**A player with no network, 20 hand-written measurements of the board and tuned weights makes 11.5 Tetrises of 34. The smallest network we have, 238 weights, makes 14.9 in about 20% more time.** So writing it by hand doesn't pay at 340 pieces. No search, blocks 0–31, 8,192 races a player; race luck is ± 0.03 to 0.07 Tetrises.
+
+| Player | µs a move | Tetrises | NES score, % | Topped out |
+|---|---:|---:|---:|---:|
+| Strict rules, in order | 5.4 | 2.25 | 8.8 | 99.7% |
+| Weights set by hand | 5.4 † | 5.14 | 19.8 | 88% |
+| Weights tuned by computer, run 1 | 5.4 † | 11.37 | 38.8 | 57% |
+| **Weights tuned by computer, run 2** | 5.4 | **11.45** | 39.1 | 57% |
+| [238 weights](models/small/README.md) | 6.7 | 14.93 | 51.6 | 26% |
+| [1,003 weights](models/small/README.md) | 6.8 | 16.41 | 55.4 | 32% |
+| 4,161 weights, copy 2 | 16.5 | 19.85 | 64.2 | 18% |
+| 13,342 weights, copy 1 | 19.8 | 21.25 | 67.2 | 23% |
+
+† Not timed separately: the same program as run 2, with other weights.
+
+- **How it plays:** it keeps a well on the right, tries every landing, measures the board after each and takes the best total. The measurements cover holes, the well, roughness, height, lines wasted, and how many of the pieces have a flat place to land.
+- **The rules were my best attempt at a strict order:** take a Tetris; get lower when high; then no holes, a clean well, no wasted lines, a smooth surface. Other orders for when the stack is high reached about 3.3 on tuning races. A strict order can't trade a little of one thing for a lot of another.
+- **Tuning is worth more than twice the hand-set weights.** Both runs (CMA-ES, 300 generations, races from other blocks) end within 0.1 of each other and had gained 0.3 and almost nothing in the last 60 generations. They began from earlier tuning of 18 of the measurements, so they aren't fully independent.
+- **Better measurements might still go further.** This shows the limit of these 20 with a weighted sum, not of hand-written play.
+- Times are the fastest of 12 rounds side by side on an otherwise idle machine; rounds varied by up to twice. Neither the hand-written player nor the two smallest networks has been optimised for speed.
+
+[`src/hand.c`](src/hand.c), [`tools/tune_hand.py`](tools/tune_hand.py), [weights](results/hand/tuned-2.txt), [every race](results/hand/races.csv.gz), [timing](results/hand/timing.csv).
 
 ### Five times the arithmetic, from random weights
 

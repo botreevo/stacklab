@@ -1292,6 +1292,31 @@ Fixed at 19:20 UTC on 22 December, before any label was made. The teacher is the
 - **Question 2, is it a better player for the time?** The average at the matched price against the previous record player at .001 and the taught network at .00115, on the same races.
 - **Measure:** Tetrises, with NES score beside it. A no to question 2 doesn't settle whether it's a better teacher.
 
+### Averaging doesn't help with search
+
+**No to both questions. Without search the average makes 0.48 more Tetrises a race than its mean copy; with the same search it makes 0.04 ± 0.06 more. Given the same time a move as one network, it makes no more than the previous record player and 0.29 ± 0.08 fewer than the current one.** 2,048 paired 340-piece races each, blocks 0–7; ± is race luck.
+
+| Player | Price | Tetrises a race | Of the maximum, 34 | Tetris rate | NES score, of max | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Average of the four | .001 | 23.90 ± 0.07 | 70.3% | 73.4% | 74.66 ± 0.18% | 4.4% |
+| Its four copies, mean | .001 | 23.86 ± 0.05 | 70.2% | 73.3% | 74.53 ± 0.14% | 4.0% |
+| Average of the four | .0085 | 23.68 ± 0.07 | 69.7% | 72.8% | 74.11 ± 0.18% | 4.8% |
+| Previous record player | .001 | 23.75 ± 0.07 | 69.8% | 73.0% | 74.28 ± 0.19% | 3.5% |
+| Current record player | .00115 | 23.98 ± 0.07 | 70.5% | 73.6% | 74.83 ± 0.18% | 3.7% |
+
+| Question | Difference | Tetrises | NES score, points of max |
+|---|---|---:|---:|
+| 1 | Average − mean copy, both at .001 | +0.04 ± 0.06 | +0.13 ± 0.16 |
+| 2 | Average at .0085 − previous record player | −0.06 ± 0.08 | −0.17 ± 0.21 |
+| 2 | Average at .0085 − current record player | −0.29 ± 0.08 | −0.72 ± 0.20 |
+
+- **Search and averaging probably fix the same mistakes.** The gain from averaging is mostly gone once each copy can look ahead. That is a guess from the size of what's left, not a tested cause.
+- **The average at .001 costs about four times as much a move** (10.8 ms against 2.55) for that 0.04.
+- **It doesn't say whether the average is a better teacher.** The current record player was taught by an average of two networks.
+- The four copies are one family, so this says little about averaging networks that differ more.
+
+[Every race](results/averaging-with-search-races.csv.gz). The previous record player's races are in [an earlier file](results/averaged-search-races.csv).
+
 ## Averaging the student's weights
 
 **Averaging the two seeds' weights is worse than either, by about 2.4 points of max halfway,** even though both seeds started from the same fitted network. Averaging finished copies from one run changes nothing measurable. Unlike [averaging outputs](#averaging-networks-of-nearly-the-same-shape), this would have cost no extra time per move.

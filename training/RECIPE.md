@@ -255,7 +255,7 @@ If RS is level it is the recipe. If only R is, R is. The empty board and Adam as
 RS makes 20.85 Tetrises, 61.3% of the most possible. In NES score R is +0.05 ± 0.17 points of max and RS +0.19 ± 0.19. RS tops out in 26% of races, R in 27% and unchanged in 31%. All 24 runs were steered at 2,400 updates and none collapsed.
 
 - **Level, not better.** The mean of RS is less than one error above zero, and single seeds run from −0.19 to +0.38.
-- **Only at 8,200 updates.** RS is level [with search too](#with-search-at-equal-time). Neither has been tried in a longer run.
+- **Only at 8,200 updates.** RS is level [with search too](#with-search-at-equal-time). At 27,800 updates RS [stays inside the limit with search](#at-full-length-without-the-residual-layer-and-the-survival-output), but it looks slightly behind there. R hasn't been tried in a longer run.
 - **The network gets smaller:** 47,673 of the 51,898 weights are still used. The model file keeps its size, with zeros for the parts left out, so any program built for this shape plays it correctly. These 16 networks were saved before that: they hold untrained weights in the missing layer, and need `-DRESIDUAL=0` in `race`.
 
 So this became the recipe to simplify from:
@@ -310,6 +310,26 @@ Steering the well is [one more step](#optional-steer-the-well-to-the-right), and
 - **Luck** averages −76 points a race for the new networks and −11 for the others, each within two standard errors of zero on every seed. That is why the plain lead is smaller.
 
 Networks: `models/onephase-tetris-SEED-27800-avg1000.bin` and `models/onephase-SEED-27800-avg1000.bin`. [Every race with its luck](results/tetris-full/races.csv.gz).
+
+#### At full length, without the residual layer and the survival output
+
+**The two parts can go at full length, by the rule, but probably at a small cost.** With search at equal time, RS makes 0.069 ± 0.029 fewer Tetrises a race than the unchanged recipe, and is behind on all four seeds. The [rule](PLAN.md#the-simple-recipe-at-full-length-paid-for-tetrises-fixed-23-december-before-any-race) let them go at −0.10 or better. The 95% range on four seeds is −0.16 to +0.02, so neither no loss nor a loss a little over the limit is ruled out. RS makes 23.88 of the 34 possible (70.2%), unchanged 23.95 (70.4%). Same seeds, races, search and judge as above, luck out, ± on a seed is race luck and on a mean the spread between the four seeds.
+
+| Seed | Unchanged | RS | Difference | Plain difference | Unchanged topped out | RS |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 23.92 | 23.89 | −0.02 ± 0.03 | +0.07 ± 0.08 | 13.9% | 13.9% |
+| 2501002904 | 23.92 | 23.89 | −0.03 ± 0.03 | −0.12 ± 0.09 | 12.9% | 14.6% |
+| 1275129357 | 23.99 | 23.84 | −0.15 ± 0.03 | −0.13 ± 0.08 | 14.8% | 12.8% |
+| 642556484 | 23.99 | 23.91 | −0.08 ± 0.03 | +0.06 ± 0.08 | 15.9% | 14.2% |
+| **mean** | **23.95** | **23.88** | **−0.07 ± 0.03** | **−0.03 ± 0.06** | **14.4%** | **13.9%** |
+
+- **Without search the loss is clearer: −0.21 ± 0.08.** RS makes 21.42 and unchanged 21.63, over 8,192 races a network, blocks 0–31. In the table's order the differences are +0.01, −0.27, −0.31 and −0.28. At 8,200 updates the two were level without search (+0.06 ± 0.08), so the parts may start to earn something in longer runs.
+- **What dropping them saves:** about 4,200 weights of 51,900 (8%), and 16% of the time an update (305 milliseconds against 363, one timing). With search a move takes less time at the same price, and RS spends that on more search.
+- **Against the others:** RS is 0.15 ± 0.01 ahead of the networks paid for NES score, and 0.07 ± 0.01 behind taught seed 1.
+- NES score is −0.09 ± 0.15 points of max and the Tetris rate 74.8% for both.
+- **Time:** price .0007, set from [timing alone](results/tetris-full/RS-timing.csv) before the races, at 0.996 of the time a move of the networks paid for NES score. The unchanged side was at 1.02 ± 0.04.
+
+Networks: `models/RS-SEED-27800-avg1000.bin`, with the residual layer's unused weights set to 0, so they play the same in either build. [Every race with its luck](results/tetris-full/RS-races.csv.gz), [races without search](results/tetris-recipe) as `RS-SEED-27800-races.csv.gz`.
 
 ### Reading the board by rows only
 

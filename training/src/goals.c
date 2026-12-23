@@ -41,6 +41,22 @@
 #ifndef DECIDED // a goal this unlikely is given up in training for another one
 #define DECIDED 1e-5f
 #endif
+// For tests of what the ten outputs cost each other. OWN: how much more the output for the game's own goal counts than another.
+// ONLY=1: no other output counts. LOWEST to HIGHEST: the goals of 100-piece games, evenly; every game is then one of those, and ends when decided.
+#ifndef OWN
+#define OWN 1
+#endif
+#ifndef ONLY
+#define ONLY 0
+#endif
+// EVENLY=1: plain cross-entropy. An error in a chance counts the same whether the goal is likely or not.
+#ifndef EVENLY
+#define EVENLY 0
+#endif
+#ifndef LOWEST
+#define LOWEST 0
+#define HIGHEST 0
+#endif
 _Static_assert(SPATIAL&&!DEEP&&DELTA==2&&CAP==100&&SPREAD&&!TEN&&THREADS==1,"build with SPATIAL=1, DELTA=2, CAP=100 and SPREAD=1 (for the shared layers' extra gradient)");
 enum {K=10,Streams=64,N=BATCH,Mini=100,Epochs=3};
 typedef struct {float w[D+1][K];} Head;
@@ -118,7 +134,7 @@ static void tenTeacher(void){
  assert(KNOWNI);FILE *f=fopen(name,"rb");assert(f&&fread(&tenNet,sizeof tenNet,1,f)==1&&fgetc(f)==EOF);fclose(f);cacheAt=1;build(&tenNet,&tenTable);cacheAt=0;taught=1;
 }
 #endif
-typedef struct {Board b;int most;float y[K],v[K];} Example;
+typedef struct {Board b;int most,own;float y[K],v[K];} Example;
 static Example buf[N];static Board live[Streams];static Pieces stream[Streams],shuffle,donors;
 static int cursor,left[Streams],goal[Streams];static long long wins,games;
 static void begin(int j){
@@ -126,6 +142,7 @@ static void begin(int j){
  live[j]=(Board){0};left[j]=uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));
  double u=uniform(&donors);int d=0;while(d<K-1&&(u-=less[d])>0)d++;
  goal[j]=left[j]/10-d;if(quitGoal&&left[j]==CAP)goal[j]=quitGoal;if(goal[j]<1)goal[j]=1;games++;
+ if(LOWEST){left[j]=CAP;goal[j]=LOWEST+(int)((HIGHEST-LOWEST+1)*uniform(&donors));}
 }
 static void newGoal(int j,const float *p){ // among those still open, else the likeliest
  int open[K],n=0;for(int k=0;k<K;k++)if(p[k]>.001f&&p[k]<.999f)open[n++]=k+1;
@@ -135,7 +152,7 @@ static void collect(void){
  static int next[N],made[N],same[N][K];
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];int n=left[j],piece=nextPiece(&stream[j]);Example *e=buf+i;Board go=b;go.finished=1;int g=goal[j]-1;
-  b.horizon=n;e->b=b;e->most=chances(&b,n,e->v);memset(e->y,0,sizeof e->y);memset(same[i],0,sizeof same[i]);
+  b.horizon=n;e->b=b;e->own=g;e->most=chances(&b,n,e->v);memset(e->y,0,sizeof e->y);memset(same[i],0,sizeof same[i]);
   int all=0;float ten=0;
 #if CACHES>1
   if(taught&&e->most){int cells=4*n;for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);if(cells==40*e->most)all=1;}
@@ -155,6 +172,7 @@ static void collect(void){
   go.score=go.linesCleared=go.tetrises=0;live[j]=go;
   if(go.finished||left[j]<2){begin(j);continue;}
   float p[K];if(!chances(&go,left[j],p)){begin(j);continue;}
+  if(LOWEST&&(goal[j]<1||p[goal[j]-1]<DECIDED)){wins+=goal[j]<1;begin(j);continue;}
   next[i]=1;
   if(goal[j]<1){wins++;newGoal(j,p);}else if(p[goal[j]-1]<DECIDED)newGoal(j,p);
  }
@@ -171,7 +189,7 @@ static void train(void){
     Example *e=buf+j;if(!e->most)continue;
     Cache c;forward(&e->b,&s.net,&online,&c);float p[K],d[K]={0};answers(&head.net,&c,e->most,p);
     // Cross-entropy's gradient over the output's variance: errors count in proportion to how likely the goal is.
-    for(int k=0;k<e->most;k++){float v=e->v[k],w=(v>1e-6f?v:1e-6f)*(1-v>.01f?1-v:.01f);d[k]=(p[k]-e->y[k])/w;d[k]=d[k]>5?5:d[k]<-5?-5:d[k];if(!epoch)loss+=fabsf(d[k])/N;}
+    for(int k=0;k<e->most;k++){float v=e->v[k],w=(v>1e-6f?v:1e-6f)*(1-v>.01f?1-v:.01f);d[k]=(p[k]-e->y[k])/(EVENLY?1:w);d[k]=d[k]>5?5:d[k]<-5?-5:d[k];if(k==e->own)d[k]*=OWN;else if(ONLY)d[k]=0;if(!epoch)loss+=fabsf(d[k])/N;}
     for(int k=0;k<K;k++)gh.w[D][k]+=d[k];
     for(int h=0;h<D;h++){float a=0;for(int k=0;k<K;k++){a+=d[k]*head.net.w[h][k];gh.w[h][k]+=d[k]*c.sum[h];}pull[h]=a;}
     backBoth(&c,0,0,&g,&dt,&e->b);

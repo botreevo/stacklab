@@ -1782,6 +1782,41 @@ The error on positions, on the validation races and on 3,418 new test positions 
 
 [Every race](results/playouts/races-440k.csv.gz) · [test landings](results/playouts/test-440k.csv.gz) · [the networks](models/playouts/)
 
+## Teaching the network the search's own opinion
+
+**It passes its test and leads its races, but by little: 0.041 ± 0.016 Tetrises a race with search, luck out, against 0.074 ± 0.016 from [playouts](#four-times-the-labels).** The [rule](PLAN.md) was set beforehand.
+
+The search looks two pieces ahead and then trusts the network. Here the network is taught, on the 49 boards each such look ends on, what the search would say looking three pieces further. It starts from Tetris-only 1 and plays for Tetrises only. No playouts are needed: a landing's 49 boards take about 35 ms of one core to label.
+
+| | Tetrises, luck out | Lead, luck out | Lead, plain | NES score, % of max | Topped out | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|
+| Taught, seed 2 | 24.32 ± 0.01 | +0.037 ± 0.017 | −0.014 ± 0.055 | 74.91 | 17.8% | −63 ± 64 |
+| Taught, seed 3 | 24.33 ± 0.01 | +0.045 ± 0.017 | +0.031 ± 0.054 | 75.05 | 17.6% | −16 ± 62 |
+| Tetris-only 1, the record player | 24.28 ± 0.01 | | | 74.98 | 13.8% | +4 ± 61 |
+
+4,096 paired races each on blocks 0–15, with the record's search. The taught networks search at price .00023, set on block 60 so that all three make the same number of network evaluations a move, within 0.5%. Luck is judged by taught seed 1.
+
+- **The test, once:** the error variance of the search's gaps falls by 15.3 ± 1.9% on `te.txt`, where 15% was asked. The changed choices are worth +0.43 ± 0.18 points a position. That was seed 1 of the same fit. On validation the three seeds give 17.7, 16.8 and 18.0%.
+- **About the same error, about half the Tetrises.** Playouts cut the error by 16% and gained 0.074. So this measure doesn't rank networks finely. The difference between the two gains, about 0.03, isn't clear by itself.
+- **They top out more, but almost all of the extra comes on the last piece or the one before,** where it costs nothing: 11.4 and 11.9% of races against 7.9%. Topping out with more than 10 pieces left is as rare as before, 3.8 and 3.3% against 3.5%, and so are the pieces lost, 3.7 and 3.2 a race against 3.2.
+
+**What helped the fit,** on validation positions (1,656), 16 fits with seed 1:
+
+| Change | Error variance falls by |
+|---|---:|
+| Starting point: rate .0001, 36,000 steps, `HOLD=.1`, 281,561 landings | 10.8 ± 1.3% |
+| 80,000 steps | 13.1 ± 1.6% |
+| `HOLD=.03`: other boards held less tightly | 12.1 ± 1.4% |
+| Half the rate | 8.9 ± 1.0% |
+| Labels from two pieces ahead, not three | 9.5 ± 1.0% |
+| Decisions about holes weighted 3× | 9.7 ± 1.2% |
+| 499,184 landings, 100,000 steps, rate .0002, `HOLD=.03` (the one tested) | **17.7 ± 1.9%** |
+
+- **Weighting holes didn't help,** though [most of the headroom is there](#where-the-rest-of-the-headroom-is).
+- **A perfect fit to these labels would cut the error by 51 ± 5%.** The network learns about a third of that.
+
+[Every fit](results/leaf-fit.csv) · [every race](results/leaf-fit-races.csv.gz) · [the networks](models/leaves/). Boards come from [`leaves.c`](src/leaves.c), labels from [`leaflabels.c`](src/leaflabels.c), and the fit is [`leaffit.c`](fitted/leaffit.c).
+
 ## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.

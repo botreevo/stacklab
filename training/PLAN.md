@@ -28,6 +28,8 @@ What the parallel training sessions are working towards, and the rules that keep
     The forecast in `browser/` was built before this and isn't it. It stays as a stand-in and gets no more work.
     - **Restarting is part of the game** (Andrew): there comes a point where a new game is the correct choice, and players should be encouraged to take it. The measure is **pieces per perfect ten**, or per n or better, with restarts allowed: every piece counts, also in games given up, and lower is better. The chance per game is reported beside it.
 
+12. **The TurboStack app's networks** (Andrew, 24 December Sydney). The update goes ahead now with a network that counts pieces, given an estimate of pieces left from lines left. Later, either the game's rules change or a new network is trained that understands lines remaining directly. That choice is open, so neither is started.
+
 ## Goals
 
 1. **Best player at 340 pieces**, starting from an empty board. Andrew chose 340 as a rough equivalent of the older 130-line game, erring slightly short of its 346-piece average. Any training history is allowed.
@@ -393,6 +395,8 @@ The [four rows-only networks](RECIPE.md#rows-only-at-full-length) gained 0.097 �
 
 ## Rows only: a finish at a falling rate (fixed 23 December, 21:50 UTC, before training)
 
+**Done, 23:00 UTC: no gain,** +0.000 ± 0.018 with search, luck out. It doesn't join the recipe ([results](RECIPE.md#a-finish-at-a-falling-rate-gains-nothing)).
+
 The four rows-only networks trained at .0005 throughout, and [the last stretches added little](RECIPE.md#where-rows-only-tops-out). Is that the rate's ceiling? Requested by the coordinator.
 
 - **Training:** from the saved states at 105,600, 12,000 more updates, to 117,600. The rate falls in a straight line from .0005 to .000015 (`-DDECAY=12000`, the trainer's own finish, which ends at 3%). Everything else is unchanged, and the network scored is still the 1,000-update average. Nothing else is tried, whatever it gives.
@@ -429,6 +433,14 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 - **Go on** if the 92,497 averages at least 0.05 Tetrises above the 79,200 set, which had more training, and by more than twice the error.
 - **Stop** if it's below the 52,800 set, which had less.
 - **In between, no larger shape is trained without a new decision.**
+
+**Approved by the coordinator, 22:29 UTC, step 1 only. Build and prices fixed at 23:10 UTC, before any of its races:**
+
+- **Build:** the faster one for both sides, `-DFAST=1 -DSWIFT=1 -DMEMO=18 -mprefer-vector-width=512`. It plays the same games as without `SWIFT` at every shape tried, and repeats eight of the best player's stored races.
+- **It changes the costs a little.** Of the best player's time a move at its price: 32,809 takes 0.56 ± 0.01, 92,497 takes 0.73 ± 0.01, 24/40/144 takes 0.93 ± 0.01 and 24/48/160 takes 1.11 ± 0.02. So the equal-time shape is now between the last two, nearer 24/40/144, and step 2 would need its shape set again.
+- **Price of the 32,809 sets: .00005,** where the 52,800 set takes 0.995 ± 0.017 of the best player's time and the 79,200 set 1.003 ± 0.017.
+- **The error, fixed at 23:12 UTC before any score:** the three 92,497 networks have seeds 642556484, 1103189712 and 3626284108, and only the first is among the 32,809's four. So each side's mean is over its own seeds, and the error of the difference is the two spreads between seeds combined (the root of the sum of their squares). All play the same races and pieces, luck out.
+- **The 92,497's price** is set the same way, within 5% by timing alone, before any of its scores.
 
 **Step 2, only if step 1 says go: 24 / 48 / 160, two seeds to 52,800 updates,** 31 core-hours, about 16 hours by the clock. Four seeds would take 62 core-hours in the same 16 hours on four cores.
 
@@ -519,7 +531,7 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Equal time:** 0.983 ± 0.015 of the confirmed player's, by 156 races each on block 60, taking turns on each core, measured before the plan.
 - **No partial results are read, nothing is chosen from these races,** and whatever they show is published.
 - **Started at 06:30 UTC** on the coordinator's go at 06:29. Neither network C seed got past blocks 0–3: seed 1 was 0.99 ± 0.16 behind and seed 2 1.11 ± 0.15, luck out.
-- **Done, 07:49 UTC: a new record.** +0.83 ± 0.08 Tetrises with luck out and +0.89 ± 0.18 plain ([results](RESULTS.md#1000-pieces-confirmed)). **Blocks 138–153 now count as used at 1,000 pieces.**
+- **Done, 07:49 UTC: a new record.** +0.83 ± 0.08 Tetrises with luck out and +0.89 ± 0.18 plain ([results](RESULTS.md#the-previous-best-at-1000-pieces)). **Blocks 138–153 now count as used at 1,000 pieces.**
 
 ## Teach the network the search's opinion of the boards the search ends on (written 23 December, 06:15 UTC, before any bulk label)
 
@@ -708,15 +720,15 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), first p
 
 ## Predicting how a weakened player will do (written 23 December, 22:56 UTC, before any network was trained on more than a trial)
 
-Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second part, by Turbo12. The player is [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2252-utc-after-a-first-look-and-before-any-curve-was-read), and isn't fixed yet. **Until it is, everything here is provisional:** hidden units, drawn again for each piece, no exact knowledge, shares 0 to .5. It's for building the tools and choosing how to train. None of those networks will be step 2.
+Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second part, by Turbo12. The player is [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2252-utc-after-a-first-look-and-before-any-curve-was-read), and was settled at 23:09 UTC: row and column features dropped, drawn again for each piece, no rescaling, no exact knowledge, shares 0 to .6. What it does after its goal is made (one more) or lost (the most it gives an even chance, or one) is **provisional**: the coordinator's decision while Andrew hasn't answered. Boards from before that point keep their games up to there if it changes: each record has the piece it happened at (in the first few hundred files, only to within five pieces), and play from there can be repeated from the record. One check of the player is still to come: that dropping more never plays better. If that fails, these games are played again.
 
 - **Asked:** the board, pieces left, the share dropped, and what the player is going for: 1 to 10 more, or that its goal is made or lost. The same player finishes differently going for 3 and for 7, so the last can't be left out.
 - **Answers:** the chance of 0, 1, ... 10 more Tetrises, adding to 1. Counts that the cells rule out get 0.
 - **Network** ([`src/predict.c`](src/predict.c)): step 1's shape with inputs for share and aim, starting from step 1's layers. Learned by plain cross-entropy. It chooses no moves.
 - **Labels:** complete games, each with its own share, evenly over the slider, and its own goal, 1 to 10. Kept: the first board and every fifth after it, before the piece is seen.
-- **Seeds:** games 50,000,000 on to learn from, 60,000,000 on to choose by, 70,000,000 on for one final test.
+- **Seeds:** games 50,000,000 on to learn from, 60,000,000 on to choose by, 70,000,000 on for one final test (40,000 games). Up to 2 million to learn from, fewer if the loss stops falling with more.
 
-**What's compared on the provisional games,** by log loss on 10,000 games it hasn't seen, with errors by resampling games:
+**What's compared on the first 80,000 games,** by log loss on 10,000 games it hasn't seen, with errors by resampling games:
 1. **A table** of (share, pieces left, count, aim) from the same games, smoothed as well as I can. The network has to beat it, and by how much says what the board is worth.
 2. **Less luck in the labels:** teaching a board partly what the network says five pieces later in the same game (LAMBDA 1, .9, .7).
 3. **Several finishes from one board** against more games, at equal core time.
@@ -962,7 +974,7 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 
 ## The playout-taught networks at 1,000 pieces (fixed 23 December, 09:40 UTC, before their 340-piece result was seen and before any race here)
 
-Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) help at 1,000 pieces, where Tetris-only 1 holds [the record](RESULTS.md#1000-pieces-confirmed)?
+Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) help at 1,000 pieces, where Tetris-only 1 holds [the record](RESULTS.md#the-previous-best-at-1000-pieces)?
 
 - **Only if they win at 340 pieces.** Otherwise nothing is raced.
 - **Players:** `models/playouts/tetris-only-1-searchfit-440k-1.bin` and `-2.bin`, two seeds of one fit, against `models/taught/tetris-only-1-24000-avg3000.bin`. All have the record's search: Tetris-only 1's pruner and table, up to three ahead, built as for the record.
@@ -1316,7 +1328,7 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 ## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
 
-The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.
+The [record at 1,000 pieces](RESULTS.md#the-previous-best-at-1000-pieces) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.
 
 **A death early in a long race is underpriced.** The networks plan 340 pieces, so with 900 left a death costs them at most what 340 pieces are worth, not 900. In the stored races of Tetris-only 1 and the two playout-taught networks, 2.3 to 2.9% of races die with more than 340 pieces left. That costs 1.1 to 1.4 Tetrises a race. Deaths after that cost 0.2 to 0.3 altogether. So at best about 1 Tetris a race is there to win, less what playing safer costs.
 
@@ -1389,7 +1401,7 @@ The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and i
 - **Then the same rules as in step 1:** over 2 standard errors behind LP stops, the best two of the rest (H14 counts as one of them) play blocks 4–7, and the best over all 2,048, if ahead of LP, is checked on blocks 8–23 at equal time.
 - That's seven arms in all on blocks 0–3, so the best one's lead there will flatter it. Only blocks 8–23 count.
 
-**Done, 21:28 UTC: no record attempt by the rule.** H14 stopped at −0.03 ± 0.12 over blocks 0–7. Of the death prices, 176 stopped, and 44 was the best over blocks 0–7, +0.10 ± 0.12. On blocks 8–23 it leads Tetris-only 1 by +0.365 ± 0.081, over the 0.25, but LP by only +0.123 ± 0.086, under 2 standard errors ([results](RESULTS.md#fewer-early-deaths-at-1000-pieces-not-confirmed)).
+**Done, 21:28 UTC: no record attempt by the rule.** H14 stopped at −0.03 ± 0.12 over blocks 0–7. Of the death prices, 176 stopped, and 44 was the best over blocks 0–7, +0.10 ± 0.12. On blocks 8–23 it leads Tetris-only 1 by +0.365 ± 0.081, over the 0.25, but LP by only +0.123 ± 0.086, under 2 standard errors ([results](RESULTS.md#fewer-early-deaths-at-1000-pieces)).
 
 ## Second record attempt at 1,000 pieces (fixed 23 December, 21:30 UTC, before any race; approved by the coordinator at 21:29)
 
@@ -1408,6 +1420,8 @@ The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and i
 - **The third player can't become the record from this run,** whatever it shows. It's there to learn whether the death price helps.
 - **Equal time:** the candidate takes 0.990 ± 0.015 of the record player's time a move and the third 0.977 ± 0.013, by 192 races each on block 60, taking turns.
 - **One run. No partial results are read, nothing is chosen from these races,** and whatever they show is published.
+
+**Done, 23:10 UTC: it passes, a new record.** +0.333 ± 0.079 Tetrises with luck out and +0.47 ± 0.17 plain ([results](RESULTS.md#1000-pieces-confirmed)). Over the same network without the death price it's +0.141 ± 0.083, so the price itself still isn't shown to help. The three ran interleaved, not the third one afterwards, which changes no score. **Blocks 138–153 have now been used twice at 1,000 pieces.**
 
 ## The larger dial at 1,000 pieces with a cheaper life (fixed 23 December, 19:51 UTC, before any scored race)
 

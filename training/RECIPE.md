@@ -496,11 +496,28 @@ With search it's 2,048 paired races a network, blocks 0–7, luck out, price .00
 | **mean** | **23.95** | **23.99** | **24.02** | **+0.062 ± 0.011** | **+0.100 ± 0.032** | **+0.24 ± 0.03** |
 
 - **About a quarter of the gain without search shows up with it.** Turbo4's networks [trained on at .0001](#trained-on-for-24000-more-updates), a fifth of this rate, kept about a tenth. Those runs also differ in recipe and averaging, so this doesn't show that the rate is why.
-- **The learning rate was .0005 throughout.** The gains may be shrinking because of that rate. A lower one late on wasn't tried here.
+- **The learning rate was .0005 throughout.** A finish at a falling rate was tried next, and [gained nothing](#a-finish-at-a-falling-rate-gains-nothing).
 - **Time a move is about equal, not exactly.** On block 60 the 105,600 set takes 1.03 ± 0.03 times as long as the 52,800 set at the same price ([timing](results/tetris-full/rows-longer-timing.csv)).
 - **NES score:** +0.24 ± 0.09 points of max. **Topping out:** 14.4% of races against 12.9%. **Tetris rate:** 75.2% against 74.9%. No run collapsed.
 
 Every race: [with search](results/tetris-full/rows-longer-races.csv.gz), and `rows-SEED-UPDATES` without, in [results/tetris-recipe](results/tetris-recipe).
+
+##### A finish at a falling rate gains nothing
+
+**12,000 more updates with the rate falling from .0005 to .000015 add 0.000 ± 0.018 Tetrises a race with search, so this doesn't join the recipe.** The [plan](PLAN.md#rows-only-a-finish-at-a-falling-rate-fixed-23-december-2150-utc-before-training) asked for +0.03 and more than twice the error. Same races, price and judge as the table above, and the 1,000-update average is still what plays.
+
+| Seed | 105,600 | Finished, 117,600 | Difference | Plain | Without search |
+|---|---:|---:|---:|---:|---:|
+| 2469936583 | 24.07 | 24.08 | +0.00 ± 0.03 | +0.02 ± 0.07 | +0.03 ± 0.05 |
+| 2501002904 | 23.99 | 23.99 | +0.01 ± 0.03 | −0.14 ± 0.08 | −0.05 ± 0.05 |
+| 1275129357 | 23.97 | 23.92 | −0.05 ± 0.03 | −0.03 ± 0.08 | +0.05 ± 0.05 |
+| 642556484 | 24.03 | 24.07 | +0.04 ± 0.03 | +0.05 ± 0.08 | +0.11 ± 0.05 |
+| **mean** | **24.02** | **24.02** | **+0.000 ± 0.018** | **−0.024 ± 0.041** | **+0.037 ± 0.032** |
+
+- **What it leaves open:** with four seeds the 95% range is −0.06 to +0.06, so a small gain isn't ruled out. Only this length and end were tried.
+- **So this rate is probably not what holds rows only back.** The running average may already do what a falling rate would. That's a guess, not tested here.
+- **Time a move:** 1.01 ± 0.01 times the 105,600 set's ([timing](results/tetris-full/rows-longer-timing.csv)). **NES score:** −0.06 ± 0.11 points of max. **Topping out:** 14.5% against 14.4%.
+- Networks: `models/rows-SEED-117600fall-avg1000.bin`. [Every race with its luck](results/tetris-full/rows-falling-rate-races.csv.gz).
 
 ##### The gap to the best player
 
@@ -600,7 +617,7 @@ Every race: `head-SEED` is H and `clock-SEED` is K without search, `head-clock-S
 
 ### Strength against size
 
-**In progress. With search at about 1 ms a move, the simple recipe makes 22.2 Tetrises a race at 4,245 weights, 23.4 at 13,601 and 23.9 at 32,809, 65% to 70% of the maximum.** More weights help less with search than without. The best known networks of about 13,000 and 52,000 weights make 23.9 and 24.1. No size has been shown to have levelled off, and the largest has had the least training by far.
+**In progress. With search at about 1 ms a move, the simple recipe makes 22.2 Tetrises a race at 4,245 weights, 23.4 at 13,601 and 23.9 at 32,809, 65% to 70% of the maximum.** More weights help less with search than without. The best known networks of about 13,000 and 52,000 weights make 23.9 and 24.1. Without search, at an equal 27,800 updates, 92,497 weights leads 32,809 by 0.51 ± 0.12. No size has been shown to have levelled off, and the search races for the largest are still from its 8,200-update networks.
 
 Rows only, trained from random weights, only the widths and their starting scales change ([plan](PLAN.md#strength-against-size-with-one-simple-recipe-fixed-23-december-1349-utc-before-any-of-these-runs)). 340 pieces.
 
@@ -623,7 +640,7 @@ First round: 1,024 races a network, blocks 0–3, luck out. The plan is 2,048, a
 - **At 40 µs the largest networks can hardly search.** Without search they already take over 30 µs a move, against 16 at 32,809 weights. So 32,809 weights is strongest there.
 - **A middle well costs more with search.** The 4,245-weight seed whose well is in the seventh column makes 18.57 at 1 ms; the other four make 22.66 to 23.38. Without search the gap is about 2 Tetrises, with it 4.5.
 - **At 1,001 weights seeds decide almost everything,** 8.00 to 20.49 at 1 ms.
-- **The updates differ between sizes,** so this isn't yet a comparison of finished networks, and the 92,497-weight row will change the most.
+- **The updates differ between sizes,** so this isn't yet a comparison of finished networks, and the 92,497-weight row will change the most: without search those networks have gained 0.63 since.
 - **Times:** prices were set from timing alone, on block 60 with nothing else running, to within 5% of 40 µs and 1 ms. In the races, four at once, moves took 1.3 to 1.5 times as long, with no trend with size.
 - **One pruner and one table for all sizes,** which favours the sizes near the one they were fitted to.
 - [Each network](results/recipe-size/search.csv), [every race](results/recipe-size/search-races.csv.gz), [timing](results/recipe-size/search-timing.csv) and [price checks](results/recipe-size/search-price-checks.csv).
@@ -646,7 +663,11 @@ Blocks 0–31, 8,192 races a network. ± is the spread between seeds; race luck 
 | | | 79,200 | 4 | 21.70 ± 0.09 | +0.14 ± 0.01 | 63.8% | 69.0% | 24.2% | 21.53, 21.93 |
 | | | 105,600 | 4 | 21.79 ± 0.06 | +0.10 ± 0.03 | 64.1% | 69.3% | 23.5% | 21.68, 21.97 |
 | 92,497 | 24 / 40 / 112 | 8,200 | 3 | 21.14 ± 0.06 | | 62.2% | 67.6% | 25.2% | 21.03, 21.25 |
+| | | 27,800 | 3 | 21.77 ± 0.06 | +0.63 ± 0.05 | 64.0% | 69.3% | 24.0% | 21.69, 21.88 |
 
+- **At an equal 27,800 updates every step up in size helps, by less each time:** +1.4 from 4,245 to 13,601 weights, +1.1 to 32,809 and +0.5 to 92,497.
+- **For equal training time the largest is ahead by little, if at all.** An update costs [2.29 times](PLAN.md#what-size-should-rows-only-be-a-proposal-23-december-2235-utc-timing-only-nothing-trained-not-approved) one at 32,809 weights, so 27,800 cost about as much as 63,700 there. The 32,809 makes 21.55 at 52,800 and 21.70 at 79,200, against 21.77 here.
+- **All three 92,497-weight networks build their well at the right edge,** with 97% to 99% of their Tetrises there. The networks are [642556484](models/rows92497-642556484-27800-avg1000.bin), [1103189712](models/rows92497-1103189712-27800-avg1000.bin) and [3626284108](models/rows92497-3626284108-27800-avg1000.bin).
 - **Small networks depend far more on the seed.** From 32,809 weights up, seeds are within about 0.6 of each other. Below that they differ by 2 or more.
 - **1,001 weights is unsteady as well as weak.** From 8,200 to 27,800 updates, two seeds gained 9.1 and 7.6 Tetrises and the other three lost 1.3 to 5.1. A mean over seeds says little there.
 - **Wells away from the edge are common at the smallest size.** At 8,200 updates only one seed of five at 1,001 weights kept its well at the right edge, and it was the strongest. By 27,800 two do, and one of the two strongest has its well in the fifth column. At 4,245 weights the weakest seed keeps its well in the seventh column at both marks. Steering mirrors a left well to the right, so it can't move one in the middle.

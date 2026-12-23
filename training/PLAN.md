@@ -307,3 +307,21 @@ The coordinator's idea: carry on Tetris-only 1 with targets backed up by the sea
 3. **What would an update cost?** Seconds an update with three-ahead targets against ordinary ones.
 
 Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in front of them.
+
+## Record attempt at 1,000 pieces (fixed 23 December, 06:03 UTC, before any race; approved by the coordinator at 05:53 on condition that network C doesn't overtake)
+
+[It leads the confirmed player by 0.80 ± 0.08 Tetrises on development blocks](RESULTS.md#the-tetris-only-network-at-1000-pieces-not-confirmed-yet), luck out. This confirms it once on blocks 138–153, which no race has used. It doesn't start until network C's races are in and the coordinator says go.
+
+| | New player | Confirmed player |
+|---|---|---|
+| Network | `models/taught/tetris-only-1-24000-avg3000.bin` | `models/taught/five-pair-1-24000-avg3000.bin` |
+| Pruner, `PRUNE=99,.8` | `models/pruner/tetris-only-1-24000-avg3000-medium.net` | `models/pruner/five-642556484-8200-medium.net` |
+| Table | `models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt` | `models/adaptive/run1-three-ahead.txt` |
+| Price | .0003 | .0014 |
+| Build, beside `-DRACE_H=1000 -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3` | `-DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1` | none |
+
+- **Races:** 4,096 of 1,000 pieces each, once, the same pieces for both.
+- **Test:** Tetrises a race, paired, luck out, judged by taught seed 1 without search. It's a new record if the lead is more than 2 standard errors and the plain lead is within 2 of its own standard errors of it. Expected errors: ±0.08 luck out, ±0.18 plain.
+- **Beside it:** plain Tetrises, NES score, topping out and each player's average luck.
+- **Equal time:** 0.983 ± 0.015 of the confirmed player's, by 156 races each on block 60, taking turns on each core, measured before the plan.
+- **No partial results are read, nothing is chosen from these races,** and whatever they show is published.

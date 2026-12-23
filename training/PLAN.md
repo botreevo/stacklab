@@ -300,6 +300,29 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 
 **Done:** clear on both tests, +19.6 ± 2.4 Tetrises less luck (+21.4 ± 7.2 plain) at equal time and +37.3 ± 2.8 (+49.8 ± 8.3) over the player as it was ([results](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces)). So 136–137 now counts as used at 10,000 pieces.
 
+## The larger dial at 10,000 pieces (fixed 23 December, 16:40 UTC, before any race)
+
+In development the [larger high-rate dial](results/dial/larger-high-plan.md) with its own pruner, searching two ahead, made 682.7 ± 5.9 Tetrises. This tests it once against the [record player](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces) at equal time. **It waits for the coordinator's yes.**
+
+**Players,** 1,024 races each, all of blocks 132–135, 10,000 pieces, the same pieces for both, each played once:
+
+| | Network | Search, every move | Quiet-core time a move |
+|---|---|---|---:|
+| 1. larger | `models/tetris-s24-36-24-96-high-dial-1.bin` | best 3 landings, two pieces ahead with 1 reply each, `models/pruner/larger-high-dial-1.net` at `PRUNE=99,.8` | 1.01 ms |
+| 2. record | `models/tetris-rc-high-dial-1.bin` | best 4 landings, one piece ahead (`SEARCH=4`) | 1.04 ms |
+
+- The record player was confirmed with its best 3, at 0.79 ms. It gets a fourth so that it has at least as much time.
+- Each player's price of a life is pieces left × Tetrises a piece at that price, from its own table: `results/dial/rate-table-larger-high-1.csv` and `results/dial/rate-table-high-1.csv`.
+- **Blocks 132–135 were used once before,** at 10,000 pieces, to confirm the horizon-500 network. No dial, pruner or search setting here was trained, picked or tried on them. **136–137 are left out** because the record player earned its record there.
+
+**One test,** paired, in Tetrises a race, with NES score beside it: 1 less 2.
+
+- **Luck** is judged by `models/tetris-rc-high-dial-1.bin` through `src/dialluck.c`, at slope 1, so nothing is fitted. The judge is player 2's network, which leaves the mean alone.
+- **The difference less luck decides,** at more than 2 standard errors. The plain difference is always given beside it. If the two are more than 2 of the plain one's standard errors apart, the result is unresolved.
+- **Expected errors:** about ±1 less luck and ±3.5 plain.
+- **No partial results are read.** `tools/largerconfirm.py` holds the rule and refuses to run on fewer than all 2,048 races.
+- A win confirms this network with its pruner and search, not the recipe. There is no second seed yet.
+
 ## The better search at 1,000 pieces (fixed 23 December, 03:31 UTC, before any scored race)
 
 [The better search](RESULTS.md#better-search-with-the-same-network) makes 0.17 more Tetrises at 340 pieces in equal time. Does it help at 1,000? Both players are the record network, `models/taught/five-pair-1-24000-avg3000.bin`, planning 340 ahead.
@@ -577,6 +600,18 @@ Andrew wants players that go for n or more Tetrises out of 10 in 100 pieces, for
   At equal training (16,800 updates) the wider one is ahead at every goal when both are averaged over 1,000 updates: 5 or more by 0.4 ± 0.4 points, 6 by 1.4 ± 0.5, 7 by 1.0 ± 0.6, 8 by 1.9 ± 0.6, 9 by 0.7 ± 0.5 (8,000 development games a goal). Over the five goals that's 1.06 ± 0.24. Averaged over 3,000 it's 0.4, -0.2, 1.1, -0.5 and 0.4, or 0.24 ± 0.24, so the gain isn't settled. Its opening claims are as hopeful. Two longer runs from round two's 40,720-update state were stopped when even counting won. Two wide runs with even counting took their place (Turbo6, 12:16 UTC): from the first round's state, widened with two different seeds, 36,000 updates at the same rates as the even network. They're scored at 24,000 updates as it was, 10,000 games a goal at 5 to 9 on the same deals. [A second seed at the usual size](RESULTS.md#counting-errors-in-chances-evenly) matches the first.
 - **Training for restarts, after the network is finished** (built, not started; written 09:42 UTC, before any such network was trained). Andrew suggested training this way. The value of a board is the chance of the goal less a price for every piece still played, never below 0, where giving up is worth 0. The right price is one over the pieces needed for each hit. It depends on the final goal, so each goal has its own network. Two of them, known last I: 8 or more at .0044 a piece and 9 or more at .0020, which is nine tenths of the right price for the first round's player with its best rule. At the full price a new game is worth exactly 0, and the network couldn't tell good openings from bad ones.
   They start from the first round's state and train as the second round does: 36,000 updates, the same rates. So the second round is the control. Picked among three averages by pieces a hit on 10,000 games, seeds 5,100,000 on, with the best rule by `tools/newgame.py`. Measured on 40,000 fresh games, seeds 7,500,000 on, the rule found on the first half and scored on the second, against the second round's network on the same deals.
+
+## How much search adds to the players for n or more (fixed 23 December, 17:10 UTC, before any development or test game)
+
+Asked by the coordinator. The [finished pair](RESULTS.md#a-player-for-n-or-more-tetrises-finished) plays without search. How much more often does it make each goal with search, at about 0.1, 0.5 and 2 ms a move? It may run on phones, so small times matter. Turbo6.
+
+- **The search** ([`src/goalsearch.h`](src/goalsearch.h), in `src/goals.c` and `src/tenplay.c`): the few best landings are valued again by the mean over the next piece of its best reply, as the ten player's search does. New: the best replies can be valued the same way, one piece further. Landings well behind the best aren't looked at again. And replies come from Tetris-only 1's pruning network, as in the record players. It wasn't trained for goals, so the test includes keeping more replies.
+- **Deals:** last piece a known I and the kinder ending, as in step 1's final test.
+- **Development:** seeds 5,300,000 on, goals 7, 8 and 9, 4,000 games a goal, every setting on the same deals. Two sets: one piece further with 3 or 5 landings, a margin of .5 to 3 in log odds, and up to 4 or 8 replies; and two pieces further with 3 landings, 2 or 3 replies and a margin of .3 to 2. For each time the setting with the best mean over the three goals is taken, among those within a tenth of the time. The three settings then serve all ten goals. Ten isn't used to choose: it's too rare.
+- **Time** is a move's mean while the goal is open, on one core of this machine, with the settings timed in turns and the fastest of three kept. A phone will differ.
+- **The test, once:** seeds 10,000,000 on, no search and the three settings on the same deals. 20,000 games a goal for 5 to 9 and 10,000 for 1 to 4. Ten: 40,000 games by exact chance times 12.25 for the kinder ending.
+- **Reported:** the share of games that make each goal, with paired gains; time a move; and pieces for each goal made, both playing every game out and with the best rule for starting again (`tools/newgame.py paths`), found on the first half of the games and scored on the second.
+- The fitted chances were made for play without search, so they won't be right for these players. That's not tested here.
 
 ## Players of any skill, going for n (design for step 2 of the live forecast, 23 December; only provisional runs so far)
 

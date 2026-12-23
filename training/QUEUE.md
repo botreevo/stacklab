@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 03:40. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 04:25. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -12,18 +12,18 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Averaging four networks does not help once the player searches. Now the simple recipe without its residual layer and survival output, eight seeds, for Turbo15, about 03:40 | Judging them with Turbo15 | about 03:40 |
-| Turbo1 | Playing to win, in Tetrises: a trained correction gains +3.0 ± 1.6 points of win share with search, not yet at equal time. Four corrections training on Turbo11's final network, first matches about 03:00 | The equal-time match | about 04:00 |
+| Turbo7 | The same full-length recipe without the residual layer and the survival output, on the same four seeds as Turbo4 | Judged by the plan Turbo4 wrote | about 13:00 |
+| Turbo1 | Playing to win at equal time with search: +0.7 ± 1.6 points of win share from an empty board, +1.2 ± 0.8 from uneven ones. Now one correction network instead of four, trained longer | Closed unless it clearly gains; then races between networks that see rows only | about 06:15 |
 | Turbo2 | Middle wells are closed: the well never moves back and costs about 1.3 Tetrises with search. Now a finishing stage for the 340 record network on games played with search; the 4,000-update check is due about 03:00 | The controls, then the rest of the run if it passes | about 06:00 |
-| Turbo3 | Its larger teacher adds nothing and is stopped. Now whether the four best networks together are a better player with search, which decides the next teacher, about 04:05 | Students from that teacher, beside Turbo11's | about 04:05 |
+| Turbo3 | Four best networks averaged: +0.04 ± 0.03 with search, below the +0.10 set beforehand. Now a cheap test of teaching board values from low-noise playouts of 3 to 30 pieces | Stops if the test fails | about 05:45 |
 | Turbo6 | Both tables of what makes a match even, favour and luck, are done. Now Turbo8's better search at 1,000 pieces, at equal time, about 05:15 | A 1,000-piece confirmation if it leads, then the billion-piece survivors | about 05:15 |
-| Turbo4 | NES odds: knowing the last piece shows no gain. Two last comparisons and the write-up, about 04:15 | Back to the 340 record | about 04:15 |
+| Turbo4 | The simple recipe at full length paid for Tetrises, four seeds at a constant rate, against the networks paid for NES score | Back to the 340 record | about 12:30 |
 | Turbo5 | The 500,000 dial with search played directly on to a billion pieces (5 deaths in 400M). Why direct play dies less often than the estimates say | The best player at a 35% rate or more | about 05:00 |
 | Turbo8 | **Item 30:** the better search gains +0.18 ± 0.03 Tetrises at equal time on development races; its check on blocks 24–31 is due about 03:05 | The same search built for the better Tetris-trained network, racing from about 04:30, then a confirmation plan for a new 340 record | about 06:00 |
 | Turbo9 | Copies are worth 1.1 Tetrises at 13,342 weights. Now those copies with search against the record network at equal time, from 0.04 ms up, about 05:15. The hand-written player is being written up | To be decided | about 05:15 |
 | Turbo10 | The dial with search is confirmed at 10,000 pieces: 658.6 Tetrises. Now the network trained for races and endless play together, with search, at 10,000, then at 1,000 and 340 | More training of it, by proposal | tonight |
-| Turbo11 | Tetris-trained networks with search: +0.04 ± 0.04 Tetrises plain (the declared test), +0.13 ± 0.01 with luck out, both seeds. Now the two of them trained on, as the control for the next round of teaching | Students, once Turbo3's test picks the teacher | about 04:05 |
-| Turbo12 | Networks trained on 100-piece games, with search: 6.67 Tetrises, 7.13 with a known I last, and the first two tens. Now deals with 10 or more I and an even number of T guaranteed | **Item 31**, a player trained to make ten | about 04:00 |
+| Turbo11 | Two students taught by the four best networks, against two networks simply trained for longer; a student must win by 0.05 | The better one with search | about 10:45 |
+| Turbo12 | A network trained only to make ten Tetrises in 100 pieces: with search, 1 game in 140 with the forgiving ending. Now trained for longer | How far that is from the most any player could do | about 05:45 |
 | Turbo13 | **Item 31, first half:** about 2.5% of 100-piece deals allow ten Tetrises, 17% with an I last, 35–37% with 10 or more I and an even number of T as well. Last checks running | Luck by the pieces for people; **item 32**; then the unlucky side of endless luck | about 04:00 |
 | Turbo14 | The 115,670-weight dial with search against today's, about 04:15 (a restart cost time). The other large network played directly: 5 deaths in 345M pieces | The dial in the demo, if both seeds beat today's | about 04:15 |
 | Turbo15 | The simple recipe paid for Tetrises only, after 1,000 updates on NES score, makes +0.17 ± 0.06 Tetrises a race over NES score throughout, four seeds. Now removing its residual layer and survival output, eight seeds, with Turbo7 ([rule](RECIPE.md#paid-for-tetrises-only)) | The recipe without whatever is level | about 05:00 |

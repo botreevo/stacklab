@@ -324,6 +324,18 @@ Everything above goes by NES score. Since 23 December the winner is whoever make
 
 Measuring S on the player's own games instead of the rival's makes no difference (+1.1 ± 1.2).
 
+**The finished network and a trained C.** The player is `models/taught/tetris-only-1-24000-avg3000.bin`, with two C networks averaged (4,000 updates). The search is now the record player's own, up to three pieces ahead, but adds up the chance to win, scaled so that the price of time keeps its meaning. The rival is the full 340 record player. Development starts, gains paired with aiming for Tetrises:
+
+| time per move | starts | aiming for Tetrises | C = 0 | C trained |
+|---|---|---:|---:|---:|
+| equal to the rival's | 1,200 empty | 53.0 ± 1.4% | +2.3 ± 1.4 | +0.7 ± 1.6 |
+| equal to the rival's | 1,000 uneven, both sides | 52.5 ± 1.1% | +0.1 ± 0.6 | +1.2 ± 0.8 |
+| 3 to 4 times | 1,200 empty | 54.9 ± 1.4% | | +0.9 ± 1.6 |
+| no search, against the second such network | 4,000 empty | 51.0 ± 0.8% | +0.3 ± 0.4 | +2.7 ± 0.9 |
+
+- **C helps without search, and its cost eats the gain with search.** At equal time it leaves room for much less looking ahead (price .01 instead of .00115).
+- Aiming for Tetrises, this player tops out in 22% of games and the record player in 6%, yet it's no worse at winning.
+
 ## Playing only to survive
 
 **A small network trained only to survive, for 25 minutes from random weights, lives about 5–6 million pieces.** That is six to eight times as long as BCTS, a strong hand-made player. It isn't yet "safe" by the rule fixed beforehand in [PLAN.md](PLAN.md#endless-games), a lower 95% limit of 10 million.
@@ -703,6 +715,27 @@ The NES rolls 0–7. On a 7 or a repeat of the last piece it rolls again, and ke
 - **The estimates** are [`raredeaths.py`](tools/raredeaths.py)'s, two seeds pooled, with ranges a little narrow. They agree with direct play wherever both exist: the small V = 50,000 network with even odds (337,000 against 313,000) and NES odds (2.8M against 2.4M), the survivor with even odds (4.5M against 5.6M, 36 deaths) and the dial with even odds (7.7M against 9.6M, 25 deaths). No player that lives over 7M pieces has been checked directly with NES odds.
 - **The console's second roll isn't quite even:** it adds the last piece's number, so one piece of the seven comes twice as often. With that, the factors are 11 (10–13) for the survivor and 14 (13–16) for the dial. I wrote that table from memory and couldn't check it against a disassembly, so it's left out above.
 - Build with `-DNES=1`, or `NES=2` for the console's second roll ([board.h](src/board.h), [test](tests/nes.c)). [Direct play](results/nes-direct.csv), [estimates](results/nes-estimates.csv), [factors](results/nes-factors.csv), recomputed by [nes.py](tools/nes.py).
+
+#### Networks trained on the NES odds
+
+**Training on the NES odds pays, telling the network the last piece shows no gain.** The last piece sets the odds of the next, so a player could use it. The 13,342-weight network was trained on NES odds from today's price-3,000 networks through rising prices, 4,000 updates a price, with and without seven inputs for the last piece (`TOLD=1`, [test](tests/told.c)). Two seeds. All rows are played under NES odds without search, and all are estimates, two streams pooled, with ranges of about 10–30% either way.
+
+| Trained on | Price | Updates | Tetris rate, seed 1 / 2 | Tetrises a life, millions |
+|---|---:|---:|---:|---:|
+| Even odds | 100,000 | 20,000 | 44 / 42% | 1.47 / 1.67 |
+| NES odds | 3M | 24,000 | 46 / 44% | 2.30 / 1.66 |
+| Even odds | 300,000 | 24,000 | 39 / 34% | 2.51 / 2.98 |
+| NES odds | 10M | 28,000 | 39 / 37% | 5.31 / 4.11 |
+| NES odds, told the last piece | 10M | 28,000 | 39 / 33% | 5.18 / 3.81 |
+| NES odds | 30M | 32,000 | 34 / 30% | **8.58 / 7.35** |
+| Even odds, today's | 1M | 20,000 | 28 / 20% | 2.40 / 7.27 |
+
+- **NES odds against even odds, for the best network of this size at each Tetris rate: about 60 times the Tetrises a life at 45%, 50 times at 38% and 45 times at 31%.** That is 33,000, 89,000 and 174,000 with [even odds](#tetrises-per-life-against-size) against 1.95M, 4.7M and 7.9M here (means of two seeds). The NES networks have had two to three times the training, which flatters the factor a little.
+- **Training on the odds it plays is worth about 1.7 times at 38%, and perhaps 1.2 times at 45%,** where the two seeds disagree. Rates and updates are only roughly matched, a little in the NES networks' favour on updates.
+- **Told the last piece against not told, seed 1 / 2:** 1.00 / 0.79 at a price of 100,000, 1.02 / 0.66 at 300,000, 1.15 / 0.62 at 1M, 1.23 / 1.16 at 3M and 0.98 / 0.93 at 10M. A gain under about 20% could hide in that. Not confirmed by direct play, since the seeds differ by more than play would settle.
+- **The price has to be much higher.** At one price these networks take more risk than today's, because deaths are rarer. At 3M even-odds training gives up Tetrises (0.2% and less), while NES training still makes 34% and 30% at 30M. More might be left above that.
+- **From random weights at a price of 3,000 the NES odds trapped both networks tried** (one told, one not) into surviving without Tetrises. So these start from networks that make them.
+- [Every network](results/nes-trained.csv), [every estimate](results/nes-trained-estimates.csv). Models are `tetris-s8-12-8-32-nes-PRICE-SEED.bin` and `-nestold-`. Trained by [ladder.sh](tools/ladder.sh) with `NES=1` and `FROM`.
 
 ### How much the next piece matters, and whether a judge knows
 
@@ -1383,6 +1416,36 @@ The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by
 - Whether a better teacher makes a better student isn't tested here.
 
 [Every race](results/taught/stronger-teacher.csv.gz) · the Tetris-only networks are `models/taught/tetris-only-{1,2}-24000-avg3000.bin`; the other pairs are described in [Taught by the two 5x networks](#taught-by-the-two-5x-networks).
+
+### The same teachers, with search
+
+**No: with search, all four networks together beat the best single one by only 0.04 ± 0.03 Tetrises, and the [rule set beforehand](PLAN.md) asked for 0.10.** Same search for all, not equal time: .00115, up to three ahead, run 1's table, borrowed pruner. 340 pieces, blocks 0–7, 2,048 races each, luck out with taught 1 as the judge.
+
+| Player | Tetrises, luck out | Tetrises, plain | NES score, % of max | Topped out | ms a move | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|
+| Taught 1 (the record network) | 23.95 ± 0.02 | 23.98 ± 0.07 | 74.83 ± 0.18 | 3.7% | 2.5 | +32 ± 80 |
+| Taught 2 | 23.96 ± 0.02 | 23.89 ± 0.07 | 74.61 ± 0.18 | 4.3% | 2.5 | −82 ± 82 |
+| Tetris-only 1 | **24.11 ± 0.02** | 23.95 ± 0.08 | 74.13 ± 0.21 | 14.5% | 2.4 | −190 ± 91 |
+| Tetris-only 2 | 24.06 ± 0.02 | 24.03 ± 0.07 | 74.32 ± 0.20 | 15.3% | 2.4 | −35 ± 88 |
+| Taught pair, averaged | 23.97 ± 0.02 | 23.86 ± 0.07 | 74.52 ± 0.19 | 3.8% | 4.2 | −139 ± 86 |
+| Tetris-only pair, averaged | 24.13 ± 0.02 | 24.10 ± 0.07 | 74.54 ± 0.19 | 13.9% | 4.0 | −32 ± 84 |
+| All four, averaged | 24.15 ± 0.02 | 24.12 ± 0.08 | 74.55 ± 0.21 | 13.7% | 7.9 | −38 ± 91 |
+
+| Difference in Tetrises | Luck out | Plain |
+|---|---:|---:|
+| **All four − best single, Tetris-only 1 (the test)** | **+0.04 ± 0.03** | +0.17 ± 0.08 |
+| All four − mean of the four singles | +0.13 ± 0.02 | +0.16 ± 0.06 |
+| Taught pair − taught 1 | +0.01 ± 0.03 | −0.12 ± 0.08 |
+| Tetris-only pair − Tetris-only 1 | +0.02 ± 0.03 | +0.15 ± 0.08 |
+| Tetris-only 1 − taught 1 | +0.15 ± 0.03 | −0.03 ± 0.08 |
+| Tetris-only 2 − taught 1 | +0.10 ± 0.03 | +0.05 ± 0.08 |
+
+- **Training on Tetrises only does carry over to search:** +0.10 and +0.15 Tetrises for the two seeds, for the same time a move. Averaging hardly does.
+- **The plain test difference is larger only by luck:** Tetris-only 1 was dealt the worst pieces of the seven, two standard errors below even.
+- **This doesn't prove the four are a poor teacher.** The 5x networks were [level with the record player with search](#the-finished-5x-average-inside-a-search) at equal time, and the networks [taught by their average](#taught-by-the-two-5x-networks) still became the next record.
+- Times were taken with all four cores busy.
+
+[Every race](results/taught/teacher-with-search.csv.gz)
 
 ## Learning from a cohort
 
@@ -3575,12 +3638,13 @@ The aim was to rank networks cheaply on boards nobody had trained on. It holds 1
 
 ### Better search with the same network
 
-**The taught network makes 0.165 ± 0.025 more Tetrises a race with a better search, in 1.11 ± 0.02 times the time a move.** Races at a price of .00025, which takes equal time, are under way. The figure is from the one check on blocks 24–31, luck out; plain it's +0.18 ± 0.07, and the NES score rises by 0.42 ± 0.07 points of max. It isn't confirmed on the reserved blocks.
+**The taught network makes 0.157 ± 0.025 more Tetrises a race with a better search, in equal time (1.00 ± 0.02).** That's blocks 24–31, 2,048 races, luck out; plain it's +0.22 ± 0.07, and the NES score rises by 0.38 ± 0.07 points of max. The one check named beforehand used a price that takes 11% more time, and gave +0.165 ± 0.025. The equal-time price was then set by timing alone and played on the same blocks. It isn't confirmed on the reserved blocks.
 
 | Player, 2,048 races | Tetrises, luck out | Gain | Gain, plain | Average luck, points |
 |---|---:|---:|---:|---:|
 | Record setting | 23.98 ± 0.02 | | | −94 ± 83 |
-| New search | **24.14 ± 0.02** | **+0.165 ± 0.025** | +0.177 ± 0.074 | −78 ± 81 |
+| New search, .0002 (the check), 1.11 times the time | 24.14 ± 0.02 | +0.165 ± 0.025 | +0.177 ± 0.074 | −78 ± 81 |
+| New search, .00025, equal time | **24.13 ± 0.02** | **+0.157 ± 0.025** | +0.221 ± 0.073 | −10 ± 80 |
 
 What changed, each step chosen on blocks 16–23. Gains there are against the record setting, luck out, all ± 0.026 or so. Time is against the record build on a quiet machine:
 
@@ -3591,14 +3655,15 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 | A pruner fitted to this network's own games, same price | +0.112 | 0.70 |
 | The saved time spent on a lower price, .0007 | +0.155 | 0.98 |
 | A three-level table from its own games, price .0002 | **+0.180** | 1.11 ± 0.02 |
+| The same at .00025 | +0.168 | 1.00 ± 0.02 |
 
 - **The pruner was the weak part.** On 46,203 held-out boards the borrowed one loses the best reply 6.1% of the time and keeps 1.87 replies. Its own loses 3.8% and keeps 1.83.
 - **Loosening the borrowed pruner helps, but costs too much.** Keeping 98% instead of 80% gives +0.167 for about 2.5 times the time. At matched time a looser pruner gave +0.02 to +0.07.
 - **No gain from:** looking deeper at two replies instead of three (+0.009 ± 0.016 against the final choice) or five (−0.007 ± 0.010). Averaging both taught networks is worse at about equal time (−0.079 ± 0.025).
 - **What's left is probably in the network.** On recorded boards a full look three ahead finds only 0.28 points a move beyond the two-ahead choice.
-- **Corrected on 23 December at 03:30 UTC: the check wasn't at equal time.** Short timings gave 1.01 ± 0.04 and 1.07 ± 0.04, and this said "about the same time". Over 240 races, taking turns, the new search at .0002 takes 1.106 ± 0.021 times as long as the record build, and at .00025 1.001 ± 0.021. By the slope from .0005 to .0002, the extra tenth is worth about 0.02 Tetrises.
+- **Corrected on 23 December at 03:30 UTC: the check wasn't at equal time.** Short timings gave 1.01 ± 0.04 and 1.07 ± 0.04, and this said "about the same time". Over 240 races, taking turns, the new search at .0002 takes 1.106 ± 0.021 times as long as the record build, and at .00025 1.001 ± 0.021.
 - **Limit:** one network, and sixteen settings tried before the check.
-- **To build it:** `make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DMEMO=18 -DFAST=1 -DWAYS=1024"`, then race with `PRICE=.0002 PRUNE=99,.8`, `ADAPT` set to the table and `PRUNER_NET` to the pruner.
+- **To build it:** `make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DMEMO=18 -DFAST=1 -DWAYS=1024"`, then race with `PRICE=.00025 PRUNE=99,.8`, `ADAPT` set to the table and `PRUNER_NET` to the pruner.
 - [Every setting](results/better-search/arms.csv), [every race](results/better-search/races.csv.gz), [timing](results/better-search/timing.csv). Pruner: `src/prunedata.c` for 900 s on seeds 777000001 and 777000002, then `tools/pruner.py OUT 16 24 128 3000 40`. Table: `src/searchrecord.c` with `-DTHIRD=1` and the new pruner on seeds 990000001–4, 138,341 positions, then `tools/adaptive.py` and `tools/adaptive3.py`.
 
 <details><summary>The check as written beforehand</summary>

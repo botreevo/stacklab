@@ -15,7 +15,7 @@
 #ifndef LEAK
 #define LEAK .05f
 #endif
-#ifndef RESIDUAL // RESIDUAL=0 leaves out the residual layer: its weights stay in the file, unused
+#ifndef RESIDUAL // RESIDUAL=0 leaves out the residual layer: its weights are saved as zeros, which plays the same with the layer built in
 #define RESIDUAL 1
 #endif
 #ifndef HEADINIT

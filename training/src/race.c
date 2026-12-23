@@ -95,6 +95,7 @@ static Board play(Board b,int p,int h){
 #endif
 #ifdef AIM // the searches rank by aimed(board, pieces left) in place of value: see searcher.c
 static float aimed(Board b,int n);
+static void extras(const Board *a,int n,int h,float *extra); // added to the landings of the piece in hand, however deep they're looked into
 #define value aimed
 #define ENDED(b) aimed(b,0)
 #elif DIALRACE

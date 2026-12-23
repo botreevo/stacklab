@@ -122,6 +122,9 @@ int main(int argc,char**argv){
 #endif
   if(r==end || r%1000==0 || r==10 || r==25 || r==50 || r==100 || r==200 || r==400 || r==800){
    assert(!fflush(logfile));
+#if SPATIAL && !RESIDUAL
+   memset(MODEL.residual,0,sizeof MODEL.residual); // never trained, so programs built with the layer must get nothing from it
+#endif
    char name[80];sprintf(name,"model-%d.bin",r);
    FILE *out=fopen(name,"wb");assert(out && fwrite(&MODEL,sizeof(Net),1,out)==1);
    assert(!fclose(out));

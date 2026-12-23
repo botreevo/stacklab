@@ -23,9 +23,9 @@ static const float (*weight)[Most];static float shifted,missBy[CAP+1],biasBy[CAP
 void searcherMiss(const float *miss,const float *bias){memcpy(missBy,miss,sizeof missBy);memcpy(biasBy,bias,sizeof biasBy);}
 /* With a judge set, it gives the average of w[n] times the chances itself: goal.c's, with its trained correction. */
 /* The correction is slow, so a last reply is judged only if it's among the best `judged` without it. 0: all of them. */
-static int judging=1,judged=0;
+static int judging=1,judged=0,atRoot=0;
 static float (*judge)(const void*,int,int,const float*,float);
-void searcherJudge(float (*f)(const void*,int,int,const float*,float)){judge=f;if(getenv("JUDGED"))judged=atoi(getenv("JUDGED"));}
+void searcherJudge(float (*f)(const void*,int,int,const float*,float)){judge=f;if(getenv("AT_ROOT"))atRoot=1;if(getenv("JUDGED"))judged=atoi(getenv("JUDGED"));}
 static float worth(const Board *b,const Board *from,int h){
  int got=b->score-from->score,lines=gameEnd-b->linesCleared,over=b->finished||lines<=0;float e=over?0:value(*b,h)+shifted;
  if(!weight)return got+e;
@@ -77,9 +77,15 @@ static float aimed(Board b,int n){
  if(!weight)return value(b,n);
  return worth(&b,&start,n)/perPoint-(b.score-start.score);
 }
+/* AT_ROOT in the environment: the last boards of the search go without the trained correction. Each landing of the piece in hand
+   gets the difference it makes to that landing's own chance, whatever the search below finds. That costs next to nothing. */
+
+static void extras(const Board *a,int n,int h,float *extra){
+ for(int i=0;i<n;i++){extra[i]=0;if(weight&&atRoot){judging=1;float with=worth(a+i,&start,h);judging=0;extra[i]=(with-worth(a+i,&start,h))/perPoint;}}
+}
 void searcherAim(const void *from,int piece,int end,const float (*w)[Most],void *to){
  start=*(const Board*)from;gameEnd=end;weight=w;int h=piecesOf(&start);showGame(&start,h);
- shifted=600;float up=worth(&start,&start,h);shifted=-600;perPoint=(up-worth(&start,&start,h))/1200;shifted=0;
+ judging=!atRoot;shifted=600;float up=worth(&start,&start,h);shifted=-600;perPoint=(up-worth(&start,&start,h))/1200;shifted=0;
  if(perPoint<Least)perPoint=Least;
- *(Board*)to=adaptive(start,piece,h);
+ *(Board*)to=adaptive(start,piece,h);judging=1;
 }

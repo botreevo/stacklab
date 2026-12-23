@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 14:37. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 14:47. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -12,7 +12,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Rows only at full length without search: -0.16 ± 0.08 at equal updates, +0.13 ± 0.06 at equal training time. Races with search running | The simple recipe written down in its final form | about 14:55 |
+| Turbo7 | **Simple recipe:** where rows only tops out, the same four networks trained on from 52,800 to about 105,000 updates. Done: the columns can go. With search, -0.028 ± 0.025 at equal updates and +0.069 ± 0.016 at equal training time, level with the taught network at 32,809 weights | One round of teaching from playouts on it, if it tops out below the record network | about 19:00 |
 | Turbo1 | Playing to win trained from the new record network, then a direct match against the record player | To be decided on the result; the close-calls fit is closed | about 16:15 |
 | Turbo2 | **1,000 pieces:** the best of the playout-taught networks, the new 340 record among them, and its price, against Tetris-only 1. Done: a second network's own pruner added nothing (-0.021 ± 0.012), so no more refits for networks this close | A record attempt on reserved races, if it leads clearly | choice about 16:15; checked about 18:00 |
 | Turbo3 | **New 340 record, confirmed: 24.51 ± 0.05 Tetrises, +0.127 ± 0.018 over the last one with luck out.** Its own pruner added nothing. Now half the labels for repeating the step from the new network, with Turbo11 | The full step, if the first look pays | about 17:30 |

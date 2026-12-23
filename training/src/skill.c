@@ -116,7 +116,7 @@ static void learn(void){
     Lesson *e=lesson+order[at];if(!e->most)continue;
     Cache c;forward(&e->b,&s.net,&online,&c);float z[O],d[O]={0};memcpy(z,heads.net.w[D],sizeof z);mul(D,O,1,c.sum,(const float*)(heads.net.w+0),z);
     for(int k=0;k<e->most;k++)for(int j=0;j<e->most;j++){ // as in goals.c
-     float v=e->v[k][j],w=(v>1e-6f?v:1e-6f)*(1-v>.01f?1-v:.01f),x=(squash(z[k*K+j])-e->y[k][j])/(EVENLY?1:w);
+     float v=e->v[k][j],w=(v>1e-6f?v:1e-6f)*(1-v>.01f?1-v:.01f),x=(squash(z[k*K+j])-e->y[k][j])/WEIGH(w);
      x=x>5?5:x<-5?-5:x;if(j==k)x*=GOALWEIGHT;d[k*K+j]=x;if(!epoch)loss+=fabsf(x)/N;
     }
     for(int k=0;k<O;k++)gh.w[D][k]+=d[k];

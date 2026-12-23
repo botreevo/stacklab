@@ -1825,6 +1825,17 @@ Of the others, training for 7 alone gains 2.8 ± 0.6 points at 7, and for 6 to 8
 
 Both claim about 2 points too much at 5 and 6, and about 1.5 too little at 9. So that comes from the recipe, not from one training. Ten wasn't measured for the second seed. Both start from the first round's state, so what that round learnt is shared.
 
+**In between is in between.** Two more trainings, from the same state for the same 12,000 updates, divide each error by p(1-p) to a power. Power 0 is even counting and 1 is the second round. Goals 5 to 9 are 10,000 games each on the same deals, and ten is 200,000 games by exact chance:
+
+| Power | 5 | 6 | 7 | 8 | 9 | Mean, against even counting | Makes ten | Its claim of ten at the first piece |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0, even counting | 94.0% | 85.8% | 69.0% | 44.0% | 17.2% | | 0.0056% ± 0.0003 | 0.33% |
+| .25 | 94.3% | 85.4% | 68.3% | 44.0% | 16.6% | −0.30 ± 0.20 | 0.0085% ± 0.0010 | 0.23% |
+| .5 | 93.7% | 84.7% | 67.6% | 42.7% | 16.3% | −0.99 ± 0.21 | 0.0141% ± 0.0005 | 0.12% |
+| 1, second round | 92.7% | 82.8% | 64.2% | 39.8% | 14.4% | −3.24 ± 0.22 | 0.0224% ± 0.0012 | 0.07% |
+
+The higher the power, the more ten and the less of 5 to 9. No power tried gets both, and every one claims far too much at ten. One training each, so small differences between neighbours could be luck.
+
 Turbo12 finds the same lead over the ordinary player for the first seed on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
 
 ### One network for all ten goals, with the ten player as a teacher

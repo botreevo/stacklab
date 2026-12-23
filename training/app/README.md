@@ -5,7 +5,7 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | File | What it is |
 |---|---|
 | `nes-value.weights` | The value network: board and pieces left in, points still to come out. It can do every job below. |
-| `pruner.weights` | Optional. It picks which landings are worth valuing, so the same strength takes an eighth of the work. |
+| `pruner.weights` | Optional. It picks which landings are worth valuing, so nearly the same strength takes an eighth of the work. |
 | `examples.json` | 100 boards with the right answers, to test your version against. |
 | `export.py` | Reads both files and works out their answers in plain numpy, in about 40 lines. The reference when something disagrees. |
 

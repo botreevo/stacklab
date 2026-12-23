@@ -133,11 +133,27 @@ static float evaluate(Board *b,const Net *net,const Table *table,Cache *c){
 #endif
  return v;
 }
+// LASTI=1 trains for the game whose last piece is always an I, and the player knows it: that piece is dealt as an I, and a board with
+// one piece left is worth its best I landing in every target and choice. See eval.c for playing it. For separate games, RESTART=2.
+#ifndef LASTI
+#define LASTI 0
+#endif
+#if LASTI
+_Static_assert(LASTI==1&&RESTART==2&&EXPECT&&THREADS==1&&!LOOK&&!SPREAD&&!HARD&&DELTA!=1&&!ROLL,"LASTI needs RESTART=2, EXPECT=1 and THREADS=1, without LOOK, SPREAD, HARD, ROLL or DELTA=1");
+static float lastWorth(const Board *b,float *survive){
+ Board a[MAXC];int n=choices(b,0,a);float top=0,alive=0;
+ for(int j=0;j<n;j++){float v=a[j].score-b->score;if(v>top||(v==top&&!a[j].finished)){top=v;alive=!a[j].finished;}}
+ if(survive)*survive=alive;return top;
+}
+#endif
 static float forecast(Board b,int n,float *survive){
  if(b.finished || !n){
   if(survive)*survive=!b.finished;
   return 0;
  }
+#if LASTI
+ if(n==1)return lastWorth(&b,survive);
+#endif
  b.horizon=n;
  Cache c;
  float pred=evaluate(&b,&s.target,&slow,&c);
@@ -287,7 +303,8 @@ static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's targe
  closeCalls=0;
 #endif
  int left=b.horizon-1;float sum=0,live=0;
- for(int q=0;q<7;q++){
+ int pieces=LASTI&&b.horizon==1?1:7; // piece 0 is the I
+ for(int q=0;q<pieces;q++){
   Board a=move(b,q,(ROLL?CAP:b.horizon)-1);
 #if HARD
   closeCalls+=gap<HARDGAP;
@@ -302,7 +319,7 @@ static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's targe
 #endif
   sum+=a.score-b.score+v;live+=p;
  }
- *alive=live/7;return sum*.001f/7;
+ *alive=live/pieces;return sum*.001f/pieces;
 }
 static void averagedTargets(const int *death,const int *reward){
  static float V[N],P[N];
@@ -389,7 +406,8 @@ static void collect(void){
   Board seven[7];lookY[i]=searched(b,lookP+i,seven);
   int piece=nextPiece(&stream[j]);Board a=LOOKPLAY?seven[piece]:move(b,piece,b.horizon-1);
 #else
-  Board a=move(b,nextPiece(&stream[j]),(ROLL?CAP:b.horizon)-1);
+  int piece=nextPiece(&stream[j]);if(LASTI&&b.horizon==1)piece=0;
+  Board a=move(b,piece,(ROLL?CAP:b.horizon)-1);
 #endif
 #endif
   reward[i]=a.score-b.score;death[i]=a.finished;

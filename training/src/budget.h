@@ -8,8 +8,10 @@
             all. The best it can do is put everything on one piece, for odds of e^B / (e^B + 6): 31% at 1, 77% at 3
      even   the odds may be |budget| away from even, as the information in nats (Kullback-Leibler). The best it can do
             is odds in proportion to exp(k x worth). log 7 = 1.95 always deals one piece
+     share  the odds are in proportion to the worths, which are above 0. This is how luck is dealt: the budget is then the
+            luck z, and the judge (judgeluck.c) has already allowed for it in the worths
    A rule takes the budget and what each piece is worth to the player, and gives the odds that are best under it. None
-   depends on the scale of the worths. */
+   depends on the scale of the worths, and only share on where their 0 is. */
 #pragma once
 #include <assert.h>
 #include <math.h>
@@ -54,8 +56,9 @@ static void ruleEven(double budget,const double *worth,double *odds){
  for(int i=0;i<40&&high<1e6;i++){double k=(low+high)/2;if(leaned(k,x,odds)<most)low=k;else high=k;}
  leaned(high<1e6?low:1e6,x,odds);
 }
-static const struct {const char *name;Rule *rule;} RULES[]={{"rarer",ruleRarer},{"sum",ruleSum},{"even",ruleEven}};
-static Rule *ruleOf(const char *name){for(unsigned i=0;i<sizeof RULES/sizeof *RULES;i++)if(name&&!strcmp(name,RULES[i].name))return RULES[i].rule;fprintf(stderr,"BUDGET_RULE is rarer, sum or even\n");exit(2);}
+static void ruleShare(double budget,const double *worth,double *odds){(void)budget;double sum=0;for(int i=0;i<7;i++){assert(worth[i]>=0);sum+=worth[i];}for(int i=0;i<7;i++)odds[i]=sum>0?worth[i]/sum:1/7.;}
+static const struct {const char *name;Rule *rule;} RULES[]={{"rarer",ruleRarer},{"sum",ruleSum},{"even",ruleEven},{"share",ruleShare}};
+static Rule *ruleOf(const char *name){for(unsigned i=0;i<sizeof RULES/sizeof *RULES;i++)if(name&&!strcmp(name,RULES[i].name))return RULES[i].rule;fprintf(stderr,"BUDGET_RULE is rarer, sum, even or share\n");exit(2);}
 static void budgetOdds(Rule *rule,double budget,const double *worth,double *odds){
  if(budget)rule(budget,worth,odds);else for(int i=0;i<7;i++)odds[i]=1/7.;
 }

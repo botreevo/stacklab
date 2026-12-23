@@ -26,7 +26,7 @@
    A line for each race: race,tetrises,points,pieces,topped,singles,doubles,triples,last, with points on the normal scores and
    last the piece that made the last Tetris, from 1, or 0 for none.
    Pieces and slips depend only on the race and, for pieces, the board, so players and strengths share their luck.
-   A KIND=3 network needs CAP=LENGTH and counts its clock down as in a race. */
+   A KIND=3 network needs CAP of LENGTH or more, and counts its clock down as in a race. */
 #define PLAYERS_ONLY
 #include "mode.c"
 #include "budget.h"
@@ -55,9 +55,9 @@ int main(int argc,char **argv){
  void *lib=dlopen(argv[1],RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());return 1;}
  void (*open)(const char*)=(void(*)(const char*))dlsym(lib,"judgeOpen");
  void (*risks)(const uint16_t*,double*)=(void(*)(const uint16_t*,double*))dlsym(lib,"judgeRisks");
- void (*leaves)(int)=(void(*)(int))dlsym(lib,"judgeLeft");open(argv[2]);openPlayer(argv[3]);
+ void (*leaves)(int)=(void(*)(int))dlsym(lib,"judgeLeft"),(*madeSoFar)(int)=(void(*)(int))dlsym(lib,"judgeMade");open(argv[2]);openPlayer(argv[3]);
  double strength=atof(argv[4]);int first=atoi(argv[5]),last=atoi(argv[6]),length=atoi(argv[7]);
- assert(strength>=-1&&strength<=1&&(KIND!=3||length==CAP));
+ assert(strength>=-1&&strength<=1&&(KIND!=3||length<=CAP));
  if(getenv("RATIO"))favour=log(atof(getenv("RATIO")));assert(!favour||!strength);
  double budget=getenv("BUDGET")?atof(getenv("BUDGET")):0;Rule *rule=budget?ruleOf(getenv("BUDGET_RULE")):0;assert(!budget||(!favour&&!strength));
 #if BUDGETS
@@ -83,7 +83,7 @@ int main(int argc,char **argv){
 #endif
   int n=0,died=0,last4=0,clears[5]={0};
   while(n<length&&!died){
-   double x[7]={0},p[7];if(leaves)leaves(length-1-n);if(strength||favour||budget||lucky||(every&&n%every==0))risks(b.rows,x);
+   double x[7]={0},p[7];if(leaves)leaves(length-1-n);if(madeSoFar)madeSoFar(clears[4]);if(strength||favour||budget||lucky||(every&&n%every==0))risks(b.rows,x);
    if(every&&n%every==0){printf("%d,%d",race,n);for(int i=0;i<7;i++)printf(",%.7g",-x[i]);puts("");}
    if(budget){for(int i=0;i<7;i++)x[i]=-x[i];rule(budget,x,p);}else if(favour)byRatio(x,p);else tilted(x,strength,p);
    int piece=byRace?dealRace(race,n,p):matched&&n<theirCount?dealMatched(theirs[n].piece,theirs[n].p,p,&dealer):dealBy(p,&dealer);

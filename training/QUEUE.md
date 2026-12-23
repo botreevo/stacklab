@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 22 Dec, 22:00. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 22 Dec, 22:58. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -12,21 +12,21 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Item 16. Round 2's self-play; it has to beat 69.17 ± 0.06%, each copy carried on alone. Scores about 23:30 | Round 3 from the carried-on four (70.45% together), if round 2 helps. Rewriting the lab repo waits for Andrew | after 23:30 |
-| Turbo1 | Item 15. How often 130-line games tie on Tetrises, and what each tie-break does. The two 2,000-game runs finish on NES score about 22:45 | The win player, rebuilt for Tetris counts | overnight |
-| Turbo2 | Item 26, the centred well: 99% of Tetrises in column 5 by 800 updates. First scores about 22:15, well movement from about 23:20 | The two new ordinary seeds with search, about 00:00–00:30; two more centred seeds if worth it | about 01:10 |
-| Turbo3 | One reserved run of the new 340 record network at four fast settings. Two networks planning 500 ahead lead the confirmed 1,000-piece player by about 1.1 ± 0.35 on four blocks; four more blocks and the new record network at 1,000 about 22:35 | One 1,000-piece confirmation of the best; a horizon-340 control | about 23:00 |
-| Turbo6 | The two survivor billions, played directly | Open after that | about 01:00 |
-| Turbo4 | NES piece odds against even odds, all about 23:15 | **Item 28:** how truly the judge ranks the pieces at both ends, and how much is at stake on a board | to be set |
-| Turbo5 | The high dial's Tetrises a life with search: 60 and 64% done, 52 and 56% about 22:35, 48% about 23:05. The longer V = 5M network's billion, 3 deaths in 720M, about 23:30 | The 35% dial played directly | morning |
-| Turbo8 | Building the playout-judged test set: 187,000 boards, about 23:15. Known races check it before anyone picks from it | Judging Turbo11's, Turbo9's and Turbo12's networks on it | after 23:15 |
-| Turbo9 | Item 24 closed: targets that reach further don't help. Search timings at 4,161 weights | Small networks started from the strongest at their size, about 00:45; then item 20 | about 01:00 |
-| Turbo10 | Item 25. At 10,000 pieces with search, the dial leads the confirmed player by about 4 ± 1.1 but takes twice as long a move. Equal-time races and 1,024 races a seed about 23:45 | One confirmation; then the fused network, two arms of two seeds | overnight |
-| Turbo11 | Item 21 confirmed: the new 340 record, 24.03 Tetrises a race, NES score 74.96%. Item 27: both taught networks continued for Tetrises only and for NES score, 2 × 2 | The first Tetris-count record at 340; then the second round of teaching, for Tetrises; the demo's slider to 64% | to be set |
-| Turbo12 | Item 22. At 6,000 updates both ways of teaching from search trail ordinary training without search (−0.2 and −0.7). 12,000 updates about 22:30 | Races with search, the deciding ones | after 00:30 |
-| Turbo13 | **Item 28:** the first player and piece modifier trained together, on 13,342 weights, by Andrew's 1/x rule | The same on the Tetris-rate dial; handicap levels under the new rule | about 01:00, then 5 hours |
-| Turbo14 | The 115,670-weight network with search: 3.3M Tetrises a life at 40–41%, estimated; 500M pieces played directly about 02:15. Is it the size or the well? 51,898 weights with an edge well about 23:45 | The small network's second billion, paused | about 02:15 |
-| Turbo15 | The simple recipe paid for Tetrises only, after 1,000 updates on normal scores (without them it never gets going): two seeds about 00:20, two more about 01:00. Dropping several parts together on the NES-score recipe ends unresolved | The same removals on the Tetris-only recipe, if it works, rule first | about 01:00 |
+| Turbo7 | The average of four cohort networks as one searching player, at the record's price and at equal time, about 00:45. | Train recipe removals for Turbo15 | about 00:45 |
+| Turbo1 | Item 15 in Tetrises, playing to win with search: +1.0 ± 1.1 points of win share so far with an early network; corrections being tested about 00:15 | The same with Turbo11's final networks, then the trained correction | about 04:00 |
+| Turbo2 | Middle wells at 16,400 and 27,800 updates, about 01:30. The one-phase recipe now repeats with search on three seeds | A finishing stage for the 340 record network: training on games played with search, Tetrises only, 12,000 updates, checked at 4,000 | about 06:00 |
+| Turbo3 | The 1,000-piece confirmation of the 340 record network, blocks 116–131, about 00:10 | The larger pair (287,170 weights) on Tetrises only, first check at 5,000 updates about 02:15 to 03:15, with a stop rule | about 03:15 |
+| Turbo6 | **Item 28:** how much favour makes each smaller network even with the strongest. Rough table done; slip players and fresh races about 01:15 | The same in luck | about 01:15 |
+| Turbo4 | Scoring the trained dealer on boards from its own player, about 00:30 | A network trained on NES piece odds and told the last piece | about 01:00 |
+| Turbo5 | The high dial with search on every move and its rate tables, about 01:00 to 01:30; direct play of the dial at a 35.7% rate, about 02:30 | The best player at a 35% rate or more | about 02:30 |
+| Turbo8 | The playout test set closes: it misses what a new network leads itself into. Last race about 23:50 | **Item 30:** a better search for the same network, at equal time | about 02:30 |
+| Turbo9 | 13,342 weights from copies of a stronger network, Tetrises only, about 02:10. A hand-written player: about 11 Tetrises with 20 tuned weights | The size chart in Tetrises | about 02:30 |
+| Turbo10 | Item 25. The dial with search at 10,000 pieces, equal-time races, about 23:45 | One confirmation, in Tetrises; then the race-and-endless network, paid for Tetrises | overnight |
+| Turbo11 | Item 27: four runs from the two taught networks, Tetrises only against NES score, trained about 01:10 | The same with search about 02:30; the first Tetris-trained record attempt; then the second round of teaching | about 02:30 |
+| Turbo12 | 100-piece games (Andrew is considering them for the app): the same players with search, then four training runs, half with a known I last, done about 01:15 to 02:10 | Guaranteed deals (10 or more I, even T); then **item 31** | about 02:30 |
+| Turbo13 | **Item 28:** luck. Dealt and calibrated from −2 to +1. Now steady luck in endless play, about 00:45 | Match favour and luck for a weak player and compare how they deal | about 02:00 |
+| Turbo14 | A Tetris-rate dial at 115,670 weights, two seeds, about 01:30. The larger network with search played directly, about 03:15 | The dial in the demo, if both seeds beat today's | about 03:15 |
+| Turbo15 | The simple recipe paid for Tetrises only: from random weights one seed of two locked up for good, the other took off after 500 updates. NES score for the first 1,000 updates, then Tetrises, on four seeds from about 00:25; whether an empty board after a death is enough instead, about 01:20 | Removing its parts, judged in Tetrises | morning, Sydney |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 
@@ -45,9 +45,13 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 | 26 | A 340-piece player made to use a centred well (Andrew, 23 December Sydney): Tetrises outside columns 5 and 6 score 300 in training, then normal scoring. What does the middle cost, and does the well go back to an edge? | Andrew is curious | Turbo2 | Turbo2's falling pair |
 | 27 | Trained for Tetrises only against trained for NES score, at 340 pieces: same start, same training, judged on both measures (Andrew's question) | Says whether the change of score changes the player | Turbo11 | The teacher measurements |
 | 28 | Kind and unkind pieces: what each strength costs or gives players of every level, which setting evens a pair, and how well the judge ranks pieces (Andrew: central to the app). The odds rule is settled ([PLAN.md](PLAN.md)) | Handicaps and an easy mode | Turbo13, Turbo4 | Nothing |
+| 31 | A network trained for one thing: ten Tetrises in 100 pieces, ending on an empty board, as often as possible (Andrew). Learn backwards from boards a few pieces from the end, then further back. First: how often a clean finish happens at 10, 20 and 30 pieces, and what share of deals allow it at all if every piece were known (at least 31% of guaranteed deals, by a first crude search) | Andrew's question, behind strong play | Turbo12 | The 100-piece runs |
+| 30 | A better search for the 340 record network at equal time: its own stopping table, the pruner, which landings to search, four ahead where it matters. Judged with luck taken out, so changes of about 0.05 Tetrises show | Goal 1 | Turbo8 | Nothing |
+| 29 | A playable page to try favour and luck by hand, without knowing which is dealing until the end (Andrew: wanted, no rush) | Play testing decides which the app uses | To be given out | Luck dealing checked, and the two matched for average help to a weak player |
 
 ## Dropped
 
+- **Further cohort-only rounds:** round 2 came out +0.05 ± 0.08 Tetrises against carrying on the first round's copies for the same cost, and its average is a worse teacher (−0.11 ± 0.05).
 - **Training targets that reach further ahead** (item 24), in continued training: −0.23 ± 0.11 points of max at 14 pieces and −0.32 ± 0.13 at 22, with search. Not tested from random weights.
 - **Predicting the distribution of points still to come as an extra goal** (item 19, Andrew's idea): +0.05 ± 0.29 over four seeds with the current recipe. It may still help a weaker one.
 - A larger survivor with the new loss (item 12): no gain, from the bank or from random weights.

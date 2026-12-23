@@ -1,0 +1,4 @@
+player,strength,price,lives,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high,pieces_per_life,pieces_per_life_low,pieces_per_life_high,tetris_rate_pct,pct_of_max
+round1-v20000,0.14,24000000,25,20854,15196,28619,6.1079e+05,4.4517e+05,8.3803e+05,34.15,44.57
+round2-v60000,0.14,72000000,25,32063,21491,47838,1.139e+06,7.6274e+05,1.7009e+06,28.15,39.73
+round2-v200000,0.14,240000000,25,42934,29541,62401,2.679e+06,1.8432e+06,3.8938e+06,16.03,29.74

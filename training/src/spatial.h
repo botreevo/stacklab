@@ -280,6 +280,8 @@ static float cached(const Board *b,const Net *net,Cache *c){
  float h[D]={0};mul(INPUTS,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),h);
 #if BUDGETS
  if(b->budget)mul(Lean,D,1,leaning[b->budget],(const float*)(net->dense+Spatial+INPUTS),h);
+#elif TOLD
+ if(b->last)for(int j=0;j<D;j++)h[j]+=net->dense[Spatial+INPUTS+b->last-1][j];
 #endif
  for(int y=0;y<18;y++){const float *t=rowShare(b,net,y);
 #pragma omp simd

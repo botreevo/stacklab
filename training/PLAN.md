@@ -147,6 +147,10 @@ Andrew's question: "what if we forced a 340 player to learn centred wells? We co
 - **If both tests lead by more than two standard errors,** repeat on blocks 8–15 before asking for reserved races.
 - Scores without search are expected to fall and decide nothing.
 - **Corrected 23 December, 03:15 UTC:** the finished networks and their controls are trained for Tetrises only, so they must choose landings that way too (`TETRIS_ONLY=1`), at price .001, the price [already fixed from timing](RESULTS.md) for Tetris-trained networks. Taught seed 1 keeps NES scoring at .00115. The first look at 4,000 updates missed this and played them by NES scoring: −0.023 ± 0.023 Tetrises against taught seed 1 with luck out, −0.139 ± 0.065 plain, mean of the two. That look doesn't count. It is raced again the right way, on the same blocks, and none of those races had been read when this was written, apart from the scores of eight test races.
+- **The look at 4,000 updates, raced the right way:** the two are +0.167 ± 0.023 ahead of taught seed 1 with luck out (+0.117 ± 0.069 plain), so both go on. Against [Tetris-only 1](models/taught/tetris-only-1-24000-avg3000.bin) in its [stored races](results/tetrises-or-nes/search.csv.gz) on the same blocks they're level: −0.003 ± 0.024 with luck out, +0.066 ± 0.074 plain.
+- **Added 23 December, 04:50 UTC, before training ends:**
+  - **Price from timing.** The two searching runs get one price and the two controls another, each set so that a move takes as long as taught seed 1's at .00115. That's 32 rounds at .001 and .00115 on a quiet machine, with no scores read. This replaces the fixed .001 at 12,000 updates.
+  - **Third yardstick:** the two searching runs less Tetris-only 1, now the best network, from the same stored races (price .001). A new record needs this lead too, so blocks 8–15 are raced only if all three comparisons lead by more than two standard errors.
 
 ## Is the four-network teacher better with search? (fixed 23 December, 03:00 UTC, before any race)
 

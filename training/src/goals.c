@@ -131,7 +131,8 @@ static float tenSays(const Board *b,int n){ // every cell is needed
 }
 static void tenTeacher(void){
  const char *name=getenv("TENTEACHER");if(!name)return;
- assert(KNOWNI);FILE *f=fopen(name,"rb");assert(f&&fread(&tenNet,sizeof tenNet,1,f)==1&&fgetc(f)==EOF);fclose(f);cacheAt=1;build(&tenNet,&tenTable);cacheAt=0;taught=1;
+ assert(KNOWNI);FILE *f=fopen(name,"rb");assert(f&&fread(&tenNet,sizeof tenNet,1,f)==1&&fgetc(f)==EOF);fclose(f);cacheAt=1;build(&tenNet,&tenTable);tabulate(&tenNet,&tenTable);cacheAt=0;taught=1; // build only fills the tables of the playing network
+ Board b={0};float first=tenSays(&b,CAP);fprintf(stderr,"the teacher gives an empty board %.4g%%\n",100*first);assert(first>1e-4&&first<1e-3);
 }
 #endif
 typedef struct {Board b;int most,own;float y[K],v[K];} Example;

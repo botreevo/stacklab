@@ -4,7 +4,8 @@
    board that has it, or that has 3 pieces to come (0 if the game was lost before), left the pieces then to come and made the Tetrises by then. ten is
    how it ended. The mean chance and the mean of ten estimate the same thing, the first with far less noise.
    TRACK=file adds ten float32 a game: the chance after 10, 20, ... 90 pieces as the network sees it, and the exact one after 97, all before
-   the next piece is seen. For src/kind.c. */
+   the next piece is seen. For src/kind.c.
+   DEALS=file plays given pieces, 97 bytes a game, 0-6 for IOJLSZT, from game FIRST on. The last three still come from the game's number. */
 #define ONLYVAL 1
 #include "eval.c"
 static float reply(const Board *b,int n){
@@ -21,12 +22,14 @@ static double exact(const Board *b,int n){
 int main(int argc,char **argv){
  assert(argc==5);setup(argc-2,argv+2);tenSetup();int first=atoi(argv[1]),games=atoi(argv[2]),look=atoi(argv[3]);
  puts("game,left,made,chance,ten");
+ FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"rb"):0;assert(!getenv("DEALS")||(deals&&!fseek(deals,97L*first,SEEK_SET)));
  FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
  for(int g=first;g<first+games;g++){
-  float trail[10]={0};
+  float trail[10]={0};unsigned char dealt[97];if(deals)assert(fread(dealt,97,1,deals)==1);
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;
   for(int h=RACE_H;h>0&&!b.finished;h--){
    int p=nextPiece(&r);if(h==1)p=0;
+   if(deals&&h>3)p=dealt[RACE_H-h];
    Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;if(!m){b.finished=1;break;}
    for(int j=0;j<m;j++){u[j]=value(a[j],h-1);if(h==1)u[j]=a[j].tetrises==RACE_H/10;if(u[j]>u[best])best=j;}
    if(look&&at<0){

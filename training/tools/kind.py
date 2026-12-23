@@ -1,5 +1,5 @@
 """How kind is a deal? The simple steps of the ladder, and the tests of all of them (PLAN.md, item 35).
-kind.py games PLAYER FIRST COUNT OUT [CORES]   plays them with tenplay, TEN_TABLE set, and writes OUT.u8 (pieces) and OUT.f32 (chances)
+kind.py games PLAYER FIRST COUNT OUT [CORES [LOOK [PIECES]]]   plays them with tenplay, TEN_TABLE set, and writes OUT.u8 (pieces) and OUT.f32 (chances)
 kind.py fit counts|waits LEARN CHOOSE OUT.npz  a small network on the seven counts, or on counts, quarters, waits and repeats
 kind.py test LEARN TEST NAME=FILE...           .npz of fit, or .net of src/kind.c. The table of the ladder, tenths and honesty"""
 import sys,os,subprocess,concurrent.futures as cf
@@ -7,13 +7,14 @@ import numpy as np
 T,EASE=97,12.25;B=os.environ.get('BUILD','build')
 def deals(n):return np.fromfile(n+'.u8',np.uint8).reshape(-1,T)
 def chance(n,g=0,goals=1):return np.memmap(n+'.f32',np.float32,'r').reshape(-1,goals,10)[:,g,9]
-def games(player,first,count,out,cores=4):
-    first,count,cores=int(first),int(count),int(cores);step=min(20000,-(-count//cores))
+def games(player,first,count,out,cores=4,look=0,given=''):
+    first,count,cores=int(first),int(count),int(cores);step=min(20000 if not int(look) else 1000,-(-count//cores))
     def one(a):
-        n=f'{out}.{a}.part';subprocess.run([f'{B}/tenplay',str(a),str(min(step,first+count-a)),'0',player],env=dict(os.environ,TRACK=n),stdout=subprocess.DEVNULL,check=True)
+        n=f'{out}.{a}.part';subprocess.run([f'{B}/tenplay',str(a),str(min(step,first+count-a)),str(look),player],env=dict(os.environ,TRACK=n,**({'DEALS':given} if given else {})),stdout=subprocess.DEVNULL,check=True)
         x=np.fromfile(n,np.float32);os.remove(n);return np.minimum(x*EASE,1).astype(np.float32)
     with cf.ThreadPoolExecutor(cores) as e:y=np.concatenate(list(e.map(one,range(first,first+count,step))))
-    y.tofile(out+'.f32');subprocess.run([f'{B}/kind','deal',str(first),str(count)],stdout=open(out+'.u8','wb'),check=True)
+    y.tofile(out+'.f32')
+    if not given:subprocess.run([f'{B}/kind','deal',str(first),str(count)],stdout=open(out+'.u8','wb'),check=True)
     y=y.reshape(-1,10)[:,9];print(f'{len(y)} games, chance of ten {100*y.mean():.4f} ± {100*y.std()/len(y)**.5:.4f}%, {(y>0).sum()} still alive after 97')
 def waits(p): # pieces before the first I, between two, and after the last: longest, mean of squares over T, first, last
     n=len(p);run=np.zeros(n);big=np.zeros(n);sq=np.zeros(n);first=np.full(n,T,float)

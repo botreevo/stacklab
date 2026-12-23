@@ -1,5 +1,5 @@
-// How kind is a deal? The chance that the strongest player makes the goals, from the first 97 pieces alone. The weights are kind.bin,
-// written by tools/kindpack.py from src/kind.c's network. const kind = makeKind(arrayBuffer); kind(pieces) gives a chance for each goal
+// How kind is a deal? The chance that the strongest player makes the goals, from the first 97 pieces alone. The weights are kind.bin
+// (ten) or kind-goals.bin (1 to 9), written by tools/kindpack.py from src/kind.c's network. const kind = makeKind(arrayBuffer); kind(pieces) gives a chance for each goal
 // in kind.goals. pieces: 97 numbers, 0 to 6 for I O J L S Z T. Later ones are ignored.
 (function (root) {
   root.makeKind = function (buffer) {

@@ -206,6 +206,8 @@ kind(pieces);                                // [chance], for 97 pieces as numbe
 kind.goals;                                  // [10]: what each chance is for
 ```
 
+**For n or more below ten,** load `kind-goals.bin` (59 KB) instead. `kind.goals` is then 1 to 9, and `kind(pieces)` gives nine chances, for the [finished n-or-more player](../RESULTS.md#and-for-n-or-more-every-n-below-ten) without search. 2 or more can come out a hair above 1 or more, and ten above nine on 1 deal in 2,000, so for a tidy list take each as at most the one before. The notes below are about ten.
+
 - **What it's about:** the player without search, the last piece a known I, and the kinder ending. With search the same player makes more: multiply by 1.57. Above 6% that gives about a tenth too much ([tested](../RESULTS.md#and-for-the-player-with-search)). An average deal gives 0.53%, half of all deals less than 0.12%, and one in a hundred more than 5.2%.
 - **How honest it is:** on 800,000 unseen deals what it says is what happens, up to about 10%. Above that there are only 44 tens to go by. [The tests](../RESULTS.md#how-kind-is-a-deal-the-chance-of-ten-from-the-pieces-alone).
 - It needs all 97, so it's for after a game, or for choosing a deal. It takes a few milliseconds. Devices may differ in the last digits.

@@ -328,6 +328,38 @@ enum {PLAN=RACE_H};
 #else
 enum {PLAN=PLAY_H};
 #endif
+// Two players in one race. SECOND=1 builds this file as a shared library that only chooses moves: its own shape, rules and search.
+// PARTNER=1 lets it choose some of the moves: PARTNER_LIB and PARTNER_MODEL name it, and its environment is given as
+// PARTNER_PRUNE and so on. It moves while more than PARTNER_LEFT pieces are left and the stack is at least PARTNER_HEIGHT high.
+#if SECOND
+int secondSetup(const char *path){
+ loadNetwork(path);
+#if PRUNER
+ pruneSetup();
+#endif
+#if ADAPTIVE
+ adaptiveSetup();
+#endif
+ return sizeof(Board);
+}
+Board secondMove(Board b,int piece,int left){return decide(b,piece,left<PLAN?left:PLAN);}
+#else
+#if PARTNER
+#include <dlfcn.h>
+static Board (*partnerMove)(Board,int,int);static int partnerLeft,partnerHeight;static long partnerMoves;static clock_t partnerTime;
+static void partnerSetup(void){
+ static const char *names[]={"PRUNE","PRUNER_NET","RATES","ADAPT","PRICE"};char *own[5],theirs[40];
+ for(int i=0;i<5;i++){
+  own[i]=getenv(names[i])?strdup(getenv(names[i])):0;sprintf(theirs,"PARTNER_%s",names[i]);
+  if(getenv(theirs))setenv(names[i],getenv(theirs),1);else unsetenv(names[i]);
+ }
+ void *lib=dlopen(getenv("PARTNER_LIB"),RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());exit(1);}
+ int (*begin)(const char *)=(int (*)(const char *))dlsym(lib,"secondSetup");partnerMove=(Board (*)(Board,int,int))dlsym(lib,"secondMove");
+ assert(begin&&partnerMove&&begin(getenv("PARTNER_MODEL"))==sizeof(Board));
+ for(int i=0;i<5;i++)if(own[i])setenv(names[i],own[i],1);else unsetenv(names[i]);
+ partnerLeft=atoi(getenv("PARTNER_LEFT"));if(getenv("PARTNER_HEIGHT"))partnerHeight=atoi(getenv("PARTNER_HEIGHT"));
+}
+#endif
 int main(int argc,char **argv){
  if(argc<4){fprintf(stderr,"usage: %s first last model [model ...]\n",argv[0]);return 2;}
 #if GENERATOR
@@ -346,6 +378,9 @@ int main(int argc,char **argv){
 #endif
 #if ADAPTIVE
  adaptiveSetup();
+#endif
+#if PARTNER
+ partnerSetup();
 #endif
  // TIMES=file records every move: pieces left, stack height, microseconds, points scored, and the board before it.
  FILE *times=getenv("TIMES")?fopen(getenv("TIMES"),"w"):0;
@@ -375,6 +410,10 @@ int main(int argc,char **argv){
 #if LATER
    laterWorth=h>PLAN?(h-PLAN)*laterRate:0;
 #endif
+#if PARTNER
+   if(h>partnerLeft&&maxHeight(&b)>=partnerHeight){clock_t since=clock();b=partnerMove(b,piece,h);partnerTime+=clock()-since;partnerMoves++;}
+   else
+#endif
    b=decide(b,piece,h<PLAN?h:PLAN);moves++;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){
     clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t1);
@@ -387,6 +426,9 @@ int main(int argc,char **argv){
   if(TETRIS_ONLY)printf(",%d",nes);else assert(CENTRED||nes==b.score);
   putchar('\n');fflush(stdout);
  }
+#if PARTNER
+ fprintf(stderr,"partner %.1f%% of moves, %.2f us each, ",100.*partnerMoves/moves,1e6*partnerTime/CLOCKS_PER_SEC/(partnerMoves+!partnerMoves));
+#endif
 #if ADAPTIVE
  fprintf(stderr,"%.2f %.2f %.2f looks/move at depths 1-3, ",(double)looks[0]/moves,(double)looks[1]/moves,(double)looks[2]/moves);
 #endif
@@ -398,3 +440,4 @@ int main(int argc,char **argv){
 #endif
  fprintf(stderr,"%.2f us/move, %.1f networks/move (search only), %ld moves\n",1e6*(clock()-start)/CLOCKS_PER_SEC/moves,(double)networkCalls/moves,moves);
 }
+#endif

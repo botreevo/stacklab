@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 20:30. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 20:48. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -23,7 +23,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo9 | **340:** Turbo3's test of a larger network on the playout labels, for a second shape (36/24/96). Done: how kind a deal is, for every goal from 1 to ten, in two files of under 60 KB | To be decided on the result | about 00:10 on the 24th, read with Turbo3's |
 | Turbo10 | **Endless at 54 to 64% Tetris rate:** the larger dial's life with search, by replay and by direct play, and whether lives follow one curve against rate. Done: a cheaper life at 1,000 pieces loses, −0.92 ± 0.20 at half the price | To be decided on the result | replay estimates about 21:10, direct check about 22:00 |
 | Turbo11 | **Longer training for the larger high-rate dials,** both seeds. Done: the second seed repeats the first, 684.9 ± 1.7 Tetrises at 10,000 pieces with luck out, and about 67,000 Tetrises a life at 60% without search | A confirmation at 10,000 pieces, if both gain | first look about 22:35; second about 01:40 and races about 03:15 on the 24th |
-| Turbo12 | Block 1 of Turbo8's thorough races, for what's left to win at 340. Done: playing for restarts without training saves 5.3 ± 0.2% of the pieces at 5 or more, 1.1% at 6, and nothing at 7 to 9, so training for restarts is on hold | Phone-size networks for step 1 and step 2, once step 2's design is settled | about 20:55 |
+| Turbo12 | **Perfect tens, further:** does playing positions out and fitting to what happens help the ten player, as it did at 340 pieces? Beside it, a second run of step 2's recommended design. Done: the goals network in a mix of 8 and 16 bits loses nothing, 57 KB instead of 205 | The same rounding for step 2's network | time to come |
 | Turbo13 | **Step 2, provisional:** two runs of the player that allows for its own weak play, and one that judges landings by step 1's chances and slips (recommended). Andrew chooses between them | The chosen one, checked; then a player's level and the predictions | first two about 00:30, checked about 02:30 on the 24th; the third about 04:00, checked about 06:00 |
 | Turbo14 | **40% rate, long lives, one stage from random weights:** provisionally 6.39M (4.89 to 8.35M) Tetrises a life at 39.9%, about 2.2 times the two dials with the same search. Repeating the replays on fresh pieces for all three | The wider search on it, and direct play, if it holds | about 21:00 |
 | Turbo15 | Strength against size with the simple recipe: 1,001, 4,245, 13,601, 32,809 and 92,497 weights from random weights, to 52,800 updates, without search and at 40 µs and 1 ms | What the simple recipe gives up against the best network of each size | first round with search is in; the largest at 27,800 updates about 23:00, all sizes at 52,800 about 05:30 on the 24th |

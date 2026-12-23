@@ -1,15 +1,38 @@
 /* How many Tetrises will this player make in the pieces still to come? The chance of each number, from the player's own
    network: its two hidden layers for the board and the clock go through one more hidden layer to 35 numbers, 0 to 34 Tetrises.
-   And what luck z makes of that: see src/forecast.c. Include after zen.c or both.c, built in the player's shape (SPATIAL=1). */
+   And what luck z makes of that: see src/forecast.c. Include after zen.c or both.c, built in the player's shape (SPATIAL=1).
+   A player with no such layers (SPATIAL=0) borrows another network's: FEATURES is src/features.c built in that one's shape,
+   16/24/16/64, and FEATURES_MODEL its weights. The forecast is still of this player's games. */
 #pragma once
 #include "budget.h"
 #include "slips.h"
+#if SPATIAL
 enum {Most=34,FIn=2*D+INPUTS+1,FHid=128};
+#else
+#include <dlfcn.h>
+enum {Most=34,FIn=2*64+16+1,FHid=128};
+static void mul(int n,int m,int stride,const float *x,const float *w,float *z){
+ for(int i=0;i<n;i++)
+#pragma omp simd
+  for(int j=0;j<m;j++)z[j]+=x[i*stride]*w[i*m+j];
+}
+#endif
 typedef struct {float mean[FIn],scale[FIn],in[FIn+1][FHid],out[FHid+1][Most+1];} Forecast;
 typedef struct {float x[FIn],h[FHid],p[Most+1];} ForecastCache;
+#if SPATIAL
 static void forecastInputs(Board b,int left,float *x){ // b with `left` pieces still to come, at least 1
  b.horizon=left;b.finished=0;Cache c;x[FIn-1]=cached(&b,&s.target,&c);memcpy(x,c.h,sizeof c.h);memcpy(x+D,c.sum,sizeof c.sum);memcpy(x+2*D,basis[left],INPUTS*sizeof(float));
 }
+#else
+static void forecastInputs(Board b,int left,float *x){
+ static int (*look)(const uint16_t*,int,float*);
+ if(!look){
+  void *lib=dlopen(getenv("FEATURES"),RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());exit(1);}
+  ((void(*)(const char*))dlsym(lib,"featuresOpen"))(getenv("FEATURES_MODEL"));look=(int(*)(const uint16_t*,int,float*))dlsym(lib,"featuresLook");
+ }
+ int n=look(b.rows,left,x);assert(n==FIn);
+}
+#endif
 static void forecastRun(const Forecast *f,ForecastCache *c){ // from the inputs in c->x, already scaled, to the chances in c->p
  memcpy(c->h,f->in[FIn],sizeof c->h);mul(FIn,FHid,1,c->x,(const float*)f->in,c->h);
  for(int j=0;j<FHid;j++)c->h[j]=c->h[j]>0?c->h[j]:.05f*c->h[j];

@@ -3470,6 +3470,35 @@ The aim was to rank networks cheaply on boards nobody had trained on. It holds 1
 
 ### Training for Tetrises against training for NES score
 
+**With search, the declared test shows no clear gain: networks trained for Tetrises only make 0.04 ± 0.04 more Tetrises a race than the same networks trained on for NES score. With the luck taken out it is +0.13 ± 0.01, ahead on both seeds. They give up 0.56 ± 0.11 points of max in NES score and top out in 14.7% of races, not 3.6%.** So in strong play the choice of goal matters little: about half a percent of the Tetrises.
+
+Tetris-trained minus NES-trained, paired by race, ± race luck. Search at equal time, 4,096 races a network on blocks 0–15; without search, 8,192 on blocks 0–31:
+
+| | Seed 1 | Seed 2 | Mean |
+|---|---:|---:|---:|
+| **Tetrises, search (main test)** | +0.084 ± 0.055 | −0.007 ± 0.056 | **+0.039 ± 0.039** |
+| Tetrises, search, luck out | +0.150 ± 0.018 | +0.109 ± 0.019 | +0.130 ± 0.013 |
+| NES score, search | −0.44 ± 0.15 | −0.68 ± 0.16 | −0.56 ± 0.11 |
+| NES score, search, luck out | −0.25 ± 0.05 | −0.33 ± 0.06 | −0.29 ± 0.04 |
+| Topped out, search, percentage points | +10.8 ± 0.6 | +11.5 ± 0.6 | +11.1 ± 0.4 |
+| Tetrises, no search | +0.177 | +0.182 | +0.180 ± 0.035 |
+| NES score, no search | −0.17 | −0.15 | −0.16 ± 0.10 |
+| Topped out, no search, percentage points | | | +13.0 ± 0.4 |
+
+| Network, with search | Tetrises | Luck out | NES score | Tetris rate | Topped out | with 20+ pieces left | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [NES-trained 1](models/taught/nes-score-1-48000-avg3000.bin) | 24.05 ± 0.05 | 23.99 ± 0.01 | 75.04% | 73.8% | 3.6% | 1.8% | +78 ± 55 |
+| [Tetris-trained 1](models/taught/tetris-only-1-24000-avg3000.bin) | 24.14 ± 0.05 | 24.14 ± 0.01 | 74.60% | 75.5% | 14.4% | 2.7% | −1 ± 61 |
+| [NES-trained 2](models/taught/nes-score-2-48000-avg3000.bin) | 24.04 ± 0.05 | 23.99 ± 0.01 | 75.01% | 73.8% | 3.5% | 1.6% | +58 ± 54 |
+| [Tetris-trained 2](models/taught/tetris-only-2-24000-avg3000.bin) | 24.03 ± 0.05 | 24.10 ± 0.01 | 74.33% | 75.3% | 15.0% | 3.0% | −85 ± 64 |
+
+- **The plain and luck-out figures sit further apart than usual.** The Tetris-trained side drew worse luck than its partner on the same pieces, by 111 ± 47 points, 2.4 standard errors. No player's own average is off by more than 1.4, every move was recorded, and the seven pieces came up evenly. The luck-out test was added after the plan, before the races were read. Races planned for the best of these with its own pruner and price table, on fresh blocks, will test it again.
+- **Most of the extra topping out is free.** It comes in the last 10 pieces, where a player paid only for Tetrises has nothing to lose. But about one race in a hundred more also ends with 20 or more pieces left, and that costs Tetrises.
+- **Time was equal to within 2%:** in the races themselves the Tetris-trained took 1.018 times as long a move (1.037 and 1.000).
+- The pruner and price table were fitted to NES scoring. Whether the Tetris-trained ones do better with their own isn't tested here.
+
+[Every race with search](results/tetrises-or-nes/search.csv.gz), [without](results/tetrises-or-nes/no-search.csv.gz). The plan, as fixed beforehand:
+
 Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's choice, and the NES rule's score is secondary. In strong play, does it matter which one a network trains for? **Plan and tests, fixed on 22 December before the training starts:**
 
 - **Four runs.** Both [taught networks](#taught-by-the-two-5x-networks) go on from their last saved state for 24,000 more updates at .0001, each two ways: by NES score as before (40, 100, 300, 1200), and by Tetrises only (0, 0, 0, 1200, `-DTETRIS_ONLY=1`). The trainer, its settings, the starting state and the piece streams are the same. Judged: the average over the last 3,000 updates, with nothing picked on the way.

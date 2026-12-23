@@ -1237,6 +1237,25 @@ The [larger dial](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-piec
 - Average luck was +87, −415 and −178 points a race, each ± about 290.
 - The dial took 1.04 times LP's time on its moves.
 
+## How long does the larger dial live with search at 54 to 64%? (fixed 23 December, 20:28 UTC, before any life)
+
+Played endlessly without search, `models/tetris-s24-36-24-96-high-dial-1.bin` makes about 60,000 Tetrises a life at a 60% Tetris rate and 184,000 at 54% ([lives](results/dial/larger-high-plan.md)). How many with search? And do our endless players' lives follow one curve against the Tetris rate? 50% can't be done: at its dearest life this dial still plays at 52.7%.
+
+**Two searches,** set by time alone on 200,000 pieces each, one core. The [40% players](RESULTS.md#more-search-for-the-115670-weight-dial) have the same two: the usual one costs 1.01 times playing without search, the wider one 1.44.
+
+| Rate | Usual: best 3, one ahead, when log risk is above | Times no search | Wider: best 6, one ahead, above | Times no search |
+|---:|---:|---:|---:|---:|
+| 64% | -6 | not timed yet | -6 | not timed yet |
+| 60% | -7 | 1.06 | -8 | 1.57 |
+| 54% | -9 | 1.09 | -9.5 | 1.33 |
+
+The levels differ because this network's risk has a floor, about -9 at 60% and -10 at 54%, that nearly every board sits on. Above -10, the usual level at 40%, it would search almost every move at 60%.
+
+- **Estimates:** [`tools/searchedlives.py`](tools/searchedlives.py), 4M pieces of play a setting, replay seed 47. Prices come from [the table](results/dial/rate-table-larger-high-1.csv) without search. The Tetris rate given is the one measured with search.
+- **Direct check, all to the end whatever the estimates say:** the usual search at 64%, 40M pieces, and at 60%, 100M pieces, on fresh streams. An estimate is backed if the deaths seen are within the 95% Poisson range of those it predicts. If not, the direct figure is the one to quote.
+- **One curve?** The logarithm of Tetrises a life against the rate, usual search, 115,670 weights only: this dial at 64, 60 and 54%, the other dial at 40 and 35%, mean of its two seeds. It's called one curve if a straight line through the five misses none by more than 1.3 times. If it bends, the bend is described and no line is quoted. The 27% players are half the size, so they're shown beside it, not fitted.
+- One training seed of this dial, so nothing here says how much training runs differ.
+
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; not approved, nothing started)
 
 The 340 record's network (LP) was taught by playouts at 340 pieces. Could the same step, on early boards of 1,000-piece races, teach it what an early death costs there?

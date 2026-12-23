@@ -968,6 +968,19 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 - **Weak points:** C plays on and values the end, so the test leans towards C and against both arms. The new units have only this one fit to learn in. A shape with more hidden units might do better; it isn't tried here.
 - **Expected:** +0.01 for the wider one, 0.00 for the control. The guess is that it holds more and wins little.
 
+## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:46 UTC, before any of its test races)
+
+The best 340 player, but at each close call it plays its best landings out while it plays, and takes the one that does best. No network is taught anything. Requested by the coordinator. [The earlier studies](RESULTS.md#how-much-is-left-to-gain-at-340-pieces) of an older player changed one move at a time and never raced such a player.
+
+- **Player:** the best network, its races' pruner, table and price (.00028). Its choice and up to three rivals within 35 points of it, two pieces ahead, are played on by the label player (two ahead, price .01) for 10 pieces, luck out, the same pieces for all. The race's own coming pieces are never used. [`src/playrace.c`](src/playrace.c)
+- **What decides:** the playouts' mean and the search's own gap, weighted by how far each is usually off: 27 points for the search, 195 for one playout. Both come from 445 chunks of the *as before* and *close* labels ([`tools/label_gaps.py`](tools/label_gaps.py)). After each 16 playouts a landing more than 2 errors behind is dropped. None of these settings gets tuned.
+- **Two settings:** at most 64 playouts a landing, and at most 256. In a pilot on block 60 they made about 12,000 and 37,000 playouts a race, on about 85 close moves, and changed about 15 and 19 choices.
+- **Races:** blocks 0–1, 512 races each, against the best player's ordinary races already there. Luck out by taught seed 1, plain and NES score beside it. Error expected about 0.05. With playouts off, the program repeats the ordinary races exactly, luck included.
+- **What it decides, by the better of the two settings, luck out.** 0.3 or more: better judgement is worth having, and the trouble is that the network can't hold it, so a larger network or another way of teaching is worth planning. 0.15 or less: this kind of player is close to its best, and what's left is speed. Between: no clear answer, and more races on blocks 2–3 are proposed to the coordinator. "Still rising" needs the thorough setting ahead of the cheap one by two standard errors. The two settings are two chances, and that raises the better one by about 0.02.
+- **Limits:** the player that plays on is weaker than the one it helps, looks 10 pieces ahead and then trusts the same network. So this is what this judge finds, a lower limit on perfect choices. For comparison, three times the search time buys about 0.12.
+- **Cost:** about 55 and 155 core-seconds a race, 30 core-hours in all. [`tools/playrace.sh`](tools/playrace.sh), 4 races a file, resumable; [`tools/playrace.py`](tools/playrace.py) prints nothing until a setting's races are all there.
+- **Expected:** +0.2 and +0.3. The labels' gaps and errors would give up to 0.44 and 0.57, but they come from a cheaper player's races, and rivals were added up as if independent.
+
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
 How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.

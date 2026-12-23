@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | **Item 33, step 1 of the forecast** ([PLAN.md](PLAN.md), point 11): round two of the n-or-more network, all the measuring, ten taught by the separate ten player, and the chance of each final count | Step 2, the network weakened by skill | round two about 13:00; about 17:00 if a fix is needed |
 | Turbo13 | **With Turbo12 on step 1:** why goals 6 to 8 fall short. Four trainings from the first round's state (goal 7 only; 6 to 8 only; the game's own output counting nine times; errors in chances counted evenly). Step 2's [design](PLAN.md) is written | Step 2's training, 7 to 9 hours once step 1 is finished; then a player's level and the predictions | first answer on 6 to 8 about 12:15 |
 | Turbo14 | Whether the endless gain is the well or the size: the larger network with a middle well passed its checkpoint, and both dials are training | The rest of the small network's billion pieces | about 15:00 |
-| Turbo15 | The column half of the network goes: level with search (0.00 ± 0.01), in under half the training time. The output's starting scale and the staggered clocks can both go without search (−0.04 ± 0.09 and +0.17 ± 0.06). Now both with search | If both go, eight runs without both | about 12:20 |
+| Turbo15 | The column half of the network goes: level with search (0.00 ± 0.01), in under half the training time. The output's starting scale and the staggered clocks can each go too: level without search and with it (−0.02 ± 0.03, −0.01 ± 0.02). Now eight runs without both | The same with search | about 14:20 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

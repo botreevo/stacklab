@@ -423,7 +423,27 @@ In NES score H is −0.10 ± 0.22 points of max and K +0.47 ± 0.17. H tops out 
 
 **K being ahead wasn't expected,** and the rule only asks whether the part can go. One of two arms being nearly 3 errors ahead isn't proof that it's better.
 
-Every race: `head-SEED` is H and `clock-SEED` is K, in [results/tetris-recipe](results/tetris-recipe).
+**With search, 23 December: both are level, so each part can go alone.** Luck out, H is at −0.02 ± 0.03 Tetrises a race and K at −0.01 ± 0.02. 1,024 paired races a network.
+
+| Seed | Rows only | H | Difference | K | Difference |
+|---|---:|---:|---:|---:|---:|
+| 642556484 | 23.72 | 23.74 | +0.02 ± 0.04 | 23.63 | −0.09 ± 0.04 |
+| 1103189712 | 23.78 | 23.71 | −0.07 ± 0.04 | 23.77 | −0.01 ± 0.04 |
+| 3626284108 | 23.74 | 23.71 | −0.03 ± 0.04 | 23.77 | +0.03 ± 0.04 |
+| 1285976916 | 23.64 | 23.78 | +0.14 ± 0.04 | 23.71 | +0.07 ± 0.04 |
+| 1414213562 | 23.72 | 23.69 | −0.03 ± 0.04 | 23.68 | −0.04 ± 0.04 |
+| 1732050807 | 23.65 | 23.64 | −0.01 ± 0.04 | 23.60 | −0.05 ± 0.04 |
+| 2236067977 | 23.72 | 23.61 | −0.11 ± 0.04 | 23.78 | +0.06 ± 0.04 |
+| 2645751311 | 23.73 | 23.64 | −0.09 ± 0.04 | 23.65 | −0.07 ± 0.04 |
+| **mean** | **23.71** | **23.69** | **−0.02 ± 0.03** | **23.70** | **−0.01 ± 0.02** |
+
+- **K's lead without search is gone with it.** So starting the clocks together is simpler, and not shown to be better.
+- **Plain differences:** H −0.01 ± 0.03, K −0.03 ± 0.04. **NES score,** points of max: −0.03 ± 0.10 and −0.05 ± 0.11. **Topping out:** 16.6% and 15.2% of races, against 16.2%. **Luck** averages −49 ± 46 and −87 ± 43 points a race, against −70 ± 45. K's is 2.0 errors from zero.
+- **Time a move, all three side by side** on 1,024 of these races each: 0.999 ± 0.030 of rows only's for H and 0.985 ± 0.030 for K ([timing](results/tetris-recipe/head-clock-search-timing.csv)).
+
+Eight runs without both are training now.
+
+Every race: `head-SEED` is H and `clock-SEED` is K without search, and [both with it](results/tetris-recipe/head-clock-search-races.csv.gz), in [results/tetris-recipe](results/tetris-recipe).
 
 ### The finish: a running average beats it
 

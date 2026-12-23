@@ -5,7 +5,7 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | File | What it is |
 |---|---|
 | `nes-value.weights` | The value network: board and pieces left in, points still to come out. It can do every job below. |
-| `pruner.weights` | Optional. It picks which landings are worth valuing, so nearly the same strength takes an eighth of the work. |
+| `pruner.weights` | Optional. It picks which landings are worth valuing, so a move takes an eighth of the work, or looks two pieces ahead for a bit more than today's. |
 | `examples.json` | 100 boards with the right answers, to test your version against. |
 | `export.py` | Reads both files and works out their answers in plain numpy, in about 40 lines. The reference when something disagrees. |
 
@@ -15,7 +15,7 @@ Two networks are in the app today: **dist5** (`models/dist5.weights`) and **Zen 
 
 | Job | Now | Use | What it gains |
 |---|---|---|---|
-| AI opponent | dist5 | `nes-value` | **798 ± 75 more points a game** and 0.74 more Tetrises, for the same work a move. It tops out in 8.5% of games, not 14.4% |
+| AI opponent | dist5 | `nes-value` | **798 ± 75 more points a game** and 0.74 more Tetrises, for the same work a move; **1,178 ± 74** looking two ahead. It tops out in 8.5% of games, not 14.4% |
 | Ratings, best move, mistake warning, review grades | dist5 | `nes-value` | The same stronger player as judge. The grade limits can stay (below) |
 | Bad-move filter | dist5 | `nes-value` | A stronger player's order of the landings |
 | Easier pieces | dist5 | `nes-value` | The same |
@@ -64,7 +64,7 @@ A finished game has nothing to come: use 0 and don't ask the network. Otherwise 
 
 **The forecast assumes strong play from here on, not the player's own.** So does dist5's. A person who plays worse will score less than it says, and we have no games by people to measure by how much.
 
-To choose moves, use the plain output. To **show** a forecast of the final score, add this first (straight lines in between; `correction` in `export.py`):
+The table below is for play with today's search. With two ahead, about 380 more points come over a whole game. To choose moves, use the plain output. To **show** a forecast of the final score, add this first (straight lines in between; `correction` in `export.py`):
 
 | Lines left | 1 | 5 | 10 | 20 | 40 | 70 | 100 | 130 |
 |---|---|---|---|---|---|---|---|---|
@@ -127,16 +127,41 @@ The app now values about 490 boards a move, one piece ahead. The pruner gives, f
 3. For each next piece, turn the scores of its possible landings into probabilities (softmax over those landings only). Keep the highest until they add up to 0.8.
 4. Value only those, take the best for each piece and average over the seven, as now.
 
-Each row is games 1–1,000 or part of them, with `nes-value`, against dist5 as it plays now. These aren't yet confirmed on fresh games:
+On the 4,000 fresh games, with `nes-value`, against dist5 as it plays now:
 
 | Search | Boards a move | Pruner runs a move | Points | Tops out |
 |---|---|---|---|---|
-| As now, no pruner | 489 | 0 | +627 ± 134 | 7.0% |
-| **One ahead with the pruner** | **61** | **3** | **+504 ± 136** | **8.7%** |
-| Two ahead: best 3 landings, then the best reply to each piece | 330 | 24 | +779 ± 141 (875 games) | 8.6% |
-| Two ahead: best 4, then the best 3 replies | 711 | 51 | +888 ± 152 (750 games) | 6.9% |
+| As now, no pruner | 489 | 0 | +798 ± 75 | 8.5% |
+| **Two ahead: best 4 landings, then the best 3 replies to each piece** | **711** | **51** | **+1,178 ± 74** | **7.6%** |
+| Three ahead: best 3, then the best reply, twice | 2,213 | 169 | +1,266 ± 74 | 8.2% |
 
-A pruner run costs about as much as valuing two boards. So one piece ahead now takes about an eighth of the work, and two pieces ahead about the same as today. In two ahead, the replies that go on are pruned and valued in the same way as step 3 and 4, and each piece's best is taken after looking on from it.
+**Use two ahead for the AI opponent.** It scores 381 ± 64 more than today's search. A pruner run costs about as much as valuing two boards, so that is about 1.6 times today's work a move. Three ahead costs three times as much again, for 88 ± 61 more.
+
+**For ratings, today's search is enough,** or the pruned one-ahead search if time is short: 61 boards and 3 pruner runs a move gave +504 ± 136 on games 1–1,000, where the full one gave +627 ± 134. Compare landings only when they were searched the same way. A deeper search gives higher values.
+
+dist5 gains from two ahead too (+393 ± 149 on games 1–1,000), but stays about 530 points behind `nes-value` with the same search.
+
+Two ahead in full:
+
+1. Value every landing of the piece in hand, and take the best **four**.
+2. For each, run the pruner and value the likely replies to each next piece, as above. For each piece, keep the best **three** by points so far plus value.
+3. From each of those three, look one more piece ahead with the pruner. The reply is worth its points so far plus that average, and the best of the three counts for that piece.
+4. Average over the seven pieces. A piece with no landing brings nothing more. Play the landing with the highest average.
+
+Whole games, to check a port with. A near-tie can change a game, so most should match, not all:
+
+| Game (seed) | dist5, as now | `nes-value`, as now | One ahead with the pruner | Two ahead |
+|---|---|---|---|---|
+| 1 | 32,480 | 28,660 | 29,260 | 35,680 |
+| 2 | 32,920 | 31,560 | 34,700 | 32,960 |
+| 3 | 24,120 | 26,620 | 28,580 | 29,800 |
+| 4 | 26,100 | 33,580 | 33,580 | 32,460 |
+| 5 | 28,580 | 32,700 | 32,820 | 33,380 |
+| 6 | 26,220 | 29,100 | 29,220 | 30,460 |
+| 7 | 23,020 | 30,580 | 27,180 | 31,700 |
+| 8 | 28,400 | 32,580 | 30,440 | 32,780 |
+| 9 | 30,760 | 31,660 | 29,600 | 32,480 |
+| 10 | 30,920 | 30,920 | 30,920 | 31,540 |
 
 If a board still costs more than a few microseconds, one idea does most of the work in our C program and would suit WebAssembly too: **each row and column adds its own share to the 64 hidden numbers.** Rows are read four at a time, so one landing changes only a few of the shares. Remember the shares by the four rows (or the column and its neighbours) and add up what changed.
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # An endless Tetris-only player with a Tetris-rate dial, from random weights: the chain behind models/tetris-s24-36-24-96-dial-*.bin.
-# usage: endlessdial.sh SEED OUT        One thread. Resumable: the same command carries on.
+# usage: endlessdial.sh SEED OUT        One thread, or THREADS=4. Resumable: the same command carries on.
 #   0 survivor, risk only   1 a life worth 50,000 Tetrises, log loss, no bank   2 worth 500,000, mean loss and bank
 #   3 the dial, 40,000 to 40M, from 2 and with its bank
 # Stages 0-2 are 3,900 updates, the rate falling over the last 975. The dial is 7,800, falling over 1,950.
@@ -9,10 +9,10 @@
 # two seeds never found Tetrises in stage 1 and went on from the other's.
 set -e
 cd "$(dirname "$0")/.."; T=$PWD; s=$1; mkdir -p "$2"; O=$(cd "$2" && pwd); k=${SHRINK:-1}; H=${H:-24}; R=${R:-36}; C=${C:-24}; D=${D:-96}
-u=$((3900/k)); f=$((975/k)); keep=$((1000/k)); B=$O/build-$H-$R-$C-$D
+u=$((3900/k)); f=$((975/k)); keep=$((1000/k)); B=$O/build-$H-$R-$C-$D${THREADS:+-t$THREADS}
 exec 8>"$O/build.lock"; flock 8
 if [ ! -e "$B/ok" ]; then
- shape="-DROWF=$R -DCOLF=$C -DHID=$D -DSTART=-10 -DFAST=1 -mprefer-vector-width=512"; tet="-DTETRIS_ONLY=1 -DLONG_CYCLE=1"; mk="make -s ARCH=native CAP=1 WIDTH=$H SPATIAL=1 DELTA=2"
+ shape="-DROWF=$R -DCOLF=$C -DHID=$D -DSTART=-10 -DFAST=1 -mprefer-vector-width=512${THREADS:+ -DTHREADS=$THREADS -DEXPECT=1 -fopenmp}"; tet="-DTETRIS_ONLY=1 -DLONG_CYCLE=1"; mk="make -s ARCH=native CAP=1 WIDTH=$H SPATIAL=1 DELTA=2"
  $mk CFLAGS="$shape" BUILD="$B/risk" "$B/risk/live"; $mk CFLAGS="$shape $tet" BUILD="$B/one" "$B/one/both" "$B/one/selfprice"
  $mk CFLAGS="$shape $tet -DDIAL=64 -DDIAL_HIGH=1200*4e7" BUILD="$B/dial" "$B/dial/both" "$B/dial/selfprice"; touch "$B/ok"
 fi

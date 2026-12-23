@@ -118,10 +118,10 @@ $('less').onclick=()=>change(-.5);$('more').onclick=()=>change(.5);$('luckBox').
 let worker=null,able=false,trouble=false,busy=false,next=null,waiting=null; // waiting: the placement waiting for its odds
 const known=new Map(),keyOf=(s,luck)=>luck+'/'+s.left+'/'+s.tricks+'/'+s.board.map(v=>v?1:0).join('');
 function load(){
- if(worker||demo)return;trouble=able=busy=false;dirty=true;const failed=()=>{if(worker!==mine)return;if(mine)mine.terminate();worker=waiting=null;able=busy=false;trouble=dirty=true};let mine=null;
+ if(worker||demo)return;trouble=able=busy=false;dirty=true;const failed=()=>{if(worker!==mine)return;wonder=since0=null;tell(null);if(mine)mine.terminate();worker=waiting=null;able=busy=false;trouble=dirty=true};let mine=null;
  try{mine=worker=new Worker('luck-worker.js?v='+Luck.VERSION)}catch{failed();return}
  mine.onerror=failed;mine.onmessage=({data})=>{if(worker!==mine)return;if(data.failed){failed();return}if(data.ready){able=dirty=true;if(agrees()===undefined)compare();return}
-  busy=false;known.set(data.key,data.odds);ask();if(waiting&&known.has(waiting.key))drop()}}
+  busy=false;if(data.chances){if(data.key===wondered)tell(data.chances);ask();return}known.set(data.key,data.odds);ask();if(waiting&&known.has(waiting.key))drop()}}
 // A link to a game with luck is only that game where the odds are the same to the last digit. Each browser finds out once, for each model, apart
 // from the play. Until it has, there are no such links here. Whoever plays without them loses nothing if it fails.
 const agrees=()=>{const c=read().check;return isObject(c)&&c.model===Luck.VERSION&&c.browser===navigator.userAgent?!!c.same:undefined};
@@ -130,13 +130,30 @@ function compare(then=()=>{}){
  if(comparing)return;const done=({data})=>{comparing.terminate();comparing=null;if(!data.failed)write({check:{model:Luck.VERSION,browser:navigator.userAgent,same:data.same}});showLink();then(data.same)};
  try{comparing=new Worker('luck-worker.js?v='+Luck.VERSION+'&check')}catch{then();return}comparing.onmessage=done;comparing.onerror=()=>done({data:{failed:true}})}
 function showLink(){$('link').parentElement.hidden=demo==='myth'||!demo&&!!settings.luck&&!agrees()}
-function ask(){if(!worker||busy||!next)return;busy=true;worker.postMessage(next);next=null}
+function ask(){if(!worker||busy||!next&&!wonder)return;busy=true;if(next){worker.postMessage(next);next=null}else{worker.postMessage(wonder);wonder=null}} // the odds come first: a piece may be waiting for them
 // What has to be worked out before this placement can be made, or null if the next piece doesn't hang on it.
 function wish(k){
  if(k<0||game.over||!Rules.lucky(settings,game.dealt)||game.script&&game.dealt<game.script.length)return null;
  const r=Rules.after(game.board,game.piece,ps[k]);if(r.topped)return null;const state=Rules.stateOf(r.board,settings,game.dealt,game.tricks+(r.full.length===4));return{key:keyOf(state,settings.luck),state,luck:settings.luck}}
 function foresee(k){const w=wish(k);if(!w||known.has(w.key)){next=null;return}next=w;ask()}
 Rules.useLuck((state,luck)=>{if(state.left===state.pieces)return Luck.FIRST[luck];const odds=known.get(keyOf(state,luck));if(!odds)throw Error('a piece was wanted before its odds');known.clear();return odds});
+// ?forecast=on: what the game may come to, from the board, the piece in hand, the pieces left, the tricks so far and the player's games before
+// this one: nothing the player can't see. Play never waits for it: the last one stays up until the next is there. There is none with luck,
+// which it doesn't allow for, nor in practice, where the pieces are known already, nor at the very end while a myth is possible, as the dealing
+// then keeps it so and the network doesn't know that, nor for other deals than the usual one, which it knows nothing about.
+const USUAL=variantOf(Rules.DEFAULTS),foreseeing=query.get('forecast')==='on'&&!demo&&variantOf({...settings,luck:0})===USUAL;let wonder=null,wondered='',outlook=null,since0=null; // since0: the game that the worker has the player's level for
+document.body.classList.toggle('foreseeing',foreseeing);document.body.classList.toggle('readout',query.get('odds')==='on');$('forecast').hidden=!foreseeing;
+const COLUMNS=Array.from({length:11},(_,n)=>{const e=document.createElement('span'),bar=document.createElement('i'),b=document.createElement('b');b.textContent=n;e.append(bar,b);$('chances').append(e);return e});
+function lookAhead(){
+ if(!foreseeing)return;if(barred||practice||settings.luck||game.over||game.hope){if(wonder&&wonder.games)since0=null;wonder=null;wondered='';tell(null);return}
+ load();const state=Rules.stateOf(game.board,settings,game.placed,game.tricks),fresh=since0!==game.seed;if(fresh)tell(null);
+ wondered=[game.seed,keyOf(state,0)].join();wonder={key:wondered,state,piece:game.piece,...(fresh||wonder&&wonder.games)&&{games:fresh?Forecast.games(kept(),USUAL):wonder.games}};since0=game.seed;ask()}
+function tell(chances){
+ outlook=chances&&Forecast.honest(chances,{board:game.board,left:settings.pieces-game.placed,tricks:game.tricks});$('forecast').classList.toggle('off',!outlook);if(!outlook)return;
+ const mine=best(),level=mine?mine.tricks:null,high=Math.max(...outlook),lines=Forecast.goals(outlook,level,game.tricks);
+ COLUMNS.forEach((e,n)=>{e.firstChild.style.height=outlook[n]?`max(2px,${100*outlook[n]/high}%)`:'0';e.className=level===null?'':n===level?'level':n>level?'above':''});
+ $('goals').replaceChildren(...lines.flatMap(([name,x])=>['dt','dd'].map((t,k)=>{const e=document.createElement(t);e.textContent=k?Forecast.percent(x):name;return e})));
+ $('forecast').setAttribute('aria-label','Forecast. '+(lines.map(([name,x])=>`${name}: ${x===true?'done':Forecast.percent(x)}`).join('. ')||`Most likely: ${many(outlook.indexOf(high),'trick')}`))}
 // ?odds=on: what the piece in hand was dealt at.
 $('odds').hidden=query.get('odds')!=='on';document.querySelector('.top').hidden=!$('odds').hidden; // it takes the place of the page's header, to keep everything on a phone's screen
 const ODDS=[0,1,2,3,4,5,6].map(p=>{const e=document.createElement('span'),c=document.createElement('canvas'),b=document.createElement('b');c.width=64;c.height=32;e.append(c,b);$('odds').append(e);return e});
@@ -214,7 +231,7 @@ function finish(done=demo?{}:settle(game,variant,result(),practice),quit){
  $('level').textContent=demo?tricks:done.practice?`${game.myth?'Still a perfect game, in practice':'Practice'}${mine?`. Your ${what}: ${standing(mine)}`:''}`:higher?old?`${named?tricks+withLuck(settings.luck)+'. ':''}You were at ${standing(old)}.`:named?tricks+withLuck(settings.luck):'':same?`Matched your ${what}: ${standing(mine)}`:`Your ${what}: ${standing(mine)}`;
  const last=b=>timesOf(b).at(-1),took=quit?`Stopped with ${many(settings.pieces-game.placed,'piece')} left, after ${clock(spent)}`:game.topped?`Topped out on piece ${game.placed}, after ${clock(spent)}`:`All ${settings.pieces} pieces in ${clock(spent)}`;
  $('detail').textContent=demo?'This ending was set up for you.':`${named&&!higher?tricks+'. ':''}${took}${game.tricks?`, last trick at ${fine(last(now))}`:''}.${same&&game.tricks?better(now,old)?' Your quickest yet.':` Your quickest: ${fine(last(mine))}.`:''}`;
- const url=new URL(location);url.searchParams.delete('demo');url.searchParams.set('seed',game.seed);
+ const url=new URL(location);for(const k of['demo','forecast'])url.searchParams.delete(k);url.searchParams.set('seed',game.seed);
  if(demo){url.searchParams.delete('seed');url.searchParams.set('finish',settings.finish);$('link').textContent='Play a whole game'}else $('link').textContent=settings.luck?'Copy a link to this deal':'Copy a link to these pieces'; // with luck the pieces also depend on the moves
  if(settings.luck)url.searchParams.set('model',Luck.VERSION);$('link').href=url;showLink();$('lifetime').hidden=!!demo;$('lifetime').textContent=many(life.all,'piece')+' so far';$('same').hidden=!!demo;
  // The tap that ended the game may have another right behind it.
@@ -286,13 +303,13 @@ function draw(now){
  if(flash){const age=(now-flash.at)/(flash.trick?900:350);if(age>=1)flash=null;else{g.globalAlpha=(1-age)*(flash.trick?.9:.45);g.fillStyle=flash.trick?GOLD:'#faf3df';for(const i of flash.rows)g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1}}
  const trick=!!(flash&&flash.trick),left=settings.pieces-game.placed,pill=trick?'Trick!':'';
  if($('pill').textContent!==pill)$('pill').textContent=pill;$('pill').classList.toggle('trick',trick);
- const mine=demo?null:best(),coming=settings.last&&!game.over&&left<=NEAR,say=trouble&&settings.luck&&!game.over?'Luck couldn’t load. Place a piece to try again':waiting&&now-waiting.at>SLOW?'Getting luck ready…':ending?'Red zone · This move ends the game':game.hope&&named?'A myth is still possible':!coming&&news?news:!coming&&practice&&!game.over?'Practice'+(ghosts.length>1?' · numbers: tricks made that way':ghosts.length?' · dashed: where you played before':''):!coming?game.over||demo?'':[settings.luck?'Luck '+signed(settings.luck):'',mine?(named?'':'Best: ')+standing(mine):'',life.all?many(life.all,'piece'):''].filter(x=>x).join(' · '):left===1?'The last piece, and it’s long':`The last long piece is ${left-1} away`;
+ const mine=demo?null:best(),coming=settings.last&&!game.over&&left<=NEAR,say=trouble&&settings.luck&&!game.over?'Luck couldn’t load. Place a piece to try again':waiting&&now-waiting.at>SLOW?'Getting luck ready…':ending?'Red zone · This move ends the game':game.hope&&named?'A myth is still possible':!coming&&news?news:!coming&&practice&&!game.over?'Practice'+(ghosts.length>1?' · numbers: tricks made that way':ghosts.length?' · dashed: where you played before':''):!coming?game.over||demo?'':[settings.luck&&game.placed?'Luck '+signed(settings.luck):'',mine?(named?'':'Best: ')+standing(mine):'',life.all?many(life.all,'piece'):''].filter(x=>x).join(' · '):left===1?'The last piece, and it’s long':`The last long piece is ${left-1} away`;
  if($('say').textContent!==say)$('say').textContent=say;const quiet=!ending&&!waiting&&!trouble&&!(game.hope&&named)&&!coming;$('say').className='say'+(ending?' warn':game.hope&&named?' hope':coming?' near':' quiet');$('say').disabled=!quiet||!!demo||barred;$('sayBox').setAttribute('aria-live',quiet&&!news?'off':'polite');
  $('rotate').setAttribute('aria-pressed',lock>=0);$('hint').hidden=dragged||game.over||game.moves.length>0}
 function show(){
- $('wrap').classList.toggle('opening',!game.placed&&!game.over);
+ document.body.classList.toggle('empty',$('wrap').classList.toggle('opening',!game.placed&&!game.over));
  addUp();
- showOdds();
+ showOdds();lookAhead();
  const left=settings.pieces-game.placed,b=$('piece').getContext('2d');b.clearRect(0,0,64,32);if(!game.over)b.drawImage(BADGES[game.piece],0,0);
  $('tricks').textContent=game.tricks;$('most').textContent='/'+most(settings);$('left').textContent=left;$('longs').textContent=game.longs;
  $('gone').style.width=100*game.placed/settings.pieces+'%';$('track').className='track'+(settings.last?'':' none')+(settings.last&&left<=NEAR&&!game.over?' near':'');

@@ -1,0 +1,31 @@
+goal,player,games,pieces_a_hit,saved_against_best_rule_pct,error,goal_made_pct,pieces_a_game
+8,every game to the end or the hit,40000,195.18,-8.35,0.22,44.99,87.8
+8,new game once the goal is lost,40000,195.18,-8.35,0.22,44.99,87.8
+8,chance under .6 of the start x left/100,40000,182.08,-1.08,0.16,38.52,70.1
+8,best rule,40000,180.15,0.00,0.00,40.34,72.7
+8,"knows, one step, .2 of the correction",40000,180.22,-0.04,0.45,38.89,70.1
+8,"knows, two steps, .2 of the correction",40000,180.09,0.03,0.45,38.22,68.8
+9,every game to the end or the hit,40000,441.10,-16.17,0.44,17.64,77.8
+9,new game once the goal is lost,40000,441.10,-16.17,0.44,17.64,77.8
+9,chance under .6 of the start x left/100,40000,385.65,-1.57,0.43,13.76,53.0
+9,best rule,40000,379.69,0.00,0.00,15.68,59.5
+9,"knows, one step, .1 of the correction",40000,385.26,-1.47,0.80,14.41,55.5
+9,"knows, two steps, .1 of the correction",40000,383.79,-1.08,0.82,14.06,54.0
+7,every game to the end or the hit,40000,128.66,-3.64,0.12,70.59,90.8
+7,new game once the goal is lost,40000,128.66,-3.64,0.12,70.59,90.8
+7,chance under .6 of the start x left/100,40000,124.69,-0.44,0.08,65.97,82.3
+7,best rule,40000,124.14,0.00,0.00,66.06,82.0
+7,"knows, one step, .4 of the correction",40000,124.93,-0.64,0.33,63.81,79.7
+7,"knows, two steps, .4 of the correction",40000,124.58,-0.35,0.32,62.21,77.5
+6,every game to the end or the hit,40000,101.35,-1.26,0.06,87.24,88.4
+6,new game once the goal is lost,40000,101.35,-1.26,0.06,87.24,88.4
+6,chance under .6 of the start x left/100,40000,100.19,-0.10,0.05,85.41,85.6
+6,best rule,40000,100.09,0.00,0.00,85.10,85.2
+6,"knows, one step, .05 of the correction",40000,99.56,0.52,0.15,81.89,81.5
+6,"knows, two steps, .2 of the correction",40000,98.97,1.12,0.20,81.96,81.1
+5,every game to the end or the hit,40000,86.67,-0.43,0.03,95.19,82.5
+5,new game once the goal is lost,40000,86.67,-0.43,0.03,95.19,82.5
+5,chance under .6 of the start x left/100,40000,86.33,-0.03,0.02,94.69,81.7
+5,best rule,40000,86.30,0.00,0.00,94.16,81.3
+5,"knows, one step, .1 of the correction",40000,82.66,4.21,0.15,90.62,74.9
+5,"knows, two steps, .2 of the correction",40000,81.70,5.33,0.16,89.43,73.1

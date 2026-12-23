@@ -620,6 +620,8 @@ This replaces "Training for restarts, after the network is finished" above. That
 - **Training goes ahead if** the second step saves at least 2% at 8 or at 9, as before, and also at least twice its error.
 - A gain at 5 to 7 is reported but doesn't start the training at 8 and 9.
 
+**Result** (18:04 UTC): 0.0 ± 0.5% saved at 8 and 1.1 ± 0.8% lost at 9, so the training below isn't started. 5.3 ± 0.2% is saved at 5 and 1.1 ± 0.2% at 6. [Results](RESULTS.md#playing-for-restarts-without-training-for-them).
+
 **Then, if it passes, training.** One network each for 8 or more and 9 or more, from the finished network's state, with even counting. 36,000 updates at a rate falling from .0005 to .00002. The price a piece is nine tenths of one over the pieces a hit of the finished network with its best rule. At the full price a new game is worth exactly 0, and good openings can't be told from bad ones.
 - **Control:** more training could help by itself. So the finished state also gets the same updates without a price.
 - Picked among averages over 300, 1,000 and 3,000 updates by pieces a hit on 10,000 games, seeds 9,100,000 on.

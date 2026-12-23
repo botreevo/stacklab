@@ -386,6 +386,28 @@ Goals 5 to 9 gain the most: 9 or more comes 2.2 times as often. The network was 
 
 5,000 games a row. [Final counts](results/goals-weakened-counts.csv), [mistakes](results/goals-weakened-mistakes.csv), [after the goal is lost](results/goals-weakened-after.csv), [`src/weakplay.c`](src/weakplay.c), [`tools/weak_picture.py`](tools/weak_picture.py).
 
+### Playing for restarts, without training for them
+
+If a game may be given up for a new one, what counts is pieces played for each goal made. The [finished network](#a-player-for-n-or-more-tetrises-finished) plays for the chance alone, and a rule on top gives up. Would play that knows about restarts do better? This check came before any training for it ([plan](PLAN.md#training-for-restarts-set-out-again-23-december-1648-utc-before-any-game-or-training-for-it)).
+
+**At 7, 8 and 9 or more it gains nothing. At 5 or more it saves 5% of the pieces, and at 6 or more 1%.** So the networks for 8 and 9 weren't trained: the bar was 2% saved at either.
+
+| Goal | Every game played out | Best rule | Play that knows, two steps | Saved against the best rule | Goal made a game: best rule / knows |
+|---|---|---|---|---|---|
+| 5 or more | 86.7 | 86.3 | **81.7** | 5.3 ± 0.2% | 94.2 / 89.4% |
+| 6 or more | 101.4 | 100.1 | **99.0** | 1.1 ± 0.2% | 85.1 / 82.0% |
+| 7 or more | 128.7 | **124.1** | 124.6 | −0.4 ± 0.3% | 66.1 / 62.2% |
+| 8 or more | 195.2 | 180.2 | 180.1 | 0.0 ± 0.5% | 40.3 / 38.2% |
+| 9 or more | 441.1 | **379.7** | 383.8 | −1.1 ± 0.8% | 15.7 / 14.1% |
+
+Pieces for each goal made, 40,000 games a goal on the same deals, every piece counted ([CSV](results/restarts-check.csv)). Games end once the goal is made or lost.
+
+- **How it plays:** each board's worth is the chance, less the price of the pieces still to come and of the hits lost by giving up, fitted on 40,000 games ([`tools/quit_worth.py`](tools/quit_worth.py), [`src/quitplay.c`](src/quitplay.c)). Landings are chosen by the chance plus a part of the correction. The part is the best of four on 20,000 other games, for each goal and step ([all of them](results/restarts-check-parts.csv)). The second step is fitted on the first step's own games.
+- **The gain at 5** goes with shorter games: 73 pieces against 81. The network was never told to hurry, and at 5 there's time to spare.
+- **Most of what restarts give is in the rule.** At 9 it saves 14% of the pieces against playing every game out, and 8% at 8.
+- **This was the second attempt.** In the first, landings were chosen by the whole correction, and it needed up to 34% more pieces ([CSV](results/restarts-check-first.csv)). The fit is too rough to tell close landings apart, so [a part of it](results/restarts-check-scales.csv) does better.
+- **What it can't rule out:** the correction is a simple sum over the network's last layer. A network trained for restarts could learn more than that. The check says there's no easy gain at 7 to 9, not that there's none.
+
 ### Playing for n or more Tetrises, first round
 
 **A player that aims for n or more gets 9 or more in 13.8% of games against the ordinary player's 8.4%, and is no better at 6 or 7 or more. It was still improving when training stopped.** One network for each game, ten outputs ([`src/goals.c`](src/goals.c)), 12,000 updates from the [100-piece networks](models/hundred). A second round is running. No search, 20,000 fresh games a goal, both players on the same deals. [Every number](results/goals-round1.csv).

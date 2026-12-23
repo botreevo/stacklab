@@ -914,7 +914,7 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 - **Weak points:** the kinds are several chances. The player that plays on is C itself, so a gain only the fit can see is missed. This is a fifth of the labels C had, so a small gain here doesn't show what a full step gives.
 - **Expected:** +0.02 for labels as before, +0.03 for close ones.
 
-### How the *disagreement* labels were made (Turbo8, 17:05 UTC, before any test was read)
+### How the *disagreement* labels were made (Turbo8, 17:03 UTC, before any test was read)
 
 - **Finding positions:** the best network played 1,880 races. At each move four others chose as well, on the same board: `both-play15`, the two four-times networks and Tetris-only 1. A position was kept where at least one chose another landing. That gave 31,829 positions, 17 a race: 28,989 with one rival landing, 2,372 with two and 468 with three.
 - **Labels:** each landing was played on 16 times for 10 pieces, luck out, with the same pieces for every landing of a position.

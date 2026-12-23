@@ -178,6 +178,8 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 
 **Done: it doesn't pass,** −10.4 ± 1.7% ([results](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later)).
 
+**An exploratory race, decided after the test failed** and approved by the coordinator (fixed 23 December, 05:58 UTC, before any race). Does this error measure turn into Tetrises at all? The network tested, `models/playouts/tetris-only-1-searchfit.bin`, against Tetris-only 1. 340 pieces, blocks 0–15, 4,096 races each, once. Both use the record's search: Tetris-only 1's own pruner and table, price .0002, up to three ahead, `-DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1`. Paired Tetrises with the luck out, judged by taught seed 1; the plain difference beside it. **If it leads by at least 0.04 and by more than two standard errors, four times the labels are made and trained through the search. Otherwise the idea is closed.**
+
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 
 On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made 657.3 ± 2.1 Tetrises and 70.87% of the maximum score, against 622.3 ± 5.1 and 67.01% for the player [confirmed before](RESULTS.md#10000-pieces-confirmed). It takes about twice that player's time a move. This confirms it once, on blocks 136–137. No saved result, script or note in this repo had used them. The coordinator approved this run before the start.

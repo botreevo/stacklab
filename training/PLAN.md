@@ -1209,7 +1209,7 @@ The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and i
 - **Then the same rules as in step 1:** over 2 standard errors behind LP stops, the best two of the rest (H14 counts as one of them) play blocks 4–7, and the best over all 2,048, if ahead of LP, is checked on blocks 8–23 at equal time.
 - That's seven arms in all on blocks 0–3, so the best one's lead there will flatter it. Only blocks 8–23 count.
 
-## The larger dial at 1,000 pieces with a cheaper life (fixed 23 December, 19:53 UTC, before any scored race)
+## The larger dial at 1,000 pieces with a cheaper life (fixed 23 December, 19:51 UTC, before any scored race)
 
 The [larger dial](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-pieces) is the best at 10,000 pieces. At 1,000, playing until 340 or 600 were left with the 340 record's network (LP) after that, it lost by 0.61 ± 0.15 and 0.33 ± 0.16 (D340 and D600 [above](#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race)). There each life was priced at all the pieces left. Is that too careful?
 
@@ -1222,7 +1222,7 @@ The [larger dial](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-piec
 - Plain difference, NES score, Tetris rate and topping out are given beside it. No partial results are read. No reserved blocks.
 - **Not run:** the dial alone for all 1,000 pieces. It was planned here at 19:49 UTC and stopped at the coordinator's word within a minute, unread.
 
-## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:58 UTC; not approved, nothing started)
+## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; not approved, nothing started)
 
 The 340 record's network (LP) was taught by playouts at 340 pieces. Could the same step, on early boards of 1,000-piece races, teach it what an early death costs there?
 

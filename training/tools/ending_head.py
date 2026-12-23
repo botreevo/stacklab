@@ -1,11 +1,11 @@
 """ending_head.py: the chance of each final count while going for goal n, fitted to how games ended.
 usage: python3 tools/ending_head.py DIR TRAINPARTS TESTPARTS MODEL OUT.f32
-For each policy (0: the goal is settled, else k more are still wanted) and each m from 1 to 10, one logistic output on the network's last
+For each policy (0: the goal is lost, else k more are still wanted, or 1 once it's made) and each m from 1 to 10, one logistic output on the network's last
 hidden sums: does the game end with at least m more Tetrises than now? Outputs for more than the board can still give aren't fitted: they're 0."""
 import numpy as np,sys,csv
 T=np.dtype([('game','<u4'),('left','u1'),('made','u1'),('goal','u1'),('over','u1'),('final','u1'),('open','u1'),('spare','u1',2),('h','<f4',64)])
 def load(d,parts):return np.concatenate([np.fromfile(f'{d}/{g}-{i}.h',T) for g in range(1,11) for i in parts])
-def policy(z):return np.where(z['over']==1,0,z['goal'].astype(int)-z['made'])
+def policy(z):return np.where(z['over']==1,0,np.maximum(1,z['goal'].astype(int)-z['made']))
 def fit(x,y,l2=3.,steps=12):
     w=np.zeros(x.shape[1]);p0=np.clip(y.mean(),1e-5,1-1e-5);w[-1]=np.log(p0/(1-p0));reg=np.full(len(w),l2);reg[-1]=1e-3
     def loss(w):q=x@w;return np.logaddexp(0,q).sum()-(y*q).sum()+.5*(reg*w*w).sum()
@@ -39,10 +39,10 @@ if __name__=='__main__':
     for g in range(1,10):
         r=[]
         for lo in range(90,0,-10):
-            s=(B['goal']==g)&(B['over']==0)&(B['left']>lo)&(B['left']<=lo+10);k=pb[s]-1;y=(B['final'][s]>=g)*1.;i=np.where(s)[0];a=own[i,k]-y;c=E[i,k]-y
+            s=(B['goal']==g)&(B['over']==0)&(B['made']<g)&(B['left']>lo)&(B['left']<=lo+10);k=pb[s]-1;y=(B['final'][s]>=g)*1.;i=np.where(s)[0];a=own[i,k]-y;c=E[i,k]-y
             r.append(f'{lo+1}-{lo+10}: {100*a.mean():+.1f} {100*c.mean():+.1f}')
         print(g,' | '.join(r))
-    s=(B['over']==0)&(B['goal']<10);i=np.where(s)[0];k=pb[s]-1;y=(B['final'][s]>=B['goal'][s])*1.
+    s=(B['over']==0)&(B['made']<B['goal'])&(B['goal']<10);i=np.where(s)[0];k=pb[s]-1;y=(B['final'][s]>=B['goal'][s])*1.
     for name,Q in(('network',own),('head',E)):
         q=np.clip(Q[i,k],1e-6,1-1e-6);print(name,'log loss %.5f'%-(y*np.log(q)+(1-y)*np.log(1-q)).mean(),*[f'{e:.2f}: {100*(q[j].mean()-y[j].mean()):+.1f}' for e in np.arange(0,1,.1) for j in[(q>=e)&(q<e+.1)] if j.sum()>500])
     # every final count, all boards: mean claim against share, going for 8

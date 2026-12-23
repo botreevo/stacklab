@@ -8,15 +8,15 @@
        PRUNED=1, with KNOWNI: while ten is still possible, three piece types that can't lead to it aren't dealt third from last, and
        none of those second from last. exact isn't usable then: some of it is worked out after those deals.
        BOARDS=file adds a record for each board before its piece: 20 x uint16 rows (row 0 the top, bit 0 the leftmost column), uint8
-       pieces to come, made, final count, topped out, float32 goal, uint32 game. Games then go on when the goal is reached or lost, for
-       the most Tetrises that have an even chance, or one.
+       pieces to come, made, final count, topped out, float32 goal, uint32 game. Games then go on: for one more
+       Tetris once the goal is reached, and for the most that have an even chance, or one, once it's lost.
        TRACK=file adds 102 float32 a game: the chance of reaching the goal with 100, 99, ... 1 pieces to come, before the piece is seen
        (-1 once the game has been decided), then the pieces played until it was, and 1 for a hit. For tools/newgame.py.
        DEALS=file plays given pieces, a game a line, its first 97 letters from IOJLSZT, from line FIRST+1. The last three follow the rule.
        SHOW=1 plays on as BOARDS does and adds to each line: the pieces dealt, the final count, topped out, and with 10 pieces to
        come the Tetrises made and the chance of each final count or more, 1 to 10, each for a player who goes for it from there.
-       HIDDEN=file plays on as BOARDS does and adds one board in five: uint32 game, uint8 left, made, goal, decided (the goal reached or
-       lost), final count, how many outputs are the network's to say, 2 spare, then the D sums the outputs are taken from. For tools/ending_head.py.
+       HIDDEN=file plays on as BOARDS does and adds one board in five: uint32 game, uint8 left, made, goal, lost (the goal
+       can't be reached any more), final count, how many outputs are the network's to say, 2 spare, then the D sums the outputs are taken from. For tools/ending_head.py.
      goals ask MODEL                            for boards on stdin (left, then 20 rows of 3 hex digits), the ten chances
    QUIT=n:PRICE in the environment, for init, training and play: a game may be given up for a new one, and only goal n matters. An output is
    then the chance less PRICE for every piece still played, or 0 if giving up is better. TRACK holds that value instead of the chance.
@@ -247,12 +247,12 @@ static int playGames(int argc,char **argv){
   if(deals)assert(fgets(line,sizeof line,deals)&&strspn(line,"IOJLSZT")>=CAP-3);
   char dealt[CAP+1]={0};float ten[K];int madeTen=-1;Pieces r={mix64(g+0x7e4ull)};Board b={0};float seen[11];for(int i=0;i<11;i++)seen[i]=-1;double exact=-1;int over=0,won=0,made=0;static Record kept[CAP];int records=0;static Hidden sums[CAP];int hiddens=0;float trail[CAP+2];for(int i=0;i<CAP;i++)trail[i]=-1;trail[CAP]=0;
   for(int h=CAP;h>0;h--){
-   int k=want-b.tetrises;float p[K];Hidden *z=hidden&&h%5==g%5?sums+hiddens:0;if(z){*z=(Hidden){.game=g,.left=h,.made=b.tetrises,.goal=want,.over=over};hiddenTo=z->h;}
+   int k=want-b.tetrises;float p[K];Hidden *z=hidden&&h%5==g%5?sums+hiddens:0;if(z){*z=(Hidden){.game=g,.left=h,.made=b.tetrises,.goal=want,.over=over&&!won};hiddenTo=z->h;}
    int most=chances(&b,h,p);hiddenTo=0;if(z&&most){z->open=most;hiddens++;}
    if(boards){Record *z=kept+records++;for(int y=0;y<20;y++){z->rows[y]=0;for(int x=0;x<10;x++)z->rows[y]|=(b.rows[y]>>(9-x)&1)<<x;}z->left=h;z->made=b.tetrises;z->goal=want;z->game=g;}
    if(h==10){memcpy(ten,p,sizeof ten);madeTen=b.tetrises;}
    if(track)trail[CAP-h]=p[k-1];
-   if(over){k=1;while(k<K&&p[k]>=.5f)k++;goto choose;}
+   if(over){k=1;while(!won&&k<K&&p[k]>=.5f)k++;goto choose;}
    if(h%10==0)seen[h/10]=p[k-1];
    if(exact<0&&most<k)exact=p[k-1]; // from here the chance is known
    if(p[k-1]==0){if(!on)break;over=1;made=b.tetrises;k=1;while(k<K&&p[k]>=.5f)k++;}

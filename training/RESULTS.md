@@ -2063,6 +2063,21 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 
 [Every race](results/playouts/races-leaffit-then-playouts.csv.gz)
 
+### The record candidate with its own pruner
+
+**Its own pruner and table win nothing: +0.000 ± 0.012 Tetrises a race, luck out.** The candidate is the network taught by the search's opinion and then by playouts, seed 1. 8,192 paired races on blocks 0–31, the same pieces for both, at equal network evaluations ([plan](PLAN.md#the-record-candidate-with-its-own-pruner-fixed-23-december-1142-utc-before-its-pruner-was-made-and-before-any-race)). I expected +0.02 to +0.05.
+
+| | Price | Tetrises, luck out | Tetrises, plain | NES score, % of max | Topped out | Average luck, points | Network evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Its own pruner and table | .00033 | 24.39 ± 0.01 | 24.36 ± 0.04 | 75.10 | 18.0% | −33 ± 46 | 955 |
+| Tetris-only 1's | .00028 | 24.39 ± 0.01 | 24.40 ± 0.04 | 75.20 | 17.4% | +12 ± 45 | 961 |
+
+- **So the borrowed pruner isn't what stops these networks at +0.09.** By the plan the record attempt uses the borrowed one. Plain, its own is behind by 0.035 ± 0.037.
+- The two halves say the same: 0.000 ± 0.017 on blocks 0–15 and 0.000 ± 0.018 on 16–31. Evaluations are over 128 races on block 60. In a rough timing there, 48 races a side taking turns, its own took about 7 to 8% less time a move.
+- One pruner was made. Turbo8 played blocks 16–31 of the new side.
+
+[Every race](results/playouts/races-candidate-own-pruner.csv.gz) · [pruner quality](results/playouts/candidate-pruner-screen.csv)
+
 [Every fit](results/both-labels.csv) · [every race](results/both-labels-races.csv.gz) · [the networks](models/leaves/) · [test landings](results/both-labels-test.csv.gz), scored by [`playfits.py`](tools/playfits.py)
 
 ## Learning from a cohort

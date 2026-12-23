@@ -710,9 +710,9 @@ The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1
 - **Expected:** +0.02 to +0.05.
 - **The record attempt** isn't part of this. It needs its own plan and the coordinator's yes to unused blocks. Its main result is the paired, luck-out comparison with the current record player, with the unpaired score beside it.
 
-**Done, 13:30 UTC: level,** +0.000 ± 0.012 with the luck out and −0.035 ± 0.037 plain ([results](RESULTS.md#the-record-candidate-with-its-own-pruner)). So the candidate keeps the borrowed pruner and table at .00028, in the record attempt and in the first look below.
+**Done, 13:28 UTC: level,** +0.000 ± 0.012 with the luck out and −0.035 ± 0.037 plain ([results](RESULTS.md#the-record-candidate-with-its-own-pruner)). So the candidate keeps the borrowed pruner and table at .00028, in the record attempt and in the first look below.
 
-## Second record attempt at 340 pieces (proposed 23 December, 13:32 UTC; not started, needs the coordinator's yes)
+## Second record attempt at 340 pieces (fixed 23 December, 13:28 UTC, before any race; approved by the coordinator at 13:28)
 
 | | Candidate | Current record player |
 |---|---|---|
@@ -723,7 +723,7 @@ The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1
 
 - **Races:** all 4,096 of blocks 100–115, once, by the candidate, built as the record player. The other side is the record player's stored races there, which were its confirmation.
 - **Main test:** Tetrises a race, paired, luck out, judged by taught seed 1. It's the new best player if the lead is more than two standard errors. On blocks 0–15 the lead is 0.092 ± 0.018.
-- **Beside it:** the plain difference and the unpaired score, each to about ± 0.05, so a lead this small may not show there, or may even turn round. Also NES score, topping out, average luck, and network evaluations a move.
+- **Beside it:** the plain difference and the unpaired score, each to about ± 0.05, so a lead this small may not show there, or may even turn round. If the paired test passes and the unpaired score turns round, both are said. Also Tetris rate, NES score, topping out, average luck, and network evaluations a move.
 - **Nothing is chosen from these races,** and whatever they show is published.
 
 ## What could get past +0.09? (written 23 December, 11:42 UTC: ideas only, nothing here is approved or running)

@@ -1286,6 +1286,29 @@ At 2,400 positions from 245 races by the record player, its choice was compared 
 
 The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by search, and 150,000 held out, 1.8 GB together. Every decision was read back through the GPU fit's own loader. [What is in them](results/frozen/sets/README.md).
 
+## Looking for a stronger teacher
+
+**The best teachers so far make 22.6 Tetrises without search, 0.22 ± 0.05 more than the pair taught by the 5x networks. The gain comes from the normal-sized networks trained for Tetrises only, not from more training at the 5x size.** Averages of networks, 340 pieces, no search, 8,192 races each on blocks 0–31, which have been used heavily for development:
+
+| Average of | Tetrises | Over the taught pair | Topped out |
+|---|---:|---:|---:|
+| Taught pair (the bar) | 22.38 ± 0.04 | | |
+| 5x pair, at the start | 22.09 ± 0.04 | | |
+| 5x pair + 2,500 updates for Tetrises only | 22.25 ± 0.04 | −0.13 ± 0.05 | 16.9% |
+| 5x pair + 5,000 updates for Tetrises only | 22.29 ± 0.04 | −0.08 ± 0.05 | 17.3% |
+| Tetris-only pair, normal size | 22.58 ± 0.04 | +0.20 ± 0.05 | 18.5% |
+| Taught pair + Tetris-only pair | 22.60 ± 0.04 | +0.22 ± 0.05 | 15.5% |
+| Tetris-only pair + 5x pair at 5,000 | 22.61 ± 0.04 | +0.23 ± 0.05 | 15.2% |
+| All six | 22.59 ± 0.04 | +0.21 ± 0.05 | 14.5% |
+
+- **The continued 5x pair adds nothing measurable:** +0.03 ± 0.05 to the Tetris-only pair, and −0.01 ± 0.05 to the four normal-sized networks.
+- **Its own gain was slowing.** It made +0.15 ± 0.05 in the first 2,500 updates and +0.05 ± 0.05 in the next 2,500, at a constant rate of .0001. The 5x networks were continued from 26,400 and 26,800 updates.
+- **Topping out rises early, then stays level.** One 5x network went from 11% to 19% within 1,400 updates of Tetris-only play. Averaging it with others brings it down.
+- **Fitting a 5x network to the taught pair for 5,000 steps gained nothing:** −0.01 ± 0.05 alone, and −0.07 ± 0.05 against the 5x pair when averaged with the other seed.
+- Whether a better teacher makes a better student isn't tested here.
+
+[Every race](results/taught/stronger-teacher.csv.gz) · the Tetris-only networks are `models/taught/tetris-only-{1,2}-24000-avg3000.bin`; the other pairs are described in [Taught by the two 5x networks](#taught-by-the-two-5x-networks).
+
 ## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.

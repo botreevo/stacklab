@@ -4,9 +4,13 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 ## Best player at 340 pieces, confirmed
 
-**The best player scores 74.96 ± 0.13% of the maximum (30,584 ± 53 points), with a Tetris rate of 73.7%.** It's a normal-sized network [taught by the two 5x networks and then improved by self-play](#taught-by-the-two-5x-networks), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), with adaptive search up to three pieces ahead at price .00115. That is 0.60 ± 0.15 points of max above the previous best on the same races, in about the same time per move (1.03 ± 0.02 times). Confirmed on 22 December at 21:40 UTC. Results below written before then mean the previous best when they say "best player" or "record player".
+**The best player makes 24.25 ± 0.05 Tetrises a race, of at most 34, with a Tetris rate of 76.1%.** That's 0.228 ± 0.057 more than the previous best on the same 4,096 races, in the same time per move (0.999 ± 0.017 times). With the luck of the pieces taken out, the lead is 0.322 ± 0.018. It's the [Tetris-trained network](#training-for-tetrises-against-training-for-nes-score) [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin) with [a search fitted to it](#better-search-with-the-same-network), up to three pieces ahead at price .0002. [The confirmation](#a-new-record-in-tetrises). Confirmed on 23 December at 05:34 UTC, on blocks 100–115, played once. **By NES score it ties the previous best,** at 74.84 ± 0.15% of the maximum (30,537 ± 60). It tops out in 15.4% of races against 3.4%, mostly in the last 20 pieces.
 
-The previous best scores 74.36 ± 0.13% (30,338 ± 55 points), with a Tetris rate of 73.2%. It's a [from-scratch network kept as a running average](#averaged-from-scratch-networks-with-search), with the same search at price .001, in about 1.8 ms a move. That is 0.53 ± 0.16 points of max above the student with the same search (73.83%), in the same time.
+Results below written before then mean an earlier best when they say "best player" or "record player". The number of Tetrises has been the score since 22 December, and the rest of this section is in NES score.
+
+**The previous best scores 74.96 ± 0.13% of the maximum (30,584 ± 53 points), with a Tetris rate of 73.7%.** It's a normal-sized network [taught by the two 5x networks and then improved by self-play](#taught-by-the-two-5x-networks), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), with adaptive search up to three pieces ahead at price .00115. That is 0.60 ± 0.15 points of max above the previous best on the same races, in about the same time per move (1.03 ± 0.02 times). Confirmed on 22 December at 21:40 UTC.
+
+The one before that scores 74.36 ± 0.13% (30,338 ± 55 points), with a Tetris rate of 73.2%. It's a [from-scratch network kept as a running average](#averaged-from-scratch-networks-with-search), with the same search at price .001, in about 1.8 ms a move. That is 0.53 ± 0.16 points of max above the student with the same search (73.83%), in the same time.
 
 The row-and-column student averages **30,121 ± 52** points that way, or **29,836 ± 59** in about 0.5 ms looking two ahead. The [confirmed from-scratch network with a decayed finish](#the-first-confirmed-from-scratch-player) averages **30,049 ± 54**, 72 ± 62 below the student.
 
@@ -25,6 +29,7 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 72.6% | 4.8% | 1,720 * |
 | averaged from-scratch | adaptive, price 0.001, up to three ahead | 30,338 ± 55 | +3,288 ± 76 | 23.80 | 73.2% | 4.3% | 1,710 † |
 | taught by the 5x pair, seed 1 | adaptive, price 0.00115, up to three ahead | 30,584 ± 53 | +3,535 ± 74 | 24.03 | 73.7% | 3.4% | about 1,760 ‡ |
+| **Tetris-trained, seed 1** | its own pruner and table, price 0.0002, up to three ahead | 30,537 ± 60 | +3,487 | **24.25** | 76.1% | 15.4% | the same as the row above |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
 - **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, for about 6% more time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
@@ -3868,6 +3873,34 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 - **B tops out three times as often,** but mostly in the last 20 pieces, where it gambles for one more Tetris.
 - Average luck: −94 ± 83, −10 ± 80 and −38 ± 86 points.
 - [Every race](results/which-network/races.csv.gz), [timing](results/which-network/timing.csv).
+
+### A new record in Tetrises
+
+**The confirmation passed: +0.228 ± 0.057 Tetrises a race over the previous best, four standard errors.** [The plan](PLAN.md#record-attempt-at-340-pieces-fixed-23-december-0458-utc-before-any-race-approved-by-the-coordinator-at-0459) was fixed and approved before any race. Blocks 100–115, 4,096 races each, played once.
+
+| | Previous best | New best | Difference, plain | Luck out, judge taught 1 | judge taught 2 |
+|---|---:|---:|---:|---:|---:|
+| Tetrises a race | 24.03 ± 0.05 | **24.25 ± 0.05** | **+0.228 ± 0.057** | +0.322 ± 0.018 | +0.332 ± 0.018 |
+| NES score, % of max | 74.96 ± 0.13 | 74.84 ± 0.15 | −0.12 ± 0.16 | +0.14 ± 0.05 | +0.17 ± 0.05 |
+| Topped out | 3.4% | 15.4% | | | |
+| with 20+ pieces left | 1.5% | 2.9% | | | |
+
+- **The luck behaved.** Average luck is +68 ± 57 points for the previous best and −56 ± 65 for the new one. The previous best had slightly better luck, so the plain lead is the smaller one.
+- **The replay is exact.** The previous best scored the same as its stored race in all 4,096.
+- **The lead matches development:** +0.319 ± 0.026 on blocks 24–31, luck out.
+- About half comes from the better search and half from training for Tetrises.
+- [Every race](results/confirmation-340-tetris.csv).
+
+### How much is left in the search?
+
+**Not much: three times the time buys about 0.12 Tetrises.** The new best with far more search, blocks 16–19, 1,024 races, against itself at .0002, luck out:
+
+| Search | Positions valued | Tetrises | Plain |
+|---|---:|---:|---:|
+| .00005 | 1.8 times | +0.040 ± 0.022 | +0.020 ± 0.072 |
+| .00005, pruning to 95% | 3.8 times, about 3.1 times the time | +0.115 ± 0.032 | +0.017 ± 0.107 |
+
+So a better way of spending the same time can win at most about 0.1 while it looks at most three ahead. My guess is half that. [Perfect choices over the next 10 pieces](#how-much-is-left-to-gain-at-340-pieces) were put at about 0.65, so most of the loss is in what the network thinks of the boards at the end of the look. [Every race](results/which-network/ceiling.csv).
 
 ### Training for Tetrises against training for NES score
 

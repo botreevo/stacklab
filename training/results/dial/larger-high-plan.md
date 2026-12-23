@@ -146,9 +146,9 @@ Lives, without search:
 
 The two seeds are level within the errors on everything measured. At 60% they have 38 deaths in 40 million pieces between them, about 63,000 ± 10,000 Tetrises a life. ([Rate table](rate-table-larger-high-2.csv); training logs of the [first](log-larger-high-dial-2-stage1.csv) and [second](log-larger-high-dial-2-stage2.csv) half.)
 
-## Longer training doesn't help (23:59 UTC)
+## Longer training doesn't help (23:56 UTC)
 
-**11,700 more updates, half as many again, didn't make either dial live longer.** Averaged over the two Tetris rates, seed 1 lives 0.96 times as long as before (95% 0.89–1.04) and seed 2 0.99 times (0.91–1.08). The [plan](../../PLAN.md#longer-training-for-the-larger-high-rate-dials-fixed-23-december-2033-utc-before-any-of-its-training-or-replays) was to stop here if neither gained, so the longer leg and the 10,000-piece races weren't run.
+**11,700 more updates, half as many again, didn't make either dial live longer.** Averaged over the two Tetris rates, seed 1 lives 0.96 times as long as before (95% 0.88–1.03) and seed 2 0.99 times (0.91–1.08). The [plan](../../PLAN.md#longer-training-for-the-larger-high-rate-dials-fixed-23-december-2033-utc-before-any-of-its-training-or-replays) was to stop here if neither gained, so the longer leg and the 10,000-piece races weren't run.
 
 No search, by replay, two replay seeds together ([all 16](longer-high-lives.csv)). The last three columns are moved to exactly 54% or 60%, along each network's own line between its two points:
 

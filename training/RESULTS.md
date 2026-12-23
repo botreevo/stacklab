@@ -676,7 +676,7 @@ The win shares have luck out too.
 
 ### Playing to win with the new best network
 
-**It holds for the new best network too: aiming to win beats that player itself 52 to 48, in the same time per move. And its correction needn't be trained again for each new network.** The network is `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. The rival is the same network, pruner and table aiming for Tetrises at price .00028, the best player at 340 pieces. [The plan](PLAN.md#playing-to-win-with-the-new-best-network-fixed-23-december-1405-utc-before-its-correction-was-trained-and-before-any-of-these-starts) was fixed first. 2,000 new uneven starts, played once from both sides, price .0028 to aim to win:
+**It holds for the new best network too: aiming to win beats that player itself 52 to 48, in the same time per move. With search, on uneven starts, the correction trained for the network before does as well.** The network is `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. The rival is the same network, pruner and table aiming for Tetrises at price .00028, the best player at 340 pieces. [The plan](PLAN.md#playing-to-win-with-the-new-best-network-fixed-23-december-1405-utc-before-its-correction-was-trained-and-before-any-of-these-starts) was fixed first. 2,000 new uneven starts, played once from both sides, price .0028 to aim to win:
 
 | correction (C) trained on games of | games won, luck out (fixed as the measure) | games won, plain | ms a move, against its rival's | Tetrises, against its rival's |
 |---|---:|---:|---:|---:|
@@ -684,11 +684,12 @@ The win shares have luck out too.
 | the network before it (beside the test, deciding nothing) | 52.8 ± 0.5% | 52.9 ± 0.5% | 2.63 v 2.62 | 11.41 v 11.79 |
 
 - **The new correction is no better than the old one:** 0.7 ± 0.5 points behind it on the same starts, luck out, and 0.9 ± 0.6 plain. That's too little to call it worse. The old one also gained 1.7 ± 0.7 on 1,000 development starts against this rival.
-- **So use `models/win/goal-tetris-65.bin`** with a new network until something shows otherwise. That saves an hour and a quarter of the script below. It has now been carried over to one new network, which grew from the one it was trained for, so a network from elsewhere may still need its own.
+- **But the old correction doesn't carry over without search.** From empty boards, 6,000 games each on the same pieces against the same network aiming for Tetrises, neither searching: the new correction wins 52.5 ± 0.6% and the old one 48.7 ± 0.6%, worse than not aiming to win at all. The new one is 3.8 ± 0.8 points better. (Checked after the test, 16:16 UTC, plain shares. [Every game](results/win/playing-to-win-corrections-no-search.csv.gz).)
+- **So train a correction for each new network,** an hour and a quarter of the script below, unless it's only for play with search from uneven starts. Search may hide a poor correction, or empty boards may show it up. The [first handicap round](PLAN.md#handicapped-games-first-round-fixed-23-december-1620-utc-before-any-scored-game) has both corrections on empty boards with search.
 - **Not tested here:** empty boards. The gain there was +3.0 ± 0.6 [with the player before](#aiming-to-win-with-the-newest-best-players-search).
 - [Every game](results/win/playing-to-win-new-best-network.csv.gz). The new correction is `models/win/goal-tetris-leaffit-65.bin`.
 
-**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is, and [the correction probably can too](#playing-to-win-with-the-new-best-network).
+**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction should be trained](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive
 

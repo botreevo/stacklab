@@ -179,7 +179,14 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 
 **Done: it doesn't pass,** −10.4 ± 1.7% ([results](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later)).
 
-**An exploratory race, decided after the test failed** and approved by the coordinator (fixed 23 December, 05:58 UTC, before any race). Does this error measure turn into Tetrises at all? The network tested, `models/playouts/tetris-only-1-searchfit.bin`, against Tetris-only 1. 340 pieces, blocks 0–15, 4,096 races each, once. Both use the record's search: Tetris-only 1's own pruner and table, price .0002, up to three ahead, `-DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1`. Paired Tetrises with the luck out, judged by taught seed 1; the plain difference beside it. **If it leads by at least 0.04 and by more than two standard errors, four times the labels are made and trained through the search. Otherwise the idea is closed.**
+**An exploratory race, decided after the test failed** and approved by the coordinator (fixed 23 December, 05:53 UTC, before any race). Does this error measure turn into Tetrises at all? The network tested, `models/playouts/tetris-only-1-searchfit.bin`, against Tetris-only 1. 340 pieces, blocks 0–15, 4,096 races each, once. Both use the record's search: Tetris-only 1's own pruner and table, price .0002, up to three ahead, `-DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1`. Paired Tetrises with the luck out, judged by taught seed 1; the plain difference beside it. **If it leads by at least 0.04 and by more than two standard errors, four times the labels are made and trained through the search. Otherwise the idea is closed.**
+
+**Done: it leads by 0.090 ± 0.018** (+0.076 ± 0.055 plain), so it goes on ([results](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later)).
+
+**Four times the labels** (fixed 23 December, 06:25 UTC, before any new label is used). The same labels from the same network, to about 440,000 positions. The same fit through the search (rate .0003, `HOLD=.03 LEVEL=.1 FREE=1 MARK=10`), for 12,000 steps in place of 3,000, with two seeds. No other setting is tried.
+- **Test:** the error variance on 3,000 or more new test positions, seeds 40001 on, for each seed. Expected about 15%.
+- **Races:** both seeds, whatever the test says, 4,096 each on blocks 0–15 against Tetris-only 1's races above, with the record's search. Each is raced at the price that gives it Tetris-only 1's network evaluations a move, within 3%, set on block 60 without looking at scores (changed at 06:25 UTC from clock times, at the coordinator's request). The fit is also scored on the validation races at two and three times the labels, with the steps in proportion, to stop early if it flattens. Luck out by taught seed 1, plain beside it.
+- **Main result:** the mean of the two seeds' leads. It's worth a second round, labels from the new network's own play, if that is more than the 0.09 of the first fit. The better seed isn't picked for a record on these races alone.
 
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 
@@ -337,6 +344,7 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Judge, through the search:** [`tools/playfit.py`](tools/playfit.py), the error variance of the search's gaps against 64 playouts of 10 pieces. **The final test is once, on `te.txt`,** which Turbo3 has used once and nothing here was chosen on.
 - **The ceiling, measured first on `v.txt`:** with every label learned perfectly the error variance falls by 51 ± 5% (53 ± 5% with three replies), and the changed choices are worth +2.5 ± 0.6 points a position.
 - **The pass mark is set after Turbo3's network is raced, and before any bulk label.** 15% stands if that race shows a gain. If it shows nothing clear, nothing is labelled until the coordinator decides, because the measure is in doubt.
+- **The mark is 15%, set at 06:21 UTC before any bulk label.** Turbo3's network, with a 10% cut, leads by 0.090 ± 0.018 Tetrises with search, luck out, so the measure does turn into Tetrises. The fall must also be more than two standard errors above 0, and the changed choices mustn't lose.
 - **If it passes,** two fits with other seeds are raced with search against the network itself, luck out.
 
 ## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:19 UTC, before any scored race)
@@ -349,3 +357,12 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Races:** blocks 0–3 first, 1,024 for each seed. A seed more than 2 standard errors behind in Tetrises, paired and luck out, stops there. One that isn't goes on to blocks 4–15, and its result is all 4,096.
 - **Luck** is judged by taught seed 1 without search, as for the other side. A seed leads if it's more than 2 standard errors ahead with luck out over all 4,096. Two seeds are two chances, so a lead of under 2.5 is called weak.
 - No partial results are read.
+
+## What the best player loses in the last 30 pieces (fixed 23 December, 06:26 UTC, before any position was played)
+
+How many Tetrises does the [confirmed player](#record-attempt-at-340-pieces-fixed-23-december-0458-utc-before-any-race-approved-by-the-coordinator-at-0459) give up at the end of a 340-piece race, and is it its values or its search? [An earlier study](RESULTS.md#how-much-is-left-to-gain-at-340-pieces) put perfect choices over the last 60 pieces at 0.47% of the maximum, about 0.16 Tetrises, for an older player counted in NES score.
+
+1. **Measure** with [`src/headroom.c`](src/headroom.c), built for Tetrises only. Positions come from the last 30 pieces of the player's own races, on seeds that aren't race blocks. Its choice and up to three rivals within 75 points (0.06 Tetrises) are each played on to the end of the race, 256 times, with the same pieces and the luck out, by its own network with the same search at a price of .002. Adding up the moves gives the gain from the last 5, 10, 15, 20 and 30 pieces: measured by choosing on 7/8 of the playouts and scoring on the rest, and estimated for perfect choices.
+2. **Values or search?** At the same positions, the choice at a price of .00001 with 95% pruning is scored by the same playouts. What that wins is search. The rest is the values.
+3. **Rule: go on only if the last 30 pieces hold at least 0.05 Tetrises a race,** by the estimate for perfect choices. If the measured gain is under 0.05 while the estimate is over, both are said.
+4. **Then two fixes, raced apart** on blocks 16–31 with the luck out, at equal time over the race: values corrected for the last pieces, and a lower search price near the end paid for by a higher one before it.

@@ -103,6 +103,9 @@ static void adjust(void){
 static void begin(const char *from){
  const char *model=strrchr(from,':');
  if(model){
+#if TOLD
+  readNet(model+1,&s.net); // from before TOLD's inputs, if need be
+#else
   FILE *f=fopen(model+1,"rb");assert(f);
 #if SPATIAL && INPUTS>16
   // A network from before the clock's inputs: they begin at nothing.
@@ -112,6 +115,7 @@ static void begin(const char *from){
 #endif
   assert(fread(&s.net,sizeof(Net),1,f)==1);
   assert(fgetc(f)==EOF);fclose(f);
+#endif
  }
  if(!strncmp(from,"survivor:",9)){
   float bias=START;
@@ -175,6 +179,9 @@ int main(int argc,char **argv){
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);
+#if NES
+ if(getenv("TRACE")){fprintf(stderr,"TRACE deals evenly\n");return 2;}
+#endif
  if(getenv("TILT")){fprintf(stderr,"selfprice does not deal by TILT: use both.c run\n");return 2;}
  init(seed);openBank(seed);assert(!bankStreams||(bankOwn&&!trace&&!risky)); // live.c's bank: BANK_FROM=own only
  chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];

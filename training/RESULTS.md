@@ -1609,7 +1609,7 @@ If that goes on, 15% on the test needs about four times the labels, so about thr
 - **Choosing the fit.** 25 fits were tried on validation. The one tested was tied for best there (11.3%, against 11.4%) and moved other values less. Validation flattered it only a little.
 - **The choices can't settle it.** 6.6% changed, worth +0.16 ± 0.22 points a position. That doesn't lose, which the plan asked, but it doesn't show a gain either. The race below does.
 
-**An exploratory race, decided after the test failed: the new network makes 0.090 ± 0.018 more Tetrises a race with luck out,** 0.076 ± 0.055 plain. So the error measure does turn into Tetrises, at roughly the rate guessed (about 0.07 for 10%). 4,096 paired races on blocks 0–15, both players with the record's search at price .0002. The bar for going on, set before the race, was 0.04 and two standard errors.
+**An exploratory race, decided after the test failed: the new network makes 0.090 ± 0.018 more Tetrises a race with luck out,** 0.076 ± 0.055 plain. So the error measure does turn into Tetrises, at least at the rate guessed (about 0.07 for 10%, or 0.04 by the [corrected study](#how-much-is-left-to-gain-at-340-pieces)). 4,096 paired races on blocks 0–15, both players with the record's search at price .0002. The bar for going on, set before the race, was 0.04 and two standard errors.
 
 | | Tetrises, luck out | Tetrises, plain | NES score, % of max | Topped out | Average luck, points |
 |---|---:|---:|---:|---:|---:|

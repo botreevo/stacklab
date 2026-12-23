@@ -1,0 +1,5 @@
+target,flags,cpu_seconds_for_40_updates_run1,run2,seconds_an_update,times_ordinary
+one ahead (ordinary),,16.3,15.2,0.39,1
+two ahead,LOOK=3 LOOKMASS=.9,35.2,39.6,0.94,2.4
+three ahead,LOOK=3 LOOKMASS=.9 LOOKDEEPER=1,171.2,171.3,4.28,10.9
+three ahead cheaper,LOOK=2 LOOKMASS=.8 LOOKDEEPER=1,121.3,,3.03,7.7

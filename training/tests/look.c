@@ -1,13 +1,13 @@
 // LOOK: with no pruning and every landing searched, a target is the plain two-piece backup worked out from move() alone,
 // boards move to the landing the search picks, and the traces carry the searched corrections. Run with LOOK=99,
-// LOOKGAP=1e9, LOOKMASS=2, so that the pruner decides nothing.
+// LOOKGAP=1e9, LOOKMASS=2, so that the pruner decides nothing. LOOKDEEPER=1 values the greedy reply by its own greedy replies.
 // It starts from a trained network because hopeless boards can tie exactly with topping out, and either may be picked.
 #define main trainer
 #include "zen.c"
 #undef main
-static float reply(Board b,int n){ // mean over the next piece of the greedy reply, valued
+static float reply(Board b,int n,int deeper){ // mean over the next piece of the greedy reply, valued
  if(b.finished||!n)return 0;
- float sum=0;for(int q=0;q<7;q++){Board a=move(b,q,n-1);sum+=a.score-b.score+(a.finished?0:forecast(a,n-1,NULL));}return sum/7;
+ float sum=0;for(int q=0;q<7;q++){Board a=move(b,q,n-1);sum+=a.score-b.score+(a.finished?0:deeper?reply(a,n-1,deeper-1):forecast(a,n-1,NULL));}return sum/7;
 }
 int main(){
  init(714);assert(prunerLoad("models/pruner/five-642556484-8200-medium.net"));int moved=0,checked=0;
@@ -24,7 +24,7 @@ int main(){
    float sum=0;Board chosen={0};
    for(int q=0;q<7;q++){
     Board a[MAXC];int m=choices(&b,q,a);float top=-INFINITY;int at=-1;
-    for(int k=0;k<m;k++){float v=a[k].score-b.score+reply(a[k],b.horizon-1);if(v>top){top=v;at=k;}}
+    for(int k=0;k<m;k++){float v=a[k].score-b.score+reply(a[k],b.horizon-1,LOOKDEEPER);if(v>top){top=v;at=k;}}
     if(at>=0)sum+=top;
     if(q==piece){if(at>=0)chosen=a[at];else chosen.finished=1;}
    }

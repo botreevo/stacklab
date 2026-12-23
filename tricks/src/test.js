@@ -1,0 +1,64 @@
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants]. Needs Playwright.
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
+(async()=>{
+ const server=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=path.join(site,u.endsWith('/')?u+'index.html':u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]});r.end(fs.readFileSync(f))}).listen(0);
+ const root=`http://localhost:${server.address().port}/`,b=await chromium.launch();
+ const open=async(o,q='')=>{const c=await b.newContext(o),p=await c.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&p.errors.push(m.text()));p.on('request',r=>{if(!r.url().startsWith(root))p.errors.push('request '+r.url())});await p.goto(root+'tricks/'+q);await p.evaluate(()=>document.fonts.ready);return p};
+ const shot=(p,n)=>p.screenshot({path:`${out}/tricks-${n}.png`}),near=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ // A plain player: keeps the last column open for long pieces while the stack is low, and otherwise avoids holes and height.
+ const choose=p=>p.evaluate(()=>{let best=-1,most=-Infinity;ps.forEach((m,k)=>{const r=Rules.after(game.board,game.piece,m),h=[];let holes=0,rough=0,wells=0;
+  for(let j=0;j<10;j++){let t=0;for(let i=0;i<20;i++){if(r.board[i*10+j]){if(!t)t=20-i}else if(t)holes++}h.push(t)}
+  for(let j=0;j<8;j++)rough+=Math.abs(h[j]-h[j+1]);for(let j=0;j<9;j++){const d=Math.min(j?h[j-1]:99,j<8?h[j+1]:99)-h[j];if(d>2)wells+=d-2}
+  const top=Math.max(...h),high=top>9,v=(r.full.length===4?400:(high?20:-25)*r.full.length)-60*holes-4*rough-15*wells-(high?15*(top-9):0)-(h[9]?high?10:70:0)-(r.topped?1e6:0)-h.reduce((a,x)=>a+x,0)*.5;if(v>most){most=v;best=k}});
+  return{k:best,turn:ps[best].turn,point:targets[best],centre:centres[best]}});
+ const box=async p=>{const r=await p.locator('#board').boundingBox();return{...r,cell:r.width/10}};
+ // Fingers, through the browser's own input, so the page sees what a phone would send.
+ const finger=async p=>{const c=await p.context().newCDPSession(p),send=(type,pts)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y])=>({x,y}))});return{down:(x,y)=>send('touchStart',[[x,y]]),move:(x,y)=>send('touchMove',[[x,y]]),up:()=>send('touchEnd',[])}};
+ const tap=async(p,f)=>{const r=await box(p),n=await p.evaluate(()=>game.placed);await f.down(r.x+r.width*.3,r.y+r.height*.4);await f.up();assert.equal(await p.evaluate(()=>game.placed),n+1,'a tap places one piece')};
+ // Drags as a person does: looks at where the aim is, moves the finger, looks again, until the wanted placement shows.
+ async function dragTo(p,f,want){
+  const r=await box(p);let x=r.x+r.width/2,y=r.y+r.height/2;await f.down(x,y);await p.waitForTimeout(170);
+  for(let n=0;n<60;n++){await near(p);const s=await p.evaluate(()=>({i:aimI,j:aimJ,k:hovered()})),di=want.point[0]-s.i,dj=want.point[1]-s.j;if(s.k===want.k&&Math.hypot(di,dj)<.35)break;
+   const d=Math.hypot(di,dj),go=Math.min(d,2.5);x+=dj/d*go*r.cell;y+=di/d*go*r.cell;x=Math.min(r.x+r.width+20,Math.max(2,x));await f.move(x,y);}
+  await f.up();return p.evaluate(()=>hovered())}
+ async function phone(o,name,q,seed){
+  const p=await open({...o,isMobile:true,hasTouch:true},q+'seed='+seed),f=await finger(p);
+  const fit=await p.evaluate(()=>({side:document.documentElement.scrollWidth<=innerWidth,buttons:document.getElementById('rotate').getBoundingClientRect().bottom<=innerHeight}));assert(fit.side&&fit.buttons,JSON.stringify(fit));
+  assert(await p.isVisible('#hint'));await shot(p,name+'-start');
+  let hit=0,turned=0,shots={};
+  while(!await p.evaluate(()=>game.over)){
+   const want=await choose(p),k=await dragTo(p,f,want);
+   if(k===want.k)hit++;else{ // turn it instead, as a person would when the aim keeps giving another turn
+    for(let n=0;n<4&&await p.evaluate(()=>ps[hovered()].turn)!==want.turn;n++){await p.tap('#rotate');await near(p)}
+    want.point=want.centre;turned++;await dragTo(p,f,want)}
+   await near(p);
+   const placed=await p.evaluate(()=>game.placed);if([40,95,99].includes(placed)&&!shots[placed]){shots[placed]=1;await shot(p,`${name}-${placed}`)}
+   const before=await p.evaluate(()=>({t:game.tricks,h:hovered(),m:ps[hovered()]}));await tap(p,f);
+   assert.deepEqual(await p.evaluate(()=>game.moves[game.moves.length-1]),[before.m.turn,before.m.row,before.m.col],'the piece goes where the ghost was');
+   if(!shots.trick&&await p.evaluate(()=>game.tricks)>before.t){shots.trick=1;await near(p);await shot(p,name+'-trick')}
+   if(placed===30){const s=await p.evaluate(()=>[game.board.join(''),game.piece,game.placed]);await p.reload();assert.deepEqual(await p.evaluate(()=>[game.board.join(''),game.piece,game.placed]),s,'a reload carries on')}}
+  const e=await p.evaluate(()=>({placed:game.placed,tricks:game.tricks,longs:game.longs,ts:game.ts,topped:game.topped,best:read().best,text:document.getElementById('end').innerText}));
+  await p.waitForTimeout(800);await shot(p,name+'-end');console.log(name,'aimed straight',hit,'turned',turned,JSON.stringify(e));
+  assert(e.longs>=(e.topped?0:name==='small'?3:10)&&(e.topped||e.ts%2===0));assert(Object.keys(e.best).length===1);
+  await p.tap('#same');assert.equal(await p.evaluate(()=>game.seed),seed);await p.tap('#restart');assert.equal(await p.evaluate(()=>game.placed),0);assert(!p.url().includes('seed'));assert.deepEqual(p.errors,[]);return e}
+ const parts={
+  phone:async()=>{const e=await phone({viewport:{width:390,height:664}},'phone','?',111);assert.equal(e.placed,100);assert(e.tricks>=5)},
+  small:async()=>{await phone({viewport:{width:320,height:568}},'small','?pieces=30&',13)},
+  desktop:async()=>{
+   const p=await open({viewport:{width:1280,height:800},colorScheme:'dark'},'?seed=13');const r=await box(p),to=([i,j])=>[r.x+j*r.cell,r.y+(i-4)*r.cell];let wheels=0;
+   while(!await p.evaluate(()=>game.over)){const want=await choose(p);await p.mouse.move(...to(want.point));
+    if(await p.evaluate(()=>hovered())!==want.k){await p.mouse.move(...to(want.centre));for(let n=0;n<4&&await p.evaluate(()=>ps[hovered()].turn)!==want.turn;n++){if(n%2)await p.keyboard.press('Shift');else await p.mouse.wheel(0,100);await near(p);wheels++}}
+    assert.equal(await p.evaluate(()=>hovered()),want.k,'the mouse reaches it');await near(p);const n=await p.evaluate(()=>game.placed);if([50,99].includes(n))await shot(p,'desktop-'+n);await p.mouse.down();await p.mouse.up();assert.equal(await p.evaluate(()=>game.placed),n+1)}
+   await p.waitForTimeout(800);await shot(p,'desktop-end');console.log('desktop turned',wheels,await p.evaluate(()=>JSON.stringify({placed:game.placed,tricks:game.tricks,longs:game.longs,ts:game.ts,topped:game.topped})));
+   await p.click('#again');assert.equal(await p.evaluate(()=>game.placed),0);assert.deepEqual(p.errors,[])},
+  myth:async()=>{for(const[name,o]of[['phone',{viewport:{width:390,height:664},isMobile:true,hasTouch:true}],['desktop',{viewport:{width:1280,height:800}}]]){
+   const p=await open(o,'?demo=myth');await shot(p,`myth-${name}-before`);const want=await p.evaluate(()=>{const k=ps.findIndex(m=>Rules.after(game.board,game.piece,m).full.length===4);return{k,point:targets[k]}});
+   if(o.hasTouch){const f=await finger(p);assert.equal(await dragTo(p,f,want),want.k);await tap(p,f)}else{const r=await box(p);await p.mouse.click(r.x+want.point[1]*r.cell,r.y+(want.point[0]-4)*r.cell)}
+   assert(await p.isVisible('#myth'));await p.waitForTimeout(3000);await shot(p,`myth-${name}`);await p.click('#mythOn');assert(await p.isHidden('#myth'));await shot(p,`myth-${name}-end`);
+   assert.equal(await p.evaluate(()=>localStorage.getItem(key)&&read().best),o.hasTouch?undefined:null);await p.click('#again');await p.waitForURL(u=>!u.search);assert.equal(await p.evaluate(()=>game.placed),0);assert.deepEqual(p.errors,[])}},
+  variants:async()=>{const p=await open({viewport:{width:900,height:700}},'?pieces=20&last=off&guarantees=off&seed=3');assert.deepEqual(await p.evaluate(()=>settings),{pieces:20,last:false,guarantees:false});await shot(p,'variant');
+   const first=await p.evaluate(()=>game.piece);await p.goto(root+'tricks/?pieces=20&last=off&guarantees=off&seed=3');assert.equal(await p.evaluate(()=>game.piece),first);
+   await p.goto(root);await shot(p,'index');assert.deepEqual(p.errors,[])}};
+ for(const k in parts)if(!process.argv[3]||process.argv[3]===k){await parts[k]();console.log(k,'ok')}
+ await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});

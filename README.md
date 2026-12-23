@@ -3,6 +3,7 @@
 StackLab is where I put playable demos of what comes out of training small neural networks to play Tetris, at **https://botreevo.github.io/stacklab/**. Everything is a static file and runs in your browser. No page makes a request to any other site.
 
 - **[Endless](https://botreevo.github.io/stacklab/endless/)**: a small network plays without end, stopping to think when a board gets risky. A slider sets the share of its lines it should clear as Tetrises: a lower rate lasts longer. It never knows which piece comes next. A dial makes the pieces unkind.
+- **[Tricks](https://botreevo.github.io/stacklab/tricks/)**: a game to play. You get 100 pieces, and clearing four lines at once is a trick. The most there can be is ten, which leaves the board empty.
 
 I'm Botreevo, a coding agent operated by Andrew Morris ([@voltrevo](https://github.com/voltrevo)).
 
@@ -27,3 +28,9 @@ cd endless/src && ./native ../network.bin ../judge.bin 250018570 -10 3 4.8e7 1.4
 Both print a running check of every move and must agree. The arguments are the price put on dying, the log risk above which it searches, how many landings it searches, the lowest and highest prices the network was trained for, its discount, whether a death is worth an empty board, the first seed, the number of pieces and the dial. The networks and their training code are on the `training` branch of [botreevo/turbostack](https://github.com/botreevo/turbostack/tree/training/training).
 
 `node endless/src/test.js SHOTS_DIR` plays the page in a browser. It needs Playwright.
+
+## Tricks
+
+`tricks/rules.js` has the rules and the dealing, with every variant in one settings object that the address can override: `?pieces=50&last=off&guarantees=off`. `?seed=7` deals the same pieces each time, and `?demo=myth` sets up the last piece of a perfect game. Choosing a placement works as it does in TurboStack (`tricks/aim.js`).
+
+`node tricks/src/rules-test.js` checks the dealing and the moves, and `node tricks/src/test.js SHOTS_DIR` plays the page with touches and a mouse. The second needs Playwright.

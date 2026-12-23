@@ -644,7 +644,7 @@ Asked by the coordinator. The [finished pair](RESULTS.md#a-player-for-n-or-more-
 
 Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the network from step 1, weakened by skill, whose chances assume that the rest of the game is played at the same skill. Step 1 is finished, and training proper starts when Andrew has agreed the design.
 
-**Provisional runs, started 16:16 UTC, 23 December.** Andrew hasn't agreed this design yet. Two choices below are mine and open: what a landing is worth, and what the player does once its goal is made or lost. The three runs assume both as written, to save the wait. They aren't step 2, and steps 3 and 4 don't use them, until Andrew agrees. If Andrew chooses differently they're stopped and training starts again. They also stop if Turbo12's comparison of the choices, which needs no training, shows that this worth makes strange weak players.
+**Provisional runs, started 16:16 UTC, 23 December.** Andrew hasn't agreed this design yet. Two choices below are mine and open: what a landing is worth, and what the player does once its goal is made or lost. The three runs assume both as written, to save the wait. **From 18:50 UTC** the .25 run is stopped at 13,040 updates, and a run of choice (d) below takes its place (`-DJUDGE=1`): landings judged by step 1's network, errors counted evenly, the same start, seed and rates. The other two are choice (a) and go on. The coordinator has put (a) or (d) to Andrew; (b) and (c) are out. They aren't step 2, and steps 3 and 4 don't use them, until Andrew agrees. If Andrew chooses differently they're stopped and training starts again. They also stop if Turbo12's comparison of the choices, which needs no training, shows that this worth makes strange weak players.
 
 **In:** the board, the pieces to come, and the skill. **Out:** for each number of Tetrises still wanted, 1 to 10, the chance of making at least 1, 2, ... 10 more. That's 100 numbers, and the chance of each final count is the differences between them. The goal isn't an input: each goal has its own ten outputs, as in step 1, so one look at a board answers for every goal.
 
@@ -686,7 +686,7 @@ The first two would make one person's skill mean different things for different 
    - (d) Judge landings by step 1's chances, and let only the stated chances assume weak play. About half the gap goes. New training, about 8 hours.
 5. **Skill 0 is even odds,** by comparing with landings dealt evenly.
 
-The final checks are played on seeds 7,600,000-7,999,999, left over from step 1's test and unplayed. The choice between the three runs is made on seeds 9,400,000-9,799,999, so it never sees them.
+The final checks are played on seeds 7,600,000-7,999,999, left over from step 1's test and unplayed. The choice between the three runs is made on seeds 9,410,000-9,799,999, so it never sees them.
 
 If a separate layer of outputs is needed for honest chances, as in step 1, it's fitted for the forecast only. The odds of landings always come from the trained outputs.
 

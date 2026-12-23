@@ -403,10 +403,24 @@ Goals 5 to 9 gain the most: 9 or more comes 2.2 times as often. The network was 
 
 - **The network knows it.** At t = .4 the first run claims 62% for 4 or more going for 2, and 38% going for 4. 59% and 29% happen. Its claims of each final count are off by 0.7 points on average at these three skills, the other run's by 1.0.
 - **Part of it feeds on itself.** With its own weak play ahead, a far goal seems to depend less on this landing, so the player is looser, so the goal is further still. Judged by step 1's chances instead, the gap is about half as large for players who make 4 equally often.
-- **The rest probably comes from the logarithm of the odds,** which makes a player careful when its goal looks safe and looser when it doesn't. I haven't tested that.
+- **The rest comes from the logarithm of the odds,** which makes a player careful when its goal looks safe and looser when it doesn't. Plain chance isn't the way out, though: there the gap turns round and is larger (next table).
 - **Who it touches:** players who make their goal in fewer than about 8 games in 10, or 6 in 10 when judging by step 1's chances. At 6 and above from t = .5 up, going for n is best.
 
-Numbers: [results/goals-weak-aims.csv](results/goals-weak-aims.csv).
+**With plain chance as the worth, aiming too high is best, for weak and strong players alike.** Step 1's network weakened both ways and judging by its own chances, 2,000 games each on the same deals, errors 1 point or less:
+
+| Worth | Skill | 2 or more: going for 2 | for 4 | for 6 | 4 or more: going for 2 | for 4 | for 6 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Chance | 60 | 38% | 57% | **72%** | 0% | 32% | **52%** |
+| | 100 | 60% | 80% | **89%** | 0% | 58% | **76%** |
+| | 150 | 72% | 89% | **94%** | 1% | 71% | **86%** |
+| Logarithm of the odds | 5 | **42%** | 16% | 13% | **14%** | 4% | 1% |
+| | 6.5 | **81%** | 55% | 38% | **38%** | 31% | 12% |
+| | 8 | **95%** | 80% | 61% | 59% | **60%** | 32% |
+| | 12 | **99%** | 97% | 86% | 74% | **91%** | 69% |
+
+The plain-chance player gets careless as soon as its goal looks safe, so a goal that's too far keeps it awake. With the logarithm of the odds the odd range is only the weak end, and by skill 8 (t = .4) it's gone.
+
+Numbers: [results/goals-weak-aims.csv](results/goals-weak-aims.csv) and [results/goals-worth-aims.csv](results/goals-worth-aims.csv), the second by [`src/skillplay.c`](src/skillplay.c).
 
 ### Playing for restarts, without training for them
 

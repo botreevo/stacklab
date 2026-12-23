@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 14:25. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 14:35. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -18,7 +18,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo3 | **New 340 record, confirmed: 24.51 ± 0.05 Tetrises, +0.127 ± 0.018 over the last one with luck out.** Its own pruner added nothing. Now half the labels for repeating the step from the new network, with Turbo11 | The full step, if the first look pays | about 17:30 |
 | Turbo6 | **Step 1:** a second seed and a larger network with errors in chances counted evenly, and measuring for Turbo12 | Whatever step 1 or 2 needs | second seed's check 14:00, larger one's 15:20 |
 | Turbo4 | **Are teachers needed for the record?** Its four networks from random weights, paid for Tetrises, train on for 24,000 updates as the record network did, then race it at equal time | The best one's own pruner and table, if it's within 0.10 | about 16:50 |
-| Turbo5 | **40% rate, long lives:** two pieces ahead on risky boards gives 1.73 times the Tetrises a life (1.2 to 2.5) on one dial. Now a wider one-ahead search at the same time a move, then the second dial | Direct play of 500M pieces, if the gain holds at 1.5 or more | about 14:15, then 16:00 |
+| Turbo5 | **40% rate, long lives:** a wider one-ahead search (best 6) gives 1.94 times the Tetrises a life on one dial, 5.42M (4.21 to 6.97M) against 2.79M, by replay; the second dial is at about 1.7 with a quarter to go. Two pieces ahead is dropped, as it's no better. Next, time a move and the Tetris rate with each search | Direct play of 500M pieces, if the second dial holds at 1.5 or more | second dial about 14:45, timings about 15:10 |
 | Turbo8 | **340:** labelling with playouts the moves where the new record network and its near-equals disagree, tested on the same set as Turbo3 | Fit on those labels and race it | about 17:45, read together with Turbo3's |
 | Turbo9 | How kind a deal is, for n or more Tetrises at every n below ten; started 14:19. Done: with search, the player's chance of a ten on a deal is 1.57 times the one without, slightly less on the kindest deals | The same with Turbo12's new pair | about 16:50 |
 | Turbo10 | **10,000 pieces:** the larger dial (675) and the smaller one with its own pruner and best 3 two pieces ahead (678) are level, the larger taking twice the time. It now gets its own pruner and the same search, and 160 pairs decide which one to confirm | Confirmation on reserved races | about 16:15 |

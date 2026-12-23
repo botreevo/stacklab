@@ -1467,7 +1467,24 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 ## 1,000 pieces, confirmed
 
-**The student at search depth 3 is the best player we have at 1,000 pieces: 74.27 ± 0.13% of the maximum score, at about 1.8 ms a move.** Five players and four paired tests were fixed beforehand, then played once: 4,096 races each from empty, blocks 116–131, the same pieces for all, fixed pruner.
+**The best player at 1,000 pieces makes 70.72 ± 0.14 Tetrises a race, 71% of the maximum. That is 1.13 ± 0.17 more than the student, the previous best, for about equal work a move.** It is the same network as the [best player at 340 pieces](#best-player-at-340-pieces-confirmed), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), searching up to three pieces ahead at a price of .0014. The plan was [committed before the first race](PLAN.md) and run once on 22 December: 4,096 races from empty, blocks 116–131, against the student's stored races with the same pieces.
+
+| 1,000 pieces, 4,096 paired races | Taught by the 5x pair, .0014 | Student, .001 | Difference |
+|---|---:|---:|---:|
+| **Tetrises** (the test) | **70.72 ± 0.14** | 69.59 ± 0.13 | **+1.13 ± 0.17** |
+| NES score, % of max | 75.20 ± 0.13 | 74.27 ± 0.13 | +0.93 ± 0.17 |
+| Topped out | 6.6% | 6.5% | +0.1 ± 0.5 points |
+
+- **It gains by making more Tetrises, not by surviving longer.** Both players top out equally often.
+- **"Equal work" is counted, not timed:** 783 network evaluations a move against 771 on 24 development races, by two networks of the same shape. Clock times on a shared machine were too noisy to compare.
+- **The price of .0014 was new here.** It was chosen for equal work, and hadn't been raced before the confirmation. At .001, for 27% more work, the network led the student by 0.99 ± 0.24 Tetrises in development.
+- The networks continued at horizon 500 weren't in this test.
+
+[Every race](results/confirmation-1000-taught.csv)
+
+### The earlier confirmation, 22 December
+
+**The student at search depth 3 was the best player we had at 1,000 pieces: 74.27 ± 0.13% of the maximum score, at about 1.8 ms a move.** Five players and four paired tests were fixed beforehand, then played once: 4,096 races each from empty, blocks 116–131, the same pieces for all, fixed pruner.
 
 | player | % of max | Tetris rate | topped out | µs a move |
 |---|---:|---:|---:|---:|

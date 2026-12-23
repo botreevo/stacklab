@@ -225,6 +225,9 @@ static uint64_t memoKey(const Board *b,int h,int deeper){
 #if RACE_H>PLAY_H && (PRUNER || WITHGEN)
  k|=(uint64_t)beyond<<48;
 #endif
+#if LATER // the same for every board of a move, and less at the next
+ {uint32_t worth;memcpy(&worth,&laterWorth,4);k^=(uint64_t)worth*0x9e3779b97f4a7c15ull;}
+#endif
  for(int i=0;i<5;i++)k=mix64((k^w[i])*0x9e3779b97f4a7c15ull+i+1);
  return k|1;
 }
@@ -349,6 +352,9 @@ int main(int argc,char **argv){
  if(times)fprintf(times,"block,race,left,piece,height,us,points,rows\n");
  // RACES=32-63 plays only those races of each block, so a long run can be split and resumed.
  int from=0,to=255;if(getenv("RACES"))assert(sscanf(getenv("RACES"),"%d-%d",&from,&to)==2&&from>=0&&to<256);
+#if LATER
+ float laterRate=getenv("LATER_WORTH")?atof(getenv("LATER_WORTH")):0;
+#endif
  long moves=0;clock_t start=clock();
  // With TETRIS_ONLY, points are 1200 a Tetris, so the score by the NES rule (40, 100, 300, 1200) is added as a last column.
  printf(TETRIS_ONLY?"block,race,points,topped,tetrises,lines,pieces,nes\n":"block,race,points,topped,tetrises,lines,pieces\n");
@@ -366,6 +372,9 @@ int main(int argc,char **argv){
 #endif
    Board before=b;struct timespec t0,t1;
    if(times)clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t0);
+#if LATER
+   laterWorth=h>PLAN?(h-PLAN)*laterRate:0;
+#endif
    b=decide(b,piece,h<PLAN?h:PLAN);moves++;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){
     clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t1);

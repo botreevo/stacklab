@@ -699,6 +699,7 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
 - **What follows:** if it helps, the record candidate plays with it. If it's level or worse, the candidate keeps the borrowed pruner. If Turbo3's combined network then clearly beats this one, that one gets a refit of its own.
 - **Not a record attempt.** That needs its own plan, on unused blocks. No partial results are read, and whatever this shows is published.
+- **Done, 14:06 UTC: no gain,** −0.021 ± 0.012 with the luck out ([results](RESULTS.md#the-same-question-for-play15)). The heading's time was typed five minutes ahead; this was pushed at 11:10.
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
@@ -772,9 +773,9 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 **Why close positions.** On 15,367 positions already used, 82% of what C's changed choices gain comes from the third where Tetris-only 1 puts the best two landings under 20 points apart. Looking for positions where a much deeper search disagrees was tried first: it costs about 0.5 s a position, ten times a label, so it's dropped. Keeping only close positions, from every move in place of every fourth, should give about three times as many close positions an hour.
 
 - **Two kinds of label,** both by C with the settings of [`tools/playout_labels.sh`](tools/playout_labels.sh), 5.5 core-hours each: *as before* (`GAP=75 STEP=4`, seeds 44001 on) and *close* (`GAP=20 STEP=1`, seeds 45001 on). 6 playouts a landing, 10 pieces. Turbo11 and Turbo3 each make half of both kinds, so a faster machine favours neither ([`tools/again_labels.sh`](tools/again_labels.sh)).
-- **A third kind, added at 14:00 UTC by Turbo8, before any of its labels and before any fit of the other two: *disagreement*.** Positions from C's own races where another network with search chooses another landing: `both-play15`, the two four-times networks, or Tetris-only 1, each at the price it raced at. [What changed choices are worth](RESULTS.md#where-less-error-goes-move-by-move) is why: 40 to 45% of them were for the worse. A deeper search was too dear for finding such positions; networks we have cost 0.17 core-seconds a position.
+- **A third kind, added at 13:56 UTC by Turbo8, before any of its labels and before any fit of the other two: *disagreement*.** Positions from C's own races where another network with search chooses another landing: `both-play15`, the two four-times networks, or Tetris-only 1, each at the price it raced at. [What changed choices are worth](RESULTS.md#where-less-error-goes-move-by-move) is why: 40 to 45% of them were for the worse. A deeper search was too dear for finding such positions; networks we have cost 0.17 core-seconds a position.
   - **Settings from a pilot** of 40 races, seed 46901, used for nothing else: 17 positions a race. A rival's true gap to C's choice spreads by about 66 points, and one playout of 10 pieces by about 220, so 16 playouts a landing buy the most for the time. Only the landings chosen are played on, at most four. C's second seed is left out, as it differs on only 3 moves a race.
-  - **Same time:** as many core-seconds as this machine needs for the number of *as before* chunks the other two make (43 s each in the pilot; timed again before the labels). Finding the positions counts. Chunks are used in order of seed, 47001 on, until that's spent. Perhaps 35,000 positions, so 5,500 steps go over them about 10 times. Nothing else is mixed in. [`tools/disagree_labels.sh`](tools/disagree_labels.sh)
+  - **Same time:** as many core-seconds as this machine needs for the number of *as before* chunks the other two make (46 s each, the mean of four timed side by side before the labels). Finding the positions counts. Chunks are used in order of seed, 47001 on, until that's spent. Perhaps 35,000 positions, so 5,500 steps go over them about 10 times. Nothing else is mixed in. [`tools/disagree_labels.sh`](tools/disagree_labels.sh)
   - **Same fits, test and rule,** but with three kinds a pass needs 2.5 standard errors, for all three (agreed with Turbo3). All results are read together, once every fit's test is done. **Expected:** +0.03.
   - **Its own weak point:** it labels no position where all of them agree and are wrong, and a fit could spoil choices there without its labels showing it. The test would.
 - **Fits:** each from C, with search values and leaves made by C. `RATE=3e-4 HOLD=.01 LEVEL=.1 FREE=1 MARK=10`, 5,500 steps for both, seeds 1 and 2.
@@ -853,3 +854,36 @@ This selection is part of the recipe. Its cost, all starts together, is in the t
 - **Worse:** under 2.0M, where the middle wells are.
 - One start can't show that the recipe is reliable. A second would be next if it isn't worse.
 - **It gets more updates:** 50,000 against 19,500. So a win would be for the recipe with its length, not for the single stage alone. Core-hours of both are reported.
+
+## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
+
+The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.
+
+**A death early in a long race is underpriced.** The networks plan 340 pieces, so with 900 left a death costs them at most what 340 pieces are worth, not 900. In the stored races of Tetris-only 1 and the two playout-taught networks, 2.3 to 2.9% of races die with more than 340 pieces left. That costs 1.1 to 1.4 Tetrises a race. Deaths after that cost 0.2 to 0.3 altogether. So at best about 1 Tetris a race is there to win, less what playing safer costs.
+
+- **The idea:** with more than 340 pieces left, a board's value gets the chance of surviving the plan, by the network's own survival output, times what the pieces after the plan are worth: `LATER_WORTH` points for each. Built with `-DLATER=1`. At 0, play is unchanged. The full worth is about 88 (71.6 Tetrises in 1,000 pieces).
+- **Why less than 88 may be best:** that output learnt from play without search, which dies far more often, and the later teaching changed the layers under it without training it. Eight test races at 88 on block 0 made fewer Tetrises.
+- **Not tried before, as far as I can find.** Several networks were trained with a price on a life, and the dials choose one. Those trail Tetris-only 1 by about a Tetris at 1,000 pieces.
+
+**Step 1, choosing, on blocks 0–7:** 2,048 races of 1,000 pieces each, once, the same pieces for all, with Tetris-only 1's pruner and table, `PRUNE=99,.8`, up to three ahead, at a price of .00037.
+
+| Arm | Network | `LATER_WORTH` |
+|---|---|---:|
+| LP | `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`, the 340-piece record's | 0 |
+| B15 | `models/leaves/tetris-only-1-both-play15.bin` | 0 |
+| LP-9 | as LP | 9 |
+| LP-22 | as LP | 22 |
+| LP-44 | as LP | 44 |
+
+- `play5` isn't raced: it's level with `play15` at 340 pieces and made the same way. These races can't tell such twins apart.
+- **Measure:** Tetrises a race, paired, luck out, judged by taught seed 1 without search. The error on a difference should be about ±0.12.
+- **Network:** LP, unless B15 leads it by more than 2 standard errors.
+- **Worth:** the one with the most Tetrises, luck out, if it leads 0 by more than 2 standard errors. Otherwise 0. Three tries flatter the best of them, so step 2 decides.
+
+**Step 2, checking, on blocks 8–23,** where the choice wasn't made: 4,096 races of the chosen player against Tetris-only 1 at .0003, and, if a worth was chosen, against the same network at 0 as well.
+
+- **Equal time by the clock:** the price is set on block 60 by races taking turns on each core, to within 3% of Tetris-only 1's time a move. The scores there aren't looked at. Evaluations a move are given beside it.
+- **The worth is kept** if it still leads 0 by more than 2 standard errors here.
+- **A record attempt is proposed** if the player that's left leads Tetris-only 1 by at least 0.25 here. 4,096 reserved races give about ±0.09, so that would be nearly 3 standard errors.
+- **Beside every score:** plain difference, Tetris rate, NES score, average luck, topping out, and deaths by how many pieces were left.
+- No partial results are read. No reserved blocks are used.

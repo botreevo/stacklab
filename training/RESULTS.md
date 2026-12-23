@@ -1927,6 +1927,28 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Races and luck](results/better-search-1000)
 
+### The Tetris-only network at 1,000 pieces, not confirmed yet
+
+**[Tetris-only 1](models/taught/tetris-only-1-24000-avg3000.bin) makes 0.49 ± 0.08 more Tetrises a race than taught seed 1 at 1,000 pieces, with the better search on both sides and equal time.** Plain it's +0.50 ± 0.18. It tops out in 17% of races, not 6%, and still comes out ahead. The [plan](PLAN.md#tetris-only-1-at-1000-pieces-fixed-23-december-0505-utc-before-any-scored-race) was fixed first; development blocks 0–15.
+
+| 1,000 pieces, 4,096 paired races | Tetris-only 1, .0003 | Taught seed 1, .0004 | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **71.61 ± 0.06** | 71.12 ± 0.05 | **+0.49 ± 0.08** |
+| Tetrises, plain | 71.62 ± 0.15 | 71.12 ± 0.14 | +0.50 ± 0.18 |
+| NES score, % of max, plain | 75.51 ± 0.15 | 75.53 ± 0.13 | −0.02 ± 0.19 |
+| Tetris rate | 74.3% | 73.2% | |
+| Topped out | 16.7% | 6.0% | +10.6 ± 0.7 points |
+| with more than 20 pieces left | 5.2% | 4.2% | +1.0 ± 0.5 points |
+| Average luck, points | +7 ± 124 | −10 ± 118 | |
+
+- **Most of the extra topping out comes in the last 20 pieces,** where a player paid only for Tetrises has little to lose.
+- **Against the confirmed player** (taught seed 1 with the record's search) on the same races it's +0.80 ± 0.08 with luck out and +0.69 ± 0.18 plain. That comparison wasn't in the plan.
+- **The first stage,** blocks 0–3, gave +0.48 ± 0.18 with luck out. Blocks 4–15 alone give +0.48 ± 0.09.
+- **Time is equal by the races that took turns:** 0.98 ± 0.02. In the scored races it took 2.37 ms a move against 2.08, but the two sides ran at different times on a machine whose speed varies, so that isn't a fair comparison. It looked at 796 boards a move against 827.
+- **Limit:** one network. Its pruner and table were fitted to 340-piece games.
+
+[Races, luck and timing](results/better-search-1000)
+
 ### The earlier confirmation, 22 December
 
 **The student at search depth 3 was the best player we had at 1,000 pieces: 74.27 ± 0.13% of the maximum score, at about 1.8 ms a move.** Five players and four paired tests were fixed beforehand, then played once: 4,096 races each from empty, blocks 116–131, the same pieces for all, fixed pruner.

@@ -185,7 +185,7 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 
 **Four times the labels** (fixed 23 December, 06:25 UTC, before any new label is used). The same labels from the same network, to about 440,000 positions. The same fit through the search (rate .0003, `HOLD=.03 LEVEL=.1 FREE=1 MARK=10`), for 12,000 steps in place of 3,000, with two seeds. No other setting is tried.
 - **Test:** the error variance on 3,000 or more new test positions, seeds 40001 on, for each seed. Expected about 15%.
-- **Races:** both seeds, whatever the test says, 4,096 each on blocks 0–15 against Tetris-only 1's races above, with the record's search. If they take more than 5% longer than Tetris-only 1 by alternating turns on one machine, they're raced at a price that doesn't. Luck out by taught seed 1, plain beside it.
+- **Races:** both seeds, whatever the test says, 4,096 each on blocks 0–15 against Tetris-only 1's races above, with the record's search. Each is raced at the price that gives it Tetris-only 1's network evaluations a move, within 3%, set on block 60 without looking at scores (changed at 06:25 UTC from clock times, at the coordinator's request). The fit is also scored on the validation races at two and three times the labels, with the steps in proportion, to stop early if it flattens. Luck out by taught seed 1, plain beside it.
 - **Main result:** the mean of the two seeds' leads. It's worth a second round, labels from the new network's own play, if that is more than the 0.09 of the first fit. The better seed isn't picked for a record on these races alone.
 
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)

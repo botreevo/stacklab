@@ -405,6 +405,26 @@ build/train SEED 8200
 - **If both go alone,** eight runs without both, and the same two tests. If those aren't level, only H is taken.
 - No seeds or races are added.
 
+**Without search, 23 December: both are level by the rule, so both go on to races with search.** Starting all the clocks together is ahead, by 0.17 ± 0.06 Tetrises a race. One rule for the starting weights is at −0.04 ± 0.09. ± on a seed is race luck, on a mean the spread between the eight seeds.
+
+| Seed | Rows only | H | Difference | K | Difference |
+|---|---:|---:|---:|---:|---:|
+| 642556484 | 20.52 | 20.73 | +0.21 ± 0.06 | 20.57 | +0.04 ± 0.06 |
+| 1103189712 | 20.95 | 20.90 | −0.05 ± 0.06 | 21.05 | +0.10 ± 0.06 |
+| 3626284108 | 20.90 | 20.74 | −0.15 ± 0.06 | 21.09 | +0.19 ± 0.06 |
+| 1285976916 | 20.47 | 20.49 | +0.01 ± 0.06 | 20.95 | +0.48 ± 0.06 |
+| 1414213562 | 20.49 | 20.76 | +0.27 ± 0.06 | 20.86 | +0.36 ± 0.06 |
+| 1732050807 | 20.60 | 20.65 | +0.05 ± 0.06 | 20.69 | +0.09 ± 0.06 |
+| 2236067977 | 20.82 | 20.30 | −0.53 ± 0.06 | 20.98 | +0.16 ± 0.06 |
+| 2645751311 | 20.71 | 20.61 | −0.10 ± 0.06 | 20.64 | −0.08 ± 0.06 |
+| **mean** | **20.68** | **20.65** | **−0.04 ± 0.09** | **20.85** | **+0.17 ± 0.06** |
+
+In NES score H is −0.10 ± 0.22 points of max and K +0.47 ± 0.17. H tops out in 25.9% of races, K in 27.6% and rows only in 26.2%. All sixteen have a right well, checked in their races, and none collapsed.
+
+**K being ahead wasn't expected,** and the rule only asks whether the part can go. One of two arms being nearly 3 errors ahead isn't proof that it's better.
+
+Every race: `head-SEED` is H and `clock-SEED` is K, in [results/tetris-recipe](results/tetris-recipe).
+
 ### The finish: a running average beats it
 
 **Averaging the network over about the last 1,000 updates beats the decayed finish at the same number of updates, on both seeds and at both lengths,** by 0.29 and 0.74 points of max. Reaching back 3,000 is much worse on one seed. A copy was kept every 40 updates of the constant-rate runs from 2,400 on, and the averages were worked out afterwards, so training was untouched. Both time constants and both lengths were fixed before any race. 8,192 paired greedy races each, blocks 0–31; ± is race luck only.

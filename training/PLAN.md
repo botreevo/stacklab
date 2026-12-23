@@ -202,3 +202,15 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 - **It helps** if the gain with luck out is more than 2 standard errors above 0 and the plain gain is within 2 of its own standard errors of it. If so, a confirmation on reserved blocks is proposed to the coordinator.
 - `MEMO` now works when a race is longer than the plan: the game shown to the pruner is part of what's remembered. Play is the same with and without it, move for move, over 4,000 moves.
 - No partial results are read.
+
+## The simple recipe at full length, paid for Tetrises (fixed 23 December, before any race)
+
+Paid for Tetrises only after 1,000 updates on line scores, the [simple recipe](RECIPE.md#paid-for-tetrises-only) makes 0.17 ± 0.06 more Tetrises a race than the same recipe paid for NES score, at 8,200 updates and without search. Does that hold at 27,800 updates, with search?
+
+- **Runs:** seeds 2469936583, 2501002904 and 1275129357 from random weights to 27,800 updates, constant rate .0005, `-DTETRIS_ONLY=1 -DNESFIRST=1000 -DAVERAGE=1000`, steered to a right well at 2,400 (`STEER=2400`). Their twins paid for NES score are `models/onephase-SEED-27800-avg1000.bin`, all with a right well of their own. The fourth pair is seed 642556484, both sides carried on to 27,800 from the steered 8,200-update states of the recipe's own test. The network scored is the 1,000-update average at 27,800, whatever the curves show.
+- **Races:** 340 pieces, blocks 0–7, 2,048 races a network, once, the same pieces for all. Up to three pieces ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`. Each network chooses landings by what it was paid for: the twins by NES score at price .001, the new ones by Tetrises only (`TETRIS_ONLY=1`).
+- **Equal time.** The new networks' price is set by timing on block 60, both sides alternating on one quiet core, within 5% of the twins' time a move. One price for all four. No score of a timing race is looked at before the price is fixed.
+- **Main measure:** Tetrises a race, new less twin, with the luck out and `models/taught/five-pair-1-24000-avg3000.bin` as the judge. The error is the spread between the four pairs. The plain difference, NES score, Tetris rate and topping out are given beside it.
+- **Better** means at least +0.10 averaged over the four pairs, with at least three of the four ahead. Anything else is "not shown to be better". All four pairs count, whatever happens in training, unless a run locks up with every board full, which is reported as a failure of the recipe.
+- **How far from the best:** the same new networks against taught seed 1 at price .00115 on the same races. This describes the gap and decides nothing.
+- **If three pairs finish well before the fourth,** they may be reported as three of four, but the rule is applied only to all four.

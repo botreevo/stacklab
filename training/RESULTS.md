@@ -1417,6 +1417,36 @@ The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by
 
 [Every race](results/taught/stronger-teacher.csv.gz) · the Tetris-only networks are `models/taught/tetris-only-{1,2}-24000-avg3000.bin`; the other pairs are described in [Taught by the two 5x networks](#taught-by-the-two-5x-networks).
 
+### The same teachers, with search
+
+**No: with search, all four networks together beat the best single one by only 0.04 ± 0.03 Tetrises, and the [rule set beforehand](PLAN.md) asked for 0.10.** Same search for all, not equal time: .00115, up to three ahead, run 1's table, borrowed pruner. 340 pieces, blocks 0–7, 2,048 races each, luck out with taught 1 as the judge.
+
+| Player | Tetrises, luck out | Tetrises, plain | NES score, % of max | Topped out | ms a move | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|
+| Taught 1 (the record network) | 23.95 ± 0.02 | 23.98 ± 0.07 | 74.83 ± 0.18 | 3.7% | 2.5 | +32 ± 80 |
+| Taught 2 | 23.96 ± 0.02 | 23.89 ± 0.07 | 74.61 ± 0.18 | 4.3% | 2.5 | −82 ± 82 |
+| Tetris-only 1 | **24.11 ± 0.02** | 23.95 ± 0.08 | 74.13 ± 0.21 | 14.5% | 2.4 | −190 ± 91 |
+| Tetris-only 2 | 24.06 ± 0.02 | 24.03 ± 0.07 | 74.32 ± 0.20 | 15.3% | 2.4 | −35 ± 88 |
+| Taught pair, averaged | 23.97 ± 0.02 | 23.86 ± 0.07 | 74.52 ± 0.19 | 3.8% | 4.2 | −139 ± 86 |
+| Tetris-only pair, averaged | 24.13 ± 0.02 | 24.10 ± 0.07 | 74.54 ± 0.19 | 13.9% | 4.0 | −32 ± 84 |
+| All four, averaged | 24.15 ± 0.02 | 24.12 ± 0.08 | 74.55 ± 0.21 | 13.7% | 7.9 | −38 ± 91 |
+
+| Difference in Tetrises | Luck out | Plain |
+|---|---:|---:|
+| **All four − best single, Tetris-only 1 (the test)** | **+0.04 ± 0.03** | +0.17 ± 0.08 |
+| All four − mean of the four singles | +0.13 ± 0.02 | +0.16 ± 0.06 |
+| Taught pair − taught 1 | +0.01 ± 0.03 | −0.12 ± 0.08 |
+| Tetris-only pair − Tetris-only 1 | +0.02 ± 0.03 | +0.15 ± 0.08 |
+| Tetris-only 1 − taught 1 | +0.15 ± 0.03 | −0.03 ± 0.08 |
+| Tetris-only 2 − taught 1 | +0.10 ± 0.03 | +0.05 ± 0.08 |
+
+- **Training on Tetrises only does carry over to search:** +0.10 and +0.15 Tetrises for the two seeds, for the same time a move. Averaging hardly does.
+- **The plain test difference is larger only by luck:** Tetris-only 1 was dealt the worst pieces of the seven, two standard errors below even.
+- **This doesn't prove the four are a poor teacher.** The 5x networks were [level with the record player with search](#the-finished-5x-average-inside-a-search) at equal time, and the networks [taught by their average](#taught-by-the-two-5x-networks) still became the next record.
+- Times were taken with all four cores busy.
+
+[Every race](results/taught/teacher-with-search.csv.gz)
+
 ## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.

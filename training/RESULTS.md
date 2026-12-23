@@ -1817,7 +1817,7 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - **The lead comes from staying alive.** In the races where both finish, the dial makes 22.8 ± 0.9 fewer Tetrises than the confirmed player at equal time. It tops out in 5.7% of races against 19.1%.
 - **Taking luck out cut the races needed about ninefold** on the main test, for the same error. The judge is the dial's own network, which leaves the mean alone because nothing is fitted.
 - **This confirms the network, `models/tetris-rc-high-dial-1.bin`, not the recipe.** The dial's second seed wasn't in the test. In development it led by 16.6 ± 7.5 at equal time, plain.
-- The confirmed player did worse as it was here than on its own confirmation blocks (67.30 ± 0.52%).
+- The player confirmed before scored 1.7 ± 1.0 points less here than on its own confirmation blocks (67.30 ± 0.52%), within what luck explains.
 
 [Races](results/confirmation-10000-dial.csv), [luck of each](results/confirmation-10000-dial-judged.csv), and the [test](tools/longconfirm.py).
 

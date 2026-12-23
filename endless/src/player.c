@@ -18,7 +18,11 @@ void *memcpy(void *d,const void *s,unsigned long n){return __builtin_memcpy(d,s,
 typedef float f4 __attribute__((vector_size(16)));
 typedef float f4u __attribute__((vector_size(16),aligned(4),may_alias)); // the weights aren't all aligned
 typedef int32_t i4 __attribute__((vector_size(16)));
-enum {H=16,R=24,C=16,D=64,F=18*R+10*C+16,Patterns=4096,Ways=256,Ceiling=15,MaxC=256};
+// The network's shape: filters, row features, column features and hidden units, set by build.sh. All but D are multiples of 4, D of 16.
+#ifndef SHAPE
+#define SHAPE H=16,R=24,C=16,D=64
+#endif
+enum {SHAPE,F=18*R+10*C+16,Patterns=4096,Ways=256,Ceiling=15,MaxC=256};
 static const int worth[5]={0,0,0,0,1200}; // only Tetrises score, as where the network was trained
 
 // ---------------------------------------------------------------- the rules

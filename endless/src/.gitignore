@@ -2,3 +2,4 @@ native
 trainer
 *.o
 *.so
+native-large

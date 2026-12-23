@@ -1222,6 +1222,18 @@ The [larger dial](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-piec
 - Plain difference, NES score, Tetris rate and topping out are given beside it. No partial results are read. No reserved blocks.
 - **Not run:** the dial alone for all 1,000 pieces. It was planned here at 19:49 UTC and stopped at the coordinator's word within a minute, unread.
 
+**Done, 20:11 UTC: both lose, so this stops.** The larger dial doesn't help at 1,000 pieces at any price of a life tried. Blocks 0–3, 1,024 races each, the same pieces for all ([races](results/larger-1000/races.csv)):
+
+| Until 340 are left | Tetrises, luck out | less LP, luck out | less LP, plain | NES score, % of max | Tetris rate | Topped out | with over 340 left |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| LP alone | 71.99 ± 0.13 | | | 75.92 | 74.7% | 20.0% | 2.2 ± 0.5% |
+| Dial, a life at half the pieces left | 71.07 ± 0.15 | **−0.92 ± 0.20** | −1.34 ± 0.40 | 74.62 | 74.1% | 20.9% | 3.5 ± 0.6% |
+| Dial, at a quarter | 70.71 ± 0.18 | **−1.29 ± 0.21** | −1.51 ± 0.42 | 74.36 | 74.4% | 24.0% | 4.8 ± 0.7% |
+
+- A cheaper life is worse than the full one, which lost by 0.61 ± 0.15. It dies early more often, and its races that live still make fewer Tetrises than LP's.
+- Average luck was +87, −415 and −178 points a race, each ± about 290.
+- The dial took 1.04 times LP's time on its moves.
+
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; not approved, nothing started)
 
 The 340 record's network (LP) was taught by playouts at 340 pieces. Could the same step, on early boards of 1,000-piece races, teach it what an early death costs there?

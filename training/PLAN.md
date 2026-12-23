@@ -181,3 +181,22 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 - **Expected errors:** about ±3 less luck and ±7 plain on the main test, from development races. At equal time those gave +22.5 ± 7.4 plain (480 races).
 - **No partial results are read.** `tools/longconfirm.py` holds the rule and refuses to run on fewer than all 1,536 races.
 - A win confirms this network, not the recipe. The dial's second seed isn't in the test.
+
+## The better search at 1,000 pieces (fixed 23 December, 03:31 UTC, before any scored race)
+
+[The better search](RESULTS.md#better-search-with-the-same-network) makes 0.17 more Tetrises at 340 pieces in equal time. Does it help at 1,000? Both players are the record network, `models/taught/five-pair-1-24000-avg3000.bin`, planning 340 ahead.
+
+| | Record at 1,000 | Better search |
+|---|---|---|
+| Price | .0014, as confirmed | .0004 |
+| Table | `models/adaptive/run1-three-ahead.txt` | `models/adaptive/taught-five-pair-1-24000-avg3000-three-ahead.txt` |
+| Pruner, `PRUNE=99,.8` | `five-642556484-8200-medium.net` | `taught-five-pair-1-24000-avg3000-medium.net` |
+| Extra build flags | none | `-DMEMO=18 -DFAST=1 -DWAYS=1024` |
+
+- **Equal time.** At .0004 the better search takes 1.02 ± 0.02 times as long, by 156 races each on block 60, the two alternating race by race on each core. At .0003 it takes 1.13 and at .00035 1.05. It's a higher price than the .0002 used at 340 pieces, because remembering boards saves less: until 340 pieces are left each move plans one piece further than the last, so little carries over. No scores of the timing races were looked at.
+- **Races:** 4,096 for each on blocks 0–15, once, the same pieces for both. The better search was chosen on blocks 16–23 and checked on 24–31.
+- **Main measure:** Tetrises a race, paired, with the luck out. The judge is the record network without search, `src/luck.c` with `RACE_H=1000`. The plain difference and NES score are beside it, and average luck for each player.
+- **Size:** the error should be about ±0.12 with luck out and ±0.17 plain. That sees a gain of 0.32 four times in five, and 0.4 at over three standard errors.
+- **It helps** if the gain with luck out is more than 2 standard errors above 0 and the plain gain is within 2 of its own standard errors of it. If so, a confirmation on reserved blocks is proposed to the coordinator.
+- `MEMO` now works when a race is longer than the plan: the game shown to the pruner is part of what's remembered. Play is the same with and without it, move for move, over 4,000 moves.
+- No partial results are read.

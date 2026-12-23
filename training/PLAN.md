@@ -221,7 +221,7 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 - No partial results are read.
 - **Done, 04:55 UTC: it helps.** +0.31 ± 0.08 Tetrises with luck out, +0.19 ± 0.17 plain ([results](RESULTS.md#better-search-at-1000-pieces-not-confirmed-yet)). The first start, at 03:31, was stopped after about two minutes, unread, because the luck step couldn't find its network. The run counted here started from nothing at 03:34.
 
-**Proposed confirmation, waiting for the coordinator's yes.** The same two players and settings, blocks 138–153, which no note or saved race has used: 4,096 races of 1,000 pieces each, once. The test is the same: Tetrises, paired, luck out, same judge. It's confirmed if that's more than 2 standard errors above 0 and the plain gain is within 2 of its own standard errors of it. Expected error ±0.08, so a true gain of 0.31 passes the first part about 97 times in 100, and one of 0.2 about 7 in 10. It takes about 80 minutes on four cores.
+**Proposed confirmation. The coordinator answered at 04:56 UTC: settle the network first, then confirm network and search together, once.** Blocks 138–153 stay set aside for that. The plan as proposed: the same two players and settings, blocks 138–153, which no note or saved race has used: 4,096 races of 1,000 pieces each, once. The test is the same: Tetrises, paired, luck out, same judge. It's confirmed if that's more than 2 standard errors above 0 and the plain gain is within 2 of its own standard errors of it. Expected error ±0.08, so a true gain of 0.31 passes the first part about 97 times in 100, and one of 0.2 about 7 in 10. It takes about 80 minutes on four cores.
 
 ## The simple recipe at full length, paid for Tetrises (fixed 23 December, before any race)
 
@@ -259,3 +259,13 @@ Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-
 - **Price, fixed at 04:38 UTC from [timing](results/tetris-recipe/search-timing.csv) alone, before any race:** .00068, at 0.995 ± 0.029 of the unchanged networks' time. At .00072 it was 0.956 and at .00064 1.033.
 - **Measure:** Tetrises a race, smaller less unchanged, paired by seed, with the luck out and `models/taught/five-pair-1-24000-avg3000.bin` as the judge. The error is the spread between the eight pairs. The plain difference, NES score, topping out and each side's average luck are given beside it.
 - **Rule, the same as without search.** Level: -0.10 or better, and the parts stay out. Worse: below -0.10 and more than twice the error below zero, and they go back in for play with search. Anything else is unresolved, and the write-up says so. No races or seeds are added.
+
+## Tetris-only 1 at 1,000 pieces (fixed 23 December, 05:05 UTC, before any scored race)
+
+`models/taught/tetris-only-1-24000-avg3000.bin` makes a few more Tetrises than taught seed 1 at 340 pieces, but tops out in about 15% of races. Does it lose at 1,000? The answer decides which network goes to the confirmation above.
+
+- **Players:** Tetris-only 1, built with `-DTETRIS_ONLY=1`, with the better search, [its own pruner](models/pruner/tetris-only-1-24000-avg3000-medium.net) and [its own table](models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt), at a price of .0003. The other side is taught seed 1's stored races with the better search at .0004.
+- **Equal time:** at .0003 it takes 0.98 ± 0.02 times as long, by 156 races each on block 60, taking turns on each core. At .00035 it takes 0.92 and at .0004 0.88. Scores of the timing races weren't looked at.
+- **First stage:** blocks 0–3, 1,024 races. If it's more than 2 standard errors behind in Tetrises, paired and luck out, it stops there. Otherwise it goes on to blocks 4–15, and the result is all 4,096.
+- **Luck** is judged by taught seed 1 without search, as for the other side.
+- **It leads** if it's more than 2 standard errors ahead with luck out over all 4,096. Between the two, taught seed 1 stays. Plain Tetrises, NES score and topping out are given beside it.

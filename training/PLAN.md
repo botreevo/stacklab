@@ -358,7 +358,7 @@ The four-network teacher missed the [rule set for it](#is-the-four-network-teach
 - **The rule, from the coordinator:** if the students don't lead by 0.05 or more, teaching from networks of our own strength is closed, and longer self-play is the comparison that matters.
 - **Also reported, deciding nothing:** the controls less `tetris-only-1-24000` on the same races, which says what longer self-play alone brings.
 - **Limits:** two seeds a side. The ± is race luck only and leaves out the spread between seeds, so each seed is shown.
-- **The match, worked out before any race (23 December, 10:20 UTC):** students and controls trained side by side, a core each, so the match is however far the controls got while the students were being fitted and playing themselves. That's update 84,920 (36,920 more after the 48,000 they started from), and the controls are judged there.
+- **The match, worked out before any race (23 December, 10:14 UTC):** students and controls trained side by side, a core each, so the match is however far the controls got while the students were being fitted and playing themselves. That's update 84,920 (36,920 more after the 48,000 they started from), and the controls are judged there.
 
 ## The simple recipe with parts left out, with search at 8,200 updates (fixed 23 December, 04:24 UTC, before any race)
 

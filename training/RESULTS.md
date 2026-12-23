@@ -1550,10 +1550,10 @@ These are the [playout labels](#teaching-the-network-what-happens-3-to-30-pieces
 - **Tall boards, burns and droughts aren't where it is.** Tall boards matter only when there are holes. Waiting long for an I has less than its share.
 - **A player that searches fully shows the same.** In the [earlier study's](#how-much-is-left-to-gain-at-340-pieces) 1,795 positions, looking up to three ahead with 192 playouts a landing, the holes rule covers 20% of all moves. It holds about 55% of the estimated gain after 10 pieces and 46% after 30.
 - **After 3 pieces it's 62 ± 2%,** so this isn't only noise from longer playouts.
-- **How the rule was found:** eight splits on the earlier study first, then these labels, where the two about holes stood out and were joined. So 65% may be a little flattered.
+- **How the rule was found:** eight splits on the earlier study first, then these labels, where the two about holes stood out and were joined. **It held on 159 new chunks:** 67,168 positions, of which 27% come under the rule and hold 63 ± 5% of the gain after 10 pieces and 66 ± 3% after 3.
 - **For more labels:** `THIN=3` makes [`src/headroom.c`](src/headroom.c) play on only a third of the other positions. That should find about 1.5 times the gain per labelled position. It says nothing yet about whether a network learns more from them. [Training more on difficult positions](#training-more-on-difficult-positions) didn't help, though it meant other positions and another kind of training.
 
-[Every split, after 3 and 10 pieces](results/headroom-kinds.csv), [`tools/headroom_kinds.py`](tools/headroom_kinds.py).
+[Every split, after 3 and 10 pieces](results/headroom-kinds.csv), [the same on the new chunks](results/headroom-kinds-fresh.csv), [`tools/headroom_kinds.py`](tools/headroom_kinds.py).
 
 ## Fitting to frozen sets of decisions, pilot
 

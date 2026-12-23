@@ -690,7 +690,25 @@ Asked by the coordinator. The [finished pair](RESULTS.md#a-player-for-n-or-more-
 - The fitted chances were made for play without search, so they won't be right for these players. That's not tested here.
 - **Chosen by that rule** (18:08 UTC, before any test game; [all 22](results/goals-search/settings.csv)). Development gain in the mean over 7 to 9, each ± 0.5: **0.10 ms, +6.4:** 3 landings, one piece further, margin .5, up to 4 replies or .8 of the pruner's odds. **0.50 ms, +8.3:** 3 landings, two pieces further with 2 replies, margin .2, the same pruning. **1.4 ms, +8.5:** 3 landings, two pieces further with 3 replies, margin 1, up to 8 replies or .95. Nothing tried between that and 2 ms was better. The last two can't be told apart yet, and the picks flatter these gains a little.
 
-## Players of any skill, going for n (design for step 2 of the live forecast, 23 December; only provisional runs so far)
+## A player weakened by dropping units (fixed 23 December, 22:52 UTC, after a first look and before any curve was read)
+
+Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), first part. The player is [step 1's network](models/hundred/goals-known-evenly-48000-avg3000.bin) with a share of its units giving nothing while it plays: [`src/dropplay.c`](src/dropplay.c). A unit dropped at one share is dropped at every larger one, so turning the slider up only ever takes more away. The predicting network is Turbo12's part.
+
+**The first look** (300 games a setting, going for 5, units drawn again for every piece): with a tenth of the hidden units dropped it makes 5 in 79% of games, with three tenths in 2%. For the row and column features that's 91% and 40%.
+
+**What's settled by test, in this order.** Development games, seeds 5,020,000 to 5,029,999, 100 pieces with a known last I:
+1. **Which units, and whether to rescale what's left.** The 128 hidden units, the 592 row and column features before them, or both. With and without multiplying the rest by 1 / (1 - share). Going for 3, 5 and 7, nine shares, 400 games each. Kept: the one that gets from full strength to a beginner in the most even steps, meaning the smallest worst jump in games won between neighbouring shares when each version's shares are respaced to cover its own range. If two are within the errors, the simpler one: no rescaling, one layer.
+2. **Drawn again for every piece, for every landing, or once a game.** Compared where they're equally strong going for 5. For once a game, also how much players with the same share differ: 40 fixed players, 200 games each at three shares. A level has to mean one strength, so if they spread by more than 5 points in games won beyond chance, once a game isn't used.
+3. **Always downwards:** the version kept, 4,000 games at 12 shares for every goal from 2 to 9. Dropping more never wins more, within twice the error. It should reach a beginner, under half a Tetris a game.
+4. **Going for n is the best way to make n,** at every share, within twice the errors. Odds between landings failed this. It's reported whatever it says.
+5. **Sensible mistakes:** boards at several shares, the landing chosen beside full strength's, and beside our 1,003- and 238-weight networks at equal average Tetrises: what the mistakes cost by step 1's chances, holes made, and height at the end.
+6. **Training with units dropped** only if 3 fails.
+
+**No exact knowledge.** Step 1's player works out some endings for certain. A weak player shouldn't, so here the network judges every landing. At full strength that seems to cost next to nothing: going for 7, 68.5% against 68.6% on the same 1,000 games. Test 3 checks the other goals.
+
+## Dropped: players of any skill, going for n (23 December)
+
+**Dropped at 22:43 UTC, 23 December, by Andrew,** who prefers [players that are really weakened](#a-player-weakened-by-dropping-units-fixed-23-december-2252-utc-after-a-first-look-and-before-any-curve-was-read). The provisional runs stopped there and never became step 2: choice (a) at 35,520 and 34,960 updates of 48,000, choice (d) at 12,000 of 48,000. The notes as they were:
 
 Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the network from step 1, weakened by skill, whose chances assume that the rest of the game is played at the same skill. Step 1 is finished, and training proper starts when Andrew has agreed the design.
 

@@ -439,3 +439,19 @@ Andrew wants players that go for n or more Tetrises out of 10 in 100 pieces, for
 - **Are its chances right?** Its claim with 100, 90, ... 10 pieces to come against what then happened, in bands of the claim, for each goal.
 - **The kinder ending** is played, not only calculated. For n of 9 or fewer, is it also kinder to a player who doesn't mean to make ten?
 - **Restarts:** pieces played per n-or-better, counting games given up, without restarts, restarting once the goal is impossible, and by the best rule on the player's own chance. The rule is worked out on one set of games and measured on another.
+
+## How kind is a sequence? (item 35, rule fixed 23 December, before the player's network existed)
+
+From the first 97 pieces of a 100-piece game alone, with no board and no play: what is the chance that our strongest player makes ten Tetrises, or n or more? The last piece is a known I and the ending is point 9's, so the last three depend on the board and aren't in the input.
+
+- **Player:** the first finished network of [players for n or more](#players-for-n-or-more-tetrises-fixed-23-december-0756-utc-before-any-rate-of-a-finished-network), without search. It goes for 10 in one set of games and for 8 in another, on the same deals. If time allows the same is done for every n.
+- **Games:** learning from seeds 20,000,000 on, choosing settings on seeds 30,000,000 on, and the test on seeds 40,000,000 on, looked at once. As many as about an hour of play gives; at least 200,000 test games.
+- **What is learned:** the player's own chance with three pieces to come, which is when the input ends, if it proves honest. Otherwise the result itself. The chance with ten to come is easier to learn from, but leaves out seven pieces of the input, so it's only a help in learning. Tests always count real results.
+- **The ladder,** each on the same test games: (a) the seven counts; (b) counts, counts by quarter, the longest and average wait for an I, and repeats; (c) all the pieces in order, in a network of at most 20,000 weights.
+- **First question: do deals differ enough?** Test games are ranked by (c). If the kindest tenth gives a ten less than twice as often as the unkindest tenth, that's "barely": stop there and say so. The same is reported for 8 or more.
+- **A step adds something** if its log loss on the test games is lower than the step before by more than twice the error of the difference. The size is given as the share of the log loss of a constant guess that is removed.
+- **How much can counts ever say?** 2,000 deals, each shuffled 50 times and played. The spread between deals, less what chance alone gives, against the spread among all games is the most any reading of the counts could explain.
+- **Is it the deal or the player?** The second network and the ordinary 100-piece player play the same test deals. If a deal is kind only to one of them, it isn't the deal.
+- **Honest** means: in twenty equal groups by predicted chance, at least 18 have a real share within two standard errors of the prediction, and none is off by more than four.
+- **For Andrew:** the chance by number of I pieces, and which other counts help or hurt.
+

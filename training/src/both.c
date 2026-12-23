@@ -424,7 +424,7 @@ static void playBoth(char **argv){
 // MOVE=k with RATES=table.csv (tools/dialrates.py) makes a life worth k times the Tetrises still to come, before every
 // piece: with n pieces left and the Tetris rate r the dial plays at that worth, n r / 10. FIXED=1 does it once, at the start.
 // HAND=n:PLAN:MODEL gives the last n pieces to a race network, shown min(pieces left, PLAN) on its clock (CLOCK=340's
-// scale). HAND_TURNED=1 turns the board round first, for a network whose well is on the other side.
+// scale). HAND_TETRIS=1 is for one paid for Tetrises only. HAND_TURNED=1 turns the board round first, for a network whose well is on the other side.
 // With CLOCKED the last CLOCKFROM pieces (all it was trained on, if not given) go by the network's own clock instead.
 static double rateAt[200][2];static int rateCount;
 static void readRates(const char *path){
@@ -443,9 +443,9 @@ static double toCome(double pieces,double scale){ // the worth v = scale x piece
  return exp((lo+hi)/2);
 }
 #if SPATIAL && !COLUMNS
-static Net racer;static Table racerTable;
+static Net racer;static Table racerTable;static int raceWorth[5]={0,40,100,300,1200};
 static void raceNext(const Board *b,int piece,int left,Board *out){ // left counts the piece in hand
- static const int worth[5]={0,40,100,300,1200};
+ const int *worth=raceWorth;
  Board c[MAXC];int n=choices(b,piece,c),best=-1;float top=-INFINITY;Cache scratch;
  if(left>1)clockAt(left-1,340,basis[1]);
  for(int i=0;i<n;i++){c[i].horizon=1;float v=worth[c[i].linesCleared];if(!c[i].finished&&left>1)v+=1000*forward(c+i,&racer,&racerTable,&scratch);if(v>top){top=v;best=i;}}
@@ -463,6 +463,7 @@ static void raceBoth(char **argv){
 #endif
 #if SPATIAL && !COLUMNS
  if(getenv("HAND")){
+  if(getenv("HAND_TETRIS")&&atoi(getenv("HAND_TETRIS")))raceWorth[1]=raceWorth[2]=raceWorth[3]=0;
   char path[500];assert(sscanf(getenv("HAND"),"%d:%d:%499s",&hand,&plan,path)==3);
   f=fopen(path,"rb");assert(f&&fread(&racer,sizeof racer,1,f)==1&&fgetc(f)==EOF);fclose(f);build(&racer,&racerTable);build(&s.target,&slow);
  }

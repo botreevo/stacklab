@@ -10,7 +10,7 @@ more UPDATES continues the longest finished one. The same command again resumes 
 exactly, losing at most a chunk (CHUNK updates, default 200). Races are blocks 0-31, in races.csv.
 STEER=2400 puts every run's well on the right: at that update a run that has settled on the left is mirrored, and one
 that has settled on neither side is asked again every 400 updates (mirror_state.py --if-left, for the usual shape of
-16 filters, 24, 16 and 64; SHAPE='4 8 4 16' says another row-and-column shape). steer.txt in the run's folder says what was done. Runs already past it are left alone.
+16 filters, 24, 16 and 64; SHAPE='4 8 4 16' says another row-and-column shape, and a file ROOT/bin/ARM/shape says it for one arm). steer.txt in the run's folder says what was done. Runs already past it are left alone.
 """
 import fcntl,json,os,shutil,subprocess,sys,threading,time
 from pathlib import Path
@@ -30,7 +30,8 @@ def steer(d,done): # called before the save, so that a save holds either both th
     note=d/'steer.txt'
     if not steering or done<steering or (done-steering)%400 or (done>steering and not note.exists()):return
     if note.exists() and note.read_text().split()[1]!='waiting':return
-    p=subprocess.run([sys.executable,Path(__file__).parent/'mirror_state.py',d/'state.bin',d/'state.new',*shape,'--if-left'],capture_output=True,text=True)
+    own=root/'bin'/d.parent.parent.name/'shape' # d is ROOT/runs/ARM/SEED/work
+    p=subprocess.run([sys.executable,Path(__file__).parent/'mirror_state.py',d/'state.bin',d/'state.new',*(own.read_text().split() if own.exists() else shape),'--if-left'],capture_output=True,text=True)
     if p.returncode==3:did='waiting'
     elif p.returncode:raise RuntimeError(p.stdout+p.stderr)
     else:(d/'state.new').rename(d/'state.bin');did=p.stdout.split('\n')[1]

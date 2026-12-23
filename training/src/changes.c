@@ -4,6 +4,8 @@
 // changes play NET K WITHIN < CHANGES : each of the two landings played on K times with the same pieces, luck out as in headroom.c.
 //   The line, then for 0, 3, 10 and WITHIN pieces and each half of the playouts the mean of the first landing less the second, points;
 //   then how many of the K end topped out within WITHIN, from each landing
+// changes label NET K WITHIN < POSITIONS : playout labels for fitted/searchfit.c, a line a landing, from positions with 2 to 4 landings (tools/disagree.py):
+//   seed,race,left,piece,board before,then the landings, the player's choice first. Search values are printed as 0: src/revalue.c fills them in
 // Where do two networks choose differently, and is it better? tools/changes.py adds it up. Build as headroom.c, any MEMO; ADAPT and PRICE are the player.
 #define main race_main
 #include "race.c"
@@ -34,6 +36,25 @@ int main(int argc,char **argv){
   return 0;
  }
  static char line[800];
+ if(!strcmp(argv[1],"label")){
+  assert(argc==5);int K=atoi(argv[3]),within=atoi(argv[4]);
+  for(int at=0;fgets(line,sizeof line,stdin);at++){
+   int seed,race,h,piece,k=0;char r[5][64];int n=sscanf(line,"%d,%d,%d,%d,%60[0-9a-f],%60[0-9a-f],%60[0-9a-f],%60[0-9a-f],%60[0-9a-f]",&seed,&race,&h,&piece,r[0],r[1],r[2],r[3],r[4]);
+   k=n-5;assert(k>=2);Board b=fromRows(r[0],0),c[4];float points[4];double sum[4][2][2]={0};
+   for(int i=0;i<k;i++){c[i]=fromRows(r[1+i],0);points[i]=(cells(&b)+4-cells(c+i))/10==4?1200:0;}
+   for(int j=0;j<K;j++)for(int i=0;i<k;i++){
+    Pieces q={(uint32_t)mix64(((uint64_t)(seed*4096u+race)<<32)+h*4096u+j+0x2abcull)};Board s=c[i];int left=h-1;s.score=points[i];float luck=0,f[7];
+    for(int t=0,done=0;;t++){
+     float mean=pieceValues(&s,left,f);int end=s.finished||left<=0||t>=within;
+     if(!done&&(t==3||end)){sum[i][0][j&1]+=s.score-luck+mean;done=1;}
+     if(end){sum[i][1][j&1]+=s.score-luck+mean;break;}
+     int x=nextPiece(&q);luck+=f[x]-mean;showGame(&s,left);s=adaptive(s,x,left);left--;
+    }
+   }
+   for(int i=0;i<k;i++)printf("%d,%d,%d,%d,%d,%.0f,0,%s,%s,%.2f,%.2f,%.2f,%.2f\n",seed,race,at,h,i,points[i],r[0],r[1+i],sum[i][0][0]/(K/2),sum[i][0][1]/(K/2),sum[i][1][0]/(K/2),sum[i][1][1]/(K/2));
+  }
+  return 0;
+ }
  while(fgets(line,sizeof line,stdin)){
   line[strcspn(line,"\n")]=0;int seed,race,h,piece,over[2]={0};char r[3][64];
   int n=sscanf(line,"%d,%d,%d,%d,%60[0-9a-f],%60[0-9a-f],%d,%60[0-9a-f],%d",&seed,&race,&h,&piece,r[0],r[1],over,r[2],over+1);

@@ -193,6 +193,7 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Races:** both seeds, whatever the test says, 4,096 each on blocks 0–15 against Tetris-only 1's races above, with the record's search. Each is raced at the price that gives it Tetris-only 1's network evaluations a move, within 3%, set on block 60 without looking at scores (changed at 06:25 UTC from clock times, at the coordinator's request). The fit is also scored on the validation races at two and three times the labels, with the steps in proportion, to stop early if it flattens. Luck out by taught seed 1, plain beside it.
 - **Main result:** the mean of the two seeds' leads. It's worth a second round, labels from the new network's own play, if that is more than the 0.09 of the first fit. The better seed isn't picked for a record on these races alone.
 - **Expected, written at 07:05 UTC before any of these fits:** a lead of +0.06 to +0.13 Tetrises.
+- **Fixed at 08:54 UTC, before the races:** the error variance falls by 16.0 ± 1.9% and 16.6 ± 2.0% on 3,418 fresh test positions. Both networks (`models/playouts/tetris-only-1-searchfit-440k-{1,2}.bin`) race at price .00026: 947 and 949 network evaluations a move against 961 for Tetris-only 1 at .0002, over 128 races on block 60.
 
 ## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
 

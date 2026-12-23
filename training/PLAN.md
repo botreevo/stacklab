@@ -905,6 +905,8 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **These are development races.** The starts and Tetris-only 1 have already played blocks 16–23 here, but the starts weren't picked by that. Tetris-only 1 was picked over taught seed 1 on 24–31. As far as I can find, the record network was chosen on blocks 0–15. The search here isn't the record's: that has Tetris-only 1's own pruner and table, so scores will be lower than the record's.
 - **Expected, before any label:** a gain of +0.05 to +0.10, which would leave it 0.05 to 0.10 behind Tetris-only 1 and more behind the record network.
 - **First network, set 18:37 UTC before its races:** 105,674 positions were labelled. It races at .00088. Over 128 races on block 60 its start makes 1,022 network evaluations a move at .00079, and it makes 1,133 at .00079 and 1,005 at .0009.
+- **First result, 19:07 UTC:** a gain of 0.038 ± 0.018 over its own start, 2.06 standard errors, so the second network goes on, only just by the rule.
+- **Second network, set 20:11 UTC before its races:** 107,112 positions. It races at .00088: 1,101 evaluations a move on block 60 against its start's 1,097 at .00079. **The record network** races at .0013: 969 against Tetris-only 1's 973 at .001.
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
@@ -1076,6 +1078,7 @@ How strong is a network of each size, when all are trained from random weights b
 - **One pruner and one table favour the sizes near the one they were fitted to.** That is part of the price of one simple recipe, and is said beside the result.
 - **Beside them, the best known network at each size:** without search from [the frontier table](results/size-frontier.csv) and [the smallest networks](models/small/README.md); with search, in the same races, 4,161 weights (copy 2 at .0005), 13,342 (`xs2-tetris-4-20000.bin`) and 51,898 (`tetris-only-1-24000-avg3000.bin`). They were picked as the best of several, so the gap includes that luck.
 - This describes a curve. Nothing is accepted or rejected by it.
+- **First round, 20:00 UTC:** the search races stopped at half, blocks 0–3 and 1,024 races a network, so that training could go on. They used the marks reached by then: 27,800 for the three small sizes, 52,800 at 32,809 weights and 8,200 at 92,497. The final round is as planned. [Results so far](RECIPE.md#strength-against-size).
 
 ## Playing to win with the new best network (fixed 23 December, 14:05 UTC, before its correction was trained and before any of these starts)
 

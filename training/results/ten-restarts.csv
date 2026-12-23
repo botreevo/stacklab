@@ -1,0 +1,13 @@
+player,goal,search,games_that_reach_it_pct,rule,multiple,pieces_a_hit,error,pieces_a_hit_over_best,over_best_error,quit_pct,pieces_a_game,price_a_piece,price_times_100_over_start
+make-ten,10,none,0.045,never quit,,142173.1,1928.8,1.112,0.005,0,63.6,7.80751e-06,2.37
+make-ten,10,none,0.045,quit when hopeless,,142173.1,1928.8,1.112,0.005,0,63.6,7.80751e-06,2.37
+make-ten,10,none,0.045,chance / start < pieces left / 100,,173809.9,5114.8,1.360,0.035,99,16.3,7.80751e-06,2.37
+make-ten,10,none,0.045,the same with the best multiple,0.22,132977.1,1888.5,1.040,0.005,92,53.0,7.80751e-06,2.37
+make-ten,10,none,0.045,best rule,,127814.8,1810.5,1.000,0.000,78,51.9,7.80751e-06,2.37
+make-ten,10,four,0.066,never quit,,102305.1,3077.0,1.103,0.009,0,67.6,7.80751e-06,2.37
+make-ten,10,four,0.066,quit when hopeless,,102305.1,3077.0,1.103,0.009,0,67.6,7.80751e-06,2.37
+make-ten,10,four,0.066,chance / start < pieces left / 100,,138309.8,9363.8,1.491,0.090,98,17.8,7.80751e-06,2.37
+make-ten,10,four,0.066,the same with the best multiple,0.22,104091.7,3360.5,1.122,0.016,90,57.2,7.80751e-06,2.37
+make-ten,10,four,0.066,best rule,,92740.8,2904.5,1.000,0.000,71,56.6,7.80751e-06,2.37
+make-ten,10,none,,play every game to 100 pieces,,223622.5,3061.5,,,,,,
+make-ten,10,four,,play every game to 100 pieces,,151409.7,4606.5,,,,,,

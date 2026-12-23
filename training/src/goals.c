@@ -6,16 +6,23 @@
        piece of the best reply. A line a game: game,goal,made,won,exact, then the network's chance with 100, 90, ... 10 pieces to
        come, before the piece is seen (empty once the game is decided). exact: see below.
        PRUNED=1, with KNOWNI: while ten is still possible, three piece types that can't lead to it aren't dealt third from last, and
-       none of those second from last. exact is still the chance without that.
+       none of those second from last. exact isn't usable then: some of it is worked out after those deals.
        BOARDS=file adds a record for each board before its piece: 20 x uint16 rows (row 0 the top, bit 0 the leftmost column), uint8
-       pieces to come, made, final count, topped out, float32 goal, uint32 game. Games then go on when the goal is reached or lost, for
-       the most Tetrises that have an even chance, or one.
+       pieces to come, made, final count, topped out, float32 goal, uint32 game. Games then go on: for one more
+       Tetris once the goal is reached, and for the most that have an even chance, or one, once it's lost.
        TRACK=file adds 102 float32 a game: the chance of reaching the goal with 100, 99, ... 1 pieces to come, before the piece is seen
        (-1 once the game has been decided), then the pieces played until it was, and 1 for a hit. For tools/newgame.py.
        DEALS=file plays given pieces, a game a line, its first 97 letters from IOJLSZT, from line FIRST+1. The last three follow the rule.
        SHOW=1 plays on as BOARDS does and adds to each line: the pieces dealt, the final count, topped out, and with 10 pieces to
        come the Tetrises made and the chance of each final count or more, 1 to 10, each for a player who goes for it from there.
+       HIDDEN=file plays on as BOARDS does and adds one board in five: uint32 game, uint8 left, made, goal, lost (the goal
+       can't be reached any more), final count, how many outputs are the network's to say, 2 spare, then the D sums the outputs are taken from. For tools/ending_head.py.
      goals ask MODEL                            for boards on stdin (left, then 20 rows of 3 hex digits), the ten chances
+   QUIT=n:PRICE in the environment, for init, training and play: a game may be given up for a new one, and only goal n matters. An output is
+   then the chance less PRICE for every piece still played, or 0 if giving up is better. TRACK holds that value instead of the chance.
+   Where the chance is known without the network, all the pieces left are charged. The goal of every 100-piece training game is n.
+   TENTEACHER=file in the environment while training, with KNOWNI and built with CACHES=2: a network from src/ten.h's game sets the target of
+   the output that needs every remaining cell, on boards where that is still possible: the mean over the pieces of its own best landing.
    KNOWNI=1 is the game whose last piece is an I and the player knows it. TEN_TABLE names tools/finishall.cpp's ten-piece table.
    Every decision teaches all ten outputs. Each target is the mean over the seven pieces of the chance after the landing that is best for
    that output. TRACE of the next decision's correction is added for the outputs whose best landing was the one played.
@@ -33,6 +40,22 @@
 #endif
 #ifndef DECIDED // a goal this unlikely is given up in training for another one
 #define DECIDED 1e-5f
+#endif
+// For tests of what the ten outputs cost each other. OWN: how much more the output for the game's own goal counts than another.
+// ONLY=1: no other output counts. LOWEST to HIGHEST: the goals of 100-piece games, evenly; every game is then one of those, and ends when decided.
+#ifndef OWN
+#define OWN 1
+#endif
+#ifndef ONLY
+#define ONLY 0
+#endif
+// EVENLY=1: plain cross-entropy. An error in a chance counts the same whether the goal is likely or not.
+#ifndef EVENLY
+#define EVENLY 0
+#endif
+#ifndef LOWEST
+#define LOWEST 0
+#define HIGHEST 0
 #endif
 _Static_assert(SPATIAL&&!DEEP&&DELTA==2&&CAP==100&&SPREAD&&!TEN&&THREADS==1,"build with SPATIAL=1, DELTA=2, CAP=100 and SPREAD=1 (for the shared layers' extra gradient)");
 enum {K=10,Streams=64,N=BATCH,Mini=100,Epochs=3};
@@ -79,29 +102,47 @@ static int known(const Board *b,int n,float *p){
  }
  return most;
 }
+static int quitGoal;static float price;
+static void readQuit(void){const char *q=getenv("QUIT");if(q)assert(sscanf(q,"%d:%f",&quitGoal,&price)==2&&quitGoal>0&&quitGoal<=K&&price>=0&&price<1);}
 static float squash(float z){return z>30?1:z<-30?0:1/(1+expf(-z));}
 static void answers(const Head *h,const Cache *c,int most,float *p){
  float z[K];memcpy(z,h->w[D],sizeof z);mul(D,K,1,c->sum,(const float*)(h->w+0),z);
  for(int k=0;k<most;k++)p[k]=squash(z[k]);
 }
+static float *hiddenTo; // where the last hidden sums go, if anywhere
 // The chances from a board with n pieces to come, by the playing network. Returns how many of them are the network's.
 static int chances(const Board *b,int n,float *p){
- int most=known(b,n,p);if(!most)return 0;
- Board x=*b;x.horizon=n;Cache c;cached(&x,&s.target,&c);answers(&head.target,&c,most,p);return most;
+ int most=known(b,n,p);if(price)for(int k=most;k<K;k++)p[k]=p[k]>price*n?p[k]-price*n:0;
+ if(!most)return 0;
+ Board x=*b;x.horizon=n;Cache c;cached(&x,&s.target,&c);if(hiddenTo)memcpy(hiddenTo,c.sum,sizeof c.sum);answers(&head.target,&c,most,p);return most;
 }
 // After landing a: the chance of k more counted from b, for k = 1 to K.
 static void afterLanding(const Board *b,const Board *a,int n,float *q){
  float p[K];chances(a,n-1,p);
  if(a->tetrises>b->tetrises){q[0]=1;memcpy(q+1,p,(K-1)*sizeof *q);}else memcpy(q,p,K*sizeof *q);
 }
-typedef struct {Board b;int most;float y[K],v[K];} Example;
+#if CACHES>1
+static Net tenNet;static Table tenTable;static int taught;
+static float tenSays(const Board *b,int n){ // every cell is needed
+ float p[K];int most=known(b,n,p),need=0;for(int i=0;i<20;i++)need+=__builtin_popcount(b->rows[i]);need=(need+4*n)/40;
+ if(b->finished||!need)return 0;
+ if(most<need)return p[need-1];
+ Board x=*b;x.horizon=n;Cache c;cacheAt=1;float z=cached(&x,&tenNet,&c);cacheAt=0;return expf((z<-8?-8:z>10?10:z)-10);
+}
+static void tenTeacher(void){
+ const char *name=getenv("TENTEACHER");if(!name)return;
+ assert(KNOWNI);FILE *f=fopen(name,"rb");assert(f&&fread(&tenNet,sizeof tenNet,1,f)==1&&fgetc(f)==EOF);fclose(f);cacheAt=1;build(&tenNet,&tenTable);cacheAt=0;taught=1;
+}
+#endif
+typedef struct {Board b;int most,own;float y[K],v[K];} Example;
 static Example buf[N];static Board live[Streams];static Pieces stream[Streams],shuffle,donors;
 static int cursor,left[Streams],goal[Streams];static long long wins,games;
 static void begin(int j){
  static const float less[K]={.3f,.2f,.14f,.1f,.08f,.06f,.05f,.04f,.02f,.01f}; // how far under the most possible the goal is
  live[j]=(Board){0};left[j]=uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));
  double u=uniform(&donors);int d=0;while(d<K-1&&(u-=less[d])>0)d++;
- goal[j]=left[j]/10-d;if(goal[j]<1)goal[j]=1;games++;
+ goal[j]=left[j]/10-d;if(quitGoal&&left[j]==CAP)goal[j]=quitGoal;if(goal[j]<1)goal[j]=1;games++;
+ if(LOWEST){left[j]=CAP;goal[j]=LOWEST+(int)((HIGHEST-LOWEST+1)*uniform(&donors));}
 }
 static void newGoal(int j,const float *p){ // among those still open, else the likeliest
  int open[K],n=0;for(int k=0;k<K;k++)if(p[k]>.001f&&p[k]<.999f)open[n++]=k+1;
@@ -111,21 +152,31 @@ static void collect(void){
  static int next[N],made[N],same[N][K];
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];int n=left[j],piece=nextPiece(&stream[j]);Example *e=buf+i;Board go=b;go.finished=1;int g=goal[j]-1;
-  b.horizon=n;e->b=b;e->most=chances(&b,n,e->v);memset(e->y,0,sizeof e->y);memset(same[i],0,sizeof same[i]);
+  b.horizon=n;e->b=b;e->own=g;e->most=chances(&b,n,e->v);memset(e->y,0,sizeof e->y);memset(same[i],0,sizeof same[i]);
+  int all=0;float ten=0;
+#if CACHES>1
+  if(taught&&e->most){int cells=4*n;for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);if(cells==40*e->most)all=1;}
+#endif
   for(int q=0;q<7;q++){
    Board a[MAXC];float u[MAXC][K],top[K]={0};int m=choices(&b,q,a),of[K]={0};
    for(int c=0;c<m;c++){afterLanding(&b,a+c,n,u[c]);for(int k=0;k<K;k++)if(u[c][k]>top[k]){top[k]=u[c][k];of[k]=c;}}
+#if CACHES>1
+   if(all){float best=0;for(int c=0;c<m;c++){int d=a[c].linesCleared-b.linesCleared,t=a[c].tetrises>b.tetrises;if(d&&!t)continue;float v=t&&e->most==1?1:tenSays(a+c,n-1);if(v>best)best=v;}ten+=best/7;}
+#endif
    for(int k=0;k<K;k++)e->y[k]+=top[k]/7;
    if(q==piece&&m){int k0=g;while(k0>0&&top[k0]==0)k0--;int pick=of[k0];go=a[pick];for(int k=0;k<K;k++)same[i][k]=u[pick][k]>=top[k];}
   }
+  if(price)for(int k=0;k<K;k++)e->y[k]=e->y[k]>price?e->y[k]-price:0;
+  if(all){e->y[e->most-1]=ten;for(int k=e->most-1;k<K;k++)same[i][k]=0;}
   int t=go.tetrises>b.tetrises;made[i]=t;next[i]=0;goal[j]-=t;left[j]--;
   go.score=go.linesCleared=go.tetrises=0;live[j]=go;
   if(go.finished||left[j]<2){begin(j);continue;}
   float p[K];if(!chances(&go,left[j],p)){begin(j);continue;}
+  if(LOWEST&&(goal[j]<1||p[goal[j]-1]<DECIDED)){wins+=goal[j]<1;begin(j);continue;}
   next[i]=1;
   if(goal[j]<1){wins++;newGoal(j,p);}else if(p[goal[j]-1]<DECIDED)newGoal(j,p);
  }
- for(int i=N-1;i>=0;i--){int k2=i+Streams;if(next[i]&&k2<N)for(int k=made[i];k<K;k++)if(same[i][k])buf[i].y[k]+=TRACE*(buf[k2].y[k-made[i]]-buf[k2].v[k-made[i]]);}
+ for(int i=N-1;i>=0;i--){int k2=i+Streams;if(next[i]&&k2<N)for(int k=made[i];k<K;k++)if(same[i][k]){buf[i].y[k]+=TRACE*(buf[k2].y[k-made[i]]-buf[k2].v[k-made[i]]);if(price&&buf[i].y[k]<0)buf[i].y[k]=0;}}
 }
 static float loss;
 static void train(void){
@@ -138,7 +189,7 @@ static void train(void){
     Example *e=buf+j;if(!e->most)continue;
     Cache c;forward(&e->b,&s.net,&online,&c);float p[K],d[K]={0};answers(&head.net,&c,e->most,p);
     // Cross-entropy's gradient over the output's variance: errors count in proportion to how likely the goal is.
-    for(int k=0;k<e->most;k++){float v=e->v[k],w=(v>1e-6f?v:1e-6f)*(1-v>.01f?1-v:.01f);d[k]=(p[k]-e->y[k])/w;d[k]=d[k]>5?5:d[k]<-5?-5:d[k];if(!epoch)loss+=fabsf(d[k])/N;}
+    for(int k=0;k<e->most;k++){float v=e->v[k],w=(v>1e-6f?v:1e-6f)*(1-v>.01f?1-v:.01f);d[k]=(p[k]-e->y[k])/(EVENLY?1:w);d[k]=d[k]>5?5:d[k]<-5?-5:d[k];if(k==e->own)d[k]*=OWN;else if(ONLY)d[k]=0;if(!epoch)loss+=fabsf(d[k])/N;}
     for(int k=0;k<K;k++)gh.w[D][k]+=d[k];
     for(int h=0;h<D;h++){float a=0;for(int k=0;k<K;k++){a+=d[k]*head.net.w[h][k];gh.w[h][k]+=d[k]*c.sum[h];}pull[h]=a;}
     backBoth(&c,0,0,&g,&dt,&e->b);
@@ -158,10 +209,10 @@ static void model(const char *name){
  FILE *h=fopen(name,"rb");assert(h&&EACH(fread,s.target)&&EACH(fread,head.target)&&fgetc(h)==EOF);fclose(h);
 }
 static float reply(const Board *b,int n,int k){ // k more wanted
- float p[K];if(!known(b,n,p))return p[k-1];
+ float p[K];if(!known(b,n,p))return p[k-1]>price*n?p[k-1]-price*n:0;
  float sum=0;
  for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);float top=0;for(int j=0;j<m;j++){float u[K];afterLanding(b,a+j,n,u);if(u[k-1]>top)top=u[k-1];}sum+=top;}
- return sum/7;
+ sum/=7;return sum>price?sum-price:0;
 }
 // The chance of ten from a board that needs every cell for the last m, with few pieces to come.
 static float toTen(const Board *b,int n,int m){
@@ -189,17 +240,19 @@ static int playGames(int argc,char **argv){
  FILE *boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;typedef struct {uint16_t rows[20];uint8_t left,made,final,topped;float goal;uint32_t game;} Record;_Static_assert(sizeof(Record)==52,"");
  FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
  FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"r"):0;char line[200];assert(!getenv("DEALS")||deals);if(deals)for(int i=0;i<first;i++)assert(fgets(line,sizeof line,deals));
- int show=getenv("SHOW")&&atoi(getenv("SHOW")),on=boards||show;assert(!track||!on);
+ FILE *hidden=getenv("HIDDEN")?fopen(getenv("HIDDEN"),"wb"):0;typedef struct {uint32_t game;uint8_t left,made,goal,over,final,open,spare[2];float h[D];} Hidden;
+ int show=getenv("SHOW")&&atoi(getenv("SHOW")),on=boards||show||hidden;assert(!track||!on);
  printf("game,goal,made,won,exact");for(int h=CAP;h>0;h-=10)printf(",at%d",h);if(show){printf(",dealt,final,topped,made10");for(int k=1;k<=K;k++)printf(",p%d",k);}putchar('\n');
  for(int g=first;g<first+count;g++){
   if(deals)assert(fgets(line,sizeof line,deals)&&strspn(line,"IOJLSZT")>=CAP-3);
-  char dealt[CAP+1]={0};float ten[K];int madeTen=-1;Pieces r={mix64(g+0x7e4ull)};Board b={0};float seen[11];for(int i=0;i<11;i++)seen[i]=-1;double exact=-1;int over=0,won=0,made=0;static Record kept[CAP];int records=0;float trail[CAP+2];for(int i=0;i<CAP;i++)trail[i]=-1;trail[CAP]=0;
+  char dealt[CAP+1]={0};float ten[K];int madeTen=-1;Pieces r={mix64(g+0x7e4ull)};Board b={0};float seen[11];for(int i=0;i<11;i++)seen[i]=-1;double exact=-1;int over=0,won=0,made=0;static Record kept[CAP];int records=0;static Hidden sums[CAP];int hiddens=0;float trail[CAP+2];for(int i=0;i<CAP;i++)trail[i]=-1;trail[CAP]=0;
   for(int h=CAP;h>0;h--){
-   int k=want-b.tetrises;float p[K];int most=chances(&b,h,p);
+   int k=want-b.tetrises;float p[K];Hidden *z=hidden&&h%5==g%5?sums+hiddens:0;if(z){*z=(Hidden){.game=g,.left=h,.made=b.tetrises,.goal=want,.over=over&&!won};hiddenTo=z->h;}
+   int most=chances(&b,h,p);hiddenTo=0;if(z&&most){z->open=most;hiddens++;}
    if(boards){Record *z=kept+records++;for(int y=0;y<20;y++){z->rows[y]=0;for(int x=0;x<10;x++)z->rows[y]|=(b.rows[y]>>(9-x)&1)<<x;}z->left=h;z->made=b.tetrises;z->goal=want;z->game=g;}
    if(h==10){memcpy(ten,p,sizeof ten);madeTen=b.tetrises;}
    if(track)trail[CAP-h]=p[k-1];
-   if(over){k=1;while(k<K&&p[k]>=.5f)k++;goto choose;}
+   if(over){k=1;while(!won&&k<K&&p[k]>=.5f)k++;goto choose;}
    if(h%10==0)seen[h/10]=p[k-1];
    if(exact<0&&most<k)exact=p[k-1]; // from here the chance is known
    if(p[k-1]==0){if(!on)break;over=1;made=b.tetrises;k=1;while(k<K&&p[k]>=.5f)k++;}
@@ -222,13 +275,14 @@ static int playGames(int argc,char **argv){
   for(int i=10;i>0;i--){if(seen[i]<0)putchar(',');else printf(",%.5g",seen[i]);}
   if(show){printf(",%s,%d,%d,%d",dealt,b.tetrises,b.finished,madeTen);for(int k=1;k<=K;k++)printf(",%.5g",madeTen<0?0:k<=madeTen?1:ten[k-1-madeTen]);}
   putchar('\n');trail[CAP+1]=won;if(track)assert(fwrite(trail,sizeof trail,1,track)==1);
+  for(int i=0;i<hiddens;i++){sums[i].final=b.tetrises;assert(fwrite(sums+i,sizeof(Hidden),1,hidden)==1);}
   if(boards)for(int i=0;i<records;i++){kept[i].final=b.tetrises;kept[i].topped=b.finished;assert(fwrite(kept+i,sizeof(Record),1,boards)==1);}
  }
- assert(!boards||!fclose(boards));assert(!track||!fclose(track));
+ assert(!boards||!fclose(boards));assert(!hidden||!fclose(hidden));assert(!track||!fclose(track));
  return 0;
 }
 int main(int argc,char **argv){
- if(argc>1&&!strcmp(argv[1],"play"))return playGames(argc,argv);
+ readQuit();if(argc>1&&!strcmp(argv[1],"play"))return playGames(argc,argv);
  if(argc>1&&!strcmp(argv[1],"ask")){
   assert(argc==3);initTables();initBasis();tableSetup();model(argv[2]);build(&s.target,&slow);int n;char hex[80];
   while(scanf("%d %79s",&n,hex)==2){
@@ -247,6 +301,11 @@ int main(int argc,char **argv){
   return 0;
  }
  assert(argc==4&&!strcmp(argv[1],"--resume"));int end=atoi(argv[3]);initTables();initBasis();tableSetup();
+#if CACHES>1
+ tenTeacher();
+#else
+ assert(!getenv("TENTEACHER"));
+#endif
  FILE *h=fopen(argv[2],"rb");assert(h&&STATE(fread)&&fgetc(h)==EOF);fclose(h);assert(done<end);build(&s.net,&online);build(&s.target,&slow);
  FILE *log=fopen("training.csv","a");assert(log);struct timespec a,b;clock_gettime(CLOCK_MONOTONIC,&a);
  learningRate=getenv("TRAIN_RATE")?strtof(getenv("TRAIN_RATE"),0):baseRate;assert(learningRate>0);

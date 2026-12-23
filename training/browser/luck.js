@@ -3,9 +3,11 @@
 // odds and chances use only arithmetic that the language defines to the last bit, so they're the same on every device: check.js tests that.
 //   const luck = makeLuck(arrayBuffer);         // the bytes of luck.bin
 //   luck.odds(state, z)                         // 7 odds adding up to 1, for I O J L S Z T
-//   luck.chances(state, player[, piece])        // the chance of each final count, 0 to 10 Tetrises. player: their average, or what level() gives
+//   luck.kinds                                  // the ways to describe how good a player is: [{id, name, default}]
+//   luck.player({kind, best, times, pieces})    // how good a player is, from their best result, how often they've had it and the pieces they've played
+//   luck.chances(state, player[, piece])        // the chance of each final count, 0 to 10 Tetrises. player: what player() gives, or an average
 //   luck.restart(state, player, goal)           // whether a new game is the better bet for `goal` or more Tetrises
-//   luck.level(games[, {varying}])              // how good a player is, from their games, oldest first
+//   luck.level(games[, {varying}])              // older, for studies: how good a player is from every game
 // state: {board: 200 cells from the top left, row by row, 0 = empty; left: pieces still to be dealt, this one included; tetrises: made so far}
 (function (root) {
   'use strict';
@@ -58,6 +60,7 @@
     let at = 0; const take = n => all.subarray(at, at += n);
     const kernel = take(13 * H), byRow = take((10 * H + 1) * R), byCol = take((18 * H + 1) * C), dense = take(F * D), residual = take((D + 1) * D), out = take(D + 1);
     const mean = take(OWN), scale = take(OWN), first = take((IN + 1) * HIDDEN), second = take((HIDDEN + 1) * COUNTS), settingFor = take(17), reference = take(1)[0], settings = take(1)[0], zs = take(settings), pulls = take(settings), places = take(COUNTS), clocks = take(100 * CLOCK), kindMean = take(OWN), kindScale = take(OWN), kindFirst = take((IN + 1) * HIDDEN), kindSecond = take((HIDDEN + 1) * COUNTS), kindGames = take(COUNTS), chanceSteady = take(1)[0], shapes = take(1)[0], spreads = take(shapes * 29);
+    const startLevels = take(29 * COUNTS), piecesLevels = take(29 * COUNTS), startLuck = take(29 * COUNTS), piecesLuck = take(29 * COUNTS), weightsLuck = take(29 * COUNTS), scaleLuck = take(29), strong = take(1)[0];
     if (at !== all.length) throw new Error('luck.bin is the wrong size');
     // What every window at every place adds to its row and to its column
     const rowPart = new Float32Array(10 * 4096 * R), colPart = new Float32Array(18 * 4096 * C), seen = new Float64Array(H);
@@ -181,8 +184,36 @@
       for (let i = 0; open.length && i < 40; i++) { const h = fixed.slice(); for (const { weight, ends } of open) ends.forEach((f, t) => f.forEach((v, c) => { h[c] += weight * weights[t] * v; })); settle(h); }
       return { average: weights.reduce((sum, w, t) => sum + w * LEVELS[t], 0), steady, varying, weights, games: recent.length };
     }
-    function forPlayer(player, state, own, f) { // f of a setting, averaged over how good this game may be, given how it's going
+    // Kinds of strength. Each is a line of players, from averages of 0 to 7 Tetrises a game by quarters. `start` is their chances of each count, `pieces` how many
+    // they play in a game that ends on each count, `scale` the kind's own figure for them, and forecast(f, weights) the chances from a board, over a spread of them.
+    const mix = (weights, each) => { const sum = new Array(COUNTS).fill(0); let used = 0; weights.forEach((w, t) => { if (w > 1e-6) { used += w; each(t).forEach((v, c) => { sum[c] += w * v; }); } }); return sum.map(v => v / used); };
+    const FAMILIES = [
+      { id: 'levels', name: 'Many kinds of player', default: true, start: startLevels, pieces: piecesLevels, scale: LEVELS, say: v => `level ${v.toFixed(1)}`, forecast: (f, weights) => mix(weights, t => f(SETTINGS[t])) },
+      { id: 'luck', name: 'Our best player with bad luck', start: startLuck, pieces: piecesLuck, scale: scaleLuck, say: v => `luck ${v < 0 ? '\u2212' : '+'}${Math.abs(v).toFixed(1)}`,
+        forecast: (f, weights) => { const p = f(strong); return mix(weights, t => { const q = p.map((v, c) => v * weightsLuck[t * COUNTS + c]), all = q.reduce((a, b) => a + b, 0); return all > 0 ? q.map(v => v / all) : p; }); } },
+    ];
+    // Quitting when restart() says so takes this share of the pieces to make a goal that comes up in so many games
+    const SAVED = [[0, .42], [.007, .42], [.02, .48], [.05, .54], [.08, .56], [.12, .62], [.22, .69], [.3, .73], [.4, .79], [.55, .86], [.65, .9], [.77, .94], [.88, .975], [1, 1]];
+    const saved = p => { let i = 0; while (i < SAVED.length - 2 && SAVED[i + 1][0] < p) i++; const [a, u] = SAVED[i], [b, v] = SAVED[i + 1]; return u + (Math.min(1, p) - a) / (b - a) * (v - u); };
+    const logFactorial = x => { let v = 0; for (; x < 8; x++) v -= Math.log(x + 1); return v + (x + .5) * Math.log(x) - x + .9189385332046727 + 1 / (12 * x) - 1 / (360 * x * x * x); }; // of any number from 0
+    // How likely each player of the line is, when all were alike before: how well a best of `best`, had `times` times and never beaten, fits that many
+    // pieces. Half the weight is on someone who plays every game out, half on someone who quits by the rule while after one more than their best.
+    function player({ kind, best = 0, times = 1, pieces = 0, quits = .5 } = {}) {
+      const k = FAMILIES.find(f => kind ? f.id === kind : f.default); if (!k) throw new Error(`no such kind: ${kind}`);
+      best = Math.min(10, Math.max(0, Math.floor(best) || 0)); times = Math.max(1, Math.floor(times) || 1); pieces = Math.max(0, pieces || 0);
+      const log = LEVELS.map((_, t) => {
+        const s = Array.from(k.start.subarray(t * COUNTS, t * COUNTS + COUNTS), v => Math.max(v, 1e-12)), L = k.pieces.subarray(t * COUNTS, t * COUNTS + COUNTS), at = s[best]; let below = 0, more = 0, long = 0;
+        for (let c = 0; c < COUNTS; c++) if (c < best) { below += s[c]; long += s[c] * L[c]; } else if (c > best) more += s[c];
+        const ways = [1, saved(more > .01 ? more : at + more)].map(share => {
+          const n = pieces / share; if (!best) return n / L[0] * Math.log(at);
+          const rest = Math.max(n - times * L[best], 0) / (long / below); return times * Math.log(at) + rest * Math.log(below) + logFactorial(rest + times) - logFactorial(rest) - logFactorial(times);
+        }), top = Math.max(...ways); return top + Math.log((1 - quits) * Math.exp(ways[0] - top) + quits * Math.exp(ways[1] - top));
+      }), top = Math.max(...log), raw = log.map(v => Math.exp(v - top)), all = raw.reduce((a, b) => a + b, 0), weights = raw.map(v => v / all), over = a => weights.reduce((sum, w, t) => sum + w * a[t], 0);
+      const strength = over(k.scale); return { kind: k.id, strength, strengthText: k.say(strength), average: over(LEVELS), weights };
+    }
+    function forPlayer(player, state, own, f) { // f of a setting, averaged over how good this player may be
       if (typeof player === 'number') return f(averageOf(player));
+      if (player.kind) return FAMILIES.find(k => k.id === player.kind).forecast(f, player.weights);
       const fit = player.varying ? fits(state, own) : player.weights.map(() => 1), w = player.weights.map((v, t) => v * fit[t]), all = w.reduce((a, b) => a + b, 0), sum = new Array(COUNTS).fill(0); let used = 0;
       w.forEach((v, t) => { if (v > 1e-6 * all) { used += v; f(SETTINGS[t]).forEach((q, c) => { sum[c] += v * q; }); } }); return sum.map(v => v / used);
     }
@@ -199,7 +230,7 @@
       if (state.tetrises >= goal) return { chance: 1, fresh, goOnFrom: 0, restart: false };
       const chance = atLeast(state), goOnFrom = 0.6 * fresh * state.left / 100; return { chance, fresh, goOnFrom, restart: chance === 0 || chance < goOnFrom };
     }
-    return { odds, chances, level, restart, now, after, fits: state => fits(state, judge(state.left)(read(state)).own) }; // now and after take the network's own setting, for the tests
+    return { odds, chances, kinds: FAMILIES.map(({ id, name, default: d }) => ({ id, name, default: !!d })), player, level, restart, now, after, fits: state => fits(state, judge(state.left)(read(state)).own) }; // now and after take the network's own setting, for the tests
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = makeLuck; else root.makeLuck = makeLuck;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

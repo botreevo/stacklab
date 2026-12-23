@@ -277,6 +277,17 @@ Paid for Tetrises only after 1,000 updates on line scores, the [simple recipe](R
 - **Without the residual layer and the survival output** (Turbo7's runs, added before any race): the same four seeds, flags and steering, plus `-DRESIDUAL=0 -DSURVIVAL=0`, against the new networks above as their unchanged pairs. Same races, search and judge, and one price of their own set by timing in the same way. The parts can go at full length if the mean over the four pairs is -0.10 or better. They stay if it is below -0.10 by more than twice its error. Anything else is unresolved. These runs decide nothing about the first question.
 - **If three pairs finish well before the fourth,** they may be reported as three of four, but the rule is applied only to all four.
 
+## Rows only at full length (fixed 23 December, 08:25 UTC, before any of these runs)
+
+[At 8,200 updates](RECIPE.md#reading-the-board-by-rows-only) reading the board by rows only is level with search at equal time, 0.16 ± 0.04 Tetrises worse without it, and takes 0.46 times as long to train. Does that hold at full length?
+
+- **Runs:** `-DCOLF=0` on top of the recipe without the residual layer and survival output (RS), everything else as in [the full-length runs](#the-simple-recipe-at-full-length-paid-for-tetrises-fixed-23-december-before-any-race). Seeds 2469936583, 2501002904, 1275129357 and 642556484, steered to a right well at 2,400. The other side is `models/RS-SEED-27800-avg1000.bin`. The network scored is the 1,000-update average.
+- **Two marks from the same runs.** 27,800 updates is the equal-updates test and the one the rule is about. The runs then carry on to 60,400, which is 27,800 / 0.46: equal training time, by the timing already published.
+- **Races:** with search, 340 pieces, blocks 0–7, 2,048 a network, once, the same search and pieces as RS, which plays at price .0007. Rows only gets one price for all eight networks, within 5% of RS's time a move, from timing alone on block 60 before any search score is seen. Tetrises a race, luck out with taught seed 1 as the judge. The error is the spread between the four pairs.
+- **The columns can go at full length** if rows only at 27,800 averages −0.10 or better. They stay if it's below −0.10 by more than twice its error. Anything else is unresolved.
+- **At equal training time,** rows only is called better if it averages at least +0.10 with three of the four pairs ahead. Anything else is "not shown to be better". This can't overturn the rule above.
+- **Beside it:** the difference without search (blocks 0–31, 8,192 races), Tetris rate, topping out and NES score. A run that locks up with every board full is reported as a failure of the recipe. Four seeds, and none are added.
+
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
 
 The four-network teacher missed the [rule set for it](#is-the-four-network-teacher-better-with-search-fixed-23-december-0300-utc-before-any-race) with search. But the 5x teachers were also level under search, and their students set the record. So this tries it, against simply training for longer.

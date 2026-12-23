@@ -569,6 +569,8 @@ The first two would make one person's skill mean different things for different 
 - Skill enters as the dealer's budget does in [the 340-piece networks that are told theirs](src/spatial.h), beside the pieces to come, and starts at no effect.
 - Error weights, network size and what counts most follow whatever step 1 settles on.
 
+**The trainer is built and tested** ([`src/skill.c`](src/skill.c), `make test-skill`, 23 December), and hasn't been run beyond 40 updates to time it. Near the end of a game, where every line of play can be worked out, its claims match games dealt by their own odds. Before any training it plays the same games as step 1's network at best play. An update takes about .45 seconds with four programs running, the top of the range below.
+
 **Finished means** (fixed 10:42 UTC, before any code for it):
 1. **At the top** it's as good as step 1's network at every goal: not behind by more than twice the error, 40,000 games a goal.
 2. **Its chances come true.** At t = .05, .1, .2, .4, .6, .8 and 1, going for each of 2, 4, 6, 8 and 9: with 100, 90, ... 10 pieces to come, the mean chance of each final count is within 2 points of what happens, and within 3 in each band of claims with 1,000 boards or more. Twice the error is allowed on top. 4,000 games each.

@@ -22,6 +22,7 @@
 #undef main
 #include "slips.h"
 enum {Pieces100=100,Counts=11};
+static int anyCount; // KINDS=1: the 11 outputs are kinds of player instead, and a board's `final` is its kind: tools/levelvary.py
 typedef struct {uint16_t rows[20];uint8_t left,made,final,topped;float slip;uint32_t game;} Seen;
 static uint32_t scatter(uint32_t x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^x>>16;}
 static Board boardOf(const Seen *k){Board b={0};for(int i=0;i<20;i++){b.rows[i]=k->rows[i];for(int j=0;j<10;j++)if(k->rows[i]>>j&1)b.cols[9-j]|=1u<<(19-i);}return b;}
@@ -50,7 +51,7 @@ typedef struct {float mean[Own],scale[Own],in[In+1][Hidden],out[Hidden+1][Counts
 static Level net,mom,var,grad;
 static void ownInputs(Board b,int left,float *x){b.horizon=left;b.finished=0;Cache c;x[Own-1]=cached(&b,&s.target,&c);memcpy(x,c.h,sizeof c.h);memcpy(x+D,c.sum,sizeof c.sum);memcpy(x+2*D,basis[left],INPUTS*sizeof(float));}
 static void bumps(float t,float *x){for(int i=0;i<Bumps;i++){float d=t*(Bumps-1)-i;x[i]=exp(-.5*d*d);}}
-static int mostToCome(const Seen *k){int cells=0;for(int i=0;i<20;i++)cells+=__builtin_popcount(k->rows[i]);int m=(cells+4*k->left)/40;return m<Counts-1?m:Counts-1;}
+static int mostToCome(const Seen *k){if(anyCount)return Counts-1;int cells=0;for(int i=0;i<20;i++)cells+=__builtin_popcount(k->rows[i]);int m=(cells+4*k->left)/40;return m<Counts-1?m:Counts-1;}
 static void run(const Level *f,const float *x,int most,float *h,float *p){ // x scaled; p over the Tetrises to come
  memcpy(h,f->in[In],Hidden*sizeof(float));mul(In,Hidden,1,x,(const float*)f->in,h);for(int j=0;j<Hidden;j++)h[j]=h[j]>0?h[j]:.05f*h[j];
  memcpy(p,f->out[Hidden],Counts*sizeof(float));mul(Hidden,Counts,1,h,(const float*)f->out,p);
@@ -133,7 +134,7 @@ static void dealGames(double slip,float t,uint32_t seed,int count,const char *pl
  fclose(f);
 }
 int main(int argc,char **argv){
- assert(argc>=4);initTables();initBasis();readNet(argv[2],&s.target);build(&s.target,&slow);
+ assert(argc>=4);anyCount=getenv("KINDS")!=0;initTables();initBasis();readNet(argv[2],&s.target);build(&s.target,&slow);
  if(!strcmp(argv[1],"games")){assert(argc==6);games(strtoul(argv[3],0,10),atoi(argv[4]),argv[5]);return 0;}
  if(!strcmp(argv[1],"deal")){assert(argc==8);dealGames(atof(argv[3]),atof(argv[4]),strtoul(argv[5],0,10),atoi(argv[6]),argv[7],getenv("MISTAKE")&&!strcmp(getenv("MISTAKE"),"random"));return 0;}
 #if SPATIAL

@@ -444,13 +444,15 @@ The yardstick is a forecast fitted to that player's own games. Test players, non
 **3. When to suggest a new game.** One player, the strong network slipping 10%, with a forecast of its own. For a target of n or more, r is the best rate of hits per piece played, and the best rule goes on only while the chance is above r times the pieces still expected under that rule. It's found by going backwards over many saved games, then checked on others, against: never quitting; quitting when chance / starting chance < pieces left / 100; and quitting when the chance < r' x pieces left, with the best r'. A hit ends the game. Targets: reached about 1 game in 100, 1 in 7 and 1 in 2. The measure is hits per 1,000 pieces, as a share of the best rule's.
 
 
-**4. Players who vary from game to game (fixed 23 December, 08:50 UTC, before any of it was fitted or scored).** Every forecast so far is wrong by up to 14 points for a player who slips on 2% of moves in half its games and 30% in the others. One level can't describe it, and nothing in the forecast notices how the game in hand is going. Two additions, tried apart and together:
+**4. Players who vary from game to game (fixed 23 December, 08:46 UTC, before any of it was fitted or scored).** Every forecast so far is wrong by up to 14 points for a player who slips on 2% of moves in half its games and 30% in the others. One level can't describe it, and nothing in the forecast notices how the game in hand is going. Two additions, tried apart and together:
 - *a spread beside the average:* a game's level is drawn from a beta distribution over 0 to 7 Tetrises, with the player's average and a spread. Both are learned from the player's final counts, half the chance beforehand being on no spread at all. The coordinator's idea.
 - *the game in hand:* a second small network, fitted on games of three networks slipping 0 to 50%, says how likely this board, with these pieces left and Tetrises made, is at each level. Its answer reweights the levels before the forecast is averaged over them.
 
 Test players: the nine of part 1, and three more that vary: 13,342 weights or 1,003 slipping 10%, a coin toss a game; 1,003 weights or 13,342 slipping 5%, the same; and the strong network slipping 10% in three games of four and not at all in the fourth. Each history is 10, 30, 100 or 1,000 games drawn from 4,000, 60 histories a player. The measures are those of part 1: the gap by stretch, and log loss added over the best of these forecasts with 1,000 games.
 
 It goes in the browser package if, with 30 games known, it brings the worst gap for every varying player under 5 points without making any steady player's worst gap more than half a point worse than now. If only one addition is needed, only that one goes in.
+
+*After the first scoring (08:57 UTC).* Both are needed, and together they bring every varying player under 3 points at 30 games. But three steady players, those making under one Tetris a game, get 0.6 to 0.7 points worse there, not 0.5. So the chance beforehand of no spread goes from 50% to 80%, and it's scored once more by the same rule, on fresh games of every player and fresh histories. If it misses again it stays out.
 
 ## Does aiming to win still gain with the newest best player's search? (fixed 23 December, before any game)
 
@@ -496,3 +498,20 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **With search:** the same player with search plays the deals in each tenth of predicted chance, as many of each as time allows, chosen before it plays. The kind deals should still be the kind ones, by the same rank order and about the same ratio between tenths.
 - **8 or more, and every n below ten,** waits for the new network, and is scored by real results.
 
+## The best small copy with search on fresh races (fixed 23 December, 09:08 UTC, before any scored race)
+
+[The best 13,342-weight copy leads Tetris-only 1 up to about 60 µs a move](RESULTS.md#the-best-small-copy-with-search-against-the-record-network), but it was picked as the best of four partly on those same races. Does it lead on races nobody has used?
+
+- **Players:** `results/size/xs2-tetris-4-20000.bin` and `models/taught/tetris-only-1-24000-avg3000.bin`, 340 pieces, with the builds, pruners and tables of the first comparison, as given by Turbo9. Checked first: both repeat 64 of its stored races at each of the settings tried.
+- **Three times a move.** The large network keeps settings from the first comparison. The small one's price is set by timing alone, 245 back-to-back pairs of 40 races on block 4:
+
+| About, µs on the first comparison's scale | Tetris-only 1 | Small | Small's time over the large one's |
+|---:|---|---:|---:|
+| 31 | no search | .4 | 1.008 ± 0.016 |
+| 39 | 1 | .25 | 1.004 ± 0.017 |
+| 51 | .3 | .08 | 0.997 ± 0.016 |
+
+- **Races:** 8,192 a setting on **blocks 200–231, which no note or saved race has used. They count as used at 340 pieces from now on.** The same pieces for all. Expected error ±0.02 with luck out.
+- **Test, at each time:** Tetrises a race, paired, luck out, judged by taught seed 1 without search. It's confirmed at a time if the small network leads there by more than 2 standard errors.
+- **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
+- No partial results are read. Whatever it shows is published.

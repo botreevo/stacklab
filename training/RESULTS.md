@@ -4246,9 +4246,30 @@ The odds use one fixed player, averaging 4.2, for everyone. On fresh games luck 
 
 [Every player and forecast](results/luck/forecast-players.csv), [few games](results/luck/forecast-few-games.csv). [`src/level.c`](src/level.c), [`tools/levelgames.sh`](tools/levelgames.sh), [`tools/level.py`](tools/level.py), [`tools/levelfew.py`](tools/levelfew.py).
 
+#### Players who are careful in some games and careless in others
+
+**Two additions together fix the forecast for players who vary from game to game: a spread beside the player's average, and a look at how the game in hand is going. The worst gap goes from 14.0 points to 2.4 with 30 games known. Neither works alone.** They narrowly missed the bar I'd set for steady players. The coordinator chose to switch them on in the [browser package](browser/README.md) all the same, because real people's games surely differ, and under a point is a fair price for someone who almost never makes a Tetris. Method, measures and bar were [fixed beforehand](PLAN.md).
+
+The spread says that a game's level is drawn from a range, which is learned from the player's final counts. A second small network, fitted on boards of 352,000 games by three networks, says how well a board, its pieces left and its Tetrises so far fit each level. Worst gap in points up to ten pieces from the end, 30 games known, fresh games of every player:
+
+| Player | One level | Spread | Game in hand | **Both** |
+|---|---:|---:|---:|---:|
+| slips 2% or 30%, by the game | 14.0 | 17.2 | 13.6 | **2.4** |
+| 13,342 weights or 1,003 slipping 10% | 8.1 | 5.4 | 8.1 | **2.8** |
+| slips 10% in three games of four, never in the fourth | 6.2 | 4.3 | 6.2 | **3.3** |
+| 1,003 weights or 13,342 slipping 5% | 1.6 | 1.6 | 1.7 | **1.9** |
+| eight steady players | 0.1 to 2.2 | 0.3 to 2.3 | 0.1 to 2.2 | **0.3 to 2.3** |
+
+- **Why both.** Without the spread, 30 games say there's one level, and nothing in the game in hand may change that. Without a look at the game, a spread is right at the start and then wrong, since halfway through it's fairly clear which kind of game this is.
+- **It works from ten games on,** less well: 7.0 for the first player, against 13.7.
+- **The bar.** Every varying player under 5 points at 30 games, and no steady player more than 0.5 worse. The first scoring missed on three steady players making under one Tetris, by 0.1 to 0.2. I made "no spread" likelier beforehand, 80% instead of 50%, and scored it on fresh games. It missed again, on one: the player making 0.18 went from 0.9 to 1.6. That's still a small gap.
+- **An abandoned game shouldn't be judged by its board's level.** That reads a network with a style of its own wrongly: 4.05 for the 1,003 weights, who make 4.91. Spreading it over how it could have ended gives 4.88.
+
+[First scoring](results/luck/forecast-varying-1.csv), [second](results/luck/forecast-varying-2.csv), [the browser package itself](results/luck/browser-varying.csv). [`tools/levelvary.py`](tools/levelvary.py).
+
 #### When to start again
 
-**A player after n or more Tetrises, who may quit and start again, should do so when the chance of making it falls below about 0.8 x the starting chance x pieces left / 100, or 0.6 x for the rarest goals. That's within 3% of the best rule for goals up to 6, and a hit takes a quarter to a half fewer pieces than playing every game out.** The measure is Andrew's: pieces played for each hit, every piece counted. The strong network slipping on 10% of moves, 1.52 Tetrises a game, with a forecast of its own:
+**A player after n or more Tetrises, who may quit and start again, should do so when the chance of making it falls below 0.6 x the starting chance x pieces left / 100. That's within 1% of the best rule on average, for players and goals of every level. For a goal made in under a quarter of games it takes 30 to 60% fewer pieces than playing every game out.** The measure is Andrew's: pieces played for each hit, every piece counted. The strong network slipping on 10% of moves, 1.52 Tetrises a game, with a forecast of its own:
 
 | Goal | Games that make it | Never quit | Quit under start x left / 100 | x the best multiple | Best rule | Games it quits |
 |---|---:|---:|---:|---:|---:|---:|
@@ -4266,6 +4287,25 @@ Eight or more came up in 0.09% of games, too few to say.
 - **The rule of thumb quits a little too early.** Its multiple of 1 costs 3 to 11% more than the best rule.
 - **It's patient at first and then strict.** For 3 or more, with 70 left it goes on above 34% of the starting chance, with 50 left above 25%, with 20 left above 10%.
 - **Knowing how high the stack is adds 1% at most.** The chance already says it.
+
+**For every level and goal,** using the one forecast for everyone, set to each player's average: **0.6 x the starting chance x pieces left / 100** is the best simple line. Over 57 pairs of player and goal it needs 1.0% more pieces than each pair's best rule, and 7.2% at worst. 0.8 x is as good for most goals (2.3%) but up to 30% worse for rare ones, and 1 x can quit nearly everything at the first piece. The browser package uses 0.6.
+
+| Player | Average | Goal | Games that make it | Never quitting | This rule | Best rule | Games it quits |
+|---|---:|---|---:|---:|---:|---:|---:|
+| strong, slips 12.6% | 1.0 | 1 or more | 53% | 74 | 51 | 49 | 60% |
+| strong, slips 12.6% | 1.0 | 2 or more | 27% | 199 | 133 | 129 | 80% |
+| strong, slips 12.6% | 1.0 | 4 or more | 6% | 1,124 | 624 | 628 | 93% |
+| strong, slips 6% | 2.9 | 3 or more | 54% | 121 | 102 | 102 | 55% |
+| strong, slips 6% | 2.9 | 5 or more | 24% | 339 | 247 | 245 | 78% |
+| strong, slips 6% | 2.9 | 7 or more | 5% | 1,799 | 927 | 908 | 94% |
+| 1,003 weights | 4.9 | 5 or more | 62% | 136 | 122 | 121 | 38% |
+| 1,003 weights | 4.9 | 7 or more | 22% | 428 | 295 | 292 | 79% |
+| 1,003 weights | 4.9 | 8 or more | 7% | 1,293 | 699 | 675 | 93% |
+| strong | 6.4 | 7 or more | 56% | 170 | 149 | 148 | 48% |
+| strong | 6.4 | 8 or more | 28% | 357 | 266 | 263 | 75% |
+| strong | 6.4 | 9 or more | 5% | 2,006 | 1,088 | 1,108 | 94% |
+
+[Every pair](results/luck/newgame-levels.csv).
 
 Rules were found on half of the games and scored on the other half. [Every rule](results/luck/newgame.csv), [the cut-off at every piece](results/luck/newgame-cutoffs.csv). [`tools/newgame.py`](tools/newgame.py) takes any player's chances and goal.
 

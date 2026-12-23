@@ -441,6 +441,8 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Chosen at 09:01 UTC, before the test:** sixteen fits were judged on `v.txt`. The one to test is `d4`: 100,000 steps of 6 positions at rate .0002, `LEAF=1 GAP=5 HOLD=.03`, on the 194,333 positions of Turbo3's first set and chunks 12001–12100 and 15001–15100. Its error variance falls by 17.7 ± 1.9% there. Three others with nearly the same settings give 15.1 to 17.6%.
 - **The races, fixed at the same time:** the same fit with seeds 2 and 3, 4,096 races each on blocks 0–15, set up as [Turbo3's four-times fits](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label): the record's search with Tetris-only 1's own pruner and table, against its stored races, each at the price that gives it Tetris-only 1's network evaluations a move within 3%, set on block 60 without looking at scores. Judged by taught seed 1, plain beside it. The result is the mean of the two leads, and it counts if that is more than two standard errors above 0.
 
+**Done: the test passes,** −15.3 ± 1.9%, **and the races count,** +0.041 ± 0.016 ([results](RESULTS.md#teaching-the-network-the-searchs-own-opinion)).
+
 ## One network taught by both the search's opinion and playouts (written 23 December, 09:09 UTC, before any combined fit)
 
 [Playouts](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label) and [the search's own opinion](#teach-the-network-the-searchs-opinion-of-the-boards-the-search-ends-on-written-23-december-0615-utc-before-any-bulk-label) each cut the search's error by about 15%. Do they add up? Two ways are tried:

@@ -1731,6 +1731,37 @@ If that goes on, 15% on the test needs about four times the labels, so about thr
 
 [Test landings](results/playouts/test.csv.gz) · [every fit on validation](results/playouts/validation.csv) · [the network tested](models/playouts/tetris-only-1-searchfit.bin). Labels come from [`headroom.c`](src/headroom.c) through [`playout_labels.py`](tools/playout_labels.py), are revalued by [`revalue.c`](src/revalue.c) and scored by [`playfit.py`](tools/playfit.py).
 
+### Four times the labels
+
+**Four times the labels cut the search's error further, by 16% in place of 10%, but didn't make more Tetrises than the first fit.** The two new networks lead Tetris-only 1 by 0.074 ± 0.016 Tetrises a race on average, luck out. The first fit led by 0.090 ± 0.018 on the same races. By [the rule fixed beforehand](PLAN.md#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label), a second round needed more than 0.09, so **it isn't worth it on this result.**
+
+4,096 paired races each on blocks 0–15, with Tetris-only 1's pruner and table. The new networks race at price .00026 and Tetris-only 1 at .0002, to look at about as many boards.
+
+| | Tetrises, luck out | Lead, luck out | Lead, plain | NES score, % of max | Topped out | Average luck, points | Network evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Four times, seed 1 | 24.36 ± 0.01 | +0.074 ± 0.017 | +0.128 ± 0.056 | 75.29 | 17.1% | +71 ± 61 | 949 |
+| Four times, seed 2 | 24.36 ± 0.01 | +0.074 ± 0.018 | 0.000 ± 0.056 | 74.93 | 17.9% | −89 ± 65 | 963 |
+| **Mean of the two (the main result)** | | **+0.074 ± 0.016** | +0.064 ± 0.050 | 75.11 | 17.5% | | |
+| First fit, at price .0002 | 24.37 ± 0.02 | +0.090 ± 0.018 | +0.076 ± 0.055 | 75.14 | 16.8% | −14 ± 63 | 11% more than Tetris-only 1 |
+| Tetris-only 1 | 24.28 ± 0.01 | | | 74.98 | 13.8% | +4 ± 61 | 970 |
+
+The error on positions, on the validation races and on 3,418 new test positions (seeds 40001–40016):
+
+| Positions labelled | Steps | Validation: error variance falls by | New test | Worth of the changed choices, points a position |
+|---:|---:|---:|---:|---:|
+| 109,678 | 3,000 | 11.3 ± 2.7% | | |
+| 219,013 | 6,000 | 13.1 ± 2.2% | | |
+| 329,144 | 9,000 | 15.6 ± 2.2% | | |
+| 438,834, seed 1 | 12,000 | 17.6 ± 2.2% | **16.0 ± 1.9%** | +0.54 ± 0.20 |
+| 438,834, seed 2 | 12,000 | 17.4 ± 1.9% | **16.6 ± 2.0%** | +0.60 ± 0.20 |
+
+- **Past the first fit, less error hasn't meant more Tetrises.** The races can't rule out a gain of a few hundredths over the first fit: seed 1 less the first fit is −0.016 ± 0.017. The first fit also looked at 11% more boards. But an expected gain in proportion to the error, about 0.05, didn't show. So a candidate shouldn't be picked on this error alone.
+- **They top out more often,** 17.5% against 13.8%. Half of those races end on the last piece or the one before. Pieces lost to topping out are 3.1 and 3.7 a race against 3.2.
+- Holding other landings less (`HOLD=.01`) left a little less error on validation, 19.1 ± 2.5%, which isn't a clear difference. It wasn't tested or raced.
+- These are development races, not a record or a confirmation.
+
+[Every race](results/playouts/races-440k.csv.gz) · [test landings](results/playouts/test-440k.csv.gz) · [the networks](models/playouts/)
+
 ## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.

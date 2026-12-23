@@ -194,6 +194,7 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Main result:** the mean of the two seeds' leads. It's worth a second round, labels from the new network's own play, if that is more than the 0.09 of the first fit. The better seed isn't picked for a record on these races alone.
 - **Expected, written at 07:05 UTC before any of these fits:** a lead of +0.06 to +0.13 Tetrises.
 - **Fixed at 08:54 UTC, before the races:** the error variance falls by 16.0 ± 1.9% and 16.6 ± 2.0% on 3,418 fresh test positions. Both networks (`models/playouts/tetris-only-1-searchfit-440k-{1,2}.bin`) race at price .00026: 947 and 949 network evaluations a move against 961 for Tetris-only 1 at .0002, over 128 races on block 60.
+- **Result:** the mean lead is +0.074 ± 0.016 Tetrises, luck out, both seeds alike. That's in the expected range but under the 0.09 a second round needed ([results](RESULTS.md#four-times-the-labels)).
 
 ## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
 

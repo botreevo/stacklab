@@ -425,3 +425,4 @@ The yardstick is a forecast fitted to that player's own games. Test players, non
 - **Rival:** the best player before it (`five-pair-1-24000-avg3000`, price .00115, NES score), as before. From empty boards the rival must be a different network.
 - **Starts, all new:** 2,000 uneven from both sides (seed 31, from games 3992000000 on) and 4,000 empty (games 3967000000 on). Played once.
 - **Measure:** the gain in win share with luck out, paired by start, on each kind of start separately. The plain gain is reported beside it. It holds if both are over two standard errors.
+- **Beside it, the direct match** (suggested by the coordinator): the version that aims to win against the newest best player itself, on the same 2,000 uneven starts from both sides. Two copies of the best player would win exactly half each, so its win share less 50 is the gain. The forecast of the rival is still the older best player's. No empty boards here, as both sides use one network.

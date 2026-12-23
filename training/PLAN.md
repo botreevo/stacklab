@@ -730,3 +730,16 @@ The first of the ideas in [What could get past +0.09?](#what-could-get-past-009-
 - **If none is ahead** by more than one standard error of the paired difference, nothing is raced, and that's the answer. A best of four or more flatters itself, so being ahead here is only a reason to go on.
 - **Then a second seed** of the settings chosen, and **one test** of seed 1 on new positions, seeds 43001 to 43032, made as the others were.
 - **Then races:** both seeds, 4,096 each on blocks 0–15, against the candidate, with Tetris-only 1's pruner and table, at the price that gives as many network evaluations a move as the candidate at .00028, to within 1.5%, on block 60. Tetrises a race, paired, luck out, judged by taught seed 1. It's better if the mean of the two leads the mean of the candidate's two by more than 2 standard errors. Expected error: about 0.014, so a gain under about 0.03 won't show.
+
+## Does repeating the step from the new network gain again? A first look (fixed 23 December, 12:43 UTC, before any of its labels)
+
+Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-nothing-here-is-approved-or-running), with idea 3 in a cheaper form, as the coordinator approved at 11:41 UTC. The record candidate (`models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`), called C, makes new playout labels from its own races and is taught by them. Turbo1 has idea 1.
+
+**Why close positions.** On 15,367 positions already used, 82% of what C's changed choices gain comes from the third where Tetris-only 1 puts the best two landings under 20 points apart. Looking for positions where a much deeper search disagrees was tried first: it costs about 0.5 s a position, ten times a label, so it's dropped. Keeping only close positions, from every move in place of every fourth, should give about three times as many close positions an hour.
+
+- **Two kinds of label,** both by C with the settings of [`tools/playout_labels.sh`](tools/playout_labels.sh), 5.5 core-hours each: *as before* (`GAP=75 STEP=4`, seeds 44001 on) and *close* (`GAP=20 STEP=1`, seeds 45001 on). 6 playouts a landing, 10 pieces.
+- **Fits:** each from C, with search values and leaves made by C. `RATE=3e-4 HOLD=.01 LEVEL=.1 FREE=1 MARK=10`, 5,500 steps for both, seeds 1 and 2.
+- **Test:** what each fit gains over C, move by move, with [`src/changes.c`](src/changes.c): 1,500 races of the fit's own, seed 46001, the same pieces for all. Every move where the two choose differently, with the races' search, is played on 16 times by C for 30 pieces. The result for a kind is the mean of its two seeds.
+- **Rule:** the full step (about 2,000 chunks) is proposed to the coordinator if the better kind gains at least 0.02 Tetrises a race after 30 pieces and more than two standard errors. It uses the close kind if that leads the other by more than two standard errors, or gains more after both 10 and 30 pieces; otherwise the kind as before. If neither kind passes, the idea is closed at this size.
+- **Weak points:** two kinds are two chances. The player that plays on is C itself, so a gain only the fit can see is missed. This is a fifth of the labels C had, so a small gain here doesn't show what a full step gives.
+- **Expected:** +0.02 for labels as before, +0.03 for close ones.

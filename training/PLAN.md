@@ -699,7 +699,7 @@ If a separate layer of outputs is needed for honest chances, as in step 1, it's 
 
 **Time,** on four cores once step 1 is finished: about 1 hour to build and test, 4 to 6 hours for three runs side by side of 48,000 updates (as many as step 1's two rounds, at .3 to .45 seconds each), and 2 hours of checks. So 7 to 9 hours if the first round passes, and about 6 more if it needs a second, as step 1 did. The unknown is whether 64 sums made for best play can also hold what matters to a weak player. The first hour of training shows that at t = .2 and .4, and a wider network, which step 1 is already testing, is the answer if they can't.
 
-## Perfect tens: is there anything left to teach? (fixed 23 December, 20:58 UTC, before any of its numbers)
+## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.
 

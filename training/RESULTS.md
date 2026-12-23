@@ -3692,15 +3692,65 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 
 </details>
 
+### Giving a new network its own search
+
+**Every stronger network should be raced with a pruner and table fitted to its own family.** The record setting's pruner came from another network and cost about 0.1 Tetrises. It takes about 1 hour 30 minutes on four cores, unattended, and then about 5 for the timing.
+
+1. **Fit both** ([`tools/refit.sh`](tools/refit.sh)). It carries on from the last finished step if stopped. `PYTHON` needs torch and numpy. Leave out `FLAGS` for a network that plays for NES score.
+
+   ```bash
+   FLAGS=-DTETRIS_ONLY=1 PYTHON=python3 tools/refit.sh models/NETWORK.bin fit "ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"
+   ```
+
+   | Step | Time | Cores |
+   |---|---:|---:|
+   | Label the network's own boards | 15 min | 2 |
+   | Fit the pruner | 50 min | 1 |
+   | Record its searches | 20 min | 4 |
+   | Fit the table | 1 min | 1 |
+
+   Check `fit/screen.csv`: at mass .8 the best reply should be lost about 4% of the time, keeping about 1.8. A borrowed one from another family loses 6 to 7%.
+
+2. **Build the player:**
+
+   ```bash
+   make -s ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1" BUILD=build-search build-search/race
+   ```
+
+3. **Set the price by timing alone** ([`tools/turns.py`](tools/turns.py)), against the player it has to match. Start at .0002 and .00025. Half as much again on the price saves roughly a sixth of the time.
+4. **Race it** with `PRICE=... PRUNE=99,.8 ADAPT=fit/three.txt PRUNER_NET=fit/pruner.net`.
+
+- **In a hurry, borrow from a close relative.** For Tetris-trained networks that's `tetris-only-1-24000-avg3000`, [pruner](models/pruner/tetris-only-1-24000-avg3000-medium.net) and [table](models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt). That network was only 0.02 Tetrises worse with taught seed 1's, at a price that takes a tenth longer. That's enough to choose between networks; fit the winner's own before a record attempt.
+- **A longer race than the network plans for** can't use `-DMEMO`, so its price needs its own timing.
+
 ### Which network goes for the record?
 
-**The test, fixed on 23 December at 04:50 UTC before its races.** Two players with the [better search](#better-search-with-the-same-network), each with a pruner and table fitted to its own games:
+**The test, fixed on 23 December at 04:45 UTC before its races.** Two players with the [better search](#better-search-with-the-same-network), each with a pruner and table fitted to its own games:
 
 - **A:** taught seed 1 (`five-pair-1-24000-avg3000`) at .00025, already played there.
 - **B:** `tetris-only-1-24000-avg3000`, built with `-DTETRIS_ONLY=1`, at .0002, with [its pruner](models/pruner/tetris-only-1-24000-avg3000-medium.net) and [its table](models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt).
 - **Equal time, set by timing alone:** over 240 races taking turns, A takes 1.022 ± 0.017 times the record setting's time and B 0.999 ± 0.017.
 - **Races:** blocks 24–31, 2,048 each, once. Neither player's settings were chosen there.
 - **Rule, the coordinator's:** more Tetrises a race with the luck out goes forward, judged by taught seed 1. Within one standard error it's A, which tops out less. Taught seed 2 as judge, the plain difference, NES score and topping out are given beside it.
+
+**Result: the Tetris-trained one goes forward.** It makes 0.162 ± 0.026 more Tetrises a race than A, and 0.319 ± 0.026 more than the record setting, all in equal time.
+
+| Blocks 24–31 | Tetrises, luck out | plain | NES score, % of max | Topped out | with 20+ pieces left |
+|---|---:|---:|---:|---:|---:|
+| Record setting | 23.98 ± 0.02 | 23.90 | 74.60 | 4.4% | 2.4% |
+| A, better search | 24.13 ± 0.02 | 24.12 | 75.16 | 4.4% | 1.8% |
+| B, Tetris-trained and better search | **24.29 ± 0.02** | 24.26 | 74.91 | 15.0% | 2.9% |
+
+| B less | Luck out, judged by taught 1 | judged by taught 2 | Plain | NES score, luck out |
+|---|---:|---:|---:|---:|
+| A | **+0.162 ± 0.026** | +0.148 ± 0.027 | +0.138 ± 0.077 | −0.19 ± 0.07 |
+| Record setting | +0.319 ± 0.026 | +0.320 ± 0.027 | +0.359 ± 0.078 | +0.20 ± 0.07 |
+
+- **The better search and the Tetris training add up:** +0.157 for the one, +0.162 for the other on top.
+- **A pruner and table of its own add little:** on blocks 16–23, B at .0002 leads A by 0.166 ± 0.026. With A's pruner and table, at a price that takes a tenth or so longer, it led by 0.148 ± 0.026.
+- **B tops out three times as often,** but mostly in the last 20 pieces, where it gambles for one more Tetris.
+- Average luck: −94 ± 83, −10 ± 80 and −38 ± 86 points.
+- [Every race](results/which-network/races.csv.gz), [timing](results/which-network/timing.csv).
 
 ### Training for Tetrises against training for NES score
 

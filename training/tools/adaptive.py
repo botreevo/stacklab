@@ -74,6 +74,7 @@ def write(path):
             for x in (sig[d],shift[d],meanCost[d],[PRIOR[d]],np.interp(np.arange(121)/10,grid,gain[d])):print(*(f'{y:.6g}' for y in x),file=f)
 if __name__=='__main__':
     write('adaptive.txt')
+    if os.environ.get('REPLAY')=='0':sys.exit()
     for d in range(2):print('spread moving to depth',d+1,'by height band (rows) and pieces left <12,<60,more:',sig[d].reshape(4,3).round(0).tolist())
     print('prior weight of the fitted shift, in candidates',np.round(PRIOR,2))
     def show(name,r):

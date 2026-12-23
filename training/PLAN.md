@@ -269,3 +269,21 @@ Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-
 - **First stage:** blocks 0–3, 1,024 races. If it's more than 2 standard errors behind in Tetrises, paired and luck out, it stops there. Otherwise it goes on to blocks 4–15, and the result is all 4,096.
 - **Luck** is judged by taught seed 1 without search, as for the other side.
 - **It leads** if it's more than 2 standard errors ahead with luck out over all 4,096. Between the two, taught seed 1 stays. Plain Tetrises, NES score and topping out are given beside it.
+
+## Record attempt at 340 pieces (fixed 23 December, 04:58 UTC, before any race; approved by the coordinator at 04:59)
+
+[It leads the record setting by 0.32 ± 0.03 Tetrises on development blocks](RESULTS.md#which-network-goes-for-the-record). This confirms it once on blocks 100–115.
+
+| | New player | Record setting |
+|---|---|---|
+| Network | `models/taught/tetris-only-1-24000-avg3000.bin` | `models/taught/five-pair-1-24000-avg3000.bin` |
+| Pruner, `PRUNE=99,.8` | `models/pruner/tetris-only-1-24000-avg3000-medium.net` | `models/pruner/five-642556484-8200-medium.net` |
+| Table | `models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt` | `models/adaptive/run1-three-ahead.txt` |
+| Price | .0002 | .00115 |
+| Build, beside `-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3` | `-DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1` | `-DMEMO=18` (same play as the record build) |
+
+- **Races:** all 4,096 of blocks 100–115, once each. The record setting is played again only to record its luck. Its scores are first compared with the stored races, and any that differ are reported.
+- **Main test:** Tetrises a race, paired, plain. It's a new record if the lead is more than two standard errors. The expected error is ± 0.055, against an expected lead of about 0.3.
+- **Beside it:** the same with the luck out (expected error ± 0.018), judged by `five-pair-1-24000-avg3000` and also by `five-pair-2-24000-avg3000`; each player's average luck and its error; NES score; topping out, in all and with 20 or more pieces left.
+- **Equal time:** 0.999 ± 0.017 of the record build's, over 240 races taking turns, measured before the plan.
+- **Nothing is chosen from these races,** and whatever they show is published.

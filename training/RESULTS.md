@@ -1717,6 +1717,8 @@ Same dial networks, same prices and same replay seed (47) as above; both seeds t
 - **The threshold costs the time, not the number of landings.** Above -10, best 6 takes no longer than best 3 (56 µs), and hardly longer than no search (55).
 - **Two ahead is dropped.** It matches the wider search on seed 1 and is much slower to replay. Two ahead on top of the wider search takes 127 µs.
 
+**Direct play with the wider search: 3 deaths in 500M pieces, 6.65M (2.28–32.3M) Tetrises a life at a 39.9% rate and 49.6% of max.** 2 deaths in 250M pieces on seed 1, 1 in 250M on seed 2. The equal-time search is still to play, so there is no verdict yet. [Totals](results/tetris-larger-dial-search-direct.csv), [streams](results/tetris-larger-dial-search-streams.csv).
+
 Direct play, rule set on 23 December before any of it ran:
 
 - **Two searches at about equal time:** best 6 above -13 (79 µs) and best 3 above -13.6 (about 77, between 74 measured at -13.5 and 93 at -14). 250M pieces on each dial seed, so 500M a search, on the same streams: 9801–9850 for seed 1, 9851–9900 for seed 2. The second search also gets the replay estimates above.

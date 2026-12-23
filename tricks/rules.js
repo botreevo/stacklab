@@ -27,11 +27,11 @@ const Rules=(()=>{
   const free=s.pieces-game.dealt-(s.last?1:0),u=random();
   if(s.last&&free===0)return LONG;
   if(s.finish){const types=finishers(game,s);if(types.length)return pickFinisher(types,u)}
-  if(!s.longs&&!s.evens)return Math.floor(u*7);
+  // The ordinary odds of each type. The type dealt is where their running total passes u, and only the order they are added up in can vary.
   const need=s.longs?Math.max(0,most(s)-(s.last?1:0)-game.longs):0,odd=game.ts&1,weights=[];
-  for(let p=0;p<7;p++){const k=Math.max(0,need-(p===LONG)),t=p===T?1-odd:odd;weights.push(chance(free-1,k,t)+(s.evens?0:chance(free-1,k,1-t)))}
+  for(let p=0;p<7;p++){const k=Math.max(0,need-(p===LONG)),t=p===T?1-odd:odd;weights.push(!s.longs&&!s.evens?1:chance(free-1,k,t)+(s.evens?0:chance(free-1,k,1-t)))}
   let at=u*weights.reduce((a,b)=>a+b),pick=-1;
-  for(let p=0;p<7;p++)if(weights[p]>0){pick=p;if((at-=weights[p])<0)break}
+  for(const p of ranks(game,s))if(weights[p]>0){pick=p;if((at-=weights[p])<0)break}
   return pick}
 
  // ---------------------------------------------------------------- the board: 200 cells from the top, 0 or 1 + the piece
@@ -57,8 +57,8 @@ const Rules=(()=>{
 
  // ---------------------------------------------------------------- the finish
  // If a myth is still possible when there are this many pieces left to deal, or fewer, the piece dealt is one that keeps it possible.
- // ?finish=2 takes only the luck out of the end: the third-last piece is dealt like any other, so it pays to leave room for more than
- // one type. ?finish=3 deals that one too.
+ // ?finish=2 stops there. For the third-last piece it settles the luck in advance instead (ranks, below), so it pays to leave room for more
+ // than one type. ?finish=3 deals that one too.
  // need is how many tricks are still wanted, left how many pieces are to come. The last of them is long.
  function canFinish(board,need,left){
   if(board.reduce((n,v)=>n+!!v,0)!==need*40-left*4)return false; // every cell has to go, four full rows at a time
@@ -80,12 +80,20 @@ const Rules=(()=>{
  // Which of the types that work to deal, given a random number from 0 to 1. A placeholder: each is as likely as the others.
  // Only the third-last piece has a choice, so this matters only for ?finish=3. With 2 left there is never more than one type.
  const pickFinisher=(types,u)=>types[Math.floor(u*types.length)];
+ // The order deal adds the types up in. For the third-last piece under ?finish=2, those that keep a myth possible come first, and ties are
+ // in an order shuffled at the start of the game. The draw is settled by the seed too, so a lucky enough draw always gives a piece that
+ // works, and the more types work, the less luck that takes. Each type is still exactly as likely as its ordinary odds.
+ const IN_ORDER=[0,1,2,3,4,5,6];
+ function ranks(game,s){const left=s.pieces-game.dealt;if(left!==3||s.finish!==2||!finishing(s,left,3))return IN_ORDER;
+  const works=working(game.board,most(s)-game.tricks,left),worth=p=>+works.includes(p);return game.order.slice().sort((a,b)=>worth(b)-worth(a))}
+ // Shuffled from numbers of its own, so the pieces before are the same with or without it.
+ function shuffled(seed){const random=mulberry32(seed^0x5bd1e995),o=IN_ORDER.slice();for(let i=6;i>0;i--){const j=Math.floor(random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
  // Whether the piece in hand can still lead to a myth, for the page to say so.
  function hope(g){const s=g.settings,left=s.pieces-g.placed,need=most(s)-g.tricks;return!g.over&&finishing(s,left,3)&&(left===1?canFinish(g.board,need,1):finishes(g.board,g.piece,need,left))}
 
  // ---------------------------------------------------------------- a game
  // dealt counts the piece in hand; placed does not.
- function start(seed,s){const g={seed,settings:s,random:mulberry32(seed),board:new Uint8Array(200),piece:-1,dealt:0,placed:0,longs:0,ts:0,tricks:0,moves:[],over:false,topped:false,myth:false,hope:false};next(g);return g}
+ function start(seed,s){const g={seed,settings:s,random:mulberry32(seed),order:shuffled(seed),board:new Uint8Array(200),piece:-1,dealt:0,placed:0,longs:0,ts:0,tricks:0,moves:[],over:false,topped:false,myth:false,hope:false};next(g);return g}
  function next(g){g.piece=deal(g,g.settings,g.random);g.dealt++;g.longs+=g.piece===LONG;g.ts+=g.piece===T;g.hope=hope(g)}
  function place(g,m){
   const r=after(g.board,g.piece,m);g.board=r.board;g.placed++;g.moves.push([m.turn,m.row,m.col]);g.tricks+=r.full.length===4;g.topped=r.topped;
@@ -93,5 +101,5 @@ const Rules=(()=>{
   // As many tricks as the pieces could make, with none left over, is an empty board.
   g.myth=g.over&&!r.topped&&g.tricks*10===g.settings.pieces;
   g.hope=false;if(!g.over)next(g);return r}
- return{DEFAULTS,LONG,T,TOP,GRIDS,settings,most,mulberry32,chance,deal,cellsOf,placements,after,canFinish,finishes,keeps,working,finishers,start,next,place}})();
+ return{DEFAULTS,LONG,T,TOP,GRIDS,settings,most,mulberry32,chance,deal,cellsOf,placements,after,canFinish,finishes,keeps,working,finishers,shuffled,start,next,place}})();
 if(typeof module!=='undefined')module.exports=Rules;

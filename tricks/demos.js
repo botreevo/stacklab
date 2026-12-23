@@ -10,7 +10,7 @@ const Demos=(()=>{
  // left, and at least two placements for the piece in hand that keep it possible with different numbers of types for the next.
  const choices=(b,p)=>new Set(Rules.placements(b,p).filter(m=>Rules.cellsOf(p,m).every(([i])=>i>=16)).map(m=>Rules.after(b,p,m)).filter(r=>!r.full.length).map(r=>Rules.working(r.board,1,3).length).filter(n=>n)).size;
  function finish(seed,s){
-  const random=Rules.mulberry32(seed),any=n=>Math.floor(random()*n);
+  const random=Rules.mulberry32(seed^0x2c1b3c6d),any=n=>Math.floor(random()*n);
   const shape=()=>{const p=any(7);return[p,Rules.cellsOf(p,{turn:any(Rules.GRIDS[p].length),row:16+any(4)-1,col:any(12)-2})]};
   const four=s.finish===2;
   for(;;){

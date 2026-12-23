@@ -616,6 +616,8 @@ The first two would make one person's skill mean different things for different 
 4. **Skill means the same everywhere:** at each of those skills going for n makes n at least as often as going for any other goal, and more skill never makes a goal less likely, within twice the errors.
 5. **Skill 0 is even odds,** by comparing with landings dealt evenly.
 
+The final checks are played on seeds 7,600,000-7,999,999, left over from step 1's test and unplayed. The choice between the three runs is made on seeds 9,000,000-9,399,999, so it never sees them.
+
 If a separate layer of outputs is needed for honest chances, as in step 1, it's fitted for the forecast only. The odds of landings always come from the trained outputs.
 
 **Time,** on four cores once step 1 is finished: about 1 hour to build and test, 4 to 6 hours for three runs side by side of 48,000 updates (as many as step 1's two rounds, at .3 to .45 seconds each), and 2 hours of checks. So 7 to 9 hours if the first round passes, and about 6 more if it needs a second, as step 1 did. The unknown is whether 64 sums made for best play can also hold what matters to a weak player. The first hour of training shows that at t = .2 and .4, and a wider network, which step 1 is already testing, is the answer if they can't.

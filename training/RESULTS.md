@@ -1762,7 +1762,19 @@ Of the others, training for 7 alone gains 2.8 ± 0.6 points at 7, and for 6 to 8
 
 **It's much worse at ten.** Over 200,000 games by exact chance it makes ten in 0.0056% ± 0.0003, against 0.0224% ± 0.0012 for the second round at the same updates. Its claim at the first piece is 0.33%, about 60 times too high. The chance of ten is so small that evenly counted errors hardly teach it. So ten needs the old weights, its own teacher or its own player. At goals 1 to 4 nothing is lost: 99.9%, 99.8%, 99.3% and 98.0%, against 99.9%, 99.8%, 99.2% and 97.3%.
 
-That's one seed. Turbo12 finds the same lead over the ordinary player on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
+**A second seed gives the same.** It trains on different games from the same start and plays the same test deals. The two seeds differ by 0.04 ± 0.20 points in the mean over the five goals, and by no more than 1.3 standard errors at any one:
+
+| Goal | First seed | Second seed | Second seed's gain on the second round | Its claim at the first piece |
+|---|---:|---:|---:|---:|
+| 5 or more | 94.0% | 94.1% | +1.5 ± 0.3 | 95.6% |
+| 6 or more | 85.8% | 85.2% | +2.5 ± 0.5 | 87.4% |
+| 7 or more | 69.0% | 69.3% | +5.1 ± 0.6 | 69.3% |
+| 8 or more | 44.0% | 44.2% | +4.4 ± 0.6 | 43.3% |
+| 9 or more | 17.2% | 17.0% | +2.6 ± 0.5 | 15.4% |
+
+Both claim about 2 points too much at 5 and 6, and about 1.5 too little at 9. So that comes from the recipe, not from one training. Ten wasn't measured for the second seed. Both start from the first round's state, so what that round learnt is shared.
+
+Turbo12 finds the same lead over the ordinary player for the first seed on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
 
 ### Boards in trouble aren't misjudged
 

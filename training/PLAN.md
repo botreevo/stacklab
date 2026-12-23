@@ -1572,6 +1572,8 @@ Does training `models/tetris-s24-36-24-96-high-dial-{1,2}.bin` for longer keep h
 
 **At the end,** each seed's best network by that measure, among those that gain over their start. Each gets its own pruner and plays the 160 development races at 10,000 pieces (block 1, races 0–159) with the search seed 1 used: best 3 landings, two ahead, one reply, kept to 80%. It's compared with seed 1's stored races, luck out. **If it leads by at least 5 Tetrises and more than 2 errors on both seeds, I propose a confirmation.** No reserved blocks without the coordinator's yes. If a seed has no network that gains, there's nothing to propose, and the other seed's races are only reported.
 
+**Result (23:59 UTC): no gain on either seed, so it stops after leg 1.** 11,700 more updates changed Tetrises a life by 0.96 times on seed 1 and 0.99 times on seed 2, each ± about 4%. So a gain of over 8% is unlikely on either. [Written up here](results/dial/larger-high-plan.md#longer-training-doesnt-help-2359-utc). Leg 2 and the races weren't run.
+
 The script is [`tools/longer-high.sh`](tools/longer-high.sh). Lives with search are measured [separately](#how-long-does-the-larger-dial-live-with-search-at-54-to-64-fixed-23-december-2028-utc-before-any-life) and aren't part of this.
 
 ## A faster record player at 340 pieces (fixed 23 December, 20:45 UTC, before any scored race)

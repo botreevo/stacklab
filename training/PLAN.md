@@ -610,6 +610,13 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 
 **Done for ten,** 23 December, 11:10 UTC: [the result](RESULTS.md#how-kind-is-a-deal-the-chance-of-ten-from-the-pieces-alone). Each n below ten is next.
 
+**For the player with search** (written 11:10 UTC on 23 December, before any of its games). On 40,000 deals search made 1.6 times as many tens. Is one factor enough at every level?
+
+- **Deals:** drawn from 1.4 million new ones, seeds 60,000,000 on. Each is taken with a chance in proportion to what the network says, all of them from 4% up, and never less than 1 in 200. That gives about 190,000, in random order, played with search as before (best four landings). They're split at random: 60% to fit, 10% to choose, 30% to test once.
+- **Three corrections:** (1) one factor; (2) a straight line in the logarithm of the odds, two numbers; (3) the network itself trained on from where it is, on the fitting deals.
+- **One factor is enough** if in eight bands of what it says, on the test deals, the real share is within two errors in at least seven and within three in all, and (2) doesn't lower the log loss by more than two errors. Otherwise (2) is used, unless (3) beats it by more than two errors.
+- Log loss and honesty are given as for ordinary deals, each deal weighted by one over its chance of being taken. The top end is also given unweighted, with the tens behind it.
+
 ## The best small copy with search on fresh races (fixed 23 December, 09:08 UTC, before any scored race)
 
 [The best 13,342-weight copy leads Tetris-only 1 up to about 60 µs a move](RESULTS.md#the-best-small-copy-with-search-against-the-record-network), but it was picked as the best of four partly on those same races. Does it lead on races nobody has used?

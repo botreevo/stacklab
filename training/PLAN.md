@@ -242,7 +242,7 @@ The four-network teacher missed the [rule set for it](#is-the-four-network-teach
 - **Also reported, deciding nothing:** the controls less `tetris-only-1-24000` on the same races, which says what longer self-play alone brings.
 - **Limits:** two seeds a side. The ± is race luck only and leaves out the spread between seeds, so each seed is shown.
 
-## The simple recipe with parts left out, with search at 8,200 updates (fixed 23 December, 04:35 UTC, before any race)
+## The simple recipe with parts left out, with search at 8,200 updates (fixed 23 December, 04:24 UTC, before any race)
 
 Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-tetrises-only) when the residual layer and the survival output are left out: +0.06 ± 0.08 Tetrises a race over eight seeds. Is that still so when both sides search for the same time?
 

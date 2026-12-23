@@ -560,8 +560,24 @@ The win shares have luck out too.
 - **More time isn't the reason.** As a check added after seeing those times, the newest best player got 21% more time (price .00014) in the direct match. It won 50.1 ± 0.2% plain and 50.4 ± 0.4% with luck out. Aiming to win is still 1.7 ± 0.4 points above that.
 - **It gains about the same from any lead** on these uneven starts, luck out: +2.6 ± 0.8 two or more Tetrises behind, +2.0 ± 0.8 within one, +2.1 ± 0.9 two or more ahead. The smaller gain when ahead in the first test didn't repeat.
 - **It still wins with fewer Tetrises:** 24.07 a game from empty against 24.57, topping out in 29% of games, not 23%.
-- **Its forecast is of the older best player's games,** in the direct match too. One made from the newest player's own games might do better. Not tried.
+- **Its forecast is of the older best player's games,** in the direct match too. One made from the newest player's own games [did no better](#refitting-its-forecasts-to-the-newest-best-player-no-gain).
 - [Every game](results/win/playing-to-win-newest-search.csv.gz).
+
+### Refitting its forecasts to the newest best player: no gain
+
+**The player that aims to win leans on two older measurements, and redoing them for the newest best player doesn't help.** Development starts: 1,000 uneven, both seats, against the newest best player itself, price .0021, which takes about equal time here (2.62 ms a move against 2.55). Gains are against the version as it was, which wins 51.3 ± 0.7% with luck out:
+
+| change | gain, luck out | gain, plain |
+|---|---:|---:|
+| the rival's forecast fitted to 6,400 of the newest player's own games | −0.5 ± 0.5 | +0.6 ± 0.5 |
+| its own misses measured on its games with search, not without | 0.0 ± 0.4 | −0.1 ± 0.5 |
+| the same, with the average miss added to its forecasts | −1.2 ± 0.7 | −0.5 ± 0.8 |
+
+- **The old forecast was already nearly right.** On 800 held-out games of the newest player its average error (CRPS) is 1.068 Tetrises, against 1.058 for the new one. Knowing only the lines left and the height gives 1.383. Fitting for 1.5 minutes instead of 0.6 overfits, 1.084.
+- **Correcting a real bias didn't help either.** With search the player makes 24.4 Tetrises from empty and without it 22.2, and its forecasts are of play without search. Yet adding the difference looks worse, if anything.
+- So nothing here went to a fresh test, and the version confirmed above stands. [Every game](results/win/playing-to-win-refits.csv.gz).
+
+**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two and a quarter hours on four cores. The rival's forecast can stay as it is.
 
 ## Playing only to survive
 

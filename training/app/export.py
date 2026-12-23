@@ -35,6 +35,7 @@ def rounded(a, bits):
     if bits == 8 and a.ndim == 1: bits = 16; top = 32767                    # biases keep 16
     s = np.abs(a).max(axis=axes, keepdims=True) / top; s = np.where(s == 0, 1, s); return np.rint(a / s) * s
 def pieces_left(lines, cells): return min(340, max(1, (10 * lines + 84 - cells) // 4))
+def correction(lines): return float(np.interp(lines, [1, 5, 10, 20, 40, 70, 100, 130], [117, -120, -100, 81, 324, 697, 1050, 1492]))  # to add to a forecast of the game's points
 def clock(n):
     d = np.arange(14) - 13 * np.log1p(n) / np.log1p(340); return np.append(np.exp(-.5 * d * d), n / 340)
 def walled(rows):

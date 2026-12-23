@@ -338,3 +338,14 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **The ceiling, measured first on `v.txt`:** with every label learned perfectly the error variance falls by 51 ± 5% (53 ± 5% with three replies), and the changed choices are worth +2.5 ± 0.6 points a position.
 - **The pass mark is set after Turbo3's network is raced, and before any bulk label.** 15% stands if that race shows a gain. If it shows nothing clear, nothing is labelled until the coordinator decides, because the measure is in doubt.
 - **If it passes,** two fits with other seeds are raced with search against the network itself, luck out.
+
+## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:30 UTC, before any scored race)
+
+`models/tetris-rc-longer-dial-{1,2}.bin` are the two high dials trained 11,700 updates more ([arm C](results/dial/fused-plan.md)). Without search each plays 340 to 10,000 pieces better than, or level with, the dial it came from. Does either beat Tetris-only 1 at 1,000, and so go for that record instead?
+
+- **Players:** each dial with the better search (`DIALRACE=1`, `src/dialvalue.h`) at `PRUNE=99,.97 PRICE=.0014`, with `models/pruner/tetris-only-1-24000-avg3000-medium.net` and `models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt`. A life is priced from the rate table of the dial it came from, `results/dial/rate-table-high-{1,2}.csv`. The other side is Tetris-only 1's stored races with the better search at .0003.
+- **The pruner is wider** than the record players' `PRUNE=99,.8`. That setting costs the first dial 35.1 ± 2.5 Tetrises over 10,000 pieces against the best 3 landings at equal time. On block 16 the wider one made 0.53 ± 0.60 more Tetrises at 1,000 (128 races, seed 1, luck out). So it was picked mostly on the longer races.
+- **Equal time, roughly:** taking turns on each core of block 60, 48 races each, seed 1 took 1.15 ± 0.07 times as long at .001 and 1.12 ± 0.09 at .0012. The price of .0014 is a step further for equal time and wasn't timed itself. Scores of the timing races weren't looked at.
+- **Races:** blocks 0–3 first, 1,024 for each seed. A seed more than 2 standard errors behind in Tetrises, paired and luck out, stops there. One that isn't goes on to blocks 4–15, and its result is all 4,096.
+- **Luck** is judged by taught seed 1 without search, as for the other side. A seed leads if it's more than 2 standard errors ahead with luck out over all 4,096. Two seeds are two chances, so a lead of under 2.5 is called weak.
+- No partial results are read.

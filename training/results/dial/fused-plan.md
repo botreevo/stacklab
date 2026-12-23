@@ -19,3 +19,20 @@ Written 22 December 2026, before either arm was trained. Rewritten the same day,
 **B is worth having** only if it also beats C by more than two standard errors at 340 or 1,000 pieces. If it passes but doesn't, C is the simpler network and does the same job.
 
 Two seeds are a first look. If B passes or comes close, two more seeds follow.
+
+## Races: B fails, C is better than the dials it came from
+
+23 December. [Every race](fused-races.csv), no search, mean of the two seeds, the same pieces. Differences are Tetrises a race, with NES score in points of the maximum in brackets.
+
+| | 340 pieces | 1,000 | 3,000 | 10,000 |
+|---|---:|---:|---:|---:|
+| Races | 1,024 | 1,024 | 512 | 1,024 |
+| B less the record network | −2.96 ± .14 (−8.06 ± .38) | −5.44 ± .38 (−4.71 ± .40) | | |
+| C less the record network | +0.06 ± .13 (−0.19 ± .36) | +1.86 ± .39 (+1.63 ± .40) | | |
+| B less C | −3.02 ± .11 (−7.87 ± .29) | −7.30 ± .25 (−6.34 ± .26) | −17.4 ± 1.3 (−4.90 ± .47) | −63.9 ± 3.1 (−5.59 ± .34) |
+| C less the dials it came from | +0.57 ± .10 (+1.32 ± .28) | +1.29 ± .25 (+1.02 ± .25) | +1.4 ± 1.1 (+0.10 ± .40) | +14.6 ± 3.1 (+1.25 ± .34) |
+
+- **B fails** parts 1 and 2 of its pass mark at every length, in both seeds. It gets no more seeds. The clock didn't just fail to help: the network plays worse with it than the dial does without.
+- **B also loses before its clock starts.** At 10,000 pieces it is 64 Tetrises behind C, and the clock runs only for the last 500, which hold about 30. So sharing the network with the clock made its ordinary play worse too.
+- **C, meant as the control, is the useful one.** More training alone brought it level with the record network at 340 pieces and ahead at 1,000. That network was the record when this was planned and isn't now: C hasn't met [today's](../../RESULTS.md#best-player-at-340-pieces-confirmed) here.
+- Endless play (part 3) is still running.

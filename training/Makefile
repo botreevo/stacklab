@@ -34,6 +34,8 @@ test: all
 	$(BUILD)/test-hard
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -UBATCH -DBATCH=200 -ULOOK -DLOOK=99 -ULOOKGAP -DLOOKGAP=1e9f -ULOOKMASS -DLOOKMASS=2 tests/look.c -lm -o $(BUILD)/test-look
 	$(BUILD)/test-look
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -UBATCH -DBATCH=200 -ULOOK -DLOOK=99 -ULOOKGAP -DLOOKGAP=1e9f -ULOOKMASS -DLOOKMASS=2 -DLOOKDEEPER=1 tests/look.c -lm -o $(BUILD)/test-look-deeper
+	$(BUILD)/test-look-deeper
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UMIRROR -UHARD -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -DSPREAD=1 -DSPREADWEIGHT=.1f tests/spread.c -lm -o $(BUILD)/test-spread
 	$(BUILD)/test-spread
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -UHARD -UCENTRED -DCENTRED=1 tests/centred.c -lm -o $(BUILD)/test-centred
@@ -70,6 +72,11 @@ test: all
 	$(BUILD)/test-traced
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=32 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/bothgrad.c -lm -o $(BUILD)/test-bothgrad
 	$(BUILD)/test-bothgrad
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DDIAL=64 -UEXPECT -DEXPECT=1 tests/boththreads.c -lm -ldl -o $(BUILD)/test-boththreads-1
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DDIAL=64 -UEXPECT -DEXPECT=1 -UTHREADS -DTHREADS=4 -fopenmp tests/boththreads.c -lm -ldl -o $(BUILD)/test-boththreads-4
+	$(BUILD)/test-boththreads-1 $(BUILD)/boththreads-1.bin
+	$(BUILD)/test-boththreads-4 $(BUILD)/boththreads-4.bin
+	$(BUILD)/test-boththreads-1 $(BUILD)/boththreads-1.bin $(BUILD)/boththreads-4.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=59 -UCOLUMNS -DCOLUMNS=3 -DBUMPS=0 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0 tests/bothgrad.c -lm -o $(BUILD)/test-bothgrad-columns
 	$(BUILD)/test-bothgrad-columns
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 tests/live.c -lm -o $(BUILD)/test-live-rc
@@ -101,6 +108,10 @@ test-mirror: | $(BUILD)
 	$(CC) $(TURN) -DAVERAGE=1000 src/pool.c -lm -o $(BUILD)/turn2
 	$(CC) $(TURN) tests/mirrored.c -lm -o $(BUILD)/test-mirrored
 	python3 tests/mirror_state.py $(BUILD)/turn1 $(BUILD)/turn2 $(BUILD)/test-mirrored
+	$(CC) $(TURN) -UCOLF -DCOLF=0 src/pool.c -lm -o $(BUILD)/turn1
+	$(CC) $(TURN) -UCOLF -DCOLF=0 -DAVERAGE=1000 src/pool.c -lm -o $(BUILD)/turn2
+	$(CC) $(TURN) -UCOLF -DCOLF=0 tests/mirrored.c -lm -o $(BUILD)/test-mirrored
+	python3 tests/mirror_state.py $(BUILD)/turn1 $(BUILD)/turn2 $(BUILD)/test-mirrored 16 24 0 64
 # CFLAGS="-DEXPECT=1 -DTHREADS=4 -fopenmp" splits a row-and-column update between threads.
 .PHONY: test-threads
 SPLIT = $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -DEXPECT=1
@@ -266,6 +277,14 @@ goal: $(BUILD)/goal
 $(BUILD)/goal: src/goal.c src/searcher.c FORCE | $(BUILD)
 	for x in "nes 0" "rival 1" "mine 1"; do set -- $$x; $(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$$2 $$(for f in Open Move Miss Win Judge Aim; do echo -DsearcherX$$f=$$1$$f; done | sed s/searcherX/searcher/) -c src/searcher.c -o $(BUILD)/searcher-$$1.o || exit 1; done
 	$(CC) $(GOAL) -DTETRIS_ONLY=1 $< $(BUILD)/searcher-*.o -lm -o $@
+# The boards at the end of a look two pieces ahead, and what the search thinks of them. Flags as for a searching race.
+$(BUILD)/leaves: src/leaves.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+$(BUILD)/leaflabels: src/leaflabels.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
+# What a searching player thinks each board is worth, by how far it looks: src/targets.c. Flags as for a searching race.
+$(BUILD)/targets: src/targets.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
 # How lucky was each recorded race: src/luck.c. Build it in the judge's shape, with CFLAGS=-DRACE_H=n for races of n pieces.
 $(BUILD)/luck: src/luck.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@

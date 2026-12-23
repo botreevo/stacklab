@@ -45,6 +45,7 @@ int main(int argc,char**argv){
    if(TEN)printf(",\"ten\":1");
    if(LASTI)printf(",\"lasti\":1");
    if(LOOK)printf(",\"look\":%d,\"lookgap\":%g,\"lookkeep\":%d,\"lookmass\":%g,\"lookplay\":%d",LOOK,(double)(LOOKGAP),LOOKKEEP,(double)(LOOKMASS),LOOKPLAY);
+   if(LOOKDEEPER)printf(",\"lookdeeper\":%d",LOOKDEEPER);
    puts("}");
    return 0;
  }
@@ -122,6 +123,9 @@ int main(int argc,char**argv){
 #endif
   if(r==end || r%1000==0 || r==10 || r==25 || r==50 || r==100 || r==200 || r==400 || r==800){
    assert(!fflush(logfile));
+#if SPATIAL && !RESIDUAL
+   memset(MODEL.residual,0,sizeof MODEL.residual); // never trained, so programs built with the layer must get nothing from it
+#endif
    char name[80];sprintf(name,"model-%d.bin",r);
    FILE *out=fopen(name,"wb");assert(out && fwrite(&MODEL,sizeof(Net),1,out)==1);
    assert(!fclose(out));

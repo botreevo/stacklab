@@ -20,7 +20,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 11 | Passes | three shuffled passes over the 1,000 decisions, then thrown away | one pass | **earns its place**: one pass costs 3.09 ± 0.22 over two seeds, all with a right well |
 | 12 | Boards a step | 100, gradients summed | | being tuned |
 | 13 | Points loss | half the squared error, in thousands of points | | already the simplest |
-| 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **stays for now, unresolved**: removing it costs 0.30 ± 0.34 over four seeds, all with a right well |
+| 14 | Survival output | a second output predicts surviving to the end, cross-entropy at weight 0.1. Nothing reads it in play | leave it out | **dropped** from the recipe paid for Tetrises, [with 25](#paid-for-tetrises-only). Paid for NES score it's unresolved: removing it costs 0.30 ± 0.34 over four seeds, all with a right well |
 | 15 | Optimiser | Adam, 0.9 and 0.999, epsilon 1e-6, no bias correction | Adam as published | **tested, stays**: Adam as published costs 0.59 ± 0.11 |
 | 16 | Learning rate | 0.0005, constant | | **tested**: [beats 0.00025 on four seeds and 0.001 on two](RESULTS.md#learning-rate) at an hour |
 | 17 | Slow copy | moves 10% towards the fitted network after each update. It plays and makes targets | none | **tested, stays**: removing it costs 1.07 ± 0.13, corrected for the well side |
@@ -32,7 +32,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 22 | Filters | 16, 4 high and 3 wide, keeping their position | | size sweep under way |
 | 23 | Rows and columns | 24 numbers a row and 16 a column, weights shared along each axis | rows only | being tested |
 | 24 | Hidden layer | 64 | | size sweep under way |
-| 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **candidate to drop**: removing it costs 0.21 ± 0.11 |
+| 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **dropped** from the recipe paid for Tetrises: [level over eight seeds](#paid-for-tetrises-only), alone and with 14. Paid for NES score, removing it costs 0.21 ± 0.11 |
 | 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.71 ± 0.13, corrected for the well side |
 | 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | **earns its place**: the plain clock costs 1.03, on two seeds, both with a right well |
 | 28 | Starting weights | uniform, scaled by inputs; biases zero; the output small but not zero | | zero is known to fail: every value ties, so every board tops out |
@@ -237,6 +237,69 @@ For each, on the mean difference from unchanged, with the spread between the eig
 - **Anything else: unresolved, and the parts stay.** No seeds are added.
 
 If RS is level it is the recipe. If only R is, R is. The empty board and Adam as published aren't tried again: each lost about 0.6 points of max alone, and dropping both as well took one seed down by a whole Tetris.
+
+**Result, 23 December: both are level, so the residual layer and the survival output go.** Without both, the recipe makes +0.06 ± 0.08 Tetrises a race against unchanged; without the residual layer alone, +0.00 ± 0.07. ± on a seed is race luck, on a mean the spread between the eight seeds.
+
+| Seed | Unchanged | R | Difference | RS | Difference |
+|---|---:|---:|---:|---:|---:|
+| 642556484 | 20.92 | 20.69 | −0.24 ± 0.06 | 20.74 | −0.19 ± 0.06 |
+| 1103189712 | 20.84 | 20.82 | −0.02 ± 0.06 | 21.07 | +0.22 ± 0.06 |
+| 3626284108 | 20.83 | 20.82 | −0.01 ± 0.06 | 20.85 | +0.02 ± 0.06 |
+| 1285976916 | 20.79 | 20.55 | −0.24 ± 0.06 | 20.65 | −0.15 ± 0.06 |
+| 1414213562 | 20.46 | 20.78 | +0.32 ± 0.06 | 20.83 | +0.38 ± 0.06 |
+| 1732050807 | 20.95 | 20.93 | −0.02 ± 0.06 | 20.81 | −0.14 ± 0.06 |
+| 2236067977 | 20.89 | 21.01 | +0.12 ± 0.06 | 20.92 | +0.03 ± 0.06 |
+| 2645751311 | 20.59 | 20.68 | +0.09 ± 0.06 | 20.93 | +0.33 ± 0.06 |
+| **mean** | **20.78** | **20.79** | **+0.00 ± 0.07** | **20.85** | **+0.06 ± 0.08** |
+
+RS makes 20.85 Tetrises, 61.3% of the most possible. In NES score R is +0.05 ± 0.17 points of max and RS +0.19 ± 0.19. RS tops out in 26% of races, R in 27% and unchanged in 31%. All 24 runs were steered at 2,400 updates and none collapsed.
+
+- **Level, not better.** The mean of RS is less than one error above zero, and single seeds run from −0.19 to +0.38.
+- **Only at 8,200 updates.** RS is level [with search too](#with-search-at-equal-time). Neither has been tried in a longer run.
+- **The network gets smaller:** 47,673 of the 51,898 weights are still used. The model file keeps its size, with zeros for the parts left out, so any program built for this shape plays it correctly. These 16 networks were saved before that: they hold untrained weights in the missing layer, and need `-DRESIDUAL=0` in `race`.
+
+So this is the recipe to simplify from here:
+
+```bash
+make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DEXPECT=1 -DRATE=.0005f -DAVERAGE=1000 -DTETRIS_ONLY=1 -DNESFIRST=1000 -DRESIDUAL=0 -DSURVIVAL=0" build/train build/race
+build/train SEED 8200
+```
+
+Steering the well is [one more step](#optional-steer-the-well-to-the-right), and these results include it. Every race: `R-SEED`, `RS-SEED` and, for the four new seeds, `unchanged-SEED` in [results/tetris-recipe](results/tetris-recipe). The other four unchanged seeds are `tetrises-after-1000` in [races.csv](results/tetris-recipe/races.csv).
+
+#### With search at equal time
+
+**RS is level with search too: +0.005 ± 0.043 Tetrises a race.** Both sides make 23.71 with the luck out, 69.7% of the most possible. So both parts stay out. The [plan and rule](PLAN.md#the-simple-recipe-with-parts-left-out-with-search-at-8200-updates-fixed-23-december-0424-utc-before-any-race) were fixed before any race: the same eight pairs at 8,200 updates, search up to three pieces ahead, 1,024 paired races a network, blocks 0–3. ± on a seed is race luck, on a mean the spread between the eight seeds.
+
+| Seed | Unchanged | RS | Difference | Plain difference | Unchanged topped out | RS |
+|---|---:|---:|---:|---:|---:|---:|
+| 642556484 | 23.75 | 23.79 | +0.04 ± 0.04 | +0.15 ± 0.12 | 17.8% | 14.1% |
+| 1103189712 | 23.71 | 23.76 | +0.05 ± 0.04 | −0.13 ± 0.12 | 18.1% | 14.4% |
+| 3626284108 | 23.66 | 23.73 | +0.07 ± 0.04 | +0.05 ± 0.12 | 19.6% | 18.0% |
+| 1285976916 | 23.77 | 23.61 | −0.16 ± 0.04 | −0.03 ± 0.13 | 18.0% | 13.0% |
+| 1414213562 | 23.63 | 23.74 | +0.10 ± 0.04 | −0.06 ± 0.12 | 17.7% | 17.6% |
+| 1732050807 | 23.84 | 23.63 | −0.21 ± 0.04 | −0.30 ± 0.13 | 21.7% | 15.9% |
+| 2236067977 | 23.70 | 23.71 | +0.01 ± 0.04 | +0.33 ± 0.14 | 21.5% | 17.3% |
+| 2645751311 | 23.58 | 23.70 | +0.12 ± 0.04 | +0.11 ± 0.13 | 20.5% | 13.5% |
+| **mean** | **23.70** | **23.71** | **+0.005 ± 0.043** | **+0.015 ± 0.068** | **19.3%** | **15.5%** |
+
+- **Time:** RS took 1.014 times as long a move in these races. It takes about a quarter less time at the same price, and spends that on more search.
+- **It tops out less:** 3.9 ± 0.8 fewer races in 100, on all eight seeds. The rule doesn't use this.
+- **NES score:** +0.07 ± 0.19 points of max.
+- **Luck** averages −44 ± 46 points a race for RS and −58 ± 47 for unchanged, so the correction isn't leaning either way.
+
+[Every race with its luck](results/tetris-recipe/search-races.csv.gz), [timing](results/tetris-recipe/search-timing.csv).
+
+### Reading the board by rows only: the rule, written before the runs
+
+**Written at 04:40 UTC on 23 December, before any of these runs.** The network reads the board twice, by rows and by columns. Can the column half go? `-DCOLF=0`, on top of [the recipe without the residual layer and the survival output](#paid-for-tetrises-only) (RS), which is the unchanged side here. That leaves about 32,800 weights of 47,673. If RS turns out worse with search in the races now running, this waits. (It [didn't](#with-search-at-equal-time). The runs started at 05:44 UTC.)
+
+- **Runs:** the same eight seeds, 8,200 updates, steered to a right well at 2,400, as before. Nothing is chosen on the way.
+- **Declared test: equal updates, without search.** Tetrises a race, 8,192 paired races a seed, blocks 0–31, with the spread between the eight seeds as the error. Level is −0.10 or better. Worse is below −0.10 and more than twice the error below zero. Anything else is unresolved.
+- **Then with search at equal time,** set up and judged as in [the plan for RS](PLAN.md#the-simple-recipe-with-parts-left-out-with-search-at-8200-updates-fixed-23-december-0424-utc-before-any-race), with a price set from timing alone. It's skipped only if the loss without search is more than 0.50.
+- **The columns go** if they're level with search, unless they're worse without it by more than 0.50. If they're level without search but not with it, they stay.
+- **Beside it:** seconds an update with both trainers side by side, and time a move with search.
+- No seeds or races are added.
 
 ### The finish: a running average beats it
 

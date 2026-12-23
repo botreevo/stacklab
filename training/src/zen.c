@@ -71,6 +71,9 @@
 #ifndef LOOKMASS
 #define LOOKMASS .8f
 #endif
+#ifndef LOOKDEEPER // more pieces to look past the reply: the best reply, by the network's own value, is valued again by its own replies
+#define LOOKDEEPER 0
+#endif
 #ifndef LOOKPLAY
 #define LOOKPLAY 1
 #endif
@@ -228,15 +231,16 @@ static int cellsToCome(const Board *b,int n){int cells=4*n-60;for(int i=0;i<20;i
 static int beyond;
 static int linesShown(const Board *b,int n){int l=(cellsToCome(b,n)-beyond)/10;return l>130?130:l<1?1:l;}
 // Mean over the next piece of the best reply's points, with n pieces to place, and the survival chance that goes with it.
-static float replies(Board b,int n,float *survive){
+static float replies(Board b,int n,int deeper,float *survive){
  if(b.finished||!n){*survive=!b.finished;return 0;}
  float z[LANDINGS],sum=0,live=0;prunerPass(b.cols,b.rows,linesShown(&b,n),z);
  for(int q=0;q<7;q++){
   int g[MAXC],r[MAXC],c[MAXC],h[10],o[MAXC];float y[MAXC];int m=placements(&b,q,g,r,c,h);if(!m)continue;
   for(int j=0;j<m;j++)y[j]=z[landing(h,q,g[j],r[j],c[j])];
   m=prunerKeep(y,m,LOOKKEEP,LOOKMASS,o);replyValues+=m;
-  float top=-INFINITY,chance=0;
-  for(int j=0;j<m;j++){float p;Board a=after(&b,g[o[j]],r[o[j]],c[o[j]]);float v=a.score-b.score+forecast(a,n-1,&p);if(v>top){top=v;chance=p;}}
+  float top=-INFINITY,chance=0;Board best=b;
+  for(int j=0;j<m;j++){float p;Board a=after(&b,g[o[j]],r[o[j]],c[o[j]]);float v=a.score-b.score+forecast(a,n-1,&p);if(v>top){top=v;chance=p;best=a;}}
+  if(deeper&&top>-INFINITY)top=best.score-b.score+replies(best,n-1,deeper-1,&chance);
   sum+=top;live+=chance;
  }
  *survive=live/7;return sum/7;
@@ -251,7 +255,7 @@ static float searched(Board b,float *alive,Board *next){
    int i=-1;for(int j=0;j<m;j++)if(u[j]>-INFINITY&&(i<0||u[j]>u[i]))i=j;
    if(!k)first=u[i];else if(u[i]<first-LOOKGAP)break;
    u[i]=-INFINITY;lookedAt++;
-   float v=a[i].score-b.score+replies(a[i],n,&p);
+   float v=a[i].score-b.score+replies(a[i],n,LOOKDEEPER,&p);
    if(v>best){best=v;pick=i;chance=p;}
   }
   if(pick<0){next[q]=b;next[q].finished=1;continue;}
@@ -411,6 +415,9 @@ static void weigh(void){
 #endif
 #if TEN
 // Half the games are whole ones. The rest start empty with 20 to 90 pieces to come, so that later boards aren't rare.
+#ifndef TENQUIT
+#define TENQUIT 2e-6f
+#endif
 static int tenStart(void){return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));}
 #endif
 static void collect(void){
@@ -468,6 +475,9 @@ static void collect(void){
 #endif
 #if TEN // points: a million times the exact chances that games ended with; tetrises: how many had one
   float known;if(!death[i]&&tenKnown(&a,b.horizon-1,&known)){death[i]=1;points+=(int)(1e6f*known);quads+=known>0;}
+  // Nine in ten of the boards that look over 150 times worse than an empty one at the start are given up, not played out.
+  // The board before keeps its target; only the trace ends.
+  if(!death[i]&&forecast(a,b.horizon-1,NULL)<TENPAY*TENQUIT&&uniform(&donors)<.9){death[i]=1;heights+=1000000;} // height_sum counts them in millions
   if(death[i]){a=(Board){0};phase[j]=tenStart();}
 #elif RESTART==2
   if(death[i]||b.horizon==1){a=(Board){0};phase[j]=CAP;}

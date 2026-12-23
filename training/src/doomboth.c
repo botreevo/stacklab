@@ -31,7 +31,7 @@ static float played(Board *b,int piece,int search,Board *o){
  if(search&&v>searchAbove&&!o->finished){Base base;Cache z;ready(b,&s.target,&slow,&base,&z);pickAhead(b,piece,&base,search,o);}
  return v;
 }
-static int always(void){if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));return getenv("SEARCHED")&&getenv("SEARCH")?atoi(getenv("SEARCH")):0;}
+static int always(void){deeper();if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));return getenv("SEARCHED")&&getenv("SEARCH")?atoi(getenv("SEARCH")):0;}
 static void show(FILE *f,const Board *b,int piece,long at){for(int r=0;r<20;r++)fprintf(f,"%03x",b->rows[r]);fprintf(f,",%d,%ld\n",piece,at);}
 static void levels(char **a,int write){
  openNet(a[2]);int search=always();long n=atol(a[4]),above[21]={0},spells[21]={0},died=0,tet=0,lines=0;int in[21]={0},inside=0;
@@ -53,7 +53,7 @@ static void rate(char **a){
 }
 static void replay(char **a){
  openNet(a[2]);FILE *f=fopen(a[3],"r");assert(f);double level=atof(a[4]);int times=atoi(a[5]),search=getenv("SEARCH")?atoi(getenv("SEARCH")):0,seed=atoi(a[6]);
- if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
+ deeper();if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
  double up=getenv("UP")?atof(getenv("UP")):INFINITY;FILE *out=getenv("OUT")?fopen(getenv("OUT"),"w"):0;
  // NEAR=file writes, for each death, one board from each of live.c's shelves of distance: distance,rows,price
  FILE *near=getenv("NEAR")?fopen(getenv("NEAR"),"w"):0;static uint16_t trail[Trail][20];Pieces luck={(uint32_t)seed};

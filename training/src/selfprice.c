@@ -59,9 +59,26 @@ static void measure(void){
  double quick=exp2(-1./Quick),slowly=exp2(-1./Slow);
  if(corrects)for(int k=0;k<Regions;k++)regions.clean[k]*=slowly;
  m.pieces*=quick;m.points*=quick;m.risk*=quick;m.seen*=slowly;m.expected*=slowly;
+#if THREADS>1 // the games don't touch each other, so each is played through first and counted below
+ static struct {Board b,a;Pair x;} play[Clean];
+ EACH(g,Games,"omp for schedule(dynamic,1)"){
+  Board b=m.b[g];
+  for(int i=g;i<Clean;i+=Games){
+   b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);play[i].b=b;
+   play[i].x=pick(&b,nextLongPiece(m.rng+g),&s.target,&slow,&base,&play[i].a);
+   b=play[i].a;if(b.finished)b=(Board){0};b.score=b.linesCleared=b.tetrises=0;
+  }
+ }DONE
+#endif
  for(int i=0;i<Clean;i++){
-  int g=i%Games;Board b=m.b[g],a;b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);
-  Pair x=pick(&b,nextLongPiece(m.rng+g),&s.target,&slow,&base,&a);m.pieces++;m.total++;
+  int g=i%Games;
+#if THREADS>1
+  Board b=play[i].b,a=play[i].a;Pair x=play[i].x;
+#else
+  Board b=m.b[g],a;b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);
+  Pair x=pick(&b,nextLongPiece(m.rng+g),&s.target,&slow,&base,&a);
+#endif
+  m.pieces++;m.total++;
   if(a.finished){m.seen++;m.died++;m.b[g]=(Board){0};continue;}
   if(corrects)regions.clean[region(x.risk)]++;
   double r=exp(x.risk)*(1-DISCOUNT)/DISCOUNT;m.risk+=r;m.expected+=r;

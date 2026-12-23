@@ -4,9 +4,13 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 ## Best player at 340 pieces, confirmed
 
-**The best player scores 74.96 ± 0.13% of the maximum (30,584 ± 53 points), with a Tetris rate of 73.7%.** It's a normal-sized network [taught by the two 5x networks and then improved by self-play](#taught-by-the-two-5x-networks), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), with adaptive search up to three pieces ahead at price .00115. That is 0.60 ± 0.15 points of max above the previous best on the same races, in about the same time per move (1.03 ± 0.02 times). Confirmed on 22 December at 21:40 UTC. Results below written before then mean the previous best when they say "best player" or "record player".
+**The best player makes 24.25 ± 0.05 Tetrises a race, of at most 34, with a Tetris rate of 76.1%.** That's 0.228 ± 0.057 more than the previous best on the same 4,096 races, in the same time per move (0.999 ± 0.017 times). With the luck of the pieces taken out, the lead is 0.322 ± 0.018. It's the [Tetris-trained network](#training-for-tetrises-against-training-for-nes-score) [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin) with [a search fitted to it](#better-search-with-the-same-network), up to three pieces ahead at price .0002. [The confirmation](#a-new-record-in-tetrises). Confirmed on 23 December at 05:34 UTC, on blocks 100–115, played once. **By NES score it ties the previous best,** at 74.84 ± 0.15% of the maximum (30,537 ± 60). It tops out in 15.4% of races against 3.4%, mostly in the last 20 pieces.
 
-The previous best scores 74.36 ± 0.13% (30,338 ± 55 points), with a Tetris rate of 73.2%. It's a [from-scratch network kept as a running average](#averaged-from-scratch-networks-with-search), with the same search at price .001, in about 1.8 ms a move. That is 0.53 ± 0.16 points of max above the student with the same search (73.83%), in the same time.
+Results below written before then mean an earlier best when they say "best player" or "record player". The number of Tetrises has been the score since 22 December, and the rest of this section is in NES score.
+
+**The previous best scores 74.96 ± 0.13% of the maximum (30,584 ± 53 points), with a Tetris rate of 73.7%.** It's a normal-sized network [taught by the two 5x networks and then improved by self-play](#taught-by-the-two-5x-networks), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), with adaptive search up to three pieces ahead at price .00115. That is 0.60 ± 0.15 points of max above the previous best on the same races, in about the same time per move (1.03 ± 0.02 times). Confirmed on 22 December at 21:40 UTC.
+
+The one before that scores 74.36 ± 0.13% (30,338 ± 55 points), with a Tetris rate of 73.2%. It's a [from-scratch network kept as a running average](#averaged-from-scratch-networks-with-search), with the same search at price .001, in about 1.8 ms a move. That is 0.53 ± 0.16 points of max above the student with the same search (73.83%), in the same time.
 
 The row-and-column student averages **30,121 ± 52** points that way, or **29,836 ± 59** in about 0.5 ms looking two ahead. The [confirmed from-scratch network with a decayed finish](#the-first-confirmed-from-scratch-player) averages **30,049 ± 54**, 72 ± 62 below the student.
 
@@ -25,6 +29,7 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 72.6% | 4.8% | 1,720 * |
 | averaged from-scratch | adaptive, price 0.001, up to three ahead | 30,338 ± 55 | +3,288 ± 76 | 23.80 | 73.2% | 4.3% | 1,710 † |
 | taught by the 5x pair, seed 1 | adaptive, price 0.00115, up to three ahead | 30,584 ± 53 | +3,535 ± 74 | 24.03 | 73.7% | 3.4% | about 1,760 ‡ |
+| **Tetris-trained, seed 1** | its own pruner and table, price 0.0002, up to three ahead | 30,537 ± 60 | +3,487 | **24.25** | 76.1% | 15.4% | the same as the row above |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
 - **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, for about 6% more time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
@@ -233,6 +238,29 @@ These deals (`-DLASTI=1 -DPROMISE=10`) are spread as ordinary ones with the rest
 - Averages have errors of 0.02 to 0.03. The known-I pair leads best by 0.14 ± 0.02 with search and 0.25 ± 0.03 without.
 - **Spread:** with search a game's Tetrises have a standard deviation of 1.3 to 1.4, against 1.4 to 1.5 on ordinary known-I deals.
 - **Ties hardly change.** With search, best and previous are level on Tetrises in 32.9% of games on the same deal, 19.1% are drawn after the first rule and 4.2% after the second. On different deals it's 24%, 7% and none.
+
+### What share of deals allow ten Tetrises
+
+**If every piece were known in advance, about 2.5% of ordinary 100-piece deals would allow ten Tetrises: 17 to 18% when the last piece is an I, and 35 to 37% when there are also at least 10 I and an even number of T. Barring S and Z from piece 99 as well takes that to 50 to 53%.** The best players never made ten in 40,960 games on the third kind, so the deals aren't what stops them.
+
+| Deal | Deals | Ruled out by counting | Ruled out from the end | Solved | Open | At least | At most | With sampling error (95%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Any | 40,000 | 38,434 | 540 | 981 | 45 | 2.45% | 2.56% | 2.3–2.7% |
+| Last piece I | 4,000 | 2,930 | 362 | 678 | 30 | 16.9% | 17.7% | 15.8–18.9% |
+| Also 10 or more I, even T | 4,000 | 1,760 | 772 | 1,402 | 66 | 35.0% | 36.7% | 33.6–38.2% |
+| Also no S or Z at piece 99 | 4,000 | 1,699 | 182 | 2,016 | 103 | 50.4% | 53.0% | 48.9–54.5% |
+
+All 400 cells have to go in ten four-line clears. The board is empty at the end, and it may never be over 15 rows after a landing.
+
+- **More search has nearly stopped helping.** For the third kind the solved share was 26.1% keeping 100 boards a step, 32.7% at 500, 34.6% at 3,000 and 35.0% at 20,000. For the fourth it was 37.5, 47.5, 49.9 and 50.4%. At 100,000, one of the first 35 open deals was solved before I stopped it. So the truth is probably nearer the lower figure.
+- **S or Z at piece 99 makes ten impossible,** by proof: no board left for it can be finished, with real turning and sliding.
+- **More I pieces help a lot.** For the third kind it's 5 to 6% with 10 or 11 I, 34 to 36% with 14 or 15, and 61 to 62% with 20 or 21.
+- **Counting rules out most deals.** T has to be even, because on a chessboard colouring only T covers three squares of one colour. The last piece has to be an I. And at every point there must have been enough I for the Tetrises that the height limit already forces.
+- **The rest are ruled out from the end.** Every board from which the last pieces could still finish is listed backwards. When the list runs out, the deal is impossible.
+
+**Checks.** Every solution was replayed by the game's own rules. The landings agree with the game's on 200,000 random boards. A separately written solver, [`tools/tens.cpp`](tools/tens.cpp), set to the 15-row limit and 10,000 boards a step, solved **none of 582 deals ruled out above**, and 163 of 180 that had been solved ([its results](results/tens/check.csv)).
+
+[Shares by effort](results/tens/share.csv), [every deal not ruled out by counting, with its solution](results/tens/deals.csv.gz). [`tools/tenshare.cpp`](tools/tenshare.cpp), [`tools/tenscheck.c`](tools/tenscheck.c), [`tools/tenshare.py`](tools/tenshare.py). [`tools/tenfinish.cpp`](tools/tenfinish.cpp) is the other side, for a player that doesn't know what's coming: with the last piece a known I, the best board has a 14.3% chance of finishing with 2 pieces left, 8.2% with 3 and 6.1% with 4. That agrees with [`tools/finish.cpp`](tools/finish.cpp).
 
 ## Playing to win, 130 lines
 
@@ -716,6 +744,27 @@ The NES rolls 0–7. On a 7 or a repeat of the last piece it rolls again, and ke
 - **The console's second roll isn't quite even:** it adds the last piece's number, so one piece of the seven comes twice as often. With that, the factors are 11 (10–13) for the survivor and 14 (13–16) for the dial. I wrote that table from memory and couldn't check it against a disassembly, so it's left out above.
 - Build with `-DNES=1`, or `NES=2` for the console's second roll ([board.h](src/board.h), [test](tests/nes.c)). [Direct play](results/nes-direct.csv), [estimates](results/nes-estimates.csv), [factors](results/nes-factors.csv), recomputed by [nes.py](tools/nes.py).
 
+#### Networks trained on the NES odds
+
+**Training on the NES odds pays, telling the network the last piece shows no gain.** The last piece sets the odds of the next, so a player could use it. The 13,342-weight network was trained on NES odds from today's price-3,000 networks through rising prices, 4,000 updates a price, with and without seven inputs for the last piece (`TOLD=1`, [test](tests/told.c)). Two seeds. All rows are played under NES odds without search, and all are estimates, two streams pooled, with ranges of about 10–30% either way.
+
+| Trained on | Price | Updates | Tetris rate, seed 1 / 2 | Tetrises a life, millions |
+|---|---:|---:|---:|---:|
+| Even odds | 100,000 | 20,000 | 44 / 42% | 1.47 / 1.67 |
+| NES odds | 3M | 24,000 | 46 / 44% | 2.30 / 1.66 |
+| Even odds | 300,000 | 24,000 | 39 / 34% | 2.51 / 2.98 |
+| NES odds | 10M | 28,000 | 39 / 37% | 5.31 / 4.11 |
+| NES odds, told the last piece | 10M | 28,000 | 39 / 33% | 5.18 / 3.81 |
+| NES odds | 30M | 32,000 | 34 / 30% | **8.58 / 7.35** |
+| Even odds, today's | 1M | 20,000 | 28 / 20% | 2.40 / 7.27 |
+
+- **NES odds against even odds, for the best network of this size at each Tetris rate: about 60 times the Tetrises a life at 45%, 50 times at 38% and 45 times at 31%.** That is 33,000, 89,000 and 174,000 with [even odds](#tetrises-per-life-against-size) against 1.95M, 4.7M and 7.9M here (means of two seeds). The NES networks have had two to three times the training, which flatters the factor a little.
+- **Training on the odds it plays is worth about 1.7 times at 38%, and perhaps 1.2 times at 45%,** where the two seeds disagree. Rates and updates are only roughly matched, a little in the NES networks' favour on updates.
+- **Told the last piece against not told, seed 1 / 2:** 1.00 / 0.79 at a price of 100,000, 1.02 / 0.66 at 300,000, 1.15 / 0.62 at 1M, 1.23 / 1.16 at 3M and 0.98 / 0.93 at 10M. A gain under about 20% could hide in that. Not confirmed by direct play, since the seeds differ by more than play would settle.
+- **The price has to be much higher.** At one price these networks take more risk than today's, because deaths are rarer. At 3M even-odds training gives up Tetrises (0.2% and less), while NES training still makes 34% and 30% at 30M. More might be left above that.
+- **From random weights at a price of 3,000 the NES odds trapped both networks tried** (one told, one not) into surviving without Tetrises. So these start from networks that make them.
+- [Every network](results/nes-trained.csv), [every estimate](results/nes-trained-estimates.csv). Models are `tetris-s8-12-8-32-nes-PRICE-SEED.bin` and `-nestold-`. Trained by [ladder.sh](tools/ladder.sh) with `NES=1` and `FROM`.
+
 ### How much the next piece matters, and whether a judge knows
 
 **One piece moves the next 100 pieces by about half a Tetris from worst to best, and half of that is on a quarter of the boards.** On each board all seven pieces are dealt in turn, then 99 even-odds pieces, 800 times each with the same later pieces ([orders.c](src/orders.c)). Boards come from the player's own even-odds games. The weak player is the points network with 100 pieces to plan, about 1,400 pieces a life. The middling one is the small Tetris network at V = 15,000, 160,000 a life. "In danger" are its boards where the survival judge's log risk is above -6.
@@ -931,7 +980,7 @@ Two seeds a size, the mean of both; each was scored on 400 lives on fresh seeds,
 
 ### Higher prices on dying, with and without search
 
-**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow; three of the players have also been played directly (below). Search looks one piece ahead at the three best landings when the log risk is above -10.
+**The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow; four of the players have also been played directly (below). Search looks one piece ahead at the three best landings when the log risk is above -10.
 
 | Player | Price | Tetris rate | Tetrises a life, no search | Tetrises a life, search | Pieces a life, search |
 |---|---:|---:|---:|---:|---:|
@@ -976,7 +1025,8 @@ These two make the most Tetrises a life of any players measured directly. The be
 - **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. **Doubling it again, for seed 2, added nothing clear:** 3.8M (3.1–4.6M) after 15,600 updates against 3.5M (3.0–4.2M), and fewer without search (0.86M against 1.14M).
 - **Longer training at 5M made 1.3 and 1.8 times as many with search,** at 2.5–4 points less Tetris rate, but each pair's ranges overlap. The longer pair had 7,800 updates at 5M after 7,800 at 1.5M, the shorter pair 3,900 after 3,900. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
 - **The top five can't be told apart.** Their ranges with search all overlap, and those at 5M with 7,800 updates rest on 17 and 20 deaths at the last stage. Of the five, only the 7,800-update seed 1 has been played directly.
-- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance. The dial's seed 2 has now played 400M fresh pieces too: **2.9M (1.2–8.8M)** Tetrises a life, 80M pieces a life, at a 35.8% rate. That is 5 deaths where 8.4 were expected, so the dial leads, but not by enough to settle it. It is going on to a billion pieces. The two billion-piece runs above had 10 deaths where 8.9 were expected, so the estimates look right there. At 500,000 they may run low: 14 deaths in the two players' 800M pieces, where 24.4 were expected, about a 2% chance. I'm repeating those estimates on other pieces to find out why.
+- **At a Tetris rate of 35% or more, the dial network at 500,000 (seed 2) is the best: 2.4M Tetrises a life (1.4–4.3M)** over a billion fresh pieces with search. That is 15 deaths, 67M pieces a life (40–119M), a 35.8% rate and 46.0% of the maximum score. The [log-loss network at 500,000](#only-tetrises-score), at a 40.2% rate, had 1.8M (0.94–3.9M) from 9 deaths in 400M pieces. Direct play alone can't separate the two; the estimates do, at 1.9M against 1.1M, four repeats each. Seed 1 of the dial is estimated at 2.1M but sits just under the line, at 34.8%.
+- **The estimates hold up at 500,000.** These two players died less often than first estimated, so I repeated both on three more sets of pieces. The dial's four give 1.7M, 1.9M, 2.0M and 2.0M; the log-loss network's 1.0M, 1.1M, 1.1M and 1.1M. They spread by 8% and 5%, about what each claims as its error, and it makes no difference whether the ordinary play that finds the risky boards has search. Over all four players with long direct play there were 34 deaths where 43 were expected, which has about a 1 in 10 chance if the estimates are right. [Data](results/tetris-high-prices-repeats.csv).
 - **The 3.3M given above for the log-loss network rested on 8 deaths.** With 203 it is 1.8M.
 - Each stage starts from the network trained at the price below it. [Every estimate](results/tetris-high-prices.csv).
 
@@ -1153,6 +1203,44 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 | 51,898, 7,800 updates at 1.5M, seeds 1 / 2 | 4.4 / 3.5M | 161 / 134M | 27.3 / 26.4% |
 
 Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match. Direct play of seed 2 is running.
+
+#### A Tetris-rate dial at 115,670 weights
+
+**One larger network with a dial makes more Tetrises per life than today's dial at 30%, 35% and 40% Tetris rates: over twice as many at 35% and 40%.** That passes the rule fixed before training: both larger seeds ahead of the better of today's two at all three rates. At 30% seed 2 passes only narrowly, by 16%, well inside the error.
+
+The same dial recipe as `tetris-rc-dial-SEED`, but for values of a life from 40,000 to 40M Tetrises instead of 12M, 7,800 updates from the larger networks at 500,000. Tetrises per life are quick estimates with 95% intervals, with search (three best landings, one piece ahead, when log risk is above -10), all on one replay seed not used to choose anything. [Data](results/tetris-larger-dial.csv), networks `models/tetris-s24-36-24-96-dial-SEED.bin`, recipe [endlessdial.sh](tools/endlessdial.sh).
+
+| Tetris rate | 115,670, seed 1 | 115,670, seed 2 | 51,898, seed 1 | 51,898, seed 2 |
+|---:|---:|---:|---:|---:|
+| 40% | 2.79M (2.19–3.56M) | 3.09M (2.44–3.91M) | 1.24M (1.07–1.44M) | 1.21M (1.05–1.40M) |
+| 35% | 4.45M (3.49–5.67M) | 5.01M (3.90–6.43M) | 2.09M (1.80–2.44M) | 2.10M (1.81–2.43M) |
+| 30% | 7.47M (5.00–11.15M) | 3.84M (2.79–5.28M) | 2.94M (2.49–3.47M) | 3.30M (2.70–4.03M) |
+
+- **The 30% row is the weakest.** The two larger seeds are a factor of two apart there, from 26 and 42 replayed deaths, so don't read a size of gain from it.
+- **It covers 51% down to 14% (seed 1) or 9% (seed 2)**, falling steadily with no jumps. Seed 1 on [its table](results/dial/rate-table-larger-1.csv), seed 2 on [its own](results/dial/rate-table-larger-2.csv). On fresh pieces every target from 15% to 40% came within 0.4 points ([1](results/dial/rate-check-larger-1.csv), [2](results/dial/rate-check-larger-2.csv)). Rates above about 45% weren't tested for lives.
+- **The two larger seeds share a start**, as [above](#115670-weights-at-a-price-of-1500000), so they aren't fully independent.
+- **Whether it's the well or the size stays open.** The larger networks keep their well at the right edge, today's dial near the middle.
+- **Cost:** about 57 µs a move against 34, greedy, and 2 core-hours a seed for the dial stage alone (0.9 s an update on one core, against the clock on a busy machine).
+
+#### A dial at 287,170 weights, in training
+
+The rule, set on 23 December before its first score. The 40/56/32/160 shape gets [the same chain](tools/endlessdial.sh) from random weights as the 115,670-weight dials above, on four threads, one seed. It is then scored as they were: replay estimates on seed 47, the same search, at Tetris rates of 40% and 35%. The multiple is over the geometric mean of the two 115,670 seeds, 2.94M and 4.72M.
+
+- **A second seed is worth it if the multiple is at least 1.5 on average over the two rates, and at least 1.25 at each.** From 51,898 to 115,670 weights it was 2.4 and 2.3.
+- **It only counts as a gain if it also leads at equal time a move,** with the 115,670 given more search on risky boards until it takes as long.
+- Direct play follows only if it leads on both counts.
+
+#### More search on risky boards, tried on 1,003 weights
+
+**Looking two pieces ahead on the riskiest boards cut deaths by about four, in one short trial.** `both.c` can now do it (`SEARCH_DEPTH=2`, `SEARCH_NEXT`, `SEARCH_DEEP_ABOVE`, as in `live.c`). The 1,003-weight network at a price of 5,000 (`models/tetris-c59-5000-1.bin`), the same stream of 12M pieces, the Tetrises a piece within 0.6%. [Data](results/endless-two-ahead-trial.csv).
+
+| Search | Deaths |
+|---|---:|
+| Best 3, one ahead, log risk above -8 | 26 |
+| Best 6, one ahead, above -8 | 20 |
+| Best 6, one ahead above -8, two ahead (6 replies) above -5 | 6 |
+
+It took roughly 1.7 times as long a move as the best 6 one ahead, on a busy machine. The network is tiny and dies often, so this only says what to try next, on the 115,670 dial.
 
 #### 51,898 weights don't keep an edge well in this training
 
@@ -1395,6 +1483,79 @@ The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by
 - Whether a better teacher makes a better student isn't tested here.
 
 [Every race](results/taught/stronger-teacher.csv.gz) · the Tetris-only networks are `models/taught/tetris-only-{1,2}-24000-avg3000.bin`; the other pairs are described in [Taught by the two 5x networks](#taught-by-the-two-5x-networks).
+
+### The same teachers, with search
+
+**No: with search, all four networks together beat the best single one by only 0.04 ± 0.03 Tetrises, and the [rule set beforehand](PLAN.md) asked for 0.10.** Same search for all, not equal time: .00115, up to three ahead, run 1's table, borrowed pruner. 340 pieces, blocks 0–7, 2,048 races each, luck out with taught 1 as the judge.
+
+| Player | Tetrises, luck out | Tetrises, plain | NES score, % of max | Topped out | ms a move | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|
+| Taught 1 (the record network) | 23.95 ± 0.02 | 23.98 ± 0.07 | 74.83 ± 0.18 | 3.7% | 2.5 | +32 ± 80 |
+| Taught 2 | 23.96 ± 0.02 | 23.89 ± 0.07 | 74.61 ± 0.18 | 4.3% | 2.5 | −82 ± 82 |
+| Tetris-only 1 | **24.11 ± 0.02** | 23.95 ± 0.08 | 74.13 ± 0.21 | 14.5% | 2.4 | −190 ± 91 |
+| Tetris-only 2 | 24.06 ± 0.02 | 24.03 ± 0.07 | 74.32 ± 0.20 | 15.3% | 2.4 | −35 ± 88 |
+| Taught pair, averaged | 23.97 ± 0.02 | 23.86 ± 0.07 | 74.52 ± 0.19 | 3.8% | 4.2 | −139 ± 86 |
+| Tetris-only pair, averaged | 24.13 ± 0.02 | 24.10 ± 0.07 | 74.54 ± 0.19 | 13.9% | 4.0 | −32 ± 84 |
+| All four, averaged | 24.15 ± 0.02 | 24.12 ± 0.08 | 74.55 ± 0.21 | 13.7% | 7.9 | −38 ± 91 |
+
+| Difference in Tetrises | Luck out | Plain |
+|---|---:|---:|
+| **All four − best single, Tetris-only 1 (the test)** | **+0.04 ± 0.03** | +0.17 ± 0.08 |
+| All four − mean of the four singles | +0.13 ± 0.02 | +0.16 ± 0.06 |
+| Taught pair − taught 1 | +0.01 ± 0.03 | −0.12 ± 0.08 |
+| Tetris-only pair − Tetris-only 1 | +0.02 ± 0.03 | +0.15 ± 0.08 |
+| Tetris-only 1 − taught 1 | +0.15 ± 0.03 | −0.03 ± 0.08 |
+| Tetris-only 2 − taught 1 | +0.10 ± 0.03 | +0.05 ± 0.08 |
+
+- **Training on Tetrises only does carry over to search:** +0.10 and +0.15 Tetrises for the two seeds, for the same time a move. Averaging hardly does.
+- **The plain test difference is larger only by luck:** Tetris-only 1 was dealt the worst pieces of the seven, two standard errors below even.
+- **This doesn't prove the four are a poor teacher.** The 5x networks were [level with the record player with search](#the-finished-5x-average-inside-a-search) at equal time, and the networks [taught by their average](#taught-by-the-two-5x-networks) still became the next record.
+- Times were taken with all four cores busy.
+
+[Every race](results/taught/teacher-with-search.csv.gz)
+
+## Teaching the network what happens 3 to 30 pieces later
+
+**It learns some of it, but not enough: with the new network, the error variance of the search's gaps between rival landings falls by 10.4 ± 1.7%, and the [mark set beforehand](PLAN.md) was 15%.** But a race decided on afterwards has it 0.090 ± 0.018 Tetrises ahead with search, so more labels are being made. The gain was still growing with more labels when the hour of labelling was up.
+
+The network is Tetris-only 1, playing for Tetrises only. Test: 3,579 positions with a rival within 75 points, from 310 separate races by the record search, 64 playouts of 10 pieces a landing, luck out. Used once, on one network.
+
+| Test | Before | After | Change |
+|---|---:|---:|---:|
+| Search's typical error in a gap, points | 32.0 | 30.3 | |
+| Error variance (the test) | 1,022 | 915 | **−10.4 ± 1.7%** |
+| Worth of the changed choices, points a position | | | +0.16 ± 0.22 |
+
+**More labels kept helping, by about 2.5 percentage points for each doubling.** Validation races (1,656 positions, 144 races), all trained through the search with the same rate and weights; the last row also had twice the steps:
+
+| Positions labelled | Error variance falls by |
+|---:|---:|
+| 13,656 | 2.6 ± 3.0% |
+| 27,363 | 4.6 ± 2.4% |
+| 54,721 | 7.2 ± 1.9% |
+| 109,678 | 10.0 ± 2.2% |
+
+If that goes on, 15% on the test needs about four times the labels, so about three more hours on four cores. That's a guess from four noisy points.
+
+- **Two ways to use a label.** Teaching the network the labelled landings themselves ([`playfit.c`](fitted/playfit.c)) gave at most 8.0 ± 2.2% on 43,000 positions, and its changed choices were worth nothing. Training through the search ([`searchfit.c`](fitted/searchfit.c)) corrects the 49 boards that a landing's two-ahead value is averaged from. It gave 8.3 ± 2.6% on 55,000, and more with all the labels. On the same labels the two weren't compared.
+- **Left free, the network's own gaps improve much more, and search gets worse.** With nothing holding its other values, what its plain gaps miss fell by 38%, but the search's error rose by 9.4 ± 3.5% and its choices lost 2.3 ± 0.7 points a position. Better values on the boards you label aren't better values where search looks. The fits here hold a few random other landings near their old values.
+- **Labels after 3 pieces did worse than after 10**, though not clearly: 5.0 against 6.3% on the landings, 4.9 against 7.2% through the search, where the learning rate differed too.
+- **Choosing the fit.** 25 fits were tried on validation. The one tested was tied for best there (11.3%, against 11.4%) and moved other values less. Validation flattered it only a little.
+- **The choices can't settle it.** 6.6% changed, worth +0.16 ± 0.22 points a position. That doesn't lose, which the plan asked, but it doesn't show a gain either. The race below does.
+
+**An exploratory race, decided after the test failed: the new network makes 0.090 ± 0.018 more Tetrises a race with luck out,** 0.076 ± 0.055 plain. So the error measure does turn into Tetrises, at roughly the rate guessed (about 0.07 for 10%). 4,096 paired races on blocks 0–15, both players with the record's search at price .0002. The bar for going on, set before the race, was 0.04 and two standard errors.
+
+| | Tetrises, luck out | Tetrises, plain | NES score, % of max | Topped out | Average luck, points |
+|---|---:|---:|---:|---:|---:|
+| Taught by playouts | 24.37 ± 0.02 | 24.36 ± 0.05 | 75.14 | 16.8% | −14 ± 63 |
+| Tetris-only 1, the record player | 24.28 ± 0.01 | 24.29 ± 0.05 | 74.98 | 13.8% | +4 ± 61 |
+
+- **Not quite equal time.** At the same price the new network looks at 11% more boards and took 8% longer on a shared machine. For the earlier record network, 10% more time was worth [about 0.01](#better-search-with-the-same-network), so that isn't the reason.
+- These are development races, one fit. It isn't a record or a confirmation. The pruner and the table were fitted to the old network.
+
+[Every race](results/playouts/races.csv.gz)
+
+[Test landings](results/playouts/test.csv.gz) · [every fit on validation](results/playouts/validation.csv) · [the network tested](models/playouts/tetris-only-1-searchfit.bin). Labels come from [`headroom.c`](src/headroom.c) through [`playout_labels.py`](tools/playout_labels.py), are revalued by [`revalue.c`](src/revalue.c) and scored by [`playfit.py`](tools/playfit.py).
 
 ## Learning from a cohort
 
@@ -1681,6 +1842,34 @@ Every run carries on the [record network](#averaged-from-scratch-networks-with-s
 - The ± is race luck. Two sets of pieces from one starting network say little about how much such runs vary.
 - [Every race](results/self-search.csv.gz); blocks 8–15 are in [Turbo8's file](results/testset/check-races.csv.gz).
 
+### Better targets, and why they don't help by themselves
+
+**Values backed up by the search are much closer to the truth, but training on them alone adds nothing with search: −0.011 ± 0.017 Tetrises a race.** Letting the search pick the moves is what gave the 0.09. The checks were [fixed beforehand](PLAN.md#are-the-searchs-own-values-better-targets-fixed-23-december-0540-utc-before-any-value-was-computed).
+
+**1. Are they closer? Yes, it passes.** On 1,183 rivals at 785 positions of [stored playouts](#how-much-is-left-to-gain-at-340-pieces) (student network), the error variance of the gap between two landings after 10 more pieces, against one ahead:
+
+| Value from | Error left | Typical error, points | An update costs |
+|---|---:|---:|---:|
+| one ahead, the ordinary target | 1 | 37 | 1 |
+| two ahead (`LOOK=3`) | 0.78 ± 0.03 | 33 | 2.4 times |
+| three ahead (`LOOKDEEPER=1`) | **0.41 ± 0.03** | 24 | 11 times |
+| three ahead, one reply at each step | 0.57 ± 0.04 | 28 | |
+
+These are near-ties, chosen because the look two ahead puts them within 75 points, so the figures say little about other boards.
+
+**2. Did training on two-ahead targets help? No.** The networks above, raced again on blocks 8–15 with the luck out, 2,048 races each, less the ordinary run on the same pieces, in Tetrises:
+
+| | Pieces 1 | Pieces 2 | Both | Plain, each |
+|---|---:|---:|---:|---:|
+| Searched targets | +0.002 ± 0.024 | −0.024 ± 0.025 | **−0.011 ± 0.017** | −0.05 ± 0.07, −0.01 ± 0.08 |
+| Searched targets and play | +0.109 ± 0.025 | +0.065 ± 0.025 | **+0.087 ± 0.018** | +0.13 ± 0.08, +0.12 ± 0.08 |
+
+**3. An update with three-ahead targets costs 11 times an ordinary one,** or 8 with two landings and 80% pruning.
+
+- **What it suggests:** the boards a network trains on matter more than how good their targets are. A network this size may not be able to hold the better values, or it gets better on boards the search doesn't look at. [Turbo3's fits](#teaching-the-network-what-happens-3-to-30-pieces-later) show the second can happen. Neither is proved here.
+- Not tested: searched play with ordinary targets, and three-ahead targets in training.
+- [Errors](results/search-targets/error.csv), [cost](results/search-targets/cost.csv), [races](results/search-targets/races.csv.gz), [`src/targets.c`](src/targets.c), [`tools/targets.py`](tools/targets.py).
+
 ## Training more on difficult positions
 
 **No version beat the ordinary recipe.** Andrew's idea: spend more of training on difficult positions, and lower their weight in the loss so that easy decisions keep their importance. A quarter of the 64 boards (`-DHARD=16`) started from hard boards that ordinary play had just reached. Two meanings of hard were tried: the last 60 pieces, and close calls (the best two landings within 75 points of each other for at least four of the seven pieces, played for one piece each). Each decision's loss was weighted by (its kind's share of ordinary play / its share of training)^*a*. *a* = 0 is no correction and 1 undoes the oversampling.
@@ -1780,6 +1969,48 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - The networks continued at horizon 500 weren't in this test.
 
 [Every race](results/confirmation-1000-taught.csv)
+
+### Better search at 1,000 pieces, not confirmed yet
+
+**The [better search](#better-search-with-the-same-network) helps at 1,000 pieces too: 0.31 ± 0.08 more Tetrises a race with luck out, in equal time.** Without taking luck out it's +0.19 ± 0.17, which couldn't show it alone. Both players are the record network. The [plan](PLAN.md#the-better-search-at-1000-pieces-fixed-23-december-0331-utc-before-any-scored-race) was committed first and run once, on development blocks 0–15.
+
+| 1,000 pieces, 4,096 paired races | Better search, .0004 | Record's search, .0014 | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **71.12 ± 0.05** | 70.81 ± 0.06 | **+0.31 ± 0.08** |
+| Tetrises, plain | 71.12 ± 0.14 | 70.93 ± 0.13 | +0.19 ± 0.17 |
+| NES score, % of max, luck out | 75.53 ± 0.06 | 75.30 ± 0.07 | +0.24 ± 0.09 |
+| NES score, % of max, plain | 75.53 ± 0.13 | 75.40 ± 0.13 | +0.13 ± 0.17 |
+| Topped out | 6.0% | 6.2% | −0.1 ± 0.5 points |
+| Average luck, points | −10 ± 118 | +119 ± 113 | |
+
+- **It passes both parts of the rule:** luck out, it's 4.1 standard errors above 0, and the plain gain is within one of its own standard errors of the luck-out one.
+- **Time is equal:** 1.02 ± 0.02 in the timing races, and 2.08 against 2.07 ms a move over these ones. It looks at 827 boards a move against 768.
+- **Taking luck out was worth 4.9 times as many races** here. The error came out at 0.08, not the 0.12 the plan expected.
+- **Limit:** one network and one price, set by timing alone.
+
+[Races and luck](results/better-search-1000)
+
+### The Tetris-only network at 1,000 pieces, not confirmed yet
+
+**[Tetris-only 1](models/taught/tetris-only-1-24000-avg3000.bin) makes 0.49 ± 0.08 more Tetrises a race than taught seed 1 at 1,000 pieces, with the better search on both sides and equal time.** Plain it's +0.50 ± 0.18. It tops out in 17% of races, not 6%, and still comes out ahead. The [plan](PLAN.md#tetris-only-1-at-1000-pieces-fixed-23-december-0505-utc-before-any-scored-race) was fixed first; development blocks 0–15.
+
+| 1,000 pieces, 4,096 paired races | Tetris-only 1, .0003 | Taught seed 1, .0004 | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **71.61 ± 0.06** | 71.12 ± 0.05 | **+0.49 ± 0.08** |
+| Tetrises, plain | 71.62 ± 0.15 | 71.12 ± 0.14 | +0.50 ± 0.18 |
+| NES score, % of max, plain | 75.51 ± 0.15 | 75.53 ± 0.13 | −0.02 ± 0.19 |
+| Tetris rate | 74.3% | 73.2% | |
+| Topped out | 16.7% | 6.0% | +10.6 ± 0.7 points |
+| with more than 20 pieces left | 5.2% | 4.2% | +1.0 ± 0.5 points |
+| Average luck, points | +7 ± 124 | −10 ± 118 | |
+
+- **Most of the extra topping out comes in the last 20 pieces,** where a player paid only for Tetrises has little to lose.
+- **Against the confirmed player** (taught seed 1 with the record's search) on the same races it's +0.80 ± 0.08 with luck out and +0.69 ± 0.18 plain. That comparison wasn't in the plan.
+- **The first stage,** blocks 0–3, gave +0.48 ± 0.18 with luck out. Blocks 4–15 alone give +0.48 ± 0.09.
+- **Time is equal by the races that took turns:** 0.98 ± 0.02. In the scored races it took 2.37 ms a move against 2.08, but the two sides ran at different times on a machine whose speed varies, so that isn't a fair comparison. It looked at 796 boards a move against 827.
+- **Limit:** one network. Its pruner and table were fitted to 340-piece games.
+
+[Races, luck and timing](results/better-search-1000)
 
 ### The earlier confirmation, 22 December
 
@@ -3040,6 +3271,59 @@ Every run in the table has 20,000 updates of self-play paid for Tetrises only, a
 
 Copies: [every checkpoint](results/size/copies.csv), [every race](results/size/copies-races.csv.gz), networks `results/size/xs-copy*.bin`. Random weights: [every checkpoint](results/size/copies-control.csv), [every race](results/size/copies-control-races.csv.gz), networks `results/size/xs-tetris-*.bin`.
 
+### The 13,342-weight copies with search, against the record network
+
+**At equal time a move, the small network that looks further wins only between about 38 and 55 µs, by 0.1 to 0.2 Tetrises. Below 31 µs it's the only one of the two that can play. From 65 µs up the record network is ahead, by up to 0.17.** The record network is taught seed 1, 51,898 weights. The small ones are the two [copies](#13342-weights-from-a-copy-of-a-stronger-network) at rate .0001. 340 pieces, where the maximum is 34, development blocks 0–15, 4,096 races a setting.
+
+![Tetrises against time per move](results/size/copies-search.png)
+
+| Search | 13,342: µs a move | Tetrises, luck out | Plain | NES score, % | Topped out | 51,898: µs a move | Tetrises, luck out | Plain | NES score, % | Topped out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| None | 20 | 21.24 | 21.24 | 67.2 | 24% | 31 | 22.15 | 22.21 | 70.3 | 10% |
+| .5 | 32 | 22.08 | 22.06 | 69.3 | 22% | 49 | 22.60 | 22.65 | 71.4 | 9% |
+| .2 | 43 | 22.65 | 22.65 | 70.8 | 18% | 62 | 22.94 | 22.91 | 72.0 | 8% |
+| .1 | 54 | 22.84 | 22.87 | 71.4 | 16% | 76 | 23.19 | 23.19 | 72.8 | 7% |
+| .06 | 73 | 23.03 | 23.01 | 71.7 | 16% | 88 | 23.28 | 23.29 | 73.0 | 6% |
+| .02 | 155 | 23.34 | 23.33 | 72.5 | 16% | 193 | 23.54 | 23.58 | 73.8 | 6% |
+| .01 | 244 | 23.51 | 23.52 | 73.0 | 14% | 308 | 23.69 | 23.67 | 74.0 | 5% |
+| .004 | 429 | 23.63 | 23.64 | 73.4 | 13% | 522 | 23.77 | 23.70 | 74.1 | 5% |
+
+± is 0.01 to 0.02 a network with luck out and 0.05 to 0.06 plain, both race luck only. [The taught network without search judges the luck](#taking-the-luck-out).
+
+At equal time, between settings on the logarithm of time:
+
+| µs a move | 13,342 | 51,898 | Difference | Copy 1 | Copy 2 |
+|---:|---:|---:|---:|---:|---:|
+| 35 | 22.27 | 22.27 | −0.00 ± 0.02 | +0.06 | −0.06 |
+| 40 | 22.54 | 22.41 | **+0.13 ± 0.02** | +0.19 | +0.07 |
+| 45 | 22.70 | 22.52 | **+0.18 ± 0.02** | +0.23 | +0.12 |
+| 50 | 22.79 | 22.64 | **+0.15 ± 0.02** | +0.20 | +0.09 |
+| 60 | 22.91 | 22.89 | +0.02 ± 0.02 | +0.07 | −0.02 |
+| 75 | 23.05 | 23.18 | −0.13 ± 0.02 | −0.09 | −0.16 |
+| 120 | 23.24 | 23.39 | −0.14 ± 0.01 | −0.13 | −0.16 |
+| 300 | 23.56 | 23.68 | −0.12 ± 0.02 | −0.09 | −0.14 |
+
+- **The win is small, and rests on interpolation.** Without it: the small network at .2 makes 0.05 more than the record network at .5, in 13% less time. The ± leaves out the difference between copies, which is about 0.1. Other settings of the record network near 40 µs weren't tried.
+- **The small network doesn't gain much time from its size once it searches.** It takes 65% of the record network's time without search and at .5, about 70% at .2 and .1, and about 80% from .06 down, because the pruner costs both the same and the small one looks a little more often.
+- **It tops out about twice as often or more at every setting.** Its self-play was paid for Tetrises only, and the record network's for NES score, so size isn't the only difference. On NES score it's slightly behind even around 45 µs.
+- **It beats the earlier 13,342-weight networks clearly:** [they made](#4000-weights-with-search) 21.06 at .5, 22.19 at .06 and 22.80 at .01, on blocks 0–7 and with their own table and pruner.
+- **On a phone the answer could differ,** because the pruner, the network and the rest of the search may slow down by different amounts. That hasn't been measured.
+- Times are the 25th percentile of 36 rounds, both players at the same moment on alternating cores of one machine. Rounds were up to twice as slow when the machine was busy elsewhere. Taking the fastest round or the median instead moves the differences by at most 0.03. These times run faster than the [confirmed ones](#the-same-network-at-faster-settings) for the same settings without search and near 80 and 200 µs, so compare within this table only.
+- Both use `five-642556484-8200-medium.net` as the pruner, and each size its own table. The small one's was [fitted to copy 1](models/adaptive/xs-copy1-0001-20000-two-ahead.txt) and used for both copies.
+
+[Summary](results/size/copies-search.csv), [every race with its luck](results/size/copies-search-races.csv.gz), [every timing](results/size/copies-search-timing.csv), drawn by [`tools/speed_chart.py`](tools/speed_chart.py).
+
+### Second generation at 13,342 weights: does a better network to copy carry through?
+
+**Rule, written at 05:26 UTC on 23 December, before any of these networks existed.** The first copies imitate the 54,000-update network (21.8 Tetrises without search) and reach 21.2. Two better networks are now copied: [taught seed 1](models/taught/five-pair-1-24000-avg3000.bin), paid for NES score, and [Tetris-only 1](models/taught/tetris-only-1-24000-avg3000.bin), trained on from it for Tetrises only.
+
+- **Making them:** four copies of each, 80,000 steps on 1.28 million decisions as before. Tetris-only 1's copies count only Tetrises from the start. The four are raced on blocks 6000–6015, used for nothing else, and the best two of each play themselves for 20,000 updates at .0001, paid for Tetrises only, with an average over 1,000 updates.
+- **Measure:** Tetrises without search, blocks 0–31, luck taken out by taught seed 1. The first generation is measured the same way.
+- **A better network carries through** if its two copies average at least 0.15 more than the first two, and each beats both of them.
+- **One network is better to copy than the other** if its pair averages at least 0.10 more, and each of its two beats both of the others. Otherwise they aren't told apart.
+- **Choosing two of four favours the new ones,** because the first two were the only two made. So all eight are also compared before self-play with the first two, unchosen.
+- **After that:** the equal-time curve from 20 to 100 µs a move for the copy with the most Tetrises, against the better of the two large networks at each time.
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)
@@ -3053,6 +3337,31 @@ The best known player at each size, at 340 pieces without search, in Tetrises, o
 - The chart counts every weight in the file. `weights_to_play` in the data leaves out the survival output, which play never uses. The 3,969-weight copy has no Tetris count, so it's in the data but not on the chart.
 - Shape changes along the line too: bands at 1,473 weights, rows and columns from 4,178 up. Race sets, seeds and recipes differ between points, so gaps under about 0.3 Tetrises mean little.
 - The four 1,473-weight networks score 58.2% by NES score here, against 57.8% when they were first raced. I haven't looked for the reason.
+
+### A player written by hand
+
+**A player with no network, 20 hand-written measurements of the board and tuned weights makes 11.5 Tetrises of 34. The smallest network we have, 238 weights, makes 14.9 in about 20% more time.** So writing it by hand doesn't pay at 340 pieces. No search, blocks 0–31, 8,192 races a player; race luck is ± 0.03 to 0.07 Tetrises.
+
+| Player | µs a move | Tetrises | NES score, % | Topped out |
+|---|---:|---:|---:|---:|
+| Strict rules, in order | 5.4 | 2.25 | 8.8 | 99.7% |
+| Weights set by hand | 5.4 † | 5.14 | 19.8 | 88% |
+| Weights tuned by computer, run 1 | 5.4 † | 11.37 | 38.8 | 57% |
+| **Weights tuned by computer, run 2** | 5.4 | **11.45** | 39.1 | 57% |
+| [238 weights](models/small/README.md) | 6.7 | 14.93 | 51.6 | 26% |
+| [1,003 weights](models/small/README.md) | 6.8 | 16.41 | 55.4 | 32% |
+| 4,161 weights, copy 2 | 16.5 | 19.85 | 64.2 | 18% |
+| 13,342 weights, copy 1 | 19.8 | 21.25 | 67.2 | 23% |
+
+† Not timed separately: the same program as run 2, with other weights.
+
+- **How it plays:** it keeps a well on the right, tries every landing, measures the board after each and takes the best total. The measurements cover holes, the well, roughness, height, lines wasted, and how many of the pieces have a flat place to land.
+- **The rules were my best attempt at a strict order:** take a Tetris; get lower when high; then no holes, a clean well, no wasted lines, a smooth surface. Other orders for when the stack is high reached about 3.3 on tuning races. A strict order can't trade a little of one thing for a lot of another.
+- **Tuning is worth more than twice the hand-set weights.** Both runs (CMA-ES, 300 generations, races from other blocks) end within 0.1 of each other and had gained 0.3 and almost nothing in the last 60 generations. They began from earlier tuning of 18 of the measurements, so they aren't fully independent.
+- **Better measurements might still go further.** This shows the limit of these 20 with a weighted sum, not of hand-written play.
+- Times are the fastest of 12 rounds side by side on an otherwise idle machine; rounds varied by up to twice. Neither the hand-written player nor the two smallest networks has been optimised for speed.
+
+[`src/hand.c`](src/hand.c), [`tools/tune_hand.py`](tools/tune_hand.py), [weights](results/hand/tuned-2.txt), [every race](results/hand/races.csv.gz), [timing](results/hand/timing.csv).
 
 ### Five times the arithmetic, from random weights
 
@@ -3525,7 +3834,7 @@ The weak player is the taught network slipping one move in ten to a landing next
 | +3.5 | +0.98 | 4.6 | |
 
 - **Why it falls short:** the ordinary games that lucky contain few or badly timed slips as well as good pieces, and only the pieces can be dealt. The same 2,048 piece sequences played eight times with different slips share 7% of their variation in Tetrises. The dealing does better than that suggests, since it answers each slip as it happens.
-- **So for a person, luck should probably be ranked by the pieces and not by the result.** As it stands the number means less the more a player errs: +1 is about +0.9 for the strong player and +0.37 for this one. It should be the same dealing at another strength. If the pieces carry a share s of the variation as dealt, asking for z by the result gives s z, and by the pieces √s z. With s = .37 that means asking for ±1.66 here, expected to give ±.60: it gives +.54 and -.58, or 3.1 and 0.65 Tetrises against 1.7.
+- **So for a person, luck should probably be ranked by the pieces and not by the result** ([measured since](#luck-by-the-pieces-for-anyone))**.** As it stands the number means less the more a player errs: +1 is about +0.9 for the strong player and +0.37 for this one. It should be the same dealing at another strength. If the pieces carry a share s of the variation as dealt, asking for z by the result gives s z, and by the pieces √s z. With s = .37 that means asking for ±1.66 here, expected to give ±.60: it gives +.54 and -.58, or 3.1 and 0.65 Tetrises against 1.7.
 
 Matched on average gain, [all measures](results/luck/feel.csv):
 
@@ -3548,6 +3857,84 @@ Matched on average gain, [all measures](results/luck/feel.csv):
 - One weak player, with one kind of slip.
 
 [Luck asked and dealt](results/luck/dealt-slips.csv), [every race](results/luck/slips-races.csv.gz), [`tools/dealfeel.py`](tools/dealfeel.py), [`src/slips.h`](src/slips.h).
+
+#### Luck by the pieces, for anyone
+
+**Luck can be measured and dealt by the pieces alone, with one forecast for every player. It lands within 0.1 of -1 and +1 for all but the weakest player, and the only thing to know about a player is its average Tetrises.**
+
+At each deal the forecast says how good each of the seven pieces would be for how the race ends. The luck of the pieces is how far the piece dealt moved that forecast, added up over the race. A player's **spread** is how much that sum usually varies. Luck z is then the race's place among the player's ordinary races by this sum, on the bell curve. The forecast is always the one for the player that slips on 10% of moves, whoever plays. 1,024 races a setting.
+
+| Player | 340 pieces: Tetrises | Spread | Moves the result by | 100 pieces: Tetrises | Spread | Moves the result by |
+|---|---:|---:|---:|---:|---:|---:|
+| best without search | 22.0 | .86 | .72 | 6.2 | .85 | .84 |
+| 13,342 weights | 20.1 | .85 | .71 | | | |
+| 4,178 weights | 19.9 | .85 | .69 | | | |
+| 1,003 weights | 16.3 | .89 | .63 | 4.7 | .82 | .75 |
+| slips 2% | 15.5 | .86 | .57 | | | |
+| 238 weights | 15.1 | .92 | .57 | 4.2 | .84 | .65 |
+| slips 5% | 7.4 | .80 | .58 | 3.3 | .77 | .63 |
+| slips 10% | 1.7 | .64 | .54 | 1.6 | .68 | .57 |
+| slips 20% | 0.25 | .40 | .42 | 0.33 | .46 | .43 |
+
+Moves the result by: how far a race of luck +1 by the pieces moves the final Tetrises among the player's own races, where all of it would be 1.
+
+- **Average Tetrises gives the spread.** Slipping players and small networks lie on one curve. [Guaranteed deals](#deals-where-ten-is-always-possible-by-count) and a known last I change it by at most .03.
+- **Without a table, about 24 games are enough.** The forecast says what all seven pieces were worth, so each game measures its own variance. Games differ by 45 to 80% of the average for players making over 1.5 Tetrises, so 24 give the spread to 5 to 8%. A player making 0.25 needs about 60 for the same.
+- **Average Tetrises doesn't give how far luck moves the result.** That depends on what else is random: 1,003 weights and slips 2% make about the same, but luck moves the first by .63 and the second by .57.
+
+**Dealing it.** Asking for luck z at strength z / spread gave +.77 to +.94 for +1, and -.58 to -1.38 for -1. Strengths corrected by those races, on fresh ones:
+
+| Player | +1 at 340 | at 100 | at 100, guaranteed | -1 at 340 | at 100 | at 100, guaranteed |
+|---|---:|---:|---:|---:|---:|---:|
+| best without search | +.96 | +.97 | +.99 | -.93 | -.92 | -.95 |
+| 1,003 weights | +1.03 | +.96 | +.93 | -.97 | -1.02 | -1.02 |
+| 238 weights | +1.03 | +.96 | +.98 | -.93 | -.97 | -.98 |
+| slips 5% | +1.00 | +1.07 | +1.03 | -.91 | -1.01 | -1.00 |
+| slips 10% | +.97 | +.96 | +.97 | -1.02 | -.96 | -.98 |
+| slips 20% | +1.00 | +1.03 | +1.05 | **-.63** | **-.77** | **-.79** |
+
+Errors are about ±.05, from both sets of races, and the spread dealt is .85 to 1.16.
+
+- **One strength nearly fits all.** Good luck needs 1.25 to 1.56 for players making over 3 Tetrises, bad luck .87 to 1.24. At 10% slips they're 1.7 and 1.6.
+- **The weakest player can't be made much unluckier.** It makes no Tetris in most ordinary races, so there's little to take away.
+- **What +1 is worth in Tetrises** at 340 pieces: 22.0 to 24.5 for the best, 7.4 to 10.4 at 5% slips, 1.7 to 3.0 at 10%.
+- **Not tested:** a person. Slipping networks are the nearest thing here.
+
+[Spreads](results/luck/pieces.csv), [dealt, with every strength](results/luck/pieces-dealt.csv), [every race](results/luck/pieces-races.csv.gz). [`tools/pieceluckbuild.sh`](tools/pieceluckbuild.sh), [`tools/pieceluck.sh`](tools/pieceluck.sh), [`tools/pieceluck.py`](tools/pieceluck.py).
+
+#### Sharing luck instead of pieces
+
+**Giving both players equally lucky pieces for their own boards makes a fairer race than giving both the same pieces. The better player wins more often and the result is less noisy, though the two get the same piece only about one time in five.** Andrew's idea.
+
+For each piece both players share one random place from 1 to 7. Each gets the piece at that place in the order of what the seven are worth on its own board, best first. Every piece still has exactly 1 chance in 7 for each player. 4,096 races a pair, no search:
+
+| Pieces | Pair | Dealing | Better player wins / draws / loses | Tetris difference, sd | Luck agrees | Same piece |
+|---:|---|---|---:|---:|---:|---:|
+| 340 | best, 13,342 | same pieces | 65.4 / 8.9 / 25.7% | 4.76 | .23 | 100% |
+| | | **shared luck** | **71.6 / 9.7 / 18.7%** | **3.68** | .53 | 19% |
+| | | shared luck, small judge | 69.2 / 10.8 / 20.0% | 3.99 | .45 | 20% |
+| | | separate pieces | 62.9 / 8.4 / 28.7% | 5.42 | .00 | 14% |
+| 340 | best, 1,003 | same pieces | 87.7 / 3.5 / 8.8% | 5.38 | .19 | 100% |
+| | | **shared luck** | **93.1 / 3.0 / 3.9%** | **4.25** | .47 | 19% |
+| 340 | slips 5%, slips 10% | same pieces | 78.5 / 14.9 / 6.5% | 5.22 | .09 | 100% |
+| | | **shared luck** | **79.8 / 15.7 / 4.5%** | **5.03** | .23 | 33% |
+| 100 | best, 13,342 | same pieces | 51.8 / 23.8 / 24.4% | 1.81 | .40 | 100% |
+| | | **shared luck** | **50.6 / 31.3 / 18.1%** | **1.34** | .71 | 20% |
+| 100 | best, 1,003 | same pieces | 69.1 / 16.3 / 14.6% | 1.99 | .37 | 100% |
+| | | **shared luck** | **72.3 / 18.6 / 9.1%** | **1.58** | .63 | 19% |
+| 100 | slips 5%, slips 10% | same pieces | 68.8 / 22.0 / 9.2% | 1.97 | .33 | 100% |
+| | | **shared luck** | **70.8 / 22.8 / 6.4%** | **1.83** | .61 | 41% |
+
+"Luck agrees" is the correlation between the two players' [luck](#taking-the-luck-out) over a race.
+
+- **Sharing pieces shares less luck than it sounds.** Boards soon differ, so a good piece for one is a bad one for the other: the luck agrees by .19 to .24 at 340 pieces between networks, against .47 to .60 with shared luck.
+- **It costs draws.** Two equal networks draw 39% of 100-piece races, against 29% on the same pieces, and 16% against 11% at 340. Counting a draw as half, the better player's share still rises in every pair.
+- **It helps slipping players less,** as most of their luck is their own slips. Two players slipping 10% at 340 pieces have a difference that varies by 2.85, against 2.91 on the same pieces.
+- **For measuring players it adds little.** With the luck taken out, all four ways are about level: 1.92 to 2.02 for best against 13,342 at 340 pieces.
+- **A small judge is nearly as good.** The 1,003-weight network ordering the pieces for both keeps most of the gain. It's cheap enough for a phone, and nobody needs a network of their own.
+- **It looks like different deals.** Players of the same network that slip share 39 to 71% of the first 20 pieces, as they start from the same order. Two different networks share 19%, as they order the pieces differently even on an empty board. With one judge for both it's 21 to 39%.
+
+[Every pair and dealing](results/luck/shared.csv), [every race](results/luck/shared-races.csv.gz). `DEALING=place` in [`src/moderace.c`](src/moderace.c), [`tools/sharedluck.sh`](tools/sharedluck.sh), [`tools/sharedluck.py`](tools/sharedluck.py).
 
 ### A fixed test set judged by playing on, closed
 
@@ -3620,6 +4007,94 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 **The check, fixed on 23 December at 02:41 UTC before any of its races were played.** Sixteen settings of the search were tried on blocks 16–23 with the taught network, seed 1. The final choice is its own pruner and its own three-level table ([pruner](models/pruner/taught-five-pair-1-24000-avg3000-medium.net), [table](models/adaptive/taught-five-pair-1-24000-avg3000-three-ahead.txt)) at a price of .0002, `PRUNE=99,.8`, three replies. It's played once on blocks 24–31, 2,048 races, against the record setting (price .00115, run 1's table, the borrowed pruner). The measure is Tetrises a race, paired, with the luck taken out by `five-pair-1-24000-avg3000`; the plain difference and NES score are beside it. It holds if the gain is two standard errors above 0. Time a move is measured separately on a quiet machine.
 
 </details>
+
+### Giving a new network its own search
+
+**Every stronger network should be raced with a pruner and table fitted to its own family.** The record setting's pruner came from another network and cost about 0.1 Tetrises. It takes about 1 hour 30 minutes on four cores, unattended, and then about 5 for the timing.
+
+1. **Fit both** ([`tools/refit.sh`](tools/refit.sh)). It carries on from the last finished step if stopped. `PYTHON` needs torch and numpy. Leave out `FLAGS` for a network that plays for NES score.
+
+   ```bash
+   FLAGS=-DTETRIS_ONLY=1 PYTHON=python3 tools/refit.sh models/NETWORK.bin fit "ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"
+   ```
+
+   | Step | Time | Cores |
+   |---|---:|---:|
+   | Label the network's own boards | 15 min | 2 |
+   | Fit the pruner | 50 min | 1 |
+   | Record its searches | 20 min | 4 |
+   | Fit the table | 1 min | 1 |
+
+   Check `fit/screen.csv`: at mass .8 the best reply should be lost about 4% of the time, keeping about 1.8. A borrowed one from another family loses 6 to 7%.
+
+2. **Build the player:**
+
+   ```bash
+   make -s ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1" BUILD=build-search build-search/race
+   ```
+
+3. **Set the price by timing alone** ([`tools/turns.py`](tools/turns.py)), against the player it has to match. Start at .0002 and .00025. Half as much again on the price saves roughly a sixth of the time.
+4. **Race it** with `PRICE=... PRUNE=99,.8 ADAPT=fit/three.txt PRUNER_NET=fit/pruner.net`.
+
+- **In a hurry, borrow from a close relative.** For Tetris-trained networks that's `tetris-only-1-24000-avg3000`, [pruner](models/pruner/tetris-only-1-24000-avg3000-medium.net) and [table](models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt). That network was only 0.02 Tetrises worse with taught seed 1's, at a price that takes a tenth longer. That's enough to choose between networks; fit the winner's own before a record attempt.
+- **A longer race than the network plans for** can't use `-DMEMO`, so its price needs its own timing.
+
+### Which network goes for the record?
+
+**The test, fixed on 23 December at 04:45 UTC before its races.** Two players with the [better search](#better-search-with-the-same-network), each with a pruner and table fitted to its own games:
+
+- **A:** taught seed 1 (`five-pair-1-24000-avg3000`) at .00025, already played there.
+- **B:** `tetris-only-1-24000-avg3000`, built with `-DTETRIS_ONLY=1`, at .0002, with [its pruner](models/pruner/tetris-only-1-24000-avg3000-medium.net) and [its table](models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt).
+- **Equal time, set by timing alone:** over 240 races taking turns, A takes 1.022 ± 0.017 times the record setting's time and B 0.999 ± 0.017.
+- **Races:** blocks 24–31, 2,048 each, once. Neither player's settings were chosen there.
+- **Rule, the coordinator's:** more Tetrises a race with the luck out goes forward, judged by taught seed 1. Within one standard error it's A, which tops out less. Taught seed 2 as judge, the plain difference, NES score and topping out are given beside it.
+
+**Result: the Tetris-trained one goes forward.** It makes 0.162 ± 0.026 more Tetrises a race than A, and 0.319 ± 0.026 more than the record setting, all in equal time.
+
+| Blocks 24–31 | Tetrises, luck out | plain | NES score, % of max | Topped out | with 20+ pieces left |
+|---|---:|---:|---:|---:|---:|
+| Record setting | 23.98 ± 0.02 | 23.90 | 74.60 | 4.4% | 2.4% |
+| A, better search | 24.13 ± 0.02 | 24.12 | 75.16 | 4.4% | 1.8% |
+| B, Tetris-trained and better search | **24.29 ± 0.02** | 24.26 | 74.91 | 15.0% | 2.9% |
+
+| B less | Luck out, judged by taught 1 | judged by taught 2 | Plain | NES score, luck out |
+|---|---:|---:|---:|---:|
+| A | **+0.162 ± 0.026** | +0.148 ± 0.027 | +0.138 ± 0.077 | −0.19 ± 0.07 |
+| Record setting | +0.319 ± 0.026 | +0.320 ± 0.027 | +0.359 ± 0.078 | +0.20 ± 0.07 |
+
+- **The better search and the Tetris training add up:** +0.157 for the one, +0.162 for the other on top.
+- **A pruner and table of its own add little:** on blocks 16–23, B at .0002 leads A by 0.166 ± 0.026. With A's pruner and table, at a price that takes a tenth or so longer, it led by 0.148 ± 0.026.
+- **B tops out three times as often,** but mostly in the last 20 pieces, where it gambles for one more Tetris.
+- Average luck: −94 ± 83, −10 ± 80 and −38 ± 86 points.
+- [Every race](results/which-network/races.csv.gz), [timing](results/which-network/timing.csv).
+
+### A new record in Tetrises
+
+**The confirmation passed: +0.228 ± 0.057 Tetrises a race over the previous best, four standard errors.** [The plan](PLAN.md#record-attempt-at-340-pieces-fixed-23-december-0458-utc-before-any-race-approved-by-the-coordinator-at-0459) was fixed and approved before any race. Blocks 100–115, 4,096 races each, played once.
+
+| | Previous best | New best | Difference, plain | Luck out, judge taught 1 | judge taught 2 |
+|---|---:|---:|---:|---:|---:|
+| Tetrises a race | 24.03 ± 0.05 | **24.25 ± 0.05** | **+0.228 ± 0.057** | +0.322 ± 0.018 | +0.332 ± 0.018 |
+| NES score, % of max | 74.96 ± 0.13 | 74.84 ± 0.15 | −0.12 ± 0.16 | +0.14 ± 0.05 | +0.17 ± 0.05 |
+| Topped out | 3.4% | 15.4% | | | |
+| with 20+ pieces left | 1.5% | 2.9% | | | |
+
+- **The luck behaved.** Average luck is +68 ± 57 points for the previous best and −56 ± 65 for the new one. The previous best had slightly better luck, so the plain lead is the smaller one.
+- **The replay is exact.** The previous best scored the same as its stored race in all 4,096.
+- **The lead matches development:** +0.319 ± 0.026 on blocks 24–31, luck out.
+- About half comes from the better search and half from training for Tetrises.
+- [Every race](results/confirmation-340-tetris.csv).
+
+### How much is left in the search?
+
+**Not much: three times the time buys about 0.12 Tetrises.** The new best with far more search, blocks 16–19, 1,024 races, against itself at .0002, luck out:
+
+| Search | Positions valued | Tetrises | Plain |
+|---|---:|---:|---:|
+| .00005 | 1.8 times | +0.040 ± 0.022 | +0.020 ± 0.072 |
+| .00005, pruning to 95% | 3.8 times, about 3.1 times the time | +0.115 ± 0.032 | +0.017 ± 0.107 |
+
+So a better way of spending the same time can win at most about 0.1 while it looks at most three ahead. My guess is half that. [Perfect choices over the next 10 pieces](#how-much-is-left-to-gain-at-340-pieces) were put at about 0.65, so most of the loss is in what the network thinks of the boards at the end of the look. [Every race](results/which-network/ceiling.csv).
 
 ### Training for Tetrises against training for NES score
 

@@ -238,12 +238,33 @@ static int dealt(const double *x){
  int order[7];if(tilting)return dealTilted(x,strength,&spite);
  filtered(x,order);return deal(order);
 }
+#if THREADS>1
+// The gradients of every part, summed into the first. Inside a parallel region.
+#define POOL(gs,dts) for(int k=1;k<THREADS;k++){float *to=(float*)gs,*from=(float*)(gs+k),*into=(float*)dts,*of=(float*)(dts+k);\
+ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Net)/4);j++)to[j]+=from[j];\
+ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)into[j]+=of[j];}
+#endif
 static void gather(void){
  for(int i=0;i<N;i++){
+#if THREADS>1
+  // A round moves every board once, and no board's landings depend on another's in the same round.
+  static struct {Board next[7];double x[7];} round[Streams];
+  if(i%Streams==0){
+   int size=N-i<Streams?N-i:Streams,from=cursor;
+   EACH(k,size,"omp for schedule(dynamic,1)"){
+    int j=(from+k)%Streams;Board b=live[j];b.horizon=1;b.finished=0;Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
+    for(int q=0;q<7;q++)round[j].x[q]=exp(safest(&b,q,&s.target,&slow,&base,round[j].next+q));
+   }DONE
+  }
+#endif
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];b.horizon=1;b.finished=0;
-  Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
   Board next[7];double risk=0,x[7];
+#if THREADS>1
+  for(int q=0;q<7;q++){risk+=x[q]=round[j].x[q];next[q]=round[j].next[q];}
+#else
+  Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
   for(int q=0;q<7;q++)risk+=x[q]=exp(safest(&b,q,&s.target,&slow,&base,next+q));
+#endif
   if(strength>0)risk=7*faced(x);
   buf[i].b=b;buf[i].y=log(DISCOUNT*risk/7);assert(isfinite(buf[i].y));heightSum+=maxHeight(&b);
   int piece=nextPiece(&stream[j]);if(strength>0)piece=dealt(x);
@@ -260,6 +281,19 @@ static void learn(void){
  for(int epoch=0;epoch<3;epoch++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
   for(int i=0;i<N;i+=100){
+#if THREADS>1
+   static Table dts[THREADS];static Net gs[THREADS];double off[THREADS]={0};
+   EACH(part,THREADS,"omp for schedule(static,1)"){
+    memset(dts+part,0,sizeof(Table));memset(gs+part,0,sizeof(Net));
+    for(int j=i+part*100/THREADS;j<i+(part+1)*100/THREADS;j++){
+     Example *e=buf+j;Cache c;float d=forward(&e->b,&s.net,&online,&c)+START-e->y;off[part]+=d*d;
+     back(&c,riskSlope(d),probability(&s.net,&c),gs+part,dts+part,&e->b);
+    }
+   }
+   POOL(gs,dts);DONE
+   if(!epoch)for(int k=0;k<THREADS;k++)errorSum+=off[k];
+   kernelGradient(gs,dts);update(gs);continue;
+#endif
    Table dt={0};Net g={0};
    for(int j=i;j<i+100;j++){
     Example *e=buf+j;Cache c;float y=forward(&e->b,&s.net,&online,&c)+START,d=y-e->y;if(!epoch)errorSum+=d*d;

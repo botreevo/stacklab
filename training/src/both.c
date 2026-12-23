@@ -105,6 +105,38 @@ static Pair clockPick(Board b,int piece,int n,Board *out){
  *out=c[best];return (Pair){(c[best].score-b.score)*.001f,0};
 }
 #endif
+// A landing's worth judged DEPTH pieces ahead, points less price x risk: the average over the next piece of the best reply.
+static double aheadBoth(const Board *b,int depth){
+ Base base;Cache scratch;Board reply;double sum=0;ready(b,&s.target,&slow,&base,&scratch);
+#if NES==1
+ double odds[7];nesOdds(b->last,odds);
+#endif
+ for(int q=0;q<7;q++){
+  double top;
+  if(depth==1){Pair x=pick(b,q,&s.target,&slow,&base,&reply);top=1000.*x.points-price*exp(x.risk);}
+  else{
+   Board c[MAXC];double v[MAXC];int n=choices(b,q,c);top=-INFINITY;
+   for(int i=0;i<n;i++){Pair p={0,0};if(!c[i].finished)p.points=bothAt(&base,c+i,&s.target,&slow,&p.risk);v[i]=c[i].finished?-INFINITY:c[i].score-b->score+1000.*p.points-price*exp(p.risk);}
+   for(int m=0;m<searchNext;m++){
+    int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
+    if(!n||v[k]==-INFINITY)break;
+    double w=c[k].score-b->score+aheadBoth(c+k,depth-1);if(w>top)top=w;v[k]=-INFINITY;
+   }
+   if(top==-INFINITY)top=1000.*reborn[b->horizon]-price;
+  }
+#if NES==1
+  sum+=odds[q]*top;
+#else
+  sum+=top;
+#endif
+ }
+ return DISCOUNT*sum/7;
+}
+static void deeper(void){
+ char *x;if((x=getenv("SEARCH_DEPTH")))searchDepth=atoi(x);if((x=getenv("SEARCH_NEXT")))searchNext=atoi(x);if((x=getenv("SEARCH_DEEP_ABOVE")))deepAbove=atof(x);assert(searchDepth>0&&searchNext>0);
+}
+// SEARCH_DEPTH=d looks d pieces ahead, with SEARCH_NEXT (3) replies kept at each piece after the first, and with
+// SEARCH_DEEP_ABOVE=x only above that log risk, one ahead below it: all as in live.c. In play and doomboth.c, not races.
 // As in live.c, SEARCH=k judges the k best landings again one piece ahead, by the average over the next piece
 // of the best reply. SEARCH_ABOVE=x does so only when the best landing's log risk is above x.
 static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *out){
@@ -118,22 +150,11 @@ static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *
  *out=best;
  if(!found){out->finished=1;return;}
  if(keep<2||risk<=searchAbove)return;
- searched++;top=-INFINITY;
+ searched++;top=-INFINITY;int depth=risk>deepAbove?searchDepth:1;searchedDeep+=depth>1;
  while(keep--){
   int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
   if(v[k]==-INFINITY)break;
-#if NES==1
-  double odds[7];nesOdds(c[k].last,odds);
-#endif
-  Base next;Cache scratch;Board reply;double sum=0;c[k].horizon=1;ready(c+k,&s.target,&slow,&next,&scratch);
-  for(int q=0;q<7;q++){Pair x=pick(c+k,q,&s.target,&slow,&next,&reply);
-#if NES==1
-   sum+=odds[q]*(1000.*x.points-price*exp(x.risk));}
-#else
-   sum+=1000.*x.points-price*exp(x.risk);}
-#endif
-
-  sum=c[k].score-b->score+DISCOUNT*sum/7;
+  c[k].horizon=1;double sum=c[k].score-b->score+aheadBoth(c+k,depth);
   if(sum>top){top=sum;*out=c[k];}
   v[k]=-INFINITY;
  }
@@ -196,11 +217,27 @@ static void learnModifier(void){
  modFollow();
 }
 #endif
+#if THREADS>1 && (BUDGETS||CLOCKED||NES==1)
+#error "THREADS in both.c is without BUDGETS, CLOCKED and NES. Build it with EXPECT=1, which zen.c asks for"
+#endif
 static void collectBoth(void){
  refresh();
  for(int i=0;i<N;i++){
+#if THREADS>1
+  // A round moves every board once, and no board's landings depend on another's in the same round.
+  static struct {Board next[7];Pair x[7];} round[Streams];
+  if(i%Streams==0){
+   int size=N-i<Streams?N-i:Streams,from=cursor;
+   EACH(k,size,"omp for schedule(dynamic,1)"){
+    int j=(from+k)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
+    for(int p=0;p<7;p++)round[j].x[p]=pick(&b,p,&s.target,&slow,&base,round[j].next+p);
+   }DONE
+  }
+#endif
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;
+#if THREADS==1
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
+#endif
 #if CLOCKED
   if(b.horizon>DIAL+1){
    Board to[7];double sum=0;for(int p=0;p<7;p++){sum+=clockPick(b,p,b.horizon-DIAL-2,to+p).points;reward+=(to[p].score-b.score)/7.;}
@@ -220,7 +257,13 @@ static void collectBoth(void){
 #if BUDGETS
   if(b.budget){modOdds(&b,odds);for(int p=0;p<7;p++)odds[p]*=7;}
 #endif
-  for(int p=0;p<7;p++){Pair x=pick(&b,p,&s.target,&slow,&base,next+p);q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
+  for(int p=0;p<7;p++){
+#if THREADS>1
+   Pair x=round[j].x[p];next[p]=round[j].next[p];
+#else
+   Pair x=pick(&b,p,&s.target,&slow,&base,next+p);
+#endif
+   q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
 #if NES==1
   int piece=nesDeal(b.last,&stream[j]);
@@ -244,6 +287,19 @@ static void learnBoth(void){
  for(int epoch=0;epoch<3;epoch++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
   for(int i=0;i<N;i+=100){
+#if THREADS>1
+   static Table dts[THREADS];static Net gs[THREADS];double off[THREADS][2]={{0}};
+   EACH(part,THREADS,"omp for schedule(static,1)"){
+    memset(dts+part,0,sizeof(Table));memset(gs+part,0,sizeof(Net));
+    for(int j=i+part*100/THREADS;j<i+(part+1)*100/THREADS;j++){
+     Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
+     off[part][0]+=a*a;off[part][1]+=d*d;backBoth(&c,e->weight*a,e->weight*riskSlope(d),gs+part,dts+part,&e->b);
+    }
+   }
+   POOL(gs,dts);DONE
+   if(!epoch)for(int k=0;k<THREADS;k++){pointsError+=off[k][0];riskError+=off[k][1];}
+   kernelGradient(gs,dts);update(gs);continue;
+#endif
    Table dt={0};Net g={0};
    for(int j=i;j<i+100;j++){
     Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=e->b.horizon>DIAL+1&&DIAL?0:logit(&s.net,&c)-e->alive;
@@ -340,7 +396,7 @@ static void trainBoth(unsigned seed,double seconds,const char *from){
 }
 static void playBoth(char **argv){
  initTables();initBasis();readNet(argv[2],&s.target);
- int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));
+ int search=getenv("SEARCH")?atoi(getenv("SEARCH")):0;if(getenv("SEARCH_ABOVE"))searchAbove=atof(getenv("SEARCH_ABOVE"));deeper();
  build(&s.target,&slow);int seed=atoi(argv[4]);long most=atol(argv[5]),limit=atol(argv[6]);
  // TETRISES=file writes every Tetris: life, pieces so far, and the rows before and after it, for tools/tetris_columns.py.
  FILE *tetrises=getenv("TETRISES")?fopen(getenv("TETRISES"),"w"):0;

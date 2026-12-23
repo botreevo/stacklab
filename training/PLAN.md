@@ -308,6 +308,8 @@ The coordinator's idea: carry on Tetris-only 1 with targets backed up by the sea
 
 Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in front of them.
 
+**Done:** 1 passes (0.41 ± 0.03 of the error variance), 2 fails (−0.011 ± 0.017), 3 is 11 times ([results](RESULTS.md#better-targets-and-why-they-dont-help-by-themselves)).
+
 ## Record attempt at 1,000 pieces (fixed 23 December, 06:03 UTC, before any race; approved by the coordinator at 05:53 on condition that network C doesn't overtake)
 
 [It leads the confirmed player by 0.80 ± 0.08 Tetrises on development blocks](RESULTS.md#the-tetris-only-network-at-1000-pieces-not-confirmed-yet), luck out. This confirms it once on blocks 138–153, which no race has used. It doesn't start until network C's races are in and the coordinator says go.

@@ -1830,6 +1830,34 @@ Every run carries on the [record network](#averaged-from-scratch-networks-with-s
 - The ± is race luck. Two sets of pieces from one starting network say little about how much such runs vary.
 - [Every race](results/self-search.csv.gz); blocks 8–15 are in [Turbo8's file](results/testset/check-races.csv.gz).
 
+### Better targets, and why they don't help by themselves
+
+**Values backed up by the search are much closer to the truth, but training on them alone adds nothing with search: −0.011 ± 0.017 Tetrises a race.** Letting the search pick the moves is what gave the 0.09. The checks were [fixed beforehand](PLAN.md#are-the-searchs-own-values-better-targets-fixed-23-december-0540-utc-before-any-value-was-computed).
+
+**1. Are they closer? Yes, it passes.** On 1,183 rivals at 785 positions of [stored playouts](#how-much-is-left-to-gain-at-340-pieces) (student network), the error variance of the gap between two landings after 10 more pieces, against one ahead:
+
+| Value from | Error left | Typical error, points | An update costs |
+|---|---:|---:|---:|
+| one ahead, the ordinary target | 1 | 37 | 1 |
+| two ahead (`LOOK=3`) | 0.78 ± 0.03 | 33 | 2.4 times |
+| three ahead (`LOOKDEEPER=1`) | **0.41 ± 0.03** | 24 | 11 times |
+| three ahead, one reply at each step | 0.57 ± 0.04 | 28 | |
+
+These are near-ties, chosen because the look two ahead puts them within 75 points, so the figures say little about other boards.
+
+**2. Did training on two-ahead targets help? No.** The networks above, raced again on blocks 8–15 with the luck out, 2,048 races each, less the ordinary run on the same pieces, in Tetrises:
+
+| | Pieces 1 | Pieces 2 | Both | Plain, each |
+|---|---:|---:|---:|---:|
+| Searched targets | +0.002 ± 0.024 | −0.024 ± 0.025 | **−0.011 ± 0.017** | −0.05 ± 0.07, −0.01 ± 0.08 |
+| Searched targets and play | +0.109 ± 0.025 | +0.065 ± 0.025 | **+0.087 ± 0.018** | +0.13 ± 0.08, +0.12 ± 0.08 |
+
+**3. An update with three-ahead targets costs 11 times an ordinary one,** or 8 with two landings and 80% pruning.
+
+- **What it suggests:** the boards a network trains on matter more than how good their targets are. A network this size may not be able to hold the better values, or it gets better on boards the search doesn't look at. [Turbo3's fits](#teaching-the-network-what-happens-3-to-30-pieces-later) show the second can happen. Neither is proved here.
+- Not tested: searched play with ordinary targets, and three-ahead targets in training.
+- [Errors](results/search-targets/error.csv), [cost](results/search-targets/cost.csv), [races](results/search-targets/races.csv.gz), [`src/targets.c`](src/targets.c), [`tools/targets.py`](tools/targets.py).
+
 ## Training more on difficult positions
 
 **No version beat the ordinary recipe.** Andrew's idea: spend more of training on difficult positions, and lower their weight in the loss so that easy decisions keep their importance. A quarter of the 64 boards (`-DHARD=16`) started from hard boards that ordinary play had just reached. Two meanings of hard were tried: the last 60 pieces, and close calls (the best two landings within 75 points of each other for at least four of the seven pieces, played for one piece each). Each decision's loss was weighted by (its kind's share of ordinary play / its share of training)^*a*. *a* = 0 is no correction and 1 undoes the oversampling.

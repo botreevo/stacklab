@@ -31,10 +31,15 @@ static int FIRST[28];
 #ifndef NESFIRST
 #define NESFIRST 0
 #endif
+#ifndef TEN // TEN=1 is the game of making ten Tetrises in 100 pieces: see ten.h
+#define TEN 0
+#endif
 #if NESFIRST
 _Static_assert(TETRIS_ONLY==1,"NESFIRST needs TETRIS_ONLY=1");
 static int LINE_SCORES[5] = {0, 0, 0, 0, 1200};
 static inline void payLikeNes(int yes) { LINE_SCORES[1] = yes ? 40 : 0; LINE_SCORES[2] = yes ? 100 : 0; LINE_SCORES[3] = yes ? 300 : 0; }
+#elif TEN
+static const int LINE_SCORES[5] = {0, 0, 0, 0, 0};
 #elif TETRIS_ONLY==2
 static const int LINE_SCORES[5] = {0, -300, -600, -900, 0};
 #elif TETRIS_ONLY
@@ -127,6 +132,9 @@ static Board after(const Board *src, int grid, int row, int col) {
   }
 #endif
   for (int j = 0; j < 10; j++) if (bitLength(b.cols[j]) > CEILING) b.finished = 1;
+#if TEN
+  if ((b.linesCleared - src->linesCleared) % 4) b.finished = 1;
+#endif
   return b;
 }
 

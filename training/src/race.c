@@ -85,13 +85,20 @@ static Board play(Board b,int p,int h){
  for(int j=0;j<n;j++){float u=(a[j].score-b.score)+value(a[j],h-1);if(u>top){top=u;best=j;}}
  return a[best];
 }
+#elif DIALRACE
+#include "dialvalue.h"
 #else
 #include "eval.c"
+#endif
+#ifndef PASSED // what a value a piece further off is multiplied by
+#define PASSED 1
 #endif
 #ifdef AIM // the searches rank by aimed(board, pieces left) in place of value: see searcher.c
 static float aimed(Board b,int n);
 #define value aimed
 #define ENDED(b) aimed(b,0)
+#elif DIALRACE
+#define ENDED(b) value(b,(b).finished)
 #else
 #define ENDED(b) 0
 #endif
@@ -206,13 +213,20 @@ static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *ord
 #if MEMO
 // MEMO=k remembers the last 2^k results of ahead: placing two pieces in either order gives the same board, and the next move meets
 // boards this one looked at. The answer depends only on the board, its lines, the pieces left and the depth, so play is unchanged
-// (checked move for move). Not when the plan is shorter than the race, where the answer also depends on the game being played.
-#if GENERATOR || RACE_H>PLAY_H || defined LINES
-#error "MEMO is only for whole races within the network's horizon"
+// (checked move for move). When the plan is shorter than the race the pruner is also shown the game in play, through `beyond`, so
+// that's part of the key, and little is known from the move before: its plan ended a piece sooner.
+#if GENERATOR || defined LINES
+#error "MEMO is only for Zen networks and whole races"
 #endif
 static struct {uint64_t key;float worth;} memo[1<<MEMO];static long asked[4],known[4];
 static uint64_t memoKey(const Board *b,int h,int deeper){
  uint64_t w[5],k=(uint64_t)b->linesCleared<<32|h<<4|deeper;memcpy(w,b->rows,40);
+#if DIALRACE // the price moves with the move
+ k^=mix64((uint64_t)setTo);
+#endif
+#if RACE_H>PLAY_H && (PRUNER || WITHGEN)
+ k|=(uint64_t)beyond<<48;
+#endif
  for(int i=0;i<5;i++)k=mix64((k^w[i])*0x9e3779b97f4a7c15ull+i+1);
  return k|1;
 }
@@ -252,13 +266,16 @@ static float aheadAfresh(Board b,int h,int deeper){
   }
   sum+=top;
  }
- return sum/7;
+ return PASSED*sum/7;
 }
 // ADAPTIVE=1 spends time where it is worth most instead of using a fixed SEARCH and depth: see adaptive.h.
 #if ADAPTIVE
 #include "adaptive.h"
 #endif
 static Board decide(Board b,int piece,int h){
+#if DIALRACE
+ setLeft(h);
+#endif
 #if GENERATOR || PRUNER || WITHGEN
  showGame(&b,h); // h is the plan, which can be shorter than the race, and the search counts lines from it: tests/planned.c
 #endif

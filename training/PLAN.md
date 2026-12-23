@@ -437,7 +437,7 @@ Test players: the nine of part 1, and three more that vary: 13,342 weights or 1,
 
 It goes in the browser package if, with 30 games known, it brings the worst gap for every varying player under 5 points without making any steady player's worst gap more than half a point worse than now. If only one addition is needed, only that one goes in.
 
-*After the first scoring (09:10 UTC).* Both are needed, and together they bring every varying player under 3 points at 30 games. But three steady players, those making under one Tetris a game, get 0.6 to 0.7 points worse there, not 0.5. So the chance beforehand of no spread goes from 50% to 80%, and it's scored once more by the same rule, on fresh games of every player and fresh histories. If it misses again it stays out.
+*After the first scoring (08:57 UTC).* Both are needed, and together they bring every varying player under 3 points at 30 games. But three steady players, those making under one Tetris a game, get 0.6 to 0.7 points worse there, not 0.5. So the chance beforehand of no spread goes from 50% to 80%, and it's scored once more by the same rule, on fresh games of every player and fresh histories. If it misses again it stays out.
 
 ## Does aiming to win still gain with the newest best player's search? (fixed 23 December, before any game)
 

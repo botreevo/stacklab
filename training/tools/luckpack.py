@@ -3,6 +3,7 @@ usage: python3 tools/luckpack.py DIR strengths [GAMES] | pack PULLS | compare [B
 import csv, json, os, subprocess, sys
 import numpy as np
 from level import *
+import levelvary as V
 def shell(lines): subprocess.run(['xargs', '-P4', '-d', '\n', '-n1', 'sh', '-c', 'eval "$0"'], input='\n'.join(lines), text=True, check=True)
 LEVEL = D + '/n/level.net'; REFERENCE = 4.5 / 8 # whose chances luck moves, for everyone: setting 4.5, which is a player who averages 4.2
 HALVES = np.arange(-4, 5) / 2; RULE = os.environ.get('RULE', 'steady'); DEALT = f'{D}/dealt-{RULE}'
@@ -31,8 +32,10 @@ def pack(pulls): # one file: the strong network, the seven pieces' network, the 
     n = np.arange(1, 101)[:, None]; clock = np.concatenate([np.exp(-.5 * (np.arange(14) - 13 * np.log1p(n) / np.log1p(340)) ** 2), n / 340, np.ones_like(n)], 1) # clockAt in src/net.h
     said = np.maximum.accumulate(table('level') @ np.arange(11)); marks = np.arange(17) / 2; scale = 8 * np.interp(marks, said, np.arange(201) / 200) # the setting at which the network expects 0, .5, ... 8 from an empty board
     print('settings for averages of 0, .5, ... 8:', np.round(scale, 2))
-    np.concatenate([net, level, scale, [8 * REFERENCE, len(HALVES)], HALVES, pulls, u, clock.ravel()]).astype('<f4').tofile(PACK + '/luck.bin')
+    G, before = V.draws(); games = np.loadtxt(f'{D}/n/kinds-games.txt'); kinds = np.concatenate([np.fromfile(V.KINDS, '<f4'), np.where(games > 0, np.log(np.maximum(games, 1)), 0), [V.SEEDS[4], len(G) - 29], G[29:].ravel()])
+    np.concatenate([net, level, scale, [8 * REFERENCE, len(HALVES)], HALVES, pulls, u, clock.ravel(), kinds]).astype('<f4').tofile(PACK + '/luck.bin')
     print('chances of each count for the reference:', np.round(p, 4), 'average', p @ np.arange(11), 'pulls', dict(zip(HALVES, pulls)))
+AT = 51833 + 21421 + 17 + 2 + 9 # where the pulls are in luck.bin
 def boardsOf(n): # boards of every player, half of them tall
     rng = np.random.default_rng(11); b = np.concatenate([np.fromfile(f'{D}/n/level-{s}.bin', SEEN) for s in (108, 208, 308)]); b = b[b['left'] > 1]; tall = (b['rows'][:, :10] > 0).any(1); return np.concatenate([b[rng.choice(np.nonzero(tall)[0], n // 2, replace=False)], b[rng.choice(len(b), n - n // 2, replace=False)]])
 HAND = [('An empty board, before the first piece.', 100, 0, 1, ''), ('The same, unlucky.', 100, 0, -1, ''), ('Luck 0 is exactly even.', 100, 0, 0, ''),
@@ -48,7 +51,7 @@ def examples():
         for i, l in enumerate(lines): assert len(l) == 10; e['rows'][20 - len(lines) + i] = int(l.replace('#', '1').replace('.', '0'), 2)
     compare(b, [h[3] for h in HAND], [h[0] for h in HAND])
 def compare(b, z, notes=None): # the JavaScript against the C. With notes, browser/examples.json gets them with the JavaScript's full-precision odds
-    n = len(b); b['slip'] = REFERENCE; b['game'] = 0; f = f'{D}/n/compare'; b.tofile(f + '.bin'); run('after', MODEL, LEVEL, f + '.bin', f + '.f32'); q = np.fromfile(f + '.f32', '<f4').reshape(-1, 7, 11).astype(float); raw = np.fromfile(PACK + '/luck.bin', '<f4')[-1620:-1600].astype(float); pick = np.searchsorted(HALVES, z)
+    n = len(b); b['slip'] = REFERENCE; b['game'] = 0; f = f'{D}/n/compare'; b.tofile(f + '.bin'); run('after', MODEL, LEVEL, f + '.bin', f + '.f32'); q = np.fromfile(f + '.f32', '<f4').reshape(-1, 7, 11).astype(float); raw = np.fromfile(PACK + '/luck.bin', '<f4')[AT:AT + 20].astype(float); pick = np.searchsorted(HALVES, z)
     o = q @ raw[9:]; o = np.exp(raw[pick][:, None] * (o - o.mean(1, keepdims=True))); o /= o.sum(1, keepdims=True); o[(HALVES[pick] == 0) | (b['left'] <= 3)] = 1 / 7; now = judge('level', b, REFERENCE)
     cells = b['rows'][:, :, None] >> np.arange(9, -1, -1) & 1 # bit 9 of a row is its leftmost cell: see getCell in src/board.h
     json.dump([dict(board=''.join(map(str, c.ravel())), left=int(l), tetrises=int(m), z=float(z), after=x.tolist(), now=y.tolist(), odds=w.tolist()) for c, l, m, z, x, y, w in zip(cells, b['left'], b['made'], HALVES[pick], q, now, o)], open(f + '.json', 'w'))

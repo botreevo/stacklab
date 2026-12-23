@@ -5,7 +5,7 @@ For the 100-piece deal: even odds, the last piece always an I. Luck changes the 
 | File | What it is |
 |---|---|
 | `luck.js` | the code: one plain script, no dependencies. `makeLuck` is a global in a page or a worker, and the export in Node |
-| `luck.bin` | the weights, 300 KB of little-endian 32-bit floats |
+| `luck.bin` | the weights, 401 KB of little-endian 32-bit floats |
 | `check.js` | whether a device gives exactly the same odds as every other |
 | `examples.json` | 11 worked examples with full-precision answers |
 
@@ -14,6 +14,7 @@ const luck = makeLuck(arrayBuffer);          // the bytes of luck.bin, once: abo
 luck.odds(state, z);                         // 7 odds that add up to 1, for I O J L S Z T
 luck.chances(state, player);                 // 11 chances, of finishing with 0, 1, ... 10 Tetrises, before the next piece is known
 luck.chances(state, player, piece);          // the same once the piece (0 to 6) is known but not yet placed
+luck.restart(state, player, goal);           // whether a new game is the better bet for `goal` or more Tetrises
 luck.level(games);                           // how good a player is, from their stored games: pass the result as `player`
 ```
 
@@ -26,7 +27,7 @@ luck.level(games);                           // how good a player is, from their
 
 ## The player's level
 
-`luck.level(games)` returns `{average, weights, games}`: the likeliest average to show, the chance of each level (averages of 0, .25, ... 7), and how many games it used. It works with no games at all, when every level is as likely as the next and `average` is 3.5. `chances` averages over the levels, so it's never too sure of a new player.
+`luck.level(games)` returns `{average, steady, varying, weights, games}`. `average` is the one to show, `weights` the chance of each level (averages of 0, .25, ... 7) and `games` how many it used. It works with no games at all, when every level is as likely as the next and `average` is 3.5. `chances` averages over the levels, so it's never too sure of a new player.
 
 `games` is a list, **oldest first**, of games of the 100-piece deal only. Each is an object:
 
@@ -53,6 +54,50 @@ How far off the average is, for the nine test players, typical error over 150 hi
 | Slips on 2% or 30% by the game | 1.7 | 1.4 | 1.0 | .5 | .4 |
 
 Abandoning every game whose chance of a good result fell to a third of what it was changes the average found by .1 at most for steady players. [Every number](../results/luck/browser-levels.csv).
+
+### Players who vary from game to game
+
+`luck.level(games, { varying: true })` allows for someone who is careful in some games and careless in others. It's **off unless asked for**. It adds two things, and neither works without the other:
+- the player's level gets a spread as well as an average, both learned from their final counts. `steady` is then the chance that there's no spread;
+- `chances` notices how the game in hand is going, from its board, pieces left and Tetrises so far, and leans towards the levels that fit.
+
+The worst gap between what the chances say and what happens, up to ten pieces from the end, with 30 games known:
+
+| Player | Off | On |
+|---|---:|---:|
+| Slips on 2% or 30% of moves, by the game | 14.5 | 2.1 |
+| 13,342 weights in some games, 1,003 slipping 10% in others | 7.7 | 2.7 |
+| Slips on 10% in three games of four, none in the fourth | 5.5 | 3.4 |
+| 1,003 weights in some games, 13,342 slipping 5% in others | 1.7 | 1.9 |
+| Eight steady players | 0.4 to 2.8 | 0.6 to 2.9 |
+
+It's off because it missed the bar set for it beforehand: no steady player more than half a point worse. The one making 0.18 Tetrises a game goes from 0.8 to 1.9. [Every player](../results/luck/browser-varying.csv).
+
+## When to start again
+
+`luck.restart(state, player, goal)` returns `{chance, fresh, goOnFrom, restart}`: the chance of finishing with `goal` or more, the same for a new game, the chance from which going on is worth it, and whether to suggest a new game.
+
+**The rule: go on while the chance is at least 0.6 x a new game's chance x pieces left / 100.** It aims for the fewest pieces played for each game that makes the goal, with every piece of every quit game counted. Tried on 57 pairs of player and goal, from 1.0 to 6.4 Tetrises a game, it needs 1% more pieces than the best rule on average and 7% at worst. It uses the same chances as above, set to the player's average. Pieces played for each hit:
+
+| Player | Average | Goal | Games that make it | Never quitting | This rule | Best rule | Games it quits |
+|---|---:|---|---:|---:|---:|---:|---:|
+| strong, slips 12.6% | 1.0 | 1 or more | 53% | 74 | 51 | 49 | 60% |
+| strong, slips 12.6% | 1.0 | 2 or more | 27% | 199 | 133 | 129 | 80% |
+| strong, slips 12.6% | 1.0 | 4 or more | 6% | 1,124 | 624 | 628 | 93% |
+| strong, slips 6% | 2.9 | 3 or more | 54% | 121 | 102 | 102 | 55% |
+| strong, slips 6% | 2.9 | 5 or more | 24% | 339 | 247 | 245 | 78% |
+| strong, slips 6% | 2.9 | 7 or more | 5% | 1,799 | 927 | 908 | 94% |
+| 1,003 weights | 4.9 | 5 or more | 62% | 136 | 122 | 121 | 38% |
+| 1,003 weights | 4.9 | 7 or more | 22% | 428 | 295 | 292 | 79% |
+| 1,003 weights | 4.9 | 8 or more | 7% | 1,293 | 699 | 675 | 93% |
+| strong | 6.4 | 7 or more | 56% | 170 | 149 | 148 | 48% |
+| strong | 6.4 | 8 or more | 28% | 357 | 266 | 263 | 75% |
+| strong | 6.4 | 9 or more | 5% | 2,006 | 1,088 | 1,108 | 94% |
+
+- **Quitting matters for goals above a player's usual count.** Halfway up it saves little, and below it the rule hardly ever says quit.
+- **A long shot means quitting nearly every game.** Someone after a goal they make in 1 game of 20 should give up 19 of 20, many of them early. A person may not enjoy that, so it's best shown as a hint.
+- **For beating a best of n**, the goal is n + 1. A player who has matched it already may still want to play on: the rule only knows the goal.
+- It assumes even odds, like the chances. 12,000 games a player set the best rule and 12,000 others scored them all. [Every pair](../results/luck/newgame-levels.csv).
 
 ## How it works
 
@@ -125,7 +170,7 @@ All the steady players together:
 | 90-100% | 95% | 96% |
 
 - **It's honest for steady players at every level**, within 2.3 points at every stretch. The exceptions are the two who make almost nothing: near the end they have very few chances left to judge, and the 4.5 and 7.9 rest on those.
-- **It's wrong for a player who is careful in some games and careless in others:** up to 14 points.
+- **It's wrong for a player who is careful in some games and careless in others,** by up to 14 points, unless [`varying`](#players-who-vary-from-game-to-game) is on.
 - **The players are networks, with slips added to some. No person has been measured.** A person's mistakes may not look like slips.
 - **The chances assume even odds from here on.** With luck on, a player does better or worse than they say. Hide them, or say so, when luck isn't 0.
 - **In the last three pieces** they assume even odds too, so a rule that prunes the ending changes them on boards that can still make ten.

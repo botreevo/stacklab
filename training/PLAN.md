@@ -1226,6 +1226,8 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 - **It's the recipe, not only the length,** if the short finish makes at least 3.8M. From 2.3M to 3.8M it's level with the dials at equal updates, and the extra length did the rest. Under 2.3M it's worse at equal updates.
 - **Cost:** about 24 core-hours. Starts end about 22:20, the short finish about 23:40 and its score 00:20, the long finish about 04:00 and its score 04:40 UTC.
 
+**The starts (21:54 UTC): seed 61 goes on.** All four make 46 to 51% Tetrises. Columns 1 and 10 together have 94.9% of them for seed 61 (column 10 alone 94.7%), 55.8% for 62, 73.4% for 63 and 32.8% for 64. So three of the four count, and 61 would under either reading of the rule.
+
 ## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
 
 The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.

@@ -391,3 +391,5 @@ How many Tetrises does the [confirmed player](#record-attempt-at-340-pieces-fixe
 2. **Values or search?** At the same positions, the choice at a price of .00001 with 95% pruning is scored by the same playouts. What that wins is search. The rest is the values.
 3. **Rule: go on only if the last 30 pieces hold at least 0.05 Tetrises a race,** by the estimate for perfect choices. If the measured gain is under 0.05 while the estimate is over, both are said.
 4. **Then two fixes, raced apart** on blocks 16–31 with the luck out, at equal time over the race: values corrected for the last pieces, and a lower search price near the end paid for by a higher one before it.
+
+**Done: about 0.04 Tetrises, so no fix was tried.** The estimate named in step 3 turned out to be faulty and was replaced ([results](RESULTS.md#what-the-best-player-loses-in-the-last-30-pieces)).

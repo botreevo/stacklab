@@ -1,8 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id),{LONG,most}=Rules,query=new URLSearchParams(location.search),settings=Rules.settings(location.search),demo=['myth','finish'].find(d=>d===query.get('demo'))||'';
-if(demo)Object.assign(settings,Rules.DEFAULTS,{finish:demo==='finish'});
+if(demo)Object.assign(settings,{pieces:100,last:true,finish:demo==='finish'?settings.finish||2:0});
 const CELL=24,TOP=4,ROWS=16,GOLD='#fec665',NEAR=10; // rows 4 to 19 are drawn, as in the app. NEAR: pieces left when the last long one is announced
-const key='tricks',variant=JSON.stringify({...settings,finish:settings.finish||undefined}); // finish is left out when off, so bests from before it existed still count
+const key='tricks',variant=(({pieces,last,longs,evens,finish:f})=>JSON.stringify({pieces,last,...longs===evens?{guarantees:longs}:{longs,evens},finish:f===3||f||undefined}))(settings); // written as the first versions did, so bests from then still count
 const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return{}}},write=change=>{try{localStorage.setItem(key,JSON.stringify({...read(),...change}))}catch{}};
 // ---------------------------------------------------------------- state
 let game,ps=[],centres=[],targets=[],lock=-1,dirty=true,flash=null,armed=0;
@@ -75,7 +75,7 @@ function finish(){
  $('when').textContent=game.tricks&&!demo?`Last trick at ${fine(last(now))}`:'';
  $('best').textContent=demo?'':record?old?`Your best so far. It was ${said(old)}.`:'Your first game, so your best so far.':`Your best is ${said(old)}.`;
  const url=new URL(location);url.searchParams.delete('demo');url.searchParams.set('seed',game.seed);
- if(demo){url.search='?finish=on';$('link').textContent='Play a whole game'}
+ if(demo){url.searchParams.delete('seed');url.searchParams.set('finish',settings.finish);$('link').textContent='Play a whole game'}
  $('link').href=url;$('link').parentElement.hidden=demo==='myth';$('same').hidden=!!demo;
  // The tap that ended the game may have another right behind it.
  $('end').hidden=false;$('end').classList.add('wait');setTimeout(()=>$('end').classList.remove('wait'),700);
@@ -129,6 +129,6 @@ function myth(){
  rain=requestAnimationFrame(fall)}
 $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 // ----------------------------------------------------------------
-$('rules').textContent=`Clear four lines at once: that’s a trick, and nothing else scores. ${settings.pieces} pieces are enough for ${most(settings)}.`+(settings.last?' The last piece is always the long one.':'')+(settings.guarantees?` You’ll get at least ${most(settings)} long pieces and an even number of Ts.`:'')+(settings.finish&&settings.last&&settings.pieces%10===0?' If a myth is still possible with three pieces left, the pieces for it will come.':'')+(settings.pieces%10?'':' Get every trick and the board ends up empty. That’s a myth.');
+$('rules').textContent=`Clear four lines at once: that’s a trick, and nothing else scores. ${settings.pieces} pieces are enough for ${most(settings)}.`+(settings.last?' The last piece is always the long one.':'')+(settings.longs||settings.evens?` You’ll get ${[settings.longs&&`at least ${most(settings)} long pieces`,settings.evens&&'an even number of Ts'].filter(Boolean).join(' and ')}.`:'')+(settings.finish&&settings.last&&settings.pieces%10===0?settings.finish===2?' If a myth is still possible with two pieces left, the piece for it will come.':' If a myth is still possible with three pieces left, the pieces for it will come.':'')+(settings.pieces%10?'':' Get every trick and the board ends up empty. That’s a myth.');
 if(demo)begin(newSeed());else if(!resume(read().game))begin(linked());
 requestAnimationFrame(frame);

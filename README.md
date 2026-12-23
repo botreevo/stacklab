@@ -31,6 +31,6 @@ Both print a running check of every move and must agree. The arguments are the p
 
 ## Tricks
 
-`tricks/rules.js` has the rules and the dealing, with every variant in one settings object that the address can override: `?pieces=50&last=off&guarantees=off&finish=on`. `finish` is an experiment: if a myth is still possible with three pieces left, the pieces for one are dealt. `?seed=7` deals the same pieces each time, and `?demo=myth` sets up the last piece of a perfect game, `?demo=finish` the last three. Choosing a placement works as it does in TurboStack (`tricks/aim.js`).
+`tricks/rules.js` has the rules and the dealing, with every variant in one settings object that the address can override: `?pieces=50&last=off&longs=off&evens=off&finish=2` (`guarantees=off` is both `longs` and `evens`). `finish` is an experiment: if a myth is still possible with two pieces left, the one that allows it is dealt. With `finish=3` that starts a piece earlier. `?seed=7` deals the same pieces each time, and `?demo=myth` sets up the last piece of a perfect game, `?demo=finish` the last four, or the last three with `&finish=3`. Choosing a placement works as it does in TurboStack (`tricks/aim.js`).
 
 `node tricks/src/rules-test.js` checks the dealing and the moves, and `node tricks/src/test.js SHOTS_DIR` plays the page with touches and a mouse. The second needs Playwright.

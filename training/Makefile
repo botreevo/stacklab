@@ -95,6 +95,8 @@ test: all
 	$(BUILD)/test-dial models/tetris-rc-mean-bank16-500000-1.bin
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DDIAL=64 -DTETRIS_ONLY=1 -DCLOCKED=500 -DREBORN=1 -DDISCOUNT=.997 '-DDIAL_LOW=1200*3.' '-DDIAL_HIGH=1200*6e4' tests/clock.c -lm -o $(BUILD)/test-clock
 	$(BUILD)/test-clock models/tetris-rc-high-dial-1.bin
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DBANDROWS=% -DDELTA=%,$(FLAGS)) -USYM -DSYM=0 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DBANDROWS=5 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DDIAL=64 -DTETRIS_ONLY=1 -DCLOCKED=340 -DRACING=1 -DREBORN=1 -DDISCOUNT=.997 '-DDIAL_LOW=1200*3.' '-DDIAL_HIGH=1200*6e4' tests/clocked.c -lm -o $(BUILD)/test-clocked
+	$(BUILD)/test-clocked models/taught/tetris-only-1-24000-avg3000.bin
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLUMNS -DWIDTH=16 -DSLIDING=0 -DSPATIAL=0 -DCOLUMNS=4 tests/gradient.c -lm -o $(BUILD)/test-columns
 	$(BUILD)/test-columns
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLUMNS -DWIDTH=16 -DSLIDING=0 -DSPATIAL=0 -DCOLUMNS=4 tests/columns.c -lm -o $(BUILD)/test-inputs
@@ -119,6 +121,29 @@ test-threads: | $(BUILD)
 	$(CC) $(SPLIT) src/pool.c -lm -o $(BUILD)/threads1
 	$(CC) $(SPLIT) -DTHREADS=4 -fopenmp src/pool.c -lm -o $(BUILD)/threads4
 	python3 tests/threads.py $(BUILD)/threads1 $(BUILD)/threads4
+
+# Perfect tens (src/ten.h). The ten-piece table is 241 MB, so it is made here, in about 7 minutes on 4 cores, and not kept in the repo.
+.PHONY: test-ten
+$(BUILD)/table10.bin: tools/finishall.cpp | $(BUILD)
+	$(CXX) -O3 -fopenmp -march=$(ARCH) -fpermissive -w -Isrc -o $(BUILD)/finishall $<
+	$(BUILD)/finishall 10 1 $@
+test-ten: $(BUILD)/table10.bin
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DRACE_H=100 -DPLAY_H=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DTEN=1 tests/ten.c -lm -o $(BUILD)/test-ten
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-ten
+
+# Players for n or more Tetrises in 100 pieces (src/goals.c), with even odds and with the last piece a known I.
+GOALS = $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=100 -DCLOCK=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DSPREAD=1 -DTETRIS_ONLY=1
+.PHONY: goals test-goals
+goals: | $(BUILD)
+	$(CC) $(GOALS) -DKNOWNI=0 src/goals.c -lm -o $(BUILD)/goals-even
+	$(CC) $(GOALS) -DKNOWNI=1 src/goals.c -lm -o $(BUILD)/goals-known
+	$(CC) $(GOALS) -DRACE_H=100 -DLASTI=0 src/hundredplay.c -lm -o $(BUILD)/hundred-even
+	$(CC) $(GOALS) -DRACE_H=100 -DLASTI=1 src/hundredplay.c -lm -o $(BUILD)/hundred-known
+test-goals: $(BUILD)/table10.bin
+	$(CC) $(GOALS) -DKNOWNI=0 tests/goals.c -lm -o $(BUILD)/test-goals-even
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-goals-even
+	$(CC) $(GOALS) -DKNOWNI=1 tests/goals.c -lm -o $(BUILD)/test-goals-known
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-goals-known
 
 clean:
 	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-planned $(BUILD)/test-depths-generator

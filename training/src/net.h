@@ -40,6 +40,13 @@ enum {me=0};
 #ifndef CLOCKED
 #define CLOCKED 0
 #endif
+/* RACING=1 is for a clock that comes from a race network (selfprice's clocked:MODEL). Off the clock a board shows a full clock
+   less a piece, not an empty one, so that both ways to play begin from what the race network knows. On the clock the dial's
+   inputs are all 0, so training them can't change its play. And clock boards are met as
+   races meet them: a finished race is followed by an empty board or one from ordinary play, with no random landings. */
+#ifndef RACING
+#define RACING 0
+#endif
 #ifndef INPUTS
 #define INPUTS (CLOCKED?32:16)
 #endif
@@ -288,6 +295,10 @@ static void initBasis(void){
 #if CLOCKED
  for(int n=1;n<=CLOCKED;n++){float *x=basis[DIAL+1+n];dialInputs(fmin(DIAL_HIGH,fmax(DIAL_LOW,1200*CLOCKWORTH*n)),x);clockAt(n,CLOCKSCALE,x+16);}
 #endif
+#if CLOCKED && RACING
+ for(int n=1;n<DIAL+2;n++)clockAt(CLOCKED-1,CLOCKSCALE,basis[n]+16);
+ for(int n=1;n<=CLOCKED;n++)memset(basis[DIAL+1+n],0,16*sizeof(float));
+#endif
  for(int n=2;n<DIAL+2;n++){dialPrice[n]=(DIAL_LOW)*pow((DIAL_HIGH)/(DIAL_LOW),(n-2)/(DIAL-1.));dialInputs(dialPrice[n],basis[n]);}
 }
 #else
@@ -356,7 +367,12 @@ static void kernelGradient(Net *g, const Table *dt) {
     }
 }
 #endif
+// Train only the dial's inputs and the risk output: selfprice's FREEZE=1. The rest gets no gradient, so it stays to the last bit.
+static int onlyDial;
 static void update(Net *g){
+#if DIAL && SPATIAL
+ if(onlyDial){static Net all;all=*g;memset(g,0,sizeof *g);memcpy(g->dense[Spatial],all.dense[Spatial],16*sizeof g->dense[0]);memcpy(g->win,all.win,sizeof g->win);}
+#endif
  if(PLAINADAM)nextStep();
 #if THREADS>1
  float *x=(float*)&s.net,*m=(float*)&s.m,*v=(float*)&s.v,*d=(float*)g;

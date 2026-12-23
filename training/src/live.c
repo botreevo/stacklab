@@ -16,9 +16,11 @@
      R(board) = DISCOUNT * mean over q of min over landings of R(landing),   R(dead) = 1
    Good players hardly ever meet danger, so play is broken up by spells of SPOIL random landings at most. */
 #include <unistd.h>
+#pragma push_macro("main") // a program that includes this one may have renamed it
+#undef main
 #define main unused_main
 #include "zen.c"
-#undef main
+#pragma pop_macro("main")
 #ifndef DISCOUNT
 #define DISCOUNT .99
 #endif
@@ -188,6 +190,17 @@ static Board follow(Board b,Board a,int piece,int j,double target){
   if(target<bankSafe||p->age>=bankLive)return withdraw(p);
   a.score=a.linesCleared=a.tetrises=0;return a;
  }
+#if CLOCKED && RACING
+ if(onClock(j)){ // the next race starts empty, or from another stream's ordinary board, as a longer race's last pieces do
+  deaths+=a.finished;
+  if(a.finished||b.horizon==DIAL+2){
+   if(uniform(&dialLuck)<.5)a=(Board){0};
+   else{int donor;do donor=bankStreams+(int)(uniform(&donors)*(Streams-bankStreams));while(onClock(donor));a=live[donor];}
+   a.horizon=DIAL+1+CLOCKED;
+  }else a.horizon=b.horizon-1;
+  a.score=a.linesCleared=a.tetrises=0;return a;
+ }
+#endif
  if(!spoil[j]&&uniform(&chance)*SPELL<1)spoil[j]=1+(int)(uniform(&chance)*SPOIL);
  if(spoil[j]){
   spoil[j]--;spoiled++;
@@ -315,7 +328,7 @@ static void parts(FILE *f,int write){
  struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
   {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0},
 #if DIAL
-  {&dialLuck,sizeof dialLuck},
+  {&dialLuck,sizeof dialLuck},{&adamStep,RACING&&PLAINADAM?sizeof adamStep:0},
 #endif
 #if BUDGETS
   {&budgetLuck,sizeof budgetLuck},{&mod,sizeof mod},

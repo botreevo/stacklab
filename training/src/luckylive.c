@@ -12,6 +12,8 @@
    even odds whatever SIGMA is. If the network foresees only part of that, SIGMA should be the square of the first number on stderr over
    the true spread, or the luck dealt falls short. PIECES are dealt in all, and the life under way at the end is unfinished.
 
+   DEATHS=k in the environment replaces that k, and DEATHS=1 with a SIGMA is luck in Tetrises alone.
+
    A line for each stretch of up to H pieces, cut short by a death: life,pieces,tetrises,value gained by the board,luck,died,
    lowest odds of any piece,highest,nats. Values and luck are in Tetrises; luck is the sum of v - average v over the pieces dealt. An average v is over the pieces
    in proportion to 1 - r.
@@ -27,7 +29,7 @@ static double normal(double x){return .5*erfc(-x/M_SQRT2);}
 static double rank(double p){double a=-12,b=12;for(int i=0;i<80;i++){double m=(a+b)/2;if(normal(m)<p)a=m;else b=m;}return (a+b)/2;}
 int main(int argc,char **argv){
  assert(argc==7);initTables();initBasis();readNet(argv[1],&s.target);build(&s.target,&slow);setPrice(atof(getenv("PRICE")));refresh();
- uint32_t seed=strtoul(argv[2],0,10);long most=atol(argv[3]);double z=atof(argv[4]),sigma=atof(argv[5]),life=atof(argv[6]),p=1-exp(-Stretch/life),k=normal(rank(p)-z)/p,A=(1-k*p)/(1-p),rest=1-exp(-(Stretch-1/(1-DISCOUNT))/life);
+ uint32_t seed=strtoul(argv[2],0,10);long most=atol(argv[3]);double z=atof(argv[4]),sigma=atof(argv[5]),life=atof(argv[6]),p=1-exp(-Stretch/life),k=getenv("DEATHS")?atof(getenv("DEATHS")):normal(rank(p)-z)/p,A=(1-k*p)/(1-p),rest=1-exp(-(Stretch-1/(1-DISCOUNT))/life);
  const double tetris=LINE_SCORES[4]*.001;assert(life>Stretch&&sigma>0&&tetris>0);
  Pieces dice={seed*2654435761u^0x7f4a7c15u};Board b={0};long lives=0,n=0;double variance=0,risk=0;
  int pieces=0,made=0;double luck=0,low=1,high=0,nats=0,start=0;float unused;Base first;Cache scratch;b.horizon=1;ready(&b,&s.target,&slow,&first,&scratch);

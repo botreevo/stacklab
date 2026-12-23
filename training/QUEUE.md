@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | A network trained only to make ten Tetrises in 100 pieces: with search, 1 game in 140 with the forgiving ending. Now trained for longer | How far that is from the most any player could do | about 05:45 |
 | Turbo13 | **Item 31, first half:** about 2.5% of 100-piece deals allow ten Tetrises, 17% with an I last, 35–37% with 10 or more I and an even number of T as well. Last checks running | Luck by the pieces for people; **item 32**; then the unlucky side of endless luck | about 04:00 |
 | Turbo14 | The larger survival dial (115,670 weights) makes 2.1 to 2.3 times the Tetrises a life of the current one at 40% and 35%; 30% is running and the rule needs all three | The larger dial in the demo if it passes | about 05:15 |
-| Turbo15 | Residual layer and survival output: level without them over eight seeds, so both go. Now the same races with search | The column half of the network, then two smaller parts overnight | about 05:35 |
+| Turbo15 | Residual layer and survival output: level without them, with search too, so both are out. Now eight runs without the column half of the network | The same with search, then the output's starting scale and the boards' clocks overnight | about 07:20 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

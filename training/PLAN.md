@@ -260,6 +260,7 @@ Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-
 - **Price, fixed at 04:38 UTC from [timing](results/tetris-recipe/search-timing.csv) alone, before any race:** .00068, at 0.995 ± 0.029 of the unchanged networks' time. At .00072 it was 0.956 and at .00064 1.033.
 - **Measure:** Tetrises a race, smaller less unchanged, paired by seed, with the luck out and `models/taught/five-pair-1-24000-avg3000.bin` as the judge. The error is the spread between the eight pairs. The plain difference, NES score, topping out and each side's average luck are given beside it.
 - **Rule, the same as without search.** Level: -0.10 or better, and the parts stay out. Worse: below -0.10 and more than twice the error below zero, and they go back in for play with search. Anything else is unresolved, and the write-up says so. No races or seeds are added.
+- **Result: level,** +0.005 ± 0.043. The parts stay out. [Table](RECIPE.md#with-search-at-equal-time).
 
 ## Tetris-only 1 at 1,000 pieces (fixed 23 December, 05:05 UTC, before any scored race)
 

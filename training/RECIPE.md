@@ -255,7 +255,7 @@ If RS is level it is the recipe. If only R is, R is. The empty board and Adam as
 RS makes 20.85 Tetrises, 61.3% of the most possible. In NES score R is +0.05 ± 0.17 points of max and RS +0.19 ± 0.19. RS tops out in 26% of races, R in 27% and unchanged in 31%. All 24 runs were steered at 2,400 updates and none collapsed.
 
 - **Level, not better.** The mean of RS is less than one error above zero, and single seeds run from −0.19 to +0.38.
-- **Only without search, and only at 8,200 updates.** Neither has been tried with search or in a longer run.
+- **Only at 8,200 updates.** RS is level [with search too](#with-search-at-equal-time). Neither has been tried in a longer run.
 - **The network gets smaller:** 47,673 of the 51,898 weights are still used. The model file keeps its size, with zeros for the parts left out, so any program built for this shape plays it correctly. These 16 networks were saved before that: they hold untrained weights in the missing layer, and need `-DRESIDUAL=0` in `race`.
 
 So this is the recipe to simplify from here:
@@ -267,9 +267,32 @@ build/train SEED 8200
 
 Steering the well is [one more step](#optional-steer-the-well-to-the-right), and these results include it. Every race: `R-SEED`, `RS-SEED` and, for the four new seeds, `unchanged-SEED` in [results/tetris-recipe](results/tetris-recipe). The other four unchanged seeds are `tetrises-after-1000` in [races.csv](results/tetris-recipe/races.csv).
 
+#### With search at equal time
+
+**RS is level with search too: +0.005 ± 0.043 Tetrises a race.** Both sides make 23.71 with the luck out, 69.7% of the most possible. So both parts stay out. The [plan and rule](PLAN.md#the-simple-recipe-with-parts-left-out-with-search-at-8200-updates-fixed-23-december-0424-utc-before-any-race) were fixed before any race: the same eight pairs at 8,200 updates, search up to three pieces ahead, 1,024 paired races a network, blocks 0–3. ± on a seed is race luck, on a mean the spread between the eight seeds.
+
+| Seed | Unchanged | RS | Difference | Plain difference | Unchanged topped out | RS |
+|---|---:|---:|---:|---:|---:|---:|
+| 642556484 | 23.75 | 23.79 | +0.04 ± 0.04 | +0.15 ± 0.12 | 17.8% | 14.1% |
+| 1103189712 | 23.71 | 23.76 | +0.05 ± 0.04 | −0.13 ± 0.12 | 18.1% | 14.4% |
+| 3626284108 | 23.66 | 23.73 | +0.07 ± 0.04 | +0.05 ± 0.12 | 19.6% | 18.0% |
+| 1285976916 | 23.77 | 23.61 | −0.16 ± 0.04 | −0.03 ± 0.13 | 18.0% | 13.0% |
+| 1414213562 | 23.63 | 23.74 | +0.10 ± 0.04 | −0.06 ± 0.12 | 17.7% | 17.6% |
+| 1732050807 | 23.84 | 23.63 | −0.21 ± 0.04 | −0.30 ± 0.13 | 21.7% | 15.9% |
+| 2236067977 | 23.70 | 23.71 | +0.01 ± 0.04 | +0.33 ± 0.14 | 21.5% | 17.3% |
+| 2645751311 | 23.58 | 23.70 | +0.12 ± 0.04 | +0.11 ± 0.13 | 20.5% | 13.5% |
+| **mean** | **23.70** | **23.71** | **+0.005 ± 0.043** | **+0.015 ± 0.068** | **19.3%** | **15.5%** |
+
+- **Time:** RS took 1.014 times as long a move in these races. It takes about a quarter less time at the same price, and spends that on more search.
+- **It tops out less:** 3.9 ± 0.8 fewer races in 100, on all eight seeds. The rule doesn't use this.
+- **NES score:** +0.07 ± 0.19 points of max.
+- **Luck** averages −44 ± 46 points a race for RS and −58 ± 47 for unchanged, so the correction isn't leaning either way.
+
+[Every race with its luck](results/tetris-recipe/search-races.csv.gz), [timing](results/tetris-recipe/search-timing.csv).
+
 ### Reading the board by rows only: the rule, written before the runs
 
-**Written at 04:40 UTC on 23 December, before any of these runs.** The network reads the board twice, by rows and by columns. Can the column half go? `-DCOLF=0`, on top of [the recipe without the residual layer and the survival output](#paid-for-tetrises-only) (RS), which is the unchanged side here. That leaves about 32,800 weights of 47,673. If RS turns out worse with search in the races now running, this waits.
+**Written at 04:40 UTC on 23 December, before any of these runs.** The network reads the board twice, by rows and by columns. Can the column half go? `-DCOLF=0`, on top of [the recipe without the residual layer and the survival output](#paid-for-tetrises-only) (RS), which is the unchanged side here. That leaves about 32,800 weights of 47,673. If RS turns out worse with search in the races now running, this waits. (It [didn't](#with-search-at-equal-time). The runs started at 05:44 UTC.)
 
 - **Runs:** the same eight seeds, 8,200 updates, steered to a right well at 2,400, as before. Nothing is chosen on the way.
 - **Declared test: equal updates, without search.** Tetrises a race, 8,192 paired races a seed, blocks 0–31, with the spread between the eight seeds as the error. Level is −0.10 or better. Worse is below −0.10 and more than twice the error below zero. Anything else is unresolved.

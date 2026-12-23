@@ -85,6 +85,10 @@ def live(chances,best):
     """From the chance of each final count, 0 to 10: the chance of at least the best, and of more."""
     c=np.asarray(chances,float);return c[max(best,1):].sum(),c[best+1:].sum()
 def next_game(table,t,best,how='match'):return table.at(t)[0][0,goals(how)[best]]
+def start_again(first,now,left,m=.6):
+    """Whether a new game is the better choice: the chance of the goal has fallen under m times what it was at the start, times the share of the pieces
+    still to come. The simple rule of tools/newgame.py; the best rule needs saved games of step 2's player."""
+    return now<m*first*left/100
 if __name__=='__main__':
     T=Table.read(sys.argv[1]);b,m,n=map(int,sys.argv[2:5]);how=os.environ.get('HOW','match');q=os.environ.get('QUITS')=='1';l=level(T,b,m,n,how,q)
     if l is None:sys.exit('no games yet, so no level')

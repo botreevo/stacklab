@@ -646,10 +646,22 @@ Above .7 the stand-in players are nearly equally good, so those levels can't be 
 
 The weights use the same three inputs. They cost about nine looks at a board instead of one. These averages depend on the mix of players, here spread evenly over skill, which is also what the weights assume.
 
-**Open, for Andrew:**
+**Giving up games early hardly moves the level,** because it counts pieces and not games. In this test players start again once the chance of their goal is under .6 times the starting chance times the share of pieces left. On the stand-in at skill .4 going for 5, that gives up 68% of games and makes 5 every 203 pieces instead of every 249. The level found after the same number of pieces ([numbers](results/forecast-giving-up.csv)):
+
+| True skill | 2,000 pieces, played out | Giving up early | 10,000 pieces, played out | Giving up early |
+|---:|---:|---:|---:|---:|
+| .2 | .20 | .20 | .20 | .20 |
+| .4 | .40 | .40 | .39 | .40 |
+| .6 | .60 | .60 | .56 | .60 |
+| .8 | .78 | .82 | .79 | 1 |
+| 1 | .82 | .83 | .85 | 1 |
+
+The shift is upward and only large where the stand-in players are nearly equally good anyway. The rule is `start_again` in the tool. The best rule, and this test on real chances, wait for step 2.
+
+**Open, for Andrew.** The defaults are ours (coordinator and Turbo12), not Andrew's decisions:
 1. **What was the player going for?** The tool assumes their best so far, then one more once it's made, which is how point 10 reads. If they really went for one better all along, a player of skill .8 comes out at 1 after 5 or 20 games and .59 after 100.
-2. **When did they give up games?** The tool assumes they played every game out. Giving up only when the goal is lost hardly changes the level at 20 games or more. After 5 it puts strong players too high (1 for .8). Giving up earlier than that isn't tested.
-3. **One level, or weighted?** I'd show the level and use the weights for the chances. Point 11 says "at that skill", so the tool does both until that's settled.
+2. **When did they give up games?** The tool assumes they played every game out. Giving up, late or early, hardly changes the level except for the strongest (above). Since restarting is part of the game, the finished tool is to be tested on players who give up at sensible moments, early ones too, and how far the level moves gets published.
+3. **One level, or weighted?** Point 11 says "at that skill", so one level is the default. The tool gives both. I'd show the level and use the weights for the chances.
 
 ## How kind is a sequence? (item 35, rule fixed 23 December, before the player's network existed)
 

@@ -466,3 +466,10 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **Honest** means: in twenty equal groups by predicted chance, at least 18 have a real share within two standard errors of the prediction, and none is off by more than four.
 - **For Andrew:** the chance by number of I pieces, and which other counts help or hurt.
 
+**Changed at 08:45 UTC on 23 December, before any game was played for this.** The players for n or more aren't finished, so ten starts with the existing [perfect-ten player](RESULTS.md#playing-for-a-perfect-ten), and the new network is swapped in if it's clearly better.
+
+- **Player for ten:** `models/hundred/ten-18000-avg1000.bin` without search, on the seeds above.
+- **How the last three pieces are treated:** the input is the first 97 pieces. The last is a known I. The two before it are drawn by the kinder ending, which depends on the player's board, so nobody could read them off the deal. The answer is averaged over them: with three to come a board's chance of ten is worked out exactly by looking at every ending, and the kinder ending multiplies it by 12.25. So each deal gets one exact number between 0 and 1 for this player, and 0 if the ten was lost earlier. That number is learned and is also the result in every test. It has the same mean as counting tens, with less noise. The errors come from how it varies between deals.
+- **With search:** the same player with search plays the deals in each tenth of predicted chance, as many of each as time allows, chosen before it plays. The kind deals should still be the kind ones, by the same rank order and about the same ratio between tenths.
+- **8 or more, and every n below ten,** waits for the new network, and is scored by real results.
+

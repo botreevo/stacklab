@@ -239,6 +239,29 @@ These deals (`-DLASTI=1 -DPROMISE=10`) are spread as ordinary ones with the rest
 - **Spread:** with search a game's Tetrises have a standard deviation of 1.3 to 1.4, against 1.4 to 1.5 on ordinary known-I deals.
 - **Ties hardly change.** With search, best and previous are level on Tetrises in 32.9% of games on the same deal, 19.1% are drawn after the first rule and 4.2% after the second. On different deals it's 24%, 7% and none.
 
+### What share of deals allow ten Tetrises
+
+**If every piece were known in advance, about 2.5% of ordinary 100-piece deals would allow ten Tetrises: 17 to 18% when the last piece is an I, and 35 to 37% when there are also at least 10 I and an even number of T. Barring S and Z from piece 99 as well takes that to 50 to 53%.** The best players never made ten in 40,960 games on the third kind, so the deals aren't what stops them.
+
+| Deal | Deals | Ruled out by counting | Ruled out from the end | Solved | Open | At least | At most | With sampling error (95%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Any | 40,000 | 38,434 | 540 | 981 | 45 | 2.45% | 2.56% | 2.3–2.7% |
+| Last piece I | 4,000 | 2,930 | 362 | 678 | 30 | 16.9% | 17.7% | 15.8–18.9% |
+| Also 10 or more I, even T | 4,000 | 1,760 | 772 | 1,402 | 66 | 35.0% | 36.7% | 33.6–38.2% |
+| Also no S or Z at piece 99 | 4,000 | 1,699 | 182 | 2,016 | 103 | 50.4% | 53.0% | 48.9–54.5% |
+
+All 400 cells have to go in ten four-line clears. The board is empty at the end, and it may never be over 15 rows after a landing.
+
+- **More search has nearly stopped helping.** For the third kind the solved share was 26.1% keeping 100 boards a step, 32.7% at 500, 34.6% at 3,000 and 35.0% at 20,000. For the fourth it was 37.5, 47.5, 49.9 and 50.4%. At 100,000, one of the first 35 open deals was solved before I stopped it. So the truth is probably nearer the lower figure.
+- **S or Z at piece 99 makes ten impossible,** by proof: no board left for it can be finished, with real turning and sliding.
+- **More I pieces help a lot.** For the third kind it's 5 to 6% with 10 or 11 I, 34 to 36% with 14 or 15, and 61 to 62% with 20 or 21.
+- **Counting rules out most deals.** T has to be even, because on a chessboard colouring only T covers three squares of one colour. The last piece has to be an I. And at every point there must have been enough I for the Tetrises that the height limit already forces.
+- **The rest are ruled out from the end.** Every board from which the last pieces could still finish is listed backwards. When the list runs out, the deal is impossible.
+
+**Checks.** Every solution was replayed by the game's own rules. The landings agree with the game's on 200,000 random boards. A separately written solver, [`tools/tens.cpp`](tools/tens.cpp), set to the 15-row limit and 10,000 boards a step, solved **none of 582 deals ruled out above**, and 163 of 180 that had been solved ([its results](results/tens/check.csv)).
+
+[Shares by effort](results/tens/share.csv), [every deal not ruled out by counting, with its solution](results/tens/deals.csv.gz). [`tools/tenshare.cpp`](tools/tenshare.cpp), [`tools/tenscheck.c`](tools/tenscheck.c), [`tools/tenshare.py`](tools/tenshare.py). [`tools/tenfinish.cpp`](tools/tenfinish.cpp) is the other side, for a player that doesn't know what's coming: with the last piece a known I, the best board has a 14.3% chance of finishing with 2 pieces left, 8.2% with 3 and 6.1% with 4. That agrees with [`tools/finish.cpp`](tools/finish.cpp).
+
 ## Playing to win, 130 lines
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
@@ -3718,7 +3741,7 @@ The weak player is the taught network slipping one move in ten to a landing next
 | +3.5 | +0.98 | 4.6 | |
 
 - **Why it falls short:** the ordinary games that lucky contain few or badly timed slips as well as good pieces, and only the pieces can be dealt. The same 2,048 piece sequences played eight times with different slips share 7% of their variation in Tetrises. The dealing does better than that suggests, since it answers each slip as it happens.
-- **So for a person, luck should probably be ranked by the pieces and not by the result.** As it stands the number means less the more a player errs: +1 is about +0.9 for the strong player and +0.37 for this one. It should be the same dealing at another strength. If the pieces carry a share s of the variation as dealt, asking for z by the result gives s z, and by the pieces √s z. With s = .37 that means asking for ±1.66 here, expected to give ±.60: it gives +.54 and -.58, or 3.1 and 0.65 Tetrises against 1.7.
+- **So for a person, luck should probably be ranked by the pieces and not by the result** ([measured since](#luck-by-the-pieces-for-anyone))**.** As it stands the number means less the more a player errs: +1 is about +0.9 for the strong player and +0.37 for this one. It should be the same dealing at another strength. If the pieces carry a share s of the variation as dealt, asking for z by the result gives s z, and by the pieces √s z. With s = .37 that means asking for ±1.66 here, expected to give ±.60: it gives +.54 and -.58, or 3.1 and 0.65 Tetrises against 1.7.
 
 Matched on average gain, [all measures](results/luck/feel.csv):
 
@@ -3741,6 +3764,84 @@ Matched on average gain, [all measures](results/luck/feel.csv):
 - One weak player, with one kind of slip.
 
 [Luck asked and dealt](results/luck/dealt-slips.csv), [every race](results/luck/slips-races.csv.gz), [`tools/dealfeel.py`](tools/dealfeel.py), [`src/slips.h`](src/slips.h).
+
+#### Luck by the pieces, for anyone
+
+**Luck can be measured and dealt by the pieces alone, with one forecast for every player. It lands within 0.1 of -1 and +1 for all but the weakest player, and the only thing to know about a player is its average Tetrises.**
+
+At each deal the forecast says how good each of the seven pieces would be for how the race ends. The luck of the pieces is how far the piece dealt moved that forecast, added up over the race. A player's **spread** is how much that sum usually varies. Luck z is then the race's place among the player's ordinary races by this sum, on the bell curve. The forecast is always the one for the player that slips on 10% of moves, whoever plays. 1,024 races a setting.
+
+| Player | 340 pieces: Tetrises | Spread | Moves the result by | 100 pieces: Tetrises | Spread | Moves the result by |
+|---|---:|---:|---:|---:|---:|---:|
+| best without search | 22.0 | .86 | .72 | 6.2 | .85 | .84 |
+| 13,342 weights | 20.1 | .85 | .71 | | | |
+| 4,178 weights | 19.9 | .85 | .69 | | | |
+| 1,003 weights | 16.3 | .89 | .63 | 4.7 | .82 | .75 |
+| slips 2% | 15.5 | .86 | .57 | | | |
+| 238 weights | 15.1 | .92 | .57 | 4.2 | .84 | .65 |
+| slips 5% | 7.4 | .80 | .58 | 3.3 | .77 | .63 |
+| slips 10% | 1.7 | .64 | .54 | 1.6 | .68 | .57 |
+| slips 20% | 0.25 | .40 | .42 | 0.33 | .46 | .43 |
+
+Moves the result by: how far a race of luck +1 by the pieces moves the final Tetrises among the player's own races, where all of it would be 1.
+
+- **Average Tetrises gives the spread.** Slipping players and small networks lie on one curve. [Guaranteed deals](#deals-where-ten-is-always-possible-by-count) and a known last I change it by at most .03.
+- **Without a table, about 24 games are enough.** The forecast says what all seven pieces were worth, so each game measures its own variance. Games differ by 45 to 80% of the average for players making over 1.5 Tetrises, so 24 give the spread to 5 to 8%. A player making 0.25 needs about 60 for the same.
+- **Average Tetrises doesn't give how far luck moves the result.** That depends on what else is random: 1,003 weights and slips 2% make about the same, but luck moves the first by .63 and the second by .57.
+
+**Dealing it.** Asking for luck z at strength z / spread gave +.77 to +.94 for +1, and -.58 to -1.38 for -1. Strengths corrected by those races, on fresh ones:
+
+| Player | +1 at 340 | at 100 | at 100, guaranteed | -1 at 340 | at 100 | at 100, guaranteed |
+|---|---:|---:|---:|---:|---:|---:|
+| best without search | +.96 | +.97 | +.99 | -.93 | -.92 | -.95 |
+| 1,003 weights | +1.03 | +.96 | +.93 | -.97 | -1.02 | -1.02 |
+| 238 weights | +1.03 | +.96 | +.98 | -.93 | -.97 | -.98 |
+| slips 5% | +1.00 | +1.07 | +1.03 | -.91 | -1.01 | -1.00 |
+| slips 10% | +.97 | +.96 | +.97 | -1.02 | -.96 | -.98 |
+| slips 20% | +1.00 | +1.03 | +1.05 | **-.63** | **-.77** | **-.79** |
+
+Errors are about ±.05, from both sets of races, and the spread dealt is .85 to 1.16.
+
+- **One strength nearly fits all.** Good luck needs 1.25 to 1.56 for players making over 3 Tetrises, bad luck .87 to 1.24. At 10% slips they're 1.7 and 1.6.
+- **The weakest player can't be made much unluckier.** It makes no Tetris in most ordinary races, so there's little to take away.
+- **What +1 is worth in Tetrises** at 340 pieces: 22.0 to 24.5 for the best, 7.4 to 10.4 at 5% slips, 1.7 to 3.0 at 10%.
+- **Not tested:** a person. Slipping networks are the nearest thing here.
+
+[Spreads](results/luck/pieces.csv), [dealt, with every strength](results/luck/pieces-dealt.csv), [every race](results/luck/pieces-races.csv.gz). [`tools/pieceluckbuild.sh`](tools/pieceluckbuild.sh), [`tools/pieceluck.sh`](tools/pieceluck.sh), [`tools/pieceluck.py`](tools/pieceluck.py).
+
+#### Sharing luck instead of pieces
+
+**Giving both players equally lucky pieces for their own boards makes a fairer race than giving both the same pieces. The better player wins more often and the result is less noisy, though the two get the same piece only about one time in five.** Andrew's idea.
+
+For each piece both players share one random place from 1 to 7. Each gets the piece at that place in the order of what the seven are worth on its own board, best first. Every piece still has exactly 1 chance in 7 for each player. 4,096 races a pair, no search:
+
+| Pieces | Pair | Dealing | Better player wins / draws / loses | Tetris difference, sd | Luck agrees | Same piece |
+|---:|---|---|---:|---:|---:|---:|
+| 340 | best, 13,342 | same pieces | 65.4 / 8.9 / 25.7% | 4.76 | .23 | 100% |
+| | | **shared luck** | **71.6 / 9.7 / 18.7%** | **3.68** | .53 | 19% |
+| | | shared luck, small judge | 69.2 / 10.8 / 20.0% | 3.99 | .45 | 20% |
+| | | separate pieces | 62.9 / 8.4 / 28.7% | 5.42 | .00 | 14% |
+| 340 | best, 1,003 | same pieces | 87.7 / 3.5 / 8.8% | 5.38 | .19 | 100% |
+| | | **shared luck** | **93.1 / 3.0 / 3.9%** | **4.25** | .47 | 19% |
+| 340 | slips 5%, slips 10% | same pieces | 78.5 / 14.9 / 6.5% | 5.22 | .09 | 100% |
+| | | **shared luck** | **79.8 / 15.7 / 4.5%** | **5.03** | .23 | 33% |
+| 100 | best, 13,342 | same pieces | 51.8 / 23.8 / 24.4% | 1.81 | .40 | 100% |
+| | | **shared luck** | **50.6 / 31.3 / 18.1%** | **1.34** | .71 | 20% |
+| 100 | best, 1,003 | same pieces | 69.1 / 16.3 / 14.6% | 1.99 | .37 | 100% |
+| | | **shared luck** | **72.3 / 18.6 / 9.1%** | **1.58** | .63 | 19% |
+| 100 | slips 5%, slips 10% | same pieces | 68.8 / 22.0 / 9.2% | 1.97 | .33 | 100% |
+| | | **shared luck** | **70.8 / 22.8 / 6.4%** | **1.83** | .61 | 41% |
+
+"Luck agrees" is the correlation between the two players' [luck](#taking-the-luck-out) over a race.
+
+- **Sharing pieces shares less luck than it sounds.** Boards soon differ, so a good piece for one is a bad one for the other: the luck agrees by .19 to .24 at 340 pieces between networks, against .47 to .60 with shared luck.
+- **It costs draws.** Two equal networks draw 39% of 100-piece races, against 29% on the same pieces, and 16% against 11% at 340. Counting a draw as half, the better player's share still rises in every pair.
+- **It helps slipping players less,** as most of their luck is their own slips. Two players slipping 10% at 340 pieces have a difference that varies by 2.85, against 2.91 on the same pieces.
+- **For measuring players it adds little.** With the luck taken out, all four ways are about level: 1.92 to 2.02 for best against 13,342 at 340 pieces.
+- **A small judge is nearly as good.** The 1,003-weight network ordering the pieces for both keeps most of the gain. It's cheap enough for a phone, and nobody needs a network of their own.
+- **It looks like different deals.** Players of the same network that slip share 39 to 71% of the first 20 pieces, as they start from the same order. Two different networks share 19%, as they order the pieces differently even on an empty board. With one judge for both it's 21 to 39%.
+
+[Every pair and dealing](results/luck/shared.csv), [every race](results/luck/shared-races.csv.gz). `DEALING=place` in [`src/moderace.c`](src/moderace.c), [`tools/sharedluck.sh`](tools/sharedluck.sh), [`tools/sharedluck.py`](tools/sharedluck.py).
 
 ### A fixed test set judged by playing on, closed
 

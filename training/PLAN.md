@@ -638,7 +638,7 @@ Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-h
 - No partial results are read.
 - **Started at 09:41 UTC.** Both won at 340 pieces, by 0.074 ± 0.016 Tetrises on average with luck out. In proportion that would be 0.22 here, about 3 standard errors.
 
-## Are the teachers needed for the record? The simple recipe trained on for longer (fixed 23 December, 11:05 UTC, before any race)
+## Are the teachers needed for the record? The simple recipe trained on for longer (fixed 23 December, 10:58 UTC, before any race)
 
 The best network at 340 pieces, `tetris-only-1-24000`, learnt from two 5x networks, played itself for 24,000 updates paid for NES score, then 24,000 more paid for Tetrises only. The [simple recipe](RECIPE.md#at-full-length-with-search) starts from random weights, and at 27,800 updates is level with taught seed 1, the network Tetris-only 1 was continued from. If it's continued in the same way, does it catch Tetris-only 1 too?
 

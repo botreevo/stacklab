@@ -1,0 +1,9 @@
+pruner,set,rule,kept,best_lost_pct,mean_regret,p99_regret,tetrises_missed
+own,1,top 99 mass 0.800,1.90,4.54,8.3,223,19
+borrowed,1,top 99 mass 0.800,1.83,5.06,9.4,242,24
+own,2,top 99 mass 0.800,1.91,4.21,7.3,200,19
+borrowed,2,top 99 mass 0.800,1.84,4.77,8.3,220,19
+own,3,top 99 mass 0.800,1.88,4.33,7.5,205,21
+borrowed,3,top 99 mass 0.800,1.81,4.90,8.0,217,27
+own,4,top 99 mass 0.800,1.92,4.48,8.3,216,14
+borrowed,4,top 99 mass 0.800,1.85,5.07,9.5,240,28

@@ -11,6 +11,10 @@
    In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
    fixed, but still measures.
 
+   AIM=.4 in the environment holds the player at that Tetris rate (the share of lines cleared as Tetrises) instead: every
+   100 updates the price rises while clean play is above it and falls while below, by 2% a point and at most a factor of
+   2 in 500 updates. From random weights the price then starts low and climbs as the player gets better.
+
    Training games are full of random spells, so their deaths say nothing about real play. Beside them, the
    playing network plays Clean pieces an update in games with no spells, each from empty until it dies.
    A life's worth is points per piece over deaths per piece. Deaths are too rare to count alone, so
@@ -112,9 +116,12 @@ static void collectTraced(void){
   buf[i].y=DISCOUNT*q;buf[i].alive=log(DISCOUNT*r);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));
  }
 }
+static double aim;static struct {double pieces,tetrises;} lately; // for AIM: clean play, over a half-life of Recent updates
+enum {Recent=200};
 static double calibration(void){return (m.seen+Prior)/(m.expected+Prior);}
 static double worth(void){return m.points/(m.risk*calibration());}
 static void adjust(void){
+ if(aim){double most=log(2)/5,step=2*(10*lately.tetrises/lately.pieces-aim);price=fmin(Most,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));return;} // .4 lines a piece
  double step=.1*log(fmax(worth(),1e-9)/price),most=log(2)/10;
  price=fmin(Most,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));
 }
@@ -198,7 +205,7 @@ static void begin(const char *from){
 // As keepState in live.c, with the measurements and the price as well.
 static void keep(const char *name,Progress p){
  char tmp[100];sprintf(tmp,"%s.tmp",name);m.price=price;
- FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&regions,sizeof regions,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
+ FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&regions,sizeof regions,1,f)==1)&&(!aim||fwrite(&lately,sizeof lately,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
 }
 #ifndef CHECKING
 int main(int argc,char **argv){
@@ -207,6 +214,7 @@ int main(int argc,char **argv){
  const char *loss=getenv("LOSS");meanRisk=loss&&!strcmp(loss,"mean");int adapt=!getenv("ADAPT")||atoi(getenv("ADAPT"));
  if(getenv("FREEZE")&&atoi(getenv("FREEZE"))){assert(DIAL&&SPATIAL);onlyDial=1;}
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
+ if(getenv("AIM"))aim=atof(getenv("AIM"));assert(!aim||(adapt&&aim>0&&aim<1&&!DIAL));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);
 #if NES
@@ -221,7 +229,7 @@ int main(int argc,char **argv){
 #if CLOCKED
   if(getenv("HOLD")&&atoi(getenv("HOLD")))begin(argv[7]); // for the network held to. The rest is read over it
 #endif
-  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&regions,sizeof regions,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
+  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&regions,sizeof regions,1,f)==1)&&(!aim||fread(&lately,sizeof lately,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
   begin(argv[7]);log=fopen(name,"w");assert(log);
@@ -241,7 +249,8 @@ int main(int argc,char **argv){
   if(risky)jump();
   if(trace)collectTraced();else collectBoth();
   if(corrects)correct();
-  learnBoth();measure();
+  learnBoth();long before=m.tetrises;measure();
+  if(aim){double keep=exp2(-1./Recent);lately.pieces=lately.pieces*keep+Clean;lately.tetrises=lately.tetrises*keep+m.tetrises-before;}
   if(r%100)continue;
   if(adapt)adjust();
   fprintf(log,"%ld,%.1f,%.2f,%.3f,%.3f,%.0f,%.0f,%.3f,%.5f,%.0f,%ld,%ld,%ld\n",r,now()-start,heightSum/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),

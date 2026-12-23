@@ -71,7 +71,8 @@ static float safest(const Board *b,int piece,const Net *net,const Table *table,c
    or after BANK_LIVE (300) pieces. The bank has a shelf for each distance from death, so near and far stay
    equally common. It is kept fresh while the network trains, in one of two ways:
      BANK_FROM=own        from the bank streams' own deaths. BANK_BOARDS names a file to begin with, one
-                          "distance,rows" a line, as written by src/doom.c near.
+                          "distance,rows" a line, as written by src/doom.c near. BANK_BOARDS=none begins with
+                          nothing: the bank streams start on empty boards until their own deaths have filled it.
      BANK_FROM=adversary  from hunts: HUNTS (100) more pieces an update, played from ordinary boards, where
                           HUNT_WORST (.2) of the pieces are the worst of the seven. They are never trained on. */
 enum {Shelves=4,Room=2048,Trail=200,Hunters=4};
@@ -141,8 +142,14 @@ static void bury(Path *p){
  }
  p->age=0;
 }
+static int stocked(void){int n=0;for(int i=0;i<Shelves;i++)n+=bank.filled[i]>0;return n;}
 static Board withdraw(Path *p){
- int k,n=0;for(int i=0;i<Shelves;i++)n+=bank.filled[i]>0;assert(n);
+ int k;
+ if(!stocked()){Board b={0};b.horizon=1;
+#if DIAL
+  b.horizon=dialDraw();
+#endif
+  p->age=0;bankStarts++;return b;}
  do k=(int)(uniform(&bank.luck)*Shelves);while(!bank.filled[k]);
  p->age=0;bankStarts++;return unpack(bank.board[k]+(int)(uniform(&bank.luck)*bank.filled[k]));
 }
@@ -169,7 +176,7 @@ static void openBank(unsigned seed){
 }
 static void fillBank(void){ // once, at the start of a run
  if(bankOwn){
-  FILE *f=fopen(getenv("BANK_BOARDS"),"r");assert(f);char line[100],hex[80];int d;
+  int none=!strcmp(getenv("BANK_BOARDS"),"none");FILE *f=fopen(none?"/dev/null":getenv("BANK_BOARDS"),"r");assert(f);char line[100],hex[80];int d;
   while(fgets(line,sizeof line,f)){assert(sscanf(line,"%d,%60s",&d,hex)==2);Rows r={0};for(int i=0;i<20;i++){int v;assert(sscanf(hex+3*i,"%3x",&v)==1);r.rows[i]=v;}
 #if DIAL
    char *v=strchr(strchr(line,',')+1,','); // a third number is the price the board was met at
@@ -187,7 +194,7 @@ static Board follow(Board b,Board a,int piece,int j,double target){
  if(j<bankStreams){
   Path *p=bank.path+j;walk(p,&b);
   if(a.finished){bankDeaths++;if(bankOwn)bury(p);return withdraw(p);}
-  if(target<bankSafe||p->age>=bankLive)return withdraw(p);
+  if((target<bankSafe||p->age>=bankLive)&&stocked())return withdraw(p); // an empty bank waits for a death
   a.score=a.linesCleared=a.tetrises=0;return a;
  }
 #if CLOCKED && RACING

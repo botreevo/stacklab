@@ -1,0 +1,27 @@
+#!/bin/bash
+# An endless Tetris-only player held at a 40% Tetris rate, from random weights in one stage (PLAN.md, "An independent start at a 40% Tetris rate").
+# usage: endless40.sh starts OUT SEED...   short starts side by side, one thread each, then each one's main well
+#        endless40.sh on OUT SEED [TO]     carries one on, four threads, to TO updates (50,000)      Rerun to resume either.
+# No survivor, no series of prices, no boards from other networks: AIM moves the price on dying by itself (src/selfprice.c), and the
+# bank fills from the player's own deaths. EDGE=1 pays 300 for a Tetris outside columns 1 and 10 during the short starts only.
+# START is their length (4,000 updates). AIM (.4) is the rate to hold. The shape is H/R/C/D (24/36/24/96, 115,670 weights).
+set -e
+cd "$(dirname "$0")/.."; T=$PWD; what=$1; mkdir -p "$2"; O=$(cd "$2" && pwd); shift 2
+H=${H:-24}; R=${R:-36}; C=${C:-24}; D=${D:-96}; first=${START:-4000}; ALL=50000; B=$O/build
+exec 8>"$O/build.lock"; flock 8
+if [ ! -e "$B/ok" ]; then
+ f="-DROWF=$R -DCOLF=$C -DHID=$D -DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DLONG_CYCLE=1"; mk="make -s ARCH=native CAP=1 WIDTH=$H SPATIAL=1 DELTA=2"
+ $mk CFLAGS="$f" BUILD="$B/one" "$B/one/both" "$B/one/selfprice"; $mk CFLAGS="$f -DCENTRED=2" BUILD="$B/edge" "$B/edge/selfprice"
+ $mk CFLAGS="$f -DTHREADS=4 -DEXPECT=1 -fopenmp" BUILD="$B/four" "$B/four/selfprice"; touch "$B/ok"
+fi
+flock -u 8; exec 8>&-
+export LOSS=mean ADAPT=1 AIM=${AIM:-.4} BANK=16 BANK_FROM=own BANK_SAFE=-9 BANK_BOARDS=none
+train(){ mkdir -p "$O/$2"; ( cd "$O/$2"; exec 9>lock; flock -n 9 || { echo "$2 already running"; exit 1; }; "$1" run "$2" "$3" "$4" 1000 1200000 scratch >> out 2>&1 ); }
+well(){ m=$(ls -t "$O/$1"/model-$1-$2-*.bin | head -n1); v=${m##*-}; v=${v%.bin}; w=$O/$1/well-$2; mkdir -p "$w"
+ TETRISES="$w/t" "$B/one/both" play "$m" "$v" 1605 300000 1000000 > "$w/out"; echo "start $1 at $2: price $((v/1200)), $(tail -n1 "$w/out" | awk -F, '{printf "Tetris rate %.1f%%, deaths %d", 400*$10/($7+2*$8+3*$9+4*$10), $5}')"
+ python3 tools/tetris_columns.py "$w" "$1=$w/t" | grep "by column" || true; }
+case $what in
+starts) for s; do [ -e "$O/$s/ended" ] || { train "$B/$([ "$EDGE" ] && echo edge || echo one)/selfprice" "$s" "$first" 0 && touch "$O/$s/ended"; } & done; wait; for s; do well "$s" "$first"; done;;
+on) s=$1; to=${2:-$ALL}; fall=0; [ "$to" = $ALL ] && fall=$((ALL/4)); train "$B/four/selfprice" "$s" "$to" $fall; well "$s" "$to";;
+esac
+echo "$what ended $(date -u +%H:%M)"

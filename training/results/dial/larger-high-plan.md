@@ -85,3 +85,19 @@ The first was chosen by the rule and raced on fresh races, block 3, 96–255, 16
 | Lead | +22.5 ± 4.6 | **+15.1 ± 1.6** | +2.1 | |
 
 It isn't confirmed yet: these are development races. ([Races](own-pruner-10000.csv); pruner: `models/pruner/high-dial-1.net`.)
+
+## The larger dial, fully trained (14:20 UTC)
+
+**It passes the 10,000-piece test.** Block 3, races 96–255, 160 pairs, best landings searched one ahead every move. No smaller number than 7 gave the smaller dial as much time, so it had about a third more ([times](larger-high-time.csv), on a busy machine; [races](larger-high-10000.csv)):
+
+| | Tetrises | less luck | NES score, % of max | topped out | ms a move |
+|---|---:|---:|---:|---:|---:|
+| Larger high dial, best 3 | 675.0 ± 5.2 | 675.0 ± 1.6 | 72.4% | 6.9% | 2.16 |
+| Longer-trained dial 1, best 7 | 667.1 ± 4.8 | 662.9 ± 1.7 | 71.7% | 6.3% | 2.92 |
+| Lead | +7.9 ± 7.2 | **+12.0 ± 2.3** | | | |
+
+**But the smaller dial with its own pruner, two ahead, is level with it for under half the time:** 672.3 ± 0.9 less luck at about 0.9 ms. The larger is 2.7 ± 1.9 ahead of it. So the larger one needs the same search before anything is confirmed.
+
+**The 50% lives test can't be run.** With a life at the top of its range, 60,000 Tetrises, the larger dial still plays at 52.7%. Both dials are measured at 54% instead, and at 60% as planned. The bars stay.
+
+**The next test, fixed at 14:25 UTC.** `tools/refit.sh` fits the larger dial a pruner. It then searches its best 3 landings two ahead with one reply, kept to 80%, every move. Against it: high dial 1 with its own pruner and at least as much time, using the setting that makes the most Tetrises, luck out, on block 2 races 0–63, from best 3 one reply at 95% and 99%, best 5 one reply at 90% and 97%, and best 3 two replies at 95%. The race is 160 pairs on block 1, races 0–159, which none of these searches has played. The larger dial is the player to confirm if it leads by at least 5 Tetrises and more than 2 standard errors, luck out. Otherwise the smaller is.

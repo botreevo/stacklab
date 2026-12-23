@@ -1,3 +1,5 @@
 network,games,share_by_exact_chance,error,tens_counted,claim_at_first_piece
 second round at 24000,200000,0.0224,0.0012,35,0.0674
 errors counted evenly at 24000,200000,0.0056,0.0003,11,0.3334
+divided by p(1-p) to the .5 at 24000,200000,0.0141,0.0005,28,0.1172
+divided by p(1-p) to the .25 at 24000,200000,0.0085,0.0010,12,0.2253

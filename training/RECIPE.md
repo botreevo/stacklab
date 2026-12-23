@@ -381,7 +381,7 @@ That's 60.8% of the most possible against 61.3%. All eight have a right well, ch
 - **Time needed a second look.** Rows only took 1.17 times as long a move in these races, but RS's were run two hours earlier. Run again side by side, 1,024 of the same races each, rows only took 0.950 ± 0.026 times as long, and every game was the same ([timing](results/tetris-recipe/rows-search-retiming.csv)). So the machine had been slower the second time. Rows only had, if anything, slightly less time. The price wasn't changed.
 - **NES score:** −0.03 ± 0.11 points of max. **Topping out:** 0.7 ± 0.8 more races in 100. **Luck** averages −70 ± 45 points a race against −44 ± 46.
 - **For play without search the columns are still worth 0.16 ± 0.04 Tetrises,** at equal updates and more than twice the training time. Rows only trained for the same time hasn't been tried.
-- **Longer runs are untested,** as for RS.
+- **It holds at full length:** [the columns can go there too](#rows-only-at-full-length).
 
 Every race: `rows-SEED` without search and [with it](results/tetris-recipe/rows-search-races.csv.gz), in [results/tetris-recipe](results/tetris-recipe).
 
@@ -391,6 +391,33 @@ So this became the recipe to simplify from:
 make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DEXPECT=1 -DRATE=.0005f -DAVERAGE=1000 -DTETRIS_ONLY=1 -DNESFIRST=1000 -DRESIDUAL=0 -DSURVIVAL=0 -DCOLF=0" build/train build/race
 build/train SEED 8200
 ```
+
+#### Rows only at full length
+
+**The columns can go at full length too.** With search at equal time, rows only is level after the same 27,800 updates, −0.028 ± 0.025 Tetrises a race, and slightly ahead after the same training time, +0.069 ± 0.016. The [plan](PLAN.md#rows-only-at-full-length-fixed-23-december-0825-utc-before-any-of-these-runs) let them go at −0.10 or better at equal updates. It asked for +0.10 at equal training time to call rows only better, so that's not shown, though it leads on all four seeds.
+
+The other side is RS, rows and columns [without the residual layer and the survival output](#at-full-length-without-the-residual-layer-and-the-survival-output). 2,048 paired races a network, blocks 0–7, luck out. ± on a seed is race luck, on a mean the spread between the four seeds.
+
+| Seed | RS | Rows only, 27,800 updates | Difference | Rows only, 52,800 updates | Difference |
+|---|---:|---:|---:|---:|---:|
+| 2469936583 | 23.89 | 23.94 | +0.04 ± 0.03 | 24.00 | +0.11 ± 0.03 |
+| 2501002904 | 23.89 | 23.85 | −0.04 ± 0.03 | 23.96 | +0.06 ± 0.03 |
+| 1275129357 | 23.84 | 23.78 | −0.06 ± 0.03 | 23.88 | +0.04 ± 0.03 |
+| 642556484 | 23.91 | 23.85 | −0.06 ± 0.03 | 23.97 | +0.06 ± 0.03 |
+| **mean** | **23.88** (70.2%) | **23.85** (70.2%) | **−0.03 ± 0.02** | **23.95** (70.4%) | **+0.07 ± 0.02** |
+| Plain difference | | | 0.00 ± 0.05 | | +0.11 ± 0.04 |
+| Without search, blocks 0–31 | 21.42 | 21.26 | −0.16 ± 0.08 | 21.55 | +0.13 ± 0.06 |
+| Topped out | 13.9% | 14.3% | | 12.9% | |
+| Tetris rate | 74.8% | 74.6% | | 74.9% | |
+| NES score, points of max | | | +0.03 ± 0.14 | | +0.31 ± 0.12 |
+
+- **Equal training time is 52,800 updates here.** Timed side by side, an update takes 0.527 times as long as RS's (0.523, 0.531, 0.528).
+- **At that length it makes up what RS lost:** level with the unchanged recipe at 27,800, 0.00 ± 0.04, with about 32,800 weights of 51,900. It's level with taught seed 1 as well, −0.00 ± 0.03. The plan didn't set out either comparison.
+- **The extra updates help:** 52,800 against 27,800 is +0.10 ± 0.01 with search, on all four seeds.
+- **Time a move:** price .00048 for both sets, set from [timing alone](results/tetris-full/rows-timing.csv) before the races. Timed again afterwards, the 52,800 set took 1.02 ± 0.02 of RS's time and the 27,800 set 0.94 ± 0.02. That is just outside the 5% allowed, but it's rows only that had less time, so it doesn't help the result.
+- All four seeds settled on a side by 2,400 updates and none collapsed.
+
+Networks: `models/rows-SEED-{27800,52800}-avg1000.bin`, for `-DCOLF=0` builds. [Every race with its luck](results/tetris-full/rows-races.csv.gz), [races without search](results/tetris-recipe) as `rows-SEED-UPDATES-races.csv.gz`.
 
 ### The starting scale and the staggered clocks: the rule, written before the runs
 

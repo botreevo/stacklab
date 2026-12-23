@@ -451,12 +451,36 @@ It meets the rule set beforehand: at least 18 of 20 equal groups within two erro
 | 9 | 1.09% | 1.09% | 1.53 ± 0.14% | 0.98% | 7.5 | 17.9% |
 | 10 | 3.01% | 2.96% | 4.69 ± 0.26% | 2.69% | 7.7 | 23.7% |
 
-- **With search the same deals are kind,** in the same order. Search makes 1.6 times as many tens on these 40,000 deals. The network's number is for the player without search, so with search a deal's chance is about 1.6 times what it says.
+- **With search the same deals are kind,** in the same order. Search makes 1.6 times as many tens on these 40,000 deals. The network's number is for the player without search, so with search a deal's chance is about 1.6 times what it says, [tested below](#and-for-the-player-with-search).
 - **The ordinary known-I player,** which wants the most Tetrises, not ten, also does better on them, 7.7 against 4.9 on average. The earlier network is the same player after 6,000 updates, so that isn't an independent check.
 
 **To use it:** [`browser/kind.js`](browser/kind.js) with [`browser/kind.bin`](browser/kind.bin), 57 KB. It takes 97 pieces as numbers 0 to 6 for I O J L S Z T and gives one chance between 0 and 1, in 4 ms here. It agrees with the C to 5 parts in a million on 300 deals. It says nothing useful before 97 pieces are known, and it's about this player, not a person.
 
 [By count of every piece](results/kind/counts.csv), [I with even and odd T](results/kind/i-and-t.csv), [by what it says](results/kind/top.csv), [twenty groups for each step](results/kind/groups.csv), [tenths](results/kind/tenths.csv), [every test deal still alive after 97](results/kind/alive.csv.gz). The network is [`models/hundred/kind-ten.net`](models/hundred/kind-ten.net), by [`src/kind.c`](src/kind.c), [`tools/kind.py`](tools/kind.py) and [`tools/kindmore.py`](tools/kindmore.py). The rule is in [PLAN.md](PLAN.md). One detail was settled on the setting-choosing deals, before the test: a group with no ten at all takes its error from the predicted chance, as its own would be zero.
+
+#### And for the player with search
+
+**Multiply by 1.57. One factor passes the test set beforehand, but on the kindest deals it says about a tenth too much.** The network's number is for the player without search. Search (the best four landings) makes more tens on every kind of deal.
+
+I played 175,740 new deals with search, 5,990 tens in all, with kind deals drawn far more often so that there are tens to count. 105,444 were used to fit, 17,574 to choose settings and 52,722 to test once. In the table each deal is weighted back, so the shares are for ordinary deals.
+
+| The network says | Test deals | Times 1.57 | What happens with search | Tens behind it | Errors apart |
+|---|---:|---:|---:|---:|---:|
+| below 0.3% | 4,826 | 0.095% | 0.082 ± 0.02% | 8 | −0.6 |
+| 0.3 to 0.75% | 7,857 | 0.77% | 0.85 ± 0.07% | 68 | 1.0 |
+| 0.75 to 1.5% | 11,628 | 1.67% | 1.65 ± 0.09% | 200 | −0.2 |
+| 1.5 to 2.5% | 10,610 | 3.01% | 3.08 ± 0.12% | 333 | 0.5 |
+| 2.5 to 4% | 9,517 | 4.90% | 4.60 ± 0.16% | 446 | −1.8 |
+| 4 to 6% | 5,649 | 7.57% | 7.09 ± 0.27% | 400 | −1.8 |
+| 6 to 9% | 2,238 | 11.2% | 10.4 ± 0.5% | 232 | −1.5 |
+| more than 9% | 397 | 16.3% | 13.3 ± 1.4% | 53 | −2.2 |
+
+- **The rule:** at least seven of the eight bands within two errors and all within three, and a line in the log odds no better by more than two errors. Seven are, the worst is 2.2, and the line is no better (0.6 errors worse on ordinary deals, 0.8 better counting each deal once).
+- **It isn't quite constant, though.** The top four bands all came out below what it says. That made me look at all 175,740 deals together, after the test and so not part of it: search multiplies the tens by 1.63 ± 0.03 where the network says less than 2.5%, 1.54 ± 0.02 from 2.5 to 6%, and 1.41 ± 0.04 above that. Kind deals leave search less to add.
+- **Training the network further on these games** did no better than the line by the rule: 1.5 errors ahead on ordinary deals. It was the most honest of the three, 20 of 20 equal groups within two errors, against 19 for the line and 17 for one factor. I haven't put it in the browser.
+- **To use it:** take `kind.js`'s number times 1.57. Where `kind.js` says more than 6%, expect the real chance to be about a tenth lower than that gives.
+
+[Bands for all three corrections](results/kind/search-bands.csv). [Rule](PLAN.md#how-kind-is-a-sequence-item-35-rule-fixed-23-december-before-the-players-network-existed).
 
 ### A forecast of the points still to come
 
@@ -1452,7 +1476,7 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 - **By the rule set before training, it's no better in Tetrises per life at this length.** That needed both larger seeds ahead of both smaller ones. They were at 3,900 updates and aren't at 7,800.
 - **It doesn't look like the one still catching up.** From 3,900 to 7,800 it gained 24% and 31%; the smaller gained 70% and 51%.
 - **The two reach the same total differently.** The smaller lives longer and makes fewer Tetrises per piece. That the larger has the better trade-off was noticed in the results, not predicted.
-- **Size and well position can't be separated here.** The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Trying for a smaller network with an edge well [failed](#51898-weights-dont-keep-an-edge-well-in-this-training).
+- **Size and well position can't be separated here** ([a middle well for the larger network](#a-middle-well-for-the-larger-network) came later). The larger keeps its well at the right edge and the smaller near the middle. Each pair inherited that from one shared price-50,000 network: the larger one already made 45% of its Tetrises in column 10, the smaller one 4%. Trying for a smaller network with an edge well [failed](#51898-weights-dont-keep-an-edge-well-in-this-training).
 - **One of two starts failed.** At 50,000 the larger seed 1 never learned to make Tetrises, so by a fallback fixed before that stage ended, both seeds go on from seed 2's network. They are two finishes of one start, not two independent runs. The smaller pair shares its start too.
 - **Cost:** 57 µs a move against 34, both greedy, on one machine. Training to the 7,800 mark took about 4.9 core-hours a seed counting its shared start, and 12.1 for everything including the failed start and the 3,900 runs. An update takes 0.68 s against 0.37.
 
@@ -1487,8 +1511,55 @@ The same dial recipe as `tetris-rc-dial-SEED`, but for values of a life from 40,
 - **The score is about the same as today's dial, or a little higher:** 49.6–49.7% of max at the 40% setting against 49.7–49.8%, 45.9–46.1% at 35% against 45.1–45.3%, and 41.5–42.0% at 30% against 41.3–41.6%. 1M pieces each, with search. [Data](results/tetris-larger-dial-scores.csv).
 - **It covers 51% down to 14% (seed 1) or 9% (seed 2)**, falling steadily with no jumps. Seed 1 on [its table](results/dial/rate-table-larger-1.csv), seed 2 on [its own](results/dial/rate-table-larger-2.csv). On fresh pieces every target from 15% to 40% came within 0.4 points ([1](results/dial/rate-check-larger-1.csv), [2](results/dial/rate-check-larger-2.csv)). Rates above about 45% weren't tested for lives.
 - **The two larger seeds share a start**, as [above](#115670-weights-at-a-price-of-1500000), so they aren't fully independent.
-- **Whether it's the well or the size stays open.** The larger networks keep their well at the right edge, today's dial near the middle.
+- **Size alone may not explain it.** The larger networks keep their well at the right edge, today's dial near the middle. With [a middle well for the larger network](#a-middle-well-for-the-larger-network), about half the gain is left.
 - **Cost:** about 57 µs a move against 34, greedy, and 2 core-hours a seed for the dial stage alone (0.9 s an update on one core, against the clock on a busy machine).
+
+#### A middle well for the larger network
+
+**With its well in the middle, the larger network still makes about 1.6 times the Tetrises per life of the 51,898-weight dial, but not the 2.3 times it makes with a well at the edge.** By the rule set before training that is "some of each, or not settled".
+
+All with search, on the replay seed used for the dials above. Quick estimates, 95% intervals. [Data](results/tetris-larger-middle-well.csv), networks `models/tetris-s24-36-24-96-middle-dial-SEED.bin`.
+
+| Tetris rate | Seed | 115,670, middle well | 115,670, edge well | 51,898 |
+|---:|---:|---:|---:|---:|
+| 40% | 1 | 2.01M (1.64–2.46M) | 2.79M (2.19–3.56M) | 1.24M (1.07–1.44M) |
+| 40% | 2 | 2.09M (1.76–2.50M) | 3.09M (2.44–3.91M) | 1.21M (1.05–1.40M) |
+| 35% | 1 | 3.27M (2.57–4.15M) | 4.45M (3.49–5.67M) | 2.09M (1.80–2.44M) |
+| 35% | 2 | 3.19M (2.42–4.20M) | 5.01M (3.90–6.43M) | 2.10M (1.81–2.43M) |
+| **All four, geometric mean** | | **2.57M** | **3.72M** | **1.60M** |
+| Main well column | | 6 (46–50%), then 5 (30–35%) | 10 (91–93%) | 4 (37–41%) seed 1, 5 (41–43%) seed 2 |
+
+- **Against the smaller network: 1.61 times (1.40–1.84).** The edge well against the middle one, at the same size: 1.45 times (1.23–1.71). The intervals cover the replays' error only, not how much training runs differ.
+- **On a log scale the middle well keeps 0.56 ± 0.08 of the edge well's gain** (seed 1 0.56, seed 2 0.57). The rule, fixed first: 0.75 or more, with both seeds at 0.5 or more, would have meant size explains it, and 0.25 or less, with both at 0.5 or less, the well. No finer split is claimed.
+- **Each pair shares a parent**, so the seeds agreeing says little about another start. Of the two middle-well starts, one made 0.05% of its lines as Tetrises after the first stage, so by the rule it went on from the other's network.
+- **The well may not be the only difference.** The middle one was taught by paying a triple's 300 points for Tetrises outside columns 5 and 6 (`CENTRED=1`) while a death cost 50,000 Tetrises, 3,900 updates. After that everything was the same as for the edge well. That stage could have cost something besides moving the well.
+- **It doesn't show what a small network with an edge well would do.** Those [didn't keep one](#51898-weights-dont-keep-an-edge-well-in-this-training).
+- **Score:** 49.3–49.9% of max at the 40% setting and 45.4–45.8% at 35%, about the same as both others. 1M pieces each, with search, no deaths.
+- **It stayed in the middle after normal scoring came back,** through 11,700 updates, but moves between columns 5 and 6: about half of its Tetrises are in the same column as the one before. Column 10 has under 1%. Wells are from 300,000 pieces without search.
+- Rates come from each network's table ([1](results/dial/rate-table-middle-1.csv), [2](results/dial/rate-table-middle-2.csv)). On fresh pieces every target from 20% to 40% came within 0.4 points ([1](results/dial/rate-check-middle-1.csv), [2](results/dial/rate-check-middle-2.csv)).
+
+#### More search for the 115,670-weight dial
+
+**Searching more boards makes about 1.75 times the Tetrises a life at a 40% Tetris rate (1.57 and 1.94 on the two seeds), for 43% more time a move.** These are replay estimates. Whether the time is better spent this way than on the usual search with a lower threshold isn't known yet. Direct play is running, with its rule below.
+
+| Search, at the 40% setting | Seed 1 | Seed 2 | Times the usual | µs a move |
+|---|---:|---:|---:|---:|
+| Best 3, one ahead, above log risk -10 (the usual) | 2.79M (2.19–3.56M) | 3.09M (2.44–3.91M) | 1 | 55 |
+| Best 3, two ahead with 3 replies, above -10 | 4.84M (3.6–6.4M) | not finished | 1.73 | 73 |
+| **Best 6, one ahead, above -13** | **5.42M (4.21–6.97M)** | **4.86M (3.81–6.19M)** | **1.94, 1.57** | **79** |
+
+Same dial networks, same prices and same replay seed (47) as above; both seeds together give 1.75 (1.4–2.2). [Data](results/tetris-larger-dial-search.csv). Times are one core with the others idle, seed 1, 2M pieces ([data](results/tetris-larger-dial-search-times.csv)). On a busy machine every search looked about as fast as the others, which was wrong.
+
+- **The Tetris rate holds:** 40.0% with the usual search, 40.1% with the wider one, on the same 2M pieces.
+- **The threshold costs the time, not the number of landings.** Above -10, best 6 takes no longer than best 3 (56 µs), and hardly longer than no search (55).
+- **Two ahead is dropped.** It matches the wider search on seed 1 and is much slower to replay. Two ahead on top of the wider search takes 127 µs.
+
+Direct play, rule set on 23 December before any of it ran:
+
+- **Two searches at about equal time:** best 6 above -13 (79 µs) and best 3 above -13.6 (about 77, between 74 measured at -13.5 and 93 at -14). 250M pieces on each dial seed, so 500M a search, on the same streams: 9801–9850 for seed 1, 9851–9900 for seed 2. The second search also gets the replay estimates above.
+- **Direct play can't settle this alone.** It should see about 4 deaths against 7 if the gain is 1.75, and with no gain at all it would show 1.5 or more about a quarter of the time. So the verdict combines the ratio of deaths a piece in direct play (adding half a death to each) with the ratio from the replays, weighted by their errors.
+- **Confirmed at equal time** if the combined ratio is at least 1.5, its 95% interval is above 1, and direct play alone is above 1. **No useful gain** if it is under 1.2. Anything else is a smaller or unsettled lead, and is reported as that.
+- **The figure to beat is 3.42M Tetrises a life at 41%** (6 deaths), from the network trained at one price. Deaths and pieces are given for each search and seed.
 
 #### A dial at 287,170 weights
 
@@ -1524,7 +1595,7 @@ It took roughly 1.7 times as long a move as the best 6 one ahead, on a busy mach
 
 #### 51,898 weights don't keep an edge well in this training
 
-**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. **Whether it's the well or the size stays open:** there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
+**Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. There was no smaller network with an edge well to compare, so the test was turned round: [a middle well for the larger network](#a-middle-well-for-the-larger-network). Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).
 
 | Start | Scoring at price 50,000 | Main well column after 50,000 | After 500,000 (normal scoring) |
 |---|---|---|---|
@@ -1777,7 +1848,37 @@ Of the others, training for 7 alone gains 2.8 ± 0.6 points at 7, and for 6 to 8
 
 Both claim about 2 points too much at 5 and 6, and about 1.5 too little at 9. So that comes from the recipe, not from one training. Ten wasn't measured for the second seed. Both start from the first round's state, so what that round learnt is shared.
 
+**In between is in between.** Two more trainings, from the same state for the same 12,000 updates, divide each error by p(1-p) to a power. Power 0 is even counting and 1 is the second round. Goals 5 to 9 are 10,000 games each on the same deals, and ten is 200,000 games by exact chance:
+
+| Power | 5 | 6 | 7 | 8 | 9 | Mean, against even counting | Makes ten | Its claim of ten at the first piece |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0, even counting | 94.0% | 85.8% | 69.0% | 44.0% | 17.2% | | 0.0056% ± 0.0003 | 0.33% |
+| .25 | 94.3% | 85.4% | 68.3% | 44.0% | 16.6% | −0.30 ± 0.20 | 0.0085% ± 0.0010 | 0.23% |
+| .5 | 93.7% | 84.7% | 67.6% | 42.7% | 16.3% | −0.99 ± 0.21 | 0.0141% ± 0.0005 | 0.12% |
+| 1, second round | 92.7% | 82.8% | 64.2% | 39.8% | 14.4% | −3.24 ± 0.22 | 0.0224% ± 0.0012 | 0.07% |
+
+The higher the power, the more ten and the less of 5 to 9. No power tried gets both, and every one claims far too much at ten. One training each, so small differences between neighbours could be luck.
+
 Turbo12 finds the same lead over the ordinary player for the first seed on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
+
+### One network for all ten goals, with the ten player as a teacher
+
+**One network of this size can do ten or the other goals well, but not both.** Errors are counted evenly, except in the output for ten. While ten is still possible, the separate ten player says what that output should be, and its errors count the old way times a weight. Three weights, each for 12,000 updates more from the even network's state. Against the even network at 24,000 updates, on the same games without search:
+
+| Weight on the ten lesson | Makes ten | 5 or more | 6 | 7 | 8 | 9 | Mean of 5 to 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| none (24,000 updates) | 0.006% | | | | | | |
+| .02 | 0.017 ± 0.001% | +0.2 | +0.9 | +0.0 | +0.8 | +1.1 | **+0.6 ± 0.2** |
+| .1 | 0.028 ± 0.002% | -0.2 | -0.4 | -1.8 | -1.2 | +0.4 | **-0.7 ± 0.2** |
+| .5 | **0.038 ± 0.003%** | -1.7 | -2.6 | -5.2 | -4.0 | -1.3 | **-3.0 ± 0.2** |
+
+The separate ten player makes ten 0.043% of the time. The bar was 0.039% without losing at 5 to 9, and none passes. So the first complete player for n or more uses two networks.
+
+- **The gains and losses aren't only the lesson's.** These runs had 12,000 more updates than the network they're compared with, so the lesson costs more than the table shows.
+- **Ten moves around.** The strongest lesson's network makes ten 0.029 ± 0.001% of the time when averaged over 1,000 updates instead of 3,000.
+- One training each. 100,000 games for ten, by exact chance, and 8,000 a goal for the rest. Errors at single goals are 0.3 to 0.7 points.
+
+[Numbers](results/goals-ten-taught.csv), `TENTEACHER` and `TENWEIGHT` in [`src/goals.c`](src/goals.c).
 
 ### Boards in trouble aren't misjudged
 
@@ -2094,6 +2195,23 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 - One pruner was made. Turbo8 played blocks 16–31 of the new side.
 
 [Every race](results/playouts/races-candidate-own-pruner.csv.gz) · [pruner quality](results/playouts/candidate-pruner-screen.csv)
+
+### The same question for `PLAY=15`
+
+**Here too its own pruner and table win nothing: −0.021 ± 0.012 Tetrises a race, luck out.** The network is the one taught by both at once that went on, `both-play15`. 8,192 paired races on blocks 0–31, the same pieces for both, at equal network evaluations ([plan](PLAN.md#does-the-best-network-gain-from-its-own-pruner-fixed-23-december-1115-utc-before-the-pruner-was-finished-and-before-any-race)). I guessed +0.03 to +0.05.
+
+| | Price | Tetrises, luck out | Tetrises, plain | Tetris rate | NES score, % of max | Topped out | Average luck, points | Network evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Its own pruner and table | .000277 | 24.35 ± 0.01 | 24.37 ± 0.04 | 76.3% | 75.18 | 15.4% | +26 ± 44 | 964 |
+| Tetris-only 1's | .00025 | 24.37 ± 0.01 | 24.41 ± 0.04 | 76.2% | 75.28 | 17.1% | +42 ± 43 | 962 |
+
+- **Behind by less than two standard errors, so level by the rule,** and the borrowed pruner stays. Plain, −0.033 ± 0.035.
+- **The new pruner is better at its own job.** On the same boards from this network's own races, about 194,000 of them, it drops the best reply 4.4% of the time, against 5.0%. That didn't turn into Tetrises.
+- **It tops out less often,** by 1.7 ± 0.5 points, without making more Tetrises. The candidate's own pruner didn't do that, so it may be this one fit.
+- With the candidate's result above, that's two networks and two separate refits, neither with a gain. The borrowed pruner isn't what holds these networks at +0.07 to +0.09.
+- Time a move was within about 1% over 128 races on block 60, not taking turns, so that's rough.
+
+[Every race](results/playouts/races-both-play15-own-pruner.csv.gz) · [pruner quality](results/playouts/both-play15-pruner-screen.csv)
 
 ### Where less error goes, move by move
 

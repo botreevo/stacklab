@@ -2,7 +2,7 @@
 # Playout labels where the best 340 network and its near-equals choose differently, on its own races: PLAN.md, "Does repeating the step from the new network gain again?", third kind
 #   tools/disagree_labels.sh OUT FIRST LAST [CORES]     a chunk is 20 races, named by its seed; about 115 s of core time. Finished chunks are kept: run it again to go on.
 # OUT/SEED.csv is as tools/playout_labels.sh makes, but with search values 0 (src/revalue.c fills them in). OUT/SEED.sec is its core time, finding the positions included.
-set -e; cd "$(dirname "$0")/.."; export M=$PWD/models T=$PWD/tools; mkdir -p $1; export O=$(cd $1 && pwd)
+set -e; mkdir -p $1; export O=$(cd $1 && pwd); cd "$(dirname "$0")/.."; export M=$PWD/models T=$PWD/tools
 [ -x $O/changes ] || gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DEXPECT=1 -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DTETRIS_ONLY=1 -DRACE_H=340 -DMEMO=18 -DWAYS=1024 src/changes.c -lm -o $O/changes
 export PRUNE=99,.8 C=$M/playouts/tetris-only-1-leaffit-then-playouts-1.bin
 work(){ o=$O/$1; export PRUNER_NET=$M/pruner/tetris-only-1-24000-avg3000-medium.net ADAPT=$M/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt

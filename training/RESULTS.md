@@ -5585,6 +5585,36 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 
 So a better way of spending the same time can win at most about 0.1 while it looks at most three ahead. My guess is half that. [Perfect choices over the next 10 pieces](#how-much-is-left-to-gain-at-340-pieces) are put at about 0.37 (first given as 0.65, since corrected), [since corrected to about 0.37](#the-same-fault-in-the-earlier-study), so most of the loss is in what the network thinks of the boards at the end of the look. [Every race](results/which-network/ceiling.csv).
 
+### More time for the record player: nothing to gain
+
+**Twice the time a move gains the 340 record player 0.02 ± 0.02 Tetrises, so a faster player wouldn't play measurably better.** That is under the 0.05 set in [the plan](PLAN.md#a-faster-record-player-at-340-pieces-fixed-23-december-2045-utc-before-any-scored-race), so the work on speed for 340 pieces stopped here. The player taught from playouts, blocks 0–3, 1,024 races, against its own ordinary races at .00028:
+
+| Price | Time a move | Tetrises gained, luck out | Plain |
+|---|---:|---:|---:|
+| .00011 | about 1.5 times | +0.017 ± 0.019 | +0.001 ± 0.064 |
+| .000047 | about 2 times | +0.019 ± 0.020 | −0.018 ± 0.066 |
+
+- **Less than the older player suggested** (about 0.07 for twice the time, from [0.115 ± 0.032 for three times](#how-much-is-left-in-the-search)), but within the errors: 0.06 would still fit here. That figure also came with looser pruning, which this didn't try.
+- [Every race](results/playouts/races-more-time.csv.gz).
+
+### The same play in a quarter less time
+
+**Built with `-DSWIFT=1`, the searching players make every move as before in 24% less time:** 1.22 ms a move against 1.60 on one busy core, and 1.30 against 1.73 with four cores busy. It's off by default. It needs AVX-512, so it's for our own races, labels and self-play, not the browser.
+
+| Where the time went before | Share |
+|---|---:|
+| Value network: new shares of its hidden sums | 26% |
+| Value network: adding the shares up | 12% |
+| Value network: last layers | 11% |
+| Pruner | 27% |
+| Finding landings and the boards after them | 19% |
+| Search and the rest | 5% |
+
+- **What changed:** landings are found with whole vectors of columns, in a quarter of the time ([landings.h](src/landings.h)). The pruner scores tucks only when a board has one. Cached sums are fetched before they're needed.
+- **Checked:** 1.4 million landings came out the same in the same order ([tests/swift.c](tests/swift.c)). Block 0's 256 races are the same as the record player's, and so are shorter runs without search, at 1,000 pieces, with `SYM=2` and with a mirrored pruner. The default build also plays as before.
+- **How much it saves depends on the search:** 21% at 1,000 pieces with a fixed search, 8% with `SYM=2`, about nothing without search.
+- **16-bit numbers for the value network** were tried but not finished. With them a move took about 1.00 ms, about 40% less than now, and values moved by 1.3 points (typical size). They changed 37 of 10,396 choices without search. It wasn't raced, and the pruner wasn't done.
+
 ### Training for Tetrises against training for NES score
 
 **With search, the declared test shows no clear gain: networks trained for Tetrises only make 0.04 ± 0.04 more Tetrises a race than the same networks trained on for NES score. With the luck taken out it is +0.13 ± 0.01, ahead on both seeds. They give up 0.56 ± 0.11 points of max in NES score and top out in 14.7% of races, not 3.6%.** So in strong play the choice of goal matters little: about half a percent of the Tetrises.

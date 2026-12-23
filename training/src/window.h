@@ -76,6 +76,10 @@ static void W_(hidden)(const uint32_t *cols,const uint16_t *rows,int lines,float
  r[20]=0xfff;c[0]=c[11]=0xfffff;for(int j=0;j<10;j++)c[j+1]=cols[j];
  float left[3]={lines/130.f,(lines<10?lines:10)/10.f,lines<=4};
  memcpy(h,W_(net).denseBias,sizeof h);
+#if SWIFT
+ for(int y=0;y<18;y++){const char *t=(const char*)W_(net).rowPart[y][W_(way)(1ull<<63|(uint64_t)r[y]<<36|(uint64_t)r[y+1]<<24|r[y+2]<<12|r[y+3])];for(int j=0;j<WD*4;j+=64)__builtin_prefetch(t+j);}
+ for(int x=0;x<10;x++){const char *t=(const char*)W_(net).colPart[x][W_(way)(1ull<<63|(uint64_t)c[x]<<40|(uint64_t)c[x+1]<<20|c[x+2])];for(int j=0;j<WD*4;j+=64)__builtin_prefetch(t+j);}
+#endif
  for(int y=0;y<18;y++){const float *t=W_(rowShare)(y,r);
 #pragma omp simd
   for(int j=0;j<WD;j++)h[j]+=t[j];}

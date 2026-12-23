@@ -25,12 +25,18 @@ static void indexLandings(void){
  }
  if(n!=19)abort();
 }
+#if SWIFT
+static void prunerSwift(void);
+#endif
 static int prunerLoad(const char *path){
  int size[3];FILE *f=fopen(path,"rb");indexLandings();
  if(!f||fread(size,4,3,f)!=3||size[0]!=PH||size[1]!=PR||size[2]!=PD||fread(&pruner,sizeof pruner,1,f)!=1)return 0;
  fclose(f);
  prunerTrunk_setup(pruner.conv[0],pruner.conv[12],pruner.rows[0],pruner.rows[10*PH],pruner.cols[0],pruner.cols[18*PH],
   pruner.d1[0],pruner.d1[PJ],pruner.d2[0],pruner.d2[PD]);
+#if SWIFT
+ prunerSwift();
+#endif
  return 1;
 }
 static inline int landing(const int *h,int piece,int grid,int row,int col){
@@ -48,6 +54,31 @@ static void prunerPass(const uint32_t *cols,const uint16_t *rows,int linesLeft,f
   for(int j=0;j<LANDINGS;j++)z[j]+=(g[i]*a[j]+g[i+1]*b[j])+(g[i+2]*c[j]+g[i+3]*d[j]);
  }
 }
+#if SWIFT
+/* The same scores for less: straight drops at once, tucks when a board first has one. Few boards do. z holds 192 scores of drops, 192 of
+   tucks, the hidden layer, and whether the tucks are there. swiftSlot says where a landing's score is. The sums are taken in prunerPass's order. */
+typedef float Sixteen __attribute__((vector_size(64)));
+enum {Lines=12,Half=16*Lines,Hidden=2*Half,Tucked=Hidden+PD,SwiftScores=Tucked+16};
+static struct {Sixteen out[2][PD][Lines],bias[2][Lines];} swiftOut;static int slotAt[28];
+static void prunerSwift(void){
+ memset(&swiftOut,0,sizeof swiftOut);
+ for(int k=0;k<2;k++)for(int j=0;j<LANDINGS/2;j++){((float*)swiftOut.bias[k])[j]=pruner.out[PD][2*j+k];for(int i=0;i<PD;i++)((float*)swiftOut.out[k][i])[j]=pruner.out[i][2*j+k];}
+ for(int s=0;s<28;s++){int first=s/4*4;while(GRIDS[first]!=GRIDS[s])first++;slotAt[s]=slotOf[first]*10+leftOf[first];}
+}
+static __attribute__((noinline)) void prunerHalf(int k,const float *g,float *z){
+ Sixteen y[Lines];memcpy(y,swiftOut.bias[k],sizeof y);
+ for(int i=0;i<PD;i+=4){
+  const Sixteen *a=swiftOut.out[k][i],*b=swiftOut.out[k][i+1],*c=swiftOut.out[k][i+2],*d=swiftOut.out[k][i+3];
+#pragma GCC unroll 12
+  for(int j=0;j<Lines;j++)y[j]+=(g[i]*a[j]+g[i+1]*b[j])+(g[i+2]*c[j]+g[i+3]*d[j]);
+ }
+ memcpy(z,y,sizeof y);
+}
+static void prunerDrops(const uint32_t *cols,const uint16_t *rows,int linesLeft,float *z){
+ prunerTrunk_hidden(cols,rows,linesLeft,z+Hidden);z[Tucked]=0;prunerHalf(0,z+Hidden,z);
+}
+static void prunerTucks(float *z){if(!z[Tucked]){z[Tucked]=1;prunerHalf(1,z+Hidden,z+Half);}}
+#endif
 // Orders n landings' scores best first and returns how many to keep: at most `keep`, stopping early
 // once their share of the softmax over legal landings reaches `mass`.
 static int prunerKeep(const float *y,int n,int keep,float mass,int *order){

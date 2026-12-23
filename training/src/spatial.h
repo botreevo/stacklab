@@ -207,7 +207,16 @@ static struct {
 } shares[CACHES][THREADS] __attribute__((aligned(64)));
 #define cache caches[cacheAt]
 #define share shares[cacheAt][me]
+#if SWIFT && FAST && !CLOCKED && !BUDGETS && !TOLD && !DIAL && THREADS==1 && D%16==0
+#define SWIFTVALUE 1
+static char clockKnown[CACHES][CAP+1]; // see cached
+#else
+#define SWIFTVALUE 0
+#endif
 static void tabulate(const Net *net,const Table *table){
+#if SWIFTVALUE
+ memset(clockKnown[cacheAt],0,sizeof clockKnown[0]);
+#endif
  for(int i=0;i<THREADS;i++){memset(shares[cacheAt][i].rowKey,0,sizeof share.rowKey);memset(shares[cacheAt][i].colKey,0,sizeof share.colKey);}
  for(int x=0;x<10;x++)for(int p=0;p<Patterns;p++){
   float z[R]={0};mul(H,R,1,table->t[p],(const float*)(net->rows+x*H),z);memcpy(cache.row[x][p],z,sizeof z);
@@ -278,6 +287,27 @@ static const float *colShare(const Board *b,const Net *net,int x){
  memcpy(part,h,sizeof h);share.colKey[x][w]=key;return part;
 #endif
 }
+#if SWIFTVALUE
+// The same sums in the same order, but every share is asked for before the first is needed, and the totals stay in registers.
+static float clockShare[CACHES][CAP+1][D];
+static float cached(const Board *b,const Net *net,Cache *c){
+ if(b->finished)return 0;
+ uint64_t key[28];const float *part[28];uint32_t r[21];const int n=18+Columns;
+ for(int y=0;y<21;y++)r[y]=row(b,y);
+ for(int y=0;y<18;y++){key[y]=1ull<<63|(uint64_t)r[y]<<36|(uint64_t)r[y+1]<<24|r[y+2]<<12|r[y+3];int w=way(key[y]);part[y]=share.rowPart[y][w];key[y]^=share.rowKey[y][w];}
+ for(int x=0;x<Columns;x++){uint64_t k=1ull<<63|(uint64_t)(x<9?b->cols[8-x]:0xfffff)<<40|(uint64_t)b->cols[9-x]<<20|(x?b->cols[10-x]:0xfffff);int w=way(k);part[18+x]=share.colPart[x][w];key[18+x]=k^share.colKey[x][w];}
+ for(int i=0;i<n;i++)for(int j=0;j<D;j+=16)_mm_prefetch((const char*)(part[i]+j),_MM_HINT_T0);
+ for(int i=0;i<n;i++)if(key[i]){if(i<18)rowShare(b,net,i);else colShare(b,net,i-18);}
+ float *clock=clockShare[cacheAt][b->horizon];
+ if(!clockKnown[cacheAt][b->horizon]){clockKnown[cacheAt][b->horizon]=1;memset(clock,0,sizeof clockShare[0][0]);mul(INPUTS,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),clock);}
+ float h[D];__m512 a[D/16];for(int j=0;j<D/16;j++)a[j]=_mm512_loadu_ps(clock+16*j);
+ for(int i=0;i<n;i++)
+#pragma GCC unroll 8
+  for(int j=0;j<D/16;j++)a[j]=_mm512_add_ps(a[j],_mm512_loadu_ps(part[i]+16*j));
+ for(int j=0;j<D/16;j++)_mm512_storeu_ps(h+16*j,a[j]);
+ return finish(net,h,c);
+}
+#else
 static float cached(const Board *b,const Net *net,Cache *c){
  if(b->finished)return 0;
  float h[D]={0};mul(INPUTS,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),h);
@@ -294,6 +324,7 @@ static float cached(const Board *b,const Net *net,Cache *c){
   for(int j=0;j<D;j++)h[j]+=t[j];}
  return finish(net,h,c);
 }
+#endif
 #endif
 // Gradients below the outputs. dh is the loss's gradient for c->sum, and is left as that for the hidden layer's input.
 static void backSum(Cache *c,float *dh,Net *g,Table *dt,const Board *b){

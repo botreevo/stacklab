@@ -143,8 +143,22 @@ static Board after(const Board *src, int grid, int row, int col) {
 #define PERTHREAD
 #endif
 static PERTHREAD int placedOneAction; // landings from the last call reachable by a drop plus at most one action
+#ifndef SWIFT // SWIFT=1: the same play, faster, with AVX-512: landings.h.
+#define SWIFT 0
+#endif
+#if SWIFT
+#if CENTRED || TEN
+#error "SWIFT is written for the ordinary game"
+#endif
+#include "landings.h"
+#endif
 // Share placement order between policy logits and materialized afterstates.
 static int placements(const Board *b, int piece, int *pg, int *pr, int *pc, int *h) {
+#if SWIFT
+  Skyline s; skylineOf(b, &s);
+  for (int j = 0; j < 10; j++) h[j] = bitLength(b->cols[j]);
+  return placementsFrom(&s, piece, pg, pr, pc);
+#endif
   int rest[2 * 200], nr = 0;
   for (int j = 0; j < 10; j++) {
     uint32_t v = b->cols[j];
@@ -221,7 +235,11 @@ static int placements(const Board *b, int piece, int *pg, int *pr, int *pc, int 
 static int choices(const Board *b, int piece, Board *out) {
   int pg[MAXC], pr[MAXC], pc[MAXC], h[10];
   int n = placements(b, piece, pg, pr, pc, h);
+#if SWIFT
+  for (int k = 0; k < n; k++) afterSwift(b, pg[k], pr[k], pc[k], out + k);
+#else
   for (int k = 0; k < n; k++) out[k] = after(b, pg[k], pr[k], pc[k]);
+#endif
 #if NES
   for (int k = 0; k < n; k++) out[k].last = piece + 1;
 #endif

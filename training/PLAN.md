@@ -1417,3 +1417,5 @@ How much would a faster player gain, and can we have one? [Playing close calls o
 4. **If it's really faster,** the time goes back into search: the price that takes the present player's time a move, set on block 60, then blocks 4–15 (3,072 races) against its ordinary races there, luck out. It passes at two standard errors. A record attempt needs the coordinator's yes.
 
 The code goes into the shared evaluation files behind a build switch, off by default, and the default build must play exactly as before.
+
+**Done, stopped after step 1.** Twice the time gains 0.019 ± 0.020 Tetrises, under 0.05 ([results](RESULTS.md#more-time-for-the-record-player-nothing-to-gain)). Steps 2 and 3 had been started while those races ran, so there's also [a build that plays the same in 24% less time](RESULTS.md#the-same-play-in-a-quarter-less-time).

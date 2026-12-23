@@ -9,6 +9,7 @@
                                                 RIVAL_NES=1 lets it play for points by the NES rule.
                                                 SEARCH_MINE=5,3 looks two ahead for this side,
                                                 SEARCH_MINE=adaptive up to three at MINE_PRICE
+                                                MINE_ADAPT and MINE_PRUNER give it its own table and pruner
                                                 BIAS=1 also takes POINTS' average miss on RECORDS into account
    goal solo POINTS RECORDS - TOTAL STARTS FIRST N        the rival's games alone
    goal compare POINTS RECORDS NET TOTAL POSITIONS N      the landing on one board when ahead and when behind
@@ -308,7 +309,7 @@ int main(int argc,char **argv){
  if(getenv("SEARCH_RIVAL")){(getenv("RIVAL_NES")?nesOpen:rivalOpen)(getenv("SEARCH_RIVAL"));rivals=searching=1;}
  nes=getenv("RIVAL_NES")!=0;
  if(!strcmp(argv[1],"solo")){assert(rivals&&argc==9);solo(argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
- if(getenv("SEARCH_MINE")){if(!strcmp(getenv("SEARCH_MINE"),"adaptive"))wide=-1;else sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);if(getenv("MINE_PRICE"))setenv("PRICE",getenv("MINE_PRICE"),1);mineOpen(argv[2]);mineMiss(spread,bias);if(trained>0||getenv("JUDGE"))mineJudge(judge);}
+ if(getenv("SEARCH_MINE")){if(!strcmp(getenv("SEARCH_MINE"),"adaptive"))wide=-1;else sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);char *own[][2]={{"MINE_PRICE","PRICE"},{"MINE_ADAPT","ADAPT"},{"MINE_PRUNER","PRUNER_NET"}};for(int i=0;i<3;i++)if(getenv(own[i][0]))setenv(own[i][1],getenv(own[i][0]),1);mineOpen(argv[2]);mineMiss(spread,bias);if(trained>0||getenv("JUDGE"))mineJudge(judge);}
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}
  assert(!strcmp(argv[1],"reach"));printf("game,need,tetrises,topped\n");

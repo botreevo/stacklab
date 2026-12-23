@@ -415,3 +415,13 @@ The yardstick is a forecast fitted to that player's own games. Test players, non
 
 **3. When to suggest a new game.** One player, the strong network slipping 10%, with a forecast of its own. For a target of n or more, r is the best rate of hits per piece played, and the best rule goes on only while the chance is above r times the pieces still expected under that rule. It's found by going backwards over many saved games, then checked on others, against: never quitting; quitting when chance / starting chance < pieces left / 100; and quitting when the chance < r' x pieces left, with the best r'. A hit ends the game. Targets: reached about 1 game in 100, 1 in 7 and 1 in 2. The measure is hits per 1,000 pieces, as a share of the best rule's.
 
+
+## Does aiming to win still gain with the newest best player's search? (fixed 23 December, before any game)
+
+[Aiming to win gained 2 to 3 points of win share](RESULTS.md#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) with the older pruner and search table. The newest best player at 340 pieces is the same network with a pruner and table fitted to it, at price .0002. Does the gain survive that better search?
+
+- **Both versions:** `tetris-only-1-24000-avg3000.bin` with its own pruner and table, up to three ahead. One aims for Tetrises at .0002. The other aims to win with `models/win/goal-tetris-65.bin`, unchanged.
+- **Price of the second:** the one that takes the same time per move, interpolated from .0015, .002 and .003 on 300 uneven and 300 empty development starts. Only times are looked at, so nothing is chosen by results.
+- **Rival:** the best player before it (`five-pair-1-24000-avg3000`, price .00115, NES score), as before. From empty boards the rival must be a different network.
+- **Starts, all new:** 2,000 uneven from both sides (seed 31, from games 3992000000 on) and 4,000 empty (games 3967000000 on). Played once.
+- **Measure:** the gain in win share with luck out, paired by start, on each kind of start separately. The plain gain is reported beside it. It holds if both are over two standard errors.

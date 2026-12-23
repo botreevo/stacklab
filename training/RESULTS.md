@@ -233,6 +233,32 @@ Either network alone is about 1 to 1.5 points weaker than the average of the two
 
 S must go by pieces left, not lines left. By lines, a player who is behind hoards lines to keep its S wide.
 
+**Against a player with search, C still helps, but the search is worth far more.** 1,600 games from empty boards against `onephase-2469936583-27800-avg1000.bin` with its full search, about three pieces ahead. The player here has no search:
+
+| player, no search | win share | gain, paired |
+|---|---:|---:|
+| student, playing for points | 21.4 ± 1.0% | |
+| student, C = 0 | 22.7 ± 1.0% | +1.3 ± 0.5 |
+| student, C trained | 26.2 ± 1.1% | +4.8 ± 1.3 |
+
+**Searching while aiming to win beats the same search aiming for points**, even with C = 0. That rival's own network, looking two ahead (the best 5 landings, then the best 3 replies), 1,200 games against the full player: 53.0 ± 1.4% aiming to win and 48.6 ± 1.4% for points, paired +4.3 ± 1.3. It scores 200 fewer points and tops out in 14% of games instead of 8%.
+
+### When Tetrises decide the game
+
+Everything above goes by NES score. Since 23 December the winner is whoever makes more Tetrises, and with equal counts whoever made their last one earlier. "Earlier" is counted in pieces placed. The same piece, or no Tetris on either side, is a draw.
+
+- Counts are equal in 10 to 14% of games between level players, so the tie rule matters. It leaves 4 to 7% of games drawn.
+- The forecast fits again: of 9,499 fresh positions of the 340 record player, 10.8%, 49.7% and 89.1% end below its 10%, 50% and 90% marks. It needed 6,400 games and 1.5 minutes of fitting, starting from the forecast above. The unit is now Tetrises, so there are 34 counts instead of 64 bands.
+
+**With C = 0, aiming to win is no longer shown to help.** Player: a network that plays only for Tetrises, stopped early (6,000 of 24,000 updates). Development starts from empty boards:
+
+| player | rival | games | aiming for Tetrises | aiming to win | gain, paired |
+|---|---|---:|---:|---:|---:|
+| no search | another such network, no search | 4,000 | 50.0 ± 0.8% | 50.1 ± 0.8% | +0.1 ± 0.3 |
+| two ahead (5, then 3) | 340 record player, full search | 1,200 | 51.3 ± 1.4% | 52.3 ± 1.4% | +1.0 ± 1.1 |
+
+Measuring S on the player's own games instead of the rival's makes no difference (+1.1 ± 1.2).
+
 ## Playing only to survive
 
 **A small network trained only to survive, for 25 minutes from random weights, lives about 5–6 million pieces.** That is six to eight times as long as BCTS, a strong hand-made player. It isn't yet "safe" by the rule fixed beforehand in [PLAN.md](PLAN.md#endless-games), a lower 95% limit of 10 million.

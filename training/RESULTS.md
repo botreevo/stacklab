@@ -404,6 +404,10 @@ Measuring S on the player's own games instead of the rival's makes no difference
 - **Not tested:** the newest best player, which has a pruner and table fitted to this network. Whether C still gains on top of that search is the next question.
 - [Every game](results/win/playing-to-win-fresh.csv.gz). Weights: `models/win/goal-tetris-65.bin` (rate .0005), rival's forecast `forecast-130-tetris-record.bin`.
 
+**It still places pieces differently ahead and behind.** The same 3,000 boards from the rival's games were given a lead that makes the forecast 85% sure of winning, then the same deficit. Without search, the piece goes elsewhere on 350 (11.7%). Among those it clears one to three lines only when ahead on 65 and only when behind on 24, and the stack is 0.2 ± 0.1 rows higher when behind. The picture shows the first six in file order where only one of the two clears one to three lines. [Every board](results/win/ahead-behind-tetrises.csv.gz).
+
+![Six boards, ahead and behind in Tetrises](results/win/ahead-behind-tetrises.png)
+
 **Taking the luck out.** With `LUCK=1` a game adds up how lucky each piece was: the chance to win after both sides place it, less the average of that chance over all seven pieces. It averages to nothing, changes no moves, and is worth about twice as many games for about 10% more time. In the uneven games above, the player aiming to win had bad luck, −1.6 ± 0.7, which is why the plain gain is smaller. Over four sets of games its luck was −1.6, +0.1, +1.2 and −1.3, so that is chance.
 
 **What didn't gain at equal time.** Development starts, against the same baseline, luck out. The winner was the best of these, which is why it needed fresh starts:

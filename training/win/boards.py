@@ -51,5 +51,5 @@ for r, pair, t in zip(show, axes, tall):
                 c = colour if (i, j) in new else stack if b[i][j] else None
                 ax.add_patch(Rectangle((j + .04, 19 - i + .04), .92, .92, fc=c or 'white', ec=grid if not c else 'none', lw=.8))
         ax.set(xlim=(-.1, 10.1), ylim=(-.4, t + 2.6), aspect='equal', anchor='S'); ax.axis('off')
-        ax.text(5, t + 1.15, f"{int(r['lead']):,} {k}" + (f" · clears {n}" if n else ''), ha='center', va='bottom', fontsize=13, color=ink, weight='bold'); ax.text(5, t + .25, f"{r['lines']} lines left · {100*float(r['chance_'+k]):.0f}% to win", ha='center', va='bottom', fontsize=10.5, color=soft)
+        ax.text(5, t + 1.15, f"{r['lead']} Tetris{'es' if r['lead'] != '1' else ''} {k}" + (f" · clears {n}" if n else ''), ha='center', va='bottom', fontsize=13, color=ink, weight='bold'); ax.text(5, t + .25, f"{r['lines']} lines left · {100*float(r['chance_'+k]):.0f}% to win", ha='center', va='bottom', fontsize=10.5, color=soft)
 fig.savefig(sys.argv[2], dpi=110)

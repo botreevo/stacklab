@@ -287,6 +287,8 @@ These games were used for nothing else. The players had the same deals, starting
 
 ## Playing to win, 130 lines
 
+**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** [The test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) was fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
+
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
 
 ### A forecast of the points still to come
@@ -384,8 +386,38 @@ Measuring S on the player's own games instead of the rival's makes no difference
 | 3 to 4 times | 1,200 empty | 54.9 ± 1.4% | | +0.9 ± 1.6 |
 | no search, against the second such network | 4,000 empty | 51.0 ± 0.8% | +0.3 ± 0.4 | +2.7 ± 0.9 |
 
-- **C helps without search, and its cost eats the gain with search.** At equal time it leaves room for much less looking ahead (price .01 instead of .00115).
+- **C helps without search, but with search these first C networks cost as much as they gained.** At equal time two of them leave room for much less looking ahead (price .01 instead of .00115). One network trained for longer [did gain](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts).
 - Aiming for Tetrises, this player tops out in 22% of games and the record player in 6%, yet it's no worse at winning.
+
+### Aiming to win, at equal time: confirmed on fresh starts
+
+**One C network trained for 9,000 updates wins more games than the same search aiming for Tetrises, in the same time.** The version, the starts and the measure were fixed before any of these games, and they were played once. The rival is the best player until 23 December (`five-pair-1-24000-avg3000`, price .00115, up to three ahead, playing for NES score). Both versions of the player use `tetris-only-1-24000-avg3000`:
+
+| fresh starts | aiming for Tetrises, price .00115 | aiming to win, price .005 | gain, luck out (fixed as the measure) | gain, plain |
+|---|---:|---:|---:|---:|
+| 2,000 uneven, from both sides | 51.4 ± 0.5% | 53.3 ± 0.5% | **+3.4 ± 0.5** | +2.0 ± 0.6 |
+| 4,000 empty | 53.8 ± 0.8% | 55.9 ± 0.8% | **+2.3 ± 0.6** | +2.1 ± 0.9 |
+
+- **Time per move:** 2.50 ms against 2.53 on uneven starts and 1.84 against 1.90 on empty ones.
+- **It wins more with fewer Tetrises:** 23.86 a game from empty against 24.46, and it tops out in 32% of games, not 23%. The rival makes 24.29 and tops out in 6%.
+- **Most of the gain is when behind or close.** With luck out it's +4.0 ± 0.8 two or more Tetrises behind, +4.0 ± 0.8 within one, and +1.5 ± 0.9 two or more ahead.
+- **Not tested:** the newest best player, which has a pruner and table fitted to this network. Whether C still gains on top of that search is the next question.
+- [Every game](results/win/playing-to-win-fresh.csv.gz). Weights: `models/win/goal-tetris-65.bin` (rate .0005), rival's forecast `forecast-130-tetris-record.bin`.
+
+**It still places pieces differently ahead and behind.** The same 3,000 boards from the rival's games were given a lead that makes the forecast 85% sure of winning, then the same deficit. Without search, the piece goes elsewhere on 350 (11.7%). Among those it clears one to three lines only when ahead on 65 and only when behind on 24, and the stack is 0.2 ± 0.1 rows higher when behind. The picture shows the first six in file order where only one of the two clears one to three lines. [Every board](results/win/ahead-behind-tetrises.csv.gz).
+
+![Six boards, ahead and behind in Tetrises](results/win/ahead-behind-tetrises.png)
+
+**Taking the luck out.** With `LUCK=1` a game adds up how lucky each piece was: the chance to win after both sides place it, less the average of that chance over all seven pieces. It averages to nothing, changes no moves, and is worth about twice as many games for about 10% more time. In the uneven games above, the player aiming to win had bad luck, −1.6 ± 0.7, which is why the plain gain is smaller. Over four sets of games its luck was −1.6, +0.1, +1.2 and −1.3, so that is chance.
+
+**What didn't gain at equal time.** Development starts, against the same baseline, luck out. The winner was the best of these, which is why it needed fresh starts:
+
+| version | price | 1,000 uneven | 1,200 empty |
+|---|---:|---:|---:|
+| one C, 9,000 updates | .005 | +1.2 ± 0.7 | +3.8 ± 1.1 |
+| two C averaged, 9,000 updates | .01 | +0.4 ± 0.6 | +2.6 ± 1.1 |
+| C = 0 | .0022 | −0.1 ± 0.5 | +0.9 ± 0.9 |
+| C only for the player's own landing, not in the look ahead (`AT_ROOT=1`) | .0018 | +0.3 ± 0.7 | +1.0 ± 1.1 |
 
 ## Playing only to survive
 

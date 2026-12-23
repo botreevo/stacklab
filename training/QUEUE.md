@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | **Item 33, step 1 of the forecast** ([PLAN.md](PLAN.md), point 11): errors counted evenly beat the ordinary player at goals 5 to 9. Teaching the network ten; then honest chances and the final test. If ten fails, two networks | Step 2, the network weakened by skill | about 15:30 |
 | Turbo13 | **With Turbo12 on step 1:** the winning recipe trained on to 48,000 updates, and another from scratch. Step 2's trainer is built and tested | Step 2's training, 7 to 9 hours once step 1 is finished; then a player's level and the predictions | about 13:45 |
 | Turbo14 | Whether the endless gain is the well or the size: the larger network with a middle well passed its checkpoint, and both dials are training | The rest of the small network's billion pieces | about 15:00 |
-| Turbo15 | Strength against size with the simple recipe, from about 1,000 to 90,000 weights, beside the best known network near each size. The recipe is final for this round: no residual layer, survival output, column half or starting scale of its own | More updates for sizes still climbing | first round about 20:00 |
+| Turbo15 | Strength against size with the simple recipe: 1,001, 4,245, 13,601, 32,809 and 92,497 weights from random weights, to 52,800 updates, without search and at 40 µs and 1 ms | What the simple recipe gives up against the best network of each size | first round 20:00, the largest size about 23:30 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

@@ -12,6 +12,8 @@
 // and the board after it, each 20 rows of 3 hex digits from the top, bit 9-x for column x. With PLAYOUTS 0 it writes only those.
 // DEEP=file,PRICE,MASS also asks the player's search at that price, pruning to MASS, for its choice at each position. It joins the
 // landings if it isn't one already, and the file gets position,race,left,candidate (0: the same as the player's).
+// DIFFER=1, with DEEP, takes only positions where that search chooses another landing, which then takes the last rival's place if there are four.
+// The rest are passed over: the race goes on, and STEP later another is looked at.
 // THIN=3 plays on only one in three of the positions that have fewer than two holes and where no landing compared makes a new one.
 // Those hold little of what better choices would win (RESULTS.md, "Where the rest of the headroom is"). The others print nothing.
 #define main race_main
@@ -41,7 +43,7 @@ int main(int argc,char **argv){
  adaptiveSetup();__typeof__(fitted) cheap=fitted;float cheapPrice=price;
  uint32_t seed=atoi(argv[1]);int want=atoi(argv[2]),playouts=atoi(argv[3]),within=getenv("WITHIN")?atoi(getenv("WITHIN")):RACE_H;int from=getenv("LAST")?RACE_H-atoi(getenv("LAST")):0,step=getenv("STEP")?atoi(getenv("STEP")):34;float gap=getenv("GAP")?atof(getenv("GAP")):INFINITY;
  FILE *boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"w"):0;
- FILE *deep=0;float deepPrice=0,deepMass=0,mass=massReplies;
+ int differ=getenv("DIFFER")&&atoi(getenv("DIFFER"));FILE *deep=0;float deepPrice=0,deepMass=0,mass=massReplies;
  if(getenv("DEEP")){char path[400];assert(sscanf(getenv("DEEP"),"%399[^,],%f,%f",path,&deepPrice,&deepMass)==3);deep=fopen(path,"w");assert(deep);}
  Pieces g={(uint32_t)mix64(seed+0x4ead400dull)};
  for(int position=0,race=0;position<want;race++){
@@ -57,7 +59,8 @@ int main(int argc,char **argv){
     if(deep){
      price=deepPrice;massReplies=deepMass;forget();Board d=adaptive(b,piece,h);price=strongPrice;massReplies=mass;forget();int j=0;
      while(j<k&&memcmp(c[j].rows,d.rows,sizeof d.rows))j++;
-     if(j==k){c[k]=d;own[k++]=d.finished?-1e6f:(d.score-b.score)+ahead(d,h-1,1);}
+     if(differ&&!j){b=chosen;continue;}
+     if(j==k){if(differ&&k==Most)j=--k;c[k]=d;own[k++]=d.finished?-1e6f:(d.score-b.score)+ahead(d,h-1,1);}
      fprintf(deep,"%d,%d,%d,%d\n",position,race,h,j);fflush(deep);
     }
     int hi=maxHeight(&b),holes=holesIn(&b),risky=holes>1;for(int i=0;i<k;i++)risky|=holesIn(c+i)>holes;

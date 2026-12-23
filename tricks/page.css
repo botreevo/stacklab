@@ -39,17 +39,18 @@
 .up{justify-self:center;background:#fec665;color:#242d33;font:italic 700 24px/1 RallyDisplay,sans-serif;text-transform:uppercase;padding:6px 16px;border-radius:999px;box-shadow:0 3px #b8791b;animation:raise .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes raise{from{transform:translateY(60px) scale(.4);opacity:0}}
 .end.higher{border-color:#f1ac39;box-shadow:0 0 0 3px #fec665,0 0 44px 8px #f1ac39}
-.end.higher .pips i.on{animation:light .35s backwards}
-.end.higher .pips i:nth-child(1){animation-delay:0.38s}
-.end.higher .pips i:nth-child(2){animation-delay:0.46s}
-.end.higher .pips i:nth-child(3){animation-delay:0.54s}
-.end.higher .pips i:nth-child(4){animation-delay:0.62s}
-.end.higher .pips i:nth-child(5){animation-delay:0.70s}
-.end.higher .pips i:nth-child(6){animation-delay:0.78s}
-.end.higher .pips i:nth-child(7){animation-delay:0.86s}
-.end.higher .pips i:nth-child(8){animation-delay:0.94s}
-.end.higher .pips i:nth-child(9){animation-delay:1.02s}
-.end.higher .pips i:nth-child(10){animation-delay:1.10s}
+.end.perfect{border-color:#f1ac39}
+:is(.end.higher,.end.perfect) .pips i.on{animation:light .35s backwards}
+:is(.end.higher,.end.perfect) .pips i:nth-child(1){animation-delay:0.38s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(2){animation-delay:0.46s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(3){animation-delay:0.54s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(4){animation-delay:0.62s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(5){animation-delay:0.70s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(6){animation-delay:0.78s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(7){animation-delay:0.86s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(8){animation-delay:0.94s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(9){animation-delay:1.02s}
+:is(.end.higher,.end.perfect) .pips i:nth-child(10){animation-delay:1.10s}
 @keyframes light{from{transform:scale(0)}60%{transform:scale(1.5)}}
 .end p:empty{display:none}
 .end.wait button{pointer-events:none;opacity:.5}
@@ -106,6 +107,7 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 .stats li i{height:6px;border-radius:3px;background:linear-gradient(var(--muted),var(--muted)) 0/var(--w) 100% no-repeat}
 .stats li span{color:var(--muted)}
 .stats button{min-height:38px;margin-top:5px}
+.ask .card{padding:14px;gap:6px}
 @media(max-height:600px){.stats .card{gap:2px}.stats button{min-height:34px}.stats ul{row-gap:2px}}
 @media (orientation:landscape) and (max-height:520px){
  .end{position:fixed;left:auto;right:12px;top:50%;transform:translateY(-50%);width:min(340px,100vw - 62.5svh - 20px);max-height:calc(100svh - 8px);overflow:auto;grid-template-columns:1fr 1fr;gap:5px 8px;padding:9px 12px}

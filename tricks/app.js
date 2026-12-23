@@ -51,7 +51,7 @@ let game,ps=[],centres=[],targets=[],lock=-1,dirty=true,flash=null,armed=0;
 let practice=false,trail=null,ghosts=[],news=''; // practice: these pieces have been played here before. ghosts: where, from this board. news: what a game left by opening this page came to
 let spent=0,since=null,times=[]; // times: when each trick came, in ms on the clock. the clock runs from the first piece placed, while the page can be seen
 const elapsed=()=>spent+(since===null?0:performance.now()-since);
-const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden&&$('stats').hidden)since=performance.now()},rest=()=>{spent=elapsed();since=null};
+const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden&&$('stats').hidden&&$('ask').hidden)since=performance.now()},rest=()=>{spent=elapsed();since=null};
 // The page may be open in more than one tab, and there is one game in hand between them. seen is how this tab last saw it stored: if that has
 // changed, another tab has played on, and this one must follow it before it does anything, and never save over it.
 const stored=()=>JSON.stringify(read().game||null);let seen=null;const overtaken=()=>!demo&&stored()!==seen;
@@ -68,7 +68,7 @@ function catchUp(asked){
 addEventListener('storage',e=>{if(e.key===key||e.key===null)catchUp()});addEventListener('pageshow',()=>catchUp());addEventListener('focus',()=>catchUp());
 const newSeed=()=>{for(;;){const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1e6;if(demo||!playedBefore(seed,variant).length)return seed}};
 function rehearse(seed,known){const games=demo?[]:playedBefore(seed,variant);practice=!!known||games.length>0;trail=practice?Trail.build(games):null}
-function begin(seed,known){rehearse(seed,known);game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings);spent=0;since=null;times=[];flash=null;$('end').hidden=true;ready()}
+function begin(seed,known){rehearse(seed,known);game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings);spent=0;since=null;times=[];flash=null;$('end').hidden=$('ask').hidden=true;ready()}
 function ready(){lock=foreseen=-1;ps=game.over?[]:Rules.placements(game.board,game.piece);
  ghosts=trail?Trail.from(trail,game).flatMap(m=>{const k=ps.findIndex(p=>p.turn===m.turn&&p.row===m.row&&p.col===m.col);return k<0?[]:[{k,tricks:game.tricks+m.more}]}):[];
  centres=ps.map(m=>Aim.centre(Rules.cellsOf(game.piece,m)));targets=Aim.spread(centres);disarm();dirty=true;show()}
@@ -135,7 +135,7 @@ canvas.addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'){if(e.pointerId===finger){[x,y]=at(e);moved=true}return}
  run();const[c,r]=at(e);aim(r+TOP,c)});
 canvas.addEventListener('pointerdown',e=>{
- if(game.over)return;run();
+ if(game.over||performance.now()-answeredAt<DOUBLE)return;run();
  canvas.setPointerCapture(e.pointerId);
  if(e.pointerType!=='touch'){if(e.button===0){mouse=true;const[c,r]=at(e);aim(r+TOP,c)}return}
  // A second finger that lands while the first is still down takes over, so the first one's tap must not be lost.
@@ -185,11 +185,11 @@ function settle(g,v,now,practice,quit){
 const result=()=>({tricks:game.tricks,times,ms:spent});
 function finish(done=demo?{}:settle(game,variant,result(),practice),quit){
  const now=result(),{old,mine,up,same}=done,higher=!!up&&now.tricks>0;
- $('up').hidden=!higher;$('up').textContent=named?'Level up':'New best';$('end').classList.toggle('higher',higher);
+ $('up').hidden=!higher;$('up').textContent=named?'Level up':'New best';$('end').classList.toggle('higher',higher);$('end').classList.toggle('perfect',game.myth&&!!done.practice);
  $('result').textContent=title(game.tricks);
  $('pips').replaceChildren(...Array.from({length:Math.min(100,most(settings))},(_,i)=>{const e=document.createElement('i');e.className=i<game.tricks?'on':'';return e}));
  const what=(named?'level':'best')+withLuck(settings.luck),tricks=many(game.tricks,'trick');
- $('level').textContent=demo?tricks:done.practice?`Practice${mine?`. Your ${what}: ${standing(mine)}`:''}`:higher?old?`${named?tricks+withLuck(settings.luck)+'. ':''}You were at ${standing(old)}.`:named?tricks+withLuck(settings.luck):'':same?`Matched your ${what}: ${standing(mine)}`:`Your ${what}: ${standing(mine)}`;
+ $('level').textContent=demo?tricks:done.practice?`${game.myth?'Still a perfect game, in practice':'Practice'}${mine?`. Your ${what}: ${standing(mine)}`:''}`:higher?old?`${named?tricks+withLuck(settings.luck)+'. ':''}You were at ${standing(old)}.`:named?tricks+withLuck(settings.luck):'':same?`Matched your ${what}: ${standing(mine)}`:`Your ${what}: ${standing(mine)}`;
  const last=b=>timesOf(b).at(-1),took=quit?`Stopped with ${many(settings.pieces-game.placed,'piece')} left, after ${clock(spent)}`:game.topped?`Topped out on piece ${game.placed}, after ${clock(spent)}`:`All ${settings.pieces} pieces in ${clock(spent)}`;
  $('detail').textContent=demo?'This ending was set up for you.':`${named&&!higher?tricks+'. ':''}${took}${game.tricks?`, last trick at ${fine(last(now))}`:''}.${same&&game.tricks?better(now,old)?' Your quickest yet.':` Your quickest: ${fine(last(mine))}.`:''}`;
  const url=new URL(location);url.searchParams.delete('demo');url.searchParams.set('seed',game.seed);
@@ -208,9 +208,19 @@ $('same').onclick=()=>catchUp(true)||again(game.seed,true,true);
 // Copies it where the browser allows, and otherwise shows it to be copied by hand.
 $('link').onclick=async e=>{if(demo)return;e.preventDefault();const url=$('link').href;try{await navigator.clipboard.writeText(url);$('link').textContent='Link copied'}catch{$('link').textContent=url}};
 function disarm(){clearTimeout(armed);armed=0;$('restart').textContent='New game'}
-// A double click must not answer its own question.
-const DOUBLE=500;let armedAt=0;
-$('restart').onclick=()=>{if(catchUp(true)||armed&&performance.now()-armedAt<DOUBLE)return;if(armed||game.over||!game.placed){disarm();if(game.placed&&!game.over&&!demo&&giveUp())return;adopt(wanted);again(newSeed())}else{$('restart').textContent='Sure?';armedAt=performance.now();armed=setTimeout(disarm,2500)}};
+// With no tricks there is nothing to lose, so it goes at once. The first time ever, it says so first. With tricks it asks each time.
+// The second press of a double click must not answer a question, or do anything to a new game: pressedAt is for the button, answeredAt for
+// the board, which is under the first time's answers.
+const DOUBLE=500;let pressedAt=-1e9,answeredAt=-1e9,told=false;
+function fresh(){disarm();if(game.placed&&!game.over&&!demo&&giveUp())return;adopt(wanted);again(newSeed())}
+function warn(open){$('ask').hidden=!open;if(!open){run();return}rest();told=true;write({told});$('askText').textContent=`No tricks yet, so this game won’t affect your ${named?'level':'best'}.`;$('askYes').focus({preventScroll:true})}
+$('restart').onclick=()=>{
+ const now=performance.now();if(now-pressedAt<DOUBLE)return;pressedAt=now;if(catchUp(true))return;
+ if(armed||game.over||!game.placed)fresh();
+ else if(game.tricks){$('restart').textContent='Sure?';armed=setTimeout(disarm,2500)}
+ else if(told||read().told||demo)fresh();else warn(true)};
+$('askYes').onclick=()=>{answeredAt=pressedAt=performance.now();if(catchUp(true))return;fresh()};
+$('askNo').onclick=()=>{answeredAt=performance.now();warn(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){rest();save()}else if(!catchUp())run()});
 addEventListener('pagehide',()=>save());
 // ---------------------------------------------------------------- drawing
@@ -280,7 +290,7 @@ function stats(open){
  ROWS7.forEach((e,p)=>{const[,bar,n,share]=e.children,x=life.types[p];bar.style.setProperty('--w',100*x/most+'%');n.textContent=many(x,'').split(' ')[0];share.textContent=life.all?(100*x/life.all).toFixed(1)+'%':''});
  $('statsClose').focus({preventScroll:true})}
 $('say').onclick=$('lifetime').onclick=()=>stats(true);$('statsClose').onclick=()=>stats(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden)stats(false)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('stats').hidden)stats(false);if(!$('ask').hidden)warn(false)});
 // ---------------------------------------------------------------- a myth
 let rain=0;
 function myth(){

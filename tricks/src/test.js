@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record|tabs|damaged|page]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record|tabs|damaged|page|quit]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
 let standIn=false; // whether luck is worked out by src/luck-stand-in.js
@@ -132,7 +132,7 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
     if(n===30){await p.reload();assert.deepEqual(await ghosts(),g)}
     if(n===12){assert.notEqual(await p.evaluate(()=>hovered()),g[0][0],'the aim stays where it was');await shot(p,'practice-apart')}
     if(n<16||n>96){const k=await dragTo(p,f,await point(g[0][0]));if(k!==g[0][0]){await put(p,g[0][0]);continue}await near(p);if(n===12)await shot(p,'practice-on');await tap(p,f)}else await put(p,g[0][0])}
-   assert.deepEqual(await p.evaluate(()=>[game.pieces.join(),game.moves.join()]),first,'the same game');assert(await p.isHidden('#myth'));assert(await p.isHidden('#up'));assert.equal(await p.textContent('#level'),'Practice. Your level: Myth');assert.deepEqual(await best(p),[10,1]);
+   assert.deepEqual(await p.evaluate(()=>[game.pieces.join(),game.moves.join()]),first,'the same game');assert(await p.isHidden('#myth'));assert(await p.isHidden('#up'));assert.equal(await p.textContent('#level'),'Still a perfect game, in practice. Your level: Myth');assert(await p.evaluate(()=>document.getElementById('end').className.includes('perfect')&&getComputedStyle(document.getElementById('end')).boxShadow===getComputedStyle(document.querySelector('.stats .card')).boxShadow),'marked, without the glow');assert.deepEqual(await best(p),[10,1]);
    assert.deepEqual((await log(p)).map(e=>!!e.practice),[false,true]);await p.waitForTimeout(800);await shot(p,'practice-end');
    // Forks: each new way is remembered, given up or not, and shows from the piece it left at.
    const at=13;for(const forks of[1,2,3]){
@@ -195,7 +195,7 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
     await p.evaluate(()=>{for(const v of[0,1])count(variant,v,Array.from({length:7e4},(_,i)=>i%7));addUp();stats(true)});assert(await p.evaluate(()=>Math.max(...[...document.querySelectorAll('#types canvas,#types b,#statsNote')].map(e=>e.getBoundingClientRect().bottom))<=document.getElementById('statsClose').getBoundingClientRect().top-3),'Close is clear at '+at);assert(await shown(p,'.stats .card'),at);await p.evaluate(()=>stats(false));
     await p.evaluate(()=>{game.tricks=3;times=[1,2,3];giveUp()});await p.waitForTimeout(50);assert(await shown(p,'#end'),'the end card is in sight at '+at);assert.deepEqual(p.errors,[]);await p.context().close()}
    // A double click on New game asks, and doesn't answer.
-   const p=await open({viewport:{width:1280,height:800}});await p.evaluate(()=>{drop();drop()});await p.dblclick('#restart');assert.equal(await p.evaluate(()=>game.placed),2);assert.equal(await p.textContent('#restart'),'Sure?');await p.waitForTimeout(550);await p.click('#restart');assert.equal(await p.evaluate(()=>game.placed),0);
+   const p=await open({viewport:{width:1280,height:800}});await p.evaluate(()=>{drop();drop();game.tricks=1;times=[1]});await p.dblclick('#restart');assert.equal(await p.evaluate(()=>game.placed),2);assert.equal(await p.textContent('#restart'),'Sure?');await p.waitForTimeout(550);await p.click('#restart');assert(await p.isVisible('#end'));await p.waitForTimeout(800);await p.click('#again');assert.equal(await p.evaluate(()=>game.placed),0);
    // An address with a seed that isn't one.
    await p.goto(root+'tricks/?seed=abc');await p.evaluate(()=>{drop();drop()});const seed=await p.evaluate(()=>game.seed);await p.reload();assert.equal(await p.evaluate(()=>game.seed+' '+game.placed),seed+' 2');
    // The clock waits after a reload.
@@ -212,7 +212,7 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true},p=await open(phone,'?seed=347'),log=()=>p.evaluate(()=>kept().map(e=>({seed:e.seed,tricks:e.tricks,placed:e.placed,left:e.left,gone:!!e.abandoned,practice:!!e.practice,moves:e.moves.length/2,cells:e.board&&[...e.board].filter(c=>c==='1').length})));
    const put=k=>p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k),plain=async until=>{while(!await p.evaluate(()=>game.over)&&!await p.evaluate(until))await put((await choose(p)).k)},quit=async()=>{await p.tap('#restart');await p.waitForTimeout(550);await p.tap('#restart')},saved=()=>p.evaluate(()=>read().game);
    // Nothing placed is no game. One piece and no tricks is.
-   await p.tap('#restart');assert.deepEqual(await log(),[]);await plain(()=>game.placed>=1);let seed=await p.evaluate(()=>game.seed);await quit();
+   await p.tap('#restart');assert.deepEqual(await log(),[]);await p.waitForTimeout(550);await plain(()=>game.placed>=1);let seed=await p.evaluate(()=>game.seed);await quit();
    const gone=(seed,placed,tricks,practice=false)=>({seed,tricks,placed,left:100-placed,gone:true,practice,moves:placed,cells:4*placed-40*tricks});assert.deepEqual(await log(),[gone(seed,1,0)]);assert.equal(await p.evaluate(()=>read().best[variant]),undefined,'and no level');
    // Left and come back to: still the same game, kept once it is given up.
    await plain(()=>game.placed>=7);seed=await p.evaluate(()=>game.seed);await p.goto('about:blank');await p.goto(root+'tricks/');assert.equal(await p.evaluate(()=>game.seed+' '+game.placed),seed+' 7');assert.equal((await log()).length,1);await quit();assert.equal((await log()).at(-1).seed,seed);assert((await log()).at(-1).gone);
@@ -282,6 +282,27 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
    const q=await open({viewport:{width:390,height:664},isMobile:true,hasTouch:true});await q.evaluate(()=>{game.piece=6;ready()});await near(q);const a=await q.evaluate(()=>ps[hovered()].turn);await q.tap('#rotate');assert.equal(await q.evaluate(()=>ps[hovered()].turn),(a+1)%4);assert.deepEqual([...p.errors,...q.errors],[])},
   variants:async()=>{const p=await open({viewport:{width:900,height:700}},'?pieces=20&last=off&guarantees=off&seed=3');assert.deepEqual(await p.evaluate(()=>settings),{pieces:20,last:false,longs:false,evens:false,finish:0,luck:0});await shot(p,'variant');
    const first=await p.evaluate(()=>game.piece);await p.goto(root+'tricks/?pieces=20&last=off&guarantees=off&seed=3');assert.equal(await p.evaluate(()=>game.piece),first);
-   await p.goto(root);await shot(p,'index');assert.deepEqual(p.errors,[])}};
+   await p.goto(root);await shot(p,'index');assert.deepEqual(p.errors,[])},
+  // New game with no tricks: at once, but for the first time ever, which says what happens. With tricks it asks every time.
+  quit:async()=>{
+   const names=[...fs.readFileSync(path.join(site,'tricks/app.js'),'utf8').matchAll(/^(?:async )?function (\w+)/gm)].map(m=>m[1]);assert.deepEqual(names.filter((n,i)=>names.indexOf(n)<i),[],'no function takes another one’s name');
+   const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},p=await open(phone,'?seed=347'),state=()=>p.evaluate(()=>[game.seed,game.placed]),log=()=>p.evaluate(()=>kept().map(e=>[e.seed,e.placed,!!e.abandoned])),drops=n=>p.evaluate(n=>{for(let i=0;i<n;i++)drop()},n),wait=()=>p.waitForTimeout(550),text=()=>p.textContent('#restart');
+   // With nothing placed there is nothing to say.
+   await p.tap('#restart');assert(await p.isHidden('#ask'));await wait();const a=(await state())[0];await drops(3);
+   await p.tap('#restart');await p.tap('#restart');assert(await p.isVisible('#ask'),'a double tap does not answer');assert.equal(await text(),'New game');assert.equal(await p.textContent('#askText'),'No tricks yet, so this game won’t affect your level.');assert.deepEqual(await state(),[a,3]);await p.waitForTimeout(100);await shot(p,'quit-first');
+   const spent=await p.evaluate(()=>elapsed());await p.waitForTimeout(200);assert.equal(await p.evaluate(()=>elapsed()),spent,'the clock stands still');
+   // Either answer, tapped twice, does nothing to the board under it.
+   const twice=async id=>{const r=await p.locator(id).boundingBox(),x=r.x+r.width/2,y=r.y+r.height/2;await p.touchscreen.tap(x,y);await p.touchscreen.tap(x,y);await near(p)};
+   await twice('#askNo');assert(await p.isHidden('#ask'));assert.deepEqual(await state(),[a,3]);assert.deepEqual(await log(),[]);await wait();
+   // From then on it goes at once, and a second tap does nothing to the new game.
+   await p.tap('#restart');const b=(await state())[0];assert.notEqual(b,a);assert(await p.isHidden('#ask'));await p.tap('#restart');assert.deepEqual(await state(),[b,0]);assert.deepEqual(await log(),[[a,3,true]]);assert.equal(await p.evaluate(()=>read().best[variant]),undefined);
+   const f=await finger(p);await tap(p,f);await p.reload();await wait();await p.tap('#restart');assert(await p.isHidden('#ask'),'not after a reload either');assert.deepEqual((await log()).at(-1),[b,1,true]);
+   // Tricks are asked about, as ever.
+   await p.goto(root+'tricks/?seed=347');while(!await p.evaluate(()=>game.tricks))await p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},(await choose(p)).k);const s=await state();await p.tap('#restart');await p.tap('#restart');assert.equal(await text(),'Sure?');assert(await p.isHidden('#ask'));assert.deepEqual(await state(),s);await wait();await p.tap('#restart');assert(await p.isVisible('#end'));
+   // Yes the first time, tapped twice. And Escape is no.
+   const q=await open(phone,'?seed=5');await q.evaluate(()=>drop());await q.tap('#restart');const r=await q.locator('#askYes').boundingBox();for(let n=0;n<2;n++)await q.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);await near(q);assert(await q.isHidden('#ask'));assert.deepEqual(await q.evaluate(()=>[game.placed,kept().length,kept()[0].seed]),[0,1,5]);
+   await wait();await tap(q,await finger(q));
+   const k=await open({viewport:{width:844,height:390}},'?seed=5&pieces=20');await k.evaluate(()=>drop());await k.click('#restart');assert.equal(await k.textContent('#askText'),'No tricks yet, so this game won’t affect your best.');const c=await k.locator('.ask .card').boundingBox(),w=await box(k);assert(c.y>=w.y&&c.y+c.height<=w.y+w.height&&c.x>=w.x&&c.x+c.width<=w.x+w.width,JSON.stringify([c,w]));await shot(k,'quit-landscape');await k.keyboard.press('Escape');assert(await k.isHidden('#ask'));assert.equal(await k.evaluate(()=>game.placed),1);
+   assert.deepEqual([...p.errors,...q.errors,...k.errors],[])}};
  for(const k in parts)if(!process.argv[3]||process.argv[3]===k){await parts[k]();console.log(k,'ok')}
  await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});

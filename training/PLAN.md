@@ -1226,6 +1226,8 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 - **It's the recipe, not only the length,** if the short finish makes at least 3.8M. From 2.3M to 3.8M it's level with the dials at equal updates, and the extra length did the rest. Under 2.3M it's worse at equal updates.
 - **Cost:** about 24 core-hours. Starts end about 22:20, the short finish about 23:40 and its score 00:20, the long finish about 04:00 and its score 04:40 UTC.
 
+**The starts (21:54 UTC): seed 61 goes on.** All four make 46 to 51% Tetrises. Columns 1 and 10 together have 94.9% of them for seed 61 (column 10 alone 94.7%), 55.8% for 62, 73.4% for 63 and 32.8% for 64. So three of the four count, and 61 would under either reading of the rule.
+
 ## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
 
 The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.
@@ -1354,7 +1356,7 @@ Played endlessly without search, `models/tetris-s24-36-24-96-high-dial-1.bin` ma
 
 | Rate | Usual: best 3, one ahead, when log risk is above | Times no search | Wider: best 6, one ahead, above | Times no search |
 |---:|---:|---:|---:|---:|
-| 64% | -6 | not timed yet | -6 | not timed yet |
+| 64% | -6 | 1.21 | -6 | 1.40 |
 | 60% | -7 | 1.06 | -8 | 1.57 |
 | 54% | -9 | 1.09 | -9.5 | 1.33 |
 
@@ -1364,6 +1366,16 @@ The levels differ because this network's risk has a floor, about -9 at 60% and -
 - **Direct check, all to the end whatever the estimates say:** the usual search at 64%, 40M pieces, and at 60%, 100M pieces, on fresh streams. An estimate is backed if the deaths seen are within the 95% Poisson range of those it predicts. If not, the direct figure is the one to quote.
 - **One curve?** The logarithm of Tetrises a life against the rate, usual search, 115,670 weights only: this dial at 64, 60 and 54%, the other dial at 40 and 35%, mean of its two seeds. It's called one curve if a straight line through the five misses none by more than 1.3 times. If it bends, the bend is described and no line is quoted. The 27% players are half the size, so they're shown beside it, not fitted.
 - One training seed of this dial, so nothing here says how much training runs differ.
+
+**Added at 22:00 UTC, with only the three usual estimates read:** Turbo5 found that at 40%, searching more boards beats searching more landings at the same time. So each rate also gets best 3 with a lower level, at about the wider search's time: above -8.15 at 60%, -9.75 at 54% and -6.25 at 64%. Same estimates, same seed. Timed on two streams of 200,000 pieces, in µs a piece:
+
+| Rate | No search | Best 6 (level) | Best 3, lower levels |
+|---:|---:|---:|---|
+| 64% | 65 | 92 (-6) | 85 (-6.2), 96 (-6.3), 578 (-6.6) |
+| 60% | 68 | 108 (-8) | 91 (-8.1), 117 (-8.2), 129 (-8.3), 1,209 (-8.5) |
+| 54% | 65 | 89 (-9.5) | 81 (-9.6), 85 (-9.75), 107 (-9.85) |
+
+There's little room to go lower: once the level reaches the floor, nearly every board is searched. The time then rises more than tenfold.
 
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; not approved, nothing started)
 
@@ -1469,4 +1481,14 @@ How much would a faster player gain, and can we have one? [Playing close calls o
 
 The code goes into the shared evaluation files behind a build switch, off by default, and the default build must play exactly as before.
 
-**Done, stopped after step 1.** Twice the time gains 0.019 ± 0.020 Tetrises, under 0.05 ([results](RESULTS.md#more-time-for-the-record-player-nothing-to-gain)). Steps 2 and 3 had been started while those races ran, so there's also [a build that plays the same in 24% less time](RESULTS.md#the-same-play-in-a-quarter-less-time).
+**Done, stopped after step 1.** Twice the time gains 0.019 ± 0.020 Tetrises, under 0.05 ([results](RESULTS.md#more-time-for-the-record-player-nothing-to-gain)). Steps 2 and 3 had been started while those races ran, so there's also [a build that plays the same in a third less time](RESULTS.md#swift-the-same-play-in-a-third-less-time).
+
+## Do 16-bit numbers cost anything? (fixed 23 December, 21:35 UTC, before any scored race or life)
+
+`-DSWIFT=2` keeps the shares of the hidden sums in 16 bits, for the value network and the pruner ([small.h](src/small.h)). The pruner's last two layers use 16-bit weights too. Requested by the coordinator, for cheaper labels and long lives. On stored positions from block 60 values move by 1.3 points (typical size, 13 at worst), 37 of 10,396 choices without search change, and the pruner keeps the same landings in the same order 99.2% of the time.
+
+1. **340 pieces, the same search:** `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` with its usual pruner and table at .00028, blocks 0–31, 8,192 races, against the same player with `-DSWIFT=1`, luck out ([luck.py](tools/luck.py)). **It passes if it loses no more than 0.02 Tetrises.** The error should be about 0.007.
+2. **Lives at a 40% Tetris rate:** the 115,670-weight dials, `models/tetris-s24-36-24-96-dial-1.bin` and `-2`, each at the price its table gives for 40%, with the usual search (best 3, one ahead, above -10). Replay estimates by [raredeaths.py](tools/raredeaths.py), 1M pieces of play, replay seeds 61 to 64, `-DSWIFT=2` against `-DSWIFT=1` on the same seeds. **It passes if the eight ratios of Tetrises a life average, on a log scale, within two errors of 1.** The error should be about 6%, so a loss under about 12% could go unseen.
+
+Whatever fails stays off for that use, and the note on how to switch it on will say so. No block above 31 is used.
+

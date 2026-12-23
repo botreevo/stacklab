@@ -3,11 +3,10 @@
 #include <immintrin.h>
 enum {Whole=0xffffff};
 typedef struct {uint32_t cols[22] __attribute__((aligned(64))),spots[22];} Skyline; // three columns of wall or nothing on each side
-static int cellDown[28][4],cellRight[28][4],swiftReady;
+
 static PERTHREAD unsigned char placedSlot[MAXC],placedTuck[MAXC]; // of the last placements: which of the 28 shapes, and 1 if it lies under a column's top, as pruner.h asks
-static void swiftTables(void){swiftReady=1;for(int s=0;s<28;s++)for(int c=0;c<4;c++){cellDown[s][c]=CELLS[s*8+2*c];cellRight[s][c]=CELLS[s*8+2*c+1];}}
+static void swiftTables(void){for(int s=0;s<28;s++)for(int c=0;c<4;c++){cellDown[s][c]=CELLS[s*8+2*c];cellRight[s][c]=CELLS[s*8+2*c+1];}}
 static inline void skylineOf(const Board *b,Skyline *s){
- if(__builtin_expect(!swiftReady,0))swiftTables();
  for(int j=0;j<22;j++){s->cols[j]=Whole;s->spots[j]=0;}
  for(int j=0;j<10;j++){uint32_t v=b->cols[j];s->cols[j+3]=v;s->spots[j+3]=~v&(v<<1|1)&0xfffff;}
 }

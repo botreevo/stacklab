@@ -54,6 +54,13 @@ static const int LINE_SCORES[5] = {0, 40, 100, 300, 1200};
 #define CENTRED 0
 #endif
 
+#ifndef SWIFT // SWIFT=1: the same play, faster, with AVX-512: landings.h.
+#define SWIFT 0
+#endif
+#if SWIFT
+static int cellDown[28][4], cellRight[28][4]; // for landings.h
+static void swiftTables(void);
+#endif
 static void initTables(void) {
   for (int s = 0; s < 28; s++) {
     int g = GRIDS[s], n = 0;
@@ -63,6 +70,9 @@ static void initTables(void) {
     FIRST[s] = s - base;
     for (int r = 0; r < 4; r++) if (GRIDS[base + r] == g) { FIRST[s] = r; break; }
   }
+#if SWIFT
+  swiftTables();
+#endif
 }
 
 typedef struct {
@@ -143,9 +153,6 @@ static Board after(const Board *src, int grid, int row, int col) {
 #define PERTHREAD
 #endif
 static PERTHREAD int placedOneAction; // landings from the last call reachable by a drop plus at most one action
-#ifndef SWIFT // SWIFT=1: the same play, faster, with AVX-512: landings.h.
-#define SWIFT 0
-#endif
 #if SWIFT
 #if CENTRED || TEN
 #error "SWIFT is written for the ordinary game"

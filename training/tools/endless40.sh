@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."; T=$PWD; what=$1; mkdir -p "$2"; O=$(cd "$2" && pwd); sh
 H=${H:-24}; R=${R:-36}; C=${C:-24}; D=${D:-96}; first=${START:-4000}; ALL=${ALL:-50000}; B=$O/build
 exec 8>"$O/build.lock"; flock 8
 if [ ! -e "$B/ok" ]; then
- f="-DROWF=$R -DCOLF=$C -DHID=$D -DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DLONG_CYCLE=1"; mk="make -s ARCH=native CAP=1 WIDTH=$H SPATIAL=1 DELTA=2"
+ f="-DROWF=$R -DCOLF=$C -DHID=$D -DSTART=-10 -DFAST=1 -DSWIFT=${SWIFT:-0} -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DLONG_CYCLE=1"; mk="make -s ARCH=native CAP=1 WIDTH=$H SPATIAL=1 DELTA=2"
  $mk CFLAGS="$f" BUILD="$B/one" "$B/one/both" "$B/one/selfprice"; $mk CFLAGS="$f -DCENTRED=2" BUILD="$B/edge" "$B/edge/selfprice"
  $mk CFLAGS="$f -DTHREADS=4 -DEXPECT=1 -fopenmp" BUILD="$B/four" "$B/four/selfprice"; touch "$B/ok"
 fi

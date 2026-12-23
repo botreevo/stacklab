@@ -103,6 +103,9 @@ static void adjust(void){
 static void begin(const char *from){
  const char *model=strrchr(from,':');
  if(model){
+#if TOLD
+  readNet(model+1,&s.net); // from before TOLD's inputs, if need be
+#else
   FILE *f=fopen(model+1,"rb");assert(f);
 #if SPATIAL && INPUTS>16
   // A network from before the clock's inputs: they begin at nothing.
@@ -112,6 +115,7 @@ static void begin(const char *from){
 #endif
   assert(fread(&s.net,sizeof(Net),1,f)==1);
   assert(fgetc(f)==EOF);fclose(f);
+#endif
  }
  if(!strncmp(from,"survivor:",9)){
   float bias=START;

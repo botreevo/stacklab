@@ -4,6 +4,7 @@
 #   tools/ladder.sh DIR SHAPE SEED V:UPDATES [V:UPDATES ...]      V in Tetrises. Resumes: run it again after a restart.
 # SHAPE is bWIDTH (bands of five rows), cHID (14 hand-made totals, src/columns.h) or sWIDTH-ROWF-COLF-HID (rows and columns). In the environment: LOSS=log or mean,
 # RATE (.0015), NES=1 to train on NES Tetris's odds with TOLD=1 to tell the network the last piece (use another DIR for each), and BANK=n with BANK_BOARDS and BANK_SAFE for live.c's bank from the second stage on.
+# FROM=MODEL, a network with both outputs, takes the place of random weights.
 # Each stage leaves DIR/SHAPE-sSEED/V/final-SEED-PRICE.bin. The rate falls over the last quarter of every stage.
 set -e
 here=$(cd "$(dirname "$0")/.." && pwd); mkdir -p "$1"; dir=$(cd "$1" && pwd); shape=$2; seed=$3; shift 3
@@ -17,7 +18,7 @@ esac
 bin=$dir/$shape-${RATE:-.0015}${NES:+-nes$NES-told${TOLD:-0}}; exec 9> "$bin.lock"; flock 9
 [ -x "$bin" ] || { make -s -C "$here" ARCH=native CAP=1 "${make[@]}" CFLAGS="$flags" BUILD="$bin.build" "$bin.build/selfprice"; cp "$bin.build/selfprice" "$bin"; }
 flock -u 9; exec 9>&-
-from=scratch; bank=${BANK:-}; unset BANK
+from=${FROM:+both:$(realpath "${FROM:-.}")}; from=${from:-scratch}; bank=${BANK:-}; unset BANK
 for x; do
  v=${x%:*}; n=${x#*:}; d=$dir/$shape-s$seed/$v; mkdir -p "$d"; cd "$d"
  if ! ls final-* > /dev/null 2>&1; then

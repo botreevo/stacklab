@@ -114,8 +114,10 @@ const Rules=(()=>{
 
  // ---------------------------------------------------------------- a game
  // dealt counts the piece in hand; placed does not.
- function start(seed,s){const g={seed,settings:s,random:mulberry32(seed),order:shuffled(seed),board:new Uint8Array(200),piece:-1,dealt:0,placed:0,longs:0,ts:0,tricks:0,pieces:[],moves:[],over:false,topped:false,myth:false,hope:false};next(g);return g}
- function next(g,known){if(known===undefined)g.piece=deal(g,g.settings,g.random);else{g.random();g.piece=known;g.odds=null}g.dealt++;g.pieces.push(g.piece);g.longs+=g.piece===LONG;g.ts+=g.piece===T;g.hope=hope(g)}
+ // script: pieces to deal again as they were, by number, for as long as luck has a say in them: with luck they depend on the board, so the
+ // same ones can't come from the seed alone once a game goes differently. After the script, and for the last three, the deal goes on as ever.
+ function start(seed,s,script){const g={seed,settings:s,script,random:mulberry32(seed),order:shuffled(seed),board:new Uint8Array(200),piece:-1,dealt:0,placed:0,longs:0,ts:0,tricks:0,pieces:[],moves:[],over:false,topped:false,myth:false,hope:false};next(g);return g}
+ function next(g,known){if(known===undefined&&g.script&&g.dealt<g.script.length&&lucky(g.settings,g.dealt))known=g.script[g.dealt];if(known===undefined)g.piece=deal(g,g.settings,g.random);else{g.random();g.piece=known;g.odds=null}g.dealt++;g.pieces.push(g.piece);g.longs+=g.piece===LONG;g.ts+=g.piece===T;g.hope=hope(g)}
  // known: the piece that comes next, when a kept game is gone through again, which saves working out its odds.
  function place(g,m,known){
   const r=after(g.board,g.piece,m);g.board=r.board;g.placed++;g.moves.push([m.turn,m.row,m.col]);g.tricks+=r.full.length===4;g.topped=r.topped;

@@ -532,6 +532,12 @@ Survivor seed 1 with the search fixed beforehand (3 safest landings, one piece a
 
 A clean billion would take a player that lives some 30 times longer still.
 
+**Searching earlier, and deeper on the worst boards, cut that to 1 death in a billion fresh pieces.** The same network, but its 5 safest landings, one piece ahead when log risk is above -13 and two pieces ahead when it is above -10. The setting was chosen on other pieces, and the billion was fixed before play: streams 1201–1400. That is about a billion pieces per life, but one death leaves the range wide, 179 million to 39 billion. [Data](results/survival-deep-billion.csv).
+
+- **The gain isn't luck.** If both settings died equally often, 30 deaths would split 29 to 1 or worse about once in 17 million tries.
+- **It thinks on 0.8% of moves, and two pieces ahead on 0.02%.** The run took 16.6 µs a piece against 7.8, partly timed on a busy machine, so don't read a cost from that.
+- **Trigger, depth and number of landings all changed together,** so it doesn't say which did it. It's one network, trained to survive, that makes almost no Tetrises. The same setting hasn't been tried on the Tetris players.
+
 ### What kills a survivor
 
 All 14 greedy deaths above, from the 200 boards kept before each ([doom.c](src/doom.c)).

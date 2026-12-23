@@ -31,7 +31,7 @@ Board from=b;Pieces r={(uint32_t)(block*256+race)*1009u+(uint32_t)left};
   (void)features;turnTo(left);float risk;b.horizon=1;bothAt(0,&b,&s.target,&slow,&risk);printf("%d,%d,%d,%d,%.4g\n",block,race,left,maxHeight(&b),exp(risk));
 #else
   b.horizon=CAP;Cache c;network(&b,0,&c);printf("%d,%d,%d,%d,%.6f\n",block,race,left,maxHeight(&b),1-probability(nets,&c));
-  if(features)fwrite(c.h,sizeof(float),D,features);
+  if(features)fwrite(c.sum,sizeof(float),D,features);
 #endif
   }
  }

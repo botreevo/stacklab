@@ -16,7 +16,7 @@
 #include <bits/stdc++.h>
 using namespace std;typedef uint16_t R;typedef uint64_t U;enum {N=100,Top=15,Rows=20};
 struct B{R r[16];bool operator==(const B&o)const{return !memcmp(r,o.r,32);}};
-static U hashOf(const B&b){const U*w=(const U*)b.r;U k=0x243F6A8885A308D3ull;for(int i=0;i<4;i++){k=(k^w[i])*0x9E3779B97F4A7C15ull;k^=k>>31;}return k;}
+static U hashOf(const B&b){U w[4];memcpy(w,b.r,32);U k=0x243F6A8885A308D3ull;for(int i=0;i<4;i++){k=(k^w[i])*0x9E3779B97F4A7C15ull;k^=k>>31;}return k;}
 struct O{int h,w;R m[4];};static vector<O> P[7]; // m[0] is the bottom row, bit 0 the leftmost column
 static void add(int p,vector<string> g){O o{(int)g.size(),(int)g[0].size(),{0}};for(int i=0;i<o.h;i++)for(int j=0;j<o.w;j++)if(g[o.h-1-i][j]=='#')o.m[i]|=1<<j;P[p].push_back(o);}
 static void shapes(){vector<vector<string>> b={{"####"},{"##","##"},{"#..","###"},{"..#","###"},{".##","##."},{"##.",".##"},{"###",".#."}};int turns[]={2,1,4,4,2,2,4};

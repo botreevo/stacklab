@@ -39,7 +39,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
 
-**How long to train depends on whether it will play with search.** Going from 27,800 updates to 51,800 at a fifth of the rate (.0001) added 0.28 ± 0.03 Tetrises a race without search but only [0.03 ± 0.02 with it](#trained-on-for-24000-more-updates). At the full rate, rows only did gain with search from about as many more updates, [0.10 ± 0.01](#reading-the-board-by-rows-only). So a gain seen without search isn't a reason by itself to train on.
+**How long to train depends on whether it will play with search.** Going from 27,800 updates to 51,800 at a fifth of the rate (.0001) added 0.28 ± 0.03 Tetrises a race without search but only [0.03 ± 0.02 with it](#trained-on-for-24000-more-updates). At the full rate, rows only did gain with search from about as many more updates, [0.10 ± 0.01](#rows-only-at-full-length), and [another 0.06 ± 0.01 from twice as many](#where-rows-only-tops-out). So a gain seen without search isn't a reason by itself to train on.
 
 ## Optional: steer the well to the right
 
@@ -338,6 +338,34 @@ Tetris-only 1 makes 24.16 (71.1% of the 34 possible) and tops out in 15.2% of ra
 
 Networks: `models/onephase-tetris-SEED-51800-avg3000.bin`. Every race: [with search and its luck](results/tetris-full/races-on.csv.gz), [without search](results/tetris-full/races-on-no-search.csv.gz).
 
+#### The record's last step, without a teacher
+
+**Fitting a recipe network to games played out from its own positions adds 0.06 ± 0.01 Tetrises a race with search, but doesn't reach the record.** Both networks tried gained. They are still 0.07 ± 0.02 behind Tetris-only 1, the taught network the record was made from, and 0.16 ± 0.02 behind the [record network](RESULTS.md#a-second-record-in-tetrises). By [the rule fixed beforehand](PLAN.md#can-a-network-that-never-had-a-teacher-reach-the-record-by-the-same-last-step-fixed-23-december-1721-utc-before-any-of-its-labels), reaching it meant 0.05 behind or better.
+
+Each network played its own races, played on from about 106,000 of its own positions (6 playouts of 10 pieces a landing), and was fitted to the results through the search. No label came from another network. 340 pieces, blocks 16–31, 4,096 paired races a network, standard search up to three pieces ahead, luck taken out. ± is race luck throughout.
+
+| | Start | After the step | Gain | Less Tetris-only 1 | Less the record network |
+|---|---:|---:|---:|---:|---:|
+| 2501002904 | 24.04 | 24.08 | +0.038 ± 0.018 | −0.086 ± 0.019 | −0.181 ± 0.019 |
+| 1275129357 | 24.03 | 24.11 | +0.084 ± 0.019 | −0.049 ± 0.019 | −0.144 ± 0.020 |
+| **mean of the two** | **24.03 (70.7%)** | **24.10 (70.9%)** | **+0.061 ± 0.013** | **−0.068 ± 0.016** | **−0.163 ± 0.017** |
+| 95% range | | | +0.04 to +0.09 | −0.10 to −0.04 | −0.20 to −0.13 |
+
+On the same races Tetris-only 1 makes 24.16 (71.1% of the 34 possible) and the record network 24.26 (71.3%).
+
+- **Two networks say little about others.** The ranges are for these two. Their gains differ by 0.05, and the first passed its test by a hair, at 2.06 standard errors where the plan asked for more than 2.
+- **The step isn't shown to work less well here.** The record network leads Tetris-only 1, its own start, by 0.095 ± 0.019 on these races, against 0.061 ± 0.013. It had a second kind of label and seven times as many positions.
+- **Most of what's missing was missing before the step.** The two starts are 0.129 ± 0.016 behind Tetris-only 1 here.
+- **Plain differences,** luck left in: +0.10 over the starts, −0.04 against Tetris-only 1, −0.17 against the record network.
+- **Other scores** (after the step, starts, Tetris-only 1, record network): Tetris rate 75.7%, 75.2%, 75.5%, 76.1%. Topped out 15.4%, 14.1%, 14.8%, 19.3%. NES score, % of max: 74.4, 74.2, 74.6, 74.9.
+- **Not quite equal search.** Prices were set to match on block 60. In the races the fitted networks looked at 3% and 5% more boards a move than their starts, and at about 11% more than the record network. That flatters them slightly.
+- **Not the record's own search.** That uses a pruner and table made for Tetris-only 1, so these scores are lower than the record's 24.51, which is also on other blocks.
+- **Development races.** The starts and Tetris-only 1 had played blocks 16–23 before, and Tetris-only 1 was picked over taught seed 1 on 24–31.
+- **What isn't the networks' own:** the shared pruner and the two-ahead table, which only decide which landings are looked at.
+- **Cost:** about 12 core-hours a network from random weights: 4 for the first 27,800 updates, 4 for the next 24,000, 4 for the playouts and a quarter of an hour for the fit.
+
+Networks: `models/playouts/onephase-tetris-SEED-playouts.bin`. [Every race with its luck](results/tetris-full/races-playouts.csv.gz).
+
 #### At full length, without the residual layer and the survival output
 
 **The two parts can go at full length, by the rule, but probably at a small cost.** With search at equal time, RS makes 0.069 ± 0.029 fewer Tetrises a race than the unchanged recipe, and is behind on all four seeds. The [rule](PLAN.md#the-simple-recipe-at-full-length-paid-for-tetrises-fixed-23-december-before-any-race) let them go at −0.10 or better. The 95% range on four seeds is −0.16 to +0.02, so neither no loss nor a loss a little over the limit is ruled out. RS makes 23.88 of the 34 possible (70.2%), unchanged 23.95 (70.4%). Same seeds, races, search and judge as above, luck out, ± on a seed is race luck and on a mean the spread between the four seeds.
@@ -445,6 +473,34 @@ The other side is RS, rows and columns [without the residual layer and the survi
 - All four seeds settled on a side by 2,400 updates and none collapsed.
 
 Networks: `models/rows-SEED-{27800,52800}-avg1000.bin`, for `-DCOLF=0` builds. [Every race with its luck](results/tetris-full/rows-races.csv.gz), [races without search](results/tetris-recipe) as `rows-SEED-UPDATES-races.csv.gz`.
+
+#### Where rows only tops out
+
+**Not by 105,600 updates, by the rule, but each stretch adds less.** With search, twice the updates (105,600 against 52,800) adds 0.062 ± 0.011 Tetrises a race, and all four seeds gain. The [plan](PLAN.md#where-does-rows-only-top-out-fixed-23-december-1450-utc-before-training) called it still climbing at +0.05 or more and over twice the error above zero. It's only just past that line, and the error doesn't rule out a true gain a little below it. Rows only now makes 24.02 of the 34 possible (70.6%).
+
+| Updates | With search | Gain on the row above | Without search | Gain on the row above |
+|---|---:|---:|---:|---:|
+| 27,800 | 23.85 | | 21.26 | |
+| 52,800 | 23.95 | +0.097 ± 0.010 | 21.55 | +0.30 ± 0.03 |
+| 79,200 | 23.99 | +0.040 ± 0.018 | 21.69 | +0.14 ± 0.01 |
+| 105,600 | **24.02** | +0.022 ± 0.008 | **21.79** | +0.10 ± 0.03 |
+
+With search it's 2,048 paired races a network, blocks 0–7, luck out, price .00048. Without, it's 8,192 on blocks 0–31. ± is the spread between the four seeds.
+
+| Seed | 52,800 | 79,200 | 105,600 | 105,600 less 52,800 | Plain | Without search |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 24.00 | 24.05 | 24.07 | +0.07 ± 0.03 | +0.13 ± 0.08 | +0.21 ± 0.05 |
+| 2501002904 | 23.96 | 23.97 | 23.99 | +0.03 ± 0.03 | +0.12 ± 0.08 | +0.26 ± 0.05 |
+| 1275129357 | 23.88 | 23.97 | 23.97 | +0.09 ± 0.03 | +0.14 ± 0.08 | +0.31 ± 0.05 |
+| 642556484 | 23.97 | 23.99 | 24.03 | +0.06 ± 0.03 | +0.00 ± 0.08 | +0.18 ± 0.05 |
+| **mean** | **23.95** | **23.99** | **24.02** | **+0.062 ± 0.011** | **+0.100 ± 0.032** | **+0.24 ± 0.03** |
+
+- **About a quarter of the gain without search shows up with it.** Turbo4's networks [trained on at .0001](#trained-on-for-24000-more-updates), a fifth of this rate, kept about a tenth. Those runs also differ in recipe and averaging, so this doesn't show that the rate is why.
+- **The learning rate was .0005 throughout.** The gains may be shrinking because of that rate. A lower one late on wasn't tried here.
+- **Time a move is about equal, not exactly.** On block 60 the 105,600 set takes 1.03 ± 0.03 times as long as the 52,800 set at the same price ([timing](results/tetris-full/rows-longer-timing.csv)).
+- **NES score:** +0.24 ± 0.09 points of max. **Topping out:** 14.4% of races against 12.9%. **Tetris rate:** 75.2% against 74.9%. No run collapsed.
+
+Every race: [with search](results/tetris-full/rows-longer-races.csv.gz), and `rows-SEED-UPDATES` without, in [results/tetris-recipe](results/tetris-recipe).
 
 ### The starting scale and the staggered clocks: the rule, written before the runs
 

@@ -383,6 +383,7 @@ The [four rows-only networks](RECIPE.md#rows-only-at-full-length) gained 0.097 �
 - **The learning rate stays at .0005 the whole way.** It was constant from the start, with no schedule that ends at 52,800, so a plateau wouldn't be a schedule running out. It could still be this rate's own ceiling: a lower rate late on might go further, and this doesn't test that.
 - **Races with search:** as before, 340 pieces, blocks 0–7, 2,048 a network, once, luck out with taught seed 1 as the judge, the spread between the four seeds as the error, against the same seeds at 52,800. Price .00048 as theirs, if timing on block 60 puts each new set within 5% of their time a move. Otherwise a price is set from timing before any score is seen.
 - **Topped out** means that 105,600 less 52,800 is below +0.05, about half of what the last doubling gave, and that adding twice its error still leaves it below +0.05. **Still climbing** means at least +0.05 and more than twice its error above zero. Anything else is unresolved. The gain without search (blocks 0–31, 8,192 races) and the 79,200 mark are given beside it and decide nothing.
+- **Result, 21:00 UTC: still climbing, only just.** 105,600 less 52,800 is +0.062 ± 0.011, all four ahead. The two halves gave +0.040 ± 0.018 and +0.022 ± 0.008. [Table](RECIPE.md#where-rows-only-tops-out).
 - **The gap to the best player:** one comparison, the four at 105,600 against `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` on the same races. The best player keeps its own settings: price .00028 with Tetris-only 1's pruner and table. The four use the same pruner and table, at one price that takes the same time a move by the clock within 5%, set side by side on block 60 before any score. So only the networks differ. It describes the gap and decides nothing.
 - **Prices, fixed at 19:05 UTC from timing alone, before any search race:**
   - **.00048 for the first comparison.** Over 40 rounds taking turns, the 79,200 set takes 1.02 ± 0.02 times the 52,800 set's time a move and the 105,600 set 1.03 ± 0.03. The first 16 rounds had given 1.11 ± 0.03 for 105,600, so I timed 24 more on other races before deciding.
@@ -699,6 +700,26 @@ If a separate layer of outputs is needed for honest chances, as in step 1, it's 
 
 **Time,** on four cores once step 1 is finished: about 1 hour to build and test, 4 to 6 hours for three runs side by side of 48,000 updates (as many as step 1's two rounds, at .3 to .45 seconds each), and 2 hours of checks. So 7 to 9 hours if the first round passes, and about 6 more if it needs a second, as step 1 did. The unknown is whether 64 sums made for best play can also hold what matters to a weak player. The first hour of training shows that at t = .2 and .4, and a wider network, which step 1 is already testing, is the answer if they can't.
 
+## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
+
+Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.
+
+**The measurement** ([`src/tenheadroom.c`](src/tenheadroom.c)):
+- **The player:** the 18,000-update network with a cheap search: 3 landings looked at one piece further, margin .5, up to 4 replies or .8 of the pruner's odds. That was Turbo6's pick for .1 ms. Its strength at ten hasn't been measured properly.
+- **Boards:** from 10,000 of its games, seeds 11,510,000 on, those with a chance the table doesn't have yet. Drawn within each ten pieces to come, with odds in proportion to the chance the player sees. So a board counts by how much of a ten rests on it.
+- **Landings:** the four best by the network, leaving out those that search puts under .4 of the best. Each is played on by the same player, with the same pieces for all four, to the table's exact chance. That's .2 / (the chance seen) times, at least 64, in two halves.
+- **The luck of the pieces is taken out:** at each piece, what it was worth more than the mean of the seven, as the player sees it. That's 0 on average whatever the player thinks. On 18 trial boards it took out most of the variance.
+- **What perfect choices would add** is the sum, over the moves of a game, of the best landing's true chance less the chosen one's, as a share of all tens. Two estimates: (1) the landing is picked by one half and scored by the other, the claims helping by as much as they do on other boards. It's a little low, since half the playouts don't pick perfectly. (2) From the size of the claims' errors with the playouts' noise taken out (one half times the other), the gain if every error were known.
+- Also: says against happens for each ten pieces to come, and the size of the errors in the gaps between landings.
+
+**What it can't see:** every landing is followed by today's player. If all choices got better, some boards would be worth more than they are now. And a landing outside the four isn't looked at.
+
+**Then:**
+- **It stops there unless perfect choices would add at least 20% more tens,** by the mean of the two estimates, and more than twice its error. At 340 pieces playouts gave about a quarter of what perfect choices would have. A quarter of 20% is 5%, about the least that a test of an hour or two can see.
+- **If it goes on,** labels are made the same way, late boards first, and the network is fitted to the differences between landings and to the level. How many, and the fit's settings, are written here before they're made. The test: deals 11,600,000 on, both networks with the same search at equal time a move, by exact chance, paired.
+
+**Time:** about 2 hours on three cores for the measurement. If it goes on, 4 to 6 more.
+
 ## Goals networks for a phone (plan, 23 December, 18:10 UTC; no training until step 2's design is settled)
 
 Asked by the coordinator. The app needs step 1's player, and step 2's at every skill. How much of both fits in 13,000 or 4,000 weights? Turbo12.
@@ -911,6 +932,8 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **First network, set 18:37 UTC before its races:** 105,674 positions were labelled. It races at .00088. Over 128 races on block 60 its start makes 1,022 network evaluations a move at .00079, and it makes 1,133 at .00079 and 1,005 at .0009.
 - **First result, 19:07 UTC:** a gain of 0.038 ± 0.018 over its own start, 2.06 standard errors, so the second network goes on, only just by the rule.
 - **Second network, set 20:11 UTC before its races:** 107,112 positions. It races at .00088: 1,101 evaluations a move on block 60 against its start's 1,097 at .00079. **The record network** races at .0013: 969 against Tetris-only 1's 973 at .001.
+
+**Done: it doesn't reach the record.** The step works without a teacher: +0.061 ± 0.013 Tetrises a race over the networks' own starts, +0.038 and +0.084. That leaves them 0.068 ± 0.016 behind Tetris-only 1 and 0.163 ± 0.017 behind the record network, luck out ([results](RECIPE.md#the-records-last-step-without-a-teacher)).
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
@@ -1140,6 +1163,20 @@ This selection is part of the recipe. Its cost, all starts together, is in the t
 - **Worse:** under 2.0M, where the middle wells are.
 - One start can't show that the recipe is reliable. A second would be next if it isn't worse.
 - **It gets more updates:** 50,000 against 19,500. So a win would be for the recipe with its length, not for the single stage alone. Core-hours of both are reported.
+
+**Result (20:59 UTC): as good or better.** 6.39M Tetrises a life on seed 47, and 6.20M over three replay seeds, against 2.96M for the edge-well dials: [results](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
+
+### A second start, and the same length as the dials (fixed 23 December, 20:59 UTC, before any of these starts)
+
+Two questions: does the recipe do it again, and is it the recipe or the 50,000 updates?
+
+- **Starts:** seeds 61 to 64, 4,000 updates each, as before. One counts if at least 20% of its lines are Tetrises and **columns 1 and 10 together** have at least half of them. That is the wider reading of the first rule, on purpose, because the narrow one passed only one start in four. The lowest seed that counts goes on. If none does, seeds 65 to 68 with `EDGE=1`, then the largest share, as before.
+- **Two finishes from the same state at 4,000 updates:** *short*, to 19,500, the dials' length, with the rate falling over the last 4,875. *Long*, to 50,000 as before. The short one runs first.
+- **Quarter mark for the long one,** 12,500 updates: only the main well. If it has left columns 1 and 10, that is reported and it still runs on, because one start in this recipe going that way is part of the answer.
+- **Judging:** as before, at a 40% rate with search, on replay seeds 47 and 48 together. The dials make 2.96M there.
+- **The recipe repeats** if the long finish makes at least 4.4M, 1.5 times the dials. From 2.96M to 4.4M it's better than the dials but the first start was a lucky one. Under 2.96M, one start in two did no better than the dials.
+- **It's the recipe, not only the length,** if the short finish makes at least 3.8M. From 2.3M to 3.8M it's level with the dials at equal updates, and the extra length did the rest. Under 2.3M it's worse at equal updates.
+- **Cost:** about 24 core-hours. Starts end about 22:20, the short finish about 23:40 and its score 00:20, the long finish about 04:00 and its score 04:40 UTC.
 
 ## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
 

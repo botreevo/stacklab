@@ -12,10 +12,11 @@
 // the square of what the search's gaps between rivals still miss of the playouts' (10 pieces) is added. Needs PLACES. A landing whose labels all repeat
 // its own values (leaflabels with DEPTH=0) counts as unlabelled: it is taught by its playouts only.
 #include "../src/zen.c"
+#include <sys/mman.h>
 typedef struct {uint16_t rows[20];int16_t left;} Leaf;
 typedef float Label[4];
 static Board board(const Leaf *l){Board b={0};for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(l->rows[i]>>(9-j)&1)flip(&b,i,j);b.horizon=l->left;return b;}
-static void *load(const char *name,size_t size,long *n){FILE *f=fopen(name,"rb");assert(f);fseek(f,0,SEEK_END);*n=ftell(f)/size;rewind(f);void *p=malloc(*n*size);assert(p&&fread(p,size,*n,f)==(size_t)*n);fclose(f);return p;}
+static void *load(const char *name,size_t size,long *n){FILE *f=fopen(name,"rb");assert(f);fseek(f,0,SEEK_END);*n=ftell(f)/size;assert(*n*(long)size==ftell(f));void *p=mmap(0,*n*size,PROT_READ,MAP_SHARED,fileno(f),0);assert(p!=MAP_FAILED);fclose(f);return p;} // shared, so that several fits fit in memory
 static float setting(const char *name,float other){char *v=getenv(name);return v?atof(v):other;}
 enum{MOST=40};
 static int *places(const char *var,long n,float *w,long *groups){ // where each position's landings start; without a file each landing is its own position

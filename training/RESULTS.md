@@ -1784,7 +1784,7 @@ The error on positions, on the validation races and on 3,418 new test positions 
 
 ## Teaching the network the search's own opinion
 
-**It passes its test and leads its races, but by little: 0.041 ± 0.016 Tetrises a race with search, luck out, against 0.074 ± 0.016 from [playouts](#four-times-the-labels).** It also tops out more often. The [rule](PLAN.md) was set beforehand.
+**It passes its test and leads its races, but by little: 0.041 ± 0.016 Tetrises a race with search, luck out, against 0.074 ± 0.016 from [playouts](#four-times-the-labels).** The [rule](PLAN.md) was set beforehand.
 
 The search looks two pieces ahead and then trusts the network. Here the network is taught, on the 49 boards each such look ends on, what the search would say looking three pieces further. It starts from Tetris-only 1 and plays for Tetrises only. No playouts are needed: a landing's 49 boards take about 35 ms of one core to label.
 
@@ -1798,7 +1798,7 @@ The search looks two pieces ahead and then trusts the network. Here the network 
 
 - **The test, once:** the error variance of the search's gaps falls by 15.3 ± 1.9% on `te.txt`, where 15% was asked. The changed choices are worth +0.43 ± 0.18 points a position. That was seed 1 of the same fit. On validation the three seeds give 17.7, 16.8 and 18.0%.
 - **About the same error, about half the Tetrises.** Playouts cut the error by 16% and gained 0.074. So this measure doesn't rank networks finely. The difference between the two gains, about 0.03, isn't clear by itself.
-- **All the networks taught this way top out more,** by 3.8 to 4.0 ± 0.7 points here and 3 to 4 with playouts. That costs few Tetrises, but it takes back most of the NES score. A label three pieces ahead can't see a death ten pieces later, though playouts of ten pieces didn't prevent it either.
+- **They top out more, but almost all of the extra comes on the last piece or the one before,** where it costs nothing: 11.4 and 11.9% of races against 7.9%. Topping out with more than 10 pieces left is as rare as before, 3.8 and 3.3% against 3.5%, and so are the pieces lost, 3.7 and 3.2 a race against 3.2.
 
 **What helped the fit,** on validation positions (1,656), 16 fits with seed 1:
 

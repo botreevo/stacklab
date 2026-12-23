@@ -19,6 +19,13 @@ What the parallel training sessions are working towards, and the rules that keep
 8. **Matching pieces between players (confirmed by Andrew).** For piece number n, all players share one exponential random draw E per piece type, from the match seed, and each gets the piece with the smallest E × x. Each player's own odds stay exact, and with no budgets everyone gets the same pieces. It works for any number of players at any speed. For the app later: the server hands out each draw only when a player reaches that piece, or a modified client could read ahead. Whether to hide an opponent's current piece is undecided.
 9. **The 100-piece game's deal (decided by Andrew, 23 December):** even odds up to the last three pieces, and the last piece is always an I. While ten Tetrises are still possible, types that can't lead to ten are taken out: 3 of them for the third-last piece and 6 for the second-last. Nothing else is guaranteed. This takes luck out of finishing a ten without changing the best way to play for one, and makes it 12.25 times as likely from every board that still can. A ten should stay extremely rare: about 1 game in 116 for our best player is "great".
 10. **Players aim for their best, not their average** (Andrew, 23 December). In that game the goal is to match or beat the most Tetrises you've made. So it needs players that aim for n or more, and an honest live forecast of the final count tuned to the player: queue items 33 and 34.
+11. **How the live forecast is built, in this order** (Andrew, 23 December). Each step is finished before the next leans on it, with no stand-ins or shortcuts.
+    1. **A network that aims for n or more, done properly.** Aiming for n is at least as good as the ordinary player at every n up to 9, close to the separate ten player at 10 (0.043% without search) or with a reason one network can't be, and its stated chances come true from the first piece to the last.
+    2. **That network weakened by skill.** Placements are dealt with odds in proportion to exp(skill x worth), the mirror of luck: even odds at 0, best play at the top, nothing added. It's trained so its chances assume the rest of the game is played at the same skill.
+    3. **A player's level.** The skill at which that player would get their best result, that many times, in that many pieces. Nothing else about their games is used.
+    4. **The predictions:** the chance of each final count, of matching the best and of beating it, and when to start again, all from that network at that skill.
+
+    The forecast in `browser/` was built before this and isn't it. It stays as a stand-in and gets no more work.
     - **Restarting is part of the game** (Andrew): there comes a point where a new game is the correct choice, and players should be encouraged to take it. The measure is **pieces per perfect ten**, or per n or better, with restarts allowed: every piece counts, also in games given up, and lower is better. The chance per game is reported beside it.
 
 ## Goals
@@ -194,8 +201,27 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Main result:** the mean of the two seeds' leads. It's worth a second round, labels from the new network's own play, if that is more than the 0.09 of the first fit. The better seed isn't picked for a record on these races alone.
 - **Expected, written at 07:05 UTC before any of these fits:** a lead of +0.06 to +0.13 Tetrises.
 - **Fixed at 08:54 UTC, before the races:** the error variance falls by 16.0 ± 1.9% and 16.6 ± 2.0% on 3,418 fresh test positions. Both networks (`models/playouts/tetris-only-1-searchfit-440k-{1,2}.bin`) race at price .00026: 947 and 949 network evaluations a move against 961 for Tetris-only 1 at .0002, over 128 races on block 60.
+- **Result:** the mean lead is +0.074 ± 0.016 Tetrises, luck out, both seeds alike. That's in the expected range but under the 0.09 a second round needed ([results](RESULTS.md#four-times-the-labels)).
+
+## Why doesn't less error make more Tetrises? (fixed 23 December, 09:44 UTC, before any of its positions)
+
+Labels from playouts cut the search's error on test positions by 10%, and four times as many by 16%. The races don't follow: +0.090 ± 0.018 Tetrises for the first network, +0.074 ± 0.016 for the second two. Where does it go, and what would pay better?
+
+**What's already known, before anything new is played.** The changed choices on 3,418 test positions are worth 0.57 ± 0.2 points each for the second networks. 42% of moves have a rival, so that's about 80 points a race, 0.07 Tetrises, just what they raced. For the first network it's 0.16 ± 0.22, about 0.02, and it raced 0.09. So the second networks aren't short of what the test says. The odd one is the first network's race, which may have been lucky. Topping out isn't it either: the extra races that top out do so with 0 to 10 pieces to come, and those with more than 40 to come number 79 and 98 against 83.
+
+**The measurement** ([`src/changes.c`](src/changes.c)). What a new network gains over an old one is exactly the sum, over the moves of the new one's own races, of how much better its choice is than the old one's there, if the old one plays on from both. The two agree on about 98% of moves, so only the rest need playing on. That has far less noise than racing them, and says where each point comes from.
+
+- **Three pairs:** the first network against Tetris-only 1; four times the labels, seed 1, against Tetris-only 1; and four times, seed 1, against the first network. The new network's races, 1,500 each, 340 pieces, seed 42001, the same pieces for all. Both choose with the races' search (.0002, or .00026 for four times the labels; up to three ahead). Every move where they differ is played on 16 times from each landing, same pieces, by the old network's cheap search (two ahead, .01) for 30 pieces, luck out. Seeds 42001 to 42099 are mine.
+- **Main numbers:** the gain a race after 10 and after 30 pieces, for each pair, beside the races. Expected error at 30 pieces: about 0.01 Tetrises. If the third pair is at 0.03 or more, less error did mean more Tetrises, and the races hid it. If it's within two errors of 0 and under 0.03, it didn't.
+- **Splits, named now:** pieces to come (over 200, 60 to 200, under 60); [the holes rule](RESULTS.md#where-the-rest-of-the-headroom-is); how far apart the old network's search puts the two landings (under 10 points, 10 to 30, more). Also how many changes are for the worse, with the playouts' noise taken out.
+- **Weak points:** the player that plays on is weaker than the one that raced, and after 30 pieces the old network's value stands for the rest. So a gain that only it can't see is missed.
+- **Result to end with:** one or two changes to the targets, weights or search, with the gain I'd expect from each.
+- **Where it stands (stopped 10:15 UTC, handed to Turbo6):** races 0 to 124 of each pair are done, of 1,500; nothing is decided. They're in the lab store as `turbo13/changes-42001-part.tgz`. Unpack them into DIR/out, then `tools/changes.sh DIR FO NO NF` goes on from there and `python3 tools/changes.py DIR/out RACES OUT.csv` adds up. Races 0 to 49 of the first pair were added up once, only to test the script.
+- **Suggestions from others, untested:** labels may inherit an overrating of boards in trouble (Turbo2 is testing that below). Labels were made only where a rival was within 75 points, on the old network's races, and end in the old network's own value; the pruner and the table of settings are also the old network's (Turbo3).
 
 ## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
+
+**Changed at 09:42 UTC, before any fit:** the races gave a lead of 0.074 Tetrises, under the 0.09 a second round needed, so no more labels will be made whatever this says. The coordinator keeps it as information, and Turbo2 makes the four fits as well.
 
 [Labels from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) made by Tetris-only 1 taught it to search better. Do labels made by the improved network, on positions it reaches itself, teach more than the same number of further labels from Tetris-only 1? This decides which kind to make next. Turbo2 makes the labels and the test, Turbo3 the fits.
 
@@ -216,6 +242,28 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **If neither kind lowers N1's error by two standard errors,** neither is worth making more of, and the coordinator decides.
 - **An unclear result isn't "no difference".** The error on the difference should be about ±1 point, and 200 chunks add only a fifth to the 1,040 N1 has seen, so a true lead under about 2 points will probably come out unclear.
 - This measures error, not Tetrises. A better network still has to win its races.
+
+## Does the best player misjudge boards in trouble? (fixed 23 December, 09:55 UTC, before any run but a 24-race test of the program)
+
+Races that top out with 20 or more pieces left cost the improved players up to about 0.22 Tetrises a race, 0.15 of it from the 1.2% that die with 100 or more left. For networks trained by NES score it's about 0.13 in all. (Each lost piece is charged at the player's average in finished races, so these are rough upper estimates.) Is that bad luck, or does the player get it wrong? Such boards are rare in training.
+
+- **Player:** `models/playouts/tetris-only-1-searchfit-440k-1.bin` with the record's search at .00026.
+- **In trouble** means at least one hole and the second-lowest column at 10 or more. The rule looks only at the board. In 8,192 stored races of four other networks it held on 1.0% of moves and in 39% of games with 60 or more pieces left, and came before 127 of 128 deaths there, by 18 pieces in the middle case. The other rules tried were by height, holes, lowest column and filled cells.
+- **Boards:** the first in trouble with 60 or more pieces left in each of 4,800 races (seeds 60001–60048 of [`tools/trouble.sh`](tools/trouble.sh)), about 1,800, and an ordinary board with the same pieces left from the next race. None of these may later train a network.
+- **Played on** four times each to the end of the race, with the same fresh pieces for every way of playing and the luck out. They differ only on boards in trouble, every time one comes up: the player; its price a 10th and a 100th; the NES-trained network, taught seed 1, choosing with its own search; and, without search anywhere, the player and the NES-trained network.
+
+**1. Does the network overrate trouble?** The result less the network's value, for boards in trouble less ordinary ones, with and without search. Search beats the network's values on every board, so only the difference counts. Times the share of races that get into trouble, that's Tetrises a race.
+**2. What is reachable?** Each other way less the player, times the same share: Tetrises a race that changing only those moves would give.
+
+| Result | Then |
+|---|---|
+| With search, trouble is overrated by 0.03 Tetrises a race or more, and by more than two standard errors | Train on with a quarter of the games starting on such boards, against a control |
+| The NES-trained network's choices gain as much, with search | The same |
+| More search there gains as much | Race it at equal time. It needs no training |
+| None | Stop: early deaths are mostly luck or fair risks |
+
+- Errors are from resampling races. Three ways are tried against the player with search, so one barely over two standard errors is weak, and a race decides.
+- **Overrating isn't the same as Tetrises to be won.** It says how surprised the network is, not whether a better choice existed. The second part measures choices, but only once in trouble, not the ones that led there.
 
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 
@@ -302,6 +350,7 @@ The four-network teacher missed the [rule set for it](#is-the-four-network-teach
 - **The rule, from the coordinator:** if the students don't lead by 0.05 or more, teaching from networks of our own strength is closed, and longer self-play is the comparison that matters.
 - **Also reported, deciding nothing:** the controls less `tetris-only-1-24000` on the same races, which says what longer self-play alone brings.
 - **Limits:** two seeds a side. The ± is race luck only and leaves out the spread between seeds, so each seed is shown.
+- **The match, worked out before any race (23 December, 10:20 UTC):** students and controls trained side by side, a core each, so the match is however far the controls got while the students were being fitted and playing themselves. That's update 84,920 (36,920 more after the 48,000 they started from), and the controls are judged there.
 
 ## The simple recipe with parts left out, with search at 8,200 updates (fixed 23 December, 04:24 UTC, before any race)
 
@@ -392,16 +441,19 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Chosen at 09:01 UTC, before the test:** sixteen fits were judged on `v.txt`. The one to test is `d4`: 100,000 steps of 6 positions at rate .0002, `LEAF=1 GAP=5 HOLD=.03`, on the 194,333 positions of Turbo3's first set and chunks 12001–12100 and 15001–15100. Its error variance falls by 17.7 ± 1.9% there. Three others with nearly the same settings give 15.1 to 17.6%.
 - **The races, fixed at the same time:** the same fit with seeds 2 and 3, 4,096 races each on blocks 0–15, set up as [Turbo3's four-times fits](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label): the record's search with Tetris-only 1's own pruner and table, against its stored races, each at the price that gives it Tetris-only 1's network evaluations a move within 3%, set on block 60 without looking at scores. Judged by taught seed 1, plain beside it. The result is the mean of the two leads, and it counts if that is more than two standard errors above 0.
 
+**Done: the test passes,** −15.3 ± 1.9%, **and the races count,** +0.041 ± 0.016 ([results](RESULTS.md#teaching-the-network-the-searchs-own-opinion)).
+
 ## One network taught by both the search's opinion and playouts (written 23 December, 09:09 UTC, before any combined fit)
 
 [Playouts](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label) and [the search's own opinion](#teach-the-network-the-searchs-opinion-of-the-boards-the-search-ends-on-written-23-december-0615-utc-before-any-bulk-label) each cut the search's error by about 15%. Do they add up? Two ways are tried:
 
 - **At once (Turbo8):** one fit from Tetris-only 1 with [`fitted/leaffit.c`](fitted/leaffit.c). Its loss is that of the chosen leaf-label fit, plus `PLAY` times the square of what the search's gaps between rivals still miss of the playouts' after 10 pieces. The positions are those the playout fits had. Those without the search's labels are taught by their playouts only.
-- **One after the other (Turbo3):** from `models/leaves/tetris-only-1-leaffit-1.bin`, with leaves and search values remade by it, then fitted to all the playouts.
+- **One after the other (Turbo3):** from `models/leaves/tetris-only-1-leaffit-1.bin`, with leaves and search values remade by it, then fitted to all the playouts. Fixed at 09:44 UTC, before the fits: 1,848 chunks, about 780,000 positions, which are all there are. Settings as for [four times the labels](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label) but `HOLD=.01`, steps in proportion (3,000 for each 110,000 positions), seeds 1 and 2. The one with less error left on `v.txt` goes to the test.
 - **Choosing:** the weight, length and other settings are chosen on `v.txt`, by the error variance through the search. One network of each way goes to the test. Every fit is reported.
 - **The test, once:** new positions, seeds 41001 on, made by Turbo13 as the 40001 set was. Nobody looks at them before both networks are chosen. The two are scored there together with their parents: the playout fits 440k-1 and 440k-2, and the leaf-label fits with seeds 1, 2 and 3.
 - **Combining works** if the network's error variance is lower than the mean of each kind of parent by more than two standard errors, resampling races. The changed choices mustn't lose.
-- **The one with the lower error variance is the record candidate** and gets its own pruner and table. If neither beats the parents, the coordinator decides which network goes on. This rule measures error, not Tetrises. The candidate still has to win its races.
+- **Races choose the record candidate, not the error alone** (changed at 09:42 UTC by the coordinator, before either network was tested). [Four times the playout labels](RESULTS.md#four-times-the-labels) cut the error by 16% in place of 10%, without making more Tetrises. Both networks are raced at 340 pieces, luck out, and the better one there is the candidate and gets its own pruner and table. If neither beats the parents, the coordinator decides which network goes on.
+- **Which of Turbo8's fits goes on** (fixed at 10:41 UTC, before any race of them): two were fitted to all 438,834 positions, `PLAY=5` and `PLAY=15` (error down 23.0 ± 2.2% and 24.2 ± 2.3% on `v.txt`; `models/leaves/tetris-only-1-both-play{5,15}.bin`). Both are raced, 4,096 each on blocks 0–15, set up as the leaf-label races, at equal evaluations. If one leads the other by more than two standard errors, luck out, it goes on. If not, `PLAY=15` does, as the one with the lower error. That is fixed before the test positions are opened.
 
 ## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:19 UTC, before any scored race)
 
@@ -476,6 +528,59 @@ Andrew wants players that go for n or more Tetrises out of 10 in 100 pieces, for
 - **Are its chances right?** Its claim with 100, 90, ... 10 pieces to come against what then happened, in bands of the claim, for each goal.
 - **The kinder ending** is played, not only calculated. For n of 9 or fewer, is it also kinder to a player who doesn't mean to make ten?
 - **Restarts:** pieces played per n-or-better, counting games given up, without restarts, restarting once the goal is impossible, and by the best rule on the player's own chance. The rule is worked out on one set of games and measured on another.
+- **Finished means** (fixed 10:16 UTC, before any second-round network was played; the known last I with the kinder ending, no search). On fresh games, 40,000 a goal:
+  - Goals 1 to 9: at least the ordinary player's share on the same deals. The difference may not be under 0 by more than twice its error, and that error is to be 0.3 points or less.
+  - Ten: 0.039% or more by exact chance on 400,000 games, nine tenths of the separate ten player's, or a tested reason why one network can't.
+  - Honest: for each goal, with 100, 90, ... 10 pieces to come, the mean claim is within 2 points of what happens. In every tenth of the claims with 1,000 boards or more it's within 3 points. Twice the error is allowed on top. For ten the claim before the first piece is within a third of the real chance.
+- **Where the first round's hope comes from, so far:** its claims are right from about 40 pieces to come and get steadily too high back to the first piece (known I, 8 or more: 0.0 points at 40, +3.3 at 60, +5.0 at 80, +8.5 at 100). Four times the training hardly shrank that (3,000 updates: says 44.8, gets 36.0; 12,000: 46.4 and 38.6). So the second round alone may well not be honest.
+- **Where the hope builds up, and four tests for 6, 7 and 8** (Turbo13; fixed 10:39 UTC, before any of the four was played). On every board, the claim is set against the mean over the seven pieces of the claim after the landing the network would make. Those gaps, summed along a game, are what's too much in its first claim. They're tiny and come mostly with 40 to 90 pieces to come: 3.4 points a game for 6 or more, 5.3 for 7, 7.8 for 8. With 70 or more to come the output for 8 is too high by 1.3 thousandths a board in games played for 8, and by 0.9 to 1.1 in games played for 5, 6, 7 or 9. So most of the hope is in the fit whoever plays, and a smaller part comes from picking its own overestimates. (2,000 games a goal, seeds 6,500,000 on, [`src/goalscheck.c`](src/goalscheck.c).)
+  Four trainings go on from the first round's state at the second round's rates and stop at 24,000 updates, so the second round's network there is the control: (1) goal 7 only, every game from the first piece, no output counted but the one for the game's own goal; (2) the same with goals 6, 7 and 8; (3) all ten goals as now, but the game's own output counts nine times; (4) all as now, but an error in a chance counts the same whether the goal is likely or not. (1) and (2) say what this size can do when it doesn't share; (3) and (4) could be the one network.
+  Scored by the share of games that make 6, 7 and 8 or more, average over 3,000, against the control and the ordinary player on the same deals: 10,000 games a goal, seeds 5,020,000 on. If (1) isn't ahead of the control at 7 by more than twice the error, sharing isn't what costs 7. (3) or (4) goes further only if its mean gain over 6, 7 and 8 is more than twice its error and it loses nothing clear at 5, 9 and ten.
+- **Ten, taught by the separate ten player** (fixed 10:18 UTC). Where a board needs every remaining cell for its last Tetrises, the output for all of them is taught the ten player's chances instead of the network's own. From the first round's state, 12,000 updates at the second round's rates, so the second round's mark at 24,000 is close to a control. It's judged on ten (400,000 games by exact chance) and on whether goals 5 to 9 lose anything. If ten stays well under 0.039% with a teacher that gets 0.043%, that points to the size of the network.
+- **Honest chances from an extra output layer** (tried on the first round's network, 10:27 UTC; development games). [`tools/ending_head.py`](tools/ending_head.py) fits a second set of outputs, on the same last hidden sums, to how the player's own games ended: for each number of Tetrises still wanted, the chance of 1, 2, ... 10 more. The play doesn't change. Fitted on 12,000 games a goal and tested on 4,000 others, with the kinder ending. For 8 or more with 91-100 pieces to come the network's own claim is 7.7 points too high and the fitted one 0.4 too low. Over goals 2 to 9 and every ten pieces the fitted one is within 2 points; at goal 1 it's 2.4 ± 1.9 and 2.7 ± 3.2 too low in the last 30 pieces, where only 78 and 47 of the test games were still undecided. The final test has 200,000 games each at goals 1 and 2, and meets the same line or is reported as a miss. **The final test's deals, seeds 7,000,000-7,999,999, are seen by neither the network nor the fitted outputs, nor used to pick either.** It also says the chance of every final count while going for n. Ten is too rare to fit this way and needs its own claim.
+- **Is it the size?** (10:31 UTC) [`tools/widen_goals.py`](tools/widen_goals.py) makes the first round's state wider, from 52,548 weights to 188,844, with new units that change nothing at first: 1,000 games came out the same. It then trains for 12,000 updates at the second round's rates. An update takes three times as long and a game twice.
+- **Training for restarts, after the network is finished** (built, not started; written 09:42 UTC, before any such network was trained). Andrew suggested training this way. The value of a board is the chance of the goal less a price for every piece still played, never below 0, where giving up is worth 0. The right price is one over the pieces needed for each hit. It depends on the final goal, so each goal has its own network. Two of them, known last I: 8 or more at .0044 a piece and 9 or more at .0020, which is nine tenths of the right price for the first round's player with its best rule. At the full price a new game is worth exactly 0, and the network couldn't tell good openings from bad ones.
+  They start from the first round's state and train as the second round does: 36,000 updates, the same rates. So the second round is the control. Picked among three averages by pieces a hit on 10,000 games, seeds 5,100,000 on, with the best rule by `tools/newgame.py`. Measured on 40,000 fresh games, seeds 7,500,000 on, the rule found on the first half and scored on the second, against the second round's network on the same deals.
+
+## Players of any skill, going for n (step 2 of the live forecast; design, 23 December, nothing trained)
+
+Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the network from step 1, weakened by skill, whose chances assume that the rest of the game is played at the same skill. Training starts when step 1 is finished.
+
+**In:** the board, the pieces to come, and the skill. **Out:** for each number of Tetrises still wanted, 1 to 10, the chance of making at least 1, 2, ... 10 more. That's 100 numbers, and the chance of each final count is the differences between them. The goal isn't an input: each goal has its own ten outputs, as in step 1, so one look at a board answers for every goal.
+
+**The player.** Of all landings, each is played with odds in proportion to exp(skill x worth). Skill 0 is even odds, and a very large skill is step 1's player.
+
+**Worth is the logarithm of the odds of making the goal,** log(p / (1 - p)), with p the chance for this player, at this skill, after that landing. It's what the network's output is before it's turned into a chance, so nothing is added. I tried the three candidates on step 1's first network, without training (400 games each, [results/goals-worth.csv](results/goals-worth.csv), [`src/skillplay.c`](src/skillplay.c)):
+
+| Worth | Skill | Makes 2 | 4 | 6 | 8 | 9, each going for it | What goes wrong |
+|---|---:|---:|---:|---:|---:|---:|---|
+| The chance | 100 | 60% | 55% | 57% | 21% | 0.5% | When the goal is far off all chances are tiny, so all landings look alike. Going for 9 this player averages 0.5 Tetrises, going for 6 it averages 4.5 |
+| Its logarithm | 30 | 29% | 27% | 27% | 21% | 9% | When the goal looks safe all chances are near 1, so it's careless. It makes 4 in 27% of games going for 4, and in 49% going for 6 |
+| Logarithm of the odds | 12 | 98% | 86% | 47% | 11% | 3.5% | At 6, 12 and 25, going for n is the best way to make n. At 3 it isn't: this player hardly makes anything, but 2 in 0.3% of games going for 2 and in 7% going for 9 |
+
+The first two would make one person's skill mean different things for different goals, and a level measured on an old best would be wrong for the next one. In these tests the chances assumed best play afterwards, so a weak player thinks an easy goal is safe when it isn't. That may be what goes wrong at skill 3, and it's what step 2's training changes. The finished player has to pass the same check at every skill (4 below).
+- **What it can't do:** a landing that makes the goal certain is always played, and one that makes it impossible never is unless all do. That holds at any skill above 0. For a goal of ten it means never clearing a line that isn't part of a Tetris. It should hardly matter for goals people have, and I'll count how often it decides a move.
+- **After the goal is made** the player goes for one more, since every further Tetris is a new best. **Once it can't be made** it goes for the goal that gives the most Tetrises on average from there. (My first proposal, the most still possible, would chase long shots, as Turbo12 pointed out. Turbo12's games go for the most with at least an even chance.) Andrew's definition doesn't cover either case, so both are open questions for them. They matter only for the parts of the forecast above and below the goal.
+
+**Training.** Like step 1's, from step 1's finished state, with "the best landing" replaced by "the mean over landings at their odds":
+- Each decision's target, for each goal, is the mean over the seven pieces and over all landings, by their odds, of the slow copy's chances after the landing. Nothing is learned from how single games were dealt, which is what made my earlier head too noisy to play by.
+- Later corrections are carried back by .5 times the smaller of 1 and (that goal's odds of the landing played / the odds it was played with). With best play this is exactly step 1's rule.
+- Each game has one skill and one goal, both drawn evenly: the skill as t from 0 to 1 with skill = 12 t / (1 - t), the goal from 1 to 10. The 12 only spreads the training out, since it's a middling player above. t = 1 is best play. Every decision teaches all ten goals at its game's skill.
+- Skill enters as the dealer's budget does in [the 340-piece networks that are told theirs](src/spatial.h), beside the pieces to come, and starts at no effect.
+- Error weights, network size and what counts most follow whatever step 1 settles on.
+
+**The trainer is built and tested** ([`src/skill.c`](src/skill.c), `make test-skill`, 23 December), and hasn't been run beyond 40 updates to time it. Near the end of a game, where every line of play can be worked out, its claims match games dealt by their own odds. Before any training it plays the same games as step 1's network at best play. An update takes about .45 seconds with four programs running, the top of the range below.
+
+**Finished means** (fixed 10:42 UTC, before any code for it):
+1. **At the top** it's as good as step 1's network at every goal: not behind by more than twice the error, 40,000 games a goal.
+2. **Its chances come true.** At t = .05, .1, .2, .4, .6, .8 and 1, going for each of 2, 4, 6, 8 and 9: with 100, 90, ... 10 pieces to come, the mean chance of each final count is within 2 points of what happens, and within 3 in each band of claims with 1,000 boards or more. Twice the error is allowed on top. 4,000 games each.
+3. **So do the differences between landings,** since they are all the player goes by. On 1,000 boards, two landings are played on 64 times each at the same skill, and the claimed gap in worth has to match on average, in five bands of gap.
+4. **Skill means the same everywhere:** at each of those skills going for n makes n at least as often as going for any other goal, and more skill never makes a goal less likely, within twice the errors.
+5. **Skill 0 is even odds,** by comparing with landings dealt evenly.
+
+If a separate layer of outputs is needed for honest chances, as in step 1, it's fitted for the forecast only. The odds of landings always come from the trained outputs.
+
+**Time,** on four cores once step 1 is finished: about 1 hour to build and test, 4 to 6 hours for four runs side by side of 48,000 updates (as many as step 1's two rounds, at .3 to .45 seconds each), and 2 hours of checks. So 7 to 9 hours if the first round passes, and about 6 more if it needs a second, as step 1 did. The unknown is whether 64 sums made for best play can also hold what matters to a weak player. The first hour of training shows that at t = .2 and .4, and a wider network, which step 1 is already testing, is the answer if they can't.
 
 ## How kind is a sequence? (item 35, rule fixed 23 December, before the player's network existed)
 
@@ -516,3 +621,18 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **Test, at each time:** Tetrises a race, paired, luck out, judged by taught seed 1 without search. It's confirmed at a time if the small network leads there by more than 2 standard errors.
 - **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
 - No partial results are read. Whatever it shows is published.
+- **Done, 09:32 UTC: confirmed at all three times,** by 0.18, 0.20 and 0.16 ± 0.02 Tetrises with luck out ([results](RESULTS.md#the-same-comparison-on-fresh-races)).
+
+## The playout-taught networks at 1,000 pieces (fixed 23 December, 09:40 UTC, before their 340-piece result was seen and before any race here)
+
+Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) help at 1,000 pieces, where Tetris-only 1 holds [the record](RESULTS.md#1000-pieces-confirmed)?
+
+- **Only if they win at 340 pieces.** Otherwise nothing is raced.
+- **Players:** `models/playouts/tetris-only-1-searchfit-440k-1.bin` and `-2.bin`, two seeds of one fit, against `models/taught/tetris-only-1-24000-avg3000.bin`. All have the record's search: Tetris-only 1's pruner and table, up to three ahead, built as for the record.
+- **Equal network evaluations:** Tetris-only 1 at .0003 makes 806 a move, and the two at .00037 make 794 and 799, over 128 races of 1,000 pieces each on block 60. Their scores weren't looked at.
+- **Races:** 4,096 each on **blocks 232–247, which nothing has used**, the same pieces for all three. **They count as used at 1,000 pieces once this starts.** If time runs short, seed 2 stops first and seed 1 is reported alone.
+- **Main test:** the mean of the two seeds' leads in Tetrises, paired, luck out, judged by taught seed 1 without search. It helps if that is more than 2 standard errors above 0. Each seed's lead, plain differences, Tetris rate, NES score, topping out and average luck are given beside it.
+- **Size:** each lead should be good to about ±0.08 and the mean to about ±0.07. A lead of 0.09 at 340 pieces would be about 0.26 here if it grew with length.
+- **Not a record attempt.** That would need its own plan and unused blocks. The better seed isn't picked for one on these races alone.
+- No partial results are read.
+- **Started at 09:41 UTC.** Both won at 340 pieces, by 0.074 ± 0.016 Tetrises on average with luck out. In proportion that would be 0.22 here, about 3 standard errors.

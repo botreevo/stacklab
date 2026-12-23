@@ -146,6 +146,14 @@ test-goals: $(BUILD)/table10.bin
 	$(CC) $(GOALS) -DKNOWNI=1 tests/goals.c -lm -o $(BUILD)/test-goals-known
 	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-goals-known
 
+# The same for a player of any skill (src/skill.c).
+.PHONY: skill test-skill
+skill: | $(BUILD)
+	$(CC) $(GOALS) -DKNOWNI=1 -DBUDGETS=65 src/skill.c -lm -o $(BUILD)/skill
+test-skill: $(BUILD)/table10.bin
+	$(CC) $(GOALS) -DKNOWNI=1 -DBUDGETS=65 tests/skill.c -lm -o $(BUILD)/test-skill
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-skill models/hundred/goals-known-12000-avg3000.bin
+
 clean:
 	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-planned $(BUILD)/test-depths-generator
 

@@ -391,6 +391,17 @@ The [four rows-only networks](RECIPE.md#rows-only-at-full-length) gained 0.097 �
 - **Gap to the best player, 21:30 UTC:** −0.265 ± 0.023 at equal time (0.99 ± 0.02, timed afterwards at the exact price). [Table](RECIPE.md#the-gap-to-the-best-player).
 - A run that collapses is reported as it is. No seeds are added.
 
+## Rows only: a finish at a falling rate (fixed 23 December, 21:50 UTC, before training)
+
+The four rows-only networks trained at .0005 throughout, and [the last stretches added little](RECIPE.md#where-rows-only-tops-out). Is that the rate's ceiling? Requested by the coordinator.
+
+- **Training:** from the saved states at 105,600, 12,000 more updates, to 117,600. The rate falls in a straight line from .0005 to .000015 (`-DDECAY=12000`, the trainer's own finish, which ends at 3%). Everything else is unchanged, and the network scored is still the 1,000-update average. Nothing else is tried, whatever it gives.
+- **Races with search:** as [before](#where-does-rows-only-top-out-fixed-23-december-1450-utc-before-training): 340 pieces, blocks 0–7, 2,048 a network, once, luck out with taught seed 1 as the judge, price .00048. The other side is the same seeds at 105,600, whose races there are stored. The error is the spread between the four pairs. If timing on block 60 puts the new set more than 5% from the old set's time a move, it gets a price of its own before any score is seen.
+- **It joins the recipe** if it gains at least +0.03 and more than twice its error. Otherwise it doesn't.
+- **What this can't tell apart:** the falling rate and the 12,000 updates themselves. The last 26,400 at .0005 gave +0.022 ± 0.008, so 12,000 more might give about +0.01.
+- **Beside it, deciding nothing:** the gain without search (blocks 0–31, 8,192 races), NES score, Tetris rate and topping out.
+- **Expected:** +0.02 to +0.04. Turbo4 got +0.029 ± 0.018 from 24,000 updates at a flat .0001. A sharp finish [lost to averaging](RECIPE.md#the-finish-a-running-average-beats-it) in the older recipe, but that was instead of the average and not with it.
+
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
 
 The four-network teacher missed the [rule set for it](#is-the-four-network-teacher-better-with-search-fixed-23-december-0300-utc-before-any-race) with search. But the 5x teachers were also level under search, and their students set the record. So this tries it, against simply training for longer.

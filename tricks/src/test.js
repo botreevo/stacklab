@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
 (async()=>{
@@ -89,7 +89,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true},V='{"pieces":100,"last":true,"guarantees":false,"finish":2}',FIRST='{"pieces":100,"last":true,"guarantees":true}',text=(p,id)=>p.evaluate(id=>document.getElementById(id).textContent,id);
    const p=await open(phone);assert.equal(await text(p,'say'),'');
    // Ends the game in hand with a number of tricks, through the page's own finish.
-   const end=async(p,tricks,last)=>{await p.evaluate(([tricks,last])=>{begin(5);game.tricks=tricks;game.placed=100;game.over=true;times=Array.from({length:tricks},(_,i)=>last-1000*(tricks-1-i));spent=last+500;ready();finish()},[tricks,last]);await p.waitForTimeout(20);return p.evaluate(()=>[document.getElementById('up').hidden?'':document.getElementById('up').textContent,...['result','level','detail'].map(i=>document.getElementById(i).textContent)])};
+   const end=async(p,tricks,last)=>{await p.evaluate(([tricks,last])=>{begin(newSeed());game.tricks=tricks;game.placed=100;game.over=true;times=Array.from({length:tricks},(_,i)=>last-1000*(tricks-1-i));spent=last+500;ready();finish()},[tricks,last]);await p.waitForTimeout(20);return p.evaluate(()=>[document.getElementById('up').hidden?'':document.getElementById('up').textContent,...['result','level','detail'].map(i=>document.getElementById(i).textContent)])};
    assert.deepEqual((await end(p,0,0)).slice(0,3),['','Newbie','Your level: Newbie']);
    assert.deepEqual((await end(p,5,60000)).slice(0,3),['Level up','Trickster','5 tricks. You were at Newbie.']);await p.waitForTimeout(1500);await shot(p,'level-up');
    let e=await end(p,5,70000);assert.deepEqual(e.slice(0,3),['','Trickster','Matched your level: Trickster ×2']);assert(e[3].endsWith('Your quickest: 1:00.0.'),e[3]);await p.waitForTimeout(800);await shot(p,'level-matched');
@@ -116,6 +116,43 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
     if(first.tricks===4){await end(c,3,9000);await c.goto(root+'tricks/?finish=off');await end(c,8,9000);await c.goto(root+'tricks/');await near(c);assert.equal(await text(c,'say'),'Your level: '+say,'only once')}assert.deepEqual(c.errors,[])}
    {const c=await open(phone);await c.evaluate(()=>localStorage.setItem('tricks',JSON.stringify({best:{'{"pieces":50,"last":true,"guarantees":true}':{tricks:2,times:[1,2],ms:3}}})));await c.goto(root+'tricks/?pieces=50');await near(c);assert.equal(await text(c,'say'),'Your best: 2 tricks')}
    assert.deepEqual([...p.errors,...q.errors],[])},
+  practice:async()=>{
+   const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},p=await open(phone,'?seed=1921'),f=await finger(p),say=async()=>{await near(p);return p.textContent('#say')},ghosts=()=>p.evaluate(()=>ghosts.map(g=>[g.k,g.tricks]));
+   // Places through the page's own aim and drop, without the finger, to get through whole games quickly.
+   const put=(p,k)=>p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);if(hovered()!==k)throw Error('aim');drop()},k),plain=async(p,until)=>{while(!await p.evaluate(()=>game.over)&&!await p.evaluate(until))await put(p,(await choose(p)).k)};
+   const best=p=>p.evaluate(()=>{const b=read().best&&read().best[variant];return b?[b.tricks,b.count]:null}),log=p=>p.evaluate(()=>kept());
+   assert.deepEqual([await p.evaluate(()=>practice),await ghosts()],[false,[]],'a link counts the first time');
+   await p.evaluate(()=>{dragged=true;write({dragged})});await plain(p,()=>false);assert(await p.isVisible('#myth'));await p.tap('#mythOn');assert.deepEqual(await best(p),[10,1]);const first=await p.evaluate(()=>[game.pieces.join(),game.moves.join()]);
+   await p.waitForTimeout(800);assert.equal(await p.textContent('#same'),'Practice same pieces');await p.tap('#same');
+   // The same game again along the ghosts, the first and last pieces by finger.
+   const point=(k)=>p.evaluate(k=>({k,point:targets[k],turn:ps[k].turn,centre:centres[k]}),k);
+   for(let n=0;n<100;n++){const g=await ghosts();assert.equal(g.length,1);assert.equal(g[0][1],10);if(n<90)assert.equal(await say(),'Practice · dashed: where you played before');
+    if(n===30){await p.reload();assert.deepEqual(await ghosts(),g)}
+    if(n===12){assert.notEqual(await p.evaluate(()=>hovered()),g[0][0],'the aim stays where it was');await shot(p,'practice-apart')}
+    if(n<16||n>96){const k=await dragTo(p,f,await point(g[0][0]));if(k!==g[0][0]){await put(p,g[0][0]);continue}await near(p);if(n===12)await shot(p,'practice-on');await tap(p,f)}else await put(p,g[0][0])}
+   assert.deepEqual(await p.evaluate(()=>[game.pieces.join(),game.moves.join()]),first,'the same game');assert(await p.isHidden('#myth'));assert(await p.isHidden('#up'));assert.equal(await p.textContent('#level'),'Practice. Your level: Myth');assert.deepEqual(await best(p),[10,1]);
+   assert.deepEqual((await log(p)).map(e=>!!e.practice),[false,true]);await p.waitForTimeout(800);await shot(p,'practice-end');
+   // Forks: each new way is remembered, given up or not, and shows from the piece it left at.
+   const at=13;for(const forks of[1,2,3]){
+    if(forks===1)await p.tap('#same');else{await p.goto(root+'tricks/?seed=1921');assert(await p.evaluate(()=>practice),'a link is practice after that')}
+    for(let n=0;n<at;n++)await put(p,(await ghosts()).sort((a,b)=>b[1]-a[1])[0][0]);const g=await ghosts();assert.equal(g.length,forks);
+    if(forks>1)assert.equal(await say(),'Practice · numbers: tricks made that way');if(forks===2)await shot(p,'practice-fork2');
+    if(forks===3){await p.reload();assert.deepEqual(await ghosts(),g);await shot(p,'practice-fork3');await put(p,g.find(x=>x[1]===10)[0]);assert.equal((await ghosts()).length,1);break}
+    // Somewhere new, as near to a ghost as can be, so that they overlap.
+    const k=await p.evaluate(()=>{const c=k=>Rules.cellsOf(game.piece,ps[k]).join('|').split('|'),old=ghosts.map(g=>c(g.k));let best=-1,most=-1;ps.forEach((m,k)=>{if(ghosts.some(g=>g.k===k))return;const n=Math.min(...old.map(o=>c(k).filter(x=>o.includes(x)).length))+m.row/100;if(n>most){most=n;best=k}});return best});
+    await put(p,k);assert.equal((await ghosts()).length,0);assert.equal(await say(),'Practice');await plain(p,()=>game.placed>=40);await p.tap('#restart');await p.tap('#restart');
+    assert(await p.isHidden('#end'),'giving up practice says nothing');assert(!await p.evaluate(()=>practice));assert.deepEqual(await best(p),[10,1])}
+   // Giving up a game counts what it had made, once, and says so.
+   const q=await open(phone,'?seed=347');await plain(q,()=>game.tricks===2);const had=2;
+   await q.tap('#restart');await q.tap('#restart');assert(await q.isVisible('#end'));assert.equal(await q.textContent('#up'),'Level up');assert((await q.textContent('#detail')).startsWith('Stopped with '));assert.deepEqual(await best(q),[had,1]);await q.waitForTimeout(1500);await shot(q,'gave-up');
+   await q.reload();assert.deepEqual(await best(q),[had,1]);assert.equal((await log(q)).length,1);
+   // The same through a link to other pieces, or to another variant.
+   await plain(q,()=>false);const now=await best(q),n=(await log(q)).length;await q.goto(root+'tricks/?seed=1921');await plain(q,()=>game.tricks===1);await q.goto(root+'tricks/?seed=8');assert.deepEqual(await best(q),now[0]===1?[1,now[1]+1]:now);assert.equal((await log(q)).length,n+1);
+   const c=await open(phone,'?seed=1921');await plain(c,()=>game.tricks===2);await c.goto(root+'tricks/?seed=8');await near(c);assert.equal(await c.textContent('#say'),'Level up from the game you left: Dabbler');await shot(c,'left');assert.deepEqual(await best(c),[2,1]);
+   await c.reload();assert.deepEqual(await best(c),[2,1]);assert.equal((await log(c)).length,1);
+   // Two pages with the same game half played: it counts once.
+   const d=await open(phone,'?seed=1921');await plain(d,()=>game.placed>=50);const e=await d.context().newPage();await e.goto(root+'tricks/?seed=1921');assert.equal(await e.evaluate(()=>game.placed),50);
+   await plain(d,()=>false);await plain(e,()=>false);assert.deepEqual(await best(d),[10,1]);assert.deepEqual([...p.errors,...q.errors,...c.errors,...d.errors],[])},
   rotate:async()=>{const p=await open({viewport:{width:1280,height:800}},'?seed=1');
    // A piece with four turns: each way of rotating steps once through them, holds the turn while aiming, and lets go for the next piece.
    await p.evaluate(()=>{game.piece=6;ready()});const r=await box(p),turn=()=>near(p).then(()=>p.evaluate(()=>ps[hovered()].turn));await p.mouse.move(r.x+r.width/2,r.y+r.height*.9);

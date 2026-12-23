@@ -15,7 +15,7 @@
 .boardwrap.final{box-shadow:0 0 0 5px #fec665,0 0 0 7px var(--rim),0 0 34px 6px #f1ac39}
 .aim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .aim line{stroke:rgba(232,236,241,.45);stroke-width:1.5;stroke-dasharray:3 3}
-.aim circle{fill:#e8ecf1;stroke:rgba(20,22,28,.7);stroke-width:1.5}
+#aimDot{fill:#e8ecf1;stroke:rgba(20,22,28,.7);stroke-width:1.5}
 .aim.off{display:none}
 .pill.trick{background:#fec665;color:#242d33;font:italic 700 26px/1 RallyDisplay,sans-serif;text-transform:uppercase;top:14%;animation:pop .25s ease-out}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.5)}}
@@ -63,3 +63,5 @@
 @keyframes late{0%,80%{opacity:0;pointer-events:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 @media (orientation:landscape) and (max-height:520px){.play{gap:3px}#board{height:max(200px,100svh - 90px)}}
+.ghosts path{fill:none;stroke-linejoin:round}
+.ghosts text{font:700 12px sans-serif;fill:#1b2226;text-anchor:middle}

@@ -1,4 +1,4 @@
-// Checks the dealing and the moves. usage: node rules-test.js [deal|moves|myth|drag|finish|ending|tail|luck] [games]. With no part named, all of them.
+// Checks the dealing and the moves. usage: node rules-test.js [deal|moves|myth|drag|finish|ending|tail|luck|trail] [games]. With no part named, all of them.
 const R=global.Rules=require('../rules.js'),Demos=require('../demos.js'),Aim=require('../aim.js'),assert=require('assert'),part=process.argv[2]||'',games=+process.argv[3]||200000,parts={};
 const S=R.settings('finish=off');assert(Math.abs(R.chance(99,9,0)-.4774)<5e-5,'chance '+R.chance(99,9,0));
 const sequence=(seed,s)=>{const r=R.mulberry32(seed),g={dealt:0,longs:0,ts:0},out=[];while(g.dealt<s.pieces){const p=R.deal(g,s,r);g.dealt++;g.longs+=p===0;g.ts+=p===6;out.push(p)}return out};
@@ -111,4 +111,19 @@ parts.luck=()=>{
  for(const ts of[0,1]){const N=4000,seen=Array(7).fill(0),want=Array(7).fill(0);for(let seed=0;seed<N;seed++)seen[R.deal(game(boards[2],kept,seed,ts),kept,R.mulberry32(seed))]++;for(let k=0;k<70000;k++)want[R.deal(game(boards[2],S,0,ts),S,()=>(k+.5)/70000)]++;
   seen.forEach((n,p)=>{const q=want[p]/70000;assert(Math.abs(n/N-q)<=4*Math.sqrt(q*(1-q)/N)+1e-9,`ts ${ts} piece ${p}: ${n/N} ${q}`)})}
  console.log('luck ok')};
+// Practice: a kept game, played again along its own trail, is the same game to the last piece, and forks show every way taken.
+parts.trail=()=>{const T=require('../trail.js'),r=R.mulberry32(9),keep=(g,seed)=>({...T.pack(g),tricks:g.tricks,seed}),code=m=>[m.turn,m.row,m.col].join();let steps=0,ended=0,myths=0;
+ // The same one as in test.js.
+ const good=g=>{let best,most=-Infinity;for(const m of R.placements(g.board,g.piece)){const r=R.after(g.board,g.piece,m),h=[];let holes=0,rough=0,wells=0; for(let j=0;j<10;j++){let t=0;for(let i=0;i<20;i++){if(r.board[i*10+j]){if(!t)t=20-i}else if(t)holes++}h.push(t)} for(let j=0;j<8;j++)rough+=Math.abs(h[j]-h[j+1]);for(let j=0;j<9;j++){const d=Math.min(j?h[j-1]:99,j<8?h[j+1]:99)-h[j];if(d>2)wells+=d-2} const top=Math.max(...h),high=top>9,v=(r.full.length===4?400:(high?20:-25)*r.full.length)-60*holes-4*rough-15*wells-(high?15*(top-9):0)-(h[9]?high?10:70:0)-(r.topped?1e6:0)-h.reduce((a,x)=>a+x,0)*.5;if(v>most){most=v;best=m}}return best};
+ const play=(seed,s,choose)=>{const g=R.start(seed,s);while(!g.over)R.place(g,choose(g));return g};
+ for(const[q,seeds]of[['',[...Array(120).keys(),1921]],['finish=off',[1,2,3,4]],['finish=3',[1,2,3,4]],['pieces=20&last=off',[1,2]]])for(const seed of seeds){const s=R.settings(q),a=play(seed,s,good),kept=keep(a,seed);
+  assert.deepEqual(T.unpack(kept.moves).map(code),a.moves.map(m=>m.join()));
+  const trail=T.build([kept]),b=play(seed,s,g=>{const w=T.from(trail,g);assert.equal(w.length,1);assert.equal(g.tricks+w[0].more,a.tricks);steps++;return w[0]});
+  assert.deepEqual([b.pieces,b.moves,b.tricks,b.myth,b.topped,b.board.join()],[a.pieces,a.moves,a.tricks,a.myth,a.topped,a.board.join()]);ended+=a.placed===s.pieces;myths+=a.myth;
+  // Three more games that leave it at the same piece, then the trail from there: one way for each, best first or not, and nothing on a new way.
+  const at=6,all=[kept];let other;for(let n=0;n<3;n++){const c=play(seed,s,g=>{const ps=R.placements(g.board,g.piece);return g.placed<at?T.from(trail,g)[0]:ps[Math.floor(r()*ps.length)]});all.push(keep(c,seed));other=c}
+  const forks=T.build(all),g=R.start(seed,s);while(g.placed<at)R.place(g,T.from(forks,g)[0]);
+  const ways=T.from(forks,g),want=new Map();for(const e of all){const m=code(T.unpack(e.moves)[at]);want.set(m,Math.max(want.get(m)||0,e.tricks))}assert.deepEqual(new Map(ways.map(w=>[code(w),g.tricks+w.more])),want);
+  const fresh=R.placements(g.board,g.piece).find(m=>!want.has(code(m)));R.place(g,fresh);assert.equal(T.from(forks,g).length,0)}
+ assert(ended>40&&myths);console.log('trail ok:',steps,'moves followed,',ended,'games to the last piece,',myths,'to a myth')};
 for(const k in parts)if(!part||part===k)parts[k]();

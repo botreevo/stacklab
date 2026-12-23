@@ -1240,6 +1240,8 @@ The same dial recipe as `tetris-rc-dial-SEED`, but for values of a life from 40,
 | 30% | 7.47M (5.00–11.15M) | 3.84M (2.79–5.28M) | 2.94M (2.49–3.47M) | 3.30M (2.70–4.03M) |
 
 - **The 30% row is the weakest.** The two larger seeds are a factor of two apart there, from 26 and 42 replayed deaths, so don't read a size of gain from it.
+- **One network for every rate costs little, if anything: it keeps an estimated 0.90 (0.72–1.12) of the Tetrises per life of separate networks for one price.** Those are the 1,500,000 ones above, with the same training length and starts, against the dial set to their rates: 2.70M against 3.22M at 40.0%, and 2.56M against 2.67M at 41%, on the same replay seed. [Data](results/tetris-larger-dial-cost.csv).
+- **The score is about the same as today's dial, or a little higher:** 49.6–49.7% of max at the 40% setting against 49.7–49.8%, 45.9–46.1% at 35% against 45.1–45.3%, and 41.5–42.0% at 30% against 41.3–41.6%. 1M pieces each, with search. [Data](results/tetris-larger-dial-scores.csv).
 - **It covers 51% down to 14% (seed 1) or 9% (seed 2)**, falling steadily with no jumps. Seed 1 on [its table](results/dial/rate-table-larger-1.csv), seed 2 on [its own](results/dial/rate-table-larger-2.csv). On fresh pieces every target from 15% to 40% came within 0.4 points ([1](results/dial/rate-check-larger-1.csv), [2](results/dial/rate-check-larger-2.csv)). Rates above about 45% weren't tested for lives.
 - **The two larger seeds share a start**, as [above](#115670-weights-at-a-price-of-1500000), so they aren't fully independent.
 - **Whether it's the well or the size stays open.** The larger networks keep their well at the right edge, today's dial near the middle.

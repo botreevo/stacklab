@@ -101,3 +101,24 @@ It isn't confirmed yet: these are development races. ([Races](own-pruner-10000.c
 **The 50% lives test can't be run.** With a life at the top of its range, 60,000 Tetrises, the larger dial still plays at 52.7%. Both dials are measured at 54% instead, and at 60% as planned. The bars stay.
 
 **The next test, fixed at 14:25 UTC.** `tools/refit.sh` fits the larger dial a pruner. It then searches its best 3 landings two ahead with one reply, kept to 80%, every move. Against it: high dial 1 with its own pruner and at least as much time, using the setting that makes the most Tetrises, luck out, on block 2 races 0–63, from best 3 one reply at 95% and 99%, best 5 one reply at 90% and 97%, and best 3 two replies at 95%. The race is 160 pairs on block 1, races 0–159, which none of these searches has played. The larger dial is the player to confirm if it leads by at least 5 Tetrises and more than 2 standard errors, luck out. Otherwise the smaller is.
+
+## The larger dial wins (16:35 UTC)
+
+**It is the player to confirm.** Both dials search their best 3 landings two ahead with one reply, each with its own pruner. The smaller one's setting, kept to 99%, was the best on block 2 of those with enough time ([races](own-pruner-10000.csv)). Block 1, races 0–159, 160 pairs ([races](larger-high-10000.csv)):
+
+| | Tetrises | less luck | NES score, % of max | topped out | ms a move, quiet |
+|---|---:|---:|---:|---:|---:|
+| Larger high dial, kept to 80% | 682.7 ± 5.9 | 682.9 ± 1.7 | 73.0% | 14.4% | 1.01 |
+| High dial 1, kept to 99% | 670.3 ± 6.1 | 672.7 ± 1.5 | 71.9% | 13.1% | 1.35 |
+| Lead | +12.4 ± 8.7 | **+10.2 ± 2.3** | +1.1 | | |
+
+The smaller dial had a third more time ([five rounds each on a quiet machine](larger-high-quiet-time.csv)). Both topped out more on these pieces than on block 3.
+
+**It passes on lives too,** without search:
+
+| Tetrises a life | Larger high dial | Longer-trained dial 1 | times |
+|---|---:|---:|---:|
+| at 60%, 20 million pieces ([lives](high-dial-lives-60.csv)) | 60,000 ± 13,000 (20 deaths) | 15,400 ± 1,700 | 3.9 |
+| at 54%, by replay ([lives](larger-high-lives-54.csv)) | 184,000 (165,000–206,000) | 83,000 (74,000–92,000) | 2.2 |
+
+So both tests pass and a second seed is worth training.

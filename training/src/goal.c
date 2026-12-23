@@ -10,7 +10,7 @@
                                                 SEARCH_MINE=5,3 looks two ahead for this side,
                                                 SEARCH_MINE=adaptive up to three at MINE_PRICE
                                                 MINE_ADAPT and MINE_PRUNER give it its own table and pruner
-                                                FAVOUR=0,1 is each side's favour, this side first: see deal()
+                                                FAVOUR=0,1 is each side's favour, this side first: see deal(). LUCK=1 works with it
                                                 BIAS=1 also takes POINTS' average miss on RECORDS into account
    goal solo POINTS RECORDS - TOTAL STARTS FIRST N        the rival's games alone
    goal compare POINTS RECORDS NET TOTAL POSITIONS N      the landing on one board when ahead and when behind
@@ -264,10 +264,10 @@ static double luckOf(const Side *x,const Side *y,int piece,int turn){
    over its odds is least, so without favour they get the same pieces. Neither player is told, and the forecasts, its own and of
    its rival, are of even pieces. */
 static double favour[2];static int favoured;static long same,dealt;
-static void deal(const Side *x,Pieces *rng,int *piece){
+static void deal(const Side *x,Pieces *rng,int *piece,double dealt7[2][7]){
  double draw[7];for(int q=0;q<7;q++)draw[q]=-log1p(-uniform(rng));
  for(int k=0;k<2;k++){
-  double worth[7],odds[7];Board c[MAXC];float chance;int mean,was=trained;trained=-1;
+  double worth[7]={0},*odds=dealt7[k];Board c[MAXC];float chance;int mean,was=trained;trained=-1;
   if(favour[k]&&!done(x+k))for(int q=0;q<7;q++){
    int best=choose(&x[k].b,x[k].end,0,c,choices(&x[k].b,q,c),&chance,&mean);worth[q]=0;if(best<0)continue;
    int lines=x[k].end-c[best].linesCleared;worth[q]=c[best].score-x[k].b.score+(c[best].finished||lines<=0?0:forecast(c+best,lines));
@@ -277,15 +277,22 @@ static void deal(const Side *x,Pieces *rng,int *piece){
  }
  if(!done(x)&&!done(x+1)){dealt++;same+=piece[0]==piece[1];}
 }
+/* Luck when each side's odds are its own. For each side in turn: the value once its own piece is placed and the other side hasn't
+   moved, less the average of that over the odds it was dealt by. That averages to nothing for each side, however the two pieces hang together. */
+static double luckOfDeal(const Side *x,const int *piece,double odds[2][7],int turn){
+ int was=trained;double luck=0;
+ for(int k=0;k<2;k++)if(!done(x+k)){double v[7],mean=0;for(int q=0;q<7;q++){Side s[2]={x[0],x[1]};place(s+k,q,turn);trained=0;mean+=odds[k][q]*(v[q]=standing(s,s+1));}luck+=v[piece[k]]-mean;}
+ trained=was;return luck;
+}
 static double spent[2],played[2]; // seconds and moves of each side
 static void matches(int rule,const char *starts,int first,int count){ // a start is two records with their head starts in `points`, 1200 a Tetris
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,tetrises,rival_tetrises,last,rival_last,topped,rival_topped,pieces,luck\n");int measure=getenv("LUCK")!=0;
- if(getenv("FAVOUR")){favoured=sscanf(getenv("FAVOUR"),"%lf,%lf",favour,favour+1);assert(favoured==2&&!measure);} // luck is measured on even, shared pieces
+ if(getenv("FAVOUR")){favoured=sscanf(getenv("FAVOUR"),"%lf,%lf",favour,favour+1);assert(favoured==2);}
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++)for(int seat=0;seat<2;seat++){
   if(seat&&!memcmp(r[0].rows,r[1].rows,sizeof r[0].rows)&&r[0].lines==r[1].lines&&r[0].points==r[1].points)break; // the same match again
   Side x[2];for(int k=0;k<2;k++){Record *a=r+(k^seat);x[k]=(Side){boardOf(a->rows),a->lines,a->points/Unit,0};}
   Pieces rng={r[0].game}; // both move on the same piece, neither seeing the other's landing for it
-  int turn=0;double luck=0;while(!done(x)||!done(x+1)){int two[2];if(favoured)deal(x,&rng,two);else two[0]=two[1]=nextPiece(&rng);int p=two[0];Side was=x[0];turn++;if(measure)luck+=luckOf(x,x+1,p,turn);double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(rivals)moveRival(x+1,two[1],turn);else moveSide(x+1,two[1],turn,-1,&was);
+  int turn=0;double luck=0;while(!done(x)||!done(x+1)){int two[2];double dealtBy[2][7];if(favoured)deal(x,&rng,two,dealtBy);else two[0]=two[1]=nextPiece(&rng);int p=two[0];Side was=x[0];turn++;if(measure)luck+=favoured?luckOfDeal(x,two,dealtBy,turn):luckOf(x,x+1,p,turn);double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(rivals)moveRival(x+1,two[1],turn);else moveSide(x+1,two[1],turn,-1,&was);
    if(live){spent[0]+=t1-t0;played[0]++;}if(liveRival){spent[1]+=now()-t1;played[1]++;}}
   printf("%d,%d,%.1f,%d,%d,%d,%d,%d,%d,%d,%.4f\n",first+i,seat,result(x,x+1),x[0].count,x[1].count,x[0].last,x[1].last,x[0].b.finished,x[1].b.finished,turn,luck);
  }

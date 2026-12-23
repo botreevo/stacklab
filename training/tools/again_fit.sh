@@ -17,4 +17,4 @@ echo "$K: $(wc -l < $W/$K.list) chunks, $(awk -F, '$5==0' $W/$K.txt | wc -l) pos
 # searchfit wants a set to print progress on; the first 200 positions of the labels do, as nothing is chosen by it
 if [ ! -f $W/$K.few.leaves ]; then awk -F, '$5==0{n++}n>200{exit}{print}' $W/$K.txt > $W/$K.few; $W/leaves $C < $W/$K.few > $W/$K.few.leaves; fi
 for s in $SEEDS; do [ -f $W/$K-$s.bin ] || (SQUARES=1 CHOICE=0 RATE=3e-4 HOLD=.01 LEVEL=.1 FREE=1 MARK=10 EVERY=1375 $W/searchfit $s 5500 $C $W/$K-$s.tmp $W/$K.txt $W/$K.few $W/$K.leaves $W/$K.few.leaves > $W/$K-$s.log && mv $W/$K-$s.tmp $W/$K-$s.bin) & done; for j in $(jobs -p); do wait $j; done
-sha1sum $W/$K-*.bin
+for s in $SEEDS; do sha1sum $W/$K-$s.bin; done

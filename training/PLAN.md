@@ -204,3 +204,16 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 - **It helps** if the gain with luck out is more than 2 standard errors above 0 and the plain gain is within 2 of its own standard errors of it. If so, a confirmation on reserved blocks is proposed to the coordinator.
 - `MEMO` now works when a race is longer than the plan: the game shown to the pruner is part of what's remembered. Play is the same with and without it, move for move, over 4,000 moves.
 - No partial results are read.
+
+## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
+
+The four-network teacher missed the [rule set for it](#is-the-four-network-teacher-better-with-search-fixed-23-december-0300-utc-before-any-race) with search. But the 5x teachers were also level under search, and their students set the record. So this tries it, against simply training for longer.
+
+- **Teacher:** the plain average of `five-pair-{1,2}-24000`, trained for NES score, and `tetris-only-{1,2}-24000`, trained for Tetrises only. The first two also count smaller clears in their values, and nothing is done about that: self-play afterwards is for Tetrises only.
+- **Students:** two seeds, 3 and 4, today's shape from random weights. 120,000 steps of fitting, then 24,000 updates of self-play for Tetrises only at .0001.
+- **Controls, already running:** `tetris-only-{1,2}-24000` carried on the same way from their saved states. They are judged at the update that took the same core time as a student's fit and self-play together, worked out from the logs before any race. At today's speeds that's about 35,600 updates more.
+- **Judged:** averages over the last 3,000 updates, all four playing for Tetrises only with the record search (up to three ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`) at price .001. 340 pieces, blocks 16–31, 4,096 races each, which none of these networks has played with search. Time a move is measured first. If the two sides differ by more than 3%, the students' price is set from timing alone.
+- **Main test:** the mean of the two students less the mean of the two controls, in Tetrises a race, luck out with taught seed 1 as the judge. The plain difference and NES score are given beside it.
+- **The rule, from the coordinator:** if the students don't lead by 0.05 or more, teaching from networks of our own strength is closed, and longer self-play is the comparison that matters.
+- **Also reported, deciding nothing:** the controls less `tetris-only-1-24000` on the same races, which says what longer self-play alone brings.
+- **Limits:** two seeds a side. The ± is race luck only and leaves out the spread between seeds, so each seed is shown.

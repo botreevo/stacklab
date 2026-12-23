@@ -1,6 +1,7 @@
 /* Lets race.c's searches play a dial (both.c) in races: DIALRACE=1. Included by race.c in place of eval.c.
    A board is worth 1000 x points - price x risk, and a death what an empty board is less the price, as in both.c. The price of
-   a life is the Tetrises still to come with the pieces left on the board being valued, from the rate table named by RATES. So
+   a life is the Tetrises still to come with the pieces left on the board being valued, from the rate table named by RATES, or
+   with LIFE_SHARE=x in the environment with x times those pieces. So
    it hardly differs from MOVE=1 in both.c, which holds it at the move's own price through the search, and what MEMO remembers
    stays right from move to move. At the end of the race a board is worth nothing. Values one piece further off are
    discounted, as the dial was trained. Build with both.c's flags for the dial, and PLAY_H=RACE_H. */
@@ -22,8 +23,9 @@ static Board play(Board b,int p,int h){
 static void setup(int argc,char **argv){
  assert(argc==3);initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
  build(&s.target,&slow);readRates(getenv("RATES"));
+ double pieceShare=getenv("LIFE_SHARE")?atof(getenv("LIFE_SHARE")):1;
  for(int n=1;n<=RACE_H;n++){
-  setPrice(1200*toCome(n,1));Board b={0};b.horizon=1;float risk;at[n].price=price;memcpy(at[n].turn,basis[1],sizeof at->turn);
+  setPrice(1200*toCome(n,pieceShare));Board b={0};b.horizon=1;float risk;at[n].price=price;memcpy(at[n].turn,basis[1],sizeof at->turn);
   at[n].ended=(REBORN?1000.*bothAt(0,&b,&s.target,&slow,&risk):0)-price;
  }
  turned=RACE_H;

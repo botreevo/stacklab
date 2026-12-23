@@ -529,7 +529,7 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Equal time:** 0.983 ± 0.015 of the confirmed player's, by 156 races each on block 60, taking turns on each core, measured before the plan.
 - **No partial results are read, nothing is chosen from these races,** and whatever they show is published.
 - **Started at 06:30 UTC** on the coordinator's go at 06:29. Neither network C seed got past blocks 0–3: seed 1 was 0.99 ± 0.16 behind and seed 2 1.11 ± 0.15, luck out.
-- **Done, 07:49 UTC: a new record.** +0.83 ± 0.08 Tetrises with luck out and +0.89 ± 0.18 plain ([results](RESULTS.md#1000-pieces-confirmed)). **Blocks 138–153 now count as used at 1,000 pieces.**
+- **Done, 07:49 UTC: a new record.** +0.83 ± 0.08 Tetrises with luck out and +0.89 ± 0.18 plain ([results](RESULTS.md#the-previous-best-at-1000-pieces)). **Blocks 138–153 now count as used at 1,000 pieces.**
 
 ## Teach the network the search's opinion of the boards the search ends on (written 23 December, 06:15 UTC, before any bulk label)
 
@@ -972,7 +972,7 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 
 ## The playout-taught networks at 1,000 pieces (fixed 23 December, 09:40 UTC, before their 340-piece result was seen and before any race here)
 
-Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) help at 1,000 pieces, where Tetris-only 1 holds [the record](RESULTS.md#1000-pieces-confirmed)?
+Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) help at 1,000 pieces, where Tetris-only 1 holds [the record](RESULTS.md#the-previous-best-at-1000-pieces)?
 
 - **Only if they win at 340 pieces.** Otherwise nothing is raced.
 - **Players:** `models/playouts/tetris-only-1-searchfit-440k-1.bin` and `-2.bin`, two seeds of one fit, against `models/taught/tetris-only-1-24000-avg3000.bin`. All have the record's search: Tetris-only 1's pruner and table, up to three ahead, built as for the record.
@@ -1326,7 +1326,7 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 ## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
 
-The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.
+The [record at 1,000 pieces](RESULTS.md#the-previous-best-at-1000-pieces) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.
 
 **A death early in a long race is underpriced.** The networks plan 340 pieces, so with 900 left a death costs them at most what 340 pieces are worth, not 900. In the stored races of Tetris-only 1 and the two playout-taught networks, 2.3 to 2.9% of races die with more than 340 pieces left. That costs 1.1 to 1.4 Tetrises a race. Deaths after that cost 0.2 to 0.3 altogether. So at best about 1 Tetris a race is there to win, less what playing safer costs.
 
@@ -1399,7 +1399,7 @@ The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and i
 - **Then the same rules as in step 1:** over 2 standard errors behind LP stops, the best two of the rest (H14 counts as one of them) play blocks 4–7, and the best over all 2,048, if ahead of LP, is checked on blocks 8–23 at equal time.
 - That's seven arms in all on blocks 0–3, so the best one's lead there will flatter it. Only blocks 8–23 count.
 
-**Done, 21:28 UTC: no record attempt by the rule.** H14 stopped at −0.03 ± 0.12 over blocks 0–7. Of the death prices, 176 stopped, and 44 was the best over blocks 0–7, +0.10 ± 0.12. On blocks 8–23 it leads Tetris-only 1 by +0.365 ± 0.081, over the 0.25, but LP by only +0.123 ± 0.086, under 2 standard errors ([results](RESULTS.md#fewer-early-deaths-at-1000-pieces-not-confirmed)).
+**Done, 21:28 UTC: no record attempt by the rule.** H14 stopped at −0.03 ± 0.12 over blocks 0–7. Of the death prices, 176 stopped, and 44 was the best over blocks 0–7, +0.10 ± 0.12. On blocks 8–23 it leads Tetris-only 1 by +0.365 ± 0.081, over the 0.25, but LP by only +0.123 ± 0.086, under 2 standard errors ([results](RESULTS.md#fewer-early-deaths-at-1000-pieces)).
 
 ## Second record attempt at 1,000 pieces (fixed 23 December, 21:30 UTC, before any race; approved by the coordinator at 21:29)
 
@@ -1418,6 +1418,8 @@ The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and i
 - **The third player can't become the record from this run,** whatever it shows. It's there to learn whether the death price helps.
 - **Equal time:** the candidate takes 0.990 ± 0.015 of the record player's time a move and the third 0.977 ± 0.013, by 192 races each on block 60, taking turns.
 - **One run. No partial results are read, nothing is chosen from these races,** and whatever they show is published.
+
+**Done, 23:10 UTC: it passes, a new record.** +0.333 ± 0.079 Tetrises with luck out and +0.47 ± 0.17 plain ([results](RESULTS.md#1000-pieces-confirmed)). Over the same network without the death price it's +0.141 ± 0.083, so the price itself still isn't shown to help. The three ran interleaved, not the third one afterwards, which changes no score. **Blocks 138–153 have now been used twice at 1,000 pieces.**
 
 ## The larger dial at 1,000 pieces with a cheaper life (fixed 23 December, 19:51 UTC, before any scored race)
 

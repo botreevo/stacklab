@@ -3585,9 +3585,32 @@ Race luck is about ± 0.02 on each difference, with the luck of the pieces taken
 - **The record network needs about 31 µs for one look without search.** The small one needs 20, and by 28 µs its search already makes as many Tetrises as the large network does without.
 - **It tops out about as often,** 18 to 28% of races against the record network's 17 to 23%.
 - **Two sizes of pruner, little difference.** The table is the medium one. The small one is level with it or slightly ahead at 25 to 30 µs, and 0.03 to 0.07 behind from 36. Both were trained on a first-generation copy, and new ones for this network might do a little better.
-- **What this doesn't settle:** it's one network, the best of four, chosen on races that include these ones. It's on development blocks, not confirmed on fresh ones. Times are for one core here, taking the lower quartile of 24 rounds. The medians give the same crossing within a few µs. I haven't timed a phone.
+- **What this doesn't settle:** it's one network, the best of four, chosen on races that include these ones. These races are on development blocks; [fresh ones](#the-same-comparison-on-fresh-races) confirm the lead at 31, 39 and 51 µs. Times are for one core here, taking the lower quartile of 24 rounds. The medians give the same crossing within a few µs. I haven't timed a phone.
 
 4,096 races a setting, blocks 0–15. [Summary](results/size/second-search.csv), [every race](results/size/second-search-races.csv.gz), [every timing](results/size/second-search-timing.csv), search settings with the [medium](models/adaptive/xs2-tetris-4-20000-two-ahead.txt) and [small](models/adaptive/xs2-tetris-4-20000-two-ahead-small-pruner.txt) pruner.
+
+### The same comparison on fresh races
+
+**Confirmed: at equal time, the 13,342-weight network beats Tetris-only 1 at 31, 39 and 51 µs a move, by 0.16 to 0.20 Tetrises of 34.** 8,192 races a setting on blocks 200–231, which nothing had used, played once by a [plan fixed beforehand](PLAN.md#the-best-small-copy-with-search-on-fresh-races-fixed-23-december-0908-utc-before-any-scored-race).
+
+| 340 pieces | About 31 µs | About 39 µs | About 51 µs |
+|---|---:|---:|---:|
+| Small, price | .4 | .25 | .08 |
+| Tetris-only 1, price | no search | 1 | .3 |
+| Tetrises, luck out: small | 22.58 ± 0.01 | 22.82 ± 0.01 | 23.19 ± 0.01 |
+| Tetris-only 1 | 22.40 ± 0.01 | 22.62 ± 0.01 | 23.03 ± 0.01 |
+| **Difference, luck out** (the test) | **+0.18 ± 0.02** | **+0.20 ± 0.02** | **+0.16 ± 0.02** |
+| Difference, plain | +0.20 ± 0.05 | +0.20 ± 0.05 | +0.10 ± 0.05 |
+| Tetris rate, small against large | 71.2, 71.0% | 72.0, 71.7% | 72.9, 72.7% |
+| NES score, % of max, difference | +0.57 ± 0.14 | +0.58 ± 0.13 | +0.26 ± 0.13 |
+| Topped out, small against large | 24.9, 23.8% | 22.7, 23.2% | 20.9, 21.8% |
+
+- **At 39 µs the lead is smaller than the 0.32 read off the development curves.** Some of that is likely luck in picking the best of four, and some is timing: back to back, the small network matched the large one's price of 1 at .25 here, not the .2 used there.
+- **Equal time is known to about 2%,** which is worth about 0.03 Tetrises, so the leads are safe. The times are on the first comparison's scale. This machine was slower when these were timed.
+- No player's average luck is off by more than 1.3 standard errors.
+- **What this doesn't settle:** where the large network overtakes, somewhere above 51 µs, and how the two compare on a phone.
+
+[Every race with its luck](results/size/second-search-confirmation-races.csv.gz), [every timing](results/size/second-search-confirmation-timing.csv).
 
 ### Strength against number of weights
 

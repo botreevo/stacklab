@@ -516,3 +516,4 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **Test, at each time:** Tetrises a race, paired, luck out, judged by taught seed 1 without search. It's confirmed at a time if the small network leads there by more than 2 standard errors.
 - **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
 - No partial results are read. Whatever it shows is published.
+- **Done, 09:32 UTC: confirmed at all three times,** by 0.18, 0.20 and 0.16 ± 0.02 Tetrises with luck out ([results](RESULTS.md#the-same-comparison-on-fresh-races)).

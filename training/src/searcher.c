@@ -3,7 +3,9 @@
 static int gameEnd;
 #define LINES gameEnd
 #define main static raceMain // unused
+#define AIM
 #include "race.c"
+#undef value
 #undef main
 _Static_assert(CAP==340&&PRUNER&&ADAPTIVE,"build with make goal");
 void searcherOpen(const char *path){char *args[]={"","0",(char*)path};setup(3,args);pruneSetup();adaptiveSetup();}
@@ -17,7 +19,7 @@ void searcherMove(const void *from,int piece,int end,void *to){
    so luck that decides the game counts and luck that doesn't is ignored. Without weights a leaf is worth its points. The
    `wide` best landings are looked at two pieces ahead, or one if `narrow` is 0, with the best `narrow` replies kept. */
 enum {Most=36,Made=4};
-static const float (*weight)[Most];static float missBy[CAP+1],biasBy[CAP+1];
+static const float (*weight)[Most];static float shifted,missBy[CAP+1],biasBy[CAP+1];
 void searcherMiss(const float *miss,const float *bias){memcpy(missBy,miss,sizeof missBy);memcpy(biasBy,bias,sizeof biasBy);}
 /* With a judge set, it gives the average of w[n] times the chances itself: goal.c's, with its trained correction. */
 /* The correction is slow, so a last reply is judged only if it's among the best `judged` without it. 0: all of them. */
@@ -25,7 +27,7 @@ static int judging=1,judged=0;
 static float (*judge)(const void*,int,int,const float*,float);
 void searcherJudge(float (*f)(const void*,int,int,const float*,float)){judge=f;if(getenv("JUDGED"))judged=atoi(getenv("JUDGED"));}
 static float worth(const Board *b,const Board *from,int h){
- int got=b->score-from->score,lines=gameEnd-b->linesCleared,over=b->finished||lines<=0;float e=over?0:value(*b,h);
+ int got=b->score-from->score,lines=gameEnd-b->linesCleared,over=b->finished||lines<=0;float e=over?0:value(*b,h)+shifted;
  if(!weight)return got+e;
  int k=b->tetrises-from->tetrises;const float *w=weight[k<Made?k:Made-1];if(over)return w[0]+3e-7f*got;
  h=h<1?1:h;if(judge&&judging)return judge(b,lines,h,w,e+biasBy[h])+3e-7f*(got+e);
@@ -65,4 +67,19 @@ void searcherWin(const void *from,int piece,int end,const float (*w)[Most],int w
  int k=widest(u,n,wide,order),best=order[0];
  if(wide>1){float top=-INFINITY;for(int i=0;i<k;i++){float v=outlook(a+order[i],&b,h-1,narrow);if(v>top){top=v;best=order[i];}}}
  *(Board*)to=a[best];
+}
+/* The adaptive search, aiming to win. It adds up the points on the way and the value of the last board, so that value is the
+   chance to win in points, less the points on the way. A point is worth what it adds to the chance from here, but at least
+   Least, so that a game that is all but decided takes little time. PRICE keeps its meaning. */
+#define Least 1e-5f
+static Board start;static float perPoint;
+static float aimed(Board b,int n){
+ if(!weight)return value(b,n);
+ return worth(&b,&start,n)/perPoint-(b.score-start.score);
+}
+void searcherAim(const void *from,int piece,int end,const float (*w)[Most],void *to){
+ start=*(const Board*)from;gameEnd=end;weight=w;int h=piecesOf(&start);showGame(&start,h);
+ shifted=600;float up=worth(&start,&start,h);shifted=-600;perPoint=(up-worth(&start,&start,h))/1200;shifted=0;
+ if(perPoint<Least)perPoint=Least;
+ *(Board*)to=adaptive(start,piece,h);
 }

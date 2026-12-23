@@ -7,7 +7,8 @@
    goal match POINTS RECORDS NET TOTAL STARTS FIRST N     two players, NET against playing for Tetrises, from uneven starts
                                                 RIVAL or SEARCH_RIVAL is the rival's network, the second with the search of searcher.c.
                                                 RIVAL_NES=1 lets it play for points by the NES rule.
-                                                SEARCH_MINE=5,3 looks two ahead for this side
+                                                SEARCH_MINE=5,3 looks two ahead for this side,
+                                                SEARCH_MINE=adaptive up to three at MINE_PRICE
                                                 BIAS=1 also takes POINTS' average miss on RECORDS into account
    goal solo POINTS RECORDS - TOTAL STARTS FIRST N        the rival's games alone
    goal compare POINTS RECORDS NET TOTAL POSITIONS N      the landing on one board when ahead and when behind
@@ -55,6 +56,7 @@ static float sigmoid(float x){return 1/(1+expf(-x));}
 // The chance that board b, with these lines to go, still scores `need`. expect is the points network's forecast.
 static int within=130; // WITHIN in the environment: C is used once this few lines are left
 static float skip=.001f; // SKIP in the environment: C is left out where it can hardly matter, the need's weight times p (1 - p) being below this
+static float apart=.7f; // APART in the environment: how close, in S. 0: every need
 static float trust=1; // TRUST in the environment: how much of C to use when playing
 static int trained=1; // 0: C = 0, -1: play for points
 static void hiddenSums(const Board *b,const Net *net,const float *clock,float *x){ // as cached() in spatial.h, but added to x
@@ -71,18 +73,28 @@ enum {Most=36,Made=4,Unit=1200}; // Made: how many Tetrises a search may make be
 enum {Fine=128};static float share1[8*Fine+1][D],share2[8*Fine+1][D];static int shared;
 static void tellAll(void){float k[K];for(int i=0;i<=8*Fine;i++){tell(i/(float)Fine-4,k);mul(K,D,1,k,(const float*)told.target.cond,share1[i]);mul(K,D,1,k,(const float*)secondTold.cond,share2[i]);}shared=1;}
 /* The average of w[n] times the chance of n or more Tetrises to come. */
+static float correction(const float *sum,const float *sum2,float gap){
+ float x[D],k[K];Cache c;int at=0;if(shared)at=(int)lrintf(((gap<-4?-4:gap>4?4:gap)+4)*Fine);
+ if(shared)for(int j=0;j<D;j++)x[j]=sum[j]+share1[at][j];else{memcpy(x,sum,sizeof x);tell(gap,k);mul(K,D,1,k,(const float*)told.target.cond,x);}
+ finish(&s.target,x,&c);float extra=logit(&s.target,&c);
+ if(pair){for(int j=0;j<D;j++)x[j]=sum2[j]+share2[at][j];finish(&second,x,&c);extra=(extra+logit(&second,&c))/2;}
+ return trust*extra;
+}
 static float reachAll(Board *b,int lines,const float *w,float expect){
- float sum[D]={0},sum2[D]={0},total=w[0];int ready=0,most=b->finished||lines<=0?0:(lines+3)/4;
+ float sum[D]={0},sum2[D]={0},total=w[0];int most=b->finished||lines<=0?0:(lines+3)/4,need[Most],m=0;float gaps[Most],extra[Most];
  for(int n=1;n<=most&&n<Most;n++){
   if(!w[n])continue;
-  float gap=(n*Unit-Unit/2-expect)/spread[b->horizon],x[D],k[K],plain=sigmoid(odds(gap));if(trained<1||lines>within||w[n]*plain*(1-plain)<skip){total+=w[n]*plain;continue;}
-  if(!ready){hiddenSums(b,&s.target,basis[b->horizon],sum);ready=1;if(pair){cacheAt=3;hiddenSums(b,&second,basis[b->horizon],sum2);cacheAt=0;}}
-  Cache c;int at=0;if(shared)at=(int)lrintf(((gap<-4?-4:gap>4?4:gap)+4)*Fine);
-  if(shared)for(int j=0;j<D;j++)x[j]=sum[j]+share1[at][j];else{memcpy(x,sum,sizeof x);tell(gap,k);mul(K,D,1,k,(const float*)told.target.cond,x);}
-  finish(&s.target,x,&c);float extra=logit(&s.target,&c);
-  if(pair){for(int j=0;j<D;j++)x[j]=sum2[j]+share2[at][j];finish(&second,x,&c);extra=(extra+logit(&second,&c))/2;}
-  total+=w[n]*sigmoid(odds(gap)+trust*extra);
+  float gap=(n*Unit-Unit/2-expect)/spread[b->horizon],plain=sigmoid(odds(gap));
+  if(trained<1||lines>within||fabsf(w[n])*plain*(1-plain)<skip){total+=w[n]*plain;continue;}
+  gaps[m]=gap;need[m++]=n;
  }
+ if(!m)return total;
+ hiddenSums(b,&s.target,basis[b->horizon],sum);if(pair){cacheAt=3;hiddenSums(b,&second,basis[b->horizon],sum2);cacheAt=0;}
+ // When playing, C is worked out for every second need where needs lie close together, and drawn straight between them.
+ int stride=shared&&Unit<spread[b->horizon]*apart?2:1;
+ for(int i=0;i<m;i+=stride)extra[i]=correction(sum,sum2,gaps[i]);
+ if(stride==2){if(m%2==0)extra[m-1]=correction(sum,sum2,gaps[m-1]);for(int i=1;i<m-1;i+=2)extra[i]=extra[i-1]+(extra[i+1]-extra[i-1])*(gaps[i]-gaps[i-1])/(gaps[i+1]-gaps[i-1]);}
+ for(int i=0;i<m;i++)total+=w[need[i]]*sigmoid(odds(gaps[i])+extra[i]);
  return total;
 }
 static void only(int n,float *w){memset(w,0,Most*sizeof *w);if(n<Most)w[n<0?0:n]=1;}
@@ -216,7 +228,7 @@ static float result(const Side *x,const Side *y){int d=x->count!=y->count?x->cou
 static int searching,nes; // SEARCH_RIVAL in the environment: the rival is that network with race.c's search
 /* searcher.c twice: for the rival by the NES rule or by Tetrises, and by Tetrises for this side. */
 void nesOpen(const char*);void nesMove(const void*,int,int,void*);void rivalOpen(const char*);void rivalMove(const void*,int,int,void*);
-void mineJudge(float (*)(const void*,int,int,const float*,float));void mineOpen(const char*);void mineMiss(const float*,const float*);void mineWin(const void*,int,int,const float (*)[Most],int,int,void*);
+void mineJudge(float (*)(const void*,int,int,const float*,float));void mineOpen(const char*);void mineMiss(const float*,const float*);void mineAim(const void*,int,int,const float (*)[Most],void*);void mineMove(const void*,int,int,void*);void mineWin(const void*,int,int,const float (*)[Most],int,int,void*);
 static float judge(const void *b,int lines,int h,const float *w,float expect){Board a=*(const Board*)b;a.horizon=h;return reachAll(&a,lines,w,expect);}
 static void moveRival(Side *x,int piece,int turn){
  if(done(x))return;
@@ -229,6 +241,7 @@ static void moveRival(Side *x,int piece,int turn){
 static void moveSide(Side *x,int piece,int turn,int rule,const Side *rival){
  if(done(x))return;
  int mean;float chance,w[Made][Most];trained=rule;if(rule>=0)weigh(x,rival,w);
+ if(wide<0){Board a;if(rule<0)mineMove(&x->b,piece,x->end,&a);else mineAim(&x->b,piece,x->end,w,&a);landed(x,&a,turn);return;}
  if(wide){Board a;mineWin(&x->b,piece,x->end,rule<0?0:w,wide,narrow,&a);landed(x,&a,turn);return;}
  Board c[MAXC];int best=choose(&x->b,x->end,w,c,choices(&x->b,piece,c),&chance,&mean);if(best<0){x->b.finished=1;return;}
  if(rule>=0){moves++;changed+=best!=mean;}landed(x,c+best,turn);
@@ -270,7 +283,7 @@ static void compare(const char *positions,int count){
  }
 }
 int main(int argc,char **argv){
- assert(argc>=6);if(getenv("TRUST")&&strcmp(argv[1],"train"))trust=atof(getenv("TRUST"));if(getenv("SKIP"))skip=atof(getenv("SKIP"));if(getenv("WITHIN"))within=atoi(getenv("WITHIN"));openPoints(argv[2],argv[3]);
+ assert(argc>=6);if(getenv("TRUST")&&strcmp(argv[1],"train"))trust=atof(getenv("TRUST"));if(getenv("SKIP"))skip=atof(getenv("SKIP"));if(getenv("APART"))apart=atof(getenv("APART"));if(getenv("WITHIN"))within=atoi(getenv("WITHIN"));openPoints(argv[2],argv[3]);
  if(!strcmp(argv[1],"train")){train(strtoul(argv[4],0,10),atol(argv[5]));return 0;}
  if(!strcmp(argv[1],"check")){
   openTotal(argv[4]);FILE *f=fopen(argv[5],"rb");assert(f&&argc==7);Record r;
@@ -285,7 +298,7 @@ int main(int argc,char **argv){
  if(getenv("SEARCH_RIVAL")){(getenv("RIVAL_NES")?nesOpen:rivalOpen)(getenv("SEARCH_RIVAL"));rivals=searching=1;}
  nes=getenv("RIVAL_NES")!=0;
  if(!strcmp(argv[1],"solo")){assert(rivals&&argc==9);solo(argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
- if(getenv("SEARCH_MINE")){sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);mineOpen(argv[2]);mineMiss(spread,bias);if(trained>0||getenv("JUDGE"))mineJudge(judge);}
+ if(getenv("SEARCH_MINE")){if(!strcmp(getenv("SEARCH_MINE"),"adaptive"))wide=-1;else sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);if(getenv("MINE_PRICE"))setenv("PRICE",getenv("MINE_PRICE"),1);mineOpen(argv[2]);mineMiss(spread,bias);if(trained>0||getenv("JUDGE"))mineJudge(judge);}
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}
  assert(!strcmp(argv[1],"reach"));printf("game,need,tetrises,topped\n");

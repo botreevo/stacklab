@@ -131,7 +131,7 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 .chances .above i{background:#f1ac39}
 .chances .level i{background:var(--great)}
 .chances .level b{color:var(--great);font-weight:700}
-#goals{margin:0;min-width:84px;display:grid;grid-template-columns:auto auto;align-content:center;justify-content:space-between;column-gap:8px;font-size:12px;line-height:16px}
+#goals{margin:0;width:88px;flex:none;box-sizing:border-box;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:auto auto;align-content:center;justify-content:space-between;column-gap:8px;font-size:12px;line-height:16px}
 #goals:empty{display:none}
 #goals dt{font:inherit;white-space:nowrap;letter-spacing:0;text-transform:none}
 #goals dd{margin:0;font:inherit;font-weight:700;color:var(--text);text-align:right}

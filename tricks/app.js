@@ -167,13 +167,15 @@ Rules.useLuck((state,luck)=>{if(state.left===state.pieces)return Luck.FIRST[luck
 const USUAL=variantOf(Rules.DEFAULTS),SOUND=10,foreseeing=query.get('forecast')!=='off'&&!demo&&variantOf({...settings,luck:0})===USUAL;
 let wonder=null,wondered='',outlook=null,since0=null,settled=false,without=false; // since0: the game that the worker has the player's level for. settled: the page is up, and can be played. without: it couldn't be had in this game
 document.body.classList.toggle('readout',query.get('odds')==='on');
+// How good the player is, for the chances: all the page says about that, wherever the network is asked. The worker makes of it what the model wants.
+const strength=()=>Forecast.games(others(),USUAL);
 const others=()=>kept().filter(e=>game.over||e.id!==game.id); // the player's games, less an earlier state of the one in hand
 const COLUMNS=Array.from({length:11},(_,n)=>{const e=document.createElement('span'),bar=document.createElement('i'),b=document.createElement('b');b.textContent=n;e.append(bar,b);$('chances').append(e);return e});
 function lookAhead(){
  const on=foreseeing&&!barred&&!practice&&!settings.luck;$('forecast').hidden=!on;document.body.classList.toggle('foreseeing',on);
  if(!on||!settled||without||game.over||settings.pieces-game.placed<SOUND){if(wonder&&wonder.games)since0=null;wonder=null;wondered='';tell(null);advise(null);return}
  load();const state=Rules.stateOf(game.board,settings,game.placed,game.tricks),fresh=since0!==game.seed;if(fresh)tell(null);
- wondered=[game.seed,keyOf(state,0)].join();const goal=aimFor();wonder={key:wondered,state,piece:game.piece,...goal&&game.placed&&{goal},...(fresh||wonder&&wonder.games)&&{games:fresh?Forecast.games(others(),USUAL):wonder.games}};since0=game.seed;ask()}
+ wondered=[game.seed,keyOf(state,0)].join();const goal=aimFor();wonder={key:wondered,state,piece:game.piece,...goal&&game.placed&&{goal},...(fresh||wonder&&wonder.games)&&{games:fresh?strength():wonder.games}};since0=game.seed;ask()}
 // Once a new game is the better bet for matching the player's best, or for beating it in a game that has matched it, the New game button says so,
 // quietly. In the last pieces, where the forecast stops, it stays as it was, unless what is left can't be enough.
 let hinted=false;const aimFor=()=>{const mine=demo?null:best();return mine?Left.goal(game.tricks,mine.tricks,10):0};
@@ -395,7 +397,7 @@ function leftList(open){
   $('leftRows').classList.toggle('waits',!ready)};
  $('leftTitle').textContent=many(all.length,'unfinished game');$('leftNote').textContent='';const weighs=!!mine&&asked.length>0;lay({worth:[],rest:all},!weighs);$('leftRows').scrollTop=0;$('leftClose').focus({preventScroll:true});if(!weighs)return;
  const marks={},key=++weighed,some=data=>{if(sorting!==some||data&&data.key!==key)return;if(data){Object.assign(marks,data.marks);if(data.more)return}sorting=weigh=null;lay(Left.order(all,marks),true);$('leftRows').scrollTop=0};sorting=some;setTimeout(()=>some(null),PATIENCE);
- weigh={key,games:Forecast.games(others(),USUAL),left:asked.map(e=>({id:e.id,board:Array.from(e.board,Number),left:e.left,tricks:e.tricks,goal:Left.goal(e.tricks,mine.tricks,10)}))};load();ask()}
+ weigh={key,games:strength(),left:asked.map(e=>({id:e.id,board:Array.from(e.board,Number),left:e.left,tricks:e.tricks,goal:Left.goal(e.tricks,mine.tricks,10)}))};load();ask()}
 $('leftClose').onclick=()=>leftList(false);for(const e of document.querySelectorAll('.toLeft'))e.onclick=()=>{if(!catchUp())leftList(true)};
 $('leftRows').onclick=e=>{const b=e.target.closest('.left');if(!b||b.disabled||$('leftRows').classList.contains('waits'))return;if(catchUp()){leftList(false);return}
  if(goOn(b.dataset.id)){leftList(false);scrollTo(0,0)}else{b.disabled=true;$('leftNote').textContent='That game can’t be resumed any more.'}};

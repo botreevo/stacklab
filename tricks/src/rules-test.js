@@ -15,7 +15,7 @@ parts.left=()=>{
  assert.equal(ids([e('1',{seed:7}),e('2',{seed:7,practice:true,abandoned:false})]),'','its pieces have been played again');assert.equal(ids([e('1',{seed:7}),e('2',{seed:7,variant:V({luck:1}),model:'new'})]),'2,1','with other luck they are other pieces');
  assert.equal(ids([e('1',{variant:V({luck:1}),model:'old'}),e('2',{variant:V({luck:1}),model:'old+new'}),e('3',{stale:true}),e('4',{model:'old'})]),'4,3!,2,1!');
  assert.deepEqual([[0,3],[2,3],[3,3],[5,3],[9,10],[10,10]].map(([t,b])=>Left.goal(t,b,10)),[3,3,4,6,10,10]);
- const rows=Left.list(['1','2','3','4','5'].map(i=>e(i)),V(),'new'),o=Left.order(rows,{1:{chance:.5,restart:false},2:{chance:.9,restart:false},3:{chance:.1,restart:true},5:{chance:0,restart:true}});assert.deepEqual([o.worth,o.rest].map(a=>a.map(e=>e.id).join()),['2,1','5,4,3']);const hint=(was,chance,out)=>Left.suggest(was,{chance,goOnFrom:.1,restart:chance<.1},out);assert.deepEqual([hint(false,.11),hint(false,.09),hint(true,.11),hint(true,.14),hint(true,.16),hint(false,.5,true)],[false,true,true,true,false,true]);console.log('left ok')};
+ const rows=Left.list(['1','2','3','4','5'].map(i=>e(i)),V(),'new'),o=Left.order(rows,{1:{chance:.5,better:true},2:{chance:.9,better:true},3:{chance:.1,better:false},5:{chance:0,better:false}});assert.deepEqual([o.worth,o.rest].map(a=>a.map(e=>e.id).join()),['2,1','5,4,3']);const hint=(was,chance,out)=>Left.suggest(was,{chance,goOnFrom:.1,restart:chance<.1},out);assert.deepEqual([hint(false,.11),hint(false,.09),hint(true,.11),hint(true,.14),hint(true,.16),hint(false,.5,true)],[false,true,true,true,false,true]);{const many=['1','2','3','4','5','6','7'],o=Left.order(Left.list(many.map(i=>e(i)),V(),'new'),Object.fromEntries(many.map(i=>[i,{chance:i/10,better:true}])));assert.deepEqual([o.worth,o.rest].map(a=>a.map(e=>e.id).join()),['7,6,5,4,3','2,1'],'five at most')}console.log('left ok')};
 parts.deal=()=>{
 for(const s of['','pieces=50','pieces=10','pieces=37','last=off','pieces=1','pieces=10&last=off']){const v=R.settings('finish=off&'+s);for(const a of dealt(s?20000:games,v)){assert(count(a,0)>=R.most(v)&&count(a,6)%2===0&&(!v.last||a[a.length-1]===0),s+' '+a)}}
 const a=sample(dealt(games,S)),b=sample(rejected(games));
@@ -160,9 +160,11 @@ parts.model=()=>{const make=require('../luck-model.js'),model=make(weights()),{l
 parts.forecast=()=>{const F=require('../forecast.js'),r=R.mulberry32(12),flat=Array(11).fill(1/11),near=(a,b)=>assert(Math.abs(a-b)<1e-9,a+' '+b),S0=R.settings('');
  const empty=new Uint8Array(200),e=F.honest(flat,{board:empty,left:100,tricks:0});e.forEach(x=>near(x,1/11));
  const g=(level,tricks,p=flat)=>F.goals(p,level,tricks).map(([n,x])=>n+' '+F.percent(x));
- assert.deepEqual(g(null,0),[]);assert.deepEqual(g(5,2),['Match ~55%','Level up ~45%']);assert.deepEqual(g(5,5),['Match ✓','Level up ~45%']);assert.deepEqual(g(5,7),['Level up ✓','One more ~25%']);assert.deepEqual(g(5,10),['Level up ✓']);
- assert.deepEqual(g(10,3),['Match ~10%']);assert.deepEqual(g(9,3),['Match ~20%','Level up ~10%']);assert.deepEqual(g(0,0),['Match ✓','Level up ~90%']);
- assert.deepEqual([0,1e-9,.049,.05,.5,.951,1].map(F.percent),['0%','<5%','<5%','~5%','~50%','>95%','100%']);
+ assert.deepEqual(g(null,0),[]);assert.deepEqual(g(5,2),['Match 55%','Level up 45%']);assert.deepEqual(g(5,5),['Match ✓','Level up 45%']);assert.deepEqual(g(5,7),['Level up ✓','One more 27%']);assert.deepEqual(g(5,10),['Level up ✓']);
+ assert.deepEqual(g(10,3),['Match 9%']);assert.deepEqual(g(9,3),['Match 18%','Level up 9%']);assert.deepEqual(g(0,0),['Match ✓','Level up 91%']);
+ assert.deepEqual([0,1e-9,.0099,.01,.049,.374,.5,.99,.9901,1-1e-12,1,true].map(F.percent),['0%','<1%','<1%','1%','5%','37%','50%','99%','>99%','>99%','100%','✓']);
+ // Nothing that can still happen is said to be impossible, and nothing that can still fail is said to be certain.
+ assert.deepEqual(g(3,2,F.honest([0,0,0,1,0,0,0,0,0,0,0],{board:empty,left:80,tricks:2})),['Match >99%','Level up <1%']);assert.deepEqual(g(8,2,F.honest(flat,{board:empty,left:50,tricks:2})),['Match 0%','Level up 0%']);
  {const V='{"pieces":100,"last":true,"guarantees":false,"finish":2',board='01'.repeat(100),e=(variant,x)=>({variant,seed:7,tricks:1,placed:50,...x});
   assert.deepEqual(F.games([e(V+'}'),e(V+'}',{practice:true}),e(V+',"luck":1}',{abandoned:true,tricks:0,left:50,board}),e(V+'}',{abandoned:true}),e(V+'}',{placed:0}),e('{"pieces":50,"last":true,"guarantees":false,"finish":2}')],V+'}'),[
    {finished:true,tetrises:1,left:undefined,board:undefined,luck:0,practice:false,seed:7},{finished:true,tetrises:1,left:undefined,board:undefined,luck:0,practice:true,seed:7},{finished:false,tetrises:0,left:50,board:Array.from(board,Number),luck:1,practice:false,seed:7}])}

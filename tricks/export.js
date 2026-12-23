@@ -5,7 +5,8 @@ const Export=(()=>{
  const whole=n=>Number.isSafeInteger(n)&&n>=0,round=n=>Number.isFinite(n)&&n>0?Math.round(n):0,LETTERS='IOJLSZT';
  // Those with everything a record needs. The rest are part of the balance.
  const complete=e=>/^[\w-]{8,64}$/.test(e.id)&&whole(e.at)&&whole(e.seed)&&e.placed>0&&e.moves.length===2*e.placed&&e.pieces.length>=e.placed&&e.variant.length<=200;
- const record=e=>({id:e.id,variant:e.variant,seed:e.seed,pieces:e.pieces,moves:e.moves,times:Array.isArray(e.times)?e.times.map(round):[],ms:round(e.ms),began:whole(e.began)?e.began:Math.max(0,e.at-round(e.ms)),ended:e.at,practice:!!e.practice,rules:1,luck:e.model||''});
+ // ended is 0 for a game that was left, as it can be gone on with. closed: but not any more, because its pieces have been played again.
+ const record=(e,closed)=>({id:e.id,variant:e.variant,seed:e.seed,pieces:e.pieces,moves:e.moves,times:Array.isArray(e.times)?e.times.map(round):[],ms:round(e.ms),began:whole(e.began)?e.began:Math.max(0,e.at-round(e.ms)),ended:e.abandoned?0:e.at,practice:!!e.practice,rules:1,luck:e.model||'',closed:!!closed});
  // What was played before games were kept, or has been lost from them since: the totals and the bests, less the games there are. It is worked out
  // once and then kept, as later games would change it. hand: the game in hand, which will be a record of its own, so its pieces are left out,
  // but for those that are in what was kept of it when it was left.
@@ -20,6 +21,7 @@ const Export=(()=>{
    const made=games.filter(e=>e.variant===v&&!e.practice&&(e.tricks||!e.abandoned)&&e.tricks===b.tricks).length,extra=(b.count||1)-made;
    if(extra>0)of(v).best={tricks:b.tricks,count:extra,ms:round(b.ms),times:(b.times||[]).map(round)}}
   return{id:'balance-'+id,balance:out}}
- const file=(log,before,at)=>({app:'stackery',v:2,at,records:[...Object.keys(before.balance).length?[before]:[],...log.filter(complete).map(record)]});
+ const file=(log,before,at)=>{const games=log.filter(complete),of=e=>e.seed+' '+e.variant,times={};for(const e of log)if(e.placed)times[of(e)]=(times[of(e)]||0)+1;
+  return{app:'stackery',v:2,at,records:[...Object.keys(before.balance).length?[before]:[],...games.map(e=>record(e,e.abandoned&&(e.closed||e.practice||times[of(e)]>1)))]}};
  return{complete,record,balance,file}})();
 if(typeof module!=='undefined')module.exports=Export;

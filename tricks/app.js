@@ -23,9 +23,9 @@ const named=settings.pieces===100; // levels are for the full game: with any oth
 const LOG='tricks-games',LOGGED=4000,logged=()=>{const all=fetched(LOG);return Array.isArray(all)?all:[]};
 const kept=()=>logged().filter(e=>isObject(e)&&isVariant(e.variant)&&isCount(e.placed)&&isCount(e.tricks)&&typeof e.pieces==='string'&&typeof e.moves==='string'&&/^[IOJLSZT]*$/.test(e.pieces)&&/^([0-9a-z]{2})*$/.test(e.moves));
 const playedBefore=(seed,v)=>kept().filter(e=>e.seed===seed&&e.variant===v&&e.placed);
-function keep(g,variant,ms,practice,quit){
- const all=logged();
- all.push({at:Date.now(),variant,of:g.settings.pieces,seed:g.seed,tricks:g.tricks,placed:g.placed,topped:g.topped,ms:Math.round(ms),...Trail.pack(g),...practice&&{practice},...g.model&&{model:g.model},
+function keep(g,variant,ms,practice,quit,times){
+ const all=logged(),taken=new Set(all.map(e=>e&&e.at));let at=Date.now();while(taken.has(at))at++; // no two at the same time: it tells them apart in a saved file
+ all.push({at,variant,of:g.settings.pieces,seed:g.seed,tricks:g.tricks,placed:g.placed,topped:g.topped,ms:Math.round(ms),times:times.map(t=>Math.round(t)),...Trail.pack(g),...practice&&{practice},...g.model&&{model:g.model},
   ...quit&&{abandoned:true,left:g.settings.pieces-g.placed,board:Array.from(g.board,v=>v?1:0).join('')}});
  for(let n=LOGGED;n>=1;n>>=1)try{localStorage.setItem(LOG,JSON.stringify(all.slice(-n)));return}catch{}} // if there is no room, the oldest go
 // Every piece ever placed here, by type, kept apart for each variant and for practice. It goes up as they are placed, and only the first time is
@@ -46,6 +46,21 @@ function carry(){
   const to=JSON.stringify({...s,guarantees:false,finish:2}),now=all[to],count=b=>b.count||1;
   all[to]=!now||was.tricks>now.tricks?was:was.tricks<now.tricks?now:{...better(was,now)?was:now,count:count(was)+count(now)}}
  write({best:all,carried:true})}
+// Games were kept without the times of their tricks at first. The best ones had them, so they are given back, once.
+function timed(){
+ const all=logged(),bests=read().best||{};let found=false;
+ for(const e of all)if(isObject(e)&&!e.times&&!e.practice){const b=bests[e.variant];if(b&&b.times&&b.times.length&&b.tricks===e.tricks&&Math.round(b.ms)===e.ms){e.times=b.times.map(t=>Math.round(t));found=true}}
+ if(found)try{localStorage.setItem(LOG,JSON.stringify(all))}catch{return}write({timed:true})}
+// Every game as text for a file, or null if this browser has no room for what has to stay the same from one file to the next.
+const OWN='tricks-id',BEFORE='tricks-before'; // a random name for this browser, and what came before the games: see export.js
+function games(){
+ const s=read().game,hand=s&&(g=>g&&{variant:s.variant,practice:!!s.practice,placed:g.placed,pieces:Trail.pack(g).pieces})(replay(s,settingsOf(s.variant))),log=kept();
+ let id=fetched(OWN),before=fetched(BEFORE);
+ try{
+  if(typeof id!=='string'){id=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('');localStorage.setItem(OWN,JSON.stringify(id))}
+  if(!isObject(before)){before=Export.balance(log,read().best||{},tally()||{},hand,id);localStorage.setItem(BEFORE,JSON.stringify(before))}
+ }catch{return null}
+ return JSON.stringify(Export.file(log,before,id,Date.now()))}
 // ---------------------------------------------------------------- state
 let game,ps=[],centres=[],targets=[],lock=-1,dirty=true,flash=null,armed=0;
 let barred=false; // a link that can't be played here, or not yet
@@ -219,7 +234,7 @@ function settle(g,v,now,practice,quit){
  practice=practice||playedBefore(g.seed,v).length>0;
  const old=(read().best||{})[v],counts=!practice&&(now.tricks>0||!quit),up=counts&&(!old||now.tricks>old.tricks),same=counts&&!up&&now.tricks===old.tricks;
  const mine=up?{...now,count:1}:same?{...better(now,old)?now:old,count:(old.count||1)+1}:old;
- keep(g,v,now.ms,practice,quit);if(up||same)write({best:{...read().best,[v]:mine}});
+ keep(g,v,now.ms,practice,quit,now.times||[]);if(up||same)write({best:{...read().best,[v]:mine}});
  return{old,mine,up,same,practice}}
 const result=()=>({tricks:game.tricks,times,ms:spent});
 function finish(done=demo?{}:settle(game,variant,result(),practice),quit){
@@ -327,8 +342,11 @@ function stats(open){
  rest();const mine=best(),most=Math.max(1,...life.types);
  $('statsLevel').textContent=mine?(named?'':'Best: ')+standing(mine)+withLuck(settings.luck):'';$('statsAll').textContent=many(life.all,'piece');$('statsNote').textContent=life.practice?`${many(life.practice,'piece').split(' ')[0]} in practice`:'';
  ROWS7.forEach((e,p)=>{const[,bar,n,share]=e.children,x=life.types[p];bar.style.setProperty('--w',100*x/most+'%');n.textContent=many(x,'').split(' ')[0];share.textContent=life.all?(100*x/life.all).toFixed(1)+'%':''});
- $('statsClose').focus({preventScroll:true})}
+ $('toFile').hidden=!life.all;$('toFile').textContent='Save my games to a file';$('statsClose').focus({preventScroll:true})}
 $('say').onclick=$('lifetime').onclick=()=>stats(true);$('statsClose').onclick=()=>stats(false);
+$('toFile').onclick=()=>{
+ const text=games();if(!text){$('toFile').textContent='No room to do that in this browser';return}
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.href=url;a.download='my-games.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)};
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('stats').hidden)stats(false);if(!$('ask').hidden)warn(false)});
 // ---------------------------------------------------------------- a myth
 let rain=0;
@@ -343,6 +361,7 @@ $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 // ----------------------------------------------------------------
 if(!demo&&!read().carried)carry();
 if(!demo&&!tally())countKept();
+if(!demo&&!read().timed)timed();
 function enter(){if(demo)begin(newSeed());else if(!resume(read().game))begin(linked());seen=stored()}
 // Opened from a link to a game with luck that hasn't been played here: it has to be the same game here. Until that is known, and if it isn't,
 // nothing is touched: the game in hand stays as it was, behind an empty board.

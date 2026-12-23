@@ -259,3 +259,21 @@ Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-
 - **Price, fixed at 04:38 UTC from [timing](results/tetris-recipe/search-timing.csv) alone, before any race:** .00068, at 0.995 ± 0.029 of the unchanged networks' time. At .00072 it was 0.956 and at .00064 1.033.
 - **Measure:** Tetrises a race, smaller less unchanged, paired by seed, with the luck out and `models/taught/five-pair-1-24000-avg3000.bin` as the judge. The error is the spread between the eight pairs. The plain difference, NES score, topping out and each side's average luck are given beside it.
 - **Rule, the same as without search.** Level: -0.10 or better, and the parts stay out. Worse: below -0.10 and more than twice the error below zero, and they go back in for play with search. Anything else is unresolved, and the write-up says so. No races or seeds are added.
+
+## Record attempt at 340 pieces (written 23 December, 05:00 UTC; proposed, waiting for the coordinator's yes, no race played)
+
+[It leads the record setting by 0.32 ± 0.03 Tetrises on development blocks](RESULTS.md#which-network-goes-for-the-record). This confirms it once on blocks 100–115.
+
+| | New player | Record setting |
+|---|---|---|
+| Network | `models/taught/tetris-only-1-24000-avg3000.bin` | `models/taught/five-pair-1-24000-avg3000.bin` |
+| Pruner, `PRUNE=99,.8` | `models/pruner/tetris-only-1-24000-avg3000-medium.net` | `models/pruner/five-642556484-8200-medium.net` |
+| Table | `models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt` | `models/adaptive/run1-three-ahead.txt` |
+| Price | .0002 | .00115 |
+| Build, beside `-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3` | `-DMEMO=18 -DFAST=1 -DWAYS=1024 -DTETRIS_ONLY=1` | `-DMEMO=18` (same play as the record build) |
+
+- **Races:** all 4,096 of blocks 100–115, once each. The record setting is played again only to record its luck. Its scores are first compared with the stored races, and any that differ are reported.
+- **Main test:** Tetrises a race, paired, plain. It's a new record if the lead is more than two standard errors. The expected error is ± 0.055, against an expected lead of about 0.3.
+- **Beside it:** the same with the luck out (expected error ± 0.018), judged by `five-pair-1-24000-avg3000` and also by `five-pair-2-24000-avg3000`; each player's average luck and its error; NES score; topping out, in all and with 20 or more pieces left.
+- **Equal time:** 0.999 ± 0.017 of the record build's, over 240 races taking turns, measured before the plan.
+- **Nothing is chosen from these races,** and whatever they show is published.

@@ -1,0 +1,6 @@
+#!/bin/bash
+# run.sh DIR MODEL HEAD FIRST TENMODEL : 50,000 games of goals 3-9, 200,000 of goals 1, 2 and 10 (the ten player), 400,000 of the ten player alone, and the ordinary player on the same deals. SMALL=1: a tenth
+cd /home/user/work/w/goals; D=$1; mkdir -p $D; C=5000; A=10; L=40; [ -n "$SMALL" ] && C=1000 A=4 L=4
+export OPENBLAS_NUM_THREADS=1; H=/home/user/work/turbostack/training/models/hundred/known-i-1-6000-avg3000.bin
+{ for i in $(seq 0 $((L-1))); do echo o $D/ord-$i 0 $(($4+i*C)) $C; done; for i in $(seq 0 $((2*L-1))); do echo t $D/ten-$i 0 $(($4+200000+i*C)) $C; done; for i in $(seq 0 $((L-1))); do echo p $D/10-$i 10 $(($4+i*C)) $C; done; for g in 9 8 7 6 5 4 3; do for i in $(seq 0 $((A-1))); do echo p $D/$g-$i $g $(($4+i*C)) $C; done; done
+for g in 1 2; do for i in $(seq 0 $((L-1))); do echo p $D/$g-$i $g $(($4+i*C)) $C $([ $i -ge $A ] && echo short); done; done; } | M=$2 E=$3 T=$5 O=$H TEN_TABLE=/home/user/work/w/ten/table10.bin xargs -P${P:-4} -L1 bash -c 'if [ $0 = o ]; then [ -s $1.csv ] || { new/hundred-1 $3 $4 0 $O > $1.tmp && mv $1.tmp $1.csv; }; elif [ $0 = t ]; then [ -s $1.csv ] || { ../ten/tenplay $3 $4 0 $T > $1.tmp && mv $1.tmp $1.csv; }; else python3 fin/part.py $1 $2 $3 $4 $M $E $T $5; fi'

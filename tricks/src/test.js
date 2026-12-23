@@ -83,7 +83,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    for(const left of[3,2,1]){const want=await p.evaluate(left=>{const k=ps.findIndex(m=>left===1?Rules.after(game.board,game.piece,m).full.length===4:Rules.keeps(game.board,game.piece,m,1,left));return{k,point:targets[k]}},left);assert.equal(await dragTo(p,f,want),want.k);await tap(p,f)}
    assert(await p.isVisible('#myth'));await p.waitForTimeout(2400);await p.tap('#mythOn');await p.tap('#link');await p.waitForURL(u=>u.search==='?finish=2');await near(p);await p.evaluate(()=>scrollTo(0,999));await shot(p,'tail-game');
    const v=await Promise.all(['','?finish=3','?finish=on','?evens=off','?guarantees=off'].map(async q=>(await open({},q)).evaluate(()=>variant.slice(26)+'|'+document.getElementById('rules').textContent)));
-   assert.deepEqual(v.map(x=>x.split('|')[0]),['"guarantees":true}','"guarantees":true,"finish":true}','"guarantees":true,"finish":2}','"longs":true,"evens":false}','"guarantees":false}']); assert.deepEqual(p.errors,[]);console.log('boards tried',tries+1)},
+   assert.deepEqual(v.map(x=>x.split('|')[0]),['"guarantees":true}','"guarantees":true,"finish":true}','"guarantees":false,"finish":2}','"longs":true,"evens":false}','"guarantees":false}']); assert.deepEqual(p.errors,[]);console.log('boards tried',tries+1)},
   rotate:async()=>{const p=await open({viewport:{width:1280,height:800}},'?seed=1');
    // A piece with four turns: each way of rotating steps once through them, holds the turn while aiming, and lets go for the next piece.
    await p.evaluate(()=>{game.piece=6;ready()});const r=await box(p),turn=()=>near(p).then(()=>p.evaluate(()=>ps[hovered()].turn));await p.mouse.move(r.x+r.width/2,r.y+r.height*.9);

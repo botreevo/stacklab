@@ -196,6 +196,20 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Fixed at 08:54 UTC, before the races:** the error variance falls by 16.0 ± 1.9% and 16.6 ± 2.0% on 3,418 fresh test positions. Both networks (`models/playouts/tetris-only-1-searchfit-440k-{1,2}.bin`) race at price .00026: 947 and 949 network evaluations a move against 961 for Tetris-only 1 at .0002, over 128 races on block 60.
 - **Result:** the mean lead is +0.074 ± 0.016 Tetrises, luck out, both seeds alike. That's in the expected range but under the 0.09 a second round needed ([results](RESULTS.md#four-times-the-labels)).
 
+## Why doesn't less error make more Tetrises? (fixed 23 December, 09:55 UTC, before any of its positions)
+
+Labels from playouts cut the search's error on test positions by 10%, and four times as many by 16%. The races don't follow: +0.090 ± 0.018 Tetrises for the first network, +0.074 ± 0.016 for the second two. Where does it go, and what would pay better?
+
+**What's already known, before anything new is played.** The changed choices on 3,418 test positions are worth 0.57 ± 0.2 points each for the second networks. 42% of moves have a rival, so that's about 80 points a race, 0.07 Tetrises, just what they raced. For the first network it's 0.16 ± 0.22, about 0.02, and it raced 0.09. So the second networks aren't short of what the test says. The odd one is the first network's race, which may have been lucky. Topping out isn't it either: the extra races that top out do so with 0 to 10 pieces to come, and those with more than 40 to come number 79 and 98 against 83.
+
+**The measurement** ([`src/changes.c`](src/changes.c)). What a new network gains over an old one is exactly the sum, over the moves of the new one's own races, of how much better its choice is than the old one's there, if the old one plays on from both. The two agree on about 98% of moves, so only the rest need playing on. That has far less noise than racing them, and says where each point comes from.
+
+- **Three pairs:** the first network against Tetris-only 1; four times the labels, seed 1, against Tetris-only 1; and four times, seed 1, against the first network. The new network's races, 1,500 each, 340 pieces, seed 42001, the same pieces for all. Both choose with the races' search (.0002, or .00026 for four times the labels; up to three ahead). Every move where they differ is played on 16 times from each landing, same pieces, by the old network's cheap search (two ahead, .01) for 30 pieces, luck out. Seeds 42001 to 42099 are mine.
+- **Main numbers:** the gain a race after 10 and after 30 pieces, for each pair, beside the races. Expected error at 30 pieces: about 0.01 Tetrises. If the third pair is at 0.03 or more, less error did mean more Tetrises, and the races hid it. If it's within two errors of 0 and under 0.03, it didn't.
+- **Splits, named now:** pieces to come (over 200, 60 to 200, under 60); [the holes rule](RESULTS.md#where-the-rest-of-the-headroom-is); how far apart the old network's search puts the two landings (under 10 points, 10 to 30, more). Also how many changes are for the worse, with the playouts' noise taken out.
+- **Weak points:** the player that plays on is weaker than the one that raced, and after 30 pieces the old network's value stands for the rest. So a gain that only it can't see is missed.
+- **Result to end with:** one or two changes to the targets, weights or search, with the gain I'd expect from each.
+
 ## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
 
 **Changed at 09:42 UTC, before any fit:** the races gave a lead of 0.074 Tetrises, under the 0.09 a second round needed, so no more labels will be made whatever this says. The coordinator keeps it as information, and Turbo2 makes the four fits as well.

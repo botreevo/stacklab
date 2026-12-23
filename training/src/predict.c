@@ -11,7 +11,7 @@
 #include "net.h"
 enum {Most=10,Out=Most+1,Shares=17,Told=INPUTS-16};
 _Static_assert(Told>=Shares+12&&SPATIAL&&!Extra,"build with INPUTS=48 and SPATIAL=1");
-typedef struct {uint16_t rows[20];uint8_t left,made,final,topped,goal,aim,none[2];float dropped;uint32_t game;} Seen; // as dropplay.c writes them
+typedef struct {uint16_t rows[20];uint8_t left,made,final,topped,goal,aim,decided,none;float dropped;uint32_t game;} Seen; // as dropplay.c writes them
 _Static_assert(sizeof(Seen)==56,"no holes");
 typedef struct {float w[D+1][Out];} Head;
 static struct {Head net,target,m,v;} head;

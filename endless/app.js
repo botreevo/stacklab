@@ -177,7 +177,7 @@ async function replan(){
 // The slider: the next piece the network places is played for the new rate.
 function setTarget(){
  target=+$('target').value;$('targetOut').textContent=target+'%';
- const e=estimate(target);$('estimate').textContent=e?`${strength?'With ordinary pieces, about':'About'} ${million(+e[0].toPrecision(2))} ${Say.many} a game, ${lasts(e[0],target)} at NES level 29 speed, estimated`:Say.Many+' a game: not measured at this rate';
+ const e=estimate(target);$('estimate').textContent=e?`${strength?'With ordinary pieces, about':'About'} ${million(+e[0].toPrecision(2))} ${Say.many} a game, ${lasts(e[0],target)} at NES level 29 speed, ${e.guess?'a guess between measured rates':'estimated'}`:Say.Many+' a game: not measured at this rate';
  plans=null;if(game&&picking)replan();
  if(game)draw()}
 async function deal(){
@@ -225,13 +225,14 @@ async function take(){
  ({game,done,past,over}=at);({color:board,random,ranks}=r);describe();save()}
 const million=x=>{const n=Number(x.toPrecision(3));return n>=1e6?n/1e6+' million':fmt(n)};
 // Estimated Tetrises a game at a rate, with the estimates' 95% range and the pieces, between the rates it was measured at and never past them.
+// Where one network hands over to the next, it reads across the gap between their measured rates and says so.
 function estimate(t){
- const l=config.networks[playerAt(t).net].lives,i=l.findIndex((x,i)=>i&&l[i-1][0]<=t&&t<=x[0]);if(i<0)return null;
- const[a,b]=[l[i-1],l[i]],f=(t-a[0])/(b[0]-a[0]);return a.slice(1).map((x,k)=>x*(b[k+1]/x)**f)}
+ const l=config.networks.flatMap((n,k)=>n.lives.map(x=>[...x,k])),i=l.findIndex((x,i)=>i&&l[i-1][0]<=t&&t<=x[0]);if(i<0)return null;
+ const[a,b]=[l[i-1],l[i]],f=(t-a[0])/(b[0]-a[0]);return Object.assign(a.slice(1,5).map((x,k)=>x*(b[k+1]/x)**f),{guess:a[5]!==b[5]})}
 // How long a game with that many Tetrises lasts at the NES's pace. A piece is a tenth of a Tetris's worth of cells.
 function lasts(tetrises,t){
  const p=config.networks[playerAt(t).net].nes,i=Math.max(1,p.findIndex(x=>t<=x[0])),[a,b]=[p[i-1],p[i]],perSecond=a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]),days=tetrises/(t/100*.1)/perSecond/86400;
- return'about '+(days<600?+days.toPrecision(2)+' days':+(days/365.25).toPrecision(2)+' years')}
+ return'about '+(days<2?+(days*24).toPrecision(2)+' hours':days<600?+days.toPrecision(2)+' days':+(days/365.25).toPrecision(2)+' years')}
 async function restart(){playing=false;while(busy)await frame();busy=true;try{await newGame()}catch(e){tell(e.message)}busy=false;draw()}
 $('fresh').onclick=restart;$('reset').onclick=async()=>{if(!confirm('Clear every game counted in this browser, at every setting?'))return;playing=false;while(busy)await frame();done={};past=[];await restart()};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,on=e.target;
@@ -241,16 +242,16 @@ addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventLis
 // ---------------------------------------------------------------- starting
 function describe(){
  const c=config.checked,lives=config.networks.flatMap(n=>n.lives);
- const p=[`A small network plays, and it never knows which piece comes next. When a board looks risky it stops to think: it takes its ${config.searchTop} best landings and scores each by how well it could play all seven pieces that might follow, treating them as equally likely, whatever the dial says. A game ends when a column is above 15 rows once lines have cleared, and then the next one starts.`,
-  `<strong>Target ${Say.rate}</strong> is the share of its cleared lines that it should clear four at a time. One network plays every rate. It was trained where only ${Say.many} score, and told how many of them dying would cost, anywhere from 40,000 to 12 million. The slider picks the cost that gives the rate you ask for: the more dying costs, the more often it takes the safe landing instead. You can move it during a game. The rate is a long-run average, so a few hundred pieces will wander from it.`,
-  `<strong>${Say.Many} a game are estimates.</strong> Games this long are too rare to count, so they come from replaying risky moments many times, with the thinking on and ordinary pieces: ${lives.map(l=>`${million(+l[1].toPrecision(2))} at ${Math.round(l[0])}% (${million(+l[2].toPrecision(2))} to ${million(+l[3].toPrecision(2))})`).join(', ')}. The ranges are 95% and a little narrow. The page fills in between those rates and says nothing beyond them. Your own tally won’t settle this: one average game is tens or hundreds of millions of pieces.`,
+ const p=[`A small network plays, and it never knows which piece comes next. When a board looks risky it stops to think, and above ${config.networks[0].rates[1]}% it thinks on every move: it takes its ${config.searchTop} best landings and scores each by how well it could play all seven pieces that might follow, treating them as equally likely, whatever the dial says. A game ends when a column is above 15 rows once lines have cleared, and then the next one starts.`,
+  `<strong>Target ${Say.rate}</strong> is the share of its cleared lines that it should clear four at a time. One network plays up to ${config.networks[0].rates[1]}% and another above it. They were trained where only ${Say.many} score, and told how many of them dying would cost, from as few as 3 to as many as 12 million. The slider picks the cost that gives the rate you ask for: the more dying costs, the more often it takes the safe landing instead. You can move it during a game. The rate is a long-run average, so a few hundred pieces will wander from it.`,
+  `<strong>${Say.Many} a game are estimates.</strong> Games this long are too rare to count, so they come from replaying risky moments many times, with the thinking on and ordinary pieces: ${lives.filter((l,i)=>!i||l[1]!==lives[i-1][1]).map(l=>{const m=lives.findLast(x=>x[1]===l[1]);return`${million(+l[1].toPrecision(2))} at ${Math.round(l[0])}${m===l?'':' to '+Math.round(m[0])}% (${million(+l[2].toPrecision(2))} to ${million(+l[3].toPrecision(2))})`}).join(', ')}. The ranges are 95% and a little narrow. The page fills in between those rates and says nothing beyond them. Your own tally won’t settle this: at most rates one average game is millions of pieces or more.`,
   `<strong>NES level 29 speed</strong> is an estimate of the original game’s timing: a piece falls a row a frame, 60 a second, and locks. Any lines clear, and then there is a short wait, longer the higher it landed. That is a little under two pieces a second. It assumes every landing can be reached in time, which a player there often couldn’t do. The NES also deals its pieces with slightly different odds.`,
-  `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers. Above the green dashed line it stops to think.`,
+  `<strong>The risk line is the network’s own opinion</strong> after each piece, and it runs too low, most of all on calm boards. Read the ups and downs, not the exact numbers. Above the green dashed line it stops to think. At rates where it thinks on every move there is no line.`,
   `<strong>Unkind pieces.</strong> Another network, trained only to survive, ranks the seven pieces for each board. No piece is ever blocked: the dial makes the worst up to twice as common as normal and the best as rare as one in 700. The player wasn’t trained for unkind pieces, so it falls short of its target rate with them.`,
   `<strong>You pick.</strong> You can choose the pieces yourself, one at a time, and hand back to chance whenever you like. Hover over a piece, or tap it once, to see exactly where the network would put it. It never learns that you looked: it still finds out what each piece is only when it is dealt.`,
   `<strong>The maximum score</strong> is what clearing every line in a ${Say.one} would earn: 120 points a piece.`,
   `Everything runs on your device. It stops while the tab is hidden, and flat out it uses one processor core and more battery.`];
- if(c.pieces)p.push(`<strong>Checked.</strong> With the thinking on, over ${million(c.ratePieces)} pieces each, it made ${c.rates.map(([t,r])=>`${r}% when asked for ${t}%`).join(', ')}. The program on this page made exactly the same moves as a native build of the same code over ${fmt(c.pieces)} pieces, and over ${fmt(c.pieces)} more with the dial at ${c.dial}. The program that trained the network adds up its numbers in a different order. Asked about the same ${fmt(c.trainerPieces)} boards, it chose differently on ${fmt(c.differ)}.`);
+ if(c.pieces)p.push(`<strong>Checked.</strong> With the thinking on, over ${million(c.ratePieces)} pieces each, it made ${c.rates.map(([t,r])=>`${r}% when asked for ${t}%`).join(', ')}. Above that, over ${fmt(c.highPieces)} pieces each, it made ${c.highs.map(([t,r])=>`${r}% for ${t}%`).join(', ')}. The program on this page made exactly the same moves as a native build of the same code over ${fmt(c.pieces)} pieces, and over ${fmt(c.pieces)} more with the dial at ${c.dial}. The program that trained the network adds up its numbers in a different order. Asked about the same ${fmt(c.trainerPieces)} boards, it chose differently on ${fmt(c.differ)}.`);
  $('marks').textContent='';
  for(const k of config.marks){const e=document.createElement('span');let i=0;while(i<STRENGTHS.length-2&&STRENGTHS[i+1]<k.at)i++;e.style.left=(i+(k.at-STRENGTHS[i])/(STRENGTHS[i+1]-STRENGTHS[i]))/(STRENGTHS.length-1)*100+'%';e.textContent=k.label;$('marks').append(e)}
  $('notes').innerHTML='<h2>About</h2>'+p.map(x=>`<p>${x}</p>`).join('')}

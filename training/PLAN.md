@@ -241,3 +241,13 @@ The four-network teacher missed the [rule set for it](#is-the-four-network-teach
 - **The rule, from the coordinator:** if the students don't lead by 0.05 or more, teaching from networks of our own strength is closed, and longer self-play is the comparison that matters.
 - **Also reported, deciding nothing:** the controls less `tetris-only-1-24000` on the same races, which says what longer self-play alone brings.
 - **Limits:** two seeds a side. The ± is race luck only and leaves out the spread between seeds, so each seed is shown.
+
+## The simple recipe with parts left out, with search at 8,200 updates (fixed 23 December, 04:35 UTC, before any race)
+
+Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-tetrises-only) when the residual layer and the survival output are left out: +0.06 ± 0.08 Tetrises a race over eight seeds. Is that still so when both sides search for the same time?
+
+- **Networks:** the same sixteen, eight pairs by seed, each at 8,200 updates, all with a right well. No training and no choosing.
+- **Races:** 340 pieces, blocks 0–3, 1,024 races a network, once, the same pieces for all. Up to three pieces ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`, `TETRIS_ONLY=1`, as in the full-length plan above. The unchanged networks play at price .001.
+- **Equal time.** The smaller networks are built with `-DRESIDUAL=0`, which takes less time a board. Their price is set by timing on block 60, two networks a side, alternating on one core with the others idle, to within 3% of the unchanged networks' time a move. One price for all eight. No score of a timing race is looked at before the price is fixed. The time a move in the races themselves is reported too.
+- **Measure:** Tetrises a race, smaller less unchanged, paired by seed, with the luck out and `models/taught/five-pair-1-24000-avg3000.bin` as the judge. The error is the spread between the eight pairs. The plain difference, NES score, topping out and each side's average luck are given beside it.
+- **Rule, the same as without search.** Level: -0.10 or better, and the parts stay out. Worse: below -0.10 and more than twice the error below zero, and they go back in for play with search. Anything else is unresolved, and the write-up says so. No races or seeds are added.

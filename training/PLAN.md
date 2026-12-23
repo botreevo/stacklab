@@ -326,6 +326,7 @@ Paid for Tetrises only after 1,000 updates on line scores, the [simple recipe](R
 - **How far from the best:** the same new networks against taught seed 1 at price .00115 on the same races. This describes the gap and decides nothing.
 - **Without the residual layer and the survival output** (Turbo7's runs, added before any race): the same four seeds, flags and steering, plus `-DRESIDUAL=0 -DSURVIVAL=0`, against the new networks above as their unchanged pairs. Same races, search and judge, and one price of their own set by timing in the same way. The parts can go at full length if the mean over the four pairs is -0.10 or better. They stay if it is below -0.10 by more than twice its error. Anything else is unresolved. These runs decide nothing about the first question.
 - **If three pairs finish well before the fourth,** they may be reported as three of four, but the rule is applied only to all four.
+- **Result: better,** +0.22 ± 0.02 over the four pairs, all four ahead. Level with taught seed 1, 0.00 ± 0.02. [Table](RECIPE.md#at-full-length-with-search).
 
 ## Rows only at full length (fixed 23 December, 08:25 UTC, before any of these runs)
 

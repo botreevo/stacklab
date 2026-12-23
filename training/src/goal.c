@@ -210,7 +210,8 @@ static float result(const Side *x,const Side *y){int d=x->count!=y->count?x->cou
 static int searching,nes; // SEARCH_RIVAL in the environment: the rival is that network with race.c's search
 /* searcher.c twice: for the rival by the NES rule or by Tetrises, and by Tetrises for this side. */
 void nesOpen(const char*);void nesMove(const void*,int,int,void*);void rivalOpen(const char*);void rivalMove(const void*,int,int,void*);
-void mineOpen(const char*);void mineMiss(const float*,const float*);void mineWin(const void*,int,int,const float (*)[Most],int,int,void*);
+void mineJudge(float (*)(const void*,int,int,const float*,float));void mineOpen(const char*);void mineMiss(const float*,const float*);void mineWin(const void*,int,int,const float (*)[Most],int,int,void*);
+static float judge(const void *b,int lines,int h,const float *w,float expect){Board a=*(const Board*)b;a.horizon=h;return reachAll(&a,lines,w,expect);}
 static void moveRival(Side *x,int piece,int turn){
  if(done(x))return;
  if(searching){Board a;(nes?nesMove:rivalMove)(&x->b,piece,x->end,&a);landed(x,&a,turn);return;}
@@ -226,16 +227,18 @@ static void moveSide(Side *x,int piece,int turn,int rule,const Side *rival){
  Board c[MAXC];int best=choose(&x->b,x->end,w,c,choices(&x->b,piece,c),&chance,&mean);if(best<0){x->b.finished=1;return;}
  if(rule>=0){moves++;changed+=best!=mean;}landed(x,c+best,turn);
 }
+static double spent[2],played[2]; // seconds and moves of each side
 static void matches(int rule,const char *starts,int first,int count){ // a start is two records with their head starts in `points`, 1200 a Tetris
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,tetrises,rival_tetrises,last,rival_last,topped,rival_topped,pieces\n");
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++)for(int seat=0;seat<2;seat++){
   if(seat&&!memcmp(r[0].rows,r[1].rows,sizeof r[0].rows)&&r[0].lines==r[1].lines&&r[0].points==r[1].points)break; // the same match again
   Side x[2];for(int k=0;k<2;k++){Record *a=r+(k^seat);x[k]=(Side){boardOf(a->rows),a->lines,a->points/Unit,0};}
   Pieces rng={r[0].game}; // both move on the same piece, neither seeing the other's landing for it
-  int turn=0;while(!done(x)||!done(x+1)){int p=nextPiece(&rng);Side was=x[0];turn++;moveSide(x,p,turn,rule,x+1);if(rivals)moveRival(x+1,p,turn);else moveSide(x+1,p,turn,-1,&was);}
+  int turn=0;while(!done(x)||!done(x+1)){int p=nextPiece(&rng);Side was=x[0];turn++;double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(rivals)moveRival(x+1,p,turn);else moveSide(x+1,p,turn,-1,&was);
+   if(live){spent[0]+=t1-t0;played[0]++;}if(liveRival){spent[1]+=now()-t1;played[1]++;}}
   printf("%d,%d,%.1f,%d,%d,%d,%d,%d,%d,%d\n",first+i,seat,result(x,x+1),x[0].count,x[1].count,x[0].last,x[1].last,x[0].b.finished,x[1].b.finished,turn);
  }
- fprintf(stderr,"%.1f%% of moves differ from playing for points\n",100.*changed/moves);
+ fprintf(stderr,"%.1f%% of moves differ from playing for points; ms a move %.3f, rival %.3f\n",100.*changed/moves,1e3*spent[0]/played[0],1e3*spent[1]/played[1]);
 }
 static void solo(const char *starts,int first,int count){ // the first board of each start. With the same pieces, two such players make a match
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,tetrises,last,lines,topped,pieces\n");
@@ -275,7 +278,7 @@ int main(int argc,char **argv){
  if(getenv("SEARCH_RIVAL")){(getenv("RIVAL_NES")?nesOpen:rivalOpen)(getenv("SEARCH_RIVAL"));rivals=searching=1;}
  nes=getenv("RIVAL_NES")!=0;
  if(!strcmp(argv[1],"solo")){assert(rivals&&argc==9);solo(argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
- if(getenv("SEARCH_MINE")){sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);assert(trained<1);mineOpen(argv[2]);mineMiss(spread,bias);}
+ if(getenv("SEARCH_MINE")){sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);mineOpen(argv[2]);mineMiss(spread,bias);if(trained>0||getenv("JUDGE"))mineJudge(judge);}
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}
  assert(!strcmp(argv[1],"reach"));printf("game,need,tetrises,topped\n");

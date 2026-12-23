@@ -845,7 +845,7 @@ These two make the most Tetrises a life of any players measured directly. The be
 - **Doubling the training at 1.5M raised Tetrises a life by 1.3 and 2.1 times with search,** at 3–4 points less Tetris rate. Same starting networks; the bank's first boards differed too. **Doubling it again, for seed 2, added nothing clear:** 3.8M (3.1–4.6M) after 15,600 updates against 3.5M (3.0–4.2M), and fewer without search (0.86M against 1.14M).
 - **Longer training at 5M made 1.3 and 1.8 times as many with search,** at 2.5–4 points less Tetris rate, but each pair's ranges overlap. The longer pair had 7,800 updates at 5M after 7,800 at 1.5M, the shorter pair 3,900 after 3,900. At 500k, 3,900 more updates changed nothing measurable without search (389,000 against 366,000, one seed).
 - **The top five can't be told apart.** Their ranges with search all overlap, and those at 5M with 7,800 updates rest on 17 and 20 deaths at the last stage. Of the five, only the 7,800-update seed 1 has been played directly.
-- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance. The two billion-piece runs above had 10 deaths where 8.9 were expected, so nothing there says the estimates run low.
+- **At a Tetris rate of 35% or more, the dial network at 500,000 is the best estimated:** 1.7M (seed 2, 35.7%). Seed 1 makes 2.1M but sits just under the line, at 34.8%. The [log-loss network at 500,000](#only-tetrises-score), the rival at 40.2%, comes to 1.0M (0.87–1.16M) at the same settings. Direct play had given it 1.8M (0.94–3.9M): 9 deaths where this estimate expects 16, which has about a 4% chance. The dial's seed 2 has now played 400M fresh pieces too: **2.9M (1.2–8.8M)** Tetrises a life, 80M pieces a life, at a 35.8% rate. That is 5 deaths where 8.4 were expected, so the dial leads, but not by enough to settle it. It is going on to a billion pieces. The two billion-piece runs above had 10 deaths where 8.9 were expected, so the estimates look right there. At 500,000 they may run low: 14 deaths in the two players' 800M pieces, where 24.4 were expected, about a 2% chance. I'm repeating those estimates on other pieces to find out why.
 - **The 3.3M given above for the log-loss network rested on 8 deaths.** With 203 it is 1.8M.
 - Each stage starts from the network trained at the price below it. [Every estimate](results/tetris-high-prices.csv).
 
@@ -3075,6 +3075,37 @@ Eight of the hour-long networks above, each raced as trained and mirrored exactl
 - **What to do with it:** mirror a run once at 2,400 updates if it has settled on the left, and carry on. That should be worth about 0.9 to half of all seeds, so about 0.45 on average, and it removes a source of spread between seeds. It is now an [optional step of the recipe](RECIPE.md#optional-steer-the-well-to-the-right). [Races](results/tune/flip.csv).
 - **When a run settles:** call it settled when one edge is the lowest column on at least half the boards and the other edge on at most 15%. That line was drawn after seeing the runs. By it, all 12 runs with 64 boards and 1,000 decisions an update, at rates from 0.00025 to 0.002, had settled by 1,600 updates. Before that the leading side can still change. None of the 16 runs checked changed side after settling. Two slower recipes took longer: one of two seeds with 32 boards settled between 3,200 and 4,000 updates, and one of two with 500 decisions an update first passed at 2,000 and stayed above the line only from 3,200. [Shares](results/tune/settling.csv), from 12 greedy games a point.
 
+### A middle well, learned and then released
+
+**A network taught to keep its well in the middle keeps it there after the reason is gone, and makes about 1.3 fewer Tetrises a race than an ordinary one.** Andrew's question: force a 340-piece player to learn centred wells, by scoring other Tetrises like triples, then go back to normal scoring. Does it cost strength, and does the well move back to an edge? It costs, and the well doesn't move.
+
+![Share of Tetrises in column 5, and Tetrises a race with search, against training updates](results/middle-wells/middle-wells-v1.png)
+
+The one-phase recipe from random weights, two seeds. Up to 8,200 updates a Tetris outside columns 5 and 6 paid 300 instead of 1,200 (`CENTRED=1`). From there to 27,800 every Tetris paid 1,200, with the same optimiser and games. The same seeds trained ordinarily throughout are the comparison; both have a right well.
+
+**Where the well goes.** Both seeds chose column 5. It took 99% of Tetrises by 800 updates, and at least 98% at each of the eight checks after normal scoring returned (200, 400, 800, 1,600, 3,200, 4,800, 8,200 and 19,600 updates later). There is no sign of a move, on either seed. Each check is every Tetris in 24,000 pieces without search, normally scored.
+
+**Strength.** Tetrises a race out of 34 (share of 34), middle well / ordinary, 1,000-update averages, on the same pieces; ± is race luck:
+
+| Updates | Play | Seed 2501002904 | Difference | Seed 1275129357 | Difference |
+|---:|---|---:|---:|---:|---:|
+| 8,200 | no search | 18.61 / 20.36 (55% / 60%) | −1.75 ± 0.05 | 19.10 / 20.61 (56% / 61%) | −1.51 ± 0.07 |
+| 16,400 | no search | 19.36 / 21.02 (57% / 62%) | −1.67 ± 0.06 | 19.65 / 21.03 (58% / 62%) | −1.38 ± 0.05 |
+| 27,800 | no search | 19.67 / 21.42 (58% / 63%) | −1.76 ± 0.05 | 19.88 / 21.48 (58% / 63%) | −1.60 ± 0.04 |
+| 8,200 | search | 21.24 / 23.08 (62% / 68%) | −1.84 ± 0.16 | 21.85 / 23.14 (64% / 68%) | −1.29 ± 0.16 |
+| 16,400 | search | 21.92 / 23.31 (64% / 69%) | −1.38 ± 0.16 | 22.14 / 23.21 (65% / 68%) | −1.08 ± 0.18 |
+| 27,800 | search | 22.17 / 23.44 (65% / 69%) | **−1.26 ± 0.16** | 22.08 / 23.27 (65% / 68%) | **−1.19 ± 0.14** |
+
+- **[Luck out](#taking-the-luck-out)**, the search differences are −1.38 ± 0.08 and −1.21 ± 0.08 at 16,400, and −1.36 ± 0.07 and −1.27 ± 0.08 at 27,800. So the gap isn't closing. Moves weren't recorded at 8,200. Average luck is within two standard errors of 0 for all eight players.
+- **NES score** at 27,800, middle / ordinary: 25,984 / 27,818 and 26,214 / 27,909 without search; 28,612 / 29,968 and 28,541 / 29,830 with it.
+- **It isn't survival.** At 27,800 the middle-well networks top out in 15.4% and 14.7% of races without search, the ordinary ones in 15.2% and 13.6%; with search, 6.1% and 6.4% against 6.6% and 5.5%.
+- **Fewer updates don't explain it.** With search, the ordinary networks at 8,200 (23.1 Tetrises) beat the middle-well ones after 19,600 updates of normal scoring (22.1).
+- **Why it stays** wasn't tested. The likely reason is that self-play only sees the boards its own play builds, so it never learns what an edge well is worth. That would make the well a habit fixed early, as the [left or right side](#left-and-right-wells) is.
+- **The pruner has to be off.** The one the record player uses learned from edge wells. On the 8,200 networks it costs middle wells 1.34 ± 0.15 and 1.89 ± 0.15 Tetrises, against 0.31 ± 0.11 for the ordinary pair. Pruned, middle wells would have looked 3 Tetrises worse.
+- **Limits:** two seeds, both in column 5, both compared with right wells. A left well is worth [a little less than a right one](#a-right-well-causes-a-higher-score), so against left wells the gap would be somewhat smaller.
+- No search: blocks 0–31, 8,192 races a network. Search: adaptive, up to two ahead, price .01, every landing kept, blocks 0–1, 512 races. [Every race](results/middle-wells/races.csv.gz), [luck](results/middle-wells/luck.csv), [Tetrises by column](results/middle-wells/columns.csv). The plan was [fixed beforehand](PLAN.md#a-middle-well-and-what-happens-when-it-stops-paying-fixed-22-december-1935-utc-before-any-run).
+- Networks, 8,200 / 16,400 / 27,800: seed 2501002904 [8,200](models/middle-well-2501002904-8200-avg1000.bin), [16,400](models/middle-well-2501002904-16400-avg1000.bin), [27,800](models/middle-well-2501002904-27800-avg1000.bin); seed 1275129357 [8,200](models/middle-well-1275129357-8200-avg1000.bin), [16,400](models/middle-well-1275129357-16400-avg1000.bin), [27,800](models/middle-well-1275129357-27800-avg1000.bin).
+
 ### The best player, mirrored
 
 **Taking the larger of a board's two values, as it is and mirrored, gains the best player 0.68 ± 0.19 points of max, for 3.2 times the time a move.** Playing it mirrored changes nothing measurable. The player is the student (`student-selfplay-14596`, left well) with its record search: three ahead, price .001. Same pieces, blocks 0–7 with search and 0–31 without; ± is race luck.
@@ -3374,7 +3405,8 @@ Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's 
 - **Each plays for what it trained for.** The Tetris-trained networks also choose landings by Tetrises only, in direct play and in search. Every race reports both measures, from [`src/race.c`](src/race.c).
 - **Races:** without search on blocks 0–31 (8,192 a network), and with search at equal time on blocks 0–15 (4,096).
 - **Main test:** Tetris-trained minus NES-trained, the mean of the two paired seeds, in Tetrises a race, with search. A difference counts at two standard errors of race luck with both seeds on the same side. The same without search is reported beside it. **Second:** the same pairs in NES score.
-- **Search:** both sides use the record player's price table and pruner, which were fitted to NES scoring, so any bias is against the Tetris-trained ones. Prices are set from timing alone, before the races, so that the two sides take equal time. Afterwards, whether the Tetris-trained ones want a pruner or table of their own.
+- **Search:** both sides use the record player's price table and pruner, which were fitted to NES scoring, so any bias is against the Tetris-trained ones. Prices are set from timing alone, before the races, so that the two sides take equal time: .00115 for the NES-trained and **.001 for the Tetris-trained**, fixed on 23 December at 01:41 UTC. At .00102 and .00096 the Tetris-trained took 0.975 ± 0.028 and 1.038 ± 0.031 times as long ([rounds](results/tetrises-or-nes/timing-2.csv)); at .00115 it was 0.893 ± 0.023. Afterwards, whether the Tetris-trained ones want a pruner or table of their own.
+- **Luck, added on 23 December at 01:43 UTC,** with the search races under way and none of them read. The same difference is also given with [the luck of the pieces taken out](#taking-the-luck-out), judged by the usual network (`five-pair-1-24000-avg3000`, NES scoring) for both sides. The plain difference remains the declared test.
 - **Limit:** two seeds, each from a network that had trained for NES score throughout. A null would mean that 24,000 updates of a changed goal make no difference from here, not that training for Tetrises from the start wouldn't.
 
 ### Twice as long, and an average for a finish

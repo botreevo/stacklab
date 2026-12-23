@@ -88,6 +88,13 @@ static Board play(Board b,int p,int h){
 #else
 #include "eval.c"
 #endif
+#ifdef AIM // the searches rank by aimed(board, pieces left) in place of value: see searcher.c
+static float aimed(Board b,int n);
+#define value aimed
+#define ENDED(b) aimed(b,0)
+#else
+#define ENDED(b) 0
+#endif
 static void loadNetwork(const char *path){
 #if GENERATOR
  initTables();assert(gen_load(path));
@@ -222,10 +229,10 @@ static float ahead(Board b,int h,int deeper){
 // Expected points from here with h pieces still to place, looking one piece ahead, and deeper more.
 static float aheadAfresh(Board b,int h,int deeper){
 #ifdef LINES // see value in eval.c
- if(b.linesCleared>=LINES)return 0;
+ if(b.linesCleared>=LINES)return ENDED(b);
  if(h<1)h=1;
 #endif
- if(b.finished||h<=0)return 0;
+ if(b.finished||h<=0)return ENDED(b);
 #if LASTI
  if(h<=LASTI)return knownEnd(&b,h);
 #endif
@@ -236,7 +243,7 @@ static float aheadAfresh(Board b,int h,int deeper){
  for(int q=0;q<7;q++){
   Board a[MAXC];float u[MAXC];int order[MAXC];
   int plan=h<PLAY_H?h:PLAY_H,k=ranked(&b,q,plan-1,a,u,order,deeper?REPLIES:1,scores,0);
-  if(!k)continue;
+  if(!k){Board dead=b;dead.finished=1;sum+=ENDED(dead);continue;}
   float top=-INFINITY;
   for(int i=0;i<k;i++){
    Board *c=a+order[i];

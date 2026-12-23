@@ -502,6 +502,24 @@ With search it's 2,048 paired races a network, blocks 0–7, luck out, price .00
 
 Every race: [with search](results/tetris-full/rows-longer-races.csv.gz), and `rows-SEED-UPDATES` without, in [results/tetris-recipe](results/tetris-recipe).
 
+##### The gap to the best player
+
+**The simplest recipe at 105,600 updates makes 0.27 ± 0.03 fewer Tetrises a race than the best player, in equal time and with the same pruner and table.** So the gap belongs to the networks, each looking as far as its speed allows. The best player's network, [`tetris-only-1-leaffit-then-playouts-1`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin), had teachers, more training, then lessons from its search and from playouts. Same 2,048 races, blocks 0–7, luck out.
+
+| Seed | Rows only | Best player | Difference | Plain | Topped out | Best player |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 24.16 | 24.38 | −0.21 ± 0.03 | −0.19 ± 0.08 | 14.9% | 17.2% |
+| 2501002904 | 24.08 | 24.38 | −0.29 ± 0.03 | −0.23 ± 0.08 | 14.1% | 17.2% |
+| 1275129357 | 24.06 | 24.38 | −0.31 ± 0.03 | −0.36 ± 0.09 | 12.9% | 17.2% |
+| 642556484 | 24.14 | 24.38 | −0.24 ± 0.03 | −0.27 ± 0.09 | 12.7% | 17.2% |
+| **mean** | **24.11** (70.9%) | **24.38** (71.7%) | **−0.265 ± 0.023** | **−0.263 ± 0.037** | **13.6%** | **17.2%** |
+
+- **Error:** ± on the mean is the spread between the four seeds, 0.023. They all meet the same 2,048 games of the best player, and their luck doesn't show in that spread. With it, the error is about 0.03.
+- **Equal time:** rows only plays at .000058 and the best player at its own .00028. Timed side by side on block 60, rows only takes 0.99 ± 0.02 times as long. That check of the exact price came after the races; the price was fixed before them, between two timed ones.
+- **NES score:** −0.60 ± 0.10 points of max. **Tetris rate:** 75.4% against 76.4%.
+- **The deeper search is worth 0.096 ± 0.004** to these networks, against their races at .00048 above. It takes longer and uses a different pruner and table, so it isn't all depth.
+- [Every race with its luck](results/tetris-full/rows-gap-races.csv.gz); the best player's are [stored](results/playouts/races-leaffit-then-playouts.csv.gz).
+
 ### The starting scale and the staggered clocks: the rule, written before the runs
 
 **Result, 23 December: only the starting scale goes.** Each part can go alone, but without both the result is unresolved: −0.20 ± 0.21 Tetrises a race over eight seeds. One seed built its well in the middle of the board and lost 1.63. So by the rule the output's weights now start like every other layer's, and the staggered clocks stay.

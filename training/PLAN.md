@@ -388,6 +388,7 @@ The [four rows-only networks](RECIPE.md#rows-only-at-full-length) gained 0.097 �
 - **Prices, fixed at 19:05 UTC from timing alone, before any search race:**
   - **.00048 for the first comparison.** Over 40 rounds taking turns, the 79,200 set takes 1.02 ± 0.02 times the 52,800 set's time a move and the 105,600 set 1.03 ± 0.03. The first 16 rounds had given 1.11 ± 0.03 for 105,600, so I timed 24 more on other races before deciding.
   - **.000058 against the best player.** Rows only takes 0.94 ± 0.02 of its time at .000065 and 1.08 ± 0.03 at .00005, and this is the point between them. The best player's stored races on blocks 0–7 are used: my build repeats eight of them exactly.
+- **Gap to the best player, 21:30 UTC:** −0.265 ± 0.023 at equal time (0.99 ± 0.02, timed afterwards at the exact price). [Table](RECIPE.md#the-gap-to-the-best-player).
 - A run that collapses is reported as it is. No seeds are added.
 
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)

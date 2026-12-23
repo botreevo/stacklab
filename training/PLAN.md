@@ -1310,3 +1310,26 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Even match:** the favour to the rival at which aiming to win gets half, from a straight line in log odds through the shares at 0, .25 and .75.
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
+
+## Longer training for the larger high-rate dials (fixed 23 December, 20:45 UTC, before any of its training or replays)
+
+Does training `models/tetris-s24-36-24-96-high-dial-{1,2}.bin` for longer keep helping? They have had 23,400 updates at high rates, [in two halves](results/dial/larger-high-plan.md). A 40% player trained in one stage for 50,000 updates provisionally lives about 2.2 times as long as the two 40% dials that had 19,500, and length may be why. Nobody has tried it at high rates.
+
+**Training,** both seeds, two threads each, the same trainer (commit f330c17) and settings. Each leg starts at the full learning rate, which falls over its last quarter, as both halves did.
+
+| | Updates more | High-rate updates in all | From |
+|---|---:|---:|---|
+| Leg 1 | 11,700 | 35,100 (1.5 times) | the published network |
+| Leg 2 | 23,400 | 58,500 (2.5 times) | leg 1's end |
+
+**A look after each leg, no search:** Tetrises a life at 54% and 60%, by replay ([`tools/raredeaths.py`](tools/raredeaths.py), 2M pieces of play, replay seeds 1 and 2, averaged). The starting networks get the same. Prices come from each network's own rate table. Each count is given with the Tetris rate it was played at.
+
+- **The rates won't match exactly, and life is steep in the rate:** from 54% to 60% it falls to about a third, so half a point is worth about 10%. For the comparison each life is moved to exactly 54% or 60% along the network's own line between its two measured points (log life against rate).
+- **The measure of a seed** is its life over its starting network's, averaged over the two rates in logs. The error is about 4%.
+- **Gain:** that ratio is above 1 by more than 2 errors.
+- **After leg 1:** go on with both seeds if either gains. If neither does, stop.
+- **Beside it,** 20M pieces of ordinary play at 60%, as the starting networks had. With about 20 deaths it only checks the replays, and decides nothing.
+
+**At the end,** each seed's best network by that measure, among those that gain over their start. Each gets its own pruner and plays the 160 development races at 10,000 pieces (block 1, races 0–159) with the search seed 1 used: best 3 landings, two ahead, one reply, kept to 80%. It's compared with seed 1's stored races, luck out. **If it leads by at least 5 Tetrises and more than 2 errors on both seeds, I propose a confirmation.** No reserved blocks without the coordinator's yes. If a seed has no network that gains, there's nothing to propose, and the other seed's races are only reported.
+
+The script is [`tools/longer-high.sh`](tools/longer-high.sh). Lives with search are measured [separately](#how-long-does-the-larger-dial-live-with-search-at-54-to-64-fixed-23-december-2028-utc-before-any-life) and aren't part of this.

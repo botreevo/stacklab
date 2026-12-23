@@ -146,6 +146,13 @@ static float lastWorth(const Board *b,float *survive){
  if(survive)*survive=alive;return top;
 }
 #endif
+#if TEN
+#ifndef RACE_CAP
+#define RACE_CAP CAP
+#endif
+#include "ten.h"
+_Static_assert(CAP==100&&RESTART==2&&EXPECT&&THREADS==1&&!LASTI&&!LOOK&&!SPREAD&&!HARD&&DELTA!=1&&!ROLL,"TEN needs CAP=100, RESTART=2, EXPECT=1 and THREADS=1, without LASTI, LOOK, SPREAD, HARD, ROLL or DELTA=1");
+#endif
 static float forecast(Board b,int n,float *survive){
  if(b.finished || !n){
   if(survive)*survive=!b.finished;
@@ -154,11 +161,17 @@ static float forecast(Board b,int n,float *survive){
 #if LASTI
  if(n==1)return lastWorth(&b,survive);
 #endif
+#if TEN
+ float known;if(tenKnown(&b,n,&known)){if(survive)*survive=1;return TENPAY*known;}
+#endif
  b.horizon=n;
  Cache c;
  float pred=evaluate(&b,&s.target,&slow,&c);
  if(survive)*survive=probability(&s.target,&c);
  assert(isfinite(pred));
+#if TEN
+ return TENPAY*tenChance(pred);
+#endif
  return 1000*pred;
 }
 // DELTA=2 (SPATIAL=1 only) looks up shares of the target network's sums, cached between boards.
@@ -321,6 +334,20 @@ static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's targe
  }
  *alive=live/pieces;return sum*.001f/pieces;
 }
+#if TEN
+// The target is the logarithm of the chance averaged over the seven pieces. A change of d in the next board's logarithm moves it by d
+// times that board's share of the average, so the trace carries each correction back with that weight.
+static void tenTargets(const int *death){
+ static float V[N];
+ for(int i=N-1;i>=0;i--){
+  Board b=buf[i].b;Cache c;float p,mean=expected(b,&p,0)*1000/TENPAY,y=mean>0?logf(mean)+TENSHIFT:TENFLOOR;int k=i+Streams;
+  V[i]=evaluate(&b,&s.target,&slow,&c);
+  if(V[i]<TENFLOOR)V[i]=TENFLOOR;
+  if(!death[i]&&k<N&&mean>0)y+=TRACE*(tenChance(V[k])/mean)*(buf[k].y-V[k]);
+  buf[i].y=y<TENFLOOR?TENFLOOR:y>TENSHIFT?TENSHIFT:y;buf[i].alive=1;assert(isfinite(y));
+ }
+}
+#endif
 static void averagedTargets(const int *death,const int *reward){
  static float V[N],P[N];
 #if SPREAD
@@ -382,6 +409,10 @@ static void weigh(void){
  for(int i=0;i<N;i++)buf[i].weight=(isHard(buf+i)?in:out)/mean;
 }
 #endif
+#if TEN
+// Half the games are whole ones. The rest start empty with 20 to 90 pieces to come, so that later boards aren't rare.
+static int tenStart(void){return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));}
+#endif
 static void collect(void){
  points=quads=heights=0;
  int reward[N],death[N],first=cursor;
@@ -435,7 +466,10 @@ static void collect(void){
   if(nextHard(j,death[i]||b.horizon==1,&a))death[i]=1; // ends the trace: the next board isn't this one's future
   else if(!HARDGAP&&j<Ordinary&&!death[i]&&phase[j]==HARDLEFT){Board k=a;k.horizon=HARDLEFT;k.score=k.linesCleared=k.tetrises=0;keepHard(k);}
 #endif
-#if RESTART==2
+#if TEN // points: a million times the exact chances that games ended with; tetrises: how many had one
+  float known;if(!death[i]&&tenKnown(&a,b.horizon-1,&known)){death[i]=1;points+=(int)(1e6f*known);quads+=known>0;}
+  if(death[i]){a=(Board){0};phase[j]=tenStart();}
+#elif RESTART==2
   if(death[i]||b.horizon==1){a=(Board){0};phase[j]=CAP;}
 #endif
   // History is irrelevant to the board evaluator and must not become reward.
@@ -443,7 +477,11 @@ static void collect(void){
   live[j]=a;
  }
 #if EXPECT
+#if TEN
+ tenTargets(death);
+#else
  averagedTargets(death,reward);
+#endif
 #if HARD
  if(HARDGAP)for(int i=0;i<N;i++)if(buf[i].slot<Ordinary&&isHard(buf+i))keepHard(buf[i].b);
  weigh();
@@ -505,7 +543,11 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
 #if SPREAD
     backSpread(&c,e->spread,&gs);
 #endif
-    back(&c,y-e->y,e->alive,&g,&dt,&b);
+    float d=y-e->y;
+#if TEN // a lost board's logarithm can be far off
+    d=d>1?1:d<-1?-1:d;
+#endif
+    back(&c,d,e->alive,&g,&dt,&b);
 #endif
    }
    kernelGradient(&g,&dt);update(&g);

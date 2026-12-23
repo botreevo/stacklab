@@ -74,7 +74,16 @@ static float knownEnd(const Board *b,int h){
  return h==1?sum:sum/7;
 }
 #endif
+#if TEN
+#ifndef RACE_CAP
+#define RACE_CAP RACE_H
+#endif
+#include "ten.h"
+#endif
 static float value(Board b,int h){
+#if TEN
+ {float known;if(tenKnown(&b,h,&known))return TENPAY*known;}
+#endif
 #ifdef LINES // the game ends at this many lines instead, and h is only a guess at the pieces left
  if(b.linesCleared>=LINES)return 0;
  if(h<1)h=1;
@@ -110,6 +119,9 @@ static float value(Board b,int h){
 #endif
 #if WITHGEN // the generator network (turbostack-gen's value.c, loaded from the file named by GENERATOR_NET) joins the average
  return (total+generatorValue(&b,linesFor(&b,h)))/(count+1);
+#endif
+#if TEN
+ return TENPAY*tenChance(total/count/1000);
 #endif
  return MOST?total:total/count;
 }

@@ -600,7 +600,7 @@ Andrew wants players that go for n or more Tetrises out of 10 in 100 pieces, for
 - **Training for restarts, after the network is finished** (built, not started; written 09:42 UTC, before any such network was trained). Andrew suggested training this way. The value of a board is the chance of the goal less a price for every piece still played, never below 0, where giving up is worth 0. The right price is one over the pieces needed for each hit. It depends on the final goal, so each goal has its own network. Two of them, known last I: 8 or more at .0044 a piece and 9 or more at .0020, which is nine tenths of the right price for the first round's player with its best rule. At the full price a new game is worth exactly 0, and the network couldn't tell good openings from bad ones.
   They start from the first round's state and train as the second round does: 36,000 updates, the same rates. So the second round is the control. Picked among three averages by pieces a hit on 10,000 games, seeds 5,100,000 on, with the best rule by `tools/newgame.py`. Measured on 40,000 fresh games, seeds 7,500,000 on, the rule found on the first half and scored on the second, against the second round's network on the same deals.
 
-## How much search adds to the players for n or more (fixed 23 December, 17:10 UTC, before any development or test game)
+## How much search adds to the players for n or more (fixed 23 December, 16:40 UTC, before any development or test game)
 
 Asked by the coordinator. The [finished pair](RESULTS.md#a-player-for-n-or-more-tetrises-finished) plays without search. How much more often does it make each goal with search, at about 0.1, 0.5 and 2 ms a move? It may run on phones, so small times matter. Turbo6.
 

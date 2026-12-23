@@ -39,7 +39,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
 
-**How long to train depends on whether it will play with search.** Going from 27,800 updates to 51,800 at a fifth of the rate (.0001) added 0.28 ± 0.03 Tetrises a race without search but only [0.03 ± 0.02 with it](#trained-on-for-24000-more-updates). At the full rate, rows only did gain with search from about as many more updates, [0.10 ± 0.01](#reading-the-board-by-rows-only). So a gain seen without search isn't a reason by itself to train on.
+**How long to train depends on whether it will play with search.** Going from 27,800 updates to 51,800 at a fifth of the rate (.0001) added 0.28 ± 0.03 Tetrises a race without search but only [0.03 ± 0.02 with it](#trained-on-for-24000-more-updates). At the full rate, rows only did gain with search from about as many more updates, [0.10 ± 0.01](#rows-only-at-full-length), and [another 0.06 ± 0.01 from twice as many](#where-rows-only-tops-out). So a gain seen without search isn't a reason by itself to train on.
 
 ## Optional: steer the well to the right
 
@@ -473,6 +473,34 @@ The other side is RS, rows and columns [without the residual layer and the survi
 - All four seeds settled on a side by 2,400 updates and none collapsed.
 
 Networks: `models/rows-SEED-{27800,52800}-avg1000.bin`, for `-DCOLF=0` builds. [Every race with its luck](results/tetris-full/rows-races.csv.gz), [races without search](results/tetris-recipe) as `rows-SEED-UPDATES-races.csv.gz`.
+
+#### Where rows only tops out
+
+**Not by 105,600 updates, by the rule, but each stretch adds less.** With search, twice the updates (105,600 against 52,800) adds 0.062 ± 0.011 Tetrises a race, and all four seeds gain. The [plan](PLAN.md#where-does-rows-only-top-out-fixed-23-december-1450-utc-before-training) called it still climbing at +0.05 or more and over twice the error above zero. It's only just past that line, and the error doesn't rule out a true gain a little below it. Rows only now makes 24.02 of the 34 possible (70.6%).
+
+| Updates | With search | Gain on the row above | Without search | Gain on the row above |
+|---|---:|---:|---:|---:|
+| 27,800 | 23.85 | | 21.26 | |
+| 52,800 | 23.95 | +0.097 ± 0.010 | 21.55 | +0.30 ± 0.03 |
+| 79,200 | 23.99 | +0.040 ± 0.018 | 21.69 | +0.14 ± 0.01 |
+| 105,600 | **24.02** | +0.022 ± 0.008 | **21.79** | +0.10 ± 0.03 |
+
+With search it's 2,048 paired races a network, blocks 0–7, luck out, price .00048. Without, it's 8,192 on blocks 0–31. ± is the spread between the four seeds.
+
+| Seed | 52,800 | 79,200 | 105,600 | 105,600 less 52,800 | Plain | Without search |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 24.00 | 24.05 | 24.07 | +0.07 ± 0.03 | +0.13 ± 0.08 | +0.21 ± 0.05 |
+| 2501002904 | 23.96 | 23.97 | 23.99 | +0.03 ± 0.03 | +0.12 ± 0.08 | +0.26 ± 0.05 |
+| 1275129357 | 23.88 | 23.97 | 23.97 | +0.09 ± 0.03 | +0.14 ± 0.08 | +0.31 ± 0.05 |
+| 642556484 | 23.97 | 23.99 | 24.03 | +0.06 ± 0.03 | +0.00 ± 0.08 | +0.18 ± 0.05 |
+| **mean** | **23.95** | **23.99** | **24.02** | **+0.062 ± 0.011** | **+0.100 ± 0.032** | **+0.24 ± 0.03** |
+
+- **About a quarter of the gain without search shows up with it.** Turbo4's networks [trained on at .0001](#trained-on-for-24000-more-updates), a fifth of this rate, kept about a tenth. Those runs also differ in recipe and averaging, so this doesn't show that the rate is why.
+- **The learning rate was .0005 throughout.** The gains may be shrinking because of that rate. A lower one late on wasn't tried here.
+- **Time a move is about equal, not exactly.** On block 60 the 105,600 set takes 1.03 ± 0.03 times as long as the 52,800 set at the same price ([timing](results/tetris-full/rows-longer-timing.csv)).
+- **NES score:** +0.24 ± 0.09 points of max. **Topping out:** 14.4% of races against 12.9%. **Tetris rate:** 75.2% against 74.9%. No run collapsed.
+
+Every race: [with search](results/tetris-full/rows-longer-races.csv.gz), and `rows-SEED-UPDATES` without, in [results/tetris-recipe](results/tetris-recipe).
 
 ### The starting scale and the staggered clocks: the rule, written before the runs
 

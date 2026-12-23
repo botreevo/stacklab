@@ -28,8 +28,8 @@ It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`)
 5. Each piece's odds are in proportion to exp(pull x (its worth - the best piece's worth) / 3700), then scaled to add up to 1.
 6. Draw with the same single random number u the app draws now. Go through I O J L S Z T taking each piece's odds off u, and deal the first one that takes it below 0, or T if none does.
 
-- **Lines left aren't used.** Zen always looks 100 pieces ahead and doesn't know the game ends. Telling it made no useful difference: a strong player's average moved by 1% or less at -2 and +2. Keep it as an input all the same, in case the judge changes.
-- **No floor.** Every odds is above 0 by itself. The smallest seen in tuning was 0.4% at +2.
+- **Lines left aren't used.** Zen always looks 100 pieces ahead and doesn't know the game ends. Telling it made no useful difference: a strong player's average moved by about 1% at -2 and +2. Keep it as an input all the same, in case the judge changes.
+- **No floor.** Every odds is above 0 by itself. The smallest in the examples is 0.3%.
 - **Precision:** Zen's sums are 32-bit as in the app, and the rest is 64-bit. Match the odds to within 0.000001.
 - **If Zen is ever replaced,** the 3700 and the table have to be measured again, and every seed deals differently.
 

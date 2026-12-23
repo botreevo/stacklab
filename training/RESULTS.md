@@ -1827,6 +1827,25 @@ Both claim about 2 points too much at 5 and 6, and about 1.5 too little at 9. So
 
 Turbo12 finds the same lead over the ordinary player for the first seed on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
 
+### One network for all ten goals, with the ten player as a teacher
+
+**One network of this size can do ten or the other goals well, but not both.** Errors are counted evenly, except in the output for ten. While ten is still possible, the separate ten player says what that output should be, and its errors count the old way times a weight. Three weights, each for 12,000 updates more from the even network's state. Against the even network at 24,000 updates, on the same games without search:
+
+| Weight on the ten lesson | Makes ten | 5 or more | 6 | 7 | 8 | 9 | Mean of 5 to 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| none (24,000 updates) | 0.006% | | | | | | |
+| .02 | 0.017 ± 0.001% | +0.2 | +0.9 | +0.0 | +0.8 | +1.1 | **+0.6 ± 0.2** |
+| .1 | 0.028 ± 0.002% | -0.2 | -0.4 | -1.8 | -1.2 | +0.4 | **-0.7 ± 0.2** |
+| .5 | **0.038 ± 0.003%** | -1.7 | -2.6 | -5.2 | -4.0 | -1.3 | **-3.0 ± 0.2** |
+
+The separate ten player makes ten 0.043% of the time. The bar was 0.039% without losing at 5 to 9, and none passes. So the first complete player for n or more uses two networks.
+
+- **The gains and losses aren't only the lesson's.** These runs had 12,000 more updates than the network they're compared with, so the lesson costs more than the table shows.
+- **Ten moves around.** The strongest lesson's network makes ten 0.029 ± 0.001% of the time when averaged over 1,000 updates instead of 3,000.
+- One training each. 100,000 games for ten, by exact chance, and 8,000 a goal for the rest. Errors at single goals are 0.3 to 0.7 points.
+
+[Numbers](results/goals-ten-taught.csv), `TENTEACHER` and `TENWEIGHT` in [`src/goals.c`](src/goals.c).
+
 ### Boards in trouble aren't misjudged
 
 **Early deaths are nearly all bad luck or fair risks by the time the board is in trouble. Searching 10 or 100 times harder there gains 0.001 ± 0.002 Tetrises a race, and the network doesn't overrate such boards when it plays with search.** So training on more of them isn't worth trying for this reason, and [the plan](PLAN.md) stops here.

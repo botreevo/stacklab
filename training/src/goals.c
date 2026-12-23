@@ -22,6 +22,8 @@
    QUIT=n:PRICE in the environment, for init, training and play: a game may be given up for a new one, and only goal n matters. An output is
    then the chance less PRICE for every piece still played, or 0 if giving up is better. TRACK holds that value instead of the chance.
    Where the chance is known without the network, all the pieces left are charged. The goal of every 100-piece training game is n.
+   TENPLAYER=file in the environment for play with goal 10, with KNOWNI and built with CACHES=2: src/ten.h's network plays until ten is
+   lost, and the sums that HIDDEN keeps are its own until then. After that it's this network's game.
    TENTEACHER=file in the environment while training, with KNOWNI and built with CACHES=2: a network from src/ten.h's game sets the target of
    the output that needs every remaining cell, on boards where that is still possible: the mean over the pieces of its own best landing.
    KNOWNI=1 is the game whose last piece is an I and the player knows it. TEN_TABLE names tools/finishall.cpp's ten-piece table.
@@ -135,12 +137,12 @@ static float tenSays(const Board *b,int n){ // every cell is needed
  float p[K];int most=known(b,n,p),need=0;for(int i=0;i<20;i++)need+=__builtin_popcount(b->rows[i]);need=(need+4*n)/40;
  if(b->finished||!need)return 0;
  if(most<need)return p[need-1];
- Board x=*b;x.horizon=n;Cache c;cacheAt=1;float z=cached(&x,&tenNet,&c);cacheAt=0;return expf((z<-8?-8:z>10?10:z)-10);
+ Board x=*b;x.horizon=n;Cache c;cacheAt=1;float z=cached(&x,&tenNet,&c);cacheAt=0;if(hiddenTo)memcpy(hiddenTo,c.sum,sizeof c.sum);return expf((z<-8?-8:z>10?10:z)-10);
 }
-static void tenTeacher(void){
- const char *name=getenv("TENTEACHER");if(!name)return;
+static void tenTeacher(const char *name){
+ if(!name)return;
  assert(KNOWNI);FILE *f=fopen(name,"rb");assert(f&&fread(&tenNet,sizeof tenNet,1,f)==1&&fgetc(f)==EOF);fclose(f);cacheAt=1;build(&tenNet,&tenTable);tabulate(&tenNet,&tenTable);cacheAt=0;taught=1; // build only fills the tables of the playing network
- Board b={0};float first=tenSays(&b,CAP);fprintf(stderr,"the teacher gives an empty board %.4g%%\n",100*first);assert(first>1e-4&&first<1e-3);
+ Board b={0};float first=tenSays(&b,CAP);fprintf(stderr,"the ten player gives an empty board %.4g%%\n",100*first);assert(first>1e-4&&first<1e-3);
 }
 #endif
 typedef struct {Board b;int taught;int most,own;float y[K],v[K];} Example;
@@ -246,6 +248,12 @@ static int dealPruned(const Board *b,int n,Pieces *r){ // n is 2 or 3
 static int playGames(int argc,char **argv){
  assert(argc==7);int first=atoi(argv[2]),count=atoi(argv[3]),look=atoi(argv[4]),want=atoi(argv[5]);assert(want>0&&want<=K);
  initTables();initBasis();tableSetup();model(argv[6]);build(&s.target,&slow);
+ int tens=0;
+#if CACHES>1
+ if(want==K&&getenv("TENPLAYER")){assert(!look);tenTeacher(getenv("TENPLAYER"));tens=1;}
+#else
+ assert(!getenv("TENPLAYER"));
+#endif
  int pruned=getenv("PRUNED")&&atoi(getenv("PRUNED"));assert(!pruned||KNOWNI);
  FILE *boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;typedef struct {uint16_t rows[20];uint8_t left,made,final,topped;float goal;uint32_t game;} Record;_Static_assert(sizeof(Record)==52,"");
  FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
@@ -258,7 +266,11 @@ static int playGames(int argc,char **argv){
   char dealt[CAP+1]={0};float ten[K];int madeTen=-1;Pieces r={mix64(g+0x7e4ull)};Board b={0};float seen[11];for(int i=0;i<11;i++)seen[i]=-1;double exact=-1;int over=0,won=0,made=0;static Record kept[CAP];int records=0;static Hidden sums[CAP];int hiddens=0;float trail[CAP+2];for(int i=0;i<CAP;i++)trail[i]=-1;trail[CAP]=0;
   for(int h=CAP;h>0;h--){
    int k=want-b.tetrises;float p[K];Hidden *z=hidden&&h%5==g%5?sums+hiddens:0;if(z){*z=(Hidden){.game=g,.left=h,.made=b.tetrises,.goal=want,.over=over&&!won};hiddenTo=z->h;}
-   int most=chances(&b,h,p);hiddenTo=0;if(z&&most){z->open=most;hiddens++;}
+   int most=chances(&b,h,p);hiddenTo=0;int tenth=0;
+#if CACHES>1
+   if(tens&&!over){float own[D];hiddenTo=own;own[0]=NAN;if(most>=k)p[k-1]=tenSays(&b,h);hiddenTo=0;tenth=p[k-1]>0;if(z){if(!tenth)z->over=1;else if(own[0]==own[0])memcpy(z->h,own,sizeof own);}}
+#endif
+   if(z&&most){z->open=most;hiddens++;}
    if(boards){Record *z=kept+records++;for(int y=0;y<20;y++){z->rows[y]=0;for(int x=0;x<10;x++)z->rows[y]|=(b.rows[y]>>(9-x)&1)<<x;}z->left=h;z->made=b.tetrises;z->goal=want;z->game=g;}
    if(h==10){memcpy(ten,p,sizeof ten);madeTen=b.tetrises;}
    if(track)trail[CAP-h]=p[k-1];
@@ -271,7 +283,14 @@ static int playGames(int argc,char **argv){
    if(deals&&h>3)q=(int)strcspn("IOJLSZT",(char[]){line[CAP-h],0});
    dealt[CAP-h]="IOJLSZT"[q];
    Board a[MAXC];float u[MAXC];int m=choices(&b,q,a),best=0;if(!m){b.finished=1;break;}
-   for(int j=0;j<m;j++){float v[K];afterLanding(&b,a+j,h,v);u[j]=v[k-1];if(u[j]>u[best])best=j;}
+   land:
+   for(int j=0;j<m;j++){
+#if CACHES>1
+    if(tenth){int d=a[j].linesCleared-b.linesCleared,t=a[j].tetrises>b.tetrises;u[j]=d&&!t?0:t&&k==1?1:tenSays(a+j,h-1);if(u[j]>u[best])best=j;continue;}
+#endif
+    float v[K];afterLanding(&b,a+j,h,v);u[j]=v[k-1];if(u[j]>u[best])best=j;
+   }
+   if(on&&!over&&u[best]==0){over=1;made=b.tetrises;tenth=0;k=1;while(k<K&&p[k]>=.5f)k++;goto land;} // this piece loses the goal
    if(look&&u[best]>0&&u[best]<1){
     float top=-1;int pick=best;
     for(int c=0;c<look&&c<m;c++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]<0)break;u[i]=-1;
@@ -312,7 +331,7 @@ int main(int argc,char **argv){
  }
  assert(argc==4&&!strcmp(argv[1],"--resume"));int end=atoi(argv[3]);initTables();initBasis();tableSetup();
 #if CACHES>1
- tenTeacher();if(getenv("TENWEIGHT"))tenWeight=strtof(getenv("TENWEIGHT"),0);
+ tenTeacher(getenv("TENTEACHER"));if(getenv("TENWEIGHT"))tenWeight=strtof(getenv("TENWEIGHT"),0);
 #else
  assert(!getenv("TENTEACHER"));
 #endif

@@ -762,6 +762,8 @@ Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten)
 
 **Time:** about 2 hours on three cores for the measurement. If it goes on, 4 to 6 more.
 
+**Result of the measurement** (23 December, 22:44 UTC): [it goes on](RESULTS.md#perfect-tens-how-much-is-left-to-teach). The rule's mean is 51 ± 9%. The two estimates disagree, 4% and 99%, and a check with known errors says the second is the one to believe.
+
 ## Goals networks for a phone (plan, 23 December, 18:10 UTC; no training until step 2's design is settled)
 
 Asked by the coordinator. The app needs step 1's player, and step 2's at every skill. How much of both fits in 13,000 or 4,000 weights? Turbo12.

@@ -327,6 +327,31 @@ These games were used for nothing else. The players had the same deals, starting
 
 [Every live game](results/ten.csv.gz), [where the others were lost](results/ten-lost.csv), [the networks](models/hundred). `make test-ten` makes the table (about 7 minutes on 4 cores) and checks it against play. The code is [`src/ten.h`](src/ten.h) and [`src/tenplay.c`](src/tenplay.c).
 
+### Perfect tens: how much is left to teach
+
+**Perfect choices would make roughly twice as many tens, so there's plenty left to teach.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
+
+| Pieces to come | What happens / what search says | Perfect choices add, % of all tens, by the size of the errors |
+|---|---:|---:|
+| 1-10 | 1.30 ± 0.04 | 12 ± 3 |
+| 11-20 | 1.39 ± 0.02 | 10 ± 2 |
+| 21-30 | 1.51 ± 0.01 | 14 ± 3 |
+| 31-40 | 1.60 ± 0.01 | 8 ± 4 |
+| 41-50 | 1.65 ± 0.01 | 16 ± 4 |
+| 51-60 | 1.70 ± 0.01 | 14 ± 4 |
+| 61-70 | 1.77 ± 0.01 | 12 ± 5 |
+| 71-80 | 1.81 ± 0.01 | 9 ± 4 |
+| 81-90 | 1.87 ± 0.01 | 5 ± 3 |
+| 91-100 | 1.93 ± 0.01 | 0 ± 3 |
+
+- **The two estimates, checked after seeing them disagree:** I gave the same boards made-up errors of a known size, with the real noise. When perfect choices would really add 97%, the second estimate (pick by half the playouts, score by the other half) shows 12 ± 11% and the first 96 ± 19%. When they'd add 31%, the first shows 38 ± 11%. So what was seen fits a gain near 100%, and hardly one of 31%. The plan's rule used the mean of the two, 51 ± 9%. That passes too, but it isn't a good estimate of anything.
+- **The first estimate leans on a model:** bell-shaped errors, separate for each landing, of the same typical size on every board within ten pieces. If the errors sit on a few boards, the gain is different. With 91 to 100 pieces to come their estimated square came out below zero, so they count as none.
+- **The player does better than its search says, by more the earlier it is:** 1.3 times at the end, 1.9 at the start. An error shared by all landings changes no choice.
+- **Not counted:** later moves getting better too, and landings outside the best four.
+- **This is a ceiling.** At 340 pieces, teaching from playouts got about a quarter of what perfect choices would have.
+
+[By pieces to come](results/ten-headroom.csv), [the check](results/ten-headroom-check.csv). Code: [`src/tenheadroom.c`](src/tenheadroom.c), [`tools/ten_headroom.py`](tools/ten_headroom.py). Boards from 10,000 games, seeds 11,510,000 on, 3.5 million playouts.
+
 ## Playing to win, 130 lines
 
 **Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.

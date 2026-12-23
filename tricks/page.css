@@ -26,11 +26,27 @@
 .say.warn{color:var(--awful)}
 .say.hope{background:#242d33;color:#fec665;border-radius:999px;padding:1px 14px;box-shadow:0 0 0 1px #f1ac39,0 0 14px #f1ac39;animation:glow 1.6s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 1px #f1ac39,0 0 4px #f1ac39}}
+.say.quiet{color:var(--muted);font-weight:400;font-size:.88rem}
 .say.near{color:var(--accent)}
 .rules{max-width:400px;margin-top:8px;text-align:center;-webkit-user-select:text;user-select:text}
 .end{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,300px);display:grid;gap:8px;text-align:center;padding:14px}
 .end h1{font-size:36px}
-.end #when{font-weight:700;font-size:17px}
+.level{font-weight:700}
+.up{justify-self:center;background:#fec665;color:#242d33;font:italic 700 24px/1 RallyDisplay,sans-serif;text-transform:uppercase;padding:6px 16px;border-radius:999px;box-shadow:0 3px #b8791b;animation:raise .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes raise{from{transform:translateY(60px) scale(.4);opacity:0}}
+.end.higher{border-color:#f1ac39;box-shadow:0 0 0 3px #fec665,0 0 44px 8px #f1ac39}
+.end.higher .pips i.on{animation:light .35s backwards}
+.end.higher .pips i:nth-child(1){animation-delay:0.38s}
+.end.higher .pips i:nth-child(2){animation-delay:0.46s}
+.end.higher .pips i:nth-child(3){animation-delay:0.54s}
+.end.higher .pips i:nth-child(4){animation-delay:0.62s}
+.end.higher .pips i:nth-child(5){animation-delay:0.70s}
+.end.higher .pips i:nth-child(6){animation-delay:0.78s}
+.end.higher .pips i:nth-child(7){animation-delay:0.86s}
+.end.higher .pips i:nth-child(8){animation-delay:0.94s}
+.end.higher .pips i:nth-child(9){animation-delay:1.02s}
+.end.higher .pips i:nth-child(10){animation-delay:1.10s}
+@keyframes light{from{transform:scale(0)}60%{transform:scale(1.5)}}
 .end p:empty{display:none}
 .end.wait button{pointer-events:none;opacity:.5}
 .pips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}

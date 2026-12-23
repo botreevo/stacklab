@@ -101,8 +101,8 @@ const Rules=(()=>{
 
  // ---------------------------------------------------------------- a game
  // dealt counts the piece in hand; placed does not.
- function start(seed,s){const g={seed,settings:s,random:mulberry32(seed),order:shuffled(seed),board:new Uint8Array(200),piece:-1,dealt:0,placed:0,longs:0,ts:0,tricks:0,moves:[],over:false,topped:false,myth:false,hope:false};next(g);return g}
- function next(g){g.piece=deal(g,g.settings,g.random);g.dealt++;g.longs+=g.piece===LONG;g.ts+=g.piece===T;g.hope=hope(g)}
+ function start(seed,s){const g={seed,settings:s,random:mulberry32(seed),order:shuffled(seed),board:new Uint8Array(200),piece:-1,dealt:0,placed:0,longs:0,ts:0,tricks:0,pieces:[],moves:[],over:false,topped:false,myth:false,hope:false};next(g);return g}
+ function next(g){g.piece=deal(g,g.settings,g.random);g.dealt++;g.pieces.push(g.piece);g.longs+=g.piece===LONG;g.ts+=g.piece===T;g.hope=hope(g)}
  function place(g,m){
   const r=after(g.board,g.piece,m);g.board=r.board;g.placed++;g.moves.push([m.turn,m.row,m.col]);g.tricks+=r.full.length===4;g.topped=r.topped;
   g.over=r.topped||g.placed===g.settings.pieces;

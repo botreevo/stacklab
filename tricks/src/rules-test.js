@@ -53,7 +53,7 @@ parts.finish=()=>{
  assert([...two.values()].every(t=>t.length===1&&t[0]!==4&&t[0]!==5));
  assert.equal(Math.max(...Object.keys(tally)),R.ROOM);
  console.log('boards that can finish: with 2 left',two.size,'| with 3 left',three.size,'| types that work',JSON.stringify(tally));
- const s=R.settings('finish=3'),game=(b,dealt,tricks,seed)=>({board:b,settings:s,random:R.mulberry32(seed),dealt,placed:dealt,longs:14,ts:0,tricks,moves:[]});
+ const s=R.settings('finish=3'),game=(b,dealt,tricks,seed)=>({board:b,settings:s,random:R.mulberry32(seed),dealt,placed:dealt,longs:14,ts:0,tricks,pieces:[],moves:[]});
  for(const[k,t]of two)assert.deepEqual(R.finishers(game(of(k),98,9,0),s),t);
  // Plays from there with random choices among the placements that work.
  const r=R.mulberry32(5),finish=g=>{while(!g.over){assert(g.hope);const left=100-g.placed,need=10-g.tricks,ways=R.placements(g.board,g.piece).filter(m=>left===1?R.after(g.board,g.piece,m).full.length===4:R.keeps(g.board,g.piece,m,need,left));assert(ways.length);R.place(g,ways[Math.floor(r()*ways.length)])}assert(g.myth)};
@@ -66,7 +66,7 @@ parts.finish=()=>{
 const playOut=(g,r)=>{while(!g.over){assert(g.hope);const left=100-g.placed,need=10-g.tricks,ways=R.placements(g.board,g.piece).filter(m=>left===1?R.after(g.board,g.piece,m).full.length===4:R.keeps(g.board,g.piece,m,need,left));assert(ways.length);R.place(g,ways[Math.floor(r()*ways.length)])}assert(g.myth)};
 parts.ending=()=>{const s=R.settings('finish=3'),r=R.mulberry32(6),shapes=[];
  for(let p=0;p<7;p++)R.GRIDS[p].forEach((_,turn)=>{for(let row=14;row<20;row++)for(let col=-2;col<10;col++){const c=R.cellsOf(p,{turn,row,col});if(c.every(([i,j])=>i>=16&&i<20&&j>=0&&j<10))shapes.push([p,c.map(([i,j])=>(i-16)*10+j)])}});
- const finish=g=>playOut(g,r),game=(b,dealt,tricks,seed)=>({board:b,settings:s,random:R.mulberry32(seed),dealt,placed:dealt,longs:14,ts:0,tricks,moves:[]});
+ const finish=g=>playOut(g,r),game=(b,dealt,tricks,seed)=>({board:b,settings:s,random:R.mulberry32(seed),dealt,placed:dealt,longs:14,ts:0,tricks,pieces:[],moves:[]});
  // Two tricks still waiting: eight full rows less two long pieces and one other.
  let tall=0;for(let n=0;n<4000;n++){const b=new Uint8Array(200).fill(1,120),[p,c]=shapes[Math.floor(r()*shapes.length)],up=4*Math.floor(r()*2),w=[Math.floor(r()*10),Math.floor(r()*10)];for(const k of c)b[160-up*10+k]=0;let ok=true;w.forEach((j,q)=>{for(let i=0;i<4;i++){const k=(12+4*q+i)*10+j;ok=ok&&b[k];b[k]=0}});if(!ok)continue;const g=game(b,97,8,n);if(!R.finishers(g,s).length)continue;R.next(g);finish(g);tall++}assert(tall>20);
  // Missing: the next piece is dealt as it would be without the option. And the demo's boards.
@@ -82,7 +82,7 @@ parts.tail=()=>{const s=R.settings('finish=2'),r=R.mulberry32(7);let myths=0,unl
   R.place(g,ways[counts.indexOf(Math.max(...counts))]);
   const types=R.working(g.board,1,3);more[types.length]++;assert.equal(g.hope,types.includes(g.piece));
   if(!g.hope){unlucky++;continue}
-  const bad=seed%3===0&&R.placements(g.board,g.piece).find(m=>!R.keeps(g.board,g.piece,m,1,3));if(bad){const copy={...g,moves:[]};let v;const next=g.random;g.random=()=>v=next();R.place(g,bad);assert(!g.hope);assert.equal(g.piece,R.deal({...g,dealt:98,longs:g.longs-(g.piece===0),ts:g.ts-(g.piece===6)},{...R.DEFAULTS,longs:false,evens:false},()=>v));missed++;continue}
+  const bad=seed%3===0&&R.placements(g.board,g.piece).find(m=>!R.keeps(g.board,g.piece,m,1,3));if(bad){const copy={...g,pieces:[],moves:[]};let v;const next=g.random;g.random=()=>v=next();R.place(g,bad);assert(!g.hope);assert.equal(g.piece,R.deal({...g,dealt:98,longs:g.longs-(g.piece===0),ts:g.ts-(g.piece===6)},{...R.DEFAULTS,longs:false,evens:false},()=>v));missed++;continue}
   playOut(g,r);myths++}
  assert(myths>10&&missed>5&&unlucky>10);console.log('tail ok:',myths,'myths,',unlucky,'where the third-last piece did not fit,',missed,'missed; slowest demo board',worst.toFixed(0),'ms')};
 // The third-last piece under ?finish=2: a quarter for each type that works, ordinary odds if none does, and the same luck whatever the board.
@@ -99,7 +99,7 @@ parts.luck=()=>{
   console.log(' ',c,'types work; got one',(100*hit/N).toFixed(1)+'%','| dealt',seen.join(' '))}
  // Two tricks waiting and one long piece still owed: the same rule, and the guarantee holds whatever is placed. Two owed: a long piece.
  {const b=new Uint8Array(200).fill(1,120);for(let i=12;i<20;i++)b[i*10+9]=0;for(const k of[120,121,130,131])b[k]=0;const s=R.settings('finish=2&longs=on'),works=R.working(b,2,3);assert(works.includes(0)&&works.includes(1));
-  for(let k=0;k<3000;k++){const g={...game(b,s,k),tricks:8,longs:8,moves:[],random:R.mulberry32(k)},u=R.mulberry32(k)();R.next(g);assert.equal(works.includes(g.piece),Math.floor(4*u)<works.length);while(!g.over){const ps=R.placements(g.board,g.piece);R.place(g,ps[k%ps.length])}assert(g.topped||g.longs>=10)}
+  for(let k=0;k<3000;k++){const g={...game(b,s,k),tricks:8,longs:8,pieces:[],moves:[],random:R.mulberry32(k)},u=R.mulberry32(k)();R.next(g);assert.equal(works.includes(g.piece),Math.floor(4*u)<works.length);while(!g.over){const ps=R.placements(g.board,g.piece);R.place(g,ps[k%ps.length])}assert(g.topped||g.longs>=10)}
   for(let k=0;k<200;k++)assert.equal(R.deal({...game(b,s,k),tricks:8,longs:7},s,()=>k/200),0)}
  // With the count guarantees on, the odds are the default deal's, here with a T due.
  for(const ts of[0,1]){const N=4000,seen=Array(7).fill(0),want=Array(7).fill(0);for(let seed=0;seed<N;seed++)seen[R.deal(game(boards[2],kept,seed,ts),kept,R.mulberry32(seed))]++;for(let k=0;k<70000;k++)want[R.deal(game(boards[2],R.DEFAULTS,0,ts),R.DEFAULTS,()=>(k+.5)/70000)]++;

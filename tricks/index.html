@@ -19,18 +19,19 @@
 <svg id="aim" class="aim"><line id="aimLine"/><circle id="aimDot" r="5"/></svg>
 <span class="pill" id="pill"></span><span class="hint" id="hint" hidden>Drag from here to aim · tap to place</span>
 <div class="end card" id="end" role="dialog" aria-labelledby="result" hidden>
-<h1 id="result"></h1><div class="pips" id="pips"></div><p id="when"></p><p class="note" id="detail"></p><p class="note" id="best"></p>
+<p class="up" id="up" hidden>Level up</p><h1 id="result"></h1><div class="pips" id="pips"></div><p class="level" id="level"></p><p class="note" id="detail"></p>
 <button id="again" class="primary">Play again</button><button id="same">Same pieces</button><p class="note"><a id="link">Link to these pieces</a></p></div>
 </div>
 <p class="say" id="say" aria-live="polite"></p>
 <div class="actions"><button id="rotate" aria-pressed="false">Rotate</button><button id="restart">New game</button></div>
-<p class="note rules" id="rules"></p>
+<p class="note rules" id="rules">Clear four lines at once: that’s a trick, and nothing else scores.</p>
 </div>
 </main>
 <div class="myth" id="myth" hidden><canvas id="rain"></canvas><div><b>Myth</b><span id="mythText"></span><button id="mythOn" class="primary">Go on</button></div></div>
 <script src="../blocks.js"></script>
 <script src="rules.js"></script>
 <script src="demos.js"></script>
+<script src="levels.js"></script>
 <script src="aim.js"></script>
 <script src="app.js"></script>
 </body>

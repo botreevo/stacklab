@@ -1291,6 +1291,24 @@ The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and i
 
 **Done, 21:28 UTC: no record attempt by the rule.** H14 stopped at −0.03 ± 0.12 over blocks 0–7. Of the death prices, 176 stopped, and 44 was the best over blocks 0–7, +0.10 ± 0.12. On blocks 8–23 it leads Tetris-only 1 by +0.365 ± 0.081, over the 0.25, but LP by only +0.123 ± 0.086, under 2 standard errors ([results](RESULTS.md#fewer-early-deaths-at-1000-pieces-not-confirmed)).
 
+## Second record attempt at 1,000 pieces (fixed 23 December, 21:30 UTC, before any race; approved by the coordinator at 21:29)
+
+**The earlier rule wasn't met, and this is an exception to it, made after seeing the result.** [The plan above](#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race) allowed a record attempt only if the player led Tetris-only 1 by at least 0.25 and also the same network without the death price by more than 2 standard errors. On blocks 8–23 it led by +0.365 ± 0.081 and by +0.123 ± 0.086. Turbo2 had added the second condition. The coordinator dropped it for this one attempt. The reason: that condition is about whether the death price is worth having. Who the best player is depends only on the lead over the record player.
+
+| | Candidate | Current record player | Beside it |
+|---|---|---|---|
+| Network | `models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin` | `models/taught/tetris-only-1-24000-avg3000.bin` | `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` |
+| Death price, `LATER_WORTH` | 44 | none | none |
+| Price | .0004 | .0003 | .0004 |
+
+- **All three:** `models/pruner/tetris-only-1-24000-avg3000-medium.net` at `PRUNE=99,.8`, `models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt`, up to three ahead. Built as the record player, with `-DLATER=1` for the two new ones.
+- **Races:** 4,096 of 1,000 pieces each, once, on blocks 138–153. **Used once before at 1,000 pieces,** to confirm the current record player against the one before it. Its stored races from then are its side here. Neither the candidate nor any part of it was trained, chosen or tried there. Blocks 116–131 have been used twice.
+- **The one test:** Tetrises a race, candidate less record player, paired, luck out, judged by taught seed 1 without search. It's the new best player if the lead is more than 2 standard errors. Expected error ±0.08.
+- **Reported beside it:** the plain difference, and if it's more than 2 of its own errors from the other, that's said. Also Tetris rate, NES score, topping out, deaths by pieces left, average luck, evaluations a move.
+- **The third player can't become the record from this run,** whatever it shows. It's there to learn whether the death price helps.
+- **Equal time:** the candidate takes 0.990 ± 0.015 of the record player's time a move and the third 0.977 ± 0.013, by 192 races each on block 60, taking turns.
+- **One run. No partial results are read, nothing is chosen from these races,** and whatever they show is published.
+
 ## The larger dial at 1,000 pieces with a cheaper life (fixed 23 December, 19:51 UTC, before any scored race)
 
 The [larger dial](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-pieces) is the best at 10,000 pieces. At 1,000, playing until 340 or 600 were left with the 340 record's network (LP) after that, it lost by 0.61 ± 0.15 and 0.33 ± 0.16 (D340 and D600 [above](#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race)). There each life was priced at all the pieces left. Is that too careful?

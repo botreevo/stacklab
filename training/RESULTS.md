@@ -422,6 +422,30 @@ The plain-chance player gets careless as soon as its goal looks safe, so a goal 
 
 Numbers: [results/goals-weak-aims.csv](results/goals-weak-aims.csv) and [results/goals-worth-aims.csv](results/goals-worth-aims.csv), the second by [`src/skillplay.c`](src/skillplay.c).
 
+### The goals networks in 16 and 8 bits
+
+**With 8 bits for most weights and 16 for the rest, the [finished networks](#a-player-for-n-or-more-tetrises-finished) are under a third of their size, with no loss that shows.** A browser plays them as fast as before. All 8 bits is 14% smaller again and costs .6 points on average. Set out [before any of its games](PLAN.md#goals-networks-for-a-phone-plan-23-december-1810-utc-no-training-until-step-2s-design-is-settled), nothing trained.
+
+| Goal | 32 bits, makes it | 16 bits | Mixed, 8 and 16 | 8 bits |
+|---|---:|---:|---:|---:|
+| 5 or more | 95.2% | −.02 ± .03 | +.04 ± .15 | −.35 ± .18 |
+| 6 or more | 87.1% | .00 ± .05 | +.07 ± .21 | −.16 ± .26 |
+| 7 or more | 70.1% | −.01 ± .05 | +.61 ± .29 | −.07 ± .36 |
+| 8 or more | 45.3% | +.08 ± .09 | +.50 ± .29 | **−1.51 ± .37** |
+| 9 or more | 17.8% | +.01 ± .05 | −.37 ± .24 | **−1.10 ± .32** |
+| 5 to 9, average | | +.01 ± .02 | +.17 ± .11 | **−.64 ± .14** |
+| Ten, its own network | .560% | −.005 ± .004 | −.025 ± .016 | −.006 ± .018 |
+| Shown chances move by, typically (99 boards in 100) | | .04 (.1) | .2 (.7) | 1.2 (3.8) |
+| KB: goals network | 205 | 102 | 57 | 53 |
+| KB: with its chances and the network for ten | 461 | 230 | 139 | 120 |
+
+Differences are in points, on the same deals: 20,000 games a goal, 100,000 for ten, which is counted by its exact chance at the end ([CSV](results/goals-rounded.csv)). How far the chances move is from 16,769 development boards. Mixed keeps 16 bits for the last sums, the outputs and the chances, picked on those boards.
+
+- **8 bits loses 9% of the lead over the ordinary player** (.64 of 7.0 points, ± 2%). The bar was a tenth, so it passes on average, but only just, and at 8 and 9 it loses 16% and 11%.
+- **The chances still come true in every form:** none of the 281 to 283 checks a form misses, by the finished network's limits ([CSV](results/goals-rounded-chances.csv)). But 8 bits comes close: at 7 or more it says 72.6% over the first ten pieces, and 70.0% make it. Unrounded, that gap is under half a point.
+- **Speed:** .86 ms a move in Chromium, rounded or not, on an otherwise idle server core. The page unpacks the small file into ordinary 32-bit numbers once, in about half a millisecond. A phone will be slower.
+- **What it can't rule out:** a loss of about .05 points with mixed, on average over 5 to 9. For ten, the mixed form could lose a tenth of its .56%.
+
 ### Playing for restarts, without training for them
 
 If a game may be given up for a new one, what counts is pieces played for each goal made. The [finished network](#a-player-for-n-or-more-tetrises-finished) plays for the chance alone, and a rule on top gives up. Would play that knows about restarts do better? This check came before any training for it ([plan](PLAN.md#training-for-restarts-set-out-again-23-december-1648-utc-before-any-game-or-training-for-it)).

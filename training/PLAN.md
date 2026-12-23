@@ -721,6 +721,8 @@ Asked by the coordinator. The app needs step 1's player, and step 2's at every s
 - Reported: how often each makes its goal, paired. Whether the shown chances still come true. File sizes for both networks and the chances. A browser unpacks the small file into the same 32-bit floats as now, so a move should take as long as it did.
 - The coordinator's word (18:10 UTC): there's no download size to aim for, and if 8 bits loses almost nothing, nothing smaller is trained unless Andrew asks.
 
+**Result** (23 December, 20:50 UTC): [mixed loses nothing that shows, and 8 bits .6 points](RESULTS.md#the-goals-networks-in-16-and-8-bits). So today's network fits in 57 KB, about what the middle size takes in 32 bits. I'd use mixed and train nothing smaller unless Andrew asks. Step 2's network should be put through the same test when it's done. Times on an idle core: .86, .30 and .17 ms a move for the three sizes.
+
 **Then the two small sizes, once step 2's network is finished:**
 1. **Copies of it.** Earlier, [a copy at 13,342 weights](RESULTS.md#13342-weights-from-a-copy-of-a-stronger-network) was worth 1.1 Tetrises over random weights. At [4,161](RESULTS.md#4000-weights-from-a-copy-of-a-stronger-network) one copy was good and one bad. So four copies a size, from different random weights, each learning all 100 of step 2's chances on 1.3 million boards from its games, at every skill and goal, landings that weren't chosen included.
 2. **The best two of each four,** by the mean over goals 5 to 9 at best play and at t = .4, 4,000 games a goal, seeds 8,280,000 on. (8,290,000 to 8,290,199 are used.)

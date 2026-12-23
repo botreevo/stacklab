@@ -291,6 +291,39 @@ These games were used for nothing else. The players had the same deals, starting
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
 
+### Playing for n or more Tetrises, first round
+
+**A player that aims for n or more gets 9 or more in 13.8% of games against the ordinary player's 8.4%, and is no better at 6 or 7 or more. It was still improving when training stopped.** One network for each game, ten outputs ([`src/goals.c`](src/goals.c)), 12,000 updates from the [100-piece networks](models/hundred). A second round is running. No search, 20,000 fresh games a goal, both players on the same deals. [Every number](results/goals-round1.csv).
+
+| n or more | Known last I: aiming for it | Ordinary player | Difference | Even odds: aiming for it | Ordinary player | Difference |
+|---|---|---|---|---|---|---|
+| 1 | 99.9% | 99.6% | +0.3 ± 0.0 | 99.9% | 99.5% | +0.4 ± 0.1 |
+| 2 | 99.7% | 98.9% | +0.8 ± 0.1 | 99.4% | 98.6% | +0.8 ± 0.1 |
+| 3 | 98.9% | 97.7% | +1.2 ± 0.1 | 98.2% | 97.2% | +1.0 ± 0.1 |
+| 4 | 97.0% | 95.5% | +1.5 ± 0.2 | 94.7% | 94.1% | +0.6 ± 0.2 |
+| 5 | 92.2% | 91.0% | +1.2 ± 0.3 | 87.2% | 87.2% | +0.0 ± 0.3 |
+| 6 | 81.9% | 81.3% | +0.6 ± 0.3 | 72.1% | 73.8% | -1.7 ± 0.4 |
+| 7 | 62.9% | 63.4% | -0.6 ± 0.4 | 50.0% | 51.0% | -1.0 ± 0.4 |
+| 8 | 37.9% | 35.8% | +2.1 ± 0.4 | 26.1% | 23.4% | +2.7 ± 0.4 |
+| 9 | 13.8% | 8.4% | +5.4 ± 0.3 | 6.6% | 3.4% | +3.2 ± 0.2 |
+
+- **Picked** from six candidates a game (two runs, three averages) on 4,000 other games a goal: the runs with a trace of .5, averaged over 3,000 updates ([known I](models/hundred/goals-known-12000-avg3000.bin), [even odds](models/hundred/goals-even-12000-avg3000.bin)).
+- **A player aiming for n should never do worse than one that isn't,** so 6 and 7 with even odds (-1.7 ± 0.4 and -1.0 ± 0.4 points) are faults of the network. On the development games all goals together were still gaining at the last mark.
+- **Ten:** 0.0180 ± 0.0006% with a known last I (400,000 games), less than half of what the [player made for ten alone](#playing-for-a-perfect-ten) gets, 0.0432 ± 0.0005%. With even odds 0.0030 ± 0.0001%.
+- **The kinder ending** gave ten in 0.221 ± 0.007% of 400,000 games. The exact chances on the same deals say 12.25 × 0.0180 = 0.221%. For players aiming for 9 or fewer it changed the result of none of 180,000 games, so there's nothing in it to tempt them.
+
+**Its chances lean optimistic at the start and are roughly right from halfway.** With a known last I it says 46% for 8 or more before the first piece and gets 38%; for 7 or more 69% and 63%. With 50 to 30 pieces to come, all goals together, a claim of 45% came true 44% of the time, 85% came true 84%, and 15% came true 18%. [By goal, pieces left and band](results/goals-round1-chances.csv).
+
+**Restarting saves pieces only for the harder goals.** Pieces played for each n-or-better, every piece counted, also in games given up. A won game stops there. The best rule is worked out by [`tools/newgame.py`](tools/newgame.py) on half of the games and scored on the other half. [All rules](results/goals-round1-restarts.csv).
+
+| n or more, known last I | Every lost game played to 100 | New game once it's impossible | Best rule | Games it gives up |
+|---|---|---|---|---|
+| 5 | 91.5 ± 0.3 | 90.5 ± 0.3 | 89.8 ± 0.3 | 7% |
+| 6 | 111.5 ± 0.6 | 108.7 ± 0.5 | 106.4 ± 0.5 | 17% |
+| 7 | 152.1 ± 1.2 | 142.8 ± 1.0 | 136.8 ± 0.9 | 35% |
+| 8 | 261.1 ± 3.4 | 224.6 ± 2.7 | 204.7 ± 2.4 | 59% |
+| 9 | 719.9 ± 18.0 | 531.6 ± 12.6 | 448.3 ± 11.0 | 81% |
+
 ### A forecast of the points still to come
 
 **The network gives a chance to each of 64 bands of points still to come, and those chances are right.** It's fitted to 600,000 finished games of the 27K network playing greedily, half of them starting from spoiled boards, and judged on 30,000 others:

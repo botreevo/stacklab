@@ -1,0 +1,169 @@
+game,goal,search,games_that_reach_it_pct,rule,multiple,pieces_a_hit,error,pieces_a_hit_over_best,over_best_error,quit_pct,pieces_a_game,price_a_piece,price_times_100_over_start
+known,1,none,99.860,never quit,,34.2,0.1,1.000,0.000,0,34.2,0.0292925,2.93
+known,1,none,99.860,quit when hopeless,,34.2,0.1,1.000,0.000,0,34.2,0.0292925,2.93
+known,1,none,99.860,chance / start < pieces left / 100,,34.2,0.1,1.000,0.000,0,34.2,0.0292925,2.93
+known,1,none,99.860,the same with the best multiple,0.28,34.2,0.1,1.000,0.000,0,34.2,0.0292925,2.93
+known,1,none,99.860,best rule,,34.2,0.1,1.000,0.000,0,34.1,0.0292925,2.93
+known,1,none,,play every game to 100 pieces,,34.2,0.1,,,,,,
+known,2,none,99.700,never quit,,48.7,0.2,1.001,0.000,0,48.5,0.0205984,2.06
+known,2,none,99.700,quit when hopeless,,48.7,0.2,1.001,0.000,0,48.5,0.0205984,2.06
+known,2,none,99.700,chance / start < pieces left / 100,,48.7,0.2,1.001,0.000,0,48.4,0.0205984,2.06
+known,2,none,99.700,the same with the best multiple,0.56,48.7,0.2,1.001,0.000,0,48.5,0.0205984,2.06
+known,2,none,99.700,best rule,,48.6,0.2,1.000,0.000,0,48.3,0.0205984,2.06
+known,2,none,,play every game to 100 pieces,,48.7,0.2,,,,,,
+known,3,none,98.950,never quit,,63.9,0.2,1.001,0.000,0,63.2,0.0157395,1.58
+known,3,none,98.950,quit when hopeless,,63.9,0.2,1.001,0.000,0,63.2,0.0157395,1.58
+known,3,none,98.950,chance / start < pieces left / 100,,63.8,0.2,1.000,0.000,1,62.9,0.0157395,1.58
+known,3,none,98.950,the same with the best multiple,0.74,63.8,0.2,1.000,0.000,1,63.1,0.0157395,1.58
+known,3,none,98.950,best rule,,63.8,0.2,1.000,0.000,1,62.9,0.0157395,1.58
+known,3,none,,play every game to 100 pieces,,63.9,0.2,,,,,,
+known,4,none,96.950,never quit,,76.9,0.2,1.005,0.001,0,74.6,0.0130537,1.33
+known,4,none,96.950,quit when hopeless,,76.9,0.2,1.005,0.001,0,74.6,0.0130537,1.33
+known,4,none,96.950,chance / start < pieces left / 100,,76.7,0.2,1.002,0.001,4,73.2,0.0130537,1.33
+known,4,none,96.950,the same with the best multiple,0.78,76.7,0.2,1.002,0.001,3,73.8,0.0130537,1.33
+known,4,none,96.950,best rule,,76.6,0.2,1.000,0.000,6,71.1,0.0130537,1.33
+known,4,none,,play every game to 100 pieces,,77.2,0.2,,,,,,
+known,5,none,92.030,never quit,,90.5,0.3,1.008,0.001,0,83.3,0.0111826,1.18
+known,5,none,92.030,quit when hopeless,,90.5,0.3,1.008,0.001,0,83.3,0.0111826,1.18
+known,5,none,92.030,chance / start < pieces left / 100,,90.1,0.3,1.004,0.001,16,74.8,0.0111826,1.18
+known,5,none,92.030,the same with the best multiple,0.74,89.9,0.3,1.001,0.001,8,81.0,0.0111826,1.18
+known,5,none,92.030,best rule,,89.8,0.3,1.000,0.000,7,81.0,0.0111826,1.18
+known,5,none,,play every game to 100 pieces,,91.5,0.3,,,,,,
+known,6,none,81.720,never quit,,108.7,0.5,1.022,0.002,0,88.8,0.00942255,1.10
+known,6,none,81.720,quit when hopeless,,108.7,0.5,1.022,0.002,0,88.8,0.00942255,1.10
+known,6,none,81.720,chance / start < pieces left / 100,,108.8,0.5,1.023,0.003,36,67.9,0.00942255,1.10
+known,6,none,81.720,the same with the best multiple,0.36,106.7,0.5,1.003,0.001,16,85.7,0.00942255,1.10
+known,6,none,81.720,best rule,,106.4,0.5,1.000,0.000,17,83.1,0.00942255,1.10
+known,6,none,,play every game to 100 pieces,,111.5,0.6,,,,,,
+known,7,none,63.160,never quit,,142.8,1.0,1.044,0.003,0,90.2,0.00727239,1.06
+known,7,none,63.160,quit when hopeless,,142.8,1.0,1.044,0.003,0,90.2,0.00727239,1.06
+known,7,none,63.160,chance / start < pieces left / 100,,147.4,1.4,1.077,0.008,67,45.1,0.00727239,1.06
+known,7,none,63.160,the same with the best multiple,0.36,137.3,0.9,1.004,0.002,33,82.8,0.00727239,1.06
+known,7,none,63.160,best rule,,136.8,0.9,1.000,0.000,35,79.0,0.00727239,1.06
+known,7,none,,play every game to 100 pieces,,152.1,1.2,,,,,,
+known,8,none,37.830,never quit,,224.6,2.7,1.097,0.005,0,85.0,0.00489001,1.05
+known,8,none,37.830,quit when hopeless,,224.6,2.7,1.097,0.005,0,85.0,0.00489001,1.05
+known,8,none,37.830,chance / start < pieces left / 100,,245.3,5.6,1.198,0.024,89,22.9,0.00489001,1.05
+known,8,none,37.830,the same with the best multiple,0.26,206.4,2.4,1.008,0.003,56,73.0,0.00489001,1.05
+known,8,none,37.830,best rule,,204.7,2.4,1.000,0.000,59,68.3,0.00489001,1.05
+known,8,none,,play every game to 100 pieces,,261.1,3.4,,,,,,
+known,9,none,13.870,never quit,,531.6,12.6,1.186,0.012,0,73.7,0.0021801,1.58
+known,9,none,13.870,quit when hopeless,,531.6,12.6,1.186,0.012,0,73.7,0.0021801,1.58
+known,9,none,13.870,chance / start < pieces left / 100,,899.6,82.5,2.007,0.177,99,8.8,0.0021801,1.58
+known,9,none,13.870,the same with the best multiple,0.26,453.1,11.0,1.011,0.006,81,56.0,0.0021801,1.58
+known,9,none,13.870,best rule,,448.3,11.0,1.000,0.000,81,53.6,0.0021801,1.58
+known,9,none,,play every game to 100 pieces,,719.9,18.0,,,,,,
+even,1,none,99.890,never quit,,27.0,0.1,1.001,0.001,0,26.9,0.0371089,3.71
+even,1,none,99.890,quit when hopeless,,27.0,0.1,1.001,0.001,0,26.9,0.0371089,3.71
+even,1,none,99.890,chance / start < pieces left / 100,,27.0,0.1,1.000,0.001,0,26.9,0.0371089,3.71
+even,1,none,99.890,the same with the best multiple,0.97,27.0,0.1,1.000,0.001,0,26.9,0.0371089,3.71
+even,1,none,99.890,best rule,,26.9,0.1,1.000,0.000,1,26.8,0.0371089,3.71
+even,1,none,,play every game to 100 pieces,,27.0,0.1,,,,,,
+even,2,none,99.430,never quit,,43.2,0.1,1.003,0.001,0,43.0,0.0231977,2.33
+even,2,none,99.430,quit when hopeless,,43.2,0.1,1.003,0.001,0,43.0,0.0231977,2.33
+even,2,none,99.430,chance / start < pieces left / 100,,43.1,0.1,1.001,0.000,1,42.8,0.0231977,2.33
+even,2,none,99.430,the same with the best multiple,0.97,43.1,0.1,1.001,0.000,1,42.8,0.0231977,2.33
+even,2,none,99.430,best rule,,43.1,0.1,1.000,0.000,1,42.5,0.0231977,2.33
+even,2,none,,play every game to 100 pieces,,43.3,0.1,,,,,,
+even,3,none,98.190,never quit,,57.6,0.2,1.004,0.001,0,56.6,0.0174078,1.76
+even,3,none,98.190,quit when hopeless,,57.6,0.2,1.004,0.001,0,56.6,0.0174078,1.76
+even,3,none,98.190,chance / start < pieces left / 100,,57.4,0.2,1.000,0.000,2,55.8,0.0174078,1.76
+even,3,none,98.190,the same with the best multiple,0.97,57.4,0.2,1.001,0.000,2,55.9,0.0174078,1.76
+even,3,none,98.190,best rule,,57.3,0.2,1.000,0.000,2,55.7,0.0174078,1.76
+even,3,none,,play every game to 100 pieces,,57.8,0.2,,,,,,
+even,4,none,94.720,never quit,,72.4,0.3,1.009,0.001,0,68.6,0.0139035,1.45
+even,4,none,94.720,quit when hopeless,,72.4,0.3,1.009,0.001,0,68.6,0.0139035,1.45
+even,4,none,94.720,chance / start < pieces left / 100,,72.0,0.2,1.003,0.001,9,64.4,0.0139035,1.45
+even,4,none,94.720,the same with the best multiple,0.97,71.9,0.2,1.002,0.001,8,65.3,0.0139035,1.45
+even,4,none,94.720,best rule,,71.8,0.2,1.000,0.000,5,66.6,0.0139035,1.45
+even,4,none,,play every game to 100 pieces,,73.0,0.3,,,,,,
+even,5,none,87.010,never quit,,90.0,0.4,1.016,0.002,0,78.3,0.0113357,1.28
+even,5,none,87.010,quit when hopeless,,90.0,0.4,1.016,0.002,0,78.3,0.0113357,1.28
+even,5,none,87.010,chance / start < pieces left / 100,,90.0,0.5,1.017,0.004,46,47.0,0.0113357,1.28
+even,5,none,87.010,the same with the best multiple,0.63,88.7,0.4,1.002,0.001,12,74.7,0.0113357,1.28
+even,5,none,87.010,best rule,,88.6,0.4,1.000,0.000,11,74.4,0.0113357,1.28
+even,5,none,,play every game to 100 pieces,,91.7,0.5,,,,,,
+even,6,none,71.950,never quit,,118.6,0.8,1.037,0.003,0,85.3,0.00874021,1.18
+even,6,none,71.950,quit when hopeless,,118.6,0.8,1.037,0.003,0,85.3,0.00874021,1.18
+even,6,none,71.950,chance / start < pieces left / 100,,120.5,1.0,1.054,0.007,62,41.6,0.00874021,1.18
+even,6,none,71.950,the same with the best multiple,0.53,114.8,0.7,1.004,0.002,23,78.0,0.00874021,1.18
+even,6,none,71.950,best rule,,114.3,0.7,1.000,0.000,25,76.4,0.00874021,1.18
+even,6,none,,play every game to 100 pieces,,123.0,0.9,,,,,,
+even,7,none,49.950,never quit,,173.8,1.7,1.071,0.005,0,86.8,0.00616285,1.15
+even,7,none,49.950,quit when hopeless,,173.8,1.7,1.071,0.005,0,86.8,0.00616285,1.15
+even,7,none,49.950,chance / start < pieces left / 100,,179.4,2.8,1.105,0.014,79,31.2,0.00616285,1.15
+even,7,none,49.950,the same with the best multiple,0.38,162.8,1.5,1.003,0.003,41,75.8,0.00616285,1.15
+even,7,none,49.950,best rule,,162.3,1.6,1.000,0.000,44,71.8,0.00616285,1.15
+even,7,none,,play every game to 100 pieces,,189.7,2.0,,,,,,
+even,8,none,25.980,never quit,,317.1,5.1,1.120,0.008,0,82.4,0.00354994,1.25
+even,8,none,25.980,quit when hopeless,,317.1,5.1,1.120,0.008,0,82.4,0.00354994,1.25
+even,8,none,25.980,chance / start < pieces left / 100,,362.1,13.6,1.279,0.043,93,16.9,0.00354994,1.25
+even,8,none,25.980,the same with the best multiple,0.29,284.7,4.6,1.005,0.004,61,67.6,0.00354994,1.25
+even,8,none,25.980,best rule,,283.2,4.7,1.000,0.000,63,64.1,0.00354994,1.25
+even,8,none,,play every game to 100 pieces,,378.7,6.5,,,,,,
+even,9,none,6.580,never quit,,1105.4,40.8,1.209,0.018,0,72.7,0.00108668,2.16
+even,9,none,6.580,quit when hopeless,,1105.4,40.8,1.209,0.018,0,72.7,0.00108668,2.16
+even,9,none,6.580,chance / start < pieces left / 100,,1332.1,161.9,1.457,0.168,99,8.0,0.00108668,2.16
+even,9,none,6.580,the same with the best multiple,0.38,911.1,35.5,0.997,0.009,83,51.8,0.00108668,2.16
+even,9,none,6.580,best rule,,914.0,35.6,1.000,0.000,83,52.0,0.00108668,2.16
+even,9,none,,play every game to 100 pieces,,1516.7,57.3,,,,,,
+kind,1,none,99.860,never quit,,34.2,0.1,1.000,0.000,0,34.2,0.0292925,2.93
+kind,1,none,99.860,quit when hopeless,,34.2,0.1,1.000,0.000,0,34.2,0.0292925,2.93
+kind,1,none,99.860,chance / start < pieces left / 100,,34.2,0.1,1.000,0.000,0,34.2,0.0292925,2.93
+kind,1,none,99.860,the same with the best multiple,0.28,34.2,0.1,1.000,0.000,0,34.2,0.0292925,2.93
+kind,1,none,99.860,best rule,,34.2,0.1,1.000,0.000,0,34.1,0.0292925,2.93
+kind,1,none,,play every game to 100 pieces,,34.2,0.1,,,,,,
+kind,2,none,99.700,never quit,,48.7,0.2,1.001,0.000,0,48.5,0.0205984,2.06
+kind,2,none,99.700,quit when hopeless,,48.7,0.2,1.001,0.000,0,48.5,0.0205984,2.06
+kind,2,none,99.700,chance / start < pieces left / 100,,48.7,0.2,1.001,0.000,0,48.4,0.0205984,2.06
+kind,2,none,99.700,the same with the best multiple,0.56,48.7,0.2,1.001,0.000,0,48.5,0.0205984,2.06
+kind,2,none,99.700,best rule,,48.6,0.2,1.000,0.000,0,48.3,0.0205984,2.06
+kind,2,none,,play every game to 100 pieces,,48.7,0.2,,,,,,
+kind,3,none,98.950,never quit,,63.9,0.2,1.001,0.000,0,63.2,0.0157395,1.58
+kind,3,none,98.950,quit when hopeless,,63.9,0.2,1.001,0.000,0,63.2,0.0157395,1.58
+kind,3,none,98.950,chance / start < pieces left / 100,,63.8,0.2,1.000,0.000,1,62.9,0.0157395,1.58
+kind,3,none,98.950,the same with the best multiple,0.74,63.8,0.2,1.000,0.000,1,63.1,0.0157395,1.58
+kind,3,none,98.950,best rule,,63.8,0.2,1.000,0.000,1,62.9,0.0157395,1.58
+kind,3,none,,play every game to 100 pieces,,63.9,0.2,,,,,,
+kind,4,none,96.950,never quit,,76.9,0.2,1.005,0.001,0,74.6,0.0130537,1.33
+kind,4,none,96.950,quit when hopeless,,76.9,0.2,1.005,0.001,0,74.6,0.0130537,1.33
+kind,4,none,96.950,chance / start < pieces left / 100,,76.7,0.2,1.002,0.001,4,73.2,0.0130537,1.33
+kind,4,none,96.950,the same with the best multiple,0.78,76.7,0.2,1.002,0.001,3,73.8,0.0130537,1.33
+kind,4,none,96.950,best rule,,76.6,0.2,1.000,0.000,6,71.1,0.0130537,1.33
+kind,4,none,,play every game to 100 pieces,,77.2,0.2,,,,,,
+kind,5,none,92.030,never quit,,90.5,0.3,1.008,0.001,0,83.3,0.0111826,1.18
+kind,5,none,92.030,quit when hopeless,,90.5,0.3,1.008,0.001,0,83.3,0.0111826,1.18
+kind,5,none,92.030,chance / start < pieces left / 100,,90.1,0.3,1.004,0.001,16,74.8,0.0111826,1.18
+kind,5,none,92.030,the same with the best multiple,0.74,89.9,0.3,1.001,0.001,8,81.0,0.0111826,1.18
+kind,5,none,92.030,best rule,,89.8,0.3,1.000,0.000,7,81.0,0.0111826,1.18
+kind,5,none,,play every game to 100 pieces,,91.5,0.3,,,,,,
+kind,6,none,81.720,never quit,,108.7,0.5,1.022,0.002,0,88.8,0.00942255,1.10
+kind,6,none,81.720,quit when hopeless,,108.7,0.5,1.022,0.002,0,88.8,0.00942255,1.10
+kind,6,none,81.720,chance / start < pieces left / 100,,108.8,0.5,1.023,0.003,36,67.9,0.00942255,1.10
+kind,6,none,81.720,the same with the best multiple,0.36,106.7,0.5,1.003,0.001,16,85.7,0.00942255,1.10
+kind,6,none,81.720,best rule,,106.4,0.5,1.000,0.000,17,83.1,0.00942255,1.10
+kind,6,none,,play every game to 100 pieces,,111.5,0.6,,,,,,
+kind,7,none,63.160,never quit,,142.8,1.0,1.044,0.003,0,90.2,0.00727239,1.06
+kind,7,none,63.160,quit when hopeless,,142.8,1.0,1.044,0.003,0,90.2,0.00727239,1.06
+kind,7,none,63.160,chance / start < pieces left / 100,,147.4,1.4,1.077,0.008,67,45.1,0.00727239,1.06
+kind,7,none,63.160,the same with the best multiple,0.36,137.3,0.9,1.004,0.002,33,82.8,0.00727239,1.06
+kind,7,none,63.160,best rule,,136.8,0.9,1.000,0.000,35,79.0,0.00727239,1.06
+kind,7,none,,play every game to 100 pieces,,152.1,1.2,,,,,,
+kind,8,none,37.830,never quit,,224.6,2.7,1.097,0.005,0,85.0,0.00489001,1.05
+kind,8,none,37.830,quit when hopeless,,224.6,2.7,1.097,0.005,0,85.0,0.00489001,1.05
+kind,8,none,37.830,chance / start < pieces left / 100,,245.3,5.6,1.198,0.024,89,22.9,0.00489001,1.05
+kind,8,none,37.830,the same with the best multiple,0.26,206.4,2.4,1.008,0.003,56,73.0,0.00489001,1.05
+kind,8,none,37.830,best rule,,204.7,2.4,1.000,0.000,59,68.3,0.00489001,1.05
+kind,8,none,,play every game to 100 pieces,,261.1,3.4,,,,,,
+kind,9,none,13.870,never quit,,531.6,12.6,1.186,0.012,0,73.7,0.0021801,1.58
+kind,9,none,13.870,quit when hopeless,,531.6,12.6,1.186,0.012,0,73.7,0.0021801,1.58
+kind,9,none,13.870,chance / start < pieces left / 100,,899.6,82.5,2.007,0.177,99,8.8,0.0021801,1.58
+kind,9,none,13.870,the same with the best multiple,0.26,453.1,11.0,1.011,0.006,81,56.0,0.0021801,1.58
+kind,9,none,13.870,best rule,,448.3,11.0,1.000,0.000,81,53.6,0.0021801,1.58
+kind,9,none,,play every game to 100 pieces,,719.9,18.0,,,,,,
+kind,10,none,0.221,never quit,,27089.9,1286.8,1.151,0.021,0,59.7,4.33718e-05,4.85
+kind,10,none,0.221,quit when hopeless,,27089.9,1286.8,1.151,0.021,0,59.7,4.33718e-05,4.85
+kind,10,none,0.221,chance / start < pieces left / 100,,123010.0,43459.2,5.227,1.828,100,4.9,4.33718e-05,4.85
+kind,10,none,0.221,the same with the best multiple,0.20,25011.2,1312.6,1.063,0.022,95,45.1,4.33718e-05,4.85
+kind,10,none,0.221,best rule,,23532.5,1195.8,1.000,0.000,90,45.3,4.33718e-05,4.85
+kind,10,none,,play every game to 100 pieces,,45351.5,2157.2,,,,,,

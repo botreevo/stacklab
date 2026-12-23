@@ -6,7 +6,7 @@
        piece of the best reply. A line a game: game,goal,made,won,exact, then the network's chance with 100, 90, ... 10 pieces to
        come, before the piece is seen (empty once the game is decided). exact: see below.
        PRUNED=1, with KNOWNI: while ten is still possible, three piece types that can't lead to it aren't dealt third from last, and
-       none of those second from last. exact is still the chance without that.
+       none of those second from last. exact isn't usable then: some of it is worked out after those deals.
        BOARDS=file adds a record for each board before its piece: 20 x uint16 rows (row 0 the top, bit 0 the leftmost column), uint8
        pieces to come, made, final count, topped out, float32 goal, uint32 game. Games then go on when the goal is reached or lost, for
        the most Tetrises that have an even chance, or one.

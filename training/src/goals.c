@@ -165,10 +165,10 @@ static void model(const char *name){
  FILE *h=fopen(name,"rb");assert(h&&EACH(fread,s.target)&&EACH(fread,head.target)&&fgetc(h)==EOF);fclose(h);
 }
 static float reply(const Board *b,int n,int k){ // k more wanted
- float p[K];if(!known(b,n,p))return p[k-1];
+ float p[K];if(!known(b,n,p))return p[k-1]>price*n?p[k-1]-price*n:0;
  float sum=0;
  for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);float top=0;for(int j=0;j<m;j++){float u[K];afterLanding(b,a+j,n,u);if(u[k-1]>top)top=u[k-1];}sum+=top;}
- return sum/7;
+ sum/=7;return sum>price?sum-price:0;
 }
 // The chance of ten from a board that needs every cell for the last m, with few pieces to come.
 static float toTen(const Board *b,int n,int m){

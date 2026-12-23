@@ -862,6 +862,8 @@ The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1
 
 ## What could get past +0.09? (written 23 December, 11:42 UTC: ideas only, nothing here is approved or running)
 
+**Tried since:** ideas 1 and 3 in a first look, [no gain](RESULTS.md#repeating-the-step-from-the-best-player-no-gain). Idea 2, [no better](RESULTS.md#teaching-the-choice-not-the-gap-no-better).
+
 Nine networks taught by playouts, by the search's opinion or by both have been raced with search. Those with playouts lead Tetris-only 1 by 0.07 to 0.09 Tetrises, whatever error they left. Perfect choices over the next 30 pieces would be worth about 0.5. The gains below are guesses.
 
 1. **Repeat the whole step from the new network.** All labels so far come from Tetris-only 1's races and end in its values. The new network reaches other boards, and its playouts end in better values. Both kinds of label would be made again by it, and the fit would start from it. Perhaps +0.03 to +0.08, if a second step gives up to as much as the first. It costs about 30 core-hours for 2,000 chunks of playouts. Cheap first look: 400 chunks, and the worth of the changed choices on new positions from its own races.
@@ -894,6 +896,8 @@ The first of the ideas in [What could get past +0.09?](#what-could-get-past-009-
 - **Then races:** both seeds, 4,096 each on blocks 0–15, against the candidate, with Tetris-only 1's pruner and table, at the price that gives as many network evaluations a move as the candidate at .00028, to within 1.5%, on block 60. Tetrises a race, paired, luck out, judged by taught seed 1. It's better if the mean of the two leads the mean of the candidate's two by more than 2 standard errors. Expected error: about 0.014, so a gain under about 0.03 won't show.
 
 ## Does repeating the step from the new network gain again? A first look (fixed 23 December, 12:43 UTC, before any of its labels)
+
+**Done, read once at 17:18 UTC: none passes, so the idea is closed at this size.** Over C after 30 pieces: as before −0.010 ± 0.007 Tetrises a race, close −0.011 ± 0.008, disagreement −0.043 ± 0.008 ([results](RESULTS.md#repeating-the-step-from-the-best-player-no-gain)).
 
 Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-nothing-here-is-approved-or-running), with idea 3 in a cheaper form, as the coordinator approved at 11:41 UTC. The record candidate (`models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`), called C, makes new playout labels from its own races and is taught by them. Turbo1 has idea 1.
 

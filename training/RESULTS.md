@@ -2346,6 +2346,25 @@ Wherever two networks choose differently in the new one's races, both landings a
 
 [Every split](results/changed-choices.csv) · [bad changes](results/changed-choices-worse.csv) · made by [`changes.sh`](tools/changes.sh), [`changes.py`](tools/changes.py) and [`changesworse.py`](tools/changesworse.py)
 
+### Repeating the step from the best player: no gain
+
+**Teaching the best player from its own playouts made it no better: all six networks come out below it, by 0.01 to 0.04 Tetrises a race.** None of the three kinds of label passes the [rule](PLAN.md#does-repeating-the-step-from-the-new-network-gain-again-a-first-look-fixed-23-december-1243-utc-before-any-of-its-labels), at least +0.02 and more than 2.5 standard errors, so a full set of labels won't be made and the idea is closed at this size.
+
+The best player's network, C, made new labels from its own races, with equal computing time for each kind. Each fit started from C, two seeds a kind. Wherever a fit's choice differs from C's in the fit's own 1,500 races (seed 46001), both landings are played on 16 times by C, luck out.
+
+| Labels | Positions | Moves changed, a race | Gain over C after 10 pieces | **After 30 pieces** | Seeds 1 and 2, after 30 |
+|---|---:|---:|---:|---:|---:|
+| As before: a rival within 75 points, every fourth move | 106,826 | 7.9 | −0.014 ± 0.005 | **−0.010 ± 0.007** | −0.006, −0.014 |
+| Close: a rival within 20 points, every move | 86,116 | 7.9 | −0.020 ± 0.005 | **−0.011 ± 0.008** | −0.009, −0.013 |
+| Disagreement: other good networks choose another landing | 31,829 | 11.4 | −0.056 ± 0.005 | **−0.043 ± 0.008** | −0.042, −0.043 |
+
+- **The first two are level with C or slightly behind,** and with each other (0.001 ± 0.010). The guesses beforehand were +0.02 and +0.03.
+- **Disagreement labels do harm.** They're behind the other two by three standard errors, and both seeds agree. A likely reason, not tested: few positions, each gone over about 11 times, with labels noisier than the gaps they should teach.
+- **About as many labels as here gave Tetris-only 1 +0.070 ± 0.008 on [this kind of test](#where-less-error-goes-move-by-move).** So the gain was there to take once. Together with [four times the labels](#four-times-the-labels), it looks as if this network has learned most of what 10-piece playouts can teach it.
+- **What this doesn't show.** C had 781,118 positions and each fit only a fraction of that, without the old ones mixed in, so a fit may have lost some of what C had learned. A full set, or old and new labels together, wasn't tried. C also plays on and values the end, so the test leans towards C, and a gain that only the fit can see is missed. The small minus of the first two may be partly that.
+
+[Every race](results/again-changes.csv.gz) · made by [`again_labels.sh`](tools/again_labels.sh), [`disagree_labels.sh`](tools/disagree_labels.sh), [`again_fit.sh`](tools/again_fit.sh) and [`again_test.sh`](tools/again_test.sh), read once by [`again_read.py`](tools/again_read.py)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

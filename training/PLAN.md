@@ -300,6 +300,29 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 
 **Done:** clear on both tests, +19.6 ± 2.4 Tetrises less luck (+21.4 ± 7.2 plain) at equal time and +37.3 ± 2.8 (+49.8 ± 8.3) over the player as it was ([results](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces)). So 136–137 now counts as used at 10,000 pieces.
 
+## The larger dial at 10,000 pieces (fixed 23 December, 16:40 UTC, before any race)
+
+In development the [larger high-rate dial](results/dial/larger-high-plan.md) with its own pruner, searching two ahead, made 682.7 ± 5.9 Tetrises. This tests it once against the [record player](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces) at equal time. **It waits for the coordinator's yes.**
+
+**Players,** 1,024 races each, all of blocks 132–135, 10,000 pieces, the same pieces for both, each played once:
+
+| | Network | Search, every move | Quiet-core time a move |
+|---|---|---|---:|
+| 1. larger | `models/tetris-s24-36-24-96-high-dial-1.bin` | best 3 landings, two pieces ahead with 1 reply each, `models/pruner/larger-high-dial-1.net` at `PRUNE=99,.8` | 1.01 ms |
+| 2. record | `models/tetris-rc-high-dial-1.bin` | best 4 landings, one piece ahead (`SEARCH=4`) | 1.04 ms |
+
+- The record player was confirmed with its best 3, at 0.79 ms. It gets a fourth so that it has at least as much time.
+- Each player's price of a life is pieces left × Tetrises a piece at that price, from its own table: `results/dial/rate-table-larger-high-1.csv` and `results/dial/rate-table-high-1.csv`.
+- **Blocks 132–135 were used once before,** at 10,000 pieces, to confirm the horizon-500 network. No dial, pruner or search setting here was trained, picked or tried on them. **136–137 are left out** because the record player earned its record there.
+
+**One test,** paired, in Tetrises a race, with NES score beside it: 1 less 2.
+
+- **Luck** is judged by `models/tetris-rc-high-dial-1.bin` through `src/dialluck.c`, at slope 1, so nothing is fitted. The judge is player 2's network, which leaves the mean alone.
+- **The difference less luck decides,** at more than 2 standard errors. The plain difference is always given beside it. If the two are more than 2 of the plain one's standard errors apart, the result is unresolved.
+- **Expected errors:** about ±1 less luck and ±3.5 plain.
+- **No partial results are read.** `tools/largerconfirm.py` holds the rule and refuses to run on fewer than all 2,048 races.
+- A win confirms this network with its pruner and search, not the recipe. There is no second seed yet.
+
 ## The better search at 1,000 pieces (fixed 23 December, 03:31 UTC, before any scored race)
 
 [The better search](RESULTS.md#better-search-with-the-same-network) makes 0.17 more Tetrises at 340 pieces in equal time. Does it help at 1,000? Both players are the record network, `models/taught/five-pair-1-24000-avg3000.bin`, planning 340 ahead.

@@ -1807,7 +1807,7 @@ All with search, on the replay seed used for the dials above. Quick estimates, 9
 
 #### One stage from random weights, held at a 40% Tetris rate
 
-**A new 115,670-weight player, trained from random weights in one stage, makes about 6.2M Tetrises a life at a 40% Tetris rate. That is about twice the edge-well dials (2.1 times, 1.7–2.5).** It is one start, and it had 50,000 updates against their 19,500, so this doesn't say whether the recipe or its length did it.
+**A new 115,670-weight player, trained from random weights in one stage, makes about 6.2M Tetrises a life at a 40% Tetris rate. That is about twice the edge-well dials (2.1 times, 1.7–2.5).** It is one start, and it had 50,000 updates against their 19,500, so on its own it doesn't say whether the recipe or its length did it. A second start at the dials' length, below, says the recipe is at least part of it.
 
 All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](results/tetris-larger-steady40.csv), network `models/tetris-s24-36-24-96-steady40-54.bin`.
 
@@ -1827,6 +1827,19 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **Cost:** about 19 core-hours, 5 of them for the four starts. The edge-well dials took about 16 for the two, counting a failed start.
 - **Changed on the way:** the price met a 3M ceiling in the code at 12,400 updates. It was raised to 40M before any lives were measured.
 - **All lives here are replay estimates.** One such estimate was [checked in direct play](#115670-weights-at-a-price-of-1500000) and agreed, with 6 deaths.
+
+**A second start, stopped at the dials' 19,500 updates, makes about 4.1M Tetrises a life: 1.4 times the dials (1.1–1.7).** Seed 61, same recipe and search, at a 40.2% rate and 49.9% of max (1M pieces, no deaths). Network `models/tetris-s24-36-24-96-steady40-61-short.bin`, played at 2,292,053,904 points a life.
+
+| Replay seed | Second start, 19,500 updates | Edge-well dials, 19,500 updates |
+|---:|---:|---:|
+| 47 | 3.51M (2.76–4.46M) | 2.79M, 3.09M |
+| 48 | 4.96M (3.76–6.56M) | 3.08M, 2.92M |
+| **Together** | **4.07M (3.39–4.88M)** | **2.96M** |
+
+- **By the rule set before training, it's the recipe and not only the length** (at least 3.8M). It's close: the interval reaches down to 3.4M, which would have counted as level.
+- **Cost:** about 8 core-hours, 3.5 of them for its four starts.
+- **Three of its four starts counted,** by a wider rule fixed beforehand: columns 1 and 10 together have at least half of the Tetrises. Seed 61 had 95% in column 10. At the end column 10 has 87% and column 9 has 11%.
+- The same start is going on to 50,000 updates, to see if 6.2M repeats.
 
 #### More search for the 115,670-weight dial
 
@@ -1850,6 +1863,46 @@ Same networks and prices as above. [Data](results/tetris-larger-dial-search.csv)
 **Direct play with best 6 above -13: 3 deaths in 500M pieces, 6.65M (2.28–32.3M) Tetrises a life at a 39.9% rate and 49.6% of max.** 2 deaths in 250M pieces on seed 1, 1 in 250M on seed 2, which agrees with the replays. [Totals](results/tetris-larger-dial-search-direct.csv), [streams](results/tetris-larger-dial-search-streams.csv).
 
 The rule, set on 23 December before the direct play, was to combine a direct comparison of the two equal-time searches, 500M pieces each, with the replays: confirmed at 1.5 or more, no useful gain under 1.2. The direct play of best 3 above -13.6 was stopped in its first minutes, before any stream had ended, to give the cores to the player below. So the verdict is the replays' alone. The direct ratio would have carried only a few per cent of the weight.
+
+#### The dial for high Tetris rates, played endlessly with search
+
+**With search, the 115,670-weight dial for high Tetris rates makes about 127,000 Tetrises a life at a 60% rate, twice what it makes without.** At 54% it's about 458,000, 2.5 times. Direct play backs the 60% figure: 45 deaths in 100M pieces, where the replays predicted 47 (95% range 34–61).
+
+One network, `models/tetris-s24-36-24-96-high-dial-1.bin`. The usual search is best 3, one piece ahead, on risky boards. 95% intervals.
+
+| Tetris rate | Tetrises a life, usual search | From | Without search |
+|---:|---:|---|---:|
+| 64.1% | 30,500 (24,600–38,000) | direct play, 84 deaths in 40M pieces | not measured |
+| 60.1% | 127,000 (115,000–140,000) | replays; direct play gives 133,000 | 60,000 ± 13,000 |
+| 54.3% | 458,000 (410,000–512,000) | replays only | 184,000 (165,000–206,000) |
+
+**At 64% the replays were too low.** They gave 24,400 and predicted 105 deaths (85–126), and there were 84. By the rule fixed beforehand the direct figure is the one to quote.
+
+**Life against Tetris rate isn't one curve.** With the [other dial at 40% and 35%](#a-tetris-rate-dial-at-115670-weights), a straight line on a log scale misses by up to 1.7 times, and 1.3 was the limit. It bends: a point of Tetris rate given up buys less the lower the rate.
+
+| From | To | Longer life for each point given up |
+|---:|---:|---:|
+| 64% | 60% | 42% |
+| 60% | 54% | 25% |
+| 54% | 40% | 14% |
+| 40% | 35% | 10% |
+
+The third row crosses from one dial to the other, which was trained for other prices, so part of it may be the networks. The 51,898-weight players at [27%](#115670-weights-at-a-price-of-1500000) make 3.5–4.4M, fewer than the larger dial at 35%, but they're half the size.
+
+**More search adds about 30% at 60% and 54%, and little at 64%.** Unlike [at 40%](#more-search-for-the-115670-weight-dial), more boards and more landings come out level at about equal time. Replay estimates only:
+
+| Rate | Usual | Best 6 landings | Best 3 on more boards |
+|---:|---:|---:|---:|
+| 64% | 24,400 above -6 (77 µs) | 24,800 above -6 (90 µs) | 27,000 above -6.25 (88 µs) |
+| 60% | 127,000 above -7 (68 µs) | 165,000 above -8 (105 µs) | 166,000 above -8.15 (98 µs) |
+| 54% | 458,000 above -9 (73 µs) | 588,000 above -9.5 (87 µs) | 576,000 above -9.75 (86 µs) |
+
+- **There's little room for more boards here.** This network's risk has a floor, about -9 at 60% and -10 at 54%, that most boards sit on. A level that reaches it searches nearly all of them: above -8.5 at 60% a move takes 1,200 µs. Without search it's about 67.
+- **Times** are 200,000 pieces on two streams, one core with the others idle, without `SWIFT`.
+- **50% can't be played.** At its dearest life this dial still makes 52.7% of its lines as Tetrises.
+- **One training seed.** [A second](results/dial/larger-high-plan.md) is level with it without search, but wasn't run here.
+
+Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](results/dial/larger-high-lives-search-direct.csv), [times](results/dial/larger-high-lives-search-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
 
 #### More boards searched for the one-stage 40% player
 
@@ -5361,6 +5414,26 @@ The first rule made the final counts themselves come up as often as luck asks, s
 | strong, slips 2.5% | exceptional games | 2.4 | +1.98 | 7.2 | 48% |
 
 The odds use one fixed player, averaging 4.2, for everyone. On fresh games luck from -2 to +2 then arrives within .18 for seven players averaging 2.9 to 6.4, but for bad luck at 2.9: [the tables](browser/README.md). [Both rules](results/luck/browser-rules.csv), [every setting](results/luck/browser-luck.csv). `RULE=steady` in [`src/level.c`](src/level.c).
+
+#### Luck in the TurboStack app's game
+
+**The app's own Zen network can deal luck as it is, and a typical game comes out about as rare as asked: within .4 of every level from -2 to +2 for four players averaging 5.6 to 21 Tetrises.** The game ends at 130 lines and scores points, so nothing was carried over from 340 pieces but the rule: odds in proportion to exp(pull x worth). The calculation, the table of pulls and what each level does are in [`app-luck/`](app-luck/README.md).
+
+| Player | Tetrises | Asked -2 | -1 | +1 | +2 |
+|---|---:|---:|---:|---:|---:|
+| strong | 21.0 | -2.25 | -1.24 | +1.00 | +1.91 |
+| good | 15.7 | -1.97 | -1.12 | +.88 | +1.79 |
+| strong, slips 2% | 13.1 | -1.78 | -1.10 | +1.21 | +2.10 |
+| strong, slips 5% | 5.6 | -1.60 | -.84 | +.99 | +2.13 |
+| strong, slips 10% | 1.4 | **-1.27** | **-.64** | **+.73** | +1.67 |
+
+The typical game's place among 3,500 ordinary ones by the luck of its pieces, on the bell curve, 1,000 fresh games a level, errors .02 to .05. The pulls were fixed on other games first.
+
+- **Judged in points.** They and Tetrises rank games almost alike: the two correlate at .98 to .99 for players averaging 5 or more, .96 at 1.3 and .92 at .25.
+- **Which judge.** On 600 games each, dist5's luck follows a strong player's score better than Zen's, .86 against .69. For the one slipping 5% it's the other way round, .43 against .50. Zen is a tenth of the size and dist5 is to be replaced, so it's Zen.
+- **It needn't know that the game ends.** On the same pieces, telling Zen the pieces left changed the average by 165 ± 75 points at -2 and 149 ± 58 at +2, in both cases towards weaker luck.
+
+[Every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
 
 #### What each player will finish on, shown live
 

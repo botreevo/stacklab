@@ -2,15 +2,15 @@
      predict train START OUT SEED STEPS FILE...    learns from games recorded with BOARDS=. START: step 1's network (goals.c), whose layers it
                                                    starts from, or - for random weights. Writes OUT at the end and OUT.N every EVERY steps
      predict say NET FILE > CHANCES                11 float32 for each board of FILE: the chance of 0, 1, ... 10 more
-   It sees the board, the pieces left, the share of units the player has dropped and what the player is going for: 1 to 10 more, or that its goal is
-   made or lost. The chances add to 1, and counts the cells rule out get 0.
+   It sees the board, the pieces left, the share of units the player has dropped and how many more it's going
+   for, 1 to 10. The chances add to 1, and counts the cells rule out get 0.
    In the environment: PEAK the highest learning rate (.001), BATCHES boards a step (128), LAMBDA (1): a board's target is LAMBDA of what the next
    recorded board of its game is taught and 1-LAMBDA of what the averaged network says there, and the final count at the end of a game.
    Build as goals.c with -DINPUTS=48, 16 of them the clock, and DELTA=0. FOLLOW is how fast the averaged network, the one saved, follows. */
 #include <time.h>
 #include "net.h"
 enum {Most=10,Out=Most+1,Shares=17,Told=INPUTS-16};
-_Static_assert(Told>=Shares+12&&SPATIAL&&!Extra,"build with INPUTS=48 and SPATIAL=1");
+_Static_assert(Told>=Shares+10&&SPATIAL&&!Extra,"build with INPUTS=48 and SPATIAL=1");
 typedef struct {uint16_t rows[20];uint8_t left,made,final,topped,goal,aim,decided,none;float dropped;uint32_t game;} Seen; // as dropplay.c writes them
 _Static_assert(sizeof(Seen)==56,"no holes");
 typedef struct {float w[D+1][Out];} Head;

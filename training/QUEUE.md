@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 14:35. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 14:37. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -23,7 +23,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo9 | How kind a deal is, for n or more Tetrises at every n below ten; started 14:19. Done: with search, the player's chance of a ten on a deal is 1.57 times the one without, slightly less on the kindest deals | The same with Turbo12's new pair | about 16:50 |
 | Turbo10 | **10,000 pieces:** the larger dial (675) and the smaller one with its own pruner and best 3 two pieces ahead (678) are level, the larger taking twice the time. It now gets its own pruner and the same search, and 160 pairs decide which one to confirm | Confirmation on reserved races | about 16:15 |
 | Turbo11 | **340:** the first look at repeating the playout step from the new record network, half the labels on close calls. Teaching from networks of our own strength is closed: +0.016 ± 0.013 | The full step, if it pays | about 17:30 |
-| Turbo12 | **Item 33, step 1 of the forecast** ([PLAN.md](PLAN.md), point 11): teaching the network ten, then honest chances and the final test. One network if goals 5 to 9 stay within about a point of even counting, otherwise two | Step 2, the network weakened by skill | one or two known about 14:45; written up about 17:15 |
+| Turbo12 | **Item 33, step 1 of the forecast** ([PLAN.md](PLAN.md), point 11): settled as two networks, one for goals 1 to 9 and one for ten, as no single one kept both. The pair is built and its chances were honest in a rehearsal. Waiting for Turbo13's finished network, then the final test | Step 2, the network weakened by skill | about 17:15 |
 | Turbo13 | **With Turbo12 on step 1:** the winning recipe trained on to 48,000 updates, and another from scratch. Step 2's trainer is built and tested | Step 2's training, 7 to 9 hours once step 1 is finished; then a player's level and the predictions | about 16:00; from scratch about 20:00 |
 | Turbo14 | **40% rate, long lives:** an independent start for the 115,670-weight player in one stage from random weights, the price on dying adjusting itself to hold a 40% Tetris rate. Four short starts, then the first with an edge well goes on. Stops at the quarter mark if under 0.7M Tetrises a life | To be decided on the result | wells about 15:35, quarter mark 16:50, verdict 22:00 |
 | Turbo15 | Strength against size with the simple recipe: 1,001, 4,245, 13,601, 32,809 and 92,497 weights from random weights, to 52,800 updates, without search and at 40 µs and 1 ms | What the simple recipe gives up against the best network of each size | first round 20:00, the largest size about 23:30 |

@@ -1,0 +1,17 @@
+kind,round,deals,ruled_out_by_counts,ruled_out_from_the_end,solved,open,floor_pct,floor_lo,ceiling_pct,ceiling_hi
+any deal,1,40000,38434,535,752,279,1.88,1.75,2.58,2.74
+any deal,2,40000,38434,535,934,97,2.33,2.19,2.58,2.74
+any deal,3,40000,38434,540,973,53,2.43,2.29,2.56,2.72
+any deal,4,40000,38434,540,981,45,2.45,2.31,2.56,2.72
+an I last,1,4000,2930,357,533,180,13.32,12.31,17.82,19.04
+an I last,2,4000,2930,357,644,69,16.10,14.99,17.82,19.04
+an I last,3,4000,2930,362,669,39,16.73,15.60,17.70,18.91
+an I last,4,4000,2930,362,678,30,16.95,15.82,17.70,18.91
+"an I last, at least 10 I, an even number of T",1,4000,1760,763,1043,434,26.07,24.74,36.92,38.43
+"an I last, at least 10 I, an even number of T",2,4000,1760,763,1309,168,32.73,31.29,36.92,38.43
+"an I last, at least 10 I, an even number of T",3,4000,1760,771,1383,86,34.58,33.12,36.73,38.23
+"an I last, at least 10 I, an even number of T",4,4000,1760,772,1402,66,35.05,33.59,36.70,38.21
+"the same, and no S or Z second last",1,4000,1699,174,1502,625,37.55,36.06,53.17,54.72
+"the same, and no S or Z second last",2,4000,1699,174,1902,225,47.55,46.01,53.17,54.72
+"the same, and no S or Z second last",3,4000,1699,182,1996,123,49.90,48.35,52.98,54.52
+"the same, and no S or Z second last",4,4000,1699,182,2016,103,50.40,48.85,52.98,54.52

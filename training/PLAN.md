@@ -1195,6 +1195,17 @@ Deaths with more than 340 pieces left cost Tetris-only 1 and its successors 1.1 
 
 **Beside every score:** plain difference, Tetris rate, NES score, average luck, topping out, deaths by pieces left. No partial results are read. No reserved blocks.
 
+**First results, 19:21 UTC.** Three arms stop, over 2 standard errors behind LP on blocks 0–3 with luck out: D340 by 0.61 ± 0.15, D600 by 0.33 ± 0.16, H12 by 0.33 ± 0.16. H14 is level, −0.02 ± 0.15, and plays blocks 4–7. The survival output is wrong: it gives a 24.7% chance of dying within 340 pieces, and 1.8% did (ratio 0.07 ± 0.01, much the same in every group).
+
+### The dial's risk as the network's survival output (fixed 19:24 UTC, before any scored race)
+
+The larger dial's own chance of dying is far nearer: 0.8% where 1.8% died, and it ranks boards better. So it's copied.
+
+- **The fit:** only the 65 weights of LP's survival output. Everything else is frozen, so its values and its time a board don't change. The labels are the dial's chance of dying, with a life priced for the pieces left, on 950,000 boards one or two random landings after those of LP's own races on blocks 64–66 (`SPREAD=20`, [`src/alive.c`](src/alive.c)). On block 67's boards the copy's correlation with the dial is 0.95.
+- **The races:** `LATER=1` as [above](#a-better-1000-piece-player-and-what-a-death-costs-beyond-the-plan-fixed-23-december-1411-utc-before-any-scored-race), at .0004, with `LATER_WORTH` 44, 88 and 176. The full worth is 88. The dial gives about half the deaths that searched play has, so 176 may be nearer. 1,024 races each on blocks 0–3 against LP's stored ones.
+- **Then the same rules as in step 1:** over 2 standard errors behind LP stops, the best two of the rest (H14 counts as one of them) play blocks 4–7, and the best over all 2,048, if ahead of LP, is checked on blocks 8–23 at equal time.
+- That's seven arms in all on blocks 0–3, so the best one's lead there will flatter it. Only blocks 8–23 count.
+
 ## Handicapped games, first round (fixed 23 December, 16:20 UTC, before any scored game)
 
 How large a handicap makes the player that aims to win and the same network aiming for Tetrises an even match? And does aiming to win gain more or less as the handicap grows?

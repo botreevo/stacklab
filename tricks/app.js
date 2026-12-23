@@ -13,7 +13,7 @@ const isBest=b=>isObject(b)&&isCount(b.tricks)&&(b.times===undefined?Number.isFi
 const read=()=>{
  const all=fetched(key);if(!isObject(all))return{};
  if(all.best!==undefined)all.best=isObject(all.best)?Object.fromEntries(Object.entries(all.best).filter(([v,b])=>isVariant(v)&&isBest(b))):{};
- if(all.game&&!isGame(all.game))all.game=null;else if(all.game){const g=all.game;if(!areTimes(g.times))delete g.times;if(!Number.isFinite(g.spent))g.spent=0;if(typeof g.pieces!=='string')delete g.pieces}
+ if(all.game&&!isGame(all.game))all.game=null;else if(all.game){const g=all.game;if(!areTimes(g.times))delete g.times;if(!Number.isFinite(g.spent))g.spent=0;if(typeof g.pieces!=='string')delete g.pieces;if(!/^[\w-]{8,64}$/.test(g.id))delete g.id}
  return all},write=change=>{try{localStorage.setItem(key,JSON.stringify({...read(),...change}))}catch{}};
 // The settings such a string stands for.
 const settingsOf=v=>{const{guarantees,finish,...rest}=JSON.parse(v);return{...rest,...guarantees===undefined?{}:{longs:guarantees,evens:guarantees},finish:finish===true?3:finish||0,luck:rest.luck||0}};
@@ -23,9 +23,10 @@ const named=settings.pieces===100; // levels are for the full game: with any oth
 const LOG='tricks-games',LOGGED=4000,logged=()=>{const all=fetched(LOG);return Array.isArray(all)?all:[]};
 const kept=()=>logged().filter(e=>isObject(e)&&isVariant(e.variant)&&isCount(e.placed)&&isCount(e.tricks)&&typeof e.pieces==='string'&&typeof e.moves==='string'&&/^[IOJLSZT]*$/.test(e.pieces)&&/^([0-9a-z]{2})*$/.test(e.moves));
 const playedBefore=(seed,v)=>kept().filter(e=>e.seed===seed&&e.variant===v&&e.placed);
+const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('');
 function keep(g,variant,ms,practice,quit,times){
- const all=logged(),taken=new Set(all.map(e=>e&&e.at));let at=Date.now();while(taken.has(at))at++; // no two at the same time: it tells them apart in a saved file
- all.push({at,variant,of:g.settings.pieces,seed:g.seed,tricks:g.tricks,placed:g.placed,topped:g.topped,ms:Math.round(ms),times:times.map(t=>Math.round(t)),...Trail.pack(g),...practice&&{practice},...g.model&&{model:g.model},
+ const all=logged();
+ all.push({id:g.id||randomId(),at:Date.now(),variant,of:g.settings.pieces,seed:g.seed,tricks:g.tricks,placed:g.placed,topped:g.topped,ms:Math.round(ms),times:times.map(t=>Math.round(t)),...Trail.pack(g),...practice&&{practice},...g.model&&{model:g.model},
   ...quit&&{abandoned:true,left:g.settings.pieces-g.placed,board:Array.from(g.board,v=>v?1:0).join('')}});
  for(let n=LOGGED;n>=1;n>>=1)try{localStorage.setItem(LOG,JSON.stringify(all.slice(-n)));return}catch{}} // if there is no room, the oldest go
 // Every piece ever placed here, by type, kept apart for each variant and for practice. It goes up as they are placed, and only the first time is
@@ -46,21 +47,25 @@ function carry(){
   const to=JSON.stringify({...s,guarantees:false,finish:2}),now=all[to],count=b=>b.count||1;
   all[to]=!now||was.tricks>now.tricks?was:was.tricks<now.tricks?now:{...better(was,now)?was:now,count:count(was)+count(now)}}
  write({best:all,carried:true})}
-// Games were kept without the times of their tricks at first. The best ones had them, so they are given back, once.
+// Games were kept without the times of their tricks at first, and without an id. The best ones had the times, so they are given back, once. The ids
+// are what a saved file called them before they had any of their own: this browser's name, and when they ended.
+function christen(){
+ const all=logged();if(all.every(e=>!isObject(e)||e.id))return;const taken=new Set(all.map(e=>e&&e.id)),own=ownId();if(!own)return;
+ for(const e of all)if(isObject(e)&&!e.id){const id=own+'-'+(isCount(e.at)?e.at:0).toString(36);e.id=taken.has(id)?randomId():id;taken.add(e.id)}
+ try{localStorage.setItem(LOG,JSON.stringify(all))}catch{}}
 function timed(){
  const all=logged(),bests=read().best||{};let found=false;
  for(const e of all)if(isObject(e)&&!e.times&&!e.practice){const b=bests[e.variant];if(b&&b.times&&b.times.length&&b.tricks===e.tricks&&Math.round(b.ms)===e.ms){e.times=b.times.map(t=>Math.round(t));found=true}}
  if(found)try{localStorage.setItem(LOG,JSON.stringify(all))}catch{return}write({timed:true})}
 // Every game as text for a file, or null if this browser has no room for what has to stay the same from one file to the next.
 const OWN='tricks-id',BEFORE='tricks-before'; // a random name for this browser, and what came before the games: see export.js
+function ownId(){let id=fetched(OWN);if(typeof id!=='string')try{id=randomId().slice(0,16);localStorage.setItem(OWN,JSON.stringify(id))}catch{return null}return id}
 function games(){
- const s=read().game,hand=s&&(g=>g&&{variant:s.variant,practice:!!s.practice,placed:g.placed,pieces:Trail.pack(g).pieces})(replay(s,settingsOf(s.variant))),log=kept();
- let id=fetched(OWN),before=fetched(BEFORE);
+ const s=read().game,hand=s&&(g=>g&&{variant:s.variant,practice:!!s.practice,placed:g.placed,pieces:Trail.pack(g).pieces})(replay(s,settingsOf(s.variant))),log=kept(),id=ownId();let before=fetched(BEFORE);if(!id)return null;
  try{
-  if(typeof id!=='string'){id=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('');localStorage.setItem(OWN,JSON.stringify(id))}
   if(!isObject(before)){before=Export.balance(log,read().best||{},tally()||{},hand,id);localStorage.setItem(BEFORE,JSON.stringify(before))}
  }catch{return null}
- return JSON.stringify(Export.file(log,before,id,Date.now()))}
+ return JSON.stringify(Export.file(log,before,Date.now()))}
 // ---------------------------------------------------------------- state
 let game,ps=[],centres=[],targets=[],lock=-1,dirty=true,flash=null,armed=0;
 let barred=false; // a link that can't be played here, or not yet
@@ -71,7 +76,7 @@ const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden&&$('st
 // The page may be open in more than one tab, and there is one game in hand between them. seen is how this tab last saw it stored: if that has
 // changed, another tab has played on, and this one must follow it before it does anything, and never save over it.
 const stored=()=>JSON.stringify(read().game||null);let seen=null;const overtaken=()=>!demo&&stored()!==seen;
-const save=()=>{if(demo||barred||overtaken())return;write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,pieces:Trail.pack(game).pieces,...game.model&&{model:game.model}}});seen=stored()};
+const save=()=>{if(demo||barred||overtaken())return;write({game:game.over?null:{id:game.id,seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,pieces:Trail.pack(game).pieces,...game.model&&{model:game.model}}});seen=stored()};
 // True if there was something to follow. asked: the player has done something here, so an end card can give way too, and a game of another
 // variant is dealt with as it is when the page is opened.
 function catchUp(asked){
@@ -86,7 +91,7 @@ const newSeed=()=>{for(;;){const seed=crypto.getRandomValues(new Uint32Array(1))
 // With luck the pieces depend on the board, so practice deals the ones that came before, from whichever game went furthest, and new ones after.
 function rehearse(seed,known){const games=demo?[]:playedBefore(seed,variant);practice=!!known||games.length>0;trail=practice?Trail.build(games):null;
  return settings.luck&&games.length?Trail.types(games.map(e=>e.pieces).reduce((a,b)=>b.length>a.length?b:a)):undefined}
-function begin(seed,known){without=false;const script=rehearse(seed,known);waiting=null;if(settings.luck)load();game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings,script);if(settings.luck)game.model=Luck.VERSION;spent=0;since=null;times=[];flash=null;$('end').hidden=$('ask').hidden=true;ready()}
+function begin(seed,known){without=false;const script=rehearse(seed,known);waiting=null;if(settings.luck)load();game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings,script);if(settings.luck)game.model=Luck.VERSION;game.id=randomId();spent=0;since=null;times=[];flash=null;$('end').hidden=$('ask').hidden=true;ready()}
 function ready(){lock=foreseen=-1;ps=game.over?[]:Rules.placements(game.board,game.piece);
  ghosts=trail?Trail.from(trail,game).flatMap(m=>{const k=ps.findIndex(p=>p.turn===m.turn&&p.row===m.row&&p.col===m.col);return k<0?[]:[{k,tricks:game.tricks+m.more}]}):[];
  centres=ps.map(m=>Aim.centre(Rules.cellsOf(game.piece,m)));targets=Aim.spread(centres);disarm();dirty=true;show()}
@@ -98,6 +103,7 @@ function replay(s,settings){
  return g.over||s.pieces&&!s.pieces.startsWith(Trail.pack(g).pieces.slice(0,g.placed))?null:g}
 // A game left behind by opening this page: given up, like one ended with New game.
 function leave(s,g,there){
+ g.id=s.id;
  if(g.placed){const ts=s.times||Array(g.tricks).fill(s.spent),{mine,up,same}=settle(g,s.variant,{tricks:g.tricks,times:ts,ms:s.spent||0},s.practice,true),names=there.pieces===100;
    write({game:null});news=up?`${names?'Level up':'New best'} from the game you left${withLuck(there.luck)}: ${standing(mine,names)}`:same?`The game you left${withLuck(there.luck)} counted: ${standing(mine,names)}`:''}}
 // One that can't be played on is still a game that was given up. What it had come to is worked out from the pieces it was saved with, or, for one
@@ -115,7 +121,7 @@ function resume(s){
  carryOn(s,g);return true}
 // The clock waits for the player to do something.
 // With luck it goes on with the pieces it was saved with. If the model has changed since, both are kept with it.
-function carryOn(s,g){begin(s.seed,s.practice);const{script,model}=game;game=g;g.script=script;if(model&&!g.model.includes(model))g.model+='+'+model;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready()}
+function carryOn(s,g){begin(s.seed,s.practice);const{script,model,id}=game;game=g;g.script=script;g.id=s.id||id;if(model&&!g.model.includes(model))g.model+='+'+model;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready()}
 const unlink=url=>{url.searchParams.delete('seed');url.searchParams.delete('model')};
 const linked=()=>{const n=parseInt(query.get('seed'),10);return Number.isFinite(n)?n>>>0:newSeed()};
 // ---------------------------------------------------------------- luck
@@ -363,7 +369,7 @@ $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 // ----------------------------------------------------------------
 if(!demo&&!read().carried)carry();
 if(!demo&&!tally())countKept();
-if(!demo&&!read().timed)timed();
+if(!demo)christen();if(!demo&&!read().timed)timed();
 function enter(){if(demo)begin(newSeed());else if(!resume(read().game))begin(linked());seen=stored()}
 // Opened from a link to a game with luck that hasn't been played here: it has to be the same game here. Until that is known, and if it isn't,
 // nothing is touched: the game in hand stays as it was, behind an empty board.

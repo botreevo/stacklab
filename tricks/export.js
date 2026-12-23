@@ -4,8 +4,8 @@
 const Export=(()=>{
  const whole=n=>Number.isSafeInteger(n)&&n>=0,round=n=>Number.isFinite(n)&&n>0?Math.round(n):0,LETTERS='IOJLSZT';
  // Those with everything a record needs. The rest are part of the balance.
- const complete=e=>whole(e.at)&&whole(e.seed)&&e.placed>0&&e.moves.length===2*e.placed&&e.pieces.length>=e.placed&&e.variant.length<=200;
- const record=(e,id)=>({id:id+'-'+e.at.toString(36),variant:e.variant,seed:e.seed,pieces:e.pieces,moves:e.moves,times:Array.isArray(e.times)?e.times.map(round):[],ms:round(e.ms),began:Math.max(0,e.at-round(e.ms)),ended:e.at,practice:!!e.practice,rules:1,luck:e.model||''});
+ const complete=e=>/^[\w-]{8,64}$/.test(e.id)&&whole(e.at)&&whole(e.seed)&&e.placed>0&&e.moves.length===2*e.placed&&e.pieces.length>=e.placed&&e.variant.length<=200;
+ const record=e=>({id:e.id,variant:e.variant,seed:e.seed,pieces:e.pieces,moves:e.moves,times:Array.isArray(e.times)?e.times.map(round):[],ms:round(e.ms),began:Math.max(0,e.at-round(e.ms)),ended:e.at,practice:!!e.practice,rules:1,luck:e.model||''});
  // What was played before games were kept, or has been lost from them since: the totals and the bests, less the games there are. It is worked out
  // once and then kept, as later games would change it. hand: the game in hand, which will be a record of its own, so its pieces are left out.
  function balance(log,best,tally,hand,id){
@@ -19,6 +19,6 @@ const Export=(()=>{
    const made=games.filter(e=>e.variant===v&&!e.practice&&(e.tricks||!e.abandoned)&&e.tricks===b.tricks).length,extra=(b.count||1)-made;
    if(extra>0)of(v).best={tricks:b.tricks,count:extra,ms:round(b.ms),times:(b.times||[]).map(round)}}
   return{id:'balance-'+id,balance:out}}
- const file=(log,before,id,at)=>({app:'stackery',v:2,at,records:[...Object.keys(before.balance).length?[before]:[],...log.filter(complete).map(e=>record(e,id))]});
+ const file=(log,before,at)=>({app:'stackery',v:2,at,records:[...Object.keys(before.balance).length?[before]:[],...log.filter(complete).map(record)]});
  return{complete,record,balance,file}})();
 if(typeof module!=='undefined')module.exports=Export;

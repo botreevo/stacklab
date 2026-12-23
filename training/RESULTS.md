@@ -2779,6 +2779,27 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Every race and its luck](results/confirmation-1000-tetris-only)
 
+### Pricing a death by the pieces still left
+
+**Adding the pieces after the plan to a death's price makes fewer Tetrises, at every size tried.** The networks plan 340 pieces, so a death with 900 left is underpriced. `LATER_WORTH` adds that many points for each piece after the plan, times the network's own chance of surviving the plan. The full worth would be about 88.
+
+2,048 races of 1,000 pieces, blocks 0–7, the same pieces for all, the [better search](#better-search-with-the-same-network) at .00037 ([plan](PLAN.md#a-better-1000-piece-player-and-what-a-death-costs-beyond-the-plan-fixed-23-december-1411-utc-before-any-scored-race)). The network is the [340-piece record's](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin).
+
+| `LATER_WORTH` | Tetrises, luck out | Less none, luck out | Less none, plain | Tetris rate | NES score, % of max | Topped out | Died with over 340 left |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 71.88 ± 0.09 | | | 74.8% | 75.67 | 20.5% | 2.7% |
+| 9 | 71.73 ± 0.09 | −0.15 ± 0.13 | −0.32 ± 0.27 | 74.5% | 75.39 | 21.7% | 2.7% |
+| 22 | 70.10 ± 0.12 | **−1.77 ± 0.15** | −2.03 ± 0.28 | 72.5% | 73.96 | 20.6% | 2.2% |
+| 44 | 47.64 ± 0.39 | **−24.24 ± 0.40** | −24.23 ± 0.48 | 53.0% | 54.06 | 26.6% | 9.5% |
+
+- **It barely buys any safety.** At 22, early deaths fall by 0.6 ± 0.5 points, and races that survive make 2.1 fewer Tetrises. At 44 it dies early more than three times as often.
+- **The likely reason is the survival output, not the idea.** It learnt from play without search, which dies far more often, and later teaching changed the layers under it without training it. I haven't tested that. A survival output taught from searched play would be the way to try again.
+- **What there is to win stays about a Tetris a race:** early deaths cost 1.1 to 1.4.
+- Average luck was −21, −175, −277 and −13 points a race, each ± about 180. At 22, the extra term also changed evaluations a move from 828 to 770.
+- [`both-play15`](models/leaves/tetris-only-1-both-play15.bin), raced beside these without the term, made 71.77 ± 0.09 with luck out: −0.10 ± 0.12 against the 340-piece record's network. It tops out less, 16.3% against 20.5%. So the 340-piece record's network goes on to step 2, against the 1,000-piece record on fresh blocks.
+
+[Every race and its luck](results/longer-1000/races-step1.csv.gz)
+
 ### Teaching from playouts helps at 1,000 pieces too
 
 **The two [playout-taught networks](#teaching-the-network-what-happens-3-to-30-pieces-later) make 0.27 ± 0.08 more Tetrises a race than Tetris-only 1 on average, with the same search and equal network evaluations.** Plain it's +0.32 ± 0.17. At 340 pieces they led by 0.074 ± 0.016, which in proportion would be 0.22 here. The [plan](PLAN.md#the-playout-taught-networks-at-1000-pieces-fixed-23-december-0940-utc-before-their-340-piece-result-was-seen-and-before-any-race-here) was fixed first: 4,096 races each on blocks 232–247, which nothing had used.

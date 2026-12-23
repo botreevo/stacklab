@@ -325,3 +325,12 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Beside it:** plain Tetrises, NES score, topping out and each player's average luck.
 - **Equal time:** 0.983 ± 0.015 of the confirmed player's, by 156 races each on block 60, taking turns on each core, measured before the plan.
 - **No partial results are read, nothing is chosen from these races,** and whatever they show is published.
+
+## What the best player loses in the last 30 pieces (fixed 23 December, 06:26 UTC, before any position was played)
+
+How many Tetrises does the [confirmed player](#record-attempt-at-340-pieces-fixed-23-december-0458-utc-before-any-race-approved-by-the-coordinator-at-0459) give up at the end of a 340-piece race, and is it its values or its search? [An earlier study](RESULTS.md#how-much-is-left-to-gain-at-340-pieces) put perfect choices over the last 60 pieces at 0.47% of the maximum, about 0.16 Tetrises, for an older player counted in NES score.
+
+1. **Measure** with [`src/headroom.c`](src/headroom.c), built for Tetrises only. Positions come from the last 30 pieces of the player's own races, on seeds that aren't race blocks. Its choice and up to three rivals within 75 points (0.06 Tetrises) are each played on to the end of the race, 256 times, with the same pieces and the luck out, by its own network with the same search at a price of .002. Adding up the moves gives the gain from the last 5, 10, 15, 20 and 30 pieces: measured by choosing on 7/8 of the playouts and scoring on the rest, and estimated for perfect choices.
+2. **Values or search?** At the same positions, the choice at a price of .00001 with 95% pruning is scored by the same playouts. What that wins is search. The rest is the values.
+3. **Rule: go on only if the last 30 pieces hold at least 0.05 Tetrises a race,** by the estimate for perfect choices. If the measured gain is under 0.05 while the estimate is over, both are said.
+4. **Then two fixes, raced apart** on blocks 16–31 with the luck out, at equal time over the race: values corrected for the last pieces, and a lower search price near the end paid for by a higher one before it.

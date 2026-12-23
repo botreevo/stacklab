@@ -29,6 +29,10 @@
 #ifndef RESTART
 #define RESTART 0
 #endif
+// STAGGER=1 starts the boards' clocks spread evenly over the race. STAGGER=0 starts them all at CAP.
+#ifndef STAGGER
+#define STAGGER 1
+#endif
 // HARD=n gives n of the boards over to hard positions: they start from boards that the ordinary ones reached lately,
 // with the pieces left they had there, and are dealt ordinary pieces. When such a game ends it starts from another.
 // HARDGAP=0: hard means the last HARDLEFT pieces, and those games start with exactly HARDLEFT to go.
@@ -580,7 +584,7 @@ static void init(unsigned seed){
  Pieces own={seed^0x2f6e2b15u};
  for(int j=0;j<D;j++)for(int a=0;a<Atoms;a++)spread.net.w[j][a]=spread.target.w[j][a]=.02f*(uniform(&own)-.5f);
 #endif
- for(int i=0;i<Streams;i++)phase[i]=RESTART==2?CAP:CAP-i*CAP/Streams;
+ for(int i=0;i<Streams;i++)phase[i]=RESTART==2||!STAGGER?CAP:CAP-i*CAP/Streams;
  Pieces gen={seed};shuffle.state=seed^0xd7b82ae1u;
  for(int i=0;i<Streams;i++)stream[i].state=seed+11111111u*(i+1);
 #if SPATIAL || COLUMNS

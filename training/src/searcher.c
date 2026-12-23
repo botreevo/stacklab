@@ -19,11 +19,15 @@ void searcherMove(const void *from,int piece,int end,void *to){
 enum {Most=36,Made=4};
 static const float (*weight)[Most];static float missBy[CAP+1],biasBy[CAP+1];
 void searcherMiss(const float *miss,const float *bias){memcpy(missBy,miss,sizeof missBy);memcpy(biasBy,bias,sizeof biasBy);}
+/* With a judge set, it gives the average of w[n] times the chances itself: goal.c's, with its trained correction. */
+static float (*judge)(const void*,int,int,const float*,float);
+void searcherJudge(float (*f)(const void*,int,int,const float*,float)){judge=f;}
 static float worth(const Board *b,const Board *from,int h){
  int got=b->score-from->score,lines=gameEnd-b->linesCleared,over=b->finished||lines<=0;float e=over?0:value(*b,h);
  if(!weight)return got+e;
  int k=b->tetrises-from->tetrises;const float *w=weight[k<Made?k:Made-1];if(over)return w[0]+3e-7f*got;
- h=h<1?1:h;int most=(lines+3)/4;float sum=w[0],at=e+biasBy[h]+600,c=1.7f/missBy[h];
+ h=h<1?1:h;if(judge)return judge(b,lines,h,w,e+biasBy[h])+3e-7f*(got+e);
+ int most=(lines+3)/4;float sum=w[0],at=e+biasBy[h]+600,c=1.7f/missBy[h];
 #pragma omp simd reduction(+:sum)
  for(int n=1;n<Most;n++){
   float x=(at-1200*n)*c;x=x<-12?-12:x>12?12:x;x*=1.44269504f;float f=x-__builtin_floorf(x);int i=(int)__builtin_floorf(x);

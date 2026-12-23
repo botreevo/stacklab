@@ -1691,6 +1691,22 @@ The [confirmed player](#a-new-record-in-tetrises) played 560 races. At 1,541 pos
 
 [Every rival](results/endings-340.csv), [`src/headroom.c`](src/headroom.c) with `LAST=30 STEP=10 DEEP`, [`tools/endings.py`](tools/endings.py), [`tools/headroom_limits.py`](tools/headroom_limits.py) for the earlier study.
 
+### Counting errors in chances evenly
+
+The first two rounds of the network for n or more divided each error in a chance p by p(1-p), so that rare goals would count as much as likely ones. That was a mistake for goals 5 to 9. With plain cross-entropy, where an error counts the same whether the goal is likely or not, the same training makes every one of them more often and claims much closer to what happens at 7 and 8. Four trainings went on from the same state for 12,000 updates at the same rates as the second round. Known last I, no search, 10,000 games a goal on the same deals, share of games that make the goal:
+
+| Goal | Ordinary player | Second round, same updates | Errors counted evenly | Gain on the second round | Its claim at the first piece |
+|---|---:|---:|---:|---:|---:|
+| 5 or more | 90.7% | 92.7% | **94.0%** | +1.4 ± 0.3 | 95.8% |
+| 6 or more | 81.7% | 82.8% | **85.8%** | +3.0 ± 0.4 | 87.8% |
+| 7 or more | 64.3% | 64.2% | **69.0%** | +4.8 ± 0.6 | 69.7% |
+| 8 or more | 35.8% | 39.8% | **44.0%** | +4.2 ± 0.6 | 43.9% |
+| 9 or more | 7.9% | 14.4% | **17.2%** | +2.8 ± 0.5 | 15.7% |
+
+Of the others, training for 7 alone gains 2.8 ± 0.6 points at 7, and for 6 to 8 alone 0.3, 2.5 and 1.6. So sharing one network among ten goals has a cost, but the weights cost more. Counting the game's own goal nine times loses 1.2 to 2.1 points at each of 6, 7 and 8.
+
+One seed. Ten isn't measured yet, and its chances are so small that counting evenly could hurt there. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
+
 ### Boards in trouble aren't misjudged
 
 **Early deaths are nearly all bad luck or fair risks by the time the board is in trouble. Searching 10 or 100 times harder there gains 0.001 ± 0.002 Tetrises a race, and the network doesn't overrate such boards when it plays with search.** So training on more of them isn't worth trying for this reason, and [the plan](PLAN.md) stops here.

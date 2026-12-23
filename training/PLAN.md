@@ -1016,8 +1016,9 @@ The test above widens the features and keeps 64 hidden units. Hidden units may b
 - **Rule: race it at equal time by the clock** if the mean of its two seeds gains at least **0.04** after 30 pieces and more than 2.5 standard errors, and leads the control by more than two standard errors. The race gets its own plan first.
 - **If both shapes pass,** the one with the larger gain after its cost (0.010 for 48/32/64, 0.031 for this one) is raced first. **If neither shape nor the control passes,** more weights don't unlock these labels in this kind of fit, in either direction tried.
 - **Read once,** together with the four tests above, when all six are complete.
-- **Weak points:** those above, and two shapes are two chances to pass.
+- **Weak points:** those above, and two shapes are two chances to pass. The 2.5 standard errors, in place of 2, stand for both.
 - **Expected:** +0.01, and no race.
+- **Script:** [`tools/hidden.sh`](tools/hidden.sh). The kind is called `hidden`.
 
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 

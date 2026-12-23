@@ -672,6 +672,57 @@ The NES rolls 0–7. On a 7 or a repeat of the last piece it rolls again, and ke
 - Where the truly worst and best are needed they are picked on half the plays and scored on the other half, so luck doesn't inflate them. It does leave them a little low, so shares can pass 100%.
 - [Summary](results/piece-order.csv), [every board](results/piece-order-boards.csv), [every batch](results/piece-order), scored by [orders.py](tools/orders.py). This is what one changed piece does before even odds return, not what a whole game of changed pieces does.
 
+### How much favour makes a match even at 340 pieces
+
+**Smaller networks need very little favour to win half their races against the record player: +1.7 at 238 weights and +0.3 at 13,342. A player that slips needs far more, and at 20% slips no favour up to +100 is enough.** Hindering the strong player takes 40–60% as much favour as helping the weak one when both are networks, and sharing it takes less still.
+
+The strong player is taught seed 1 (51,898 weights, no search), and no player is told its favour or trained with it. Most Tetrises wins, then the earlier last Tetris. Both sides share their draws, so at favour 0 they get the same pieces, and each piece's worth is the player's own value of its best landing. All these networks value NES score, not Tetrises. The slipping players are the strong network with that share of moves one column off or wrongly rotated, a stand-in for beginners. In brackets is the weaker player's win share at that favour in 4,096 races not used to find it, ± 0.8 points or less.
+
+| Weaker player | Wins at favour 0 | Weaker helped | Stronger hindered | Same on both |
+|---|---:|---:|---:|---:|
+| 238 weights | 5.7% | +1.69 (51.5%) | −0.68 (50.1%) | ±0.38 (49.6%) |
+| 1,003 weights | 10.3% | +0.96 (50.2%) | −0.52 (50.5%) | ±0.28 (49.0%) * |
+| 4,178 weights | 29.8% | +0.31 (50.9%) | −0.18 (49.9%) | ±0.11 (51.0%) |
+| 13,342 weights | 31.4% | +0.29 (50.8%) | −0.17 (51.3%) | ±0.10 (49.8%) |
+| slips on 5% of moves | 1.0% | +5.58 (49.7%) | −1.82 (50.8%) | ±0.945 (50.1%) * |
+| slips on 10% | 0.1% | +80 (51.0%) | −4.06 (50.4%) | ±2.28 (49.9%) |
+| slips on 20% | 0.07% | **none up to +100** | −10.5 (51.3%) * | ±5.2 (48.8%) |
+
+\* The first setting missed half by more than 2 points (±0.29 gave 52.3%, ±0.96 gave 52.2%, −9.05 gave 47.6%), so it was adjusted and played once more on new races.
+
+**Is it still a good game?** Weaker / stronger player at each even setting:
+
+| Weaker player | Way | Tetrises | Topped out | Draws | Within 2 Tetrises | Same piece |
+|---|---|---:|---:|---:|---:|---:|
+| 238 | helped | 22.4 / 22.1 | 4% / 11% | 4.6% | 52% | 90% |
+| | hindered | 14.8 / 14.7 | 26% / 33% | 1.8% | 36% | 95% |
+| | both | 17.9 / 17.7 | 13% / 23% | 2.8% | 41% | 94% |
+| 1,003 | helped | 22.2 / 22.1 | 13% / 11% | 4.0% | 51% | 93% |
+| | hindered | 16.4 / 16.2 | 32% / 27% | 1.4% | 36% | 96% |
+| | both | 18.8 / 18.8 | 22% / 19% | 2.8% | 42% | 95% |
+| 4,178 | helped | 22.2 / 22.1 | 15% / 11% | 5.1% | 50% | 97% |
+| | hindered | 19.7 / 19.8 | 24% / 15% | 3.2% | 41% | 98% |
+| | both | 20.8 / 20.7 | 21% / 14% | 3.7% | 45% | 98% |
+| 13,342 | helped | 22.2 / 22.1 | 8% / 11% | 5.0% | 52% | 97% |
+| | hindered | 20.1 / 20.0 | 14% / 15% | 4.3% | 46% | 98% |
+| | both | 20.9 / 20.8 | 11% / 13% | 4.1% | 47% | 98% |
+| slips 5% | helped | 21.4 / 22.1 | 20% / 11% | 1.5% | 40% | 79% |
+| | hindered | 7.2 / 7.1 | 83% / 70% | 1.5% | 30% | 89% |
+| | both | 12.1 / 12.5 | 60% / 41% | 0.9% | 25% | 88% |
+| slips 10% | helped | 21.7 / 22.1 | 14% / 11% | 0.4% | 42% | 44% |
+| | hindered | 1.7 / 1.8 | 100% / 98% | 16% | 70% | 82% |
+| | both | 5.3 / 5.3 | 90% / 81% | 2.1% | 36% | 80% |
+| slips 20% | hindered | 0.25 / 0.23 | 100% / 100% | 67% | 99% | 71% |
+| | both | 0.9 / 1.1 | 100% / 100% | 27% | 83% | 69% |
+
+- **Between networks it stays a good game all three ways.** At least nine pieces in ten are the same, and most races last to the end. Helping keeps both at the strong player's 22 Tetrises; hindering brings both down to the weaker one's level.
+- **Against a player that slips, only helping keeps a proper race.** Hindering turns it into who tops out later: at 10% slips both make under 2 Tetrises, and at 20% two races in three are drawn.
+- **At 10% slips the +80 is hardly the same game:** 22% of the weaker player's pieces are I, against an even 14%, and it shares under half its pieces with the opponent.
+- **Slips cost far more than size.** 5% slips lose more races than 1/200 of the weights. The values that choose the pieces take no account of slips, so a dealer that did might need less favour. Not tested.
+- **Letting the strong network judge the weaker one's pieces doesn't reduce the favour needed.** It takes +1.77 ± 0.04 against +1.69 ± 0.03 at 238 weights, and +0.27 ± 0.01 against +0.29 ± 0.01 at 13,342.
+- "Within 2" counts races whose Tetrises differ by two or less. 4,178 is the best network of eight, so it nearly matches 13,342, the better of two.
+- [Every even setting](results/favour/final.csv), [the three replayed](results/favour/final-again.csv), [judged by the strong network](results/favour/final-judged.csv), [win share from favour 0 to 100](results/favour/sweep.csv), [every race](results/favour/races.csv.gz). Made by `bash tools/favour.sh DIR` ([script](tools/favour.sh), [tool](tools/favour.py)).
+
 ### The first trained dealer, on its own player's boards
 
 **The player learned what its pieces are worth; the dealer trained beside it learned much less.** Item 28's pilot is a 13,342-weight player and a dealer (the network that changes the pieces, [modifier.h](src/modifier.h)) trained together, two seeds. The test is the one above: 300 boards a seed from that player's own even-odds games, one piece dealt, then even odds. The dealer is asked for its values at favour 0. Shares of what's possible, seed 1 / seed 2:

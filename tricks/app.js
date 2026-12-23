@@ -1,26 +1,36 @@
 'use strict';
 const $=id=>document.getElementById(id),{LONG,most}=Rules,query=new URLSearchParams(location.search),demo=['myth','finish'].find(d=>d===query.get('demo'))||'';
+if(!Number.isFinite(parseInt(query.get('seed'),10)))query.delete('seed');
 if(demo==='finish'&&!query.has('finish'))query.set('finish','2');
 let settings=Rules.settings(query.toString());if(!Luck.ready)settings.luck=0;
 if(demo)Object.assign(settings,{luck:0,pieces:100,last:true,finish:demo==='finish'?settings.finish||2:0});
 const CELL=24,TOP=4,ROWS=16,GOLD='#fec665',NEAR=10; // rows 4 to 19 are drawn, as in the app. NEAR: pieces left when the last long one is announced
 const key='tricks',variantOf=({pieces,last,longs,evens,finish:f,luck})=>JSON.stringify({pieces,last,...longs===evens?{guarantees:longs}:{longs,evens},finish:f===3||f||undefined,luck:luck||undefined});let variant=variantOf(settings); // written as the first versions did, so bests from then still count
-const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return{}}},write=change=>{try{localStorage.setItem(key,JSON.stringify({...read(),...change}))}catch{}};
+// What is stored is looked over as it is read, and a part that makes no sense is passed over, so that it can't stop the page or take the rest with it.
+const isObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x),isCount=n=>Number.isInteger(n)&&n>=0,areTimes=a=>Array.isArray(a)&&a.every(Number.isFinite),fetched=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const isVariant=v=>{try{const s=JSON.parse(v);return isObject(s)&&s.pieces>=1}catch{return false}},areMoves=a=>Array.isArray(a)&&a.every(m=>Array.isArray(m)&&m.length===3&&m.every(Number.isInteger));
+const isBest=b=>isObject(b)&&isCount(b.tricks)&&(b.times===undefined?Number.isFinite(b.ms)||!b.tricks:areTimes(b.times)),isGame=g=>isObject(g)&&isCount(g.seed)&&isVariant(g.variant)&&areMoves(g.moves);
+const read=()=>{
+ const all=fetched(key);if(!isObject(all))return{};
+ if(all.best!==undefined)all.best=isObject(all.best)?Object.fromEntries(Object.entries(all.best).filter(([v,b])=>isVariant(v)&&isBest(b))):{};
+ if(all.game&&!isGame(all.game))all.game=null;else if(all.game){const g=all.game;if(!areTimes(g.times))delete g.times;if(!Number.isFinite(g.spent))g.spent=0;if(typeof g.pieces!=='string')delete g.pieces}
+ return all},write=change=>{try{localStorage.setItem(key,JSON.stringify({...read(),...change}))}catch{}};
 // The settings such a string stands for.
 const settingsOf=v=>{const{guarantees,finish,...rest}=JSON.parse(v);return{...rest,...guarantees===undefined?{}:{longs:guarantees,evens:guarantees},finish:finish===true?3:finish||0,luck:rest.luck||0}};
 const signed=n=>n>0?'+'+n:n<0?'−'+-n:'0',withLuck=n=>n?` at luck ${signed(n)}`:'';
 const named=settings.pieces===100; // levels are for the full game: with any other number of pieces a result is only its tricks
 // Every game ever played here, for the ghosts in practice and for fitting a forecast to later. One given up has what it was left at too.
-const LOG='tricks-games',LOGGED=4000,kept=()=>{try{return JSON.parse(localStorage.getItem(LOG))||[]}catch{return[]}};
+const LOG='tricks-games',LOGGED=4000,logged=()=>{const all=fetched(LOG);return Array.isArray(all)?all:[]};
+const kept=()=>logged().filter(e=>isObject(e)&&isVariant(e.variant)&&isCount(e.placed)&&isCount(e.tricks)&&typeof e.pieces==='string'&&typeof e.moves==='string'&&/^[IOJLSZT]*$/.test(e.pieces)&&/^([0-9a-z]{2})*$/.test(e.moves));
 const playedBefore=(seed,v)=>kept().filter(e=>e.seed===seed&&e.variant===v&&e.placed);
 function keep(g,variant,ms,practice,quit){
- const all=kept();
+ const all=logged();
  all.push({at:Date.now(),variant,of:g.settings.pieces,seed:g.seed,tricks:g.tricks,placed:g.placed,topped:g.topped,ms:Math.round(ms),...Trail.pack(g),...practice&&{practice},
   ...quit&&{abandoned:true,left:g.settings.pieces-g.placed,board:Array.from(g.board,v=>v?1:0).join('')}});
  for(let n=LOGGED;n>=1;n>>=1)try{localStorage.setItem(LOG,JSON.stringify(all.slice(-n)));return}catch{}} // if there is no room, the oldest go
 // Every piece ever placed here, by type, kept apart for each variant and for practice. It goes up as they are placed, and only the first time is
 // it counted from the games kept, so it doesn't lose those that drop off the end of them.
-const TALLY='tricks-pieces',tally=()=>{try{return JSON.parse(localStorage.getItem(TALLY))}catch{return null}};
+const TALLY='tricks-pieces',tally=()=>{const all=fetched(TALLY),seven=a=>Array.isArray(a)&&a.length===7&&a.every(isCount);return isObject(all)?Object.fromEntries(Object.entries(all).filter(([,t])=>isObject(t)&&seven(t.play)&&seven(t.practice))):null};
 function count(v,practice,pieces,t=tally()||{}){
  const of=t[v]=t[v]||{play:Array(7).fill(0),practice:Array(7).fill(0)};for(const p of pieces)of[practice?'practice':'play'][p]++;
  try{localStorage.setItem(TALLY,JSON.stringify(t))}catch{}return t}
@@ -42,7 +52,20 @@ let practice=false,trail=null,ghosts=[],news=''; // practice: these pieces have 
 let spent=0,since=null,times=[]; // times: when each trick came, in ms on the clock. the clock runs from the first piece placed, while the page can be seen
 const elapsed=()=>spent+(since===null?0:performance.now()-since);
 const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden&&$('stats').hidden)since=performance.now()},rest=()=>{spent=elapsed();since=null};
-const save=()=>{if(!demo)write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,pieces:Trail.pack(game).pieces}})};
+// The page may be open in more than one tab, and there is one game in hand between them. seen is how this tab last saw it stored: if that has
+// changed, another tab has played on, and this one must follow it before it does anything, and never save over it.
+const stored=()=>JSON.stringify(read().game||null);let seen=null;const overtaken=()=>!demo&&stored()!==seen;
+const save=()=>{if(demo||overtaken())return;write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,pieces:Trail.pack(game).pieces}});seen=stored()};
+// True if there was something to follow. asked: the player has done something here, so an end card can give way too, and a game of another
+// variant is dealt with as it is when the page is opened.
+function catchUp(asked){
+ if(!overtaken())return false;disarm();const s=read().game;
+ if(!s){if(!game.over||asked){seen=stored();adopt(wanted);begin(newSeed())}return true}
+ if(game.over&&!asked)return true;const there=settingsOf(s.variant),g=variantOf({...there,luck:0})===variantOf({...settings,luck:0})&&(!there.luck||Luck.ready)?replay(s,there):null;
+ if(!g){if(asked)location.reload();return true}
+ adopt(there.luck);const url=new URL(location);if(url.searchParams.has('seed')&&s.seed!==linked()){url.searchParams.delete('seed');query.delete('seed');history.replaceState(null,'',url)}
+ carryOn(s,g);seen=stored();return true}
+addEventListener('storage',e=>{if(e.key===key||e.key===null)catchUp()});addEventListener('pageshow',()=>catchUp());addEventListener('focus',()=>catchUp());
 const newSeed=()=>{for(;;){const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1e6;if(demo||!playedBefore(seed,variant).length)return seed}};
 function rehearse(seed,known){const games=demo?[]:playedBefore(seed,variant);practice=!!known||games.length>0;trail=practice?Trail.build(games):null}
 function begin(seed,known){rehearse(seed,known);game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings);spent=0;since=null;times=[];flash=null;$('end').hidden=true;ready()}
@@ -71,7 +94,9 @@ function resume(s){
  // An address that says nothing about luck carries on whatever game there is.
  if(!query.has('luck')&&variantOf({...there,luck:0})===variantOf({...settings,luck:0})&&!(query.has('seed')&&s.seed!==linked()))adopt(there.luck);
  if(s.variant!==variant||query.has('seed')&&s.seed!==linked()){leave(s,g,there);return false}
- begin(s.seed,s.practice);game=g;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready();run();return true}
+ carryOn(s,g);return true}
+// The clock waits for the player to do something.
+function carryOn(s,g){begin(s.seed,s.practice);game=g;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready()}
 const linked=()=>{const n=parseInt(query.get('seed'),10);return Number.isFinite(n)?n>>>0:newSeed()};
 // ---------------------------------------------------------------- luck
 // The game in hand keeps the luck it began with: a change waits for the next one, unless nothing has been placed. The address follows.
@@ -80,7 +105,7 @@ function adopt(luck){
  wanted=luck;if(luck!==settings.luck){settings={...settings,luck};variant=variantOf(settings);const url=new URL(location);if(luck)url.searchParams.set('luck',luck);else url.searchParams.delete('luck');history.replaceState(null,'',url)}
  showLuck()}
 function showLuck(){$('luck').textContent=signed(wanted);$('less').disabled=wanted<=-2;$('more').disabled=wanted>=2;$('luckNote').textContent=wanted===settings.luck?'':'from the next game'}
-function change(by){wanted=Math.max(-2,Math.min(2,wanted+by));if(!game.placed&&!game.over){const seed=game.seed;adopt(wanted);again(seed,true)}showLuck()}
+function change(by){wanted=Math.max(-2,Math.min(2,wanted+by));if(!game.placed&&!game.over&&!overtaken()){const seed=game.seed;adopt(wanted);again(seed,true)}showLuck()}
 $('less').onclick=()=>change(-.5);$('more').onclick=()=>change(.5);$('luckBox').hidden=!Luck.ready||!!demo;
 // The odds after a placement are worked out by a worker while it is being aimed at. If they aren't there when it is made, or there is no
 // worker, they are worked out then: the same code gives the same odds.
@@ -108,9 +133,9 @@ function follow(){
  aim(Math.min(19.99,Math.max(1,aimI+dy*go/step)),Math.min(9.99,Math.max(0,aimJ+dx*go/step)))}
 canvas.addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'){if(e.pointerId===finger){[x,y]=at(e);moved=true}return}
- const[c,r]=at(e);aim(r+TOP,c)});
+ run();const[c,r]=at(e);aim(r+TOP,c)});
 canvas.addEventListener('pointerdown',e=>{
- if(game.over)return;
+ if(game.over)return;run();
  canvas.setPointerCapture(e.pointerId);
  if(e.pointerType!=='touch'){if(e.button===0){mouse=true;const[c,r]=at(e);aim(r+TOP,c)}return}
  // A second finger that lands while the first is still down takes over, so the first one's tap must not be lost.
@@ -125,13 +150,19 @@ canvas.addEventListener('pointerup',e=>{
  else if(e.pointerType!=='touch'&&mouse&&e.button===0){mouse=false;drop()}});
 canvas.addEventListener('pointercancel',e=>{if(e.pointerId===finger){finger=null;held=false;moved=false;aim(aimI,aimJ)}mouse=false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY)rotate()},{passive:false});
+// One turn for each notch of a mouse wheel, and one for each flick on a trackpad, which sends many small steps of changing size as it runs down.
+// Steps that come close together are one flick, unless they are all of the one large size, or in lines, as a wheel's are.
+let wheelAt=-1e9,notch=0;
+canvas.addEventListener('wheel',e=>{
+ e.preventDefault();const step=Math.abs(e.deltaY),now=e.timeStamp;if(!step)return;
+ const fresh=now-wheelAt>150;wheelAt=now;if(fresh)notch=step;
+ if(fresh||e.deltaMode||step===notch&&step>=50)rotate();else notch=0},{passive:false});
 document.addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat)rotate()});
 $('rotate').onclick=()=>rotate();
-function rotate(){const k=hovered();if(k<0)return;lock=(ps[k].turn+1)%Rules.GRIDS[game.piece].length;dirty=true}
+function rotate(){run();const k=hovered();if(k<0)return;lock=(ps[k].turn+1)%Rules.GRIDS[game.piece].length;dirty=true}
 // ---------------------------------------------------------------- playing
 function drop(){
- const k=hovered();if(k<0||game.over)return;
+ if(catchUp(true))return;const k=hovered();if(k<0||game.over)return;
  news='';if(!demo)count(variant,practice,[game.piece]);const r=Rules.place(game,ps[k]);
  if(r.full.length===4)times.push(elapsed());
  if(r.full.length)flash={rows:r.full,trick:r.full.length===4,at:performance.now()};
@@ -162,7 +193,7 @@ function finish(done=demo?{}:settle(game,variant,result(),practice),quit){
  const last=b=>timesOf(b).at(-1),took=quit?`Stopped with ${many(settings.pieces-game.placed,'piece')} left, after ${clock(spent)}`:game.topped?`Topped out on piece ${game.placed}, after ${clock(spent)}`:`All ${settings.pieces} pieces in ${clock(spent)}`;
  $('detail').textContent=demo?'This ending was set up for you.':`${named&&!higher?tricks+'. ':''}${took}${game.tricks?`, last trick at ${fine(last(now))}`:''}.${same&&game.tricks?better(now,old)?' Your quickest yet.':` Your quickest: ${fine(last(mine))}.`:''}`;
  const url=new URL(location);url.searchParams.delete('demo');url.searchParams.set('seed',game.seed);
- if(demo){url.searchParams.delete('seed');url.searchParams.set('finish',settings.finish);$('link').textContent='Play a whole game'}
+ if(demo){url.searchParams.delete('seed');url.searchParams.set('finish',settings.finish);$('link').textContent='Play a whole game'}else $('link').textContent='Copy a link to these pieces';
  $('link').href=url;$('link').parentElement.hidden=demo==='myth';$('lifetime').hidden=!!demo;$('lifetime').textContent=many(life.all,'piece')+' so far';$('same').hidden=!!demo;
  // The tap that ended the game may have another right behind it.
  $('end').hidden=false;$('end').classList.add('wait');setTimeout(()=>$('end').classList.remove('wait'),700);
@@ -172,11 +203,15 @@ function giveUp(){
  rest();const done=settle(game,variant,result(),practice,true);if(!done.up&&!done.same)return false;
  game.over=true;save();ready();finish(done,true);return true}
 function again(seed,link,known){if(demo==='myth'){location.search='';return}if(demo){begin(seed);return}if(!known)adopt(wanted);const url=new URL(location);if(!link)url.searchParams.delete('seed');query.delete('seed');history.replaceState(null,'',url);news='';begin(seed,known);save()}
-$('again').onclick=()=>{adopt(wanted);again(newSeed())};
-$('same').onclick=()=>again(game.seed,true,true);
+$('again').onclick=()=>{if(catchUp(true))return;adopt(wanted);again(newSeed())};
+$('same').onclick=()=>catchUp(true)||again(game.seed,true,true);
+// Copies it where the browser allows, and otherwise shows it to be copied by hand.
+$('link').onclick=async e=>{if(demo)return;e.preventDefault();const url=$('link').href;try{await navigator.clipboard.writeText(url);$('link').textContent='Link copied'}catch{$('link').textContent=url}};
 function disarm(){clearTimeout(armed);armed=0;$('restart').textContent='New game'}
-$('restart').onclick=()=>{if(armed||game.over||!game.placed){disarm();if(game.placed&&!game.over&&!demo&&giveUp())return;adopt(wanted);again(newSeed())}else{$('restart').textContent='Sure?';armed=setTimeout(disarm,2500)}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){rest();save()}else run()});
+// A double click must not answer its own question.
+const DOUBLE=500;let armedAt=0;
+$('restart').onclick=()=>{if(catchUp(true)||armed&&performance.now()-armedAt<DOUBLE)return;if(armed||game.over||!game.placed){disarm();if(game.placed&&!game.over&&!demo&&giveUp())return;adopt(wanted);again(newSeed())}else{$('restart').textContent='Sure?';armedAt=performance.now();armed=setTimeout(disarm,2500)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){rest();save()}else if(!catchUp())run()});
 addEventListener('pagehide',()=>save());
 // ---------------------------------------------------------------- drawing
 const g=canvas.getContext('2d'),SOLID=Blocks.solid(CELL),GHOST=Blocks.ghost(CELL),EMPTY=Blocks.empty(CELL),RED=Blocks.empty(CELL,Blocks.RED),BADGES=Blocks.COLOURS.map((_,k)=>Blocks.badge(k));ODDS.forEach((e,p)=>e.firstChild.getContext('2d').drawImage(BADGES[p],0,0));
@@ -223,6 +258,7 @@ function draw(now){
  if($('say').textContent!==say)$('say').textContent=say;const quiet=!ending&&!(game.hope&&named)&&!coming;$('say').className='say'+(ending?' warn':game.hope&&named?' hope':coming?' near':' quiet');$('say').disabled=!quiet||!!demo;$('sayBox').setAttribute('aria-live',quiet&&!news?'off':'polite');
  $('rotate').setAttribute('aria-pressed',lock>=0);$('hint').hidden=dragged||game.over||game.moves.length>0}
 function show(){
+ $('wrap').classList.toggle('opening',!game.placed&&!game.over);
  addUp();
  showOdds();
  const left=settings.pieces-game.placed,b=$('piece').getContext('2d');b.clearRect(0,0,64,32);if(!game.over)b.drawImage(BADGES[game.piece],0,0);
@@ -259,4 +295,5 @@ $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 if(!demo&&!read().carried)carry();
 if(!demo&&!tally())countKept();
 if(demo)begin(newSeed());else if(!resume(read().game))begin(linked());
+seen=stored();
 requestAnimationFrame(frame);

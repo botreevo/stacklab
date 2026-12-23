@@ -615,6 +615,42 @@ If a separate layer of outputs is needed for honest chances, as in step 1, it's 
 
 **Time,** on four cores once step 1 is finished: about 1 hour to build and test, 4 to 6 hours for three runs side by side of 48,000 updates (as many as step 1's two rounds, at .3 to .45 seconds each), and 2 hours of checks. So 7 to 9 hours if the first round passes, and about 6 more if it needs a second, as step 1 did. The unknown is whether 64 sums made for best play can also hold what matters to a weak player. The first hour of training shows that at t = .2 and .4, and a wider network, which step 1 is already testing, is the answer if they can't.
 
+## A player's level, and the forecast from it (steps 3 and 4 of the live forecast; tools built 23 December, waiting for step 2)
+
+[`tools/forecast.py`](tools/forecast.py) takes a player's best, how many times they reached it, and the pieces they've played, and nothing else. It needs a table from step 2: for each skill and goal, the chance of each final count from an empty board, and the mean pieces a game takes. Until step 2 is trained it's tested on a stand-in: 1,000 games at each of 13 skills and 10 goals by step 2's untrained player.
+
+**The level** is the skill at which the record is the middle outcome: after that many pieces, as many players of that skill would have a better record as a worse one. Records are ordered by the best, then by how often it was reached, and half of the equal ones count on each side. Matching the average instead doesn't work: someone who made 5 in their only game did it every time, which no skill can be expected to do.
+- **No games:** no level, so no forecast. **One game** gives a level, but a wide range. One game without a Tetris gives the lowest skill, which would tell a beginner they have no chance at all.
+- It also gives the range of skills for which the record isn't in the top or bottom 10%.
+
+**Test** ([`tools/forecast_test.py`](tools/forecast_test.py), [numbers](results/forecast-levels.csv)): 400 simulated players at each of ten skills, whose games come from other deals than the table. They go for their best so far, then one more. The middle level found, with the middle 80% of players:
+
+| True skill | 1 game | 5 games | 20 games | 100 games |
+|---:|---:|---:|---:|---:|
+| .2 | .00 (.00 to .00) | .00 (.00 to .22) | .20 (.00 to .21) | .20 (.16 to .20) |
+| .4 | .59 (.32 to 1) | .38 (.32 to .49) | .38 (.33 to .44) | .40 (.35 to .41) |
+| .6 | .59 (.36 to 1) | .58 (.42 to 1) | .59 (.49 to .90) | .56 (.52 to .68) |
+| .8 | .59 (.36 to 1) | .80 (.47 to 1) | .79 (.58 to 1) | .79 (.62 to 1) |
+| 1 | .59 (.36 to 1) | .81 (.50 to 1) | .87 (.62 to 1) | .86 (.68 to 1) |
+
+Above .7 the stand-in players are nearly equally good, so those levels can't be told apart, and it hardly matters.
+
+**One level underrates players.** The next game's true chances against what's said, averaged over skills .2 to 1. "Weighted" doesn't settle on one skill: it counts each skill by how likely it makes the record, with all skills equally likely beforehand.
+
+| Games | Matches the best: true | At the level | Weighted | Beats it: true | At the level | Weighted |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 76.0% | 68.5% | 71.0% | 61.6% | 52.6% | 57.5% |
+| 5 | 43.7% | 35.6% | **41.7%** | 16.0% | 9.8% | **15.9%** |
+| 20 | 21.8% | 17.3% | **20.2%** | 2.7% | 1.7% | **2.8%** |
+| 100 | 11.4% | 9.5% | **10.3%** | 0.2% | 0.2% | 0.3% |
+
+The weights use the same three inputs. They cost about nine looks at a board instead of one. These averages depend on the mix of players, here spread evenly over skill, which is also what the weights assume.
+
+**Open, for Andrew:**
+1. **What was the player going for?** The tool assumes their best so far, then one more once it's made, which is how point 10 reads. If they really went for one better all along, a player of skill .8 comes out at 1 after 5 or 20 games and .59 after 100.
+2. **When did they give up games?** The tool assumes they played every game out. Giving up only when the goal is lost hardly changes the level at 20 games or more. After 5 it puts strong players too high (1 for .8). Giving up earlier than that isn't tested.
+3. **One level, or weighted?** I'd show the level and use the weights for the chances. Point 11 says "at that skill", so the tool does both until that's settled.
+
 ## How kind is a sequence? (item 35, rule fixed 23 December, before the player's network existed)
 
 From the first 97 pieces of a 100-piece game alone, with no board and no play: what is the chance that our strongest player makes ten Tetrises, or n or more? The last piece is a known I and the ending is point 9's, so the last three depend on the board and aren't in the input.

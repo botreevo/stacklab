@@ -3523,6 +3523,47 @@ Race luck is ± 0.05 plain and ± 0.02 with luck out. The rule uses luck out:
 
 </details>
 
+### The best small copy with search, against the record network
+
+![Tetrises against time per move, second generation](results/size/second-search.png)
+
+**The small network is the better player from 20 to 60 µs a move, and by most at 40 µs, 0.32 Tetrises of 34. From about 65 µs the large one is ahead.** The [first copies](#the-13342-weight-copies-with-search-against-the-record-network) led only from 38 to 55 µs, by 0.1 to 0.2, and against a weaker large network. The small player is the [best second-generation copy](#second-generation-at-13342-weights-does-a-better-network-to-copy-carry-through), [`xs2-tetris-4-20000.bin`](results/size/xs2-tetris-4-20000.bin), with 13,342 weights. It meets both large networks with search: Tetris-only 1, which is the record network, and taught seed 1. Tetris-only 1 is the better of those two at every time.
+
+| µs a move | 13,342 weights | Best large network | Small minus large |
+|---:|---:|---:|---:|
+| 20 | 21.7 | can't play this fast | |
+| 25 | 22.2 | can't play this fast | |
+| 32 | 22.7 | 22.4 | +0.23 |
+| 35 | 22.8 | 22.5 | +0.30 |
+| **40** | **23.0** | **22.7** | **+0.32** |
+| 45 | 23.1 | 22.8 | +0.24 |
+| 50 | 23.2 | 23.0 | +0.16 |
+| 55 | 23.2 | 23.1 | +0.08 |
+| 60 | 23.3 | 23.3 | +0.01 |
+| 65 | 23.3 | 23.4 | −0.06 |
+| 70 | 23.3 | 23.5 | −0.12 |
+| 75 | 23.4 | 23.5 | −0.15 |
+
+Race luck is about ± 0.02 on each difference, with the luck of the pieces taken out. These rows are read off straight lines between the measured settings below, on a log scale of time. Two pairs need no reading between points: at 38 µs the small one makes 22.94 and the large one 22.62, and at 45 to 47 µs it's 23.11 against 22.83.
+
+| Setting (price) | Small: µs | Tetrises | NES score, % | Topped out | Record network: µs | Tetrises | NES score, % | Topped out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| no search | 19.7 | 21.71 | 68.21 | 28% | 30.7 | 22.38 | 70.06 | 23% |
+| 1 | 23.5 | 22.07 | 69.50 | 26% | 38.7 | 22.62 | 70.59 | 22% |
+| 0.5 | 28.4 | 22.45 | 70.21 | 25% | 44.6 | 22.83 | 71.22 | 22% |
+| 0.3 | 33.5 | 22.74 | 71.24 | 23% | 51.1 | 23.03 | 71.81 | 20% |
+| 0.2 | 37.8 | 22.94 | 71.49 | 23% | 56.9 | 23.19 | 72.14 | 20% |
+| 0.1 | 46.6 | 23.11 | 71.91 | 20% | 67.7 | 23.42 | 72.85 | 18% |
+| 0.06 | 62.1 | 23.29 | 72.47 | 19% | 78.3 | 23.55 | 73.16 | 17% |
+| 0.04 | 79.9 | 23.39 | 72.71 | 18% | 101.6 | 23.64 | 73.51 | 17% |
+
+- **The record network needs about 31 µs for one look without search.** The small one needs 20, and by 28 µs its search already makes as many Tetrises as the large network does without.
+- **It tops out about as often,** 18 to 28% of races against the record network's 17 to 23%.
+- **Two sizes of pruner, little difference.** The table is the medium one. The small one is level with it or slightly ahead at 25 to 30 µs, and 0.03 to 0.07 behind from 36. Both were trained on a first-generation copy, and new ones for this network might do a little better.
+- **What this doesn't settle:** it's one network, the best of four, chosen on races that include these ones. It's on development blocks, not confirmed on fresh ones. Times are for one core here, taking the lower quartile of 24 rounds. The medians give the same crossing within a few µs. I haven't timed a phone.
+
+4,096 races a setting, blocks 0–15. [Summary](results/size/second-search.csv), [every race](results/size/second-search-races.csv.gz), [every timing](results/size/second-search-timing.csv), search settings with the [medium](models/adaptive/xs2-tetris-4-20000-two-ahead.txt) and [small](models/adaptive/xs2-tetris-4-20000-two-ahead-small-pruner.txt) pruner.
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)
@@ -3995,7 +4036,7 @@ How it works: a small extra network reads the player's own two hidden layers and
 
 #### In endless play
 
-**Luck works in a game with no end: every piece is dealt as the first of a fresh 340, and the stretches of 340 come out as lucky as asked, with the right spread. Lives get longer or shorter with it. On the unlucky side, one setting can't yet give both the luck asked for and the length of life it should mean.**
+**Luck works in a game with no end: every piece is dealt as the first of a fresh 340, and the stretches of 340 come out as lucky as asked, with the right spread. Lives get longer or shorter with it. Unlucky lives came out too short at first, which a [gentler hand on deaths](#in-endless-play) mostly fixed.**
 
 The player is the 4,161-weight network that lives about 101,000 pieces (V 3,000, seed 1, no search). A stretch's luck is its place among the player's even-odds stretches by Tetrises made plus what the board is worth, a death at the bottom. No forecast has to be learned: the player's own network supplies the value and the risk of each piece. Its average risk was right to begin with, 1.01 to 1.09 per 1,000 in three runs against 0.99 expected.
 
@@ -4015,7 +4056,20 @@ The player is the 4,161-weight network that lives about 101,000 pieces (V 3,000,
 - **It's gentle.** At ±0.25 the rarest piece in a typical stretch still had a 13.0 to 13.5% chance somewhere, against 14.3%, and never fell under 7%. At -0.5 those are 11.8% and 3.8%.
 - **A small luck is a lot in endless play:** +0.25 is 2.5 times the Tetrises a life, and -0.5 a seventh.
 
-[Every setting](results/luck/endless.csv). [`src/luckylive.c`](src/luckylive.c), [`tools/luckylive.py`](tools/luckylive.py). One network, one seed.
+**The short unlucky lives, mostly fixed.** Leaning on Tetrises and leaning on deaths each cut lives, and together they cut them twice: at -0.5, Tetrises alone give 41,000 pieces a life, deaths alone 42,600, and both 17,900. So deaths are now dealt for less: where they were made k times as likely, it's now k^.55. That was fixed before the runs below, on fresh pieces, and the second network took no part in choosing it.
+
+| | Luck asked | Dealt | Pieces a life (95%) | Should be |
+|---|---:|---:|---:|---:|
+| the network above | -0.5 | -.53 | 25,900 (23,400–28,700) | 25,100 |
+| | -0.25 | -.26 | 45,300 (41,300–49,900) | 48,900 |
+| | +0.25 | +.25 | 196,000 (167,000–231,000) | 220,900 |
+| another, living 148,000 | -0.5 | -.51 | 45,200 (39,700–51,900) | **34,700** |
+| | -0.25 | -.26 | 76,600 (67,900–86,800) | 69,700 |
+| | +0.25 | +.25 | 297,000 (244,000–365,000) | 333,500 |
+
+The luck is right for both. Lives are right for five of the six, and 30% too long for the second network at -0.5, so the .55 isn't the same for every network. [The runs](results/luck/endless-fixed.csv), `DEATHS=.55`.
+
+[Every setting](results/luck/endless.csv). [`src/luckylive.c`](src/luckylive.c), [`tools/luckylive.py`](tools/luckylive.py). The first table is one network and one seed.
 
 #### For a weak player, and beside favour
 
@@ -4134,6 +4188,84 @@ For each piece both players share one random place from 1 to 7. Each gets the pi
 - **It looks like different deals.** Players of the same network that slip share 39 to 71% of the first 20 pieces, as they start from the same order. Two different networks share 19%, as they order the pieces differently even on an empty board. With one judge for both it's 21 to 39%.
 
 [Every pair and dealing](results/luck/shared.csv), [every race](results/luck/shared-races.csv.gz). `DEALING=place` in [`src/moderace.c`](src/moderace.c), [`tools/sharedluck.sh`](tools/sharedluck.sh), [`tools/sharedluck.py`](tools/sharedluck.py).
+
+#### A simpler rule for luck, packaged for a browser
+
+**Dealing each piece in proportion to exp(pull x its average worth) gives the same luck and the same Tetrises as the first rule, with gentler odds and no surprises. It needs almost no correction: a pull of 1 is luck -1, and 1.2 is +1, for nearly every player.** It's in [`browser/`](browser), 305 KB of plain JavaScript and weights for the 100-piece deal.
+
+The first rule made the final counts themselves come up as often as luck asks, so it chased exceptional games. With a Tetris ready and 60 pieces left, an I is the best piece on average, but it makes a sound game likelier, not a brilliant one. So at +2 that rule dealt it *less* often than evenly, 13.3%. A player would call that broken. The new rule gives it 18% at +2 and 12% at -2.
+
+640 games a setting, a pull of 2.4 or 3.2 upwards. "Likeliest" is the highest odds any piece had, in the middle game of those played:
+
+| Player | Rule | Pull | Luck | Tetrises | Likeliest |
+|---|---|---:|---:|---:|---:|
+| strong | **average worth** | 3.2 | +1.94 | 8.6 | 36% |
+| strong | exceptional games | 2.4 | +1.96 | 8.6 | 52% |
+| 1,003 weights | **average worth** | 3.2 | +2.01 | 7.6 | 35% |
+| 1,003 weights | exceptional games | 2.4 | +1.80 | 7.4 | 47% |
+| strong, slips 2.5% | **average worth** | 3.2 | +2.09 | 7.3 | 37% |
+| strong, slips 2.5% | exceptional games | 2.4 | +1.98 | 7.2 | 48% |
+
+The odds use one fixed player, averaging 4.2, for everyone. On fresh games luck from -2 to +2 then arrives within .18 for seven players averaging 2.9 to 6.4, but for bad luck at 2.9: [the tables](browser/README.md). [Both rules](results/luck/browser-rules.csv), [every setting](results/luck/browser-luck.csv). `RULE=steady` in [`src/level.c`](src/level.c).
+
+#### What each player will finish on, shown live
+
+**One small network gives honest chances of every final count for any steady player, from strong to very weak, once it knows roughly how many Tetrises they usually make. Three games are nearly enough to know that, and ten are plenty. It's wrong for a player who is careful in some games and careless in others.** Andrew's idea, for the 100-piece game with a known last I. Rules and measures were [fixed beforehand](PLAN.md).
+
+**Which setting predicts weaker players.** Four forecasts, each with one or two settings chosen from the player's final counts in 4,000 games, then scored on 8,000 others. The gap is how far a forecast is from what happened, in percentage points, in the worst stretch of the game. Sharpness is how far it gets from the player's usual counts (0) to a forecast fitted to that player alone (100).
+
+| Player | Average | Luck: gap, sharpness | Slips | Slips and luck | **Level** | Fitted to the player alone |
+|---|---:|---:|---:|---:|---:|---:|
+| 13,342 weights | 5.84 | 1.8, 97 | 2.7, 95 | 1.8, 97 | **2.1, 97** | 0.8 |
+| 1,003 weights | 4.91 | 5.8, 77 | 3.6, 82 | 4.8, 76 | **2.6, 94** | 1.4 |
+| 13,342 weights, slips 5% | 2.71 | 3.0, 87 | 3.2, 98 | 3.5, 98 | **1.9, 101** | 4.3 |
+| strong, 10% land anywhere | 1.76 | 4.1, 81 | 1.4, 104 | 1.7, 104 | **1.4, 103** | 3.9 |
+| strong, slips 10% | 1.52 | 3.6, 74 | 1.6, 104 | 1.6, 105 | **1.3, 104** | 4.0 |
+| 1,003 weights, slips 10% | 0.88 | 4.4, 41 | 1.7, 97 | 2.0, 99 | **2.2, 100** | 2.3 |
+| 1,003 weights, slips 20% | 0.18 | 5.3, 9 | 2.7, 101 | 2.5, 103 | **3.6, 105** | 11.5 |
+| 13,342 weights, slips 30% | 0.05 | 3.3, -2 | 0.8, 107 | 0.9, 106 | **1.8, 104** | 0.1 |
+| strong, slips 2% or 30% by the game | 2.62 | 15.5, 43 | 11.3, 69 | 12.7, 61 | **12.4, 68** | 13.6 |
+
+- **The level wins, though not by the letter of the rule.** I had asked for under 3 points everywhere for every player. None manages it: all fail on the player who changes from game to game. The level misses once more, by 3.6 for the player making 0.18, in the last five pieces, where only 26 events are left to judge. Among the steady players the other three miss at least twice each.
+- **Bad luck is a poor stand-in for weak play.** It's as good as anything for a strong player and useless for a weak one, who also gets into boards that a strong one never sees.
+- **One forecast for everyone beats one fitted to the player for weak players,** probably because it learned from 5.3 million boards of three networks, and theirs from 720,000 of one player.
+
+**From few games.** The same forecast with its level guessed from the first games, 400 times a player:
+
+| Games known | Level off by | Worst gap, steady players | The same, spread over likely levels |
+|---:|---:|---:|---:|
+| 1 | 1.2 to 1.5 | 11.5 | 14.5 |
+| 3 | 0.5 to 1.0 | 4.1 | 5.4 |
+| 10 | 0.2 to 0.6 | 2.3 | 2.3 |
+| 30 | 0.1 to 0.4 | 2.2 | 2.3 |
+
+- **Before ten games, spread the forecast over the likely levels** for anyone who makes a Tetris in most games. After one game that saves .01 to .19 of log loss, and after three up to .05. The two weakest players do better without, as one game with no Tetrises already describes them. By ten games it makes no difference.
+- **Games that were quit must count as unfinished,** spread over how they could have ended. For a player at 1.52 that gives 1.45 to 1.58 from 30 games. Left out, they give 2.9 to 3.7, since the bad games are the ones quit. Counted as they stood, 0.9 to 1.3.
+
+[Every player and forecast](results/luck/forecast-players.csv), [few games](results/luck/forecast-few-games.csv). [`src/level.c`](src/level.c), [`tools/levelgames.sh`](tools/levelgames.sh), [`tools/level.py`](tools/level.py), [`tools/levelfew.py`](tools/levelfew.py).
+
+#### When to start again
+
+**A player after n or more Tetrises, who may quit and start again, should do so when the chance of making it falls below about 0.8 x the starting chance x pieces left / 100, or 0.6 x for the rarest goals. That's within 3% of the best rule for goals up to 6, and a hit takes a quarter to a half fewer pieces than playing every game out.** The measure is Andrew's: pieces played for each hit, every piece counted. The strong network slipping on 10% of moves, 1.52 Tetrises a game, with a forecast of its own:
+
+| Goal | Games that make it | Never quit | Quit under start x left / 100 | x the best multiple | Best rule | Games it quits |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 or more | 66% | 57.2 | 45.7 | 42.3 (.83) | **41.1 ± .2** | 63% |
+| 2 or more | 41% | 132 | 101 | 96.2 (.78) | **95.2 ± .6** | 75% |
+| 3 or more | 24% | 263 | 190 | 182 (.78) | **181 ± 2** | 82% |
+| 4 or more | 13% | 525 | 350 | 330 (.78) | **332 ± 4** | 87% |
+| 5 or more | 6.0% | 1,180 | 698 | 672 (.66) | **663 ± 13** | 92% |
+| 6 or more | 2.3% | 3,120 | 1,580 | 1,540 (.56) | **1,530 ± 50** | 94% |
+| 7 or more | 0.6% | 11,700 | 5,110 | 5,100 (1.03) | **4,810 ± 290** | 97% |
+
+Eight or more came up in 0.09% of games, too few to say.
+
+- **The best rule prices each piece.** Going on is worth the chance of a hit less r for every piece still played, and r is set so that a fresh start is worth nothing. It comes out at 3 to 4 times the starting chance / 100 for goals up to 6, as most games are quit early.
+- **The rule of thumb quits a little too early.** Its multiple of 1 costs 3 to 11% more than the best rule.
+- **It's patient at first and then strict.** For 3 or more, with 70 left it goes on above 34% of the starting chance, with 50 left above 25%, with 20 left above 10%.
+- **Knowing how high the stack is adds 1% at most.** The chance already says it.
+
+Rules were found on half of the games and scored on the other half. [Every rule](results/luck/newgame.csv), [the cut-off at every piece](results/luck/newgame-cutoffs.csv). [`tools/newgame.py`](tools/newgame.py) takes any player's chances and goal.
 
 ### A fixed test set judged by playing on, closed
 

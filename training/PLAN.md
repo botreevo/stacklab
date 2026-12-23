@@ -430,6 +430,14 @@ The yardstick is a forecast fitted to that player's own games. Test players, non
 **3. When to suggest a new game.** One player, the strong network slipping 10%, with a forecast of its own. For a target of n or more, r is the best rate of hits per piece played, and the best rule goes on only while the chance is above r times the pieces still expected under that rule. It's found by going backwards over many saved games, then checked on others, against: never quitting; quitting when chance / starting chance < pieces left / 100; and quitting when the chance < r' x pieces left, with the best r'. A hit ends the game. Targets: reached about 1 game in 100, 1 in 7 and 1 in 2. The measure is hits per 1,000 pieces, as a share of the best rule's.
 
 
+**4. Players who vary from game to game (fixed 23 December, 08:50 UTC, before any of it was fitted or scored).** Every forecast so far is wrong by up to 14 points for a player who slips on 2% of moves in half its games and 30% in the others. One level can't describe it, and nothing in the forecast notices how the game in hand is going. Two additions, tried apart and together:
+- *a spread beside the average:* a game's level is drawn from a beta distribution over 0 to 7 Tetrises, with the player's average and a spread. Both are learned from the player's final counts, half the chance beforehand being on no spread at all. The coordinator's idea.
+- *the game in hand:* a second small network, fitted on games of three networks slipping 0 to 50%, says how likely this board, with these pieces left and Tetrises made, is at each level. Its answer reweights the levels before the forecast is averaged over them.
+
+Test players: the nine of part 1, and three more that vary: 13,342 weights or 1,003 slipping 10%, a coin toss a game; 1,003 weights or 13,342 slipping 5%, the same; and the strong network slipping 10% in three games of four and not at all in the fourth. Each history is 10, 30, 100 or 1,000 games drawn from 4,000, 60 histories a player. The measures are those of part 1: the gap by stretch, and log loss added over the best of these forecasts with 1,000 games.
+
+It goes in the browser package if, with 30 games known, it brings the worst gap for every varying player under 5 points without making any steady player's worst gap more than half a point worse than now. If only one addition is needed, only that one goes in.
+
 ## Does aiming to win still gain with the newest best player's search? (fixed 23 December, before any game)
 
 [Aiming to win gained 2 to 3 points of win share](RESULTS.md#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) with the older pruner and search table. The newest best player at 340 pieces is the same network with a pruner and table fitted to it, at price .0002. Does the gain survive that better search?
@@ -466,4 +474,11 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **Is it the deal or the player?** The second network and the ordinary 100-piece player play the same test deals. If a deal is kind only to one of them, it isn't the deal.
 - **Honest** means: in twenty equal groups by predicted chance, at least 18 have a real share within two standard errors of the prediction, and none is off by more than four.
 - **For Andrew:** the chance by number of I pieces, and which other counts help or hurt.
+
+**Changed at 08:45 UTC on 23 December, before any game was played for this.** The players for n or more aren't finished, so ten starts with the existing [perfect-ten player](RESULTS.md#playing-for-a-perfect-ten), and the new network is swapped in if it's clearly better.
+
+- **Player for ten:** `models/hundred/ten-18000-avg1000.bin` without search, on the seeds above.
+- **How the last three pieces are treated:** the input is the first 97 pieces. The last is a known I. The two before it are drawn by the kinder ending, which depends on the player's board, so nobody could read them off the deal. The answer is averaged over them: with three to come a board's chance of ten is worked out exactly by looking at every ending, and the kinder ending multiplies it by 12.25. So each deal gets one exact number between 0 and 1 for this player, and 0 if the ten was lost earlier. That number is learned and is also the result in every test. It has the same mean as counting tens, with less noise. The errors come from how it varies between deals.
+- **With search:** the same player with search plays the deals in each tenth of predicted chance, as many of each as time allows, chosen before it plays. The kind deals should still be the kind ones, by the same rank order and about the same ratio between tenths.
+- **8 or more, and every n below ten,** waits for the new network, and is scored by real results.
 

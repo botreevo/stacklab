@@ -429,13 +429,15 @@ The yardstick is a forecast fitted to that player's own games. Test players, non
 **3. When to suggest a new game.** One player, the strong network slipping 10%, with a forecast of its own. For a target of n or more, r is the best rate of hits per piece played, and the best rule goes on only while the chance is above r times the pieces still expected under that rule. It's found by going backwards over many saved games, then checked on others, against: never quitting; quitting when chance / starting chance < pieces left / 100; and quitting when the chance < r' x pieces left, with the best r'. A hit ends the game. Targets: reached about 1 game in 100, 1 in 7 and 1 in 2. The measure is hits per 1,000 pieces, as a share of the best rule's.
 
 
-**4. Players who vary from game to game (fixed 23 December, 08:50 UTC, before any of it was fitted or scored).** Every forecast so far is wrong by up to 14 points for a player who slips on 2% of moves in half its games and 30% in the others. One level can't describe it, and nothing in the forecast notices how the game in hand is going. Two additions, tried apart and together:
+**4. Players who vary from game to game (fixed 23 December, 08:46 UTC, before any of it was fitted or scored).** Every forecast so far is wrong by up to 14 points for a player who slips on 2% of moves in half its games and 30% in the others. One level can't describe it, and nothing in the forecast notices how the game in hand is going. Two additions, tried apart and together:
 - *a spread beside the average:* a game's level is drawn from a beta distribution over 0 to 7 Tetrises, with the player's average and a spread. Both are learned from the player's final counts, half the chance beforehand being on no spread at all. The coordinator's idea.
 - *the game in hand:* a second small network, fitted on games of three networks slipping 0 to 50%, says how likely this board, with these pieces left and Tetrises made, is at each level. Its answer reweights the levels before the forecast is averaged over them.
 
 Test players: the nine of part 1, and three more that vary: 13,342 weights or 1,003 slipping 10%, a coin toss a game; 1,003 weights or 13,342 slipping 5%, the same; and the strong network slipping 10% in three games of four and not at all in the fourth. Each history is 10, 30, 100 or 1,000 games drawn from 4,000, 60 histories a player. The measures are those of part 1: the gap by stretch, and log loss added over the best of these forecasts with 1,000 games.
 
 It goes in the browser package if, with 30 games known, it brings the worst gap for every varying player under 5 points without making any steady player's worst gap more than half a point worse than now. If only one addition is needed, only that one goes in.
+
+*After the first scoring (09:10 UTC).* Both are needed, and together they bring every varying player under 3 points at 30 games. But three steady players, those making under one Tetris a game, get 0.6 to 0.7 points worse there, not 0.5. So the chance beforehand of no spread goes from 50% to 80%, and it's scored once more by the same rule, on fresh games of every player and fresh histories. If it misses again it stays out.
 
 ## Does aiming to win still gain with the newest best player's search? (fixed 23 December, before any game)
 

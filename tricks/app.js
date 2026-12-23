@@ -42,7 +42,7 @@ let practice=false,trail=null,ghosts=[],news=''; // practice: these pieces have 
 let spent=0,since=null,times=[]; // times: when each trick came, in ms on the clock. the clock runs from the first piece placed, while the page can be seen
 const elapsed=()=>spent+(since===null?0:performance.now()-since);
 const run=()=>{if(since===null&&game.placed&&!game.over&&!document.hidden&&$('stats').hidden)since=performance.now()},rest=()=>{spent=elapsed();since=null};
-const save=()=>{if(!demo)write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,...settings.luck&&{pieces:Trail.pack(game).pieces}}})};
+const save=()=>{if(!demo)write({game:game.over?null:{seed:game.seed,variant,moves:game.moves,times,spent:elapsed(),practice,pieces:Trail.pack(game).pieces}})};
 const newSeed=()=>{for(;;){const seed=crypto.getRandomValues(new Uint32Array(1))[0]%1e6;if(demo||!playedBefore(seed,variant).length)return seed}};
 function rehearse(seed,known){const games=demo?[]:playedBefore(seed,variant);practice=!!known||games.length>0;trail=practice?Trail.build(games):null}
 function begin(seed,known){rehearse(seed,known);game=demo?Demos[demo](...demo==='finish'?[seed,settings]:[settings]):Rules.start(seed,settings);spent=0;since=null;times=[];flash=null;$('end').hidden=true;ready()}
@@ -52,17 +52,25 @@ function ready(){lock=foreseen=-1;ps=game.over?[]:Rules.placements(game.board,ga
 // A game left part way through is played again from its moves. Null if they no longer fit, as when the dealing has changed since.
 function replay(s,settings){
  const g=Rules.start(s.seed,settings);
- const known=s.pieces&&Trail.types(s.pieces);let n=0; // all but the one in hand
+ const known=settings.luck&&s.pieces&&Trail.types(s.pieces);let n=0; // all but the one in hand
  for(const[turn,row,col]of s.moves){if(g.over||!Rules.placements(g.board,g.piece).some(m=>m.turn===turn&&m.row===row&&m.col===col))return null;n++;Rules.place(g,{turn,row,col},known&&n<s.moves.length?known[n]:undefined)}
- return g.over?null:g}
+ return g.over||s.pieces&&!s.pieces.startsWith(Trail.pack(g).pieces.slice(0,g.placed))?null:g}
+// A game left behind by opening this page: given up, like one ended with New game.
+function leave(s,g,there){
+ if(g.placed){const ts=s.times||Array(g.tricks).fill(s.spent),{mine,up,same}=settle(g,s.variant,{tricks:g.tricks,times:ts,ms:s.spent||0},s.practice,true),names=there.pieces===100;
+   write({game:null});news=up?`${names?'Level up':'New best'} from the game you left${withLuck(there.luck)}: ${standing(mine,names)}`:same?`The game you left${withLuck(there.luck)} counted: ${standing(mine,names)}`:''}}
+// One that can't be played on is still a game that was given up. What it had come to is worked out from the pieces it was saved with, or, for one
+// saved before they were, from the times of its tricks.
+function salvage(s,settings){
+ const g={seed:s.seed,settings,moves:s.moves,placed:s.moves.length,tricks:(s.times||[]).length,pieces:s.pieces?Trail.types(s.pieces):[],board:[],topped:false};
+ if(g.pieces.length>=g.placed){g.board=new Uint8Array(200);g.tricks=0;s.moves.forEach(([turn,row,col],n)=>{const r=Rules.after(g.board,g.pieces[n],{turn,row,col});g.board=r.board;g.tricks+=r.full.length===4})}
+ return g}
 function resume(s){
- if(!s)return false;const there=settingsOf(s.variant);if(there.luck&&!Luck.ready)return false;const g=replay(s,there);if(!g)return false;
+ if(!s)return false;const there=settingsOf(s.variant);const g=there.luck&&!Luck.ready?null:replay(s,there);
+ if(!g){leave(s,salvage(s,there),there);return false}
  // An address that says nothing about luck carries on whatever game there is.
  if(!query.has('luck')&&variantOf({...there,luck:0})===variantOf({...settings,luck:0})&&!(query.has('seed')&&s.seed!==linked()))adopt(there.luck);
- if(s.variant!==variant||query.has('seed')&&s.seed!==linked()){
-  if(g.placed){const ts=s.times||Array(g.tricks).fill(s.spent),{mine,up,same}=settle(g,s.variant,{tricks:g.tricks,times:ts,ms:s.spent},s.practice,true),names=there.pieces===100;
-   write({game:null});news=up?`${names?'Level up':'New best'} from the game you left${withLuck(there.luck)}: ${standing(mine,names)}`:same?`The game you left${withLuck(there.luck)} counted: ${standing(mine,names)}`:''}
-  return false}
+ if(s.variant!==variant||query.has('seed')&&s.seed!==linked()){leave(s,g,there);return false}
  begin(s.seed,s.practice);game=g;spent=s.spent;times=s.times||Array(game.tricks).fill(spent);ready();run();return true}
 const linked=()=>{const n=parseInt(query.get('seed'),10);return Number.isFinite(n)?n>>>0:newSeed()};
 // ---------------------------------------------------------------- luck

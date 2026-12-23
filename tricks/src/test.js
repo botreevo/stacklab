@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
 let standIn=false; // whether luck is worked out by src/luck-stand-in.js
@@ -155,6 +155,25 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
    // Two pages with the same game half played: it counts once.
    const d=await open(phone,'?seed=1921');await plain(d,()=>game.placed>=50);const e=await d.context().newPage();await e.goto(root+'tricks/?seed=1921');assert.equal(await e.evaluate(()=>game.placed),50);
    await plain(d,()=>false);await plain(e,()=>false);assert.deepEqual(await best(d),[10,1]);assert.deepEqual([...p.errors,...q.errors,...c.errors,...d.errors],[])},
+  // Every game with a piece placed is kept, however it ends. Those given up are marked, with what they had come to, and practice is marked too.
+  record:async()=>{
+   const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true},p=await open(phone,'?seed=347'),log=()=>p.evaluate(()=>kept().map(e=>({seed:e.seed,tricks:e.tricks,placed:e.placed,left:e.left,gone:!!e.abandoned,practice:!!e.practice,moves:e.moves.length/2,cells:e.board&&[...e.board].filter(c=>c==='1').length})));
+   const put=k=>p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k),plain=async until=>{while(!await p.evaluate(()=>game.over)&&!await p.evaluate(until))await put((await choose(p)).k)},quit=async()=>{await p.tap('#restart');await p.tap('#restart')},saved=()=>p.evaluate(()=>read().game);
+   // Nothing placed is no game. One piece and no tricks is.
+   await p.tap('#restart');assert.deepEqual(await log(),[]);await plain(()=>game.placed>=1);let seed=await p.evaluate(()=>game.seed);await quit();
+   const gone=(seed,placed,tricks,practice=false)=>({seed,tricks,placed,left:100-placed,gone:true,practice,moves:placed,cells:4*placed-40*tricks});assert.deepEqual(await log(),[gone(seed,1,0)]);assert.equal(await p.evaluate(()=>read().best[variant]),undefined,'and no level');
+   // Left and come back to: still the same game, kept once it is given up.
+   await plain(()=>game.placed>=7);seed=await p.evaluate(()=>game.seed);await p.goto('about:blank');await p.goto(root+'tricks/');assert.equal(await p.evaluate(()=>game.seed+' '+game.placed),seed+' 7');assert.equal((await log()).length,1);await quit();assert.equal((await log()).at(-1).seed,seed);assert((await log()).at(-1).gone);
+   // Left for other pieces, with tricks made.
+   await p.goto(root+'tricks/?seed=1921');await plain(()=>game.tricks>=2);const at=await p.evaluate(()=>game.placed);await p.goto(root+'tricks/?seed=8');assert.deepEqual((await log()).at(-1),gone(1921,at,2));
+   // One that can't be gone on with, as when the dealing has changed since: with the pieces it was saved with, and from before they were saved.
+   for(const old of[false,true]){await p.goto(root+'tricks/?seed='+(old?347:1003));await plain(()=>game.tricks>=1);const placed=await p.evaluate(()=>game.placed),n=(await log()).length,cells=await p.evaluate(()=>game.board.filter(v=>v).length);
+    const text=await p.evaluate(old=>{save();const s=read().game;s.seed+=5000;if(old)delete s.pieces;return JSON.stringify({...read(),game:s})},old);await p.goto('about:blank');await p.goto(root+'icon.svg');await p.evaluate(t=>localStorage.setItem('tricks',t),text);await p.goto(root+'tricks/');
+    const e=(await log()).at(-1);assert.equal((await log()).length,n+1);assert.deepEqual([e.seed,e.placed,e.tricks,e.gone,e.moves],[(old?347:1003)+5000,placed,1,true,placed]);if(!old)assert.equal(e.cells,cells);assert.equal(await p.evaluate(()=>game.placed),0)}
+   // Practice, given up and finished.
+   await p.goto(root+'tricks/?seed=1921');await plain(()=>game.placed>=5);await quit();assert.deepEqual((await log()).at(-1),gone(1921,5,0,true));
+   await p.goto(root+'tricks/?seed=1921');await plain(()=>false);let e=(await log()).at(-1);assert(e.practice&&!e.gone&&e.placed===100);
+   await p.goto(root+'tricks/?seed=380');await plain(()=>false);e=(await log()).at(-1);assert(!e.practice&&!e.gone&&e.seed===380);assert.equal(new Set((await log()).filter(e=>!e.practice).map(e=>e.seed)).size,(await log()).filter(e=>!e.practice).length,'none twice');assert.deepEqual(p.errors,[])},
   count:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true,deviceScaleFactor:2},p=await open(phone,'?seed=347'),line=async p=>{await near(p);return p.textContent('#say')},sum=a=>a.reduce((x,y)=>x+y,0);
    const put=(p,k)=>p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k),plain=async(p,n)=>{while(!await p.evaluate(()=>game.over)&&await p.evaluate(()=>game.placed)<n)await put(p,(await choose(p)).k)},tallies=p=>p.evaluate(()=>tally());

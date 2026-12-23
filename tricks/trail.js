@@ -13,7 +13,7 @@ const Trail=(()=>{
  // From kept games with the same pieces: for each place, every placement made from there, and the most tricks still made after one.
  function build(games){
   const trail=new Map();
-  for(const e of games){let board=new Uint8Array(200),made=0;
+  for(const e of games){if(e.pieces.length<e.placed)continue;let board=new Uint8Array(200),made=0;
    unpack(e.moves).forEach((m,n)=>{const piece=LETTERS.indexOf(e.pieces[n]),at=place(n,piece,board),r=Rules.after(board,piece,m),k=[m.turn,m.row,m.col].join();
     if(!trail.has(at))trail.set(at,new Map());const ways=trail.get(at),more=e.tricks-made;ways.set(k,{...m,more:Math.max(more,ways.has(k)?ways.get(k).more:0)});
     board=r.board;made+=r.full.length===4})}

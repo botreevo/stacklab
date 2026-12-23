@@ -550,7 +550,7 @@ Sixteen greedy players that live 170,000 to 14 million pieces, six of them small
 | a height | 2.47 billion | 1.53–3.98 | 24% | 60M |
 | a height, 60 further rounds | 1.04 billion | 0.64–1.67 | 24% | 113M |
 
-The three by risk agree. The first height set came out about 2 standard errors higher, so a second of fixed size was played, and it came out 1.6 lower. Averaged over all 100 rounds, height gives 1.35 billion, ±19%, within one standard error of 1.53. The two sets differ from each other by 2.2 standard errors. Deaths by height come in clumps: 3 of the last 60 rounds hold 65 of their 162 deaths, because a few boards at row 15 lead to most of them. So even 173 million pieces leave height far looser than 14 million by risk, and its intervals are rough. The errors are luck of the play only, and the method is checked against direct play only up to lives of 14 million pieces.
+The three by risk agree. The first height set came out about 2 standard errors higher, so a second of fixed size was played, and it came out 1.6 lower. Averaged over all 100 rounds, height gives 1.35 billion, ±19%, within one standard error of 1.53. The two sets differ from each other by 2.2 standard errors. Deaths by height come in clumps: 3 of the last 60 rounds hold 65 of their 162 deaths, because a few boards at row 15 lead to most of them. So even 173 million pieces leave height far looser than 14 million by risk, and its intervals are rough. The errors are luck of the play only, and the method is checked against direct play only up to lives of about 50 million pieces, [roughly](results/regions/rc-3900-direct.csv) above 14 million.
 
 Four more, from 9–11 million pieces each, before any direct play of them was seen ([estimates](results/regions/longer-lives.csv)):
 
@@ -558,12 +558,12 @@ Four more, from 9–11 million pieces each, before any direct play of them was s
 |---|---:|---:|---:|---:|
 | `rc-short-2000` | 12.6M | 11.4–14.0M | 20.0M (8.6–61.6M) | 7.9, 5 |
 | `rc-short-2800` | 18.1M | 16.9–19.3M | 25.0M (9.8–91.8M) | 5.5, 4 |
-| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M | running | |
-| `rc-3900-2` | 55M | 49–62M | running | |
+| `rc-3900-1` (`survive-rc-1`) | 71M | 65–78M | 52.6M (33.7–87.4M) | 14.0, 19 |
+| `rc-3900-2` | 55M | 49–62M | 41.7M (28.0–65.0M) | 18.2, 24 |
 
 The short pair's [direct play](results/survival-rc-short.csv), 100 million pieces each, came after the estimates: 9 deaths where 13.4 were expected (p = 0.14). That agrees, but so few deaths would also allow lives twice as long.
 
-The two rc-3900 players aren't blind: earlier `raredeaths.py` estimates, 58 and 64 million, had been seen.
+**The rc-3900 pair died a little more often than estimated, but not clearly:** 43 deaths in [a billion direct pieces each](results/regions/rc-3900-direct.csv) where 32.2 were expected (p = 0.08, two-sided). Both direct intervals hold their estimate. Taken at face value the estimates are about a third too long for these two. Over all four players it's 52 deaths against 45.6, well within luck (p = 0.4). So the method holds to within about 30% up to lives of some 50 million pieces, and this play can't say more. These two weren't blind: earlier `raredeaths.py` estimates, 58 and 64 million, had been seen.
 
 Programs: [`regions.c`](src/regions.c), [`regions.py`](tools/regions.py), [`regions_check.py`](tools/regions_check.py).
 
@@ -1257,7 +1257,9 @@ Rows and columns, 24/36/24/96, with the same steps as the 51,898: a survivor, th
 | [Dial network](#higher-prices-on-dying-with-and-without-search), 51,898, seeds 1 / 2 | 1.2 / 1.2M | 30 / 29M | 40.4 / 41.2% |
 | 51,898, 7,800 updates at 1.5M, seeds 1 / 2 | 4.4 / 3.5M | 161 / 134M | 27.3 / 26.4% |
 
-Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match. Direct play of seed 2 is running.
+Near a 40% rate that is about 2.7 times the dial network, on other replays. The dial covers many rates with one network, so it isn't an even match.
+
+**Direct play agrees: 6 deaths in 500M pieces, where the estimate for seed 2 predicted 6.2.** That is 3.42M Tetrises per life (1.57–9.32M) at a 41.0% Tetris rate and 50.6% of max, against an estimated 3.31M. The number of pieces was fixed beforehand. Six deaths can't rule out an estimate that is wrong by a factor of two. 87 µs a move with search. [Data](results/tetris-larger-direct.csv), [each stream](results/tetris-larger-direct-streams.csv).
 
 #### A Tetris-rate dial at 115,670 weights
 

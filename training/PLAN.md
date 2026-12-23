@@ -193,6 +193,7 @@ Averaging four networks makes [22.60 Tetrises without search](RESULTS.md#looking
 - **Races:** both seeds, whatever the test says, 4,096 each on blocks 0–15 against Tetris-only 1's races above, with the record's search. Each is raced at the price that gives it Tetris-only 1's network evaluations a move, within 3%, set on block 60 without looking at scores (changed at 06:25 UTC from clock times, at the coordinator's request). The fit is also scored on the validation races at two and three times the labels, with the steps in proportion, to stop early if it flattens. Luck out by taught seed 1, plain beside it.
 - **Main result:** the mean of the two seeds' leads. It's worth a second round, labels from the new network's own play, if that is more than the 0.09 of the first fit. The better seed isn't picked for a record on these races alone.
 - **Expected, written at 07:05 UTC before any of these fits:** a lead of +0.06 to +0.13 Tetrises.
+- **Fixed at 08:54 UTC, before the races:** the error variance falls by 16.0 ± 1.9% and 16.6 ± 2.0% on 3,418 fresh test positions. Both networks (`models/playouts/tetris-only-1-searchfit-440k-{1,2}.bin`) race at price .00026: 947 and 949 network evaluations a move against 961 for Tetris-only 1 at .0002, over 128 races on block 60.
 
 ## Would a second round of playout labels gain again? (fixed 23 December, 07:00 UTC, before any of its labels)
 
@@ -271,6 +272,7 @@ Paid for Tetrises only after 1,000 updates on line scores, the [simple recipe](R
 - **Runs:** seeds 2469936583, 2501002904 and 1275129357 from random weights to 27,800 updates, constant rate .0005, `-DTETRIS_ONLY=1 -DNESFIRST=1000 -DAVERAGE=1000`, steered to a right well at 2,400 (`STEER=2400`). Their twins paid for NES score are `models/onephase-SEED-27800-avg1000.bin`, all with a right well of their own. The fourth pair is seed 642556484, both sides carried on to 27,800 from the steered 8,200-update states of the recipe's own test. The network scored is the 1,000-update average at 27,800, whatever the curves show.
 - **Races:** 340 pieces, blocks 0–7, 2,048 races a network, once, the same pieces for all. Up to three pieces ahead, `run1-three-ahead.txt`, pruner `five-642556484-8200-medium.net` at `PRUNE=99,.8`. Each network chooses landings by what it was paid for: the twins by NES score at price .001, the new ones by Tetrises only (`TETRIS_ONLY=1`).
 - **Equal time.** The new networks' price is set by timing on block 60, both sides alternating on one quiet core, within 5% of the twins' time a move. One price for all four. No score of a timing race is looked at before the price is fixed.
+- **Price, fixed at 08:49 UTC on 23 December from [timing](results/tetris-full/timing.csv) alone, before any of the new networks' races with search:** .00088, at 1.02 ± 0.04 of the twins' time a move, over 40 rounds. At .001 it was 0.925 ± 0.025, over 24.
 - **Main measure:** Tetrises a race, new less twin, with the luck out and `models/taught/five-pair-1-24000-avg3000.bin` as the judge. The error is the spread between the four pairs. The plain difference, NES score, Tetris rate and topping out are given beside it.
 - **Better** means at least +0.10 averaged over the four pairs, with at least three of the four ahead. Anything else is "not shown to be better". All four pairs count, whatever happens in training, unless a run locks up with every board full, which is reported as a failure of the recipe.
 - **How far from the best:** the same new networks against taught seed 1 at price .00115 on the same races. This describes the gap and decides nothing.
@@ -387,6 +389,8 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **The pass mark is set after Turbo3's network is raced, and before any bulk label.** 15% stands if that race shows a gain. If it shows nothing clear, nothing is labelled until the coordinator decides, because the measure is in doubt.
 - **The mark is 15%, set at 06:21 UTC before any bulk label.** Turbo3's network, with a 10% cut, leads by 0.090 ± 0.018 Tetrises with search, luck out, so the measure does turn into Tetrises. The fall must also be more than two standard errors above 0, and the changed choices mustn't lose.
 - **If it passes,** two fits with other seeds are raced with search against the network itself, luck out.
+- **Chosen at 09:01 UTC, before the test:** sixteen fits were judged on `v.txt`. The one to test is `d4`: 100,000 steps of 6 positions at rate .0002, `LEAF=1 GAP=5 HOLD=.03`, on the 194,333 positions of Turbo3's first set and chunks 12001–12100 and 15001–15100. Its error variance falls by 17.7 ± 1.9% there. Three others with nearly the same settings give 15.1 to 17.6%.
+- **The races, fixed at the same time:** the same fit with seeds 2 and 3, 4,096 races each on blocks 0–15, set up as [Turbo3's four-times fits](#can-the-network-learn-what-happens-3-to-30-pieces-later-fixed-23-december-0430-utc-before-any-label): the record's search with Tetris-only 1's own pruner and table, against its stored races, each at the price that gives it Tetris-only 1's network evaluations a move within 3%, set on block 60 without looking at scores. Judged by taught seed 1, plain beside it. The result is the mean of the two leads, and it counts if that is more than two standard errors above 0.
 
 ## The longer-trained dials at 1,000 pieces (fixed 23 December, 06:19 UTC, before any scored race)
 
@@ -475,4 +479,11 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **Is it the deal or the player?** The second network and the ordinary 100-piece player play the same test deals. If a deal is kind only to one of them, it isn't the deal.
 - **Honest** means: in twenty equal groups by predicted chance, at least 18 have a real share within two standard errors of the prediction, and none is off by more than four.
 - **For Andrew:** the chance by number of I pieces, and which other counts help or hurt.
+
+**Changed at 08:45 UTC on 23 December, before any game was played for this.** The players for n or more aren't finished, so ten starts with the existing [perfect-ten player](RESULTS.md#playing-for-a-perfect-ten), and the new network is swapped in if it's clearly better.
+
+- **Player for ten:** `models/hundred/ten-18000-avg1000.bin` without search, on the seeds above.
+- **How the last three pieces are treated:** the input is the first 97 pieces. The last is a known I. The two before it are drawn by the kinder ending, which depends on the player's board, so nobody could read them off the deal. The answer is averaged over them: with three to come a board's chance of ten is worked out exactly by looking at every ending, and the kinder ending multiplies it by 12.25. So each deal gets one exact number between 0 and 1 for this player, and 0 if the ten was lost earlier. That number is learned and is also the result in every test. It has the same mean as counting tens, with less noise. The errors come from how it varies between deals.
+- **With search:** the same player with search plays the deals in each tenth of predicted chance, as many of each as time allows, chosen before it plays. The kind deals should still be the kind ones, by the same rank order and about the same ratio between tenths.
+- **8 or more, and every n below ten,** waits for the new network, and is scored by real results.
 

@@ -16,9 +16,11 @@
      R(board) = DISCOUNT * mean over q of min over landings of R(landing),   R(dead) = 1
    Good players hardly ever meet danger, so play is broken up by spells of SPOIL random landings at most. */
 #include <unistd.h>
+#pragma push_macro("main") // a program that includes this one may have renamed it
+#undef main
 #define main unused_main
 #include "zen.c"
-#undef main
+#pragma pop_macro("main")
 #ifndef DISCOUNT
 #define DISCOUNT .99
 #endif

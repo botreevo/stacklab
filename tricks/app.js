@@ -85,13 +85,29 @@ $('less').onclick=()=>change(-.5);$('more').onclick=()=>change(.5);$('luckBox').
 // The odds after a placement are worked out by a worker while it is being aimed at. If they aren't there when it is made, or there is no
 // worker, they are worked out then: the same code gives the same odds.
 const known=new Map(),keyOf=(s,luck)=>luck+'/'+s.left+'/'+s.tricks+'/'+s.board.map(v=>v?1:0).join('');let worker=null,busy=false,next=null,late=0;
-if(Luck.ready&&!demo)try{worker=new Worker('luck-worker.js');worker.onmessage=e=>{busy=false;known.set(e.data.key,e.data.odds);ask()};worker.onerror=()=>{worker=null}}catch{}
-function ask(){if(!worker||busy||!next)return;busy=true;worker.postMessage(next);next=null}
+if((Luck.ready||Luck.foresees)&&!demo)try{worker=new Worker('luck-worker.js');worker.onmessage=({data})=>{busy=false;if(data.forecast){if(data.key===wondered)tell(data.forecast)}else known.set(data.key,data.odds);ask()};worker.onerror=()=>{worker=null;tell(null)}}catch{}
+function ask(){if(!worker||busy||!next&&!wonder)return;busy=true;if(next){worker.postMessage(next);next=null}else{worker.postMessage(wonder);wonder=null}} // the odds come first: a piece may be waiting for them
 function foresee(k){
  if(!worker||k<0||!Rules.lucky(settings,game.dealt))return;
  const r=Rules.after(game.board,game.piece,ps[k]),state=Rules.stateOf(r.board,settings,game.dealt,game.tricks+(r.full.length===4)),key=keyOf(state,settings.luck);
  if(r.topped||known.has(key)){next=null;return}next={key,state,luck:settings.luck};ask()}
 Rules.useLuck((state,luck)=>{const key=keyOf(state,luck);let odds=known.get(key);if(!odds){late++;odds=Luck.odds(state,luck)}known.clear();return odds});
+// The forecast: from the board, the piece in hand, the pieces left and the tricks so far, and nothing the player can't see. Only ever worked out by
+// the worker, so play never waits for it: the last one stays up until the next is there. Not in practice, where the pieces are known already,
+// nor for other deals than the usual one, which it knows nothing about.
+const foreseeing=!!worker&&Luck.foresees&&variantOf({...settings,luck:0})===variantOf(Rules.DEFAULTS);let wonder=null,wondered='',told=null,past=null; // past: the games before this one
+document.body.classList.toggle('foreseeing',foreseeing);document.body.classList.toggle('readout',query.get('odds')==='on');$('forecast').hidden=!foreseeing;
+const COLUMNS=[...Array(11).keys()].map(n=>{const e=document.createElement('span'),bar=document.createElement('i'),b=document.createElement('b');b.textContent=n;e.append(bar,b);$('chances').append(e);return e});
+function lookAhead(){
+ if(!foreseeing)return;if(practice||game.over){wonder=null;wondered='';tell(null);return}
+ const state={...Rules.stateOf(game.board,settings,game.placed,game.tricks),piece:game.piece},key=[game.seed,game.placed,keyOf(state,settings.luck)].join();
+ if(!game.placed||!past){tell(null);past=Forecast.games(kept(),variantOf(Rules.DEFAULTS))}wondered=key;wonder={key,state,luck:settings.luck,games:past,forecast:true};ask()}
+function tell(chances){
+ told=chances&&Forecast.honest(chances,{board:game.board,left:settings.pieces-game.placed,tricks:game.tricks});$('forecast').classList.toggle('off',!told);if(!told)return;
+ const mine=best(),level=mine?mine.tricks:null,high=Math.max(...told),lines=Forecast.goals(told,level,game.tricks);
+ COLUMNS.forEach((e,n)=>{e.firstChild.style.height=told[n]?`max(2px,${100*told[n]/high}%)`:'0';e.className=level===null?'':n===level?'level':n>level?'above':''});
+ $('goals').replaceChildren(...lines.flatMap(([name,x])=>['dt','dd'].map((t,k)=>{const e=document.createElement(t);e.textContent=k?Forecast.percent(x):name;return e})));
+ $('forecast').setAttribute('aria-label','Forecast. '+(lines.map(([name,x])=>`${name}: ${x===true?'done':Forecast.percent(x)}`).join('. ')||`Most likely: ${many(told.indexOf(high),'trick')}`))}
 // ?odds=on: what the piece in hand was dealt at.
 $('odds').hidden=query.get('odds')!=='on';document.querySelector('.top').hidden=!$('odds').hidden; // it takes the place of the page's header, to keep everything on a phone's screen
 const ODDS=[0,1,2,3,4,5,6].map(p=>{const e=document.createElement('span'),c=document.createElement('canvas'),b=document.createElement('b');c.width=64;c.height=32;e.append(c,b);$('odds').append(e);return e});
@@ -224,7 +240,7 @@ function draw(now){
  $('rotate').setAttribute('aria-pressed',lock>=0);$('hint').hidden=dragged||game.over||game.moves.length>0}
 function show(){
  addUp();
- showOdds();
+ showOdds();lookAhead();
  const left=settings.pieces-game.placed,b=$('piece').getContext('2d');b.clearRect(0,0,64,32);if(!game.over)b.drawImage(BADGES[game.piece],0,0);
  $('tricks').textContent=game.tricks;$('most').textContent='/'+most(settings);$('left').textContent=left;$('longs').textContent=game.longs;
  $('gone').style.width=100*game.placed/settings.pieces+'%';$('track').className='track'+(settings.last?'':' none')+(settings.last&&left<=NEAR&&!game.over?' near':'');

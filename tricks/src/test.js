@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate|best|finish|tail|levels|practice|luck|count|record|forecast]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
 let standIn=false; // whether luck is worked out by src/luck-stand-in.js
@@ -196,6 +196,31 @@ let standIn=false; // whether luck is worked out by src/luck-stand-in.js
    // From games kept before there was a total, the one in hand included.
    const old=await p.evaluate(()=>{const was=tally();localStorage.removeItem('tricks-pieces');return was});await p.reload();assert.deepEqual(await tallies(p),old);
    assert.deepEqual([...p.errors,...small.errors],[])},
+  forecast:async()=>{
+   const at=(width,height)=>({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:2}),own=require('../luck.js').foresees;
+   if(!own){const p=await open(at(390,664));assert(await p.isHidden('#forecast'));assert(!await p.evaluate(()=>document.body.className||foreseeing||worker));standIn=true}
+   const V='{"pieces":100,"last":true,"guarantees":false,"finish":2}',put=(p,k)=>p.evaluate(k=>{lock=ps[k].turn;aim(...centres[k]);drop()},k),plain=async(p,until)=>{while(!await p.evaluate(()=>game.over)&&!await p.evaluate(until))await put(p,(await choose(p)).k)};
+   const ready=p=>p.waitForFunction(()=>told&&!wonder&&!busy),goals=async p=>{await ready(p);return p.evaluate(()=>[...document.querySelectorAll('#goals dt')].map(e=>[e.textContent,e.nextSibling.textContent]))},level=async(p,tricks)=>{await p.evaluate(([V,tricks])=>localStorage.setItem('tricks',JSON.stringify({carried:true,dragged:true,best:{[V]:{tricks,times:Array(tricks).fill(5),ms:9,count:3}}})),[V,tricks]);await p.reload()};
+   const fits=p=>p.evaluate(()=>[...document.querySelectorAll('#forecast *')].every(e=>{const a=e.getBoundingClientRect(),b=document.getElementById('forecast').getBoundingClientRect();return !a.width||a.top>=b.top-1&&a.bottom<=b.bottom+1&&a.right<=b.right+1})&&document.documentElement.scrollWidth<=innerWidth&&document.getElementById('rotate').getBoundingClientRect().bottom<=innerHeight);
+   const p=await open(at(390,664),'?seed=347');
+   // What the worker is told: the board, the piece in hand, the pieces left, the tricks, the luck and the level. No seed and no pieces to come.
+   await p.evaluate(()=>{window.sent=[];const post=worker.postMessage.bind(worker);worker.postMessage=m=>{if(m.forecast)sent.push([Object.keys(m.state).sort().join(),m.state.left,m.state.piece===game.piece]);post(m)}});
+   assert.deepEqual(await goals(p),[],'no level yet');await shot(p,'forecast-new');await plain(p,()=>game.placed>=30);await ready(p);assert(await p.evaluate(()=>sent.every(([k,left,same],n)=>k==='board,left,piece,pieces,tricks'&&left<=100&&same)&&sent.length>20));
+   assert(await p.evaluate(()=>Math.abs(told.reduce((a,b)=>a+b)-1)<1e-9&&told.slice(0,game.tricks).every(x=>!x)));assert(await fits(p));
+   // Against a level: before it, at it and past it.
+   await level(p,2);await p.goto(root+'tricks/?seed=1921');let g=await goals(p);assert.deepEqual(g.map(x=>x[0]),['Match','Level up']);assert(g.every(x=>/^[<>~]?\d+%$/.test(x[1])));await plain(p,()=>game.tricks===1);await ready(p);await p.waitForTimeout(400);assert(await fits(p));await shot(p,'forecast');
+   await plain(p,()=>game.tricks===2);g=await goals(p);assert.deepEqual(g[0],['Match','✓']);assert.equal(g[1][0],'Level up');await plain(p,()=>game.tricks===3);g=await goals(p);assert.deepEqual(g[0],['Level up','✓']);assert.equal(g[1][0],'One more');await p.waitForTimeout(400);assert(await fits(p));await shot(p,'forecast-up');
+   await p.evaluate(()=>{window.gaps=[];let last=performance.now();const f=now=>{gaps.push(now-last);last=now;requestAnimationFrame(f)};requestAnimationFrame(f)});
+   await plain(p,()=>false);await p.tap('#mythOn');assert(await p.evaluate(()=>!told),'nothing once it is over');
+   await p.waitForTimeout(800);await p.tap('#same');await plain(p,()=>game.placed>=9);await p.waitForTimeout(200);assert(await p.evaluate(()=>practice&&!told&&document.getElementById('forecast').classList.contains('off')));await shot(p,'forecast-practice');
+   // The myth: nothing above it.
+   await level(p,10);await p.goto(root+'tricks/?seed=8');assert.deepEqual((await goals(p)).map(x=>x[0]),['Match']);
+   // Other deals have none, and sizes.
+   for(const q of['?finish=off','?pieces=50','?demo=finish']){await p.goto(root+'tricks/'+q);assert(await p.isHidden('#forecast'),q)}
+   for(const[w,h]of[[320,568],[430,820],[360,640]]){const c=await open(at(w,h));await level(c,8);await ready(c);await plain(c,()=>game.placed>=8);await ready(c);await c.waitForTimeout(400);assert(await fits(c),w+'');await shot(c,'forecast-'+w);assert.deepEqual(c.errors,[])}
+   const d=await open({viewport:{width:1280,height:800},colorScheme:'dark'});await level(d,4);await ready(d);await d.waitForTimeout(400);await shot(d,'forecast-desktop');
+   // Without a worker there is none, and the game plays on.
+   const c=await b2(at(390,664));assert(await c.isHidden('#forecast'));await tap(c,await finger(c));assert.deepEqual([...p.errors,...d.errors],[]);standIn=false},
   luck:async()=>{
    const phone={viewport:{width:390,height:664},isMobile:true,hasTouch:true},own=require('../luck.js').ready;
    if(!own){const p=await open(phone,'?luck=1');assert(await p.isHidden('#luckBox'));assert.equal(await p.evaluate(()=>settings.luck),0);standIn=true}

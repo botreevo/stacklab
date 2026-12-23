@@ -35,6 +35,8 @@ Both print a running check of every move and must agree. The arguments are the p
 
 `?luck=1` leans the odds by what the board could use, from -2 to 2 in halves, up to the last three pieces. 0 is the usual game. `tricks/luck.js` turns a board into seven odds, `tricks/luck-worker.js` works them out while a placement is being aimed at, and each setting has its own level. `?odds=on` shows the odds the piece in hand was dealt at.
 
+The forecast (`tricks/forecast.js`) shows the chance of each number of tricks a game may end with, and of matching or raising your level. It uses only what you can see, and stays hidden while `tricks/luck.js` has nothing to give it.
+
 `tricks/levels.js` names each number of tricks; edit the list to rename a level. Names are for 100-piece games only. Your level is the most tricks you have made in one game, with how many times you have made it. A game you give up counts too, for the tricks made so far. Pieces count only the first time they are played in a browser. After that they are practice: the level doesn't change, and `tricks/trail.js` shows everywhere you have placed the piece in hand from the same board before, with the most tricks each way led to when there are several. The page keeps the games in local storage under `tricks-games`, with the pieces and moves of each, and sends them nowhere. Every piece placed is also counted under `tricks-pieces`, by type, for each variant, with practice apart. The page shows them all added up; tap the line under the board for each type.
 
 `node tricks/src/rules-test.js` checks the dealing and the moves, and `node tricks/src/test.js SHOTS_DIR` plays the page with touches and a mouse. The second needs Playwright.

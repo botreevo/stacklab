@@ -16,6 +16,7 @@
 <p class="odds" id="odds" hidden></p>
 <dl class="hud"><div class="now"><dt>Piece</dt><dd><canvas id="piece" width="64" height="32"></canvas></dd></div><div><dt>Tricks</dt><dd><span id="tricks"></span><small id="most"></small></dd></div><div><dt>Left</dt><dd id="left"></dd></div><div><dt>Long</dt><dd id="longs"></dd></div></dl>
 <div class="track" id="track"><i id="gone"></i><b id="wand"></b></div>
+<div class="forecast off" id="forecast" role="img" aria-label="Forecast" hidden><div class="chances" id="chances"></div><dl id="goals"></dl></div>
 <div class="boardwrap" id="wrap"><canvas id="board" width="240" height="384" role="img" aria-label="The board"></canvas>
 <svg id="ghosts" class="aim ghosts" viewBox="0 0 240 384" aria-hidden="true"></svg>
 <svg id="aim" class="aim"><line id="aimLine"/><circle id="aimDot" r="5"/></svg>
@@ -33,6 +34,7 @@
 </main>
 <div class="myth" id="myth" hidden><canvas id="rain"></canvas><div><b>Myth</b><span id="mythText"></span><button id="mythOn" class="primary">Go on</button></div></div>
 <script src="../blocks.js"></script>
+<script src="forecast.js"></script>
 <script src="luck.js"></script>
 <script src="rules.js"></script>
 <script src="trail.js"></script>

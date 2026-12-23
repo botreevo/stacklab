@@ -1,4 +1,4 @@
-// Checks the dealing and the moves. usage: node rules-test.js [deal|moves|myth|drag|finish|ending|tail|luck|trail|lean] [games]. With no part named, all of them.
+// Checks the dealing and the moves. usage: node rules-test.js [deal|moves|myth|drag|finish|ending|tail|luck|trail|lean|forecast] [games]. With no part named, all of them.
 const R=global.Rules=require('../rules.js'),Demos=require('../demos.js'),Aim=require('../aim.js'),assert=require('assert'),part=process.argv[2]||'',games=+process.argv[3]||200000,parts={};
 const S=R.settings('finish=off');assert(Math.abs(R.chance(99,9,0)-.4774)<5e-5,'chance '+R.chance(99,9,0));
 const sequence=(seed,s)=>{const r=R.mulberry32(seed),g={dealt:0,longs:0,ts:0},out=[];while(g.dealt<s.pieces){const p=R.deal(g,s,r);g.dealt++;g.longs+=p===0;g.ts+=p===6;out.push(p)}return out};
@@ -139,4 +139,17 @@ parts.lean=()=>{const own=require('../luck.js'),L=own.ready?own:require('./luck-
  // The last three: no luck, whatever the setting.
  {const s=R.settings('luck=2');for(let seed=0;seed<20;seed++){const b=new Uint8Array(200).fill(1,170,199),a={...R.start(seed,s),board:b,dealt:97,placed:97,tricks:9},c={...a,settings:zero},was=asked;for(const left of[3,2,1]){a.dealt=c.dealt=100-left;for(let k=0;k<20;k++)assert.equal(R.deal(a,s,()=>k/20),R.deal(c,zero,()=>k/20))}assert.equal(asked,was)}}
  console.log('lean ok:',asked,'odds worked out, by',own.ready?'the network':'the stand-in')};
+// The forecast's sums, and that it rules out only what the board does.
+parts.forecast=()=>{const F=require('../forecast.js'),r=R.mulberry32(12),flat=Array(11).fill(1/11),near=(a,b)=>assert(Math.abs(a-b)<1e-9,a+' '+b),S0=R.settings('');
+ const empty=new Uint8Array(200),e=F.honest(flat,{board:empty,left:100,tricks:0});e.forEach(x=>near(x,1/11));
+ const g=(level,tricks,p=flat)=>F.goals(p,level,tricks).map(([n,x])=>n+' '+F.percent(x));
+ assert.deepEqual(g(null,0),[]);assert.deepEqual(g(5,2),['Match ~55%','Level up ~45%']);assert.deepEqual(g(5,5),['Match ✓','Level up ~45%']);assert.deepEqual(g(5,7),['Level up ✓','One more ~25%']);assert.deepEqual(g(5,10),['Level up ✓']);
+ assert.deepEqual(g(10,3),['Match ~10%']);assert.deepEqual(g(9,3),['Match ~20%','Level up ~10%']);assert.deepEqual(g(0,0),['Match ✓','Level up ~90%']);
+ assert.deepEqual([0,1e-9,.049,.05,.5,.951,1].map(F.percent),['0%','<5%','<5%','~5%','~50%','>95%','100%']);
+ {const V='{"pieces":100,"last":true,"guarantees":false,"finish":2',e=(variant,x)=>({variant,tricks:1,placed:50,...x});assert.deepEqual(F.games([e(V+'}'),e(V+'}',{practice:true}),e(V+',"luck":1}',{abandoned:true,tricks:0}),e('{"pieces":50,"last":true,"guarantees":false,"finish":2}')],V+'}'),[{tricks:1,placed:50,given:false,luck:0},{tricks:0,placed:50,given:true,luck:1}])}
+ // However a game goes, what it ends with was never ruled out on the way, and ten is ruled out exactly when lines have been cleared other than by four.
+ let seen=0,ten=0;for(let seed=0;seed<150;seed++){const s=R.start(seed,S0),tops=[],ways=[];let small=false;while(!s.over){const top=F.most({board:s.board,left:100-s.placed,tricks:s.tricks});assert.equal(top>=10,!small);ten+=!small;tops.push(top);ways.push(F.honest(flat,{board:s.board,left:100-s.placed,tricks:s.tricks}));near(ways.at(-1).reduce((a,b)=>a+b),1);
+   const ps=R.placements(s.board,s.piece);let pick=ps[0],low=-99;for(const m of ps){const x=R.after(s.board,s.piece,m),t=x.board.findIndex(v=>v),v=(t<0?200:t)+r()*25+x.full.length*30;if(v>low){low=v;pick=m}}const x=R.place(s,pick);small=small||x.full.length%4>0;seen++}
+  assert(tops.every(t=>t>=s.tricks)&&ways.every(w=>w[s.tricks]>0))}
+ console.log('forecast ok:',seen,'boards, ten still possible on',ten)};
 for(const k in parts)if(!part||part===k)parts[k]();

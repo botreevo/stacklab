@@ -822,3 +822,36 @@ The best player at 340 pieces is now `models/playouts/tetris-only-1-leaffit-then
 - **Equal time on these starts:** the price is interpolated from three prices on 400 of them. Only times are read. The matches of that step aren't scored.
 - **Measure:** win share with luck out, less 50. The plain share beside it. It holds if both are over two standard errors.
 - **Beside it, deciding nothing:** the correction trained for the network before this one, `models/win/goal-tetris-65.bin`, on the same starts at the same price. On 1,000 development starts it already gained 1.7 ± 0.7 points against the new best player at equal time (2.47 ms a move against 2.43). If the two are level, a correction needn't be trained for every new network.
+
+## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:20 UTC, before any scored race)
+
+The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.
+
+**A death early in a long race is underpriced.** The networks plan 340 pieces, so with 900 left a death costs them at most what 340 pieces are worth, not 900. In the stored races of Tetris-only 1 and the two playout-taught networks, 2.3 to 2.9% of races die with more than 340 pieces left. That costs 1.1 to 1.4 Tetrises a race. Deaths after that cost 0.2 to 0.3 altogether. So at best about 1 Tetris a race is there to win, less what playing safer costs.
+
+- **The idea:** with more than 340 pieces left, a board's value gets the chance of surviving the plan, by the network's own survival output, times what the pieces after the plan are worth: `LATER_WORTH` points for each. Built with `-DLATER=1`. At 0, play is unchanged. The full worth is about 88 (71.6 Tetrises in 1,000 pieces).
+- **Why less than 88 may be best:** that output learnt from play without search, which dies far more often, and the later teaching changed the layers under it without training it. Eight test races at 88 on block 0 made fewer Tetrises.
+- **Not tried before, as far as I can find.** Several networks were trained with a price on a life, and the dials choose one. Those trail Tetris-only 1 by about a Tetris at 1,000 pieces.
+
+**Step 1, choosing, on blocks 0–7:** 2,048 races of 1,000 pieces each, once, the same pieces for all, with Tetris-only 1's pruner and table, `PRUNE=99,.8`, up to three ahead, at a price of .00037.
+
+| Arm | Network | `LATER_WORTH` |
+|---|---|---:|
+| LP | `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`, the 340-piece record's | 0 |
+| B15 | `models/leaves/tetris-only-1-both-play15.bin` | 0 |
+| LP-9 | as LP | 9 |
+| LP-22 | as LP | 22 |
+| LP-44 | as LP | 44 |
+
+- `play5` isn't raced: it's level with `play15` at 340 pieces and made the same way. These races can't tell such twins apart.
+- **Measure:** Tetrises a race, paired, luck out, judged by taught seed 1 without search. The error on a difference should be about ±0.12.
+- **Network:** LP, unless B15 leads it by more than 2 standard errors.
+- **Worth:** the one with the most Tetrises, luck out, if it leads 0 by more than 2 standard errors. Otherwise 0. Three tries flatter the best of them, so step 2 decides.
+
+**Step 2, checking, on blocks 8–23,** where the choice wasn't made: 4,096 races of the chosen player against Tetris-only 1 at .0003, and, if a worth was chosen, against the same network at 0 as well.
+
+- **Equal time by the clock:** the price is set on block 60 by races taking turns on each core, to within 3% of Tetris-only 1's time a move. The scores there aren't looked at. Evaluations a move are given beside it.
+- **The worth is kept** if it still leads 0 by more than 2 standard errors here.
+- **A record attempt is proposed** if the player that's left leads Tetris-only 1 by at least 0.25 here. 4,096 reserved races give about ±0.09, so that would be nearly 3 standard errors.
+- **Beside every score:** plain difference, Tetris rate, NES score, average luck, topping out, and deaths by how many pieces were left.
+- No partial results are read. No reserved blocks are used.

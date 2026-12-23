@@ -2658,6 +2658,25 @@ The best player's network, C, made new labels from its own races, with equal com
 
 [Every race](results/again-changes.csv.gz) · made by [`again_labels.sh`](tools/again_labels.sh), [`disagree_labels.sh`](tools/disagree_labels.sh), [`again_fit.sh`](tools/again_fit.sh) and [`again_test.sh`](tools/again_test.sh), read once by [`again_read.py`](tools/again_read.py)
 
+### A larger network with the same labels: no gain
+
+**Giving the best player's network about twice the weights doesn't let it learn more from the playouts we have.** Neither larger shape passes its [rule](PLAN.md#does-a-larger-network-hold-more-of-the-same-labels-fixed-23-december-1734-utc-before-any-fit-but-a-20-step-trial-of-the-scripts), and neither does better than the control, which has the old size and had the same teaching. Nothing goes to a race.
+
+Each fit starts from the best player's network, C, or a copy of it widened without changing its play, and is taught from the same 974,060 positions, two seeds a shape. Then the test of the last section: wherever a fit's choice differs from C's in the fit's own 1,500 races (seed 46002), both landings are played on by C, luck out.
+
+| Row / column / hidden | Weights | Time a move | Moves changed, a race | Gain over C after 10 pieces | **After 30 pieces** | Seeds 1 and 2, after 30 | Needed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 24/16/64, the control | 51,898 | 1 | 4.4 | +0.007 ± 0.003 | **+0.011 ± 0.005** | +0.005, +0.016 | 0.02 |
+| 48/32/64 | 98,274 | 1.10 ± 0.08 | 4.9 | +0.004 ± 0.004 | **+0.005 ± 0.005** | +0.000, +0.009 | 0.02 |
+| 36/24/96 | 109,230 | 1.33 ± 0.09 | 4.8 | +0.003 ± 0.003 | **+0.001 ± 0.005** | −0.003, +0.006 | 0.04 |
+
+- **The larger ones aren't ahead even before their extra time is charged.** Against the control, 48/32/64 is at −0.006 ± 0.005 and 36/24/96 at −0.010 ± 0.004.
+- **The control's own gain is small if it's there at all.** It's 2.2 standard errors from nothing, short of the 2.5 asked for, and half the size asked for. Old and new labels together did avoid the small losses of [the last section](#repeating-the-step-from-the-best-player-no-gain), but on other races, so that isn't a direct comparison.
+- **On held-out positions the three are alike** (15,367 with a rival, no fit trained on them). Error falls below C's by about 1.6% for the control and 48/32/64, and 1.8% for 36/24/96. The differences between shapes are at most 0.2 ± 0.2 points. So the extra weights didn't hold more of what the playouts say. This look decided nothing.
+- **What this doesn't show.** The new weights had only this one fit to learn in, 26,560 steps at one learning rate, from a start that ignores them. A larger network trained from the beginning is another question. C also plays on and values the end, so the test leans towards C.
+
+[Every race](results/wide-changes.csv.gz) · [held-out figures](results/wide-held-out.txt) · made by [`widen.py`](tools/widen.py), [`wide.sh`](tools/wide.sh) and [`hidden.sh`](tools/hidden.sh), read once by [`again_read.py`](tools/again_read.py) and [`playfits.py`](tools/playfits.py)
+
 ### Playing close calls out while it plays
 
 **A player that plays its close calls out before choosing gains 0.23 ± 0.06 Tetrises a race. That falls between the plan's two answers, so it doesn't settle whether better judgement is worth chasing.** The [rule](PLAN.md#how-many-tetrises-are-left-to-win-by-judging-moves-better-fixed-23-december-1743-utc-before-any-of-its-test-races) wanted 0.3 for yes and 0.15 for no.

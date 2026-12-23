@@ -1094,7 +1094,7 @@ The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1
 
 ## What could get past +0.09? (written 23 December, 11:42 UTC: ideas only, nothing here is approved or running)
 
-**Tried since:** ideas 1 and 3 in a first look, [no gain](RESULTS.md#repeating-the-step-from-the-best-player-no-gain). Idea 2, [no better](RESULTS.md#teaching-the-choice-not-the-gap-no-better).
+**Tried since:** ideas 1 and 3 in a first look, [no gain](RESULTS.md#repeating-the-step-from-the-best-player-no-gain). Idea 2, [no better](RESULTS.md#teaching-the-choice-not-the-gap-no-better). Also about twice the weights with the labels we have, [no gain](RESULTS.md#a-larger-network-with-the-same-labels-no-gain).
 
 Nine networks taught by playouts, by the search's opinion or by both have been raced with search. Those with playouts lead Tetris-only 1 by 0.07 to 0.09 Tetrises, whatever error they left. Perfect choices over the next 30 pieces would be worth about 0.5. The gains below are guesses.
 
@@ -1158,6 +1158,8 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 - **94 chunks, not 75:** the three kinds should cost equal computing time. The budget written beforehand, 46 core-seconds for each of the 244 *as before* chunks, would have bought 75 chunks of 20 races. But the machine slowed by up to 1.8 times while they were made. Timed again in the same ten minutes, one *disagreement* chunk took 2.57 times as long as one *as before* chunk, the same ratio as in the first timings, and 244 / 2.57 = 94.9. So 94 were used. It was settled before any fit, and Turbo3 agreed before any test was read. It favours this kind. [Times](results/again-label-times.csv)
 
 ## Does a larger network hold more of the same labels? (fixed 23 December, 17:34 UTC, before any fit but a 20-step trial of the scripts)
+
+**Done, 24 December: neither larger shape passes, nor the control.** [Results](RESULTS.md#a-larger-network-with-the-same-labels-no-gain). More weights don't unlock these labels in this kind of fit, in either direction tried.
 
 [Repeating the step from the best player gained nothing](RESULTS.md#repeating-the-step-from-the-best-player-no-gain). Is that because its 51,898 weights are full? The coordinator asked for a wider copy, taught from labels we already have.
 

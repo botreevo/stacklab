@@ -2081,7 +2081,29 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 ## 1,000 pieces, confirmed
 
-**The best player at 1,000 pieces makes 70.72 ± 0.14 Tetrises a race, 71% of the maximum. That is 1.13 ± 0.17 more than the student, the previous best, for about equal work a move.** It is the same network as the [best player at 340 pieces](#best-player-at-340-pieces-confirmed), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), searching up to three pieces ahead at a price of .0014. The plan was [committed before the first race](PLAN.md) and run once on 22 December: 4,096 races from empty, blocks 116–131, against the student's stored races with the same pieces.
+**The best player at 1,000 pieces makes 71.59 ± 0.14 Tetrises a race, 72% of the maximum. That is 0.89 ± 0.18 more than the previous best on the same pieces, in equal time a move, or 0.83 ± 0.08 more with luck taken out.** It is [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin), trained for Tetrises only, with the [better search](#better-search-with-the-same-network) at a price of .0003. The [plan](PLAN.md#record-attempt-at-1000-pieces-fixed-23-december-0603-utc-before-any-race-approved-by-the-coordinator-at-0553-on-condition-that-network-c-doesnt-overtake) was committed before the first race and run once on 23 December: 4,096 races from empty on blocks 138–153, which nothing had used.
+
+| 1,000 pieces, 4,096 paired races | Tetris-only 1, better search | Previous best | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **71.65 ± 0.06** | 70.81 ± 0.05 | **+0.83 ± 0.08** |
+| Tetrises, plain | 71.59 ± 0.14 | 70.69 ± 0.13 | +0.89 ± 0.18 |
+| NES score, % of max, plain | 75.48 ± 0.14 | 75.19 ± 0.13 | +0.29 ± 0.18 |
+| Tetris rate | 74.3% | 72.7% | |
+| Topped out | 16.5% | 6.3% | +10.3 ± 0.7 points |
+| with more than 20 pieces left | 5.0% | 3.9% | +1.1 ± 0.4 points |
+| Average luck, points | −57 ± 125 | −117 ± 116 | |
+
+- **It repeats what development races showed:** +0.80 ± 0.08 there with luck out.
+- **Both changes help.** On development races the [search](#better-search-at-1000-pieces-not-confirmed-yet) alone was worth 0.31 ± 0.08 and the [network](#the-tetris-only-network-on-development-races) another 0.49 ± 0.08. The confirmation tests only the two together.
+- **It tops out more,** mostly in the last 20 pieces, where that costs few Tetrises.
+- **Equal time:** 0.983 ± 0.015 of the previous best's, by races taking turns.
+- The [longer-trained dials](PLAN.md#the-longer-trained-dials-at-1000-pieces-fixed-23-december-0630-utc-before-any-scored-race) were about one Tetris behind it on 1,024 development races, so they weren't entered.
+
+[Every race and its luck](results/confirmation-1000-tetris-only)
+
+### The previous best, confirmed 22 December
+
+**The previous best player at 1,000 pieces makes 70.72 ± 0.14 Tetrises a race, 71% of the maximum. That is 1.13 ± 0.17 more than the student, the previous best, for about equal work a move.** It is the same network as the [best player at 340 pieces](#best-player-at-340-pieces-confirmed), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), searching up to three pieces ahead at a price of .0014. The plan was [committed before the first race](PLAN.md) and run once on 22 December: 4,096 races from empty, blocks 116–131, against the student's stored races with the same pieces.
 
 | 1,000 pieces, 4,096 paired races | Taught by the 5x pair, .0014 | Student, .001 | Difference |
 |---|---:|---:|---:|
@@ -2116,7 +2138,7 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Races and luck](results/better-search-1000)
 
-### The Tetris-only network at 1,000 pieces, not confirmed yet
+### The Tetris-only network on development races
 
 **[Tetris-only 1](models/taught/tetris-only-1-24000-avg3000.bin) makes 0.49 ± 0.08 more Tetrises a race than taught seed 1 at 1,000 pieces, with the better search on both sides and equal time.** Plain it's +0.50 ± 0.18. It tops out in 17% of races, not 6%, and still comes out ahead. The [plan](PLAN.md#tetris-only-1-at-1000-pieces-fixed-23-december-0505-utc-before-any-scored-race) was fixed first; development blocks 0–15.
 

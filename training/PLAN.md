@@ -770,3 +770,29 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 - **Rule:** the full step (about 2,000 chunks) is proposed to the coordinator if the better kind gains at least 0.02 Tetrises a race after 30 pieces and more than two standard errors. It uses the close kind if that leads the other by more than two standard errors, or gains more after both 10 and 30 pieces; otherwise the kind as before. If neither kind passes, the idea is closed at this size.
 - **Weak points:** two kinds are two chances. The player that plays on is C itself, so a gain only the fit can see is missed. This is a fifth of the labels C had, so a small gain here doesn't show what a full step gives.
 - **Expected:** +0.02 for labels as before, +0.03 for close ones.
+
+## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
+
+How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.
+
+**Sizes.** Rows only, no residual layer, no survival output. Only the three widths change, and every layer starts by the same rule (√(6/inputs), so `HEADINIT` follows the hidden width). The learning rate is .0005 at every size.
+
+| Weights | Filters / row / hidden | `HEADINIT` | Seeds | Runs |
+|---:|---|---:|---:|---|
+| 1,001 | 2 / 4 / 10 | .7746 | 5 | new |
+| 4,245 | 4 / 8 / 24 | .5 | 5 | new |
+| 13,601 | 8 / 16 / 40 | .3873 | 3 | new |
+| 32,809 | 16 / 24 / 64 | .306 | 8, then 4 | already run: [eight at 8,200](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and Turbo7's four rows-only runs at 27,800 and 52,800, which start their output at .1 (shown to be level) |
+| 92,497 | 24 / 40 / 112 | .2315 | 3 | new |
+
+- **What's known and not repeated:** the older size runs had columns, a residual layer and pay for NES score ([size](RESULTS.md#network-size-in-the-row-and-column-shape), [4,000 weights](RESULTS.md#the-shape-for-4000-weights)). At 4,161 weights seeds differed a lot, so the two small sizes get five.
+- **One rate for all is a choice, not the best.** At 4,161 weights .0015 beat .0005 from random weights in the older recipe. So the small sizes may do better with their own rate, and this measures the recipe as it is.
+- **Seeds:** 642556484, 1103189712 and 3626284108, then 1285976916 and 1414213562. All count, including any that collapse, learn badly or build a middle well. None are added.
+- **Training:** steered to a right well at 2,400. Marks at 8,200, 27,800 and 52,800 updates, all from the same runs.
+- **Equal updates** is the comparison at 8,200, and again at the later marks.
+- **Levelled off** means that the mean over seeds gained less than 0.10 Tetrises a race from 27,800 to 52,800 updates. A size that gained more is reported as still climbing, with its gain.
+- **Without search:** Tetrises a race and Tetris rate (the share of cleared lines cleared by Tetrises), 340 pieces, blocks 0–31, 8,192 races a network. The error is the spread between seeds.
+- **With search, at equal time a move:** about 40 µs and about 1 ms, each network at its longest mark, 2,048 races on blocks 0–7, luck out, judged by taught seed 1 without search. Every size uses the same pruner (`five-642556484-8200-medium.net`, `PRUNE=99,.8`) and the same table (`run1-three-ahead.txt`). Only the price differs. It's set for each size from timing alone, on block 60, side by side, to within 5% of the target. A size that needs more than 40 µs without search has no result there, and its own fastest time is given.
+- **One pruner and one table favour the sizes near the one they were fitted to.** That is part of the price of one simple recipe, and is said beside the result.
+- **Beside them, the best known network at each size:** without search from [the frontier table](results/size-frontier.csv) and [the smallest networks](models/small/README.md); with search, in the same races, 4,161 weights (copy 2 at .0005), 13,342 (`xs2-tetris-4-20000.bin`) and 51,898 (`tetris-only-1-24000-avg3000.bin`). They were picked as the best of several, so the gap includes that luck.
+- This describes a curve. Nothing is accepted or rejected by it.

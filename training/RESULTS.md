@@ -1355,6 +1355,33 @@ These races are too few to rule out a gain of up to about 0.4. The pruner isn't 
 
 [Every race](results/slow-averages.csv). The two 3,000-update averages, for development only and not confirmed: [seed 1](models/student-slow3000-seed1-33420-development.bin), [seed 2](models/student-slow3000-seed2-27148-development.bin). Build with `SPATIAL=1 WIDTH=16 CAP=340`.
 
+## Self-play that learns the searching player's values
+
+**Self-play that chooses its moves by search, and learns from searched targets, gives networks that are slightly better with search and clearly worse without it.** With search they lead ordinary training by 0.086 ± 0.018 Tetrises a race (0.23 ± 0.05 points of max in NES score) on 2,048 fresh deals with [the luck taken out](#taking-the-luck-out). Without search they trail it by 0.25 ± 0.04 Tetrises. Searched targets alone showed no gain with search.
+
+Every run carries on the [record network](#averaged-from-scratch-networks-with-search)'s training for 12,000 updates at .0001, paid by NES score, on two sets of pieces. The controls are the first two copies of [the ordinary continuation](#continuing-the-record-network-at-a-lower-rate) on the same pieces. All keep a right well.
+
+- **Searched targets:** the value learned for a board looks one piece deeper (`-DLOOK=3 -DLOOKPLAY=0 -DLOOKMASS=.9f`). For each piece, the best three landings within 200 points are valued again by the mean over the next piece of the best reply, with replies pruned to 90%.
+- **Searched targets and play:** the same, and self-play makes the move that search picks (`-DLOOKPLAY=1`).
+
+3,000-update averages, less the ordinary run on the same pieces. With search means the record settings: .001, up to three ahead.
+
+| | Pieces | Tetrises, no search | Tetrises, search, blocks 0–7 | Tetrises, search, blocks 8–15, luck out | NES score, no search | NES score, search, blocks 0–7 | NES score, search, blocks 8–15, luck out |
+|---|---|---:|---:|---:|---:|---:|---:|
+| searched targets | 1 | −0.11 ± 0.05 | +0.08 ± 0.07 | | −0.34 ± 0.14 | +0.24 ± 0.20 | |
+| | 2 | −0.08 ± 0.05 | −0.04 ± 0.07 | | −0.24 ± 0.14 | −0.09 ± 0.19 | |
+| | **both** | **−0.09 ± 0.04** | **+0.02 ± 0.05** | | −0.29 ± 0.10 | +0.07 ± 0.14 | |
+| searched targets and play | 1 | −0.24 ± 0.05 | +0.03 ± 0.08 | +0.106 ± 0.025 | −0.68 ± 0.14 | +0.07 ± 0.22 | +0.25 ± 0.07 |
+| | 2 | −0.26 ± 0.05 | +0.08 ± 0.08 | +0.061 ± 0.026 | −0.66 ± 0.14 | +0.23 ± 0.21 | +0.18 ± 0.07 |
+| | **both** | **−0.25 ± 0.04** | **+0.06 ± 0.06** | **+0.086 ± 0.018** | −0.67 ± 0.10 | +0.15 ± 0.16 | +0.23 ± 0.05 |
+
+- **The planned test alone was too small to show it.** That was blocks 0–7 with search, 2,048 races, +0.06 ± 0.06. Turbo8 raced the second kind on blocks 8–15 because its [test set](#a-fixed-test-set-judged-by-playing-on-closed) had put them ahead, and fixed the measure before looking. The two sets of races are separate and agree. Without taking luck out, all 4,096 together give +0.09 ± 0.04.
+- **It isn't shown at equal computing.** An update costs about 2.3 times an ordinary one. The ordinary run hadn't gained with search after 12,000 updates (−0.01 ± 0.07 Tetrises against the start, on pieces 1 and 2 alike), so more of it may not catch up, but longer ones weren't raced with search.
+- **Without search** the second kind tops out more: 15.0% of races against 13.1% for its controls at 12,000 updates, and 15.3% against 12.7% at 6,000. With search the difference is 0.4 ± 0.5 points.
+- **At 6,000 updates,** without search and with 1,000-update averages, the two kinds were 0.09 ± 0.04 and 0.25 ± 0.04 Tetrises behind. The races with search planned there were dropped after [a judge](#search-and-longer-training-fix-the-same-mistakes) saw no gain, to save three hours. That judge missed the loss without search too.
+- The ± is race luck. Two sets of pieces from one starting network say little about how much such runs vary.
+- [Every race](results/self-search.csv.gz); blocks 8–15 are in [Turbo8's file](results/testset/check-races.csv.gz).
+
 ## Training more on difficult positions
 
 **No version beat the ordinary recipe.** Andrew's idea: spend more of training on difficult positions, and lower their weight in the loss so that easy decisions keep their importance. A quarter of the 64 boards (`-DHARD=16`) started from hard boards that ordinary play had just reached. Two meanings of hard were tried: the last 60 pieces, and close calls (the best two landings within 75 points of each other for at least four of the seven pieces, played for one piece each). Each decision's loss was weighted by (its kind's share of ordinary play / its share of training)^*a*. *a* = 0 is no correction and 1 undoes the oversampling.

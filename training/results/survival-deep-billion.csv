@@ -1,0 +1,2 @@
+player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
+long-seed1-deep,15,1000000000,1,1000000000,179480259,39497890205,17.802,64.14,34.13,1.7,0.03,16.6,2.76e-05,27600,4954,1090142

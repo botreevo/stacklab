@@ -9,12 +9,20 @@
    level fit MODEL SEED EPOCHS OUT BOARDS...    fits the forecast on MODEL's hidden layers. A board's `slip` is its t by then
    level judge MODEL NET BOARDS T OUT           11 floats a board, the chance of each final count at T, or at the board's own t if T < 0
    level table MODEL NET                        the same from an empty board, for t = 0, .005, ... 1
+   level after MODEL NET BOARDS OUT             77 floats a board: the chance of each final count after each of the seven pieces, when the strong
+                                                network plays it, slipping as often as the board's `game` / 65535 says, and NET judges the rest
+   level deal MODEL SLIP T SEED GAMES WEIGHTS   GAMES of MODEL for each line of WEIGHTS after the first, dealt luck at level T. A line of WEIGHTS
+             is 11 numbers, the weight of each final count; the first is each count's place, for measuring the luck dealt. Pieces are dealt in
+             proportion to their average weight (or, with RULE=steady, to exp(the line's first number x the average place)) until three are left, then at even odds and the last an I. DEALER is this program as a
+             library in the strong shape, DEALER_MODEL and DEALER_NET its two networks. A line for each game: line,game,tetrises,topped,
+             luck,its variance at even odds summed over the deals,lowest odds,highest
    fit, judge and table are built in the shape of the strong network: SPATIAL=1. */
 #define main unusedMain
 #include "zen.c"
 #undef main
 #include "slips.h"
 enum {Pieces100=100,Counts=11};
+static int anyCount; // KINDS=1: the 11 outputs are kinds of player instead, and a board's `final` is its kind: tools/levelvary.py
 typedef struct {uint16_t rows[20];uint8_t left,made,final,topped;float slip;uint32_t game;} Seen;
 static uint32_t scatter(uint32_t x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^x>>16;}
 static Board boardOf(const Seen *k){Board b={0};for(int i=0;i<20;i++){b.rows[i]=k->rows[i];for(int j=0;j<10;j++)if(k->rows[i]>>j&1)b.cols[9-j]|=1u<<(19-i);}return b;}
@@ -43,7 +51,7 @@ typedef struct {float mean[Own],scale[Own],in[In+1][Hidden],out[Hidden+1][Counts
 static Level net,mom,var,grad;
 static void ownInputs(Board b,int left,float *x){b.horizon=left;b.finished=0;Cache c;x[Own-1]=cached(&b,&s.target,&c);memcpy(x,c.h,sizeof c.h);memcpy(x+D,c.sum,sizeof c.sum);memcpy(x+2*D,basis[left],INPUTS*sizeof(float));}
 static void bumps(float t,float *x){for(int i=0;i<Bumps;i++){float d=t*(Bumps-1)-i;x[i]=exp(-.5*d*d);}}
-static int mostToCome(const Seen *k){int cells=0;for(int i=0;i<20;i++)cells+=__builtin_popcount(k->rows[i]);int m=(cells+4*k->left)/40;return m<Counts-1?m:Counts-1;}
+static int mostToCome(const Seen *k){if(anyCount)return Counts-1;int cells=0;for(int i=0;i<20;i++)cells+=__builtin_popcount(k->rows[i]);int m=(cells+4*k->left)/40;return m<Counts-1?m:Counts-1;}
 static void run(const Level *f,const float *x,int most,float *h,float *p){ // x scaled; p over the Tetrises to come
  memcpy(h,f->in[In],Hidden*sizeof(float));mul(In,Hidden,1,x,(const float*)f->in,h);for(int j=0;j<Hidden;j++)h[j]=h[j]>0?h[j]:.05f*h[j];
  memcpy(p,f->out[Hidden],Counts*sizeof(float));mul(Hidden,Counts,1,h,(const float*)f->out,p);
@@ -84,12 +92,54 @@ static void fit(uint32_t seed,double epochs,const char *out,int files,char **pat
  double held=0;for(long k=train;k<n;k++){float y[In],h[Hidden],p[Counts];memcpy(y,x+k*Own,Own*sizeof(float));bumps(all[k].slip,y+Own);run(&net,y,mostToCome(all+k),h,p);held-=log(p[all[k].final-all[k].made]+1e-30);}
  fprintf(stderr,"%ld boards, held-out log loss %.4f\n",n,held/test);FILE *f=fopen(out,"wb");assert(f&&fwrite(&net,sizeof net,1,f)==1&&!fclose(f));
 }
+enum {Outs=7*Counts};
+static void landed(Board a,int left,int made,float t,float part,float *final){ // adds part x the chances from a board just landed on
+ made+=!a.finished&&a.linesCleared==4;if(a.finished||!left){final[made]+=part;return;}
+ Seen k={.left=left,.made=made};memcpy(k.rows,a.rows,sizeof k.rows);float p[Counts];chances(&k,t,p);for(int c=0;c<Counts;c++)final[c]+=part*p[c];
+}
+static void afterEach(const Seen *k,float *out){
+ Board b=boardOf(k);double slip=k->game/65535.;memset(out,0,Outs*sizeof(float));
+ for(int q=0;q<7;q++){
+  float *f=out+q*Counts;Board a=k->left>1?move(b,q,k->left-1):q?b:lastI(b),near[MAXC];if(k->left==1&&q){f[k->made]=1;continue;} // the last is an I: the rest are never dealt
+  int n=slip>.002&&!a.finished?nearLandings(&b,q,&a,near):0;landed(a,k->left-1,k->made,k->slip,n?1-slip:1,f);for(int i=0;i<n;i++)landed(near[i],k->left-1,k->made,k->slip,slip/n,f);
+ }
+}
 #endif
+// Dealing luck to MODEL, whatever its shape, needs the strong network beside it: `deal` is a library in the strong shape and a player here.
+#include <dlfcn.h>
+#if SPATIAL
+__attribute__((visibility("default"))) void dealerOpen(const char *model,const char *path){initTables();initBasis();readNet(model,&s.target);build(&s.target,&slow);readLevel(path);}
+__attribute__((visibility("default"))) void dealerAsk(const Seen *k,float *final){afterEach(k,final);}
+#endif
+static void dealGames(double slip,float t,uint32_t seed,int count,const char *places,int far){
+ void *lib=dlopen(getenv("DEALER"),RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());exit(1);}
+ ((void(*)(const char*,const char*))dlsym(lib,"dealerOpen"))(getenv("DEALER_MODEL"),getenv("DEALER_NET"));void (*ask)(const Seen*,float*)=(void(*)(const Seen*,float*))dlsym(lib,"dealerAsk");
+ int steady=getenv("RULE")&&!strcmp(getenv("RULE"),"steady");double w[Counts],u[Counts];FILE *f=fopen(places,"r");assert(f);for(int c=0;c<Counts;c++)assert(fscanf(f,"%lf",u+c)==1); // the first line: each count's place, for measuring luck
+ for(int line=0;;line++){
+  int got=0;for(int c=0;c<Counts;c++)got+=fscanf(f,"%lf",w+c)==1;if(got<Counts)break;
+  for(int g=0;g<count;g++){
+   Pieces rng={scatter(seed*1000003u+g+line*7919u)|1u},dice={scatter(seed*1000003u+g+line*7919u+0x5bd1e995u)|1u};Board b={0};int n=0,made=0;double luck=0,spread=0,low=1,high=0;
+   while(n<Pieces100&&!b.finished){
+    Seen k={0};memcpy(k.rows,b.rows,sizeof k.rows);k.left=Pieces100-n;k.made=made;k.slip=t;double odds[7],v[7],all=0,mean=0;for(int i=0;i<7;i++)odds[i]=1;
+    if(k.left>3){float p[Counts*7];ask(&k,p);for(int i=0;i<7;i++){odds[i]=v[i]=0;for(int c=0;c<Counts;c++){odds[i]+=p[i*Counts+c]*w[c];v[i]+=p[i*Counts+c]*u[c];}mean+=v[i]/7;}if(steady)for(int i=0;i<7;i++)odds[i]=exp(w[0]*(v[i]-mean));}
+    for(int i=0;i<7;i++)all+=odds[i];double at=uniform(&rng)*all;int q=0;while(q<6&&(at-=odds[q])>=0)q++;
+    if(k.left>3){luck+=v[q]-mean;for(int i=0;i<7;i++){spread+=(v[i]-mean)*(v[i]-mean)/7;low=fmin(low,odds[i]/all);high=fmax(high,odds[i]/all);}}
+    n++;int left=Pieces100-n;if(!left)q=0;Board a=left?move(b,q,left):lastI(b);
+    if(slip&&!a.finished&&uniform(&dice)<slip){Board near[MAXC];int m=far?choices(&b,q,near):nearLandings(&b,q,&a,near);if(m)a=near[(int)(uniform(&dice)*m)];}
+    b=a;if(!b.finished&&b.linesCleared==4)made++;b.score=b.linesCleared=b.tetrises=0;
+   }
+   printf("%d,%d,%d,%d,%.5f,%.5f,%.5f,%.5f\n",line,g,made,b.finished,luck,spread,low,high);
+  }
+ }
+ fclose(f);
+}
 int main(int argc,char **argv){
- assert(argc>=4);initTables();initBasis();readNet(argv[2],&s.target);build(&s.target,&slow);
+ assert(argc>=4);anyCount=getenv("KINDS")!=0;initTables();initBasis();readNet(argv[2],&s.target);build(&s.target,&slow);
  if(!strcmp(argv[1],"games")){assert(argc==6);games(strtoul(argv[3],0,10),atoi(argv[4]),argv[5]);return 0;}
+ if(!strcmp(argv[1],"deal")){assert(argc==8);dealGames(atof(argv[3]),atof(argv[4]),strtoul(argv[5],0,10),atoi(argv[6]),argv[7],getenv("MISTAKE")&&!strcmp(getenv("MISTAKE"),"random"));return 0;}
 #if SPATIAL
  if(!strcmp(argv[1],"fit")){assert(argc>=7);fit(strtoul(argv[3],0,10),atof(argv[4]),argv[5],argc-6,argv+6);return 0;}
+ if(!strcmp(argv[1],"after")){assert(argc==6);readLevel(argv[3]);Seen *all=0;long n=load(argv[4],&all,0);FILE *f=fopen(argv[5],"wb");float v[Outs];assert(f);for(long i=0;i<n;i++){afterEach(all+i,v);assert(fwrite(v,sizeof v,1,f)==1);}assert(!fclose(f));return 0;}
  readLevel(argv[3]);float p[Counts];
  if(!strcmp(argv[1],"table")){Seen k={.left=Pieces100};for(int i=0;i<=200;i++){chances(&k,i/200.f,p);for(int c=0;c<Counts;c++)printf("%.6g%c",p[c],c<Counts-1?',':'\n');}return 0;}
  assert(!strcmp(argv[1],"judge")&&argc==7);Seen *all=0;long n=load(argv[4],&all,0);float t=atof(argv[5]);FILE *f=fopen(argv[6],"wb");assert(f);

@@ -1,0 +1,5 @@
+player,target_pct,rate_pct,value_of_life,seed,pieces,deaths,tetrises,tetrises_per_life
+high dial 1,60,60.198,728.171,91,20000000,120,1203718,10031
+high dial 2,60,59.855,375.556,92,20000000,184,1196748,6504
+longer-trained dial 1,60,60.066,1224.001,91,20000000,78,1201168,15400
+longer-trained dial 2,60,60.178,932.3,92,20000000,85,1203388,14158

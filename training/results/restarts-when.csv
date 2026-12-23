@@ -1,0 +1,5 @@
+player,goal,search,given_up_pct,quarter,median,three_quarters,given_up_by_20,given_up_by_50,kept_games_that_fail_end_at_median
+goals,8,none,59,27,46,71,10,32,99
+goals,9,none,81,22,41,62,19,51,99
+make-ten,10,none,78,23,39,58,16,51,96
+make-ten,10,four,71,26,41,60,12,45,96

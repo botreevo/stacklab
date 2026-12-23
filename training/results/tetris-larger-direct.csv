@@ -1,0 +1,2 @@
+player,ceiling,pieces,deaths,pieces_per_life,life_low,life_high,points_per_piece,single_pct,double_pct,triple_pct,tetris_pct,us_per_piece,tetrises_per_piece,tetrises_per_life,tetrises_per_life_low,tetrises_per_life_high
+large-7800-2-search,15,500000000,6,83333333,38286381,227077208,60.669,31.13,23.43,4.41,41.03,87.0,0.0410322,3419350,1570974,9317477

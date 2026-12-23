@@ -120,6 +120,15 @@ test-threads: | $(BUILD)
 	$(CC) $(SPLIT) -DTHREADS=4 -fopenmp src/pool.c -lm -o $(BUILD)/threads4
 	python3 tests/threads.py $(BUILD)/threads1 $(BUILD)/threads4
 
+# Perfect tens (src/ten.h). The ten-piece table is 241 MB, so it is made here, in about 7 minutes on 4 cores, and not kept in the repo.
+.PHONY: test-ten
+$(BUILD)/table10.bin: tools/finishall.cpp | $(BUILD)
+	$(CXX) -O3 -fopenmp -march=$(ARCH) -fpermissive -w -Isrc -o $(BUILD)/finishall $<
+	$(BUILD)/finishall 10 1 $@
+test-ten: $(BUILD)/table10.bin
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=340 -DRACE_H=100 -DPLAY_H=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DTEN=1 tests/ten.c -lm -o $(BUILD)/test-ten
+	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-ten
+
 clean:
 	rm -f $(BUILD)/bench $(BUILD)/mirror $(BUILD)/sweep $(BUILD)/train $(BUILD)/eval $(BUILD)/reach $(BUILD)/test-train $(BUILD)/test-slide $(BUILD)/test-gradient $(BUILD)/test-cached $(BUILD)/test-rows $(BUILD)/test-rows-cached $(BUILD)/test-deep $(BUILD)/test-deep-cached $(BUILD)/test-depths $(BUILD)/test-planned $(BUILD)/test-depths-generator
 

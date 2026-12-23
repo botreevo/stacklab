@@ -262,6 +262,29 @@ All 400 cells have to go in ten four-line clears. The board is empty at the end,
 
 [Shares by effort](results/tens/share.csv), [every deal not ruled out by counting, with its solution](results/tens/deals.csv.gz). [`tools/tenshare.cpp`](tools/tenshare.cpp), [`tools/tenscheck.c`](tools/tenscheck.c), [`tools/tenshare.py`](tools/tenshare.py). [`tools/tenfinish.cpp`](tools/tenfinish.cpp) is the other side, for a player that doesn't know what's coming: with the last piece a known I, the best board has a 14.3% chance of finishing with 2 pieces left, 8.2% with 3 and 6.1% with 4. That agrees with [`tools/finish.cpp`](tools/finish.cpp).
 
+### Playing for a perfect ten
+
+**A player trained only for this makes ten Tetrises in 100 pieces in 1 game in 1,400 with search, when the last piece is a known I. With a kinder ending that is 1 in 116.** The best players trained for the most Tetrises made 2 in 28,672 with a known I.
+
+| 100 pieces, chance of ten | Games | Last piece a known I | × 12.25, with the kinder ending | Tens made |
+|---|---:|---:|---:|---:|
+| **18,000 updates, search** | 40,000 | **0.070 ± 0.002%** | **0.86 ± 0.03%**, 1 in 116 | 24 |
+| 6,000 updates, search | 10,000 | 0.064 ± 0.004% | 0.78 ± 0.05%, 1 in 128 | 7 |
+| 18,000 updates, no search | 400,000 | 0.0432 ± 0.0005% | 0.530 ± 0.006%, 1 in 189 | 182 |
+| 6,000 updates, no search | 400,000 | 0.0387 ± 0.0005% | 0.474 ± 0.007%, 1 in 211 | 158 |
+
+These games were used for nothing else. The players had the same deals, starting from the same first game. Each game counts with its exact chance of a ten once that's known, which has far less noise than counting tens. Search gives the best four landings a look one piece further, for about 26 times the time a game.
+
+- **The kinder ending is a proposal, not part of any game yet.** It removes six piece types that don't work from the last and second-last pieces, and three from the third-last. The known last I already does the first of those. The other two multiply every live board's chance by the same 7 × 7/4 = 12.25, so the ending never changes the best move, and one player serves both games. The last column is that sum, not games played with the ending.
+- **What has to hold for it, checked exactly:** on all 603 live boards with 2 pieces left one type works, and with 3 left at most four do. That's with up to three Tetrises still to make.
+- **The game:** clearing one, two or three lines loses at once, since every one of the 400 cells is needed. A board's value is its chance of ten. With one Tetris to make, at most ten pieces from the end, that chance comes from [an exact table](tools/finishall.cpp) and no network is asked. From an empty board with ten pieces left, the last a known I, it's 2.09%.
+- **Training:** from the [known-I networks](models/hundred), with half the games starting at 100 pieces and the rest from an empty board with 20 to 90. The first 6,000 updates were at .001, and 12,000 more fell to .00005. A shorter trace, .5 for .875, was a little better: +0.004 ± 0.001 points over two runs each.
+- **The network was picked from 12**, four runs with three networks each, on 20,000 [other games](results/ten-development.csv).
+- **It was still improving slowly.** Without search, one line of training on 40,000 development games went 0.032, 0.037, 0.041, 0.042, 0.046 and 0.048%, at 3,000 to 18,000 updates, each ± 0.0015. Those are the picking games, so the last is flattered.
+- **Where a ten is lost, with search:** 14% of games with 60 or more pieces left, 28% with 40–59, 21% with 20–39, 7% with 11–19 and 27% in the last ten, or on reaching them. The other 4% still have a chance at their first exact value.
+
+[Every live game](results/ten.csv.gz), [where the others were lost](results/ten-lost.csv), [the networks](models/hundred). `make test-ten` makes the table (about 7 minutes on 4 cores) and checks it against play. The code is [`src/ten.h`](src/ten.h) and [`src/tenplay.c`](src/tenplay.c).
+
 ## Playing to win, 130 lines
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.

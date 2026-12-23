@@ -1202,6 +1202,18 @@ The rule, set on 23 December before its first score. The 40/56/32/160 shape gets
 - **It only counts as a gain if it also leads at equal time a move,** with the 115,670 given more search on risky boards until it takes as long.
 - Direct play follows only if it leads on both counts.
 
+#### More search on risky boards, tried on 1,003 weights
+
+**Looking two pieces ahead on the riskiest boards cut deaths by about four, in one short trial.** `both.c` can now do it (`SEARCH_DEPTH=2`, `SEARCH_NEXT`, `SEARCH_DEEP_ABOVE`, as in `live.c`). The 1,003-weight network at a price of 5,000 (`models/tetris-c59-5000-1.bin`), the same stream of 12M pieces, the Tetrises a piece within 0.6%. [Data](results/endless-two-ahead-trial.csv).
+
+| Search | Deaths |
+|---|---:|
+| Best 3, one ahead, log risk above -8 | 26 |
+| Best 6, one ahead, above -8 | 20 |
+| Best 6, one ahead above -8, two ahead (6 replies) above -5 | 6 |
+
+It took roughly 1.7 times as long a move as the best 6 one ahead, on a busy machine. The network is tiny and dies often, so this only says what to try next, on the 115,670 dial.
+
 #### 51,898 weights don't keep an edge well in this training
 
 **Neither start that began with a well at the edge kept it once a death cost 500,000 Tetrises.** This was to test whether the larger network does better because of its size or its well. **Whether it's the well or the size stays open:** there was no smaller network with an edge well to compare. Columns are from 300,000 pieces each. [Data](results/tetris-edge-wells.csv).

@@ -4,7 +4,9 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 ## Best player at 340 pieces, confirmed
 
-**The best player makes 24.25 ± 0.05 Tetrises a race, of at most 34, with a Tetris rate of 76.1%.** That's 0.228 ± 0.057 more than the previous best on the same 4,096 races, in the same time per move (0.999 ± 0.017 times). With the luck of the pieces taken out, the lead is 0.322 ± 0.018. It's the [Tetris-trained network](#training-for-tetrises-against-training-for-nes-score) [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin) with [a search fitted to it](#better-search-with-the-same-network), up to three pieces ahead at price .0002. [The confirmation](#a-new-record-in-tetrises). Confirmed on 23 December at 05:34 UTC, on blocks 100–115, played once. **By NES score it ties the previous best,** at 74.84 ± 0.15% of the maximum (30,537 ± 60). It tops out in 15.4% of races against 3.4%, mostly in the last 20 pieces.
+**The best player makes 24.51 ± 0.05 Tetrises a race, of at most 34, with a Tetris rate of 76.7%.** That's 0.127 ± 0.018 more than the previous best with the luck of the pieces taken out, the test fixed beforehand, on the same 4,096 races and with about as many network evaluations a move. Plain, the lead is 0.257 ± 0.056, but it had the better luck, so expect about the smaller figure. It's the previous best's network [taught by its search's opinion and then by playouts](#taught-by-both-the-searchs-opinion-and-playouts), [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin). Confirmed on blocks 100–115 on 23 December at 13:48 UTC ([the record](#a-second-record-in-tetrises)). NES score: 75.51 ± 0.13% of the maximum.
+
+**The previous best makes 24.25 ± 0.05, with a Tetris rate of 76.1%.** That's 0.228 ± 0.057 more than the previous best on the same 4,096 races, in the same time per move (0.999 ± 0.017 times). With the luck of the pieces taken out, the lead is 0.322 ± 0.018. It's the [Tetris-trained network](#training-for-tetrises-against-training-for-nes-score) [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin) with [a search fitted to it](#better-search-with-the-same-network), up to three pieces ahead at price .0002. [The confirmation](#a-new-record-in-tetrises). Confirmed on 23 December at 05:34 UTC, on blocks 100–115, played once. **By NES score it ties the previous best,** at 74.84 ± 0.15% of the maximum (30,537 ± 60). It tops out in 15.4% of races against 3.4%, mostly in the last 20 pieces.
 
 Results below written before then mean an earlier best when they say "best player" or "record player". The number of Tetrises has been the score since 22 December, and the rest of this section is in NES score.
 
@@ -29,7 +31,8 @@ These are 4,096 races on blocks 100–115. Each player and its settings were fix
 | student | adaptive, price 0.001, up to three ahead | 30,121 ± 52 | +3,071 ± 75 | 23.60 | 72.6% | 4.8% | 1,720 * |
 | averaged from-scratch | adaptive, price 0.001, up to three ahead | 30,338 ± 55 | +3,288 ± 76 | 23.80 | 73.2% | 4.3% | 1,710 † |
 | taught by the 5x pair, seed 1 | adaptive, price 0.00115, up to three ahead | 30,584 ± 53 | +3,535 ± 74 | 24.03 | 73.7% | 3.4% | about 1,760 ‡ |
-| **Tetris-trained, seed 1** | its own pruner and table, price 0.0002, up to three ahead | 30,537 ± 60 | +3,487 | **24.25** | 76.1% | 15.4% | the same as the row above |
+| Tetris-trained, seed 1 | its own pruner and table, price 0.0002, up to three ahead | 30,537 ± 60 | +3,487 | 24.25 | 76.1% | 15.4% | the same as the row above |
+| **the same, then taught by its search and by playouts** | the same, price 0.00028 | 30,810 ± 55 | +3,760 | **24.51** | 76.7% | 17.3% | not timed; as many network evaluations |
 
 - **Student over generator, same search:** +397 ± 86 greedy, +393 ± 69 with the best 3, +192 ± 65 with the adaptive dial and +245 ± 64 at 5/3.
 - **A third piece is worth a little at the same cost:** +144 ± 61 over the student's 5/3, for about 6% more time, and +285 ± 63 over its adaptive search two ahead. It was the best of three settings on blocks 4–7, where it led 5/3 by 140 ± 117.
@@ -4961,6 +4964,26 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 - **The lead matches development:** +0.319 ± 0.026 on blocks 24–31, luck out.
 - About half comes from the better search and half from training for Tetrises.
 - [Every race](results/confirmation-340-tetris.csv).
+
+### A second record in Tetrises
+
+**The confirmation passed: a new best player by the paired, luck-out test, +0.127 ± 0.018 Tetrises a race, seven standard errors.** The unpaired score is higher too, 24.51 ± 0.05 against 24.25 ± 0.05. [The plan](PLAN.md#second-record-attempt-at-340-pieces-fixed-23-december-1328-utc-before-any-race-approved-by-the-coordinator-at-1328) was fixed and approved before any race. Blocks 100–115, 4,096 races, played once by the new player against the previous best's stored races.
+
+| | Previous best | New best | Difference |
+|---|---:|---:|---:|
+| **Tetrises a race, luck out (the test)** | 24.30 ± 0.01 | 24.42 ± 0.01 | **+0.127 ± 0.018** |
+| Tetrises a race, plain | 24.25 ± 0.05 | **24.51 ± 0.05** | +0.257 ± 0.056 |
+| Tetris rate | 76.1% | 76.7% | |
+| NES score, % of max | 74.84 ± 0.15 | 75.51 ± 0.13 | +0.67 ± 0.16 |
+| Topped out | 15.4% | 17.3% | +1.9 ± 0.7 points |
+| with 20+ pieces left | 2.9% | 2.8% | |
+| Average luck, points | −56 ± 65 | +117 ± 60 | +172 ± 70 |
+
+- **About half of the plain lead is luck.** On the same pieces the new player drew better luck, 2.5 standard errors. Luck depends on the board as well as the pieces, so it can differ. The luck-out figure is the fair one.
+- **It fits development:** +0.092 ± 0.018 on blocks 0–15. The two together are about +0.11.
+- **What changed is only the network,** and the price, .00028 for .0002. The pruner and table are the previous best's; [its own](#the-record-candidate-with-its-own-pruner) gained nothing. It makes 964 network evaluations a move here. Time a move hasn't been compared.
+- The build replayed the previous best's first eight races exactly before the start.
+- [Every race](results/confirmation-340-playouts.csv).
 
 ### How much is left in the search?
 

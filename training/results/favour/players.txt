@@ -8,3 +8,5 @@ s8-judged build/r-s8 build/j-rc.so nets/rc.bin nets/s8.bin
 rc-near5 build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin .05 near
 rc-near10 build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin .10 near
 rc-near20 build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin .20 near
+opponent build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin .05 near SLIPS=1
+opponent10 build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin .10 near SLIPS=1

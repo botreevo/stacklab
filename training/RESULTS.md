@@ -788,6 +788,60 @@ The strong player is taught seed 1 (51,898 weights, no search), and no player is
 - "Within 2" counts races whose Tetrises differ by two or less. 4,178 is the best network of eight, so it nearly matches 13,342, the better of two.
 - [Every even setting](results/favour/final.csv), [the three replayed](results/favour/final-again.csv), [judged by the strong network](results/favour/final-judged.csv), [win share from favour 0 to 100](results/favour/sweep.csv), [every race](results/favour/races.csv.gz). Made by `bash tools/favour.sh DIR` ([script](tools/favour.sh), [tool](tools/favour.py)).
 
+### How much luck makes a match even at 340 pieces
+
+**Luck evens smaller gaps than favour. Helping only the weaker player, luck up to +2 reaches down to 1,003 weights, and favour goes past that to 238 weights and to 5% slips.** Luck is ranked among a player's own games, so it can only give it one of its own good ones, and a weak player's good game still loses to a strong one's ordinary game. Where luck does reach, helping makes as good a match as favour.
+
+The same players, races and rules as [for favour](#how-much-favour-makes-a-match-even-at-340-pieces), with [luck](#dealing-luck) asked from -2 to +2 and no further. Each player has a forecast fitted to its own games. In each cell: luck asked, then dealt **by result** and **by the pieces**, then the weaker player's wins in 4,096 races not used to find it, ± 0.8 points. By result is where the race stands among that player's ordinary races. By the pieces is √(asked × by result), [the formula below](#for-a-weak-player-and-beside-favour), not a measurement.
+
+| Weaker player | Weaker lucky | Stronger unlucky | Same asked of both |
+|---|---|---|---|
+| 238 weights | **not reachable** (wins 31% at +2) | −1.51 / −1.66 / −1.58 (49.8%) | ±1.01: +0.83 / +0.91 and −1.09 / −1.05 (50.8%) |
+| 1,003 weights | +1.97 / +1.59 / +1.77 (52.0%) | −1.29 / −1.44 / −1.36 (51.9%) | ±0.78: +0.68 / +0.73 and −0.82 / −0.80 (49.6%) |
+| 4,178 weights | +0.69 / +0.60 / +0.64 (49.1%) * | −0.64 / −0.66 / −0.65 (49.6%) | ±0.36: +0.31 / +0.33 and −0.36 / −0.36 (50.8%) |
+| 13,342 weights | +0.68 / +0.63 / +0.65 (52.0%) | −0.57 / −0.59 / −0.58 (50.1%) | ±0.33: +0.31 / +0.32 and −0.32 / −0.33 (50.5%) |
+| slips on 5% of moves | **not reachable** (6%) | **not reachable** (42% at −2) | ±1.82: +0.79 / +1.20 and −1.98 / −1.90 (50.4%) |
+| slips on 10% | **not reachable** (0.5%) | **not reachable** (22%) | **not reachable** (29% at ±2) |
+| slips on 20% | **not reachable** (0.1%) | **not reachable** (14%) | **not reachable** (17%) |
+
+\* +0.72 gave 52.3%, more than 2 points off, so it was adjusted and played once more on new races.
+
+**Is it still a good game?** Weaker / stronger player:
+
+| Weaker player | Way | Tetrises | Topped out | Draws | Within 2 Tetrises | Same piece |
+|---|---|---:|---:|---:|---:|---:|
+| 238 | unlucky | 14.8 / 13.3 | 26% / 47% | 1.2% | 26% | 96% |
+| | both | 18.3 / 17.0 | 13% / 31% | 1.8% | 35% | 96% |
+| 1,003 | lucky | 22.4 / 22.1 | 12% / 11% | 3.2% | 48% | 95% |
+| | unlucky | 16.4 / 14.8 | 32% / 41% | 1.8% | 30% | 96% |
+| | both | 19.3 / 18.6 | 22% / 23% | 1.9% | 38% | 97% |
+| 4,178 | lucky | 22.1 / 22.1 | 16% / 11% | 4.8% | 49% | 98% |
+| | unlucky | 19.7 / 19.3 | 24% / 22% | 3.1% | 40% | 98% |
+| | both | 21.1 / 20.7 | 19% / 15% | 3.5% | 46% | 99% |
+| 13,342 | lucky | 22.3 / 22.1 | 7% / 11% | 4.7% | 51% | 98% |
+| | unlucky | 20.1 / 19.7 | 14% / 20% | 3.4% | 43% | 99% |
+| | both | 21.2 / 20.9 | 10% / 14% | 3.9% | 47% | 99% |
+| slips 5% | both | 11.6 / 11.0 | 65% / 57% | 1.1% | 21% | 92% |
+
+- **Making the strong player unlucky is a worse match than hindering it with favour.** Much of its bad luck is topping out: 47% of races against 238 weights, where favour gives 33%, and its Tetrises vary more (spread 7.6 against 4.9).
+- **The strong player gets a little more bad luck than asked,** as [its calibration](#dealing-luck) found. The weaker ones get less good luck than asked, and a slipping player under half.
+
+**Beginners against a nearer opponent.** Only the beginner is helped, and the two slip at different moments:
+
+| Beginner | Opponent | Wins unhelped | Even at favour | Wins at luck +2 |
+|---|---|---:|---|---:|
+| slips 10% | slips 5% | 17% | +3.52 (50.8%) | 31% |
+| slips 20% | slips 10% | 25% † | +11.4 (50.2%) | 35% |
+| slips 20% | slips 5% | 7% | not reachable (48% at +100) | 11% |
+
+- **Favour bridges one doubling of slips, and it still feels like the same game for 10% against 5%:** both make about 7 Tetrises, 84% of pieces are the same, and 16.5% of the beginner's are I against an even 14.3%.
+- **20% against 10% can be evened but isn't much of a race.** Both make under 2 Tetrises, nearly every game tops out and 14% are drawn. 71% of pieces are the same and 19% of the beginner's are I.
+- **Luck up to +2 doesn't bridge even that step.** It takes slips of 10% from 1.7 Tetrises to 3.3, and of 20% from 0.24 to 0.54.
+
+† A third of these are draws, counted as half.
+
+[Luck: every even setting](results/luck/level/final.csv), [the one replayed](results/luck/level/final-again.csv), [win share by luck](results/luck/level/sweep.csv), [every race](results/luck/level/races.csv.gz), [beginners](results/luck/level/sweep-beginner.csv). Favour for beginners: [against 5%](results/favour/final-beginner.csv), [against 10%](results/favour/final-beginner10.csv). Made by `bash tools/lucklevel.sh DIR` and `bash tools/favour.sh DIR`.
+
 ### The first trained dealer, on its own player's boards
 
 **The player learned what its pieces are worth; the dealer trained beside it learned much less.** Item 28's pilot is a 13,342-weight player and a dealer (the network that changes the pieces, [modifier.h](src/modifier.h)) trained together, two seeds. The test is the one above: 300 boards a seed from that player's own even-odds games, one piece dealt, then even odds. The dealer is asked for its values at favour 0. Shares of what's possible, seed 1 / seed 2:

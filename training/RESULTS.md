@@ -1272,6 +1272,7 @@ The same dial recipe as `tetris-rc-dial-SEED`, but for values of a life from 40,
 | 30% | 7.47M (5.00–11.15M) | 3.84M (2.79–5.28M) | 2.94M (2.49–3.47M) | 3.30M (2.70–4.03M) |
 
 - **The 30% row is the weakest.** The two larger seeds are a factor of two apart there, from 26 and 42 replayed deaths, so don't read a size of gain from it.
+- **Seed 2 on two replay seeds, pooled:** 6.5M (4.3–9.6M) at 20%, 4.3M (3.4–5.6M) at 30%, 4.9M (4.1–5.8M) at 35%, 3.0M (2.5–3.6M) at 40% and 2.1M (1.9–2.4M) at 44%. 30% and 35% can't be told apart. These are what [the demo](https://botreevo.github.io/stacklab/endless/) quotes, with one shared figure for 30% and 35%. The second seed was run for all of them because 30% came out below 35% on the first. [Data](results/tetris-larger-dial-demo.csv).
 - **One network for every rate costs little, if anything: it keeps an estimated 0.90 (0.72–1.12) of the Tetrises per life of separate networks for one price.** Those are the 1,500,000 ones above, with the same training length and starts, against the dial set to their rates: 2.70M against 3.22M at 40.0%, and 2.56M against 2.67M at 41%, on the same replay seed. [Data](results/tetris-larger-dial-cost.csv).
 - **The score is about the same as today's dial, or a little higher:** 49.6–49.7% of max at the 40% setting against 49.7–49.8%, 45.9–46.1% at 35% against 45.1–45.3%, and 41.5–42.0% at 30% against 41.3–41.6%. 1M pieces each, with search. [Data](results/tetris-larger-dial-scores.csv).
 - **It covers 51% down to 14% (seed 1) or 9% (seed 2)**, falling steadily with no jumps. Seed 1 on [its table](results/dial/rate-table-larger-1.csv), seed 2 on [its own](results/dial/rate-table-larger-2.csv). On fresh pieces every target from 15% to 40% came within 0.4 points ([1](results/dial/rate-check-larger-1.csv), [2](results/dial/rate-check-larger-2.csv)). Rates above about 45% weren't tested for lives.
@@ -1549,10 +1550,10 @@ These are the [playout labels](#teaching-the-network-what-happens-3-to-30-pieces
 - **Tall boards, burns and droughts aren't where it is.** Tall boards matter only when there are holes. Waiting long for an I has less than its share.
 - **A player that searches fully shows the same.** In the [earlier study's](#how-much-is-left-to-gain-at-340-pieces) 1,795 positions, looking up to three ahead with 192 playouts a landing, the holes rule covers 20% of all moves. It holds about 55% of the estimated gain after 10 pieces and 46% after 30.
 - **After 3 pieces it's 62 ± 2%,** so this isn't only noise from longer playouts.
-- **How the rule was found:** eight splits on the earlier study first, then these labels, where the two about holes stood out and were joined. So 65% may be a little flattered.
+- **How the rule was found:** eight splits on the earlier study first, then these labels, where the two about holes stood out and were joined. **It held on 159 new chunks:** 67,168 positions, of which 27% come under the rule and hold 63 ± 5% of the gain after 10 pieces and 66 ± 3% after 3.
 - **For more labels:** `THIN=3` makes [`src/headroom.c`](src/headroom.c) play on only a third of the other positions. That should find about 1.5 times the gain per labelled position. It says nothing yet about whether a network learns more from them. [Training more on difficult positions](#training-more-on-difficult-positions) didn't help, though it meant other positions and another kind of training.
 
-[Every split, after 3 and 10 pieces](results/headroom-kinds.csv), [`tools/headroom_kinds.py`](tools/headroom_kinds.py).
+[Every split, after 3 and 10 pieces](results/headroom-kinds.csv), [the same on the new chunks](results/headroom-kinds-fresh.csv), [`tools/headroom_kinds.py`](tools/headroom_kinds.py).
 
 ## Fitting to frozen sets of decisions, pilot
 

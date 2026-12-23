@@ -32,6 +32,7 @@ int main(int argc,char**argv){
    if(CENTRED)printf(",\"centred\":1");
    if(Streams!=64||FOLLOW!=.1f)printf(",\"streams\":%d,\"follow\":%g",Streams,(double)(FOLLOW));
    if(AVERAGE)printf(",\"average\":%d",AVERAGE);
+   if(!STAGGER)printf(",\"stagger\":0");
    if(COLUMNS)printf(",\"columns\":%d",COLUMNS);
    if(THREADS>1)printf(",\"threads\":%d",THREADS);
    if(EPOCHS!=3||RESTART||SURVIVAL!=.1f||!BUMPS||PLAINADAM)printf(",\"epochs\":%d,\"restart\":%d,\"survival\":%g,\"bumps\":%d,\"plainadam\":%d",EPOCHS,RESTART,(double)(SURVIVAL),BUMPS,PLAINADAM);
@@ -39,6 +40,7 @@ int main(int argc,char**argv){
    printf(",\"spread\":%d,\"spreadweight\":%g,\"headrate\":%g",Atoms,(double)(SPREADWEIGHT),(double)(HEADRATE));
 #endif
 #if SPATIAL
+   if(HEADINIT!=.1f)printf(",\"headinit\":%g",(double)(HEADINIT));
    if(!RESIDUAL||LEAK!=.05f)printf(",\"residual\":%d,\"leak\":%g",RESIDUAL,(double)(LEAK));
 #endif
    if(HARD)printf(",\"hard\":%d,\"hardleft\":%d,\"hardgap\":%d,\"hardclose\":%d,\"hardrun\":%d,\"correct\":%g",HARD,HARDLEFT,HARDGAP,HARDCLOSE,HARDRUN,(double)(CORRECT));

@@ -277,6 +277,17 @@ Paid for Tetrises only after 1,000 updates on line scores, the [simple recipe](R
 - **Without the residual layer and the survival output** (Turbo7's runs, added before any race): the same four seeds, flags and steering, plus `-DRESIDUAL=0 -DSURVIVAL=0`, against the new networks above as their unchanged pairs. Same races, search and judge, and one price of their own set by timing in the same way. The parts can go at full length if the mean over the four pairs is -0.10 or better. They stay if it is below -0.10 by more than twice its error. Anything else is unresolved. These runs decide nothing about the first question.
 - **If three pairs finish well before the fourth,** they may be reported as three of four, but the rule is applied only to all four.
 
+## Rows only at full length (fixed 23 December, 08:25 UTC, before any of these runs)
+
+[At 8,200 updates](RECIPE.md#reading-the-board-by-rows-only) reading the board by rows only is level with search at equal time, 0.16 ± 0.04 Tetrises worse without it, and takes 0.46 times as long to train. Does that hold at full length?
+
+- **Runs:** `-DCOLF=0` on top of the recipe without the residual layer and survival output (RS), everything else as in [the full-length runs](#the-simple-recipe-at-full-length-paid-for-tetrises-fixed-23-december-before-any-race). Seeds 2469936583, 2501002904, 1275129357 and 642556484, steered to a right well at 2,400. The other side is `models/RS-SEED-27800-avg1000.bin`. The network scored is the 1,000-update average.
+- **Two marks from the same runs.** 27,800 updates is the equal-updates test and the one the rule is about. The runs then carry on to 60,400, which is 27,800 / 0.46: equal training time, by the timing already published.
+- **Races:** with search, 340 pieces, blocks 0–7, 2,048 a network, once, the same search and pieces as RS, which plays at price .0007. Rows only gets one price for all eight networks, within 5% of RS's time a move, from timing alone on block 60 before any search score is seen. Tetrises a race, luck out with taught seed 1 as the judge. The error is the spread between the four pairs.
+- **The columns can go at full length** if rows only at 27,800 averages −0.10 or better. They stay if it's below −0.10 by more than twice its error. Anything else is unresolved.
+- **At equal training time,** rows only is called better if it averages at least +0.10 with three of the four pairs ahead. Anything else is "not shown to be better". This can't overturn the rule above.
+- **Beside it:** the difference without search (blocks 0–31, 8,192 races), Tetris rate, topping out and NES score. A run that locks up with every board full is reported as a failure of the recipe. Four seeds, and none are added.
+
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
 
 The four-network teacher missed the [rule set for it](#is-the-four-network-teacher-better-with-search-fixed-23-december-0300-utc-before-any-race) with search. But the 5x teachers were also level under search, and their students set the record. So this tries it, against simply training for longer.
@@ -428,3 +439,30 @@ The yardstick is a forecast fitted to that player's own games. Test players, non
 - **Starts, all new:** 2,000 uneven from both sides (seed 31, from games 3992000000 on) and 4,000 empty (games 3967000000 on). Played once.
 - **Measure:** the gain in win share with luck out, paired by start, on each kind of start separately. The plain gain is reported beside it. It holds if both are over two standard errors.
 - **Beside it, the direct match** (suggested by the coordinator): the version that aims to win against the newest best player itself, on the same 2,000 uneven starts from both sides. Two copies of the best player would win exactly half each, so its win share less 50 is the gain. The forecast of the rival is still the older best player's. No empty boards here, as both sides use one network.
+
+## Players for n or more Tetrises (fixed 23 December, 07:56 UTC, before any rate of a finished network)
+
+Andrew wants players that go for n or more Tetrises out of 10 in 100 pieces, for every n: with even odds, with a known last I, and with the kinder ending (while ten is still possible, three pieces that can't lead to it aren't dealt third from last, and none of those second from last).
+
+- **One network, ten outputs** ([`src/goals.c`](src/goals.c)): the chance of at least k more Tetrises, each for a player who goes for exactly that. Every decision teaches all ten. Two runs for even odds and two for the known last I, from the [100-piece networks](models/hundred), 12,000 updates each, one of each pair with a trace of .5 and one with .875.
+- **Picking:** for each game, one network from its two runs and three averages, on 4,000 games a goal, seeds 5,000,000 on. It's the one with the best mean over n = 5 to 9 of its rate over the ordinary player's. A goal isn't given its own network. (This said 5 to 10 until 08:16 UTC. The ordinary player never makes ten, so ten has no such ratio, and 4,000 games couldn't tell the networks apart on it. No finished network had been played.)
+- **Measured on fresh games,** seeds 6,000,000 on: 20,000 a goal without search and 4,000 with (best four landings, one piece further). For ten, 400,000 and 40,000, each game counted by its exact chance once that's known. Beside each, on the same deals, the ordinary 100-piece player's share of games with n or more.
+- **Are its chances right?** Its claim with 100, 90, ... 10 pieces to come against what then happened, in bands of the claim, for each goal.
+- **The kinder ending** is played, not only calculated. For n of 9 or fewer, is it also kinder to a player who doesn't mean to make ten?
+- **Restarts:** pieces played per n-or-better, counting games given up, without restarts, restarting once the goal is impossible, and by the best rule on the player's own chance. The rule is worked out on one set of games and measured on another.
+
+## How kind is a sequence? (item 35, rule fixed 23 December, before the player's network existed)
+
+From the first 97 pieces of a 100-piece game alone, with no board and no play: what is the chance that our strongest player makes ten Tetrises, or n or more? The last piece is a known I and the ending is point 9's, so the last three depend on the board and aren't in the input.
+
+- **Player:** the first finished network of [players for n or more](#players-for-n-or-more-tetrises-fixed-23-december-0756-utc-before-any-rate-of-a-finished-network), without search. It goes for 10 in one set of games and for 8 in another, on the same deals. If time allows the same is done for every n.
+- **Games:** learning from seeds 20,000,000 on, choosing settings on seeds 30,000,000 on, and the test on seeds 40,000,000 on, looked at once. As many as about an hour of play gives; at least 200,000 test games.
+- **What is learned:** the player's own chance with three pieces to come, which is when the input ends, if it proves honest. Otherwise the result itself. The chance with ten to come is easier to learn from, but leaves out seven pieces of the input, so it's only a help in learning. Tests always count real results.
+- **The ladder,** each on the same test games: (a) the seven counts; (b) counts, counts by quarter, the longest and average wait for an I, and repeats; (c) all the pieces in order, in a network of at most 20,000 weights.
+- **First question: do deals differ enough?** Test games are ranked by (c). If the kindest tenth gives a ten less than twice as often as the unkindest tenth, that's "barely": stop there and say so. The same is reported for 8 or more.
+- **A step adds something** if its log loss on the test games is lower than the step before by more than twice the error of the difference. The size is given as the share of the log loss of a constant guess that is removed.
+- **How much can counts ever say?** 2,000 deals, each shuffled 50 times and played. The spread between deals, less what chance alone gives, against the spread among all games is the most any reading of the counts could explain.
+- **Is it the deal or the player?** The second network and the ordinary 100-piece player play the same test deals. If a deal is kind only to one of them, it isn't the deal.
+- **Honest** means: in twenty equal groups by predicted chance, at least 18 have a real share within two standard errors of the prediction, and none is off by more than four.
+- **For Andrew:** the chance by number of I pieces, and which other counts help or hurt.
+

@@ -1859,6 +1859,22 @@ Both claim about 2 points too much at 5 and 6, and about 1.5 too little at 9. So
 
 The higher the power, the more ten and the less of 5 to 9. No power tried gets both, and every one claims far too much at ten. One training each, so small differences between neighbours could be luck.
 
+**Trained on to 48,000 updates** the first seed gains another 1.21 ± 0.21 points in the mean over 5 to 9. It's the network for goals 1 to 9: [`goals-known-evenly-48000-avg3000.bin`](models/hundred/goals-known-evenly-48000-avg3000.bin). These are the same development deals as above, 10,000 games a goal. The final test on fresh deals is still to come:
+
+| Goal | Ordinary player | At 24,000 | At 48,000 | Gain on the ordinary player | Its claim at the first piece |
+|---|---:|---:|---:|---:|---:|
+| 1 or more | 99.6% | 99.9% | 99.9% | +0.4 ± 0.1 | 100.0% |
+| 2 or more | 98.8% | 99.8% | 99.9% | +1.1 ± 0.1 | 100.0% |
+| 3 or more | 97.6% | 99.3% | 99.5% | +2.0 ± 0.2 | 99.8% |
+| 4 or more | 95.5% | 98.0% | 98.5% | +3.0 ± 0.2 | 99.0% |
+| 5 or more | 90.7% | 94.0% | **95.2%** | +4.5 ± 0.3 | 96.3% |
+| 6 or more | 81.7% | 85.8% | **86.8%** | +5.1 ± 0.5 | 88.8% |
+| 7 or more | 64.3% | 69.0% | **70.0%** | +5.7 ± 0.6 | 72.7% |
+| 8 or more | 35.8% | 44.0% | **46.4%** | +10.6 ± 0.6 | 47.5% |
+| 9 or more | 7.9% | 17.2% | **17.7%** | +9.7 ± 0.4 | 18.2% |
+
+The chances it states are up to 2.7 points too high, a bit more so than at 24,000. More training did nothing for ten: 0.0054% ± 0.0003, with a claim of 0.40%.
+
 Turbo12 finds the same lead over the ordinary player for the first seed on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
 
 ### One network for all ten goals, with the ten player as a teacher

@@ -821,3 +821,35 @@ The best player at 340 pieces is now `models/playouts/tetris-only-1-leaffit-then
 - **Equal time on these starts:** the price is interpolated from three prices on 400 of them. Only times are read. The matches of that step aren't scored.
 - **Measure:** win share with luck out, less 50. The plain share beside it. It holds if both are over two standard errors.
 - **Beside it, deciding nothing:** the correction trained for the network before this one, `models/win/goal-tetris-65.bin`, on the same starts at the same price. On 1,000 development starts it already gained 1.7 ± 0.7 points against the new best player at equal time (2.47 ms a move against 2.43). If the two are level, a correction needn't be trained for every new network.
+
+## An independent start at a 40% Tetris rate (fixed 23 December, 14:29 UTC, before any of these starts)
+
+Every 115,670-weight endless player so far grew from one network that had found Tetrises. Does a new one from random weights live as long, and can one stage do the work of four?
+
+- **What's known:** nothing of this size has been trained from random weights with both outputs. Smaller networks have, [through a series of prices](RESULTS.md#tetrises-per-life-against-size), and a price that finds its own level [fell too low](RESULTS.md#a-price-on-dying-that-finds-its-own-level). A pure survivor is trapped by a high price. At this size the [well is worth about half the gain](RESULTS.md#a-middle-well-for-the-larger-network).
+- **One stage:** [`endless40.sh`](tools/endless40.sh). The price on dying starts at 1,000 Tetrises and moves itself to hold clean play at a 40% Tetris rate (`AIM=.4`). It stays low until the player makes Tetrises, then climbs as it gets better. No survivor, no series of prices, no dial.
+- **Nothing borrowed:** the bank of near-death boards starts empty and fills from the player's own deaths (`BANK_BOARDS=none`).
+- **From the 340-piece recipe:** paid for Tetrises only. The start on line scores isn't needed so far: a random death penalty doesn't fill the boards here, and one trial start took off at 900 updates.
+- **Kept, unlike that recipe:** the survival output, because this rule weighs each landing's risk by the price and can't work without it. The residual layer, because it is only shown to be spare at 340 pieces and 51,898 weights, and dropping it here would mix two questions. The rest is as in [the edge-well chain](tools/endlessdial.sh): rate .0015, mean loss, 64 games, 16 of them from the bank.
+- **Tried before this was written:** seed 41, 300 and 1,300 updates, to see that it runs. Its well wasn't looked at. It isn't used.
+
+**Starts and the well.** Seeds 51 to 54, 4,000 updates each, one core each. The main well is the column with the most Tetrises in 300,000 pieces of clean play.
+
+1. A start counts if it makes at least 20% of lines as Tetrises and column 1 or 10 has at least half of them. The lowest seed that counts goes on. Strength isn't looked at.
+2. If none counts, seeds 55 to 58 do the same with Tetrises outside columns 1 and 10 paid 300 for those 4,000 updates (`EDGE=1`), and normal pay after.
+3. If none counts then either, the start with the largest share in columns 1 and 10 goes on, and the result is reported as that.
+
+This selection is part of the recipe. Its cost, all starts together, is in the training time reported.
+
+**Then to 50,000 updates,** four threads, the learning rate falling over the last 12,500.
+
+- **Quarter mark, 12,500 updates:** the main well again, and Tetrises a life at a 40% rate with search. **Stop if that is under 0.7M,** a quarter of the edge-well dials, or if no price gives 40%. The rate hasn't fallen yet at this mark, so it may well be under its final level.
+- **If the main well has left columns 1 and 10 by then,** the next start that counted takes its place, once. After the quarter mark it runs to the end whatever the well does.
+
+**Judging.** As the edge-well dials were: replay estimates on seed 47, search at the 3 best landings, one ahead, when log risk is above -10, 2M pieces. The price in play is set to give 40%, from a table of rates on other pieces, and the rate with search is measured on 1M. They make 2.79M and 3.09M Tetrises a life, 2.94M together.
+
+- **As good or better:** at least 2.94M.
+- **Level, within what one start can show:** 2.0M to 2.94M. Replay error alone is about 12% on each side, and training luck isn't known.
+- **Worse:** under 2.0M, where the middle wells are.
+- One start can't show that the recipe is reliable. A second would be next if it isn't worse.
+- **It gets more updates:** 50,000 against 19,500. So a win would be for the recipe with its length, not for the single stage alone. Core-hours of both are reported.

@@ -1222,6 +1222,48 @@ The [larger dial](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-piec
 - Plain difference, NES score, Tetris rate and topping out are given beside it. No partial results are read. No reserved blocks.
 - **Not run:** the dial alone for all 1,000 pieces. It was planned here at 19:49 UTC and stopped at the coordinator's word within a minute, unread.
 
+## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:58 UTC; not approved, nothing started)
+
+The 340 record's network (LP) was taught by playouts at 340 pieces. Could the same step, on early boards of 1,000-piece races, teach it what an early death costs there?
+
+**How much is there to win? About 0.1 to 0.2 Tetrises a race, if it's learnt perfectly.** In LP's 6,144 stored races ([1](results/longer-1000/races-step1.csv.gz), [2](results/longer-1000/races-step2.csv.gz)), 159 die with over 340 pieces left. That costs 1.21 ± 0.10 Tetrises a race, but LP already plans for the first 340 of the lost pieces. Only 0.56 ± 0.05 is unpriced. Playing safer costs Tetrises too, so what's gained depends on how fast deaths fall as their price rises:
+
+| Deaths fall as the price to the power | Most that right pricing gains | Early deaths left |
+|---:|---:|---:|
+| −0.5 | 0.10 | 75% |
+| −0.7 | 0.14 | 68% |
+| −1 | 0.18 | 58% |
+
+The larger dial's own [table](results/dial/rate-table-larger-high-1.csv) gives about −0.7 to −0.8 at such prices, from few deaths. This assumes LP prices the first 340 pieces rightly and trades safety for Tetrises as well as the dial does. The same limit holds for every way of pricing early deaths, so for `LATER_WORTH` and the cheaper life above too.
+
+**So I'd only do it if a priced death already pays.** With 4,096 races the error is ±0.09, and a record attempt needs 2 errors over LP, 0.18. That's the most I'd expect from perfect labels. The first playout step at 340 won 0.09 of the 0.37 that perfect choices were worth, about a quarter.
+
+**If it's approved:**
+
+- **A network of its own for the early pieces.** The network sees any number over 340 left as 340. Taught in place, it would carry the dearer death into the last 340 as well. So the new one, NEW, plays while more than 340 are left and LP plays the rest, through `PARTNER=1`.
+- **Positions** come from LP's own 1,000-piece races, with over 340 left, a rival within 75 points, and at most one in three from boards the dial calls safe.
+- **Playouts:** LP's cheap search (two ahead, .01), 6 a landing, 30 pieces, luck out. A death costs the Tetrises still to come in the race. After 30 pieces LP's value stands for the next 340, less the chance of dying times what comes later.
+- **That chance has to come from a model, not from counting.** About 1 playout in 900 dies within 30 pieces, and each costs around 24 Tetrises beyond the plan. Counted plainly, that alone adds about 1,000 points of noise to a playout, where the gaps to be learnt are about 30. The model is the dial's risk that Turbo2 copied into LP, with the luck taken out of it as it is for points.
+- **The search needs one more line of code:** a finished board is worth minus the later pieces, not 0.
+- **Fit:** LP through `fitted/searchfit.c`, the first fit's settings (`RATE=3e-4 HOLD=.03 LEVEL=.1 FREE=1 MARK=10`, the label being the one after 30 pieces), 3,000 steps, seeds 1 and 2.
+
+| Step | Labels | Time, four cores |
+|---|---|---|
+| 1. Code and checks | | about 30 minutes |
+| 2. Pilot: is the noise low enough? | 10,000 positions | about 15 minutes |
+| 3. All labels | 110,000 positions, as the first fit at 340 | about 2.5 hours |
+| 4. Two fits | | not timed yet; the pilot would show |
+| 5. Races, blocks 0–7, 2,048 for each seed | | about 40 minutes |
+| 6. The better seed on blocks 8–23, 4,096 races | | about 40 minutes |
+
+The label times are scaled from 55 core-seconds for 1,000 positions, 42% of them with a rival, at 10 pieces. The races are timed on this machine. Four machines would cut step 3 to about 40 minutes.
+
+- **Stops after the pilot** if the two halves of the playouts agree on the gaps less well than the 340 labels' did.
+- **Worth it:** at least +0.13 over LP on blocks 0–7, both seeds' mean, luck out. Four times the labels isn't planned: at 340 it won nothing more.
+- **Expected:** +0.03 to +0.10, so I'd expect it to fall short of a record attempt.
+
+**My advice:** wait for Turbo2's `LATER_WORTH` races with the copied risk. They price the same deaths in the search with no new labels. If the best of them isn't ahead of LP, don't start this. If it is, first check it on blocks 8–23. Labels could only add what that pricing misses.
+
 ## Handicapped games, first round (fixed 23 December, 16:20 UTC, before any scored game)
 
 How large a handicap makes the player that aims to win and the same network aiming for Tetrises an even match? And does aiming to win gain more or less as the handicap grows?

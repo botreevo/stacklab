@@ -935,6 +935,21 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 
 **Done: it doesn't reach the record.** The step works without a teacher: +0.061 ± 0.013 Tetrises a race over the networks' own starts, +0.038 and +0.084. That leaves them 0.068 ± 0.016 behind Tetris-only 1 and 0.163 ± 0.017 behind the record network, luck out ([results](RECIPE.md#the-records-last-step-without-a-teacher)).
 
+## The simplest recipe, end to end: rows only, then its own games played out (fixed 23 December, 21:01 UTC, before any of its labels)
+
+[The step without a teacher](#can-a-network-that-never-had-a-teacher-reach-the-record-by-the-same-last-step-fixed-23-december-1721-utc-before-any-of-its-labels) gained 0.061 ± 0.013 Tetrises a race, and most of what was still missing was missing from the starts. [Rows only](RECIPE.md#rows-only-at-full-length) is a simpler network, trained in one stage for 105,600 updates at the full rate. How far do its own playouts take it?
+
+- **Networks:** seeds 2469936583 and 2501002904, the first two in [Turbo7's list](#rows-only-at-full-length-fixed-23-december-0825-utc-before-any-of-these-runs), taken for their place in it and not their strength. `models/rows-SEED-105600-avg1000.bin`.
+- **Labels and fit:** exactly as before, with `-DCOLF=0 -DRESIDUAL=0` in every build: 260 chunks a network by its own play, every fourth move, rivals within 75 points, 6 playouts of 10 pieces; rate .0003, `HOLD=.03 LEVEL=.1 FREE=1 MARK=10`, 3,000 steps, seed 1. Label seeds 60701–60960 and 61001–61260, from my range. The shared pruner and two-ahead table, as before, aren't the networks' own.
+- **Races:** set up as [Turbo7's comparison with the best player](#where-does-rows-only-top-out-fixed-23-december-1450-utc-before-training), so that its races of the starts are used: the record's search, with Tetris-only 1's pruner and table. 340 pieces, blocks 0–15, 4,096 a network, once, luck out with taught seed 1 as judge, plain beside it. Turbo7 has the starts on blocks 0–7 at .000058, and I add 8–15. Tetris-only 1 (.0002) and the record network (.00028) have [stored races](results/playouts/races-leaffit-then-playouts.csv.gz) on 0–15.
+- **The gain:** each new network against its own start, at the same number of network evaluations a move, set on block 60 without looking at scores. The result is the mean of the two, with race luck as the error, and it counts if it's more than two of those above 0. Both networks are done whatever the first one gives.
+- **The gap, two ways.** Rows only is quicker to evaluate, so at equal time it looks at about 40% more boards.
+  - **At equal boards:** a second price, matched to the record network's evaluations a move on all 256 races of block 60. This is the stricter one, and the one the rule uses: it reaches the record if the mean gap is −0.05 or better.
+  - **At equal time:** the races of the gain, since the starts' price was set by the clock.
+- **Beside it:** NES score, Tetris rate, topping out, and core-hours from random weights.
+- **Development races.** The record network and Tetris-only 1 were compared on blocks 0–15 when the record candidate was chosen, which flatters the record network slightly. Rows only has played 0–31 without search, but nothing was chosen by that.
+- **Expected, before any label:** a gain of 0.04 to 0.09, and a gap to the record network of 0.10 to 0.20 at equal time.
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.

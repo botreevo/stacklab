@@ -4394,7 +4394,7 @@ The spread says that a game's level is drawn from a range, which is learned from
 | Every count, the last 20 games weighing most (before) | 1.2 | 0.8 | 0.5 | 0.3 | 0.3 |
 
 - **What's lost.** At 3,000 pieces the forecast from a board is off by 2.3 points on average where it was 0.9. More play helps slowly, because a best result only changes now and then.
-- **Improving players come out too low.** From 1.0 to 5.8 over 3,000 pieces: judged 3.9 to 4.4. The old way said 3.7 there, and 4.9 against 4.2 to 4.6 at 10,000.
+- **Improving players come out too low.** From 1.0 to 5.8 over 3,000 pieces: judged 3.9 to 4.4, where the old way said 3.6. Over 10,000 it's 4.2 to 4.6 against 5.0.
 - **Careless in half their games** (1.0 or 6.4, 3.7 in all): judged 5.3 at 3,000 pieces, and 5.9 if they quit the bad ones. That isn't cured, as a best result comes from the good games. For 2.9 or 4.8 it's 3.9 and 4.7, against 3.8.
 - **Quitting.** Someone who quits by the rule needs 30 to 60% fewer pieces for a rare result. Taking everyone to play games out puts such a player 0.4 too high at 3,000 pieces. Taking everyone to quit puts the others 0.6 too low. With half the weight on each it's 0.1 too high and 0.3 too low, so that's what it does.
 - **Each kind of strength starts alike.** Our best player held back by bad luck, and the family of many kinds of player, spread their results almost the same way at the same average: 7 or more in 25% and 26% of games at an average of 5, 5% and 5.5% at 3. So the three numbers give nearly the same average with either.

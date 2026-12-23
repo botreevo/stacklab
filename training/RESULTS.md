@@ -329,7 +329,7 @@ These games were used for nothing else. The players had the same deals, starting
 
 ## Playing to win, 130 lines
 
-**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. Both tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
+**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
 
@@ -643,7 +643,21 @@ The win shares have luck out too.
 - **Correcting a real bias didn't help either.** With search the player makes 24.4 Tetrises from empty and without it 22.2, and its forecasts are of play without search. Yet adding the difference looks worse, if anything.
 - So nothing here went to a fresh test, and the version confirmed above stands. [Every game](results/win/playing-to-win-refits.csv.gz).
 
-**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two and a quarter hours on four cores. The rival's forecast can stay as it is.
+### Playing to win with the new best network
+
+**It holds for the new best network too: aiming to win beats that player itself 52 to 48, in the same time per move. And its correction needn't be trained again for each new network.** The network is `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. The rival is the same network, pruner and table aiming for Tetrises at price .00028, the best player at 340 pieces. [The plan](PLAN.md#playing-to-win-with-the-new-best-network-fixed-23-december-1405-utc-before-its-correction-was-trained-and-before-any-of-these-starts) was fixed first. 2,000 new uneven starts, played once from both sides, price .0028 to aim to win:
+
+| correction (C) trained on games of | games won, luck out (fixed as the measure) | games won, plain | ms a move, against its rival's | Tetrises, against its rival's |
+|---|---:|---:|---:|---:|
+| this network (the test) | **52.1 ± 0.5%** | 52.0 ± 0.5% | 2.42 v 2.47 | 11.46 v 11.79 |
+| the network before it (beside the test, deciding nothing) | 52.8 ± 0.5% | 52.9 ± 0.5% | 2.63 v 2.62 | 11.41 v 11.79 |
+
+- **The new correction is no better than the old one:** 0.7 ± 0.5 points behind it on the same starts, luck out, and 0.9 ± 0.6 plain. That's too little to call it worse. The old one also gained 1.7 ± 0.7 on 1,000 development starts against this rival.
+- **So use `models/win/goal-tetris-65.bin`** with a new network until something shows otherwise. That saves an hour and a quarter of the script below. It has now been carried over to one new network, which grew from the one it was trained for, so a network from elsewhere may still need its own.
+- **Not tested here:** empty boards. The gain there was +3.0 ± 0.6 [with the player before](#aiming-to-win-with-the-newest-best-players-search).
+- [Every game](results/win/playing-to-win-new-best-network.csv.gz). The new correction is `models/win/goal-tetris-leaffit-65.bin`.
+
+**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is, and [the correction probably can too](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive
 

@@ -3672,6 +3672,16 @@ What changed, each step chosen on blocks 16–23. Gains there are against the re
 
 </details>
 
+### Which network goes for the record?
+
+**The test, fixed on 23 December at 04:50 UTC before its races.** Two players with the [better search](#better-search-with-the-same-network), each with a pruner and table fitted to its own games:
+
+- **A:** taught seed 1 (`five-pair-1-24000-avg3000`) at .00025, already played there.
+- **B:** `tetris-only-1-24000-avg3000`, built with `-DTETRIS_ONLY=1`, at .0002, with [its pruner](models/pruner/tetris-only-1-24000-avg3000-medium.net) and [its table](models/adaptive/tetris-only-1-24000-avg3000-three-ahead.txt).
+- **Equal time, set by timing alone:** over 240 races taking turns, A takes 1.022 ± 0.017 times the record setting's time and B 0.999 ± 0.017.
+- **Races:** blocks 24–31, 2,048 each, once. Neither player's settings were chosen there.
+- **Rule, the coordinator's:** more Tetrises a race with the luck out goes forward, judged by taught seed 1. Within one standard error it's A, which tops out less. Taught seed 2 as judge, the plain difference, NES score and topping out are given beside it.
+
 ### Training for Tetrises against training for NES score
 
 **With search, the declared test shows no clear gain: networks trained for Tetrises only make 0.04 ± 0.04 more Tetrises a race than the same networks trained on for NES score. With the luck taken out it is +0.13 ± 0.01, ahead on both seeds. They give up 0.56 ± 0.11 points of max in NES score and top out in 14.7% of races, not 3.6%.** So in strong play the choice of goal matters little: about half a percent of the Tetrises.

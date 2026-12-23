@@ -48,6 +48,13 @@ These remove or simplify parts of the recipe, for the ablations in [RECIPE.md](R
 
 `-DTETRIS_ONLY=1` pays for Tetrises only. From random weights that can lock up for good, with every board full: one seed of two did, and the other took off after about 500 updates. `-DNESFIRST=1000` avoids it: the trainer pays the usual line scores for its first 1,000 updates and then for Tetrises only. `race` built with the same flags always plays for Tetrises, and gives the usual score in the `nes` column.
 
+**Faster, with AVX-512:** `-DSWIFT=1` beside `-DFAST=1` plays, labels and trains exactly as before, in less time. `-DSWIFT=2` also rounds the sums to 16 bits, which changes a few choices ([what each saves](RESULTS.md#swift-the-same-play-in-a-third-less-time)). Both are off by default.
+
+- **By script:** put `SWIFT=1` before `tools/playout_labels.sh`, `disagree_labels.sh`, `changes.sh`, `playrace.sh`, `again_labels.sh`, `endless40.sh`, `endlessdial.sh`, `larger-high-test.sh` or `longer-high.sh`, with a new output directory so that it builds afresh.
+- **By hand:** add it to `CFLAGS`, or to `FLAGS` for `tools/raredeaths.py`, `searchedlives.py` and `lifetimes.py`.
+- **`SWIFT=2` is for playing, not training,** and for networks with columns, on one thread. Say so when you report its results.
+- Without AVX-512 the build fails or the program stops with an illegal instruction. Shapes whose hidden layer isn't a multiple of 16, and builds with a clock, a budget or a told last piece, only get the faster landings.
+
 To compare recipes at equal time, [`tools/timed.py`](tools/timed.py) trains by the clock instead of by update count, and finishes a decayed copy from each time mark. Update costs differ too much to guess: a width-32 update with seven-piece targets costs about 4.9 ordinary ones.
 
 [`tools/longgames.py`](tools/longgames.py) scores players in races of several lengths and in continuous play, on blocks 0–31, with differences paired by seed and by block. It also writes survival curves: how many races are still alive, and deaths per million, at each stage of a race.

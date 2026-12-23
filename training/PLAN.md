@@ -1437,4 +1437,14 @@ How much would a faster player gain, and can we have one? [Playing close calls o
 
 The code goes into the shared evaluation files behind a build switch, off by default, and the default build must play exactly as before.
 
-**Done, stopped after step 1.** Twice the time gains 0.019 ± 0.020 Tetrises, under 0.05 ([results](RESULTS.md#more-time-for-the-record-player-nothing-to-gain)). Steps 2 and 3 had been started while those races ran, so there's also [a build that plays the same in 24% less time](RESULTS.md#the-same-play-in-a-quarter-less-time).
+**Done, stopped after step 1.** Twice the time gains 0.019 ± 0.020 Tetrises, under 0.05 ([results](RESULTS.md#more-time-for-the-record-player-nothing-to-gain)). Steps 2 and 3 had been started while those races ran, so there's also [a build that plays the same in a third less time](RESULTS.md#swift-the-same-play-in-a-third-less-time).
+
+## Do 16-bit numbers cost anything? (fixed 23 December, 21:35 UTC, before any scored race or life)
+
+`-DSWIFT=2` keeps the shares of the hidden sums in 16 bits, for the value network and the pruner ([small.h](src/small.h)). The pruner's last two layers use 16-bit weights too. Requested by the coordinator, for cheaper labels and long lives. On stored positions from block 60 values move by 1.3 points (typical size, 13 at worst), 37 of 10,396 choices without search change, and the pruner keeps the same landings in the same order 99.2% of the time.
+
+1. **340 pieces, the same search:** `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` with its usual pruner and table at .00028, blocks 0–31, 8,192 races, against the same player with `-DSWIFT=1`, luck out ([luck.py](tools/luck.py)). **It passes if it loses no more than 0.02 Tetrises.** The error should be about 0.007.
+2. **Lives at a 40% Tetris rate:** the 115,670-weight dials, `models/tetris-s24-36-24-96-dial-1.bin` and `-2`, each at the price its table gives for 40%, with the usual search (best 3, one ahead, above -10). Replay estimates by [raredeaths.py](tools/raredeaths.py), 1M pieces of play, replay seeds 61 to 64, `-DSWIFT=2` against `-DSWIFT=1` on the same seeds. **It passes if the eight ratios of Tetrises a life average, on a log scale, within two errors of 1.** The error should be about 6%, so a loss under about 12% could go unseen.
+
+Whatever fails stays off for that use, and the note on how to switch it on will say so. No block above 31 is used.
+

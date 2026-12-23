@@ -5597,23 +5597,27 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 - **Less than the older player suggested** (about 0.07 for twice the time, from [0.115 ± 0.032 for three times](#how-much-is-left-in-the-search)), but within the errors: 0.06 would still fit here. That figure also came with looser pruning, which this didn't try.
 - [Every race](results/playouts/races-more-time.csv.gz).
 
-### The same play in a quarter less time
+### SWIFT: the same play in a third less time
 
-**Built with `-DSWIFT=1`, the searching players make every move as before in 24% less time:** 1.22 ms a move against 1.60 on one busy core, and 1.30 against 1.73 with four cores busy. It's off by default. It needs AVX-512, so it's for our own races, labels and self-play, not the browser.
+**Built with `-DSWIFT=1`, our searching players, labels, endless play and training come out exactly as before in 16% to 43% less time.** It's off by default and needs AVX-512, so it's for our own work, not the browser. [How to switch it on](README.md#build-and-run).
 
-| Where the time went before | Share |
-|---|---:|
-| Value network: new shares of its hidden sums | 26% |
-| Value network: adding the shares up | 12% |
-| Value network: last layers | 11% |
-| Pruner | 27% |
-| Finding landings and the boards after them | 19% |
-| Search and the rest | 5% |
+| What | Before | `SWIFT=1` | Less | `SWIFT=2`, 16 bits |
+|---|---:|---:|---:|---:|
+| 340-piece record player, a move | 1.66 ms | 1.09 ms | 34% | 0.82 ms |
+| Playout labels, 300 positions | 11.6 s | 6.6 s | 43% | 5.4 s |
+| Labels where networks disagree, 26 positions | 3.45 s | 2.44 s | 29% | 1.97 s |
+| Close calls played out in a race, 16 playouts | 16.5 s | 11.5 s | 30% | not timed |
+| Larger dial at 10,000 pieces, best 3 two ahead, a move | 0.79 ms | 0.50 ms | 36% | not timed |
+| Larger dial, endless, usual search or none, a move | 54 µs | 37 µs | 31% | 27 µs |
+| Endless training, larger network, one thread, 100 updates | 36.3 s | 29.3 s | 19% | not for training |
+| The same on four threads, 150 updates | 17.4 s | 14.4 s | 17% | not for training |
 
-- **What changed:** landings are found with whole vectors of columns, in a quarter of the time ([landings.h](src/landings.h)). The pruner scores tucks only when a board has one. Cached sums are fetched before they're needed.
-- **Checked:** 1.4 million landings came out the same in the same order ([tests/swift.c](tests/swift.c)). Block 0's 256 races are the same as the record player's, and so are shorter runs without search, at 1,000 pieces, with `SYM=2` and with a mirrored pruner. The default build also plays as before.
-- **How much it saves depends on the search:** 21% at 1,000 pieces with a fixed search, 8% with `SYM=2`, about nothing without search.
-- **16-bit numbers for the value network** were tried but not finished. With them a move took about 1.00 ms, about 40% less than now, and values moved by 1.3 points (typical size). They changed 37 of 10,396 choices without search. It wasn't raced, and the pruner wasn't done.
+- **Checked:** the same bytes out for everything in the first two columns: races, labels, boards, risky spells and trained weights. 1.4 million landings came out the same in the same order ([tests/swift.c](tests/swift.c)).
+- **What changed:** landings are found with whole vectors of columns, in a quarter of the time ([landings.h](src/landings.h)). The pruner scores tucks only when a board has one. The hidden layer's weights are copied to where their rows start on cache lines, which alone saved about a fifth in endless play. Shares are fetched before they're needed, and 2,048 of each are kept, not 256.
+- **Part of the gain is for everyone:** the pruner's weights now start on a cache line in every build, which takes 11% off the 340 player. And the labelling scripts now remember earlier values, as races do (`MEMO`), which takes 12 to 15% off labels.
+- **Training gains least** because most of its time goes on the learning step, which this doesn't touch.
+- **`SWIFT=2` isn't raced yet.** [The test](PLAN.md#do-16-bit-numbers-cost-anything-fixed-23-december-2135-utc-before-any-scored-race-or-life) was fixed first. Until it's read, don't use it for results.
+- Times are one core of an idle machine, except the four-thread row and the larger dial's row at 10,000 pieces, which had other jobs beside it.
 
 ### Training for Tetrises against training for NES score
 

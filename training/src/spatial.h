@@ -42,6 +42,9 @@ static Table online,slow;
 static float basis[CAP+1+DIAL+CLOCKED][INPUTS];
 static float logit(const Net *net,const Cache *c){
  float z=net->win[D];
+#if SWIFT>1
+#pragma omp simd reduction(+:z)
+#endif
  for(int j=0;j<D;j++)z+=net->win[j]*c->sum[j];
  return z;
 }
@@ -191,7 +194,7 @@ static float nearby(const Base *z,const Board *b,const Net *net,const Table *tab
 // column's on 3 board columns, so both are cached: candidate boards differ by one piece. An entry
 // depends only on its key, so values do not depend on the order of evaluation.
 #ifndef WAYS // cached entries per row or column. Values do not depend on it.
-#define WAYS 256
+#define WAYS (SWIFT?2048:256)
 #endif
 enum {Ways=WAYS};
 #ifndef CACHES // networks cached at once, for averages in eval.c. cacheAt picks one.
@@ -207,15 +210,39 @@ static struct {
 } shares[CACHES][THREADS] __attribute__((aligned(64)));
 #define cache caches[cacheAt]
 #define share shares[cacheAt][me]
-#if SWIFT && FAST && !CLOCKED && !BUDGETS && !TOLD && !DIAL && THREADS==1 && D%16==0
-#define SWIFTVALUE 1
+#if SWIFT && FAST && !CLOCKED && !BUDGETS && !TOLD && D%16==0
+#define SWIFTVALUE SWIFT
+#define KEEPCLOCK (!DIAL&&THREADS==1) // a dial's inputs change with the price
+static int tabled; // how many times a cache was filled
+#if KEEPCLOCK
 static char clockKnown[CACHES][CAP+1]; // see cached
+#endif
+static struct {float dense[F][D],residual[D][D];} level[CACHES] __attribute__((aligned(64))); // copies of the weights whose rows start on cache lines
+#define DENSE level[cacheAt].dense
 #else
 #define SWIFTVALUE 0
+#define DENSE net->dense
+#endif
+#if SWIFTVALUE>1
+#if !COLF || THREADS>1
+#error "SWIFT=2 is for one thread and networks with columns"
+#endif
+#define SN value_
+#define SR R
+#define SC C
+#define SD D
+#include "small.h"
+static value_Small small[CACHES] __attribute__((aligned(64)));
 #endif
 static void tabulate(const Net *net,const Table *table){
 #if SWIFTVALUE
+ tabled++;memcpy(level[cacheAt].dense,net->dense,sizeof net->dense);
+#if KEEPCLOCK
  memset(clockKnown[cacheAt],0,sizeof clockKnown[0]);
+#endif
+#if RESIDUAL
+ memcpy(level[cacheAt].residual,net->residual,sizeof level->residual);
+#endif
 #endif
  for(int i=0;i<THREADS;i++){memset(shares[cacheAt][i].rowKey,0,sizeof share.rowKey);memset(shares[cacheAt][i].colKey,0,sizeof share.colKey);}
  for(int x=0;x<10;x++)for(int p=0;p<Patterns;p++){
@@ -224,6 +251,9 @@ static void tabulate(const Net *net,const Table *table){
  if(C)for(int y=0;y<18;y++)for(int p=0;p<Patterns;p++){
   float z[C];memset(z,0,sizeof z);mul(H,C,1,table->t[p],(const float*)(net->cols+y*H),z);memcpy(cache.col[y][p],z,sizeof z);
  }
+#if SWIFTVALUE>1
+ value_setup(small+cacheAt,cache.row[0][0],cache.col[0][0],net->rows[10*H],net->cols[18*H],net->dense[0],LEAK);
+#endif
 }
 #ifndef FAST // FAST=1 computes the shares with AVX-512: the same function, rounded differently
 #define FAST 0
@@ -261,7 +291,7 @@ static const float *rowShare(const Board *b,const Net *net,int y){
  int w=way(key);float *part=share.rowPart[y][w];if(share.rowKey[y][w]==key)return part;
 #if FAST
  const float *t[10];float z[R];for(int x=0;x<10;x++)t[x]=cache.row[x][window(b,y,x)];
- total(R,net->rows[10*H],10,t,z);product(R,z,(const float*)(net->dense+y*R),part);share.rowKey[y][w]=key;return part;
+ total(R,net->rows[10*H],10,t,z);product(R,z,(const float*)(DENSE+y*R),part);share.rowKey[y][w]=key;return part;
 #else
  float z[R],h[D]={0};memcpy(z,net->rows[10*H],sizeof z);
  for(int x=0;x<10;x++){const float *t=cache.row[x][window(b,y,x)];
@@ -277,7 +307,7 @@ static const float *colShare(const Board *b,const Net *net,int x){
  int w=way(key);float *part=share.colPart[x][w];if(share.colKey[x][w]==key)return part;
 #if FAST
  const float *t[18];float z[C];for(int y=0;y<18;y++)t[y]=cache.col[y][window(b,y,x)];
- total(C,net->cols[18*H],18,t,z);product(C,z,(const float*)(net->dense+18*R+x*C),part);share.colKey[x][w]=key;return part;
+ total(C,net->cols[18*H],18,t,z);product(C,z,(const float*)(DENSE+18*R+x*C),part);share.colKey[x][w]=key;return part;
 #else
  float z[C],h[D]={0};memcpy(z,net->cols[18*H],sizeof z);
  for(int y=0;y<18;y++){const float *t=cache.col[y][window(b,y,x)];
@@ -288,24 +318,71 @@ static const float *colShare(const Board *b,const Net *net,int x){
 #endif
 }
 #if SWIFTVALUE
+// finish, with the sums in registers.
+static inline float finishSwift(const Net *net,const __m512 *a,Cache *c){
+ enum {V=D/16};const __m512 none=_mm512_setzero_ps(),leak=_mm512_set1_ps(LEAK);
+#define ACTIVE(v) ({__m512 v_=(v);_mm512_mask_mul_ps(v_,_mm512_cmp_ps_mask(v_,none,_CMP_NGT_UQ),v_,leak);})
+ for(int j=0;j<V;j++)_mm512_storeu_ps(c->h+16*j,ACTIVE(a[j]));
+#if RESIDUAL
+ __m512 z[V];for(int j=0;j<V;j++)z[j]=_mm512_loadu_ps(net->residual[D]+16*j);
+ for(int i=0;i<D;i+=8){
+  const float *w=level[cacheAt].residual[i];__m512 x[8];
+#pragma GCC unroll 8
+  for(int k=0;k<8;k++)x[k]=_mm512_set1_ps(c->h[i+k]);
+#pragma GCC unroll 8
+  for(int j=0;j<V;j++){
+   __m512 e=_mm512_fmadd_ps(x[0],_mm512_load_ps(w+16*j),_mm512_mul_ps(x[1],_mm512_load_ps(w+D+16*j))); // as the compiler fuses mul's
+#pragma GCC unroll 8
+   for(int k=2;k<8;k++)e=_mm512_fmadd_ps(x[k],_mm512_load_ps(w+k*D+16*j),e);
+   z[j]=_mm512_add_ps(z[j],e);
+  }
+ }
+ for(int j=0;j<V;j++)_mm512_storeu_ps(c->branch+16*j,ACTIVE(z[j]));
+#else
+ memset(c->branch,0,sizeof c->branch);
+#endif
+#undef ACTIVE
+ float v=net->out[D];
+#pragma omp simd reduction(+:v)
+ for(int j=0;j<D;j++){c->sum[j]=c->h[j]+c->branch[j];v+=c->sum[j]*net->out[j];}
+ return v;
+}
 // The same sums in the same order, but every share is asked for before the first is needed, and the totals stay in registers.
+#if KEEPCLOCK
 static float clockShare[CACHES][CAP+1][D];
+#endif
 static float cached(const Board *b,const Net *net,Cache *c){
  if(b->finished)return 0;
+#if SWIFTVALUE==1
  uint64_t key[28];const float *part[28];uint32_t r[21];const int n=18+Columns;
  for(int y=0;y<21;y++)r[y]=row(b,y);
  for(int y=0;y<18;y++){key[y]=1ull<<63|(uint64_t)r[y]<<36|(uint64_t)r[y+1]<<24|r[y+2]<<12|r[y+3];int w=way(key[y]);part[y]=share.rowPart[y][w];key[y]^=share.rowKey[y][w];}
  for(int x=0;x<Columns;x++){uint64_t k=1ull<<63|(uint64_t)(x<9?b->cols[8-x]:0xfffff)<<40|(uint64_t)b->cols[9-x]<<20|(x?b->cols[10-x]:0xfffff);int w=way(k);part[18+x]=share.colPart[x][w];key[18+x]=k^share.colKey[x][w];}
  for(int i=0;i<n;i++)for(int j=0;j<D;j+=16)_mm_prefetch((const char*)(part[i]+j),_MM_HINT_T0);
  for(int i=0;i<n;i++)if(key[i]){if(i<18)rowShare(b,net,i);else colShare(b,net,i-18);}
+#endif
+#if KEEPCLOCK
  float *clock=clockShare[cacheAt][b->horizon];
  if(!clockKnown[cacheAt][b->horizon]){clockKnown[cacheAt][b->horizon]=1;memset(clock,0,sizeof clockShare[0][0]);mul(INPUTS,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),clock);}
- float h[D];__m512 a[D/16];for(int j=0;j<D/16;j++)a[j]=_mm512_loadu_ps(clock+16*j);
+#else
+ static PERTHREAD struct {int fill,at;float x[INPUTS],sum[D];} last; // the last one is often the next one's
+ if(last.fill!=tabled||last.at!=cacheAt||memcmp(last.x,basis[b->horizon],sizeof last.x)){
+  last.fill=tabled;last.at=cacheAt;memcpy(last.x,basis[b->horizon],sizeof last.x);memset(last.sum,0,sizeof last.sum);
+  mul(INPUTS,D,1,last.x,(const float*)(net->dense+Spatial),last.sum);
+ }
+ const float *clock=last.sum;
+#endif
+ __m512 a[D/16];
+#if SWIFTVALUE>1
+ value_Small *s=small+cacheAt;int16_t h[D] __attribute__((aligned(64)));value_sums(s,b->cols,b->rows,h);
+ for(int j=0;j<D/16;j++)a[j]=_mm512_fmadd_ps(_mm512_loadu_ps(s->back+16*j),_mm512_cvtepi32_ps(_mm512_cvtepi16_epi32(_mm256_load_si256((const __m256i*)(h+16*j)))),_mm512_add_ps(_mm512_loadu_ps(clock+16*j),_mm512_loadu_ps(s->middle+16*j)));
+#else
+ for(int j=0;j<D/16;j++)a[j]=_mm512_loadu_ps(clock+16*j);
  for(int i=0;i<n;i++)
 #pragma GCC unroll 8
   for(int j=0;j<D/16;j++)a[j]=_mm512_add_ps(a[j],_mm512_loadu_ps(part[i]+16*j));
- for(int j=0;j<D/16;j++)_mm512_storeu_ps(h+16*j,a[j]);
- return finish(net,h,c);
+#endif
+ return finishSwift(net,a,c);
 }
 #else
 static float cached(const Board *b,const Net *net,Cache *c){

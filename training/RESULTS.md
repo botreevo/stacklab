@@ -1946,6 +1946,26 @@ The search looks two pieces ahead and then trusts the network. Here the network 
 
 [Every fit](results/leaf-fit.csv) · [every race](results/leaf-fit-races.csv.gz) · [the networks](models/leaves/). Boards come from [`leaves.c`](src/leaves.c), labels from [`leaflabels.c`](src/leaflabels.c), and the fit is [`leaffit.c`](fitted/leaffit.c).
 
+### Taught by both the search's opinion and playouts
+
+**It doesn't make more Tetrises than playouts alone: +0.002 ± 0.013 against the two [four-times networks](#four-times-the-labels), race for race.** Both combined networks lead Tetris-only 1, by 0.076 ± 0.016 on average, though they leave much less error on validation positions than either parent.
+
+One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,040 chunks also with the search's labels. `PLAY` is the weight of the playouts. 4,096 paired races each on blocks 0–15 with the record's search, at price .00025, which gives 963 and 979 network evaluations a move against 980.
+
+| | Error removed, validation | Tetrises, luck out | Lead, luck out | Lead, plain | NES score, % of max | Topped out | Average luck, points |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Both, `PLAY=5` | 23.0 ± 2.2% | 24.35 ± 0.01 | +0.074 ± 0.018 | +0.113 ± 0.054 | 75.27 | 16.2% | +54 ± 61 |
+| **Both, `PLAY=15`** | 24.2 ± 2.3% | 24.36 ± 0.01 | +0.077 ± 0.018 | +0.094 ± 0.054 | 75.22 | 17.2% | +26 ± 60 |
+| Search's opinion only, mean of two | 17.4% | 24.32 | +0.041 ± 0.016 | | 74.98 | 17.7% | |
+| Playouts only, mean of two | 17.5% | 24.36 | +0.074 ± 0.016 | | 75.11 | 17.5% | |
+| Tetris-only 1 | | 24.28 ± 0.01 | | | 74.98 | 13.8% | +4 ± 61 |
+
+- **`PLAY=15` goes on,** by the [rule fixed before the races](PLAN.md): the two are level (0.003 ± 0.016), and it has the lower error.
+- **Three kinds of teaching stop at about the same lead,** 0.07 to 0.09, whatever error is left. One suspect is the search around them: they all race with a pruner and a table made for Tetris-only 1. Turbo2 finds that pruner drops the best reply on 4.6 and 5.0% of these two networks' boards, against 4.0% of Tetris-only 1's own.
+- Still to come: the one test on new positions, together with Turbo3's network taught by one after the other.
+
+[Every fit](results/both-labels.csv) · [every race](results/both-labels-races.csv.gz) · [the networks](models/leaves/)
+
 ## Learning from a cohort
 
 Andrew's idea: train several networks from scratch, combine their values into one teacher, fit one network to it, copy that back into several, continue self-play, and repeat while it improves. The hope is that networks stop being stuck in the first way of playing they find.

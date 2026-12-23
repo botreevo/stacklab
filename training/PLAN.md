@@ -1481,7 +1481,40 @@ The levels differ because this network's risk has a floor, about -9 at 60% and -
 
 There's little room to go lower: once the level reaches the floor, nearly every board is searched. The time then rises more than tenfold.
 
-## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; not approved, nothing started)
+## The one-stage recipe at a high Tetris rate, for 10,000 pieces (fixed 24 December, 00:15 UTC, before any of these starts)
+
+The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) makes 1.4 times the Tetrises a life of the dials at a 40% rate, for the same updates. Does it also beat our best 10,000-piece player, the [larger dial](results/dial/larger-high-plan.md)? And does it live longer at the same rate? Turbo11 trains one at 60% beside this one, the same but for the rate, if they agree.
+
+**The rate to hold is 65%, not 70%** (asked of the coordinator, not answered yet). The recipe holds play without search. The larger dial's 69.6% at 10,000 pieces is with search. Without it, its finished races are at 65.0% (216 of [these](results/dial/larger-high-gate.csv)), and its [rate table](results/dial/rate-table-larger-high-1.csv) at the prices of a race gives 65.0% as well. No price in that table gives more than 68.9%.
+
+**Settings,** [`endless40.sh`](tools/endless40.sh) with `AIM=.65 LEAST=10 GAIN=6 SWIFT=1 ALL=42900`:
+
+- **Floor: a life worth 10 Tetrises, not 300.** The table puts a life at about 260 at 65%, so 300 would block it. The start stays 1,000.
+- **The price moves 6% for each point the rate is off, not 2%.** Near 65% the rate moves about 1.3 points for each factor of e in the price, against about 6 at 40%. It still moves by at most a factor of 2 in 500 updates.
+- **42,900 updates,** as many as the larger dial and the network it grew from (19,500 + 23,400), the learning rate falling over the last quarter. Everything else as at 40%.
+
+**Starts:** seeds 71 to 74, 4,000 updates each. One counts if at least 20% of its lines are Tetrises and columns 1 and 10 together have at least half of them. The lowest seed that counts goes on. If none does, seeds 75 to 78 with `EDGE=1`, then the largest share in those columns. While the price is on its floor the target changes nothing, so these starts would do for 60 or 70% too.
+
+**Can the price hold the rate?** A look at 12,500 updates, over the last 2,000:
+
+- **Holds:** the price is off its floor and clean play averages within 1 point of 65%. It trains on.
+- **Stops:** still on the floor and under 60%.
+- **Anything else:** it trains on to 20,000 and must hold by then, or it stops.
+
+**First read at 42,900 updates, without search:** 10,000-piece races, block 0, all 256, the price of a life following the pieces left by its own rate table, against the finished larger dial on the same pieces, luck out by high dial 1. **It goes on if it isn't behind by more than 2 standard errors.** Topping out is reported beside it.
+
+**If it goes on:**
+
+1. **With search at equal time:** its own pruner by `tools/refit.sh`, best 3 two ahead, as the larger dial plays, block 1 races 0–159. The share the pruner keeps is set by time alone, on other races. It's a candidate for a confirmation if it leads by at least 5 Tetrises and more than 2 standard errors.
+2. **Tetrises a life, without search:** at 60% by replay, seeds 1 and 2, and at 64% by 20M pieces of direct play, both networks. Longer means at least 1.25 times on average over the two rates.
+
+**Limits:** one training seed. The recipe looks 100 pieces ahead (discount .99) and the larger dial 333 (.997), so a loss could be the recipe or that. No reserved blocks.
+
+**Times, UTC, rough:** starts 00:20 to 01:15, trained by about 04:00, the first read by 04:45.
+
+## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
+
+**Not started, 23:52 UTC.** The gain expected below is only +0.03 to +0.10 Tetrises, and pricing these deaths in the search showed no more than +0.14 ± 0.08 over the same network without it.
 
 The 340 record's network (LP) was taught by playouts at 340 pieces. Could the same step, on early boards of 1,000-piece races, teach it what an early death costs there?
 

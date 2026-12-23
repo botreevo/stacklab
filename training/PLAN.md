@@ -823,7 +823,7 @@ The best player at 340 pieces is now `models/playouts/tetris-only-1-leaffit-then
 - **Measure:** win share with luck out, less 50. The plain share beside it. It holds if both are over two standard errors.
 - **Beside it, deciding nothing:** the correction trained for the network before this one, `models/win/goal-tetris-65.bin`, on the same starts at the same price. On 1,000 development starts it already gained 1.7 ± 0.7 points against the new best player at equal time (2.47 ms a move against 2.43). If the two are level, a correction needn't be trained for every new network.
 
-## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:20 UTC, before any scored race)
+## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
 
 The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.
 

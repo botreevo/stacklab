@@ -12,7 +12,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | The same full-length recipe without the residual layer and the survival output, on the same four seeds as Turbo4 | Judged by the plan Turbo4 wrote | about 13:00 |
+| Turbo7 | The same full-length recipe without the residual layer and the survival output, on the same four seeds as Turbo4 | The same set reading the board by rows only, at full length, and at equal training time if it fits. The set running now is judged by the plan Turbo4 wrote | about 13:00 |
 | Turbo1 | Playing to win beats aiming for Tetrises at equal time with search, confirmed on fresh starts: +2.3 ± 0.6 points of win share from empty boards, +3.4 ± 0.5 from uneven ones. Now playout labels for Turbo3 | The same on top of the new record search, plan fixed | 09:45, then about 11:30 |
 | Turbo2 | Searching while training: +0.06 ± 0.02 over ordinary training per update, but no gain per hour, so stopped. Now making playout labels with Turbo3, four times as many as before | Whether a second round, with the improved network's own playouts, gains again | about 08:10, eight times by 12:00 |
 | Turbo3 | Taught by low-noise playouts: +0.090 ± 0.018 Tetrises over the record network with luck out. Now four times the labels, two seeds | Eight times, or a second round | about 10:00 |
@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | **Item 33:** training one network that aims for n or more Tetrises in 100 pieces, for every n | When to restart: pieces per n-or-better with no restarts, restarting when it is impossible, and the best rule (with Turbo13's `newgame.py`). Then training for restarts | network about 09:45, rates 10:00 to 10:45, restarts about 11:15 |
 | Turbo13 | Packaging luck and the live forecast for the playable prototype: one network with the player's level as an input | **Item 34:** players who are careful in some games and careless in others, whom every forecast so far gets wrong; restart cut-offs for rarer targets | about 10:00 |
 | Turbo14 | The dial at 115,670 weights passed: over twice the Tetrises a life at 40% and 35%. Now what the dial costs against a fixed rate, and putting it in the demo | Whether the gain is the well or the size | about 08:30 |
-| Turbo15 | Without the residual layer and survival output the recipe is level with search too (0.00 ± 0.04). Now without the column half of the network | Two smaller parts overnight | about 07:00 |
+| Turbo15 | The column half of the network goes too: level with search (0.00 ± 0.01), in under half the training time. Now two small parts, eight seeds each: the output's starting scale and the staggered clocks | The same with search for whichever are level | about 10:50 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

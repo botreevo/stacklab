@@ -1155,6 +1155,8 @@ The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 
 - **Beside every score:** plain difference, Tetris rate, NES score, average luck, topping out, and deaths by how many pieces were left.
 - No partial results are read. No reserved blocks are used.
 
+**Done, 18:15 UTC: no record attempt.** Step 1 chose LP with no death price; 9, 22 and 44 all scored below it. Step 2 at .0004: +0.242 ± 0.088 with luck out, under the 0.25 set above ([results](RESULTS.md#the-340-piece-records-network-at-1000-pieces-not-confirmed)).
+
 ## Handicapped games, first round (fixed 23 December, 16:20 UTC, before any scored game)
 
 How large a handicap makes the player that aims to win and the same network aiming for Tetrises an even match? And does aiming to win gain more or less as the handicap grows?

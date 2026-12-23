@@ -1,0 +1,10 @@
+rc build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin
+s8 build/r-s8 build/j-s8.so nets/s8.bin nets/s8.bin
+s4 build/r-s4 build/j-s4.so nets/s4.bin nets/s4.bin
+c59 build/r-c59 build/j-c59.so nets/c59.bin nets/c59.bin
+c14 build/r-c14 build/j-c14.so nets/c14.bin nets/c14.bin
+c14-judged build/r-c14 build/j-rc.so nets/rc.bin nets/c14.bin
+s8-judged build/r-s8 build/j-rc.so nets/rc.bin nets/s8.bin
+rc-near5 build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin .05 near
+rc-near10 build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin .10 near
+rc-near20 build/r-rc build/j-rc.so nets/rc.bin nets/rc.bin .20 near

@@ -1,5 +1,6 @@
 /* A player's forecast of its own Tetrises to come (forecast.h), from its own races at even odds. No search.
 
+   LAPSE in the environment is the chance of a slip to a near landing: slips.h.
    forecast gather MODEL SEED GAMES KEEP OUT > games     plays GAMES races and writes KEEP boards of each to OUT, with what
              followed. 45% are 340 pieces, 15% 100, the rest anywhere from 20 to 339. A line for each: length,tetrises,topped
              With FORECAST and LUCK_TABLE set, luck between -2.5 and 2.5 is dealt up to a piece picked at random and the boards are
@@ -14,7 +15,7 @@ typedef struct {uint16_t rows[20];int16_t left;uint8_t come,topped;} Kept;
 static Board fromKept(const Kept *k){Board b={0};for(int i=0;i<20;i++){b.rows[i]=k->rows[i];for(int j=0;j<10;j++)if(k->rows[i]>>j&1)b.cols[9-j]|=1u<<(19-i);}return b;}
 static uint32_t scatter(uint32_t x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^x>>16;}
 static void gatherGames(uint32_t seed,int games,int keep,const char *out){
- FILE *f=fopen(out,"wb");assert(f);const char *table=getenv("LUCK_TABLE");static Forecast fore;
+ FILE *f=fopen(out,"wb");assert(f);const char *table=getenv("LUCK_TABLE");double lapse=getenv("LAPSE")?atof(getenv("LAPSE")):0;static Forecast fore;
  if(table){FILE *h=fopen(getenv("FORECAST"),"rb");assert(h&&fread(&fore,sizeof fore,1,h)==1);fclose(h);}
  for(int g=0;g<games;g++){
   Pieces rng={scatter(seed*1000003u+g)},dice={scatter(seed*1000003u+g)^0x9e3779b9u};double u=uniform(&dice);int length=u<.45?340:u<.6?100:20+(int)(uniform(&dice)*320);
@@ -23,8 +24,9 @@ static void gatherGames(uint32_t seed,int games,int keep,const char *out){
   while(n<length&&!b.finished){
    Kept *k=r+n;memcpy(k->rows,b.rows,sizeof k->rows);k->left=length-n;k->come=made;n++;
    int q=nextPiece(&rng);
-   if(n<=even){double x[7],all=0;for(int i=0;i<7;i++)all+=x[i]=luckWorth(&fore,b,i,length-n,made,w);double at=uniform(&dice)*all;for(q=0;q<6&&(at-=x[q])>=0;)q++;}
-   b=move(b,q,length-n);if(!b.finished&&b.linesCleared==4)made++;b.score=b.linesCleared=b.tetrises=0;
+   if(n<=even){double x[7],all=0;for(int i=0;i<7;i++)all+=x[i]=luckWorth(&fore,b,i,length-n,made,w,lapse);double at=uniform(&dice)*all;for(q=0;q<6&&(at-=x[q])>=0;)q++;}
+   Board a=move(b,q,length-n);if(lapse&&!a.finished&&uniform(&dice)<lapse){Board near[MAXC];int m=nearLandings(&b,q,&a,near);if(m)a=near[(int)(uniform(&dice)*m)];}
+   b=a;if(!b.finished&&b.linesCleared==4)made++;b.score=b.linesCleared=b.tetrises=0;
   }
   printf("%d,%d,%d\n",length,made,b.finished);
   if(even){if(n<=even)continue;n-=even-1;memmove(r,r+even-1,n*sizeof *r);} // r[1] is the first board at even odds

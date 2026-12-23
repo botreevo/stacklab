@@ -41,6 +41,7 @@
 #endif
 #include <dlfcn.h>
 #include "designs.h"
+#include "slips.h"
 static const int LENGTHS[]={12,25,50,100,200,400};
 enum {Lengths=6,Longest=400};
 static int hand,search;static double lapse;static Pieces slips;static int mistake;enum {Random,Near,Lesser};
@@ -92,14 +93,7 @@ static Board place(Board b,int piece){
    return a;
   }
 #endif
-  int g[MAXC],r[MAXC],c[MAXC],h[10],n=placements(&b,piece,g,r,c,h),meant=-1,near[MAXC],found=0;
-  for(int i=0;i<n&&meant<0;i++){Board x=after(&b,g[i],r[i],c[i]);if(!memcmp(x.rows,a.rows,sizeof x.rows))meant=i;}
-  assert(meant>=0);
-  for(int i=0;i<n;i++)if(g[i]==g[meant]?abs(c[i]-c[meant])==1:c[i]==c[meant]){
-   int top=1;for(int j=0;j<n;j++)if(g[j]==g[i]&&c[j]==c[i]&&r[j]<r[i])top=0; // a straight drop stops at the highest landing
-   if(top)near[found++]=i;
-  }
-  if(found){int i=near[(int)(uniform(&slips)*found)];a=after(&b,g[i],r[i],c[i]);}
+  Board near[MAXC];int found=nearLandings(&b,piece,&a,near);if(found)a=near[(int)(uniform(&slips)*found)];
  }
  return a;
 }

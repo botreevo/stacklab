@@ -165,7 +165,7 @@ Games out of 4,096 with each number of Tetrises:
 | | | previous, small | 24.2 / 22.7 | 12.0 / 10.5 | 1.1 / 0.7 |
 | | Different | any two | 18–20 / 18–20 | 0.9–1.0 / 4.2–4.8 | 0.0 / 0.0 |
 
-- **On the same deal the first rule settles only 40 to 57% of the ties,** as both players often finish on the same I. A known last I makes that common on different deals too: about half of all games then end on a Tetris.
+- **On the same deal the first rule settles only 38 to 54% of the ties,** as both players often finish on the same I. A known last I makes that common on different deals too: about half of all games then end on a Tetris.
 - **Stronger players draw more.** What the second rule leaves are games where both made every Tetris on the same pieces, so no rule about when Tetrises came can split them.
 - **Small leads win games.** Under the second rule, with search and even odds, best beats previous in 49.7% of games and loses 44.3%, on a lead of 0.09 Tetrises. Against small it's 56.6% and 40.1%.
 
@@ -672,6 +672,57 @@ The NES rolls 0–7. On a 7 or a repeat of the last piece it rolls again, and ke
 - Where the truly worst and best are needed they are picked on half the plays and scored on the other half, so luck doesn't inflate them. It does leave them a little low, so shares can pass 100%.
 - [Summary](results/piece-order.csv), [every board](results/piece-order-boards.csv), [every batch](results/piece-order), scored by [orders.py](tools/orders.py). This is what one changed piece does before even odds return, not what a whole game of changed pieces does.
 
+### How much favour makes a match even at 340 pieces
+
+**Smaller networks need very little favour to win half their races against the record player: +1.7 at 238 weights and +0.3 at 13,342. A player that slips needs far more, and at 20% slips no favour up to +100 is enough.** Hindering the strong player takes 40–60% as much favour as helping the weak one when both are networks, and sharing it takes less still.
+
+The strong player is taught seed 1 (51,898 weights, no search), and no player is told its favour or trained with it. Most Tetrises wins, then the earlier last Tetris. Both sides share their draws, so at favour 0 they get the same pieces, and each piece's worth is the player's own value of its best landing. All these networks value NES score, not Tetrises. The slipping players are the strong network with that share of moves one column off or wrongly rotated, a stand-in for beginners. In brackets is the weaker player's win share at that favour in 4,096 races not used to find it, ± 0.8 points or less.
+
+| Weaker player | Wins at favour 0 | Weaker helped | Stronger hindered | Same on both |
+|---|---:|---:|---:|---:|
+| 238 weights | 5.7% | +1.69 (51.5%) | −0.68 (50.1%) | ±0.38 (49.6%) |
+| 1,003 weights | 10.3% | +0.96 (50.2%) | −0.52 (50.5%) | ±0.28 (49.0%) * |
+| 4,178 weights | 29.8% | +0.31 (50.9%) | −0.18 (49.9%) | ±0.11 (51.0%) |
+| 13,342 weights | 31.4% | +0.29 (50.8%) | −0.17 (51.3%) | ±0.10 (49.8%) |
+| slips on 5% of moves | 1.0% | +5.58 (49.7%) | −1.82 (50.8%) | ±0.945 (50.1%) * |
+| slips on 10% | 0.1% | +80 (51.0%) | −4.06 (50.4%) | ±2.28 (49.9%) |
+| slips on 20% | 0.07% | **none up to +100** | −10.5 (51.3%) * | ±5.2 (48.8%) |
+
+\* The first setting missed half by more than 2 points (±0.29 gave 52.3%, ±0.96 gave 52.2%, −9.05 gave 47.6%), so it was adjusted and played once more on new races.
+
+**Is it still a good game?** Weaker / stronger player at each even setting:
+
+| Weaker player | Way | Tetrises | Topped out | Draws | Within 2 Tetrises | Same piece |
+|---|---|---:|---:|---:|---:|---:|
+| 238 | helped | 22.4 / 22.1 | 4% / 11% | 4.6% | 52% | 90% |
+| | hindered | 14.8 / 14.7 | 26% / 33% | 1.8% | 36% | 95% |
+| | both | 17.9 / 17.7 | 13% / 23% | 2.8% | 41% | 94% |
+| 1,003 | helped | 22.2 / 22.1 | 13% / 11% | 4.0% | 51% | 93% |
+| | hindered | 16.4 / 16.2 | 32% / 27% | 1.4% | 36% | 96% |
+| | both | 18.8 / 18.8 | 22% / 19% | 2.8% | 42% | 95% |
+| 4,178 | helped | 22.2 / 22.1 | 15% / 11% | 5.1% | 50% | 97% |
+| | hindered | 19.7 / 19.8 | 24% / 15% | 3.2% | 41% | 98% |
+| | both | 20.8 / 20.7 | 21% / 14% | 3.7% | 45% | 98% |
+| 13,342 | helped | 22.2 / 22.1 | 8% / 11% | 5.0% | 52% | 97% |
+| | hindered | 20.1 / 20.0 | 14% / 15% | 4.3% | 46% | 98% |
+| | both | 20.9 / 20.8 | 11% / 13% | 4.1% | 47% | 98% |
+| slips 5% | helped | 21.4 / 22.1 | 20% / 11% | 1.5% | 40% | 79% |
+| | hindered | 7.2 / 7.1 | 83% / 70% | 1.5% | 30% | 89% |
+| | both | 12.1 / 12.5 | 60% / 41% | 0.9% | 25% | 88% |
+| slips 10% | helped | 21.7 / 22.1 | 14% / 11% | 0.4% | 42% | 44% |
+| | hindered | 1.7 / 1.8 | 100% / 98% | 16% | 70% | 82% |
+| | both | 5.3 / 5.3 | 90% / 81% | 2.1% | 36% | 80% |
+| slips 20% | hindered | 0.25 / 0.23 | 100% / 100% | 67% | 99% | 71% |
+| | both | 0.9 / 1.1 | 100% / 100% | 27% | 83% | 69% |
+
+- **Between networks it stays a good game all three ways.** At least nine pieces in ten are the same, and most races last to the end. Helping keeps both at the strong player's 22 Tetrises; hindering brings both down to the weaker one's level.
+- **Against a player that slips, only helping keeps a proper race.** Hindering turns it into who tops out later: at 10% slips both make under 2 Tetrises, and at 20% two races in three are drawn.
+- **At 10% slips the +80 is hardly the same game:** 22% of the weaker player's pieces are I, against an even 14%, and it shares under half its pieces with the opponent.
+- **Slips cost far more than size.** 5% slips lose more races than 1/200 of the weights. The values that choose the pieces take no account of slips, so a dealer that did might need less favour. Not tested.
+- **Letting the strong network judge the weaker one's pieces doesn't reduce the favour needed.** It takes +1.77 ± 0.04 against +1.69 ± 0.03 at 238 weights, and +0.27 ± 0.01 against +0.29 ± 0.01 at 13,342.
+- "Within 2" counts races whose Tetrises differ by two or less. 4,178 is the best network of eight, so it nearly matches 13,342, the better of two.
+- [Every even setting](results/favour/final.csv), [the three replayed](results/favour/final-again.csv), [judged by the strong network](results/favour/final-judged.csv), [win share from favour 0 to 100](results/favour/sweep.csv), [every race](results/favour/races.csv.gz). Made by `bash tools/favour.sh DIR` ([script](tools/favour.sh), [tool](tools/favour.py)).
+
 ### The first trained dealer, on its own player's boards
 
 **The player learned what its pieces are worth; the dealer trained beside it learned much less.** Item 28's pilot is a 13,342-weight player and a dealer (the network that changes the pieces, [modifier.h](src/modifier.h)) trained together, two seeds. The test is the one above: 300 boards a seed from that player's own even-odds games, one piece dealt, then even odds. The dealer is asked for its values at favour 0. Shares of what's possible, seed 1 / seed 2:
@@ -699,6 +750,7 @@ The 95% ranges are about 5–8 points either way for harm and help and 2–6 for
 
 - **At -3 the player gives up Tetrises when told,** even if the pieces are even: 1.3 in 1,000 pieces against 47.6. So most of the fall at -3 is the player's choice, not the dealer's doing. A likely reason is the price: a death costs 3,000 Tetrises at every favour, far more than a life at -3 can earn, so the player just survives. A price that falls with the favour would test that.
 - **At +3, being told is worth 5 Tetrises** with either dealing.
+- **On boards from play at +3 the dealer is no better.** There the dealer picks the later pieces too, 150 boards a seed, and the player makes 7.2 Tetrises in 100 pieces. Of what's possible at favour +3 the dealer's values get 59 / 55%, the player's own 94 / 99% and the V = 500,000 network's 74 / 78%. Ranges are about 7–8 points either way for the dealer and 4–6 for the player.
 - Boards at -3, with the dealer choosing the later pieces too, can't rank anyone: the player makes 0.01 and 0.08 Tetrises in 100 pieces, so no piece matters to its score.
 - [Shares](results/dealer-pilot.csv), [races](results/dealer-pilot-races.csv), [every batch](results/piece-order) (`pilot*`).
 
@@ -1290,6 +1342,31 @@ Fixed at 19:20 UTC on 22 December, before any label was made. The teacher is the
 - **Question 1, does the gain survive search?** The average at .001 minus the mean of its four copies, each raced alone at .001.
 - **Question 2, is it a better player for the time?** The average at the matched price against the previous record player at .001 and the taught network at .00115, on the same races.
 - **Measure:** Tetrises, with NES score beside it. A no to question 2 doesn't settle whether it's a better teacher.
+
+### Averaging doesn't help with search
+
+**No to both questions. Without search the average makes 0.48 more Tetrises a race than its mean copy; with the same search it makes 0.04 ± 0.06 more. Given the same time a move as one network, it makes no more than the previous record player and 0.29 ± 0.08 fewer than the current one.** 2,048 paired 340-piece races each, blocks 0–7; ± is race luck.
+
+| Player | Price | Tetrises a race | Of the maximum, 34 | Tetris rate | NES score, of max | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Average of the four | .001 | 23.90 ± 0.07 | 70.3% | 73.4% | 74.66 ± 0.18% | 4.4% |
+| Its four copies, mean | .001 | 23.86 ± 0.05 | 70.2% | 73.3% | 74.53 ± 0.14% | 4.0% |
+| Average of the four | .0085 | 23.68 ± 0.07 | 69.7% | 72.8% | 74.11 ± 0.18% | 4.8% |
+| Previous record player | .001 | 23.75 ± 0.07 | 69.8% | 73.0% | 74.28 ± 0.19% | 3.5% |
+| Current record player | .00115 | 23.98 ± 0.07 | 70.5% | 73.6% | 74.83 ± 0.18% | 3.7% |
+
+| Question | Difference | Tetrises | NES score, points of max |
+|---|---|---:|---:|
+| 1 | Average − mean copy, both at .001 | +0.04 ± 0.06 | +0.13 ± 0.16 |
+| 2 | Average at .0085 − previous record player | −0.06 ± 0.08 | −0.17 ± 0.21 |
+| 2 | Average at .0085 − current record player | −0.29 ± 0.08 | −0.72 ± 0.20 |
+
+- **Search and averaging probably fix the same mistakes.** The gain from averaging is mostly gone once each copy can look ahead. That is a guess from the size of what's left, not a tested cause.
+- **The average at .001 costs about four times as much a move** (10.8 ms against 2.55) for that 0.04.
+- **It doesn't say whether the average is a better teacher.** The current record player was taught by an average of two networks.
+- The four copies are one family, so this says little about averaging networks that differ more.
+
+[Every race](results/averaging-with-search-races.csv.gz). The previous record player's races are in [an earlier file](results/averaged-search-races.csv).
 
 ## Averaging the student's weights
 
@@ -2727,6 +2804,31 @@ All these networks were trained for NES score, before Tetrises became the measur
 
 [Every checkpoint](results/size4000/copies.csv), [every race](results/size4000/copies-races.csv.gz), networks `results/size4000/copy*.bin`.
 
+### 13,342 weights from a copy of a stronger network
+
+**Copying our strongest single network and then self-playing for 20,000 updates makes 21.2 Tetrises over two copies, 1.1 more than the two published networks of this size from random weights (20.1).** The copies already make 20.5 before any self-play, and self-play adds about 0.75. 340 pieces, where the maximum is 34, no search, blocks 0–31, 8,192 races a network. Race luck is about ± 0.05 Tetrises.
+
+**Not all of the 1.1 is the copy.** The random-weight networks were paid for NES score, finished with a falling rate and had 16,000 updates (32,400 was no better), and one keeps a left well. The copies' self-play was paid for Tetrises only and finished with a running average, and all have right wells. A matched control is running: four seeds from random weights with the copies' pay, finish, updates and well side.
+
+| Start | Rate of self-play | The copy itself | 4,000 updates † | 12,000 † | 20,000 | NES score, % |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy 1 | .0001 | 20.4 | 21.0 | 21.2 | **21.3** | 67.2 |
+| Copy 1 | .0005 | 20.4 | 20.9 | 21.1 | 21.0 | 66.6 |
+| Copy 2 | .0001 | 20.5 | 21.0 | 21.0 | **21.2** | 66.9 |
+| Copy 2 | .0005 | 20.5 | 20.6 | 20.9 | 21.0 | 66.6 |
+| Random weights, right well, 16,000 updates | .0005, falling | | | | 20.1 | 65.1 |
+| Random weights, left well, 16,000 updates | .0005, falling | | | | 20.0 | 64.5 |
+
+† 4,096 races, blocks 0–15.
+
+- **Both copies are good here,** 0.1 apart, where the two at [4,161 weights](#4000-weights-from-a-copy-of-a-stronger-network) were 7 apart. Two copies don't show how often a bad one happens at this size.
+- **The lower rate is ahead on both copies,** by 0.23 ± 0.06 and 0.13 ± 0.06 Tetrises. That fits the smaller size, where the lower of two rates was also better from a copy. Nothing below .0001 was tried.
+- **Most of the gain comes early.** The two at .0001 gain about 0.5 in the first 4,000 updates and 0.2 in the next 16,000.
+- They top out in 23% to 27% of races, against 13% and 17% for the random-weight networks.
+- The copies imitate `onephase-2469936583-54000-avg3000` (21.8 Tetrises, 51,898 weights): 80,000 steps on 1.28 million of its decisions. So they come within about 0.6 Tetrises of it with a quarter of the weights.
+
+[Every checkpoint](results/size/copies.csv), [every race](results/size/copies-races.csv.gz), networks `results/size/xs-copy*.bin`.
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)
@@ -3106,6 +3208,8 @@ With the record player's search, 2,048 paired races on blocks 0–7, change from
 - **Cost:** 200 µs a move, 9% of this search. Without search it's nearly five times the playing, and the gain at equal time is only 1.2.
 - Luck in points becomes Tetrises by the slope of Tetrises on luck, fitted on the other half of the races.
 
+- **It helps weaker players less.** Judged by the taught network, one player's own score needs 3.1 times fewer races at 1,003 weights, and only 1.07 times fewer for the taught network slipping one move in ten: most of its luck is its own slips (4,096 races each).
+
 [Every race](results/luck/races.csv.gz), [`src/luck.c`](src/luck.c), [`tools/luck.py`](tools/luck.py).
 
 ### Dealing luck
@@ -3137,6 +3241,70 @@ Standard errors are .02 to .03 on the luck dealt, .03 to .17 on its Tetrises and
 How it works: a small extra network reads the player's own two hidden layers and gives the chance of each number of Tetrises still to come. Each number of Tetrises at the end is ranked among the player's ordinary games, ties split at random, and a game of rarity u should come up exp(z u) times as often. Each piece is dealt in proportion to the average of that over how the game can go on. It needs no training of the player, but the forecast is for one player.
 
 [Every setting](results/luck/dealt.csv), [every race](results/luck/dealt-races.csv.gz), [the ordinary races](results/luck/taught-table.csv). [`src/forecast.h`](src/forecast.h), [`src/judgeluck.c`](src/judgeluck.c), [`tools/luckbuild.sh`](tools/luckbuild.sh), [`tools/luckcheck.py`](tools/luckcheck.py). The forecast is `models/luck/five-pair-1-24000-forecast.net`.
+
+#### In endless play
+
+**Luck works in a game with no end: every piece is dealt as the first of a fresh 340, and the stretches of 340 come out as lucky as asked, with the right spread. Lives get longer or shorter with it. On the unlucky side, one setting can't yet give both the luck asked for and the length of life it should mean.**
+
+The player is the 4,161-weight network that lives about 101,000 pieces (V 3,000, seed 1, no search). A stretch's luck is its place among the player's even-odds stretches by Tetrises made plus what the board is worth, a death at the bottom. No forecast has to be learned: the player's own network supplies the value and the risk of each piece. Its average risk was right to begin with, 1.01 to 1.09 per 1,000 in three runs against 0.99 expected.
+
+| luck asked | dealt, mean / spread | pieces a life (95%) | should be | Tetrises in 100 pieces | Tetrises a life | deaths |
+|---:|---|---|---:|---:|---:|---:|
+| **Scale corrected** | | | | | | |
+| -0.5 | -0.54 / 1.01 | 17,900 (16,400–19,400) | 25,100 | 3.27 | 583 | 560 |
+| -0.25 | -0.27 / 1.01 | 39,100 (35,800–42,700) | 48,900 | 3.50 | 1,370 | 512 |
+| 0 | 0 / 1 | 102,400 (91,300–115,200) | 101,000 | 3.74 | 3,830 | 293 |
+| +0.25 | +0.26 / 1.00 | 240,900 (207,000–282,300) | 220,900 | 3.97 | 9,560 | 166 |
+| **As first planned** | | | | | | |
+| -0.5 | -0.34 / 1.01 | 26,200 (22,700–30,300) | 25,100 | 3.45 | 902 | 191 |
+| +0.25 | +0.14 / 1.01 | 161,300 (113,600–237,400) | 220,900 | 3.87 | 6,240 | 31 |
+
+- **As first planned, rolling adds up to about two thirds of the luck asked.** The network foresees only 63% of how much a stretch varies. Dealing 1.6 times harder on Tetrises makes up for it, and that scale was set from even-odds play before any lucky life was dealt.
+- **Corrected, unlucky lives are too short:** 29% shorter than they should be at -0.5 and 20% at -0.25. As first planned the -0.5 lives were right and the luck too weak. My guess is that dealing harder against Tetrises also builds more dangerous boards, on top of the deaths dealt for. I haven't tested that. Lucky lives fit.
+- **It's gentle.** At ±0.25 the rarest piece in a typical stretch still had a 13.0 to 13.5% chance somewhere, against 14.3%, and never fell under 7%. At -0.5 those are 11.8% and 3.8%.
+- **A small luck is a lot in endless play:** +0.25 is 2.5 times the Tetrises a life, and -0.5 a seventh.
+
+[Every setting](results/luck/endless.csv). [`src/luckylive.c`](src/luckylive.c), [`tools/luckylive.py`](tools/luckylive.py). One network, one seed.
+
+#### For a weak player, and beside favour
+
+**A player that slips can't be given all of the luck asked for, because most of its bad games are its own doing. At the same average gain, luck and favour lead to nearly the same games by a different road: favour leans a little on every deal, luck leans hard on a few, mostly early ones.**
+
+The weak player is the taught network slipping one move in ten to a landing next to the one it meant: 1.7 Tetrises in 340 pieces, topping out in 99.6% of races. Luck uses a forecast fitted to 120,000 of its own games. 2,048 races a setting; standard errors .05 to .09 Tetrises.
+
+| luck asked | luck dealt | Tetrises | the luck asked would be |
+|---:|---:|---:|---:|
+| -1.66 | -0.58 | 0.65 | 0.14 |
+| -1 | -0.35 | 1.0 | 0.5 |
+| +1 | +0.37 | 2.6 | 4.3 |
+| +1.66 | +0.54 | 3.1 | 6.8 |
+| +2.5 | +0.80 | 3.9 | |
+| +3.5 | +0.98 | 4.6 | |
+
+- **Why it falls short:** the ordinary games that lucky contain few or badly timed slips as well as good pieces, and only the pieces can be dealt. The same 2,048 piece sequences played eight times with different slips share 7% of their variation in Tetrises. The dealing does better than that suggests, since it answers each slip as it happens.
+- **So for a person, luck should probably be ranked by the pieces and not by the result.** As it stands the number means less the more a player errs: +1 is about +0.9 for the strong player and +0.37 for this one. It should be the same dealing at another strength. If the pieces carry a share s of the variation as dealt, asking for z by the result gives s z, and by the pieces √s z. With s = .37 that means asking for ±1.66 here, expected to give ±.60: it gives +.54 and -.58, or 3.1 and 0.65 Tetrises against 1.7.
+
+Matched on average gain, [all measures](results/luck/feel.csv):
+
+| | even odds | luck +1 | favour +0.5 | luck +2.7 | favour +1.4 |
+|---|---:|---:|---:|---:|---:|
+| Tetrises | 1.71 | 2.57 | 2.57 | 3.92 | 3.99 |
+| middle race; best tenth from | 1; 5 | 2; 6 | 2; 6 | 3; 9 | 3; 10 |
+| pieces a race | 110 | 128 | 129 | 161 | 159 |
+| deals where a piece is 1.5 times as likely, or under two thirds | 0% | 0.4% | 0% | 13% | 58% |
+| 3 times as likely, or under a third | 0% | 0% | 0% | 0.2% | 0% |
+| lowest chance any piece had | 14.3% | 8.1% | 10% | 0.5% | 6.5% |
+| longest wait for an I in a race, average | 20.2 | 20.0 | 20.5 | 19.9 | 21.0 |
+| longest run of one piece, average | 3.1 | 3.1 | 3.1 | 3.2 | 3.2 |
+| share of the help in the most helped tenth of deals | | 47% | 14% | 43% | 14% |
+| help in the last third of the race, against the first | | 0.2 | 1.0 | 0.2 | 1.0 |
+
+- **Droughts and repeats give neither away.** They're the same as with even odds.
+- **No late rescues from either.** Help doesn't rise in the last 20 deals before a top-out. Luck helps most at pieces 20 to 80 and then fades.
+- **Luck changes the odds less for the same gain:** 3.9 times less at the small gain and 1.6 times at the larger (in nats a deal).
+- One weak player, with one kind of slip.
+
+[Luck asked and dealt](results/luck/dealt-slips.csv), [every race](results/luck/slips-races.csv.gz), [`tools/dealfeel.py`](tools/dealfeel.py), [`src/slips.h`](src/slips.h).
 
 ### A fixed test set judged by playing on, closed
 

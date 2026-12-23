@@ -810,3 +810,14 @@ How strong is a network of each size, when all are trained from random weights b
 - **One pruner and one table favour the sizes near the one they were fitted to.** That is part of the price of one simple recipe, and is said beside the result.
 - **Beside them, the best known network at each size:** without search from [the frontier table](results/size-frontier.csv) and [the smallest networks](models/small/README.md); with search, in the same races, 4,161 weights (copy 2 at .0005), 13,342 (`xs2-tetris-4-20000.bin`) and 51,898 (`tetris-only-1-24000-avg3000.bin`). They were picked as the best of several, so the gap includes that luck.
 - This describes a curve. Nothing is accepted or rejected by it.
+
+## Playing to win with the new best network (fixed 23 December, 14:05 UTC, before its correction was trained and before any of these starts)
+
+The best player at 340 pieces is now `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` at price .00028, with the same pruner and table as before. Does [aiming to win](RESULTS.md#aiming-to-win-with-the-newest-best-players-search) still beat it, from the same recipe?
+
+- **Player:** [`tools/play_to_win.sh`](tools/play_to_win.sh) as it stands: a correction trained for 9,000 updates on this network's own games, seed 65, last weights. No other version is tried first.
+- **Rival:** the best player itself. Two copies would win exactly half each.
+- **Starts, all new:** 2,000 uneven from both sides, from games 3997000000 on, draw 31. Played once.
+- **Equal time on these starts:** the price is interpolated from three prices on 400 of them. Only times are read. The matches of that step aren't scored.
+- **Measure:** win share with luck out, less 50. The plain share beside it. It holds if both are over two standard errors.
+- **Beside it, deciding nothing:** the correction trained for the network before this one, `models/win/goal-tetris-65.bin`, on the same starts at the same price. On 1,000 development starts it already gained 1.7 ± 0.7 points against the new best player at equal time (2.47 ms a move against 2.43). If the two are level, a correction needn't be trained for every new network.

@@ -310,7 +310,7 @@ Without search, the recipe paid for Tetrises [loses nothing](RECIPE.md#paid-for-
 - **First stage:** blocks 0–3, 1,024 races. If it's more than 2 standard errors behind in Tetrises, paired and luck out, it stops there. Otherwise it goes on to blocks 4–15, and the result is all 4,096.
 - **Luck** is judged by taught seed 1 without search, as for the other side.
 - **It leads** if it's more than 2 standard errors ahead with luck out over all 4,096. Between the two, taught seed 1 stays. Plain Tetrises, NES score and topping out are given beside it.
-- **Done, 05:52 UTC: it leads,** by 0.49 ± 0.08 Tetrises with luck out and 0.50 ± 0.18 plain ([results](RESULTS.md#the-tetris-only-network-at-1000-pieces-not-confirmed-yet)).
+- **Done, 05:52 UTC: it leads,** by 0.49 ± 0.08 Tetrises with luck out and 0.50 ± 0.18 plain ([results](RESULTS.md#the-tetris-only-network-on-development-races)).
 
 ## Record attempt at 340 pieces (fixed 23 December, 04:58 UTC, before any race; approved by the coordinator at 04:59)
 
@@ -346,7 +346,7 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 
 ## Record attempt at 1,000 pieces (fixed 23 December, 06:03 UTC, before any race; approved by the coordinator at 05:53 on condition that network C doesn't overtake)
 
-[It leads the confirmed player by 0.80 ± 0.08 Tetrises on development blocks](RESULTS.md#the-tetris-only-network-at-1000-pieces-not-confirmed-yet), luck out. This confirms it once on blocks 138–153, which no race has used. It doesn't start until network C's races are in and the coordinator says go.
+[It leads the confirmed player by 0.80 ± 0.08 Tetrises on development blocks](RESULTS.md#the-tetris-only-network-on-development-races), luck out. This confirms it once on blocks 138–153, which no race has used. It doesn't start until network C's races are in and the coordinator says go.
 
 | | New player | Confirmed player |
 |---|---|---|
@@ -362,6 +362,7 @@ Training starts only if 1 passes and the coordinator agrees, with 2 and 3 in fro
 - **Equal time:** 0.983 ± 0.015 of the confirmed player's, by 156 races each on block 60, taking turns on each core, measured before the plan.
 - **No partial results are read, nothing is chosen from these races,** and whatever they show is published.
 - **Started at 06:30 UTC** on the coordinator's go at 06:29. Neither network C seed got past blocks 0–3: seed 1 was 0.99 ± 0.16 behind and seed 2 1.11 ± 0.15, luck out.
+- **Done, 07:49 UTC: a new record.** +0.83 ± 0.08 Tetrises with luck out and +0.89 ± 0.18 plain ([results](RESULTS.md#1000-pieces-confirmed)). **Blocks 138–153 now count as used at 1,000 pieces.**
 
 ## Teach the network the search's opinion of the boards the search ends on (written 23 December, 06:15 UTC, before any bulk label)
 

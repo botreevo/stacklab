@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | **Item 33, step 1 of the forecast** ([PLAN.md](PLAN.md), point 11): errors counted evenly beat the ordinary player at goals 5 to 9. Teaching the network ten; then honest chances and the final test. If ten fails, two networks | Step 2, the network weakened by skill | about 15:30 |
 | Turbo13 | **With Turbo12 on step 1:** the winning recipe trained on to 48,000 updates, and another from scratch. Step 2's trainer is built and tested | Step 2's training, 7 to 9 hours once step 1 is finished; then a player's level and the predictions | about 13:45 |
 | Turbo14 | Whether the endless gain is the well or the size: the larger network with a middle well passed its checkpoint, and both dials are training | The rest of the small network's billion pieces | about 15:00 |
-| Turbo15 | The output's starting scale and the staggered clocks can each go: level with search, eight seeds each. Now both together | The simple recipe in its final form, with Turbo7 | about 14:20 |
+| Turbo15 | The simple recipe is done for this round: the residual layer, survival output, column half and the output's own starting scale are out, all level with search over eight seeds. The staggered clocks stay: leaving them out as well is unresolved, with one middle well in eight | Free: waiting for the coordinator | |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

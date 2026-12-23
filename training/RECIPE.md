@@ -8,7 +8,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 1 | Boards at once | 64, played in turn | fewer, or one | **fewer tested**: [32 is no better and about a quarter slower, 16 collapse](RESULTS.md#boards-at-once). 256 and 1,024 being tried |
 | 2 | Decisions an update | 1,000 | | [500 is worse on both seeds](RESULTS.md#decisions-an-update); 2,000 to be tried |
 | 3 | Clock | every board counts down from 340 pieces and starts again on the same board at 0 | separate 340-piece games | **earns its place**: separate games cost about 30, because training gets stuck early |
-| 4 | Staggered clocks | the 64 clocks start spread over 1–340 | all start at 340 | [being tested](#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs) |
+| 4 | Staggered clocks | the 64 clocks start spread over 1–340 | all start at 340 | **stays**: [level alone, unresolved](#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs) together with the starting scale (28), where one seed of eight built a middle well and lost 1.63 Tetrises |
 | 5 | After topping out | copy another live board at random, clock runs on | an empty board | **tested, stays**: an empty board costs 0.67 ± 0.13, corrected for the well side |
 | 6 | Choosing moves | best points now plus the network's value after, no random moves | | already the simplest |
 | 7 | Who plays | the slow copy of the network (17), not the one being fitted | one network | **tested, stays**, with 17 |
@@ -35,7 +35,7 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 | 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **dropped** from the recipe paid for Tetrises: [level over eight seeds](#paid-for-tetrises-only), alone and with 14. Paid for NES score, removing it costs 0.21 ± 0.11 |
 | 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.71 ± 0.13, corrected for the well side |
 | 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | **earns its place**: the plain clock costs 1.03, on two seeds, both with a right well |
-| 28 | Starting weights | uniform, scaled by inputs; biases zero; the output small but not zero | | zero is known to fail: every value ties, so every board tops out. The same rule as the other layers is [being tested](#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs) |
+| 28 | Starting weights | uniform, scaled by inputs; biases zero; the output small but not zero | | zero is known to fail: every value ties, so every board tops out. **The special scale is dropped** from the recipe paid for Tetrises: the same rule as the other layers is [level](#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), with search and without |
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
 
@@ -385,7 +385,7 @@ That's 60.8% of the most possible against 61.3%. All eight have a right well, ch
 
 Every race: `rows-SEED` without search and [with it](results/tetris-recipe/rows-search-races.csv.gz), in [results/tetris-recipe](results/tetris-recipe).
 
-So this is the recipe to simplify from here:
+So this became the recipe to simplify from:
 
 ```bash
 make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DEXPECT=1 -DRATE=.0005f -DAVERAGE=1000 -DTETRIS_ONLY=1 -DNESFIRST=1000 -DRESIDUAL=0 -DSURVIVAL=0 -DCOLF=0" build/train build/race
@@ -393,6 +393,8 @@ build/train SEED 8200
 ```
 
 ### The starting scale and the staggered clocks: the rule, written before the runs
+
+**Result, 23 December: only the starting scale goes.** Each part can go alone, but without both the result is unresolved: −0.20 ± 0.21 Tetrises a race over eight seeds. One seed built its well in the middle of the board and lost 1.63. So by the rule the output's weights now start like every other layer's, and the staggered clocks stay.
 
 **Written at 08:00 UTC on 23 December, before any of these runs.** Two small special cases, each tried on top of rows only, which is the unchanged side here:
 
@@ -441,9 +443,32 @@ In NES score H is −0.10 ± 0.22 points of max and K +0.47 ± 0.17. H tops out 
 - **Plain differences:** H −0.01 ± 0.03, K −0.03 ± 0.04. **NES score,** points of max: −0.03 ± 0.10 and −0.05 ± 0.11. **Topping out:** 16.6% and 15.2% of races, against 16.2%. **Luck** averages −49 ± 46 and −87 ± 43 points a race, against −70 ± 45. K's is 2.0 errors from zero.
 - **Time a move, all three side by side** on 1,024 of these races each: 0.999 ± 0.030 of rows only's for H and 0.985 ± 0.030 for K ([timing](results/tetris-recipe/head-clock-search-timing.csv)).
 
-Eight runs without both are training now.
+**Without both, 23 December: unresolved, so the staggered clocks stay.** −0.20 ± 0.21 Tetrises a race without search against rows only, 20.48 against 20.68. They aren't raced with search, as the rule says.
 
-Every race: `head-SEED` is H and `clock-SEED` is K without search, and [both with it](results/tetris-recipe/head-clock-search-races.csv.gz), in [results/tetris-recipe](results/tetris-recipe).
+| Seed | Rows only | Without both | Difference |
+|---|---:|---:|---:|
+| 642556484 | 20.52 | 20.72 | +0.20 ± 0.06 |
+| 1103189712 | 20.95 | 20.79 | −0.16 ± 0.06 |
+| 3626284108 | 20.90 | 20.87 | −0.02 ± 0.06 |
+| 1285976916 | 20.47 | 20.62 | +0.14 ± 0.06 |
+| 1414213562 | 20.49 | 18.86 | **−1.63 ± 0.06** |
+| 1732050807 | 20.60 | 20.43 | −0.17 ± 0.06 |
+| 2236067977 | 20.82 | 20.66 | −0.16 ± 0.06 |
+| 2645751311 | 20.71 | 20.91 | +0.20 ± 0.06 |
+| **mean** | **20.68** | **20.48** | **−0.20 ± 0.21** |
+
+- **One seed is the whole loss.** 1414213562 makes nearly all its Tetrises in the fourth column from the left. Steering asked every 400 updates from 2,400 to 8,000 and found the well on neither side each time, so it was never moved. A network taught to use a middle well also makes [about 1.3 fewer](RESULTS.md#a-middle-well-learned-and-then-released). The other seven average 0.00 and have right wells.
+- **Whether leaving out both caused it isn't known.** With either part alone, and with neither left out, the same seed found a side. One middle well in eight runs could be chance. No seeds are added, so this stays open.
+- **NES score:** −0.47 ± 0.52 points of max. **Topping out:** 26.7% of races against 26.2%.
+
+So this is the recipe to simplify from here:
+
+```bash
+make ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2 CFLAGS="-DEXPECT=1 -DRATE=.0005f -DAVERAGE=1000 -DTETRIS_ONLY=1 -DNESFIRST=1000 -DRESIDUAL=0 -DSURVIVAL=0 -DCOLF=0 -DHEADINIT=.306f" build/train build/race
+build/train SEED 8200
+```
+
+Every race: `head-SEED` is H and `clock-SEED` is K without search, `head-clock-SEED` is without both parts, and [H and K with it](results/tetris-recipe/head-clock-search-races.csv.gz), in [results/tetris-recipe](results/tetris-recipe).
 
 ### The finish: a running average beats it
 

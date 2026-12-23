@@ -287,7 +287,7 @@ These games were used for nothing else. The players had the same deals, starting
 
 ## Playing to win, 130 lines
 
-**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** [The test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) was fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
+**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. Both tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
 
@@ -401,7 +401,7 @@ Measuring S on the player's own games instead of the rival's makes no difference
 - **Time per move:** 2.50 ms against 2.53 on uneven starts and 1.84 against 1.90 on empty ones.
 - **It wins more with fewer Tetrises:** 23.86 a game from empty against 24.46, and it tops out in 32% of games, not 23%. The rival makes 24.29 and tops out in 6%.
 - **Most of the gain is when behind or close.** With luck out it's +4.0 ± 0.8 two or more Tetrises behind, +4.0 ± 0.8 within one, and +1.5 ± 0.9 two or more ahead.
-- **Not tested:** the newest best player, which has a pruner and table fitted to this network. Whether C still gains on top of that search is the next question.
+- **Next:** it [gains on top of the newest best player's search too](#aiming-to-win-with-the-newest-best-players-search).
 - [Every game](results/win/playing-to-win-fresh.csv.gz). Weights: `models/win/goal-tetris-65.bin` (rate .0005), rival's forecast `forecast-130-tetris-record.bin`.
 
 **It still places pieces differently ahead and behind.** The same 3,000 boards from the rival's games were given a lead that makes the forecast 85% sure of winning, then the same deficit. Without search, the piece goes elsewhere on 350 (11.7%). Among those it clears one to three lines only when ahead on 65 and only when behind on 24, and the stack is 0.2 ± 0.1 rows higher when behind. The picture shows the first six in file order where only one of the two clears one to three lines. [Every board](results/win/ahead-behind-tetrises.csv.gz).
@@ -418,6 +418,25 @@ Measuring S on the player's own games instead of the rival's makes no difference
 | two C averaged, 9,000 updates | .01 | +0.4 ± 0.6 | +2.6 ± 1.1 |
 | C = 0 | .0022 | −0.1 ± 0.5 | +0.9 ± 0.9 |
 | C only for the player's own landing, not in the look ahead (`AT_ROOT=1`) | .0018 | +0.3 ± 0.7 | +1.0 ± 1.1 |
+
+### Aiming to win with the newest best player's search
+
+**The same C network, unchanged, still gains on top of the better search, and beats the newest best player itself 52 to 48.** That player (`tetris-only-1-24000-avg3000`, price .0002) has a pruner and search table fitted to its own network. Here both versions use them. [The plan](PLAN.md#does-aiming-to-win-still-gain-with-the-newest-best-players-search-fixed-23-december-before-any-game) was fixed before any game, and the starts are all new:
+
+| starts | rival | aiming for Tetrises, price .0002 | aiming to win, price .0018 | gain, luck out (fixed as the measure) | gain, plain |
+|---|---|---:|---:|---:|---:|
+| 2,000 uneven, from both sides | older best player | 51.7 ± 0.5% | 53.9 ± 0.5% | **+2.2 ± 0.5** | +2.7 ± 0.6 |
+| 4,000 empty | older best player | 55.1 ± 0.6% | 58.1 ± 0.6% | **+3.0 ± 0.6** | +3.3 ± 0.9 |
+| 2,000 uneven, from both sides | newest best player itself | 50%, by symmetry | 52.1 ± 0.5% | **+2.1 ± 0.5** | +2.7 ± 0.5 |
+
+The win shares have luck out too.
+
+- **Time wasn't quite equal on each kind of start.** The price was set for equal time over both kinds together. Aiming to win took 2.83 ms a move against 2.58 on uneven starts (10% more), 2.08 against 2.34 on empty ones (11% less), and 2.95 against its rival's 2.65 in the direct match.
+- **More time isn't the reason.** As a check added after seeing those times, the newest best player got 21% more time (price .00014) in the direct match. It won 50.1 ± 0.2% plain and 50.4 ± 0.4% with luck out. Aiming to win is still 1.7 ± 0.4 points above that.
+- **It gains about the same from any lead** on these uneven starts, luck out: +2.6 ± 0.8 two or more Tetrises behind, +2.0 ± 0.8 within one, +2.1 ± 0.9 two or more ahead. The smaller gain when ahead in the first test didn't repeat.
+- **It still wins with fewer Tetrises:** 24.07 a game from empty against 24.57, topping out in 29% of games, not 23%.
+- **Its forecast is of the older best player's games,** in the direct match too. One made from the newest player's own games might do better. Not tried.
+- [Every game](results/win/playing-to-win-newest-search.csv.gz).
 
 ## Playing only to survive
 

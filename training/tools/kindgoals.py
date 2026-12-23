@@ -4,7 +4,8 @@ kindgoals.py honest OUT                              the player's own chance aft
 kindgoals.py results OUT                             OUT-won.f32: what happened in place of the last chance
 kindgoals.py join NEW OUT...                         several OUTs into one
 kindgoals.py one OUT NEW GOAL [won]                  one goal's chances, or whether it was made, for kind.py's fit and test
-kindgoals.py report NETWORK TEST CSV                 the test for all nine: honest, tenths, chances out of order"""
+kindgoals.py report NETWORK TEST CSV                 the test for all nine: honest, tenths, chances out of order
+kindgoals.py pieces TEST CSV                         how often each goal is made, by the number of I pieces"""
 import sys,os,subprocess,concurrent.futures as cf
 import numpy as np
 from kind import *
@@ -33,6 +34,11 @@ def join(new,*outs):
             for o in outs:f.write(open(o+x,'rb').read())
 def one(out,new,goal,won=''):
     y,w=both(out);g=int(goal)-1;a=np.repeat(w[:,g:g+1],10,1).astype(np.float32) if won else y[:,g];np.ascontiguousarray(a).tofile(new+'.f32');open(new+'.u8','wb').write(open(out+'.u8','rb').read())
+def pieces(name,out):
+    I=(deals(name)==0).sum(1);w=both(name)[1];f=open(out,'w');print('i_pieces,deals,'+','.join(f'made{g+1}_pct,error{g+1}' for g in range(G)),file=f)
+    for a in range(I.min(),I.max()+1):
+        i=I==a;n=i.sum()
+        if n>1:print(a,n,*(f'{100*m:.3f},{100*(m*(1-m)/n)**.5:.3f}' for m in w[i].mean(0)),sep=',',file=f)
 def report(net,name,out):
     p=deals(name);w=both(name)[1].astype(float);q=np.frombuffer(subprocess.run([f'{B}/kind','ask',net,str(G)],input=p.tobytes(),stdout=subprocess.PIPE,check=True).stdout,np.float32).reshape(-1,G).astype(float);n=len(p)
     c=np.stack([(p==k).sum(1) for k in range(7)],1);f=open(out,'w');print('goal,group,deals,says_pct,happens_pct,error',file=f)

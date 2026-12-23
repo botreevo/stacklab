@@ -513,6 +513,38 @@ I played 175,740 new deals with search, 5,990 tens in all, with kind deals drawn
 
 [Bands for all three corrections](results/kind/search-bands.csv). [Rule](PLAN.md#how-kind-is-a-sequence-item-35-rule-fixed-23-december-before-the-players-network-existed).
 
+#### And for n or more, every n below ten
+
+![How often each goal is made, by the number of I pieces](results/kind/goals-by-i.png)
+
+**The same kind of network says how likely each goal from 1 to 9 is on a deal, and it's honest for all nine. The pieces decide far more here than for ten: on the kindest tenth of deals the player makes 9 or more half the time, on the unkindest tenth 1 time in 4,000.**
+
+The player is the [finished one for n or more](#a-player-for-n-or-more-tetrises-finished), going for exactly that goal, without search, with the last piece a known I. One network of the same shape gives all nine chances from the first 97 pieces. Tested once, on 200,000 deals it had never seen, each played nine times:
+
+| Goal, or more | Made | It says | Unkindest tenth: made | Kindest tenth: made | Better than a constant guess by | Variance between games explained | Honest in |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | 99.90% | 99.91% | 99.6% | 100.0% | 6.7 ± 1.3% | 0.2% | 20 of 20 groups |
+| 2 | 99.84% | 99.82% | 99.1% | 100.0% | 11.6 ± 1.3% | 0.4% | 20 |
+| 3 | 99.51% | 99.53% | 97.2% | 100.0% | 17.5 ± 1.0% | 4.4% | 20 |
+| 4 | 98.46% | 98.43% | 91.1% | 99.9% | 21.4 ± 0.6% | 9.7% | 20 |
+| 5 | 95.20% | 95.18% | 75.3% | 99.7% | 23.4 ± 0.4% | 17.1% | 20 |
+| 6 | 87.05% | 87.09% | 46.5% | 99.2% | 24.0 ± 0.3% | 23.6% | 20 |
+| 7 | 70.72% | 70.82% | 16.3% | 95.5% | 23.0 ± 0.2% | 27.1% | 18, worst 2.9 errors |
+| 8 | 45.62% | 45.78% | 2.0% | 83.4% | 22.4 ± 0.2% | 26.6% | 19, worst 3.4 |
+| 9 | 17.68% | 17.88% | 0.025% | 50.6% | 20.7 ± 0.2% | 18.0% | 19, worst 2.3 |
+
+- **It passes the rule at every goal:** at least 18 of 20 equal groups within two errors and none further than four. With this many deals that's a fine sieve. For 7, 8 and 9 it says 0.1 to 0.2 points too much on average.
+- **Order still matters.** The seven counts alone remove 13.2, 12.6 and 11.5% of the log loss for 7, 8 and 9. Counts by quarter and waits for I bring that to 21.0, 20.5 and 18.5%, and the network to 23.0, 22.4 and 20.7%. Each step is more than 30 errors. The two simpler ones learned from 200,000 deals, the network from those and 200,000 played by an earlier version of the player.
+- **T doesn't have to come out even here.** 9 or more is made in 17.7% of deals with an even number of T and 17.6% with an odd one. For ten it's 2.6 to 1.
+- **A deal that's kind for one goal is kind for another.** Ranked by its chances of 9 and of ten, the order is nearly the same (rank correlation 0.91), and for 7 and ten 0.87.
+- **Chances out of order:** on 9.4% of deals it gives 2 or more a higher chance than 1 or more, both of them near 100%. It's never by more than 0.7 points, and by more than a tenth of a point on 0.03% of deals. No other neighbours are ever out of order. Against [ten's own network](#how-kind-is-a-deal-the-chance-of-ten-from-the-pieces-alone), 92 deals of the 200,000 have ten above nine. Taking the smaller of the two mends both.
+- **How often 9 is made:** 17.7 ± 0.1% here, against 18.2 ± 0.2% on the 50,000 deals of the player's own final test. I checked that the kinder ending isn't the reason: on 10,000 deals it changed no game. The rest of the goals agree within 0.3 points.
+- **Its last chance as the lesson:** the network learned from the player's own chance after 97 pieces, which was honest on 50,000 other deals (9 or 10 of 10 groups for every goal). The test counts goals really made.
+
+**To use it:** [`browser/kind-goals.bin`](browser/kind-goals.bin), 59 KB, with the same [`kind.js`](browser/README.md#how-kind-a-deal-was-for-a-browser). There's no factor for search here, as I haven't measured one.
+
+[Twenty groups a goal](results/kind/goals-groups.csv), [by number of I pieces](results/kind/goals-by-i.csv). Network: [`models/hundred/kind-goals.net`](models/hundred/kind-goals.net), by [`src/kind.c`](src/kind.c) and [`tools/kindgoals.py`](tools/kindgoals.py). The rule, and the change of player before the test, are in [PLAN.md](PLAN.md).
+
 ### A forecast of the points still to come
 
 **The network gives a chance to each of 64 bands of points still to come, and those chances are right.** It's fitted to 600,000 finished games of the 27K network playing greedily, half of them starting from spoiled boards, and judged on 30,000 others:

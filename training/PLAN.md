@@ -124,6 +124,8 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 
 ## A middle well, and what happens when it stops paying (fixed 22 December, 19:35 UTC, before any run)
 
+**Done.** The well stayed in column 5 and costs about 1.3 Tetrises a race with search: [results](RESULTS.md#a-middle-well-learned-and-then-released).
+
 Andrew's question: "what if we forced a 340 player to learn centred wells? We could make non centre tetrises score like triples. Curious about the effect on strength, and if continuing training on normal scoring reverts to edge wells or stays stuck in the middle."
 
 - **Phase 1.** The one-phase 340 recipe from scratch, seeds 2501002904 and 1275129357, no steering. A Tetris outside columns 5 and 6 (counting from 1) pays 300, in the targets and the move choice (`CFLAGS=-DCENTRED=1`). To 8,200 updates.

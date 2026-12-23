@@ -33,18 +33,18 @@ int main(int c,char**v){
    if(n.m<M)for(int y=0;y<=height(n.b);y++)for(int w=0;w<10;w++){U low=n.b&(((U)1<<(10*y))-1),mid=0;for(int i=0;i<4;i++)mid|=(U)(1023&~(1<<w))<<(10*(y+i));cand.push_back(low|mid|(n.b>>(10*y))<<(10*(y+4)));}
   }
   sort(cand.begin(),cand.end());cand.erase(unique(cand.begin(),cand.end()),cand.end());
-  vector<N> G;double top[4][2]={};U best[4]={};long made[4]={};double split[4][2]={};
+  vector<N> G;double top[4][2]={};U best[4]={};long made[4]={},works[4][8]={};double split[4][2]={};
 #pragma omp parallel for schedule(dynamic,1000)
   for(size_t at=0;at<cand.size();at++){U b=cand[at];
-   int m=(count(b)+4*k)/40;if(height(b)>15)continue;Board a=make(b);Board o[MAXC];double p0=0,p1=0;int t=odd(b,m);
+   int m=(count(b)+4*k)/40;if(height(b)>15)continue;Board a=make(b);Board o[MAXC];double p0=0,p1=0;int t=odd(b,m),good=0;
    for(int p=0;p<7;p++){int n=choices(&a,p,o);double x=0,y=0;for(int j=0;j<n;j++){if(o[j].finished)continue;int got=o[j].linesCleared;if(got&&got!=4)continue;U q=key(o[j]);if(maxHeight(o+j)>12)continue;N w={q,0,0,0};auto i=lower_bound(L.begin(),L.end(),w,less);if(i!=L.end()&&i->b==q){x=max(x,(double)i->plain);y=max(y,(double)i->even);}}
-    p0+=x/7;if(F[k-1][t]>0)p1+=y*F[k-2][p==6?1-t:t]/7/F[k-1][t];}
+    good+=x>0;p0+=x/7;if(F[k-1][t]>0)p1+=y*F[k-2][p==6?1-t:t]/7/F[k-1][t];}
    if(p0<=0)continue;
 #pragma omp critical
-   {made[m]++;if(p0>top[m][0])top[m][0]=p0,best[m]=b;if(p1>split[m][t])split[m][t]=p1;G.push_back({b,(float)p0,(float)p1,(char)m});}
+   {made[m]++;works[m][good]++;if(p0>top[m][0])top[m][0]=p0,best[m]=b;if(p1>split[m][t])split[m][t]=p1;G.push_back({b,(float)p0,(float)p1,(char)m});}
   }
   L.swap(G);
-  for(int m=1;m<=M;m++)if(made[m]){printf("left %d, Tetrises to make %d: %ld boards, best %.4f, even T %.4f\n",k,m,made[m],top[m][0],F[k-1][0]*split[m][0]+F[k-1][1]*split[m][1]);if(m>1&&k<=4)for(int y=4*m-1;y>=0;y--){printf("   ");for(int x=0;x<10;x++)putchar(best[m]>>(10*y+x)&1?'#':'.');puts("");}}
+  for(int m=1;m<=M;m++)if(made[m]){printf("left %d, Tetrises to make %d: %ld boards, best %.4f, even T %.4f\n",k,m,made[m],top[m][0],F[k-1][0]*split[m][0]+F[k-1][1]*split[m][1]);printf("   boards by how many of the seven pieces keep it alive, 1 to 7:");for(int i=1;i<8;i++)printf(" %ld",works[m][i]);puts("");if(m>1&&k<=4)for(int y=4*m-1;y>=0;y--){printf("   ");for(int x=0;x<10;x++)putchar(best[m]>>(10*y+x)&1?'#':'.');puts("");}}
   fflush(stdout);
  }
  sort(L.begin(),L.end(),[](const N&a,const N&b){return a.b<b.b;});save(L);if(out)fclose(out);

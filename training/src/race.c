@@ -99,7 +99,7 @@ static void extras(const Board *a,int n,int h,float *extra); // added to the lan
 #define value aimed
 #define ENDED(b) aimed(b,0)
 #elif DIALRACE
-#define ENDED(b) value(b,(b).finished)
+#define ENDED(b) value(b,(b).finished?h>0?h:1:0)
 #else
 #define ENDED(b) 0
 #endif
@@ -222,9 +222,6 @@ static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *ord
 static struct {uint64_t key;float worth;} memo[1<<MEMO];static long asked[4],known[4];
 static uint64_t memoKey(const Board *b,int h,int deeper){
  uint64_t w[5],k=(uint64_t)b->linesCleared<<32|h<<4|deeper;memcpy(w,b->rows,40);
-#if DIALRACE // the price moves with the move
- k^=mix64((uint64_t)setTo);
-#endif
 #if RACE_H>PLAY_H && (PRUNER || WITHGEN)
  k|=(uint64_t)beyond<<48;
 #endif
@@ -274,9 +271,6 @@ static float aheadAfresh(Board b,int h,int deeper){
 #include "adaptive.h"
 #endif
 static Board decide(Board b,int piece,int h){
-#if DIALRACE
- setLeft(h);
-#endif
 #if GENERATOR || PRUNER || WITHGEN
  showGame(&b,h); // h is the plan, which can be shorter than the race, and the search counts lines from it: tests/planned.c
 #endif

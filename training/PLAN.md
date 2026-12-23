@@ -182,6 +182,8 @@ On blocks 0–3 (1,024 races, the same pieces for all) the dial with search made
 - **No partial results are read.** `tools/longconfirm.py` holds the rule and refuses to run on fewer than all 1,536 races.
 - A win confirms this network, not the recipe. The dial's second seed isn't in the test.
 
+**Done:** clear on both tests, +19.6 ± 2.4 Tetrises less luck (+21.4 ± 7.2 plain) at equal time and +37.3 ± 2.8 (+49.8 ± 8.3) over the player as it was ([results](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces)). So 136–137 now counts as used at 10,000 pieces.
+
 ## The better search at 1,000 pieces (fixed 23 December, 03:31 UTC, before any scored race)
 
 [The better search](RESULTS.md#better-search-with-the-same-network) makes 0.17 more Tetrises at 340 pieces in equal time. Does it help at 1,000? Both players are the record network, `models/taught/five-pair-1-24000-avg3000.bin`, planning 340 ahead.

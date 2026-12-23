@@ -1795,7 +1795,35 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 [Every race](results/confirmation-1000.csv) · [Development races, more players](results/length-frontier.csv) · [Times](results/timing/lengths.csv)
 
+## The dial with search, confirmed at 10,000 pieces
+
+**The dial with search is the best player over 10,000 pieces, at equal time a move.** It makes 658.6 ± 3.0 Tetrises a race, 19.6 ± 2.4 more than the [player confirmed before](#10000-pieces-confirmed) given the same time, with luck taken out. It scores 70.98 ± 0.32% of the maximum. The players, the judge and the rule for reading the result were [fixed beforehand](PLAN.md#the-dial-with-search-at-10000-pieces-fixed-23-december-0115-utc-before-any-race), then each was played once: 512 races from empty, blocks 136–137, the same pieces for all.
+
+| player | Tetrises a race | less luck | NES score, % of max | Tetris rate | topped out | ms a move † |
+|---|---:|---:|---:|---:|---:|---:|
+| Dial, best 3 landings searched every move | **658.6 ± 3.0** | **656.1 ± 1.0** | **70.98 ± 0.32** | 67.0% | 5.7% | 0.76 |
+| Confirmed player with twice its time (price .002) | 637.3 ± 6.6 | 636.5 ± 2.2 | 68.47 ± 0.70 | 69.3% | 19.1% | 0.72 |
+| Confirmed player as it was (price .01) | 608.9 ± 7.9 | 618.8 ± 2.6 | 65.56 ± 0.85 | 68.6% | 26.4% | 0.37 |
+
+† On a quiet core, measured before these races.
+
+| dial's lead, paired | Tetrises less luck (decides) | Tetrises, plain | NES score, points of max |
+|---|---:|---:|---:|
+| **Main:** over the confirmed player at equal time | **+19.6 ± 2.4** | +21.4 ± 7.2 | +2.52 ± 0.77 |
+| **Second:** over the confirmed player as it was | **+37.3 ± 2.8** | +49.8 ± 8.3 | +5.42 ± 0.90 |
+
+- **Both leads are clear with and without the luck taken out,** and positive in both blocks.
+- **It takes about twice the time a move of the player confirmed before.** Cut to that player's time by searching only risky boards, it had no lead in development: −0.6 ± 7.6 Tetrises (seed 1) and −12.7 ± 7.5 (seed 2).
+- **The lead comes from staying alive.** In the races where both finish, the dial makes 22.8 ± 0.9 fewer Tetrises than the confirmed player at equal time. It tops out in 5.7% of races against 19.1%.
+- **Taking luck out cut the races needed about ninefold** on the main test, for the same error. The judge is the dial's own network, which leaves the mean alone because nothing is fitted.
+- **This confirms the network, `models/tetris-rc-high-dial-1.bin`, not the recipe.** The dial's second seed wasn't in the test. In development it led by 16.6 ± 7.5 at equal time, plain.
+- The confirmed player did worse as it was here than on its own confirmation blocks (67.30 ± 0.52%).
+
+[Races](results/confirmation-10000-dial.csv), [luck of each](results/confirmation-10000-dial-judged.csv), and the [test](tools/longconfirm.py).
+
 ## 10,000 pieces, confirmed
+
+*Since beaten by the [dial with search](#the-dial-with-search-confirmed-at-10000-pieces).*
 
 **The student continued at horizon 500 (seed 2) scores 67.30 ± 0.52% of the maximum over 10,000 pieces, 4.75 ± 0.86 points more than the student with the same search.** Four players and two paired tests were [fixed beforehand](PLAN.md), then played once: 1,024 races each from empty, blocks 132–135, the same pieces for all, adaptive search two ahead at .01, pruned.
 

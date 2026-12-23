@@ -10,6 +10,7 @@
                                                 SEARCH_MINE=5,3 looks two ahead for this side,
                                                 SEARCH_MINE=adaptive up to three at MINE_PRICE
                                                 MINE_ADAPT and MINE_PRUNER give it its own table and pruner
+                                                FAVOUR=0,1 is each side's favour, this side first: see deal()
                                                 BIAS=1 also takes POINTS' average miss on RECORDS into account
    goal solo POINTS RECORDS - TOTAL STARTS FIRST N        the rival's games alone
    goal compare POINTS RECORDS NET TOTAL POSITIONS N      the landing on one board when ahead and when behind
@@ -34,6 +35,7 @@
 #define CACHES 5 // 0 the trained network, 1 the points network, 2 the forecast, 3 a second trained network, 4 the rival
 #include "net.h"
 #include <time.h>
+#include "budget.h"
 #include <stddef.h>
 _Static_assert(TETRIS_ONLY==1&&SPATIAL&&DELTA==2&&CAP==340&&WIDTH==16,"build with make goal");
 typedef struct {uint32_t game;uint16_t rows[20];uint8_t lines,damaged,topped,slips;int32_t points;uint32_t piece;} Record;
@@ -257,18 +259,38 @@ static double luckOf(const Side *x,const Side *y,int piece,int turn){
  for(int q=0;q<7;q++){Side a=*x,b=*y;place(&a,q,turn);place(&b,q,turn);trained=0;sum+=v[q]=standing(&a,&b);}
  trained=was;return v[piece]-sum/7;
 }
+/* Handicapped games: each side has a budget for its own pieces' odds, by the rule `rarer` of budget.h, with a piece's worth the
+   points network's value of its best landing. Both share seven exponential draws a turn, and each gets the piece whose draw
+   over its odds is least, so without favour they get the same pieces. Neither player is told, and the forecasts, its own and of
+   its rival, are of even pieces. */
+static double favour[2];static int favoured;static long same,dealt;
+static void deal(const Side *x,Pieces *rng,int *piece){
+ double draw[7];for(int q=0;q<7;q++)draw[q]=-log1p(-uniform(rng));
+ for(int k=0;k<2;k++){
+  double worth[7],odds[7];Board c[MAXC];float chance;int mean,was=trained;trained=-1;
+  if(favour[k]&&!done(x+k))for(int q=0;q<7;q++){
+   int best=choose(&x[k].b,x[k].end,0,c,choices(&x[k].b,q,c),&chance,&mean);worth[q]=0;if(best<0)continue;
+   int lines=x[k].end-c[best].linesCleared;worth[q]=c[best].score-x[k].b.score+(c[best].finished||lines<=0?0:forecast(c+best,lines));
+  }
+  trained=was;budgetOdds(ruleRarer,done(x+k)?0:favour[k],worth,odds);
+  piece[k]=0;for(int q=1;q<7;q++)if(draw[q]*odds[piece[k]]<draw[piece[k]]*odds[q])piece[k]=q;
+ }
+ if(!done(x)&&!done(x+1)){dealt++;same+=piece[0]==piece[1];}
+}
 static double spent[2],played[2]; // seconds and moves of each side
 static void matches(int rule,const char *starts,int first,int count){ // a start is two records with their head starts in `points`, 1200 a Tetris
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,tetrises,rival_tetrises,last,rival_last,topped,rival_topped,pieces,luck\n");int measure=getenv("LUCK")!=0;
+ if(getenv("FAVOUR")){favoured=sscanf(getenv("FAVOUR"),"%lf,%lf",favour,favour+1);assert(favoured==2&&!measure);} // luck is measured on even, shared pieces
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++)for(int seat=0;seat<2;seat++){
   if(seat&&!memcmp(r[0].rows,r[1].rows,sizeof r[0].rows)&&r[0].lines==r[1].lines&&r[0].points==r[1].points)break; // the same match again
   Side x[2];for(int k=0;k<2;k++){Record *a=r+(k^seat);x[k]=(Side){boardOf(a->rows),a->lines,a->points/Unit,0};}
   Pieces rng={r[0].game}; // both move on the same piece, neither seeing the other's landing for it
-  int turn=0;double luck=0;while(!done(x)||!done(x+1)){int p=nextPiece(&rng);Side was=x[0];turn++;if(measure)luck+=luckOf(x,x+1,p,turn);double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(rivals)moveRival(x+1,p,turn);else moveSide(x+1,p,turn,-1,&was);
+  int turn=0;double luck=0;while(!done(x)||!done(x+1)){int two[2];if(favoured)deal(x,&rng,two);else two[0]=two[1]=nextPiece(&rng);int p=two[0];Side was=x[0];turn++;if(measure)luck+=luckOf(x,x+1,p,turn);double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(rivals)moveRival(x+1,two[1],turn);else moveSide(x+1,two[1],turn,-1,&was);
    if(live){spent[0]+=t1-t0;played[0]++;}if(liveRival){spent[1]+=now()-t1;played[1]++;}}
   printf("%d,%d,%.1f,%d,%d,%d,%d,%d,%d,%d,%.4f\n",first+i,seat,result(x,x+1),x[0].count,x[1].count,x[0].last,x[1].last,x[0].b.finished,x[1].b.finished,turn,luck);
  }
  fprintf(stderr,"%.1f%% of moves differ from playing for points; ms a move %.3f, rival %.3f\n",100.*changed/moves,1e3*spent[0]/played[0],1e3*spent[1]/played[1]);
+ if(favoured)fprintf(stderr,"same piece %.1f%%\n",100.*same/dealt);
 }
 static void solo(const char *starts,int first,int count){ // the first board of each start. With the same pieces, two such players make a match
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,tetrises,last,lines,topped,pieces\n");

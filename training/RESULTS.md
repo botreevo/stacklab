@@ -560,8 +560,24 @@ The win shares have luck out too.
 - **More time isn't the reason.** As a check added after seeing those times, the newest best player got 21% more time (price .00014) in the direct match. It won 50.1 ± 0.2% plain and 50.4 ± 0.4% with luck out. Aiming to win is still 1.7 ± 0.4 points above that.
 - **It gains about the same from any lead** on these uneven starts, luck out: +2.6 ± 0.8 two or more Tetrises behind, +2.0 ± 0.8 within one, +2.1 ± 0.9 two or more ahead. The smaller gain when ahead in the first test didn't repeat.
 - **It still wins with fewer Tetrises:** 24.07 a game from empty against 24.57, topping out in 29% of games, not 23%.
-- **Its forecast is of the older best player's games,** in the direct match too. One made from the newest player's own games might do better. Not tried.
+- **Its forecast is of the older best player's games,** in the direct match too. One made from the newest player's own games [did no better](#refitting-its-forecasts-to-the-newest-best-player-no-gain).
 - [Every game](results/win/playing-to-win-newest-search.csv.gz).
+
+### Refitting its forecasts to the newest best player: no gain
+
+**The player that aims to win leans on two older measurements, and redoing them for the newest best player doesn't help.** Development starts: 1,000 uneven, both seats, against the newest best player itself, price .0021, which takes about equal time here (2.62 ms a move against 2.55). Gains are against the version as it was, which wins 51.3 ± 0.7% with luck out:
+
+| change | gain, luck out | gain, plain |
+|---|---:|---:|
+| the rival's forecast fitted to 6,400 of the newest player's own games | −0.5 ± 0.5 | +0.6 ± 0.5 |
+| its own misses measured on its games with search, not without | 0.0 ± 0.4 | −0.1 ± 0.5 |
+| the same, with the average miss added to its forecasts | −1.2 ± 0.7 | −0.5 ± 0.8 |
+
+- **The old forecast was already nearly right.** On 800 held-out games of the newest player its average error (CRPS) is 1.068 Tetrises, against 1.058 for the new one. Knowing only the lines left and the height gives 1.383. Fitting for 1.5 minutes instead of 0.6 overfits, 1.084.
+- **Correcting a real bias didn't help either.** With search the player makes 24.4 Tetrises from empty and without it 22.2, and its forecasts are of play without search. Yet adding the difference looks worse, if anything.
+- So nothing here went to a fresh test, and the version confirmed above stands. [Every game](results/win/playing-to-win-refits.csv.gz).
+
+**For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two and a quarter hours on four cores. The rival's forecast can stay as it is.
 
 ## Playing only to survive
 
@@ -1705,7 +1721,9 @@ The first two rounds of the network for n or more divided each error in a chance
 
 Of the others, training for 7 alone gains 2.8 ± 0.6 points at 7, and for 6 to 8 alone 0.3, 2.5 and 1.6. So sharing one network among ten goals has a cost, but the weights cost more. Counting the game's own goal nine times loses 1.2 to 2.1 points at each of 6, 7 and 8.
 
-One seed. Ten isn't measured yet, and its chances are so small that counting evenly could hurt there. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
+**It's much worse at ten.** Over 200,000 games by exact chance it makes ten in 0.0056% ± 0.0003, against 0.0224% ± 0.0012 for the second round at the same updates. Its claim at the first piece is 0.33%, about 60 times too high. The chance of ten is so small that evenly counted errors hardly teach it. So ten needs the old weights, its own teacher or its own player. At goals 1 to 4 nothing is lost: 99.9%, 99.8%, 99.3% and 98.0%, against 99.9%, 99.8%, 99.2% and 97.3%.
+
+That's one seed. Turbo12 finds the same lead over the ordinary player on 8,000 other games a goal. Numbers: [results/goals-recipes.csv](results/goals-recipes.csv) and [for ten](results/goals-recipes-ten.csv). Network: [`goals-known-evenly-24000-avg3000.bin`](models/hundred/goals-known-evenly-24000-avg3000.bin), made with `-DEVENLY=1`.
 
 ### Boards in trouble aren't misjudged
 

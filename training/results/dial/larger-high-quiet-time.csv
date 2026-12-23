@@ -1,0 +1,31 @@
+round,player,setting,ms
+0,"larger, two ahead, kept",.8,1.0129
+0,"high dial 1, two ahead, kept",.99,1.3246
+0,"high dial 1, one ahead, best",3,0.7959
+0,"high dial 1, one ahead, best",4,1.0468
+0,"high dial 1, one ahead, best",5,1.2891
+0,"high dial 1, one ahead, best",6,1.5375
+1,"larger, two ahead, kept",.8,1.0048
+1,"high dial 1, two ahead, kept",.99,1.3402
+1,"high dial 1, one ahead, best",3,0.7840
+1,"high dial 1, one ahead, best",4,1.0373
+1,"high dial 1, one ahead, best",5,1.3110
+1,"high dial 1, one ahead, best",6,1.5275
+2,"larger, two ahead, kept",.8,1.0294
+2,"high dial 1, two ahead, kept",.99,1.3472
+2,"high dial 1, one ahead, best",3,0.7920
+2,"high dial 1, one ahead, best",4,1.0211
+2,"high dial 1, one ahead, best",5,1.2697
+2,"high dial 1, one ahead, best",6,1.5203
+3,"larger, two ahead, kept",.8,1.0135
+3,"high dial 1, two ahead, kept",.99,1.3596
+3,"high dial 1, one ahead, best",3,0.8190
+3,"high dial 1, one ahead, best",4,1.0553
+3,"high dial 1, one ahead, best",5,1.2568
+3,"high dial 1, one ahead, best",6,1.4978
+4,"larger, two ahead, kept",.8,1.0269
+4,"high dial 1, two ahead, kept",.99,1.3594
+4,"high dial 1, one ahead, best",3,0.7838
+4,"high dial 1, one ahead, best",4,1.0282
+4,"high dial 1, one ahead, best",5,1.2762
+4,"high dial 1, one ahead, best",6,1.5607

@@ -17,7 +17,7 @@ fi
 flock -u 8; exec 8>&-
 export LOSS=mean ADAPT=1 AIM=${AIM:-.4} BANK=16 BANK_FROM=own BANK_SAFE=-9 BANK_BOARDS=none
 train(){ mkdir -p "$O/$2"; ( cd "$O/$2"; exec 9>lock; flock -n 9 || { echo "$2 already running"; exit 1; }; "$1" run "$2" "$3" "$4" 1000 1200000 scratch >> out 2>&1 ); }
-well(){ m=$(ls -t "$O/$1"/model-$1-$2-*.bin | head -n1); v=${m##*-}; v=${v%.bin}; w=$O/$1/well-$2; mkdir -p "$w"
+well(){ m=$(ls -t "$O/$1"/model-$1-$2-*.bin 2> /dev/null | head -n1); [ "$m" ] || m=$(ls -t "$O/$1"/final-$1-*.bin | head -n1); v=${m##*-}; v=${v%.bin}; w=$O/$1/well-$2; mkdir -p "$w"
  TETRISES="$w/t" "$B/one/both" play "$m" "$v" 1605 300000 1000000 > "$w/out"; echo "start $1 at $2: price $((v/1200)), $(tail -n1 "$w/out" | awk -F, '{printf "Tetris rate %.1f%%, deaths %d", 400*$10/($7+2*$8+3*$9+4*$10), $5}')"
  python3 tools/tetris_columns.py "$w" "$1=$w/t" | grep "by column" || true; }
 case $what in

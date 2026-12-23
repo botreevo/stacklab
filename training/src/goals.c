@@ -3,10 +3,11 @@
      goals init MODEL SEED STATE LOG            a first state from a points network of the same shape and CLOCK
      goals --resume STATE UPDATES               trains on to that many updates (for tools/carry.py; TRAIN_RATE in the environment)
      goals play FIRST GAMES LOOK GOAL MODEL     games of one goal. LOOK=n values the best n landings again by the mean over the next
-       piece of the best reply. A line a game: game,goal,made,won,exact, then the network's chance with 100, 90, ... 10 pieces to
+       piece of the best reply (more settings: goalsearch.h). Time a move, while the goal is open, goes to stderr. A line a game: game,goal,made,won,exact, then the network's chance with 100, 90, ... 10 pieces to
        come, before the piece is seen (empty once the game is decided). exact: see below.
        PRUNED=1, with KNOWNI: while ten is still possible, three piece types that can't lead to it aren't dealt third from last, and
-       none of those second from last. exact isn't usable then: some of it is worked out after those deals.
+       none of those second from last. For goal 10 exact then counts the kinder
+       ending: 12.25 times the plain chance with three or more pieces to come, 7 times with two (tests/kinder.c).
        BOARDS=file adds a record for each board before its piece: 20 x uint16 rows (row 0 the top, bit 0 the leftmost column), uint8
        pieces to come, made, final count, topped out, float32 goal, uint32 game. Games then go on: for one more
        Tetris once the goal is reached, and for the most that have an even chance, or one, once it's lost.
@@ -220,10 +221,20 @@ static void save(const char *name){FILE *h=fopen(name,"wb");assert(h&&STATE(fwri
 static void model(const char *name){
  FILE *h=fopen(name,"rb");assert(h&&EACH(fread,s.target)&&EACH(fread,head.target)&&fgetc(h)==EOF);fclose(h);
 }
-static float reply(const Board *b,int n,int k){ // k more wanted
- float p[K];if(!known(b,n,p))return p[k-1]>price*n?p[k-1]-price*n:0;
- float sum=0;
- for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);float top=0;for(int j=0;j<m;j++){float u[K];afterLanding(b,a+j,n,u);if(u[k-1]>top)top=u[k-1];}sum+=top;}
+#include "goalsearch.h"
+static float logOdds(float p){return p<=0?-INFINITY:p>=1?INFINITY:logf(p/(1-p));}
+static float reply(const Board *b,int n,int k,int deeper){ // k more wanted
+ float p[K];if(!k)return 1;if(b->finished)return 0;if(known(b,n,p)<k)return p[k-1]>price*n?p[k-1]-price*n:0;
+ float sum=0;Favour f;favours(b,n,&f);
+ for(int q=0;q<7;q++){
+  Board a[MAXC];float w[MAXC];int m=candidates(b,q,&f,a);float top=0;for(int j=0;j<m;j++){float u[K];afterLanding(b,a+j,n,u);w[j]=u[k-1];if(w[j]>top)top=w[j];}
+  if(deeper&&top>0&&top<1){
+   float least=logOdds(top)-margin,best=-1;
+   for(int c=0;c<replies&&c<m;c++){int i=0;for(int j=1;j<m;j++)if(w[j]>w[i])i=j;if(w[i]<0||(c&&logOdds(w[i])<least))break;w[i]=-1;float v=reply(a+i,n-1,k-(a[i].tetrises>b->tetrises),0);if(v>best)best=v;}
+   top=best;
+  }
+  sum+=top;
+ }
  sum/=7;return sum>price?sum-price:0;
 }
 // The chance of ten from a board that needs every cell for the last m, with few pieces to come.
@@ -248,7 +259,7 @@ static int dealPruned(const Board *b,int n,Pieces *r){ // n is 2 or 3
 static int playGames(int argc,char **argv){
  assert(argc==7);int first=atoi(argv[2]),count=atoi(argv[3]),look=atoi(argv[4]),want=atoi(argv[5]);assert(want>0&&want<=K);
  initTables();initBasis();tableSetup();model(argv[6]);build(&s.target,&slow);
- int tens=0;
+ int tens=0;double spent=0;long long moves=0;searchSetup();
 #if CACHES>1
  if(want==K&&getenv("TENPLAYER")){assert(!look);tenTeacher(getenv("TENPLAYER"));tens=1;}
 #else
@@ -276,12 +287,13 @@ static int playGames(int argc,char **argv){
    if(track)trail[CAP-h]=p[k-1];
    if(over){k=1;while(!won&&k<K&&p[k]>=.5f)k++;goto choose;}
    if(h%10==0)seen[h/10]=p[k-1];
-   if(exact<0&&most<k)exact=p[k-1]; // from here the chance is known
+   if(exact<0&&most<k)exact=p[k-1]*(pruned&&want==K?h>2?12.25:h>1?7:1:1); // from here the chance is known
    if(p[k-1]==0){if(!on)break;over=1;made=b.tetrises;k=1;while(k<K&&p[k]>=.5f)k++;}
    choose:;
    int q=pruned&&(h==2||h==3)?dealPruned(&b,h,&r):nextPiece(&r);if(KNOWNI&&h==1)q=0;
    if(deals&&h>3)q=(int)strcspn("IOJLSZT",(char[]){line[CAP-h],0});
    dealt[CAP-h]="IOJLSZT"[q];
+   struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
    Board a[MAXC];float u[MAXC];int m=choices(&b,q,a),best=0;if(!m){b.finished=1;break;}
    land:
    for(int j=0;j<m;j++){
@@ -292,11 +304,14 @@ static int playGames(int argc,char **argv){
    }
    if(on&&!over&&u[best]==0){over=1;made=b.tetrises;tenth=0;k=1;while(k<K&&p[k]>=.5f)k++;goto land;} // this piece loses the goal
    if(look&&u[best]>0&&u[best]<1){
-    float top=-1;int pick=best;
-    for(int c=0;c<look&&c<m;c++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]<0)break;u[i]=-1;
-     int left1=k-(a[i].tetrises>b.tetrises);float v=left1?a[i].finished?0:reply(a+i,h-1,left1):1;if(v>top){top=v;pick=i;}}
+    float top=-1,least=logOdds(u[best])-margin;int pick=best,second=-1;
+    if(margin<INFINITY){for(int j=0;j<m;j++)if(j!=best&&(second<0||u[j]>u[second]))second=j;}
+    if(margin==INFINITY||(second>=0&&logOdds(u[second])>=least)) // else there's nothing to compare
+    for(int c=0;c<look&&c<m;c++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]<0||(c&&logOdds(u[i])<least))break;u[i]=-1;
+     float v=reply(a+i,h-1,k-(a[i].tetrises>b.tetrises),replies>0);if(v>top){top=v;pick=i;}}
     best=pick;
    }
+   if(!over){clock_gettime(CLOCK_MONOTONIC,&t1);spent+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);moves++;}
    b=a[best];trail[CAP]=CAP-h+1;if(!over&&b.tetrises>=want){won=over=1;made=want;if(!on)break;}
    if(b.finished)break;
   }
@@ -307,6 +322,7 @@ static int playGames(int argc,char **argv){
   for(int i=0;i<hiddens;i++){sums[i].final=b.tetrises;assert(fwrite(sums+i,sizeof(Hidden),1,hidden)==1);}
   if(boards)for(int i=0;i<records;i++){kept[i].final=b.tetrises;kept[i].topped=b.finished;assert(fwrite(kept+i,sizeof(Record),1,boards)==1);}
  }
+ fprintf(stderr,"%lld moves, %.2f us each\n",moves,1e6*spent/moves);
  assert(!boards||!fclose(boards));assert(!hidden||!fclose(hidden));assert(!track||!fclose(track));
  return 0;
 }

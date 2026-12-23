@@ -1,0 +1,10 @@
+rc build/r-rc build/l-rc.so nets/rc.bin nets/rc.bin FORECAST=fore/rc.net LUCK_TABLE=fore/rc.csv
+s8 build/r-s8 build/l-s8.so nets/s8.bin nets/s8.bin FORECAST=fore/s8.net LUCK_TABLE=fore/s8.csv
+s4 build/r-s4 build/l-s4.so nets/s4.bin nets/s4.bin FORECAST=fore/s4.net LUCK_TABLE=fore/s4.csv
+c59 build/r-c59 build/l-c59.so nets/c59.bin nets/c59.bin FORECAST=fore/c59.net LUCK_TABLE=fore/c59.csv
+c14 build/r-c14 build/l-c14.so nets/c14.bin nets/c14.bin FORECAST=fore/c14.net LUCK_TABLE=fore/c14.csv
+rc-near5 build/r-rc build/l-rc.so nets/rc.bin nets/rc.bin .05 near FORECAST=fore/slip.05.net LUCK_TABLE=fore/slip.05.csv
+rc-near10 build/r-rc build/l-rc.so nets/rc.bin nets/rc.bin .10 near FORECAST=fore/slip.1.net LUCK_TABLE=fore/slip.1.csv
+rc-near20 build/r-rc build/l-rc.so nets/rc.bin nets/rc.bin .20 near FORECAST=fore/slip.2.net LUCK_TABLE=fore/slip.2.csv
+opponent build/r-rc build/l-rc.so nets/rc.bin nets/rc.bin .05 near SLIPS=1 FORECAST=fore/slip.05.net LUCK_TABLE=fore/slip.05.csv
+opponent10 build/r-rc build/l-rc.so nets/rc.bin nets/rc.bin .10 near SLIPS=1 FORECAST=fore/slip.1.net LUCK_TABLE=fore/slip.1.csv

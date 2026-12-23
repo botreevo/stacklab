@@ -21,3 +21,6 @@ FROM=again.csv FIRST=30001 RACES=races-again.csv.gz python3 $F final players.txt
 python3 $F sweep players.txt rc sweep-judged.csv $J                    # the strong network judges the weaker one's pieces
 FROM=sweep-judged.csv python3 $F refine players.txt rc refine-judged.csv $J
 FROM=refine-judged.csv RACES=races-judged.csv.gz python3 $F final players.txt rc final-judged.csv $J
+export WAYS=help # beginners: slips on 10% and 20% of moves against 5%, and 20% against 10%
+level(){ python3 $F sweep players.txt $1 sweep-$2.csv $3; FROM=sweep-$2.csv python3 $F refine players.txt $1 refine-$2.csv $3; FROM=refine-$2.csv RACES=races-$2.csv.gz python3 $F final players.txt $1 final-$2.csv $3; }
+level opponent beginner "rc-near10 rc-near20"; level opponent10 beginner10 rc-near20

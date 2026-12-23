@@ -93,7 +93,7 @@ if mode == 'final':
     for n, w, b in plan:
         if b is not None: x, y = g[w](b); loaded(n, x, N0, N1, True); loaded(strong, y or 0, N0, N1, True)
     for n, w, b in plan:
-        if b is None: rows = [r for r in rows if (r['weaker'], r['way']) != (n, w)] + [dict(weaker=n, way=w, budget='none in reach')]; continue
+        if b is None: rows = [r for r in rows if (r['weaker'], r['way']) != (n, w)] + [dict(weaker=n, way=w, budget='none in reach')]; write(); continue
         x, y = g[w](b); p, q = load(loaded(n, x, N0, N1, True)), load(loaded(strong, y or 0, N0, N1, True)); u, v = arr(p), arr(q); m, e, won = wins(u, v)
         both = [min(int(i[3]), int(j[3])) for i, j in zip(p, q)]; same = [sum(c == d for c, d in zip(i[9], j[9])) for i, j in zip(p, q)]; gap = u[:, 1] - v[:, 1]; ipc = lambda z: 100 * sum(r[9].count('0') for r in z) / sum(len(r[9]) for r in z)
         r = dict(weaker=n, way=w, budget=f'{b:g}', races=len(won), weaker_wins=f'{m:.4f}', se=f'{e:.4f}', drawn_pct=f'{100 * (won == .5).mean():.2f}', level_tetrises_pct=f'{100 * (gap == 0).mean():.1f}', within_2_pct=f'{100 * (abs(gap) <= 2).mean():.1f}', mean_gap=f'{gap.mean():.2f}', median_abs_gap=f'{np.median(abs(gap)):g}')

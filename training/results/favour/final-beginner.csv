@@ -1,0 +1,5 @@
+weaker,way,budget,races,weaker_wins,se,drawn_pct,level_tetrises_pct,within_2_pct,mean_gap,median_abs_gap,weaker_tetrises,weaker_sd,weaker_topped_pct,weaker_pieces,weaker_nes_pct,weaker_I_pct,stronger_tetrises,stronger_sd,stronger_topped_pct,stronger_pieces,stronger_nes_pct,stronger_I_pct,same_piece_pct,either_topped_pct,both_topped_pct
+rc-near10,none,0,4096,0.1744,0.0056,5.54,9.7,32.9,-5.35,5,1.70,2.17,99.8,108,8.0,14.3,7.05,5.39,83.8,213,26.4,14.3,100.0,100.0,83.6
+rc-near20,none,0,4096,0.0660,0.0032,8.37,9.5,28.0,-6.81,6,0.24,0.55,100.0,52,1.7,14.3,7.05,5.39,83.8,213,26.4,14.3,100.0,100.0,83.8
+rc-near10,help,3.52,4096,0.5077,0.0077,1.73,6.7,27.7,0.08,5,7.12,5.47,83.7,205,26.2,16.5,7.05,5.39,83.8,213,26.4,14.3,83.7,97.1,70.4
+rc-near20,help,none in reach,,,,,,,,,,,,,,,,,,,,,,,

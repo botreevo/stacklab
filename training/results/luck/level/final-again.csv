@@ -1,0 +1,2 @@
+weaker,way,budget,races,weaker_wins,se,drawn_pct,level_tetrises_pct,within_2_pct,mean_gap,median_abs_gap,weaker_tetrises,weaker_sd,weaker_topped_pct,weaker_pieces,weaker_nes_pct,weaker_I_pct,stronger_tetrises,stronger_sd,stronger_topped_pct,stronger_pieces,stronger_nes_pct,stronger_I_pct,weaker_luck_by_result,weaker_luck_by_pieces,stronger_luck_by_result,stronger_luck_by_pieces,same_piece_pct,either_topped_pct,both_topped_pct
+s4,help,0.69,4096,0.4912,0.0076,4.79,10.7,49.3,-0.03,3,22.09,3.47,15.6,337,70.0,14.8,22.12,3.70,10.7,336,70.0,14.3,0.60,0.64,-0.01,0.00,98.4,24.3,2.0

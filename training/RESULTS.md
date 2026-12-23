@@ -774,6 +774,30 @@ How many Tetrises can a network make when the game deals bad pieces on purpose, 
 - **The cut from normal play is far larger for the best networks than for weak players.** The best player in direct play without search (Turbo13's V = 500,000, mean loss and bank) makes 524,000 Tetrises a life in the normal game, from 7 deaths. Against that the cut is about 390 times at .29 (190–990), 4,700 at .41 (2,300–12,000) and 92,000 at .58 (44,000–230,000). Weaker players average about 27 at .41. A better network at a strength would shrink its cut, and a better one in normal play would raise all three. [cuts.py](tools/cuts.py) recomputes them from the latest results. [Data](results/strength-cuts.csv).
 - **Not settled:** the networks at .58 and .29 are one training seed each. Strength .14 was paused part way, before its networks were confirmed: [first scores](results/strength-14.csv).
 
+#### Smaller networks at these strengths
+
+**One multiplier a strength can't be fair to every size. The same strength cuts a good network's Tetrises far more than a weak one's, though at .29 the two larger sizes agree.** Training for the strength helps every size, and helps 13,342 weights more than 1,003.
+
+Two seeds a size, the mean of both; each was scored on 400 lives on fresh seeds, greedy. The V trained at was chosen on other seeds, up to 3 rounds. "Normal" is the network trained for ordinary play that does best at that strength. The cut is from the best ordinary play of that size: 4,100 Tetrises a life for 1,003 weights, 195,000 for 13,342, 524,000 for 51,898.
+
+| strength | weights | trained for it, seeds 1 / 2 | normal, seeds 1 / 2 | gain | cut |
+|---:|---:|---:|---:|---:|---:|
+| .58 | 1,003 | 1.39 / 1.35 | 1.07 / 1.20 | 1.2 | 3,000 |
+| .58 | 13,342 | 3.26 / 3.76 | 1.80 / 1.84 | 1.9 | 55,500 |
+| .58 | 51,898 | 5.70 | 2.40 | 2.4 | 92,000 |
+| .41 | 1,003 | 5.50 / 5.68 | 3.87 / 4.05 | 1.4 | 730 |
+| .41 | 13,342 | 43.8 / 49.7 | 15.5 / 13.3 | 3.2 | 4,200 |
+| .41 | 51,898 | 111 | 28.8 | 3.8 | 4,700 |
+| .29 | 1,003 | 22.5 / 25.9 | 16.8 / 16.0 | 1.5 | 170 |
+| .29 | 13,342 | 482 / 513 | 221 / 199 | 2.4 | 390 |
+| .29 | 51,898 | 1,330 | 403 | 3.3 | 390 |
+
+- Ranges from lives are about ±10% a network. The cuts for the larger two are rougher: their ordinary play rests on 32 and 7 deaths.
+- At .29 the longest-trained price was the best or level for both sizes, so a higher one might still add a little.
+- 4,161 weights at these strengths was started and dropped.
+
+[Fresh seeds](results/size/strength-small.csv), [choosing](results/size/strength-small-first.csv). The networks are in `models/strength-small`.
+
 ### Higher prices on dying, with and without search
 
 **The most Tetrises a life come from pricing a death at about 5 million Tetrises and searching on risky boards: an estimated 5.8M to 7.6M for the best five, but at a Tetris rate of only 15–18%.** At a rate near 35% the best make about 2M. All are the row-and-column shape with the Tetris-only rule, unless marked. These are replay estimates from [`raredeaths.py`](tools/raredeaths.py) with 95% ranges that are a little narrow; three of the players have also been played directly (below). Search looks one piece ahead at the three best landings when the log risk is above -10.
@@ -3350,7 +3374,8 @@ Since 22 December at 21:58 UTC the number of Tetrises is the score, at Andrew's 
 - **Each plays for what it trained for.** The Tetris-trained networks also choose landings by Tetrises only, in direct play and in search. Every race reports both measures, from [`src/race.c`](src/race.c).
 - **Races:** without search on blocks 0–31 (8,192 a network), and with search at equal time on blocks 0–15 (4,096).
 - **Main test:** Tetris-trained minus NES-trained, the mean of the two paired seeds, in Tetrises a race, with search. A difference counts at two standard errors of race luck with both seeds on the same side. The same without search is reported beside it. **Second:** the same pairs in NES score.
-- **Search:** both sides use the record player's price table and pruner, which were fitted to NES scoring, so any bias is against the Tetris-trained ones. Prices are set from timing alone, before the races, so that the two sides take equal time. Afterwards, whether the Tetris-trained ones want a pruner or table of their own.
+- **Search:** both sides use the record player's price table and pruner, which were fitted to NES scoring, so any bias is against the Tetris-trained ones. Prices are set from timing alone, before the races, so that the two sides take equal time: .00115 for the NES-trained and **.001 for the Tetris-trained**, fixed on 23 December at 01:41 UTC. At .00102 and .00096 the Tetris-trained took 0.975 ± 0.028 and 1.038 ± 0.031 times as long ([rounds](results/tetrises-or-nes/timing-2.csv)); at .00115 it was 0.893 ± 0.023. Afterwards, whether the Tetris-trained ones want a pruner or table of their own.
+- **Luck, added on 23 December at 01:43 UTC,** with the search races under way and none of them read. The same difference is also given with [the luck of the pieces taken out](#taking-the-luck-out), judged by the usual network (`five-pair-1-24000-avg3000`, NES scoring) for both sides. The plain difference remains the declared test.
 - **Limit:** two seeds, each from a network that had trained for NES score throughout. A null would mean that 24,000 updates of a changed goal make no difference from here, not that training for Tetrises from the start wouldn't.
 
 ### Twice as long, and an average for a finish

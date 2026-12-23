@@ -1794,7 +1794,7 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 | **Together** | **6.20M (5.31–7.24M)** | **2.92M (2.45–3.49M)** | **3.01M (2.54–3.55M)** |
 
 - **By the rule set before training it's "as good or better"** (at least 2.94M on seed 47). Seeds 48 and 49 were added after seeing 47, because the lead was large and only 67 replayed deaths were behind it. Both are reported in full.
-- **Score:** 49.7% of max at a 39.9% rate, 1M pieces with search, no deaths ([data](results/tetris-larger-steady40-play.csv)). The dials score 49.6 and 49.7%. Same shape and search, so the same work a move.
+- **Score:** 49.7% of max at a 39.9% rate, 1M pieces with search, no deaths ([data](results/tetris-larger-steady40-play.csv)). The dials score 49.6 and 49.7%. Same shape and search, so the same work a move. The price in play is 2,855,364,594 points a life (2.38M Tetrises), from its [rate table](results/tetris-larger-steady40-rates.csv), not training's last one.
 - **A quarter of the way, at 12,500 updates, it made 1.24M (1.01–1.54M).** The learning rate falls over the last 12,500.
 - **How it works:** the [price on dying](tools/endless40.sh) moves by itself to hold clean play at a 40% Tetris rate (`AIM=.4`). It fell from 1,000 Tetrises to its floor of 300, then climbed to 6.4M at most, and ended at 2.7M. There is no survivor, no series of prices, no dial, and no boards from other networks: the bank of near-death boards fills from its own deaths. [Log](results/tetris-larger-steady40-log.csv).
 - **It isn't an even match with a dial,** which plays many rates with one network. The two networks trained at one price near this rate [made 3.28M and 3.31M](#115670-weights-at-a-price-of-1500000), on other replays.

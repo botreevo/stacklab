@@ -711,3 +711,22 @@ Nine networks taught by playouts, by the search's opinion or by both have been r
 5. **Judge fits by the worth of their changed choices** beside the error. For the candidate it was 0.80 ± 0.18 points a position. With a rival on 42% of moves that is about 0.09 Tetrises a race, as raced. It needs a larger test, since its errors are wide.
 
 **My order:** 2, because it's nearly free; then the cheap look at 1; then 3 as part of 1.
+
+## Teach the choice, not the gap (fixed 23 December, 12:45 UTC, before any full-size fit)
+
+The first of the ideas in [What could get past +0.09?](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-nothing-here-is-approved-or-running) to be tried. Turbo3 wrote the loss (`CHOICE` in [`fitted/searchfit.c`](fitted/searchfit.c)) and made the files. The search's values of the rival landings go through a softmax `HEAT` points wide, and the loss is what that soft choice gives up against the playouts. So a gap counts by what a wrong choice there costs. `SQUARES` weighs the old loss.
+
+- **Only the loss differs** from the candidate, `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`: the same start (`tetris-only-1-leaffit-1.bin`), the same 781,118 positions, 21,303 steps, `RATE=3e-4 HOLD=.01 LEVEL=.1 FREE=1`, seed 1.
+- **First four fits:**
+
+| | SQUARES | CHOICE | HEAT |
+|---|---:|---:|---:|
+| both | 1 | 8 | 20 |
+| mostly choice | 1 | 32 | 20 |
+| choice alone | 0 | 8 | 20 |
+| both, softer | 1 | 16 | 50 |
+
+- **Choosing:** on 15,367 positions used before, by what the changed choices are worth over Tetris-only 1's, less the same for the mean of the candidate's two seeds (+0.93 and +1.00, ± 0.12 each). Error beside it. The settings may be changed once more after these, and after Turbo8's study of what changed choices are worth. Every fit is reported.
+- **If none is ahead** by more than one standard error of the paired difference, nothing is raced, and that's the answer. A best of four or more flatters itself, so being ahead here is only a reason to go on.
+- **Then a second seed** of the settings chosen, and **one test** of seed 1 on new positions, seeds 43001 to 43032, made as the others were.
+- **Then races:** both seeds, 4,096 each on blocks 0–15, against the candidate, with Tetris-only 1's pruner and table, at the price that gives as many network evaluations a move as the candidate at .00028, to within 1.5%, on block 60. Tetrises a race, paired, luck out, judged by taught seed 1. It's better if the mean of the two leads the mean of the candidate's two by more than 2 standard errors. Expected error: about 0.014, so a gain under about 0.03 won't show.

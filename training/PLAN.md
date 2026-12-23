@@ -1480,3 +1480,13 @@ The code goes into the shared evaluation files behind a build switch, off by def
 
 Whatever fails stays off for that use, and the note on how to switch it on will say so. No block above 31 is used.
 
+
+## Which networks should the TurboStack app use? (fixed 23 December, 22:50 UTC, before any of its scores)
+
+Andrew wants the app's networks brought up to date. Its game is 130 lines from an empty board, scored in NES points, on its own piece sequences. Its judge and AI are dist5, a 51K-weight network with two outputs, looking one piece ahead from the best 3 landings. [`src/appgame.c`](src/appgame.c) plays that game with either side's networks. It gives the same eight games as the app's own record for its earlier network.
+
+1. **Choosing, games 1–1,000:** the taught networks for NES score, the ones for Tetrises only and the record network, all with the app's search. Also how pieces left should be worked out from lines left.
+2. **Confirming, games 100,001–104,000:** the choice against dist5, paired by game, at the same search and so about the same boards valued. Points first, then Tetrises and topping out. It's better at more than two standard errors.
+3. **The AI's match,** where nothing ends at 130 lines: 1,000 pieces on, both told what the app tells dist5 now, or 340 pieces left for ours. Points a piece and deaths, games 200,001–201,000.
+4. **Forecasts:** what each network says is still to come against what then came, by stage of the game, under the app's search. dist5's two outputs and the app's race score network (Zen #38, 100 pieces) are measured the same way. If ours is off, a small correction is fitted on games 1–1,000 and read on the confirming games.
+5. **Storage:** 16 and 8 bits, by change in values, choices and points.

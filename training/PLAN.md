@@ -626,6 +626,14 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **One factor is enough** if in eight bands of what it says, on the test deals, the real share is within two errors in at least seven and within three in all, and (2) doesn't lower the log loss by more than two errors. Otherwise (2) is used, unless (3) beats it by more than two errors.
 - Log loss and honesty are given as for ordinary deals, each deal weighted by one over its chance of being taken. The top end is also given unweighted, with the tens behind it.
 
+**For every n below ten** (written 13:00 UTC on 23 December, before any of its games).
+
+- **Player:** `models/hundred/goals-known-evenly-24000-avg3000.bin` without search, going for n or more, for each n from 1 to 9 on the same deals. Last piece a known I. The ending is ordinary, so pieces 98 and 99 are random and aren't in the input. The kinder ending changes only games that can still make ten.
+- **Games:** 400,000 deals to learn from (seeds 20,000,000 on), 100,000 to choose (30,000,000 on), 200,000 to test once (40,000,000 on), each played nine times.
+- **What is learned:** the player's own chance after 97 pieces, if on the choosing deals it's honest: at least 8 of 10 equal groups within two errors for each of 5 to 9. Otherwise whether the goal was made. The test counts goals made.
+- **Networks:** one for all nine, the same shape as for ten, beside the seven counts, and counts with quarters and waits, for 7, 8 and 9.
+- **Honest** and **adds something** mean the same as for ten. Chances that aren't in order, n+1 likelier than n, are counted.
+
 ## The best small copy with search on fresh races (fixed 23 December, 09:08 UTC, before any scored race)
 
 [The best 13,342-weight copy leads Tetris-only 1 up to about 60 µs a move](RESULTS.md#the-best-small-copy-with-search-against-the-record-network), but it was picked as the best of four partly on those same races. Does it lead on races nobody has used?

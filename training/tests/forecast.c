@@ -16,5 +16,8 @@ int main(void){
   }
   assert(fabs(mean-1)<1e-6);assert(fabs(first-z)<1e-3&&fabs(sqrt(second-first*first)-1)<1e-3);
  }
+ double place[Most+1],mean=0,below=0;luckPlaces(path,340,place);
+ for(int k=0;k<=Most;k++){double a=k?under(below):-40,b=k<Most?under(below+n[k]/all):40,want=(exp(-a*a/2)-exp(-b*b/2))/sqrt(2*M_PI)/(n[k]/all);below+=n[k]/all;mean+=n[k]/all*place[k];assert(n[k]<1||fabs(place[k]-want)<1e-4);}
+ assert(fabs(mean)<1e-6);
  remove(path);puts("luck's weights: average 1, centred on z with a spread of 1");
 }

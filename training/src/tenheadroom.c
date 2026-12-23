@@ -2,15 +2,16 @@
    anything left to teach?" Built as src/tenplay.c, with its search settings in the environment.
      tenheadroom boards FIRST GAMES LOOK MODEL > FILE      games as tenplay plays them. Every board with its piece in hand while the chance isn't in the table
      tenheadroom rate FROM COUNT LOOK MODEL BOARDS WORK    for boards FROM.. of BOARDS: the four best landings, each played on by the same player with the same
-                                                           pieces, WORK / (the chance the player sees) times, 64 to MOST, in two halves. A line a landing:
+                                                           pieces, WORK / (the chance the player sees) times, LEAST (64) to MOST, in two halves. A line a landing:
        board,game,left,wants,landing,chosen,seen,claim,tries,a,b,la,lb,xx,xl,ll   left: pieces to come after it. seen: its value by search, claim: by the network alone,
        both as chances. tries: for one half. a, b: the mean chance in each half, by the table once it's reached. la, lb: the mean luck of the
-       pieces there, 0 on average. xx, xl, ll: mean squares and product over both halves */
+       pieces there, 0 on average. xx, xl, ll: mean squares and product over both halves.
+       ROWS=1 in the environment adds the board after the landing, 3 hex digits a row from the top. */
 #define TENPLAY_MAIN
 #include "tenplay.c"
 typedef struct {uint16_t rows[20];uint8_t left,piece,made,pad;uint32_t game;float seen;} Spot; // left: before the piece is played
 _Static_assert(sizeof(Spot)==52,"no holes");
-static int tops,list=4,most=65536; // list: the most landings rated, all those the search puts at 0.4 times the best or more
+static int tops,list=4,most=65536,least=64; // list: the most landings rated, all those the search puts at 0.4 times the best or more
 // tenplay.c's reply without its second step, keeping what each next piece is worth. Their differences from the mean are the luck of the pieces.
 static float replyEach(const Board *b,int n,float *each){
  float v,sum=0;if(tenKnown(b,n,&v)){for(int q=0;q<7;q++)each[q]=TENPAY*v;return TENPAY*v;}
@@ -43,7 +44,7 @@ static double playOn(Board b,int h,Pieces r,double *luck){ // h pieces to come. 
  }
 }
 int main(int argc,char **argv){
- assert(argc>=6);char *own[]={argv[0],argv[0],argv[5]};setup(3,own);tenSetup();searchSetup();tops=atoi(argv[4]);if(getenv("MOST"))most=atoi(getenv("MOST"));
+ assert(argc>=6);char *own[]={argv[0],argv[0],argv[5]};setup(3,own);tenSetup();searchSetup();tops=atoi(argv[4]);if(getenv("MOST"))most=atoi(getenv("MOST"));if(getenv("LEAST"))least=atoi(getenv("LEAST"));int shown=getenv("ROWS")!=0;assert(least>=2&&least<=most);
  int first=atoi(argv[2]),count=atoi(argv[3]);Board a[MAXC];float u[MAXC],seen[MAXC];int order[MAXC],n;
  if(!strcmp(argv[1],"boards")){
   double sum=0;
@@ -64,13 +65,15 @@ int main(int argc,char **argv){
   Spot t;if(fread(&t,sizeof t,1,f)!=1)break;
   Board b={0};memcpy(b.rows,t.rows,sizeof b.rows);b.tetrises=t.made;for(int y=19;y>=0;y--)for(int x=0;x<10;x++)if(b.rows[y]>>x&1)b.cols[9-x]|=1<<(19-y);
   struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
-  int c=choose(&b,t.piece,t.left,a,u,order,seen,&n,0);choose(&b,t.piece,t.left,a,u,order,seen,&n,1);double tries=work/t.seen/2;int half=tries<32?32:tries>most/2?most/2:tries;Board at[MAXC];float claim[MAXC];
+  int c=choose(&b,t.piece,t.left,a,u,order,seen,&n,0);choose(&b,t.piece,t.left,a,u,order,seen,&n,1);double tries=work/t.seen/2;int half=tries<least/2?least/2:tries>most/2?most/2:tries;Board at[MAXC];float claim[MAXC];
   int o[MAXC];float s[MAXC];memcpy(o,order,sizeof o);memcpy(s,seen,sizeof s);float top=0;for(int j=0;j<n;j++)if(s[j]>top)top=s[j];int k=0;for(int j=0;j<n;j++)if(s[j]>=.4f*top||o[j]==c){o[k]=o[j];s[k]=s[j];at[k]=a[o[k]];claim[k]=u[o[k]];k++;}
   if(k<2)continue; // nothing to choose
   for(int j=0;j<k;j++){
    double sum[2]={0},lucks[2]={0},xx=0,xl=0,ll=0;
    for(int d=0;d<2;d++)for(int q=0;q<half;q++){Pieces r={mix64((uint64_t)t.game<<32^(uint64_t)t.left<<24^(uint64_t)(d*most+q)^0x7e11ull)};double l,x=playOn(at[j],t.left-1,r,&l);sum[d]+=x;lucks[d]+=l;xx+=x*x;xl+=x*l;ll+=l*l;}
-   printf("%d,%u,%d,%d,%d,%d,%.6g,%.6g,%d,%.7g,%.7g,%.7g,%.7g,%.7g,%.7g,%.7g\n",i,t.game,t.left-1,10-t.made,j,o[j]==c,s[j]/TENPAY,claim[j]/TENPAY,half,sum[0]/half,sum[1]/half,lucks[0]/half,lucks[1]/half,xx/2/half,xl/2/half,ll/2/half);
+   printf("%d,%u,%d,%d,%d,%d,%.6g,%.6g,%d,%.7g,%.7g,%.7g,%.7g,%.7g,%.7g,%.7g",i,t.game,t.left-1,10-t.made,j,o[j]==c,s[j]/TENPAY,claim[j]/TENPAY,half,sum[0]/half,sum[1]/half,lucks[0]/half,lucks[1]/half,xx/2/half,xl/2/half,ll/2/half);
+   if(shown){putchar(',');for(int y=0;y<20;y++)printf("%03x",at[j].rows[y]);}
+   putchar('\n');
   }
   clock_gettime(CLOCK_MONOTONIC,&t1);fprintf(stderr,"%d,%d,%.2f\n",i,t.left,t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec));fflush(stdout);
  }

@@ -764,6 +764,16 @@ Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten)
 
 **Result of the measurement** (23 December, 22:44 UTC): [it goes on](RESULTS.md#perfect-tens-how-much-is-left-to-teach). The rule's mean is 51 ± 9%. The two estimates disagree, 4% and 99%, and a check with known errors says the second is the one to believe.
 
+**Labels and fit** (fixed 23 December, 22:45 UTC, before any label):
+- **Labels:** 60,000 boards from 40,000 new games by the same player, seeds 11,700,000 on, 6,000 for each ten pieces to come, drawn as before but none twice. Up to four landings each, played on .02 / (the chance seen) times, at least 16. That's a tenth of the measurement's playouts a landing and many more boards, which teaches more for the time. They're made in random order, so the set can be cut short. That replaces "late boards first": nothing is refitted on the way, so the order wouldn't matter.
+- **The label** is the mean of both halves less .96 times the luck, over the chance seen, so every board weighs the same.
+- **The fit goes through the search** ([`fitted/tenfit.c`](fitted/tenfit.c)). A landing's value is the mean over the next piece of its best reply's chance, the replies picked by the network as it is then. Labels taught to the landings themselves [did nothing at 340 pieces](RESULTS.md#better-targets-and-why-they-dont-help-by-themselves). The landing's own value is taught too, at .3 of the weight, since it picks what's searched.
+- **Loss:** the square of the errors in the gaps between a board's landings, plus LEVEL times the square of their mean error.
+- **Four fits:** highest rate .0001 or .0003, LEVEL .1 or 1, 64 boards a step, 5 times through, one seed.
+- **Picking:** on the measurement's 3,000 boards, which the fits never see: the mean square of what the search's gaps miss of the playouts'. The best two of the 20 networks (four fits, after each time through) by that go on. They play 100,000 development games each, seeds 11,800,000 on, paired with today's network, and the better one goes to the test.
+- **The test,** once: 400,000 deals, seeds 12,000,000 to 12,399,999 (not 11,600,000 on, which would run into the seeds above). Both networks with Turbo6's .1 ms search, then with its .5 ms search on the first 100,000. Exact chances, paired. The main result is the first: how many more tens, in %, with its standard error. It counts as a gain if it's more than two of those. Time a move is measured for both, and they should match, since only the weights differ.
+- **If it gains,** a second round is worth asking about: labels by the new player from its own games.
+
 ## Goals networks for a phone (plan, 23 December, 18:10 UTC; no training until step 2's design is settled)
 
 Asked by the coordinator. The app needs step 1's player, and step 2's at every skill. How much of both fits in 13,000 or 4,000 weights? Turbo12.

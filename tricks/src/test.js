@@ -1,4 +1,4 @@
-// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants]. Needs Playwright.
+// Plays the page in a browser with real touches and mouse. usage: node test.js SHOTS_DIR [phone|small|desktop|myth|variants|rotate]. Needs Playwright.
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],site=path.join(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff':'font/woff'};
 (async()=>{
@@ -20,7 +20,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
  async function dragTo(p,f,want){
   const r=await box(p);let x=r.x+r.width/2,y=r.y+r.height/2;await f.down(x,y);await p.waitForTimeout(170);
   for(let n=0;n<60;n++){await near(p);const s=await p.evaluate(()=>({i:aimI,j:aimJ,k:hovered()})),di=want.point[0]-s.i,dj=want.point[1]-s.j;if(s.k===want.k&&Math.hypot(di,dj)<.35)break;
-   const d=Math.hypot(di,dj),go=Math.min(d,2.5);x+=dj/d*go*r.cell;y+=di/d*go*r.cell;x=Math.min(r.x+r.width+20,Math.max(2,x));await f.move(x,y);}
+   const d=Math.hypot(di,dj),go=Math.min(d*.45,2.5);x+=dj/d*go*r.cell;y+=di/d*go*r.cell;x=Math.min(r.x+r.width+20,Math.max(2,x));await f.move(x,y);}
   await f.up();return p.evaluate(()=>hovered())}
  async function phone(o,name,q,seed){
   const p=await open({...o,isMobile:true,hasTouch:true},q+'seed='+seed),f=await finger(p);
@@ -57,6 +57,13 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
    if(o.hasTouch){const f=await finger(p);assert.equal(await dragTo(p,f,want),want.k);await tap(p,f)}else{const r=await box(p);await p.mouse.click(r.x+want.point[1]*r.cell,r.y+(want.point[0]-4)*r.cell)}
    assert(await p.isVisible('#myth'));await p.waitForTimeout(3000);await shot(p,`myth-${name}`);await p.click('#mythOn');assert(await p.isHidden('#myth'));await shot(p,`myth-${name}-end`);
    assert.equal(await p.evaluate(()=>localStorage.getItem(key)&&read().best),o.hasTouch?undefined:null);await p.click('#again');await p.waitForURL(u=>!u.search);assert.equal(await p.evaluate(()=>game.placed),0);assert.deepEqual(p.errors,[])}},
+  rotate:async()=>{const p=await open({viewport:{width:1280,height:800}},'?seed=1');
+   // A piece with four turns: each way of rotating steps once through them, holds the turn while aiming, and lets go for the next piece.
+   await p.evaluate(()=>{game.piece=6;ready()});const r=await box(p),turn=()=>near(p).then(()=>p.evaluate(()=>ps[hovered()].turn));await p.mouse.move(r.x+r.width/2,r.y+r.height*.9);
+   let was=await turn();for(const go of[()=>p.keyboard.press('Shift'),()=>p.mouse.wheel(0,100),()=>p.evaluate(()=>document.getElementById('rotate').click()),()=>p.keyboard.press('Shift')]){await go();await p.waitForTimeout(60);const now=await turn();assert.equal(now,(was+1)%4);was=now}
+   for(const x of[.1,.35,.8]){await p.mouse.move(r.x+r.width*x,r.y+r.height*.9);assert.equal(await turn(),was)}
+   await p.mouse.down();await p.mouse.up();assert.equal(await p.evaluate(()=>game.moves[0][0]),was);assert.equal(await p.evaluate(()=>lock),-1);
+   const q=await open({viewport:{width:390,height:664},isMobile:true,hasTouch:true});await q.evaluate(()=>{game.piece=6;ready()});await near(q);const a=await q.evaluate(()=>ps[hovered()].turn);await q.tap('#rotate');assert.equal(await q.evaluate(()=>ps[hovered()].turn),(a+1)%4);assert.deepEqual([...p.errors,...q.errors],[])},
   variants:async()=>{const p=await open({viewport:{width:900,height:700}},'?pieces=20&last=off&guarantees=off&seed=3');assert.deepEqual(await p.evaluate(()=>settings),{pieces:20,last:false,guarantees:false});await shot(p,'variant');
    const first=await p.evaluate(()=>game.piece);await p.goto(root+'tricks/?pieces=20&last=off&guarantees=off&seed=3');assert.equal(await p.evaluate(()=>game.piece),first);
    await p.goto(root);await shot(p,'index');assert.deepEqual(p.errors,[])}};

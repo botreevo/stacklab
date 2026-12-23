@@ -338,6 +338,34 @@ Tetris-only 1 makes 24.16 (71.1% of the 34 possible) and tops out in 15.2% of ra
 
 Networks: `models/onephase-tetris-SEED-51800-avg3000.bin`. Every race: [with search and its luck](results/tetris-full/races-on.csv.gz), [without search](results/tetris-full/races-on-no-search.csv.gz).
 
+#### The record's last step, without a teacher
+
+**Fitting a recipe network to games played out from its own positions adds 0.06 ± 0.01 Tetrises a race with search, but doesn't reach the record.** Both networks tried gained. They are still 0.07 ± 0.02 behind Tetris-only 1, the taught network the record was made from, and 0.16 ± 0.02 behind the [record network](RESULTS.md#a-second-record-in-tetrises). By [the rule fixed beforehand](PLAN.md#can-a-network-that-never-had-a-teacher-reach-the-record-by-the-same-last-step-fixed-23-december-1721-utc-before-any-of-its-labels), reaching it meant 0.05 behind or better.
+
+Each network played its own races, played on from about 106,000 of its own positions (6 playouts of 10 pieces a landing), and was fitted to the results through the search. No label came from another network. 340 pieces, blocks 16–31, 4,096 paired races a network, standard search up to three pieces ahead, luck taken out. ± is race luck throughout.
+
+| | Start | After the step | Gain | Less Tetris-only 1 | Less the record network |
+|---|---:|---:|---:|---:|---:|
+| 2501002904 | 24.04 | 24.08 | +0.038 ± 0.018 | −0.086 ± 0.019 | −0.181 ± 0.019 |
+| 1275129357 | 24.03 | 24.11 | +0.084 ± 0.019 | −0.049 ± 0.019 | −0.144 ± 0.020 |
+| **mean of the two** | **24.03 (70.7%)** | **24.10 (70.9%)** | **+0.061 ± 0.013** | **−0.068 ± 0.016** | **−0.163 ± 0.017** |
+| 95% range | | | +0.04 to +0.09 | −0.10 to −0.04 | −0.20 to −0.13 |
+
+On the same races Tetris-only 1 makes 24.16 (71.1% of the 34 possible) and the record network 24.26 (71.3%).
+
+- **Two networks say little about others.** The ranges are for these two. Their gains differ by 0.05, and the first passed its test by a hair, at 2.06 standard errors where the plan asked for more than 2.
+- **The step isn't shown to work less well here.** The record network leads Tetris-only 1, its own start, by 0.095 ± 0.019 on these races, against 0.061 ± 0.013. It had a second kind of label and seven times as many positions.
+- **Most of what's missing was missing before the step.** The two starts are 0.129 ± 0.016 behind Tetris-only 1 here.
+- **Plain differences,** luck left in: +0.10 over the starts, −0.04 against Tetris-only 1, −0.17 against the record network.
+- **Other scores** (after the step, starts, Tetris-only 1, record network): Tetris rate 75.7%, 75.2%, 75.5%, 76.1%. Topped out 15.4%, 14.1%, 14.8%, 19.3%. NES score, % of max: 74.4, 74.2, 74.6, 74.9.
+- **Not quite equal search.** Prices were set to match on block 60. In the races the fitted networks looked at 3% and 5% more boards a move than their starts, and at about 11% more than the record network. That flatters them slightly.
+- **Not the record's own search.** That uses a pruner and table made for Tetris-only 1, so these scores are lower than the record's 24.51, which is also on other blocks.
+- **Development races.** The starts and Tetris-only 1 had played blocks 16–23 before, and Tetris-only 1 was picked over taught seed 1 on 24–31.
+- **What isn't the networks' own:** the shared pruner and the two-ahead table, which only decide which landings are looked at.
+- **Cost:** about 12 core-hours a network from random weights: 4 for the first 27,800 updates, 4 for the next 24,000, 4 for the playouts and a quarter of an hour for the fit.
+
+Networks: `models/playouts/onephase-tetris-SEED-playouts.bin`. [Every race with its luck](results/tetris-full/races-playouts.csv.gz).
+
 #### At full length, without the residual layer and the survival output
 
 **The two parts can go at full length, by the rule, but probably at a small cost.** With search at equal time, RS makes 0.069 ± 0.029 fewer Tetrises a race than the unchanged recipe, and is behind on all four seeds. The [rule](PLAN.md#the-simple-recipe-at-full-length-paid-for-tetrises-fixed-23-december-before-any-race) let them go at −0.10 or better. The 95% range on four seeds is −0.16 to +0.02, so neither no loss nor a loss a little over the limit is ruled out. RS makes 23.88 of the 34 possible (70.2%), unchanged 23.95 (70.4%). Same seeds, races, search and judge as above, luck out, ± on a seed is race luck and on a mean the spread between the four seeds.

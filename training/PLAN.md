@@ -932,6 +932,8 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **First result, 19:07 UTC:** a gain of 0.038 ± 0.018 over its own start, 2.06 standard errors, so the second network goes on, only just by the rule.
 - **Second network, set 20:11 UTC before its races:** 107,112 positions. It races at .00088: 1,101 evaluations a move on block 60 against its start's 1,097 at .00079. **The record network** races at .0013: 969 against Tetris-only 1's 973 at .001.
 
+**Done: it doesn't reach the record.** The step works without a teacher: +0.061 ± 0.013 Tetrises a race over the networks' own starts, +0.038 and +0.084. That leaves them 0.068 ± 0.016 behind Tetris-only 1 and 0.163 ± 0.017 behind the record network, luck out ([results](RECIPE.md#the-records-last-step-without-a-teacher)).
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.

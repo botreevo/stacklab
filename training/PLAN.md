@@ -487,3 +487,20 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **With search:** the same player with search plays the deals in each tenth of predicted chance, as many of each as time allows, chosen before it plays. The kind deals should still be the kind ones, by the same rank order and about the same ratio between tenths.
 - **8 or more, and every n below ten,** waits for the new network, and is scored by real results.
 
+## The best small copy with search on fresh races (fixed 23 December, 09:08 UTC, before any scored race)
+
+[The best 13,342-weight copy leads Tetris-only 1 up to about 60 µs a move](RESULTS.md#the-best-small-copy-with-search-against-the-record-network), but it was picked as the best of four partly on those same races. Does it lead on races nobody has used?
+
+- **Players:** `results/size/xs2-tetris-4-20000.bin` and `models/taught/tetris-only-1-24000-avg3000.bin`, 340 pieces, with the builds, pruners and tables of the first comparison, as given by Turbo9. Checked first: both repeat 64 of its stored races at each of the settings tried.
+- **Three times a move.** The large network keeps settings from the first comparison. The small one's price is set by timing alone, 245 back-to-back pairs of 40 races on block 4:
+
+| About, µs on the first comparison's scale | Tetris-only 1 | Small | Small's time over the large one's |
+|---:|---|---:|---:|
+| 31 | no search | .4 | 1.008 ± 0.016 |
+| 39 | 1 | .25 | 1.004 ± 0.017 |
+| 51 | .3 | .08 | 0.997 ± 0.016 |
+
+- **Races:** 8,192 a setting on **blocks 200–231, which no note or saved race has used. They count as used at 340 pieces from now on.** The same pieces for all. Expected error ±0.02 with luck out.
+- **Test, at each time:** Tetrises a race, paired, luck out, judged by taught seed 1 without search. It's confirmed at a time if the small network leads there by more than 2 standard errors.
+- **Beside it:** plain difference, Tetris rate, NES score, topping out and average luck.
+- No partial results are read. Whatever it shows is published.

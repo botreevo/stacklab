@@ -1354,7 +1354,7 @@ Played endlessly without search, `models/tetris-s24-36-24-96-high-dial-1.bin` ma
 
 | Rate | Usual: best 3, one ahead, when log risk is above | Times no search | Wider: best 6, one ahead, above | Times no search |
 |---:|---:|---:|---:|---:|
-| 64% | -6 | not timed yet | -6 | not timed yet |
+| 64% | -6 | 1.21 | -6 | 1.40 |
 | 60% | -7 | 1.06 | -8 | 1.57 |
 | 54% | -9 | 1.09 | -9.5 | 1.33 |
 
@@ -1364,6 +1364,16 @@ The levels differ because this network's risk has a floor, about -9 at 60% and -
 - **Direct check, all to the end whatever the estimates say:** the usual search at 64%, 40M pieces, and at 60%, 100M pieces, on fresh streams. An estimate is backed if the deaths seen are within the 95% Poisson range of those it predicts. If not, the direct figure is the one to quote.
 - **One curve?** The logarithm of Tetrises a life against the rate, usual search, 115,670 weights only: this dial at 64, 60 and 54%, the other dial at 40 and 35%, mean of its two seeds. It's called one curve if a straight line through the five misses none by more than 1.3 times. If it bends, the bend is described and no line is quoted. The 27% players are half the size, so they're shown beside it, not fitted.
 - One training seed of this dial, so nothing here says how much training runs differ.
+
+**Added at 22:00 UTC, with only the three usual estimates read:** Turbo5 found that at 40%, searching more boards beats searching more landings at the same time. So each rate also gets best 3 with a lower level, at about the wider search's time: above -8.15 at 60%, -9.75 at 54% and -6.25 at 64%. Same estimates, same seed. Timed on two streams of 200,000 pieces, in µs a piece:
+
+| Rate | No search | Best 6 (level) | Best 3, lower levels |
+|---:|---:|---:|---|
+| 64% | 65 | 92 (-6) | 85 (-6.2), 96 (-6.3), 578 (-6.6) |
+| 60% | 68 | 108 (-8) | 91 (-8.1), 117 (-8.2), 129 (-8.3), 1,209 (-8.5) |
+| 54% | 65 | 89 (-9.5) | 81 (-9.6), 85 (-9.75), 107 (-9.85) |
+
+There's little room to go lower: once the level reaches the floor, nearly every board is searched. The time then rises more than tenfold.
 
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; not approved, nothing started)
 

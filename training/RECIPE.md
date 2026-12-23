@@ -39,6 +39,8 @@ Everything a newcomer has to be told to rebuild the one-phase [row-and-column re
 
 Not in the recipe: replay from older updates, imported boards or weights, search, preview, exploration noise, mirroring, and any switch between phases.
 
+**How long to train depends on whether it will play with search.** Going from 27,800 updates to 51,800 at a fifth of the rate (.0001) added 0.28 ± 0.03 Tetrises a race without search but only [0.03 ± 0.02 with it](#trained-on-for-24000-more-updates). At the full rate, rows only did gain with search from about as many more updates, [0.10 ± 0.01](#reading-the-board-by-rows-only). So a gain seen without search isn't a reason by itself to train on.
+
 ## Optional: steer the well to the right
 
 **A right well scores [0.91 ± 0.14 points of max more](RESULTS.md#a-right-well-causes-a-higher-score) than a left one, and chance picks the side.** So look once, at 2,400 updates, and mirror the whole training state if the well has settled on the left. About half of seeds need it, so expect about 0.45 on average, and less spread between seeds.
@@ -310,6 +312,31 @@ Steering the well is [one more step](#optional-steer-the-well-to-the-right), and
 - **Luck** averages −76 points a race for the new networks and −11 for the others, each within two standard errors of zero on every seed. That is why the plain lead is smaller.
 
 Networks: `models/onephase-tetris-SEED-27800-avg1000.bin` and `models/onephase-SEED-27800-avg1000.bin`. [Every race with its luck](results/tetris-full/races.csv.gz).
+
+#### Trained on for 24,000 more updates
+
+**The simple recipe doesn't catch Tetris-only 1, the taught network trained on for Tetrises, by going on in the same way. It makes 0.15 ± 0.02 fewer Tetrises a race with search, and all four seeds are behind.** The 95% range is −0.19 to −0.10. By [the rule fixed beforehand](PLAN.md#are-the-teachers-needed-for-the-record-the-simple-recipe-trained-on-for-longer-fixed-23-december-1058-utc-before-any-race), the teachers are still needed at this length.
+
+The four networks paid for Tetrises went on from 27,800 updates to 51,800 at a rate of .0001, averaged over the last 3,000, as Tetris-only 1 did. Same standard search up to three pieces ahead, equal time, 2,048 paired races a network, blocks 16–23, luck taken out. ± on a seed is race luck, on a mean the spread between the four seeds.
+
+| Seed | At 27,800 | At 51,800 | Added | Less Tetris-only 1 | Plain difference | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 23.98 | 23.97 | −0.01 ± 0.03 | −0.19 ± 0.03 | −0.19 ± 0.08 | 13.0% |
+| 2501002904 | 23.96 | 24.03 | +0.08 ± 0.03 | −0.13 ± 0.03 | −0.12 ± 0.08 | 14.6% |
+| 1275129357 | 23.99 | 24.03 | +0.04 ± 0.03 | −0.13 ± 0.03 | −0.13 ± 0.08 | 14.2% |
+| 642556484 | 24.02 | 24.03 | +0.01 ± 0.03 | −0.14 ± 0.03 | −0.18 ± 0.09 | 16.5% |
+| **mean** | **23.99 (70.5%)** | **24.02 (70.6%)** | **+0.03 ± 0.02** | **−0.15 ± 0.02** | **−0.15 ± 0.02** | **14.6%** |
+
+Tetris-only 1 makes 24.16 (71.1% of the 34 possible) and tops out in 15.2% of races. Its partner from the other taught seed, Tetris-only 2, makes 24.15, and the recipe is 0.13 ± 0.02 behind that.
+
+- **With search, the extra training added too little to tell from nothing:** +0.03 ± 0.02, 95% range −0.03 to +0.09. Plain, it's 0.00 ± 0.07. At the same price the longer-trained networks also looked at 4% more boards, which helps them slightly. This comparison wasn't in the plan and decides nothing.
+- **Without search it added 0.28 ± 0.03,** all four seeds, over blocks 0–31: 21.63 to 21.92. Tetris-only 1 makes 22.43 there, so search hides most of what separates these networks.
+- **NES score** is 0.40 ± 0.05 points of max behind Tetris-only 1. The Tetris rate is 75.1% against 75.5%.
+- **Not included in the ±:** Tetris-only 1 and 2 are single networks. They agree to 0.02. They also had about 48,000 updates of self-play and their teaching, against 51,800 from random weights here, so only the last 24,000 updates are matched.
+- **Time:** the recipe plays at price .00079 against .001, set from [timing alone](results/tetris-full/timing-on.csv) before any race, at 1.02 ± 0.02 of the others' time a move. In the races both looked at about 1,020 boards a move.
+- **Cost:** about 4 core-hours a network for the extra updates, on top of about 4 before.
+
+Networks: `models/onephase-tetris-SEED-51800-avg3000.bin`. Every race: [with search and its luck](results/tetris-full/races-on.csv.gz), [without search](results/tetris-full/races-on-no-search.csv.gz).
 
 #### At full length, without the residual layer and the survival output
 

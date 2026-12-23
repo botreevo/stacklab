@@ -812,7 +812,9 @@ The best network at 340 pieces, `tetris-only-1-24000`, learnt from two 5x networ
 - **Rule for the way of training,** on the mean of the four less Tetris-only 1. At −0.05 or better, the teachers aren't needed. Below −0.05 by more than twice the error, they still are, at this length. Anything else is unresolved.
 - **Rule for the next step,** from the coordinator: if the best of the four is within 0.10 of Tetris-only 1, it gets its own pruner and table (`tools/refit.sh`) and meets the best player on fresh blocks. The best of four flatters itself, so only those fresh races would count for it.
 - **Also reported, deciding nothing:** what the 24,000 updates added, without search on blocks 0–31.
-- **Price, set 15:22 UTC before any race:** the recipe's four play at .00079. On block 60, all 256 races, they took 0.865 ± 0.015 of the two's time a move at .001 (one standard error), and 1.023 ± 0.019 at .00079. Times are in [`results/tetris-full/timing-on.csv`](results/tetris-full/timing-on.csv). All six networks keep their well on the right.
+- **Price, set 15:21 UTC before any race:** the recipe's four play at .00079. On block 60, all 256 races, they took 0.865 ± 0.015 of the two's time a move at .001 (one standard error), and 1.023 ± 0.019 at .00079. Times are in [`results/tetris-full/timing-on.csv`](results/tetris-full/timing-on.csv). All six networks keep their well on the right.
+
+**Done: the teachers are still needed at this length.** The four make 0.147 ± 0.015 fewer Tetrises a race than Tetris-only 1, luck out, none ahead. The best is 0.129 behind, outside 0.10, so none gets its own pruner and table ([results](RECIPE.md#trained-on-for-24000-more-updates)). Added after that was known, and deciding nothing: the four networks from before the extra training, on the same races at the same price.
 
 ## Does the best network gain from its own pruner? (fixed 23 December, 11:15 UTC, before the pruner was finished and before any race)
 
@@ -828,6 +830,21 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **What follows:** if it helps, the record candidate plays with it. If it's level or worse, the candidate keeps the borrowed pruner. If Turbo3's combined network then clearly beats this one, that one gets a refit of its own.
 - **Not a record attempt.** That needs its own plan, on unused blocks. No partial results are read, and whatever this shows is published.
 - **Done, 14:06 UTC: no gain,** −0.021 ± 0.012 with the luck out ([results](RESULTS.md#the-same-question-for-play15)). The heading's time was typed five minutes ahead; this was pushed at 11:10.
+
+## Can a network that never had a teacher reach the record by the same last step? (fixed 23 December, 17:21 UTC, before any of its labels)
+
+[The record](RESULTS.md#a-second-record-in-tetrises) came from Tetris-only 1, a taught network, by fitting it to its own search and then to games played out from its own positions. The recipe networks started from random weights and are [0.15 Tetrises a race behind Tetris-only 1](RECIPE.md#trained-on-for-24000-more-updates). Does the step work on them, with nothing from a teacher or from the record network?
+
+- **Playouts first, and maybe only.** For Tetris-only 1, [playouts at 109,678 positions](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later) gave +0.090 ± 0.018, as much as both stages on the same blocks (+0.092 ± 0.018), for about 4 core-hours.
+- **Starts:** the two recipe networks at 51,800 updates with the most Tetrises without search on blocks 0–15, which aren't used here again: 2501002904 (22.002) first, then 1275129357 (21.998). The other two make 21.86 and 21.85.
+- **Labels:** 260 chunks a network, about 108,000 positions with a rival, by [`tools/playout_labels.sh`](tools/playout_labels.sh) with `NET=` the network itself, which plays its own races, plays on, and gives the value after 10 pieces. The record's own kind of position: every fourth move, rivals within 75 points, 6 playouts of 10 pieces. Seeds 60101–60360 and 60401–60660. 60101–61500 are mine.
+- **What isn't its own:** the shared pruner and table (`five-642556484-8200-medium.net`, `run1-two-ahead.txt`). They come from other networks, but only decide which landings are looked at.
+- **Fit:** [`fitted/searchfit.c`](fitted/searchfit.c) as for that first fit: rate .0003, `HOLD=.03 LEVEL=.1 FREE=1 MARK=10`, 3,000 steps, seed 1, search values and leaves made by the network itself. The last step is the network. Nothing is chosen on the way.
+- **Races:** 340 pieces, blocks 16–31, 4,096 a network, once, luck out with taught seed 1 as judge, plain beside it. Standard search on every side: up to three ahead, `run1-three-ahead.txt`, the shared pruner. The starts play at .00079, Tetris-only 1 at .001. Each new network gets the price that matches its start's network evaluations a move within 3%, on block 60, without looking at scores.
+- **First number: the gain over its own start.** For the first network, it counts if it's more than two standard errors (about 0.036) above 0. If so, the second network gets the same, and the result is the mean of the two gains. **If not, it stops there.**
+- **Second number: the gap** to Tetris-only 1 and to the record network (`models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`), at evaluations matched to Tetris-only 1's in the same way, on the same blocks. Reported with core-hours from random weights. "Reaches the record" means a mean gap of −0.05 or better.
+- **These are development races.** The starts and Tetris-only 1 have already played blocks 16–23 here, but the starts weren't picked by that. Tetris-only 1 was picked over taught seed 1 on 24–31. As far as I can find, the record network was chosen on blocks 0–15. The search here isn't the record's: that has Tetris-only 1's own pruner and table, so scores will be lower than the record's.
+- **Expected, before any label:** a gain of +0.05 to +0.10, which would leave it 0.05 to 0.10 behind Tetris-only 1 and more behind the record network.
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 

@@ -8,9 +8,7 @@ const Rules=(()=>{
  const LONG=0,T=6; // pieces are in the order I O J L S Z T
  function settings(query){const q=new URLSearchParams(query),s={...DEFAULTS},n=parseInt(q.get('pieces'),10);if(n>=1&&n<=1000)s.pieces=n;
   const on=k=>!['off','0','false','no'].includes(q.get(k));if(q.has('guarantees'))s.longs=s.evens=on('guarantees');
-  for(const k of['last','longs','evens'])if(q.has(k))s[k]=on(k);if(q.has('finish'))s.finish=q.get('finish')==='3'?3:on('finish')?2:0;
-  if(s.finish===2&&!q.has('evens')&&!q.has('guarantees'))s.evens=false; // it needs every type to be as likely as the others
-  return s}
+  for(const k of['last','longs','evens'])if(q.has(k))s[k]=on(k);if(q.has('finish'))s.finish=q.get('finish')==='3'?3:on('finish')?2:0;return s}
  // Four lines are ten pieces.
  const most=s=>Math.floor(s.pieces/10);
 
@@ -29,13 +27,11 @@ const Rules=(()=>{
   const free=s.pieces-game.dealt-(s.last?1:0),u=random();
   if(s.last&&free===0)return LONG;
   if(s.finish){const types=finishers(game,s);if(types.length)return pickFinisher(types,u)}
-  const need=s.longs?Math.max(0,most(s)-(s.last?1:0)-game.longs):0,order=ranks(game,s);
-  if(order!==IN_ORDER&&!s.evens&&!need)return order[Math.floor(u*ROOM)];
   // The ordinary odds of each type. The type dealt is where their running total passes u, and only the order they are added up in can vary.
-  const odd=game.ts&1,weights=[];
+  const need=s.longs?Math.max(0,most(s)-(s.last?1:0)-game.longs):0,odd=game.ts&1,weights=[];
   for(let p=0;p<7;p++){const k=Math.max(0,need-(p===LONG)),t=p===T?1-odd:odd;weights.push(!s.longs&&!s.evens?1:chance(free-1,k,t)+(s.evens?0:chance(free-1,k,1-t)))}
   let at=u*weights.reduce((a,b)=>a+b),pick=-1;
-  for(const p of order)if(weights[p]>0){pick=p;if((at-=weights[p])<0)break}
+  for(const p of ranks(game,s))if(weights[p]>0){pick=p;if((at-=weights[p])<0)break}
   return pick}
 
  // ---------------------------------------------------------------- the board: 200 cells from the top, 0 or 1 + the piece
@@ -61,9 +57,8 @@ const Rules=(()=>{
 
  // ---------------------------------------------------------------- the finish
  // If a myth is still possible when there are this many pieces left to deal, or fewer, the piece dealt is one that keeps it possible.
- // ?finish=2 has one rule for the whole ending: types that can't lead to a myth are taken out, as many as every board can spare, and the
- // rest are equally likely. With 1 or 2 left no board has more than one type that works, so six go. With 3 left the most is four, so three
- // go, and it pays to leave room for more than one. With more left some boards take all seven. ?finish=3 deals the third-last outright.
+ // ?finish=2 stops there. For the third-last piece it settles the luck in advance instead (ranks, below), so it pays to leave room for more
+ // than one type. ?finish=3 deals that one too.
  // need is how many tricks are still wanted, left how many pieces are to come. The last of them is long.
  function canFinish(board,need,left){
   if(board.reduce((n,v)=>n+!!v,0)!==need*40-left*4)return false; // every cell has to go, four full rows at a time
@@ -85,11 +80,10 @@ const Rules=(()=>{
  // Which of the types that work to deal, given a random number from 0 to 1. A placeholder: each is as likely as the others.
  // Only the third-last piece has a choice, so this matters only for ?finish=3. With 2 left there is never more than one type.
  const pickFinisher=(types,u)=>types[Math.floor(u*types.length)];
- // The order deal takes the types in. For the third-last piece under ?finish=2, those that keep a myth possible come first, and ties are in
- // an order shuffled at the start of the game. Only the first ROOM are left in, so with 1 to 4 types that work the chance of one is 25 to
- // 100%, and with none every type is as likely as ever. The draw is settled by the seed too, so better play never has worse luck.
- // Where a guarantee makes the odds uneven, nothing is taken out, and the types keep their ordinary odds.
- const IN_ORDER=[0,1,2,3,4,5,6],ROOM=4;
+ // The order deal adds the types up in. For the third-last piece under ?finish=2, those that keep a myth possible come first, and ties are
+ // in an order shuffled at the start of the game. The draw is settled by the seed too, so a lucky enough draw always gives a piece that
+ // works, and the more types work, the less luck that takes. Each type is still exactly as likely as its ordinary odds.
+ const IN_ORDER=[0,1,2,3,4,5,6];
  function ranks(game,s){const left=s.pieces-game.dealt;if(left!==3||s.finish!==2||!finishing(s,left,3))return IN_ORDER;
   const works=working(game.board,most(s)-game.tricks,left),worth=p=>+works.includes(p);return game.order.slice().sort((a,b)=>worth(b)-worth(a))}
  // Shuffled from numbers of its own, so the pieces before are the same with or without it.
@@ -107,5 +101,5 @@ const Rules=(()=>{
   // As many tricks as the pieces could make, with none left over, is an empty board.
   g.myth=g.over&&!r.topped&&g.tricks*10===g.settings.pieces;
   g.hope=false;if(!g.over)next(g);return r}
- return{DEFAULTS,LONG,T,TOP,GRIDS,settings,most,mulberry32,chance,deal,cellsOf,placements,after,canFinish,finishes,keeps,working,finishers,shuffled,ROOM,start,next,place}})();
+ return{DEFAULTS,LONG,T,TOP,GRIDS,settings,most,mulberry32,chance,deal,cellsOf,placements,after,canFinish,finishes,keeps,working,finishers,shuffled,start,next,place}})();
 if(typeof module!=='undefined')module.exports=Rules;

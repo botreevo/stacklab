@@ -1,7 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id),{LONG,most}=Rules,query=new URLSearchParams(location.search),demo=['myth','finish'].find(d=>d===query.get('demo'))||'';
-if(demo==='finish'&&!query.has('finish'))query.set('finish','2');
-const settings=Rules.settings(query.toString());
+const $=id=>document.getElementById(id),{LONG,most}=Rules,query=new URLSearchParams(location.search),settings=Rules.settings(location.search),demo=['myth','finish'].find(d=>d===query.get('demo'))||'';
 if(demo)Object.assign(settings,{pieces:100,last:true,finish:demo==='finish'?settings.finish||2:0});
 const CELL=24,TOP=4,ROWS=16,GOLD='#fec665',NEAR=10; // rows 4 to 19 are drawn, as in the app. NEAR: pieces left when the last long one is announced
 const key='tricks',variant=(({pieces,last,longs,evens,finish:f})=>JSON.stringify({pieces,last,...longs===evens?{guarantees:longs}:{longs,evens},finish:f===3||f||undefined}))(settings); // written as the first versions did, so bests from then still count
@@ -131,6 +129,6 @@ function myth(){
  rain=requestAnimationFrame(fall)}
 $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 // ----------------------------------------------------------------
-$('rules').textContent=`Clear four lines at once: that’s a trick, and nothing else scores. ${settings.pieces} pieces are enough for ${most(settings)}.`+(settings.last?' The last piece is always the long one.':'')+(settings.longs||settings.evens?` You’ll get ${[settings.longs&&`at least ${most(settings)} long pieces`,settings.evens&&'an even number of Ts'].filter(Boolean).join(' and ')}.`:'')+(settings.finish&&settings.last&&settings.pieces%10===0?settings.finish===2?' Near the end, some pieces that would spoil a myth are taken out.':' If a myth is still possible with three pieces left, the pieces for it will come.':'')+(settings.pieces%10?'':' Get every trick and the board ends up empty. That’s a myth.');
+$('rules').textContent=`Clear four lines at once: that’s a trick, and nothing else scores. ${settings.pieces} pieces are enough for ${most(settings)}.`+(settings.last?' The last piece is always the long one.':'')+(settings.longs||settings.evens?` You’ll get ${[settings.longs&&`at least ${most(settings)} long pieces`,settings.evens&&'an even number of Ts'].filter(Boolean).join(' and ')}.`:'')+(settings.finish&&settings.last&&settings.pieces%10===0?settings.finish===2?' If a myth is still possible with two pieces left, the piece for it will come.':' If a myth is still possible with three pieces left, the pieces for it will come.':'')+(settings.pieces%10?'':' Get every trick and the board ends up empty. That’s a myth.');
 if(demo)begin(newSeed());else if(!resume(read().game))begin(linked());
 requestAnimationFrame(frame);

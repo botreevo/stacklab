@@ -1670,7 +1670,7 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 **Judging, as the larger dial was [with search](#how-long-does-the-larger-dial-live-with-search-at-54-to-64-fixed-23-december-2028-utc-before-any-life):** Tetrises a life at 60%, best 3 landings one ahead on risky boards, [`tools/searchedlives.py`](tools/searchedlives.py), 4M pieces, replay seed 47. The dial makes 127,000 (115,000–140,000) at 60.1%.
 
 - **When to search is set by time alone.** The dial searches above a log risk of -7, for 1.06 times the time of playing without. With another discount the same number means another risk, so this network gets the whole-number level whose time is nearest 1.06 times, measured before any life.
-- **The price** comes from its own table of rates. The life is given with the rate it was played at, and moved to 60.1% by the dial's own slope, a factor of about 1.23 a point.
+- **The price** comes from its own table of rates. The life is given with the rate it was played at, and moved to 60.1% by the dial's own slope, a factor of about 1.25 a point.
 - **Better:** at least 165,000, 1.3 times the dial. **Level, within what one start can show:** 100,000 to 165,000. **Worse:** under 100,000.
 - **If it's level or better,** a second start is next, with the coordinator's yes. If it's worse, it's written up and closed.
 - One start can't show that the recipe is reliable, and the dial's figure with search is one seed too.

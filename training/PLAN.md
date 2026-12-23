@@ -243,7 +243,7 @@ Labels from playouts cut the search's error on test positions by 10%, and four t
 - **An unclear result isn't "no difference".** The error on the difference should be about ±1 point, and 200 chunks add only a fifth to the 1,040 N1 has seen, so a true lead under about 2 points will probably come out unclear.
 - This measures error, not Tetrises. A better network still has to win its races.
 
-## Does the best player misjudge boards in trouble? (fixed 23 December, 09:55 UTC, before any run but a 24-race test of the program)
+## Does the best player misjudge boards in trouble? (fixed 23 December, 09:46 UTC, before any run but a 24-race test of the program)
 
 Races that top out with 20 or more pieces left cost the improved players up to about 0.22 Tetrises a race, 0.15 of it from the 1.2% that die with 100 or more left. For networks trained by NES score it's about 0.13 in all. (Each lost piece is charged at the player's average in finished races, so these are rough upper estimates.) Is that bad luck, or does the player get it wrong? Such boards are rare in training.
 
@@ -264,6 +264,8 @@ Races that top out with 20 or more pieces left cost the improved players up to a
 
 - Errors are from resampling races. Three ways are tried against the player with search, so one barely over two standard errors is weak, and a race decides.
 - **Overrating isn't the same as Tetrises to be won.** It says how surprised the network is, not whether a better choice existed. The second part measures choices, but only once in trouble, not the ones that led there.
+
+**Done, 11:01 UTC: none of the three marks is met, so it stops.** With search the network underrates trouble, by 0.048 ± 0.009 Tetrises a race. More search there gains 0.001 ± 0.002, and the NES-trained choices lose 0.008 ± 0.004 ([results](RESULTS.md#boards-in-trouble-arent-misjudged)).
 
 ## The dial with search at 10,000 pieces (fixed 23 December, 01:15 UTC, before any race)
 

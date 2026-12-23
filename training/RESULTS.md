@@ -1594,6 +1594,38 @@ The [confirmed player](#a-new-record-in-tetrises) played 560 races. At 1,541 pos
 
 [Every rival](results/endings-340.csv), [`src/headroom.c`](src/headroom.c) with `LAST=30 STEP=10 DEEP`, [`tools/endings.py`](tools/endings.py), [`tools/headroom_limits.py`](tools/headroom_limits.py) for the earlier study.
 
+### Boards in trouble aren't misjudged
+
+**Early deaths are nearly all bad luck or fair risks by the time the board is in trouble. Searching 10 or 100 times harder there gains 0.001 ± 0.002 Tetrises a race, and the network doesn't overrate such boards when it plays with search.** So training on more of them isn't worth trying for this reason, and [the plan](PLAN.md) stops here.
+
+Topping out with 20 or more pieces left costs the improved players up to about 0.22 Tetrises a race, against about 0.13 for networks trained by NES score. A board counts as in trouble when it has a hole and its second-lowest column is 10 or more. That's 1% of moves, and it came before 127 of 128 early deaths. The first such board with 60 or more pieces left was taken from each of 4,800 fresh races: 41% had one, 1,950 boards. Each was played on four times to the end, with the same fresh pieces for every way of playing and the luck out. The player is [the network taught by 440,000 positions of playouts](models/playouts/tetris-only-1-searchfit-440k-1.bin) with the record's search.
+
+**Other choices on boards in trouble,** Tetrises a race against the same player without them:
+
+| On boards in trouble | Luck out | Plain | Topped out, from there |
+|---|---:|---:|---:|
+| The player as it is | | | 20.3% |
+| A 10th of the price, so more search | +0.001 ± 0.002 | +0.013 ± 0.006 | 20.4% |
+| A 100th of the price | +0.001 ± 0.002 | +0.014 ± 0.006 | 20.2% |
+| The NES-trained network chooses, with its own search | −0.008 ± 0.004 | −0.008 ± 0.011 | 17.6% |
+| Without search: the NES-trained network chooses | +0.006 ± 0.005 | −0.026 ± 0.014 | 29.4%, not 31.1% |
+
+**Does the network overrate them?** The result less its value, in Tetrises a board:
+
+| | In trouble | Ordinary, same pieces left | Overrated by, a race |
+|---|---:|---:|---:|
+| With search | +1.177 ± 0.018 | +1.058 ± 0.013 | −0.048 ± 0.009 |
+| Without search | −0.035 ± 0.016 | +0.027 ± 0.011 | +0.025 ± 0.008 |
+
+- **Without search it does overrate trouble a little,** by 0.06 Tetrises a board. Search more than makes up for it. The mark was 0.03 a race, with search.
+- **The safer player dies less and makes no more.** The NES-trained choices cut topping out from 20.3% to 17.6%, and lose what they save in Tetrises. So the extra deaths of Tetris-trained networks look like fair risks here.
+- **More search changed 13% of the games** and won nothing. What was found by looking harder was worth about as much as what it replaced.
+- **What this doesn't cover:** the choices that led to trouble, which may still be wrong. It also can't rule out much better choices that neither network sees, since every way tried rests on a network's values.
+- The plain figures for more search are two standard errors up, while the ones with the luck out are far more exact and show nothing.
+- The plan was fixed first. A small test on other seeds, 160 races, was read before the main run; nothing was changed after it.
+
+[Every playout](results/trouble/playouts.csv.gz), [races](results/trouble/races.txt). [`src/trouble.c`](src/trouble.c), run by [`tools/trouble.sh`](tools/trouble.sh) and read by [`tools/trouble.py`](tools/trouble.py).
+
 ### Where the rest of the headroom is
 
 **In decisions about holes. When a landing being compared would make a new hole, or the board already has two or more, better choices win about five times as much a decision. Those are 27% of the close decisions and hold 65 ± 4% of the gain.** Nothing else we split by comes near.

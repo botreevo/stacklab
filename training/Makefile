@@ -138,6 +138,8 @@ GOALS = $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=
 goals: | $(BUILD)
 	$(CC) $(GOALS) -DKNOWNI=0 src/goals.c -lm -o $(BUILD)/goals-even
 	$(CC) $(GOALS) -DKNOWNI=1 src/goals.c -lm -o $(BUILD)/goals-known
+	$(CC) $(GOALS) -DRACE_H=100 -DLASTI=0 src/hundredplay.c -lm -o $(BUILD)/hundred-even
+	$(CC) $(GOALS) -DRACE_H=100 -DLASTI=1 src/hundredplay.c -lm -o $(BUILD)/hundred-known
 test-goals: $(BUILD)/table10.bin
 	$(CC) $(GOALS) -DKNOWNI=0 tests/goals.c -lm -o $(BUILD)/test-goals-even
 	TEN_TABLE=$(BUILD)/table10.bin $(BUILD)/test-goals-even

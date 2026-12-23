@@ -326,7 +326,7 @@ static void parts(FILE *f,int write){
  struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
   {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0},
 #if DIAL
-  {&dialLuck,sizeof dialLuck},
+  {&dialLuck,sizeof dialLuck},{&adamStep,RACING&&PLAINADAM?sizeof adamStep:0},
 #endif
 #if BUDGETS
   {&budgetLuck,sizeof budgetLuck},{&mod,sizeof mod},

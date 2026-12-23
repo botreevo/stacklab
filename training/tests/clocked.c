@@ -22,6 +22,10 @@ int main(int argc,char **argv){
  long starts=0,empty=0,clocks=0;double miss=0;
  for(int u=0;u<200;u++){collectBoth();for(int i=0;i<N;i++){Board *q=&buf[i].b;if(q->horizon<=DIAL+1)continue;
   clocks++;Cache c;miss=fmax(miss,fabs(buf[i].y-forward(q,&s.net,&online,&c)));if(q->horizon==DIAL+1+CLOCKED){starts++;empty+=!maxHeight(q);}}}
+ // with only the dial's parts training, the clock's values stay to the last bit and the dial's move
+ static Example kept[N];memcpy(kept,buf,sizeof kept);static float was[N];for(int i=0;i<N;i++){Cache c;was[i]=forward(&kept[i].b,&s.net,&online,&c);}
+ onlyDial=1;learnBoth();int moved=0;for(int i=0;i<N;i++){Cache c;float v=forward(&kept[i].b,&s.net,&online,&c);if(kept[i].b.horizon>DIAL+1)assert(v==was[i]);else moved+=v!=was[i];}
+ assert(moved>100);
  assert(miss<2e-5&&starts>100&&fabs(empty/(double)starts-.5)<.15);
  printf("clocked: off the clock within %.0e of a full one, held targets within %.0e, %ld of %ld races began empty\n",off,miss,empty,starts);
 }

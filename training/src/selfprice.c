@@ -7,6 +7,7 @@
    network learns every price at once, needs ADAPT=0, and PRICE is only the one measured in the log. dial:MODEL begins
    from a network for one price, which plays exactly as before until it learns to use the dial. race340:MODEL
    begins from a network for races of 340 pieces, and redial:LOW:HIGH:MODEL from a dial network with another range.
+   FREEZE=1 in the environment trains only the dial's inputs and the risk output.
    In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
    fixed, but still measures.
 
@@ -204,6 +205,7 @@ int main(int argc,char **argv){
  if(argc!=8||strcmp(argv[1],"run")){fprintf(stderr,"usage: %s run SEED UPDATES FALL KEEP PRICE FROM\n",argv[0]);return 2;}
  unsigned seed=strtoul(argv[2],0,10);long updates=atol(argv[3]),fall=atol(argv[4]),every=atol(argv[5]);setPrice(atof(argv[6]));
  const char *loss=getenv("LOSS");meanRisk=loss&&!strcmp(loss,"mean");int adapt=!getenv("ADAPT")||atoi(getenv("ADAPT"));
+ if(getenv("FREEZE")&&atoi(getenv("FREEZE"))){assert(DIAL&&SPATIAL);onlyDial=1;}
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);

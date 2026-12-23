@@ -44,3 +44,16 @@ Tetris-only 1 makes 22.38 ± .03 less luck. The gate was −0.10. At 1,000 piece
 - **Holding the clock's targets doesn't protect the play.** Held was taught Tetris-only 1's own values and still lost 5.9 Tetrises in 500 updates.
 - **The damage comes at once and then slowly heals.** That looks like a shock from the start, not a lasting clash between clock and dial. The dial's new parts begin at nothing, so their first errors are large, and they pull on the weights that both ways to play share. The rate was .0005. Tetris-only 1 was last trained at .0001. Which of these matters isn't tested.
 - The runs weren't stopped early for this: the races at 500 and 1,000 updates were played after the gate, to see which way they were going.
+
+## Stage 1b: the dial added without the shock
+
+Fixed 23 December, before either step was raced. Approved by the coordinator.
+
+Adam as I'd built it has no bias correction, so its first few hundred steps are up to six times the set rate when gradients agree. That made the start of stage 1 rougher still. Both steps here use the correction (`PLAINADAM=1`).
+
+1. **Frozen.** Only the dial's inputs and the risk output are trained (`FREEZE=1`), 1,000 updates at .0005, falling over the last 500. The clock's boards now see none of the dial's inputs, so Tetris-only 1's play in the last 340 pieces can't change: `tests/clocked.c` checks that its values stay the same to the last bit after training. Then 1,000 pieces, blocks 0–3, 1,024 races, no search, against Tetris-only 1, luck out. And Tetrises a life at a Tetris rate of 60%, beside the longer-trained dials'.
+2. **Freed at .0001,** the clock held to Tetris-only 1's values, 1,500 updates. 340 pieces are raced every 250 updates on blocks 0–1 (512 races), luck out. It stops if a check is more than 0.10 behind Tetris-only 1 by more than 2 standard errors. The gate at 1,500 is as before: no more than 0.10 behind, 2,048 races.
+
+**How it will be read:**
+- Step 2 passes the gate and beats step 1 at 1,000 pieces: stage 2 with that recipe.
+- Step 2 fails: the frozen network is worth going on with only if it's no more than 2 standard errors behind Tetris-only 1 at 1,000 pieces. If not, the one-network idea is closed for now.

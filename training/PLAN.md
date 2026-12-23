@@ -706,9 +706,28 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), first p
 
 **No exact knowledge.** Step 1's player works out some endings for certain. A weak player shouldn't, so here the network judges every landing. At full strength that seems to cost next to nothing: going for 7, 68.5% against 68.6% on the same 1,000 games. Test 3 checks the other goals.
 
+## Predicting how a weakened player will do (written 23 December, 22:56 UTC, before any network was trained on more than a trial)
+
+Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second part, by Turbo12. The player is [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2252-utc-after-a-first-look-and-before-any-curve-was-read), and isn't fixed yet. **Until it is, everything here is provisional:** hidden units, drawn again for each piece, no exact knowledge, shares 0 to .5. It's for building the tools and choosing how to train. None of those networks will be step 2.
+
+- **Asked:** the board, pieces left, the share dropped, and what the player is going for: 1 to 10 more, or that its goal is made or lost. The same player finishes differently going for 3 and for 7, so the last can't be left out.
+- **Answers:** the chance of 0, 1, ... 10 more Tetrises, adding to 1. Counts that the cells rule out get 0.
+- **Network** ([`src/predict.c`](src/predict.c)): step 1's shape with inputs for share and aim, starting from step 1's layers. Learned by plain cross-entropy. It chooses no moves.
+- **Labels:** complete games, each with its own share, evenly over the slider, and its own goal, 1 to 10. Kept: the first board and every fifth after it, before the piece is seen.
+- **Seeds:** games 50,000,000 on to learn from, 60,000,000 on to choose by, 70,000,000 on for one final test.
+
+**What's compared on the provisional games,** by log loss on 10,000 games it hasn't seen, with errors by resampling games:
+1. **A table** of (share, pieces left, count, aim) from the same games, smoothed as well as I can. The network has to beat it, and by how much says what the board is worth.
+2. **Less luck in the labels:** teaching a board partly what the network says five pieces later in the same game (LAMBDA 1, .9, .7).
+3. **Several finishes from one board** against more games, at equal core time.
+4. **Starting from step 1's layers** against random weights.
+5. **Size:** half and double the width, against time a look.
+
+**The final judgement,** on the fixed player: log loss against the table, and whether chances come true, by share, by stage (100, 80, 60, 40, 20, 10 and 5 pieces left) and by aim. The first piece is looked at on its own, since the forecast and a player's level both start there.
+
 ## Dropped: players of any skill, going for n (23 December)
 
-**Dropped at 22:43 UTC, 23 December, by Andrew,** who prefers [players that are really weakened](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read). The provisional runs stopped there and never became step 2: choice (a) at 35,520 and 34,960 updates of 48,000, choice (d) at 12,000 of 48,000. The notes as they were:
+**Dropped at 22:43 UTC, 23 December, by Andrew,** who prefers [players that are really weakened](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read). The provisional runs stopped there and never became step 2: choice (a) at 35,520 and 34,960 updates of 48,000, choice (d) at 12,000 of 48,000, and a second run of it with another seed at 10,320. The notes as they were:
 
 Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the network from step 1, weakened by skill, whose chances assume that the rest of the game is played at the same skill. Step 1 is finished, and training proper starts when Andrew has agreed the design.
 

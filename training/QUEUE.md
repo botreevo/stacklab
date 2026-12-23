@@ -26,7 +26,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | 100-piece games (Andrew is considering them for the app): the same players with search, then four training runs, half with a known I last, done about 01:15 to 02:10 | Guaranteed deals (10 or more I, even T); then **item 31** | about 02:30 |
 | Turbo13 | **Item 28:** luck. Dealt and calibrated from −2 to +1. Now steady luck in endless play, about 00:45 | Match favour and luck for a weak player and compare how they deal | about 02:00 |
 | Turbo14 | A Tetris-rate dial at 115,670 weights, two seeds, about 01:30. The larger network with search played directly, about 03:15 | The dial in the demo, if both seeds beat today's | about 03:15 |
-| Turbo15 | The simple recipe paid for Tetrises only: from random weights one seed of two locked up for good, the other took off after 500 updates. NES score for the first 1,000 updates, then Tetrises, on four seeds from about 00:25; whether an empty board after a death is enough instead, about 01:20 | Removing its parts, judged in Tetrises | morning, Sydney |
+| Turbo15 | The simple recipe paid for Tetrises only, after 1,000 updates on NES score, makes +0.17 ± 0.06 Tetrises a race over NES score throughout, four seeds. Now removing its residual layer and survival output, eight seeds, with Turbo7 ([rule](RECIPE.md#paid-for-tetrises-only)) | The recipe without whatever is level | about 05:00 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

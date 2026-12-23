@@ -4,6 +4,7 @@
 //   const luck = makeLuck(arrayBuffer);         // the bytes of luck.bin
 //   luck.odds(state, z)                         // 7 odds adding up to 1, for I O J L S Z T
 //   luck.chances(state, player[, piece])        // the chance of each final count, 0 to 10 Tetrises. player: their average, or what level() gives
+//   luck.restart(state, player, goal)           // whether a new game is the better bet for `goal` or more Tetrises
 //   luck.level(games)                           // how good a player is, from their games, oldest first
 // state: {board: 200 cells from the top left, row by row, 0 = empty; left: pieces still to be dealt, this one included; tetrises: made so far}
 (function (root) {
@@ -168,7 +169,13 @@
       if (piece === undefined) { const own = judge(left)(rows).own; return forPlayer(player, t => finals(rows, left, tetrises, own, t)); }
       const placed = place(rows, left, tetrises, piece, left > 1 ? judge(left - 1) : null); return Array.isArray(placed) ? placed : forPlayer(player, placed);
     }
-    return { odds, chances, level, now, after }; // now and after take the network's own setting, for the tests
+    // The fewest pieces a hit, over games that may be quit and started again: go on while the chance is at least .6 x a new game's x pieces left / 100.
+    function restart(state, player, goal) {
+      const atLeast = s => chances(s, player).reduce((sum, v, c) => c >= goal ? sum + v : sum, 0), fresh = atLeast({ board: new Array(200).fill(0), left: 100, tetrises: 0 });
+      if (state.tetrises >= goal) return { chance: 1, fresh, goOnFrom: 0, restart: false };
+      const chance = atLeast(state), goOnFrom = 0.6 * fresh * state.left / 100; return { chance, fresh, goOnFrom, restart: chance === 0 || chance < goOnFrom };
+    }
+    return { odds, chances, level, restart, now, after }; // now and after take the network's own setting, for the tests
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = makeLuck; else root.makeLuck = makeLuck;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

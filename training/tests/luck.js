@@ -18,5 +18,7 @@ const sum = luckCheck(luck, 300); luck.chances({ board: new Array(200).fill(0), 
 if (sum !== LUCK_CHECK[300]) process.exit(1);
 const done = t => t.map((tetrises, seed) => ({ finished: true, tetrises, seed })), averages = [[], done([0, 0, 0]), done([4, 4, 4]), done([7, 7, 7])].map(g => luck.level(g).average), same = luck.level([...done([4, 4, 4]), { finished: true, tetrises: 0, seed: 1 }, { finished: true, tetrises: 0, practice: true }, { finished: true, tetrises: 9, luck: 1 }]).average;
 console.log('levels from no games, three of 0, of 4 and of 7:', averages.map(v => v.toFixed(2)).join(' '));
+const empty = { board: new Array(200).fill(0), left: 100, tetrises: 0 }, late = luck.restart({ ...empty, left: 30 }, 4, 5), early = luck.restart(empty, 4, 5), made = luck.restart({ ...empty, left: 30, tetrises: 5 }, 4, 5);
+if (early.restart || !late.restart || late.chance !== 0 || made.restart || made.chance !== 1 || !(early.chance > .3 && early.chance < .6)) { console.log(early, late, made); process.exit(1); }
 if (Math.abs(averages[0] - 3.5) > 1e-9 || !(averages[1] < averages[2] && averages[2] < averages[3]) || same !== averages[2]) process.exit(1);
 if (Math.max(...odds, ...now, ...after) > 1e-4 || sums > 1e-12) process.exit(1);

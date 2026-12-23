@@ -1,6 +1,7 @@
 """When to suggest a new game: the most hits of a target per piece played (PLAN.md, "The chance of each final count, shown live", part 3).
 usage: python3 tools/newgame.py DIR [OUT.csv]     games from tools/levelgames.sh and forecasts from tools/level.py fit, both in DIR
        python3 tools/newgame.py paths FIT.f32 TEST.f32 [OUT.csv]     any player and goal: 102 float32 a game, described at paths()
+       python3 tools/newgame.py levels DIR OUT.csv     players of every level, all with the one forecast of browser/luck.js set to their average
 The measure is pieces a hit, restarts allowed and every piece counted. OUT-cutoffs.csv has the chance to go on from, for each number of pieces left.
 
 A game stops when it hits (n or more Tetrises), tops out, ends or is quit. With r the best rate, going on from a board is worth the chance
@@ -9,12 +10,12 @@ chance, for boards with as many pieces left, and a board is given up when that c
 exactly 0. Everything is then scored on the other half."""
 import csv, os, sys
 import numpy as np
-def many(seeds): return [np.concatenate(v) for v in zip(*map(games, seeds))]
+def many(seeds, *a): return [np.concatenate(v) for v in zip(*[games(s, *a) for s in seeds])]
 EPS = 1e-6
-def games(seed):
+def games(seed, name='qW', net='ownW', t=0):
     from level import boards, judge, D
-    b = boards(f'qW-{seed}'); f = f'{D}/n/newgame-{seed}.npy'
-    if not os.path.exists(f): np.save(f, judge('ownW', b, 0).astype('f4'))
+    b = boards(f'{name}-{seed}'); f = f"{D}/n/newgame-{'' if name == 'qW' else name + '-'}{seed}.npy"
+    if not os.path.exists(f): np.save(f, judge(net, b, t).astype('f4'))
     p = np.load(f); g, i = b['game'].astype(int), 100 - b['left'].astype(int); n = g.max() + 1; P = np.zeros((n, 101, 11), 'f4'); P[g, i] = p; made = np.full((n, 101), -1); made[g, i] = b['made']
     H = np.zeros((n, 101), 'f4'); H[g, i] = 20 - (b['rows'] > 0).argmax(1) * (b['rows'].any(1)) - 20 * ~b['rows'].any(1)
     length = np.bincount(g, minlength=n); final = np.zeros(n, int); final[g] = b['final']; return P, made, length, final, H
@@ -66,7 +67,26 @@ def report(name, TA, TB, rich):
     f = byKeep(keep, False); q = np.geomspace(1e-7, 1, 20000); cut = []
     for left in range(99, 0, -1): ok = f(100 - left, q, None); cut.append([name, left, f'{q[ok].min():.3g}' if ok.any() else '1', f'{q[ok].min() / start:.3f}' if ok.any() else ''])
     print('   goes on above, as a multiple of the starting chance:', ' '.join(f'{c[1]} left {c[3]}' for c in cut if c[1] in (90, 80, 70, 60, 50, 40, 30, 20, 10, 5, 2))); return rows, cut
+RA = [('strong, slips 12.6%', 'rA'), ('strong, slips 6%', 'rB'), ('strong, slips 2.5%', 'rC'), ('strong', 'rD'), ('1,003 weights, slips 5%', 'rF'), ('1,003 weights', 'rE'), ('4,178 weights', 'rG')]
+SHAPES = [(m, a) for a in (.5, .75, 1, 1.25, 1.5, 2) for m in np.round(np.arange(.3, 1.25, .1), 2)] # go on while chance / start >= m (left / 100)^a
+def linear(m, a, start): return lambda i, q, h: q >= m * start * ((100 - i) / 100) ** a
+def levels(out):
+    from level import counts, table
+    said = np.maximum.accumulate(table('level') @ np.arange(11)); rows = []; score = {}
+    for title, name in RA:
+        average = np.concatenate([counts(f'{name}-{s}')[:, 1] for s in (601, 602)]).mean(); t = np.interp(average, said, np.arange(201) / 200); A, B = games(601, name, 'level', t), games(602, name, 'level', t)
+        for n in range(1, 11):
+            TA, TB = target(A, n), target(B, n); hits = min(TA[2].sum(), TB[2].sum())
+            if hits < 60: continue
+            keep = solve(TA)[1]; start = float(np.median(TB[0][:, 0])); best = rate(*play(TB, byKeep(keep, False))); never = rate(*play(TB, lambda i, q, h: q > -1))[0]
+            for s in SHAPES: score[title, n, s] = best[0] / rate(*play(TB, linear(*s, start)))[0]
+            rows.append(dict(player=title, average=f'{average:.2f}', goal=n, games_that_reach_it_pct=f'{100 * TB[2].mean():.2f}', said_at_the_start_pct=f'{100 * start:.2f}', never_quit=f'{1000 / never:.1f}', best=f'{1000 / best[0]:.1f}', best_error=f'{1000 / best[0] * best[1] / best[0]:.1f}', simple_rule_quits_pct=f'{100 * (play(TB, linear(.6, 1, start))[1] < TB[1]).mean():.0f}', **{f'over best: {m} x (left/100)^{a}': f'{score[title, n, (m, a)]:.3f}' for m, a in ((.6, 1), (.8, 1), (1., 1))})); print(*rows[-1].values(), sep=' | ', flush=True)
+    keys = sorted({k[:2] for k in score}); common = [k for k in keys if float(next(r for r in rows if (r['player'], r['goal']) == k)['games_that_reach_it_pct']) >= 2]
+    for what, K in (('all goals', keys), ('goals made in 2% of games or more', common)):
+        rank = sorted(SHAPES, key=lambda s: np.mean([score[(*k, s)] for k in K])); print(what, 'mean and worst over best:', *(f'{m} x (left/100)^{a}: {np.mean([score[(*k, (m, a))] for k in K]):.3f} {max(score[(*k, (m, a))] for k in K):.3f};' for m, a in rank[:6] + [(.6, 1), (.8, 1), (1., 1)]))
+    w = csv.DictWriter(open(out, 'w', newline=''), list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
 if __name__ == '__main__':
+    if sys.argv[1] == 'levels': sys.argv = [sys.argv[0], *sys.argv[2:]]; levels(sys.argv[2]); sys.exit()
     if sys.argv[1] == 'paths': jobs = [('goal', paths(sys.argv[2]), paths(sys.argv[3]), False)]; out = sys.argv[4:]
     else: A, B = many((501, 503, 504)), many((502, 505, 506)); jobs = [(f'{n} or more', target(A, n), target(B, n), True) for n in range(1, 9)]; out = sys.argv[2:]
     R = []; C = []

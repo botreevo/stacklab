@@ -497,6 +497,26 @@ build/train SEED 8200
 
 Every race: `head-SEED` is H and `clock-SEED` is K without search, `head-clock-SEED` is without both parts, and [H and K with it](results/tetris-recipe/head-clock-search-races.csv.gz), in [results/tetris-recipe](results/tetris-recipe).
 
+### Strength against size
+
+**In progress. After 8,200 updates of the same recipe, strength rises steeply from 1,001 to 4,245 weights (26% to 53% of the maximum) and slowly after that (62% at 92,497). These are equal updates, not finished networks, and no size has been shown to have levelled off.** Rows only, trained from random weights, only the widths and their starting scales change ([plan](PLAN.md#strength-against-size-with-one-simple-recipe-fixed-23-december-1349-utc-before-any-of-these-runs)). 340 pieces, no search, blocks 0–31, 8,192 races a network. ± is the spread between seeds; race luck is about 0.05 a network.
+
+| Weights | Filters / row / hidden | Updates | Seeds | Tetrises a race | % of max | Tetris rate | Topped out | Weakest and strongest seed |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1,001 | 2 / 4 / 10 | 8,200 | 5 | 8.90 ± 0.92 | 26.2% | 34.9% | 64.7% | 6.04, 11.42 |
+| 4,245 | 4 / 8 / 24 | 8,200 | 5 | 17.97 ± 0.51 | 52.8% | 58.9% | 31.4% | 16.65, 19.60 |
+| 13,601 | 8 / 16 / 40 | 8,200 | 3 | 19.46 ± 0.78 | 57.2% | 63.1% | 31.5% | 17.90, 20.33 |
+| 32,809 | 16 / 24 / 64 | 8,200 | 8 | 20.65 ± 0.07 | 60.7% | 66.2% | 25.9% | 20.30, 20.90 |
+| 92,497 | 24 / 40 / 112 | 8,200 | 3 | 21.14 ± 0.06 | 62.2% | 67.6% | 25.2% | 21.03, 21.25 |
+| 32,809 | 16 / 24 / 64 | 27,800 | 4 | 21.26 ± 0.10 | 62.5% | 67.8% | 23.9% | 21.01, 21.49 |
+| 32,809 | 16 / 24 / 64 | 52,800 | 4 | 21.55 ± 0.08 | 63.4% | 68.6% | 23.4% | 21.37, 21.77 |
+
+- **Small networks depend far more on the seed.** From 32,809 weights up, seeds are within about 0.6 of each other. Below that they differ by 2 to 5.
+- **Wells away from the edge go with the weak seeds at the smallest sizes.** At 1,001 weights only one seed of five keeps its well at the right edge, and it is the strongest. The others use the second, fifth and sixth columns, and one has no steady well. At 4,245 weights one seed keeps its well in the seventh column, and it is the weakest. Steering mirrors a left well to the right, so it can't move one in the middle.
+- **The low seed at 13,601 weights has its well at the right edge,** so that isn't the reason there.
+- The two later rows are [Turbo7's four networks](#rows-only-at-full-length), and that size is still climbing: +0.30 ± 0.03 from 27,800 to 52,800. The other sizes are training on to the same marks. Play with search and the best known network of each size come next.
+- [Each network](results/recipe-size/8200.csv), with its well column, and [every race](results/recipe-size/8200-races.csv.gz) for the four new sizes.
+
 ### The finish: a running average beats it
 
 **Averaging the network over about the last 1,000 updates beats the decayed finish at the same number of updates, on both seeds and at both lengths,** by 0.29 and 0.74 points of max. Reaching back 3,000 is much worse on one seed. A copy was kept every 40 updates of the constant-rate runs from 2,400 on, and the averages were worked out afterwards, so training was untouched. Both time constants and both lengths were fixed before any race. 8,192 paired greedy races each, blocks 0–31; ± is race luck only.

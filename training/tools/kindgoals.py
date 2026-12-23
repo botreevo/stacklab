@@ -1,7 +1,10 @@
 """How kind is a deal, for n or more Tetrises (PLAN.md, item 35).
 kindgoals.py games NETWORK FIRST COUNT OUT [CORES]   goals 1 to 9 on the same deals: OUT.u8 (pieces), OUT.f32 (own chances, ten a goal) and OUT.won
 kindgoals.py honest OUT                              the player's own chance after 97 pieces against what happened
-kindgoals.py results OUT                             OUT-won.f32: what happened in place of the last chance"""
+kindgoals.py results OUT                             OUT-won.f32: what happened in place of the last chance
+kindgoals.py join NEW OUT...                         several OUTs into one
+kindgoals.py one OUT NEW GOAL [won]                  one goal's chances, or whether it was made, for kind.py's fit and test
+kindgoals.py report NETWORK TEST CSV                 the test for all nine: honest, tenths, chances out of order"""
 import sys,os,subprocess,concurrent.futures as cf
 import numpy as np
 from kind import *
@@ -24,6 +27,21 @@ def honest(out):
         print(g+1,sum(abs(v)<=2 for v in z),'of 10',' '.join(s))
 def results(out):
     y,w=both(out);y[:,:,9]=w;y.tofile(out+'-won.f32')
+def join(new,*outs):
+    for x in ('.u8','.f32','.won'):
+        with open(new+x,'wb') as f:
+            for o in outs:f.write(open(o+x,'rb').read())
+def one(out,new,goal,won=''):
+    y,w=both(out);g=int(goal)-1;a=np.repeat(w[:,g:g+1],10,1).astype(np.float32) if won else y[:,g];np.ascontiguousarray(a).tofile(new+'.f32');open(new+'.u8','wb').write(open(out+'.u8','rb').read())
+def report(net,name,out):
+    p=deals(name);w=both(name)[1].astype(float);q=np.frombuffer(subprocess.run([f'{B}/kind','ask',net,str(G)],input=p.tobytes(),stdout=subprocess.PIPE,check=True).stdout,np.float32).reshape(-1,G).astype(float);n=len(p)
+    c=np.stack([(p==k).sum(1) for k in range(7)],1);f=open(out,'w');print('goal,group,deals,says_pct,happens_pct,error',file=f)
+    for g in range(G):
+        a,y=q[:,g],w[:,g];m=y.mean();l=nll(a,y);l0=nll(np.full(n,m),y);d=l0-l;r=groups(a,y,20);z=[(b-s)/max(e,1e-12) for s,b,e,*_ in r];t=groups(a,y,10)
+        for i,(s,b,e,k,_) in enumerate(r):print(g+1,i+1,k,f'{100*s:.3f}',f'{100*b:.3f}',f'{100*e:.3f}',sep=',',file=f)
+        print(f'{g+1}: made {100*m:.2f} ± {100*(m*(1-m)/n)**.5:.2f}%, says {100*a.mean():.2f}; removes {100*d.mean()/l0.mean():.2f} ± {100*d.std()/n**.5/l0.mean():.2f}%; honest {sum(abs(v)<=2 for v in z)} of 20, worst {max(z,key=abs):.1f}; tenths',' '.join(f'{100*b[1]:.1f}' for b in t),'| says',f'{100*a.min():.2f} to {100*a.max():.2f}')
+    f.close();u=q[:,1:]-q[:,:-1];print('out of order, pairs of neighbours:',*(f'{g+2}>{g+1}: {(u[:,g]>0).sum()} (furthest {100*max(u[:,g].max(),0):.3f} points)' for g in range(G-1)),sep='\n  ')
+    print(f'deals with any out of order: {100*(u>0).any(1).mean():.2f}%, by more than a tenth of a point {100*(u>.001).any(1).mean():.2f}%, by more than one {100*(u>.01).any(1).mean():.2f}%')
 if __name__=='__main__':
     if len(sys.argv)<3:sys.exit(__doc__)
     globals()[sys.argv[1]](*sys.argv[2:])

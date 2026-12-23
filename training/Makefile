@@ -101,6 +101,10 @@ test-mirror: | $(BUILD)
 	$(CC) $(TURN) -DAVERAGE=1000 src/pool.c -lm -o $(BUILD)/turn2
 	$(CC) $(TURN) tests/mirrored.c -lm -o $(BUILD)/test-mirrored
 	python3 tests/mirror_state.py $(BUILD)/turn1 $(BUILD)/turn2 $(BUILD)/test-mirrored
+	$(CC) $(TURN) -UCOLF -DCOLF=0 src/pool.c -lm -o $(BUILD)/turn1
+	$(CC) $(TURN) -UCOLF -DCOLF=0 -DAVERAGE=1000 src/pool.c -lm -o $(BUILD)/turn2
+	$(CC) $(TURN) -UCOLF -DCOLF=0 tests/mirrored.c -lm -o $(BUILD)/test-mirrored
+	python3 tests/mirror_state.py $(BUILD)/turn1 $(BUILD)/turn2 $(BUILD)/test-mirrored 16 24 0 64
 # CFLAGS="-DEXPECT=1 -DTHREADS=4 -fopenmp" splits a row-and-column update between threads.
 .PHONY: test-threads
 SPLIT = $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -DEXPECT=1

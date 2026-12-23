@@ -1158,6 +1158,34 @@ The [record at 1,000 pieces](RESULTS.md#1000-pieces-confirmed) is Tetris-only 1 
 
 **Done, 18:15 UTC: no record attempt.** Step 1 chose LP with no death price; 9, 22 and 44 all scored below it. Step 2 at .0004: +0.242 ± 0.088 with luck out, under the 0.25 set above ([results](RESULTS.md#the-340-piece-records-network-at-1000-pieces-not-confirmed)).
 
+## Fewer early deaths at 1,000 pieces (fixed 23 December, 18:21 UTC, before any scored race)
+
+Deaths with more than 340 pieces left cost Tetris-only 1 and its successors 1.1 to 1.4 Tetrises a race, because their networks plan only 340 pieces. Two ways to get some of that back, in the coordinator's order.
+
+**1. Two players in one race, no training.** A dial prices a death by all the pieces left, but makes fewer Tetrises when it lives: 71.5 to 71.7 a surviving race for the two smaller ones, against 73.1. So it might take the early pieces, or only the dangerous boards among them. Not tried before, as far as I can find.
+
+- **The dial:** `models/tetris-s24-36-24-96-high-dial-1.bin` with its own pruner at `PRUNE=99,.8`, its best 6 landings two ahead with 1 reply, each life priced at the Tetrises still to come. It takes 3.07 ms a move where the network below takes 3.18 and Tetris-only 1 3.10 (24 races each, block 60, taking turns, scores not looked at).
+- **The network for the rest:** `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` at .0004, as in the section above (LP). `-DPARTNER=1` in [`src/race.c`](src/race.c) puts the two together. With the dial never on or always on, four races came out the same as each player alone.
+
+| Arm | The dial moves when |
+|---|---|
+| D340 | more than 340 pieces are left |
+| D600 | more than 600 are left |
+| H12 | more than 340 are left and the stack is 12 rows or higher (about 29% of those moves) |
+| H14 | the same at 14 rows (about 10%) |
+
+- **Choosing, blocks 0–3:** 1,024 races an arm, paired with LP's stored ones, luck out by taught seed 1. LP's were at .00037, about 3% more time. An arm more than 2 standard errors behind LP stops. The best two of the others play blocks 4–7, and the one with the most Tetrises over all 2,048 goes on, if it's ahead of LP.
+- **Checking, blocks 8–23:** 4,096 races, paired with the stored ones of LP and Tetris-only 1. Neither the arms nor anything else in this section was chosen there, though LP's lead over Tetris-only 1 there, +0.242 ± 0.088, is known.
+- **A record attempt is proposed only if** it leads Tetris-only 1 by at least 0.25 and LP by more than 2 standard errors, both luck out. Without the second, luck alone could lift LP's own lead over the mark. Time a move is checked on block 60 and must be within 3% of Tetris-only 1's, or the price is changed first.
+
+**2. Is the network's survival output wrong for searched play?** That decides whether it's worth teaching. LP plays 1,024 races of its own on blocks 64–67. For every tenth board with 680 or more pieces left, its output for surviving 340 pieces is set beside whether the race did.
+
+- **Boards are grouped by the chance of dying it gives.** In each group, deaths seen over deaths predicted, with errors by race.
+- **The guess holds** if that ratio is under 0.67 or over 1.5, by more than 2 standard errors, in the groups that hold most of the predicted deaths. Then a survival output is taught from searched races, with a plan of its own.
+- **It's out** if the ratios are within that range. Then the output isn't why the death price failed, and nothing is trained.
+
+**Beside every score:** plain difference, Tetris rate, NES score, average luck, topping out, deaths by pieces left. No partial results are read. No reserved blocks.
+
 ## Handicapped games, first round (fixed 23 December, 16:20 UTC, before any scored game)
 
 How large a handicap makes the player that aims to win and the same network aiming for Tetrises an even match? And does aiming to win gain more or less as the handicap grows?

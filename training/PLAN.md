@@ -394,3 +394,22 @@ How many Tetrises does the [confirmed player](#record-attempt-at-340-pieces-fixe
 4. **Then two fixes, raced apart** on blocks 16–31 with the luck out, at equal time over the race: values corrected for the last pieces, and a lower search price near the end paid for by a higher one before it.
 
 **Done: about 0.04 Tetrises, so no fix was tried.** The estimate named in step 3 turned out to be faulty and was replaced ([results](RESULTS.md#what-the-best-player-loses-in-the-last-30-pieces)).
+
+## The chance of each final count, shown live (fixed 23 December, 07:40 UTC, before any forecast was fitted or scored)
+
+Andrew's idea: in the 100-piece game, show a player the chance of finishing on each count, 0 to 10 Tetrises, tuned to their level, with the chance of matching their best and of beating it. The game: even odds, the last piece a known I, and the pruned ending, taken here to act only on boards that can still make a perfect ten. So everything below ten is the plain known-I game, and that's what is played and scored here. Players play the last I the best way and otherwise as they always do. No search.
+
+**1. Which setting predicts weaker players?** Four forecasts, each a small network on the strong network's hidden layers:
+- *luck:* the strong network's own forecast, reweighted by luck z on its final counts;
+- *slips:* fitted to the strong network slipping to a near landing on 0 to 50% of moves, the share being an input;
+- *slips and luck:* both, two settings;
+- *level:* fitted to a mix of players, three sizes of network (51,898, 4,178 and 238 weights) each slipping 0 to 50%, with the player's average count as its input.
+
+The yardstick is a forecast fitted to that player's own games. Test players, none of which any forecast is fitted to: 13,342 weights; 1,003 weights; 1,003 slipping 10% and 20%; 13,342 slipping 5% and 30%; the strong network with 10% of moves landing anywhere; and one that slips on 2% of moves in half its games and 30% in the others. Each setting is chosen by likelihood from the final counts of 4,000 games, and the forecast is scored on 8,000 others, at 100, 90, … 10, 5, 3 and 2 pieces left.
+
+*Measures.* Honesty first: for "makes at least n" at every n, forecasts are put in ten equal-width bins and the gap between forecast and outcome is averaged over boards, using only events that aren't already settled. The gap is given for each stretch of the game. Then sharpness: log loss of the final count, as the share of the way from "always the player's usual counts, given those made" to the yardstick. A forecast is good enough if its gap is under 3 points for every test player in every stretch. Among those, the sharpest wins; if none passes, the smallest worst gap does. Matching or beating a best is scored the same way, with the best of 30 earlier games.
+
+**2. The setting from few games.** With the winner: the setting after 1, 3, 10 and 30 games, 400 times a player, from all final counts and a prior spread evenly over the average count from 0 to 7. A game that was quit counts as a spread over how it could have ended, by the forecast at the board where it was quit. To test that, games are quit when the chance of the target falls under a third of what it was at the start, and the setting must come out within its error of the one from finished games. Measures as above, against the setting from 4,000 games.
+
+**3. When to suggest a new game.** One player, the strong network slipping 10%, with a forecast of its own. For a target of n or more, r is the best rate of hits per piece played, and the best rule goes on only while the chance is above r times the pieces still expected under that rule. It's found by going backwards over many saved games, then checked on others, against: never quitting; quitting when chance / starting chance < pieces left / 100; and quitting when the chance < r' x pieces left, with the best r'. A hit ends the game. Targets: reached about 1 game in 100, 1 in 7 and 1 in 2. The measure is hits per 1,000 pieces, as a share of the best rule's.
+

@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 |---|---|---|---|
 | Turbo7 | The average of four cohort networks as one searching player, at the record's price and at equal time, about 00:45. | Train recipe removals for Turbo15 | about 00:45 |
 | Turbo1 | Item 15 in Tetrises, playing to win with search: +1.0 ± 1.1 points of win share so far with an early network; corrections being tested about 00:15 | The same with Turbo11's final networks, then the trained correction | about 04:00 |
-| Turbo2 | Middle wells at 16,400 and 27,800 updates. The one-phase recipe now repeats with search on three seeds | To be given: about 01:30 | about 01:30 |
+| Turbo2 | Middle wells at 16,400 and 27,800 updates, about 01:30. The one-phase recipe now repeats with search on three seeds | A finishing stage for the 340 record network: training on games played with search, Tetrises only, 12,000 updates, checked at 4,000 | about 06:00 |
 | Turbo3 | The 1,000-piece confirmation of the 340 record network, blocks 116–131, about 00:10 | The larger pair (287,170 weights) on Tetrises only, first check at 5,000 updates about 02:15 to 03:15, with a stop rule | about 03:15 |
 | Turbo6 | **Item 28:** how much favour makes each smaller network even with the strongest. Rough table done; slip players and fresh races about 01:15 | The same in luck | about 01:15 |
 | Turbo4 | Scoring the trained dealer on boards from its own player, about 00:30 | A network trained on NES piece odds and told the last piece | about 01:00 |

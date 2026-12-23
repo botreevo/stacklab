@@ -2,7 +2,7 @@
 
 Who is doing what, and what comes next. The coordinator keeps this current. When a session frees up, it gets the highest item it suits: priority first, then fit, meaning what the session has already built and what its machine is free for. Sessions can suggest items, but shouldn't reorder them. Times are UTC. Goals and rules are in [PLAN.md](PLAN.md).
 
-Updated 23 Dec, 18:08. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 23 Dec, 18:11. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -20,7 +20,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo4 | **How far can a network without teachers get?** The record's playout step on one of its own networks, from about 110,000 of its own positions. Done: without teachers they're 0.147 ± 0.015 behind, and 24,000 more updates added only 0.03 ± 0.02 with search | The second half, search then playouts, if the first gains | first gain about 19:45, all about 22:45 |
 | Turbo5 | **40% rate, long lives:** the wider one-ahead search gives 1.75 times the Tetrises a life over two dials (1.4 to 2.2, by replay) at the same rate, but takes 43% longer a move. Direct play of 500M pieces with it, then the usual search widened to the same time | To be decided on the verdict | 500M pieces about 18:50, verdict about 23:00 |
 | Turbo8 | **340: how much is left to win?** The best player plays its close calls out while it plays, whatever time that takes. A large gain means the network can't hold what better judgement knows; a small one means this kind of player is near its best. Done: repeating the playout step from the new record network gained nothing with any of three kinds of label | To be decided on the result | cheap setting about 19:45, all about 21:15 |
-| Turbo9 | How kind a deal is, for n or more Tetrises at every n below ten; started 14:19. Done: with search, the player's chance of a ten on a deal is 1.57 times the one without, slightly less on the kindest deals | The same with Turbo12's new pair | about 19:00 |
+| Turbo9 | **340:** Turbo3's test of a larger network on the playout labels, for a second shape (36/24/96). Done: how kind a deal is, for every goal from 1 to ten, in two files of under 60 KB | To be decided on the result | about 22:00, read with Turbo3's |
 | Turbo10 | **10,000 pieces:** the larger dial with its own pruner won the deciding races, 682.7 ± 5.9 against 670.3 ± 6.1 (+10.2 ± 2.3 with luck out). Confirming it against the record player, 1,024 reserved pairs, approved 16:39 | A second seed of the larger dial, about 4 hours: at 60% rate it makes about 60,000 Tetrises a life without search, against 15,400 | confirmation between 19:15 and 20:00 |
 | Turbo11 | **The second seed of the larger high-rate dial,** for lives at 54 and 60% and for 10,000 pieces | To be decided on the result | trained about 19:25, then tests |
 | Turbo12 | Block 1 of Turbo8's thorough races, for what's left to win at 340. Done: playing for restarts without training saves 5.3 ± 0.2% of the pieces at 5 or more, 1.1% at 6, and nothing at 7 to 9, so training for restarts is on hold | Phone-size networks for step 1 and step 2, once step 2's design is settled | about 20:55 |

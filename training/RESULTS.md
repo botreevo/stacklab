@@ -2753,6 +2753,31 @@ All these networks were trained for NES score, before Tetrises became the measur
 
 [Every checkpoint](results/size4000/copies.csv), [every race](results/size4000/copies-races.csv.gz), networks `results/size4000/copy*.bin`.
 
+### 13,342 weights from a copy of a stronger network
+
+**Copying our strongest single network and then self-playing for 20,000 updates makes 21.2 Tetrises over two copies, 1.1 more than the two published networks of this size from random weights (20.1).** The copies already make 20.5 before any self-play, and self-play adds about 0.75. 340 pieces, where the maximum is 34, no search, blocks 0–31, 8,192 races a network. Race luck is about ± 0.05 Tetrises.
+
+**Not all of the 1.1 is the copy.** The random-weight networks were paid for NES score, finished with a falling rate and had 16,000 updates (32,400 was no better), and one keeps a left well. The copies' self-play was paid for Tetrises only and finished with a running average, and all have right wells. A matched control is running: four seeds from random weights with the copies' pay, finish, updates and well side.
+
+| Start | Rate of self-play | The copy itself | 4,000 updates † | 12,000 † | 20,000 | NES score, % |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy 1 | .0001 | 20.4 | 21.0 | 21.2 | **21.3** | 67.2 |
+| Copy 1 | .0005 | 20.4 | 20.9 | 21.1 | 21.0 | 66.6 |
+| Copy 2 | .0001 | 20.5 | 21.0 | 21.0 | **21.2** | 66.9 |
+| Copy 2 | .0005 | 20.5 | 20.6 | 20.9 | 21.0 | 66.6 |
+| Random weights, right well, 16,000 updates | .0005, falling | | | | 20.1 | 65.1 |
+| Random weights, left well, 16,000 updates | .0005, falling | | | | 20.0 | 64.5 |
+
+† 4,096 races, blocks 0–15.
+
+- **Both copies are good here,** 0.1 apart, where the two at [4,161 weights](#4000-weights-from-a-copy-of-a-stronger-network) were 7 apart. Two copies don't show how often a bad one happens at this size.
+- **The lower rate is ahead on both copies,** by 0.23 ± 0.06 and 0.13 ± 0.06 Tetrises. That fits the smaller size, where the lower of two rates was also better from a copy. Nothing below .0001 was tried.
+- **Most of the gain comes early.** The two at .0001 gain about 0.5 in the first 4,000 updates and 0.2 in the next 16,000.
+- They top out in 23% to 27% of races, against 13% and 17% for the random-weight networks.
+- The copies imitate `onephase-2469936583-54000-avg3000` (21.8 Tetrises, 51,898 weights): 80,000 steps on 1.28 million of its decisions. So they come within about 0.6 Tetrises of it with a quarter of the weights.
+
+[Every checkpoint](results/size/copies.csv), [every race](results/size/copies-races.csv.gz), networks `results/size/xs-copy*.bin`.
+
 ### Strength against number of weights
 
 ![Best known player at each network size](results/size-frontier.png)

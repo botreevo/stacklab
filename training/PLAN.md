@@ -1005,6 +1005,20 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 - **Weak points:** C plays on and values the end, so the test leans towards C and against both arms. The new units have only this one fit to learn in. A shape with more hidden units might do better; it isn't tried here.
 - **Expected:** +0.01 for the wider one, 0.00 for the control. The guess is that it holds more and wins little.
 
+### The same test with more hidden units: 36/24/96 (fixed 23 December, 18:12 UTC, before any fit)
+
+The test above widens the features and keeps 64 hidden units. Hidden units may be what matters. Requested by the coordinator, at Turbo3's suggestion.
+
+- **Network:** the best player's network, C, widened by [`tools/widen.py`](tools/widen.py) to 36/24/96, 109,230 weights. On 8 races it made all 2,720 choices as C does, from both starts.
+- **All as above:** the same labels in the same mix, the same fit and steps, seeds 1 and 2, the start drawn with the fit's seed, the same held-out positions and the same 1,500 test races, seed 46002. No other setting is tried.
+- **Control:** the one above, C at its own size. It isn't run again.
+- **What the time costs:** this shape takes 1.33 ± 0.09 times C's time a move. By 0.11 Tetrises for each unit of the logarithm that costs 0.031, and 0.040 at the top of its error, 1.44 times.
+- **Rule: race it at equal time by the clock** if the mean of its two seeds gains at least **0.04** after 30 pieces and more than 2.5 standard errors, and leads the control by more than two standard errors. The race gets its own plan first.
+- **If both shapes pass,** the one with the larger gain after its cost (0.010 for 48/32/64, 0.031 for this one) is raced first. **If neither shape nor the control passes,** more weights don't unlock these labels in this kind of fit, in either direction tried.
+- **Read once,** together with the four tests above, when all six are complete.
+- **Weak points:** those above, and two shapes are two chances to pass.
+- **Expected:** +0.01, and no race.
+
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 
 The best 340 player, but at each close call it plays its best landings out while it plays, and takes the one that does best. No network is taught anything. Requested by the coordinator. [The earlier studies](RESULTS.md#how-much-is-left-to-gain-at-340-pieces) of an older player changed one move at a time and never raced such a player.

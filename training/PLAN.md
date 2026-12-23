@@ -652,6 +652,7 @@ Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-h
 - **Not a record attempt.** That would need its own plan and unused blocks. The better seed isn't picked for one on these races alone.
 - No partial results are read.
 - **Started at 09:41 UTC.** Both won at 340 pieces, by 0.074 ± 0.016 Tetrises on average with luck out. In proportion that would be 0.22 here, about 3 standard errors.
+- **Done, 11:46 UTC: it helps,** by 0.27 ± 0.08 Tetrises with luck out and 0.32 ± 0.17 plain, mean of the two seeds ([results](RESULTS.md#teaching-from-playouts-helps-at-1000-pieces-too)).
 
 ## Are the teachers needed for the record? The simple recipe trained on for longer (fixed 23 December, 10:58 UTC, before any race)
 

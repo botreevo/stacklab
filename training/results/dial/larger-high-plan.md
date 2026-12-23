@@ -52,4 +52,17 @@ It costs about 1.7 times as much a move, so this isn't at equal time. The second
 | kept to 90%, price .12 | −11.9 ± 4.7 | 0.93 |
 | kept to 90%, price .25 | −16.1 ± 2.7 | 0.55 |
 
-None earns the block 3 race. Fixed searches with the new pruner are being raced on block 2, to see whether the pruned replies or the way time is shared out loses it.
+None earns the block 3 race.
+
+**A fixed search two ahead does better than the adaptive one.** Same races and judge:
+
+| Every move, own pruner | less best 3 | ms a move (best 3: 0.96) |
+|---|---:|---:|
+| Best 3, one ahead, kept to 80% | −4.9 ± 2.8 | 0.22 |
+| Best 3, one ahead, kept to 99% | −1.0 ± 2.2 | 0.33 |
+| Best 8, one ahead, kept to 95% | −1.4 ± 3.1 | 0.60 |
+| Best 3, two ahead with 2 replies, kept to 80% | **+11.3 ± 3.0** (plain +3.0 ± 7.7) | 1.43 |
+
+So the pruner is sound, and the adaptive search spends its time badly for this player. The times are from different hours on a busy machine.
+
+**Next, fixed at 11:45 UTC before these are raced:** four cheaper versions of the last row on the same 64 races: 1 reply kept to 80% and to 95%, best 2 with 2 replies kept to 80%, and 2 replies kept to 60%. The one with the most Tetrises, luck out, among those within best 3's time (timed in turn with it on block 60) is raced on block 3, races 96–255. The bar is the one above: at least 5 over best 3 and more than 2 standard errors.

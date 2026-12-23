@@ -262,6 +262,45 @@ All 400 cells have to go in ten four-line clears. The board is empty at the end,
 
 [Shares by effort](results/tens/share.csv), [every deal not ruled out by counting, with its solution](results/tens/deals.csv.gz). [`tools/tenshare.cpp`](tools/tenshare.cpp), [`tools/tenscheck.c`](tools/tenscheck.c), [`tools/tenshare.py`](tools/tenshare.py). [`tools/tenfinish.cpp`](tools/tenfinish.cpp) is the other side, for a player that doesn't know what's coming: with the last piece a known I, the best board has a 14.3% chance of finishing with 2 pieces left, 8.2% with 3 and 6.1% with 4. That agrees with [`tools/finish.cpp`](tools/finish.cpp).
 
+### What share of deals allow ten, with the kinder ending
+
+![Share of piece sequences with a perfect ten found, by boards looked at](results/tens/guided.png)
+
+**If the first 97 pieces were known in advance, at least 73.3 ± 0.7% of deals would let some play reach a board that can still make ten Tetrises, and at most 80.9%.** That's any random 97 pieces, followed by the kinder ending and a last I. The perfect-ten player, who doesn't know what's coming, gets that far in 1.1% of deals and makes ten in [0.53%](#how-kind-is-a-deal-the-chance-of-ten-from-the-pieces-alone).
+
+| 4,000 deals | Share |
+|---|---:|
+| A board that can still make ten found | 73.3% |
+| Not settled | 7.6% |
+| Proved impossible by counting: too few I pieces, or too late | 18.2% |
+| Proved impossible by working back from the end, or by looking at everything | 0.9% |
+
+| I pieces in the first 97 | Found | Not settled | Proved impossible |
+|---:|---:|---:|---:|
+| 8 or fewer | 8% | 10% | 83% |
+| 9–10 | 37% | 16% | 48% |
+| 11–12 | 64% | 9% | 26% |
+| 13–14 | 80% | 8% | 12% |
+| 15–16 | 87% | 6% | 7% |
+| 17–18 | 94% | 3% | 3% |
+| 19 or more | 98% | 2% | 1% |
+
+**How it was searched.** The first search always opens the board that the [perfect-ten player](#playing-for-a-perfect-ten) gives the best chance of ten, wherever it is in the game. Its chance knows nothing of the pieces to come. Equal boards are opened once. A board is dropped if the pieces left can't fit the count: enough I at the right times, and enough T to balance a chessboard colouring.
+
+| Boards looked at for each deal | 10,000 | 30,000 | 100,000 | 300,000 | 1 million |
+|---|---:|---:|---:|---:|---:|
+| First 97 pieces, kinder ending | 30.6% | 44.5% | 51.4% | 55.0% | 58.0% |
+| All 100 fixed, the last an I | 6.4% | 10.7% | 12.6% | 13.2% | 13.9% |
+
+- **The player's guide alone finds 58%, and was still climbing.** The [earlier wide search](#what-share-of-deals-allow-ten-tetrises), which keeps the tidiest 1,000 boards after each piece, then solved 600 of the 925 left over, in about a second each. Keeping 10,000 added only 10 of the last 316. So the truth is probably nearer 73% than 81%.
+- **Still possible isn't certain.** On 400 deals the player's search went on for the best such board, up to a million boards. It found one in 233. The kinder ending makes ten for certain from 68 of those, three times in four from 2, half the time from 154 and one time in four from 9. Counting the rest as nothing, that is a ten in at least 37% of all deals for someone who knows the 97 pieces and not the last three. With an odd number of T among the 97, no board gave better than half.
+- **All 100 fixed, on the same 4,000 deals as before:** the player's guide found 573, 14.3%, with up to 3 million boards. One of them is a deal the wide search had left open, so the bracket there goes from 16.9–17.7% to 17.0–17.7%. It missed 106 that the wide search had. The 29 left are still open after 20 million boards each.
+- **For speed the two are about level at first, and the wide one is better for more.** On 400 deals, with the same lists from the end: 46 solved in 9 seconds with the player and 6 with the wide search, then 61 in 31 seconds against 68 in 47.
+
+**Checks.** All 4,000 answers rest on proofs or on moves. Every ten found was replayed by the game's own rules, by [`src/tensettled.c`](src/tensettled.c): each landing is a legal one, only four lines clear at once, and the last board has a chance of ten above zero by adding up every ending. No deal solved here was among those proved impossible before.
+
+[Every settled deal with its moves](results/tens/settled.csv.gz), [the best boards](results/tens/settled-best.csv), [share by budget](results/tens/guided.csv). The search is [`tools/tenshare.cpp`](tools/tenshare.cpp) built with `-DGUIDE` and [`src/tenguide.c`](src/tenguide.c).
+
 ### Playing for a perfect ten
 
 **A player trained only for this makes ten Tetrises in 100 pieces in 1 game in 1,400 with search, when the last piece is a known I. With a kinder ending that is 1 in 116.** The best players trained for the most Tetrises made 2 in 28,672 with a known I.

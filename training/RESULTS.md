@@ -259,6 +259,18 @@ Everything above goes by NES score. Since 23 December the winner is whoever make
 
 Measuring S on the player's own games instead of the rival's makes no difference (+1.1 ± 1.2).
 
+**The finished network and a trained C.** The player is `models/taught/tetris-only-1-24000-avg3000.bin`, with two C networks averaged (4,000 updates). The search is now the record player's own, up to three pieces ahead, but adds up the chance to win, scaled so that the price of time keeps its meaning. The rival is the full 340 record player. Development starts, gains paired with aiming for Tetrises:
+
+| time per move | starts | aiming for Tetrises | C = 0 | C trained |
+|---|---|---:|---:|---:|
+| equal to the rival's | 1,200 empty | 53.0 ± 1.4% | +2.3 ± 1.4 | +0.7 ± 1.6 |
+| equal to the rival's | 1,000 uneven, both sides | 52.5 ± 1.1% | +0.1 ± 0.6 | +1.2 ± 0.8 |
+| 3 to 4 times | 1,200 empty | 54.9 ± 1.4% | | +0.9 ± 1.6 |
+| no search, against the second such network | 4,000 empty | 51.0 ± 0.8% | +0.3 ± 0.4 | +2.7 ± 0.9 |
+
+- **C helps without search, and its cost eats the gain with search.** At equal time it leaves room for much less looking ahead (price .01 instead of .00115).
+- Aiming for Tetrises, this player tops out in 22% of games and the record player in 6%, yet it's no worse at winning.
+
 ## Playing only to survive
 
 **A small network trained only to survive, for 25 minutes from random weights, lives about 5–6 million pieces.** That is six to eight times as long as BCTS, a strong hand-made player. It isn't yet "safe" by the rule fixed beforehand in [PLAN.md](PLAN.md#endless-games), a lower 95% limit of 10 million.

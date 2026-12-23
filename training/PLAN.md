@@ -695,7 +695,7 @@ The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1
 
 ## What could get past +0.09? (written 23 December, 11:42 UTC: ideas only, nothing here is approved or running)
 
-Seven networks taught by playouts, by the search's opinion or by both have been raced with search. Those with playouts lead Tetris-only 1 by 0.07 to 0.09 Tetrises, whatever error they left. Perfect choices over the next 30 pieces would be worth about 0.5. The gains below are guesses.
+Nine networks taught by playouts, by the search's opinion or by both have been raced with search. Those with playouts lead Tetris-only 1 by 0.07 to 0.09 Tetrises, whatever error they left. Perfect choices over the next 30 pieces would be worth about 0.5. The gains below are guesses.
 
 1. **Repeat the whole step from the new network.** All labels so far come from Tetris-only 1's races and end in its values. The new network reaches other boards, and its playouts end in better values. Both kinds of label would be made again by it, and the fit would start from it. Perhaps +0.03 to +0.08, if a second step gives up to as much as the first. It costs about 30 core-hours for 2,000 chunks of playouts. Cheap first look: 400 chunks, and the worth of the changed choices on new positions from its own races.
 2. **Teach the choice, not the gap.** The fit spends its effort on every gap between rivals, while only a gap with the wrong sign costs anything. Weight each position by what a wrong choice there costs, or fit the chance of choosing each landing. This uses labels that exist, so it takes about 90 minutes to try. Perhaps +0.00 to +0.04.

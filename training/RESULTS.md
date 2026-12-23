@@ -333,6 +333,37 @@ These games were used for nothing else. The players had the same deals, starting
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
 
+### A player for n or more Tetrises, finished
+
+**Two networks make n or more Tetrises more often than the ordinary player at every n, and the chances they state come true from the first piece to the last.** This is step 1 of the [live forecast](PLAN.md#what-counts-decided-by-andrew-23-december-sydney). It passed every check of a [finish line](PLAN.md) fixed beforehand, on deals that no network, fit or choice had seen. 100 pieces, even odds, the last piece a known I and the kinder ending. No search.
+
+| Goal, or more | Makes it | Ordinary player, same deals | Difference, points | It says, before the first piece | With 41 to 50 pieces left: says / happens | Furthest its mean claim is off in any ten pieces, points |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | **99.91%** | 99.58% | +0.33 ± 0.02 | 99.93% | 99.5% / 99.5% | −0.4 |
+| 2 | **99.82%** | 98.90% | +0.92 ± 0.02 | 99.82% | 99.6% / 99.6% | −0.1 |
+| 3 | **99.54%** | 97.86% | +1.68 ± 0.07 | 99.58% | 99.3% / 99.4% | −0.4 |
+| 4 | **98.5%** | 95.7% | +2.8 ± 0.10 | 98.4% | 98.3% / 98.5% | −0.2 |
+| 5 | **95.2%** | 91.2% | +4.0 ± 0.14 | 95.2% | 95.2% / 95.3% | −0.2 |
+| 6 | **86.9%** | 81.6% | +5.3 ± 0.20 | 86.5% | 87.1% / 87.4% | −0.4 |
+| 7 | **70.7%** | 64.0% | +6.7 ± 0.25 | 70.1% | 71.8% / 72.3% | −0.7 |
+| 8 | **45.4%** | 36.0% | +9.5 ± 0.26 | 45.3% | 48.9% / 49.1% | −0.3 |
+| 9 | **18.2%** | 8.4% | +9.7 ± 0.19 | 17.4% | 22.0% / 22.6% | −0.9 |
+| 10 | **0.550 ± 0.017%** | 1 game in 200,000 | | 0.54% | 0.95% / 0.96% | −0.1 |
+
+50,000 games a goal, 200,000 for goals 1, 2 and 10.
+
+- **Goals 1 to 9** are played by one network that goes for exactly the goal it's given: [`goals-known-evenly-48000-avg3000.bin`](models/hundred/goals-known-evenly-48000-avg3000.bin), whose errors are [counted evenly](#counting-errors-in-chances-evenly).
+- **Ten** is played by the [separate ten player](models/hundred/ten-18000-avg1000.bin) until ten is lost, then by the first network. Without the kinder ending it makes ten in 0.0446 ± 0.0005% of 400,000 games, by exact chance. [One network couldn't do both](#one-network-for-all-ten-goals-with-the-ten-player-as-a-teacher).
+- **The chances come from a second set of outputs,** [`goals-pair-chances.f32`](models/hundred/goals-pair-chances.f32), fitted to how other games ended. They're only read, and never choose a move. The networks' own claims are up to 2.1 points too high at goals 5 to 8. The ten player's own is for the plain ending, so it says 0.033%.
+- **They also give the chance of every final count while going for any goal.** The furthest off is 1.4 ± 0.5 points, over 1,000 comparisons.
+- **470 checks of the chances, no miss.** For each goal and every ten pieces, the mean claim had to be within 2 points, and within 3 in each tenth of the scale with 1,000 boards or more, with twice the error allowed on top. One band used that allowance: with 1 to 10 pieces left going for 6, claims of 50 to 60% came true 4.0 ± 1.5 points more often.
+- **What isn't checked:** in about the last ten pieces of a ten, the chance is known exactly from a table, for the plain ending only. The fitted outputs don't cover those boards.
+- After the goal is made the player goes for one more. Once it's lost, it goes for the most Tetrises that still have an even chance, or one. That second rule is ours, and open for Andrew. It changes the final counts and not the chance of the goal.
+
+Goals 5 to 9 gain the most: 9 or more comes 2.2 times as often. The network was picked from five on development games. It's one training; a [second seed](#counting-errors-in-chances-evenly) matched it at 24,000 updates.
+
+[Strength](results/goals-final-strength.csv), [chances](results/goals-final-chances.csv), [final counts](results/goals-final-counts.csv). [`src/goals.c`](src/goals.c) with `TENPLAYER`, [`tools/ending_head.py`](tools/ending_head.py), [`tools/goals_final.sh`](tools/goals_final.sh).
+
 ### Playing for n or more Tetrises, first round
 
 **A player that aims for n or more gets 9 or more in 13.8% of games against the ordinary player's 8.4%, and is no better at 6 or 7 or more. It was still improving when training stopped.** One network for each game, ten outputs ([`src/goals.c`](src/goals.c)), 12,000 updates from the [100-piece networks](models/hundred). A second round is running. No search, 20,000 fresh games a goal, both players on the same deals. [Every number](results/goals-round1.csv).

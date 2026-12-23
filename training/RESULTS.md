@@ -324,6 +324,20 @@ Two players have a board each and the same pieces, and the higher score after 13
 | 8 | 261.1 ± 3.4 | 224.6 ± 2.7 | 204.7 ± 2.4 | 59% |
 | 9 | 719.9 ± 18.0 | 531.6 ± 12.6 | 448.3 ± 11.0 | 81% |
 
+### Pieces for a perfect ten, with restarts
+
+**With search a perfect ten costs about 93,000 pieces if hopeless and poor games are given up, against 151,000 when every game is played out.** That's for the [make-ten player](#playing-for-a-perfect-ten), no new training, even odds and a known last I. The [kinder ending](#playing-for-a-perfect-ten) makes tens 12.25 times as common: about 7,600 pieces against 12,400. Every piece played counts, also in games given up.
+
+| Pieces for each ten | Every game to 100 | New game once it's impossible | Best rule | Games it gives up |
+|---|---|---|---|---|
+| Without search | 223,600 ± 3,100 | 142,200 ± 1,900 | 127,800 ± 1,800 | 78% |
+| With search | 151,400 ± 4,600 | 102,300 ± 3,100 | 92,700 ± 2,900 | 71% |
+
+- **Most of the saving is in noticing that ten is gone.** The best rule takes off another 10% (the first is 1.103 ± 0.009 times the second on the same games with search).
+- **Giving up starts late and loosely.** Go on while the chance is above half of what it was at the start with 90 pieces to come, a quarter with 80, an eighth with 70 and a twentieth with 30. A stricter rule, chance over starting chance at least the share of pieces left, gives up 98% of games and needs 1.49 ± 0.09 times as many pieces as the best rule.
+- **When:** with search, half of the games given up go by piece 41 and a quarter by piece 26. [The same for 8 and 9 or more](results/restarts-when.csv).
+- **Counting:** 600,000 games without search and 40,000 with, seeds 8,000,000 on. The rule comes from 300,000 of those without search and is scored on the others. Tens are counted by the exact chance once it's known, and the player's chance is held there from then on. The kinder figures are calculated. The factor itself was [checked by play](#playing-for-n-or-more-tetrises-first-round). [All rules](results/ten-restarts.csv).
+
 ### A forecast of the points still to come
 
 **The network gives a chance to each of 64 bands of points still to come, and those chances are right.** It's fitted to 600,000 finished games of the 27K network playing greedily, half of them starting from spoiled boards, and judged on 30,000 others:

@@ -924,6 +924,7 @@ This selection is part of the recipe. Its cost, all starts together, is in the t
 
 - **Quarter mark, 12,500 updates:** the main well again, and Tetrises a life at a 40% rate with search. **Stop if that is under 0.7M,** a quarter of the edge-well dials, or if no price gives 40%. The rate hasn't fallen yet at this mark, so it may well be under its final level.
 - **If the main well has left columns 1 and 10 by then,** the next start that counted takes its place, once. After the quarter mark it runs to the end whatever the well does.
+- **Two notes at the quarter mark (16:25 UTC, before its lives were measured).** The main well is column 10, with 96% of Tetrises. The price on dying reached a ceiling of 3M Tetrises in the code at 12,400 updates, with clean play still at 41.8%, so it could no longer hold 40%. The ceiling goes up to 40M, the top of the dials' range, from here to the end. That puts the plan back as written, whichever way the quarter mark comes out.
 
 **Judging.** As the edge-well dials were: replay estimates on seed 47, search at the 3 best landings, one ahead, when log risk is above -10, 2M pieces. The price in play is set to give 40%, from a table of rates on other pieces, and the rate with search is measured on 1M. They make 2.79M and 3.09M Tetrises a life, 2.94M together.
 

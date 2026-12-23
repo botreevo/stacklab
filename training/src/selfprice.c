@@ -28,7 +28,7 @@
 #include "both.c"
 #undef TESTING
 enum {Games=8,Clean=496,Quick=1000,Slow=4000};
-static const double Prior=3,Least=1200*300.,Most=1200*3e6;
+static const double Prior=3,Least=1200*300.,Most=1200*3e6,AimMost=1200*4e7;
 static struct {Board b[Games];LongPieces rng[Games];double pieces,points,risk,seen,expected,price;long total,died,tetrises;} m;
 // RISKY=n in the environment: n times an update, on average, a training game not in a spell jumps to a risky board
 // that clean play reached. The last Held of them are kept for each unit of log risk down to -Levels, and a jump
@@ -121,7 +121,7 @@ enum {Recent=200};
 static double calibration(void){return (m.seen+Prior)/(m.expected+Prior);}
 static double worth(void){return m.points/(m.risk*calibration());}
 static void adjust(void){
- if(aim){double most=log(2)/5,step=2*(10*lately.tetrises/lately.pieces-aim);price=fmin(Most,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));return;} // .4 lines a piece
+ if(aim){double most=log(2)/5,step=2*(10*lately.tetrises/lately.pieces-aim);price=fmin(AimMost,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));return;} // .4 lines a piece
  double step=.1*log(fmax(worth(),1e-9)/price),most=log(2)/10;
  price=fmin(Most,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));
 }

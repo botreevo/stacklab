@@ -530,3 +530,4 @@ Does [teaching the network from playouts](RESULTS.md#teaching-the-network-what-h
 - **Size:** each lead should be good to about ±0.08 and the mean to about ±0.07. A lead of 0.09 at 340 pieces would be about 0.26 here if it grew with length.
 - **Not a record attempt.** That would need its own plan and unused blocks. The better seed isn't picked for one on these races alone.
 - No partial results are read.
+- **Started at 09:41 UTC.** Both won at 340 pieces, by 0.074 ± 0.016 Tetrises on average with luck out. In proportion that would be 0.22 here, about 3 standard errors.

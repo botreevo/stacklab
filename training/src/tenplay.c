@@ -1,0 +1,32 @@
+/* Plays for ten Tetrises in 100 pieces, the last a known I (TEN=1, ten.h).
+   tenplay FIRST GAMES LOOK MODEL    LOOK=0: the landing with the best value. LOOK=n: the best n of those are valued again by the
+   mean over the next piece of its best reply. A line for each game: game,left,made,chance,ten. The chance is the exact one of the first
+   board that has it (0 if the game was lost before), left the pieces then to come and made the Tetrises by then. ten is
+   how it ended. The mean chance and the mean of ten estimate the same thing, the first with far less noise. */
+#define ONLYVAL 1
+#include "eval.c"
+static float reply(const Board *b,int n){
+ float v,sum=0;if(tenKnown(b,n,&v))return TENPAY*v;
+ for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);float top=0;for(int j=0;j<m;j++){float u=value(a[j],n-1);if(u>top)top=u;}sum+=top;}
+ return sum/7;
+}
+int main(int argc,char **argv){
+ assert(argc==5);setup(argc-2,argv+2);tenSetup();int first=atoi(argv[1]),games=atoi(argv[2]),look=atoi(argv[3]);
+ puts("game,left,made,chance,ten");
+ for(int g=first;g<first+games;g++){
+  Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;
+  for(int h=RACE_H;h>0&&!b.finished;h--){
+   int p=nextPiece(&r);if(h==1)p=0;
+   Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;if(!m){b.finished=1;break;}
+   for(int j=0;j<m;j++){u[j]=value(a[j],h-1);if(h==1)u[j]=a[j].tetrises==RACE_H/10;if(u[j]>u[best])best=j;}
+   if(look&&at<0){
+    float top=-1;int pick=best;
+    for(int k=0;k<look&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY)break;u[i]=-INFINITY;float v=reply(a+i,h-1);if(v>top){top=v;pick=i;}}
+    best=pick;
+   }
+   b=a[best];float known;
+   if(at<0&&h>1&&tenKnown(&b,h-1,&known)){at=h-1;made=b.tetrises;chance=known;if(!known)break;}
+  }
+  printf("%d,%d,%d,%.7g,%d\n",g,at,made,chance,!b.finished&&b.tetrises==RACE_H/10);
+ }
+}

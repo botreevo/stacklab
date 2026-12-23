@@ -1,0 +1,31 @@
+goal,player,games,pieces_a_hit,saved_against_best_rule_pct,error,goal_made_pct,pieces_a_game
+8,every game to the end or the hit,40000,193.83,-8.49,0.22,45.18,87.6
+8,new game once the goal is lost,40000,193.83,-8.49,0.22,45.18,87.6
+8,chance under .6 of the start x left/100,40000,180.21,-0.86,0.16,38.78,69.9
+8,best rule,40000,178.67,0.00,0.00,40.55,72.5
+8,"knows, one step",40000,239.16,-33.86,1.01,22.92,54.8
+8,"knows, two steps",40000,198.30,-10.99,0.70,33.93,67.3
+9,every game to the end or the hit,40000,436.73,-16.18,0.43,17.79,77.7
+9,new game once the goal is lost,40000,436.73,-16.18,0.43,17.79,77.7
+9,chance under .6 of the start x left/100,40000,385.18,-2.46,0.45,13.73,52.9
+9,best rule,40000,375.92,0.00,0.00,15.83,59.5
+9,"knows, one step",40000,487.85,-29.78,1.91,9.73,47.5
+9,"knows, two steps",40000,468.79,-24.71,1.92,9.11,42.7
+7,every game to the end or the hit,40000,129.07,-3.83,0.12,70.28,90.7
+7,new game once the goal is lost,40000,129.07,-3.83,0.12,70.28,90.7
+7,chance under .6 of the start x left/100,40000,124.74,-0.34,0.08,65.83,82.1
+7,best rule,40000,124.31,0.00,0.00,65.79,81.8
+7,"knows, one step",40000,137.59,-10.68,0.43,53.60,73.7
+7,"knows, two steps",40000,136.58,-9.87,0.43,46.87,64.0
+6,every game to the end or the hit,40000,101.65,-1.41,0.06,86.89,88.3
+6,new game once the goal is lost,40000,101.65,-1.41,0.06,86.89,88.3
+6,chance under .6 of the start x left/100,40000,100.32,-0.09,0.05,85.08,85.3
+6,best rule,40000,100.24,0.00,0.00,84.77,85.0
+6,"knows, one step",40000,110.68,-10.42,0.30,70.72,78.3
+6,"knows, two steps",40000,108.99,-8.73,0.29,70.52,76.9
+5,every game to the end or the hit,40000,86.74,-0.39,0.03,95.14,82.5
+5,new game once the goal is lost,40000,86.74,-0.39,0.03,95.14,82.5
+5,chance under .6 of the start x left/100,40000,86.46,-0.07,0.03,94.56,81.8
+5,best rule,40000,86.40,0.00,0.00,93.99,81.2
+5,"knows, one step",40000,94.53,-9.40,0.28,71.73,67.8
+5,"knows, two steps",40000,86.42,-0.02,0.21,83.10,71.8

@@ -1,0 +1,31 @@
+goal,player,games,pieces_a_hit,saved_against_best_rule_pct,error,goal_made_pct,pieces_a_game
+5,every game to the end or the hit,8000,86.83,-0.35,0.06,95.14,82.6
+5,new game once the goal is lost,8000,86.83,-0.35,0.06,95.14,82.6
+5,chance under .6 of the start x left/100,8000,86.58,-0.06,0.06,94.58,81.9
+5,best rule,8000,86.53,0.00,0.00,94.24,81.5
+5,knows; 0 of the correction,8000,86.59,-0.07,0.08,91.89,79.6
+5,knows; .05 of the correction,8000,83.19,3.86,0.32,91.14,75.8
+5,knows; .1 of the correction,8000,82.51,4.64,0.34,90.76,74.9
+5,knows; .2 of the correction,8000,83.00,4.08,0.37,89.88,74.6
+5,knows; .4 of the correction,8000,83.74,3.23,0.41,88.10,73.8
+5,knows; 1 of the correction,8000,94.75,-9.50,0.61,71.97,68.2
+8,every game to the end or the hit,8000,192.82,-8.49,0.49,45.42,87.6
+8,new game once the goal is lost,8000,192.82,-8.49,0.49,45.42,87.6
+8,chance under .6 of the start x left/100,8000,179.68,-1.10,0.36,39.16,70.4
+8,best rule,8000,177.73,0.00,0.00,41.00,72.9
+8,knows; 0 of the correction,8000,178.37,-0.36,0.34,39.16,69.9
+8,knows; .05 of the correction,8000,179.99,-1.28,0.65,38.92,70.1
+8,knows; .1 of the correction,8000,180.54,-1.58,0.81,38.71,69.9
+8,knows; .2 of the correction,8000,178.91,-0.66,0.99,39.09,69.9
+8,knows; .4 of the correction,8000,179.26,-0.86,1.22,38.92,69.8
+8,knows; 1 of the correction,8000,239.85,-34.95,2.30,22.88,54.9
+9,every game to the end or the hit,8000,417.92,-15.63,0.93,18.66,78.0
+9,new game once the goal is lost,8000,417.92,-15.63,0.93,18.66,78.0
+9,chance under .6 of the start x left/100,8000,365.68,-1.18,0.90,14.64,53.5
+9,best rule,8000,361.42,0.00,0.00,16.60,60.0
+9,knows; 0 of the correction,8000,365.79,-1.21,0.91,15.11,55.3
+9,knows; .05 of the correction,8000,357.59,1.06,1.34,15.56,55.6
+9,knows; .1 of the correction,8000,353.87,2.09,1.66,15.75,55.7
+9,knows; .2 of the correction,8000,362.25,-0.23,2.09,15.38,55.7
+9,knows; .4 of the correction,8000,367.16,-1.59,2.59,15.31,56.2
+9,knows; 1 of the correction,8000,489.11,-35.33,4.41,9.66,47.3

@@ -1962,9 +1962,23 @@ One fit from Tetris-only 1 on all 438,834 positions with playouts, 460 of the 1,
 
 - **`PLAY=15` goes on,** by the [rule fixed before the races](PLAN.md): the two are level (0.003 ± 0.016), and it has the lower error.
 - **Three kinds of teaching stop at about the same lead,** 0.07 to 0.09, whatever error is left. One suspect is the search around them: they all race with a pruner and a table made for Tetris-only 1. Turbo2 finds that pruner drops the best reply on 4.6 and 5.0% of these two networks' boards, against 4.0% of Tetris-only 1's own.
-- Still to come: the one test on new positions, together with Turbo3's network taught by one after the other.
 
-[Every fit](results/both-labels.csv) · [every race](results/both-labels-races.csv.gz) · [the networks](models/leaves/)
+**The one test on new positions, scored once with every network fixed: both ways of combining leave less error than either parent, and one after the other leaves least.** 6,714 positions with a rival from 577 of Tetris-only 1's races, seeds 41001–41032, 64 playouts of 10 pieces a landing.
+
+| Taught by | Error variance falls by | Worth of the changed choices, points a position |
+|---|---:|---:|
+| **The search's opinion, then playouts (Turbo3), seed 1** | **20.9 ± 1.8%** | **+0.80 ± 0.18** |
+| the same, seed 2 (beside it, not the choice) | 20.7 ± 1.9% | +0.83 ± 0.19 |
+| Both at once, `PLAY=15` | 17.4 ± 1.7% | +0.50 ± 0.17 |
+| Playouts, four times, seeds 1 and 2 | 12.5 and 12.8 ± 1.6% | +0.39 and +0.40 ± 0.17 |
+| The search's opinion, seeds 1, 2 and 3 | 11.6, 11.3 and 11.9 ± 1.3% | +0.35, +0.40 and +0.39 ± 0.14 |
+
+- **By the [rule](PLAN.md), combining works on this measure.** Both at once is 4.7 ± 1.4 points better than playouts and 5.8 ± 1.4 better than the search's opinion. One after the other is 8.2 ± 1.1 and 9.3 ± 1.5 better.
+- **One after the other beats both at once,** by 3.5 ± 1.5 points. That isn't only the order: it had playouts of 1,848 chunks, against 1,040.
+- Every network falls by less here than on the earlier test positions or on validation. Compare within this table only.
+- Races decide, not this. One after the other is being raced.
+
+[Every fit](results/both-labels.csv) · [every race](results/both-labels-races.csv.gz) · [the networks](models/leaves/) · [test landings](results/both-labels-test.csv.gz), scored by [`playfits.py`](tools/playfits.py)
 
 ## Learning from a cohort
 

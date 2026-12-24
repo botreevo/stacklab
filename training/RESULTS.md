@@ -4482,27 +4482,35 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - **The size may flatter it.** On development races the two parts gave +0.169 ± 0.054 and +0.097 ± 0.030, and I expected 0.15 to 0.25 together.
 - **Both halves lead:** +0.341 ± 0.055 (blocks 700–731) and +0.295 ± 0.059 (732–763).
 - **It dies no less.** The gain is in the Tetris rate.
-- **In equal time on today's build** it still leads, by 0.193 ± 0.041 ([below](#in-equal-time-on-todays-build)).
+- **In equal time on today's build its lead isn't proven.** Against the previous best spending the extra time well, it's +0.081 ± 0.038, short of three errors ([below](#in-equal-time-on-todays-build)).
 - **The player:** [this network](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44`, with [this pruner](models/pruner/tetris-only-1-by-losses-1-medium.net), built with `SWIFT=2 MORE_ON_HOLES=1`. `PRUNE=99,.7018` at a price of .0004, and with a hole or more `HOLES_FROM=1 HOLES_KEEP=.92 HOLES_PRICE=.0001`.
 
 [Every race and its luck](results/confirmation-1000-holes-pruner/races.csv.gz), [times](results/time-1000/combined-times.txt).
 
 ### In equal time on today's build
 
-**Given the same time a move, the previous best is still 0.193 ± 0.041 Tetrises a race behind, luck out. About two fifths of the new best's lead was only time.** The previous best took 0.61 ms on today's build against 1.12, so it was raced again on the same 16,384 deals with a lower price, .000085, which takes 1.12 ms too ([plan](PLAN.md#how-much-of-that-is-just-the-extra-time-fixed-24-december-1606-utc-before-any-of-its-races)).
+**Given the same time a move and spending it well, the previous best is 0.081 ± 0.038 Tetrises a race behind, luck out: 2.1 errors, short of the three fixed beforehand. So the new pruner and holes setting aren't shown to be better in equal time, and about three quarters of the new best's lead can be had with the old pruner by searching more.** Plain, it's −0.019 ± 0.081.
+
+The previous best took 0.61 ms on today's build against 1.12. So it was raced twice more on the same 16,384 deals, in the new best's time: first with a lower price, .000085 ([plan](PLAN.md#how-much-of-that-is-just-the-extra-time-fixed-24-december-1606-utc-before-any-of-its-races)), then keeping .95 of the pruner's odds in place of .8, at .000385.
 
 | 16,384 paired races, blocks 700–763 | Tetrises, luck out | Plain | Tetris rate | Tops out | Average luck, points |
 |---|---:|---:|---:|---:|---:|
 | New best | 72.23 ± 0.03 | 72.10 ± 0.07 | 74.7% | 19.7% | −127 ± 61 |
-| Previous best, same time | 72.04 ± 0.03 | 72.03 ± 0.07 | 74.6% | 20.0% | −6 ± 60 |
-| Previous best | 71.92 ± 0.03 | 72.01 ± 0.07 | 74.5% | 19.3% | +93 ± 60 |
-| **The new pruner and holes setting:** first less second | **+0.193 ± 0.041** | +0.069 ± 0.085 | | | |
-| **Time, spent on a lower price:** second less third | **+0.122 ± 0.034** | +0.025 ± 0.074 | | | |
+| Previous best, same time, keeping .95 | 72.15 ± 0.03 | 72.12 ± 0.07 | 74.6% | 19.0% | −25 ± 60 |
+| Previous best, same time, lower price | 72.04 ± 0.03 | 72.03 ± 0.07 | 74.6% | 20.0% | −6 ± 60 |
+| Previous best, 0.61 ms | 71.92 ± 0.03 | 72.01 ± 0.07 | 74.5% | 19.3% | +93 ± 60 |
 
-- **Both halves agree:** +0.236 ± 0.056 and +0.149 ± 0.061 for the first difference, +0.103 ± 0.048 and +0.143 ± 0.049 for the second.
-- **A lower price does buy something.** The first look had it at −0.142 ± 0.122 on 1,024 races.
-- **A lower price may not be the best way for the old player to spend its time,** so a stronger version of it is racing on the same deals.
-- The new best's unlucky deals are in the first difference too.
+| Difference | Luck out | Plain | Blocks 700–731 | Blocks 732–763 |
+|---|---:|---:|---:|---:|
+| **New best less the old pruner keeping .95** (the test) | **+0.081 ± 0.038** | −0.019 ± 0.081 | +0.131 ± 0.053 | +0.033 ± 0.055 |
+| New best less the old pruner at the lower price | +0.193 ± 0.041 | +0.069 ± 0.085 | +0.236 ± 0.056 | +0.149 ± 0.061 |
+| Time spent keeping .95 | **+0.232 ± 0.040** | +0.113 ± 0.082 | +0.203 ± 0.055 | +0.260 ± 0.058 |
+| Time spent on the lower price | +0.122 ± 0.034 | +0.025 ± 0.074 | +0.103 ± 0.048 | +0.143 ± 0.049 |
+
+- **More time does help at 1,000 pieces:** 0.61 to 1.12 ms is worth 0.232 ± 0.040, 5.8 errors, when it goes on keeping more replies. On the lower price it buys about half that: keeping .95 is ahead by 0.107 ± 0.040, 2.7 errors.
+- **The choice of opponent decided it.** Against the lower price alone, the answer was "better in equal time" by 4.7 errors.
+- **Still the record.** Nothing has scored higher, and the lead over the previous best as it was stands. What isn't shown is that the new pruner is why. In [its own races](#the-new-pruner-at-1000-pieces), with both pruners at their usual settings, it gained 0.097 ± 0.030.
+- The new best's unlucky deals are in every row it's in. Times were matched on a slower machine for the .95 player, 1.250 against 1.255 ms, taken in turns.
 
 ### The best before it, with a price on dying early
 

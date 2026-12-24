@@ -903,7 +903,20 @@ The gain at weight 0 is extra Tetrises after the goal. It made the goal no more 
 | **3. True chances aren't the best thing to add an opinion to.** The pick isn't the landing with the best chance, so nothing says that learning the chances better makes the pick better | Still weaker at the same share, at the end of the run, with the rate near nothing | What's left when 1 and 2 are accounted for |
 | **4. Noise** | Another seed moves the other way | A second seed of the trial. The deals aren't the reason: -0.47 is about six standard errors. One training run could be |
 
-Reason 1 is my first guess and nothing here has tested it. The output layer's weights for goal 5 shrank by only 1% in the trial, which says little either way, as the layers before it changed too.
+Reason 1 was my first guess. The output layer's weights for goal 5 shrank by only 1% in the trial, which says little either way, as the layers before it changed too.
+
+**Reason 1 tested on the trial's network** (24 December): it explains most of the drop. 2,000 new deals, going for 5. Same share: the untrained network with its weight raised until the opinion has the share it has in the trained one ([data](results/strengths-trial-share.csv)).
+
+| Weight | Untrained | Trained | Untrained, same share | Trained less untrained | At the same share |
+|---|---:|---:|---:|---:|---:|
+| 24 | 4.41 | 4.11 | 4.21 | -0.31 ± 0.04 | -0.10 ± 0.04 |
+| 52 | 2.64 | 2.13 | 2.23 | -0.51 ± 0.04 | -0.10 ± 0.04 |
+| 80 | 1.39 | 1.04 | 1.00 | -0.35 ± 0.03 | +0.03 ± 0.03 |
+| 130 | 0.35 | 0.26 | 0.23 | -0.10 ± 0.02 | +0.03 ± 0.02 |
+
+- **Two thirds to four fifths of the drop at the two stronger settings, and all of it at the two weaker ones,** is the opinion's larger share. What's left at the stronger two is small, about 2.5 standard errors each.
+- **But it isn't that weak settings have flatter chances.** The landings drew together by 12% at all four settings alike, and by 12% at weight 0. So it's the shared network that changed. Whether that comes from the early learning rate or from sharing with weak settings, this doesn't say.
+- One training run of 450 updates, so nothing here says how a full run would end.
 
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 

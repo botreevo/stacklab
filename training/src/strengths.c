@@ -5,6 +5,7 @@
      strengths train STATE OPINION UPDATES TOTAL SECONDS DIR   on to UPDATES updates or for SECONDS, saving STATE every 5 minutes. The rate falls from PEAK (.001) to a
                                                             thirtieth on a cosine over TOTAL. Then writes DIR/WEIGHT.bin, a plain goals network for each weight
      strengths play FIRST GAMES GOAL WEIGHT MODEL OPINION   a line a game: game,goal,made,won,final,topped, by dropplay.c's rules
+     strengths spread SPOTS MODEL OPINION                   how far apart a board's landings are, by the network and by the opinion at weight 1. SPOTS=file in play writes the boards
    An update is goals.c's, for one weight: FULL of the time (1/3) for 0, else any other evenly. Each weight has its own games and its own biases, of the hidden
    units and of the outputs, which is how the network knows its handicap. Everything else is shared.
    Build as goals.c with KNOWNI=1, EVENLY=1, CACHES=2, SWIFT=1. */
@@ -39,6 +40,16 @@ static void swapIn(int k){memcpy(live,w.own[k].live,sizeof live);memcpy(stream,w
 static void swapOut(int k){memcpy(w.own[k].live,live,sizeof live);memcpy(w.own[k].stream,stream,sizeof stream);memcpy(w.own[k].left,left,sizeof left);memcpy(w.own[k].goal,goal,sizeof goal);w.own[k].cursor=cursor;}
 static void store(const char *f){char t[600];snprintf(t,sizeof t,"%s.new",f);FILE *h=fopen(t,"wb");assert(h&&fwrite(&w,sizeof w,1,h)==1);assert(!fclose(h)&&!rename(t,f));}
 static double now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+1e-9*t.tv_nsec;}
+typedef struct {Board b;int left,aim;} Spot;static FILE *spots;
+static void spread(const char *f){ // over all pieces: how far landings are from their board's mean, in log odds of what is aimed at. Not those that end the game or make a Tetris
+ FILE *x=fopen(f,"rb");assert(x);Spot t;double own=0,other=0;long n=0;
+ while(fread(&t,sizeof t,1,x)==1)for(int q=0;q<7;q++){
+  Board a[MAXC];int m=choices(&t.b,q,a),c=0;double u[MAXC],v[MAXC],su=0,sv=0;
+  for(int j=0;j<m;j++)if(!a[j].finished&&a[j].tetrises==t.b.tetrises){float p[K],z[K],y[K];handicap=0;landed(&t.b,a+j,t.left,p,z);handicap=1;landed(&t.b,a+j,t.left,p,y);u[c]=z[t.aim-1];v[c]=y[t.aim-1]-z[t.aim-1];su+=u[c];sv+=v[c++];}
+  for(int j=0;j<c;j++){own+=(u[j]-su/c)*(u[j]-su/c);other+=(v[j]-sv/c)*(v[j]-sv/c);}n+=c;
+ }
+ fclose(x);printf("%.5f,%.5f,%ld\n",sqrt(own/n),sqrt(other/n),n);
+}
 static void plays(int first,int games,int want){
  for(int g=first;g<first+games;g++){
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int over=0,won=0,made=0;
@@ -48,6 +59,7 @@ static void plays(int first,int games,int want){
    if(!over&&k>most){over=1;made=b.tetrises;}
    int q=nextPiece(&r);if(h==1)q=0;Board a[MAXC];int m=choices(&b,q,a),best=0;if(!m){b.finished=1;break;}
    if(over)k=won||!most?1:most;
+   if(spots&&h>1&&h%10==g%10){Spot t={b,h,k};assert(fwrite(&t,sizeof t,1,spots)==1);}
    float top=-INFINITY;for(int j=0;j<m;j++){float p[K],z[K];landed(&b,a+j,h,p,z);if(z[k-1]>top)top=z[k-1],best=j;}
    b=a[best];if(b.finished)break;
   }
@@ -57,7 +69,8 @@ static void plays(int first,int games,int want){
 }
 int main(int argc,char **argv){
  assert(argc>1);initTables();initBasis();tableSetup();
- if(!strcmp(argv[1],"play")){assert(argc==8);model(argv[6]);build(&s.target,&slow);opinion(argv[7]);handicap=atof(argv[5]);assert(atoi(argv[4])>0&&atoi(argv[4])<=K);plays(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));return 0;}
+ if(!strcmp(argv[1],"play")){assert(argc==8);if(getenv("SPOTS"))assert(spots=fopen(getenv("SPOTS"),"wb"));model(argv[6]);build(&s.target,&slow);opinion(argv[7]);handicap=atof(argv[5]);assert(atoi(argv[4])>0&&atoi(argv[4])<=K);plays(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));return 0;}
+ if(!strcmp(argv[1],"spread")){assert(argc==5);model(argv[3]);build(&s.target,&slow);opinion(argv[4]);spread(argv[2]);return 0;}
  if(!strcmp(argv[1],"begin")){
   assert(argc==5);static Net n;static Head h;whole(argv[2],&n,&h);uint32_t seed=strtoul(argv[4],0,10);memcpy(w.base.net,&n,sizeof n);memcpy(w.base.head,&h,sizeof h);
   for(int k=0;k<Settings;k++){memcpy(w.base.bias[k],n.dense[Constant],sizeof w.base.bias[k]);memcpy(w.base.last[k],h.w[D],sizeof w.base.last[k]);}

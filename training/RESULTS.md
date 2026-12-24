@@ -1508,6 +1508,14 @@ The check: 480 new deals of 130 lines. Today's player that aims to win plays its
 - **Limits:** the gain is of changing one landing and then playing as now, added up over the game. The same network judges the playouts that choose and the ones that score, though the scoring ones go on 20 pieces longer or more. The rule, lengths and prices were picked from about 20 settings on 100 development deals, so a better one may exist.
 - [Every changed landing](results/win/playouts-in-play-gate.csv.gz), read by [`tools/winplay.py`](tools/winplay.py). [`src/winplay.c`](src/winplay.c) plays them, and [`tools/pickfit.py`](tools/pickfit.py) fits the rule.
 
+### The win player in the faster build
+
+**With `SWIFT=2` the player that aims to win now takes 1.10 times its rival's time, where it took 1.26.** That build sped up the points network but not the correction, so the equal time behind 52.5% held only in the ordinary build. Now the correction uses the same 16-bit sums.
+
+- **The same answers, nearly:** on 50,000 boards the chance to win differs by 0.00002 on average (root mean square) and 0.00016 at most. That still tips some near-ties, so most games end differently. Its strength wasn't raced. The ordinary build plays exactly as before.
+- **Time:** judging a board takes 1.3 µs in place of 2.4. The times against the rival are from 60 development deals at the usual prices, with other games running beside them, so they're rough.
+- **For equal time in this build,** a price of about .0020 instead of .0017. The last 10% is about 0.2 points of win share, going by [what more search gains](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search).
+
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive

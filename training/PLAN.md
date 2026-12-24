@@ -2971,6 +2971,7 @@ It comes before the larger dial, whose network may be replaced this morning. [`m
 - **On play:** as at 340 pieces, 2,048 races on blocks 5,040 to 5,047, which nothing has used, equal boards valued. The playouts are played and judged by `more-2` itself at .27. **It passes if** it gains at least 0.015 Tetrises a race and more than two standard errors.
 - **My guess:** offline it passes easily. On play it gains less than at 340 pieces with the record network, as this player looks at about 30 boards a move, not 800, so it's saved from few lost replies.
 - **Script:** [`tools/prunesmall.sh`](tools/prunesmall.sh). If Turbo2's race of the first new pruner comes out level, this stops until the coordinator says otherwise.
+- **Changed at 10:27 UTC, before any labels:** temperature 10 in place of 20, and the large network's pruner is its third one, both by [the third round](#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained). The marks stay.
 
 ### The same for the regrown dial at 10,000 pieces (fixed 24 December, 08:10 UTC, before any labels)
 

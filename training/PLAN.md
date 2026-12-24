@@ -928,6 +928,75 @@ Reason 1 was my first guess. The output layer's weights for goal 5 shrank by onl
 - **But it isn't that weak settings have flatter chances.** The landings drew together by 12% at all four settings alike, and by 12% at weight 0. So it's the shared network that changed. Whether that comes from the early learning rate or from sharing with weak settings, this doesn't say.
 - One training run of 450 updates, so nothing here says how a full run would end.
 
+**Two controls for the shrink** (24 December): the same trial at a tenth of the rate, and with the opinion off. One run each, 450 updates, 2,000 deals going for 5 ([data](results/strengths-trial-controls.csv)).
+
+| Run | Landings drew together by | Makes 5 at weight 0 | Change, points |
+|---|---:|---:|---:|
+| Untrained | | 94.5% | |
+| The trial, rate .001 | 12% | 93.0% | -1.5 ± 0.7 |
+| Rate .0001 | 8% | 93.3% | -1.1 ± 0.7 |
+| Opinion off, rate .001 | 6% | 94.0% | -0.4 ± 0.6 |
+
+- **The shrink has two parts.** About half comes with training at the usual rate even without the opinion. A tenth of the rate removes only a third of it.
+- **The top isn't shown to be safe.** No loss here is beyond doubt, but all three point down. The real run has to watch it.
+
+**At the lower rate the trained network plays better at the same share** ([data](results/strengths-trial-slow-share.csv)):
+
+| Weight | Untrained | Trained | Untrained, same share | Trained less untrained | At the same share |
+|---|---:|---:|---:|---:|---:|
+| 24 | 4.41 | 4.55 | 4.30 | +0.13 ± 0.04 | +0.25 ± 0.04 |
+| 52 | 2.64 | 2.61 | 2.33 | -0.03 ± 0.04 | +0.28 ± 0.04 |
+| 80 | 1.39 | 1.24 | 1.12 | -0.15 ± 0.03 | +0.12 ± 0.03 |
+| 130 | 0.35 | 0.31 | 0.27 | -0.04 ± 0.02 | +0.04 ± 0.02 |
+
+Its goal of 5 is made in 59.9% against 52.3% of games at weight 24, and 8.9% against 5.4% at 52. So the usual rate was hiding a gain. This was looked at after seeing that weight 52 had lost nothing, on the same deals, with one training seed and one goal. The test fixed below needs new deals and a second seed. **A real run should start at .0001.**
+
+**The confirmation, fixed at 02:26 UTC before any of its games** ([`tools/strengths_confirm.py`](tools/strengths_confirm.py)). The test described below, on the low-rate network and a second one from seed 20261230, 450 updates at .0001.
+- **Settings:** weights 32, 40, 64 and 100, the trained settings nearest to about 4, 3, 2 and 1 Tetrises. Goals 1, 3 and 5. Deals 5,500,000 on, 2,000 for every comparison, the untrained network with its weight raised to the same share.
+- **Better** if the mean of the 12 differences in how often the goal is made is above zero by more than two standard errors for each of the two networks. If only one is, it isn't confirmed.
+- **The top:** weight 0, goal 5, deals 5,600,000 on, 16,000 games for each, enough for a standard error near a quarter of a point. It holds if a loss of a point is ruled out: the difference less two standard errors is above -1. It's a loss if the difference is below zero by more than two.
+
+**Result, 02:33 UTC: better at the same handicap, on both networks. The top is not held.** ([every comparison](results/strengths-confirm.csv), [the networks](models/strengths-trial/))
+
+- **Same share of the say:** the trained networks make their goal more often by 3.95 ± 0.32 points (first) and 3.22 ± 0.33 (second), the mean of the 12. Confirmed by the rule above.
+- **Most of it is at the stronger settings and goals that are neither sure nor hopeless,** 6 to 8 points. At weight 100 the two networks don't agree on any gain.
+- **Full strength lost:** 93.75% and 93.14% make 5, against 95.17% for today's network: -1.43 ± 0.23 and -2.03 ± 0.23 points. It makes slightly more Tetrises (6.0 against 5.9), but by the goal that's a loss.
+
+How often the goal is made, untrained to trained (first network), then the differences in points for the first / second network. Standard errors are 0.1 to 1.4 points:
+
+| Weight | Goal 1 | Goal 3 | Goal 5 |
+|---|---|---|---|
+| 32 | 94% to 96%, +2.2 / +1.8 | 77% to 82%, +4.5 / +6.1 | 32% to 40%, +8.4 / +6.8 |
+| 40 | 89% to 93%, +4.0 / +2.9 | 66% to 73%, +7.7 / +7.3 | 18% to 24%, +6.2 / +6.5 |
+| 64 | 72% to 75%, +2.5 / -0.8 | 25% to 34%, +8.4 / +7.8 | 2% to 2%, +0.2 / +0.7 |
+| 100 | 32% to 34%, +2.1 / -0.6 | 2% to 3%, +1.2 / +0.1 | 0% to 0%, -0.1 / +0.0 |
+
+**What follows:** full strength should be today's network itself, unchanged, with the trained one for every weaker setting. That's two files and not one network. Whether a full-length run would win the top back isn't known: these were 450 updates, averaged over all of them, where today's network was averaged over its last 3,000.
+
+**How the real run could hold the top within one network** (on paper, 02:34 UTC, nothing built or tried)
+
+| Way | Is the top exact? | Time a move | Training |
+|---|---|---|---|
+| **More updates at full strength** | No. It can only be measured afterwards | As the mix | Longer, for the same learning at weak settings |
+| **A rate that falls** | No. The runs already do this, to a thirtieth, and at a tenth of the usual rate they still lost 1.4 and 2.0 points in 450 updates | As the mix | The same |
+| **Today's network frozen, only each setting's own biases learn** (74 numbers a setting) | Yes | As the mix | A few lines changed. It may be too little to learn with |
+| **Frozen, and a third network's output added** | Yes | Half as much again as the mix: three networks look at each landing instead of two | A bigger change |
+| **Frozen, with a correction to its weights** | Yes | As the mix | A small change |
+
+**I'd take the last one.** A setting's weights are today's + g x one learned correction of the same shape, plus its own biases, also corrections. g is the opinion's share of the say: 0 at full strength, .35 at weight 8, .92 at 170.
+- **At 0 it is today's network, bit for bit,** and it's never updated there. As the opinion fades the network slides back into today's, so there's no jump at the top.
+- **A move costs what the mix costs,** about two looks a landing instead of one. The weights are added up once, when the setting is chosen, not at every move.
+- **The file** is about twice today's, 210 KB more, plus the early copy.
+- **Training:** the trainer already takes a setting's weights out before an update and puts them back after, so the correction goes in those two places. No updates are spent on full strength. The 32,000 that a run of 48,000 gives the weak settings would take about 3.7 hours at 0.41 s each, instead of 4.7 for all of it.
+
+**Is that one network?** It has one shape, one slider and one set of learned corrections, but it stores two sets of weights. With g always 1 it would be the two-file answer above. The slide between them is what's new.
+
+**What isn't known:** whether the gain at weak settings survives in this form. A small g moves its correction a lot for a little change in play, so weight 8 could disturb the others. The test would be the same trial and the same 12 comparisons on new deals, about ten minutes with two seeds, before any real run.
+
+**The correction's test, fixed at 02:35 UTC before any of its games.** `CORRECT=1` in [`src/strengths.c`](src/strengths.c). Two seeds, 20261231 and 20270101, 300 updates at .0001, all at weak settings, which is what the earlier trials' 450 gave them. The same 12 comparisons, 2,000 deals each, 5,700,000 on. The two earlier networks play them too.
+- **It passes if** the mean of the 12 is above zero by more than two standard errors on both seeds, and the two seeds' mean gain isn't below the two earlier networks' by more than two standard errors of the difference, game by game.
+- **And** weight 0 is today's network's file, byte for byte, and plays its games move for move.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.
@@ -1650,7 +1719,8 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 **The starts (21:54 UTC): seed 61 goes on.** All four make 46 to 51% Tetrises. Columns 1 and 10 together have 94.9% of them for seed 61 (column 10 alone 94.7%), 55.8% for 62, 73.4% for 63 and 32.8% for 64. So three of the four count, and 61 would under either reading of the rule.
 
-**The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. The long finish is training.
+**The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. 
+**The long finish (24 December, 02:40 UTC): 5.63M (4.68–6.76M), so the recipe repeats.** Seed 47 gives 5.70M and 48 gives 5.56M, at a 39.9% rate. The main well was column 10 at the quarter mark (98%) and at the end (80%). [Results](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
 
 ## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:20 UTC, before any of these starts)
 
@@ -1895,6 +1965,8 @@ From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8%
 - **It isn't the same luck:** the seed gives the same first weights and pieces, but the runs part at once. Looking further also makes a death cost more beside its price, because the pieces that would have followed count: about 22 Tetrises against 7.
 - **Times:** 4,000 updates by about 02:20, the look by about 02:45.
 
+**Closed, 02:42 UTC: 62.2%, with the price on its floor all along** ([results](RESULTS.md#one-stage-from-random-weights-at-a-65-tetris-rate-it-doesnt-get-there)).
+
 **First read at 42,900 updates, without search:** 10,000-piece races, block 0, all 256, the price of a life following the pieces left by its own rate table, against the finished larger dial on the same pieces, luck out by high dial 1. **It goes on if it isn't behind by more than 2 standard errors.** Topping out is reported beside it.
 
 **If it goes on:**
@@ -1982,6 +2054,8 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
 ## How much more is there in playing to win? (fixed 24 December, 01:05 UTC, before any of its test games)
+
+**Done, 02:28 UTC: +4.6 ± 0.5 points after 10 pieces and +5.0 ± 0.8 after 30, so there's worthwhile room.** [Result](RESULTS.md#how-much-more-there-is-in-playing-to-win). A fit comes next, with its own plan.
 
 [Playing to win](RESULTS.md#where-playing-to-win-gets-its-edge) takes 52.5 ± 0.4% of games from the best 340 player. How many points of win share does it still give away by judging landings wrongly, and where? The best 340 player's own gain came from playouts, so if there's room the same step is tried here. Requested by the coordinator. Turbo6.
 
@@ -2209,3 +2283,13 @@ Luck is judged by each piece's best landing: its points now plus `nes-value`'s n
 - **Changed at 02:17 UTC, after the choosing games and before any test game: the old number and table stay,** 3,700 and pulls of -2.3, -1.5, -1, -.5, .5, 1, 1.65 and 2.4. On the choosing games they already give -1.87, -1.50, -1.11, -.58, .44, .93, 1.46 and 1.95 on average, all within .13. The rule above would have said 3,750 and -2.7, -1.5, -.9, -.45, .55, 1.1, 1.75, 2.5. Its -2 is the bad part: luck hardly gets worse there however hard it pulls, so it would make games much harsher for a tenth of a deviation.
 - **Test**, 500 fresh games a level and player, 5,000,001 on: a typical game within .4 of its level for every player that finishes most games, as before. ±3, ±5 and ±10 are reported, not tested.
 - **Suggested settings** in rooms: the rule stays 4 × ln(pace ratio) either way unless fresh room games, 1,000 a level and player, say another number from 6 to 10 in place of its 8 brings matches closer to even by more than 1 point on average.
+
+## Perfect tens against luck (fixed 24 December, 02:28 UTC, after a first look at 300 games a setting and before the table)
+
+100 pieces, the last a known I, the kinder ending, and ten Tetrises or nothing. How often does each player make one as luck gets kinder, and what does it cost in pieces if a game is given up as soon as ten is impossible? [`src/tenluck.c`](src/tenluck.c), nothing trained.
+
+- **Players:** the perfect-ten player without search and with a small one (its best 3 landings within .5, one piece further); and two weak ones, the goals network plus 45 or 92 times its early copy's opinion. Those two make 3.0 and 1.0 Tetrises a game when they go for 5. They go for ten here and know nothing exactly before the last three pieces.
+- **Two dealers.** *Worth:* as in [app-luck](app-luck/README.md), odds from the points of a piece's best landing, now and in the next 100 pieces. *Chance:* odds in proportion to the perfect-ten player's chance of ten after the piece's best landing, to a power. Whoever plays, the dealer asks the same network.
+- **Comparing them:** by the average departure from even odds, in nats a piece, over the pieces before the last three. For conditioning on an event of chance p the least possible is ln(1/p) in total, so a certain ten from 1 in 189 takes at least 5.2 nats a game, .054 a piece.
+- **Does the deal look normal?** The share of each piece, how often a piece comes twice running, the longest wait for an I and the longest run in games that get to the end, beside even deals.
+- **Games:** 1,000 a setting for the strong player and 4,000 for the weak ones, seeds 97,000,001 on; 20,000 at even odds.

@@ -1,0 +1,5 @@
+run,peak_rate,opinion,spread_weight0,spread_weight52,weight0_tetrises,weight0_made5_percent,made5_change_points,se
+untrained,,,1.44566,1.44566,5.81,94.5,0,0
+trial,.001,on,1.26833,1.2695,6.01,93.0,-1.5,0.7
+slow,.0001,on,1.32846,1.33483,6.01,93.3,-1.1,0.7
+off,.001,off,1.36010,1.36303,5.90,94.0,-0.4,0.6

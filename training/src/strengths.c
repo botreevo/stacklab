@@ -8,6 +8,8 @@
      strengths spread SPOTS MODEL OPINION                   how far apart a board's landings are, by the network and by the opinion at weight 1. SPOTS=file in play writes the boards
    An update is goals.c's, for one weight: FULL of the time (1/3) for 0, else any other evenly. Each weight has its own games and its own biases, of the hidden
    units and of the outputs, which is how the network knows its handicap. Everything else is shared.
+   CORRECT=1 in the environment for begin: START stays as it is and is what plays at weight 0. Every other weight plays with START's weights + the opinion's share of the
+   say x one correction of the same shape, and its own biases. No updates go to weight 0.
    Build as goals.c with KNOWNI=1, EVENLY=1, CACHES=2, SWIFT=1. */
 #define main goalsMain
 #define OPINION
@@ -20,7 +22,10 @@ static struct {
  All base,follows,first,second,mean; // the learner, the playing network, Adam's two averages, and the slow average that is written
  struct {Board live[Streams];Pieces stream[Streams];int left[Streams],goal[Streams],cursor;} own[Settings];
  Pieces r,shuffle,donors;long done;
+ int correct;All start; // CORRECT=1: START never changes, and base, follows and mean hold a correction to it
 } w;
+// The correction's strength: the opinion's share of the say by START's and the opinion's spread (the spread mode), so 0 at weight 0.
+static float scale(int k){float o=weight[k]*.09787f;return o/(o+1.44566f);}
 static Net early;static Head earlyHead;static Table earlyTable;static float handicap;
 static void whole(const char *f,Net *n,Head *h){FILE *x=fopen(f,"rb");assert(x&&fread(n,sizeof *n,1,x)==1&&fread(h,sizeof *h,1,x)==1&&fgetc(x)==EOF);fclose(x);}
 static void opinion(const char *f){whole(f,&early,&earlyHead);cacheAt=1;build(&early,&earlyTable);tabulate(&early,&earlyTable);cacheAt=0;}
@@ -36,6 +41,15 @@ static void landed(const Board *b,const Board *a,int n,float *q,float *say){
 }
 static void get(const All *a,int k,Net *n,Head *h){memcpy(n,a->net,sizeof *n);memcpy(h,a->head,sizeof *h);memcpy(n->dense[Constant],a->bias[k],sizeof a->bias[k]);memcpy(h->w[D],a->last[k],sizeof a->last[k]);}
 static void put(All *a,int k,const Net *n,const Head *h){memcpy(a->net,n,sizeof *n);memcpy(a->head,h,sizeof *h);memcpy(a->bias[k],n->dense[Constant],sizeof a->bias[k]);memcpy(a->last[k],h->w[D],sizeof a->last[k]);}
+static void getNet(const All *a,int k,Net *n,Head *h){
+ get(a,k,n,h);if(!w.correct)return;
+ float g=scale(k);for(int i=0;i<Weights;i++)((float*)n)[i]=w.start.net[i]+g*a->net[i];for(int i=0;i<Tops;i++)((float*)h)[i]=w.start.head[i]+g*a->head[i];
+ memcpy(n->dense[Constant],a->bias[k],sizeof a->bias[k]);memcpy(h->w[D],a->last[k],sizeof a->last[k]);
+}
+static void putNet(All *a,int k,const Net *n,const Head *h){
+ put(a,k,n,h);if(!w.correct)return;
+ float g=1/scale(k);assert(k);for(int i=0;i<Weights;i++)a->net[i]=g*(((const float*)n)[i]-w.start.net[i]);for(int i=0;i<Tops;i++)a->head[i]=g*(((const float*)h)[i]-w.start.head[i]);
+}
 static void swapIn(int k){memcpy(live,w.own[k].live,sizeof live);memcpy(stream,w.own[k].stream,sizeof stream);memcpy(left,w.own[k].left,sizeof left);memcpy(goal,w.own[k].goal,sizeof goal);cursor=w.own[k].cursor;}
 static void swapOut(int k){memcpy(w.own[k].live,live,sizeof live);memcpy(w.own[k].stream,stream,sizeof stream);memcpy(w.own[k].left,left,sizeof left);memcpy(w.own[k].goal,goal,sizeof goal);w.own[k].cursor=cursor;}
 static void store(const char *f){char t[600];snprintf(t,sizeof t,"%s.new",f);FILE *h=fopen(t,"wb");assert(h&&fwrite(&w,sizeof w,1,h)==1);assert(!fclose(h)&&!rename(t,f));}
@@ -74,22 +88,24 @@ int main(int argc,char **argv){
  if(!strcmp(argv[1],"begin")){
   assert(argc==5);static Net n;static Head h;whole(argv[2],&n,&h);uint32_t seed=strtoul(argv[4],0,10);memcpy(w.base.net,&n,sizeof n);memcpy(w.base.head,&h,sizeof h);
   for(int k=0;k<Settings;k++){memcpy(w.base.bias[k],n.dense[Constant],sizeof w.base.bias[k]);memcpy(w.base.last[k],h.w[D],sizeof w.base.last[k]);}
+  w.start=w.base;w.correct=getenv("CORRECT")&&atoi(getenv("CORRECT"));if(w.correct){memset(w.base.net,0,sizeof w.base.net);memset(w.base.head,0,sizeof w.base.head);}
   w.follows=w.mean=w.base;w.r.state=seed*7919u+5;shuffle.state=seed^0xd7b82ae1u;donors.state=seed^0xa3cf7125u;
   for(int k=0;k<Settings;k++){for(int j=0;j<Streams;j++){stream[j].state=seed+11111111u*(k*Streams+j+1);begin(j);}swapOut(k);}
   w.shuffle=shuffle;w.donors=donors;store(argv[3]);return 0;
  }
  assert(argc==8&&!strcmp(argv[1],"train"));FILE *f=fopen(argv[2],"rb");assert(f&&fread(&w,sizeof w,1,f)==1&&fgetc(f)==EOF);fclose(f);opinion(argv[3]);
- long until=atol(argv[4]),total=atol(argv[5]);double limit=atof(argv[6]),start=now(),saved=start;float peak=getenv("PEAK")?atof(getenv("PEAK")):.001f,full=getenv("FULL")?atof(getenv("FULL")):1/3.f;assert(until<=total);
+ long until=atol(argv[4]),total=atol(argv[5]);if(w.correct)assert(!getenv("FULL"));double limit=atof(argv[6]),start=now(),saved=start;float peak=getenv("PEAK")?atof(getenv("PEAK")):.001f,full=getenv("FULL")?atof(getenv("FULL")):1/3.f;assert(until<=total);
+ int off=getenv("OPINION_OFF")!=0; // a control: everything else the same
  shuffle=w.shuffle;donors=w.donors;char name[600];snprintf(name,sizeof name,"%s/log.csv",argv[7]);FILE *log=fopen(name,"a");assert(log);
  for(;w.done<until&&now()-start<limit;){
-  int k=uniform(&w.r)<full?0:1+(int)(uniform(&w.r)*(Settings-1));learningRate=peak*(.033f+.967f*.5f*(1+cosf((float)M_PI*w.done/total)));handicap=weight[k];
-  get(&w.base,k,&s.net,&head.net);get(&w.follows,k,&s.target,&head.target);get(&w.first,k,&s.m,&head.m);get(&w.second,k,&s.v,&head.v);build(&s.net,&online);build(&s.target,&slow);
+  if(w.correct)full=0;int k=uniform(&w.r)<full?0:1+(int)(uniform(&w.r)*(Settings-1));learningRate=peak*(.033f+.967f*.5f*(1+cosf((float)M_PI*w.done/total)));handicap=off?0:weight[k];
+  getNet(&w.base,k,&s.net,&head.net);getNet(&w.follows,k,&s.target,&head.target);get(&w.first,k,&s.m,&head.m);get(&w.second,k,&s.v,&head.v);build(&s.net,&online);build(&s.target,&slow);
   swapIn(k);games=wins=0;train();swapOut(k);
-  put(&w.base,k,&s.net,&head.net);put(&w.follows,k,&s.target,&head.target);put(&w.first,k,&s.m,&head.m);put(&w.second,k,&s.v,&head.v);w.done++;
+  putNet(&w.base,k,&s.net,&head.net);putNet(&w.follows,k,&s.target,&head.target);put(&w.first,k,&s.m,&head.m);put(&w.second,k,&s.v,&head.v);w.done++;
   float e=1.f/(w.done<1000?w.done:1000);for(long i=0;i<(long)(sizeof w.mean/4);i++)((float*)&w.mean)[i]+=e*(((float*)&w.follows)[i]-((float*)&w.mean)[i]);
   fprintf(log,"%ld,%.1f,%g,%lld,%lld,%.4f\n",w.done,now()-start,weight[k],games,wins,loss);w.shuffle=shuffle;w.donors=donors;
   if(now()-saved>300){fflush(log);store(argv[2]);saved=now();}
  }
  fclose(log);store(argv[2]);static Net n;static Head h;
- for(int k=0;k<Settings;k++){get(&w.mean,k,&n,&h);snprintf(name,sizeof name,"%s/%g.bin",argv[7],weight[k]);f=fopen(name,"wb");assert(f&&fwrite(&n,sizeof n,1,f)==1&&fwrite(&h,sizeof h,1,f)==1);assert(!fclose(f));}
+ for(int k=0;k<Settings;k++){getNet(&w.mean,k,&n,&h);snprintf(name,sizeof name,"%s/%g.bin",argv[7],weight[k]);f=fopen(name,"wb");assert(f&&fwrite(&n,sizeof n,1,f)==1&&fwrite(&h,sizeof h,1,f)==1);assert(!fclose(f));}
 }

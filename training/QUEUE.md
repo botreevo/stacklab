@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 22:56. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 23:00. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **The 40% endless recipe with a longer finish:** the learning rate falling over the last half, or nearly all the way, at the same cost. Done: the falling-rate finish alone is worth 1.51 times the life (1.26 to 1.81); averaging the weights instead fails | If it passes, a second training seed before any long run changes | ~22:15 if it stops early, else ~00:30 |
+| Turbo7 | **Seed 54 of the endless network on to 200,000 updates** (100,000 gave 1.42 times the life of 50,000 over two seeds). Done: a longer finish doesn't help, 1.04 times (0.95 to 1.13) | Judged on replay seeds 141 to 150 against its own 100,000 | ~08:00 on the 25th |
 | Turbo1 | Repeating the deeper look's races at 10,000 pieces, blocks 602 and 603; the first run used a broken build | To be chosen | ~23:30 |
 | Turbo2 | The 10,000-piece record player over 4,096 fresh races, blocks 948 to 963, unread, so the next challenger can be confirmed quickly. Done: **the fast player is confirmed** at 40 µs (+0.068 ± 0.015) and 100 µs (+0.046 ± 0.011) | Its share of the confirmation, if the deeper look passes | ~02:00 on the 25th |
 | Turbo3 | **340 pieces: Tetrises against time a move, all on the same deals,** from 0.2 ms to the four-ahead look's time, where ordinary search gets the same time. Done: with time to think, the look makes 24.61 against today's 24.44 (+0.174 ± 0.039), but isn't shown to beat ordinary search given as long | Turbo2's fast player on the same deals | part ~21:15, all ~23:30 |
@@ -27,7 +27,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo11 | The same repeat on blocks 600 and 601, then reads all four. The longer training is closed: +1.0 ± 0.8 with search | Reads that race, then the longer training's three seeds together, with search | ~23:30 |
 | Turbo12 | 1,000 pieces: does looking three ahead at close calls pay more than ordinary search given the same time? By positions first. Done: seed 5 of the longer 10,000-piece training, raced and unread | A race if it does; dropped for a 10,000-piece confirmation if one is due | ~23:30 |
 | Turbo13 | **The live % for the new best perfect-ten player** (1.102% against 1.046% on the same 100,000 deals, a third piece ahead on near ties), and its speed in JavaScript | One package of player and live % if the test passes; then an hour's check on whether cheap playouts choose better, closed if they gain under 5% | ~03:00 on the 25th |
-| Turbo14 | **Is seed 54's network the new endless record?** In the 43M player's place against today's, replay seeds 131 to 140, equal time. Done: twice the training repeats, 1.57 times the life (1.34 to 1.85), 1.42 over both seeds | Seed 54 on to 200,000 updates, about 8.5 hours | ~04:00, then ~13:00 on the 25th |
+| Turbo14 | **Is seed 54's network the new endless record?** In the 43M player's place against today's, replay seeds 131 to 140, equal time. Done: twice the training repeats, 1.57 times the life (1.34 to 1.85), 1.42 over both seeds | To be given | ~04:00 on the 25th |
 | Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** four versions with a part left out, training. Done: small sizes to 105,600 updates, every size gains and the order doesn't change | Races of the versions, then what the result points to | trained ~22:10, raced ~00:00 UTC |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.

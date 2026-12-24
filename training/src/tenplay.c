@@ -18,9 +18,9 @@
    SAYS=8: CLAIMS go by exact chances from 8 pieces to come, as app-luck/ten-luck.js does, and .5 is added to the pieces to come there. With DEPTH=8 that's its player.
    BOARDS=file, with CLAIMS: twenty uint16, the rows of each of those boards, in the same order.
    TRIO=name: each game is played three times from 11 pieces to come, with exact chances from 3, 10 and 8, to name-3.csv, -10.csv and standard output. CLAIMS are of the last.
-   COUNT=20000: from 8 pieces to come after the landing, if the network gives the best one 0.2% or more (the kinder ending in), all landings are counted out when that takes so many boards or fewer.
+   COUNT=20000: from 9 pieces to come after the landing (8 with one Tetris to make), all landings are counted out when that takes so many boards or fewer, as `rate` does in app-luck/ten-luck.js.
    Then it plays perfectly, and chance is that count. CLAIMS' last column is counted for the boards after it too. Not with TRIO.
-   AGAIN=file, the same games' lines from a run without COUNT: only those not settled with 9 or more to come are played, as COUNT can't change the others. tools/tenmerge.py puts them back together.
+   AGAIN=file, the same games' lines from a run without COUNT: only those not settled with 10 or more to come are played, as COUNT can't change the others. tools/tenmerge.py puts them back together.
    DEALS=file plays given pieces, 97 bytes a game, 0-6 for IOJLSZT, from game FIRST on. The last three still come from the game's number. */
 #define ONLYVAL 1
 #include <time.h>
@@ -65,7 +65,7 @@ int main(int argc,char **argv){
  FILE*again=getenv("AGAIN")?fopen(getenv("AGAIN"),"r"):0;assert(!getenv("AGAIN")||(count&&again&&fscanf(again,"%*[^\n]")==0));
  FILE*trio[2]={0};if(getenv("TRIO"))for(int i=0;i<2;i++){char name[300];snprintf(name,300,"%s-%d.csv",getenv("TRIO"),i?10:3);trio[i]=fopen(name,"w");assert(trio[i]);fputs("game,left,made,chance,ten\n",trio[i]);}
  for(int g=first;g<first+games;g++){
-  if(again){int id,left;assert(fscanf(again,"%d,%d%*[^\n]",&id,&left)==2&&id==g);if(left>8)continue;}
+  if(again){int id,left;assert(fscanf(again,"%d,%d%*[^\n]",&id,&left)==2&&id==g);if(left>9)continue;}
   float every[RACE_H+2];for(int i=0;i<RACE_H;i++)every[i]=-1;every[RACE_H]=0;
   float trail[10]={0};unsigned char dealt[97];if(deals)assert(fread(dealt,97,1,deals)==1);
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;float said[20][3];uint16_t seen[20][20];int asked=0,sure=0;tenDepth=fullDepth;
@@ -90,7 +90,7 @@ int main(int argc,char **argv){
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
    Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;if(!m){b.finished=1;break;}
    for(int j=0;j<m;j++){u[j]=says(a+j,h-1);if(h==1)u[j]=a[j].tetrises==RACE_H/10;if(u[j]>u[best])best=j;}
-   double all=-1;if(count&&h>1&&(sure||(at<0&&12.25*u[best]/TENPAY>=.002))){all=counted(a,m,h-1,u);assert(!sure||all>=0);if(all>0){sure=1;for(int j=best=0;j<m;j++)if(u[j]>u[best])best=j;}}
+   double all=-1;if(count&&h>1&&(sure||at<0)){all=counted(a,m,h-1,u);assert(!sure||all>=0);if(all>0){sure=1;for(int j=best=0;j<m;j++)if(u[j]>u[best])best=j;}}
    if(look&&at<0&&all<0){
     float top=-1,least=u[best]*expf(-margin);int pick=best,close=0;for(int j=0;j<m;j++)close+=u[j]>=least;
     if(margin==INFINITY||(close>1&&u[best]>0))

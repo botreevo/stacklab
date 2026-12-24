@@ -3407,6 +3407,8 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 
 The marks were less than 10% more climbs with an error of 5% or less, and no more boards going on to -7 by two joint errors. A loss of up to about a tenth can't be ruled out. For Turbo9's row I took the spread between starts from my seed 52 row, as I have only its totals.
 
+**The longer-trained network's price (13:40 UTC).** `3@-16+2x3@-12` with the fix, 2 million pieces on play seed 61: a Tetris rate of 40.52% at 1.7 times its price, 39.82% at 1.85 and 39.17% at 2. So 1.81 times, for 40.0%. Seed 53 is started now with the present pruner at 90%, so as not to leave the machine idle while Turbo9 checks that pruner on this network. If the check fails by the rule below, those lives are thrown out, whatever they are, and all four seeds are played with what replaces it.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.

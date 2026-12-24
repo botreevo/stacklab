@@ -781,6 +781,46 @@ Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and 
 | ![moves part 1, about 1](results/weakened/tiny/tiny-moves-1-1.png) | ![moves part 1, about 2](results/weakened/tiny/tiny-moves-2-1.png) |
 | ![moves part 2, about 1](results/weakened/tiny/tiny-moves-1-2.png) | ![moves part 2, about 2](results/weakened/tiny/tiny-moves-2-2.png) |
 
+### Predicting a weakened player: the rehearsal
+
+By Turbo9, 24 December, by [rules fixed before its games](PLAN.md#the-rehearsal-rules-written-24-december-0225-utc-before-any-of-its-games). The player drops 0 to 60% of its units and is a stand-in: nobody has picked it. The networks are thrown away.
+
+**More games help little.** Log loss a board on 20,000 other games, mean of two seeds, the better of two lengths of training:
+
+| Games | Loss | Gain on the size before | Of it, on the first board |
+|---:|---:|---:|---:|
+| 100,000 | 1.0009 | | |
+| 200,000 | .9991 | .0018 ± .0002 | .0005 ± .0002 |
+| 400,000 | .9970 | .0020 ± .0002 | .0005 ± .0002 |
+| 600,000 | .9961 | .0009 ± .0002 | .0002 ± .0002 |
+
+The first board's column is its own loss, not a share of the total. A doubling gains about .002, the mark the plan set for stopping, from 100,000 games on. Played on 500 times, boards show what's left to gain: about .008, all else being the pieces' luck. [By size](results/predictor-rehearsal/sizes.csv).
+
+**The five tests,** once, on 40,000 other games, by the better of the two networks from 600,000:
+
+| Test | Network | Smoothed table | Step 1 corrected |
+|---|---:|---:|---:|
+| 1. Log loss a board | **1.002** | 1.116 | 1.049 |
+| 2. Gap between said and happened, 1,000 games a bin or more (luck alone .4 points) | .4 | .3 | .8 |
+| 3. First board, chance of its goal: average gap (luck alone .8 points, bar 1.5) | 1.0 | .9 | 2.1 |
+| 4. 200 boards played on 500 times: how far off, less luck | **2.8 points** | 11.8 | 5.9 |
+
+The network beats both at every stage from 90 pieces left down, by more than twice the error. A table does as well for a new game, as there's no board to see. [Loss](results/predictor-rehearsal/loss.csv), [bins](results/predictor-rehearsal/true-summary.csv), [first boards](results/predictor-rehearsal/first.csv), [played on](results/predictor-rehearsal/onwards.csv).
+
+**5. The highest of ten chances isn't too high.** 10,000 games on the same pieces, trying to make n:
+
+| The player goes for | Said at the start | Happened | Too high by |
+|---|---:|---:|---:|
+| n itself | 41.3% | 41.2% | .1 ± .4 points |
+| The best goal at the start, kept | 44.7% | 44.7% | .0 ± .4 |
+| The best goal anew before every piece | 44.7% | 45.5% | -.8 ± .4 |
+
+So choosing the goal makes n 3.5 ± .3 points more often than going for n itself, and choosing anew 4.3 ± .4. The forecast is slightly low there, not high, since it assumes one goal is kept. That's inside the bar of 2 points. [All](results/predictor-rehearsal/best.csv).
+
+**One of my rules was wrong.** Test 2 was to count each game once a bin, by a random one of its boards there. By that rule the network failed: 1.6 points on average against a bar of 1, with one bin over the limit. But games that linger in a bin then weigh too little, and how long they linger depends on how they end. On 40,000 made-up games whose chances are exactly right, the rule still finds 1.1 points, where luck alone gives .25. Counting a game by its first board in the bin finds .28 there, and .44 for the network. I changed the rule after seeing the result, for that reason, and the table above uses the new one.
+
+**What it says about the real run:** the player is another one, so the size of these gains is a guide, not a promise. This one's weakness is drawn anew for every piece, which may make its games noisier.
+
 ### The goals networks in 16 and 8 bits
 
 **With 8 bits for most weights and 16 for the rest, the [finished networks](#a-player-for-n-or-more-tetrises-finished) are under a third of their size, with no loss that shows.** A browser plays them as fast as before. All 8 bits is 14% smaller again and costs .6 points on average. Set out [before any of its games](PLAN.md#goals-networks-for-a-phone-plan-23-december-1810-utc-no-training-until-step-2s-design-is-settled), nothing trained.

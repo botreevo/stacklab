@@ -13,13 +13,14 @@ for k, v in groups.items():
     for i in np.unique(v): q = v == i; rows.append([names[k](i), int(q.sum()), *[float(x) for x in (*g.mean(L['network'], q), *g.mean(L['table'] - L['network'], q), *g.mean(L['step 1 corrected'] - L['network'], q))]])
 write('loss.csv', 'which,boards,network,error,table loses more by,error,step 1 corrected loses more by,error', rows)
 for r in rows: print('loss', *[f'{v:.4f}' if isinstance(v, float) else v for v in r], sep='\t')
-# do its chances come true: n or more, for every n the cells allow, in ten bins of what was said. A game counts once a bin
+# do its chances come true: n or more, for every n the cells allow, in ten bins of what was said. A game counts once a bin, by its first board there.
+# Not by a random one: games that linger in a bin would weigh too little, and how long they linger depends on how they end. That finds gaps in chances that are exactly right
 rows = []; c = cap(z); m = more(z); summary = {}
 for name, p in P.items():
     a = orMore(p)
     for k, v in groups.items():
         for i in np.unique(v):
-            idx = rng.permutation(np.flatnonzero(v == i)); gaps, var, w = [], [], []
+            idx = np.sort(rng.permutation(np.flatnonzero(v == i))); gaps, var, w = [], [], []
             for t in range(1, 11):
                 j = idx[c[idx] >= t]; b = np.minimum((a[j, t] * 10).astype(int), 9); _, u = np.unique(b.astype(np.int64) << 32 | z['game'][j], return_index=True); j, b = j[u], b[u]; q, y = a[j, t], m[j] >= t
                 for h in np.unique(b):

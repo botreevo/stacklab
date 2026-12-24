@@ -28,7 +28,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | 10,000 pieces: longer training of the record dial on the new price draw, 46,800 more updates, seed 5 | To be chosen once both seeds are read | ~21:00 |
 | Turbo13 | Perfect tens: a third piece ahead at near ties, on the same 100,000 deals as today's player. Done: the rest of the chance is lost all along the game, and more search wins back about 5% of all tens (5.4 ± 1.4, estimated) | If it wins, its live % and a new package; then on paper, whether playing choices out could win more | ~21:15 |
 | Turbo14 | **The 40% endless player trained twice as long, from a second start.** Done: 100,000 updates make 13.0M Tetrises a life (11.5 to 14.7M) at a 40.1% rate with today's search, against 10.4M at 50,000 | If it repeats, saved networks from the middle of training compared, to see whether 200,000 is worth it | about 21:00 on the 24th |
-| Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** four versions with a part left out, training. Done: small sizes to 105,600 updates, every size gains and the order doesn't change | Races of the versions, then what the result points to | trained ~20:30, raced ~22:30 |
+| Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** four versions with a part left out, training. Done: small sizes to 105,600 updates, every size gains and the order doesn't change | Races of the versions, then what the result points to | trained ~22:10, raced ~00:00 UTC |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

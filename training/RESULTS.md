@@ -7717,6 +7717,17 @@ At −5 the AI still gets 10% I pieces. At −10 it's 9%, with 23% repeats and r
 
 [Every level](results/tetris-luck/levels.csv), with what was dealt.
 
+**One move takes about a millisecond,** so an AI player at a piece every 3 seconds needs about 0.03% of a server core. The record network with the app's search, in our C code, one core at 2.1 GHz, ms a move over 3,000 moves:
+
+| | Choosing the move | And dealing it a piece with luck (level −3) |
+|---|---:|---:|
+| Server core, AVX-512 | 0.67 | 1.85 |
+| Server core, AVX2 | 0.94 | 2.3 |
+| WebAssembly with SIMD | 1.25 | 3.9 |
+| WebAssembly without | 3.4 | 10.8 |
+
+All four play the same games. The WebAssembly ran in Node, which has Chrome's engine, not in a page or on a phone. The app's notes give about 160 ms a move for its older network with this search, so the gain needs [`src/spatial.h`](src/spatial.h)'s way of valuing boards by what changed, not only new weights. ([Times](results/tetris-luck/move-times.csv).)
+
 [Lives](results/tetris-luck/lives.csv), [games](results/tetris-luck/games.csv.gz), forecasts on [its own play](results/tetris-luck/forecast-A.csv.gz), after [40 careless pieces](results/tetris-luck/forecast-B.csv.gz) and [near death](results/tetris-luck/forecast-C.csv.gz). [`src/tetrisluck.c`](src/tetrisluck.c). People weren't tested.
 
 ### Does the app's race work when it's counted in Tetrises? Yes, except between players who never make one

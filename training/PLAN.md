@@ -2951,6 +2951,18 @@ The best of each column, luck out, goes on. These races choose and prove nothing
 
 Beside every score: Tetris rate, topping out, and dying with over 340 pieces left. Times are the average over all scored races. No reserved block is used. **My guess:** +0.1 to +0.2 at the old time, and little more after that, because most deaths early on [can't be seen coming](RESULTS.md#fewer-early-deaths-at-1000-pieces).
 
+## The new pruner in 1,000-piece races (fixed 24 December, 08:55 UTC, before any of its races)
+
+[Turbo9's pruner](RESULTS.md#the-new-pruner-at-1000-pieces) gains the 1,000-piece record player 0.122 ± 0.022 Tetrises a race by playouts, at equal boards valued. At 340 a race gave about 70% of what playouts said, so 0.08 to 0.12 is expected here. Asked by the coordinator: does a race show it?
+
+- **Players:** the record player as it is (`LATER_WORTH=44`, price .0004, `PRUNE=99,.8`), and the same with `tetris-only-1-by-losses-1-medium.net` and `PRUNE=99,.7018`. Both `SWIFT=2`.
+- **Time first:** 64 races of blocks 60–63 each, taken in turns with nothing else running, scores not looked at. If the new one takes over 2% more time a move, its price is raised by timing alone until it doesn't, before any race.
+- **Races:** 28,672 a player on **blocks 400–511, which nothing has used**, the same pieces for both, luck out by taught seed 1. Read once, at the end. Earlier comparisons here spread by 3.9 to 5.5 Tetrises a race. At 5, the error is 0.030 and a gain of 0.09 is three of them.
+- **Marks:** a lead of three errors or more is **a gain shown.** From two to three it's **worth a confirmation,** not shown. Below two, today's pruner stays. A true gain of 0.09 would reach three errors only about half the time, and two about five times in six.
+- **A new record needs reserved blocks,** which wait for the coordinator's yes. If the time curve above also passes its mark, it's one confirmation of pruner and time together, planned then.
+
+Beside the score: Tetris rate, topping out, dying with over 340 pieces left, and time a move.
+
 ## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:15 UTC, before any life at a new setting)
 
 Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life at 40%. The best player so far, `models/tetris-s24-36-24-96-steady40-54.bin` with the best 3 above log risk -14.6, makes [about 12 million](RESULTS.md#more-boards-searched-for-the-one-stage-40-player). Everything here is on the 16-bit build (`SWIFT=2`).

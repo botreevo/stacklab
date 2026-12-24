@@ -4,6 +4,7 @@
    the pruner is losing on it now, 1 + SECOND x (value lost by its best-scored landing / 100), at most 1 + 10 x SECOND.
    WITHIN=share in the environment: the value lost by the best of those kept at that share of the odds instead, which is what a search loses.
      prunetrain judge NET RECORDS > CSV    block,holes (0, 1 or 2 for more),mass,pieces,replies kept,best lost,value lost, as sums. A block is a tenth of a file: 10 in all
+   UNIT in the environment is what a unit of the records' values is in points, 1 for prunedata's. KINDS=1: judge sorts boards by the records' pieces left, 0 to 2, in place of holes.
    Build: gcc -O3 -march=native -mprefer-vector-width=512 -ffast-math -fopenmp and the -D flags of prunescreen.
    Soft cross-entropy against softmax(-regret / T) over each piece's landings, T=40 in the environment. The rate falls in a straight line to 3%. OUT is an average that follows. */
 #include "board.h"
@@ -39,15 +40,15 @@ static void back(const Pruner *n,Pass *t,const float *dz,Pruner *g){
  for(int x=0;x<10;x++)up(18*PH,PH,t->byCol[x][0],n->cols[0],g->cols[0],dj+18*PR+x*PH,db[x][0]);
  for(int y=0;y<18;y++)for(int x=0;x<10;x++){float v[PH];for(int f=0;f<PH;f++)v[f]=t->a[y][x][f]>0?da[y][x][f]+db[x][y][f]:0;for(int k=0;k<12;k++)if(t->w[y][x]>>(11-k)&1)SIMD for(int f=0;f<PH;f++)g->conv[k][f]+=v[f];SIMD for(int f=0;f<PH;f++)g->conv[12][f]+=v[f];}
 }
-static float temperature=40,second,within;
+static float temperature=40,second,within,unit=1;
 static double slope(const Rec *d,const float *z,float *dz){ // the loss, and its slope by score
  double loss=0;memset(dz,0,LANDINGS*sizeof *dz);
  for(int p=0;p<7;p++){int a=first[p],b=first[p+1],best=-1;float top=-INFINITY,sp=0,sq=0,P[80],Q[80];
   for(int i=a;i<b;i++)if(d->g[i]>=0&&z[i]>top)top=z[i],best=i;if(best<0)continue;
-  for(int i=a;i<b;i++){int ok=d->g[i]>=0;P[i-a]=ok?expf(z[i]-top):0;Q[i-a]=ok?expf(-(float)d->g[i]/temperature):0;sp+=P[i-a];sq+=Q[i-a];}
-  float lost=d->g[best];
+  for(int i=a;i<b;i++){int ok=d->g[i]>=0;P[i-a]=ok?expf(z[i]-top):0;Q[i-a]=ok?expf(-(float)d->g[i]*unit/temperature):0;sp+=P[i-a];sq+=Q[i-a];}
+  float lost=d->g[best]*unit;
   if(within){ // the least lost among the best-scored that hold this share of the odds
-   float got=0;char used[80]={0};for(;got<within*sp;){int m=-1;for(int i=a;i<b;i++)if(d->g[i]>=0&&!used[i-a]&&(m<0||z[i]>z[m]))m=i;if(m<0)break;used[m-a]=1;got+=P[m-a];lost=fminf(lost,d->g[m]);}}
+   float got=0;char used[80]={0};for(;got<within*sp;){int m=-1;for(int i=a;i<b;i++)if(d->g[i]>=0&&!used[i-a]&&(m<0||z[i]>z[m]))m=i;if(m<0)break;used[m-a]=1;got+=P[m-a];lost=fminf(lost,d->g[m]*unit);}}
   float w=1+second*fminf(lost/100,10);
   for(int i=a;i<b;i++)if(d->g[i]>=0){float x=P[i-a]/sp,y=Q[i-a]/sq;dz[i]=w*(x-y)/7;if(y>0)loss-=y*log(fmaxf(x,1e-30f))/7;}
  }
@@ -60,17 +61,18 @@ static void store(const char *f,const Pruner *n){int size[3]={PH,PR,PD};FILE *h=
 #include <fcntl.h>
 #include <unistd.h>
 int main(int c,char **v){
+ if(getenv("UNIT"))unit=atof(getenv("UNIT"));
  if(c==4&&!strcmp(v[1],"check")){load(v[2],&net);FILE *f=fopen(v[3],"rb");Rec d;static Pass t;if(!f||fread(&d,sizeof d,1,f)!=1)return 1; // the scores of the first record, and the slope against small steps
   run(&net,&d,&t);for(int i=0;i<LANDINGS;i++)printf("%.5f\n",t.z[i]);static Pruner g;float dz[LANDINGS];slope(&d,t.z,dz);back(&net,&t,dz,&g);
   for(int k=0;k<12;k++){long i=(k*7919L*31+k%3*50)%Params;if(k<4)i=k*37;float keep=((float*)&net)[i],e=2e-3f;double l[2];for(int s=0;s<2;s++){((float*)&net)[i]=keep+(s?e:-e);run(&net,&d,&t);float x[LANDINGS];l[s]=slope(&d,t.z,x);}((float*)&net)[i]=keep;fprintf(stderr,"weight %ld: %.6f by steps, %.6f here\n",i,(l[1]-l[0])/(2*e),((float*)&g)[i]);}
   return 0;}
  if(c==4&&!strcmp(v[1],"judge")){
-  initTables();if(!prunerLoad(v[2]))return 1;int f=open(v[3],O_RDONLY);struct stat st;if(f<0||fstat(f,&st))return 1;long n=st.st_size/sizeof(Rec);const Rec *d=mmap(0,st.st_size,PROT_READ,MAP_SHARED,f,0);if(d==MAP_FAILED)return 1;
+  initTables();if(!prunerLoad(v[2]))return 1;int kinds=getenv("KINDS")!=0;int f=open(v[3],O_RDONLY);struct stat st;if(f<0||fstat(f,&st))return 1;long n=st.st_size/sizeof(Rec);const Rec *d=mmap(0,st.st_size,PROT_READ,MAP_SHARED,f,0);if(d==MAP_FAILED)return 1;
   enum {M=41};static double sum[10][3][M][4]; // masses .5 to .9999, even steps in the logarithm of what's left out
 #pragma omp parallel for reduction(+:sum) schedule(static)
   for(long i=0;i<n;i++){
-   uint32_t col[10]={0};for(int j=0;j<10;j++)for(int y=0;y<20;y++)col[j]|=(uint32_t)(d[i].rows[y]>>(9-j)&1)<<(19-y);float z[LANDINGS];prunerPass(col,d[i].rows,d[i].lines,z);int h=covered(d+i);h=h>2?2:h;
-   for(int p=0;p<7;p++){float y[80],e[80];int k=0,o[80];for(int q=first[p];q<first[p+1];q++)if(d[i].g[q]>=0)y[k]=z[q],e[k++]=d[i].g[q];if(!k)continue;
+   uint32_t col[10]={0};for(int j=0;j<10;j++)for(int y=0;y<20;y++)col[j]|=(uint32_t)(d[i].rows[y]>>(9-j)&1)<<(19-y);float z[LANDINGS];prunerPass(col,d[i].rows,d[i].lines,z);int h=kinds?d[i].left:covered(d+i);h=h>2?2:h;
+   for(int p=0;p<7;p++){float y[80],e[80];int k=0,o[80];for(int q=first[p];q<first[p+1];q++)if(d[i].g[q]>=0)y[k]=z[q],e[k++]=d[i].g[q]*unit;if(!k)continue;
     prunerKeep(y,k,k,2,o);float top=y[o[0]],all=0,got=0,x=INFINITY;for(int j=0;j<k;j++)all+=expf(y[j]-top);int kept=0;
     for(int m=0;m<M;m++){float mass=1-.5f*powf(.8f,m);while(kept<k&&(!kept||got<mass*all)){got+=expf(y[o[kept]]-top);x=fminf(x,e[o[kept]]);kept++;}double *t=sum[i*10/n][h][m];t[0]++;t[1]+=kept;t[2]+=x>0;t[3]+=x;}}
   }

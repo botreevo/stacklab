@@ -2364,6 +2364,8 @@ How large a handicap makes the player that aims to win and the same network aimi
 
 ## A few playouts during play, at the closest calls (fixed 24 December, 08:11 UTC, before any network or player for it is built)
 
+**Done:** [no better than more search at the same time](RESULTS.md#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search), +0.1 ± 0.1 points against the 1.0 asked for, so no race.
+
 [About 5 points of win share a game](RESULTS.md#how-much-more-there-is-in-playing-to-win) are in close calls, and [a network couldn't learn them](RESULTS.md#can-the-win-network-learn-from-its-close-calls-not-at-this-size). Can the player play the closest ones out as it goes, and is that a better use of the time than searching more? 130 lines, played to win. Requested by the coordinator. Turbo6.
 
 1. **Where to look.** A cheap rule guesses, from what the player knows after its search, how far playouts are likely to move the gap between two landings. It's fitted on the 383,739 labelled positions of deals 4070000000 on, 12 playouts a landing. It's judged on the 360 deals of the room test, which it never saw: the share of the 4.6 points in the moves it picks, at 2, 5, 10, 20 and 40 a game.

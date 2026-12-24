@@ -1463,9 +1463,31 @@ The check: on 240 new deals, today's player that aims to win plays its games aga
 - **It did learn something, but that didn't reach its play.** On 300 deals it hadn't seen, its error on the gaps between landings fell by 0.018 ± 0.008, from 0.558 (points squared), and choosing one piece ahead it gained 0.42 ± 0.13 points a deal on the sampled moves. It was the best of four on those deals, so both flatter it. The player in the check looks up to three ahead, which may already find what the network learned. That wasn't tested.
 - **Four times the labels helped little:** the error was 0.542 after 80,291 positions and 0.539 after 313,591.
 - **Seeing the lines left, alone,** gave +0.2 ± 0.3 and +0.3 ± 0.3 on 120 development deals for two seeds. That's no clear gain either way.
-- **So 52.5% stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. What's left to try is spending the time in play: a few playouts at the closest calls, or a larger network. Neither is planned.
+- **So 52.5% stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. [A few playouts during play](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) do no better than more search. A larger network hasn't been tried.
 - **Limits:** today's network plays on after each landing, which leans a little to today's player. A difference of a few tenths either way can't be seen here.
 - [Every changed landing](results/win/close-calls-gate.csv.gz), read by [`tools/wingate.py`](tools/wingate.py); [`src/winfit.c`](src/winfit.c) makes the labels, the fit and the check.
+
+### A few playouts during play, at the closest calls: no better than more search
+
+**No gain at equal time: +0.1 ± 0.1 points of win share a game, so there was no race.** Playing the closest calls out as the game goes does help, but the same time spent on looking further ahead helps as much. [The plan](PLAN.md#a-few-playouts-during-play-at-the-closest-calls-fixed-24-december-0811-utc-before-any-network-or-player-for-it-is-built) was fixed first, and asked for at least 1.0 before a race.
+
+The check: 480 new deals of 130 lines. Today's player that aims to win plays its games against the best 340 player. Wherever a new one would land elsewhere, both landings are played on 128 times on the same pieces, unrelated to the playouts that chose.
+
+| | time a move, today's = 1 | landings changed a game | gain after 10 pieces | **gain after 30 pieces** |
+|---|---:|---:|---:|---:|
+| playouts, 3 pieces long, at 13 landings a game | 1.61 | 1.2 | +0.65 ± 0.08 | **+0.74 ± 0.11** |
+| more search, price .0007 | 1.82 | 4.9 | +0.79 ± 0.08 | **+0.85 ± 0.11** |
+| longer search, then playouts, 5 pieces long, at 12 landings | 3.41 | 8.2 | +1.84 ± 0.12 | **+2.01 ± 0.16** |
+| more search, price .00022 | 3.48 | 8.5 | +1.81 ± 0.11 | **+1.94 ± 0.15** |
+| more search, price .0001 | 6.46 | 10.3 | +2.12 ± 0.13 | **+2.25 ± 0.17** |
+
+- **Playouts less search, as the plan pairs them:** −0.11 ± 0.13 and +0.07 ± 0.14 after 30 pieces. The searching players got a little more time. Evened out by a line through their gains, it's +0.07 ± 0.12 and +0.10 ± 0.14.
+- **Where to look is the hard part.** A rule guesses from the search's own values which calls playouts would change. On the 360 deals of the [room test](#how-much-more-there-is-in-playing-to-win), its 2 likeliest moves a game hold 0.1 of the 4.6 points, 5 hold 0.4, 10 hold 0.8, 20 hold 1.0 and 40 hold 1.4. Half the room is in about two landings a game, but which two shows only after playing many out.
+- **How many:** at least 16 a landing. With 4, on development deals, players lost points: one playout in many loses the game, and 4 seldom show it. Here it's about 550 a game over 13 landings, for 60% more time.
+- **More search finds much of the room,** about 2 of the 4.6 to 5.0 points at 3.5 times the time. From 3.5 to 6.5 times it adds only 0.31 ± 0.07 more. **That isn't a better player at equal time:** the rival had no extra time here. Whether aiming to win still gains more when both sides get it wasn't tested.
+- **Would it carry over to 340 pieces? Probably not.** There, [playing close calls out](#playing-close-calls-out-while-it-plays) with 64 playouts a landing gained 0.12 ± 0.05 Tetrises a race for over 100 times the time, and 256 gained 0.23 ± 0.06. Three times the search buys about 0.12 too. A few playouts would have to beat that, with the same trouble finding the right calls. That's an argument from those figures, not a test.
+- **Limits:** the gain is of changing one landing and then playing as now, added up over the game. The same network judges the playouts that choose and the ones that score, though the scoring ones go on 20 pieces longer or more. The rule, lengths and prices were picked from about 20 settings on 100 development deals, so a better one may exist.
+- [Every changed landing](results/win/playouts-in-play-gate.csv.gz), read by [`tools/winplay.py`](tools/winplay.py). [`src/winplay.c`](src/winplay.c) plays them, and [`tools/pickfit.py`](tools/pickfit.py) fits the rule.
 
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 

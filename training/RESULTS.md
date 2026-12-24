@@ -3286,7 +3286,7 @@ The test [above](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-s
 | *a perfect learner* | *0.361 ± 0.042* | | |
 
 - **The new weights did learn.** Those that began at 0 all moved, and with the faster rate the added weights grew by about 1.7 to 1.9 times. What they learned didn't lead to better choices.
-- **How much could be hidden:** a lead of 0.03, the least worth pricing, is over 5 standard errors from all four.
+- **How much could be hidden:** a lead of 0.03, the least worth pricing, is about 5 standard errors or more above all four.
 - **What it doesn't show:** the readings were added to a trained network. One trained with them from the beginning might use them better. The third reading, larger patterns, was dropped unrun, as planned if neither of these helped.
 - **So far,** more weights and other readings add nothing, and twice the labels adds 0.014. What's left untried here is labels only on boards with holes. More labels of every kind have barely helped there: from an eighth of them to all, the gain on those boards went from 0.005 to 0.008 ± 0.006, of a possible 0.101.
 

@@ -3040,6 +3040,17 @@ Four are trained for 12,000 updates each: that mix; late boards 30%; a rate of 0
 
 **Changed at 06:53 UTC, with the trainings a third done and no network chosen:** early copies played 10,000 games with the table and made a quarter fewer than the old network, so what was meant to stay put was moving. The trainer now also prints the *regret*, on 1,500 set-aside choices from earlier in the game: how much less the old network thinks of the landing the new one picks. It was 0.003 a move, in the logarithm of the chance, about what those games lost. A tenth of that would be fine. The 30% and the weight-10 trainings were stopped. In their place are two that teach the earlier boards only near the best landing (`NEAR=1`), where a small error changes a choice: one half late boards at a rate of 0.001, one 30% at 0.0005. The pass marks stay.
 
+**Done, 09:50 UTC, not passed:** [0.49% on its own, 0.51% with the last Tetris solved exactly](RESULTS.md#one-network-that-knows-the-ending). The first four fell short on the late boards, so more were trained from the best of them, with more weight there, and then two recovery stages with less. By the coordinator's decision at 08:43 the pick went by play with the last 8 pieces exact, since the app always solves those, and those two were the last trainings. A loss that compared four landings at a time ran away and was dropped.
+
+## The chance of a perfect ten for a player that searches (fixed 09:47 UTC, before any game was played for it)
+
+Andrew's decision: the chance shown should be the one of our best play, by fitting the prediction to the searching player's results. It's read only: it never chooses a landing and never trains a player. The dealer's odds stay as they are.
+
+- **The player:** `ten-ending-1.bin` with the 1.5 ms search of [goals with search](RESULTS.md#goals-with-search), exact from 8 pieces to come with one Tetris to make, the game's own ending, luck 0.
+- **Games:** 200,000 to fit, from seed 36,000,000. 100,000 to test, from 37,000,000. One board in five of each game. The label is the exact chance once ten is within the solver's reach, and 0 if it was lost before.
+- **What's fitted,** as a multiple of the network's own chance: a curve in pieces to come and in that chance, as now. Then the same with 64 more weights, from the network's last hidden layer to a second output. The penalties are chosen on halves of the fitting games. The weights are kept only if they beat the curve alone there.
+- **It passes if** on the test games shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.

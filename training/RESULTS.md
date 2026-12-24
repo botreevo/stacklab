@@ -327,6 +327,25 @@ These games were used for nothing else. The players had the same deals, starting
 
 [Every live game](results/ten.csv.gz), [where the others were lost](results/ten-lost.csv), [the networks](models/hundred). `make test-ten` makes the table (about 7 minutes on 4 cores) and checks it against play. The code is [`src/ten.h`](src/ten.h) and [`src/tenplay.c`](src/tenplay.c).
 
+### One network that knows the ending
+
+**Taught the last ten pieces as well, the perfect-ten network makes 0.49% on its own, up from 0.36%. With the last Tetris solved exactly, which takes no table, it makes 0.51%, no better than the old network's 0.52%.** Its gain there is that its draws and its chance make sense with 9 and 10 to come, where the old one was blind.
+
+| Luck 0, the game's own ending, 400,000 fresh games | Old network | New network | New less old, same games |
+|---|---:|---:|---:|
+| On its own, exact only in the last three pieces | 0.361 ± 0.007% | 0.486 ± 0.008% | +0.125 ± 0.010 |
+| **Exact from 8 to come, solved on the spot** | 0.524 ± 0.006% | **0.508 ± 0.006%** | -0.016 ± 0.009 |
+| Exact from 10 to come, by the table | 0.533 ± 0.006% | 0.508 ± 0.006% | -0.025 ± 0.009 |
+
+- **It didn't pass the mark set for it,** 0.52% on its own and nothing lost with the table. It went to the app all the same, because the app always has the solver.
+- **The two pull against each other.** The network has 51,898 weights, and the more closely it learns the ending the more it moves elsewhere. Pushed hardest it fits held-out late boards with half the error of a separate small network, and makes 0.44 to 0.46% on its own. The one kept had a last stage with the late boards counting for less.
+- **Solving beats storing.** With one Tetris to make, no row can clear before the last I. So some column stays empty and every gap beside it must be a multiple of four cells. That drops nearly every hopeless board without a search. A board with 8 to come takes 20 ms in plain JavaScript ([`tensolve.js`](tools/tensolve.js)), and matches the table on about 900 boards.
+- **The table could be small, but isn't needed.** 240 MB is its working form. Live boards only, sorted, with a byte a chance, it's [about 12 MB](results/tens/table-sizes.csv) to download for 5 to 10 to come, and 55 KB for the layer with 9 to come. With this network that layer adds nothing.
+- **Mirror images can't halve it.** S, Z and I don't turn in mirror-image ways. With 9 to come, 45% of boards differ from their mirror image by more than 4%.
+- **Levels:** 1.3, 2.0, 4.2, 6.2, 14, 24, 39, 62, 72 and 90% for luck 1 to 10, as before within the errors.
+
+[Every network played](results/tens/one-network.csv), [levels](results/tens/levels-one.csv), [the plan](PLAN.md#one-network-for-perfect-tens-to-the-last-piece-fixed-24-december-0639-utc-before-any-network-was-played). The network is [`ten-ending-1.bin`](models/hundred/ten-ending-1.bin), from [`src/endfit.c`](src/endfit.c) in three stages with `NEAR=1`: `TRAIN_RATE=.001` for 12,000 updates, then `SHARE=.7 TRAIN_RATE=.002` for 16,000, then `SHARE=.3 WEIGHT=.8 TRAIN_RATE=.001` for 16,000, each from the one before.
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.

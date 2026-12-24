@@ -3434,6 +3434,8 @@ The marks were less than 10% more climbs with an error of 5% or less, and no mor
 
 **Two rules disagree on whether the pruner carries over (13:50 UTC, seed 53 running and unread).** By the rule below, which judges the 90% in use, it does: 98.1 ± 0.7% of the gain kept under -14 against 99.3 ± 0.1%, 1.7 joint errors less, and as much or more in the other two places. By [Turbo9's](#can-a-pruner-make-the-endless-players-search-cheap-fixed-24-december-1111-utc-before-any-labels-or-training), fixed at 13:30, which asks at every share, it fails at 95%, by 2.2. The rule below was the one fixed for these lives, so I proposed that the present pruner stands for seeds 53 to 56. **The coordinator agreed at 13:49,** still with no life read: any loss makes the figure too low, not too high. Turbo9 plays 55 and 56.
 
+**Done (14:15 UTC):** [42.9M Tetrises a life (34.7–52.9M) at 39.9% and 102 µs a move](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) on seeds 53 to 56, so 25 million is reached by the rule above. `steady40-54` on fresh seeds and the 56 µs setting weren't played.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.

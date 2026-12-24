@@ -2694,6 +2694,51 @@ The third row crosses from one dial to the other, which was trained for other pr
 
 Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](results/dial/larger-high-lives-search-direct.csv), [times](results/dial/larger-high-lives-search-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
 
+#### 43 million Tetrises a life at a 40% rate, for about 100 µs a move
+
+**The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play.
+
+| Seed | Tetrises a life | Tetris rate | Deaths at the last stage |
+|---:|---:|---:|---:|
+| 53 | 37.9M (25.4–56.8M) | 39.84% | 42 |
+| 54 | 57.1M (35.9–91.0M) | 40.00% | 28 |
+| 55 | 49.9M (32.7–76.3M) | 39.94% | 32 |
+| 56 | 33.9M (22.6–50.9M) | 39.88% | 47 |
+| **All four** | **42.9M (34.7–52.9M)** | **39.9%** | **149** |
+
+- **The player:** `models/tetris-s24-36-24-96-steady40-61-long.bin` at 1.81 times its price of 3869700486.4553766. Best 3 landings, one ahead on every board and two ahead where the log risk is above -12. The pruner keeps 90% of its odds, and above -10 every reply is valued.
+- **Time:** 101.9 µs on one core with the rest idle, `SWIFT=2`, from 98.8 to 107.3 over five blocks. Without the pruner it's 475 ([data](results/tetris-steady40-61-long-times.csv)).
+- **What it gains:** 3.3 times (2.6–4.2) its own 13.0M at the usual player's search, and 1.64 times (1.20–2.26) `steady40-54` at this search without a pruner. Both are across different seeds.
+- **Two rules disagreed on whether the pruner carries over.** It was made for `steady40-54`. Mine, fixed first and for these lives, judged the 90% share in use, and it passed by 1.7 joint errors against a mark of two. Turbo9's asked at every share, and it failed at 95%, by 2.2. The present pruner was kept before anyone read a life. Any loss from it makes the figure too low.
+- **One seed is thin.** Seed 54 has 28 deaths at the last stage, under the 30 I'd set for trusting an estimate by itself. The four agree within their errors.
+- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6.
+
+[My two seeds](results/tetris-steady40-61-long-lives.csv), [Turbo9's two](results/endless-pruner/lives-longer-55-56.csv), [the price](results/tetris-steady40-61-long-price.csv). One training seed.
+
+##### How far search takes `steady40-54`
+
+**More search keeps paying, but slowly: without a pruner, each doubling of the time past 58 µs a move makes about 1.14 times the Tetrises a life.** That's just under the 1.15 I'd fixed as level, and the range is 1.03 to 1.26, so it's at the edge of the mark and not clearly either side. Looking two ahead on the riskiest boards is the cheapest gain by far.
+
+| Search (best 3 unless said) | µs a move | with the pruner | Tetrises a life, seeds 51 and 52 | Tetris rate |
+|---|---:|---:|---:|---:|
+| above -10 | 29 | | 6.7M (5.9–7.6M) | 39.9% |
+| above -14.6, the usual | 44 | 30 | 10.0M (8.8–11.4M) | 40.1% |
+| and two ahead above -10 | 49 | | 16.1M (13.1–19.7M) | 40.1% |
+| **and two ahead above -12** | **58** | **34** | **17.6M (14.7–21.1M)** | **40.2%** |
+| best 6 above -14.6 | 64 | | 12.4M (11.0–14.1M) | 40.2% |
+| above -15 | 71 | | 14.3M (12.6–16.1M) | 40.3% |
+| above -14.6, two ahead above -14 | 177 | 56 | 21.7M (17.6–26.7M) | 40.0% |
+| every board, two ahead above -12, 1.85 times the price | 466 | 100 | 26.1M (20.6–33.1M) | 39.9% |
+| every board, 1.85 times the price | 484 | | 19.6M (15.9–24.3M), seed 51 only | 40.0% |
+
+- **Lives are without the pruner.** With it, the same players get into danger 1.03 ± 0.03 times as often ([counts](results/tetris-steady40-climb.csv)), so lives should be the same to about a tenth. If they are, going from 34 to 100 µs makes 1.5 times the life, about 1.3 for each doubling.
+- **The top settings were high on the first seed:** 32.0M then 21.8M for the strongest, and 20.0M then 15.8M for two ahead above -12.
+- **Two more were played on seed 51 only,** as something as quick beat them: two ahead above -13 (19.7M) and above -15 with two ahead above -12 (18.5M).
+- **Times** are on one core with the rest idle, 500,000 pieces, `SWIFT=2` ([data](results/tetris-steady40-far-times.csv)). The times in the lives' own file were taken with every core busy and are not to be compared: one setting read 816 and then 563 µs.
+- **A mistake on the way:** the first two-ahead replays were too thin, with 2 to 7 deaths each. They're [published](results/tetris-steady40-far-thin.csv) and not used.
+
+[Every life](results/tetris-steady40-far.csv), by [`searchlives.py`](tools/searchlives.py). Fixed beforehand, with each change dated, in [PLAN.md](PLAN.md#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting).
+
 #### More boards searched for the one-stage 40% player
 
 **Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Those are replay estimates.

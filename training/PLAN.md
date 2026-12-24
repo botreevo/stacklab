@@ -3712,6 +3712,8 @@ Andrew's question, through the coordinator. **Measuring only:** nothing is built
 - Then the negative levels, where in the hunt the push lands, how the network's chance and the exact one compare on the same deals with 4 to 8 pieces to come, and (a) and (b) with this rule. (a)'s R comes from level 0 on deals 500,000 on.
 - **In the TurboStack game too:** today's levels, the straight line through P5 and, at +10 and +20, a strength in proportion to the level (6.9 x level / 5), all on the same draws.
 
+**Done, 15:10 UTC:** [Luck counted as push](RESULTS.md#luck-counted-as-push).
+
 ## Teaching the 10,000-piece dial what its own search finds (fixed 24 December, 13:45 UTC, before any labels to learn from)
 
 The 340 record came from teaching the network what its search finds behind the boards its look ends on. The [10,000-piece record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces)'s network has never had that step. It's one network for every price of a life, and it stays so.

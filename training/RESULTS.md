@@ -7055,6 +7055,75 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### Luck counted as push
+
+**Under the new rule the hunt's luck comes too late: at +5, 93% of its push falls on the last three deals it has, when most hunts are already lost. At +20 a strong player makes a perfect ten in 33% of games, against 97% with the levels shipped today.** Measuring only, for Andrew; nothing is set from it.
+
+x = strength times (a piece's worth less the seven's average), and the odds are softmax(x). *Push* is the root mean square of x over the seven pieces and every deal counted. *Luck dealt* is a game's sum of ln(7 x the odds of the piece dealt). TurboStack's +5 has a push of **0.2125** ± 0.0003 today, and level L is to have L/5 of that, the sign saying help or hurt.
+
+**The hunt.** 6,000 games a cell, the same draws, and the same player everywhere: `ten-ending-2.bin` with 1.5 ms of search, never told the level. *Shipped* is `ten-luck.js`'s own odds. *New* goes by the chance of a ten itself. *Logarithm* goes by its logarithm, with a floor at a thousandth, at the new rule's pushes. Myths in % of games:
+
+| Level | Shipped | New | Logarithm | Shipped, app's ending | New, app's ending | Logarithm, app's ending |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 1.01 ± 0.10 | | | 2.13 ± 0.19 | | |
+| 1 | 1.34 ± 0.11 | 4.11 ± 0.22 | | 2.73 ± 0.21 | 6.4 ± 0.3 | |
+| 2 | 1.72 ± 0.12 | 7.22 ± 0.30 | | 3.57 ± 0.24 | 9.8 ± 0.4 | |
+| 5 | 9.5 ± 0.3 | 13.9 ± 0.4 | 14.9 ± 0.3 | 19.8 ± 0.5 | 16.7 ± 0.5 | 30.8 ± 0.6 |
+| 10 | 49.3 ± 0.3 | 21.4 ± 0.5 | 44.0 ± 0.3 | 93.1 ± 0.3 | 23.8 ± 0.6 | 85.7 ± 0.5 |
+| 20 | 96.6 ± 0.1 | 32.8 ± 0.6 | 69.5 ± 0.3 | 100 | 34.3 ± 0.6 | 99.55 ± 0.09 |
+| 40 | | 49.7 ± 0.6 | | | 50.3 ± 0.6 | |
+
+- **The two halves are the same games with two endings.** In the first the last three pieces are dealt as at level 0, whatever the level. In the second the third from last never ends the hope, as in the app above level 0. That alone doubles myths at level 0.
+- **Shipped levels on the new scale:** +5 is 3.8, +10 is 11.4 and +20 is 39.6.
+- **Below 0 there are none to speak of.** New: at -1 one game in 6,000 got as far as the last three pieces, and at -2, -5, -10 and -20 none did, so under 0.05% with 95% confidence.
+- **Hurting takes enormous strengths,** because a chance that's already tiny hardly differs between pieces: 13 at +5 but -350 at -5. At -1 and -2 push barely depends on the strength, so those two are only known within 3 to 6%.
+- **The shortcut, deals x push² / 2, fails in the hunt.** It says 2.7 times the real luck at +5 and 10 times at +20, as a few deals hold nearly all the push.
+- **The network and the exact count agree well enough** where one takes over from the other. On the same deals the network says 9 to 12% more with 8 pieces to come after the piece, and within 15% with 4 to 7.
+
+Where the push lands, in % of the mean square:
+
+| Pieces to come | Shipped +5 | New +5 | New +20 | Each deal by its own spread, +5 |
+|---|---:|---:|---:|---:|
+| 4, the last deal counted | 8 | 71 | 69 | 1 |
+| 5 and 6 | 16 | 22 | 24 | 2 |
+| 7 to 10 | 18 | 6 | 6 | 4 |
+| 11 to 40 | 27 | 1 | 1 | 29 |
+| 41 to 100 | 31 | 0 | 0 | 65 |
+
+**In the TurboStack game** (130 lines, `nes-value` playing greedily, 1,500 games a cell on the same draws):
+
+| Level | Push today | Push on the line | Tetrises today | On the line | Tops out today | On the line |
+|---|---:|---:|---:|---:|---:|---:|
+| -20 | 2.62 | 0.85 | 0.01 | 0.74 | 100% | 100% |
+| -10 | 1.46 | 0.41 | 0.14 | 3.7 | 100% | 99% |
+| -5 | 0.68 | 0.21 | 1.3 | 9.8 | 100% | 87% |
+| -2 | 0.184 | 0.083 | 10.9 | 17.0 | 81% | 48% |
+| -1 | 0.068 | 0.043 | 17.9 | 19.8 | 45% | 32% |
+| 0 | 0 | 0 | 22.2 | 22.2 | 16% | 16% |
+| +1 | 0.047 | 0.042 | 24.8 | 24.6 | 3% | 3% |
+| +2 | 0.097 | 0.084 | 26.9 | 26.5 | 1% | 1% |
+| +5 | 0.213 | 0.213 | 30.3 | 30.3 | 0 | 0 |
+| +10 | 0.35 | 0.43 | 32.0 | 32.4 | 0 | 0 |
+| +20 | 0.55 | 0.85 | 32.8 | 33.0 | 0 | 0 |
+
+- **Bad luck pushes 3.2 times as hard as good luck today at 5.** On a line every bad level gets much milder.
+- **Push doesn't grow with strength in a line,** since luck changes which boards come up. A strength in proportion to the level, 13.8 and 27.6 at +10 and +20, gives 0.34 and 0.53. A line in push needs 19.6 and 56.
+- **P5 depends on whose games it's measured on:** 0.205 ± 0.001 for the record network with its search, 0.281 ± 0.001 for the greedy player slipping on 1 landing in 20. The top 1% of deals hold 10% of its mean square, and two halves of 2,000 games agree within 1%.
+- **Here the shortcut holds up to about +10.**
+
+**Can the strength be set without playing?** Not by one constant.
+
+- **(a) Strength = push / R,** R being the spread of worths at level 0 (0.0083 in the hunt, 0.0571 in TurboStack's units). What it really deals, against 0.21, 0.43 and 0.85 wanted at 5, 10 and 20:
+
+| | +5 | +10 | +20 | -5 | -10 | -20 |
+|---|---:|---:|---:|---:|---:|---:|
+| The hunt | 0.54 | 1.32 | 2.88 | 0.065 | 0.095 | 0.107 |
+| TurboStack | 0.136 | 0.224 | 0.356 | 0.33 | 0.73 | 1.44 |
+
+- **(b) Every deal scaled by its own spread** gives exactly the push with no constant. In the hunt, 4,000 games a level: 11.1 ± 0.4, 31.1 ± 0.5 and 69.3 ± 0.5% at +5, +10 and +20 (app's ending 20.3, 51.5 and 89.8%). So it beats the new rule by 10 points at +10 and 37 at +20. It deals much more luck for it, 8.5 and 30 against 1.3 and 2.7, and leans just as hard where the pieces barely matter.
+
+[The hunt](results/luck/push-hunt.csv), [TurboStack](results/luck/push-app.csv), [push by pieces to come](results/luck/push-by-pieces-to-come.csv), [the plan and counting rules](PLAN.md#luck-counted-as-push-what-turbostack-deals-today-and-myths-at-the-same-push-fixed-24-december-1252-utc-before-any-hunt-was-played-the-apps-levels-1-2-and-5-had-been). [`tools/pushluck.sh`](tools/pushluck.sh), [`src/pushten.c`](src/pushten.c), [`src/pushapp.c`](src/pushapp.c).
+
 #### Luck in place of a score handicap in rooms
 
 **The suggested setting below isn't used, by Andrew's choice (24 December).** Rooms can switch on a simpler rule instead: lose and your luck goes up by 1, win and it goes down by the number of opponents. With two players that's the row "One step towards the loser after every match" further down, but for its first suggestion from paces and its stop at ±4. So don't build the suggestion, the paces or the rule of two wins running.

@@ -3237,6 +3237,23 @@ Teaching a network its own positions, valued by a two-ahead search, gained 0.27 
 
 **Read 24 December, 21:39 UTC: the pruner alone passes, narrowly,** +0.022 ± 0.008 on blocks 16–31, 2.9 standard errors. It was the best arm on blocks 0–15, +0.033 against +0.022 and +0.008 with more replies on boards with holes, so the holes split stays out at these speeds ([results](RESULTS.md#the-newer-pruner-at-fast-settings)). A table that knows about holes isn't tried, since this gives no reason to.
 
+## The fast player on reserved blocks (fixed 24 December, 21:41 UTC, before any timing or race of it)
+
+[Teaching](RESULTS.md#teaching-the-record-network-to-play-fast) and [the newer pruner](RESULTS.md#the-newer-pruner-at-fast-settings) make the best player from 40 to 200 µs a move, on development blocks. Does it hold on races nobody has used? The coordinator agreed and gave the blocks.
+
+- **Reserved: blocks 900–947,** 12,288 races a player at each speed. No plan, result or stored race file has them.
+- **Speeds:** 40 and 100 µs a move on my machine.
+- **Players,** each with the best pruner made for it. That's harder on the new player than the old pruners would be.
+  - *Taught:* `results/fast-teach/taught-2.bin` with Turbo9's third pruner, at the shares set before. Seed 2 was chosen because it's the first of two that are level.
+  - *Untaught:* the record network with that same pruner, shares and price. The shape is the same, so the time is too.
+  - *Small:* `results/small-step/more-2.bin`, 13,342 weights, with [its own newer pruner](models/pruner/small-more-2-by-losses-1.net) at 74.76%.
+- **Prices by time beforehand,** one player at a time on one core, in turns, on block 60. The machine has two speeds, so only runs within 1.3 times the fastest count. The small network aims at 1.5% more time than the taught one, and in a second round of turns it must get at least as much, both by the median and by the fastest run. If not, its price falls by 2% and it's timed again.
+- **The test, for each speed by itself:** taught leads the better of the other two, luck out, by more than three standard errors. The error is the larger of that by races and that by blocks. Read once, when every race is in.
+- **Beside it:** Tetris rate, NES score, topping out and the plain difference.
+- **If either speed passes,** the same players play blocks 896–899, 1,024 races, to join Turbo3's curve on the same deals. Those blocks have been played by others, so they add no test.
+- **I expect** +0.08 over the small one at 40 µs and +0.045 over the untaught one at 100, with errors near 0.01. So 100 µs is the closer call.
+- **Script:** [`fast_confirm.py`](tools/fast_confirm.py).
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?

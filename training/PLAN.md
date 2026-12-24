@@ -1457,6 +1457,8 @@ One seed shows that the recipe worked once. This one asks how much the next play
 
 **First, a quarter of the records.** The stopping table takes 20 minutes of records. A borrowed table played level to within 0.006, so a quarter may do. On blocks 288–295, 2,048 races a side, the finished player with the 19,250-step pruner: a table from the first quarter of its records against its own. The quarter is no worse if it's less than two errors behind and its 95% range stays above −0.02. If so, 300 s of records becomes the recipe's setting and everything below uses it. If not, everything below uses 1,200 s, and costs 1 core-hour more.
 
+**Done 11:26 UTC:** the quarter passes, +0.002 ± 0.003, 95% range −0.004 to +0.008. `tools/simple.sh` now records for 300 s.
+
 **The players,** each made by `tools/simple.sh` itself from a copy of the run as it stood at that update:
 
 | Name | Training | After it | About, in core-hours |

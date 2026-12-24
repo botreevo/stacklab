@@ -3276,7 +3276,7 @@ Beside the score: Tetris rate, topping out, dying with over 340 pieces left, and
 
 **Done, read once 24 December, 12:54 UTC: a gain shown.** The new pruner makes +0.097 ± 0.030 Tetrises a race, 3.2 errors, in the same time ([results](RESULTS.md#the-new-pruner-at-1000-pieces)).
 
-## One confirmation at 1,000 pieces: the new pruner and more time on boards with holes (fixed 24 December, 13:15 UTC, before any of its races)
+## One confirmation at 1,000 pieces: the new pruner and more time on boards with holes (fixed 24 December, 13:12 UTC, before any of its races)
 
 Both parts passed on development blocks: [more time on boards with holes](RESULTS.md#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see), +0.169 ± 0.054 in the record's own time, and [the new pruner](RESULTS.md#the-new-pruner-at-1000-pieces), +0.097 ± 0.030 in today's. They haven't been raced together. The new pruner's gain is mostly on boards with holes, so they overlap: 0.15 to 0.25 together is my guess.
 

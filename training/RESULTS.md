@@ -4987,6 +4987,39 @@ Value lost on new boards, at as many replies kept:
 - **A race of the small one alone couldn't show this.** 8,192 races measure to about ± 0.017. It costs nothing, so it's worth taking in with the next change to that player.
 - One seed each. `PRUNE=99,.7476` for the small one. [Tables and play](results/pruner-losses/), by [`tools/prunesmall.sh`](tools/prunesmall.sh).
 
+### A pruner for the endless player's search
+
+**The endless player's strongest searches now take about 100 µs a move instead of 470 to 530, and nothing seen says the lives are shorter, though a loss of up to about a tenth can't be ruled out.** The search values about 170 replies for every board it looks ahead from. The pruner leaves the 90% most likely to matter, about 3 of every 24. Where the log risk is above -10, about 1 move in 4,000, everything is still searched.
+
+Timed by Turbo5 on one core, the two in turn, the rest of the machine idle, 500,000 pieces each ([data](results/tetris-steady40-far-times.csv)). Network `tetris-s24-36-24-96-steady40-54.bin`, Tetris rate about 40%:
+
+| Search | µs a move, whole | µs, pruned | Times as fast |
+|---|---:|---:|---:|
+| Best 3, log risk above -14.6 | 44.1 | 30.4 | 1.5 |
+| and two ahead above -12 | 57.5 | 34.3 | 1.7 |
+| and two ahead above -14 | 176.9 | 55.7 | 3.2 |
+| Best 3 above -15, two ahead above -14 | 210.8 | 56.4 | 3.7 |
+| Best 3 on every board, two ahead above -12 | 466.1 | 100.1 | 4.7 |
+| and two ahead above -14 | 531.0 | 109.6 | 4.8 |
+
+**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs.
+
+**The first version pruned everywhere, and looked worse.** Millions of Tetrises a life on replay seed 51 ([pruned](results/endless-pruner/lives-90.csv), [whole, by Turbo5](results/tetris-steady40-far.csv)):
+
+| Search | Whole | Pruned everywhere |
+|---|---:|---:|
+| Best 3 above -14.6, two ahead above -12 | 20.0 (15.3–26.1) | 17.1 (14.3–20.4) |
+| and two ahead above -14 | 24.7 (18.1–33.7) | 16.4 (13.7–19.6) |
+| Best 3 on every board, two ahead above -12 | 32.0 (22.6–45.2) | 32.0 (25.2–40.5) |
+
+Pooled that's 18% shorter, 1.9 joint errors, and it was never settled: it was dropped after three of six planned pairs, once there was something better. So the lives didn't prove it worse. What changed my mind was the offline comparison, read again.
+
+**My mark had been too lax.** Offline, the pruner kept 98% of what the search gains, and I'd asked for 95%. But search cuts this player's deaths many times over, so losing 2% of that gain could cost about a quarter of a long life (rough, as it rests on a guess at the life without search). Nearly all the gain is on the few boards close to death: there no search costs 467,000 points a move, against 393 from -14 to -10 and 4 below that in ordinary play. So those boards are now searched whole. The coordinator suggested looking there.
+
+**How it's made.** [`endlessprune.c`](src/endlessprune.c) labels boards from the endless player's own play and from spells of danger with what each reply loses, death priced in, and [`prunetrain.c`](src/prunetrain.c) teaches the pruner to keep the ones whose loss would hurt. 10 minutes of labels, 1.76 million boards, and 10 of training. The commands are in [`endlessprune.sh`](tools/endlessprune.sh). To play with it: `PRUNED=1` at build, `PRUNE_MASS=.9 PRUNE_BELOW=-10` and `PRUNER_NET=models/pruner/endless-steady40-54-by-losses-1.net`.
+
+**On the longer-trained network,** `steady40-61-long`, the same pruner kept 98.1 ± 0.7% of the gain in ordinary play below -14 (99.3 ± 0.1% on its own network), and as much or more in the other places it prunes. That passes the rule Turbo5 had fixed for its lives, and narrowly fails one I fixed later that also asked at a 95% share. No whole-search life was played on that network, so what the pruner costs it isn't known. [Offline data](results/endless-pruner/longer/), [my two lives of four](results/endless-pruner/lives-longer-55-56.csv).
+
 ## Is the student wrong about the boards search asks for?
 
 **Not in any way found here.** Andrew noticed that endless survivors never practise on the boards that kill them. At 340 pieces the networks learn from greedy play, but the best player uses them inside a search, so it could be asking about boards they never learned. 9,482 boards from 628 games were each played on, with fresh pieces, twice by the searching player (the student, adaptive 0.002, two ahead) and four times by the greedy one.

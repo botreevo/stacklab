@@ -787,6 +787,30 @@ Andrew's direction for the weak player (24 December Sydney), by way of the coord
 
 **Risks:** a cliff in the first few units; full strength suffering from weights shared with weak settings; settings between the trained ones.
 
+**Result of the sample** (24 December, 01:21 UTC): **there is a cliff, and it's at the first unit.** Tetrises in 100 pieces going for 5, 200 games a setting, so ± about .15 ([all four runs](results/units-sample.csv)):
+
+| Units on | 0 | 1 | 2 | 4 | 5 | 8 | 16 | 32 | 64 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Weights not 0 | | 109 | 167 | 372 | 592 | 1,045 | | | 52,418 |
+| From step 1's network | 0.00 | 3.92 | 3.94 | 3.75 | 4.66 | 4.75 | 5.18 | 5.38 | 5.80 |
+| The same, slower rate | 0.00 | 3.44 | 3.38 | 3.50 | 5.04 | 5.01 | 4.85 | 5.36 | 5.66 |
+
+- **One unit of each kind, 109 weights, already makes nearly 4.** From random weights the cliff is higher up: nothing below 5 or 10 units, then 4 to 4.4 at once. Those runs hadn't found a use for their first units in 27 minutes.
+- **More training would make the weak end stronger,** so it can't mend this. Between 1 and 64 units the slider covers 4 to 5.8.
+- **It isn't about the number of weights.** Taking the single row feature away leaves 3.6. Taking the single column feature away leaves 0.4.
+
+**Ways to smooth it, tried without training:**
+1. **Switching on where the first unit looks, bit by bit.** The column feature seen in only some of the ten columns, from the left, the right or the middle: 0.0 to 0.9 for 8 columns or fewer, then 3.9 by the last one or two. Still a cliff. The row feature alone, by height: 0 to 0.5.
+2. **A fixed opinion** ([`tools/opinion.py`](tools/opinion.py)): 32 good units, and the other 32 a random network that always says the same of the same board. Its weight is the slider. It never changes from piece to piece, so the mistakes are steady ones. Strength falls evenly, for three random networks out of three, at different speeds. 1,000 games each for the first:
+
+| Weight of the opinion | 0 | 4 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 24 | 32 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tetrises | 5.23 | 5.00 | 4.40 | 4.00 | 3.46 | 2.73 | 2.10 | 1.61 | 1.13 | 0.60 | 0.09 |
+
+**What I'd propose:** the many-sizes network from all units down to about 4 Tetrises, or just today's network, and a fixed opinion below that. Whether its play looks like a person's is for the pictures to say. It isn't what Andrew asked for, so it needs their word. Cutting layers at different rates can't help: the cliff is there with one of everything.
+
+**Time for the real training:** `SWIFT=1` works with the cut layers and gives 143 updates in 30 s against 119, so 48,000 updates take about 3 hours and 96,000 about 6.
+
 ## Dropped: players of any skill, going for n (23 December)
 
 **Dropped at 22:43 UTC, 23 December, by Andrew,** who prefers [players that are really weakened](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read). The provisional runs stopped there and never became step 2: choice (a) at 35,520 and 34,960 updates of 48,000, choice (d) at 12,000 of 48,000, and a second run of it with another seed at 10,320. The notes as they were:

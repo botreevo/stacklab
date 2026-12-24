@@ -3223,3 +3223,20 @@ The record network learned from 781,118 positions with playouts. Its error on he
 - **More labels still help** if the error left is lower by more than two standard errors. The Tetrises by playouts are given beside it and don't decide that.
 - **It's worth a race** if they do help and the two seeds average at least 0.03 more Tetrises by the playouts, the mark set for the curve. 4,096 races measure to about 0.017, so an expected gain couldn't be seen in one. Otherwise no race, and the coordinator decides whether to go on doubling.
 - **Limits:** the held-out positions come from the same kind of player as the labels, and have been read many times by now, though no network has been picked by them here.
+
+## Can learning from its own search make the 40% player live longer? (a proposal, 24 December, 11:40 UTC, not yet approved; only timings run)
+
+Asked by the coordinator, towards Andrew's mark of 25 million Tetrises a life at a 40% Tetris rate. The best player, `tetris-s24-36-24-96-steady40-54.bin`, makes about 12 million with the best 3 one ahead above log risk -14.6, and [about 20 million](#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting) looking two ahead on the riskiest boards.
+
+**Has it been answered? No.** Every endless network learned from one-step targets and its own greedy play. Searched targets were only tried at 340 pieces: [+0.09 Tetrises with search when search also chose the moves, nothing when it didn't](RESULTS.md#self-play-that-learns-the-searching-players-values), and worse without search. More risky boards alone [fixed the risk's size but not the life](RESULTS.md#training-on-the-players-own-risky-boards).
+
+**The idea.** The network's risk is that of a player that never searches. With search it dies about three times less often, and not evenly: some boards are only dangerous without it. So it goes on training as before, but the search picks the moves and the board learns what the search saw, points and risk apart (`SOUGHT=3 SOUGHT_ABOVE=-14.6` in [`both.c`](src/both.c)). Without the option training is unchanged, bit for bit (checked, 100 updates). As in all its training, 16 of 64 games start from boards on the way to death, here 1,235 of the searching player's own to begin with, and the rest is ordinary play, so nothing needs weighting back.
+
+- **One ahead, not two, in training.** An update takes 0.24 s on four cores as before, 1.3 s with one ahead and about 16 with two ahead above -10, as so many training boards are risky. Each board learns from the ones after it, so one ahead repeated also carries further.
+- **Arms,** both from `steady40-54`, seed 101, 4,000 updates with the rate falling throughout, the price held for a 40% rate by itself: **sought**, and **plain**, the same without the search. Plain shows what more training alone gives.
+- **Each is set to play like the start:** its price for a 40 ± 0.5% rate over 2M pieces, and its search threshold for the start's share of moves searched (3.8%), so the time is the same. Both before any life is estimated.
+- **Lives** by [`searchlives.py`](tools/searchlives.py), best 3 one ahead, new replay seeds 55 to 58, the start on the same ones. That's about ±5% a network.
+- **It passes** if sought lives at least 1.3 times as long as the start at 40 ± 0.5%, with the 95% interval above 1. Its ratio to plain is given beside it. Without search is reported and decides nothing.
+- **If it passes:** a second training seed, a plain run of equal computing (about 21,000 updates), and both networks two ahead above -12, seeds 55 and 56. That's about 25 core-hours more, and I'd ask first. Between 1.1 and 1.3: I report it and propose nothing long. Below that it stops.
+- **Cost:** 5.8 core-hours for sought, 1.1 for plain, about 4 for the lives and 0.5 for the settings: **11.5 core-hours, 3 hours on four cores.**
+- **I expect** 1.1 to 1.3 times, so more likely short of the mark than past it.

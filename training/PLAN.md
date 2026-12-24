@@ -1436,7 +1436,7 @@ One seed shows that the recipe worked once. This one asks how much the next play
 - **The first run's two smaller findings, asked again:** did its own pruner and table cost something (−0.030 ± 0.012), and did the playouts help (+0.040 ± 0.012)? Each counts as repeated if it has the same sign and is over two errors. The mean of both seeds is given beside it.
 - **Expected:** 0.10 to 0.23 behind the record network.
 
-## Can the recipe's pruner step be cut, or dropped? (fixed 24 December, 06:25 UTC, before any of these pruners, tables or races)
+## Can the recipe's pruner step be cut, or dropped? (fixed 24 December, 06:14 UTC, before any of these pruners, tables or races)
 
 In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this step takes 77 of 200 minutes, mostly a fit on one core, and its own pruner and table cost 0.030 ± 0.012 against borrowed ones. Requested by the coordinator. All on the finished player, `models/playouts/simple-20261224.bin`. Only its search changes.
 

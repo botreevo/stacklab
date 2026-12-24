@@ -652,11 +652,11 @@ First round: 1,024 races a network, blocks 0–3, luck out. The plan is 2,048, a
 | Weights | Updates | Core-hours each | Seeds | Tetrises | % of max | Plain | Against the best player | Topped out | NES score |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 32,809 | 52,800 | 3.6 | 4 | 24.08 ± 0.03 | 70.8% | 24.05 | −0.300 ± 0.025 | 13.3% | 74.4% |
-| 32,809 | 79,200 | 5.4 | 4 | 24.09 ± 0.04 | 70.9% | 24.13 | −0.287 ± 0.035 | 13.7% | 74.6% |
+| 32,809 | 79,200 | 5.3 | 4 | 24.09 ± 0.04 | 70.9% | 24.13 | −0.287 ± 0.035 | 13.7% | 74.6% |
 | 92,497 | 27,800 | 4.3 to 5.0 | 3 | **24.12 ± 0.02** | 70.9% | 24.18 | −0.255 ± 0.016 | 13.4% | 74.7% |
 | *Best player:* 51,898 | | | 1 | 24.38 | 71.7% | 24.34 | | 17.2% | 75.1% |
 
-- **Core-hours:** the 32,809's are from its real runs. The 92,497's real runs took 5.0, but on another machine. Scaled by timing both sizes side by side on the 32,809's machine, it's 4.3. So the 79,200 set had a tenth to a quarter more training.
+- **Core-hours:** the 32,809's are from its real runs. The 92,497's real runs took 5.0, but on another machine. Scaled by timing both sizes side by side on the 32,809's machine, it's 4.3. So the 79,200 set had between 6% and 23% more training.
 - **Against the 52,800 set,** which had less training, the larger networks lead by 0.045 ± 0.030.
 - **How:** 2,048 races a network on blocks 0–7, luck out with taught seed 1 as the judge, all with the best player's pruner and table, on the `SWIFT=1` build. Prices are .00005 for the 32,809 and .000117 for the 92,497. By timing on block 60 before any race, each takes 0.99 to 1.00 times the best player's time a move, ± 0.02.
 - **Errors** are the spread between seeds. Two of the three larger seeds aren't among the smaller four, so the sides aren't paired by seed. On the one shared seed, 642556484, the larger leads by 0.054 ± 0.026, race luck only.

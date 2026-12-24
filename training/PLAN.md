@@ -2349,3 +2349,22 @@ The confirmed 10,000-piece player, the [larger dial](RESULTS.md), grew out of a 
 - **If it passes, leg 2:** 11,700 more updates the same way, its own rate table and its own pruner. Then 512 races with search on blocks 24–25 (best 3 landings two ahead, 1 reply, kept to 80%), beside the finished larger dial with the same search. A lead of at least 3 and more than two standard errors is worth a second seed or a reserved block, for the coordinator to choose.
 - **Beside it, however the races go after a pass:** lives with search at 60% and 64%, against the larger dial's 127,000 and 30,500 Tetrises.
 - **Weak points:** one seed. The parent learned at a discount of .99 without fresh starts after death, and what made it good at 40% may not carry to 65%. The old line had 19,500 updates before leg 1, so total training differs too.
+
+## More thinking on boards with holes (fixed 24 December, 03:30 UTC, before any position's playouts)
+
+Boards with two or more holes were 8.8% of the held-out positions and held [42 ± 7% of what perfect choices would gain](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly). Networks learn little of it, so the coordinator asks whether search can find it: much more time on those boards only.
+
+**1. The look** ([`src/holelook.c`](src/holelook.c)). The record player (.00028, `SWIFT=2`) plays 2,048 races on fresh deals (blocks 5,000–5,007). From them, 6,000 random positions with two or more holes, and 2,000 random ones without.
+
+- **At each, its choice and those of ten stronger searches,** each timed from an empty memory: prices .0001, .00003, .00001 and .000003; .00003 and .00001 keeping 95% of the pruner's odds, and .000003 with that and six replies; and .00001 followed by a look four ahead at its best two or best four landings (two replies, or three).
+- **Truth:** playing on for 30 pieces with the cheap player that made our labels, the same pieces for each landing, luck out, then the network's value. 64 playouts for each landing a search chose and for the best four within 60 points. Where any search changes the choice, 1,024 new ones, and only those count for the searches.
+- **Playouts at play time** are read from the 64: choose by some, judge by the others.
+- **Units:** points a position × such positions a race ÷ 1,200 = Tetrises a race. Errors by race.
+- **Other triggers:** the same gains split by the gap between the two best landings two ahead, by height and by holes, on both samples.
+
+**2. It goes to a race** if one setting, with one trigger, gains at least 0.03 Tetrises a race and 2.5 standard errors, and costs at most twice the record player's whole time more. The setting and trigger are chosen on odd races and must hold on even ones: at least 0.02 there and above 0 by two errors.
+
+**3. The race,** if there is one: `SWIFT=2` on both sides, blocks 0–15 (4,096 races), luck out, paired with the record player. First at equal time, with a higher price elsewhere paying for it, set by timing alone. Then without paying, at up to three times the time. **It helps** if it leads by three standard errors and at least 0.03. Then I'd ask for a reserved block. **If nothing reaches step 2,** no race, and search isn't the way to these boards.
+
+**Before this was written** I timed 60 positions, without truth: the searches change 5 to 10% of choices and take 5 to 99 ms, against 1.9. So my guess is that they gain under 0.02 and it stops at step 2.
+

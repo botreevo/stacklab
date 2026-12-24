@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 20:06. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 20:15. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -21,11 +21,11 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo6 | **Playing to win: teaching the network its own deeper search's opinion.** The pilot passed, just: 12.6 ± 1.9% off the error, but nothing shows in play yet. Now four times the labels and about six fits | A gate on unread deals, then 36,000 games against today's win player if it passes | ~20:30, or ~00:30 with a race |
 | Turbo4 | **What less training buys in endless play at 40%:** saved states of the long run at equal time a move. Done: the same for the simple recipe at 340 pieces, 0.55 Tetrises behind the record after 2.4 core-hours, 0.33 after 4.9, 0.18 after 9.6 ([RECIPE.md](RECIPE.md)) | One command from random weights to the 40% endless player; half of Turbo3's long race if it's needed | curve ~00:15 on the 25th |
 | Turbo5 | **Can the 40% endless player learn from close calls on dangerous boards?** First what a perfect learner would gain. Done: 25 million passed and checked, 42.9M Tetrises a life (29 to 63M, estimated from replays) at 39.9% and 102 µs; more time a move isn't worth it, at best 1.11 times for 1.4 times the time | The lesson itself if lives could be 1.5 times as long. The public endless page's "Long games" switch is ready and waits for Andrew's yes | ~20:30 |
-| Turbo8 | 10,000 pieces: the second seed of the record dial's longer training, 46,800 more updates. Done: more playouts on dangerous boards and fewer on calm ones give the same error for about half the playouts; a network only for the long middle of 1,000 pieces shows no gain, +0.015 ± 0.027 | Seed 7 of the longer training, on the new price draw | ~19:30, then ~21:15 |
+| Turbo8 | 10,000 pieces, longer training of the record dial: seed 7 | Its pruner and 1,024 races with search on 600–603 | trained ~20:55, raced ~22:30 |
 | Turbo9 | **Endless at 50%: is a network trained for that rate much better than the 40% one re-priced?** A pair at 19,500 updates. Done: Tetrises a life at about 0.1 ms: 53M at a 30% rate, 43M at 40%, 11M at 50%, 0.8M at 60%, estimated from replays | A long run at 50% only if this gives 1.5 times or more | ~01:00 on the 25th |
-| Turbo10 | 10,000 pieces: a pruner for the network trained only at race prices, then its race with search against the record player. Done: that training passes its rule narrowly, +3.4 and +1.0 ± 1.3 on two seeds without search, probably worth 1 to 2 Tetrises | To be chosen by what the race shows | ~20:40 |
-| Turbo11 | 10,000 pieces: does looking three pieces ahead at close calls pay? Unsettled on the first 200,000 positions, gain unread, so 200,000 more, with extra playouts on risky boards. Done: the record dial's second 11,700 updates bought 3.55 ± 1.39 Tetrises without search | Gate races for the longer training (seeds 5 and 7), then the better one's pruner | ~21:15, gate ~22:00 |
-| Turbo12 | 10,000 pieces: longer training of the record dial on the new price draw, 46,800 more updates, seed 5 | To be chosen once both seeds are read | ~21:00 |
+| Turbo10 | 10,000 pieces, longer training of the record dial: seed 6's pruner and 1,024 races with search on 600–603. Done: training only at race prices adds nothing with search, +0.5 ± 0.8 Tetrises, so it stops | To be chosen | ~21:50 |
+| Turbo11 | 10,000 pieces: does looking three pieces ahead at close calls pay? Unsettled on the first 200,000 positions, gain unread, so 200,000 more, with extra playouts on risky boards. Done: the record dial's second 11,700 updates bought 3.55 ± 1.39 Tetrises without search | Reads the longer training's three seeds together, with search | ~21:15, seeds ~22:30 |
+| Turbo12 | 10,000 pieces, longer training of the record dial: seed 5 | Its pruner and 1,024 races with search on 600–603 | trained ~20:30, raced ~22:05 |
 | Turbo13 | Perfect tens: a third piece ahead at near ties, on the same 100,000 deals as today's player. Done: the rest of the chance is lost all along the game, and more search wins back about 5% of all tens (5.4 ± 1.4, estimated) | If it wins, its live % and a new package; then on paper, whether playing choices out could win more | ~21:15 |
 | Turbo14 | **The 40% endless player trained twice as long, from a second start.** Done: 100,000 updates make 13.0M Tetrises a life (11.5 to 14.7M) at a 40.1% rate with today's search, against 10.4M at 50,000 | If it repeats, saved networks from the middle of training compared, to see whether 200,000 is worth it | about 21:00 on the 24th |
 | Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** four versions with a part left out, training. Done: small sizes to 105,600 updates, every size gains and the order doesn't change | Races of the versions, then what the result points to | trained ~22:10, raced ~00:00 UTC |
@@ -33,6 +33,8 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 
 **Everyone, from 24 December:** starting self-play from a finished network can wreck it in the first few hundred updates, because the optimiser starts without its running averages. In `src/selfprice.c` use `RAMP=200`, and check the first log lines for a burst of deaths (found by Turbo12). Resuming a stopped run is fine.
+
+**10,000 pieces, from 24 December:** judge new networks with search, not without. Leads without search have shrunk by half or vanished with it, and the error is smaller with it: 0.8 against 1.3 Tetrises for 1,024 races (found by Turbo10).
 
 **Everyone, from 24 December (Andrew):** save new screenshots and plots as AVIF (quality 60, 4:4:4), not PNG. It's about a seventh of the size.
 

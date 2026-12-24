@@ -2851,3 +2851,22 @@ Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life 
 **Then direct play** of the quickest setting whose pooled estimate reaches 25M, if the coordinator agrees. It can't say much: at 25M Tetrises a life a death comes every 625M pieces. Four hours on four cores is about 460M pieces at 125 µs, so probably no death or one. It could catch a badly wrong estimate, not confirm a good one.
 
 **Changed at 06:20 UTC, agreed with the coordinator, with only the -10 setting finished:** no direct run. More replay seeds (53, then 54) for the best settings instead, on fresh pieces, so their pooled figure isn't the one they were picked on. If a better network arrives, by more than its owner's error, it goes before seed 52 at the best two or three settings.
+
+## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
+
+Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.
+
+[`endfit.c`](src/endfit.c) trains `ten-18000-avg1000.bin` on, same size and shape:
+
+- **Late boards** (half of each batch): the table's exact chance for every landing that keeps ten alive and as many that don't, from games and from anywhere in the table. The loss is the error in the chance on the scale of the best chance with as many pieces to come.
+- **All others:** the network's own answers from before, on landings in its games with luck between 0 and 1, so that nothing else moves.
+
+Four are trained for 12,000 updates each: that mix; late boards 30%; a rate of 0.001 in place of 0.0003; late boards weighted 10 in place of 3.
+
+**The pick** is the one with the most perfect tens by its expected figure (`KIND=1`, no table to choose moves until the last three pieces, whose rule is exact) in 400,000 games at luck 0 from seed 33,000,000. **It passes** if, on 400,000 others from seed 34,000,000:
+
+- it makes at least 0.52% without the table (the small second network makes 0.518 ± 0.009 there);
+- with the table for the last ten pieces it makes as many as the old network with it, within twice the error of the difference;
+- the ten luck levels, 1,000 games each, are none worse than with the small network by more than twice their joint error, and the average of the ten isn't lower by more than one.
+
+`chance` is then refitted to it on the first seeds and tested on the second.

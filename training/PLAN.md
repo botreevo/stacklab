@@ -29,7 +29,7 @@ What the parallel training sessions are working towards, and the rules that keep
     The forecast in `browser/` was built before this and isn't it. It stays as a stand-in and gets no more work.
     - **Restarting is part of the game** (Andrew): there comes a point where a new game is the correct choice, and players should be encouraged to take it. The measure is **pieces per perfect ten**, or per n or better, with restarts allowed: every piece counts, also in games given up, and lower is better. The chance per game is reported beside it.
 
-12. **The TurboStack app's networks** (Andrew, 24 December Sydney). The update goes ahead now with a network that counts pieces, given an estimate of pieces left from lines left. Later, either the game's rules change or a new network is trained that understands lines remaining directly. That choice is open. Turbo2 is measuring what the second would gain. The AI opponent stays on the app's regular network: difficulty comes from speed, and a stronger opponent isn't worth doubling the app's weight.
+12. **The TurboStack app's networks** (Andrew, 24 December Sydney). The update goes ahead now with a network that counts pieces, given an estimate of pieces left from lines left. Later, either the game's rules change or a new network is trained that understands lines remaining directly. That choice is open. Turbo2 is measuring what the second would gain. The AI opponent stays on the app's regular network: difficulty comes from speed, and a stronger opponent isn't worth doubling the app's weight. The same network, told 100 pieces left and with a curve that keeps it above zero, also does race scores and luck, so Zen #38 is retired from the app (Andrew, 24 December).
 
 ## Goals
 
@@ -766,6 +766,49 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second 
 - Under the first rule for a lost goal, log loss a board: the table 1.173, the network 1.055. Teaching a board partly what the network says five pieces later (LAMBDA .7 or .9) gives 1.051 and 1.052. Random starting weights: 1.065. ([numbers](results/predict-training-first.csv))
 - Under Andrew's rule, with LAMBDA .8: 1.151 for the table, 1.035 for step 1's shape and 1.040 for one twice as wide from random weights. ([numbers](results/predict-training-second.csv)) More games, smaller networks and the final test weren't reached.
 
+## The network that predicts a weakened player, whichever it is (design, 24 December, 02:10 UTC; nothing trained)
+
+Step 2b of [point 11](#what-counts-decided-by-andrew-23-december-sydney), by Turbo9. It takes over from [Turbo12's design for the dropped player](#predicting-how-a-weakened-player-will-do-written-23-december-2256-utc-before-any-network-was-trained-on-more-than-a-trial), whose programs mostly serve ([`src/predict.c`](src/predict.c)). It fits any weakened player with one slider and a goal. **Training waits for Andrew's choice of player.**
+
+**In:**
+- **The board and the pieces left,** as step 1's network sees them, before the next piece is seen.
+- **The setting, from 0 (full strength) to 1 (weakest).** The slider is first re-marked by strength, from about 20 settings of 2,000 games each: equal steps of the setting are equal steps in average Tetrises going for 5. A slider that's steep in one place then still spreads evenly, and nothing here depends on what it's made of. A gap in strength, as [below one unit](RESULTS.md#less-than-one-unit), would stay a gap.
+- **How many more Tetrises it's going for,** 1 to 10. Without it the answer is a blur: going for 3 and going for 7 end differently from the same board.
+- **The count so far isn't an input.** The player sees only the board, the pieces left and how many more it wants, so the count can't change how it goes on. It's added to the answer.
+
+**Out:** the chance of 0, 1, ... 10 more Tetrises, adding to 1, with 0 for what the cells rule out. With the count so far that's the chance of each final count.
+
+**One person at a time.** If the player mixes in a second network, each such network is a different person and gets its own predictor. Several in one, with the person as an input, can wait until there's a second one.
+
+**Games.** Whole games of the 100-piece deal as [decided](#what-counts-decided-by-andrew-23-december-sydney) (point 9), each with its own setting and goal. The first board is kept and every fifth after it.
+- **Settings:** evenly from 0 to 1, but a tenth of the games at exactly 0 and a tenth at exactly 1, as networks are worst at the ends.
+- **Goals:** half evenly from 1 to 10, half within 2 of what that setting makes on average, since that's what a player with a best of their own goes for. This only decides where the network learns most. It doesn't bias the chances, as setting and goal are both inputs.
+- **How many:** 100,000, 200,000, 400,000 and so on, up to 2 million. It stops when doubling gains less than .002 in log loss on the games to choose by, and the first board gains nothing either. The first board matters most, since a level is worked out from it alone, and it gets one label a game. A million games are about 5,000 for each of 20 settings and 10 goals, which is ± 0.7 points on a chance of one half before any smoothing.
+- **Seeds:** 82,000,000 on to learn from, 85,000,000 on to choose by (20,000), 86,000,000 on for the one final test (40,000).
+
+**Training:** plain cross-entropy from step 1's layers, LAMBDA .8, as in Turbo12's last trials. Two seeds. Then half and a quarter of the width, as this has to run in a browser.
+
+**How it's judged,** on the final games, once:
+1. **Log loss** a board, by setting, stage and goal, with errors by resampling whole games. Beside it, two cheap rivals: a smoothed table of (setting, pieces left, goal), and step 1's own ten chances corrected for the setting. The network must beat both at every stage from 90 pieces left down. If the second comes close, the simpler one wins.
+2. **Do its chances come true?** For "n or more" at every n, boards in ten bins of what it said, by setting, stage and goal. Each game counts once a bin. Bar: no bin with 1,000 games or more is off by over 3 points beyond its own error, and the average gap is under 1.
+3. **The first board alone:** every tenth of the setting at every goal, 2,000 fresh games each. Bar: under 1.5 points on average, as steps 3 and 4 lean on it.
+4. **Against the truth:** 200 random boards played on 500 times each. Log loss is mostly luck of the pieces. This shows the network's own error.
+5. **The best goal.** A forecast takes the highest chance of n over all goals. The highest of ten slightly wrong numbers is too high, and a player who changes goal in the middle isn't one it learned from. So 10,000 games are played by a player who takes the best goal anew before each piece, and the chance said on the first board is set against what happens. If that's off by more than 2 points, the forecast keeps one goal a game, or the network learns from such games too.
+
+**Hours,** by timing the programs on one core of this machine: a game of a player mixed from two networks takes 32 ms, of one network about 16. Learning takes 3.2 ms for 128 boards, so a pass over 2 million games is about 15 minutes.
+
+| | Core-hours | On four cores |
+|---|---:|---:|
+| Marking the slider, 40,000 games | .4 | 6 min |
+| 1 million games, probably enough | 9 | 2 h 15 min |
+| 2 million games, the most | 18 | 4 h 30 min |
+| Training: two seeds, two smaller sizes, four passes each | 3 to 4 | 1 h |
+| Tests, about 370,000 games (100,000 boards played on, 200,000 first boards) | 3 | 45 min |
+
+So about 4 hours from Andrew's answer with a million games, and under 7 at most. A second machine halves the games' share.
+
+**The 600,000 games of the dropped player** are worth one use: a rehearsal, about an hour. They show whether the scoring, the corrected step 1 rival and the bins work, and how much loss still falls from 100,000 games to 600,000, which nobody has measured. That player redraws its weakness for every piece, so its games are noisier, so the new player probably needs no more of them, though that is a guess. Nothing else is kept: no weights as a start, no figures, no bars moved because of them.
+
 ## One network, many strengths: units switched on in a fixed order (sample, written 24 December, 00:49 UTC, before any of its numbers)
 
 Andrew's direction for the weak player (24 December Sydney), by way of the coordinator: "love the idea of a single network learning to play well with different levels of fixed activation." Led by Turbo12; Turbo9 measures it and draws the pictures. **The real training waits for Andrew's yes.** This is a 27-minute sample to judge by.
@@ -807,9 +850,31 @@ Andrew's direction for the weak player (24 December Sydney), by way of the coord
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Tetrises | 5.23 | 5.00 | 4.40 | 4.00 | 3.46 | 2.73 | 2.10 | 1.61 | 1.13 | 0.60 | 0.09 |
 
-**What I'd propose:** the many-sizes network from all units down to about 4 Tetrises, or just today's network, and a fixed opinion below that. Whether its play looks like a person's is for the pictures to say. It isn't what Andrew asked for, so it needs their word. Cutting layers at different rates can't help: the cliff is there with one of everything.
+**Finer steps, each trained for itself** (02:06 UTC). One unit of each kind is 109 weights. [`src/tiny.c`](src/tiny.c) trains it with only some of them on, always in the same order, largest first, for 100 s (about 1,100 updates) from the one-unit network. Three orders, 300 games a step going for 5 ([every step, trained and untrained](results/tiny-sample.csv)):
 
-**Time for the real training:** `SWIFT=1` works with the cut layers and gives 143 updates in 30 s against 119, so 48,000 updates take about 3 hours and 96,000 about 6.
+- **Cells the pattern sees, of 12:** 3 cells 0.01, 4 cells 3.6, 6 or more 4.1 to 4.2. One weight makes the whole jump, on both seeds. Untrained it was gentler: 0.2 at four, 2.7 at five.
+- **Row and column inputs, of 28:** 11 inputs 0.02, 12 inputs 3.95.
+- **Weights, every layer cut alike:** stairs, the same on two seeds within .16:
+
+| Weights on | 80 | 90 | 91 | 92 | 93 | 94 | 95 | 96 | 105 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tetrises, seed 1 | 0.00 | 0.08 | 0.97 | 1.22 | 1.52 | 1.64 | 3.57 | 3.46 | 3.80 |
+| Seed 2 | | 0.08 | 0.90 | 1.21 | 1.53 | 1.50 | 3.41 | 3.51 | |
+
+**So there is no smooth path among these three.** The third gives real players at 1 to 1.6, then one weight takes it to 3.5, and nothing lands in between. Training doesn't fill the gap; it makes each step as strong as it can be. Limits: every step started from the one-unit network, not from random weights, only these orders were tried, and each step was trained alone, not sharing weights with the others.
+
+**An opinion that is learned** ([`tools/opinions.py`](tools/opinions.py), [samples](models/opinions/)): a copy of the network from early in its training instead of a random one. Three ages (36, 79 and 204 updates) all fall evenly from 5.2 to under 0.1 ([strengths](results/opinions-sample.csv)). Cells covered after 20 pieces, 400 games each ([all](results/weak-looks-sample.csv)):
+
+| Player | Tetrises | Covered cells |
+|---|---:|---:|
+| All 64 units | 5.8 | 0.7 |
+| Early copy, 204 updates, weight 64 | 1.6 | 1.8 |
+| 94 weights | 1.5 | 4.6 |
+| Random opinion, weight 16 | 2.0 | 3.7 |
+
+**What I'd propose:** good units plus an early copy's opinion, with the good units trained knowing how strong the opinion is (their own biases for each strength), so they play as well as they can with it and value boards at that strength. The opinion must decide only which landing is played. If it were part of the value being learned, the good units would learn to cancel it. That isn't written yet. Both parts are learned; that they're added together, and how strongly, is the made-up part. It costs strength at the top: 32 good units make 5.2 to 5.4 against 5.8, so full strength stays with today's network.
+
+**Time for the real training:** `SWIFT=1` works with the cut layers and gives 143 updates in 30 s against 119, so 48,000 updates take about 3 hours and 96,000 about 6. With an opinion it should be about the same (not timed).
 
 ## Dropped: players of any skill, going for n (23 December)
 
@@ -1444,6 +1509,7 @@ How strong is a network of each size, when all are trained from random weights b
 - **One pruner and one table favour the sizes near the one they were fitted to.** That is part of the price of one simple recipe, and is said beside the result.
 - **Beside them, the best known network at each size:** without search from [the frontier table](results/size-frontier.csv) and [the smallest networks](models/small/README.md); with search, in the same races, 4,161 weights (copy 2 at .0005), 13,342 (`xs2-tetris-4-20000.bin`) and 51,898 (`tetris-only-1-24000-avg3000.bin`). They were picked as the best of several, so the gap includes that luck.
 - This describes a curve. Nothing is accepted or rejected by it.
+- **More updates for the small sizes, fixed 24 December, 02:03 UTC, before any of it was trained:** at 52,800 updates 1,001, 4,245 and 13,601 weights had gained 3.76, 0.24 and 0.64 since 27,800, so none has levelled off by the rule above. The same runs go on to 105,600, the mark Turbo7's four at 32,809 weights have reached, 4,245 first, then 1,001, then 13,601. The gain over that doubling will be shown as it is. The final search races stay at 52,800 for every size, so that they compare equal updates. The 92,497 isn't taken further without a decision.
 - **First round, 20:00 UTC:** the search races stopped at half, blocks 0–3 and 1,024 races a network, so that training could go on. They used the marks reached by then: 27,800 for the three small sizes, 52,800 at 32,809 weights and 8,200 at 92,497. The final round is as planned. [Results so far](RECIPE.md#strength-against-size).
 
 ## Playing to win with the new best network (fixed 23 December, 14:05 UTC, before its correction was trained and before any of these starts)
@@ -1553,6 +1619,7 @@ At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-
 - **Same search:** the 3 best landings, one ahead, when log risk is above -10. Replay seeds 47 and 48, 2M pieces, both together.
 - **Equal time a move:** the quicker network starts its search at a lower risk, until its time a move is within 5% of the other's at -10. That's set on an idle core with `SWIFT=1`, both taking turns, before any life at that setting is estimated. Then the same replays.
 - **At equal time it's level** from 2.7M to 6.1M, within 1.5 times either way. Under 2.7M it's worse, over 6.1M better. Replay error is about 10% on each side, and one start each says little about training luck, so a narrower band would claim too much.
+- **Settings, fixed at 01:55 UTC before any life was estimated:** seed 87 finished at 19,500 updates with 96.5% of its Tetrises in column 10. Its price is 77,321 Tetrises a life, from the table; on 1M other pieces that gives 39.6% without search and 39.7% with it. At -10 it takes 0.42 of the other network's time a move, so for equal time it searches above **-11.5** (0.956 ± 0.004, a core each, 300,000 pieces a time). Below about -12 it would search on nearly every move, at six times the time.
 - **Expected:** worse with the same search, perhaps 1 to 2M, and near the lower edge at equal time. Lives have grown steeply with size before ([five times from 13,342 to 51,898 weights](RESULTS.md#tetrises-per-life-against-size)).
 - **Cost:** about 3 core-hours with the judging.
 
@@ -1984,6 +2051,8 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 
 **At 12,500 updates:** only the main well, the rate and the price. It stops there only if clean play is more than 5 points from 60%, which would mean the price can't hold it.
 
+**Passed (01:53 UTC).** Clean play is at 59.3%, with a life worth 1,682 Tetrises and 1 death in 300,000 pieces. The main well is column 10, with 77% of Tetrises, and column 1 has 9%. It trains on to 42,900.
+
 **Judging, as the larger dial was [with search](#how-long-does-the-larger-dial-live-with-search-at-54-to-64-fixed-23-december-2028-utc-before-any-life):** Tetrises a life at 60%, best 3 landings one ahead on risky boards, [`tools/searchedlives.py`](tools/searchedlives.py), 4M pieces, replay seed 47. The dial makes 127,000 (115,000–140,000) at 60.1%.
 
 - **When to search is set by time alone.** The dial searches above a log risk of -7, for 1.06 times the time of playing without. With another discount the same number means another risk, so this network gets the whole-number level whose time is nearest 1.06 times, measured before any life.
@@ -2065,3 +2134,12 @@ The app's rooms and its luck ask Zen #38 how many points the next 100 pieces wil
 - **Beside it:** how often and how far each goes below zero, and how often topping out raises the race score by more than 200.
 - **If only 1 fails,** a short extra training near death that keeps its play. A separate small network only if that fails too.
 - **Then luck is measured again with it:** the 3,700, the pulls for each setting and past ±2, the suggested settings and the example boards.
+
+### Luck, measured again with it (fixed 24 December, 01:49 UTC, before any of its games)
+
+Luck is judged by each piece's best landing: its points now plus `nes-value`'s next 100 pieces, with the curve. **Players:** `nes-value` as the app plays it (pieces left worked out from the lines), alone and slipping on 2%, 5% and 10% of moves, and dist5. The app's 130-line game.
+
+- **A typical game's luck** is its place among the player's own ordinary games by the luck of its pieces, on the bell curve: the median over the games. A level of 1 should be about one deviation.
+- **Choosing**, 3,500 ordinary games (1 on) and 400 at each pull (2,100,001 on), with 3,700 standing in: the new number divides the pull so that ±1 gives 1.00 on average over the five players, both signs together, rounded to 50. Then each half level gets the pull that gives it on average, rounded to .05. Past ±2 the pull goes on as steeply as from ±1.5 to ±2.
+- **Test**, 500 fresh games a level and player, 5,000,001 on: a typical game within .4 of its level for every player that finishes most games, as before. ±3, ±5 and ±10 are reported, not tested.
+- **Suggested settings** in rooms: the rule stays 4 × ln(pace ratio) either way unless fresh room games, 1,000 a level and player, say another number from 6 to 10 in place of its 8 brings matches closer to even by more than 1 point on average.

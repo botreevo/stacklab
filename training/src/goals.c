@@ -72,6 +72,9 @@ _Static_assert(SPATIAL&&!DEEP&&DELTA==2&&CAP==100&&SPREAD&&!TEN&&THREADS==1,"bui
 enum {K=10,Streams=64,N=BATCH,Mini=100,Epochs=3};
 typedef struct {float w[D+1][K];} Head;
 static struct {Head net,target,m,v;} head;
+#ifdef MASKED
+static void masked(Net *g,Head *h);
+#endif
 // The exact table, as in ten.h: boards that need every cell for one more Tetris, the last piece a known I.
 static uint64_t *tenKeys;static float *tenValues;static uint64_t tenMask;static int tenDepth;
 static uint64_t tenHash(uint64_t k){k=(k^k>>31)*0x9e3779b97f4a7c15ull;return k^k>>29;}
@@ -207,7 +210,11 @@ static void train(void){
     for(int h=0;h<D;h++){float a=0;for(int k=0;k<K;k++){a+=d[k]*head.net.w[h][k];gh.w[h][k]+=d[k]*c.sum[h];}pull[h]=a;}
     backBoth(&c,0,0,&g,&dt,&e->b);
    }
-   kernelGradient(&g,&dt);update(&g);
+   kernelGradient(&g,&dt);
+#ifdef MASKED // tiny.c: some weights stay 0
+   masked(&g,&gh);
+#endif
+   update(&g);
    for(int h=0;h<=D;h++)for(int k=0;k<K;k++)step(&head.net.w[h][k],&head.m.w[h][k],&head.v.w[h][k],gh.w[h][k]);
   }
  }

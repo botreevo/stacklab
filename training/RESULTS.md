@@ -738,7 +738,48 @@ This is the best one, a [238-weight network](models/early/README.md) after 50 up
 | ![First half at 3.5](results/weakened/learned/learned-game-3.5-1.png) | ![First half at 2](results/weakened/learned/learned-game-2-1.png) | ![First half at 1](results/weakened/learned/learned-game-1-1.png) |
 | ![Second half at 3.5](results/weakened/learned/learned-game-3.5-2.png) | ![Second half at 2](results/weakened/learned/learned-game-2-2.png) | ![Second half at 1](results/weakened/learned/learned-game-1-2.png) |
 
+**All five seeds at about 1 Tetris,** each on the same pieces: the deal above, and the next one.
+
+| Seed | Tetrises | Topped out | Moves that cover a hole needlessly |
+|---:|---:|---:|---:|
+| 1 | 1.05 | 65% | 4.9% |
+| 2 | 1.07 | 22% | 2.7% |
+| 3 | 1.12 | 53% | 13.2% |
+| 4 | 1.04 | 42% | 9.2% |
+| 5 | 1.00 | 80% | 5.0% |
+
+So the look belongs partly to the seed. All five top out less than the random opinion did (91%) and make fewer needless holes (15.8%), but only seed 2 does both well. Seeds 1 and 5 build towers and top out. Seed 3 buries nearly as much as the random one. Seed 4 often stays low as seed 2 does, with more holes.
+
+| Deal 1 | Deal 2 |
+|---|---|
+| ![Five seeds on deal 1](results/weakened/learned/five-game-deal1.png) | ![Five seeds on deal 2](results/weakened/learned/five-game-deal2.png) |
+
 Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and the tools of the sections above.
+
+### Less than one unit
+
+[Turbo12's finer steps](models/tiny/) below [one unit switched on](#one-network-with-units-switched-on): only some of that unit's 109 weights are on, and each sample was trained that way for 100 seconds. These are seed 1. On my 400 deals, beside the [learned opinions](#a-learned-opinion):
+
+| Player | Tetrises | Topped out | Needless holes, % of moves | In the first 20 pieces | Covered holes after 50 pieces |
+|---|---:|---:|---:|---:|---:|
+| One unit, 92 weights | 1.12 | 54% | 10.3% | 19.5% | 9.3 |
+| Small early network's opinion | 1.07 | 22% | 2.7% | 1.8% | 2.2 |
+| Large early network's opinion | 1.01 | 38% | 12.2% | 12.1% | 5.3 |
+| One unit, 94 weights | 1.58 | 46% | 9.7% | 15.6% | 6.6 |
+| Small early network's opinion | 2.01 | 32% | 2.4% | 1.0% | 0.8 |
+| Large early network's opinion | 1.98 | 30% | 9.1% | 5.6% | 3.4 |
+
+- **It reaches a beginner's strength with nothing made up,** but the way there is steep: 92 weights make 1.12, 94 make 1.58 and 96 make 3.37. Turbo12's second seed lands in the same places, so it's stairs, with nothing between about 1.6 and 3.4.
+- **It fumbles the opening,** then plays fairly tidily on top of the mess, as [very early networks](#which-kind-of-weak-play-looks-right) do. Hardly a game gets to 50 pieces without a covered hole.
+
+[Every sample](results/weakened/tiny/tiny-needless.csv). The boards and games below were chosen by the rules above. No sample makes 2 Tetrises, so 94 weights stands there with its 1.6.
+
+| About 1 Tetris | About 2 Tetrises |
+|---|---|
+| ![game part 1, about 1](results/weakened/tiny/tiny-game-1-1.png) | ![game part 1, about 2](results/weakened/tiny/tiny-game-2-1.png) |
+| ![game part 2, about 1](results/weakened/tiny/tiny-game-1-2.png) | ![game part 2, about 2](results/weakened/tiny/tiny-game-2-2.png) |
+| ![moves part 1, about 1](results/weakened/tiny/tiny-moves-1-1.png) | ![moves part 1, about 2](results/weakened/tiny/tiny-moves-2-1.png) |
+| ![moves part 2, about 1](results/weakened/tiny/tiny-moves-1-2.png) | ![moves part 2, about 2](results/weakened/tiny/tiny-moves-2-2.png) |
 
 ### The goals networks in 16 and 8 bits
 
@@ -5894,6 +5935,53 @@ The typical game's place among 3,500 ordinary ones by the luck of its pieces, on
 - **It needn't know that the game ends.** On the same pieces, telling Zen the pieces left changed the average by 165 ± 75 points at -2 and 149 ± 58 at +2, in both cases towards weaker luck.
 
 [Every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
+
+#### Luck in place of a score handicap in rooms
+
+**Suggested luck evens up matches in the TurboStack app's rooms about as well as anyone could ask if it may go to ±3.5: the weaker player wins within 6 points of half the time on average, against 13 with a stop at ±2 and 30 with no luck.** The better player gets bad luck and the weaker one good luck, each 4 x ln(the ratio of their paces), in half steps. The pace is the race score over time, from three matches. Judged by Zen #38, the app's network then.
+
+| Mean distance from an even match, points | Pairings | No luck | Stop at ±2 | Stop at ±3.5 |
+|---|---:|---:|---:|---:|
+| All | 100 | 30.2 | 13.4 | **5.6** |
+| Paces over 1.65 times apart | 63 | 41.1 | 20.0 | **8.0** |
+| Nearer | 37 | 11.8 | 2.1 | 1.6 |
+
+Five kinds of player at seven pairs of speeds, 1,000 fresh games a player and level. The 8 behind it (4 either way) was the best on other games, and the stop at 3.5 had to come under 10 points and beat ±2 there, fixed before looking.
+
+- **Three more matches at the suggested setting** improve it to 4.3.
+- **Where it misses:** a strong player against one who slips on 10% of moves stays at 27 to 43% for the weaker one, and two different weak players can end up as far as 73% the other way.
+- **A level is about one standard deviation up to 2, and less beyond.** A typical strong game: +1.90 at +2, +2.47 at +3, +3.19 at +5. For one slipping on 5%: 2.21, 2.86, 3.33. Below -2 it stays between -2 and -2.6, because the game ends sooner: at -5 the strong player averages 1,800 points, where it's 27,100 with no luck.
+
+[Every pairing](results/rooms/setting-zen38.csv), [far levels](results/rooms/far-levels-zen38.csv). [`src/roomluck.c`](src/roomluck.c), [`tools/roomluck.py`](tools/roomluck.py). How everyone in a room shares one set of draws is in [app-luck](app-luck/README.md#in-rooms-everyone-on-one-set-of-draws).
+
+#### A race score that never goes below zero
+
+**`nes-value` with a curve on its output can replace Zen #38 for the TurboStack app's race score and luck: it forecasts the next 100 pieces better on boards that come from play, never goes below zero, and picks winners as well. It failed one of the three tests I'd fixed, because of random junk boards.** The points to come are 500 × (x + √(x² + .01)), x being the network's output with 100 pieces left ([exact arithmetic and test boards](app/README.md#keep-it-above-zero)). No training.
+
+Points `nes-value` itself then made in the next 100 pieces, against the forecasts. A typical miss is the root of the mean squared error, most of it luck.
+
+| Boards | Points that came | Zen #38 | With the curve | Typical miss: #38 | With the curve |
+|---|---:|---:|---:|---:|---:|
+| Its own games and ones with 2-30% slips, stack under 13 | 8,182 | 7,058 | 8,463 | 2,071 | **1,736** |
+| Slipping games, stack 13 and up | 4,463 | 3,469 | 4,648 | 2,274 | **1,975** |
+| From play, height 14 | 5,874 | 4,834 | 6,046 | | |
+| From play, height 15 | 4,378 | 3,238 | 4,409 | | |
+| Random junk, under 13 | 1,901 | 4,199 | 5,076 | **2,767** | 3,558 |
+| Random junk, 13 and up | 1,119 | -1,230 | 2,801 | 12,375 | **2,191** |
+
+- **The failed test:** I'd asked for a mean within 10% at every height from 10 up. It's 11 to 14% too high there. A fifth of my boards were junk, and that's where it all comes from: on boards from play it's 1 to 6% too high at every height. Nobody's game makes boards like that, so it wasn't trained further.
+- **Below zero:** without the curve `nes-value` does it as well, on 20% of boards 15 high and down to -6,518. #38: 24%, down to -106,446.
+- **Topping out raised the race score by more than 200** in 30% of 1,851 deaths with #38 and 42% with plain `nes-value`. With the curve, in none: 39 points at most.
+- **Picking the winner,** read every 25 pieces to 300 in about 500 pairs of equal players each:
+
+| Player | #38 right | With the curve | Difference |
+|---|---:|---:|---:|
+| `nes-value` | 68.9% | 69.0% | +0.1 ± 0.2 |
+| dist5 | 70.0% | 70.1% | +0.1 ± 0.3 |
+| dist5, slips 5% | 83.8% | 83.6% | -0.1 ± 0.2 |
+| dist5, slips 10% | 93.8% | 94.0% | +0.3 ± 0.1 |
+
+39,000 boards from 8,000 starts, 1,000 games of 400 pieces a player. [Every kind of board and height](results/forecast/boards.csv), [races](results/forecast/races.csv), [deaths](results/forecast/topouts.csv). [`src/aheadcheck.c`](src/aheadcheck.c), [`tools/aheadcheck.py`](tools/aheadcheck.py).
 
 #### What each player will finish on, shown live
 

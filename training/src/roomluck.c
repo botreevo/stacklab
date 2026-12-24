@@ -1,7 +1,7 @@
 /* Games of a match in one of the TurboStack app's rooms, each player on their own luck and all on one set of random draws (shared below, app-luck/luck.js in words).
    A game doesn't depend on who else plays, so players and levels are played one at a time and paired up afterwards.
-     roomluck PLAYER SLIP PULL FIRST GAMES PIECES > file     PLAYER as in appluck.c, slips on that share of moves. DATA as there. LATE=1 takes the odds from the board one move earlier
-   Out, for each game: PIECES+1 int32: pieces landed, then after each the score as the room counts it, score + Zen's forecast - its forecast of an empty board, in points; then PIECES bytes, the pieces dealt
+     roomluck PLAYER SLIP PULL FIRST GAMES PIECES > file     PLAYER as in appluck.c, slips on that share of moves. DATA as there. JUDGE=next uses nes-value with the curve for the luck and the race score, not Zen #38. LATE=1 takes the odds from the board one move earlier
+   Out, for each game: PIECES+1 int32: pieces landed, then after each the score as the room counts it, score + the judge's forecast - its forecast of an empty board, in points; then PIECES bytes, the pieces dealt
    (7 past the end). A stack over 15 rows or no room for the piece ends a game, with nothing to come.
      roomluck even SEED N      today's pieces and the shared ones at even odds, side by side
    gcc -std=gnu11 -O3 -march=native -ffast-math -w -Isrc src/roomluck.c -lm -o roomluck */
@@ -17,8 +17,8 @@ static int shared(uint32_t seed,int turn,int today,const double*p){
 int main(int argc,char**argv){
  initTables();zenOpen();distOpen();room=1;
  if(argc==4&&!strcmp(argv[1],"even")){Pieces r={(uint32_t)atoi(argv[2])};double p[7];for(int i=0;i<7;i++)p[i]=1./7;for(int n=0;n<atoi(argv[3]);n++){int t=(int)floor(uniform(&r)*7);printf("%d %d\n",t,shared(atoi(argv[2]),n,t,p));}return 0;}
- assert(argc==7);Judge J=judge("roll"),P=judge(argv[1]);double slip=atof(argv[2]),pull=atof(argv[3]);int first=atoi(argv[4]),games=atoi(argv[5]),N=atoi(argv[6]),late=!!getenv("LATE");
- int same=P.zen==2;static Look l,o;Board none={0};float empty=zen(&none,100);int32_t*out=malloc(4*N+4);uint8_t*dealt=malloc(N);
+ assert(argc==7);const char*by=getenv("JUDGE")?getenv("JUDGE"):"roll";Judge J=judge(by),P=judge(argv[1]);double slip=atof(argv[2]),pull=atof(argv[3]);int first=atoi(argv[4]),games=atoi(argv[5]),N=atoi(argv[6]),late=!!getenv("LATE");
+ int same=P.zen==J.zen;static Look l,o;Board none={0};float empty=worth(J,&none);int32_t*out=malloc(4*N+4);uint8_t*dealt=malloc(N);
  for(int g=first;g<first+games;g++){
   Pieces r={(uint32_t)g},s={(uint32_t)g*2654435761u^0x51a95e11u};Board b={0};memset(dealt,7,N);double before[7];int n=0;
   for(int i=0;i<=N;i++)out[i]=0;
@@ -31,7 +31,7 @@ int main(int argc,char**argv){
    if(same)a=l.a[k],m=l.count[k],at=l.at[k];else{a=own;m=choices(&b,k,own);float v=-1e30;for(int i=0;i<m;i++){float q=worth(P,own+i);if(q>v)v=q,at=i;}}
    if(!m){b.finished=1;out[n]=out[n?n:0];break;}
    Board to=a[at];if(slip>0&&uniform(&s)<slip){Board near[MAXC];int f=nearLandings(&b,k,&to,near);if(f)to=near[(int)(uniform(&s)*f)];}
-   b=to;n++;out[n]=lrintf(b.score+(b.finished?0:zen(&b,100))-empty);if(b.finished)break;}
+   b=to;n++;out[n]=lrintf(worth(J,&b)-empty);if(b.finished)break;}
   if(b.finished){for(int i=n;i<N;i++)out[i+1]=lrintf(b.score-empty);if(n)out[n]=lrintf(b.score-empty);}
   out[0]=b.finished?n:N+1;fwrite(out,4,N+1,stdout);fwrite(dealt,1,N,stdout);}
 }

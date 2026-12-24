@@ -1,0 +1,6 @@
+player,Tetrises,topped out %,covers a hole needlessly % of moves,the same in the first 20 pieces %,extra holes a time,moves between needless holes,loses .05 Tetrises % of moves,loses .5 % of moves
+cells-3,0.01,100,10.8,14.9,2.5,9,54.0,15.2
+cells-4,3.66,28,6.5,7.2,3.2,15,18.7,0.8
+weights-92,1.12,54,10.3,19.5,2.4,10,31.5,3.1
+weights-94,1.58,46,9.7,15.6,2.8,10,29.1,2.4
+weights-96,3.37,21,7.0,6.8,3.5,14,19.9,0.9

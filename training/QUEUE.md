@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 13:57. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 14:05. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -16,7 +16,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 |---|---|---|---|
 | Turbo7 | **Long lives with a larger network:** 318,862 weights, 2.8 times the benchmark's, in the same one-stage 40% recipe. It stops at 7,000 updates if it isn't level with the benchmark's recipe there. Done: both columns and size matter; at equal time three times the weights made 4.6 times the Tetrises a life | Turbo15's three 92,497 networks at 52,800 updates come first when they land, timed and raced at the record network's time | at equal time about 14:15 on the 24th |
 | Turbo1 | **The deciding race at 1,000 pieces:** the record network with the new pruner and more search on boards with holes, 16,384 races on blocks 700–763. Done: the new pruner alone gains 0.097 ± 0.030 Tetrises in the same time | To be chosen when it finishes | about 16:10 on the 24th |
-| Turbo2 | **340 pieces: confirming a stronger player,** 24,576 fresh races at the record's time. Turbo9's third pruner and wider search on boards with holes led by 0.034 ± 0.010 Tetrises over 12,288 races, 2.5 errors by blocks | To be proposed after the result | about 14:00 on the 24th |
+| Turbo2 | New 340 record confirmed (+0.042 ± 0.007). Now teaching the record network for fast play, from its own positions with two-ahead search as the lesson; judged at equal time against the best player we have at each speed | Third pruner and the holes split at 0.04–0.2 ms, on whichever network wins | ~16:10 |
 | Turbo3 | **Can learning from its own search make the 40% endless player live longer?** 4,000 more updates with the search choosing the moves, against the same without it. Done: teaching adds about 0.25 Tetrises at 40 µs at every size, and 13,342 weights end level with 32,809 (RESULTS.md, "What teaching adds at each size") | The same two pieces ahead, if one ahead helps and Turbo9's pruner makes it cheap | about 14:45 on the 24th |
 | Turbo6 | **Playing to win:** is aiming to win worth more or less when both sides think longer? Matches at 0.3, 1 and 3.5 times today's time. Done: a few playouts during play are no better than more search (+0.1 ± 0.1 points of win share at equal time) | The win player's correction made as fast as the points network in the fast build, then whether the network can learn from a longer search | about 15:15 on the 24th |
 | Turbo4 | **The simplest recipe, made shorter:** can its pruner step be cut, or dropped altogether, and what does less training buy? Done: the whole recipe from one command and a new seed makes 24.21 Tetrises, 0.174 ± 0.013 behind the record network at equal time, for 10 core-hours (3.3 hours on four cores), with nothing mended by hand | One write-up with Turbo12's second seed | about 14:15 on the 24th |

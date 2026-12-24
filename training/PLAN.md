@@ -2856,6 +2856,17 @@ It comes before the larger dial, whose network may be replaced this morning. [`m
 - **My guess:** offline it passes easily. On play it gains less than at 340 pieces with the record network, as this player looks at about 30 boards a move, not 800, so it's saved from few lost replies.
 - **Script:** [`tools/prunesmall.sh`](tools/prunesmall.sh). If Turbo2's race of the first new pruner comes out level, this stops until the coordinator says otherwise.
 
+### The same for the regrown dial at 10,000 pieces (fixed 24 December, 08:10 UTC, before any labels)
+
+Turbo10's [regrown dial](models/tetris-s24-36-24-96-high-dial-3.bin) plays with best 3, two ahead, 1 reply. Keeping 97% of replies in place of 80% gained its parent 6.3 ± 1.2 Tetrises a race, so its pruner also loses good replies.
+
+- **Training:** labels by the dial in its own 10,000-piece races, a life priced by the pieces left, 10 minutes on four cores. Then the winning recipe from its own pruner, one seed: 40,000 steps, weight by losses 3, temperature 20.
+- **Offline, on new boards, at as many replies as the old one keeps at 80%:** value lost over all boards falls by at least a third, and on no kind of board (no, one, or more covered holes) does it rise by more than two errors. The points here include deaths worth thousands of Tetrises, so the old limit of 0.3 points means nothing. The same is shown at 97%.
+- **Then races straight away,** as gains here are large beside the luck: 1,024 races of 10,000 pieces on blocks 24–27, paired with the stored ones of the old pruner at 80%, luck out. The new pruner's share is set beforehand so that as many boards are valued a move, on 8 races of block 23. **It passes if** it leads by more than 2.5 standard errors.
+- **If it passes,** the same at 97%'s number of boards, on blocks 26–27, 512 races. That shows whether anything is left to gain at the record candidate's setting. My guess is little.
+- Blocks 24–27 are development, played before by these dials. Blocks 28–31 stay for a deciding race.
+- **Order:** this goes before the small network, as the coordinator asked. Script: [`tools/prunedial.sh`](tools/prunedial.sh).
+
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)
 

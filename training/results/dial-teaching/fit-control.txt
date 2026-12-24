@@ -1,0 +1,8 @@
+3000000 boards, 300006 held out; own values agree to 0.008 points or thousandths of log risk
+step 0 2s | race points 0.0% risk 0.0% worth -0.0% (0.115 to 0.115) | danger points -0.0% risk -0.0% worth -0.0% (7.826 to 7.826) | prices points -0.0% risk -0.0% worth 0.0% (131.318 to 131.318)
+step 10000 165s | race points 5.0% risk 4.5% worth 21.8% (0.115 to 0.101) | danger points 10.1% risk 7.6% worth 12.1% (7.826 to 7.338) | prices points 9.8% risk 6.4% worth 1.0% (131.318 to 130.640)
+step 20000 312s | race points 6.7% risk 3.3% worth -3.4% (0.115 to 0.116) | danger points 13.9% risk 11.8% worth 15.7% (7.826 to 7.187) | prices points 12.1% risk 10.1% worth 4.8% (131.318 to 128.112)
+step 30000 439s | race points 7.9% risk 2.1% worth 13.7% (0.115 to 0.106) | danger points 11.7% risk 12.0% worth 15.7% (7.826 to 7.184) | prices points 11.3% risk 10.2% worth 2.7% (131.318 to 129.521)
+step 40000 549s | race points 9.2% risk 8.9% worth 14.3% (0.115 to 0.106) | danger points 15.1% risk 12.4% worth 14.9% (7.826 to 7.218) | prices points 14.1% risk 10.3% worth -1.0% (131.318 to 131.991)
+step 50000 682s | race points 10.3% risk 9.3% worth 24.9% (0.115 to 0.099) | danger points 15.9% risk 13.7% worth 19.0% (7.826 to 7.043) | prices points 14.7% risk 11.7% worth 5.1% (131.318 to 127.959)
+step 60000 862s | race points 9.7% risk 10.1% worth 22.4% (0.115 to 0.101) | danger points 16.0% risk 13.8% worth 17.9% (7.826 to 7.093) | prices points 14.8% risk 11.9% worth 2.1% (131.318 to 129.941)

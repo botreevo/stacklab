@@ -3767,6 +3767,20 @@ The 340 record came from teaching the network what its search finds behind the b
 
 With search, the new network chooses otherwise on 2.5% of 40,000 ordinary positions, and gains **1.41 ± 0.61 Tetrises a race** by the old network's look 5 ahead: over the mark of 1, and 2.3 standard errors. That's about a tenth of the ceiling of stop 1. On 10,000 dangerous positions it chooses otherwise on 3.7%: -0.002 ± 0.009 Tetrises a move, so not shown to be worse, but the error is wide. The control is being fitted ([figures](results/dial-teaching/)).
 
+**Closed, 16:05 UTC: the control does as well, so nothing is raced.** Same boards, same fit, labels only 1 piece ahead ([figures](results/dial-teaching/choices.txt), [every changed choice](results/dial-teaching/changed-choices.csv)):
+
+| With search, 40,000 ordinary positions | Chooses otherwise | Gain, Tetrises a race | Variance held by the ten largest |
+|---|---:|---:|---:|
+| Taught, 3 pieces ahead | 2.5% | 1.41 ± 0.61 | 85% |
+| Control, 1 piece ahead | 1.2% | 1.14 ± 0.45 | 88% |
+| Taught less control, paired | | **0.27 ± 0.43** | 81% |
+
+On 10,000 dangerous positions the two differ by 0.0001 ± 0.005 Tetrises a move, which says nothing either way.
+
+- **So the search's view isn't shown to add anything,** as with Turbo3's endless player. A difference of up to about 1.1 a race isn't ruled out.
+- **Both gains are weak evidence.** They rest on a handful of boards: one position gives each network 1.66 Tetrises, more than any other does. They're also the old network's own opinion, 5 ahead. The playout check of the changed choices (`diallabels play`) is written and tried, but wasn't needed.
+- **The hint left over:** one piece ahead is what ordinary training teaches. If the control's gain is real, the dial simply isn't trained out.
+
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.
 
 ## Does more time than 100 µs a move still lengthen a life at 40%? (fixed 24 December, 14:25 UTC, before any life or climb at these settings)

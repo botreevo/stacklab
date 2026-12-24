@@ -2337,3 +2337,13 @@ Luck is judged by each piece's best landing: its points now plus `nes-value`'s n
 - **Comparing them:** by the average departure from even odds, in nats a piece, over the pieces before the last three. For conditioning on an event of chance p the least possible is ln(1/p) in total, so a certain ten from 1 in 189 takes at least 5.2 nats a game, .054 a piece.
 - **Does the deal look normal?** The share of each piece, how often a piece comes twice running, the longest wait for an I and the longest run in games that get to the end, beside even deals.
 - **Games:** 1,000 a setting for the strong player and 4,000 for the weak ones, seeds 97,000,001 on; 20,000 at even odds.
+
+## The high dial grown again from a better parent (fixed 24 December, 03:01 UTC, before any training)
+
+The confirmed 10,000-piece player, the [larger dial](RESULTS.md), grew out of a one-stage 40% player that made about 3 million Tetrises a life with search. `tetris-s24-36-24-96-steady40-54.bin`, the same shape, makes 6.2 million. Does the better parent give a better dial?
+
+- **Leg 1:** `steady40-54` gets a dial that does nothing yet (`dial:` in `selfprice.c`; checked: 300,000 pieces at two prices, identical play). Then 11,700 updates exactly as the larger dial's first 11,700: one seed, `WAS=.99`, price range 1200 × 3 to 1200 × 60,000, rate falling over the last 2,925. The one difference in starting point besides the parent: the larger dial's parent already had a dial, for lower prices.
+- **Gate:** 10,000 pieces, no search, luck out by high dial 1, each player with its own rate table. The larger dial after its own first 11,700 updates made 623.3 ± 2.0 on block 0, but block 0 has been looked at often. So both play the same fresh development races, blocks 20–23, 1,024 each. **Pass: the new dial leads by at least 3 Tetrises and by more than two standard errors.** Otherwise it stops there. Race once; no extra races if it's close.
+- **If it passes, leg 2:** 11,700 more updates the same way, its own rate table and its own pruner. Then 512 races with search on blocks 24–25 (best 3 landings two ahead, 1 reply, kept to 80%), beside the finished larger dial with the same search. A lead of at least 3 and more than two standard errors is worth a second seed or a reserved block, for the coordinator to choose.
+- **Beside it, however the races go after a pass:** lives with search at 60% and 64%, against the larger dial's 127,000 and 30,500 Tetrises.
+- **Weak points:** one seed. The parent learned at a discount of .99 without fresh starts after death, and what made it good at 40% may not carry to 65%. The old line had 19,500 updates before leg 1, so total training differs too.

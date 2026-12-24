@@ -2670,6 +2670,31 @@ Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as the benchmark,
 
 Network `models/tetris-s40-60-40-160-steady40-103-short.bin`, played at 4,195,917,086 points a life (3,496,598 Tetrises), from its [rate table](results/endless-larger/rates.csv). [Lives](results/endless-larger/lives.csv), [at 7,000 updates](results/endless-larger/lives-at-7000.csv), [times](results/endless-larger/timing.csv), [play](results/endless-larger/play.csv), [starts](results/endless-larger/starts-at-4000.csv), [log](results/endless-larger/log-103.csv). Rules in [PLAN.md](PLAN.md).
 
+#### A slow average doesn't replace the falling learning rate, which is worth half as much life again
+
+**Averaging the weights neither saves training nor lengthens the 40% player's life.** The averages picked by the plan's rule make 0.49 times the finished network's Tetrises a life at 14,625 updates (0.41–0.58) and 0.69 times at 19,500 (0.58–0.82). At 340 pieces without search [an average beats a falling finish](#a-slow-average-instead-of-a-decayed-finish), so that doesn't carry over.
+
+**What matters is the falling rate itself.** With the same 19,500 updates and the same path to 14,625, letting the rate fall over the last 4,875 makes 1.51 times the life of keeping it up (1.26–1.81).
+
+The benchmark's shape and recipe, seed 61. Best 3, one ahead, at the finished network's time (39 µs a move, with [Turbo9's pruner](PLAN.md) and boards above -10 searched whole), each at its own price for 40%. Replay seeds 47 and 48 together, 95% intervals.
+
+| Tetrises a life | At 14,625 updates | At 19,500 |
+|---|---:|---:|
+| **Finished, the rate falling from 14,625** | | **8.97M (7.87–10.24M)** |
+| Plain network, full rate throughout | 4.31M (3.83–4.84M) | 5.95M (5.25–6.75M) |
+| Average over about 1,000 updates | 4.37M (3.85–4.96M) | 6.16M (5.47–6.93M) |
+| Average over about 3,000 updates | 2.79M (2.37–3.29M) | 7.05M (6.25–7.94M) |
+
+- **Against the plain network,** the 1,000 average is level at both points: 1.01 times (0.85–1.20) and 1.03 (0.87–1.23). The 3,000 is worse at 14,625, 0.65 times (0.53–0.79), and perhaps better at 19,500, 1.18 (1.00–1.41), where it's still short of the finished one.
+- **Don't judge a run by a network from its middle.** The last 4,875 updates of the finished run doubled its life (2.1 times, 1.7–2.5). At the full rate the same updates gave 1.38 (1.16–1.64).
+- **Stopped early, against the plan.** It said nine fresh replay seeds would be played whatever the first ones showed. The marks were 1.15 times for a longer life, and an interval above 0.87 for the cheaper one. At 0.69 and 0.49 no plausible draw reaches either, and stopping for failure can't make a false pass.
+- **The plain networks were added after the averages' result,** to tell whether averaging hurt or the finish helped.
+- **One training run,** so this doesn't measure how the finish's worth varies from seed to seed.
+- **Averages read risk differently.** A network's risk for a safe board is still falling during training, so an average, which lags, puts every board higher: by up to 2 in the log here. The search threshold has to move with it. One bias and the price were shifted to match, which changes no choice.
+- **Cost:** about 5 core-hours to train and 5 to judge.
+
+[Lives](results/endless-averages/lives.csv), [rate tables](results/endless-averages/rates.csv), [times](results/endless-averages/timing.csv), [log](results/endless-averages/log-61.csv). Rules in [PLAN.md](PLAN.md). To keep averages in any run of `endless40.sh`, set `AVERAGES=1000,3000`.
+
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 
 **The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts, nor looking further ahead.** No player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. All were stopped by rules fixed beforehand, before any race.

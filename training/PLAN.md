@@ -1960,6 +1960,7 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 - **Half length,** because at 340 pieces the second 52,800 updates gained 0.03 with search.
 - **Races:** 10,000 pieces, blocks 24–25, 512 a player, once. Turbo12 plays the record player there too (kept to 97%; only its 80% version was stored on these blocks), and the finished 340 recipe from seeds 20261224 and 20261225. Luck out by high dial 1, ± race luck, paired. One pruner and table for all arms, seed 20261224's, and one price of a look each, set by timing alone to the record player's time a move.
 - **A part is kept** if it gains at least 5 Tetrises and more than two errors. B, C and D are judged against A, D also against B and C, and E against D. If two arms are level, the one with fewer parts wins. All are reported.
+- **A and B are priced and raced while C, D and E still train (fixed 24 December, 19:00 UTC, before any price was read or race played).** Prices by the clock as in arm A below, but with the other cores training. So each is timed again once nothing else runs. If it's then more than 0.05 off the record player's time a move, its price is set again and its races are played again. My build repeats two of Turbo12's stored races exactly.
 - **Closer than 14 Tetrises counts as close (fixed 24 December, 13:05 UTC, after arm A and before any arm is trained).** The finished recipe's two seeds came out 13.6 ± 3.8 apart, so 5 is well within what a seed can do. A part that gains between 5 and 14 is reported as not settled, and the simpler arm is taken. Only 14 or more, and more than two errors, keeps a part.
 - **The arms go ahead:** [arm A](#arm-a-with-both-seeds-of-the-finished-recipe-fixed-24-december-1145-utc-before-its-prices-and-any-race) lost 125 ± 7 Tetrises a race more to dying than the record player did, and makes 30 more when it lives. They start when the small sizes finish.
 - **A higher price on dying at play, with nothing trained, can't be tried on arm A.** Pricing a death needs a chance of dying for each board, and the recipe trains no survival output, only the Tetrises to come ([the same at 1,000 pieces](RECIPE.md#the-same-players-at-1000-pieces)). So the arms' bar is arm A as it is. Asked by the coordinator, 24 December.
@@ -2132,7 +2133,25 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 - **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later.
 - **Also reported:** best 3 above -14.6 by `searchlives.py`, seeds 51 and 52, beside the record player's; Tetris rate, percent of max on 1M pieces (seed 1610), core-hours, main well.
 
+## Is a longer, gentler finish better in the 40% recipe? (fixed 24 December, 19:08 UTC, before any of its training; approved by the coordinator 19:03)
+
+Letting the learning rate fall over the last quarter of 19,500 updates makes [1.51 times the life](RESULTS.md#a-slow-average-doesnt-replace-the-falling-learning-rate-which-is-worth-half-as-much-life-again) of keeping it up. Every endless run has used a quarter; nobody has varied it. At the same total cost, is more better?
+
+- **Training:** the benchmark's shape, seed 61, 19,500 updates in all, carried on from the state at 3,900 that gave the stored path. **Two arms** (`FALL=` in [`endless40.sh`](tools/endless40.sh)): *half*, the rate falling from update 9,750, and *all*, from 4,000, where the short start ends. The fall is the same straight line to 3%. Each log must match the stored one up to where its fall begins.
+- **Against** `models/tetris-s24-36-24-96-steady40-61-short.bin`, whose rate falls over the last quarter, from 14,625.
+- **Player and settings** as in the test below: best 3, one ahead, the fixed pruner, each network at its own price for 40% (seed 71) and above whatever threshold takes within 5% of the present network's time at -14.6. A rate outside 40 ± 0.5% over 2M pieces is put right and run again. If a network's scale of risk needs moving, it's done as there. All fixed before any life.
+- **The pick:** the arm with the longer life on replay seeds 47 and 48.
+- **Early stop:** if that arm makes less than 0.95 times the present network's life on those two seeds (8.97M, already measured), it ends there.
+- **The test:** the picked arm and the present network on nine fresh replay seeds, 101 to 109, all played.
+- **It passes** at 1.15 times or more with the 95% interval above 1. The ratio's error should be about 4.5%, so a true 1.25 passes 97 times in 100, a true 1.15 half the time, and no gain about once in a thousand.
+- **Also reported, deciding nothing:** the price through each fall, which every log holds, so that a loss can be put down to the price lagging or not; and each network's own training price at the end, since the arms cost the same.
+- **If it passes,** a second training seed at 19,500 before any long run is changed.
+- **I expect** a pass one time in four. The price is still climbing fast between 4,000 and 10,000 updates, and a low rate may not follow it.
+- **Cost:** 8.5 core-hours to train, 6.5 to judge. About 10 in all if it stops early.
+
 ## Can a slow average replace the falling learning rate in the 40% recipe? (fixed 24 December, 14:25 UTC, before any of its training; approved by the coordinator 14:12)
+
+**Result (19:02 UTC): it fails both ways, and the falling rate is worth 1.51 times the life by itself.** Stopped after the two picking seeds, before the nine fresh ones. [Full result](RESULTS.md#a-slow-average-doesnt-replace-the-falling-learning-rate-which-is-worth-half-as-much-life-again).
 
 Every endless 40% network ends with a last quarter of its updates at a falling learning rate. At 340 pieces [a slow average of the weights](RESULTS.md#a-slow-average-instead-of-a-decayed-finish) beats that finish by about 0.6 points of the most possible without search, and costs nothing. I find no endless network that was ever averaged. If it works here, either the last quarter of training is saved, or the same training gives a longer life. It would also let a long run be judged at any point without a finish.
 
@@ -4111,7 +4130,7 @@ Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlo
 - **If it fails,** this recipe is taken as used up at 10,000 pieces.
 - **Expected:** 2 to 4 Tetrises without search.
 
-## Could the 40% player learn from its own play on dangerous boards? A ceiling first (fixed 24 December, 18:55 UTC, before any position that counts)
+## Could the 40% player learn from its own play on dangerous boards? A ceiling first (fixed 24 December, 18:45 UTC, before any position that counts)
 
 By Turbo5, asked by the coordinator. At 340 pieces the record network gained from [playing close calls out and fitting to them](RESULTS.md#four-times-the-labels). For the [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) nobody has looked at how much there is to learn that way.
 

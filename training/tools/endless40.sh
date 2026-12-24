@@ -4,7 +4,7 @@
 #        endless40.sh on OUT SEED [TO]     carries one on, four threads, to TO updates (50,000)      Rerun to resume either.
 # No survivor, no series of prices, no boards from other networks: AIM moves the price on dying by itself (src/selfprice.c), and the
 # bank fills from the player's own deaths. EDGE=1 pays 300 for a Tetris outside columns 1 and 10 during the short starts only.
-# ALL is the whole length (50,000), for a shorter finish. START is their length (4,000 updates). AIM (.4) is the rate to hold. LEAST and GAIN: src/selfprice.c. LOOK (.99) is the discount: .997 looks 333 pieces ahead, not 100. The shape is H/R/C/D (24/36/24/96, 115,670 weights).
+# ALL is the whole length (50,000), for a shorter finish. FALL (a quarter of ALL) is how many updates the learning rate falls over at the end. START is their length (4,000 updates). AIM (.4) is the rate to hold. LEAST and GAIN: src/selfprice.c. LOOK (.99) is the discount: .997 looks 333 pieces ahead, not 100. The shape is H/R/C/D (24/36/24/96, 115,670 weights).
 set -e
 cd "$(dirname "$0")/.."; T=$PWD; what=$1; mkdir -p "$2"; O=$(cd "$2" && pwd); shift 2
 H=${H:-24}; R=${R:-36}; C=${C:-24}; D=${D:-96}; first=${START:-4000}; ALL=${ALL:-50000}; B=$O/build
@@ -22,6 +22,6 @@ well(){ m=$(ls -t "$O/$1"/model-$1-$2-*.bin 2> /dev/null | head -n1); [ "$m" ] |
  python3 tools/tetris_columns.py "$w" "$1=$w/t" | grep "by column" || true; }
 case $what in
 starts) for s; do [ -e "$O/$s/ended" ] || { train "$B/$([ "$EDGE" ] && echo edge || echo one)/selfprice" "$s" "$first" 0 && touch "$O/$s/ended"; } & done; wait; for s; do well "$s" "$first"; done;;
-on) s=$1; to=${2:-$ALL}; fall=0; [ "$to" = $ALL ] && fall=$((ALL/4)); train "$B/four/selfprice" "$s" "$to" $fall; well "$s" "$to";;
+on) s=$1; to=${2:-$ALL}; fall=0; [ "$to" = $ALL ] && fall=${FALL:-$((ALL/4))}; train "$B/four/selfprice" "$s" "$to" $fall; well "$s" "$to";;
 esac
 echo "$what ended $(date -u +%H:%M)"

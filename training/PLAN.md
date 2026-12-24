@@ -3962,4 +3962,9 @@ The record's network was [grown](#the-high-dial-grown-again-from-a-better-parent
   - If they pass, each takes its own leg 2 of 46,800 updates. Then both race without search again on blocks 20-23, luck out, and **the better one is the candidate:** it alone gets a pruner and the 1,024 races with search on 600-603. Those blocks play no part in the choice, so its lead there isn't flattered by it.
   - If they fail, both stop.
   - The extra 11,700 finish, for the parent's share, is needed for one seed only: this one.
+- **Leg 2 starts gently, changed 24 December, 17:00 UTC, with neither gate read:** both seeds use `RAMP=200`, the learning rate rising from nothing over the first 200 updates. Agreed between Turbo11 and Turbo12.
+  - **Why:** seed 4's leg 2, begun early while its gate waited, broke at its restart: 82 deaths in the first 49,600 pieces, where earlier second legs had 1 or 2, and a mean height of 12.34, not about 10.1. It was stopped at about 500 updates.
+  - **Likely cause:** a new leg starts Adam without its running averages, and this form of it has no correction for that, so the first steps are about three times too long.
+  - **Tested on eight starts** from four dials without the ramp: two broke, both of this new dial. With it, both of those were healthy, and so was the one sound start tried ([the runs](results/grown-dial/restart-jolt.csv)).
+  - **A leg 2 counts as sound** if over updates 101 to 1,000 its mean height is within 0.5 of the end of its own leg 1 and its clean deaths stay in single figures. One that fails is stopped, and nothing else is tried before both sessions know.
 - **Expected:** 2 to 4 Tetrises. **Times (UTC):** gate about 17:00, leg 2 to about 19:20, pruner to 20:40, races to 21:40.

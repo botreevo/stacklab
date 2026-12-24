@@ -6161,6 +6161,8 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 #### Luck in place of a score handicap in rooms
 
+**The suggested setting below isn't used, by Andrew's choice (24 December).** Rooms can switch on a simpler rule instead: lose and your luck goes up by 1, win and it goes down by the number of opponents. With two players that's the row "One step towards the loser after every match" further down, but for its first suggestion from paces and its stop at ±4. So don't build the suggestion, the paces or the rule of two wins running.
+
 **Suggested luck evens up matches in the TurboStack app's rooms about as well as anyone could ask if it may go to ±3.5: the weaker player wins within 6 points of half the time on average, against 13 with a stop at ±2 and 30 with no luck.** The better player gets bad luck and the weaker one good luck, each 4 x ln(the ratio of their paces), in half steps. The pace is the race score over time, from three matches. Judged by Zen #38, the app's network then.
 
 | Mean distance from an even match, points | Pairings | No luck | Stop at ±2 | Stop at ±3.5 |

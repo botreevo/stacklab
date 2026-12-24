@@ -1799,6 +1799,7 @@ From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling 
   - **Between:** both matter, and the two ratios say how much each.
 - **One finished network,** so training luck isn't measured.
 - **Expected:** between, about 1 to 1.5M.
+- **Settings, fixed at 04:33 UTC before any life was estimated:** seeds 92 and 93 count of the first four, so two of four and no `EDGE=1`. Seed 92, the lower, went on. At 19,500 updates it has 79.6% of its Tetrises in column 10, and its price is 127,324 Tetrises a life. On 1M other pieces that gives 40.3% with and without search. At -10 it takes 0.50 of the benchmark's time a move; equal time is above **-11.5**, the same threshold as rows only.
 - **Time:** it should end before Turbo15's three networks arrive about 06:00. If it runs over, their timing comes first.
 
 ## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:20 UTC, before any of these starts)

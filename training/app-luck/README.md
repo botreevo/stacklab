@@ -39,6 +39,8 @@ It judges boards with `nes-value`, the network the app plays with, told 100 piec
 
 **Never send the waits below, or anything worked out from them, to a player's page.** `mix` runs backwards, so one wait gives away the match's seed, and with it every piece to come. They're for a referee that sends only the piece. To let a page work out its own next piece, use [numbers that are safe to send](#letting-the-page-work-out-its-piece). (The app team found this.)
 
+**How levels are set, by Andrew's choice (24 December):** by hand, or, if the room switches it on, lose and your luck goes up by 1, win and it goes down by the number of opponents. The setting suggested from paces that [RESULTS.md](../RESULTS.md#luck-in-place-of-a-score-handicap-in-rooms) measures isn't used, so don't build it.
+
 Each player has their own level, and so their own odds on their own board. One set of random draws a turn serves everybody, so players mostly get the same piece. Everyone at 0 gets exactly the pieces a room deals today.
 
 For turn t (the first is 0) and a player with odds p, on the referee:

@@ -2885,6 +2885,21 @@ Boards with two or more holes were 8.8% of the held-out positions and held [42 �
 
 **The retrained pruner in the same races (fixed 24 December, 07:19 UTC, before any of them).** [`tetris-only-1-by-losses-1`](models/pruner/tetris-only-1-by-losses-1-medium.net) passed its playouts, +0.035 ± 0.006 Tetrises a race. It plays the 12,288 races of blocks 300–347 with `PRUNE=99,.7169` and everything else the record player's, against the record player's races there, luck out. **It replaces today's pruner** if it leads by three standard errors and takes no more than 2% more time on the recorded boards of block 5,002. A smaller lead leaves the setting as it is. Whether it gets a reserved block is the coordinator's to say. Expected error 0.009, my guess +0.03. The record player's score on these blocks is already known (24.40), and nothing about the new one's. **Read 24 December, 08:00 UTC:** +0.025 ± 0.010, 2.5 standard errors, at the same time a move. Short of the mark, so today's pruner stays ([result](RESULTS.md#more-thinking-on-boards-with-holes)).
 
+### The two small gains together (fixed 24 December, 10:27 UTC, before any setting, timing or race of it)
+
+**Reserved: blocks 348–395.** No plan, result or stored race file names them.
+
+The split above and the retrained pruner each gained about 0.025 Tetrises a race at equal time, and neither passed. Both save good replies on boards with holes, so they won't simply add. The coordinator asks for one race of both.
+
+- **The player:** the record network with Turbo9's best pruner when its third round is read. The amounts are set by counting and timing alone, on the recorded boards of blocks 5,000–5,007, no score read:
+  - *boards without holes:* the share of the pruner's odds that keeps as many replies as the old one's 80%;
+  - *boards with a hole:* the share that values as many boards there as the old one's 90% at .00028;
+  - *price without holes:* whatever makes the whole take the record player's time, within 1%, by [`src/retime.c`](src/retime.c).
+- **By pieces left,** the one thing not tried: the second look's positions, split into quarters of the race. For each quarter, 90% or 95% with a hole, and .00028 to .0006 without, are chosen on odd races to gain the most in the record player's time. **It goes in only if** on even races that beats the same choice made for the whole race at once by at least 0.01 Tetrises a race and 2.5 errors. My guess: it won't, as the look has too few positions for that.
+- **The race:** 12,288 races on blocks 348–395 against the record player, `SWIFT=2` on both, luck out, once. Nothing is read before all are done.
+- **It passes** if it leads by three standard errors. Then Turbo11's network goes into this player, and a reserved confirmation of the whole is asked for. **If it misses,** the parts go into that candidate only as planned beforehand, not by picking the best afterwards.
+- **Expected:** +0.035 to 0.045, error 0.010.
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?

@@ -874,6 +874,22 @@ Andrew's direction for the weak player (24 December Sydney), by way of the coord
 
 **What I'd propose:** good units plus an early copy's opinion, with the good units trained knowing how strong the opinion is (their own biases for each strength), so they play as well as they can with it and value boards at that strength. The opinion must decide only which landing is played. If it were part of the value being learned, the good units would learn to cancel it. That isn't written yet. Both parts are learned; that they're added together, and how strongly, is the made-up part. It costs strength at the top: 32 good units make 5.2 to 5.4 against 5.8, so full strength stays with today's network.
 
+**The training is written and tried for two and a half minutes** ([`src/strengths.c`](src/strengths.c), 24 December). No real run until Andrew says yes.
+
+- **The top stays whole.** All 64 units of today's network, and the early copy as a second, separate network ([early90.bin](models/opinions/early90.bin)) that never changes. Twelve weights of the opinion, 0 to 170. A third of the updates are for weight 0.
+- **It's one network with a bias for each weight,** plus the opinion. It learns the chance of each goal when landings are picked with the opinion added.
+- **Checked:** with weight 0 and before training it plays step 1's games exactly (300 of 300), and a run stopped and resumed ends in the same state, bit for bit.
+- **Time:** 0.22 s an update for weight 0 and 0.41 s for the others, as each landing is looked at by two networks. 48,000 updates take about 4.7 hours on one core.
+- **The trial, 450 updates, 500 games each on the same deals, going for 5:**
+
+| Weight | 0 | 24 | 52 | 80 | 130 |
+|---|---:|---:|---:|---:|---:|
+| Before | 5.87 | 4.53 | 2.66 | 1.33 | 0.38 |
+| After | 6.07 | 4.25 | 2.19 | 1.05 | 0.30 |
+| Change | +0.20 ± 0.06 | -0.28 ± 0.08 | -0.47 ± 0.08 | -0.29 ± 0.06 | -0.09 ± 0.04 |
+
+**The weak settings got weaker, not stronger.** 450 updates are too few to say where it ends. But learning true chances doesn't have to make a weak setting play better: if its chances for different landings draw closer together, the same opinion weighs more. I haven't tested that this is the reason. The slider would still work, since a setting is named by the strength it's measured at, and its chances would be its own. "As well as it can with that handicap" isn't promised by this training.
+
 **Time for the real training:** `SWIFT=1` works with the cut layers and gives 143 updates in 30 s against 119, so 48,000 updates take about 3 hours and 96,000 about 6. With an opinion it should be about the same (not timed).
 
 ## Dropped: players of any skill, going for n (23 December)

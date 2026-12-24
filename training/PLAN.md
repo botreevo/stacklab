@@ -2597,6 +2597,7 @@ Two regrown dials, from `steady40-54` (seed 1) and `steady40-61` (seed 2, by Tur
 1. **A regrown dial leads** if it's ahead by at least 3 and by more than two standard errors. If both lead, the one with the higher mean goes on. If neither does, the candidate is the larger dial kept to 97%.
 2. **If one leads, a check on blocks 26–27,** 512 races each: that dial at 97% and at 80%, and the larger dial at 97%. The dial at 97% is the candidate if it's ahead of itself at 80% by more than two standard errors and ahead of the larger dial at 97% at all. If it fails either, the candidate is the larger dial at 97%.
 3. **The candidate alone then goes to reserved blocks,** once, under its own plan and with the coordinator's yes. The best of several flatters itself on development races, so only those races say how much better it is.
+- **The first regrown dial leads (read 06:19 UTC):** 3.8 ± 1.4 ahead of the larger dial at 80% with luck out, 686.0 ± 1.0 against 682.2 ± 1.0. As played it's 1.5 ± 4.8 behind, 681.7 ± 3.8 against 683.2 ± 2.8, because it ended 46 of 512 races early against 34. In the 434 races both finished it leads by 3.7 ± 0.8 as played. ([Races](results/grown-dial/search.csv), `grown`.) The larger dial's check races at 97% can start now, as step 2 needs them either way.
 
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 

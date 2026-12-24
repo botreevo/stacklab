@@ -1115,6 +1115,25 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 **Done, 24 December, 00:15 UTC: the step works, and it doesn't reach the record.** The gain is +0.065 ± 0.013, about five errors above 0. The gap to the record network is −0.173 ± 0.017 at equal boards, where the rule asked for −0.05, and −0.160 ± 0.017 at equal time. The gain and the equal-time gap are inside what was expected ([results](RECIPE.md#the-simplest-recipe-with-its-own-games-played-out)).
 
 
+## The whole recipe as one command, from a new seed (fixed 24 December, 00:50 UTC, before the run)
+
+[Rows only with its own games played out](RECIPE.md#the-simplest-recipe-with-its-own-games-played-out) is the simplest recipe we have, but its search borrowed a pruner and a stopping table, and it was run in pieces by several sessions. This runs all of it with [`tools/simple.sh`](tools/simple.sh), from a seed to a player with its search. Nothing is imported: no weights, boards or labels. Requested by the coordinator.
+
+- **Run:** `tools/simple.sh 20261224 OUT`, once, at its own settings. The seed is the date and has never been trained. The script is called again each time it stops itself, and nothing else is touched. If it fails and needs a change, that's said, and the run isn't called untouched.
+- **What it does,** in order: 105,600 updates of self-play, with a left well turned to the right once it settles; its own pruner and tables by `tools/refit.sh`; 260,000 of its own positions, with the close calls played out using its own pruner; the fit to them; and the price that makes it look at 1,380 boards a move, the mean of the two networks before.
+- **Three changes from how the parts were run before:**
+  - Training uses four threads and AVX-512, the same sums rounded differently, about 4 times as fast by the clock.
+  - The pruner's boards are labelled for 300 s, not 900. The faster build makes more boards in that time than the old one did in 900.
+  - The pruner and tables are made from the network before its playouts, and used both for the playouts and by the finished player. Two refits [won nothing for fitted networks](RESULTS.md#the-same-question-for-play15), so a second one isn't paid for.
+- **Races:** 340 pieces, blocks 0–31, 8,192 a side, once, luck out with taught seed 1 as the judge, ± race luck, plain beside it. The record network at .00028 has [stored races](results/playouts/races-candidate-own-pruner.csv.gz) there. Tetris-only 1 at .0002 has them on 0–15, and I add 16–31.
+- **Equal time, by the clock:** every arm below gets a price of its own from `tools/turns.py` against the record network, both on the `SWIFT=1` build, 240 practice races a try, until the ratio is within 0.02 of 1. No score is seen before all prices are fixed.
+- **Main result: the finished player,** less the record network and less Tetris-only 1. It describes the recipe and has no pass mark. One seed can't say how much the next would differ: the first two were 0.09 apart.
+- **What the borrowed search was worth:** the same network with Tetris-only 1's pruner and table. Its own pruner and table cost something if they're behind by more than two errors. Otherwise the recipe loses nothing by making its own.
+- **What the playouts add, a third time:** the network before them, with the same pruner and table.
+- **Cost:** the time of every part from the script's own log, as hours on four cores, core-hours held, and processor time used.
+- **Limits known now.** The record network was partly chosen on blocks 0–15. Tetris-only 1 was chosen on 24–31. The pruner's fit and the search records run for fixed times, so the same seed won't give the same player twice.
+- **Expected:** 0.12 to 0.22 behind the record network. Its own pruner level with the borrowed one, within 0.03. About 4 hours and 16 core-hours.
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.

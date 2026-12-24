@@ -22,6 +22,7 @@ What the parallel training sessions are working towards, and the rules that keep
 11. **How the live forecast is built, in this order** (Andrew, 23 December). Each step is finished before the next leans on it, with no stand-ins or shortcuts.
     1. **A network that aims for n or more, done properly.** Aiming for n is at least as good as the ordinary player at every n up to 9, close to the separate ten player at 10 (0.043% without search) or with a reason one network can't be, and its stated chances come true from the first piece to the last.
     2. **Weakened players, and a network that predicts them** (Andrew, 24 December Sydney, replacing odds by skill). Weak play is modelled by a network that is actually weakened: step 1's network with a share of its units dropped while it plays. The share is a continuous slider, 0 being full strength. A separate network is then trained to be as strong as possible at predicting how those weakened players will do: the chance of each final count from the board, pieces left, count so far and share dropped. Dealing out placements in proportion to exp(skill x worth) is dropped. **Open again (24 December, 00:23 UTC):** Andrew looked at how the existing network plays with units dropped, and it doesn't look right: "a bit too blunt". So the kind of weakening isn't settled, and nothing is built on that player. Pictures of other kinds of weak play come first, and no training starts before he has chosen. Once such a player makes its goal it goes for one more. When its goal becomes impossible it goes for the highest count that is still possible (Andrew). **Decided:** "possible" is literal, with no cut-off by chance. That makes it gamble and mostly top out once its goal is gone, which is intended: "you have a goal, other measures do not matter". So a player with a goal is judged by its chance of making it, not by its average or by topping out.
+       **Leading candidate (24 December, 00:30 UTC):** Andrew likes the idea of a single network that learns to play well with different numbers of its units switched on, always the same ones. First come a short design, a 30-minute sample network, how strength falls with units down to none, and pictures beside other kinds of weak play. The full training waits for Andrew's yes.
     3. **A player's level.** The share dropped at which that player would get their best result, that many times, in that many pieces. Nothing else about their games is used.
     4. **The predictions:** the chance of each final count, of matching the best and of beating it, and when to start again, all from the predicting network at that level.
 
@@ -1401,7 +1402,7 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 **The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. The long finish is training.
 
-## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:30 UTC, before any of these starts)
+## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:20 UTC, before any of these starts)
 
 At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-at-full-length) loses little and is quicker. Does that carry over to endless play, with [the one-stage recipe](#an-independent-start-at-a-40-tetris-rate-fixed-23-december-1429-utc-before-any-of-these-starts)? Requested by the coordinator.
 
@@ -1415,6 +1416,15 @@ At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-
 1. A start counts if at least 20% of the lines it clears in 300,000 pieces of clean play are Tetrises, and columns 1 and 10 together have at least half of its Tetrises. The lowest seed that counts goes on. Strength isn't looked at.
 2. If none counts but at least one makes 20%, seeds 85 to 88 do the same with `EDGE=1`. If none of those counts either, the start with the largest share in columns 1 and 10 goes on, and the result is reported as that.
 3. **If none makes 20% Tetrises, it stops there** and is reported as a failure of rows only with this recipe.
+
+**The starts (00:33 UTC): none counts, so seeds 85 to 88 run with `EDGE=1`.** All four make Tetrises, so rule 3 doesn't apply, but none has settled on an edge. Share of Tetrises by column, 300,000 pieces each:
+
+| Seed | Tetris rate | Column 1 | Column 10 | Together | Largest column between |
+|---|---:|---:|---:|---:|---:|
+| 81 | 49.3% | 21.7% | 22.9% | 44.6% | 9.0% (3) |
+| 82 | 51.2% | 8.2% | 24.4% | 32.6% | 11.7% (8) |
+| 83 | 50.5% | 15.9% | 16.6% | 32.5% | 14.7% (6) |
+| 84 | 51.2% | 26.2% | 9.6% | 35.8% | 10.8% (3) |
 
 **Judging, against the second start's short finish,** `models/tetris-s24-36-24-96-steady40-61-short.bin`, 19,500 updates: 4.07M Tetrises a life (3.39–4.88M) by replay on seeds 47 and 48.
 

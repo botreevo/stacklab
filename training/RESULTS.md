@@ -2814,6 +2814,26 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 [Each million pieces](results/real-lives/direct.csv), [the estimates](results/real-lives/estimates.csv). Fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
 
+##### More than 100 µs a move: a little more, not enough to go on with
+
+**None of five slower settings of the 43 million player reached 1.15 times today's, the mark fixed beforehand for taking one to fresh seeds.** Looking two ahead on more boards, down to log risk -15, does help a little: 1.11 times (1.05–1.18) for 1.4 times the time. So today's setting stays.
+
+| Search, best 3 unless said | µs a move | Times rarer climbs to log risk -10 | Score | Tetrises a life, seeds 57 and 58 | Tetris rate |
+|---|---:|---:|---:|---:|---:|
+| **Two ahead above -12, today's** | **109** | **1** | **1** | 43.8M (32.8–58.6M) | 39.9% |
+| Two ahead above -14 | 117 | 1.01 (0.95–1.07) | 1.01 | 49.2M (36.5–66.3M) | 40.0% |
+| Two ahead above -15 | 153 | 1.11 (1.05–1.18) | 1.11 | 40.7M (30.7–54.0M) | 40.0% |
+| Best 6, two ahead above -12 | 197 | 0.99 (0.94–1.05) | 1.08 | 51.6M (37.9–70.3M) | 40.1% |
+| Three ahead above -12 | 126 | 0.96 (0.90–1.02) | stopped | not played | 39.9% |
+
+- **Climbs did the choosing.** Two seeds' lives are far too rough to rank these settings, and they don't. Climbs from log risk -13 to -10 were counted over ten seeds, 57 to 66, 20 million pieces a setting, with the same pieces dealt to all.
+- **Six landings** plays differently above -10 as well, so its score is its climbs times 1.09 for the later stages, which comes from the two seeds' lives and is rough.
+- **Three ahead** was played because its replays turned out cheap. Its climbs came out no rarer, so by its rule no full lives were played. It may do better above -10, which this doesn't show.
+- **Times** are on one core with the rest idle, `SWIFT=2`, the mean of five blocks of 100,000 pieces, turn about. Three ahead was timed later, beside today's again, which then took 107. Blocks vary by 10 to 20% (three ahead's from 110 to 162).
+- **The one that helps is no surprise:** 1.11 times for 1.4 times the time is about what [each doubling bought `steady40-54`](#how-far-search-takes-steady40-54). It wasn't checked on fresh seeds, and as the best of several it may flatter itself.
+
+[Climbs](results/tetris-steady40-61-long-more-climb.csv), [lives](results/tetris-steady40-61-long-more-lives.csv), [times](results/tetris-steady40-61-long-more-times.csv), three ahead's [climbs](results/tetris-steady40-61-long-three-climb.csv) and [times](results/tetris-steady40-61-long-three-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
+
 ##### How far search takes `steady40-54`
 
 **More search keeps paying, but slowly: without a pruner, each doubling of the time past 58 µs a move makes about 1.14 times the Tetrises a life.** That's just under the 1.15 I'd fixed as level, and the range is 1.03 to 1.26, so it's at the edge of the mark and not clearly either side. Looking two ahead on the riskiest boards is the cheapest gain by far.

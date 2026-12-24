@@ -3933,6 +3933,7 @@ Two ahead above -15.5 or lower takes over 1,000 µs, as it's then most boards. T
 - **Expected:** 1.2 to 1.5 times for the best, in 3 to 4 hours, so by about 18:15 UTC.
 - **17:45 UTC, the four are done and none reaches 1.15.** Scores: two ahead above -14 1.01, above -15 1.11, six landings 1.08 (climbs 0.99 times later stages 1.09).
 - **Three ahead is played after all, fixed before any of its results count.** On a 200,000-piece trial its climbs took 16 s where today's take 4, and a whole seed about twice today's, so its replay is cheap. `3@-16+3x3@-12`, ×1.81, climbs on 57 to 66. It chooses differently above -10 too, so it's scored like six landings, with full lives on 57 and 58. The same 1.15 mark, and the same fresh seeds if it passes. If its climbs alone gain less than 1.0 times, the lives are skipped and it stops there. By about 20:00 UTC.
+- **Done (18:30 UTC): it stops.** Three ahead's climbs are 0.96 times as rare (0.90–1.02), so its lives are skipped. No setting goes to fresh seeds, and 71 to 80 are unused. [Results](RESULTS.md#more-than-100-µs-a-move-a-little-more-not-enough-to-go-on-with).
 
 ## Do many networks together know what one doesn't? (fixed 24 December, before any combination was scored)
 

@@ -1672,6 +1672,11 @@ The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tet
 
 From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8% at about that price ([table](results/dial/rate-table-larger-high-1.csv)). Two things this doesn't settle: the learning rate hadn't begun to fall, which usually adds some, and seed 71 was the weakest kind of start that counts, with its well split between columns 1 and 10 to the end. Seed 74 made 63.0% at 4,000 updates, more than 71 did at 12,500.
 
+**Seed 74 goes on instead, once (fixed 01:20 UTC, 24 December, before it trains on).** It was picked after seeing all four starts and 71's failure: it had the highest rate and the clearest well. So a win is this network's, not the recipe's. To credit the recipe takes fresh starts, under a rule that takes the strongest, fixed before them.
+
+- **Same settings and the same looks, but stricter:** at 12,500 updates it stops if the price is still on its floor, whatever the rate. Otherwise it needs to be within 1 point of 65%, there or at 20,000.
+- **If it stops, this is closed.** If it holds, the first read and what follows are as below.
+
 **First read at 42,900 updates, without search:** 10,000-piece races, block 0, all 256, the price of a life following the pieces left by its own rate table, against the finished larger dial on the same pieces, luck out by high dial 1. **It goes on if it isn't behind by more than 2 standard errors.** Topping out is reported beside it.
 
 **If it goes on:**

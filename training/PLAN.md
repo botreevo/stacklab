@@ -3527,6 +3527,7 @@ Pooled over the three pairs, pruned lives are 18% shorter, 1.9 joint errors. Aft
 - **If the plain pruner at 90% passes on both seeds,** the fix is still the one to use, as it's nearly free and its loss offline is far smaller. The pick at up to 100 µs is then made among the fixed pruner's settings only, and confirmed on seeds 53 and 54.
 - **Change at 12:52 UTC, before any life with the fix was finished:** the coordinator asked for no more time on the plain pruner, as it won't be used whatever its verdict. So it gets none: its seed 52 lives were stopped early on, and it ends at three pairs, 1.9 joint errors short. The fixed pruner is played now, on the same settings and seeds.
 - **The limit of -10 was chosen from the same offline boards that showed the loss,** and was already a dividing line in that comparison. So those boards can't test it. The lives do, as they're played apart from them, though seed 51 is also where the plain pruner's lives looked short.
+- **Change at 13:23 UTC, before the last stage of the first such life began:** my lives with the fix use replays 10, 20, 20, 10, not 20 in the last stage. Replays are mostly boards above -10, which the fix searches whole, so they take about as long as unpruned ones. The joint error with an unpruned life is mostly the unpruned one's, so little is lost.
 
 ## Luck counted as push: what TurboStack deals today, and myths at the same push (fixed 24 December, 12:52 UTC, before any hunt was played; the app's levels 1, 2 and 5 had been)
 

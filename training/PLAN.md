@@ -1950,6 +1950,15 @@ From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling 
 - **Reported together:** Tetrises a life, Tetris rate, percent of max on 1M pieces, core-hours, and the time a move for both searches.
 - **Time:** 70,000 updates about 07:00 UTC, its check about 07:45, training ends about 09:40, scores about 13:00.
 
+**The check at 70,000 (07:38 UTC): it goes on, on thin evidence.** Tetrises a life at a 40% rate, usual search ([data](results/tetris-larger-steady40-100k-check.csv)):
+
+| Updates | Seed 57 | Seed 58 | Together (95%) |
+|---|---|---|---|
+| 37,000 | 3.76M | 2.41M | 2.93M (2.34–3.68M) |
+| 70,000 | 2.81M | 4.07M | 3.33M (2.75–4.02M) |
+
+The ratio is 1.13 (0.84–1.52), so the rule says go on, but the two seeds disagree about which is ahead and no gain at all fits too. The price held the rate: 40.1% in training over the last 2,000 updates. "Together" averages the deaths a piece.
+
 ## Does a larger network live longer? 318,862 weights in one stage (fixed 24 December, 05:22 UTC, before any of these starts)
 
 In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the weights, 37,238 to 115,670, made 4.6 times the Tetrises a life at equal time. Does another step pay as well? Andrew wants to know, and the coordinator asked for about three times the weights.

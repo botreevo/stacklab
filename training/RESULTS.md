@@ -5691,6 +5691,29 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 
 [Every fresh race](results/small-step/fresh-races.csv.gz), [its figures](results/small-step/fresh.txt), [every race of the curve](results/small-step/curve-races.csv.gz), its reading on the [16-bit](results/small-step/curve-16-bit.txt) and [ordinary](results/small-step/curve-ordinary.txt) clock. Made by [`small_fresh.sh`](tools/small_fresh.sh) and [`speed_curve.sh`](tools/speed_curve.sh), read by [`small_fresh.py`](tools/small_fresh.py) and [`small_curve.py`](tools/small_curve.py).
 
+### What teaching adds at each size
+
+**32,809 weights: teaching adds 0.232 ± 0.016 Tetrises at 40 µs a move and 0.102 ± 0.013 at 1 ms.** The same lesson as [`own` above](#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions): the record network's two-ahead search, on 974,060 positions of each network's own. Two starts, 4,096 races a player and setting on development blocks 0–15, by a [plan fixed beforehand](PLAN.md#what-teaching-adds-at-each-size-fixed-24-december-0550-utc-before-any-of-its-labels-fits-or-races). 4,245 and 1,001 weights follow.
+
+| Tetrises, luck out | 40 µs | Gain | Gain, plain | 1 ms | Gain | Gain, plain |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed 642556484, start | 22.81 ± 0.02 | | | 23.99 ± 0.01 | | |
+| taught | 23.04 ± 0.02 | +0.23 ± 0.02 | +0.35 ± 0.07 | 24.12 ± 0.01 | +0.13 ± 0.02 | +0.25 ± 0.06 |
+| Seed 2469936583, start | 22.94 ± 0.02 | | | 24.03 ± 0.01 | | |
+| taught | 23.18 ± 0.02 | +0.24 ± 0.02 | +0.19 ± 0.07 | 24.10 ± 0.01 | +0.07 ± 0.02 | +0.13 ± 0.06 |
+| **Both** | | **+0.232 ± 0.016** | +0.27 ± 0.05 | | **+0.102 ± 0.013** | +0.19 ± 0.04 |
+| Record network, 51,898 | 22.77 ± 0.02 | | | 24.28 ± 0.01 | | |
+
+- **It doesn't close on the record network at 1 ms:** the taught two are 0.174 ± 0.017 behind, and the mark was 0.05. Teaching took off about a third of the gap, which was 0.28.
+- **At 40 µs they lead it** by 0.341 ± 0.022, where the starts lead by about 0.11.
+- **At 40 µs they're level with the best small network.** `more-2`, 13,342 weights at 39 µs, gets 23.08 on the same races. The taught two are 0.04 ± 0.02 behind it and 0.10 ± 0.02 ahead. That wasn't in the plan, and the better one is picked from two.
+- **The times are for the ordinary build** on my machine, which times like Turbo15's. Price 1 is the record network's 40 µs there; Turbo1's faster machine takes 28. The 16-bit build only takes networks with columns, so these can't use it yet.
+- **The gentler rate,** 3e-4, gained 0.186 ± 0.017 at 40 µs, a little less than the recipe's 1e-3.
+- **On held-out positions** the error against the teacher fell by 34 and 29%, five times as much as at 13,342 weights, where the gain at play was about the same.
+- **Self-play behind each start:** 105,600 updates.
+
+[Every race](results/size-step/32809-races.csv.gz), [the figures](results/size-step/32809.txt), the taught networks of [642556484](results/size-step/32809-642556484.bin) and [2469936583](results/size-step/32809-2469936583.bin). Made by [`size_step.sh`](tools/size_step.sh), read by [`size_step.py`](tools/size_step.py).
+
 ### The same comparison on fresh races
 
 **Confirmed: at equal time, the 13,342-weight network beats Tetris-only 1 at 31, 39 and 51 µs a move, by 0.16 to 0.20 Tetrises of 34.** 8,192 races a setting on blocks 200–231, which nothing had used, played once by a [plan fixed beforehand](PLAN.md#the-best-small-copy-with-search-on-fresh-races-fixed-23-december-0908-utc-before-any-scored-race).

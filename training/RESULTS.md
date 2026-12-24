@@ -4579,6 +4579,38 @@ make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DSEARCH=3" BUILD=build-prune b
 PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-gen11900.weights > races.csv
 ```
 
+### A pruner trained by what it loses
+
+**The record player gains 0.035 ± 0.006 Tetrises a race by playouts from a better pruner of the same shape, at no cost in time. It isn't raced yet.** By Turbo9, 24 December ([plan and marks](PLAN.md#a-pruner-that-knows-boards-with-holes-fixed-24-december-0443-utc-before-any-training)).
+
+The question was why the pruner throws away good replies on boards with holes. They aren't rare in its training, 45% of its boards have two or more. It's just far worse there: at its usual setting it loses 17 to 18 points a reply, against 0.9 on boards without. All of these start from today's pruner. Value lost against today's, at as many replies kept, on new boards:
+
+| Training | Steps | No holes | One | Two or more |
+|---|---:|---:|---:|---:|
+| Only longer (two seeds) | 10,000 | -8%, -12% | -3%, -5% | -1%, -1% |
+| 80% of boards with two or more holes (two seeds) | 10,000 | +8%, +8% | +1%, +2% | -9%, -8% |
+| Weighted by what's lost (two seeds) | 10,000 | -11%, -9% | -21%, -20% | -28%, -28% |
+| Three times that weight, temperature 20 | 10,000 | -8% | -26% | -36% |
+| **The same, longer (two seeds)** | 40,000 | **-13%, -14%** | **-37%, -38%** | **-46%, -46%** |
+
+- **The lesson was wrong, not the boards.** The old one asks for the whole order of the replies and counts every piece alike. The new one counts a piece more the more points the pruner's favourite reply is losing on it.
+- **It took two tries.** The mark was a third less on boards with two or more holes. The first round's best reached 28% and failed. The second, with its rule and new boards fixed before training, passed.
+
+**On play:** 2,048 new races of the record player (blocks 5,010 to 5,017). Where it chooses differently with the new pruner, both choices were played out 256 times on the same pieces, luck out.
+
+| Boards | Choices changed | Gain, points a changed choice | Tetrises a race |
+|---|---:|---:|---:|
+| Two or more holes, 14% of positions | 3.3% | 16.1 | +0.021 ± 0.003 |
+| The rest | 1.1% | 5.5 | +0.014 ± 0.005 |
+| **All** | | | **+0.035 ± 0.006** |
+
+The mark was 0.015 and two errors. With it the search values as many boards a move (1,021 against 1,020) in 1.4% less time, keeping 71.7% of its odds in place of 80%.
+
+- **What this can't tell.** Playouts are by a cheap player for 30 pieces, then the network's own value, and they add up gains from single moves. A race decides. Turbo2 plays it.
+- **Only seed 1 was played out.** Seed 2 is as good offline.
+
+[Play](results/pruner-losses/play.csv), [offline tables](results/pruner-losses/). Networks: [`tetris-only-1-by-losses-1-medium.net`](models/pruner/tetris-only-1-by-losses-1-medium.net), at `PRUNE=99,.7169`, and seed 2. By [`src/prunetrain.c`](src/prunetrain.c) (`T=20`, SECOND 3, rate .001, 6 million boards), [`tools/prunejudge.py`](tools/prunejudge.py), [`src/choices.c`](src/choices.c) and [`tools/pruneplay.py`](tools/pruneplay.py).
+
 ## Is the student wrong about the boards search asks for?
 
 **Not in any way found here.** Andrew noticed that endless survivors never practise on the boards that kill them. At 340 pieces the networks learn from greedy play, but the best player uses them inside a search, so it could be asking about boards they never learned. 9,482 boards from 628 games were each played on, with fresh pieces, twice by the searching player (the student, adaptive 0.002, two ahead) and four times by the greedy one.

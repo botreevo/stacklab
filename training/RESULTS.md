@@ -6107,6 +6107,22 @@ Five kinds of player at seven pairs of speeds, 1,000 fresh games a player and le
 
 ±3 is too little when players are very far apart, and more matches can't mend that. ±4 gives some weaker players too much at first, which the next matches correct. 3 to 5 in place of the 4 did no better by more than a point, so it stays, by the rule fixed for that. The players are `nes-value`, alone and slipping on 2, 5 and 10% of moves, and dist5, 1,000 fresh games a player and level. [Every pairing](results/rooms/setting-nes.csv).
 
+**Following the pace after every match sometimes turns the luck round, and one simple rule all but stops it: when the same player wins twice running, both move one step towards evening it up.** Luck starts from three matches at 0 as above, held at ±3, and may then go to ±4. The pace rule reads each match's pace at even luck and takes the median of all so far, with an end at or below zero as slowest. A strong player on cruel luck tops out often, so looks slow and is given kind luck.
+
+| Ten matches after the first suggestion | Mean distance from even: a pairing | One room | Right at first, on the wrong side at some time since |
+|---|---:|---:|---:|
+| Pace, median of all matches | 3.1 | 15.0 | 19% of rooms, up to 79% |
+| Pace, ends at or below zero on cruel luck left out | 7.6 | 15.8 | 2.5%, up to 14% |
+| Pace, one step at most from the luck in force | 2.8 | 14.9 | 4.8%, up to 34% |
+| One step towards the loser after every match | 3.3 | 16.6 | 3.5%, up to 22% |
+| **One step when the same player has won twice running** | **2.4** | **13.9** | **0.2%, up to 2%** |
+
+- **The tables above average over many rooms of a pairing, which hides how far a single room is out.** Three matches say little about anyone's pace, so one room is 19.5 points from even on average after the first suggestion. The fairest whole level would leave 5.3.
+- **The last column** counts the 61 pairings of 100 whose fairest level is 2 or more. 4,000 rooms a pairing, matches drawn at random from the same 1,000 games a level. The rules were compared on the games they're reported on.
+- **Not tested:** more than two in a room, players who change speed or improve, and people.
+
+[Every pairing and rule](results/rooms/follow.csv), after 0, 3, 6 and 10 matches. `follow` in [`tools/roomluck.py`](tools/roomluck.py).
+
 #### A race score that never goes below zero
 
 **`nes-value` with a curve on its output can replace Zen #38 for the TurboStack app's race score and luck: it forecasts the next 100 pieces better on boards that come from play, never goes below zero, and picks winners as well. It failed one of the three tests I'd fixed, because of random junk boards.** The points to come are 500 × (x + √(x² + .01)), x being the network's output with 100 pieces left ([exact arithmetic and test boards](app/README.md#keep-it-above-zero)). No training.

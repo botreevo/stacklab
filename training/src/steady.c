@@ -1,7 +1,7 @@
 /* A player's own chance of a perfect ten. The perfect-ten player with Gumbel noise on the logarithm of the chance (tenluck.c's NOISE)
    picks landing j with chance u_j^(1/noise) / the sum over landings, u being what the unshaken network says. So a board's worth to that
    player can be worked out piece by piece: the mean over the seven pieces of the mean over landings, by how often they're picked, of the
-   next board's worth. This learns its logarithm, from the perfect-ten network, on boards from play with luck.
+   next board's worth. This learns its logarithm, from the perfect-ten network, so that the chance itself is right on average, on boards from play with luck.
      steady NOISE SEED UPDATES OUT      env: TENNET, TEN_TABLE as in tenluck.c, TRAIN_RATE (.0003), EVERY=n: also saves OUT-update.bin
    Games are dealt in proportion to the learned chance to a power of .1 to 1, half of them from 100 pieces and the rest from an empty
    board with 20 to 90. With three pieces to come or fewer every landing that works is as good as another, so the chance is the exact one. */
@@ -11,7 +11,8 @@
 #define LOWZ -20.f // the chance's logarithm + 10 never goes under this
 static float squeeze(float z){return z<LOWZ?LOWZ:z>10?10:z;}
 static int cellsOf(const Board*b){int c=0;for(int i=0;i<20;i++)c+=__builtin_popcount(b->rows[i]);return c;}
-static double noise;static float power[Streams];static long asked;
+static double noise;static int plain=1; // MEAN=0: the old way, fitting the mean of the logarithm. It came out up to 25 times too low
+static float power[Streams];static long asked;
 // u: the unshaken player's chance after a landing with n to come
 static float bold(const Board*b,int n,int m){return b->finished||maxHeight(b)>4*m?0:n?tenSays(b,n):!m;}
 static float own(const Board*b,int n,float u){ // this player's, given u>0
@@ -39,7 +40,7 @@ static void gather(void){
   if(left[j]<=3||logf(worth[k])+10<LOWZ+1){wins+=left[j]<=3;start(j);continue;}
   e->next=1;e->w=(1/7.)/(odds[k]/sum); // how much less often luck deals this piece at even odds
  }
- for(int i=N-1;i>=0;i--){Case*e=kase+i,*f=e+Streams;if(e->next&&i+Streams<N){float w=e->w*expf(f->v-10)/e->mean;e->y+=TRACE*(w>1?1:w)*(f->y-f->v);}e->y=squeeze(e->y);}
+ for(int i=N-1;i>=0;i--){Case*e=kase+i,*f=e+Streams;if(e->next&&i+Streams<N){float w=e->w*expf(f->v-10)/e->mean;w=TRACE*(w>1?1:w);if(plain)e->y+=logf(1-w+w*expf(fminf(f->y-f->v,3)));else e->y+=w*(f->y-f->v);}e->y=squeeze(e->y);}
 }
 static double off,offs;
 static void learn(void){
@@ -47,12 +48,12 @@ static void learn(void){
  for(int epoch=0;epoch<Epochs;epoch++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Case t=kase[i];kase[i]=kase[k];kase[k]=t;}
   for(int i=0;i<N;i+=Mini){static Table dt;static Net g;memset(&dt,0,sizeof dt);memset(&g,0,sizeof g);
-   for(int j=i;j<i+Mini;j++){Cache c;float d=forward(&kase[j].b,&s.net,&online,&c)-kase[j].y;d=d>3?3:d<-3?-3:d;backBoth(&c,d,0,&g,&dt,&kase[j].b);}
+   for(int j=i;j<i+Mini;j++){Cache c;float d=forward(&kase[j].b,&s.net,&online,&c)-kase[j].y;if(plain)d=1-expf(-d);d=d>3?3:d<-3?-3:d;backBoth(&c,d,0,&g,&dt,&kase[j].b);}
    kernelGradient(&g,&dt);update(&g);}}
  ema();
 }
 int main(int argc,char**argv){
- assert(argc==5);noise=atof(argv[1]);uint32_t seed=strtoul(argv[2],0,10);int end=atoi(argv[3]),every=getenv("EVERY")?atoi(getenv("EVERY")):0;assert(noise>0);
+ assert(argc==5);noise=atof(argv[1]);if(getenv("MEAN"))plain=atoi(getenv("MEAN"));uint32_t seed=strtoul(argv[2],0,10);int end=atoi(argv[3]),every=getenv("EVERY")?atoi(getenv("EVERY")):0;assert(noise>0);
  initTables();initBasis();tableSetup();tenTeacher(getenv("TENNET"));s.net=tenNet;s.target=tenNet;build(&s.net,&online);build(&s.target,&slow);
  shuffle.state=seed^0xd7b82ae1u;donors.state=seed^0xa3cf7125u;for(int j=0;j<Streams;j++){stream[j].state=seed+11111111u*(j+1);start(j);}
  float rate=getenv("TRAIN_RATE")?strtof(getenv("TRAIN_RATE"),0):.0003f;struct timespec a,b;clock_gettime(CLOCK_MONOTONIC,&a);double sum=0,sums=0;games=wins=0;

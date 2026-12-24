@@ -3293,7 +3293,7 @@ The record network learned from 781,118 positions with playouts. Its error on he
 - **It's worth a race** if they do help and the two seeds average at least 0.03 more Tetrises by the playouts, the mark set for the curve. 4,096 races measure to about 0.017, so an expected gain couldn't be seen in one. Otherwise no race, and the coordinator decides whether to go on doubling.
 - **Limits:** the held-out positions come from the same kind of player as the labels, and have been read many times by now, though no network has been picked by them here.
 
-## Can learning from its own search make the 40% player live longer? (a proposal, 24 December, 11:40 UTC, not yet approved; only timings run)
+## Can learning from its own search make the 40% player live longer? (fixed 24 December, 11:40 UTC, before any of its training; approved by the coordinator 11:37)
 
 Asked by the coordinator, towards Andrew's mark of 25 million Tetrises a life at a 40% Tetris rate. The best player, `tetris-s24-36-24-96-steady40-54.bin`, makes about 12 million with the best 3 one ahead above log risk -14.6, and [about 20 million](#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting) looking two ahead on the riskiest boards.
 
@@ -3309,6 +3309,8 @@ Asked by the coordinator, towards Andrew's mark of 25 million Tetrises a life at
 - **If it passes:** a second training seed, a plain run of equal computing (about 21,000 updates), and both networks two ahead above -12, seeds 55 and 56. That's about 25 core-hours more, and I'd ask first. Between 1.1 and 1.3: I report it and propose nothing long. Below that it stops.
 - **Cost:** 5.8 core-hours for sought, 1.1 for plain, about 4 for the lives and 0.5 for the settings: **11.5 core-hours, 3 hours on four cores.**
 - **I expect** 1.1 to 1.3 times, so more likely short of the mark than past it.
+- **Tools:** [`sought.sh`](tools/sought.sh), [`sought_settings.py`](tools/sought_settings.py). Started 11:38 UTC.
+- **A pruner for this search** is [being fitted](#can-a-pruner-make-the-endless-players-search-cheap-fixed-24-december-1111-utc-before-any-labels-or-training). If one ahead gains, or lands between 1.1 and 1.3, two ahead with it is the next arm to propose.
 
 ## Can a pruner make the endless player's search cheap? (fixed 24 December, 11:11 UTC, before any labels or training)
 

@@ -2960,3 +2960,15 @@ Four are trained for 12,000 updates each: that mix; late boards 30%; a rate of 0
 `chance` is then refitted to it on the first seeds and tested on the second.
 
 **Changed at 06:53 UTC, with the trainings a third done and no network chosen:** early copies played 10,000 games with the table and made a quarter fewer than the old network, so what was meant to stay put was moving. The trainer now also prints the *regret*, on 1,500 set-aside choices from earlier in the game: how much less the old network thinks of the landing the new one picks. It was 0.003 a move, in the logarithm of the chance, about what those games lost. A tenth of that would be fine. The 30% and the weight-10 trainings were stopped. In their place are two that teach the earlier boards only near the best landing (`NEAR=1`), where a small error changes a choice: one half late boards at a rate of 0.001, one 30% at 0.0005. The pass marks stay.
+
+## Twice the playout labels (fixed 24 December, 07:55 UTC, before the new labels are finished or any fit)
+
+The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.
+
+- **New labels:** chunks 70001 to 71848, as many as the first set and made the same way ([`tools/playout_labels.sh`](tools/playout_labels.sh), Tetris-only 1 plays and judges). Turbo11 makes 70001 to 70924 and Turbo2 the rest. No other run has used these deals.
+- **Fit:** [`tools/more_labels.sh`](tools/more_labels.sh). The record's own recipe and start (`models/leaves/tetris-only-1-leaffit-1.bin`) on both sets together. Steps grow with the labels, about 42,600 against 21,303, so each position is seen as often. Seeds 1 and 2.
+- **Test:** the 15,367 held-out positions the curve was read on, never taught. Each network searches them two pieces ahead, against the record network and its second seed. Read once with [`tools/learnable.py`](tools/learnable.py), errors by race, the two seeds averaged.
+- **Expected:** 695 of error left against 715, and 0.014 ± 0.004 Tetrises a race more by the playouts.
+- **More labels still help** if the error left is lower by more than two standard errors. The Tetrises by playouts are given beside it and don't decide that.
+- **It's worth a race** if they do help and the two seeds average at least 0.03 more Tetrises by the playouts, the mark set for the curve. 4,096 races measure to about 0.017, so an expected gain couldn't be seen in one. Otherwise no race, and the coordinator decides whether to go on doubling.
+- **Limits:** the held-out positions come from the same kind of player as the labels, and have been read many times by now, though no network has been picked by them here.

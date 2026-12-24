@@ -7,7 +7,7 @@
           player    once, by PLAYER=n
      RESCALE=1      what's left is multiplied by 1/(1-SHARE), so sums keep their size on average
      EXACT=0        without what step 1's player knows for certain (the last piece, the ending table, goals out of reach): the network judges every landing that doesn't end the game
-     SHOW=file      boards before each piece of the first game: piece, rows, then rows after the landing chosen and after full strength's choice
+     SHOW=file      boards before each piece of the first game: piece, rows, then rows after the landing chosen and after full strength's choice. SHOW_ALL=1: of every game
      BOARDS=file    boards before their piece is seen, the first and one in five after that: a Seen each. For the network that predicts this player
      ONLY=file      plays only the games named there, uint32 in rising order
      MIX=1          each game has its own share, evenly from 0 to SHARE. GOAL 0: its own goal too, evenly from 1 to 10
@@ -45,6 +45,7 @@ static int choose(const Board *b,const Board *a,int m,int n,int k){
 }
 typedef struct {uint16_t rows[20];uint8_t left,made,final,topped,goal,aim,decided,none;float dropped;uint32_t game;} Seen; // aim: how many more it goes for, 1 to 10. decided: pieces left when the goal was made or lost, 0 if never
 _Static_assert(sizeof(Seen)==56,"no holes");
+#ifndef DROP_PARTS
 int main(int argc,char **argv){
  assert(argc==6);int first=atoi(argv[1]),games=atoi(argv[2]),want=atoi(argv[3]),anyGoal=!want;gone=atof(argv[4]);float reach=getenv("MIX")?gone:0;if(anyGoal)want=1;assert(gone>=0&&gone<=1&&want>0&&want<=K);
  const char *u=getenv("UNITS"),*d=getenv("DRAW");units=!u||!strcmp(u,"hidden")?Hidden:!strcmp(u,"features")?Features:Both;int by=!d||!strcmp(d,"move")?0:!strcmp(d,"landing")?1:!strcmp(d,"game")?2:3;assert(by<3||!strcmp(d,"player"));
@@ -70,7 +71,7 @@ int main(int argc,char **argv){
    int c=choose(&b,a,m,h,k);
    if(exactly&&!over){float p[K];int t=a[c].tetrises>b.tetrises;if(!(t&&k==1)){says(a+c,h-1,p);if(p[k-1-t]==0){over=1;made=b.tetrises;k=k>1?k-1:1;c=choose(&b,a,m,h,k);}}}
    int f=c;if(compare){whole=1;f=choose(&b,a,m,h,k);whole=0;}changed+=f!=c;moves++;
-   if(show&&g==first){fprintf(show,"%d %d ",h,q);for(int i=0;i<20;i++)fprintf(show,"%03x",b.rows[i]);fputc(' ',show);for(int i=0;i<20;i++)fprintf(show,"%03x",a[c].rows[i]);fputc(' ',show);for(int i=0;i<20;i++)fprintf(show,"%03x",a[f].rows[i]);fputc('\n',show);}
+   if(show&&(g==first||getenv("SHOW_ALL"))){fprintf(show,"%d %d ",h,q);for(int i=0;i<20;i++)fprintf(show,"%03x",b.rows[i]);fputc(' ',show);for(int i=0;i<20;i++)fprintf(show,"%03x",a[c].rows[i]);fputc(' ',show);for(int i=0;i<20;i++)fprintf(show,"%03x",a[f].rows[i]);fputc('\n',show);}
    b=a[c];if(b.finished)break;
   }
   if(!over){won=b.tetrises>=want;made=won?want:b.tetrises;}
@@ -78,3 +79,4 @@ int main(int argc,char **argv){
   printf("%d,%d,%d,%d,%d,%d,%d,%d\n",g,want,made,won,b.tetrises,b.finished,changed,moves);
  }
 }
+#endif

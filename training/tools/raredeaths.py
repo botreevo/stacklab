@@ -9,6 +9,7 @@ Ordinary greedy play is cut into spells that start when the safest landing's log
 1% of moves reach, and end 1 below it. Then: how often does a spell reach 3 higher, how often do those reach 3
 higher again, and how often do those die, each on fresh pieces? Deaths a piece is the product. The levels are each
 network's own, so badly calibrated networks can be compared, but a stage nothing reaches gives no answer.
+A level whose spells never end, because the network never judges a board as safe as 1 below it, is passed over.
 
 It's unbiased for play with ordinary pieces, whatever the network was trained on. rel_se combines the stages' errors,
 counted by starting board. Later stages start from boards that share ancestors, which it ignores, so treat the
@@ -32,7 +33,7 @@ def judge(p):
         return x
     with tempfile.TemporaryDirectory() as tmp:
         table = [list(map(int, x.split(','))) for x in doom('levels', model, seed + 500, 300000).split()]
-        base = next(r[0] for r in table if r[2] <= .015 * r[1])
+        base = next(r[0] for r in table if r[2] <= .015 * r[1] and r[3] >= 30)  # rarely above it, but in and out often
         if int(env.get('SEARCH', 0)) > 1: base = min(base, math.floor(float(env.get('SEARCH_ABOVE', -20))))
         if base + 6 >= 0: raise SystemExit(f'{name}: too frail for this method (first level {base}). Play it directly: tools/tetris_score.py')
         f = Path(tmp) / 'spells'; doom('spells', model, seed + 600, pieces, base, f)

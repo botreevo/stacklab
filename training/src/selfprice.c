@@ -14,6 +14,8 @@
    AIM=.4 in the environment holds the player at that Tetris rate (the share of lines cleared as Tetrises) instead: every
    100 updates the price rises while clean play is above it and falls while below, by 2% a point and at most a factor of
    2 in 500 updates. From random weights the price then starts low and climbs as the player gets better.
+   GAIN=6 makes that 6% a point, for high rates, which answer the price more weakly. LEAST=10 lets the price fall to 10
+   Tetrises, where it otherwise stops at 300.
 
    Training games are full of random spells, so their deaths say nothing about real play. Beside them, the
    playing network plays Clean pieces an update in games with no spells, each from empty until it dies.
@@ -28,7 +30,8 @@
 #include "both.c"
 #undef TESTING
 enum {Games=8,Clean=496,Quick=1000,Slow=4000};
-static const double Prior=3,Least=1200*300.,Most=1200*3e6,AimMost=1200*4e7;
+static const double Prior=3,Most=1200*3e6,AimMost=1200*4e7;
+static double Least=1200*300.,gain=2;
 static struct {Board b[Games];LongPieces rng[Games];double pieces,points,risk,seen,expected,price;long total,died,tetrises;} m;
 // RISKY=n in the environment: n times an update, on average, a training game not in a spell jumps to a risky board
 // that clean play reached. The last Held of them are kept for each unit of log risk down to -Levels, and a jump
@@ -121,7 +124,7 @@ enum {Recent=200};
 static double calibration(void){return (m.seen+Prior)/(m.expected+Prior);}
 static double worth(void){return m.points/(m.risk*calibration());}
 static void adjust(void){
- if(aim){double most=log(2)/5,step=2*(10*lately.tetrises/lately.pieces-aim);price=fmin(AimMost,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));return;} // .4 lines a piece
+ if(aim){double most=log(2)/5,step=gain*(10*lately.tetrises/lately.pieces-aim);price=fmin(AimMost,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));return;} // .4 lines a piece
  double step=.1*log(fmax(worth(),1e-9)/price),most=log(2)/10;
  price=fmin(Most,fmax(Least,price*exp(fmin(most,fmax(-most,step)))));
 }
@@ -215,6 +218,7 @@ int main(int argc,char **argv){
  if(getenv("FREEZE")&&atoi(getenv("FREEZE"))){assert(DIAL&&SPATIAL);onlyDial=1;}
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("AIM"))aim=atof(getenv("AIM"));assert(!aim||(adapt&&aim>0&&aim<1&&!DIAL));
+ if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);
 #if NES

@@ -1,0 +1,16 @@
+== judged 1 ahead
+15367 positions with a rival, 1325 races, error variance 1228 points squared
+d0-r1e-3-106240           1148  falls by   6.5 +/- 1.0%  choice changed in 13.2%, worth +1.78 +/- 0.16 points a position
+d0-r1e-3-26560            1167  falls by   4.9 +/- 0.7%  choice changed in 11.3%, worth +1.50 +/- 0.15 points a position
+d0-r3e-4-106240           1155  falls by   5.9 +/- 0.8%  choice changed in 12.0%, worth +1.73 +/- 0.15 points a position
+d0-r3e-4-26560            1171  falls by   4.6 +/- 0.6%  choice changed in 10.6%, worth +1.32 +/- 0.14 points a position
+d1-r1e-3-26560            1177  falls by   4.1 +/- 0.6%  choice changed in 11.5%, worth +1.18 +/- 0.15 points a position
+d1-r3e-4-26560            1179  falls by   4.0 +/- 0.5%  choice changed in 10.3%, worth +1.06 +/- 0.14 points a position
+== judged 2 ahead
+15367 positions with a rival, 1325 races, error variance 1079 points squared
+d0-r1e-3-106240            936  falls by  13.3 +/- 2.3%  choice changed in 10.7%, worth +1.64 +/- 0.13 points a position
+d0-r1e-3-26560             967  falls by  10.4 +/- 1.8%  choice changed in 9.0%, worth +1.37 +/- 0.12 points a position
+d0-r3e-4-106240            948  falls by  12.2 +/- 2.1%  choice changed in 9.4%, worth +1.45 +/- 0.12 points a position
+d0-r3e-4-26560             973  falls by   9.8 +/- 1.7%  choice changed in 8.5%, worth +1.28 +/- 0.12 points a position
+d1-r1e-3-26560             971  falls by  10.0 +/- 1.6%  choice changed in 9.0%, worth +1.23 +/- 0.12 points a position
+d1-r3e-4-26560             978  falls by   9.4 +/- 1.6%  choice changed in 8.3%, worth +1.27 +/- 0.12 points a position

@@ -17,7 +17,11 @@
 #if !MORE_ON_HOLES
 static int moreHere;
 #endif
-static void forgetIf(int changed){if(changed)memset(memo,0,sizeof memo);} // what is remembered holds for one share of the odds
+static void forgetIf(int changed){
+#if MEMO
+ if(changed)memset(memo,0,sizeof memo);
+#endif
+ (void)changed;} // what is remembered holds for one share of the odds
 enum {Most=10};static int top;static float margin=120,within=35,deep=.95,farther=.95,line[4],usual;static int looking;static long close_,changed,looked;
 static float env(const char *n,float d){return getenv(n)?atof(getenv(n)):d;}
 static Board lookFurther(Board b,int piece,int h,Board chosen,int *pick){

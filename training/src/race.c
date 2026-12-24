@@ -256,7 +256,7 @@ static uint64_t memoKey(const Board *b,int h,int deeper){
 }
 static float aheadAfresh(Board b,int h,int deeper);
 static float ahead(Board b,int h,int deeper){
- if(b.finished||h<=0)return LIFE&&b.finished&&h>0?-LIFE:0;
+ if(b.finished||h<=0)return ENDED(b); // for a dial a death costs its price, not nothing
  uint64_t k=memoKey(&b,h,deeper);int i=k>>(64-MEMO);asked[deeper]++;
  if(memo[i].key==k){known[deeper]++;return memo[i].worth;}
  float v=aheadAfresh(b,h,deeper);memo[i].key=k;memo[i].worth=v;return v;

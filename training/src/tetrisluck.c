@@ -1,7 +1,7 @@
 /* Luck, forecasts and endless lives when only Tetrises count, by the TurboStack app's rules (a stack over 15 rows ends the game) and with the app's search:
    the LOOK best landings are judged again one piece ahead (3; 0 is no search). Networks are SPATIAL=1 WIDTH=16 CAP=340. The player is always told 340 pieces are left.
    tetrisluck live PLAYER JUDGE PULL SLIP PIECES SEED      plays PIECES pieces, a new game after each death; a line a finished life: pieces,tetrises,points; then the
-                                                           unfinished one after "open"
+                                                           unfinished one after "open", then what was dealt
    tetrisluck game PLAYER JUDGE PULL SLIP LENGTH FIRST GAMES     games of LENGTH pieces: seed,tetrises,points,pieces,topped,luck (each piece's worth less the even average)
    tetrisluck cast PLAYER JUDGE,JUDGE.. WEAK TEMPERATURE GOOD FIRST GAMES      WEAK careless pieces, then GOOD by the player, then what each judge says is to come in
                                                            25, 50, 100, 200 and 340 pieces, and what came in Tetrises and points: seed,height,(said for each judge),(tetrises),(points)
@@ -54,8 +54,14 @@ int main(int argc,char **argv){
  if(getenv("LOOK"))wide=atoi(getenv("LOOK"));if(getenv("SCALE"))scale=atof(getenv("SCALE"));
  if(!strcmp(argv[1],"live")){
   double pull=atof(argv[4]),slip=atof(argv[5]);long most=atol(argv[6]);uint32_t seed=atoi(argv[7]);Pieces p={seed},s={seed^0x51a95e11u};Board b={0};long n=0;
-  for(long i=0;i<most;i++){double w[7];if(pull!=0)worths(1,&b,w);drop(&b,deal(&p,pull,w),slip,&s);n++;if(b.finished){printf("%ld,%d,%d\n",n,b.tetrises,b.score);fflush(stdout);b=(Board){0};n=0;}}
+  long of[7]={0},again=0,windows=0,sinceI=0,run=0,maxWait=0,maxRun=0,w0=0,r0=0;double waits=0,runs=0;int last=-1;
+  for(long i=0;i<most;i++){double w[7];if(pull!=0)worths(1,&b,w);int q=deal(&p,pull,w);drop(&b,q,slip,&s);n++;
+   of[q]++;again+=q==last;run=q==last?run+1:1;last=q;sinceI=q==0?0:sinceI+1;
+   if(run>maxRun)maxRun=run;if(sinceI>maxWait)maxWait=sinceI;if(run>r0)r0=run;if(sinceI>w0)w0=sinceI;
+   if(i%200==199){windows++;waits+=w0;runs+=r0;w0=r0=0;}if(b.finished){printf("%ld,%d,%d\n",n,b.tetrises,b.score);fflush(stdout);b=(Board){0};n=0;}}
   printf("open,%ld,%d,%d\n",n,b.tetrises,b.score);
+  printf("dealt");for(int q=0;q<7;q++)printf(",%.4f",of[q]/(double)most);
+  printf("\nrepeats,%.4f\nin 200 pieces: longest wait for a long bar %.1f, longest run of one piece %.2f\never: wait %ld, run %ld\n",again/(double)most,waits/(windows?windows:1),runs/(windows?windows:1),maxWait,maxRun);
  }else if(!strcmp(argv[1],"game")){
   double pull=atof(argv[4]),slip=atof(argv[5]);int length=atoi(argv[6]),first=atoi(argv[7]);
   for(int g=first;g<first+atoi(argv[8]);g++){Pieces p={(uint32_t)g},s={(uint32_t)g^0x51a95e11u};Board b={0};int n=0;double lucky=0;

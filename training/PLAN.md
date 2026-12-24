@@ -807,9 +807,31 @@ Andrew's direction for the weak player (24 December Sydney), by way of the coord
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Tetrises | 5.23 | 5.00 | 4.40 | 4.00 | 3.46 | 2.73 | 2.10 | 1.61 | 1.13 | 0.60 | 0.09 |
 
-**What I'd propose:** the many-sizes network from all units down to about 4 Tetrises, or just today's network, and a fixed opinion below that. Whether its play looks like a person's is for the pictures to say. It isn't what Andrew asked for, so it needs their word. Cutting layers at different rates can't help: the cliff is there with one of everything.
+**Finer steps, each trained for itself** (02:06 UTC). One unit of each kind is 109 weights. [`src/tiny.c`](src/tiny.c) trains it with only some of them on, always in the same order, largest first, for 100 s (about 1,100 updates) from the one-unit network. Three orders, 300 games a step going for 5 ([every step, trained and untrained](results/tiny-sample.csv)):
 
-**Time for the real training:** `SWIFT=1` works with the cut layers and gives 143 updates in 30 s against 119, so 48,000 updates take about 3 hours and 96,000 about 6.
+- **Cells the pattern sees, of 12:** 3 cells 0.01, 4 cells 3.6, 6 or more 4.1 to 4.2. One weight makes the whole jump, on both seeds. Untrained it was gentler: 0.2 at four, 2.7 at five.
+- **Row and column inputs, of 28:** 11 inputs 0.02, 12 inputs 3.95.
+- **Weights, every layer cut alike:** stairs, the same on two seeds within .16:
+
+| Weights on | 80 | 90 | 91 | 92 | 93 | 94 | 95 | 96 | 105 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tetrises, seed 1 | 0.00 | 0.08 | 0.97 | 1.22 | 1.52 | 1.64 | 3.57 | 3.46 | 3.80 |
+| Seed 2 | | 0.08 | 0.90 | 1.21 | 1.53 | 1.50 | 3.41 | 3.51 | |
+
+**So there is no smooth path among these three.** The third gives real players at 1 to 1.6, then one weight takes it to 3.5, and nothing lands in between. Training doesn't fill the gap; it makes each step as strong as it can be. Limits: every step started from the one-unit network, not from random weights, only these orders were tried, and each step was trained alone, not sharing weights with the others.
+
+**An opinion that is learned** ([`tools/opinions.py`](tools/opinions.py), [samples](models/opinions/)): a copy of the network from early in its training instead of a random one. Three ages (36, 79 and 204 updates) all fall evenly from 5.2 to under 0.1 ([strengths](results/opinions-sample.csv)). Cells covered after 20 pieces, 400 games each ([all](results/weak-looks-sample.csv)):
+
+| Player | Tetrises | Covered cells |
+|---|---:|---:|
+| All 64 units | 5.8 | 0.7 |
+| Early copy, 204 updates, weight 64 | 1.6 | 1.8 |
+| 94 weights | 1.5 | 4.6 |
+| Random opinion, weight 16 | 2.0 | 3.7 |
+
+**What I'd propose:** good units plus an early copy's opinion, with the good units trained knowing how strong the opinion is (their own biases for each strength), so they play as well as they can with it and value boards at that strength. The opinion must decide only which landing is played. If it were part of the value being learned, the good units would learn to cancel it. That isn't written yet. Both parts are learned; that they're added together, and how strongly, is the made-up part. It costs strength at the top: 32 good units make 5.2 to 5.4 against 5.8, so full strength stays with today's network.
+
+**Time for the real training:** `SWIFT=1` works with the cut layers and gives 143 updates in 30 s against 119, so 48,000 updates take about 3 hours and 96,000 about 6. With an opinion it should be about the same (not timed).
 
 ## Dropped: players of any skill, going for n (23 December)
 

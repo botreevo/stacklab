@@ -1,0 +1,20 @@
+Combined player's keep on boards with holes, by timing alone (24 December, 12:53-13:09 UTC). Blocks 60-63, 64 races a setting, one program at a time.
+
+First set
+new.95 8 1338 us 1958 networks
+new.96 8 1387 us 2074 networks
+new.97 8 1511 us 2300 networks
+new.98 8 1673 us 2588 networks
+oldholes 8 1116 us 1607 networks
+record 8 1156 us 791 networks
+today 8 614 us 788 networks
+
+Second set
+new.88 8 971 us 1371 networks
+new.9 8 1016 us 1461 networks
+new.91 8 1072 us 1553 networks
+new.92 8 1121 us 1633 networks
+new.93 8 1183 us 1722 networks
+record 8 1121 us 791 networks
+
+newX: the new pruner, X kept at price .0001 with a hole, .7018 at .0004 elsewhere. oldholes: today's pruner, .98 at .0001 and .8 at .0004. record: the 1,000-piece record player in the build that set it. today: the same settings, SWIFT=2.

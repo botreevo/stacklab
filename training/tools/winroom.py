@@ -47,3 +47,12 @@ print("%-20s %8s %16s %16s %14s %16s" % ("", "of moves", "10 pieces", "30 pieces
 for name, f in cuts:
     print("%-20s %7.0f%% %16s %16s %14s %16s" % (name, 100 * np.mean([f(c[0]) for c in places.values()]), show(total(chosen("gain"), keep=f)),
           show(total(chosen("gain_later"), keep=f)), show(total(changed, 1, f)), show(total(own("gain"), keep=f))))
+print("last pieces, whoever's they are to the end of the game: positions, room after 10 and 30 pieces, changes a game, positions with a choice")
+left = lambda r: moves[int(r["start"])] - int(r["turn"])
+for m in (3, 6, 10, 15, 20, 30, 50, 75):
+    f = lambda r, m=m: left(r) < m
+    print("%4d %6d %16s %16s %14s %6.0f%%" % (m, sum(f(c[0]) for c in places.values()), show(total(chosen("gain"), keep=f)), show(total(chosen("gain_later"), keep=f)), show(total(changed, 1, f)),
+          100 * np.mean([len(c) > 1 for c in places.values() if f(c[0])])))
+for a, b in ((4, 1), (8, 1), (15, 1), (30, 1)):
+    f = lambda r, a=a, b=b: b <= int(r["lines"]) < a
+    print("%d to %d lines left %6d %16s %16s" % (b, a - 1, sum(f(c[0]) for c in places.values()), show(total(chosen("gain"), keep=f)), show(total(chosen("gain_later"), keep=f))))

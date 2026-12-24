@@ -1,2 +1,9 @@
-race: 40000 positions, 2.5% chosen otherwise; new less old 0.000141 +/- 0.000061 Tetrises a move, 1.41 +/- 0.61 in 10,000
-danger: 10000 positions, 3.7% chosen otherwise; new less old -0.002483 +/- 0.009220 Tetrises a move, -24.83 +/- 92.20 in 10,000
+Taught, against the record network
+race: 40000 positions, 2.5% chosen otherwise; new less old 1.41 +/- 0.61 Tetrises in 10,000 moves (by file 0.61, by position 0.60); ten largest hold 85% of the variance
+danger: 10000 positions, 3.7% chosen otherwise; new less old -24.83 +/- 92.20 Tetrises in 10,000 moves (by file 92.20, by position 82.48); ten largest hold 59% of the variance
+Control (labels 1 piece ahead), against the record network
+race: 40000 positions, 1.2% chosen otherwise; new less old 1.14 +/- 0.45 Tetrises in 10,000 moves (by file 0.42, by position 0.45); ten largest hold 88% of the variance
+danger: 10000 positions, 2.0% chosen otherwise; new less old -26.01 +/- 87.31 Tetrises in 10,000 moves (by file 87.31, by position 68.92); ten largest hold 70% of the variance
+Taught against the control, paired
+race: 40000 positions, 2.5% chosen otherwise; new less other 0.27 +/- 0.43 Tetrises in 10,000 moves (by file 0.43, by position 0.41); ten largest hold 81% of the variance
+danger: 10000 positions, 3.7% chosen otherwise; new less other 1.18 +/- 51.23 Tetrises in 10,000 moves (by file 44.99, by position 51.23); ten largest hold 69% of the variance

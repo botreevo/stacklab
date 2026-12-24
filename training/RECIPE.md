@@ -18,9 +18,9 @@ It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, A
 4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
 5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
 
-**What it costs:** about 2.4 hours on four cores, 9.6 core-hours held. That's added up from parts: the two whole runs so far had a longer pruner step, and the first took 3.3 hours and 13.3 core-hours. **Stopping sooner costs little:** 0.55 Tetrises behind the record network for 2.4 core-hours, about 0.3 for 5, and 0.18 for 9.6. [The curve](#what-less-training-buys).
+**What it costs:** 1.6 hours on four cores and 6.4 core-hours held, in [a whole run from a new seed](#the-shorter-recipe-whole-from-a-third-seed) on a quicker machine than the first two runs had. On the first run's it would be about 2.3 hours and 9.3. **Stopping sooner costs little:** 0.55 Tetrises behind the record network for 2.4 core-hours, about 0.3 for 5, and 0.18 for 9.6. [The curve](#what-less-training-buys).
 
-**What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from two new seeds](#the-whole-command-from-a-new-seed). The second made 24.20, 0.19 ± 0.01 behind. The settings are in [`tools/simple.sh`](tools/simple.sh).
+**What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from three new seeds](#the-whole-command-from-a-new-seed). The second and third each made 24.20, 0.19 ± 0.01 behind. The third used today's shorter pruner step. The settings are in [`tools/simple.sh`](tools/simple.sh).
 
 ## Part by part
 
@@ -624,6 +624,41 @@ Networks: `models/playouts/rows-SEED-105600-playouts.bin`. [Every race with its 
 
 Second seed: `models/playouts/simple-20261225.bin`, `simple-20261225-before.bin`, `models/pruner/simple-20261225-medium.net`, `models/adaptive/simple-20261225-three-ahead.txt`. [Every race with its luck](results/tetris-full/second-seed.csv.gz), [the time of every part](results/tetris-full/second-seed-cost.csv), [`tools/two_seeds.py`](tools/two_seeds.py).
 
+##### The shorter recipe, whole, from a third seed
+
+**With the pruner step cut from 77 or 84 minutes to 17, the whole recipe makes a player as good as before: 0.186 ± 0.014 Tetrises a race behind the record network in equal time, from seed 20261226.** That's 0.004 ± 0.012 from the mean of the two longer runs. It [had to be](PLAN.md#the-shorter-recipe-whole-from-a-third-seed-fixed-24-december-1306-utc-before-it-starts) within 0.10 of them and no more than 0.25 behind. It took 1.6 hours from random weights, on four cores, and nothing was touched.
+
+| Less the record network, unless said | Longer, 20261224 | Longer, 20261225 | **Shorter, 20261226** | Mean of the three |
+|---|---:|---:|---:|---:|
+| **Finished, its own search** | −0.174 ± 0.013 | −0.189 ± 0.014 | **−0.186 ± 0.014** | **−0.183 ± 0.011** |
+| Same network, Tetris-only 1's pruner and table | −0.144 ± 0.013 | −0.199 ± 0.014 | −0.162 ± 0.013 | −0.168 ± 0.011 |
+| Before its playouts, its own search | −0.214 ± 0.013 | −0.268 ± 0.013 | −0.251 ± 0.014 | |
+| Finished, less Tetris-only 1 | −0.075 ± 0.013 | −0.090 ± 0.013 | −0.087 ± 0.013 | −0.084 ± 0.011 |
+| What the playouts add | +0.040 ± 0.012 | +0.078 ± 0.013 | +0.065 ± 0.013 | +0.061 ± 0.007 |
+| Its own pruner and table less the borrowed ones | −0.030 ± 0.012 | +0.010 ± 0.013 | −0.024 ± 0.012 | −0.015 ± 0.007 |
+
+| Minutes on four cores † | Longer, 20261224 | Longer, 20261225 | Shorter, 20261226 |
+|---|---:|---:|---:|
+| Practise | 101 | 93 | 60 |
+| Its pruner and stopping table | 77 | 84 | **17** |
+| Play close calls out | 13 | 10 | 11 |
+| Learn from those, and set the price | 9 | 7 | 7 |
+| **All** | **200** | **194** | **96** |
+| Core-hours held / used | 13.3 / 10.1 | 10.0 / 7.9 | 6.4 / 5.9 |
+
+† The second run had three cores until its pruner was made.
+
+- **An hour of the saving is the recipe, the rest is the machine.** The pruner step is an hour shorter. Practising took 60 minutes, not 101, for the same work: the processor time fell from 6.6 to 4.0 core-hours. On the first run's machine this would take about 2.3 hours.
+- **Three seeds are within 0.016 of each other.** Networks differ more than that before their search: the same three are 0.054 apart without the playouts, and 0.055 with a borrowed search. So part of the agreement is chance.
+- **Making its own pruner costs a little, if anything:** 0.015 ± 0.007 over the three. The shorter step isn't the worst of them.
+- **The playouts help for the fifth network in five.**
+- **What it can't show:** a loss under about 0.05 from the shorter steps, because seeds differ by as much.
+- **Equal time:** its three players took 1.014 ± 0.012, 1.011 ± 0.010 and 0.987 ± 0.009 of the record network's time a move, at [these prices](results/tetris-full/short-recipe-prices.csv), set before any score was seen.
+- **Plain differences,** luck left in: −0.19 ± 0.04 against the record network, −0.07 ± 0.04 against Tetris-only 1. On blocks 16–31 it's −0.197 ± 0.019 with luck out.
+- **Other scores:** 24.20 Tetrises, 71.2% of 34. Tetris rate 76.0%, topped out 15.9%, NES score 74.7% of max.
+
+Its files: `models/playouts/simple-20261226.bin`, `simple-20261226-before.bin`, `models/pruner/simple-20261226-medium.net`, `models/adaptive/simple-20261226-three-ahead.txt`. [Every race with its luck](results/tetris-full/short-recipe.csv.gz), [the time of every part](results/tetris-full/short-recipe-cost.csv), [`tools/three_seeds.py`](tools/three_seeds.py).
+
 ##### The first seed in full
 
 
@@ -755,7 +790,7 @@ The finished player of seed 20261224 with different searches. 340 pieces, blocks
 | Tetris-only 1's stopping table | 24.23 | 71.3 | −0.001 ± 0.002 | −0.01 to +0.00 | +0.01 ± 0.01 | not shown to help |
 | **No pruner** | 24.14 | 71.0 | **−0.094 ± 0.013** | −0.12 to −0.07 | −0.09 ± 0.04 | fails |
 
-- **Two things made the fit quicker:** half the steps, 19,250, and four threads for one. It took 610 s for 3,000. That takes 40 minutes and 2.7 core-hours held off the recipe. [`tools/simple.sh`](tools/simple.sh) now does this. It hasn't yet been run whole from a new seed with it.
+- **Two things made the fit quicker:** half the steps, 19,250, and four threads for one. It took 610 s for 3,000. That takes 40 minutes and 2.7 core-hours held off the recipe. [`tools/simple.sh`](tools/simple.sh) now does this. It has since [been run whole from a new seed](#the-shorter-recipe-whole-from-a-third-seed).
 - **Without a pruner,** the network values every landing of every reply, 3,601 boards a move against 1,424. It can only afford to look further at 6.6 replies, not 10.7. Looking into one landing per reply was chosen over two on blocks 248–255 (+0.031 ± 0.027). Three wasn't tried.
 - **The stopping table hardly matters.** With the borrowed table, 88% of races ended with the same points and lines as with its own. Doubling the price of a look, which means much less searching, still left 62% the same on one block. So the table now comes from 5 minutes of records, not 20: +0.002 ± 0.003 against the full one, on blocks 288–295, 2,048 races a side. [Those races](results/tetris-full/quarter-records-races.csv.gz).
 - **So the first seed's 0.030 loss to a borrowed search wasn't its table.** More labels might win back some of it: 0.021 is within two errors of nothing.

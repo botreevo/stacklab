@@ -30,6 +30,7 @@ What the parallel training sessions are working towards, and the rules that keep
     - **Restarting is part of the game** (Andrew): there comes a point where a new game is the correct choice, and players should be encouraged to take it. The measure is **pieces per perfect ten**, or per n or better, with restarts allowed: every piece counts, also in games given up, and lower is better. The chance per game is reported beside it.
 
 12. **The TurboStack app's networks** (Andrew, 24 December Sydney). The update goes ahead now with a network that counts pieces, given an estimate of pieces left from lines left. Later, either the game's rules change or a new network is trained that understands lines remaining directly. That choice is open, and the network that knows the lines left is parked until Andrew has decided on the 130-line limit (his answer, 04:45 UTC, 24 December). The second gains about 300 points in a 130-line game, 1%, of which about 184 is from knowing the lines ([measured](RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game)). The AI opponent stays on the app's regular network: difficulty comes from speed, and a stronger opponent isn't worth doubling the app's weight. The same network, told 100 pieces left and with a curve that keeps it above zero, also does race scores and luck, so Zen #38 is retired from the app (Andrew, 24 December).
+13. **The app's next version counts Tetrises only** (Andrew, 24 December Sydney): no NES score and no timed mode. Its modes are the perfect-ten game, multiplayer that AI players can join, and an endless game for the most Tetrises before dying, with luck in every mode. So point 12's networks need a successor whose worth is in Tetrises. What we already have is checked first; no training starts for it yet.
 
 ## Goals
 
@@ -2643,6 +2644,7 @@ Turbo11 runs the same from `tetris-s24-36-24-96-steady40-61.bin`, which makes 5.
 | The two regrown dials, averaged | | **+4.0 ± 1.2** | | |
 
 The second would have passed the first one's gate alone. It tops out more often than the larger dial, 166 races against 136. [Every race](results/grown-dial/gate-2.csv), [rate table](results/grown-dial/rate-table-leg-1-2.csv), [log](results/grown-dial/log-leg-1-2.csv). Leg 2 is running.
+- **Lives with search, 06:50 UTC: no longer than the larger dial's.** At 60% the regrown dial makes 129,000 Tetrises a life (117,000–142,000) against 127,000 (115,000–140,000), both by replays. At 64.0%, direct play of 40 million pieces saw 100 deaths, 25,600 Tetrises a life (21,000–31,400), against 30,500 (24,600–38,000) from 84 deaths; replays say 27,300 and 24,400. So the parent's long life at 40% didn't carry over, and nothing here says the regrown dial dies more often either. ([Replays](results/grown-dial/lives-search.csv), [direct play](results/grown-dial/lives-search-direct.csv).)
 
 ## Spending the faster code on wider search for the larger dial (fixed 24 December, 04:00 UTC, before any of its races)
 

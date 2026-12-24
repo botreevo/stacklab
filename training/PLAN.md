@@ -3696,6 +3696,17 @@ One point a rate, beside the 40% one. **Networks that can play them,** by their 
 - **Lives** on seeds 57 and 58, replays 10, 20, 10, 10. At 60% both dials are played and both are shown, with neither called the best unless it's played again on fresh seeds, 59 and 60, and then that life is the one given. That rate also gets real lives, to 30 deaths or more.
 - **Stops** after those: one pass, no second try at a rate. If a rate's time can't be brought to 110 µs, or a pooled error is over 20%, it's said so and left.
 
+### 3. A point at 55% (fixed 24 December, 21:32 UTC, before any play for it; asked by the coordinator)
+
+By Turbo8, from about 22:05 UTC. `steady40-61-long` [can't reach 60%](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40), so its curve gets a last point at 55%, made just as the one at 50%, with [`tools/ratecurve.sh`](tools/ratecurve.sh).
+
+- **Price:** the one that gives 55.0 ± 0.5% over 2 million pieces (play seed 61), found between a hundredth and a quarter of its own, by interpolating on its logarithm.
+- **Search:** two ahead on about 1 board in 1,000, the pruner off on about 1 in 3,000 to 4,000, both set by share. Time in turns with the 40% player, three blocks of 100,000 pieces, everything else idle: a ratio of 0.93 to 1.08. If it's outside, the level for two ahead moves, by time alone.
+- **Levels:** the first at the start of two ahead or one lower, the rest by the same steps as at 50%. Set with the price and written here before any life.
+- **Lives:** seeds 57 and 58, 2 million pieces each, replays 10, 20, 10, 10. Wanted: at least 30 deaths at the last stage in each, and an error under 20% for the two together. If not, seed 59 is added once.
+- **Expected:** 2 to 5 million Tetrises a life, between 11.1 million at 50% and 0.29 million at 58.4%.
+- If a confirmation race is called, this stops and carries on afterwards.
+
 ## Is a network trained for 50% much better there than the 40% one at another price? (fixed 24 December, 20:04 UTC, before any of its training)
 
 At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40), a quarter of what it makes at 40%, but it was never trained for that. A small fair pair, asked by the coordinator, before anyone thinks of a long run at 50%.

@@ -2743,6 +2743,28 @@ The best player's network, C, made new labels from its own races, with equal com
 
 [Every race](results/again-changes.csv.gz) · made by [`again_labels.sh`](tools/again_labels.sh), [`disagree_labels.sh`](tools/disagree_labels.sh), [`again_fit.sh`](tools/again_fit.sh) and [`again_test.sh`](tools/again_test.sh), read once by [`again_read.py`](tools/again_read.py)
 
+### A second round of labels from a taught network: no gain
+
+**Another 200 chunks of playout labels lower a taught network's error by nothing we can measure, whether it makes them itself or the network before it does.** The [plan](PLAN.md#would-a-second-round-of-playout-labels-gain-again-fixed-23-december-0700-utc-before-any-of-its-labels) asked which kind to make next. Its answer is neither.
+
+N1 is Tetris-only 1 [taught by four times the labels](#four-times-the-labels), [`tetris-only-1-searchfit-440k-1.bin`](models/playouts/tetris-only-1-searchfit-440k-1.bin). Each fit starts from N1 and learns from 200 new chunks, "new" made by N1 from its own races and "old" by Tetris-only 1. The test is on positions from other N1 races, 64 playouts a landing: 7,799 positions of 655 races played on for 10 pieces, and 2,619 of 219 races for 30.
+
+| Fall in error variance from N1's own | Seed 1 | Seed 2 | Mean |
+|---|---:|---:|---:|
+| New labels, after 10 pieces | +1.0% | +0.5% | **+0.8 ± 1.3%** |
+| Old labels, after 10 pieces | −0.3% | −0.2% | **−0.3 ± 1.3%** |
+| **New less old, after 10 pieces** (the main test) | | | **+1.0 ± 1.7 points** |
+| New labels, after 30 pieces | −0.7% | −1.1% | −0.9 ± 3.1% |
+| Old labels, after 30 pieces | −2.4% | −2.9% | −2.6 ± 2.9% |
+| New less old, after 30 pieces | | | +1.7 ± 4.1 points |
+
+- **The choices that changed are worth nothing clear either.** About 5% of positions change choice, worth +0.01 ± 0.13 points a position with new labels and −0.07 ± 0.12 with old.
+- **It fits what came later:** [repeating the step from the best player](#repeating-the-step-from-the-best-player-no-gain) gained nothing in Tetrises.
+- **What this doesn't show.** 200 chunks add only a fifth to the 1,040 N1 had seen, and these fits didn't have the old ones mixed in. A true difference under about 3 points between the kinds would be missed.
+- This measures error, not Tetrises. No fit was raced.
+
+[The test's values](results/second-round/test.csv.gz) · read by [`round2_read.py`](tools/round2_read.py)
+
 ### A larger network with the same labels: no gain
 
 **Giving the best player's network about twice the weights doesn't let it learn more from the playouts we have.** Neither larger shape passes its [rule](PLAN.md#does-a-larger-network-hold-more-of-the-same-labels-fixed-23-december-1734-utc-before-any-fit-but-a-20-step-trial-of-the-scripts), and neither does better than the control, which has the old size and had the same teaching. Nothing goes to a race.

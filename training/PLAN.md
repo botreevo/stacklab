@@ -252,6 +252,8 @@ Labels from playouts cut the search's error on test positions by 10%, and four t
 - **An unclear result isn't "no difference".** The error on the difference should be about ±1 point, and 200 chunks add only a fifth to the 1,040 N1 has seen, so a true lead under about 2 points will probably come out unclear.
 - This measures error, not Tetrises. A better network still has to win its races.
 
+**Done, 00:25 UTC on 24 December: neither kind lowers N1's error,** +0.8 ± 1.3% with new labels and −0.3 ± 1.3% with old, new less old +1.0 ± 1.7 points ([results](RESULTS.md#a-second-round-of-labels-from-a-taught-network-no-gain)). By the rule neither is worth making more of. The test came to 7,799 positions, not 7,200.
+
 ## Does the best player misjudge boards in trouble? (fixed 23 December, 09:46 UTC, before any run but a 24-race test of the program)
 
 Races that top out with 20 or more pieces left cost the improved players up to about 0.22 Tetrises a race, 0.15 of it from the 1.2% that die with 100 or more left. For networks trained by NES score it's about 0.13 in all. (Each lost piece is charged at the player's average in finished races, so these are rough upper estimates.) Is that bad luck, or does the player get it wrong? Such boards are rare in training.

@@ -993,6 +993,10 @@ How often the goal is made, untrained to trained (first network), then the diffe
 
 **What isn't known:** whether the gain at weak settings survives in this form. A small g moves its correction a lot for a little change in play, so weight 8 could disturb the others. The test would be the same trial and the same 12 comparisons on new deals, about ten minutes with two seeds, before any real run.
 
+**The correction's test, fixed at 02:35 UTC before any of its games.** `CORRECT=1` in [`src/strengths.c`](src/strengths.c). Two seeds, 20261231 and 20270101, 300 updates at .0001, all at weak settings, which is what the earlier trials' 450 gave them. The same 12 comparisons, 2,000 deals each, 5,700,000 on. The two earlier networks play them too.
+- **It passes if** the mean of the 12 is above zero by more than two standard errors on both seeds, and the two seeds' mean gain isn't below the two earlier networks' by more than two standard errors of the difference, game by game.
+- **And** weight 0 is today's network's file, byte for byte, and plays its games move for move.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.

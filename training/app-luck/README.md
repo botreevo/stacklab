@@ -2,7 +2,7 @@
 
 Changes the odds of the next piece so that a whole game comes out as lucky as asked, by the app's own rules: 130 lines, 40/100/300/1200 points, over when a stack passes 15 rows. 0 is the ordinary even deal.
 
-It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`). There's nothing new to download.
+It judges boards with `nes-value`, the network the app plays with, told 100 pieces left and [kept above zero](../app/README.md#keep-it-above-zero). That's the forecast the race score uses. Zen #38 did this until 24 December. **The scale, the pulls and the rules are the same as with it; only the network, and so the odds and all the examples, changed.** The old ones are in this folder's history at `ff1c446`.
 
 | File | What it is |
 |---|---|
@@ -17,8 +17,8 @@ It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`)
 **In:** the board, the lines left, a level: any number, 0 for an even deal. **Out:** seven odds in the app's piece order, I O J L S Z T.
 
 1. At level 0, stop: every piece is 1/7, and the piece is drawn as it is today.
-2. For each piece, look at every landing in `board.placements(piece)`, slides and tucks included. A landing is worth the points it scores plus `Zen.forecast` of the board after it, lines cleared.
-   - **It tops out:** only the points it scores, nothing to come.
+2. For each piece, look at every landing in `board.placements(piece)`, slides and tucks included. A landing is worth the points it scores plus the forecast for the board after it, lines cleared: 500 × (x + √(x² + 0.01)), with x the network's output for n = 100.
+   - **It tops out:** only the points it scores, nothing to come. Don't ask the network.
    - **It finishes the 130 lines:** points plus the usual forecast, as if play went on.
 3. A piece is worth its best landing. A piece with no landing at all is worth 0, on the scale where the points already scored count as 0. It never came up in 44,800 games.
 4. Look up the pull for the level, on a straight line between these if it isn't one of them. Past +2 it's 2.4 and another 0.75 for each half step, past -2 it's -2.3 and another -0.8. There's no limit:
@@ -30,10 +30,10 @@ It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`)
 5. Each piece's odds are in proportion to exp(pull x (its worth - W) / 3700), then scaled to add up to 1. W is the best piece's worth when the pull is above 0, and the worst piece's when it's below. So the likeliest piece always gets exp(0) = 1, nothing overflows at any level, and there's always a piece to deal.
 6. Draw with the same single random number u the app draws now. Go through I O J L S Z T taking each piece's odds off u, and deal the first one that takes it below 0, or T if none does.
 
-- **Lines left aren't used.** Zen always looks 100 pieces ahead and doesn't know the game ends. Telling it made no useful difference: a strong player's average moved by about 1% at -2 and +2. Keep it as an input all the same, in case the judge changes.
-- **No floor.** From -2 to +2 every odds is above 0 by itself. The smallest in 40,000 games was 0.04%. Far past that, odds can be 0 in 64-bit numbers.
-- **Precision:** Zen's sums are 32-bit as in the app, and the rest is 64-bit. Match the odds to within 0.000001.
-- **If Zen is ever replaced,** the 3700 and the table have to be measured again, and every seed deals differently.
+- **Lines left aren't used.** The forecast always looks 100 pieces ahead and doesn't know the game ends. With Zen, telling it made no useful difference: a strong player's average moved by about 1% at -2 and +2.
+- **No floor.** From -2 to +2 every odds is above 0 by itself. Far past that, odds can be 0 in 64-bit numbers.
+- **Precision:** the network's sums are 32-bit in the app, and everything after its output is 64-bit. The examples were worked out in 64 bits throughout, so match worths to within 0.1 points and odds to within 0.00001.
+- **If the network is ever replaced,** the 3700 and the table have to be measured again, and every seed deals differently.
 
 ## In rooms: everyone on one set of draws
 
@@ -73,7 +73,7 @@ So that nobody waits for the network, the referee can send the next turn's rando
 - **A new secret for every match,** at least 16 bytes from the system's secure random source. A room plays match after match, and with one secret for the room, turn 5 would be the same every time.
 - **Send one turn ahead and no more,** to a player who has reached the turn before it. Someone at level 0 only needs the piece.
 - **What a page learns from one turn:** that turn's numbers and nothing else. It can work out which piece each of its landings would bring, and a cheat could pick the landing that brings a good one. At level 0 there's nothing to pick. The further from 0, the more it's worth.
-- **When page and referee differ in a last bit,** the race can come out differently on a near-tie. Have the page name the piece in its move. The referee takes it if `luck.fair(words, odds, piece)` says so: its time is within 1 part in 1,000,000 of the best. That's safe as long as both run the same Zen code on 32-bit sums. A judge on a graphics chip, or sums added in another order, could be off by far more.
+- **When page and referee differ in a last bit,** the race can come out differently on a near-tie. Have the page name the piece in its move. The referee takes it if `luck.fair(words, odds, piece)` says so: its time is within 1 part in 1,000,000 of the best. That's safe as long as both run the same network code on 32-bit sums. A judge on a graphics chip, or sums added in another order, could be off by far more.
 - **The referee's own answer decides** in every other case.
 
 `room-examples.json` has one JSON object a line: `seed`, `turn`, `today` (today's piece as a number, I is 0), and `players`, each with `level`, `rows`, `odds` and the `piece` they get. The first 120 turns are three matches of four players from the first piece on, with seeds that are small, negative and the largest there is. In 40 more the odds are made up and lopsided, with no boards, so that people part ways often.
@@ -82,11 +82,13 @@ So that nobody waits for the network, the referee can send the next turn's rando
 
 ## The examples
 
-One JSON object a line: `rows` (20 numbers from the top, column j at bit 9 - j, as `Board.rows`), `score`, `linesCleared`, `linesLeft`, `level`, `landings` (how many each piece has), `worths` (points from here, without `score`), `odds`, and a `note` on special cases. 14 have under 10 lines left, in 9 some piece tops out wherever it goes, and in 10 some landing finishes the game. The last six are where luck pulls hardest.
+One JSON object a line: `rows` (20 numbers from the top, column j at bit 9 - j, as `Board.rows`), `score`, `linesCleared`, `linesLeft`, `level`, `landings` (how many each piece has), `worths` (points from here, without `score`), `odds`, and a `note` on special cases. 14 have under 10 lines left, in 10 some piece tops out wherever it goes, and in 10 some landing finishes the game. The last six are where luck pulls hardest.
 
 `score` doesn't change the odds: added to every worth, it drops out.
 
 ## What each level does
+
+*(Measured with Zen #38. The same with `nes-value` is being played and will replace this.)*
 
 **A typical game comes out about as rare as asked.** At +1 it's luckier than about 8 in 10 ordinary games, and at -1 unluckier than about 8 in 10. Checked on fresh games after the table was fixed, 1,000 a level and 3,500 at 0. How lucky a game was goes by its pieces, as Zen judges them, not by its score.
 

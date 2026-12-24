@@ -11,6 +11,9 @@
 #ifndef LEAVES
 #define LEAVES 7
 #endif
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
 #define INSIDE
 #include "winroom.c"
 #undef main
@@ -155,33 +158,42 @@ static void send(Work *k,float d,Net *g,Told *tg,Table *dt){ // d: the loss's gr
  }
  below(&k->z,&k->c,all,g,dt,&k->b);
 }
+enum {Slots=2};
 static Label *all;static long labelled,*from;static long places,held; // from: each position's first label; the last `held` positions are never fitted
-static double offset=.02;
+static double offset=.02,near=0; // near: in points. A reply counts 1 / (1 + (g / near)^2), g being how far the teacher puts it below the best. 0: all alike
 static double loss1(long p,Work *k,float *v,float *d){ // the loss of a position in points squared, its candidates' values and the gradient for each
- const Label *l=all+from[p];int n=l->of;double mean=0,sum=0;
- for(int i=0;i<n;i++){v[i]=0;for(int q=0;q<LEAVES;q++)v[i]+=value(l[i].leaf+q,(from[p]+i)*LEAVES+q,k+i*LEAVES+q)/LEAVES;mean+=(v[i]-l[i].worth)/n;}
- for(int i=0;i<n;i++){double e=v[i]-l[i].worth-mean;d[i]=2e4*(e+offset*mean);sum+=1e4*(e*e+offset*mean*mean);}
+ const Label *l=all+from[p];int n=l->of;double mean=0,sum=0,w[Cands],most=-INFINITY,total=0;static int slot;long first=(long)(slot=(slot+1)%Slots)*Cands*LEAVES;
+ for(int i=0;i<n;i++){v[i]=0;if(l[i].worth>most)most=l[i].worth;for(int q=0;q<LEAVES;q++){termsOf(l+i,q,first+i*LEAVES+q);v[i]+=value(l[i].leaf+q,first+i*LEAVES+q,k+i*LEAVES+q)/LEAVES;}}
+ for(int i=0;i<n;i++){double g=100*(most-l[i].worth);total+=w[i]=near?1/(1+g*g/near/near):1;}
+ for(int i=0;i<n;i++)mean+=w[i]*(v[i]-l[i].worth)/total;
+ for(int i=0;i<n;i++){double e=v[i]-l[i].worth-mean;d[i]=2e4*w[i]*(e+offset*mean);sum+=1e4*w[i]*(e*e+offset*mean*mean);}
  return sum;
 }
 static float (*was)[Cands]; // the starting network's values of the held positions
 static void looked(int epoch,double fitted){
- double raw=0,old=0,new=0,gain=0,g2=0,level1=0;long n=0,moved=0;static Work k[Cands*LEAVES];
+ double nearest=near;near=0;double raw=0,old=0,new=0,gain=0,g2=0,level1=0;long n=0,moved=0;static Work k[Cands*LEAVES];
  for(long p=places-held;p<places;p++){
   const Label *l=all+from[p];float v[Cands],d[Cands];loss1(p,k,v,d);float *o=was[p-places+held];if(epoch==0)memcpy(o,v,sizeof v);int a=0,b=0;
   for(int i=0;i<l->of;i++){if(o[i]>o[a])a=i;if(v[i]>v[b])b=i;if(i){double y=l[i].worth-l->worth,e=o[i]-o[0]-y,f=v[i]-v[0]-y;raw+=y*y;old+=e*e;new+=f*f;n++;}}
   level1+=(v[0]-l->worth);double x=l[b].worth-l[a].worth;gain+=x;g2+=x*x;moved+=a!=b;
  }
- double m=gain/held;printf("%d,%.4f,%.4f,%.4f,%.4f,%.3f,%.4f,%.4f,%.3f\n",epoch,fitted,1e4*raw/n,1e4*old/n,1e4*new/n,100.*moved/held,100*m,100*sqrt((g2/held-m*m)/held),100*level1/held);fflush(stdout);
+ double m=gain/held;printf("%d,%.4f,%.4f,%.4f,%.4f,%.3f,%.4f,%.4f,%.3f\n",epoch,fitted,1e4*raw/n,1e4*old/n,1e4*new/n,100.*moved/held,100*m,100*sqrt((g2/held-m*m)/held),100*level1/held);fflush(stdout);near=nearest;
 }
 static void fitAll(const char *out,unsigned seed,int epochs,int heldFiles,char **files,int n){
+ if(n==1&&getenv("HELD")){ // one file, shared by the fits that run beside each other; deals from HELD on are held, and come last
+  int h=open(files[0],O_RDONLY);struct stat z;assert(h>=0&&!fstat(h,&z));labelled=z.st_size/sizeof(Label);all=mmap(0,z.st_size,PROT_READ,MAP_SHARED,h,0);assert(all!=MAP_FAILED);
+  long P=0;for(long i=0;i<labelled;i+=all[i].of)P++;from=malloc(P*sizeof *from);int first=atoi(getenv("HELD")),end=atoi(getenv("HELD_TO"));
+  for(long i=0;i<labelled;i+=all[i].of){int in=all[i].start>=first&&all[i].start<end;assert(in||!held);held+=in;from[places++]=i;}
+ }else{
  long room=0;for(int i=0;i<n;i++){FILE *f=fopen(files[i],"rb");assert(f&&!fseek(f,0,SEEK_END));room+=ftell(f)/sizeof(Label);fclose(f);}
  all=malloc(room*sizeof *all);from=malloc(room*sizeof *from);long fitted=0;
  for(int i=0;i<n;i++){FILE *f=fopen(files[i],"rb");if(i==n-heldFiles)fitted=labelled;labelled+=fread(all+labelled,sizeof *all,room-labelled,f);fclose(f);}
  assert(labelled==room);for(long i=0;i<labelled;i++)if(!all[i].cand){if(i>=fitted&&heldFiles)held++;from[places++]=i;}
  if(LEAVES==1)for(long i=0;i<labelled;i++)if(epochs<0||i>=fitted||env("TEACH",1)==2)all[i].worth=all[i].gap;
- terms=malloc(labelled*LEAVES*sizeof *terms);for(long i=0;i<labelled;i++)for(int q=0;q<LEAVES;q++)termsOf(all+i,q,i*LEAVES+q);
+ }
+ terms=malloc(Slots*Cands*LEAVES*sizeof *terms);
  was=malloc((held+1)*sizeof *was);dice.state=seed*2654435761u;s.net=s.target;told.net=told.target;build(&s.net,&online);
- offset=env("LEVEL",.02);int batch=env("BATCH",32);float rate=env("LR",3e-4);long use=places-held,each=use/batch,updates=each*epochs,u=0;if(getenv("USE"))use=atol(getenv("USE")),each=use/batch,updates=each*epochs;
+ offset=env("LEVEL",.02);near=env("NEAR",0);int batch=env("BATCH",32);float rate=env("LR",3e-4);long use=places-held,each=use/batch,updates=each*epochs,u=0;if(getenv("USE"))use=atol(getenv("USE")),each=use/batch,updates=each*epochs;
  fprintf(stderr,"%ld positions fitted, %ld held, %ld steps\n",use,held,updates);printf("epoch,fitted,spread,old,new,moved_pct,gain,gain_se,level\n");looked(0,0);
  if(epochs<0)return;
  long *order=malloc((use+1)*sizeof *order);for(long i=0;i<use;i++)order[i]=i;static Work k[Cands*LEAVES];memset(&meanNet,0,sizeof meanNet);double t0=now();
@@ -198,15 +210,15 @@ static void fitAll(const char *out,unsigned seed,int epochs,int heldFiles,char *
  s.net=meanNet;told.net=meanTold;build(&s.net,&online);looked(epochs+1,0);save(out);fprintf(stderr,"%.0f seconds\n",now()-t0);
 }
 static void score(const char *new,char **files,int n){ // squared error of the gaps to its own landing, in points, and what choosing one piece ahead by NEW gains; errors over deals
- fitAll("",0,-1,n,files,n);static Work k[Cands*LEAVES];enum {Deals=20000};static double e0[Deals],e1[Deals],g[Deals],c[Deals];static int id[Deals];int m=-1,last=-1;readRule(new);s.net=s.target;told.net=told.target;build(&s.net,&online);long moved=0;
- for(long p=0;p<places;p++){const Label *l=all+from[p];float v[Cands],d[Cands],*o=was[p];loss1(p,k,v,d);if(getenv("BOTH"))for(int i=0;i<l->of;i++)v[i]=(v[i]+o[i])/2;if(l->start!=last){m++;assert(m<Deals);id[m]=last=l->start;}int a=0,b=0;
-  for(int i=0;i<l->of;i++){if(o[i]>o[a])a=i;if(v[i]>v[b])b=i;if(i){double y=l[i].worth-l->worth,e=o[i]-o[0]-y,f=v[i]-v[0]-y;e0[m]+=1e4*e*e;e1[m]+=1e4*f*f;c[m]++;}}g[m]+=100*(l[b].worth-l[a].worth);moved+=a!=b;}
+ fitAll("",0,-1,n,files,n);static Work k[Cands*LEAVES];enum {Deals=20000};static double e0[Deals],e1[Deals],g[Deals],c[Deals];static int id[Deals];int m=-1,last=-1;readRule(new);s.net=s.target;told.net=told.target;build(&s.net,&online);long moved=0;double best=0;
+ for(long p=0;p<places;p++){const Label *l=all+from[p];float v[Cands],d[Cands],*o=was[p];loss1(p,k,v,d);if(getenv("BOTH"))for(int i=0;i<l->of;i++)v[i]=(v[i]+o[i])/2;if(l->start!=last){m++;assert(m<Deals);id[m]=last=l->start;}int a=0,b=0,t=0;
+  for(int i=0;i<l->of;i++){if(o[i]>o[a])a=i;if(v[i]>v[b])b=i;if(l[i].worth>l[t].worth)t=i;if(i){double y=l[i].worth-l->worth,e=o[i]-o[0]-y,f=v[i]-v[0]-y;e0[m]+=1e4*e*e;e1[m]+=1e4*f*f;c[m]++;}}g[m]+=100*(l[b].worth-l[a].worth);moved+=a!=b;best+=100*(l[t].worth-l[a].worth);}
  m++;double A=0,B_=0,N_=0,G=0,q=0,h=0;for(int i=0;i<m;i++)A+=e0[i],B_+=e1[i],N_+=c[i],G+=g[i];for(int i=0;i<m;i++){double u=e1[i]-e0[i]-(B_-A)/N_*c[i];q+=u*u;u=g[i]-G/m;h+=u*u;}
- fprintf(stderr,"%d deals, %ld positions: error %.4f -> %.4f, %+.4f +- %.4f; moved %.1f%%, gain a deal's sampled moves %+.3f +- %.3f points\n",m,places,A/N_,B_/N_,(B_-A)/N_,sqrt(q)/N_,100.*moved/places,G/m,sqrt(h/m/(m-1)));
+ fprintf(stderr,"%d deals, %ld positions: error %.4f -> %.4f, %+.4f +- %.4f; moved %.1f%%, gain a deal's sampled moves %+.3f +- %.3f points, of %.3f\n",m,places,A/N_,B_/N_,(B_-A)/N_,sqrt(q)/N_,100.*moved/places,G/m,sqrt(h/m/(m-1)),best/m);
 }
 static void checkGradient(char **files){ // the gradient against small steps of single weights
  char *f[]={files[0]};labelled=0;FILE *h=fopen(f[0],"rb");all=malloc(200*sizeof *all);from=malloc(200*sizeof *from);labelled=fread(all,sizeof *all,200,h);fclose(h);while(labelled&&all[labelled-1].cand!=all[labelled-1].of-1)labelled--;for(long i=0;i<labelled;i++)if(!all[i].cand)from[places++]=i;
- terms=malloc(labelled*LEAVES*sizeof *terms);for(long i=0;i<labelled;i++)for(int q=0;q<LEAVES;q++)termsOf(all+i,q,i*LEAVES+q);s.net=s.target;told.net=told.target;build(&s.net,&online);
+ terms=malloc(Slots*Cands*LEAVES*sizeof *terms);s.net=s.target;told.net=told.target;build(&s.net,&online);
  static Table dt;static Net g;static Told tg;static Work k[Cands*LEAVES];float v[Cands],d[Cands];long P=places<20?places:20;
  for(long p=0;p<P;p++){loss1(p,k,v,d);for(int c=0;c<all[from[p]].of;c++)for(int z=0;z<LEAVES;z++)send(k+c*LEAVES+z,d[c]/LEAVES,&g,&tg,&dt);}kernelGradient(&g,&dt);
  struct {const char *n;float *x,*g;long size;} part[]={{"kernel",(float*)s.net.kernel,(float*)g.kernel,(Bits+1)*H},{"rows",(float*)s.net.rows,(float*)g.rows,(10*H+1)*R},{"cols",(float*)s.net.cols,(float*)g.cols,(18*H+1)*C},{"dense",(float*)s.net.dense,(float*)g.dense,F*D},{"residual",(float*)s.net.residual,(float*)g.residual,(D+1)*D},{"win",s.net.win,g.win,D+1},{"told",(float*)told.net.cond,(float*)tg.cond,K*D}};

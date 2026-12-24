@@ -4268,3 +4268,7 @@ Program: [`dangerroom.c`](src/dangerroom.c), driven by `tools/dangerroom.py`.
 - **Times** are taken again at the end, one job at a time, all settings and the look in turn, on 16 races of block 60. If plain search's time is off from the look's by over 10%, it's said beside the answer.
 - **Plot:** Tetrises against time, as AVIF, with the numbers as CSV in `results/time-curve/`. Room below 0.2 ms for a faster player on the same races later.
 - **Cost:** about 12 core-hours, three hours on four cores. Most is the last setting.
+
+**The coordinator's wish, sent 19:27 UTC and read after the start:** the last setting is a point on the curve, not a verdict. It's to say whether the look is far better, far worse or about level. The words above still say how it's described.
+
+**Partial, 24 December, 20:58 UTC,** all but the last setting ([numbers](results/time-curve/partial.csv), times from the trial): less the usual setting, −0.206 ± 0.041 at 0.2 ms, −0.101 ± 0.039 at 0.4, −0.044 ± 0.032 at 2.2, +0.054 ± 0.035 at 5.6 and +0.096 ± 0.035 at 20.

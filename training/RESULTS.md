@@ -6601,6 +6601,33 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 
 [Every fresh race](results/small-step/fresh-races.csv.gz), [its figures](results/small-step/fresh.txt), [every race of the curve](results/small-step/curve-races.csv.gz), its reading on the [16-bit](results/small-step/curve-16-bit.txt) and [ordinary](results/small-step/curve-ordinary.txt) clock. Made by [`small_fresh.sh`](tools/small_fresh.sh) and [`speed_curve.sh`](tools/speed_curve.sh), read by [`small_fresh.py`](tools/small_fresh.py) and [`small_curve.py`](tools/small_curve.py).
 
+### Teaching the record network to play fast
+
+**Teaching works at 51,898 weights too, and makes it the best player we have from 40 to 200 µs a move.** At 40 µs it leads the better of the two others, the 13,342-weight `more-2`, by 0.071 ± 0.016 Tetrises a race, which passes the [plan's](PLAN.md#can-the-record-network-be-taught-to-play-fast-fixed-24-december-1405-utc-before-any-of-its-labels-but-a-4000-position-trial-seeds-66000-and-66001) test. **At 100 µs it doesn't pass:** the lead over its untaught self is clear, 0.043 ± 0.014, but under the 0.05 asked for. With more time the gain fades to nothing.
+
+Tetrises a race with the luck out, 340 pieces, 4,096 races a setting on blocks 16–31, 16-bit builds. Taught is the mean of two fits. Bold is the best player at that speed.
+
+| Time a move | Record network, untaught | `more-2`, 13,342 weights | Record network, taught | Taught less untaught | Taught less the better of the two |
+|---:|---:|---:|---:|---:|---:|
+| 20 µs | too slow | **22.43** | too slow | | |
+| 30 µs | 23.00 | **23.20** | 23.16 | +0.162 ± 0.016 | −0.037 ± 0.016 |
+| 40 µs, tested | 23.43 | 23.47 | **23.54** | +0.109 ± 0.014 | **+0.071 ± 0.016** |
+| 60 µs | 23.78 | 23.66 | **23.85** | +0.069 ± 0.015 | +0.069 ± 0.015 |
+| 100 µs, tested | 24.00 | 23.86 | **24.05** | +0.043 ± 0.014 | **+0.043 ± 0.014** |
+| 200 µs | 24.18 | 24.02 | **24.21** | +0.035 ± 0.012 | +0.035 ± 0.012 |
+| 400 µs | 24.29 | | 24.31 | +0.013 ± 0.011 | +0.013 ± 0.011 |
+| 800 µs | 24.38 | | 24.39 | +0.009 ± 0.011 | +0.009 ± 0.011 |
+
+- **The rule for reading the times was changed after I'd seen the first table.** The plan took the median of five runs. The timing machine turned out to have two speeds about 1.6 times apart, and in some settings most of the runs were at the slow one. That first table gave +0.129 at 40 µs. Twenty more rounds were mostly slow, so their median is no use either: it gives −0.100 at "40 µs", which is about 25 µs at the machine's full speed. The table above uses the median of the runs within 1.3 times each setting's fastest. Taking the single fastest run gives the same two verdicts, +0.083 and +0.045. No race was replayed.
+- **So the 40 µs result leans on the clock.** `more-2` is a different size, and an error of about 2% in the two players' relative time would take the lead below 0.05. It would take about 6% to remove it.
+- **Taught against untaught doesn't need a clock,** since the shape is the same. At the same price, so the same work: +0.23 ± 0.03 without search, +0.18 at a price of 1, +0.14 at .3, +0.09 at .1 and .06, +0.05 at .03 and .01, and +0.02 ± 0.02 or less from .003 on.
+- **My guess was right at 40 µs untaught** (+0.10 to 0.20) and slightly high at 100 (+0.05 to 0.10).
+- **The two fits agree** within 0.03 at every price. The gentler rate, 3e-4, was level with 1e-3 in the picking races, +0.077 against +0.083 ± 0.010, and wasn't judged.
+- **The fits were moved to a new process at step 79,680 of 106,240,** from the state in the old one's memory, since they'd have hit a time limit. On a small fit the same move gave identical bytes.
+- **Not included:** the newer pruner and the extra replies on boards with holes, which made [the best player at 1.4 ms](#the-confirmation-on-24576-races). They haven't been tried at these speeds. These are development blocks, so this isn't a confirmation.
+
+The taught networks: [seed 2](results/fast-teach/taught-2.bin), [seed 3](results/fast-teach/taught-3.bin), played with the pruner and table of [`recordplayer.env`](tools/recordplayer.env). [Every race](results/fast-teach/races.csv.gz), [every setting](results/fast-teach/judge.txt), [every time](results/fast-teach/times.txt), [the first table](results/fast-teach/judge-first-five-rounds.txt), [the picking races](results/fast-teach/pick.txt). Made by [`fast_teach.sh`](tools/fast_teach.sh), read by [`fast_teach.py`](tools/fast_teach.py).
+
 ### What teaching adds at each size
 
 **Teaching helps at every size tried, by about a quarter of a Tetris at 40 µs a move. At 1 ms it adds more the smaller the network: 0.10 at 32,809 weights, 0.42 at 1,001.** 13,342 weights already gets nearly all that 32,809 does, at both times. With 1 ms the record network is still the best.

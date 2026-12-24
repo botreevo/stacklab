@@ -4647,6 +4647,25 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
+## Search is close to used up at 10,000 pieces for the record network
+
+**Four times the thinking time gains the [record player](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) 1.4 ± 1.2 Tetrises over 10,000 pieces with luck out, which isn't shown to be anything.** The 95% range is −1.0 to +3.8, so 4 ms a move could still add up to about 4 Tetrises. A [plan fixed beforehand](PLAN.md#does-the-10000-piece-record-still-gain-from-more-time-fixed-24-december-1251-utc-before-any-of-its-races) asked for at least 3 and more than two standard errors, so it stops here. 512 races each with search on blocks 600–601, the same network, pruner and pieces, read once:
+
+| Two ahead, 97% of replies kept | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris | boards valued a move | ms a move † |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Best 6 landings, 3 replies | 686.6 ± 3.8 | **692.0 ± 0.9** | 73.18 ± 0.40 | 70.6% | 50 | 0 | 2,131 | 4.33 |
+| Best 3 landings, 1 reply (the record player) | 691.3 ± 2.8 | 690.5 ± 0.9 | 73.74 ± 0.30 | 70.3% | 36 | 0 | 518 | 1.07 |
+| Lead, paired | −4.7 ± 4.7 | **+1.4 ± 1.2** | −0.56 ± 0.50 | | | | | |
+
+† Four turns each, side by side, straight after the races, on block 60. The record player took 1.02 on the morning of 24 December, when the machine was faster.
+
+- **Both blocks agree:** +1.5 ± 1.9 and +1.4 ± 1.5.
+- **More time doesn't stop races ending early.** 46 ended early only with more search and 32 only without. That's 1.6 standard errors, so it isn't shown to be worse either.
+- **The [earlier look](results/late-10000/more-search.csv) had this search 5.4 ± 2.6 ahead,** in 64 races by the larger dial. That's 4.0 ± 2.9 more than here, so the two don't clash, but this is the better measure.
+- **What this doesn't cover:** other ways to spend time, such as looking three ahead or playing risky boards out.
+
+[The new races](results/grown-dial/more-time.csv); the record player's are `grown97` on the same blocks in [new-pruner-97.csv](results/grown-dial/new-pruner-97.csv).
+
 ## Our best at 0.65 ms: 5.4 Tetrises ahead of the best before, at the same time
 
 **At about 0.65 ms a move, the regrown dial with its new pruner beats the [record player before 24 December](#the-larger-dial-with-search-confirmed-at-10000-pieces) by 5.4 ± 1.3 Tetrises over 10,000 pieces with luck out.** It isn't the record: the [player that takes 1.02 ms](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) was 2.4 ± 1.1 ahead of it on blocks 26–27. A [plan fixed beforehand](PLAN.md#our-best-at-065-ms-against-the-best-before-today-at-the-same-time-fixed-24-december-1250-utc-before-any-race), 512 races each with search on blocks 604–605, which nothing had used, played once:

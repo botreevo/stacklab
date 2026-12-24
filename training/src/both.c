@@ -518,6 +518,8 @@ static void playBoth(char **argv){
 // HAND=n:PLAN:MODEL gives the last n pieces to a race network, shown min(pieces left, PLAN) on its clock (CLOCK=340's
 // scale). HAND_TETRIS=1 is for one paid for Tetrises only. HAND_TURNED=1 turns the board round first, for a network whose well is on the other side.
 // With CLOCKED the last CLOCKFROM pieces (all it was trained on, if not given) go by the network's own clock instead.
+#endif
+#if !defined(TESTING)||defined(WITH_RATES)
 static double rateAt[200][2];static int rateCount;
 static void readRates(const char *path){
  FILE *f=fopen(path,"r");assert(f);char line[300];assert(fgets(line,sizeof line,f)&&!strncmp(line,"value_of_life,seed,pieces,deaths,tetrises,rate_pct",50));
@@ -534,6 +536,8 @@ static double toCome(double pieces,double scale){ // the worth v = scale x piece
  for(int i=0;i<40;i++){double m=(lo+hi)/2;if(exp(m)<scale*pieces*rateOf(exp(m))/1000)lo=m;else hi=m;}
  return exp((lo+hi)/2);
 }
+#endif
+#ifndef TESTING
 #if SPATIAL && !COLUMNS
 static Net racer;static Table racerTable;static int raceWorth[5]={0,40,100,300,1200};
 static void raceNext(const Board *b,int piece,int left,Board *out){ // left counts the piece in hand

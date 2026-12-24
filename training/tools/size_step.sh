@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.."; mkdir -p $1/{gen,end,race}; export W=$(cd $1 && pwd) LUCK=$3 M=$PWD/models C=$PWD/models/playouts/tetris-only-1-leaffit-then-playouts-1.bin PRUNE=99,.8
 case $2 in 32809) S="-DWIDTH=16 -DROWF=24 -DHID=64" F="-DSWIFT=1" FAST=.214 SLOW=.00096 Q=64000 A=rows-642556484-105600-avg1000 Z=rows-2469936583-105600-avg1000;;
  4245) S="-DWIDTH=4 -DROWF=8 -DHID=24" F= FAST=.0663 SLOW=.000501 Q=64200 A=rows4245-1103189712-52800-avg1000 Z=rows4245-3626284108-52800-avg1000;;
- 1001) S="-DWIDTH=2 -DROWF=4 -DHID=10" F= FAST=.089 SLOW=.000848 Q=64400 A=rows1001-642556484-52800-avg1000 Z=rows1001-1103189712-52800-avg1000;; esac
+ 1001) S="-DWIDTH=2 -DROWF=4 -DHID=10" F= FAST=.0651 SLOW=.000653 Q=64400 A=rows1001-642556484-52800-avg1000 Z=rows1001-1103189712-52800-avg1000;; esac
 export FAST=${P40:-$FAST} SLOW=${P1000:-$SLOW} Q AT="env PRUNER_NET=$M/pruner/five-642556484-8200-medium.net ADAPT=$M/adaptive/run1-three-ahead.txt" TWO="env PRUNER_NET=$M/pruner/five-642556484-8200-medium.net ADAPT=$M/adaptive/run1-two-ahead.txt PRICE=.01"
 [ -f $W/a.bin ] || { cp $M/$A.bin $W/a.bin; cp $M/$Z.bin $W/b.bin; }
 B="-std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DEXPECT=1 -DTETRIS_ONLY=1" R="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DRACE_H=340"

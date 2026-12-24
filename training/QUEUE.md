@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 19:29. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 19:42. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -16,7 +16,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 |---|---|---|---|
 | Turbo7 | **The 40% endless recipe with a longer finish:** the learning rate falling over the last half, or nearly all the way, at the same cost. Done: the falling-rate finish alone is worth 1.51 times the life (1.26 to 1.81); averaging the weights instead fails | If it passes, a second training seed before any long run changes | ~23:15 |
 | Turbo1 | The new 1,000-piece record against the strongest way we know to spend the same time with the old pruner. Done: **the record leads at equal time**, +0.193 ± 0.041 Tetrises luck out at 1.12 ms; time alone was worth +0.122 ± 0.034 of the +0.319 | 1,000 pieces: can early deaths be avoided by playing risky boards out before choosing? They cost about 1.0 Tetris a race | ~19:35, then ~20:30 |
-| Turbo2 | New 340 record confirmed (+0.042 ± 0.007). Now teaching the record network for fast play, from its own positions with two-ahead search as the lesson; judged at equal time against the best player we have at each speed | Third pruner and the holes split at 0.04–0.2 ms, on whichever network wins | table ~19:30 |
+| Turbo2 | 340 pieces, fast play: a third pruner and the wider search on boards with holes, on the taught network at about 0.05, 0.08 and 0.15 ms. Done: **teaching the record network to play fast** adds 0.071 ± 0.016 Tetrises at 0.04 ms and 0.043 ± 0.014 at 0.1, on development races; below about 0.035 ms the 13,342-weight network is still better | Its races on reserved deals, and on Turbo3's curve | ~21:45 |
 | Turbo3 | **340 pieces: Tetrises against time a move, all on the same deals,** from 0.2 ms to the four-ahead look's time, where ordinary search gets the same time. Done: with time to think, the look makes 24.61 against today's 24.44 (+0.174 ± 0.039), but isn't shown to beat ordinary search given as long | Turbo2's fast player on the same deals | part ~21:15, all ~23:30 |
 | Turbo6 | **Playing to win: teaching the network its own deeper search's opinion.** The pilot passed, just: 12.6 ± 1.9% off the error, but nothing shows in play yet. Now four times the labels and about six fits | A gate on unread deals, then 36,000 games against today's win player if it passes | ~20:30, or ~00:30 with a race |
 | Turbo4 | **What less training buys in endless play at 40%:** saved states of the long run at equal time a move. Done: the same for the simple recipe at 340 pieces, 0.55 Tetrises behind the record after 2.4 core-hours, 0.33 after 4.9, 0.18 after 9.6 ([RECIPE.md](RECIPE.md)) | One command from random weights to the 40% endless player; half of Turbo3's long race if it's needed | curve ~00:15 on the 25th |

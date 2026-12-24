@@ -3470,6 +3470,30 @@ Same start, 781,118 labels, recipe and steps as the best player's network, which
 
 [Every held-out landing, with these two networks' values beside those above](results/playouts/sees.csv.gz) · [everything printed](results/playouts/holed.txt) · [`holed.sh`](tools/holed.sh)
 
+### Is the rest learnable? It's real, whoever plays on, but one cell changes it
+
+**What playouts know and the best network doesn't isn't noise, and isn't a habit of the player that plays on: another player's playouts find the same, 0.97 ± 0.05 shared. But change one or two cells of the surface and only about a third of it is left.** By the [rule](PLAN.md#is-the-rest-learnable-fixed-24-december-0504-utc-before-any-of-its-shares-were-seen) that's jagged: each label says little about any board but its own. No fits, no races.
+
+2,000 held-out positions, each played out again in five ways on new deals, 64 playouts of 10 pieces a landing. The leftover is a rival landing's playout gap to the player's choice, less what the best player's network makes of that board. Shared is a correlation with the playouts' noise taken out, so 1 is all of it:
+
+| Played out again | Leftover shared | The search's own gap shared | Leftover shared, where the search moves its gap by less than 10 points | Rival landings there |
+|---|---:|---:|---:|---:|
+| the same board (the ceiling) | 0.94 ± 0.06 | 1 | 0.94 ± 0.06 | 2,835 |
+| the same board, another player | 0.97 ± 0.05 | 1 | 0.97 ± 0.05 | 2,835 |
+| 4 fewer pieces left | 1.00 ± 0.04 | 0.99 | 1.02 ± 0.04 | 2,755 |
+| one cell more or less | 0.39 ± 0.06 | 0.26 ± 0.02 | 0.48 ± 0.13 | 560 |
+| one cell more and one less | 0.29 ± 0.05 | 0.16 ± 0.02 | 0.28 ± 0.14 | 327 |
+
+The mean of the last two decides: 0.38 ± 0.10 where the search moves little, against a limit of 0.5. The 95% range is 0.19 to 0.56, so it's likely but not certain to be under the limit.
+
+- **The label player isn't the problem.** The other player was trained from random weights and never taught by the first, yet it finds the same leftovers. Both search equally little, with the same pruner and table, so a much stronger player isn't tested, but nothing here suggests that its labels would say something else.
+- **One cell is a big change in this game.** It moves the search's own gap between two landings by 34 points (median), about as much as a whole gap. The playouts' own gap is just as local, 0.23 shared after one cell. So the leftover isn't more jagged than the game: networks do learn values this local, but from far more boards in self-play than these labels have.
+- **So this doesn't show that no network could hold it.** It shows why labels teach so slowly. Each is mostly luck, which has to be evened out over neighbouring boards, and neighbours share little. It fits what was found above: 0.014 more for twice the labels, and nothing for more weights or other readings.
+- **What the best player did learn from playouts is smoother** than what's left: 0.85 and 0.70 shared on the boards the search thinks alike.
+- **Weak points:** the changed boards are made by hand, and the network errs more on them (its leftovers vary 1.8 and 2.3 times as much), so some are boards it rarely sees. 275 of 2,275 positions looked at had fewer than 20 pieces left or no cell that could be changed.
+
+[Every landing in all six sets](results/playouts/alike.csv.gz) · [everything printed](results/playouts/alike.txt) · made by [`alike.sh`](tools/alike.sh), read by [`alike.py`](tools/alike.py)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:
@@ -6679,7 +6703,7 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 ### More time for the record player: nothing to gain
 
-**Twice the time a move gains the 340 record player 0.02 ± 0.02 Tetrises, so a faster player wouldn't play measurably better.** That is under the 0.05 set in [the plan](PLAN.md#a-faster-record-player-at-340-pieces-fixed-23-december-2045-utc-before-any-scored-race), so the work on speed for 340 pieces stopped here. The player taught from playouts, blocks 0–3, 1,024 races, against its own ordinary races at .00028:
+**Twice the time a move gains the 340 record player 0.02 ± 0.02 Tetrises, so a faster player wouldn't play measurably better.** That is under the 0.05 set in [the plan](PLAN.md#a-faster-record-player-at-340-pieces-fixed-23-december-2045-utc-before-any-scored-race), so the work on speed for 340 pieces stopped here. ([Measured again](#what-a-faster-player-buys-tetrises-against-time-a-move) with more races and looser pruning: 0.05 at most.) The player taught from playouts, blocks 0–3, 1,024 races, against its own ordinary races at .00028:
 
 | Price | Time a move | Tetrises gained, luck out | Plain |
 |---|---:|---:|---:|
@@ -6688,6 +6712,48 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 - **Less than the older player suggested** (about 0.07 for twice the time, from [0.115 ± 0.032 for three times](#how-much-is-left-in-the-search)), but within the errors: 0.06 would still fit here. That figure also came with looser pruning, which this didn't try.
 - [Every race](results/playouts/races-more-time.csv.gz).
+
+### What a faster player buys: Tetrises against time a move
+
+**Little at the top, a lot below 0.1 ms.** With 16-bit numbers (`SWIFT=2`) the record player makes a move in 0.65 ms, where the program that set the record took 1.2. Spending the saved time on more search gains about 0.05 Tetrises a race, no clear gain by [the rules fixed first](PLAN.md#what-does-a-faster-player-buy-at-340-pieces-fixed-24-december-0100-utc-before-any-scored-race-of-it). More time stops helping at about 1.6 ms.
+
+![Tetrises against time a move](results/speed-curve/chart.png)
+
+340 pieces, development blocks, Tetrises against the record player at its usual setting on the same pieces, luck out. Times are for one idle core of my machine, 16-bit build.
+
+| Record network: kept, price | Time a move | Tetrises | Tetris rate | Topped out | Races |
+|---|---:|---:|---:|---:|---:|
+| No search | 0.018 ms | −1.897 ± 0.024 | 71.5% | 27.5% | 4,096 |
+| .8, .1 | 0.036 | −0.751 ± 0.021 | 74.5% | 22.2% | 4,096 |
+| .8, .01 | 0.084 | −0.271 ± 0.019 | 75.6% | 18.7% | 4,096 |
+| .8, .001 | 0.32 | −0.082 ± 0.017 | 76.2% | 16.4% | 4,096 |
+| **.8, .00028, the usual** | **0.65** | **0** | **76.5%** | **18.1%** | 8,192 |
+| .95, .00028 | 1.18 | +0.052 ± 0.012 | 76.6% | 18.3% | 8,192 |
+| .8, .00006 | 1.34 | +0.031 ± 0.007 | 76.5% | 18.6% | 8,192 |
+| **.95, .0001** | **1.62** | **+0.095 ± 0.017** | 76.6% | 17.0% | 4,096 |
+| .95, .00001 | 2.99 | +0.123 ± 0.025 | 76.7% | 17.7% | 2,048 |
+| .95, .000003, 6 replies | 6.06 | +0.112 ± 0.033 | 76.6% | 18.4% | 1,024 |
+| .98, .000001, 12 replies | 17.9 | +0.136 ± 0.033 | 76.7% | 17.4% | 1,024 |
+
+- **The old record's time buys no clear gain.** The rule's own setting, .00006, gained 0.031, under the 0.05 it asked for. Looser pruning (.95) was 0.066 ± 0.017 ahead on blocks 0–15, the best of several, so it played fresh blocks 16–31: +0.038 ± 0.017, which fails the same mark. No reserved block was used.
+- **Looser pruning beats a lower price at about the same time.** Where it pays is Turbo2's question: [more thinking on boards with holes](PLAN.md#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts).
+- **1.6 ms is the shortest time that nothing slower beats by 0.05.** The slower rows have few races, so a further gain of up to about 0.1 at 18 ms isn't ruled out.
+- **[Playing close calls out](#playing-close-calls-out-while-it-plays) isn't clearly better than plain search.** It gave +0.230 ± 0.055 at about 300 times the time. Plain search gives +0.136 ± 0.033 at 27 times. The gap, 0.09 ± 0.06, may be nothing. Plain search wasn't run at 300 times, so the two aren't compared at the same time.
+
+**Small against large.** The 13,342-weight network [`said-2`](results/small-step/said-2.bin) against the record network's 51,898 weights, at equal time on my machine:
+
+| Build | Small ahead | Level | Small behind |
+|---|---:|---:|---:|
+| 16-bit | +0.13 at 22 µs | **26 µs** | −0.11 at 40 µs, −0.19 at 80 µs |
+| Ordinary | +0.18 at 30 µs | **40 µs** | −0.10 at 50 µs |
+
+- Each lead is ± about 0.03, read from straight lines between settings. The large network gains more from the faster build, so the small one leads over a narrower range on it.
+- **[The +0.26 "at about 40 µs"](#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts) is the same result on another clock.** That pair of settings gave +0.28 here, and takes 29 and 31 µs on my machine.
+- **Neither build says where they cross in the app.** Both use AVX-512, which a browser doesn't have. That needs timing in a browser.
+- **`five-pair-1`, taught for NES score, makes fewer Tetrises at every time** (−0.258 ± 0.019 at 0.66 ms) but tops out in 3.6% of races there, against 18.1%.
+- The start of `said-2`, `xs2-tetris-4`, is behind `said-2` by 0.17 to 0.30 and never ahead of the record network from 18 µs up.
+
+[Every setting](results/speed-curve/points.csv), [every race with its luck](results/speed-curve/races.csv.gz), [every timing](results/speed-curve/times.csv). Raced by [`speed_curve.sh`](tools/speed_curve.sh), read and drawn by [`speed_curve.py`](tools/speed_curve.py). Times are the lower quartile of 6 rounds, or 3 from 0.65 ms up.
 
 ### SWIFT: the same play in a third less time
 

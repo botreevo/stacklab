@@ -1711,6 +1711,23 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Weak points:** changed boards are made by hand, and some may be ones the player rarely reaches. A share of 0.7 one cell away says nothing about boards ten cells away. Playouts stop after 10 pieces.
 - **Expected:** a 0.7, b 0.9, c 0.6, d 0.4.
 - **Cost:** under 1.5 core-hours. [`tools/alike.sh`](tools/alike.sh), read by [`tools/alike.py`](tools/alike.py)
+- **Done, 24 December, 05:19 UTC: real and the same for another player, but jagged.** e 0.94 ± 0.06, a 0.97 ± 0.05 (high), b 1.00 ± 0.04, and the mean of c and d 0.38 ± 0.10 where the search moves little ([results](RESULTS.md#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it)). One cell changes the game's true values just as much, so this says why labels teach slowly, not that no network could hold it.
+
+### Do bigger networks from self-play hold more of what playouts know? (fixed 24 December, 05:22 UTC, before any network's figures)
+
+[Labels can't reach enough boards](#is-the-rest-learnable-fixed-24-december-0504-utc-before-any-of-its-shares-were-seen), but self-play does. Do the bigger networks we already have hold more? If so, a bigger network trained by self-play for Tetrises only gets a plan. Agreed with the coordinator. No training, no races, no playouts.
+
+- **How:** the 15,367 held-out positions, every network searching two pieces ahead with the same pruner and table, whatever time it takes. *Error left* is the variance of what its search misses of the playouts' gaps. *Worth* is what its choices make over the best player's. [`tools/yardstick.sh`](tools/yardstick.sh), [`tools/yardstick.py`](tools/yardstick.py)
+- **All trained for Tetrises only in the end, all with a right well.** The networks trained for NES score, the endless-play dials and the regrown ones are left out, as their values aren't on the same scale.
+- **A, 5.5 times the weights:** the two 5 times networks (287,170 weights, 26,800 updates for NES score and 5,000 for Tetrises only at .0001) less the four normal ones (51,898) at 51,800 updates, all for Tetrises only, the last 24,000 at .0001. That favours the normal ones.
+- **B, 2.8 times the weights, same recipe and updates:** three of 92,497 less four of 32,809, rows only, 27,800 updates.
+- **Bigger clearly holds more** if in both the error left is lower by more than 2.5 standard errors and the worth isn't lower, and in A the error is lower by at least 48, half of what the record's playouts step removed (811 to 715). Then I draft the plan.
+- **Only B passes:** size helps small networks, and isn't shown to help from the record's size. **Neither:** no plan from this. Anything else is no clear answer.
+- **Errors** join race luck with the spread between networks of a kind.
+- **Markers:** the record network and the one it started from, its twin, Tetris-only 1 and 2, and the small network at four training lengths. Their strength in races is known, so they show what a difference in error means.
+- **Weak points:** the positions come from Tetris-only 1's races, with rivals it thought close, which may flatter its descendants, and them only. Two pieces ahead hides some of what separates networks. Error left doesn't rank networks finely.
+- **Expected:** B lower by about 100, A by about 30, so not enough in A.
+- **Cost:** about 10 core-minutes.
 
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
@@ -2450,6 +2467,8 @@ Times are taken again at the end, on an idle core, all settings in turn. No rese
 
 **Added 03:41 UTC, after every row above but the 18 ms one was read:** .00006 beat .00028 by 0.031 ± 0.007, so by rule 1 there's no clear gain. But the looser pruning, .95 at the usual .00028, also takes about the old time (1.18 ms) and is 0.066 ± 0.017 ahead on blocks 0–15. It's the best of several, so that's no evidence yet. **It plays fresh blocks 16–31.** It counts as a clear gain if those blocks alone give at least 0.05, luck out, and more than three standard errors; both halves together are reported as well, not judged.
 
+**Done, read 24 December, 05:18 UTC:** no clear gain at the old time (.00006: +0.031 ± 0.007; looser pruning on fresh blocks: +0.038 ± 0.017). More time stops helping at 1.6 ms. The longest search, 27 times the time, gains 0.136 ± 0.033 against 0.230 ± 0.055 for playing out. Small and large cross at 26 µs, 40 on the ordinary build. [Results](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move).
+
 ## A forecaster for the app that never goes below zero (first plan 24 December, 01:37 UTC; changed 01:41 UTC, before any test boards)
 
 The app's rooms and its luck ask Zen #38 how many points the next 100 pieces will bring. On boards stacked 13 rows or more it answers below zero, down to −42,000 on junk, so a player who dies there gains race score. The first plan was a new network of the same size. **Andrew doubts it needs to be small**, and `nes-value` is already in the app. So the first question is whether that one will do.
@@ -2570,7 +2589,7 @@ Boards with two or more holes were 8.8% of the held-out positions and held [42 �
 
 **The first look, read 04:27 UTC, passes step 2.** The setting chosen on odd races, .00003 keeping 95%, gains 0.039 ± 0.011 Tetrises a race on boards with two or more holes for 1.4 times the record player's whole time more, and 0.047 ± 0.018 on even races alone. **It isn't depth that pays, it's keeping more replies:** at the same price, 80% kept gains 0.009 ± 0.004. So thinking longer may not be needed, only pruning less, which another session found meanwhile on all boards ([+0.066 ± 0.017, being checked](#what-does-a-faster-player-buy-at-340-pieces-fixed-24-december-0100-utc-before-any-scored-race-of-it)).
 
-**A second look, fixed 04:32 UTC, to choose what is raced.** The same positions and playouts, and 1,600 with exactly one hole: 90, 95 and 98% kept at .00028, 95 and 98% at .0001, 98% at .00003, 95% at .0006; and, for paying elsewhere, 80% at .0004, .0005 and .0006.
+**A second look, fixed 04:28 UTC, to choose what is raced.** The same positions and playouts, and 1,600 with exactly one hole: 90, 95 and 98% kept at .00028, 95 and 98% at .0001, 98% at .00003, 95% at .0006; and, for paying elsewhere, 80% at .0004, .0005 and .0006.
 
 - **The trigger** is two or more holes, one or more, or every board, and the setting is one of the first seven. Race A takes the pair with the most gain a race on all positions after paying: the price elsewhere is raised until total time equals the record player's, and what that loses is counted. Race B takes the pair with the most gain at up to three times the time.
 - **Then step 3 as fixed,** on blocks 0–15, except that every-board pruning at .00028 is the other session's to race, not mine. Those blocks have never been played with a trigger.
@@ -2599,6 +2618,18 @@ By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-
 **Judged offline** on new boards, at the share that keeps as many replies in all as today's at 80%, one share for every board. **It passes if** on boards with two or more holes the value lost falls by at least a third against today's, on both seeds, and on the others it doesn't rise by more than 0.3 points a reply. A third would be about what the split above gives, but without its cost, and roughly 0.015 Tetrises a race if gain goes with value lost.
 
 **Then on Turbo2's positions with playouts,** if they allow it: the player's choices with the new pruner against today's at equal evaluations. How many are held back and the mark there are fixed before I read any of them. If both pass, Turbo2 races it.
+
+**The first round fails its mark** (05:21 UTC, 730,000 new boards; value lost against today's at equal replies, seeds 1 and 2, block errors 3 points or less):
+
+| | No holes | One | Two or more |
+|---|---:|---:|---:|
+| Control | -8%, -12% | -3%, -5% | -1%, -1% |
+| Holes | +8%, +8% | +1%, +2% | -9%, -8% |
+| Losses | -11%, -9% | -21%, -20% | -28%, -28% |
+
+More boards with holes hardly help. Weighting by the value being lost does, on every kind of board, but not by a third after 5 minutes of training.
+
+**A second round, fixed 05:25 UTC before any of it is trained.** Only the weight by losses, stronger and longer. First 10,000 steps each, one seed, judged on the boards above, which now count as development: SECOND at 3 and at 10, and 3 with a temperature of 20 in place of 40. The one with the least value lost over all boards, or SECOND at 1 if none beats it, is trained for 40,000 steps with two seeds. **The mark stays as it was,** a third less on boards with two or more holes on both seeds and no more than 0.3 points worse on the others, on new boards. It's a second try at the same mark, and is to be reported as one. The control isn't repeated: at 10,000 steps it gained 1 to 2% over all.
 
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)

@@ -865,6 +865,30 @@ Asked by the coordinator. The app needs step 1's player, and step 2's at every s
 
 **Time,** on four cores: about 30 minutes for the rounding, then once step 2 is finished about 1 hour to build and test the copying, 2 hours for eight copies, 4 to 6 for four runs of 20,000 updates and 1 for the test. So 8 to 10 hours, and the updates are the least sure part, since these sizes haven't been timed in step 2's trainer.
 
+## A player's level on the weakened player (fixed 24 December, 00:01 UTC, before any level was worked out)
+
+Step 3 of [point 11](#what-counts-decided-by-andrew-23-december-sydney). Turbo12's [tool and test on a stand-in](#a-players-level-and-the-forecast-from-it-steps-3-and-4-of-the-live-forecast-tools-built-23-december-waiting-for-step-2) are the starting point; here they get the real player: [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read), step 1's network with a share from 0 to .6 of its row and column features dropped afresh for each piece.
+
+**The level** comes from three numbers: the best, how many times it was reached, and all pieces played, those of unfinished games included.
+- **What the player goes for:** to match the best so far (1 if there's none yet), and one more once that's made. A goal that has become impossible gives way to the most that still can be made, as decided.
+- **"Would get":** the share at which a better record is as likely as a worse one after that many pieces. Records are ordered by the best, then by the times. The same record counts half on each side.
+- **A best of 0:** nothing is worse, so that rule always gives the weakest player. Instead: the share at which still having none is as likely as having made one. It starts moderate and falls as pieces go by without a Tetris.
+- **A best of ten:** the ordinary rule. Where even full strength would be expected to have fewer, the level is 0 dropped, shown as "full strength or better". The other end, .6, is "a beginner or weaker".
+- **Almost no pieces:** no level before the first game ends. After that there's always one, with its range.
+- **How sure:** the shares at which the record is in neither the best nor the worst 10%. It should hold the true share about 80% of the time.
+
+**The table** behind it: for each share and goal, the chance of each final count from an empty board and the mean pieces a game takes. 400,000 games, each with its own share and goal, seeds 80,000,000 on, smoothed over the share. Turbo12's training games are added if they're of the same player.
+
+**The check,** on games the table has never seen, seeds 81,000,000 on: shares 0, .1, ... .6, all ten goals, 2,000 games each. Simulated players draw whole games from these with their real lengths, following the goal rule, 2,000 players a share.
+1. **How close** the level is after 300, 1,000, 3,000 and 10,000 pieces: the middle level, the middle 80%, and how often the range holds the truth.
+2. **What it's for:** the chance that the next game matches the best, and beats it, said at the level against the truth. Beside it, every share counted by how likely it makes the record, which did better on the stand-in.
+3. **Giving up games** as soon as the goal is lost, while the level assumes every game was played out: how far it moves.
+4. **Players weak in another way:** our small networks. They have no true share, so the test is whether the level stays put from 300 to 10,000 pieces, and whether the chances said at it come true for them.
+
+**For the browser:** the table and the rule in a small script, checked against the Python on many records, or a table of levels if that's smaller or simpler.
+
+There's no bar to pass: the level is Andrew's definition, and the check says how much to trust it. If the chances said at the level are off by more than 5 points on average where the weighted ones aren't, both go to Andrew.
+
 ## A player's level, and the forecast from it (steps 3 and 4 of the live forecast; tools built 23 December, waiting for step 2)
 
 [`tools/forecast.py`](tools/forecast.py) takes a player's best, how many times they reached it, and the pieces they've played, and nothing else. It needs a table from step 2: for each skill and goal, the chance of each final count from an empty board, and the mean pieces a game takes. Until step 2 is trained it's tested on a stand-in: 1,000 games at each of 13 skills and 10 goals by step 2's untrained player.
@@ -1634,7 +1658,7 @@ Whatever fails stays off for that use, and the note on how to switch it on will 
 
 ## Which networks should the TurboStack app use? (fixed 23 December, 22:50 UTC, before any of its scores)
 
-**Done, except searching further: [results](RESULTS.md#networks-for-the-turbostack-app). The taught network for NES points replaces dist5.**
+**Done: [results](RESULTS.md#networks-for-the-turbostack-app). The taught network for NES points replaces dist5, looking two pieces ahead for the opponent.**
 
 Andrew wants the app's networks brought up to date. Its game is 130 lines from an empty board, scored in NES points, on its own piece sequences. Its judge and AI are dist5, a 51K-weight network with two outputs, looking one piece ahead from the best 3 landings. [`src/appgame.c`](src/appgame.c) plays that game with either side's networks. It gives the same eight games as the app's own record for its earlier network.
 
@@ -1670,7 +1694,7 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 **Judging, as the larger dial was [with search](#how-long-does-the-larger-dial-live-with-search-at-54-to-64-fixed-23-december-2028-utc-before-any-life):** Tetrises a life at 60%, best 3 landings one ahead on risky boards, [`tools/searchedlives.py`](tools/searchedlives.py), 4M pieces, replay seed 47. The dial makes 127,000 (115,000–140,000) at 60.1%.
 
 - **When to search is set by time alone.** The dial searches above a log risk of -7, for 1.06 times the time of playing without. With another discount the same number means another risk, so this network gets the whole-number level whose time is nearest 1.06 times, measured before any life.
-- **The price** comes from its own table of rates. The life is given with the rate it was played at, and moved to 60.1% by the dial's own slope, a factor of about 1.23 a point.
+- **The price** comes from its own table of rates. The life is given with the rate it was played at, and moved to 60.1% by the dial's own slope, a factor of about 1.25 a point.
 - **Better:** at least 165,000, 1.3 times the dial. **Level, within what one start can show:** 100,000 to 165,000. **Worse:** under 100,000.
 - **If it's level or better,** a second start is next, with the coordinator's yes. If it's worse, it's written up and closed.
 - One start can't show that the recipe is reliable, and the dial's figure with search is one seed too.

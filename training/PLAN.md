@@ -1368,7 +1368,7 @@ Is it labels or size that keeps a network from learning the quarter of a Tetris 
 - **Expected:** the record's size captures about 20% with all labels and gains 2 or 3 points a doubling. The larger one adds 2 points.
 - **Done, 24 December, 01:24 UTC:** all the labels capture 0.060 ± 0.012 Tetrises a race, 16% of a perfect learner's gain over the start. More labels help by the rule, but a doubling brings 0.014 ± 0.004, under the 0.03 needed to propose any. The larger network adds 0.000 ± 0.005 ([results](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly)). **Corrected:** the 0.44 above, given as over the best player's network, was over Tetris-only 1's. Over the best player's it's 0.31 ± 0.04. No rule used it.
 
-### Is it what the network can see? (fixed 24 December, 01:37 UTC, before any of its fits but tests of up to 200 steps)
+### Is it what the network can see? (fixed 24 December, 01:35 UTC, before any of its fits but tests of up to 200 steps)
 
 [Neither more labels nor more weights gets far](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly). Both sizes read the board the same way, by 4×3 windows summed along each row and each column. Can another way of reading it learn more from the same labels? Requested by the coordinator. No new labels, no races.
 

@@ -80,9 +80,10 @@ int main(int argc,char **argv){
  }
  assert(argc==8&&!strcmp(argv[1],"train"));FILE *f=fopen(argv[2],"rb");assert(f&&fread(&w,sizeof w,1,f)==1&&fgetc(f)==EOF);fclose(f);opinion(argv[3]);
  long until=atol(argv[4]),total=atol(argv[5]);double limit=atof(argv[6]),start=now(),saved=start;float peak=getenv("PEAK")?atof(getenv("PEAK")):.001f,full=getenv("FULL")?atof(getenv("FULL")):1/3.f;assert(until<=total);
+ int off=getenv("OPINION_OFF")!=0; // a control: everything else the same
  shuffle=w.shuffle;donors=w.donors;char name[600];snprintf(name,sizeof name,"%s/log.csv",argv[7]);FILE *log=fopen(name,"a");assert(log);
  for(;w.done<until&&now()-start<limit;){
-  int k=uniform(&w.r)<full?0:1+(int)(uniform(&w.r)*(Settings-1));learningRate=peak*(.033f+.967f*.5f*(1+cosf((float)M_PI*w.done/total)));handicap=weight[k];
+  int k=uniform(&w.r)<full?0:1+(int)(uniform(&w.r)*(Settings-1));learningRate=peak*(.033f+.967f*.5f*(1+cosf((float)M_PI*w.done/total)));handicap=off?0:weight[k];
   get(&w.base,k,&s.net,&head.net);get(&w.follows,k,&s.target,&head.target);get(&w.first,k,&s.m,&head.m);get(&w.second,k,&s.v,&head.v);build(&s.net,&online);build(&s.target,&slow);
   swapIn(k);games=wins=0;train();swapOut(k);
   put(&w.base,k,&s.net,&head.net);put(&w.follows,k,&s.target,&head.target);put(&w.first,k,&s.m,&head.m);put(&w.second,k,&s.v,&head.v);w.done++;

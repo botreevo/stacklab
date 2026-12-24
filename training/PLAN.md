@@ -928,6 +928,34 @@ Reason 1 was my first guess. The output layer's weights for goal 5 shrank by onl
 - **But it isn't that weak settings have flatter chances.** The landings drew together by 12% at all four settings alike, and by 12% at weight 0. So it's the shared network that changed. Whether that comes from the early learning rate or from sharing with weak settings, this doesn't say.
 - One training run of 450 updates, so nothing here says how a full run would end.
 
+**Two controls for the shrink** (24 December): the same trial at a tenth of the rate, and with the opinion off. One run each, 450 updates, 2,000 deals going for 5 ([data](results/strengths-trial-controls.csv)).
+
+| Run | Landings drew together by | Makes 5 at weight 0 | Change, points |
+|---|---:|---:|---:|
+| Untrained | | 94.5% | |
+| The trial, rate .001 | 12% | 93.0% | -1.5 ± 0.7 |
+| Rate .0001 | 8% | 93.3% | -1.1 ± 0.7 |
+| Opinion off, rate .001 | 6% | 94.0% | -0.4 ± 0.6 |
+
+- **The shrink has two parts.** About half comes with training at the usual rate even without the opinion. A tenth of the rate removes only a third of it.
+- **The top isn't shown to be safe.** No loss here is beyond doubt, but all three point down. The real run has to watch it.
+
+**At the lower rate the trained network plays better at the same share** ([data](results/strengths-trial-slow-share.csv)):
+
+| Weight | Untrained | Trained | Untrained, same share | Trained less untrained | At the same share |
+|---|---:|---:|---:|---:|---:|
+| 24 | 4.41 | 4.55 | 4.30 | +0.13 ± 0.04 | +0.25 ± 0.04 |
+| 52 | 2.64 | 2.61 | 2.33 | -0.03 ± 0.04 | +0.28 ± 0.04 |
+| 80 | 1.39 | 1.24 | 1.12 | -0.15 ± 0.03 | +0.12 ± 0.03 |
+| 130 | 0.35 | 0.31 | 0.27 | -0.04 ± 0.02 | +0.04 ± 0.02 |
+
+Its goal of 5 is made in 59.9% against 52.3% of games at weight 24, and 8.9% against 5.4% at 52. So the usual rate was hiding a gain. This was looked at after seeing that weight 52 had lost nothing, on the same deals, with one training seed and one goal. The test fixed below needs new deals and a second seed. **A real run should start at .0001.**
+
+**The confirmation, fixed at 02:26 UTC before any of its games** ([`tools/strengths_confirm.py`](tools/strengths_confirm.py)). The test described below, on the low-rate network and a second one from seed 20261230, 450 updates at .0001.
+- **Settings:** weights 32, 40, 64 and 100, the trained settings nearest to about 4, 3, 2 and 1 Tetrises. Goals 1, 3 and 5. Deals 5,500,000 on, 2,000 for every comparison, the untrained network with its weight raised to the same share.
+- **Better** if the mean of the 12 differences in how often the goal is made is above zero by more than two standard errors for each of the two networks. If only one is, it isn't confirmed.
+- **The top:** weight 0, goal 5, deals 5,600,000 on, 16,000 games for each, enough for a standard error near a quarter of a point. It holds if a loss of a point is ruled out: the difference less two standard errors is above -1. It's a loss if the difference is below zero by more than two.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.

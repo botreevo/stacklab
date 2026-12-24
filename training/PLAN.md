@@ -1465,6 +1465,8 @@ The pruner's fit now takes [10 minutes, not 50](RECIPE.md#a-shorter-pruner-step)
 - **Cost:** every part from the script's log. Expected 2.4 hours and 9.6 core-hours held at the first run's speed, less on this machine.
 - **Expected:** 0.12 to 0.24 behind.
 
+**Done, 24 December, 16:14 UTC: it holds.** 0.186 ± 0.014 behind the record network, 0.004 ± 0.012 from the mean of the two longer runs. Its own pruner and table less the borrowed ones is −0.024 ± 0.012. It took 1.6 hours on four cores, 6.4 core-hours held ([results](RECIPE.md#the-shorter-recipe-whole-from-a-third-seed)).
+
 ## What does less training buy the 40% endless player? (fixed 24 December, 14:41 UTC, before any of these lives)
 
 [The 43-million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) took about 25 core-hours from random weights, counting one start. Requested by the coordinator: Tetrises a life against core-hours, everything else alike, from seed 61's line.

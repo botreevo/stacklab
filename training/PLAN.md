@@ -3693,3 +3693,26 @@ The 340 record came from teaching the network what its search finds behind the b
 **Stop 2 made clearer, 13:52 UTC, before the fit:** the squared error of points and of log risk must each fall for all three kinds, and that of worth for *race* and *danger*. At *any price*, worth is ruled by a few doomed boards at 60,000 Tetrises a life: its correction is 234 Tetrises on average on a trial part, against well under 1 on ordinary race boards. I saw this in a 300-step trial on two small parts, where worth at any price got worse while points got better.
 
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.
+
+## Does more time than 100 µs a move still lengthen a life at 40%? (fixed 24 December, 14:25 UTC, before any life or climb at these settings)
+
+By Turbo5, asked by the coordinator. [The 43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) takes 102 µs a move. Same network (`steady40-61-long`), price (1.81 times its own), pruner (90%, whole search above -10), pieces and build (`SWIFT=2`) for every setting.
+
+| Setting | What's added | µs a move, one short stream, cores busy |
+|---|---|---:|
+| `3@-16+2x3@-12` | today's, the one to beat | 107 |
+| `3@-16+2x3@-14` | two ahead on more boards | 107 |
+| `3@-16+2x3@-15` | on many more | 146 |
+| `6@-16+2x3@-12` | six landings, not three | 184 |
+
+Two ahead above -15.5 or lower takes over 1,000 µs, as it's then most boards. That's left out.
+
+- **Full lives are too coarse to choose by.** On two seeds each life has an error of about 15%, so a ratio has about 20%, and a gain of 1.15 can't be told from none. **Climbs to log risk -10 are much finer.** The first three settings choose alike above -12, so what they gain should show as fewer climbs from -13 to -10. Climbs are taken over ten seeds, 57 to 66, 20 million pieces a setting, for an error of about 5% on a ratio.
+- **Full lives on seeds 57 and 58** for all four, replays 10, 20, 10, 10.
+- **The score** is the climbs a piece of today's setting over the setting's own. For six landings, which plays differently above -10 too, that's multiplied by the ratio of the later stages' chances of dying, from the full lives.
+- **The pick** is the highest score, if it's at least 1.15. If none is, nothing goes further, and the finding is that these don't pay.
+- **The claim comes only from fresh seeds:** the pick and today's setting on 71 to 80 for climbs, with full lives on 71 and 72. It holds if the 95% range of the ratio by climbs is above 1. The lives are given beside it whatever they say.
+- **A Tetris rate outside 40 ± 0.5%** over the twenty million pieces is put right by the price and the setting played again. Both are published.
+- **Three ahead** is played only if one of the first three reaches 1.15, or if a replay of it turns out cheap.
+- **Times a move** are taken on one core with the rest idle, five blocks of 100,000 pieces, turn about, for all of them.
+- **Expected:** 1.2 to 1.5 times for the best, in 3 to 4 hours, so by about 18:15 UTC.

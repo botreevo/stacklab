@@ -2758,9 +2758,25 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 - **What it gains:** 3.3 times (2.6–4.2) its own 13.0M at the usual player's search, and 1.64 times (1.20–2.26) `steady40-54` at this search without a pruner. Both are across different seeds.
 - **Two rules disagreed on whether the pruner carries over.** It was made for `steady40-54`. Mine, fixed first and for these lives, judged the 90% share in use, and it passed by 1.7 joint errors against a mark of two. Turbo9's asked at every share, and it failed at 95%, by 2.2. The present pruner was kept before anyone read a life. Any loss from it makes the figure too low.
 - **One seed is thin.** Seed 54 has 28 deaths at the last stage, under the 30 I'd set for trusting an estimate by itself. The four agree within their errors.
-- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6. Turbo9 is checking the estimator instead, with the same network, search and pruner at a thousandth of the price, where games do end.
+- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6. The estimator was checked instead, on the same network, search and pruner at a price where games do end, and [it held](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that check's error added, the range is 29.2–63.0M.
 
 [My two seeds](results/tetris-steady40-61-long-lives.csv), [Turbo9's two](results/endless-pruner/lives-longer-55-56.csv), [the price](results/tetris-steady40-61-long-price.csv). One training seed.
+
+##### The estimate holds for real lives: 48 deaths where 50.5 were expected
+
+**The same network, search and pruner, at a price where it dies often, lives about as long as the replays say.** 46 million pieces were played to see: 48 deaths, where the estimate made beforehand expected 50.5. It was to hold from 37 to 69.
+
+| | Pieces a life | Tetrises a life | Tetris rate |
+|---|---:|---:|---:|
+| Estimated by replays | 911,000 ± 8% | 48,400 and 60,300 | 58.8% |
+| Played | 958,000 ± 14% | 56,400 | 58.9% |
+
+- **What was changed:** only the price on dying, to a ten-thousandth of the network's own. At a thousandth a life was still 4.9 million pieces, too long to see enough deaths, so by the rule it went down once more.
+- **How well it checks:** played over estimated is 1.05 ± 0.16 (one standard error). An estimate a third too high or too low would probably not have been caught.
+- **The 43 million's range with this error added is 29.2–63.0M** in place of 34.7–52.9M. Its low end is still above 25 million.
+- **What it can't show:** whether the estimate still holds where a life is about a thousand times as long, and a loss takes a rarer run of pieces. Only the method and the build are checked.
+
+[Each million pieces](results/real-lives/direct.csv), [the estimates](results/real-lives/estimates.csv). Fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
 
 ##### How far search takes `steady40-54`
 

@@ -3564,7 +3564,11 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 3. **Judged by** deaths seen over deaths expected, with both errors. **It holds** if that's within two joint errors of 1. If it holds, the four lives' interval is given again with this check's error added. If it fails, the 43 million is said to be unconfirmed, and the reason is looked for before estimating again. It isn't multiplied by the ratio, as a ratio found where lives are hundreds of times shorter needn't carry over (changed at the coordinator's asking, 14:23 UTC, before any estimate or real life was in).
 4. **What it can't show:** whether it still holds for a life several hundred times as long. Only the method and the build are checked.
 
+**Done (17:29 UTC): it holds.** 48 deaths in 46 million pieces, 50.5 expected, 1.05 ± 0.16 of the estimated life. The four lives' range with this error added is 29.2–63.0M. [Results](RESULTS.md#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected).
+
 ### 2. Life at 30, 50 and 60% Tetrises, at about 100 µs a move
+
+**Times are relative, fixed at 17:36 UTC before any threshold or price was set.** With nothing else running, this machine now takes 140 µs a move for the 40% player that took 101.9 on Turbo5's, though a plain loop runs as fast as ever. So each player is timed in turns with that one, on one core, and its time is given as their ratio times 101.9 µs. "95 to 110 µs" is a ratio of 0.93 to 1.08.
 
 One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
 

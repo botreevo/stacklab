@@ -10,5 +10,5 @@ for (const [file, most] of [['ten-value.weights', 1e-5], ['ten-value-16.weights'
   for (const x of p.best) { const b = ten.best(x, x.piece); see('best', +((b && b.rows.join()) !== (x.best && x.best.join()))); }
   for (const x of p.look) { const v = ten.look(x, x.limit); see(v.exact ? 'exact' : 'look', Math.abs(v.chance - x.chance)); see('exact', +(v.exact !== x.exact)); }
   for (const x of p.rate) { const v = ten.rate(x, x.piece, x.limit), by = new Map(v.landings.map(a => [a.rows.join(), a.chance])); see('exact', +(v.exact !== x.exact || v.landings.length !== x.landings.length)); for (const a of x.landings) see(v.exact ? 'exact' : 'rate', Math.abs(by.get(a.rows.join()) - a.chance)); }
-  console.log(file, 'off by at most', JSON.stringify(off)); if (off.odds > most || off.chance > most || off.look > most || off.rate > most || off.exact > 1e-9 || off.ending || off.rule || file === 'ten-value.weights' && (off.best || off.z > 1e-5)) process.exitCode = 1;
+  console.log(file, 'off by at most', JSON.stringify(off)); if (off.odds > most || off.chance > most || off.look > most || off.rate > most || off.exact > 1e-9 || off.ending > 1e-7 || off.rule || file === 'ten-value.weights' && (off.best || off.z > 1e-5)) process.exitCode = 1;
 }

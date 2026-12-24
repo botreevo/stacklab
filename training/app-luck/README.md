@@ -89,9 +89,9 @@ A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, 
 | File | What it is |
 |---|---|
 | `ten-luck.js` | the dealer, one plain script. `odds({ board, left, tetrises }, level)` gives seven odds, I O J L S Z T. **To port it, read [PERFECT-TEN.md](PERFECT-TEN.md)** instead |
-| `ten-value.weights` | its network, the [perfect-ten player](../RESULTS.md#playing-for-a-perfect-ten), [taught the ending too](../RESULTS.md#one-network-that-knows-the-ending) on 24 December. The same shape, format and 15 inputs as `nes-value.weights`, 208 KB, with n the pieces to come after the board, not kept above 0. Its output is ln(chance) + 10 |
-| `ten-value-16.weights` | the same network in 104 KB. The number after `WTCK` is 2 instead of 1, and each of the 12 arrays is one 32-bit float, its unit, then a 16-bit signed whole number for each weight: weight = unit x number. `ten-luck.js` reads either file. On 2,075 boards from play the odds moved by 0.0005 at most, and 32 of 14,236 chances changed in the last figure shown |
-| `ten-parts.json` | examples for every part of PERFECT-TEN.md: the network, the exact ending, the odds at several levels, the chance to show, the best landing |
+| `ten-value.weights` | its network, the [perfect-ten player](../RESULTS.md#playing-for-a-perfect-ten), [taught the ending too](../RESULTS.md#one-network-that-knows-the-ending) on 24 December, the second version with more on 9 and 10 pieces to come. The same shape, format and 15 inputs as `nes-value.weights`, 208 KB, with n the pieces to come after the board, not kept above 0. Its output is ln(chance) + 10 |
+| `ten-value-16.weights` | the same network in 104 KB. The number after `WTCK` is 2 instead of 1, and each of the 12 arrays is one 32-bit float, its unit, then a 16-bit signed whole number for each weight: weight = unit x number. `ten-luck.js` reads either file. On the examples the odds move by 0.0005 at most and chances by 0.00007 |
+| `ten-parts.json` | examples for every part of PERFECT-TEN.md: the network, the exact ending, the odds at several levels, the chance to show, the best landing, late boards counted out, and what each landing keeps on 15 positions |
 | `ten-examples.json` | 15 more boards: the state, the level, each piece's chance, the odds and the chance to show. `node ten-check.js` compares both files, with either file of weights |
 
 **A level says how often a strong player makes a perfect ten**, not a number of standard deviations as above:
@@ -99,10 +99,10 @@ A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, 
 | Level | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Power | 0 | 0.02 | 0.045 | 0.09 | 0.15 | 0.22 | 0.285 | 0.36 | 0.455 | 0.55 | 0.75 |
-| Perfect tens | 0.51% | 1.3% | 2.0% | 4.2% | 6.2% | 14% | 24% | 39% | 62% | 72% | 90% |
-| Pieces for each | | 4,840 | 3,230 | 1,600 | 1,160 | 550 | 350 | 230 | 150 | 130 | 110 |
+| Perfect tens | 0.53% | 1.2% | 1.5% | 3.5% | 7.0% | 16% | 25% | 40% | 59% | 73% | 90% |
+| Pieces for each | | 5,490 | 4,480 | 1,990 | 1,060 | 500 | 340 | 220 | 160 | 130 | 110 |
 
-1,000 fresh games a level, 800,000 at 0, by [`src/tenluck.c`](../src/tenluck.c) with `DEPTH=8` ([table](../results/tens/levels-one.csv)). Player and dealer are both `ten-luck.js`'s own, with no search. The errors are up to 1.6 points. A player that knew the last ten pieces from a full table made [1.4, 2.2, 4.1, 7.7, 15, 25, 38, 59, 74 and 90%](../results/tens/drop-in-levels.csv) with the first network, 2,000 games each, so nothing has clearly changed. Games stop as soon as ten is impossible. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
+1,000 fresh games a level, 800,000 at 0, by [`src/tenluck.c`](../src/tenluck.c) with `DEPTH=8` ([table](../results/tens/levels-two.csv)). Player and dealer are both `ten-luck.js`'s own, with no search. The errors are up to 1.6 points. Games stop as soon as ten is impossible. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
 
 Between levels the power is on a straight line. Past 10 each level multiplies it by 1.25, which only a weaker player notices.
 
@@ -116,28 +116,66 @@ Between levels the power is on a straight line. Past 10 each level multiplies it
 
 ### Showing the chance to a player
 
-`chance({ board, left, tetrises })` is the number to show, 0 to 1: how often `best` goes on to a perfect ten from here at luck 0, with the last three pieces dealt by the game's own ending. Don't deal by it, and don't show `chances`, which leave the ending out.
+`chance({ board, left, tetrises })` is the number to show, 0 to 1: how often a strong player who searches goes on to a perfect ten from here, at luck 0, with the last three pieces dealt by the game's own ending. That player is this network's predecessor with 1.5 ms of search a move and the last Tetris solved, and makes about 0.91% of its games.
 
-With one Tetris to make and 8 pieces or fewer to come it's exact. Before that it's the network's chance times 12.25 for the ending (7 with two to come), put right by a curve in pieces to come and in the chance itself. The curve was fitted on 400,000 games and tested on 400,000 others. Every length of game still alive, lost causes included:
+**Pass the confirmed board:** after the last piece placed, with the next one still to come. Don't add the piece in play, even though the player sees it, and don't place it for them. Don't deal by this number, and don't compare landings by it: `rate` below is for that.
 
-| Pieces to come | Network x 12.25 | `chance` shows | It happens | Happens / shown |
-|---:|---:|---:|---:|---:|
-| 86 to 100 | 0.396% | 0.519% | 0.508% | 0.98 ± 0.01 |
-| 66 to 85 | 0.407% | 0.536% | 0.522% | 0.98 ± 0.01 |
-| 46 to 65 | 0.557% | 0.729% | 0.713% | 0.98 ± 0.01 |
-| 31 to 45 | 0.859% | 1.11% | 1.09% | 0.98 ± 0.01 |
-| 21 to 30 | 1.22% | 1.54% | 1.51% | 0.98 ± 0.01 |
-| 14 to 20 | 1.55% | 1.96% | 1.91% | 0.98 ± 0.01 |
-| 10 to 13 | 1.80% | 2.19% | 2.15% | 0.98 ± 0.01 |
-| 7 to 9 | 2.24% | 2.71% | 2.64% | 0.97 ± 0.01 |
-| 5 and 6 | 3.06% | 3.38% | 3.31% | 0.98 ± 0.01 |
+With one Tetris to make and 8 pieces or fewer to come it's exact, and with 9 or 10 it's the network's own, which was taught those. With more than 20 to come it's one look at the network, 0.02 ms. From 20 it's the average over the seven next pieces of the network's chance after the best landing, typically 10 ms on one server core. With 9 to come it can be up to 300, where it counts out boards after the next piece. Both are then put right by a curve fitted on 200,000 games. Tested on 100,000 others, every length of game still alive, lost causes included:
 
-The 0.98 is one error, shared by every row: the first 400,000 games were a little luckier than the second, 0.520% against 0.508%, each ± 0.006. [Every band](../results/tens/claims-one.csv).
+| Pieces to come | `chance` shows | It happens | Happens / shown |
+|---:|---:|---:|---:|
+| 86 to 100 | 0.897% | 0.912% | 1.02 ± 0.01 |
+| 66 to 85 | 0.911% | 0.927% | 1.02 ± 0.01 |
+| 46 to 65 | 1.14% | 1.16% | 1.02 ± 0.01 |
+| 31 to 45 | 1.60% | 1.63% | 1.02 ± 0.01 |
+| 21 to 30 | 2.09% | 2.13% | 1.02 ± 0.01 |
+| 17 to 20 | 2.45% | 2.52% | 1.03 ± 0.02 |
+| 12 to 16 | 2.70% | 2.77% | 1.03 ± 0.02 |
+| 9 to 11 | 2.90% | 2.96% | 1.02 ± 0.02 |
+| 7 and 8 | 2.96% | 2.94% | 0.99 ± 0.03 |
+| 5 and 6 | 2.66% | 2.60% | 0.98 ± 0.04 |
+
+Every range agrees within twice its error, as the plan asked. Of 49 finer bands by size of chance, 4 are off by more than three errors, where it allowed 1 in 20 ([more than 20 to come](../results/tens/chance-searched-bands.csv), [20 and fewer](../results/tens/chance-searched-near.csv)). The one that matters: with 46 to 65 to come, chances of 1 to 3% are shown 3% too low.
+
+**Those are averages. A single board is further off.** On 24 boards in each row, all with a real chance, played on 1,000 times each by that same player. 1.2 means a fifth too high or too low:
+
+| Pieces to come | Typically off by | Worst tenth |
+|---:|---:|---:|
+| 17 to 20 | 1.10 | 1.2 |
+| 12 to 16 | 1.15 | 1.3 |
+| 9 to 11 | 1.17 | 1.5 |
+| 7 and 8 | 1.33 | 2.4 |
+| 5 and 6 | 1.24 | 2.5 |
+
+About 1.09 of each is the noise of 1,000 games. [Table](../results/tens/chance-searched-boards.csv).
 
 - **At luck above 0 the real chance is higher**, and a weaker player's is lower.
-- **A player that searches does better,** up to 0.94%. A `chance` for that player is being fitted.
+- **The last eight are the weakest,** with two or three Tetrises to make. `look` can count those exactly, but for perfect play, which does better than this player: it gives about 15% more there.
 
-How: [`tools/tenclaims.py`](../tools/tenclaims.py) on games from [`src/tenplay.c`](../src/tenplay.c) with `KIND=1 DEPTH=8 SAYS=8`.
+How: [`tools/tensearched.py`](../tools/tensearched.py), on games from [`tools/tensearched.sh`](../tools/tensearched.sh). Single boards by [`src/tensingle.c`](../src/tensingle.c).
+
+### Warning about a landing
+
+`rate({ board, left, tetrises }, piece)` gives every place the piece can go with the chance it leaves, best first, and `exact`. What a landing keeps is its chance over the first one's. One that isn't in the list has lost the ten.
+
+- **`exact: true`: everything was counted.** Warn by any cutoff. That's nearly every position with 7 pieces left or fewer, the one in play included (62 of 63), 2 in 3 with 8 left, and 1 in 6 with 9.
+- **`exact: false`, 13 pieces left or more: a cutoff of 0.75 is good.**
+- **`exact: false`, 12 left or fewer: use 0.6 or stay quiet.**
+
+Checked on 171 fresh positions from play with a real chance, after the method and the cutoffs were chosen on 241 others. The truth is a full count with 7 to come, and 1,000 games played on from each landing above that:
+
+| To come after the landing | Positions | Best landing flagged at 0.75 | at 0.6 | Landings worth 0.9 or more flagged at 0.75 |
+|---:|---:|---:|---:|---:|
+| 7 | 47 | 1 | 1 | 1 of 51 |
+| 8 | 20 | 0 | 0 | 1 of 21 |
+| 9 | 23 | 2 | 1 | 4 of 31 |
+| 10 | 18 | 0 | 0 | 2 of 21 |
+| 11 | 19 | 1 | 1 | 5 of 27 |
+| 12 to 19 | 44 | 0 | 0 | 6 of 63 |
+
+The one at 7 to come wasn't counted out within the limit. Of 795 landings worth less than half of the best, 3 went without a warning at 0.75. [Table](../results/tens/late-flags.csv), [the first positions](../results/tens/late-flags-first.csv). By [`src/tenflags.c`](../src/tenflags.c), which picks positions, and [`tools/tenflags.js`](../tools/tenflags.js).
+
+**Time:** 0.1 to 0.3 seconds a position on one server core, 0.9 at worst, so do it in a worker. `limit`, 20,000 boards unless given, is how much may be counted: 50,000 counts out 9 in 10 positions with 8 left, in 0.8 seconds at worst.
 
 ## The examples
 

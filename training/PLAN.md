@@ -2696,3 +2696,19 @@ More boards with holes hardly help. Weighting by the value being lost does, on e
 - **If neither,** size isn't what limits us here, as far as these two networks can tell. It's written up and stops.
 - **Shown too:** the pair averaged against either 5x alone, which says whether better values of this kind still help at that depth.
 - **Cost:** about 7 core-hours, 1 hour 50 minutes on four cores. **I expect** level with the old network and 0.4 to 0.6 behind `five-pair-1`.
+
+## What teaching adds at each size (fixed 24 December, 05:50 UTC, before any of its labels, fits or races)
+
+At 13,342 weights, teaching the network the record network's two-ahead search on its own positions [gained 0.272 ± 0.018 Tetrises](RESULTS.md#the-best-small-network-on-fresh-races). Is it worth as much at other sizes, and does a taught 32,809 close on the record network when both have about 1 ms? One size at a time: **32,809, then 4,245, then 1,001**, by the recipe as it stands.
+
+- **Starts:** two a size, the first two seeds in Turbo15's plan with a right-edge well. 32,809: `rows-642556484` and `rows-2469936583` at 105,600 updates of self-play. 4,245: `rows4245-1103189712` and `-3626284108`, and 1,001: `rows1001-642556484` and `-1103189712`, at 52,800. All are averages over 1,000 updates, playing for Tetrises, with rows and no columns. A size isn't redone for a later start unless that leads by over 0.1.
+- **Lesson:** each start's own races at its 40 µs setting, 974,060 positions, the best and nine others at each, valued by the record network two pieces ahead. Seeds 64001–64098 and 64101–64198, 64201–64298 and 64301–64398, 64401–64498 and 64501–64598; the 99th of each is held out.
+- **Fit:** as for `own` there: rate 1e-3, 106,240 steps, through one piece of search. **That's the test.** A rate of 3e-4 is fitted beside it, since 1e-3 was chosen at 13,342 weights only. It's raced at 40 µs alone, reported whatever it shows, and never replaces the test.
+- **Races:** 340 pieces, development blocks 0–15, 4,096 a player and setting, once, luck out by taught seed 1, up to three pieces ahead, with Turbo15's pruner and table, 80% kept.
+- **Times:** the starts play at Turbo15's prices for 40 µs and 1 ms: .214 and .00096 (32,809), .0663 and .000501 (4,245), .089 and .000848 (1,001). If Turbo15 re-times the small ones before their labels start, those are used. A taught network plays at the price that gives its start's evaluations a move on block 60. All are timed after the races on the ordinary build, one at a time on an idle machine.
+- **The record network beside them** is [Turbo1's](results/speed-curve/races.csv.gz), the same races: price 1 for 40 µs and .001 for 1 ms. On my machine, idle, on block 60: 32,809 at .214 takes 41 µs and the record network at 1 takes 42; at .00096 both take about 1.05 ms, so .001 is 1 to 4% less.
+- **Teaching helps at a size** if the average of taught less start over both starts is above two standard errors at 40 µs. The same at 1 ms is shown apart. Two starts can't say much about how starts differ, so each is shown.
+- **32,809 closes on the record network** if, at 1 ms, the average of the two taught is within 0.05 of it. Anything ahead of it needs fresh races before it's claimed.
+- **At the end, one chart:** Tetrises against weights, taught and untaught, at 40 µs and at 1 ms. 13,342 is in it: `more-2` and its start at 1 ms are raced for it on the same blocks, at .00015 (1.03 ms) and the price of equal evaluations. Its lesson had five times the positions, which gained 0.013 ± 0.012.
+- **I expect** gains of 0.1 to 0.2 at 32,809 at 40 µs and less at 1 ms, still 0.1 to 0.2 behind the record network there. At the small sizes more, 0.2 to 0.4, unless they're too small to hold it.
+- **Tools:** [`size_step.sh`](tools/size_step.sh), [`size_step.py`](tools/size_step.py). About two hours a size on four cores.

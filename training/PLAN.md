@@ -22,6 +22,7 @@ What the parallel training sessions are working towards, and the rules that keep
 11. **How the live forecast is built, in this order** (Andrew, 23 December). Each step is finished before the next leans on it, with no stand-ins or shortcuts.
     1. **A network that aims for n or more, done properly.** Aiming for n is at least as good as the ordinary player at every n up to 9, close to the separate ten player at 10 (0.043% without search) or with a reason one network can't be, and its stated chances come true from the first piece to the last.
     2. **Weakened players, and a network that predicts them** (Andrew, 24 December Sydney, replacing odds by skill). Weak play is modelled by a network that is actually weakened: step 1's network with a share of its units dropped while it plays. The share is a continuous slider, 0 being full strength. A separate network is then trained to be as strong as possible at predicting how those weakened players will do: the chance of each final count from the board, pieces left, count so far and share dropped. Dealing out placements in proportion to exp(skill x worth) is dropped. **Open again (24 December, 00:23 UTC):** Andrew looked at how the existing network plays with units dropped, and it doesn't look right: "a bit too blunt". So the kind of weakening isn't settled, and nothing is built on that player. Pictures of other kinds of weak play come first, and no training starts before he has chosen. Once such a player makes its goal it goes for one more. When its goal becomes impossible it goes for the highest count that is still possible (Andrew). **Decided:** "possible" is literal, with no cut-off by chance. That makes it gamble and mostly top out once its goal is gone, which is intended: "you have a goal, other measures do not matter". So a player with a goal is judged by its chance of making it, not by its average or by topping out.
+       **Leading candidate (24 December, 00:30 UTC):** Andrew likes the idea of a single network that learns to play well with different numbers of its units switched on, always the same ones. First come a short design, a 30-minute sample network, how strength falls with units down to none, and pictures beside other kinds of weak play. The full training waits for Andrew's yes.
     3. **A player's level.** The share dropped at which that player would get their best result, that many times, in that many pieces. Nothing else about their games is used.
     4. **The predictions:** the chance of each final count, of matching the best and of beating it, and when to start again, all from the predicting network at that level.
 
@@ -893,6 +894,8 @@ Asked by the coordinator. The app needs step 1's player, and step 2's at every s
 
 ## A player's level on the weakened player (fixed 24 December, 00:01 UTC, before any level was worked out)
 
+**On hold since 00:24 UTC.** Andrew finds dropout too blunt, so the player will change and these games were stopped before any level was worked out. The tools don't depend on the player: [`tools/level.py`](tools/level.py), its test [`tools/level_test.py`](tools/level_test.py), and [`browser/level.js`](browser/level.js), which gives the same answers.
+
 Step 3 of [point 11](#what-counts-decided-by-andrew-23-december-sydney). Turbo12's [tool and test on a stand-in](#a-players-level-and-the-forecast-from-it-steps-3-and-4-of-the-live-forecast-tools-built-23-december-waiting-for-step-2) are the starting point; here they get the real player: [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read), step 1's network with a share from 0 to .6 of its row and column features dropped afresh for each piece.
 
 **The level** comes from three numbers: the best, how many times it was reached, and all pieces played, those of unfinished games included.
@@ -1399,7 +1402,7 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 **The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. The long finish is training.
 
-## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:30 UTC, before any of these starts)
+## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:20 UTC, before any of these starts)
 
 At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-at-full-length) loses little and is quicker. Does that carry over to endless play, with [the one-stage recipe](#an-independent-start-at-a-40-tetris-rate-fixed-23-december-1429-utc-before-any-of-these-starts)? Requested by the coordinator.
 
@@ -1413,6 +1416,15 @@ At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-
 1. A start counts if at least 20% of the lines it clears in 300,000 pieces of clean play are Tetrises, and columns 1 and 10 together have at least half of its Tetrises. The lowest seed that counts goes on. Strength isn't looked at.
 2. If none counts but at least one makes 20%, seeds 85 to 88 do the same with `EDGE=1`. If none of those counts either, the start with the largest share in columns 1 and 10 goes on, and the result is reported as that.
 3. **If none makes 20% Tetrises, it stops there** and is reported as a failure of rows only with this recipe.
+
+**The starts (00:33 UTC): none counts, so seeds 85 to 88 run with `EDGE=1`.** All four make Tetrises, so rule 3 doesn't apply, but none has settled on an edge. Share of Tetrises by column, 300,000 pieces each:
+
+| Seed | Tetris rate | Column 1 | Column 10 | Together | Largest column between |
+|---|---:|---:|---:|---:|---:|
+| 81 | 49.3% | 21.7% | 22.9% | 44.6% | 9.0% (3) |
+| 82 | 51.2% | 8.2% | 24.4% | 32.6% | 11.7% (8) |
+| 83 | 50.5% | 15.9% | 16.6% | 32.5% | 14.7% (6) |
+| 84 | 51.2% | 26.2% | 9.6% | 35.8% | 10.8% (3) |
 
 **Judging, against the second start's short finish,** `models/tetris-s24-36-24-96-steady40-61-short.bin`, 19,500 updates: 4.07M Tetrises a life (3.39–4.88M) by replay on seeds 47 and 48.
 
@@ -1589,6 +1601,17 @@ The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tet
 - **42,900 updates,** as many as the larger dial and the network it grew from (19,500 + 23,400), the learning rate falling over the last quarter. Everything else as at 40%.
 
 **Starts:** seeds 71 to 74, 4,000 updates each. One counts if at least 20% of its lines are Tetrises and columns 1 and 10 together have at least half of them. The lowest seed that counts goes on. If none does, seeds 75 to 78 with `EDGE=1`, then the largest share in those columns. While the price is on its floor the target changes nothing, so these starts would do for 60 or 70% too.
+
+**The starts (00:34 UTC, 24 December): seed 71 goes on.** 300,000 pieces each, without search, with the price on its floor of 10 since about 3,500 updates:
+
+| Seed | Tetris rate | Column 1 | Column 10 | Together | Largest column between |
+|---|---:|---:|---:|---:|---:|
+| 71 | 54.4% | 30.2% | 24.1% | 54.3% | 7.5% (3) |
+| 72 | 51.6% | 13.6% | 57.7% | 71.3% | 5.2% (8) |
+| 73 | 56.0% | 26.8% | 22.7% | 49.5% | 10.0% (6) |
+| 74 | 63.0% | 29.5% | 49.2% | 78.7% | 4.0% (8) |
+
+71 counts narrowly and is the lowest that does. 74 looks the best placed, with the highest rate and the clearest well, but the rule doesn't look at that and it stays as written.
 
 **Can the price hold the rate?** A look at 12,500 updates, over the last 2,000:
 
@@ -1771,3 +1794,34 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 - **Better:** at least 165,000, 1.3 times the dial. **Level, within what one start can show:** 100,000 to 165,000. **Worse:** under 100,000.
 - **If it's level or better,** a second start is next, with the coordinator's yes. If it's worse, it's written up and closed.
 - One start can't show that the recipe is reliable, and the dial's figure with search is one seed too.
+
+## What does the app lose by counting pieces in a game that counts lines? (fixed 24 December, 00:39 UTC, before any training or scored race)
+
+Andrew will later choose between changing the TurboStack app's rules and a network that understands lines left ([its networks](RESULTS.md#networks-for-the-turbostack-app)). This puts a number on the second. It isn't the final network. Today five-pair-1 is told floor((10 × lines left + 84 − cells) / 4) pieces left.
+
+**First look: where the points and deaths fall.** Five-pair-1 with the app's search, games 300,001–302,000 ([`tools/appstages.py`](tools/appstages.py)): 30,431 ± 77 points, 8.2% top out.
+
+| Lines left | Points | Points a piece | Games that top out there | Guess less the pieces that came |
+|---|---:|---:|---:|---:|
+| 101–130 | 7,225 | 80 | 0.3% | +2.5, spread 5.0 |
+| 41–100 | 13,788 | 92 | 0.9% | +2.7, spread 4.9 |
+| 11–40 | 6,975 | 94 | 1.1% | +2.7, spread 4.9 |
+| 5–10 | 1,445 | 98 | 1.2% | +2.4, spread 4.8 |
+| 3–4 | 351 | 56 | 2.0% | +2.5, spread 4.5 |
+| 1–2 | 647 | 100 | 2.8% | +0.7, spread 4.9 |
+
+- **The guess is good:** two or three pieces too many at every stage.
+- **What it can't tell the network is how the game ends.** The last clear may overshoot, so with one line left a Tetris still pays 1,200 while a single ends the game for 40. 85.4% of finished games already end with a Tetris. If all did, that's about 155 points a game more, and without the deaths in the last four lines about 50 more. **So the end holds at most about 200 points a game,** 0.7%.
+- The rest of the game can't be bounded this way. One thing could matter there: of 130 lines, two can go in smaller clears without costing a Tetris (33 Tetrises are 132 lines).
+
+**So it's trained.** `LINES=1` in [`src/net.h`](src/net.h): the network keeps its guess of the pieces left and is shown the lines left too, by 14 bumps on a log scale and four inputs for the remainder by 4. Games in training end when 130 lines are cleared, overshoot and all, and the next starts on the same board, as with pieces.
+
+- **Start:** five-pair-1 and five-pair-2 with the new weights at 0. The start plays 400 of 400 games as five-pair-1 does. A first version with lines alone on the clock was dropped before training: it started 12,000 points a game worse, since clearing a line then looked like losing pieces.
+- **Training:** as the second half of their own recipe: 24,000 updates of self-play at .0001, the average over the last 3,000, two threads. Both seeds run to the end, and nothing is scored on the way.
+- **Control:** `nes-score-1` and `-2-48000-avg3000`, which are the same two networks after 24,000 more updates on the piece-count game. Without them, a gain could be the longer training.
+- **Games:** 400,001–408,000, which nothing has used, the same pieces for all six players: five-pair-1 and -2, the two controls, the two new ones. The app's search of today, best 3 looked at one piece ahead, `LEFTOVER=84`.
+- **Main test:** points a game, the mean of the two new networks less the mean of five-pair-1 and -2. Expected error about ±40.
+- **Worth it: at least 150 points a game and more than two errors above 0.** That's about a fifth of what the update to five-pair-1 brings the app, and 40% of looking a second piece ahead. Under it, I'd tell Andrew the choice can be made on other grounds.
+- **How much of it is the lines:** the new networks less the controls.
+- **Beside it:** each seed, Tetrises, Tetris rate, topping out, the table above for new network 1, and new network 1 against five-pair-1 looking two ahead (best 4, best 3 replies), 4,000 of the games.
+- No reserved blocks. My guess: about +100, mostly from the last ten lines.

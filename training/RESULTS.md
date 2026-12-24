@@ -557,6 +557,43 @@ My guess at why, not tested: the network is nearly sure of an easy goal wherever
 
 Tables: [strength](results/weakened/strength.csv), [aims](results/weakened/aims.csv), [units](results/weakened/units.csv), [drawing](results/weakened/drawing.csv), [fixed players](results/weakened/fixed-players.csv), [mistakes](results/weakened/mistakes.csv), [boards](results/weakened/boards.txt), and 5,000 games each by our networks of [238](results/weakened/games-238.csv), [1,003](results/weakened/games-1003.csv) and [13,342 weights](results/weakened/games-13342.csv). Made by [`tools/weakened.py`](tools/weakened.py), [`tools/weakened_boards.py`](tools/weakened_boards.py) and [`src/dropjudge.c`](src/dropjudge.c). Seeds 5,020,000 to 5,030,000, so these are development games. The final test is Turbo12's.
 
+### Which kind of weak play looks right?
+
+Three ways to be weak, at two strengths, so that people can look and choose. This follows Andrew's view that [dropout](#a-player-weakened-by-dropping-units) may be too blunt. Nothing was trained for it.
+
+| Player | Tetrises | Topped out | Covered holes after 50 pieces | Games without any then |
+|---|---:|---:|---:|---:|
+| Full strength | 5.86 | 7% | 0.9 | 67% |
+| Dropout, 20% | 4.58 | 25% | 2.2 | 44% |
+| Small network, 238 weights | 4.44 | 16% | 1.8 | 66% |
+| Early version, 8,000 updates | 4.37 | 23% | 1.4 | 65% |
+| Dropout, 35% | 2.53 | 66% | 5.9 | 15% |
+| Small network, 9% slips | 2.65 | 46% | 3.3 | 44% |
+| Early version, 2,000 updates | 2.43 | 42% | 22.9 | 0% |
+
+400 games each on the same deals, 100 pieces, the last a known I. Tetrises are within 0.1 and holes within 0.3 (standard errors). Holes count only games still going.
+
+- **Dropout varies from try to try.** On most boards its commonest move is the right one, and now and then it does something else. The other two make the same choice every time, apart from the slips.
+- **A very early network fumbles the opening, then plays fairly cleanly on top of the mess.** That isn't this one run: all eight runs at 2,000 updates bury 3 to 23 holes in their first 20 pieces, and few more later. By 8,000 updates it's under one, in all eight.
+- **No small network we have is as weak as 2.5 by itself,** so there the smallest one slips: on 9% of moves it takes its own 2nd, 3rd or 4th choice.
+- **They don't want the same thing.** Dropout and full strength go for 5 or more, then one more. The small and early networks go for points over the pieces left.
+
+**Moves on the same eight boards.** The boards are random moments from the games of all six weak players in turn. A board was left out only if all six agreed with full strength, which happened on 7 of the first 15.
+
+| 4.5 Tetrises | 2.5 Tetrises |
+|---|---|
+| ![Moves 1 to 4 at 4.5](results/weakened/looks/look-moves-4.5-1.png) | ![Moves 1 to 4 at 2.5](results/weakened/looks/look-moves-2.5-1.png) |
+| ![Moves 5 to 8 at 4.5](results/weakened/looks/look-moves-4.5-2.png) | ![Moves 5 to 8 at 2.5](results/weakened/looks/look-moves-2.5-2.png) |
+
+**One game each on the same pieces,** the first deal in which all three end within one Tetris of their own average.
+
+| 4.5 Tetrises | 2.5 Tetrises |
+|---|---|
+| ![First half at 4.5](results/weakened/looks/look-game-4.5-1.png) | ![First half at 2.5](results/weakened/looks/look-game-2.5-1.png) |
+| ![Second half at 4.5](results/weakened/looks/look-game-4.5-2.png) | ![Second half at 2.5](results/weakened/looks/look-game-2.5-2.png) |
+
+Made by [`tools/looks.sh`](tools/looks.sh), [`tools/looks.py`](tools/looks.py) and [`src/looks.c`](src/looks.c). [The table](results/weakened/looks/look-typical.csv).
+
 ### The goals networks in 16 and 8 bits
 
 **With 8 bits for most weights and 16 for the rest, the [finished networks](#a-player-for-n-or-more-tetrises-finished) are under a third of their size, with no loss that shows.** A browser plays them as fast as before. All 8 bits is 14% smaller again and costs .6 points on average. Set out [before any of its games](PLAN.md#goals-networks-for-a-phone-plan-23-december-1810-utc-no-training-until-step-2s-design-is-settled), nothing trained.
@@ -6606,6 +6643,8 @@ What may matter to later research:
 - **The record Tetris-only network makes level NES points** (+768 ± 80) but tops out in 34.1% of games. That was told 60 cells left over. Told 84, 23.8% on other games, for much the same points.
 - **The pruner does the same for a game that ends in lines:** 61 boards a move with it gain 504 ± 136 points over dist5, and 489 without it 627 ± 134 (games 1–1,000).
 - **Two pieces ahead (best 4 landings, best 3 replies) adds 381 ± 64 points** on the 4,000 fresh games at 711 boards a move instead of 489, +1,178 ± 74 over dist5. Three ahead (best 3, one reply) adds 88 ± 61 more at 2,213 boards.
+- **The 340-piece record player, which only counts Tetrises, is also the best at NES points in matches with no end.** 1,000 matches of 1,000 pieces: 91,079 ± 327 points and 2.9% dying, against 89,580 and 2.6% for `five-pair-1` two ahead (+1,500 ± 398) and 81,461 and 3.4% for dist5. It's told 340 pieces are left at every move. Told 200 it loses 995 ± 648 points and dies in 6.6%; told 120, 3,184 ± 920 and 9.6%. In a game of 130 lines it leads too, but tops out in 21.8%. [Program](src/recordgame.c).
+- **Its adaptive search is worth little over a fixed one there:** best 4 landings and best 3 replies give 402 ± 411 points less at 538 boards a move instead of 912. [The whole search in 100 lines of Python](app/record_search.py) picks the same move on 100 of 100 test boards.
 - **A pruner only serves players whose well is on its own side.** dist5 keeps its well on the left. With our pruner two pieces ahead it fell about 2,000 points below its usual play; shown the board in a mirror, the pruner served it well.
 - **Its forecast is low early in a game (−1,203 at 101 to 130 lines left), since it plays better with search than it did in training.** A table of eight numbers by lines left brings every stage within 140 points on its own play. On dist5's boards it stays about 700 low in the last 40 lines.
 - **For 100 pieces ahead it is within 80 points on its own play, where Zen #38 is 1,541 low.** The part that isn't a constant is nearly all luck, for both.

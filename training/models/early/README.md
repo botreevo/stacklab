@@ -1,0 +1,1 @@
+One training run at two early ages, 2,000 and 8,000 updates (seed 2423003283): width 32, bands of five rows, playing for points in 100-piece games. Used as weak players in [the pictures of weak play](../../RESULTS.md#which-kind-of-weak-play-looks-right). Build with `-DWIDTH=32 -DCAP=100 -DSPATIAL=0 -DBANDROWS=5 -DDELTA=0`.

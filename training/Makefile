@@ -26,6 +26,8 @@ $(BUILD)/eval: src/eval.c FORCE | $(BUILD)
 test: all
 	$(CC) $(FLAGS) tests/reach.c -lm -o $(BUILD)/reach
 	$(BUILD)/reach
+	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=130 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -DLINESLEFT=1 tests/lines.c -lm -o $(BUILD)/test-lines
+	$(BUILD)/test-lines
 	if grep -q avx512f /proc/cpuinfo; then $(CC) $(filter-out -DCENTRED=% -DTEN=%,$(FLAGS)) -march=native tests/swift.c -lm -o $(BUILD)/test-swift && $(BUILD)/test-swift; fi
 	$(CC) $(FLAGS) tests/designs.c -lm -o $(BUILD)/test-designs
 	$(BUILD)/test-designs
@@ -328,3 +330,7 @@ $(BUILD)/targets: src/targets.c FORCE | $(BUILD)
 # How lucky was each recorded race: src/luck.c. Build it in the judge's shape, with CFLAGS=-DRACE_H=n for races of n pieces.
 $(BUILD)/luck: src/luck.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
+# Room left in playing to win: needs make goal's searchers.
+.PHONY: winroom
+winroom: $(BUILD)/goal
+	$(CC) $(GOAL) -DTETRIS_ONLY=1 src/winroom.c $(BUILD)/searcher-*.o -lm -o $(BUILD)/winroom

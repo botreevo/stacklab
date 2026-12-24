@@ -1,6 +1,28 @@
-# The from-scratch recipe, part by part
+# The from-scratch recipe
 
-Everything a newcomer has to be told to rebuild the one-phase [row-and-column recipe](RESULTS.md#rows-and-columns-from-random-weights-in-one-phase), read from the code. Goal 2 is to make this list shorter. The last column says whether a part has earned its place: **tested** has numbers in [RESULTS.md](RESULTS.md), **running** is being removed now, and **untested** means nobody has checked.
+## What it is now
+
+**One command makes a player and its search from random weights.** Nothing is imported: no weights, boards or labels.
+
+```bash
+cd training
+tools/simple.sh 7 out        # 7 is the seed, any whole number. Run the same line again until it says "done".
+out/play.sh 40               # 256 races of 340 pieces
+```
+
+It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, AVX-512. It starts nothing new after 40 minutes, so that no call takes two hours, and carries on when run again.
+
+1. **Practise.** A small network (32,809 weights) reads the board row by row and guesses the Tetrises still to come. It plays 64 games at once, always the move it likes best, and after every 1,000 moves it's corrected towards what followed. 105,600 rounds of that. Only Tetrises pay, except in the first 1,000 rounds, where other clears count too. If its well settles on the left, everything is mirrored once, because a right well scores more.
+2. **Learn where to look.** A search tries the next pieces before it moves, and can't try everything. From the network's own boards, a smaller network learns which replies are worth trying, and a table learns when looking further stops paying.
+3. **Play close calls out.** From 260,000 of its own positions, each close choice is played on for 10 pieces, 6 times.
+4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
+5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
+
+The settings are in [`tools/simple.sh`](tools/simple.sh). How strong it is: [with its own games played out](#the-simplest-recipe-with-its-own-games-played-out), from two networks made in pieces. The [whole command from a new seed](PLAN.md#the-whole-recipe-as-one-command-from-a-new-seed-fixed-24-december-0050-utc-before-the-run) is being run now.
+
+## Part by part
+
+Everything a newcomer would have to be told to rebuild step 1, starting from the older one-phase [row-and-column recipe](RESULTS.md#rows-and-columns-from-random-weights-in-one-phase), read from the code. Goal 2 is to make this list shorter. The last column says whether a part has earned its place: **tested** has numbers in [RESULTS.md](RESULTS.md), **running** is being removed now, and **untested** means nobody has checked.
 
 | # | Part | What it is now | Simplest alternative | Status |
 |---|---|---|---|---|
@@ -536,6 +558,61 @@ Every race: [with search](results/tetris-full/rows-longer-races.csv.gz), and `ro
 - **NES score:** −0.60 ± 0.10 points of max. **Tetris rate:** 75.4% against 76.4%.
 - **The deeper search is worth 0.096 ± 0.004** to these networks, against their races at .00048 above. It takes longer and uses a different pruner and table, so it isn't all depth.
 - [Every race with its luck](results/tetris-full/rows-gap-races.csv.gz); the best player's are [stored](results/playouts/races-leaffit-then-playouts.csv.gz).
+
+#### The simplest recipe, with its own games played out
+
+**Rows only, trained in one stage and then fitted to its own games played out, gains 0.065 ± 0.013 Tetrises a race with search, but doesn't reach the record.** At the same number of boards a move it's 0.17 ± 0.02 behind the [record network](RESULTS.md#a-second-record-in-tetrises), where [the rule fixed beforehand](PLAN.md#the-simplest-recipe-end-to-end-rows-only-then-its-own-games-played-out-fixed-23-december-2101-utc-before-any-of-its-labels) asked for 0.05 or better. It costs about 10 core-hours a network from random weights, and no label comes from another network.
+
+The starts are two of [Turbo7's rows-only networks](#where-rows-only-tops-out) at 105,600 updates, the first two on its list. The step is [the one above](#the-records-last-step-without-a-teacher), unchanged, on about 107,000 of each network's own positions. 340 pieces, blocks 0–15, 4,096 paired races a network, the record's search with its pruner and table, luck taken out. ± is race luck throughout.
+
+| At equal time | Start | After the step | Gain | Less Tetris-only 1 | Less the record network |
+|---|---:|---:|---:|---:|---:|
+| 2469936583 | 24.18 | 24.26 | +0.081 ± 0.018 | −0.025 ± 0.019 | −0.115 ± 0.020 |
+| 2501002904 | 24.12 | 24.17 | +0.049 ± 0.017 | −0.115 ± 0.019 | −0.206 ± 0.019 |
+| **mean of the two** | **24.15 (71.0%)** | **24.21 (71.2%)** | **+0.065 ± 0.013** | **−0.070 ± 0.017** | **−0.160 ± 0.017** |
+| 95% range | | | +0.04 to +0.09 | −0.10 to −0.04 | −0.19 to −0.13 |
+
+| At equal boards | After the step | Less Tetris-only 1 | Less the record network |
+|---|---:|---:|---:|
+| 2469936583 | 24.26 | −0.024 ± 0.020 | −0.114 ± 0.020 |
+| 2501002904 | 24.14 | −0.142 ± 0.019 | −0.232 ± 0.019 |
+| **mean of the two** | **24.20 (71.2%)** | **−0.083 ± 0.017** | **−0.173 ± 0.017** |
+| 95% range | | −0.12 to −0.05 | −0.21 to −0.14 |
+
+On the same races Tetris-only 1 makes 24.28 (71.4% of the 34 possible) and the record network 24.37 (71.7%).
+
+- **Two networks say little about others.** The ranges are for these two, and they differ by about 0.1 in how far behind they are.
+- **The step closes about 30% of the gap.** The two starts are 0.225 ± 0.016 behind the record network on these races.
+- **About as far behind as [the fuller recipe](#the-records-last-step-without-a-teacher) after the same step,** which was 0.163 ± 0.017 behind for about 12 core-hours. That was on other races, with another search and one different seed, so it isn't a direct comparison.
+- **Looking at more boards hardly matters here.** The equal-time races look at 35 to 50% more boards a move than the equal-boards ones, and make 0.012 ± 0.007 more Tetrises.
+- **The boards match this time.** Each network looked at as many as its start in the gain's races, to 0.4%. At equal boards the two looked at 964 and 969 a move and the record network at 966, over blocks 0–3.
+- **"Equal time" rests on the starts' price,** [timed](#the-gap-to-the-best-player) at 0.99 ± 0.02 of the record network's time a move. The fitted networks have the same shape and number of boards, and weren't timed again.
+- **Plain differences,** luck left in, at equal time: +0.106 ± 0.039 over the starts, −0.03 ± 0.05 against Tetris-only 1, −0.15 ± 0.05 against the record network.
+- **Other scores** at equal time (after the step, starts, Tetris-only 1, record network): Tetris rate 76.0%, 75.5%, 75.9%, 76.5%. Topped out 14.3%, 14.5%, 13.8%, 17.4%. NES score, % of max: 74.9, 74.6, 75.0, 75.2.
+- **Development races.** The record network was chosen partly on blocks 0–15, which flatters it slightly.
+- **What isn't the networks' own:** the pruners and tables, for the labels and for the races. They only decide which landings are looked at.
+- **Cost:** about 7 core-hours of training, 2.7 of playouts and a quarter of an hour for the fit.
+
+Networks: `models/playouts/rows-SEED-105600-playouts.bin`. [Every race with its luck](results/tetris-full/rows-playouts-races.csv.gz), at both prices, with the starts and the two stored players.
+
+##### Can the four teach each other?
+
+**There's too little to teach. With search, the average of the four networks makes 0.059 ± 0.019 more Tetrises a race than the four do alone, and the [plan](PLAN.md#can-the-four-rows-only-networks-teach-each-other-step-1-their-average-with-search-fixed-24-december-0010-utc-before-any-race) asked for 0.10.** It's level with the best of them, +0.007 ± 0.025. So no network is taught from it.
+
+| Player | Tetrises, luck out | Plain | Average less this one | Topped out | NES score |
+|---|---:|---:|---:|---:|---:|
+| **Average of the four** | **24.17 ± 0.02** (71.1%) | 24.23 | | 13.9% | 74.9% |
+| 2469936583 | 24.16 ± 0.02 | 24.15 | +0.01 ± 0.03 | 14.9% | 74.7% |
+| 2501002904 | 24.09 ± 0.02 | 24.11 | +0.09 ± 0.03 | 14.1% | 74.6% |
+| 1275129357 | 24.06 ± 0.02 | 23.98 | +0.11 ± 0.02 | 12.9% | 74.2% |
+| 642556484 | 24.14 ± 0.02 | 24.07 | +0.03 ± 0.03 | 12.7% | 74.4% |
+| Best player | 24.38 ± 0.02 | 24.34 | −0.21 ± 0.03 | 17.2% | 75.1% |
+
+- **How:** the four at 105,600 updates, their values averaged, at the same price as alone (.000058). It looks at 0.97 times as many boards a move and takes 2.3 times as long, so in equal time it would do less well. 2,048 races, blocks 0–7, ± is race luck. It's one set of four.
+- **The plain lead is larger, +0.15 ± 0.05,** partly because the average drew better luck: 73 points a race against −41 for the four.
+- **A perfect copy would still be 0.21 behind the best player,** and would cost the four networks' 29 core-hours before any teaching.
+- **It agrees with what was known:** [networks of our own strength](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength) taught nothing beyond longer training, and [averaging strong networks](RESULTS.md#the-same-teachers-with-search) hardly beat the best one.
+- [Every race with its luck](results/tetris-full/rows-average-races.csv.gz).
 
 ### The starting scale and the staggered clocks: the rule, written before the runs
 

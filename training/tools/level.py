@@ -1,82 +1,66 @@
-"""Live chances of each final count in the 100-piece game with a known last I: fits, settings and scores. See PLAN.md, "The chance of each
-final count, shown live". Games come from tools/levelgames.sh.
-usage: python3 tools/level.py DIR fit | score [OUT.csv]"""
-import csv, os, subprocess, sys
-from statistics import NormalDist
+"""level.py: a player's level, the share of step 1's features dropped at which they would have their record (PLAN.md point 11, step 3).
+usage: python3 tools/level.py TABLE.csv BEST TIMES PIECES        the level, its range, and the next game's chances
+       python3 tools/level.py fit GAMES.csv... > TABLE.csv       the table, from games of src/dropplay.c with MIX=1 and goal 0
+A game's line: game,share,goal,made,won,final,topped,pieces,pieces left when the goal was made or lost (0 never).
+TABLE.csv has a line for each share and goal: t,goal,c0,...,c10,pieces. c0 to c10: the chance of each final count for a player at share t who goes for
+goal, then one more, or for the most still possible once it's lost. pieces: the mean length of a game.
+
+The record is the best, how many times it was reached, and all pieces played. The player goes for the best so far, at least 1, and one more once that's made.
+The level is the share at which a better record is as likely as a worse one after that many pieces, equal ones counting half each way. Records are ordered
+by the best, then the times. With a best of 0 it's the share at which still having none has a chance of one half. The range is the shares at which the
+record is in neither the best nor the worst 10%; with a best of 0 it has no weak end. The chances are tools/forecast.py's, with pieces over the mean length as games."""
+import csv,os,sys
 import numpy as np
-D = sys.argv[1]; HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); MODEL = HERE + '/models/taught/five-pair-1-24000-avg3000.bin'; TOOL = D + '/l-taught'
-SEEN = np.dtype([('rows', '<u2', 20), ('left', 'u1'), ('made', 'u1'), ('final', 'u1'), ('topped', 'u1'), ('slip', '<f4'), ('game', '<u4')])
-PLAYERS = {'A': '13,342 weights', 'B': '1,003 weights', 'C': '1,003 weights, slips 10%', 'D': '1,003 weights, slips 20%', 'E': '13,342 weights, slips 5%', 'F': '13,342 weights, slips 30%', 'G': 'strong, 10% land anywhere', 'H': 'strong, slips 2% or 30% by the game', 'W': 'strong, slips 10%'}
-STRETCH = [('start', 100, 100), ('90-70', 70, 90), ('60-40', 40, 60), ('30-10', 10, 30), ('5-2', 2, 5)]
-N = NormalDist()
-def boards(name): return np.fromfile(f'{D}/g/{name}.bin', SEEN)
-def counts(name): return np.loadtxt(f'{D}/g/{name}.csv', delimiter=',')[:, [2, 3, 4, 5]] # slip, tetrises, pieces, topped
-def run(*a): return subprocess.run([TOOL, *map(str, a)], check=True, capture_output=True, text=True).stdout
-def slipT(s): return np.sqrt(2 * np.asarray(s))
-def levelMap(net, seeds): # average count against slips, for one network, smoothed
-    c = np.concatenate([counts(f'any-{net}-{s}') for s in seeds]); t = slipT(c[:, 0]); return np.polynomial.Polynomial.fit(t, c[:, 1], 6)
-def fits():
-    jobs = []; os.makedirs(D + '/n', exist_ok=True)
-    mix = {'taught': range(101, 109), '4178': range(201, 209), '238': range(301, 309)}
-    for net, seeds in mix.items():
-        m = levelMap(net, seeds)
-        for s in seeds:
-            b = boards(f'any-{net}-{s}'); slip = b['slip'].copy()
-            if net == 'taught': b['slip'] = slipT(slip); b.tofile(f'{D}/n/slips-{s}.bin')
-            b['slip'] = np.clip(m(slipT(slip)), 0, 8) / 8; b.tofile(f'{D}/n/level-{s}.bin')
-    jobs.append(('slips', 6, [f'{D}/n/slips-{s}.bin' for s in mix['taught']])); jobs.append(('level', 6, [f'{D}/n/level-{s}.bin' for v in mix.values() for s in v]))
-    for p in PLAYERS:
-        for s in (401, 402): b = boards(f'own{p}-{s}'); b['slip'] = 0; b.tofile(f'{D}/n/own{p}-{s}.bin')
-        jobs.append(('own' + p, 8, [f'{D}/n/own{p}-{s}.bin' for s in (401, 402)]))
-    text = '\n'.join(f'{TOOL} fit {MODEL} 1 {e} {D}/n/{n}.net {" ".join(f)} 2> {D}/n/{n}.log' for n, e, f in jobs)
-    subprocess.run(['xargs', '-P4', '-d', '\n', '-n1', 'sh', '-c', 'eval "$0"'], input=text, text=True, check=True)
-    for n, _, _ in jobs: print(n, open(f'{D}/n/{n}.log').read().strip().split('\n')[-1])
-def table(net): return np.array([[float(v) for v in l.split(',')] for l in run('table', MODEL, f'{D}/n/{net}.net').strip().split('\n')])
-def luckWeights(start, z): # as src/forecast.h, on the start's chances of each count
-    p = np.maximum(start, 1e-9); p = p / p.sum(); w = np.zeros(11); below = 0.
-    for k in range(11):
-        a = N.inv_cdf(min(max(below, 1e-15), 1 - 1e-15)) if k else -40; below += p[k]; b = N.inv_cdf(min(max(below, 1e-15), 1 - 1e-15)) if k < 10 else 40; w[k] = max(N.cdf(b - z) - N.cdf(a - z), 0) / p[k]
-    return w
-def judge(net, data, t):
-    f = f'{D}/n/judge-{os.getpid()}'; data.tofile(f + '.bin'); run('judge', MODEL, f'{D}/n/{net}.net', f + '.bin', t, f + '.out'); p = np.fromfile(f + '.out', '<f4').reshape(-1, 11).astype(float); os.remove(f + '.bin'); os.remove(f + '.out'); return p
-ZS = np.arange(-5, 2.01, .1)
-def tilts(start): return np.array([luckWeights(start, z) for z in ZS])
-class Settings: # every way's chance of each count at the start, over its settings
-    def __init__(self):
-        self.slips, self.level = table('slips'), table('level'); self.w = {i: tilts(self.slips[i]) for i in range(0, 201, 4)}
-        self.start = {'luck': self.norm(self.slips[0] * self.w[0]), 'slips': self.slips, 'level': self.level, 'slips and luck': np.concatenate([self.norm(self.slips[i] * self.w[i]) for i in self.w])}
-        self.prior = {}
-    @staticmethod
-    def norm(p): return p / p.sum(-1, keepdims=True)
-    def best(self, way, h): return int(np.argmax(np.log(self.start[way] + 1e-9) @ h)) # h: how many games ended on each count
-    def name(self, way, i): return {'luck': lambda: f'z {ZS[i]:+.1f}', 'slips': lambda: f'slips {100 * (i / 200) ** 2 / 2:.1f}%', 'level': lambda: f'level {8 * i / 200:.2f}', 'slips and luck': lambda: f'slips {100 * (list(self.w)[i // len(ZS)] / 200) ** 2 / 2:.1f}%, z {ZS[i % len(ZS)]:+.1f}'}[way]()
-    def forecast(self, way, i, data):
-        if way in ('slips', 'level'): return judge(way, data, i / 200)
-        k = 0 if way == 'luck' else list(self.w)[i // len(ZS)]; return self.norm(judge('slips', data, k / 200) * self.w[k][i % len(ZS)] + 1e-12 * (np.arange(11) >= data['made'][:, None]))
-def possible(b): return np.minimum(10, b['made'] + (np.unpackbits(b['rows'].copy().view('u1').reshape(len(b), -1), axis=1).sum(1) + 4 * b['left'].astype(int)) // 40)
-def gap(f, o): # how far from what happened, bins of a tenth
-    if not len(f): return np.nan
-    b = np.minimum((f * 10).astype(int), 9); return 100 * np.abs(np.bincount(b, f - o, 10)).sum() / len(f)
-def events(p, b, top): # forecasts and outcomes of 'at least n' where that isn't settled
-    at = np.cumsum(p[:, ::-1], 1)[:, ::-1]; n = np.arange(11); live = (n > b['made'][:, None]) & (n <= top[:, None]); return at[live], (b['final'][:, None] >= n)[live].astype(float), np.nonzero(live)[0]
-def loss(p, b): return -np.log(np.maximum(p[np.arange(len(b)), b['final']], 1e-9))
-def score(out):
-    S = Settings(); rows = []; rng = np.random.default_rng(1)
-    for p, title in PLAYERS.items():
-        b = boards(f'test{p}-7001'); past = counts(f'set{p}-7101')[:, 1].astype(int); h = np.bincount(past, minlength=11); top = possible(b)
-        assert (b['final'] <= top).all()
-        n = np.arange(11); usual = (h + .1) * ((n >= b['made'][:, None]) & (n <= top[:, None])); usual = usual / usual.sum(1, keepdims=True)
-        best = rng.choice(past, (b['game'].max() + 1, 30)).max(1)[b['game']]
-        F = {'usual counts': ('', usual), 'own': ('', judge('own' + p, b, 0))}
-        for way in ('luck', 'slips', 'slips and luck', 'level'): i = S.best(way, h); F[way] = (S.name(way, i), S.forecast(way, i, b))
-        base, own = loss(usual, b), loss(F['own'][1], b); mid = b['left'] < 100
-        for way, (setting, f) in F.items():
-            e, o, at = events(f, b, top); L = b['left'][at]; ls = loss(f, b); r = dict(player=title, average=f'{past.mean():.2f}', topped=f"{b['topped'][b['left'] == 100].mean():.2f}", forecast=way, setting=setting)
-            for name, lo, hi in STRETCH: r['gap ' + name] = f'{gap(e[(L >= lo) & (L <= hi)], o[(L >= lo) & (L <= hi)]):.1f}'
-            r['worst gap'] = f"{max(float(r['gap ' + s[0]]) for s in STRETCH):.1f}"
-            for word, k in (('match', best), ('beat', best + 1)):
-                live = (k > b['made']) & (k <= top) & mid; q = (f * (n >= k[:, None])).sum(1); r['gap ' + word] = f"{gap(q[live], (b['final'] >= k)[live].astype(float)):.1f}"
-            r['log loss'] = f'{ls[mid].mean():.4f}'; r['share of the way to own %'] = f'{100 * (base - ls)[mid].mean() / (base - own)[mid].mean():.0f}'; rows.append(r); print(*r.values(), sep=' | ', flush=True)
-    if out: w = csv.DictWriter(open(out, 'w', newline=''), list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
-    else: print(*rows[0])
-if __name__ == '__main__': fits() if sys.argv[2] == 'fit' else score(sys.argv[3] if len(sys.argv) > 3 else None)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import forecast as F
+K=10;MOST=.6;SHARES=np.round(np.arange(0,.6001,.01),3)
+def basis(t,knots=6):
+    """Natural cubic spline of the share."""
+    k=np.linspace(0,MOST,knots);t=np.asarray(t,float);d=lambda j:(np.clip(t-k[j],0,None)**3-np.clip(t-k[-1],0,None)**3)/(k[-1]-k[j])
+    return np.stack([np.ones_like(t),t]+[(d(j)-d(knots-2))*10 for j in range(knots-2)],1)
+def fit(files,at):
+    G=np.concatenate([np.loadtxt(f,delimiter=',') for f in files]);R=[];A=basis(at)
+    for g in range(1,K+1):
+        x=G[G[:,2]==g];X=basis(x[:,1]);up=np.ones((len(at),K+2));up[:,K+1]=0
+        for n in range(1,K+1):
+            y=(x[:,5]>=n)*1.;w=np.zeros(X.shape[1]);w[0]=-3
+            P=np.diag([1e-3]+[1e-2]*(X.shape[1]-1)) # holds a count that's hardly ever reached
+            for _ in range(60):
+                p=1/(1+np.exp(-np.clip(X@w,-30,30)));s=np.linalg.solve((X*(p*(1-p))[:,None]).T@X+P,X.T@(y-p)-P@w);s*=min(1,5/abs(s).max());w+=s
+                if abs(s).max()<1e-6:break
+            up[:,n]=np.minimum(up[:,n-1],1/(1+np.exp(-A@w)))
+        pieces=A@np.linalg.lstsq(X,x[:,7],rcond=None)[0]
+        for i,t in enumerate(at):R.append((t,g,-np.diff(up[i]),pieces[i]))
+    return sorted(R,key=lambda r:r[:2])
+class Table:
+    def __init__(self,rows,to=SHARES):
+        """rows: (share, goal, 11 chances, pieces)"""
+        t=sorted({r[0] for r in rows});c=np.zeros((len(t),K+1,K+1));p=np.zeros((len(t),K+1))
+        for s,g,x,n in rows:c[t.index(s),g]=x;p[t.index(s),g]=n
+        c[:,0]=c[:,1];p[:,0]=p[:,1];self.t=to;line=lambda a:np.stack([np.interp(to,t,a[:,i]) for i in range(a.shape[1])],1);self.p=line(p);self.c=np.stack([line(c[:,g]) for g in range(K+1)],1);self.c/=self.c.sum(2,keepdims=True)
+    @classmethod
+    def read(cls,name):return cls([(float(r['t']),int(r['goal']),np.array([float(r[f'c{i}']) for i in range(K+1)]),float(r['pieces'])) for r in csv.DictReader(open(name))])
+    def chances(self,t,best):
+        """The next game's chance of each final count at share t, for a player with this best."""
+        g=max(best,1);return np.array([np.interp(t,self.t,self.c[:,g,i]) for i in range(K+1)])
+def place(T,best,times,pieces):
+    """At each share: where the record sits among all records, 0 the worst, 1 the best. And the chance of this very record."""
+    games=np.maximum(pieces/T.p[:,max(best,1)],times if best else 0)
+    if best==0:same=T.c[:,1,0]**games;return same,same
+    below,same=F.ranks(T.c,np.maximum(games,1),best,times);return below+same/2,same
+def cross(T,y,at): # y rises with the share
+    y=np.maximum.accumulate(y);i=int((y<at).sum())
+    return float(T.t[0]) if i==0 else float(T.t[-1]) if i==len(y) else float(T.t[i-1]+(T.t[i]-T.t[i-1])*(at-y[i-1])/(y[i]-y[i-1]))
+def level(T,best,times,pieces):
+    """The level, the strong and the weak end of its range, and how likely each share of T.t makes the record, adding to 1. None before any piece."""
+    if pieces<=0:return None
+    y,same=place(T,best,times,pieces);return cross(T,y,.5),cross(T,y,.1),float(T.t[-1]) if best==0 else cross(T,y,.9),same/same.sum()
+def matches(c,best):return c[max(best,1):].sum(),c[best+1:].sum()
+if __name__=='__main__':
+    if sys.argv[1]=='fit':
+        print('t,goal,'+','.join(f'c{i}' for i in range(K+1))+',pieces')
+        for t,g,c,p in fit(sys.argv[2:],np.round(np.arange(0,.6001,.025),3)):print(f'{t:g},{g},'+','.join(f'{x:.7g}' for x in c)+f',{p:.2f}')
+        sys.exit()
+    T=Table.read(sys.argv[1]);b,m,n=map(int,sys.argv[2:5]);l=level(T,b,m,n)
+    if l is None:sys.exit('no pieces yet, so no level')
+    c=T.chances(l[0],b);w=l[3]@T.c[:,max(b,1)];print(f'{100*l[0]:.1f}% dropped, range {100*l[1]:.1f}% to {100*l[2]:.1f}%');print('next game:',' '.join(f'{i}: {100*x:.1f}%' for i,x in enumerate(c)))
+    for name,x in(('at the level',c),('every share by its likelihood',w)):a,z=matches(x,b);print(f'{name}: at least {max(b,1)}: {100*a:.1f}%, more than {b}: {100*z:.2f}%')

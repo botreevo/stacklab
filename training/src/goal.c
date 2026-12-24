@@ -336,6 +336,48 @@ static void split(int rule,const char *starts,int first,int count){
  }
  fprintf(stderr,"ms a move %.3f, rival %.3f\n",1e3*spent[0]/played[0],1e3*spent[1]/played[1]);
 }
+/* What the two players do on the same boards: along this side's games against the rival, every move beside the one the rival's own player
+   would make there. chance: of winning after each landing, by the forecasts. The boards are printed where the landings differ. */
+static void differ(int rule,const char *starts,int first,int count){
+ static Side them[Longest+1];static int piece[Longest+1];assert(searching&&wide<0&&rule>=0);
+ FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));
+ printf("start,piece,kind,tetrises,rival_tetrises,lines,rival_lines,cleared,other_cleared,height,other_height,dead,other_dead,chance,other_chance,board,rival,landing,other\n");
+ for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++){
+  Pieces rng={r[0].game};Side x=them[0]=(Side){boardOf(r[0].rows),r[0].lines,r[0].points/Unit,0};int ends=0;
+  for(int t=1;t<=Longest;t++)piece[t]=nextPiece(&rng);
+  while(!done(them+ends)){assert(ends<Longest);them[ends+1]=them[ends];moveRival(them+ends+1,piece[ends+1],ends+1);ends++;}
+  for(int t=1;!done(&x);t++){
+   assert(t<=Longest);const Side *y=THEM(t-1),*z=THEM(t);Side a=x,b=x;moveSide(&a,piece[t],t,rule,y);moveRival(&b,piece[t],t);int differs=!alike(&a,&b);
+   printf("%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,",first+i,t,piece[t],x.count,y->count,x.end-x.b.linesCleared,y->end-y->b.linesCleared,a.b.linesCleared-x.b.linesCleared,b.b.linesCleared-x.b.linesCleared,height(&a.b),height(&b.b),a.b.finished,b.b.finished);
+   if(differs){const Board *all[]={&x.b,&y->b,&a.b,&b.b};printf("%.4f,%.4f",standing(&a,z),standing(&b,z));for(int k=0;k<4;k++){putchar(',');for(int j=0;j<20;j++)printf("%03x",all[k]->rows[j]);}puts("");}else puts(",,,,,");
+   x=a;
+  }
+ }
+}
+/* Playing to win throughout (W), and the same but with the rival's own player whenever ahead in Tetrises made (H): the same pieces and rival.
+   The two are one game until W is first ahead. */
+static void ahead(int rule,const char *starts,int first,int count){
+ static Side them[Longest+1];static int piece[Longest+1];assert(searching&&wide<0&&rule>=0);double took[2]={0};long made[2]={0};
+ FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));
+ printf("start,win,luck,tetrises,topped,pieces,h_win,h_luck,h_tetrises,h_topped,h_pieces,h_plain,rival_tetrises,rival_topped\n");
+ for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++){
+  Pieces rng={r[0].game};Side x=them[0]=(Side){boardOf(r[0].rows),r[0].lines,r[0].points/Unit,0},h=x;int ends=0,from=0,plain=0;double luck=0,hluck=0;
+  for(int t=1;t<=Longest;t++)piece[t]=nextPiece(&rng);
+  while(!done(them+ends)){assert(ends<Longest);them[ends+1]=them[ends];moveRival(them+ends+1,piece[ends+1],ends+1);ends++;}
+  int split=0,t=0,u;
+  while(!done(&x)||t<ends){
+   if(!split&&!done(&x)&&x.count>THEM(t)->count){split=1;h=x;hluck=luck;from=t;}
+   t++;luck+=luckOf(&x,THEM(t-1),piece[t],t);if(!done(&x)){double t0=now();moveSide(&x,piece[t],t,rule,THEM(t-1));took[0]+=now()-t0;made[0]++;}
+  }
+  int pieces=t;u=t;if(!split){h=x;hluck=luck;}
+  else for(u=from;!done(&h)||u<ends;){
+   u++;hluck+=luckOf(&h,THEM(u-1),piece[u],u);if(done(&h))continue;double t0=now();
+   if(h.count>THEM(u-1)->count){moveRival(&h,piece[u],u);plain++;}else moveSide(&h,piece[u],u,rule,THEM(u-1));took[1]+=now()-t0;made[1]++;
+  }
+  printf("%d,%.1f,%.4f,%d,%d,%d,%.1f,%.4f,%d,%d,%d,%d,%d,%d\n",first+i,result(&x,them+ends),luck,x.count,x.b.finished,pieces,result(&h,them+ends),hluck,h.count,h.b.finished,u,plain,them[ends].count,them[ends].b.finished);
+ }
+ fprintf(stderr,"ms a move %.3f, with plain when ahead %.3f\n",1e3*took[0]/made[0],1e3*took[1]/made[1]);
+}
 static void solo(const char *starts,int first,int count){ // the first board of each start. With the same pieces, two such players make a match
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,tetrises,last,lines,topped,pieces\n");
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++){
@@ -378,6 +420,8 @@ int main(int argc,char **argv){
  if(getenv("SEARCH_MINE")){if(!strcmp(getenv("SEARCH_MINE"),"adaptive"))wide=-1;else sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);char *own[][2]={{"MINE_PRICE","PRICE"},{"MINE_ADAPT","ADAPT"},{"MINE_PRUNER","PRUNER_NET"}};for(int i=0;i<3;i++)if(getenv(own[i][0]))setenv(own[i][1],getenv(own[i][0]),1);mineOpen(argv[2]);mineMiss(spread,bias);if(trained>0||getenv("JUDGE"))mineJudge(judge);}
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"split")){assert(argc==9);openTotal(argv[5]);split(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
+ if(!strcmp(argv[1],"differ")){assert(argc==9);openTotal(argv[5]);differ(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
+ if(!strcmp(argv[1],"ahead")){assert(argc==9);openTotal(argv[5]);ahead(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}
  assert(!strcmp(argv[1],"reach"));printf("game,need,tetrises,topped\n");
  for(int i=atoi(argv[5]);i<atoi(argv[5])+atoi(argv[6]);i++)for(int k=7;k<argc;k++){ // plays on after the need is met or lost

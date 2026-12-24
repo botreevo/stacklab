@@ -4,22 +4,28 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 
 | File | What it is |
 |---|---|
-| `nes-value.weights` | The value network: board and pieces left in, points still to come out. It can do every job below. |
-| `pruner.weights` | Optional. It picks which landings are worth valuing, so a move takes an eighth of the work, or looks two pieces ahead for a bit more than today's. |
-| `examples.json` | 100 boards with the right answers, to test your version against. |
-| `export.py` | Reads both files and works out their answers in plain numpy, in about 40 lines. The reference when something disagrees. |
+| `nes-value.weights` | The value network for judging moves: ratings, warnings, the filter and reviews. |
+| `record-value.weights` | The value network of the AI opponent: our record player. |
+| `record-pruner.weights` | Goes with it. It picks which landings are worth valuing. |
+| `record_search.py`, `fixed-moves.json` | The opponent's search in plain Python, to port from, and 100 of its moves to test against. |
+| `record-search.json`, `record-moves.json` | Optional: the table for the record player's own search, and 100 of its moves. |
+| `examples.json` | 100 boards with `nes-value`'s answers, to test the network code against. |
+| `pruner.weights` | Optional. The pruner that goes with `nes-value`, for judging in an eighth of the work. |
+| `export.py` | Reads the `.weights` files and works out their answers in plain numpy. The reference when something disagrees. |
 
 ## Which network for which job
 
-Two networks are in the app today: **dist5** (`models/dist5.weights`) and **Zen #38** (`src/zen.wac`). `nes-value` can replace both.
+Two networks are in the app today: **dist5** (`models/dist5.weights`) and **Zen #38** (`src/zen.wac`). 
 
 | Job | Now | Use | What it gains |
 |---|---|---|---|
-| AI opponent | dist5 | `nes-value` | **798 ± 75 more points a game** and 0.74 more Tetrises, for the same work a move; **1,178 ± 74** looking two ahead. It tops out in 8.5% of games, not 14.4% |
-| Ratings, best move, mistake warning, review grades | dist5 | `nes-value` | The same stronger player as judge. The grade limits can stay (below) |
+| AI opponent | dist5 | `record-value` with `record-pruner` | [**9,619 ± 457 more points** in 1,000 pieces](#the-ai-opponent), and it dies no more often |
+| Ratings, best move, mistake warning, review grades | dist5 | `nes-value` | **798 ± 75 more points a game** for the same work a move, so a better judge. The grade limits can stay (below) |
 | Bad-move filter | dist5 | `nes-value` | A stronger player's order of the landings |
 | Easier pieces | dist5 | `nes-value` | The same |
 | Race score in rooms and AI matches | Zen #38 | `nes-value`, told 100 pieces left | A forecast within 80 points on strong play, where Zen #38 is about 1,500 low. Races won't be much fairer: see "The race score" |
+
+## How well `nes-value` plays
 
 Games 100,001–104,000, which played no part in choosing. The search is the app's: value every landing, then look one piece ahead from the best three.
 
@@ -27,19 +33,62 @@ Games 100,001–104,000, which played no part in choosing. The search is the app
 |---|---|---|---|---|
 | dist5, now | 29,503 ± 68 | | 23.02 | 14.4% |
 | **`nes-value`** | **30,300 ± 54** | **+798 ± 75** | **23.76** | **8.5%** |
-| Our Tetris record network | 30,271 ± 62 | +768 ± 80 | 23.97 | 34.1% |
+| The record network with this search | 30,271 ± 62 | +768 ± 80 | 23.97 | 34.1% |
 
 On games 1–1,000, dist5 scores 29,750 ± 119 and `nes-value` 30,377 ± 97.
 
-In an AI match, where nothing ends at 130 lines, 1,000 pieces (1,000 games) bring `nes-value` 88,405 ± 315 points against dist5's 81,461 ± 369: **+6,944 ± 468**. It dies in 3.0% of those games and dist5 in 3.4%. Looking two ahead (below) it makes 89,580 ± 305, **+8,119 ± 445**, and dies in 2.6%.
-
 ± is one standard error. Every row looks at the same number of boards a move as the app does today, so a move takes the same time.
 
-**Not the Tetris record network.** We have one trained only to make Tetrises. It makes the most of them, and its points are level with `nes-value`, but it tops out in about a third of games (a quarter, if told the 84 below).
+**The record network isn't the one to judge with.** It counts Tetrises only, so its values aren't points, and it takes risks near the end of a 130-line game.
+
+## The AI opponent
+
+**The opponent is our best 340-piece player.** It was trained to make Tetrises and nothing else, and it makes the most points in an AI match too. 1,000 matches of 1,000 pieces, with the same pieces for each player:
+
+| Player | Points | Record player's lead | Dies |
+|---|---|---|---|
+| **Record player, its own search** | **91,079 ± 327** | | **2.9%** |
+| Record player, fixed search | 90,678 ± 317 | 402 ± 411 | 3.0% |
+| `nes-value`, two ahead | 89,580 ± 305 | 1,500 ± 398 | 2.6% |
+| `nes-value`, one ahead | 88,405 ± 315 | 2,674 ± 435 | 3.0% |
+| dist5, as now | 81,461 ± 369 | 9,619 ± 457 | 3.4% |
+
+It has died in 0.3% of matches by piece 100, 0.6% by 250, 1.1% by 500 and 2.9% by 1,000.
+
+**Settings:**
+
+- **Pieces left: 340, always.** Lower makes it careless: told 200 it scores 995 ± 648 less and dies in 6.6% of matches, and told 120, 3,184 ± 920 less and 9.6% (500 matches each). It knows nothing above 340. The fixed search uses 340 for every board. Its own search starts each move at 340 and counts down as it looks ahead.
+- **Inside the search it counts only Tetrises**, 1,200 points each. Don't add points for other clears. The match still scores by the app's rules.
+- **Both files run as described under "Running it" and "The pruner's inputs and outputs".** `record-value` has the same shape, inputs and leak as `nes-value`, and `record-pruner` the same as `pruner`.
+- **Size:** 208 KB + 602 KB, or half that in 16 bits, which changes nothing we could measure (of 1,000 games, 93% came out identical, and the average moved by +45 ± 30 points).
+
+**Start with the fixed search.** It loses at most a little, is simpler and values about half as many boards. It's the two-ahead search [set out below](#faster-or-stronger-in-the-same-time) (best 4 landings, best 3 replies), with these files, 340 pieces left for the network and 130 lines left for the pruner. About 540 boards and 47 pruner runs a move. In `record_search.py` it's `fixed`, about 25 lines, and `python3 record_search.py fixed fixed-moves.json` gets all 100 moves right.
+
+**Its own search is an option for later.** It spends more on close decisions, up to three pieces ahead. It repeatedly looks one step deeper into whichever landing is most likely to change its mind for the time that takes, and stops when none is worth the price. That takes about 1,150 boards and 100 pruner runs a move, or 910 and 79 if it remembers positions it has valued. In `record_search.py` it's `move`. Two things to know:
+
+- **The table's costs are microseconds on our machine.** Leave them, and the price, as they are: they only decide what to look into, and changing them changes how it plays.
+- **`record-moves.json` tests it.** `python3 record_search.py check record-moves.json` gets all 100 of the real player's moves.
+
+Whole matches of 1,000 pieces, to check a port with. A near-tie can change a game, so most should match, not all:
+
+| Game (seed) | Record search: points | Pieces | Fixed search: points | Pieces |
+|---|---|---|---|---|
+| 1 | 100,160 | 1000 | 96,520 | 1000 |
+| 2 | 96,380 | 1000 | 94,360 | 1000 |
+| 3 | 89,680 | 1000 | 86,520 | 1000 |
+| 4 | 93,200 | 1000 | 96,460 | 1000 |
+| 5 | 99,040 | 1000 | 96,180 | 1000 |
+| 6 | 53,900 | 598 | 95,940 | 1000 |
+| 7 | 81,320 | 1000 | 86,060 | 1000 |
+| 8 | 99,240 | 1000 | 92,440 | 1000 |
+| 9 | 98,500 | 1000 | 99,320 | 1000 |
+| 10 | 95,780 | 1000 | 91,220 | 1000 |
+
+**It isn't suited to 130 lines.** With its own search it leads `nes-value` there too, by 490 ± 129 points one ahead and 194 ± 133 two ahead (games 1–1,000), but it tops out in 21.8% of games, where `nes-value` does in 7%. It gambles on a last Tetris when little is left to lose. A match has no such end.
 
 ## Running it
 
-It has the shape of `ValueConfig.dual()`: 16 filters, 24 row outputs, 16 column outputs, 64 hidden, the skip connection and points in thousands. The files are in the app's WTCK format with the app's names, and in its left-to-right order. **Three things differ, and `ValueConfig.dual()` will not load it as it is:**
+This is `nes-value`, and `record-value` is the same but for its numbers. It has the shape of `ValueConfig.dual()`: 16 filters, 24 row outputs, 16 column outputs, 64 hidden, the skip connection and points in thousands. The files are in the app's WTCK format with the app's names, and in its left-to-right order. **Three things differ, and `ValueConfig.dual()` will not load it as it is:**
 
 1. **15 extra inputs in place of 3.** `dense1/kernel` is 607 × 64: 432 row numbers, 160 column numbers, then the 15 below.
 2. **The leak is 0.05**, where dist5's is 0.01.
@@ -56,7 +105,7 @@ input[14] = n / 340
 
 `n` belongs to the board being valued, after its lines have cleared.
 
-**Don't use the fewest possible pieces, (10 × lines left − cells) / 4.** The network then thinks the game is nearly over and takes risks. On games 1–154 that rule scored 170 ± 373 *less* than dist5 and topped out in 22% of games; the 84 scored 826 ± 318 more and topped out in 8%. It allows for the cells still on the board at the end, and was the best of 40, 60, 84 and 110. In an AI match, which has no last line, use `n = 340` throughout. For the race score use `n = 100`.
+**Don't use the fewest possible pieces, (10 × lines left − cells) / 4.** The network then thinks the game is nearly over and takes risks. On games 1–154 that rule scored 170 ± 373 *less* than dist5 and topped out in 22% of games; the 84 scored 826 ± 318 more and topped out in 8%. It allows for the cells still on the board at the end, and was the best of 40, 60, 84 and 110. In a match, which has no last line, use `n = 340` throughout. For the race score use `n = 100`.
 
 A finished game has nothing to come: use 0 and don't ask the network. Otherwise a landing is worth the points so far plus 1000 × the output, as now.
 
@@ -135,7 +184,7 @@ On the 4,000 fresh games, with `nes-value`, against dist5 as it plays now:
 | **Two ahead: best 4 landings, then the best 3 replies to each piece** | **711** | **51** | **+1,178 ± 74** | **7.6%** |
 | Three ahead: best 3, then the best reply, twice | 2,213 | 169 | +1,266 ± 74 | 8.2% |
 
-**Use two ahead for the AI opponent.** It scores 381 ± 64 more than today's search. A pruner run costs about as much as valuing two boards, so that is about 1.6 times today's work a move. Three ahead costs three times as much again, for 88 ± 61 more.
+Two ahead scores 381 ± 64 more than today's search. A pruner run costs about as much as valuing two boards, so that is about 1.6 times today's work a move. Three ahead costs three times as much again, for 88 ± 61 more.
 
 **For ratings, today's search is enough,** or the pruned one-ahead search if time is short: 61 boards and 3 pruner runs a move gave +504 ± 136 on games 1–1,000, where the full one gave +627 ± 134. Compare landings only when they were searched the same way. A deeper search gives higher values.
 
@@ -193,6 +242,6 @@ The empty board at the start should give 28,371 before correction. **If yours is
 - **A network trained on the app's exact game.** This one was trained for the best score over a fixed number of pieces, and the formula for `n` bridges the gap. Training on 130 lines directly might gain a little; we haven't tried.
 - **Tests in the app itself.** We played its game in our own C program, which repeats eight of the app's published games exactly. Nothing here has run in a browser.
 
-How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, and the plan and results are in [PLAN](../PLAN.md) and [RESULTS](../RESULTS.md#networks-for-the-turbostack-app). `nes-value` is `models/taught/five-pair-1-24000-avg3000.bin`, and the pruner is `models/pruner/five-642556484-8200-medium.net`.
+How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, and the plan and results are in [PLAN](../PLAN.md) and [RESULTS](../RESULTS.md#networks-for-the-turbostack-app). `nes-value` is `models/taught/five-pair-1-24000-avg3000.bin`, and `pruner` is `models/pruner/five-642556484-8200-medium.net`. `record-value` is `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`, `record-pruner` is `models/pruner/tetris-only-1-24000-avg3000-medium.net`, and [`src/recordgame.c`](../src/recordgame.c) plays the app's games with the real player's search.
 
 [^cut]: For the older filter, which goes by points short of the best, `tools/reachfit.wac`'s method gives 2181, 1468, 1201, 1015, 858, 711, 558, 379 and 113 for 10% to 90%.

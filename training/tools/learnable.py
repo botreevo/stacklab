@@ -49,3 +49,22 @@ if __name__ == '__main__':
     print(f"perfect learner (100%): {top:.2f} +/- {boot(got).std() * R[1]:.2f} points a position = {top * RATE:.3f} Tetrises a race; {R[1]:.2f} times the line above, {min(R):.2f} to {max(R):.2f} by the spread's shape")
     for x, q in list(zip(names, pick))[1:]:
         v = y[I, q] - base; d = boot(v); print(f"{x:22} changes {100 * (q != pick[0]).mean():4.1f}%  worth {v.mean():+.2f} +/- {d.std():.2f} points a position = {v.mean() * RATE:+.3f} +/- {d.std() * RATE:.3f} Tetrises a race, {100 * v.mean() / top:.0f} +/- {100 * d.std() / top:.0f}%")
+    # networks named KIND-EIGHTHS-SEED: seeds averaged, and the plan's paired steps. The error is over held-out races; the seeds' own spread is shown beside it
+    V = {}
+    for x, q in list(zip(names, pick))[1:]:
+        p = x.split('-')
+        if len(p) == 3 and p[1].isdigit(): V.setdefault((p[0], int(p[1])), []).append(boot(y[I, q] - base) * RATE); V[p[0], int(p[1])][-1] = ((y[I, q] - base).mean() * RATE, V[p[0], int(p[1])][-1])
+    if V:
+        m = {k: np.mean([a for a, _ in v]) for k, v in V.items()}; B = {k: np.mean([b for _, b in v], 0) for k, v in V.items()}; full = top * RATE; kinds = list(dict.fromkeys(k for k, _ in V))
+        show = lambda t, a, b: print(f"{t:44} {a:+.3f} +/- {b.std():.3f} Tetrises a race, {a / b.std():+.1f} errors, {100 * a / full:+.0f} points of share")
+        print("seeds averaged:")
+        for (k, e), v in sorted(V.items()): show(f"{k}, {e} eighths (seeds {', '.join(f'{a:+.3f}' for a, _ in v)})", m[k, e], B[k, e])
+        for k in kinds:
+            E = sorted(e for j, e in V if j == k); L = np.log2(E)
+            for a, b in zip(E, E[1:]): show(f"{k}, {b} eighths less {a}", m[k, b] - m[k, a], B[k, b] - B[k, a])
+            if len(E) > 2: show(f"{k}, mean of the last two doublings", (m[k, E[-1]] - m[k, E[-3]]) / 2, (B[k, E[-1]] - B[k, E[-3]]) / 2)
+            if len(E) > 2:
+                s, c = np.polyfit(L, [m[k, e] for e in E], 1); S = np.polyfit(L, np.array([B[k, e] for e in E]), 1); show(f"{k}, line's gain a doubling", s, S[0])
+                for f in (2, 4, 8, 16): u = np.log2(E[-1] * f); d = S[0] * u + S[1]; print(f"  line at {f:2} times the labels: {s * u + c:+.3f} ({np.quantile(d, .025):+.3f} to {np.quantile(d, .975):+.3f}), {100 * (s * u + c) / full:.0f}%")
+        for e in sorted({e for _, e in V}):
+            if ('wide', e) in V and ('same', e) in V: show(f"wide less same, {e} eighths", m['wide', e] - m['same', e], B['wide', e] - B['same', e])

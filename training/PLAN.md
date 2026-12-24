@@ -3723,6 +3723,8 @@ Two ahead above -15.5 or lower takes over 1,000 µs, as it's then most boards. T
 
 By Turbo3, asked by the coordinator for a new way at the [0.31 Tetrises](RESULTS.md#twice-the-playout-labels-less-error-the-same-choices) a perfect chooser would add to the 340-piece record.
 
+**Done, 24 December: it stops.** The mixture of all networks is worth +0.022 ± 0.009, under 0.04. [Results](RESULTS.md#do-many-networks-together-know-what-one-doesnt-hardly-002-of-the-031).
+
 **Which positions hold it has been answered:** [boards with holes, and close calls](RESULTS.md#where-the-rest-of-the-headroom-is). What stops it being taught is that [each playout label is mostly luck and says little about its neighbours](RESULTS.md#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it). More labels, weights, inputs, holes counted for more, and paying for the choice all failed.
 
 **The idea.** Labels without luck: what a weighted average of many networks' searches says. The record's largest step, [0.6 points of max](RESULTS.md#taught-by-the-two-5x-networks), came from such a teacher. Averages were last tried [with search](RESULTS.md#averaging-doesnt-help-with-search) on four copies of one family, all weaker than today's, with equal weights and scored by races. Nobody has asked the playouts how much a mixture knows.

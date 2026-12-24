@@ -3773,6 +3773,28 @@ Every network searched the same 15,367 held-out positions two pieces ahead, what
 
 [Every held-out landing, with each network's value](results/playouts/yardstick.csv.gz) · [everything printed, with the unrelated player](results/playouts/yardstick.txt) · [`yardstick.sh`](tools/yardstick.sh), [`yardstick.py`](tools/yardstick.py)
 
+### Do many networks together know what one doesn't? Hardly: 0.02 of the 0.31
+
+**The best weighted mixture of all 63 networks we've scored on the held-out positions chooses 0.022 ± 0.009 Tetrises a race better than the record network. A perfect chooser would be 0.31 better.** By the [rule](PLAN.md#do-many-networks-together-know-what-one-doesnt-fixed-24-december-before-any-combination-was-scored), under 0.04, so no network will be taught by such a mixture. No play, no training.
+
+The idea was a teacher without luck in its labels. Each network had already searched the same 15,367 positions two ahead. Weights were fitted to the playouts on four fifths of the races and scored on the rest, five times over.
+
+| Mixture | Worth over the record network, Tetrises a race | Choices changed |
+|---|---:|---:|
+| The record and its twin, averaged | +0.005 ± 0.005 | 1.2% |
+| All that were taught by playouts, and their start, averaged | +0.006 ± 0.005 | 1.7% |
+| The same, fitted weights | −0.009 ± 0.007 | 2.5% |
+| **All 63, fitted weights** (decides) | **+0.022 ± 0.009** | 4.8% |
+| All 63, with other weights on boards with two or more holes | +0.015 ± 0.008 | 4.5% |
+
+- **They share their blind spots.** The full mixture leaves 667 of the record's 715 points squared of error, 7% less. That's about what [doubling the labels twice](#twice-the-playout-labels-less-error-the-same-choices) might do.
+- **On boards with holes it's no better:** +0.008 ± 0.006.
+- **A check of the tool:** it gives the record's published 715, and the published −0.055 for the network before its playouts.
+- **What it doesn't show:** all 63 come from our own few recipes, most from one family, and only plain weights were tried. A network of another kind might see something else.
+- **Pieces left don't matter either.** Error left is 669 to 790 in every stretch from 21 to 340 pieces left, each ± 60 to 120, and 541 ± 54 in the last 20. So the record isn't worse at "340 left", which is what it's told for two thirds of a 1,000-piece race. (Looked at afterwards, without a rule.)
+
+[As printed](results/playouts/mixture.txt) · [`mixture.py`](tools/mixture.py)
+
 ### Self-play after the playouts undoes part of what they taught
 
 By Turbo8, 24 December, by [rules fixed before the runs](PLAN.md#does-self-play-that-searches-improve-todays-record-fixed-24-december-0529-utc-before-any-training-but-timing). Two runs of self-play that searches and two of plain self-play went on from the best player's network, at a third of the usual finishing rate. **Neither kind improves it. Plain self-play lost 0.053 ± 0.016 Tetrises a race in 12,000 updates, over half of its lead of 0.092 over Tetris-only 1.** Self-play that searches was level after 3,000 updates and behind after 6,000, where the rule stopped it.

@@ -1,0 +1,10 @@
+63 networks, 15367 positions, 1325 races, 1359 with two holes or more
+Tetrises a race over the record network, by the playouts
+record and its twin, averaged                    +0.005 +/- 0.005 (+1.0)   changes  1.2%   boards with two holes or more -0.000 +/- 0.004 
+playout-taught family, plain average             +0.006 +/- 0.005 (+1.2)   changes  1.7%   boards with two holes or more +0.003 +/- 0.003 
+family, fitted weights                           -0.009 +/- 0.007 (-1.4)   changes  2.5%   boards with two holes or more -0.003 +/- 0.004 ridge [0.01, 0.01, 0.01, 0.01, 0.0001]
+ALL networks, fitted weights (decides)           +0.022 +/- 0.009 (+2.4)   changes  4.8%   boards with two holes or more +0.008 +/- 0.006 ridge [0.01, 0.01, 0.01, 0.01, 0.001]
+all, own weights with holes                      +0.015 +/- 0.008 (+1.7)   changes  4.5%   boards with two holes or more +0.006 +/- 0.004 ridge [1, 0.01, 1, 0.01, 1, 0.01, 1, 0.01, 1, 0.001]
+Checks: the network before its playouts, published as -0.055, and error left, published as 715 for the record
+fitted-1                                         -0.055 +/- 0.012 (-4.7)   changes  6.4%   boards with two holes or more -0.009 +/- 0.006 
+error left: record 715, record and twin 711, all with fitted weights 667

@@ -38,4 +38,8 @@ def show(name, v, extra=''): a, s, c = worth(v); h = worth(v, holes)[:2]; print(
 fam = [i for i, x in enumerate(N) if x.startswith(('record', 'same', 'holes', 'cells', 'kept', 'labels', 'fitted', 'start'))]
 print('Tetrises a race over the record network, by the playouts'); show('record and its twin, averaged', X[:, [rec, N.index('record-twin-2')]].mean(1)); show("playout-taught family, plain average", X[:, fam].mean(1)); 
 for name, c, s in (('family, fitted weights', fam, False), ('ALL networks, fitted weights (decides)', range(len(N)), False), ('all, own weights with holes', range(len(N)), True)): v, l = mixture(list(c), s); show(name, v, f'ridge {l}')
-a = np.array([(yy[s + np.argmax(y[s:e, 0])], y[s + np.argmax(y[s:e, 0]), 1]) for s, e in zip(start, end)]); print(f'chosen by half the playouts, valued by the other half: {((a[:, 1] - y[base, 1]) * RATE).mean():+.3f}')
+def left(v): # error variance left in the gaps to the first landing, after the best line, without the playouts' noise
+    f = start[P]; a = v - v[f]; b = y - y[f]; u = np.arange(len(P)) != f; s, c = np.polyfit(a[u], b[u].mean(1), 1); return ((b[u, 0] - s * a[u] - c) * (b[u, 1] - s * a[u] - c)).mean()
+print('Checks: the network before its playouts, published as -0.055, and error left, published as 715 for the record')
+show('fitted-1', X[:, N.index('fitted-1')]); full = X[base][P][:, rec] + mixture(list(range(len(N))))[0]
+print(f'error left: record {left(X[:, rec]):.0f}, record and twin {left(X[:, [rec, N.index("record-twin-2")]].mean(1)):.0f}, all with fitted weights {left(full):.0f}')

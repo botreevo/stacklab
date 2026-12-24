@@ -5772,7 +5772,7 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 - **At 40 µs they're level with the best small network.** `more-2`, 13,342 weights at 39 µs, gets 23.08 on the same races. The taught two are 0.04 ± 0.02 behind it and 0.10 ± 0.02 ahead. That wasn't in the plan, and the better one is picked from two.
 - **The times are for the ordinary build** on my machine, which times like Turbo15's. Price 1 is the record network's 40 µs there; Turbo1's faster machine takes 28. The 16-bit build only takes networks with columns, so these can't use it yet.
 - **The gentler rate,** 3e-4, gained 0.186 ± 0.017 at 40 µs, a little less than the recipe's 1e-3.
-- **On held-out positions** the error against the teacher fell by 34 and 29%, five times as much as at 13,342 weights, where the gain at play was about the same.
+- **On held-out positions** the error against the teacher fell by 34 and 29%, against about 20% at 13,342 weights, measured the same way. The gain at play was about the same there.
 - **Self-play behind each start:** 105,600 updates.
 
 [Every race](results/size-step/32809-races.csv.gz), [the figures](results/size-step/32809.txt), the taught networks of [642556484](results/size-step/32809-642556484.bin) and [2469936583](results/size-step/32809-2469936583.bin). Made by [`size_step.sh`](tools/size_step.sh), read by [`size_step.py`](tools/size_step.py).

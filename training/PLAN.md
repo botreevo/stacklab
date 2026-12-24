@@ -2874,7 +2874,7 @@ At 13,342 weights, teaching the network the record network's two-ahead search on
 - **32,809 closes on the record network** if, at 1 ms, the average of the two taught is within 0.05 of it. Anything ahead of it needs fresh races before it's claimed.
 - **At the end, one chart:** Tetrises against weights, taught and untaught, at 40 µs and at 1 ms. 13,342 is in it: `more-2` and its start at 1 ms are raced for it on the same blocks, at .00015 (1.03 ms) and the price of equal evaluations. Its lesson had five times the positions, which gained 0.013 ± 0.012.
 - **I expect** gains of 0.1 to 0.2 at 32,809 at 40 µs and less at 1 ms, still 0.1 to 0.2 behind the record network there. At the small sizes more, 0.2 to 0.4, unless they're too small to hold it.
-- **32,809 is done** (08:06 UTC): [+0.232 at 40 µs, +0.102 at 1 ms, still 0.17 behind the record network there](RESULTS.md#what-teaching-adds-at-each-size). 4,245 started at 08:08.
+- **32,809 is done** (08:06 UTC): [+0.232 at 40 µs, +0.102 at 1 ms, still 0.17 behind the record network there](RESULTS.md#what-teaching-adds-at-each-size). 4,245 started at 08:06.
 - **Tools:** [`size_step.sh`](tools/size_step.sh), [`size_step.py`](tools/size_step.py). About two hours a size on four cores.
 
 ## What does more time buy at 1,000 pieces? (fixed 24 December, 05:50 UTC, before any scored race of it)

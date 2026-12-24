@@ -2431,7 +2431,7 @@ This separates the two changes in the test above. Same recipe, updates and judgi
 
 - **A small network with more search is no cheaper way to long lives here.** Searching more in the time it saves gives it 1.6 times the lives, and it would need 7.
 - **Columns also make the recipe more reliable.** Two of the first four starts had an edge well, with no edge pay. Four starts are few, so that's a hint and not a rate.
-- **The Tetris rate held:** 40.3% with and without search on 1M pieces, 40.5% above -11.5. It scores 50% of max.
+- **The Tetris rate held:** 40.3% with and without search on 1M pieces, 40.7% above -11.5 (60M). It scores 50% of max.
 - **Direct play agrees, loosely:** 2 deaths in 60M pieces above -11.5, where the replays predict 2.7. That's 1.2M Tetrises a life (338,000–10M).
 - **One finished network of each kind.** The intervals are replay error only. Training luck could move the factor of 2 a good deal; the two finished starts of the benchmark's shape at 50,000 updates were within 1.1 times of each other.
 - **The columns' worth is measured only at this size,** and the two small networks also divide their weights differently.

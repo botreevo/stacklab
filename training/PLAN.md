@@ -1929,6 +1929,7 @@ In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the
 - **It may be judged early.** A larger network may need more updates. If it's still gaining fast at the end that will be said, and a longer run is a new question.
 - **Timed first,** with seeds 1 to 5, not used: an update takes 1.5 s on one core with four side by side, and 0.4 s on four. So about 7 core-hours for four starts and 7 for the rest: 14, or 21 if a second four is needed, and 5 or so to judge.
 - **Turbo15's three networks come first when they land.** Training pauses while they're timed and raced.
+- **Starts (08:24 UTC, before any life at 7,000 is estimated):** one of four counts. Columns 1 and 10 have 12%, 0%, 68% and 1% of the Tetrises for seeds 101 to 104, and all four make 45–55% of their lines as Tetrises. Seed 103 goes on. At 7,000 updates its training price is 255,256 Tetrises a life; the benchmark's starts had 160,488 (54) and 76,973 (61). That's the network's own guess, so the stop goes by the replayed lives.
 
 
 ## Is it the columns or the size? The same weights with columns (fixed 24 December, 03:46 UTC, before any of these starts)

@@ -1,0 +1,4 @@
+both: +0.0420 ± 0.0073 by race
+  by 32 races    ± 0.0073, 768 groups; shuffled races give 0.0073, as much or more in 55.2%
+  by block       ± 0.0070, 96 groups; shuffled races give 0.0073, as much or more in 73.5%
+  by race number ± 0.0071, 256 groups; shuffled races give 0.0073, as much or more in 80.6%

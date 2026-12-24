@@ -3511,6 +3511,8 @@ In the [new record's](RESULTS.md#1000-pieces-confirmed) races, dying with over 3
 - **Limits:** the judge is the label player, weaker than the record player, with the record network's own values after 30 pieces, and 88 points a piece for a death is a fixed price. Gains are of changing one move and then playing as usual, added up.
 - **I expect it to fail.** Early deaths are mostly not visible in advance: the larger dial put only about 12% of its risk on its riskiest 1% of boards. I'd guess +0.05 to +0.10 on boards at 2% or more.
 
+**The trial, read 24 December, 20:36 UTC: about +0.07 to +0.08 Tetrises a race, half the mark** ([results](RESULTS.md#early-deaths-at-1000-pieces-choosing-better-wins-back-about-a-tenth)). It took 54 minutes, not 40. No full run has started. Proposed to the coordinator: don't do one, and drop playing out boards at risk at 1,000 pieces. If one is wanted anyway, 8,000 new races with only boards at 2% or more is about 50 minutes on four cores, for an error near 0.007.
+
 ## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:15 UTC, before any life at a new setting)
 
 Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life at 40%. The best player so far, `models/tetris-s24-36-24-96-steady40-54.bin` with the best 3 above log risk -14.6, makes [about 12 million](RESULTS.md#more-boards-searched-for-the-one-stage-40-player). Everything here is on the 16-bit build (`SWIFT=2`).

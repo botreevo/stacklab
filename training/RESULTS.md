@@ -4555,6 +4555,24 @@ The previous best took 0.61 ms on today's build against 1.12. So it was raced tw
 - **Still the record.** Nothing has scored higher, and the lead over the previous best as it was stands. What isn't shown is that the new pruner is why. In [its own races](#the-new-pruner-at-1000-pieces), with both pruners at their usual settings, it gained 0.097 ± 0.030.
 - The new best's unlucky deals are in every row it's in. Times were matched on a slower machine for the .95 player, 1.250 against 1.255 ms, taken in turns.
 
+### Early deaths at 1,000 pieces: choosing better wins back about a tenth
+
+**Playing risky boards out before choosing is worth about 0.07 Tetrises a race at 1,000 pieces, and looking four ahead on them about 0.08. Early deaths cost about 1.0. That's half the 0.15 the [plan](PLAN.md#can-early-deaths-at-1000-pieces-be-chosen-away-fixed-24-december-1615-utc-before-any-of-its-races-but-a-few-to-try-the-program) asks for, from a trial of 1,600 races by the new best.** These are estimates from positions, not races. In every row here the ten largest moves hold over half of the squared sum, so by the plan's rule the errors aren't to be trusted.
+
+| Boards at 2% risk of dying or more, 0.8% of moves | Tetrises a race | Early deaths, points | Ten largest | Added time a move, on average |
+|---|---:|---:|---:|---:|
+| Played out 64 times, changed if ahead by an error | +0.069 ± 0.013 | −0.15 ± 0.04 | 62% | 0.5 ms |
+| Played out 16 times, the same | +0.041 ± 0.011 | −0.10 ± 0.03 | 71% | 0.1 ms |
+| Three ahead | +0.078 ± 0.015 | −0.19 ± 0.04 | 60% | under 0.1 ms |
+| Four ahead | +0.081 ± 0.015 | −0.20 ± 0.04 | 59% | 0.1 ms |
+
+- **Most early deaths can't be chosen away at the last moment.** 1.9% of races died early, and these take off 0.15 to 0.20 points of that. Either the trouble isn't visible while there's still a choice, or no landing within 120 points avoids it.
+- **It's cheap, though.** Looking three ahead only on these boards costs next to nothing. A gain of 0.08 can't be shown in races at a sane cost: the error was 0.04 on 16,384 of them.
+- **On ordinary boards, playouts do harm:** −2.8 a race if every board is changed whenever a landing is ahead. The differences there are smaller than the noise of 64 playouts.
+- **Looking four ahead on every board isn't settled.** It reads +0.325 ± 0.093 at 66 ms a move, but the ten largest moves hold 73%, and even and odd races say +0.11 and +0.54. Ordinary boards were sampled one in a thousand, so 79 changed boards carry most of it. It isn't about deaths either (+0.2 ± 0.3 points). [At 340 pieces](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) the look at close calls gained 0.174 ± 0.039 in races.
+
+[Everything printed](results/early-deaths-1000/trial.txt). To run it: [`tools/deathbank.sh`](tools/deathbank.sh), then [`tools/deathbank.py`](tools/deathbank.py).
+
 ### The best before it, with a price on dying early
 
 *Written while it was the best, so "best" here means then.*

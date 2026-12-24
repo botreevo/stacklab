@@ -5,7 +5,7 @@
 #   build    programs, then a check: the record player has to repeat a stored race (a minute)
 #   table    Tetris rate at each price of a life (3 minutes)
 #   pruner   labels 15 minutes on 2 cores, then the record pruner's 37,376 steps on 4 (about 35 minutes in all)
-#   time     ms a move beside the record player, taking turns, nothing else running (2 minutes). KEEP=.97 is the share of replies kept
+#   time     ms a move beside the record player, taking turns, nothing else running (2 minutes). More than 3% apart: change KEEP, the share of replies kept (.97), by time alone
 #   races    1,024 races of 10,000 pieces, blocks 600-603, with KEEP, and their luck (an hour)
 #   join     all of them in OUTDIR/races.csv, named PLAYER (new). Prints no result
 set -e

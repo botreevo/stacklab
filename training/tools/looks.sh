@@ -2,7 +2,7 @@
 # Plays six weak players on the same 400 deals and draws tools/looks.py's pictures: tools/looks.sh WORK OUT. Two minutes on four cores. Needs build-goals/table10.bin (make test-goals).
 set -e; cd "$(dirname "$0")/.."; mkdir -p $1; W=$(cd $1 && pwd); O=$2; M=$PWD/models; export TEN_TABLE=$PWD/build-goals/table10.bin
 C="gcc -std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DKIND=3 -DDELTA=0 -DSPATIAL=0"
-gcc $(printf 'include Makefile\nshow:\n\t@echo $(GOALS)\n' | make -s -f - show ARCH=native) -DKNOWNI=1 -DDROP=1 src/looks.c -lm -o $W/dropping
+gcc $(printf 'include Makefile\nshow:\n\t@echo $(GOALS)\n' | make -s -f - show ARCH=native) -DKNOWNI=1 -DDROP=1 src/looks.c -lm -ldl -o $W/dropping
 $C -DLONG_CYCLE=1 -DCAP=340 -DCOLUMNS=3 -DBUMPS=0 -DWIDTH=14 src/looks.c -lm -ldl -o $W/tiny; $C -DCAP=100 -DWIDTH=32 src/looks.c -lm -ldl -o $W/young
 python3 -c "import random;r=random.Random(24122026);print('\n'.join(''.join(r.choice('IOJLSZT') for _ in range(99))+'I' for _ in range(400)))" > $W/deals
 S=$M/hundred/goals-known-evenly-48000-avg3000.bin; T=$M/small/totals-238-642556484-10000.bin; E=$M/early/points

@@ -2,7 +2,7 @@
 
 Changes the odds of the next piece so that a whole game comes out as lucky as asked, by the app's own rules: 130 lines, 40/100/300/1200 points, over when a stack passes 15 rows. 0 is the ordinary even deal.
 
-It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`). There's nothing new to download.
+It judges boards with `nes-value`, the network the app plays with, told 100 pieces left and [kept above zero](../app/README.md#keep-it-above-zero). That's the forecast the race score uses. Zen #38 did this until 24 December. **The scale, the pulls and the rules are the same as with it; only the network, and so the odds and all the examples, changed.** The old ones are in this folder's history at `ff1c446`.
 
 | File | What it is |
 |---|---|
@@ -17,11 +17,11 @@ It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`)
 **In:** the board, the lines left, a level: any number, 0 for an even deal. **Out:** seven odds in the app's piece order, I O J L S Z T.
 
 1. At level 0, stop: every piece is 1/7, and the piece is drawn as it is today.
-2. For each piece, look at every landing in `board.placements(piece)`, slides and tucks included. A landing is worth the points it scores plus `Zen.forecast` of the board after it, lines cleared.
-   - **It tops out:** only the points it scores, nothing to come.
+2. For each piece, look at every landing in `board.placements(piece)`, slides and tucks included. A landing is worth the points it scores plus the forecast for the board after it, lines cleared: 500 × (x + √(x² + 0.01)), with x the network's output for n = 100.
+   - **It tops out:** only the points it scores, nothing to come. Don't ask the network.
    - **It finishes the 130 lines:** points plus the usual forecast, as if play went on.
 3. A piece is worth its best landing. A piece with no landing at all is worth 0, on the scale where the points already scored count as 0. It never came up in 44,800 games.
-4. Look up the pull for the level, on a straight line between these if it isn't one of them. Past +2 it's 2.4 and another 0.75 for each half step, past -2 it's -2.3 and another -0.8. There's no limit:
+4. Look up the pull for the level, on a straight line between these if it isn't one of them. Past +2 it's 2.4 and another 0.75 for each half step, past -2 it's -2.3 and another -0.8. There's no limit. The app's slider goes from -4 to 4 in whole steps, so its pulls are -5.5, -3.9, -2.3, -1, 0, 1, 2.4, 3.9 and 5.4:
 
    | Level | -2 | -1.5 | -1 | -0.5 | 0 | 0.5 | 1 | 1.5 | 2 |
    |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -30,10 +30,10 @@ It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`)
 5. Each piece's odds are in proportion to exp(pull x (its worth - W) / 3700), then scaled to add up to 1. W is the best piece's worth when the pull is above 0, and the worst piece's when it's below. So the likeliest piece always gets exp(0) = 1, nothing overflows at any level, and there's always a piece to deal.
 6. Draw with the same single random number u the app draws now. Go through I O J L S Z T taking each piece's odds off u, and deal the first one that takes it below 0, or T if none does.
 
-- **Lines left aren't used.** Zen always looks 100 pieces ahead and doesn't know the game ends. Telling it made no useful difference: a strong player's average moved by about 1% at -2 and +2. Keep it as an input all the same, in case the judge changes.
-- **No floor.** From -2 to +2 every odds is above 0 by itself. The smallest in 40,000 games was 0.04%. Far past that, odds can be 0 in 64-bit numbers.
-- **Precision:** Zen's sums are 32-bit as in the app, and the rest is 64-bit. Match the odds to within 0.000001.
-- **If Zen is ever replaced,** the 3700 and the table have to be measured again, and every seed deals differently.
+- **Lines left aren't used.** The forecast always looks 100 pieces ahead and doesn't know the game ends. With Zen, telling it made no useful difference: a strong player's average moved by about 1% at -2 and +2.
+- **No floor.** From -2 to +2 every odds is above 0 by itself. Far past that, odds can be 0 in 64-bit numbers.
+- **Precision:** the network's sums are 32-bit in the app, and everything after its output is 64-bit. The examples were worked out in 64 bits throughout, so match worths to within 0.1 points and odds to within 0.00001.
+- **If the network is ever replaced,** the 3700 and the table have to be measured again, and every seed deals differently.
 
 ## In rooms: everyone on one set of draws
 
@@ -73,41 +73,73 @@ So that nobody waits for the network, the referee can send the next turn's rando
 - **A new secret for every match,** at least 16 bytes from the system's secure random source. A room plays match after match, and with one secret for the room, turn 5 would be the same every time.
 - **Send one turn ahead and no more,** to a player who has reached the turn before it. Someone at level 0 only needs the piece.
 - **What a page learns from one turn:** that turn's numbers and nothing else. It can work out which piece each of its landings would bring, and a cheat could pick the landing that brings a good one. At level 0 there's nothing to pick. The further from 0, the more it's worth.
-- **When page and referee differ in a last bit,** the race can come out differently on a near-tie. Have the page name the piece in its move. The referee takes it if `luck.fair(words, odds, piece)` says so: its time is within 1 part in 1,000,000 of the best. That's safe as long as both run the same Zen code on 32-bit sums. A judge on a graphics chip, or sums added in another order, could be off by far more.
+- **When page and referee differ in a last bit,** the race can come out differently on a near-tie. Have the page name the piece in its move. The referee takes it if `luck.fair(words, odds, piece)` says so: its time is within 1 part in 1,000,000 of the best. That's safe as long as both run the same network code on 32-bit sums. A judge on a graphics chip, or sums added in another order, could be off by far more.
 - **The referee's own answer decides** in every other case.
 
 `room-examples.json` has one JSON object a line: `seed`, `turn`, `today` (today's piece as a number, I is 0), and `players`, each with `level`, `rows`, `odds` and the `piece` they get. The first 120 turns are three matches of four players from the first piece on, with seeds that are small, negative and the largest there is. In 40 more the odds are made up and lopsided, with no boards, so that people part ways often.
 
 `far-examples.json` has `boards` (`rows`, `level`, `pull`, `odds`) and `races` (`turn`, `words`, `odds`, the `piece`, and every piece that counts as `fair`). Its words come from HMAC-SHA-256 with the key `an example, never use it for a real match` and the turn as four bytes, highest first, cut into eight numbers, also highest byte first.
 
+## Luck for a perfect ten
+
+A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, the last one a perfect clear. The luck above leans on points and helps less with that.
+
+| File | What it is |
+|---|---|
+| `ten-luck.js` | the dealer, one plain script. `odds({ board, left, tetrises }, level)` gives seven odds, I O J L S Z T |
+| `ten-value.weights` | its network, the [perfect-ten player](../RESULTS.md#playing-for-a-perfect-ten). The same shape, format and 15 inputs as `nes-value.weights`, 208 KB, with n the pieces to come after the board, not kept above 0. Its output is ln(chance) + 10 |
+| `ten-examples.json` | 12 boards: the state, the level, each piece's chance, the odds. `node ten-check.js` compares them |
+
+**A level says how often a strong player makes a perfect ten**, not a number of standard deviations as above:
+
+| Level | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Power | 0 | 0.02 | 0.045 | 0.09 | 0.15 | 0.22 | 0.285 | 0.36 | 0.455 | 0.55 | 0.75 |
+| Perfect tens | 0.3% | 1.4% | 2.2% | 4.1% | 7.7% | 15% | 25% | 36% | 59% | 71% | 90% |
+| Pieces for each | 22,106 | 4,440 | 2,989 | 1,681 | 961 | 543 | 333 | 243 | 157 | 134 | 109 |
+| I pieces, % of the deal | 14 | 14 | 15 | 15 | 15 | 16 | 16 | 17 | 17 | 17 | 17 |
+
+1,000 to 2,000 games a level, 8,000 at 0, fresh ones after the powers were chosen, by [`src/tenluck.c`](../src/tenluck.c) ([table](../results/tens/drop-in-levels.csv)). The player is a network that thinks no piece ahead. Games stop as soon as ten is impossible. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
+
+Between levels the power is on a straight line. Past 10 each level multiplies it by 1.25, which only a weaker player notices.
+
+1. A piece is worth the chance of a perfect ten after its best landing, for a strong player. A landing that clears one, two or three lines or tops out has none.
+2. Odds are in proportion to that chance to the level's power.
+3. **Before the last three pieces no piece counts for less than a thousandth of the best one's chance.** Without that, the smallest luck would already rule out every piece that ends the hope of ten.
+4. **The third from last is never a piece that ends the hope,** at any level above 0, if there's another.
+5. **The last two are for the game to deal,** so that they allow a finish if there is one. The figures here count on that. Asked anyway, the dealer gives only pieces that work.
+6. With four pieces to come or fewer after the landing and one Tetris to make, the chance is counted out exactly. That takes up to 0.6 seconds once a game, so run it in a worker. Other draws take about 15 ms.
+7. Once ten is impossible, and at level 0, all seven are even. `possible` is sure when it says no. It can say yes on a board that's already lost, down to four pieces to come.
+
 ## The examples
 
-One JSON object a line: `rows` (20 numbers from the top, column j at bit 9 - j, as `Board.rows`), `score`, `linesCleared`, `linesLeft`, `level`, `landings` (how many each piece has), `worths` (points from here, without `score`), `odds`, and a `note` on special cases. 14 have under 10 lines left, in 9 some piece tops out wherever it goes, and in 10 some landing finishes the game. The last six are where luck pulls hardest.
+One JSON object a line: `rows` (20 numbers from the top, column j at bit 9 - j, as `Board.rows`), `score`, `linesCleared`, `linesLeft`, `level`, `landings` (how many each piece has), `worths` (points from here, without `score`), `odds`, and a `note` on special cases. 14 have under 10 lines left, in 10 some piece tops out wherever it goes, and in 10 some landing finishes the game. The last six are where luck pulls hardest.
 
 `score` doesn't change the odds: added to every worth, it drops out.
 
 ## What each level does
 
-**A typical game comes out about as rare as asked.** At +1 it's luckier than about 8 in 10 ordinary games, and at -1 unluckier than about 8 in 10. Checked on fresh games after the table was fixed, 1,000 a level and 3,500 at 0. How lucky a game was goes by its pieces, as Zen judges them, not by its score.
+**Up to 2 either way, a typical game comes out about as rare as asked.** At +1 it's luckier than about 8 in 10 ordinary games, and at -1 unluckier than about 8 in 10. Averaged over five players, each level from -2 to +2 lands within 0.12. Checked on fresh games after the table was fixed, 500 a level and 3,500 at 0. How lucky a game was goes by its pieces, as `nes-value` judges them, not by its score.
 
-| Level | -2 | -1.5 | -1 | -0.5 | 0 | 0.5 | 1 | 1.5 | 2 |
+| Level | -4 | -3 | -2 | -1 | 0 | 1 | 2 | 3 | 4 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Strong player** (21 Tetrises a game) | | | | | | | | | |
-| Luck of a typical game | -2.25 | -1.77 | -1.24 | -0.58 | 0 | 0.59 | 1.00 | 1.54 | 1.91 |
-| Average score | 12,000 | 17,700 | 21,300 | 24,800 | 27,400 | 29,400 | 30,700 | 32,200 | 33,300 |
-| Tetrises | 8.5 | 13.0 | 15.9 | 18.8 | 21.0 | 22.8 | 24.1 | 25.6 | 26.7 |
-| Finishes the 130 lines | 9% | 26% | 45% | 63% | 79% | 89% | 94% | 98% | 99% |
-| **Weaker player** (5.6 Tetrises, slips on 1 move in 20) | | | | | | | | | |
-| Luck of a typical game | -1.60 | -1.13 | -0.84 | -0.53 | 0 | 0.53 | 0.99 | 1.62 | 2.13 |
-| Average score | 3,300 | 4,400 | 5,600 | 7,200 | 8,700 | 10,500 | 12,200 | 14,600 | 16,800 |
-| Tetrises | 1.9 | 2.6 | 3.5 | 4.5 | 5.6 | 6.8 | 8.2 | 10.0 | 11.7 |
-| Finishes the 130 lines | 0% | 1% | 2% | 4% | 8% | 15% | 21% | 31% | 42% |
+| **Strong player** (`nes-value`, 22 Tetrises a game) | | | | | | | | | |
+| Luck of a typical game | -2.44 | -2.52 | -2.12 | -1.11 | 0 | 0.81 | 1.82 | 2.50 | 2.86 |
+| Average score | 3,900 | 7,600 | 15,500 | 23,800 | 28,700 | 31,400 | 33,600 | 35,100 | 36,100 |
+| Tetrises | 2.3 | 5.1 | 11.2 | 18.0 | 22.3 | 24.8 | 27.1 | 28.5 | 29.6 |
+| Finishes the 130 lines | 0% | 2% | 21% | 57% | 84% | 95% | 99% | 100% | 100% |
+| **Weaker player** (7 Tetrises, slips on 1 move in 20) | | | | | | | | | |
+| Luck of a typical game | -2.10 | -2.01 | -1.75 | -0.99 | 0 | 1.07 | 1.93 | 2.47 | 2.75 |
+| Average score | 1,500 | 2,300 | 3,900 | 7,400 | 10,900 | 15,600 | 20,600 | 23,800 | 26,200 |
+| Tetrises | 0.7 | 1.2 | 2.2 | 4.7 | 7.2 | 10.7 | 14.9 | 17.8 | 20.0 |
+| Finishes the 130 lines | 0% | 0% | 0% | 3% | 15% | 36% | 62% | 73% | 81% |
 
 - **Good words for the slider:** +1, "as lucky as 1 game in 6". +2, "as lucky as 1 game in 40". The same for unlucky below 0.
-- **Luck matters a lot in this game.** At +2 the weaker player doubles its average, at -2 it makes little over a third of it. The strong player drops by more than half at -2, mostly from topping out, but gains only a fifth at +2 because it's near the most a game allows.
-- **Very weak players get less than they ask for.** One averaging 1.4 Tetrises gets about two thirds up to +1, 1.3 at +1.5, 1.7 at +2 and -1.3 at -2. Most of its bad games are its own doing, not the pieces'.
-- **The odds usually move little.** In a typical game, no piece ever goes under 9 to 10% or over 20 to 23% at +1, against 14.3% for an even deal. At +2 and -2 the least is 3 to 8% and the most 26 to 37%.
-- **Now and then they move a great deal.** At +2 a single deal had one piece at 98%, and at -2 one was down to 0.04%. That's when one piece saves the game and the others end it.
+- **Below -2 games don't get much rarer, only worse.** The strong player's average falls from 15,500 at -2 to 3,900 at -4, as it tops out sooner.
+- **Luck matters a lot in this game.** At +2 the weaker player nearly doubles its average. The strong one gains only a sixth, because it's near the most a game allows.
+- **Not everybody gets what they ask for.** I'd wanted every player who finishes most games within 0.4 at every level up to 2. An older, larger network got -1.55 for -1 and 2.47 for +2, and that's the one that failed. The weakest, 2 Tetrises a game, got -1.38 for -2. Other players are off the other way, so no other table does better for all.
+- **The odds usually move little.** In a typical game, no piece ever goes under 9 to 11% or over 19 to 23% at +1, against 14.3% for an even deal. At +4 the likeliest piece reaches 34 to 50%.
+- **Now and then they move a great deal.** At +2 a single deal had one piece at 98%. That's when one piece saves the game and the others end it.
 - **Not tested:** people. The players are networks, some made to slip.
 
-[Five players, every level](../results/luck/app-levels.csv), [every game](../results/luck/app-games.csv.gz). [`src/appluck.c`](../src/appluck.c), [`tools/appluck.py`](../tools/appluck.py).
+[Five players, every level](../results/luck/app-levels-nes.csv). [With Zen #38 as the judge](../results/luck/app-levels.csv) it was much the same. [`src/appluck.c`](../src/appluck.c).

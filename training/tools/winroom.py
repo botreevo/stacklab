@@ -1,12 +1,12 @@
-"""Room left in playing to win: python tools/winroom.py 'OUT/*.csv' [EVERY]. Points of win share a game, one standard error over deals."""
-import csv, glob, sys
+"""Room left in playing to win: python tools/winroom.py 'OUT/*.csv' [EVERY], or results/win/room.csv.gz. Points of win share a game, one standard error over deals."""
+import csv, glob, gzip, sys
 import numpy as np
 
 F = float
 every = F(sys.argv[2]) if len(sys.argv) > 2 else 10
 moves, places = {}, {}
 for f in glob.glob(sys.argv[1]):
-    for r in csv.DictReader(open(f)):
+    for r in csv.DictReader((gzip.open if f.endswith(".gz") else open)(f, "rt")):
         moves[int(r["start"])] = int(r["moves"])
         if r["turn"] != "0":
             places.setdefault((int(r["start"]), int(r["turn"])), []).append(r)

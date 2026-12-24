@@ -7,7 +7,9 @@
         player picks, and not of the safest one. The search is both.c's.
    doomboth rate MODEL SEED PIECES                    Tetrises a piece in greedy play
    With SEARCHED=1 in the environment, levels, spells and rate play with the search too, so replays needn't start where
-   the search does. For players whose risk is seldom low enough to go without it. */
+   the search does. For players whose risk is seldom low enough to go without it.
+   FROM and TO in the environment replay only the spells numbered FROM to TO - 1, exactly as the whole file would.
+   TIMED=1 makes spells print seconds and the shares of moves searched and searched deeper on stderr. */
 #define TESTING
 #include "both.c"
 #if !LONG_CYCLE
@@ -36,6 +38,7 @@ static void show(FILE *f,const Board *b,int piece,long at){for(int r=0;r<20;r++)
 static void levels(char **a,int write){
  openNet(a[2]);int search=always();long n=atol(a[4]),above[21]={0},spells[21]={0},died=0,tet=0,lines=0;int in[21]={0},inside=0;
  double level=write?atof(a[5]):0;FILE *f=write?fopen(a[6],"w"):0;ENDLESS(rng,atoi(a[3]));Board b={0},o;
+ clock_t t=clock();
  for(long i=0;i<n;i++){
   int piece=nextLongPiece(&rng);float v=played(&b,piece,search,&o);tet+=o.linesCleared==4;lines+=o.linesCleared;
   if(write){if(v>level&&!inside){inside=1;show(f,&b,piece,i+1);}else if(v<=level-1)inside=0;}
@@ -43,6 +46,7 @@ static void levels(char **a,int write){
   if(o.finished){died++;o=(Board){0};inside=0;memset(in,0,sizeof in);}
   b=clean(o);
  }
+ if(write&&getenv("TIMED"))fprintf(stderr,"%.3f,%.7f,%.7f\n",(double)(clock()-t)/CLOCKS_PER_SEC,(double)searched/n,(double)searchedDeep/n);
  if(write){fclose(f);printf("%ld,%ld,%ld,%ld\n",n,died,tet,lines);}
  for(int x=20;x&&!write;x--)printf("%d,%ld,%ld,%ld,%ld\n",-x,n,above[x],spells[x],died);
 }
@@ -57,8 +61,9 @@ static void replay(char **a){
  double up=getenv("UP")?atof(getenv("UP")):INFINITY;FILE *out=getenv("OUT")?fopen(getenv("OUT"),"w"):0;
  // NEAR=file writes, for each death, one board from each of live.c's shelves of distance: distance,rows,price
  FILE *near=getenv("NEAR")?fopen(getenv("NEAR"),"w"):0;static uint16_t trail[Trail][20];Pieces luck={(uint32_t)seed};
- char line[200],rows[80];int first,g=0;assert(searchAbove>=level||!search||getenv("SEARCHED"));
+ char line[200],rows[80];int first,g=0,from=getenv("FROM")?atoi(getenv("FROM")):0,to=getenv("TO")?atoi(getenv("TO")):1<<30;assert(searchAbove>=level||!search||getenv("SEARCHED"));
  while(fgets(line,sizeof line,f)){
+  if(g<from){g++;continue;}if(g>=to)break;
   assert(sscanf(line,"%60[^,],%d",rows,&first)==2);Board start=fromRows(rows);int died=0;long n=0;clock_t t=clock();
   for(int k=0;k<times;k++){
    LongPieces rng={mix64(mix64(seed)+(uint64_t)g*1000003+k)};FOLLOWS(rng,first);Board b=start,o;long at=0;

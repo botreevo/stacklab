@@ -47,6 +47,7 @@ int main(int argc,char**argv){
    if(TEN)printf(",\"ten\":1");
    if(LASTI)printf(",\"lasti\":1");
    if(LOOK)printf(",\"look\":%d,\"lookgap\":%g,\"lookkeep\":%d,\"lookmass\":%g,\"lookplay\":%d",LOOK,(double)(LOOKGAP),LOOKKEEP,(double)(LOOKMASS),LOOKPLAY);
+   if(LABELS)printf(",\"labels\":1");
    if(LOOKDEEPER)printf(",\"lookdeeper\":%d",LOOKDEEPER);
    puts("}");
    return 0;
@@ -98,6 +99,9 @@ int main(int argc,char**argv){
 #if TEN
  tenSetup();
 #endif
+#if LABELS
+ labelsOpen();
+#endif
 #if LOOK // after the piece tables are made, which it reads
  assert(getenv("PRUNER_NET")&&prunerLoad(getenv("PRUNER_NET")));
 #endif
@@ -108,6 +112,9 @@ int main(int argc,char**argv){
   learningRate=rateAt(r,rounds);adamStep=(r-1L)*EPOCHS*(N/MINI);
 #if NESFIRST
   payLikeNes(r<=NESFIRST);
+#endif
+#if LABELS
+  label.step=(r-1ul)*EPOCHS*(N/MINI)*label.per;
 #endif
   train();
 #if AVERAGE

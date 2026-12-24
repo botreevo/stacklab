@@ -39,6 +39,8 @@ It judges boards with `nes-value`, the network the app plays with, told 100 piec
 
 **Never send the waits below, or anything worked out from them, to a player's page.** `mix` runs backwards, so one wait gives away the match's seed, and with it every piece to come. They're for a referee that sends only the piece. To let a page work out its own next piece, use [numbers that are safe to send](#letting-the-page-work-out-its-piece). (The app team found this.)
 
+**How levels are set, by Andrew's choice (24 December):** by hand, or, if the room switches it on, lose and your luck goes up by 1, win and it goes down by the number of opponents. The setting suggested from paces that [RESULTS.md](../RESULTS.md#luck-in-place-of-a-score-handicap-in-rooms) measures isn't used, so don't build it.
+
 Each player has their own level, and so their own odds on their own board. One set of random draws a turn serves everybody, so players mostly get the same piece. Everyone at 0 gets exactly the pieces a room deals today.
 
 For turn t (the first is 0) and a player with odds p, on the referee:
@@ -88,18 +90,20 @@ A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, 
 |---|---|
 | `ten-luck.js` | the dealer, one plain script. `odds({ board, left, tetrises }, level)` gives seven odds, I O J L S Z T |
 | `ten-value.weights` | its network, the [perfect-ten player](../RESULTS.md#playing-for-a-perfect-ten). The same shape, format and 15 inputs as `nes-value.weights`, 208 KB, with n the pieces to come after the board, not kept above 0. Its output is ln(chance) + 10 |
-| `ten-examples.json` | 12 boards: the state, the level, each piece's chance, the odds. `node ten-check.js` compares them |
+| `ten-value-16.weights` | the same network in 104 KB. The number after `WTCK` is 2 instead of 1, and each of the 12 arrays is one 32-bit float, its unit, then a 16-bit signed whole number for each weight: weight = unit x number. `ten-luck.js` reads either file. On 2,075 boards from play the odds moved by 0.0005 at most, and 32 of 14,236 chances changed in the last figure shown |
+| `ten-late.weights` | a small network for the last Tetris, 4 to 9 pieces to come, 23 KB. Pass its bytes second: `makeTenLuck(value, late)`. **Use it:** `best` then makes about a third more perfect tens and the slow moment near the end is gone. Without it everything works as before |
+| `ten-examples.json` | 15 boards: the state, the level, each piece's chance, the odds and the chance to show, and the last three again under `late` with the small network. `node ten-check.js` compares them |
 
 **A level says how often a strong player makes a perfect ten**, not a number of standard deviations as above:
 
 | Level | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Power | 0 | 0.02 | 0.045 | 0.09 | 0.15 | 0.22 | 0.285 | 0.36 | 0.455 | 0.55 | 0.75 |
-| Perfect tens | 0.3% | 1.4% | 2.2% | 4.1% | 7.7% | 15% | 25% | 36% | 59% | 71% | 90% |
-| Pieces for each | 22,106 | 4,440 | 2,989 | 1,681 | 961 | 543 | 333 | 243 | 157 | 134 | 109 |
-| I pieces, % of the deal | 14 | 14 | 15 | 15 | 15 | 16 | 16 | 17 | 17 | 17 | 17 |
+| Perfect tens | 0.6% | 1.4% | 2.2% | 4.1% | 7.7% | 15% | 25% | 38% | 59% | 74% | 90% |
+| Pieces for each | 10,890 | 4,440 | 2,990 | 1,680 | 960 | 540 | 330 | 230 | 160 | 130 | 110 |
+| I pieces, % of the deal | 14 | 14 | 15 | 15 | 15 | 16 | 16 | 17 | 17 | 17 | 18 |
 
-1,000 to 2,000 games a level, 8,000 at 0, fresh ones after the powers were chosen, by [`src/tenluck.c`](../src/tenluck.c) ([table](../results/tens/drop-in-levels.csv)). The player is a network that thinks no piece ahead. Games stop as soon as ten is impossible. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
+2,000 games a level, 8,000 at 0, fresh ones after the powers were chosen, by [`src/tenluck.c`](../src/tenluck.c) ([table](../results/tens/drop-in-levels.csv)). The player is a network that thinks no piece ahead and knows the last ten pieces exactly, which `best` doesn't: at 0 `best` makes 0.40%, not 0.6%, and 0.53% with the small network. With player and dealer both on the small network, levels 1 to 10 made 1.3, 2.5, 3.0, 5.3, 14, 22, 39, 59, 71 and 88% over 1,000 fresh games each ([table](../results/tens/levels-late.csv)). That's a point or two lower at most levels, with errors of up to 1.6, so the table above still describes it. Without the small network they weren't measured, and should be lower. At 0 the third from last is dealt as the game does it: n types that work come up n times in 4, not in 7. Games stop as soon as ten is impossible, but at 0 they go on to the first bad clear, which adds about 5 pieces a game. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
 
 Between levels the power is on a straight line. Past 10 each level multiplies it by 1.25, which only a weaker player notices.
 
@@ -108,8 +112,53 @@ Between levels the power is on a straight line. Past 10 each level multiplies it
 3. **Before the last three pieces no piece counts for less than a thousandth of the best one's chance.** Without that, the smallest luck would already rule out every piece that ends the hope of ten.
 4. **The third from last is never a piece that ends the hope,** at any level above 0, if there's another.
 5. **The last two are for the game to deal,** so that they allow a finish if there is one. The figures here count on that. Asked anyway, the dealer gives only pieces that work.
-6. With four pieces to come or fewer after the landing and one Tetris to make, the chance is counted out exactly. That takes up to 0.6 seconds once a game, so run it in a worker. Other draws take about 15 ms.
-7. Once ten is impossible, and at level 0, all seven are even. `possible` is sure when it says no. It can say yes on a board that's already lost, down to four pieces to come.
+6. Near the end, with one Tetris to make, chances are counted out exactly: from three pieces to come after the landing with the small network, which takes at most about 0.15 seconds once a game, or from four without it, which takes up to 1.6. (One server core; a phone is slower.) Other draws take about 15 ms.
+7. Once ten is impossible, and at level 0, all seven are even. `possible` is sure when it says no. It can say yes on a board that's already lost, down to three pieces to come, or four without the small network.
+
+### Showing the chance to a player
+
+`chance({ board, left, tetrises })` is the number to show, 0 to 1: how often `best` goes on to a perfect ten from here at luck 0, with the last three pieces dealt by the game's own ending. Don't deal by it, and don't show `chances`, which leave the ending out.
+
+It's the network's chance times 12.25 for the ending (7 with two to come), put right by a curve in pieces to come and in the chance itself. With four to come or fewer, or where the small network answers, the curve isn't needed. There are two curves, with and without the small network, as `best` plays better with it. Each was fitted on 400,000 games played by that `best` and tested on 400,000 others. Every length of game still alive, lost causes included:
+
+**With `ten-late.weights`**
+
+| Pieces to come | `chance` shows | It happens | Happens / shown |
+|---:|---:|---:|---:|
+| 86 to 100 | 0.531% | 0.518% | 0.98 ± 0.01 |
+| 66 to 85 | 0.543% | 0.531% | 0.98 ± 0.01 |
+| 46 to 65 | 0.730% | 0.715% | 0.98 ± 0.01 |
+| 31 to 45 | 1.10% | 1.08% | 0.98 ± 0.01 |
+| 21 to 30 | 1.54% | 1.50% | 0.98 ± 0.01 |
+| 14 to 20 | 1.93% | 1.90% | 0.98 ± 0.01 |
+| 10 to 13 | 2.17% | 2.17% | 1.00 ± 0.02 |
+| 7 to 9 | 2.64% | 2.57% | 0.97 ± 0.02 |
+| 5 and 6 | 3.39% | 3.38% | 1.00 ± 0.02 |
+| 4 | 4.65% | 4.80% | 1.03 ± 0.03 |
+
+The 0.98 is about what luck in the two sets of games allows, 1.3% each way. [Every band](../results/tens/claims-late.csv). Three small ones are off: under .03% with 66 to 85 to come and .3 to 1% with 46 to 65 it shows too much, and with 4 to come and two Tetrises to make a few live boards look hopeless to it.
+
+**Without it**
+
+| Pieces to come | Network x 12.25 | `chance` shows | It happens | Happens / shown |
+|---:|---:|---:|---:|---:|
+| 86 to 100 | 0.402% | 0.390% | 0.392% | 1.00 ± 0.01 |
+| 66 to 85 | 0.415% | 0.400% | 0.402% | 1.01 ± 0.01 |
+| 46 to 65 | 0.564% | 0.538% | 0.541% | 1.01 ± 0.01 |
+| 31 to 45 | 0.866% | 0.814% | 0.819% | 1.01 ± 0.01 |
+| 21 to 30 | 1.23% | 1.13% | 1.14% | 1.01 ± 0.01 |
+| 14 to 20 | 1.57% | 1.43% | 1.43% | 1.01 ± 0.01 |
+| 10 to 13 | 1.81% | 1.60% | 1.66% | 1.03 ± 0.02 |
+| 7 to 9 | 2.01% | 1.92% | 1.91% | 0.99 ± 0.02 |
+| 5 and 6 | 1.89% | 2.49% | 2.62% | 1.05 ± 0.02 |
+
+By how big the shown chance is, one of the 49 bands is off by more than three standard errors: 31 to 45 to come and shown as .03 to .1%, where it shows 0.065% and 0.039% happens. [Every band](../results/tens/claims.csv).
+
+- **The 12.25 holds in play.** The same games really played out to the end made 0.405 ± 0.010% and 0.402 ± 0.010%, against 0.390% and 0.392% by exact chance times 12.25.
+- **From 9 to 5 pieces to come the big network is half blind.** It was taught with a table for the last ten pieces, so it never learned those boards, and often says 1 in 100,000 where the chance is 1 in 10. Without the small network `chance` is right there on average, but not board by board, so it can jump when counting starts at four to come. `best` alone loses a quarter of its tens there. With the small network it makes 0.536 ± 0.012% and 0.531 ± 0.011%, and with the whole table, 240 MB, 0.544 ± 0.012%. [Both players](../results/tens/ending-played.csv).
+- **At luck above 0 the real chance is higher**, and a weaker player's is lower.
+
+How: [`tools/tenclaims.py`](../tools/tenclaims.py) on games from [`src/tenplay.c`](../src/tenplay.c) with `KIND=1 DEPTH=4`, or `DEPTH=3` and the small network. That one is from [`tools/tenlate.py`](../tools/tenlate.py) and [`tools/tenpack.py`](../tools/tenpack.py).
 
 ## The examples
 

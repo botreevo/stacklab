@@ -14,8 +14,13 @@ static int repliesNow=3;
 // price: of the adaptive search, up to three ahead. four: that many of its best three ahead are looked at four ahead, with R replies at the first
 // three levels and up to `kept` of the pruner's odds.
 static const struct {float price,kept;int replies,four,replies4;float kept4;} settings[]={
+#if ROUND2 // what keeping more of the pruner's odds buys by itself
+ {0,.8,3},{0,.9,3},{0,.95,3},{0,.98,3},{.0001,.95,3},{.0001,.98,3},{.00003,.98,3},{.0006,.95,3},{.0006,.8,3},{.0005,.8,3},{.0004,.8,3}
+#else
  {0,.8,3},{.0001,.8,3},{.00003,.8,3},{.00001,.8,3},{.000003,.8,3},{.00003,.95,3},{.00001,.95,3},{.000003,.95,6},
- {.00001,.8,3,2,2,.8},{.00001,.8,3,4,2,.8},{.00001,.8,3,4,3,.8}};
+ {.00001,.8,3,2,2,.8},{.00001,.8,3,4,2,.8},{.00001,.8,3,4,3,.8}
+#endif
+};
 enum {Settings=sizeof settings/sizeof*settings};
 static void forget(void){memset(memo,0,sizeof memo);}
 static int same(const Board *a,const Board *b){return !memcmp(a->rows,b->rows,sizeof a->rows)&&a->linesCleared==b->linesCleared;}

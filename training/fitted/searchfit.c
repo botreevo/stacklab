@@ -10,6 +10,7 @@
 // The playouts enter that loss linearly, so their noise doesn't bias it.
 // NEAR=H fits each rival's gap to the player's choice by itself, weighted by exp(-(gap/H)^2/2), the gap being IN.bin's search's, in points, and
 // the weights averaging 1. They don't depend on the playouts, so the values aimed at stay the true ones: close calls just count for more.
+// HOLED=W counts a position W times whose board before the move has two or more holes (empty cells with a filled one above), the weights averaging 1.
 // SAVE=FILE writes the whole state there every SAVES steps (1,000), and a run that finds it goes on from it, to the same bytes. Same arguments, or the result is wrong.
 // EVERY steps it prints, on VALID, the variance of what the network's plain gaps miss of the 10-piece playouts' gaps, without the playouts' noise:
 // halves are multiplied, after the best line through the network's gap. Points squared.
@@ -34,6 +35,7 @@ static Position *load(const char *name,const char *leaves,int mark,long *n,Leaf 
  fclose(f);f=fopen(leaves,"rb");assert(f);fseek(f,0,SEEK_END);assert(ftell(f)==(long)(at0*sizeof**l));*l=mmap(0,at0*sizeof**l,PROT_READ,MAP_SHARED,fileno(f),0);assert(*l!=MAP_FAILED);fclose(f);return p; // mapped, so fits running together share it
 }
 static float leafSum(const Leaf *l,const Net *net,const Table *t){float v=0;for(int i=0;i<LEAVES;i++)if(l[i].left){Cache c;Board b=board(l[i].rows,l[i].left);v+=forward(&b,net,t,&c)/LEAVES;}return v;}
+static int holed(const Position *p){int n=0,roof=0;for(int i=0;i<20;i++){n+=__builtin_popcount(roof&~p->before[i]);roof|=p->before[i];}return n>1;}
 static double missed(const Position *p,long n,Leaf (*l)[LEAVES],const Net *net,const Table *t,double *slope){
  double g=0,y=0,gg=0,gy=0,N=0;static float *G,*A,*B;G=realloc(G,n*3*sizeof*G);A=realloc(A,n*3*sizeof*A);B=realloc(B,n*3*sizeof*B);long m=0;
  for(long i=0;i<n;i++){float v[Most];for(int j=0;j<p[i].k;j++){v[j]=1000*(p[i].own[j]+leafSum(l[p[i].at+j],net,t)-p[i].was[j]);
@@ -42,7 +44,7 @@ static double missed(const Position *p,long n,Leaf (*l)[LEAVES],const Net *net,c
 }
 int main(int argc,char **argv){
  assert(argc==9);unsigned seed=atoi(argv[1]);long steps=atol(argv[2]);initTables();initBasis();init(seed);
- float peak=getenv("RATE")?atof(getenv("RATE")):1e-4f,hold=getenv("HOLD")?atof(getenv("HOLD")):1,level=getenv("LEVEL")?atof(getenv("LEVEL")):0;int loose=getenv("FREE")&&atoi(getenv("FREE"));int per=getenv("PER")?atoi(getenv("PER")):64,mark=getenv("MARK")?atoi(getenv("MARK")):10;float gap=getenv("SQUARES")?atof(getenv("SQUARES")):1,choose=getenv("CHOICE")?atof(getenv("CHOICE")):0,heat=(getenv("HEAT")?atof(getenv("HEAT")):20)*.001f,near=(getenv("NEAR")?atof(getenv("NEAR")):0)*.001f,scale=1;long every=getenv("EVERY")?atol(getenv("EVERY")):500;
+ float peak=getenv("RATE")?atof(getenv("RATE")):1e-4f,hold=getenv("HOLD")?atof(getenv("HOLD")):1,level=getenv("LEVEL")?atof(getenv("LEVEL")):0;int loose=getenv("FREE")&&atoi(getenv("FREE"));int per=getenv("PER")?atoi(getenv("PER")):64,mark=getenv("MARK")?atoi(getenv("MARK")):10;float gap=getenv("SQUARES")?atof(getenv("SQUARES")):1,choose=getenv("CHOICE")?atof(getenv("CHOICE")):0,heat=(getenv("HEAT")?atof(getenv("HEAT")):20)*.001f,near=(getenv("NEAR")?atof(getenv("NEAR")):0)*.001f,scale=1,extra=getenv("HOLED")?atof(getenv("HOLED")):1,even=1;long every=getenv("EVERY")?atol(getenv("EVERY")):500;
  FILE *f=fopen(argv[3],"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);memset(&s.m,0,sizeof s.m);memset(&s.v,0,sizeof s.v);build(&s.net,&online);
 #if SEES
  if(getenv("NEWRATE"))seenRate=atof(getenv("NEWRATE")); // for the weights that SEES adds
@@ -50,6 +52,7 @@ int main(int argc,char **argv){
  static Net old;static Table before;old=s.net;before=online;
  long n,nv;Position *p=0,*v=0;Leaf (*L)[LEAVES],(*Lv)[LEAVES];p=load(argv[5],argv[7],mark,&n,&L);v=load(argv[6],argv[8],10,&nv,&Lv);const char *save=getenv("SAVE");FILE *from=save?fopen(save,"rb"):0;for(int w=!!from;w<2;w++)for(long i=0;i<(w?nv:n);i++)for(int j=0;j<(w?v:p)[i].k;j++)(w?v:p)[i].was[j]=leafSum((w?Lv:L)[(w?v:p)[i].at+j],&old,&before);
  if(near){double sum=0,m=0;for(long i=0;i<n;i++)for(int j=1;j<p[i].k;j++,m++){float g=(p[i].own[j]-p[i].own[0])/near;sum+=exp(-g*g/2);}scale=m/sum;printf("near gaps count %.2f times\n",scale);}
+ if(extra!=1){long h=0;for(long i=0;i<n;i++)h+=holed(p+i);even=n/(n+(extra-1)*h);printf("%ld positions with two holes count %.2f times, the others %.2f\n",h,extra*even,even);}
  double line,e=missed(v,nv,Lv,&s.net,&online,&line);
  printf("%ld positions, %ld to check\nstep 0 missed %.0f slope %.3f\n",n,nv,e,line);fflush(stdout);
  Pieces g={seed*7919u+18};long k=0;double fitted=0,held=0;long shown=0,done=0;
@@ -59,14 +62,14 @@ int main(int argc,char **argv){
   static Net grad;static Table dt;memset(&grad,0,sizeof grad);memset(&dt,0,sizeof dt);
   for(int i=0;i<per;i++){
    if(k==n)k=0;long m=k+(long)(uniform(&g)*(n-k));Position q=p[m];float shift=0;p[m]=p[k];p[k++]=q;
-   static Cache c[Most][LEAVES];static Board b[Most][LEAVES];float e[Most],u[Most],soft[Most],mean=0,rise=0,worth=0;
+   static Cache c[Most][LEAVES];static Board b[Most][LEAVES];float e[Most],u[Most],soft[Most],mean=0,rise=0,worth=0,counts=extra==1?1:even*(holed(&q)?extra:1);
    for(int j=0;j<q.k;j++){Leaf *l=L[q.at+j];float now=0;for(int i=0;i<LEAVES;i++)if(l[i].left){b[j][i]=board(l[i].rows,l[i].left);now+=forward(b[j]+i,&s.net,&online,c[j]+i)/LEAVES;}
     now-=q.was[j];shift+=now/q.k;u[j]=q.own[j]+now;e[j]=u[j]-q.y[j];mean+=e[j]/q.k;}
    {float top=u[0],z=0;for(int j=1;j<q.k;j++)top=fmaxf(top,u[j]);for(int j=0;j<q.k;j++)z+=soft[j]=expf((u[j]-top)/heat);for(int j=0;j<q.k;j++)worth+=(soft[j]/=z)*q.y[j];}
    rise=loose?mean:shift;if(!loose)shift=0;
    float pull[Most];for(int j=0;j<q.k;j++)pull[j]=e[j]-mean;
    if(near){pull[0]=0;for(int j=1;j<q.k;j++){float g=(q.own[j]-q.own[0])/near;pull[j]=scale*expf(-g*g/2)*(e[j]-e[0])/2;pull[0]-=pull[j];}} // for one rival and weight 1, as without NEAR
-   for(int j=0;j<q.k;j++){float d=e[j]-mean;fitted+=d*d/q.k;d=(gap*pull[j]-choose*soft[j]*(q.y[j]-worth)+level*rise)/per/LEAVES;Leaf *l=L[q.at+j];for(int i=0;i<LEAVES;i++)if(l[i].left)back(c[j]+i,d,probability(&s.net,c[j]+i),&grad,&dt,b[j]+i);}
+   for(int j=0;j<q.k;j++){float d=e[j]-mean;fitted+=d*d/q.k;d=(gap*pull[j]-choose*soft[j]*(q.y[j]-worth)+level*rise)*counts/per/LEAVES;Leaf *l=L[q.at+j];for(int i=0;i<LEAVES;i++)if(l[i].left)back(c[j]+i,d,probability(&s.net,c[j]+i),&grad,&dt,b[j]+i);}
    if(hold>0){ // other landings, of a random piece on the board before: keep what the network said
     Board z=board(q.before,q.left+1),a[MAXC];int count=choices(&z,(int)(uniform(&g)*7),a);
     for(int j=0;j<Held&&count;j++){Board *x=a+(int)(uniform(&g)*count);if(x->finished)continue;x->horizon=q.left;Cache o,w;float d=forward(x,&s.net,&online,&w)-forward(x,&old,&before,&o)-shift;held+=d*d/Held;back(&w,hold*d/per/Held,probability(&s.net,&w),&grad,&dt,x);}

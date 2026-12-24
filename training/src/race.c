@@ -234,6 +234,9 @@ static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *ord
 #if GENERATOR || defined LINES
 #error "MEMO is only for Zen networks and whole races"
 #endif
+#if MORE_ON_HOLES
+static int moreHere;
+#endif
 static struct {uint64_t key;float worth;} memo[1<<MEMO];static long asked[4],known[4];
 static uint64_t memoKey(const Board *b,int h,int deeper){
  uint64_t w[5],k=(uint64_t)b->linesCleared<<32|h<<4|deeper;memcpy(w,b->rows,40);
@@ -242,6 +245,9 @@ static uint64_t memoKey(const Board *b,int h,int deeper){
 #endif
 #if LATER // the same for every board of a move, and less at the next
  {uint32_t worth;memcpy(&worth,&laterWorth,4);k^=(uint64_t)worth*0x9e3779b97f4a7c15ull;}
+#endif
+#if MORE_ON_HOLES
+ k|=(uint64_t)moreHere<<63;
 #endif
  for(int i=0;i<5;i++)k=mix64((k^w[i])*0x9e3779b97f4a7c15ull+i+1);
  return k|1;
@@ -293,6 +299,11 @@ static float aheadAfresh(Board b,int h,int deeper){
  }
  return PASSED*sum/7;
 }
+// MORE_ON_HOLES=1, with ADAPTIVE and PRUNER: a board with at least HOLES_FROM holes under its stack is searched at HOLES_PRICE, keeping replies up to
+// HOLES_KEEP of the pruner's odds, and any other as PRICE and PRUNE say (environment). The two never share remembered values.
+#ifndef MORE_ON_HOLES
+#define MORE_ON_HOLES 0
+#endif
 // ADAPTIVE=1 spends time where it is worth most instead of using a fixed SEARCH and depth: see adaptive.h.
 #if ADAPTIVE
 #include "adaptive.h"
@@ -300,6 +311,12 @@ static float aheadAfresh(Board b,int h,int deeper){
 static Board decide(Board b,int piece,int h){
 #if GENERATOR || PRUNER || WITHGEN
  showGame(&b,h); // h is the plan, which can be shorter than the race, and the search counts lines from it: tests/planned.c
+#endif
+#if MORE_ON_HOLES
+ static float usualPrice,usualMass,holesPrice,holesMass;static int from;
+ if(!from){usualPrice=price;usualMass=massReplies;holesPrice=atof(getenv("HOLES_PRICE"));holesMass=atof(getenv("HOLES_KEEP"));from=atoi(getenv("HOLES_FROM"));assert(from>0&&holesPrice>0&&holesMass>0);}
+ int holes=0;for(int j=0;j<10;j++)holes+=bitLength(b.cols[j])-__builtin_popcount(b.cols[j]);
+ moreHere=holes>=from;price=moreHere?holesPrice:usualPrice;massReplies=moreHere?holesMass:usualMass;
 #endif
 #if ADAPTIVE
  return adaptive(b,piece,h);

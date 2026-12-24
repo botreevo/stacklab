@@ -1736,6 +1736,18 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 **The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. 
 **The long finish (24 December, 02:40 UTC): 5.63M (4.68–6.76M), so the recipe repeats.** Seed 47 gives 5.70M and 48 gives 5.56M, at a 39.9% rate. The main well was column 10 at the quarter mark (98%) and at the end (80%). [Results](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
 
+### Twice as long: 100,000 updates (fixed 24 December, 02:50 UTC, before this run started)
+
+From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling again still pay?
+
+- **Why not a larger network first:** the [287,170-weight dial](RESULTS.md#a-dial-at-287170-weights) made 1.19 and 0.95 times what this size did at equal updates, for more than twice the time a move. This size with [more boards searched](RESULTS.md#more-search-for-the-115670-weight-dial) already gets about twice the lives for less time than that.
+- **The run:** seed 61 from the same saved state at 4,000 updates, nothing changed but the length: `ALL=100000`, the learning rate falling over the last 25,000. One start.
+- **Judging:** against seed 61 at 50,000 updates, both at a 40% rate with the usual search, on replay seeds 49 to 56, 2M pieces each. Neither has been scored on those. 47 and 48 aren't used. Eight seeds each should put about 6 or 7% on the ratio, so 1.2 times would show.
+- **Longer training pays** if the ratio is at least 1.2 and its 95% interval is above 1. **It has mostly levelled off** if the ratio is under 1.1. Anything else is a small or unsettled gain, and is reported as that.
+- **No early stop on strength.** It stops only if the price can't hold the rate. The main well is reported at the end, whatever it is.
+- **Reported together:** Tetrises a life, Tetris rate, percent of max on 1M pieces, core-hours. The time a move doesn't change.
+- **Time:** training ends about 09:10 UTC, scores about 11:30.
+
 ## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:20 UTC, before any of these starts)
 
 At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-at-full-length) loses little and is quicker. Does that carry over to endless play, with [the one-stage recipe](#an-independent-start-at-a-40-tetris-rate-fixed-23-december-1429-utc-before-any-of-these-starts)? Requested by the coordinator.

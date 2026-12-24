@@ -5824,9 +5824,10 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 
 ### What teaching adds at each size
 
-**32,809 weights: teaching adds 0.232 ± 0.016 Tetrises at 40 µs a move and 0.102 ± 0.013 at 1 ms.** The same lesson as [`own` above](#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions): the record network's two-ahead search, on 974,060 positions of each network's own. Two starts, 4,096 races a player and setting on development blocks 0–15, by a [plan fixed beforehand](PLAN.md#what-teaching-adds-at-each-size-fixed-24-december-0550-utc-before-any-of-its-labels-fits-or-races). 1,001 weights follow.
-
+**32,809 weights: teaching adds 0.232 ± 0.016 Tetrises at 40 µs a move and 0.102 ± 0.013 at 1 ms.** The same lesson as [`own` above](#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions): the record network's two-ahead search, on 974,060 positions of each network's own. Two starts, 4,096 races a player and setting on development blocks 0–15, by a [plan fixed beforehand](PLAN.md#what-teaching-adds-at-each-size-fixed-24-december-0550-utc-before-any-of-its-labels-fits-or-races). 
 **4,245 weights: it adds 0.250 ± 0.021 at 40 µs and 0.328 ± 0.014 at 1 ms.** [Its table](#4245-weights) is below the first.
+
+**1,001 weights: 0.245 ± 0.030 at 40 µs and 0.418 ± 0.019 at 1 ms on average, but the two starts disagree.** One gained 0.58 and 0.65, the other nothing at 40 µs and 0.19 at 1 ms. [Its table](#1001-weights) comes last.
 
 | Tetrises, luck out | 40 µs | Gain | Gain, plain | 1 ms | Gain | Gain, plain |
 |---|---:|---:|---:|---:|---:|---:|
@@ -5865,6 +5866,23 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 - **Self-play behind each start:** 52,800 updates.
 
 [Every race](results/size-step/4245-races.csv.gz), [the figures](results/size-step/4245.txt), the taught networks of [1103189712](results/size-step/4245-1103189712.bin) and [3626284108](results/size-step/4245-3626284108.bin).
+
+#### 1,001 weights
+
+| Tetrises, luck out | 40 µs | Gain | Gain, plain | 1 ms | Gain | Gain, plain |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed 642556484, start | 18.42 ± 0.03 | | | 20.87 ± 0.02 | | |
+| taught | 18.33 ± 0.03 | −0.09 ± 0.04 | +0.04 ± 0.09 | 21.05 ± 0.02 | +0.19 ± 0.03 | +0.22 ± 0.07 |
+| Seed 1103189712, start | 18.48 ± 0.03 | | | 21.03 ± 0.02 | | |
+| taught | 19.06 ± 0.03 | +0.58 ± 0.04 | +0.79 ± 0.08 | 21.68 ± 0.02 | +0.65 ± 0.03 | +0.69 ± 0.07 |
+| **Both** | | **+0.245 ± 0.030** | +0.41 ± 0.06 | | **+0.418 ± 0.019** | +0.46 ± 0.05 |
+
+- **By the plan's test teaching helps here too,** since the average is what counts. But the errors cover the races, not the starts, and with two starts this far apart the average could easily be off by 0.3.
+- **The gentler rate says the same:** −0.01 ± 0.04 and +0.63 ± 0.04 at 40 µs.
+- **Prices** are Turbo15's as re-timed at 06:13 UTC. On my machine they take about 34 µs and 0.63 to 0.79 ms.
+- **Self-play behind each start:** 52,800 updates.
+
+[Every race](results/size-step/1001-races.csv.gz), [the figures](results/size-step/1001.txt), the taught networks of [642556484](results/size-step/1001-642556484.bin) and [1103189712](results/size-step/1001-1103189712.bin).
 
 ### The same comparison on fresh races
 

@@ -1436,6 +1436,31 @@ One seed shows that the recipe worked once. This one asks how much the next play
 - **The first run's two smaller findings, asked again:** did its own pruner and table cost something (−0.030 ± 0.012), and did the playouts help (+0.040 ± 0.012)? Each counts as repeated if it has the same sign and is over two errors. The mean of both seeds is given beside it.
 - **Expected:** 0.10 to 0.23 behind the record network.
 
+## Can the recipe's pruner step be cut, or dropped? (fixed 24 December, 06:25 UTC, before any of these pruners, tables or races)
+
+In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this step takes 77 of 200 minutes, mostly a fit on one core, and its own pruner and table cost 0.030 ± 0.012 against borrowed ones. Requested by the coordinator. All on the finished player, `models/playouts/simple-20261224.bin`. Only its search changes.
+
+**The players,** each at equal time:
+
+| Name | Pruner | Table |
+|---|---|---|
+| base | the recipe's: 300 s of labels, a 50-minute fit, which was 38,511 steps | its own |
+| fit-25 | the same labels, 19,250 steps | base's |
+| fit-10 | the same labels, 7,700 steps | base's |
+| labels-900 | 900 s of labels, 38,511 steps | base's |
+| borrowed-table | base's | Tetris-only 1's |
+| no-pruner | none: every reply is valued by the network itself, and only its best 1 or 2 are looked into further | its own, from records made the same way |
+
+- **Steps, not minutes.** The fits now run for a set number of steps on four threads, about 3.5 times as fast as on one. Base's labels are the start of the 900 s files, as the seeds are the same.
+- **1 or 2 for no-pruner** is chosen on blocks 248–255, 2,048 races each. Three would look at too few boards, and isn't tried.
+- **Races:** 340 pieces, blocks 256–287, 8,192 a side, once, luck out with taught seed 1 as the judge, ± race luck, plain beside it. This network hasn't raced there, and no note names those blocks.
+- **Equal time:** a price for each from `tools/turns.py` against the record network, within 0.02, as before. All are set before any score is seen, with no-pruner's two set before its choosing races.
+- **A shorter fit is no worse** if it's less than two errors behind base and its 95% range stays above −0.04. The shortest that passes becomes the recipe's setting.
+- **More labels help, or the table is what costs the 0.03,** if that player leads base by more than two errors. With an error of about 0.012, a real 0.03 would show about 7 times in 10, so a miss doesn't rule it out.
+- **The pruner can go** if no-pruner is less than 0.05 behind base and its 95% range stays above −0.075. That would take a network, its labels and its fit out of the recipe.
+- **Limits known now:** one network, and one fit of each kind. The playouts used base's pruner, for every player here. Whatever is chosen still has to be run whole, from a new seed.
+- **Expected:** fit-25 and fit-10 level within 0.02, labels-900 level, borrowed-table ahead by 0.01 to 0.02, no-pruner 0.05 to 0.10 behind.
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.

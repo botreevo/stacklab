@@ -11,4 +11,6 @@ Each is the second 32 units of a goals network, for `python3 tools/opinions.py m
 | early50 | 79 |
 | early90 | 204 |
 
+early90.bin is the same network as a plain goals network, for `src/strengths.c`.
+
 They were trained with `ONLYUNITS=32 units - DIR 20261226 SECONDS`, the rate falling over that time.

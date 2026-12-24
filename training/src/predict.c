@@ -43,6 +43,10 @@ static void follow(void){ // as ema(), without rebuilding the tables each time
 #undef PARAM
 }
 static void write_(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.target,sizeof s.target,1,f)==1&&fwrite(&head.target,sizeof head.target,1,f)==1);assert(!fclose(f));}
+#ifdef FORECAST // as a library, for listplay.c: -shared -fPIC -DFORECAST
+void forecastOpen(const char *name){initTables();initBasis();FILE *f=fopen(name,"rb");assert(f&&fread(&s.target,sizeof s.target,1,f)==1&&fread(&head.target,sizeof head.target,1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
+void forecast(const uint16_t *rows,int left,float setting_,int aim,float *p){Seen z={.left=left,.aim=aim,.dropped=setting_};memcpy(z.rows,rows,sizeof z.rows);say(&z,0,p);}
+#else
 int main(int argc,char **argv){
  assert(argc>=4);initTables();initBasis();
  if(!strcmp(argv[1],"say")){
@@ -81,3 +85,4 @@ int main(int argc,char **argv){
  }
  write_(argv[3]);
 }
+#endif

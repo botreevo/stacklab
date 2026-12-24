@@ -38,6 +38,7 @@ static void start(int argc,char **argv){units=Features;exactly=0;if(getenv("GOAL
 static Board landing(const Board *b,int piece,int left,int made){(void)made;toCome=left-1;return place(*b,piece);}
 static void start(int argc,char **argv){(void)argc;openPlayer(argv[3]);lapse=getenv("LAPSE")?atof(getenv("LAPSE")):0;const char *m=getenv("MISTAKE");mistake=m&&!strcmp(m,"near")?Near:m&&!strcmp(m,"lesser")?Lesser:Random;slips.state=24122026;}
 #endif
+#ifndef LOOKS_PARTS
 static void rows(const Board *b){for(int y=0;y<20;y++)printf("%03x",b->rows[y]);}
 int main(int argc,char **argv){
  assert(argc>=4);start(argc,argv);
@@ -59,3 +60,4 @@ int main(int argc,char **argv){
   for(;;){int c=0;for(int i=1;i<k;i++)if(n[i]>n[c])c=i;if(!n[c])break;printf("%d:",n[c]);rows(seen+c);putchar(' ');n[c]=0;}putchar('\n');
  }
 }
+#endif

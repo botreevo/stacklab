@@ -3989,3 +3989,11 @@ The record's network was [grown](#the-high-dial-grown-again-from-a-better-parent
 - **Not raced with search,** and leg 2 was never finished by either seed, so nothing here says what longer training would do.
 - **Useful for others:** a run started from a finished network can break in its first updates. Turbo12 found it and cured it with `RAMP=200`.
 - [Seed 3's races](results/grown-dial/gate-long-3.csv), [seed 4's](results/grown-dial/gate-long-4.csv), read by [`growngate.py`](tools/growngate.py). Networks: `tetris-s24-36-24-96-high-dial-long-{3,4}-leg-1.bin`.
+
+## What did the record dial's second leg of training buy? (fixed 24 December, 17:30 UTC, before its races; approved by the coordinator)
+
+More search, the search's own view and a longer-lived parent have each given nothing clear at 10,000 pieces. Longer training is untested. This is a cheap look before paying for it: the record network, `high-dial-3`, which has had 23,400 updates, plays 1,024 races without search on blocks 20-23 with its own rate table, paired with its own stored races from after the first 11,700 (`grown` in [gate.csv](results/grown-dial/gate.csv)). Luck out, the larger of the errors by race and by part, read once by [`growngate.py`](tools/growngate.py).
+
+- **At least 3 Tetrises, and more than two standard errors:** longer training is worth a plan, 46,800 more updates and two seeds, with whichever price draw wins in Turbo10's comparison.
+- **Less:** the present recipe is taken as used up at 10,000 pieces. Each doubling of training usually buys less than the one before.
+- **Weak point:** each leg ends with a falling learning rate, and part of any gain may be that second fall and not the length.

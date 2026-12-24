@@ -1599,6 +1599,16 @@ The playouts made the large network better once and then no more. The best 13,34
 - **Expected:** `own` +0.05 over `said`, `more` +0.05 over `own`, `deep` +0.02.
 - **Done, 04:52 UTC** ([results](RESULTS.md#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions)). `own` beats `said` by 0.0402 ± 0.0131, a narrow pass. `more` against `own`, +0.013 ± 0.012, and `deep` against `said`, −0.012 ± 0.012, don't pass. `more` has the highest mean, so its seed 2 goes to fresh races.
 
+## The best small network on fresh races (fixed 24 December, 04:57 UTC, before any of its races)
+
+[`more` seed 2](RESULTS.md#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions) is the best of six on development races. Does its lead hold on others?
+
+- **Players:** `results/small-step/more-2.bin` at price .27, the best small network until now, `results/size/xs2-tetris-4-20000.bin`, at .25, and `results/small-step/said-2.bin` at .30. Build, pruner and table as in those races.
+- **Races:** 340 pieces, blocks 32–59, 7,168 a player, the same pieces for all, once. Named by the coordinator. No plan, result or stored race shows any of the three on them, and labels come from other seeds. The only stored use is a timing of five other networks on blocks 40–41.
+- **Test:** `more-2` leads `xs2-tetris-4` by more than 2.5 standard errors, luck out by taught seed 1. **The figure found here is the one to quote.**
+- **Beside it:** `more-2` against `said-2`, the plain difference, Tetris rate, NES score, topping out, average luck and evaluations a move, and the time a move on the ordinary and the 16-bit build.
+- **Script:** [`tools/small_fresh.sh`](tools/small_fresh.sh), read by [`tools/small_fresh.py`](tools/small_fresh.py) once all are in.
+
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 
 The best 340 player, but at each close call it plays its best landings out while it plays, and takes the one that does best. No network is taught anything. Requested by the coordinator. [The earlier studies](RESULTS.md#how-much-is-left-to-gain-at-340-pieces) of an older player changed one move at a time and never raced such a player.

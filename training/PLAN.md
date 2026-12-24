@@ -973,6 +973,26 @@ How often the goal is made, untrained to trained (first network), then the diffe
 
 **What follows:** full strength should be today's network itself, unchanged, with the trained one for every weaker setting. That's two files and not one network. Whether a full-length run would win the top back isn't known: these were 450 updates, averaged over all of them, where today's network was averaged over its last 3,000.
 
+**How the real run could hold the top within one network** (on paper, 02:34 UTC, nothing built or tried)
+
+| Way | Is the top exact? | Time a move | Training |
+|---|---|---|---|
+| **More updates at full strength** | No. It can only be measured afterwards | As the mix | Longer, for the same learning at weak settings |
+| **A rate that falls** | No. The runs already do this, to a thirtieth, and at a tenth of the usual rate they still lost 1.4 and 2.0 points in 450 updates | As the mix | The same |
+| **Today's network frozen, only each setting's own biases learn** (74 numbers a setting) | Yes | As the mix | A few lines changed. It may be too little to learn with |
+| **Frozen, and a third network's output added** | Yes | Half as much again as the mix: three networks look at each landing instead of two | A bigger change |
+| **Frozen, with a correction to its weights** | Yes | As the mix | A small change |
+
+**I'd take the last one.** A setting's weights are today's + g x one learned correction of the same shape, plus its own biases, also corrections. g is the opinion's share of the say: 0 at full strength, .35 at weight 8, .92 at 170.
+- **At 0 it is today's network, bit for bit,** and it's never updated there. As the opinion fades the network slides back into today's, so there's no jump at the top.
+- **A move costs what the mix costs,** about two looks a landing instead of one. The weights are added up once, when the setting is chosen, not at every move.
+- **The file** is about twice today's, 210 KB more, plus the early copy.
+- **Training:** the trainer already takes a setting's weights out before an update and puts them back after, so the correction goes in those two places. No updates are spent on full strength. The 32,000 that a run of 48,000 gives the weak settings would take about 3.7 hours at 0.41 s each, instead of 4.7 for all of it.
+
+**Is that one network?** It has one shape, one slider and one set of learned corrections, but it stores two sets of weights. With g always 1 it would be the two-file answer above. The slide between them is what's new.
+
+**What isn't known:** whether the gain at weak settings survives in this form. A small g moves its correction a lot for a little change in play, so weight 8 could disturb the others. The test would be the same trial and the same 12 comparisons on new deals, about ten minutes with two seeds, before any real run.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.

@@ -4,71 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
-<title>Endless Tetris, played live by a small network</title>
+<title>Endless: a small network stacks without end</title>
+<meta name="description" content="A small network places pieces without end, live in your browser. Set how many tricks it goes for.">
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<main class="wide">
+<main>
 <nav class="top"><a class="logo" href="../">Stack<i>Lab</i></a><a href="../">All demos</a></nav>
-<h1>Endless Tetris, played live</h1>
 <p id="problem" role="alert"></p>
 <div class="layout">
-<div class="boardcol">
-<div class="target"><div class="head"><label for="target">Target <span data-say="rate"></span></label><output id="targetOut"></output></div>
-<input id="target" type="range" step="1" disabled>
-<p class="note"><span data-say="means"></span> <span id="estimate"></span></p></div>
-<dl class="hud"><div><dt>Pieces</dt><dd id="pieces">–</dd></div><div><dt data-say="Many"></dt><dd id="quads">–</dd></div><div><dt data-say="Rate"></dt><dd id="rate">–</dd></div></dl>
-<div class="boardwrap"><canvas id="board" width="240" height="384" role="img" aria-label="Tetris board"></canvas><span class="pill" id="pill"></span></div>
-<div class="actions"><button id="play" class="primary" disabled>Play</button><button id="step" disabled aria-label="Play one piece">+1</button><button id="flat" disabled aria-pressed="false">Flat out</button><button id="pick" disabled aria-pressed="false">You pick</button></div>
+<div class="boardwrap"><canvas id="board" role="img" aria-label="The board"></canvas><span class="pill" id="pill"></span></div>
+<div class="side">
+<div class="intro"><h1>Endless</h1><p>A small network plays. Four lines at once is a trick, and tricks are all it wants.</p></div>
+<div class="play">
+<dl class="counts"><div><dt>Tricks</dt><dd id="quads">–</dd></div><div><dt>Trick rate</dt><dd id="rate">–</dd></div><div><dt>Pieces</dt><dd id="pieces">–</dd></div></dl>
 <div class="picker" id="picker" role="group" aria-label="Pick the next piece" hidden></div>
 <p class="note" id="change" aria-live="polite" hidden></p>
+<div class="actions"><button id="play" class="primary" disabled>Play</button><button id="flat" disabled aria-pressed="false">Flat out</button></div>
+<div class="control"><div class="head"><label for="speed">Speed</label><output id="speedOut"></output></div>
+<input id="speed" type="range" min="0" max="100" value="0"></div>
+<div class="control"><div class="head"><label for="target">Trick rate to aim for</label><output id="targetOut"></output></div>
+<input id="target" type="range" step="1" disabled>
+<p class="note" id="estimate"></p></div>
 </div>
-<div class="panels">
-<div class="panel side">
-<section class="card">
-<h2>Its view of the board</h2>
-<dl class="moves"><div><dt>Risk</dt><dd id="risk">–</dd></div><div><dt>Thinking</dt><dd id="search">–</dd></div><div><dt>Score</dt><dd id="ppp">–</dd></div></dl>
-</section>
-<section class="card">
-<h2>Its risk of dying soon</h2>
-<div class="views"><button id="recent" aria-pressed="true">Last 600 pieces</button><button id="whole" aria-pressed="false">Whole game</button></div>
-<canvas id="chart" role="img" aria-label="The network's risk estimate over time"></canvas>
-</section>
-</div>
-<div class="panel more">
-<section class="card speed">
-<div class="head"><h2><label for="speed">Speed</label></h2><output id="speedOut"></output></div>
-<input id="speed" type="range" min="-4" max="100" value="-4">
-<div class="ends"><span>NES level 29</span><span>500 pieces/s</span></div>
-<p class="note keys">Keys: space plays and pauses, → plays one piece, ↑ ↓ change speed, F goes flat out. When you pick, press a piece’s letter: I O J L S Z T.</p>
-</section>
-<section class="card dial">
-<div class="head"><h2><label for="dial">Unkind pieces</label></h2><output id="dialOut"></output></div>
-<input id="dial" type="range" min="0" value="0" step="1">
-<div class="marks" id="marks"></div>
+<div class="more">
+<details id="kinds"><summary>Unkind pieces<output id="dialOut"></output></summary>
+<input id="dial" type="range" min="0" value="0" step="1" aria-label="Unkind pieces">
 <div class="odds" id="odds" role="img" aria-label="Odds of the next piece"></div>
 <p class="note" id="dialNote"></p>
-</section>
-<section class="card">
-<h2>Your browser’s tally</h2>
+<button id="pick" disabled aria-pressed="false">Pick the pieces yourself</button>
+</details>
+<details id="risks"><summary>Risk<output id="risk">–</output></summary>
+<canvas id="chart" role="img" aria-label="The network's own estimate of its risk over time"></canvas>
+<div class="views"><button id="recent" aria-pressed="true">Last 600 pieces</button><button id="whole" aria-pressed="false">Whole game</button></div>
+<p class="note" id="search"></p>
+</details>
+<details><summary>Tally<output id="games"></output></summary>
 <table><thead><tr><th></th><th id="thisHead">This game</th><th id="allHead">All games</th></tr></thead><tbody id="rows"></tbody></table>
-<h2 class="sub">This game’s <span data-say="many"></span> by column</h2>
-<div class="odds wells" id="wells" role="img"></div>
-<p class="note" id="wellNote"></p>
 <p class="note"><span id="mixed"></span> <button class="link" id="fresh" hidden>Start a new game</button></p>
-<p class="note" id="past"></p>
-<p class="note">Your browser played these games and keeps the count itself. Nobody else sees it.</p>
-<p class="note"><button class="link" id="reset" disabled>Clear the tally and start again</button></p>
-</section>
-<section class="card about" id="notes"></section>
+<p class="note">Kept in this browser, and nobody else sees it. <button class="link" id="reset" disabled>Clear it and start again</button></p>
+</details>
+<details class="about"><summary>About</summary><div id="notes"></div></details>
 </div>
 </div>
 </div>
 </main>
-<script src="../words.js"></script>
-<script src="../blocks.js"></script>
+<script src="../paper.js"></script>
+<script src="aim.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

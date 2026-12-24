@@ -7,7 +7,7 @@ const Luck=(()=>{
  // files are fetched from, so that an old copy of one is never used with a new copy of another. A new model needs a new one, and new FIRST.
  const VERSION='4eb08e9e';
  // Which files these are, for their address: it goes up when they change though the odds don't.
- const FILES=VERSION+'-6';
+ const FILES=VERSION+'-7';
  // The network only knows this deal.
  const fits=s=>s.pieces===100&&s.last&&!s.longs&&!s.evens;
  // The odds of the first piece at each setting, so that a game can start before the network is here. In the order I O J L S Z T.
@@ -23,7 +23,7 @@ const Luck=(()=>{
  // From the model and its weights to odds(state,luck). state is as Rules.stateOf gives it. The first odds are checked, for a damaged
  // file. Whether this device agrees with the others to the last digit is another matter, which only links depend on: see check in luck-worker.js.
  function open(make,bytes){
-  const model=make(bytes),odds=({board,left,tricks},luck)=>model.odds({board,left,tetrises:tricks},luck),empty={board:new Uint8Array(200),left:100,tricks:0};
+  const model=make(bytes),odds=({board,left,tricks},luck)=>model.odds({board,left,tricks},luck),empty={board:new Uint8Array(200),left:100,tricks:0};
   for(const luck of[-2,1])if(odds(empty,luck).some((o,p)=>!(Math.abs(o-FIRST[luck][p])<1e-9)))throw Error('these are not the odds they should be');
   return odds}
  return{VERSION,FILES,FIRST,fits,open}})();

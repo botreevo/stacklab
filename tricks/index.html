@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
 <title>Tricks: 100 pieces, 10 tricks at most</title>
+<meta name="description" content="A game to play in your browser. Clearing four lines at once is a trick, and 100 pieces allow ten.">
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="page.css">
@@ -14,10 +15,10 @@
 <nav class="top"><a class="logo" href="../">Stack<i>Lab</i></a><a href="../">All demos</a></nav>
 <div class="play">
 <p class="odds" id="odds" hidden></p>
-<dl class="hud"><div class="now"><dt>Piece</dt><dd><canvas id="piece" width="64" height="32"></canvas></dd></div><div><dt>Tricks</dt><dd><span id="tricks"></span><small id="most"></small></dd></div><div><dt>Left</dt><dd id="left"></dd></div><div><dt>Long</dt><dd id="longs"></dd></div></dl>
+<dl class="hud"><div class="now"><dt>Piece</dt><dd><canvas id="piece" width="128" height="64"></canvas></dd></div><div><dt>Tricks</dt><dd><span id="tricks"></span><small id="most"></small></dd></div><div><dt>Left</dt><dd id="left"></dd></div><div><dt>Long</dt><dd id="longs"></dd></div></dl>
 <div class="track" id="track"><i id="gone"></i><b id="wand"></b></div>
 <div class="forecast off" id="forecast" role="img" aria-label="Forecast" hidden><div class="chances" id="chances"></div><dl id="goals"></dl></div>
-<div class="boardwrap" id="wrap"><canvas id="board" width="240" height="384" role="img" aria-label="The board"></canvas>
+<div class="boardwrap" id="wrap"><canvas id="board" role="img" aria-label="The board"></canvas>
 <p class="opening" aria-hidden="true">Clear four lines at once: that’s a trick, and nothing else scores.</p>
 <svg id="ghosts" class="aim ghosts" viewBox="0 0 240 384" aria-hidden="true"></svg>
 <svg id="aim" class="aim"><line id="aimLine"/><circle id="aimDot" r="5"/></svg>
@@ -43,7 +44,7 @@
 </div>
 </main>
 <div class="myth" id="myth" hidden><canvas id="rain"></canvas><div><b>Myth</b><span id="mythText"></span><button id="mythOn" class="primary">Go on</button></div></div>
-<script src="../blocks.js"></script>
+<script src="../paper.js"></script>
 <script src="forecast.js"></script>
 <script src="luck.js"></script>
 <script src="rules.js"></script>

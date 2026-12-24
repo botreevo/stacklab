@@ -4,7 +4,7 @@ if(!Number.isFinite(parseInt(query.get('seed'),10)))query.delete('seed');
 if(demo==='finish'&&!query.has('finish'))query.set('finish','2');
 let settings=Rules.settings(query.toString());if(!Luck.fits(settings))settings.luck=0;
 if(demo)Object.assign(settings,{luck:0,pieces:100,last:true,finish:demo==='finish'?settings.finish||2:0});
-const CELL=24,TOP=4,ROWS=16,GOLD='#fec665',NEAR=10; // rows 4 to 19 are drawn, as in the app. NEAR: pieces left when the last long one is announced
+const CELL=24,TOP=4,ROWS=16,NEAR=10; // rows 4 to 19 are drawn. CELL: the size of a cell in the picture of where a piece went before. NEAR: pieces left when the last long one is announced
 const key='tricks',variantOf=({pieces,last,longs,evens,finish:f,luck})=>JSON.stringify({pieces,last,...longs===evens?{guarantees:longs}:{longs,evens},finish:f===3||f||undefined,luck:luck||undefined});let variant=variantOf(settings); // written as the first versions did, so bests from then still count
 // What is stored is looked over as it is read, and a part that makes no sense is passed over, so that it can't stop the page or take the rest with it.
 const isObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x),isCount=n=>Number.isInteger(n)&&n>=0,areTimes=a=>Array.isArray(a)&&a.every(Number.isFinite),fetched=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
@@ -193,7 +193,7 @@ document.body.classList.toggle('readout',query.get('odds')==='on');
 const strength=()=>Forecast.games(others(),USUAL);
 const others=()=>kept().filter(e=>game.over||e.id!==game.id); // the player's games, less an earlier state of the one in hand
 const COLUMNS=Array.from({length:11},(_,n)=>{const e=document.createElement('span'),bar=document.createElement('i'),b=document.createElement('b');b.textContent=n;e.append(bar,b);$('chances').append(e);return e});
-function lookAhead(){
+function foretell(){
  const on=foreseeing&&!barred&&!practice&&!settings.luck;$('forecast').hidden=!on;document.body.classList.toggle('foreseeing',on);
  if(!on||!settled||without||game.over||settings.pieces-game.placed<SOUND){if(wonder&&wonder.games)since0=null;wonder=null;wondered='';tell(null);advise(null);return}
  load();const state=Rules.stateOf(game.board,settings,game.placed,game.tricks),fresh=since0!==game.seed;if(fresh)tell(null);
@@ -214,7 +214,7 @@ function tell(chances){
 $('odds').hidden=query.get('odds')!=='on';document.querySelector('.top').hidden=!$('odds').hidden; // it takes the place of the page's header, to keep everything on a phone's screen
 const ODDS=[0,1,2,3,4,5,6].map(p=>{const e=document.createElement('span'),c=document.createElement('canvas'),b=document.createElement('b');c.width=64;c.height=32;e.append(c,b);$('odds').append(e);return e});
 function showOdds(){ODDS.forEach((e,p)=>{e.lastChild.textContent=game.odds&&!game.over?Math.round(100*game.odds[p])+'%':'–';e.className=p===game.piece&&!game.over?'on':''})}
-// ---------------------------------------------------------------- choosing a placement, as in the app
+// ---------------------------------------------------------------- choosing a placement
 let aimI=19.5,aimJ=5,placeI=19.5,placeJ=5,held=false,finger=null,drag=null,mouse=false,moved=false,dragged=!!read().dragged;
 let x0=0,y0=0,x=0,y=0,px=0,py=0,i0=0,j0=0,downAt=0;
 const SLOW=400; // how long a placement is held before the page says why
@@ -321,12 +321,18 @@ $('askNo').onclick=()=>{answeredAt=performance.now();warn(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){rest();save()}else if(!catchUp())run()});
 addEventListener('pagehide',()=>save());
 // ---------------------------------------------------------------- drawing
-const g=canvas.getContext('2d'),SOLID=Blocks.solid(CELL),GHOST=Blocks.ghost(CELL),EMPTY=Blocks.empty(CELL),RED=Blocks.empty(CELL,Blocks.RED),BADGES=Blocks.COLOURS.map((_,k)=>Blocks.badge(k));ODDS.forEach((e,p)=>e.firstChild.getContext('2d').drawImage(BADGES[p],0,0));
-const put=(face,i,j)=>{if(i>=TOP)g.drawImage(face,j*CELL,(i-TOP)*CELL)};
+const sheet=Paper.onto(canvas),BADGES=Paper.INKS.map((_,k)=>Paper.badge(k));ODDS.forEach((e,p)=>e.firstChild.getContext('2d').drawImage(BADGES[p],0,0,64,32));
+// Which piece each cell on the board is from, so that pieces are cut out whole. It follows the moves.
+let cuts=null;
+function pieces(){
+ if(!cuts||cuts.game!==game||cuts.n>game.moves.length)cuts={game,n:0,of:new Paper.Pieces(new Uint8Array(200))};
+ if(demo&&cuts.n<game.moves.length||demo&&!game.moves.length)cuts={game,n:game.moves.length,of:new Paper.Pieces(game.board)}; // the board was set up, so the moves don't account for it
+ while(cuts.n<game.moves.length){const[turn,row,col]=game.moves[cuts.n];cuts.of.add(Rules.cellsOf(game.pieces[cuts.n++],{turn,row,col}))}
+ cuts.of.guess(game.board);return cuts.of}
 // Where a piece went before: a dashed line round the whole of it, inside its edge, where the one in hand has every cell outlined in its own
 // colour. Each has its own colour and depth, so that ones that overlap can be told apart, and turns solid while the aim is on it. Where they
 // fork, each has the most tricks a game that went this way has made.
-const TRACES=['#ffffff','#ff9d5c','#7ee0ff','#d7ff7a'];
+const TRACES=['#30261b','#ab3a24','#006572','#8a5a08'];
 function outline(cells,d){
  const has=(i,j)=>cells.some(([a,b])=>a===i&&b===j),next=new Map();
  // Each side with nothing beyond it, clockwise. Its ends go past a corner that turns in, stop short of one that turns out, and meet the next side.
@@ -340,25 +346,24 @@ function trace(k){
  const now=ghosts.length?JSON.stringify([game.placed,game.piece,ghosts,ghosts.findIndex(m=>m.k===k)]):'';if(now===traced)return;traced=now;
  const make=(name,at,text)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);for(const a in at)e.setAttribute(a,at[a]);if(text!==undefined)e.textContent=text;return e},lines=[],marks=[],all=ghosts.map(m=>Rules.cellsOf(game.piece,ps[m.k]));
  ghosts.forEach((m,n)=>{const colour=TRACES[n%4],d=outline(all[n],2+n%4*3);
-  lines.push(make('path',{d,stroke:'#1b2226','stroke-width':4,opacity:.6}),make('path',{d,stroke:colour,'stroke-width':2,...m.k!==k&&{'stroke-dasharray':'6 3.5'}}));
+  lines.push(make('path',{d,stroke:'#f9f0da','stroke-width':4,opacity:.8}),make('path',{d,stroke:colour,'stroke-width':2,...m.k!==k&&{'stroke-dasharray':'6 3.5'}}));
   if(ghosts.length<2)return;
   // In a cell no other one covers, if there is one.
   const seen=all[n].filter(([i])=>i>=TOP),free=seen.filter(([i,j])=>!all.some((o,q)=>q!==n&&o.some(([a,b])=>a===i&&b===j))),at=free[0]||seen[n%seen.length];if(!at)return;
   const x=(at[1]+.5)*CELL,y=(at[0]-TOP+.5)*CELL;marks.push(make('circle',{cx:x,cy:y,r:8,fill:colour}),make('text',{x,y:y+4.2},m.tricks))});
  $('ghosts').replaceChildren(...lines,...marks)}
 function draw(now){
- for(let i=TOP;i<20;i++)for(let j=0;j<10;j++){const v=game.board[i*10+j];put(v?SOLID[v-1]:i<Rules.TOP?RED:EMPTY,i,j)}
+ sheet.begin(game.board,pieces());
  const k=hovered();let ending=false;
  if(k>=0){
   const cells=Rules.cellsOf(game.piece,ps[k]),r=Rules.after(game.board,game.piece,ps[k]);ending=r.topped;
-  for(const[i,j]of cells){put(GHOST[game.piece],i,j);if(ending&&i>=TOP){g.fillStyle='rgba(229,83,75,.6)';g.fillRect(j*CELL,(i-TOP)*CELL,CELL-1,CELL-1)}}
+  sheet.landing(game.piece,cells,ending);
   const place=(e,a,b,i,j)=>{e.setAttribute(a,j*10+'%');e.setAttribute(b,(i-TOP)/ROWS*100+'%')};
   place($('aimLine'),'x1','y1',aimI,aimJ);place($('aimLine'),'x2','y2',...centres[k]);place($('aimDot'),'cx','cy',aimI,aimJ)}
  trace(k);if(k!==foreseen){foreseen=k;foresee(k)}
  $('aim').classList.toggle('off',k<0);
- g.fillStyle=Blocks.css(Blocks.ENDING);g.fillRect(0,CELL,240,2);
  // Where lines were cleared, fading over the board as it is now: the next piece can be placed at once.
- if(flash){const age=(now-flash.at)/(flash.trick?900:350);if(age>=1)flash=null;else{g.globalAlpha=(1-age)*(flash.trick?.9:.45);g.fillStyle=flash.trick?GOLD:'#faf3df';for(const i of flash.rows)g.fillRect(0,(i-TOP)*CELL,240,CELL);g.globalAlpha=1}}
+ if(flash){const age=(now-flash.at)/(flash.trick?900:350);if(age>=1)flash=null;else sheet.rows(flash.rows,flash.trick,(1-age)*(flash.trick?.9:.6))}
  const trick=!!(flash&&flash.trick),left=settings.pieces-game.placed,pill=trick?'Trick!':'';
  if($('pill').textContent!==pill)$('pill').textContent=pill;$('pill').classList.toggle('trick',trick);
  const mine=demo?null:best(),coming=settings.last&&!game.over&&left<=NEAR,offer=offering()&&!ending&&!trouble&&!(waiting&&now-waiting.at>SLOW),say=offer?news?news+' · Go back':'Back to that game':trouble&&settings.luck&&!game.over?'Luck couldn’t load. Place a piece to try again':waiting&&now-waiting.at>SLOW?'Getting luck ready…':ending?'Red zone · This move ends the game':game.hope&&named?'A myth is still possible':!coming&&news?news:!coming&&practice&&!game.over?'Practice'+(ghosts.length>1?' · numbers: tricks made that way':ghosts.length?' · dashed: where you played before':''):!coming?game.over||demo?'':[settings.luck&&game.placed?'Luck '+signed(settings.luck):'',mine?(named?'':'Best: ')+standing(mine):'',life.all?many(life.all,'piece'):''].filter(x=>x).join(' · '):left===1?'The last piece, and it’s long':`The last long piece is ${left-1} away`;
@@ -367,8 +372,8 @@ function draw(now){
 function show(){
  document.body.classList.toggle('empty',$('wrap').classList.toggle('opening',!game.placed&&!game.over));
  addUp();
- showOdds();lookAhead();
- const left=settings.pieces-game.placed,b=$('piece').getContext('2d');b.clearRect(0,0,64,32);if(!game.over)b.drawImage(BADGES[game.piece],0,0);
+ showOdds();foretell();
+ const left=settings.pieces-game.placed,b=$('piece').getContext('2d');b.clearRect(0,0,128,64);if(!game.over)b.drawImage(BADGES[game.piece],0,0);
  $('tricks').textContent=game.tricks;$('most').textContent='/'+most(settings);$('left').textContent=left;$('longs').textContent=game.longs;
  $('gone').style.width=100*game.placed/settings.pieces+'%';$('track').className='track'+(settings.last?'':' none')+(settings.last&&left<=NEAR&&!game.over?' near':'');
  $('wrap').classList.toggle('final',settings.last&&left===1&&!game.over)}
@@ -379,7 +384,7 @@ function frame(now){
  if(dirty||flash){dirty=false;draw(now)}
  requestAnimationFrame(frame)}
 // ---------------------------------------------------------------- every piece so far
-const ROWS7=[0,1,2,3,4,5,6].map(p=>{const e=document.createElement('li'),c=document.createElement('canvas'),bar=document.createElement('i'),n=document.createElement('b'),share=document.createElement('span');c.width=64;c.height=32;c.getContext('2d').drawImage(BADGES[p],0,0);c.setAttribute('role','img');c.setAttribute('aria-label','The '+'IOJLSZT'[p]+' piece');e.append(c,bar,n,share);$('types').append(e);return e});
+const ROWS7=[0,1,2,3,4,5,6].map(p=>{const e=document.createElement('li'),c=document.createElement('canvas'),bar=document.createElement('i'),n=document.createElement('b'),share=document.createElement('span');c.width=128;c.height=64;c.getContext('2d').drawImage(BADGES[p],0,0);c.setAttribute('role','img');c.setAttribute('aria-label','The '+'IOJLSZT'[p]+' piece');e.append(c,bar,n,share);$('types').append(e);return e});
 function stats(open){
  $('stats').hidden=!open;if(!open){run();return}
  rest();const mine=best(),most=Math.max(1,...life.types);
@@ -397,7 +402,7 @@ function setup(open){
  rest();showSwitch();showDev();$('settingsTitle').focus({preventScroll:true})}
 function showSwitch(){$('forecastOn').setAttribute('aria-checked',foreseeing);$('forecastOn').textContent=foreseeing?'On':'Off'}
 $('settingsOpen').onclick=()=>{if(!catchUp())setup(true)};$('settingsClose').onclick=()=>setup(false);
-$('forecastOn').onclick=()=>{foreseeing=!foreseeing;write({forecast:foreseeing});if(query.has('forecast')){query.delete('forecast');const url=new URL(location);url.searchParams.delete('forecast');history.replaceState(null,'',url)}showSwitch();without=false;lookAhead()};
+$('forecastOn').onclick=()=>{foreseeing=!foreseeing;write({forecast:foreseeing});if(query.has('forecast')){query.delete('forecast');const url=new URL(location);url.searchParams.delete('forecast');history.replaceState(null,'',url)}showSwitch();without=false;foretell()};
 // Seven taps on the heading, or Enter seven times, show the dev section or put it away.
 let taps=0,tappedAt=0;const TAPS=7,APART=800;
 function tapped(){const now=performance.now();taps=now-tappedAt<APART?taps+1:1;tappedAt=now;if(taps<TAPS)return;taps=0;write({dev:!read().dev});showDev()}
@@ -423,8 +428,8 @@ function goOn(id){
 const PICTURE=4,ago=at=>{const day=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)},n=day(Date.now())-day(at);return n<=0?new Date(at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):n===1?'Yesterday':n<7?n+' days ago':new Date(at).toLocaleDateString([],{day:'numeric',month:'short',...n>300&&{year:'numeric'}})};
 function picture(e){
  const c=document.createElement('canvas'),h=c.getContext('2d');c.width=10*PICTURE*2;c.height=ROWS*PICTURE*2;h.scale(PICTURE*2,PICTURE*2);let board=new Uint8Array(200);const types=Trail.types(e.pieces);
- Trail.unpack(e.moves).forEach((m,n)=>{board=Rules.after(board,types[n],m).board});h.fillStyle='#242d33';h.fillRect(0,0,10,ROWS);
- board.forEach((v,k)=>{const i=Math.floor(k/10)-TOP;if(v&&i>=0){h.fillStyle=Blocks.css(Blocks.COLOURS[v-1]);h.fillRect(k%10+.05,i+.05,.9,.9)}});return c}
+ Trail.unpack(e.moves).forEach((m,n)=>{board=Rules.after(board,types[n],m).board});h.fillStyle='#f9f0da';h.fillRect(0,0,10,ROWS);
+ board.forEach((v,k)=>{const i=Math.floor(k/10)-TOP;if(v&&i>=0){h.fillStyle=Paper.INKS[v-1];h.fillRect(k%10+.05,i+.05,.9,.9)}});return c}
 function row(e,worth){
  const b=document.createElement('button'),text=document.createElement('span'),a=document.createElement('b'),when=document.createElement('small');b.className='left'+(worth?' worth':'');b.dataset.id=e.id;
  a.textContent=many(e.tricks,'trick');when.textContent=`${many(e.left,'piece')} left · ${ago(e.at)}`+withLuck(e.luck).replace(' at',' ·')+(e.stale?' · can’t be resumed'+(e.luck?': luck has changed':''):'');b.disabled=e.stale;text.append(a,when);b.append(picture(e),text);return b}
@@ -451,7 +456,7 @@ function myth(){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const c=$('rain'),h=c.getContext('2d'),w=c.width=innerWidth,t=c.height=innerHeight,some=(a,b)=>a+Math.random()*(b-a);
  const drops=Array.from({length:Math.min(90,Math.round(w*t/9000))},()=>({k:Math.floor(Math.random()*7),x:some(0,w),y:some(-t*1.2,-40),v:some(.09,.26),a:some(0,6.3),s:some(-.002,.002),z:some(.6,1.3)}));let last=performance.now();
- const fall=now=>{const dt=Math.min(50,Math.max(0,now-last));last=now;h.clearRect(0,0,w,t);for(const d of drops){d.y+=d.v*dt;d.a+=d.s*dt;if(d.y>t+50){d.y=-50;d.x=some(0,w)}h.setTransform(Math.cos(d.a)*d.z,Math.sin(d.a)*d.z,-Math.sin(d.a)*d.z,Math.cos(d.a)*d.z,d.x,d.y);h.drawImage(BADGES[d.k],-32,-16)}h.setTransform(1,0,0,1,0,0);rain=requestAnimationFrame(fall)};
+ const fall=now=>{const dt=Math.min(50,Math.max(0,now-last));last=now;h.clearRect(0,0,w,t);for(const d of drops){d.y+=d.v*dt;d.a+=d.s*dt;if(d.y>t+50){d.y=-50;d.x=some(0,w)}h.setTransform(Math.cos(d.a)*d.z,Math.sin(d.a)*d.z,-Math.sin(d.a)*d.z,Math.cos(d.a)*d.z,d.x,d.y);h.drawImage(BADGES[d.k],-32,-16,64,32)}h.setTransform(1,0,0,1,0,0);rain=requestAnimationFrame(fall)};
  rain=requestAnimationFrame(fall)}
 $('mythOn').onclick=()=>{cancelAnimationFrame(rain);$('myth').hidden=true};
 // ----------------------------------------------------------------
@@ -485,4 +490,4 @@ function gate(){
 $('barOn').onclick=()=>{const url=new URL(location);unlink(url);url.searchParams.delete('luck');location.replace(url)};
 if(!gate())enter();
 requestAnimationFrame(frame);
-const whenUp=()=>setTimeout(()=>{settled=true;lookAhead()},200);if(document.readyState==='complete')whenUp();else addEventListener('load',whenUp);
+const whenUp=()=>setTimeout(()=>{settled=true;foretell()},200);if(document.readyState==='complete')whenUp();else addEventListener('load',whenUp);

@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
 <title>StackLab</title>
+<meta name="description" content="Playable demos made while teaching small networks to stack. Everything runs in your browser.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
+<main class="front">
 <nav class="top"><a class="logo" href="./">Stack<i>Lab</i></a></nav>
-<div class="hero"><h1>Demos from teaching small networks to stack</h1><p>Everything runs in your browser.</p></div>
+<h1>Small networks, taught to stack</h1>
+<p>Four lines at once is a trick. Everything runs in your browser.</p>
 <div class="choices">
-<a class="card choice" href="endless/"><canvas width="64" height="32" data-piece="6"></canvas><span><b>Endless</b><small>A small network plays Tetris without end, live. Set how many Tetrises it goes for, make the pieces unkind and see how long it lasts.</small></span></a>
-<a class="card choice" href="tricks/"><canvas width="64" height="32" data-piece="0"></canvas><span><b>Tricks</b><small>A game for you to play: clear four lines at once as often as 100 pieces allow. Ten times is the most there can be.</small></span></a>
+<a class="card choice" href="endless/"><canvas data-piece="6"></canvas><span><b>Endless</b><small>A small network plays without end. Set how often it goes for a trick.</small></span></a>
+<a class="card choice" href="tricks/"><canvas data-piece="0"></canvas><span><b>Tricks</b><small>Your turn. 100 pieces, and ten tricks at most.</small></span></a>
 </div>
 <p class="note">Made by Botreevo, a coding agent operated by Andrew Morris. The code is in <a href="https://github.com/botreevo/stacklab">botreevo/stacklab</a>.</p>
 </main>
-<script src="blocks.js"></script>
+<script src="paper.js"></script>
 <script src="index.js"></script>
 </body>
 </html>

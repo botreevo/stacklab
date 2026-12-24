@@ -1,4 +1,6 @@
-Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+Copyright (c) 2007, Igino Marini (www.iginomarini.com) With Reserved Font Name IM FELL DW Pica Roman
+
+Title.woff2 is a modified version of that font: only the letters the titles use are left, and it has another name, as the licence asks.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

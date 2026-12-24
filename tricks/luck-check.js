@@ -10,7 +10,7 @@
       const board = new Array(200).fill(0), well = next(11), holes = next(4); let height = next(12);
       for (let x = 0; x < 10; x++) { height = Math.min(14, Math.max(0, height + next(5) - 2)); if (x !== well) for (let y = 0; y < height; y++) if (next(20) >= holes) board[(19 - y) * 10 + x] = 1; }
       for (let y = 0; y < 20; y++) { let full = true; for (let x = 0; x < 10; x++) full = full && board[y * 10 + x]; if (full) board[y * 10 + next(10)] = 0; }
-      const z = (next(8) - 4) / 2, odds = luck.odds({ board, left: 4 + next(97), tetrises: next(8) }, z < 0 ? z : z + 0.5);
+      const z = (next(8) - 4) / 2, odds = luck.odds({ board, left: 4 + next(97), tricks: next(8) }, z < 0 ? z : z + 0.5);
       for (const v of odds) { view.setFloat64(0, v, true); for (let b = 0; b < 8; b++) hash = Math.imul(hash ^ view.getUint8(b), 0x01000193) >>> 0; }
     }
     return hash.toString(16).padStart(8, '0');

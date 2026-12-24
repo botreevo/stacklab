@@ -1,5 +1,5 @@
 'use strict';
-// How the app turns a pointer into a placement (voltrevo/turbostack: spreadOut in web/game.wac, web/aim.wac and web/drag.wac).
+// How a pointer is turned into a placement.
 // Points are row then column, in cells.
 const Aim=(()=>{
  const centre=cells=>[cells.reduce((s,c)=>s+c[0]+.5,0)/4,cells.reduce((s,c)=>s+c[1]+.5,0)/4];

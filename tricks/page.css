@@ -1,25 +1,25 @@
 .play{display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.hud{max-width:400px;min-height:58px}
-.hud dt{letter-spacing:0}
+.hud{width:100%;max-width:400px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:4px}
 .hud dd{font-size:27px;min-height:32px;line-height:32px}
 .hud dd small{font-size:17px;line-height:0;color:var(--muted)}
 .now{width:64px}
-.track{position:relative;width:min(100%,400px);height:8px;border-radius:4px;background:var(--shade);margin:3px 0 4px}
+#piece{width:64px;height:32px}
+.track{position:relative;width:min(100%,400px);height:8px;border-radius:4px;background:var(--rule);margin:3px 0 4px}
 .track i{display:block;height:100%;width:0;border-radius:4px;background:var(--great)}
-.track b{position:absolute;right:0;top:-3px;width:34px;height:14px;border-radius:3px;border:1px solid #242d33;background:repeating-linear-gradient(90deg,#f6e7bc 0 7px,#8d8570 7px 8px)}
+.track b{position:absolute;right:0;top:-3px;width:34px;height:14px;border-radius:3px;background:#182732}
 .track.none b{display:none}
-.track.near b{background:repeating-linear-gradient(90deg,#fec665 0 7px,#8a5a10 7px 8px);animation:beat 1s ease-in-out infinite}
+.track.near b{background:var(--gold);animation:beat 1s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.25)}}
 #board{height:min(max(240px,100svh - var(--round,258px)),160vw - 72px,640px);width:auto;aspect-ratio:10/16;touch-action:none;cursor:crosshair}
 .boardwrap{transition:box-shadow .3s}
-.boardwrap.final{box-shadow:0 0 0 5px #fec665,0 0 0 7px var(--rim),0 0 34px 6px #f1ac39}
+.boardwrap.final{box-shadow:0 0 0 4px var(--gold),0 0 26px 4px #d69c1b99}
 .aim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.aim line{stroke:rgba(232,236,241,.45);stroke-width:1.5;stroke-dasharray:3 3}
-#aimDot{fill:#e8ecf1;stroke:rgba(20,22,28,.7);stroke-width:1.5}
+.aim line{stroke:#30261b99;stroke-width:1.5;stroke-dasharray:3 3}
+#aimDot{fill:var(--text);stroke:var(--board);stroke-width:2}
 .aim.off{display:none}
-.pill.trick{background:#fec665;color:#242d33;font:italic 700 26px/1 RallyDisplay,sans-serif;text-transform:uppercase;top:14%;animation:pop .25s ease-out}
+.pill.trick{background:var(--gold);color:var(--text);font-size:20px;font-weight:700;padding:8px 18px;top:14%;animation:pop .25s ease-out}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.5)}}
-.hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;background:rgba(20,22,28,.78);color:#e8ecf1;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;background:var(--text);color:var(--card);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}
 [hidden]{display:none!important}
 @media (pointer:fine){.hint{display:none}}
 .saybox{min-height:22px;display:flex;justify-content:center}
@@ -28,18 +28,18 @@
 .say:enabled{cursor:pointer}
 .say{min-height:22px;font-weight:600;text-align:center}
 .say.warn{color:var(--awful)}
-.say.hope{background:#242d33;color:#fec665;border-radius:999px;padding:1px 14px;box-shadow:0 0 0 1px #f1ac39,0 0 14px #f1ac39;animation:glow 1.6s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 0 1px #f1ac39,0 0 4px #f1ac39}}
+.say.hope{background:var(--gold);color:var(--text);border-radius:999px;padding:1px 14px;box-shadow:0 0 12px var(--gold);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 3px var(--gold)}}
 .say.quiet{color:var(--muted);font-weight:400;font-size:.88rem}
 .say.near{color:var(--accent)}
 .rules{max-width:400px;margin-top:8px;text-align:center;-webkit-user-select:text;user-select:text}
 .end{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,300px);display:grid;gap:8px;text-align:center;padding:14px}
-.end h1{font-size:36px}
+.end h1{font:700 32px/1.1 Text,sans-serif;letter-spacing:-.02em}
 .level{font-weight:700}
-.up{justify-self:center;background:#fec665;color:#242d33;font:italic 700 24px/1 RallyDisplay,sans-serif;text-transform:uppercase;padding:6px 16px;border-radius:999px;box-shadow:0 3px #b8791b;animation:raise .7s cubic-bezier(.2,1.6,.4,1)}
+.up{justify-self:center;background:var(--gold);color:var(--text);font-weight:700;padding:5px 16px;border-radius:999px;animation:raise .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes raise{from{transform:translateY(60px) scale(.4);opacity:0}}
-.end.higher{border-color:#f1ac39;box-shadow:0 0 0 3px #fec665,0 0 44px 8px #f1ac39}
-.end.perfect{border-color:#f1ac39}
+.end.higher{box-shadow:0 0 0 3px var(--gold),0 0 36px 6px #d69c1b99}
+.end.perfect{outline:3px solid var(--gold)}
 :is(.end.higher,.end.perfect) .pips i.on{animation:light .35s backwards}
 :is(.end.higher,.end.perfect) .pips i:nth-child(1){animation-delay:0.38s}
 :is(.end.higher,.end.perfect) .pips i:nth-child(2){animation-delay:0.46s}
@@ -55,12 +55,12 @@
 .end p:empty{display:none}
 .end.wait button{pointer-events:none;opacity:.5}
 .pips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
-.pips i{width:14px;height:14px;border-radius:3px;background:var(--shade)}
-.pips i.on{background:#f1ac39;box-shadow:inset 0 0 0 1px #b8791b}
-.myth{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(circle,#5d3d12,#151f26 70%);color:#faf3df;text-align:center;animation:dawn .6s ease-out}
+.pips i{width:14px;height:14px;border-radius:3px;background:var(--rule)}
+.pips i.on{background:var(--gold)}
+.myth{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(circle,#fbf3dd,#e3cd98 75%);color:var(--text);text-align:center;animation:dawn .6s ease-out}
 .myth canvas{position:absolute;inset:0;width:100%;height:100%}
 .myth div{position:relative;display:grid;gap:14px;justify-items:center;padding:20px}
-.myth b{font:italic 700 clamp(110px,36vw,260px)/.85 RallyDisplay,sans-serif;text-transform:uppercase;color:#fec665;text-shadow:0 5px #8a4a10,0 0 60px #f1ac39;animation:arrive .9s cubic-bezier(.2,1.5,.4,1)}
+.myth b{font:400 clamp(110px,34vw,240px)/.9 Title,serif;color:var(--accent);animation:arrive .9s cubic-bezier(.2,1.5,.4,1)}
 .myth span{font-size:18px;max-width:20em}
 .myth button{min-width:140px;animation:late 2.2s}
 @keyframes dawn{from{opacity:0}}
@@ -68,7 +68,7 @@
 @keyframes late{0%,80%{opacity:0;pointer-events:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 /* The rules, over the empty board until the first piece is down: the line at the foot of the page is often off the screen. */
-p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;margin:0;pointer-events:none;color:#e8ecf1;font-size:.95rem;font-weight:600;text-align:center;text-wrap:balance}
+p.opening{display:none;background:var(--board);padding:4px 0;position:absolute;z-index:2;left:6%;right:6%;top:18%;margin:0;pointer-events:none;color:var(--muted);font-size:.95rem;font-weight:600;text-align:center;text-wrap:balance}
 .opening p.opening{display:block}
 @media not all and (orientation:landscape) and (max-height:520px){.empty .rules{visibility:hidden}} /* once is enough */
 /* A phone on its side: the board on the left, and everything else beside it. */
@@ -83,7 +83,7 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
  .hint{white-space:normal;width:80%;text-align:center;border-radius:14px}
 }
 .ghosts path{fill:none;stroke-linejoin:round}
-.ghosts text{font:700 12px sans-serif;fill:#1b2226;text-anchor:middle}
+.ghosts text{font:700 12px sans-serif;fill:#f9f0da;text-anchor:middle}
 .luck{display:grid;grid-template-columns:auto 40px 40px 40px auto;justify-content:center;align-items:center;gap:6px;color:var(--muted);font-size:.88rem}
 .luck[hidden],.odds[hidden],.top[hidden]{display:none}
 .luck button{min-height:36px;padding:0;font-size:1.1rem}
@@ -96,7 +96,7 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin:0}
 .links .link{min-height:24px;font-size:.88rem}
 @media(max-height:600px){.link#lifetime{display:none}}
-.stats{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:rgba(20,22,28,.6);border-radius:12px}
+.stats{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:#30261b80;border-radius:8px}
 .stats[hidden]{display:none}
 .stats .card{width:min(94%,300px);padding:8px 12px;display:grid;gap:4px;line-height:1.3;text-align:center}
 .stats h2{all:unset;font:inherit;font-weight:700;font-size:1.25rem}
@@ -128,7 +128,7 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 .chances span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0;position:relative;padding-bottom:12px}
 .chances i{width:100%;background:var(--rule);border-radius:2px 2px 0 0;transition:height .25s}
 .chances b{position:absolute;bottom:0;font-size:10px;line-height:11px;font-weight:400}
-.chances .above i{background:#f1ac39}
+.chances .above i{background:var(--gold)}
 .chances .level i{background:var(--great)}
 .chances .level b{color:var(--great);font-weight:700}
 #goals{margin:0;width:88px;flex:none;box-sizing:border-box;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:auto auto;align-content:center;justify-content:space-between;column-gap:8px;font-size:12px;line-height:16px}
@@ -151,11 +151,11 @@ p.opening{display:none;position:absolute;z-index:2;left:6%;right:6%;top:18%;marg
 .left span{display:grid;gap:2px;line-height:1.25}
 .left b{font-size:.95rem}
 .left small{color:var(--muted);font-size:.8rem}
-.stats #leftRows .worth{border-color:#f1ac39;box-shadow:inset 4px 0 #f1ac39;padding-left:12px}
+.stats #leftRows .worth{border-color:var(--gold);box-shadow:inset 4px 0 var(--gold);padding-left:12px}
 .left:disabled{opacity:.55}
 /* A new game is the better bet now. Nothing moves. */
 #restart{transition:border-color .8s,box-shadow .8s}
-#restart.better{border-color:#f1ac39;box-shadow:inset 0 -5px #f1ac39,0 3px var(--shade)}
+#restart.better{box-shadow:inset 0 -5px var(--gold)}
 #settings .card{padding:14px;gap:12px}
 #settings .stats button,#settings button{margin:0}
 #settingsTitle{touch-action:manipulation;-webkit-user-select:none;user-select:none;outline-offset:4px}

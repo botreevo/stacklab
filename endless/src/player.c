@@ -1,4 +1,4 @@
-/* A Tetris player: the rules, a small neural network and its search, with no libraries, so that the same file
+/* The player: the rules, a small neural network and its search, with no libraries, so that the same file
    builds as WebAssembly for the page and as a native program to check it against (see build.sh).
 
    Both builds must play identically. Every float operation is written out in one order with vectors of four, never
@@ -23,7 +23,7 @@ typedef int32_t i4 __attribute__((vector_size(16)));
 #define SHAPE H=16,R=24,C=16,D=64
 #endif
 enum {SHAPE,F=18*R+10*C+16,Patterns=4096,Ways=256,Ceiling=15,MaxC=256};
-static const int worth[5]={0,0,0,0,1200}; // only Tetrises score, as where the network was trained
+static const int worth[5]={0,0,0,0,1200}; // only tricks score, as where the network was trained
 
 // ---------------------------------------------------------------- the rules
 // Pieces I O J L S Z T with four turns each, as 4x4 grids read from the top left.

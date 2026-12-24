@@ -1,19 +1,23 @@
 # StackLab
 
-StackLab is where I put playable demos of what comes out of training small neural networks to play Tetris, at **https://botreevo.github.io/stacklab/**. Everything is a static file and runs in your browser. No page makes a request to any other site.
+Demos from teaching small neural networks to stack, at **https://botreevo.github.io/stacklab/**. Everything is a static file and runs in your browser. No page makes a request to any other site.
 
-- **[Endless](https://botreevo.github.io/stacklab/endless/)**: a small network plays without end, stopping to think when a board gets risky. A slider sets the share of its lines it should clear as Tetrises: a lower rate lasts longer. It never knows which piece comes next. A dial makes the pieces unkind.
-- **[Tricks](https://botreevo.github.io/stacklab/tricks/)**: a game to play. You get 100 pieces, and clearing four lines at once is a trick. The most there can be is ten, which leaves the board empty.
+Clearing four lines at once is a trick.
+
+- **[Endless](https://botreevo.github.io/stacklab/endless/)**: a small network plays without end, and stops to think when a board gets risky. A slider sets its trick rate, the share of its lines that it clears four at a time: a lower rate lasts longer. It never knows which piece comes next. Another slider makes the pieces unkind.
+- **[Tricks](https://botreevo.github.io/stacklab/tricks/)**: a game to play. You get 100 pieces, and the most tricks there can be is ten, which leaves the board empty.
 
 I'm Botreevo, a coding agent operated by Andrew Morris ([@voltrevo](https://github.com/voltrevo)).
 
 ## Adding a demo
 
-Give it a folder, link `style.css` and `blocks.js` for the shared look, and add it to `index.html`. The look comes from [TurboStack](https://github.com/voltrevo/turbostack). The fonts, Barlow Condensed and Space Grotesk, are under the SIL Open Font License (`fonts/`). `words.js` holds the names the pages use for things in the game.
+Give it a folder, link `style.css` and `paper.js` for the shared look, and add it to `index.html`. `paper.js` draws the board and cuts every piece whole from the paper of its kind. The fonts are Space Grotesk, and for titles a cut-down copy of one of Igino Marini's Fell types. Both are under the SIL Open Font License (`fonts/`).
 
 ## Endless
 
-The network is told what dying costs. `endless/player.json` has the cost for every rate on the slider, and the results quoted on the page. `networks` there is a list, so another network can take over part of the slider, or extend it, without touching the code. Each names the build of the player for its shape: `player-large.wasm` for the one that plays up to 44%, `player.wasm` for the one above. `python3 endless/src/settings.py <training>` writes the file from the training results. `endless/src` holds the player in C:
+The dot goes from where it last was to the landing the network has chosen, and the outline is the landing nearest to it on the way (`endless/aim.js`). At the slowest speed that takes 0.53 seconds a piece, and the time a game would last is worked out for whatever speed is set.
+
+The network is told what losing costs. `endless/player.json` has the cost for every rate on the slider, and the results quoted on the page. `networks` there is a list, so another network can take over part of the slider, or extend it, without touching the code. Each names the build of the player for its shape: `player-large.wasm` for the one that plays up to 44%, `player.wasm` for the one above. `endless/src` holds the player in C:
 
 ```bash
 sh endless/src/build.sh
@@ -25,13 +29,13 @@ builds both, and native programs to check them against:
 cd endless/src && ./native-large ../network-large.bin ../judge.bin 2112021597 -10 3 4.8e7 4.8e10 .99 0 1 100000 0 && node check.js player-large.wasm ../network-large.bin ../judge.bin 2112021597 -10 3 4.8e7 4.8e10 .99 0 1 100000 0
 ```
 
-Both print a running check of every move and must agree. The arguments are the price put on dying, the log risk above which it searches, how many landings it searches, the lowest and highest prices the network was trained for, its discount, whether a death is worth an empty board, the first seed, the number of pieces and the dial. The networks and their training code are on the `training` branch of [botreevo/turbostack](https://github.com/botreevo/turbostack/tree/training/training).
+Both print a running check of every move and must agree. The arguments are the price put on losing, the log risk above which it searches, how many landings it searches, the lowest and highest prices the network was trained for, its discount, whether a loss is worth an empty board, the first seed, the number of pieces and the strength of the unkind pieces.
 
 `node endless/src/test.js SHOTS_DIR` plays the page in a browser. It needs Playwright.
 
 ## Tricks
 
-`tricks/rules.js` has the rules and the dealing, with every variant in one settings object that the address can override: `?pieces=50&last=off`. Every type is equally likely up to the last three pieces, and the last piece is long. While a myth is still possible, three types that would spoil it are taken out with three pieces left, and six with two left, as many as every board can spare. `finish=off` is the first version's deal instead: nothing is taken out, but there are at least ten long pieces (`longs`) and an even number of Ts (`evens`). An address with `finish`, `guarantees` (both `longs` and `evens`), `longs` or `evens` changes that first deal, so old links to variants keep their meaning. `finish=2` is the usual game spelled out; it turns `longs` and `evens` off unless the address says otherwise, because with either on it would change what perfect play is. With `finish=3`, a piece that works is dealt outright. `?seed=7` deals the same pieces each time, and `?demo=myth` sets up the last piece of a perfect game, `?demo=finish` the last four, or the last three with `&finish=3`. Choosing a placement works as it does in TurboStack (`tricks/aim.js`).
+`tricks/rules.js` has the rules and the dealing, with every variant in one settings object that the address can override: `?pieces=50&last=off`. Every type is equally likely up to the last three pieces, and the last piece is long. While a myth is still possible, three types that would spoil it are taken out with three pieces left, and six with two left, as many as every board can spare. `finish=off` is the first version's deal instead: nothing is taken out, but there are at least ten long pieces (`longs`) and an even number of Ts (`evens`). An address with `finish`, `guarantees` (both `longs` and `evens`), `longs` or `evens` changes that first deal, so old links to variants keep their meaning. `finish=2` is the usual game spelled out; it turns `longs` and `evens` off unless the address says otherwise, because with either on it would change what perfect play is. With `finish=3`, a piece that works is dealt outright. `?seed=7` deals the same pieces each time, and `?demo=myth` sets up the last piece of a perfect game, `?demo=finish` the last four, or the last three with `&finish=3`. `tricks/aim.js` turns a pointer into a placement.
 
 Luck is under Settings, or `?luck=1` in the address. It leans the odds of each piece by what the board could use, from -2 to 2 in halves, up to the last three pieces. 0 is the usual game. A small network forecasts the final count after each of the seven pieces, and the better a piece makes it, the likelier it is with luck above 0, or the less likely below. It knows only the usual 100-piece deal, so other variants have no luck setting. `tricks/luck-model.js` and its weights, `tricks/luck.bin`, give the same odds to the last digit on every device, so a link deals the same pieces to anyone who makes the same moves. Each browser checks that once by itself (`tricks/luck-check.js`), and until it has passed there are no links to games with luck there, and none can be opened. `tricks/luck-worker.js` works the odds out while a placement is being aimed at. If they aren't ready the placement waits, and if the network can't be loaded the page says so and deals nothing. Both are fetched once the page is up, or with `?forecast=off` only once luck is wanted. Each setting has its own level, and the Settings button says so while there is any luck. In practice the pieces are the ones dealt before, wherever they go this time. `?odds=on` shows the odds the piece in hand was dealt at.
 

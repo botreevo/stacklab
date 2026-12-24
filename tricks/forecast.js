@@ -13,7 +13,7 @@ const Forecast=(()=>{
  // any seed played before. This is not the level on the page, which is only the best game: strength decides the chances, and the level
  // decides which of them are added up.
  const games=(kept,variant)=>kept.filter(e=>e.placed&&e.tricks<=10&&JSON.stringify({...JSON.parse(e.variant),luck:undefined})===variant&&(!e.abandoned||/^[01]{200}$/.test(e.board)&&e.left>0&&e.left<=100))
-  .map(e=>({finished:!e.abandoned,tetrises:e.tricks,left:e.left,board:e.abandoned?Array.from(e.board,Number):undefined,luck:JSON.parse(e.variant).luck||0,practice:!!e.practice,seed:e.seed})).slice(-600); // it only looks at the last 200 that count
+  .map(e=>({finished:!e.abandoned,tricks:e.tricks,left:e.left,board:e.abandoned?Array.from(e.board,Number):undefined,luck:JSON.parse(e.variant).luck||0,practice:!!e.practice,seed:e.seed})).slice(-600); // it only looks at the last 200 that count
  // Up to two lines for the player, each a name and a chance, or true for what is done already. level: their best before this game, or null.
  function goals(p,level,tricks){
   const least=n=>p.slice(0,n).some(x=>x>0)?Math.min(1-1e-12,p.slice(n).reduce((a,b)=>a+b,0)):1,top=p.length-1;if(level===null)return[];

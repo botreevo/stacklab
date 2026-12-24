@@ -154,7 +154,7 @@ parts.lean=()=>{const work=Luck.open(require('../luck-model.js'),weights()),seen
 // The network's files: the worked examples to the last digit, the checksum of 300 boards, and the first odds that luck.js has written down.
 parts.model=()=>{const make=require('../luck-model.js'),model=make(weights()),{luckCheck,LUCK_CHECK}=require('../luck-check.js'),examples=require('./luck-examples.json');
  for(const e of examples)assert.deepEqual(model.odds(e,e.z),e.odds,e.note);
- for(const l in Luck.FIRST)assert.deepEqual(model.odds({board:new Uint8Array(200),left:100,tetrises:0},+l),Luck.FIRST[l]);assert.equal(Object.keys(Luck.FIRST).length,8);
+ for(const l in Luck.FIRST)assert.deepEqual(model.odds({board:new Uint8Array(200),left:100,tricks:0},+l),Luck.FIRST[l]);assert.equal(Object.keys(Luck.FIRST).length,8);
  assert.equal(luckCheck(model,300),LUCK_CHECK[300]);assert.equal(Luck.VERSION,LUCK_CHECK[300]);const bad=weights();new DataView(bad).setFloat32(4000,9,true);assert.throws(()=>Luck.open(make,bad));console.log('model ok:',examples.length,'examples, checksum',Luck.VERSION)};
 // The forecast's sums, and that it rules out only what the board does.
 parts.forecast=()=>{const F=require('../forecast.js'),r=R.mulberry32(12),flat=Array(11).fill(1/11),near=(a,b)=>assert(Math.abs(a-b)<1e-9,a+' '+b),S0=R.settings('');
@@ -167,9 +167,9 @@ parts.forecast=()=>{const F=require('../forecast.js'),r=R.mulberry32(12),flat=Ar
  assert.deepEqual(g(3,2,F.honest([0,0,0,1,0,0,0,0,0,0,0],{board:empty,left:80,tricks:2})),['Match >99%','Level up <1%']);assert.deepEqual(g(8,2,F.honest(flat,{board:empty,left:50,tricks:2})),['Match 0%','Level up 0%']);
  {const V='{"pieces":100,"last":true,"guarantees":false,"finish":2',board='01'.repeat(100),e=(variant,x)=>({variant,seed:7,tricks:1,placed:50,...x});
   assert.deepEqual(F.games([e(V+'}'),e(V+'}',{practice:true}),e(V+',"luck":1}',{abandoned:true,tricks:0,left:50,board}),e(V+'}',{abandoned:true}),e(V+'}',{placed:0}),e('{"pieces":50,"last":true,"guarantees":false,"finish":2}')],V+'}'),[
-   {finished:true,tetrises:1,left:undefined,board:undefined,luck:0,practice:false,seed:7},{finished:true,tetrises:1,left:undefined,board:undefined,luck:0,practice:true,seed:7},{finished:false,tetrises:0,left:50,board:Array.from(board,Number),luck:1,practice:false,seed:7}])}
+   {finished:true,tricks:1,left:undefined,board:undefined,luck:0,practice:false,seed:7},{finished:true,tricks:1,left:undefined,board:undefined,luck:0,practice:true,seed:7},{finished:false,tricks:0,left:50,board:Array.from(board,Number),luck:1,practice:false,seed:7}])}
  // The network takes them as they are: more good games raise the chance of a good one, and one given up counts as how it could have ended.
- {const model=require('../luck-model.js')(weights()),play=(n,tricks,x)=>Array.from({length:n},(_,k)=>({variant:V0,seed:k,tricks,placed:100,...x})),V0='{"pieces":100,"last":true,"guarantees":false,"finish":2}',from=kept=>model.level(F.games(kept,V0)),four=l=>model.chances({board:empty,left:100,tetrises:0},l,0).slice(4).reduce((a,b)=>a+b,0);
+ {const model=require('../luck-model.js')(weights()),play=(n,tricks,x)=>Array.from({length:n},(_,k)=>({variant:V0,seed:k,tricks,placed:100,...x})),V0='{"pieces":100,"last":true,"guarantees":false,"finish":2}',from=kept=>model.level(F.games(kept,V0)),four=l=>model.chances({board:empty,left:100,tricks:0},l,0).slice(4).reduce((a,b)=>a+b,0);
   const none=from([]),weak=from(play(30,1)),good=from(play(30,5)),quit=from(play(30,0,{abandoned:true,placed:1,left:99,board:'0'.repeat(196)+'1111'})),luck=from(play(30,9).map(e=>({...e,variant:V0.replace('}',',"luck":2}')})));
   assert(four(weak)<four(none)&&four(none)<four(good),[weak,none,good].map(four).join());assert(quit.average>weak.average);assert.equal(luck.games,0)}
  // However a game goes, what it ends with was never ruled out on the way, and ten is ruled out exactly when lines have been cleared other than by four.

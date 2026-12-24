@@ -3383,6 +3383,8 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 - **The 56 µs settings may get a figure of their own.** The one with the longer life on seeds 51 and 52 is played on 53 and 54 as well, if it isn't shorter than the best by more than two joint errors. Both figures are then given, and neither is dropped for the other afterwards.
 - **If a 56 µs setting is itself the best,** `3@-16+2x3@-12*1.85` is the second, by the same test.
 
+**Replays with the fix, changed at 13:24 UTC on cost alone, with one setting at stage 1 of 4:** 10, 20, 10 and 10 a board, as my unpruned ones had, not 10, 20, 20, 20. Most replayed boards are above -10, where the fix gives the whole search, so a life costs about as much to replay as unpruned.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.

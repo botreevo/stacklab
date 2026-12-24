@@ -7236,6 +7236,25 @@ The record player makes 24.40 ± 0.01 Tetrises a race there, luck out, 75.2% of 
 
 [Every race](results/holes/races.csv.gz) · [first look](results/holes/first-look.txt), [second look](results/holes/second-look.txt) and [races](results/holes/races.txt) as printed · made by [`holelook.sh`](tools/holelook.sh) and [`holes_race.sh`](tools/holes_race.sh) · [plan](PLAN.md#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts)
 
+
+### Two small gains together: +0.034 Tetrises at 340 pieces in the record's time
+
+**The record player with a newer pruner and more replies kept on boards with holes makes 0.034 ± 0.010 more Tetrises a race, luck out. That's 3.2 standard errors, past the mark of three fixed beforehand, but only just.** 12,288 fresh races on blocks 348–395, once. It isn't a record until a reserved block confirms it.
+
+| Player | Tetrises, luck out | Plain | Tetris rate | Most NES points | Topped out |
+|---|---:|---:|---:|---:|---:|
+| Record | 24.405 ± 0.009 | 24.38 | 76.5% | 75.2% | 18.0% |
+| Combined | 24.439 ± 0.009 | 24.50 | 76.7% | 75.5% | 17.6% |
+
+- **What's changed:** the pruner is [`tetris-only-1-by-losses-3`](models/pruner/tetris-only-1-by-losses-3-medium.net), which loses half as much value offline as the record player's. With a hole on the board it keeps 83.4% of the odds at .00028, and otherwise 73.7% at .000425. The value network is the same. [`tools/together.env`](tools/together.env) has the settings.
+- **It takes no more time:** 0.4% more networks a move in the races, and 3% less time there, a rough clock. The settings were made equal by timing before any race.
+- **Alone, neither part passed:** [the holes split](#more-thinking-on-boards-with-holes) gained 0.024 ± 0.008 and an earlier version of the pruner 0.025 ± 0.010, on other races. As expected, they don't simply add.
+- **Plain, the lead is 0.123 ± 0.031,** 0.090 ± 0.032 more than with luck out. The combined player was dealt better luck, by the judge's count. That gap is 2.8 of its own errors, more than chance usually gives, and I can't say why. The smaller figure is the one the rule uses.
+- **The blocks vary more than they should.** By means of blocks the error is 0.014, not 0.010, which shuffled races reach once in a thousand. By that error the lead is 2.5 errors. One block, 383, leads by 0.34, and without it the rest give 0.027 ± 0.010. I replayed that block and got every race again, and the deals don't overlap. The [holes races](#more-thinking-on-boards-with-holes) don't show it. So it's probably chance, and a reason to confirm on many races.
+- **By pieces left** there was nothing: other settings in each quarter of a race gained 0.005 ± 0.007 over one setting for the whole, on recorded positions.
+
+[Every race](results/together/races.csv.gz) · [as printed](results/together/races.txt) · [the check by blocks](results/together/check.txt) · [how the settings were made](results/together/setting.txt) · by [`together.py`](tools/together.py) and [`holes_race.sh`](tools/holes_race.sh) · [plan](PLAN.md#the-two-small-gains-together-fixed-24-december-1027-utc-before-any-setting-timing-or-race-of-it)
+
 ### SWIFT: the same play in a third less time
 
 **Built with `-DSWIFT=1`, our searching players, labels, endless play and training come out exactly as before in 16% to 43% less time.** It's off by default and needs AVX-512, so it's for our own work, not the browser. [How to switch it on](README.md#build-and-run).

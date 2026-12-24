@@ -3411,3 +3411,25 @@ The speeds are flattered, as each share is tried after the last on boards alread
 - **Five settings,** the ones under 100 µs first: today's search with two ahead above -12 and above -14; best 3 above -15 with two ahead above -14; then every board with two ahead above -12 and above -14.
 - **The pruner holds** if, over the settings Turbo5 also played unpruned on the same seeds, the lives pooled are not shorter by more than two joint errors. The expected error of that ratio is about 15%, so a loss of a tenth couldn't be seen. The offline figure is the finer test.
 - **The pick** is the longest life at up to 100 µs. As it's picked for being the best, its figure is then taken again on fresh seeds, 53 and 54, and only that one is quoted.
+
+## Luck counted as push: what TurboStack deals today, and myths at the same push (fixed 24 December, 12:52 UTC, before any hunt was played; the app's levels 1, 2 and 5 had been)
+
+Andrew's question, through the coordinator. **Measuring only:** nothing is built or changed in either app, and how luck works isn't settled.
+
+**Definitions (Andrew's):** each deal has seven worths. x = s times (worth less the seven's average), and the odds are softmax(x). *Push* is the root mean square of x over the seven outcomes and all the deals counted. *Luck dealt* is a game's sum of ln(7 x the odds of the piece dealt), averaged over games, and its shortcut is deals x push² / 2. P5 is the push TurboStack deals at +5 today, and level L has push |L| x P5 / 5, the sign saying help or hurt.
+
+**Counting rules, TurboStack:**
+
+- Worth is `app-luck/luck.js`'s, in units of 3,700 points, and s is its own pull for the level: 1 at +1, 2.4, 6.9, 14.4 and 29.4 at +2, +5, +10 and +20, and -1, -2.3, -7.1, -15.1 and -31.1 below 0. There's no limit in the file, so all ten are played.
+- Every deal of the 130-line game counts, also the last one of a game that tops out. The main player is `nes-value`, greedy, told the pieces left.
+- P5 is also measured for a stronger player, the record network with its search, and for a weaker one: the main player slipping on 1 landing in 20.
+
+**Counting rules, the hunt:**
+
+- Worth is ln(chance), by the network of `ten-luck.js` (`ten-ending-2.bin`), exact from 8 pieces to come with one Tetris to make. No piece counts for less than a thousandth of the best one's chance.
+- A deal counts if it's before the last three and at least one of the seven pieces keeps the chance above 0. Luck deals only those. Games stop when ten is impossible.
+- The player is that same network with 1.5 ms of search (the best 3 landings within 1, two pieces further with 3 replies). It's never told the level.
+- **The last three pieces are dealt as at level 0 at every level,** so that nothing but push differs: third from last each type that still works comes 1 time in 4. So a game that gets there counts with its exact chance, not as 0 or 1. The app's own rule above level 0 is that the third from last never ends the hope. That's a jump that has nothing to do with push, so it's shown beside, from the same games.
+- s for a wanted push is found by playing: a grid of s, a line between the logarithms, then the final games on other deals. The push really dealt is given with each result, and must be within 3% of what was wanted.
+
+**Without finding s by playing:** (a) R is the root mean square of (worth less the seven's average) at level 0, and s = push / R at every level, in both games. (b) Every deal scaled by its own spread, in the hunt only. A deal where all seven are worth the same can't be given any push and counts with 0.

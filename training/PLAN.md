@@ -1974,6 +1974,8 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 
 **At 12,500 updates:** only the main well, the rate and the price. It stops there only if clean play is more than 5 points from 60%, which would mean the price can't hold it.
 
+**Passed (01:53 UTC).** Clean play is at 59.3%, with a life worth 1,682 Tetrises and 1 death in 300,000 pieces. The main well is column 10, with 77% of Tetrises, and column 1 has 9%. It trains on to 42,900.
+
 **Judging, as the larger dial was [with search](#how-long-does-the-larger-dial-live-with-search-at-54-to-64-fixed-23-december-2028-utc-before-any-life):** Tetrises a life at 60%, best 3 landings one ahead on risky boards, [`tools/searchedlives.py`](tools/searchedlives.py), 4M pieces, replay seed 47. The dial makes 127,000 (115,000–140,000) at 60.1%.
 
 - **When to search is set by time alone.** The dial searches above a log risk of -7, for 1.06 times the time of playing without. With another discount the same number means another risk, so this network gets the whole-number level whose time is nearest 1.06 times, measured before any life.

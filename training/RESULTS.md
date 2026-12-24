@@ -3270,6 +3270,28 @@ before      search      playouts       before      search      playouts        b
 
 [Every held-out landing, with all 17 networks' values](results/playouts/learnable.csv.gz) · [everything printed](results/playouts/learnable.txt) · made by [`learn.sh`](tools/learn.sh), read by [`learnable.py`](tools/learnable.py) and [`learn_groups.py`](tools/learn_groups.py)
 
+### Other ways of reading the board learn no more from the playouts
+
+**A network given hand-made numbers about holes, or every cell of the board as it is, learns no more from the same 781,118 labels than one without them.** All four fits are level with the control or slightly behind it. No races were played, and by the [plan](PLAN.md#is-it-what-the-network-can-see-fixed-24-december-0135-utc-before-any-of-its-fits-but-tests-of-up-to-200-steps) nothing here is worth pricing.
+
+The test [above](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) left this open: both of its sizes read the board through 4×3 windows. Each reading here was added to the same start so that it played the same at first, then taught in the same way. Tetrises a race over the start, on 15,367 held-out positions, two seeds averaged:
+
+| Added | Gain over the start | Less the control | Boards with two or more holes, less the control |
+|---|---:|---:|---:|
+| nothing (control) | 0.060 ± 0.012 | | |
+| 88 numbers about holes | 0.055 ± 0.012 | −0.004 ± 0.006 | +0.003 ± 0.003 |
+| the same, new weights learning ten times faster | 0.059 ± 0.012 | 0.000 ± 0.006 | +0.003 ± 0.004 |
+| all 200 cells | 0.052 ± 0.012 | −0.008 ± 0.005 | 0.000 ± 0.003 |
+| the same, ten times faster | 0.051 ± 0.012 | −0.009 ± 0.005 | −0.002 ± 0.003 |
+| *a perfect learner* | *0.361 ± 0.042* | | |
+
+- **The new weights did learn.** Those that began at 0 all moved, and with the faster rate the added weights grew by about 1.7 to 1.9 times. What they learned didn't lead to better choices.
+- **How much could be hidden:** a lead of 0.03, the least worth pricing, is over 5 standard errors from all four.
+- **What it doesn't show:** the readings were added to a trained network. One trained with them from the beginning might use them better. The third reading, larger patterns, was dropped unrun, as planned if neither of these helped.
+- **So far,** more weights and other readings add nothing, and twice the labels adds 0.014. What's left untried here is labels only on boards with holes. More labels of every kind have barely helped there: from an eighth of them to all, the gain on those boards went from 0.005 to 0.008 ± 0.006, of a possible 0.101.
+
+[Every held-out landing, with each network's value](results/playouts/sees.csv.gz) · [everything printed](results/playouts/sees.txt) · made by [`sees.sh`](tools/sees.sh), read by [`learnable.py`](tools/learnable.py)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

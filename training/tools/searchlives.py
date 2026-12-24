@@ -11,7 +11,7 @@ replayed to -10, on to -7, to -4 and to death. The last step is where nearly all
 a level counts as a death there. The search is on throughout, so the ordinary play also gives the Tetris rate, the share
 of moves searched and the time a move: on busy cores, so compare it only within one run of this tool.
 SEEDS (51,52), PIECES (2000000), TIMES (10,20,20,20), WORKERS (all cores), WORK (runs-live/searchlives) for finished
-pieces of work, which are never done twice. ONLY=play stops after the ordinary play."""
+pieces of work, which are never done twice. ONLY=play stops after the ordinary play, STAGES=2 after two stages."""
 import csv, hashlib, math, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -55,6 +55,7 @@ def judge(s, seed):
         for b in boards: up_by[int(b.split(',')[2])] += 1
         stages.append(([u / times[k] for u in up_by], [(x - u) / times[k] for x, u in zip(died, up_by)]))
         print(time.strftime('%T'), s, seed, f'stage {k + 1}: {sum(died)}/{have * times[k]}, {sum(died) - len(boards)} at once, {time.time() - began:.0f} s', flush=True)
+        if str(k + 1) == env.get('STAGES'): return row
         if up is None: break
         if not boards: break
         f = d / f'level{k + 1}'; step = max(1, len(boards) // Most); f.write_text('\n'.join(boards[::step]) + '\n')

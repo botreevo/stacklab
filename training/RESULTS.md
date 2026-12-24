@@ -6081,6 +6081,8 @@ Five kinds of player at seven pairs of speeds, 1,000 fresh games a player and le
 | Weaker player wins over 60% | 5 | 7 | 23 | 0 | 0 |
 | Weaker player wins under 40% | 73 | 19 | 5 | 19 | 7 |
 
+**Or ±3 for the first suggestion and ±4 for later ones:** only 7 pairings start with the weaker player over 60%, not 23, and after three more matches the mean distance is 4.7, with 91 pairings within 40 to 60%, 6 over and 3 under.
+
 ±3 is too little when players are very far apart, and more matches can't mend that. ±4 gives some weaker players too much at first, which the next matches correct. 3 to 5 in place of the 4 did no better by more than a point, so it stays, by the rule fixed for that. The players are `nes-value`, alone and slipping on 2, 5 and 10% of moves, and dist5, 1,000 fresh games a player and level. [Every pairing](results/rooms/setting-nes.csv).
 
 #### A race score that never goes below zero

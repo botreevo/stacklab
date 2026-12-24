@@ -6835,6 +6835,38 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 [Every setting](results/speed-curve/points.csv), [every race with its luck](results/speed-curve/races.csv.gz), [every timing](results/speed-curve/times.csv). Raced by [`speed_curve.sh`](tools/speed_curve.sh), read and drawn by [`speed_curve.py`](tools/speed_curve.py). Times: 16 races at each of 16 places in blocks 0–9, four programs at once, all settings mixed; the two longest are from their 1,024 scored races. A few races can be out by a factor of three, because the hard ones take most of the time.
 
+### More thinking on boards with holes
+
+**Keeping more replies on boards with holes gains 0.024 ± 0.008 Tetrises a race at equal time. That's probably real but too small: it misses both marks fixed beforehand, 0.03 and three standard errors.** 12,288 fresh races on blocks 300–347, luck out. So the record player's setting stays. The useful finding is why it gains: **the pruner throws away good replies on boards with holes.**
+
+| Player | Boards with a hole: kept, price | Other boards | Time | Races | Lead, luck out | Plain | Tetris rate | Topped out |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Record | 80%, .00028 | 80%, .00028 | 1 | 12,288 | | | 76.5% | 17.5% |
+| A, equal time | 90%, .00028 | 80%, .0004 | 1.00 ± .01 | 12,288 | **+0.024 ± 0.008** | +0.020 ± 0.024 | 76.5% | 17.9% |
+| B, more time | 98%, .00003 | 80%, .00028 | about 2.9 | 6,144 | **+0.063 ± 0.013** | +0.114 ± 0.036 | 76.6% | 17.6% |
+
+The record player makes 24.40 ± 0.01 Tetrises a race there, luck out, 75.2% of the most NES points. A makes 24.43. B makes 24.47 on its half of the races, where the record player makes 24.40.
+
+- **B passes both marks, but the holes aren't why.** [Keeping 95% on every board at .0001](#what-a-faster-player-buys-tetrises-against-time-a-move) takes about as long and gained 0.095 ± 0.017 on blocks 0–15. So with three times the time, saving it for boards with holes is no better than spending it everywhere. No reserved block was asked for.
+- **Depth hardly pays.** On 6,000 positions with two or more holes, each changed choice judged by 1,024 playouts of 30 pieces, in Tetrises a race:
+
+  | Price | Keeping 80% | Keeping 90% | Keeping 95% | Keeping 98% |
+  |---|---:|---:|---:|---:|
+  | .00028, the usual | 0 | +0.030 ± 0.008 | +0.025 ± 0.010 | +0.033 ± 0.010 |
+  | .0001 | +0.010 ± 0.004 | | +0.036 ± 0.010 | +0.042 ± 0.011 |
+  | .00003 | +0.009 ± 0.004 | | +0.039 ± 0.011 | +0.045 ± 0.011 |
+  | .00001 | +0.016 ± 0.007 | | +0.047 ± 0.009 | |
+
+- **Four pieces ahead** gains about 0.03 there for four to nine times the whole player's time, no more than keeping 90% for a few percent.
+- **Playouts while playing** gain nothing at 8 to 32 a landing.
+- **Holes were the best trigger tried.** Close calls, where the two best landings are within 3 points, are the worst: more search changes a quarter of them and gains nothing, since either landing is as good.
+- **The offline gain held up only partly.** 0.045 ± 0.010 before paying and about 0.04 after was the best of many settings, and the race gave 0.024.
+- **The lasting fix is a pruner that knows these boards.** Another session has retrained it, at the same cost.
+
+**Limits:** one network. The playouts end with that network's own value after 30 pieces, so they can't see what it misjudges for longer than that. Blocks 300–347 now count as looked at.
+
+[Every race](results/holes/races.csv.gz) · [first look](results/holes/first-look.txt), [second look](results/holes/second-look.txt) and [races](results/holes/races.txt) as printed · made by [`holelook.sh`](tools/holelook.sh) and [`holes_race.sh`](tools/holes_race.sh) · [plan](PLAN.md#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts)
+
 ### SWIFT: the same play in a third less time
 
 **Built with `-DSWIFT=1`, our searching players, labels, endless play and training come out exactly as before in 16% to 43% less time.** It's off by default and needs AVX-512, so it's for our own work, not the browser. [How to switch it on](README.md#build-and-run).

@@ -4340,4 +4340,6 @@ By Turbo12. At 10,000 pieces [looking three ahead only when a rival is close](RE
 - **Weak points:** the judge is the same network, and leans to the player's choices. What looks and ordinary search share of that cancels between them. Times are from an empty memory for each position, a little slower than in play, alike for all.
 - **Expected:** gains of 0.05 to 0.2 and a lead of about 0, with an error near 0.045 on half the races. I think it's more likely to miss than to pass. Done by about 00:15 UTC.
 
+**Seen in a try of the programs, 24 December, 22:00 UTC, before the full run and with no gain read:** on the 640 timing positions the looks change one choice at most, and so does each ordinary setting. The search has already looked three ahead at nearly all its closest rivals, so at its own share the look finds the same values again, and at .97 they move by a few points. So I now expect less, gains under 0.1. The rule stays as it is.
+
 Programs: [`src/closelook.c`](src/closelook.c), [`tools/closelook.sh`](tools/closelook.sh), [`tools/closelook.py`](tools/closelook.py).

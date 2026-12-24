@@ -1,0 +1,4 @@
+80 0.1 old [23.716  23.7125  0.207 ] gain, luck out +0.030 ± 0.012 (by blocks 0.010) plain +0.038 ± 0.036 (by blocks 0.037) topped -0.007 ± 0.005 (by blocks 0.004)
+80 0.03 old [23.9845 23.96    0.1785] gain, luck out +0.006 ± 0.013 (by blocks 0.013) plain +0.002 ± 0.038 (by blocks 0.042) topped +0.005 ± 0.005 (by blocks 0.006)
+80 0.01 old [24.1775 24.157   0.1755] gain, luck out +0.031 ± 0.013 (by blocks 0.010) plain +0.032 ± 0.037 (by blocks 0.032) topped -0.002 ± 0.005 (by blocks 0.005)
+80 ALL +0.022 ± 0.008 (by blocks 0.006) plain +0.024 ± 0.022 (by blocks 0.021)

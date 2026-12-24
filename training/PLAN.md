@@ -2935,6 +2935,16 @@ The [record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pi
 - **If the pruner's races need the cores,** this pauses unread and carries on after them. About 1 hour 50 minutes on four cores.
 - Nothing is picked from it.
 
+## Our best at 0.65 ms, against the best before today at the same time (fixed 24 December, 12:50 UTC, before any race)
+
+At [0.65 ms the regrown dial gains from Turbo9's pruner](RESULTS.md#a-new-pruner-for-the-regrown-dial-helps-at-065-ms-not-at-102). On stored development races it leads the [record player before today's](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-pieces) by 8.5 ± 1.2 Tetrises with luck out, seen after the fact and partly on races that picked the network. This is the clean test, agreed with the coordinator.
+
+- **Players:** the regrown dial with `larger-high-dial-3-by-losses-1.net` kept to .7234, against the larger dial with its own pruner kept to .8. Both best 3 two ahead, 1 reply, each with its own rate table. Both take 0.65 ms a move on a quiet core; I time them side by side again after the races.
+- **Races:** 10,000 pieces, 512 each on **blocks 604–605**, the same pieces for both, luck out by high dial 1. No plan, result or stored race names those blocks. Played once, read once at the end, after the network comparison on 600–603.
+- **It passes if** it leads by at least 3 and by more than three standard errors with luck out. Expected error 1.2.
+- **Reported beside it:** the lead as played, NES score, Tetris rate, races ended early or with no Tetris, each block, and the times.
+- **What it can't claim:** a new record. The [1.02 ms record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) was 2.4 ± 1.1 ahead of this player on blocks 26–27.
+
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 
 **Done, 07:07 UTC: at equal time it gains 0.024 ± 0.008, which misses both marks,** so the record player's setting stays. With 2.9 times the time it gains 0.063 ± 0.013, no better than spending that time on every board ([results](RESULTS.md#more-thinking-on-boards-with-holes)).

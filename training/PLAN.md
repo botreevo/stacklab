@@ -997,6 +997,20 @@ How often the goal is made, untrained to trained (first network), then the diffe
 - **It passes if** the mean of the 12 is above zero by more than two standard errors on both seeds, and the two seeds' mean gain isn't below the two earlier networks' by more than two standard errors of the difference, game by game.
 - **And** weight 0 is today's network's file, byte for byte, and plays its games move for move.
 
+**Result, 02:44 UTC: the correction fails its test.** ([every comparison](results/strengths-correction.csv))
+
+| Network, 2,000 new deals a comparison | Mean of the 12, points |
+|---|---:|
+| Correction, first seed | +0.88 ± 0.32 |
+| Correction, second seed | +0.57 ± 0.32 |
+| Earlier form, first and second seed | +4.25 ± 0.31 and +3.88 ± 0.31 |
+| Correction less the earlier form | -3.34 ± 0.30 |
+
+- The second seed misses two standard errors, and both are far below the earlier form, which repeats its gain on these deals.
+- **Full strength did what it should:** the same file, and the same 500 games as today's network and as the original player.
+
+**One retry, fixed at 02:45 UTC before its games.** A possible fault: the learner takes its usual step in a setting's weights, and that is divided by g to change the correction. So a setting with g = .35 moves the correction 2.8 times as far as one with g near 1, and everyone else gets that. Now the step is multiplied by g first, so all settings move the correction alike. Nothing else changes. Seeds 20270102 and 20270103, deals 5,900,000 on, the same pass mark. It's the second attempt at this form, and there won't be a third before Andrew has chosen.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.
@@ -1721,6 +1735,19 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 **The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. 
 **The long finish (24 December, 02:40 UTC): 5.63M (4.68–6.76M), so the recipe repeats.** Seed 47 gives 5.70M and 48 gives 5.56M, at a 39.9% rate. The main well was column 10 at the quarter mark (98%) and at the end (80%). [Results](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
+
+### Twice as long: 100,000 updates (fixed 24 December, 02:46 UTC, before this run started)
+
+From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling again still pay?
+
+- **Why not a larger network first:** the [287,170-weight dial](RESULTS.md#a-dial-at-287170-weights) made 1.19 and 0.95 times what this size did at equal updates, for more than twice the time a move. This size with [more boards searched](RESULTS.md#more-search-for-the-115670-weight-dial) already gets about twice the lives for less time than that.
+- **The run:** seed 61 from the same saved state at 4,000 updates, nothing changed but the length: `ALL=100000`, the learning rate falling over the last 25,000. One start.
+- **Judging:** against seed 61 at 50,000 updates, both at a 40% rate with the usual search, on replay seeds 49 to 56, 2M pieces each. Neither has been scored on those. 47 and 48 aren't used. Eight seeds each should put about 6 or 7% on the ratio, so 1.2 times would show.
+- **Longer training pays** if the ratio is at least 1.2 and its 95% interval is above 1. **It has mostly levelled off** if the ratio is under 1.1. Anything else is a small or unsettled gain, and is reported as that.
+- **Stop at 70,000 if it isn't getting better** (asked for by the coordinator, added 02:47 UTC, still before the run started). Compared with seed 61 at 37,000 updates, not at 50,000: the learning rate hasn't fallen yet at 37,000 or 70,000, and it had at 50,000. Same rate and search, replay seeds 57 and 58. It stops if 70,000 makes no more than 37,000. The price must also still hold the rate. The main well is reported, whatever it is.
+- **At the end, more boards searched as well:** best 3 above -13.6, the version that holds the record at 12.2M. This is for the record and doesn't change the verdict above.
+- **Reported together:** Tetrises a life, Tetris rate, percent of max on 1M pieces, core-hours, and the time a move for both searches.
+- **Time:** 70,000 updates about 07:00 UTC, its check about 07:45, training ends about 09:40, scores about 13:00.
 
 ## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:20 UTC, before any of these starts)
 

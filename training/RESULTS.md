@@ -1906,6 +1906,21 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### More boards searched for the one-stage 40% player
 
+**Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Replay estimates; direct play is running.
+
+| Best 3, one ahead, above | Moves searched | Seed 47 | Seed 48 | Both seeds | Times the usual | µs a move | Tetris rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| -10 (usual) | about 0.01% | 6.39M | 6.48M | 6.43M (5.31–7.79M) | 1 | 38.8 | 40.1% |
+| -13 | 0.5% | 10.20M | 9.57M | 9.88M (8.11–12.02M) | 1.54 (1.2–2.0) | 44.9 | 40.0% |
+| -14 | 1.8% | 10.02M | 10.88M | 10.45M (8.51–12.81M) | 1.62 (1.2–2.2) | 52.0 | 40.3% |
+| **-14.6** | **3.4%** | **13.84M** | **11.14M** | **12.23M (10.11–14.80M)** | **1.90 (1.4–2.5)** | **66.4** | **40.4%** |
+| -15 | 8.4% | 10.72M | 14.55M | 12.30M (10.21–14.82M) | 1.91 (1.5–2.5) | 101.1 | 40.4% |
+
+[Data](results/tetris-steady40-search.csv); -10 on seed 48 is the row in [Turbo14's](results/tetris-larger-steady40.csv), and on seed 47 this repeats it exactly. Times are 2M pieces on one core with the others idle, built with `SWIFT=1`; without it, 54–57 µs at -10 and 71–74 at -14 ([data](results/tetris-steady40-search-times.csv)). Rates are from the same 2M pieces.
+
+- **Levelling off is only shown at the end:** the steps are 1.54, 1.06, 1.17 and 1.01 times. By the rule below, only the last counts as level. Each step is good to about ±30%, so the shape between -13 and -14.6 isn't settled.
+- **Direct play goes to -14.6** by the rule below: -15 has the most, and -14.6 makes 0.995 times as many in 34% less time. It was close: -14 made 0.8495 times as many, just under the 0.85 that would have picked it.
+
 Plan, set on 23 December before any of its lives were estimated with more search. The player is `models/tetris-s24-36-24-96-steady40-54.bin`, 6.20M at 39.9% with the usual search ([above](#one-stage-from-random-weights-held-at-a-40-tetris-rate)).
 
 - **Life against time a move:** best 3, one ahead, above log risk -10 (usual), -13, -14, -14.6 and -15. They search about 0.01%, 0.5%, 1.8%, 3.4% and 8.4% of moves. Replay estimates on seeds 47 and 48, with the Tetris rate beside each. Built with `SWIFT=1`, timed on an idle machine, with the ordinary build's time for two of them.

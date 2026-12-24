@@ -2220,7 +2220,7 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **The longer training gives 1.4 times the short one (1.1–1.8),** from the same state at 4,000 updates.
 - **The well stayed at the edge:** column 10 has 80% of the Tetrises and column 9 has 18%, much as for seed 54.
 - **Cost:** about 13 core-hours with its four starts. The first start's 19 was partly a slower machine.
-- **All eight short starts learned to make Tetrises,** and at least four had an edge well by the wider rule. Two finished players don't show how often the recipe fails later on.
+- **All eight short starts learned to make Tetrises,** and five had an edge well by the wider rule. Two finished players don't show how often the recipe fails later on.
 
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 

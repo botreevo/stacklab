@@ -2475,6 +2475,31 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **Cost:** about 13 core-hours with its four starts. The first start's 19 was partly a slower machine.
 - **All eight short starts learned to make Tetrises,** and five had an edge well by the wider rule. Two finished players don't show how often the recipe fails later on.
 
+**Twice as long again pays: at 100,000 updates the second start makes 7.81M Tetrises a life (6.88–8.85M) at a 40.1% Tetris rate, 1.28 times what it made at 50,000 (1.10–1.50).** By the rule set before training that's a pass: at least 1.2, with the interval above 1. Network `models/tetris-s24-36-24-96-steady40-61-long.bin`, played at 3,869,700,486 points a life.
+
+Eight new replay seeds for each, usual search ([data](results/tetris-larger-steady40.csv)):
+
+| Updates | Seeds 49 to 56, millions | Together |
+|---:|---|---:|
+| 50,000 | 6.61, 6.59, 6.28, 5.90, 5.96, 5.12, 6.11, 6.36 | 6.08M (5.54–6.67M) |
+| 100,000 | 8.63, 5.97, 8.83, 6.93, 7.78, 8.52, 7.11, 10.26 | **7.81M (6.88–8.85M)** |
+
+**With more boards searched, best 3 above -14.6, it makes 13.0M (11.5–14.7M).** Replays in four stages by [`searchlives.py`](tools/searchlives.py), seeds 51 and 52 together, 16-bit build ([data](results/tetris-larger-steady40-long-search.csv)):
+
+| Player | Usual search, above -10 | Above -14.6 | µs a move, usual / -14.6 |
+|---|---:|---:|---:|
+| Second start, 100,000 updates | 8.28M (7.28–9.41M) | **13.0M (11.5–14.7M)** | 34 / 49 |
+| Second start, 50,000 | 5.90M (5.22–6.68M) | 10.4M (9.1–11.8M) | 33 / 55 |
+| First start, 50,000 ([Turbo5's rows](results/tetris-steady40-far.csv)) | 6.68M (5.87–7.61M) | 9.3M (7.7–11.2M), seed 51 only | 33 / 56 |
+
+- **Whether it beats the first start with this search isn't settled.** On other seeds and the older tool the first start made [12.2M](#more-boards-searched-for-the-one-stage-40-player). With the usual search it's 1.24 times as good (1.03–1.49) on the same two seeds.
+- **It searches less for the same threshold,** 2.6% of moves against 3.5 to 3.8%, so it's also about 10% quicker there. Times are 1M pieces twice on one core of an idle machine ([data](results/tetris-larger-steady40-long-times.csv)).
+- **Score:** 50.05% of max at a 40.3% rate, 1M pieces with the usual search, no deaths.
+- **A check on the way was thin:** at 70,000 updates, before its learning rate fell, it made 1.13 times (0.84–1.52) what it did at 37,000 ([data](results/tetris-larger-steady40-100k-check.csv)).
+- **The well stayed:** column 10 has 82% of the Tetrises and column 9 has 16%.
+- **Cost:** about 24 core-hours past its start, against about 10 for the 50,000. So 1.28 times the life took 2.5 times the training.
+- **One start.** The interval is replay error, not training luck. The first start is being taken to 100,000 as well ([plan](PLAN.md)).
+
 #### Rows only at a 40% Tetris rate: about a ninth of the Tetrises at equal time
 
 **In endless play, a network that reads the board by rows only is much worse: 435,000 Tetrises a life (392,000–484,000) at equal time a move, against 4.07M for the benchmark.** By the rule set before training, that's worse (under 2.7M). At 340 pieces the same change [costs little](RECIPE.md#rows-only-at-full-length).

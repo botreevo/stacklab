@@ -2042,6 +2042,8 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 ### Twice as long: 100,000 updates (fixed 24 December, 02:46 UTC, before this run started)
 
+**Result (11:38 UTC): it pays.** 7.81M against 6.08M Tetrises a life, 1.28 times (1.10–1.50). With best 3 above -14.6 it makes 13.0M (11.5–14.7M). [Full result](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
+
 From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling again still pay?
 
 - **Why not a larger network first:** the [287,170-weight dial](RESULTS.md#a-dial-at-287170-weights) made 1.19 and 0.95 times what this size did at equal updates, for more than twice the time a move. This size with [more boards searched](RESULTS.md#more-search-for-the-115670-weight-dial) already gets about twice the lives for less time than that.

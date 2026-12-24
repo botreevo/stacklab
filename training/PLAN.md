@@ -1869,3 +1869,28 @@ Andrew will later choose between changing the TurboStack app's rules and a netwo
 - **How much of it is the lines:** the new networks less the controls.
 - **Beside it:** each seed, Tetrises, Tetris rate, topping out, the table above for new network 1, and new network 1 against five-pair-1 looking two ahead (best 4, best 3 replies), 4,000 of the games.
 - No reserved blocks. My guess: about +100, mostly from the last ten lines.
+
+## What does a faster player buy at 340 pieces? (fixed 24 December, 01:00 UTC, before any scored race of it)
+
+With 16-bit numbers the record player takes half the time a move it did. Asked by the coordinator: what more search does with that time, where more time stops helping, and how plain search compares with playing close calls out at the same time. [Twice the time gained 0.02 ± 0.02](RESULTS.md#more-time-for-the-record-player-nothing-to-gain) on 1,024 races before, so I expect little at the top. The low end hasn't been measured for this network.
+
+**Races:** 340 pieces, development blocks only, luck out, paired with the record player at its usual price .00028 (`SWIFT=2`, blocks 0–31, already played). All builds are `SWIFT=2`. "Kept" is the pruner's probability that replies are kept up to; replies are how many go on being looked into.
+
+| Network | Kept, replies | Prices | Blocks |
+|---|---|---|---|
+| Record | .8, 3 | no search, .3, .1, .03, .01, .003, .001 | 0–15 |
+| Record, at about the old time | .8, 3 | .00006 | 0–31 |
+| Record, looser pruning | .95, 3 | .00028, .0001 | 0–15 |
+| Record | .8, 3 | .0001 | 0–15 |
+| Record, long | .8 and .95, 3 | .00001 | 0–7 |
+| Record, longest | .95, 6 at .000003; .98, 12 at .000001 | | 0–3 |
+| `five-pair-1`, own table and pruner, playing for NES score | .8, 3 | no search, .3, .1, .03, .01, .003, .001, .00028 | 0–15 |
+| 13,342 weights, `xs2-tetris-4`, own table and pruner | .8, 3 | no search, .3, .1, .03, .01, .003, .001 | 0–15 |
+
+**Read as follows:**
+
+1. **The old time buys a clear gain** if .00006 beats .00028 by at least 0.05 Tetrises and by more than three standard errors over the 8,192 races. If so I say how much and ask for a reserved block. If not, there's no new record to confirm. The looser-pruning rows are for the curve: a win there would need its own fresh races.
+2. **More time stops helping** at the shortest time that no longer one is ahead of by 0.05 or more.
+3. **Against playing out:** the longest searches against +0.230 at about 300 times the time.
+
+Times are taken again at the end, on an idle core, all settings in turn. No reserved block is used.

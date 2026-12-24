@@ -2960,6 +2960,7 @@ The [record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pi
 - **Read once, when all are done.** The regrown network's part of the record is its lead here. It counts as shown if it's more than two standard errors. Expected error 0.7; it led by 2.5 ± 1.0 on blocks 26–27, where it was picked. The rest of the 8.8 is put down to wider search, which gained the larger dial 6.3 ± 1.2 in development.
 - **If the pruner's races need the cores,** this pauses unread and carries on after them. About 1 hour 50 minutes on four cores.
 - Nothing is picked from it.
+- **Done, read once 24 December, 13:35 UTC:** the regrown network leads by 2.5 ± 0.8 Tetrises, so it's shown to be better. That's about 2.5 of the record's 8.8, and wider search the other 6 or so ([results](RESULTS.md#how-much-of-the-record-is-the-network-about-25-tetrises-of-88)).
 
 ## Our best at 0.65 ms, against the best before today at the same time (fixed 24 December, 12:50 UTC, before any race)
 

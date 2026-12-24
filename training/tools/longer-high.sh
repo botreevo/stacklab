@@ -6,7 +6,7 @@
 #   read    the gain over the starting network at the same Tetris rate
 set -e
 mkdir -p "$1"; W=$(realpath "$1"); leg=$3; export M=$PWD/models W leg; start=$M/tetris-s24-36-24-96-high-dial
-dial="-DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DREBORN=1 -DDISCOUNT=.997 -DDIAL=64 -DDIAL_LOW=3600. -DDIAL_HIGH=72000000. -DTETRIS_ONLY=1"
+dial="-DSTART=-10 -DFAST=1 -DSWIFT=${SWIFT:-0} -mprefer-vector-width=512 -DREBORN=1 -DDISCOUNT=.997 -DDIAL=64 -DDIAL_LOW=3600. -DDIAL_HIGH=72000000. -DTETRIS_ONLY=1"
 export shape="-DROWF=36 -DCOLF=24 -DHID=96 $dial"
 case $2 in
 train) u=$((11700*leg)); for s in 1 2; do d=$W/leg$leg-s$s; mkdir -p $d; from=$start-$s.bin; [ $leg = 1 ] || from=$W/leg1-s$s/final-$s-240000.bin
@@ -16,7 +16,7 @@ look) for s in 1 2; do n=$W/leg$leg-s$s; ln -sf final-$s-240000.bin $n/net.bin; 
    mkdir -p $W/start-s$s/test; ln -sf $start-$s.bin $W/start-s$s/net.bin; cp results/dial/rate-table-larger-high-$s.csv $W/start-s$s/test/rates.csv; done
  one(){ set -e; read who s what seed <<< "$1"; d=$W/$who-s$s; f=$d/test/$what${seed:+-$seed}.csv; [ -s $f ] && return; echo "$(date -u +%T) $1"
   if [ $what = direct ]; then tools/larger-high-test.sh $d/net.bin $s $d/test lives60; cp $d/test/lives60.csv $f
-  else SEED=$seed WIDTH=24 SPATIAL=1 DELTA=2 WORKERS=1 PIECES=2000000 FLAGS="$shape" python3 tools/raredeaths.py $f.tmp $who-$s-$what=both:$d/net.bin:$(python3 tools/dialrates.py price $d/test/rates.csv $what); mv $f.tmp $f; fi; }; export -f one
+  else SEED=$seed WIDTH=24 SPATIAL=1 DELTA=2 WORKERS=1 PIECES=2000000 FLAGS="$shape" timeout 3000 python3 tools/raredeaths.py $f.tmp $who-$s-$what=both:$d/net.bin:$(python3 tools/dialrates.py price $d/test/rates.csv $what); mv $f.tmp $f; fi; }; export -f one
  { for s in 1 2; do echo "leg$leg $s direct"; done; for r in 1 2; do for w in 54 60; do for s in 1 2; do echo "leg$leg $s $w $r"; echo "start $s $w $r"; done; done; done; } | xargs -P4 -d '\n' -I{} bash -c 'one "{}"';;
 read) python3 - "$W" "$leg" <<'P'
 import csv, math, sys

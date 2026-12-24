@@ -108,7 +108,15 @@ static float value(Board b,int h){
 #if SYM==3
  double other=0;
 #endif
- Board m=flipped(b);for(int j=0;j<count;j++){Cache c;
+#if SYM
+ Board m=flipped(b);
+#else
+ Board m; // the mirror image, only for a network that wants it
+#endif
+ for(int j=0;j<count;j++){Cache c;
+#if !SYM
+  if(reflect[j])m=flipped(b);
+#endif
 #if SYM==3
   total+=1000.f*network(reflect[j]?&m:&b,j,&c);
   other+=1000.f*network(reflect[j]?&b:&m,j,&c);

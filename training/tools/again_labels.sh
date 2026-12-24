@@ -4,7 +4,7 @@
 # far: positions with a rival within 75 points, every fourth move, seeds 44001+SKIP on. close: within 20 points, every move, seeds 45001+SKIP on.
 # Each kind stops once it has had SECONDS of core time (9900: half of the 5.5 core-hours). Finished chunks are kept: run it again to go on.
 set -e; cd "$(dirname "$0")/.."; export M=$PWD/models T=$PWD/tools LIMIT=${4:-9900}; mkdir -p $1/far $1/close; export O=$(cd $1 && pwd)
-[ -x $O/headroom ] || gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DEXPECT=1 -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DTETRIS_ONLY=1 -DRACE_H=340 src/headroom.c -lm -o $O/headroom
+[ -x $O/headroom ] || gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DSWIFT=${SWIFT:-0} -DEXPECT=1 -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DTETRIS_ONLY=1 -DRACE_H=340 -DMEMO=18 -DWAYS=1024 src/headroom.c -lm -o $O/headroom
 export PRUNE=99,.8 PRUNER_NET=$M/pruner/five-642556484-8200-medium.net ADAPT=$M/adaptive/run1-two-ahead.txt ADAPT2=$M/adaptive/run1-two-ahead.txt PRICE=.01 PRICE2=.01 WITHIN=10
 one(){ k=$1; s=$2; o=$O/$k/$s; [ -f $o.csv ] && return; [ $(cat $O/$k/*.sec 2>/dev/null | awk '{a+=$1}END{print int(a)}') -ge $LIMIT ] && return
  if [ $k = far ]; then export GAP=75 STEP=4; else export GAP=20 STEP=1; fi; TIMEFORMAT=%U

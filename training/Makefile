@@ -26,6 +26,7 @@ $(BUILD)/eval: src/eval.c FORCE | $(BUILD)
 test: all
 	$(CC) $(FLAGS) tests/reach.c -lm -o $(BUILD)/reach
 	$(BUILD)/reach
+	if grep -q avx512f /proc/cpuinfo; then $(CC) $(filter-out -DCENTRED=% -DTEN=%,$(FLAGS)) -march=native tests/swift.c -lm -o $(BUILD)/test-swift && $(BUILD)/test-swift; fi
 	$(CC) $(FLAGS) tests/designs.c -lm -o $(BUILD)/test-designs
 	$(BUILD)/test-designs
 	$(CC) $(FLAGS) tests/training.c -lm -o $(BUILD)/test-train

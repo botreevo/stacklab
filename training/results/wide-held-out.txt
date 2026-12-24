@@ -1,0 +1,10 @@
+15367 positions with a rival, 1325 races, error variance 715 points squared
+wide-1                     707  falls by   1.0 +/- 1.0%  choice changed in 3.8%, worth +0.06 +/- 0.07 points a position
+wide-2                     700  falls by   2.1 +/- 0.8%  choice changed in 3.4%, worth +0.10 +/- 0.07 points a position
+same-1                     706  falls by   1.2 +/- 0.8%  choice changed in 3.5%, worth +0.05 +/- 0.07 points a position
+same-2                     700  falls by   2.1 +/- 0.8%  choice changed in 3.4%, worth +0.05 +/- 0.07 points a position
+hidden-1                   707  falls by   1.1 +/- 1.0%  choice changed in 3.7%, worth +0.02 +/- 0.07 points a position
+hidden-2                   697  falls by   2.4 +/- 0.8%  choice changed in 3.5%, worth +0.07 +/- 0.07 points a position
+wide less same: falls -0.1 +/- 0.3 points further, choices worth +0.03 +/- 0.03 more
+wide less hidden: falls -0.2 +/- 0.2 points further, choices worth +0.04 +/- 0.04 more
+same less hidden: falls -0.1 +/- 0.2 points further, choices worth +0.01 +/- 0.03 more

@@ -134,7 +134,7 @@ static long networkCalls;
 #include "pruner.h"
 // PRUNE_VIEW=1 shows the pruner the mirror image of each board, for a network whose well is on the other side (m: model
 // paths). PRUNE_VIEW=2 asks both ways and keeps the union of the two lists, for SYM=2: two passes and up to twice the values.
-static int pruneView,turnedLanding[LANDINGS];enum {Scores=2*LANDINGS};
+static int pruneView,turnedLanding[LANDINGS];enum {Scores=2*LANDINGS}; // SWIFT uses 528
 static void turnLandings(void){
  static const int other[7]={0,1,3,2,5,4,6};
  for(int s=0;s<28;s++){
@@ -157,13 +157,28 @@ static void pruneSetup(void){
  if((s=getenv("PRUNE_VIEW"))){pruneView=atoi(s);assert(pruneView>=0&&pruneView<=2&&(pruneReplies||pruneRoot));turnLandings();}
 }
 static void prunePass(const Board *b,int n,float *z){ // z has room for Scores
+#if SWIFT
+ if(!pruneView){passes++;prunerDrops(b->cols,b->rows,linesFor(b,n),z);return;}
+#endif
  if(pruneView!=1){passes++;prunerPass(b->cols,b->rows,linesFor(b,n),z);}
  if(pruneView){
   float y[LANDINGS],*to=pruneView==2?z+LANDINGS:z;Board m=flipped(*b);passes++;prunerPass(m.cols,m.rows,linesFor(b,n),y);
   for(int i=0;i<LANDINGS;i++)to[i]=y[turnedLanding[i]];
  }
 }
-static int favourites(const Board *b,int piece,const float *z,int most,float mass,Board *a){
+#if SWIFT
+static const Skyline *skyline; // of the board that favourites is asked about, if someone has it
+#endif
+static int favourites(const Board *b,int piece,float *z,int most,float mass,Board *a){
+#if SWIFT && !ONE_ACTION
+ if(!pruneView){
+  int g[MAXC],r[MAXC],c[MAXC],o[MAXC];float y[MAXC];Skyline s;if(!skyline)skylineOf(b,&s);
+  int n=placementsFrom(skyline?skyline:&s,piece,g,r,c);
+  for(int j=0;j<n;j++){if(placedTuck[j])prunerTucks(z);y[j]=z[placedTuck[j]*Half+slotAt[placedSlot[j]]+c[j]];}
+  n=prunerKeep(y,n,most,mass,o);for(int j=0;j<n;j++)afterSwift(b,g[o[j]],r[o[j]],c[o[j]],a+j);
+  return n;
+ }
+#endif
  int g[MAXC],r[MAXC],c[MAXC],h[10],o[MAXC];float y[MAXC];int n=placements(b,piece,g,r,c,h);
 #if ONE_ACTION
  n=placedOneAction;
@@ -181,7 +196,7 @@ static int favourites(const Board *b,int piece,const float *z,int most,float mas
 #endif
 // scores: the pruner's pass over b, or null to value every landing. root says which limits apply.
 static int landings; // placements valued by the last call of ranked
-static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *order,int keep,const float *scores,int root){
+static int ranked(const Board *b,int piece,int future,Board *a,float *u,int *order,int keep,float *scores,int root){
  int n;
 #if PRUNER
  if(scores)n=favourites(b,piece,scores,root?pruneRoot:pruneReplies,root?massRoot:massReplies,a);
@@ -254,10 +269,19 @@ static float aheadAfresh(Board b,int h,int deeper){
  float sum=0,*scores=0;
 #if PRUNER
  float z[Scores];if(pruneReplies)prunePass(&b,h,scores=z);
+#if SWIFT
+ Skyline sky;skylineOf(&b,&sky);
+#endif
 #endif
  for(int q=0;q<7;q++){
+#if PRUNER && SWIFT
+  skyline=&sky; // looking deeper leaves another board's
+#endif
   Board a[MAXC];float u[MAXC];int order[MAXC];
   int plan=h<PLAY_H?h:PLAY_H,k=ranked(&b,q,plan-1,a,u,order,deeper?REPLIES:1,scores,0);
+#if PRUNER && SWIFT
+  skyline=0;
+#endif
   if(!k){Board dead=b;dead.finished=1;sum+=ENDED(dead);continue;}
   float top=-INFINITY;
   for(int i=0;i<k;i++){

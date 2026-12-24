@@ -1426,6 +1426,8 @@ At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-
 | 83 | 50.5% | 15.9% | 16.6% | 32.5% | 14.7% (6) |
 | 84 | 51.2% | 26.2% | 9.6% | 35.8% | 10.8% (3) |
 
+**The second starts (00:54 UTC): seed 87 goes on.** It's the only one of the four that counts, with 49.2% Tetrises and 99.9% of them in column 10. The other three make 0.0 to 0.1% Tetrises after 4,000 updates: with a Tetris elsewhere paid only 300, they never found them. All eight starts are part of this recipe's cost.
+
 **Judging, against the second start's short finish,** `models/tetris-s24-36-24-96-steady40-61-short.bin`, 19,500 updates: 4.07M Tetrises a life (3.39–4.88M) by replay on seeds 47 and 48.
 
 - **Its price in play** is set as theirs was: the price that gives 40% without search, from a table of rates on seed 71. The rate with search is then measured on 1M other pieces. Both rates are reported.

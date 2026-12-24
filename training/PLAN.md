@@ -3888,6 +3888,21 @@ By Turbo3, asked by the coordinator. [Playing close calls out](RESULTS.md#playin
 - **First tuning, read 15:58 UTC: not there yet.** 2,336 close calls. On the half used for picking, playouts of 10 pieces with rivals up to 60 points behind and a three-ahead look made +0.27 after 10 pieces and +0.31 after 30, where the old way made +0.14 and +0.18. On the held-out half it's **+0.19 ± 0.06 and +0.18 ± 0.07**, and the old way +0.15 and +0.18. So the lead was mostly luck of the picking, and +0.23 isn't shown. The three-ahead look alone, without playouts, made +0.16 ± 0.06 for a few milliseconds.
 - **Second and last try, fixed before its positions are played:** a look four ahead as well (mass .95, about 0.1 s a move), rivals up to 120 points behind two ahead if three ahead leaves them within 35, then playouts to 10 pieces. The weights come from the same positions, five folds by race. One setting is judged: all three looks and 128 playouts a landing. New positions from seeds 31 to 34, 45 minutes. **It goes on to the race at +0.23 or more, averaged over the judge's 10 and 30 pieces**, and stops below. Beside it, deciding nothing: the looks alone, fewer playouts, and the old way.
 - **Read 16:43 UTC: +0.203 ± 0.022, under 0.23, so no race.** The looks alone make +0.183 ± 0.021 for a small part of the time. [Results](RESULTS.md#a-340-piece-player-with-time-to-think-a-look-four-ahead-does-nearly-all-of-it). What to do with that is put to the coordinator.
+
+### The look alone, raced (fixed 24 December, 16:57 UTC, before any of its races; approved by the coordinator at 16:47)
+
+The tuning missed its mark, but [the look without playouts](RESULTS.md#a-340-piece-player-with-time-to-think-a-look-four-ahead-does-nearly-all-of-it) showed +0.183 ± 0.021 on positions for a seventeenth of the time allowed. It was picked after that table was seen, so only the race counts.
+
+- **Player:** [`src/lookrace.c`](src/lookrace.c), today's record player, but at a close call it looks three and four ahead, keeping 95% of the pruner's odds. A rival is worth `LOOK=0.130007,-1.2667,1.898,-2.23922`: its gaps two, three and four ahead times the first three, plus the last. Fitted on all 4,092 calls. Checked: on 148 stored calls it picks what the stored values say, and without `LOOK` it repeats the record player's 16 races.
+- **Race:** 340 pieces, 1,024 races on blocks 896–899, given for this. Today's record player plays the same pieces, on the same machine in turns. Luck out by taught seed 1. Read once, when all are in. [`tools/lookrace.sh`](tools/lookrace.sh), [`tools/lookrace.py`](tools/lookrace.py).
+- **It passes at +0.15 or more and over three errors:** the record "with time to think", always given with its time a move and never set beside the 0.8 ms record as if equal in time.
+- **If it's under +0.15 but over three errors:** a real gain confirmed at its own time a move, smaller than hoped for. It's still the strongest 340-piece player we've confirmed, and is described that way, with the mark it missed.
+- **Two to three errors:** probably better, not confirmed. **Under two:** no gain shown, and the estimate from positions is said to have been too high.
+- **No fresh tuning whatever it says,** and no more races added.
+- **Beside it:** plain difference, Tetris rate, NES score, topping out, average luck, and time a move from the races themselves.
+- **Expected:** +0.16, error about 0.04. About 6 to 9 core-hours, two hours or so on four cores.
+- **If it holds,** the three-ahead look alone goes to the fast player on development blocks, under its own plan.
+
 - **The race's own cost** at a second a move would be 48 core-hours, 12 on four cores. I'll weigh that when the settings are known: half a second is likelier.
 - **I expect** +0.25 to +0.35 in the race. The error should be about 0.05, so +0.15 alone wouldn't pass.
 

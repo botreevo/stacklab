@@ -3372,6 +3372,8 @@ Both parts passed on development blocks: [more time on boards with holes](RESULT
 
 **The coordinator said yes at 13:11 UTC,** as written, and asked whether one set of races could serve for both of the record player's builds. It can't: in 2,048 stored races on blocks 8–15, today's 16-bit build ended the same in only 688. It scored the same overall, 0.033 ± 0.054 behind with luck out. So, as they said for that case, **only the build that set the record is raced,** and today's time is given beside it; item 2 above isn't raced. The races use the quicker 32-bit build, which matched the record's own in all 64 races tried on block 64. The mark doesn't change.
 
+**Done, read once 24 December, 15:51 UTC: it passes, a new record.** +0.319 ± 0.040 Tetrises a race with luck out, 7.9 errors, in the record's own time, which is 1.8 times what the record player takes on today's build. Plain it's +0.094 ± 0.084, because the new player was dealt less luck ([results](RESULTS.md#1000-pieces-confirmed)). Blocks 700–763 are used up.
+
 **Blocks 700–763 are reserved for this** (700–731 since 09:55 UTC). Nothing has used them, by this file, RESULTS.md and every stored race file with a block column. Please play nothing on them, at any length.
 
 ## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:15 UTC, before any life at a new setting)

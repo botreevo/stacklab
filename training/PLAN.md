@@ -453,6 +453,8 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 - **Read as:** the gain over the same three at 27,800; the lead over the 32,809 at 52,800, equal updates; and what's left to the best player, all at equal time. The 32,809's sets were raced at .00005. Their 105,600 set was only raced at another setting on an older build, so it isn't compared here.
 - **It changes the choice of size** only if the lead over the 32,809 at 79,200 is at least 0.05 and more than twice its error, the bar step 1 had. That compares about 9 to 10 core-hours with 5.3, so a pass says more training on a larger network helps, not that it's the better use of the same hours.
 
+**Result (06:40 UTC): just short.** The lead over the 79,200 set is 0.075 ± 0.039, 1.9 times its error where the bar was two. At equal updates it's 0.088 ± 0.031, the gain since 27,800 is 0.043 ± 0.013, and 0.212 ± 0.017 is left to the best player. The choice of size stays as it is ([results](RECIPE.md#is-the-time-better-spent-on-a-larger-network)).
+
 **Step 2, only if step 1 says go: 24 / 48 / 160, two seeds to 52,800 updates,** 31 core-hours, about 16 hours by the clock. Four seeds would take 62 core-hours in the same 16 hours on four cores.
 
 ## Can the four rows-only networks teach each other? Step 1, their average with search (fixed 24 December, 00:10 UTC, before any race)

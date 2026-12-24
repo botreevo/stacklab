@@ -4740,7 +4740,7 @@ It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race fl
 
 ## Training the 10,000-piece dial at its race's prices: probably a little better
 
-**Trained mostly at the prices a 10,000-piece race goes through, the dial leads the same training with the old draw by 2.2 ± 0.9 Tetrises over two seeds, without search and with luck out.** That just passes a [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training). But the first seed gives most of it: **the second alone, the clean repeat, leads by only 1.0 ± 1.3.**
+**Trained mostly at the prices a 10,000-piece race goes through, the dial leads the same training with the old draw by 1.0 ± 1.3 Tetrises in the clean repeat, and by 2.2 ± 0.9 over both seeds,** without search and with luck out. The mean just passes a [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training), but it leans on seed 1's 3.4 ± 1.3, which was already known when seed 2 became the judge. The repeat by itself shows nothing.
 
 The dial normally trains at prices of a life from 3 to 60,000 Tetrises, evenly on a log scale. A 10,000-piece race starts at about 640 and goes down. Here 90% of the draws follow the race and 10% the old way (`RACE_DRAW=.9`). It's the last 11,700 updates of the [record network](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) again, from the same [state](models/tetris-s24-36-24-96-high-dial-3-leg-1.bin). 1,024 races each, blocks 606–609, no search:
 

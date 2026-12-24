@@ -2546,7 +2546,23 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## Teaching the win player its own search's opinion (fixed 24 December, 18:00 UTC, before any label)
+
+A perfect learner of what the search says one piece further gains [3.0 ± 0.3 points](RESULTS.md#what-the-win-player-could-learn-from-its-own-search-3-points-at-most). How much of that can the correction hold, at its present size and speed? Requested by the coordinator. Turbo6.
+
+- **A reason for doubt:** the correction was trained on its own games towards what one piece further says, so it has already had one-piece labels, of a sort. What's new is where they're made, on the boards where the search stops, that they don't move as the network learns, and that they can look further.
+- **Labels:** boards the search values, in games of today's player against the best Tetris player on new deals (4110000000 on), at every third move. Siblings are kept together, all the replies to one piece on one board, as the gap between them is what decides a move. Each gets the chance to win that a further look gives. No playouts.
+- **Two kinds, compared in a pilot:** one piece further, and two with the best 5 replies kept. At 340 pieces two did nearly as well as three, and one wasn't tried.
+- **Pilot, under an hour of labels:** both kinds on the same boards, one fit each from today's correction. **Stop if** neither takes 10% off the error variance of the gaps between siblings, on held-out deals, judged by the two-piece labels.
+- **Then** four times as many labels of the better kind, about 6 fits, and the choice among them on development deals.
+- **Gate, once:** the 800 unread deals 4080001200–1999, played on 32 times where the new player lands elsewhere. That should give about ±0.2. **Race only if** it's at least +0.5 after 30 pieces and over two and a half errors.
+- **The race:** the new win player directly against today's, 36,000 new games, the same time a move. That gives ±0.2, so +0.5 shows at two and a half errors, and +0.4 is the least that shows at two. About 3 hours. The 480 deals before suggested ±0.15 for the gate; that was too hopeful, as their own error was 0.28.
+- **My guess:** +0.3 to +0.6, so more likely than not it stops at the gate. At 340 pieces a network learned a third of a perfect fit, which would be +1.0 here, but it hadn't had such labels before.
+- **Time:** an hour to write, an hour for the pilot, 2 to 3 for the rest and the gate, then the race if there is one.
+
 ## Can the win player learn its own search's opinion? First, how much there is (fixed 24 December, 11:09 UTC, before any of its deals)
+
+**Done:** [3.0 ± 0.3 points](RESULTS.md#what-the-win-player-could-learn-from-its-own-search-3-points-at-most), over the 1 point asked, so [labels are next](#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1800-utc-before-any-label).
 
 More search is worth [about 2 points of win share](RESULTS.md#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) to the player that aims to win, against a rival whose time stays the same. Part of that might be taught to its correction: at the boards where the search stops, what a look further says the chance to win is. No playouts, so no noise in the labels. Requested by the coordinator. Turbo6.
 

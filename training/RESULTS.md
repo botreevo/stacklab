@@ -1553,6 +1553,24 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
 
+### What the win player could learn from its own search: 3 points at most
+
+**If the network knew exactly what its search says one piece further on, playing to win would gain 3.0 ± 0.3 points of win share, at today's time a move.** That's three times the 1 point [asked beforehand](PLAN.md#can-the-win-player-learn-its-own-searchs-opinion-first-how-much-there-is-fixed-24-december-1109-utc-before-any-of-its-deals), so it's worth trying to teach. It's a ceiling: a real network keeps only part.
+
+Today's player plays 480 new deals against the best Tetris player. Wherever another player would land elsewhere, both landings are played on 32 times.
+
+| | time, today's = 1 | landings changed a game | after 10 pieces | after 30 pieces |
+|---|---:|---:|---:|---:|
+| a perfect learner of one piece further | 25.7 | 12.7 | +2.75 ± 0.15 | **+3.00 ± 0.28** |
+| today's player, searching more | 7.0 | 10.4 | +2.21 ± 0.14 | +2.37 ± 0.25 |
+
+- **How it plays:** today's search at today's price, but each value it uses is what a look one piece further says, over all seven next pieces. A network that had learned this would take no longer than today's.
+- **It beats seven times the search,** by 0.63 ± 0.12 after 30 pieces.
+- **A bug came first.** The first run said −22.9, because in the faster build the extra look placed pieces by another board's column heights. That was fixed and the same deals run again with the same rule. On 40 development deals the ordinary build, which never had the bug, agrees with the fixed one: +2.8 ± 0.7 and +3.2 ± 0.8 after 10 pieces.
+- **Limits:** the same network judges the playouts. The gain is of changing one landing and then playing as now, added up over the game.
+
+[Every changed landing](results/win/perfect-learner-gate.csv.gz), read by [`tools/winplay.py`](tools/winplay.py).
+
 ### A few playouts during play, at the closest calls: no better than more search
 
 **No gain at equal time: +0.1 ± 0.1 points of win share a game, so there was no race.** Playing the closest calls out as the game goes does help, but the same time spent on looking further ahead helps as much. [The plan](PLAN.md#a-few-playouts-during-play-at-the-closest-calls-fixed-24-december-0811-utc-before-any-network-or-player-for-it-is-built) was fixed first, and asked for at least 1.0 before a race.

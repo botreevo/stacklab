@@ -4177,6 +4177,16 @@ Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlo
 - **If it fails,** this recipe is taken as used up at 10,000 pieces.
 - **Expected:** 2 to 4 Tetrises without search.
 
+**The gate is now with search, on three seeds (20:15 UTC, 24 December, before any of these networks has been raced; the coordinator's change). This replaces the gate, the pick and the races above.** Turbo10's network trained at race prices led by 3.4 ± 1.3 Tetrises without search and by [0.5 ± 0.8 with it](RESULTS.md#training-the-10000-piece-dial-at-its-races-prices-nothing-left-of-it-with-search). So a gate without search misleads, and with search the error is smaller too.
+
+- **Three trials of one thing:** as that way of drawing prices makes no difference with search, seeds 5, 6 and 7 all count alike as 46,800 more updates. 5 and 7 drew prices the new way, 6 the old.
+- **Races:** each finished network with its own rate table and its own pruner, made as Turbo10 made its last one, at the record player's setting (best 3 two ahead, 1 reply, 97% of replies kept). 1,024 races on blocks 600-603, against the record player's stored ones (`grown97` in [new-pruner-97.csv](results/grown-dial/new-pruner-97.csv)), luck out. Time a move is measured beside the record player's on the same machine before the races; if it's more than 5% off, the share kept is set by time alone, first.
+- **The rule:** the mean of the three, race by race, must lead by **at least 2 Tetrises and more than 2.5 standard errors,** the larger of the errors by race and by part of 64 races. Each seed is given beside it, and how far the seeds differ.
+- **If it passes,** the best of the three goes to fresh reserved blocks, given out by the coordinator, and only those give the size of the gain. **If not,** this recipe is taken as used up at 10,000 pieces.
+- **Read once, all together,** by Turbo11 with [`moregate.py`](tools/moregate.py). Turbo10 races seed 6, Turbo12 seed 5 and Turbo8 seed 7. Nobody looks at a score before the reading; row counts, times and errors in the program are fine.
+- **Dropped:** the races without search, and the special pruning of dangerous boards. The saves at 11,700 and 23,400 are only raced if the gate leaves a question they'd answer.
+- **Expected:** 1 to 3 Tetrises, so it may well miss. The second 11,700 updates bought 3.6 ± 1.4, but that was without search too.
+
 ## Could the 40% player learn from its own play on dangerous boards? A ceiling first (fixed 24 December, 18:45 UTC, before any position that counts)
 
 By Turbo5, asked by the coordinator. At 340 pieces the record network gained from [playing close calls out and fitting to them](RESULTS.md#four-times-the-labels). For the [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) nobody has looked at how much there is to learn that way.

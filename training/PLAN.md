@@ -3753,3 +3753,21 @@ By Turbo3, asked by the coordinator for a new way at the [0.31 Tetrises](RESULTS
 - **0.08 or more and three errors clear:** a teacher worth having, and I propose teaching from it. A student keeps perhaps a third, 0.03. **Under 0.04:** the networks share the same blind spots, and this stops. **Between:** reported to the coordinator with an honest price.
 - **I expect** about 0.04. The networks mostly learned from the same kind of self-play.
 - **Weak point:** relatives of the player that played the positions out are flattered a little. [Playouts by an unrelated player](results/playouts/alike.csv.gz) exist for 2,000 of the positions and are the check if it passes.
+
+## The strongest 340-piece player with time to think (fixed 24 December, before any of its positions was played)
+
+By Turbo3, asked by the coordinator. [Playing close calls out](RESULTS.md#playing-close-calls-out-while-it-plays) 256 times before choosing gained 0.230 ± 0.055 Tetrises a race for about half a second a move, and was set aside as too slow. Someone watching a game can wait that long. So: the strongest player at no more than about **1 second a move on one core**, on average. Its record is a separate one, "with time to think", never set beside the 0.8 ms one as if equal in time.
+
+**Tried since?** No. Only [8 to 32 playouts a landing](RESULTS.md#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search), and [plain search at up to 77 times the time](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move), +0.136 ± 0.033.
+
+**What stored playouts say** (6,714 positions, looked at for this plan): once the search's gap is allowed for, three-piece playouts share 0.84 of what ten-piece ones say, with 5.5 times less noise variance and a third of the play. So most of the playouts should be short, with fewer long ones for what comes later.
+
+- **Chooser:** [today's record player](RESULTS.md#two-small-gains-together-0034-tetrises-at-340-pieces-in-the-records-time), with its pruner and wider search on holes.
+- **Tuning on positions, not races.** Positions from its own races on seeds used for nothing else. Its choice and up to five rivals within 60 points are each played on many times with the same pieces, luck out, recording the value after 3, 5, 10 and 20 pieces: once by the label player (two ahead, .01), once by greedy play, which is far cheaper. A deeper search's values are kept beside them. Any way of spending playouts can then be tried on the records.
+- **The judge is independent:** other pieces, 30 pieces on, by a stronger player (price .002). It chooses nothing. Settings are picked on half of the positions and the figure given is from the other half.
+- **What gets tuned:** lengths and how they're combined; who plays on; how far behind a rival may start; when it's dropped; more playouts where a hole is on offer or two exist; and a deeper search first.
+- **Compared at equal time with the old way** (64 and 256 ten-piece playouts, within 35 points), judged on the same positions.
+- **Stops** if by about 2.5 hours of tuning no setting shows the old +0.23 on the held-out half.
+- **Then one race:** 512 races on blocks 896–897, given for this only, against today's record player on the same pieces, luck out, with plain, Tetris rate, NES score, topping out, average luck and time a move beside it. **It passes at +0.15 or more and over three errors.** Settings are committed before it starts. No partial results are read.
+- **The race's own cost** at a second a move would be 48 core-hours, 12 on four cores. I'll weigh that when the settings are known: half a second is likelier.
+- **I expect** +0.25 to +0.35 in the race. The error should be about 0.05, so +0.15 alone wouldn't pass.

@@ -21,7 +21,7 @@ What the parallel training sessions are working towards, and the rules that keep
 10. **Players aim for their best, not their average** (Andrew, 23 December). In that game the goal is to match or beat the most Tetrises you've made. So it needs players that aim for n or more, and an honest live forecast of the final count tuned to the player: queue items 33 and 34.
 11. **How the live forecast is built, in this order** (Andrew, 23 December). Each step is finished before the next leans on it, with no stand-ins or shortcuts.
     1. **A network that aims for n or more, done properly.** Aiming for n is at least as good as the ordinary player at every n up to 9, close to the separate ten player at 10 (0.043% without search) or with a reason one network can't be, and its stated chances come true from the first piece to the last.
-    2. **Weakened players, and a network that predicts them** (Andrew, 24 December Sydney, replacing odds by skill). Weak play is modelled by a network that is actually weakened: step 1's network with a share of its units dropped while it plays. The share is a continuous slider, 0 being full strength. A separate network is then trained to be as strong as possible at predicting how those weakened players will do: the chance of each final count from the board, pieces left, count so far and share dropped. Dealing out placements in proportion to exp(skill x worth) is dropped. Once such a player makes its goal it goes for one more. When its goal becomes impossible it goes for the highest count that is still possible (Andrew).
+    2. **Weakened players, and a network that predicts them** (Andrew, 24 December Sydney, replacing odds by skill). Weak play is modelled by a network that is actually weakened: step 1's network with a share of its units dropped while it plays. The share is a continuous slider, 0 being full strength. A separate network is then trained to be as strong as possible at predicting how those weakened players will do: the chance of each final count from the board, pieces left, count so far and share dropped. Dealing out placements in proportion to exp(skill x worth) is dropped. Once such a player makes its goal it goes for one more. When its goal becomes impossible it goes for the highest count that is still possible (Andrew). **Decided:** "possible" is literal, with no cut-off by chance. That makes it gamble and mostly top out once its goal is gone, which is intended: "you have a goal, other measures do not matter". So a player with a goal is judged by its chance of making it, not by its average or by topping out.
     3. **A player's level.** The share dropped at which that player would get their best result, that many times, in that many pieces. Nothing else about their games is used.
     4. **The predictions:** the chance of each final count, of matching the best and of beating it, and when to start again, all from the predicting network at that level.
 
@@ -720,7 +720,7 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), first p
 
 ## Predicting how a weakened player will do (written 23 December, 22:56 UTC, before any network was trained on more than a trial)
 
-Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second part, by Turbo12. The player is [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2252-utc-after-a-first-look-and-before-any-curve-was-read), and was settled at 23:09 UTC: row and column features dropped, drawn again for each piece, no rescaling, no exact knowledge, shares 0 to .6. **After its goal (Andrew, 23 December, by way of the coordinator):** "after making the goal, go for one more. when impossible, go for the highest that is possible." Taken literally: a goal is impossible when it's more than the smaller of the pieces left and (filled cells + 4 x pieces left) / 40, rounded down, and that number is also the highest possible. Before 23:38 UTC the player went for the most it gave an even chance instead. Games that lost their goal were played again from the start, and the others are the same under both rules. One check of the player is still to come: that dropping more never plays better. If that fails, these games are played again.
+Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second part, by Turbo12. The player is [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2252-utc-after-a-first-look-and-before-any-curve-was-read), and was settled at 23:09 UTC: row and column features dropped, drawn again for each piece, no rescaling, no exact knowledge, shares 0 to .6. **After its goal (Andrew, 23 December, by way of the coordinator):** "after making the goal, go for one more. when impossible, go for the highest that is possible." Taken literally: a goal is impossible when it's more than the smaller of the pieces left and (filled cells + 4 x pieces left) / 40, rounded down, and that number is also the highest possible. So a player who has missed its goal gambles and usually tops out. Shown that, Andrew said: "yes that's exactly what's supposed to happen. you have a goal, other measures do not matter". A player with a goal is judged by its chance of making it, not by averages. One check of the player is still to come: that dropping more never plays better. If that fails, these games are played again.
 
 - **Asked:** the board, pieces left, the share dropped, and how many more the player is going for, 1 to 10. That's all the player goes by: once its goal is made it wants 1 more, and once it's lost, the most possible. The same player finishes differently going for 3 and for 7, so this can't be left out.
 - **Answers:** the chance of 0, 1, ... 10 more Tetrises, adding to 1. Counts that the cells rule out get 0.
@@ -759,7 +759,7 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney): the net
 
 The first two would make one person's skill mean different things for different goals, and a level measured on an old best would be wrong for the next one. In these tests the chances assumed best play afterwards, so a weak player thinks an easy goal is safe when it isn't. That may be what goes wrong at skill 3, and it's what step 2's training changes. The finished player has to pass the same check at every skill (4 below).
 - **What it can't do:** a landing that makes the goal certain is always played, and one that makes it impossible never is unless all do. That holds at any skill above 0. For a goal of ten it means never clearing a line that isn't part of a Tetris. It should hardly matter for goals people have, and I'll count how often it decides a move.
-- **After the goal is made** the player goes for one more, since every further Tetris is a new best. **Once it can't be made** it goes for the goal that gives the most Tetrises on average from there. (My first proposal, the most still possible, would chase long shots, as Turbo12 pointed out. Turbo12's games go for the most with at least an even chance.) Andrew's definition doesn't cover either case, so both are open questions for them. They matter only for the parts of the forecast above and below the goal.
+- **After the goal is made** the player goes for one more, since every further Tetris is a new best. **Once it can't be made** it goes for the highest count still possible ([decided by Andrew since](#predicting-how-a-weakened-player-will-do-written-23-december-2256-utc-before-any-network-was-trained-on-more-than-a-trial); these dropped runs used the most on average).
 
 **Training.** Like step 1's, from step 1's finished state, with "the best landing" replaced by "the mean over landings at their odds":
 - Each decision's target, for each goal, is the mean over the seven pieces and over all landings, by their odds, of the slow copy's chances after the landing. Nothing is learned from how single games were dealt, which is what made my earlier head too noisy to play by.
@@ -1481,11 +1481,11 @@ The levels differ because this network's risk has a floor, about -9 at 60% and -
 
 There's little room to go lower: once the level reaches the floor, nearly every board is searched. The time then rises more than tenfold.
 
-## The one-stage recipe at a high Tetris rate, for 10,000 pieces (fixed 24 December, 00:15 UTC, before any of these starts)
+## The one-stage recipe at a high Tetris rate, for 10,000 pieces (fixed 23 December, 23:57 UTC, before any of these starts)
 
-The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) makes 1.4 times the Tetrises a life of the dials at a 40% rate, for the same updates. Does it also beat our best 10,000-piece player, the [larger dial](results/dial/larger-high-plan.md)? And does it live longer at the same rate? Turbo11 trains one at 60% beside this one, the same but for the rate, if they agree.
+The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) makes 1.4 times the Tetrises a life of the dials at a 40% rate, for the same updates. Does it also beat our best 10,000-piece player, the [larger dial](results/dial/larger-high-plan.md)? And does it live longer at the same rate? Turbo11 trains one at 60% beside this one, the same but for the rate, and the two may share a start.
 
-**The rate to hold is 65%, not 70%** (asked of the coordinator, not answered yet). The recipe holds play without search. The larger dial's 69.6% at 10,000 pieces is with search. Without it, its finished races are at 65.0% (216 of [these](results/dial/larger-high-gate.csv)), and its [rate table](results/dial/rate-table-larger-high-1.csv) at the prices of a race gives 65.0% as well. No price in that table gives more than 68.9%.
+**The rate to hold is 65%, not 70%**. The recipe holds play without search. The larger dial's 69.6% at 10,000 pieces is with search. Without it, its finished races are at 65.0% (216 of [these](results/dial/larger-high-gate.csv)), and its [rate table](results/dial/rate-table-larger-high-1.csv) at the prices of a race gives 65.0% as well. No price in that table gives more than 68.9%.
 
 **Settings,** [`endless40.sh`](tools/endless40.sh) with `AIM=.65 LEAST=10 GAIN=6 SWIFT=1 ALL=42900`:
 
@@ -1510,7 +1510,7 @@ The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tet
 
 **Limits:** one training seed. The recipe looks 100 pieces ahead (discount .99) and the larger dial 333 (.997), so a loss could be the recipe or that. No reserved blocks.
 
-**Times, UTC, rough:** starts 00:20 to 01:15, trained by about 04:00, the first read by 04:45.
+**Times, UTC, rough:** starts until about 00:50, trained by about 04:00, the first read by 04:45.
 
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
 
@@ -1634,7 +1634,7 @@ Whatever fails stays off for that use, and the note on how to switch it on will 
 
 ## Which networks should the TurboStack app use? (fixed 23 December, 22:50 UTC, before any of its scores)
 
-**Done, except searching further: [results](RESULTS.md#networks-for-the-turbostack-app). The taught network for NES points replaces dist5.**
+**Done: [results](RESULTS.md#networks-for-the-turbostack-app). The taught network for NES points replaces dist5, looking two pieces ahead for the opponent.**
 
 Andrew wants the app's networks brought up to date. Its game is 130 lines from an empty board, scored in NES points, on its own piece sequences. Its judge and AI are dist5, a 51K-weight network with two outputs, looking one piece ahead from the best 3 landings. [`src/appgame.c`](src/appgame.c) plays that game with either side's networks. It gives the same eight games as the app's own record for its earlier network.
 

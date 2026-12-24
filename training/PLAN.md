@@ -2961,7 +2961,7 @@ Four are trained for 12,000 updates each: that mix; late boards 30%; a rate of 0
 
 **Changed at 06:53 UTC, with the trainings a third done and no network chosen:** early copies played 10,000 games with the table and made a quarter fewer than the old network, so what was meant to stay put was moving. The trainer now also prints the *regret*, on 1,500 set-aside choices from earlier in the game: how much less the old network thinks of the landing the new one picks. It was 0.003 a move, in the logarithm of the chance, about what those games lost. A tenth of that would be fine. The 30% and the weight-10 trainings were stopped. In their place are two that teach the earlier boards only near the best landing (`NEAR=1`), where a small error changes a choice: one half late boards at a rate of 0.001, one 30% at 0.0005. The pass marks stay.
 
-## Twice the playout labels (fixed 24 December, 07:55 UTC, before the new labels are finished or any fit)
+## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.
 

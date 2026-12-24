@@ -1,6 +1,28 @@
-# The from-scratch recipe, part by part
+# The from-scratch recipe
 
-Everything a newcomer has to be told to rebuild the one-phase [row-and-column recipe](RESULTS.md#rows-and-columns-from-random-weights-in-one-phase), read from the code. Goal 2 is to make this list shorter. The last column says whether a part has earned its place: **tested** has numbers in [RESULTS.md](RESULTS.md), **running** is being removed now, and **untested** means nobody has checked.
+## What it is now
+
+**One command makes a player and its search from random weights.** Nothing is imported: no weights, boards or labels.
+
+```bash
+cd training
+tools/simple.sh 7 out        # 7 is the seed, any whole number. Run the same line again until it says "done".
+out/play.sh 40               # 256 races of 340 pieces
+```
+
+It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, AVX-512. It starts nothing new after 40 minutes, so that no call takes two hours, and carries on when run again.
+
+1. **Practise.** A small network (32,809 weights) reads the board row by row and guesses the Tetrises still to come. It plays 64 games at once, always the move it likes best, and after every 1,000 moves it's corrected towards what followed. 105,600 rounds of that. Only Tetrises pay, except in the first 1,000 rounds, where other clears count too. If its well settles on the left, everything is mirrored once, because a right well scores more.
+2. **Learn where to look.** A search tries the next pieces before it moves, and can't try everything. From the network's own boards, a smaller network learns which replies are worth trying, and a table learns when looking further stops paying.
+3. **Play close calls out.** From 260,000 of its own positions, each close choice is played on for 10 pieces, 6 times.
+4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
+5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
+
+The settings are in [`tools/simple.sh`](tools/simple.sh). How strong it is: [with its own games played out](#the-simplest-recipe-with-its-own-games-played-out), from two networks made in pieces. The [whole command from a new seed](PLAN.md#the-whole-recipe-as-one-command-from-a-new-seed-fixed-24-december-0050-utc-before-the-run) is being run now.
+
+## Part by part
+
+Everything a newcomer would have to be told to rebuild step 1, starting from the older one-phase [row-and-column recipe](RESULTS.md#rows-and-columns-from-random-weights-in-one-phase), read from the code. Goal 2 is to make this list shorter. The last column says whether a part has earned its place: **tested** has numbers in [RESULTS.md](RESULTS.md), **running** is being removed now, and **untested** means nobody has checked.
 
 | # | Part | What it is now | Simplest alternative | Status |
 |---|---|---|---|---|

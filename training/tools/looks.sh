@@ -9,4 +9,16 @@ S=$M/hundred/goals-known-evenly-48000-avg3000.bin; T=$M/small/totals-238-6425564
 player(){ echo "$2 $W/$3 land $4 ${*:5}" > $W/$1.land; env $2 $W/$3 play $W/deals ${*:5} > $W/$1.moves; }
 player full "" dropping 1 $S 0 & player drop-4.5 "" dropping 1000 $S .2 & player drop-2.5 "" dropping 1000 $S .35 & player small-4.5 "" tiny 1 $T & wait
 player small-2.5 "LAPSE=.09 MISTAKE=lesser" tiny 1000 $T & player early-4.5 "" young 1 $E-8000.bin & player early-2.5 "" young 1 $E-2000.bin & wait
+cat > $W/players <<'P'
+drop-4.5|Dropout|20% switched off
+small-4.5|Small network|238 weights
+early-4.5|Early version|8,000 updates
+drop-2.5|Dropout|35% switched off
+small-2.5|Small network|238 weights, 9% slips
+early-2.5|Early version|2,000 updates
+P
+cat > $W/notes <<'P'
+A red outline beside solid blue is dropout's commonest other move. Percentages: how often, in 1,000 tries. Dropout switches off different parts each time. A slip takes the small network to its own 2nd, 3rd or 4th choice.
+Dropout and full strength go for 5 or more Tetrises. The small and early networks go for points, over the pieces left.
+P
 python3 tools/looks.py $W $O

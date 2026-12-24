@@ -1,3 +1,6 @@
+#ifdef LINES
+#error "LINES=1 is now LINESLEFT=1. LINES=n is race.c's: the game ends at n lines"
+#endif
 #include "net.h"
 // Decisions per update, boards per optimiser step, and the share of each target carried back from the next
 // decision. The trace also ends at the update's edge, after about BATCH/STREAMS decisions of a board.
@@ -160,6 +163,11 @@ static float lastWorth(const Board *b,float *survive){
 #include "ten.h"
 _Static_assert(CAP==100&&RESTART==2&&EXPECT&&THREADS==1&&!LASTI&&!LOOK&&!SPREAD&&!HARD&&DELTA!=1&&!ROLL,"TEN needs CAP=100, RESTART=2, EXPECT=1 and THREADS=1, without LASTI, LOOK, SPREAD, HARD, ROLL or DELTA=1");
 #endif
+#if LINESLEFT
+#define SPOT(b) b.horizon=spot(&b,b.horizon);
+#else
+#define SPOT(b)
+#endif
 static float forecast(Board b,int n,float *survive){
  if(b.finished || !n){
   if(survive)*survive=!b.finished;
@@ -171,7 +179,11 @@ static float forecast(Board b,int n,float *survive){
 #if TEN
  float known;if(tenKnown(&b,n,&known)){if(survive)*survive=1;return TENPAY*known;}
 #endif
+#if LINESLEFT
+ b.horizon=spot(&b,n);
+#else
  b.horizon=n;
+#endif
  Cache c;
  float pred=evaluate(&b,&s.target,&slow,&c);
  if(survive)*survive=probability(&s.target,&c);
@@ -196,6 +208,12 @@ static float forecast(Board b,int n,float *survive){
 #if DELTA && (SYM || SLIDING)
 #error "DELTA supports SYM=0 and SLIDING=0 only"
 #endif
+#if LINESLEFT
+_Static_assert(CAP==130&&RESTART==0&&EXPECT&&!LOOK&&!SPREAD&&!HARD&&!TEN&&!LASTI&&DELTA!=1&&!ROLL,"LINESLEFT needs CAP=130 and EXPECT=1, without RESTART, LOOK, SPREAD, HARD, TEN, LASTI, ROLL or DELTA=1");
+// In live[], phase[] and buf[] a board's horizon is its lines left. It becomes a spot only for the network.
+// Lines left after a landing. The clear that reaches 0 may overshoot, and the game is then over with its points kept.
+static int linesAfter(const Board *b,const Board *a){int n=b->horizon-(a->linesCleared-b->linesCleared);return n<0?0:n;}
+#endif
 static Board move(Board b,int piece,int future){
  Board cand[MAXC];int n=choices(&b,piece,cand),best=0;
 #if HARD
@@ -213,6 +231,8 @@ static Board move(Board b,int piece,int future){
  for(int i=0;i<n;i++){
 #if DELTA==1
   float v=cand[i].score-b.score+(future?1000*nearby(&base,cand+i,&s.target,&slow):0);
+#elif LINESLEFT
+  float v=cand[i].score-b.score+forecast(cand[i],linesAfter(&b,cand+i),NULL);
 #else
   float v=cand[i].score-b.score+forecast(cand[i],future,NULL);
 #endif
@@ -331,6 +351,9 @@ static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's targe
   closeCalls+=gap<HARDGAP;
 #endif
   float p=!a.finished,v=0;
+#if LINESLEFT
+  left=linesAfter(&b,&a);
+#endif
 #if SPREAD
   static const float one=1;float next[Atoms];
   if(!a.finished&&left){Cache c;Board x=a;x.horizon=left;v=1000*evaluate(&x,&s.target,&slow,&c);p=probability(&s.target,&c);outlook(&spread.target,&c,next);place(next,Atoms,a.score-b.score,1/7.f,dist);}
@@ -387,7 +410,7 @@ static void averagedTargets(const int *death,const int *reward){
 #if HARD
   buf[i].close=closeCalls;
 #endif
-  if(!death[i]&&left&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
+  if(!death[i]&&(LINESLEFT||left)&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
   buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
   assert(isfinite(y));
  }
@@ -453,6 +476,9 @@ static void collect(void){
 #endif
 #endif
   reward[i]=a.score-b.score;death[i]=a.finished;
+#if LINESLEFT
+  phase[j]=linesAfter(&b,&a);int complete=!phase[j];if(complete)phase[j]=CAP;
+#endif
 #if HARD
   buf[i].slot=j;
   if(j<Ordinary)
@@ -483,6 +509,8 @@ static void collect(void){
   // The board before keeps its target; only the trace ends.
   if(!death[i]&&forecast(a,b.horizon-1,NULL)<TENPAY*TENQUIT&&uniform(&donors)<.9){death[i]=1;heights+=1000000;} // height_sum counts them in millions
   if(death[i]){a=(Board){0};phase[j]=tenStart();}
+#elif LINESLEFT
+  if(complete)death[i]=1; // the game is over: the trace ends, and the next one starts on this board, as with pieces
 #elif RESTART==2
   if(death[i]||b.horizon==1){a=(Board){0};phase[j]=CAP;}
 #endif
@@ -533,7 +561,7 @@ static void train(void){
    EACH(part,THREADS,"omp for schedule(static,1)"){
     memset(dts+part,0,sizeof(Table));memset(gs+part,0,sizeof(Net));
     for(int j=part*MINI/THREADS;j<(part+1)*MINI/THREADS;j++){
-     Example *e=buf+i+j;Cache c;Board b=flip[j]?flipped(e->b):e->b;float y=evaluate(&b,&s.net,&online,&c);
+     Example *e=buf+i+j;Cache c;Board b=flip[j]?flipped(e->b):e->b;SPOT(b)float y=evaluate(&b,&s.net,&online,&c);
      back(&c,y-e->y,e->alive,gs+part,dts+part,&b);
     }
    }
@@ -550,7 +578,7 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
    Head gs={0};
 #endif
    for(int j=i;j<i+MINI;j++){
-    Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);float y=evaluate(&b,&s.net,&online,&c);
+    Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);SPOT(b)float y=evaluate(&b,&s.net,&online,&c);
 #if HARD
     backBoth(&c,e->weight*(y-e->y),e->weight*SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,&c)))-e->alive),&g,&dt,&b);
 #else

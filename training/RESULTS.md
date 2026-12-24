@@ -1042,6 +1042,30 @@ On each deal the Tetris player also takes over from the one aiming to win after 
 - **Limits:** the rival is a copy of the same network, so both start alike. A part is what 50 pieces of aiming to win are worth when the Tetris player finishes the game.
 - [Every takeover](results/win/where-the-edge-is.csv.gz), [`tools/win_split.sh`](tools/win_split.sh) to play them and [`tools/win_split.py`](tools/win_split.py) to read them.
 
+**What it does differently.** In the first 1,200 of these games, the Tetris player was asked for its landing on every board the one playing to win met, about 400,000 of them. They agree on 93%. Where they don't:
+
+| for every 1,000 pieces, on the same boards | behind | level | ahead |
+|---|---:|---:|---:|
+| landings that differ | 78 | 57 | 63 |
+| clears of one to three lines among those: playing to win / Tetris player | **5.8 / 14.4** | 4.5 / 5.2 | **9.3 / 3.2** |
+| top of the stack, rows, playing to win less Tetris player, on the landings that differ | +0.17 ± 0.02 | −0.21 ± 0.02 | −0.22 ± 0.02 |
+| holes, the same way | −0.42 ± 0.03 | −0.47 ± 0.02 | −0.11 ± 0.02 |
+
+- **Behind, it won't spend lines on small clears.** Lines are limited to 130 and only four at a time make a Tetris, so a small clear gives one away for a lower, safer stack. Behind, it keeps the lines, keeps stacking high and waits for the I. Sometimes that kills it, but it would mostly have lost anyway.
+- **Ahead, it's the other way round:** it clears a line or two to bring the stack down, three times as often as the Tetris player.
+- **Level, it's tidier:** about as many small clears, a lower top and fewer holes.
+- These describe what it does and don't prove which habit earns the points. The boards are those the one playing to win gets into.
+
+![The same board and piece, played both ways: twice when one Tetris behind, once level, once two ahead](results/win/where-the-edge-is.png)
+
+These were picked from the boards where its own forecast sees the most to gain, so they're clearer than most. Made with `goal differ`, [`tools/win_moves.py`](tools/win_moves.py) and [`tools/win_moves_draw.py`](tools/win_moves_draw.py).
+
+**Ordinary boards** are less dramatic. The rule: take the test deals in order, and from each deal the middle one of the landings that differ, while the rival is still playing. Five deals at one Tetris behind, where it gains fastest, then three level and three at one ahead. Most differences are worth a few tenths of a point by its own forecast, and now and then one is worth ten.
+
+![Five ordinary boards with one Tetris behind, played both ways](results/win/edge-boards-behind.png)
+
+Three each [when level](results/win/edge-boards-level.png) and [one ahead](results/win/edge-boards-ahead.png).
+
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive
@@ -5976,7 +6000,10 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 - **What changed:** landings are found with whole vectors of columns, in a quarter of the time ([landings.h](src/landings.h)). The pruner scores tucks only when a board has one. The hidden layer's weights are copied to where their rows start on cache lines, which alone saved about a fifth in endless play. Shares are fetched before they're needed, and 2,048 of each are kept, not 256.
 - **Part of the gain is for everyone:** the pruner's weights now start on a cache line in every build, which takes 11% off the 340 player. And the labelling scripts now remember earlier values, as races do (`MEMO`), which takes 12 to 15% off labels.
 - **Training gains least** because most of its time goes on the learning step, which this doesn't touch.
-- **`SWIFT=2` isn't raced yet.** [The test](PLAN.md#do-16-bit-numbers-cost-anything-fixed-23-december-2135-utc-before-any-scored-race-or-life) was fixed first. Until it's read, don't use it for results.
+- **`SWIFT=2`, 16-bit numbers, passed [its test](PLAN.md#do-16-bit-numbers-cost-anything-fixed-23-december-2135-utc-before-any-scored-race-or-life).** The rules were fixed first.
+  - **340 pieces:** +0.001 ± 0.006 Tetrises against the ordinary player over 8,192 races, luck out. It could have lost 0.02 and passed. 5,734 races came out identical. [Every race](results/swift/races.csv.gz).
+  - **Lives at a 40% Tetris rate:** 1.09 times as long in Tetrises (0.95 to 1.25), the average of eight pairs of replay estimates. So a loss of more than about 5% is unlikely, and the gain is within luck. [Every estimate](results/swift/lives.csv).
+  - **One thing to watch:** it topped out in 18.1% of the 340-piece races against 17.4%, +0.67 ± 0.29 points. That wasn't part of the rule and could be chance. It cost no Tetrises, and lives show no sign of it.
 - Times are one core of an idle machine, except the four-thread row and the larger dial's row at 10,000 pieces, which had other jobs beside it.
 
 ### Training for Tetrises against training for NES score
@@ -6625,6 +6652,8 @@ What may matter to later research:
 - **The record Tetris-only network makes level NES points** (+768 ± 80) but tops out in 34.1% of games. That was told 60 cells left over. Told 84, 23.8% on other games, for much the same points.
 - **The pruner does the same for a game that ends in lines:** 61 boards a move with it gain 504 ± 136 points over dist5, and 489 without it 627 ± 134 (games 1–1,000).
 - **Two pieces ahead (best 4 landings, best 3 replies) adds 381 ± 64 points** on the 4,000 fresh games at 711 boards a move instead of 489, +1,178 ± 74 over dist5. Three ahead (best 3, one reply) adds 88 ± 61 more at 2,213 boards.
+- **The 340-piece record player, which only counts Tetrises, is also the best at NES points in matches with no end.** 1,000 matches of 1,000 pieces: 91,079 ± 327 points and 2.9% dying, against 89,580 and 2.6% for `five-pair-1` two ahead (+1,500 ± 398) and 81,461 and 3.4% for dist5. It's told 340 pieces are left at every move. Told 200 it loses 995 ± 648 points and dies in 6.6%; told 120, 3,184 ± 920 and 9.6%. In a game of 130 lines it leads too, but tops out in 21.8%. [Program](src/recordgame.c).
+- **Its adaptive search is worth little over a fixed one there:** best 4 landings and best 3 replies give 402 ± 411 points less at 538 boards a move instead of 912. [The whole search in 100 lines of Python](app/record_search.py) picks the same move on 100 of 100 test boards.
 - **A pruner only serves players whose well is on its own side.** dist5 keeps its well on the left. With our pruner two pieces ahead it fell about 2,000 points below its usual play; shown the board in a mirror, the pruner served it well.
 - **Its forecast is low early in a game (−1,203 at 101 to 130 lines left), since it plays better with search than it did in training.** A table of eight numbers by lines left brings every stage within 140 points on its own play. On dist5's boards it stays about 700 low in the last 40 lines.
 - **For 100 pieces ahead it is within 80 points on its own play, where Zen #38 is 1,541 low.** The part that isn't a constant is nearly all luck, for both.

@@ -1475,6 +1475,18 @@ At 12,050 of its moves, its own landing and up to three others within 1 point of
 - **It's spread over the game.** Behind, level and ahead all have some, and so does every stage. For each move it's a little richer when behind and in the last 30 lines.
 - **Ahead has room too,** though [aiming to win gains nothing there today](#where-playing-to-win-gets-its-edge).
 - **Half of it is in about two landings a game.** The tenth of the changes with the largest lead when they were chosen gain 1.0 point each on new playouts, +2.3 a game. The half with the smallest lead gain 0.04 each.
+- **None of it is in the very end, so an exact count of the ending isn't worth building.** The last 10 pieces hold +0.02 ± 0.06 points, where 0.5 was asked, and the last 15 hold +0.09 ± 0.09. The last 30 hold +0.7 ± 0.3. This was read later from the same positions, with the 10 pieces and the 0.5 set first. The last 30 weren't tested.
+
+| last pieces of the player's game | positions | after 10 pieces | after 30 pieces |
+|---:|---:|---:|---:|
+| 3 | 106 | +0.02 ± 0.02 | +0.02 ± 0.02 |
+| 6 | 217 | +0.05 ± 0.04 | +0.03 ± 0.04 |
+| **10** | 361 | **+0.02 ± 0.06** | −0.04 ± 0.06 |
+| 15 | 522 | +0.09 ± 0.09 | +0.03 ± 0.10 |
+| 20 | 692 | +0.48 ± 0.28 | +0.67 ± 0.36 |
+| 30 | 1,033 | +0.69 ± 0.29 | +0.94 ± 0.47 |
+| 50 | 1,718 | +0.97 ± 0.30 | +1.38 ± 0.55 |
+
 - **The network isn't just agreeing with itself:** 30 pieces on, where it has less say, the gain is no smaller (+0.3 ± 0.5).
 - **The check on the measure is only a rough one.** The Tetris player's own landings should cost about 2.5 points a game, from whole games. They cost 2.7 ± 1.0 after 10 pieces and 1.2 ± 1.0 after 30: both fit, neither pins it down.
 - **Limits:** it's the gain of changing one landing and then playing as now, added up over the game. The players that play on don't search. It's room for this way of choosing: perfect choices would find more. At 340 pieces a network fitted to playouts kept [about a sixth](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) of what they knew, which here would be under a point.

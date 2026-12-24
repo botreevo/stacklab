@@ -3556,7 +3556,7 @@ Means of two runs on the record's races, all with the record's search and, withi
 | plain, 12,000 | 812 | −0.061 ± 0.023 |
 | the network before its playouts | 811 | −0.055 ± 0.031 |
 
-- **Three quarters of the loss of error comes in the first 3,000 updates,** at .00003. So it isn't slow wear: self-play's own pull on a weight is typically 1,350 times the playout labels'.
+- **Three quarters of the loss of error comes in the first 1,000 updates,** at .00003: the searching runs, averaged over 300 updates, leave 791 at 960. So it isn't slow wear: self-play's own pull on a weight is typically 1,350 times the playout labels'.
 - **It doesn't fall below where it was before the playouts.** The error settles near 811 to 818, not near Tetris-only 1's 946. The search's opinion, taught before the playouts, seems to stay.
 - **Worth agreed with the races here:** −0.061 ± 0.023 against −0.053 ± 0.016 for the plain runs.
 - **Not shown:** that self-play that searches is worse than plain. It was stopped at half the updates and raced on other blocks.

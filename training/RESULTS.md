@@ -2629,7 +2629,32 @@ Eight new replay seeds for each, usual search ([data](results/tetris-larger-stea
 - **A check on the way was thin:** at 70,000 updates, before its learning rate fell, it made 1.13 times (0.84–1.52) what it did at 37,000 ([data](results/tetris-larger-steady40-100k-check.csv)).
 - **The well stayed:** column 10 has 82% of the Tetrises and column 9 has 16%.
 - **Cost:** about 24 core-hours past its start, against about 10 for the 50,000. So 1.28 times the life took 2.5 times the training.
-- **One start.** The interval is replay error, not training luck. The first start is being taken to 100,000 as well ([plan](PLAN.md)).
+- **One start.** The interval is replay error, not training luck. The first start, taken to 100,000 as well, gained more (below).
+
+**It repeats: the first start taken to 100,000 updates makes 9.92M Tetrises a life (8.70–11.31M) at a 40.2% Tetris rate, 1.57 times what it made at 50,000 (1.34–1.85).** By the [rule set before training](PLAN.md#does-it-repeat-seed-54-to-100000-updates-fixed-24-december-1140-utc-before-any-of-its-updates-past-4000) that's a repeat: at least 1.2, with the interval above 1. Network `models/tetris-s24-36-24-96-steady40-54-long.bin`, played at 3,664,817,195 points a life.
+
+| Start | 50,000 updates | 100,000 updates | Times as long | Replay seeds |
+|---|---:|---:|---:|---|
+| Second, 61 | 6.08M (5.54–6.67M) | 7.81M (6.88–8.85M) | 1.28 (1.10–1.50) | 49 to 56 |
+| First, 54 | 6.30M (5.72–6.93M) | **9.92M (8.70–11.31M)** | 1.57 (1.34–1.85) | 61 to 68 |
+| **Both** | | | **1.42 (1.27–1.59)** | |
+
+Usual search, eight replay seeds for each network ([data](results/tetris-larger-steady40.csv)). "Both" is the average of the two log ratios. The intervals are replay error only, and two starts say little about training luck.
+
+**With best 3 above -14.6 it makes 16.3M (14.3–18.6M), 1.63 times its 50,000 (1.36–1.96).** Same tool and seeds as the table above, 51 and 52 ([data](results/tetris-larger-steady40-long-search.csv)):
+
+| Player | Usual search, above -10 | Above -14.6 | Tetris rate at -14.6 | µs a move, usual / -14.6 |
+|---|---:|---:|---:|---:|
+| First start, 100,000 updates | 8.01M (7.05–9.11M) | **16.3M (14.3–18.6M)** | 40.0% | 36 / 53 |
+| First start, 50,000 | 6.68M (5.87–7.61M) | 10.0M (8.8–11.4M) | 40.1% | 33 / 56 |
+| Second start, 100,000 | 8.28M (7.28–9.41M) | 13.0M (11.5–14.7M) | 40.1% | 34 / 49 |
+
+- **It looks better than the second start's long run, but that isn't settled.** Above -14.6 it's 1.25 times as good (1.05–1.50) on the same two seeds, at 8% more time a move. With the usual search on those seeds the two are level, 0.97 (0.81–1.16).
+- **The usual search's gain is smaller on these two seeds,** 1.20 times (1.00–1.44), than on the eight the rule used.
+- **Score:** 49.72% of max at a 39.9% rate, 1M pieces with the usual search, no deaths ([data](results/tetris-larger-steady40-play.csv)). At 50,000 it was 49.71%: the extra training buys life, not points a piece.
+- **The well moved a little:** column 10 has 76% of the Tetrises and column 9 has 22%, against 78 and 20% at 50,000 ([data](results/tetris-larger-steady40-wells.csv)).
+- **Not quite a clean doubling.** Its 50,000 run met the old 3M price ceiling for updates 12,400 to 12,500, and this one didn't.
+- **Cost:** about 24 core-hours past its start. [Log](results/tetris-larger-steady40-log-54-long.csv), [rate table](results/tetris-larger-steady40-rates-54-long.csv).
 
 #### Rows only at a 40% Tetris rate: about a ninth of the Tetrises at equal time
 

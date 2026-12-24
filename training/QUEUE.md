@@ -32,6 +32,8 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 
+**Everyone, from 24 December (Andrew):** save new screenshots and plots as AVIF (quality 60, 4:4:4), not PNG. It's about a seventh of the size.
+
 ## Waiting
 
 | | Item | Why it matters | Best fit | Waits for |

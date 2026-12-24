@@ -764,6 +764,27 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second 
 - Under the first rule for a lost goal, log loss a board: the table 1.173, the network 1.055. Teaching a board partly what the network says five pieces later (LAMBDA .7 or .9) gives 1.051 and 1.052. Random starting weights: 1.065. ([numbers](results/predict-training-first.csv))
 - Under Andrew's rule, with LAMBDA .8: 1.151 for the table, 1.035 for step 1's shape and 1.040 for one twice as wide from random weights. ([numbers](results/predict-training-second.csv)) More games, smaller networks and the final test weren't reached.
 
+## One network, many strengths: units switched on in a fixed order (sample, written 24 December, 00:49 UTC, before any of its numbers)
+
+Andrew's direction for the weak player (24 December Sydney), by way of the coordinator: "love the idea of a single network learning to play well with different levels of fixed activation." Led by Turbo12; Turbo9 measures it and draws the pictures. **The real training waits for Andrew's yes.** This is a 27-minute sample to judge by.
+
+**The design** ([`src/units.c`](src/units.c)):
+- **The slider** is N, the hidden units switched on, 0 to 64, always the first ones. Everything else is cut in step: N/64 of the 24 row features, the 16 column features and the 16 filters, rounded up. Both hidden layers lose the same units. At N = 1 there's one of each, and at 0 the player sees nothing. The clock is always on.
+- **One set of weights.** Only the biases of the hidden units and outputs are each setting's own. That's how it's told its setting, and it lets a weak setting state other chances from the same units.
+- **Training** is step 1's, with one setting for each update of 1,000 decisions. A setting has its own 64 boards in play, so it learns on boards it gets itself into. Its targets come from its own units, so it learns what a board is worth when the rest is played at its strength.
+- **Which setting:** all units a third of the time, else one of 18 others evenly.
+- **Goals** are step 1's ten outputs. After the goal: one more, then the most still possible.
+- **No search,** so no pruner to weaken. In training the last piece is exact, and so is the table for the end of a ten. In play the weak player knows neither.
+- **A slider without steps,** in the real training: the last unit fades in, and biases are blended between settings.
+
+**The sample:** four runs, one core each, 27 minutes: from step 1's network with its heaviest units first (two learning rates), and from random weights (all units a third or a tenth of the time). The better start goes to Turbo9. That's a choice by eye from four, and says little about how strong the finished network will be.
+
+**What it should settle:** does strength fall evenly towards nothing or off a cliff, and does play with 1 to 10 units look like a person's?
+
+**The real training,** if it's wanted: about 48,000 to 96,000 updates at .3 s, so 4 to 8 hours a run, one core each, two seeds or more side by side. Its test would be: all units within a point of step 1's network at goals 5 to 9; more units never worse; and N reaching under half a Tetris a game.
+
+**Risks:** a cliff in the first few units; full strength suffering from weights shared with weak settings; settings between the trained ones.
+
 ## Dropped: players of any skill, going for n (23 December)
 
 **Dropped at 22:43 UTC, 23 December, by Andrew,** who prefers [players that are really weakened](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read). The provisional runs stopped there and never became step 2: choice (a) at 35,520 and 34,960 updates of 48,000, choice (d) at 12,000 of 48,000, and a second run of it with another seed at 10,320. The notes as they were:

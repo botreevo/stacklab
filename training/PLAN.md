@@ -1934,6 +1934,8 @@ Taken over from the plan above, as asked by the coordinator. The players change:
 - **How much of the gap is deaths:** the pieces a player didn't get to play, times its own Tetrises a piece. That's what dying lost it. The gap in what dying lost, as a share of the whole plain gap, is the deaths' part. The gap in races that both finish is given beside it.
 - **No pass mark:** it's the base the other arms are measured from. **Expected:** 590 to 630 as above, so 60 to 100 behind, nearly all of it deaths. At 1,000 pieces they [died with over 340 pieces left](RECIPE.md#the-same-players-at-1000-pieces) in 2.2 and 2.6% of races, and made 0.3 fewer Tetrises than the record player there in the races they finished.
 
+**Done, 24 December, 13:01 UTC: 87.9 ± 2.1 behind, and dying is more than all of it.** 603 Tetrises against 690.6 with luck out. They end 205 and 195 of 512 races early, against 28. In races both finish they make 30.1 ± 1.0 more than the record player ([results](RECIPE.md#the-same-players-at-10000-pieces)). So the arms that price dying (C, D and E) go after the right thing.
+
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
 How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.

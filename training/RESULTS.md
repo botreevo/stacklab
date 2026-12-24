@@ -4819,7 +4819,19 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
-## Training the 10,000-piece dial at its race's prices: probably a little better
+## Training the 10,000-piece dial at its race's prices: nothing left of it with search
+
+**With search, the dial trained mostly at the prices its race goes through leads the [record player](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) by 0.5 ± 0.8 Tetrises with luck out, which isn't a gain.** The 95% range is −1.1 to +2.2. A [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training) asked for at least 2 and more than 2.5 standard errors, so it isn't raced again. 1,024 races each with search on blocks 600–603, the record's setting (best 3 two ahead, 1 reply, 97% of replies kept), each with its own pruner and rate table:
+
+| With search | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris | ms a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| New draw, seed 1 | 689.8 ± 2.4 | **691.4 ± 0.6** | 73.56 ± 0.25 | 70.4% | 75 | 0 | 1.12 |
+| Record player | 690.5 ± 2.1 | 690.8 ± 0.6 | 73.67 ± 0.22 | 70.3% | 76 | 0 | 1.12 |
+| Lead, paired | −0.7 ± 3.1 | **+0.5 ± 0.8** | −0.11 ± 0.33 | | | | |
+
+By block it's −0.5, +3.1, +0.1 and −0.5, each ± 1.5 to 1.8. The same network led by 3.4 ± 1.3 without search. So either that was partly luck, as the second seed suggests, or search already finds what it had learned. [Every race](results/grown-dial/race-draw-97.csv); the record player's are `grown97` in [new-pruner-97.csv](results/grown-dial/new-pruner-97.csv).
+
+### Without search: probably a little better
 
 **Trained mostly at the prices a 10,000-piece race goes through, the dial leads the same training with the old draw by 1.0 ± 1.3 Tetrises in the clean repeat, and by 2.2 ± 0.9 over both seeds,** without search and with luck out. The mean just passes a [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training), but it leans on seed 1's 3.4 ± 1.3, which was already known when seed 2 became the judge. The repeat by itself shows nothing.
 
@@ -4837,7 +4849,6 @@ The dial normally trains at prices of a life from 3 to 60,000 Tetrises, evenly o
 
 - **The errors are the luck of the races only.** They leave out how much one training differs from the next, which two seeds can't measure well.
 - **It doesn't seem to die more,** though higher prices show it fewer deaths in training: 280 races ended early with the new draw, 293 with the old.
-- Whether it survives search comes next.
 
 Every race: [seed 1](results/grown-dial/race-draw.csv), [seed 2](results/grown-dial/race-draw-2.csv), read by [`racedraw.py`](tools/racedraw.py). Turbo12 trained and raced seed 2.
 

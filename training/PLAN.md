@@ -1475,6 +1475,19 @@ In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this st
 - **Limits known now:** one network, and one fit of each kind. The playouts used base's pruner, for every player here. Whatever is chosen still has to be run whole, from a new seed.
 - **Expected:** fit-25 and fit-10 level within 0.02, labels-900 level, borrowed-table ahead by 0.01 to 0.02, no-pruner 0.05 to 0.10 behind.
 
+## The simplest recipe at 1,000 pieces (fixed 24 December, 09:20 UTC, before its prices and any race)
+
+[One command](RECIPE.md#the-whole-command-from-a-new-seed) makes players 0.18 Tetrises a race behind the record at 340 pieces, from both seeds. Does it hold in longer races, with nothing trained for them? Asked by the coordinator.
+
+- **Players:** both seeds' finished players, `simple-20261224` and `simple-20261225`, each with its own pruner and table, `PRUNE=99,.8`, up to three ahead. Against the [1,000-piece record player](RESULTS.md#1000-pieces-confirmed) at .0004 with `LATER_WORTH=44`.
+- **No price on dying for the recipe's players.** That price needs a network's chance of surviving, and theirs was never trained (`SURVIVAL=0`). The record player got its from another network. So the same 340 record network without that price, stored at .0004, is given beside it. It shows how much of the gap is that price.
+- **Price rule:** equal time by the clock. Each player's price of a look is set against the record player's time a move, both `SWIFT=1`, by 240 races on block 60 taking turns, until the ratio is within 0.02 of 1. Nothing else runs then, and no score is looked at.
+- **Races:** 4,096 of 1,000 pieces each on development blocks 8–23, once, the same pieces for all. The record player's and its network's races there are stored. This build repeats 4 stored races of each exactly, with their luck. Those blocks were used to check the record player before its confirmation, which may flatter it a little.
+- **Measure:** Tetrises a race, paired, luck out by taught seed 1, ± race luck. Expected error 0.08 a seed.
+- **As close as at 340 pieces** would be 0.54 behind: 0.182 for every 340 pieces. **It holds** if the mean of both seeds is less than 0.80 behind with two errors added, and neither seed is over 1.00 behind. **It doesn't** if the mean is over 0.80 behind with two errors taken off. Between those, it's unclear and said so.
+- **Beside it:** the seeds against each other, plain differences, Tetris rate, NES score, topping out, and dying with over 340 pieces left.
+- **Expected:** 0.5 to 0.9 behind. They have no price on dying, and early deaths cost the record network without it about 0.1.
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.

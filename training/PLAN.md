@@ -3019,6 +3019,8 @@ The best of each column, luck out, goes on. These races choose and prove nothing
 
 Beside every score: Tetris rate, topping out, and dying with over 340 pieces left. Times are the average over all scored races. No reserved block is used. **My guess:** +0.1 to +0.2 at the old time, and little more after that, because most deaths early on [can't be seen coming](RESULTS.md#fewer-early-deaths-at-1000-pieces).
 
+**Done, 09:43 UTC: it passes.** +0.169 ± 0.054 in the old time, by spending more on boards with holes, and nothing slower beat that by 0.10 ([results](RESULTS.md#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see)). A reserved-block confirmation waits for [the new pruner's races](#the-new-pruner-in-1000-piece-races-fixed-24-december-0855-utc-before-any-of-its-races), so both can go in one, and for the coordinator's yes.
+
 ## The new pruner in 1,000-piece races (fixed 24 December, 08:55 UTC, before any of its races)
 
 [Turbo9's pruner](RESULTS.md#the-new-pruner-at-1000-pieces) gains the 1,000-piece record player 0.122 ± 0.022 Tetrises a race by playouts, at equal boards valued. At 340 a race gave about 70% of what playouts said, so 0.08 to 0.12 is expected here. Asked by the coordinator: does a race show it?
@@ -3030,6 +3032,8 @@ Beside every score: Tetris rate, topping out, and dying with over 340 pieces lef
 - **A new record needs reserved blocks,** which wait for the coordinator's yes. If the time curve above also passes its mark, it's one confirmation of pruner and time together, planned then.
 
 Beside the score: Tetris rate, topping out, dying with over 340 pieces left, and time a move.
+
+**Timed, 09:44 UTC:** 616 µs a move with the new pruner against 611, 0.8% more, so the settings stay and the races have started.
 
 ## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:15 UTC, before any life at a new setting)
 

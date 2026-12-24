@@ -4392,6 +4392,47 @@ It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race fl
 
 [Every race](results/confirmation-10000.csv)
 
+### What more time buys at 1,000 pieces: +0.17 Tetrises for twice the usual, then nothing we can see
+
+**In the time the record took, the record player now makes 0.169 ± 0.054 more Tetrises a race** (8,192 races on blocks 8–39, luck out). That passes the mark set beforehand, 0.10 and three standard errors, though only just: 3.1. It isn't a record, because these are development blocks. [The plan](PLAN.md#what-does-more-time-buy-at-1000-pieces-fixed-24-december-0550-utc-before-any-scored-race-of-it).
+
+**The way to spend it is on boards with holes.** With a hole or more, keep .98 of the pruner's odds at a price of .0001; elsewhere, the usual .8 at .0004. `MORE_ON_HOLES=1`, with `HOLES_FROM=1 HOLES_KEEP=.98 HOLES_PRICE=.0001`.
+
+| 8,192 races | More on holes | Record player as it was |
+|---|---:|---:|
+| Tetrises of 100 | 72.14 | 71.99 |
+| Plain difference | +0.148 ± 0.114 | |
+| Tetris rate | 74.7% | 74.5% |
+| Tops out | 19.5% | 19.3% |
+| Dies with over 340 pieces left | 2.0% | 1.9% |
+| Time a move | 1.24 ms | 1.23 ms |
+
+The two halves gave +0.118 ± 0.073 (blocks 8–23) and +0.218 ± 0.081 (24–39). It doesn't die less: the gain is in the Tetris rate.
+
+**The curve,** 2,048 races a setting on blocks 8–15, against the usual setting:
+
+| Time a move | Setting | Tetrises, luck out | Tops out |
+|---:|---|---:|---:|
+| 0.64 ms | usual: .8 kept, .0004 | 0 | 18.7% |
+| 1.24 ms | more on holes, as above | +0.188 ± 0.094 | 18.8% |
+| 2.16 ms | .95 kept, .0001 | +0.173 ± 0.110 | 18.6% |
+| 4.94 ms | .95 kept, .000008 | +0.225 ± 0.111 | 20.9% |
+
+By the plan's rule, more time stops helping at 1.24 ms: nothing slower beats it by 0.10. That's weak evidence, since those comparisons have errors of about 0.11. A second gain of 0.1 or 0.2 could hide there. 340 pieces also gained [little beyond the old time](#what-a-faster-player-buys-tetrises-against-time-a-move).
+
+**How to spend it,** 1,024 races each on blocks 0–3. These chose the settings above, so the best are flattered:
+
+| About twice the usual time | | Three to four times | |
+|---|---:|---|---:|
+| .8 kept, .0001 | −0.142 ± 0.122 | .8, .00001 | −0.006 ± 0.124 |
+| .9, .00025 | +0.101 ± 0.173 | .95, .0001 | **+0.478 ± 0.160** |
+| .95, .0004 | +0.176 ± 0.168 | .98, .0002 | +0.329 ± 0.163 |
+| **Holes: .98, .0001** | **+0.355 ± 0.149** | Holes: .98, .00001 | +0.362 ± 0.161 |
+
+A lower price alone bought nothing. Every setting that kept more replies came out ahead, though most by less than their error or little more.
+
+[Races](results/time-1000/races.csv.gz) (`usual SWIFT=1` is the record player beyond its stored races), [times of every setting tried](results/time-1000/times.txt).
+
 ## Long races: 1,000 and 10,000 pieces
 
 **With search, the two students continued at horizon 500 are our best players over 10,000 pieces,** [since confirmed for seed 2](#10000-pieces-confirmed). In these development races they score 67.2% and 67.5% of the maximum score, against 63.3% for the student and 62.1% for the generator with the same search. Search helps long races mostly by keeping the player alive.

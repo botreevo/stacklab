@@ -4323,6 +4323,17 @@ Steps, on the 400,000 positions already there:
 
 **Passes on even files, read once, 22:05 UTC: +2.4 ± 0.5 Tetrises a race,** luck out, ten largest moves 48% of the variance, so settled. Always looking three ahead gives +4.9 ± 0.6 on the same files. It's a candidate for reserved blocks, if the race of the plain version agrees and its time holds on a quiet core: `MARGIN=13 FIRST=250 tools/deeprace.sh OUTDIR time`.
 
+### Confirming the deeper look on fresh blocks (fixed 24 December, 23:00 UTC, before the repaired race above is read and before any race of this version)
+
+**Only if the repaired race of the plain version passes its rule.** The question: does the deeper look make a new record player at 10,000 pieces, at the record's own time?
+
+- **Player:** the record player with `MARGIN=13 FIRST=250`, everything else as in [`tools/deeprace.sh`](tools/deeprace.sh). It took 0.97 times the record player's time on Turbo1's quiet machine.
+- **Races:** 4,096 of 10,000 pieces, blocks 948-963, given out by the coordinator and never used before, against the record player's on the same pieces, played by Turbo2. Nobody looks at a score of either until both are complete. Read once.
+- **The test:** Tetrises a race, paired, luck out. **It's the new record player if it leads by more than 2.5 standard errors,** the larger of by race and by part of 64 races. Expected error 0.4, expected lead 2.4 from positions, less if the player's mistakes are the judge's too.
+- **Given beside it:** the lead as played, NES score, and races ended early for both. If the plain lead is negative by more than two of its own errors, that is said in the first line and it's no record.
+- **Check of the program first:** it has to make the same moves with `MEMO` and without in ten races, some of which end early.
+- **The figure found here is the one to quote,** not the one from positions.
+
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)
 
 [The second 11,700 updates bought 3.6 ± 1.4 Tetrises](#what-did-the-record-dials-second-leg-of-training-buy-fixed-24-december-1730-utc-before-its-races-approved-by-the-coordinator) without search, so the dial isn't trained out. This is one leg of 46,800 more, from the record network, three times all it has had.

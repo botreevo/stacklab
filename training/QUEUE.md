@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 21:42. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 21:49. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -25,7 +25,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo9 | **Endless at 50%: is a network trained for that rate much better than the 40% one re-priced?** A pair at 19,500 updates. Done: Tetrises a life at about 0.1 ms: 53M at a 30% rate, 43M at 40%, 11M at 50%, 0.8M at 60%, estimated from replays | A long run at 50% only if this gives 1.5 times or more | ~01:00 on the 25th |
 | Turbo10 | 10,000 pieces, longer training of the record dial: seed 6's pruner and 1,024 races with search on 600–603. Done: training only at race prices adds nothing with search, +0.5 ± 0.8 Tetrises, so it stops | To be chosen | ~21:50 |
 | Turbo11 | **10,000 pieces: looking three ahead at close calls passes on positions,** +5.18 ± 0.45 Tetrises a race, and Turbo1 races it. Now four ahead on 100,000 of the same positions, and a version at the record's own time | Reads that race, then the longer training's three seeds together, with search | ~21:30, race ~22:00, seeds ~22:45 |
-| Turbo12 | 10,000 pieces, longer training of the record dial: seed 5's pruner, then 1,024 races with search on 600–603 | To be chosen | ~22:05 |
+| Turbo12 | 1,000 pieces: does looking three ahead at close calls pay more than ordinary search given the same time? By positions first. Done: seed 5 of the longer 10,000-piece training, raced and unread | A race if it does; dropped for a 10,000-piece confirmation if one is due | ~23:30 |
 | Turbo13 | Perfect tens: a third piece ahead at near ties, on the same 100,000 deals as today's player. Done: the rest of the chance is lost all along the game, and more search wins back about 5% of all tens (5.4 ± 1.4, estimated) | If it wins, its live % and a new package; then on paper, whether playing choices out could win more | ~22:10 |
 | Turbo14 | **The 40% endless player trained twice as long, from a second start.** Done: 100,000 updates make 13.0M Tetrises a life (11.5 to 14.7M) at a 40.1% rate with today's search, against 10.4M at 50,000 | If it repeats, saved networks from the middle of training compared, to see whether 200,000 is worth it | ~22:00 |
 | Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** four versions with a part left out, training. Done: small sizes to 105,600 updates, every size gains and the order doesn't change | Races of the versions, then what the result points to | trained ~22:10, raced ~00:00 UTC |

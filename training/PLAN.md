@@ -1782,6 +1782,16 @@ The larger dial is our best player at 10,000 pieces, but at 1,000 it loses to th
 - **Worth more work** if the best of the three leads by at least 2 Tetrises and more than 3 standard errors, three because it's the best of three. Then it's raced on other development blocks, and its time a move is measured, since the record player is slower.
 - **My guess:** +1 to +3, best at 1,000 or 2,000.
 
+**Done, 02:15 UTC: it helps a little, under the bar, so it stops.** Less the dial alone, on the same pieces ([races](results/late-10000/races.csv); the dial alone is [here](results/dial/larger-high-10000.csv)):
+
+| Taking over with this many left | Tetrises, luck out | Plain | Topped out (dial alone: 23 of 160) |
+|---:|---:|---:|---:|
+| 340 | +0.75 ± 0.16 | +0.31 ± 0.29 | 23 |
+| 1,000 | **+1.45 ± 0.26** | +0.39 ± 0.55 | 26 |
+| 2,000 | +1.14 ± 0.52 | +0.86 ± 0.97 | 20 |
+
+The gain is real but small, and it's flattered a little by being the best of three. It costs time as well: the record player is slower a move.
+
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
 
 **Not started, 23:52 UTC.** The gain expected below is only +0.03 to +0.10 Tetrises, and pricing these deaths in the search showed no more than +0.14 ± 0.08 over the same network without it.

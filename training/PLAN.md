@@ -3061,6 +3061,13 @@ Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life 
 
 **Changed at 07:30 UTC, after seed 51's first pass:** the two-ahead settings are replayed again with 10, 20, 10 and 10 replays a board, not 10, 5, 5, 5. My mistake: about one replay in 20 reaches the next level, so 5 a board left a quarter as many boards at each stage, and 2 to 7 deaths at the end. All four fail the rule of 30 above, so none is used ([the thin rows](results/tetris-steady40-far-thin.csv)). The new counts should give about 70. The change is made for all four, whatever they showed.
 
+**Added at 09:30 UTC, after seed 51 for every setting but two ahead above -14:** two combinations. Two ahead above -12 on top of today's search made 20.0M, as many as searching every board, and starting it at -13 made no more (19.7M). So more boards searched one ahead is the part still growing, and the two haven't been tried together:
+
+- **Best 3 above -15, two ahead above -12:** about 135 µs. If the gains multiply, about 30M.
+- **Best 3 on every board at 1.85 times the price, two ahead above -12:** about 625 µs, about ten times today's.
+
+Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not beaten, as above, and seeds 53 and 54 for the best two that remain.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

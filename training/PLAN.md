@@ -2941,7 +2941,8 @@ Turbo10's [regrown dial](models/tetris-s24-36-24-96-high-dial-3.bin) plays with 
 | Lead, paired | +4.4 ± 3.0 | **+2.9 ± 0.9** | +0.45 ± 0.32 | | | |
 
   By block: +6.2 ± 2.0, +3.2 ± 1.4, +2.6 ± 2.0 and −0.2 ± 1.7. It doesn't make the player end fewer races early. In the 867 races both finish it leads by 2.3 ± 0.6 with luck out, 0.8 ± 0.6 as played.
-- **Step 2 is next,** at .9349 on blocks 26–27 against the record player. Fixed before any of it: its lead counts as shown at more than 2.5 standard errors, as in step 1.
+- **Step 2 is next,** at .9349 against the record player, 1.02 ms a move each. Its lead counts as shown at more than 2.5 standard errors, as in step 1.
+- **Step 2 made larger, 10:11 UTC, before any of it was read:** 1,536 races, blocks 26–27 and 600–603, where 512 on blocks 26–27 were planned. I expect a lead under 3, which 512 can't show, so the coordinator asked for more. Expected error 0.8. Blocks 600–603 were never used to choose this pruner, and nothing has been read from them. The record player's races there are the same ones [the network comparison](#how-much-of-the-new-10000-piece-record-is-the-network-fixed-24-december-0913-utc-before-any-race) needs. Read once, when all are done; blocks 600–603 alone are given beside it. If it passes, I propose a reserved confirmation at equal time.
 
 **It passes offline** (09:23 UTC, 503,000 new boards; 3.1 million to learn from). Value lost at as many replies kept as the old pruner, errors over blocks:
 

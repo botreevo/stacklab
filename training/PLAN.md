@@ -2137,7 +2137,7 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 **Result (24 December, 22:49 UTC): it repeats.** 9.92M against 6.30M Tetrises a life, 1.57 times (1.34–1.85). The two starts together: 1.42 (1.27–1.59). With best 3 above -14.6 it makes 16.3M (14.3–18.6M). [Full result](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
 
-### Does doubling once more still pay? Seed 54 to 200,000 updates (fixed 24 December, 23:05 UTC, before any of its updates past 75,000; asked by the coordinator 22:57)
+### Does doubling once more still pay? Seed 54 to 200,000 updates (fixed 24 December, 22:58 UTC, before any of its updates past 75,000; asked by the coordinator 22:57)
 
 From 50,000 to 100,000 updates made [1.42 times the life over two starts (1.27–1.59)](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate). A larger network, averaging the weights and a longer finish all failed to beat that at equal time, so length is the one thing still known to help.
 

@@ -2930,6 +2930,16 @@ Turbo10's [regrown dial](models/tetris-s24-36-24-96-high-dial-3.bin) plays with 
 - **Order:** this goes before the small network, as the coordinator asked. Script: [`tools/prunedial.sh`](tools/prunedial.sh).
 - **The races are Turbo10's from here (24 December, 09:35 UTC, before any of them),** by the rules above. Shares: 0.7234 for the old one's 80%, 0.9349 for its 97%. On block 23, 8 races each, they value 299.7 boards a move against 300.2, and 518 against 522. On a quiet core, the fastest of three turns: 0.65 ms against 0.65, and 1.02 against 1.02. While checking this I saw move counts, not scores: the new pruner's player ended one of the 8 races early on block 23, and one of 2 on block 60.
 - Step 2's opponent, the regrown dial at 97%, is now the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), so step 2 is also the test against the record at equal time.
+- **Step 1 passes, read once 24 December, 10:10 UTC:** 2.93 ± 0.88 Tetrises ahead of the old pruner with luck out, 3.3 standard errors, at the same time a move ([every race](results/grown-dial/new-pruner-80.csv); the old one's are in [search.csv](results/grown-dial/search.csv) and [check.csv](results/grown-dial/check.csv), `grown`). 1,024 races with search on blocks 24–27:
+
+| Regrown dial, 0.65 ms | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris |
+|---|---:|---:|---:|---:|---:|---:|
+| New pruner | 690.5 ± 2.0 | **689.4 ± 0.5** | 73.69 ± 0.21 | 70.2% | 86 | 0 |
+| Old pruner | 686.1 ± 2.4 | 686.5 ± 0.7 | 73.25 ± 0.25 | 70.2% | 82 | 0 |
+| Lead, paired | +4.4 ± 3.0 | **+2.9 ± 0.9** | +0.45 ± 0.32 | | | |
+
+  By block: +6.2 ± 2.0, +3.2 ± 1.4, +2.6 ± 2.0 and −0.2 ± 1.7. It doesn't make the player end fewer races early. In the 867 races both finish it leads by 2.3 ± 0.6 with luck out, 0.8 ± 0.6 as played.
+- **Step 2 is next,** at .9349 on blocks 26–27 against the record player. Fixed before any of it: its lead counts as shown at more than 2.5 standard errors, as in step 1.
 
 **It passes offline** (09:23 UTC, 503,000 new boards; 3.1 million to learn from). Value lost at as many replies kept as the old pruner, errors over blocks:
 

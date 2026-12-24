@@ -32,6 +32,7 @@
    updates and c over Slow. Every 100 updates the price goes a tenth of the way to the estimate, on a log scale,
    and by at most a factor of 2 in 1,000 updates, between Least and Most. */
 #define TESTING
+#define WITH_RATES // both.c's rate table and toCome
 #include <stddef.h>
 #include "both.c"
 #undef TESTING
@@ -224,6 +225,16 @@ static void keep(const char *name,Progress p){
  char tmp[100];sprintf(tmp,"%s.tmp",name);m.price=price;
  FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&regions,sizeof regions,1,f)==1)&&(!aim||fwrite(&lately,sizeof lately,1,f)==1)&&(!averages||fwrite(&averaged,sizeof averaged,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
 }
+#if DIAL
+static void drawAsRace(void){ // the share RACE_DRAW of the settings drawn as a race of 10,000 pieces goes through them, from the rate table RATES
+ raceShare=atof(getenv("RACE_DRAW"));assert(raceShare>0&&raceShare<=1);readRates(getenv("RATES"));
+ for(int n=1;n<=10000;n++){ // a price between two settings is split between them
+  double u=log(1200*toCome(n,1)/(DIAL_LOW))/log((DIAL_HIGH)/(DIAL_LOW))*(DIAL-1);u=fmin(DIAL-1,fmax(0,u));int i=u;
+  raceOdds[i]+=(1-(u-i))/10000;if(u>i)raceOdds[i+1]+=(u-i)/10000;
+ }
+ for(int i=0;i<DIAL;i++)if(raceOdds[i])fprintf(stderr,"%.1f Tetrises: %.2f%%\n",dialPrice[2+i]/1200,100*raceOdds[i]);
+}
+#endif
 #ifndef CHECKING
 int main(int argc,char **argv){
  if(argc!=8||strcmp(argv[1],"run")){fprintf(stderr,"usage: %s run SEED UPDATES FALL KEEP PRICE FROM\n",argv[0]);return 2;}
@@ -235,6 +246,8 @@ int main(int argc,char **argv){
  if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
  if(getenv("AVERAGES")){averages=sscanf(getenv("AVERAGES"),"%lf,%lf",lengths,lengths+1);assert(averages>0&&lengths[0]>=1&&(averages<2||lengths[1]>=1));if(getenv("AVERAGES_FROM"))averagesFrom=atol(getenv("AVERAGES_FROM"));}
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
+ // RAMP=n: the rate rises from nothing over the first n updates. Adam starts without its averages, so a finished network's first steps are too long.
+ long ramp=getenv("RAMP")?atol(getenv("RAMP")):0;
  if(getenv("SOUGHT")){sought=atoi(getenv("SOUGHT"));if(getenv("SOUGHT_ABOVE"))soughtAbove=atof(getenv("SOUGHT_ABOVE"));deeper();assert(sought>0&&!trace&&!DIAL&&!REBORN);}
  if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);
 #if NES
@@ -260,12 +273,13 @@ int main(int argc,char **argv){
 #endif
 #if DIAL
  assert(!adapt&&!trace&&!risky);
+ if(getenv("RACE_DRAW"))drawAsRace();
  if(!p.update){dialLuck.state=seed^0x7a3c91e5u;for(int j=0;j<Streams;j++)live[j].horizon=firstSetting(j);}
 #endif
  if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();
  while(p.update<updates){
-  long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
+  long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);if(r<ramp)learningRate*=(double)r/ramp;
   if(risky)jump();
   if(trace)collectTraced();else collectBoth();
   if(corrects)correct();

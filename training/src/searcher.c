@@ -77,7 +77,16 @@ static Board start;static float perPoint;
 static int deeper;void searcherDeeper(int n){deeper=n;}
 static float aimed(Board b,int n){
  if(!weight)return value(b,n);
- if(deeper&&!b.finished&&b.linesCleared<gameEnd)return outlook(&b,&start,n,deeper>1?deeper:0)/perPoint-(b.score-start.score);
+ if(deeper&&!b.finished&&b.linesCleared<gameEnd){
+#if SWIFT
+  const Skyline *whose=skyline;skyline=0; // the search is asking about another board
+#endif
+  float v=outlook(&b,&start,n,deeper>1?deeper:0)/perPoint-(b.score-start.score);
+#if SWIFT
+  skyline=whose;
+#endif
+  return v;
+ }
  return worth(&b,&start,n)/perPoint-(b.score-start.score);
 }
 /* AT_ROOT in the environment: the last boards of the search go without the trained correction. Each landing of the piece in hand

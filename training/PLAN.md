@@ -3557,6 +3557,8 @@ Pooled over the three pairs, pruned lives are 18% shorter, 1.9 joint errors. Aft
 - **Change at 13:23 UTC, before the last stage of the first such life began:** my lives with the fix use replays 10, 20, 20, 10, not 20 in the last stage. Replays are mostly boards above -10, which the fix searches whole, so they take about as long as unpruned ones. The joint error with an unpruned life is mostly the unpruned one's, so little is lost.
 - **Full lives with the fix on `steady40-54` are off** (the coordinator, 13:26 UTC). Turbo5 instead compares how often each player climbs into danger. My one life, in its last stage, is finished as a check when there's room.
 - **Does this pruner carry over to `steady40-61-long`? (fixed 13:30 UTC, before its offline comparison)** Same comparison, that network and its price, boards on the way to danger from its own play. Only boards up to log risk -10 count, as the rest are searched whole. It carries over if, one ahead at each share, the gain kept in ordinary play and towards danger, under -14 and from -14 to -10, is nowhere lower than for `steady40-54` by more than two joint errors. If it is, I teach a new one from that network's labels, by the same recipe, and it's used if it keeps more.
+- **It doesn't carry over, by the letter of that rule (13:48 UTC).** In ordinary play with the risk under -14, at a 95% share, it keeps 99.19 ± 0.26% on the longer-trained network against 99.77 ± 0.06%, 2.2 joint errors less. At the 90% in use it's 98.13 ± 0.66% against 99.28 ± 0.12%, 1.7 less. From -14 to -10, and towards danger, it keeps as much or more. The difference matters little: no search costs only 3 points a move there, so the 90% share loses about 0.06. But the rule is the rule, and a new one takes half an hour. [Data](results/endless-pruner/longer/).
+- **The new one replaces it if (fixed before its labels were made)** at 90%, one ahead, on the same boards, it loses fewer points a move in ordinary play up to -10, and towards danger from -14 to -10 it isn't worse by more than two errors. Otherwise the present one is used for this network.
 
 ## Luck counted as push: what TurboStack deals today, and myths at the same push (fixed 24 December, 12:52 UTC, before any hunt was played; the app's levels 1, 2 and 5 had been)
 
@@ -3579,6 +3581,14 @@ Andrew's question, through the coordinator. **Measuring only:** nothing is built
 - s for a wanted push is found by playing: a grid of s, a line between the logarithms, then the final games on other deals. The push really dealt is given with each result, and must be within 3% of what was wanted.
 
 **Without finding s by playing:** (a) R is the root mean square of (worth less the seven's average) at level 0, and s = push / R at every level, in both games. (b) Every deal scaled by its own spread, in the hunt only. A deal where all seven are worth the same can't be given any push and counts with 0.
+
+**Changed at 13:27 UTC, after the rough table, by Andrew through the coordinator: in the hunt, worth is the chance itself, not its logarithm.** No floor, and 0 for a piece that ends the hope. So x = s times (chance less the seven's average). The logarithm runs were stopped, the second floor dropped.
+
+- **First, old beside new** at levels 0, 1, 2, 5, 10 and 20: old is `ten-luck.js`'s own odds and powers, new is this rule at push level x P5 / 5. Same draws, player, solver and games on both sides, and one level 0. Two tables, one for each way of dealing the third from last, never mixed.
+- **Worth is in real units:** 12.25 times the plain chance, the chance of ten at level 0 with the last three dealt as there. It's the same in both tables, so that they come from the same games. For the second table that isn't quite the true chance over the last few pieces.
+- Strengths were set on deals 400,000 on, and the tables use 100,000 to 105,999.
+- Then the negative levels, where in the hunt the push lands, how the network's chance and the exact one compare on the same deals with 4 to 8 pieces to come, and (a) and (b) with this rule. (a)'s R comes from level 0 on deals 500,000 on.
+- **In the TurboStack game too:** today's levels, the straight line through P5 and, at +10 and +20, a strength in proportion to the level (6.9 x level / 5), all on the same draws.
 
 ## Teaching the 10,000-piece dial what its own search finds (fixed 24 December, 13:45 UTC, before any labels to learn from)
 

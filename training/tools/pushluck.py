@@ -15,7 +15,7 @@ def mean(x): return x.mean(),x.std(ddof=1)/math.sqrt(len(x))
 def read(name):
     a,d=load(name)
     if a is None: return None
-    if a.shape[1]==10 and name[:3] not in('app','bes'): # the hunt
+    if a.shape[1]==10 and 'best' not in name: # the hunt
         works=a[:,2];n,ms,got,var,low=a[:,3],a[:,4],a[:,5],a[:,7],a[:,8]
         o=dict(games=len(a),myth=mean(works/4),sure=mean((works>0)*1.),push=ratio(ms,n),got=mean(got),short=ms.sum()/2/len(a),deals=n.mean(),R=ratio(var,n),low=low.sum()/ms.sum() if ms.sum() else 0)
         k=len(a)//2;o['halves']=[ratio(ms[i],n[i])[0] for i in(slice(0,k),slice(k,None))];o['full']=int((works>0).sum());return o

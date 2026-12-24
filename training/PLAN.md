@@ -2120,6 +2120,7 @@ In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the
 - **Changed at 13:23 UTC, training done, before any life at 19,500 is estimated:** all lives there use [`searchlives.py`](tools/searchlives.py) instead, which came after this plan. It has a fourth stage and about half the error, starts from boards above -13 whatever the search, and has agreed with the older tool where both were used. It replaces the line above. Replay seeds 47 and 48 and 2M pieces a seed stay, on the 16-bit build, for three players: the larger network above -10, and the benchmark above -10 and at the equal-time setting. The benchmark's 4.07M from the older tool is kept beside its new figure.
 - **At 19,500 updates (12:58 UTC):** 40% costs a price of 3,496,598 Tetrises a life. Column 10 has 78% of its Tetrises and column 9 has 18%. On 1M other pieces it makes 40% with and without search.
 - **Timing with four cores busy was too noisy to use** (the same setting read 52 to 90 µs), so equal time is set on one core with the others idle, the networks in turn.
+- **Equal time, fixed at 13:26 UTC before any life:** the benchmark searches above **-14.6**. It takes 0.960 ± 0.020 of the larger network's time at -10 (71 µs a move against 74), 0.83 at -14.5 and 0.45 at -10.
 
 
 ## Is it the columns or the size? The same weights with columns (fixed 24 December, 03:46 UTC, before any of these starts)

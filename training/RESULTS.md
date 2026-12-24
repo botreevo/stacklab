@@ -1392,7 +1392,7 @@ The win shares have luck out too.
 
 ### Where playing to win gets its edge
 
-**There is an edge from empty boards: 52.5 ± 0.4% of games won against the best 340 player itself, in the same time per move. It arises about equally when behind and when level, and none is seen when ahead.** [The plan](PLAN.md#where-does-playing-to-win-get-its-edge-fixed-23-december-2100-utc-before-any-of-its-test-games) was fixed first. 8,000 new deals from empty boards, 130 lines, search up to three ahead, played once.
+**There is an edge from empty boards: 52.5 ± 0.4% of games won against the best 340 player itself, at equal time in the ordinary build ([the faster one](#the-win-player-in-the-faster-build) is still 10% short of that). It arises about equally when behind and when level, and none is seen when ahead.** [The plan](PLAN.md#where-does-playing-to-win-get-its-edge-fixed-23-december-2100-utc-before-any-of-its-test-games) was fixed first. 8,000 new deals from empty boards, 130 lines, search up to three ahead, played once.
 
 | win share over 50, points | luck out, with the twin's too (fixed as the measure) | luck out | plain |
 |---|---:|---:|---:|
@@ -1482,7 +1482,7 @@ The check: on 240 new deals, today's player that aims to win plays its games aga
 - **It did learn something, but that didn't reach its play.** On 300 deals it hadn't seen, its error on the gaps between landings fell by 0.018 ± 0.008, from 0.558 (points squared), and choosing one piece ahead it gained 0.42 ± 0.13 points a deal on the sampled moves. It was the best of four on those deals, so both flatter it. The player in the check looks up to three ahead, which may already find what the network learned. That wasn't tested.
 - **Four times the labels helped little:** the error was 0.542 after 80,291 positions and 0.539 after 313,591.
 - **Seeing the lines left, alone,** gave +0.2 ± 0.3 and +0.3 ± 0.3 on 120 development deals for two seeds. That's no clear gain either way.
-- **So 52.5% stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. [A few playouts during play](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) do no better than more search. A larger network hasn't been tried.
+- **So 52.5%, at equal time in the ordinary build, stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. [A few playouts during play](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) do no better than more search. A larger network hasn't been tried.
 - **Limits:** today's network plays on after each landing, which leans a little to today's player. A difference of a few tenths either way can't be seen here.
 - [Every changed landing](results/win/close-calls-gate.csv.gz), read by [`tools/wingate.py`](tools/wingate.py); [`src/winfit.c`](src/winfit.c) makes the labels, the fit and the check.
 

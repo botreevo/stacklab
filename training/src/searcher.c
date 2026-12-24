@@ -73,8 +73,11 @@ void searcherWin(const void *from,int piece,int end,const float (*w)[Most],int w
    Least, so that a game that is all but decided takes little time. PRICE keeps its meaning. */
 #define Least 1e-5f
 static Board start;static float perPoint;
+/* A perfect learner of the search's own opinion: every value is instead what a look one piece further says (deeper 1), or two with the best `deeper` replies kept. */
+static int deeper;void searcherDeeper(int n){deeper=n;}
 static float aimed(Board b,int n){
  if(!weight)return value(b,n);
+ if(deeper&&!b.finished&&b.linesCleared<gameEnd)return outlook(&b,&start,n,deeper>1?deeper:0)/perPoint-(b.score-start.score);
  return worth(&b,&start,n)/perPoint-(b.score-start.score);
 }
 /* AT_ROOT in the environment: the last boards of the search go without the trained correction. Each landing of the piece in hand

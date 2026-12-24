@@ -2431,6 +2431,18 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## Can the win player learn its own search's opinion? First, how much there is (fixed 24 December, 11:09 UTC, before any of its deals)
+
+More search is worth [about 2 points of win share](RESULTS.md#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) to the player that aims to win, against a rival whose time stays the same. Part of that might be taught to its correction: at the boards where the search stops, what a look further says the chance to win is. No playouts, so no noise in the labels. Requested by the coordinator. Turbo6.
+
+- **The check, before any label:** a perfect learner. It's today's player at today's price, but every value its search uses is what a look one piece further says, over all seven next pieces with the best reply to each. A network can't do better on these labels. It takes about 20 times as long, which doesn't matter here.
+- **Measured** as before: today's player plays 480 new deals (4080000720 on), and wherever the perfect learner lands elsewhere, both landings are played on, 32 times, for 30 pieces. More search at price .0001 is beside it on the same deals.
+- **Stop if** the perfect learner is worth under 1 point after 30 pieces.
+- **If it's 1 or more,** a network keeps only part. At 340 pieces it learned about a third of a perfect fit to such labels. So if it's 2, I'd expect about +0.6.
+- **Games that would need:** the win share of one game with luck out varies by about 38 points, so ±0.2 takes about 36,000 games of the new win player directly against today's, about 3 hours on four cores. The gate comes first, with about ±0.15 on 480 deals, and there's no race unless it says at least +0.5 and over two and a half errors. Labels get their own plan.
+- **Limits:** labels from two or three pieces further would hold more. At 340 pieces two instead of three cost little. One wasn't tried there.
+- **Time:** about two hours, once [the games at three speeds](#does-aiming-to-win-gain-more-with-more-time-fixed-24-december-1053-utc-before-any-of-its-games) are done. `d:` in [`src/winplay.c`](src/winplay.c).
+
 ## Does aiming to win gain more with more time? (fixed 24 December, 10:53 UTC, before any of its games)
 
 Aiming to win beats the best Tetris player [52.5 to 47.5](RESULTS.md#where-playing-to-win-gets-its-edge) in the same time a move. Is that worth more or less as both get stronger? Requested by the coordinator. Turbo6.

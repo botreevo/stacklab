@@ -2137,7 +2137,7 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 **Result (24 December, 22:49 UTC): it repeats.** 9.92M against 6.30M Tetrises a life, 1.57 times (1.34–1.85). The two starts together: 1.42 (1.27–1.59). With best 3 above -14.6 it makes 16.3M (14.3–18.6M). [Full result](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
 
-## Does seed 54's longer-trained network take the endless record at 40%? (fixed 24 December, 23:00 UTC, before any of these lives; asked by the coordinator)
+## Does seed 54's longer-trained network take the endless record at 40%? (fixed 24 December, 22:52 UTC, before any of these lives; asked by the coordinator)
 
 [The 43-million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) uses seed 61's network at 100,000 updates, `steady40-61-long`. Seed 54's, `steady40-54-long`, did [1.25 times as well with less search (1.05–1.50)](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) but was level with the usual search. Here it takes the other's place in that player.
 

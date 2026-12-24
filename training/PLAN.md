@@ -2030,6 +2030,16 @@ The larger dial is our best player at 10,000 pieces, but at 1,000 it loses to th
 
 The gain is real but small, and it's flattered a little by being the best of three. It costs time as well: the record player is slower a move.
 
+**Beside it: what would more search bring the larger dial?** A look, not a test: block 1, races 0–63, two ahead, its own pruner, luck out, less the confirmed player (best 3, 1 reply, kept to 80%) on the same pieces ([races](results/late-10000/more-search.csv)). Times are with `SWIFT=1`, on a busy machine:
+
+| Search | Kept | Tetrises | ms a move (confirmed player: 0.63) |
+|---|---:|---:|---:|
+| Best 3, 1 reply | 97% | +6.0 ± 3.8 | 1.02 |
+| Best 3, 2 replies | 95% | +5.7 ± 3.2 | 1.36 |
+| Best 6, 3 replies | 97% | +11.3 ± 3.7 | 3.98 |
+
+So six times the time buys about 11 Tetrises, 1.7%.
+
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
 
 **Not started, 23:52 UTC.** The gain expected below is only +0.03 to +0.10 Tetrises, and pricing these deaths in the search showed no more than +0.14 ± 0.08 over the same network without it.

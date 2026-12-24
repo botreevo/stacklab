@@ -2132,7 +2132,7 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 - **One difference from its 50,000 run:** that one met the old price ceiling, 3M Tetrises, for its updates 12,400 to 12,500. The ceiling is 40M now.
 - **Judging:** against seed 54 at 50,000 updates, `models/tetris-s24-36-24-96-steady40-54.bin`, both at a 40% rate with the usual search, on replay seeds 61 to 68, 2M pieces each, `raredeaths.py`, eight for each network. Nothing here has been scored on those.
 - **It repeats** if the ratio is at least 1.2 and its 95% interval is above 1. **Not repeated** if it's under 1.1. Anything else is small or unsettled. The two starts together are given as the average of the two log ratios, with both shown.
-- **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later.
+- **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later. (The state kept is the last save before that, from update 74,400.)
 - **Also reported:** best 3 above -14.6 by `searchlives.py`, seeds 51 and 52, beside the record player's; Tetris rate, percent of max on 1M pieces (seed 1610), core-hours, main well.
 
 **Result (24 December, 22:49 UTC): it repeats.** 9.92M against 6.30M Tetrises a life, 1.57 times (1.34–1.85). The two starts together: 1.42 (1.27–1.59). With best 3 above -14.6 it makes 16.3M (14.3–18.6M). [Full result](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).

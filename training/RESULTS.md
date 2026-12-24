@@ -5756,7 +5756,9 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 
 ### What teaching adds at each size
 
-**32,809 weights: teaching adds 0.232 ± 0.016 Tetrises at 40 µs a move and 0.102 ± 0.013 at 1 ms.** The same lesson as [`own` above](#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions): the record network's two-ahead search, on 974,060 positions of each network's own. Two starts, 4,096 races a player and setting on development blocks 0–15, by a [plan fixed beforehand](PLAN.md#what-teaching-adds-at-each-size-fixed-24-december-0550-utc-before-any-of-its-labels-fits-or-races). 4,245 and 1,001 weights follow.
+**32,809 weights: teaching adds 0.232 ± 0.016 Tetrises at 40 µs a move and 0.102 ± 0.013 at 1 ms.** The same lesson as [`own` above](#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions): the record network's two-ahead search, on 974,060 positions of each network's own. Two starts, 4,096 races a player and setting on development blocks 0–15, by a [plan fixed beforehand](PLAN.md#what-teaching-adds-at-each-size-fixed-24-december-0550-utc-before-any-of-its-labels-fits-or-races). 1,001 weights follow.
+
+**4,245 weights: it adds 0.250 ± 0.021 at 40 µs and 0.328 ± 0.014 at 1 ms.** [Its table](#4245-weights) is below the first.
 
 | Tetrises, luck out | 40 µs | Gain | Gain, plain | 1 ms | Gain | Gain, plain |
 |---|---:|---:|---:|---:|---:|---:|
@@ -5776,6 +5778,25 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 - **Self-play behind each start:** 105,600 updates.
 
 [Every race](results/size-step/32809-races.csv.gz), [the figures](results/size-step/32809.txt), the taught networks of [642556484](results/size-step/32809-642556484.bin) and [2469936583](results/size-step/32809-2469936583.bin). Made by [`size_step.sh`](tools/size_step.sh), read by [`size_step.py`](tools/size_step.py).
+
+#### 4,245 weights
+
+| Tetrises, luck out | 40 µs | Gain | Gain, plain | 1 ms | Gain | Gain, plain |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed 1103189712, start | 21.20 ± 0.02 | | | 22.82 ± 0.01 | | |
+| taught | 21.36 ± 0.02 | +0.16 ± 0.03 | +0.10 ± 0.07 | 23.14 ± 0.02 | +0.31 ± 0.02 | +0.27 ± 0.06 |
+| Seed 3626284108, start | 21.23 ± 0.02 | | | 22.99 ± 0.01 | | |
+| taught | 21.57 ± 0.02 | +0.34 ± 0.03 | +0.22 ± 0.07 | 23.34 ± 0.01 | +0.34 ± 0.02 | +0.45 ± 0.06 |
+| **Both** | | **+0.250 ± 0.021** | +0.16 ± 0.05 | | **+0.328 ± 0.014** | +0.36 ± 0.04 |
+
+- **Still far behind the larger ones:** by 1.30 ± 0.02 at 40 µs and 1.05 ± 0.02 at 1 ms against the record network.
+- **Here teaching is worth more with more time,** the other way round from 32,809 weights.
+- **They top out more often once taught,** 22% against 17% at 40 µs.
+- **Their time is short of the mark on my machine:** 33 µs and about 0.79 ms. The prices give 40 µs and 1 ms on Turbo15's. Taught and start take the same evaluations, so the gains stand. Against larger networks they could be a little better than shown.
+- **The gentler rate** gained 0.234 ± 0.020 at 40 µs, no different.
+- **Self-play behind each start:** 52,800 updates.
+
+[Every race](results/size-step/4245-races.csv.gz), [the figures](results/size-step/4245.txt), the taught networks of [1103189712](results/size-step/4245-1103189712.bin) and [3626284108](results/size-step/4245-3626284108.bin).
 
 ### The same comparison on fresh races
 

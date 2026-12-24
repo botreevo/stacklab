@@ -3284,6 +3284,14 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 
 **10:40 UTC, seed 51 finished.** The two combinations made 18.5M (14.0–24.3M) at 144 µs and 32.0M (22.6–45.2M) at 816 µs. By the rule above, seed 52 goes to the eight settings not beaten on seed 51 by one at least as quick: `3@-10`, `3@-14.6`, `6@-14.6`, `3@-15`, and `3@-14.6` with two ahead at -10, -12 and -14, and `3@-16+2x3@-12*1.85`. That drops `3@-15+2x3@-12`, `3@-16*1.85` and two ahead at -13. The list queued at 09:30 had been drawn up before these results and was replaced before any two-ahead setting ran on seed 52.
 
+**Changed at 12:00 UTC, agreed with the coordinator, before I have seen any life with a pruner:** [Turbo9's pruner](#can-a-pruner-make-the-endless-players-search-cheap-fixed-24-december-1111-utc-before-any-labels-or-training) keeps 98 to 99% of the search's gain offline and makes it several times cheaper. So seeds 53 and 54 go to pruned settings, not unpruned ones:
+
+- **Seed 52 unpruned is finished** as planned, for the comparison.
+- **Times:** pruned and unpruned turn about on one core with the rest idle, five blocks of 100,000 pieces, the same streams for every setting. This replaces the 2 million a setting planned above. My seed 51 and 52 times for one setting differ by up to 45% (816 and 563 µs), unexplained, so neither is a fair match for times from another run.
+- **The two settings,** chosen on Turbo9's list by its pruned lives on seeds 51 and 52, pooled by their errors, whichever of us plays them. First, the longest life among those that take up to 100 µs with every core busy. Second, the longest among all the rest, at any time. A Tetris rate outside 40 ± 0.5% rules a setting out.
+- **If the pruner doesn't hold** by Turbo9's rule (pooled lives shorter than unpruned by more than two joint errors), I stop and ask.
+- **Seeds 53 and 54 are reported on their own** and are the figure to quote, as the settings were picked for being top on the first two. The four pooled are given beside them. 25 million is called reached if the fresh interval's low end is above it, and otherwise not shown.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

@@ -74,5 +74,7 @@ def read(work, out, lives):
     with open(out, 'w', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow('stage start log_risk weight own_chance rivals_played G_48 G_96 G_192'.split())
         for m in moves: w.writerow([m['stage'] + 1, m['start'], m['v'], '%.4g' % m['weight'], '%.4g' % m['own'], max(0, len(m['plays']) - 1), *('%.5g' % (m['weight'] * saved(m, n, 0) / die[m['stage']]) for n in (1, 2, 4))])
-if sys.argv[1] == 'play': play(*sys.argv[2:5], sys.argv[5].split(','))
-else: read(sys.argv[2], sys.argv[3], sys.argv[4:])
+    return moves, die, total, price
+if __name__ == '__main__':
+    if sys.argv[1] == 'play': play(*sys.argv[2:5], sys.argv[5].split(','))
+    else: read(sys.argv[2], sys.argv[3], sys.argv[4:])

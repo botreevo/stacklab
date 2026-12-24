@@ -20,7 +20,7 @@ static float expectedGain(int d,float gap,float spread){
  float t=gap/spread*10;int i=t;if(i>=Gains-1)return 0;
  return spread*(fitted.gain[d][i]+(t-i)*(fitted.gain[d][i+1]-fitted.gain[d][i]));
 }
-#ifdef AIM
+#if defined AIM || ROOTED // ROOTED=1 keeps this without changing the search
 static struct {int n,best,depth[MAXC];float score[MAXC],one[MAXC];Board a[MAXC];} rooted; // what the last search thought of each landing; one: its value one piece ahead, if it looked
 #endif
 static Board adaptive(Board b,int piece,int h){
@@ -51,11 +51,11 @@ static Board adaptive(Board b,int piece,int h){
   if(pick<0)break;
   int d=depth[pick];float v=(a[pick].score-b.score)+ahead(a[pick],h-1,d);
   moved[d]+=v-value[pick];seen[d]++;looks[d]++;value[pick]=v;depth[pick]++;
-#ifdef AIM
+#if defined AIM || ROOTED
   if(!d)rooted.one[pick]=v;
 #endif
  }
-#ifdef AIM
+#if defined AIM || ROOTED
  rooted.n=n;rooted.best=best;memcpy(rooted.a,a,n*sizeof *a);memcpy(rooted.score,score,n*sizeof *score);memcpy(rooted.depth,depth,n*sizeof *depth);
 #endif
  return a[best];

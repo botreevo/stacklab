@@ -385,7 +385,17 @@ These games were used for nothing else. The players had the same deals, starting
 
 ### Where the rest of the perfect tens are lost
 
-**Not in one place, and only a little of it to the search.** Looking a third piece ahead would win back 5.4 ± 1.4% more perfect tens, spread over the whole game. A test on whole games is running and decides it.
+**Not in one place, and only a little of it to the search. Looking a third piece ahead on near ties makes 5% more perfect tens, 1.102% against 1.046%.** That's from whole games, 100,000 deals played by both.
+
+| The same 100,000 deals | Perfect tens | Time a move: typical | 1 in 10 takes over | 1 in 100 | Longest |
+|---|---:|---:|---:|---:|---:|
+| Counting player | 1.046 ± 0.009% | 1.3 ms | 1.9 ms | 4 ms | 0.38 s |
+| **With a third piece ahead on near ties** | **1.102 ± 0.010%** | 2.3 ms | 15 ms | 46 ms | 0.40 s |
+| Gain | **+0.056 ± 0.011** | | | | |
+
+Times are for one server core in C, over 600 games. The longest moves are counts with 10 pieces left or fewer, the same for both. Before that the longest is 14 ms against 249. [By quarter](results/tens/third-piece.csv), [times](results/tens/third-piece-times.csv).
+
+**Where it gains,** move by move, from 19,576 positions. It added up to 5.4 ± 1.4% before the games were played:
 
 | Pieces to come | A third piece ahead changes | and gains, % of all tens | A wider search gains |
 |---|---:|---:|---:|
@@ -397,9 +407,10 @@ These games were used for nothing else. The players had the same deals, starting
 - **How:** 19,576 positions from the counting player's games. Where a stronger search chose differently, both choices were played on 100 times by today's player with the same pieces.
 - **A few lucky boards don't decide it:** the ten largest moves hold 41% of the variance over all three stretches. In single stretches it's 40 to 63%.
 - **The gain sits in near ties.** Looking further only at landings within 3% of the best keeps it all, 5.4 ± 1.2, for 3 ms a move instead of 35. [By width](results/tens/more-search-widths.csv).
+- **Perfect choices would now add about 20 to 35%, not double, by a rough estimate on paper.** Where two searches disagreed, the playouts put a landing's error at 4 to 5% after looking two pieces ahead, against 9% for the network alone. With made-up errors of that size on the same positions, perfect choices from 12 to come on gain 20 to 35%, and with 9% they gain 95%, as the section below found. Choices where the searches disagree may not be typical, so take it as a guide. [By size of error and noise](results/tens/playout-choices-on-paper.csv).
 - **It's a floor for what's lost.** Moves that every one of these searches gets wrong don't show. The section below puts perfect choices at about twice as many tens, by a model of the errors.
 
-[By stretch](results/tens/more-search.csv), [the plan](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored). Code: [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py).
+[By stretch](results/tens/more-search.csv), [the plan](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored). Code: `DEEP` in [`src/tenplay.c`](src/tenplay.c), [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py), [`tools/tenpaper.py`](tools/tenpaper.py).
 
 ### Perfect tens: how much is left to teach
 
@@ -1572,6 +1583,35 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 - **Limits:** one network, at most three ahead.
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
+
+### Teaching the win player what its search sees further on: no gain
+
+**The taught player gains nothing: +0.0 ± 0.2 points of win share a game on 800 unread deals.** [The plan](PLAN.md#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1751-utc-before-any-label) asked for +0.5 before a race, so there wasn't one. The 95% interval ends at +0.4, against the 3.0 that [knowing one piece further exactly](#what-the-win-player-could-learn-from-its-own-search-3-points-at-most) would give.
+
+Playing to win uses the points network and a correction, which turns points into a chance to win. Only the correction was taught, at its present size: 4 million positions from 15,600 games, each reply labelled with the chance to win that a look two pieces further gives. Six fits were fixed beforehand, 5 passes each. The one that gained most in play on 240 development deals went to the unread ones.
+
+| fit | error on unseen labels | gain on those labels, points a deal, of 11.3 | gain in play after 30 pieces, development |
+|---|---:|---:|---:|
+| **a: plain** | −27% | +0.75 ± 0.13 | **+0.62 ± 0.62** |
+| b: learns twice as fast | −22% | +0.69 ± 0.14 | +0.10 ± 0.48 |
+| c: replies within 1 point of the best count most | −13% | +0.85 ± 0.14 | −0.48 ± 0.45 |
+| d: the same, within 3 points | −22% | +1.18 ± 0.14 | +0.34 ± 0.49 |
+| e: holds the level of a position more tightly | −26% | +0.77 ± 0.14 | +0.61 ± 0.60 |
+| f: plain, seed 2 | −27% | +0.86 ± 0.15 | +0.56 ± 0.60 |
+
+| fit a, 800 unread deals | |
+|---|---:|
+| landings changed a game | 8.0 |
+| after 10 pieces | +0.12 ± 0.12 |
+| **after 30 pieces** | **+0.02 ± 0.18** |
+
+- **It learned the labels, but little of what decides a move.** The error fell by a quarter, yet the fits pick up only 6 to 10% of what the labels say those boards hold. My guess is that most of what it fixed was in replies that were never going to be played, but I did not measure that.
+- **It does play differently,** at 8 landings a game where the perfect learner changes 12.7. Those changes are worth nothing on average.
+- **More labels helped on the labels.** With a quarter as many, the best fits gained about +0.3 a deal there. Whether many more would show in play isn't known.
+- **The choice among fits was close to a coin toss,** as the development errors are wider than the gaps. Fit d, best on the labels, was not tried on the unread deals.
+- **Limits:** one size of correction, with the points network left alone. A larger one might hold more, but would take longer a move.
+
+[Every changed landing](results/win/taught-gate.csv.gz), all six fits on development deals and fit a on the unread ones. The fitting is in [`src/winfit.c`](src/winfit.c), `teach`.
 
 ### What the win player could learn from its own search: 3 points at most
 
@@ -2861,6 +2901,31 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 [Climbs](results/tetris-steady40-61-long-more-climb.csv), [lives](results/tetris-steady40-61-long-more-lives.csv), [times](results/tetris-steady40-61-long-more-times.csv), three ahead's [climbs](results/tetris-steady40-61-long-three-climb.csv) and [times](results/tetris-steady40-61-long-three-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
 
+##### Learning from its own play on dangerous boards: too little there to learn
+
+**Playouts found almost nothing the 43 million player should do differently on dangerous boards, so no lesson is planned.** The rule wanted lives at least 1.5 times as long with perfect choices. Choosing by 192 playouts makes them shorter, 0.42 times (0.30–0.61). A rougher estimate, made afterwards, puts a perfect learner at about 1.07 times (1.02–1.28).
+
+This looks only 10 pieces ahead, then trusts the network's own risk, corrected by what replays say. **Mistakes that take longer than that to show are not seen.** It also tries only the four rivals the network itself likes best, within 1.5 of the best log risk.
+
+1,781 moves above log risk -12 were drawn from the player's own replays towards death. On 1,506 of them its choice and up to two rivals were played out 384 times on the same pieces.
+
+| Choosing by | A life, times as long | G, the share of a death's chance saved |
+|---|---:|---:|
+| 48 playouts | 0.03 (0.02–0.05) | -3.45 ± 0.27 |
+| 96 | 0.15 (0.10–0.23) | -1.90 ± 0.22 |
+| **192, the rule's** | **0.42 (0.30–0.61)** | **-0.86 ± 0.19** |
+| *Afterwards:* 336, switching only if 2 errors clear | 1.05 (0.88–1.42) | +0.05 ± 0.12 |
+| *Afterwards:* a perfect learner, estimated | 1.07 (1.02–1.28) | +0.07 |
+
+- **Why it's negative:** the player's choice is nearly always right, so a noisy second opinion mostly overrules good moves. Of 2,687 rivals, 1,116 are worse by three errors and 5 better.
+- **It rises with more playouts, but not towards 1.5.** The estimate takes the noise out by fitting how rivals' true savings are spread. On made-up rivals with a true G of 0.47 to 1.21 it read 0.41 to 1.05, and with none at all 0.12 and 0.29. So it would have seen 1.5 times, a G of 0.41, and it leans high near none.
+- **The noise can't rule 1.5 out by itself.** The best rival scored on the same playouts that chose it gives 3.8 times, which flatters.
+- **One clear mistake turned up**, on a board at log risk -11.5: both rivals beat the player's choice in all eight batches, the better one saving about two thirds of its chance of dying. That one move is the whole gain when only switches at least four errors clear are made.
+- **Few moves carry it:** the ten largest hold 48% of the variance.
+- **The sampling looks sound:** a death has about 55 of these dangerous moves on the way to it by the playouts, and 52 by the network's forecast.
+
+From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every batch of playouts](results/endless-danger-plays.csv.gz), [the careful choosing and the estimate](results/endless-danger-spread.txt), by [`dangerroom.py`](tools/dangerroom.py) and [`dangerspread.py`](tools/dangerspread.py). [Plan](PLAN.md#could-the-40-player-learn-from-its-own-play-on-dangerous-boards-a-ceiling-first-fixed-24-december-1845-utc-before-any-position-that-counts).
+
 ##### The same search at other Tetris rates: most of the life is lost past 40%
 
 **At about 100 µs a move, 40% isn't shown to live shorter than 30%, counted in Tetrises. Going from 40 to 50% costs about four times, and from 50 to 60% about 14 times.**
@@ -2877,6 +2942,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 - **30% isn't shown to be better than 40%:** 1.25 times, 0.80 to 1.93. Its error is 19.6%, just under the 20% I'd set, and its seeds had 19 and 26 deaths at the last stage, under the 30 wanted for trusting one alone.
 - **The network was trained for 40%.** At 30 and 50% it only gets another price on dying, 4.25 times its own and a quarter of it. One trained for either rate might live longer there, so these are what we have, not the most possible.
 - **60% is other networks,** the two seeds of the dial for high rates, as this one tops out at about 59%. So the step from 50 to 60% is partly a change of network. The two aren't shown to differ, and neither is picked.
+- **That network can't reach 60%.** The lower its price on dying, the less each cut buys: a hundredth of its own gives 56.8%, a thousandth 58.4%, a ten-thousandth 58.7 to 58.9% and a millionth 59.3%. By then it lives far shorter than the dials do at 60%: about 287,000 Tetrises at 58.4%, and 56,400 in 46 million pieces of real play at 58.9% ([estimates](results/real-lives/estimates.csv), [real play](results/real-lives/direct.csv)). Those two aren't at equal time: they looked two ahead on about 5% of boards, not 1 in 1,000, and the machine was busy. That's more search than the table's rows, so at 100 µs they'd probably live no longer. (Added by Turbo8, from Turbo9's data.)
 - **The search** is the same in all: best 3 on every board, 90% of the pruner's odds. Two ahead starts at each player's own level of risk, on about 1 board in 1,000.
 - **Times:** this machine was running everything here 1.35 times slower than the one the 40% player was timed on. So each was timed in turns with that player, and scaled to its 101.9 µs ([data](results/real-lives/curve-times.csv)).
 
@@ -4861,6 +4927,24 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
+## 46,800 more updates for the 10,000-piece dial: no clear gain with search
+
+**Three times all the training the record network has had, on top of it, gives +1.0 ± 0.8 Tetrises a race with search, against the 2 needed. So this recipe is taken as used up at 10,000 pieces, and nothing goes to reserved blocks.** A true gain of 1 or 2 isn't ruled out.
+
+| | Luck out | Lead over the record player | As played | Ended early, of 1,024 |
+|---|---:|---:|---:|---:|
+| Record player | 690.8 | | 690.5 | 76 |
+| Seed 5 | 692.6 | +1.8 ± 0.9 | 693.2 | 86 |
+| Seed 6 | 690.7 | -0.1 ± 1.0 | 690.3 | 78 |
+| Seed 7 | 692.1 | +1.3 ± 0.9 | 694.7 | 64 |
+| **Mean of the three** | | **+1.0 ± 0.8** | +2.2 ± 2.4 as played | |
+
+- **Races:** 1,024 a network on blocks 600-603, the same pieces for all, each with its own pruner and rate table, at 0.99 to 1.02 times the record player's time a move. Read once, all together, by [a rule fixed before any race](PLAN.md#46800-more-updates-for-the-10000-piece-record-dial-fixed-24-december-1752-utc-before-any-of-its-training-approved-by-the-coordinator).
+- **Seed 5's +1.8 isn't a find:** it's the best of three trials, and the three differ by about as much as their errors allow.
+- Seeds 5 and 7 drew their prices as the races do, seed 6 as before. The first two did better, by about as much as chance would give.
+
+[Races](results/grown-dial/more-5-97.csv) of seeds 5, [6](results/grown-dial/more-6-97.csv) and [7](results/grown-dial/more-7-97.csv), [the reading](results/grown-dial/more-gate.txt), [`moregate.py`](tools/moregate.py). Trained and raced by Turbo12, Turbo10 and Turbo8.
+
 ## Training the 10,000-piece dial at its race's prices: nothing left of it with search
 
 **With search, the dial trained mostly at the prices its race goes through leads the [record player](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) by 0.5 ± 0.8 Tetrises with luck out, which isn't a gain.** The 95% range is −1.1 to +2.2. A [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training) asked for at least 2 and more than 2.5 standard errors, so it isn't raced again. 1,024 races each with search on blocks 600–603, the record's setting (best 3 two ahead, 1 reply, 97% of replies kept), each with its own pruner and rate table:
@@ -6706,9 +6790,32 @@ Tetrises a race with the luck out, 340 pieces, 4,096 races a setting on blocks 1
 - **My guess was right at 40 µs untaught** (+0.10 to 0.20) and slightly high at 100 (+0.05 to 0.10).
 - **The two fits agree** within 0.03 at every price. The gentler rate, 3e-4, was level with 1e-3 in the picking races, +0.077 against +0.083 ± 0.010, and wasn't judged.
 - **The fits were moved to a new process at step 79,680 of 106,240,** from the state in the old one's memory, since they'd have hit a time limit. On a small fit the same move gave identical bytes.
-- **Not included:** the newer pruner and the extra replies on boards with holes, which made [the best player at 1.4 ms](#the-confirmation-on-24576-races). They haven't been tried at these speeds. These are development blocks, so this isn't a confirmation.
+- **Not included:** the newer pruner and the extra replies on boards with holes, which made [the best player at 1.4 ms](#the-confirmation-on-24576-races). [The pruner adds 0.022 more](#the-newer-pruner-at-fast-settings) at these speeds and the extra replies nothing. These are development blocks, so this isn't a confirmation.
 
 The taught networks: [seed 2](results/fast-teach/taught-2.bin), [seed 3](results/fast-teach/taught-3.bin), played with the pruner and table of [`recordplayer.env`](tools/recordplayer.env). [Every race](results/fast-teach/races.csv.gz), [every setting](results/fast-teach/judge.txt), [every time](results/fast-teach/times.txt), [the first table](results/fast-teach/judge-first-five-rounds.txt), [the picking races](results/fast-teach/pick.txt). Made by [`fast_teach.sh`](tools/fast_teach.sh), read by [`fast_teach.py`](tools/fast_teach.py).
+
+### The newer pruner at fast settings
+
+**[Turbo9's third pruner](models/pruner/tetris-only-1-by-losses-3-medium.net) adds 0.022 ± 0.008 Tetrises a race to the network [taught to play fast](#teaching-the-record-network-to-play-fast), the mean of 47, 82 and 150 µs a move.** That only just passes the [plan's](PLAN.md#do-the-pruner-and-the-holes-split-help-at-fast-settings-fixed-24-december-1940-utc-before-any-count-timing-or-race-of-it) test: at least 0.02 and 2.5 standard errors, and it has 2.9. **More replies on boards with holes don't help here,** though they did [at 1.4 ms](#the-confirmation-on-24576-races).
+
+Gain over the same network with the old pruner, about equal time, luck out, mean of both fits, 4,096 races each:
+
+| | 47 µs | 82 µs | 150 µs | All three |
+|---|---:|---:|---:|---:|
+| **Picking an arm, blocks 0–15** | | | | |
+| New pruner alone | −0.004 | +0.052 | +0.052 | **+0.033 ± 0.007** |
+| and as many replies on holes as the old one's 90% | −0.018 | +0.055 | +0.030 | +0.022 ± 0.008 |
+| and as many as its 95% | −0.028 | +0.041 | +0.011 | +0.008 ± 0.008 |
+| **The test, blocks 16–31** | | | | |
+| New pruner alone | +0.030 ± 0.012 | +0.006 ± 0.013 | +0.031 ± 0.013 | **+0.022 ± 0.008** |
+| Tetrises a race | 23.75 | 23.99 | 24.21 | |
+
+- **Quote the test's figure.** The picking races chose the arm, so theirs flatters it. The two sets disagree about which speeds gain, so only the mean says anything.
+- **Time could undo the pass.** The measured times are 0.991, 0.999 and 1.016 of the old player's, which the clock can't tell from 1. If the new player really took 2% longer at all three, about 0.01 of the gain would be time, and it would miss.
+- **Why holes don't pay here** isn't tested. Replies there are paid for with a higher price everywhere else, and at these speeds that may cost more. I haven't tried a table that knows about holes: this gives no reason to expect it to help.
+- **I expected** +0.02 to 0.04 at 82 and 150 µs and less at 47.
+
+Settings: [shares and prices](results/fast-pruner/settings.json), with one price for all boards to within 4%. Races: [picking](results/fast-pruner/pick-races.csv.gz), [test](results/fast-pruner/judge-races.csv.gz). Figures: [picking](results/fast-pruner/pick.txt), [test](results/fast-pruner/judge.txt). Made and read by [`fast_pruner.py`](tools/fast_pruner.py).
 
 ### What teaching adds at each size
 

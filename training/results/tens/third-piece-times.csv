@@ -1,0 +1,7 @@
+player,pieces_left_with_the_one_in_play,moves,mean_ms,median_ms,p90_ms,p99_ms,longest_ms
+counting,all,40429,1.75,1.32,1.92,3.98,380
+counting,11 to 100,40155,1.33,1.32,1.91,3.45,13.7
+counting,10 or fewer,274,63.6,28.6,164,315,380
+third piece,all,41250,5.72,2.3,14.9,45.6,399
+third piece,11 to 100,40932,5.22,2.29,14.6,37.1,249
+third piece,10 or fewer,318,70.8,35.9,164,360,399

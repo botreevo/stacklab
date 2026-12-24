@@ -5,9 +5,10 @@
 #   time     both players in turns on one core, nothing else running: seconds a race and ms a move (6 minutes)
 #   races    1,024 races of 10,000 pieces, blocks 600-603, and their luck (80 minutes or so)
 #   join     all of them in OUTDIR/races.csv. Prints no result
-# Settings: MARGIN (40), a rival's gap in points; TOP (3), landings that can be rivals; DEEP (.97), share of replies kept three ahead; KEEP (.97), the share everywhere else
+# Settings: MARGIN (40), a rival's gap in points; TOP (3), landings that can be rivals; DEEP (.97), share of replies kept three ahead; KEEP (.97), the share everywhere else; FIRST (0: off), landings further behind than this by the network alone aren't searched
+# The version at the record's own time: MARGIN=13 FIRST=250
 set -e
-mkdir -p "$1"; out=$(realpath "$1"); export out MARGIN=${MARGIN:-40} TOP=${TOP:-3} DEEP=${DEEP:-.97} KEEP=${KEEP:-.97}
+mkdir -p "$1"; out=$(realpath "$1"); export out MARGIN=${MARGIN:-40} TOP=${TOP:-3} DEEP=${DEEP:-.97} KEEP=${KEEP:-.97} FIRST=${FIRST:-0}
 net=models/tetris-s24-36-24-96-high-dial-3.bin; judge=models/tetris-rc-high-dial-1.bin
 dial="-DREBORN=1 -DDISCOUNT=.997 -DDIAL=64 -DDIAL_LOW=3600. -DDIAL_HIGH=72000000."; shape="-DWIDTH=24 -DROWF=36 -DCOLF=24 -DHID=96"
 cc="gcc -std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DCAP=1 -DSPATIAL=1 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DFAST=1 -DSWIFT=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1"
@@ -39,5 +40,5 @@ assert len(N)==1024,len(N)
 w=csv.writer(open(out+'/races.csv','w'),lineterminator='\n');w.writerow('player,block,race,points,tetrises,nes,pieces,topped,luck,made,lost,lines,close,changed,seconds'.split(','));w.writerows(N[k] for k in sorted(N));print('1024 races in',out+'/races.csv')
 P
 ;;
-*) sed -n 2,9p "$0"; exit 2;;
+*) sed -n 2,10p "$0"; exit 2;;
 esac

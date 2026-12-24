@@ -22,6 +22,7 @@
    Then it plays perfectly, and chance is that count. CLAIMS' last column is counted for the boards after it too. Not with TRIO.
    AGAIN=file, the same games' lines from a run without COUNT: only those not settled with 10 or more to come are played, as COUNT can't change the others. tools/tenmerge.py puts them back together.
    DEEP=.03: with 10 or more to come after the landing, the best 5 within 1.5 in the log of the chance are valued as with LOOK. Those within .03 of the best by that are then looked at another piece ahead, and the best of these is played.
+   TIMES=file adds two float32 a move: the pieces to come with it, and its seconds.
    DEALS=file plays given pieces, 97 bytes a game, 0-6 for IOJLSZT, from game FIRST on. The last three still come from the game's number. */
 #define ONLYVAL 1
 #include <time.h>
@@ -77,7 +78,7 @@ int main(int argc,char **argv){
  FILE *whole=getenv("EVERY")?fopen(getenv("EVERY"),"wb"):0;FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
  FILE *claims=getenv("CLAIMS")?fopen(getenv("CLAIMS"),"wb"):0,*boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;FILE *late=getenv("LATE")?fopen(getenv("LATE"),"wb"):0;int kind=getenv("KIND")!=0;if(getenv("DEPTH"))tenDepth=atoi(getenv("DEPTH"));int fullDepth=tenDepth,shows=getenv("SAYS")?atoi(getenv("SAYS")):lateNet||getenv("LATENET")?3:4;if(getenv("LATENET"))lateLoad(getenv("LATENET"));
  int count=getenv("COUNT")?atoi(getenv("COUNT")):0;if(count)countUpTo(16,count);assert(!count||(!getenv("TRIO")&&!deals));
- float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
+ FILE*times=getenv("TIMES")?fopen(getenv("TIMES"),"wb"):0;float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
  FILE*again=getenv("AGAIN")?fopen(getenv("AGAIN"),"r"):0;assert(!getenv("AGAIN")||(count&&again&&fscanf(again,"%*[^\n]")==0));
  FILE*trio[2]={0};if(getenv("TRIO"))for(int i=0;i<2;i++){char name[300];snprintf(name,300,"%s-%d.csv",getenv("TRIO"),i?10:3);trio[i]=fopen(name,"w");assert(trio[i]);fputs("game,left,made,chance,ten\n",trio[i]);}
  for(int g=first;g<first+games;g++){
@@ -114,7 +115,7 @@ int main(int argc,char **argv){
     for(int k=0;k<look&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY||(k&&margin<INFINITY&&u[i]<least))break;u[i]=-INFINITY;float v=reply(a+i,h-1,replies>0);if(v>top){top=v;pick=i;}}
     best=pick;
    }
-   if(at<0){clock_gettime(CLOCK_MONOTONIC,&t1);spent+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);moves++;}
+   if(at<0){clock_gettime(CLOCK_MONOTONIC,&t1);double took=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);spent+=took;moves++;if(times){float x[2]={h,took};fwrite(x,8,1,times);}}
    b=a[best];every[RACE_H]=RACE_H-h+1;float known;
    if(track&&!b.finished&&h>3){if(h==4)trail[9]=exact(&b,3);else if((h-1)%10==0&&h>10)trail[9-(h-1)/10]=value(b,h-1)/TENPAY;}
    if(at<0&&h>1&&(all>=0||tenKnown(&b,h-1,&known)||h<=4)){at=h-1;made=b.tetrises;chance=all>=0?all:exact(&b,h-1);if(!chance){if(!claims)break;tenDepth=shows;}}

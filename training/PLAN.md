@@ -3696,6 +3696,12 @@ The end is now counted out. Where does the searching player still give chance aw
 - **Games:** the 100,000 deals from seed 42,000,000 on, which the counting player has already played (1.046%). None of the positions above come from them. Exact chances, paired by deal.
 - **It's better** if it gains more than three errors. Under 1.5 it isn't, and the search stays as it is. In between, both also count the 100,000 deals from 39,000,000 on, and it has to gain three errors on all 200,000. A gain of 5.4% would be 0.057 points, with an error of about 0.013. About 3 hours for each 100,000.
 - **If it's better,** the chance shown has to be fitted and tested again for it before the app shows a live % for this player.
+- **It's better** (22:09 UTC): 1.102 ± 0.010% against 1.046 ± 0.009%, a gain of 0.056 ± 0.011, five errors. [By quarter](results/tens/third-piece.csv), [results](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost).
+
+### The chance shown for it (fixed 24 December, 22:20 UTC, before any fit)
+
+- **Fit:** the same curves and the same way as for the counting player, on the 100,000 games above. The network's own chance and the average one piece ahead go in as before, so only the curves' numbers change.
+- **Test, once:** 100,000 new games by this player, seeds 45,000,000 on. It passes by the same marks: shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors. About 4 hours.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 

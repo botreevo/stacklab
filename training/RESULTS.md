@@ -383,7 +383,17 @@ These games were used for nothing else. The players had the same deals, starting
 
 ### Where the rest of the perfect tens are lost
 
-**Not in one place, and only a little of it to the search.** Looking a third piece ahead would win back 5.4 ± 1.4% more perfect tens, spread over the whole game. A test on whole games is running and decides it.
+**Not in one place, and only a little of it to the search. Looking a third piece ahead on near ties makes 5% more perfect tens, 1.102% against 1.046%.** That's from whole games, 100,000 deals played by both.
+
+| The same 100,000 deals | Perfect tens | Time a move: typical | 1 in 10 takes over | 1 in 100 | Longest |
+|---|---:|---:|---:|---:|---:|
+| Counting player | 1.046 ± 0.009% | 1.3 ms | 1.9 ms | 4 ms | 0.38 s |
+| **With a third piece ahead on near ties** | **1.102 ± 0.010%** | 2.3 ms | 15 ms | 46 ms | 0.40 s |
+| Gain | **+0.056 ± 0.011** | | | | |
+
+Times are for one server core in C, over 600 games. The longest moves are counts with 10 pieces left or fewer, the same for both. Before that the longest is 14 ms against 249. [By quarter](results/tens/third-piece.csv), [times](results/tens/third-piece-times.csv).
+
+**Where it gains,** move by move, from 19,576 positions. It added up to 5.4 ± 1.4% before the games were played:
 
 | Pieces to come | A third piece ahead changes | and gains, % of all tens | A wider search gains |
 |---|---:|---:|---:|

@@ -1,0 +1,16 @@
+// node tools/tenparts.js BOARDS.json: writes app-luck/ten-parts.json, examples for every part of app-luck/PERFECT-TEN.md, and app-luck/ten-examples.json's numbers again
+// BOARDS: a list of { board: 20 rows, left, tetrises } from play, some for each part
+const fs=require('fs'),D=__dirname+'/../app-luck/',ten=require(D+'ten-luck.js')(fs.readFileSync(D+'ten-value.weights'));
+const all=JSON.parse(fs.readFileSync(process.argv[2])),keep=x=>JSON.parse(JSON.stringify(x)),mirror=b=>b.map(r=>{let m=0;for(let j=0;j<10;j++)if(r>>j&1)m|=512>>j;return m;});
+const cells=b=>b.reduce((n,v)=>{for(;v;v&=v-1)n++;return n;},0),m=x=>(cells(x.board)+4*x.left)/40;
+const net=all.filter(x=>x.left).map(x=>({board:x.board,n:x.left,z:ten.network(x.board,x.left)}));
+const end=all.filter(x=>m(x)===1&&x.left<=8&&x.left);
+const one=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0].concat(['#######...','#####.....','######..#.','#########.'].map(r=>[...r].reduce((v,c)=>v*2+(c==='#'),0)));
+const ending=end.concat([{board:one,left:3,tetrises:9,note:'a Z turns in under the overhang'},{board:mirror(one),left:3,tetrises:9,note:'its mirror image: the S fits, but can\'t be turned in'}]).map(x=>({board:x.board,n:x.left,note:x.note,rule_of_four:ten.hope(x.board),V:ten.chance({...x,tetrises:9})}));
+const dealing=[];for(const x of all.filter(x=>x.left>2))for(const level of [0,1,2.5,5,10,12])if(level===5||dealing.length%7===0||x.left<12)dealing.push({board:x.board,left:x.left,tetrises:x.tetrises,level,chances:ten.chances(x),odds:ten.odds(x,level)});
+const show=all.map(x=>({board:x.board,left:x.left,tetrises:x.tetrises,chance:ten.chance(x)}));
+const landing=all.filter(x=>x.left>1&&x.left<=60).slice(0,12).map((x,i)=>{const b=ten.best(x,i%7);return{board:x.board,left:x.left,tetrises:x.tetrises,piece:i%7,best:b&&b.rows,lines:b&&b.lines};});
+const out={about:'Examples for PERFECT-TEN.md. Boards are 20 rows from the top, the leftmost column in bit 9. Pieces are I O J L S Z T',network:net,ending,odds:dealing,shown:ten.shown,chance:show,best:landing};
+fs.writeFileSync(D+'ten-parts.json','{\n'+Object.entries(out).map(([k,v])=>JSON.stringify(k)+': '+(Array.isArray(v)?'[\n'+v.map(x=>JSON.stringify(x)).join(',\n')+'\n]':JSON.stringify(v))).join(',\n')+'\n}\n');
+const old=JSON.parse(fs.readFileSync(D+'ten-examples.json'));fs.writeFileSync(D+'ten-examples.json','[\n'+old.map(x=>{const{late,...y}=x;return JSON.stringify({...y,chances:ten.chances(x),odds:ten.odds(x,x.level),chance:ten.chance(x)});}).join(',\n')+'\n]\n');
+console.log(net.length,ending.length,dealing.length,show.length,landing.length);

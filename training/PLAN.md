@@ -4476,3 +4476,13 @@ By Turbo10, asked by the coordinator. [One command](RECIPE.md) makes a 340-piece
 **Limits:** two seeds. The recipe's networks have no columns, so today's fastest code can't play them: equal time counts that against them. No reserved blocks. It all stops for a 10,000-piece confirmation if one needs these cores.
 
 Programs: [`tools/simple.sh`](tools/simple.sh), [`tools/recipe1000.sh`](tools/recipe1000.sh).
+
+## The longer-trained dials at 1,000 pieces, again (fixed 24 December, 22:40 UTC, before any of its races but six to try the program)
+
+By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in a dial's search. [The dials at 1,000 pieces](RESULTS.md#the-dials-trained-longer), 0.99 ± 0.16 and 1.11 ± 0.15 Tetrises behind Tetris-only 1, were played by such a build, so they may have been sold short.
+
+- **The same races with the fix:** both dials, blocks 0–3, 1,024 races each, every setting as [before](#the-longer-trained-dials-at-1000-pieces-fixed-23-december-0619-utc-before-any-scored-race), luck out by taught seed 1, against the same stored races of Tetris-only 1.
+- **The result stands** for a dial that is still more than two errors behind. If one isn't, it goes to the coordinator with a plan for equal time against today's record player, which is 0.6 better than Tetris-only 1.
+- **Beside it:** each dial against its own faulty races, topping out, and dying with over 340 pieces left. Read once.
+- **Expected:** little change. The first six races come out the same but for one that ends on its last piece.
+- **Not affected:** adaptive search costing the first dial 35.1 ± 2.5 at 10,000 pieces, and the tables for it with its own pruner. Those builds had no `MEMO`.

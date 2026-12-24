@@ -4905,6 +4905,8 @@ The network is [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tet
 
 ## The dials trained longer
 
+*In doubt since 24 December, 22:40 UTC: the 1,000-piece races below were played by a build whose search valued a death at nothing (`race.c` with `MEMO`, since fixed by Turbo11). They're being [played again](PLAN.md#the-longer-trained-dials-at-1000-pieces-again-fixed-24-december-2240-utc-before-any-of-its-races-but-six-to-try-the-program). The 10,000-piece races here didn't use `MEMO`.*
+
 **11,700 more updates made both dials better, but they don't beat the best network at 1,000 pieces.** `models/tetris-rc-longer-dial-{1,2}.bin` are the two high dials after that training, with the settings unchanged ([plan, and results without search](results/dial/fused-plan.md)). All races here are on development blocks.
 
 | 1,000 pieces, better search, 1,024 paired races, blocks 0–3 | Tetrises less luck | less Tetris-only 1, less luck | plain |

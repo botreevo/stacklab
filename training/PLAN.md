@@ -3564,3 +3564,33 @@ Andrew's question, through the coordinator. **Measuring only:** nothing is built
 - s for a wanted push is found by playing: a grid of s, a line between the logarithms, then the final games on other deals. The push really dealt is given with each result, and must be within 3% of what was wanted.
 
 **Without finding s by playing:** (a) R is the root mean square of (worth less the seven's average) at level 0, and s = push / R at every level, in both games. (b) Every deal scaled by its own spread, in the hunt only. A deal where all seven are worth the same can't be given any push and counts with 0.
+
+## Teaching the 10,000-piece dial what its own search finds (fixed 24 December, 13:45 UTC, before any labels to learn from)
+
+The 340 record came from teaching the network what its search finds behind the boards its look ends on. The [10,000-piece record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces)'s network has never had that step. It's one network for every price of a life, and it stays so.
+
+- **Labels** ([`diallabels.c`](src/diallabels.c)): boards at the end of the record player's look (best 3, two ahead, 1 reply, kept to 97%), each looked at 3 pieces further by the same network and pruner. Points and the chance of death are backed up apart, at the board's own price. They're forecasts of the same network, not playouts, so a few unlucky deaths can't swamp them. The price of that: what the network doesn't know even 3 pieces later, it can't learn here.
+- Before fixing this I looked at 9,000 trial labels, to see that the code works: 3 pieces further, an ordinary board's log risk moves by about 0.035 and a dangerous one's by 0.2, and dangerous ones turn out somewhat worse than forecast.
+- **3 million boards, in three kinds:**
+  - *Race*, half: the player's ordinary searched play, at the prices of a 10,000-piece race, any number of pieces left as likely.
+  - *Danger*, a quarter: the same prices, but 1 to 8 random landings now and then, and then the player's own moves. A board is put in a band by the Tetrises it stands to lose (its forecast chance of death x the Tetrises to come), a factor of 4 a band, and no band above an ordinary board's may have more than about twice the rarest. So boards about to die count as often as uneasy ones, in place of nearly never.
+  - *Any price*, a quarter: from 3 to 60,000 Tetrises a life, evenly on a log scale, half of them made as danger. This is to keep the other clocks and the endless settings.
+- **The fit** ([`dialfit.c`](fitted/dialfit.c)): from the record network, both outputs, the loss the dial was trained with, 60,000 steps of 256 boards (about 5 passes), top rate 2e-4. A random landing on each board is held near its old value with weight .03. Rate and hold are what worked at 340 pieces. One fit, last network taken.
+
+**Three places to stop.** All worths are the old network's, 5 pieces ahead, so they're its own opinion and flatter the step:
+
+1. **Is there anything to learn?** On 3,200 ordinary positions: how much more the best of the search's three landings is worth 5 ahead than the one it takes. Under 2 Tetrises a race (10,000 moves), it stops. Being the best of three noisy figures, this is too high rather than too low. *It is being computed now, unread.*
+2. **Did the network learn it?** On 100,000 boards of each kind from other games: the squared correction of worth must fall for all three kinds.
+3. **Does it choose better?** The new network plays the same search on 40,000 ordinary and 10,000 dangerous held-out positions. Where its choice differs from the old one's, both are valued 5 ahead. **To race, it must gain at least 1 Tetris a race on ordinary positions, by more than two standard errors, and not lose on dangerous ones by more than two.**
+
+**Then the race:** 512 of 10,000 pieces **with search at the record's setting and time a move**, same pruner and rate table, blocks 600–601, paired with the record player's stored races there, luck out. Those blocks are development, played before by this network but not used here. Expected error about 1.2.
+
+- It goes on to a proposal for a reserved confirmation if it leads by more than 2.5 standard errors. From 1 to 2.5, blocks 602–603 are added once and all 1,024 read by the same mark. Under 1 it stops.
+- Beside it, not deciding: the same without search, 1,024 races on blocks 20–23 against the stored ones. If Turbo10's four times the search gains nothing at this length, a gain without search may well not survive with it.
+- **Other clocks,** if it leads: 1,000 and 3,000 pieces with search, 512 races each on blocks 600–601, both networks, and the Tetris rate and deaths at 5 prices from 100 to 60,000 Tetrises. No one of them may be worse by more than two errors.
+- **Control,** if it leads: the same fit on labels 1 piece ahead, which is what its training already taught it. That says whether the search's view or just more fitting did it.
+- **Before the fit** I read Turbo3's result for the endless player, which learns from its own search while playing. If the taught player there is no better than its control, I say so to the coordinator before racing.
+
+**Expected:** 1 to 3 Tetrises, so the race may well end between the marks. At 340 pieces this step gave 0.04 of a Tetris, but one death there costs little, and here 7% of races end early.
+
+**Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.

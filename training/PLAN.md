@@ -3614,6 +3614,7 @@ With two or three Tetrises to make, `rate` in [`app-luck/ten-luck.js`](app-luck/
 
 - **It's better, clearly** (15:40 UTC): +0.143 ± 0.015 points with search (0.906 to 1.049%) and +0.150 ± 0.011 without (0.527 to 0.678%). [By quarter](results/tens/counting-player.csv).
 - **The fit is fixed** (15:40 UTC, five of the 100 test files made and none read): [`chance-counting.json`](results/tens/chance-counting.json), the curves without the 64 extra weights, as before.
+- **The chance shown passes** (scored once, 16:54 UTC). Every range of pieces to come is within 1.6%, and 2 of 51 finer bands are off by more than three errors, where 1 in 20 was allowed. The new games made 1.046 ± 0.009% perfect tens. [Results](RESULTS.md#a-perfect-ten-player-that-counts-out-the-end), [by range](results/tens/chance-counting-bands.csv), [near the end](results/tens/chance-counting-near.csv).
 
 ## Where the rest of the perfect tens are lost (fixed 24 December, 16:30 UTC, before any position was scored)
 

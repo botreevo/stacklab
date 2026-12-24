@@ -5,13 +5,13 @@ FIT=NAME TEST=NAME GRID=grid.json python3 tools/tenclaims.py [PENALTY]     tries
 FIT=NAME TEST=NAME GRID=grid.json python3 tools/tenclaims.py test          claims-corrected.csv, from the other games"""
 import sys,json,warnings
 import numpy as np
-def table(d,m):
+def table(d,m,game=None): # game: each board's, so that the errors go by game: its boards share an outcome
     n=d[:,0];p=d[:,1]*12.25;q=m*12.25;h=d[:,2]*12.25;out=[]
     for lo,hi in ((86,100),(66,85),(46,65),(31,45),(21,30),(14,20),(10,13),(7,9),(5,6),(4,4)):
         for a,b in ((0,9),(0,.0003),(.0003,.001),(.001,.003),(.003,.01),(.01,.03),(.03,.1),(.1,9)):
             k=(n>=lo)&(n<=hi)&(q>=a)&(q<b)
             if k.sum()<500 or h[k].sum()==0:continue
-            r=h[k].mean()/q[k].mean();out.append((lo,hi,a,b,k.sum(),p[k].mean(),q[k].mean(),h[k].mean(),r,(h[k]-r*q[k]).std()/k.sum()**.5/q[k].mean()))
+            r=h[k].mean()/q[k].mean();e=h[k]-r*q[k];e=(np.bincount(np.unique(game[k],return_inverse=True)[1],e)**2).sum()**.5/k.sum() if game is not None else e.std()/k.sum()**.5;out.append((lo,hi,a,b,k.sum(),p[k].mean(),q[k].mean(),h[k].mean(),r,e/q[k].mean()))
     return out
 import os
 FIT,TEST=os.environ['FIT'],os.environ['TEST'];GRID=os.environ.get('GRID','grid.json')

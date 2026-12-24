@@ -10,6 +10,7 @@
 #   leg2     11,700 more updates the same way
 #            RAMP=200 lets the learning rate rise over the first 200. Without it the restart can wreck the network (results/grown-dial/restart-jolt.csv)
 #            LEG2=n makes it n updates. snap, running beside it, keeps its state from just before update 8,775, and short finishes that at 11,700
+#   more     MORE=46800 updates more from PARENT, a finished dial, in one leg. Set RAMP=200: a start from a finished network can break without it
 #   table2   its rate table after leg 2
 #   pruner   its own pruner (2 cores for 15 minutes, then 1 for 50; steps are timed, so leave those cores free)
 #   races    10,000 pieces with search, best 3 two ahead, 1 reply, kept to 80%, blocks 24-25, 512 races, and their luck (4 cores, about 20 minutes)
@@ -27,6 +28,7 @@ check) mkdir -p "$out/check"; cd "$out/check"; "$out/one" run 1 0 0 0 240000 dia
  for p in ${PRICE:-2855364594} 360000; do "$out/plain" play $parent $p 5 100000 99999 | cut -d, -f3-10; "$out/both" play final-1-240000.bin $p 5 100000 99999 | cut -d, -f3-10; done;;
 leg1) WAS=.99 leg leg1 dial:$parent;; # WAS: the parent looked ahead with a discount of .99
 leg2) leg leg2 both:$(ls "$out"/leg1/final-*) ${LEG2:-11700};;
+more) leg more both:$parent ${MORE:-46800};; # PARENT is itself a finished dial
 snap) while sleep 20; do f=$out/leg2; n=$(tail -n 1 $f/log-$seed.csv 2>/dev/null | cut -d, -f1); [ "${n:-0}" -ge 0 ] 2>/dev/null || continue; [ ${n:-0} -gt 8700 ] && break; mkdir -p "$out/leg2-short/next"; cp $f/resume-$seed.bin $f/log-$seed.csv "$out/leg2-short/next/" 2>/dev/null && mv "$out/leg2-short/next/"* "$out/leg2-short/"; done;;
 short) cd "$out/leg2-short"; ls final-* > /dev/null 2>&1 || "$out/trainer" run $seed 11700 2925 0 240000 both:$(ls "$out"/leg1/final-*);;
 table) [ -f "$out/rates.done" ] || { LOW=3 HIGH=60000 STEP=2 WORKERS=4 PIECES=500000 SEED=71 python3 tools/dialrates.py table "$out/both" "$(ls "$out"/leg1/final-*)" "$out/rates.csv" > "$out/rates.out"; touch "$out/rates.done"; };;

@@ -1451,6 +1451,18 @@ One seed shows that the recipe worked once. This one asks how much the next play
 
 **Done, 24 December, 09:15 UTC: reliable, by the rule above.** The second player is 0.189 ± 0.014 behind the record network and 0.016 ± 0.013 from the first. The playouts help again, +0.078 ± 0.013. The loss from its own pruner doesn't repeat, +0.010 ± 0.013 ([results](RECIPE.md#the-whole-command-from-a-new-seed)).
 
+### The shorter recipe whole, from a third seed (fixed 24 December, 13:06 UTC, before it starts)
+
+The pruner's fit now takes [10 minutes, not 50](RECIPE.md#a-shorter-pruner-step), and its table 5 minutes of records, not 20. Each was tested on a player already made. This makes one from random weights with both. Requested by the coordinator.
+
+- **Run:** `tools/simple.sh 20261226 OUT`, once, at its own settings, from commit ff5e3cd, on four cores with nothing beside it. The seed has never been trained. Nothing is touched, and the player is raced however it turns out.
+- **Races:** as both seeds before, with [`tools/whole`](tools/whole/build.sh): 340 pieces, blocks 0–31, 8,192 a side, prices by the clock, luck out by taught seed 1.
+- **Main result:** the finished player less the record network. The two longer runs were 0.174 and 0.189 behind.
+- **It holds** if it's no more than 0.25 behind and within 0.10 of the mean of the two longer runs, −0.182: the same limits as for the second seed. **Worse than that** means that either the shorter steps or this seed did it, and one run can't say which. Its own pruner and table less the borrowed ones is the hint: if that's below −0.04 by more than two errors, the shorter steps are the likelier cause.
+- **What it can't show:** a loss under about 0.05. Seeds differ by as much, as do the networks before their search.
+- **Cost:** every part from the script's log. Expected 2.4 hours and 9.6 core-hours held at the first run's speed, less on this machine.
+- **Expected:** 0.12 to 0.24 behind.
+
 ## What does less training buy? (fixed 24 December, 11:05 UTC, before any of these players or races)
 
 "Within x of the record for y core-hours" is what people will ask about [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed). Requested by the coordinator. A rough curve is enough. All from the saved states of seed 20261224, and hours are for the whole run, held cores and all, not only its training.

@@ -3580,6 +3580,22 @@ With two or three Tetrises to make, `rate` in [`app-luck/ten-luck.js`](app-luck/
 - **It's better, clearly** (15:40 UTC): +0.143 ± 0.015 points with search (0.906 to 1.049%) and +0.150 ± 0.011 without (0.527 to 0.678%). [By quarter](results/tens/counting-player.csv).
 - **The fit is fixed** (15:40 UTC, five of the 100 test files made and none read): [`chance-counting.json`](results/tens/chance-counting.json), the curves without the 64 extra weights, as before.
 
+## Where the rest of the perfect tens are lost (fixed 24 December, 16:30 UTC, before any position was scored)
+
+The end is now counted out. Where does the searching player still give chance away, and what would more search win back? In the app a move may take about 3 seconds, and today's search takes 3 thousandths. Asked by the coordinator.
+
+**Has it been answered? Partly.** [Perfect choices](RESULTS.md#perfect-tens-how-much-is-left-to-teach) were put at 8 to 16% for each ten pieces from 11 to 80 to come, with no stretch standing out. That rests on a model of the errors and on playouts by a weaker player. This asks a plainer question, what a stronger search does better, which needs no model.
+
+- **Positions:** from the counting player's own games (seeds 39,000,000 on), one random piece each, in three stretches: 12 to 24, 25 to 49 and 50 to 100 to come. Better boards are taken more often and counted for less, so that a few lucky boards can't decide it.
+- **Three players choose:** today's search; a **wider** one (10 landings within 3 in the log of the chance, 8 replies, almost no pruning); a **deeper** one (5 landings within 1.5, a third piece ahead). Each takes about 0.05 s a move here.
+- **Judge:** where they differ, each choice is played on 100 times by today's player with the same pieces, down to 10 to come. There the fitted chance of the counting player stands for the rest. The luck of the pieces is taken out.
+- **Reported:** by stretch, how often each differs, and the gain in % of all perfect tens if it played that stretch and today's player the rest, one move at a time. With each, the share of the variance that the ten largest moves hold.
+- **Worth a real test** if a search gains 5% or more in all, by more than three errors, and the ten largest moves hold under half the variance. Then whole games decide, on new deals, with the same pieces for both players.
+- **If neither gains 5%,** the search isn't what loses them, and what's left is in the network's values. I report that and propose nothing long.
+- **Limits:** it can't see moves that all three get wrong, so it's a floor for what's lost. Gains of single moves are added up, though a player that searches better at every move also plays on better.
+- **Size:** 40,000 games for 12 to 24 to come, 25,000 for 25 to 49 and 15,000 for 50 to 100, a tenth of the chance in % as the share taken (`SHARE` .1), about 6,500 positions each. A dozen positions a stretch were run before this to time it, and four of the choices in them differed.
+- **Tool:** [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py). About 2 hours on four cores.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.

@@ -1,0 +1,48 @@
+rec        1e9        22.1 22.2 us, networks   luck out 22.439  plain 22.422  rate 71.4%  NES 70.1%  topped 27.9%
+rec          1        26.3 23.6 us, networks   luck out 22.764  plain 22.665  rate 72.1%  NES 70.7%  topped 26.4%
+rec         .3        56.3 28.8 us, networks   luck out 23.241  plain 23.146  rate 73.3%  NES 72.0%  topped 25.1%
+rec         .1        46.4 37.6 us, networks   luck out 23.628  plain 23.708  rate 74.7%  NES 73.4%  topped 22.6%
+rec        .06        54.0 43.0 us, networks   luck out 23.722  plain 23.742  rate 74.9%  NES 73.5%  topped 21.4%
+rec        .03        82.0 65.0 us, networks   luck out 23.937  plain 23.919  rate 75.3%  NES 74.0%  topped 20.3%
+rec        .01      147.8 119.9 us, networks   luck out 24.125  plain 24.122  rate 75.8%  NES 74.5%  topped 19.5%
+rec       .003      272.7 225.8 us, networks   luck out 24.236  plain 24.206  rate 76.1%  NES 74.7%  topped 18.0%
+rec       .001      563.4 483.6 us, networks   luck out 24.345  plain 24.351  rate 76.3%  NES 75.1%  topped 17.4%
+rec     .00028     1235.3 994.2 us, networks   luck out 24.411  plain 24.366  rate 76.5%  NES 75.1%  topped 18.5%
+1e-3-2     1e9        23.1 22.3 us, networks   luck out 22.661  plain 22.710  rate 72.3%  NES 70.8%  topped 23.7%
+1e-3-2       1        25.9 23.5 us, networks   luck out 22.954  plain 22.919  rate 72.8%  NES 71.4%  topped 23.8%
+1e-3-2      .3        34.1 29.0 us, networks   luck out 23.383  plain 23.293  rate 73.7%  NES 72.3%  topped 22.5%
+1e-3-2      .1        46.0 37.3 us, networks   luck out 23.706  plain 23.701  rate 74.7%  NES 73.4%  topped 20.4%
+1e-3-2     .06        55.3 43.5 us, networks   luck out 23.796  plain 23.790  rate 75.0%  NES 73.6%  topped 18.5%
+1e-3-2     .03        81.3 65.9 us, networks   luck out 23.988  plain 24.003  rate 75.4%  NES 74.2%  topped 16.8%
+1e-3-2     .01      149.0 121.0 us, networks   luck out 24.170  plain 24.143  rate 75.9%  NES 74.5%  topped 17.5%
+1e-3-2    .003      277.0 223.5 us, networks   luck out 24.258  plain 24.208  rate 76.1%  NES 74.7%  topped 17.2%
+1e-3-2    .001      555.4 474.9 us, networks   luck out 24.358  plain 24.406  rate 76.5%  NES 75.2%  topped 16.3%
+1e-3-2  .00028    1093.2 1004.5 us, networks   luck out 24.401  plain 24.419  rate 76.5%  NES 75.3%  topped 17.4%
+1e-3-3     1e9        23.3 22.2 us, networks   luck out 22.684  plain 22.707  rate 72.1%  NES 70.8%  topped 24.5%
+1e-3-3       1        26.4 23.7 us, networks   luck out 22.937  plain 22.875  rate 72.6%  NES 71.3%  topped 24.0%
+1e-3-3      .3        34.5 29.3 us, networks   luck out 23.378  plain 23.296  rate 73.6%  NES 72.4%  topped 21.8%
+1e-3-3      .1        46.7 37.8 us, networks   luck out 23.726  plain 23.723  rate 74.8%  NES 73.5%  topped 20.9%
+1e-3-3     .06        54.4 43.5 us, networks   luck out 23.818  plain 23.792  rate 74.9%  NES 73.6%  topped 19.5%
+1e-3-3     .03        83.6 66.0 us, networks   luck out 23.980  plain 23.918  rate 75.3%  NES 74.0%  topped 18.9%
+1e-3-3     .01      152.1 122.8 us, networks   luck out 24.185  plain 24.170  rate 75.9%  NES 74.6%  topped 17.7%
+1e-3-3    .003      280.4 233.4 us, networks   luck out 24.256  plain 24.172  rate 76.0%  NES 74.6%  topped 16.7%
+1e-3-3    .001      627.0 494.4 us, networks   luck out 24.352  plain 24.403  rate 76.4%  NES 75.2%  topped 16.4%
+1e-3-3  .00028     1111.2 989.0 us, networks   luck out 24.431  plain 24.484  rate 76.7%  NES 75.5%  topped 17.5%
+more       1e9        16.6 22.4 us, networks   luck out 22.070  plain 22.047  rate 70.3%  NES 69.1%  topped 25.9%
+more         1        19.5 23.8 us, networks   luck out 22.375  plain 22.403  rate 71.0%  NES 70.1%  topped 24.5%
+more        .3        27.6 29.2 us, networks   luck out 23.071  plain 23.036  rate 72.7%  NES 71.8%  topped 20.5%
+more        .1        36.2 36.7 us, networks   luck out 23.400  plain 23.347  rate 73.7%  NES 72.5%  topped 19.4%
+more       .06        65.2 44.8 us, networks   luck out 23.536  plain 23.477  rate 73.9%  NES 72.9%  topped 17.2%
+more       .03        65.5 64.7 us, networks   luck out 23.705  plain 23.644  rate 74.4%  NES 73.3%  topped 18.3%
+more       .01      126.3 122.5 us, networks   luck out 23.944  plain 23.892  rate 75.2%  NES 73.9%  topped 17.8%
+more      .003      241.5 216.0 us, networks   luck out 24.044  plain 23.998  rate 75.4%  NES 74.2%  topped 16.2%
+more      .001      335.7 331.9 us, networks   luck out 24.066  plain 23.994  rate 75.4%  NES 74.2%  topped 16.6%
+us: untaught, more-2, taught mean of two | taught less untaught, less more-2, less the better of the two
+  20:    -   22.424    -   |        -                -                -        
+  30: 22.846 23.174 23.165 | +0.318 ± 0.019  -0.009 ± 0.017  -0.009 ± 0.017 
+  40: 23.027 23.423 23.552 | +0.525 ± 0.015  +0.129 ± 0.017  +0.129 ± 0.017   TEST
+  60: 23.776 23.517 23.846 | +0.070 ± 0.015  +0.329 ± 0.018  +0.070 ± 0.015 
+ 100: 24.000 23.859 24.046 | +0.046 ± 0.014  +0.187 ± 0.014  +0.046 ± 0.014   TEST
+ 200: 24.180 24.015 24.214 | +0.034 ± 0.012  +0.199 ± 0.015  +0.034 ± 0.012 
+ 400: 24.293    -   24.305 | +0.011 ± 0.011         -         +0.011 ± 0.011 
+ 800: 24.374    -   24.384 | +0.009 ± 0.011         -         +0.009 ± 0.011 

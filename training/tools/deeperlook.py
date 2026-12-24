@@ -1,9 +1,15 @@
 """Read a deeper look's judged choices: python3 tools/deeperlook.py WORK DEPTH KIND     see tools/deeperlook.sh and PLAN.md"""
-import glob, sys
+import glob, os, sys
 import numpy as np
 W, D, K = sys.argv[1:4]; gain, plain, gap, band, file, changed, us = [], [], [], [], [], [], []
 for i, f in enumerate(sorted(glob.glob(f'{W}/far{D}/{K}-*.csv'))):
     v = np.genfromtxt(f.replace('.csv', '.values'), delimiter=',', names=True); a = np.genfromtxt(f, delimiter=',', names=True, ndmin=1); g, p = np.zeros(len(v)), np.zeros(len(v))
+    e = f.replace('.csv', '.extra')
+    if a.size and os.path.exists(e):  # more playouts on the boards with the most to lose, tools/deeperlook.sh's extra: all of them pooled
+        x = np.genfromtxt(e, delimiter=',', names=True, ndmin=1)
+        if x.size:
+            at = np.searchsorted(a['position'], x['position']); assert (a['position'][at] == x['position']).all()
+            for k in ('luckless', 'plain'): a[k][at] = (a[k][at] * a['rounds'][at] + x[k] * x['rounds']) / (a['rounds'][at] + x['rounds'])
     if a.size: g[a['position'].astype(int)] = a['luckless']; p[a['position'].astype(int)] = a['plain']
     two = np.stack([v['two1'], v['two2'], v['two3']], 1); n = v['landings'][:, None]; two = np.where(np.arange(3) < n, two, -np.inf); s = np.sort(two, 1)
     row = np.arange(len(v)); far = two[row, v['taken_far'].astype(int)]; ch = v['taken_two'] != v['taken_far']

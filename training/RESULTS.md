@@ -6,6 +6,8 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 **The best player makes 24.44 ± 0.01 Tetrises a race, of at most 34, with the luck of the pieces taken out, and a Tetris rate of 76.6%.** That's 0.042 ± 0.007 more than the previous best on the same 24,576 races, in the same time a move. It's the previous best's network with [a newer pruner and more replies kept on boards with holes](#two-small-gains-together-0034-tetrises-at-340-pieces-in-the-records-time). Confirmed on blocks 800–895 on 24 December at 13:59 UTC. Plain, it makes 24.45 ± 0.02 there and the previous best 24.38. The 24.51 below is the previous best on other blocks, with other pieces, so the two can't be compared. NES score: 75.3% of the maximum. To run it, source [`tools/recordplayer.env`](tools/recordplayer.env), then [`tools/together.env`](tools/together.env), and build with `MORE_ON_HOLES=1`.
 
+**With time to think: 0.174 ± 0.039 Tetrises more, at about 64 times the time a move** (90 ms against 1.4 in the same races). It's the player above, [looking four pieces ahead at close calls](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time): 24.61 ± 0.03 on blocks 896–899, where the player above makes 24.44 ± 0.03. Tetris rate 77.3%. Confirmed on 24 December at 19:14 UTC, played once. The two aren't equal in time, so the player above stays the best in its own.
+
 **The previous best makes 24.51 ± 0.05 on blocks 100–115, with a Tetris rate of 76.7%.** That's 0.127 ± 0.018 more than the previous best with the luck of the pieces taken out, the test fixed beforehand, on the same 4,096 races and with about as many network evaluations a move. Plain, the lead is 0.257 ± 0.056, but it had the better luck, so expect about the smaller figure. It's the previous best's network [taught by its search's opinion and then by playouts](#taught-by-both-the-searchs-opinion-and-playouts), [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin). Confirmed on blocks 100–115 on 23 December at 13:48 UTC ([the record](#a-second-record-in-tetrises)). NES score: 75.51 ± 0.13% of the maximum.
 
 **The one before that makes 24.25 ± 0.05, with a Tetris rate of 76.1%.** That's 0.228 ± 0.057 more than the previous best on the same 4,096 races, in the same time per move (0.999 ± 0.017 times). With the luck of the pieces taken out, the lead is 0.322 ± 0.018. It's the [Tetris-trained network](#training-for-tetrises-against-training-for-nes-score) [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin) with [a search fitted to it](#better-search-with-the-same-network), up to three pieces ahead at price .0002. [The confirmation](#a-new-record-in-tetrises). Confirmed on 23 December at 05:34 UTC, on blocks 100–115, played once. **By NES score it ties the previous best,** at 74.84 ± 0.15% of the maximum (30,537 ± 60). It tops out in 15.4% of races against 3.4%, mostly in the last 20 pieces.
@@ -2859,6 +2861,27 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 [Climbs](results/tetris-steady40-61-long-more-climb.csv), [lives](results/tetris-steady40-61-long-more-lives.csv), [times](results/tetris-steady40-61-long-more-times.csv), three ahead's [climbs](results/tetris-steady40-61-long-three-climb.csv) and [times](results/tetris-steady40-61-long-three-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
 
+##### The same search at other Tetris rates: most of the life is lost past 40%
+
+**At about 100 µs a move, 40% isn't shown to live shorter than 30%, counted in Tetrises. Going from 40 to 50% costs about four times, and from 50 to 60% about 14 times.**
+
+| Tetris rate | Network | Tetrises a life | Pieces a life | µs a move, scaled | as timed here | Deaths at the last stage |
+|---:|---|---:|---:|---:|---:|---:|
+| 30.1% | `steady40-61-long` | 53.4M (36.4–78.5M) | 1.8 billion | 107 | 144 | 45 |
+| 39.9% | the same | 42.9M (34.7–52.9M) | 1.1 billion | 102 | 138 | 149 |
+| 50.0% | the same | 11.1M (9.1–13.5M) | 220 million | 105 | 142 | 181 |
+| 59.9% | `high-dial-1` | 0.79M (0.69–0.92M) | 13 million | 95 | 128 | 756 |
+| 60.2% | `high-dial-3` | 0.72M (0.63–0.82M) | 12 million | 97 | 132 | 786 |
+
+- **All are replay estimates,** two seeds each and four at 40%. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M and 50% is 7.6–16.1M.
+- **30% isn't shown to be better than 40%:** 1.25 times, 0.80 to 1.93. Its error is 19.6%, just under the 20% I'd set, and its seeds had 19 and 26 deaths at the last stage, under the 30 wanted for trusting one alone.
+- **The network was trained for 40%.** At 30 and 50% it only gets another price on dying, 4.25 times its own and a quarter of it. One trained for either rate might live longer there, so these are what we have, not the most possible.
+- **60% is other networks,** the two seeds of the dial for high rates, as this one tops out at about 59%. So the step from 50 to 60% is partly a change of network. The two aren't shown to differ, and neither is picked.
+- **The search** is the same in all: best 3 on every board, 90% of the pruner's odds. Two ahead starts at each player's own level of risk, on about 1 board in 1,000.
+- **Times:** this machine was running everything here 1.35 times slower than the one the 40% player was timed on. So each was timed in turns with that player, and scaled to its 101.9 µs ([data](results/real-lives/curve-times.csv)).
+
+[Every life](results/real-lives/curve.csv). Settings fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
+
 ##### How far search takes `steady40-54`
 
 **More search keeps paying, but slowly: without a pruner, each doubling of the time past 58 µs a move makes about 1.14 times the Tetrises a life.** That's just under the 1.15 I'd fixed as level, and the range is 1.03 to 1.26, so it's at the edge of the mark and not clearly either side. Looking two ahead on the riskiest boards is the cheapest gain by far.
@@ -3741,6 +3764,28 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 
 [Every race](results/playouts/races-playrace.csv.gz) · played by [`playrace.sh`](tools/playrace.sh), read by [`playrace.py`](tools/playrace.py)
 
+### A deeper look at close calls, at 10,000 pieces: 5 Tetrises a race on positions
+
+**Looking three pieces ahead in place of two at the record player's own three landings would make 5.2 ± 0.5 more Tetrises over 10,000 pieces, against 691 now. Asking only when a rival is within 40 points, 25% of moves, keeps about 4.6 of it.** These are estimates from positions, not races. [Four times the time spread over every move](PLAN.md#does-the-10000-piece-record-still-gain-from-more-time-fixed-24-december-1251-utc-before-any-of-its-races) had given 1.4 ± 1.2 in races.
+
+400,000 positions of the record player's ordinary play, at a 10,000-piece race's prices. The deeper look changes 2.6% of choices. Each changed one was played on from both landings by the record player: 24 times, 30 pieces, the same pieces for both, luck out, the last board worth what the dial says.
+
+| A rival within | Moves asked | Gain, odd files | Gain, even files |
+|---:|---:|---:|---:|
+| 10 points | 7% | +3.0 ± 0.5 | +2.7 ± 0.4 |
+| 20 | 13% | +3.8 ± 0.6 | +3.9 ± 0.5 |
+| **40** | **25%** | **+4.7 ± 0.6** | **+4.5 ± 0.5** |
+| 80 | 43% | +4.9 ± 0.6 | +4.9 ± 0.5 |
+| 160 | 65% | +5.4 ± 0.7 | +4.8 ± 0.5 |
+| any | 100% | +5.5 ± 0.7 | +4.9 ± 0.6 |
+
+- **It's in ordinary moves, not in rescues:** 4.6 ± 0.4 of it is on the 98% of boards that stand to lose under 0.8 of a Tetris. Riskier boards add 0.5 ± 0.2.
+- **On boards made dangerous on purpose it says nothing:** 10,000 of them, ten of which hold 76% of the variance, −188 ± 193 per 10,000 moves.
+- **The first half was unsettled,** with ten positions holding 63% of the variance. So the positions were doubled, and changed choices on the riskiest 2% of boards got 240 more playouts each, before the gain was read. The ten largest now hold 43%.
+- **Limits:** the judge is the same network and values the last board, so mistakes it shares with the player are missed, and deaths beyond 30 pieces count only as its forecast. Gains are of one change at a time, added up.
+
+[As printed](results/deeper-look-10000.txt), [every changed choice](results/deeper-look-10000.csv.gz), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).
+
 ### A 340-piece player with time to think: a look four ahead does nearly all of it
 
 **On close calls, looking four pieces ahead and then playing the landings out 128 times would make 0.203 ± 0.022 more Tetrises a race than today's record player. The [rule](PLAN.md#the-strongest-340-piece-player-with-time-to-think-fixed-24-december-before-any-of-its-positions-was-played) asked for 0.23, so there was no race. The look alone, with no playouts, gives 0.183 ± 0.021 of it,** for something like a twentieth of a second a move. These are estimates from positions, not races.
@@ -3759,13 +3804,38 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 
 - **Playouts and depth find the same mistakes.** Either gets about 0.19 on its own, and both together little more.
 - **More playouts hardly help after a look:** 16 do as well as 128, within the errors.
-- **Why it's better than [more time for the ordinary search](#what-a-faster-player-buys-tetrises-against-time-a-move),** which made +0.136 ± 0.033 at 77 times the time: probably because it keeps 95% of the pruner's odds and spends only on close calls. That wasn't separated.
+- **Not shown to beat [more time for the ordinary search](#what-a-faster-player-buys-tetrises-against-time-a-move),** which made +0.136 ± 0.033 at 77 times the time. I first wrote here that it was better, and gave a reason. The difference is within the errors.
 - **The "weighted" value** isn't just the deepest one. It's 1.9 times the four-ahead gap less 1.3 times the three-ahead one, so it carries on in the direction the values were moving.
 - **The first try was a lesson in picking.** Settings chosen on one half of 2,336 calls made +0.27 to +0.31 there and +0.18 to +0.19 on the other half. Those figures also counted 143 close calls a race, an old figure, where there were 127, so they're about a tenth too high.
 - **Who plays on matters.** Greedy play costs 19 times less than the label player at .01 but explains about a quarter as much of what the judge says. The label player at .03 explains as much as at .01, for 2.6 times less work.
 - **Limits.** Gains are of one change at a time, added up. The judge is the same network, so mistakes it shares with the player are missed. The old way was at a disadvantage here, as the calls were picked by the three-ahead look; on the first set it made about +0.15 ± 0.04.
 
 As printed: [second try](results/think/second.txt), [first try's held-out half](results/think/first-held-out.txt). Positions: `turbo3/think-positions.tar.xz` in the store. [`src/thinkbank.c`](src/thinkbank.c), [`tools/think_second.py`](tools/think_second.py). [`src/thinkrace.c`](src/thinkrace.c) plays the first try's kind of player; without its thinking it repeats the record player's races exactly.
+
+### The look four ahead, raced: 0.174 ± 0.039 more Tetrises, at about 64 times the time
+
+**Looking four pieces ahead at close calls makes 0.174 ± 0.039 more Tetrises a race than today's record player on the same 1,024 races, with the luck of the pieces taken out. The [plan](PLAN.md#the-look-alone-raced-fixed-24-december-1657-utc-before-any-of-its-races-approved-by-the-coordinator-at-1647) asked for 0.15 and over three errors, so it passes.** It's the record with time to think, not a better player at the same time: 90 ms a move here against 1.4.
+
+| Blocks 896–899, played and read once | With the look | Record player | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **24.612 ± 0.029** | 24.443 ± 0.033 | **+0.174 ± 0.039** |
+| Tetrises, plain | 24.704 ± 0.101 | 24.433 ± 0.110 | +0.271 ± 0.115 |
+| Tetris rate | 77.3% | 76.6% | |
+| NES score, of the most | 75.98 ± 0.27% | 75.30 ± 0.30% | +0.68 ± 0.32 |
+| Topped out | 16.9% | 18.5% | −1.6 ± 1.5 |
+| Time a move in the races | 89.9 ms | 1.40 ms | 64 times |
+
+- **The tuning's estimate held:** +0.183 ± 0.021 from positions, +0.174 in races. It was only just over the 0.15 mark, so the true gain could well be under it. That there's a gain is clear, at 4.5 errors.
+- **Every block agrees:** +0.12, +0.25, +0.14 and +0.19, each ± 0.07 to 0.08.
+- **Plain, it had the better luck,** so expect about the smaller figure.
+- **It thinks rarely.** A race has 85 close calls of 340 moves, and the look changes 13 of them.
+- **The times are from four races at once on this machine,** where the record player took 1.4 ms and not its usual 0.8. On a quiet core I'd estimated 57 ms for the look. The ratio is what to trust.
+
+- **It isn't shown to be a better use of the time than ordinary search.** That made [+0.136 ± 0.033 at 77 times the time](#what-a-faster-player-buys-tetrises-against-time-a-move), on other blocks and over the record player before this one. The look's lead on that is 0.04 ± 0.05.
+
+**The cheaper look isn't worth racing.** Looking only three ahead makes about +0.10 on the stored positions (0.104 ± 0.018 with weights fitted on other races), at 14 to 15 ms a move against 0.9 to 1.0 for the record player timed beside it. Ordinary search has made +0.095 ± 0.017 at 2.4 ms and +0.123 ± 0.025 at 5.7. Trying fewer rivals, those within 35 points two ahead, brings it to about 8.5 ms but the estimate to +0.065. Timed on 16 races of block 60, one at a time. `LOOK` with a third number of 0 plays it.
+
+To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace.c`](src/lookrace.c) and sets `LOOK`. [As printed](results/think/race896.txt), [every race](results/think/race896).
 
 ### Can a network learn what the playouts know? A sixth of it, and slowly
 
@@ -4455,27 +4525,55 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - **The size may flatter it.** On development races the two parts gave +0.169 ± 0.054 and +0.097 ± 0.030, and I expected 0.15 to 0.25 together.
 - **Both halves lead:** +0.341 ± 0.055 (blocks 700–731) and +0.295 ± 0.059 (732–763).
 - **It dies no less.** The gain is in the Tetris rate.
-- **In equal time on today's build** it still leads, by 0.193 ± 0.041 ([below](#in-equal-time-on-todays-build)).
+- **In equal time on today's build its lead isn't proven.** Against the previous best spending the extra time well, it's +0.081 ± 0.038, short of three errors ([below](#in-equal-time-on-todays-build)).
 - **The player:** [this network](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44`, with [this pruner](models/pruner/tetris-only-1-by-losses-1-medium.net), built with `SWIFT=2 MORE_ON_HOLES=1`. `PRUNE=99,.7018` at a price of .0004, and with a hole or more `HOLES_FROM=1 HOLES_KEEP=.92 HOLES_PRICE=.0001`.
 
 [Every race and its luck](results/confirmation-1000-holes-pruner/races.csv.gz), [times](results/time-1000/combined-times.txt).
 
 ### In equal time on today's build
 
-**Given the same time a move, the previous best is still 0.193 ± 0.041 Tetrises a race behind, luck out. About two fifths of the new best's lead was only time.** The previous best took 0.61 ms on today's build against 1.12, so it was raced again on the same 16,384 deals with a lower price, .000085, which takes 1.12 ms too ([plan](PLAN.md#how-much-of-that-is-just-the-extra-time-fixed-24-december-1606-utc-before-any-of-its-races)).
+**Given the same time a move and spending it well, the previous best is 0.081 ± 0.038 Tetrises a race behind, luck out: 2.1 errors, short of the three fixed beforehand. So the new pruner and holes setting aren't shown to be better in equal time, and about three quarters of the new best's lead can be had with the old pruner by searching more.** Plain, it's −0.019 ± 0.081.
+
+The previous best took 0.61 ms on today's build against 1.12. So it was raced twice more on the same 16,384 deals, in the new best's time: first with a lower price, .000085 ([plan](PLAN.md#how-much-of-that-is-just-the-extra-time-fixed-24-december-1606-utc-before-any-of-its-races)), then keeping .95 of the pruner's odds in place of .8, at .000385.
 
 | 16,384 paired races, blocks 700–763 | Tetrises, luck out | Plain | Tetris rate | Tops out | Average luck, points |
 |---|---:|---:|---:|---:|---:|
 | New best | 72.23 ± 0.03 | 72.10 ± 0.07 | 74.7% | 19.7% | −127 ± 61 |
-| Previous best, same time | 72.04 ± 0.03 | 72.03 ± 0.07 | 74.6% | 20.0% | −6 ± 60 |
-| Previous best | 71.92 ± 0.03 | 72.01 ± 0.07 | 74.5% | 19.3% | +93 ± 60 |
-| **The new pruner and holes setting:** first less second | **+0.193 ± 0.041** | +0.069 ± 0.085 | | | |
-| **Time, spent on a lower price:** second less third | **+0.122 ± 0.034** | +0.025 ± 0.074 | | | |
+| Previous best, same time, keeping .95 | 72.15 ± 0.03 | 72.12 ± 0.07 | 74.6% | 19.0% | −25 ± 60 |
+| Previous best, same time, lower price | 72.04 ± 0.03 | 72.03 ± 0.07 | 74.6% | 20.0% | −6 ± 60 |
+| Previous best, 0.61 ms | 71.92 ± 0.03 | 72.01 ± 0.07 | 74.5% | 19.3% | +93 ± 60 |
 
-- **Both halves agree:** +0.236 ± 0.056 and +0.149 ± 0.061 for the first difference, +0.103 ± 0.048 and +0.143 ± 0.049 for the second.
-- **A lower price does buy something.** The first look had it at −0.142 ± 0.122 on 1,024 races.
-- **A lower price may not be the best way for the old player to spend its time,** so a stronger version of it is racing on the same deals.
-- The new best's unlucky deals are in the first difference too.
+| Difference | Luck out | Plain | Blocks 700–731 | Blocks 732–763 |
+|---|---:|---:|---:|---:|
+| **New best less the old pruner keeping .95** (the test) | **+0.081 ± 0.038** | −0.019 ± 0.081 | +0.131 ± 0.053 | +0.033 ± 0.055 |
+| New best less the old pruner at the lower price | +0.193 ± 0.041 | +0.069 ± 0.085 | +0.236 ± 0.056 | +0.149 ± 0.061 |
+| Time spent keeping .95 | **+0.232 ± 0.040** | +0.113 ± 0.082 | +0.203 ± 0.055 | +0.260 ± 0.058 |
+| Time spent on the lower price | +0.122 ± 0.034 | +0.025 ± 0.074 | +0.103 ± 0.048 | +0.143 ± 0.049 |
+
+- **More time does help at 1,000 pieces:** 0.61 to 1.12 ms is worth 0.232 ± 0.040, 5.8 errors, when it goes on keeping more replies. On the lower price it buys about half that: keeping .95 is ahead by 0.107 ± 0.040, 2.7 errors.
+- **The choice of opponent decided it.** Against the lower price alone, the answer was "better in equal time" by 4.7 errors.
+- **Still the record.** Nothing has scored higher, and the lead over the previous best as it was stands. What isn't shown is that the new pruner is why. In [its own races](#the-new-pruner-at-1000-pieces), with both pruners at their usual settings, it gained 0.097 ± 0.030.
+- The new best's unlucky deals are in every row it's in. Times were matched on a slower machine for the .95 player, 1.250 against 1.255 ms, taken in turns.
+
+### Early deaths at 1,000 pieces: choosing better wins back about a tenth
+
+**Playing risky boards out before choosing is worth about 0.07 Tetrises a race at 1,000 pieces, and looking four ahead on them about 0.08. Early deaths cost about 1.0. That's half the 0.15 the [plan](PLAN.md#can-early-deaths-at-1000-pieces-be-chosen-away-fixed-24-december-1615-utc-before-any-of-its-races-but-a-few-to-try-the-program) asks for, from a trial of 1,600 races by the new best.** These are estimates from positions, not races. In every row here the ten largest moves hold over half of the squared sum, so by the plan's rule the errors aren't to be trusted.
+
+| Boards at 2% risk of dying or more, 0.8% of moves | Tetrises a race | Early deaths, points | Ten largest | Added time a move, on average |
+|---|---:|---:|---:|---:|
+| Played out 64 times, changed if ahead by an error | +0.069 ± 0.013 | −0.15 ± 0.04 | 62% | 0.5 ms |
+| Played out 16 times, the same | +0.041 ± 0.011 | −0.10 ± 0.03 | 71% | 0.1 ms |
+| Three ahead | +0.078 ± 0.015 | −0.19 ± 0.04 | 60% | under 0.1 ms |
+| Four ahead | +0.081 ± 0.015 | −0.20 ± 0.04 | 59% | 0.1 ms |
+
+- **Most early deaths can't be chosen away at the last moment.** 1.9% of races died early, and these take off 0.15 to 0.20 points of that. Either the trouble isn't visible while there's still a choice, or no landing within 120 points avoids it.
+- **It's cheap, though.** Looking three ahead only on these boards costs next to nothing. A gain of 0.08 can't be shown in races at a sane cost: the error was 0.04 on 16,384 of them.
+- **On ordinary boards, playouts do harm:** −2.8 a race if every board is changed whenever a landing is ahead. The differences there are smaller than the noise of 64 playouts.
+- **Looking four ahead on every board isn't settled.** It reads +0.325 ± 0.093 at 66 ms a move, but the ten largest moves hold 73%, and even and odd races say +0.11 and +0.54. Ordinary boards were sampled one in a thousand, so 79 changed boards carry most of it. It isn't about deaths either (+0.2 ± 0.3 points). [At 340 pieces](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) the look at close calls gained 0.174 ± 0.039 in races.
+
+- **At 10,000 pieces it's the same story.** Early endings cost the record player 11.4 ± 2.0 Tetrises a race (1,024 races on blocks 600–603, 7.4% of which end early), nearly all from those with over 340 pieces left. But looking three ahead on the riskiest 2% of boards would win back only [about 0.5 ± 0.2](#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions), so it wasn't raced. The gain from looking deeper is on ordinary boards.
+
+[Everything printed](results/early-deaths-1000/trial.txt). To run it: [`tools/deathbank.sh`](tools/deathbank.sh), then [`tools/deathbank.py`](tools/deathbank.py).
 
 ### The best before it, with a price on dying early
 
@@ -4763,7 +4861,19 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
-## Training the 10,000-piece dial at its race's prices: probably a little better
+## Training the 10,000-piece dial at its race's prices: nothing left of it with search
+
+**With search, the dial trained mostly at the prices its race goes through leads the [record player](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) by 0.5 ± 0.8 Tetrises with luck out, which isn't a gain.** The 95% range is −1.1 to +2.2. A [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training) asked for at least 2 and more than 2.5 standard errors, so it isn't raced again. 1,024 races each with search on blocks 600–603, the record's setting (best 3 two ahead, 1 reply, 97% of replies kept), each with its own pruner and rate table:
+
+| With search | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris | ms a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| New draw, seed 1 | 689.8 ± 2.4 | **691.4 ± 0.6** | 73.56 ± 0.25 | 70.4% | 75 | 0 | 1.12 |
+| Record player | 690.5 ± 2.1 | 690.8 ± 0.6 | 73.67 ± 0.22 | 70.3% | 76 | 0 | 1.12 |
+| Lead, paired | −0.7 ± 3.1 | **+0.5 ± 0.8** | −0.11 ± 0.33 | | | | |
+
+By block it's −0.5, +3.1, +0.1 and −0.5, each ± 1.5 to 1.8. The same network led by 3.4 ± 1.3 without search. So either that was partly luck, as the second seed suggests, or search already finds what it had learned. [Every race](results/grown-dial/race-draw-97.csv); the record player's are `grown97` in [new-pruner-97.csv](results/grown-dial/new-pruner-97.csv).
+
+### Without search: probably a little better
 
 **Trained mostly at the prices a 10,000-piece race goes through, the dial leads the same training with the old draw by 1.0 ± 1.3 Tetrises in the clean repeat, and by 2.2 ± 0.9 over both seeds,** without search and with luck out. The mean just passes a [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training), but it leans on seed 1's 3.4 ± 1.3, which was already known when seed 2 became the judge. The repeat by itself shows nothing.
 
@@ -4781,7 +4891,6 @@ The dial normally trains at prices of a life from 3 to 60,000 Tetrises, evenly o
 
 - **The errors are the luck of the races only.** They leave out how much one training differs from the next, which two seeds can't measure well.
 - **It doesn't seem to die more,** though higher prices show it fewer deaths in training: 280 races ended early with the new draw, 293 with the old.
-- Whether it survives search comes next.
 
 Every race: [seed 1](results/grown-dial/race-draw.csv), [seed 2](results/grown-dial/race-draw-2.csv), read by [`racedraw.py`](tools/racedraw.py). Turbo12 trained and raced seed 2.
 
@@ -6573,6 +6682,33 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 - None of this says where they cross in a browser.
 
 [Every fresh race](results/small-step/fresh-races.csv.gz), [its figures](results/small-step/fresh.txt), [every race of the curve](results/small-step/curve-races.csv.gz), its reading on the [16-bit](results/small-step/curve-16-bit.txt) and [ordinary](results/small-step/curve-ordinary.txt) clock. Made by [`small_fresh.sh`](tools/small_fresh.sh) and [`speed_curve.sh`](tools/speed_curve.sh), read by [`small_fresh.py`](tools/small_fresh.py) and [`small_curve.py`](tools/small_curve.py).
+
+### Teaching the record network to play fast
+
+**Teaching works at 51,898 weights too, and makes it the best player we have from 40 to 200 µs a move.** At 40 µs it leads the better of the two others, the 13,342-weight `more-2`, by 0.071 ± 0.016 Tetrises a race, which passes the [plan's](PLAN.md#can-the-record-network-be-taught-to-play-fast-fixed-24-december-1405-utc-before-any-of-its-labels-but-a-4000-position-trial-seeds-66000-and-66001) test. **At 100 µs it doesn't pass:** the lead over its untaught self is clear, 0.043 ± 0.014, but under the 0.05 asked for. With more time the gain fades to nothing.
+
+Tetrises a race with the luck out, 340 pieces, 4,096 races a setting on blocks 16–31, 16-bit builds. Taught is the mean of two fits. Bold is the best player at that speed.
+
+| Time a move | Record network, untaught | `more-2`, 13,342 weights | Record network, taught | Taught less untaught | Taught less the better of the two |
+|---:|---:|---:|---:|---:|---:|
+| 20 µs | too slow | **22.43** | too slow | | |
+| 30 µs | 23.00 | **23.20** | 23.16 | +0.162 ± 0.016 | −0.037 ± 0.016 |
+| 40 µs, tested | 23.43 | 23.47 | **23.54** | +0.109 ± 0.014 | **+0.071 ± 0.016** |
+| 60 µs | 23.78 | 23.66 | **23.85** | +0.069 ± 0.015 | +0.069 ± 0.015 |
+| 100 µs, tested | 24.00 | 23.86 | **24.05** | +0.043 ± 0.014 | **+0.043 ± 0.014** |
+| 200 µs | 24.18 | 24.02 | **24.21** | +0.035 ± 0.012 | +0.035 ± 0.012 |
+| 400 µs | 24.29 | | 24.31 | +0.013 ± 0.011 | +0.013 ± 0.011 |
+| 800 µs | 24.38 | | 24.39 | +0.009 ± 0.011 | +0.009 ± 0.011 |
+
+- **The rule for reading the times was changed after I'd seen the first table.** The plan took the median of five runs. The timing machine turned out to have two speeds about 1.6 times apart, and in some settings most of the runs were at the slow one. That first table gave +0.129 at 40 µs. Twenty more rounds were mostly slow, so their median is no use either: it gives −0.100 at "40 µs", which is about 25 µs at the machine's full speed. The table above uses the median of the runs within 1.3 times each setting's fastest. Taking the single fastest run gives the same two verdicts, +0.083 and +0.045. No race was replayed.
+- **So the 40 µs result leans on the clock.** `more-2` is a different size, and an error of about 2% in the two players' relative time would take the lead below 0.05. It would take about 6% to remove it.
+- **Taught against untaught doesn't need a clock,** since the shape is the same. At the same price, so the same work: +0.23 ± 0.03 without search, +0.18 at a price of 1, +0.14 at .3, +0.09 at .1 and .06, +0.05 at .03 and .01, and +0.02 ± 0.02 or less from .003 on.
+- **My guess was right at 40 µs untaught** (+0.10 to 0.20) and slightly high at 100 (+0.05 to 0.10).
+- **The two fits agree** within 0.03 at every price. The gentler rate, 3e-4, was level with 1e-3 in the picking races, +0.077 against +0.083 ± 0.010, and wasn't judged.
+- **The fits were moved to a new process at step 79,680 of 106,240,** from the state in the old one's memory, since they'd have hit a time limit. On a small fit the same move gave identical bytes.
+- **Not included:** the newer pruner and the extra replies on boards with holes, which made [the best player at 1.4 ms](#the-confirmation-on-24576-races). They haven't been tried at these speeds. These are development blocks, so this isn't a confirmation.
+
+The taught networks: [seed 2](results/fast-teach/taught-2.bin), [seed 3](results/fast-teach/taught-3.bin), played with the pruner and table of [`recordplayer.env`](tools/recordplayer.env). [Every race](results/fast-teach/races.csv.gz), [every setting](results/fast-teach/judge.txt), [every time](results/fast-teach/times.txt), [the first table](results/fast-teach/judge-first-five-rounds.txt), [the picking races](results/fast-teach/pick.txt). Made by [`fast_teach.sh`](tools/fast_teach.sh), read by [`fast_teach.py`](tools/fast_teach.py).
 
 ### What teaching adds at each size
 

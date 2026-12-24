@@ -3,6 +3,7 @@
 #   tools/fast_teach.sh WORK teach      labels and four fits
 #   tools/fast_teach.sh WORK pick       all four at four prices on blocks 0-15. Then python3 tools/fast_teach.py WORK pick
 #   tools/fast_teach.sh WORK judge KIND blocks 16-31: both seeds of KIND, the record network untaught and more-2 at every price, then times. Then python3 tools/fast_teach.py WORK judge KIND
+#   tools/fast_teach.sh WORK retime KIND 20 more rounds of times: other work on the machine slowed some runs 1.65 times, in three of the first five rounds for a few settings
 cd "$(dirname "$0")/.."; mkdir -p $1/{gen,end,race}; export W=$(cd $1 && pwd) M=$PWD/models Q=66000 C=$PWD/models/playouts/tetris-only-1-leaffit-then-playouts-1.bin PRUNE=99,.8; X=tetris-only-1-24000-avg3000
 export AT="env PRUNER_NET=$M/pruner/$X-medium.net ADAPT=$M/adaptive/$X-three-ahead.txt" SM="env PRUNER_NET=$M/pruner/xs-copy1-0001-20000-medium.net ADAPT=$M/adaptive/xs2-tetris-4-20000-two-ahead.txt" SMALL=$PWD/results/small-step/more-2.bin
 B="-std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DEXPECT=1 -DTETRIS_ONLY=1" R="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DRACE_H=340"
@@ -22,4 +23,5 @@ teach) (seq 1 195; echo 200) | xargs -P4 -I{} bash -c 'chunk {}'; [ $(ls $W/gen/
 pick) for b in $(seq 0 15); do for p in 1 .1 .03 .01; do for n in rec 1e-3-2 1e-3-3 3e-4-2 3e-4-3; do echo $n $p $b; done; done; done | xargs -P4 -L1 bash -c 'race $0 $1 $2'; echo "picked $(date -u +%T)";;
 judge) for b in $(seq 16 31); do for p in 1e9 1 .3 .1 .06 .03 .01 .003 .001 .00028; do for n in rec $3-2 $3-3 more; do [ $n$p = more.00028 ] || echo $n $p $b; done; done; done | xargs -P4 -L1 bash -c 'race $0 $1 $2'
  for r in 1 2 3 4 5; do for p in 1e9 1 .3 .1 .06 .03 .01 .003 .001 .00028; do for n in rec $3-2 $3-3 more; do [ $n$p = more.00028 ] || echo $n $p; done; done | shuf --random-source=<(yes $r); done | xargs -P4 -L1 bash -c 'clock $0 $1' > $W/times; echo "judged $(date -u +%T)";;
+retime) for r in $(seq 6 25); do for p in 1e9 1 .3 .1 .06 .03 .01 .003 .001 .00028; do for n in rec $3-2 $3-3 more; do [ $n$p = more.00028 ] || echo $n $p; done; done | shuf --random-source=<(yes $r); done | xargs -P4 -L1 bash -c 'clock $0 $1' >> $W/times; echo "retimed $(date -u +%T)";;
 esac

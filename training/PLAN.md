@@ -4253,6 +4253,8 @@ Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlo
 
 **Three ahead passes, read once 24 December, 20:36 UTC: +5.18 ± 0.45 Tetrises a race on positions,** 400,000 of them; the ten largest now hold 43% of the variance, so it counts as settled ([results](RESULTS.md#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions)). By the rule the limit is 160 points: on odd files 80 keeps 89.7% of the gain, just short of 90. At 160 the even files give +4.83 ± 0.53. Four ahead, within 160, is running on the first 100,000 positions.
 
+**Four ahead, 24 December, 22:33 UTC:** 2.0 ± 0.6 more than three ahead on the same 100,000 positions, for 63 ms more a move. Too slow to race, so it stops here.
+
 ### The race of the deeper look (fixed 24 December, 20:38 UTC, before any race with it but a few to try the program)
 
 Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/moregate.py`](tools/moregate.py).

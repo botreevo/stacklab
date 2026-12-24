@@ -1,0 +1,16 @@
+race, 4 ahead: 100000 positions in 100 files, 4.11% changed; ten largest positions hold 55% of the variance -- UNSETTLED
+gain in 10,000 moves, luck out: +6.84 +/- 1.02; with luck +9.17 +/- 2.70; time 2.56 ms for two ahead, 63.17 more for 4
+by what the board stands to lose: band 1: 0.7% of boards, +0.05 +/- 0.04, band 2: 97.3% of boards, +6.55 +/- 0.99, band 3: 1.9% of boards, +0.35 +/- 0.23, band 4: 0.1% of boards, -0.10 +/- 0.07, band 5: 0.0% of boards, +0.00 +/- 0.00, band 6: 0.0% of boards, +0.00 +/- 0.00
+gap under 10: asked 7% of moves; odd files +2.23 +/- 0.68, even +4.11 +/- 0.71
+gap under 20: asked 13% of moves; odd files +4.11 +/- 1.03, even +4.93 +/- 1.46
+gap under 40: asked 25% of moves; odd files +5.70 +/- 1.17, even +6.50 +/- 1.62
+gap under 80: asked 43% of moves; odd files +6.44 +/- 1.22, even +6.97 +/- 1.67
+gap under 160: asked 65% of moves; odd files +6.38 +/- 1.24, even +7.26 +/- 1.70
+gap under inf: asked 100% of moves; odd files +6.38 +/- 1.24, even +7.31 +/- 1.70
+
+The same 100 files, paired:
+three: +4.86 +/- 0.95, ten largest 63%
+four: +6.84 +/- 1.02, ten largest 55%
+four less three: +1.98 +/- 0.55, ten largest 45%
+four less three, gap<20: +0.87 +/- 0.37, ten largest 47%
+four less three, gap<40: +1.70 +/- 0.44, ten largest 43%

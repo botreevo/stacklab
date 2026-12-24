@@ -3850,6 +3850,23 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 - **The first half was unsettled,** with ten positions holding 63% of the variance. So the positions were doubled, and changed choices on the riskiest 2% of boards got 240 more playouts each, before the gain was read. The ten largest now hold 43%.
 - **Limits:** the judge is the same network and values the last board, so mistakes it shares with the player are missed, and deaths beyond 30 pieces count only as its forecast. Gains are of one change at a time, added up.
 
+**Four ahead adds 2.0 ± 0.6 to three ahead, for about 12 times its time on each move it is asked for.** On the first 100,000 of the same positions, asked when a rival is within 160 points:
+
+| | Over the record player | Added time a move, busy cores |
+|---|---:|---:|
+| Three ahead | +4.9 ± 1.0 | 8 ms, on every move |
+| Four ahead | +6.8 ± 1.0 | 63 ms, asked on 65% of moves |
+| **Four less three, paired** | **+2.0 ± 0.6** | |
+
+The two leads aren't settled at this size (ten positions hold 63% and 55% of the variance), but their difference is (45%). It isn't worth racing: 1,024 races asked within 40 points would take about 70 core-hours. [As printed](results/deeper-look-10000-four.txt).
+
+**At the record player's own time, +2.4 ± 0.5 of it is left,** on 200,000 positions that had no part in choosing the setting; always looking three ahead gives +4.9 ± 0.6 on them. It needed +2. The time comes from two savings:
+
+- A landing more than 250 points behind by the network alone isn't searched, except on the 2% of boards that stand to lose 0.8 of a Tetris or more. Without that exception, skipping is costly by forecast.
+- Three ahead is asked only when a rival is within 13 points.
+
+[The setting was picked](PLAN.md#the-deeper-look-at-the-records-own-time-fixed-24-december-2058-utc-before-any-forecast-or-playout-for-it) from eight on the other 200,000 positions, where they gave +2.5 to +3.6. Its time on a quiet core is still to be measured, and nothing here has been raced. [Files](results/deeper-look-own-time).
+
 [As printed](results/deeper-look-10000.txt), [every changed choice](results/deeper-look-10000.csv.gz), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).
 
 ### A 340-piece player with time to think: a look four ahead does nearly all of it

@@ -3714,6 +3714,16 @@ The 340 record came from teaching the network what its search finds behind the b
 
 **The control comes first, 14:33 UTC, with the fit running and nothing of it read:** Turbo3's endless player gained nothing from learning on its own search: 0.97 times (0.85–1.10) the lives of the same training without ([results](RESULTS.md#training-the-40-player-on-its-own-search-no-better-than-the-same-training-without)). So the same fit on labels 1 piece ahead, on the very same boards, is made before any race and goes through stop 3 too. **If stop 3 passes but the control does as well (less than two standard errors behind, paired by position file), I ask the coordinator before racing,** as any gain would then come from more fitting on these boards.
 
+**Stops 2 and 3 passed, read once, 15:09 UTC:**
+
+| Held-out boards | Squared correction learned: points | log risk | worth |
+|---|---:|---:|---:|
+| Race | 16% | 18% | 30% |
+| Danger | 34% | 33% | 39% |
+| Any price | 27% | 28% | 27% |
+
+With search, the new network chooses otherwise on 2.5% of 40,000 ordinary positions, and gains **1.41 ± 0.61 Tetrises a race** by the old network's look 5 ahead: over the mark of 1, and 2.3 standard errors. That's about a tenth of the ceiling of stop 1. On 10,000 dangerous positions it chooses otherwise on 3.7%: -0.002 ± 0.009 Tetrises a move, so not shown to be worse, but the error is wide. The control is being fitted ([figures](results/dial-teaching/)).
+
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.
 
 ## Does more time than 100 µs a move still lengthen a life at 40%? (fixed 24 December, 14:25 UTC, before any life or climb at these settings)

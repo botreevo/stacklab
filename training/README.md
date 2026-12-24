@@ -52,7 +52,7 @@ These remove or simplify parts of the recipe, for the ablations in [RECIPE.md](R
 
 - **By script:** put `SWIFT=1` before `tools/playout_labels.sh`, `disagree_labels.sh`, `changes.sh`, `playrace.sh`, `again_labels.sh`, `endless40.sh`, `endlessdial.sh`, `larger-high-test.sh` or `longer-high.sh`, with a new output directory so that it builds afresh.
 - **By hand:** add it to `CFLAGS`, or to `FLAGS` for `tools/raredeaths.py`, `searchedlives.py` and `lifetimes.py`.
-- **`SWIFT=2` is for playing, not training,** and for networks with columns, on one thread. Say so when you report its results.
+- **`SWIFT=2` is for playing, not training,** and for networks with columns, on one thread. It [lost nothing measurable](RESULTS.md#swift-the-same-play-in-a-third-less-time) in 8,192 races or in long lives. Say so when you report its results, and use the same build for both sides of a comparison.
 - Without AVX-512 the build fails or the program stops with an illegal instruction. Shapes whose hidden layer isn't a multiple of 16, and builds with a clock, a budget or a told last piece, only get the faster landings.
 
 To compare recipes at equal time, [`tools/timed.py`](tools/timed.py) trains by the clock instead of by update count, and finishes a decayed copy from each time mark. Update costs differ too much to guess: a width-32 update with seven-piece targets costs about 4.9 ordinary ones.

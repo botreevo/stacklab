@@ -1784,6 +1784,8 @@ The code goes into the shared evaluation files behind a build switch, off by def
 
 ## Do 16-bit numbers cost anything? (fixed 23 December, 21:35 UTC, before any scored race or life)
 
+**Done: [it passed both parts](RESULTS.md#swift-the-same-play-in-a-third-less-time).**
+
 `-DSWIFT=2` keeps the shares of the hidden sums in 16 bits, for the value network and the pruner ([small.h](src/small.h)). The pruner's last two layers use 16-bit weights too. Requested by the coordinator, for cheaper labels and long lives. On stored positions from block 60 values move by 1.3 points (typical size, 13 at worst), 37 of 10,396 choices without search change, and the pruner keeps the same landings in the same order 99.2% of the time.
 
 1. **340 pieces, the same search:** `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` with its usual pruner and table at .00028, blocks 0–31, 8,192 races, against the same player with `-DSWIFT=1`, luck out ([luck.py](tools/luck.py)). **It passes if it loses no more than 0.02 Tetrises.** The error should be about 0.007.

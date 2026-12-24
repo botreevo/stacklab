@@ -6000,7 +6000,10 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 - **What changed:** landings are found with whole vectors of columns, in a quarter of the time ([landings.h](src/landings.h)). The pruner scores tucks only when a board has one. The hidden layer's weights are copied to where their rows start on cache lines, which alone saved about a fifth in endless play. Shares are fetched before they're needed, and 2,048 of each are kept, not 256.
 - **Part of the gain is for everyone:** the pruner's weights now start on a cache line in every build, which takes 11% off the 340 player. And the labelling scripts now remember earlier values, as races do (`MEMO`), which takes 12 to 15% off labels.
 - **Training gains least** because most of its time goes on the learning step, which this doesn't touch.
-- **`SWIFT=2` isn't raced yet.** [The test](PLAN.md#do-16-bit-numbers-cost-anything-fixed-23-december-2135-utc-before-any-scored-race-or-life) was fixed first. Until it's read, don't use it for results.
+- **`SWIFT=2`, 16-bit numbers, passed [its test](PLAN.md#do-16-bit-numbers-cost-anything-fixed-23-december-2135-utc-before-any-scored-race-or-life).** The rules were fixed first.
+  - **340 pieces:** +0.001 ± 0.006 Tetrises against the ordinary player over 8,192 races, luck out. It could have lost 0.02 and passed. 5,734 races came out identical. [Every race](results/swift/races.csv.gz).
+  - **Lives at a 40% Tetris rate:** 1.09 times as long in Tetrises (0.95 to 1.25), the average of eight pairs of replay estimates. So a loss of more than about 5% is unlikely, and the gain is within luck. [Every estimate](results/swift/lives.csv).
+  - **One thing to watch:** it topped out in 18.1% of the 340-piece races against 17.4%, +0.67 ± 0.29 points. That wasn't part of the rule and could be chance. It cost no Tetrises, and lives show no sign of it.
 - Times are one core of an idle machine, except the four-thread row and the larger dial's row at 10,000 pieces, which had other jobs beside it.
 
 ### Training for Tetrises against training for NES score

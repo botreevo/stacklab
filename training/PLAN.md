@@ -4106,7 +4106,7 @@ Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlo
 - **If it fails,** this recipe is taken as used up at 10,000 pieces.
 - **Expected:** 2 to 4 Tetrises without search.
 
-## Could the 40% player learn from its own play on dangerous boards? A ceiling first (fixed 24 December, 18:55 UTC, before any position that counts)
+## Could the 40% player learn from its own play on dangerous boards? A ceiling first (fixed 24 December, 18:45 UTC, before any position that counts)
 
 By Turbo5, asked by the coordinator. At 340 pieces the record network gained from [playing close calls out and fitting to them](RESULTS.md#four-times-the-labels). For the [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) nobody has looked at how much there is to learn that way.
 

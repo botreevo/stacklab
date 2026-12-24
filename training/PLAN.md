@@ -2137,6 +2137,21 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 **Result (24 December, 22:49 UTC): it repeats.** 9.92M against 6.30M Tetrises a life, 1.57 times (1.34–1.85). The two starts together: 1.42 (1.27–1.59). With best 3 above -14.6 it makes 16.3M (14.3–18.6M). [Full result](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
 
+### Does doubling once more still pay? Seed 54 to 200,000 updates (fixed 24 December, 23:05 UTC, before any of its updates past 75,000; asked by the coordinator 22:57)
+
+From 50,000 to 100,000 updates made [1.42 times the life over two starts (1.27–1.59)](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate). A larger network, averaging the weights and a longer finish all failed to beat that at equal time, so length is the one thing still known to help.
+
+- **The run:** seed 54 carried on from its full state at 75,000 updates, where the rate hadn't begun to fall, `ALL=200000`. The learning rate falls over the last quarter, from 150,000. Nothing else changes. Its first updates must match the stored log up to where that run's rate began to fall, if the state was saved early enough to give any.
+- **Against** `models/tetris-s24-36-24-96-steady40-54-long.bin`, the same start at 100,000.
+- **Player for both:** best 3, one ahead, 16-bit build, the fixed pruner at 90%, boards above log risk -10 searched whole. The present network searches above -14.6 at its own 3664817195.2682433 points a life. The new one plays at its own price for 40% (table on seed 71) and above whatever line takes within 5% of the present one's time, on one core with the rest idle. If its scale of risk needs moving, that's done as for [the averages](#can-a-slow-average-replace-the-falling-learning-rate-in-the-40-recipe-fixed-24-december-1425-utc-before-any-of-its-training-approved-by-the-coordinator-1412). All settings go here before any life.
+- **Lives:** [`searchlives.py`](tools/searchlives.py), 2M pieces, on replay seeds 141 to 150 for both, all ten played. A network whose rate over the ten is outside 40 ± 0.5% gets its price put right and is played again. Pooled by inverse variance in logs.
+- **It passes** at 1.2 times or more with the 95% interval above 1. **It has mostly levelled off** under 1.1. Anything else is a small or unsettled gain. The ratio's error should be about 4.5%, so a true 1.3 passes about 96 times in 100, a true 1.2 half the time, and no gain almost never.
+- **The price partway is reported, and doesn't stop it by itself.** The coordinator asked to hear if it stops growing. It's a poor guide: in the 100,000 run it stood at 6.3M Tetrises at 50,000, 5.6M at 75,000 and 3.4M at the end, yet the life grew by half. And [today](RESULTS.md#a-longer-finish-doesnt-lengthen-the-40-players-life-by-much-if-at-all) it put the longer-lived of two runs 11% lower. I report it about every two hours, and the coordinator decides.
+- **Kept:** the full state at 150,000, before the rate falls, so that it can be carried on again.
+- **I expect** a pass a little over half the time.
+- **One start.** The interval is replay error, not training luck.
+- **Cost:** about 35 core-hours to train, 8.5 to 9 hours, and about 6 to judge.
+
 ## Does seed 54's longer-trained network take the endless record at 40%? (fixed 24 December, 22:52 UTC, before any of these lives; asked by the coordinator)
 
 [The 43-million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) uses seed 61's network at 100,000 updates, `steady40-61-long`. Seed 54's, `steady40-54-long`, did [1.25 times as well with less search (1.05–1.50)](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) but was level with the usual search. Here it takes the other's place in that player.

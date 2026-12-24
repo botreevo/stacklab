@@ -4602,7 +4602,7 @@ PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-g
 
 ### A pruner trained by what it loses
 
-**The record player gains 0.035 ± 0.006 Tetrises a race by playouts from a better pruner of the same shape, at no cost in time. It isn't raced yet.** By Turbo9, 24 December ([plan and marks](PLAN.md#a-pruner-that-knows-boards-with-holes-fixed-24-december-0443-utc-before-any-training)).
+**The record player gains 0.035 ± 0.006 Tetrises a race by playouts from a better pruner of the same shape, at no cost in time. Raced since, it leads by 0.025 ± 0.010, short of the three errors asked for ([race](#more-thinking-on-boards-with-holes)), so the old one stays.** By Turbo9, 24 December ([plan and marks](PLAN.md#a-pruner-that-knows-boards-with-holes-fixed-24-december-0443-utc-before-any-training)).
 
 The question was why the pruner throws away good replies on boards with holes. They aren't rare in its training, 45% of its boards have two or more. It's just far worse there: at its usual setting it loses 17 to 18 points a reply, against 0.9 on boards without. All of these start from today's pruner. Value lost against today's, at as many replies kept, on new boards:
 
@@ -4627,10 +4627,29 @@ The question was why the pruner throws away good replies on boards with holes. T
 
 The mark was 0.015 and two errors. With it the search values as many boards a move (1,021 against 1,020) in 1.4% less time, keeping 71.7% of its odds in place of 80%.
 
-- **What this can't tell.** Playouts are by a cheap player for 30 pieces, then the network's own value, and they add up gains from single moves. A race decides. Turbo2 plays it.
+- **What this can't tell.** Playouts are by a cheap player for 30 pieces, then the network's own value, and they add up gains from single moves. A race decides, and [Turbo2's](#more-thinking-on-boards-with-holes) agrees within its error.
 - **Only seed 1 was played out.** Seed 2 is as good offline.
 
 [Play](results/pruner-losses/play.csv), [offline tables](results/pruner-losses/). Networks: [`tetris-only-1-by-losses-1-medium.net`](models/pruner/tetris-only-1-by-losses-1-medium.net), at `PRUNE=99,.7169`, and seed 2. By [`src/prunetrain.c`](src/prunetrain.c) (`T=20`, SECOND 3, rate .001, 6 million boards), [`tools/prunejudge.py`](tools/prunejudge.py), [`src/choices.c`](src/choices.c) and [`tools/pruneplay.py`](tools/pruneplay.py).
+
+### The new pruner at 1,000 pieces
+
+**The 1,000-piece record player gains 0.122 ± 0.022 Tetrises a race by playouts from the same new pruner, for as many boards valued. It isn't raced yet.** By Turbo9, 24 December ([plan and marks](PLAN.md#the-same-for-the-1000-piece-record-player-fixed-24-december-0720-utc-before-any-labels)). The mark was 0.045 and two errors.
+
+That player is the 340 record's network with a price on dying. The pruner had never seen that price or a race this long, and nothing was trained for it here. On 436,000 new boards from this player's own races, it loses less value than the old one at as many replies kept: 42% less on boards with two or more holes, 32% less with one and 16% less with none. Seed 2 does the same.
+
+**On play,** 2,048 new races of 1,000 pieces (blocks 5,030 to 5,037), up to 1,700 changed choices of each kind played out 256 times on the same pieces, luck out:
+
+| Boards | Choices changed | Gain, points a changed choice | Tetrises a race |
+|---|---:|---:|---:|
+| Two or more holes, 14% of positions | 2.8% | 26.6 | +0.083 ± 0.016 |
+| The rest | 1.0% | 5.3 | +0.038 ± 0.014 |
+| **All** | | | **+0.122 ± 0.022** |
+
+- **At equal boards valued:** 803 a move against 809, keeping 70.2% of its odds in place of 80%. Time was within about 1%, measured while other work ran, so it needs a proper timing.
+- **What this can't tell:** as at 340 pieces, playouts are by a cheap player for 30 pieces, then the network's own value. There [the race](#more-thinking-on-boards-with-holes) gave +0.025 ± 0.010 where playouts said +0.035 ± 0.006. A death is judged at 88 points for each piece after the plan, by the network's refitted chance of dying, though the player itself prices it at 44.
+
+[Play](results/pruner-losses/1000-pieces/play.csv), [offline tables](results/pruner-losses/1000-pieces/). By [`tools/pruneplay1000.sh`](tools/pruneplay1000.sh). The network is `tetris-only-1-by-losses-1-medium.net` at `PRUNE=99,.7018`.
 
 ## Is the student wrong about the boards search asks for?
 

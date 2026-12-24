@@ -2852,7 +2852,7 @@ More boards with holes hardly help. Weighting by the value being lost does, on e
 
 **The second round passes offline** (06:22 UTC, 730,000 new boards, 40,000 steps each, 20 to 24 minutes on four cores). Value lost against today's at equal replies: -46% and -46% on boards with two or more holes, -37% and -38% with one, -13% and -14% with none (block errors 3 points or less). [Networks](models/pruner/), `tetris-only-1-by-losses-1` and `-2`.
 
-**It passes on play too** (07:16 UTC): +0.035 ± 0.006 Tetrises a race over all positions, at equal boards valued ([results](RESULTS.md#a-pruner-trained-by-what-it-loses)). Turbo2 races it.
+**It passes on play too** (07:16 UTC): +0.035 ± 0.006 Tetrises a race over all positions, at equal boards valued ([results](RESULTS.md#a-pruner-trained-by-what-it-loses)). Turbo2's race of it gave +0.025 ± 0.010, short of its mark of three errors, so the old pruner stays.
 
 ### The same for the 1,000-piece record player (fixed 24 December, 07:20 UTC, before any labels)
 
@@ -2864,6 +2864,8 @@ The [1,000-piece record player](RESULTS.md#1000-pieces-confirmed) is the 340 rec
 - **Checked first:** the new builds play stored 1,000-piece races of the record player move for move the same, and at 340 pieces labels, choices and playouts come out as they did.
 
 **It carries over offline** (07:21 UTC, 436,000 new boards, fewer than the 700,000 planned). Value lost against the old pruner at equal replies, seeds 1 and 2: -42% and -42% on boards with two or more holes, -32% and -33% with one, -16% and -17% with none (block errors 4 points or less). So none is trained here.
+
+**It passes on play** (08:49 UTC): +0.122 ± 0.022 Tetrises a race at equal boards valued ([results](RESULTS.md#the-new-pruner-at-1000-pieces)). Ready to race.
 
 ### The same for the best small network (fixed 24 December, 07:25 UTC, before any labels)
 

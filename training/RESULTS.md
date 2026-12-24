@@ -1392,7 +1392,7 @@ The win shares have luck out too.
 
 ### Where playing to win gets its edge
 
-**There is an edge from empty boards: 52.5 ± 0.4% of games won against the best 340 player itself, in the same time per move. It arises about equally when behind and when level, and none is seen when ahead.** [The plan](PLAN.md#where-does-playing-to-win-get-its-edge-fixed-23-december-2100-utc-before-any-of-its-test-games) was fixed first. 8,000 new deals from empty boards, 130 lines, search up to three ahead, played once.
+**There is an edge from empty boards: 52.5 ± 0.4% of games won against the best 340 player itself, at equal time in the ordinary build ([the faster one](#the-win-player-in-the-faster-build) is still 10% short of that). It arises about equally when behind and when level, and none is seen when ahead.** [The plan](PLAN.md#where-does-playing-to-win-get-its-edge-fixed-23-december-2100-utc-before-any-of-its-test-games) was fixed first. 8,000 new deals from empty boards, 130 lines, search up to three ahead, played once.
 
 | win share over 50, points | luck out, with the twin's too (fixed as the measure) | luck out | plain |
 |---|---:|---:|---:|
@@ -1482,7 +1482,7 @@ The check: on 240 new deals, today's player that aims to win plays its games aga
 - **It did learn something, but that didn't reach its play.** On 300 deals it hadn't seen, its error on the gaps between landings fell by 0.018 ± 0.008, from 0.558 (points squared), and choosing one piece ahead it gained 0.42 ± 0.13 points a deal on the sampled moves. It was the best of four on those deals, so both flatter it. The player in the check looks up to three ahead, which may already find what the network learned. That wasn't tested.
 - **Four times the labels helped little:** the error was 0.542 after 80,291 positions and 0.539 after 313,591.
 - **Seeing the lines left, alone,** gave +0.2 ± 0.3 and +0.3 ± 0.3 on 120 development deals for two seeds. That's no clear gain either way.
-- **So 52.5% stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. [A few playouts during play](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) do no better than more search. A larger network hasn't been tried.
+- **So 52.5%, at equal time in the ordinary build, stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. [A few playouts during play](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) do no better than more search. A larger network hasn't been tried.
 - **Limits:** today's network plays on after each landing, which leans a little to today's player. A difference of a few tenths either way can't be seen here.
 - [Every changed landing](results/win/close-calls-gate.csv.gz), read by [`tools/wingate.py`](tools/wingate.py); [`src/winfit.c`](src/winfit.c) makes the labels, the fit and the check.
 
@@ -7235,6 +7235,25 @@ The record player makes 24.40 ± 0.01 Tetrises a race there, luck out, 75.2% of 
 **Limits:** one network. The playouts end with that network's own value after 30 pieces, so they can't see what it misjudges for longer than that. Blocks 300–347 now count as looked at.
 
 [Every race](results/holes/races.csv.gz) · [first look](results/holes/first-look.txt), [second look](results/holes/second-look.txt) and [races](results/holes/races.txt) as printed · made by [`holelook.sh`](tools/holelook.sh) and [`holes_race.sh`](tools/holes_race.sh) · [plan](PLAN.md#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts)
+
+
+### Two small gains together: +0.034 Tetrises at 340 pieces in the record's time
+
+**The record player with a newer pruner and more replies kept on boards with holes makes 0.034 ± 0.010 more Tetrises a race, luck out. That's 3.2 standard errors, past the mark of three fixed beforehand, but only just.** 12,288 fresh races on blocks 348–395, once. It isn't a record until a reserved block confirms it.
+
+| Player | Tetrises, luck out | Plain | Tetris rate | Most NES points | Topped out |
+|---|---:|---:|---:|---:|---:|
+| Record | 24.405 ± 0.009 | 24.38 | 76.5% | 75.2% | 18.0% |
+| Combined | 24.439 ± 0.009 | 24.50 | 76.7% | 75.5% | 17.6% |
+
+- **What's changed:** the pruner is [`tetris-only-1-by-losses-3`](models/pruner/tetris-only-1-by-losses-3-medium.net), which loses half as much value offline as the record player's. With a hole on the board it keeps 83.4% of the odds at .00028, and otherwise 73.7% at .000425. The value network is the same. [`tools/together.env`](tools/together.env) has the settings.
+- **It takes no more time:** 0.4% more networks a move in the races, and 3% less time there, a rough clock. The settings were made equal by timing before any race.
+- **Alone, neither part passed:** [the holes split](#more-thinking-on-boards-with-holes) gained 0.024 ± 0.008 and an earlier version of the pruner 0.025 ± 0.010, on other races. As expected, they don't simply add.
+- **Plain, the lead is 0.123 ± 0.031,** 0.090 ± 0.032 more than with luck out. The combined player was dealt better luck, by the judge's count. That gap is 2.8 of its own errors, more than chance usually gives, and I can't say why. The smaller figure is the one the rule uses.
+- **The blocks vary more than they should.** By means of blocks the error is 0.014, not 0.010, which shuffled races reach once in a thousand. By that error the lead is 2.5 errors. One block, 383, leads by 0.34, and without it the rest give 0.027 ± 0.010. I replayed that block and got every race again, and the deals don't overlap. The [holes races](#more-thinking-on-boards-with-holes) don't show it. So it's probably chance, and a reason to confirm on many races.
+- **By pieces left** there was nothing: other settings in each quarter of a race gained 0.005 ± 0.007 over one setting for the whole, on recorded positions.
+
+[Every race](results/together/races.csv.gz) · [as printed](results/together/races.txt) · [the check by blocks](results/together/check.txt) · [how the settings were made](results/together/setting.txt) · by [`together.py`](tools/together.py) and [`holes_race.sh`](tools/holes_race.sh) · [plan](PLAN.md#the-two-small-gains-together-fixed-24-december-1027-utc-before-any-setting-timing-or-race-of-it)
 
 ### SWIFT: the same play in a third less time
 

@@ -3,13 +3,14 @@
    winplay gate   NET OWN RULE FORECAST STARTS FIRST N ARM...   today's player plays; wherever an ARM lands elsewhere, both landings are played on SCORE times by it
         ARM   p:PRICE[:SPAN[:MOST[:LEAST[:SEARCH]]]]   playouts of SPAN pieces wherever one of them is likely to gain PRICE points of win share, LEAST to MOST a landing, after a search at the price SEARCH (RULE_OF=file is the guess, tools/pickfit.py)
               s:PRICE[:MASS]          no playouts, more search: MINE_PRICE and the pruner's share
+              d:PRICE[:DEEPER]        no playouts, today's kind of search where every value is what a look further says: DEEPER 1 for one piece, n > 1 for two with n replies
               P, S                    the same, and the search counts on the rival's likely landing of this piece, not the board before it
    Those with today's search go before others. Environment as for winroom. */
 #define PLAYING
 #include "winfit.c"
 #undef main
 #include <time.h>
-int mineRoots(void*,float*,float*,int*,int*,float*);void mineSet(float,float);
+int mineRoots(void*,float*,float*,int*,int*,float*);void mineSet(float,float);void mineDeeper(int);
 static double cpu(void){struct timespec t;clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&t);return t.tv_sec+t.tv_nsec*1e-9;}
 static void known(const char *starts,int first,int count){
  int late=env("LATE",30),every=env("EVERY",3);double margin=env("MARGIN",.01);FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));
@@ -40,7 +41,7 @@ static void known(const char *starts,int first,int count){
 enum {Seen=16};static struct {float mu[Seen+1],s[Seen],noise[Seen];} guess;
 static void guessOpen(void){FILE *f=fopen(getenv("RULE_OF"),"r");assert(f);float *p=(float*)&guess;for(int i=0;i<3*Seen+1;i++)assert(fscanf(f,"%f",p+i)==1);fclose(f);}
 static float normal(float t){return t>6?0:exp(-.5*t*t)*.39894228-t*.5*erfc(t*.70710678);} // E max(0, z - t)
-typedef struct {float price,mass,search;int plays,sees,shares,least,span,most;double seconds;long used,places,changed;} Arm;
+typedef struct {float price,mass,search;int plays,sees,shares,deeper,least,span,most;double seconds;long used,places,changed;} Arm;
 static void playedOut(const Side *from,int q,int turn,const Side *rival,Side *x,Arm *arm){ // x: where the search landed
  if(done(x))return;
  static Board z[MAXC];float gap[MAXC],one[MAXC],chance;int depth[MAXC],b,m=mineRoots(z,gap,one,depth,&b,&chance),own=height(z+b),lines=from->end-from->b.linesCleared;
@@ -82,13 +83,13 @@ static void playedOut(const Side *from,int q,int turn,const Side *rival,Side *x,
 static const Side *seen(const Side *rival,int q,int turn){static Side y;y=*rival;place(&y,q,turn);return &y;}
 static void gateArms(const char *starts,int first,int count,int arms,char **names){
  static Arm arm[16];float price0=atof(getenv("MINE_PRICE")),mass0=.8f;double base=0;long asked=0;assert(arms<=16);
- for(int i=0;i<arms;i++){arm[i]=(Arm){.span=10,.most=128,.least=4,.search=price0,.mass=mass0,.plays=(names[i][0]|32)=='p',.sees=names[i][0]<'a'};if(arm[i].plays)sscanf(names[i]+2,"%f:%d:%d:%d:%f",&arm[i].price,&arm[i].span,&arm[i].most,&arm[i].least,&arm[i].search);else sscanf(names[i]+2,"%f:%f",&arm[i].price,&arm[i].mass);if(arm[i].plays&&!guess.mu[0])guessOpen();}
+ for(int i=0;i<arms;i++){arm[i]=(Arm){.span=10,.most=128,.least=4,.search=price0,.mass=mass0,.plays=(names[i][0]|32)=='p',.sees=names[i][0]<'a'};if(arm[i].plays)sscanf(names[i]+2,"%f:%d:%d:%d:%f",&arm[i].price,&arm[i].span,&arm[i].most,&arm[i].least,&arm[i].search);else if(names[i][0]=='d'){arm[i].deeper=1;sscanf(names[i]+2,"%f:%d",&arm[i].price,&arm[i].deeper);}else sscanf(names[i]+2,"%f:%f",&arm[i].price,&arm[i].mass);if(arm[i].plays&&!guess.mu[0])guessOpen();}
  int score=env("SCORE",128),span=env("WITHIN",10),later=env("LATER",30);FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));
  puts("start,moves,turn,arms,tetrises,rival_tetrises,lines,gain,gain_se,gain_later,gain_later_se"); // arms: a bit for each that lands there
  for(int d=0;d<count&&fread(r,sizeof *r,2,f)==2;d++){
   game(r);static Side other[16][Longest+1];double t0;asked+=steps;
-  for(int i=0;i<arms;i++)if(!arm[i].plays){mineSet(arm[i].price,arm[i].mass);t0=cpu();for(int t=1;t<=steps;t++){other[i][t]=path_[t].x;moveSide(other[i]+t,piece[t],t,1,arm[i].sees?seen(THEM(t-1),piece[t],t):THEM(t-1));}arm[i].seconds+=cpu()-t0;}
-  mineSet(price0,mass0);
+  for(int i=0;i<arms;i++)if(!arm[i].plays){mineSet(arm[i].price,arm[i].mass);mineDeeper(arm[i].deeper);t0=cpu();for(int t=1;t<=steps;t++){other[i][t]=path_[t].x;moveSide(other[i]+t,piece[t],t,1,arm[i].sees?seen(THEM(t-1),piece[t],t):THEM(t-1));}arm[i].seconds+=cpu()-t0;}
+  mineSet(price0,mass0);mineDeeper(0);
   for(int t=1;t<=steps;t++){
    Side z=path_[t].x;t0=cpu();moveSide(&z,piece[t],t,1,THEM(t-1));base+=cpu()-t0;assert(alike(&z,&path_[t].own));
    for(int i=0;i<arms;i++)if(arm[i].plays){

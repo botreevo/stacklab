@@ -381,6 +381,24 @@ These games were used for nothing else. The players had the same deals, starting
 
 [By quarter](results/tens/counting-player.csv), [the plan](PLAN.md#a-perfect-ten-player-that-counts-out-the-end-fixed-24-december-1354-utc-before-any-test-game). Code: `COUNT` in [`src/tenplay.c`](src/tenplay.c), [`src/counted.h`](src/counted.h), [`src/tenregret.c`](src/tenregret.c), and `rate` in [`app-luck/ten-luck.js`](app-luck/ten-luck.js).
 
+### Where the rest of the perfect tens are lost
+
+**Not in one place, and only a little of it to the search.** Looking a third piece ahead would win back 5.4 ± 1.4% more perfect tens, spread over the whole game. A test on whole games is running and decides it.
+
+| Pieces to come | A third piece ahead changes | and gains, % of all tens | A wider search gains |
+|---|---:|---:|---:|
+| 50 to 100 | 4.4% of moves | 3.4 ± 1.3 | 2.4 ± 1.1 |
+| 25 to 49 | 2.8% | 1.0 ± 0.4 | 0.8 ± 0.4 |
+| 12 to 24 | 3.5% | 1.1 ± 0.2 | 0.3 ± 0.1 |
+| **All** | | **5.4 ± 1.4** | 3.4 ± 1.1 |
+
+- **How:** 19,576 positions from the counting player's games. Where a stronger search chose differently, both choices were played on 100 times by today's player with the same pieces.
+- **A few lucky boards don't decide it:** the ten largest moves hold 41% of the variance over all three stretches. In single stretches it's 40 to 63%.
+- **The gain sits in near ties.** Looking further only at landings within 3% of the best keeps it all, 5.4 ± 1.2, for 3 ms a move instead of 35. [By width](results/tens/more-search-widths.csv).
+- **It's a floor for what's lost.** Moves that every one of these searches gets wrong don't show. The section below puts perfect choices at about twice as many tens, by a model of the errors.
+
+[By stretch](results/tens/more-search.csv), [the plan](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored). Code: [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py).
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
@@ -2761,7 +2779,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### 43 million Tetrises a life at a 40% rate, for about 100 µs a move
 
-**The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play.
+**The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play. [A check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) held, and with that check's own error added the range is **29–63M**.
 
 | Seed | Tetrises a life | Tetris rate | Deaths at the last stage |
 |---:|---:|---:|---:|
@@ -2795,6 +2813,26 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 - **What it can't show:** whether the estimate still holds where a life is about a thousand times as long, and a loss takes a rarer run of pieces. Only the method and the build are checked.
 
 [Each million pieces](results/real-lives/direct.csv), [the estimates](results/real-lives/estimates.csv). Fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
+
+##### More than 100 µs a move: a little more, not enough to go on with
+
+**None of five slower settings of the 43 million player reached 1.15 times today's, the mark fixed beforehand for taking one to fresh seeds.** Looking two ahead on more boards, down to log risk -15, does help a little: 1.11 times (1.05–1.18) for 1.4 times the time. So today's setting stays.
+
+| Search, best 3 unless said | µs a move | Times rarer climbs to log risk -10 | Score | Tetrises a life, seeds 57 and 58 | Tetris rate |
+|---|---:|---:|---:|---:|---:|
+| **Two ahead above -12, today's** | **109** | **1** | **1** | 43.8M (32.8–58.6M) | 39.9% |
+| Two ahead above -14 | 117 | 1.01 (0.95–1.07) | 1.01 | 49.2M (36.5–66.3M) | 40.0% |
+| Two ahead above -15 | 153 | 1.11 (1.05–1.18) | 1.11 | 40.7M (30.7–54.0M) | 40.0% |
+| Best 6, two ahead above -12 | 197 | 0.99 (0.94–1.05) | 1.08 | 51.6M (37.9–70.3M) | 40.1% |
+| Three ahead above -12 | 126 | 0.96 (0.90–1.02) | stopped | not played | 39.9% |
+
+- **Climbs did the choosing.** Two seeds' lives are far too rough to rank these settings, and they don't. Climbs from log risk -13 to -10 were counted over ten seeds, 57 to 66, 20 million pieces a setting, with the same pieces dealt to all.
+- **Six landings** plays differently above -10 as well, so its score is its climbs times 1.09 for the later stages, which comes from the two seeds' lives and is rough.
+- **Three ahead** was played because its replays turned out cheap. Its climbs came out no rarer, so by its rule no full lives were played. It may do better above -10, which this doesn't show.
+- **Times** are on one core with the rest idle, `SWIFT=2`, the mean of five blocks of 100,000 pieces, turn about. Three ahead was timed later, beside today's again, which then took 107. Blocks vary by 10 to 20% (three ahead's from 110 to 162).
+- **The one that helps is no surprise:** 1.11 times for 1.4 times the time is about what [each doubling bought `steady40-54`](#how-far-search-takes-steady40-54). It wasn't checked on fresh seeds, and as the best of several it may flatter itself.
+
+[Climbs](results/tetris-steady40-61-long-more-climb.csv), [lives](results/tetris-steady40-61-long-more-lives.csv), [times](results/tetris-steady40-61-long-more-times.csv), three ahead's [climbs](results/tetris-steady40-61-long-three-climb.csv) and [times](results/tetris-steady40-61-long-three-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
 
 ##### How far search takes `steady40-54`
 

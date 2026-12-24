@@ -21,6 +21,7 @@
    COUNT=20000: from 9 pieces to come after the landing (8 with one Tetris to make), all landings are counted out when that takes so many boards or fewer, as `rate` does in app-luck/ten-luck.js.
    Then it plays perfectly, and chance is that count. CLAIMS' last column is counted for the boards after it too. Not with TRIO.
    AGAIN=file, the same games' lines from a run without COUNT: only those not settled with 10 or more to come are played, as COUNT can't change the others. tools/tenmerge.py puts them back together.
+   DEEP=.03: with 10 or more to come after the landing, the best 5 within 1.5 in the log of the chance are valued as with LOOK. Those within .03 of the best by that are then looked at another piece ahead, and the best of these is played.
    DEALS=file plays given pieces, 97 bytes a game, 0-6 for IOJLSZT, from game FIRST on. The last three still come from the game's number. */
 #define ONLYVAL 1
 #include <time.h>
@@ -48,6 +49,20 @@ static double exact(const Board *b,int n){
 }
 #include "late.h"
 #include "counted.h"
+// The mean over the next piece of its best reply, `more` pieces further ahead for the best `replies` of them
+static float ahead(const Board*b,int n,int more){float v,sum=0;if(tenKnown(b,n,&v))return TENPAY*v;Favour f;favours(b,n,&f);
+ for(int q=0;q<7;q++){Board a[MAXC];float w[MAXC];int m=candidates(b,q,&f,a);float top=0;for(int j=0;j<m;j++){w[j]=value(a[j],n-1);if(w[j]>top)top=w[j];}
+  if(more&&top>0){float least=top*expf(-margin),best=0;for(int c=0;c<replies&&c<m;c++){int i=0;for(int j=1;j<m;j++)if(w[j]>w[i])i=j;if(w[i]<=0||(c&&w[i]<least))break;w[i]=-1;float u=ahead(a+i,n-1,more-1);if(u>best)best=u;}top=best;}
+  sum+=top;}
+ return sum/7;}
+static int closest(const Board*a,const float*v,int m,int n,float within){ // the landing DEEP plays, by the network's values v
+ float u[MAXC],one[5],top=0;int at[5],k=0,pick;memcpy(u,v,m*sizeof*u);
+ for(;k<5&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(k&&u[i]<v[at[0]]*expf(-1.5))break;at[k]=i;u[i]=-1;}
+ pick=at[0];if(k==1||v[pick]<=0)return pick;
+ for(int i=0;i<k;i++){one[i]=ahead(a+at[i],n,1);if(one[i]>top)top=one[i],pick=at[i];}
+ int near=0;for(int i=0;i<k;i++)near+=one[i]>=top*expf(-within);if(near<2||top<=0)return pick;
+ float best=-1;for(int i=0;i<k;i++)if(one[i]>=top*expf(-within)){float t=ahead(a+at[i],n,2);if(t>best)best=t,pick=at[i];}
+ return pick;}
 static float says(const Board *b,int n){ // value(), but with the small network where it knows better
  if(!lateNet||b->finished||n<4||n>9||b->tetrises!=RACE_H/10-1)return value(*b,n);
  return maxHeight(b)>4?0:TENPAY*lateSays(b,n);
@@ -62,6 +77,7 @@ int main(int argc,char **argv){
  FILE *whole=getenv("EVERY")?fopen(getenv("EVERY"),"wb"):0;FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
  FILE *claims=getenv("CLAIMS")?fopen(getenv("CLAIMS"),"wb"):0,*boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;FILE *late=getenv("LATE")?fopen(getenv("LATE"),"wb"):0;int kind=getenv("KIND")!=0;if(getenv("DEPTH"))tenDepth=atoi(getenv("DEPTH"));int fullDepth=tenDepth,shows=getenv("SAYS")?atoi(getenv("SAYS")):lateNet||getenv("LATENET")?3:4;if(getenv("LATENET"))lateLoad(getenv("LATENET"));
  int count=getenv("COUNT")?atoi(getenv("COUNT")):0;if(count)countUpTo(16,count);assert(!count||(!getenv("TRIO")&&!deals));
+ float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
  FILE*again=getenv("AGAIN")?fopen(getenv("AGAIN"),"r"):0;assert(!getenv("AGAIN")||(count&&again&&fscanf(again,"%*[^\n]")==0));
  FILE*trio[2]={0};if(getenv("TRIO"))for(int i=0;i<2;i++){char name[300];snprintf(name,300,"%s-%d.csv",getenv("TRIO"),i?10:3);trio[i]=fopen(name,"w");assert(trio[i]);fputs("game,left,made,chance,ten\n",trio[i]);}
  for(int g=first;g<first+games;g++){
@@ -91,7 +107,8 @@ int main(int argc,char **argv){
    Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;if(!m){b.finished=1;break;}
    for(int j=0;j<m;j++){u[j]=says(a+j,h-1);if(h==1)u[j]=a[j].tetrises==RACE_H/10;if(u[j]>u[best])best=j;}
    double all=-1;if(count&&h>1&&(sure||at<0)){all=counted(a,m,h-1,u);assert(!sure||all>=0);if(all>0){sure=1;for(int j=best=0;j<m;j++)if(u[j]>u[best])best=j;}}
-   if(look&&at<0&&all<0){
+   if(deep&&at<0&&all<0&&h>10)best=closest(a,u,m,h-1,deep);
+   else if(look&&at<0&&all<0){
     float top=-1,least=u[best]*expf(-margin);int pick=best,close=0;for(int j=0;j<m;j++)close+=u[j]>=least;
     if(margin==INFINITY||(close>1&&u[best]>0))
     for(int k=0;k<look&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY||(k&&margin<INFINITY&&u[i]<least))break;u[i]=-INFINITY;float v=reply(a+i,h-1,replies>0);if(v>top){top=v;pick=i;}}

@@ -2146,6 +2146,17 @@ Every endless 40% network ends with a last quarter of its updates at a falling l
 - **Why nine:** a life from one seed carries an error of about 9.5%. Nine bring it to about 3.2% a network and 4.5% for a ratio.
 - **Longer life:** the average at 19,500 passes if it lives at least 1.15 times as long as the finished network, with the 95% interval above 1. One truly 1.25 times as good would pass 97 times in 100, one just 1.15 half the time, and one no better about once in a thousand.
 - **Cheaper:** the average at 14,625 passes if the low end of its 95% interval against the finished network is above 0.87. One truly as good would pass 87 times in 100, one at 0.9 about 12. That would save a quarter of the updates.
+- **Settings, fixed at 18:05 UTC before any life:** at 17:18 the run had matched the finished network's log to 14,600 updates, and the 100,000-update run's all the way to 19,500. One core, pruned build, four rounds:
+
+| | Price for 40%, Tetrises a life | Searches above | Time against the finished one |
+|---|---:|---:|---:|
+| Finished network | 1,910,045 | -14.6 | 39.4 µs |
+| 1,000 updates' average at 14,625 | 2,068,849 | -13.87 | 1.001 ± 0.005 |
+| 3,000 at 14,625 | 512,770 | -12.6 | 0.994 ± 0.008 |
+| 1,000 at 19,500 | 3,690,889 | -14.93 | 0.965 ± 0.005 |
+| 3,000 at 19,500 | 2,149,697 | -14.42 | 1.000 ± 0.005 |
+
+- **Why the thresholds differ:** a network's risk for a safe board is still falling at this stage, so an average, which lags, puts every board higher. `searchlives.py` starts its replays at a fixed risk of -13, and the 3,000 average at 14,625 puts every board above that. So each average's risk is moved by a constant (its last bias), and its price the other way by the same factor. That changes no choice: 300,000 pieces came out the same, count for count, for the three tried. Every network then searches above -14.6.
 - **One training run.** The finished network shares its path, so luck in the start cancels, but another seed could differ. A pass is a reason to try it on the longer runs, and I'd ask first.
 - **Cost:** about 6 core-hours to train and 4 to 6 to judge.
 
@@ -3068,6 +3079,8 @@ Approved by the coordinator. [Search is close to used up](RESULTS.md#search-is-c
 - **Weak points:** the second seed repeats leg 2 only, not leg 1. Higher prices die less, so training sees fewer deaths, and the forecast of risk may get worse. It should be worse at endless play, so it would be for 10,000 pieces only.
 - **Expected:** +1 to +4, a guess. The middle is likeliest.
 
+**Seed 1, read 18:33 UTC: the new draw leads by 3.4 ± 1.3 with luck out, 2.7 standard errors, so it's in the middle and seed 2 decides.** 1,024 races without search on blocks 606–609, read once, before anything of seed 2 was opened. The new draw made 635.9 ± 2.7 Tetrises, 633.4 ± 0.9 with luck out, 66.1% of lines as Tetrises, 149 races ended early; the record network 630.7 ± 2.8, 629.9 ± 0.9, 65.6% and 146. No race had none. As played the lead is 5.2 ± 4.0. [Every race](results/grown-dial/race-draw.csv), read by [`racedraw.py`](tools/racedraw.py).
+
 ## Does the 10,000-piece record still gain from more time? (fixed 24 December, 12:51 UTC, before any of its races)
 
 **Done, 16:44 UTC: step A leads by 1.4 ± 1.2, under its bar of 3, so it stops and step B isn't played.** Search is close to used up at 10,000 pieces for this network: 4 ms a move could still add between −1.0 and +3.8 Tetrises, 95% range ([results](RESULTS.md#search-is-close-to-used-up-at-10000-pieces-for-the-record-network)).
@@ -3591,7 +3604,21 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 
 ### 2. Life at 30, 50 and 60% Tetrises, at about 100 µs a move
 
-**Times are relative, fixed at 17:36 UTC before any threshold or price was set.** With nothing else running, this machine now takes 140 µs a move for the 40% player that took 101.9 on Turbo5's, though a plain loop runs as fast as ever. So each player is timed in turns with that one, on one core, and its time is given as their ratio times 101.9 µs. "95 to 110 µs" is a ratio of 0.93 to 1.08.
+**Times are relative, fixed at 17:34 UTC before any threshold or price was set.** With nothing else running, this machine now takes 140 µs a move for the 40% player that took 101.9 on Turbo5's, though a plain loop runs as fast as ever. So each player is timed in turns with that one, on one core, and its time is given as their ratio times 101.9 µs. "95 to 110 µs" is a ratio of 0.93 to 1.08.
+
+**Settings, fixed at 18:14 UTC before any life at them:**
+
+| Rate | Network | Price | Two ahead above | Whole search above | Rate, 2M pieces | µs a move | Levels for replays |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 30% | `steady40-61-long` | 4.25 times its own | -13 | -12 | 30.1% | 107 | -14, -11, -8, -4 |
+| 50% | the same | a quarter of it | -11 | -9.7 | 50.0% | 105 | -12, -9, -7, -4 |
+| 60% | `high-dial-1` | 27 million | -8 | -6 | 59.9% | 95 | -7.5, -6, -5, -3 |
+| 60% | `high-dial-3` | 27 million | -8 | -6 | 60.2% | 97 | -7.5, -6, -5, -3 |
+
+- **Every board gets the best 3 one ahead,** in all four, as at 40%. [Times](results/real-lives/curve-times.csv) are three blocks of 100,000 pieces, in turns with the 40% player.
+- **The two rates at 30 and 50%** were read with other thresholds (two ahead above -11 and -9, whole above -10 and -8). The timing blocks with the final ones gave the same to half a point.
+- **A slip in this plan:** I wrote that the 40% player searches 1 move in 3,000 to 4,000 whole. That was `steady40-54` with less search. This one is above -10 only 1 move in about 20,000. I keep to 1 in 3,000 to 4,000 for the others as written (about 1 in 3,000), so they're a little safer from the pruner's mistakes than the 40% one. It's paid for in their time.
+- **Levels** are where replays start and stages end. They follow each player's own scale of risk, since the usual -13 to -4 would put nearly every board of the dials in danger.
 
 One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
 
@@ -3678,6 +3705,15 @@ The end is now counted out. Where does the searching player still give chance aw
 - **Limits:** it can't see moves that all three get wrong, so it's a floor for what's lost. Gains of single moves are added up, though a player that searches better at every move also plays on better.
 - **Size:** 40,000 games for 12 to 24 to come, 25,000 for 25 to 49 and 15,000 for 50 to 100, about 6,500 positions each. A board with a chance of c% is taken with a chance of c/10, at most 1. A dozen positions a stretch were run before this for the timing, and in two of the 36 a stronger search chose differently.
 - **Tool:** [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py). About 2 hours on four cores.
+- **Done, 18:00 UTC: the deeper search passes, just.** It would gain 5.4 ± 1.4% of all perfect tens, the wider one 3.4 ± 1.1%, and no stretch holds most of it. The ten largest moves hold 41% of the variance. [By stretch](results/tens/more-search.csv).
+
+### The whole-game test (fixed 24 December, 18:10 UTC, before any of its games)
+
+- **The player: a third piece ahead, on near ties only.** The deeper search takes 35 ms a move here. Nearly all its gain comes from moves where today's search sees next to no difference: looking further only at landings within 3% of the best keeps 5.4 ± 1.2 of the 5.4%, at about 3 ms a move more. The 3% was picked on the same positions, from ten widths, [so that figure flatters a little](results/tens/more-search-widths.csv).
+- **In full:** with 10 or more to come after the landing, the network's best 5 within 1.5 in the log of the chance are looked at one piece ahead, as now. Those within 3% of the best by that are looked at two pieces ahead (3 replies a step, within 1 in the log), and the best of them is played. From 9 to come it counts, as now. `DEEP=.03` in [`src/tenplay.c`](src/tenplay.c).
+- **Games:** the 100,000 deals from seed 42,000,000 on, which the counting player has already played (1.046%). None of the positions above come from them. Exact chances, paired by deal.
+- **It's better** if it gains more than three errors. Under 1.5 it isn't, and the search stays as it is. In between, both also count the 100,000 deals from 39,000,000 on, and it has to gain three errors on all 200,000. A gain of 5.4% would be 0.057 points, with an error of about 0.013. About 3 hours for each 100,000.
+- **If it's better,** the chance shown has to be fitted and tested again for it before the app shows a live % for this player.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
@@ -3901,6 +3937,7 @@ Two ahead above -15.5 or lower takes over 1,000 µs, as it's then most boards. T
 - **Expected:** 1.2 to 1.5 times for the best, in 3 to 4 hours, so by about 18:15 UTC.
 - **17:45 UTC, the four are done and none reaches 1.15.** Scores: two ahead above -14 1.01, above -15 1.11, six landings 1.08 (climbs 0.99 times later stages 1.09).
 - **Three ahead is played after all, fixed before any of its results count.** On a 200,000-piece trial its climbs took 16 s where today's take 4, and a whole seed about twice today's, so its replay is cheap. `3@-16+3x3@-12`, ×1.81, climbs on 57 to 66. It chooses differently above -10 too, so it's scored like six landings, with full lives on 57 and 58. The same 1.15 mark, and the same fresh seeds if it passes. If its climbs alone gain less than 1.0 times, the lives are skipped and it stops there. By about 20:00 UTC.
+- **Done (18:30 UTC): it stops.** Three ahead's climbs are 0.96 times as rare (0.90–1.02), so its lives are skipped. No setting goes to fresh seeds, and 71 to 80 are unused. [Results](RESULTS.md#more-than-100-µs-a-move-a-little-more-not-enough-to-go-on-with).
 
 ## Do many networks together know what one doesn't? (fixed 24 December, before any combination was scored)
 

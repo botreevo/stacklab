@@ -3,7 +3,8 @@
 //   const luck = makeLuck(bytes);          // the 19,972 bytes that src/zenweights.wac decodes to
 //   luck.odds(rows, linesLeft, level)      // seven odds that add up to 1, for I O J L S Z T. rows: 20 numbers from the top, column j at bit 9 - j, as Board.rows
 //   luck.worths(rows, linesLeft)           // what the odds come from: each piece's best points now plus to come
-//   luck.deal(odds, u)                     // the piece for a number from 0 up to 1
+//   luck.deal(odds, u)                     // the piece for a number from 0 up to 1, in a solo game
+//   luck.shared(today, odds, seed, turn)   // the piece for one player in a room, where everyone shares the draws
 (function (root) {
   'use strict';
   const f = Math.fround, POINTS = [0, 40, 100, 300, 1200], SCALE = 3700;
@@ -48,7 +49,14 @@
       const v = worths(rows, linesLeft), top = Math.max(...v), e = v.map(x => Math.exp(pull(level) * (x - top) / SCALE)), sum = e.reduce((a, b) => a + b, 0); return e.map(x => x / sum);
     }
     const deal = (p, u) => { let c = u * p.reduce((a, b) => a + b, 0), k = 0; for (; k < 6; k++) if ((c -= p[k]) < 0) break; return k; };
-    return { odds, worths, forecast, landings, deal, pull };
+    // In a room: everyone's piece for a turn from one set of random draws. today: the piece the app deals now for that turn, floor(7 x mulberry32). turn: from 0. seed: the match's, 32 bits
+    const mix = x => { x = Math.imul(x ^ x >>> 16, 0x7feb352d); x = Math.imul(x ^ x >>> 15, 0x846ca68b); return (x ^ x >>> 16) >>> 0; };
+    function shared(today, p, seed, turn) {
+      const h = mix(seed ^ mix(turn + 0x3c6ef372 | 0)), wait = p.map((_, i) => -Math.log((mix(h + Math.imul(i, 0x9e3779b9) | 0) + 0.5) / 4294967296)), first = wait[today] / 7;
+      let k = today, low = first / p[today]; for (let i = 0; i < 7; i++) if (i !== today) { const e = (first + wait[i]) / p[i]; if (e < low) { low = e; k = i; } }
+      return k;
+    }
+    return { odds, worths, forecast, landings, deal, pull, shared };
   };
   if (typeof module !== 'undefined') module.exports = root.makeLuck;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

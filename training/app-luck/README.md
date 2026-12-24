@@ -8,7 +8,8 @@ It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`)
 |---|---|
 | `luck.js` | a reference to port from, one plain script |
 | `examples.json` | 56 boards with every number on the way to the odds |
-| `check.js` | `node check.js` compares the two |
+| `room-examples.json` | 160 turns of matches in rooms: every player's board, odds and piece |
+| `check.js` | `node check.js` compares them all with `luck.js` |
 
 ## The calculation
 
@@ -32,6 +33,33 @@ It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`)
 - **No floor.** Every odds is above 0 by itself. The smallest in 40,000 games at the levels other than 0 was 0.04%.
 - **Precision:** Zen's sums are 32-bit as in the app, and the rest is 64-bit. Match the odds to within 0.000001.
 - **If Zen is ever replaced,** the 3700 and the table have to be measured again, and every seed deals differently.
+
+## In rooms: everyone on one set of draws
+
+Each player has their own level, and so their own odds on their own board. One set of random draws a turn serves everybody, so players mostly get the same piece. Everyone at 0 gets exactly the pieces a room deals today.
+
+For turn t (the first is 0) and a player with odds p, on the referee:
+
+1. **Today's piece** for the turn, drawn as now: `pieceAt(t)`.
+2. **Seven waits**, the same for everyone. All whole numbers are 32 bits and wrap round:
+   - `h = mix(seed ^ mix(t + 0x3c6ef372))`
+   - `wait[i] = -ln((mix(h + i x 0x9e3779b9) + 0.5) / 2^32)`, for i from 0 to 6 in the order I O J L S Z T, reading `mix` as unsigned
+   - `mix(x)`: x ^= x >>> 16, x *= 0x7feb352d, x ^= x >>> 15, x *= 0x846ca68b, x ^= x >>> 16
+3. **Each piece's time:** today's piece has `wait[today] / 7`, and every other piece i has `wait[today] / 7 + wait[i]`.
+4. **The player's piece** is the one with the smallest time / p. Start from today's piece and change only for a strictly smaller one, going through I O J L S Z T, so a tie keeps today's piece.
+
+`luck.shared(today, odds, seed, turn)` in `luck.js` does steps 2 to 4.
+
+- **Why it's exact:** seven exponential waits raced by the odds deal each piece with exactly its odds. With even odds the shortest wait wins, and each piece is equally likely to have it. So today's piece can be given the shortest, a seventh of a wait on average, and the others fall above it as they would anyway. `check.js` counts 800,000 draws at two lopsided sets of odds: each piece came as often as it should, and didn't depend on the piece before.
+- **At even odds nothing changes.** Today's piece always wins, and today's random numbers are used up as before. Level 0 needs no draw, no judge and no special case.
+- **It can be asked for in any order.** A turn's draws come from the seed and the turn number, not from what was dealt before, so players can go at any speed.
+- **How often two players get the same piece** on one turn, with odds p and q: the sum over i of 1 / (the sum over j of the larger of p[j] / p[i] and q[j] / q[i]).
+- **The seed has to stay with the referee.** Anyone who has it can work out what's coming.
+- **Lines left** is 130 all through a match, as the app has it. The odds don't use it.
+
+**The piece after this one can't be sent early any more.** Today a player is told two pieces, so that play never waits for the network. With luck the odds of the next piece come from the board this one leaves. So it can go out only once the move arrives.
+
+`room-examples.json` has one JSON object a line: `seed`, `turn`, `today` (today's piece as a number, I is 0), and `players`, each with `level`, `rows`, `odds` and the `piece` they get. The first 120 turns are three matches of four players from the first piece on, with seeds that are small, negative and the largest there is. In 40 more the odds are made up and lopsided, with no boards, so that people part ways often.
 
 ## The examples
 

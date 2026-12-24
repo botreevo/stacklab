@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 15:57. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 16:05. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -24,7 +24,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo8 | **1,000 pieces: a network only for the long middle**, taught by self-play with the playout labels kept, playing while more than 340 pieces are left. Done: luck counted as push, all Andrew asked for (RESULTS.md, "Luck counted as push") | Races if playouts of the changed choices pass | ~18:15 |
 | Turbo9 | **Is the 43M estimate right?** The same player told dying costs almost nothing, so its real deaths can be counted against the estimate | Lives at 30, 50 and 60% Tetrises at the same ~100 µs | check ~17:00, curve ~19:00 |
 | Turbo10 | 4 ms a move at 10,000 pieces, a first look at 512 races. Done: best at 0.65 ms passed, +5.4 ± 1.3 Tetrises luck out | More races if it passes, to about 20:15 | ~16:10 |
-| Turbo11 | **10,000 pieces: teaching the record dial what its own search finds,** the step that made the 340 record. Done: more labels, teaching the choice and exact endings are closed at 340 pieces, and exact endings in the 130-line game | The same from playouts, if the first step gains | control ~15:45, races only if it beats it |
+| Turbo11 | **10,000 pieces: the dial grown again from the endless player trained twice as long**, with a longer second leg. Done: teaching the dial its own search does no better than a control (0.27 ± 0.43), closed without races | Its races at the record's time a move, if the first leg passes | first leg ~17:00, all ~21:00 |
 | Turbo12 | **100,000 perfect-ten games for Turbo13,** then the shorter recipe. Done: the simple recipe at 10,000 pieces is 88 ± 2 Tetrises behind the record player (603 against 691), and dying early costs it more than that | The shorter recipe, whole, from a new seed | player ~16:40, written up ~18:30 |
 | Turbo13 | The live % for the player that counts out the last nine pieces, then one package for the app. Done: counting makes 1.049% perfect tens in place of 0.906% with search (+0.143 ± 0.015), and 0.678% in place of 0.527% without | Where a perfect ten's chance is lost before the last ten pieces, and the cheapest way to win some back | live % ~17:30, then the package |
 | Turbo14 | **The 40% endless player trained twice as long, from a second start.** Done: 100,000 updates make 13.0M Tetrises a life (11.5 to 14.7M) at a 40.1% rate with today's search, against 10.4M at 50,000 | If it repeats, saved networks from the middle of training compared, to see whether 200,000 is worth it | about 21:00 on the 24th |

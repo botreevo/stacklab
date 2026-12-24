@@ -1,7 +1,8 @@
 """Tetrises against time a move at 340 pieces: reads results/speed-curve, draws results/speed-curve/chart.png.
   tools/speed_curve.py        the table, the crossings and the chart, from points.csv
 Races come from tools/speed_curve.sh. points.csv holds one row a setting: Tetrises against the record player's usual setting with luck
-taken out, on the same deals, and microseconds a move on one idle core with 16-bit numbers (swift) and without (ordinary)."""
+taken out, on the same deals, and microseconds a move on one core with 16-bit numbers (swift)
+and without (ordinary), over 256 races or more: a few races can be out by a factor of three, as the hard ones take most of the time."""
 import csv,os,sys
 import numpy as np
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','results','speed-curve')
@@ -27,20 +28,20 @@ def chart():
     for L,c in ((R,blue),(S,orange)): a.plot(*zip(*L),color=c,lw=2.6,zorder=4); a.plot(*zip(*L),'o',color=c,ms=9,mec='white',mew=1.5,zorder=5)
     rest=[(r['swift'],r['behind']) for r in P if r['who'].startswith('rec') and (r['swift'],r['behind']) not in R]
     if rest: a.plot(*zip(*rest),'o',mfc='white',mec=blue,mew=1.6,ms=7,zorder=4)
-    a.set_xscale('log'); a.set_xlim(11,30000); a.set_ylim(-2.6,.46)
+    a.set_xscale('log'); a.set_xlim(10.5,100000); a.set_ylim(-2.6,.46)
     a.set_xticks([20,100,1000,10000]); a.set_xticklabels(['0.02','0.1','1','10']); a.minorticks_off()
     a.set_xlabel('Milliseconds a move, one core (log scale)',color=grey); a.tick_params(colors=grey,length=0)
     a.grid(color='#ececec',lw=1); a.set_axisbelow(True)
     for s in a.spines.values(): s.set_visible(False)
     def note(text,xy,at,rel=(.5,.5),**k): a.annotate(text,xy,at,color=ink,fontsize=13,arrowprops=dict(arrowstyle='-',color='#999999',lw=1,shrinkB=6,relpos=rel),**k)
     c=cross('said','rec','swift')[0]; note(f'Lines cross\nat {c/1000:.3f} ms',(c,at(line('rec'),c)),(12.5,-.3),ha='left',va='center')
-    note('Usual setting\n0.65 ms',(653,0),(300,.3),ha='right',va='center')
+    use=[r for r in P if r['who']=='rec' and r['price']=='.00028' and r['kept']=='.8'][0]['swift']; note(f'Usual setting\n{use/1000:.1f} ms',(use,0),(330,.3),ha='right',va='center')
     old=[r for r in P if r['who']=='rec' and r['kept']=='.95' and r['price']=='.00028'][0]
-    note(f"The old record's time,\n{old['swift']/1000:.1f} ms: {old['behind']:+.2f}",(old['swift'],old['behind']),(1000,.35),ha='left',va='center',rel=(.06,0))
+    note(f"The old record's time,\n{old['swift']/1000:.1f} ms: {old['behind']:+.2f}",(old['swift'],old['behind']),(1270,.35),ha='left',va='center',rel=(.06,0))
     stop=[r for r in P if r['who']=='rec' and r['kept']=='.95' and r['price']=='.0001'][0]
-    note(f"More time stops\nhelping: {stop['swift']/1000:.1f} ms",(stop['swift'],stop['behind']),(2600,-.36),ha='left',va='center')
+    note(f"More time stops\nhelping: {stop['swift']/1000:.1f} ms",(stop['swift'],stop['behind']),(4200,-.36),ha='left',va='center')
     for y,col,t in ((-1.42,blue,'Record network\n51,898 weights'),(-1.80,orange,'Small network\n13,342 weights'),(-2.18,aqua,'five-pair-1, taught\nfor NES score')):
-        a.plot([420,760],[y,y],color=col,lw=3); a.text(950,y,t,color=ink,fontsize=13.5,va='center')
+        a.plot([520,1050],[y,y],color=col,lw=3); a.text(1350,y,t,color=ink,fontsize=13.5,va='center')
     f.text(.04,.955,'More thinking time soon stops paying',fontsize=19,weight='bold',color=ink)
     f.text(.04,.885,'Tetrises a 340-piece race, against the record\nplayer at its usual setting. Luck taken out.',fontsize=13.5,color=grey,linespacing=1.35)
     f.text(.04,.02,'Hollow dots: settings that a quicker one matches or beats.',fontsize=12,color=grey)

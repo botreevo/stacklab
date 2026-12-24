@@ -6775,47 +6775,47 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 ### What a faster player buys: Tetrises against time a move
 
-**Times being corrected (24 December, 05:32 UTC).** The times above about 0.06 ms were taken on one to four easy races and are too short: "1.6 ms" is about 2.3, and "17.9 ms" about 61. The scores stand.
+**Little at the top, a lot below 0.1 ms.** With 16-bit numbers (`SWIFT=2`) the record player makes a move in 0.80 ms, where the program that set the record took 1.47. Spending the saved time on more search gains about 0.05 Tetrises a race, no clear gain by [the rules fixed first](PLAN.md#what-does-a-faster-player-buy-at-340-pieces-fixed-24-december-0100-utc-before-any-scored-race-of-it). More time stops helping at about 2.4 ms.
 
-**Little at the top, a lot below 0.1 ms.** With 16-bit numbers (`SWIFT=2`) the record player makes a move in 0.65 ms, where the program that set the record took 1.2. Spending the saved time on more search gains about 0.05 Tetrises a race, no clear gain by [the rules fixed first](PLAN.md#what-does-a-faster-player-buy-at-340-pieces-fixed-24-december-0100-utc-before-any-scored-race-of-it). More time stops helping at about 1.6 ms.
+**Corrected 24 December, 05:45 UTC.** The first version timed each setting on one to four races, which were easy ones, so its longer times were too short: 0.65 ms for the usual setting, 1.6 for where more time stops helping, 17.9 for the longest search, and crossings at 26 and 40 µs. No score has changed.
 
 ![Tetrises against time a move](results/speed-curve/chart.png)
 
-340 pieces, development blocks, Tetrises against the record player at its usual setting on the same pieces, luck out. Times are for one idle core of my machine, 16-bit build.
+340 pieces, development blocks, Tetrises against the record player at its usual setting on the same pieces, luck out. Times are for one core of my machine, 16-bit build, averaged over 256 races or more, good to about 3%.
 
 | Record network: kept, price | Time a move | Tetrises | Tetris rate | Topped out | Races |
 |---|---:|---:|---:|---:|---:|
-| No search | 0.018 ms | −1.897 ± 0.024 | 71.5% | 27.5% | 4,096 |
+| No search | 0.017 ms | −1.897 ± 0.024 | 71.5% | 27.5% | 4,096 |
 | .8, .1 | 0.036 | −0.751 ± 0.021 | 74.5% | 22.2% | 4,096 |
-| .8, .01 | 0.084 | −0.271 ± 0.019 | 75.6% | 18.7% | 4,096 |
-| .8, .001 | 0.32 | −0.082 ± 0.017 | 76.2% | 16.4% | 4,096 |
-| **.8, .00028, the usual** | **0.65** | **0** | **76.5%** | **18.1%** | 8,192 |
-| .95, .00028 | 1.18 | +0.052 ± 0.012 | 76.6% | 18.3% | 8,192 |
-| .8, .00006 | 1.34 | +0.031 ± 0.007 | 76.5% | 18.6% | 8,192 |
-| **.95, .0001** | **1.62** | **+0.095 ± 0.017** | 76.6% | 17.0% | 4,096 |
-| .95, .00001 | 2.99 | +0.123 ± 0.025 | 76.7% | 17.7% | 2,048 |
-| .95, .000003, 6 replies | 6.06 | +0.112 ± 0.033 | 76.6% | 18.4% | 1,024 |
-| .98, .000001, 12 replies | 17.9 | +0.136 ± 0.033 | 76.7% | 17.4% | 1,024 |
+| .8, .01 | 0.116 | −0.271 ± 0.019 | 75.6% | 18.7% | 4,096 |
+| .8, .001 | 0.43 | −0.082 ± 0.017 | 76.2% | 16.4% | 4,096 |
+| **.8, .00028, the usual** | **0.80** | **0** | **76.5%** | **18.1%** | 8,192 |
+| .95, .00028 | 1.50 | +0.052 ± 0.012 | 76.6% | 18.3% | 8,192 |
+| .8, .00006 | 1.64 | +0.031 ± 0.007 | 76.5% | 18.6% | 8,192 |
+| **.95, .0001** | **2.40** | **+0.095 ± 0.017** | 76.6% | 17.0% | 4,096 |
+| .95, .00001 | 5.74 | +0.123 ± 0.025 | 76.7% | 17.7% | 2,048 |
+| .95, .000003, 6 replies | 15.2 | +0.112 ± 0.033 | 76.6% | 18.4% | 1,024 |
+| .98, .000001, 12 replies | 61.4 | +0.136 ± 0.033 | 76.7% | 17.4% | 1,024 |
 
 - **The old record's time buys no clear gain.** The rule's own setting, .00006, gained 0.031, under the 0.05 it asked for. Looser pruning (.95) was 0.066 ± 0.017 ahead on blocks 0–15, the best of several, so it played fresh blocks 16–31: +0.038 ± 0.017, which fails the same mark. No reserved block was used.
 - **Looser pruning beats a lower price at about the same time.** Where it pays is Turbo2's question: [more thinking on boards with holes](PLAN.md#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts).
-- **1.6 ms is the shortest time that nothing slower beats by 0.05.** The slower rows have few races, so a further gain of up to about 0.1 at 18 ms isn't ruled out.
-- **[Playing close calls out](#playing-close-calls-out-while-it-plays) isn't clearly better than plain search.** It gave +0.230 ± 0.055 at about 300 times the time. Plain search gives +0.136 ± 0.033 at 27 times. The gap, 0.09 ± 0.06, may be nothing. Plain search wasn't run at 300 times, so the two aren't compared at the same time.
+- **2.4 ms is the shortest time that nothing slower beats by 0.05.** The slower rows have few races, so a further gain of up to about 0.1 at 61 ms isn't ruled out.
+- **[Playing close calls out](#playing-close-calls-out-while-it-plays) isn't clearly better than plain search.** It gave +0.230 ± 0.055 at about 300 times the time. Plain search gives +0.136 ± 0.033 at 77 times. The gap, 0.09 ± 0.06, may be nothing. Plain search wasn't run at 300 times, so the two aren't compared at the same time.
 
 **Small against large.** The 13,342-weight network [`said-2`](results/small-step/said-2.bin) against the record network's 51,898 weights, at equal time on my machine:
 
 | Build | Small ahead | Level | Small behind |
 |---|---:|---:|---:|
-| 16-bit | +0.13 at 22 µs | **26 µs** | −0.11 at 40 µs, −0.19 at 80 µs |
-| Ordinary | +0.18 at 30 µs | **40 µs** | −0.10 at 50 µs |
+| 16-bit | +0.15 at 22 µs | **30 µs** | −0.15 at 40 µs, −0.18 at 80 µs |
+| Ordinary | +0.19 at 30 µs, +0.11 at 40 µs | **49 µs** | −0.11 at 60 µs |
 
-- Each lead is ± about 0.03, read from straight lines between settings. The large network gains more from the faster build, so the small one leads over a narrower range on it.
-- **[The +0.26 "at about 40 µs"](#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts) is the same result on another clock.** That pair of settings gave +0.28 here, and takes 29 and 31 µs on my machine.
+- Each lead is ± about 0.03, read from straight lines between settings, which puts the crossings within about 3 µs. The large network gains more from the faster build, so the small one leads over a narrower range on it.
+- **[The +0.26 "at about 40 µs"](#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts) is the same result on another clock.** That pair of settings gave +0.28 here, and takes 28 and 30 µs on my machine.
 - **Neither build says where they cross in the app.** Both use AVX-512, which a browser doesn't have. That needs timing in a browser.
-- **`five-pair-1`, taught for NES score, makes fewer Tetrises at every time** (−0.258 ± 0.019 at 0.66 ms) but tops out in 3.6% of races there, against 18.1%.
-- The start of `said-2`, `xs2-tetris-4`, is behind `said-2` by 0.17 to 0.30 and never ahead of the record network from 18 µs up.
+- **`five-pair-1`, taught for NES score, makes fewer Tetrises at every time** (−0.258 ± 0.019 at 0.80 ms) but tops out in 3.6% of races there, against 18.1%.
+- The start of `said-2`, `xs2-tetris-4`, is behind `said-2` by 0.12 to 0.29 and never ahead of the record network from 17 µs up.
 
-[Every setting](results/speed-curve/points.csv), [every race with its luck](results/speed-curve/races.csv.gz), [every timing](results/speed-curve/times.csv). Raced by [`speed_curve.sh`](tools/speed_curve.sh), read and drawn by [`speed_curve.py`](tools/speed_curve.py). Times are the lower quartile of 6 rounds, or 3 from 0.65 ms up.
+[Every setting](results/speed-curve/points.csv), [every race with its luck](results/speed-curve/races.csv.gz), [every timing](results/speed-curve/times.csv). Raced by [`speed_curve.sh`](tools/speed_curve.sh), read and drawn by [`speed_curve.py`](tools/speed_curve.py). Times: 16 races at each of 16 places in blocks 0–9, four programs at once, all settings mixed; the two longest are from their 1,024 scored races. A few races can be out by a factor of three, because the hard ones take most of the time.
 
 ### SWIFT: the same play in a third less time
 

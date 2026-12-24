@@ -2486,7 +2486,7 @@ Times are taken again at the end, on an idle core, all settings in turn. No rese
 
 **Added 03:41 UTC, after every row above but the 18 ms one was read:** .00006 beat .00028 by 0.031 ± 0.007, so by rule 1 there's no clear gain. But the looser pruning, .95 at the usual .00028, also takes about the old time (1.18 ms) and is 0.066 ± 0.017 ahead on blocks 0–15. It's the best of several, so that's no evidence yet. **It plays fresh blocks 16–31.** It counts as a clear gain if those blocks alone give at least 0.05, luck out, and more than three standard errors; both halves together are reported as well, not judged.
 
-**Done, read 24 December, 05:18 UTC:** no clear gain at the old time (.00006: +0.031 ± 0.007; looser pruning on fresh blocks: +0.038 ± 0.017). More time stops helping at 1.6 ms. The longest search, 27 times the time, gains 0.136 ± 0.033 against 0.230 ± 0.055 for playing out. Small and large cross at 26 µs, 40 on the ordinary build. [Results](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move).
+**Done, read 24 December, 05:18 UTC:** no clear gain at the old time (.00006: +0.031 ± 0.007; looser pruning on fresh blocks: +0.038 ± 0.017). More time stops helping at 2.4 ms (first given as 1.6; the times were corrected at 05:45). The longest search, 77 times the time, gains 0.136 ± 0.033 against 0.230 ± 0.055 for playing out. Small and large cross at 30 µs, 49 on the ordinary build. [Results](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move).
 
 ## A forecaster for the app that never goes below zero (first plan 24 December, 01:37 UTC; changed 01:41 UTC, before any test boards)
 

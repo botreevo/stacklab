@@ -4105,3 +4105,24 @@ Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlo
 - **If the gate passes, the better seed on blocks 20-23 is the candidate.** Being picked there flatters its lead there, so only the next races give the size of the gain. It gets its own pruner, checked on dangerous boards, then 1,024 races with search on blocks 600-603 at the record's time a move, against the record player's stored ones. More than 2.5 standard errors goes to a proposal for a reserved confirmation.
 - **If it fails,** this recipe is taken as used up at 10,000 pieces.
 - **Expected:** 2 to 4 Tetrises without search.
+
+## Could the 40% player learn from its own play on dangerous boards? A ceiling first (fixed 24 December, 18:55 UTC, before any position that counts)
+
+By Turbo5, asked by the coordinator. At 340 pieces the record network gained from [playing close calls out and fitting to them](RESULTS.md#four-times-the-labels). For the [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) nobody has looked at how much there is to learn that way.
+
+**Tried already, and different:** [a bank of the player's own risky boards](RESULTS.md#training-on-the-players-own-risky-boards) for small survivors, by self-play and not playouts: no gain shown. [Training the 40% player on its own search](RESULTS.md#training-the-40-player-on-its-own-search-no-better-than-the-same-training-without): no better than the same training without. The [10,000-piece dial taught what its search finds](#teaching-the-10000-piece-dial-what-its-own-search-finds-fixed-24-december-1345-utc-before-any-labels-to-learn-from): its control did as well.
+
+**The question:** if every choice on boards at log risk -12 and above were as good as playouts can tell, how much longer would a life be, at the same Tetris rate?
+
+- **Positions:** the player's own replays towards death, from the stored starts of seeds 53, 54, 57 and 58, each played on twice more on new pieces. They come in four stages: from -13 to -10, on to -7, to -4, and to death. In each, about 450 of the moves above -12 are drawn, more often the riskier they are, and weighted back.
+- **Choices:** the landing the player takes, with all its search, and its four best rivals by the network's own value, if their log risk is up to 1.5 above the best one's.
+- **Playouts:** all five on 64 lots of pieces first. The two best rivals go on, unless their chance of dying looks over three times the player's own. Then 384 more, the same pieces for each, played by the same player for 10 pieces, or until the log risk is down to -14 or up by 3, or it dies. The chance of dying is then read from the network's risk, put right by what the stored replays say: it is 0.7 to 0.9 of the forecast at the four levels.
+- **Two savings, tried on 20 positions for time and noise only:** ending at 10 pieces has under half the noise of playing to the end. In the playouts the pruner is on everywhere, which is 3 to 4.5 times faster; of 34 landings' chances, all but one were within about 10% of the full player's.
+- **Tetrises at the player's own price.** A landing is worth its points less price times the chance of dying. What a choice gives up or gains in points counts as deaths at that price, so the answer is for an unchanged rate.
+- **Noise in the choosing:** the choice is made on half of the 384 and scored on the other half, both ways round. So it can't flatter itself. It misses gains too small for 192 playouts to see, so it's also read with 48 and 96, to show whether it's still rising.
+- **From moves to lives:** G is the share of a death's chance saved, added up over the moves on the way to it. A life is then about e^G times as long. That's right for many small savings. For a few large ones it can be some way out, so 1/(1 - G) is given beside it, where G is under 1.
+- **The rule:** on to a plan for the lesson only if e^G is **at least 1.5 and G is over three standard errors from none**. If e^G is under 1.5, it stops. If it's under 1.5 but still rising so fast with more playouts that 1.5 is in sight, I say so and the coordinator decides. Errors are by start, drawn again 2,000 times. The share of variance held by the ten largest moves is printed, and each stage's part.
+- **Weak points:** the network's own risk 10 pieces on is trusted, so what it misjudges for longer isn't seen. And a network never keeps all a ceiling holds: [about a sixth](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) at 340 pieces. A sixth of a 1.5 ceiling is a life about 1.07 times as long.
+- **I expect** e^G of 1.2 to 1.6. Rivals looked clearly worse than the player's choice on most of the trial positions. Done by about 20:45 UTC.
+
+Program: [`dangerroom.c`](src/dangerroom.c), driven by `tools/dangerroom.py`.

@@ -1895,11 +1895,12 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 |---|---:|---|---|---|
 | A, the 340 recipe as it is | 340 | none | no | none: `rows-642556484-52800-avg1000` |
 | B, a longer plan | 500 | none | no | 52,800 updates |
-| C, a price | 340 | 60 Tetrises | no | 52,800 |
-| D, both | 500 | 60 Tetrises | no | 52,800 |
-| E, both, with columns | 500 | 60 Tetrises | yes, about 37,000 weights | 52,800 |
+| C, a price | 340 | 300 Tetrises (was 60) | no | 52,800 |
+| D, both | 500 | 300 Tetrises | no | 52,800 |
+| E, both, with columns | 500 | 300 Tetrises | yes, about 37,000 weights | 52,800 |
 
-- **The price is one number.** A game that's alive at the end of its plan is worth 60 Tetrises more. No survival output, no dial, no table of rates. It's `LIFE=72000`, a small change to the trainer. With it off, the trainer makes the same network as before.
+- **The price is one number.** Dying within the plan costs 300 Tetrises (60 at first, see below). No survival output, no dial, no table of rates. It's `LIFE=72000`, a small change to the trainer. With it off, the trainer makes the same network as before.
+- **The price for C, D and E goes from 60 to 300 Tetrises (fixed 11:25 UTC, before any arm is trained),** for the reason above. First the same trial on seed 41: if training play from 4,000 to 4,800 updates makes at least 30 Tetrises a 1,000 pieces, 300 stands. If not, 120 is tried the same way, and then 60.
 - **It starts at update 2,400, fixed at 10:39 UTC from a trial on a throwaway seed (41, plan 500, 4,800 updates).** With the price on from the first update the network never learns Tetrises: 0.1 a 1,000 pieces, where it's 100 at most. From 2,400, when it already makes 56, it goes to about 43 and dies about a fifth as often. That's training play without search, with random landings mixed in, and one seed. 2,400 is where the recipe already stops to steer the well.
 - **Development seed 642556484 for every arm,** steered to a right well at 2,400 as in the recipe. One core each, side by side, about 4 hours. If an arm collapses or builds a middle well, that's its result.
 - **Half length,** because at 340 pieces the second 52,800 updates gained 0.03 with search.
@@ -1910,6 +1911,9 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 **Then the whole recipe once:** the chosen arm trained on to 105,600 updates, with its own pruner and table. That's about 10 core-hours for the player, within the 12. The playouts step is left out: at 340 pieces it gained 0.04 to 0.08, which is about 2 in proportion here. Raced on blocks 26–27, 512 races, against the regrown dial's stored ones. **A second seed** only if it makes at least 650 with luck out, about what the [first dial](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces) made.
 
 - **First, for no training:** the regrown dial with its price held at 60 all race, against its stored races. **Fixed 24 December, before any of its races:** blocks 26–27, 512 races, kept to 97%, everything else as the record player's, `LIFE_FIXED=60` in `src/dialvalue.h`. Luck out, paired, read once. **The dial isn't needed at this length** if the fixed price costs less than 3 Tetrises with two errors added, the lead a record needs. **It is** if it costs more than 3 with two errors taken off. Anything between is unsettled, and said so. Without `LIFE_FIXED` this build repeats two stored races exactly. This tests one price on a network trained with many, not a network trained with one.
+  - **Done, 11:25 UTC: 60 all race costs 19.9 ± 2.0 Tetrises,** 670.7 against 690.5 with luck out, −23.5 ± 6.9 plain. So by the rule it's needed, against this price. It ends 76 races early against 29, and makes more Tetrises when it lives: +18.1 ± 0.8 plain in the 412 both finish. [Every race](results/grown-dial/fixed-price.csv).
+  - **60 was too cheap, because my guess about search was wrong.** I took deaths with search to be a tenth of those without. At this price they're 16 a million pieces against 28 (56 in 2 million) in the dials' rate tables: a bit over half. With half, the four tables of the larger and regrown dials put the best fixed price near 290 (644 a race, against 626 at 60).
+  - **One more, fixed 11:25 UTC before any of its races:** `LIFE_FIXED=300`, the same blocks, rule and stored opponent. It's the second price tried on these races, chosen from the tables and the deaths above. No third.
 - **Expected:** A 590 to 630, B about 20 more, D 650 to 665, so 30 to 40 behind the record. Guesses.
 - **Limits:** one seed an arm, and seeds may differ by more than a part gains. Networks this size may simply die more.
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.

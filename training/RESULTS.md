@@ -5974,7 +5974,9 @@ The typical game's place among 3,500 ordinary ones by the luck of its pieces, on
 - **Which judge.** On 600 games each, dist5's luck follows a strong player's score better than Zen's, .86 against .69. For the one slipping 5% it's the other way round, .43 against .50. Zen is a tenth of the size and dist5 is to be replaced, so it's Zen.
 - **It needn't know that the game ends.** On the same pieces, telling Zen the pieces left changed the average by 165 ± 75 points at -2 and 149 ± 58 at +2, in both cases towards weaker luck.
 
-[Every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
+**The app now uses `nes-value` with a [curve](#a-race-score-that-never-goes-below-zero) as the judge, and the pulls stay.** On 500 fresh games a level the five players average -1.88, -1.12, +.97 and +1.96 at -2, -1, +1 and +2. By my own test it failed: dist5 got -1.55 and +2.47 at -1 and +2, over .4 off. `nes-value`, alone and slipping on 2%, passed at every level. [Every level](results/luck/app-levels-nes.csv).
+
+With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
 
 #### Luck in place of a score handicap in rooms
 

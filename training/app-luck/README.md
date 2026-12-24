@@ -119,28 +119,27 @@ One JSON object a line: `rows` (20 numbers from the top, column j at bit 9 - j, 
 
 ## What each level does
 
-*(Measured with Zen #38. The same with `nes-value` is being played and will replace this.)*
+**Up to 2 either way, a typical game comes out about as rare as asked.** At +1 it's luckier than about 8 in 10 ordinary games, and at -1 unluckier than about 8 in 10. Averaged over five players, each level from -2 to +2 lands within 0.12. Checked on fresh games after the table was fixed, 500 a level and 3,500 at 0. How lucky a game was goes by its pieces, as `nes-value` judges them, not by its score.
 
-**A typical game comes out about as rare as asked.** At +1 it's luckier than about 8 in 10 ordinary games, and at -1 unluckier than about 8 in 10. Checked on fresh games after the table was fixed, 1,000 a level and 3,500 at 0. How lucky a game was goes by its pieces, as Zen judges them, not by its score.
-
-| Level | -2 | -1.5 | -1 | -0.5 | 0 | 0.5 | 1 | 1.5 | 2 |
+| Level | -4 | -3 | -2 | -1 | 0 | 1 | 2 | 3 | 4 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Strong player** (21 Tetrises a game) | | | | | | | | | |
-| Luck of a typical game | -2.25 | -1.77 | -1.24 | -0.58 | 0 | 0.59 | 1.00 | 1.54 | 1.91 |
-| Average score | 12,000 | 17,700 | 21,300 | 24,800 | 27,400 | 29,400 | 30,700 | 32,200 | 33,300 |
-| Tetrises | 8.5 | 13.0 | 15.9 | 18.8 | 21.0 | 22.8 | 24.1 | 25.6 | 26.7 |
-| Finishes the 130 lines | 9% | 26% | 45% | 63% | 79% | 89% | 94% | 98% | 99% |
-| **Weaker player** (5.6 Tetrises, slips on 1 move in 20) | | | | | | | | | |
-| Luck of a typical game | -1.60 | -1.13 | -0.84 | -0.53 | 0 | 0.53 | 0.99 | 1.62 | 2.13 |
-| Average score | 3,300 | 4,400 | 5,600 | 7,200 | 8,700 | 10,500 | 12,200 | 14,600 | 16,800 |
-| Tetrises | 1.9 | 2.6 | 3.5 | 4.5 | 5.6 | 6.8 | 8.2 | 10.0 | 11.7 |
-| Finishes the 130 lines | 0% | 1% | 2% | 4% | 8% | 15% | 21% | 31% | 42% |
+| **Strong player** (`nes-value`, 22 Tetrises a game) | | | | | | | | | |
+| Luck of a typical game | -2.44 | -2.52 | -2.12 | -1.11 | 0 | 0.81 | 1.82 | 2.50 | 2.86 |
+| Average score | 3,900 | 7,600 | 15,500 | 23,800 | 28,700 | 31,400 | 33,600 | 35,100 | 36,100 |
+| Tetrises | 2.3 | 5.1 | 11.2 | 18.0 | 22.3 | 24.8 | 27.1 | 28.5 | 29.6 |
+| Finishes the 130 lines | 0% | 2% | 21% | 57% | 84% | 95% | 99% | 100% | 100% |
+| **Weaker player** (7 Tetrises, slips on 1 move in 20) | | | | | | | | | |
+| Luck of a typical game | -2.10 | -2.01 | -1.75 | -0.99 | 0 | 1.07 | 1.93 | 2.47 | 2.75 |
+| Average score | 1,500 | 2,300 | 3,900 | 7,400 | 10,900 | 15,600 | 20,600 | 23,800 | 26,200 |
+| Tetrises | 0.7 | 1.2 | 2.2 | 4.7 | 7.2 | 10.7 | 14.9 | 17.8 | 20.0 |
+| Finishes the 130 lines | 0% | 0% | 0% | 3% | 15% | 36% | 62% | 73% | 81% |
 
 - **Good words for the slider:** +1, "as lucky as 1 game in 6". +2, "as lucky as 1 game in 40". The same for unlucky below 0.
-- **Luck matters a lot in this game.** At +2 the weaker player doubles its average, at -2 it makes little over a third of it. The strong player drops by more than half at -2, mostly from topping out, but gains only a fifth at +2 because it's near the most a game allows.
-- **Very weak players get less than they ask for.** One averaging 1.4 Tetrises gets about two thirds up to +1, 1.3 at +1.5, 1.7 at +2 and -1.3 at -2. Most of its bad games are its own doing, not the pieces'.
-- **The odds usually move little.** In a typical game, no piece ever goes under 9 to 10% or over 20 to 23% at +1, against 14.3% for an even deal. At +2 and -2 the least is 3 to 8% and the most 26 to 37%.
-- **Now and then they move a great deal.** At +2 a single deal had one piece at 98%, and at -2 one was down to 0.04%. That's when one piece saves the game and the others end it.
+- **Below -2 games don't get much rarer, only worse.** The strong player's average falls from 15,500 at -2 to 3,900 at -4, as it tops out sooner.
+- **Luck matters a lot in this game.** At +2 the weaker player nearly doubles its average. The strong one gains only a sixth, because it's near the most a game allows.
+- **Not everybody gets what they ask for.** I'd wanted every player who finishes most games within 0.4 at every level up to 2. An older, larger network got -1.55 for -1 and 2.47 for +2, and that's the one that failed. The weakest, 2 Tetrises a game, got -1.38 for -2. Other players are off the other way, so no other table does better for all.
+- **The odds usually move little.** In a typical game, no piece ever goes under 9 to 11% or over 19 to 23% at +1, against 14.3% for an even deal. At +4 the likeliest piece reaches 34 to 50%.
+- **Now and then they move a great deal.** At +2 a single deal had one piece at 98%. That's when one piece saves the game and the others end it.
 - **Not tested:** people. The players are networks, some made to slip.
 
-[Five players, every level](../results/luck/app-levels.csv), [every game](../results/luck/app-games.csv.gz). [`src/appluck.c`](../src/appluck.c), [`tools/appluck.py`](../tools/appluck.py).
+[Five players, every level](../results/luck/app-levels-nes.csv). [With Zen #38 as the judge](../results/luck/app-levels.csv) it was much the same. [`src/appluck.c`](../src/appluck.c).

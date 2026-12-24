@@ -2587,6 +2587,8 @@ How large a handicap makes the player that aims to win and the same network aimi
 
 ## Teaching the win player its own search's opinion (fixed 24 December, 17:51 UTC, before any label)
 
+**Done:** [no gain](RESULTS.md#teaching-the-win-player-what-its-search-sees-further-on-no-gain), +0.0 ± 0.2 points on the 800 unread deals against the 0.5 asked for, so no race.
+
 A perfect learner of what the search says one piece further gains [3.0 ± 0.3 points](RESULTS.md#what-the-win-player-could-learn-from-its-own-search-3-points-at-most). How much of that can the correction hold, at its present size and speed? Requested by the coordinator. Turbo6.
 
 - **A reason for doubt:** the correction was trained on its own games towards what one piece further says, so it has already had one-piece labels, of a sort. What's new is where they're made, on the boards where the search stops, that they don't move as the network learns, and that they can look further.
@@ -4313,3 +4315,33 @@ Program: [`dangerroom.c`](src/dangerroom.c), driven by `tools/dangerroom.py`.
 **The coordinator's wish, sent 19:27 UTC and read after the start:** the last setting is a point on the curve, not a verdict. It's to say whether the look is far better, far worse or about level. The words above still say how it's described.
 
 **Partial, 24 December, 20:58 UTC,** all but the last setting ([numbers](results/time-curve/partial.csv), times from the trial): less the usual setting, −0.206 ± 0.041 at 0.2 ms, −0.101 ± 0.039 at 0.4, −0.044 ± 0.032 at 2.2, +0.054 ± 0.035 at 5.6 and +0.096 ± 0.035 at 20.
+
+## Does a look at close calls pay at 1,000 pieces? (fixed 24 December, 22:00 UTC, before any of its choices or playouts was looked at; asked by the coordinator)
+
+By Turbo12. At 10,000 pieces [looking three ahead only when a rival is close](RESULTS.md#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions) is worth 5.2 ± 0.5 Tetrises a race on positions. Is it at 1,000, for the [record player](RESULTS.md#1000-pieces-confirmed), and is it a better use of the time than ordinary search?
+
+**Why it may not carry over.** The 10,000-piece player looks two ahead at three landings and stops, so three ahead is new to it. The 1,000-piece player already looks one to three ahead wherever that seems worth the time, by the same kind of search as at 340 pieces, with the same network and plan. There [three ahead at close calls](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) gave an estimated +0.10 for 14 ms a move, which ordinary search makes in 2.4 to 5.7. But that look asked about rivals up to 120 points behind and revalued every landing two ahead to find them. This one takes rivals from the scores the search already has, asks only within small limits, and so costs far less.
+
+- **Positions:** all 1,007,690 moves of 1,024 new races by the record player, blocks 5,210 to 5,213, which nothing has used. So a sum over them is Tetrises a race.
+- **The look:** the player's choice and its rivals within 2.5, 5, 10, 20 or 40 points in the search's own final scores, nine at most, valued three ahead. The best is played. Three shares of the pruner's odds are kept there: the player's own (.7018, or .92 with a hole), .9 and .97. The player's own share is also tried to 80 points.
+- **Ordinary search in the same time, on the same positions:** keeping more replies (.85 with .96 on holes, and .95 with .97), keeping .95 and .98 at half the price, and half the price alone.
+
+| Timing try, 640 positions, one core | ms a move |
+|---|---:|
+| Record player | 1.21 |
+| Look, own share, within 10, 20, 40, 80 | 1.19, 1.26, 1.41, 1.89 |
+| Look, .9, within 2.5, 5, 10, 20, 40 | 1.32, 1.37, 1.47, 1.82, 2.40 |
+| Look, .97, the same | 1.39, 1.48, 1.69, 2.39, 3.53 |
+| Half the price; .85; .95; .95 at half the price | 1.54; 1.80; 2.64; 3.71 |
+
+- **The judge:** where any setting chooses differently, every landing chosen is played on by the usual cheap player, the same pieces for all, 30 pieces, luck out, a death at 88 points for each later piece. 16 times on dangerous boards (13 rows or 5 covered gaps after a landing) and 8 on calm ones, [Turbo8's saving](RESULTS.md#fewer-playouts-on-calm-boards-and-more-positions).
+- **Errors:** the larger of by race and by position. The ten largest positions' share of the variance is printed; over a half counts as unsettled.
+- **The bar, both parts:** (1) more than ordinary search makes in the same time on these positions, read straight between the settings above in time; (2) at least the rate [measured in races](RESULTS.md#in-equal-time-on-todays-build) for the previous best, +0.23 for 0.51 ms more, so 0.045 for each 0.1 ms.
+- **The rule:** of the 16 looks, the one with the largest lead over ordinary search on half of the races is picked, and read on the other half. **It's worth proposing a race only if that lead is over two errors and it clears (2), and it's settled.** All 16 are printed over all the races too, but the best of those is flattered.
+- **No races.** The table goes to the coordinator first.
+- **Weak points:** the judge is the same network, and leans to the player's choices. What looks and ordinary search share of that cancels between them. Times are from an empty memory for each position, a little slower than in play, alike for all.
+- **Expected:** gains of 0.05 to 0.2 and a lead of about 0, with an error near 0.045 on half the races. I think it's more likely to miss than to pass. Done by about 00:15 UTC.
+
+**Seen in a try of the programs, 24 December, 22:00 UTC, before the full run and with no gain read:** on the 640 timing positions the looks change one choice at most, and so does each ordinary setting. The search has already looked three ahead at nearly all its closest rivals, so at its own share the look finds the same values again, and at .97 they move by a few points. So I now expect less, gains under 0.1. The rule stays as it is.
+
+Programs: [`src/closelook.c`](src/closelook.c), [`tools/closelook.sh`](tools/closelook.sh), [`tools/closelook.py`](tools/closelook.py).

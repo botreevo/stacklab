@@ -1,0 +1,18 @@
+a        40 us, price 0.0663       33.2 us   luck out 21.204 +/- 0.020   plain 21.267 +/- 0.059   Tetris rate 67.1%   NES 27488   topped 17.3%   luck 72
+b        40 us, price 0.0663       32.7 us   luck out 21.232 +/- 0.019   plain 21.262 +/- 0.056   Tetris rate 66.9%   NES 27509   topped 16.7%   luck 32
+a1e-3    40 us, price 0.07711      33.4 us   luck out 21.362 +/- 0.024   plain 21.369 +/- 0.063   Tetris rate 67.9%   NES 27562   topped 21.9%   luck 7
+b1e-3    40 us, price 0.07962      33.5 us   luck out 21.574 +/- 0.021   plain 21.480 +/- 0.063   Tetris rate 68.4%   NES 27663   topped 23.1%   luck -99
+a3e-4    40 us, price 0.07962      34.4 us   luck out 21.320 +/- 0.024   plain 21.358 +/- 0.063   Tetris rate 67.8%   NES 27556   topped 21.7%   luck 43
+b3e-4    40 us, price 0.0798       33.7 us   luck out 21.584 +/- 0.021   plain 21.558 +/- 0.062   Tetris rate 68.5%   NES 27746   topped 22.0%   luck -28
+a      1000 us, price 0.000501    744.9 us   luck out 22.824 +/- 0.015   plain 22.830 +/- 0.052   Tetris rate 71.5%   NES 29107   topped 14.8%   luck 7
+b      1000 us, price 0.000501    798.5 us   luck out 22.994 +/- 0.014   plain 22.988 +/- 0.052   Tetris rate 71.9%   NES 29280   topped 14.2%   luck -6
+a1e-3  1000 us, price 0.0005636   803.0 us   luck out 23.135 +/- 0.016   plain 23.102 +/- 0.055   Tetris rate 72.5%   NES 29375   topped 16.7%   luck -39
+b1e-3  1000 us, price 0.0006004   809.4 us   luck out 23.338 +/- 0.014   plain 23.434 +/- 0.050   Tetris rate 73.3%   NES 29734   topped 16.4%   luck 112
+record 1000 us   luck out 24.284 +/- 0.015   plain 24.362 +/- 0.051
+record   40 us   luck out 22.768 +/- 0.019   plain 22.811 +/- 0.062
+1e-3   40 us luck out   taught less start: a +0.158 +/- 0.030   b +0.342 +/- 0.028   both +0.250 +/- 0.021   taught less record: a -1.406 +/- 0.030   b -1.195 +/- 0.028   both -1.300 +/- 0.024
+1e-3   40 us plain      taught less start: a +0.102 +/- 0.073   b +0.218 +/- 0.071   both +0.160 +/- 0.051   taught less record: a -1.442 +/- 0.078   b -1.332 +/- 0.077   both -1.387 +/- 0.067
+1e-3 1000 us luck out   taught less start: a +0.311 +/- 0.020   b +0.345 +/- 0.019   both +0.328 +/- 0.014   taught less record: a -1.149 +/- 0.021   b -0.946 +/- 0.019   both -1.048 +/- 0.017
+1e-3 1000 us plain      taught less start: a +0.272 +/- 0.061   b +0.446 +/- 0.056   both +0.359 +/- 0.041   taught less record: a -1.260 +/- 0.060   b -0.928 +/- 0.057   both -1.094 +/- 0.050
+3e-4   40 us luck out   taught less start: a +0.116 +/- 0.030   b +0.352 +/- 0.028   both +0.234 +/- 0.020   taught less record: a -1.449 +/- 0.031   b -1.184 +/- 0.028   both -1.316 +/- 0.025
+3e-4   40 us plain      taught less start: a +0.091 +/- 0.072   b +0.296 +/- 0.071   both +0.193 +/- 0.051   taught less record: a -1.453 +/- 0.077   b -1.253 +/- 0.076   both -1.353 +/- 0.067

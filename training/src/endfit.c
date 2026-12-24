@@ -29,6 +29,9 @@ static void loadLate(int n,char**f){
 static void start(int j){live[j]=(Board){0};left[j]=uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));power[j]=uniform(&donors);games++;}
 // NEAR=1: the landings taught are the best one and two of those near it by the old network, for that's where a small error changes a choice
 static int near;
+/* PAIR=x, with NEAR: four landings of one piece at a time, the best and three near it, kept together in a batch. Their errors' differences from the four's mean count x times more:
+   an error that all four share changes no choice. */
+static float pair;
 typedef struct{Board a[80];float z[80];int m;}Spot; // a piece's landings that keep ten alive, and what the old network says
 static Spot spot[1500];static int spots;
 static int others(int i,int end){
@@ -38,7 +41,12 @@ static int others(int i,int end){
   for(int q=0;q<7;q++){m[q]=choices(&b,q,a[q]);top[q]=0;best[q]=-1;for(int c=0;c<m[q];c++){int d=a[q][c].linesCleared-b.linesCleared,t=a[q][c].tetrises>b.tetrises;if(d&&!t){a[q][c].finished=1;continue;}float v=bold(a[q]+c,n-1,need-t);if(v>top[q]){top[q]=v;best[q]=c;}}if(top[q]>high)high=top[q];}
   if(high<=0){start(j);continue;}
   if(spots<1500&&uniform(&donors)<.02){int q=(int)(7*uniform(&donors));Spot*p=spot+spots;p->m=0;if(best[q]>=0&&(cellsOf(a[q]+best[q])+4*(n-1))/40>1){for(int c=0;c<m[q]&&p->m<80;c++){Board x=a[q][c];int r=(cellsOf(&x)+4*(n-1))/40;if(x.finished||maxHeight(&x)>4*r||r<2||r>n-1)continue;x.horizon=n-1;p->a[p->m]=x;p->z[p->m++]=old(&x,n-1);}if(p->m>1)spots++;}}
-  for(int u=0;u<3&&i<end;u++){int q=(int)(7*uniform(&donors));if(best[q]<0)continue;int c=u?(int)(m[q]*uniform(&donors)):best[q];
+  if(pair&&i<end){int q=(int)(7*uniform(&donors)),of=0,k=0;static Board x[4];
+   for(int t=0;t<120&&k<4&&best[q]>=0;t++){int c=t?(int)(m[q]*uniform(&donors)):best[q];Board*y=a[q]+c;int r=(cellsOf(y)+4*(n-1))/40;
+    if(t&&(y->finished||(t<100&&c==best[q])||uniform(&donors)>pow(bold(y,n-1,need-(y->tetrises>b.tetrises))/top[q],1)))continue;
+    if(y->finished||maxHeight(y)>4*r||(r==1&&n-1<10)||r<1||r>n-1){if(!t)break;continue;}x[k]=*y;x[k++].horizon=n-1;}
+   if(k==4)for(of=0;of<4;of++)kase[i++]=(Case){x[of],old(x+of,n-1),0};
+  }else for(int u=0;u<3&&i<end;u++){int q=(int)(7*uniform(&donors));if(best[q]<0)continue;int c=u?(int)(m[q]*uniform(&donors)):best[q];
    if(u&&near)for(int t=0;t<40&&(c==best[q]||a[q][c].finished||uniform(&donors)>pow(bold(a[q]+c,n-1,need-(a[q][c].tetrises>b.tetrises))/top[q],.7));t++)c=(int)(m[q]*uniform(&donors));
    Board x=a[q][c];int r=(cellsOf(&x)+4*(n-1))/40;
    if(x.finished||maxHeight(&x)>4*r||(r==1&&n-1<10)||r<1||r>n-1)continue;x.horizon=n-1;kase[i++]=(Case){x,old(&x,n-1),0};}
@@ -67,9 +75,12 @@ static double drift,wrong;
 static void learn(void){
  int l=(int)(N*lateShare);lateOnes(others(0,N-l),N);drift=wrong=0;
  for(int epoch=0;epoch<Epochs;epoch++){
-  for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Case t=kase[i];kase[i]=kase[k];kase[k]=t;}
+  int by=pair?4:1;for(int i=0;i<N;i+=by){int k=i+by*(int)(uniform(&shuffle)*(N-i)/by);for(int u=0;u<by;u++){Case t=kase[i+u];kase[i+u]=kase[k+u];kase[k+u]=t;}}
   for(int i=0;i<N;i+=Mini){static Table dt;static Net g;memset(&dt,0,sizeof dt);memset(&g,0,sizeof g);
-   for(int j=i;j<i+Mini;j++){Cache c;Case*e=kase+j;float z=forward(&e->b,&s.net,&online,&c),d;
+   if(pair)for(int j=i;j<i+Mini;j+=4){static Cache c[4];float d[4],mid=0;int real[4],some=0;for(int u=0;u<4;u++){Case*e=kase+j+u;float z=forward(&e->b,&s.net,&online,c+u);
+     if(e->late){d[u]=weight*(expf(fminf(z,11)-10)-e->y)/SCALE[e->late];if(!epoch)wrong+=fabsf(d[u])/l;}else{d[u]=low(z)-e->y;real[u]=z>-8&&z<10&&e->y>-8;if(real[u])mid+=d[u],some++;if(!epoch)drift+=d[u]*d[u]/(N-l);}}
+    for(int u=0;u<4;u++){float g1=kase[j+u].late||!real[u]?d[u]:d[u]+pair*(d[u]-mid/some);g1=g1>3?3:g1<-3?-3:g1;backBoth(c+u,g1,0,&g,&dt,&kase[j+u].b);}}
+   else for(int j=i;j<i+Mini;j++){Cache c;Case*e=kase+j;float z=forward(&e->b,&s.net,&online,&c),d;
     if(e->late){d=weight*(expf(fminf(z,11)-10)-e->y)/SCALE[e->late];if(!epoch)wrong+=fabsf(d)/l;}else{d=low(z)-e->y;if(!epoch)drift+=d*d/(N-l);}
     d=d>3?3:d<-3?-3:d;backBoth(&c,d,0,&g,&dt,&e->b);}
    kernelGradient(&g,&dt);update(&g);}}
@@ -84,7 +95,7 @@ static void judge(int t,double secs){
 }
 int main(int argc,char**argv){
  assert(argc>5);uint32_t seed=strtoul(argv[1],0,10);int end=atoi(argv[2]),every=getenv("EVERY")?atoi(getenv("EVERY")):0;if(getenv("SHARE"))lateShare=atof(getenv("SHARE"));if(getenv("WEIGHT"))weight=atof(getenv("WEIGHT"));
- initTables();initBasis();tableSetup();tenTeacher(getenv("TENNET"));near=getenv("NEAR")!=0;loadLate(argc-4,argv+4);s.net=tenNet;s.target=tenNet;build(&s.net,&online);build(&s.target,&slow);
+ initTables();initBasis();tableSetup();tenTeacher(getenv("TENNET"));near=getenv("NEAR")!=0;if(getenv("PAIR"))pair=atof(getenv("PAIR"));assert(!pair||(int)(N*lateShare)%4==0);loadLate(argc-4,argv+4);s.net=tenNet;s.target=tenNet;build(&s.net,&online);build(&s.target,&slow);
  shuffle.state=seed^0xd7b82ae1u;donors.state=seed^0xa3cf7125u;for(int j=0;j<Streams;j++){stream[j].state=seed+11111111u*(j+1);start(j);}
  donors.state=77;while(spots<1500)others(0,N);donors.state=seed^0xa3cf7125u;for(int j=0;j<Streams;j++)start(j);
  if(getenv("FROM")){FILE*f=fopen(getenv("FROM"),"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1);fclose(f);s.target=s.net;build(&s.net,&online);build(&s.target,&slow);}

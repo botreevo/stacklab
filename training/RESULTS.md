@@ -2553,7 +2553,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 **Direct play at the 3.4% setting: 2 deaths in a billion pieces, 20.1M Tetrises a life (5.6–166M) at a 40.1% Tetris rate.** It takes 66.4 µs a move on an idle machine. The rate is also the share of the most Tetrises possible; the NES score is 49.9% of its maximum. [Data](results/tetris-steady40-search-direct.csv), [each stream](results/tetris-steady40-search-streams.csv).
 
 - **It fits the estimate, and doesn't show the estimate was low.** 12.23M predicts 3.3 deaths, and two or fewer happen 36% of the time. With two deaths the range is wide, so 12M is the better guess at the true life.
-- **Against the best life played directly before near this rate,** 3.42M at 41.0% from [6 deaths in 500M](#115670-weights-at-a-price-of-1500000), it is 5.9 times. The range on that is 1.05 to 59, so it is longer, but by how much isn't settled.
+- **Direct play alone doesn't show it lives longer than the best before.** That was the larger dial with best 6 above -13: 6.65M (2.28–32.3M) at 39.9%, [3 deaths in 500M pieces](#more-search-for-the-115670-weight-dial). This is 3.0 times that, but with two deaths against three the range is 0.35 to 36. The case for longer rests on the replays, about 12M against 5M. (Corrected 24 December: this line first compared it with an older 3.42M and called it longer.)
 - **The length was a billion, fixed two minutes into the run** as the plan below says, and all 200 streams finished. On the busy machine a move took 78 µs.
 
 | Best 3, one ahead, above | Moves searched | Seed 47 | Seed 48 | Both seeds | Times the usual | µs a move | Tetris rate |

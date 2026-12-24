@@ -4282,9 +4282,37 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
+## The regrown dial with wider search, confirmed at 10,000 pieces
+
+**The regrown dial, keeping 97% of replies, is the best player over 10,000 pieces.** It makes 692.5 ± 1.1 Tetrises a race with luck taken out, 8.8 ± 1.3 more than the [previous best](#the-larger-dial-with-search-confirmed-at-10000-pieces), and scores 73.83 ± 0.31% of the maximum. **It isn't an equal-time win:** it takes 1.02 ms a move, 2% more than the previous best took when it was confirmed, but faster code now plays that one in 0.65 ms. The players, judge and rules were [fixed beforehand](PLAN.md#the-regrown-dial-with-wider-search-for-the-10000-piece-record-fixed-24-december-0809-utc-before-any-race), then each was played once: 512 races from empty, blocks 136–137, the same pieces for all.
+
+| player, best 3 landings two ahead | Tetrises a race | less luck | NES score, % of max | Tetris rate, with search | ended early | no Tetris | ms a move † |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Regrown dial, replies kept to 97% | **692.3 ± 2.9** | **692.5 ± 1.1** | **73.83 ± 0.31** | 70.4% | 34 of 512 | 0 | 1.02 |
+| Regrown dial, kept to 80% | 686.3 ± 3.3 | 685.1 ± 1.0 | 73.27 ± 0.35 | 70.1% | 43 of 512 | 0 | 0.65 |
+| Previous best: larger dial, kept to 80% | 688.3 ± 2.0 | 683.7 ± 0.6 | 73.59 ± 0.21 | 69.6% | 31 of 512 | 0 | 0.65 |
+
+† On a quiet core with today's code, measured before these races.
+
+| lead over the previous best, paired | Tetrises less luck (decides) | block 136 | block 137 | Tetrises, plain | NES score, points of max |
+|---|---:|---:|---:|---:|---:|
+| **Record:** kept to 97% | **+8.8 ± 1.3** | +8.5 ± 2.2 | +9.1 ± 1.4 | +4.0 ± 3.4 | +0.24 ± 0.36 |
+| **Equal time:** kept to 80% | +1.5 ± 1.3 | −0.7 ± 2.0 | +3.6 ± 1.5 | −1.9 ± 3.9 | −0.32 ± 0.41 |
+
+- **The record passes its rule,** a lead of at least 3 and more than three standard errors: it's 6.8 standard errors.
+- **The win depends on taking the luck out.** As played, the lead of 4.0 ± 3.4 Tetrises and 0.24 ± 0.36 points of score isn't clear by itself. The judge says the previous best had 4.6 Tetrises a race of good luck here and the new one none. In the 451 races both finish, the lead is clear as played too, 7.6 ± 0.8.
+- **At equal time the regrown dial isn't shown to be better.** It needed two standard errors and has 1.2. In the 441 races both finish it makes 5.0 ± 0.7 more as played, but it ended 43 races early against 31.
+- **So most of what's confirmed comes with the extra time.** This run can't split the lead between the network and the wider search, because the larger dial at 97% wasn't in it. In development the regrown dial led that by 2.5 ± 1.0.
+- **This confirms one network, `models/tetris-s24-36-24-96-high-dial-3.bin`, with its pruner and search, not the recipe.** In development a [second one](PLAN.md#the-second-start-from-the-other-40-player-fixed-24-december-before-its-training-the-first-starts-gate-is-known), grown from another parent, led the larger dial by 2.3 ± 1.5 at 80%, under its bar.
+- These blocks were used once before, for [other players](#the-dial-with-search-confirmed-at-10000-pieces). Nothing here was picked on them.
+
+[Every race](results/confirmation-10000-regrown.csv), with the luck of each, and the [test](tools/regrownconfirm.py). The development races: [gate](results/grown-dial/gate.csv), [first search](results/grown-dial/search.csv) and [check](results/grown-dial/check.csv). The network is grown by [`tools/grown-dial.sh`](tools/grown-dial.sh).
+
 ## The larger dial with search, confirmed at 10,000 pieces
 
-**The larger dial is the best player over 10,000 pieces, at equal time a move.** It makes 684.0 ± 2.0 Tetrises a race, 27.8 ± 0.9 more than the [previous best](#the-dial-with-search-confirmed-at-10000-pieces) with luck taken out, and scores 73.13 ± 0.22% of the maximum. The players, judge and rule were [fixed beforehand](PLAN.md#the-larger-dial-at-10000-pieces-fixed-23-december-1635-utc-before-any-race), then each was played once: 1,024 races from empty, blocks 132–135, the same pieces for both.
+*Since beaten by the [regrown dial with wider search](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), which takes longer a move.*
+
+**The larger dial was the best player over 10,000 pieces when confirmed, at equal time a move.** It makes 684.0 ± 2.0 Tetrises a race, 27.8 ± 0.9 more than the [previous best](#the-dial-with-search-confirmed-at-10000-pieces) with luck taken out, and scores 73.13 ± 0.22% of the maximum. The players, judge and rule were [fixed beforehand](PLAN.md#the-larger-dial-at-10000-pieces-fixed-23-december-1635-utc-before-any-race), then each was played once: 1,024 races from empty, blocks 132–135, the same pieces for both.
 
 | player | Tetrises a race | less luck | NES score, % of max | Tetris rate | topped out | ms a move † |
 |---|---:|---:|---:|---:|---:|---:|

@@ -2755,6 +2755,7 @@ It's 3.5 ± 1.3 ahead of itself at 80% and 2.5 ± 1.0 ahead of the larger dial a
 
 - **Candidate:** `tetris-s24-36-24-96-high-dial-3.bin` with its own pruner (`larger-high-dial-3.net`) and [rate table](results/grown-dial/rate-table-leg-2.csv), best 3 landings two ahead, 1 reply, kept to 97%. **Against** the [confirmed player](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-pieces), the larger dial kept to 80%.
 - **Approved by the coordinator and started 08:10 UTC.**
+- **Done, read once at 09:12 UTC: it's the new record,** ahead by 8.8 ± 1.3 with luck out (4.0 ± 3.4 as played). At equal time, the 80% version leads by 1.5 ± 1.3, which misses its mark ([results](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces)).
 - **Races:** blocks 136–137, 10,000 pieces, 512 a player, the same pieces, played once and read once at the end. These blocks were used once, for the first dial with search and the horizon-500 network. No player here has raced on them and nothing was picked on them.
 - **Decides:** Tetrises with luck out by high dial 1, paired. **It's the new record if it leads by at least 3 and by more than three standard errors.** From development I expect 6 to 9, with an error of about 1.2.
 - **Reported beside it:** Tetrises and score as played, races that ended early or had no Tetris, the Tetris rate with search, and each block.

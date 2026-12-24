@@ -2097,6 +2097,23 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 - **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later.
 - **Also reported:** best 3 above -14.6 by `searchlives.py`, seeds 51 and 52, beside the record player's; Tetris rate, percent of max on 1M pieces (seed 1610), core-hours, main well.
 
+## Can a slow average replace the falling learning rate in the 40% recipe? (fixed 24 December, 14:25 UTC, before any of its training; approved by the coordinator 14:12)
+
+Every endless 40% network ends with a last quarter of its updates at a falling learning rate. At 340 pieces [a slow average of the weights](RESULTS.md#a-slow-average-instead-of-a-decayed-finish) beats that finish by about 0.6 points of the most possible without search, and costs nothing. I find no endless network that was ever averaged. If it works here, either the last quarter of training is saved, or the same training gives a longer life. It would also let a long run be judged at any point without a finish.
+
+**The doubt:** at 340 pieces the gain didn't show once search was added (−0.05 ± 0.24 points). Search here touches under a tenth of moves, so it may differ. I'd put a clear gain at one in three.
+
+- **Training:** the benchmark's shape, seed 61, `SWIFT=1 tools/endless40.sh` from random weights, but kept at the full rate all the way (`on OUT 61 19500` with `ALL` left at 50,000). Averages over about 1,000 and 3,000 updates are kept beside it (`AVERAGES=1000,3000`, [`selfprice.c`](src/selfprice.c)) and never used in training. Training is exact from a seed, so to update 14,625 this is the very path of the finished network it's compared with, `models/tetris-s24-36-24-96-steady40-61-short.bin`. Its log must match the stored one to there, or I stop.
+- **What's judged:** the two averages at 14,625 updates, where that network's rate begins to fall, and at 19,500. The network it's compared with is called the finished one below.
+- **Player:** best 3, one ahead, with [Turbo9's pruner](#can-a-pruner-make-the-endless-players-search-cheap-fixed-24-december-1111-utc-before-any-labels-or-training) at 90% and boards above -10 searched whole (`PRUNE_BELOW=-10`), 16-bit build. It's the build we'd ship, and quicker to judge. The finished network searches above -14.6. Each average plays at its own price for 40% (table on seed 71), and above whatever threshold takes within 5% of the finished one's time on one core. A rate outside 40 ± 0.5% over 2M pieces gets its price changed and is run again. All settings are fixed before any life.
+- **The pick:** 1,000 or 3,000, the one with the longer lives over both lengths together (mean of the logs), on replay seeds 47 and 48. Those seeds are for the pick alone.
+- **The test:** the picked average at both lengths and the finished network, on nine fresh replay seeds, 101 to 109, all played whatever the first ones say.
+- **Why nine:** a life from one seed carries an error of about 9.5%. Nine bring it to about 3.2% a network and 4.5% for a ratio.
+- **Longer life:** the average at 19,500 passes if it lives at least 1.15 times as long as the finished network, with the 95% interval above 1. One truly 1.25 times as good would pass 97 times in 100, one just 1.15 half the time, and one no better about once in a thousand.
+- **Cheaper:** the average at 14,625 passes if the low end of its 95% interval against the finished network is above 0.87. One truly as good would pass 87 times in 100, one at 0.9 about 12. That would save a quarter of the updates.
+- **One training run.** The finished network shares its path, so luck in the start cancels, but another seed could differ. A pass is a reason to try it on the longer runs, and I'd ask first.
+- **Cost:** about 6 core-hours to train and 4 to 6 to judge.
+
 ## Does a larger network live longer? 318,862 weights in one stage (fixed 24 December, 05:22 UTC, before any of these starts)
 
 **Result (14:02 UTC): it fails.** At equal time it makes 6.00M Tetrises a life (5.34–6.74M) against the benchmark's 9.42M (8.25–10.76M), 0.64 times. With the same search it's 1.26 times (1.06–1.50). [Full result](RESULTS.md#a-larger-network-318862-weights-longer-lives-but-the-time-is-better-spent-on-search).

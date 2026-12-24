@@ -19,6 +19,10 @@
    GAIN=6 makes that 6% a point, for high rates, which answer the price more weakly. LEAST=10 lets the price fall to 10
    Tetrises, where it otherwise stops at 300.
 
+   AVERAGES=1000,3000 keeps slow averages of the playing network's weights, over about that many updates, from update
+   AVERAGES_FROM (1000). Training never uses them, so it is the same with or without. They are saved beside each
+   model- file, as avg-SEED-UPDATE-LENGTH-PRICE.bin.
+
    Training games are full of random spells, so their deaths say nothing about real play. Beside them, the
    playing network plays Clean pieces an update in games with no spells, each from empty until it dies.
    A life's worth is points per piece over deaths per piece. Deaths are too rare to count alone, so
@@ -47,6 +51,14 @@ static void jump(void){
   if(spoil[j]||!n)continue;
   live[j]=store.b[l][(int)(u*n)];store.jumps++;
  }
+}
+static struct {Net sum[2];} averaged;static double lengths[2];static int averages;static long averagesFrom=1000;
+static void average(long update){
+ enum {Floats=sizeof(Net)/sizeof(float)};const float *now=(const float*)&s.target;if(update<averagesFrom)return;
+ for(int k=0;k<averages;k++){float *a=(float*)&averaged.sum[k],x=update==averagesFrom?1:1/lengths[k];for(int i=0;i<Floats;i++)a[i]+=x*(now[i]-a[i]);}
+}
+static void saveAverages(unsigned seed,long update){
+ for(int k=0;k<averages&&update>=averagesFrom;k++){char name[100];sprintf(name,"avg-%u-%ld-%.0f-%.0f.bin",seed,update,lengths[k],price);FILE *f=fopen(name,"wb");assert(f&&fwrite(&averaged.sum[k],sizeof(Net),1,f)==1&&!fclose(f));}
 }
 // CORRECT=a in the environment weights each training board by (how often clean play meets boards of its risk / how often
 // training does) to the power a, for both outputs. So the bank and the random spells can visit risky boards often, for
@@ -210,7 +222,7 @@ static void begin(const char *from){
 // As keepState in live.c, with the measurements and the price as well.
 static void keep(const char *name,Progress p){
  char tmp[100];sprintf(tmp,"%s.tmp",name);m.price=price;
- FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&regions,sizeof regions,1,f)==1)&&(!aim||fwrite(&lately,sizeof lately,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
+ FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&regions,sizeof regions,1,f)==1)&&(!aim||fwrite(&lately,sizeof lately,1,f)==1)&&(!averages||fwrite(&averaged,sizeof averaged,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
 }
 #ifndef CHECKING
 int main(int argc,char **argv){
@@ -221,6 +233,7 @@ int main(int argc,char **argv){
  if(getenv("TRACE"))trace=atof(getenv("TRACE"));assert(trace>=0&&trace<1&&(!trace||meanRisk));
  if(getenv("AIM"))aim=atof(getenv("AIM"));assert(!aim||(adapt&&aim>0&&aim<1&&!DIAL));
  if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
+ if(getenv("AVERAGES")){averages=sscanf(getenv("AVERAGES"),"%lf,%lf",lengths,lengths+1);assert(averages>0&&lengths[0]>=1&&(averages<2||lengths[1]>=1));if(getenv("AVERAGES_FROM"))averagesFrom=atol(getenv("AVERAGES_FROM"));}
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("SOUGHT")){sought=atoi(getenv("SOUGHT"));if(getenv("SOUGHT_ABOVE"))soughtAbove=atof(getenv("SOUGHT_ABOVE"));deeper();assert(sought>0&&!trace&&!DIAL&&!REBORN);}
  if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);
@@ -236,7 +249,7 @@ int main(int argc,char **argv){
 #if CLOCKED
   if(getenv("HOLD")&&atoi(getenv("HOLD")))begin(argv[7]); // for the network held to. The rest is read over it
 #endif
-  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&regions,sizeof regions,1,f)==1)&&(!aim||fread(&lately,sizeof lately,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
+  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&regions,sizeof regions,1,f)==1)&&(!aim||fread(&lately,sizeof lately,1,f)==1)&&(!averages||fread(&averaged,sizeof averaged,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
   begin(argv[7]);log=fopen(name,"w");assert(log);
@@ -256,19 +269,19 @@ int main(int argc,char **argv){
   if(risky)jump();
   if(trace)collectTraced();else collectBoth();
   if(corrects)correct();
-  learnBoth();long before=m.tetrises;measure();
+  learnBoth();if(averages)average(r);long before=m.tetrises;measure();
   if(aim){double keep=exp2(-1./Recent);lately.pieces=lately.pieces*keep+Clean;lately.tetrises=lately.tetrises*keep+m.tetrises-before;}
   if(r%100)continue;
   if(adapt)adjust();
   fprintf(log,"%ld,%.1f,%.2f,%.3f,%.3f,%.0f,%.0f,%.3f,%.5f,%.0f,%ld,%ld,%ld\n",r,now()-start,heightSum/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),
    price/1200,worth()/1200,calibration(),m.points/1200/m.pieces,m.pieces/m.risk,m.total,m.died,m.tetrises);fflush(log);
   deaths=0;heightSum=reward=pointsError=riskError=0;p.logged=ftell(log);p.seconds=now()-start;
-  if(every&&r%every==0){sprintf(name,"model-%u-%ld-%.0f.bin",seed,r,price);save(name);}
+  if(every&&r%every==0){sprintf(name,"model-%u-%ld-%.0f.bin",seed,r,price);save(name);if(averages)saveAverages(seed,r);}
   if(now()-saved>SAVE_EVERY){keep(resume,p);saved=now();}
  }
  if(bankStreams)printf("bank starts %ld, deaths %ld, shelves %d %d %d %d\n",bankStarts,bankDeaths,bank.filled[0],bank.filled[1],bank.filled[2],bank.filled[3]);
  if(risky)printf("%ld jumps\n",store.jumps);
  if(corrects)for(int k=0;k<Regions;k++)printf("region %d: clean %.3g, training %.3g, weight %.3g\n",k,regions.clean[k],regions.train[k],regions.weight[k]);
- fclose(log);sprintf(name,"final-%u-%.0f.bin",seed,price);save(name);
+ fclose(log);if(averages)saveAverages(seed,p.update);sprintf(name,"final-%u-%.0f.bin",seed,price);save(name);
 }
 #endif

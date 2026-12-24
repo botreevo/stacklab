@@ -2820,3 +2820,5 @@ Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life 
 - **Three ahead and more replies** (best 6 replies) aren't in it. They cost about 4 and 20 times as much to replay. If the deepest two-ahead settings are still climbing, one of them is tried next, with its cost stated first.
 
 **Then direct play** of the quickest setting whose pooled estimate reaches 25M, if the coordinator agrees. It can't say much: at 25M Tetrises a life a death comes every 625M pieces. Four hours on four cores is about 460M pieces at 125 µs, so probably no death or one. It could catch a badly wrong estimate, not confirm a good one.
+
+**Changed at 06:20 UTC, agreed with the coordinator, with only the -10 setting finished:** no direct run. More replay seeds (53, then 54) for the best settings instead, on fresh pieces, so their pooled figure isn't the one they were picked on. If a better network arrives, by more than its owner's error, it goes before seed 52 at the best two or three settings.

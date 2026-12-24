@@ -329,7 +329,7 @@ These games were used for nothing else. The players had the same deals, starting
 
 ### Perfect tens: how much is left to teach
 
-**Perfect choices would make roughly twice as many tens, so there's plenty left to teach.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
+**Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
 
 | Pieces to come | What happens / what search says | Perfect choices add, % of all tens, by the size of the errors |
 |---|---:|---:|
@@ -351,6 +351,24 @@ These games were used for nothing else. The players had the same deals, starting
 - **This is a ceiling.** At 340 pieces, teaching from playouts got about a quarter of what perfect choices would have.
 
 [By pieces to come](results/ten-headroom.csv), [the check](results/ten-headroom-check.csv). Code: [`src/tenheadroom.c`](src/tenheadroom.c), [`tools/ten_headroom.py`](tools/ten_headroom.py). Boards from 10,000 games, seeds 11,510,000 on, 3.5 million playouts.
+
+### Perfect tens: teaching it from playouts gained nothing
+
+**The fitted networks make fewer tens than today's, by 4.8 and 5.3 ± 2.6%, though their values are much nearer the playouts.** 60,000 boards from 40,000 games, about 206,000 landings, were played on, and four fits learned from them through the search. The two best on 3,000 boards they'd never seen played 100,000 development games each on the same deals as today's network, with the .1 ms search. [The final test](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) was not run: a network that's behind shouldn't use its 400,000 deals.
+
+| Network | Chance of ten | Tens played | Against today's |
+|---|---:|---:|---:|
+| Today's | 0.0644% | 70 | |
+| Best fit | 0.0613% | 67 | -4.8 ± 2.6% |
+| Second | 0.0609% | 65 | -5.3 ± 2.6% |
+
+- **Why it looked good:** the fits were picked by how much of the gaps between landings they miss, squared. That fell from .046 to .018. But today's chances are all too low, by 1.7 times on average, and multiplying them by 1.5 takes the misses to .024 without changing a move. **About four fifths of the improvement was scale.**
+- **What it did to play:** with search, the best fit lands elsewhere on 4.3% of the checking boards. By the playouts those changes are worth -0.8 ± 2.0% of the board's chance, so nothing. Only 0.1% go to landings that had no label, so that isn't the reason.
+- **The estimate of what's left to teach allowed for scale,** so this doesn't show it was wrong. It does show that a tenth of its playouts a landing and 20 times the boards don't teach it. Its other estimate, 4 ± 11%, fits what happened better.
+- **For another try:** correct the scale first, and pick by what the changed moves are worth and not by the misses.
+- **A fault on the way:** the first four fits were spoiled by a few boards where ten was already lost, and were [run again](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers).
+
+[Development games](results/tens-fit-development.csv), [every fit](results/tens-fits.csv). Picked from 20 networks. Code: [`fitted/tenfit.c`](fitted/tenfit.c), [`src/tenspick.c`](src/tenspick.c), [`tools/tens_picks.py`](tools/tens_picks.py), [`tools/tens_test.sh`](tools/tens_test.sh).
 
 ## Playing to win, 130 lines
 

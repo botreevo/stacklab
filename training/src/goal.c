@@ -354,6 +354,30 @@ static void differ(int rule,const char *starts,int first,int count){
   }
  }
 }
+/* Playing to win throughout (W), and the same but with the rival's own player whenever ahead in Tetrises made (H): the same pieces and rival.
+   The two are one game until W is first ahead. */
+static void ahead(int rule,const char *starts,int first,int count){
+ static Side them[Longest+1];static int piece[Longest+1];assert(searching&&wide<0&&rule>=0);double took[2]={0};long made[2]={0};
+ FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));
+ printf("start,win,luck,tetrises,topped,pieces,h_win,h_luck,h_tetrises,h_topped,h_pieces,h_plain,rival_tetrises,rival_topped\n");
+ for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++){
+  Pieces rng={r[0].game};Side x=them[0]=(Side){boardOf(r[0].rows),r[0].lines,r[0].points/Unit,0},h=x;int ends=0,from=0,plain=0;double luck=0,hluck=0;
+  for(int t=1;t<=Longest;t++)piece[t]=nextPiece(&rng);
+  while(!done(them+ends)){assert(ends<Longest);them[ends+1]=them[ends];moveRival(them+ends+1,piece[ends+1],ends+1);ends++;}
+  int split=0,t=0,u;
+  while(!done(&x)||t<ends){
+   if(!split&&!done(&x)&&x.count>THEM(t)->count){split=1;h=x;hluck=luck;from=t;}
+   t++;luck+=luckOf(&x,THEM(t-1),piece[t],t);if(!done(&x)){double t0=now();moveSide(&x,piece[t],t,rule,THEM(t-1));took[0]+=now()-t0;made[0]++;}
+  }
+  int pieces=t;u=t;if(!split){h=x;hluck=luck;}
+  else for(u=from;!done(&h)||u<ends;){
+   u++;hluck+=luckOf(&h,THEM(u-1),piece[u],u);if(done(&h))continue;double t0=now();
+   if(h.count>THEM(u-1)->count){moveRival(&h,piece[u],u);plain++;}else moveSide(&h,piece[u],u,rule,THEM(u-1));took[1]+=now()-t0;made[1]++;
+  }
+  printf("%d,%.1f,%.4f,%d,%d,%d,%.1f,%.4f,%d,%d,%d,%d,%d,%d\n",first+i,result(&x,them+ends),luck,x.count,x.b.finished,pieces,result(&h,them+ends),hluck,h.count,h.b.finished,u,plain,them[ends].count,them[ends].b.finished);
+ }
+ fprintf(stderr,"ms a move %.3f, with plain when ahead %.3f\n",1e3*took[0]/made[0],1e3*took[1]/made[1]);
+}
 static void solo(const char *starts,int first,int count){ // the first board of each start. With the same pieces, two such players make a match
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,tetrises,last,lines,topped,pieces\n");
  for(int i=0;i<count&&fread(r,sizeof *r,2,f)==2;i++){
@@ -397,6 +421,7 @@ int main(int argc,char **argv){
  if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"split")){assert(argc==9);openTotal(argv[5]);split(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"differ")){assert(argc==9);openTotal(argv[5]);differ(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
+ if(!strcmp(argv[1],"ahead")){assert(argc==9);openTotal(argv[5]);ahead(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"compare")){assert(trained>=0);openTotal(argv[5]);compare(argv[6],atoi(argv[7]));return 0;}
  assert(!strcmp(argv[1],"reach"));printf("game,need,tetrises,topped\n");
  for(int i=atoi(argv[5]);i<atoi(argv[5])+atoi(argv[6]);i++)for(int k=7;k<argc;k++){ // plays on after the need is met or lost

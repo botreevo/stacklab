@@ -330,3 +330,7 @@ $(BUILD)/targets: src/targets.c FORCE | $(BUILD)
 # How lucky was each recorded race: src/luck.c. Build it in the judge's shape, with CFLAGS=-DRACE_H=n for races of n pieces.
 $(BUILD)/luck: src/luck.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
+# Room left in playing to win: needs make goal's searchers.
+.PHONY: winroom
+winroom: $(BUILD)/goal
+	$(CC) $(GOAL) -DTETRIS_ONLY=1 src/winroom.c $(BUILD)/searcher-*.o -lm -o $(BUILD)/winroom

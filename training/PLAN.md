@@ -1687,6 +1687,22 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## How much more is there in playing to win? (fixed 24 December, 01:05 UTC, before any of its test games)
+
+[Playing to win](RESULTS.md#where-playing-to-win-gets-its-edge) takes 52.5 ± 0.4% of games from the best 340 player. How many points of win share does it still give away by judging landings wrongly, and where? The best 340 player's own gain came from playouts, so if there's room the same step is tried here. Requested by the coordinator. Turbo6.
+
+- **Positions:** 360 new deals from empty boards, 130 lines, games 4060000000 on, the player as before against the best 340 player. A tenth of its moves are picked by a hash of the deal and piece, about 12,000.
+- **Candidates** ([`src/winroom.c`](src/winroom.c)): the landing it chose and up to three others within 1 point of win chance of it, one piece ahead.
+- **Choosing:** each is played on for 10 pieces up to 128 times, the same pieces for all, both sides without search. A landing is worth the chance of winning after that, less the luck on the way. The gap one piece ahead counts as 32 playouts.
+- **Scoring the choice:** 128 new playouts of the choice and of its own landing, so the pick isn't flattered. Worth is taken after 10 pieces and again after 30, where the network has less say. The mean gain at a move times the moves in a game is the *room*, in points of win share a game.
+- **Not whole games played to the end and wins counted,** as first asked: one win or loss is about 40 times as noisy as this, and most gaps are a few tenths of a point.
+- **A check on the measure:** the Tetris player's own landing is scored in the same positions. Its shortfall over a game should come near the 2.5 points already measured in whole games.
+- **Rule:** there's worthwhile room if it's at least 1.5 points and over two standard errors, after 10 pieces and also after 30. Then the correction is fitted on such playouts, with its own plan fixed first and Turbo2's network that takes the lines left looked at before it. Otherwise the answer is that 52.5% is near what this search and size can give.
+- **Beside it, deciding nothing:** the room behind, level and ahead, and by lines left.
+- **Limits:** a gain at each move is added up as if the rest of the game were played as now. It's room for *this* chooser: perfect choices would find more, and a network will hold only a part. The players that play on don't search.
+- **Development:** 64 deals of 4049000000 on, 48 with other settings. They showed roughly +5 ± 2 and +9 ± 4, and set the margin, the playouts and the 32. **Expected:** +3 to +6, more of it behind and level.
+- **Time:** about 1 h 35 min on four cores, so results about 02:55 UTC.
+
 ## Where does playing to win get its edge? (fixed 23 December, 21:00 UTC, before any of its test games)
 
 **Done, 24 December, 00:24 UTC: [+2.5 ± 0.4, about half of it from behind and half from level](RESULTS.md#where-playing-to-win-gets-its-edge).** The games took 3 h 23 min.

@@ -2148,6 +2148,13 @@ Letting the learning rate fall over the last quarter of 19,500 updates makes [1.
 - **If it passes,** a second training seed at 19,500 before any long run is changed.
 - **I expect** a pass one time in four. The price is still climbing fast between 4,000 and 10,000 updates, and a low rate may not follow it.
 - **Cost:** 8.5 core-hours to train, 6.5 to judge. About 10 in all if it stops early.
+- **Settings, fixed at 21:27 UTC before any life:** both runs matched the stored log up to where their falls began (first differences at 9,800 and 4,100). One core, pruned build, four rounds:
+
+| | Training price at the end | Price for 40%, Tetrises a life | Searches above | Time against the present one |
+|---|---:|---:|---:|---:|
+| Present network, falls from 14,625 | 2,397,911 | 1,910,045 | -14.6 | 40.1 µs |
+| *half*, from 9,750 | 2,143,402 | 1,577,278 | -14.4 | 0.977 ± 0.004 |
+| *all*, from 4,000 | 1,977,841 | 1,840,271 | -14.4 | 0.972 ± 0.006 |
 
 ## Can a slow average replace the falling learning rate in the 40% recipe? (fixed 24 December, 14:25 UTC, before any of its training; approved by the coordinator 14:12)
 

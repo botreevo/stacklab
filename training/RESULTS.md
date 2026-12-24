@@ -7635,3 +7635,51 @@ What may matter to later research:
 
 Networks: [1](models/lines-left/lines-left-1-24000-avg3000.bin) and [2](models/lines-left/lines-left-2-24000-avg3000.bin), for programs built with `LINESLEFT=1` and `CAP=130`. [Every game](results/lines-left/games.csv.gz), [how it's read](tools/lines_read.py), [plan](PLAN.md#what-does-the-app-lose-by-counting-pieces-in-a-game-that-counts-lines-fixed-24-december-0039-utc-before-any-training-or-scored-race).
 
+
+### If only Tetrises count: the record network can do every job, and kind luck breaks Endless
+
+Asked for Andrew, 24 December: the app without NES scoring, with an Endless mode (as many Tetrises as possible before dying). Quick checks, not planned tests, by the app's rules and with its search (best 3 landings, one piece ahead) unless said.
+
+**`app/record-value.weights`, the network of the 340-piece record player, can replace `nes-value` as it is:** the same shape, size and inputs. Its output is in thousands of points at 1,200 a Tetris, so divide by 1.2 for Tetrises. Tell it 340 pieces are left to choose moves in matches and in Endless, and 100 for the race score and luck.
+
+| | Record network | `nes-value` |
+|---|---:|---:|
+| Tetrises in the 130-line game, 4,000 games | 23.97 | 23.76 |
+| Tetrises in 1,000 pieces of endless play | 72.5 | 70.7 |
+| Tetrises a life, endless | 1,670 ± 180 | 1,660 ± 270 |
+| The same without search | 690 ± 70 | not measured |
+| Pieces a life | 23,000 | 23,500 |
+
+- **In the 130-line game it tops out far more:** 34% of games against 8.5%. Told a likelier number of pieces left (84 cells over at the end, not 60), 24%.
+- **Its forecast is true.** Said less came, in Tetrises: +0.07 ± 0.05 for the next 50 pieces, −0.12 ± 0.07 for 100, −0.50 ± 0.10 for 200 and −1.18 ± 0.14 for 340 (24.4 came), 498 boards of its own play. It's told the end is near and the games went on, so a little low is right at the long end. After 40 careless pieces it's much the same, and with stacks of 13 to 15 rows it says 1.08 for 100 pieces and 0.88 ± 0.05 came.
+- **By itself it goes below zero near death** (to −2,200 points at 100 pieces), so it needs [the same curve](app/README.md#keep-it-above-zero). An empty board is then worth 6.204 Tetrises at 100 pieces.
+- **Not checked:** under 25 pieces left. It knows nothing above 340.
+
+**Luck needs no new scale.** On the same boards, the seven pieces' worths by the two networks agree (correlation .98 for a strong player, .95 for a weak one), and spread as widely at 1,200 points a Tetris: 1.09 and 0.97 times. So today's pulls stay, and in Tetrises the 3,700 becomes 3.08. Games of 340 pieces, 200 a level, luck of a typical game:
+
+| Level | −2 | −1 | 1 | 2 |
+|---|---:|---:|---:|---:|
+| Strong player, record network deals | −2.29 | −0.94 | 0.85 | 1.84 |
+| `nes-value` deals | −2.16 | −0.67 | 0.74 | 1.79 |
+| Weak player, record network deals | −1.56 | −0.72 | 1.17 | 2.21 |
+| `nes-value` deals | −1.62 | −0.93 | 1.08 | 1.92 |
+
+**In Endless, luck multiplies a life.** Tetrises a life, with pieces a life in brackets. Middling is the record network without search; weak is that with 1 move in 20 a slip.
+
+| Level | Strong | Middling | Weak |
+|---:|---:|---:|---:|
+| −4 | 2.4 (110) | | 0.6 (65) |
+| −3 | 5.9 (180) | | 1.1 (81) |
+| −2 | 23 (470) | | 2.0 (110) |
+| −1 | 151 (2,400) | 79 (1,400) | 4.4 (170) |
+| 0 | 1,670 (23,000) | 690 (10,000) | 8.4 (260) |
+| +½ | about 10,000, 3 deaths | about 4,100, 7 deaths | |
+| +1 | about 55,000, 1 death | about 10,000, 3 deaths | 18 (450) |
+| +2 | no death in 700,000 pieces | no death in 400,000 | 40 (810) |
+| +3 | not run | | 82 (1,400) |
+| +4 | not run | | 137 (2,100) |
+
+- **At +1 a strong player is all but immortal,** and at even odds a life is already 23,000 pieces: over six hours at a piece a second. Unkind luck makes Endless a game for strong players; kind luck only suits weak ones.
+- **The dials live much longer but give up Tetrises.** At a 60% Tetris rate and without search, the 51,898-weight dial makes [15,400 Tetrises a life](#the-dials-trained-longer) and the 115,670-weight one 60,000, against 690 here at 68%. At 1,000 pieces, both with better search, the small dial is about 1 Tetris behind the previous record network and about 1.4 behind the record.
+
+[Lives](results/tetris-luck/lives.csv), [games](results/tetris-luck/games.csv.gz), forecasts on [its own play](results/tetris-luck/forecast-A.csv.gz), after [40 careless pieces](results/tetris-luck/forecast-B.csv.gz) and [near death](results/tetris-luck/forecast-C.csv.gz). [`src/tetrisluck.c`](src/tetrisluck.c). People weren't tested.

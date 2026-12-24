@@ -1975,11 +1975,27 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### More boards searched for the one-stage 40% player
 
+**Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Replay estimates; direct play is running.
+
+| Best 3, one ahead, above | Moves searched | Seed 47 | Seed 48 | Both seeds | Times the usual | µs a move | Tetris rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| -10 (usual) | about 0.01% | 6.39M | 6.48M | 6.43M (5.31–7.79M) | 1 | 38.8 | 40.1% |
+| -13 | 0.5% | 10.20M | 9.57M | 9.88M (8.11–12.02M) | 1.54 (1.2–2.0) | 44.9 | 40.0% |
+| -14 | 1.8% | 10.02M | 10.88M | 10.45M (8.51–12.81M) | 1.62 (1.2–2.2) | 52.0 | 40.3% |
+| **-14.6** | **3.4%** | **13.84M** | **11.14M** | **12.23M (10.11–14.80M)** | **1.90 (1.4–2.5)** | **66.4** | **40.4%** |
+| -15 | 8.4% | 10.72M | 14.55M | 12.30M (10.21–14.82M) | 1.91 (1.5–2.5) | 101.1 | 40.4% |
+
+[Data](results/tetris-steady40-search.csv); -10 on seed 48 is the row in [Turbo14's](results/tetris-larger-steady40.csv), and on seed 47 this repeats it exactly. Times are 2M pieces on one core with the others idle, built with `SWIFT=1`; without it, 54–57 µs at -10 and 71–74 at -14 ([data](results/tetris-steady40-search-times.csv)). Rates are from the same 2M pieces.
+
+- **Levelling off is only shown at the end:** the steps are 1.54, 1.06, 1.17 and 1.01 times. By the rule below, only the last counts as level. Each step is good to about ±30%, so the shape between -13 and -14.6 isn't settled.
+- **Direct play goes to -14.6** by the rule below: -15 has the most, and -14.6 makes 0.995 times as many in 34% less time. It was close: -14 made 0.8495 times as many, just under the 0.85 that would have picked it.
+
 Plan, set on 23 December before any of its lives were estimated with more search. The player is `models/tetris-s24-36-24-96-steady40-54.bin`, 6.20M at 39.9% with the usual search ([above](#one-stage-from-random-weights-held-at-a-40-tetris-rate)).
 
 - **Life against time a move:** best 3, one ahead, above log risk -10 (usual), -13, -14, -14.6 and -15. They search about 0.01%, 0.5%, 1.8%, 3.4% and 8.4% of moves. Replay estimates on seeds 47 and 48, with the Tetris rate beside each. Built with `SWIFT=1`, timed on an idle machine, with the ordinary build's time for two of them.
 - **Do lives level off?** Said only if the step from one threshold to the next is under 1.15 times on the two seeds together, for that step and every later one. The errors are about ±20% a setting, so a small step can't be told from none.
 - **Direct play** goes to the setting with the most Tetrises a life on both seeds together, unless one that is at least 20% faster makes at least 0.85 times as many: then to the fastest such one. 500M pieces, or as many as fit in four hours if fewer, on streams from 10001 that nothing here has used. It is reported however it comes out.
+- **Length raised to a billion pieces** (streams 10001–10200 of 5M) at 00:10 UTC on 24 December, two minutes into the run and before any stream had ended. At about 12M Tetrises a life, 500M pieces should see only one or two deaths, and a billion about three. If the cores are needed sooner it stops at what is done, and says so.
 
 #### A dial at 287,170 weights
 
@@ -2726,6 +2742,25 @@ The best player's network, C, made new labels from its own races, with equal com
 - **The disagreement labels themselves are sound.** 2,674 of their pairs played again by the test's own code, with other pieces, agree: −7.7 points against −7.9 on average, and a correlation of 0.35, where the noise allows about 0.39.
 
 [Every race](results/again-changes.csv.gz) · made by [`again_labels.sh`](tools/again_labels.sh), [`disagree_labels.sh`](tools/disagree_labels.sh), [`again_fit.sh`](tools/again_fit.sh) and [`again_test.sh`](tools/again_test.sh), read once by [`again_read.py`](tools/again_read.py)
+
+### A larger network with the same labels: no gain
+
+**Giving the best player's network about twice the weights doesn't let it learn more from the playouts we have.** Neither larger shape passes its [rule](PLAN.md#does-a-larger-network-hold-more-of-the-same-labels-fixed-23-december-1734-utc-before-any-fit-but-a-20-step-trial-of-the-scripts), and neither does better than the control, which has the old size and had the same teaching. Nothing goes to a race.
+
+Each fit starts from the best player's network, C, or a copy of it widened without changing its play, and is taught from the same 974,060 positions, two seeds a shape. Then the test of the last section: wherever a fit's choice differs from C's in the fit's own 1,500 races (seed 46002), both landings are played on by C, luck out.
+
+| Row / column / hidden | Weights | Time a move | Moves changed, a race | Gain over C after 10 pieces | **After 30 pieces** | Seeds 1 and 2, after 30 | Needed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 24/16/64, the control | 51,898 | 1 | 4.4 | +0.007 ± 0.003 | **+0.011 ± 0.005** | +0.005, +0.016 | 0.02 |
+| 48/32/64 | 98,274 | 1.10 ± 0.08 | 4.9 | +0.004 ± 0.004 | **+0.005 ± 0.005** | +0.000, +0.009 | 0.02 |
+| 36/24/96 | 109,230 | 1.33 ± 0.09 | 4.8 | +0.003 ± 0.003 | **+0.001 ± 0.005** | −0.003, +0.006 | 0.04 |
+
+- **The larger ones aren't ahead even before their extra time is charged.** Against the control, 48/32/64 is at −0.006 ± 0.005 and 36/24/96 at −0.010 ± 0.004. The second is 2.5 errors, but it's one of several comparisons, the test was for gains, and the held-out errors are level. So it shows the larger network isn't better, not that it's worse.
+- **The control's own gain is small if it's there at all.** It's 2.2 standard errors from nothing, short of the 2.5 asked for, and half the size asked for. Old and new labels together did avoid the small losses of [the last section](#repeating-the-step-from-the-best-player-no-gain), but on other races, so that isn't a direct comparison.
+- **On held-out positions the three are alike** (15,367 with a rival, no fit trained on them). Error falls below C's by about 1.6% for the control and 48/32/64, and 1.8% for 36/24/96. The differences between shapes are at most 0.2 ± 0.2 points. So the extra weights didn't hold more of what the playouts say. This look decided nothing.
+- **What this doesn't show.** The new weights had only this one fit to learn in, 26,560 steps at one learning rate, from a start that ignores them. All three got the same labels, steps and learning rate. A larger network trained from the beginning is another question. C also plays on and values the end, so the test leans towards C.
+
+[Every race](results/wide-changes.csv.gz) · [held-out figures](results/wide-held-out.txt) · made by [`widen.py`](tools/widen.py), [`wide.sh`](tools/wide.sh) and [`hidden.sh`](tools/hidden.sh), read once by [`again_read.py`](tools/again_read.py) and [`playfits.py`](tools/playfits.py)
 
 ### Playing close calls out while it plays
 

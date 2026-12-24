@@ -537,6 +537,42 @@ Every race: [with search](results/tetris-full/rows-longer-races.csv.gz), and `ro
 - **The deeper search is worth 0.096 ± 0.004** to these networks, against their races at .00048 above. It takes longer and uses a different pruner and table, so it isn't all depth.
 - [Every race with its luck](results/tetris-full/rows-gap-races.csv.gz); the best player's are [stored](results/playouts/races-leaffit-then-playouts.csv.gz).
 
+#### The simplest recipe, with its own games played out
+
+**Rows only, trained in one stage and then fitted to its own games played out, gains 0.065 ± 0.013 Tetrises a race with search, but doesn't reach the record.** At the same number of boards a move it's 0.17 ± 0.02 behind the [record network](RESULTS.md#a-second-record-in-tetrises), where [the rule fixed beforehand](PLAN.md#the-simplest-recipe-end-to-end-rows-only-then-its-own-games-played-out-fixed-23-december-2101-utc-before-any-of-its-labels) asked for 0.05 or better. It costs about 10 core-hours a network from random weights, and no label comes from another network.
+
+The starts are two of [Turbo7's rows-only networks](#where-rows-only-tops-out) at 105,600 updates, the first two on its list. The step is [the one above](#the-records-last-step-without-a-teacher), unchanged, on about 107,000 of each network's own positions. 340 pieces, blocks 0–15, 4,096 paired races a network, the record's search with its pruner and table, luck taken out. ± is race luck throughout.
+
+| At equal time | Start | After the step | Gain | Less Tetris-only 1 | Less the record network |
+|---|---:|---:|---:|---:|---:|
+| 2469936583 | 24.18 | 24.26 | +0.081 ± 0.018 | −0.025 ± 0.019 | −0.115 ± 0.020 |
+| 2501002904 | 24.12 | 24.17 | +0.049 ± 0.017 | −0.115 ± 0.019 | −0.206 ± 0.019 |
+| **mean of the two** | **24.15 (71.0%)** | **24.21 (71.2%)** | **+0.065 ± 0.013** | **−0.070 ± 0.017** | **−0.160 ± 0.017** |
+| 95% range | | | +0.04 to +0.09 | −0.10 to −0.04 | −0.19 to −0.13 |
+
+| At equal boards | After the step | Less Tetris-only 1 | Less the record network |
+|---|---:|---:|---:|
+| 2469936583 | 24.26 | −0.024 ± 0.020 | −0.114 ± 0.020 |
+| 2501002904 | 24.14 | −0.142 ± 0.019 | −0.232 ± 0.019 |
+| **mean of the two** | **24.20 (71.2%)** | **−0.083 ± 0.017** | **−0.173 ± 0.017** |
+| 95% range | | −0.12 to −0.05 | −0.21 to −0.14 |
+
+On the same races Tetris-only 1 makes 24.28 (71.4% of the 34 possible) and the record network 24.37 (71.7%).
+
+- **Two networks say little about others.** The ranges are for these two, and they differ by about 0.1 in how far behind they are.
+- **The step closes about 30% of the gap.** The two starts are 0.225 ± 0.016 behind the record network on these races.
+- **About as far behind as [the fuller recipe](#the-records-last-step-without-a-teacher) after the same step,** which was 0.163 ± 0.017 behind for about 12 core-hours. That was on other races, with another search and one different seed, so it isn't a direct comparison.
+- **Looking at more boards hardly matters here.** The equal-time races look at 35 to 50% more boards a move than the equal-boards ones, and make 0.012 ± 0.007 more Tetrises.
+- **The boards match this time.** Each network looked at as many as its start in the gain's races, to 0.4%. At equal boards the two looked at 964 and 969 a move and the record network at 966, over blocks 0–3.
+- **"Equal time" rests on the starts' price,** [timed](#the-gap-to-the-best-player) at 0.99 ± 0.02 of the record network's time a move. The fitted networks have the same shape and number of boards, and weren't timed again.
+- **Plain differences,** luck left in, at equal time: +0.106 ± 0.039 over the starts, −0.03 ± 0.05 against Tetris-only 1, −0.15 ± 0.05 against the record network.
+- **Other scores** at equal time (after the step, starts, Tetris-only 1, record network): Tetris rate 76.0%, 75.5%, 75.9%, 76.5%. Topped out 14.3%, 14.5%, 13.8%, 17.4%. NES score, % of max: 74.9, 74.6, 75.0, 75.2.
+- **Development races.** The record network was chosen partly on blocks 0–15, which flatters it slightly.
+- **What isn't the networks' own:** the pruners and tables, for the labels and for the races. They only decide which landings are looked at.
+- **Cost:** about 7 core-hours of training, 2.7 of playouts and a quarter of an hour for the fit.
+
+Networks: `models/playouts/rows-SEED-105600-playouts.bin`. [Every race with its luck](results/tetris-full/rows-playouts-races.csv.gz), at both prices, with the starts and the two stored players.
+
 ### The starting scale and the staggered clocks: the rule, written before the runs
 
 **Result, 23 December: only the starting scale goes.** Each part can go alone, but without both the result is unresolved: −0.20 ± 0.21 Tetrises a race over eight seeds. One seed built its well in the middle of the board and lost 1.63. So by the rule the output's weights now start like every other layer's, and the staggered clocks stay.

@@ -446,6 +446,18 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 
 **Step 2, only if step 1 says go: 24 / 48 / 160, two seeds to 52,800 updates,** 31 core-hours, about 16 hours by the clock. Four seeds would take 62 core-hours in the same 16 hours on four cores.
 
+## Can the four rows-only networks teach each other? Step 1, their average with search (fixed 24 December, 00:10 UTC, before any race)
+
+If the four play clearly better together than alone, their average could teach one network of the same size, with no outside teacher. Step 1 asks only whether there's anything to teach. Requested by the coordinator.
+
+- **What's known:** [teaching from networks of our own strength is closed](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength), at 0.016 ± 0.013 over training for longer. Those teachers had themselves been taught by the 5x networks. With search, [four such networks averaged](RESULTS.md#the-same-teachers-with-search) beat the mean of the four by 0.13 ± 0.02, though two were trained for another goal, and the Tetris-only pair averaged beat its better member by 0.02 ± 0.03. New here: four seeds of one simple recipe, all from random weights, all with a right well.
+- **Player:** the plain average of the values of the four at 105,600 updates, `models/rows-SEED-105600-avg1000.bin`. Built with `-DCACHES=4` on the `SWIFT=1` build. Four copies of one network play exactly as that network does, and the order of the four doesn't matter.
+- **Against:** the mean of the four alone, from [their stored races](RECIPE.md#the-gap-to-the-best-player). The faster build repeats 32 of them exactly.
+- **Equal boards a move, not equal time:** the same price, .000058, with Tetris-only 1's pruner and table. On block 60 the average looks at 0.97 times as many boards a move, and takes 2.3 times as long.
+- **Races:** 340 pieces, blocks 0–7, 2,048, once, luck out with taught seed 1 as the judge. The error is race luck, paired by race against the mean of the four. It's one set of four, so the luck of the set isn't in it.
+- **Go on to teaching only if** the average leads by at least 0.10 and more than twice its error. Teaching then needs its own plan, and is charged for all four seeds, 21 to 29 core-hours before any label.
+- **Expected:** +0.05 to +0.08.
+
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
 
 The four-network teacher missed the [rule set for it](#is-the-four-network-teacher-better-with-search-fixed-23-december-0300-utc-before-any-race) with search. But the 5x teachers were also level under search, and their students set the record. So this tries it, against simply training for longer.
@@ -1089,6 +1101,8 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 | 2469936583 | 1,440 | .0000734 (1,515 at .000064, 1,283 at .0001) | .000197 (995 at .00019) |
 | 2501002904 | 1,317 | .000072 (1,375 at .000064, 1,167 at .0001) | .000158 (1,001 at .00015) |
 
+**Done, 24 December, 00:15 UTC: the step works, and it doesn't reach the record.** The gain is +0.065 ± 0.013, about five errors above 0. The gap to the record network is −0.173 ± 0.017 at equal boards, where the rule asked for −0.05, and −0.160 ± 0.017 at equal time. The gain and the equal-time gap are inside what was expected ([results](RECIPE.md#the-simplest-recipe-with-its-own-games-played-out)).
+
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
@@ -1124,7 +1138,7 @@ The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1
 
 ## What could get past +0.09? (written 23 December, 11:42 UTC: ideas only, nothing here is approved or running)
 
-**Tried since:** ideas 1 and 3 in a first look, [no gain](RESULTS.md#repeating-the-step-from-the-best-player-no-gain). Idea 2, [no better](RESULTS.md#teaching-the-choice-not-the-gap-no-better).
+**Tried since:** ideas 1 and 3 in a first look, [no gain](RESULTS.md#repeating-the-step-from-the-best-player-no-gain). Idea 2, [no better](RESULTS.md#teaching-the-choice-not-the-gap-no-better). Also about twice the weights with the labels we have, [no gain](RESULTS.md#a-larger-network-with-the-same-labels-no-gain).
 
 Nine networks taught by playouts, by the search's opinion or by both have been raced with search. Those with playouts lead Tetris-only 1 by 0.07 to 0.09 Tetrises, whatever error they left. Perfect choices over the next 30 pieces would be worth about 0.5. The gains below are guesses.
 
@@ -1189,6 +1203,8 @@ Idea 2 [above](#what-could-get-past-009-written-23-december-1142-utc-ideas-only-
 
 ## Does a larger network hold more of the same labels? (fixed 23 December, 17:34 UTC, before any fit but a 20-step trial of the scripts)
 
+**Done, 24 December: neither larger shape passes, nor the control.** [Results](RESULTS.md#a-larger-network-with-the-same-labels-no-gain). More weights don't unlock these labels in this kind of fit, in either direction tried.
+
 [Repeating the step from the best player gained nothing](RESULTS.md#repeating-the-step-from-the-best-player-no-gain). Is that because its 51,898 weights are full? The coordinator asked for a wider copy, taught from labels we already have.
 
 - **The wider network:** the best player's network, C (`models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`), widened by [`tools/widen.py`](tools/widen.py) from 24/16/64 (row features, column features, hidden units) to **48/32/64, 98,274 weights**. The new units change nothing at first: on 41 races it made every choice as C does.
@@ -1220,6 +1236,23 @@ The test above widens the features and keeps 64 hidden units. Hidden units may b
 - **Weak points:** those above, and two shapes are two chances to pass. The 2.5 standard errors, in place of 2, stand for both.
 - **Expected:** +0.01, and no race.
 - **Script:** [`tools/hidden.sh`](tools/hidden.sh). The kind is called `hidden`.
+
+## Does the playout step help a small network? (fixed 24 December, 00:12 UTC, before any fit but a 400-step timing trial)
+
+The playouts made the large network better once and then no more. The best 13,342-weight player, [`xs2-tetris-4-20000.bin`](results/size/xs2-tetris-4-20000.bin), is [the better one from 20 to 60 µs a move](RESULTS.md#the-best-small-copy-with-search-against-the-record-network) and has never had it. It misjudges more, so it may have more to gain, or no room for it. Asked for by the coordinator.
+
+- **How far off it is.** At 40 µs it looks one piece ahead, on about four moves in five, and almost never two. So what it sees one piece ahead is what counts. On the 15,367 held-out positions with a rival (64 playouts a landing) its error variance there is 1,228 points squared. The best player's network, C, has 1,082 one ahead and 715 two ahead.
+- **Labels:** the 974,060 positions of [the larger-network test](#does-a-larger-network-hold-more-of-the-same-labels-fixed-23-december-1734-utc-before-any-fit-but-a-20-step-trial-of-the-scripts). Search values and leaves are remade by the small network with its own pruner and table.
+- **Two ways to teach:** through one piece of search, 7 boards a landing, as it plays, or through two, 49 boards, as before. `DEEPER` in [`leaves.c`](src/leaves.c) and [`revalue.c`](src/revalue.c), `LEAVES` in [`searchfit.c`](fitted/searchfit.c).
+- **Only the gaps are taught, not the level** (`FREE=0`, where the earlier fits had 1). The playouts are by a stronger player, so the small network's values lie about 360 points below them, ten times a usual gap. Otherwise as before: `SQUARES=1 HOLD=.01 LEVEL=.1 MARK=10`.
+- **First look, held out, seed 1:** one ahead and two ahead, each at `RATE` 3e-4 and 1e-3, 26,560 steps, and one ahead also at 106,240 steps. Six fits, no others. The one whose error one piece ahead falls most is used. **If its fall is less than two errors above nothing, it stops here.**
+- **Then, new seeds 2 and 3 of that setting,** and as **control** the same two seeds of the same fit without the playouts: each landing's target is C's own two-ahead value. That shows whether any gain comes from the playouts or from hearing a stronger network.
+- **Race with search at about 40 µs:** 8,192 races a player on blocks 0–31, once, the same pieces for all, luck out by taught seed 1. The start and the four fits at price .25, and C at price 1 with Tetris-only 1's pruner and table. Those two settings took [the same time](#the-best-small-copy-with-search-on-fresh-races-fixed-23-december-0908-utc-before-any-scored-race), 1.004 ± 0.017. The small ones keep the start's pruner and table. Evaluations a move are given beside, and if a fit makes over 5% more than the start its price is set again on block 60 before the race.
+- **Rule: the step helps a small network** if the mean of its two seeds leads the start by at least 0.05 Tetrises and more than 2.5 standard errors. **The playouts get the credit** if that mean also leads the control's by more than two.
+- **If it helps,** a pilot of labels on its own positions comes next, with its own plan. If the control gains and the playouts add nothing, copying the stronger search is the thing to do more of.
+- **Beside it:** each seed, plain differences, the lead over C, Tetris rate, NES score, topping out, average luck.
+- **Weak points:** the positions come from the large networks' races, and the playouts are by the large network, so they say what a landing is worth to a better player than this one. The start was picked as the best of four partly on these races, which flatters it, not the fits. The held-out set picks among six, which flatters its fall a little; the races don't depend on that. If it helps, a claim that it's the best small player still needs fresh races.
+- **Expected:** the error falls by about 10%, and +0.1 Tetrises, for the control about as much.
 
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 

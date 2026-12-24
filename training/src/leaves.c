@@ -1,6 +1,9 @@
 // leaves MODEL < LANDINGS > OUT : the boards a landing's value comes from when the search looks two pieces ahead, for fitted/searchfit.c.
 // LANDINGS are the lines playfit.c reads. For each of the 49 pairs of next pieces: the board after the best replies, as 20 rows, and the
 // pieces left there (0 if the game is over or topped out). The landing's value is their mean value plus points. Build as headroom.c.
+#ifndef DEEPER // 0: one piece ahead, so 7 boards a landing in place of 49; build fitted/searchfit.c with -DLEAVES=7
+#define DEEPER 1
+#endif
 #define main race_main
 #include "race.c"
 #undef main
@@ -26,7 +29,7 @@ int main(int argc,char **argv){
   int seed,race,at,left,c,points;float own;char r[2][64];
   assert(sscanf(line,"%d,%d,%d,%d,%d,%d,%f,%60[0-9a-f],%60[0-9a-f]",&seed,&race,&at,&left,&c,&points,&own,r[0],r[1])==9);
   Board b[2]={0};for(int k=0;k<2;k++)for(int y=0;y<20;y++){char h[4]={r[k][3*y],r[k][3*y+1],r[k][3*y+2]};int w=strtoul(h,0,16);for(int x=0;x<10;x++)if(w>>(9-x)&1)flip(b+k,y,x);}
-  showGame(b,left);Leaf l[49];double d=fabs(points+outer(b[1],left-1,l)-own);if(d>off)off=d;n++;assert(fwrite(l,sizeof l,1,stdout)==1);
+  showGame(b,left);Leaf l[DEEPER?49:7];double d=fabs(points+(DEEPER?outer:inner)(b[1],left-1,l)-own);if(d>off)off=d;n++;assert(fwrite(l,sizeof l,1,stdout)==1);
  }
  fprintf(stderr,"%ld landings, largest difference from the stored value %.2f\n",n,off);
 }

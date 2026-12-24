@@ -30,3 +30,12 @@ Then, again in turns
 new.92 8 1120 us 1633 networks
 price.000085 8 1120 us 1506 networks
 record 8 1119 us 791 networks
+
+The old pruner keeping .95 on every board, today's build, price by timing alone (24 December, 17:42-17:50 UTC). The machine ran about 8% slower than before, then 12%: compare only within a set.
+new.92 8 1212 us 1633 networks
+price.00036 8 1265 us 1749 networks
+price.0004 8 1177 us 1630 networks
+price.00044 8 1120 us 1555 networks
+Then, again in turns
+new.92 8 1255 us 1633 networks
+price.000385 8 1250 us 1660 networks

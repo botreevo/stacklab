@@ -3426,6 +3426,10 @@ Asked by the coordinator: compared players should differ only in the thing compa
 
 **Blocks 700–763 are reserved for this** (700–731 since 09:55 UTC). Nothing has used them, by this file, RESULTS.md and every stored race file with a block column. Please play nothing on them, at any length.
 
+**Read once, 24 December, 17:42 UTC: about two fifths is time, spent this way, and the rest holds in equal time.** *Time's part* is +0.122 ± 0.034 Tetrises a race with luck out (3.6 errors), and *the rest* is +0.193 ± 0.041 (4.7 errors). Both pass ([results](RESULTS.md#in-equal-time-on-todays-build)).
+
+**A stronger opponent (fixed 24 December, 17:51 UTC, before any of its races).** Agreed with the coordinator beforehand if the rest passed: "better in equal time" hangs on the old player having spent its time well. So the old pruner also plays with .95 of its odds kept on every board, in place of .8, at price .000385. That kind of setting was the best use of this much time for one rule on every board in the [first look](RESULTS.md#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see). It takes 1.250 ms a move against the new record's 1.255, timed in turns while the machine ran slower than before. Same 16,384 deals, luck out, read once. **If the new record leads it by three errors, it's better in equal time against the best use of time we know for the old pruner with one rule for every board.** If not, only the lead over the lower price stands.
+
 ## Can early deaths at 1,000 pieces be chosen away? (fixed 24 December, 16:15 UTC, before any of its races but a few to try the program)
 
 In the [new record's](RESULTS.md#1000-pieces-confirmed) races, dying with over 340 pieces left happens in 2.0% and costs about 1.0 Tetris a race, against the average race that survives. All topping out costs 1.6. How much of that could better choices win back, and in how much time a move? It's also the cheap test of whether playing hard choices out, as Turbo3 is building for 340 pieces, would pay at 1,000.

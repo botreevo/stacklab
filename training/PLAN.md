@@ -2762,6 +2762,16 @@ It's 3.5 ± 1.3 ahead of itself at 80% and 2.5 ± 1.0 ahead of the larger dial a
 - **Time, on a quiet core just now:** the candidate takes 1.02 ms a move. The confirmed player took 1.00 ms with the program that confirmed it and takes 0.65 now. So the candidate is a better player for the time the record used to take. It isn't an equal-time win.
 - **At equal time, second question:** the candidate's network at 80%, 0.65 ms, on the same races. It's called better at equal time only if it leads the confirmed player by more than two standard errors with luck out.
 
+## How much of the new 10,000-piece record is the network? (fixed 24 December, 09:16 UTC, before any race)
+
+The [record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) changed two things at once, the network and the share of replies kept. Asked by the coordinator, to use the cores until Turbo9's pruner for the regrown dial is ready.
+
+- **Players:** the larger dial and the regrown dial, both kept to 97%, each with its own pruner and rate table, best 3 landings two ahead, 1 reply.
+- **Races:** 10,000 pieces, 1,024 each on **blocks 600–603, which nothing has used**, the same pieces for both, luck out by high dial 1. They count as used from now on. Blocks 28–31 stay for a deciding race.
+- **Read once, when all are done.** The regrown network's part of the record is its lead here. It counts as shown if it's more than two standard errors. Expected error 0.7; it led by 2.5 ± 1.0 on blocks 26–27, where it was picked. The rest of the 8.8 is put down to wider search, which gained the larger dial 6.3 ± 1.2 in development.
+- **If the pruner's races need the cores,** this pauses unread and carries on after them. About 1 hour 50 minutes on four cores.
+- Nothing is picked from it.
+
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 
 **Done, 07:07 UTC: at equal time it gains 0.024 ± 0.008, which misses both marks,** so the record player's setting stays. With 2.9 times the time it gains 0.063 ± 0.013, no better than spending that time on every board ([results](RESULTS.md#more-thinking-on-boards-with-holes)).

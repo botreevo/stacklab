@@ -7726,7 +7726,7 @@ At −5 the AI still gets 10% I pieces. At −10 it's 9%, with 23% repeats and r
 | WebAssembly with SIMD | 1.25 | 3.9 |
 | WebAssembly without | 3.4 | 10.8 |
 
-All four play the same games. The WebAssembly ran in Node, which has Chrome's engine, not in a page or on a phone. The app's notes give about 160 ms a move for its older network with this search, so the gain needs [`src/spatial.h`](src/spatial.h)'s way of valuing boards by what changed, not only new weights. ([Times](results/tetris-luck/move-times.csv).)
+The 6 and 18 ms above are the same search without the caches (`DELTA=2` here), on another machine. All four play the same games. The WebAssembly ran in Node, which has Chrome's engine, not in a page or on a phone. The app's notes give about 160 ms a move for its older network with this search, so the gain needs [`src/spatial.h`](src/spatial.h)'s way of valuing boards by what changed, not only new weights. ([Times](results/tetris-luck/move-times.csv).)
 
 [Lives](results/tetris-luck/lives.csv), [games](results/tetris-luck/games.csv.gz), forecasts on [its own play](results/tetris-luck/forecast-A.csv.gz), after [40 careless pieces](results/tetris-luck/forecast-B.csv.gz) and [near death](results/tetris-luck/forecast-C.csv.gz). [`src/tetrisluck.c`](src/tetrisluck.c). People weren't tested.
 

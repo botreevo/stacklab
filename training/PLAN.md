@@ -884,6 +884,61 @@ Andrew's direction for the weak player (24 December Sydney), by way of the coord
 
 **What I'd propose:** good units plus an early copy's opinion, with the good units trained knowing how strong the opinion is (their own biases for each strength), so they play as well as they can with it and value boards at that strength. The opinion must decide only which landing is played. If it were part of the value being learned, the good units would learn to cancel it. That isn't written yet. Both parts are learned; that they're added together, and how strongly, is the made-up part. It costs strength at the top: 32 good units make 5.2 to 5.4 against 5.8, so full strength stays with today's network.
 
+**The training is written and tried for two and a half minutes** ([`src/strengths.c`](src/strengths.c), 24 December). No real run until Andrew says yes.
+
+- **The top stays whole.** All 64 units of today's network, and the early copy as a second, separate network ([early90.bin](models/opinions/early90.bin)) that never changes. Twelve weights of the opinion, 0 to 170. A third of the updates are for weight 0.
+- **It's one network with a bias for each weight,** plus the opinion. It learns the chance of each goal when landings are picked with the opinion added.
+- **Checked:** with weight 0 and before training it plays step 1's games exactly (300 of 300), and a run stopped and resumed ends in the same state, bit for bit.
+- **Time:** 0.22 s an update for weight 0 and 0.41 s for the others, as each landing is looked at by two networks. 48,000 updates take about 4.7 hours on one core.
+- **The trial, 450 updates, 500 games each on the same deals, going for 5:**
+
+| Weight | 0 | 24 | 52 | 80 | 130 |
+|---|---:|---:|---:|---:|---:|
+| Before | 5.87 | 4.53 | 2.66 | 1.33 | 0.38 |
+| After | 6.07 | 4.25 | 2.19 | 1.05 | 0.30 |
+| Change | +0.20 ± 0.06 | -0.28 ± 0.08 | -0.47 ± 0.08 | -0.29 ± 0.06 | -0.09 ± 0.04 |
+| Makes 5, before | 96% | 55% | 10% | 0% | 0% |
+| Makes 5, after | 94% | 50% | 3% | 0% | 0% |
+
+The gain at weight 0 is extra Tetrises after the goal. It made the goal no more often.
+
+**The weak settings got weaker, not stronger.** 450 updates are too few to say where it ends. But learning true chances doesn't have to make a weak setting play better: if its chances for different landings draw closer together, the same opinion weighs more. I haven't tested that this is the reason. The slider would still work, since a setting is named by the strength it's measured at, and its chances would be its own. "As well as it can with that handicap" isn't promised by this training.
+
+**Why would the weak settings get weaker, and how would the real run tell?** (on paper, 02:16 UTC 24 December, before any real run)
+
+| Possible reason | What it predicts | Test |
+|---|---|---|
+| **1. The opinion weighs more.** A weak setting's chances differ less between landings, so the same number is a bigger share of the say | Its log odds draw together. Give the untrained network the same share and it's just as weak | Measure the spread (below) before and after. Play the untrained network at the matching weight |
+| **2. The learning rate disturbs a finished network** | Settings lose early and win it back as the rate falls. Training with no opinion loses as much | Snapshots at 0, 1, 5, 20, 50 and 100% of the run. A control of 450 updates with the opinion off, all else the same |
+| **3. True chances aren't the best thing to add an opinion to.** The pick isn't the landing with the best chance, so nothing says that learning the chances better makes the pick better | Still weaker at the same share, at the end of the run, with the rate near nothing | What's left when 1 and 2 are accounted for |
+| **4. Noise** | Another seed moves the other way | A second seed of the trial. The deals aren't the reason: -0.47 is about six standard errors. One training run could be |
+
+Reason 1 was my first guess. The output layer's weights for goal 5 shrank by only 1% in the trial, which says little either way, as the layers before it changed too.
+
+**Reason 1 tested on the trial's network** (24 December): it explains most of the drop. 2,000 new deals, going for 5. Same share: the untrained network with its weight raised until the opinion has the share it has in the trained one ([data](results/strengths-trial-share.csv)).
+
+| Weight | Untrained | Trained | Untrained, same share | Trained less untrained | At the same share |
+|---|---:|---:|---:|---:|---:|
+| 24 | 4.41 | 4.11 | 4.21 | -0.31 ± 0.04 | -0.10 ± 0.04 |
+| 52 | 2.64 | 2.13 | 2.23 | -0.51 ± 0.04 | -0.10 ± 0.04 |
+| 80 | 1.39 | 1.04 | 1.00 | -0.35 ± 0.03 | +0.03 ± 0.03 |
+| 130 | 0.35 | 0.26 | 0.23 | -0.10 ± 0.02 | +0.03 ± 0.02 |
+
+- **Two thirds to four fifths of the drop at the two stronger settings, and all of it at the two weaker ones,** is the opinion's larger share. What's left at the stronger two is small, about 2.5 standard errors each.
+- **But it isn't that weak settings have flatter chances.** The landings drew together by 12% at all four settings alike, and by 12% at weight 0. So it's the shared network that changed. Whether that comes from the early learning rate or from sharing with weak settings, this doesn't say.
+- One training run of 450 updates, so nothing here says how a full run would end.
+
+**The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
+
+**"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.
+- Goals 1, 3 and 5, at the shares where the untrained network makes about 4, 3, 2 and 1 Tetrises: 12 comparisons, fixed before looking.
+- 2,000 games each on the same new deals. It counts if the mean of the 12 paired differences is above zero by more than two standard errors, resampling games. It's worse if it's below by as much, and otherwise there's no difference. Each of the 12 is shown.
+- A second training seed has to agree in sign before it's called a finding.
+
+**Matching by Tetrises answers another question.** Two players matched at 2 Tetrises are equally strong by construction, so that can only show which looks better: needless holes, topping out, kinds of mistake. Matching by needless mistakes, with step 1's network as the judge for both, does say something about strength: more goals made for the same mistakes means they were cheaper ones. Both are reported beside the main test and don't decide it.
+
+**The forecasts are judged apart from play:** whether the chances each setting gives come true, for the trained network against the untrained one, which believes it is playing at full strength.
+
 **Time for the real training:** `SWIFT=1` works with the cut layers and gives 143 updates in 30 s against 119, so 48,000 updates take about 3 hours and 96,000 about 6. With an opinion it should be about the same (not timed).
 
 ## Dropped: players of any skill, going for n (23 December)
@@ -1859,6 +1914,16 @@ The larger dial is our best player at 10,000 pieces, but at 1,000 it loses to th
 - **Worth more work** if the best of the three leads by at least 2 Tetrises and more than 3 standard errors, three because it's the best of three. Then it's raced on other development blocks, and its time a move is measured, since the record player is slower.
 - **My guess:** +1 to +3, best at 1,000 or 2,000.
 
+**Done, 02:15 UTC: it helps a little, under the bar, so it stops.** Less the dial alone, on the same pieces ([races](results/late-10000/races.csv); the dial alone is [here](results/dial/larger-high-10000.csv)):
+
+| Taking over with this many left | Tetrises, luck out | Plain | Topped out (dial alone: 23 of 160) |
+|---:|---:|---:|---:|
+| 340 | +0.75 ± 0.16 | +0.31 ± 0.29 | 23 |
+| 1,000 | **+1.45 ± 0.26** | +0.39 ± 0.55 | 26 |
+| 2,000 | +1.14 ± 0.52 | +0.86 ± 0.97 | 20 |
+
+The gain is real but small, and it's flattered a little by being the best of three. It costs time as well: the record player is slower a move.
+
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
 
 **Not started, 23:52 UTC.** The gain expected below is only +0.03 to +0.10 Tetrises, and pricing these deaths in the search showed no more than +0.14 ± 0.08 over the same network without it.
@@ -2141,5 +2206,6 @@ Luck is judged by each piece's best landing: its points now plus `nes-value`'s n
 
 - **A typical game's luck** is its place among the player's own ordinary games by the luck of its pieces, on the bell curve: the median over the games. A level of 1 should be about one deviation.
 - **Choosing**, 3,500 ordinary games (1 on) and 400 at each pull (2,100,001 on), with 3,700 standing in: the new number divides the pull so that ±1 gives 1.00 on average over the five players, both signs together, rounded to 50. Then each half level gets the pull that gives it on average, rounded to .05. Past ±2 the pull goes on as steeply as from ±1.5 to ±2.
+- **Changed at 02:17 UTC, after the choosing games and before any test game: the old number and table stay,** 3,700 and pulls of -2.3, -1.5, -1, -.5, .5, 1, 1.65 and 2.4. On the choosing games they already give -1.87, -1.50, -1.11, -.58, .44, .93, 1.46 and 1.95 on average, all within .13. The rule above would have said 3,750 and -2.7, -1.5, -.9, -.45, .55, 1.1, 1.75, 2.5. Its -2 is the bad part: luck hardly gets worse there however hard it pulls, so it would make games much harsher for a tenth of a deviation.
 - **Test**, 500 fresh games a level and player, 5,000,001 on: a typical game within .4 of its level for every player that finishes most games, as before. ±3, ±5 and ±10 are reported, not tested.
 - **Suggested settings** in rooms: the rule stays 4 × ln(pace ratio) either way unless fresh room games, 1,000 a level and player, say another number from 6 to 10 in place of its 8 brings matches closer to even by more than 1 point on average.

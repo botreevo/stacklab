@@ -1,5 +1,5 @@
-// node check.js zen.bin : luck.js against the three files of examples, and the odds of the shared draw by counting. zen.bin is what src/zenweights.wac decodes to, the same bytes as ../models/38.bin
-const fs = require('fs'), luck = require('./luck.js')(fs.readFileSync(process.argv[2] || __dirname + '/../models/38.bin')), read = f => JSON.parse(fs.readFileSync(__dirname + '/' + f, 'utf8'));
+// node check.js : luck.js against the three files of examples, and the odds of the shared draw by counting. the network is ../app/nes-value.weights
+const fs = require('fs'), luck = require('./luck.js')(fs.readFileSync(process.argv[2] || __dirname + '/../app/nes-value.weights')), read = f => JSON.parse(fs.readFileSync(__dirname + '/' + f, 'utf8'));
 let worst = 0, far = 0, bad = 0; const all = read('examples.json'), room = read('room-examples.json');
 const compare = (p, q) => p.forEach((x, i) => { worst = Math.max(worst, Math.abs(x - q[i])); });
 for (const x of all) { compare(luck.odds(x.rows, x.linesLeft, x.level), x.odds); luck.worths(x.rows).forEach((v, i) => { far = Math.max(far, Math.abs(v - x.worths[i])); }); }

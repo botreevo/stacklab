@@ -1,6 +1,6 @@
 // Luck for the TurboStack app: the odds of the seven pieces for a board and a level, 0 for an even deal. -2 to +2 are measured and there's no limit past them. A reference to port from: README.md says it in words.
-// It uses the app's own Zen network (src/zen.wac) as it is, so there are no new weights. Sums inside the network are 32-bit, as there; everything after it is 64-bit.
-//   const luck = makeLuck(bytes);          // the 19,972 bytes that src/zenweights.wac decodes to
+// A board is judged by nes-value, told 100 pieces left, with the curve that keeps it above 0: ../app/README.md, "Keep it above zero". Sums are 64-bit here, so the app's 32-bit ones differ in about the 7th digit.
+//   const luck = makeLuck(bytes);          // the bytes of ../app/nes-value.weights
 //   luck.odds(rows, linesLeft, level)      // seven odds that add up to 1, for I O J L S Z T. rows: 20 numbers from the top, column j at bit 9 - j, as Board.rows
 //   luck.worths(rows, linesLeft)           // what the odds come from: each piece's best points now plus to come
 //   luck.deal(odds, u)                     // the piece for a number from 0 up to 1, in a solo game
@@ -13,7 +13,6 @@
   const PAST = { up: 1.5, down: 1.6 }; // the pull a whole level adds beyond +2 and -2
   const GRIDS = [[0x00F0, 0x2222], [0x0660], [0x0E20, 0x44C0, 0x8E00, 0x6440], [0x0E80, 0xC440, 0x2E00, 0x4460], [0x06C0, 0x4620], [0x0C60, 0x2640], [0x0E40, 0x4C40, 0x4E00, 0x4640]];
   const TURNS = GRIDS.map(p => p.map(g => { const c = []; for (let k = 0; k < 16; k++) if (g >> 15 - k & 1) c.push([k >> 2, k & 3]); return c; }));
-  const BASIS = [2.00500878e-37, 5.38018616e-32, 5.31109225e-27, 1.92874985e-22, 2.57675711e-18, 1.26641655e-14, 2.28973485e-11, 1.52299797e-8, 3.72665317e-6, 0.000335462628, 0.0111089965, 0.135335283, 0.606530660, 1, 1, 1].map(f);
   // every board `piece` can make, by dropping, sliding and turning, no kicks: { rows, lines cleared, over }
   function landings(rows, piece) {
     const turns = TURNS[piece], T = turns.length, at = (t, r, c) => (t * 24 + r + 4) * 14 + c + 3, fits = new Uint8Array(T * 24 * 14), reach = new Uint8Array(T * 24 * 14), todo = [], out = [];
@@ -32,20 +31,27 @@
     }
     return out;
   }
+  // app/README.md in words: 4 by 3 windows to 16 numbers, whole rows of windows to 24, whole columns to 16, then 64 and 64 with a skip, told 100 pieces left, then the curve that keeps it above 0
+  function nes(bytes) {
+    const view = new DataView(bytes.buffer || bytes, bytes.byteOffset || 0), w = []; let at = 12; const int = () => (at += 4, view.getUint32(at - 4, true));
+    for (let i = 0; i < 12; i++) { const name = int(); at += name; let n = 1; for (let d = int(); d > 0; d--) n *= int(); w.push(Float64Array.from({ length: n }, (_, k) => view.getFloat32(at + 4 * k, true))); at += 4 * n; }
+    const [ck, cb, rk, rb, lk, lb, d1, b1, d2, b2, ok, ob] = w, leak = Math.fround(0.05), act = x => x > 0 ? x : leak * x, seen = new Float64Array(4096 * 16), clock = Array.from({ length: 14 }, (_, j) => Math.exp(-((j - 13 * Math.log(101) / Math.log(341)) ** 2) / 2)).concat(100 / 340).map(f);
+    for (let p = 0; p < 4096; p++) for (let k = 0; k < 16; k++) { let a = cb[k]; for (let i = 0; i < 12; i++) if (p >> 11 - i & 1) a += ck[i * 16 + k]; seen[p * 16 + k] = act(a); }
+    return rows => {
+      const line = Array.from({ length: 21 }, (_, y) => y === 20 ? 4095 : 2049 | rows[y] << 1), x = new Float64Array(607), h = Float64Array.from(b1), g = Float64Array.from(b2);
+      for (let y = 0; y < 18; y++) x.set(rb, y * 24); for (let j = 0; j < 10; j++) x.set(lb, 432 + j * 16);
+      for (let y = 0; y < 18; y++) for (let j = 0; j < 10; j++) { const s = 9 - j, p = ((line[y] >> s & 7) << 9 | (line[y + 1] >> s & 7) << 6 | (line[y + 2] >> s & 7) << 3 | line[y + 3] >> s & 7) * 16;
+        for (let k = 0; k < 16; k++) { const v = seen[p + k], q = (j * 16 + k) * 24, u = (y * 16 + k) * 16; for (let m = 0; m < 24; m++) x[y * 24 + m] += v * rk[q + m]; for (let m = 0; m < 16; m++) x[432 + j * 16 + m] += v * lk[u + m]; } }
+      for (let i = 0; i < 592; i++) x[i] = act(x[i]); x.set(clock, 592);
+      for (let i = 0; i < 607; i++) for (let k = 0; k < 64; k++) h[k] += x[i] * d1[i * 64 + k];
+      for (let k = 0; k < 64; k++) h[k] = act(h[k]); for (let i = 0; i < 64; i++) for (let k = 0; k < 64; k++) g[k] += h[i] * d2[i * 64 + k];
+      let v = ob[0]; for (let k = 0; k < 64; k++) v += (act(g[k]) + h[k]) * ok[k]; v = f(v); return 500 * (v + Math.sqrt(v * v + 0.01));
+    };
+  }
   root.makeLuck = function (bytes) {
-    const view = new DataView(bytes.buffer || bytes, bytes.byteOffset || 0), w = new Float32Array(4993); for (let i = 0; i < 4993; i++) w[i] = view.getFloat32(4 * i, true);
-    const act = x => x > 0 ? x : f(x * f(0.05)), patches = new Float32Array(512 * 32);
-    for (let p = 0; p < 512; p++) for (let k = 0; k < 32; k++) { let a = w[288 + k]; for (let i = 0; i < 9; i++) if (p >> i & 1) a = f(a + w[i * 32 + k]); patches[p * 32 + k] = act(a); }
-    function forecast(rows) { // Zen.forecast: points in the next 100 pieces
-      const x = new Float32Array(144), h = new Float32Array(32), line = y => y === 20 ? 4095 : 2049 | (y < 0 ? 0 : rows[y] << 1);
-      for (let y = 0; y < 20; y++) { const a = line(y - 1), m = line(y), c = line(y + 1), band = (y / 5 | 0) * 32;
-        for (let j = 0; j < 10; j++) { const p = a >> j & 7 | (m >> j & 7) << 3 | (c >> j & 7) << 6; for (let k = 0; k < 32; k++) x[band + k] += patches[p * 32 + k]; } }
-      for (let i = 0; i < 128; i++) x[i] = f(x[i] * f(0.1)); x.set(BASIS, 128);
-      for (let i = 0; i < 144; i++) for (let k = 0; k < 32; k++) h[k] = f(h[k] + f(x[i] * w[320 + i * 32 + k]));
-      let v = 0; for (let k = 0; k < 32; k++) v = f(v + f(act(h[k]) * w[4928 + k])); return f(v * 1000);
-    }
+    const forecast = nes(bytes);
     const worths = rows => TURNS.map((_, piece) => { let best = -Infinity; for (const a of landings(rows, piece)) { const v = POINTS[a.lines] + (a.over ? 0 : forecast(a.rows)); if (v > best) best = v; } return best === -Infinity ? 0 : best; });
-    const pull = level => { if (!Number.isFinite(level)) throw new RangeError('luck level'); if (level > 2) return 2.4 + PAST.up * (level - 2); if (level < -2) return -2.3 + PAST.down * (level + 2); const l = level; for (let i = 1; i < PULL.length; i++) if (l <= PULL[i][0]) { const [a, p] = PULL[i - 1], [b, q] = PULL[i]; return p + (q - p) * (l - a) / (b - a); } };
+    const pull = level => { if (!Number.isFinite(level)) throw new RangeError('luck level'); if (level > 2) return PULL[8][1] + PAST.up * (level - 2); if (level < -2) return PULL[0][1] + PAST.down * (level + 2); const l = level; for (let i = 1; i < PULL.length; i++) if (l <= PULL[i][0]) { const [a, p] = PULL[i - 1], [b, q] = PULL[i]; return p + (q - p) * (l - a) / (b - a); } };
     function odds(rows, linesLeft, level) {
       if (!level) return Array(7).fill(1 / 7);
       const v = worths(rows, linesLeft), by = pull(level), top = by > 0 ? Math.max(...v) : Math.min(...v), e = v.map(x => Math.exp(by * (x - top) / SCALE)), sum = e.reduce((a, b) => a + b, 0); return e.map(x => x / sum);

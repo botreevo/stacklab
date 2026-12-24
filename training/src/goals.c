@@ -163,6 +163,9 @@ static void newGoal(int j,const float *p){ // among those still open, else the l
  int open[K],n=0;for(int k=0;k<K;k++)if(p[k]>.001f&&p[k]<.999f)open[n++]=k+1;
  goal[j]=n?open[(int)(uniform(&donors)*n)]:1;
 }
+#ifdef OPINION // strengths.c: the landing is picked with another network's opinion added, but its worth is still the chance
+static void landed(const Board *b,const Board *a,int n,float *p,float *say);
+#endif
 static void collect(void){
  static int next[N],made[N],same[N][K];
  for(int i=0;i<N;i++){
@@ -174,12 +177,21 @@ static void collect(void){
 #endif
   for(int q=0;q<7;q++){
    Board a[MAXC];float u[MAXC][K],top[K]={0};int m=choices(&b,q,a),of[K]={0};
+#ifdef OPINION
+   float say[K];for(int c=0;c<m;c++){float z[K];landed(&b,a+c,n,u[c],z);for(int k=0;k<K;k++)if(!c||z[k]>say[k]){say[k]=z[k];top[k]=u[c][k];of[k]=c;}}
+#else
    for(int c=0;c<m;c++){afterLanding(&b,a+c,n,u[c]);for(int k=0;k<K;k++)if(u[c][k]>top[k]){top[k]=u[c][k];of[k]=c;}}
+#endif
 #if CACHES>1
    if(all){float best=0;for(int c=0;c<m;c++){int d=a[c].linesCleared-b.linesCleared,t=a[c].tetrises>b.tetrises;if(d&&!t)continue;float v=t&&e->most==1?1:tenSays(a+c,n-1);if(v>best)best=v;}ten+=best/7;}
 #endif
    for(int k=0;k<K;k++)e->y[k]+=top[k]/7;
-   if(q==piece&&m){int k0=g;while(k0>0&&top[k0]==0)k0--;int pick=of[k0];go=a[pick];for(int k=0;k<K;k++)same[i][k]=u[pick][k]>=top[k];}
+   if(q==piece&&m){int k0=g;while(k0>0&&top[k0]==0)k0--;int pick=of[k0];go=a[pick];for(int k=0;k<K;k++)same[i][k]=
+#ifdef OPINION
+    of[k]==pick;}
+#else
+    u[pick][k]>=top[k];}
+#endif
   }
   if(price)for(int k=0;k<K;k++)e->y[k]=e->y[k]>price?e->y[k]-price:0;
   e->taught=all?e->most-1:-1;

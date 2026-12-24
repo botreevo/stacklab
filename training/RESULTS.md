@@ -2686,10 +2686,10 @@ Each fit starts from the best player's network, C, or a copy of it widened witho
 | 48/32/64 | 98,274 | 1.10 ± 0.08 | 4.9 | +0.004 ± 0.004 | **+0.005 ± 0.005** | +0.000, +0.009 | 0.02 |
 | 36/24/96 | 109,230 | 1.33 ± 0.09 | 4.8 | +0.003 ± 0.003 | **+0.001 ± 0.005** | −0.003, +0.006 | 0.04 |
 
-- **The larger ones aren't ahead even before their extra time is charged.** Against the control, 48/32/64 is at −0.006 ± 0.005 and 36/24/96 at −0.010 ± 0.004.
+- **The larger ones aren't ahead even before their extra time is charged.** Against the control, 48/32/64 is at −0.006 ± 0.005 and 36/24/96 at −0.010 ± 0.004. The second is 2.5 errors, but it's one of several comparisons, the test was for gains, and the held-out errors are level. So it shows the larger network isn't better, not that it's worse.
 - **The control's own gain is small if it's there at all.** It's 2.2 standard errors from nothing, short of the 2.5 asked for, and half the size asked for. Old and new labels together did avoid the small losses of [the last section](#repeating-the-step-from-the-best-player-no-gain), but on other races, so that isn't a direct comparison.
 - **On held-out positions the three are alike** (15,367 with a rival, no fit trained on them). Error falls below C's by about 1.6% for the control and 48/32/64, and 1.8% for 36/24/96. The differences between shapes are at most 0.2 ± 0.2 points. So the extra weights didn't hold more of what the playouts say. This look decided nothing.
-- **What this doesn't show.** The new weights had only this one fit to learn in, 26,560 steps at one learning rate, from a start that ignores them. A larger network trained from the beginning is another question. C also plays on and values the end, so the test leans towards C.
+- **What this doesn't show.** The new weights had only this one fit to learn in, 26,560 steps at one learning rate, from a start that ignores them. All three got the same labels, steps and learning rate. A larger network trained from the beginning is another question. C also plays on and values the end, so the test leans towards C.
 
 [Every race](results/wide-changes.csv.gz) · [held-out figures](results/wide-held-out.txt) · made by [`widen.py`](tools/widen.py), [`wide.sh`](tools/wide.sh) and [`hidden.sh`](tools/hidden.sh), read once by [`again_read.py`](tools/again_read.py) and [`playfits.py`](tools/playfits.py)
 

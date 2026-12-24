@@ -1794,6 +1794,7 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Weak points:** one rate, one starting network, two deals. A searching update takes 2.6 times as long as a plain one, so the control has less computing.
 - **Expected:** searching +0.01 over the record, plain −0.03. A pass is unlikely, about one in ten.
 - **Cost:** about 5.5 core-hours of training and 3 of races, done about 08:15 UTC.
+- **Done, 07:14 UTC:** [no](RESULTS.md#self-play-after-the-playouts-undoes-part-of-what-they-taught). The searching runs were +0.007 ± 0.024 at 3,000 and −0.026 ± 0.024 at 6,000, so they stopped. The plain controls lost 0.053 ± 0.016. Both kinds lose about all of the playouts' teaching on the held-out positions.
 
 ### Self-play that keeps the playout labels (fixed 24 December, 07:16 UTC, before any training but timing)
 

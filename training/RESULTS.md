@@ -3533,6 +3533,37 @@ Every network searched the same 15,367 held-out positions two pieces ahead, what
 
 [Every held-out landing, with each network's value](results/playouts/yardstick.csv.gz) · [everything printed, with the unrelated player](results/playouts/yardstick.txt) · [`yardstick.sh`](tools/yardstick.sh), [`yardstick.py`](tools/yardstick.py)
 
+### Self-play after the playouts undoes part of what they taught
+
+By Turbo8, 24 December, by [rules fixed before the runs](PLAN.md#does-self-play-that-searches-improve-todays-record-fixed-24-december-0529-utc-before-any-training-but-timing). Two runs of self-play that searches and two of plain self-play went on from the best player's network, at a third of the usual finishing rate. **Neither kind improves it. Plain self-play lost 0.053 ± 0.016 Tetrises a race in 12,000 updates, over half of its lead of 0.092 over Tetris-only 1.** Self-play that searches was level after 3,000 updates and behind after 6,000, where the rule stopped it.
+
+| Self-play | Updates | Tetrises less the record's, luck out | Each run | Plain score | NES score | Topped out, points | Races each |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| searches | 3,000 | +0.007 ± 0.024 | +0.002, +0.014 | | | | 2,048 |
+| searches | 6,000 | −0.026 ± 0.024 | −0.031, −0.022 | −0.065 ± 0.076 | −60 ± 88 | +1.0 ± 0.9 | 2,048 |
+| **plain** | **12,000** | **−0.053 ± 0.016** | −0.067, −0.039 | −0.060 ± 0.048 | −31 ± 55 | −0.8 ± 0.6 | 4,096 |
+
+Means of two runs on the record's races, all with the record's search and, within 1%, its 960 network evaluations a move for plain self-play. The searching runs had 950 at 3,000 and 983 at 6,000. The checks were on blocks 16–23, the plain runs on 0–15.
+
+**On the 15,367 held-out positions both kinds lose about all of what the playouts taught:**
+
+| Network | Error left | Worth over the record, Tetrises |
+|---|---:|---:|
+| the record | 715 ± 31 | 0 |
+| searches, 3,000 updates | 789 | −0.041 ± 0.023 |
+| searches, 6,000 | 818 | −0.060 ± 0.023 |
+| plain, 3,000 | 792 | −0.049 ± 0.023 |
+| plain, 12,000 | 812 | −0.061 ± 0.023 |
+| the network before its playouts | 811 | −0.055 ± 0.031 |
+
+- **Three quarters of the loss of error comes in the first 3,000 updates,** at .00003. So it isn't slow wear: self-play's own pull on a weight is typically 1,350 times the playout labels'.
+- **It doesn't fall below where it was before the playouts.** The error settles near 811 to 818, not near Tetris-only 1's 946. The search's opinion, taught before the playouts, seems to stay.
+- **Worth agreed with the races here:** −0.061 ± 0.023 against −0.053 ± 0.016 for the plain runs.
+- **Not shown:** that self-play that searches is worse than plain. It was stopped at half the updates and raced on other blocks.
+- **Limits.** One starting network, one rate, two deals each. A lower rate would lose less, but there's no sign here of anything gained.
+
+[Every race](results/playouts/self-play-after.csv.gz) · [every held-out landing](results/playouts/self-play-after-heldout.csv.gz) · [`after.sh`](tools/after.sh), [`afterread.py`](tools/afterread.py), [`yardstick.py`](tools/yardstick.py). Next: [the same with the labels kept in every batch](PLAN.md#self-play-that-keeps-the-playout-labels-fixed-24-december-0716-utc-before-any-training-but-timing).
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

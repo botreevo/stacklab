@@ -894,6 +894,28 @@ The gain at weight 0 is extra Tetrises after the goal. It made the goal no more 
 
 **The weak settings got weaker, not stronger.** 450 updates are too few to say where it ends. But learning true chances doesn't have to make a weak setting play better: if its chances for different landings draw closer together, the same opinion weighs more. I haven't tested that this is the reason. The slider would still work, since a setting is named by the strength it's measured at, and its chances would be its own. "As well as it can with that handicap" isn't promised by this training.
 
+**Why would the weak settings get weaker, and how would the real run tell?** (on paper, 02:16 UTC 24 December, before any real run)
+
+| Possible reason | What it predicts | Test |
+|---|---|---|
+| **1. The opinion weighs more.** A weak setting's chances differ less between landings, so the same number is a bigger share of the say | Its log odds draw together. Give the untrained network the same share and it's just as weak | Measure the spread (below) before and after. Play the untrained network at the matching weight |
+| **2. The learning rate disturbs a finished network** | Settings lose early and win it back as the rate falls. Training with no opinion loses as much | Snapshots at 0, 1, 5, 20, 50 and 100% of the run. A control of 450 updates with the opinion off, all else the same |
+| **3. True chances aren't the best thing to add an opinion to.** The pick isn't the landing with the best chance, so nothing says that learning the chances better makes the pick better | Still weaker at the same share, at the end of the run, with the rate near nothing | What's left when 1 and 2 are accounted for |
+| **4. Noise** | Another seed moves the other way | A second seed of the trial. The deals aren't the reason: -0.47 is about six standard errors. One training run could be |
+
+Reason 1 is my first guess and nothing here has tested it. The output layer's weights for goal 5 shrank by only 1% in the trial, which says little either way, as the layers before it changed too.
+
+**The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
+
+**"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.
+- Goals 1, 3 and 5, at the shares where the untrained network makes about 4, 3, 2 and 1 Tetrises: 12 comparisons, fixed before looking.
+- 2,000 games each on the same new deals. It counts if the mean of the 12 paired differences is above zero by more than two standard errors, resampling games. It's worse if it's below by as much, and otherwise there's no difference. Each of the 12 is shown.
+- A second training seed has to agree in sign before it's called a finding.
+
+**Matching by Tetrises answers another question.** Two players matched at 2 Tetrises are equally strong by construction, so that can only show which looks better: needless holes, topping out, kinds of mistake. Matching by needless mistakes, with step 1's network as the judge for both, does say something about strength: more goals made for the same mistakes means they were cheaper ones. Both are reported beside the main test and don't decide it.
+
+**The forecasts are judged apart from play:** whether the chances each setting gives come true, for the trained network against the untrained one, which believes it is playing at full strength.
+
 **Time for the real training:** `SWIFT=1` works with the cut layers and gives 143 updates in 30 s against 119, so 48,000 updates take about 3 hours and 96,000 about 6. With an opinion it should be about the same (not timed).
 
 ## Dropped: players of any skill, going for n (23 December)

@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 10:12. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 10:16. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -28,7 +28,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | **Does the simplest 340 recipe hold at 1,000 pieces?** Both seeds' players against the record player there, nothing trained. Also half of Turbo13's games for the live chance of a perfect ten, which go first when they're ready. Done: the recipe is reliable over two seeds, 0.174 ± 0.013 and 0.189 ± 0.014 Tetrises a race behind the record network in equal time | 10,000 pieces, if it holds | about 10:30 if the test games don't interrupt, on the 24th |
 | Turbo13 | **Perfect tens in the app:** the one network trained to the last piece, with the exact solver for the last eight, is handed over. Now the error of its shown chance on single boards, not only on average, then a check on real boards where the present one gave wrong warnings, from 7 to 20 pieces to come | The live chance fitted to the best searched player (Andrew), then a description and test examples, then the 340 races with bigger networks | single-board check about 10:40, fitted live chance about 12:15 on the 24th |
 | Turbo14 | **40% rate, long lives:** does training twice as long still pay? 100,000 updates of the one-stage recipe from seed 61's start, against its 50,000. Before that, both starts made about twice the dials' Tetrises a life at 50,000 updates, 6.20M and 5.63M against 2.96M | To be decided on the result | at 70,000: 1.13 times (0.84–1.52) seed 61 at 37,000, so it goes on; about 13:00 on the 24th |
-| Turbo15 | **The small sizes trained on to 105,600 updates:** 4,245 weights, then 1,001, then 13,601. Done: learning from its own games played out gains a 92,497-weight network 0.065 ± 0.013 Tetrises, to 24.28, but it leads the finished 32,809 by only 0.036 ± 0.014, under the 0.05 asked for, so size isn't shown to pay | To be decided | about 15:30 on the 24th |
+| Turbo15 | **Strength against size:** the small sizes trained on to 105,600 updates. Done: the recipe's last step works on 92,497 weights (+0.065 ± 0.013), but the size leads 32,809 by only 0.036 ± 0.014 Tetrises, under its bar ([RECIPE.md](RECIPE.md#the-last-step-on-the-larger-network)) | Does the average of the recipe's finished networks make a better teacher, as it did for the record network? | about 15:30 on the 24th |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

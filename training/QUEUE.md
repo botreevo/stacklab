@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | 318,862 network at 40% failed at equal time (6.0M v 9.4M Tetrises a life). One extra: both with heavier search at equal time | Proposing: a longer life at 40% at ~100 µs, or cheaper training for it | ~15:30 |
+| Turbo7 | 318,862 network at 40% failed at equal time (6.0M v 9.4M Tetrises a life). One extra: both with heavier search at equal time | A slow average of the weights in the 40% recipe instead of the falling learning rate: a longer life, or 25% less training | ~15:30, then ~3 h |
 | Turbo1 | **The deciding race at 1,000 pieces:** the record network with the new pruner and more search on boards with holes, 16,384 races on blocks 700–763. Done: the new pruner alone gains 0.097 ± 0.030 Tetrises in the same time | To be chosen when it finishes | about 16:10 on the 24th |
 | Turbo2 | New 340 record confirmed (+0.042 ± 0.007). Now teaching the record network for fast play, from its own positions with two-ahead search as the lesson; judged at equal time against the best player we have at each speed | Third pruner and the holes split at 0.04–0.2 ms, on whichever network wins | ~16:10 |
 | Turbo3 | **Can learning from its own search make the 40% endless player live longer?** 4,000 more updates with the search choosing the moves, against the same without it. Done: teaching adds about 0.25 Tetrises at 40 µs at every size, and 13,342 weights end level with 32,809 (RESULTS.md, "What teaching adds at each size") | The same two pieces ahead, if one ahead helps and Turbo9's pruner makes it cheap | about 14:45 on the 24th |

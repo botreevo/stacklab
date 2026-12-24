@@ -26,7 +26,7 @@ def ratio(p):
     open(f,'w').write(f"record {O}/record .0004 .7018 {M}/adaptive/{T}-three-ahead.txt {M}/pruner/tetris-only-1-by-losses-1-medium.net {E['RECORD']}\n{n} {O}/plan{E['PLAN']} {p:.8f} .95 {E['DIR']}/table.txt {E['DIR']}/pruner.net {E['DIR']}/network.bin\n")
     r=list(csv.DictReader(io.StringIO(subprocess.run([sys.executable,'tools/turns.py',f,'32','4','60'],capture_output=True,text=True,check=True).stdout)))
     x=float(r[1]['ratio']);tried.append((p,x));print(f"{n},{p:.8f},{r[1]['us_a_move']},{r[0]['us_a_move']},{x},{r[1]['se']}",flush=True);return x
-p=.0004
+known=[float(open(f'{O}/{f}').read()) for f in sorted(os.listdir(O)) if f.endswith('.price')];p=known[-1] if known else .0004 # the players are alike, so start from the last one's
 while abs(ratio(p)-1)>.02:
     if len(tried)>7:sys.exit('not within .02')
     if len(tried)==1:p*=tried[0][1]**2.2

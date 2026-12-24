@@ -3758,6 +3758,8 @@ By Turbo8, from about 22:05 UTC. `steady40-61-long` [can't reach 60%](RESULTS.md
 - **Levels -10.5, -8, -6, -3.5.** The first is one below two ahead, as at 50%. Keeping the other steps as they were there would have put the last at -2.5, where a board is already lost about once in twelve, so they're a little closer, as for the dials.
 - If a confirmation race is called, this stops and carries on afterwards.
 
+**Done (22:35 UTC): 2.7 million Tetrises a life at 55%** (2.4–3.1 million), 2.68 and 2.74 on the two seeds, 274 and 200 deaths at the last stage, error 7%. [The curve](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40).
+
 ## Is a network trained for 50% much better there than the 40% one at another price? (fixed 24 December, 20:04 UTC, before any of its training)
 
 At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40), a quarter of what it makes at 40%, but it was never trained for that. A small fair pair, asked by the coordinator, before anyone thinks of a long run at 50%.

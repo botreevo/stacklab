@@ -3276,7 +3276,7 @@ Beside the score: Tetris rate, topping out, dying with over 340 pieces left, and
 
 **Done, read once 24 December, 12:54 UTC: a gain shown.** The new pruner makes +0.097 ± 0.030 Tetrises a race, 3.2 errors, in the same time ([results](RESULTS.md#the-new-pruner-at-1000-pieces)).
 
-## One confirmation at 1,000 pieces: the new pruner and more time on boards with holes (proposed 24 December, 13:10 UTC; nothing runs before the coordinator's yes)
+## One confirmation at 1,000 pieces: the new pruner and more time on boards with holes (fixed 24 December, 13:15 UTC, before any of its races)
 
 Both parts passed on development blocks: [more time on boards with holes](RESULTS.md#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see), +0.169 ± 0.054 in the record's own time, and [the new pruner](RESULTS.md#the-new-pruner-at-1000-pieces), +0.097 ± 0.030 in today's. They haven't been raced together. The new pruner's gain is mostly on boards with holes, so they overlap: 0.15 to 0.25 together is my guess.
 
@@ -3289,6 +3289,8 @@ Both parts passed on development blocks: [more time on boards with holes](RESULT
 - **Races:** 16,384 a player on **blocks 700–763**, luck out by taught seed 1, read once at the end. The first idea was 8,192 on 700–731, with an error of about 0.054: a true gain of 0.15 would then pass two times in five, and 0.20 three in four. With 16,384 the error is about 0.038, and those pass about four times in five and nearly always.
 - **Mark:** three errors or more over the record player in its own time is a new record. Anything less isn't, and these blocks aren't raced again for it.
 - **Beside the score:** plain difference, Tetris rate, topping out, dying with over 340 pieces left, both halves, and time a move on a quiet machine.
+
+**The coordinator said yes at 13:11 UTC,** as written, and asked whether one set of races could serve for both of the record player's builds. It can't: in 2,048 stored races on blocks 8–15, today's 16-bit build ended the same in only 688. It scored the same overall, 0.033 ± 0.054 behind with luck out. So, as they said for that case, **only the build that set the record is raced,** and today's time is given beside it; item 2 above isn't raced. The races use the quicker 32-bit build, which matched the record's own in all 64 races tried on block 64. The mark doesn't change.
 
 **Blocks 700–763 are reserved for this** (700–731 since 09:55 UTC). Nothing has used them, by this file, RESULTS.md and every stored race file with a block column. Please play nothing on them, at any length.
 

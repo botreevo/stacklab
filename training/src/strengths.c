@@ -99,7 +99,7 @@ int main(int argc,char **argv){
  int off=getenv("OPINION_OFF")!=0; // a control: everything else the same
  shuffle=w.shuffle;donors=w.donors;char name[600];snprintf(name,sizeof name,"%s/log.csv",argv[7]);FILE *log=fopen(name,"a");assert(log);
  for(;w.done<until&&now()-start<limit;){
-  if(w.correct)full=0;int k=uniform(&w.r)<full?0:1+(int)(uniform(&w.r)*(Settings-1));learningRate=peak*(.033f+.967f*.5f*(1+cosf((float)M_PI*w.done/total)));handicap=off?0:weight[k];
+  if(w.correct)full=0;int k=uniform(&w.r)<full?0:1+(int)(uniform(&w.r)*(Settings-1));learningRate=peak*(.033f+.967f*.5f*(1+cosf((float)M_PI*w.done/total)));handicap=off?0:weight[k];if(w.correct)learningRate*=scale(k); // so that every setting moves the correction alike
   getNet(&w.base,k,&s.net,&head.net);getNet(&w.follows,k,&s.target,&head.target);get(&w.first,k,&s.m,&head.m);get(&w.second,k,&s.v,&head.v);build(&s.net,&online);build(&s.target,&slow);
   swapIn(k);games=wins=0;train();swapOut(k);
   putNet(&w.base,k,&s.net,&head.net);putNet(&w.follows,k,&s.target,&head.target);put(&w.first,k,&s.m,&head.m);put(&w.second,k,&s.v,&head.v);w.done++;

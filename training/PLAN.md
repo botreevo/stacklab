@@ -997,6 +997,20 @@ How often the goal is made, untrained to trained (first network), then the diffe
 - **It passes if** the mean of the 12 is above zero by more than two standard errors on both seeds, and the two seeds' mean gain isn't below the two earlier networks' by more than two standard errors of the difference, game by game.
 - **And** weight 0 is today's network's file, byte for byte, and plays its games move for move.
 
+**Result, 02:44 UTC: the correction fails its test.** ([every comparison](results/strengths-correction.csv))
+
+| Network, 2,000 new deals a comparison | Mean of the 12, points |
+|---|---:|
+| Correction, first seed | +0.88 ± 0.32 |
+| Correction, second seed | +0.57 ± 0.32 |
+| Earlier form, first and second seed | +4.25 ± 0.31 and +3.88 ± 0.31 |
+| Correction less the earlier form | -3.34 ± 0.30 |
+
+- The second seed misses two standard errors, and both are far below the earlier form, which repeats its gain on these deals.
+- **Full strength did what it should:** the same file, and the same 500 games as today's network and as the original player.
+
+**One retry, fixed at 02:45 UTC before its games.** A possible fault: the learner takes its usual step in a setting's weights, and that is divided by g to change the correction. So a setting with g = .35 moves the correction 2.8 times as far as one with g near 1, and everyone else gets that. Now the step is multiplied by g first, so all settings move the correction alike. Nothing else changes. Seeds 20270102 and 20270103, deals 5,900,000 on, the same pass mark. It's the second attempt at this form, and there won't be a third before Andrew has chosen.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.

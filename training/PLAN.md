@@ -2785,6 +2785,18 @@ The [1,000-piece record player](RESULTS.md#1000-pieces-confirmed) is the 340 rec
 - **It passes if** it gains at least 0.045 Tetrises a race, three times the mark at 340 pieces as the race is about three times as long, and more than two standard errors by race. Then Turbo2 can race it. If it doesn't pass, it's reported and left.
 - **Checked first:** the new builds play stored 1,000-piece races of the record player move for move the same, and at 340 pieces labels, choices and playouts come out as they did.
 
+**It carries over offline** (07:21 UTC, 436,000 new boards, fewer than the 700,000 planned). Value lost against the old pruner at equal replies, seeds 1 and 2: -42% and -42% on boards with two or more holes, -32% and -33% with one, -16% and -17% with none (block errors 4 points or less). So none is trained here.
+
+### The same for the best small network (fixed 24 December, 07:25 UTC, before any labels)
+
+It comes before the larger dial, whose network may be replaced this morning. [`more-2`](RESULTS.md#the-best-small-network-on-fresh-races), 13,342 weights, at price .27 and 40 µs a move or less, uses a pruner of the usual size made for a network two generations older. So here the pruner may be out of date as well.
+
+- **Training:** labels by `more-2` in its own races, 8 minutes on four cores, then the recipe that won: 40,000 steps, weight by losses 3, temperature 20. One seed, for time. It starts from today's small pruner or from the large network's new one, whichever loses less value on 15 seconds of labels, seen by nothing else.
+- **Offline, on new boards:** the same mark, at least a third less value lost on boards with two or more holes, and no more than 0.3 points a reply worse on the others, at equal replies. The large network's new pruner is shown beside it, for how much is due to the network it was taught by.
+- **On play:** as at 340 pieces, 2,048 races on blocks 5,040 to 5,047, which nothing has used, equal boards valued. The playouts are played and judged by `more-2` itself at .27. **It passes if** it gains at least 0.015 Tetrises a race and more than two standard errors.
+- **My guess:** offline it passes easily. On play it gains less than at 340 pieces with the record network, as this player looks at about 30 boards a move, not 800, so it's saved from few lost replies.
+- **Script:** [`tools/prunesmall.sh`](tools/prunesmall.sh). If Turbo2's race of the first new pruner comes out level, this stops until the coordinator says otherwise.
+
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)
 

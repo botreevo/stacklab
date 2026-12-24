@@ -2209,3 +2209,13 @@ Luck is judged by each piece's best landing: its points now plus `nes-value`'s n
 - **Changed at 02:17 UTC, after the choosing games and before any test game: the old number and table stay,** 3,700 and pulls of -2.3, -1.5, -1, -.5, .5, 1, 1.65 and 2.4. On the choosing games they already give -1.87, -1.50, -1.11, -.58, .44, .93, 1.46 and 1.95 on average, all within .13. The rule above would have said 3,750 and -2.7, -1.5, -.9, -.45, .55, 1.1, 1.75, 2.5. Its -2 is the bad part: luck hardly gets worse there however hard it pulls, so it would make games much harsher for a tenth of a deviation.
 - **Test**, 500 fresh games a level and player, 5,000,001 on: a typical game within .4 of its level for every player that finishes most games, as before. ±3, ±5 and ±10 are reported, not tested.
 - **Suggested settings** in rooms: the rule stays 4 × ln(pace ratio) either way unless fresh room games, 1,000 a level and player, say another number from 6 to 10 in place of its 8 brings matches closer to even by more than 1 point on average.
+
+## Perfect tens against luck (fixed 24 December, 02:28 UTC, after a first look at 300 games a setting and before the table)
+
+100 pieces, the last a known I, the kinder ending, and ten Tetrises or nothing. How often does each player make one as luck gets kinder, and what does it cost in pieces if a game is given up as soon as ten is impossible? [`src/tenluck.c`](src/tenluck.c), nothing trained.
+
+- **Players:** the perfect-ten player without search and with a small one (its best 3 landings within .5, one piece further); and two weak ones, the goals network plus 45 or 92 times its early copy's opinion. Those two make 3.0 and 1.0 Tetrises a game when they go for 5. They go for ten here and know nothing exactly before the last three pieces.
+- **Two dealers.** *Worth:* as in [app-luck](app-luck/README.md), odds from the points of a piece's best landing, now and in the next 100 pieces. *Chance:* odds in proportion to the perfect-ten player's chance of ten after the piece's best landing, to a power. Whoever plays, the dealer asks the same network.
+- **Comparing them:** by the average departure from even odds, in nats a piece, over the pieces before the last three. For conditioning on an event of chance p the least possible is ln(1/p) in total, so a certain ten from 1 in 189 takes at least 5.2 nats a game, .054 a piece.
+- **Does the deal look normal?** The share of each piece, how often a piece comes twice running, the longest wait for an I and the longest run in games that get to the end, beside even deals.
+- **Games:** 1,000 a setting for the strong player and 4,000 for the weak ones, seeds 97,000,001 on; 20,000 at even odds.

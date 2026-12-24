@@ -1,12 +1,11 @@
-# python3 tools/tensizes.py TABLE OUT.csv: how small the table of exact chances of a perfect ten's last Tetris could be, by pieces to come. Live boards only, one of each mirror pair, sorted with the differences in Rice codes (memory, with an index entry for 64 boards) or bytes and xz (download), chances in a byte on a logarithmic scale
+# python3 tools/tensizes.py TABLE OUT.csv: how small the table of exact chances of a perfect ten's last Tetris could be, by pieces to come. Live boards only, sorted with the differences in Rice codes (memory, with an index entry for 64 boards) or bytes and xz (download), chances in a byte on a logarithmic scale
 import numpy as np,lzma,csv,sys
 R=np.dtype([('lo','<u8'),('hi','<u8'),('p','<f4'),('e','<f4')])
-rev=np.array([int(f'{i:010b}'[::-1],2) for i in range(1024)],np.uint64)
 f=open(sys.argv[1],'rb');rows=[]
 for k in range(1,11):
     c=np.fromfile(f,'<u8',1)[0];r=np.fromfile(f,R,int(c));assert not (r['hi']>>np.uint64(0)).any() if k<11 else 1
-    r=r[r['p']>0];a=r['lo'];m=sum(rev[(a>>np.uint64(10*y)&np.uint64(1023)).astype(int)]<<np.uint64(10*y) for y in range(4))
-    keep=a<=m;key=a[keep];v=r['p'][keep].astype(float);n=len(key)
+    r=r[r['p']>0];a=r['lo']
+    key=a;v=r['p'].astype(float);n=len(key)
     # rows from the top one down as the key's high bits: near boards share more
     best=None
     for name,K in (('floor low',key),('floor high',sum((key>>np.uint64(10*y)&np.uint64(1023))<<np.uint64(10*(3-y)) for y in range(4)))):
@@ -29,5 +28,5 @@ for k in range(1,11):
         return w[np.arange(6)[None]<l[:,None]].tobytes()
     vi=varint(d);kx=min(len(lzma.compress(vi,preset=6)),packed(d));cx=len(lzma.compress(lv.tobytes(),preset=6));bx=len(lzma.compress(((lv.astype(int)+8)//17).astype(np.uint8).tobytes(),preset=6))
     index=n/64*8
-    row=dict(to_come=k,live=len(a),mirrored=n,key_bits=round(bits,2),order=name,different_chances=u,byte_error_pct=round(err,2),memory_kb=round((n*(bits+8)/8+index)/1e3,1),raw24_kb=round(int(c)*24/1e3),down_keys_kb=round(kx/1e3,1),down_chances_kb=round(cx/1e3,1),down_chances_4bit_kb=round(bx/1e3,1));rows.append(row);print(row,flush=True)
+    row=dict(to_come=k,live=len(a),key_bits=round(bits,2),order=name,different_chances=u,byte_error_pct=round(err,2),memory_kb=round((n*(bits+8)/8+index)/1e3,1),raw24_kb=round(int(c)*24/1e3),down_keys_kb=round(kx/1e3,1),down_chances_kb=round(cx/1e3,1),down_chances_4bit_kb=round(bx/1e3,1));rows.append(row);print(row,flush=True)
 with open(sys.argv[2],'w') as g:w=csv.DictWriter(g,rows[0]);w.writeheader();w.writerows(rows)

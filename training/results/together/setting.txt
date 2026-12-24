@@ -1,0 +1,9 @@
+record player {'us': 1149.93, 'nets': 973.3, 'passes': 74.77, 'none': 924.61, 'hole': 1120.54} 
+the old one keeping 90% on holes {'us': 1242.81, 'nets': 1104.6, 'passes': 78.08, 'none': 924.75, 'hole': 1648.24}
+shares: 0.7368 without holes, 0.8336 with {'us': 1205.36, 'nets': 1104.4, 'passes': 79.44, 'none': 924.36, 'hole': 1648.82}
+price 0.00034: 1.0720 of the record player's networks a move, 0.9936 of its pruner passes {'us': 1103.32, 'nets': 1043.4, 'passes': 74.29, 'none': 843.21, 'hole': 1648.79}
+price 0.0004: 1.0207 of the record player's networks a move, 0.9370 of its pruner passes {'us': 1069.92, 'nets': 993.4, 'passes': 70.06, 'none': 776.57, 'hole': 1648.77}
+price 0.00046: 0.9785 of the record player's networks a move, 0.8901 of its pruner passes {'us': 1008.81, 'nets': 952.4, 'passes': 66.55, 'none': 722.03, 'hole': 1648.74}
+price 0.00034: 1.0838 of the record player's time [1.0523, 1.08, 1.1191]
+price 0.0004: 1.0160 of the record player's time [0.9877, 1.024, 1.0363]
+price 0.00046: 0.9786 of the record player's time [0.9636, 0.9749, 0.9973]

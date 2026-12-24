@@ -71,9 +71,9 @@ int main(int argc,char**argv){
     else if(h==3){assert(works<=4);while(works<4){int q=nextPiece(&r);if(!in[q])in[q]=1,works++;}}}
    double top=-1e30;
    if(pull&&(ending==2||(h>1&&(ending==1||h>3)&&ending!=5)||(ending==5&&h>3)||(ending==4&&h>1))){for(int q=0;q<7;q++){double w=-1e30;for(int j=0;j<m[q];j++){double u=byChance?says10(a[q]+j,h-1):a[q][j].score-b.score+(a[q][j].finished?0:curve(nes(a[q]+j,100)));if(u>w)w=u;}if(w<-1e29)w=0;v[q]=byChance?w:pull*w/3700;}
-    if(byChance){double high=0;for(int q=0;q<7;q++)if(v[q]>high)high=v[q];double least=h>3?high*under:0;for(int q=0;q<7;q++)v[q]=pull*log(v[q]>least?v[q]:least>0?least:1e-300);}
+    double high=0;if(byChance){for(int q=0;q<7;q++)if(v[q]>high)high=v[q];double least=h>3?high*under:0;for(int q=0;q<7;q++)v[q]=pull*log(v[q]>least?v[q]:least>0?least:1e-300);}
     for(int q=0;q<7;q++)if(in[q]&&v[q]>top)top=v[q];
-    if(byChance&&top<pull*-600)for(int q=0;q<7;q++)v[q]=top=0;}
+    if(byChance&&high<=0)for(int q=0;q<7;q++)v[q]=top=0;}
    else top=0;
    for(int q=0;q<7;q++)sum+=p[q]=in[q]?exp(v[q]-top):0;double c=uniform(&r)*sum;int k=-1;for(int q=0;q<7;q++){p[q]/=sum;if(k<0&&in[q]&&(c-=p[q]*sum)<0)k=q;}if(k<0)for(int q=0;q<7;q++)if(in[q])k=q;
    if(all100&&h>3){double mean=0,own=0,all7[7];for(int q=0;q<7;q++){double w=m[q]?-1e30:0;for(int j=0;j<m[q];j++){double u=a[q][j].score-b.score+(a[q][j].finished?0:curve(nes(a[q]+j,100)));if(u>w)w=u;}mean+=w/7;all7[q]=w;if(q==k)own=w;if(p[q]>0)sum4[2]+=p[q]*log(7*p[q]);}if(would)for(int i=0;i<2;i++){double y=i?2.4:1,z=0,e[7];for(int q=0;q<7;q++)z+=e[q]=exp(y*(all7[q]-mean)/3700);for(int q=0;q<7;q++)same2[i]+=e[q]/z*log(7*e[q]/z);}sum4[0]++;sum4[1]+=log(7*p[k]);sum4[3]+=own-mean;}

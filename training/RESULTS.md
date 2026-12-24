@@ -1926,6 +1926,7 @@ Plan, set on 23 December before any of its lives were estimated with more search
 - **Life against time a move:** best 3, one ahead, above log risk -10 (usual), -13, -14, -14.6 and -15. They search about 0.01%, 0.5%, 1.8%, 3.4% and 8.4% of moves. Replay estimates on seeds 47 and 48, with the Tetris rate beside each. Built with `SWIFT=1`, timed on an idle machine, with the ordinary build's time for two of them.
 - **Do lives level off?** Said only if the step from one threshold to the next is under 1.15 times on the two seeds together, for that step and every later one. The errors are about ±20% a setting, so a small step can't be told from none.
 - **Direct play** goes to the setting with the most Tetrises a life on both seeds together, unless one that is at least 20% faster makes at least 0.85 times as many: then to the fastest such one. 500M pieces, or as many as fit in four hours if fewer, on streams from 10001 that nothing here has used. It is reported however it comes out.
+- **Length raised to a billion pieces** (streams 10001–10200 of 5M) at 00:10 UTC on 24 December, two minutes into the run and before any stream had ended. At about 12M Tetrises a life, 500M pieces should see only one or two deaths, and a billion about three. If the cores are needed sooner it stops at what is done, and says so.
 
 #### A dial at 287,170 weights
 

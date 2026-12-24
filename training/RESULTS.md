@@ -860,6 +860,60 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 | 8 | 261.1 ± 3.4 | 224.6 ± 2.7 | 204.7 ± 2.4 | 59% |
 | 9 | 719.9 ± 18.0 | 531.6 ± 12.6 | 448.3 ± 11.0 | 81% |
 
+### Perfect tens against luck
+
+**Luck can make perfect tens common for a player who already plays for them, and next to nothing for a weak one.** Luck that leans on the chance of a ten takes the perfect-ten player from 0.6% of games to 90%, with a deal that still looks ordinary. The two weak mixes made none at any level that still looks like a normal deal, and at most 4% however hard luck pulled. Barred from every landing that provably rules out ten, the better one gets to 14% at level 15 and 45% at its best. They lose the game with ordinary-looking landings after 12 to 17 pieces and play on for about 20 more without knowing it.
+
+100 pieces, ten Tetrises, nothing trained. A game stops at the first clear of one to three lines, on topping out or after 100 pieces. **Two dealers:** *ten-chance*, odds by the chance of a ten after each piece ([its levels](app-luck/README.md#luck-for-a-perfect-ten)), and *worth*, the points luck of [app-luck](app-luck/README.md) at its levels. Share of games with a perfect ten:
+
+**Ten-chance luck**
+
+| Player | 0 | 3 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 15 | 20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| strong | 0.6% | 4.1% | 15% | 25% | 38% | 59% | 74% | 90% | 96% | 99% | 100% |
+| strong, wobbles | 0 | 0 | 0.3% | 2.9% | 9.5% | 21% | 38% | 63% | 78% | 92% | 95% |
+| strong, shaky |  | 0 | 0 | 0.1% | 0.9% | 5.0% | 11% | 28% | 46% | 62% | 71% |
+| strong, plays for score | 0.1% | 0 | 0.3% | 2.0% | 3.3% | 5.4% | 6.7% | 10% | 17% | 27% | 39% |
+| middling mix, warned |  | 0 | 0 | 0.3% | 0 | 0 | 0.3% | 1.3% | 1.7% | 14% | 26% |
+| middling mix |  | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% | 0 | 0.7% | 2.7% |
+| weak mix, warned |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.3% | 5.7% |
+| weak mix |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Worth luck**
+
+| Player | +4 | +6 | +8 | +10 | +12 | +15 | +20 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| strong | 9.7% | 8.7% | 11% | 13% | 17% | 22% | 29% |
+| strong, wobbles | 1.7% | 4.7% | 6.7% | 11% | 16% | 16% | 18% |
+| strong, shaky | 0 | 0.3% | 0.7% | 3.1% | 6.0% | 6.3% | 10% |
+| strong, plays for score | 0 | 1.0% | 0 | 1.0% | 3.3% | 3.3% | 5.0% |
+| middling mix, warned | 0 | 0 | 0.3% | 0.3% | 1.0% | 0 | 0.7% |
+| middling mix | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| weak mix, warned | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% |
+| weak mix | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+- **The players.** *Strong* is the [perfect-ten player](#playing-for-a-perfect-ten), thinking no piece ahead. *Wobbles* and *shaky* are the same with random noise of .2 and .4 on the logarithm of each landing's chance. *Plays for score* is `nes-value`. The *mixes* are the goals network plus 45 or 92 times its early copy's opinion; when they go for five they make 3.0 and 1.0 Tetrises. All but the first three were told never to clear one to three lines if they could help it. *Warned* means never making a landing that provably rules out ten.
+- **Without that rule the mixes fail at once:** in 96 to 100% of games at levels up to 10 they clear one to three lines after about 20 pieces.
+- **For the same departure from even odds, ten-chance luck does far more.** At about .075 nats a piece the strong player makes 99% (level 15) against 13% (worth, +10). Wobbling, at about .12: 63% (level 10) against 2% (+4). Playing for score, at about .085: 27% (level 15) against 1% (+10).
+- **Worth luck runs out.** It keeps the stack low and Tetrises coming, but doesn't care about ending on an empty board. From +4 to +20 the strong player goes only from 10% to 29%.
+- **Pulling as hard as possible isn't best for weak players.** With the best piece all but certain, the weak mix makes none even when warned, and 42% of its pieces repeat the one before.
+- **Does the deal look normal?** For the strong player up to level 10, yes: 14% repeats and a longest wait for an I of 15 or 16 pieces, as with even odds, and I is 14 to 18% of the pieces. For the shaky one at 15 it's 17% and 11, with 25% I pieces.
+- **Can a game be called lost early?** Not from a low chance alone, as luck brings many back: of 86 tens by the shaky player at level 10, 52 had been under 3 in a million, a hundredth of the start. Under 1 in 10 million it's nearly safe: 17 of 1,594 tens had been there. Stopping then would save the weak mix 37 to 56% of its pieces, the middling one 19 to 43%, the strong one under 6%.
+
+**Pieces for each perfect ten**, games that fail included:
+
+| Ten-chance level | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| strong | 110 | 130 | 160 | 230 | 340 | 550 | 990 | 1,710 | 2,820 | 4,150 |
+| strong, wobbles | 140 | 210 | 340 | 650 | 1,840 | about 14,000 | | | | |
+| strong, shaky | 240 | 500 | 990 | 4,630 | about 37,000 | | | | | |
+
+**One ladder does for all three: each level costs the strong player about 1.5 times the one before.** Only the place to start and to stop differs. The weaker the player, the sooner it gets steep.
+
+**Weak points.** 300 games a cell, 1,000 at most levels from 6 to 10 and at worth +10, 2,000 for the strong player with ten-chance luck, 8,000 at 0 for it and 4,000 for the wobbling one and the one playing for score: 0 of 300 can still be 1%. No people. Every ten-chance figure uses the strong player's own network to deal. The strong player with search wasn't run.
+
+[Every cell](results/tens/luck.csv), with errors, ways of losing, repeats and droughts. [Levels](results/tens/drop-in-levels.csv), [lost games](results/tens/lost.csv). [`src/tenluck.c`](src/tenluck.c).
+
 ### Pieces for a perfect ten, with restarts
 
 **With search a perfect ten costs about 93,000 pieces if hopeless and poor games are given up, against 151,000 when every game is played out.** That's for the [make-ten player](#playing-for-a-perfect-ten), no new training, even odds and a known last I. The [kinder ending](#playing-for-a-perfect-ten) makes tens 12.25 times as common: about 7,600 pieces against 12,400. Every piece played counts, also in games given up.

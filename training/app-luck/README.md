@@ -88,6 +88,7 @@ A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, 
 |---|---|
 | `ten-luck.js` | the dealer, one plain script. `odds({ board, left, tetrises }, level)` gives seven odds, I O J L S Z T |
 | `ten-value.weights` | its network, the [perfect-ten player](../RESULTS.md#playing-for-a-perfect-ten). The same shape, format and 15 inputs as `nes-value.weights`, 208 KB, with n the pieces to come after the board, not kept above 0. Its output is ln(chance) + 10 |
+| `ten-value-16.weights` | the same network in 104 KB. The number after `WTCK` is 2 instead of 1, and each of the 12 arrays is one 32-bit float, its unit, then a 16-bit signed whole number for each weight: weight = unit x number. `ten-luck.js` reads either file. On 2,075 boards from play the odds moved by 0.0005 at most, and 32 of 14,236 chances changed in the last figure shown |
 | `ten-examples.json` | 12 boards: the state, the level, each piece's chance, the odds. `node ten-check.js` compares them |
 
 **A level says how often a strong player makes a perfect ten**, not a number of standard deviations as above:
@@ -95,11 +96,11 @@ A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, 
 | Level | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Power | 0 | 0.02 | 0.045 | 0.09 | 0.15 | 0.22 | 0.285 | 0.36 | 0.455 | 0.55 | 0.75 |
-| Perfect tens | 0.3% | 1.4% | 2.2% | 4.1% | 7.7% | 15% | 25% | 36% | 59% | 71% | 90% |
-| Pieces for each | 22,106 | 4,440 | 2,989 | 1,681 | 961 | 543 | 333 | 243 | 157 | 134 | 109 |
-| I pieces, % of the deal | 14 | 14 | 15 | 15 | 15 | 16 | 16 | 17 | 17 | 17 | 17 |
+| Perfect tens | 0.6% | 1.4% | 2.2% | 4.1% | 7.7% | 15% | 25% | 38% | 59% | 74% | 90% |
+| Pieces for each | 10,890 | 4,440 | 2,990 | 1,680 | 960 | 540 | 330 | 230 | 160 | 130 | 110 |
+| I pieces, % of the deal | 14 | 14 | 15 | 15 | 15 | 16 | 16 | 17 | 17 | 17 | 18 |
 
-1,000 to 2,000 games a level, 8,000 at 0, fresh ones after the powers were chosen, by [`src/tenluck.c`](../src/tenluck.c) ([table](../results/tens/drop-in-levels.csv)). The player is a network that thinks no piece ahead. Games stop as soon as ten is impossible. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
+2,000 games a level, 8,000 at 0, fresh ones after the powers were chosen, by [`src/tenluck.c`](../src/tenluck.c) ([table](../results/tens/drop-in-levels.csv)). The player is a network that thinks no piece ahead. At 0 the third from last is dealt as the game does it: n types that work come up n times in 4, not in 7. Games stop as soon as ten is impossible, but at 0 they go on to the first bad clear, which adds about 5 pieces a game. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
 
 Between levels the power is on a straight line. Past 10 each level multiplies it by 1.25, which only a weaker player notices.
 

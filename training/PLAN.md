@@ -4007,6 +4007,8 @@ More search, the search's own view and a longer-lived parent have each given not
 - **Less:** the present recipe is taken as used up at 10,000 pieces. Each doubling of training usually buys less than the one before.
 - **Weak point:** each leg ends with a falling learning rate, and part of any gain may be that second fall and not the length.
 
+**It bought 3.55 ± 1.39 Tetrises, read once 24 December, 17:48 UTC, so longer training is worth a plan.** 629.7 against 626.1 with luck out over 1,024 races, 2.6 standard errors; as played +1.5 ± 4.3. It ended early in 151 races against 144. The ten largest races hold 35% of the variance. [Every race](results/grown-dial/gate-high-dial-3.csv). The lead is only just over the bar of 3, on one training seed, and the second fall of the learning rate may be part of it. The plan waits for Turbo10's comparison of price draws.
+
 ## A deeper look at 10,000 pieces, only where it could change the choice (fixed 24 December, 17:31 UTC, before any of its positions; asked by the coordinator)
 
 [Four times the time spread over every move](RESULTS.md) gained the record player 1.4 ± 1.2 Tetrises over 10,000 pieces. At 340 pieces that kind of time bought little too, yet [looking three and four ahead at close calls](RESULTS.md#a-340-piece-player-with-time-to-think-a-look-four-ahead-does-nearly-all-of-it) is worth far more on positions. Does it pay with the dial?

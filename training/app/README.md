@@ -5,7 +5,7 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | File | What it is |
 |---|---|
 | `nes-value.weights` | The value network for judging moves: ratings, warnings, the filter and reviews. |
-| `record-value.weights` | The value network of the AI opponent: our record player. |
+| `record-value.weights` | Not used by the app: our record player's value network, offered as the AI opponent. |
 | `record-pruner.weights` | Goes with it. It picks which landings are worth valuing. |
 | `record_search.py`, `fixed-moves.json` | The opponent's search in plain Python, to port from, and 100 of its moves to test against. |
 | `record-search.json`, `record-moves.json` | Optional: the table for the record player's own search, and 100 of its moves. |
@@ -19,7 +19,7 @@ Two networks are in the app today: **dist5** (`models/dist5.weights`) and **Zen 
 
 | Job | Now | Use | What it gains |
 |---|---|---|---|
-| AI opponent | dist5 | `record-value` with `record-pruner` | [**9,619 ± 457 more points** in 1,000 pieces](#the-ai-opponent), and it dies no more often |
+| AI opponent | dist5 | `nes-value` | 6,944 more points in 1,000 pieces (88,405 against 81,461), and nothing extra to download |
 | Ratings, best move, mistake warning, review grades | dist5 | `nes-value` | **798 ± 75 more points a game** for the same work a move, so a better judge. The grade limits can stay (below) |
 | Bad-move filter | dist5 | `nes-value` | A stronger player's order of the landings |
 | Easier pieces | dist5 | `nes-value` | The same |
@@ -42,6 +42,8 @@ On games 1–1,000, dist5 scores 29,750 ± 119 and `nes-value` 30,377 ± 97.
 **The record network isn't the one to judge with.** It counts Tetrises only, so its values aren't points, and it takes risks near the end of a 130-line game.
 
 ## The AI opponent
+
+**Not used, by Andrew's choice (24 December):** the app's opponent stays on `nes-value`. Speed is what sets the difficulty, so better placement would hardly be felt, and a second network would double the app's weight. The `record-*` files and this section stay for reference.
 
 **The opponent is our best 340-piece player.** It was trained to make Tetrises and nothing else, and it makes the most points in an AI match too. 1,000 matches of 1,000 pieces, with the same pieces for each player:
 

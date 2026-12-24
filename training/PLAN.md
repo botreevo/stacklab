@@ -2137,6 +2137,19 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 **Result (24 December, 22:49 UTC): it repeats.** 9.92M against 6.30M Tetrises a life, 1.57 times (1.34–1.85). The two starts together: 1.42 (1.27–1.59). With best 3 above -14.6 it makes 16.3M (14.3–18.6M). [Full result](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
 
+## Does seed 54's longer-trained network take the endless record at 40%? (fixed 24 December, 23:00 UTC, before any of these lives; asked by the coordinator)
+
+[The 43-million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) uses seed 61's network at 100,000 updates, `steady40-61-long`. Seed 54's, `steady40-54-long`, did [1.25 times as well with less search (1.05–1.50)](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) but was level with the usual search. Here it takes the other's place in that player.
+
+- **The same player for both:** `3@-16+2x3@-12`, the fixed pruner at 90%, every reply valued above log risk -10, `SWIFT=2`, by [`endlessprune.sh`](tools/endlessprune.sh). The present network keeps its 1.81 times 3869700486.4553766 points a life.
+- **The new network's price,** set as the present one's was: 2M pieces on play seed 61 at 1.7, 1.85 and 2 times its own 3664817195.2682433, then the factor that gives 40.0%, to two decimals. If its rate over all the lives is more than half a point from 40%, the price is put right and the lives are played again.
+- **Equal time, within 3%:** each network alone on one core with the rest idle, five rounds turn about, 500,000 pieces a round, play seeds 62 to 66, the same deals to both. If the new one is slower by more than 3%, its line for one ahead (-16) goes up until it fits. If it's quicker by more, its line for two ahead (-12) goes down. All before any life.
+- **Lives:** `searchlives.py`, 2M pieces and replays 10, 20, 20, 20, on replay seeds **131 to 140** for both, all ten played whatever the first ones say. The coordinator proposed 121 to 130, but [Turbo4 has 121 to 128](#what-does-less-training-buy-the-40-endless-player-fixed-24-december-1441-utc-before-any-of-these-lives) for the present network with this same search, so its lives there may be read before mine.
+- **Together:** the average over the ten seeds of deaths a Tetris, turned over. The ratio's error comes from both networks' errors.
+- **The rule:** the new network takes the record if the ratio's 95% range is above 1. Otherwise the present one stays, however good the middle looks. With ten seeds the ratio's error should be about 9%, so it needs about 1.2 to pass; a true 1.25 passes about 7 times in 10.
+- **Limits known now:** replay estimates, one network from each start. The pruner was made on seed 54's shorter-trained network, which may suit the new one a little better than the present one. That's a fair part of the player but not of the network.
+- **Cost:** about 15 core-hours.
+
 ## Is a longer, gentler finish better in the 40% recipe? (fixed 24 December, 19:08 UTC, before any of its training; approved by the coordinator 19:03)
 
 Letting the learning rate fall over the last quarter of 19,500 updates makes [1.51 times the life](RESULTS.md#a-slow-average-doesnt-replace-the-falling-learning-rate-which-is-worth-half-as-much-life-again) of keeping it up. Every endless run has used a quarter; nobody has varied it. At the same total cost, is more better?

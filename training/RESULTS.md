@@ -4,13 +4,15 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 ## Best player at 340 pieces, confirmed
 
-**The best player makes 24.51 ± 0.05 Tetrises a race, of at most 34, with a Tetris rate of 76.7%.** That's 0.127 ± 0.018 more than the previous best with the luck of the pieces taken out, the test fixed beforehand, on the same 4,096 races and with about as many network evaluations a move. Plain, the lead is 0.257 ± 0.056, but it had the better luck, so expect about the smaller figure. It's the previous best's network [taught by its search's opinion and then by playouts](#taught-by-both-the-searchs-opinion-and-playouts), [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin). Confirmed on blocks 100–115 on 23 December at 13:48 UTC ([the record](#a-second-record-in-tetrises)). NES score: 75.51 ± 0.13% of the maximum.
+**The best player makes 24.44 ± 0.01 Tetrises a race, of at most 34, with the luck of the pieces taken out, and a Tetris rate of 76.6%.** That's 0.042 ± 0.007 more than the previous best on the same 24,576 races, in the same time a move. It's the previous best's network with [a newer pruner and more replies kept on boards with holes](#two-small-gains-together-0034-tetrises-at-340-pieces-in-the-records-time). Confirmed on blocks 800–895 on 24 December at 13:59 UTC. Plain, it makes 24.45 ± 0.02 there and the previous best 24.38. The 24.51 below is the previous best on other blocks, with other pieces, so the two can't be compared. NES score: 75.3% of the maximum. To run it, source [`tools/recordplayer.env`](tools/recordplayer.env), then [`tools/together.env`](tools/together.env), and build with `MORE_ON_HOLES=1`.
 
-**The previous best makes 24.25 ± 0.05, with a Tetris rate of 76.1%.** That's 0.228 ± 0.057 more than the previous best on the same 4,096 races, in the same time per move (0.999 ± 0.017 times). With the luck of the pieces taken out, the lead is 0.322 ± 0.018. It's the [Tetris-trained network](#training-for-tetrises-against-training-for-nes-score) [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin) with [a search fitted to it](#better-search-with-the-same-network), up to three pieces ahead at price .0002. [The confirmation](#a-new-record-in-tetrises). Confirmed on 23 December at 05:34 UTC, on blocks 100–115, played once. **By NES score it ties the previous best,** at 74.84 ± 0.15% of the maximum (30,537 ± 60). It tops out in 15.4% of races against 3.4%, mostly in the last 20 pieces.
+**The previous best makes 24.51 ± 0.05 on blocks 100–115, with a Tetris rate of 76.7%.** That's 0.127 ± 0.018 more than the previous best with the luck of the pieces taken out, the test fixed beforehand, on the same 4,096 races and with about as many network evaluations a move. Plain, the lead is 0.257 ± 0.056, but it had the better luck, so expect about the smaller figure. It's the previous best's network [taught by its search's opinion and then by playouts](#taught-by-both-the-searchs-opinion-and-playouts), [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin). Confirmed on blocks 100–115 on 23 December at 13:48 UTC ([the record](#a-second-record-in-tetrises)). NES score: 75.51 ± 0.13% of the maximum.
+
+**The one before that makes 24.25 ± 0.05, with a Tetris rate of 76.1%.** That's 0.228 ± 0.057 more than the previous best on the same 4,096 races, in the same time per move (0.999 ± 0.017 times). With the luck of the pieces taken out, the lead is 0.322 ± 0.018. It's the [Tetris-trained network](#training-for-tetrises-against-training-for-nes-score) [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin) with [a search fitted to it](#better-search-with-the-same-network), up to three pieces ahead at price .0002. [The confirmation](#a-new-record-in-tetrises). Confirmed on 23 December at 05:34 UTC, on blocks 100–115, played once. **By NES score it ties the previous best,** at 74.84 ± 0.15% of the maximum (30,537 ± 60). It tops out in 15.4% of races against 3.4%, mostly in the last 20 pieces.
 
 Results below written before then mean an earlier best when they say "best player" or "record player". The number of Tetrises has been the score since 22 December, and the rest of this section is in NES score.
 
-**The previous best scores 74.96 ± 0.13% of the maximum (30,584 ± 53 points), with a Tetris rate of 73.7%.** It's a normal-sized network [taught by the two 5x networks and then improved by self-play](#taught-by-the-two-5x-networks), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), with adaptive search up to three pieces ahead at price .00115. That is 0.60 ± 0.15 points of max above the previous best on the same races, in about the same time per move (1.03 ± 0.02 times). Confirmed on 22 December at 21:40 UTC.
+**Before that, the best scored 74.96 ± 0.13% of the maximum (30,584 ± 53 points), with a Tetris rate of 73.7%.** It's a normal-sized network [taught by the two 5x networks and then improved by self-play](#taught-by-the-two-5x-networks), [`five-pair-1-24000-avg3000.bin`](models/taught/five-pair-1-24000-avg3000.bin), with adaptive search up to three pieces ahead at price .00115. That is 0.60 ± 0.15 points of max above the previous best on the same races, in about the same time per move (1.03 ± 0.02 times). Confirmed on 22 December at 21:40 UTC.
 
 The one before that scores 74.36 ± 0.13% (30,338 ± 55 points), with a Tetris rate of 73.2%. It's a [from-scratch network kept as a running average](#averaged-from-scratch-networks-with-search), with the same search at price .001, in about 1.8 ms a move. That is 0.53 ± 0.16 points of max above the student with the same search (73.83%), in the same time.
 
@@ -7390,7 +7392,9 @@ The record player makes 24.40 ± 0.01 Tetrises a race there, luck out, 75.2% of 
 
 ### Two small gains together: +0.034 Tetrises at 340 pieces in the record's time
 
-**The record player with a newer pruner and more replies kept on boards with holes makes 0.034 ± 0.010 more Tetrises a race, luck out. That's 3.2 standard errors, past the mark of three fixed beforehand, but only just.** 12,288 fresh races on blocks 348–395, once. It isn't a record until a reserved block confirms it.
+**The record player with a newer pruner and more replies kept on boards with holes makes 0.034 ± 0.010 more Tetrises a race, luck out. That's 3.2 standard errors, past the mark of three fixed beforehand, but only just.** 12,288 fresh races on blocks 348–395, once.
+
+**Confirmed, and now the best player at 340 pieces: +0.042 ± 0.007, 5.7 standard errors,** on 24,576 races a player on blocks 800–895, which nothing had used, read once ([below](#the-confirmation-on-24576-races)).
 
 | Player | Tetrises, luck out | Plain | Tetris rate | Most NES points | Topped out |
 |---|---:|---:|---:|---:|---:|
@@ -7405,6 +7409,23 @@ The record player makes 24.40 ± 0.01 Tetrises a race there, luck out, 75.2% of 
 - **By pieces left** there was nothing: other settings in each quarter of a race gained 0.005 ± 0.007 over one setting for the whole, on recorded positions.
 
 [Every race](results/together/races.csv.gz) · [as printed](results/together/races.txt) · [the check by blocks](results/together/check.txt) · [how the settings were made](results/together/setting.txt) · by [`together.py`](tools/together.py) and [`holes_race.sh`](tools/holes_race.sh) · [plan](PLAN.md#the-two-small-gains-together-fixed-24-december-1027-utc-before-any-setting-timing-or-race-of-it)
+
+#### The confirmation on 24,576 races
+
+**The lead holds: 0.042 ± 0.007 Tetrises a race, luck out, where [the rule](PLAN.md#the-two-small-gains-together-fixed-24-december-1027-utc-before-any-setting-timing-or-race-of-it) asked for two standard errors.** This is the figure to quote. It isn't pooled with the first race's 0.034.
+
+| Player | Tetrises, luck out | Plain | Tetris rate | Most NES points | Topped out |
+|---|---:|---:|---:|---:|---:|
+| Previous best | 24.400 ± 0.006 | 24.38 ± 0.02 | 76.5% | 75.1% | 18.1% |
+| **Combined** | **24.442 ± 0.006** | 24.45 ± 0.02 | 76.6% | 75.3% | 17.7% |
+
+- **The blocks behave this time.** The error is 0.0073 from races and 0.0070 from means of blocks. So the uneven blocks of the first race look like chance.
+- **The same time a move:** 0.4% more time and 0.4% more networks than the previous best, in the races themselves. That's a rough clock, four races at once.
+- **Plain, the lead is 0.077 ± 0.022,** again larger than with luck out. The combined player had slightly the better luck.
+- **NES score** is 0.20 ± 0.06 points of the maximum higher. It tops out in 0.4 ± 0.3% fewer races, which isn't clear.
+- **It's small:** one more Tetris in about 24 races.
+
+[Every race](results/together/confirm-races.csv.gz) · [as printed](results/together/confirm.txt) · [by blocks](results/together/confirm-check.txt)
 
 ### SWIFT: the same play in a third less time
 

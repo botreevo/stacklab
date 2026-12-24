@@ -2584,6 +2584,18 @@ By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-
 
 **Then on Turbo2's positions with playouts,** if they allow it: the player's choices with the new pruner against today's at equal evaluations. How many are held back and the mark there are fixed before I read any of them. If both pass, Turbo2 races it.
 
+**The first round fails its mark** (05:21 UTC, 730,000 new boards; value lost against today's at equal replies, seeds 1 and 2, block errors 3 points or less):
+
+| | No holes | One | Two or more |
+|---|---:|---:|---:|
+| Control | -8%, -12% | -3%, -5% | -1%, -1% |
+| Holes | +8%, +8% | +1%, +2% | -9%, -8% |
+| Losses | -11%, -9% | -21%, -20% | -28%, -28% |
+
+More boards with holes hardly help. Weighting by the value being lost does, on every kind of board, but not by a third after 5 minutes of training.
+
+**A second round, fixed 05:25 UTC before any of it is trained.** Only the weight by losses, stronger and longer. First 10,000 steps each, one seed, judged on the boards above, which now count as development: SECOND at 3 and at 10, and 3 with a temperature of 20 in place of 40. The one with the least value lost over all boards, or SECOND at 1 if none beats it, is trained for 40,000 steps with two seeds. **The mark stays as it was,** a third less on boards with two or more holes on both seeds and no more than 0.3 points worse on the others, on new boards. It's a second try at the same mark, and is to be reported as one. The control isn't repeated: at 10,000 steps it gained 1 to 2% over all.
+
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)
 

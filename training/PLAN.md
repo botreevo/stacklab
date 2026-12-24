@@ -4281,6 +4281,8 @@ By Turbo5, asked by the coordinator. At 340 pieces the record network gained fro
 
 Program: [`dangerroom.c`](src/dangerroom.c), driven by `tools/dangerroom.py`.
 
+**Done, 24 December, 21:48 UTC: it stops, with no lesson.** Choosing by 192 playouts gives e^G 0.42 (0.30–0.61), G -0.86 ± 0.19. It rises with more playouts, but an estimate made afterwards puts a perfect learner at about 1.07 (1.02–1.28), so 1.5 isn't in sight. My guess of 1.2 to 1.6 was too high, and the run took an hour longer than I said. [Results](RESULTS.md#learning-from-its-own-play-on-dangerous-boards-too-little-there-to-learn).
+
 ## One curve of Tetrises against time at 340 pieces, and is the look a better use of time than plain search? (fixed 24 December, before any of its races; asked for by the coordinator at 19:27 UTC, who gave blocks 896–899 again for it)
 
 [The look four ahead](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) made 0.174 ± 0.039 more Tetrises than today's record player, for far more time. Would today's player do as well with plain search and that time? The [last curve](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move) was the previous record player's, on other blocks.

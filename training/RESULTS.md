@@ -2861,6 +2861,31 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 [Climbs](results/tetris-steady40-61-long-more-climb.csv), [lives](results/tetris-steady40-61-long-more-lives.csv), [times](results/tetris-steady40-61-long-more-times.csv), three ahead's [climbs](results/tetris-steady40-61-long-three-climb.csv) and [times](results/tetris-steady40-61-long-three-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
 
+##### Learning from its own play on dangerous boards: too little there to learn
+
+**Playouts found almost nothing the 43 million player should do differently on dangerous boards, so no lesson is planned.** The rule wanted lives at least 1.5 times as long with perfect choices. Choosing by 192 playouts makes them shorter, 0.42 times (0.30–0.61). A rougher estimate, made afterwards, puts a perfect learner at about 1.07 times (1.02–1.28).
+
+This looks only 10 pieces ahead, then trusts the network's own risk, corrected by what replays say. **Mistakes that take longer than that to show are not seen.** It also tries only the four rivals the network itself likes best, within 1.5 of the best log risk.
+
+1,781 moves above log risk -12 were drawn from the player's own replays towards death. On 1,506 of them its choice and up to two rivals were played out 384 times on the same pieces.
+
+| Choosing by | A life, times as long | G, the share of a death's chance saved |
+|---|---:|---:|
+| 48 playouts | 0.03 (0.02–0.05) | -3.45 ± 0.27 |
+| 96 | 0.15 (0.10–0.23) | -1.90 ± 0.22 |
+| **192, the rule's** | **0.42 (0.30–0.61)** | **-0.86 ± 0.19** |
+| *Afterwards:* 336, switching only if 2 errors clear | 1.05 (0.88–1.42) | +0.05 ± 0.12 |
+| *Afterwards:* a perfect learner, estimated | 1.07 (1.02–1.28) | +0.07 |
+
+- **Why it's negative:** the player's choice is nearly always right, so a noisy second opinion mostly overrules good moves. Of 2,687 rivals, 1,116 are worse by three errors and 5 better.
+- **It rises with more playouts, but not towards 1.5.** The estimate takes the noise out by fitting how rivals' true savings are spread. On made-up rivals with a true G of 0.47 to 1.21 it read 0.41 to 1.05, and with none at all 0.12 and 0.29. So it would have seen 1.5 times, a G of 0.41, and it leans high near none.
+- **The noise can't rule 1.5 out by itself.** The best rival scored on the same playouts that chose it gives 3.8 times, which flatters.
+- **One clear mistake turned up**, on a board at log risk -11.5: both rivals beat the player's choice in all eight batches, the better one saving about two thirds of its chance of dying. That one move is nearly all of the gain that careful choosing finds.
+- **Few moves carry it:** the ten largest hold 48% of the variance.
+- **The sampling adds up:** added up over the way to one death, the risk of the moves drawn is 54.8 by playouts and 52.1 by the forecast.
+
+From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every batch of playouts](results/endless-danger-plays.csv.gz), [the careful choosing and the estimate](results/endless-danger-spread.txt), by [`dangerroom.py`](tools/dangerroom.py) and [`dangerspread.py`](tools/dangerspread.py). [Plan](PLAN.md#could-the-40-player-learn-from-its-own-play-on-dangerous-boards-a-ceiling-first-fixed-24-december-1845-utc-before-any-position-that-counts).
+
 ##### The same search at other Tetris rates: most of the life is lost past 40%
 
 **At about 100 µs a move, 40% isn't shown to live shorter than 30%, counted in Tetrises. Going from 40 to 50% costs about four times, and from 50 to 60% about 14 times.**

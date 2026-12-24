@@ -1,0 +1,18 @@
+best on all 384, scored on the same (flatters): G 1.332 +- 0.151, e^G 3.79 (2.91 to 5.30), moves switched 264, ten largest 69% of variance
+chosen on 336 if 0 errors clear, scored on the other 48: G -0.526 +- 0.184, e^G 0.59 (0.42 to 0.85), moves switched 451, ten largest 49% of variance
+chosen on 336 if 1 errors clear, scored on the other 48: G 0.190 +- 0.142, e^G 1.21 (0.95 to 1.67), moves switched 203, ten largest 76% of variance
+chosen on 336 if 2 errors clear, scored on the other 48: G 0.049 +- 0.122, e^G 1.05 (0.88 to 1.42), moves switched 85, ten largest 96% of variance
+chosen on 336 if 3 errors clear, scored on the other 48: G 0.088 +- 0.115, e^G 1.09 (0.95 to 1.47), moves switched 23, ten largest 100% of variance
+chosen on 336 if 4 errors clear, scored on the other 48: G 0.112 +- 0.113, e^G 1.12 (1.00 to 1.57), moves switched 3, ten largest 100% of variance
+2687 rivals: better by 2 errors 23 by 3 5 | worse by 2 1536 by 3 1116
+perfect learner, estimated: G 0.070, e^G 1.07; starts drawn again 60 times: middle 1.09, 95% 1.02 to 1.28
+made up, 0% of rivals save 0%: true G 0.000, estimate 0.293
+made up, 0% of rivals save 0%: true G 0.000, estimate 0.121
+made up, 2% of rivals save 30%: true G 0.471, estimate 0.410
+made up, 2% of rivals save 30%: true G 0.553, estimate 0.511
+made up, 5% of rivals save 30%: true G 1.211, estimate 1.045
+made up, 5% of rivals save 30%: true G 1.026, estimate 0.957
+made up, 10% of rivals save 10%: true G 0.789, estimate 0.806
+made up, 10% of rivals save 10%: true G 0.760, estimate 0.658
+made up, 20% of rivals save 5%: true G 0.752, estimate 0.890
+made up, 20% of rivals save 5%: true G 0.744, estimate 0.926

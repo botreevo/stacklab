@@ -3578,7 +3578,7 @@ With two or three Tetrises to make, `rate` in [`app-luck/ten-luck.js`](app-luck/
 - **Test, once:** 100,000 new games, seeds 42,000,000 on. It passes by the same marks as before: shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors.
 
 - **It's better, clearly** (15:40 UTC): +0.143 ± 0.015 points with search (0.906 to 1.049%) and +0.150 ± 0.011 without (0.527 to 0.678%). [By quarter](results/tens/counting-player.csv).
-- **The fit is fixed** (15:42 UTC, five of the 100 test files made and none read): [`chance-counting.json`](results/tens/chance-counting.json), the curves without the 64 extra weights, as before.
+- **The fit is fixed** (15:40 UTC, five of the 100 test files made and none read): [`chance-counting.json`](results/tens/chance-counting.json), the curves without the 64 extra weights, as before.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 

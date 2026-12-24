@@ -2038,3 +2038,12 @@ The app's rooms and its luck ask Zen #38 how many points the next 100 pieces wil
 - **Beside it:** how often and how far each goes below zero, and how often topping out raises the race score by more than 200.
 - **If only 1 fails,** a short extra training near death that keeps its play. A separate small network only if that fails too.
 - **Then luck is measured again with it:** the 3,700, the pulls for each setting and past ±2, the suggested settings and the example boards.
+
+### Luck, measured again with it (fixed 24 December, 01:49 UTC, before any of its games)
+
+Luck is judged by each piece's best landing: its points now plus `nes-value`'s next 100 pieces, with the curve. **Players:** `nes-value` as the app plays it (pieces left worked out from the lines), alone and slipping on 2%, 5% and 10% of moves, and dist5. The app's 130-line game.
+
+- **A typical game's luck** is its place among the player's own ordinary games by the luck of its pieces, on the bell curve: the median over the games. A level of 1 should be about one deviation.
+- **Choosing**, 3,500 ordinary games (1 on) and 400 at each pull (2,100,001 on), with 3,700 standing in: the new number divides the pull so that ±1 gives 1.00 on average over the five players, both signs together, rounded to 50. Then each half level gets the pull that gives it on average, rounded to .05. Past ±2 the pull goes on as steeply as from ±1.5 to ±2.
+- **Test**, 500 fresh games a level and player, 5,000,001 on: a typical game within .4 of its level for every player that finishes most games, as before. ±3, ±5 and ±10 are reported, not tested.
+- **Suggested settings** in rooms: the rule stays 4 × ln(pace ratio) either way unless fresh room games, 1,000 a level and player, say another number from 6 to 10 in place of its 8 brings matches closer to even by more than 1 point on average.

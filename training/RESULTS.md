@@ -5826,6 +5826,35 @@ The typical game's place among 3,500 ordinary ones by the luck of its pieces, on
 
 [Every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
 
+#### A race score that never goes below zero
+
+**`nes-value` with a curve on its output can replace Zen #38 for the TurboStack app's race score and luck: it forecasts the next 100 pieces better on boards that come from play, never goes below zero, and picks winners as well. It failed one of the three tests I'd fixed, because of random junk boards.** The points to come are 500 × (x + √(x² + .01)), x being the network's output with 100 pieces left ([exact arithmetic and test boards](app/README.md#keep-it-above-zero)). No training.
+
+Points `nes-value` itself then made in the next 100 pieces, against the forecasts. A typical miss is the root of the mean squared error, most of it luck.
+
+| Boards | Points that came | Zen #38 | With the curve | Typical miss: #38 | With the curve |
+|---|---:|---:|---:|---:|---:|
+| Its own games and ones with 2-30% slips, stack under 13 | 8,182 | 7,058 | 8,463 | 2,071 | **1,736** |
+| Slipping games, stack 13 and up | 4,463 | 3,469 | 4,648 | 2,274 | **1,975** |
+| From play, height 14 | 5,874 | 4,834 | 6,046 | | |
+| From play, height 15 | 4,378 | 3,238 | 4,409 | | |
+| Random junk, under 13 | 1,901 | 4,199 | 5,076 | **2,767** | 3,558 |
+| Random junk, 13 and up | 1,119 | -1,230 | 2,801 | 12,375 | **2,191** |
+
+- **The failed test:** I'd asked for a mean within 10% at every height from 10 up. It's 11 to 14% too high there. A fifth of my boards were junk, and that's where it all comes from: on boards from play it's 1 to 6% too high at every height. Nobody's game makes boards like that, so it wasn't trained further.
+- **Below zero:** without the curve `nes-value` does it as well, on 20% of boards 15 high and down to -6,518. #38: 24%, down to -106,446.
+- **Topping out raised the race score by more than 200** in 30% of 1,851 deaths with #38 and 42% with plain `nes-value`. With the curve, in none: 39 points at most.
+- **Picking the winner,** read every 25 pieces to 300 in about 500 pairs of equal players each:
+
+| Player | #38 right | With the curve | Difference |
+|---|---:|---:|---:|
+| `nes-value` | 68.9% | 69.0% | +0.1 ± 0.2 |
+| dist5 | 70.0% | 70.1% | +0.1 ± 0.3 |
+| dist5, slips 5% | 83.8% | 83.6% | -0.1 ± 0.2 |
+| dist5, slips 10% | 93.8% | 94.0% | +0.3 ± 0.1 |
+
+39,000 boards from 8,000 starts, 1,000 games of 400 pieces a player. [Every kind of board and height](results/forecast/boards.csv), [races](results/forecast/races.csv), [deaths](results/forecast/topouts.csv). [`src/aheadcheck.c`](src/aheadcheck.c), [`tools/aheadcheck.py`](tools/aheadcheck.py).
+
 #### What each player will finish on, shown live
 
 **One small network gives honest chances of every final count for any steady player, from strong to very weak, once it knows roughly how many Tetrises they usually make. Three games are nearly enough to know that, and ten are plenty. It's wrong for a player who is careful in some games and careless in others.** Andrew's idea, for the 100-piece game with a known last I. Rules and measures were [fixed beforehand](PLAN.md).

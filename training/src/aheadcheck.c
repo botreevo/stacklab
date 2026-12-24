@@ -6,7 +6,6 @@
    gcc -std=gnu11 -O3 -march=native -ffast-math -w -Isrc src/aheadcheck.c -lm -o aheadcheck */
 #define APPLUCK_PARTS
 #include "appluck.c"
-#include "nesvalue.h"
 typedef struct{uint16_t rows[20];float zen,nes,came;uint32_t start;uint8_t kind,step,height,out;}Row;_Static_assert(sizeof(Row)==60,"no holes");
 static int tall(const Board*b){for(int y=0;y<20;y++)if(b->rows[y])return 20-y;return 0;}
 static int best(const Board*b,const Board*a,int m){int k=0;float v=-1e30;for(int i=0;i<m;i++)if(!a[i].finished){float q=a[i].score-b->score+1000*nes(a+i,340);if(q>v)v=q,k=i;}return k;}

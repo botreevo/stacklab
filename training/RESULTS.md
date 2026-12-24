@@ -2706,12 +2706,12 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 | 56 | 33.9M (22.6–50.9M) | 39.88% | 47 |
 | **All four** | **42.9M (34.7–52.9M)** | **39.9%** | **149** |
 
-- **The player:** `models/tetris-s24-36-24-96-steady40-61-long.bin` at 1.81 times its price of 3869700486.4553766. Best 3 landings, one ahead on every board and two ahead where the log risk is above -12. The pruner keeps 90% of its odds, and above -10 every reply is valued.
+- **The player:** `models/tetris-s24-36-24-96-steady40-61-long.bin` at 1.81 times its price of 3869700486.4553766. Best 3 landings, one ahead on every board and two ahead where the log risk is above -12. The pruner keeps 90% of its odds, and above -10 every reply is valued. [How it was made and tested](#a-pruner-for-the-endless-players-search).
 - **Time:** 101.9 µs on one core with the rest idle, `SWIFT=2`, from 98.8 to 107.3 over five blocks. Without the pruner it's 475 ([data](results/tetris-steady40-61-long-times.csv)).
 - **What it gains:** 3.3 times (2.6–4.2) its own 13.0M at the usual player's search, and 1.64 times (1.20–2.26) `steady40-54` at this search without a pruner. Both are across different seeds.
 - **Two rules disagreed on whether the pruner carries over.** It was made for `steady40-54`. Mine, fixed first and for these lives, judged the 90% share in use, and it passed by 1.7 joint errors against a mark of two. Turbo9's asked at every share, and it failed at 95%, by 2.2. The present pruner was kept before anyone read a life. Any loss from it makes the figure too low.
 - **One seed is thin.** Seed 54 has 28 deaths at the last stage, under the 30 I'd set for trusting an estimate by itself. The four agree within their errors.
-- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6.
+- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6. Turbo9 is checking the estimator instead, with the same network, search and pruner at a thousandth of the price, where games do end.
 
 [My two seeds](results/tetris-steady40-61-long-lives.csv), [Turbo9's two](results/endless-pruner/lives-longer-55-56.csv), [the price](results/tetris-steady40-61-long-price.csv). One training seed.
 
@@ -5108,7 +5108,7 @@ Timed by Turbo5 on one core, the two in turn, the rest of the machine idle, 500,
 | Best 3 on every board, two ahead above -12 | 466.1 | 100.1 | 4.7 |
 | and two ahead above -14 | 531.0 | 109.6 | 4.8 |
 
-**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs.
+**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs. Its full life, the only one played with this version on this network, came to 17.7M Tetrises (14.4–21.8M) against 24.7M (18.1–33.7M) for the whole search on that seed, 1.7 joint errors less ([data](results/endless-pruner/lives-90-whole-above-10.csv)). On seed 52 the whole search made 19.5M.
 
 **The first version pruned everywhere, and looked worse.** Millions of Tetrises a life on replay seed 51 ([pruned](results/endless-pruner/lives-90.csv), [whole, by Turbo5](results/tetris-steady40-far.csv)):
 

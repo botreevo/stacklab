@@ -1465,6 +1465,35 @@ The pruner's fit now takes [10 minutes, not 50](RECIPE.md#a-shorter-pruner-step)
 - **Cost:** every part from the script's log. Expected 2.4 hours and 9.6 core-hours held at the first run's speed, less on this machine.
 - **Expected:** 0.12 to 0.24 behind.
 
+## What does less training buy the 40% endless player? (fixed 24 December, 14:41 UTC, before any of these lives)
+
+[The 43-million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) took about 25 core-hours from random weights, counting one start. Requested by the coordinator: Tetrises a life against core-hours, everything else alike, from seed 61's line.
+
+**Runs that were finished, not states saved on the way.** The learning rate falls over a run's last quarter, and until then the player is much worse: [37,000 updates unfinished made 2.9M](results/tetris-larger-steady40-100k-check.csv) at the usual search, where [19,500 finished made 4.1M](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate). Someone who stops after so many hours would let the rate fall first. All of these are seed 61 from the same first 4,000 updates:
+
+| Player | Updates | Core-hours, one start | With all four starts |
+|---|---:|---:|---:|
+| tenth, to be trained here | 10,000 | 2.6 | 5.2 |
+| `steady40-61-short` | 19,500 | 5.2 | 7.8 |
+| `steady40-61` | 50,000 | 10.7 | 13.3 |
+| `steady40-61-long` | 100,000 | 25.1 | 27.7 |
+| check: `steady40-61-long-at50000`, unfinished | 50,000 | | |
+
+Hours are from the training logs, four cores held after the start. The check has the same updates as `steady40-61` and never had its rate lowered.
+
+- **The new one:** `ALL=10000 tools/endless40.sh`, seed 61, `SWIFT=1`. Its network at 7,000 has to be byte for byte the stored `steady40-61-at7000`, as nothing differs until 7,500.
+  - **Changed at 14:44 UTC, before either network existed here:** the exact check is at 4,000, against `steady40-61-at4000`. Past that the four-thread part carries on from the last save, which goes by the clock (3,900 for Turbo14's), so the sums can round differently. At 7,000 the log is compared instead.
+- **Search, the same for all:** `3@-16+2x3@-12`, Turbo9's pruner at 90%, everything searched above log risk -10. `SWIFT=2`.
+- **Does the one pruner serve them all?** Offline on each finished network, by `endlessprune.sh judge`, as Turbo5 judged `steady40-61-long`: the gain kept at 90% under -14, from -14 to -10, and from -14 to -10 towards danger. If any is below `steady40-61-long`'s (98.1 ± 0.7, 99.0 ± 0.9 and 99.4 ± 0.2%) by more than two joint errors, that network gets a pruner of its own, made the same way, and whichever keeps more under -14 is used.
+- **Price:** each at the one that gives 40.0 ± 0.3% Tetrises on play seed 61, 2 million pieces. `steady40-61-long` keeps its 1.81.
+- **Equal time:** one core, the rest idle, in turn, five blocks of 100,000 pieces. If one is outside 95 to 110 µs, the line for two ahead moves until it fits, before any life.
+- **Lives:** `searchlives.py`, replays 10, 20, 10, 10, seeds 121 to 128 for the four finished ones, which nothing has used, and 121 to 124 for the check. Eight, because one seed's error is about 21%. That makes a ratio's error about 10%, and 1.3 times would be 2.5 errors: seen about 7 times in 10. Four would see it 4 times in 10.
+- **Read as a curve.** Each step up is given as a ratio with its range, seed by seed. A step pays if its range is above 1, and it's worth its hours to most people if it's at least 1.3. The unfinished check is given against `steady40-61`.
+- **Limits known now:** one start, with training luck in none of the ranges. The pruner was made on another line. Lives are replay estimates, and [Turbo5 is testing those](#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc) against real deaths.
+- **Expected:** 13M, 22M, 33M and 43M, and the unfinished one at about half of `steady40-61`.
+
+Afterwards, one command from random weights to that player. It isn't run whole without asking the coordinator.
+
 ## What does less training buy? (fixed 24 December, 11:05 UTC, before any of these players or races)
 
 "Within x of the record for y core-hours" is what people will ask about [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed). Requested by the coordinator. A rough curve is enough. All from the saved states of seed 20261224, and hours are for the whole run, held cores and all, not only its training.
@@ -1489,6 +1518,8 @@ The pruner's fit now takes [10 minutes, not 50](RECIPE.md#a-shorter-pruner-step)
 - **To be read as a curve, with no pass or fail.** Two things are compared: the two 5-hour players, which says whether playouts are worth more than the training they replace, and the whole recipe's new settings against its old ones, to be called no worse on the pruner rule below: less than two errors behind, 95% range above −0.04.
 - **Limits known now:** one seed and one copy of each. The whole player with new settings was played out with the old pruner. Its training is the same run, so this isn't a new seed.
 - **Expected,** behind the record: 0.7 at 2.4 hours, 0.35 at 5 with either split, 0.18 for both whole players.
+
+**Done 14:40 UTC.** Behind the record: 0.55 ± 0.02 at 2.4 core-hours, 0.33 ± 0.02 at 4.9 with more training, 0.27 ± 0.02 at 5.7 with playouts, 0.18 ± 0.02 whole with the new settings, 0.17 ± 0.02 as first run. New settings less old: −0.006 ± 0.017, low end −0.040, which just misses the rule. [Write-up](RECIPE.md#what-less-training-buys).
 
 ## Can the recipe's pruner step be cut, or dropped? (fixed 24 December, 06:14 UTC, before any of these pruners, tables or races)
 
@@ -3472,7 +3503,8 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 **The player** is the same in all but the price on dying: `steady40-61-long`, `3@-16+2x3@-12`, 90% kept, everything searched above -10. A thousandth of its price makes it die often. Seen before this was fixed: 200,000 pieces at each of eight prices, which gave a 58.4% Tetris rate and no death at that one.
 
 1. **Estimate first,** [`searchlives.py`](tools/searchlives.py), seeds 57 and 58, replays 10, 20, 10, 10, as for the four lives. If a life comes out under 0.5 or over 2.5 million pieces, the price moves ten times up or down, once, and that estimate counts instead.
-2. **Then real lives:** 50 times the estimated life in pieces, fixed before they start, on fresh streams from 57001, and capped at four hours of four cores. All of it counts, however many deaths come.
+   At 14:38 UTC, before any replay had been counted: the ordinary play that finds the starts is cut from 2 million pieces to 500,000. At this price it goes over -13 about 15,000 times a million pieces, 35 times as often as at 40%, so that's still over 7,000 starts.
+2. **Then real lives:** 50 times the estimated life in pieces, fixed before they start, on fresh streams from 157001 (first written as 57001, which the estimate's own play on seed 57 uses; changed before either was read), and capped at four hours of four cores. All of it counts, however many deaths come.
 3. **Judged by** deaths seen over deaths expected, with both errors. **It holds** if that's within two joint errors of 1. If it holds, the four lives' interval is given again with this check's error added. If it fails, the 43 million is said to be unconfirmed, and the reason is looked for before estimating again. It isn't multiplied by the ratio, as a ratio found where lives are hundreds of times shorter needn't carry over (changed at the coordinator's asking, 14:23 UTC, before any estimate or real life was in).
 4. **What it can't show:** whether it still holds for a life several hundred times as long. Only the method and the build are checked.
 

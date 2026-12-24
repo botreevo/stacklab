@@ -1847,6 +1847,18 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 
 **Starts:** seeds 71 to 74, 4,000 updates each. **A start counts if at least 20% of its lines are Tetrises, and columns 1 and 10 together make at least half of its Tetrises,** in 300,000 pieces of clean play. The lowest seed that counts goes on, and strength isn't looked at. If none counts, seeds 75 to 78 do the same with `EDGE=1`. If none of those does, the one of all eight with the largest share in columns 1 and 10 goes on, and the result says so. Turbo10 uses the same seeds and rule. If our networks at 4,000 updates are identical, the two runs share a start, and both write-ups say that.
 
+**The starts (24 December, 01:12 UTC, before training went on): seed 71 goes on.** Clean play, 300,000 pieces each:
+
+| Seed | Price, Tetrises | Tetris rate | Column 1 | Column 10 | Together | Counts |
+|---|---:|---:|---:|---:|---:|---|
+| 71 | 10 | 54.4% | 30.2% | 24.1% | 54.3% | yes |
+| 72 | 10 | 51.6% | 13.6% | 57.7% | 71.3% | yes |
+| 73 | 10 | 56.0% | 26.8% | 22.7% | 49.5% | no |
+| 74 | 31 | 61.7% | 17.4% | 64.3% | 81.7% | yes |
+
+- **It only just counts, and hasn't settled on one well.** 74 looks better placed, at a higher rate with one main well, but strength was not to be looked at.
+- **Turbo10's run at 65% goes on from the same network.** Seeds 71 to 73 are identical, file for file, because both prices fell to the floor alike. So the two runs are not independent starts: a poor start would hurt both.
+
 **At 12,500 updates:** only the main well, the rate and the price. It stops there only if clean play is more than 5 points from 60%, which would mean the price can't hold it.
 
 **Judging, as the larger dial was [with search](#how-long-does-the-larger-dial-live-with-search-at-54-to-64-fixed-23-december-2028-utc-before-any-life):** Tetrises a life at 60%, best 3 landings one ahead on risky boards, [`tools/searchedlives.py`](tools/searchedlives.py), 4M pieces, replay seed 47. The dial makes 127,000 (115,000–140,000) at 60.1%.

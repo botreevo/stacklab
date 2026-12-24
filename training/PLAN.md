@@ -3102,7 +3102,7 @@ Approved by the coordinator. [Search is close to used up](RESULTS.md#search-is-c
 
 **Seed 1, read 18:33 UTC: the new draw leads by 3.4 ± 1.3 with luck out, 2.7 standard errors, so it's in the middle and seed 2 decides.** 1,024 races without search on blocks 606–609, read once, before anything of seed 2 was opened. The new draw made 635.9 ± 2.7 Tetrises, 633.4 ± 0.9 with luck out, 66.1% of lines as Tetrises, 149 races ended early; the record network 630.7 ± 2.8, 629.9 ± 0.9, 65.6% and 146. No race had none. As played the lead is 5.2 ± 4.0. [Every race](results/grown-dial/race-draw.csv), read by [`racedraw.py`](tools/racedraw.py).
 
-**Seed 2, read 18:47 UTC: it goes on by the rule, but the repeat alone shows nothing.** The new draw leads by 1.0 ± 1.3 with seed 2, and the mean of the two is 2.2 ± 0.9, 2.5 standard errors, where at least 2 and more than two were asked for. The mean leans on seed 1, which was known to be good when seed 2 became the judge ([results](RESULTS.md#training-the-10000-piece-dial-at-its-races-prices-probably-a-little-better)).
+**Seed 2, read 18:47 UTC: it goes on by the rule, but the repeat alone shows nothing.** The new draw leads by 1.0 ± 1.3 with seed 2, and the mean of the two is 2.2 ± 0.9, 2.5 standard errors, where at least 2 and more than two were asked for. The mean leans on seed 1, which was known to be good when seed 2 became the judge ([results](RESULTS.md#training-the-10000-piece-dial-at-its-races-prices-nothing-left-of-it-with-search)).
 
 **The race with search, if seed 2 lets it go on (fixed 18:35 UTC, before seed 2's races are opened).** The seed 1 network, whichever seed does better. Its pruner is fitted meanwhile, as the record network's was, and dropped if the rule fails.
 
@@ -3110,6 +3110,8 @@ Approved by the coordinator. [Search is close to used up](RESULTS.md#search-is-c
 - **Races:** 1,024 of 10,000 pieces on blocks 600–603, once, paired with the record player's stored ones there, luck out. This network and its pruner have never played there. Expected error 0.9.
 - **It goes to a proposal for a reserved confirmation** with a lead of at least 2 and more than 2.5 standard errors. Otherwise it isn't raced again.
 - **Expected:** 1 to 3. The record network's own lead shrank with search.
+
+**Done, 20:12 UTC: with search it leads by 0.5 ± 0.8, so it isn't raced again** ([results](RESULTS.md#training-the-10000-piece-dial-at-its-races-prices-nothing-left-of-it-with-search)). Both took 1.12 ms a move before the races and 1.04 after, so 97% was kept as it was. The pruner had the same 37,376 steps as the record's, but on four threads.
 
 ## Does the 10,000-piece record still gain from more time? (fixed 24 December, 12:51 UTC, before any of its races)
 
@@ -3509,6 +3511,8 @@ In the [new record's](RESULTS.md#1000-pieces-confirmed) races, dying with over 3
 - **Limits:** the judge is the label player, weaker than the record player, with the record network's own values after 30 pieces, and 88 points a piece for a death is a fixed price. Gains are of changing one move and then playing as usual, added up.
 - **I expect it to fail.** Early deaths are mostly not visible in advance: the larger dial put only about 12% of its risk on its riskiest 1% of boards. I'd guess +0.05 to +0.10 on boards at 2% or more.
 
+**The trial, read 24 December, 20:36 UTC: about +0.07 to +0.08 Tetrises a race, half the mark** ([results](RESULTS.md#early-deaths-at-1000-pieces-choosing-better-wins-back-about-a-tenth)). It took 54 minutes, not 40. No full run has started. Proposed to the coordinator: don't do one, and drop playing out boards at risk at 1,000 pieces. If one is wanted anyway, 8,000 new races with only boards at 2% or more is about 50 minutes on four cores, for an error near 0.007.
+
 ## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:15 UTC, before any life at a new setting)
 
 Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life at 40%. The best player so far, `models/tetris-s24-36-24-96-steady40-54.bin` with the best 3 above log risk -14.6, makes [about 12 million](RESULTS.md#more-boards-searched-for-the-one-stage-40-player). Everything here is on the 16-bit build (`SWIFT=2`).
@@ -3667,6 +3671,12 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 - **A slip in this plan:** I wrote that the 40% player searches 1 move in 3,000 to 4,000 whole. That was `steady40-54` with less search. This one is above -10 only 1 move in about 20,000. I keep to 1 in 3,000 to 4,000 for the others as written (about 1 in 3,000), so they're a little safer from the pruner's mistakes than the 40% one. It's paid for in their time.
 - **Levels** are where replays start and stages end. They follow each player's own scale of risk, since the usual -13 to -4 would put nearly every board of the dials in danger.
 
+**Lives done (20:02 UTC):** 53.4M at 30%, 11.1M at 50%, 0.79M and 0.72M at 60%. [The curve](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40).
+
+**Real lives at 60%, fixed at 20:03 UTC before any was played:** 200 million pieces by each dial, streams 257001 and 357001 on, about four hours. The estimates expect 15.1 deaths and 16.7, or 31.8 together. All of it counts. It holds if the two together make 22 to 46, two joint errors either way.
+
+**Stopped by the coordinator (20:04 UTC), after about a minute and with no stream finished.** The check at a 59% rate already covers the method, and the machine goes to the question below.
+
 One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
 
 - **30%:** `steady40-61-long` at a few times its price.
@@ -3678,6 +3688,22 @@ One point a rate, beside the 40% one. **Networks that can play them,** by their 
 - **Price** for the rate within 0.5 points, from 2 million pieces on play seed 61, set before any life. Then nothing is tuned.
 - **Lives** on seeds 57 and 58, replays 10, 20, 10, 10. At 60% both dials are played and both are shown, with neither called the best unless it's played again on fresh seeds, 59 and 60, and then that life is the one given. That rate also gets real lives, to 30 deaths or more.
 - **Stops** after those: one pass, no second try at a rate. If a rate's time can't be brought to 110 µs, or a pooled error is over 20%, it's said so and left.
+
+## Is a network trained for 50% much better there than the 40% one at another price? (fixed 24 December, 20:04 UTC, before any of its training)
+
+At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40), a quarter of what it makes at 40%, but it was never trained for that. A small fair pair, asked by the coordinator, before anyone thinks of a long run at 50%.
+
+- **Trained for 50%:** `AIM=.5 SWIFT=1 ALL=19500 tools/endless40.sh`, from random weights, seed 61. It's the recipe and seed of `steady40-61-short` in everything but the rate its price aims at.
+- **Against:** `models/tetris-s24-36-24-96-steady40-61-short.bin`, 19,500 updates at 40%, at whatever price gives 50%.
+- **Same build?** Seed 61 at 40% is trained beside it for the 4,000 updates of the short start. Its log must match the stored one, or I find out why before going on.
+- **Its well:** columns 1 and 10 together must have at least half of its Tetrises after 4,000 updates, the rule the 40% start passed. Seeds 62 and 63 are started at 50% as well. If 61 fails, the lower of those that passes goes on, and the pair is then said to differ in seed too. If none passes, I carry seed 61's 40% start on with the price aiming at 50%.
+- **Player:** as on the curve. Best 3 on every board one ahead, 90% of the pruner's odds, `endless-steady40-54-by-losses-1.net` for both. Two ahead on about the riskiest 1 board in 1,000, a whole search on the riskiest 1 in 3,000 to 4,000, each by its own scale of risk.
+- **Time:** both timed in turns with the 40% player and scaled to its 101.9 µs. Both between 95 and 110, and within 5% of each other.
+- **Price:** each at 50 ± 0.5% over 2M pieces on play seed 61. All set before any life.
+- **Lives** by [`searchlives.py`](tools/searchlives.py), replays 10, 20, 10, 10, on replay seeds 57 to 60, new to both networks. All four are played whatever the first ones say. I expect an error of about 7% each, or 10% on the ratio.
+- **It passes** if the network trained for 50% makes at least 1.5 times the Tetrises a life, and the lead is over three errors. Then a long run at 50% is worth thinking about. One truly 1.5 times as good passes about half the time, one 1.8 times about 19 in 20. Below 1.5 the 40% network at another price is good enough for now.
+- **What it can't show:** training luck, as it's one seed each. The two 40% starts taken to 50,000 updates were 1.1 times apart.
+- **Cost:** about 8 core-hours to train and 9 to judge.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
@@ -4139,6 +4165,32 @@ More search, the search's own view and a longer-lived parent have each given not
 
 Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).
 
+**Three ahead passes, read once 24 December, 20:36 UTC: +5.18 ± 0.45 Tetrises a race on positions,** 400,000 of them; the ten largest now hold 43% of the variance, so it counts as settled ([results](RESULTS.md#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions)). By the rule the limit is 160 points: on odd files 80 keeps 89.7% of the gain, just short of 90. At 160 the even files give +4.83 ± 0.53. Four ahead, within 160, is running on the first 100,000 positions.
+
+### The race of the deeper look (fixed 24 December, 20:38 UTC, before any race with it but a few to try the program)
+
+Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/moregate.py`](tools/moregate.py).
+
+- **Player:** the record player, same network, pruner and share. When a rival among its three landings is less than 40 points behind two ahead, all such rivals are looked at three ahead, and the best is played. [`src/lookrace.c`](src/lookrace.c), Turbo3's, with `LOOK=0,1,0,0 MARGIN=40 TOP=3 DEEP=.97`. Without `LOOK` it replays a race of the record player move for move.
+- **Why 40 and not the rule's 160:** it asks on 25% of moves in place of 65% and keeps most of the gain: +4.54 ± 0.50 on even files. Chosen after seeing the table, but every limit from 20 up gave 3.8 or more on both halves.
+- **Races:** 1,024 of 10,000 pieces, blocks 600-603, against the record player's stored ones, luck out. Expected error 0.8. One command: [`tools/deeprace.sh`](tools/deeprace.sh). A first timing gave 1.98 ms a move against 1.11, with other programs running, so nearly twice as long; it's measured again on a quiet core.
+- **It passes with at least +2 Tetrises and more than 2.5 errors,** the larger of by race and by part. Then it and a version at the record's own time a move both go to fresh reserved blocks. The settings of that second one are chosen from positions meanwhile, not from these races.
+- **Expected:** +3 to +5. Races give less if the player errs in ways the judge, the same network, can't see.
+
+### The deeper look at the record's own time (fixed 24 December, 20:58 UTC, before any forecast or playout for it)
+
+The look costs about as much again as the whole search. Two savings pay for it, both in [`src/lookrace.c`](src/lookrace.c):
+
+- **Search only what is close.** Landings more than `FIRST` points behind the best by the network alone aren't searched, and a landing with no rival left is played at once. With `FIRST` out of reach it plays the same race move for move.
+- **Keep fewer replies:** a share of .97, .9, .8 or .7, two and three ahead.
+
+Steps, on the 400,000 positions already there:
+
+1. **Forecast** for every setting on odd files ([`tools/closeonly.py`](tools/closeonly.py)): what three ahead at .97 says of its choices against the record player's. No playouts. It leans towards .97, which is its own judge.
+2. **Time** of the best ones, in races on block 62, in turns with the record player. Only those within 3% of its time stay in.
+3. **Playouts,** as for the look itself, on odd files for the three best forecasts that are in time. The best by playouts is taken.
+4. **Its gain is read on even files alone,** luck out, with the check of the ten largest moves. At +2 Tetrises or more and over two errors it's a candidate for reserved blocks. Below that it isn't raced.
+
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)
 
 [The second 11,700 updates bought 3.6 ± 1.4 Tetrises](#what-did-the-record-dials-second-leg-of-training-buy-fixed-24-december-1730-utc-before-its-races-approved-by-the-coordinator) without search, so the dial isn't trained out. This is one leg of 46,800 more, from the record network, three times all it has had.
@@ -4152,6 +4204,16 @@ Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlo
 - **If the gate passes, the better seed on blocks 20-23 is the candidate.** Being picked there flatters its lead there, so only the next races give the size of the gain. It gets its own pruner, checked on dangerous boards, then 1,024 races with search on blocks 600-603 at the record's time a move, against the record player's stored ones. More than 2.5 standard errors goes to a proposal for a reserved confirmation.
 - **If it fails,** this recipe is taken as used up at 10,000 pieces.
 - **Expected:** 2 to 4 Tetrises without search.
+
+**The gate is now with search, on three seeds (20:15 UTC, 24 December, before any of these networks has been raced; the coordinator's change). This replaces the gate, the pick and the races above.** Turbo10's network trained at race prices led by 3.4 ± 1.3 Tetrises without search and by [0.5 ± 0.8 with it](RESULTS.md#training-the-10000-piece-dial-at-its-races-prices-nothing-left-of-it-with-search). So a gate without search misleads, and with search the error is smaller too.
+
+- **Three trials of one thing:** as that way of drawing prices makes no difference with search, seeds 5, 6 and 7 all count alike as 46,800 more updates. 5 and 7 drew prices the new way, 6 the old.
+- **Races:** each finished network with its own rate table and its own pruner, made as Turbo10 made its last one, at the record player's setting (best 3 two ahead, 1 reply, 97% of replies kept). 1,024 races on blocks 600-603, against the record player's stored ones (`grown97` in [new-pruner-97.csv](results/grown-dial/new-pruner-97.csv)), luck out. Time a move is measured beside the record player's on the same machine before the races; if it's more than 3% off, the share kept is set by time alone, first. All three seeds use Turbo10's script, `tools/dial-search-races.sh`.
+- **The rule:** the mean of the three, race by race, must lead by **at least 2 Tetrises and more than 2.5 standard errors,** the larger of the errors by race and by part of 64 races. Each seed is given beside it, and how far the seeds differ.
+- **If it passes,** the best of the three goes to fresh reserved blocks, given out by the coordinator, and only those give the size of the gain. **If not,** this recipe is taken as used up at 10,000 pieces.
+- **Read once, all together,** by Turbo11 with [`moregate.py`](tools/moregate.py). Turbo10 races seed 6, Turbo12 seed 5 and Turbo8 seed 7. Nobody looks at a score before the reading; row counts, times and errors in the program are fine.
+- **Dropped:** the races without search, and the special pruning of dangerous boards. The saves at 11,700 and 23,400 are only raced if the gate leaves a question they'd answer.
+- **Expected:** 1 to 3 Tetrises, so it may well miss. The second 11,700 updates bought 3.6 ± 1.4, but that was without search too.
 
 ## Could the 40% player learn from its own play on dangerous boards? A ceiling first (fixed 24 December, 18:45 UTC, before any position that counts)
 

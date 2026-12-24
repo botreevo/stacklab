@@ -1,0 +1,103 @@
+1600 races, 30 died early (1.9%), 13782 boards taken standing for 1038575 of 1047217 moves; 2.97 core-hours of playouts
+
+change only if ahead by 0 errors, 64 playouts a landing. big10 over .5: not to be trusted
+risk 0.000 to 0.007       568 boards,  22.22% of moves, -0.252 ± 0.134 a race, big10 0.50, deaths +0.23 ± 0.35 points, changes 26.44 a race, 0.1383 s a move
+risk 0.007 to 0.010      3456 boards,  63.83% of moves, -2.079 ± 0.178 a race, big10 0.13, deaths +1.05 ± 0.53 points, changes 78.02 a race, 0.5443 s a move
+risk 0.010 to 0.015      2691 boards,  11.48% of moves, -0.481 ± 0.061 a race, big10 0.21, deaths +0.13 ± 0.28 points, changes 12.79 a race, 0.0747 s a move
+risk 0.015 to 0.020       954 boards,   0.90% of moves, -0.029 ± 0.011 a race, big10 0.68, deaths -0.00 ± 0.05 points, changes 0.39 a race, 0.0016 s a move
+risk 0.020 to 0.030      1419 boards,   0.31% of moves, -0.007 ± 0.005 a race, big10 0.65, deaths -0.00 ± 0.02 points, changes 0.08 a race, 0.0003 s a move
+risk 0.030 to 0.050      1975 boards,   0.19% of moves, +0.003 ± 0.004 a race, big10 0.84, deaths -0.02 ± 0.01 points, changes 0.03 a race, 0.0001 s a move
+risk 0.050 to 0.100      1221 boards,   0.12% of moves, +0.015 ± 0.006 a race, big10 0.90, deaths -0.03 ± 0.02 points, changes 0.02 a race, 0.0000 s a move
+risk 0.100 to 1.010      1498 boards,   0.14% of moves, +0.051 ± 0.012 a race, big10 0.75, deaths -0.12 ± 0.04 points, changes 0.04 a race, 0.0000 s a move
+
+all at 0.000 or more    13782 boards,  99.17% of moves, -2.778 ± 0.233 a race, big10 0.18, deaths +1.24 ± 0.70 points, changes 117.81 a race, 0.7594 s a move
+all at 0.007 or more    13214 boards,  76.96% of moves, -2.527 ± 0.188 a race, big10 0.12, deaths +1.01 ± 0.61 points, changes 91.37 a race, 0.6211 s a move
+all at 0.010 or more     9758 boards,  13.13% of moves, -0.448 ± 0.063 a race, big10 0.20, deaths -0.03 ± 0.29 points, changes 13.35 a race, 0.0768 s a move
+all at 0.015 or more     7067 boards,   1.66% of moves, +0.034 ± 0.018 a race, big10 0.40, deaths -0.17 ± 0.07 points, changes 0.56 a race, 0.0021 s a move
+all at 0.020 or more     6113 boards,   0.76% of moves, +0.062 ± 0.015 a race, big10 0.50, deaths -0.17 ± 0.05 points, changes 0.17 a race, 0.0005 s a move
+all at 0.030 or more     4694 boards,   0.45% of moves, +0.069 ± 0.014 a race, big10 0.57, deaths -0.16 ± 0.04 points, changes 0.09 a race, 0.0002 s a move
+all at 0.050 or more     2719 boards,   0.26% of moves, +0.066 ± 0.014 a race, big10 0.62, deaths -0.15 ± 0.04 points, changes 0.06 a race, 0.0001 s a move
+all at 0.100 or more     1498 boards,   0.14% of moves, +0.051 ± 0.012 a race, big10 0.75, deaths -0.12 ± 0.04 points, changes 0.04 a race, 0.0000 s a move
+
+32 playouts, 0.015 up    7067 boards,   1.66% of moves, +0.022 ± 0.018 a race, big10 0.41, deaths -0.13 ± 0.08 points, changes 0.56 a race, 0.0010 s a move
+32 playouts, 0.02 up     6113 boards,   0.76% of moves, +0.054 ± 0.014 a race, big10 0.55, deaths -0.13 ± 0.05 points, changes 0.18 a race, 0.0002 s a move
+32 playouts, 0.03 up     4694 boards,   0.45% of moves, +0.065 ± 0.014 a race, big10 0.61, deaths -0.14 ± 0.04 points, changes 0.09 a race, 0.0001 s a move
+16 playouts, 0.015 up    7067 boards,   1.66% of moves, +0.006 ± 0.018 a race, big10 0.41, deaths -0.09 ± 0.06 points, changes 0.63 a race, 0.0005 s a move
+16 playouts, 0.02 up     6113 boards,   0.76% of moves, +0.049 ± 0.014 a race, big10 0.54, deaths -0.12 ± 0.04 points, changes 0.18 a race, 0.0001 s a move
+16 playouts, 0.03 up     4694 boards,   0.45% of moves, +0.060 ± 0.013 a race, big10 0.61, deaths -0.13 ± 0.04 points, changes 0.09 a race, 0.0000 s a move
+8 playouts, 0.015 up     7067 boards,   1.66% of moves, -0.000 ± 0.016 a race, big10 0.39, deaths -0.08 ± 0.07 points, changes 0.62 a race, 0.0003 s a move
+8 playouts, 0.02 up      6113 boards,   0.76% of moves, +0.038 ± 0.012 a race, big10 0.49, deaths -0.12 ± 0.04 points, changes 0.19 a race, 0.0001 s a move
+8 playouts, 0.03 up      4694 boards,   0.45% of moves, +0.050 ± 0.012 a race, big10 0.56, deaths -0.12 ± 0.04 points, changes 0.10 a race, 0.0000 s a move
+
+change only if ahead by 1 errors, 64 playouts a landing. big10 over .5: not to be trusted
+risk 0.000 to 0.007       568 boards,  22.22% of moves, +0.052 ± 0.078 a race, big10 0.85, deaths +0.23 ± 0.35 points, changes 7.31 a race, 0.1383 s a move
+risk 0.007 to 0.010      3456 boards,  63.83% of moves, -0.270 ± 0.075 a race, big10 0.32, deaths -0.04 ± 0.27 points, changes 19.24 a race, 0.5443 s a move
+risk 0.010 to 0.015      2691 boards,  11.48% of moves, -0.093 ± 0.030 a race, big10 0.52, deaths -0.13 ± 0.15 points, changes 3.26 a race, 0.0747 s a move
+risk 0.015 to 0.020       954 boards,   0.90% of moves, -0.005 ± 0.007 a race, big10 0.95, deaths -0.00 ± 0.03 points, changes 0.11 a race, 0.0016 s a move
+risk 0.020 to 0.030      1419 boards,   0.31% of moves, +0.004 ± 0.002 a race, big10 0.97, deaths +0.00 ± 0.01 points, changes 0.02 a race, 0.0003 s a move
+risk 0.030 to 0.050      1975 boards,   0.19% of moves, +0.007 ± 0.003 a race, big10 0.98, deaths -0.02 ± 0.01 points, changes 0.01 a race, 0.0001 s a move
+risk 0.050 to 0.100      1221 boards,   0.12% of moves, +0.013 ± 0.005 a race, big10 0.98, deaths -0.02 ± 0.01 points, changes 0.01 a race, 0.0000 s a move
+risk 0.100 to 1.010      1498 boards,   0.14% of moves, +0.046 ± 0.012 a race, big10 0.81, deaths -0.11 ± 0.04 points, changes 0.02 a race, 0.0000 s a move
+
+all at 0.000 or more    13782 boards,  99.17% of moves, -0.246 ± 0.114 a race, big10 0.42, deaths -0.10 ± 0.46 points, changes 30.00 a race, 0.7594 s a move
+all at 0.007 or more    13214 boards,  76.96% of moves, -0.298 ± 0.082 a race, big10 0.27, deaths -0.33 ± 0.31 points, changes 22.69 a race, 0.6211 s a move
+all at 0.010 or more     9758 boards,  13.13% of moves, -0.029 ± 0.033 a race, big10 0.43, deaths -0.28 ± 0.16 points, changes 3.44 a race, 0.0768 s a move
+all at 0.015 or more     7067 boards,   1.66% of moves, +0.064 ± 0.015 a race, big10 0.57, deaths -0.16 ± 0.05 points, changes 0.18 a race, 0.0021 s a move
+all at 0.020 or more     6113 boards,   0.76% of moves, +0.069 ± 0.013 a race, big10 0.62, deaths -0.15 ± 0.04 points, changes 0.07 a race, 0.0005 s a move
+all at 0.030 or more     4694 boards,   0.45% of moves, +0.066 ± 0.013 a race, big10 0.65, deaths -0.15 ± 0.04 points, changes 0.04 a race, 0.0002 s a move
+all at 0.050 or more     2719 boards,   0.26% of moves, +0.059 ± 0.013 a race, big10 0.70, deaths -0.13 ± 0.04 points, changes 0.03 a race, 0.0001 s a move
+all at 0.100 or more     1498 boards,   0.14% of moves, +0.046 ± 0.012 a race, big10 0.81, deaths -0.11 ± 0.04 points, changes 0.02 a race, 0.0000 s a move
+
+32 playouts, 0.015 up    7067 boards,   1.66% of moves, +0.040 ± 0.015 a race, big10 0.61, deaths -0.14 ± 0.05 points, changes 0.21 a race, 0.0010 s a move
+32 playouts, 0.02 up     6113 boards,   0.76% of moves, +0.053 ± 0.013 a race, big10 0.72, deaths -0.13 ± 0.04 points, changes 0.07 a race, 0.0002 s a move
+32 playouts, 0.03 up     4694 boards,   0.45% of moves, +0.055 ± 0.013 a race, big10 0.76, deaths -0.13 ± 0.04 points, changes 0.04 a race, 0.0001 s a move
+16 playouts, 0.015 up    7067 boards,   1.66% of moves, +0.031 ± 0.012 a race, big10 0.61, deaths -0.08 ± 0.04 points, changes 0.23 a race, 0.0005 s a move
+16 playouts, 0.02 up     6113 boards,   0.76% of moves, +0.041 ± 0.011 a race, big10 0.71, deaths -0.10 ± 0.03 points, changes 0.07 a race, 0.0001 s a move
+16 playouts, 0.03 up     4694 boards,   0.45% of moves, +0.045 ± 0.010 a race, big10 0.76, deaths -0.10 ± 0.03 points, changes 0.04 a race, 0.0000 s a move
+8 playouts, 0.015 up     7067 boards,   1.66% of moves, +0.018 ± 0.010 a race, big10 0.64, deaths -0.06 ± 0.04 points, changes 0.23 a race, 0.0003 s a move
+8 playouts, 0.02 up      6113 boards,   0.76% of moves, +0.028 ± 0.009 a race, big10 0.75, deaths -0.06 ± 0.03 points, changes 0.08 a race, 0.0001 s a move
+8 playouts, 0.03 up      4694 boards,   0.45% of moves, +0.033 ± 0.009 a race, big10 0.81, deaths -0.08 ± 0.03 points, changes 0.04 a race, 0.0000 s a move
+
+no playouts: the best landing by a deeper look, judged by all the playouts
+three ahead, 0 up       13782 boards,  99.17% of moves, +0.192 ± 0.065 a race, big10 0.82, deaths +0.03 ± 0.21 points, changes 5.96 a race, 0.0061 s a move
+three ahead, 0.01 up     9758 boards,  13.13% of moves, +0.104 ± 0.019 a race, big10 0.58, deaths -0.20 ± 0.07 points, changes 0.83 a race, 0.0006 s a move
+three ahead, 0.015 up    7067 boards,   1.66% of moves, +0.085 ± 0.015 a race, big10 0.58, deaths -0.21 ± 0.04 points, changes 0.13 a race, 0.0000 s a move
+three ahead, 0.02 up     6113 boards,   0.76% of moves, +0.078 ± 0.015 a race, big10 0.60, deaths -0.19 ± 0.04 points, changes 0.08 a race, 0.0000 s a move
+three ahead, 0.03 up     4694 boards,   0.45% of moves, +0.076 ± 0.015 a race, big10 0.62, deaths -0.17 ± 0.04 points, changes 0.06 a race, 0.0000 s a move
+three ahead, 0.05 up     2719 boards,   0.26% of moves, +0.070 ± 0.014 a race, big10 0.67, deaths -0.16 ± 0.04 points, changes 0.05 a race, 0.0000 s a move
+four ahead, 0 up        13782 boards,  99.17% of moves, +0.325 ± 0.093 a race, big10 0.73, deaths +0.19 ± 0.31 points, changes 13.16 a race, 0.0663 s a move
+four ahead, 0.01 up      9758 boards,  13.13% of moves, +0.126 ± 0.026 a race, big10 0.51, deaths -0.16 ± 0.11 points, changes 2.00 a race, 0.0070 s a move
+four ahead, 0.015 up     7067 boards,   1.66% of moves, +0.083 ± 0.017 a race, big10 0.61, deaths -0.23 ± 0.05 points, changes 0.19 a race, 0.0003 s a move
+four ahead, 0.02 up      6113 boards,   0.76% of moves, +0.081 ± 0.015 a race, big10 0.59, deaths -0.20 ± 0.04 points, changes 0.11 a race, 0.0001 s a move
+four ahead, 0.03 up      4694 boards,   0.45% of moves, +0.080 ± 0.015 a race, big10 0.61, deaths -0.19 ± 0.04 points, changes 0.07 a race, 0.0000 s a move
+four ahead, 0.05 up      2719 boards,   0.26% of moves, +0.072 ± 0.015 a race, big10 0.66, deaths -0.16 ± 0.04 points, changes 0.05 a race, 0.0000 s a move
+weighted, 0 up          13782 boards,  99.17% of moves, +0.266 ± 0.108 a race, big10 0.56, deaths +0.53 ± 0.42 points, changes 22.81 a race, 0.0724 s a move
+weighted, 0.01 up        9758 boards,  13.13% of moves, +0.126 ± 0.030 a race, big10 0.44, deaths -0.15 ± 0.13 points, changes 3.11 a race, 0.0076 s a move
+weighted, 0.015 up       7067 boards,   1.66% of moves, +0.086 ± 0.016 a race, big10 0.52, deaths -0.20 ± 0.06 points, changes 0.26 a race, 0.0004 s a move
+weighted, 0.02 up        6113 boards,   0.76% of moves, +0.083 ± 0.015 a race, big10 0.57, deaths -0.19 ± 0.05 points, changes 0.13 a race, 0.0001 s a move
+weighted, 0.03 up        4694 boards,   0.45% of moves, +0.080 ± 0.015 a race, big10 0.59, deaths -0.18 ± 0.04 points, changes 0.08 a race, 0.0001 s a move
+weighted, 0.05 up        2719 boards,   0.26% of moves, +0.072 ± 0.015 a race, big10 0.64, deaths -0.15 ± 0.04 points, changes 0.06 a race, 0.0000 s a move
+
+The looks by risk, and by even and odd races:
+three
+  0-0.007: 568 boards, weight 410, changed 6, +0.074 ± 0.042, even/odd races +0.031 +0.117, look 5.4 ms, gain a change +56.5 points sd 62, biggest [0.0153779  0.01831932 0.03125052] [-0.00796936  0.          0.        ]
+  0.007-0.01: 3456 boards, weight 193, changed 32, +0.014 ± 0.047, even/odd races -0.038 +0.065, look 6.7 ms, gain a change +4.6 points sd 84, biggest [0.01093649 0.01217449 0.01534104] [-0.03153948 -0.01717327 -0.00903586]
+  0.01-0.015: 2691 boards, weight 45, changed 27, +0.019 ± 0.012, even/odd races -0.017 +0.055, look 4.9 ms, gain a change +32.9 points sd 84, biggest [0.0033066  0.00497231 0.00821103] [-0.00274517 -0.00240043 -0.00174745]
+  0.015-1.1: 7067 boards, weight 2, changed 122, +0.085 ± 0.015, even/odd races +0.108 +0.063, look 1.2 ms, gain a change +779.2 points sd 1930, biggest [0.0031859  0.00444577 0.00575367] [-0.00102766 -0.00083126 -0.00082904]
+  0-0.01: 4024 boards, weight 224, changed 38, +0.088 ± 0.063, even/odd races -0.007 +0.182, look 6.5 ms, gain a change +20.5 points sd 83, biggest [0.0153779  0.01831932 0.03125052] [-0.03153948 -0.01717327 -0.00903586]
+  0-1.1: 13782 boards, weight 75, changed 187, +0.192 ± 0.065, even/odd races +0.083 +0.301, look 3.5 ms, gain a change +38.6 points sd 1662, biggest [0.0153779  0.01831932 0.03125052] [-0.03153948 -0.01717327 -0.00903586]
+four
+  0-0.007: 568 boards, weight 410, changed 14, +0.142 ± 0.063, even/odd races +0.034 +0.251, look 59.0 ms, gain a change +46.6 points sd 59, biggest [0.01831932 0.03125052 0.04419236] [-0.00796936 -0.00530131  0.        ]
+  0.007-0.01: 3456 boards, weight 193, changed 65, +0.056 ± 0.063, even/odd races -0.062 +0.174, look 72.5 ms, gain a change +9.0 points sd 88, biggest [0.01217449 0.01534104 0.01818838] [-0.03153948 -0.03091963 -0.01023281]
+  0.01-0.015: 2691 boards, weight 45, changed 67, +0.043 ± 0.020, even/odd races +0.023 +0.063, look 52.8 ms, gain a change +28.4 points sd 93, biggest [0.00497231 0.00573333 0.00821103] [-0.00541766 -0.00499878 -0.00340831]
+  0.015-1.1: 7067 boards, weight 2, changed 146, +0.083 ± 0.017, even/odd races +0.112 +0.054, look 14.1 ms, gain a change +535.0 points sd 1821, biggest [0.0031859  0.00444577 0.00575367] [-0.00646794 -0.00112191 -0.00102766]
+  0-0.01: 4024 boards, weight 224, changed 79, +0.199 ± 0.089, even/odd races -0.028 +0.425, look 70.6 ms, gain a change +21.3 points sd 85, biggest [0.01831932 0.03125052 0.04419236] [-0.03153948 -0.03091963 -0.01023281]
+  0-1.1: 13782 boards, weight 75, changed 292, +0.325 ± 0.093, even/odd races +0.107 +0.542, look 38.2 ms, gain a change +29.6 points sd 1390, biggest [0.01831932 0.03125052 0.04419236] [-0.03153948 -0.03091963 -0.01023281]
+weighted
+  0-0.007: 568 boards, weight 410, changed 23, +0.138 ± 0.067, even/odd races +0.021 +0.254, look 64.4 ms, gain a change +27.8 points sd 58, biggest [0.01831932 0.03125052 0.04419236] [-0.00982531 -0.00888313 -0.00874804]
+  0.007-0.01: 3456 boards, weight 193, changed 116, +0.002 ± 0.079, even/odd races -0.103 +0.108, look 79.2 ms, gain a change +0.2 points sd 80, biggest [0.01534104 0.01611879 0.01818838] [-0.03153948 -0.03091963 -0.01430881]
+  0.01-0.015: 2691 boards, weight 45, changed 108, +0.040 ± 0.026, even/odd races +0.028 +0.053, look 57.6 ms, gain a change +16.9 points sd 105, biggest [0.00683029 0.00772107 0.00821103] [-0.00617629 -0.00541766 -0.00508626]
+  0.015-1.1: 7067 boards, weight 2, changed 182, +0.086 ± 0.016, even/odd races +0.107 +0.064, look 15.3 ms, gain a change +398.9 points sd 1705, biggest [0.0031859  0.00444577 0.00575367] [-0.00268578 -0.00143696 -0.00112191]
+  0-0.01: 4024 boards, weight 224, changed 139, +0.140 ± 0.103, even/odd races -0.083 +0.362, look 77.1 ms, gain a change +8.5 points sd 78, biggest [0.01831932 0.03125052 0.04419236] [-0.03153948 -0.03091963 -0.01430881]
+  0-1.1: 13782 boards, weight 75, changed 429, +0.266 ± 0.108, even/odd races +0.052 +0.479, look 41.6 ms, gain a change +14.0 points sd 1191, biggest [0.01831932 0.03125052 0.04419236] [-0.03153948 -0.03091963 -0.01430881]
+boards with a choice 4055 mean playout ms a board 775.4711 landings 1.549992744159048

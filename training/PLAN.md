@@ -2554,6 +2554,8 @@ More search is worth [about 2 points of win share](RESULTS.md#a-few-playouts-dur
 
 ## Does aiming to win gain more with more time? (fixed 24 December, 10:53 UTC, before any of its games)
 
+**Done:** [it gains more](RESULTS.md#aiming-to-win-is-worth-more-with-more-time): +1.2, +2.4 and +3.3 points of win share, fast to slow, each ± 0.35.
+
 Aiming to win beats the best Tetris player [52.5 to 47.5](RESULTS.md#where-playing-to-win-gets-its-edge) in the same time a move. Is that worth more or less as both get stronger? Requested by the coordinator. Turbo6.
 
 - **Players:** the same network, pruner and table on both sides, 130 lines, empty boards, up to three ahead. One aims for Tetrises, the other to win with `goal-tetris-leaffit-65.bin`. Both get the same time a move, at three speeds:

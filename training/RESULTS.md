@@ -1531,6 +1531,26 @@ The check: on 240 new deals, today's player that aims to win plays its games aga
 - **Limits:** today's network plays on after each landing, which leans a little to today's player. A difference of a few tenths either way can't be seen here.
 - [Every changed landing](results/win/close-calls-gate.csv.gz), read by [`tools/wingate.py`](tools/wingate.py); [`src/winfit.c`](src/winfit.c) makes the labels, the fit and the check.
 
+### Aiming to win is worth more with more time
+
+**Given ten times the time a move, both sides alike, the edge of aiming to win grows from 1.2 to 3.3 points of win share.** The change, +2.1 ± 0.5, is over four errors, by the reading [fixed beforehand](PLAN.md#does-aiming-to-win-gain-more-with-more-time-fixed-24-december-1053-utc-before-any-of-its-games). I expected about the same at every speed, and was wrong.
+
+The same 12,000 new deals at each speed, 130 lines from empty boards, against the best Tetris player with the same network. Win share over 50%:
+
+| time a move, today's = 1 | luck out | plain | Tetrises, to win v rival | topped out, to win v rival |
+|---|---:|---:|---:|---:|
+| 0.3 | +1.2 ± 0.35 | +1.4 ± 0.4 | 23.89 v 24.54 | 34% v 29% |
+| 1 | +2.4 ± 0.35 | +3.0 ± 0.4 | 24.15 v 24.64 | 32% v 28% |
+| 3.2 | +3.3 ± 0.35 | +3.4 ± 0.4 | 24.22 v 24.71 | 31% v 26% |
+
+- **Where the rise is:** 0.3 to 1 gives +1.2 ± 0.5, and 1 to 3.2 gives +0.9 ± 0.4 (plain +0.4 ± 0.6). Each is just over two errors, so whether it's levelling off isn't known.
+- **At today's speed** it agrees with the 52.5 ± 0.4% [found before](#where-playing-to-win-gets-its-edge), on new deals.
+- **Not simply "less search, less edge":** with [no search at all](#playing-to-win-with-the-new-best-network) the edge was 2.5 ± 0.6. So the low figure at 0.3 may be partly about how short searches suit each player: the pruner and table were fitted for the usual speed. That wasn't tested.
+- **Whose clock:** equal time holds in the ordinary build, where the prices were set. The games ran in the faster build before [its correction was sped up](#the-win-player-in-the-faster-build). There the player aiming to win took 1.38, 1.36 and 1.26 times its rival's time, from fast to slow. Its extra time shrinks as its edge grows, so that doesn't explain the rise.
+- **Limits:** one network, at most three ahead.
+
+[Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
+
 ### A few playouts during play, at the closest calls: no better than more search
 
 **No gain at equal time: +0.1 ± 0.1 points of win share a game, so there was no race.** Playing the closest calls out as the game goes does help, but the same time spent on looking further ahead helps as much. [The plan](PLAN.md#a-few-playouts-during-play-at-the-closest-calls-fixed-24-december-0811-utc-before-any-network-or-player-for-it-is-built) was fixed first, and asked for at least 1.0 before a race.

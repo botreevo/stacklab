@@ -2021,6 +2021,8 @@ With 16-bit numbers the record player takes half the time a move it did. Asked b
 
 Times are taken again at the end, on an idle core, all settings in turn. No reserved block is used.
 
+**Added 01:45 UTC, after the rows above for the record network and `xs2-tetris-4` were read:** a better 13,342-weight network has been [taught since](RESULTS.md#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts). `results/small-step/said-2.bin`, with the start's table and pruner, plays blocks 0–15 without search and at 1, .3, .1, .06, .03, .01, .003 and .001, and becomes the small line. The record network also plays 1 and .06. The two lines cross where a straight line between points, on a log scale of time, gives them the same Tetrises, luck out.
+
 ## A forecaster for the app that never goes below zero (fixed 24 December, 01:40 UTC, before any of its training or test boards)
 
 The app's rooms and its luck ask Zen #38 how many points the next 100 pieces will bring. On boards stacked 13 rows or more it answers below zero, down to −42,000 on junk, so a player who dies there gains race score. A replacement of the same size: [`src/tocome.h`](src/tocome.h), at most 4,993 weights.

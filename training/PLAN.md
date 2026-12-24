@@ -1997,18 +1997,18 @@ With 16-bit numbers the record player takes half the time a move it did. Asked b
 
 Times are taken again at the end, on an idle core, all settings in turn. No reserved block is used.
 
-## A forecaster for the app that never goes below zero (fixed 24 December, 01:40 UTC, before any of its training or test boards)
+## A forecaster for the app that never goes below zero (first plan 24 December, 01:37 UTC; changed 01:45 UTC, before any test boards)
 
-The app's rooms and its luck ask Zen #38 how many points the next 100 pieces will bring. On boards stacked 13 rows or more it answers below zero, down to −42,000 on junk, so a player who dies there gains race score. A replacement of the same size: [`src/tocome.h`](src/tocome.h), at most 4,993 weights.
+The app's rooms and its luck ask Zen #38 how many points the next 100 pieces will bring. On boards stacked 13 rows or more it answers below zero, down to −42,000 on junk, so a player who dies there gains race score. The first plan was a new network of the same size. **Andrew doubts it needs to be small**, and `nes-value` is already in the app. So the first question is whether that one will do.
 
-- **What it forecasts:** the points this player makes in the next 100 pieces. The player lands each piece for the most points now plus #38's forecast, as #38 plays, with one difference: **it never tops out while another landing is there.** #38 can choose to, because it counts a lost game as 0 and a bad board as less than 0. Points stop at the top out. Always 100 pieces, never fewer.
-- **Never below zero:** the last step is (v + √(v² + .04)) / 2, in thousands of points. It's made of operations every machine rounds alike, so the page and the server get the same bits.
-- **Boards** ([`src/tocomelabels.c`](src/tocomelabels.c)): 35% from the player's own games, 25% from games with 2–30% slips, 20% from sloppier games with a stack of 10 rows or more, 20% junk up to 15 rows. Each start is played on, and its first 20 boards get labels. Chance is taken off with #38 as the judge, except on junk, where it judges badly and that would add noise. Starts 1 to about 100,000 to learn from; 500,001–504,000 to choose between trained networks.
-- **Two shapes:** #38's own (4,513 weights without its unused inputs), and one that spends those inputs on 16 facts of the board, such as column heights and holes (4,993). The facts have to earn their place: they're used only if they cut the squared error above chance by 5% or more on the choosing starts, as they'd be new code in the app.
-- **Test**, once, on starts 900,001–920,000, with #38 beside it:
-  1. Nothing below 0, on these and on a million random boards.
-  2. On the player's own games with stacks under 13 rows, squared error no worse than #38's (by more than two standard errors of the difference).
-  3. By stack height, 13 rows and up: mean forecast within 10% of the mean points, or within 100 points.
-  4. **Race score against winning:** fresh games of the strong player and of players who slip on 5% and 10%, in pairs of equal players, read every 25 pieces to 300. Each pair is won by whoever has more points at 400 pieces or, if both are out, more points at the end. The player ahead on the new race score must win at least as often as the one ahead on #38's, by more than minus two standard errors. Beside it: how often topping out raises the race score by more than 200.
-- **Passing is all of 1 to 4.** How well each plays by its own forecast is reported but doesn't count.
+- **Four forecasts:** Zen #38; `nes-value` told 100 pieces left; and each of them with a curve on its output, (x + √(x² + .01)) / 2 with x in thousands of points. The curve is never below zero, keeps the order of any two boards and gives an empty board less than a point more. It's made of operations every machine rounds alike.
+- **Truth:** the points `nes-value` makes in the next 100 pieces, told 340 left as in a match, one landing deep, never topping out while another landing is there ([`src/aheadcheck.c`](src/aheadcheck.c)).
+- **Boards:** starts 900,001–908,000: 35% its own games, 25% with 2–30% slips, 20% sloppier with a stack of 10 rows or more, 20% junk up to 15 rows. Each start gives boards 0, 5, 10, 15 and 20 pieces on.
+- **Races:** 1,000 games of 400 pieces, 95,000,001 on, for each of `nes-value`, dist5, and dist5 slipping on 5% and 10%. Players of a kind are paired, 1 with 2 and so on, and read every 25 pieces to 300. A pair is won by whoever has more points at 400.
+- **`nes-value` with the curve is good enough if:**
+  1. by stack height from 10 up, its mean is within 10% of the points that came, or within 150 points;
+  2. on the first two kinds of board under 13 rows, its squared error is no worse than #38's;
+  3. whoever is ahead on its race score wins at least as often as whoever is ahead on #38's, by more than minus two standard errors, for every kind of player.
+- **Beside it:** how often and how far each goes below zero, and how often topping out raises the race score by more than 200.
+- **If only 1 fails,** a short extra training near death that keeps its play. A separate small network only if that fails too.
 - **Then luck is measured again with it:** the 3,700, the pulls for each setting and past ±2, the suggested settings and the example boards.

@@ -264,7 +264,7 @@ The empty board at the start should give 28,371 before correction. **If yours is
 ## What we don't have
 
 - **A forecast for the player's own level.** It would need games by people.
-- **A network trained on the app's exact game.** This one was trained for the best score over a fixed number of pieces, and the formula for `n` bridges the gap. Training on 130 lines directly might gain a little; we haven't tried.
+- **A final network trained on the app's exact game.** `nes-value` was trained for the best score over a fixed number of pieces, and the formula for `n` bridges the gap. A trial network that is also shown the lines left scores 298 ± 33 points a game more, about 1%, of which about 184 is from knowing the lines and the rest from longer training ([results](../RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game)). It needs 18 more inputs and isn't exported for the app.
 - **Tests in the app itself.** We played its game in our own C program, which repeats eight of the app's published games exactly. Nothing here has run in a browser.
 
 How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, and the plan and results are in [PLAN](../PLAN.md) and [RESULTS](../RESULTS.md#networks-for-the-turbostack-app). `nes-value` is `models/taught/five-pair-1-24000-avg3000.bin`, and `pruner` is `models/pruner/five-642556484-8200-medium.net`. `record-value` is `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`, `record-pruner` is `models/pruner/tetris-only-1-24000-avg3000-medium.net`, and [`src/recordgame.c`](../src/recordgame.c) plays the app's games with the real player's search.

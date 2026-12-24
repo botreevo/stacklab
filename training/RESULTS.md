@@ -7025,7 +7025,7 @@ The proposed distillation loop remains untested. Keep A–D independent, teach f
 
 What may matter to later research:
 
-- **The end in lines, not pieces, costs little if the network is told a likely number of pieces left, not the least possible.** Told the least, it was no better than dist5 and topped out in 22% of games. Counting 84 cells left over at the end was best of four. A network that takes lines left hasn't been tried.
+- **The end in lines, not pieces, costs little if the network is told a likely number of pieces left, not the least possible.** Told the least, it was no better than dist5 and topped out in 22% of games. Counting 84 cells left over at the end was best of four. A network shown the lines left too [scores 298 ± 33 points a game more](#a-network-that-knows-the-lines-left-298-points-a-game).
 - **The record Tetris-only network makes level NES points** (+768 ± 80) but tops out in 34.1% of games. That was told 60 cells left over. Told 84, 23.8% on other games, for much the same points.
 - **The pruner does the same for a game that ends in lines:** 61 boards a move with it gain 504 ± 136 points over dist5, and 489 without it 627 ± 134 (games 1–1,000).
 - **Two pieces ahead (best 4 landings, best 3 replies) adds 381 ± 64 points** on the 4,000 fresh games at 711 boards a move instead of 489, +1,178 ± 74 over dist5. Three ahead (best 3, one reply) adds 88 ± 61 more at 2,213 boards.
@@ -7035,3 +7035,31 @@ What may matter to later research:
 - **Its forecast is low early in a game (−1,203 at 101 to 130 lines left), since it plays better with search than it did in training.** A table of eight numbers by lines left brings every stage within 140 points on its own play. On dist5's boards it stays about 700 low in the last 40 lines.
 - **For 100 pieces ahead it is within 80 points on its own play, where Zen #38 is 1,541 low.** The part that isn't a constant is nearly all luck, for both.
 - **16-bit weights change nothing. 8-bit ones, a scale to each output, lose 313 ± 127 points** in the value network and nothing measurable in the pruner.
+
+### A network that knows the lines left: +298 points a game
+
+**In the app's 130-line game, a network shown the lines left scores 298 ± 33 points a game more than the one that is only told a guess of the pieces left, about 1%.** The same size, the same search, 8,000 fresh games with the same pieces. That passes the mark set beforehand, 150 points and more than two errors. About 184 ± 32 of it is from knowing the lines. The other 114 ± 32 is from training longer, which a piece-counting network gets too.
+
+| Mean of two networks, app's search | Points | Tetrises | Tetris rate | Tops out |
+|---|---:|---:|---:|---:|
+| `five-pair-1` and `-2`, which the app is getting | 30,335 | 23.79 | 73.0% | 8.2% |
+| The same, trained as much longer on counting pieces | 30,448 | 23.90 | 73.3% | 7.8% |
+| **The same, trained on the app's game and shown the lines left** | **30,633** | **24.06** | **73.5%** | **8.5%** |
+
+| Difference, paired by game | Points | Tetrises | Tetris rate | Tops out |
+|---|---:|---:|---:|---:|
+| **Lines left, less `five-pair`** | **+298 ± 33** | **+0.27 ± 0.03** | **+0.5 ± 0.1 points** | **+0.3 ± 0.3 points** |
+| Longer training alone, less `five-pair` | +114 ± 32 | +0.11 ± 0.03 | +0.2 ± 0.1 | −0.4 ± 0.3 |
+| Lines left, less longer training | +184 ± 32 | +0.16 ± 0.03 | +0.3 ± 0.1 | +0.6 ± 0.3 |
+| Lines left, less `five-pair`, both looking two ahead (`-1` only, 4,000 games) | +270 ± 63 | +0.23 ± 0.06 | +0.3 ± 0.1 | +0.2 ± 0.6 |
+
+± is one standard error, from the games. How much another training run would differ isn't in it, but the two agree: +284 ± 45 and +312 ± 47 over the network each began as, +220 ± 44 and +149 ± 46 over the one trained longer.
+
+- **It learned to save a Tetris for the last line.** The last clear may run past 130, so a Tetris with one line left still pays 1,200. Of its finished games 55% end that way, against 34% for the other four networks.
+- **Most of the gain is in the last ten lines:** about 190 of 230 points, on 2,000 other games of the first network ([`tools/appstages.py`](tools/appstages.py)).
+- **It doesn't top out less.** It may do so a little more than the longer-trained ones, waiting for that last Tetris.
+- **The 184 should only exist in games that end at a number of lines.** A match with no last line has nothing to save a Tetris for, nor has a game that ends after so many pieces. That's reasoning: only the 130-line game was played.
+- It isn't a final network: 24,000 updates of plain self-play, one recipe, tried once. Its forecasts of points to come weren't checked.
+
+Networks: [1](models/lines-left/lines-left-1-24000-avg3000.bin) and [2](models/lines-left/lines-left-2-24000-avg3000.bin), for programs built with `LINESLEFT=1` and `CAP=130`. [Every game](results/lines-left/games.csv.gz), [how it's read](tools/lines_read.py), [plan](PLAN.md#what-does-the-app-lose-by-counting-pieces-in-a-game-that-counts-lines-fixed-24-december-0039-utc-before-any-training-or-scored-race).
+

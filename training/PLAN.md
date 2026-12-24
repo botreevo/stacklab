@@ -1794,7 +1794,7 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Expected:** searching +0.01 over the record, plain −0.03. A pass is unlikely, about one in ten.
 - **Cost:** about 5.5 core-hours of training and 3 of races, done about 08:15 UTC.
 
-## The recipe's last step on the 92,497-weight network (fixed 24 December, 06:50 UTC, before any of its playouts)
+## The recipe's last step on the 92,497-weight network (fixed 24 December, 06:39 UTC, before any of its playouts but one test chunk, 59999, not used)
 
 With search at the record network's time a move, the three 92,497-weight networks at 52,800 updates [average 0.212 ± 0.017 behind the record](RECIPE.md#is-the-time-better-spent-on-a-larger-network). The simple recipe's last step, [a fit to its own close calls played out](RECIPE.md#the-simplest-recipe-with-its-own-games-played-out), gave three 32,809-weight networks +0.081, +0.049 and +0.040. Does size pay once both sizes have had it? Requested by the coordinator.
 

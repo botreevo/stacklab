@@ -2899,6 +2899,8 @@ Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life 
 
 **Changed at 06:20 UTC, agreed with the coordinator, with only the -10 setting finished:** no direct run. More replay seeds (53, then 54) for the best settings instead, on fresh pieces, so their pooled figure isn't the one they were picked on. If a better network arrives, by more than its owner's error, it goes before seed 52 at the best two or three settings.
 
+**Changed at 07:30 UTC, after seed 51's first pass:** the two-ahead settings are replayed again with 10, 20, 10 and 10 replays a board, not 10, 5, 5, 5. My mistake: about one replay in 20 reaches the next level, so 5 a board left a quarter as many boards at each stage, and 2 to 7 deaths at the end. All four fail the rule of 30 above, so none is used ([the thin rows](results/tetris-steady40-far-thin.csv)). The new counts should give about 70. The change is made for all four, whatever they showed.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

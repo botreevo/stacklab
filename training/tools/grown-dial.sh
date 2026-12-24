@@ -8,6 +8,7 @@
 #   gate     10,000 pieces without search, blocks 20-23, 1,024 races, and their luck (4 cores, about 10 minutes)
 #   compare  less the larger dial after its own first 11,700 updates, on the same races, from results/grown-dial/gate.csv
 #   leg2     11,700 more updates the same way
+#            RAMP=200 lets the learning rate rise over the first 200. Without it the restart can wreck the network (results/grown-dial/restart-jolt.csv)
 #            LEG2=n makes it n updates. snap, running beside it, keeps its state from just before update 8,775, and short finishes that at 11,700
 #   table2   its rate table after leg 2
 #   pruner   its own pruner (2 cores for 15 minutes, then 1 for 50; steps are timed, so leave those cores free)
@@ -58,5 +59,5 @@ lives) mkdir -p "$out/lives"; export out m=$(ls "$out"/leg2/final-*) WIDTH=24 SP
  life(){ p=$(python3 tools/dialrates.py price "$out/rates2.csv" $2); if [ $1 = est ]; then f=$out/lives/est-$2; [ -s $f.csv ] || SEED=47 PIECES=4000000 SEARCH=3 SEARCH_ABOVE=$3 python3 tools/searchedlives.py $f.tmp life-$2=$m:$p > $f.out 2>&1 && mv $f.tmp $f.csv
   else f=$out/lives/direct-$2-$4; [ -s $f.csv ] || { SEARCH=3 SEARCH_ABOVE=$3 "$out/both" play $m $p $4 5000000 999999 > $f.tmp 2>/dev/null && mv $f.tmp $f.csv; }; fi; }; export -f life
  { echo est 60 -7; echo est 64 -6; for s in 1 2 3 4 5 6 7 8; do echo direct 64 -6 90$s; done; } | xargs -P ${WORKERS:-4} -L 1 bash -c 'life $0 $1 $2 $3';;
-*) sed -n 2,16p "$0"; exit 2;;
+*) sed -n 2,17p "$0"; exit 2;;
 esac

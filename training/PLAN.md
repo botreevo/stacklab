@@ -3908,4 +3908,9 @@ The record's network was [grown](#the-high-dial-grown-again-from-a-better-parent
 - **Its own pruner,** and dangerous boards searched whole, as in the endless player. The limit of risk is chosen before the races, on boards on the way to death from its own play, and written here first.
 - **Races:** 1,024 with search at the record's time a move, blocks 600-603, against the record player's stored ones, luck out. Expected error 0.9. A lead of more than 2.5 standard errors goes to a proposal for a reserved confirmation; otherwise it stops. If it wins, the finished 11,700 network plays the same races, to split the gain between the parent and the longer leg.
 - **Weak points:** one training seed. After leg 2 the last growth's lead shrank. A dial from this parent may die earlier: both regrown dials ended more races early than the larger one.
+- **Two seeds, changed 16:18 UTC while leg 1 trains, with no race of either played:** Turbo12 trains a second one, training seed 4, same parent, script and settings, on its own machine. Asked by the coordinator.
+  - **The gate is on the two together:** for each race, the mean of the two new dials' Tetrises less the first regrown dial's, luck out. They pass if that leads by at least 2 and by more than two standard errors, the larger of the two kinds as above. Neither is read before both are done; then each is given alone too, deciding nothing.
+  - If they pass, each takes its own leg 2 of 46,800 updates. Then both race without search again on blocks 20-23, luck out, and **the better one is the candidate:** it alone gets a pruner and the 1,024 races with search on 600-603. Those blocks play no part in the choice, so its lead there isn't flattered by it.
+  - If they fail, both stop.
+  - The extra 11,700 finish, for the parent's share, is needed for one seed only: this one.
 - **Expected:** 2 to 4 Tetrises. **Times (UTC):** gate about 17:00, leg 2 to about 19:20, pruner to 20:40, races to 21:40.

@@ -766,7 +766,7 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second 
 - Under the first rule for a lost goal, log loss a board: the table 1.173, the network 1.055. Teaching a board partly what the network says five pieces later (LAMBDA .7 or .9) gives 1.051 and 1.052. Random starting weights: 1.065. ([numbers](results/predict-training-first.csv))
 - Under Andrew's rule, with LAMBDA .8: 1.151 for the table, 1.035 for step 1's shape and 1.040 for one twice as wide from random weights. ([numbers](results/predict-training-second.csv)) More games, smaller networks and the final test weren't reached.
 
-## The network that predicts a weakened player, whichever it is (design, 24 December, 02:20 UTC; nothing trained)
+## The network that predicts a weakened player, whichever it is (design, 24 December, 02:10 UTC; nothing trained)
 
 Step 2b of [point 11](#what-counts-decided-by-andrew-23-december-sydney), by Turbo9. It takes over from [Turbo12's design for the dropped player](#predicting-how-a-weakened-player-will-do-written-23-december-2256-utc-before-any-network-was-trained-on-more-than-a-trial), whose programs mostly serve ([`src/predict.c`](src/predict.c)). It fits any weakened player with one slider and a goal. **Training waits for Andrew's choice of player.**
 
@@ -786,7 +786,7 @@ Step 2b of [point 11](#what-counts-decided-by-andrew-23-december-sydney), by Tur
 - **How many:** 100,000, 200,000, 400,000 and so on, up to 2 million. It stops when doubling gains less than .002 in log loss on the games to choose by, and the first board gains nothing either. The first board matters most, since a level is worked out from it alone, and it gets one label a game. A million games are about 5,000 for each of 20 settings and 10 goals, which is ± 0.7 points on a chance of one half before any smoothing.
 - **Seeds:** 82,000,000 on to learn from, 85,000,000 on to choose by (20,000), 86,000,000 on for the one final test (40,000).
 
-**Training:** plain cross-entropy from step 1's layers, LAMBDA .8, both as Turbo12's trials found best or as good. Two seeds. Then half and a quarter of the width, as this has to run in a browser.
+**Training:** plain cross-entropy from step 1's layers, LAMBDA .8, as in Turbo12's last trials. Two seeds. Then half and a quarter of the width, as this has to run in a browser.
 
 **How it's judged,** on the final games, once:
 1. **Log loss** a board, by setting, stage and goal, with errors by resampling whole games. Beside it, two cheap rivals: a smoothed table of (setting, pieces left, goal), and step 1's own ten chances corrected for the setting. The network must beat both at every stage from 90 pieces left down. If the second comes close, the simpler one wins.
@@ -807,7 +807,7 @@ Step 2b of [point 11](#what-counts-decided-by-andrew-23-december-sydney), by Tur
 
 So about 4 hours from Andrew's answer with a million games, and under 7 at most. A second machine halves the games' share.
 
-**The 600,000 games of the dropped player** are worth one use: a rehearsal, about an hour. They show whether the scoring, the corrected step 1 rival and the bins work, and how much loss still falls from 100,000 games to 600,000, which nobody has measured. That player redraws its weakness for every piece, so its games are noisier, and the number needed for the new player should be no higher. Nothing else is kept: no weights as a start, no figures, no bars moved because of them.
+**The 600,000 games of the dropped player** are worth one use: a rehearsal, about an hour. They show whether the scoring, the corrected step 1 rival and the bins work, and how much loss still falls from 100,000 games to 600,000, which nobody has measured. That player redraws its weakness for every piece, so its games are noisier, so the new player probably needs no more of them, though that is a guess. Nothing else is kept: no weights as a start, no figures, no bars moved because of them.
 
 ## One network, many strengths: units switched on in a fixed order (sample, written 24 December, 00:49 UTC, before any of its numbers)
 

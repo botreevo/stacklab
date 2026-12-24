@@ -39,7 +39,7 @@ static Table online,slow;
 #ifndef CLOCK
 #define CLOCK CAP
 #endif
-static float basis[CAP+1+DIAL+CLOCKED][INPUTS];
+static float basis[CLOCKS+1+DIAL+CLOCKED][INPUTS];
 static float logit(const Net *net,const Cache *c){
  float z=net->win[D];
 #if SWIFT>1
@@ -215,7 +215,7 @@ static struct {
 #define KEEPCLOCK (!DIAL&&THREADS==1) // a dial's inputs change with the price
 static int tabled; // how many times a cache was filled
 #if KEEPCLOCK
-static char clockKnown[CACHES][CAP+1]; // see cached
+static char clockKnown[CACHES][CLOCKS+1]; // see cached
 #endif
 static struct {float dense[F][D],residual[D][D];} level[CACHES] __attribute__((aligned(64))); // copies of the weights whose rows start on cache lines
 #define DENSE level[cacheAt].dense
@@ -349,7 +349,7 @@ static inline float finishSwift(const Net *net,const __m512 *a,Cache *c){
 }
 // The same sums in the same order, but every share is asked for before the first is needed, and the totals stay in registers.
 #if KEEPCLOCK
-static float clockShare[CACHES][CAP+1][D];
+static float clockShare[CACHES][CLOCKS+1][D];
 #endif
 static float cached(const Board *b,const Net *net,Cache *c){
  if(b->finished)return 0;

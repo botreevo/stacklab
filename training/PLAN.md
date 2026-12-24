@@ -1794,3 +1794,34 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 - **Better:** at least 165,000, 1.3 times the dial. **Level, within what one start can show:** 100,000 to 165,000. **Worse:** under 100,000.
 - **If it's level or better,** a second start is next, with the coordinator's yes. If it's worse, it's written up and closed.
 - One start can't show that the recipe is reliable, and the dial's figure with search is one seed too.
+
+## What does the app lose by counting pieces in a game that counts lines? (fixed 24 December, 00:39 UTC, before any training or scored race)
+
+Andrew will later choose between changing the TurboStack app's rules and a network that understands lines left ([its networks](RESULTS.md#networks-for-the-turbostack-app)). This puts a number on the second. It isn't the final network. Today five-pair-1 is told floor((10 × lines left + 84 − cells) / 4) pieces left.
+
+**First look: where the points and deaths fall.** Five-pair-1 with the app's search, games 300,001–302,000 ([`tools/appstages.py`](tools/appstages.py)): 30,431 ± 77 points, 8.2% top out.
+
+| Lines left | Points | Points a piece | Games that top out there | Guess less the pieces that came |
+|---|---:|---:|---:|---:|
+| 101–130 | 7,225 | 80 | 0.3% | +2.5, spread 5.0 |
+| 41–100 | 13,788 | 92 | 0.9% | +2.7, spread 4.9 |
+| 11–40 | 6,975 | 94 | 1.1% | +2.7, spread 4.9 |
+| 5–10 | 1,445 | 98 | 1.2% | +2.4, spread 4.8 |
+| 3–4 | 351 | 56 | 2.0% | +2.5, spread 4.5 |
+| 1–2 | 647 | 100 | 2.8% | +0.7, spread 4.9 |
+
+- **The guess is good:** two or three pieces too many at every stage.
+- **What it can't tell the network is how the game ends.** The last clear may overshoot, so with one line left a Tetris still pays 1,200 while a single ends the game for 40. 85.4% of finished games already end with a Tetris. If all did, that's about 155 points a game more, and without the deaths in the last four lines about 50 more. **So the end holds at most about 200 points a game,** 0.7%.
+- The rest of the game can't be bounded this way. One thing could matter there: of 130 lines, two can go in smaller clears without costing a Tetris (33 Tetrises are 132 lines).
+
+**So it's trained.** `LINES=1` in [`src/net.h`](src/net.h): the network keeps its guess of the pieces left and is shown the lines left too, by 14 bumps on a log scale and four inputs for the remainder by 4. Games in training end when 130 lines are cleared, overshoot and all, and the next starts on the same board, as with pieces.
+
+- **Start:** five-pair-1 and five-pair-2 with the new weights at 0. The start plays 400 of 400 games as five-pair-1 does. A first version with lines alone on the clock was dropped before training: it started 12,000 points a game worse, since clearing a line then looked like losing pieces.
+- **Training:** as the second half of their own recipe: 24,000 updates of self-play at .0001, the average over the last 3,000, two threads. Both seeds run to the end, and nothing is scored on the way.
+- **Control:** `nes-score-1` and `-2-48000-avg3000`, which are the same two networks after 24,000 more updates on the piece-count game. Without them, a gain could be the longer training.
+- **Games:** 400,001–408,000, which nothing has used, the same pieces for all six players: five-pair-1 and -2, the two controls, the two new ones. The app's search of today, best 3 looked at one piece ahead, `LEFTOVER=84`.
+- **Main test:** points a game, the mean of the two new networks less the mean of five-pair-1 and -2. Expected error about ±40.
+- **Worth it: at least 150 points a game and more than two errors above 0.** That's about a fifth of what the update to five-pair-1 brings the app, and 40% of looking a second piece ahead. Under it, I'd tell Andrew the choice can be made on other grounds.
+- **How much of it is the lines:** the new networks less the controls.
+- **Beside it:** each seed, Tetrises, Tetris rate, topping out, the table above for new network 1, and new network 1 against five-pair-1 looking two ahead (best 4, best 3 replies), 4,000 of the games.
+- No reserved blocks. My guess: about +100, mostly from the last ten lines.

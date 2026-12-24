@@ -7,6 +7,9 @@
    diallabels value MODEL [all] < PAIRS > CSV     PAIRS is pasted A and B from `choose`: what each one's landing is worth DEEP (5) pieces ahead
                                                   by MODEL, where they differ. With all, for A alone: the best of the search's three as well
    diallabels look MODEL DEPTH VALUES.csv < POSITIONS > FILE   the best of the search's three by a look DEPTH pieces ahead, and both looks' values
+   diallabels shares MODEL WITHIN SHARE.. < POSITIONS > CSV    for the search's three landings: worth by MODEL alone, then two and three ahead at each
+                                                  share of the replies kept. Three ahead only if a rival is under WITHIN points behind two ahead, else 0
+   diallabels take MODEL LANDINGS < POSITIONS > FILE   the same positions with the search's landing number so and so, one a line in LANDINGS (-1: its own choice)
    diallabels relabel MODEL < BOARDS > FILE       the same boards, labelled LABEL pieces behind
    diallabels play MODEL ROUNDS LENGTH SEED < PAIRS > CSV  second less first in Tetrises, played out: see playOn
    KIND  race     prices of a 10,000-piece race, any number of pieces left as likely, boards of ordinary searched play
@@ -105,16 +108,34 @@ int main(int argc,char **argv){
   return 0;
  }
  if(!strcmp(argv[1],"look")){
-  Place p;int far=atoi(argv[3]);FILE *csv=fopen(argv[4],"w");assert(csv&&far>2);fputs("position,setting,band,landings,two1,two2,two3,far1,far2,far3,taken_two,taken_far,us_two,us_far\n",csv);
+  Place p;int far=atoi(argv[3]);double within=getenv("WITHIN")?atof(getenv("WITHIN")):INFINITY;FILE *csv=fopen(argv[4],"w");assert(csv&&far>2);fputs("position,setting,band,landings,two1,two2,two3,far1,far2,far3,taken_two,taken_far,us_two,us_far\n",csv);
   for(long i=0;fread(&p,sizeof p,1,stdin)==1;i++){turn(p.setting);Board b=boardOf(p.rows),c[3];double v[2][3]={{0}};struct timespec t[3];
    clock_gettime(CLOCK_MONOTONIC,t);int n=three(&b,p.piece,c),k[2]={0};for(int j=0;j<n;j++)v[0][j]=deepWorth(&b,c+j,2);
-   clock_gettime(CLOCK_MONOTONIC,t+1);for(int j=0;j<n;j++)v[1][j]=n>1?deepWorth(&b,c+j,far):v[0][j];clock_gettime(CLOCK_MONOTONIC,t+2);
+   clock_gettime(CLOCK_MONOTONIC,t+1);
+   int ask=0;for(int j=1;j<n;j++)if(v[0][j]>v[0][k[0]])k[0]=j;for(int j=0;j<n;j++)ask|=j!=k[0]&&v[0][k[0]]-v[0][j]<within; // WITHIN: a rival this many points behind, or no deeper look
+   for(int j=0;j<n;j++)v[1][j]=ask?deepWorth(&b,c+j,far):v[0][j];clock_gettime(CLOCK_MONOTONIC,t+2);
    for(int a=0;a<2;a++)for(int j=1;j<n;j++)if(v[a][j]>v[a][k[a]])k[a]=j;
    if(!n){memset(p.landing,0,sizeof p.landing);p.points=-1;p.value=0;}else{rowsOf(c+k[1],p.landing);p.points=c[k[1]].score;p.value=v[1][k[1]];}
    fprintf(csv,"%ld,%d,%d,%d",i,p.setting,p.left,n);for(int a=0;a<2;a++)for(int j=0;j<3;j++)fprintf(csv,",%.2f",v[a][j]);fprintf(csv,",%d,%d",k[0],k[1]);
    for(int a=0;a<2;a++)fprintf(csv,",%.0f",1e6*(t[a+1].tv_sec-t[a].tv_sec)+1e-3*(t[a+1].tv_nsec-t[a].tv_nsec));fputs("\n",csv);
    assert(fwrite(&p,sizeof p,1,stdout)==1);}
   assert(!fclose(csv));return 0;
+ }
+ if(!strcmp(argv[1],"take")){
+  Place p;FILE *in=fopen(argv[3],"r");assert(in);while(fread(&p,sizeof p,1,stdin)==1){int k;assert(fscanf(in,"%d",&k)==1);
+   if(k>=0){turn(p.setting);Board b=boardOf(p.rows),c[3];int n=three(&b,p.piece,c);assert(k<n);rowsOf(c+k,p.landing);p.points=c[k].score;}
+   assert(fwrite(&p,sizeof p,1,stdout)==1);}
+  return 0;
+ }
+ if(!strcmp(argv[1],"shares")){
+  assert(argc>4);double within=atof(argv[3]);printf("position,landings,own1,own2,own3");for(int a=4;a<argc;a++)for(int d=2;d<4;d++)for(int j=1;j<4;j++)printf(",%s%d_%s",d==2?"two":"far",j,argv[a]);puts("");
+  Place p;for(long i=0;fread(&p,sizeof p,1,stdin)==1;i++){turn(p.setting);Board b=boardOf(p.rows),c[3];int n=three(&b,p.piece,c);printf("%ld,%d",i,n);
+   for(int j=0;j<3;j++)printf(",%.2f",j<n?worthOf(judged(c[j]),c[j].score-b.score):0);
+   for(int a=4;a<argc;a++){pruneMass=atof(argv[a]);double v[3]={0},w[3]={0};int best=0,ask=0;for(int j=0;j<n;j++){v[j]=deepWorth(&b,c+j,2);if(v[j]>v[best])best=j;}
+    for(int j=0;j<n;j++)ask|=j!=best&&v[best]-v[j]<within;if(ask)for(int j=0;j<n;j++)w[j]=deepWorth(&b,c+j,3);
+    for(int j=0;j<3;j++)printf(",%.2f",v[j]);for(int j=0;j<3;j++)printf(",%.2f",w[j]);}
+   puts("");}
+  return 0;
  }
  if(!strcmp(argv[1],"value")){
   Place p[2];int all=argc>3;long i=0;puts(all?"position,left,setting,worth,best":"position,left,setting,first,second");

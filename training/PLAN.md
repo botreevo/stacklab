@@ -983,7 +983,7 @@ How often the goal is made, untrained to trained (first network), then the diffe
 | **Frozen, and a third network's output added** | Yes | Half as much again as the mix: three networks look at each landing instead of two | A bigger change |
 | **Frozen, with a correction to its weights** | Yes | As the mix | A small change |
 
-**I'd take the last one.** A setting's weights are today's + g x one learned correction of the same shape, plus its own biases, also corrections. g is the opinion's share of the say: 0 at full strength, .35 at weight 8, .92 at 170.
+**I'd take the last one.** (It failed its test twice, below.) A setting's weights are today's + g x one learned correction of the same shape, plus its own biases, also corrections. g is the opinion's share of the say: 0 at full strength, .35 at weight 8, .92 at 170.
 - **At 0 it is today's network, bit for bit,** and it's never updated there. As the opinion fades the network slides back into today's, so there's no jump at the top.
 - **A move costs what the mix costs,** about two looks a landing instead of one. The weights are added up once, when the setting is chosen, not at every move.
 - **The file** is about twice today's, 210 KB more, plus the early copy.
@@ -1010,6 +1010,12 @@ How often the goal is made, untrained to trained (first network), then the diffe
 - **Full strength did what it should:** the same file, and the same 500 games as today's network and as the original player.
 
 **One retry, fixed at 02:45 UTC before its games.** A possible fault: the learner takes its usual step in a setting's weights, and that is divided by g to change the correction. So a setting with g = .35 moves the correction 2.8 times as far as one with g near 1, and everyone else gets that. Now the step is multiplied by g first, so all settings move the correction alike. Nothing else changes. Seeds 20270102 and 20270103, deals 5,900,000 on, the same pass mark. It's the second attempt at this form, and there won't be a third before Andrew has chosen.
+
+**The retry fails too** (02:54 UTC, [every comparison](results/strengths-correction-retry.csv)): +0.44 ± 0.32 and +0.46 ± 0.31 points, against +3.55 ± 0.31 and +3.29 ± 0.32 for the earlier form on the same deals. The difference is -2.97 ± 0.31. **So the correction is dropped, two attempts, and the uneven steps weren't the reason.** Full strength was exact again.
+
+- **The earlier form has now shown its gain on three sets of deals,** 3.2 to 4.3 points, always the same two networks.
+- **What may explain it, untested:** a third of the earlier form's updates are at full strength, and the correction has none. I left them out as a saving. They may be what helps the weaker settings, for instance by keeping the shared layers from drifting towards the weak ones. It isn't how far the network moved: 3.5 and 3.6 (root of the summed squares of the changes) for the earlier form and the retry at weight 52.
+- **What stands:** two files. Today's network at full strength, and the earlier form for the rest, with its full-strength updates kept, so 4.7 hours and not 3.7.
 
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 

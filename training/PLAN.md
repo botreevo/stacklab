@@ -2097,6 +2097,32 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## Can the win network learn from its close calls, or from seeing the lines left? (fixed 24 December, 03:42 UTC, before any fresh deal is read)
+
+[4.6 ± 0.5 points of win share a game](RESULTS.md#how-much-more-there-is-in-playing-to-win) are left in close calls. How many can the network that aims to win hold, at the same time a move? Requested by the coordinator. Turbo6.
+
+**Two ways of teaching the correction C** (`goal-tetris-leaffit-65.bin`), the network for Tetrises under it staying as it is:
+
+1. **The lines left as an input.** C is told only a guess of the pieces left, as [Turbo2's networks](RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game) were before they gained from seeing the lines. `LINED=1` shows it the lines with the same 18 inputs, their weights starting at 0, and trains on by self-play: 6,000 updates, seeds 81 and 82 at rate .0005, 83 at .0002.
+2. **Playouts.** At a third of the moves in its games, and all with under 30 lines left, the candidates of [`src/winroom.c`](src/winroom.c) are played on for 10 pieces, 12 times each. C is fitted to the gaps between them ([`src/winfit.c`](src/winfit.c)), from the best of the first step or from C itself. The deals are 4070000000 on.
+
+**The gate, before any race.** On fresh deals, 4080000000 on, today's player plays its games. Wherever the new one would land elsewhere, both landings are played on 128 times on the same pieces. The sum over a game is what the new choices are worth, after 30 pieces. It's about three times as precise as a race for the same time. Today's network plays on, so it leans a little to today's player.
+
+- **Choosing** among networks uses development deals and held-out labels only. One network goes to the gate, once, on 240 deals (about ± 0.15).
+- **Race if it gains at least 1.0 point a game there and over two standard errors:** 8,000 fresh deals at equal time against the best 340 player, beside today's win player on the same deals. Under 1.0 a race couldn't tell it from today's (about ± 0.4), so the gate's figure is the answer.
+- **Stopping early:** after about 100,000 labelled positions a fit is made. If the error on held-out deals doesn't fall by two standard errors, no more labels are made.
+
+**Development so far**, on 300 deals of 4049000000 on with 18,438 labelled positions:
+
+- A fit on 15,400 of them made held-out error worse, at every rate tried. Too few.
+- 2,400 more updates of self-play without the lines gained nothing (three runs): the error is 0.001 to 0.005 worse, each ± 0.004, on 0.56 points squared.
+- The average of this C and the one for the network before: +0.2 ± 0.2 points a game by the gate's measure, on 124 deals, before paying for 40% more time. So that's out.
+- Room by lines left, from the last test: the last ten lines hold about 0.9 of the 5.0 points in 7% of the moves, so those get extra labels.
+
+**My guess:** +0.5, so most likely no race. At 340 pieces a network kept a sixth of what 781,118 positions of playouts knew.
+
+**Times:** the lines runs about 04:25, first fit about 05:20, labels done about 07:00, gate about 07:30. A race would end about 09:45.
+
 ## How much more is there in playing to win? (fixed 24 December, 01:05 UTC, before any of its test games)
 
 **Done, 02:28 UTC: +4.6 ± 0.5 points after 10 pieces and +5.0 ± 0.8 after 30, so there's worthwhile room.** [Result](RESULTS.md#how-much-more-there-is-in-playing-to-win). A fit comes next, with its own plan.

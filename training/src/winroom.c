@@ -8,6 +8,9 @@
 #define main goal_main
 #include "goal.c"
 #undef main
+#ifdef INSIDE // included by winfit.c
+#define main winroom_main
+#endif
 enum {Cands=5,Batch=32,Span=400};
 static double env(const char *n,double d){return getenv(n)?atof(getenv(n)):d;}
 static uint32_t mix(uint32_t x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^x>>16;}
@@ -31,7 +34,7 @@ static double playOn(Side x,int pieces,int turn,int early,double *then){ // then
 int main(int argc,char **argv){
  assert(argc==8);int K=env("K",128),score=env("SCORE",128),span=env("WITHIN",10),later=env("LATER",30),all=env("ALL",0),every=env("EVERY",10);double margin=env("MARGIN",.01),trusted=env("TRUSTED",32),drop=env("DROP",2.5);
  assert(span<=later&&span<=Span&&later<=Span);openPoints(argv[1],argv[2]);
- FILE *f=fopen(argv[3],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fread(&told.target,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);tellAll();
+ FILE *f=fopen(argv[3],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1);readRest(f,&told.target);fclose(f);build(&s.target,&slow);tellAll();
  rivalOpen(getenv("SEARCH_RIVAL"));rivals=searching=1;wide=-1;setenv("PRICE",getenv("MINE_PRICE"),1);mineOpen(argv[1]);mineMiss(spread,bias);mineJudge(judge);openTotal(argv[4]);
  f=fopen(argv[5],"rb");Record r[2];int first=atoi(argv[6]),count=atoi(argv[7]);assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));
  static Side them[Longest+1];static int piece[Longest+1];double took[2]={0};

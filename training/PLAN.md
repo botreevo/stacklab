@@ -1872,7 +1872,8 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 | D, both | 500 | 60 Tetrises | no | 52,800 |
 | E, both, with columns | 500 | 60 Tetrises | yes, about 37,000 weights | 52,800 |
 
-- **The price is one number.** A game that's alive at the end of its plan is worth 60 Tetrises more. No survival output, no dial, no table of rates. It's a small change to the trainer, tested first: at price 0 it must train exactly as now.
+- **The price is one number.** A game that's alive at the end of its plan is worth 60 Tetrises more. No survival output, no dial, no table of rates. It's `LIFE=72000`, a small change to the trainer. With it off, the trainer makes the same network as before.
+- **It starts at update 2,400, fixed at 10:45 UTC from a trial on a throwaway seed (41, plan 500, 4,800 updates).** With the price on from the first update the network never learns Tetrises: 0.1 a 1,000 pieces, where it's 100 at most. From 2,400, when it already makes 56, it goes to about 43 and dies about a fifth as often. That's training play without search, with random landings mixed in, and one seed. 2,400 is where the recipe already stops to steer the well.
 - **Development seed 642556484 for every arm,** steered to a right well at 2,400 as in the recipe. One core each, side by side, about 4 hours. If an arm collapses or builds a middle well, that's its result.
 - **Half length,** because at 340 pieces the second 52,800 updates gained 0.03 with search.
 - **Races:** 10,000 pieces, blocks 24–25, 512 a player, once, where the regrown dial's races are stored. Luck out by high dial 1, ± race luck, paired. One pruner and table for all arms, seed 20261224's, and one price of a look each, set by timing alone to the record player's time a move.

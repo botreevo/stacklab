@@ -1640,7 +1640,7 @@ Is it labels or size that keeps a network from learning the quarter of a Tetris 
 
 ### Do boards with holes learn more if they count for more? (fixed 24 December, 04:00 UTC, before its fits)
 
-Boards with two or more holes hold 28% of what playouts know and the network doesn't, but are under a tenth of its labels. Labels made only there would cost about 12 core-hours for eight times as many. This asks first, with the labels we have, whether more attention there teaches more. Agreed with the coordinator. No new labels, no races.
+Boards with two or more holes hold 28% of what a perfect learner would gain over the start, and 42 ± 7% of what it would gain over the best player's network, but are under a tenth of the labels. Labels made only there would cost about 12 core-hours for eight times as many. This asks first, with the labels we have, whether more attention there teaches more. Agreed with the coordinator. No new labels, no races.
 
 - **Fit:** the best player's start, 781,118 labels, recipe and 21,303 steps. Positions with two or more holes count 8 times as much as the others, and the weights average 1. Seeds 1 and 2. The control is the best player's network and its second seed. [`tools/holed.sh`](tools/holed.sh)
 - **Judged** on the same held-out positions, seeds averaged, less the control: 1,359 with two or more holes, and all 15,367.

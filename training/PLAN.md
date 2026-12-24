@@ -887,6 +887,10 @@ Andrew's direction for the weak player (24 December Sydney), by way of the coord
 | Before | 5.87 | 4.53 | 2.66 | 1.33 | 0.38 |
 | After | 6.07 | 4.25 | 2.19 | 1.05 | 0.30 |
 | Change | +0.20 ± 0.06 | -0.28 ± 0.08 | -0.47 ± 0.08 | -0.29 ± 0.06 | -0.09 ± 0.04 |
+| Makes 5, before | 96% | 55% | 10% | 0% | 0% |
+| Makes 5, after | 94% | 50% | 3% | 0% | 0% |
+
+The gain at weight 0 is extra Tetrises after the goal. It made the goal no more often.
 
 **The weak settings got weaker, not stronger.** 450 updates are too few to say where it ends. But learning true chances doesn't have to make a weak setting play better: if its chances for different landings draw closer together, the same opinion weighs more. I haven't tested that this is the reason. The slider would still work, since a setting is named by the strength it's measured at, and its chances would be its own. "As well as it can with that handicap" isn't promised by this training.
 

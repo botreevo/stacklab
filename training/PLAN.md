@@ -2152,6 +2152,8 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 ## Is a longer, gentler finish better in the 40% recipe? (fixed 24 December, 19:08 UTC, before any of its training; approved by the coordinator 19:03)
 
+**Result (22:56 UTC): it doesn't pass.** Falling from 9,750 made 1.04 times the present network's life on the nine fresh seeds (0.95–1.13), against a mark of 1.15. Falling from 4,000 made 0.89 times on the picking seeds (0.74–1.05) and wasn't picked. The price didn't lag in either. The recipe keeps its last quarter. [Full result](RESULTS.md#a-longer-finish-doesnt-lengthen-the-40-players-life-by-much-if-at-all).
+
 Letting the learning rate fall over the last quarter of 19,500 updates makes [1.51 times the life](RESULTS.md#a-slow-average-doesnt-replace-the-falling-learning-rate-which-is-worth-half-as-much-life-again) of keeping it up. Every endless run has used a quarter; nobody has varied it. At the same total cost, is more better?
 
 - **Training:** the benchmark's shape, seed 61, 19,500 updates in all, carried on from the state at 3,900 that gave the stored path. **Two arms** (`FALL=` in [`endless40.sh`](tools/endless40.sh)): *half*, the rate falling from update 9,750, and *all*, from 4,000, where the short start ends. The fall is the same straight line to 3%. Each log must match the stored one up to where its fall begins.

@@ -3726,6 +3726,8 @@ By Turbo8, from about 22:05 UTC. `steady40-61-long` [can't reach 60%](RESULTS.md
 - **Levels:** the first at the start of two ahead or one lower, the rest by the same steps as at 50%. Set with the price and written here before any life.
 - **Lives:** seeds 57 and 58, 2 million pieces each, replays 10, 20, 10, 10. Wanted: at least 30 deaths at the last stage in each, and an error under 20% for the two together. If not, seed 59 is added once.
 - **Expected:** 2 to 5 million Tetrises a life, between 11.1 million at 50% and 0.29 million at 58.4%.
+- **Settings, fixed 22:11 UTC before any life:** 0.033 of its own price (127,700,116 points), 54.9% over 2 million pieces. Two ahead above -9.5, on 1 board in 1,000; the pruner off above -8.25, on about 1 in 3,000 (0.041% above -8.5, 0.023% above -8). 101 µs a move scaled, 0.99 of the 40% player's in three blocks in turns.
+- **Levels -10.5, -8, -6, -3.5.** The first is one below two ahead, as at 50%. Keeping the other steps as they were there would have put the last at -2.5, where a board is already lost about once in twelve, so they're a little closer, as for the dials.
 - If a confirmation race is called, this stops and carries on afterwards.
 
 ## Is a network trained for 50% much better there than the 40% one at another price? (fixed 24 December, 20:04 UTC, before any of its training)

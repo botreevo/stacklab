@@ -3869,7 +3869,7 @@ The end is now counted out. Where does the searching player still give chance aw
 - **If it's better,** the chance shown has to be fitted and tested again for it before the app shows a live % for this player.
 - **It's better** (22:09 UTC): 1.102 ± 0.010% against 1.046 ± 0.009%, a gain of 0.056 ± 0.011, five errors. [By quarter](results/tens/third-piece.csv), [results](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost).
 
-### The chance shown for it (fixed 24 December, 22:20 UTC, before any fit)
+### The chance shown for it (fixed 24 December, 22:14 UTC, before any fit)
 
 - **Fit:** the same curves and the same way as for the counting player, on the 100,000 games above. The network's own chance and the average one piece ahead go in as before, so only the curves' numbers change.
 - **Test, once:** 100,000 new games by this player, seeds 45,000,000 on. It passes by the same marks: shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors. About 4 hours.

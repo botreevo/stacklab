@@ -488,6 +488,75 @@ The plain-chance player gets careless as soon as its goal looks safe, so a goal 
 
 Numbers: [results/goals-weak-aims.csv](results/goals-weak-aims.csv) and [results/goals-worth-aims.csv](results/goals-worth-aims.csv), the second by [`src/skillplay.c`](src/skillplay.c).
 
+### A player weakened by dropping units
+
+**Dropping a share of step 1's network makes a smooth slider from full strength down to a tenth of a Tetris a game, and its mistakes look like ones a person could make.** One thing isn't as hoped: weak players make 2 or 3 more often by aiming one or two higher than by aiming for it, by up to 10 points. This is the player of step 2 of the [live forecast](PLAN.md#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read). The tests and their order were fixed beforehand.
+
+**The player** ([`src/dropplay.c`](src/dropplay.c), with `UNITS=features EXACT=0`): before each piece, each of the 592 row and column units is dropped with a chance equal to the share. The rest play as they are, for every landing of that piece. It knows no endings for certain. Once its goal is made it goes for one more. Once its goal is impossible it goes for the most that still is possible (Andrew, 23 December).
+
+**How often it makes n or more, going for n**, 4,000 games a cell on the same deals, errors 0.8 points or less. 100 pieces, even odds, the last piece a known I:
+
+| Units dropped | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Tetrises, going for 5 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 99.8% | 99.5% | 98.3% | 95.0% | 86.4% | 69.2% | 45.5% | 16.5% | 5.85 |
+| .05 | 99.6% | 99.0% | 97.0% | 92.5% | 83.8% | 64.8% | 38.7% | 13.7% | 5.63 |
+| .1 | 99.0% | 98.1% | 95.4% | 88.3% | 77.0% | 55.8% | 32.0% | 8.9% | 5.39 |
+| .15 | 97.8% | 95.9% | 91.5% | 83.7% | 68.4% | 46.7% | 23.0% | 5.0% | 5.12 |
+| .2 | 94.5% | 90.8% | 84.6% | 72.5% | 54.6% | 32.9% | 13.4% | 2.2% | 4.66 |
+| .25 | 88.8% | 83.2% | 71.5% | 58.3% | 37.9% | 21.4% | 6.5% | 0.9% | 4.12 |
+| .3 | 77.9% | 66.7% | 53.8% | 39.6% | 21.6% | 9.8% | 2.3% | 0.1% | 3.40 |
+| .35 | 58.7% | 47.2% | 32.6% | 19.5% | 8.9% | 4.2% | 0.5% | 0.1% | 2.46 |
+| .4 | 38.8% | 25.6% | 16.0% | 8.1% | 2.6% | 0.9% | 0.1% | 0.0% | 1.66 |
+| .45 | 20.0% | 10.6% | 5.8% | 1.9% | 0.7% | 0.1% | 0.0% | 0.0% | 0.97 |
+| .5 | 7.3% | 2.8% | 1.2% | 0.3% | 0.0% | 0.0% | 0.0% | 0.0% | 0.54 |
+| .55 | 2.5% | 0.6% | 0.2% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.23 |
+| .6 | 0.6% | 0.1% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.10 |
+
+- **Dropping more never made a goal likelier:** in all 96 steps between neighbouring shares the smaller share was as good or better, on the same games.
+- **At share 0 it's within 0.5 points of [step 1's player](#a-player-for-n-or-more-tetrises-finished) up to a goal of 6, and at 8,** without the endings that player knows for certain. At 7 it's 1.5 lower and at 9 it's 1.7 lower, on other deals.
+- **Weak players usually top out:** 47% of games at .3 and 81% at .4, going for 5. A player whose goal is gone takes any risk for the most that's left, as Andrew wants.
+
+**Going for n isn't always the best way to make n.** This was a check to report, not one it had to pass. For goals of 4 and up, going for n was best or level at every share. For 2 and 3 it wasn't:
+
+| Units dropped | 2 or more: going for 2 | for 3 | for 4 | 3 or more: going for 3 | for 4 |
+|---:|---:|---:|---:|---:|---:|
+| .1 | 99.0% | 99.2% (+0.2 ± 0.2) | 98.9% (0.0 ± 0.2) | 98.1% | 97.2% (-1.0 ± 0.3) |
+| .2 | 94.5% | 95.8% (+1.3 ± 0.5) | 95.6% (+1.1 ± 0.5) | 90.8% | 91.2% (+0.5 ± 0.6) |
+| .3 | 77.9% | 83.0% (+5.1 ± 0.8) | 81.9% (+4.0 ± 0.9) | 66.7% | 70.2% (+3.5 ± 0.9) |
+| .35 | 58.7% | 68.8% (+10.2 ± 1.0) | 66.1% (+7.4 ± 1.0) | 47.2% | 49.9% (+2.7 ± 1.0) |
+| .4 | 38.8% | 46.8% (+8.0 ± 1.0) | 48.6% (+9.8 ± 1.1) | 25.6% | 30.0% (+4.4 ± 0.9) |
+| .5 | 7.3% | 11.3% (+4.0 ± 0.6) | 12.8% (+5.5 ± 0.7) | 2.8% | 4.7% (+1.9 ± 0.4) |
+
+My guess at why, not tested: the network is nearly sure of an easy goal wherever it lands, so the differences between landings are small and dropping units drowns them. The network that predicts this player is told what it's going for, so a forecast can ask about several aims and take the best.
+
+**Which units.** The row and column units, not the 128 hidden ones or both. All six versions fall to nothing, but these fall most gently: at most 41 points for each further tenth dropped, against 55 for the hidden units and 77 for both, over goals 3, 5 and 7. My rule asked for the smallest jump after stretching each version over its own range. That can be made as small as you like by choosing shares, so I compared the slopes instead. Scaling up what's left changed nothing clear, so it isn't done. 400 games a setting.
+
+**When to draw them again.** For each piece, once for all its landings.
+
+- **Again for every landing** is far too harsh: 12% make 5 with a tenth dropped, and 1 game in 800 with a fifth.
+- **Once a game** is as strong on average, but then a share doesn't mean one strength. 40 players with a fifth dropped, 200 games each, made 5 in anything from 29% to 90.5% of games, a spread of 14.6 points beyond chance. I allowed 5. The first 15 players at three tenths spread by 15.8, so I stopped there.
+
+**Its mistakes** beside our two smallest networks, at about the same Tetrises, 400 games each. Lost is measured by step 1's own chances: the Tetrises it expects after the best landing, less those after the one chosen. The dropped players go for 5, and the small networks for as many points as they can.
+
+| Player | Tetrises | Lost a game | Moves that lose over .2 | Over .5 | Holes made in 100 moves |
+|---|---:|---:|---:|---:|---:|
+| All units | 5.82 ± .05 | 1.16 ± .02 | 1.2% | 0.05% | 23 |
+| 16% dropped | 4.92 ± .07 | 1.97 ± .03 | 2.8% | 0.22% | 32 |
+| 1,003 weights | 4.95 ± .10 | 2.78 ± .07 | 4.2% | 0.71% | 16 |
+| 22% dropped | 4.48 ± .08 | 2.54 ± .04 | 3.8% | 0.48% | 37 |
+| 238 weights | 4.41 ± .10 | 3.99 ± .06 | 6.9% | 1.06% | 15 |
+| 40% dropped | 1.59 ± .08 | 5.54 ± .07 | 12.1% | 2.7% | 57 |
+
+- **Its mistakes are milder than a small network's, not wilder.** The judge may lean towards a weakened copy of itself, so I wouldn't read much into the size of the gap.
+- **It leaves about twice the holes,** and stacks to about 10 rows at the end against 7. Much of that is going for 5: full strength does it too, and loses little by it.
+- **Full strength loses something here** because the measure adds up the chances of all ten goals, and it's only after one.
+
+![Four boards, with where full strength lands the piece and the weakened player's two commonest mistakes](results/weakened/boards.png)
+
+2,000 draws a board. I chose these four because the mistakes are easy to see. On 345 boards from four games it lands where full strength does 86% of the time with a tenth dropped, 72% with three tenths and 58% with half.
+
+Tables: [strength](results/weakened/strength.csv), [aims](results/weakened/aims.csv), [units](results/weakened/units.csv), [drawing](results/weakened/drawing.csv), [fixed players](results/weakened/fixed-players.csv), [mistakes](results/weakened/mistakes.csv), [boards](results/weakened/boards.txt). Made by [`tools/weakened.py`](tools/weakened.py), [`tools/weakened_boards.py`](tools/weakened_boards.py) and [`src/dropjudge.c`](src/dropjudge.c). Seeds 5,020,000 to 5,026,000, so these are development games. The final test is Turbo12's.
+
 ### The goals networks in 16 and 8 bits
 
 **With 8 bits for most weights and 16 for the rest, the [finished networks](#a-player-for-n-or-more-tetrises-finished) are under a third of their size, with no loss that shows.** A browser plays them as fast as before. All 8 bits is 14% smaller again and costs .6 points on average. Set out [before any of its games](PLAN.md#goals-networks-for-a-phone-plan-23-december-1810-utc-no-training-until-step-2s-design-is-settled), nothing trained.

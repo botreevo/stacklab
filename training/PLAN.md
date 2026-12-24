@@ -3394,6 +3394,18 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 - **`3@-14.6+2x3@-12` is dropped,** and so are my full lives with the fix on `steady40-54`.
 - **Then the longer-trained network** at about 100 µs, `3@-16+2x3@-12` at about 1.85 times its price, after the checks below. It takes seeds 53 to 56, not 55 and 56: four, since two leave an error of about 12%. All four are pooled, whatever the first two say, and that's the figure to quote. 25 million is reached if the low end of its 95% interval is above it. `steady40-54` on fresh seeds and the 56 µs setting come after, if there's still a reason.
 
+**The fix passes (13:36 UTC).** Fixed against unpruned, [the counts](results/tetris-steady40-climb.csv), one standard error, starts and boards as the units:
+
+| Setting | Seed | Climbs to -10 per piece | On to -7 per board |
+|---|---:|---:|---:|
+| `3@-16+2x3@-12*1.85` | 51 | 0.95 ± 0.08 | 0.98 ± 0.10 |
+| | 52 | 1.05 ± 0.08 | 1.03 ± 0.11 |
+| `3@-14.6+2x3@-14` | 51 (fixed by Turbo9) | 1.16 ± 0.06 | 1.02 ± 0.08 |
+| | 52 | 0.94 ± 0.06 | 0.96 ± 0.08 |
+| **Pooled** | | **1.030 ± 0.033** | **0.993 ± 0.044** |
+
+The marks were less than 10% more climbs with an error of 5% or less, and no more boards going on to -7 by two joint errors. A loss of up to about a tenth can't be ruled out. For Turbo9's row I took the spread between starts from my seed 52 row, as I have only its totals.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.

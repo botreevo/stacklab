@@ -2097,7 +2097,9 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
-## Can the win network learn from its close calls, or from seeing the lines left? (fixed 24 December, 03:42 UTC, before any fresh deal is read)
+## Can the win network learn from its close calls, or from seeing the lines left? (fixed 24 December, 03:38 UTC, before any fresh deal is read)
+
+**Done, 08:08 UTC: no gain, −0.2 ± 0.3 points a game on 240 new deals, so no race.** [Result](RESULTS.md#can-the-win-network-learn-from-its-close-calls-not-at-this-size). The check ran once, in two sittings: it was cut off at 55 deals by a time limit and carried on with the same deals, unread until all 240 were done. The spread was twice what I'd expected (± 0.31, not ± 0.15), but the answer to the rule is the same.
 
 [4.6 ± 0.5 points of win share a game](RESULTS.md#how-much-more-there-is-in-playing-to-win) are left in close calls. How many can the network that aims to win hold, at the same time a move? Requested by the coordinator. Turbo6.
 

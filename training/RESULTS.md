@@ -1278,6 +1278,27 @@ At 12,050 of its moves, its own landing and up to three others within 1 point of
 - **Limits:** it's the gain of changing one landing and then playing as now, added up over the game. The players that play on don't search. It's room for this way of choosing: perfect choices would find more. At 340 pieces a network fitted to playouts kept [about a sixth](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) of what they knew, which here would be under a point.
 - [Every candidate](results/win/room.csv.gz), [`tools/winroom.sh`](tools/winroom.sh) to make them and [`tools/winroom.py`](tools/winroom.py) to read them.
 
+### Can the win network learn from its close calls? Not at this size
+
+**No gain: −0.2 ± 0.3 points of win share a game, so there was no race.** The network was shown the lines left, then taught by playouts of 313,591 close calls. [The plan](PLAN.md#can-the-win-network-learn-from-its-close-calls-or-from-seeing-the-lines-left-fixed-24-december-0338-utc-before-any-fresh-deal-is-read) was fixed first, and asked for at least 1.0 before a race.
+
+The check: on 240 new deals, today's player that aims to win plays its games against the best 340 player. Wherever the new one would land elsewhere, both landings are played on 128 times on the same pieces.
+
+| points of win share a game, new less today's | |
+|---|---:|
+| **after 30 pieces** | **−0.23 ± 0.31** |
+| after 10 pieces | −0.22 ± 0.22 |
+| behind / level / ahead, after 30 | −0.23 ± 0.18 / −0.18 ± 0.19 / +0.18 ± 0.13 |
+| landings changed a game | 10.0 |
+
+- **It rules out the point we were after:** two standard errors up is +0.4, of [4.6 to 5.0 points of room](#how-much-more-there-is-in-playing-to-win).
+- **It did learn something, but that didn't reach its play.** On 300 deals it hadn't seen, its error on the gaps between landings fell by 0.018 ± 0.008, from 0.558 (points squared), and choosing one piece ahead it gained 0.42 ± 0.13 points a deal on the sampled moves. It was the best of four on those deals, so both flatter it. The player in the check looks up to three ahead, which may already find what the network learned. That wasn't tested.
+- **Four times the labels helped little:** the error was 0.542 after 80,291 positions and 0.539 after 313,591.
+- **Seeing the lines left, alone,** gave +0.2 ± 0.3 and +0.3 ± 0.3 on 120 development deals for two seeds. That's no clear gain either way.
+- **So 52.5% stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. What's left to try is spending the time in play: a few playouts at the closest calls, or a larger network. Neither is planned.
+- **Limits:** today's network plays on after each landing, which leans a little to today's player. A difference of a few tenths either way can't be seen here.
+- [Every changed landing](results/win/close-calls-gate.csv.gz), read by [`tools/wingate.py`](tools/wingate.py); [`src/winfit.c`](src/winfit.c) makes the labels, the fit and the check.
+
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive

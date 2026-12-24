@@ -3714,6 +3714,15 @@ At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-a
 
 **The starts (20:59 UTC): seed 61 goes on, so the pair is an exact twin.** At 50% columns 1 and 10 have 93.7% of its Tetrises, against 94.9% at 40%. All three starts at 50% pass (68.4% and 62.3% for 62 and 63). My 40% start's log matches the stored one to 3,900 updates. The row at 4,000 differs because the stored run had gone over to four threads there.
 
+**Settings, fixed at 22:07 UTC before any life.** Training ended at 21:54 with 94.9% of its Tetrises in column 10, at a 49.9% rate and a price of 292,145 Tetrises a life. The network is `models/tetris-s24-36-24-96-steady50-61-short.bin`.
+
+| Trained for | Price, points a life | Rate, 2M pieces | Two ahead above | Whole search above | µs a move, scaled (as timed) |
+|---:|---:|---:|---:|---:|---:|
+| 50% | 820 million | 49.9% | -10.3 (0.107% of boards) | -8.9 | 107.4 (140.6) |
+| 40% | 660 million | 50.1% | -10.4 (0.109%) | -8.7 | 105.4 (138.0) |
+
+The 40% player at its own rate took 133.4 µs, for 101.9 scaled. [Times](results/real-lives/steady50-times.csv), four blocks each in turns. Replays start above -11.3 and stages end at -8.5, -6.5 and -4 for both ([`ratecurve.sh`](tools/ratecurve.sh)). The network trained for 50% had one real death in those 2 million pieces, the other none.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

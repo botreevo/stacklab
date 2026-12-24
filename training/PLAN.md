@@ -1231,7 +1231,7 @@ The test above widens the features and keeps 64 hidden units. Hidden units may b
 - **Expected:** +0.01, and no race.
 - **Script:** [`tools/hidden.sh`](tools/hidden.sh). The kind is called `hidden`.
 
-## Does the playout step help a small network? (fixed 24 December, 00:20 UTC, before any fit but a 400-step timing trial)
+## Does the playout step help a small network? (fixed 24 December, 00:12 UTC, before any fit but a 400-step timing trial)
 
 The playouts made the large network better once and then no more. The best 13,342-weight player, [`xs2-tetris-4-20000.bin`](results/size/xs2-tetris-4-20000.bin), is [the better one from 20 to 60 µs a move](RESULTS.md#the-best-small-copy-with-search-against-the-record-network) and has never had it. It misjudges more, so it may have more to gain, or no room for it. Asked for by the coordinator.
 

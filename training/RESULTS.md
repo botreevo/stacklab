@@ -354,7 +354,7 @@ These games were used for nothing else. The players had the same deals, starting
 
 ## Playing to win, 130 lines
 
-**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
+**Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. [The edge comes from playing behind and level, not ahead](#where-playing-to-win-gets-its-edge). All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
 
 Two players have a board each and the same pieces, and the higher score after 130 lines wins, with a tie half. The aim is a player that wins from any state, taking risks when behind and playing safe when ahead. Networks trained against each other in lock step had learnt only the states they met. Here the rival is reduced to one thing, how many points it's likely to finish on, so nothing has to be learnt about rivals.
 
@@ -556,6 +556,43 @@ My guess at why, not tested: the network is nearly sure of an easy goal wherever
 2,000 draws a board. I chose these four because the mistakes are easy to see. On 345 boards from four games it lands where full strength does 86% of the time with a tenth dropped, 72% with three tenths and 58% with half.
 
 Tables: [strength](results/weakened/strength.csv), [aims](results/weakened/aims.csv), [units](results/weakened/units.csv), [drawing](results/weakened/drawing.csv), [fixed players](results/weakened/fixed-players.csv), [mistakes](results/weakened/mistakes.csv), [boards](results/weakened/boards.txt), and 5,000 games each by our networks of [238](results/weakened/games-238.csv), [1,003](results/weakened/games-1003.csv) and [13,342 weights](results/weakened/games-13342.csv). Made by [`tools/weakened.py`](tools/weakened.py), [`tools/weakened_boards.py`](tools/weakened_boards.py) and [`src/dropjudge.c`](src/dropjudge.c). Seeds 5,020,000 to 5,030,000, so these are development games. The final test is Turbo12's.
+
+### Which kind of weak play looks right?
+
+Three ways to be weak, at two strengths, so that people can look and choose. This follows Andrew's view that [dropout](#a-player-weakened-by-dropping-units) may be too blunt. Nothing was trained for it.
+
+| Player | Tetrises | Topped out | Covered holes after 50 pieces | Games without any then |
+|---|---:|---:|---:|---:|
+| Full strength | 5.86 | 7% | 0.9 | 67% |
+| Dropout, 20% | 4.58 | 25% | 2.2 | 44% |
+| Small network, 238 weights | 4.44 | 16% | 1.8 | 66% |
+| Early version, 8,000 updates | 4.37 | 23% | 1.4 | 65% |
+| Dropout, 35% | 2.53 | 66% | 5.9 | 15% |
+| Small network, 9% slips | 2.65 | 46% | 3.3 | 44% |
+| Early version, 2,000 updates | 2.43 | 42% | 22.9 | 0% |
+
+400 games each on the same deals, 100 pieces, the last a known I. Tetrises are within 0.1 and holes within 0.3 (standard errors). Holes count only games still going.
+
+- **Dropout varies from try to try.** On most boards its commonest move is the right one, and now and then it does something else. The other two make the same choice every time, apart from the slips.
+- **A very early network fumbles the opening, then plays fairly cleanly on top of the mess.** That isn't this one run: all eight runs at 2,000 updates bury 3 to 23 holes in their first 20 pieces, and few more later. By 8,000 updates it's under one, in all eight.
+- **No small network we have is as weak as 2.5 by itself,** so there the smallest one slips: on 9% of moves it takes its own 2nd, 3rd or 4th choice.
+- **They don't want the same thing.** Dropout and full strength go for 5 or more, then one more. The small and early networks go for points over the pieces left.
+
+**Moves on the same eight boards.** The boards are random moments from the games of all six weak players in turn. A board was left out only if all six agreed with full strength, which happened on 7 of the first 15.
+
+| 4.5 Tetrises | 2.5 Tetrises |
+|---|---|
+| ![Moves 1 to 4 at 4.5](results/weakened/looks/look-moves-4.5-1.png) | ![Moves 1 to 4 at 2.5](results/weakened/looks/look-moves-2.5-1.png) |
+| ![Moves 5 to 8 at 4.5](results/weakened/looks/look-moves-4.5-2.png) | ![Moves 5 to 8 at 2.5](results/weakened/looks/look-moves-2.5-2.png) |
+
+**One game each on the same pieces,** the first deal in which all three end within one Tetris of their own average.
+
+| 4.5 Tetrises | 2.5 Tetrises |
+|---|---|
+| ![First half at 4.5](results/weakened/looks/look-game-4.5-1.png) | ![First half at 2.5](results/weakened/looks/look-game-2.5-1.png) |
+| ![Second half at 4.5](results/weakened/looks/look-game-4.5-2.png) | ![Second half at 2.5](results/weakened/looks/look-game-2.5-2.png) |
+
+Made by [`tools/looks.sh`](tools/looks.sh), [`tools/looks.py`](tools/looks.py) and [`src/looks.c`](src/looks.c). [The table](results/weakened/looks/look-typical.csv).
 
 ### The goals networks in 16 and 8 bits
 
@@ -957,7 +994,7 @@ The win shares have luck out too.
 - **The new correction is no better than the old one:** 0.7 ± 0.5 points behind it on the same starts, luck out, and 0.9 ± 0.6 plain. That's too little to call it worse. The old one also gained 1.7 ± 0.7 on 1,000 development starts against this rival.
 - **But the old correction doesn't carry over without search.** From empty boards, 6,000 games each on the same pieces against the same network aiming for Tetrises, neither searching: the new correction wins 52.5 ± 0.6% and the old one 48.7 ± 0.6%, worse than not aiming to win at all. The new one is 3.8 ± 0.8 points better. (Checked after the test, 16:16 UTC, plain shares. [Every game](results/win/playing-to-win-corrections-no-search.csv.gz).)
 - **So a new network needs its own correction for play without search.** With search the old one has done as well on uneven starts and [from empty boards](#handicapped-games-first-round), and skipping the training saves an hour and a quarter of the script below. Both networks are from one line, so one from elsewhere may still need its own.
-- **Empty boards** weren't part of this test. The gain there was +3.0 ± 0.6 [with the player before](#aiming-to-win-with-the-newest-best-players-search), and only +0.9 ± 1.1 [with this one](#handicapped-games-first-round).
+- **Empty boards** weren't part of this test. The gain there was +3.0 ± 0.6 [with the player before](#aiming-to-win-with-the-newest-best-players-search), and only +0.9 ± 1.1 [with this one](#handicapped-games-first-round). [8,000 more deals](#where-playing-to-win-gets-its-edge) then made it +2.5 ± 0.4.
 - [Every game](results/win/playing-to-win-new-best-network.csv.gz). The new correction is `models/win/goal-tetris-leaffit-65.bin`.
 
 ### Handicapped games, first round
@@ -973,11 +1010,37 @@ The win shares have luck out too.
 | .75 | the player itself | 87.7 ± 0.9%, 86.9 | 86.8 ± 1.2%, 88.7 | −1.0 ± 1.5 | +1.8 ± 1.2 |
 
 - **Grow or shrink: no change seen.** The mean edge over both ways is +1.4 ± 1.0 at .25 and +0.6 ± 0.8 at .75. At .75 it's 0.2 ± 1.4 less than at 0, so a change of 2 or 3 points either way isn't ruled out.
-- **From empty boards, the edge isn't shown for this network.** +0.9 ± 1.1 fits both nothing and the 2 points confirmed [on uneven starts](#playing-to-win-with-the-new-best-network). The network before it gained [+3.0 ± 0.6 from empty](#aiming-to-win-with-the-newest-best-players-search), against an older rival.
+- **From empty boards, the edge isn't shown for this network by these games.** ([It is now](#where-playing-to-win-gets-its-edge), +2.5 ± 0.4.) +0.9 ± 1.1 fits both nothing and the 2 points confirmed [on uneven starts](#playing-to-win-with-the-new-best-network). The network before it gained [+3.0 ± 0.6 from empty](#aiming-to-win-with-the-newest-best-players-search), against an older rival.
 - **The older correction isn't worse here:** 51.5 ± 1.1%, 0.6 ± 1.1 more than the new one on the same games (plain 3.2 ± 1.6 more). So what hurt it without search was the lack of search, not the empty boards.
 - **A hint, looked for afterwards:** the gain may come from the side that's behind. With luck out it's a little over 2 points at both handicaps when the rival is favoured, and about 0 when the player is. Plain shares don't show it at .75. It needs new games before anyone relies on it.
 - **Limits:** neither player is told of the favour, and the forecast of the rival is of even pieces. A player that knew it was outmatched might gain more.
 - About 98% of turns deal both sides the same piece at .25, and 94% at .75. [Every game](results/win/handicap-1.csv.gz), [`tools/handicap.sh`](tools/handicap.sh).
+
+### Where playing to win gets its edge
+
+**There is an edge from empty boards: 52.5 ± 0.4% of games won against the best 340 player itself, in the same time per move. It arises about equally when behind and when level, and none is seen when ahead.** [The plan](PLAN.md#where-does-playing-to-win-get-its-edge-fixed-23-december-2100-utc-before-any-of-its-test-games) was fixed first. 8,000 new deals from empty boards, 130 lines, search up to three ahead, played once.
+
+| win share over 50, points | luck out, with the twin's too (fixed as the measure) | luck out | plain |
+|---|---:|---:|---:|
+| the whole edge | **+2.5 ± 0.4** | +3.0 ± 0.4 | +2.4 ± 0.5 |
+
+On each deal the Tetris player also takes over from the one aiming to win after 0, 50, 100, ... pieces. The difference between two neighbouring takeovers is what those 50 pieces of aiming to win were worth, and the parts add up to the whole exactly:
+
+| in Tetrises made, at the start of the 50 pieces | share of the game | part of the edge | plain | each 50 pieces there: edge | Tetrises | topping out by the end of the game, points |
+|---|---:|---:|---:|---:|---:|---:|
+| behind | 27% | **+1.3 ± 0.3** | +1.2 ± 0.4 | +0.7 ± 0.1 | −0.10 ± 0.02 | +2.5 ± 0.3 |
+| level | 41% | **+1.4 ± 0.4** | +1.2 ± 0.6 | +0.5 ± 0.1 | −0.06 ± 0.02 | +0.5 ± 0.2 |
+| ahead | 32% | −0.2 ± 0.3 | 0.0 ± 0.4 | −0.1 ± 0.1 | −0.07 ± 0.01 | −0.9 ± 0.2 |
+
+- **No one place has most of it.** The plan called the edge mostly from a place holding over half. Behind has 53% and level 56%, as ahead is a little under nothing, so that rule picks both and settles nothing. For each 50 pieces, behind and level aren't told apart either.
+- **It pays for the edge in Tetrises:** 24.16 a game against 24.69, topping out in 31.7% of games against 27.9%.
+- **It does take risks when behind and play safe when ahead, but only the risks pay.** Behind, it tops out more and wins more. Ahead, it tops out less and gives up about as many Tetrises, which cancels. Most it could be gaining there is about 0.4 points in all.
+- **One Tetris behind is where it gains fastest:** +1.0 ± 0.3 for each 50 pieces, and +1.0 of the whole. Further behind there's little: +0.3 ± 0.1 at two, about nothing beyond. (By lead, deciding nothing.)
+- **By the forecast chance of winning** it's the same picture: +1.2 ± 0.2 from under 40%, +0.9 ± 0.4 between, +0.4 ± 0.3 from over 60%.
+- **The earlier +0.9 ± 1.1** from [1,200 games](#handicapped-games-first-round) was the same edge measured too coarsely: 1.4 standard errors lower.
+- **Time:** 3.23 ms a move against 3.24.
+- **Limits:** the rival is a copy of the same network, so both start alike. A part is what 50 pieces of aiming to win are worth when the Tetris player finishes the game.
+- [Every takeover](results/win/where-the-edge-is.csv.gz), [`tools/win_split.sh`](tools/win_split.sh) to play them and [`tools/win_split.py`](tools/win_split.py) to read them.
 
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
@@ -2742,6 +2805,28 @@ The best player's network, C, made new labels from its own races, with equal com
 - **The disagreement labels themselves are sound.** 2,674 of their pairs played again by the test's own code, with other pieces, agree: −7.7 points against −7.9 on average, and a correlation of 0.35, where the noise allows about 0.39.
 
 [Every race](results/again-changes.csv.gz) · made by [`again_labels.sh`](tools/again_labels.sh), [`disagree_labels.sh`](tools/disagree_labels.sh), [`again_fit.sh`](tools/again_fit.sh) and [`again_test.sh`](tools/again_test.sh), read once by [`again_read.py`](tools/again_read.py)
+
+### A second round of labels from a taught network: no gain
+
+**Another 200 chunks of playout labels lower a taught network's error by nothing we can measure, whether it makes them itself or the network before it does.** The [plan](PLAN.md#would-a-second-round-of-playout-labels-gain-again-fixed-23-december-0700-utc-before-any-of-its-labels) asked which kind to make next. Its answer is neither.
+
+N1 is Tetris-only 1 [taught by four times the labels](#four-times-the-labels), [`tetris-only-1-searchfit-440k-1.bin`](models/playouts/tetris-only-1-searchfit-440k-1.bin). Each fit starts from N1 and learns from 200 new chunks, "new" made by N1 from its own races and "old" by Tetris-only 1. The test is on positions from other N1 races, 64 playouts a landing: 7,799 positions of 655 races played on for 10 pieces, and 2,619 of 219 races for 30.
+
+| Fall in error variance from N1's own | Seed 1 | Seed 2 | Mean |
+|---|---:|---:|---:|
+| New labels, after 10 pieces | +1.0% | +0.5% | **+0.8 ± 1.3%** |
+| Old labels, after 10 pieces | −0.3% | −0.2% | **−0.3 ± 1.3%** |
+| **New less old, after 10 pieces** (the main test) | | | **+1.0 ± 1.7 points** |
+| New labels, after 30 pieces | −0.7% | −1.1% | −0.9 ± 3.1% |
+| Old labels, after 30 pieces | −2.4% | −2.9% | −2.6 ± 2.9% |
+| New less old, after 30 pieces | | | +1.7 ± 4.1 points |
+
+- **The choices that changed are worth nothing clear either.** About 5% of positions change choice, worth +0.01 ± 0.13 points a position with new labels and −0.07 ± 0.12 with old.
+- **It fits what came later:** [repeating the step from the best player](#repeating-the-step-from-the-best-player-no-gain) gained nothing in Tetrises.
+- **What this doesn't show.** 200 chunks add only a fifth to the 1,040 N1 had seen, and these fits didn't have the old ones mixed in. A true difference under about 3 points between the kinds would be missed.
+- This measures error, not Tetrises. No fit was raced.
+
+[The test's values](results/second-round/test.csv.gz) · read by [`round2_read.py`](tools/round2_read.py)
 
 ### A larger network with the same labels: no gain
 

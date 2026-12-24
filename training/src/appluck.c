@@ -9,6 +9,7 @@
 #include "board.h"
 #include <assert.h>
 enum{MAXLINES=130};
+static int room; // 1: a match in a room, where there are always 130 lines to go
 typedef struct{int zen,head;}Judge;
 static float zw[4993],zt[512][32];
 static void rd(const char*n,void*p,size_t k){char s[500];snprintf(s,500,"%s/%s",getenv("DATA")?getenv("DATA"):".",n);FILE*f=fopen(s,"rb");assert(f&&fread(p,1,k,f)==k);fclose(f);}
@@ -38,10 +39,10 @@ static float dist(const Board*b,int head){
  memcpy(h,b1,256);int at=0;
  for(int i=0;i<18;i++)for(int m=0;m<24;m++,at++){float v=lr(R[i][m]);for(int k=0;k<64;k++)h[k]+=v*d1[at][k];}
  for(int j=0;j<10;j++)for(int m=0;m<16;m++,at++){float v=lr(C[j][m]);for(int k=0;k<64;k++)h[k]+=v*d1[at][k];}
- int l=MAXLINES-b->linesCleared;float e[3]={l/130.f,(l<10?l:10)/10.f,l<=4};for(int i=0;i<3;i++,at++)for(int k=0;k<64;k++)h[k]+=e[i]*d1[at][k];
+ int l=room?MAXLINES:MAXLINES-b->linesCleared;float e[3]={l/130.f,(l<10?l:10)/10.f,l<=4};for(int i=0;i<3;i++,at++)for(int k=0;k<64;k++)h[k]+=e[i]*d1[at][k];
  for(int k=0;k<64;k++)h[k]=lr(h[k]);memcpy(g,b2,256);for(int i=0;i<64;i++)for(int k=0;k<64;k++)g[k]+=h[i]*d2[i][k];
  float v=ob[head];for(int k=0;k<64;k++)v+=(lr(g[k])+h[k])*ok[k][head];return 1000*v;}
-static int over(const Board*b){return b->finished||b->linesCleared>=MAXLINES;}
+static int over(const Board*b){return b->finished||(!room&&b->linesCleared>=MAXLINES);}
 static float worth(Judge j,const Board*b){ // points so far and to come
  if(j.zen==2)return b->finished?b->score:b->score+zen(b,100); // the app's own function as it is: the end of the game isn't seen
  if(over(b))return b->score;
@@ -51,6 +52,7 @@ typedef struct{int n;Board a[7][256];float best[7];int at[7];int count[7];}Look;
 static void look(Judge j,const Board*b,Look*l){for(int p=0;p<7;p++){int n=l->count[p]=choices(b,p,l->a[p]);assert(n<=256);l->best[p]=b->score;for(int i=0;i<n;i++){float v=worth(j,&l->a[p][i]);if(!i||v>l->best[p])l->best[p]=v,l->at[p]=i;}}}
 #include "slips.h"
 static Judge judge(const char*s){Judge j={0};if(!strcmp(s,"zen"))j.zen=1;else if(!strcmp(s,"roll"))j.zen=2;else if(!strcmp(s,"dist5b"))j.head=1;else assert(!strcmp(s,"dist5"));return j;}
+#ifndef APPLUCK_PARTS
 int main(int argc,char**argv){
  initTables();zenOpen();distOpen();
  if(argc==3&&!strcmp(argv[1],"values")){Board b={0};printf("empty: zen100 %.2f dist5 %.2f %.2f\n",zen(&b,100),dist(&b,0),dist(&b,1));return 0;}
@@ -81,3 +83,4 @@ int main(int argc,char**argv){
    b=a;}
   printf("%d,%d,%d,%d,%d,%d,%.1f,%.0f,%.5f,%.5f",g,b.score,b.tetrises,b.linesCleared,n,end,luck,var,lo,hi);if(two)printf(",%.1f,%.0f",luck2,var2);puts("");fflush(stdout);}
 }
+#endif

@@ -4431,3 +4431,38 @@ By Turbo5, asked by the coordinator. The [43 million player](RESULTS.md#43-milli
 - **Weak points:** one finished network a size, so training luck isn't in the ranges. Lives are replay estimates. The times are from this machine's wide vectors, and a phone's could favour small networks more or less.
 - **Expected:** both worse at both budgets: the middle one at 0.3 to 0.6 of the benchmark, 37,000 at about 0.3, the small one at 0.05 to 0.15.
 - **Cost:** about 4 core-hours of training and 8 of judging, so about 12, by about 02:00 UTC.
+
+## The simplest from-scratch player for 1,000 pieces (fixed 24 December, 22:25 UTC, before any of its prices, training or races but a throwaway seed to try the programs)
+
+By Turbo10, asked by the coordinator. [One command](RECIPE.md) makes a 340-piece player from random weights that is 0.19 Tetrises behind the record there. What's the least to change for races of 1,000? The [record](RESULTS.md#1000-pieces-confirmed), 72.23, comes at the end of a long chain of older networks.
+
+**Already known**
+
+- **The 340 recipe as it is comes near:** two seeds made 71.34, [0.66 ± 0.07 behind](RECIPE.md#the-same-players-at-1000-pieces) the record player of that morning in equal time, with search. 0.54 of it is what the same recipe loses at 340 pieces, three times over, and about 0.12 looks like early deaths.
+- **Not known:** the gap to today's record player in *its* time, 1.12 ms a move and not 0.61.
+- **A price added to a trained network** buys little: 0.10 ± 0.12 and 0.12 ± 0.09 for the record's, and only after its chances of dying were refitted to another network's. The recipe trains no such chances.
+- **Turbo15's arms for 10,000 pieces,** in 340-piece races without search: a plan of 500 makes 21.20 Tetrises where 340 makes 21.59, and a fixed price of 120 Tetrises on dying 16.62. None has tried a plan of 1,000 from random weights. An older network trained on at 1,000 scored 1.3 points of max less in 1,000-piece races than at 340, without search and paid for NES score.
+
+**1. The 340 recipe, nothing trained.** Seeds 20261224, 20261225 and 20261226, each with its own network, pruner and table.
+
+- **Time:** each keeps .95 of its pruner's odds, the [better way found](RESULTS.md#in-equal-time-on-todays-build) to spend this much time. Its price of a look is set by the clock to within 0.02 of the record player's time a move: 256 races of block 60, taking turns, no score looked at.
+- **Races:** 4,096 of 1,000 pieces each, blocks 700–715, where the record player's confirmation is stored. They were reserved then and are used now, and nothing here is chosen on them. Luck out by taught seed 1, paired, read once for all three.
+
+**2. One change: 1,000 in place of 340** (`PIECES=1000 tools/simple.sh`). Practice boards count down from 1,000 pieces, and the pruner, the table and the playouts come from 1,000-piece races. Nothing else changes, sizes and rates included.
+
+- **This is also the price on dying that follows the pieces left.** Practice counts the Tetrises to the end of the clock, so a death with 900 left costs what 900 pieces would have made, and one with 10 left almost nothing. It needs no price, no chance of dying and no second output. So race length and price are one change, not two arms.
+- **What may go wrong:** what's still to come is three times as large and as noisy, so the same amount of practice may learn close choices less well. That's how a longer plan lost at 340.
+- **Seeds 20261227 and 20261228,** both raced whatever they look like. If one collapses or builds a middle well, that's its result.
+- **Races:** as in 1, the same blocks and time.
+
+**What's read**
+
+- **The mark: within 0.5 Tetrises of the record player.** Reached if the mean of the two seeds, with two errors added to the gap, is under 0.5. Missed if the gap is over 0.5 with two errors taken off. Unclear between.
+- **The change earns its place** if its two seeds' mean leads the 340 recipe's three by more than two errors. The error is the larger of race luck and the spread between seeds.
+- **What the gap is made of,** for both recipes: races that both finish, and deaths with over 340, 20 to 340 and under 20 pieces left, each as its share of the plain gap.
+- **Beside it:** Tetris rate, NES score, topping out, plain differences, races with no Tetris, core-hours.
+- **Expected:** the 340 recipe 0.6 to 0.8 behind. The change within ±0.3 of it, fewer early deaths and a lower Tetris rate.
+
+**Limits:** two seeds. The recipe's networks have no columns, so today's fastest code can't play them: equal time counts that against them. No reserved blocks. It all stops for a 10,000-piece confirmation if one needs these cores.
+
+Programs: [`tools/simple.sh`](tools/simple.sh), [`tools/recipe1000.sh`](tools/recipe1000.sh).

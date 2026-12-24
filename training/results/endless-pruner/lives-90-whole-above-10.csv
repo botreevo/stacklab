@@ -1,0 +1,2 @@
+setting,seed,price,pieces,us_a_move_busy,searched_pct,deeper_pct,tetrises_per_piece,tetris_rate_pct,spells,tetrises_per_life,low,high,rel_se,deaths_seen,stages,core_minutes
+3@-14.6+2x3@-14,51,2855364593.917567,2000000,105.5,3.748,1.6404,0.04006,40.06,2288,17706077,14401161,21769438,0.105,181,0.03986 0.04468 0.04957 0.02240,293

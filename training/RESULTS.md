@@ -5108,7 +5108,7 @@ Timed by Turbo5 on one core, the two in turn, the rest of the machine idle, 500,
 | Best 3 on every board, two ahead above -12 | 466.1 | 100.1 | 4.7 |
 | and two ahead above -14 | 531.0 | 109.6 | 4.8 |
 
-**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs.
+**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs. Its full life, the only one played with this version on this network, came to 17.7M Tetrises (14.4–21.8M) against 24.7M (18.1–33.7M) for the whole search on that seed, 1.7 joint errors less ([data](results/endless-pruner/lives-90-whole-above-10.csv)). On seed 52 the whole search made 19.5M.
 
 **The first version pruned everywhere, and looked worse.** Millions of Tetrises a life on replay seed 51 ([pruned](results/endless-pruner/lives-90.csv), [whole, by Turbo5](results/tetris-steady40-far.csv)):
 

@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 18:49. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 19:05. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | A control: 40% networks from the middle of a run, not averaged, to see how much the falling-rate finish is worth by itself. Done: **averaging the weights instead of that finish fails**, 0.49 to 0.79 times the life in four versions | A test of a longer finish if the finish is worth a lot; otherwise free | ~19:45 |
+| Turbo7 | **The 40% endless recipe with a longer finish:** the learning rate falling over the last half, or nearly all the way, at the same cost. Done: the falling-rate finish alone is worth 1.51 times the life (1.26 to 1.81); averaging the weights instead fails | If it passes, a second training seed before any long run changes | ~23:15 |
 | Turbo1 | The new 1,000-piece record against the strongest way we know to spend the same time with the old pruner. Done: **the record leads at equal time**, +0.193 ± 0.041 Tetrises luck out at 1.12 ms; time alone was worth +0.122 ± 0.034 of the +0.319 | 1,000 pieces: can early deaths be avoided by playing risky boards out before choosing? They cost about 1.0 Tetris a race | ~19:35, then ~20:30 |
 | Turbo2 | New 340 record confirmed (+0.042 ± 0.007). Now teaching the record network for fast play, from its own positions with two-ahead search as the lesson; judged at equal time against the best player we have at each speed | Third pruner and the holes split at 0.04–0.2 ms, on whichever network wins | table ~19:30 |
 | Turbo3 | **The strongest 340 player with time to think:** the record player looking four pieces ahead at its close calls, about 57 ms a move, raced once on blocks 896–899. In tuning it gained 0.183 ± 0.021 Tetrises a race, nearly all that playing choices out does, at a seventeenth of the time | The three-ahead look alone in the fast player, a few ms a move | race ~19:15 |

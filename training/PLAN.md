@@ -2098,6 +2098,10 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 ## Does a larger network live longer? 318,862 weights in one stage (fixed 24 December, 05:22 UTC, before any of these starts)
 
+**Result (14:02 UTC): it fails.** At equal time it makes 6.00M Tetrises a life (5.34–6.74M) against the benchmark's 9.42M (8.25–10.76M), 0.64 times. With the same search it's 1.26 times (1.06–1.50). [Full result](RESULTS.md#a-larger-network-318862-weights-longer-lives-but-the-time-is-better-spent-on-search).
+
+**An extra, planned after that result (14:06 UTC) and unable to change it.** The larger network only had light search. It gets as large a share of moves searched as the benchmark had, best 3 above -15.2 (7.0% of moves against 6.5%), and the benchmark a setting within 5% of its time, set on one core first. Same seeds, tool and build. It asks whether the larger network is worth having when both search a lot.
+
 In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the weights, 37,238 to 115,670, made 4.6 times the Tetrises a life at equal time. Does another step pay as well? Andrew wants to know, and the coordinator asked for about three times the weights.
 
 - **Shape:** 40 filters / 60 row / 40 column / 160 hidden, 318,862 weights, 2.8 times the benchmark's. Every part of its 24/36/24/96 grows by the same five thirds, so that only size changes. 160 also suits the 16-bit build, which needs thirty-twos.

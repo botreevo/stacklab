@@ -1,0 +1,3 @@
+search,build,seed,pieces,deaths,points,singles,doubles,triples,tetrises
+none,SWIFT=1,82,1000000,0,48072000,124043,48263,6396,40060
+3 above -10,SWIFT=1,82,1000000,0,47874000,124162,48509,6412,39895

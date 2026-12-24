@@ -3243,6 +3243,7 @@ So the combined candidate's pruner is made by it: from this network, weight 3, t
 - **If neither,** size isn't what limits us here, as far as these two networks can tell. It's written up and stops.
 - **Shown too:** the pair averaged against either 5x alone, which says whether better values of this kind still help at that depth.
 - **Cost:** about 7 core-hours, 1 hour 50 minutes on four cores. **I expect** level with the old network and 0.4 to 0.6 behind `five-pair-1`.
+- **Stopped, not scored** (14:12 UTC, agreed with the coordinator). It would take about 20 more hours on four cores, not under two as thought, and a clear lead isn't expected: the bigger ones were level at equal time with the network `five-pair-1` has since passed. 92 of the 1,024 race files were made. No score was read.
 
 ## What teaching adds at each size (fixed 24 December, 05:50 UTC, before any of its labels, fits or races)
 

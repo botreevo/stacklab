@@ -3385,12 +3385,20 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 
 **Replays with the fix, changed at 13:24 UTC on cost alone, with one setting at stage 1 of 4:** 10, 20, 10 and 10 a board, as my unpruned ones had, not 10, 20, 20, 20. Most replayed boards are above -10, where the fix gives the whole search, so a life costs about as much to replay as unpruned.
 
+**A cheaper test of the fix, and straight to the new network (13:28 UTC).** Two changes by the coordinator, which I agree with. No life with the fix has been finished. I had seen one first stage: 485 climbs to -10 with the fix against 513 unpruned, from as many spells.
+
+- **The test:** above log risk -10 the two players choose alike, so any lost life has to begin below it. I compare how often each climbs from -13 to -10 per piece played, and how often its boards at -10 go on to -7, on `3@-16+2x3@-12*1.85` and `3@-14.6+2x3@-14`, seeds 51 and 52. The second also tells whether the boards at -10 are alike. No later stages, and no full lives for the pairs.
+- **It passes** if the fixed player climbs to -10 less than 10% more often, pooled over the four, with an error of 5% or less, and its boards go on to -7 no more often than unpruned by more than two joint errors.
+- **What it can't see:** a game that comes back under -10 and climbs again is pruned meanwhile. That's the same climb the first part measures.
+- **`3@-14.6+2x3@-12` is dropped,** and so are my full lives with the fix on `steady40-54`.
+- **Then the longer-trained network** at about 100 µs, `3@-16+2x3@-12` at about 1.85 times its price, after the checks below. It takes seeds 53 to 56, not 55 and 56: four, since two leave an error of about 12%. All four are pooled, whatever the first two say, and that's the figure to quote. 25 million is reached if the low end of its 95% interval is above it. `steady40-54` on fresh seeds and the 56 µs setting come after, if there's still a reason.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.
 - **Does the pruner carry over?** Offline by [`endlessprune.sh`](tools/endlessprune.sh) `judge`, best 3 one ahead, at 90%, only on boards up to -10, as the rest get the whole search. For `steady40-54` it kept 99.3 ± 0.1% and 97.6 ± 1.1% in ordinary play (under -14, and -14 to -10) and 99.0 ± 0.3% towards danger. If one is lower by more than two joint errors, 95% is kept instead. If that's short of `steady40-54`'s figures too, it gets a pruner of its own.
 - **Price** for 40 ± 0.5% over 2 million pieces, set before any life.
-- **Lives:** the setting picked for `steady40-54` at up to 100 µs, on seeds 55 and 56. Nothing is chosen on them, so that's the figure to quote. The two networks are then on different seeds, so their ratio carries both errors.
+- **Lives** (seeds and setting changed at 13:28, above): the setting picked for `steady40-54` at up to 100 µs, on seeds 55 and 56. Nothing is chosen on them, so that's the figure to quote. The two networks are then on different seeds, so their ratio carries both errors.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 

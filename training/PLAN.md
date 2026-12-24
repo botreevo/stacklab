@@ -2888,6 +2888,15 @@ Turbo10's [regrown dial](models/tetris-s24-36-24-96-high-dial-3.bin) plays with 
 - Blocks 24–27 are development, played before by these dials. Blocks 28–31 stay for a deciding race.
 - **Order:** this goes before the small network, as the coordinator asked. Script: [`tools/prunedial.sh`](tools/prunedial.sh).
 
+**It passes offline** (09:23 UTC, 503,000 new boards; 3.1 million to learn from). Value lost at as many replies kept as the old pruner, errors over blocks:
+
+| As many replies as the old one at | No holes | One | Two or more | All |
+|---|---:|---:|---:|---:|
+| 80% | -5 ± 6% | -38 ± 3% | -43 ± 1% | **-42 ± 1%** |
+| 97%, the record's setting | -33 ± 8% | -49 ± 3% | -63 ± 2% | -63 ± 2% |
+
+The shares that value as many boards a move, on 8 races of block 23 with no score read: .7234 for the old one's 80% (300 boards) and .9349 for its 97% (522). At .85 it loses offline as little as the old one at 97%, and would value about 400. Network: [`larger-high-dial-3-by-losses-1.net`](models/pruner/larger-high-dial-3-by-losses-1.net), [tables](results/pruner-losses/dial/). **Turbo10 plays the races,** at the coordinator's word, by the rule above.
+
 ### A third round at 340 pieces, to settle the method (fixed 24 December, 08:52 UTC, before any of it is trained)
 
 The new pruner's gain is real but small, and won't pass a race alone. The coordinator plans one combined candidate: a value network refitted on more playouts, with a pruner made for it. So this round asks what recipe that pruner should get. Nothing here is raced or played out by itself.

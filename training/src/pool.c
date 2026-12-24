@@ -48,6 +48,7 @@ int main(int argc,char**argv){
    if(LASTI)printf(",\"lasti\":1");
    if(LOOK)printf(",\"look\":%d,\"lookgap\":%g,\"lookkeep\":%d,\"lookmass\":%g,\"lookplay\":%d",LOOK,(double)(LOOKGAP),LOOKKEEP,(double)(LOOKMASS),LOOKPLAY);
    if(LABELS)printf(",\"labels\":1");
+   if(MID)printf(",\"mid\":%d",MID);
    if(LIFE)printf(",\"life\":%d,\"lifefrom\":%d",LIFE,LIFEFROM);
    if(LOOKDEEPER)printf(",\"lookdeeper\":%d",LOOKDEEPER);
    puts("}");
@@ -102,6 +103,9 @@ int main(int argc,char**argv){
 #endif
 #if LABELS
  labelsOpen();
+#endif
+#if MID
+ freeze();
 #endif
 #if LOOK // after the piece tables are made, which it reads
  assert(getenv("PRUNER_NET")&&prunerLoad(getenv("PRUNER_NET")));

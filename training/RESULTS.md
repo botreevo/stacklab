@@ -363,6 +363,22 @@ These games were used for nothing else. The players had the same deals, starting
 
 [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin), by [`src/endfit.c`](src/endfit.c): `NINE=1 NEAR=1 SHARE=.1 WEIGHT=1 TRAIN_RATE=.0005` from the old network, seed 6, then `NINE=2 NEAR=1 SHARE=.2 WEIGHT=1.5 TRAIN_RATE=.0004` from that, seed 7, 12,000 updates each. It's the average of that one's 8,000, 10,000 and 12,000. All on the same late boards as before. [Levels](results/tens/levels-two.csv).
 
+### A perfect-ten player that counts out the end
+
+**Counting out the last nine pieces makes 16% more perfect tens with search, 1.05% against 0.91%, and 28% more without, 0.68% against 0.53%.** It's the largest step since search itself, and it takes no training. The same network, the same deals, luck 0 and the game's own ending.
+
+| 100,000 games each | As before | Counting from 9 to come | Gain, same games |
+|---|---:|---:|---:|
+| With search | 0.906 ± 0.017% | **1.049 ± 0.010%** | +0.143 ± 0.015 |
+| Without | 0.527 ± 0.013% | **0.678 ± 0.008%** | +0.150 ± 0.011 |
+
+- **The trick is to see dead boards at once.** Each Tetris still to make needs an I standing in four rows that touch by then. Whatever the choice of rows and columns, every other empty area must be a multiple of four cells, because a piece lies within one. That takes about 40 times fewer boards for the same answers: no difference on 1,671 boards.
+- **All landings are counted or none,** within 20,000 boards. In plain JavaScript that takes about 10 ms with 8 pieces left, the one in play included, typically 50 to 100 with 9 and 350 with 10. It's all of the positions at 8, nearly all at 9 and, with 10 left, about 40% of those with two Tetrises to make and 90% of those with three.
+- **Little is left just before that.** With 10 to come after the landing, the searching player's choice loses 2.2 ± 0.4% of the chance on average and the network's 3.4 ± 0.5%, against the exact best of its eight favourites (400 positions). With 11 to come it's 0.9 ± 0.5 and 1.4 ± 0.6% (60 positions). [Each position](results/tens/counting-regret.csv).
+- **"As before"** is `ten-ending-2.bin`, exact with one Tetris to make from 8 to come.
+
+[By quarter](results/tens/counting-player.csv), [the plan](PLAN.md#a-perfect-ten-player-that-counts-out-the-end-fixed-24-december-1354-utc-before-any-test-game). Code: `COUNT` in [`src/tenplay.c`](src/tenplay.c), [`src/counted.h`](src/counted.h), [`src/tenregret.c`](src/tenregret.c), and `rate` in [`app-luck/ten-luck.js`](app-luck/ten-luck.js).
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
@@ -2706,12 +2722,12 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 | 56 | 33.9M (22.6–50.9M) | 39.88% | 47 |
 | **All four** | **42.9M (34.7–52.9M)** | **39.9%** | **149** |
 
-- **The player:** `models/tetris-s24-36-24-96-steady40-61-long.bin` at 1.81 times its price of 3869700486.4553766. Best 3 landings, one ahead on every board and two ahead where the log risk is above -12. The pruner keeps 90% of its odds, and above -10 every reply is valued.
+- **The player:** `models/tetris-s24-36-24-96-steady40-61-long.bin` at 1.81 times its price of 3869700486.4553766. Best 3 landings, one ahead on every board and two ahead where the log risk is above -12. The pruner keeps 90% of its odds, and above -10 every reply is valued. [How it was made and tested](#a-pruner-for-the-endless-players-search).
 - **Time:** 101.9 µs on one core with the rest idle, `SWIFT=2`, from 98.8 to 107.3 over five blocks. Without the pruner it's 475 ([data](results/tetris-steady40-61-long-times.csv)).
 - **What it gains:** 3.3 times (2.6–4.2) its own 13.0M at the usual player's search, and 1.64 times (1.20–2.26) `steady40-54` at this search without a pruner. Both are across different seeds.
 - **Two rules disagreed on whether the pruner carries over.** It was made for `steady40-54`. Mine, fixed first and for these lives, judged the 90% share in use, and it passed by 1.7 joint errors against a mark of two. Turbo9's asked at every share, and it failed at 95%, by 2.2. The present pruner was kept before anyone read a life. Any loss from it makes the figure too low.
 - **One seed is thin.** Seed 54 has 28 deaths at the last stage, under the 30 I'd set for trusting an estimate by itself. The four agree within their errors.
-- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6.
+- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6. Turbo9 is checking the estimator instead, with the same network, search and pruner at a thousandth of the price, where games do end.
 
 [My two seeds](results/tetris-steady40-61-long-lives.csv), [Turbo9's two](results/endless-pruner/lives-longer-55-56.csv), [the price](results/tetris-steady40-61-long-price.csv). One training seed.
 
@@ -3772,6 +3788,28 @@ Every network searched the same 15,367 held-out positions two pieces ahead, what
 - **Not a fine ruler.** Self-play that chooses its moves by search beat ordinary self-play by [0.086 ± 0.018 in races](#self-play-that-learns-the-searching-players-values). Here it's 0.022 ± 0.033 behind. That check was made after the figures above. So this sorts big differences in a minute a set, and doesn't replace races.
 
 [Every held-out landing, with each network's value](results/playouts/yardstick.csv.gz) · [everything printed, with the unrelated player](results/playouts/yardstick.txt) · [`yardstick.sh`](tools/yardstick.sh), [`yardstick.py`](tools/yardstick.py)
+
+### Do many networks together know what one doesn't? Hardly: 0.02 of the 0.31
+
+**The best weighted mixture of all 63 networks we've scored on the held-out positions chooses 0.022 ± 0.009 Tetrises a race better than the record network. A perfect chooser would be 0.31 better.** By the [rule](PLAN.md#do-many-networks-together-know-what-one-doesnt-fixed-24-december-before-any-combination-was-scored), under 0.04, so no network will be taught by such a mixture. No play, no training.
+
+The idea was a teacher without luck in its labels. Each network had already searched the same 15,367 positions two ahead. Weights were fitted to the playouts on four fifths of the races and scored on the rest, five times over.
+
+| Mixture | Worth over the record network, Tetrises a race | Choices changed |
+|---|---:|---:|
+| The record and its twin, averaged | +0.005 ± 0.005 | 1.2% |
+| All that were taught by playouts, and their start, averaged | +0.006 ± 0.005 | 1.7% |
+| The same, fitted weights | −0.009 ± 0.007 | 2.5% |
+| **All 63, fitted weights** (decides) | **+0.022 ± 0.009** | 4.8% |
+| All 63, with other weights on boards with two or more holes | +0.015 ± 0.008 | 4.5% |
+
+- **They share their blind spots.** The full mixture leaves 667 of the record's 715 points squared of error, 7% less. That's about what [doubling the labels twice](#twice-the-playout-labels-less-error-the-same-choices) might do.
+- **On boards with holes it's no better:** +0.008 ± 0.006.
+- **A check of the tool:** it gives the record's published 715, and the published −0.055 for the network before its playouts.
+- **What it doesn't show:** all 63 come from our own few recipes, most from one family, and only plain weights were tried. A network of another kind might see something else.
+- **Pieces left don't matter either.** Error left is 669 to 790 in every stretch from 21 to 340 pieces left, each ± 60 to 120, and 541 ± 54 in the last 20. So the record isn't worse at "340 left", which is what it's told for two thirds of a 1,000-piece race. (Looked at afterwards, without a rule.)
+
+[As printed](results/playouts/mixture.txt) · [`mixture.py`](tools/mixture.py)
 
 ### Self-play after the playouts undoes part of what they taught
 
@@ -5086,7 +5124,7 @@ Timed by Turbo5 on one core, the two in turn, the rest of the machine idle, 500,
 | Best 3 on every board, two ahead above -12 | 466.1 | 100.1 | 4.7 |
 | and two ahead above -14 | 531.0 | 109.6 | 4.8 |
 
-**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs.
+**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs. Its full life, the only one played with this version on this network, came to 17.7M Tetrises (14.4–21.8M) against 24.7M (18.1–33.7M) for the whole search on that seed, 1.7 joint errors less ([data](results/endless-pruner/lives-90-whole-above-10.csv)). On seed 52 the whole search made 19.5M.
 
 **The first version pruned everywhere, and looked worse.** Millions of Tetrises a life on replay seed 51 ([pruned](results/endless-pruner/lives-90.csv), [whole, by Turbo5](results/tetris-steady40-far.csv)):
 
@@ -7032,6 +7070,75 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 - **It's uneven:** a tenth of the games hold about a third of the luck dealt at +1.
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
+
+#### Luck counted as push
+
+**Under the new rule the hunt's luck comes too late: at +5, 93% of its push falls on the last three deals it has, when most hunts are already lost. At +20 a strong player makes a perfect ten in 33% of games, against 97% with the levels shipped today.** Measuring only, for Andrew; nothing is set from it.
+
+x = strength times (a piece's worth less the seven's average), and the odds are softmax(x). *Push* is the root mean square of x over the seven pieces and every deal counted. *Luck dealt* is a game's sum of ln(7 x the odds of the piece dealt). TurboStack's +5 has a push of **0.2125** ± 0.0003 today, and level L is to have L/5 of that, the sign saying help or hurt.
+
+**The hunt.** 6,000 games a cell, the same draws, and the same player everywhere: `ten-ending-2.bin` with 1.5 ms of search, never told the level. *Shipped* is `ten-luck.js`'s own odds. *New* goes by the chance of a ten itself. *Logarithm* goes by its logarithm, with a floor at a thousandth, at the new rule's pushes. Myths in % of games:
+
+| Level | Shipped | New | Logarithm | Shipped, app's ending | New, app's ending | Logarithm, app's ending |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 1.01 ± 0.10 | | | 2.13 ± 0.19 | | |
+| 1 | 1.34 ± 0.11 | 4.11 ± 0.22 | | 2.73 ± 0.21 | 6.4 ± 0.3 | |
+| 2 | 1.72 ± 0.12 | 7.22 ± 0.30 | | 3.57 ± 0.24 | 9.8 ± 0.4 | |
+| 5 | 9.5 ± 0.3 | 13.9 ± 0.4 | 14.9 ± 0.3 | 19.8 ± 0.5 | 16.7 ± 0.5 | 30.8 ± 0.6 |
+| 10 | 49.3 ± 0.3 | 21.4 ± 0.5 | 44.0 ± 0.3 | 93.1 ± 0.3 | 23.8 ± 0.6 | 85.7 ± 0.5 |
+| 20 | 96.6 ± 0.1 | 32.8 ± 0.6 | 69.5 ± 0.3 | 100 | 34.3 ± 0.6 | 99.55 ± 0.09 |
+| 40 | | 49.7 ± 0.6 | | | 50.3 ± 0.6 | |
+
+- **The two halves are the same games with two endings.** In the first the last three pieces are dealt as at level 0, whatever the level. In the second the third from last never ends the hope, as in the app above level 0. That alone doubles myths at level 0.
+- **Shipped levels on the new scale:** +5 is 3.8, +10 is 11.4 and +20 is 39.6.
+- **Below 0 there are none to speak of.** New: at -1 one game in 6,000 got as far as the last three pieces, and at -2, -5, -10 and -20 none did, so under 0.05% with 95% confidence.
+- **Hurting takes enormous strengths,** because a chance that's already tiny hardly differs between pieces: 13 at +5 but -350 at -5. At -1 and -2 push barely depends on the strength, so those two are only known within 3 to 6%.
+- **The shortcut, deals x push² / 2, fails in the hunt.** It says 2.7 times the real luck at +5 and 10 times at +20, as a few deals hold nearly all the push.
+- **The network and the exact count agree well enough** where one takes over from the other. On the same deals the network says 9 to 12% more with 8 pieces to come after the piece, and within 15% with 4 to 7.
+
+Where the push lands, in % of the mean square:
+
+| Pieces to come | Shipped +5 | New +5 | New +20 | Each deal by its own spread, +5 |
+|---|---:|---:|---:|---:|
+| 4, the last deal counted | 8 | 71 | 69 | 1 |
+| 5 and 6 | 16 | 22 | 24 | 2 |
+| 7 to 10 | 18 | 6 | 6 | 4 |
+| 11 to 40 | 27 | 1 | 1 | 29 |
+| 41 to 100 | 31 | 0 | 0 | 65 |
+
+**In the TurboStack game** (130 lines, `nes-value` playing greedily, 1,500 games a cell on the same draws):
+
+| Level | Push today | Push on the line | Tetrises today | On the line | Tops out today | On the line |
+|---|---:|---:|---:|---:|---:|---:|
+| -20 | 2.62 | 0.85 | 0.01 | 0.74 | 100% | 100% |
+| -10 | 1.46 | 0.41 | 0.14 | 3.7 | 100% | 99% |
+| -5 | 0.68 | 0.21 | 1.3 | 9.8 | 100% | 87% |
+| -2 | 0.184 | 0.083 | 10.9 | 17.0 | 81% | 48% |
+| -1 | 0.068 | 0.043 | 17.9 | 19.8 | 45% | 32% |
+| 0 | 0 | 0 | 22.2 | 22.2 | 16% | 16% |
+| +1 | 0.047 | 0.042 | 24.8 | 24.6 | 3% | 3% |
+| +2 | 0.097 | 0.084 | 26.9 | 26.5 | 1% | 1% |
+| +5 | 0.213 | 0.213 | 30.3 | 30.3 | 0 | 0 |
+| +10 | 0.35 | 0.43 | 32.0 | 32.4 | 0 | 0 |
+| +20 | 0.55 | 0.85 | 32.8 | 33.0 | 0 | 0 |
+
+- **Bad luck pushes 3.2 times as hard as good luck today at 5.** On a line every bad level gets much milder.
+- **Push doesn't grow with strength in a line,** since luck changes which boards come up. A strength in proportion to the level, 13.8 and 27.6 at +10 and +20, gives 0.34 and 0.53. A line in push needs 19.6 and 56.
+- **P5 depends on whose games it's measured on:** 0.205 ± 0.001 for the record network with its search, 0.281 ± 0.001 for the greedy player slipping on 1 landing in 20. The top 1% of deals hold 10% of its mean square, and two halves of 2,000 games agree within 1%.
+- **Here the shortcut holds up to about +10.**
+
+**Can the strength be set without playing?** Not by one constant.
+
+- **(a) Strength = push / R,** R being the spread of worths at level 0 (0.0083 in the hunt, 0.0571 in TurboStack's units). What it really deals, against 0.21, 0.43 and 0.85 wanted at 5, 10 and 20:
+
+| | +5 | +10 | +20 | -5 | -10 | -20 |
+|---|---:|---:|---:|---:|---:|---:|
+| The hunt | 0.54 | 1.32 | 2.88 | 0.065 | 0.095 | 0.107 |
+| TurboStack | 0.136 | 0.224 | 0.356 | 0.33 | 0.73 | 1.44 |
+
+- **(b) Every deal scaled by its own spread** gives exactly the push with no constant. In the hunt, 4,000 games a level: 11.1 ± 0.4, 31.1 ± 0.5 and 69.3 ± 0.5% at +5, +10 and +20 (app's ending 20.3, 51.5 and 89.8%). So with level 0's ending it's 3 points behind the new rule at +5, and 10 and 37 ahead at +10 and +20. It deals much more luck for it, 8.5 and 30 against 1.3 and 2.7, and leans just as hard where the pieces barely matter.
+
+[The hunt](results/luck/push-hunt.csv), [TurboStack](results/luck/push-app.csv), [push by pieces to come](results/luck/push-by-pieces-to-come.csv), [the plan and counting rules](PLAN.md#luck-counted-as-push-what-turbostack-deals-today-and-myths-at-the-same-push-fixed-24-december-1252-utc-before-any-hunt-was-played-the-apps-levels-1-2-and-5-had-been). [`tools/pushluck.sh`](tools/pushluck.sh), [`src/pushten.c`](src/pushten.c), [`src/pushapp.c`](src/pushapp.c).
 
 #### Luck in place of a score handicap in rooms
 

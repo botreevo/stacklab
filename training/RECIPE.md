@@ -739,33 +739,36 @@ Every race: `head-SEED` is H and `clock-SEED` is K without search, `head-clock-S
 
 ### Strength against size
 
-**In progress. With search at about 1 ms a move, the simple recipe makes 22.2 Tetrises a race at 4,245 weights, 23.4 at 13,601 and 23.9 at 32,809, 65% to 70% of the maximum.** More weights help less with search than without. The best known networks of about 13,000 and 52,000 weights make 23.9 and 24.1. Without search, at an equal 27,800 updates, 92,497 weights leads 32,809 by 0.51 ± 0.12. No size has been shown to have levelled off, and the search races for the largest are still from its 8,200-update networks.
+**With about 1 ms of search a move, more weights help less and less: 18.2 Tetrises a race at 1,001 weights, 22.2 at 4,245, 23.7 at 13,601, 23.9 at 32,809 and 24.0 at 92,497,** or 53% to 71% of the maximum. The last seven times the weights adds 0.32 ± 0.04. Without search it adds 1.12 ± 0.14. At about 40 µs a move 32,809 weights is strongest, because larger networks leave little time to search. All are at 52,800 updates, and no size has levelled off, so these are strengths at equal training and not each size's limit.
+
+![Tetrises a race against weights, without search and at 40 µs and 1 ms a move](results/recipe-size/strength-against-size.png)
 
 Rows only, trained from random weights, only the widths and their starting scales change ([plan](PLAN.md#strength-against-size-with-one-simple-recipe-fixed-23-december-1349-utc-before-any-of-these-runs)). 340 pieces.
 
 #### With search, at equal time a move
 
-First round: 1,024 races a network, blocks 0–3, luck out. The plan is 2,048, at 52,800 updates. Tetrises a race, and ± is the spread between seeds; for a single network it is race luck.
+2,048 races a network, blocks 0–7, luck out, simple recipe at 52,800 updates. Tetrises a race, and ± is the spread between seeds; for a single network it is race luck.
 
-| Weights | Updates | Networks | No search | About 40 µs | About 1 ms | % of max at 1 ms | Tetris rate at 1 ms |
+| Weights | Networks | No search | About 40 µs | About 1 ms | % of max at 1 ms | Tetris rate at 1 ms | Topped out at 1 ms |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 1,001 | 27,800 | 5 | 10.37 ± 2.11 | 12.99 ± 2.28 | 15.17 ± 2.55 | 44.6% | 50.5% |
-| 4,245 | 27,800 | 5 | 18.82 ± 0.47 | 20.87 ± 0.57 | 22.15 ± 0.90 | 65.1% | 69.5% |
-| 13,601 | 27,800 | 3 | 20.19 ± 0.52 | 21.89 ± 0.46 | 23.41 ± 0.23 | 68.8% | 73.3% |
-| 32,809 | 52,800 | 4 | 21.57 ± 0.08 | 22.68 ± 0.06 | 23.90 ± 0.03 | 70.3% | 74.8% |
-| 92,497 | 8,200 | 3 | 21.15 ± 0.08 | 21.74 ± 0.08 | 23.75 ± 0.02 | 69.9% | 74.3% |
-| *Best known:* 4,161 | | 1 | 19.71 ± 0.07 | 21.43 ± 0.05 | 23.51 ± 0.03 | 69.2% | 73.7% |
-| *Best known:* 13,342 | | 1 | 21.65 ± 0.05 | 22.52 ± 0.04 | 23.93 ± 0.03 | 70.4% | 74.7% |
-| *Best known:* 51,898 | | 1 | 22.37 ± 0.04 | 22.40 ± 0.04 | 24.09 ± 0.03 | 70.9% | 75.3% |
+| 1,001 | 5 | 14.15 ± 0.81 | 16.76 ± 0.89 | 18.15 ± 1.31 | 53.4% | 57.6% | 22.4% |
+| 4,245 | 5 | 19.05 ± 0.44 | 21.01 ± 0.55 | 22.24 ± 0.85 | 65.4% | 69.6% | 15.9% |
+| 13,601 | 3 | 20.81 ± 0.14 | 22.41 ± 0.11 | 23.67 ± 0.04 | 69.6% | 74.0% | 15.8% |
+| 32,809 | 4 | 21.55 ± 0.08 | **22.66 ± 0.07** | 23.89 ± 0.03 | 70.3% | 74.7% | 13.5% |
+| 92,497 | 3 | 21.93 ± 0.04 | 22.44 ± 0.02 | **23.99 ± 0.02** | 70.6% | 75.0% | 16.4% |
+| *Best known:* 4,161 | 1 | 19.74 ± 0.05 | 21.43 ± 0.03 | 23.52 ± 0.02 | 69.2% | 73.8% | 15.2% |
+| *Best known:* 13,342 | 1 | 21.66 ± 0.03 | 22.50 ± 0.02 | 23.91 ± 0.02 | 70.3% | 74.6% | 15.6% |
+| *Best known:* 51,898 | 1 | 22.37 ± 0.03 | 22.40 ± 0.03 | 24.09 ± 0.02 | 70.9% | 75.2% | 15.3% |
 
-- **What the simple recipe gives up at 1 ms, so far:** about 1.4 Tetrises on average at 4,000 weights, and 0.5 at 13,000. Its strongest seeds come within 0.13 and 0.27 of the best known. Those best networks started as copies of stronger ones and were picked as the best of several, so part of the gap is that choice.
-- **At 40 µs the largest networks can hardly search.** Without search they already take over 30 µs a move, against 16 at 32,809 weights. So 32,809 weights is strongest there.
-- **A middle well costs more with search.** The 4,245-weight seed whose well is in the seventh column makes 18.57 at 1 ms; the other four make 22.66 to 23.38. Without search the gap is about 2 Tetrises, with it 4.5.
-- **At 1,001 weights seeds decide almost everything,** 8.00 to 20.49 at 1 ms.
-- **The updates differ between sizes,** so this isn't yet a comparison of finished networks, and the 92,497-weight row will change the most: without search those networks have gained 0.63 since.
-- **Times:** prices were set from timing alone, on block 60 with nothing else running, to within 5% of 40 µs and 1 ms. In the races, four at once, moves took 1.3 to 1.5 times as long, with no trend with size.
-- **One pruner and one table for all sizes,** which favours the sizes near the one they were fitted to.
-- [Each network](results/recipe-size/search.csv), [every race](results/recipe-size/search-races.csv.gz), [timing](results/recipe-size/search-timing.csv) and [price checks](results/recipe-size/search-price-checks.csv).
+- **Each step up at 1 ms:** +0.22 ± 0.05 from 13,601 to 32,809 weights, and +0.11 ± 0.04 from there to 92,497. Below 13,601 the spread between seeds is too large to put a good number on a step.
+- **At 40 µs the largest is 0.22 ± 0.07 behind 32,809 weights.** Without search it already takes over 30 µs a move.
+- **What the simple recipe gives up at 1 ms:** 1.28 Tetrises on average at 4,000 weights and 0.24 at 13,000. Its strongest seeds come within 0.15 and 0.20. The best known 51,898 is 0.10 ahead of the 92,497 with fewer weights. Those best networks started as copies of stronger ones and were picked as the best of several, so part of each gap is that choice.
+- **Much of the gap at 4,000 weights is one seed,** 642556484, whose well is in the seventh column. It makes 18.85 at 1 ms and the other four 22.82 to 23.37. Without search it's 1.6 behind the next, with it 4.0. It counts, since the recipe produced it.
+- **At 1,001 weights seeds decide almost everything:** 13.95 to 21.06 at 1 ms. The two with a right-edge well are the two strongest.
+- **More training changed the small sizes most.** The [first round](https://github.com/botreevo/turbostack/blob/4d925dd/training/RECIPE.md#with-search-at-equal-time-a-move), half the races at 27,800 updates, had 15.17 at 1,001 weights, 22.15 at 4,245 and 23.41 at 13,601.
+- **Times:** one price a size, set from timing alone on block 60 with nothing else running, so that the size's average is within 5% of 40 µs and 1 ms. Single networks differ, most at 1,001 weights. In the races, four at once, the 1 ms moves took 1.24 to 1.35 ms, with no steady trend with size.
+- **One pruner and one table for all sizes,** which favours the sizes near the one they were fitted to. [The next part](#is-the-time-better-spent-on-a-larger-network) races the two largest with the best player's pruner and table, at its time a move.
+- [Each network](results/recipe-size/search.csv), [every race](results/recipe-size/search-races.csv.gz), [timing](results/recipe-size/search-timing.csv) and [price checks](results/recipe-size/search-price-checks.csv). The picture is drawn by `tools/size_chart.py`.
 
 #### Is the time better spent on a larger network?
 

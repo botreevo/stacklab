@@ -1,5 +1,7 @@
 // Labels for the pruning network: prunedata SEED SECONDS model > records. Boards a one- or two-piece
 // search would meet in the network's own 340-piece races, with every landing of all seven pieces valued.
+// In races longer than the plan a board is labelled as a search from there meets it: the plan's pieces left, and the lines of the game shown.
+// With LATER=1 (src/eval.c) the pieces after the plan are worth LATER_WORTH each, as in race.c.
 // record: u16 rows[20], u16 lines, u16 pieces left, float16 regret[380] (-1 = no such landing), regret against that piece's best
 #ifndef PRUNER
 #define PRUNER 1
@@ -32,7 +34,14 @@ int main(int argc,char **argv){
  Pieces r={(uint32_t)atoll(argv[1])};time_t end=time(0)+atoi(argv[2]);long n=0,games=0;
  while(time(0)<end){
   Board b={0};games++;
-  for(int h=RACE_H;h>1&&!b.finished&&time(0)<end;h--){
+  for(int left=RACE_H;left>1&&!b.finished&&time(0)<end;left--){
+   int h=left<PLAN?left:PLAN;
+#if RACE_H>PLAY_H
+   showGame(&b,h);
+#endif
+#if LATER
+   laterWorth=(left-h)*(getenv("LATER_WORTH")?atof(getenv("LATER_WORTH")):0);
+#endif
    Board a[MAXC];float u[MAXC];int o[MAXC],k=ranked(&b,nextPiece(&r),h-1,a,u,o,5,0,1);if(!k)break;
    if(rnd(&r)<1./3){
     Board c=a[o[(int)(rnd(&r)*k)]],d;

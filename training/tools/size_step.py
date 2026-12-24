@@ -27,4 +27,4 @@ for r in ('1e-3', '3e-4'):
         if ('a' + r, t) not in Z: continue
         for D, w in ((Z, 'luck out'), (T, 'plain')):
             g = [D[n + r, t] - D[n, t] for n in 'ab']; print(f'{r} {t:>4} us {w:8}   taught less start: a {e(g[0])}   b {e(g[1])}   both {e((g[0] + g[1]) / 2)}   taught less record: a {e(D["a" + r, t] - D["rec", t])}   b {e(D["b" + r, t] - D["rec", t])}   both {e((D["a" + r, t] + D["b" + r, t]) / 2 - D["rec", t])}')
-if len(sys.argv) > 2: w = csv.writer(gzip.open(sys.argv[2], 'wt', newline='')); w.writerow('player,us,price,block,race,nes_points,topped,tetrises,lines,luck_points'.split(',')); w.writerows(rows)
+if len(sys.argv) > 2: f = gzip.open(sys.argv[2], 'wt', newline=''); w = csv.writer(f); w.writerow('player,us,price,block,race,nes_points,topped,tetrises,lines,luck_points'.split(',')); w.writerows(rows); f.close()

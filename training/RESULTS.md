@@ -4927,6 +4927,24 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
+## 46,800 more updates for the 10,000-piece dial: no clear gain with search
+
+**Three times all the training the record network has had, on top of it, gives +1.0 ± 0.8 Tetrises a race with search, against the 2 needed. So this recipe is taken as used up at 10,000 pieces, and nothing goes to reserved blocks.** A true gain of 1 or 2 isn't ruled out.
+
+| | Luck out | Lead over the record player | As played | Ended early, of 1,024 |
+|---|---:|---:|---:|---:|
+| Record player | 690.8 | | 690.5 | 76 |
+| Seed 5 | 692.6 | +1.8 ± 0.9 | 693.2 | 86 |
+| Seed 6 | 690.7 | -0.1 ± 1.0 | 690.3 | 78 |
+| Seed 7 | 692.1 | +1.3 ± 0.9 | 694.7 | 64 |
+| **Mean of the three** | | **+1.0 ± 0.8** | +2.2 ± 2.4 as played | |
+
+- **Races:** 1,024 a network on blocks 600-603, the same pieces for all, each with its own pruner and rate table, at 0.99 to 1.02 times the record player's time a move. Read once, all together, by [a rule fixed before any race](PLAN.md#46800-more-updates-for-the-10000-piece-record-dial-fixed-24-december-1752-utc-before-any-of-its-training-approved-by-the-coordinator).
+- **Seed 5's +1.8 isn't a find:** it's the best of three trials, and the three differ by about as much as their errors allow.
+- Seeds 5 and 7 drew their prices as the races do, seed 6 as before. The first two did better, by about as much as chance would give.
+
+[Races](results/grown-dial/more-5-97.csv) of seeds 5, [6](results/grown-dial/more-6-97.csv) and [7](results/grown-dial/more-7-97.csv), [the reading](results/grown-dial/more-gate.txt), [`moregate.py`](tools/moregate.py). Trained and raced by Turbo12, Turbo10 and Turbo8.
+
 ## Training the 10,000-piece dial at its race's prices: nothing left of it with search
 
 **With search, the dial trained mostly at the prices its race goes through leads the [record player](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) by 0.5 ± 0.8 Tetrises with luck out, which isn't a gain.** The 95% range is −1.1 to +2.2. A [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training) asked for at least 2 and more than 2.5 standard errors, so it isn't raced again. 1,024 races each with search on blocks 600–603, the record's setting (best 3 two ahead, 1 reply, 97% of replies kept), each with its own pruner and rate table:

@@ -1,0 +1,5 @@
+pruner,label seconds,boards,steps,threads,fit seconds,held-out loss,mean loss of its top choice (points)
+base,300,5774521,38511,1,3000,.610,45.3
+fit-25,300,5774521,19250,4,610,.654,50.7
+fit-10,300,5774521,7700,4,227,.747,70.0
+labels-900,900,17440000,38511,4,1355,.604,42.2

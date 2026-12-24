@@ -1499,6 +1499,8 @@ In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this st
 - **Limits known now:** one network, and one fit of each kind. The playouts used base's pruner, for every player here. Whatever is chosen still has to be run whole, from a new seed.
 - **Expected:** fit-25 and fit-10 level within 0.02, labels-900 level, borrowed-table ahead by 0.01 to 0.02, no-pruner 0.05 to 0.10 behind.
 
+**Done 11:00 UTC:** fit-25 passes, +0.001 ± 0.012, and is now the recipe's setting. fit-10 fails, −0.060 ± 0.013. The pruner stays: without it, −0.094 ± 0.013. labels-900 +0.021 ± 0.012 and borrowed-table −0.001 ± 0.002, neither shown to help. [Write-up](RECIPE.md#a-shorter-pruner-step).
+
 ## The simplest recipe at 1,000 pieces (fixed 24 December, 09:20 UTC, before its prices and any race)
 
 [One command](RECIPE.md#the-whole-command-from-a-new-seed) makes players 0.18 Tetrises a race behind the record at 340 pieces, from both seeds. Does it hold in longer races, with nothing trained for them? Asked by the coordinator.

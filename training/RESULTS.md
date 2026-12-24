@@ -5470,6 +5470,30 @@ Race luck is about ± 0.02 on each difference, with the luck of the pieces taken
 
 [Every race](results/small-step/races.csv.gz), [the figures](results/small-step/race.txt), [held-out figures](results/small-step/held-out.txt). Networks: taught by the search, [seed 2](results/small-step/said-2.bin) and [seed 3](results/small-step/said-3.bin), and by playouts, [seed 2](results/small-step/play-2.bin) and [seed 3](results/small-step/play-3.bin). Made by [`small_step.sh`](tools/small_step.sh), read by [`small_step.py`](tools/small_step.py).
 
+### What to teach a small network from a large one's search: its own positions
+
+**Positions from the small network's own races teach it a little more than the large networks' positions, by 0.040 ± 0.013 Tetrises a race. That only just makes the 0.04 asked for. Five times as many add nothing sure on top (+0.013 ± 0.012), and a teacher that looks three pieces ahead in place of two teaches no better (−0.012 ± 0.012).** The best network, `more` seed 2, makes 23.10 of 34 at this speed, 0.28 ± 0.02 more than the one it started from.
+
+The [plan](PLAN.md#what-should-a-small-network-be-taught-from-a-large-ones-search-fixed-24-december-0140-utc-before-any-of-its-labels) asked for 0.04 and 2.5 standard errors. 13,342 weights, two seeds a kind, the same steps for all. 8,192 races a player on blocks 0–31, 340 pieces, ordinary build. The means of two seeds are given, luck out unless it says plain.
+
+| Taught on | Prices | Tetrises, each seed | Lead over the start | Lead over `said` | Lead over the start, plain | Tetris rate | NES score, % of max | Topped out | Average luck, points |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Nothing: the start | .25 | 22.82 | | | | 71.9% | 71.2 | 22.4% | +7 |
+| Today's positions, two ahead (`said`) | .30, .30 | 23.03, 23.04 | +0.218 ± 0.015 |  | +0.25 ± 0.04 | 72.8% | 71.8, 71.8 | 24.9% | +54, +35 |
+| **Its own positions** (`own`) | .28, .27 | 23.08, 23.07 | +0.258 ± 0.015 | **+0.040 ± 0.013** | +0.30 ± 0.04 | 72.9% | 72.0, 71.9 | 20.6% | +82, +35 |
+| **Five times as many of its own** (`more`) | .27, .26 | **23.10**, 23.07 | **+0.271 ± 0.015** | **+0.053 ± 0.013** | +0.29 ± 0.04 | 72.8% | 72.0, 71.9 | 19.9% | +51, +15 |
+| Today's positions, three ahead (`deep`) | .31, .30 | 23.01, 23.03 | +0.206 ± 0.015 | −0.012 ± 0.012 | +0.25 ± 0.04 | 72.9% | 71.8, 71.9 | 25.9% | +42, +63 |
+
+Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations a move.
+
+- **Own positions, a narrow yes.** The lead is 0.0402, three standard errors from nothing. The two seeds of `own` both beat the two of `said`, by 0.03 to 0.05.
+- **It tops out less.** The networks taught on their own positions top out in 20% of races, those taught on the large networks' in 25%, and the start in 22%. That fits: on its own positions it sees the boards it gets into.
+- **More of them, not shown to help.** `more` sees each position 1.4 times and `own` 7 times, at the same number of steps. Longer training on more positions wasn't tried.
+- **A deeper teacher, no help here.** A target three ahead differs little from one two ahead beside what a network this size leaves unlearned, so this says little about larger ones.
+- **What this doesn't settle.** These are development races, and `more` seed 2 is the best of six new networks on them. It needs fresh races. All use the start's pruner and table.
+
+[Every race](results/small-step/races.csv.gz) and [the figures](results/small-step/race.txt), with those of the section above. Networks: [`more` seed 2](results/small-step/more-2.bin) and the others beside it. Made by [`small_more.sh`](tools/small_more.sh) with [`ownmoves.c`](src/ownmoves.c), read once by [`small_step.py`](tools/small_step.py).
+
 ### The same comparison on fresh races
 
 **Confirmed: at equal time, the 13,342-weight network beats Tetris-only 1 at 31, 39 and 51 µs a move, by 0.16 to 0.20 Tetrises of 34.** 8,192 races a setting on blocks 200–231, which nothing had used, played once by a [plan fixed beforehand](PLAN.md#the-best-small-copy-with-search-on-fresh-races-fixed-23-december-0908-utc-before-any-scored-race).

@@ -1597,6 +1597,7 @@ The playouts made the large network better once and then no more. The best 13,34
 - **The size line, at the end:** the best small network against C at about 40 µs and about 0.2 ms a move, with the settings Turbo1 uses for the record network's curve. It describes; it isn't a test.
 - **Weak points:** two seeds show little of the spread between fits. The pruner and table stay the start's. All race on development blocks.
 - **Expected:** `own` +0.05 over `said`, `more` +0.05 over `own`, `deep` +0.02.
+- **Done, 04:52 UTC** ([results](RESULTS.md#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions)). `own` beats `said` by 0.0402 ± 0.0131, a narrow pass. `more` against `own`, +0.013 ± 0.012, and `deep` against `said`, −0.012 ± 0.012, don't pass. `more` has the highest mean, so its seed 2 goes to fresh races.
 
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 

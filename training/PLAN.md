@@ -3456,7 +3456,7 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 
 1. **Estimate first,** [`searchlives.py`](tools/searchlives.py), seeds 57 and 58, replays 10, 20, 10, 10, as for the four lives. If a life comes out under 0.5 or over 2.5 million pieces, the price moves ten times up or down, once, and that estimate counts instead.
 2. **Then real lives:** 50 times the estimated life in pieces, fixed before they start, on fresh streams from 57001, and capped at four hours of four cores. All of it counts, however many deaths come.
-3. **Judged by** deaths seen over deaths expected, with both errors. **It holds** if that's within two joint errors of 1. Whatever comes out, the four lives' interval is then given again with this ratio's error added. If the ratio is off by more than two errors, the 43 million is multiplied by it and said to be corrected.
+3. **Judged by** deaths seen over deaths expected, with both errors. **It holds** if that's within two joint errors of 1. If it holds, the four lives' interval is given again with this check's error added. If it fails, the 43 million is said to be unconfirmed, and the reason is looked for before estimating again. It isn't multiplied by the ratio, as a ratio found where lives are hundreds of times shorter needn't carry over (changed at the coordinator's asking, 14:23 UTC, before any estimate or real life was in).
 4. **What it can't show:** whether it still holds for a life several hundred times as long. Only the method and the build are checked.
 
 ### 2. Life at 30, 50 and 60% Tetrises, at about 100 µs a move
@@ -3470,7 +3470,7 @@ One point a rate, beside the 40% one. **Networks that can play them,** by their 
 **The same time a move, not the same thresholds.** Risk reads differently in each player: at a hundredth of its price this network calls 2% of boards riskier than -12, against 0.06% at 40%. So each keeps the best 3 on every board it can, and two ahead starts where it brings the time to 95–110 µs on one core with the rest idle. What's searched whole is the riskiest 1 move in 3,000 to 4,000, as at 40%. The dials use their own pruner, `larger-high-dial-3-by-losses-1.net`. Where searching every board takes longer than that, the threshold for one ahead rises until it fits.
 
 - **Price** for the rate within 0.5 points, from 2 million pieces on play seed 61, set before any life. Then nothing is tuned.
-- **Lives** on seeds 57 and 58, replays 10, 20, 10, 10. At 60% both dials are played, both are published, and the better is marked as picked from two. That rate also gets real lives, to 30 deaths or more.
+- **Lives** on seeds 57 and 58, replays 10, 20, 10, 10. At 60% both dials are played and both are shown, with neither called the best unless it's played again on fresh seeds, 59 and 60, and then that life is the one given. That rate also gets real lives, to 30 deaths or more.
 - **Stops** after those: one pass, no second try at a rate. If a rate's time can't be brought to 110 µs, or a pooled error is over 20%, it's said so and left.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)

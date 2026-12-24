@@ -1795,6 +1795,23 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Expected:** searching +0.01 over the record, plain −0.03. A pass is unlikely, about one in ten.
 - **Cost:** about 5.5 core-hours of training and 3 of races, done about 08:15 UTC.
 
+### Self-play that keeps the playout labels (fixed 24 December, 07:16 UTC, before any training but timing)
+
+[Both kinds of self-play lose what the playouts taught](#does-self-play-that-searches-improve-todays-record-fixed-24-december-0529-utc-before-any-training-but-timing): from 715 of error left on the held-out positions to about 800. If the labels are taught in every batch, the lessons should stay while self-play adds its own. Requested by the coordinator.
+
+- **Not done before.** Every fit so far took labels alone, "both kinds of label" included, which mixed the search's opinion with playouts. Every self-play run took none.
+- **More labels instead?** The error is still falling, by about 20 for each doubling: 811 with none, 774 with an eighth of today's 781,000, 753, 733, 715 with all. In Tetrises on held-out positions that's 0.014 ± 0.004 a doubling. One doubling costs about 14 core-hours with its fit. The pass mark of 0.05 would take three to four doublings, if they all pay alike: about 130 core-hours. This plan costs about 11.
+- **How:** [`src/labels.h`](src/labels.h) adds the loss that taught the record, unchanged, for 8 labelled positions to each of the 30 small batches of an update. 3,000 updates pass 720,000 positions, about once through. On 64 positions its gradient equals the fitter's.
+- **How strongly?** Self-play's gradient is typically 1,350 times the labels' in a small batch, weight by weight (340 to 13,000 for nine in ten), so at equal weight the labels would do nothing. **Trial:** 960 updates from the record at weights 300, 1,000, 3,000 and 10,000, deal 703. The main run takes the smallest weight that leaves at most 725 on the held-out positions, by the 300-update average. If none does, it stops there.
+- **Main run:** searching self-play as in the last plan, with the labels, deals 701 and 702, 6,000 updates at .00003. **Control:** the labels alone, the same steps, rate and labels, two runs. The last plan's searching runs are the control without labels. [`tools/keep.sh`](tools/keep.sh)
+- **Check at 3,000,** by the 1,000-update averages, mean of the two. Stop if the error left is above 735, which is what losing half the labels costs. If it isn't, race them against the record at equal evaluations a move, blocks 16–23, 2,048 each, luck out. Stop if they're behind by more than two standard errors.
+- **At 6,000:** the 3,000-update averages, error left first, with the same limit of 735 before any race. Then blocks 0–15, 4,096 races each, against the record's stored races, prices set on block 60 to the record's evaluations a move within 1%, taught seed 1 as judge. Plain score, topping out and NES score beside it.
+- **Pass, to ask for reserved blocks:** as before. The two lead the record by at least 0.05 on average and by three standard errors, both ahead. Deal 701 would be the one to confirm.
+- **Also read:** kept less labels alone, which says whether self-play added anything.
+- **Weak points:** the labels are the ones the record has already seen, and the held-out set also picks the weight, so the trial's own error is slightly flattered. Self-play learns the values of its own play one piece ahead, the labels those of the player with search.
+- **Expected:** error about 720, races +0.02 over the record. One chance in eight of passing.
+- **Cost:** about 11 core-hours: trial 1.3, main 6, races 3.5. Trial read about 07:50 UTC, check about 09:25, all done about 11:15.
+
 ## The recipe's last step on the 92,497-weight network (fixed 24 December, 06:39 UTC, before any of its playouts but one test chunk, 59999, not used)
 
 With search at the record network's time a move, the three 92,497-weight networks at 52,800 updates [average 0.212 ± 0.017 behind the record](RECIPE.md#is-the-time-better-spent-on-a-larger-network). The simple recipe's last step, [a fit to its own close calls played out](RECIPE.md#the-simplest-recipe-with-its-own-games-played-out), gave three 32,809-weight networks +0.081, +0.049 and +0.040. Does size pay once both sizes have had it? Requested by the coordinator.

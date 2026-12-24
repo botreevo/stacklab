@@ -3282,6 +3282,8 @@ Teaching a network its own positions, valued by a two-ahead search, gained 0.27 
 - **I expect** +0.08 over the small one at 40 µs and +0.045 over the untaught one at 100, with errors near 0.01. So 100 µs is the closer call.
 - **Script:** [`fast_confirm.py`](tools/fast_confirm.py).
 
+**Prices set, 22:12 UTC, before any race of it:** taught .1851 and .02165, untaught .1814 and .02122, small .07363 and .01535, for 40 and 100 µs ([settings](results/fast-confirm/settings.json), [times](results/fast-confirm/times.txt)). **One change from the above:** at the taught network's own price the untaught one valued up to 1% fewer boards, so its price is 2% lower. Now it values 1.000 and 1.004 times as many. In the last round of turns the small one takes 1.014 and 1.009 of the taught one's time by the median, 1.001 and 1.003 by the fastest run.
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?
@@ -3752,6 +3754,8 @@ By Turbo8, from about 22:05 UTC. `steady40-61-long` [can't reach 60%](RESULTS.md
 - **Levels:** the first at the start of two ahead or one lower, the rest by the same steps as at 50%. Set with the price and written here before any life.
 - **Lives:** seeds 57 and 58, 2 million pieces each, replays 10, 20, 10, 10. Wanted: at least 30 deaths at the last stage in each, and an error under 20% for the two together. If not, seed 59 is added once.
 - **Expected:** 2 to 5 million Tetrises a life, between 11.1 million at 50% and 0.29 million at 58.4%.
+- **Settings, fixed 22:11 UTC before any life:** 0.033 of its own price (127,700,116 points), 54.9% over 2 million pieces. Two ahead above -9.5, on 1 board in 1,000; the pruner off above -8.25, on about 1 in 3,000 (0.041% above -8.5, 0.023% above -8). 101 µs a move scaled, 0.99 of the 40% player's in three blocks in turns.
+- **Levels -10.5, -8, -6, -3.5.** The first is one below two ahead, as at 50%. Keeping the other steps as they were there would have put the last at -2.5, where a board is already lost about once in twelve, so they're a little closer, as for the dials.
 - If a confirmation race is called, this stops and carries on afterwards.
 
 ## Is a network trained for 50% much better there than the 40% one at another price? (fixed 24 December, 20:04 UTC, before any of its training)
@@ -3771,6 +3775,15 @@ At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-a
 - **Cost:** about 8 core-hours to train and 9 to judge.
 
 **The starts (20:59 UTC): seed 61 goes on, so the pair is an exact twin.** At 50% columns 1 and 10 have 93.7% of its Tetrises, against 94.9% at 40%. All three starts at 50% pass (68.4% and 62.3% for 62 and 63). My 40% start's log matches the stored one to 3,900 updates. The row at 4,000 differs because the stored run had gone over to four threads there.
+
+**Settings, fixed at 22:07 UTC before any life.** Training ended at 21:54 with 94.9% of its Tetrises in column 10, at a 49.9% rate and a price of 292,145 Tetrises a life. The network is `models/tetris-s24-36-24-96-steady50-61-short.bin`.
+
+| Trained for | Price, points a life | Rate, 2M pieces | Two ahead above | Whole search above | µs a move, scaled (as timed) |
+|---:|---:|---:|---:|---:|---:|
+| 50% | 820 million | 49.9% | -10.3 (0.107% of boards) | -8.9 | 107.4 (140.6) |
+| 40% | 660 million | 50.1% | -10.4 (0.109%) | -8.7 | 105.4 (138.0) |
+
+The 40% player at its own rate took 133.4 µs, for 101.9 scaled. [Times](results/real-lives/steady50-times.csv), four blocks each in turns. Replays start above -11.3 and stages end at -8.5, -6.5 and -4 for both ([`ratecurve.sh`](tools/ratecurve.sh)). The network trained for 50% had one real death in those 2 million pieces, the other none.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
@@ -3854,6 +3867,12 @@ The end is now counted out. Where does the searching player still give chance aw
 - **Games:** the 100,000 deals from seed 42,000,000 on, which the counting player has already played (1.046%). None of the positions above come from them. Exact chances, paired by deal.
 - **It's better** if it gains more than three errors. Under 1.5 it isn't, and the search stays as it is. In between, both also count the 100,000 deals from 39,000,000 on, and it has to gain three errors on all 200,000. A gain of 5.4% would be 0.057 points, with an error of about 0.013. About 3 hours for each 100,000.
 - **If it's better,** the chance shown has to be fitted and tested again for it before the app shows a live % for this player.
+- **It's better** (22:09 UTC): 1.102 ± 0.010% against 1.046 ± 0.009%, a gain of 0.056 ± 0.011, five errors. [By quarter](results/tens/third-piece.csv), [results](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost).
+
+### The chance shown for it (fixed 24 December, 22:14 UTC, before any fit)
+
+- **Fit:** the same curves and the same way as for the counting player, on the 100,000 games above. The network's own chance and the average one piece ahead go in as before, so only the curves' numbers change.
+- **Test, once:** 100,000 new games by this player, seeds 45,000,000 on. It passes by the same marks: shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors. About 4 hours.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
@@ -4265,6 +4284,8 @@ Steps, on the 400,000 positions already there:
 - **Eight settings go to playouts, not three,** as only about two choices in a thousand need new ones: the best forecasts in time, with limits set finely enough to use the time up, and at least two each from `FIRST` 300 and 200 and from a share of .9. The rest of the rule stands: chosen on odd files, read on even ones ([`tools/closejudge.py`](tools/closejudge.py)).
 
 **Chosen on odd files, 24 December, 22:01 UTC: share .97, `FIRST=250`, limit 13,** at +3.6 ± 0.6. All eight gave +2.5 to +3.6, so the choice hardly matters. Ten positions hold 65% of the variance there, so the figure isn't settled. Only this one is judged on even files.
+
+**Passes on even files, read once, 22:05 UTC: +2.4 ± 0.5 Tetrises a race,** luck out, ten largest moves 48% of the variance, so settled. Always looking three ahead gives +4.9 ± 0.6 on the same files. It's a candidate for reserved blocks, if the race of the plain version agrees and its time holds on a quiet core: `MARGIN=13 FIRST=250 tools/deeprace.sh OUTDIR time`.
 
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)
 

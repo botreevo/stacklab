@@ -385,7 +385,17 @@ These games were used for nothing else. The players had the same deals, starting
 
 ### Where the rest of the perfect tens are lost
 
-**Not in one place, and only a little of it to the search.** Looking a third piece ahead would win back 5.4 ± 1.4% more perfect tens, spread over the whole game. A test on whole games is running and decides it.
+**Not in one place, and only a little of it to the search. Looking a third piece ahead on near ties makes 5% more perfect tens, 1.102% against 1.046%.** That's from whole games, 100,000 deals played by both.
+
+| The same 100,000 deals | Perfect tens | Time a move: typical | 1 in 10 takes over | 1 in 100 | Longest |
+|---|---:|---:|---:|---:|---:|
+| Counting player | 1.046 ± 0.009% | 1.3 ms | 1.9 ms | 4 ms | 0.38 s |
+| **With a third piece ahead on near ties** | **1.102 ± 0.010%** | 2.3 ms | 15 ms | 46 ms | 0.40 s |
+| Gain | **+0.056 ± 0.011** | | | | |
+
+Times are for one server core in C, over 600 games. The longest moves are counts with 10 pieces left or fewer, the same for both. Before that the longest is 14 ms against 249. [By quarter](results/tens/third-piece.csv), [times](results/tens/third-piece-times.csv).
+
+**Where it gains,** move by move, from 19,576 positions. It added up to 5.4 ± 1.4% before the games were played:
 
 | Pieces to come | A third piece ahead changes | and gains, % of all tens | A wider search gains |
 |---|---:|---:|---:|
@@ -397,9 +407,10 @@ These games were used for nothing else. The players had the same deals, starting
 - **How:** 19,576 positions from the counting player's games. Where a stronger search chose differently, both choices were played on 100 times by today's player with the same pieces.
 - **A few lucky boards don't decide it:** the ten largest moves hold 41% of the variance over all three stretches. In single stretches it's 40 to 63%.
 - **The gain sits in near ties.** Looking further only at landings within 3% of the best keeps it all, 5.4 ± 1.2, for 3 ms a move instead of 35. [By width](results/tens/more-search-widths.csv).
+- **Perfect choices would now add about 20 to 35%, not double, by a rough estimate on paper.** Where two searches disagreed, the playouts put a landing's error at 4 to 5% after looking two pieces ahead, against 9% for the network alone. With made-up errors of that size on the same positions, perfect choices from 12 to come on gain 20 to 35%, and with 9% they gain 95%, as the section below found. Choices where the searches disagree may not be typical, so take it as a guide. [By size of error and noise](results/tens/playout-choices-on-paper.csv).
 - **It's a floor for what's lost.** Moves that every one of these searches gets wrong don't show. The section below puts perfect choices at about twice as many tens, by a model of the errors.
 
-[By stretch](results/tens/more-search.csv), [the plan](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored). Code: [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py).
+[By stretch](results/tens/more-search.csv), [the plan](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored). Code: `DEEP` in [`src/tenplay.c`](src/tenplay.c), [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py), [`tools/tenpaper.py`](tools/tenpaper.py).
 
 ### Perfect tens: how much is left to teach
 

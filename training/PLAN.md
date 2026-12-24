@@ -3035,6 +3035,8 @@ Beside the score: Tetris rate, topping out, dying with over 340 pieces left, and
 
 **Timed, 09:44 UTC:** 616 µs a move with the new pruner against 611, 0.8% more, so the settings stay and the races have started.
 
+**Blocks 700–731 are reserved for one confirmation** (noted 09:55 UTC): the 1,000-piece record player with more time on boards with holes, and with this pruner if its races reach two errors. Nothing has used them, by this file, RESULTS.md and every stored race file with a block column. Please play nothing on them, at any length. The final plan comes with this pruner's result. It will compare with the record player in its own time, and also at today's faster time, so that a gain from time isn't read as a better network.
+
 ## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:15 UTC, before any life at a new setting)
 
 Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life at 40%. The best player so far, `models/tetris-s24-36-24-96-steady40-54.bin` with the best 3 above log risk -14.6, makes [about 12 million](RESULTS.md#more-boards-searched-for-the-one-stage-40-player). Everything here is on the 16-bit build (`SWIFT=2`).

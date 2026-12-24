@@ -1,4 +1,4 @@
-// LINES: the game ends when the lines are cleared, overshooting counts, and the targets are those of that game.
+// LINESLEFT: the game ends when the lines are cleared, overshooting counts, and the targets are those of that game.
 #include "../src/zen.c"
 static float slowForecast(Board b,int n){Cache c;if(b.finished||!n)return 0;b.horizon=spot(&b,n);return 1000*forward(&b,&s.target,&slow,&c);}
 int main(void){

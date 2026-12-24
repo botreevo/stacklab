@@ -47,15 +47,15 @@ enum {me=0};
 #ifndef RACING
 #define RACING 0
 #endif
-/* LINES=1 is for games that end at so many lines, as the TurboStack app's do at 130 (CAP=130). A board shows the lines left, 1 to CAP, beside a
+/* LINESLEFT=1 is for games that end at so many lines, as the TurboStack app's do at 130 (CAP=130). A board shows the lines left, 1 to CAP, beside a
    guess at the pieces left, floor((10 x lines left + 84 - its cells) / 4): 14 more bumps on a log scale of the lines, and four inputs for what is
    left over when they are divided by 4. That many less one, or 3 for none, can go in smaller clears without costing a Tetris.
    A board's horizon stands for both numbers (spot). tools/linesstart.py gives a network that counts pieces the new inputs with weights of 0. */
-#ifndef LINES
-#define LINES 0
+#ifndef LINESLEFT
+#define LINESLEFT 0
 #endif
 #ifndef INPUTS
-#define INPUTS (CLOCKED?32:LINES?34:16)
+#define INPUTS (CLOCKED?32:LINESLEFT?34:16)
 #endif
 /* BUDGETS=n adds inputs for a budget of kind or unkind pieces (budget.h). A board's `budget` is a setting: 0 for none, 1 for
    the one played at, set by budgetTo, and 2 to n+1 for n budgets from -BUDGET_MAX to BUDGET_MAX, evenly spread on a log scale, for training.
@@ -98,9 +98,9 @@ enum {Extra=0};
 #ifndef DIAL_HIGH
 #define DIAL_HIGH 1200*1.2e7
 #endif
-#if LINES
+#if LINESLEFT
 #if !SPATIAL || DIAL || CLOCKED || BUDGETS || TOLD || CAP!=130
-#error "LINES needs SPATIAL=1 and CAP=130, without DIAL, CLOCKED, BUDGETS or TOLD"
+#error "LINESLEFT needs SPATIAL=1 and CAP=130, without DIAL, CLOCKED, BUDGETS or TOLD"
 #endif
 enum {Fills=52,CLOCKS=CAP*Fills}; // up to 51 pieces' worth of cells
 static int linesAt(int h){return (h-1)/Fills+1;}
@@ -326,7 +326,7 @@ static void initBasis(void){
 #if BUDGETS
  initBudgets();
 #endif
-#if LINES
+#if LINESLEFT
  for(int h=1;h<=CLOCKS;h++){
   int l=linesAt(h),n=(10*l+84)/4-(h-1)%Fills;float *x=basis[h];clockAt(n<1?1:n>340?340:n,340,x);
   for(int j=0;j<14;j++){double d=j-13*log1p(l)/log1p(CAP);x[16+j]=exp(-.5*d*d);}

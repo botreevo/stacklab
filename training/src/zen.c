@@ -1,3 +1,6 @@
+#ifdef LINES
+#error "LINES=1 is now LINESLEFT=1. LINES=n is race.c's: the game ends at n lines"
+#endif
 #include "net.h"
 // Decisions per update, boards per optimiser step, and the share of each target carried back from the next
 // decision. The trace also ends at the update's edge, after about BATCH/STREAMS decisions of a board.
@@ -160,7 +163,7 @@ static float lastWorth(const Board *b,float *survive){
 #include "ten.h"
 _Static_assert(CAP==100&&RESTART==2&&EXPECT&&THREADS==1&&!LASTI&&!LOOK&&!SPREAD&&!HARD&&DELTA!=1&&!ROLL,"TEN needs CAP=100, RESTART=2, EXPECT=1 and THREADS=1, without LASTI, LOOK, SPREAD, HARD, ROLL or DELTA=1");
 #endif
-#if LINES
+#if LINESLEFT
 #define SPOT(b) b.horizon=spot(&b,b.horizon);
 #else
 #define SPOT(b)
@@ -176,7 +179,7 @@ static float forecast(Board b,int n,float *survive){
 #if TEN
  float known;if(tenKnown(&b,n,&known)){if(survive)*survive=1;return TENPAY*known;}
 #endif
-#if LINES
+#if LINESLEFT
  b.horizon=spot(&b,n);
 #else
  b.horizon=n;
@@ -205,8 +208,8 @@ static float forecast(Board b,int n,float *survive){
 #if DELTA && (SYM || SLIDING)
 #error "DELTA supports SYM=0 and SLIDING=0 only"
 #endif
-#if LINES
-_Static_assert(CAP==130&&RESTART==0&&EXPECT&&!LOOK&&!SPREAD&&!HARD&&!TEN&&!LASTI&&DELTA!=1&&!ROLL,"LINES needs CAP=130 and EXPECT=1, without RESTART, LOOK, SPREAD, HARD, TEN, LASTI, ROLL or DELTA=1");
+#if LINESLEFT
+_Static_assert(CAP==130&&RESTART==0&&EXPECT&&!LOOK&&!SPREAD&&!HARD&&!TEN&&!LASTI&&DELTA!=1&&!ROLL,"LINESLEFT needs CAP=130 and EXPECT=1, without RESTART, LOOK, SPREAD, HARD, TEN, LASTI, ROLL or DELTA=1");
 // In live[], phase[] and buf[] a board's horizon is its lines left. It becomes a spot only for the network.
 // Lines left after a landing. The clear that reaches 0 may overshoot, and the game is then over with its points kept.
 static int linesAfter(const Board *b,const Board *a){int n=b->horizon-(a->linesCleared-b->linesCleared);return n<0?0:n;}
@@ -228,7 +231,7 @@ static Board move(Board b,int piece,int future){
  for(int i=0;i<n;i++){
 #if DELTA==1
   float v=cand[i].score-b.score+(future?1000*nearby(&base,cand+i,&s.target,&slow):0);
-#elif LINES
+#elif LINESLEFT
   float v=cand[i].score-b.score+forecast(cand[i],linesAfter(&b,cand+i),NULL);
 #else
   float v=cand[i].score-b.score+forecast(cand[i],future,NULL);
@@ -348,7 +351,7 @@ static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's targe
   closeCalls+=gap<HARDGAP;
 #endif
   float p=!a.finished,v=0;
-#if LINES
+#if LINESLEFT
   left=linesAfter(&b,&a);
 #endif
 #if SPREAD
@@ -407,7 +410,7 @@ static void averagedTargets(const int *death,const int *reward){
 #if HARD
   buf[i].close=closeCalls;
 #endif
-  if(!death[i]&&(LINES||left)&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
+  if(!death[i]&&(LINESLEFT||left)&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
   buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
   assert(isfinite(y));
  }
@@ -473,7 +476,7 @@ static void collect(void){
 #endif
 #endif
   reward[i]=a.score-b.score;death[i]=a.finished;
-#if LINES
+#if LINESLEFT
   phase[j]=linesAfter(&b,&a);int complete=!phase[j];if(complete)phase[j]=CAP;
 #endif
 #if HARD
@@ -506,7 +509,7 @@ static void collect(void){
   // The board before keeps its target; only the trace ends.
   if(!death[i]&&forecast(a,b.horizon-1,NULL)<TENPAY*TENQUIT&&uniform(&donors)<.9){death[i]=1;heights+=1000000;} // height_sum counts them in millions
   if(death[i]){a=(Board){0};phase[j]=tenStart();}
-#elif LINES
+#elif LINESLEFT
   if(complete)death[i]=1; // the game is over: the trace ends, and the next one starts on this board, as with pieces
 #elif RESTART==2
   if(death[i]||b.horizon==1){a=(Board){0};phase[j]=CAP;}

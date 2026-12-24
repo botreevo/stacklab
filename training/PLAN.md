@@ -3837,7 +3837,7 @@ Turbo3's idea, given to me (Turbo8) by the coordinator. The record network plans
 - **Go on** if the two seeds' mean is at least +0.06 and more than two errors. Otherwise stop. Races only after asking the coordinator, against whichever 1,000-piece player is the record then.
 - **Weak points:** the judge is the record network itself, which leans to its own choices, so a small minus isn't proof of harm. The positions are ones the record reaches, not ones the new player would.
 
-**Changed 24 December, 15:50 UTC, after a trial on the two controls and before any middle network was looked at:**
+**Changed 24 December, 15:36 UTC, after a trial on the two controls and before any middle network was looked at:**
 
 - 60,000 positions with 64 playouts gave +0.058 and +0.142, but ten moves hold 94% of the variance, the same dangerous boards in both networks. The biggest two are +7,826 and −3,711 points, seven pieces apart in one race. By race they cancel, and the error looks like 0.05 to 0.07 when it's 0.09 to 0.10. So those two numbers say nothing yet.
 - So all moves with more than 340 pieces left are used, about 670,000 of them, less the 2,500 that set prices, with 32 playouts each. The error is the larger of the one by race and the one by move, and the share of the ten largest moves is printed beside it. The rule for going on stays as it was.

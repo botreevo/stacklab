@@ -2568,3 +2568,26 @@ By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-
 
 **Then on Turbo2's positions with playouts,** if they allow it: the player's choices with the new pruner against today's at equal evaluations. How many are held back and the mark there are fixed before I read any of them. If both pass, Turbo2 races it.
 
+
+## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)
+
+[More time stops helping](RESULTS.md#more-time-for-the-record-player-nothing-to-gain) the record network (51,898 weights) early, so what's left is in its values. The two [5x networks](RESULTS.md#five-times-the-arithmetic-from-random-weights) (287,170) were [level with the old record network](RESULTS.md#the-finished-5x-average-inside-a-search) at equal time and at 2.5 times the time. Those races had the luck in, ± 0.2 points of max, and stopped at 5 ms a move on the old build. Asked by the coordinator: who wins when each may have all the time that helps it?
+
+- **Bigger:** both 5x networks' averages over 1,000 updates at 26,800. **Counterpart:** `five-pair-1`, the best network of today's size trained for NES score. It was taught by those two and then trained 24,000 more updates, so it has had more training. **Same training, today's size:** `onephase-2469936583-27800-avg1000`, the better of its seeds.
+- **Races:** 340 pieces, development blocks 0–3, 1,024 each, once, the same pieces for all, playing for NES score, up to three pieces ahead. 16-bit build (`SWIFT=2`). The pair of 5x averaged plays with `SWIFT=1`, which can hold two networks.
+- **Parts:** `five-pair-1` has its own table and pruner. The 5x use those made for the first one's 8,200-update copy, the old network run 1's table and that pruner. None is refitted, which could cost the 5x a little. The looser pruning is there for that.
+
+| Network | Price, kept .8 | Kept .95 |
+|---|---|---|
+| Each 5x | .00045 (0.9 ms), .00004 (4.0), **.00001 (7.0)** | **.00004** |
+| 5x pair averaged | .00004 (11.6) | |
+| `five-pair-1` | .00028 (1.0), .0001 (1.5), .00001 (2.9), **.000003 (4.1)** | **.00001** |
+| Old network | .0001 (2.9), **.00001 (6.1)** | |
+
+- **Times** are from short turns on block 60 with three at once. They're measured again properly for any player that matters.
+- **Measure:** NES score with the luck out, in points of max (408 points), judged by `five-pair-1` without search. The judge evens out the pieces' luck for any player, good or bad, so it favours nobody. Tetrises, luck out, beside it.
+- **The bigger network leads clearly** if the average of the two 5x over their two bold settings is at least 0.3 points above `five-pair-1`'s over its two, and by more than two standard errors. Then the full version gets a plan and a price in core-hours for the coordinator. 0.3 is half of what `five-pair-1` gained on its predecessor.
+- **If it only leads the old network by that much,** size helps at equal training and the question is training, not size. That goes to the coordinator with the cost, not straight to a plan.
+- **If neither,** size isn't what limits us here, as far as these two networks can tell. It's written up and stops.
+- **Shown too:** the pair averaged against either 5x alone, which says whether better values of this kind still help at that depth.
+- **Cost:** about 7 core-hours, 1 hour 50 minutes on four cores. **I expect** level with the old network and 0.4 to 0.6 behind `five-pair-1`.

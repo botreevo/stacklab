@@ -1756,6 +1756,13 @@ From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8%
 
 **Seed 74 stops too, so this is closed (01:43 UTC, 24 December).** It averaged 64.0% without search over the last 2,000 of its 12,500 updates, flat since about 7,000, with the price on its floor all along ([results](RESULTS.md#one-stage-from-random-weights-at-a-65-tetris-rate-it-doesnt-get-there)). Nothing below was run.
 
+**Is it how far it looks ahead? (fixed 01:46 UTC, 24 December, before the run)** The recipe looks 100 pieces ahead and the larger dial 333. Seed 74 from random weights again, everything the same but `LOOK=.997`, to 12,500 updates, once.
+
+- **It goes on only if** the price is off its floor there with the rate within 1 point of 65%, or the rate is at least 66.0%, 2 points over seed 74's 64.0%. Without search, over the last 2,000 updates.
+- **Otherwise it's closed,** and looking further ahead isn't what was missing, at least not on its own.
+- **It isn't the same luck:** the seed gives the same first weights and pieces, but the runs part at once. Looking further also makes a death cost more beside its price, because the pieces that would have followed count: about 22 Tetrises against 7.
+- **Times:** 4,000 updates by about 02:20, the look by about 02:45.
+
 **First read at 42,900 updates, without search:** 10,000-piece races, block 0, all 256, the price of a life following the pieces left by its own rate table, against the finished larger dial on the same pieces, luck out by high dial 1. **It goes on if it isn't behind by more than 2 standard errors.** Topping out is reported beside it.
 
 **If it goes on:**

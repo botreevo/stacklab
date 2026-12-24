@@ -3444,6 +3444,35 @@ The marks were less than 10% more climbs with an error of 5% or less, and no mor
 - **Price** for 40 ± 0.5% over 2 million pieces, set before any life.
 - **Lives** (seeds and setting changed at 13:28, above): the setting picked for `steady40-54` at up to 100 µs, on seeds 55 and 56. Nothing is chosen on them, so that's the figure to quote. The two networks are then on different seeds, so their ratio carries both errors.
 
+## Do the long lives' estimates hold for real lives, and what do other Tetris rates give? (fixed 24 December, 14:21 UTC)
+
+Both asked by the coordinator, after the longer-trained network's four lives of about 43 million Tetrises. No training.
+
+### 1. Estimate against real deaths, with this search and pruner
+
+**Already done, for weaker searches and no pruner:** [6 deaths where 6.2 were expected](RESULTS.md#115670-weights-at-a-price-of-1500000), [45 for 47 and 84 for 105](RESULTS.md#the-dial-for-high-tetris-rates-played-endlessly-with-search), 9 for 5.6, 2 for 2.7, and [43 for 32.2](RESULTS.md#lifetimes-from-regions-of-boards) for a pair of survivors. In all 189 for 199, though single ones are off by up to a third either way. Not done: pruner on, two ahead, every board searched.
+
+**The player** is the same in all but the price on dying: `steady40-61-long`, `3@-16+2x3@-12`, 90% kept, everything searched above -10. A thousandth of its price makes it die often. Seen before this was fixed: 200,000 pieces at each of eight prices, which gave a 58.4% Tetris rate and no death at that one.
+
+1. **Estimate first,** [`searchlives.py`](tools/searchlives.py), seeds 57 and 58, replays 10, 20, 10, 10, as for the four lives. If a life comes out under 0.5 or over 2.5 million pieces, the price moves ten times up or down, once, and that estimate counts instead.
+2. **Then real lives:** 50 times the estimated life in pieces, fixed before they start, on fresh streams from 57001, and capped at four hours of four cores. All of it counts, however many deaths come.
+3. **Judged by** deaths seen over deaths expected, with both errors. **It holds** if that's within two joint errors of 1. Whatever comes out, the four lives' interval is then given again with this ratio's error added. If the ratio is off by more than two errors, the 43 million is multiplied by it and said to be corrected.
+4. **What it can't show:** whether it still holds for a life several hundred times as long. Only the method and the build are checked.
+
+### 2. Life at 30, 50 and 60% Tetrises, at about 100 µs a move
+
+One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
+
+- **30%:** `steady40-61-long` at a few times its price.
+- **50%:** the same at about a third of its price. The dial for middle rates reaches only 49.2%.
+- **60%:** the dials for high rates, `high-dial-1` and `high-dial-3`. `steady40-61-long` stops at about 59%.
+
+**The same time a move, not the same thresholds.** Risk reads differently in each player: at a hundredth of its price this network calls 2% of boards riskier than -12, against 0.06% at 40%. So each keeps the best 3 on every board it can, and two ahead starts where it brings the time to 95–110 µs on one core with the rest idle. What's searched whole is the riskiest 1 move in 3,000 to 4,000, as at 40%. The dials use their own pruner, `larger-high-dial-3-by-losses-1.net`. Where searching every board takes longer than that, the threshold for one ahead rises until it fits.
+
+- **Price** for the rate within 0.5 points, from 2 million pieces on play seed 61, set before any life. Then nothing is tuned.
+- **Lives** on seeds 57 and 58, replays 10, 20, 10, 10. At 60% both dials are played, both are published, and the better is marked as picked from two. That rate also gets real lives, to 30 deaths or more.
+- **Stops** after those: one pass, no second try at a rate. If a rate's time can't be brought to 110 µs, or a pooled error is over 20%, it's said so and left.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

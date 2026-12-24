@@ -809,6 +809,16 @@ So about 4 hours from Andrew's answer with a million games, and under 7 at most.
 
 **The 600,000 games of the dropped player** are worth one use: a rehearsal, about an hour. They show whether the scoring, the corrected step 1 rival and the bins work, and how much loss still falls from 100,000 games to 600,000, which nobody has measured. That player redraws its weakness for every piece, so its games are noisier, so the new player probably needs no more of them, though that is a guess. Nothing else is kept: no weights as a start, no figures, no bars moved because of them.
 
+### The rehearsal (rules written 24 December, 02:25 UTC, before any of its games)
+
+By Turbo9, on Turbo12's player with dropped units (0 to 60% of the row and column units, drawn again for every piece). Nobody has picked that player. It asks two things: does the scoring work from start to finish, and how fast does loss fall from 100,000 games to 600,000?
+
+- **Games are played anew,** since the boards of the earlier 600,000 aren't at hand. Seeds: 87,000,000 on to learn from, 87,700,000 on to choose by (20,000 games), 87,800,000 on for the test (40,000), 87,900,000 on for marking the slider (21 settings × 1,000), 88,000,000 on for first boards (500 a cell, not 2,000), 88,200,000 on for boards played on, 88,400,000 on for the best goal.
+- **Trainings:** 100,000, 200,000, 400,000 and 600,000 games, each set holding the smaller ones, two seeds. Each size is trained for four passes, and also for as many steps as four passes over 600,000, so that a small set isn't judged on a short training. The better of the two on the games to choose by stands for the size, by the mean of the seeds.
+- **Loss by size** is read on the 20,000 games to choose by, in pairs, with errors by resampling games. The test games are used once, by the 600,000-game network of the better seed.
+- **The best goal, three ways,** 10,000 games each on the same pieces: the goal is n itself; the best goal on the first board, kept; the best goal chosen anew before every piece. n is drawn as the goals are. In each, the chance said on the first board is set against how often n came.
+- **Run by** [`tools/predictor.py`](tools/predictor.py) from one small file that names the player, its range and its seeds, so the real run needs only a new file.
+
 ## One network, many strengths: units switched on in a fixed order (sample, written 24 December, 00:49 UTC, before any of its numbers)
 
 Andrew's direction for the weak player (24 December Sydney), by way of the coordinator: "love the idea of a single network learning to play well with different levels of fixed activation." Led by Turbo12; Turbo9 measures it and draws the pictures. **The real training waits for Andrew's yes.** This is a 27-minute sample to judge by.

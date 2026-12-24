@@ -2,6 +2,7 @@
      prunetrain START OUT SEED STEPS RATE HOLES SECOND RECORDS...    START: a pruner, or - for random weights. RECORDS: prunedata's
    A batch is 1,024 boards. HOLES: the share of them with two or more covered holes, or 0 for the boards as they come. SECOND=0, or a power: a piece counts more the more
    the pruner is losing on it now, 1 + SECOND x (value lost by its best-scored landing / 100), at most 1 + 10 x SECOND.
+   WITHIN=share in the environment: the value lost by the best of those kept at that share of the odds instead, which is what a search loses.
      prunetrain judge NET RECORDS > CSV    block,holes (0, 1 or 2 for more),mass,pieces,replies kept,best lost,value lost, as sums. A block is a tenth of a file: 10 in all
    Build: gcc -O3 -march=native -mprefer-vector-width=512 -ffast-math -fopenmp and the -D flags of prunescreen.
    Soft cross-entropy against softmax(-regret / T) over each piece's landings, T=40 in the environment. The rate falls in a straight line to 3%. OUT is an average that follows. */
@@ -38,13 +39,16 @@ static void back(const Pruner *n,Pass *t,const float *dz,Pruner *g){
  for(int x=0;x<10;x++)up(18*PH,PH,t->byCol[x][0],n->cols[0],g->cols[0],dj+18*PR+x*PH,db[x][0]);
  for(int y=0;y<18;y++)for(int x=0;x<10;x++){float v[PH];for(int f=0;f<PH;f++)v[f]=t->a[y][x][f]>0?da[y][x][f]+db[x][y][f]:0;for(int k=0;k<12;k++)if(t->w[y][x]>>(11-k)&1)SIMD for(int f=0;f<PH;f++)g->conv[k][f]+=v[f];SIMD for(int f=0;f<PH;f++)g->conv[12][f]+=v[f];}
 }
-static float temperature=40,second;
+static float temperature=40,second,within;
 static double slope(const Rec *d,const float *z,float *dz){ // the loss, and its slope by score
  double loss=0;memset(dz,0,LANDINGS*sizeof *dz);
  for(int p=0;p<7;p++){int a=first[p],b=first[p+1],best=-1;float top=-INFINITY,sp=0,sq=0,P[80],Q[80];
   for(int i=a;i<b;i++)if(d->g[i]>=0&&z[i]>top)top=z[i],best=i;if(best<0)continue;
   for(int i=a;i<b;i++){int ok=d->g[i]>=0;P[i-a]=ok?expf(z[i]-top):0;Q[i-a]=ok?expf(-(float)d->g[i]/temperature):0;sp+=P[i-a];sq+=Q[i-a];}
-  float w=1+second*fminf(d->g[best]/100,10);
+  float lost=d->g[best];
+  if(within){ // the least lost among the best-scored that hold this share of the odds
+   float got=0;char used[80]={0};for(;got<within*sp;){int m=-1;for(int i=a;i<b;i++)if(d->g[i]>=0&&!used[i-a]&&(m<0||z[i]>z[m]))m=i;if(m<0)break;used[m-a]=1;got+=P[m-a];lost=fminf(lost,d->g[m]);}}
+  float w=1+second*fminf(lost/100,10);
   for(int i=a;i<b;i++)if(d->g[i]>=0){float x=P[i-a]/sp,y=Q[i-a]/sq;dz[i]=w*(x-y)/7;if(y>0)loss-=y*log(fmaxf(x,1e-30f))/7;}
  }
  return loss;
@@ -73,7 +77,7 @@ int main(int c,char **v){
   puts("block,holes,share,pieces,replies kept,best lost,value lost");
   for(int b=0;b<10;b++)for(int h=0;h<3;h++)for(int m=0;m<M;m++)printf("%d,%d,%.5f,%.0f,%.0f,%.0f,%.1f\n",b,h,1-.5*pow(.8,m),sum[b][h][m][0],sum[b][h][m][1],sum[b][h][m][2],sum[b][h][m][3]);
   return 0;}
- if(c<9)return 1;int seed=atoi(v[3]);long steps=atol(v[4]);float peak=atof(v[5]),share=atof(v[6]);second=atof(v[7]);if(getenv("T"))temperature=atof(getenv("T"));
+ if(c<9)return 1;int seed=atoi(v[3]);long steps=atol(v[4]);float peak=atof(v[5]),share=atof(v[6]);second=atof(v[7]);if(getenv("T"))temperature=atof(getenv("T"));if(getenv("WITHIN"))within=atof(getenv("WITHIN"));
  Pieces r={seed*7919u+3};
  if(strcmp(v[1],"-"))load(v[1],&net);else{float *w=(float*)&net;struct {int in,out;}l[]={{12,PH},{10*PH,PR},{18*PH,PH},{PJ,PD},{PD,PD},{PD,LANDINGS}};for(int k=0;k<6;k++){float a=1/sqrtf(l[k].in);for(int i=0;i<(l[k].in+1)*l[k].out;i++)*w++=a*(2*uniform(&r)-1);}} // PyTorch's own start
  ema=net;int files=c-8;Rec **z=malloc(files*sizeof *z);long total=0,*n=malloc(files*sizeof *n);

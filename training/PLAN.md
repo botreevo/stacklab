@@ -2888,6 +2888,20 @@ Turbo10's [regrown dial](models/tetris-s24-36-24-96-high-dial-3.bin) plays with 
 - Blocks 24–27 are development, played before by these dials. Blocks 28–31 stay for a deciding race.
 - **Order:** this goes before the small network, as the coordinator asked. Script: [`tools/prunedial.sh`](tools/prunedial.sh).
 
+### A third round at 340 pieces, to settle the method (fixed 24 December, 08:52 UTC, before any of it is trained)
+
+The new pruner's gain is real but small, and won't pass a race alone. The coordinator plans one combined candidate: a value network refitted on more playouts, with a pruner made for it. So this round asks what recipe that pruner should get. Nothing here is raced or played out by itself.
+
+- **All start from the new pruner,** `tetris-only-1-by-losses-1`, and take 10,000 steps on the same boards as before, one seed, one change each:
+  - *As before:* weight 3, temperature 20.
+  - *More weight* on what's lost: 10 in place of 3.
+  - *Sharper:* temperature 10.
+  - *Kept, not best:* a piece counts by the value lost by the best reply **kept** at 70% of the odds, which is what the search loses, not by the pruner's one favourite (`WITHIN=.7`).
+  - *New boards:* 6 million others, to see if it has learned these by heart.
+- **Judged** on the 730,000 boards that chose the second round's recipe: value lost over all boards at equal replies. Each change that beats *as before* by more than two errors goes into the final recipe, all together.
+- **The final recipe** gets 40,000 steps from the new pruner and is judged on other new boards. **The mark:** at least 10% less value lost over all boards than the new pruner, and no kind of board worse by more than two errors. If it fails, the combined candidate's pruner is made by the second round's recipe.
+- **My guess:** *kept, not best* helps most, and the mark is close.
+
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)
 

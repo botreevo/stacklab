@@ -13,6 +13,8 @@
                                                 MINE_ADAPT and MINE_PRUNER give it its own table and pruner
                                                 FAVOUR=0,1 is each side's favour, this side first: see deal(). LUCK=1 works with it
                                                 BIAS=1 also takes POINTS' average miss on RECORDS into account
+                                                RIVAL_COMMAND is a shell command that plays the rival instead: a `goal serve`, of any build
+   goal serve POINTS RECORDS NET TOTAL          a player for another process's RIVAL_COMMAND, with SEARCH_MINE and so on as above
    goal split POINTS RECORDS NET TOTAL STARTS FIRST N     where the edge over a copy of the rival arises: see split()
    goal solo POINTS RECORDS - TOTAL STARTS FIRST N        the rival's games alone
    goal compare POINTS RECORDS NET TOTAL POSITIONS N      the landing on one board when ahead and when behind
@@ -20,7 +22,8 @@
 
    POINTS is a row-and-column network that plays for Tetrises, with a clock of 340 pieces. It stays as it is.
    RECORDS are positions from total.c, where games begin. NET is a file from `train`, - for playing for Tetrises, or 0 for
-   C = 0. TOTAL is a forecast from total.py export: the chance of each number of Tetrises still to come.
+   C = 0. TOTAL is a forecast from total.py export: the chance of each number of Tetrises still to come. - for none: the chances
+   are then P's own, by the rule below with C = 0.
 
    The log odds of reaching the need are 1.7 (P - need) / S + C. P is the points network's forecast of the Tetrises still to
    come and S how far such forecasts miss, by the clock, measured on RECORDS. As scores are whole Tetrises, the need counts
@@ -80,7 +83,7 @@ static void hiddenSums(const Board *b,const Net *net,const float *clock,float *x
  for(int y=0;y<18;y++){const float *t=rowShare(b,net,y);
 #pragma omp simd
   for(int j=0;j<D;j++)x[j]+=t[j];}
- for(int y=0;y<10;y++){const float *t=colShare(b,net,y);
+ for(int y=0;y<Columns;y++){const float *t=colShare(b,net,y);
 #pragma omp simd
   for(int j=0;j<D;j++)x[j]+=t[j];}
 }
@@ -218,7 +221,9 @@ static void train(unsigned seed,long updates){
 // ---------------- matches ----------------
 enum {B=34};
 static float bands[D+1][B],forecastClock[131][16];static Net forecaster;static Table forecasterTable;
+static int formula; // TOTAL is -
 static void openTotal(const char *path){
+ if(!strcmp(path,"-")){formula=1;return;}
  float bias[D],w[D+1][B];FILE *f=fopen(path,"rb");assert(f);
 #define READ(x) assert(fread(x,sizeof(x),1,f)==1)
  READ(forecaster.kernel);READ(forecaster.rows);READ(forecaster.cols);READ(forecaster.dense);READ(forecaster.residual);READ(bias);READ(w);assert(fgetc(f)==EOF);fclose(f);
@@ -231,6 +236,11 @@ static void openTotal(const char *path){
  build(&forecaster,&forecasterTable);cacheAt=2;tabulate(&forecaster,&forecasterTable);cacheAt=0;
 }
 static void forecastCounts(const Board *b,int lines,float *p){ // p: chance of each number of Tetrises to come
+ if(formula){
+  Board a=*b;float e=forecast(&a,lines),reached=1;e+=bias[a.horizon];int n=(lines+3)/4;
+  for(int i=0;i<B;i++){float next=i<n&&i+1<B?sigmoid(odds((i*Unit+Unit/2-e)/spread[a.horizon])):0;p[i]=reached-next;reached=next;}
+  return;
+ }
  Cache c;float x[D]={0};cacheAt=2;hiddenSums(b,&forecaster,forecastClock[lines],x);cacheAt=0;finish(&forecaster,x,&c);
  memcpy(p,bands[D],B*sizeof *p);mul(D,B,1,c.sum,(const float*)bands,p);
  int n=(lines+3)/4+1;float top=p[0],sum=0;for(int i=1;i<n;i++)if(p[i]>top)top=p[i];
@@ -260,6 +270,22 @@ static int searching,nes; // SEARCH_RIVAL in the environment: the rival is that 
 void nesOpen(const char*);void nesMove(const void*,int,int,void*);void rivalOpen(const char*);void rivalMove(const void*,int,int,void*);
 void mineJudge(float (*)(const void*,int,int,const float*,float));void mineOpen(const char*);void mineMiss(const float*,const float*);void mineAim(const void*,int,int,const float (*)[Most],void*);void mineMove(const void*,int,int,void*);void mineWin(const void*,int,int,const float (*)[Most],int,int,void*);
 static float judge(const void *b,int lines,int h,const float *w,float expect){Board a=*(const Board*)b;a.horizon=h;return reachAll(&a,lines,w,expect);}
+/* The rival as another process, so that each side plays with the build that suits its network. It's asked with a Turn and answers with
+   a Moved, both by pipe. The time is its own, without the pipe's. */
+#include <unistd.h>
+typedef struct {Side me,rival;int piece,turn;} Turn;typedef struct {Side to;double seconds;} Moved;
+static FILE *asks,*answers;static double spent[2],played[2]; // seconds and moves of each side
+static void hire(const char *command){
+ int a[2],b[2];assert(!pipe(a)&&!pipe(b));if(!fork()){dup2(a[0],0);dup2(b[1],1);close(a[0]);close(a[1]);close(b[0]);close(b[1]);execl("/bin/sh","sh","-c",command,(char*)0);_exit(127);}
+ close(a[0]);close(b[1]);asks=fdopen(a[1],"wb");answers=fdopen(b[0],"rb");
+}
+static void moveSide(Side*,int,int,int,const Side*);
+static double now(void);
+static void hired(Side *x,int piece,int turn,const Side *rival){
+ if(done(x))return;
+ Turn t={*x,*rival,piece,turn};Moved m;assert(fwrite(&t,sizeof t,1,asks)==1&&!fflush(asks)&&fread(&m,sizeof m,1,answers)==1);*x=m.to;spent[1]+=m.seconds;
+}
+static void serve(int rule){Turn t;while(fread(&t,sizeof t,1,stdin)==1){double t0=now();moveSide(&t.me,t.piece,t.turn,rule,&t.rival);Moved m={t.me,now()-t0};assert(fwrite(&m,sizeof m,1,stdout)==1&&!fflush(stdout));}}
 static void moveRival(Side *x,int piece,int turn){
  if(done(x))return;
  if(searching){Board a;(nes?nesMove:rivalMove)(&x->b,piece,x->end,&a);landed(x,&a,turn);return;}
@@ -311,7 +337,6 @@ static double luckOfDeal(const Side *x,const int *piece,double odds[2][7],int tu
  for(int k=0;k<2;k++)if(!done(x+k)){double v[7],mean=0;for(int q=0;q<7;q++){Side s[2]={x[0],x[1]};place(s+k,q,turn);trained=0;mean+=odds[k][q]*(v[q]=standing(s,s+1));}luck+=v[piece[k]]-mean;}
  trained=was;return luck;
 }
-static double spent[2],played[2]; // seconds and moves of each side
 static void matches(int rule,const char *starts,int first,int count){ // a start is two records with their head starts in `points`, 1200 a Tetris
  FILE *f=fopen(starts,"rb");Record r[2];assert(f&&!fseek(f,first*2L*sizeof(Record),SEEK_SET));printf("start,seat,win,tetrises,rival_tetrises,last,rival_last,topped,rival_topped,pieces,luck\n");int measure=getenv("LUCK")!=0;
  if(getenv("FAVOUR")){favoured=sscanf(getenv("FAVOUR"),"%lf,%lf",favour,favour+1);assert(favoured==2);}
@@ -319,8 +344,8 @@ static void matches(int rule,const char *starts,int first,int count){ // a start
   if(seat&&!memcmp(r[0].rows,r[1].rows,sizeof r[0].rows)&&r[0].lines==r[1].lines&&r[0].points==r[1].points)break; // the same match again
   Side x[2];for(int k=0;k<2;k++){Record *a=r+(k^seat);x[k]=(Side){boardOf(a->rows),a->lines,a->points/Unit,0};}
   Pieces rng={r[0].game}; // both move on the same piece, neither seeing the other's landing for it
-  int turn=0;double luck=0;while(!done(x)||!done(x+1)){int two[2];double dealtBy[2][7];if(favoured)deal(x,&rng,two,dealtBy);else two[0]=two[1]=nextPiece(&rng);int p=two[0];Side was=x[0];turn++;if(measure)luck+=favoured?luckOfDeal(x,two,dealtBy,turn):luckOf(x,x+1,p,turn);double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(rivals)moveRival(x+1,two[1],turn);else moveSide(x+1,two[1],turn,-1,&was);
-   if(live){spent[0]+=t1-t0;played[0]++;}if(liveRival){spent[1]+=now()-t1;played[1]++;}}
+  int turn=0;double luck=0;while(!done(x)||!done(x+1)){int two[2];double dealtBy[2][7];if(favoured)deal(x,&rng,two,dealtBy);else two[0]=two[1]=nextPiece(&rng);int p=two[0];Side was=x[0];turn++;if(measure)luck+=favoured?luckOfDeal(x,two,dealtBy,turn):luckOf(x,x+1,p,turn);double t0=now();int live=!done(x),liveRival=!done(x+1);moveSide(x,p,turn,rule,x+1);double t1=now();if(asks)hired(x+1,two[1],turn,&was);else if(rivals)moveRival(x+1,two[1],turn);else moveSide(x+1,two[1],turn,-1,&was);
+   if(live){spent[0]+=t1-t0;played[0]++;}if(liveRival){if(!asks)spent[1]+=now()-t1;played[1]++;}}
   printf("%d,%d,%.1f,%d,%d,%d,%d,%d,%d,%d,%.4f\n",first+i,seat,result(x,x+1),x[0].count,x[1].count,x[0].last,x[1].last,x[0].b.finished,x[1].b.finished,turn,luck);
  }
  fprintf(stderr,"%.1f%% of moves differ from playing for points; ms a move %.3f, rival %.3f\n",100.*changed/moves,1e3*spent[0]/played[0],1e3*spent[1]/played[1]);
@@ -435,7 +460,7 @@ int main(int argc,char **argv){
   for(int i=0;i<atoi(argv[6])&&fread(&r,sizeof r,1,f)==1;i++){Board b=boardOf(r.rows);float p[B];forecastCounts(&b,r.lines,p);for(int j=0;j<B;j++)printf("%.6f%c",p[j],j<B-1?',':'\n');}
   return 0;
  }
- assert(argc>=8);trained=!strcmp(argv[4],"-")?-1:strcmp(argv[4],"0")!=0;
+ assert(argc>=8||!strcmp(argv[1],"serve")&&argc==6);trained=!strcmp(argv[4],"-")?-1:strcmp(argv[4],"0")!=0;
  if(trained>0){FILE *f=fopen(argv[4],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1);readRest(f,&told.target);fclose(f);build(&s.target,&slow);}
  if(trained>0&&getenv("SECOND")){FILE *f=fopen(getenv("SECOND"),"rb");assert(f&&fread(&second,sizeof(Net),1,f)==1);readRest(f,&secondTold);fclose(f);pair=1;build(&second,&secondTable);cacheAt=3;tabulate(&second,&secondTable);cacheAt=0;}
  if(trained>0)tellAll();
@@ -444,7 +469,8 @@ int main(int argc,char **argv){
  nes=getenv("RIVAL_NES")!=0;
  if(!strcmp(argv[1],"solo")){assert(rivals&&argc==9);solo(argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(getenv("SEARCH_MINE")){if(!strcmp(getenv("SEARCH_MINE"),"adaptive"))wide=-1;else sscanf(getenv("SEARCH_MINE"),"%d,%d",&wide,&narrow);char *own[][2]={{"MINE_PRICE","PRICE"},{"MINE_ADAPT","ADAPT"},{"MINE_PRUNER","PRUNER_NET"}};for(int i=0;i<3;i++)if(getenv(own[i][0]))setenv(own[i][1],getenv(own[i][0]),1);mineOpen(argv[2]);mineMiss(spread,bias);if(trained>0||getenv("JUDGE"))mineJudge(judge);}
- if(!strcmp(argv[1],"match")){assert(argc==9);openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
+ if(!strcmp(argv[1],"serve")){openTotal(argv[5]);serve(trained);return 0;}
+ if(!strcmp(argv[1],"match")){assert(argc==9);if(getenv("RIVAL_COMMAND"))hire(getenv("RIVAL_COMMAND"));openTotal(argv[5]);matches(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"split")){assert(argc==9);openTotal(argv[5]);split(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"differ")){assert(argc==9);openTotal(argv[5]);differ(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}
  if(!strcmp(argv[1],"ahead")){assert(argc==9);openTotal(argv[5]);ahead(trained,argv[6],atoi(argv[7]),atoi(argv[8]));return 0;}

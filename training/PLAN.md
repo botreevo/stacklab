@@ -2585,6 +2585,32 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## From random weights to a player that plays to win, as simply as possible (fixed 24 December, 22:12 UTC, before any game is scored)
+
+[One command](RECIPE.md) makes a player for Tetrises from random weights, with nothing borrowed. What's the least to add so that it plays to win at 130 lines? Requested by the coordinator. Turbo6.
+
+**What today's win player is made of,** beyond a network for Tetrises with its pruner and table:
+
+| part | what it does | cost today | here, on the recipe's network | can it go? |
+|---|---|---:|---:|---|
+| 1. its own games, 10,000 without search | how far its forecasts miss (S), and where practice begins | 10 min, 4 cores | 9 s | small enough to keep |
+| 2. the correction (C), 9,000 updates by self-play | what S and the forecast leave out about winning | 75–90 min, 1 core | 38 min, 1 core | **nearly all the time.** Try 1,000 updates, or none |
+| 3. a forecast of the rival's final count, a network of its own | what each final count is worth | borrowed: 600,000 games of an older network, then 6,400 games and 1.5 min | none | **dropped from the start.** The points network's own forecast and S already give the chance of each count |
+| 4. a price for the search | equal time a move | 10 min | about 3 min | needed, by the clock |
+| inside 2: the need as an input, a slow copy, a trace, three passes, a falling rate, an average at the end | | | no time to speak of | kept as they are. Dropping them saves no time |
+
+"Here" is a build that reads rows only with the faster arithmetic, where part 2 trains as before (checked over 600 updates, two seeds each).
+
+- **The simplest version, tried first:** parts 1, 2 and 4 on `simple-20261226`, with its own pruner and table. 9,000 updates, rate .0005, seed 1, the last weights. Nothing else is tried first.
+- **Test 1, the edge over its own Tetris-only self:** 12,000 new deals, 4120000000 on, empty boards, 130 lines, up to three ahead, the rival at its price from the recipe (.00012), equal time by the clock. Luck out is the measure, plain beside it. **It succeeds at 1.5 points or more and over three errors.** Today's player got +2.4 ± 0.35, but took 1.36 times its rival's time in that build. Here the times are equal.
+- **Test 2, against today's best win player,** on the same deals. Each side plays in its own process with the build that suits it, today's at a price that takes the same time a move. No mark is set, as nothing depends on it.
+- **Then the drops, on the same deals:** 1,000 updates. If that holds, no C at all; if not, 3,000. A drop holds if it still passes test 1 and isn't behind the 9,000 by over two paired errors.
+- **Then a repeat, if test 1 passed:** the simplest version that held, on `simple-20261225`, against its own Tetris-only self, on 12,000 other deals, 4120012000 on. Same mark.
+- **Prices** come from times only, on deals 4121000000 on. Those games aren't scored.
+- **Expected:** an edge of 2, 1,000 updates losing a little, and no C failing, as [it did before](RESULTS.md#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) (+0.9 ± 0.9). About 48% against today's best, whose network is [0.19 Tetrises a race better](RECIPE.md#the-shorter-recipe-whole-from-a-third-seed).
+- **What it can't show:** a loss under about 0.7 points from a drop.
+- **Time:** training 40 minutes, then about 85 minutes for each set of 12,000 games: test 1 by about 00:30 UTC, test 2 by 02:00, the drops by 05:00 and the repeat by 06:30.
+
 ## Teaching the win player its own search's opinion (fixed 24 December, 17:51 UTC, before any label)
 
 **Done:** [no gain](RESULTS.md#teaching-the-win-player-what-its-search-sees-further-on-no-gain), +0.0 ± 0.2 points on the 800 unread deals against the 0.5 asked for, so no race.
@@ -3748,6 +3774,15 @@ At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-a
 
 **The starts (20:59 UTC): seed 61 goes on, so the pair is an exact twin.** At 50% columns 1 and 10 have 93.7% of its Tetrises, against 94.9% at 40%. All three starts at 50% pass (68.4% and 62.3% for 62 and 63). My 40% start's log matches the stored one to 3,900 updates. The row at 4,000 differs because the stored run had gone over to four threads there.
 
+**Settings, fixed at 22:07 UTC before any life.** Training ended at 21:54 with 94.9% of its Tetrises in column 10, at a 49.9% rate and a price of 292,145 Tetrises a life. The network is `models/tetris-s24-36-24-96-steady50-61-short.bin`.
+
+| Trained for | Price, points a life | Rate, 2M pieces | Two ahead above | Whole search above | µs a move, scaled (as timed) |
+|---:|---:|---:|---:|---:|---:|
+| 50% | 820 million | 49.9% | -10.3 (0.107% of boards) | -8.9 | 107.4 (140.6) |
+| 40% | 660 million | 50.1% | -10.4 (0.109%) | -8.7 | 105.4 (138.0) |
+
+The 40% player at its own rate took 133.4 µs, for 101.9 scaled. [Times](results/real-lives/steady50-times.csv), four blocks each in turns. Replays start above -11.3 and stages end at -8.5, -6.5 and -4 for both ([`ratecurve.sh`](tools/ratecurve.sh)). The network trained for 50% had one real death in those 2 million pieces, the other none.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.
@@ -4241,6 +4276,8 @@ Steps, on the 400,000 positions already there:
 - **Eight settings go to playouts, not three,** as only about two choices in a thousand need new ones: the best forecasts in time, with limits set finely enough to use the time up, and at least two each from `FIRST` 300 and 200 and from a share of .9. The rest of the rule stands: chosen on odd files, read on even ones ([`tools/closejudge.py`](tools/closejudge.py)).
 
 **Chosen on odd files, 24 December, 22:01 UTC: share .97, `FIRST=250`, limit 13,** at +3.6 ± 0.6. All eight gave +2.5 to +3.6, so the choice hardly matters. Ten positions hold 65% of the variance there, so the figure isn't settled. Only this one is judged on even files.
+
+**Passes on even files, read once, 22:05 UTC: +2.4 ± 0.5 Tetrises a race,** luck out, ten largest moves 48% of the variance, so settled. Always looking three ahead gives +4.9 ± 0.6 on the same files. It's a candidate for reserved blocks, if the race of the plain version agrees and its time holds on a quiet core: `MARGIN=13 FIRST=250 tools/deeprace.sh OUTDIR time`.
 
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)
 

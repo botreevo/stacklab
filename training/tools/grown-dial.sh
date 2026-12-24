@@ -11,7 +11,7 @@
 #   table2   its rate table after leg 2
 #   pruner   its own pruner (2 cores for 15 minutes, then 1 for 50; steps are timed, so leave those cores free)
 #   races    10,000 pieces with search, best 3 two ahead, 1 reply, kept to 80%, blocks 24-25, 512 races, and their luck (4 cores, about 20 minutes)
-#   lives    with search: 4 million pieces and replays at 60% (best 3 when the risk is above e^-7) and 64% (above e^-6), and 40 million pieces of direct play at 64% (4 cores)
+#   lives    with search: 4 million pieces and replays at 60% (best 3 when the risk is above e^-7) and 64% (above e^-6), and 40 million pieces of direct play at 64% (4 cores, or WORKERS)
 set -e
 parent=$(realpath "$1"); seed=$2; mkdir -p "$3"; out=$(realpath "$3"); T=$PWD; judge=$T/models/tetris-rc-high-dial-1.bin
 cc="gcc -std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DCAP=1 -DSPATIAL=1 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DFAST=1 -DSWIFT=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1"
@@ -54,6 +54,6 @@ lives) mkdir -p "$out/lives"; export out m=$(ls "$out"/leg2/final-*) WIDTH=24 SP
  make -s ARCH=native CAP=1 WIDTH=24 SPATIAL=1 DELTA=2 BUILD="$BUILD" "CFLAGS=$FLAGS -DLONG_CYCLE=1" "$BUILD/doomboth"
  life(){ p=$(python3 tools/dialrates.py price "$out/rates2.csv" $2); if [ $1 = est ]; then f=$out/lives/est-$2; [ -s $f.csv ] || SEED=47 PIECES=4000000 SEARCH=3 SEARCH_ABOVE=$3 python3 tools/searchedlives.py $f.tmp life-$2=$m:$p > $f.out 2>&1 && mv $f.tmp $f.csv
   else f=$out/lives/direct-$2-$4; [ -s $f.csv ] || { SEARCH=3 SEARCH_ABOVE=$3 "$out/both" play $m $p $4 5000000 999999 > $f.tmp 2>/dev/null && mv $f.tmp $f.csv; }; fi; }; export -f life
- { echo est 60 -7; echo est 64 -6; for s in 1 2 3 4 5 6 7 8; do echo direct 64 -6 90$s; done; } | xargs -P 4 -L 1 bash -c 'life $0 $1 $2 $3';;
+ { echo est 60 -7; echo est 64 -6; for s in 1 2 3 4 5 6 7 8; do echo direct 64 -6 90$s; done; } | xargs -P ${WORKERS:-4} -L 1 bash -c 'life $0 $1 $2 $3';;
 *) sed -n 2,16p "$0"; exit 2;;
 esac

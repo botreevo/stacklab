@@ -73,7 +73,7 @@ int main(int argc,char **argv){
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;static const int rule[5]={0,40,100,300,1200};clock_t start=clock();close_=changed=looked=0;
   for(;h>0&&!b.finished;h--){
-   int piece=nextPiece(&r);Board before=b,chosen=first&&h>1?closeOnly(b,piece,h):decide(b,piece,h);
+   int piece=nextPiece(&r);Board before=b,chosen=looking&&first&&h>1?closeOnly(b,piece,h):decide(b,piece,h);
    if(looking&&!first&&h>1&&!chosen.finished)chosen=lookFurther(b,piece,h,chosen,&pick);
    b=chosen;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){

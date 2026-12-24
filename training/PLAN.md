@@ -2389,6 +2389,19 @@ Luck is judged by each piece's best landing: its points now plus `nes-value`'s n
 - **Changed by 03:06 UTC, after first looks at 40 games a cell and before the table:** games stop at the first clear of one to three lines, not when ten is impossible. Three players were added between strong and weak: the strong one with noise of .2 and .4, and `nes-value` playing for score. The player with search was dropped. 300 to 2,000 games a cell from seed 99,000,001. Above even odds the third piece from last is dealt by luck too, and the last two always allow a finish if there is one.
 - **Done, 24 December: [luck works for players who already play for tens, not for weak ones](RESULTS.md#perfect-tens-against-luck).**
 
+## A dealer that knows how steady the player is (fixed 24 December, before any network was scored)
+
+[Ten-chance luck](RESULTS.md#perfect-tens-against-luck) asks what a strong player's chance is, so for a shaky one it's far too hopeful, and it hits a wall: 28% of tens at level 10, 0.9% at 7, 0.1% at 6. Dealing in proportion to this player's own chance is the gentlest way there is to bring about their ten. Does it move the wall?
+
+- **The players** are the two from the table: the perfect-ten player with noise of .4 (shaky) and .2 (wobbling). Which landing they pick has exact odds: a landing's chance to the power 1 / noise.
+- **Learning their chance** ([`src/steady.c`](src/steady.c)): from the perfect-ten network, its output taught the logarithm of the mean, over the seven pieces and over landings by how often this player picks them, of the next board's chance. No game's result is needed, so slips cost no noise. Boards come from their own play with luck of random strength from the network being trained. From three pieces to come, the chance is the exact one.
+- **Cost:** about .3 seconds an update on a core. Pilot: 4,000 updates each, about 25 minutes, both at once. Games: about 10 minutes. If the pilot passes, 12,000 more for each and a second seed, about an hour and a half on four cores.
+- **Dealer:** as before, odds by the chance to a power, a floor of a thousandth of the best, and only pieces that work in the last three. Powers from .05 to 1.5, 1,000 games each from seed 99,400,001, and the present dealer on the same seeds.
+- **Compared at the same average departure** from even odds in nats a piece, by straight lines between settings on the logarithm of the tens. The nats a game are shown beside it, as games that go on longer take more.
+- **Stop early if** the shaky player's own chance can't be learned. That's so if at power 1, where a perfect dealer makes every game a ten, it makes fewer than the present dealer does at the same departure.
+- **It passes if** at the departure of level 8 (.096) the shaky player makes at least 10%, twice today's 5.0%, and at level 7's (.054) the wobbling one makes at least 14%, 1.5 times today's 9.5%, both by more than two standard errors. And the deal has to look ordinary there: at most 16% repeats, and a longest wait for an I of at least 11 pieces in a typical full game.
+- **If it passes** the next question is one network told the player's steadiness, not planned here.
+
 ## The high dial grown again from a better parent (fixed 24 December, 03:01 UTC, before any training)
 
 The confirmed 10,000-piece player, the [larger dial](RESULTS.md), grew out of a one-stage 40% player that made about 3 million Tetrises a life with search. `tetris-s24-36-24-96-steady40-54.bin`, the same shape, makes 6.2 million. Does the better parent give a better dial?

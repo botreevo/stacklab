@@ -25,7 +25,8 @@ static int ending=1; // 1 the kinder one, 2 dealt like every other piece, 3 the 
 static double lost0=3e-6; // LOST=x: under this chance a game counts as lost
 static double under; // before the last three pieces no piece counts for less than this share of the best one's chance
 static int nearly=10; // the dealer knows the last Tetris exactly only with this many pieces to come or fewer. Before that it asks the network
-static float says10(const Board*b,int n){int m=need(b,n);if(b->finished||m<0||b->tetrises+m!=K)return 0;if(m!=1||n<=nearly)return left10(b,n);if(maxHeight(b)>4)return 0;Board x=*b;x.horizon=n;Cache c;cacheAt=1;float z=cached(&x,&tenNet,&c);cacheAt=0;return expf(z-10);}
+static int ownNet; // OWN=file: the chance dealer asks this network (steady.c), the player's own chance, wherever it's still possible, until three pieces are left
+static float says10(const Board*b,int n){if(ownNet){float u=left10(b,n);if(u<=0||n<=3)return u;Board x=*b;x.horizon=n;Cache c;cacheAt=2;float z=cached(&x,&early,&c);cacheAt=0;return expf((z<-20?-20:z>10?10:z)-10);}int m=need(b,n);if(b->finished||m<0||b->tetrises+m!=K)return 0;if(m!=1||n<=nearly)return left10(b,n);if(maxHeight(b)>4)return 0;Board x=*b;x.horizon=n;Cache c;cacheAt=1;float z=cached(&x,&tenNet,&c);cacheAt=0;return expf(z-10);}
 static int alive(const Board*b,int n){int m=need(b,n);if(b->finished||m<0||b->tetrises+m!=K)return 0;if(!n)return !m;int h=maxHeight(b);if(h>4*m)return 0;if(m==1&&n<=tenDepth)return tableChance(b,n,h)>0;return 1;}
 static float tops(const Board*b,int n){float s=0;for(int q=0;q<7;q++){Board a[MAXC];int m=choices(b,q,a);float t=0;for(int j=0;j<m;j++){float v=left10(a+j,n-1);if(v>t)t=v;}s+=t;}return s/7;}
 static int landFrom; // lines cleared before the landing
@@ -50,6 +51,7 @@ int main(int argc,char**argv){
  assert(argc==6);int ten=!strcmp(argv[1],"ten"),forScore=!strcmp(argv[1],"score"),look=getenv("SEARCH")?atoi(getenv("SEARCH")):0,byChance=!strcmp(argv[2],"chance");assert(byChance||!strcmp(argv[2],"worth"));double pull=atof(argv[3]);int first=atoi(argv[4]),games=atoi(argv[5]);
  initTables();initBasis();tableSetup();nesOpen(getenv("NES")); if(getenv("ENDING"))ending=atoi(getenv("ENDING"));playOn=getenv("PLAYON")!=0;if(getenv("NOISE"))noise=atof(getenv("NOISE"));if(getenv("LOST"))lost0=atof(getenv("LOST"));if(getenv("UNDER"))under=atof(getenv("UNDER"));if(getenv("NEARLY"))nearly=atoi(getenv("NEARLY"));tenTeacher(getenv("TENNET"));
  rule=getenv("RULE")?atoi(getenv("RULE")):0;if(!ten&&!forScore){mix=atof(argv[1]);model(getenv("GOALS"));build(&s.target,&slow);FILE*x=fopen(getenv("EARLY"),"rb");assert(x&&fread(&early,sizeof early,1,x)==1&&fread(&earlyHead,sizeof earlyHead,1,x)==1&&fgetc(x)==EOF);fclose(x);cacheAt=2;build(&early,&earlyTable);tabulate(&early,&earlyTable);cacheAt=0;}
+ if(getenv("OWN")){assert(ten);FILE*x=fopen(getenv("OWN"),"rb");assert(x&&fread(&early,sizeof early,1,x)==1&&fgetc(x)==EOF);fclose(x);cacheAt=2;build(&early,&earlyTable);tabulate(&early,&earlyTable);cacheAt=0;ownNet=1;}
  for(int g=first;g<first+games;g++){
   Pieces r={mix64(g+0x7e4ull)};wobble=(Pieces){mix64(g+0x51d3ull)};int low=0;double least=1;Board b={0};int made=0,played=0,n=0;double far=0,most=0;char dealt[CAP+1]={0};int end=0,lines=0;double lost=0,before=0;
   for(int h=CAP;h>0;h--){

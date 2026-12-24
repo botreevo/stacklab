@@ -870,10 +870,10 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 
 | Player | 0 | 3 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 15 | 20 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| strong | 0.6% | 4.1% | 15% | 25% | 38% | 59% | 74% | 90% | 96% | 99% | 100% |
-| strong, wobbles | 0 | 0 | 0.3% | 2.9% | 9.5% | 21% | 38% | 63% | 78% | 92% | 95% |
-| strong, shaky |  | 0 | 0 | 0.1% | 0.9% | 5.0% | 11% | 28% | 46% | 62% | 71% |
-| strong, plays for score | 0.1% | 0 | 0.3% | 2.0% | 3.3% | 5.4% | 6.7% | 10% | 17% | 27% | 39% |
+| strong | 0.6% | 4.1% | 15% | 25% | 38% | 59% | 74% | 90% | 97% | 99% | 100% |
+| strong, wobbles | 0 | 0 | 0.8% | 2.9% | 9.5% | 21% | 38% | 63% | 81% | 91% | 95% |
+| strong, shaky |  | 0 | 0 | 0.1% | 0.9% | 5.0% | 11% | 28% | 48% | 62% | 71% |
+| strong, plays for score | 0.1% | 0 | 0.8% | 2.0% | 3.3% | 5.4% | 7.1% | 10% | 17% | 27% | 39% |
 | middling mix, warned |  | 0 | 0 | 0.3% | 0 | 0 | 0.3% | 1.3% | 1.7% | 14% | 26% |
 | middling mix |  | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% | 0 | 0.7% | 2.7% |
 | weak mix, warned |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.3% | 5.7% |
@@ -883,10 +883,10 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 
 | Player | +4 | +6 | +8 | +10 | +12 | +15 | +20 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| strong | 9.7% | 8.7% | 11% | 13% | 17% | 22% | 29% |
-| strong, wobbles | 1.7% | 4.7% | 6.7% | 11% | 16% | 16% | 18% |
-| strong, shaky | 0 | 0.3% | 0.7% | 3.1% | 6.0% | 6.3% | 10% |
-| strong, plays for score | 0 | 1.0% | 0 | 1.0% | 3.3% | 3.3% | 5.0% |
+| strong | 9.7% | 8.7% | 11% | 13% | 17% | 22% | 30% |
+| strong, wobbles | 1.7% | 4.7% | 6.7% | 11% | 16% | 16% | 20% |
+| strong, shaky | 0 | 0.3% | 0.7% | 3.1% | 6.0% | 6.3% | 12% |
+| strong, plays for score | 0 | 1.0% | 0 | 1.0% | 3.3% | 3.3% | 4.7% |
 | middling mix, warned | 0 | 0 | 0.3% | 0.3% | 1.0% | 0 | 0.7% |
 | middling mix | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | weak mix, warned | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% |
@@ -895,7 +895,7 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 - **The players.** *Strong* is the [perfect-ten player](#playing-for-a-perfect-ten), thinking no piece ahead. *Wobbles* and *shaky* are the same with random noise of .2 and .4 on the logarithm of each landing's chance. *Plays for score* is `nes-value`. The *mixes* are the goals network plus 45 or 92 times its early copy's opinion; when they go for five they make 3.0 and 1.0 Tetrises. All but the first three were told never to clear one to three lines if they could help it. *Warned* means never making a landing that provably rules out ten.
 - **Without that rule the mixes fail at once:** in 96 to 100% of games at levels up to 10 they clear one to three lines after about 20 pieces.
 - **For the same departure from even odds, ten-chance luck does far more.** At about .075 nats a piece the strong player makes 99% (level 15) against 13% (worth, +10). Wobbling, at about .12: 63% (level 10) against 2% (+4). Playing for score, at about .085: 27% (level 15) against 1% (+10).
-- **Worth luck runs out.** It keeps the stack low and Tetrises coming, but doesn't care about ending on an empty board. From +4 to +20 the strong player goes only from 10% to 29%.
+- **Worth luck runs out.** It keeps the stack low and Tetrises coming, but doesn't care about ending on an empty board. From +4 to +20 the strong player goes only from 10% to 30%.
 - **Pulling as hard as possible isn't best for weak players.** With the best piece all but certain, the weak mix makes none even when warned, and 42% of its pieces repeat the one before.
 - **Does the deal look normal?** For the strong player up to level 10, yes: 14% repeats and a longest wait for an I of 15 or 16 pieces, as with even odds, and I is 14 to 18% of the pieces. For the shaky one at 15 it's 17% and 11, with 25% I pieces.
 - **Can a game be called lost early?** Not from a low chance alone, as luck brings many back: of 86 tens by the shaky player at level 10, 52 had been under 3 in a million, a hundredth of the start. Under 1 in 10 million it's nearly safe: 17 of 1,594 tens had been there. Stopping then would save the weak mix 37 to 56% of its pieces, the middling one 19 to 43%, the strong one under 6%.
@@ -910,7 +910,7 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 
 **One ladder does for all three: each level costs the strong player about 1.5 times the one before.** Only the place to start and to stop differs. The weaker the player, the sooner it gets steep.
 
-**Weak points.** 300 games a cell, 1,000 at most levels from 6 to 10 and at worth +10, 2,000 for the strong player with ten-chance luck, 8,000 at 0 for it and 4,000 for the wobbling one and the one playing for score: 0 of 300 can still be 1%. No people. Every ten-chance figure uses the strong player's own network to deal. The strong player with search wasn't run.
+**Weak points.** 300 games a cell, 1,000 for the first four at most levels from 6 to 15 and at worth +10 and +20, 2,000 for the strong player with ten-chance luck, 8,000 at 0 for it and 4,000 for the wobbling one and the one playing for score: 0 of 300 can still be 1%. No people. Every ten-chance figure uses the strong player's own network to deal. The strong player with search wasn't run.
 
 [Every cell](results/tens/luck.csv), with errors, ways of losing, repeats and droughts. [Levels](results/tens/drop-in-levels.csv), [lost games](results/tens/lost.csv). [`src/tenluck.c`](src/tenluck.c).
 

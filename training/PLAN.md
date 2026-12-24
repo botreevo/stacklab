@@ -2135,6 +2135,8 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 ## Can a slow average replace the falling learning rate in the 40% recipe? (fixed 24 December, 14:25 UTC, before any of its training; approved by the coordinator 14:12)
 
+**Result (19:02 UTC): it fails both ways, and the falling rate is worth 1.51 times the life by itself.** Stopped after the two picking seeds, before the nine fresh ones. [Full result](RESULTS.md#a-slow-average-doesnt-replace-the-falling-learning-rate-which-is-worth-half-as-much-life-again).
+
 Every endless 40% network ends with a last quarter of its updates at a falling learning rate. At 340 pieces [a slow average of the weights](RESULTS.md#a-slow-average-instead-of-a-decayed-finish) beats that finish by about 0.6 points of the most possible without search, and costs nothing. I find no endless network that was ever averaged. If it works here, either the last quarter of training is saved, or the same training gives a longer life. It would also let a long run be judged at any point without a finish.
 
 **The doubt:** at 340 pieces the gain didn't show once search was added (−0.05 ± 0.24 points). Search here touches under a tenth of moves, so it may differ. I'd put a clear gain at one in three.

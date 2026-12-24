@@ -1423,6 +1423,8 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **Limits known now.** The record network was partly chosen on blocks 0–15. Tetris-only 1 was chosen on 24–31. The pruner's fit and the search records run for fixed times, so the same seed won't give the same player twice.
 - **Expected:** 0.12 to 0.22 behind the record network. Its own pruner level with the borrowed one, within 0.03. About 4 hours and 16 core-hours.
 
+**Done, 24 December, 06:01 UTC: it works from nothing, in one command.** The finished player is 0.174 ± 0.013 behind the record network and 0.075 ± 0.013 behind Tetris-only 1, inside what was expected. Its own pruner and table cost 0.030 ± 0.012, which is a loss by the rule above. The playouts add 0.040 ± 0.012. It took 3.3 hours, 13.3 core-hours held and 10.1 used ([results](RECIPE.md#the-whole-command-from-a-new-seed)).
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.

@@ -18,7 +18,9 @@ It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, A
 4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
 5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
 
-The settings are in [`tools/simple.sh`](tools/simple.sh). How strong it is: [with its own games played out](#the-simplest-recipe-with-its-own-games-played-out), from two networks made in pieces. The [whole command from a new seed](PLAN.md#the-whole-recipe-as-one-command-from-a-new-seed-fixed-24-december-0050-utc-before-the-run) is being run now.
+**What it costs:** 3.3 hours on four cores, 13.3 core-hours held and 10.1 used.
+
+**What you get:** 24.21 Tetrises in 340 pieces, 71.2% of the 34 possible. That's 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run once, whole, from a new seed](#the-whole-command-from-a-new-seed), and seeds differ by about 0.1. The settings are in [`tools/simple.sh`](tools/simple.sh).
 
 ## Part by part
 
@@ -594,6 +596,49 @@ On the same races Tetris-only 1 makes 24.28 (71.4% of the 34 possible) and the r
 - **Cost:** about 7 core-hours of training, 2.7 of playouts and a quarter of an hour for the fit.
 
 Networks: `models/playouts/rows-SEED-105600-playouts.bin`. [Every race with its luck](results/tetris-full/rows-playouts-races.csv.gz), at both prices, with the starts and the two stored players.
+
+#### The whole command, from a new seed
+
+**One command went from seed 20261224 to a finished player with its own search in 3.3 hours on four cores, touched by nobody. The player makes 24.21 Tetrises a race, 0.174 ± 0.013 fewer than the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time.** The two networks [made in pieces](#the-simplest-recipe-with-its-own-games-played-out) were 0.115 and 0.206 behind, with a borrowed search. [The plan](PLAN.md#the-whole-recipe-as-one-command-from-a-new-seed-fixed-24-december-0050-utc-before-the-run) was fixed before the run.
+
+340 pieces, blocks 0–31, 8,192 paired races, once, luck taken out. ± is race luck. Every price made here was set by the clock before any score was seen.
+
+| Player | Tetrises | % of 34 | Less the record network | 95% range |
+|---|---:|---:|---:|---:|
+| **Finished, its own search** | **24.21** | **71.2** | **−0.174 ± 0.013** | **−0.20 to −0.15** |
+| Same network, Tetris-only 1's pruner and table | 24.24 | 71.3 | −0.144 ± 0.013 | −0.17 to −0.12 |
+| Before its playouts, its own search | 24.17 | 71.1 | −0.214 ± 0.013 | −0.24 to −0.19 |
+| Tetris-only 1 | 24.29 | 71.4 | −0.099 ± 0.013 | −0.12 to −0.07 |
+| Record network | 24.39 | 71.7 | | |
+
+| Question | Difference | 95% range |
+|---|---:|---:|
+| Finished less Tetris-only 1 | −0.075 ± 0.013 | −0.10 to −0.05 |
+| Its own pruner and table less the borrowed ones | −0.030 ± 0.012 | −0.05 to −0.01 |
+| What the playouts add | +0.040 ± 0.012 | +0.02 to +0.06 |
+
+- **Making its own pruner and table costs about 0.03.** By the plan's rule, more than two errors, that's a real loss, though a small one: a sixth of the gap to the record. The likeliest reasons are untested: boards labelled for 300 s, and a pruner made before the playouts changed the network.
+- **The playouts help for the third network in three:** +0.081 and +0.049 before, +0.040 here. The first two were raced with the borrowed search.
+- **One seed.** The ranges are for this network, not for the next seed's.
+
+| Part | On four cores | Core-hours held | Used |
+|---|---:|---:|---:|
+| Practise | 1 h 41 min | 6.7 | 6.6 |
+| Its pruner and stopping table | 1 h 17 min | 5.1 | 2.4 |
+| Play close calls out | 13 min | 0.9 | 0.8 |
+| Learn from those | 7 min | 0.5 | 0.1 |
+| Set the price | 1 min | 0.1 | 0.1 |
+| **All** | **3 h 20 min** | **13.3** | **10.1** |
+
+- **The pruner step wastes the most.** It fits on one core for 50 minutes while the other three wait. A shorter fit, or none, hasn't been tried.
+- **"Untouched"** means that nothing was changed or repaired. The script stopped itself three times between parts, as designed, and was started again with the same line. A check of mine shared the processor for about 2 minutes.
+- **Equal time:** the three players took 1.014 ± 0.016, 0.998 ± 0.020 and 1.007 ± 0.019 of the record network's time a move, at [these prices](results/tetris-full/whole-recipe-prices.csv). The script's own price, .00012, is a little quicker, at 0.947 ± 0.011, and wasn't raced.
+- **Plain differences,** luck left in: −0.18 ± 0.04 against the record network, −0.06 ± 0.04 against Tetris-only 1, −0.02 ± 0.04 for its own search, +0.01 ± 0.04 for the playouts.
+- **Blocks used in choosing players:** the record network was partly chosen on 0–15. On 16–31 the gap is −0.172 ± 0.019. Tetris-only 1 was chosen on 24–31. Without those it's −0.074 ± 0.015.
+- **Other scores** (finished, Tetris-only 1, record network): Tetris rate 75.8%, 75.9%, 76.5%. Topped out 15.8%, 14.3%, 17.4%. NES score, % of max: 74.8, 74.9, 75.2.
+- **The same seed won't give the same player twice,** because the pruner step works for fixed times. A second seed is being run.
+
+Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin` before its playouts. Its search: `models/pruner/simple-20261224-medium.net` and `models/adaptive/simple-20261224-three-ahead.txt`. [Every race with its luck](results/tetris-full/whole-recipe-races.csv.gz), [the time of every part](results/tetris-full/whole-recipe-cost.csv). To race another seed the same way: [`tools/whole/build.sh`](tools/whole/build.sh).
 
 ##### Can the four teach each other?
 

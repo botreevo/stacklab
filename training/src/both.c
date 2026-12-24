@@ -111,11 +111,12 @@ static Pair clockPick(Board b,int piece,int n,Board *out){
 #if PRUNED
 // PRUNED=1, with SWIFT: a pruner (pruner.h) looks at each board the search looks ahead from, and only its favourite replies are
 // valued: to each piece the fewest that hold PRUNE_MASS of its odds. PRUNER_NET is the file. Without PRUNE_MASS all are, as before.
+// PRUNE_BELOW=x prunes only where the best landing's log risk is up to x: above it, on the way to death, every reply is valued.
 #define landing prunerLanding
 #include "pruner.h"
 #undef landing
-static float pruneMass;static long replyBoards,replies; // boards looked ahead from, and replies valued
-static void pruneOpen(void){const char *x=getenv("PRUNE_MASS");if(x&&(pruneMass=atof(x))>0){int ok=prunerLoad(getenv("PRUNER_NET"));assert(ok);(void)ok;}}
+static float pruneMass,pruneBelow=INFINITY;static long replyBoards,replies; // boards looked ahead from, and replies valued
+static void pruneOpen(void){const char *x=getenv("PRUNE_MASS");if(x&&(pruneMass=atof(x))>0){int ok=prunerLoad(getenv("PRUNER_NET"));assert(ok);(void)ok;}if((x=getenv("PRUNE_BELOW")))pruneBelow=atof(x);}
 static int favourites(const Board *b,int piece,float *z,const Skyline *sky,Board *a){
  int g[MAXC],r[MAXC],c[MAXC],o[MAXC];float y[MAXC];int n=placementsFrom(sky,piece,g,r,c);
  for(int j=0;j<n;j++){if(placedTuck[j])prunerTucks(z);y[j]=z[placedTuck[j]*Half+slotAt[placedSlot[j]]+c[j]];}
@@ -188,6 +189,9 @@ static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *
  if(!found){out->finished=1;return;}
  if(keep<2||risk<=searchAbove)return;
  searched++;top=-INFINITY;int depth=risk>deepAbove?searchDepth:1;searchedDeep+=depth>1;
+#if PRUNED
+ float usual=pruneMass;if(risk>pruneBelow)pruneMass=0;
+#endif
  while(keep--){
   int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
   if(v[k]==-INFINITY)break;
@@ -195,6 +199,9 @@ static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *
   if(sum>top){top=sum;*out=c[k];}
   v[k]=-INFINITY;
  }
+#if PRUNED
+ pruneMass=usual;
+#endif
 }
 /* SOUGHT=k in the environment of selfprice trains for the player that searches: the k best landings are judged again as in
    pickAhead, above SOUGHT_ABOVE and by the same SEARCH_DEPTH, SEARCH_NEXT and SEARCH_DEEP_ABOVE. Its choice is the move training

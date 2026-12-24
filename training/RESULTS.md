@@ -2475,6 +2475,31 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **Cost:** about 13 core-hours with its four starts. The first start's 19 was partly a slower machine.
 - **All eight short starts learned to make Tetrises,** and five had an edge well by the wider rule. Two finished players don't show how often the recipe fails later on.
 
+**Twice as long again pays: at 100,000 updates the second start makes 7.81M Tetrises a life (6.88–8.85M) at a 40.1% Tetris rate, 1.28 times what it made at 50,000 (1.10–1.50).** By the rule set before training that's a pass: at least 1.2, with the interval above 1. Network `models/tetris-s24-36-24-96-steady40-61-long.bin`, played at 3,869,700,486 points a life.
+
+Eight new replay seeds for each, usual search ([data](results/tetris-larger-steady40.csv)):
+
+| Updates | Seeds 49 to 56, millions | Together |
+|---:|---|---:|
+| 50,000 | 6.61, 6.59, 6.28, 5.90, 5.96, 5.12, 6.11, 6.36 | 6.08M (5.54–6.67M) |
+| 100,000 | 8.63, 5.97, 8.83, 6.93, 7.78, 8.52, 7.11, 10.26 | **7.81M (6.88–8.85M)** |
+
+**With more boards searched, best 3 above -14.6, it makes 13.0M (11.5–14.7M).** Replays in four stages by [`searchlives.py`](tools/searchlives.py), seeds 51 and 52 together, 16-bit build ([data](results/tetris-larger-steady40-long-search.csv)):
+
+| Player | Usual search, above -10 | Above -14.6 | µs a move, usual / -14.6 |
+|---|---:|---:|---:|
+| Second start, 100,000 updates | 8.28M (7.28–9.41M) | **13.0M (11.5–14.7M)** | 34 / 49 |
+| Second start, 50,000 | 5.90M (5.22–6.68M) | 10.4M (9.1–11.8M) | 33 / 55 |
+| First start, 50,000 ([Turbo5's rows](results/tetris-steady40-far.csv)) | 6.68M (5.87–7.61M) | 9.3M (7.7–11.2M), seed 51 only | 33 / 56 |
+
+- **Whether it beats the first start with this search isn't settled.** On other seeds and the older tool the first start made [12.2M](#more-boards-searched-for-the-one-stage-40-player). With the usual search it's 1.24 times as good (1.03–1.49) on the same two seeds.
+- **It searches less for the same threshold,** 2.6% of moves against 3.5 to 3.8%, so it's also about 10% quicker there. Times are 1M pieces twice on one core of an idle machine ([data](results/tetris-larger-steady40-long-times.csv)).
+- **Score:** 50.05% of max at a 40.3% rate, 1M pieces with the usual search, no deaths.
+- **A check on the way was thin:** at 70,000 updates, before its learning rate fell, it made 1.13 times (0.84–1.52) what it did at 37,000 ([data](results/tetris-larger-steady40-100k-check.csv)).
+- **The well stayed:** column 10 has 82% of the Tetrises and column 9 has 16%.
+- **Cost:** about 24 core-hours past its start, against about 10 for the 50,000. So 1.28 times the life took 2.5 times the training.
+- **One start.** The interval is replay error, not training luck. The first start is being taken to 100,000 as well ([plan](PLAN.md)).
+
 #### Rows only at a 40% Tetris rate: about a ninth of the Tetrises at equal time
 
 **In endless play, a network that reads the board by rows only is much worse: 435,000 Tetrises a life (392,000–484,000) at equal time a move, against 4.07M for the benchmark.** By the rule set before training, that's worse (under 2.7M). At 340 pieces the same change [costs little](RECIPE.md#rows-only-at-full-length).
@@ -4368,6 +4393,26 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 | Lead, paired | +6.8 ± 3.5 | **+6.3 ± 1.2** | +0.66 ± 0.37 | | | | |
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
+
+## A new pruner for the regrown dial helps at 0.65 ms, not at 1.02
+
+**The pruner taught by what it loses gains the regrown dial 2.9 ± 0.9 Tetrises over 10,000 pieces when moves take 0.65 ms, and nothing at the [record's](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) 1.02 ms.** Each pair takes the same time a move and values as many boards. With search, development blocks, by [rules fixed beforehand](PLAN.md#the-same-for-the-regrown-dial-at-10000-pieces-fixed-24-december-0810-utc-before-any-labels), the same pieces within each pair:
+
+| Regrown dial, best 3 two ahead | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris |
+|---|---:|---:|---:|---:|---:|---:|
+| **0.65 ms,** 1,024 races, blocks 24–27: new pruner | 690.5 ± 2.0 | **689.4 ± 0.5** | 73.69 ± 0.21 | 70.2% | 86 | 0 |
+| old pruner, kept to 80% | 686.1 ± 2.4 | 686.5 ± 0.7 | 73.25 ± 0.25 | 70.1% | 82 | 0 |
+| Lead, paired | +4.4 ± 3.0 | **+2.9 ± 0.9** | +0.45 ± 0.32 | | | |
+| **1.02 ms,** 1,536 races, blocks 26–27 and 600–603: new pruner | 687.4 ± 2.0 | 689.9 ± 0.5 | 73.32 ± 0.21 | 70.4% | 122 | 0 |
+| old pruner, kept to 97% (the record player) | 691.7 ± 1.6 | **690.7 ± 0.5** | 73.79 ± 0.17 | 70.3% | 105 | 0 |
+| Lead, paired | −4.3 ± 2.4 | **−0.8 ± 0.7** | −0.47 ± 0.25 | | | |
+
+- **At 0.65 ms it passes,** at 3.3 standard errors where the rule asked for more than 2.5. **At 1.02 ms it fails,** and a gain above about 0.5 is unlikely. On blocks 600–603 alone, never used to choose it, it's 1.4 ± 0.9 behind.
+- **What it saves offline doesn't show in races there.** It lost 63 ± 2% less value than the old pruner at the record's setting. But by then little is left to lose: going from 80% to 97% had already got back most of what the old pruner threw away.
+- **It doesn't stop races ending early,** at either time.
+- **It brings the record's play nearer to the old time.** On blocks 24–25, 512 races, the new pruner at 0.65 ms leads the [record player before this one](#the-larger-dial-with-search-confirmed-at-10000-pieces), also 0.65 ms today, by 8.5 ± 1.2 with luck out, 8.3 ± 3.5 as played. On blocks 26–27 it's 2.4 ± 1.1 behind today's record player, which takes 1.6 times as long. I worked these two out after seeing the results, from stored races, and the network was picked partly on blocks 24–25, so they need a fresh test.
+
+Every race: [0.65 ms](results/grown-dial/new-pruner-80.csv), [1.02 ms](results/grown-dial/new-pruner-97.csv) with the record player's on blocks 600–603, and the stored ones in [search.csv](results/grown-dial/search.csv) and [check.csv](results/grown-dial/check.csv). The [pruner](models/pruner/larger-high-dial-3-by-losses-1.net) is Turbo9's.
 
 ## The regrown dial with wider search, confirmed at 10,000 pieces
 

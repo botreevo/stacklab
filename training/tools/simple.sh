@@ -14,7 +14,7 @@ exec 9> "$out/lock"; flock -n 9 || { echo "already running in $out"; exit 1; }
 cores=${CORES:-$(nproc)} py=${PYTHON:-python3}; "$py" -c 'import numpy, torch' || { echo "PYTHON must have numpy and torch"; exit 1; }
 # The settings. Only a test of the script itself should change them.
 updates=${UPDATES:-105600} part=${PART:-4800} chunks=${CHUNKS:-260} steps=${STEPS:-3000} evals=${EVALS:-1380}
-export LABEL=${LABEL:-300} PRUNER_STEPS=${PRUNER_STEPS:-19250} RECORD=${RECORD:-1200}
+export LABEL=${LABEL:-300} PRUNER_STEPS=${PRUNER_STEPS:-19250} RECORD=${RECORD:-300}
 
 swift=; if grep -q avx512f /proc/cpuinfo; then swift="-DFAST=1 -DSWIFT=1 -mprefer-vector-width=512"; else echo "no AVX-512: this will take several times as long"; fi
 rows="-DTETRIS_ONLY=1 -DCOLF=0 -DRESIDUAL=0" # paid for Tetrises only; reads the board by rows only

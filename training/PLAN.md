@@ -3175,6 +3175,8 @@ Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life 
 
 Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not beaten, as above, and seeds 53 and 54 for the best two that remain.
 
+**10:40 UTC, seed 51 finished.** The two combinations made 18.5M (14.0–24.3M) at 144 µs and 32.0M (22.6–45.2M) at 816 µs. By the rule above, seed 52 goes to the eight settings not beaten on seed 51 by one at least as quick: `3@-10`, `3@-14.6`, `6@-14.6`, `3@-15`, and `3@-14.6` with two ahead at -10, -12 and -14, and `3@-16+2x3@-12*1.85`. That drops `3@-15+2x3@-12`, `3@-16*1.85` and two ahead at -13. The list queued at 09:30 had been drawn up before these results and was replaced before any two-ahead setting ran on seed 52.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

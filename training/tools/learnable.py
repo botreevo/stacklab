@@ -4,7 +4,8 @@ Worth: the playouts' points gained by the network's choices over the starting ne
 100% is a perfect learner: it knows every landing's true mean, but not the playouts' noise. That can't be measured directly, so a model gives it:
 true gap = line in the search's gap + a landing's own error, spread as a scaled Student t. Line and spread come from products of the two halves, so noise isn't in
 them. Choosing by one half, shrunk to the line, and valuing by the other half can be measured. The model only says how many times more a perfect learner gets.
-RATE is positions with a rival a race (142.8 = 42% of 340). HOLES=n keeps only boards with n holes or more, and still counts by the race."""
+RATE is positions with a rival a race (142.8 = 42% of 340). HOLES=n keeps only boards with n holes or more, and still counts by the race.
+ERRORS=1 also prints the error left in the search's gaps."""
 import csv, os, sys, numpy as np
 RATE = float(os.environ.get('RATE', 142.8)) / 1200; rng = np.random.default_rng(1)
 def load(f):
@@ -27,6 +28,9 @@ def model(G):
     return dict(slope=slope, c=c, line=line, gap=gap, noise=noise, shared=min(max(shared, 0), 1), s=s, m=m, bins=V, w=gap / np.maximum(gap + noise, 1e-9))
 def gain(x, m, y): # choose by x (choice at 0), value by y
     x = np.where(m, x, -np.inf); q = x.argmax(1); return np.where(x.max(1) > 0, y[np.arange(len(y)), q], 0)
+def left(T): # a position's sum of what the search's gaps to landing 0 miss of the playouts', after their best line, one half times the other, so without noise; and its rivals
+    g, a, b = [(t - t[:, :1])[:, 1:] for t in (T[..., 0], T[..., 1], T[..., 2])]; m = ~np.isnan(g); slope, c = np.polyfit(g[m], ((a + b) / 2)[m], 1)
+    return np.where(m, (a - slope * g - c) * (b - slope * g - c), 0).sum(1), m.sum(1)
 def simulate(M, df, reps=40): # the model's perfect gain and its gain by choosing with one half's noise
     m = M['m']; k = np.sqrt((df - 2) / df); h = M['shared']; perfect = []; noisy = []
     for _ in range(reps):
@@ -74,3 +78,10 @@ if __name__ == '__main__':
         for e in sorted({e for _, e in V}):
             for k in kinds:
                 if k != 'same' and (k, e) in V and ('same', e) in V: show(f"{k} less same, {e} eighths", m[k, e] - m['same', e], B[k, e] - B['same', e])
+    if os.environ.get('ERRORS'): # error variance left in the search's gaps, points squared; each less the first network named
+        E = [left(t) for t in T]; k = W @ np.bincount(at, E[0][1], n); S = [(e.sum() / m.sum(), W @ np.bincount(at, e, n) / k) for e, m in E]
+        for x, (v, b) in zip(names, S): print(f"{x:22} error left {v:.0f} +/- {b.std():.0f}")
+        K = {}
+        for x, z in list(zip(names, S))[1:]: K.setdefault(x.rsplit('-', 1)[0], []).append(z)
+        K = {x: (np.mean([a for a, _ in z]), np.mean([b for _, b in z], 0)) for x, z in K.items()}; first = next(iter(K))
+        for x in list(K)[1:]: d = K[x][0] - K[first][0]; print(f"{x} less {first}: error left {d:+.1f} +/- {(K[x][1] - K[first][1]).std():.1f}, {100 * d / K[first][0]:+.1f}%")

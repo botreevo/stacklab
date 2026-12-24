@@ -1,0 +1,25 @@
+player,dealer,level,games,pieces a game,pieces a game after the chance fell under 1 in 10 million for good,share of games where that was 10 or more pieces %,tens,tens that had been under 1 in 10 million,tens that had been under 3 in a million
+middling mix,chance,10,300,41.9,15.2,88,0,0,0
+middling mix,chance,15,300,70.4,13.3,72,5,0,1
+middling mix,chance,6,300,35.2,15.3,88,0,0,0
+middling mix,worth,10,300,61.7,15.4,71,0,0,0
+"strong, plays for score",chance,10,300,79.6,9.8,41,37,1,2
+"strong, plays for score",chance,15,300,93.8,5.4,16,101,2,3
+"strong, plays for score",chance,6,300,63.7,11.0,54,3,1,1
+"strong, plays for score",worth,10,300,92.0,8.1,24,4,0,0
+"strong, shaky",chance,10,300,68.4,5.2,17,86,3,52
+"strong, shaky",chance,15,300,86.7,2.4,7,193,0,14
+"strong, shaky",chance,6,300,36.8,6.6,18,0,0,0
+"strong, shaky",worth,10,300,66.8,6.1,15,4,0,1
+"strong, wobbles",chance,10,300,86.6,2.3,5,175,1,23
+"strong, wobbles",chance,15,300,95.9,0.5,1,271,1,2
+"strong, wobbles",chance,6,300,52.2,5.9,13,10,0,0
+"strong, wobbles",worth,10,300,93.6,4.0,4,29,4,4
+strong,chance,10,300,98.7,0.5,1,269,1,2
+strong,chance,15,300,100.0,0.0,0,300,0,0
+strong,chance,6,300,86.4,4.0,8,62,2,3
+strong,worth,10,300,99.8,3.2,0,45,1,1
+weak mix,chance,10,300,35.2,19.1,97,0,0,0
+weak mix,chance,15,300,46.3,17.2,90,0,0,0
+weak mix,chance,6,300,32.6,18.2,97,0,0,0
+weak mix,worth,10,300,41.8,18.4,90,0,0,0

@@ -334,3 +334,7 @@ $(BUILD)/luck: src/luck.c FORCE | $(BUILD)
 .PHONY: winroom
 winroom: $(BUILD)/goal
 	$(CC) $(GOAL) -DTETRIS_ONLY=1 src/winroom.c $(BUILD)/searcher-*.o -lm -o $(BUILD)/winroom
+# Teaching the correction for playing to win by playouts: also needs them. CFLAGS="-DFAST=1" as for the rest.
+.PHONY: winfit
+winfit: $(BUILD)/goal
+	$(CC) $(GOAL) -DTETRIS_ONLY=1 src/winfit.c $(BUILD)/searcher-*.o -lm -o $(BUILD)/winfit

@@ -2,7 +2,8 @@
    equal too it's a draw. The aim underneath is a need: to make at least so many Tetrises more. Built with TETRIS_ONLY=1, so
    a score is 1200 a Tetris.
 
-   goal train POINTS RECORDS SEED UPDATES       fit a network to the chance of reaching a need, by self-play
+   goal train POINTS RECORDS SEED UPDATES       fit a network to the chance of reaching a need, by self-play. FROM=NET carries on from one.
+                                                LINED=1 also shows it the lines left
    goal reach POINTS RECORDS NET FIRST N NEED... games from empty, NET against playing for Tetrises on the same pieces
    goal match POINTS RECORDS NET TOTAL STARTS FIRST N     two players, NET against playing for Tetrises, from uneven starts
                                                 RIVAL or SEARCH_RIVAL is the rival's network, the second with the search of searcher.c.
@@ -40,9 +41,12 @@
 #include <stddef.h>
 _Static_assert(TETRIS_ONLY==1&&SPATIAL&&DELTA==2&&CAP==340&&WIDTH==16,"build with make goal");
 typedef struct {uint32_t game;uint16_t rows[20];uint8_t lines,damaged,topped,slips;int32_t points;uint32_t piece;} Record;
-enum {K=11,Streams=64,N=1000};
-typedef struct {float cond[K][D];} Told; // the need's share of the hidden layer
-static struct {Told net,target,m,v;} told;
+enum {Gap=11,K=Gap+18,Streams=64,N=1000}; // K: what C is told, the need's distance and then the lines left
+typedef struct {float cond[K][D];} Told; // their share of the hidden layer
+static struct {Told net,target,m,v;} told;static int lined; // lined: C is shown the lines left. LINED=1 in training starts them at zero
+static void readRest(FILE *f,Told *t){ // the end of a network's file. The first ones weren't shown the lines
+ memset(t,0,sizeof *t);size_t n=fread(t,sizeof(float)*D,K,f);assert((n==K||n==Gap)&&fgetc(f)==EOF);if(n==K)lined=1;
+}
 static Net second;static Told secondTold;static Table secondTable;static int pair; // pair: C is the average of two networks
 static Net points,rivalNet;static Table rivalTable;static int rivals; // rivals: the rival has a points network of its own, RIVAL in the environment
 static Table pointsTable;static float spread[CAP+1];
@@ -54,7 +58,8 @@ static Board boardOf(const uint16_t *rows){Board b={0};memcpy(b.rows,rows,sizeof
    cells matters: without them clearing a line would seem to cost time and stacking would seem free. */
 static int piecesLeft(const Board *b,int lines){int cells=10*lines+60;for(int i=0;i<20;i++)cells-=__builtin_popcount(b->rows[i]);int n=cells/4;return n<1?1:n>CAP?CAP:n;}
 static float forecast(Board *b,int lines){b->horizon=piecesLeft(b,lines);Cache c;cacheAt=1;float v=cached(b,&points,&c);cacheAt=0;return 1000*v;}
-static void tell(float gap,float *k){gap=gap<-4?-4:gap>4?4:gap;for(int i=0;i<K-1;i++){float d=(gap+4.5f-i)/1.f;k[i]=expf(-d*d);}k[K-1]=0;}
+static void tell(float gap,float *k){gap=gap<-4?-4:gap>4?4:gap;for(int i=0;i<Gap-1;i++){float d=(gap+4.5f-i)/1.f;k[i]=expf(-d*d);}k[Gap-1]=0;}
+static void tellLines(int l,float *k){for(int j=0;j<14;j++){float d=j-13*log1pf(l)/log1pf(130);k[j]=expf(-.5f*d*d);}for(int j=0;j<4;j++)k[14+j]=l%4==j;} // as LINESLEFT in net.h
 static float odds(float gap){float x=-1.7f*gap;return x<-12?-12:x>12?12:x;}
 static float sigmoid(float x){return 1/(1+expf(-x));}
 // The chance that board b, with these lines to go, still scores `need`. expect is the points network's forecast.
@@ -74,12 +79,14 @@ static void hiddenSums(const Board *b,const Net *net,const float *clock,float *x
 }
 enum {Most=36,Made=4,Unit=1200}; // Made: how many Tetrises a search may make before its last board
 /* When playing, the need's share of the hidden layer comes from a table by the gap, 128 steps to one S. */
-enum {Fine=128};static float share1[8*Fine+1][D],share2[8*Fine+1][D];static int shared;
-static void tellAll(void){float k[K];for(int i=0;i<=8*Fine;i++){tell(i/(float)Fine-4,k);mul(K,D,1,k,(const float*)told.target.cond,share1[i]);mul(K,D,1,k,(const float*)secondTold.cond,share2[i]);}shared=1;}
+enum {Fine=128};static float share1[8*Fine+1][D],share2[8*Fine+1][D],line1[131][D],line2[131][D];static int shared;
+static void tellAll(void){float k[K];memset(share1,0,sizeof share1);memset(share2,0,sizeof share2);for(int i=0;i<=8*Fine;i++){tell(i/(float)Fine-4,k);mul(Gap,D,1,k,(const float*)told.target.cond,share1[i]);mul(Gap,D,1,k,(const float*)secondTold.cond,share2[i]);}
+ memset(line1,0,sizeof line1);memset(line2,0,sizeof line2);for(int l=0;lined&&l<=130;l++){tellLines(l,k);mul(K-Gap,D,1,k,told.target.cond[Gap],line1[l]);mul(K-Gap,D,1,k,secondTold.cond[Gap],line2[l]);}
+shared=1;}
 /* The average of w[n] times the chance of n or more Tetrises to come. */
 static float correction(const float *sum,const float *sum2,float gap){
  float x[D],k[K];Cache c;int at=0;if(shared)at=(int)lrintf(((gap<-4?-4:gap>4?4:gap)+4)*Fine);
- if(shared)for(int j=0;j<D;j++)x[j]=sum[j]+share1[at][j];else{memcpy(x,sum,sizeof x);tell(gap,k);mul(K,D,1,k,(const float*)told.target.cond,x);}
+ if(shared)for(int j=0;j<D;j++)x[j]=sum[j]+share1[at][j];else{memcpy(x,sum,sizeof x);tell(gap,k);mul(Gap,D,1,k,(const float*)told.target.cond,x);}
  finish(&s.target,x,&c);float extra=logit(&s.target,&c);
  if(pair){for(int j=0;j<D;j++)x[j]=sum2[j]+share2[at][j];finish(&second,x,&c);extra=(extra+logit(&second,&c))/2;}
  return trust*extra;
@@ -94,6 +101,10 @@ static float reachAll(Board *b,int lines,const float *w,float expect){
  }
  if(!m)return total;
  hiddenSums(b,&s.target,basis[b->horizon],sum);if(pair){cacheAt=3;hiddenSums(b,&second,basis[b->horizon],sum2);cacheAt=0;}
+ if(lined){
+  if(!shared){float k[K-Gap];tellLines(lines,k);mul(K-Gap,D,1,k,told.target.cond[Gap],sum);}
+  else for(int j=0;j<D;j++){sum[j]+=line1[lines][j];sum2[j]+=line2[lines][j];}
+ }
  // When playing, C is worked out for every second need where needs lie close together, and drawn straight between them.
  int stride=shared&&Unit<spread[b->horizon]*apart?2:1;
  for(int i=0;i<m;i+=stride)extra[i]=correction(sum,sum2,gaps[i]);
@@ -150,7 +161,7 @@ static void collect(void){
  static float V[N];static int last[N];
  for(int i=0;i<N;i++){
   int j=cursor;cursor=(cursor+1)%Streams;Game g=live[j],next=g;Example *e=buf+i;int lines=g.end-g.b.linesCleared;float p=forecast(&g.b,lines),gap=(g.need*Unit-Unit/2-p)/spread[g.b.horizon];
-  e->b=g.b;e->odds=odds(gap);tell(gap,e->known);V[i]=reach(&g.b,lines,g.need,p);e->y=0;int drawn=nextPiece(rng+j);
+  e->b=g.b;e->odds=odds(gap);tell(gap,e->known);if(lined)tellLines(lines,e->known+Gap);else memset(e->known+Gap,0,(K-Gap)*sizeof(float));V[i]=reach(&g.b,lines,g.need,p);e->y=0;int drawn=nextPiece(rng+j);
   for(int q=0;q<7;q++){float r;Game a=step1(&g,q,&r);e->y+=r/7;if(q==drawn)next=a;}
   last[i]=over(&next);live[j]=next;if(last[i]){ended++;met+=next.need<=0;begin(j);}
  }
@@ -178,9 +189,11 @@ static double now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);retu
 static Net meanNet;static Told meanTold;
 static void average(long u,long updates){float a=1.f/(u<updates/10+1?u:updates/10+1);float *x=(float*)&meanNet,*y=(float*)&s.target;
  for(int i=0;i<(int)(sizeof(Net)/4);i++)x[i]+=a*(y[i]-x[i]);x=(float*)&meanTold;y=(float*)&told.target;for(int i=0;i<K*D;i++)x[i]+=a*(y[i]-x[i]);}
-static void save(const char *path){char tmp[200];sprintf(tmp,"%s.tmp",path);FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&meanNet,sizeof(Net),1,f)==1&&fwrite(&meanTold,sizeof(Told),1,f)==1&&!fclose(f)&&!rename(tmp,path));}
+static void save(const char *path){char tmp[200];sprintf(tmp,"%s.tmp",path);FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&meanNet,sizeof(Net),1,f)==1&&fwrite(&meanTold,sizeof(float)*D,lined?K:Gap,f)==(size_t)(lined?K:Gap)&&!fclose(f)&&!rename(tmp,path));}
 static void train(unsigned seed,long updates){
  dice.state=seed*2654435761u;s.net=points;memset(s.net.win,0,sizeof s.net.win);s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
+ if(getenv("FROM")){FILE *f=fopen(getenv("FROM"),"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1);readRest(f,&told.net);fclose(f);s.target=s.net;told.target=told.net;build(&s.net,&online);build(&s.target,&slow);} // carry on from a trained correction
+ if(getenv("LINED"))lined=1;
  for(int i=0;i<Streams;i++)begin(i);
  char name[80];sprintf(name,"goal-%u.csv",seed);FILE *log=fopen(name,"w");assert(log);fprintf(log,"update,seconds,games,met,expected_at_start,error,changed_pct\n");double start=now();
  for(long u=1;u<=updates;u++){
@@ -410,8 +423,8 @@ int main(int argc,char **argv){
   return 0;
  }
  assert(argc>=8);trained=!strcmp(argv[4],"-")?-1:strcmp(argv[4],"0")!=0;
- if(trained>0){FILE *f=fopen(argv[4],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fread(&told.target,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
- if(trained>0&&getenv("SECOND")){FILE *f=fopen(getenv("SECOND"),"rb");assert(f&&fread(&second,sizeof(Net),1,f)==1&&fread(&secondTold,sizeof(Told),1,f)==1&&fgetc(f)==EOF);fclose(f);pair=1;build(&second,&secondTable);cacheAt=3;tabulate(&second,&secondTable);cacheAt=0;}
+ if(trained>0){FILE *f=fopen(argv[4],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1);readRest(f,&told.target);fclose(f);build(&s.target,&slow);}
+ if(trained>0&&getenv("SECOND")){FILE *f=fopen(getenv("SECOND"),"rb");assert(f&&fread(&second,sizeof(Net),1,f)==1);readRest(f,&secondTold);fclose(f);pair=1;build(&second,&secondTable);cacheAt=3;tabulate(&second,&secondTable);cacheAt=0;}
  if(trained>0)tellAll();
  if(getenv("RIVAL")){FILE *f=fopen(getenv("RIVAL"),"rb");assert(f&&fread(&rivalNet,sizeof rivalNet,1,f)==1&&fgetc(f)==EOF);fclose(f);rivals=1;build(&rivalNet,&rivalTable);cacheAt=4;tabulate(&rivalNet,&rivalTable);cacheAt=0;}
  if(getenv("SEARCH_RIVAL")){(getenv("RIVAL_NES")?nesOpen:rivalOpen)(getenv("SEARCH_RIVAL"));rivals=searching=1;}

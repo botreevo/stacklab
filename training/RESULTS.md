@@ -860,6 +860,60 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 | 8 | 261.1 ± 3.4 | 224.6 ± 2.7 | 204.7 ± 2.4 | 59% |
 | 9 | 719.9 ± 18.0 | 531.6 ± 12.6 | 448.3 ± 11.0 | 81% |
 
+### Perfect tens against luck
+
+**Luck can make perfect tens common for a player who already plays for them, and next to nothing for a weak one.** Luck that leans on the chance of a ten takes the perfect-ten player from 0.6% of games to 90%, with a deal that still looks ordinary. The two weak mixes made none at any level that still looks like a normal deal, and at most 4% however hard luck pulled. Barred from every landing that provably rules out ten, the better one gets to 14% at level 15 and 45% at its best. They lose the game with ordinary-looking landings after 12 to 17 pieces and play on for about 20 more without knowing it.
+
+100 pieces, ten Tetrises, nothing trained. A game stops at the first clear of one to three lines, on topping out or after 100 pieces. **Two dealers:** *ten-chance*, odds by the chance of a ten after each piece ([its levels](app-luck/README.md#luck-for-a-perfect-ten)), and *worth*, the points luck of [app-luck](app-luck/README.md) at its levels. Share of games with a perfect ten:
+
+**Ten-chance luck**
+
+| Player | 0 | 3 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 15 | 20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| strong | 0.6% | 4.1% | 15% | 25% | 38% | 59% | 74% | 90% | 97% | 99% | 100% |
+| strong, wobbles | 0 | 0 | 0.8% | 2.9% | 9.5% | 21% | 38% | 63% | 81% | 91% | 95% |
+| strong, shaky |  | 0 | 0 | 0.1% | 0.9% | 5.0% | 11% | 28% | 48% | 62% | 71% |
+| strong, plays for score | 0.1% | 0 | 0.8% | 2.0% | 3.3% | 5.4% | 7.1% | 10% | 17% | 27% | 39% |
+| middling mix, warned |  | 0 | 0 | 0.3% | 0 | 0 | 0.3% | 1.3% | 1.7% | 14% | 26% |
+| middling mix |  | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% | 0 | 0.7% | 2.7% |
+| weak mix, warned |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.3% | 5.7% |
+| weak mix |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Worth luck**
+
+| Player | +4 | +6 | +8 | +10 | +12 | +15 | +20 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| strong | 9.7% | 8.7% | 11% | 13% | 17% | 22% | 30% |
+| strong, wobbles | 1.7% | 4.7% | 6.7% | 11% | 16% | 16% | 20% |
+| strong, shaky | 0 | 0.3% | 0.7% | 3.1% | 6.0% | 6.3% | 12% |
+| strong, plays for score | 0 | 1.0% | 0 | 1.0% | 3.3% | 3.3% | 4.7% |
+| middling mix, warned | 0 | 0 | 0.3% | 0.3% | 1.0% | 0 | 0.7% |
+| middling mix | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| weak mix, warned | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% |
+| weak mix | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+- **The players.** *Strong* is the [perfect-ten player](#playing-for-a-perfect-ten), thinking no piece ahead. *Wobbles* and *shaky* are the same with random noise of .2 and .4 on the logarithm of each landing's chance. *Plays for score* is `nes-value`. The *mixes* are the goals network plus 45 or 92 times its early copy's opinion; when they go for five they make 3.0 and 1.0 Tetrises. All but the first three were told never to clear one to three lines if they could help it. *Warned* means never making a landing that provably rules out ten.
+- **Without that rule the mixes fail at once:** in 96 to 100% of games at levels up to 10 they clear one to three lines after about 20 pieces.
+- **For the same departure from even odds, ten-chance luck does far more.** At about .075 nats a piece the strong player makes 99% (level 15) against 13% (worth, +10). Wobbling, at about .12: 63% (level 10) against 2% (+4). Playing for score, at about .085: 27% (level 15) against 1% (+10).
+- **Worth luck runs out.** It keeps the stack low and Tetrises coming, but doesn't care about ending on an empty board. From +4 to +20 the strong player goes only from 10% to 30%.
+- **Pulling as hard as possible isn't best for weak players.** With the best piece all but certain, the weak mix makes none even when warned, and 42% of its pieces repeat the one before.
+- **Does the deal look normal?** For the strong player up to level 10, yes: 14% repeats and a longest wait for an I of 15 or 16 pieces, as with even odds, and I is 14 to 18% of the pieces. For the shaky one at 15 it's 17% and 11, with 25% I pieces.
+- **Can a game be called lost early?** Not from a low chance alone, as luck brings many back: of 86 tens by the shaky player at level 10, 52 had been under 3 in a million, a hundredth of the start. Under 1 in 10 million it's nearly safe: 17 of 1,594 tens had been there. Stopping then would save the weak mix 37 to 56% of its pieces, the middling one 19 to 43%, the strong one under 6%.
+
+**Pieces for each perfect ten**, games that fail included:
+
+| Ten-chance level | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| strong | 110 | 130 | 160 | 230 | 340 | 550 | 990 | 1,710 | 2,820 | 4,150 |
+| strong, wobbles | 140 | 210 | 340 | 650 | 1,840 | about 14,000 | | | | |
+| strong, shaky | 240 | 500 | 990 | 4,630 | about 37,000 | | | | | |
+
+**One ladder does for all three: each level costs the strong player about 1.5 times the one before.** Only the place to start and to stop differs. The weaker the player, the sooner it gets steep.
+
+**Weak points.** 300 games a cell, 1,000 for the first four at most levels from 6 to 15 and at worth +10 and +20, 2,000 for the strong player with ten-chance luck, 8,000 at 0 for it and 4,000 for the wobbling one and the one playing for score: 0 of 300 can still be 1%. No people. Every ten-chance figure uses the strong player's own network to deal. The strong player with search wasn't run.
+
+[Every cell](results/tens/luck.csv), with errors, ways of losing, repeats and droughts. [Levels](results/tens/drop-in-levels.csv), [lost games](results/tens/lost.csv). [`src/tenluck.c`](src/tenluck.c).
+
 ### Pieces for a perfect ten, with restarts
 
 **With search a perfect ten costs about 93,000 pieces if hopeless and poor games are given up, against 151,000 when every game is played out.** That's for the [make-ten player](#playing-for-a-perfect-ten), no new training, even odds and a known last I. The [kinder ending](#playing-for-a-perfect-ten) makes tens 12.25 times as common: about 7,600 pieces against 12,400. Every piece played counts, also in games given up.
@@ -2222,6 +2276,28 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **Cost:** about 13 core-hours with its four starts. The first start's 19 was partly a slower machine.
 - **All eight short starts learned to make Tetrises,** and five had an edge well by the wider rule. Two finished players don't show how often the recipe fails later on.
 
+#### Rows only at a 40% Tetris rate: about a ninth of the Tetrises at equal time
+
+**In endless play, a network that reads the board by rows only is much worse: 435,000 Tetrises a life (392,000–484,000) at equal time a move, against 4.07M for the benchmark.** By the rule set before training, that's worse (under 2.7M). At 340 pieces the same change [costs little](RECIPE.md#rows-only-at-full-length).
+
+Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as [the second start's short finish](#one-stage-from-random-weights-held-at-a-40-tetris-rate), with 16 filters, 24 for rows, none for columns and 64 hidden: 37,034 weights against 115,670. Both search the 3 best landings one ahead on risky boards. 95% intervals.
+
+| | Search above log risk | Time a move | Replay seed 47 | Seed 48 | Together | Benchmark makes |
+|---|---:|---:|---:|---:|---:|---:|
+| Benchmark | -10 | 1 | 3.51M | 4.96M | **4.07M (3.39–4.88M)** | |
+| Rows only, same search | -10 | 0.42 | 276,000 | 255,000 | **266,000 (244,000–290,000)** | 15 times as many (12–19) |
+| Rows only, equal time | -11.5 | 0.96 | 434,000 | 437,000 | **435,000 (392,000–484,000)** | 9 times as many (8–12) |
+
+- **It isn't the Tetris rate.** That's 39.6% without search, 39.7% with it above -10 (1M pieces each), and 40.4% above -11.5 (60M). It scores 49.3, 49.4 and 50.0% of max. It just dies far more often.
+- **Direct play allows for it, no more:** 9 deaths in 60M pieces above -11.5, or 269,000 Tetrises a life (142,000–589,000). The replays predict 5.6 deaths. Nine or more would happen about one time in nine.
+- **The columns and the size changed together, so this test can't say which did it.** A hint that it isn't size alone: [13,342 weights with columns](#tetrises-per-life-against-size) make 508,000 and 579,000 with the same search at about a 38% rate. That's twice this network on a third of its weights, but at a slightly lower rate and from longer training through rising prices.
+- **It had to be taught the well.** None of the first four starts (seeds 81–84) settled on an edge column, though all made about 50% Tetrises. Seeds 85–88 were paid in full only for Tetrises at an edge. Three of them never learned to make Tetrises, and seed 87 went on: one of eight counted. It finished with 96.5% in column 10. The benchmark's starts needed no such pay, and three of its four counted.
+- **One finished network each,** so training luck isn't measured. It would have to be worth a factor of 6 to change the verdict.
+- **Cost:** about 3 core-hours to train, with all eight starts, against about 8 for the benchmark.
+- **The equal-time replays changed tool before they gave a figure.** The usual one starts where the search does, and there this network's replays hardly ever end. [`tools/searchedlives.py`](tools/searchedlives.py) searches in the ordinary play too and starts at -10.
+
+Network `models/tetris-s16-24-0-64-steady40-87-short.bin`, played at 92,785,131 points a life (77,321 Tetrises), from its [rate table](results/endless-rows-only/rates.csv). [Lives](results/endless-rows-only/lives.csv), [play](results/endless-rows-only/play.csv), [times](results/endless-rows-only/timing.csv), [starts](results/endless-rows-only/starts.csv), [log](results/endless-rows-only/log-87.csv). Rules in [PLAN.md](PLAN.md).
+
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 
 **The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts, nor looking further ahead.** No player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. All were stopped by rules fixed beforehand, before any race.
@@ -3193,6 +3269,28 @@ before      search      playouts       before      search      playouts        b
 **A correction.** The plan put a perfect learner at 0.44 over the best player. That was over Tetris-only 1: the search values stored with the held-out positions are its own, and I took them for the best player's. Over the best player it's 0.31. The plan's rules didn't use the number.
 
 [Every held-out landing, with all 17 networks' values](results/playouts/learnable.csv.gz) · [everything printed](results/playouts/learnable.txt) · made by [`learn.sh`](tools/learn.sh), read by [`learnable.py`](tools/learnable.py) and [`learn_groups.py`](tools/learn_groups.py)
+
+### Other ways of reading the board learn no more from the playouts
+
+**A network given hand-made numbers about holes, or every cell of the board as it is, learns no more from the same 781,118 labels than one without them.** All four fits are level with the control or slightly behind it. No races were played, and by the [plan](PLAN.md#is-it-what-the-network-can-see-fixed-24-december-0135-utc-before-any-of-its-fits-but-tests-of-up-to-200-steps) nothing here is worth pricing.
+
+The test [above](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) left this open: both of its sizes read the board through 4×3 windows. Each reading here was added to the same start so that it played the same at first, then taught in the same way. Tetrises a race over the start, on 15,367 held-out positions, two seeds averaged:
+
+| Added | Gain over the start | Less the control | Boards with two or more holes, less the control |
+|---|---:|---:|---:|
+| nothing (control) | 0.060 ± 0.012 | | |
+| 88 numbers about holes | 0.055 ± 0.012 | −0.004 ± 0.006 | +0.003 ± 0.003 |
+| the same, new weights learning ten times faster | 0.059 ± 0.012 | 0.000 ± 0.006 | +0.003 ± 0.004 |
+| all 200 cells | 0.052 ± 0.012 | −0.008 ± 0.005 | 0.000 ± 0.003 |
+| the same, ten times faster | 0.051 ± 0.012 | −0.009 ± 0.005 | −0.002 ± 0.003 |
+| *a perfect learner* | *0.361 ± 0.042* | | |
+
+- **The new weights did learn.** Those that began at 0 all moved, and with the faster rate the added weights grew by about 1.7 to 1.9 times. What they learned didn't lead to better choices.
+- **How much could be hidden:** a lead of 0.03, the least worth pricing, is about 5 standard errors or more above all four.
+- **What it doesn't show:** the readings were added to a trained network. One trained with them from the beginning might use them better. The third reading, larger patterns, was dropped unrun, as planned if neither of these helped.
+- **So far,** more weights and other readings add nothing, and twice the labels adds 0.014. What's left untried here is labels only on boards with holes. More labels of every kind have barely helped there: from an eighth of them to all, the gain on those boards went from 0.005 to 0.008 ± 0.006, of a possible 0.101.
+
+[Every held-out landing, with each network's value](results/playouts/sees.csv.gz) · [everything printed](results/playouts/sees.txt) · made by [`sees.sh`](tools/sees.sh), read by [`learnable.py`](tools/learnable.py)
 
 ### Teaching the choice, not the gap: no better
 
@@ -5283,7 +5381,7 @@ Race luck is about ± 0.02 on each difference, with the luck of the pieces taken
 - **Why the search teaches better isn't settled.** My guess is noise: the playouts' gaps are left 53 points off on average after the fit, the search's 20. Part of it may be that the playouts say what a landing is worth to a much better player.
 - **Less error on held-out positions didn't mean more Tetrises, again.** There the playouts' fits are ahead of the control, by 0.9 ± 0.3 points (6.1% against 5.3%), and they lose the race.
 - **The playouts' fits top out more,** 28% of races against 22%. The search's are nearer the start, 25%.
-- **Against the large network at this speed** the start leads by only 0.05 ± 0.02, where it led Tetris-only 1 [by 0.20](#the-same-comparison-on-fresh-races). The best player's network is better at this speed too. The newly taught ones lead it by 0.26 ± 0.02. **That holds for the ordinary build only.** On the faster 16-bit build, which speeds the large network up more, Turbo1 has seed 2 ahead by about 0.13 at 22 µs and behind by 0.11 at 40 µs, each ± 0.03. They cross at about 26 µs.
+- **Against the large network, the lead depends on the clock and the build.** With the best player's network at price 1 the newly taught ones lead it by 0.26 ± 0.02; the start leads by 0.05 ± 0.02, where it led Tetris-only 1 [by 0.20](#the-same-comparison-on-fresh-races). Turbo1 raced seed 2 against it separately and got 0.28 at the same prices. At exactly equal time on the ordinary build the lead is about 0.2, since the small one may take a few percent longer. They're level once the large network has the time it takes at price .3. That's about 40 µs on Turbo1's machine and 50 on this one, where every time is longer by very roughly a quarter and noisier. On the faster 16-bit build, which speeds the large network up more, they cross at about 26 µs on Turbo1's machine: seed 2 is ahead by about 0.13 at 22 µs and behind by 0.11 at 40.
 - **Time.** At the start's price the taught ones look more often, so their prices were set to make its number of evaluations and looks, on block 60 before the race. In the races moves took much the same time, 35 to 38 µs. That's with the ordinary build. A [newer one](tools/speed_curve.sh) is about twice as fast, and both sizes then search further in the same 40 µs, so where the small network leads has to be measured again with it.
 - **What this doesn't settle.** These are development races, on which the start was once picked, so a claim to the best small player needs fresh ones. Only one speed was raced. The pruner and the table are still the start's.
 
@@ -5974,7 +6072,9 @@ The typical game's place among 3,500 ordinary ones by the luck of its pieces, on
 - **Which judge.** On 600 games each, dist5's luck follows a strong player's score better than Zen's, .86 against .69. For the one slipping 5% it's the other way round, .43 against .50. Zen is a tenth of the size and dist5 is to be replaced, so it's Zen.
 - **It needn't know that the game ends.** On the same pieces, telling Zen the pieces left changed the average by 165 ± 75 points at -2 and 149 ± 58 at +2, in both cases towards weaker luck.
 
-[Every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
+**The app now uses `nes-value` with a [curve](#a-race-score-that-never-goes-below-zero) as the judge, and the pulls stay.** On 500 fresh games a level the five players average -1.88, -1.12, +.97 and +1.96 at -2, -1, +1 and +2. By my own test it failed: dist5 got -1.55 and +2.47 at -1 and +2, over .4 off. `nes-value`, alone and slipping on 2%, passed at every level. [Every level](results/luck/app-levels-nes.csv).
+
+With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
 
 #### Luck in place of a score handicap in rooms
 
@@ -5993,6 +6093,19 @@ Five kinds of player at seven pairs of speeds, 1,000 fresh games a player and le
 - **A level is about one standard deviation up to 2, and less beyond.** A typical strong game: +1.90 at +2, +2.47 at +3, +3.19 at +5. For one slipping on 5%: 2.21, 2.86, 3.33. Below -2 it stays between -2 and -2.6, because the game ends sooner: at -5 the strong player averages 1,800 points, where it's 27,100 with no luck.
 
 [Every pairing](results/rooms/setting-zen38.csv), [far levels](results/rooms/far-levels-zen38.csv). [`src/roomluck.c`](src/roomluck.c), [`tools/roomluck.py`](tools/roomluck.py). How everyone in a room shares one set of draws is in [app-luck](app-luck/README.md#in-rooms-everyone-on-one-set-of-draws).
+
+**With `nes-value` as the judge and whole levels, a stop at ±4 is better than at ±3 once a few matches have been played with the setting, and as good before.** Each side gets 4 x ln(the ratio of paces), rounded to a whole level.
+
+| 100 pairings | No luck | Stop at ±3 | ±4 | ±3, after 3 more matches | ±4, after 3 more |
+|---|---:|---:|---:|---:|---:|
+| Mean distance from even, points | 30.1 | 7.2 | 7.2 | 6.2 | **3.7** |
+| Weaker player wins 40 to 60% | 22 | 74 | 72 | 81 | **93** |
+| Weaker player wins over 60% | 5 | 7 | 23 | 0 | 0 |
+| Weaker player wins under 40% | 73 | 19 | 5 | 19 | 7 |
+
+**Or ±3 for the first suggestion and ±4 for later ones:** only 7 pairings start with the weaker player over 60%, not 23, and after three more matches the mean distance is 4.7, with 91 pairings within 40 to 60%, 6 over and 3 under.
+
+±3 is too little when players are very far apart, and more matches can't mend that. ±4 gives some weaker players too much at first, which the next matches correct. 3 to 5 in place of the 4 did no better by more than a point, so it stays, by the rule fixed for that. The players are `nes-value`, alone and slipping on 2, 5 and 10% of moves, and dist5, 1,000 fresh games a player and level. [Every pairing](results/rooms/setting-nes.csv).
 
 #### A race score that never goes below zero
 
@@ -7023,7 +7136,7 @@ The proposed distillation loop remains untested. Keep A–D independent, teach f
 
 What may matter to later research:
 
-- **The end in lines, not pieces, costs little if the network is told a likely number of pieces left, not the least possible.** Told the least, it was no better than dist5 and topped out in 22% of games. Counting 84 cells left over at the end was best of four. A network that takes lines left hasn't been tried.
+- **The end in lines, not pieces, costs little if the network is told a likely number of pieces left, not the least possible.** Told the least, it was no better than dist5 and topped out in 22% of games. Counting 84 cells left over at the end was best of four. A network shown the lines left too [scores 298 ± 33 points a game more](#a-network-that-knows-the-lines-left-298-points-a-game).
 - **The record Tetris-only network makes level NES points** (+768 ± 80) but tops out in 34.1% of games. That was told 60 cells left over. Told 84, 23.8% on other games, for much the same points.
 - **The pruner does the same for a game that ends in lines:** 61 boards a move with it gain 504 ± 136 points over dist5, and 489 without it 627 ± 134 (games 1–1,000).
 - **Two pieces ahead (best 4 landings, best 3 replies) adds 381 ± 64 points** on the 4,000 fresh games at 711 boards a move instead of 489, +1,178 ± 74 over dist5. Three ahead (best 3, one reply) adds 88 ± 61 more at 2,213 boards.
@@ -7033,3 +7146,31 @@ What may matter to later research:
 - **Its forecast is low early in a game (−1,203 at 101 to 130 lines left), since it plays better with search than it did in training.** A table of eight numbers by lines left brings every stage within 140 points on its own play. On dist5's boards it stays about 700 low in the last 40 lines.
 - **For 100 pieces ahead it is within 80 points on its own play, where Zen #38 is 1,541 low.** The part that isn't a constant is nearly all luck, for both.
 - **16-bit weights change nothing. 8-bit ones, a scale to each output, lose 313 ± 127 points** in the value network and nothing measurable in the pruner.
+
+### A network that knows the lines left: +298 points a game
+
+**In the app's 130-line game, a network shown the lines left scores 298 ± 33 points a game more than the one that is only told a guess of the pieces left, about 1%.** The same size, the same search, 8,000 fresh games with the same pieces. That passes the mark set beforehand, 150 points and more than two errors. About 184 ± 32 of it is from knowing the lines. The other 114 ± 32 is from training longer, which a piece-counting network gets too.
+
+| Mean of two networks, app's search | Points | Tetrises | Tetris rate | Tops out |
+|---|---:|---:|---:|---:|
+| `five-pair-1` and `-2`, which the app is getting | 30,335 | 23.79 | 73.0% | 8.2% |
+| The same, trained as much longer on counting pieces | 30,448 | 23.90 | 73.3% | 7.8% |
+| **The same, trained on the app's game and shown the lines left** | **30,633** | **24.06** | **73.5%** | **8.5%** |
+
+| Difference, paired by game | Points | Tetrises | Tetris rate | Tops out |
+|---|---:|---:|---:|---:|
+| **Lines left, less `five-pair`** | **+298 ± 33** | **+0.27 ± 0.03** | **+0.5 ± 0.1 points** | **+0.3 ± 0.3 points** |
+| Longer training alone, less `five-pair` | +114 ± 32 | +0.11 ± 0.03 | +0.2 ± 0.1 | −0.4 ± 0.3 |
+| Lines left, less longer training | +184 ± 32 | +0.16 ± 0.03 | +0.3 ± 0.1 | +0.6 ± 0.3 |
+| Lines left, less `five-pair`, both looking two ahead (`-1` only, 4,000 games) | +270 ± 63 | +0.23 ± 0.06 | +0.3 ± 0.1 | +0.2 ± 0.6 |
+
+± is one standard error, from the games. How much another training run would differ isn't in it, but the two agree: +284 ± 45 and +312 ± 47 over the network each began as, +220 ± 44 and +149 ± 46 over the one trained longer.
+
+- **It learned to save a Tetris for the last line.** The last clear may run past 130, so a Tetris with one line left still pays 1,200. Of its finished games 55% end that way, against 34% for the other four networks.
+- **Most of the gain is in the last ten lines:** about 190 of 230 points, on 2,000 other games of the first network ([`tools/appstages.py`](tools/appstages.py)).
+- **It doesn't top out less.** It may do so a little more than the longer-trained ones, waiting for that last Tetris.
+- **The 184 should only exist in games that end at a number of lines.** A match with no last line has nothing to save a Tetris for, nor has a game that ends after so many pieces. That's reasoning: only the 130-line game was played.
+- It isn't a final network: 24,000 updates of plain self-play, one recipe, tried once. Its forecasts of points to come weren't checked.
+
+Networks: [1](models/lines-left/lines-left-1-24000-avg3000.bin) and [2](models/lines-left/lines-left-2-24000-avg3000.bin), for programs built with `LINESLEFT=1` and `CAP=130`. [Every game](results/lines-left/games.csv.gz), [how it's read](tools/lines_read.py), [plan](PLAN.md#what-does-the-app-lose-by-counting-pieces-in-a-game-that-counts-lines-fixed-24-december-0039-utc-before-any-training-or-scored-race).
+

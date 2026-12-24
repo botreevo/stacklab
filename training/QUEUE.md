@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 16:51. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 17:02. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -31,6 +31,8 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo15 | **Strength against size:** the small sizes trained on to 105,600 updates. Done: the recipe's last step works on 92,497 weights (+0.065 ± 0.013), but the size leads 32,809 by only 0.036 ± 0.014 Tetrises, under its bar ([RECIPE.md](RECIPE.md#the-last-step-on-the-larger-network)) | [The simplest from-scratch recipe for 10,000 pieces](PLAN.md#the-simplest-from-scratch-recipe-for-10000-pieces-written-24-december-1017-utc-approved-by-the-coordinator-the-same-minute-before-any-training): arm B is training on a spare core since 14:17, C, D and E follow the small sizes | small sizes ~17:25, recipe parts ~21:30 |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
+
+**Everyone, from 24 December:** starting self-play from a finished network can wreck it in the first few hundred updates, because the optimiser starts without its running averages. In `src/selfprice.c` use `RAMP=200`, and check the first log lines for a burst of deaths (found by Turbo12). Resuming a stopped run is fine.
 
 **Everyone, from 24 December (Andrew):** save new screenshots and plots as AVIF (quality 60, 4:4:4), not PNG. It's about a seventh of the size.
 

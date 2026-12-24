@@ -5,6 +5,7 @@
           goes for whatever gives the best chance of n in all; -n: it chooses that way on the first board and keeps to it.
           RESULTS, a line a game: id,final,topped,first aim,chance of n said on the first board
           BOARDS=file: a Seen for the first board and one in five after it, or for the first only when EVERY=0
+          seed deals the pieces and id draws what's dropped, so one deal can be played many times. JITTER=x with OPINION: x of the units are dropped as well.
           SIZES=a:b with OPINION: how far apart landings are by the player and by the opinion, instead of measuring it.
           TRAINED=DIR with both: the networks strengths.c wrote, DIR/WEIGHT.bin. The player for a share is the two nearest ones blended by share. Their weights are START's + the
           share x one correction (CORRECT=1), so the blend of weights is exact, and only the biases between two weights are a guess.
@@ -45,18 +46,18 @@ int main(int argc,char **argv){
  char *o=getenv("OPINION"),*p=getenv("PREDICTOR");if(o)openOpinion(strdup(o));
  if(o&&getenv("SIZES"))assert(sscanf(getenv("SIZES"),"%lf:%lf",size,size+1)==2);if(getenv("TRAINED")){assert(o);openTrained(getenv("TRAINED"));}
  if(p){p=strdup(p);char *net=strchr(p,':');assert(net);*net++=0;void *l=dlopen(p,RTLD_NOW|RTLD_LOCAL);if(!l){fprintf(stderr,"%s\n",dlerror());exit(1);}((void(*)(const char*))dlsym(l,"forecastOpen"))(net);forecast=(void(*)(const uint16_t*,int,float,int,float*))dlsym(l,"forecast");}
- FILE *boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;int every=getenv("EVERY")?atoi(getenv("EVERY")):5;
+ FILE *boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;float jitter=getenv("JITTER")?atof(getenv("JITTER")):0;int every=getenv("EVERY")?atoi(getenv("EVERY")):5;
  unsigned id;int g,goal,target,left,made;float setting,share;char u[80];
  while(scanf("%u %d %f %f %d %d %d %d %79s",&id,&g,&setting,&share,&goal,&target,&left,&made,u)==9){
   Board b={0};b.tetrises=made;if(*u!='-')for(int y=0;y<20;y++){unsigned v;sscanf(u+3*y,"%3x",&v);for(int x=0;x<10;x++)if(v>>(9-x)&1)flip(&b,y,x);}
-  assert((!target||forecast)&&left<=CAP);static Seen seen[CAP];int kept=0,decided=0,first=0;float said=0;Pieces r={mix64(g+0x7e4ull)};if(o)say=share;else gone=share;if(trained)blend(share);whole=o||share==0;
+  assert((!target||forecast)&&left<=CAP);static Seen seen[CAP];int kept=0,decided=0,first=0;float said=0;Pieces r={mix64(g+0x7e4ull)};if(o)say=share,gone=jitter;else gone=share;if(trained)blend(share);whole=gone==0;
   if(target<0)goal=made+bestAim(&b,left,setting,-target-made,&said);
   for(int h=left;h>0;h--){
    float c;aimed=goal;int k=target>0?bestAim(&b,h,setting,target-b.tetrises,&c):aim(&b,h,b.tetrises);if(h==left){first=k;if(target>0)said=c;}
    if(!decided&&(b.tetrises>=goal||goal-b.tetrises>possible(&b,h)))decided=h;
    if(boards&&(h==left||(every&&(h+g)%every==0))){Seen *z=seen+kept++;*z=(Seen){.left=h,.made=b.tetrises,.goal=goal,.aim=k,.game=id,.dropped=setting};memcpy(z->rows,b.rows,sizeof z->rows);}
    int q=nextPiece(&r);if(h==1)q=0;Board a[MAXC];int m=choices(&b,q,a);if(!m){b.finished=1;break;}
-   if(!o)draw(mix64(((uint64_t)g<<8|h)+0x51a95e11ull));b=a[o?picked(&b,a,m,h,k):choose(&b,a,m,h,k)];if(b.finished)break;
+   if(!whole)draw(mix64(((uint64_t)id<<8|h)+0x51a95e11ull));b=a[o?picked(&b,a,m,h,k):choose(&b,a,m,h,k)];if(b.finished)break;
   }
   if(boards){for(int i=0;i<kept;i++)seen[i].final=b.tetrises,seen[i].topped=b.finished,seen[i].decided=decided;assert(fwrite(seen,sizeof *seen,kept,boards)==(size_t)kept);}
   printf("%u,%d,%d,%d,%.4f\n",id,b.tetrises,b.finished,first,said);

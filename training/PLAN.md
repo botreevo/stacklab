@@ -1247,6 +1247,8 @@ The playouts made the large network better once and then no more. The best 13,34
 - **Beside it:** each seed, plain differences, the lead over C, Tetris rate, NES score, topping out, average luck.
 - **Weak points:** the positions come from the large networks' races, and the playouts are by the large network, so they say what a landing is worth to a better player than this one. The start was picked as the best of four partly on these races, which flatters it, not the fits. The held-out set picks among six, which flatters its fall a little; the races don't depend on that. If it helps, a claim that it's the best small player still needs fresh races.
 - **Expected:** the error falls by about 10%, and +0.1 Tetrises, for the control about as much.
+- **First look, 00:50 UTC: go on.** All six fits cut the error one piece ahead, by 4.0 to 6.5%. The best, 6.5 ± 1.0%, is one ahead at 1e-3 for 106,240 steps, so that setting is used.
+- **Prices set again, 01:18 UTC, before any scored race.** At .25 the taught fits make 31.4 evaluations a move on block 60 and the start 29.9, just past the 5%. At **.31** they make 29.8 to 30.0, with as many looks as the start. The controls were within 5%, but are set too, at **.30**, so that all are level.
 
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 

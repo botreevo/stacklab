@@ -2011,6 +2011,8 @@ How large a handicap makes the player that aims to win and the same network aimi
 
 ## How much more is there in playing to win? (fixed 24 December, 01:05 UTC, before any of its test games)
 
+**Done, 02:28 UTC: +4.6 ± 0.5 points after 10 pieces and +5.0 ± 0.8 after 30, so there's worthwhile room.** [Result](RESULTS.md#how-much-more-there-is-in-playing-to-win). A fit comes next, with its own plan.
+
 [Playing to win](RESULTS.md#where-playing-to-win-gets-its-edge) takes 52.5 ± 0.4% of games from the best 340 player. How many points of win share does it still give away by judging landings wrongly, and where? The best 340 player's own gain came from playouts, so if there's room the same step is tried here. Requested by the coordinator. Turbo6.
 
 - **Positions:** 360 new deals from empty boards, 130 lines, games 4060000000 on, the player as before against the best 340 player. A tenth of its moves are picked by a hash of the deal and piece, about 12,000.

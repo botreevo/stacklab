@@ -1253,6 +1253,31 @@ These were picked from the boards where its own forecast sees the most to gain, 
 
 Three each [when level](results/win/edge-boards-level.png) and [one ahead](results/win/edge-boards-ahead.png).
 
+### How much more there is in playing to win
+
+**About 4.6 ± 0.5 more points of win share a game, by playing its close calls out: nearly twice the edge it has now.** So 52.5% isn't the limit, though a network will hold only part of this. [The plan](PLAN.md#how-much-more-is-there-in-playing-to-win-fixed-24-december-0105-utc-before-any-of-its-test-games) was fixed first, and asked for 1.5. 360 new deals from empty boards, 130 lines, the player that aims to win against the best 340 player, played once.
+
+At 12,050 of its moves, its own landing and up to three others within 1 point of it were each played on for 10 pieces, 128 times on the same pieces. The best was then scored on 128 new playouts. *Room* is the mean gain at a move times the moves in a game.
+
+| room, points of win share a game | share of moves | after 10 pieces | after 30 pieces | landings changed a game |
+|---|---:|---:|---:|---:|
+| **whole game** | | **+4.6 ± 0.5** | **+5.0 ± 0.8** | 22.7 of 337 |
+| behind | 28% | +1.6 ± 0.3 | +1.9 ± 0.5 | 6.7 |
+| level | 36% | +1.8 ± 0.3 | +2.1 ± 0.5 | 8.3 |
+| ahead | 36% | +1.2 ± 0.2 | +1.0 ± 0.4 | 7.7 |
+| 100 to 130 lines left | 28% | +1.0 ± 0.2 | +0.8 ± 0.2 | 6.1 |
+| 60 to 99 | 30% | +1.1 ± 0.2 | +1.2 ± 0.3 | 6.2 |
+| 30 to 59 | 21% | +1.1 ± 0.2 | +1.2 ± 0.4 | 4.7 |
+| 1 to 29 | 20% | +1.4 ± 0.3 | +1.7 ± 0.6 | 5.8 |
+
+- **It's spread over the game.** Behind, level and ahead all have some, and so does every stage. For each move it's a little richer when behind and in the last 30 lines.
+- **Ahead has room too,** though [aiming to win gains nothing there today](#where-playing-to-win-gets-its-edge).
+- **Half of it is in about two landings a game.** The tenth of the changes with the largest lead when they were chosen gain 1.0 point each on new playouts, +2.3 a game. The half with the smallest lead gain 0.04 each.
+- **The network isn't just agreeing with itself:** 30 pieces on, where it has less say, the gain is no smaller (+0.3 ± 0.5).
+- **The check on the measure is only a rough one.** The Tetris player's own landings should cost about 2.5 points a game, from whole games. They cost 2.7 ± 1.0 after 10 pieces and 1.2 ± 1.0 after 30: both fit, neither pins it down.
+- **Limits:** it's the gain of changing one landing and then playing as now, added up over the game. The players that play on don't search. It's room for this way of choosing: perfect choices would find more. At 340 pieces a network fitted to playouts kept [about a sixth](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) of what they knew, which here would be under a point.
+- [Every candidate](results/win/room.csv.gz), [`tools/winroom.sh`](tools/winroom.sh) to make them and [`tools/winroom.py`](tools/winroom.py) to read them.
+
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive

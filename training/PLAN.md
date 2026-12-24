@@ -1097,7 +1097,7 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 | 2469936583 | 1,440 | .0000734 (1,515 at .000064, 1,283 at .0001) | .000197 (995 at .00019) |
 | 2501002904 | 1,317 | .000072 (1,375 at .000064, 1,167 at .0001) | .000158 (1,001 at .00015) |
 
-**Done, 24 December, 00:20 UTC: the step works, and it doesn't reach the record.** The gain is +0.065 ± 0.013, about five errors above 0. The gap to the record network is −0.173 ± 0.017 at equal boards, where the rule asked for −0.05, and −0.160 ± 0.017 at equal time. Both are inside what was expected ([results](RECIPE.md#the-simplest-recipe-with-its-own-games-played-out)).
+**Done, 24 December, 00:15 UTC: the step works, and it doesn't reach the record.** The gain is +0.065 ± 0.013, about five errors above 0. The gap to the record network is −0.173 ± 0.017 at equal boards, where the rule asked for −0.05, and −0.160 ± 0.017 at equal time. The gain and the equal-time gap are inside what was expected ([results](RECIPE.md#the-simplest-recipe-with-its-own-games-played-out)).
 
 
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)

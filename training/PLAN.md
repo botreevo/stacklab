@@ -1687,6 +1687,31 @@ Boards with two or more holes hold 28% of what a perfect learner would gain over
 - **Cost:** under 2 core-hours.
 - **Done, 24 December, 05:00 UTC: no, and closed.** Less the control: −0.007 ± 0.004 on boards with holes and −0.042 ± 0.008 over all positions, with 8.9 ± 0.7% more error left ([results](RESULTS.md#counting-boards-with-holes-for-more-worse-everywhere)).
 
+### Is the rest learnable? (fixed 24 December, 05:04 UTC, before any of its shares were seen)
+
+Networks keep about a sixth of what playouts know, whatever their size, inputs or number of labels, and 0.31 Tetrises a race is left over the best player's network. Is that real but tied to the player that plays on, real but so jagged that no network could hold it, or learnable? Noise is ruled out already: choices are made on one half of the playouts and valued on the other, which has other deals. Agreed with the coordinator. No fits, no races.
+
+- **Positions:** 2,000 of the held-out ones, drawn at random from those with at least 20 pieces left where the changes below are possible, the same for all five sets. Every landing already has 64 playouts of 10 pieces by Tetris-only 1. Each set plays the same landings out 64 times more on new deals, with the same settings:
+
+| Set | What's different |
+|---|---|
+| e | nothing: the ceiling |
+| a | another player plays on and gives the values at the end: `onephase-tetris-642556484`, trained from random weights and never taught by the others. Not taught seed 1, as first proposed, because it also values clears that aren't Tetrises |
+| b | 4 fewer pieces left |
+| c | one surface cell more or less, on the board and in every landing alike |
+| d | one surface cell more in one column and one less in another |
+
+- **Changed cells** are in columns no landing touches, never the right one, and make no new hole or full row. The change in c leaves an odd number of cells, which play never does; d doesn't.
+- **What's measured:** the leftover of a rival landing is its playout gap to the player's choice, less the best line through the best player's network's own gap (search two pieces ahead) for that very board. The share is the correlation of the leftovers of the same landing in the original set and the new one, with the playouts' noise taken out by multiplying halves. Errors are over races.
+- **Beside it:** how far the search's own gap is shared, and what the best player's fit taught, both without noise. And everything again for landings where the search moves its gap by less than 10 points, so that jagged means jagged between boards the search thinks alike.
+- **The ceiling first:** e must be within two standard errors of 1. If not, something is wrong with the measurement, and nothing else is read.
+- **a is low** if its share is under 0.5 and more than two standard errors below e: the advantage belongs to the player that plays on. **High** if it's 0.7 or more.
+- **Jagged** if the mean of c and d is under 0.5, where the search moves by less than 10 points, and more than two standard errors below e. **Smooth** if it's 0.7 or more there. b is shown and named, but decides nothing alone.
+- **Learnable in principle** if a is high and it's smooth. Anything between 0.5 and 0.7 is no clear answer.
+- **Weak points:** changed boards are made by hand, and some may be ones the player rarely reaches. A share of 0.7 one cell away says nothing about boards ten cells away. Playouts stop after 10 pieces.
+- **Expected:** a 0.7, b 0.9, c 0.6, d 0.4.
+- **Cost:** under 1.5 core-hours. [`tools/alike.sh`](tools/alike.sh), read by [`tools/alike.py`](tools/alike.py)
+
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
 How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.

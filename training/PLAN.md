@@ -2133,6 +2133,22 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 - **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later.
 - **Also reported:** best 3 above -14.6 by `searchlives.py`, seeds 51 and 52, beside the record player's; Tetris rate, percent of max on 1M pieces (seed 1610), core-hours, main well.
 
+## Is a longer, gentler finish better in the 40% recipe? (fixed 24 December, 19:08 UTC, before any of its training; approved by the coordinator 19:03)
+
+Letting the learning rate fall over the last quarter of 19,500 updates makes [1.51 times the life](RESULTS.md#a-slow-average-doesnt-replace-the-falling-learning-rate-which-is-worth-half-as-much-life-again) of keeping it up. Every endless run has used a quarter; nobody has varied it. At the same total cost, is more better?
+
+- **Training:** the benchmark's shape, seed 61, 19,500 updates in all, carried on from the state at 3,900 that gave the stored path. **Two arms** (`FALL=` in [`endless40.sh`](tools/endless40.sh)): *half*, the rate falling from update 9,750, and *all*, from 4,000, where the short start ends. The fall is the same straight line to 3%. Each log must match the stored one up to where its fall begins.
+- **Against** `models/tetris-s24-36-24-96-steady40-61-short.bin`, whose rate falls over the last quarter, from 14,625.
+- **Player and settings** as in the test below: best 3, one ahead, the fixed pruner, each network at its own price for 40% (seed 71) and above whatever threshold takes within 5% of the present network's time at -14.6. A rate outside 40 ± 0.5% over 2M pieces is put right and run again. If a network's scale of risk needs moving, it's done as there. All fixed before any life.
+- **The pick:** the arm with the longer life on replay seeds 47 and 48.
+- **Early stop:** if that arm makes less than 0.95 times the present network's life on those two seeds (8.97M, already measured), it ends there.
+- **The test:** the picked arm and the present network on nine fresh replay seeds, 101 to 109, all played.
+- **It passes** at 1.15 times or more with the 95% interval above 1. The ratio's error should be about 4.5%, so a true 1.25 passes 97 times in 100, a true 1.15 half the time, and no gain about once in a thousand.
+- **Also reported, deciding nothing:** the price through each fall, which every log holds, so that a loss can be put down to the price lagging or not; and each network's own training price at the end, since the arms cost the same.
+- **If it passes,** a second training seed at 19,500 before any long run is changed.
+- **I expect** a pass one time in four. The price is still climbing fast between 4,000 and 10,000 updates, and a low rate may not follow it.
+- **Cost:** 8.5 core-hours to train, 6.5 to judge. About 10 in all if it stops early.
+
 ## Can a slow average replace the falling learning rate in the 40% recipe? (fixed 24 December, 14:25 UTC, before any of its training; approved by the coordinator 14:12)
 
 **Result (19:02 UTC): it fails both ways, and the falling rate is worth 1.51 times the life by itself.** Stopped after the two picking seeds, before the nine fresh ones. [Full result](RESULTS.md#a-slow-average-doesnt-replace-the-falling-learning-rate-which-is-worth-half-as-much-life-again).

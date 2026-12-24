@@ -1594,7 +1594,7 @@ Playing to win uses the points network and a correction, which turns points into
 | after 10 pieces | +0.12 ± 0.12 |
 | **after 30 pieces** | **+0.02 ± 0.18** |
 
-- **It learned the labels, but little of what decides a move.** The error fell by a quarter, yet the fits pick up only 6 to 10% of what the labels say those boards hold. Most of the error was in replies that were never going to be played.
+- **It learned the labels, but little of what decides a move.** The error fell by a quarter, yet the fits pick up only 6 to 10% of what the labels say those boards hold. My guess is that most of what it fixed was in replies that were never going to be played, but I did not measure that.
 - **It does play differently,** at 8 landings a game where the perfect learner changes 12.7. Those changes are worth nothing on average.
 - **More labels helped on the labels.** With a quarter as many, the best fits gained about +0.3 a deal there. Whether many more would show in play isn't known.
 - **The choice among fits was close to a coin toss,** as the development errors are wider than the gaps. Fit d, best on the labels, was not tried on the unread deals.

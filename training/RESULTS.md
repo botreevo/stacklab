@@ -3642,6 +3642,32 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 
 [Every race](results/playouts/races-playrace.csv.gz) · played by [`playrace.sh`](tools/playrace.sh), read by [`playrace.py`](tools/playrace.py)
 
+### A 340-piece player with time to think: a look four ahead does nearly all of it
+
+**On close calls, looking four pieces ahead and then playing the landings out 128 times would make 0.203 ± 0.022 more Tetrises a race than today's record player. The [rule](PLAN.md#the-strongest-340-piece-player-with-time-to-think-fixed-24-december-before-any-of-its-positions-was-played) asked for 0.23, so there was no race. The look alone, with no playouts, gives 0.183 ± 0.021 of it,** for something like a twentieth of a second a move. These are estimates from positions, not races.
+
+4,092 fresh close calls from 391 races of the record player's own, 84 a race. Rivals are up to 120 points behind two ahead, if three ahead leaves them within 35. An independent judge plays every landing on 64 times on other pieces. The figures are the mean of its values after 10 and after 30 pieces, with weights fitted on other races.
+
+| Way of choosing | Tetrises a race over the record player | Choices changed, a race | Less the judged one |
+|---|---:|---:|---:|
+| **Looks three and four ahead, 128 playouts of 10 pieces** (judged) | **+0.203 ± 0.022** | 16.9 | |
+| the same, 16 playouts | +0.193 ± 0.020 | 14.2 | −0.009 ± 0.012 |
+| **the looks alone, weighted** | **+0.183 ± 0.021** | 13.0 | −0.020 ± 0.013 |
+| the four-ahead look as it is | +0.149 ± 0.018 | 9.0 | −0.054 ± 0.015 |
+| three ahead, 128 playouts | +0.188 ± 0.021 | 15.8 | −0.015 ± 0.009 |
+| three ahead alone, weighted | +0.104 ± 0.018 | 6.3 | −0.099 ± 0.019 |
+| [the old way](#playing-close-calls-out-while-it-plays), 128 playouts | +0.087 ± 0.017 | 14.7 | −0.116 ± 0.017 |
+
+- **Playouts and depth find the same mistakes.** Either gets about 0.19 on its own, and both together little more.
+- **More playouts hardly help after a look:** 16 do as well as 128, within the errors.
+- **Why it's better than [more time for the ordinary search](#what-a-faster-player-buys-tetrises-against-time-a-move),** which made +0.136 ± 0.033 at 77 times the time: probably because it keeps 95% of the pruner's odds and spends only on close calls. That wasn't separated.
+- **The "weighted" value** isn't just the deepest one. It's 1.9 times the four-ahead gap less 1.3 times the three-ahead one, so it carries on in the direction the values were moving.
+- **The first try was a lesson in picking.** Settings chosen on one half of 2,336 calls made +0.27 to +0.31 there and +0.18 to +0.19 on the other half. Those figures also counted 143 close calls a race, an old figure, where there were 127, so they're about a tenth too high.
+- **Who plays on matters.** Greedy play costs 19 times less than the label player at .01 but explains about a quarter as much of what the judge says. The label player at .03 explains as much as at .01, for 2.6 times less work.
+- **Limits.** Gains are of one change at a time, added up. The judge is the same network, so mistakes it shares with the player are missed. The old way was at a disadvantage here, as the calls were picked by the three-ahead look; on the first set it made about +0.15 ± 0.04.
+
+As printed: [second try](results/think/second.txt), [first try's held-out half](results/think/first-held-out.txt). Positions: `turbo3/think-positions.tar.xz` in the store. [`src/thinkbank.c`](src/thinkbank.c), [`tools/think_second.py`](tools/think_second.py). [`src/thinkrace.c`](src/thinkrace.c) plays the first try's kind of player; without its thinking it repeats the record player's races exactly.
+
 ### Can a network learn what the playouts know? A sixth of it, and slowly
 
 **Taught by all 781,118 labelled positions, a network's changed choices capture about a sixth of what a perfect learner would gain: 0.06 of 0.36 Tetrises a race. Doubling the labels adds about 0.014, and nearly twice the weights adds nothing.** So more labels do help, but by under half of what the [plan](PLAN.md#can-a-network-learn-what-the-playouts-know-fixed-23-december-2105-utc-before-any-of-its-fits) asked for to be worth proposing. No races were played.

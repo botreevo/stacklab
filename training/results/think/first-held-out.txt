@@ -1,0 +1,20 @@
+1199 1137 positions; holes group 0.3
+group 0 signal sd [ 5.3  9.1 11.5 13.9] shared with judge30 [ 60. 116. 168. 187.] noise [ 64.  95. 164. 273.] far slope [-0.86  1.88]
+group 1 signal sd [10.2 17.6 25.1 27.5] shared with judge30 [176. 392. 651. 783.] noise [ 82. 115. 182. 277.] far slope [-0.79  1.73]
+held-out half, fitted on the other; picked: 10 pieces, margin 60, pooled
+PICKED new 256 to 10 margin 60     +0.191 +/- 0.059   +0.184 +/- 0.071   changes 15%
+old way, 256                       +0.154 +/- 0.058   +0.180 +/- 0.067   changes 13%
+three ahead only                   +0.159 +/- 0.058   +0.136 +/- 0.063   changes 9%
+new 64 to 10 margin 60             +0.170 +/- 0.062   +0.170 +/- 0.073   changes 12%
+picked less old way, 256 [('+0.037', '0.017'), ('+0.004', '0.022')]
+picked less three ahead only [('+0.032', '0.026'), ('+0.048', '0.045')]
+picked less new 64 to 10 margin 60 [('+0.021', '0.022'), ('+0.014', '0.039')]
+where the picked one gains, all positions of the held-out half, after 10 pieces
+rivals taken at gap -5 to 99: 48  worth +0.040 +0.040  mean three-ahead gap 1
+rivals taken at gap -15 to -5: 53  worth +0.007 +0.017  mean three-ahead gap -5
+rivals taken at gap -25 to -15: 28  worth +0.066 +0.064  mean three-ahead gap -0
+rivals taken at gap -35 to -25: 22  worth +0.040 +0.040  mean three-ahead gap -11
+rivals taken at gap -45 to -35: 5  worth +0.001 +0.002  mean three-ahead gap -21
+rivals taken at gap -60.1 to -45: 11  worth +0.036 +0.021  mean three-ahead gap -23
+least three-ahead gap among taken, 5th centile: -27.9666015625
+all rivals with far gap over -30: 0.5399649210724129

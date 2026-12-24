@@ -3470,6 +3470,63 @@ Same start, 781,118 labels, recipe and steps as the best player's network, which
 
 [Every held-out landing, with these two networks' values beside those above](results/playouts/sees.csv.gz) · [everything printed](results/playouts/holed.txt) · [`holed.sh`](tools/holed.sh)
 
+### Is the rest learnable? It's real, whoever plays on, but one cell changes it
+
+**What playouts know and the best network doesn't isn't noise, and isn't a habit of the player that plays on: another player's playouts find the same, 0.97 ± 0.05 shared. But change one or two cells of the surface and only about a third of it is left.** By the [rule](PLAN.md#is-the-rest-learnable-fixed-24-december-0504-utc-before-any-of-its-shares-were-seen) that's jagged: each label says little about any board but its own. No fits, no races.
+
+2,000 held-out positions, each played out again in five ways on new deals, 64 playouts of 10 pieces a landing. The leftover is a rival landing's playout gap to the player's choice, less what the best player's network makes of that board. Shared is a correlation with the playouts' noise taken out, so 1 is all of it:
+
+| Played out again | Leftover shared | The search's own gap shared | Leftover shared, where the search moves its gap by less than 10 points | Rival landings there |
+|---|---:|---:|---:|---:|
+| the same board (the ceiling) | 0.94 ± 0.06 | 1 | 0.94 ± 0.06 | 2,835 |
+| the same board, another player | 0.97 ± 0.05 | 1 | 0.97 ± 0.05 | 2,835 |
+| 4 fewer pieces left | 1.00 ± 0.04 | 0.99 | 1.02 ± 0.04 | 2,755 |
+| one cell more or less | 0.39 ± 0.06 | 0.26 ± 0.02 | 0.48 ± 0.13 | 560 |
+| one cell more and one less | 0.29 ± 0.05 | 0.16 ± 0.02 | 0.28 ± 0.14 | 327 |
+
+The mean of the last two decides: 0.38 ± 0.10 where the search moves little, against a limit of 0.5. The 95% range is 0.19 to 0.56, so it's likely but not certain to be under the limit.
+
+- **The label player isn't the problem.** The other player was trained from random weights and never taught by the first, yet it finds the same leftovers. Both search equally little, with the same pruner and table, so a much stronger player isn't tested, but nothing here suggests that its labels would say something else.
+- **One cell is a big change in this game.** It moves the search's own gap between two landings by 34 points (median), about as much as a whole gap. The playouts' own gap is just as local, 0.23 shared after one cell. So the leftover isn't more jagged than the game: networks do learn values this local, but from far more boards in self-play than these labels have.
+- **So this doesn't show that no network could hold it.** It shows why labels teach so slowly. Each is mostly luck, which has to be evened out over neighbouring boards, and neighbours share little. It fits what was found above: 0.014 more for twice the labels, and nothing for more weights or other readings.
+- **What the best player did learn from playouts is smoother** than what's left: 0.85 and 0.70 shared on the boards the search thinks alike.
+- **Weak points:** the changed boards are made by hand, and the network errs more on them (its leftovers vary 1.8 and 2.3 times as much), so some are boards it rarely sees. 275 of 2,275 positions looked at had fewer than 20 pieces left or no cell that could be changed.
+
+[Every landing in all six sets](results/playouts/alike.csv.gz) · [everything printed](results/playouts/alike.txt) · made by [`alike.sh`](tools/alike.sh), read by [`alike.py`](tools/alike.py)
+
+### Do bigger networks from self-play hold more of what playouts know? Not shown at the record's size
+
+**Networks of 5.5 times the weights leave 25 ± 26 less error than normal ones, too little to tell from nothing and about half of what the [rule](PLAN.md#do-bigger-networks-from-self-play-hold-more-of-what-playouts-know-fixed-24-december-0522-utc-before-any-networks-figures) asked for. So no plan for training a bigger network follows from this.** From 32,809 to 92,497 weights the choices are clearly better, but the error isn't clearly lower, so that misses the rule too. No training, no races, about 5 core-minutes.
+
+Every network searched the same 15,367 held-out positions two pieces ahead, whatever time that takes. *Error left* is the variance of what its search misses of the playouts' gaps, points squared; ± 31 to 36 on each, mostly shared. *Worth* is what its choices make by the playouts, less the best player's, Tetrises a race. All trained for Tetrises only in the end, right wells:
+
+| Network | Weights | Networks | Error left | Worth |
+|---|---:|---:|---:|---:|
+| the best player and its twin | 51,898 | 2 | 715 | 0 |
+| the one it started from | 51,898 | 1 | 811 | −0.055 ± 0.034 |
+| Tetris-only 1 and 2, before that | 51,898 | 2 | 946 | −0.130 ± 0.027 |
+| **5 times networks,** 26,800 updates for NES score, then 5,000 for Tetrises | 287,170 | 2 | **1,086** | −0.228 ± 0.028 |
+| **normal, simple recipe,** 51,800 updates | 51,898 | 4 | **1,111** | −0.263 ± 0.023 |
+| rows only, 105,600 updates | 32,809 | 4 | 1,160 | −0.312 ± 0.024 |
+| normal, simple recipe, 27,800 | 51,898 | 4 | 1,167 | −0.330 ± 0.024 |
+| **rows only, larger,** 27,800 | 92,497 | 3 | **1,185** | −0.287 ± 0.026 |
+| rows only, 79,200 | 32,809 | 4 | 1,195 | −0.329 ± 0.024 |
+| rows only, 52,800 | 32,809 | 4 | 1,195 | −0.358 ± 0.025 |
+| **rows only,** 27,800 | 32,809 | 4 | **1,227** | −0.423 ± 0.026 |
+
+| The two comparisons that decide | Error left | Worth |
+|---|---:|---:|
+| A. 5 times less normal at 51,800 | −25 ± 26 | +0.035 ± 0.030 |
+| B. 92,497 less 32,809, same recipe and updates | −42 ± 22 | +0.136 ± 0.027 |
+
+- **More training does as much as more weights.** At about equal core-hours the 92,497 leads the 32,809 (79,200 updates) by 0.042 ± 0.027. [Races](RECIPE.md) at equal time gave 0.032 ± 0.038.
+- **What a network was taught matters more than its size here.** Tetris-only 1 and 2 are normal-sized, were taught by the 5 times pair and then had as much self-play as the normal ones above. They leave 164 ± 26 less error than those. No bigger network has been through the best player's steps, so whether size would pay after them isn't answered.
+- **It could have missed something.** The rule needed about 65 in A to be sure, as networks of a kind differ by 28 and there are only two of 5 times. A difference of 30 or 40 wouldn't have been seen.
+- **Relatives are flattered, a little.** The player that played the positions out was taught by the 5 times pair. On 2,000 positions also played out by [an unrelated one](#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it), the order of the networks is nearly the same, but the 5 times networks' lead in worth goes from +0.054 to −0.004, each ± 0.054.
+- **Not a fine ruler.** Self-play that chooses its moves by search beat ordinary self-play by [0.086 ± 0.018 in races](#self-play-that-learns-the-searching-players-values). Here it's 0.022 ± 0.033 behind. That check was made after the figures above. So this sorts big differences in a minute a set, and doesn't replace races.
+
+[Every held-out landing, with each network's value](results/playouts/yardstick.csv.gz) · [everything printed, with the unrelated player](results/playouts/yardstick.txt) · [`yardstick.sh`](tools/yardstick.sh), [`yardstick.py`](tools/yardstick.py)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:
@@ -5559,7 +5616,7 @@ Race luck is about ± 0.02 on each difference, with the luck of the pieces taken
 - **Why the search teaches better isn't settled.** My guess is noise: the playouts' gaps are left 53 points off on average after the fit, the search's 20. Part of it may be that the playouts say what a landing is worth to a much better player.
 - **Less error on held-out positions didn't mean more Tetrises, again.** There the playouts' fits are ahead of the control, by 0.9 ± 0.3 points (6.1% against 5.3%), and they lose the race.
 - **The playouts' fits top out more,** 28% of races against 22%. The search's are nearer the start, 25%.
-- **Against the large network, the lead depends on the clock and the build.** With the best player's network at price 1 the newly taught ones lead it by 0.26 ± 0.02; the start leads by 0.05 ± 0.02, where it led Tetris-only 1 [by 0.20](#the-same-comparison-on-fresh-races). Turbo1 raced seed 2 against it separately and got 0.28 at the same prices. At exactly equal time on the ordinary build the lead is about 0.2, since the small one may take a few percent longer. They're level once the large network has the time it takes at price .3. That's about 40 µs on Turbo1's machine and 50 on this one, where every time is longer by very roughly a quarter and noisier. On the faster 16-bit build, which speeds the large network up more, they cross at about 26 µs on Turbo1's machine: seed 2 is ahead by about 0.13 at 22 µs and behind by 0.11 at 40.
+- **Against the large network, the lead depends on the clock and the build.** With the best player's network at price 1 the newly taught ones lead it by 0.26 ± 0.02; the start leads by 0.05 ± 0.02, where it led Tetris-only 1 [by 0.20](#the-same-comparison-on-fresh-races). Turbo1 raced seed 2 against it separately and got 0.28 at the same prices. At exactly equal time, on Turbo1's corrected clock and the ordinary build, seed 2's lead is 0.19 at 30 µs and 0.11 at 40, and they're level at about 49. On the faster 16-bit build, which speeds the large network up more, they're level at about 30 µs, and seed 2 is behind by 0.15 at 40. My machine is slower by very roughly a quarter, and noisier.
 - **Time.** At the start's price the taught ones look more often, so their prices were set to make its number of evaluations and looks, on block 60 before the race. In the races moves took much the same time, 35 to 38 µs. That's with the ordinary build. A [newer one](tools/speed_curve.sh) is about twice as fast, and both sizes then search further in the same 40 µs, so where the small network leads has to be measured again with it.
 - **What this doesn't settle.** These are development races, on which the start was once picked, so a claim to the best small player needs fresh ones. Only one speed was raced. The pruner and the table are still the start's.
 
@@ -5588,6 +5645,32 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 - **What this doesn't settle.** These are development races, and `more` seed 2 is the best of six new networks on them. It needs fresh races. All use the start's pruner and table.
 
 [Every race](results/small-step/races.csv.gz) and [the figures](results/small-step/race.txt), with those of the section above. Networks: [`more` seed 2](results/small-step/more-2.bin) and the others beside it. Made by [`small_more.sh`](tools/small_more.sh) with [`ownmoves.c`](src/ownmoves.c), read once by [`small_step.py`](tools/small_step.py).
+
+### The best small network, on fresh races
+
+**Confirmed: [`more-2`](results/small-step/more-2.bin) beats the best 13,342-weight network until now by 0.272 ± 0.018 Tetrises a race, 23.09 against 22.82 of 34.** 7,168 races a player on blocks 32–59, which none of the three had used, once, by a [plan fixed beforehand](PLAN.md#the-best-small-network-on-fresh-races-fixed-24-december-0457-utc-before-any-of-its-races). This is the figure to quote, not the 0.28 on development races.
+
+| Network | Price | Tetrises, luck out | Plain | Lead of `more-2`, luck out | Plain | Tetris rate | NES score, % of max | Topped out | Average luck, points | Evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`more-2`** | .27 | **23.09 ± 0.01** | 23.03 ± 0.04 | | | **72.7%** | 71.7 | 21.1% | −79 ± 50 | 29.9 |
+| `said-2` | .30 | 23.04 ± 0.01 | 22.99 ± 0.04 | +0.056 ± 0.019 | +0.03 ± 0.05 | 72.6% | 71.6 | 26.3% | −54 ± 49 | 29.9 |
+| `xs2-tetris-4`, the start | .25 | 22.82 ± 0.01 | 22.81 ± 0.04 | **+0.272 ± 0.018** | +0.22 ± 0.05 | 72.0% | 71.2 | 22.5% | −14 ± 49 | 29.9 |
+
+- **Time a move for `more-2` at this setting:** 39 µs on the ordinary build and 32 on the 16-bit one, on my machine. On Turbo1's faster one it would be about 30 and 22.
+
+**At equal time it stays ahead of the record network a little longer than `said-2` did.** 4,096 races a setting on blocks 0–15, 16-bit build, five prices each. Lead over the record network, 51,898 weights:
+
+| Build | 22 µs | 26 µs | 30 µs | 36 µs | 40 µs | 50 µs | 80 µs | 120 µs | 200 µs | **Level at about** | `said-2` level at |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 16-bit | +0.19 | +0.12 | +0.04 | −0.11 | −0.11 | −0.11 | −0.15 | −0.14 | | **32 µs** | 30 µs |
+| Ordinary | | | +0.23 | +0.19 | +0.16 | +0.02 | −0.10 | −0.15 | −0.13 | **52 µs** | 49 µs |
+
+- Each is ± about 0.02 for luck. Reading between only five settings adds more, so the crossings are good to a few µs.
+- **Times are [Turbo1's](results/speed-curve/points.csv),** because mine are noisier, as corrected at 05:40 UTC on 24 December. Before that this table had them level at 29 and 45 µs. `more-2` wasn't timed there: its times are `said-2`'s, less its fewer evaluations, 1 to 9%.
+- **With more time the large network is ahead by 0.10 to 0.15,** from 80 to 200 µs.
+- None of this says where they cross in a browser.
+
+[Every fresh race](results/small-step/fresh-races.csv.gz), [its figures](results/small-step/fresh.txt), [every race of the curve](results/small-step/curve-races.csv.gz), its reading on the [16-bit](results/small-step/curve-16-bit.txt) and [ordinary](results/small-step/curve-ordinary.txt) clock. Made by [`small_fresh.sh`](tools/small_fresh.sh) and [`speed_curve.sh`](tools/speed_curve.sh), read by [`small_fresh.py`](tools/small_fresh.py) and [`small_curve.py`](tools/small_curve.py).
 
 ### The same comparison on fresh races
 
@@ -6679,7 +6762,7 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 ### More time for the record player: nothing to gain
 
-**Twice the time a move gains the 340 record player 0.02 ± 0.02 Tetrises, so a faster player wouldn't play measurably better.** That is under the 0.05 set in [the plan](PLAN.md#a-faster-record-player-at-340-pieces-fixed-23-december-2045-utc-before-any-scored-race), so the work on speed for 340 pieces stopped here. The player taught from playouts, blocks 0–3, 1,024 races, against its own ordinary races at .00028:
+**Twice the time a move gains the 340 record player 0.02 ± 0.02 Tetrises, so a faster player wouldn't play measurably better.** That is under the 0.05 set in [the plan](PLAN.md#a-faster-record-player-at-340-pieces-fixed-23-december-2045-utc-before-any-scored-race), so the work on speed for 340 pieces stopped here. ([Measured again](#what-a-faster-player-buys-tetrises-against-time-a-move) with more races and looser pruning: 0.05 at most.) The player taught from playouts, blocks 0–3, 1,024 races, against its own ordinary races at .00028:
 
 | Price | Time a move | Tetrises gained, luck out | Plain |
 |---|---:|---:|---:|
@@ -6688,6 +6771,50 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 - **Less than the older player suggested** (about 0.07 for twice the time, from [0.115 ± 0.032 for three times](#how-much-is-left-in-the-search)), but within the errors: 0.06 would still fit here. That figure also came with looser pruning, which this didn't try.
 - [Every race](results/playouts/races-more-time.csv.gz).
+
+### What a faster player buys: Tetrises against time a move
+
+**Little at the top, a lot below 0.1 ms.** With 16-bit numbers (`SWIFT=2`) the record player makes a move in 0.80 ms, where the program that set the record took 1.47. Spending the saved time on more search gains about 0.05 Tetrises a race, no clear gain by [the rules fixed first](PLAN.md#what-does-a-faster-player-buy-at-340-pieces-fixed-24-december-0100-utc-before-any-scored-race-of-it). More time stops helping at about 2.4 ms.
+
+**Corrected 24 December, 05:45 UTC.** The first version timed each setting on one to four races, which were easy ones, so its longer times were too short: 0.65 ms for the usual setting, 1.6 for where more time stops helping, 17.9 for the longest search, and crossings at 26 and 40 µs. No score has changed.
+
+![Tetrises against time a move](results/speed-curve/chart.png)
+
+340 pieces, development blocks, Tetrises against the record player at its usual setting on the same pieces, luck out. Times are for one core of my machine, 16-bit build, averaged over 256 races or more, good to about 3%.
+
+| Record network: kept, price | Time a move | Tetrises | Tetris rate | Topped out | Races |
+|---|---:|---:|---:|---:|---:|
+| No search | 0.017 ms | −1.897 ± 0.024 | 71.5% | 27.5% | 4,096 |
+| .8, .1 | 0.036 | −0.751 ± 0.021 | 74.5% | 22.2% | 4,096 |
+| .8, .01 | 0.116 | −0.271 ± 0.019 | 75.6% | 18.7% | 4,096 |
+| .8, .001 | 0.43 | −0.082 ± 0.017 | 76.2% | 16.4% | 4,096 |
+| **.8, .00028, the usual** | **0.80** | **0** | **76.5%** | **18.1%** | 8,192 |
+| .95, .00028 | 1.50 | +0.052 ± 0.012 | 76.6% | 18.3% | 8,192 |
+| .8, .00006 | 1.64 | +0.031 ± 0.007 | 76.5% | 18.6% | 8,192 |
+| **.95, .0001** | **2.40** | **+0.095 ± 0.017** | 76.6% | 17.0% | 4,096 |
+| .95, .00001 | 5.74 | +0.123 ± 0.025 | 76.7% | 17.7% | 2,048 |
+| .95, .000003, 6 replies | 15.2 | +0.112 ± 0.033 | 76.6% | 18.4% | 1,024 |
+| .98, .000001, 12 replies | 61.4 | +0.136 ± 0.033 | 76.7% | 17.4% | 1,024 |
+
+- **The old record's time buys no clear gain.** The rule's own setting, .00006, gained 0.031, under the 0.05 it asked for. Looser pruning (.95) was 0.066 ± 0.017 ahead on blocks 0–15, the best of several, so it played fresh blocks 16–31: +0.038 ± 0.017, which fails the same mark. No reserved block was used.
+- **Looser pruning beats a lower price at about the same time.** Where it pays is Turbo2's question: [more thinking on boards with holes](PLAN.md#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts).
+- **2.4 ms is the shortest time that nothing slower beats by 0.05.** The slower rows have few races, so a further gain of up to about 0.1 at 61 ms isn't ruled out.
+- **[Playing close calls out](#playing-close-calls-out-while-it-plays) isn't clearly better than plain search.** It gave +0.230 ± 0.055 at about 300 times the time. Plain search gives +0.136 ± 0.033 at 77 times. The gap, 0.09 ± 0.06, may be nothing. Plain search wasn't run at 300 times, so the two aren't compared at the same time.
+
+**Small against large.** The 13,342-weight network [`said-2`](results/small-step/said-2.bin) against the record network's 51,898 weights, at equal time on my machine:
+
+| Build | Small ahead | Level | Small behind |
+|---|---:|---:|---:|
+| 16-bit | +0.15 at 22 µs | **30 µs** | −0.15 at 40 µs, −0.18 at 80 µs |
+| Ordinary | +0.19 at 30 µs, +0.11 at 40 µs | **49 µs** | −0.11 at 60 µs |
+
+- Each lead is ± about 0.03, read from straight lines between settings, which puts the crossings within about 3 µs. The large network gains more from the faster build, so the small one leads over a narrower range on it.
+- **[The +0.26 "at about 40 µs"](#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts) is the same result on another clock.** That pair of settings gave +0.28 here, and takes 28 and 30 µs on my machine.
+- **Neither build says where they cross in the app.** Both use AVX-512, which a browser doesn't have. That needs timing in a browser.
+- **`five-pair-1`, taught for NES score, makes fewer Tetrises at every time** (−0.258 ± 0.019 at 0.80 ms) but tops out in 3.6% of races there, against 18.1%.
+- The start of `said-2`, `xs2-tetris-4`, is behind `said-2` by 0.12 to 0.29 and never ahead of the record network from 17 µs up.
+
+[Every setting](results/speed-curve/points.csv), [every race with its luck](results/speed-curve/races.csv.gz), [every timing](results/speed-curve/times.csv). Raced by [`speed_curve.sh`](tools/speed_curve.sh), read and drawn by [`speed_curve.py`](tools/speed_curve.py). Times: 16 races at each of 16 places in blocks 0–9, four programs at once, all settings mixed; the two longest are from their 1,024 scored races. A few races can be out by a factor of three, because the hard ones take most of the time.
 
 ### SWIFT: the same play in a third less time
 

@@ -77,7 +77,7 @@ def read(d):
     def over(g, m): s, c = np.polyfit(g[m, 0], g[m, 1:].mean(1), 1); return g[:, 1:] - (s * g[:, :1] + c)
     def share(x, y, m): # noise-free correlation of the leftovers of two sets, and its bootstrap over races
         L, R = over(G[x], m), over(G[y], m); q = [L.mean(1) * R.mean(1), L[:, 0] * L[:, 1], R[:, 0] * R[:, 1]]; S = [np.bincount(race[m], v[m], n) for v in q]
-        f = lambda t: t[0] / np.sqrt(np.maximum(t[1], 1) * np.maximum(t[2], 1)); return f([v.sum() for v in S]), f([W @ v for v in S]).std(), [v[m].mean() for v in q]
+        f = lambda t: t[0] / np.sqrt(np.maximum(t[1], 1) * np.maximum(t[2], 1)); return f([v.sum() for v in S]), f([W @ v for v in S]), [v[m].mean() for v in q]
     def plain(x, y, m): # the same for numbers without noise: about their own means
         x, y = x[m] - x[m].mean(), y[m] - y[m].mean(); S = [np.bincount(race[m], v, n) for v in (x * y, x * x, y * y)]; f = lambda t: t[0] / np.sqrt(t[1] * t[2]); return f([v.sum() for v in S]), f([W @ v for v in S]).std()
     print(f'{first.sum()} positions, {rival.sum()} rival landings, {n} races')
@@ -86,6 +86,10 @@ def read(d):
         print(title + '\n' + ' ' * 28 + 'leftover shared   the search\'s gap shared   what the fit taught shared   landings   leftover variance, original and this set')
         for k in names:
             m = everyone if near is None else abs(G[k][:, 0] - G['orig'][:, 0]) < near; a, e, q = share('orig', k, m); b, eb = plain(G['orig'][:, 0], G[k][:, 0], m); t, et = plain(G['orig'][:, 0] - T['orig'], G[k][:, 0] - T[k], m)
-            print(f'{label[k]:27} {a:5.2f} +/- {e:.2f}   {b:5.2f} +/- {eb:.2f}            {t:5.2f} +/- {et:.2f}               {m.sum():5}      {q[1]:.0f} {q[2]:.0f}'); B[k, near] = a, e
-    j = [np.mean([B[k, near][0] for k in ('one', 'two')]) for near in (None, 10)]; print(f'mean of c and d: {j[0]:.2f} on all, {j[1]:.2f} where the search moves by less than 10')
+            print(f'{label[k]:27} {a:5.2f} +/- {e.std():.2f}   {b:5.2f} +/- {eb:.2f}            {t:5.2f} +/- {et:.2f}               {m.sum():5}      {q[1]:.0f} {q[2]:.0f}'); B[k, near] = a, e
+    for near in (None, 10):
+        a = np.mean([B[k, near][0] for k in ('one', 'two')]); e = np.mean([B[k, near][1] for k in ('one', 'two')], 0); print(f"mean of c and d, {'all' if near is None else 'where the search moves by less than 10'}: {a:.2f} +/- {e.std():.2f}, below e by {B['same', near][0] - a:.2f} +/- {(B['same', near][1] - e).std():.2f}")
+    for k in ('same', 'one', 'two'): # the playouts' whole gap, nothing taken off
+        x, y = [G[z][:, 1:] - G[z][:, 1:].mean(0) for z in ('orig', k)]; print(f"{label[k]}: playouts' own gap shared {(x.mean(1) * y.mean(1)).sum() / np.sqrt((x[:, 0] * x[:, 1]).sum() * (y[:, 0] * y[:, 1]).sum()):.2f}, the search moves its gap by {np.median(abs(G[k][:, 0] - G['orig'][:, 0])):.0f} points (median)")
+
 if __name__ == '__main__' and sys.argv[1] == 'read': read(sys.argv[2])

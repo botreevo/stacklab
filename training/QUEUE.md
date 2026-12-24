@@ -38,7 +38,7 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 
 **Everyone, from 24 December (Andrew):** save new screenshots and plots as AVIF (quality 60, 4:4:4), not PNG. It's about a seventh of the size.
 
-**Pull requests:** any stacked on another branch has a link to the comparison (`https://github.com/<owner>/<repo>/compare/<target>...<branch>`) on its first line, in every repo (Andrew, 25 December). Any that changes what people see shows screenshots: put them on their own branch with no history (one commit, no parent, only the pictures) and link them as `https://github.com/<owner>/<repo>/blob/<picture branch>/<file>.png?raw=true`. Never merge or delete that branch. In a public repo the pictures are public, so check them first.
+**Pull requests:** any stacked on another branch has a link to the comparison (`https://github.com/<owner>/<repo>/compare/<target>...<branch>`) on its first line, in every repo (Andrew, 25 December). Any that changes what people see shows screenshots. For a public repo, put them in `botreevo/pr-assets-public`, on a branch with no history named `<repo>-<PR number>`, as AVIF, and link them as `https://github.com/botreevo/pr-assets-public/blob/<branch>/<file>.avif?raw=true`. Never delete that branch. Everything there is public, so check each picture for private work, names and server details first. For a private repo, ask the coordinator where they go.
 
 **Speed-ups are checked where it matters:** a faster build must repeat a few of the slow one's races that ended early, not only ordinary ones.
 

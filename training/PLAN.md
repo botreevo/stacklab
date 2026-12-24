@@ -3568,7 +3568,21 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 
 ### 2. Life at 30, 50 and 60% Tetrises, at about 100 µs a move
 
-**Times are relative, fixed at 17:36 UTC before any threshold or price was set.** With nothing else running, this machine now takes 140 µs a move for the 40% player that took 101.9 on Turbo5's, though a plain loop runs as fast as ever. So each player is timed in turns with that one, on one core, and its time is given as their ratio times 101.9 µs. "95 to 110 µs" is a ratio of 0.93 to 1.08.
+**Times are relative, fixed at 17:34 UTC before any threshold or price was set.** With nothing else running, this machine now takes 140 µs a move for the 40% player that took 101.9 on Turbo5's, though a plain loop runs as fast as ever. So each player is timed in turns with that one, on one core, and its time is given as their ratio times 101.9 µs. "95 to 110 µs" is a ratio of 0.93 to 1.08.
+
+**Settings, fixed at 18:14 UTC before any life at them:**
+
+| Rate | Network | Price | Two ahead above | Whole search above | Rate, 2M pieces | µs a move | Levels for replays |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 30% | `steady40-61-long` | 4.25 times its own | -13 | -12 | 30.1% | 107 | -14, -11, -8, -4 |
+| 50% | the same | a quarter of it | -11 | -9.7 | 50.0% | 105 | -12, -9, -7, -4 |
+| 60% | `high-dial-1` | 27 million | -8 | -6 | 59.9% | 95 | -7.5, -6, -5, -3 |
+| 60% | `high-dial-3` | 27 million | -8 | -6 | 60.2% | 97 | -7.5, -6, -5, -3 |
+
+- **Every board gets the best 3 one ahead,** in all four, as at 40%. [Times](results/real-lives/curve-times.csv) are three blocks of 100,000 pieces, in turns with the 40% player.
+- **The two rates at 30 and 50%** were read with other thresholds (two ahead above -11 and -9, whole above -10 and -8). The timing blocks with the final ones gave the same to half a point.
+- **A slip in this plan:** I wrote that the 40% player searches 1 move in 3,000 to 4,000 whole. That was `steady40-54` with less search. This one is above -10 only 1 move in about 20,000. I keep to 1 in 3,000 to 4,000 for the others as written (about 1 in 3,000), so they're a little safer from the pruner's mistakes than the 40% one. It's paid for in their time.
+- **Levels** are where replays start and stages end. They follow each player's own scale of risk, since the usual -13 to -4 would put nearly every board of the dials in danger.
 
 One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
 

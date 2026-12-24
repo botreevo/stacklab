@@ -3366,3 +3366,29 @@ By Turbo9, asked by the coordinator. [Turbo5's curve](#how-far-does-search-take-
 - **It passes if** some share kept makes looking ahead at least six times as fast and keeps at least 95% of the gain in each of the four. Then lives are played by replay, by Turbo5 or me.
 - **Seen before this was fixed:** the 10,000-piece dial's pruner, untaught, on 3,000 one-ahead moves near ordinary play. Keeping 99% of its odds it's about seven times as fast and loses about a tenth of the gain.
 - **Weak point:** the points lost are dominated by a few dangerous boards, so the errors are wide. They're given, by parts of the run.
+
+**It passes offline** (11:45 UTC; taught on 1.76 million boards). At 90% of its odds, against the same search unpruned, errors over eight runs:
+
+| | Moves | Times as fast | Search's gain kept | Other choice made |
+|---|---:|---:|---:|---:|
+| One ahead, ordinary play | 63,808 | 13.6 | 98.9 ± 0.3% | 0.2% |
+| One ahead, towards danger | 96,192 | 10.1 | 98.1 ± 0.4% | 0.2% |
+| Two ahead, ordinary play | 65 | 8.7 | 98.0 ± 2.4% | 3.1% |
+| Two ahead, towards danger | 5,535 | 7.8 | 98.2 ± 1.2% | 0.4% |
+
+The speeds are flattered, as each share is tried after the last on boards already in memory. **So times are taken in play instead,** 2 million pieces a setting, all four cores busy as in Turbo5's table (replay seed 61, his 51). A few moves in a hundred are searched, so other work now matters more:
+
+| Setting | µs unpruned | µs pruned to 90% | Tetris rate, pruned |
+|---|---:|---:|---:|
+| Best 3 above -14.6, today's | 61 | 40 | 40.1% |
+| and two ahead above -12 | 104 | 40 | 40.2% |
+| and two ahead above -14 | 278 | 84 | 40.3% |
+| Best 3 above -15, two ahead above -14 | | 88 | 40.3% |
+| Best 3 on every board, 1.85 times the price | 584 | 154 | 40.3% |
+| and two ahead above -12 | 816 | 150 | 40.0% |
+| and two ahead above -14 | | 191 | 40.3% |
+
+**The lives (fixed 11:55 UTC, before any is played with the pruner).** By [`searchlives.py`](tools/searchlives.py), pruned to 90%, replays 10, 20, 20, 20, seeds 51 and 52 as Turbo5's:
+- **Five settings,** the ones under 100 µs first: today's search with two ahead above -12 and above -14; best 3 above -15 with two ahead above -14; then every board with two ahead above -12 and above -14.
+- **The pruner holds** if, over the settings Turbo5 also played unpruned on the same seeds, the lives pooled are not shorter by more than two joint errors. The expected error of that ratio is about 15%, so a loss of a tenth couldn't be seen. The offline figure is the finer test.
+- **The pick** is the longest life at up to 100 µs. As it's picked for being the best, its figure is then taken again on fresh seeds, 53 and 54, and only that one is quoted.

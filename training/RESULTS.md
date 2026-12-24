@@ -2928,19 +2928,20 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 
 ##### The same search at other Tetris rates: most of the life is lost past 40%
 
-**At about 100 µs a move, 40% isn't shown to live shorter than 30%, counted in Tetrises. Going from 40 to 50% costs about four times, and from 50 to 60% about 14 times.**
+**At about 100 µs a move, 40% isn't shown to live shorter than 30%, counted in Tetrises. Going from 40 to 50% costs about four times, from 50 to 55% four times again, and from 50 to 60% about 14 times.**
 
 | Tetris rate | Network | Tetrises a life | Pieces a life | µs a move, scaled | as timed here | Deaths at the last stage |
 |---:|---|---:|---:|---:|---:|---:|
 | 30.1% | `steady40-61-long` | 53.4M (36.4–78.5M) | 1.8 billion | 107 | 144 | 45 |
 | 39.9% | the same | 42.9M (34.7–52.9M) | 1.1 billion | 102 | 138 | 149 |
 | 50.0% | the same | 11.1M (9.1–13.5M) | 220 million | 105 | 142 | 181 |
+| 55.0% | the same | 2.7M (2.4–3.1M) | 49 million | 101 | 96, on another machine | 474 |
 | 59.9% | `high-dial-1` | 0.79M (0.69–0.92M) | 13 million | 95 | 128 | 756 |
 | 60.2% | `high-dial-3` | 0.72M (0.63–0.82M) | 12 million | 97 | 132 | 786 |
 
-- **All are replay estimates,** two seeds each and four at 40%. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M and 50% is 7.6–16.1M.
+- **All are replay estimates,** two seeds each and four at 40%. 55% was added by Turbo8, the same way. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M, 50% is 7.6–16.1M and 55% is 1.9–3.8M.
 - **30% isn't shown to be better than 40%:** 1.25 times, 0.80 to 1.93. Its error is 19.6%, just under the 20% I'd set, and its seeds had 19 and 26 deaths at the last stage, under the 30 wanted for trusting one alone.
-- **The network was trained for 40%.** At 30 and 50% it only gets another price on dying, 4.25 times its own and a quarter of it. One trained for either rate might live longer there, so these are what we have, not the most possible.
+- **The network was trained for 40%.** At 30, 50 and 55% it only gets another price on dying: 4.25 times its own, a quarter and a thirtieth of it. One trained for either rate might live longer there, so these are what we have, not the most possible.
 - **60% is other networks,** the two seeds of the dial for high rates, as this one tops out at about 59%. So the step from 50 to 60% is partly a change of network. The two aren't shown to differ, and neither is picked.
 - **That network can't reach 60%.** The lower its price on dying, the less each cut buys: a hundredth of its own gives 56.8%, a thousandth 58.4%, a ten-thousandth 58.7 to 58.9% and a millionth 59.3%. By then it lives far shorter than the dials do at 60%: about 287,000 Tetrises at 58.4%, and 56,400 in 46 million pieces of real play at 58.9% ([estimates](results/real-lives/estimates.csv), [real play](results/real-lives/direct.csv)). Those two aren't at equal time: they looked two ahead on about 5% of boards, not 1 in 1,000, and the machine was busy. That's more search than the table's rows, so at 100 µs they'd probably live no longer. (Added by Turbo8, from Turbo9's data.)
 - **The search** is the same in all: best 3 on every board, 90% of the pruner's odds. Two ahead starts at each player's own level of risk, on about 1 board in 1,000.
@@ -3849,6 +3850,23 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 - **On boards made dangerous on purpose it says nothing:** 10,000 of them, ten of which hold 76% of the variance, −188 ± 193 per 10,000 moves.
 - **The first half was unsettled,** with ten positions holding 63% of the variance. So the positions were doubled, and changed choices on the riskiest 2% of boards got 240 more playouts each, before the gain was read. The ten largest now hold 43%.
 - **Limits:** the judge is the same network and values the last board, so mistakes it shares with the player are missed, and deaths beyond 30 pieces count only as its forecast. Gains are of one change at a time, added up.
+
+**Four ahead adds 2.0 ± 0.6 to three ahead, for about 12 times its time on each move it is asked for.** On the first 100,000 of the same positions, asked when a rival is within 160 points:
+
+| | Over the record player | Added time a move, busy cores |
+|---|---:|---:|
+| Three ahead | +4.9 ± 1.0 | 8 ms, on every move |
+| Four ahead | +6.8 ± 1.0 | 63 ms, asked on 65% of moves |
+| **Four less three, paired** | **+2.0 ± 0.6** | |
+
+The two leads aren't settled at this size (ten positions hold 63% and 55% of the variance), but their difference is (45%). It isn't worth racing: 1,024 races asked within 40 points would take about 70 core-hours. [As printed](results/deeper-look-10000-four.txt).
+
+**At the record player's own time, +2.4 ± 0.5 of it is left,** on 200,000 positions that had no part in choosing the setting; always looking three ahead gives +4.9 ± 0.6 on them. It needed +2. The time comes from two savings:
+
+- A landing more than 250 points behind by the network alone isn't searched, except on the 2% of boards that stand to lose 0.8 of a Tetris or more. Without that exception, skipping is costly by forecast.
+- Three ahead is asked only when a rival is within 13 points.
+
+[The setting was picked](PLAN.md#the-deeper-look-at-the-records-own-time-fixed-24-december-2058-utc-before-any-forecast-or-playout-for-it) from eight on the other 200,000 positions, where they gave +2.5 to +3.6. Its time on a quiet core is still to be measured, and nothing here has been raced. [Files](results/deeper-look-own-time).
 
 [As printed](results/deeper-look-10000.txt), [every changed choice](results/deeper-look-10000.csv.gz), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).
 

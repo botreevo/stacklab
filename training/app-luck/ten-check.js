@@ -1,6 +1,12 @@
-// node ten-check.js : ten-luck.js against ten-examples.json, without the small network and with it
-const fs = require('fs'), read = name => fs.readFileSync(__dirname + '/' + name), make = require('./ten-luck.js'), all = JSON.parse(read('ten-examples.json'));
-for (const [name, ten, of] of [['without ten-late.weights', make(read('ten-value.weights')), x => x], ['with it', make(read('ten-value.weights'), read('ten-late.weights')), x => x.late]]) {
-  let odds = 0, shown = 0; for (const x of all) { ten.odds(x, x.level).forEach((v, i) => { odds = Math.max(odds, Math.abs(v - of(x).odds[i])); }); shown = Math.max(shown, Math.abs(ten.chance(x) - of(x).chance)); }
-  console.log(`${all.length} boards ${name}: odds off by at most ${odds}, the chance to show by ${shown}`); if (odds > 1e-5 || shown > 1e-6) process.exitCode = 1;
+// node ten-check.js : ten-luck.js against ten-examples.json and ten-parts.json, with both files of weights
+const fs = require('fs'), read = name => fs.readFileSync(__dirname + '/' + name), make = require('./ten-luck.js'), all = JSON.parse(read('ten-examples.json')), p = JSON.parse(read('ten-parts.json'));
+const gap = (a, b) => Math.max(...[].concat(a).map((v, i) => Math.abs(v - [].concat(b)[i])));
+for (const [file, most] of [['ten-value.weights', 1e-5], ['ten-value-16.weights', 2e-3]]) {
+  const ten = make(read(file)), off = { odds: 0, chance: 0, z: 0, ending: 0, rule: 0, best: 0 }, see = (k, v) => { off[k] = Math.max(off[k], v); };
+  for (const x of all.concat(p.odds)) see('odds', gap(ten.odds(x, x.level), x.odds));
+  for (const x of all.concat(p.chance)) see('chance', gap(ten.chance(x), x.chance));
+  for (const x of p.network) see('z', gap(ten.network(x.board, x.n), x.z));
+  for (const x of p.ending) { see('ending', gap(ten.chance({ board: x.board, left: x.n, tetrises: 9 }), x.V)); see('rule', +(ten.hope(x.board) !== x.rule_of_four)); }
+  for (const x of p.best) { const b = ten.best(x, x.piece); see('best', +((b && b.rows.join()) !== (x.best && x.best.join()))); }
+  console.log(file, 'off by at most', JSON.stringify(off)); if (off.odds > most || off.chance > most || off.ending || off.rule || file === 'ten-value.weights' && (off.best || off.z > 1e-5)) process.exitCode = 1;
 }

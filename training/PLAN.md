@@ -2696,3 +2696,41 @@ More boards with holes hardly help. Weighting by the value being lost does, on e
 - **If neither,** size isn't what limits us here, as far as these two networks can tell. It's written up and stops.
 - **Shown too:** the pair averaged against either 5x alone, which says whether better values of this kind still help at that depth.
 - **Cost:** about 7 core-hours, 1 hour 50 minutes on four cores. **I expect** level with the old network and 0.4 to 0.6 behind `five-pair-1`.
+
+## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:20 UTC, before any life at a new setting)
+
+Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life at 40%. The best player so far, `models/tetris-s24-36-24-96-steady40-54.bin` with the best 3 above log risk -14.6, makes [about 12 million](RESULTS.md#more-boards-searched-for-the-one-stage-40-player). Everything here is on the 16-bit build (`SWIFT=2`).
+
+**The tool:** [`searchlives.py`](tools/searchlives.py), replays as in `raredeaths.py` with a fourth stage, at log risk -4. That last step was where nearly all the error came from. On the -14.6 setting, seed 50, it gave 11.7M (10.0–13.7M) in half the time and with about half the error, against 12.2M before. It takes any network, so the better ones due tonight can go straight in.
+
+**What was looked at first:** time a move and Tetris rate at 20 settings on 60,000 to 200,000 pieces, and seconds a replay. No deaths were seen but the pilot's.
+
+- **Below about -15 it's nearly every board.** Ordinary boards sit near -15.5, so the time goes from about 110 to 550–730 µs, and the rate rises to 44%. That setting gets 1.85 times the price on dying, which brings it back to 40%.
+- **Two ahead costs little in play and a lot in replays,** which are spent on the boards it is for.
+
+**The curve,** cheapest first, by the time a move with all cores busy:
+
+| Setting | µs a move, first look |
+|---|---:|
+| Best 3, one ahead, above -10 | 48 |
+| Best 3 above -14.6 | 67 |
+| The same, two ahead (3 replies) above -10 | 79 |
+| The same, two ahead above -12 | 81 |
+| Best 6 above -14.6 | 72 |
+| Best 3 above -15 | 108 |
+| Best 3 above -14.6, two ahead above -13 | 125 |
+| The same, two ahead above -14 | 319 |
+| Best 3 on every board (above -16), 1.85 times the price | 580 |
+
+- **Pieces and replays:** 2M ordinary pieces a seed, which give the rate and the time. Replays a board at the four stages: 10, 20, 20, 20 with one ahead, 10, 5, 5, 5 with two.
+- **Seeds:** 51 for all nine, then 52 for every setting that isn't beaten on seed 51 by one at least as quick. The two are pooled, weighted by their errors. The pick is made on both, so the best one flatters itself a little.
+- **Rate:** a setting counts at 40 ± 0.5% over its pieces. One outside is run again with its price changed, and both are published.
+- **Time:** the frontier's settings are timed again with the other cores idle, over 2M pieces each.
+
+**Read as:**
+
+- **It levels off** where doubling the time gives less than 1.15 times the life, for that step and every later one.
+- **The estimate stops being trusted** where fewer than 30 deaths are seen at the last stage, or the two seeds differ by more than twice their joint error.
+- **Three ahead and more replies** (best 6 replies) aren't in it. They cost about 4 and 20 times as much to replay. If the deepest two-ahead settings are still climbing, one of them is tried next, with its cost stated first.
+
+**Then direct play** of the quickest setting whose pooled estimate reaches 25M, if the coordinator agrees. It can't say much: at 25M Tetrises a life a death comes every 625M pieces. Four hours on four cores is about 460M pieces at 125 µs, so probably no death or one. It could catch a badly wrong estimate, not confirm a good one.

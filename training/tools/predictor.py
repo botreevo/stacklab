@@ -91,7 +91,7 @@ orMore = lambda p: p[:, ::-1].cumsum(1)[:, ::-1]
 def noise(gap, var): return np.sign((gap ** 2 - var).mean()) * abs((gap ** 2 - var).mean()) ** .5 # root mean square less what luck gives
 if __name__ == '__main__':
     for s in sys.argv[2:]:
-        t = time.time()
+        began = time.time()
         if s == 'test': exec(open(os.path.join(HERE, 'tools/predictor_test.py')).read())
         else: globals()[s]()
-        print(s, f'done, {time.time() - t:.0f}s', flush=True)
+        print(s, f'done, {time.time() - began:.0f}s', flush=True)

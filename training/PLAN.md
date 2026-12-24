@@ -956,6 +956,67 @@ Its goal of 5 is made in 59.9% against 52.3% of games at weight 24, and 8.9% aga
 - **Better** if the mean of the 12 differences in how often the goal is made is above zero by more than two standard errors for each of the two networks. If only one is, it isn't confirmed.
 - **The top:** weight 0, goal 5, deals 5,600,000 on, 16,000 games for each, enough for a standard error near a quarter of a point. It holds if a loss of a point is ruled out: the difference less two standard errors is above -1. It's a loss if the difference is below zero by more than two.
 
+**Result, 02:33 UTC: better at the same handicap, on both networks. The top is not held.** ([every comparison](results/strengths-confirm.csv), [the networks](models/strengths-trial/))
+
+- **Same share of the say:** the trained networks make their goal more often by 3.95 ± 0.32 points (first) and 3.22 ± 0.33 (second), the mean of the 12. Confirmed by the rule above.
+- **Most of it is at the stronger settings and goals that are neither sure nor hopeless,** 6 to 8 points. At weight 100 the two networks don't agree on any gain.
+- **Full strength lost:** 93.75% and 93.14% make 5, against 95.17% for today's network: -1.43 ± 0.23 and -2.03 ± 0.23 points. It makes slightly more Tetrises (6.0 against 5.9), but by the goal that's a loss.
+
+How often the goal is made, untrained to trained (first network), then the differences in points for the first / second network. Standard errors are 0.1 to 1.4 points:
+
+| Weight | Goal 1 | Goal 3 | Goal 5 |
+|---|---|---|---|
+| 32 | 94% to 96%, +2.2 / +1.8 | 77% to 82%, +4.5 / +6.1 | 32% to 40%, +8.4 / +6.8 |
+| 40 | 89% to 93%, +4.0 / +2.9 | 66% to 73%, +7.7 / +7.3 | 18% to 24%, +6.2 / +6.5 |
+| 64 | 72% to 75%, +2.5 / -0.8 | 25% to 34%, +8.4 / +7.8 | 2% to 2%, +0.2 / +0.7 |
+| 100 | 32% to 34%, +2.1 / -0.6 | 2% to 3%, +1.2 / +0.1 | 0% to 0%, -0.1 / +0.0 |
+
+**What follows:** full strength should be today's network itself, unchanged, with the trained one for every weaker setting. That's two files and not one network. Whether a full-length run would win the top back isn't known: these were 450 updates, averaged over all of them, where today's network was averaged over its last 3,000.
+
+**How the real run could hold the top within one network** (on paper, 02:34 UTC, nothing built or tried)
+
+| Way | Is the top exact? | Time a move | Training |
+|---|---|---|---|
+| **More updates at full strength** | No. It can only be measured afterwards | As the mix | Longer, for the same learning at weak settings |
+| **A rate that falls** | No. The runs already do this, to a thirtieth, and at a tenth of the usual rate they still lost 1.4 and 2.0 points in 450 updates | As the mix | The same |
+| **Today's network frozen, only each setting's own biases learn** (74 numbers a setting) | Yes | As the mix | A few lines changed. It may be too little to learn with |
+| **Frozen, and a third network's output added** | Yes | Half as much again as the mix: three networks look at each landing instead of two | A bigger change |
+| **Frozen, with a correction to its weights** | Yes | As the mix | A small change |
+
+**I'd take the last one.** (It failed its test twice, below.) A setting's weights are today's + g x one learned correction of the same shape, plus its own biases, also corrections. g is the opinion's share of the say: 0 at full strength, .35 at weight 8, .92 at 170.
+- **At 0 it is today's network, bit for bit,** and it's never updated there. As the opinion fades the network slides back into today's, so there's no jump at the top.
+- **A move costs what the mix costs,** about two looks a landing instead of one. The weights are added up once, when the setting is chosen, not at every move.
+- **The file** is about twice today's, 210 KB more, plus the early copy.
+- **Training:** the trainer already takes a setting's weights out before an update and puts them back after, so the correction goes in those two places. No updates are spent on full strength. The 32,000 that a run of 48,000 gives the weak settings would take about 3.7 hours at 0.41 s each, instead of 4.7 for all of it.
+
+**Is that one network?** It has one shape, one slider and one set of learned corrections, but it stores two sets of weights. With g always 1 it would be the two-file answer above. The slide between them is what's new.
+
+**What isn't known:** whether the gain at weak settings survives in this form. A small g moves its correction a lot for a little change in play, so weight 8 could disturb the others. The test would be the same trial and the same 12 comparisons on new deals, about ten minutes with two seeds, before any real run.
+
+**The correction's test, fixed at 02:35 UTC before any of its games.** `CORRECT=1` in [`src/strengths.c`](src/strengths.c). Two seeds, 20261231 and 20270101, 300 updates at .0001, all at weak settings, which is what the earlier trials' 450 gave them. The same 12 comparisons, 2,000 deals each, 5,700,000 on. The two earlier networks play them too.
+- **It passes if** the mean of the 12 is above zero by more than two standard errors on both seeds, and the two seeds' mean gain isn't below the two earlier networks' by more than two standard errors of the difference, game by game.
+- **And** weight 0 is today's network's file, byte for byte, and plays its games move for move.
+
+**Result, 02:44 UTC: the correction fails its test.** ([every comparison](results/strengths-correction.csv))
+
+| Network, 2,000 new deals a comparison | Mean of the 12, points |
+|---|---:|
+| Correction, first seed | +0.88 ± 0.32 |
+| Correction, second seed | +0.57 ± 0.32 |
+| Earlier form, first and second seed | +4.25 ± 0.31 and +3.88 ± 0.31 |
+| Correction less the earlier form | -3.34 ± 0.30 |
+
+- The second seed misses two standard errors, and both are far below the earlier form, which repeats its gain on these deals.
+- **Full strength did what it should:** the same file, and the same 500 games as today's network and as the original player.
+
+**One retry, fixed at 02:45 UTC before its games.** A possible fault: the learner takes its usual step in a setting's weights, and that is divided by g to change the correction. So a setting with g = .35 moves the correction 2.8 times as far as one with g near 1, and everyone else gets that. Now the step is multiplied by g first, so all settings move the correction alike. Nothing else changes. Seeds 20270102 and 20270103, deals 5,900,000 on, the same pass mark. It's the second attempt at this form, and there won't be a third before Andrew has chosen.
+
+**The retry fails too** (02:54 UTC, [every comparison](results/strengths-correction-retry.csv)): +0.44 ± 0.32 and +0.46 ± 0.31 points, against +3.55 ± 0.31 and +3.29 ± 0.32 for the earlier form on the same deals. The difference is -2.97 ± 0.31. **So the correction is dropped, two attempts, and the uneven steps weren't the reason.** Full strength was exact again.
+
+- **The earlier form has now shown its gain on three sets of deals,** 3.2 to 4.3 points, always the same two networks.
+- **What may explain it, untested:** a third of the earlier form's updates are at full strength, and the correction has none. I left them out as a saving. They may be what helps the weaker settings, for instance by keeping the shared layers from drifting towards the weak ones. It isn't how far the network moved: 3.5 and 3.6 (root of the summed squares of the changes) for the earlier form and the retry at weight 52.
+- **What stands:** two files. Today's network at full strength, and the earlier form for the rest, with its full-strength updates kept, so 4.7 hours and not 3.7.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.
@@ -1678,7 +1739,21 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 **The starts (21:54 UTC): seed 61 goes on.** All four make 46 to 51% Tetrises. Columns 1 and 10 together have 94.9% of them for seed 61 (column 10 alone 94.7%), 55.8% for 62, 73.4% for 63 and 32.8% for 64. So three of the four count, and 61 would under either reading of the rule.
 
-**The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. The long finish is training.
+**The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. 
+**The long finish (24 December, 02:40 UTC): 5.63M (4.68–6.76M), so the recipe repeats.** Seed 47 gives 5.70M and 48 gives 5.56M, at a 39.9% rate. The main well was column 10 at the quarter mark (98%) and at the end (80%). [Results](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
+
+### Twice as long: 100,000 updates (fixed 24 December, 02:46 UTC, before this run started)
+
+From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling again still pay?
+
+- **Why not a larger network first:** the [287,170-weight dial](RESULTS.md#a-dial-at-287170-weights) made 1.19 and 0.95 times what this size did at equal updates, for more than twice the time a move. This size with [more boards searched](RESULTS.md#more-search-for-the-115670-weight-dial) already gets about twice the lives for less time than that.
+- **The run:** seed 61 from the same saved state at 4,000 updates, nothing changed but the length: `ALL=100000`, the learning rate falling over the last 25,000. One start.
+- **Judging:** against seed 61 at 50,000 updates, both at a 40% rate with the usual search, on replay seeds 49 to 56, 2M pieces each. Neither has been scored on those. 47 and 48 aren't used. Eight seeds each should put about 6 or 7% on the ratio, so 1.2 times would show.
+- **Longer training pays** if the ratio is at least 1.2 and its 95% interval is above 1. **It has mostly levelled off** if the ratio is under 1.1. Anything else is a small or unsettled gain, and is reported as that.
+- **Stop at 70,000 if it isn't getting better** (asked for by the coordinator, added 02:47 UTC, still before the run started). Compared with seed 61 at 37,000 updates, not at 50,000: the learning rate hasn't fallen yet at 37,000 or 70,000, and it had at 50,000. Same rate and search, replay seeds 57 and 58. It stops if 70,000 makes no more than 37,000. The price must also still hold the rate. The main well is reported, whatever it is.
+- **At the end, more boards searched as well:** best 3 above -13.6, the version that holds the record at 12.2M. This is for the record and doesn't change the verdict above.
+- **Reported together:** Tetrises a life, Tetris rate, percent of max on 1M pieces, core-hours, and the time a move for both searches.
+- **Time:** 70,000 updates about 07:00 UTC, its check about 07:45, training ends about 09:40, scores about 13:00.
 
 ## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:20 UTC, before any of these starts)
 
@@ -1713,6 +1788,7 @@ At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-
 - **Equal time a move:** the quicker network starts its search at a lower risk, until its time a move is within 5% of the other's at -10. That's set on an idle core with `SWIFT=1`, both taking turns, before any life at that setting is estimated. Then the same replays.
 - **At equal time it's level** from 2.7M to 6.1M, within 1.5 times either way. Under 2.7M it's worse, over 6.1M better. Replay error is about 10% on each side, and one start each says little about training luck, so a narrower band would claim too much.
 - **Settings, fixed at 01:55 UTC before any life was estimated:** seed 87 finished at 19,500 updates with 96.5% of its Tetrises in column 10. Its price is 77,321 Tetrises a life, from the table; on 1M other pieces that gives 39.6% without search and 39.7% with it. At -10 it takes 0.42 of the other network's time a move, so for equal time it searches above **-11.5** (0.956 ± 0.004, a core each, 300,000 pieces a time). Below about -12 it would search on nearly every move, at six times the time.
+- **The equal-time replays had to change (03:00 UTC), before they gave any figure.** Starting where the search starts, at -12, they found 2 and 3 risky spells in 2M pieces, and a replay hardly ever ends, because this network's risk is seldom below -13. I stopped them unfinished. [`tools/searchedlives.py`](tools/searchedlives.py) is made for that: it searches in the ordinary play too, so it picks its own first level. Same seeds, 2M pieces each. As a check, 60M pieces of direct play at the same setting, seed 91. Seed 47 with the same search had already finished, at 276,000.
 - **Expected:** worse with the same search, perhaps 1 to 2M, and near the lower edge at equal time. Lives have grown steeply with size before ([five times from 13,342 to 51,898 weights](RESULTS.md#tetrises-per-life-against-size)).
 - **Cost:** about 3 core-hours with the judging.
 
@@ -1923,6 +1999,8 @@ From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8%
 - **It isn't the same luck:** the seed gives the same first weights and pieces, but the runs part at once. Looking further also makes a death cost more beside its price, because the pieces that would have followed count: about 22 Tetrises against 7.
 - **Times:** 4,000 updates by about 02:20, the look by about 02:45.
 
+**Closed, 02:42 UTC: 62.2%, with the price on its floor all along** ([results](RESULTS.md#one-stage-from-random-weights-at-a-65-tetris-rate-it-doesnt-get-there)).
+
 **First read at 42,900 updates, without search:** 10,000-piece races, block 0, all 256, the price of a life following the pieces left by its own rate table, against the finished larger dial on the same pieces, luck out by high dial 1. **It goes on if it isn't behind by more than 2 standard errors.** Topping out is reported beside it.
 
 **If it goes on:**
@@ -1951,6 +2029,16 @@ The larger dial is our best player at 10,000 pieces, but at 1,000 it loses to th
 | 2,000 | +1.14 ± 0.52 | +0.86 ± 0.97 | 20 |
 
 The gain is real but small, and it's flattered a little by being the best of three. It costs time as well: the record player is slower a move.
+
+**Beside it: what would more search bring the larger dial?** A look, not a test: block 1, races 0–63, two ahead, its own pruner, luck out, less the confirmed player (best 3, 1 reply, kept to 80%) on the same pieces ([races](results/late-10000/more-search.csv)). Times are with `SWIFT=1`, on a busy machine:
+
+| Search | Kept | Tetrises | ms a move (confirmed player: 0.63) |
+|---|---:|---:|---:|
+| Best 3, 1 reply | 97% | +6.0 ± 3.8 | 1.02 |
+| Best 3, 2 replies | 95% | +5.7 ± 3.2 | 1.36 |
+| Best 6, 3 replies | 97% | +11.3 ± 3.7 | 3.98 |
+
+So six times the time buys about 11 Tetrises, 1.7%.
 
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
 
@@ -2010,6 +2098,8 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
 ## How much more is there in playing to win? (fixed 24 December, 01:05 UTC, before any of its test games)
+
+**Done, 02:28 UTC: +4.6 ± 0.5 points after 10 pieces and +5.0 ± 0.8 after 30, so there's worthwhile room.** [Result](RESULTS.md#how-much-more-there-is-in-playing-to-win). A fit comes next, with its own plan.
 
 [Playing to win](RESULTS.md#where-playing-to-win-gets-its-edge) takes 52.5 ± 0.4% of games from the best 340 player. How many points of win share does it still give away by judging landings wrongly, and where? The best 340 player's own gain came from playouts, so if there's room the same step is tried here. Requested by the coordinator. Turbo6.
 

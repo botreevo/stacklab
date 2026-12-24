@@ -1253,6 +1253,31 @@ These were picked from the boards where its own forecast sees the most to gain, 
 
 Three each [when level](results/win/edge-boards-level.png) and [one ahead](results/win/edge-boards-ahead.png).
 
+### How much more there is in playing to win
+
+**About 4.6 ± 0.5 more points of win share a game, by playing its close calls out: nearly twice the edge it has now.** So 52.5% isn't the limit, though a network will hold only part of this. [The plan](PLAN.md#how-much-more-is-there-in-playing-to-win-fixed-24-december-0105-utc-before-any-of-its-test-games) was fixed first, and asked for 1.5. 360 new deals from empty boards, 130 lines, the player that aims to win against the best 340 player, played once.
+
+At 12,050 of its moves, its own landing and up to three others within 1 point of it were each played on for 10 pieces, 128 times on the same pieces. The best was then scored on 128 new playouts. *Room* is the mean gain at a move times the moves in a game.
+
+| room, points of win share a game | share of moves | after 10 pieces | after 30 pieces | landings changed a game |
+|---|---:|---:|---:|---:|
+| **whole game** | | **+4.6 ± 0.5** | **+5.0 ± 0.8** | 22.7 of 337 |
+| behind | 28% | +1.6 ± 0.3 | +1.9 ± 0.5 | 6.7 |
+| level | 36% | +1.8 ± 0.3 | +2.1 ± 0.5 | 8.3 |
+| ahead | 36% | +1.2 ± 0.2 | +1.0 ± 0.4 | 7.7 |
+| 100 to 130 lines left | 28% | +1.0 ± 0.2 | +0.8 ± 0.2 | 6.1 |
+| 60 to 99 | 30% | +1.1 ± 0.2 | +1.2 ± 0.3 | 6.2 |
+| 30 to 59 | 21% | +1.1 ± 0.2 | +1.2 ± 0.4 | 4.7 |
+| 1 to 29 | 20% | +1.4 ± 0.3 | +1.7 ± 0.6 | 5.8 |
+
+- **It's spread over the game.** Behind, level and ahead all have some, and so does every stage. For each move it's a little richer when behind and in the last 30 lines.
+- **Ahead has room too,** though [aiming to win gains nothing there today](#where-playing-to-win-gets-its-edge).
+- **Half of it is in about two landings a game.** The tenth of the changes with the largest lead when they were chosen gain 1.0 point each on new playouts, +2.3 a game. The half with the smallest lead gain 0.04 each.
+- **The network isn't just agreeing with itself:** 30 pieces on, where it has less say, the gain is no smaller (+0.3 ± 0.5).
+- **The check on the measure is only a rough one.** The Tetris player's own landings should cost about 2.5 points a game, from whole games. They cost 2.7 ± 1.0 after 10 pieces and 1.2 ± 1.0 after 30: both fit, neither pins it down.
+- **Limits:** it's the gain of changing one landing and then playing as now, added up over the game. The players that play on don't search. It's room for this way of choosing: perfect choices would find more. At 340 pieces a network fitted to playouts kept [about a sixth](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) of what they knew, which here would be under a point.
+- [Every candidate](results/win/room.csv.gz), [`tools/winroom.sh`](tools/winroom.sh) to make them and [`tools/winroom.py`](tools/winroom.py) to read them.
+
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive
@@ -2150,7 +2175,7 @@ All with search, on the replay seed used for the dials above. Quick estimates, 9
 
 #### One stage from random weights, held at a 40% Tetris rate
 
-**A new 115,670-weight player, trained from random weights in one stage, makes about 6.2M Tetrises a life at a 40% Tetris rate. That is about twice the edge-well dials (2.1 times, 1.7–2.5).** It is one start, and it had 50,000 updates against their 19,500, so on its own it doesn't say whether the recipe or its length did it. A second start at the dials' length, below, says the recipe is at least part of it.
+**Trained from random weights in one stage, the 115,670-weight player makes about 6M Tetrises a life at a 40% Tetris rate, twice the edge-well dials. It did so from both starts tried: 6.2M and 5.6M against 2.96M.** They had 50,000 updates against the dials' 19,500. Stopped at 19,500, the second start makes 4.1M, 1.4 times the dials, so both the recipe and the length help. The first start:
 
 All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](results/tetris-larger-steady40.csv), network `models/tetris-s24-36-24-96-steady40-54.bin`.
 
@@ -2182,11 +2207,24 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **By the rule set before training, it's the recipe and not only the length** (at least 3.8M). It's close: the interval reaches down to 3.4M, which would have counted as level.
 - **Cost:** about 8 core-hours, 3.5 of them for its four starts.
 - **Three of its four starts counted,** by a wider rule fixed beforehand: columns 1 and 10 together have at least half of the Tetrises. Seed 61 had 95% in column 10. At the end column 10 has 87% and column 9 has 11%.
-- The same start is going on to 50,000 updates, to see if 6.2M repeats.
+
+**Taken on to 50,000 updates, the second start makes 5.63M Tetrises a life (4.68–6.76M), 1.9 times the dials (1.5–2.4). So the first start wasn't a lucky one.** By the rule set before training, the recipe repeats (at least 4.4M). Network `models/tetris-s24-36-24-96-steady40-61.bin`, played at 2,700,011,566 points a life.
+
+| Start | Updates | Replay seeds 47, 48, 49 | Together | Times the dials |
+|---|---:|---|---:|---:|
+| 54 | 50,000 | 6.39M, 6.48M, 5.79M | 6.20M (5.31–7.24M) | 2.1 (1.7–2.5) |
+| 61 | 50,000 | 5.70M, 5.56M | 5.63M (4.68–6.76M) | 1.9 (1.5–2.4) |
+| 61 | 19,500 | 3.51M, 4.96M | 4.07M (3.39–4.88M) | 1.4 (1.1–1.7) |
+
+- **Score:** 49.7% of max at a 39.9% rate, 1M pieces with search, no deaths.
+- **The longer training gives 1.4 times the short one (1.1–1.8),** from the same state at 4,000 updates.
+- **The well stayed at the edge:** column 10 has 80% of the Tetrises and column 9 has 18%, much as for seed 54.
+- **Cost:** about 13 core-hours with its four starts. The first start's 19 was partly a slower machine.
+- **All eight short starts learned to make Tetrises,** and five had an edge well by the wider rule. Two finished players don't show how often the recipe fails later on.
 
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 
-**The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts.** Neither player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. Both were stopped by rules fixed beforehand, before any race.
+**The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts, nor looking further ahead.** No player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. All were stopped by rules fixed beforehand, before any race.
 
 The aim was a better 10,000-piece player. 65% without search is where the [larger dial for high rates](results/dial/larger-high-plan.md) plays such a race; with search that dial makes 69.6%. All rates below are without search.
 
@@ -2194,16 +2232,18 @@ The aim was a better 10,000-piece player. 65% without search is where the [large
 |---|---:|---:|---:|---:|
 | Seed 71 | 20,000 | 62.3% | 13 | 10 |
 | Seed 74 | 12,500 | 64.0% | 14 | 10 |
+| Seed 74, looking 333 pieces ahead | 12,500 | 62.2% | 7 | 10 |
 | Larger dial, [rate table](results/dial/rate-table-larger-high-1.csv) | 42,900 in all | 68.8% | 9 | 14 |
 | The same | | 64.8% | 0.6 (3 deaths) | 290 |
 
-- **Rates and deaths** are over the last 2,000 updates for the two new players, about a million pieces each, and 500,000 pieces a row for the dial.
+- **Rates and deaths** are over the last 2,000 updates for the new players, about a million pieces each, and 500,000 pieces a row for the dial.
 - **More time at the full learning rate wasn't helping.** Seed 71 stayed between 61 and 63% for its last 5,500 updates, and seed 74 between 63.6 and 64.7% from 7,000 on.
 - **The falling learning rate wouldn't have closed the gap.** Neither run reached that phase. It added about 1 to 1.5 points to the larger dial of seed 2 ([log](results/dial/log-larger-high-dial-2-stage1.csv)). That would have brought seed 74 to about 65%, still dying many times as often as the dial does there.
-- **Why isn't known.** The recipe looks 100 pieces ahead and the dial 333, and the dial grew from a player that already made 40% Tetrises safely. Neither difference was tested alone.
+- **Looking further ahead isn't what was missing.** The recipe looks 100 pieces ahead and the dial 333. Given the dial's 333, seed 74 made a lower rate, 62.2%, and died half as often. Both fit a dearer death: the pieces that would have followed count too, about 22 Tetrises against 7. It was still far below the dial. Its well settled in column 10 (92%), so a split well wasn't what held it back either. One run.
+- **What's left isn't known.** The dial grew from a player that already made 40% Tetrises safely, and had 3.4 times the updates in all. Neither was tested alone.
 - **The starts:** 71 was the lowest of four that counted. 74 was picked after seeing all four and after 71 failed, as the likeliest to get there, so its failure says more than a win would have.
 
-Logs: [71](results/one-stage-65/log-71.csv), [74](results/one-stage-65/log-74.csv). Settings and rules in [PLAN.md](PLAN.md).
+Logs: [71](results/one-stage-65/log-71.csv), [74](results/one-stage-65/log-74.csv), [74 looking 333 ahead](results/one-stage-65/log-74-look-333.csv). Settings and rules in [PLAN.md](PLAN.md).
 
 #### More search for the 115,670-weight dial
 

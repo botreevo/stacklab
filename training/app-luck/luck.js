@@ -1,14 +1,16 @@
-// Luck for the TurboStack app: the odds of the seven pieces for a board and a level from -2 to +2. A reference to port from: README.md says it in words.
+// Luck for the TurboStack app: the odds of the seven pieces for a board and a level, 0 for an even deal. -2 to +2 are measured and there's no limit past them. A reference to port from: README.md says it in words.
 // It uses the app's own Zen network (src/zen.wac) as it is, so there are no new weights. Sums inside the network are 32-bit, as there; everything after it is 64-bit.
 //   const luck = makeLuck(bytes);          // the 19,972 bytes that src/zenweights.wac decodes to
 //   luck.odds(rows, linesLeft, level)      // seven odds that add up to 1, for I O J L S Z T. rows: 20 numbers from the top, column j at bit 9 - j, as Board.rows
 //   luck.worths(rows, linesLeft)           // what the odds come from: each piece's best points now plus to come
 //   luck.deal(odds, u)                     // the piece for a number from 0 up to 1, in a solo game
-//   luck.shared(today, odds, seed, turn)   // the piece for one player in a room, where everyone shares the draws
+//   luck.shared(today, odds, seed, turn)   // the piece for one player in a room, where everyone shares the draws. For the referee alone: its numbers give the seed away
+//   luck.race(words, odds)                 // the same from eight random numbers that can be sent to a page for one turn, and luck.fair(words, odds, piece) for the referee to check its answer
 (function (root) {
   'use strict';
   const f = Math.fround, POINTS = [0, 40, 100, 300, 1200], SCALE = 3700;
-  const PULL = [[-2, -2.3], [-1.5, -1.5], [-1, -1], [-0.5, -0.5], [0, 0], [0.5, 0.5], [1, 1], [1.5, 1.65], [2, 2.4]]; // level to pull, straight lines between
+  const PULL = [[-2, -2.3], [-1.5, -1.5], [-1, -1], [-0.5, -0.5], [0, 0], [0.5, 0.5], [1, 1], [1.5, 1.65], [2, 2.4]]; // level to pull, straight lines between, and on past the ends as steeply as below: no limit
+  const PAST = { up: 1.5, down: 1.6 }; // the pull a whole level adds beyond +2 and -2
   const GRIDS = [[0x00F0, 0x2222], [0x0660], [0x0E20, 0x44C0, 0x8E00, 0x6440], [0x0E80, 0xC440, 0x2E00, 0x4460], [0x06C0, 0x4620], [0x0C60, 0x2640], [0x0E40, 0x4C40, 0x4E00, 0x4640]];
   const TURNS = GRIDS.map(p => p.map(g => { const c = []; for (let k = 0; k < 16; k++) if (g >> 15 - k & 1) c.push([k >> 2, k & 3]); return c; }));
   const BASIS = [2.00500878e-37, 5.38018616e-32, 5.31109225e-27, 1.92874985e-22, 2.57675711e-18, 1.26641655e-14, 2.28973485e-11, 1.52299797e-8, 3.72665317e-6, 0.000335462628, 0.0111089965, 0.135335283, 0.606530660, 1, 1, 1].map(f);
@@ -43,20 +45,25 @@
       let v = 0; for (let k = 0; k < 32; k++) v = f(v + f(act(h[k]) * w[4928 + k])); return f(v * 1000);
     }
     const worths = rows => TURNS.map((_, piece) => { let best = -Infinity; for (const a of landings(rows, piece)) { const v = POINTS[a.lines] + (a.over ? 0 : forecast(a.rows)); if (v > best) best = v; } return best === -Infinity ? 0 : best; });
-    const pull = level => { const l = Math.min(2, Math.max(-2, level)); for (let i = 1; i < PULL.length; i++) if (l <= PULL[i][0]) { const [a, p] = PULL[i - 1], [b, q] = PULL[i]; return p + (q - p) * (l - a) / (b - a); } };
+    const pull = level => { if (!Number.isFinite(level)) throw new RangeError('luck level'); if (level > 2) return 2.4 + PAST.up * (level - 2); if (level < -2) return -2.3 + PAST.down * (level + 2); const l = level; for (let i = 1; i < PULL.length; i++) if (l <= PULL[i][0]) { const [a, p] = PULL[i - 1], [b, q] = PULL[i]; return p + (q - p) * (l - a) / (b - a); } };
     function odds(rows, linesLeft, level) {
       if (!level) return Array(7).fill(1 / 7);
-      const v = worths(rows, linesLeft), top = Math.max(...v), e = v.map(x => Math.exp(pull(level) * (x - top) / SCALE)), sum = e.reduce((a, b) => a + b, 0); return e.map(x => x / sum);
+      const v = worths(rows, linesLeft), by = pull(level), top = by > 0 ? Math.max(...v) : Math.min(...v), e = v.map(x => Math.exp(by * (x - top) / SCALE)), sum = e.reduce((a, b) => a + b, 0); return e.map(x => x / sum);
     }
     const deal = (p, u) => { let c = u * p.reduce((a, b) => a + b, 0), k = 0; for (; k < 6; k++) if ((c -= p[k]) < 0) break; return k; };
-    // In a room: everyone's piece for a turn from one set of random draws. today: the piece the app deals now for that turn, floor(7 x mulberry32). turn: from 0. seed: the match's, 32 bits
+    // The same from numbers the referee sends: words, eight whole numbers from 0 to 2^32 - 1 that nobody could work the match's secret out of. words[0] is today's piece, the rest the waits
+    const today = words => Math.floor(words[0] * 7 / 4294967296), times = (words, p) => { const t = today(words), wait = p.map((_, i) => -Math.log((words[i + 1] + 0.5) / 4294967296)), first = wait[t] / 7; return p.map((q, i) => (i === t ? first : first + wait[i]) / q); };
+    const race = (words, p) => { const t = times(words, p); let k = today(words); for (let i = 0; i < 7; i++) if (t[i] < t[k]) k = i; return k; };
+    // Whether a page that says it was dealt `piece` can be right: it's the referee's own answer, or so close that a last bit could decide it
+    const fair = (words, p, piece) => { const t = times(words, p); return t[piece] <= Math.min(...t) * (1 + 1e-6); };
+    // In a room, on the referee alone: `mix` runs backwards, so a page that got these waits could work out the seed and every piece to come. Everyone's piece for a turn from one set of random draws. today: the piece the app deals now for that turn, floor(7 x mulberry32). turn: from 0. seed: the match's, 32 bits
     const mix = x => { x = Math.imul(x ^ x >>> 16, 0x7feb352d); x = Math.imul(x ^ x >>> 15, 0x846ca68b); return (x ^ x >>> 16) >>> 0; };
     function shared(today, p, seed, turn) {
       const h = mix(seed ^ mix(turn + 0x3c6ef372 | 0)), wait = p.map((_, i) => -Math.log((mix(h + Math.imul(i, 0x9e3779b9) | 0) + 0.5) / 4294967296)), first = wait[today] / 7;
       let k = today, low = first / p[today]; for (let i = 0; i < 7; i++) if (i !== today) { const e = (first + wait[i]) / p[i]; if (e < low) { low = e; k = i; } }
       return k;
     }
-    return { odds, worths, forecast, landings, deal, pull, shared };
+    return { odds, worths, forecast, landings, deal, pull, shared, race, fair };
   };
   if (typeof module !== 'undefined') module.exports = root.makeLuck;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

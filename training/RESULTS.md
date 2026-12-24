@@ -2739,6 +2739,27 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 [Every life](results/tetris-steady40-far.csv), by [`searchlives.py`](tools/searchlives.py). Fixed beforehand, with each change dated, in [PLAN.md](PLAN.md#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting).
 
+#### Training the 40% player on its own search: no better than the same training without
+
+**Letting the search choose the moves and teach the values in training makes 1.18 times the Tetrises a life of the start (1.02–1.36). The same training without it makes 1.22 times (1.08–1.38), for a sixth of the computing.** Sought over plain is 0.97 (0.85–1.10). So what gain there is comes from training longer, and none shows from the search. The mark was 1.3 times the start, so it stops here.
+
+Both went on from `steady40-54` for 4,000 updates with the rate falling, seed 101. Lives are replay estimates on seeds 55 to 58, all three played with best 3 one ahead, each set to a 40% rate and the start's share of moves searched. 95% intervals, of replay luck only.
+
+| | Tetrises a life | Times the start | Each seed | Tetris rate | Moves searched | Training, core-hours |
+|---|---:|---:|---:|---:|---:|---:|
+| Start | 11.4M (10.4–12.5M) | 1 | 10.9, 10.9, 12.8, 10.9 | 40.2% | 3.7% | |
+| Sought: search in training | 13.4M (12.1–14.9M) | 1.18 (1.02–1.36) | 14.2, 12.7, 14.5, 12.6 | 40.1% | 3.6% | 5.0 |
+| Plain: the same without | 13.8M (12.8–15.0M) | 1.22 (1.08–1.38) | 12.8, 15.2, 15.8, 12.3 | 40.4% | 3.8% | 0.8 |
+
+- **For this pair of networks,** search in training adding more than about a tenth to the life is ruled out. And plain had a sixth of the computing, so at equal computing sought would look worse if anything.
+- **It did learn something else.** At the start's own price the sought network makes a 44.9% Tetris rate and searches half as many boards: it takes itself to be safer, as a player that searches is. It needed 3.1 times the price to come back to 40%, and then lives no longer than plain. Plain needed no change.
+- **One training seed each,** so luck in training isn't in the intervals. Another seed could put either one ahead, and could move sought across the 1.3 mark. Neither gain over the start is confirmed on a second seed.
+- **Only one ahead was tried,** in training and in play. Two ahead in training might do more, but nothing here points to it.
+- **More training paying isn't new:** [`steady40-61-long`](#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) gained the same way and makes 13.0M at this search, on other seeds.
+- **No life was estimated without search.** The rates there are 39.8% for the start, 40.0% sought and 40.4% plain.
+
+[Settings tried](results/sought/settings.csv), lives of the [start](results/sought/lives-start.csv), [sought](results/sought/lives-sought.csv) and [plain](results/sought/lives-plain.csv) (their times are from a busy machine), logs of [sought](results/sought/log-sought.csv) and [plain](results/sought/log-plain.csv). Networks `results/sought/sought.bin` at a price of 8844967307.54067, searching above -15.645, and `results/sought/plain.bin` at the start's price, above -14.6. Tools: [`sought.sh`](tools/sought.sh), [`sought_ratios.py`](tools/sought_ratios.py). Rules in [PLAN.md](PLAN.md).
+
 #### More boards searched for the one-stage 40% player
 
 **Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Those are replay estimates.

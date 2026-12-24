@@ -1,13 +1,13 @@
 """Does a setting's mistake recur at the other settings, on the same boards?
-units_same.py GAMES MODELS LOOKS JUDGE FULL OUT.csv
+units_same.py GAMES MODELS LOOKS JUDGE FULL OUT.csv [SETTINGS SOURCES]
 GAMES has N.moves (looks play); MODELS has N.bin; LOOKS is a looks build for goals networks (DROP=1);
 JUDGE is the judge build; FULL the full-strength network. Boards: 3,000 random moments each from the
-games of settings 1, 8 and 64. A mistake costs .05 Tetrises or more by full strength's judgement."""
+games of settings 1, 8 and 64, or of SOURCES. SETTINGS and SOURCES are names with commas. A mistake costs .05 Tetrises or more by full strength's judgement."""
 import random,subprocess,sys,numpy as np
-G,M,LOOKS,JUDGE,J,OUT=sys.argv[1:]
-S=[1,2,3,4,5,8,16,32,64]
+G,M,LOOKS,JUDGE,J,OUT=sys.argv[1:7];MORE=[x.split(',') for x in sys.argv[7:9]]
+S=MORE[0] if MORE else [1,2,3,4,5,8,16,32,64]
 r=random.Random(3);B=[]
-for n in (1,8,64):
+for n in MORE[1] if MORE else (1,8,64):
     L=[l.split() for l in open(f'{G}/{n}.moves')];prev={}
     rows=[]
     for m in L:

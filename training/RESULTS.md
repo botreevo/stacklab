@@ -1392,7 +1392,7 @@ The win shares have luck out too.
 
 ### Where playing to win gets its edge
 
-**There is an edge from empty boards: 52.5 ± 0.4% of games won against the best 340 player itself, in the same time per move. It arises about equally when behind and when level, and none is seen when ahead.** [The plan](PLAN.md#where-does-playing-to-win-get-its-edge-fixed-23-december-2100-utc-before-any-of-its-test-games) was fixed first. 8,000 new deals from empty boards, 130 lines, search up to three ahead, played once.
+**There is an edge from empty boards: 52.5 ± 0.4% of games won against the best 340 player itself, at equal time in the ordinary build ([the faster one](#the-win-player-in-the-faster-build) is still 10% short of that). It arises about equally when behind and when level, and none is seen when ahead.** [The plan](PLAN.md#where-does-playing-to-win-get-its-edge-fixed-23-december-2100-utc-before-any-of-its-test-games) was fixed first. 8,000 new deals from empty boards, 130 lines, search up to three ahead, played once.
 
 | win share over 50, points | luck out, with the twin's too (fixed as the measure) | luck out | plain |
 |---|---:|---:|---:|
@@ -1482,7 +1482,7 @@ The check: on 240 new deals, today's player that aims to win plays its games aga
 - **It did learn something, but that didn't reach its play.** On 300 deals it hadn't seen, its error on the gaps between landings fell by 0.018 ± 0.008, from 0.558 (points squared), and choosing one piece ahead it gained 0.42 ± 0.13 points a deal on the sampled moves. It was the best of four on those deals, so both flatter it. The player in the check looks up to three ahead, which may already find what the network learned. That wasn't tested.
 - **Four times the labels helped little:** the error was 0.542 after 80,291 positions and 0.539 after 313,591.
 - **Seeing the lines left, alone,** gave +0.2 ± 0.3 and +0.3 ± 0.3 on 120 development deals for two seeds. That's no clear gain either way.
-- **So 52.5% stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. [A few playouts during play](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) do no better than more search. A larger network hasn't been tried.
+- **So 52.5%, at equal time in the ordinary build, stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. [A few playouts during play](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) do no better than more search. A larger network hasn't been tried.
 - **Limits:** today's network plays on after each landing, which leans a little to today's player. A difference of a few tenths either way can't be seen here.
 - [Every changed landing](results/win/close-calls-gate.csv.gz), read by [`tools/wingate.py`](tools/wingate.py); [`src/winfit.c`](src/winfit.c) makes the labels, the fit and the check.
 
@@ -1507,6 +1507,14 @@ The check: 480 new deals of 130 lines. Today's player that aims to win plays its
 - **Would it carry over to 340 pieces? Probably not.** There, [playing close calls out](#playing-close-calls-out-while-it-plays) with 64 playouts a landing gained 0.12 ± 0.05 Tetrises a race for over 100 times the time, and 256 gained 0.23 ± 0.06. Three times the search buys about 0.12 too. A few playouts would have to beat that, with the same trouble finding the right calls. That's an argument from those figures, not a test.
 - **Limits:** the gain is of changing one landing and then playing as now, added up over the game. The same network judges the playouts that choose and the ones that score, though the scoring ones go on 20 pieces longer or more. The rule, lengths and prices were picked from about 20 settings on 100 development deals, so a better one may exist.
 - [Every changed landing](results/win/playouts-in-play-gate.csv.gz), read by [`tools/winplay.py`](tools/winplay.py). [`src/winplay.c`](src/winplay.c) plays them, and [`tools/pickfit.py`](tools/pickfit.py) fits the rule.
+
+### The win player in the faster build
+
+**With `SWIFT=2` the player that aims to win now takes 1.10 times its rival's time, where it took 1.26.** That build sped up the points network but not the correction, so the equal time behind 52.5% held only in the ordinary build. Now the correction uses the same 16-bit sums.
+
+- **The same answers, nearly:** on 50,000 boards the chance to win differs by 0.00002 on average (root mean square) and 0.00016 at most. That still tips some near-ties, so most games end differently. Its strength wasn't raced. The ordinary build plays exactly as before.
+- **Time:** judging a board takes 1.3 µs in place of 2.4. The times against the rival are from 60 development deals at the usual prices, with other games running beside them, so they're rough.
+- **For equal time in this build,** a price of about .0020 instead of .0017. The last 10% is about 0.2 points of win share, going by [what more search gains](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search).
 
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
@@ -4784,6 +4792,24 @@ That player is the 340 record's network with a price on dying. The pruner had ne
 
 [Play](results/pruner-losses/1000-pieces/play.csv), [offline tables](results/pruner-losses/1000-pieces/). By [`tools/pruneplay1000.sh`](tools/pruneplay1000.sh). The network is `tetris-only-1-by-losses-1-medium.net` at `PRUNE=99,.7018`.
 
+### A third round, and the best small network
+
+**A sharper target and more training take another 14% off the value the 340 pruner loses, 53% off the record player's in all. The same recipe takes 60% off for the best small network, but that's worth only 0.017 ± 0.004 Tetrises a race to it.** By Turbo9, 24 December ([third round](PLAN.md#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained), [small network](PLAN.md#the-same-for-the-best-small-network-fixed-24-december-0725-utc-before-any-labels)). Neither is raced yet.
+
+Value lost on new boards, at as many replies kept:
+
+| Player | New pruner | Against | No holes | One | Two or more | All |
+|---|---|---|---:|---:|---:|---:|
+| Record at 340 pieces | [`by-losses-3`](models/pruner/tetris-only-1-by-losses-3-medium.net) | the record player's | -27% | -46% | -54% | **-53%** |
+| | | `by-losses-1` | -8% | -13% | -14% | -14% |
+| Best small network | [`small-more-2-by-losses-1`](models/pruner/small-more-2-by-losses-1.net) | its present one | -59% | -61% | -59% | **-60%** |
+| | `by-losses-3`, not trained for it | its present one | -39% | -41% | -44% | -44% |
+
+- **Of four changes to the recipe, one helped:** aiming for a sharper choice, a temperature of 10 in place of 20, by 3% after 10,000 steps. More weight on what's lost, new boards, and counting what the kept replies lose in place of the favourite did not. How much of the 14% is the sharper target and how much 40,000 more steps isn't known.
+- **On play, the small network passes its mark only just,** 0.0165 against 0.015. 2,048 races on blocks 5,040 to 5,047, every changed choice played out 256 times: +0.008 ± 0.002 on boards with two or more holes, +0.009 ± 0.004 on the rest. It values 30 boards a move, and the pruner changes 0.4% to 1.1% of its choices. Time was 3% less for as many boards, not on a quiet core.
+- **A race of the small one alone couldn't show this.** 8,192 races measure to about ± 0.017. It costs nothing, so it's worth taking in with the next change to that player.
+- One seed each. `PRUNE=99,.7476` for the small one. [Tables and play](results/pruner-losses/), by [`tools/prunesmall.sh`](tools/prunesmall.sh).
+
 ## Is the student wrong about the boards search asks for?
 
 **Not in any way found here.** Andrew noticed that endless survivors never practise on the boards that kill them. At 340 pieces the networks learn from greedy play, but the best player uses them inside a search, so it could be asking about boards they never learned. 9,482 boards from 628 games were each played on, with fresh pieces, twice by the searching player (the student, adaptive 0.002, two ahead) and four times by the greedy one.
@@ -6695,6 +6721,23 @@ The typical game's place among 3,500 ordinary ones by the luck of its pieces, on
 **The app now uses `nes-value` with a [curve](#a-race-score-that-never-goes-below-zero) as the judge, and the pulls stay.** On 500 fresh games a level the five players average -1.88, -1.12, +.97 and +1.96 at -2, -1, +1 and +2. By my own test it failed: dist5 got -1.55 and +2.47 at -1 and +2, over .4 off. `nes-value`, alone and slipping on 2%, passed at every level. [Every level](results/luck/app-levels-nes.csv).
 
 With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
+
+#### How much luck the app's levels deal in 100 pieces (on hold)
+
+**On hold since 24 December, 10:49 UTC, stopped partway: no whole 130-line games were played, and nothing is set from this.** By Turbo8. The luck dealt is a game's sum of ln(7 x the odds of the piece dealt), 0 for an even deal. Games by the [perfect-ten player](#one-network-that-knows-the-ending) at the app's own pulls, `nes-value` as the judge, 2,000 a level. The last three pieces, which the game's ending deals, aren't counted.
+
+| Level | Pull | Pieces counted | Luck dealt a game | Median game | A piece |
+|---|---:|---:|---:|---:|---:|
+| +1 | 1 | 83.0 | 0.718 ± 0.016 | 0.46 | 0.0086 |
+| +2 | 2.4 | 92.9 | 2.00 ± 0.04 | 1.35 | 0.0215 |
+| +4 | 5.4 | 96.4 | 3.55 ± 0.06 | 2.86 | 0.0368 |
+| +10 | 14.4 | 97.0 | 7.46 ± 0.04 | 7.18 | 0.0769 |
+
+- **Fewer pieces are counted at low luck** because the player tops out sooner. Once ten is impossible it plays on for points. [Counted only until ten is impossible](results/luck/dealt-100-pieces.csv), it's 0.658 ± 0.015 at +1 and 1.87 ± 0.04 at +2.
+- **From +1 to +2 it's 2.8 times, not the 5.8 that the square of the pull suggests.** On the same boards a pull of 2.4 would deal 4.7 to 5.5 times as much. But luck keeps the player on safer boards, where the pieces differ less.
+- **It's uneven:** a tenth of the games hold about a third of the luck dealt at +1.
+
+[Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
 #### Luck in place of a score handicap in rooms
 

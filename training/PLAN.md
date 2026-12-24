@@ -32,7 +32,7 @@ What the parallel training sessions are working towards, and the rules that keep
 12. **The TurboStack app's networks** (Andrew, 24 December Sydney). The update goes ahead now with a network that counts pieces, given an estimate of pieces left from lines left. Later, either the game's rules change or a new network is trained that understands lines remaining directly. That choice is open, and the network that knows the lines left is parked until Andrew has decided on the 130-line limit (his answer, 04:45 UTC, 24 December). The second gains about 300 points in a 130-line game, 1%, of which about 184 is from knowing the lines ([measured](RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game)). The AI opponent stays on the app's regular network: difficulty comes from speed, and a stronger opponent isn't worth doubling the app's weight. The same network, told 100 pieces left and with a curve that keeps it above zero, also does race scores and luck, so Zen #38 is retired from the app (Andrew, 24 December).
 13. **The app's next version counts Tetrises only** (Andrew, 24 December Sydney): no NES score and no timed mode. Its modes are the perfect-ten game, multiplayer that AI players can join, and an endless game for the most Tetrises before dying, with luck in every mode. So point 12's networks need a successor whose worth is in Tetrises. What we already have is checked first; no training starts for it yet. New networks and forecasts are for that version, and today's app gets important fixes only. Matches are today's race, counted in Tetrises. AI players move at a constant pace and are evened out by luck. The ordinary 100-piece game goes, so the rest of point 11 (the predictor for a weakened player, and levels) is dropped.
 14. **Weakened players say nothing certain about people** (Andrew, 24 December Sydney). They were a way to estimate a real player, and real beginners learn in ways they don't. So no design choice for people rests on them, no new runs of them are made to settle such a question, and every figure from one says so. Real games decide.
-15. **Every piece gets the same amount of luck, set by the level alone** (Andrew, 24 December Sydney; for the next app's modes, all of them). The network says only which pieces are favoured, never how much luck is spent. Odds are in proportion to exp(s x worth), with s solved on each piece so that the sum of p ln(7p) is n²/680: n standard deviations over 340 pieces. With one best piece and six equal, +1 gives it 16%, +5 25%, +10 36% and +20 61%. Nothing is calibrated on simulated games, and no level is tied to how often anyone reaches a goal. Today's app keeps the luck it has. (The 680, one standard deviation over 340 pieces, may become a rounder number: Andrew is settling it.)
+15. **The next app's luck isn't settled** (Andrew, 24 December Sydney). Nothing is measured, calibrated or built for it until Andrew's final decision is written here. Today's app keeps the luck it has.
 
 ## Goals
 
@@ -1451,6 +1451,29 @@ One seed shows that the recipe worked once. This one asks how much the next play
 
 **Done, 24 December, 09:15 UTC: reliable, by the rule above.** The second player is 0.189 ± 0.014 behind the record network and 0.016 ± 0.013 from the first. The playouts help again, +0.078 ± 0.013. The loss from its own pruner doesn't repeat, +0.010 ± 0.013 ([results](RECIPE.md#the-whole-command-from-a-new-seed)).
 
+## What does less training buy? (fixed 24 December, 11:05 UTC, before any of these players or races)
+
+"Within x of the record for y core-hours" is what people will ask about [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed). Requested by the coordinator. A rough curve is enough. All from the saved states of seed 20261224, and hours are for the whole run, held cores and all, not only its training.
+
+**First, a quarter of the records.** The stopping table takes 20 minutes of records. A borrowed table played level to within 0.006, so a quarter may do. On blocks 288–295, 2,048 races a side, the finished player with the 19,250-step pruner: a table from the first quarter of its records against its own. The quarter is no worse if it's less than two errors behind and its 95% range stays above −0.02. If so, 300 s of records becomes the recipe's setting and everything below uses it. If not, everything below uses 1,200 s, and costs 1 core-hour more.
+
+**The players,** each made by `tools/simple.sh` itself from a copy of the run as it stood at that update:
+
+| Name | Training | After it | About, in core-hours |
+|---|---:|---|---:|
+| 2.4 hours | 9,600 updates | pruner and table | 2.4 |
+| 5 hours, more training | 52,800 | pruner and table | 5 |
+| 5 hours, every step | 28,800 | pruner and table, playouts and their fit | 5 |
+| Whole, new settings | 105,600 | all, with the shorter fit and records | 9.6 |
+| Whole, as first run | 105,600 | all | 13.3, stored |
+
+- **No playouts at 2.4 hours,** as they and the steps they need would leave nothing to train with.
+- **Races:** 340 pieces, blocks 16–31, 4,096 a side, once, luck out with taught seed 1 as the judge, against the stored races of the record network, Tetris-only 1 and the first player there. The record network wasn't chosen on these blocks. An error should be about 0.018.
+- **Equal time:** a price for each from `tools/turns.py`, within 0.02 of the record network's time a move, all set before any score is seen.
+- **To be read as a curve, with no pass or fail.** Two things are compared: the two 5-hour players, which says whether playouts are worth more than the training they replace, and the whole recipe's new settings against its old ones, to be called no worse on the pruner rule below: less than two errors behind, 95% range above −0.04.
+- **Limits known now:** one seed and one copy of each. The whole player with new settings was played out with the old pruner. Its training is the same run, so this isn't a new seed.
+- **Expected,** behind the record: 0.7 at 2.4 hours, 0.35 at 5 with either split, 0.18 for both whole players.
+
 ## Can the recipe's pruner step be cut, or dropped? (fixed 24 December, 06:14 UTC, before any of these pruners, tables or races)
 
 In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this step takes 77 of 200 minutes, mostly a fit on one core, and its own pruner and table cost 0.030 ± 0.012 against borrowed ones. Requested by the coordinator. All on the finished player, `models/playouts/simple-20261224.bin`. Only its search changes.
@@ -1475,6 +1498,8 @@ In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this st
 - **The pruner can go** if no-pruner is less than 0.05 behind base and its 95% range stays above −0.075. That would take a network, its labels and its fit out of the recipe.
 - **Limits known now:** one network, and one fit of each kind. The playouts used base's pruner, for every player here. Whatever is chosen still has to be run whole, from a new seed.
 - **Expected:** fit-25 and fit-10 level within 0.02, labels-900 level, borrowed-table ahead by 0.01 to 0.02, no-pruner 0.05 to 0.10 behind.
+
+**Done 11:00 UTC:** fit-25 passes, +0.001 ± 0.012, and is now the recipe's setting. fit-10 fails, −0.060 ± 0.013. The pruner stays: without it, −0.094 ± 0.013. labels-900 +0.021 ± 0.012 and borrowed-table −0.001 ± 0.002, neither shown to help. [Write-up](RECIPE.md#a-shorter-pruner-step).
 
 ## The simplest recipe at 1,000 pieces (fixed 24 December, 09:20 UTC, before its prices and any race)
 
@@ -1870,11 +1895,12 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 |---|---:|---|---|---|
 | A, the 340 recipe as it is | 340 | none | no | none: `rows-642556484-52800-avg1000` |
 | B, a longer plan | 500 | none | no | 52,800 updates |
-| C, a price | 340 | 60 Tetrises | no | 52,800 |
-| D, both | 500 | 60 Tetrises | no | 52,800 |
-| E, both, with columns | 500 | 60 Tetrises | yes, about 37,000 weights | 52,800 |
+| C, a price | 340 | 300 Tetrises (was 60) | no | 52,800 |
+| D, both | 500 | 300 Tetrises | no | 52,800 |
+| E, both, with columns | 500 | 300 Tetrises | yes, about 37,000 weights | 52,800 |
 
-- **The price is one number.** A game that's alive at the end of its plan is worth 60 Tetrises more. No survival output, no dial, no table of rates. It's `LIFE=72000`, a small change to the trainer. With it off, the trainer makes the same network as before.
+- **The price is one number.** Dying within the plan costs 300 Tetrises (60 at first, see below). No survival output, no dial, no table of rates. It's `LIFE=72000`, a small change to the trainer. With it off, the trainer makes the same network as before.
+- **The price for C, D and E goes from 60 to 300 Tetrises (fixed 11:25 UTC, before any arm is trained),** for the reason above. First the same trial on seed 41: if training play from 4,000 to 4,800 updates makes at least 30 Tetrises a 1,000 pieces, 300 stands. If not, 120 is tried the same way, and then 60.
 - **It starts at update 2,400, fixed at 10:39 UTC from a trial on a throwaway seed (41, plan 500, 4,800 updates).** With the price on from the first update the network never learns Tetrises: 0.1 a 1,000 pieces, where it's 100 at most. From 2,400, when it already makes 56, it goes to about 43 and dies about a fifth as often. That's training play without search, with random landings mixed in, and one seed. 2,400 is where the recipe already stops to steer the well.
 - **Development seed 642556484 for every arm,** steered to a right well at 2,400 as in the recipe. One core each, side by side, about 4 hours. If an arm collapses or builds a middle well, that's its result.
 - **Half length,** because at 340 pieces the second 52,800 updates gained 0.03 with search.
@@ -1885,6 +1911,9 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 **Then the whole recipe once:** the chosen arm trained on to 105,600 updates, with its own pruner and table. That's about 10 core-hours for the player, within the 12. The playouts step is left out: at 340 pieces it gained 0.04 to 0.08, which is about 2 in proportion here. Raced on blocks 26–27, 512 races, against the regrown dial's stored ones. **A second seed** only if it makes at least 650 with luck out, about what the [first dial](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces) made.
 
 - **First, for no training:** the regrown dial with its price held at 60 all race, against its stored races. **Fixed 24 December, before any of its races:** blocks 26–27, 512 races, kept to 97%, everything else as the record player's, `LIFE_FIXED=60` in `src/dialvalue.h`. Luck out, paired, read once. **The dial isn't needed at this length** if the fixed price costs less than 3 Tetrises with two errors added, the lead a record needs. **It is** if it costs more than 3 with two errors taken off. Anything between is unsettled, and said so. Without `LIFE_FIXED` this build repeats two stored races exactly. This tests one price on a network trained with many, not a network trained with one.
+  - **Done, 11:25 UTC: 60 all race costs 19.9 ± 2.0 Tetrises,** 670.7 against 690.5 with luck out, −23.5 ± 6.9 plain. So by the rule it's needed, against this price. It ends 76 races early against 29, and makes more Tetrises when it lives: +18.1 ± 0.8 plain in the 412 both finish. [Every race](results/grown-dial/fixed-price.csv).
+  - **60 was too cheap, because my guess about search was wrong.** I took deaths with search to be a tenth of those without. At this price they're 16 a million pieces against 28 (56 in 2 million) in the dials' rate tables: a bit over half. With half, the four tables of the larger and regrown dials put the best fixed price near 290 (644 a race, against 626 at 60).
+  - **One more, fixed 11:25 UTC before any of its races:** `LIFE_FIXED=300`, the same blocks, rule and stored opponent. It's the second price tried on these races, chosen from the tables and the deaths above. No third.
 - **Expected:** A 590 to 630, B about 20 more, D 650 to 665, so 30 to 40 behind the record. Guesses.
 - **Limits:** one seed an arm, and seeds may differ by more than a part gains. Networks this size may simply die more.
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.
@@ -2038,6 +2067,8 @@ In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the
 - **Turbo15's three networks come first when they land.** Training pauses while they're timed and raced.
 - **Starts (08:24 UTC, before any life at 7,000 is estimated):** one of four counts. Columns 1 and 10 have 12%, 0%, 68% and 1% of the Tetrises for seeds 101 to 104, and all four make 45–55% of their lines as Tetrises. Seed 103 goes on. At 7,000 updates its training price is 255,256 Tetrises a life; the benchmark's starts had 160,488 (54) and 76,973 (61). That's the network's own guess, so the stop goes by the replayed lives.
 - **The stop's tool changed at 10:00 UTC, before any life was seen:** `raredeaths.py` ends a replay when the risk falls below -11. At 7,000 updates the benchmark's two starts were never that safe in 300,000 pieces, and the larger network only 7% of the time, so replays hardly ended. An hour of it was thrown away. All three now go by `searchedlives.py`, with the same prices, search, seed and pieces.
+- **The stop's result (11:02 UTC): it goes on.** At 7,000 updates it makes 872,000 Tetrises a life (645,000–1,180,000), against 562,000 (447,000–707,000) for seed 54 and 205,000 (177,000–239,000) for seed 61. That's 2.6 times the two together (1.8–3.6), all at 40% and with the same search, so not at equal time. [Data](results/endless-larger/lives-at-7000.csv). Training went on beside the check from 10:08, on the coordinator's word; the file judged was already fixed.
+- **At 19,500 the tool follows the boards:** each life is estimated by `raredeaths.py` if the network's risk is below -11 for at least half of 300,000 greedy moves, and by `searchedlives.py` if not. That's checked before any life there is estimated.
 
 
 ## Is it the columns or the size? The same weights with columns (fixed 24 December, 03:46 UTC, before any of these starts)
@@ -2403,6 +2434,38 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Even match:** the favour to the rival at which aiming to win gets half, from a straight line in log odds through the shares at 0, .25 and .75.
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
+
+## Can the win player learn its own search's opinion? First, how much there is (fixed 24 December, 11:09 UTC, before any of its deals)
+
+More search is worth [about 2 points of win share](RESULTS.md#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) to the player that aims to win, against a rival whose time stays the same. Part of that might be taught to its correction: at the boards where the search stops, what a look further says the chance to win is. No playouts, so no noise in the labels. Requested by the coordinator. Turbo6.
+
+- **The check, before any label:** a perfect learner. It's today's player at today's price, but every value its search uses is what a look one piece further says, over all seven next pieces with the best reply to each. A network can't do better on these labels. It takes about 20 times as long, which doesn't matter here.
+- **Measured** as before: today's player plays 480 new deals (4080000720 on), and wherever the perfect learner lands elsewhere, both landings are played on, 32 times, for 30 pieces. More search at price .0001 is beside it on the same deals.
+- **Stop if** the perfect learner is worth under 1 point after 30 pieces.
+- **If it's 1 or more,** a network keeps only part. At 340 pieces it learned about a third of a perfect fit to such labels. So if it's 2, I'd expect about +0.6.
+- **Games that would need:** the win share of one game with luck out varies by about 38 points, so ±0.2 takes about 36,000 games of the new win player directly against today's, about 3 hours on four cores. The gate comes first, with about ±0.15 on 480 deals, and there's no race unless it says at least +0.5 and over two and a half errors. Labels get their own plan.
+- **Limits:** labels from two or three pieces further would hold more. At 340 pieces two instead of three cost little. One wasn't tried there.
+- **Time:** about two hours, once [the games at three speeds](#does-aiming-to-win-gain-more-with-more-time-fixed-24-december-1053-utc-before-any-of-its-games) are done. `d:` in [`src/winplay.c`](src/winplay.c).
+
+## Does aiming to win gain more with more time? (fixed 24 December, 10:53 UTC, before any of its games)
+
+Aiming to win beats the best Tetris player [52.5 to 47.5](RESULTS.md#where-playing-to-win-gets-its-edge) in the same time a move. Is that worth more or less as both get stronger? Requested by the coordinator. Turbo6.
+
+- **Players:** the same network, pruner and table on both sides, 130 lines, empty boards, up to three ahead. One aims for Tetrises, the other to win with `goal-tetris-leaffit-65.bin`. Both get the same time a move, at three speeds:
+
+| | time, today's = 1 | price, for Tetrises | price, to win | ms a move, for Tetrises / to win |
+|---|---:|---:|---:|---:|
+| fast | 0.3 | .002 | .0115 | 0.82 / 0.86 |
+| usual | 1 | .00028 | .0017 | 2.74 / 2.62 |
+| slow | 3.2 | .000013 | .00024 | 9.0 / about 8.6 |
+
+- **Whose clock:** the prices give equal time in the ordinary build, as in every earlier test. The games are played with `SWIFT=2`, which plays almost the same and takes about half as long. That build speeds up the points network but not the correction, so in it aiming to win takes about 1.36 times its rival's time at the usual speed. Until the correction is sped up too, 52.5% is the edge at equal time in the ordinary build only.
+- **Games:** 12,000 new deals from 4090000000 on, the same ones at each speed, played once. The stored 8,000 games at the usual speed aren't mixed in: those had their twin's luck taken out as well, and the same deals at each speed compare better.
+- **Measure:** win share over 50 with luck out, plain beside it. The expected error is ±0.35 at each speed and at most ±0.5 on a difference, so a change of 1 point shows at two errors.
+- **Reading, fixed:** the main comparison is slow less fast. Over two errors either way, aiming to win is worth more, or less, as players get stronger. Otherwise no change is shown, and the 95% interval says how large one could be. Slow less usual is given beside it. An edge exists at a speed if it's over two errors there.
+- **Expected:** about the same at all three, 2 to 3 points. Without any search the correction gave [2.5 ± 0.6](RESULTS.md#playing-to-win-with-the-new-best-network).
+- **Limits:** the pruner and table were fitted for the usual speed, and so was the choice of this way to aim to win. At most three ahead, so the slow players may be near what this search can give.
+- **Time:** about 4 hours on four cores. [`tools/win_speeds.sh`](tools/win_speeds.sh), [`tools/win_speeds.py`](tools/win_speeds.py).
 
 ## A few playouts during play, at the closest calls (fixed 24 December, 08:11 UTC, before any network or player for it is built)
 
@@ -2905,6 +2968,8 @@ The split above and the retrained pruner each gained about 0.025 Tetrises a race
 - **It passes** if it leads by three standard errors. Then Turbo11's network goes into this player, and a reserved confirmation of the whole is asked for. **If it misses,** the parts go into that candidate only as planned beforehand, not by picking the best afterwards.
 - **Expected:** +0.035 to 0.045, error 0.010.
 
+**Set, 10:57 UTC, before any race:** the pruner is [`tetris-only-1-by-losses-3`](models/pruner/tetris-only-1-by-losses-3-medium.net), never raced. It keeps 73.68% without holes and 83.36% with one or more (`HOLES_FROM=1`), at .000425 and .00028. The shares give the wanted networks a move within 0.1%, counted at .00028 ([`tools/together.py`](tools/together.py)). The timed price of equal time is .000426: 1.016 of the record player's time at .0004 and 0.979 at .00046, on 60 recorded races whose three files differ by up to 5%. By counts, .000425 is about 1.00 of its networks and 0.91 of its pruner passes a move. **Pieces left stay out:** quarters less the whole race at once, +0.005 ± 0.007 on even races ([printed](results/together/pieces-left.txt)).
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?
@@ -2977,6 +3042,10 @@ It comes before the larger dial, whose network may be replaced this morning. [`m
 - **My guess:** offline it passes easily. On play it gains less than at 340 pieces with the record network, as this player looks at about 30 boards a move, not 800, so it's saved from few lost replies.
 - **Script:** [`tools/prunesmall.sh`](tools/prunesmall.sh). If Turbo2's race of the first new pruner comes out level, this stops until the coordinator says otherwise.
 - **Changed at 10:27 UTC, before any labels:** temperature 10 in place of 20, and the large network's pruner is its third one, both by [the third round](#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained). The marks stay.
+
+**It passes offline** (11:00 UTC, 974,000 new boards). Value lost at equal replies against the small network's present pruner: -59% on boards with two or more holes, -61% with one, -59% with none (block errors 1 point or less). The large network's third pruner, taught nothing about this network, already has -44%, -41% and -39%, and training started from it. The test on play is running. Network: [`small-more-2-by-losses-1.net`](models/pruner/small-more-2-by-losses-1.net), [tables](results/pruner-losses/small/).
+
+**It passes on play, only just** (11:05 UTC): +0.0165 ± 0.0044 Tetrises a race, against 0.015 and two errors ([results](RESULTS.md#a-third-round-and-the-best-small-network)). My guess held: far less than for the record network.
 
 ### The same for the regrown dial at 10,000 pieces (fixed 24 December, 08:10 UTC, before any labels)
 
@@ -3240,3 +3309,24 @@ Asked by the coordinator, towards Andrew's mark of 25 million Tetrises a life at
 - **If it passes:** a second training seed, a plain run of equal computing (about 21,000 updates), and both networks two ahead above -12, seeds 55 and 56. That's about 25 core-hours more, and I'd ask first. Between 1.1 and 1.3: I report it and propose nothing long. Below that it stops.
 - **Cost:** 5.8 core-hours for sought, 1.1 for plain, about 4 for the lives and 0.5 for the settings: **11.5 core-hours, 3 hours on four cores.**
 - **I expect** 1.1 to 1.3 times, so more likely short of the mark than past it.
+
+## Can a pruner make the endless player's search cheap? (fixed 24 December, 11:11 UTC, before any labels or training)
+
+By Turbo9, asked by the coordinator. [Turbo5's curve](#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting) reaches 25 to 32 million Tetrises a life only at 278 to 816 µs a move. The aim is those settings for about 100 µs. It stops when Turbo11's 340 network arrives, and goes on after.
+
+**The room.** That search prunes nothing: it values every reply to all seven pieces, about 170 for each board it looks ahead from. From Turbo5's times, on one replay seed:
+
+| Setting | µs a move | of which looking ahead |
+|---|---:|---:|
+| Best 3 above -14.6, today's | 61 | 36% |
+| and two ahead above -12 | 104 | 62% |
+| and two ahead above -14 | 278 | 86% |
+| Best 3 on every board, two ahead above -12, 1.85 times the price | 816 | 95% |
+
+**The pruner:** the usual shape, in `both.c` with `PRUNED=1`, off unless `PRUNE_MASS` is set. Checked: 200,000 pieces play the same without it, and with one told to keep every reply.
+
+- **Taught** by [`endlessprune.c`](src/endlessprune.c) on boards the search asks about, 40% in ordinary play and 60% on the way to danger, from Turbo5's kind of spells (replay seed 60). A reply's loss is in points less the price of a life times the risk it adds, so added danger counts by itself. The [third round's recipe](#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained), from the 10,000-piece dial's pruner, 20,000 steps.
+- **Judged offline by what the search chooses,** on other boards (replay seed 61). The same search unpruned says how many points each choice loses. The measure is **the share of the search's gain that's kept**: 1 less the points lost with pruning over the points lost with no search at all. One and two ahead, in ordinary play and on the way to danger.
+- **It passes if** some share kept makes looking ahead at least six times as fast and keeps at least 95% of the gain in each of the four. Then lives are played by replay, by Turbo5 or me.
+- **Seen before this was fixed:** the 10,000-piece dial's pruner, untaught, on 3,000 one-ahead moves near ordinary play. Keeping 99% of its odds it's about seven times as fast and loses about a tenth of the gain.
+- **Weak point:** the points lost are dominated by a few dangerous boards, so the errors are wide. They're given, by parts of the run.

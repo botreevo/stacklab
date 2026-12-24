@@ -69,6 +69,13 @@ static float apart=.7f; // APART in the environment: how close, in S. 0: every n
 static float trust=1; // TRUST in the environment: how much of C to use when playing
 static int trained=1; // 0: C = 0, -1: play for points
 static void hiddenSums(const Board *b,const Net *net,const float *clock,float *x){ // as cached() in spatial.h, but added to x
+#if SWIFTVALUE>1
+ float *k=clockShare[cacheAt][b->horizon];
+ if(!clockKnown[cacheAt][b->horizon]){clockKnown[cacheAt][b->horizon]=1;memset(k,0,sizeof clockShare[0][0]);mul(16,D,1,clock,(const float*)(net->dense+Spatial),k);}
+ value_Small *v=small+cacheAt;int16_t h[D] __attribute__((aligned(64)));value_sums(v,b->cols,b->rows,h);
+ for(int j=0;j<D;j++)x[j]+=k[j]+v->middle[j]+v->back[j]*h[j];
+ return;
+#endif
  mul(16,D,1,clock,(const float*)(net->dense+Spatial),x);
  for(int y=0;y<18;y++){const float *t=rowShare(b,net,y);
 #pragma omp simd
@@ -84,11 +91,17 @@ static void tellAll(void){float k[K];memset(share1,0,sizeof share1);memset(share
  memset(line1,0,sizeof line1);memset(line2,0,sizeof line2);for(int l=0;lined&&l<=130;l++){tellLines(l,k);mul(K-Gap,D,1,k,told.target.cond[Gap],line1[l]);mul(K-Gap,D,1,k,secondTold.cond[Gap],line2[l]);}
 shared=1;}
 /* The average of w[n] times the chance of n or more Tetrises to come. */
+static float finished(const Net *net,const float *x,Cache *c){
+#if SWIFTVALUE
+ if(shared){__m512 a[D/16];for(int j=0;j<D/16;j++)a[j]=_mm512_loadu_ps(x+16*j);finishSwift(net,a,c);return logit(net,c);} // with the copy of the weights in cacheAt
+#endif
+ finish(net,x,c);return logit(net,c);
+}
 static float correction(const float *sum,const float *sum2,float gap){
  float x[D],k[K];Cache c;int at=0;if(shared)at=(int)lrintf(((gap<-4?-4:gap>4?4:gap)+4)*Fine);
  if(shared)for(int j=0;j<D;j++)x[j]=sum[j]+share1[at][j];else{memcpy(x,sum,sizeof x);tell(gap,k);mul(Gap,D,1,k,(const float*)told.target.cond,x);}
- finish(&s.target,x,&c);float extra=logit(&s.target,&c);
- if(pair){for(int j=0;j<D;j++)x[j]=sum2[j]+share2[at][j];finish(&second,x,&c);extra=(extra+logit(&second,&c))/2;}
+ float extra=finished(&s.target,x,&c);
+ if(pair){for(int j=0;j<D;j++)x[j]=sum2[j]+share2[at][j];cacheAt=3;extra=(extra+finished(&second,x,&c))/2;cacheAt=0;}
  return trust*extra;
 }
 static float reachAll(Board *b,int lines,const float *w,float expect){

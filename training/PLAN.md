@@ -3253,7 +3253,23 @@ Beside the score: Tetris rate, topping out, dying with over 340 pieces left, and
 
 **Timed, 09:44 UTC:** 616 µs a move with the new pruner against 611, 0.8% more, so the settings stay and the races have started.
 
-**Blocks 700–731 are reserved for one confirmation** (noted 09:55 UTC): the 1,000-piece record player with more time on boards with holes, and with this pruner if its races reach two errors. Nothing has used them, by this file, RESULTS.md and every stored race file with a block column. Please play nothing on them, at any length. The final plan comes with this pruner's result. It will compare with the record player in its own time, and also at today's faster time, so that a gain from time isn't read as a better network.
+**Done, read once 24 December, 12:54 UTC: a gain shown.** The new pruner makes +0.097 ± 0.030 Tetrises a race, 3.2 errors, in the same time ([results](RESULTS.md#the-new-pruner-at-1000-pieces)).
+
+## One confirmation at 1,000 pieces: the new pruner and more time on boards with holes (proposed 24 December, 13:20 UTC; nothing runs before the coordinator's yes)
+
+Both parts passed on development blocks: [more time on boards with holes](RESULTS.md#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see), +0.169 ± 0.054 in the record's own time, and [the new pruner](RESULTS.md#the-new-pruner-at-1000-pieces), +0.097 ± 0.030 in today's. They haven't been raced together. The new pruner's gain is mostly on boards with holes, so they overlap: 0.15 to 0.25 together is my guess.
+
+- **The combined player:** the record's network, `LATER_WORTH=44`, `tetris-only-1-by-losses-1-medium.net`, `SWIFT=2`, `MORE_ON_HOLES=1`. With a hole or more it keeps .92 of the pruner's odds at price .0001 (`HOLES_FROM=1 HOLES_KEEP=.92 HOLES_PRICE=.0001`), elsewhere .7018 at .0004.
+- **Why .92:** it's the most that fits in the record player's time, picked by [timing alone](results/time-1000/combined-times.txt): 1.12 ms a move each, taken in turns on a quiet machine. The .98 that passed with today's pruner would take 1.67 ms with this one.
+- **Against it, on the same pieces:**
+  1. **The record player in its own time.** This decides the record. A faster build plays the same moves, and the time counted is that of the build that set the record.
+  2. **The record player in today's time:** the same settings on the `SWIFT=2` build, 0.61 ms a move. Published beside it, and decides nothing.
+- **What a pass would mean:** a better player in the time the record took. The network that values boards is the same, so it isn't a better network. Against today's build it also takes 1.8 times as long, and that goes in the headline. In equal time today, only the pruner's +0.097 is shown.
+- **Races:** 16,384 a player on **blocks 700–763**, luck out by taught seed 1, read once at the end. The first idea was 8,192 on 700–731, with an error of about 0.054: a true gain of 0.15 would then pass two times in five, and 0.20 three in four. With 16,384 the error is about 0.038, and those pass about four times in five and nearly always.
+- **Mark:** three errors or more over the record player in its own time is a new record. Anything less isn't, and these blocks aren't raced again for it.
+- **Beside the score:** plain difference, Tetris rate, topping out, dying with over 340 pieces left, both halves, and time a move on a quiet machine.
+
+**Blocks 700–763 are reserved for this** (700–731 since 09:55 UTC). Nothing has used them, by this file, RESULTS.md and every stored race file with a block column. Please play nothing on them, at any length.
 
 ## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:15 UTC, before any life at a new setting)
 

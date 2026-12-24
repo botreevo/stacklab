@@ -14,11 +14,11 @@ const Paper=(()=>{
    const c=loop.filter((q,n)=>{const a=loop.at(n-1),b=loop[(n+1)%loop.length];return Math.abs((q[0]-a[0])*(b[1]-q[1])-(q[1]-a[1])*(b[0]-q[0]))>.01}),l=c.at(-1);
    path.moveTo((l[0]+c[0][0])/2,(l[1]+c[0][1])/2);c.forEach((q,n)=>{const b=c[(n+1)%c.length];path.arcTo(q[0],q[1],b[0],b[1],r)});path.closePath()}
   return path}
- // One sheet of each paper, 8 cells square, drawn once for a size.
- const sheets=new Map();
- function sheet(t,S){
-  const key=t+' '+S;if(sheets.has(key))return sheets.get(key);
-  const n=8,c=document.createElement('canvas');c.width=c.height=Math.ceil(n*S);const h=c.getContext('2d');h.scale(S,S);h.lineCap='round';
+ // One sheet of each paper, 6 cells square. It is slow to draw, so it is drawn once, when first needed, and scaled to every size. A phone's boards need no more than 64 dots a cell.
+ const sheets=[],FINE=Math.min(screen.width,screen.height)<600?64:96;
+ function sheet(t){
+  if(sheets[t])return sheets[t];
+  const S=FINE,n=6,c=document.createElement('canvas');c.width=c.height=Math.ceil(n*S);const h=c.getContext('2d');h.scale(S,S);h.lineCap='round';
   let a=77+t*991;const rnd=()=>{a=a+0x6D2B79F5|0;let q=Math.imul(a^a>>>15,1|a);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296};
   const pale=[1.25,1,.9,.95,1.1,.85,1.15][t],dark=[1.6,1.5,.85,1,.8,1,1.6][t],W=v=>`rgba(255,246,222,${v*pale})`,D=v=>`rgba(34,20,8,${v*dark})`;
   const many=(k,f)=>{for(let i=0;i<k*n*n;i++)f(i)},line=(...p)=>{h.beginPath();h.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)h.lineTo(p[i],p[i+1]);h.stroke()};
@@ -32,13 +32,13 @@ const Paper=(()=>{
   if(t===4)for(let i=0;i<n*3.4;i++)for(const f of[1,-1]){let x=-.5,y=i/3.4*2-n/2+(rnd()-.5)*.3;h.strokeStyle=f>0?D(.2):D(.14);h.lineWidth=.026;h.beginPath();h.moveTo(x,y);while(x<n){x+=.22+rnd()*.3;y+=f*(.16+rnd()*.2)*(rnd()<.8?1:-.6);h.lineTo(x,y)}h.stroke()} // creases
   if(t===5)many(3.2,()=>hair(.7+rnd()*.9,.028,rnd()<.7?W(.27):D(.15),1)); // long fibres
   if(t===6)for(const turn of[0,1])for(let y=.05;y<n;y+=.1){let x=-rnd();while(x<n){const len=.15+rnd()*.7;h.strokeStyle=rnd()<.6?W(.03+rnd()*.085):D(.04+rnd()*.09);h.lineWidth=.045;turn?line(y,x,y,x+len):line(x,y,x+len,y);x+=len}} // linen
-  sheets.set(key,c);return c}
- // One piece, or what is left of one.
- function cut(h,t,cells,S){
+  return sheets[t]=c}
+ // One piece, or what is left of one. from: which part of the sheet it is cut from, 0 to 15.
+ function cut(h,t,cells,S,from=0){
   const d=outline(cells,S*.035,S*.12,S);
   h.save();h.shadowColor='#3a2a1066';h.shadowBlur=S*.13;h.shadowOffsetY=S*.06;h.fillStyle=INKS[t];h.fill(d);h.restore();
   h.save();h.clip(d);h.save();h.strokeStyle='#ffffff55';h.lineWidth=S*.07;h.translate(0,S*.03);h.stroke(d);h.restore();
-  if(S>=11){const top=Math.min(...cells.map(q=>q[0])),left=Math.min(...cells.map(q=>q[1])),q=(cells.length*37+left*11+top*5)%16/4,from=sheet(t,S);h.drawImage(from,q*S,(4-q)*S,4*S,4*S,left*S,top*S,4*S,4*S)} // smaller than that the colour has to do
+  if(S>=11){const top=Math.min(...cells.map(q=>q[0])),left=Math.min(...cells.map(q=>q[1])),q=from/8;h.imageSmoothingQuality='high';h.drawImage(sheet(t),q*FINE,(2-q)*FINE,4*FINE,4*FINE,left*S,top*S,4*S,4*S)} // smaller than that the colour has to do
   h.restore()}
  // A piece on its own, in a silhouette four cells by two.
  function badge(t,S=32){const c=document.createElement('canvas');c.width=4*S;c.height=2*S;const cells=[...SHAPES[t]].flatMap((v,k)=>v==='#'?[[k>>2,k&3]]:[]),h=c.getContext('2d');h.translate(t===0?0:t===1?0:S/2,t===0?-S/2:0);cut(h,t,cells,S);return c}
@@ -52,22 +52,30 @@ const Paper=(()=>{
   guess(board){const ids=this.ids;
    for(let k=0;k<200;k++)if(!board[k])ids[k]=0;
    for(let k=0;k<200;k++){if(!board[k]||ids[k])continue;const g=[k];this.last++;ids[k]=this.last;for(let n=0;n<g.length&&g.length<4;n++)for(const[di,dj]of[[0,1],[1,0],[0,-1],[-1,0]]){const i=Math.floor(g[n]/10)+di,j=g[n]%10+dj,m=i*10+j;if(g.length<4&&i>=0&&i<20&&j>=0&&j<10&&!ids[m]&&board[m]===board[k]){ids[m]=this.last;g.push(m)}}}}
-  // Every piece as {t, c}: its kind and its cells. Cells that cleared rows have parted are apart.
+  // Every piece as {t, c, id}: its kind, its cells and which one it is. Cells that cleared rows have parted are apart.
   parts(board){const ids=this.ids,seen=new Set(),out=[];
    for(let k=TOP*10;k<200;k++){if(!board[k]||seen.has(k))continue;const g=[k];seen.add(k);for(let n=0;n<g.length;n++)for(const[di,dj]of[[0,1],[1,0],[0,-1],[-1,0]]){const i=Math.floor(g[n]/10)+di,j=g[n]%10+dj,m=i*10+j;if(i>=TOP&&i<20&&j>=0&&j<10&&!seen.has(m)&&board[m]===board[k]&&ids[m]===ids[k]){seen.add(m);g.push(m)}}
-    out.push({t:board[k]-1,c:g.map(m=>[Math.floor(m/10)-TOP,m%10])})}
+    out.push({t:board[k]-1,id:ids[k],c:g.map(m=>[Math.floor(m/10)-TOP,m%10])})}
    return out}}
- // A board on a canvas, as sharp as the screen allows. What has been placed is only drawn again when it changes.
+ // A board on a canvas, as sharp as the screen allows up to two dots a pixel: a third can't be seen here, and costs time. What has been placed is only drawn again when it changes.
  function onto(canvas){
-  const g=canvas.getContext('2d'),under=document.createElement('canvas'),u=under.getContext('2d');let S=0,was='';
+  const g=canvas.getContext('2d'),under=document.createElement('canvas'),u=under.getContext('2d');let S=0,was='',shown=[];
+  // A piece is cut out once and kept as a picture while it is on the board, until a cleared row takes some of it.
+  let kept=new Map();const show=list=>{for(const p of list){
+    const top=Math.min(...p.c.map(q=>q[0])),left=Math.min(...p.c.map(q=>q[1])),cells=p.c.map(([i,j])=>[i-top,j-left]),key=p.t+' '+p.id+' '+cells.join(),edge=Math.ceil(S*.3);let c=kept.get(key);
+    if(!c){c=document.createElement('canvas');c.width=(1+Math.max(...cells.map(q=>q[1])))*S+2*edge;c.height=(1+Math.max(...cells.map(q=>q[0])))*S+2*edge;const h=c.getContext('2d');h.translate(edge,edge);cut(h,p.t,cells,S,p.id*7%16);kept.set(key,c)}
+    u.drawImage(c,left*S-edge,top*S-edge)}};
   return{
    get cell(){return S},
    // Starts a picture: the bare board and the pieces on it.
-   begin(board,pieces){
-    const wide=canvas.getBoundingClientRect().width,s=Math.max(8,Math.round(wide*(devicePixelRatio||1)/10));if(s!==S&&wide){S=s;canvas.width=under.width=10*S;canvas.height=under.height=ROWS*S;was=''}
-    const now=board?board.join('')+pieces.ids.join():'none';
-    if(now!==was){was=now;u.fillStyle=BOARD;u.fillRect(0,0,10*S,ROWS*S);u.fillStyle=ZONE;u.fillRect(0,0,10*S,S);u.fillStyle=DOTS;for(let i=2;i<ROWS;i++)for(let j=1;j<10;j++){u.beginPath();u.arc(j*S,i*S,S*.055,0,7);u.fill()}
-     u.fillStyle=LINE;u.fillRect(0,S-S*.03,10*S,Math.max(2,S*.05));if(board)for(const p of pieces.parts(board))cut(u,p.t,p.c,S)}
+   begin(board,placed){
+    const wide=canvas.getBoundingClientRect().width,s=Math.max(8,Math.round(wide*Math.min(2,devicePixelRatio||1)/10));if(s!==S&&wide){S=s;canvas.width=under.width=10*S;canvas.height=under.height=ROWS*S;was='';shown=[];kept.clear()}
+    const now=board?board.join('')+placed.ids.join():'none';
+    if(now!==was){was=now;const parts=board?placed.parts(board):[],names=parts.map(p=>p.t+' '+p.id+' '+p.c.join()),before=new Set(shown);shown=names;
+     // A piece more, and the rest as they were: that piece is all there is to draw.
+     const added=parts.filter((_,n)=>!before.has(names[n]));if(before.size&&added.length===1&&names.length===before.size+1)show(added);
+     else{u.fillStyle=BOARD;u.fillRect(0,0,10*S,ROWS*S);u.fillStyle=ZONE;u.fillRect(0,0,10*S,S);u.fillStyle=DOTS;for(let i=2;i<ROWS;i++)for(let j=1;j<10;j++){u.beginPath();u.arc(j*S,i*S,S*.055,0,7);u.fill()}
+      u.fillStyle=LINE;u.fillRect(0,S-S*.03,10*S,Math.max(2,S*.05));kept=new Map([...kept].filter(([k])=>parts.some(p=>k.startsWith(p.t+' '+p.id+' '))));show(parts)}}
     g.globalAlpha=1;g.drawImage(under,0,0)},
    // Where a piece would go: a dashed outline in its colour. ends: it would end the game.
    landing(t,cells,ends){const c=cells.map(([i,j])=>[i-TOP,j]),d=outline(c,S*.05,S*.12,S);g.save();g.fillStyle=ends?LINE:INKS[t];g.strokeStyle=ends?LINE:EDGES[t];g.globalAlpha=ends?.35:.2;g.fill(d);g.globalAlpha=1;g.setLineDash([S*.2,S*.13]);g.lineWidth=S*.075;g.stroke(d);g.restore()},

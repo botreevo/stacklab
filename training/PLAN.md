@@ -2976,6 +2976,7 @@ At [0.65 ms the regrown dial gains from Turbo9's pruner](RESULTS.md#a-new-pruner
 - **It passes if** it leads by at least 3 and by more than three standard errors with luck out. Expected error 1.2.
 - **Reported beside it:** the lead as played, NES score, Tetris rate, races ended early or with no Tetris, each block, and the times.
 - **What it can't claim:** a new record. The [1.02 ms record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) was 2.4 ± 1.1 ahead of this player on blocks 26–27.
+- **Passes, read once 24 December, 14:18 UTC:** 5.4 ± 1.3 Tetrises ahead with luck out, 4.2 standard errors, at the same time a move ([results](RESULTS.md#our-best-at-065-ms-54-tetrises-ahead-of-the-best-before-at-the-same-time)).
 
 ## Does the 10,000-piece record still gain from more time? (fixed 24 December, 12:51 UTC, before any of its races)
 

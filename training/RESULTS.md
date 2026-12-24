@@ -4503,6 +4503,24 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
+## Our best at 0.65 ms: 5.4 Tetrises ahead of the best before, at the same time
+
+**At about 0.65 ms a move, the regrown dial with its new pruner beats the [record player before 24 December](#the-larger-dial-with-search-confirmed-at-10000-pieces) by 5.4 ± 1.3 Tetrises over 10,000 pieces with luck out.** It isn't the record: the [player that takes 1.02 ms](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) was 2.4 ± 1.1 ahead of it on blocks 26–27. A [plan fixed beforehand](PLAN.md#our-best-at-065-ms-against-the-best-before-today-at-the-same-time-fixed-24-december-1250-utc-before-any-race), 512 races each with search on blocks 604–605, which nothing had used, played once:
+
+| Best 3 two ahead, about 300 boards valued a move | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris | ms a move † |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Regrown dial, new pruner kept to 72.34% | **690.8 ± 3.0** | **687.8 ± 0.8** | 73.70 ± 0.32 | 70.3% | 31 | 0 | 0.70 |
+| Record player before 24 December | 684.0 ± 2.8 | 682.4 ± 1.1 | 73.14 ± 0.30 | 69.6% | 37 | 0 | 0.70 |
+| Lead, paired | +6.8 ± 4.0 | **+5.4 ± 1.3** | +0.56 ± 0.43 | | | | |
+
+† The mean of four turns each, side by side, straight after the races: 0.699 and 0.695. The machine was slower than in the morning, when both took 0.65.
+
+- **It passes its rule,** a lead of at least 3 and more than three standard errors: it's 4.2 of them. Both blocks agree, +5.5 ± 2.2 and +5.3 ± 1.3. As played the lead is 1.7 standard errors, not clear by itself.
+- **Smaller than the 8.5 ± 1.2 on blocks 24–25,** as expected where the network was partly picked.
+- **The pruner probably made the difference:** with its old one the regrown dial [wasn't shown to be better at this time](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), +1.5 ± 1.3.
+
+[Every race](results/at-0.65-ms-10000.csv).
+
 ## A new pruner for the regrown dial helps at 0.65 ms, not at 1.02
 
 **The pruner taught by what it loses gains the regrown dial 2.9 ± 0.9 Tetrises over 10,000 pieces when moves take 0.65 ms, and nothing at the [record's](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) 1.02 ms.** Each pair takes the same time a move and values as many boards. With search, development blocks, by [rules fixed beforehand](PLAN.md#the-same-for-the-regrown-dial-at-10000-pieces-fixed-24-december-0810-utc-before-any-labels), the same pieces within each pair:

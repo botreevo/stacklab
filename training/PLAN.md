@@ -2386,6 +2386,8 @@ Luck is judged by each piece's best landing: its points now plus `nes-value`'s n
 - **Comparing them:** by the average departure from even odds, in nats a piece, over the pieces before the last three. For conditioning on an event of chance p the least possible is ln(1/p) in total, so a certain ten from 1 in 189 takes at least 5.2 nats a game, .054 a piece.
 - **Does the deal look normal?** The share of each piece, how often a piece comes twice running, the longest wait for an I and the longest run in games that get to the end, beside even deals.
 - **Games:** 1,000 a setting for the strong player and 4,000 for the weak ones, seeds 97,000,001 on; 20,000 at even odds.
+- **Changed by 03:06 UTC, after first looks at 40 games a cell and before the table:** games stop at the first clear of one to three lines, not when ten is impossible. Three players were added between strong and weak: the strong one with noise of .2 and .4, and `nes-value` playing for score. The player with search was dropped. 300 to 2,000 games a cell from seed 99,000,001. Above even odds the third piece from last is dealt by luck too, and the last two always allow a finish if there is one.
+- **Done, 24 December: [luck works for players who already play for tens, not for weak ones](RESULTS.md#perfect-tens-against-luck).**
 
 ## The high dial grown again from a better parent (fixed 24 December, 03:01 UTC, before any training)
 

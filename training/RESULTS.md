@@ -920,7 +920,7 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 
 ### Perfect tens against luck
 
-**Luck can make perfect tens common for a player who already plays for them, and next to nothing for a weak one.** Luck that leans on the chance of a ten takes the perfect-ten player from 0.6% of games to 90%, with a deal that still looks ordinary. The two weak mixes made none at any level that still looks like a normal deal, and at most 4% however hard luck pulled. Barred from every landing that provably rules out ten, the better one gets to 14% at level 15 and 45% at its best. They lose the game with ordinary-looking landings after 12 to 17 pieces and play on for about 20 more without knowing it.
+**Luck can make perfect tens common for a player who already plays for them, and next to nothing for a weak one.** Luck that leans on the chance of a ten takes the perfect-ten player from 0.6% of games to 90%, with a deal that still looks ordinary. The two weak mixes made none at any level that still looks like a normal deal, and at most 3% however hard luck pulled. Barred from every landing that provably rules out ten, the better one gets to 14% at level 15 and 45% at its best. They lose the game with ordinary-looking landings after 12 to 17 pieces and play on for about 20 more without knowing it.
 
 100 pieces, ten Tetrises, nothing trained. A game stops at the first clear of one to three lines, on topping out or after 100 pieces. **Two dealers:** *ten-chance*, odds by the chance of a ten after each piece ([its levels](app-luck/README.md#luck-for-a-perfect-ten)), and *worth*, the points luck of [app-luck](app-luck/README.md) at its levels. Share of games with a perfect ten:
 
@@ -932,9 +932,9 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 | strong, wobbles | 0 | 0 | 0.8% | 2.9% | 9.5% | 21% | 38% | 63% | 81% | 91% | 95% |
 | strong, shaky |  | 0 | 0 | 0.1% | 0.9% | 5.0% | 11% | 28% | 48% | 62% | 71% |
 | strong, plays for score | 0.1% | 0 | 0.8% | 2.0% | 3.3% | 5.4% | 7.1% | 10% | 17% | 27% | 39% |
-| middling mix, warned |  | 0 | 0 | 0.3% | 0 | 0 | 0.3% | 1.3% | 1.7% | 14% | 26% |
-| middling mix |  | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% | 0 | 0.7% | 2.7% |
-| weak mix, warned |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2.3% | 5.7% |
+| middling mix, warned |  | 0 | 0 | 0.3% | 0 | 0 | 0.3% | 1.3% | 3.4% | 14% | 25% |
+| middling mix |  | 0 | 0 | 0 | 0 | 0 | 0 | 0.3% | 0.2% | 0.7% | 2.2% |
+| weak mix, warned |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.2% | 2.3% | 4.3% |
 | weak mix |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Worth luck**
@@ -958,6 +958,17 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 - **Does the deal look normal?** For the strong player up to level 10, yes: 14% repeats and a longest wait for an I of 15 or 16 pieces, as with even odds, and I is 14 to 18% of the pieces. For the shaky one at 15 it's 17% and 11, with 25% I pieces.
 - **Can a game be called lost early?** Not from a low chance alone, as luck brings many back: of 86 tens by the shaky player at level 10, 52 had been under 3 in a million, a hundredth of the start. Under 1 in 10 million it's nearly safe: 17 of 1,594 tens had been there. Stopping then would save the weak mix 37 to 56% of its pieces, the middling one 19 to 43%, the strong one under 6%.
 
+**A warning helps a weak player far more than extra luck.** From level 12 to 30 the weak mix makes 4 tens in 6,480 games, and the middling one levels off under 3%. Now let the game step in when a landing would leave less than a given share of the best landing's chance of ten, by the strong player's network, and let them choose again by their own lights:
+
+| Warned when the chance left is under | Weak, level 10 | Level 12 | Level 20 | Warnings a game | Middling, level 10 | Level 12 | Level 20 | Warnings a game |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| never | 0 | 0 | 0 | | 0.3% | 0.2% | 2.2% | |
+| 1 in 50 of the best | 6.4% | 21% | | 3 to 4 | 16% | 37% | | 4 |
+| a tenth | 22% | 45% | 75% | 8 to 9 | 35% | 54% | 84% | 5 to 7 |
+| half | 59% | 79% | | 22 | 63% | 81% | | 14 |
+
+It needs both: with the warning at half but no luck neither made a ten in 1,000 games, and at level 5 under 1% did. The deal stays ordinary up to level 12, 14 to 17% repeats, while at 20 it's 29 to 36% with runs of 7 or 8 of one piece. The player always heeds the warning, which people may not. 1,000 games a cell. [Every cell](results/tens/warned.csv).
+
 **Pieces for each perfect ten**, games that fail included:
 
 | Ten-chance level | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
@@ -968,9 +979,32 @@ Pieces for each goal made, 40,000 games a goal on the same deals, every piece co
 
 **One ladder does for all three: each level costs the strong player about 1.5 times the one before.** Only the place to start and to stop differs. The weaker the player, the sooner it gets steep.
 
-**Weak points.** 300 games a cell, 1,000 for the first four at most levels from 6 to 15 and at worth +10 and +20, 2,000 for the strong player with ten-chance luck, 8,000 at 0 for it and 4,000 for the wobbling one and the one playing for score: 0 of 300 can still be 1%. No people. Every ten-chance figure uses the strong player's own network to deal. The strong player with search wasn't run.
+**Weak points.** 300 to 1,040 games a cell, 1,000 for the first four at most levels from 6 to 15 and at worth +10 and +20, 2,000 for the strong player with ten-chance luck, 8,000 at 0 for it and 4,000 for the wobbling one and the one playing for score: 0 of 300 can still be 1%. No people. Every ten-chance figure uses the strong player's own network to deal. The strong player with search wasn't run.
 
 [Every cell](results/tens/luck.csv), with errors, ways of losing, repeats and droughts. [Levels](results/tens/drop-in-levels.csv), [lost games](results/tens/lost.csv). [`src/tenluck.c`](src/tenluck.c).
+
+### A dealer that knows how steady the player is: no better
+
+**Dealing by a shaky player's own chance of a ten, in place of a strong player's, doesn't move the wall.** At the same departure from even odds it makes no more tens than today's ten-chance luck, and usually fewer. It missed the [pass mark](PLAN.md#a-dealer-that-knows-how-steady-the-player-is-fixed-24-december-before-any-network-was-scored), so there's no longer training and no shared network.
+
+Two networks for each player learned its own chance from its own play: *logarithm* is right on the chance's logarithm, *mean* on the chance itself. 1,000 games a setting, the same seeds for every dealer.
+
+| Player | Departure, nats a piece | Today's dealer | Own chance, logarithm | Own chance, mean | Needed |
+|---|---:|---:|---:|---:|---:|
+| shaky | .096 (about level 8) | 4.9% | 2.6% | 2.8% | 10% |
+| shaky | .166 (about level 10) | 27% | 23% | 21% | |
+| shaky | .200 | 38% | 37% | 39% | |
+| wobbles | .054 (about level 7) | 9.5% | 6.4% | 4.6% | 14% |
+| wobbles | .096 (about level 9) | 42% | 32% | 28% | |
+| wobbles | .125 | 76% | 71% | 73% | |
+
+- **Both pass marks are missed by a long way,** and at those two marks the new dealers are behind by more than two standard errors (shaky -2.2 ± 0.8 and -2.1 ± 0.8 points, wobbles -3.2 ± 1.1 and -5.0 ± 1.0). Counted in nats a game, the gaps are smaller for the shaky player and much the same for the wobbling one.
+- **The networks aren't good enough where it matters.** With the true chance, power 1 would make every game a ten. They make 44% and 47% for the shaky player and 76% and 81% for the wobbling one, about what today's dealer makes at that departure. Yet the mean network is about right on an empty board: 1 in 1.6 billion for the shaky player, against a rough 1 in a billion measured. (The logarithm one says 1 in 15 billion, as that fitting comes out low.) So the error is probably in boards further on. That wasn't checked directly.
+- **The deal looks ordinary for all of them:** 14 to 15% repeats and a longest wait for an I of 11 to 14 pieces.
+- **What this doesn't say:** that no such dealer could work. It's one training seed and 3,000 to 4,000 updates for each network. An exact chance might do better, but nothing here points to longer training as the way there.
+- **What does help a shaky or weak player** is the [warning above](#perfect-tens-against-luck), not cleverer luck.
+
+[Every setting](results/tens/steady.csv), worked out by [`tools/steadysum.py`](tools/steadysum.py), errors from resampling games. [`src/steady.c`](src/steady.c).
 
 ### Pieces for a perfect ten, with restarts
 
@@ -3392,6 +3426,22 @@ The test [above](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-s
 - **So far,** more weights and other readings add nothing, and twice the labels adds 0.014. What's left untried here is labels only on boards with holes. More labels of every kind have barely helped there: from an eighth of them to all, the gain on those boards went from 0.005 to 0.008 ± 0.006, of a possible 0.101.
 
 [Every held-out landing, with each network's value](results/playouts/sees.csv.gz) · [everything printed](results/playouts/sees.txt) · made by [`sees.sh`](tools/sees.sh), read by [`learnable.py`](tools/learnable.py)
+
+### Counting boards with holes for more: worse everywhere
+
+**When positions with two or more holes count 8 times as much as the others, the network learns less from the same labels: 0.017 ± 0.012 Tetrises a race over the start, against 0.060 ± 0.012. It's no better on the boards with holes either.** So [by the rule](PLAN.md#do-boards-with-holes-learn-more-if-they-count-for-more-fixed-24-december-0400-utc-before-its-fits) no labels will be made only on such boards, and the subject is closed. No races were played.
+
+Same start, 781,118 labels, recipe and steps as the best player's network, which is the control with its second seed. 71,787 of the positions have two or more holes. Two seeds averaged, less the control:
+
+| Held-out positions | Gain, Tetrises a race | Error left in the search's gaps |
+|---|---:|---:|
+| all 15,367 | −0.042 ± 0.008 | +8.9 ± 0.7% |
+| the 1,359 with two or more holes | −0.007 ± 0.004 | +2.2 ± 1.5% |
+
+- **A likely reason, not tested:** each label is mostly luck, from only 6 playouts, and a network evens that out over many boards. Counting a tenth of them 8 times leaves fewer to even it out over. Boards outside the labels moved more too, by 79 points against 56 in the readings above.
+- **What it doesn't show:** new labels on such boards aren't the same as counting the old ones more. But nothing here suggests they would pay for themselves.
+
+[Every held-out landing, with these two networks' values beside those above](results/playouts/sees.csv.gz) · [everything printed](results/playouts/holed.txt) · [`holed.sh`](tools/holed.sh)
 
 ### Teaching the choice, not the gap: no better
 

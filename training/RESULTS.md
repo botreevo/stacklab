@@ -2321,6 +2321,27 @@ The aim was a better 10,000-piece player. 65% without search is where the [large
 
 Logs: [71](results/one-stage-65/log-71.csv), [74](results/one-stage-65/log-74.csv), [74 looking 333 ahead](results/one-stage-65/log-74-look-333.csv). Settings and rules in [PLAN.md](PLAN.md).
 
+#### One stage from random weights at a 60% Tetris rate: it holds the rate, and lives half as long as the dial
+
+**The one-stage recipe can hold 60%, but at that rate it makes 0.45 times the larger dial's Tetrises a life (0.39–0.51).** By the rule set before training that's worse (under 100,000), so there's no second start. The recipe [makes twice the dials' at 40%](#one-stage-from-random-weights-held-at-a-40-tetris-rate) and [can't reach 65%](#one-stage-from-random-weights-at-a-65-tetris-rate-it-doesnt-get-there).
+
+Both have 115,670 weights and 42,900 updates in all. Replay estimates on seed 47 except where noted, 95% intervals.
+
+| | Tetris rate | Tetrises a life | Larger dial, seed 1 | Times the dial |
+|---|---:|---:|---:|---:|
+| With search, best 3 one ahead on risky boards | 60.2% | **54,800 (50,300–59,600)** | **126,800 (114,700–140,200)** at 60.1% | **0.45 (0.39–0.51)** |
+| Without search | 60.1% | 32,700 (30,400–35,300) | 60,100 at 60.1%, 20 deaths in direct play | 0.55 (0.35–0.86) |
+
+- **The last column allows for the rate:** a factor of 1.25 in life for each point, the dial's own slope. It takes the 54,800 to 56,500 at 60.1%.
+- **It's the best of four starts, chosen knowing their strength.** Seed 74 had the highest rate and the clearest edge well at 4,000 updates. The rule was changed to pick it after [71 failed at 65%](#one-stage-from-random-weights-at-a-65-tetris-rate-it-doesnt-get-there). A favoured start that loses says more than one that wins.
+- **The price did its job.** It fell to 19 Tetrises by 3,100 updates, climbed to 1,000 by 8,000, stayed between 1,000 and 2,700 until 36,000, and reached 4,570 as the learning rate fell. Training stayed within a point of 60% from 8,000 updates on.
+- **The well isn't as clean as at 40%:** column 10 has 71.5% of the Tetrises, column 1 has 7.7% and column 8 has 4.7%.
+- **Search starts above a log risk of -6 here and -7 for the dial.** The level was set by time alone, for about 1.06 times the time without search. -6 and -7 both came to 1.09, so -7 would have been as fair. It can't be the whole gap, which is there without search too.
+- **Why isn't known.** The dial grew from a player that already made 40% Tetrises safely, and it looks 333 pieces ahead in training against 100 here. Looking further [didn't help at 65%](#one-stage-from-random-weights-at-a-65-tetris-rate-it-doesnt-get-there); it wasn't tried at 60%.
+- **One finished network and one dial seed,** so training luck isn't measured. The dial's second seed makes about as much without search (66,800).
+
+[Lives](results/one-stage-60/lives.csv), [rate table](results/one-stage-60/rates.csv), [times](results/one-stage-60/times.csv), [log](results/one-stage-60/log-74.csv). It was played at a life worth 3,748 Tetrises. Rules in [PLAN.md](PLAN.md).
+
 #### More search for the 115,670-weight dial
 
 **Searching more boards, not more landings on each, makes about twice the Tetrises a life at a 40% Tetris rate, for 42% more time a move.** Keep the usual best 3, one piece ahead, and lower the log risk it starts at from -10 to -13.6. At equal time that does at least as well as best 6 above -13, the setting that was in the lead. Replay estimates, both dial seeds, replay seed 47, 95% intervals.

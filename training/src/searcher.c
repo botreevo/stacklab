@@ -101,6 +101,23 @@ void searcherAim(const void *from,int piece,int end,const float (*w)[Most],void 
  if(perPoint<Least)perPoint=Least;
  *(Board*)to=adaptive(start,piece,h);judging=1;
 }
+/* For winfit.c: the replies to one piece on one board, as the search might meet them: `steps` pieces after one of the best landings of the
+   piece in hand (0: the landings themselves), at most `cap`, those best without a further look. now, one and two: what each is worth by the
+   network, by a look one piece further, and by two with the best `narrow` replies kept. */
+static int drawn(uint32_t *r,int n){*r=*r*1664525u+1013904223u;return (uint64_t)*r*n>>32;}
+int searcherTeach(const void *from,int piece,int end,const float (*w)[Most],int steps,int cap,int narrow,uint32_t *r,void *boards,int *made,float *now,float *one,float *two){
+ start=*(const Board*)from;gameEnd=end;weight=w;Board b=start,a[MAXC];float u[MAXC],z[Scores];int order[MAXC],h=piecesOf(&b),n=choices(&b,piece,a);showGame(&b,h);h--;
+ for(int s=0;;s++){
+  if(!n)return 0;
+  for(int j=0;j<n;j++)u[j]=worth(a+j,&start,h);
+  if(s==steps)break;
+  int k=widest(u,n,s?1:4,order),i=s||drawn(r,5)<2?0:drawn(r,k);b=a[order[i]];if(b.finished||b.linesCleared>=gameEnd||h<2)return 0;
+  prunePass(&b,h,z);n=favourites(&b,drawn(r,7),z,pruneReplies,massReplies,a);h--;
+ }
+ n=widest(u,n,cap,order);
+ for(int i=0;i<n;i++){const Board *x=a+order[i];((Board*)boards)[i]=*x;made[i]=x->tetrises-start.tetrises;now[i]=u[order[i]];one[i]=outlook(x,&start,h,0);two[i]=outlook(x,&start,h,narrow);}
+ return n;
+}
 /* Another price of time, and how much of the pruner's favour its replies must hold. */
 void searcherSet(float p,float mass){price=p;massReplies=mass;}
 /* What that search thought of each landing: its chance to win less the best one's, and how deep it looked. one: the same one piece ahead,

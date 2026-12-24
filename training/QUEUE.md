@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 22:47. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 22:53. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -27,7 +27,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo11 | The same repeat on blocks 600 and 601, then reads all four. The longer training is closed: +1.0 ± 0.8 with search | Reads that race, then the longer training's three seeds together, with search | ~23:30 |
 | Turbo12 | 1,000 pieces: does looking three ahead at close calls pay more than ordinary search given the same time? By positions first. Done: seed 5 of the longer 10,000-piece training, raced and unread | A race if it does; dropped for a 10,000-piece confirmation if one is due | ~23:30 |
 | Turbo13 | **The live % for the new best perfect-ten player** (1.102% against 1.046% on the same 100,000 deals, a third piece ahead on near ties), and its speed in JavaScript | One package of player and live % if the test passes; then an hour's check on whether cheap playouts choose better, closed if they gain under 5% | ~03:00 on the 25th |
-| Turbo14 | Free. Done: training the 40% endless player twice as long repeats on a second seed, 1.57 times the life after 1.28 (together 1.42, 1.27 to 1.59). The new network makes 16.3M Tetrises a life (14.3 to 18.6M) at a 40.0% rate, best 3 above -14.6, 53 µs a move | If the coordinator agrees, this network carried on from its state at 75,000 to 200,000 updates | waiting |
+| Turbo14 | **Is seed 54's network the new endless record?** In the 43M player's place against today's, replay seeds 121 to 130, equal time. Done: twice the training repeats, 1.57 times the life (1.34 to 1.85), 1.42 over both seeds | Seed 54 on to 200,000 updates, about 8.5 hours | ~01:30, then ~10:00 on the 25th |
 | Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** four versions with a part left out, training. Done: small sizes to 105,600 updates, every size gains and the order doesn't change | Races of the versions, then what the result points to | trained ~22:10, raced ~00:00 UTC |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.

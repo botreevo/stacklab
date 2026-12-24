@@ -11,6 +11,8 @@
    In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
    fixed, but still measures.
 
+   SOUGHT=k in the environment learns from, and trains in, the play of the player that searches: see both.c.
+
    AIM=.4 in the environment holds the player at that Tetris rate (the share of lines cleared as Tetrises) instead: every
    100 updates the price rises while clean play is above it and falls while below, by 2% a point and at most a factor of
    2 in 500 updates. From random weights the price then starts low and climbs as the player gets better.
@@ -73,7 +75,7 @@ static void measure(void){
   Board b=m.b[g];
   for(int i=g;i<Clean;i+=Games){
    b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);play[i].b=b;
-   play[i].x=pick(&b,nextLongPiece(m.rng+g),&s.target,&slow,&base,&play[i].a);
+   play[i].x=seek(&b,nextLongPiece(m.rng+g),&base,&play[i].a);
    b=play[i].a;if(b.finished)b=(Board){0};b.score=b.linesCleared=b.tetrises=0;
   }
  }DONE
@@ -84,7 +86,7 @@ static void measure(void){
   Board b=play[i].b,a=play[i].a;Pair x=play[i].x;
 #else
   Board b=m.b[g],a;b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);
-  Pair x=pick(&b,nextLongPiece(m.rng+g),&s.target,&slow,&base,&a);
+  Pair x=seek(&b,nextLongPiece(m.rng+g),&base,&a);
 #endif
   m.pieces++;m.total++;
   if(a.finished){m.seen++;m.died++;m.b[g]=(Board){0};continue;}
@@ -220,6 +222,7 @@ int main(int argc,char **argv){
  if(getenv("AIM"))aim=atof(getenv("AIM"));assert(!aim||(adapt&&aim>0&&aim<1&&!DIAL));
  if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
+ if(getenv("SOUGHT")){sought=atoi(getenv("SOUGHT"));if(getenv("SOUGHT_ABOVE"))soughtAbove=atof(getenv("SOUGHT_ABOVE"));deeper();assert(sought>0&&!trace&&!DIAL&&!REBORN);}
  if(getenv("CORRECT"))corrects=atof(getenv("CORRECT"));assert(corrects>=0&&corrects<=1);
 #if NES
  if(getenv("TRACE")){fprintf(stderr,"TRACE deals evenly\n");return 2;}

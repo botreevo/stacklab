@@ -196,6 +196,50 @@ static void pickAhead(const Board *b,int piece,const Base *base,int keep,Board *
   v[k]=-INFINITY;
  }
 }
+/* SOUGHT=k in the environment of selfprice trains for the player that searches: the k best landings are judged again as in
+   pickAhead, above SOUGHT_ABOVE and by the same SEARCH_DEPTH, SEARCH_NEXT and SEARCH_DEEP_ABOVE. Its choice is the move training
+   makes, and what the search saw behind it, points and risk apart, is what the board learns. Below that risk nothing changes. */
+static int sought;static double soughtAbove=-10;
+// What aheadBoth averages, but the points and the chance of death (not its log) apart, for the replies it picks.
+static Pair behind(const Board *b,int depth){
+ Base base;Cache scratch;Board reply;double points=0,risk=0;ready(b,&s.target,&slow,&base,&scratch);
+ for(int q=0;q<7;q++){
+  Pair best={reborn[b->horizon],1};
+  if(depth==1){best=pick(b,q,&s.target,&slow,&base,&reply);best.risk=reply.finished?1:exp(best.risk);}
+  else{
+   Board c[MAXC];double v[MAXC],top=-INFINITY;int n=choices(b,q,c);
+   for(int i=0;i<n;i++){Pair p={0,0};if(!c[i].finished)p.points=bothAt(&base,c+i,&s.target,&slow,&p.risk);v[i]=c[i].finished?-INFINITY:c[i].score-b->score+1000.*p.points-price*exp(p.risk);}
+   for(int m=0;m<searchNext;m++){
+    int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
+    if(!n||v[k]==-INFINITY)break;
+    Pair x=behind(c+k,depth-1);x.points+=(c[k].score-b->score)*.001f;double w=1000.*x.points-price*x.risk;if(w>top){top=w;best=x;}v[k]=-INFINITY;
+   }
+  }
+  points+=best.points;risk+=best.risk;
+ }
+ return (Pair){DISCOUNT*points/7,DISCOUNT*risk/7};
+}
+// As pick, for training: the landing the search takes and what it saw behind it.
+static Pair seek(const Board *b,int piece,const Base *base,Board *out){
+ if(!sought)return pick(b,piece,&s.target,&slow,base,out);
+ Board c[MAXC];int n=choices(b,piece,c),best=-1;double v[MAXC],top=-INFINITY;Pair kept={0,0};
+ for(int i=0;i<n;i++){
+  Pair p={0,0};v[i]=-INFINITY;if(c[i].finished)continue;
+  p.points=bothAt(base,c+i,&s.target,&slow,&p.risk);p.points+=(c[i].score-b->score)*.001f;v[i]=1000.*p.points-price*exp(p.risk);
+  if(v[i]>top){top=v[i];best=i;kept=p;}
+ }
+ if(best<0)return pick(b,piece,&s.target,&slow,base,out); // every landing kills
+ *out=c[best];if(kept.risk<=soughtAbove)return kept;
+ int depth=kept.risk>deepAbove?searchDepth:1;top=-INFINITY;
+ for(int m=0;m<sought;m++){
+  int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
+  if(v[k]==-INFINITY)break;
+  c[k].horizon=1;Pair x=behind(c+k,depth);x.points+=(c[k].score-b->score)*.001f;double w=1000.*x.points-price*x.risk;
+  if(w>top){top=w;*out=c[k];kept=(Pair){x.points,log(x.risk)};}
+  v[k]=-INFINITY;
+ }
+ return kept;
+}
 static double pointsError,riskError,reward;
 #if CLOCKED
 static Net *held;static Table heldTable; // HOLD=1: a clock board's target is what this network, the one begun from, makes of it
@@ -270,7 +314,7 @@ static void collectBoth(void){
    int size=N-i<Streams?N-i:Streams,from=cursor;
    EACH(k,size,"omp for schedule(dynamic,1)"){
     int j=(from+k)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
-    for(int p=0;p<7;p++)round[j].x[p]=pick(&b,p,&s.target,&slow,&base,round[j].next+p);
+    for(int p=0;p<7;p++)round[j].x[p]=seek(&b,p,&base,round[j].next+p);
    }DONE
   }
 #endif
@@ -302,7 +346,7 @@ static void collectBoth(void){
 #if THREADS>1
    Pair x=round[j].x[p];next[p]=round[j].next[p];
 #else
-   Pair x=pick(&b,p,&s.target,&slow,&base,next+p);
+   Pair x=seek(&b,p,&base,next+p);
 #endif
    q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);

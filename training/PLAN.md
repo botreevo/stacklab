@@ -2960,6 +2960,7 @@ The [record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pi
 - **Read once, when all are done.** The regrown network's part of the record is its lead here. It counts as shown if it's more than two standard errors. Expected error 0.7; it led by 2.5 ± 1.0 on blocks 26–27, where it was picked. The rest of the 8.8 is put down to wider search, which gained the larger dial 6.3 ± 1.2 in development.
 - **If the pruner's races need the cores,** this pauses unread and carries on after them. About 1 hour 50 minutes on four cores.
 - Nothing is picked from it.
+- **Done, read once 24 December, 13:35 UTC:** the regrown network leads by 2.5 ± 0.8 Tetrises, so it's shown to be better. That's about 2.5 of the record's 8.8, and wider search the other 6 or so ([results](RESULTS.md#how-much-of-the-record-is-the-network-about-25-tetrises-of-88)).
 
 ## Our best at 0.65 ms, against the best before today at the same time (fixed 24 December, 12:50 UTC, before any race)
 
@@ -3393,6 +3394,20 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 - **What it can't see:** a game that comes back under -10 and climbs again is pruned meanwhile. That's the same climb the first part measures.
 - **`3@-14.6+2x3@-12` is dropped,** and so are my full lives with the fix on `steady40-54`.
 - **Then the longer-trained network** at about 100 µs, `3@-16+2x3@-12` at about 1.85 times its price, after the checks below. It takes seeds 53 to 56, not 55 and 56: four, since two leave an error of about 12%. All four are pooled, whatever the first two say, and that's the figure to quote. 25 million is reached if the low end of its 95% interval is above it. `steady40-54` on fresh seeds and the 56 µs setting come after, if there's still a reason.
+
+**The fix passes (13:36 UTC).** Fixed against unpruned, [the counts](results/tetris-steady40-climb.csv), one standard error, starts and boards as the units:
+
+| Setting | Seed | Climbs to -10 per piece | On to -7 per board |
+|---|---:|---:|---:|
+| `3@-16+2x3@-12*1.85` | 51 | 0.95 ± 0.08 | 0.98 ± 0.10 |
+| | 52 | 1.05 ± 0.08 | 1.03 ± 0.11 |
+| `3@-14.6+2x3@-14` | 51 (fixed by Turbo9) | 1.16 ± 0.06 | 1.02 ± 0.08 |
+| | 52 | 0.94 ± 0.06 | 0.96 ± 0.08 |
+| **Pooled** | | **1.030 ± 0.033** | **0.993 ± 0.044** |
+
+The marks were less than 10% more climbs with an error of 5% or less, and no more boards going on to -7 by two joint errors. A loss of up to about a tenth can't be ruled out. For Turbo9's row I took the spread between starts from my seed 52 row, as I have only its totals.
+
+**The longer-trained network's price (13:40 UTC).** `3@-16+2x3@-12` with the fix, 2 million pieces on play seed 61: a Tetris rate of 40.52% at 1.7 times its price, 39.82% at 1.85 and 39.17% at 2. So 1.81 times, for 40.0%. Seed 53 is started now with the present pruner at 90%, so as not to leave the machine idle while Turbo9 checks that pruner on this network. If the check fails by the rule below, those lives are thrown out, whatever they are, and all four seeds are played with what replaces it.
 
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 

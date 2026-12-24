@@ -4452,6 +4452,23 @@ It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race fl
 
 Every race: [0.65 ms](results/grown-dial/new-pruner-80.csv), [1.02 ms](results/grown-dial/new-pruner-97.csv) with the record player's on blocks 600–603, and the stored ones in [search.csv](results/grown-dial/search.csv) and [check.csv](results/grown-dial/check.csv). The [pruner](models/pruner/larger-high-dial-3-by-losses-1.net) is Turbo9's.
 
+## How much of the record is the network? About 2.5 Tetrises of 8.8
+
+**The regrown network is better than the larger dial at the same search and time, by 2.5 ± 0.8 Tetrises over 10,000 pieces with luck out.** The rest of the [record's](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) lead, about 6.3 ± 1.5, is put down to keeping 97% of replies in place of 80%. In development that gained the larger dial [the same 6.3 ± 1.2](#keeping-more-replies-gives-the-larger-dial-6-tetrises-in-the-time-it-used-to-take). A [rule fixed beforehand](PLAN.md#how-much-of-the-new-10000-piece-record-is-the-network-fixed-24-december-0913-utc-before-any-race), 1,024 races each with search on blocks 600–603, which nothing had used:
+
+| Best 3 two ahead, kept to 97%, 1.02 ms | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris |
+|---|---:|---:|---:|---:|---:|---:|
+| Regrown dial (the record player) | 690.5 ± 2.1 | **690.8 ± 0.6** | 73.67 ± 0.22 | 70.3% | 76 | 0 |
+| Larger dial | 687.2 ± 2.1 | 688.4 ± 0.5 | 73.41 ± 0.22 | 69.8% | 57 | 0 |
+| Lead, paired | +3.3 ± 2.9 | **+2.5 ± 0.8** | +0.25 ± 0.30 | | | |
+
+- By block: +4.1 ± 1.9, −1.0 ± 1.4, +2.1 ± 1.6 and +4.7 ± 1.2. As played the lead isn't clear by itself.
+- **It plays better but isn't safer.** In the 896 races both finish it leads by 4.3 ± 0.5 as played. It ended 76 races early against 57.
+- It's the same lead as on blocks 26–27, [2.5 ± 1.0](PLAN.md#one-candidate-for-the-next-10000-piece-record-fixed-24-december-0602-utc-before-either-regrown-dials-races-with-search-are-read), where the network was picked.
+- The split compares races on different blocks, so it's rough.
+
+Every race: [the larger dial's](results/grown-dial/network-97.csv), and the regrown dial's as `grown97` [here](results/grown-dial/new-pruner-97.csv).
+
 ## The regrown dial with wider search, confirmed at 10,000 pieces
 
 **The regrown dial, keeping 97% of replies, is the best player over 10,000 pieces.** It makes 692.5 ± 1.1 Tetrises a race with luck taken out, 8.8 ± 1.3 more than the [previous best](#the-larger-dial-with-search-confirmed-at-10000-pieces), and scores 73.83 ± 0.31% of the maximum. **It isn't an equal-time win:** it takes 1.02 ms a move, 2% more than the previous best took when it was confirmed, but faster code now plays that one in 0.65 ms. The players, judge and rules were [fixed beforehand](PLAN.md#the-regrown-dial-with-wider-search-for-the-10000-piece-record-fixed-24-december-0809-utc-before-any-race), then each was played once: 512 races from empty, blocks 136–137, the same pieces for all.
@@ -4472,7 +4489,7 @@ Every race: [0.65 ms](results/grown-dial/new-pruner-80.csv), [1.02 ms](results/g
 - **The record passes its rule,** a lead of at least 3 and more than three standard errors: it's 6.8 standard errors.
 - **The win depends on taking the luck out.** As played, the lead of 4.0 ± 3.4 Tetrises and 0.24 ± 0.36 points of score isn't clear by itself. The judge says the previous best had 4.6 Tetrises a race of good luck here and the new one none. In the 451 races both finish, the lead is clear as played too, 7.6 ± 0.8.
 - **At equal time the regrown dial isn't shown to be better.** It needed two standard errors and has 1.2. In the 441 races both finish it makes 5.0 ± 0.7 more as played, but it ended 43 races early against 31.
-- **So most of what's confirmed comes with the extra time.** This run can't split the lead between the network and the wider search, because the larger dial at 97% wasn't in it. In development the regrown dial led that by 2.5 ± 1.0.
+- **So most of what's confirmed comes with the extra time.** This run can't split the lead between the network and the wider search, because the larger dial at 97% wasn't in it. In development the regrown dial led that by 2.5 ± 1.0. *(Since [raced on fresh blocks](#how-much-of-the-record-is-the-network-about-25-tetrises-of-88): 2.5 ± 0.8.)*
 - **This confirms one network, `models/tetris-s24-36-24-96-high-dial-3.bin`, with its pruner and search, not the recipe.** In development a [second one](PLAN.md#the-second-start-from-the-other-40-player-fixed-24-december-before-its-training-the-first-starts-gate-is-known), grown from another parent, led the larger dial by 2.3 ± 1.5 at 80%, under its bar.
 - These blocks were used once before, for [other players](#the-dial-with-search-confirmed-at-10000-pieces). Nothing here was picked on them.
 

@@ -7,6 +7,9 @@
 #define INSIDE
 #include "winroom.c"
 #undef main
+#ifdef PLAYING // included by winplay.c
+#define main winfit_main
+#endif
 typedef struct {uint16_t rows[20];int16_t lines,made;} Leaf; // lines: still to clear, 0 when the game is over
 typedef struct {int start,turn;uint8_t cand,of,lead,k;float worth,gap,w[2][Most];Leaf leaf[7];} Label; // lead: Tetrises ahead + 100
 static void readRule(const char *path){FILE *f=fopen(path,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1);readRest(f,&told.target);fclose(f);}

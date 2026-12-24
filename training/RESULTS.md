@@ -3564,7 +3564,7 @@ By Turbo8, 24 December, by [rules fixed before the runs](PLAN.md#does-self-play-
 | searches | 6,000 | −0.026 ± 0.024 | −0.031, −0.022 | −0.065 ± 0.076 | −60 ± 88 | +1.0 ± 0.9 | 2,048 |
 | **plain** | **12,000** | **−0.053 ± 0.016** | −0.067, −0.039 | −0.060 ± 0.048 | −31 ± 55 | −0.8 ± 0.6 | 4,096 |
 
-Means of two runs on the record's races, all with the record's search and, within 1%, its 960 network evaluations a move for plain self-play. The searching runs had 950 at 3,000 and 983 at 6,000. The checks were on blocks 16–23, the plain runs on 0–15.
+Means of two runs on the record's races, all with the record's search and about its network evaluations a move, counted over all these races: 953 and 969 for the searching runs against its 961, and 970 for the plain runs against its 965 (on blocks 0–7). The checks were on blocks 16–23, the plain runs on 0–15.
 
 **On the 15,367 held-out positions both kinds lose about all of what the playouts taught:**
 
@@ -4282,9 +4282,37 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
+## The regrown dial with wider search, confirmed at 10,000 pieces
+
+**The regrown dial, keeping 97% of replies, is the best player over 10,000 pieces.** It makes 692.5 ± 1.1 Tetrises a race with luck taken out, 8.8 ± 1.3 more than the [previous best](#the-larger-dial-with-search-confirmed-at-10000-pieces), and scores 73.83 ± 0.31% of the maximum. **It isn't an equal-time win:** it takes 1.02 ms a move, 2% more than the previous best took when it was confirmed, but faster code now plays that one in 0.65 ms. The players, judge and rules were [fixed beforehand](PLAN.md#the-regrown-dial-with-wider-search-for-the-10000-piece-record-fixed-24-december-0809-utc-before-any-race), then each was played once: 512 races from empty, blocks 136–137, the same pieces for all.
+
+| player, best 3 landings two ahead | Tetrises a race | less luck | NES score, % of max | Tetris rate, with search | ended early | no Tetris | ms a move † |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Regrown dial, replies kept to 97% | **692.3 ± 2.9** | **692.5 ± 1.1** | **73.83 ± 0.31** | 70.4% | 34 of 512 | 0 | 1.02 |
+| Regrown dial, kept to 80% | 686.3 ± 3.3 | 685.1 ± 1.0 | 73.27 ± 0.35 | 70.1% | 43 of 512 | 0 | 0.65 |
+| Previous best: larger dial, kept to 80% | 688.3 ± 2.0 | 683.7 ± 0.6 | 73.59 ± 0.21 | 69.6% | 31 of 512 | 0 | 0.65 |
+
+† On a quiet core with today's code, measured before these races.
+
+| lead over the previous best, paired | Tetrises less luck (decides) | block 136 | block 137 | Tetrises, plain | NES score, points of max |
+|---|---:|---:|---:|---:|---:|
+| **Record:** kept to 97% | **+8.8 ± 1.3** | +8.5 ± 2.2 | +9.1 ± 1.4 | +4.0 ± 3.4 | +0.24 ± 0.36 |
+| **Equal time:** kept to 80% | +1.5 ± 1.3 | −0.7 ± 2.0 | +3.6 ± 1.5 | −1.9 ± 3.9 | −0.32 ± 0.41 |
+
+- **The record passes its rule,** a lead of at least 3 and more than three standard errors: it's 6.8 standard errors.
+- **The win depends on taking the luck out.** As played, the lead of 4.0 ± 3.4 Tetrises and 0.24 ± 0.36 points of score isn't clear by itself. The judge says the previous best had 4.6 Tetrises a race of good luck here and the new one none. In the 451 races both finish, the lead is clear as played too, 7.6 ± 0.8.
+- **At equal time the regrown dial isn't shown to be better.** It needed two standard errors and has 1.2. In the 441 races both finish it makes 5.0 ± 0.7 more as played, but it ended 43 races early against 31.
+- **So most of what's confirmed comes with the extra time.** This run can't split the lead between the network and the wider search, because the larger dial at 97% wasn't in it. In development the regrown dial led that by 2.5 ± 1.0.
+- **This confirms one network, `models/tetris-s24-36-24-96-high-dial-3.bin`, with its pruner and search, not the recipe.** In development a [second one](PLAN.md#the-second-start-from-the-other-40-player-fixed-24-december-before-its-training-the-first-starts-gate-is-known), grown from another parent, led the larger dial by 2.3 ± 1.5 at 80%, under its bar.
+- These blocks were used once before, for [other players](#the-dial-with-search-confirmed-at-10000-pieces). Nothing here was picked on them.
+
+[Every race](results/confirmation-10000-regrown.csv), with the luck of each, and the [test](tools/regrownconfirm.py). The development races: [gate](results/grown-dial/gate.csv), [first search](results/grown-dial/search.csv) and [check](results/grown-dial/check.csv). The network is grown by [`tools/grown-dial.sh`](tools/grown-dial.sh).
+
 ## The larger dial with search, confirmed at 10,000 pieces
 
-**The larger dial is the best player over 10,000 pieces, at equal time a move.** It makes 684.0 ± 2.0 Tetrises a race, 27.8 ± 0.9 more than the [previous best](#the-dial-with-search-confirmed-at-10000-pieces) with luck taken out, and scores 73.13 ± 0.22% of the maximum. The players, judge and rule were [fixed beforehand](PLAN.md#the-larger-dial-at-10000-pieces-fixed-23-december-1635-utc-before-any-race), then each was played once: 1,024 races from empty, blocks 132–135, the same pieces for both.
+*Since beaten by the [regrown dial with wider search](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), which takes longer a move.*
+
+**The larger dial was the best player over 10,000 pieces when confirmed, at equal time a move.** It makes 684.0 ± 2.0 Tetrises a race, 27.8 ± 0.9 more than the [previous best](#the-dial-with-search-confirmed-at-10000-pieces) with luck taken out, and scores 73.13 ± 0.22% of the maximum. The players, judge and rule were [fixed beforehand](PLAN.md#the-larger-dial-at-10000-pieces-fixed-23-december-1635-utc-before-any-race), then each was played once: 1,024 races from empty, blocks 132–135, the same pieces for both.
 
 | player | Tetrises a race | less luck | NES score, % of max | Tetris rate | topped out | ms a move † |
 |---|---:|---:|---:|---:|---:|---:|
@@ -5796,7 +5824,9 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 
 ### What teaching adds at each size
 
-**32,809 weights: teaching adds 0.232 ± 0.016 Tetrises at 40 µs a move and 0.102 ± 0.013 at 1 ms.** The same lesson as [`own` above](#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions): the record network's two-ahead search, on 974,060 positions of each network's own. Two starts, 4,096 races a player and setting on development blocks 0–15, by a [plan fixed beforehand](PLAN.md#what-teaching-adds-at-each-size-fixed-24-december-0550-utc-before-any-of-its-labels-fits-or-races). 4,245 and 1,001 weights follow.
+**32,809 weights: teaching adds 0.232 ± 0.016 Tetrises at 40 µs a move and 0.102 ± 0.013 at 1 ms.** The same lesson as [`own` above](#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions): the record network's two-ahead search, on 974,060 positions of each network's own. Two starts, 4,096 races a player and setting on development blocks 0–15, by a [plan fixed beforehand](PLAN.md#what-teaching-adds-at-each-size-fixed-24-december-0550-utc-before-any-of-its-labels-fits-or-races). 1,001 weights follow.
+
+**4,245 weights: it adds 0.250 ± 0.021 at 40 µs and 0.328 ± 0.014 at 1 ms.** [Its table](#4245-weights) is below the first.
 
 | Tetrises, luck out | 40 µs | Gain | Gain, plain | 1 ms | Gain | Gain, plain |
 |---|---:|---:|---:|---:|---:|---:|
@@ -5816,6 +5846,25 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 - **Self-play behind each start:** 105,600 updates.
 
 [Every race](results/size-step/32809-races.csv.gz), [the figures](results/size-step/32809.txt), the taught networks of [642556484](results/size-step/32809-642556484.bin) and [2469936583](results/size-step/32809-2469936583.bin). Made by [`size_step.sh`](tools/size_step.sh), read by [`size_step.py`](tools/size_step.py).
+
+#### 4,245 weights
+
+| Tetrises, luck out | 40 µs | Gain | Gain, plain | 1 ms | Gain | Gain, plain |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed 1103189712, start | 21.20 ± 0.02 | | | 22.82 ± 0.01 | | |
+| taught | 21.36 ± 0.02 | +0.16 ± 0.03 | +0.10 ± 0.07 | 23.14 ± 0.02 | +0.31 ± 0.02 | +0.27 ± 0.06 |
+| Seed 3626284108, start | 21.23 ± 0.02 | | | 22.99 ± 0.01 | | |
+| taught | 21.57 ± 0.02 | +0.34 ± 0.03 | +0.22 ± 0.07 | 23.34 ± 0.01 | +0.34 ± 0.02 | +0.45 ± 0.06 |
+| **Both** | | **+0.250 ± 0.021** | +0.16 ± 0.05 | | **+0.328 ± 0.014** | +0.36 ± 0.04 |
+
+- **Still far behind the larger ones:** by 1.30 ± 0.02 at 40 µs and 1.05 ± 0.02 at 1 ms against the record network.
+- **Here teaching is worth more with more time,** the other way round from 32,809 weights.
+- **They top out more often once taught,** 22% against 17% at 40 µs.
+- **Their time is short of the mark on my machine:** 33 µs and about 0.79 ms. The prices give 40 µs and 1 ms on Turbo15's. Taught and start take the same evaluations, so the gains stand. Against larger networks they could be a little better than shown.
+- **The gentler rate** gained 0.234 ± 0.020 at 40 µs, no different.
+- **Self-play behind each start:** 52,800 updates.
+
+[Every race](results/size-step/4245-races.csv.gz), [the figures](results/size-step/4245.txt), the taught networks of [1103189712](results/size-step/4245-1103189712.bin) and [3626284108](results/size-step/4245-3626284108.bin).
 
 ### The same comparison on fresh races
 

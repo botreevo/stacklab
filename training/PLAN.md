@@ -2996,6 +2996,14 @@ The split above and the retrained pruner each gained about 0.025 Tetrises a race
 
 **Read 11:50 UTC: it passes,** +0.034 ± 0.010, 3.2 standard errors, in the same time ([results](RESULTS.md#two-small-gains-together-0034-tetrises-at-340-pieces-in-the-records-time)). By means of blocks it's 2.5, so the confirmation should be a large one.
 
+**The confirmation (fixed 24 December, 11:53 UTC, before any of its races).** Turbo11's network won't be ready before about 14:00, so the coordinator asks for this player to be confirmed as it is, now.
+
+- **Reserved: blocks 800–895,** 24,576 races for each player. No plan, result or stored race file names them. Blocks 100–115 stay shut, for this player with a new network.
+- **Players:** the combined player just as raced ([`tools/together.env`](tools/together.env)), nothing set again, against the record player. `SWIFT=2`, luck out.
+- **One read, at the end. It's confirmed** if it leads by two standard errors. The error is taken from races and from means of blocks, and the larger is used.
+- **The size** is quoted from these races only, not pooled with 348–395. Expected: +0.03, error 0.007.
+- **If confirmed,** it becomes the record player, and Turbo11's network is raced against it.
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?

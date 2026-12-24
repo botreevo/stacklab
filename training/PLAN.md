@@ -1390,7 +1390,8 @@ Is it labels or size that keeps a network from learning the quarter of a Tetris 
 - **If nothing helps,** the next step is a price for labels only on boards with holes.
 - **Weak points:** the control's network was compared with others on these positions, which favours it slightly. The boards that values come from were found by the start's search. Added to a trained network, a new reading may learn less than one trained in from the beginning.
 - **Expected:** holes +0.01, cells +0.005, patterns +0.01 over the control, so none worth pricing.
-- **Cost:** about 20 core-hours on four cores. Holes and cells by about 03:15, their faster versions by 06:00, patterns by 10:00. Each is read once its two seeds are done. [`tools/sees.sh`](tools/sees.sh)
+- **Cost:** about 20 core-hours on four cores, 13 of them for patterns. Each is read once its two seeds are done. [`tools/sees.sh`](tools/sees.sh)
+- **Changed at 01:36 UTC, before any result, at the coordinator's request:** patterns waits until holes, cells and their faster versions are read. It runs only if one of those helps by the rule above, and is dropped otherwise. The rule stays at 2.6 standard errors, as for five tests.
 
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 

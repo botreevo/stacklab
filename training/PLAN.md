@@ -1713,6 +1713,22 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Cost:** under 1.5 core-hours. [`tools/alike.sh`](tools/alike.sh), read by [`tools/alike.py`](tools/alike.py)
 - **Done, 24 December, 05:19 UTC: real and the same for another player, but jagged.** e 0.94 ± 0.06, a 0.97 ± 0.05 (high), b 1.00 ± 0.04, and the mean of c and d 0.38 ± 0.10 where the search moves little ([results](RESULTS.md#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it)). One cell changes the game's true values just as much, so this says why labels teach slowly, not that no network could hold it.
 
+### Do bigger networks from self-play hold more of what playouts know? (fixed 24 December, 05:22 UTC, before any network's figures)
+
+[Labels can't reach enough boards](#is-the-rest-learnable-fixed-24-december-0504-utc-before-any-of-its-shares-were-seen), but self-play does. Do the bigger networks we already have hold more? If so, a bigger network trained by self-play for Tetrises only gets a plan. Agreed with the coordinator. No training, no races, no playouts.
+
+- **How:** the 15,367 held-out positions, every network searching two pieces ahead with the same pruner and table, whatever time it takes. *Error left* is the variance of what its search misses of the playouts' gaps. *Worth* is what its choices make over the best player's. [`tools/yardstick.sh`](tools/yardstick.sh), [`tools/yardstick.py`](tools/yardstick.py)
+- **All trained for Tetrises only in the end, all with a right well.** The networks trained for NES score, the endless-play dials and the regrown ones are left out, as their values aren't on the same scale.
+- **A, 5.5 times the weights:** the two 5 times networks (287,170 weights, 26,800 updates for NES score and 5,000 for Tetrises only at .0001) less the four normal ones (51,898) at 51,800 updates, all for Tetrises only, the last 24,000 at .0001. That favours the normal ones.
+- **B, 2.8 times the weights, same recipe and updates:** three of 92,497 less four of 32,809, rows only, 27,800 updates.
+- **Bigger clearly holds more** if in both the error left is lower by more than 2.5 standard errors and the worth isn't lower, and in A the error is lower by at least 48, half of what the record's playouts step removed (811 to 715). Then I draft the plan.
+- **Only B passes:** size helps small networks, and isn't shown to help from the record's size. **Neither:** no plan from this. Anything else is no clear answer.
+- **Errors** join race luck with the spread between networks of a kind.
+- **Markers:** the record network and the one it started from, its twin, Tetris-only 1 and 2, and the small network at four training lengths. Their strength in races is known, so they show what a difference in error means.
+- **Weak points:** the positions come from Tetris-only 1's races, with rivals it thought close, which may flatter its descendants, and them only. Two pieces ahead hides some of what separates networks. Error left doesn't rank networks finely.
+- **Expected:** B lower by about 100, A by about 30, so not enough in A.
+- **Cost:** about 10 core-minutes.
+
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
 How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.

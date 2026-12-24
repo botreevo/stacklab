@@ -3453,6 +3453,7 @@ The record network learned from 781,118 positions with playouts. Its error on he
 - **More labels still help** if the error left is lower by more than two standard errors. The Tetrises by playouts are given beside it and don't decide that.
 - **It's worth a race** if they do help and the two seeds average at least 0.03 more Tetrises by the playouts, the mark set for the curve. 4,096 races measure to about 0.017, so an expected gain couldn't be seen in one. Otherwise no race, and the coordinator decides whether to go on doubling.
 - **Limits:** the held-out positions come from the same kind of player as the labels, and have been read many times by now, though no network has been picked by them here.
+- **Done, 24 December, 13:28 UTC: less error, the same choices.** Error left 699 against 715, −14.7 ± 4.9, so labels still help by the rule. By the playouts −0.007 ± 0.006 Tetrises a race, so no race. [Results](RESULTS.md#twice-the-playout-labels-less-error-the-same-choices)
 
 ## Can learning from its own search make the 40% player live longer? (fixed 24 December, 11:40 UTC, before any of its training; approved by the coordinator 11:37)
 

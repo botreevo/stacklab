@@ -3548,6 +3548,25 @@ before      search      playouts       before      search      playouts        b
 
 [Every held-out landing, with all 17 networks' values](results/playouts/learnable.csv.gz) · [everything printed](results/playouts/learnable.txt) · made by [`learn.sh`](tools/learn.sh), read by [`learnable.py`](tools/learnable.py) and [`learn_groups.py`](tools/learn_groups.py)
 
+### Twice the playout labels: less error, the same choices
+
+**With 1,561,825 labelled positions instead of 781,118, the record network's search is wrong by 2% less at held-out positions, but its choices are no better: −0.007 ± 0.006 Tetrises a race.** The [plan's](PLAN.md#twice-the-playout-labels-fixed-24-december-0751-utc-before-the-new-labels-are-finished-or-any-fit) test was the error, so by its rule more labels still help. They don't earn a race, which asked for +0.03. None was played.
+
+The start, the recipe and the number of times each position is seen are the record's own. The 15,367 held-out positions are the ones above.
+
+| Labelled positions | Error left | Seeds | Tetrises a race over the start, by playouts | Seeds |
+|---:|---:|---:|---:|---:|
+| 781,118 (the record network and its second seed) | 715 | 715, 714 | +0.060 ± 0.012 | .055, .064 |
+| 1,561,825 | 699 | 699, 700 | +0.052 ± 0.012 | .052, .053 |
+| **Difference** | **−14.7 ± 4.9** | | **−0.007 ± 0.006** | |
+
+- **The error fell about as expected,** to 699 where the curve said 695.
+- **The choices didn't follow.** Doublings before this one added 0.014 ± 0.004 each. The error counts every landing's gap, and most of those don't decide anything.
+- **The errors are for the positions only.** Two fits each say little about the spread between fits, and −0.007 isn't clear of zero.
+- **I wouldn't double again** for this network and recipe. The new half took two machines about two and a half hours, and the next would take twice that.
+
+[Every held-out landing, with all five networks' values](results/playouts/more-labels.csv.gz) · [everything printed](results/playouts/more-labels.txt) · networks [`-twice-1`](models/playouts/tetris-only-1-leaffit-then-playouts-twice-1.bin), [`-twice-2`](models/playouts/tetris-only-1-leaffit-then-playouts-twice-2.bin) · made by [`more_labels.sh`](tools/more_labels.sh), read by [`learnable.py`](tools/learnable.py)
+
 ### Other ways of reading the board learn no more from the playouts
 
 **A network given hand-made numbers about holes, or every cell of the board as it is, learns no more from the same 781,118 labels than one without them.** All four fits are level with the control or slightly behind it. No races were played, and by the [plan](PLAN.md#is-it-what-the-network-can-see-fixed-24-december-0135-utc-before-any-of-its-fits-but-tests-of-up-to-200-steps) nothing here is worth pricing.

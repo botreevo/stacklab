@@ -1,0 +1,22 @@
+15367 positions, 1325 races. True gap = 0.96 x search's +1.5, share of error that is the choice's own 0.32
+  gap  0 to 5:   1950 landings, true error sd  23.2, one half's noise  30.5
+  gap  5 to 10:   1605 landings, true error sd  23.8, one half's noise  34.1
+  gap 10 to 20:   3197 landings, true error sd  27.6, one half's noise  32.1
+  gap 20 to 35:   4814 landings, true error sd  26.4, one half's noise  35.4
+  gap 35 to more:  12384 landings, true error sd  30.7, one half's noise  37.5
+chosen by one half, valued by the other: +1.23 +/- 0.14 points a position
+perfect learner (100%): 3.03 +/- 0.35 points a position = 0.361 Tetrises a race; 2.47 times the line above, 2.40 to 2.50 by the spread's shape
+same-8-1               changes  6.4%  worth +0.47 +/- 0.10 points a position = +0.055 +/- 0.012 Tetrises a race, 15 +/- 3%
+same-8-2               changes  6.7%  worth +0.53 +/- 0.11 points a position = +0.064 +/- 0.013 Tetrises a race, 18 +/- 4%
+same-16-1              changes  6.8%  worth +0.44 +/- 0.10 points a position = +0.052 +/- 0.012 Tetrises a race, 14 +/- 3%
+same-16-2              changes  6.9%  worth +0.44 +/- 0.10 points a position = +0.053 +/- 0.012 Tetrises a race, 15 +/- 3%
+seeds averaged:
+same, 8 eighths (seeds +0.055, +0.064)       +0.060 +/- 0.012 Tetrises a race, +4.9 errors, +16 points of share
+same, 16 eighths (seeds +0.052, +0.053)      +0.052 +/- 0.012 Tetrises a race, +4.5 errors, +14 points of share
+same, 16 eighths less 8                      -0.007 +/- 0.006 Tetrises a race, -1.2 errors, -2 points of share
+start                  error left 811 +/- 32
+same-8-1               error left 715 +/- 31
+same-8-2               error left 714 +/- 31
+same-16-1              error left 699 +/- 30
+same-16-2              error left 700 +/- 30
+same-16 less same-8: error left -14.7 +/- 4.9, -2.1%

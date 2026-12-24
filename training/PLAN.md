@@ -1423,6 +1423,19 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 - **Limits known now.** The record network was partly chosen on blocks 0–15. Tetris-only 1 was chosen on 24–31. The pruner's fit and the search records run for fixed times, so the same seed won't give the same player twice.
 - **Expected:** 0.12 to 0.22 behind the record network. Its own pruner level with the borrowed one, within 0.03. About 4 hours and 16 core-hours.
 
+**Done, 24 December, 06:01 UTC: it works from nothing, in one command.** The finished player is 0.174 ± 0.013 behind the record network and 0.075 ± 0.013 behind Tetris-only 1, inside what was expected. Its own pruner and table cost 0.030 ± 0.012, which is a loss by the rule above. The playouts add 0.040 ± 0.012. It took 3.3 hours, 13.3 core-hours held and 10.1 used ([results](RECIPE.md#the-whole-command-from-a-new-seed)).
+
+### The same command from a second seed (fixed 24 December, 06:15 UTC, while it was practising, before its pruner and any race)
+
+One seed shows that the recipe worked once. This one asks how much the next player differs. Requested by the coordinator.
+
+- **Run:** `tools/simple.sh 20261225 OUT`, once, from the same commit as the first (0631a27). Nothing is tuned, whatever is seen on the way. The player is raced however it turns out.
+- **One setting changed, for the machine:** it has three cores, not four, so the search records run for 1,600 s, not 1,200, to get the same processor time (`RECORD=1600`). A fourth core trains something else all the while. `MINUTES` only sets where it pauses.
+- **Races:** exactly the first seed's, with [`tools/whole`](tools/whole/build.sh): the same blocks 0–31, opponents, judge and way of setting prices, with nothing else running while prices are set.
+- **Main result:** the finished player less the record network and less Tetris-only 1. **Reliable** here means that the two seeds are within 0.10 Tetrises of each other and both are no more than 0.25 behind the record network. The first two networks made in pieces were 0.09 apart. Two seeds are still few: they can show that the recipe is unsteady, and can't prove that it's steady.
+- **The first run's two smaller findings, asked again:** did its own pruner and table cost something (−0.030 ± 0.012), and did the playouts help (+0.040 ± 0.012)? Each counts as repeated if it has the same sign and is over two errors. The mean of both seeds is given beside it.
+- **Expected:** 0.10 to 0.23 behind the record network.
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.
@@ -2587,6 +2600,16 @@ With `SWIFT`, the confirmed player takes 0.63 ms a move in place of 1.01. Its pr
 - **Races:** the larger dial kept to 97% and to 80%, 10,000 pieces, blocks 24–25, 512 races each, luck out, once. The 80% races are also what the grown dial meets with its own pruner, so the two answers share one opponent's races.
 - **Worth asking for a reserved block** if 97% leads by at least 3 Tetrises and more than two standard errors.
 - **What it would be:** a better player at the old time, not at equal time. The 80% player at the new speed takes 0.6 of its time.
+
+- **Result, 06:01 UTC:** 97% leads by 6.3 ± 1.2 with luck out, so it passes ([results](RESULTS.md#keeping-more-replies-gives-the-larger-dial-6-tetrises-in-the-time-it-used-to-take)).
+
+## One candidate for the next 10,000-piece record (fixed 24 December, 06:02 UTC, before either regrown dial's races with search are read)
+
+Two regrown dials, from `steady40-54` (seed 1) and `steady40-61` (seed 2, by Turbo11), each race 512 times with search on blocks 24–25, with their own pruners kept to 80%, against the larger dial kept to 80%. All numbers are Tetrises with luck out, all races paired.
+
+1. **A regrown dial leads** if it's ahead by at least 3 and by more than two standard errors. If both lead, the one with the higher mean goes on. If neither does, the candidate is the larger dial kept to 97%.
+2. **If one leads, a check on blocks 26–27,** 512 races each: that dial at 97% and at 80%, and the larger dial at 97%. The dial at 97% is the candidate if it's ahead of itself at 80% by more than two standard errors and ahead of the larger dial at 97% at all. If it fails either, the candidate is the larger dial at 97%.
+3. **The candidate alone then goes to reserved blocks,** once, under its own plan and with the coordinator's yes. The best of several flatters itself on development races, so only those races say how much better it is.
 
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 

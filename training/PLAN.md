@@ -1918,6 +1918,7 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
   - **Done, 11:25 UTC: 60 all race costs 19.9 ± 2.0 Tetrises,** 670.7 against 690.5 with luck out, −23.5 ± 6.9 plain. So by the rule it's needed, against this price. It ends 76 races early against 29, and makes more Tetrises when it lives: +18.1 ± 0.8 plain in the 412 both finish. [Every race](results/grown-dial/fixed-price.csv).
   - **60 was too cheap, because my guess about search was wrong.** I took deaths with search to be a tenth of those without. At this price they're 16 a million pieces against 28 (56 in 2 million) in the dials' rate tables: a bit over half. With half, the four tables of the larger and regrown dials put the best fixed price near 290 (644 a race, against 626 at 60).
   - **One more, fixed 11:25 UTC before any of its races:** `LIFE_FIXED=300`, the same blocks, rule and stored opponent. It's the second price tried on these races, chosen from the tables and the deaths above. No third.
+  - **Done, 12:40 UTC: 300 costs 2.1 ± 1.2, which is unsettled by the rule:** 4.4 with two errors added, where under 3 was asked for. [Results](RESULTS.md#does-the-price-on-dying-have-to-follow-the-pieces-left).
 - **Expected:** A 590 to 630, B about 20 more, D 650 to 665, so 30 to 40 behind the record. Guesses.
 - **Limits:** one seed an arm, and seeds may differ by more than a part gains. Networks this size may simply die more.
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.

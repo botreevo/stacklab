@@ -4395,6 +4395,25 @@ It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race fl
 
 [Every race](results/confirmation-10000-regrown.csv), with the luck of each, and the [test](tools/regrownconfirm.py). The development races: [gate](results/grown-dial/gate.csv), [first search](results/grown-dial/search.csv) and [check](results/grown-dial/check.csv). The network is grown by [`tools/grown-dial.sh`](tools/grown-dial.sh).
 
+### Does the price on dying have to follow the pieces left?
+
+**Hardly, if one fixed price is well chosen, but it isn't settled. A life worth 300 Tetrises all race costs the record player 2.1 ± 1.2 Tetrises over 10,000 pieces. At 60 it costs 19.9 ± 2.0.** The record player's price is the Tetrises still to come, so it falls through the race. By the [rule fixed beforehand](PLAN.md#the-simplest-from-scratch-recipe-for-10000-pieces-written-24-december-1017-utc-approved-by-the-coordinator-the-same-minute-before-any-training) a fixed price is good enough if it costs under 3 with two errors added, and here that's 4.4.
+
+The record network, pruner and search, 512 races each on blocks 26–27, paired. ± is race luck.
+
+| A life is worth | Tetrises, less luck | Less the record player | Plain difference | NES score, % of max | Ended early | Pieces lost a race |
+|---|---:|---:|---:|---:|---:|---:|
+| The Tetrises still to come (the record player) | 690.5 ± 0.7 | | | 74.0% | 29 of 512 | 114 |
+| 300 | 688.5 ± 0.9 | **−2.1 ± 1.2** | −4.1 ± 3.7 | 73.6% | 17 | 149 |
+| 60 | 670.7 ± 1.9 | **−19.9 ± 2.0** | −23.5 ± 6.9 | 71.1% | 76 | 687 |
+
+- **300 was the second price tried on these races.** It was chosen after 60 had failed, from the dials' rate tables and the deaths seen at 60, and before any race at 300. No third was run.
+- **60 makes more Tetrises while it lives,** 18.1 ± 0.8 more as played in the 412 races both finish, and loses far more by dying.
+- **300 ends fewer races early,** but loses slightly more pieces, because its deaths come earlier.
+- **This is a network trained with many prices, played at one.** It says the falling price is worth little in play. It doesn't say that a network can be trained with one.
+
+Races: [60](results/grown-dial/fixed-price.csv), [300](results/grown-dial/fixed-price-300.csv). To play one: `LIFE_FIXED=300` in [`src/dialvalue.h`](src/dialvalue.h).
+
 ## The larger dial with search, confirmed at 10,000 pieces
 
 *Since beaten by the [regrown dial with wider search](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), which takes longer a move.*

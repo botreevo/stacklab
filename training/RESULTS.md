@@ -329,7 +329,7 @@ These games were used for nothing else. The players had the same deals, starting
 
 ### Perfect tens: how much is left to teach
 
-**Perfect choices would make roughly twice as many tens, so there's plenty left to teach.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
+**Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
 
 | Pieces to come | What happens / what search says | Perfect choices add, % of all tens, by the size of the errors |
 |---|---:|---:|
@@ -351,6 +351,24 @@ These games were used for nothing else. The players had the same deals, starting
 - **This is a ceiling.** At 340 pieces, teaching from playouts got about a quarter of what perfect choices would have.
 
 [By pieces to come](results/ten-headroom.csv), [the check](results/ten-headroom-check.csv). Code: [`src/tenheadroom.c`](src/tenheadroom.c), [`tools/ten_headroom.py`](tools/ten_headroom.py). Boards from 10,000 games, seeds 11,510,000 on, 3.5 million playouts.
+
+### Perfect tens: teaching it from playouts gained nothing
+
+**The fitted networks make fewer tens than today's, by 4.8 and 5.3 ± 2.6%, though their values are much nearer the playouts.** 60,000 boards from 40,000 games, about 206,000 landings, were played on, and four fits learned from them through the search. The two best on 3,000 boards they'd never seen played 100,000 development games each on the same deals as today's network, with the .1 ms search. [The final test](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) was not run: a network that's behind shouldn't use its 400,000 deals.
+
+| Network | Chance of ten | Tens played | Against today's |
+|---|---:|---:|---:|
+| Today's | 0.0644% | 70 | |
+| Best fit | 0.0613% | 67 | -4.8 ± 2.6% |
+| Second | 0.0609% | 65 | -5.3 ± 2.6% |
+
+- **Why it looked good:** the fits were picked by how much of the gaps between landings they miss, squared. That fell from .046 to .018. But today's chances are all too low, by 1.7 times on average, and multiplying them by 1.5 takes the misses to .024 without changing a move. **About four fifths of the improvement was scale.**
+- **What it did to play:** with search, the best fit lands elsewhere on 4.3% of the checking boards. By the playouts those changes are worth -0.8 ± 2.0% of the board's chance, so nothing. Only 0.1% go to landings that had no label, so that isn't the reason.
+- **The estimate of what's left to teach allowed for scale,** so this doesn't show it was wrong. It does show that a tenth of its playouts a landing and 20 times the boards don't teach it. Its other estimate, 4 ± 11%, fits what happened better.
+- **For another try:** correct the scale first, and pick by what the changed moves are worth and not by the misses.
+- **A fault on the way:** the first four fits were spoiled by a few boards where ten was already lost, and were [run again](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers).
+
+[Development games](results/tens-fit-development.csv), [every fit](results/tens-fits.csv). Picked from 20 networks. Code: [`fitted/tenfit.c`](fitted/tenfit.c), [`src/tenspick.c`](src/tenspick.c), [`tools/tens_picks.py`](tools/tens_picks.py), [`tools/tens_test.sh`](tools/tens_test.sh).
 
 ## Playing to win, 130 lines
 
@@ -783,7 +801,7 @@ Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and 
 
 ### Predicting a weakened player: the rehearsal
 
-By Turbo9, 24 December, by [rules fixed before its games](PLAN.md#the-rehearsal-rules-written-24-december-0225-utc-before-any-of-its-games). The player drops 0 to 60% of its units and is a stand-in: nobody has picked it. The networks are thrown away.
+By Turbo9, 24 December, by [rules fixed before its games](PLAN.md#the-rehearsal-rules-written-24-december-0215-utc-before-any-of-its-games). The player drops 0 to 60% of its units and is a stand-in: nobody has picked it. The networks are thrown away.
 
 **More games help little.** Log loss a board on 20,000 other games, mean of two seeds, the better of two lengths of training:
 
@@ -1112,6 +1130,28 @@ The player is the [finished one for n or more](#a-player-for-n-or-more-tetrises-
 **To use it:** [`browser/kind-goals.bin`](browser/kind-goals.bin), 59 KB, with the same [`kind.js`](browser/README.md#how-kind-a-deal-was-for-a-browser). There's no factor for search here, as I haven't measured one.
 
 [Twenty groups a goal](results/kind/goals-groups.csv), [by number of I pieces](results/kind/goals-by-i.csv). Network: [`models/hundred/kind-goals.net`](models/hundred/kind-goals.net), by [`src/kind.c`](src/kind.c) and [`tools/kindgoals.py`](tools/kindgoals.py). The rule, and the change of player before the test, are in [PLAN.md](PLAN.md).
+
+#### Is a kind deal kind to weak players?
+
+**Mostly, but a weak player's own choices matter far more than the deal.** By [the rule fixed before](PLAN.md#how-kind-is-a-sequence-item-35-rule-fixed-23-december-before-the-players-network-existed), what the network says shouldn't be shown to a weak player as how kind their deal was. By Turbo9, 24 December: 400 new deals, each played 50 times by five players who vary their choices a little.
+
+| Player | Tetrises | Spread between games | Between deals | By chance | The deal explains |
+|---|---:|---:|---:|---:|---:|
+| 3% of units dropped, goal 7 | 6.12 | 2.04 | 1.29 | 1.59 | 39.6 ± 2.3% |
+| 21% dropped, goal 5 | 4.59 | 1.55 | .65 | 1.41 | 17.7 ± 1.4% |
+| Mixed with an early network, goal 4 | 3.79 | 1.36 | .62 | 1.21 | 20.7 ± 1.5% |
+| The same, more of it, goal 3 | 2.13 | 1.26 | .48 | 1.16 | 14.3 ± 1.0% |
+| 36% dropped, goal 3 | 2.06 | 1.33 | .30 | 1.29 | **5.2 ± 0.5%** |
+
+Chance here is the same player on the same pieces choosing a little differently. For the strongest the deal explains 35% of whether it makes 7 or more and 22% of 8 or more.
+
+- **The bar was 10% for every player, and one gets 5.** The other bar was agreement of .7 between every two players, and two pairs of ten miss it, at .64 and .68. The other eight are .72 to .95. Both misses are between the weakest mixed player and one with dropped units. [Every pair](results/kind/weak-agree.csv).
+- **All five together:** 56% of the spread is who plays, 6% the deal, 4% a deal that suits one player only, and 34% chance.
+- **The network already knows most of what a deal does.** What it says goes with each player's average on a deal at .86 to .94, and .67 for the weakest mixed player. The number of I pieces alone manages .51 to .70. So another model would gain little.
+- **What the deal is worth to each:** from the unkindest fifth of deals to the kindest, the strongest goes from 4.3 to 7.3 Tetrises, and the two weakest from 1.6 to 2.4 and 2.6. [By fifths](results/kind/weak-read.csv).
+- **What this can't tell.** These are five programs built on the same strong network, not people. The mixed ones had 6% of their units dropped to make them vary, and that amount sets how much counts as chance.
+
+[The split](results/kind/weak-split.csv). By [`tools/kindweak.py`](tools/kindweak.py) and [`src/listplay.c`](src/listplay.c).
 
 ### A forecast of the points still to come
 
@@ -5458,6 +5498,30 @@ Race luck is about ± 0.02 on each difference, with the luck of the pieces taken
 - **What this doesn't settle.** These are development races, on which the start was once picked, so a claim to the best small player needs fresh ones. Only one speed was raced. The pruner and the table are still the start's.
 
 [Every race](results/small-step/races.csv.gz), [the figures](results/small-step/race.txt), [held-out figures](results/small-step/held-out.txt). Networks: taught by the search, [seed 2](results/small-step/said-2.bin) and [seed 3](results/small-step/said-3.bin), and by playouts, [seed 2](results/small-step/play-2.bin) and [seed 3](results/small-step/play-3.bin). Made by [`small_step.sh`](tools/small_step.sh), read by [`small_step.py`](tools/small_step.py).
+
+### What to teach a small network from a large one's search: its own positions
+
+**Positions from the small network's own races teach it a little more than the large networks' positions, by 0.040 ± 0.013 Tetrises a race. That only just makes the 0.04 asked for. Five times as many add nothing sure on top (+0.013 ± 0.012), and a teacher that looks three pieces ahead in place of two teaches no better (−0.012 ± 0.012).** The best network, `more` seed 2, makes 23.10 of 34 at this speed, 0.28 ± 0.02 more than the one it started from.
+
+The [plan](PLAN.md#what-should-a-small-network-be-taught-from-a-large-ones-search-fixed-24-december-0140-utc-before-any-of-its-labels) asked for 0.04 and 2.5 standard errors. 13,342 weights, two seeds a kind, the same steps for all. 8,192 races a player on blocks 0–31, 340 pieces, ordinary build. The means of two seeds are given, luck out unless it says plain.
+
+| Taught on | Prices | Tetrises, each seed | Lead over the start | Lead over `said` | Lead over the start, plain | Tetris rate | NES score, % of max | Topped out | Average luck, points |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Nothing: the start | .25 | 22.82 | | | | 71.9% | 71.2 | 22.4% | +7 |
+| Today's positions, two ahead (`said`) | .30, .30 | 23.03, 23.04 | +0.218 ± 0.015 |  | +0.25 ± 0.04 | 72.8% | 71.8, 71.8 | 24.9% | +54, +35 |
+| **Its own positions** (`own`) | .28, .27 | 23.08, 23.07 | +0.258 ± 0.015 | **+0.040 ± 0.013** | +0.30 ± 0.04 | 72.9% | 72.0, 71.9 | 20.6% | +82, +35 |
+| **Five times as many of its own** (`more`) | .27, .26 | **23.10**, 23.07 | **+0.271 ± 0.015** | **+0.053 ± 0.013** | +0.29 ± 0.04 | 72.8% | 72.0, 71.9 | 19.9% | +51, +15 |
+| Today's positions, three ahead (`deep`) | .31, .30 | 23.01, 23.03 | +0.206 ± 0.015 | −0.012 ± 0.012 | +0.25 ± 0.04 | 72.9% | 71.8, 71.9 | 25.9% | +42, +63 |
+
+Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations a move.
+
+- **Own positions, a narrow yes.** The lead is 0.0402, three standard errors from nothing. The two seeds of `own` both beat the two of `said`, by 0.03 to 0.05.
+- **It tops out less.** The networks taught on their own positions top out in 20% of races, those taught on the large networks' in 25%, and the start in 22%. That fits: on its own positions it sees the boards it gets into.
+- **More of them, not shown to help.** `more` sees each position 1.4 times and `own` 7 times, at the same number of steps. Longer training on more positions wasn't tried.
+- **A deeper teacher, no help here.** A target three ahead differs little from one two ahead beside what a network this size leaves unlearned, so this says little about larger ones.
+- **What this doesn't settle.** These are development races, and `more` seed 2 is the best of six new networks on them. It needs fresh races. All use the start's pruner and table.
+
+[Every race](results/small-step/races.csv.gz) and [the figures](results/small-step/race.txt), with those of the section above. Networks: [`more` seed 2](results/small-step/more-2.bin) and the others beside it. Made by [`small_more.sh`](tools/small_more.sh) with [`ownmoves.c`](src/ownmoves.c), read once by [`small_step.py`](tools/small_step.py).
 
 ### The same comparison on fresh races
 

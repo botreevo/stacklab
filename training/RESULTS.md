@@ -2103,7 +2103,7 @@ The aim was a better 10,000-piece player. 65% without search is where the [large
 
 | | Updates | Tetris rate | Deaths per 100,000 pieces | A life worth |
 |---|---:|---:|---:|---:|
-| Seed 71 | 20,000 | 62.3% | 15 | 10 |
+| Seed 71 | 20,000 | 62.3% | 13 | 10 |
 | Seed 74 | 12,500 | 64.0% | 14 | 10 |
 | Larger dial, [rate table](results/dial/rate-table-larger-high-1.csv) | 42,900 in all | 68.8% | 9 | 14 |
 | The same | | 64.8% | 0.6 (3 deaths) | 290 |

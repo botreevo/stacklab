@@ -3509,3 +3509,11 @@ Andrew's question, through the coordinator. **Measuring only:** nothing is built
 - s for a wanted push is found by playing: a grid of s, a line between the logarithms, then the final games on other deals. The push really dealt is given with each result, and must be within 3% of what was wanted.
 
 **Without finding s by playing:** (a) R is the root mean square of (worth less the seven's average) at level 0, and s = push / R at every level, in both games. (b) Every deal scaled by its own spread, in the hunt only. A deal where all seven are worth the same can't be given any push and counts with 0.
+
+**Changed at 13:27 UTC, after the rough table, by Andrew through the coordinator: in the hunt, worth is the chance itself, not its logarithm.** No floor, and 0 for a piece that ends the hope. So x = s times (chance less the seven's average). The logarithm runs were stopped, the second floor dropped.
+
+- **First, old beside new** at levels 0, 1, 2, 5, 10 and 20: old is `ten-luck.js`'s own odds and powers, new is this rule at push level x P5 / 5. Same draws, player, solver and games on both sides, and one level 0. Two tables, one for each way of dealing the third from last, never mixed.
+- **Worth is in real units:** 12.25 times the plain chance, the chance of ten at level 0 with the last three dealt as there. It's the same in both tables, so that they come from the same games. For the second table that isn't quite the true chance over the last few pieces.
+- Strengths were set on deals 400,000 on, and the tables use 100,000 to 105,999.
+- Then the negative levels, where in the hunt the push lands, how the network's chance and the exact one compare on the same deals with 4 to 8 pieces to come, and (a) and (b) with this rule. (a)'s R comes from level 0 on deals 500,000 on.
+- **In the TurboStack game too:** today's levels, the straight line through P5 and, at +10 and +20, a strength in proportion to the level (6.9 x level / 5), all on the same draws.

@@ -1,5 +1,7 @@
 /* Luck as push in the hunt for a perfect ten: 100 pieces, ten Tetrises, worth = ln(the chance of ten after the piece's best landing) as app-luck/ten-luck.js reckons it, by the same network that plays, exact from 8 pieces to come with one Tetris to make.
      pushten S FIRST GAMES LOOK MODEL     x = S x (worth less the seven's average). env: UNDER=.001, no piece counts for less than this share of the best one's chance. EACH, DEALS (push.h). The player's as tenplay.c: TEN_TABLE with 8 layers, KIND doesn't matter, REPLIES, MARGIN, PRUNE, PRUNER_NET
+   WORTH=chance: worth is the chance itself, no logarithm and no floor, 0 for a piece that ends the hope. It's in real units, how often a ten comes of it at level 0 with the last three pieces dealt as there: 12.25 times the plain chance, at most 1. A power in ten-luck.js is S with the logarithm.
+   LEFT=file: by pieces to come before the deal (4 to 100): deals counted, sum of the mean square of x, of the mean square of worth less its average, of the average worth. Then the lines "step", for deals with one Tetris to make and 4 to 8 to come after them: pieces to come, pieces that keep a chance by either, the sum of the best landing's chance by the network, the same exactly, and of the difference squared
    The player isn't told of any luck. Deals are counted, and lucky, before the last three pieces and while some piece keeps ten possible. A game ends once ten is impossible or three pieces are left.
    A line: game,pieces dealt,works (the types that can still lead to ten with three to come: the game deals each of them 1 time in 4, so the chance of ten is works/4. If the third from last never ends the hope, as ten-luck.js has it above level 0, it's 1 when works > 0),
    deals counted,then sums over them: mean square of x,ln(7p) of the piece dealt,what that could be expected to be,mean square of worth less its average,the part of the first from pieces at the floor,deals with some piece at the floor */
@@ -8,18 +10,20 @@
 #include "push.h"
 int main(int argc,char**argv){
  assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);setup(3,argv+3);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001;
- int solved=tenDepth;assert(solved==8);double spent=0;long long moves=0;
+ int solved=tenDepth;assert(solved==8);int byChance=getenv("WORTH")!=0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
  for(int g=first;g<first+games;g++){
   Pieces r={mix64(g+0x9c57ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0;
   for(int h=100;h>=3;h--){
    static Board a[7][MAXC];int m[7],low[7]={0};double best[7],w[7],x[7],p[7],top=0;
    tenDepth=solved-1; // the dealer asks the network with 9 to come, as ten-luck.js does
    for(int q=0;q<7;q++){m[q]=choices(&b,q,a[q]);best[q]=0;for(int j=0;j<m[q];j++){double u=h==3?exact(a[q]+j,2):value(a[q][j],h-1)/TENPAY;if(u>best[q])best[q]=u;}if(best[q]>top)top=best[q];}
+   if(h>4&&h<10)for(int q=0;q<7;q++){double z=0,e=0;int ok=m[q]>0;for(int j=0;j<m[q]&&ok;j++){float v,known;tenDepth=solved;if(!tenKnown(a[q]+j,h-1,&known)){ok=0;break;}tenDepth=3;v=value(a[q][j],h-1)/TENPAY;z=fmax(z,v);e=fmax(e,known);} // one Tetris to make
+    if(ok&&(z>0||e>0)){z*=12.25;e*=12.25;double*t=step[h-1];t[0]++;t[1]+=z;t[2]+=e;t[3]+=(z-e)*(z-e);}}
    tenDepth=solved;if(!(top>0))break;
    if(h==3){for(int q=0;q<7;q++)works+=best[q]>0;assert(works<=4);break;}
-   int any=0;for(int q=0;q<7;q++){low[q]=best[q]<=top*under;any|=low[q];w[q]=log(low[q]?top*under:best[q]);}floored+=any;
+   int any=0;for(int q=0;q<7;q++){low[q]=best[q]<=top*under;any|=low[q];w[q]=byChance?fmin(1,12.25*best[q]):log(low[q]?top*under:best[q]);}floored+=any;
    double var=pushOdds(w,s,x,p),c=uniform(&r);int k=0;for(;k<6&&(c-=p[k])>=0;k++);
-   pushCount(&t,x,p,var,k,low);dealt++;if(!m[k])break;
+   pushCount(&t,x,p,var,k,low);left[h][0]++;left[h][2]+=var;for(int q=0;q<7;q++)left[h][1]+=x[q]*x[q]/7,left[h][3]+=w[q]/7;dealt++;if(!m[k])break;
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
    float u[MAXC];int at=0;for(int j=0;j<m[k];j++){u[j]=value(a[k][j],h-1);if(u[j]>u[at])at=j;}
    if(look&&u[at]>0){ // tenplay.c's search
@@ -29,5 +33,6 @@ int main(int argc,char**argv){
    clock_gettime(CLOCK_MONOTONIC,&t1);spent+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);moves++;
    b=a[k][at];if(b.finished)break;}
   printf("%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d\n",g,dealt,works,t.n,t.ms,t.got,t.due,t.var,t.low,floored);}
+ if(getenv("LEFT")){FILE*f=fopen(getenv("LEFT"),"w");for(int h=4;h<=100;h++)fprintf(f,"%d,%.0f,%.8g,%.8g,%.8g\n",h,left[h][0],left[h][1],left[h][2],left[h][3]);for(int n=4;n<=8;n++)fprintf(f,"step,%d,%.0f,%.8g,%.8g,%.8g\n",n,step[n][0],step[n][1],step[n][2],step[n][3]);fclose(f);}
  fprintf(stderr,"%lld moves, %.1f us each\n",moves,1e6*spent/moves);
 }

@@ -3319,6 +3319,7 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 - **I skip the plain pruner's seed 52,** as the fix is the one to use whether or not the plain pruner passes, so it would decide nothing.
 - **Times have two arms:** unpruned, and pruned with the fix. The plain pruner won't be used.
 - **My lives with the fix,** seeds 51 and 52: `3@-16+2x3@-12*1.85`, which has an unpruned twin, then `3@-15+2x3@-14`. Turbo9 plays today's search with two ahead above -14 and above -12. `3@-16+2x3@-14*1.85` is played only if time is left.
+- **"Up to 100 µs" goes by the one-core times** taken unpruned and fixed turn about, not by times with every core busy as I wrote at 12:00. Busy times for one setting have moved by 25 to 45% between runs on both our machines. Settled at 12:57, before any of those timings ran.
 - **Seeds 53 and 54 wait until the fix has passed on 51 and 52.** Then the best at up to 100 µs comes first, and the strongest after that.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)

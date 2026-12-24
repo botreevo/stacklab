@@ -3626,6 +3626,29 @@ Means of two runs on the record's races, all with the record's search and about 
 
 [Every race](results/playouts/self-play-after.csv.gz) · [every held-out landing](results/playouts/self-play-after-heldout.csv.gz) · [`after.sh`](tools/after.sh), [`afterread.py`](tools/afterread.py), [`yardstick.py`](tools/yardstick.py). Next: [the same with the labels kept in every batch](PLAN.md#self-play-that-keeps-the-playout-labels-fixed-24-december-0716-utc-before-any-training-but-timing).
 
+### Self-play that keeps the playout labels: nothing lost, and little or nothing gained
+
+By Turbo8, 24 December, by [rules fixed before the runs](PLAN.md#self-play-that-keeps-the-playout-labels-fixed-24-december-0716-utc-before-any-training-but-timing). Self-play [undoes what playouts taught](#self-play-after-the-playouts-undoes-part-of-what-they-taught). Here every small batch of it also takes 8 of the 781,118 labelled positions that taught the record network. **The lessons stay. But after 6,000 updates it leads the record by only 0.023 ± 0.014 Tetrises a race, short of the 0.05 and three errors set for a pass.**
+
+| From the record network | Updates | Error left, held out | Tetrises less the record's, luck out | Each run | Plain | NES score | Topped out, points |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| the record itself | 0 | 715 ± 31 | 0 | | | | |
+| **self-play that keeps the labels** | 3,000 | 717 | +0.014 ± 0.020 | +0.004, +0.023 | +0.005 ± 0.062 | +10 ± 71 | −0.3 ± 0.9 |
+| | **6,000** | **713** | **+0.023 ± 0.014** | +0.026, +0.021 | +0.041 ± 0.043 | +57 ± 50 | −0.8 ± 0.6 |
+| the labels alone | 6,000 | 707 | +0.005 ± 0.012 | +0.005, +0.005 | −0.010 ± 0.038 | −3 ± 44 | −0.2 ± 0.6 |
+| the same self-play, no labels | 6,000 | 818 | −0.026 ± 0.024 | −0.031, −0.022 | −0.065 ± 0.076 | −60 ± 88 | +1.0 ± 0.9 |
+
+Means of two runs. At 6,000 it's 4,096 races a run on blocks 0–15, for the check at 3,000 and the runs without labels 2,048 on blocks 16–23. All with the record's search. Evaluations a move: 980 at 6,000, 976 at 3,000 and 977 for the labels alone, against the record's 965 on blocks 0–7 and 961 on 16–23.
+
+- **Did self-play add anything?** Kept less labels alone is +0.018 ± 0.012. A small gain is possible, not shown.
+- **The labels have to be made to count.** Self-play's pull on a weight is typically 1,350 times theirs. After 960 updates the error left was 799 with the labels weighted 300 times, 745 at 1,000, 720 at 3,000 and 715 at 10,000, against 786 and 796 without them. The rule took 3,000, the smallest at 725 or less.
+- **Going over the same labels again gains nothing in races,** though the held-out error falls a little, from 715 to 707.
+- **More labels are the surer way, but slow:** the error falls by about 20 for each doubling, which is worth 0.014 ± 0.004 Tetrises on held-out positions.
+- **A slip, mended before the final races.** The first check at 3,000 gave +0.022 ± 0.020, but with 7% more evaluations a move than the record, as I had counted them on the last 32 races only. The figures above are from races played again at matched prices.
+- **Limits.** One weight and one rate, two deals. The weight was chosen on the same held-out positions, one run a weight. 6,000 updates are few, so a longer run could still gain more.
+
+[Every race](results/playouts/self-play-kept.csv.gz) · [every held-out landing](results/playouts/self-play-kept-heldout.csv.gz) · [`labels.h`](src/labels.h), [`keep.sh`](tools/keep.sh), [`keepread.sh`](tools/keepread.sh)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

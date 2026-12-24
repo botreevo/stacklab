@@ -1831,6 +1831,7 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Weak points:** the labels are the ones the record has already seen, and the held-out set also picks the weight, so the trial's own error is slightly flattered. Self-play learns the values of its own play one piece ahead, the labels those of the player with search.
 - **Expected:** error about 720, races +0.02 over the record. One chance in eight of passing.
 - **Cost:** about 11 core-hours: trial 1.3, main 6, races 3.5. Trial read about 07:50 UTC, check about 09:25, all done about 11:15.
+- **Done, 10:37 UTC:** [not a pass](RESULTS.md#self-play-that-keeps-the-playout-labels-nothing-lost-and-little-or-nothing-gained). +0.023 ± 0.014 over the record at 6,000 updates, and +0.018 ± 0.012 over the labels alone. The error left stayed at 713, so the lessons weren't lost.
 
 ## The recipe's last step on the 92,497-weight network (fixed 24 December, 06:39 UTC, before any of its playouts but one test chunk, 59999, not used)
 

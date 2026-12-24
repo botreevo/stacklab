@@ -4001,3 +4001,21 @@ More search, the search's own view and a longer-lived parent have each given not
 - **At least 3 Tetrises, and more than two standard errors:** longer training is worth a plan, 46,800 more updates and two seeds, with whichever price draw wins in Turbo10's comparison.
 - **Less:** the present recipe is taken as used up at 10,000 pieces. Each doubling of training usually buys less than the one before.
 - **Weak point:** each leg ends with a falling learning rate, and part of any gain may be that second fall and not the length.
+
+## A deeper look at 10,000 pieces, only where it could change the choice (fixed 24 December, 17:31 UTC, before any of its positions; asked by the coordinator)
+
+[Four times the time spread over every move](RESULTS.md) gained the record player 1.4 ± 1.2 Tetrises over 10,000 pieces. At 340 pieces that kind of time bought little too, yet [looking three and four ahead at close calls](RESULTS.md#a-340-piece-player-with-time-to-think-a-look-four-ahead-does-nearly-all-of-it) is worth far more on positions. Does it pay with the dial?
+
+**Seen beforehand:** on 3,200 positions the record network itself thinks the best of its three landings five ahead is worth 13 ± 4 Tetrises a race more than the one it takes. That's its own opinion, so a ceiling. In a timing try on 200 positions, three ahead changed 5 choices and took about 11 ms with other work running; four ahead took 76. No playout of a deeper look's choice has been seen.
+
+- **Positions:** 200,000 fresh ones from the record player's ordinary searched play, a life priced for a random number of pieces left out of 10,000 (`diallabels positions`, kind *race*, seeds 801-1000). Counted per 10,000 moves they give Tetrises a race.
+- **The look:** the player's three landings, valued three pieces ahead in place of two, the same network, pruner and share (97%). Every position is looked at, so that how close a call must be can be chosen afterwards from the stored values.
+- **The judge:** where the choice changes, the record player plays on from both landings, the same pieces for both, 30 pieces, 24 times, luck out, and the last board is worth what the dial says. So real deaths beyond 30 pieces come in only as its forecast.
+- **Dangerous boards apart:** the 10,000 of *danger* made for [teaching the dial](#teaching-the-10000-piece-dial-what-its-own-search-finds-fixed-24-december-1345-utc-before-any-labels-to-learn-from), judged the same way. They're not in the total, being far commoner there than in play. Within the 200,000, the gain is also split by how much the board stands to lose.
+- **Errors:** the larger of by file and by position. The ten largest positions' share of the variance is read before the gain. **Over a half and the result is unsettled:** then 200,000 more positions are added, once.
+- **It passes with at least +3 Tetrises a race and more than two errors.** Expected error about 1.
+- **How close:** the smallest limit on the gap two ahead, of 10, 20, 40, 80 and 160 points, that keeps 90% of the gain on odd files. Its gain on even files is the figure to go by. Then the time a move is known, and I propose a race, with its size and cost.
+- **Four ahead comes after,** on the positions within that limit, if three ahead passes, or if it's above 0 by two errors but under 3. If three ahead isn't above 0 by two errors, it all stops.
+- **My guess:** +2 to +4, so it may miss.
+
+Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).

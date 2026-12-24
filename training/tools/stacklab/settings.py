@@ -36,10 +36,12 @@ high = [[float(level[0]['tetris_rate_pct'])]+pooled, [float(level[2]['tetris_rat
 # From native, check.js and trainer, in stacklab's endless/src, and trainer.c here. rates: the target, and the rate over ratePieces with the thinking on.
 CHECKED = dict(ratePieces=2000000, rates=[[15, 14.9], [20, 20.0], [30, 30.0], [40, 39.8], [44, 44.0]], pieces=200000, dial=.5, trainerPieces=200000, differ=0,
                highPieces=100000, highs=[[45, 44.2], [50, 50.0], [55, 54.6], [60, 59.4], [64, 63.4]])  # from rates.js, seed 5
+# The long games' settings aren't on the slider and don't come from these tables, so they are kept as they are.
+page = sys.argv[1]+'/endless/player.json'; long = {k: v for k, v in json.load(open(page)).items() if k == 'long'}
 json.dump(dict(judge='judge.bin', id='dial-2', start=START, searchAbove=-10, searchTop=3,
     # Another network can take over part of the slider: give each its rates. They must meet without a gap.
     networks=[dict(program='player-large.wasm', network='network-large.bin', low=BEST*4e4, high=BEST*4e7, rates=[FROM, TO], prices=[round(BEST*lookup(table, r)) for r in range(FROM, TO+1)],
                    lives=sorted(lives)),
               dict(program='player.wasm', network='network-high.bin', low=BEST*3, high=BEST*6e4, discount=.997, reborn=1, searchAbove=-99, rates=[TO+1, HIGH], prices=[price(r) for r in range(TO+1, HIGH+1)],
                    lives=high)],
-    checked=CHECKED), open(sys.argv[1]+'/endless/player.json', 'w'), indent=1)
+    checked=CHECKED, **long), open(page, 'w'), indent=1)

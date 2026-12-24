@@ -4571,6 +4571,8 @@ The previous best took 0.61 ms on today's build against 1.12. So it was raced tw
 - **On ordinary boards, playouts do harm:** −2.8 a race if every board is changed whenever a landing is ahead. The differences there are smaller than the noise of 64 playouts.
 - **Looking four ahead on every board isn't settled.** It reads +0.325 ± 0.093 at 66 ms a move, but the ten largest moves hold 73%, and even and odd races say +0.11 and +0.54. Ordinary boards were sampled one in a thousand, so 79 changed boards carry most of it. It isn't about deaths either (+0.2 ± 0.3 points). [At 340 pieces](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) the look at close calls gained 0.174 ± 0.039 in races.
 
+- **At 10,000 pieces it's the same story.** Early endings cost the record player 11.4 ± 2.0 Tetrises a race (1,024 races on blocks 600–603, 7.4% of which end early), nearly all from those with over 340 pieces left. But looking three ahead on the riskiest 2% of boards would win back only [about 0.5 ± 0.2](#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions), so it wasn't raced. The gain from looking deeper is on ordinary boards.
+
 [Everything printed](results/early-deaths-1000/trial.txt). To run it: [`tools/deathbank.sh`](tools/deathbank.sh), then [`tools/deathbank.py`](tools/deathbank.py).
 
 ### The best before it, with a price on dying early

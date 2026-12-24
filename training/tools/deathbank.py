@@ -38,11 +38,11 @@ for Z in (0, 1):
         for a in (.015, .02, .03): line(f'{n} playouts, {a} up', risk >= a, G * w / 1200, D, C, us * n / N * w / moves / 1e6)
         n //= 2
 print('\nno playouts: the best landing by a deeper look, judged by all the playouts')
-for name, column, cost in (('three ahead', 1, [10]), ('four ahead', 2, [11])):
+for name, column, cost in (('three ahead', 1, [10]), ('four ahead', 2, [11]), ('weighted', 3, [10, 11])): # weighted: Turbo3's line in the three gaps, fitted at 340 pieces
     G = np.zeros(len(P)); D = np.zeros(len(P)); C = np.zeros(len(P))
     for j, p in enumerate(P):
         if p[4] < 2: continue
-        c = int(np.argmax(p[9][:, column]))
+        v = p[9] - p[9][0]; v = np.c_[v, np.where(np.arange(p[4]) > 0, v @ [.13, -1.27, 1.90] - 2.24, 0)]; c = int(np.argmax(v[:, column]))
         if c: G[j] = (p[5][c] - p[5][0]).mean(); D[j] = (p[6][c] - p[6][0]).mean(); C[j] = 1
     t = np.array([sum(p[q] for q in cost) for p in P]) * w / moves / 1e6
     for a in (0, .01, .015, .02, .03, .05): line(f'{name}, {a} up', risk >= a, G * w / 1200, D, C, t)

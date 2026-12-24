@@ -1,0 +1,109 @@
+# Porting the perfect-ten dealer
+
+Everything `ten-luck.js` does, in enough detail to write it again without reading it. `ten-luck.js` stays the reference, and [`ten-parts.json`](ten-parts.json) has examples for every part below. What it's for and how well it does is in the [README](README.md#luck-for-a-perfect-ten).
+
+A **perfect ten** is ten Tetrises in 100 pieces, the last piece finishing the tenth and leaving an empty board. **Pieces** are in the app's order, I O J L S Z T, numbered 0 to 6.
+
+**A state** is a board of 20 rows, how many pieces are **still to come**, n, and the Tetrises made so far. Watch the count: before dealing, n counts the piece about to be dealt. After that piece lands, it's one less.
+
+## 1. Is ten still possible?
+
+Count the board's filled cells, c. Ten needs every cell to go in a Tetris, so:
+
+- c + 4n must be a multiple of 40. Call the result m = (c + 4n) / 40, the Tetrises still to make.
+- m + Tetrises made = 10.
+- m is at most n.
+- The stack's height is at most 4m, and at most 15.
+
+If any of these fails, the chance is **0**. If they hold and n = 0, it's **1**.
+
+A landing that clears one, two or three lines ends the hope of ten too, and so does one that leaves a block above row 15. Leave those out everywhere below.
+
+## 2. Landings
+
+Every place a piece can come to rest by dropping, sliding and turning, without kicks: the app's `board.placements(piece)`. Two ways to reach the same board count once.
+
+## 3. The network
+
+It gives the chance for a board **after a landing**, with n pieces to come after it. The shape is the app's own (`ValueConfig.standard()`, one head).
+
+**The file:** `WTCK`, then 32-bit little-endian whole numbers: the version, and 12 for the number of arrays. Each array is the length of its name, the name, the number of dimensions, the dimensions, and then the weights, row by row. In version 1 a weight is a 32-bit float. In version 2 each array starts with one 32-bit float, its unit, and each weight is a signed 16-bit whole number times that.
+
+| Array | Shape |
+|---|---|
+| `conv/kernel`, `conv/bias` | 4 × 3 × 1 × 16, 16 |
+| `rows/kernel`, `rows/bias` | 1 × 10 × 16 × 24, 24 |
+| `cols/kernel`, `cols/bias` | 18 × 1 × 16 × 16, 16 |
+| `dense1/kernel`, `dense1/bias` | 607 × 64, 64 |
+| `dense2/kernel`, `dense2/bias` | 64 × 64, 64 |
+| `out/kernel`, `out/bias` | 64 × 1, 1 |
+
+**The sums,** with act(x) = x if x > 0, else 0.05x:
+
+1. The board, top row first, with a column of 1s either side and a floor of 1s: 21 × 12, filled cells 1.
+2. `conv` over it, 4 rows by 3 columns, no padding, then act: 18 × 10 × 16.
+3. `rows`: for each of the 18 rows, all 10 columns and 16 channels into 24 numbers, then act. 432 numbers, row by row.
+4. `cols`: for each of the 10 columns, all 18 rows and 16 channels into 16 numbers, then act. 160 numbers, column by column.
+5. The pieces to come, 15 numbers: with c = 13 ln(1 + n) / ln 341, exp(-(j - c)² / 2) for j from 0 to 13, then n / 340.
+6. h = act(`dense1` of those 607 numbers, in that order). g = act(`dense2` of h).
+7. z = `out` of (g + h).
+
+**The chance is exp(z - 10)**, with z kept between -8 and 10. It counts every piece to come as an even 1 in 7. The ending makes the real one bigger (part 6).
+
+## 4. The last Tetris, exactly
+
+With **m = 1 and n at most 8**, don't ask the network. The rest of the game can be tried out in full, thanks to one rule that rejects hopeless boards at once.
+
+The board is its four lowest rows, 40 cells, of which 40 - 4n are filled. No row may fill up before the last piece, which must be an I standing in a column that's empty all four rows. So:
+
+> **The rule of four.** Some column must be empty in all four rows, such that every connected gap to its left, and every one to its right, is a multiple of four cells. (Connected: side by side or one above the other, within the four rows, not through that column.) If no column will do, the chance is 0.
+
+It holds because pieces can't cross the column, can't join two gaps, and each fill exactly four cells. It doesn't make a board winnable, as pieces must still be able to get in. It throws out nearly every hopeless board without a search.
+
+**The search.** V(board, n) is the chance with the game's own ending in it. W(q) is the best V(after, n - 1) over the landings of piece q that stay within the four rows, fill no row and pass the rule of four, or 0 if there are none:
+
+| n | V |
+|---:|---|
+| 1 | 1 (only the I is missing) |
+| 2 | 1 if any piece has W above 0, else 0 |
+| 3 | the sum of W over the seven pieces, divided by 4 |
+| 4 to 8 | the sum of W over the seven pieces, divided by 7 |
+
+With n = 3 or less every V is a whole outcome, so W is 1 at the first landing that works.
+
+**Remember every board's V**, 0 included: the same boards come up again and again. n follows from the number of filled cells, so the board alone is the key. A table with open slots, 8 bytes for the board and 4 for V, is enough. The worst board with 8 to come needs about 26,000 of them.
+
+**In the plain chance's terms**, to compare with the network's: divide V by 12.25 for n of 3 or more, by 7 for n = 2, by 1 for n = 1.
+
+**Don't use mirror images to save work.** S and Z don't turn in mirror-image ways in this game, nor does the I, so a board and its mirror image can have different chances. `ten-parts.json` has a pair where one is winnable and the other isn't.
+
+**Working ahead.** With 8 to come it can take a noticeable while on a phone. Everything remembered is still good if a search is cut short, so run it a few milliseconds at a time while the player thinks: for every landing of the piece in play, the search from there. When it isn't done in time, use the network for that draw.
+
+## 5. Dealing: `odds`
+
+For a state with n pieces to come, the one about to be dealt included, and a level:
+
+1. **Power** by level, on a straight line between: 0, 0.02, 0.045, 0.09, 0.15, 0.22, 0.285, 0.36, 0.455, 0.55, 0.75 for levels 0 to 10. Past 10 it's 0.75 × 1.25^(level - 10), at most 750,000.
+2. At power 0, all seven odds are 1/7. Stop.
+3. **Each piece's chance** is the best plain chance over its landings, with n - 1 to come after it: exact by part 4 if m = 1 and n is at most 8, else the network's. With 9 to come it's the network's too, although the boards after the landing could be solved: all seven pieces' landings together would take seconds.
+4. If all seven are 0, ten is gone: all odds are 1/7. Stop.
+5. Divide by the biggest. If n is more than 3, raise anything under 0.001 to 0.001.
+6. Raise each to the power, except that 0 stays 0. Divide by their sum.
+
+The last two pieces are the game's to deal, not these odds'.
+
+## 6. The chance to show: `chance`
+
+For a state **between pieces**, n still to come. It's how often a strong player gets there from here at luck 0, with the last three pieces dealt by the game: with 3 to come each piece that can still work comes 1 time in 4 and the others share the rest, with 2 to come it's the one that works, and the last is an I.
+
+1. If ten is gone (part 1), 0. If n = 0, 1.
+2. If m = 1 and n is at most 8, it's V from part 4. Done.
+3. Else x = the network's chance × 12.25 (× 7 with n = 2).
+4. The network is a little off in known ways, so x is multiplied by exp(w), with w read from the table `shown` in `ten-parts.json`. Its rows are pieces to come (`left`), its columns ln x (`ln`). Between them, use a straight line in both directions. Beyond the edges, use the edge.
+5. No more than 1.
+
+It isn't the number to deal by.
+
+## Matching the examples
+
+Sums in 32-bit floats agree with 64-bit ones to about 0.00001 in z. Odds should match to within 0.00001 and chances to within a part in 100,000.

@@ -16,3 +16,12 @@ B against the record player, 6144 races
   nes     +0.2965 ± 0.1012  (+2.9 errors)
   topped  +0.1139 ± 0.5469  (+0.2 errors)
   same race to the end: 22.4%
+
+pruner against the record player, 12288 races
+  pruner  Tetrises luck out 24.427 ± 0.009, plain 24.447, rate 76.64%, NES 75.32% of max, topped 18.31%, average luck +23 ± 37
+  record  Tetrises luck out 24.402 ± 0.009, plain 24.390, rate 76.45%, NES 75.19% of max, topped 17.55%, average luck -15 ± 37
+  fair    +0.0250 ± 0.0102  (+2.5 errors)
+  plain   +0.0567 ± 0.0299  (+1.9 errors)
+  nes     +0.1314 ± 0.0842  (+1.6 errors)
+  topped  +0.7568 ± 0.4185  (+1.8 errors)
+  same race to the end: 5.4%

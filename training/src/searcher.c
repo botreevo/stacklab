@@ -89,3 +89,13 @@ void searcherAim(const void *from,int piece,int end,const float (*w)[Most],void 
  if(perPoint<Least)perPoint=Least;
  *(Board*)to=adaptive(start,piece,h);judging=1;
 }
+/* Another price of time, and how much of the pruner's favour its replies must hold. */
+void searcherSet(float p,float mass){price=p;massReplies=mass;}
+/* What that search thought of each landing: its chance to win less the best one's, and how deep it looked. one: the same one piece ahead,
+   -1 where either wasn't looked at. */
+int searcherRoots(void *boards,float *gap,float *one,int *depth,int *best,float *chance){
+ *chance=rooted.score[rooted.best]*perPoint;
+ memcpy(boards,rooted.a,rooted.n*sizeof(Board));memcpy(depth,rooted.depth,rooted.n*sizeof *depth);*best=rooted.best;
+ for(int i=0;i<rooted.n;i++){gap[i]=(rooted.score[i]-rooted.score[rooted.best])*perPoint;one[i]=rooted.depth[i]&&rooted.depth[rooted.best]?(rooted.one[i]-rooted.one[rooted.best])*perPoint:-1;}
+ return rooted.n;
+}

@@ -790,7 +790,7 @@ Step 2b of [point 11](#what-counts-decided-by-andrew-23-december-sydney), by Tur
 
 **How it's judged,** on the final games, once:
 1. **Log loss** a board, by setting, stage and goal, with errors by resampling whole games. Beside it, two cheap rivals: a smoothed table of (setting, pieces left, goal), and step 1's own ten chances corrected for the setting. The network must beat both at every stage from 90 pieces left down. If the second comes close, the simpler one wins.
-2. **Do its chances come true?** For "n or more" at every n, boards in ten bins of what it said, by setting, stage and goal. Each game counts once a bin, by its first board there (changed 04:30 UTC, after [the rehearsal](RESULTS.md#predicting-a-weakened-player-the-rehearsal) showed that a random one finds gaps in chances that are exactly right). Bar: no bin with 1,000 games or more is off by over 3 points beyond its own error, and the average gap is under 1.
+2. **Do its chances come true?** For "n or more" at every n, boards in ten bins of what it said, by setting, stage and goal. Each game counts once a bin, by its first board there (changed 04:28 UTC, after [the rehearsal](RESULTS.md#predicting-a-weakened-player-the-rehearsal) showed that a random one finds gaps in chances that are exactly right). Bar: no bin with 1,000 games or more is off by over 3 points beyond its own error, and the average gap is under 1.
 3. **The first board alone:** every tenth of the setting at every goal, 2,000 fresh games each. Bar: under 1.5 points on average, as steps 3 and 4 lean on it.
 4. **Against the truth:** 200 random boards played on 500 times each. Log loss is mostly luck of the pieces. This shows the network's own error.
 5. **The best goal.** A forecast takes the highest chance of n over all goals. The highest of ten slightly wrong numbers is too high, and a player who changes goal in the middle isn't one it learned from. So 10,000 games are played by a player who takes the best goal anew before each piece, and the chance said on the first board is set against what happens. If that's off by more than 2 points, the forecast keeps one goal a game, or the network learns from such games too.
@@ -809,7 +809,7 @@ So about 4 hours from Andrew's answer with a million games, and under 7 at most.
 
 **The 600,000 games of the dropped player** are worth one use: a rehearsal, about an hour. They show whether the scoring, the corrected step 1 rival and the bins work, and how much loss still falls from 100,000 games to 600,000, which nobody has measured. That player redraws its weakness for every piece, so its games are noisier, so the new player probably needs no more of them, though that is a guess. Nothing else is kept: no weights as a start, no figures, no bars moved because of them.
 
-### The rehearsal (rules written 24 December, 02:25 UTC, before any of its games)
+### The rehearsal (rules written 24 December, 02:15 UTC, before any of its games)
 
 By Turbo9, on Turbo12's player with dropped units (0 to 60% of the row and column units, drawn again for every piece). Nobody has picked that player. It asks two things: does the scoring work from start to finish, and how fast does loss fall from 100,000 games to 600,000?
 
@@ -818,7 +818,7 @@ By Turbo9, on Turbo12's player with dropped units (0 to 60% of the row and colum
 - **Loss by size** is read on the 20,000 games to choose by, in pairs, with errors by resampling games. The test games are used once, by the 600,000-game network of the better seed.
 - **The best goal, three ways,** 10,000 games each on the same pieces: the goal is n itself; the best goal on the first board, kept; the best goal chosen anew before every piece. n is drawn as the goals are. In each, the chance said on the first board is set against how often n came.
 - **Run by** [`tools/predictor.py`](tools/predictor.py) from one small file that names the player, its range and its seeds, so the real run needs only a new file.
-- **Done, 04:30 UTC:** [results](RESULTS.md#predicting-a-weakened-player-the-rehearsal). The scoring works, with one rule corrected. A doubling gains about .002 from 100,000 games on, and next to nothing on the first board, so I'd play 1 million, not 2.
+- **Done, 04:28 UTC:** [results](RESULTS.md#predicting-a-weakened-player-the-rehearsal). The scoring works, with one rule corrected. A doubling gains about .002 from 100,000 games on, and next to nothing on the first board, so I'd play 1 million, not 2.
 
 ## One network, many strengths: units switched on in a fixed order (sample, written 24 December, 00:49 UTC, before any of its numbers)
 
@@ -1277,14 +1277,14 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **Honest** and **adds something** mean the same as for ten. Chances that aren't in order, n+1 likelier than n, are counted.
 - **Changed at 16:20 UTC,** before any test game was looked at: the player is now the finished one, `goals-known-evenly-48000-avg3000.bin`, which came out at 16:13. The older one is about a point weaker at most goals. Everything that's judged uses the finished player: 200,000 deals to learn from (seeds 20,200,000 on), 50,000 to choose (30,000,000 on), 200,000 to test once (40,000,000 on). The network first learns from 200,000 deals already played by the older one, then from the finished one's. The older one's test games stay unread. The counts, and counts with waits, learn from the finished player's games only.
 
-**Are the same deals kind to weak players?** (written 24 December, 04:40 UTC, before any of its games was read, by Turbo9.) The networks above are about our strongest player, and the players they were checked on are strong too. The coordinator asked for the spread of results split into deal, player and chance.
+**Are the same deals kind to weak players?** (written 24 December, 04:30 UTC, before any of its games was read, by Turbo9.) The networks above are about our strongest player, and the players they were checked on are strong too. The coordinator asked for the spread of results split into deal, player and chance.
 
 - **Deals:** 400, seeds 89,000,000 on, 100 pieces, the last a known I. Each player plays each deal 50 times and varies its choices because the units it drops are drawn anew.
 - **Five players,** each with a goal near what it makes, then one more: units dropped 3% (goal 7), 21% (5) and 36% (3), and the strong player mixed with Turbo12's early network at weights 26 (4) and 52 (3), with 6% of units dropped so that it varies too. The last two are weak in another way.
 - **Counted:** Tetrises at the end. For the strongest also 7, 8 and 9 or more.
 - **Split:** the spread between deals beyond what chance gives, over the whole spread, for each player. Agreement: the correlation between two players' averages on a deal, corrected for chance. Errors by resampling deals.
 - **Enough** is both: the deal explains at least 10% of the spread for every player, and every pair agrees by .7 or more. Then the network that exists is asked how much of each player's deal kindness it already knows. If either fails, its number shouldn't be shown to a weak player as the deal's kindness.
-- **Done, 04:45 UTC: it fails, on both.** The deal explains 5% for one player, and two pairs of ten agree by .64 and .68. [Results](RESULTS.md#is-a-kind-deal-kind-to-weak-players).
+- **Done, 04:39 UTC: it fails, on both.** The deal explains 5% for one player, and two pairs of ten agree by .64 and .68. [Results](RESULTS.md#is-a-kind-deal-kind-to-weak-players).
 
 ## The best small copy with search on fresh races (fixed 23 December, 09:08 UTC, before any scored race)
 
@@ -2496,7 +2496,7 @@ Boards with two or more holes were 8.8% of the held-out positions and held [42 �
 - **The trigger** is two or more holes, one or more, or every board, and the setting is one of the first seven. Race A takes the pair with the most gain a race on all positions after paying: the price elsewhere is raised until total time equals the record player's, and what that loses is counted. Race B takes the pair with the most gain at up to three times the time.
 - **Then step 3 as fixed,** on blocks 0–15, except that every-board pruning at .00028 is the other session's to race, not mine. Those blocks have never been played with a trigger.
 
-## A pruner that knows boards with holes (fixed 24 December, 05:00 UTC, before any training)
+## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?
 

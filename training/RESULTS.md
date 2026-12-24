@@ -783,7 +783,7 @@ Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and 
 
 ### Predicting a weakened player: the rehearsal
 
-By Turbo9, 24 December, by [rules fixed before its games](PLAN.md#the-rehearsal-rules-written-24-december-0225-utc-before-any-of-its-games). The player drops 0 to 60% of its units and is a stand-in: nobody has picked it. The networks are thrown away.
+By Turbo9, 24 December, by [rules fixed before its games](PLAN.md#the-rehearsal-rules-written-24-december-0215-utc-before-any-of-its-games). The player drops 0 to 60% of its units and is a stand-in: nobody has picked it. The networks are thrown away.
 
 **More games help little.** Log loss a board on 20,000 other games, mean of two seeds, the better of two lengths of training:
 

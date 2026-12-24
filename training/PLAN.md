@@ -2643,6 +2643,7 @@ Two regrown dials, from `steady40-54` (seed 1) and `steady40-61` (seed 2, by Tur
 1. **A regrown dial leads** if it's ahead by at least 3 and by more than two standard errors. If both lead, the one with the higher mean goes on. If neither does, the candidate is the larger dial kept to 97%.
 2. **If one leads, a check on blocks 26–27,** 512 races each: that dial at 97% and at 80%, and the larger dial at 97%. The dial at 97% is the candidate if it's ahead of itself at 80% by more than two standard errors and ahead of the larger dial at 97% at all. If it fails either, the candidate is the larger dial at 97%.
 3. **The candidate alone then goes to reserved blocks,** once, under its own plan and with the coordinator's yes. The best of several flatters itself on development races, so only those races say how much better it is.
+- **The first regrown dial leads (read 06:19 UTC):** 3.8 ± 1.4 ahead of the larger dial at 80% with luck out, 686.0 ± 1.0 against 682.2 ± 1.0. As played it's 1.5 ± 4.8 behind, 681.7 ± 3.8 against 683.2 ± 2.8, because it ended 46 of 512 races early against 34. In the 434 races both finished it leads by 3.7 ± 0.8 as played. ([Races](results/grown-dial/search.csv), `grown`.) The larger dial's check races at 97% can start now, as step 2 needs them either way.
 
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 
@@ -2728,6 +2729,8 @@ More boards with holes hardly help. Weighting by the value being lost does, on e
 - **Two players:** the record player at .00028 with today's pruner at 80%, and with the new one (seed 1), its share set so that both value equally many boards a move over 4,000 positions as they come.
 - **Truth:** where the two choose differently, 256 playouts of 30 pieces for each choice, with the cheap player and the same pieces for both, luck out, as Turbo2 did. If that takes over an hour, a random part of them.
 - **It passes if** the new pruner gains at least 0.015 Tetrises a race over all positions, and more than two standard errors, by race. Then Turbo2 can race it. Boards with holes and the others are shown apart. Value lost counts every lost reply alike, whether the search needed it or not, so this test is the one that matters.
+
+**The second round passes offline** (06:22 UTC, 730,000 new boards, 40,000 steps each, 20 to 24 minutes on four cores). Value lost against today's at equal replies: -46% and -46% on boards with two or more holes, -37% and -38% with one, -13% and -14% with none (block errors 3 points or less). [Networks](models/pruner/), `tetris-only-1-by-losses-1` and `-2`. The test on play is running.
 
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)

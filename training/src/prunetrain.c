@@ -70,6 +70,7 @@ int main(int c,char **v){
     prunerKeep(y,k,k,2,o);float top=y[o[0]],all=0,got=0,x=INFINITY;for(int j=0;j<k;j++)all+=expf(y[j]-top);int kept=0;
     for(int m=0;m<M;m++){float mass=1-.5f*powf(.8f,m);while(kept<k&&(!kept||got<mass*all)){got+=expf(y[o[kept]]-top);x=fminf(x,e[o[kept]]);kept++;}double *t=sum[i*10/n][h][m];t[0]++;t[1]+=kept;t[2]+=x>0;t[3]+=x;}}
   }
+  puts("block,holes,share,pieces,replies kept,best lost,value lost");
   for(int b=0;b<10;b++)for(int h=0;h<3;h++)for(int m=0;m<M;m++)printf("%d,%d,%.5f,%.0f,%.0f,%.0f,%.1f\n",b,h,1-.5*pow(.8,m),sum[b][h][m][0],sum[b][h][m][1],sum[b][h][m][2],sum[b][h][m][3]);
   return 0;}
  if(c<9)return 1;int seed=atoi(v[3]);long steps=atol(v[4]);float peak=atof(v[5]),share=atof(v[6]);second=atof(v[7]);if(getenv("T"))temperature=atof(getenv("T"));

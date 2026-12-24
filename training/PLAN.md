@@ -4307,6 +4307,8 @@ Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/morega
 
 **It's run again, repaired, with nothing else changed:** same settings, blocks, opponent and rule, fixed 22:39 UTC before any repaired race but those six. They were chosen for having died early with the broken look.
 
+**Passes, read once 25 December, 00:00 UTC: +3.7 ± 0.8 Tetrises a race** ([results](RESULTS.md#looking-three-ahead-at-close-calls-beats-the-10000-piece-record-player-at-nearly-twice-its-time)). So the version at the record's own time goes to the fresh blocks, below.
+
 ### The record player's half of a 10,000-piece confirmation (fixed 24 December, 22:56 UTC, before any of its races; asked by the coordinator)
 
 **Reserved: blocks 948–963,** 4,096 races. No plan, result or stored race file has them. Turbo2 plays the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) there now, before a challenger is named: its usual build, without `MEMO`, with the luck by the usual judge, as in blocks 600–603. If the deeper look above passes its repeated race, it plays the same blocks. If not, they wait for the next challenger.
@@ -4347,7 +4349,7 @@ Steps, on the 400,000 positions already there:
 - **Races:** 4,096 of 10,000 pieces, blocks 948-963, given out by the coordinator and never used before, against the record player's on the same pieces, played by Turbo2. Nobody looks at a score of either until both are complete. Read once.
 - **The test:** Tetrises a race, paired, luck out. **It's the new record player if it leads by more than 2.5 standard errors,** the larger of by race and by part of 64 races. Expected error 0.4, expected lead 2.4 from positions, less if the player's mistakes are the judge's too.
 - **Given beside it:** the lead as played, NES score, and races ended early for both. If the plain lead is negative by more than two of its own errors, that is said in the first line and it's no record.
-- **Check of the program first:** it has to make the same moves with `MEMO` and without in ten races, some of which end early. *(Done, 23:05 UTC: the same in all ten, two of which end early.)*
+- **Check of the program first:** it has to make the same moves with `MEMO` and without in ten races, some of which end early. *(Done, 23:02 UTC: the same in all ten, two of which end early.)*
 - **The figure found here is the one to quote,** not the one from positions.
 - **Started before the repaired race was read,** 23:46 UTC, by the coordinator's word, so that no cores stand idle. Turbo1 plays this version, four parts of 1,024, pushed unread. If the repaired race fails its rule, it stops after the part it's on and what's played decides nothing.
 

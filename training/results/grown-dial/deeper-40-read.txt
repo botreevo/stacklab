@@ -1,0 +1,6 @@
+record player: 690.8 luck out, 690.5 as played, 76 ended early
+results/grown-dial/deeper-40.csv: 694.5 luck out, 693.7 as played, 73 ended early
+  lead: +3.65 +/- 0.83, ten largest races hold 45% of the variance
+GATE, mean of all: +3.65 +/- 0.83, ten largest races hold 45% of the variance
+  as played: +3.17 +/- 3.02, ten largest races hold 42% of the variance
+passes

@@ -1514,6 +1514,8 @@ In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this st
 - **Beside it:** the seeds against each other, plain differences, Tetris rate, NES score, topping out, and dying with over 340 pieces left.
 - **Expected:** 0.5 to 0.9 behind. They have no price on dying, and early deaths cost the record network without it about 0.1.
 
+**Done, 24 December, 11:40 UTC: unclear by the rule, and only just.** The mean of both seeds is 0.661 ± 0.073 behind, so 0.807 with two errors added, where 0.80 was the most allowed. Neither seed is over 1.00 behind (0.602 and 0.720). Against the record's network without a price on dying it's 0.538 ± 0.078, as close as at 340 pieces ([results](RECIPE.md#the-same-players-at-1000-pieces)).
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.

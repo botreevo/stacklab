@@ -6,6 +6,7 @@
    An update is goals.c's: 1,000 decisions, then three passes over them. It belongs to one setting, FULL of the time (1/3) to all units and
    else to any other evenly. A setting has its own games, so it learns on its own boards, and what they're worth if the rest is played as it plays. The weights are
    shared, but for the hidden units' and the outputs' biases: each setting has its own, which is how the network knows which one it is.
+   ONLYUNITS=n in the environment: only setting n learns.
    Build as goals.c with KNOWNI=1 and EVENLY=1. */
 #define main goalsMain
 #include "goals.c"
@@ -59,6 +60,7 @@ static void arrange(Net *n,Head *h){ // the units that matter most first
 int main(int argc,char **argv){
  assert(argc==5);uint32_t seed=strtoul(argv[3],0,10);double limit=atof(argv[4]);initTables();initBasis();tableSetup();masks();
  float peak=getenv("PEAK")?atof(getenv("PEAK")):.001f,whole=getenv("FULL")?atof(getenv("FULL")):1/3.f;
+ int only=-1;if(getenv("ONLYUNITS"))for(int k=0;k<Settings;k++)if(on[k]==atoi(getenv("ONLYUNITS")))only=k;
  static Net n;static Head h;Pieces r={seed*7919u+5};
  if(!strcmp(argv[1],"-")){initNet(&n,&r);for(int i=0;i<D;i++)for(int k=0;k<K;k++)h.w[i][k]=.05f*(uniform(&r)-.5f);for(int k=0;k<K;k++)h.w[D][k]=-.8f*(k+.5f);}
  else{FILE *f=fopen(argv[1],"rb");assert(f&&fread(&n,sizeof n,1,f)==1&&fread(&h,sizeof h,1,f)==1&&fgetc(f)==EOF);fclose(f);arrange(&n,&h);}
@@ -69,7 +71,7 @@ int main(int argc,char **argv){
  struct timespec a,b;clock_gettime(CLOCK_MONOTONIC,&a);
  for(long u=1;;u++){
   clock_gettime(CLOCK_MONOTONIC,&b);double t=(b.tv_sec-a.tv_sec)+1e-9*(b.tv_nsec-a.tv_nsec);if(t>=limit)break;
-  int k=uniform(&r)<whole?Settings-1:1+(int)(uniform(&r)*(Settings-2));learningRate=peak*(.033f+.967f*.5f*(1+cosf((float)M_PI*t/limit)));
+  int k=uniform(&r)<whole?Settings-1:1+(int)(uniform(&r)*(Settings-2));if(only>=0)k=only;learningRate=peak*(.033f+.967f*.5f*(1+cosf((float)M_PI*t/limit)));
   get(&base,k,&s.net,&head.net);get(&follows,k,&s.target,&head.target);get(&first,k,&s.m,&head.m);get(&second,k,&s.v,&head.v);build(&s.net,&online);build(&s.target,&slow);
   memcpy(live,own[k].live,sizeof live);memcpy(stream,own[k].stream,sizeof stream);memcpy(left,own[k].left,sizeof left);memcpy(goal,own[k].goal,sizeof goal);cursor=own[k].cursor;
   games=wins=0;train();

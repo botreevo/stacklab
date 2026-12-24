@@ -1334,6 +1334,30 @@ The playouts made the large network better once and then no more. The best 13,34
 - **Prices set again, 01:18 UTC, before any scored race.** At .25 the taught fits make 31.4 evaluations a move on block 60 and the start 29.9, just past the 5%. At **.31** they make 29.8 to 30.0, with as many looks as the start. The controls were within 5%, but are set too, at **.30**, so that all are level.
 - **Done, 01:35 UTC: it helps, but not because of the playouts** ([results](RESULTS.md#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts)). +0.113 ± 0.015 from the playouts and +0.218 ± 0.015 from the large network's search values.
 
+## What should a small network be taught from a large one's search? (fixed 24 December, 01:40 UTC, before any of its labels)
+
+[The large network's search taught the small one twice as much as playouts did](RESULTS.md#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts). Such labels need no playouts, so they're cheap. Which positions, how many, and how deep a search? Agreed with the coordinator.
+
+- **As before in everything else:** the start, [`xs2-tetris-4-20000.bin`](results/size/xs2-tetris-4-20000.bin); fits through one piece of search, `RATE=1e-3 FREE=0`, 106,240 steps, seeds 2 and 3; the best player's network C as teacher, only the gaps taught.
+
+| Kind | Positions | Teacher looks |
+|---|---|---|
+| `said` (done) | 974,060, from the large networks' races | two ahead |
+| `own` | 974,060 from the small network's own races | two ahead |
+| `more` | 4,870,300 from its own races, the first fifth being `own`'s | two ahead |
+| `deep` | those of `said` | three ahead |
+
+- **Its own positions:** the start plays at .25, as at 40 µs. Every fourth move, its choice and up to three rivals it values within 75 points one piece ahead, among its ten best without search ([`ownmoves.c`](src/ownmoves.c)). In a trial 3% of moves had more rivals than that. Race seeds 60001–60488, unused before. The same limits as `said`'s positions, but by its own judgement, not the large network's.
+- **Same steps for all,** so `more` sees each position 1.4 times and `own` 7 times. It asks whether new positions beat repeating old ones at equal training time.
+- **Three ahead** is a full search with three replies, the values the record player's search gives a landing it looks at three deep, for every labelled landing.
+- **Prices:** for each fit the price from .25 to .38 whose evaluations a move on block 60 are nearest the start's at .25. No score is kept.
+- **Race:** 8,192 a player on blocks 0–31, once, luck out by taught seed 1, all read together. The start, C and `said` keep the races they have; those are deterministic.
+- **Rule, on the mean of two seeds:** one kind beats another by at least 0.04 Tetrises and more than 2.5 standard errors. Three questions: `own` against `said` (own positions), `more` against `own` (more of them), `deep` against `said` (a deeper teacher). Nothing else is a test.
+- **Then:** if any kind beats `said`, the best seed of the kind with the highest mean goes to fresh races for the best small player. The coordinator names the blocks. What won separately may be combined later, under its own plan.
+- **The size line, at the end:** the best small network against C at about 40 µs and about 0.2 ms a move, with the settings Turbo1 uses for the record network's curve. It describes; it isn't a test.
+- **Weak points:** two seeds show little of the spread between fits. The pruner and table stay the start's. All race on development blocks.
+- **Expected:** `own` +0.05 over `said`, `more` +0.05 over `own`, `deep` +0.02.
+
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 
 The best 340 player, but at each close call it plays its best landings out while it plays, and takes the one that does best. No network is taught anything. Requested by the coordinator. [The earlier studies](RESULTS.md#how-much-is-left-to-gain-at-340-pieces) of an older player changed one move at a time and never raced such a player.
@@ -1997,18 +2021,6 @@ With 16-bit numbers the record player takes half the time a move it did. Asked b
 
 Times are taken again at the end, on an idle core, all settings in turn. No reserved block is used.
 
-## A forecaster for the app that never goes below zero (first plan 24 December, 01:37 UTC; changed 01:45 UTC, before any test boards)
+**Added 01:45 UTC, after the rows above for the record network and `xs2-tetris-4` were read:** a better 13,342-weight network has been [taught since](RESULTS.md#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts). `results/small-step/said-2.bin`, with the start's table and pruner, plays blocks 0–15 without search and at 1, .3, .1, .06, .03, .01, .003 and .001, and becomes the small line. The record network also plays 1 and .06. The two lines cross where a straight line between points, on a log scale of time, gives them the same Tetrises, luck out.
 
-The app's rooms and its luck ask Zen #38 how many points the next 100 pieces will bring. On boards stacked 13 rows or more it answers below zero, down to −42,000 on junk, so a player who dies there gains race score. The first plan was a new network of the same size. **Andrew doubts it needs to be small**, and `nes-value` is already in the app. So the first question is whether that one will do.
-
-- **Four forecasts:** Zen #38; `nes-value` told 100 pieces left; and each of them with a curve on its output, (x + √(x² + .01)) / 2 with x in thousands of points. The curve is never below zero, keeps the order of any two boards and gives an empty board less than a point more. It's made of operations every machine rounds alike.
-- **Truth:** the points `nes-value` makes in the next 100 pieces, told 340 left as in a match, one landing deep, never topping out while another landing is there ([`src/aheadcheck.c`](src/aheadcheck.c)).
-- **Boards:** starts 900,001–908,000: 35% its own games, 25% with 2–30% slips, 20% sloppier with a stack of 10 rows or more, 20% junk up to 15 rows. Each start gives boards 0, 5, 10, 15 and 20 pieces on.
-- **Races:** 1,000 games of 400 pieces, 95,000,001 on, for each of `nes-value`, dist5, and dist5 slipping on 5% and 10%. Players of a kind are paired, 1 with 2 and so on, and read every 25 pieces to 300. A pair is won by whoever has more points at 400.
-- **`nes-value` with the curve is good enough if:**
-  1. by stack height from 10 up, its mean is within 10% of the points that came, or within 150 points;
-  2. on the first two kinds of board under 13 rows, its squared error is no worse than #38's;
-  3. whoever is ahead on its race score wins at least as often as whoever is ahead on #38's, by more than minus two standard errors, for every kind of player.
-- **Beside it:** how often and how far each goes below zero, and how often topping out raises the race score by more than 200.
-- **If only 1 fails,** a short extra training near death that keeps its play. A separate small network only if that fails too.
-- **Then luck is measured again with it:** the 3,700, the pulls for each setting and past ±2, the suggested settings and the example boards.
+## A forecaster for the app that never goes below zero (first plan 24 December, 01:37 UTC; changed 01:41 UTC, before any test boards)

@@ -3808,3 +3808,23 @@ By Turbo3, asked by the coordinator. [Playing close calls out](RESULTS.md#playin
 - **Then one race:** 512 races on blocks 896–897, given for this only, against today's record player on the same pieces, luck out, with plain, Tetris rate, NES score, topping out, average luck and time a move beside it. **It passes at +0.15 or more and over three errors.** Settings are committed before it starts. No partial results are read.
 - **The race's own cost** at a second a move would be 48 core-hours, 12 on four cores. I'll weigh that when the settings are known: half a second is likelier.
 - **I expect** +0.25 to +0.35 in the race. The error should be about 0.05, so +0.15 alone wouldn't pass.
+
+## A network for the long middle of 1,000 pieces (fixed 24 December, 15:20 UTC, before any of its networks was looked at)
+
+Turbo3's idea, given to me (Turbo8) by the coordinator. The record network plans 340 pieces, so with more than that left it's always told 340. That's 660 of 1,000 moves, all at one setting of its clock, and training spent only one move in 340 there. Does a copy that learns only for those moves play them better? It costs no time a move: the copy plays while more than 340 pieces are left, and the record 1,000-piece player takes over.
+
+- **Training:** searching self-play as in [the kept labels](#self-play-that-keeps-the-playout-labels-fixed-24-december-0716-utc-before-any-training-but-timing), from the 340 record network, with the same labels at the same weight (3,000), rate .00003, 6,000 updates, deals 711 and 712. New is `MID=300` in [`src/zen.c`](src/zen.c): clocks run from 340 to 301 and start again on the same board, and at 300 the frozen record network says what a board is worth. So nearly all its boards are from the middle of a long race, never near-empty starts. In a test it dies about once in 20,000 pieces, close to what the race player does in the middle. [`tools/middle.sh`](tools/middle.sh). The network read is the 3,000-update average, as before.
+- **Survival:** the 1,000-piece player prices dying (`LATER_WORTH=44`) by an output that was refitted, since self-play's own is far off for a searching player. Self-play spoils that output again. So its 65 weights are fitted anew to say what the record's says, on boards of the middle, everything else frozen.
+- **A longer true horizon: left out.** What dying costs after the 340 pieces is already in that price, which follows the pieces really left. Taught into the values it would have to be one fixed price, and it would be learned from a player that looks less far ahead than the one that plays. Networks trained at 500 and 1,000 pieces gained nothing at 1,000 ([results](RESULTS.md#horizon-500-for-long-play)).
+- **Control, no training:** `kept-701` and `kept-702`, the same self-play at every clock, used in the middle in the same way. Better than those is what training for the middle alone has to be.
+
+**The gate, by playouts, read once:**
+
+- 1,024 new 1,000-piece races by the 1,000-piece record player, blocks 5,200 to 5,203. From their moves with more than 340 pieces left, a random sample, the same for all four networks. Each network chooses with the record's search, at a price that values as many boards within 1%, set on other positions of the same races.
+- Where the choice differs, both landings are played on 30 pieces by the record 1,000-piece player, the same pieces for both, luck out, as [`tools/pruneplay1000.sh`](tools/pruneplay1000.sh) does it, a death counted at 88 points for each later piece. How many positions and playouts is set by a trial on the control networks alone, for an error of about 0.03 a network.
+- In Tetrises a race of 660 such moves, errors by race.
+- **Go on** if the two seeds' mean is at least +0.06 and more than two errors. Otherwise stop. Races only after asking the coordinator, against whichever 1,000-piece player is the record then.
+- **Weak points:** the judge is the record network itself, which leans to its own choices, so a small minus isn't proof of harm. The positions are ones the record reaches, not ones the new player would.
+
+**Expected:** +0.05 of 72 Tetrises, −0.05 to +0.15. About one chance in three of passing the gate.
+**Times (UTC):** training 15:16 to about 17:30, the control's choices and playouts meanwhile on the other two cores, the gate about 18:15.

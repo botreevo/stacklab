@@ -3366,6 +3366,26 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 - **"Up to 100 µs" goes by the one-core times** taken unpruned and fixed turn about, not by times with every core busy as I wrote at 12:00. Busy times for one setting have moved by 25 to 45% between runs on both our machines. Settled at 12:57, before any of those timings ran.
 - **Seeds 53 and 54 wait until the fix has passed on 51 and 52.** Then the best at up to 100 µs comes first, and the strongest after that.
 
+**Times, 13:25 UTC, before any life with the fix** ([every block](results/tetris-steady40-far-times.csv)). One core, the rest idle, unpruned and fixed turn about, 500,000 pieces each:
+
+| Setting | µs unpruned | µs pruned, with the fix | Times as fast |
+|---|---:|---:|---:|
+| `3@-14.6`, today's | 44.1 | 30.4 | 1.5 |
+| `3@-14.6+2x3@-12` | 57.5 | 34.3 | 1.7 |
+| `3@-14.6+2x3@-14` | 176.9 | 55.7 | 3.2 |
+| `3@-15+2x3@-14` | 210.8 | 56.4 | 3.7 |
+| `3@-16+2x3@-12*1.85` | 466.1 | 100.1 | 4.7 |
+| `3@-16+2x3@-14*1.85` | 531.0 | 109.6 | 4.8 |
+
+`3@-16+2x3@-12*1.85` took 100.06 µs, from 98.5 to 101.7 over the five blocks. By the letter that's over "up to 100 µs", and by less than can be measured. Its unpruned life is the longest of all, so it matters which side it counts on. I've put that to the coordinator before any of its lives with the fix are in.
+
+**Decided at 13:23 UTC, with no life of that setting with the fix in yet:** it counts, quoted as "about 100 µs". The coordinator's reason: the limit was a round number of our own, and 98.5 to 101.7 is that limit.
+
+- **The 56 µs settings may get a figure of their own.** The one with the longer life on seeds 51 and 52 is played on 53 and 54 as well, if it isn't shorter than the best by more than two joint errors. Both figures are then given, and neither is dropped for the other afterwards.
+- **If a 56 µs setting is itself the best,** `3@-16+2x3@-12*1.85` is the second, by the same test.
+
+**Replays with the fix, changed at 13:24 UTC on cost alone, with one setting at stage 1 of 4:** 10, 20, 10 and 10 a board, as my unpruned ones had, not 10, 20, 20, 20. Most replayed boards are above -10, where the fix gives the whole search, so a life costs about as much to replay as unpruned.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.
@@ -3510,6 +3530,7 @@ Pooled over the three pairs, pruned lives are 18% shorter, 1.9 joint errors. Aft
 - **If the plain pruner at 90% passes on both seeds,** the fix is still the one to use, as it's nearly free and its loss offline is far smaller. The pick at up to 100 µs is then made among the fixed pruner's settings only, and confirmed on seeds 53 and 54.
 - **Change at 12:52 UTC, before any life with the fix was finished:** the coordinator asked for no more time on the plain pruner, as it won't be used whatever its verdict. So it gets none: its seed 52 lives were stopped early on, and it ends at three pairs, 1.9 joint errors short. The fixed pruner is played now, on the same settings and seeds.
 - **The limit of -10 was chosen from the same offline boards that showed the loss,** and was already a dividing line in that comparison. So those boards can't test it. The lives do, as they're played apart from them, though seed 51 is also where the plain pruner's lives looked short.
+- **Change at 13:23 UTC, before the last stage of the first such life began:** my lives with the fix use replays 10, 20, 20, 10, not 20 in the last stage. Replays are mostly boards above -10, which the fix searches whole, so they take about as long as unpruned ones. The joint error with an unpruned life is mostly the unpruned one's, so little is lost.
 
 ## Luck counted as push: what TurboStack deals today, and myths at the same push (fixed 24 December, 12:52 UTC, before any hunt was played; the app's levels 1, 2 and 5 had been)
 

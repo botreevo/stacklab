@@ -1,0 +1,141 @@
+session,core,round,network,search_above,us_a_move
+1,3,0,benchmark,-10,48.87
+1,1,0,benchmark,-10,49.07
+1,0,0,benchmark,-10,49.03
+1,2,0,benchmark,-10,49.20
+1,0,0,rows only,-10,20.30
+1,1,0,rows only,-10,20.67
+1,2,0,rows only,-10,20.73
+1,3,0,rows only,-10,21.33
+1,0,0,rows only,-12,295.57
+1,1,0,rows only,-12,297.37
+1,2,0,rows only,-12,295.80
+1,3,0,rows only,-12,298.03
+1,1,0,rows only,-13,293.33
+1,3,0,rows only,-13,294.43
+1,0,0,rows only,-13,359.00
+1,2,0,rows only,-13,356.80
+1,3,0,rows only,-14,340.37
+1,2,0,rows only,-14,305.10
+1,1,0,rows only,-14,396.03
+1,0,0,rows only,-14,348.80
+1,3,0,rows only,-14.5,293.80
+1,2,0,rows only,-14.5,337.00
+1,0,0,rows only,-14.5,302.20
+1,1,0,rows only,-14.5,345.03
+1,3,0,rows only,-15,303.57
+1,2,0,rows only,-15,303.77
+1,0,0,rows only,-15,303.40
+1,1,0,rows only,-15,304.00
+1,3,0,rows only,-16,323.43
+1,3,1,benchmark,-10,49.17
+1,3,1,rows only,-10,20.33
+1,0,0,rows only,-16,322.93
+1,2,0,rows only,-16,373.20
+1,0,1,benchmark,-10,50.40
+1,0,1,rows only,-10,19.80
+1,1,0,rows only,-16,370.73
+1,2,1,benchmark,-10,48.73
+1,2,1,rows only,-10,19.90
+1,1,1,benchmark,-10,48.97
+1,1,1,rows only,-10,22.07
+1,3,1,rows only,-12,303.03
+1,0,1,rows only,-12,319.50
+1,2,1,rows only,-12,303.53
+1,1,1,rows only,-12,316.20
+1,3,1,rows only,-13,294.10
+1,0,1,rows only,-13,291.37
+1,2,1,rows only,-13,291.33
+1,1,1,rows only,-13,290.63
+1,3,1,rows only,-14,291.67
+1,0,1,rows only,-14,293.00
+1,2,1,rows only,-14,292.00
+1,1,1,rows only,-14,297.23
+1,3,1,rows only,-14.5,296.93
+1,0,1,rows only,-14.5,300.37
+1,2,1,rows only,-14.5,315.30
+1,1,1,rows only,-14.5,304.57
+1,3,1,rows only,-15,291.57
+1,0,1,rows only,-15,307.00
+1,2,1,rows only,-15,306.20
+1,1,1,rows only,-15,293.93
+1,3,1,rows only,-16,298.37
+1,3,2,benchmark,-10,48.27
+1,3,2,rows only,-10,20.63
+1,0,1,rows only,-16,294.97
+1,2,1,rows only,-16,291.47
+1,0,2,benchmark,-10,48.40
+1,1,1,rows only,-16,289.93
+1,0,2,rows only,-10,19.50
+1,2,2,benchmark,-10,48.27
+1,2,2,rows only,-10,20.03
+1,1,2,benchmark,-10,48.23
+1,1,2,rows only,-10,20.87
+1,3,2,rows only,-12,292.13
+1,0,2,rows only,-12,307.70
+1,2,2,rows only,-12,307.60
+1,1,2,rows only,-12,327.67
+1,3,2,rows only,-13,293.23
+1,0,2,rows only,-13,324.13
+1,2,2,rows only,-13,308.33
+1,1,2,rows only,-13,320.60
+1,3,2,rows only,-14,315.60
+1,0,2,rows only,-14,296.37
+1,2,2,rows only,-14,296.53
+1,1,2,rows only,-14,290.20
+1,3,2,rows only,-14.5,290.17
+1,0,2,rows only,-14.5,291.33
+1,2,2,rows only,-14.5,296.43
+1,1,2,rows only,-14.5,296.23
+1,3,2,rows only,-15,290.77
+1,0,2,rows only,-15,290.57
+1,2,2,rows only,-15,291.83
+1,1,2,rows only,-15,290.17
+1,3,2,rows only,-16,292.00
+1,0,2,rows only,-16,292.63
+1,2,2,rows only,-16,291.73
+1,1,2,rows only,-16,290.60
+2,0,0,benchmark,-10,48.30
+2,2,0,benchmark,-10,48.30
+2,1,0,benchmark,-10,48.60
+2,3,0,benchmark,-10,48.90
+2,0,0,rows only,-10.4,21.40
+2,2,0,rows only,-10.4,21.40
+2,1,0,rows only,-10.4,21.85
+2,3,0,rows only,-10.4,21.65
+2,2,0,rows only,-10.6,22.60
+2,0,0,rows only,-10.6,23.05
+2,1,0,rows only,-10.6,22.30
+2,3,0,rows only,-10.6,23.55
+2,1,0,rows only,-10.8,24.35
+2,0,0,rows only,-10.8,24.85
+2,2,0,rows only,-10.8,25.25
+2,3,0,rows only,-10.8,25.40
+2,1,0,rows only,-11,27.05
+2,0,0,rows only,-11,27.40
+2,2,0,rows only,-11,27.45
+2,3,0,rows only,-11,27.25
+2,0,0,rows only,-11.3,33.35
+2,2,0,rows only,-11.3,33.95
+2,1,0,rows only,-11.3,35.00
+2,3,0,rows only,-11.3,33.50
+3,0,0,benchmark,-10,48.63
+3,3,0,benchmark,-10,48.80
+3,1,0,benchmark,-10,48.97
+3,2,0,benchmark,-10,49.17
+3,0,0,rows only,-11.5,46.97
+3,3,0,rows only,-11.5,47.33
+3,1,0,rows only,-11.5,47.73
+3,2,0,rows only,-11.5,47.77
+3,3,0,rows only,-11.55,54.10
+3,2,0,rows only,-11.55,54.07
+3,0,0,rows only,-11.55,56.10
+3,1,0,rows only,-11.55,56.10
+3,3,0,rows only,-11.6,64.73
+3,0,0,rows only,-11.6,63.77
+3,2,0,rows only,-11.6,64.53
+3,1,0,rows only,-11.6,64.17
+3,3,1,benchmark,-10,49.23
+3,2,1,benchmark,-10,49.27
+3,0,1,benchmark,-10,51.87
+3,1,1,benchmark,-10,51.23

@@ -596,6 +596,48 @@ Three ways to be weak, at two strengths, so that people can look and choose. Thi
 
 Made by [`tools/looks.sh`](tools/looks.sh), [`tools/looks.py`](tools/looks.py) and [`src/looks.c`](src/looks.c). [The table](results/weakened/looks/look-typical.csv).
 
+### One network with units switched on
+
+A 27-minute sample of [one network whose units switch on in a fixed order](PLAN.md#one-network-many-strengths-units-switched-on-in-a-fixed-order-sample-written-24-december-0049-utc-before-any-of-its-numbers), measured at 20 settings. 400 games of 100 pieces each, the same deals throughout, going for 5 or more Tetrises. It says how this sample plays, not how a finished network would.
+
+![Tetrises, topping out and covered holes by units switched on](results/weakened/units/units-strength.png)
+
+| Units on | Tetrises | Topped out | Covered holes after 50 pieces |
+|---:|---:|---:|---:|
+| 0 | 0.00 | 100% | none got that far |
+| 1 | 3.51 | 28% | 2.3 |
+| 4 | 3.59 | 30% | 2.6 |
+| 5 | 4.56 | 15% | 1.7 |
+| 8 | 4.44 | 14% | 2.4 |
+| 16 | 5.09 | 25% | 1.5 |
+| 32 | 5.45 | 28% | 0.9 |
+| 64 | 5.66 | 9% | 1.0 |
+
+Tetrises are within about 0.1 (standard error). Full strength, step 1's network, makes 5.86 on these deals. [All 20 settings](results/weakened/units/units-strength.csv).
+
+- **Strength falls off a cliff.** The first unit alone is worth 3.5 Tetrises. After it there's a jump between 4 and 5 units, then a slow rise. **No setting plays between 0 and 3.5, so there's no beginner in it yet.**
+- **Topping out doesn't fall steadily.** It's 14 to 15% at 5 to 8 units, 21 to 29% from 10 to 32, and 9% with all on.
+- **A setting keeps its kinds of mistake.** Between two halves of its games no kind's share moves by more than 4.2 points. At 1 to 4 units about 30% of mistakes bury holes and 13% fill the well. With all units on, 25% and 40%.
+- **Neighbours make the very same mistakes, in groups.** On the same 9,000 boards, 2 units repeats 98% of the mistakes of 1 unit, 4 repeats 74%, 8 repeats 46% and 64 repeats 12%. Settings 1 and 2 are nearly one player, and so are 3 and 4, and 5 and 8. [The table](results/weakened/units/same-mistakes.csv), [the kinds](results/weakened/units/units-mistakes.csv).
+
+A mistake here costs at least .05 Tetrises by full strength's judgement.
+
+**Moves on the same eight boards,** random moments from the games of the four weak players in turn. 8 of the first 16 were left out because all four agreed with full strength. The small network is the 238-weight one. At 3.5 it slips on 4% of moves, to its own 2nd, 3rd or 4th choice.
+
+| 3.5 Tetrises: 1 unit | 4.5 Tetrises: 8 units |
+|---|---|
+| ![Moves 1 to 4 at 3.5](results/weakened/units/units-moves-3.5-1.png) | ![Moves 1 to 4 at 4.5](results/weakened/units/units-moves-4.5-1.png) |
+| ![Moves 5 to 8 at 3.5](results/weakened/units/units-moves-3.5-2.png) | ![Moves 5 to 8 at 4.5](results/weakened/units/units-moves-4.5-2.png) |
+
+**One game each on the same pieces,** the first deal in which all three end within one Tetris of their own average.
+
+| 3.5 Tetrises: 1 unit | 4.5 Tetrises: 8 units |
+|---|---|
+| ![First half at 3.5](results/weakened/units/units-game-3.5-1.png) | ![First half at 4.5](results/weakened/units/units-game-4.5-1.png) |
+| ![Second half at 3.5](results/weakened/units/units-game-3.5-2.png) | ![Second half at 4.5](results/weakened/units/units-game-4.5-2.png) |
+
+Made by [`tools/units.py`](tools/units.py), [`tools/units_same.py`](tools/units_same.py), [`tools/looks.py`](tools/looks.py) and [`src/looks.c`](src/looks.c). [The pictures' table](results/weakened/units/units-typical.csv).
+
 ### The goals networks in 16 and 8 bits
 
 **With 8 bits for most weights and 16 for the rest, the [finished networks](#a-player-for-n-or-more-tetrises-finished) are under a third of their size, with no loss that shows.** A browser plays them as fast as before. All 8 bits is 14% smaller again and costs .6 points on average. Set out [before any of its games](PLAN.md#goals-networks-for-a-phone-plan-23-december-1810-utc-no-training-until-step-2s-design-is-settled), nothing trained.

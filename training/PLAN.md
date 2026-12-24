@@ -4265,6 +4265,10 @@ Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/morega
 - **It passes with at least +2 Tetrises and more than 2.5 errors,** the larger of by race and by part. Then it and a version at the record's own time a move both go to fresh reserved blocks. The settings of that second one are chosen from positions meanwhile, not from these races.
 - **Expected:** +3 to +5. Races give less if the player errs in ways the judge, the same network, can't see.
 
+**The first run of this race was of a broken player, found 24 December, 22:40 UTC, after reading it.** It lost by 11.2 ± 2.3 Tetrises, ending 119 of 1,024 races early against the record player's 76. The cause is in `src/race.c`: built to remember values (`MEMO`), a dial's search valued a finished board at 0 instead of a death's price. The record player is raced without `MEMO`, so its races stand. My check replayed one race, in which nothing dangerous happens. Now the build has to repeat two races in which the record player dies as well, and with the look on, six races that end early or late are the same move for move with `MEMO` and without. The broken races are kept in [`deeper-40-broken.csv`](results/grown-dial/deeper-40-broken.csv).
+
+**It's run again, repaired, with nothing else changed:** same settings, blocks, opponent and rule, fixed 22:45 UTC before any repaired race but those six. They were chosen for having died early with the broken look.
+
 ### The deeper look at the record's own time (fixed 24 December, 20:58 UTC, before any forecast or playout for it)
 
 The look costs about as much again as the whole search. Two savings pay for it, both in [`src/lookrace.c`](src/lookrace.c):

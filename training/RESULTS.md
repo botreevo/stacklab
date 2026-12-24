@@ -2739,6 +2739,27 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 [Every life](results/tetris-steady40-far.csv), by [`searchlives.py`](tools/searchlives.py). Fixed beforehand, with each change dated, in [PLAN.md](PLAN.md#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting).
 
+#### Training the 40% player on its own search: no better than the same training without
+
+**Letting the search choose the moves and teach the values in training makes 1.18 times the Tetrises a life of the start (1.02–1.36). The same training without it makes 1.22 times (1.08–1.38), for a sixth of the computing.** Sought over plain is 0.97 (0.85–1.10). So what gain there is comes from training longer, and none shows from the search. The mark was 1.3 times the start, so it stops here.
+
+Both went on from `steady40-54` for 4,000 updates with the rate falling, seed 101. Lives are replay estimates on seeds 55 to 58, all three played with best 3 one ahead, each set to a 40% rate and the start's share of moves searched. 95% intervals, of replay luck only.
+
+| | Tetrises a life | Times the start | Each seed | Tetris rate | Moves searched | Training, core-hours |
+|---|---:|---:|---:|---:|---:|---:|
+| Start | 11.4M (10.4–12.5M) | 1 | 10.9, 10.9, 12.8, 10.9 | 40.2% | 3.7% | |
+| Sought: search in training | 13.4M (12.1–14.9M) | 1.18 (1.02–1.36) | 14.2, 12.7, 14.5, 12.6 | 40.1% | 3.6% | 5.0 |
+| Plain: the same without | 13.8M (12.8–15.0M) | 1.22 (1.08–1.38) | 12.8, 15.2, 15.8, 12.3 | 40.4% | 3.8% | 0.8 |
+
+- **For this pair of networks,** search in training adding more than about a tenth to the life is ruled out. And plain had a sixth of the computing, so at equal computing sought would look worse if anything.
+- **It did learn something else.** At the start's own price the sought network makes a 44.9% Tetris rate and searches half as many boards: it takes itself to be safer, as a player that searches is. It needed 3.1 times the price to come back to 40%, and then lives no longer than plain. Plain needed no change.
+- **One training seed each,** so luck in training isn't in the intervals. Another seed could put either one ahead, and could move sought across the 1.3 mark. Neither gain over the start is confirmed on a second seed.
+- **Only one ahead was tried,** in training and in play. Two ahead in training might do more, but nothing here points to it.
+- **More training paying isn't new:** [`steady40-61-long`](#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) gained the same way and makes 13.0M at this search, on other seeds.
+- **No life was estimated without search.** The rates there are 39.8% for the start, 40.0% sought and 40.4% plain.
+
+[Settings tried](results/sought/settings.csv), lives of the [start](results/sought/lives-start.csv), [sought](results/sought/lives-sought.csv) and [plain](results/sought/lives-plain.csv) (their times are from a busy machine), logs of [sought](results/sought/log-sought.csv) and [plain](results/sought/log-plain.csv). Networks `results/sought/sought.bin` at a price of 8844967307.54067, searching above -15.645, and `results/sought/plain.bin` at the start's price, above -14.6. Tools: [`sought.sh`](tools/sought.sh), [`sought_ratios.py`](tools/sought_ratios.py). Rules in [PLAN.md](PLAN.md).
+
 #### More boards searched for the one-stage 40% player
 
 **Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Those are replay estimates.
@@ -3751,6 +3772,28 @@ Every network searched the same 15,367 held-out positions two pieces ahead, what
 - **Not a fine ruler.** Self-play that chooses its moves by search beat ordinary self-play by [0.086 ± 0.018 in races](#self-play-that-learns-the-searching-players-values). Here it's 0.022 ± 0.033 behind. That check was made after the figures above. So this sorts big differences in a minute a set, and doesn't replace races.
 
 [Every held-out landing, with each network's value](results/playouts/yardstick.csv.gz) · [everything printed, with the unrelated player](results/playouts/yardstick.txt) · [`yardstick.sh`](tools/yardstick.sh), [`yardstick.py`](tools/yardstick.py)
+
+### Do many networks together know what one doesn't? Hardly: 0.02 of the 0.31
+
+**The best weighted mixture of all 63 networks we've scored on the held-out positions chooses 0.022 ± 0.009 Tetrises a race better than the record network. A perfect chooser would be 0.31 better.** By the [rule](PLAN.md#do-many-networks-together-know-what-one-doesnt-fixed-24-december-before-any-combination-was-scored), under 0.04, so no network will be taught by such a mixture. No play, no training.
+
+The idea was a teacher without luck in its labels. Each network had already searched the same 15,367 positions two ahead. Weights were fitted to the playouts on four fifths of the races and scored on the rest, five times over.
+
+| Mixture | Worth over the record network, Tetrises a race | Choices changed |
+|---|---:|---:|
+| The record and its twin, averaged | +0.005 ± 0.005 | 1.2% |
+| All that were taught by playouts, and their start, averaged | +0.006 ± 0.005 | 1.7% |
+| The same, fitted weights | −0.009 ± 0.007 | 2.5% |
+| **All 63, fitted weights** (decides) | **+0.022 ± 0.009** | 4.8% |
+| All 63, with other weights on boards with two or more holes | +0.015 ± 0.008 | 4.5% |
+
+- **They share their blind spots.** The full mixture leaves 667 of the record's 715 points squared of error, 7% less. That's about what [doubling the labels twice](#twice-the-playout-labels-less-error-the-same-choices) might do.
+- **On boards with holes it's no better:** +0.008 ± 0.006.
+- **A check of the tool:** it gives the record's published 715, and the published −0.055 for the network before its playouts.
+- **What it doesn't show:** all 63 come from our own few recipes, most from one family, and only plain weights were tried. A network of another kind might see something else.
+- **Pieces left don't matter either.** Error left is 669 to 790 in every stretch from 21 to 340 pieces left, each ± 60 to 120, and 541 ± 54 in the last 20. So the record isn't worse at "340 left", which is what it's told for two thirds of a 1,000-piece race. (Looked at afterwards, without a rule.)
+
+[As printed](results/playouts/mixture.txt) · [`mixture.py`](tools/mixture.py)
 
 ### Self-play after the playouts undoes part of what they taught
 
@@ -5065,7 +5108,7 @@ Timed by Turbo5 on one core, the two in turn, the rest of the machine idle, 500,
 | Best 3 on every board, two ahead above -12 | 466.1 | 100.1 | 4.7 |
 | and two ahead above -14 | 531.0 | 109.6 | 4.8 |
 
-**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs.
+**Does it cost any life?** By Turbo5's test, on four pairs of 2 million pieces, the pruned player climbs from log risk -13 to -10 1.030 ± 0.033 times as often as the whole search, and goes on to -7 0.993 ± 0.044 times as often. Above -10 the two choose alike. ([Data](results/tetris-steady40-climb.csv).) The pairs didn't agree well: mine alone, seed 51 of the third search above, had 1.16 ± 0.06 times the climbs. Its full life, the only one played with this version on this network, came to 17.7M Tetrises (14.4–21.8M) against 24.7M (18.1–33.7M) for the whole search on that seed, 1.7 joint errors less ([data](results/endless-pruner/lives-90-whole-above-10.csv)). On seed 52 the whole search made 19.5M.
 
 **The first version pruned everywhere, and looked worse.** Millions of Tetrises a life on replay seed 51 ([pruned](results/endless-pruner/lives-90.csv), [whole, by Turbo5](results/tetris-steady40-far.csv)):
 

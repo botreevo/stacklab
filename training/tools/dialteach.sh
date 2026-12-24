@@ -13,7 +13,7 @@ case $2 in
 build) $cc $shape $dial -DPRUNED=1 src/diallabels.c -o $W/diallabels -lm -ldl; $cc $shape $dial -DTHREADS=4 -DEXPECT=1 -fopenmp fitted/dialfit.c -o $W/dialfit -lm -ldl; $cc $shape $dial src/both.c -o $W/both -lm -ldl
  $cc $shape $dial -DDIALRACE=1 -DPRUNER=1 -DRACE_H=10000 -DPLAY_H=10000 -DSEARCH=3 -DREPLIES=1 src/race.c -o $W/race -lm -ldl; $cc -DWIDTH=16 $dial src/dialluck.c -o $W/dialluck -lm -ldl;;
 labels) mkdir -p $W/learn $W/test; { for i in $(seq 1 60); do echo learn race $((100+i)) 25000; echo learn danger $((100+i)) 12500; echo learn prices $((100+i)) 12500; [ $((i%10)) = 0 ] && for k in race danger prices; do echo test $k $((500+i)) 16667; done; done; } | xargs -P 4 -L 1 bash -c 'part $0 $1 $2 $3';;
-fit) cat $W/test/*.bin > $W/test.taught; OMP_NUM_THREADS=4 OMP_WAIT_POLICY=passive $W/dialfit ${SEED:-1} ${STEPS:-60000} $M $NEW $W/test.taught $W/learn/*.bin | tee $W/fit.log;;
+fit) cat $W/test/*.bin > $W/test.taught; [ -s ${LEARN:=$W/learn.taught} ] || cat $W/learn/*.bin > $LEARN; OMP_NUM_THREADS=4 OMP_WAIT_POLICY=passive $W/dialfit ${SEED:-1} ${STEPS:-60000} $M $NEW $W/test.taught $LEARN | tee ${NEW%.bin}.log;;
 positions) mkdir -p $W/pos; { for i in $(seq 1 40); do echo race $((700+i)) 1000; echo danger $((700+i)) 250; done; } | xargs -P 4 -L 1 bash -c 'place $0 $1 $2';;
 choose) mkdir -p $W/chosen; for i in $(seq 1 40); do echo race $((700+i)); echo danger $((700+i)); done | xargs -P 4 -L 1 bash -c 'judged $0 $1'; python3 tools/dialchoices.py read $W;;
 race) mkdir -p $W/races; export PRUNE=99,.97; shift 2; for r in $(seq 0 8 248); do for b in $*; do echo $b $r; done; done | xargs -P 4 -L 1 bash -c 'one $0 $1';;

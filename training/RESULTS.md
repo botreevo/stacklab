@@ -3916,7 +3916,7 @@ The two leads aren't settled at this size (ten positions hold 63% and 55% of the
 
 - **Playouts and depth find the same mistakes.** Either gets about 0.19 on its own, and both together little more.
 - **More playouts hardly help after a look:** 16 do as well as 128, within the errors.
-- **Not shown to beat [more time for the ordinary search](#what-a-faster-player-buys-tetrises-against-time-a-move),** which made +0.136 ± 0.033 at 77 times the time. I first wrote here that it was better, and gave a reason. The difference is within the errors.
+- **Probably better than more time for the ordinary search,** by [0.106 ± 0.037 in races at equal time](#one-curve-of-tetrises-against-time-at-340-pieces-past-1-ms-more-time-buys-little). I first wrote here that it was better before that had been tested.
 - **The "weighted" value** isn't just the deepest one. It's 1.9 times the four-ahead gap less 1.3 times the three-ahead one, so it carries on in the direction the values were moving.
 - **The first try was a lesson in picking.** Settings chosen on one half of 2,336 calls made +0.27 to +0.31 there and +0.18 to +0.19 on the other half. Those figures also counted 143 close calls a race, an old figure, where there were 127, so they're about a tenth too high.
 - **Who plays on matters.** Greedy play costs 19 times less than the label player at .01 but explains about a quarter as much of what the judge says. The label player at .03 explains as much as at .01, for 2.6 times less work.
@@ -3943,11 +3943,37 @@ As printed: [second try](results/think/second.txt), [first try's held-out half](
 - **It thinks rarely.** A race has 85 close calls of 340 moves, and the look changes 13 of them.
 - **The times are from four races at once on this machine,** where the record player took 1.4 ms and not its usual 0.8. On a quiet core I'd estimated 57 ms for the look. The ratio is what to trust.
 
-- **It isn't shown to be a better use of the time than ordinary search.** That made [+0.136 ± 0.033 at 77 times the time](#what-a-faster-player-buys-tetrises-against-time-a-move), on other blocks and over the record player before this one. The look's lead on that is 0.04 ± 0.05.
+- **It's probably a better use of the time than ordinary search,** by 0.106 ± 0.037 on [these same races](#one-curve-of-tetrises-against-time-at-340-pieces-past-1-ms-more-time-buys-little).
 
 **The cheaper look isn't worth racing.** Looking only three ahead makes about +0.10 on the stored positions (0.104 ± 0.018 with weights fitted on other races), at 14 to 15 ms a move against 0.9 to 1.0 for the record player timed beside it. Ordinary search has made +0.095 ± 0.017 at 2.4 ms and +0.123 ± 0.025 at 5.7. Trying fewer rivals, those within 35 points two ahead, brings it to about 8.5 ms but the estimate to +0.065. Timed on 16 races of block 60, one at a time. `LOOK` with a third number of 0 plays it.
 
 To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace.c`](src/lookrace.c) and sets `LOOK`. [As printed](results/think/race896.txt), [every race](results/think/race896).
+
+### One curve of Tetrises against time at 340 pieces: past 1 ms, more time buys little
+
+**Ordinary search gains at most about 0.1 Tetrises a race from 5 to 60 times today's time, and seems to stop there. Looking four pieces ahead at close calls is probably the better use of that time: 0.106 ± 0.037 more than ordinary search at about the same time, 2.9 standard errors.** The [plan](PLAN.md#one-curve-of-tetrises-against-time-at-340-pieces-and-is-the-look-a-better-use-of-time-than-plain-search-fixed-24-december-before-any-of-its-races-asked-for-by-the-coordinator-at-1927-utc-who-gave-blocks-896899-again-for-it) asked for over three to say it plainly.
+
+| ms a move | Player | Tetrises, luck out | Less the usual setting | Tetris rate | NES score, % of max | Topped out |
+|---:|---|---:|---:|---:|---:|---:|
+| 0.043 | [taught to play fast](#the-fast-player-confirmed) | 23.55 ± 0.03 | −0.874 ± 0.045 | 74.6% | 73.5 | 19.2% |
+| 0.099 | taught to play fast | 24.02 ± 0.03 | −0.429 ± 0.043 | 75.2% | 74.1 | 17.7% |
+| 0.22 | record player | 24.23 ± 0.03 | −0.206 ± 0.041 | 75.9% | 75.1 | 16.0% |
+| 0.42 | record player | 24.34 ± 0.03 | −0.101 ± 0.039 | 76.4% | 75.4 | 16.9% |
+| **1.03** | **record player, usual setting** | **24.44 ± 0.03** | | 76.6% | 75.3 | 18.5% |
+| 2.4 | record player | 24.39 ± 0.03 | −0.044 ± 0.032 | 76.5% | 75.3 | 17.5% |
+| 5.5 | record player | 24.50 ± 0.03 | +0.054 ± 0.035 | 76.8% | 75.5 | 18.9% |
+| 20 | record player | 24.54 ± 0.03 | +0.096 ± 0.035 | 76.7% | 75.5 | 17.3% |
+| 64 | record player | 24.51 ± 0.03 | +0.067 ± 0.035 | 76.7% | 75.5 | 17.3% |
+| **68** | **[record player, looks four ahead](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time)** | **24.61 ± 0.03** | **+0.174 ± 0.039** | **77.3%** | 76.0 | 16.9% |
+
+1,024 races on blocks 896–899, the same for every row.
+
+- **Times:** 16 races of block 60, one job at a time, all players in turns on my machine. The usual setting took 1.03 ms here, where 0.80 is quoted elsewhere, from another machine. The look had 6% more time than ordinary search; in the races, four at once, it had 6% less.
+- **Ordinary search is level from 5.5 ms on,** within the errors. The dip at 2.4 ms is 1.4 errors, so nothing.
+- **Why the look may do better:** ordinary search never goes past three pieces ahead, whatever its price. The look goes to four. That fits, but wasn't tested.
+- **Limits.** Ordinary search at 64 ms is one setting, picked by time alone; another might do better. The look's weights were fitted beforehand on other races. Reusing its blocks gives the two no edge over each other, but the look's own +0.174 is the same races counted again, not new evidence.
+
+[Every race](results/time-curve/races), [the table](results/time-curve/curve.csv), [each timing](results/time-curve/times.csv). [`tools/timecurve.sh`](tools/timecurve.sh), [`timecurve_times.py`](tools/timecurve_times.py), [`timecurve.py`](tools/timecurve.py), [`timecurve_plot.py`](tools/timecurve_plot.py).
 
 ### Can a network learn what the playouts know? A sixth of it, and slowly
 

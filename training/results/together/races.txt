@@ -1,0 +1,9 @@
+
+both against the record player, 12288 races
+  both    Tetrises luck out 24.439 ± 0.009, plain 24.504, rate 76.70%, NES 75.49% of max, topped 17.63%, average luck +78 ± 36
+  record  Tetrises luck out 24.405 ± 0.009, plain 24.380, rate 76.45%, NES 75.17% of max, topped 18.03%, average luck -30 ± 37
+  fair    +0.0335 ± 0.0104  (+3.2 errors)
+  plain   +0.1232 ± 0.0305  (+4.0 errors)
+  nes     +0.3247 ± 0.0855  (+3.8 errors)
+  topped  -0.4069 ± 0.4219  (-1.0 errors)
+  same race to the end: 3.3%

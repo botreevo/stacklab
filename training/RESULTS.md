@@ -6707,9 +6707,32 @@ Tetrises a race with the luck out, 340 pieces, 4,096 races a setting on blocks 1
 - **My guess was right at 40 µs untaught** (+0.10 to 0.20) and slightly high at 100 (+0.05 to 0.10).
 - **The two fits agree** within 0.03 at every price. The gentler rate, 3e-4, was level with 1e-3 in the picking races, +0.077 against +0.083 ± 0.010, and wasn't judged.
 - **The fits were moved to a new process at step 79,680 of 106,240,** from the state in the old one's memory, since they'd have hit a time limit. On a small fit the same move gave identical bytes.
-- **Not included:** the newer pruner and the extra replies on boards with holes, which made [the best player at 1.4 ms](#the-confirmation-on-24576-races). They haven't been tried at these speeds. These are development blocks, so this isn't a confirmation.
+- **Not included:** the newer pruner and the extra replies on boards with holes, which made [the best player at 1.4 ms](#the-confirmation-on-24576-races). [The pruner adds 0.022 more](#the-newer-pruner-at-fast-settings) at these speeds and the extra replies nothing. These are development blocks, so this isn't a confirmation.
 
 The taught networks: [seed 2](results/fast-teach/taught-2.bin), [seed 3](results/fast-teach/taught-3.bin), played with the pruner and table of [`recordplayer.env`](tools/recordplayer.env). [Every race](results/fast-teach/races.csv.gz), [every setting](results/fast-teach/judge.txt), [every time](results/fast-teach/times.txt), [the first table](results/fast-teach/judge-first-five-rounds.txt), [the picking races](results/fast-teach/pick.txt). Made by [`fast_teach.sh`](tools/fast_teach.sh), read by [`fast_teach.py`](tools/fast_teach.py).
+
+### The newer pruner at fast settings
+
+**[Turbo9's third pruner](models/pruner/tetris-only-1-by-losses-3-medium.net) adds 0.022 ± 0.008 Tetrises a race to the network [taught to play fast](#teaching-the-record-network-to-play-fast), the mean of 47, 82 and 150 µs a move.** That only just passes the [plan's](PLAN.md#do-the-pruner-and-the-holes-split-help-at-fast-settings-fixed-24-december-1940-utc-before-any-count-timing-or-race-of-it) test: at least 0.02 and 2.5 standard errors, and it has 2.9. **More replies on boards with holes don't help here,** though they did [at 1.4 ms](#the-confirmation-on-24576-races).
+
+Gain over the same network with the old pruner, about equal time, luck out, mean of both fits, 4,096 races each:
+
+| | 47 µs | 82 µs | 150 µs | All three |
+|---|---:|---:|---:|---:|
+| **Picking an arm, blocks 0–15** | | | | |
+| New pruner alone | −0.004 | +0.052 | +0.052 | **+0.033 ± 0.007** |
+| and as many replies on holes as the old one's 90% | −0.018 | +0.055 | +0.030 | +0.022 ± 0.008 |
+| and as many as its 95% | −0.028 | +0.041 | +0.011 | +0.008 ± 0.008 |
+| **The test, blocks 16–31** | | | | |
+| New pruner alone | +0.030 ± 0.012 | +0.006 ± 0.013 | +0.031 ± 0.013 | **+0.022 ± 0.008** |
+| Tetrises a race | 23.75 | 23.99 | 24.21 | |
+
+- **Quote the test's figure.** The picking races chose the arm, so theirs flatters it. The two sets disagree about which speeds gain, so only the mean says anything.
+- **Time could undo the pass.** The measured times are 0.991, 0.999 and 1.016 of the old player's, which the clock can't tell from 1. If the new player really took 2% longer at all three, about 0.01 of the gain would be time, and it would miss.
+- **Why holes don't pay here** isn't tested. Replies there are paid for with a higher price everywhere else, and at these speeds that may cost more. I haven't tried a table that knows about holes: this gives no reason to expect it to help.
+- **I expected** +0.02 to 0.04 at 82 and 150 µs and less at 47.
+
+Settings: [shares and prices](results/fast-pruner/settings.json), with one price for all boards to within 4%. Races: [picking](results/fast-pruner/pick-races.csv.gz), [test](results/fast-pruner/judge-races.csv.gz). Figures: [picking](results/fast-pruner/pick.txt), [test](results/fast-pruner/judge.txt). Made and read by [`fast_pruner.py`](tools/fast_pruner.py).
 
 ### What teaching adds at each size
 

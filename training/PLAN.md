@@ -3717,7 +3717,7 @@ One point a rate, beside the 40% one. **Networks that can play them,** by their 
 - **Lives** on seeds 57 and 58, replays 10, 20, 10, 10. At 60% both dials are played and both are shown, with neither called the best unless it's played again on fresh seeds, 59 and 60, and then that life is the one given. That rate also gets real lives, to 30 deaths or more.
 - **Stops** after those: one pass, no second try at a rate. If a rate's time can't be brought to 110 µs, or a pooled error is over 20%, it's said so and left.
 
-### 3. A point at 55% (fixed 24 December, 21:32 UTC, before any play for it; asked by the coordinator)
+### 3. A point at 55% (fixed 24 December, 21:30 UTC, before any play for it; asked by the coordinator)
 
 By Turbo8, from about 22:05 UTC. `steady40-61-long` [can't reach 60%](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40), so its curve gets a last point at 55%, made just as the one at 50%, with [`tools/ratecurve.sh`](tools/ratecurve.sh).
 

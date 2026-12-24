@@ -105,17 +105,51 @@ static Pair clockPick(Board b,int piece,int n,Board *out){
  *out=c[best];return (Pair){(c[best].score-b.score)*.001f,0};
 }
 #endif
+#ifndef PRUNED
+#define PRUNED 0
+#endif
+#if PRUNED
+// PRUNED=1, with SWIFT: a pruner (pruner.h) looks at each board the search looks ahead from, and only its favourite replies are
+// valued: to each piece the fewest that hold PRUNE_MASS of its odds. PRUNER_NET is the file. Without PRUNE_MASS all are, as before.
+#define landing prunerLanding
+#include "pruner.h"
+#undef landing
+static float pruneMass;static long replyBoards,replies; // boards looked ahead from, and replies valued
+static void pruneOpen(void){const char *x=getenv("PRUNE_MASS");if(x&&(pruneMass=atof(x))>0){int ok=prunerLoad(getenv("PRUNER_NET"));assert(ok);(void)ok;}}
+static int favourites(const Board *b,int piece,float *z,const Skyline *sky,Board *a){
+ int g[MAXC],r[MAXC],c[MAXC],o[MAXC];float y[MAXC];int n=placementsFrom(sky,piece,g,r,c);
+ for(int j=0;j<n;j++){if(placedTuck[j])prunerTucks(z);y[j]=z[placedTuck[j]*Half+slotAt[placedSlot[j]]+c[j]];}
+ n=prunerKeep(y,n,MAXC,pruneMass,o);for(int j=0;j<n;j++)afterSwift(b,g[o[j]],r[o[j]],c[o[j]],a+j);
+ return n;
+}
+#endif
 // A landing's worth judged DEPTH pieces ahead, points less price x risk: the average over the next piece of the best reply.
 static double aheadBoth(const Board *b,int depth){
  Base base;Cache scratch;Board reply;double sum=0;ready(b,&s.target,&slow,&base,&scratch);
 #if NES==1
  double odds[7];nesOdds(b->last,odds);
 #endif
+#if PRUNED
+ float z[SwiftScores];Skyline sky;replyBoards++;if(pruneMass>0){prunerDrops(b->cols,b->rows,130,z);skylineOf(b,&sky);}
+#endif
  for(int q=0;q<7;q++){
   double top;
+#if PRUNED
+  if(depth==1&&pruneMass>0){
+   Board c[MAXC];int n=favourites(b,q,z,&sky,c);top=n?-INFINITY:1000.*reborn[b->horizon]-price;replies+=n;
+   for(int i=0;i<n;i++){
+    Pair p={reborn[b->horizon],0};if(!c[i].finished)p.points=bothAt(&base,c+i,&s.target,&slow,&p.risk);
+    double w=c[i].score-b->score+1000.*p.points-price*exp(p.risk);if(w>top)top=w;
+   }
+  }else
+#endif
   if(depth==1){Pair x=pick(b,q,&s.target,&slow,&base,&reply);top=1000.*x.points-price*exp(x.risk);}
   else{
-   Board c[MAXC];double v[MAXC];int n=choices(b,q,c);top=-INFINITY;
+   Board c[MAXC];double v[MAXC];int n;top=-INFINITY;
+#if PRUNED
+   if(pruneMass>0){n=favourites(b,q,z,&sky,c);replies+=n;}else
+#endif
+   n=choices(b,q,c);
    for(int i=0;i<n;i++){Pair p={0,0};if(!c[i].finished)p.points=bothAt(&base,c+i,&s.target,&slow,&p.risk);v[i]=c[i].finished?-INFINITY:c[i].score-b->score+1000.*p.points-price*exp(p.risk);}
    for(int m=0;m<searchNext;m++){
     int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
@@ -134,6 +168,9 @@ static double aheadBoth(const Board *b,int depth){
 }
 static void deeper(void){
  char *x;if((x=getenv("SEARCH_DEPTH")))searchDepth=atoi(x);if((x=getenv("SEARCH_NEXT")))searchNext=atoi(x);if((x=getenv("SEARCH_DEEP_ABOVE")))deepAbove=atof(x);assert(searchDepth>0&&searchNext>0);
+#if PRUNED
+ pruneOpen();
+#endif
 }
 // SEARCH_DEPTH=d looks d pieces ahead, with SEARCH_NEXT (3) replies kept at each piece after the first, and with
 // SEARCH_DEEP_ABOVE=x only above that log risk, one ahead below it: all as in live.c. In play and doomboth.c, not races.

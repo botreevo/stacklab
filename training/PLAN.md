@@ -3288,3 +3288,24 @@ The record network learned from 781,118 positions with playouts. Its error on he
 - **More labels still help** if the error left is lower by more than two standard errors. The Tetrises by playouts are given beside it and don't decide that.
 - **It's worth a race** if they do help and the two seeds average at least 0.03 more Tetrises by the playouts, the mark set for the curve. 4,096 races measure to about 0.017, so an expected gain couldn't be seen in one. Otherwise no race, and the coordinator decides whether to go on doubling.
 - **Limits:** the held-out positions come from the same kind of player as the labels, and have been read many times by now, though no network has been picked by them here.
+
+## Can a pruner make the endless player's search cheap? (fixed 24 December, 11:11 UTC, before any labels or training)
+
+By Turbo9, asked by the coordinator. [Turbo5's curve](#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting) reaches 25 to 32 million Tetrises a life only at 278 to 816 µs a move. The aim is those settings for about 100 µs. It stops when Turbo11's 340 network arrives, and goes on after.
+
+**The room.** That search prunes nothing: it values every reply to all seven pieces, about 170 for each board it looks ahead from. From Turbo5's times, on one replay seed:
+
+| Setting | µs a move | of which looking ahead |
+|---|---:|---:|
+| Best 3 above -14.6, today's | 61 | 36% |
+| and two ahead above -12 | 104 | 62% |
+| and two ahead above -14 | 278 | 86% |
+| Best 3 on every board, two ahead above -12, 1.85 times the price | 816 | 95% |
+
+**The pruner:** the usual shape, in `both.c` with `PRUNED=1`, off unless `PRUNE_MASS` is set. Checked: 200,000 pieces play the same without it, and with one told to keep every reply.
+
+- **Taught** by [`endlessprune.c`](src/endlessprune.c) on boards the search asks about, 40% in ordinary play and 60% on the way to danger, from Turbo5's kind of spells (replay seed 60). A reply's loss is in points less the price of a life times the risk it adds, so added danger counts by itself. The [third round's recipe](#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained), from the 10,000-piece dial's pruner, 20,000 steps.
+- **Judged offline by what the search chooses,** on other boards (replay seed 61). The same search unpruned says how many points each choice loses. The measure is **the share of the search's gain that's kept**: 1 less the points lost with pruning over the points lost with no search at all. One and two ahead, in ordinary play and on the way to danger.
+- **It passes if** some share kept makes looking ahead at least six times as fast and keeps at least 95% of the gain in each of the four. Then lives are played by replay, by Turbo5 or me.
+- **Seen before this was fixed:** the 10,000-piece dial's pruner, untaught, on 3,000 one-ahead moves near ordinary play. Keeping 99% of its odds it's about seven times as fast and loses about a tenth of the gain.
+- **Weak point:** the points lost are dominated by a few dangerous boards, so the errors are wide. They're given, by parts of the run.

@@ -3871,7 +3871,7 @@ Turbo3's idea, given to me (Turbo8) by the coordinator. The record network plans
 
 ## The 10,000-piece dial grown from the endless player trained twice as long (fixed 24 December, 16:06 UTC, before its training; approved by the coordinator)
 
-The record's network was [grown](#the-high-dial-grown-again-from-a-better-parent) from `steady40-54`, 6.2 million Tetrises a life at 40%, in place of a parent with about 3 million. That gave +4.0 ± 1.2 Tetrises over two starts without search, and +3.1 ± 1.2 with it. `steady40-61-long`, the same shape, makes about 13 million. Does the step pay again? By [`tools/grown-dial.sh`](tools/grown-dial.sh), training seed 3.
+The record's network was [grown](#the-high-dial-grown-again-from-a-better-parent-fixed-24-december-0301-utc-before-any-training) from `steady40-54`, 6.2 million Tetrises a life at 40%, in place of a parent with about 3 million. That gave +4.0 ± 1.2 Tetrises over two starts without search, and +3.1 ± 1.2 with it. `steady40-61-long`, the same shape, makes about 13 million. Does the step pay again? By [`tools/grown-dial.sh`](tools/grown-dial.sh), training seed 3.
 
 - **Leg 1,** as before: 11,700 updates, `WAS=.99`, then its own rate table.
 - **Gate:** 1,024 races without search, blocks 20-23, luck out, paired with the first regrown dial's stored races at the same point (626.1, `grown` in [gate.csv](results/grown-dial/gate.csv)). **It goes on with a lead of at least 2 Tetrises and more than two standard errors.** Read once, no extra races. The larger of the errors by race and by block-and-part of 64 races is used.

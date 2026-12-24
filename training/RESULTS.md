@@ -692,6 +692,54 @@ It lies between dropout and the small network. Unlike dropout it never changes i
 
 Made by [`tools/opinion.py`](tools/opinion.py), [`tools/units.py`](tools/units.py), [`tools/units_same.py`](tools/units_same.py), [`tools/needless.py`](tools/needless.py) and [`tools/looks.py`](tools/looks.py). The random networks are seeds 1 to 5, at weights 17, 19, 12, 14 and 21 for 2 Tetrises.
 
+### A learned opinion
+
+[A fixed opinion](#a-fixed-opinion) that is learned instead of random: a network stopped very early in its training. The strong player is mixed with it, and its share of the say is the slider. Nothing about its mistakes is made up, and it always thinks the same of the same board. 400 games of 100 pieces a setting, the same deals as above, going for 5 or more Tetrises.
+
+This is the best one, a [238-weight network](models/early/README.md) after 50 updates, about a second of training:
+
+![Tetrises, topping out and covered holes by the early network say](results/weakened/learned/learned-strength.png)
+
+| Opinion | Tetrises | Topped out | Moves that cover a hole needlessly |
+|---|---:|---:|---:|
+| **238 weights, 50 updates** | 3.48 | 22% | 1.3% |
+| Goals network, 204 updates | 3.49 | 21% | 6.6% |
+| Random | 3.38 | 52% | 7.8% |
+| **238 weights, 50 updates** | 2.01 | 32% | 2.4% |
+| The same with four other seeds | 1.98 to 2.22 | 39 to 64% | 2.6 to 8.4% |
+| Goals network, 204 updates | 1.98 | 30% | 9.1% |
+| Goals network, 36 to 320 updates | 2.00 to 2.17 | 47 to 80% | 10.8 to 12.1% |
+| Points network, 50 or 200 updates | 1.89 to 2.08 | 46 to 63% | 10.1 to 12.4% |
+| Random, five networks | 1.94 to 2.10 | 71 to 78% | 10.4 to 12.0% |
+| **238 weights, 50 updates** | 1.07 | 22% | 2.7% |
+| Goals network, 204 updates | 1.01 | 38% | 12.2% |
+| Random | 0.94 | 91% | 15.8% |
+
+- **Strength falls evenly to nothing** with every opinion that can hardly play by itself, all five small seeds at 50 updates among them. After 100 or 200 updates some small networks are too good: by themselves they still make 1 to 3 Tetrises. [Every setting played](results/weakened/learned/all-opinions.csv).
+- **It plays like a beginner who clears lines too soon.** Of its mistakes at 2 Tetrises, 10% bury a hole, 27% fill the well, 9% clear one to three lines and 45% leave a rougher top. With the random opinion 32% bury a hole. [The kinds](results/weakened/learned/learned-mistakes.csv).
+- **It slides smoothly.** One step of 10 points up, it repeats 86 to 94% of its mistakes. [The table](results/weakened/learned/learned-same-mistakes.csv). Two halves of its games differ by 4.4 points of mistakes at most.
+- **Different seeds are different people, but less so.** Five of them at 2 Tetrises share [28 to 53% of their mistakes](results/weakened/learned/five-same-mistakes.csv), against 26 to 40% for random ones.
+- **The catch: the small network doesn't see the board, only 14 totals of it that we chose,** holes and heights among them. That's probably why it buries so few. The goals and points networks see the board itself, and bury as many as a random opinion, or nearly.
+- **The best was picked after looking,** as seed 2 of five. The other four are in the table.
+
+[The needless holes of every opinion](results/weakened/learned/learned-needless.csv), at about 3.5, 2 and 1 Tetrises. The goals networks at 36, 79 and 204 updates are [Turbo12's](models/opinions/).
+
+**Moves on the same eight boards,** random moments from the games of the nine weak players in turn. 1 of the first 9 was left out because all nine agreed with full strength.
+
+| 3.5 Tetrises | 2 Tetrises | 1 Tetris |
+|---|---|---|
+| ![Moves 1 to 4 at 3.5](results/weakened/learned/learned-moves-3.5-1.png) | ![Moves 1 to 4 at 2](results/weakened/learned/learned-moves-2-1.png) | ![Moves 1 to 4 at 1](results/weakened/learned/learned-moves-1-1.png) |
+| ![Moves 5 to 8 at 3.5](results/weakened/learned/learned-moves-3.5-2.png) | ![Moves 5 to 8 at 2](results/weakened/learned/learned-moves-2-2.png) | ![Moves 5 to 8 at 1](results/weakened/learned/learned-moves-1-2.png) |
+
+**One game each on the same pieces,** the first deal in which all three end within one Tetris of their own average.
+
+| 3.5 Tetrises | 2 Tetrises | 1 Tetris |
+|---|---|---|
+| ![First half at 3.5](results/weakened/learned/learned-game-3.5-1.png) | ![First half at 2](results/weakened/learned/learned-game-2-1.png) | ![First half at 1](results/weakened/learned/learned-game-1-1.png) |
+| ![Second half at 3.5](results/weakened/learned/learned-game-3.5-2.png) | ![Second half at 2](results/weakened/learned/learned-game-2-2.png) | ![Second half at 1](results/weakened/learned/learned-game-1-2.png) |
+
+Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and the tools of the sections above.
+
 ### The goals networks in 16 and 8 bits
 
 **With 8 bits for most weights and 16 for the rest, the [finished networks](#a-player-for-n-or-more-tetrises-finished) are under a third of their size, with no loss that shows.** A browser plays them as fast as before. All 8 bits is 14% smaller again and costs .6 points on average. Set out [before any of its games](PLAN.md#goals-networks-for-a-phone-plan-23-december-1810-utc-no-training-until-step-2s-design-is-settled), nothing trained.

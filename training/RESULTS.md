@@ -2694,6 +2694,72 @@ The third row crosses from one dial to the other, which was trained for other pr
 
 Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](results/dial/larger-high-lives-search-direct.csv), [times](results/dial/larger-high-lives-search-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
 
+#### 43 million Tetrises a life at a 40% rate, for about 100 µs a move
+
+**The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play.
+
+| Seed | Tetrises a life | Tetris rate | Deaths at the last stage |
+|---:|---:|---:|---:|
+| 53 | 37.9M (25.4–56.8M) | 39.84% | 42 |
+| 54 | 57.1M (35.9–91.0M) | 40.00% | 28 |
+| 55 | 49.9M (32.7–76.3M) | 39.94% | 32 |
+| 56 | 33.9M (22.6–50.9M) | 39.88% | 47 |
+| **All four** | **42.9M (34.7–52.9M)** | **39.9%** | **149** |
+
+- **The player:** `models/tetris-s24-36-24-96-steady40-61-long.bin` at 1.81 times its price of 3869700486.4553766. Best 3 landings, one ahead on every board and two ahead where the log risk is above -12. The pruner keeps 90% of its odds, and above -10 every reply is valued.
+- **Time:** 101.9 µs on one core with the rest idle, `SWIFT=2`, from 98.8 to 107.3 over five blocks. Without the pruner it's 475 ([data](results/tetris-steady40-61-long-times.csv)).
+- **What it gains:** 3.3 times (2.6–4.2) its own 13.0M at the usual player's search, and 1.64 times (1.20–2.26) `steady40-54` at this search without a pruner. Both are across different seeds.
+- **Two rules disagreed on whether the pruner carries over.** It was made for `steady40-54`. Mine, fixed first and for these lives, judged the 90% share in use, and it passed by 1.7 joint errors against a mark of two. Turbo9's asked at every share, and it failed at 95%, by 2.2. The present pruner was kept before anyone read a life. Any loss from it makes the figure too low.
+- **One seed is thin.** Seed 54 has 28 deaths at the last stage, under the 30 I'd set for trusting an estimate by itself. The four agree within their errors.
+- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6.
+
+[My two seeds](results/tetris-steady40-61-long-lives.csv), [Turbo9's two](results/endless-pruner/lives-longer-55-56.csv), [the price](results/tetris-steady40-61-long-price.csv). One training seed.
+
+##### How far search takes `steady40-54`
+
+**More search keeps paying, but slowly: without a pruner, each doubling of the time past 58 µs a move makes about 1.14 times the Tetrises a life.** That's just under the 1.15 I'd fixed as level, and the range is 1.03 to 1.26, so it's at the edge of the mark and not clearly either side. Looking two ahead on the riskiest boards is the cheapest gain by far.
+
+| Search (best 3 unless said) | µs a move | with the pruner | Tetrises a life, seeds 51 and 52 | Tetris rate |
+|---|---:|---:|---:|---:|
+| above -10 | 29 | | 6.7M (5.9–7.6M) | 39.9% |
+| above -14.6, the usual | 44 | 30 | 10.0M (8.8–11.4M) | 40.1% |
+| and two ahead above -10 | 49 | | 16.1M (13.1–19.7M) | 40.1% |
+| **and two ahead above -12** | **58** | **34** | **17.6M (14.7–21.1M)** | **40.2%** |
+| best 6 above -14.6 | 64 | | 12.4M (11.0–14.1M) | 40.2% |
+| above -15 | 71 | | 14.3M (12.6–16.1M) | 40.3% |
+| above -14.6, two ahead above -14 | 177 | 56 | 21.7M (17.6–26.7M) | 40.0% |
+| every board, two ahead above -12, 1.85 times the price | 466 | 100 | 26.1M (20.6–33.1M) | 39.9% |
+| every board, 1.85 times the price | 484 | | 19.6M (15.9–24.3M), seed 51 only | 40.0% |
+
+- **Lives are without the pruner.** With it, the same players get into danger 1.03 ± 0.03 times as often ([counts](results/tetris-steady40-climb.csv)), so lives should be the same to about a tenth. If they are, going from 34 to 100 µs makes 1.5 times the life, about 1.3 for each doubling.
+- **The top settings were high on the first seed:** 32.0M then 21.8M for the strongest, and 20.0M then 15.8M for two ahead above -12.
+- **Two more were played on seed 51 only,** as something as quick beat them: two ahead above -13 (19.7M) and above -15 with two ahead above -12 (18.5M).
+- **Times** are on one core with the rest idle, 500,000 pieces, `SWIFT=2` ([data](results/tetris-steady40-far-times.csv)). The times in the lives' own file were taken with every core busy and are not to be compared: one setting read 816 and then 563 µs.
+- **A mistake on the way:** the first two-ahead replays were too thin, with 2 to 7 deaths each. They're [published](results/tetris-steady40-far-thin.csv) and not used.
+
+[Every life](results/tetris-steady40-far.csv), by [`searchlives.py`](tools/searchlives.py). Fixed beforehand, with each change dated, in [PLAN.md](PLAN.md#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting).
+
+#### Training the 40% player on its own search: no better than the same training without
+
+**Letting the search choose the moves and teach the values in training makes 1.18 times the Tetrises a life of the start (1.02–1.36). The same training without it makes 1.22 times (1.08–1.38), for a sixth of the computing.** Sought over plain is 0.97 (0.85–1.10). So what gain there is comes from training longer, and none shows from the search. The mark was 1.3 times the start, so it stops here.
+
+Both went on from `steady40-54` for 4,000 updates with the rate falling, seed 101. Lives are replay estimates on seeds 55 to 58, all three played with best 3 one ahead, each set to a 40% rate and the start's share of moves searched. 95% intervals, of replay luck only.
+
+| | Tetrises a life | Times the start | Each seed | Tetris rate | Moves searched | Training, core-hours |
+|---|---:|---:|---:|---:|---:|---:|
+| Start | 11.4M (10.4–12.5M) | 1 | 10.9, 10.9, 12.8, 10.9 | 40.2% | 3.7% | |
+| Sought: search in training | 13.4M (12.1–14.9M) | 1.18 (1.02–1.36) | 14.2, 12.7, 14.5, 12.6 | 40.1% | 3.6% | 5.0 |
+| Plain: the same without | 13.8M (12.8–15.0M) | 1.22 (1.08–1.38) | 12.8, 15.2, 15.8, 12.3 | 40.4% | 3.8% | 0.8 |
+
+- **For this pair of networks,** search in training adding more than about a tenth to the life is ruled out. And plain had a sixth of the computing, so at equal computing sought would look worse if anything.
+- **It did learn something else.** At the start's own price the sought network makes a 44.9% Tetris rate and searches half as many boards: it takes itself to be safer, as a player that searches is. It needed 3.1 times the price to come back to 40%, and then lives no longer than plain. Plain needed no change.
+- **One training seed each,** so luck in training isn't in the intervals. Another seed could put either one ahead, and could move sought across the 1.3 mark. Neither gain over the start is confirmed on a second seed.
+- **Only one ahead was tried,** in training and in play. Two ahead in training might do more, but nothing here points to it.
+- **More training paying isn't new:** [`steady40-61-long`](#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) gained the same way and makes 13.0M at this search, on other seeds.
+- **No life was estimated without search.** The rates there are 39.8% for the start, 40.0% sought and 40.4% plain.
+
+[Settings tried](results/sought/settings.csv), lives of the [start](results/sought/lives-start.csv), [sought](results/sought/lives-sought.csv) and [plain](results/sought/lives-plain.csv) (their times are from a busy machine), logs of [sought](results/sought/log-sought.csv) and [plain](results/sought/log-plain.csv). Networks `results/sought/sought.bin` at a price of 8844967307.54067, searching above -15.645, and `results/sought/plain.bin` at the start's price, above -14.6. Tools: [`sought.sh`](tools/sought.sh), [`sought_ratios.py`](tools/sought_ratios.py). Rules in [PLAN.md](PLAN.md).
+
 #### More boards searched for the one-stage 40% player
 
 **Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Those are replay estimates.
@@ -4457,6 +4523,24 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 | Lead, paired | +6.8 ± 3.5 | **+6.3 ± 1.2** | +0.66 ± 0.37 | | | | |
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
+
+## Our best at 0.65 ms: 5.4 Tetrises ahead of the best before, at the same time
+
+**At about 0.65 ms a move, the regrown dial with its new pruner beats the [record player before 24 December](#the-larger-dial-with-search-confirmed-at-10000-pieces) by 5.4 ± 1.3 Tetrises over 10,000 pieces with luck out.** It isn't the record: the [player that takes 1.02 ms](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) was 2.4 ± 1.1 ahead of it on blocks 26–27. A [plan fixed beforehand](PLAN.md#our-best-at-065-ms-against-the-best-before-today-at-the-same-time-fixed-24-december-1250-utc-before-any-race), 512 races each with search on blocks 604–605, which nothing had used, played once:
+
+| Best 3 two ahead, about 300 boards valued a move | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris | ms a move † |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Regrown dial, new pruner kept to 72.34% | **690.8 ± 3.0** | **687.8 ± 0.8** | 73.70 ± 0.32 | 70.3% | 31 | 0 | 0.70 |
+| Record player before 24 December | 684.0 ± 2.8 | 682.4 ± 1.1 | 73.14 ± 0.30 | 69.6% | 37 | 0 | 0.70 |
+| Lead, paired | +6.8 ± 4.0 | **+5.4 ± 1.3** | +0.56 ± 0.43 | | | | |
+
+† The mean of four turns each, side by side, straight after the races: 0.699 and 0.695. The machine was slower than in the morning, when both took 0.65.
+
+- **It passes its rule,** a lead of at least 3 and more than three standard errors: it's 4.2 of them. Both blocks agree, +5.5 ± 2.2 and +5.3 ± 1.3. As played the lead is 1.7 standard errors, not clear by itself.
+- **Smaller than the 8.5 ± 1.2 on blocks 24–25,** as expected where the network was partly picked.
+- **The pruner probably made the difference:** with its old one the regrown dial [wasn't shown to be better at this time](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), +1.5 ± 1.3.
+
+[Every race](results/at-0.65-ms-10000.csv).
 
 ## A new pruner for the regrown dial helps at 0.65 ms, not at 1.02
 

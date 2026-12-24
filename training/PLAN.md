@@ -3971,3 +3971,18 @@ The record's network was [grown](#the-high-dial-grown-again-from-a-better-parent
   - **Tested on eight starts** from three dials without the ramp: two broke, both of this new dial. With it, both of those were healthy, and so was the one sound start tried ([the runs](results/grown-dial/restart-jolt.csv)).
   - **A leg 2 counts as sound** if over updates 101 to 1,000 its mean height is within 0.5 of the end of its own leg 1 and its clean deaths stay in single figures. One that fails is stopped, and nothing else is tried before both sessions know.
 - **Expected:** 2 to 4 Tetrises. **Times (UTC):** gate about 17:00, leg 2 to about 19:20, pruner to 20:40, races to 21:40.
+
+**The gate fails, read once 24 December, 17:27 UTC, so both seeds stop.** 1,024 races of 10,000 pieces without search, blocks 20-23, paired with the first regrown dial at the same point of its training:
+
+| | Tetrises, luck out | Lead | As played | Ended early |
+|---|---:|---:|---:|---:|
+| First regrown dial, parent 6.2 million a life | 626.1 | | 626.0 | 144 |
+| Seed 3, parent 13 million | 627.5 | +1.4 ± 1.4 | 629.5 | 143 |
+| Seed 4, the same | 626.5 | +0.4 ± 1.5 | 630.0 | 130 |
+| **The two together** | | **+0.9 ± 1.4** | +3.8 ± 4.0 | |
+
+- **The bar was 2, and more than two standard errors.** A lead of up to about 3.6 isn't ruled out, so this says "not shown", not "no gain".
+- **A parent that lives twice as long no longer gives a clearly better dial.** The step before, from 3 to 6.2 million, gave 4.0 ± 1.2. The parent's extra skill is in living long at a 40% Tetris rate; a 10,000-piece race is played near 65 to 70%.
+- **Not raced with search,** and leg 2 was never finished by either seed, so nothing here says what longer training would do.
+- **Useful for others:** a run started from a finished network can break in its first updates. Turbo12 found it and cured it with `RAMP=200`.
+- [Seed 3's races](results/grown-dial/gate-long-3.csv), [seed 4's](results/grown-dial/gate-long-4.csv), read by [`growngate.py`](tools/growngate.py). Networks: `tetris-s24-36-24-96-high-dial-long-{3,4}-leg-1.bin`.

@@ -1663,6 +1663,15 @@ The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tet
 - **Stops:** still on the floor and under 60%.
 - **Anything else:** it trains on to 20,000 and must hold by then, or it stops.
 
+**It doesn't hold, so it stops (01:17 UTC, 24 December).** The player never got good enough to reach 65%. The price sat on its floor of 10 from 3,500 updates to the end, so it never had anything to hold ([log](results/one-stage-65-log-71.csv)). Rates without search:
+
+| Updates | Clean play, last 2,000 updates | Price |
+|---:|---:|---:|
+| 12,500 | 61.3% | 10 |
+| 20,000 | 62.3% | 10 |
+
+From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8% at about that price ([table](results/dial/rate-table-larger-high-1.csv)). Two things this doesn't settle: the learning rate hadn't begun to fall, which usually adds some, and seed 71 was the weakest kind of start that counts, with its well split between columns 1 and 10 to the end. Seed 74 made 63.0% at 4,000 updates, more than 71 did at 12,500.
+
 **First read at 42,900 updates, without search:** 10,000-piece races, block 0, all 256, the price of a life following the pieces left by its own rate table, against the finished larger dial on the same pieces, luck out by high dial 1. **It goes on if it isn't behind by more than 2 standard errors.** Topping out is reported beside it.
 
 **If it goes on:**

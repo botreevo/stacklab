@@ -2304,6 +2304,8 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 - **If it's level or better,** a second start is next, with the coordinator's yes. If it's worse, it's written up and closed.
 - One start can't show that the recipe is reliable, and the dial's figure with search is one seed too.
 
+**Worse, so it's closed (04:09 UTC, 24 December).** With search it makes 54,800 Tetrises a life at 60.2%, 0.45 times the dial's at the same rate ([results](RESULTS.md#one-stage-from-random-weights-at-a-60-tetris-rate-it-holds-the-rate-and-lives-half-as-long-as-the-dial)).
+
 ## What does the app lose by counting pieces in a game that counts lines? (fixed 24 December, 00:39 UTC, before any training or scored race)
 
 **Done, 03:12 UTC on 24 December: it passes,** +298 ± 33 points a game, of which 184 ± 32 is the lines and the rest is longer training ([results](RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game)).

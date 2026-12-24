@@ -3030,6 +3030,15 @@ The new pruner's gain is real but small, and won't pass a race alone. The coordi
 
 *As before* itself is 2% better than the new pruner it started from. So only *sharper* goes into the final recipe. My guess was wrong: *kept, not best* moves the loss from boards with holes to the others, and gains nothing in all. New boards came to 3 million, not 6, as labelling shared the cores, so that test is a weaker one. Still, nothing suggests the pruner knows its boards by heart. **The final recipe, weight 3 and temperature 10, is training,** and at 2 to 6% a step like this, I now expect it to miss the 10%.
 
+**It passes** (10:27 UTC, 703,000 new boards, one seed). My expectation was wrong again. Value lost at equal replies, block errors 2% or less:
+
+| Final recipe against | No holes | One | Two or more | All |
+|---|---:|---:|---:|---:|
+| The new pruner | -8% | -13% | -14% | **-14%** |
+| The old one, the record player's | -27% | -46% | -54% | -53% |
+
+So the combined candidate's pruner is made by it: from this network, weight 3, temperature 10, 40,000 steps on boards labelled by the refitted network. The short runs undersold it: 10,000 steps gave 6% and 40,000 gave 14%. How much of that is the sharper target and how much only longer training isn't known, as the old recipe didn't get 40,000 more steps. Not played out or raced. Network: [`tetris-only-1-by-losses-3-medium.net`](models/pruner/tetris-only-1-by-losses-3-medium.net), [tables](results/pruner-losses/third-round/).
+
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)
 

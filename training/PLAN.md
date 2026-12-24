@@ -1830,6 +1830,25 @@ From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling 
 - **Reported together:** Tetrises a life, Tetris rate, percent of max on 1M pieces, core-hours, and the time a move for both searches.
 - **Time:** 70,000 updates about 07:00 UTC, its check about 07:45, training ends about 09:40, scores about 13:00.
 
+## Does a larger network live longer? 318,862 weights in one stage (fixed 24 December, 05:22 UTC, before any of these starts)
+
+In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the weights, 37,238 to 115,670, made 4.6 times the Tetrises a life at equal time. Does another step pay as well? Andrew wants to know, and the coordinator asked for about three times the weights.
+
+- **Shape:** 40 filters / 60 row / 40 column / 160 hidden, 318,862 weights, 2.8 times the benchmark's. Every part of its 24/36/24/96 grows by the same five thirds, so that only size changes. 160 also suits the 16-bit build, which needs thirty-twos.
+- **Recipe:** `H=40 R=60 C=40 D=160 SWIFT=1 ALL=19500 tools/endless40.sh`, the benchmark's own length and settings.
+- **Starts:** seeds 101 to 104, 4,000 updates each, one core each. The lowest that counts goes on, by the benchmark's rule: at least 20% of cleared lines as Tetrises, and at least half of those in columns 1 and 10 together. Not the strongest, because the benchmark's wasn't picked that way either. If none counts, seeds 105 to 108 with `EDGE=1`; then the largest share in columns 1 and 10.
+- **Judged with** best 3, one ahead. Each network plays at the price that gives 40% without search, from its own table on seed 71.
+- **The stop, at 7,000 updates (36% of the way):** its life there, with the usual search above -10 on replay seed 47, 2M pieces, against the benchmark's recipe at 7,000 updates: seeds 54 and 61, judged the same way. None has started lowering its learning rate by then. **It stops if it makes fewer Tetrises a life than the two together** (their geometric mean). Those starts differ a lot this early, so both are reported.
+- **The end, at 19,500,** against `models/tetris-s24-36-24-96-steady40-61-short.bin`, replay seeds 47 and 48, 2M pieces each:
+  - **Same search:** above -10 for both. The benchmark's is measured, 4.07M (3.39–4.88M).
+  - **Equal time:** the benchmark searches at a lower risk until its time a move is within 5% of the larger one's at -10. That's timed side by side on an idle machine, both with `SWIFT=2`, before any life at that setting is estimated. Then lives for it with the same tool, seeds and build.
+  - **It passes if it lives longer at equal time by more than two standard errors** of the log ratio. If it only wins with the same search, it's worth it when time is free.
+- **What two errors leaves out:** they're replay error. One finished network a side says little about training luck, so a small win would need a second start.
+- **It may be judged early.** A larger network may need more updates. If it's still gaining fast at the end that will be said, and a longer run is a new question.
+- **Timed first,** with seeds 1 to 5, not used: an update takes 1.5 s on one core with four side by side, and 0.4 s on four. So about 7 core-hours for four starts and 7 for the rest: 14, or 21 if a second four is needed, and 5 or so to judge.
+- **Turbo15's three networks come first when they land.** Training pauses while they're timed and raced.
+
+
 ## Is it the columns or the size? The same weights with columns (fixed 24 December, 03:46 UTC, before any of these starts)
 
 **Result (05:10 UTC): both, and size more.** 893,000 Tetrises a life (768,000–1,038,000) at equal time: 2.1 times rows only, and the benchmark makes 4.6 times as many again. [Full result](RESULTS.md#columns-or-size-both-and-size-more).

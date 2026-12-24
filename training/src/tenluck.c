@@ -1,5 +1,5 @@
 /* Perfect tens against luck: ten Tetrises in 100 pieces, which leaves the board empty, for several players and two kinds of dealer.
-     tenluck PLAYER DEALER PULL FIRST GAMES     env: UNDER=x: before the last three pieces no piece counts for less than x times the best one's chance, so that small powers stay close to even odds. NEARLY=n: the dealer knows the ending exactly only from n pieces to come (10), TEN_TABLE, TENNET=the perfect-ten network, NES=nes-value.weights, GOALS=a goals network and EARLY=its early copy for a mix
+     tenluck PLAYER DEALER PULL FIRST GAMES     env: UNDER=x: before the last three pieces no piece counts for less than x times the best one's chance, so that small powers stay close to even odds. LATENET=file, H1, H2: player and dealer go by the small network of late.h with 4 to 9 to come and one Tetris to make, as ten-luck.js does. NEARLY=n: the dealer knows the ending exactly only from n pieces to come (10), TEN_TABLE, TENNET=the perfect-ten network, NES=nes-value.weights, GOALS=a goals network and EARLY=its early copy for a mix
    PLAYER  ten       the perfect-ten player, SEARCH=n: its best n landings within .5 in the log of the chance are looked at one piece further
            NOISE=x: the ten player wobbles, picking by the log of the chance plus x times Gumbel noise
            score     plays for points with nes-value told the pieces left, as the app's player does. RULE=1 or 2: it clears no one to three lines and doesn't top out if it can help it
@@ -17,12 +17,13 @@
 #include "goals.c"
 #undef main
 #include "nesvalue.h"
+#include "late.h"
 _Static_assert(CACHES>2&&KNOWNI,"three networks: the player's, the perfect-ten one and the early copy");
 static Net early;static Head earlyHead;static Table earlyTable;static float mix;static int rule,playOn;static int warnings;static double noise,warned; // WARN=x: a mix never makes a landing that leaves less than x times the best one's chance of ten
 static Pieces wobble;
 static float curve(float x){return 500*(x+sqrtf(x*x+.01f));}
 static int need(const Board*b,int n){int c=4*n;for(int i=0;i<20;i++)c+=__builtin_popcount(b->rows[i]);return c%40?-1:c/40;}
-static float left10(const Board*b,int n){int m=need(b,n);if(b->finished||m<0||b->tetrises+m!=K)return 0;return n?tenSays(b,n):!m;} // the perfect-ten player's chance after a landing with n to come
+static float left10(const Board*b,int n){int m=need(b,n);if(b->finished||m<0||b->tetrises+m!=K)return 0;if(lateNet&&m==1&&n>3&&n<10)return maxHeight(b)>4?0:lateSays(b,n);return n?tenSays(b,n):!m;} // the perfect-ten player's chance after a landing with n to come
 static int ending=1; // 1 the kinder one, 2 dealt like every other piece, 3 the last three at even odds, 4 a finish is sure only in the last two, 5 as 1 without luck in the last three
 static double lost0=3e-6; // LOST=x: under this chance a game counts as lost
 static double under; // before the last three pieces no piece counts for less than this share of the best one's chance
@@ -51,7 +52,7 @@ static int landMix(const Board*b,const Board*a,int m,int n){ // by the log odds 
 static int landScore(const Board*b,const Board*a,int m,int n){int best=0;float top=-INFINITY;for(int j=0;j<m;j++){int bad=rule&&(a[j].finished||(a[j].linesCleared-b->linesCleared)%4);float v=(bad?-1e9:0)+a[j].score-b->score+(a[j].finished||!n?0:curve(nes(a+j,n)));if(v>top)top=v,best=j;}return best;}
 int main(int argc,char**argv){
  assert(argc==6);int ten=!strcmp(argv[1],"ten"),forScore=!strcmp(argv[1],"score"),look=getenv("SEARCH")?atoi(getenv("SEARCH")):0,byChance=!strcmp(argv[2],"chance");assert(byChance||!strcmp(argv[2],"worth"));double pull=atof(argv[3]);int first=atoi(argv[4]),games=atoi(argv[5]);
- initTables();initBasis();tableSetup();nesOpen(getenv("NES")); if(getenv("ENDING"))ending=atoi(getenv("ENDING"));playOn=getenv("PLAYON")!=0;if(getenv("WARN"))warned=atof(getenv("WARN"));if(getenv("NOISE"))noise=atof(getenv("NOISE"));if(getenv("LOST"))lost0=atof(getenv("LOST"));if(getenv("UNDER"))under=atof(getenv("UNDER"));if(getenv("NEARLY"))nearly=atoi(getenv("NEARLY"));tenTeacher(getenv("TENNET"));
+ initTables();initBasis();tableSetup();nesOpen(getenv("NES")); if(getenv("ENDING"))ending=atoi(getenv("ENDING"));playOn=getenv("PLAYON")!=0;if(getenv("WARN"))warned=atof(getenv("WARN"));if(getenv("NOISE"))noise=atof(getenv("NOISE"));if(getenv("LOST"))lost0=atof(getenv("LOST"));if(getenv("UNDER"))under=atof(getenv("UNDER"));if(getenv("NEARLY"))nearly=atoi(getenv("NEARLY"));if(getenv("LATENET"))lateLoad(getenv("LATENET"));tenTeacher(getenv("TENNET"));
  rule=getenv("RULE")?atoi(getenv("RULE")):0;if(!ten&&!forScore){mix=atof(argv[1]);model(getenv("GOALS"));build(&s.target,&slow);FILE*x=fopen(getenv("EARLY"),"rb");assert(x&&fread(&early,sizeof early,1,x)==1&&fread(&earlyHead,sizeof earlyHead,1,x)==1&&fgetc(x)==EOF);fclose(x);cacheAt=2;build(&early,&earlyTable);tabulate(&early,&earlyTable);cacheAt=0;}
  if(getenv("OWN")){assert(ten);FILE*x=fopen(getenv("OWN"),"rb");assert(x&&fread(&early,sizeof early,1,x)==1&&fgetc(x)==EOF);fclose(x);cacheAt=2;build(&early,&earlyTable);tabulate(&early,&earlyTable);cacheAt=0;ownNet=1;}
  for(int g=first;g<first+games;g++){

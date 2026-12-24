@@ -1728,6 +1728,7 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Weak points:** the positions come from Tetris-only 1's races, with rivals it thought close, which may flatter its descendants, and them only. Two pieces ahead hides some of what separates networks. Error left doesn't rank networks finely.
 - **Expected:** B lower by about 100, A by about 30, so not enough in A.
 - **Cost:** about 10 core-minutes.
+- **Done, 24 December, 05:24 UTC: neither passes, so no plan from this.** A: error left −25 ± 26, worth +0.035 ± 0.030. B: −42 ± 22 and +0.136 ± 0.027 ([results](RESULTS.md#do-bigger-networks-from-self-play-hold-more-of-what-playouts-know-not-shown-at-the-records-size)).
 
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 

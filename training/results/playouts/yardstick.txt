@@ -1,0 +1,77 @@
+All 15,367 positions
+15367 positions, 1325 races. Spread between networks of a kind: error left 28, worth 0.032
+kind                   networks   error left       worth over the record network   choices that differ from it
+record-twin               1        714 +/-  31   +0.008 +/- 0.033   2.5%   each: 714; +0.008
+record                    1        715 +/-  31   +0.000 +/- 0.000   0.0%   each: 715; +0.000
+fitted                    1        811 +/-  32   -0.055 +/- 0.034   6.4%   each: 811; -0.055
+taught                    2        946 +/-  33   -0.130 +/- 0.027   10.7%   each: 943, 949; -0.111, -0.149
+five-tetris               2       1086 +/-  35   -0.228 +/- 0.028   14.5%   each: 1078, 1094; -0.221, -0.235
+normal-51800              4       1111 +/-  35   -0.263 +/- 0.023   14.6%   each: 1084, 1149, 1104, 1105; -0.246, -0.265, -0.255, -0.286
+rows-105600               4       1160 +/-  35   -0.312 +/- 0.024   15.9%   each: 1204, 1109, 1185, 1141; -0.353, -0.271, -0.319, -0.306
+normal-27800              4       1167 +/-  36   -0.330 +/- 0.024   15.9%   each: 1151, 1184, 1175, 1157; -0.314, -0.353, -0.325, -0.327
+rowsbig-27800             3       1185 +/-  35   -0.287 +/- 0.026   15.6%   each: 1174, 1189, 1192; -0.281, -0.269, -0.312
+rows-79200                4       1195 +/-  35   -0.329 +/- 0.024   16.3%   each: 1211, 1139, 1239, 1191; -0.368, -0.294, -0.341, -0.314
+rows-52800                4       1195 +/-  35   -0.358 +/- 0.025   16.9%   each: 1223, 1170, 1205, 1183; -0.392, -0.309, -0.375, -0.356
+rows-27800                4       1227 +/-  35   -0.423 +/- 0.026   18.6%   each: 1246, 1198, 1249, 1216; -0.493, -0.361, -0.423, -0.416
+A. 5.5 times the weights                                   five-tetris less normal-51800: error left -25 +/- 26 (-1.0 errors), worth +0.035 +/- 0.030
+B. 2.8 times the weights, same recipe and updates          rowsbig-27800 less rows-27800: error left -42 +/- 22 (-1.9 errors), worth +0.136 +/- 0.027
+Shown, deciding nothing:
+5.5 times, against less training                           five-tetris less normal-27800: error left -81 +/- 26 (-3.1 errors), worth +0.102 +/- 0.031
+2.8 times, about equal core-hours                          rowsbig-27800 less rows-79200: error left -10 +/- 22 (-0.5 errors), worth +0.042 +/- 0.027
+3.8 times the training                                     rows-105600 less rows-27800: error left -68 +/- 21 (-3.3 errors), worth +0.111 +/- 0.024
+more training, normal size                                 normal-51800 less normal-27800: error left -56 +/- 20 (-2.8 errors), worth +0.067 +/- 0.024
+the record's playouts step                                 record less fitted: error left -97 +/- 41 (-2.4 errors), worth +0.055 +/- 0.047
+the step before, the search's opinion                      fitted less taught: error left -135 +/- 36 (-3.7 errors), worth +0.075 +/- 0.041
+taught by 5 times networks, then as much self-play         taught less normal-51800: error left -164 +/- 26 (-6.2 errors), worth +0.133 +/- 0.031
+
+2,000 of them, playouts by the usual player
+2000 positions, 1044 races. Spread between networks of a kind: error left 48, worth 0.047
+kind                   networks   error left       worth over the record network   choices that differ from it
+record                    1        795 +/-  82   +0.000 +/- 0.000   0.0%   each: 795; +0.000
+record-twin               1        798 +/-  82   -0.011 +/- 0.052   2.4%   each: 798; -0.011
+fitted                    1        859 +/-  82   -0.031 +/- 0.054   5.4%   each: 859; -0.031
+taught                    2       1004 +/-  91   -0.102 +/- 0.049   9.2%   each: 1031, 978; -0.089, -0.114
+five-tetris               2       1079 +/-  98   -0.213 +/- 0.057   12.7%   each: 1053, 1105; -0.207, -0.218
+normal-51800              4       1121 +/-  99   -0.267 +/- 0.053   13.0%   each: 1101, 1144, 1122, 1119; -0.231, -0.279, -0.267, -0.290
+rows-105600               4       1166 +/- 102   -0.305 +/- 0.055   13.9%   each: 1227, 1079, 1186, 1171; -0.331, -0.217, -0.354, -0.319
+rowsbig-27800             3       1171 +/- 103   -0.298 +/- 0.057   13.3%   each: 1147, 1142, 1223; -0.279, -0.271, -0.344
+rows-79200                4       1191 +/- 106   -0.318 +/- 0.054   14.0%   each: 1241, 1095, 1219, 1209; -0.356, -0.253, -0.327, -0.334
+normal-27800              4       1196 +/- 105   -0.337 +/- 0.055   14.1%   each: 1163, 1220, 1190, 1210; -0.308, -0.379, -0.347, -0.315
+rows-52800                4       1208 +/- 104   -0.375 +/- 0.058   14.9%   each: 1245, 1117, 1244, 1227; -0.417, -0.306, -0.413, -0.364
+rows-27800                4       1251 +/- 107   -0.430 +/- 0.060   16.3%   each: 1295, 1205, 1228, 1278; -0.500, -0.360, -0.382, -0.479
+A. 5.5 times the weights                                   five-tetris less normal-51800: error left -43 +/- 56 (-0.8 errors), worth +0.054 +/- 0.054
+B. 2.8 times the weights, same recipe and updates          rowsbig-27800 less rows-27800: error left -80 +/- 40 (-2.0 errors), worth +0.132 +/- 0.046
+Shown, deciding nothing:
+5.5 times, against less training                           five-tetris less normal-27800: error left -117 +/- 55 (-2.1 errors), worth +0.124 +/- 0.057
+2.8 times, about equal core-hours                          rowsbig-27800 less rows-79200: error left -20 +/- 40 (-0.5 errors), worth +0.020 +/- 0.043
+3.8 times the training                                     rows-105600 less rows-27800: error left -86 +/- 40 (-2.1 errors), worth +0.125 +/- 0.042
+more training, normal size                                 normal-51800 less normal-27800: error left -74 +/- 38 (-2.0 errors), worth +0.070 +/- 0.039
+the record's playouts step                                 record less fitted: error left -64 +/- 73 (-0.9 errors), worth +0.031 +/- 0.072
+the step before, the search's opinion                      fitted less taught: error left -146 +/- 67 (-2.2 errors), worth +0.070 +/- 0.064
+taught by 5 times networks, then as much self-play         taught less normal-51800: error left -117 +/- 56 (-2.1 errors), worth +0.165 +/- 0.057
+
+The same 2,000, playouts by an unrelated player (onephase-tetris-642556484)
+2000 positions, 1044 races. Spread between networks of a kind: error left 37, worth 0.046
+kind                   networks   error left       worth over the record network   choices that differ from it
+record                    1        895 +/- 101   +0.000 +/- 0.000   0.0%   each: 895; +0.000
+record-twin               1        906 +/- 106   -0.008 +/- 0.050   2.4%   each: 906; -0.008
+fitted                    1        948 +/- 100   -0.002 +/- 0.053   5.4%   each: 948; -0.002
+taught                    2       1115 +/- 113   -0.096 +/- 0.051   9.2%   each: 1132, 1098; -0.083, -0.109
+five-tetris               2       1166 +/- 103   -0.227 +/- 0.060   12.7%   each: 1147, 1185; -0.211, -0.242
+normal-51800              4       1192 +/- 110   -0.222 +/- 0.054   13.0%   each: 1175, 1217, 1179, 1196; -0.198, -0.232, -0.198, -0.261
+rowsbig-27800             3       1242 +/- 118   -0.273 +/- 0.058   13.3%   each: 1238, 1207, 1280; -0.291, -0.241, -0.287
+rows-105600               4       1257 +/- 115   -0.273 +/- 0.057   13.9%   each: 1299, 1184, 1287, 1258; -0.287, -0.207, -0.325, -0.274
+normal-27800              4       1268 +/- 117   -0.292 +/- 0.056   14.1%   each: 1248, 1288, 1269, 1269; -0.275, -0.364, -0.263, -0.265
+rows-79200                4       1292 +/- 126   -0.314 +/- 0.058   14.0%   each: 1312, 1221, 1330, 1304; -0.314, -0.268, -0.347, -0.326
+rows-52800                4       1306 +/- 122   -0.329 +/- 0.059   14.9%   each: 1317, 1249, 1351, 1308; -0.333, -0.298, -0.382, -0.305
+rows-27800                4       1345 +/- 125   -0.388 +/- 0.062   16.3%   each: 1379, 1313, 1317, 1372; -0.450, -0.336, -0.303, -0.462
+A. 5.5 times the weights                                   five-tetris less normal-51800: error left -26 +/- 50 (-0.5 errors), worth -0.004 +/- 0.054
+B. 2.8 times the weights, same recipe and updates          rowsbig-27800 less rows-27800: error left -103 +/- 35 (-3.0 errors), worth +0.115 +/- 0.049
+Shown, deciding nothing:
+5.5 times, against less training                           five-tetris less normal-27800: error left -103 +/- 55 (-1.9 errors), worth +0.065 +/- 0.058
+2.8 times, about equal core-hours                          rowsbig-27800 less rows-79200: error left -50 +/- 34 (-1.5 errors), worth +0.041 +/- 0.047
+3.8 times the training                                     rows-105600 less rows-27800: error left -88 +/- 36 (-2.5 errors), worth +0.115 +/- 0.043
+more training, normal size                                 normal-51800 less normal-27800: error left -76 +/- 31 (-2.5 errors), worth +0.069 +/- 0.039
+the record's playouts step                                 record less fitted: error left -53 +/- 60 (-0.9 errors), worth +0.002 +/- 0.070
+the step before, the search's opinion                      fitted less taught: error left -167 +/- 64 (-2.6 errors), worth +0.094 +/- 0.066
+taught by 5 times networks, then as much self-play         taught less normal-51800: error left -77 +/- 49 (-1.6 errors), worth +0.127 +/- 0.056

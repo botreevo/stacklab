@@ -3494,6 +3494,39 @@ The mean of the last two decides: 0.38 ± 0.10 where the search moves little, ag
 
 [Every landing in all six sets](results/playouts/alike.csv.gz) · [everything printed](results/playouts/alike.txt) · made by [`alike.sh`](tools/alike.sh), read by [`alike.py`](tools/alike.py)
 
+### Do bigger networks from self-play hold more of what playouts know? Not shown at the record's size
+
+**Networks of 5.5 times the weights leave 25 ± 26 less error than normal ones, too little to tell from nothing and about half of what the [rule](PLAN.md#do-bigger-networks-from-self-play-hold-more-of-what-playouts-know-fixed-24-december-0522-utc-before-any-networks-figures) asked for. So no plan for training a bigger network follows from this.** From 32,809 to 92,497 weights the choices are clearly better, but the error isn't clearly lower, so that misses the rule too. No training, no races, about 5 core-minutes.
+
+Every network searched the same 15,367 held-out positions two pieces ahead, whatever time that takes. *Error left* is the variance of what its search misses of the playouts' gaps, points squared; ± 31 to 36 on each, mostly shared. *Worth* is what its choices make by the playouts, less the best player's, Tetrises a race. All trained for Tetrises only in the end, right wells:
+
+| Network | Weights | Networks | Error left | Worth |
+|---|---:|---:|---:|---:|
+| the best player and its twin | 51,898 | 2 | 715 | 0 |
+| the one it started from | 51,898 | 1 | 811 | −0.055 ± 0.034 |
+| Tetris-only 1 and 2, before that | 51,898 | 2 | 946 | −0.130 ± 0.027 |
+| **5 times networks,** 26,800 updates for NES score, then 5,000 for Tetrises | 287,170 | 2 | **1,086** | −0.228 ± 0.028 |
+| **normal, simple recipe,** 51,800 updates | 51,898 | 4 | **1,111** | −0.263 ± 0.023 |
+| rows only, 105,600 updates | 32,809 | 4 | 1,160 | −0.312 ± 0.024 |
+| normal, simple recipe, 27,800 | 51,898 | 4 | 1,167 | −0.330 ± 0.024 |
+| **rows only, larger,** 27,800 | 92,497 | 3 | **1,185** | −0.287 ± 0.026 |
+| rows only, 79,200 | 32,809 | 4 | 1,195 | −0.329 ± 0.024 |
+| rows only, 52,800 | 32,809 | 4 | 1,195 | −0.358 ± 0.025 |
+| **rows only,** 27,800 | 32,809 | 4 | **1,227** | −0.423 ± 0.026 |
+
+| The two comparisons that decide | Error left | Worth |
+|---|---:|---:|
+| A. 5 times less normal at 51,800 | −25 ± 26 | +0.035 ± 0.030 |
+| B. 92,497 less 32,809, same recipe and updates | −42 ± 22 | +0.136 ± 0.027 |
+
+- **More training does as much as more weights.** At about equal core-hours the 92,497 leads the 32,809 (79,200 updates) by 0.042 ± 0.027. [Races](RECIPE.md) at equal time gave 0.032 ± 0.038.
+- **What a network was taught matters more than its size here.** Tetris-only 1 and 2 are normal-sized, were taught by the 5 times pair and then had as much self-play as the normal ones above. They leave 164 ± 26 less error than those. No bigger network has been through the best player's steps, so whether size would pay after them isn't answered.
+- **It could have missed something.** The rule needed about 65 in A to be sure, as networks of a kind differ by 28 and there are only two of 5 times. A difference of 30 or 40 wouldn't have been seen.
+- **Relatives are flattered, a little.** The player that played the positions out was taught by the 5 times pair. On 2,000 positions also played out by [an unrelated one](#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it), the order of the networks is nearly the same, but the 5 times networks' lead in worth goes from 0.054 to −0.005.
+- **Not a fine ruler.** Self-play that chooses its moves by search beat ordinary self-play by [0.086 ± 0.018 in races](#self-play-that-learns-the-searching-players-values). Here it's 0.022 ± 0.033 behind. That check was made after the figures above. So this sorts big differences in a minute a set, and doesn't replace races.
+
+[Every held-out landing, with each network's value](results/playouts/yardstick.csv.gz) · [everything printed, with the unrelated player](results/playouts/yardstick.txt) · [`yardstick.sh`](tools/yardstick.sh), [`yardstick.py`](tools/yardstick.py)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

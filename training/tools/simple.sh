@@ -14,7 +14,7 @@ exec 9> "$out/lock"; flock -n 9 || { echo "already running in $out"; exit 1; }
 cores=${CORES:-$(nproc)} py=${PYTHON:-python3}; "$py" -c 'import numpy, torch' || { echo "PYTHON must have numpy and torch"; exit 1; }
 # The settings. Only a test of the script itself should change them.
 updates=${UPDATES:-105600} part=${PART:-4800} chunks=${CHUNKS:-260} steps=${STEPS:-3000} evals=${EVALS:-1380}
-export LABEL=${LABEL:-300} FIT=${FIT:-3000} RECORD=${RECORD:-1200}
+export LABEL=${LABEL:-300} PRUNER_STEPS=${PRUNER_STEPS:-19250} RECORD=${RECORD:-300}
 
 swift=; if grep -q avx512f /proc/cpuinfo; then swift="-DFAST=1 -DSWIFT=1 -mprefer-vector-width=512"; else echo "no AVX-512: this will take several times as long"; fi
 rows="-DTETRIS_ONLY=1 -DCOLF=0 -DRESIDUAL=0" # paid for Tetrises only; reads the board by rows only
@@ -50,7 +50,7 @@ while [ $at -lt $updates ]; do at=$(((at/part+1)*part)); [ $at -le $updates ] ||
 self=$out/state/model-$updates.bin
 
 # 2. The search's own pruner and stopping table.
-part search $cores env FLAGS="$rows $swift" PYTHON="$py" tools/refit.sh "$self" "$out/search" "$size"
+part search $cores env PRUNER_THREADS=$cores FLAGS="$rows $swift" PYTHON="$py" tools/refit.sh "$self" "$out/search" "$size"
 
 # 3. The network plays its own races. At every fourth move with a close call it plays each choice out, 6 times for 10 pieces.
 export PRUNER="$out/search/pruner.net" TABLE="$out/search/adaptive.txt"

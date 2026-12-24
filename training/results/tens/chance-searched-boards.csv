@@ -1,0 +1,7 @@
+pieces_to_come,boards,chance_typical,chance_worst_tenth,board_only_typical,board_only_worst_tenth,playout_error_typical
+5 to 6,24,1.24,2.49,1.50,2.93,1.09
+7 to 8,24,1.33,2.39,1.33,2.46,1.09
+9 to 11,24,1.17,1.45,1.17,1.58,1.08
+12 to 16,24,1.15,1.27,1.15,1.23,1.10
+17 to 20,24,1.10,1.22,1.12,1.25,1.09
+5 to 20,120,1.15,1.73,1.17,1.87,1.09

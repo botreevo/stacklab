@@ -9,10 +9,10 @@
 #undef main
 static double playout(Board b,int n,Pieces r){float v;while(!tenKnown(&b,n,&v)){Board a[MAXC];int m=choices(&b,nextPiece(&r),a),best=0;n--;float top=-1;for(int j=0;j<m;j++){float u=value(a[j],n);if(u>top){top=u;best=j;}}if(!m||top<=0)return 0;b=a[best];}return n>2?v:exact(&b,n);}
 static int exactly; // EXACT=n: with n to come or fewer every way is counted, so those are perfect play's
-static double truth(const Board*b,int n,int k,uint64_t seed,double*se){float v;*se=0;if(tenKnown(b,n,&v))return 12.25*v;if(n<=exactly){if(used>seenMask/2)memset(seen,0,(seenMask+1)*sizeof*seen),used=0;return 12.25*chanceOf(b,n);}double s=0,q=0;for(int i=0;i<k;i++){double x=12.25*playout(*b,n,(Pieces){mix64(seed+i)});s+=x;q+=x*x;}s/=k;*se=sqrt((q/k-s*s)/k);return s;}
+static double truth(const Board*b,int n,int k,uint64_t seed,double*se){float v;*se=0;if(tenKnown(b,n,&v))return 12.25*v;if(n<=exactly){if(used>seenMask/2)countAfresh();double x=12.25*tally(b,n);assert(!over);return x;}double s=0,q=0;for(int i=0;i<k;i++){double x=12.25*playout(*b,n,(Pieces){mix64(seed+i)});s+=x;q+=x*x;}s/=k;*se=sqrt((q/k-s*s)/k);return s;}
 static void show(const Board*b){printf("[");for(int y=0;y<20;y++)printf("%d%s",b->rows[y],y<19?",":"]");}
 int main(int argc,char**argv){
- assert(argc==5);int first=atoi(argv[1]),many=atoi(argv[2]),k=atoi(argv[3]);setup(3,argv+2);tenSetup();double least=getenv("LEAST")?atof(getenv("LEAST")):0;int want[21]={0},left=0;if(getenv("EXACT")){exactly=atoi(getenv("EXACT"));seenMask=(1ull<<24)-1;seen=calloc(seenMask+1,sizeof*seen);}int from=getenv("STAGES")?atoi(getenv("STAGES")):7,to=getenv("STAGES")?atoi(strchr(getenv("STAGES"),',')+1):20;for(int i=from;i<=to;i++)want[i]=many,left+=many;
+ assert(argc==5);int first=atoi(argv[1]),many=atoi(argv[2]),k=atoi(argv[3]);setup(3,argv+2);tenSetup();double least=getenv("LEAST")?atof(getenv("LEAST")):0;int want[21]={0},left=0;if(getenv("EXACT")){exactly=atoi(getenv("EXACT"));countUpTo(24,12000000);}int from=getenv("STAGES")?atoi(getenv("STAGES")):7,to=getenv("STAGES")?atoi(strchr(getenv("STAGES"),',')+1):20;for(int i=from;i<=to;i++)want[i]=many,left+=many;
  for(int g=first;left;g++){
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int stop=7+(int)(14*uniform(&r));if(!want[stop])continue;
   for(int h=RACE_H;h>0;h--){

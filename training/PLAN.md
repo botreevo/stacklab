@@ -3459,6 +3459,18 @@ Andrew's decision: the chance shown should be the one of our best play, by fitti
 
 **Done, 12:10 UTC: every range passes, the finer bands don't quite.** All ten ranges of pieces agree within twice the error, the furthest off by 3%. Of 49 finer bands 4 are off by more than three errors, where the mark was 1 in 20. The 64 weights moved what's shown in a range by 0.3% of itself at most, so leaving them out cost nothing. After the test one case was taken out of the curves, because the examples showed it wrong: one Tetris to make with 9 or 10 to come, where an empty board read 29% against 25.6% exactly. The network's own chance is shown there. Such boards are rare in the test games. [The tables](app-luck/README.md#showing-the-chance-to-a-player).
 
+**Does it still fit with the newer network in the player? Yes (13:42 UTC).** The curves were fitted on games by `ten-ending-1.bin`, and `ten-ending-2.bin` is the one shipped. On 100,000 games by the newer one, seeds from 39,000,000, played on another machine, all ten ranges of pieces agree within twice the error, none off by more than 5.5%: 0.898% shown at the start, 0.906 ± 0.010% happened. [More than 20 to come](results/tens/chance-searched-new-bands.csv), [20 and fewer](results/tens/chance-searched-new-near.csv).
+
+## A perfect-ten player that counts out the end (fixed 24 December, 13:56 UTC, before any test game)
+
+With two or three Tetrises to make, `rate` in [`app-luck/ten-luck.js`](app-luck/ten-luck.js) can often count every landing exactly. Does playing by that make more perfect tens? Then, what chance should be shown for that player? Asked by the coordinator.
+
+- **The player:** as now, but from 8 pieces to come after the landing, if the network gives the best landing 0.2% or more, all landings are counted out when that takes 20,000 boards or fewer. From then on it plays perfectly. `COUNT=20000` in [`src/tenplay.c`](src/tenplay.c).
+- **Is it better?** The same 100,000 games with and without counting, twice: with search (seeds 39,000,000 on) and without (38,000,000 on), by exact chance. Only games not settled before 8 to come can differ, so only those are played again. It's better if the gain is over three errors.
+- **A first try, on single boards with 9 to come, had a bug:** it skipped the count when the first landing clears a row. So it understates: +0.49 ± 0.04 points with search on 5.2%, +0.84 ± 0.04 without on 4.3%.
+- **The chance shown:** from 8 to come, the exact count when it takes 20,000 boards or fewer, since this player then plays perfectly. Else curves of the same kind as now, fitted to the 100,000 games with search, the penalties chosen on halves. The network's own chance stays for one Tetris to make with 9 or 10 to come.
+- **Test, once:** 100,000 new games, seeds 42,000,000 on. It passes by the same marks as before: shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.
@@ -3561,6 +3573,7 @@ Pooled over the three pairs, pruned lives are 18% shorter, 1.9 joint errors. Aft
 - **Does this pruner carry over to `steady40-61-long`? (fixed 13:30 UTC, before its offline comparison)** Same comparison, that network and its price, boards on the way to danger from its own play. Only boards up to log risk -10 count, as the rest are searched whole. It carries over if, one ahead at each share, the gain kept in ordinary play and towards danger, under -14 and from -14 to -10, is nowhere lower than for `steady40-54` by more than two joint errors. If it is, I teach a new one from that network's labels, by the same recipe, and it's used if it keeps more.
 - **It doesn't carry over, by the letter of that rule (13:48 UTC).** In ordinary play with the risk under -14, at a 95% share, it keeps 99.19 ± 0.26% on the longer-trained network against 99.77 ± 0.06%, 2.2 joint errors less. At the 90% in use it's 98.13 ± 0.66% against 99.28 ± 0.12%, 1.7 less. From -14 to -10, and towards danger, it keeps as much or more. The difference matters little: no search costs only 3 points a move there, so the 90% share loses about 0.06. But the rule is the rule, and a new one takes half an hour. [Data](results/endless-pruner/longer/).
 - **The new one replaces it if (fixed before its labels were made)** at 90%, one ahead, on the same boards, it loses fewer points a move in ordinary play up to -10, and towards danger from -14 to -10 it isn't worse by more than two errors. Otherwise the present one is used for this network.
+- **Settled at 13:49 UTC: the present pruner stands for seeds 53 to 56.** Turbo5 had fixed a rule for these lives at 12:58 UTC, before mine and before any of these figures: judge only the 90% in use, up to -10 ("Does the pruner carry over?", above). By that it passes, and I hadn't seen it when I wrote mine. Both verdicts are given here. No life on this network had been read by either of us. The teaching was stopped a minute in; a pruner of its own is a separate question, for after the lives.
 
 ## Luck counted as push: what TurboStack deals today, and myths at the same push (fixed 24 December, 12:52 UTC, before any hunt was played; the app's levels 1, 2 and 5 had been)
 
@@ -3621,5 +3634,7 @@ The 340 record came from teaching the network what its search finds behind the b
 **Expected:** 1 to 3 Tetrises, so the race may well end between the marks. At 340 pieces this step gave 0.04 of a Tetris, but one death there costs little, and here 7% of races end early.
 
 **Stop 1 passed, read once, 13:48 UTC:** 13.0 ± 3.6 Tetrises a race, against 2. On 3,200 ordinary positions the search 5 ahead prefers another of the three landings 4.9% of the time. As said, that's its own opinion of the best of three, so it is a ceiling and not a forecast. On 1,280 dangerous ones it's 0.037 ± 0.016 Tetrises a move, 7.2% of the time.
+
+**Stop 2 made clearer, 13:52 UTC, before the fit:** the squared error of points and of log risk must each fall for all three kinds, and that of worth for *race* and *danger*. At *any price*, worth is ruled by a few doomed boards at 60,000 Tetrises a life: its correction is 234 Tetrises on average on a trial part, against well under 1 on ordinary race boards. I saw this in a 300-step trial on two small parts, where worth at any price got worse while points got better.
 
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.

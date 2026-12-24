@@ -776,6 +776,7 @@ First round: 1,024 races a network, blocks 0–3, luck out. The plan is 2,048, a
 | 32,809 | 52,800 | 3.6 | 4 | 24.08 ± 0.03 | 70.8% | 24.05 | −0.300 ± 0.025 | 13.3% | 74.4% |
 | 32,809 | 79,200 | 5.3 | 4 | 24.09 ± 0.04 | 70.9% | 24.13 | −0.287 ± 0.035 | 13.7% | 74.6% |
 | 92,497 | 27,800 | 4.3 to 5.0 | 3 | **24.12 ± 0.02** | 70.9% | 24.18 | −0.255 ± 0.016 | 13.4% | 74.7% |
+| 92,497 | 52,800 | 9.6 | 3 | **24.16 ± 0.02** | 71.1% | 24.19 | −0.212 ± 0.017 | 13.2% | 74.7% |
 | *Best player:* 51,898 | | | 1 | 24.38 | 71.7% | 24.34 | | 17.2% | 75.1% |
 
 - **Core-hours:** the 32,809's are from its real runs. The 92,497's real runs took 5.0, but on another machine. Scaled by timing both sizes side by side on the 32,809's machine, it's 4.3. So the 79,200 set had between 6% and 23% more training.
@@ -785,7 +786,15 @@ First round: 1,024 races a network, blocks 0–3, luck out. The plan is 2,048, a
 - **What it could have seen:** with these spreads, only a gap of about 0.08 or more would have been clear.
 - **Most of the gap to the best player is still there,** 0.26 of about 0.29. So a larger network from the same recipe isn't the main thing missing, at least at this length.
 - **Each network, in seed order:** 24.13, 24.06, 24.01, 24.10 at 52,800; 24.18, 24.06, 24.02, 24.09 at 79,200 (2469936583, 2501002904, 1275129357, 642556484); 24.15, 24.12, 24.09 for the 92,497 (642556484, 1103189712, 3626284108). All keep a well at the right edge.
-- [Every race with its luck](results/recipe-size/equal-time-races.csv.gz) and [timing](results/recipe-size/equal-time-shapes.csv).
+- [Every race with its luck](results/recipe-size/equal-time-races.csv.gz), and timing for [the first sets](results/recipe-size/equal-time-shapes.csv) and [the 92,497 at 52,800](results/recipe-size/equal-time-92497-52800-timing.csv).
+
+**With twice the training, the larger networks lead by more, but still just short of the bar.** At 52,800 updates the 92,497 make 0.075 ± 0.039 more than the 32,809 at 79,200, which had a little over half their core-hours. The [plan](PLAN.md#what-size-should-rows-only-be-a-proposal-23-december-2235-utc-timing-only-nothing-trained-not-approved) asked for 0.05 and more than twice the error, and that's 1.9 times.
+
+- **At equal updates the larger size wins clearly:** 0.088 ± 0.031 over the 32,809 at 52,800, and 0.102 ± 0.026 on the one seed they share (race luck only). It costs 2.7 times the training.
+- **Going from 27,800 to 52,800 updates gained 0.043 ± 0.013,** the same three seeds paired: 0.050, 0.017 and 0.062.
+- **0.21 of the gap to the best player is left.** Neither size nor training length closes much of it. [Playing a small network's own games out](#the-simplest-recipe-with-its-own-games-played-out) gained 0.065 ± 0.013 for about 3 more core-hours, and that pair makes 24.21.
+- **Core-hours** are Turbo15's real ones on its machine. By the same measure 27,800 updates took 5.0.
+- **Price .00013,** 1.01 ± 0.03 of the best player's time a move, fixed before any score. Each network, by seed (642556484, 1103189712, 3626284108): 24.20, 24.14, 24.15. All keep a right-edge well.
 
 #### Without search
 

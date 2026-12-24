@@ -2553,7 +2553,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 **Direct play at the 3.4% setting: 2 deaths in a billion pieces, 20.1M Tetrises a life (5.6–166M) at a 40.1% Tetris rate.** It takes 66.4 µs a move on an idle machine. The rate is also the share of the most Tetrises possible; the NES score is 49.9% of its maximum. [Data](results/tetris-steady40-search-direct.csv), [each stream](results/tetris-steady40-search-streams.csv).
 
 - **It fits the estimate, and doesn't show the estimate was low.** 12.23M predicts 3.3 deaths, and two or fewer happen 36% of the time. With two deaths the range is wide, so 12M is the better guess at the true life.
-- **Against the best life played directly before near this rate,** 3.42M at 41.0% from [6 deaths in 500M](#115670-weights-at-a-price-of-1500000), it is 5.9 times. The range on that is 1.05 to 59, so it is longer, but by how much isn't settled.
+- **Direct play alone doesn't show it lives longer than the best before.** That was the larger dial with best 6 above -13: 6.65M (2.28–32.3M) at 39.9%, [3 deaths in 500M pieces](#more-search-for-the-115670-weight-dial). This is 3.0 times that, but with two deaths against three the range is 0.35 to 36. The case for longer rests on the replays, about 12M against 5M. (Corrected 24 December: this line first compared it with an older 3.42M and called it longer.)
 - **The length was a billion, fixed two minutes into the run** as the plan below says, and all 200 streams finished. On the busy machine a move took 78 µs.
 
 | Best 3, one ahead, above | Moves searched | Seed 47 | Seed 48 | Both seeds | Times the usual | µs a move | Tetris rate |
@@ -3532,6 +3532,37 @@ Every network searched the same 15,367 held-out positions two pieces ahead, what
 - **Not a fine ruler.** Self-play that chooses its moves by search beat ordinary self-play by [0.086 ± 0.018 in races](#self-play-that-learns-the-searching-players-values). Here it's 0.022 ± 0.033 behind. That check was made after the figures above. So this sorts big differences in a minute a set, and doesn't replace races.
 
 [Every held-out landing, with each network's value](results/playouts/yardstick.csv.gz) · [everything printed, with the unrelated player](results/playouts/yardstick.txt) · [`yardstick.sh`](tools/yardstick.sh), [`yardstick.py`](tools/yardstick.py)
+
+### Self-play after the playouts undoes part of what they taught
+
+By Turbo8, 24 December, by [rules fixed before the runs](PLAN.md#does-self-play-that-searches-improve-todays-record-fixed-24-december-0529-utc-before-any-training-but-timing). Two runs of self-play that searches and two of plain self-play went on from the best player's network, at a third of the usual finishing rate. **Neither kind improves it. Plain self-play lost 0.053 ± 0.016 Tetrises a race in 12,000 updates, over half of its lead of 0.092 over Tetris-only 1.** Self-play that searches was level after 3,000 updates and behind after 6,000, where the rule stopped it.
+
+| Self-play | Updates | Tetrises less the record's, luck out | Each run | Plain score | NES score | Topped out, points | Races each |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| searches | 3,000 | +0.007 ± 0.024 | +0.002, +0.014 | | | | 2,048 |
+| searches | 6,000 | −0.026 ± 0.024 | −0.031, −0.022 | −0.065 ± 0.076 | −60 ± 88 | +1.0 ± 0.9 | 2,048 |
+| **plain** | **12,000** | **−0.053 ± 0.016** | −0.067, −0.039 | −0.060 ± 0.048 | −31 ± 55 | −0.8 ± 0.6 | 4,096 |
+
+Means of two runs on the record's races, all with the record's search and, within 1%, its 960 network evaluations a move for plain self-play. The searching runs had 950 at 3,000 and 983 at 6,000. The checks were on blocks 16–23, the plain runs on 0–15.
+
+**On the 15,367 held-out positions both kinds lose about all of what the playouts taught:**
+
+| Network | Error left | Worth over the record, Tetrises |
+|---|---:|---:|
+| the record | 715 ± 31 | 0 |
+| searches, 3,000 updates | 789 | −0.041 ± 0.023 |
+| searches, 6,000 | 818 | −0.060 ± 0.023 |
+| plain, 3,000 | 792 | −0.049 ± 0.023 |
+| plain, 12,000 | 812 | −0.061 ± 0.023 |
+| the network before its playouts | 811 | −0.055 ± 0.031 |
+
+- **Three quarters of the loss of error comes in the first 1,000 updates,** at .00003: the searching runs, averaged over 300 updates, leave 791 at 960. So it isn't slow wear: self-play's own pull on a weight is typically 1,350 times the playout labels'.
+- **It doesn't fall below where it was before the playouts.** The error settles near 811 to 818, not near Tetris-only 1's 946. The search's opinion, taught before the playouts, seems to stay.
+- **Worth agreed with the races here:** −0.061 ± 0.023 against −0.053 ± 0.016 for the plain runs.
+- **Not shown:** that self-play that searches is worse than plain. It was stopped at half the updates and raced on other blocks.
+- **Limits.** One starting network, one rate, two deals each. A lower rate would lose less, but there's no sign here of anything gained.
+
+[Every race](results/playouts/self-play-after.csv.gz) · [every held-out landing](results/playouts/self-play-after-heldout.csv.gz) · [`after.sh`](tools/after.sh), [`afterread.py`](tools/afterread.py), [`yardstick.py`](tools/yardstick.py). Next: [the same with the labels kept in every batch](PLAN.md#self-play-that-keeps-the-playout-labels-fixed-24-december-0716-utc-before-any-training-but-timing).
 
 ### Teaching the choice, not the gap: no better
 
@@ -4547,6 +4578,38 @@ build-prune/prunescreen pruner.net held-out.bin
 make ARCH=native GENERATOR=$G CFLAGS="-DPRUNER=1 -DSEARCH=3" BUILD=build-prune build-prune/race
 PRUNER_NET=models/pruner/run1-medium.net PRUNE=99,.8 build-prune/race 0 1 run1-gen11900.weights > races.csv
 ```
+
+### A pruner trained by what it loses
+
+**The record player gains 0.035 ± 0.006 Tetrises a race by playouts from a better pruner of the same shape, at no cost in time. It isn't raced yet.** By Turbo9, 24 December ([plan and marks](PLAN.md#a-pruner-that-knows-boards-with-holes-fixed-24-december-0443-utc-before-any-training)).
+
+The question was why the pruner throws away good replies on boards with holes. They aren't rare in its training, 45% of its boards have two or more. It's just far worse there: at its usual setting it loses 17 to 18 points a reply, against 0.9 on boards without. All of these start from today's pruner. Value lost against today's, at as many replies kept, on new boards:
+
+| Training | Steps | No holes | One | Two or more |
+|---|---:|---:|---:|---:|
+| Only longer (two seeds) | 10,000 | -8%, -12% | -3%, -5% | -1%, -1% |
+| 80% of boards with two or more holes (two seeds) | 10,000 | +8%, +8% | +1%, +2% | -9%, -8% |
+| Weighted by what's lost (two seeds) | 10,000 | -11%, -9% | -21%, -20% | -28%, -28% |
+| Three times that weight, temperature 20 | 10,000 | -8% | -26% | -36% |
+| **The same, longer (two seeds)** | 40,000 | **-13%, -14%** | **-37%, -38%** | **-46%, -46%** |
+
+- **The lesson was wrong, not the boards.** The old one asks for the whole order of the replies and counts every piece alike. The new one counts a piece more the more points the pruner's favourite reply is losing on it.
+- **It took two tries.** The mark was a third less on boards with two or more holes. The first round's best reached 28% and failed. The second, with its rule and new boards fixed before training, passed.
+
+**On play:** 2,048 new races of the record player (blocks 5,010 to 5,017). Where it chooses differently with the new pruner, both choices were played out 256 times on the same pieces, luck out.
+
+| Boards | Choices changed | Gain, points a changed choice | Tetrises a race |
+|---|---:|---:|---:|
+| Two or more holes, 14% of positions | 3.3% | 16.1 | +0.021 ± 0.003 |
+| The rest | 1.1% | 5.5 | +0.014 ± 0.005 |
+| **All** | | | **+0.035 ± 0.006** |
+
+The mark was 0.015 and two errors. With it the search values as many boards a move (1,021 against 1,020) in 1.4% less time, keeping 71.7% of its odds in place of 80%.
+
+- **What this can't tell.** Playouts are by a cheap player for 30 pieces, then the network's own value, and they add up gains from single moves. A race decides. Turbo2 plays it.
+- **Only seed 1 was played out.** Seed 2 is as good offline.
+
+[Play](results/pruner-losses/play.csv), [offline tables](results/pruner-losses/). Networks: [`tetris-only-1-by-losses-1-medium.net`](models/pruner/tetris-only-1-by-losses-1-medium.net), at `PRUNE=99,.7169`, and seed 2. By [`src/prunetrain.c`](src/prunetrain.c) (`T=20`, SECOND 3, rate .001, 6 million boards), [`tools/prunejudge.py`](tools/prunejudge.py), [`src/choices.c`](src/choices.c) and [`tools/pruneplay.py`](tools/pruneplay.py).
 
 ## Is the student wrong about the boards search asks for?
 
@@ -6858,6 +6921,48 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 [Every setting](results/speed-curve/points.csv), [every race with its luck](results/speed-curve/races.csv.gz), [every timing](results/speed-curve/times.csv). Raced by [`speed_curve.sh`](tools/speed_curve.sh), read and drawn by [`speed_curve.py`](tools/speed_curve.py). Times: 16 races at each of 16 places in blocks 0–9, four programs at once, all settings mixed; the two longest are from their 1,024 scored races. A few races can be out by a factor of three, because the hard ones take most of the time.
 
+### More thinking on boards with holes
+
+**Keeping more replies on boards with holes gains 0.024 ± 0.008 Tetrises a race at equal time. That's probably real but too small: it misses both marks fixed beforehand, 0.03 and three standard errors.** 12,288 fresh races on blocks 300–347, luck out. So the record player's setting stays. The useful finding is why it gains: **the pruner throws away good replies on boards with holes.**
+
+| Player | Boards with a hole: kept, price | Other boards | Time | Races | Lead, luck out | Plain | Tetris rate | Topped out |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Record | 80%, .00028 | 80%, .00028 | 1 | 12,288 | | | 76.5% | 17.5% |
+| A, equal time | 90%, .00028 | 80%, .0004 | 1.00 ± .01 | 12,288 | **+0.024 ± 0.008** | +0.020 ± 0.024 | 76.5% | 17.9% |
+| B, more time | 98%, .00003 | 80%, .00028 | about 2.9 | 6,144 | **+0.063 ± 0.013** | +0.114 ± 0.036 | 76.6% | 17.6% |
+
+The record player makes 24.40 ± 0.01 Tetrises a race there, luck out, 75.2% of the most NES points. A makes 24.43. B makes 24.47 on its half of the races, where the record player makes 24.40.
+
+- **B passes both marks, but the holes aren't why.** [Keeping 95% on every board at .0001](#what-a-faster-player-buys-tetrises-against-time-a-move) takes about as long and gained 0.095 ± 0.017 on blocks 0–15. So with three times the time, saving it for boards with holes is no better than spending it everywhere. No reserved block was asked for.
+- **Depth hardly pays.** On 6,000 positions with two or more holes, each changed choice judged by 1,024 playouts of 30 pieces, in Tetrises a race:
+
+  | Price | Keeping 80% | Keeping 90% | Keeping 95% | Keeping 98% |
+  |---|---:|---:|---:|---:|
+  | .00028, the usual | 0 | +0.030 ± 0.008 | +0.025 ± 0.010 | +0.033 ± 0.010 |
+  | .0001 | +0.010 ± 0.004 | | +0.036 ± 0.010 | +0.042 ± 0.011 |
+  | .00003 | +0.009 ± 0.004 | | +0.039 ± 0.011 | +0.045 ± 0.011 |
+  | .00001 | +0.016 ± 0.007 | | +0.047 ± 0.009 | |
+
+- **Four pieces ahead** gains about 0.03 there for four to nine times the whole player's time, no more than keeping 90% for a few percent.
+- **Playouts while playing** gain nothing at 8 to 32 a landing.
+- **Holes were the best trigger tried.** Close calls, where the two best landings are within 3 points, are the worst: more search changes a quarter of them and gains nothing, since either landing is as good.
+- **The offline gain held up only partly.** 0.045 ± 0.010 before paying and about 0.04 after was the best of many settings, and the race gave 0.024.
+- **A pruner that knows these boards was the lasting fix we hoped for.** Another session retrained it, at the same cost. Its races are below.
+
+**The retrained pruner leads by 0.025 ± 0.010 Tetrises a race, 2.5 standard errors. The mark fixed beforehand was three, so today's pruner stays.** [`tetris-only-1-by-losses-1`](models/pruner/tetris-only-1-by-losses-1-medium.net), keeping 71.7%, took the record player's place for the same 12,288 races:
+
+| Player | Tetrises, luck out | Plain | Tetris rate | Most NES points | Topped out |
+|---|---:|---:|---:|---:|---:|
+| Record | 24.402 ± 0.009 | 24.39 | 76.5% | 75.2% | 17.5% |
+| Retrained pruner | 24.427 ± 0.009 | 24.45 | 76.6% | 75.3% | 18.3% |
+
+- **It takes the same time:** 1,684 µs a move for both on the same recorded boards, looking at 0.2% more boards.
+- **Playouts said +0.035 ± 0.006,** and the race agrees within its error. So it's probably a little better, by about a tenth of a percent. No reserved block was asked for.
+
+**Limits:** one network. The playouts end with that network's own value after 30 pieces, so they can't see what it misjudges for longer than that. Blocks 300–347 now count as looked at.
+
+[Every race](results/holes/races.csv.gz) · [first look](results/holes/first-look.txt), [second look](results/holes/second-look.txt) and [races](results/holes/races.txt) as printed · made by [`holelook.sh`](tools/holelook.sh) and [`holes_race.sh`](tools/holes_race.sh) · [plan](PLAN.md#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts)
+
 ### SWIFT: the same play in a third less time
 
 **Built with `-DSWIFT=1`, our searching players, labels, endless play and training come out exactly as before in 16% to 43% less time.** It's off by default and needs AVX-512, so it's for our own work, not the browser. [How to switch it on](README.md#build-and-run).
@@ -7563,3 +7668,142 @@ What may matter to later research:
 
 Networks: [1](models/lines-left/lines-left-1-24000-avg3000.bin) and [2](models/lines-left/lines-left-2-24000-avg3000.bin), for programs built with `LINESLEFT=1` and `CAP=130`. [Every game](results/lines-left/games.csv.gz), [how it's read](tools/lines_read.py), [plan](PLAN.md#what-does-the-app-lose-by-counting-pieces-in-a-game-that-counts-lines-fixed-24-december-0039-utc-before-any-training-or-scored-race).
 
+
+### If only Tetrises count: the record network can do every job, and kind luck breaks Endless
+
+Asked for Andrew, 24 December: the app without NES scoring, with an Endless mode (as many Tetrises as possible before dying). Quick checks, not planned tests, by the app's rules and with its search (best 3 landings, one piece ahead) unless said.
+
+**`app/record-value.weights`, the network of the 340-piece record player, can replace `nes-value` as it is:** the same shape, size and inputs. Its output is in thousands of points at 1,200 a Tetris, so divide by 1.2 for Tetrises. Tell it 340 pieces are left to choose moves in matches and in Endless, and 100 for the race score and luck.
+
+| | Record network | `nes-value` |
+|---|---:|---:|
+| Tetrises in the 130-line game, 4,000 games | 23.97 | 23.76 |
+| Tetrises in 1,000 pieces of endless play | 72.5 | 70.7 |
+| Tetrises a life, endless | 1,670 ± 180 | 1,660 ± 270 |
+| The same without search | 690 ± 70 | not measured |
+| Pieces a life | 23,000 | 23,500 |
+
+- **In the 130-line game it tops out far more:** 34% of games against 8.5%. Told a likelier number of pieces left (84 cells over at the end, not 60), 24%.
+- **Its forecast is true.** Said less came, in Tetrises: +0.07 ± 0.05 for the next 50 pieces, −0.12 ± 0.07 for 100, −0.50 ± 0.10 for 200 and −1.18 ± 0.14 for 340 (24.4 came), 498 boards of its own play. It's told the end is near and the games went on, so a little low is right at the long end. After 40 careless pieces it's much the same, and with stacks of 13 to 15 rows it says 1.08 for 100 pieces and 0.88 ± 0.05 came.
+- **By itself it goes below zero near death** (to −2,200 points at 100 pieces), so it needs [the same curve](app/README.md#keep-it-above-zero). An empty board is then worth 6.204 Tetrises at 100 pieces.
+- **Not checked:** under 25 pieces left. It knows nothing above 340.
+
+**Luck needs no new scale.** On the same boards, the seven pieces' worths by the two networks agree (correlation .98 for a strong player, .95 for a weak one), and spread as widely at 1,200 points a Tetris: 1.09 and 0.97 times. So today's pulls stay, and in Tetrises the 3,700 becomes 3.08. Games of 340 pieces, 200 a level, luck of a typical game:
+
+| Level | −2 | −1 | 1 | 2 |
+|---|---:|---:|---:|---:|
+| Strong player, record network deals | −2.29 | −0.94 | 0.85 | 1.84 |
+| `nes-value` deals | −2.16 | −0.67 | 0.74 | 1.79 |
+| Weak player, record network deals | −1.56 | −0.72 | 1.17 | 2.21 |
+| `nes-value` deals | −1.62 | −0.93 | 1.08 | 1.92 |
+
+**In Endless, luck multiplies a life.** Tetrises a life, with pieces a life in brackets. Middling is the record network without search; weak is that with 1 move in 20 a slip. Both are simulated, and no guide to people.
+
+| Level | Strong | Middling | Weak |
+|---:|---:|---:|---:|
+| −4 | 2.4 (110) | | 0.6 (65) |
+| −3 | 5.9 (180) | | 1.1 (81) |
+| −2 | 23 (470) | | 2.0 (110) |
+| −1 | 151 (2,400) | 79 (1,400) | 4.4 (170) |
+| 0 | 1,670 (23,000) | 690 (10,000) | 8.4 (260) |
+| +½ | about 10,000, 3 deaths | about 4,100, 7 deaths | |
+| +1 | about 55,000, 1 death | about 10,000, 3 deaths | 18 (450) |
+| +2 | no death in 700,000 pieces | no death in 400,000 | 40 (810) |
+| +3 | not run | | 82 (1,400) |
+| +4 | not run | | 137 (2,100) |
+
+- **At +1 a strong player is all but immortal,** and at even odds a life is already 23,000 pieces: over six hours at a piece a second.
+- **The dials live much longer but give up Tetrises.** At a 60% Tetris rate and without search, the 51,898-weight dial makes [15,400 Tetrises a life](#the-dials-trained-longer) and the 115,670-weight one 60,000, against 690 here at 68%. At 1,000 pieces, both with better search, the small dial is about 1 Tetris behind the previous record network and about 1.4 behind the record.
+
+### Luck from −20 to +10, with a piece every 3 s
+
+Asked for Andrew the same day: one AI, made weaker by unkind luck, and Endless starting at +10, +5 or 0. Past ±4 the pulls go on in the same steps: 1.5 a level up (+5 is 6.9, +10 is 14.4), 1.6 a level down (−5 is −7.1, −10 is −15.1). The players without search slip in 1 move in 20, 10 or 5. **They're simulated, and no guide to people:** a slip is one kind of mistake, by a player that otherwise judges like our strongest, and Andrew has seen real games where +20 still lost to −1. So nothing here says which level suits a person, or evens a person with the AI. 60,000 pieces a level for the AI below 0, 200,000 for each player at 0 and 300,000 above.
+
+**Unkind luck alone brings the strongest player down from 1.45 Tetrises a minute to almost none,** partly by making it die.
+
+| AI's level | Tetrises a minute | Tetrises a life | Minutes a life |
+|---:|---:|---:|---:|
+| 0 | 1.45 | 1,670 | 1,150 |
+| −1 | 1.26 | 150 | 120 |
+| −2 | 0.97 | 24 | 25 |
+| −3 | 0.65 | 5.7 | 9 |
+| −4 | 0.40 | 2.2 | 5 |
+| −5 | 0.28 | 1.1 | 4 |
+| −6 | 0.22 | 0.7 | 3.4 |
+| −8 | 0.11 | 0.3 | 2.8 |
+| −10 | 0.06 | 0.2 | 2.5 |
+
+At −5 the AI still gets 10% I pieces. At −10 it's 9%, with 23% repeats and runs of 5, and at −20 it never makes a Tetris.
+
+**Kind luck past +4 still lengthens a simulated player's life, if it dies at all.** Tetrises a life (minutes a life), all simulated:
+
+| Slips | 0 | +1 | +3 | +5 | +10 |
+|---|---:|---:|---:|---:|---:|
+| 1 in 5 | 0.3 (2.5) | 0.4 (2.7) | 0.8 (3.5) | 1.4 (4.4) | 3.1 (6.2) |
+| 1 in 10 | 1.7 (5) | 2.7 (7) | 9 (15) | 23 (26) | 69 (58) |
+| 1 in 20 | 8 (13) | 18 (23) | 75 (64) | 185 (130) | 570 (360) |
+| None | 690 (510) | | | no death in 300,000 pieces | no death in 300,000 |
+
+**What's dealt to them at +10:** 19% to 23% I pieces, a longest wait for one of 14 to 17 in 200 pieces (26 at even odds), and repeats and runs about as usual.
+
+**A move takes 6 ms in wasm with SIMD and 18 ms without,** with the app's search (about 490 boards), or 0.3 and 0.8 ms without search. Dealing by luck adds 1 to 3 ms. That's this C program without its caches, built with `zig cc -target wasm32-wasi -O3 -UNDEBUG` (zig sets `NDEBUG`, and our asserts read the files) and run in Node 22 on one 2.3 GHz server core. Nothing was timed on a phone or with the app's own compiler.
+
+[Every level](results/tetris-luck/levels.csv), with what was dealt.
+
+**One move takes about a millisecond,** so an AI player at a piece every 3 seconds needs about 0.03% of a server core. The record network with the app's search, in our C code, one core at 2.1 GHz, ms a move over 3,000 moves:
+
+| | Choosing the move | And dealing it a piece with luck (level −3) |
+|---|---:|---:|
+| Server core, AVX-512 | 0.67 | 1.85 |
+| Server core, AVX2 | 0.94 | 2.3 |
+| WebAssembly with SIMD | 1.25 | 3.9 |
+| WebAssembly without | 3.4 | 10.8 |
+
+The 6 and 18 ms above are the same search without the caches (`DELTA=2` here), on another machine. All four play the same games. The WebAssembly ran in Node, which has Chrome's engine, not in a page or on a phone. The app's notes give about 160 ms a move for its older network with this search, so the gain needs [`src/spatial.h`](src/spatial.h)'s way of valuing boards by what changed, not only new weights. ([Times](results/tetris-luck/move-times.csv).)
+
+[Lives](results/tetris-luck/lives.csv), [games](results/tetris-luck/games.csv.gz), forecasts on [its own play](results/tetris-luck/forecast-A.csv.gz), after [40 careless pieces](results/tetris-luck/forecast-B.csv.gz) and [near death](results/tetris-luck/forecast-C.csv.gz). [`src/tetrisluck.c`](src/tetrisluck.c). People weren't tested.
+
+### Does the app's race work when it's counted in Tetrises? Between strong players, it's the same race
+
+**This says nothing certain about people.** The players are simulated, and all but the AI are a network or a simple rule weakened by random slips. People learn; these don't. An earlier version of this section proposed counting below 0 when working out the gap; **that's withdrawn,** because it rested on the weakest players alone. The rule stays as it is.
+
+Asked for Andrew's next version of the app, 24 December. Today's rule: a player wins by being 20 seconds ahead on points scored plus the forecast for the next 100 pieces, for 10 seconds. The new race counts Tetrises made plus Tetrises forecast. Simulated races, 2,000 a pair, both versions on the same games; a look, with no rule fixed beforehand.
+
+| Pair, seconds a piece | Median, NES | Median, Tetrises | Stronger wins, NES | Stronger wins, Tetrises | Decided by topping out, NES | Decided by topping out, Tetrises |
+|---|---:|---:|---:|---:|---:|---:|
+| Strong 2 – strong 2 | 2.3 min | 2.2 min | | | 0% | 1% |
+| Strong 2 – good 2.5 | 1.8 | 1.8 | 90.2% | 87.3% | 0% | 1% |
+| Strong 2.5 – AI 3 | 2.2 | 2.1 | 70.0% | 67.2% | 0% | 0% |
+| AI 3 – good 3 | 2.5 | 2.3 | 81.0% | 79.7% | 0% | 0% |
+
+- **It's as long, and the stronger player wins 1 to 3 points in a hundred less often.** (A win share is good to about 1 point.)
+- **An I piece doesn't decide more.** Between two strong players the lead changes hands on one 2.4 times a race by NES points and 2.5 by Tetrises, of about 13.6 changes. The winning 10 seconds began with a Tetris by the winner in 9% and 8% of their races, and in at most 15% for any of these pairs.
+- **Leads are thin in both.** In 68% to 88% of these pairs' won races, one Tetris fewer and the winner wouldn't have been 20 seconds ahead at the end.
+
+The AI is the record network without slips or search, so it's weaker than the app's, which looks one piece ahead. Strong and good are the same with slips in 1 and 2 moves in 100. No luck was used, and there were two players a race, with the same pieces and piece times spread by 40%.
+
+#### Simulated weakened players: nothing certain about people
+
+Middling, weak and novice are the record network without search, slipping in 5, 10 and 20 moves in 100. Beginner and careful only keep the stack low, with 10 and 2 slips in 100, and never try for a Tetris, which even a complete beginner can learn to do.
+
+| Pair, seconds a piece | Median, NES | Median, Tetrises | Stronger wins, NES | Stronger wins, Tetrises | Decided by topping out, NES | Decided by topping out, Tetrises |
+|---|---:|---:|---:|---:|---:|---:|
+| Good 2.5 – middling 3 | 1.6 | 1.6 | 87.1% | 85.1% | 2% | 2% |
+| Middling 3 – weak 3.5 | 1.5 | 1.5 | 84.7% | 83.0% | 6% | 9% |
+| Weak 3.5 – novice 4 | 1.5 | 1.6 | 85.5% | 84.0% | 25% | 33% |
+| Novice 4 – novice 4 | 1.6 | 1.8 | | | 45% | 55% |
+| Beginner 5 – beginner 5 | 4.0 | 5.0 | | | 61% | 90% |
+| Careful 4 – careful 4 | 3.0 | 7.1 | | | 20% | 70% |
+
+Two simulated players who never make a Tetris both sit at 0, so neither leads and the race waits for one to top out. The versions of the rule tried on them, for the record:
+
+| Tetris race | Beginners, median | Beginners, by topping out | Careful, median | Careful, by topping out | Strong, median | Strong beats good | Good beats middling |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 20 s for 10 s (today's) | 5.0 min | 90% | 7.1 min | 70% | 2.2 min | 87.3% | 85.1% |
+| 20 s for 20 s | 5.2 | 96% | 8.1 | 85% | 2.6 | 89.0% | 88.4% |
+| 30 s for 10 s | 5.2 | 95% | 7.6 | 78% | 2.7 | 86.7% | 85.0% |
+| 40 s for 10 s | 5.2 | 97% | 7.9 | 82% | 3.3 | 86.4% | 85.5% |
+| Below 0, 20 s for 10 s | 1.0 | 0% | 1.5 | 0% | 2.2 | 85.5% | 83.2% |
+| Below 0, 30 s for 20 s | 1.5 | 0% | 2.2 | 0% | 3.2 | 87.5% | 87.2% |
+
+[All 20 pairs in every version](results/tetrisrace/tables.txt), [`tools/tetrisrace.py`](tools/tetrisrace.py), [`src/tetrisrace.c`](src/tetrisrace.c).

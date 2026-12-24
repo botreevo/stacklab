@@ -1,13 +1,13 @@
 """Turns the perfect-ten network's chance into one to show a player, and tests it: for `chance` in app-luck/ten-luck.js.
 ln(happens / says), both x 12.25 for the game's ending, on straight lines in pieces to come and ln(says) between the points of a grid; quasi-Poisson with a penalty on bends.
-Games: claim/NAME-0 to -3 and .csv, 100,000 each: KIND=1 DEPTH=4 CLAIMS=claim/NAME-0 tenplay 33000000 100000 0 models/hundred/ten-18000-avg1000.bin > claim/NAME-0.csv
+Games: claim/NAME-0 to -3 and .csv, 100,000 each: KIND=1 DEPTH=3 LATENET=late.bin H1=192 H2=64 (DEPTH=4 alone for ten-luck.js without the small network) CLAIMS=claim/NAME-0 tenplay 33000000 100000 0 models/hundred/ten-18000-avg1000.bin > claim/NAME-0.csv
 FIT=NAME TEST=NAME GRID=grid.json python3 tools/tenclaims.py [PENALTY]     tries penalties on halves of the fitting games, then fits with PENALTY (10)
 FIT=NAME TEST=NAME GRID=grid.json python3 tools/tenclaims.py test          claims-corrected.csv, from the other games"""
 import sys,json,warnings
 import numpy as np
 def table(d,m):
     n=d[:,0];p=d[:,1]*12.25;q=m*12.25;h=d[:,2]*12.25;out=[]
-    for lo,hi in ((86,100),(66,85),(46,65),(31,45),(21,30),(14,20),(10,13),(7,9),(5,6)):
+    for lo,hi in ((86,100),(66,85),(46,65),(31,45),(21,30),(14,20),(10,13),(7,9),(5,6),(4,4)):
         for a,b in ((0,9),(0,.0003),(.0003,.001),(.001,.003),(.003,.01),(.01,.03),(.03,.1),(.1,9)):
             k=(n>=lo)&(n<=hi)&(q>=a)&(q<b)
             if k.sum()<500 or h[k].sum()==0:continue
@@ -15,8 +15,8 @@ def table(d,m):
     return out
 import os
 FIT,TEST=os.environ['FIT'],os.environ['TEST'];GRID=os.environ.get('GRID','grid.json')
-def load(s):
-    d=[np.fromfile(f'claim/{ {31:FIT,32:TEST}[s]}-{i}','f4').reshape(-1,3).astype(float) for i in range(4)];return np.concatenate(d)
+def load(s): # the curve is for the big network alone: not for the small one's boards, marked by a half, nor from four pieces to come
+    d=np.concatenate([np.fromfile(f'claim/{ {31:FIT,32:TEST}[s]}-{i}','f4').reshape(-1,3).astype(float) for i in range(4)]);return d if s==32 else d[d[:,0]%1==0]
 N=np.array([5,6,7,8,9,10,12,17,25,38,55,75,100.]);L=np.array([-15.5,-13,-11,-9,-7.5,-6.5,-5.5,-4.5,-3.5,-2.5,-1])
 def basis(n,x):
     l=np.clip(np.log(x),L[0],L[-1]);n=np.clip(n,N[0],N[-1]);i=np.clip(np.searchsorted(N,n,'right')-1,0,len(N)-2);j=np.clip(np.searchsorted(L,l,'right')-1,0,len(L)-2)
@@ -48,12 +48,12 @@ def fit(d,lam):
 if __name__=='__main__':
     def games(s):d=load(s);d=d[d[:,0]>=5];d[:,1:]*=12.25;return d
     if sys.argv[1:]==['test']:
-        w=np.array(json.load(open(GRID))['w']).ravel();d=games(32);m=apply(w,d[:,0],d[:,1]);e=d.copy();e[:,1:]/=12.25
+        w=np.array(json.load(open(GRID))['w']).ravel();d=load(32);d=d[d[:,0]>=4];d[:,1:]*=12.25;m=np.where((d[:,0]%1>0)|(d[:,0]<5),np.minimum(1,d[:,1]),apply(w,d[:,0],d[:,1]));d[:,0]//=1;e=d.copy();e[:,1:]/=12.25
         import csv;o=csv.writer(open('claims-corrected.csv','w'),lineterminator='\n');o.writerow('pieces_from pieces_to shown_from shown_to boards raw_percent shown_percent happens_percent happens_over_shown se'.split())
         for lo,hi,a,b,c,p,q,h,r,s in table(e,m/12.25):
             o.writerow([lo,hi,a,b if b<9 else 1,c]+['%.4g'%(100*v) for v in(p,q,h)]+['%.3f'%r,'%.3f'%s]);print(lo,hi,a,b,c,'raw %.4f shows %.4f happens %.4f'%(100*p,100*q,100*h),'%.2f +- %.2f'%(r,s),'<-- off' if abs(r-1)>3*s else '')
     else:
-        d=load(31);cut=sum(np.fromfile(f'claim/{FIT}-{i}','f4').size//3 for i in(0,1));A,B=d[:cut],d[cut:]
+        d=load(31);cut=len(d)//2;A,B=d[:cut],d[cut:]
         A,B=(z[z[:,0]>=5]*[1,12.25,12.25] for z in(A,B))
         for lam in(.1,1,10,100,1000):
             w=fit(A,lam);m=apply(w,B[:,0],B[:,1]);print(lam,'held-out %.3f'%((B[:,2]*np.log(m/B[:,1])-(m-B[:,1])).sum()/.05),'late',' %.2f'%((B[:,2]*np.log(m/B[:,1])-(m-B[:,1]))[B[:,0]<14].sum()/.05))

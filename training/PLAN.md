@@ -2164,6 +2164,7 @@ From 50,000 to 100,000 updates made [1.42 times the life over two starts (1.27�
 - **The rule:** the new network takes the record if the ratio's 95% range is above 1. Otherwise the present one stays, however good the middle looks. With ten seeds the ratio's error should be about 9%, so it needs about 1.2 to pass; a true 1.25 passes about 7 times in 10.
 - **Limits known now:** replay estimates, one network from each start. The pruner was made on seed 54's shorter-trained network, which may suit the new one a little better than the present one. That's a fair part of the player but not of the network.
 - **Cost:** about 15 core-hours.
+- **Settings, fixed at 23:13 UTC before any life:** the new network's price is 1.77 times its own: 40.29% at 1.7, 39.62% at 1.85 and 39.02% at 2. Its time a move is 1.007 ± 0.017 times the present one's, 144.7 against 143.7 µs on this slower machine, so both keep the same search.
 
 ## Is a longer, gentler finish better in the 40% recipe? (fixed 24 December, 19:08 UTC, before any of its training; approved by the coordinator 19:03)
 

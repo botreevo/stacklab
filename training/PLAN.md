@@ -1774,6 +1774,14 @@ From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8%
 
 **Times, UTC, rough:** starts until about 00:50, trained by about 04:00, the first read by 04:45.
 
+## Another player for the end of 10,000 pieces (fixed 24 December, 01:47 UTC, before any of its races; a trial on free cores)
+
+The larger dial is our best player at 10,000 pieces, but at 1,000 it loses to the [record player there](RESULTS.md#1000-pieces-confirmed). So what if that one plays the last part of a long race? The larger dial plays until 340, 1,000 or 2,000 pieces are left, as [confirmed](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-pieces), then the 1,000-piece record player at its own settings (.0004, `LATER_WORTH=44`).
+
+- **Races:** block 1, races 0–159, against the dial's stored ones on the same pieces, luck out by high dial 1. The two are the same up to the handover, so the error should be well under ±1. With the dial making every move, three stored races came out the same, luck included.
+- **Worth more work** if the best of the three leads by at least 2 Tetrises and more than 3 standard errors, three because it's the best of three. Then it's raced on other development blocks, and its time a move is measured, since the record player is slower.
+- **My guess:** +1 to +3, best at 1,000 or 2,000.
+
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
 
 **Not started, 23:52 UTC.** The gain expected below is only +0.03 to +0.10 Tetrises, and pricing these deaths in the search showed no more than +0.14 ± 0.08 over the same network without it.

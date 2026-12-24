@@ -1,13 +1,16 @@
 # Train a pruning network (src/pruner.h) on records from src/prunedata.c, in PyTorch.
 # usage: pruner.py OUT FILTERS ROWF HID SECONDS TEMPERATURE records.bin [...]
+# STEPS=n fits for n steps, whatever they take, in place of SECONDS. THREADS=n uses n cores (1): the same sums, rounded differently.
 # Soft cross-entropy against softmax(-regret/TEMPERATURE) over each piece's landings; reports held-out regret of the top 1, 2, 3 and 5.
 import os,sys,time,math,numpy as np,torch,torch.nn as nn,torch.nn.functional as F
 out,H,R,D,secs,T=sys.argv[1],*map(int,sys.argv[2:6]),float(sys.argv[6])
-torch.set_num_threads(1);torch.manual_seed(1)
+torch.set_num_threads(int(os.environ.get('THREADS','1')));steps=int(os.environ.get('STEPS','0'));torch.manual_seed(1)
 dt=np.dtype([('rows','<u2',20),('l','<u2'),('n','<u2'),('g','<f2',380)])
 d=[np.memmap(f,dtype=dt,mode='r',shape=(os.path.getsize(f)//dt.itemsize,)) for f in sys.argv[7:]]
 # whole-file tail held out: later games than anything trained on
-val=np.concatenate([x[-8000:] for x in d]);tr=np.concatenate([x[:-10000] for x in d]);N=len(tr)
+val=np.concatenate([x[-8000:] for x in d]);ends=np.cumsum([0]+[len(x)-10000 for x in d]);N=int(ends[-1])
+def pick(i): # sorted places in the files end to end, without their tails; read as needed, so the files can be larger than memory
+    k=np.searchsorted(ends,i,side='right')-1;return np.concatenate([x[i[k==j]-ends[j]] for j,x in enumerate(d)])
 c=[2,1,4,4,2,2,4];starts=[0]
 for k in c:starts.append(starts[-1]+k*20)
 assert starts[-1]==380
@@ -46,14 +49,14 @@ def evaluate(sd):
     net.load_state_dict(keep);r=torch.cat(res).numpy()
     return f'val {np.mean(V):.4f} '+' | '.join(f'top{k} mean {r[:,i].mean():.1f} p99 {np.percentile(r[:,i],99):.0f}' for i,k in enumerate((1,2,3,5)))
 while True:
-    f=(time.time()-t0)/secs
+    f=step/steps if steps else (time.time()-t0)/secs
     if f>=1:break
     for q in opt.param_groups:q['lr']=2e-3*(1-.97*f)
-    x,l,g=batch(tr[np.sort(rng.integers(0,N,B))]);e=loss(net(x,l),g);opt.zero_grad();e.backward();opt.step();step+=1
+    x,l,g=batch(pick(np.sort(rng.integers(0,N,B))));e=loss(net(x,l),g);opt.zero_grad();e.backward();opt.step();step+=1
     with torch.no_grad():
         a=min(.999,step/(step+10))
         for k,v in net.state_dict().items():ema[k].lerp_(v,1-a)
-    if time.time()-last>secs/6 :
+    if step%(steps//6+1)==0 if steps else time.time()-last>secs/6:
         last=time.time();print(f'{last-t0:.0f}s step {step} epoch {step*B/N:.1f} train {e.item():.4f}',evaluate(ema),flush=True)
 print('final step',step,'epochs',step*B/N,evaluate(ema),flush=True)
 with open(out,'wb') as f:

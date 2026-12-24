@@ -4307,7 +4307,7 @@ Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/morega
 
 **It's run again, repaired, with nothing else changed:** same settings, blocks, opponent and rule, fixed 22:39 UTC before any repaired race but those six. They were chosen for having died early with the broken look.
 
-**Passes, read once 25 December, 00:00 UTC: +3.7 ± 0.8 Tetrises a race** ([results](RESULTS.md#looking-three-ahead-at-close-calls-beats-the-10000-piece-record-player-at-nearly-twice-its-time)). So the version at the record's own time goes to the fresh blocks, below.
+**Passes, read once 24 December, 23:58 UTC: +3.7 ± 0.8 Tetrises a race** ([results](RESULTS.md#looking-three-ahead-at-close-calls-beats-the-10000-piece-record-player-at-nearly-twice-its-time)). So the version at the record's own time goes to the fresh blocks, below.
 
 ### The record player's half of a 10,000-piece confirmation (fixed 24 December, 22:56 UTC, before any of its races; asked by the coordinator)
 

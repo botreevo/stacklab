@@ -1610,6 +1610,7 @@ The playouts made the large network better once and then no more. The best 13,34
 - **Test:** `more-2` leads `xs2-tetris-4` by more than 2.5 standard errors, luck out by taught seed 1. **The figure found here is the one to quote.**
 - **Beside it:** `more-2` against `said-2`, the plain difference, Tetris rate, NES score, topping out, average luck and evaluations a move, and the time a move on the ordinary and the 16-bit build.
 - **Script:** [`tools/small_fresh.sh`](tools/small_fresh.sh), read by [`tools/small_fresh.py`](tools/small_fresh.py) once all are in.
+- **Done, 05:13 UTC: confirmed,** +0.272 ± 0.018 ([results](RESULTS.md#the-best-small-network-on-fresh-races)).
 
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 

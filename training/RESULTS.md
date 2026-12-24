@@ -5646,6 +5646,32 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 
 [Every race](results/small-step/races.csv.gz) and [the figures](results/small-step/race.txt), with those of the section above. Networks: [`more` seed 2](results/small-step/more-2.bin) and the others beside it. Made by [`small_more.sh`](tools/small_more.sh) with [`ownmoves.c`](src/ownmoves.c), read once by [`small_step.py`](tools/small_step.py).
 
+### The best small network, on fresh races
+
+**Confirmed: [`more-2`](results/small-step/more-2.bin) beats the best 13,342-weight network until now by 0.272 ± 0.018 Tetrises a race, 23.09 against 22.82 of 34.** 7,168 races a player on blocks 32–59, which none of the three had used, once, by a [plan fixed beforehand](PLAN.md#the-best-small-network-on-fresh-races-fixed-24-december-0457-utc-before-any-of-its-races). This is the figure to quote, not the 0.28 on development races.
+
+| Network | Price | Tetrises, luck out | Plain | Lead of `more-2`, luck out | Plain | Tetris rate | NES score, % of max | Topped out | Average luck, points | Evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`more-2`** | .27 | **23.09 ± 0.01** | 23.03 ± 0.04 | | | **72.7%** | 71.7 | 21.1% | −79 ± 50 | 29.9 |
+| `said-2` | .30 | 23.04 ± 0.01 | 22.99 ± 0.04 | +0.056 ± 0.019 | +0.03 ± 0.05 | 72.6% | 71.6 | 26.3% | −54 ± 49 | 29.9 |
+| `xs2-tetris-4`, the start | .25 | 22.82 ± 0.01 | 22.81 ± 0.04 | **+0.272 ± 0.018** | +0.22 ± 0.05 | 72.0% | 71.2 | 22.5% | −14 ± 49 | 29.9 |
+
+- **Time a move for `more-2` at this setting:** 39 µs on the ordinary build and 32 on the 16-bit one, on my machine. On Turbo1's faster one it would be about 30 and 22.
+
+**At equal time it stays ahead of the record network a little longer than `said-2` did.** 4,096 races a setting on blocks 0–15, 16-bit build, five prices each. Lead over the record network, 51,898 weights:
+
+| Build | 22 µs | 26 µs | 30 µs | 36 µs | 40 µs | 50 µs | 80 µs | 120 µs | 200 µs | **Level at about** | `said-2` level at |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 16-bit | +0.17 | +0.03 | −0.01 | −0.10 | −0.10 | −0.08 | −0.13 | −0.12 | | **29 µs** | 26 µs |
+| Ordinary | | | +0.22 | +0.10 | +0.05 | −0.07 | −0.07 | −0.12 | −0.11 | **45 µs** | 40 µs |
+
+- Each is ± about 0.02 for luck. Reading between only five settings adds more, so the crossings are good to a few µs.
+- **Times are [Turbo1's](results/speed-curve/points.csv),** because mine are noisier. `more-2` wasn't timed there: its times are `said-2`'s, less its fewer evaluations, 1 to 9%.
+- **With more time the large network is ahead by about 0.1,** and that hardly changes from 80 to 200 µs.
+- None of this says where they cross in a browser.
+
+[Every fresh race](results/small-step/fresh-races.csv.gz), [its figures](results/small-step/fresh.txt), [every race of the curve](results/small-step/curve-races.csv.gz), its reading on the [16-bit](results/small-step/curve-16-bit.txt) and [ordinary](results/small-step/curve-ordinary.txt) clock. Made by [`small_fresh.sh`](tools/small_fresh.sh) and [`speed_curve.sh`](tools/speed_curve.sh), read by [`small_fresh.py`](tools/small_fresh.py) and [`small_curve.py`](tools/small_curve.py).
+
 ### The same comparison on fresh races
 
 **Confirmed: at equal time, the 13,342-weight network beats Tetris-only 1 at 31, 39 and 51 µs a move, by 0.16 to 0.20 Tetrises of 34.** 8,192 races a setting on blocks 200–231, which nothing had used, played once by a [plan fixed beforehand](PLAN.md#the-best-small-copy-with-search-on-fresh-races-fixed-23-december-0908-utc-before-any-scored-race).

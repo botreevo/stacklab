@@ -1,0 +1,6 @@
+more-2   luck out 23.094 +/- 0.013   plain 23.03 +/- 0.04   Tetris rate 72.7%   NES 29259 +/- 50   topped 21.1%   luck -79 +/- 50
+start    luck out 22.823 +/- 0.013   plain 22.81 +/- 0.04   Tetris rate 72.0%   NES 29040 +/- 49   topped 22.5%   luck -14 +/- 49
+said-2   luck out 23.038 +/- 0.014   plain 22.99 +/- 0.04   Tetris rate 72.6%   NES 29226 +/- 49   topped 26.3%   luck -54 +/- 49
+more-2 less start  luck out +0.272 +/- 0.018 (+14.7)   plain +0.216 +/- 0.053   NES +218 +/- 61   topped -1.4
+more-2 less said-2  luck out +0.056 +/- 0.019 (+3.0)   plain +0.034 +/- 0.053   NES +32 +/- 61   topped -5.2
+said-2 less start  luck out +0.216 +/- 0.019 (+11.6)   plain +0.182 +/- 0.053   NES +186 +/- 60   topped +3.8

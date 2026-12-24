@@ -3868,3 +3868,16 @@ Turbo3's idea, given to me (Turbo8) by the coordinator. The record network plans
 
 **Expected:** +0.05 of 72 Tetrises, −0.05 to +0.15. About one chance in three of passing the gate.
 **Times (UTC):** training 15:16 to about 17:30, the control's choices and playouts meanwhile on the other two cores, the gate about 18:15.
+
+## The 10,000-piece dial grown from the endless player trained twice as long (fixed 24 December, 16:06 UTC, before its training; approved by the coordinator)
+
+The record's network was [grown](#the-high-dial-grown-again-from-a-better-parent) from `steady40-54`, 6.2 million Tetrises a life at 40%, in place of a parent with about 3 million. That gave +4.0 ± 1.2 Tetrises over two starts without search, and +3.1 ± 1.2 with it. `steady40-61-long`, the same shape, makes about 13 million. Does the step pay again? By [`tools/grown-dial.sh`](tools/grown-dial.sh), training seed 3.
+
+- **Leg 1,** as before: 11,700 updates, `WAS=.99`, then its own rate table.
+- **Gate:** 1,024 races without search, blocks 20-23, luck out, paired with the first regrown dial's stored races at the same point (626.1, `grown` in [gate.csv](results/grown-dial/gate.csv)). **It goes on with a lead of at least 2 Tetrises and more than two standard errors.** Read once, no extra races. The larger of the errors by race and by block-and-part of 64 races is used.
+- **Leg 2 is four times as long,** 46,800 updates, the rate falling over the last 2,925. In [teaching the dial](#teaching-the-10000-piece-dial-what-its-own-search-finds-fixed-24-december-1345-utc-before-any-labels-to-learn-from) more fitting alone seemed to help, so it may not be trained out.
+- **The parent's share:** a save at 11,700 updates of a long leg still has its full learning rate, so it would look worse than a finished network. So the state just before the rate would begin to fall in a leg of 11,700 is kept and finished at 11,700, about 10 minutes more. Up to there the two are one run.
+- **Its own pruner,** and dangerous boards searched whole, as in the endless player. The limit of risk is chosen before the races, on boards on the way to death from its own play, and written here first.
+- **Races:** 1,024 with search at the record's time a move, blocks 600-603, against the record player's stored ones, luck out. Expected error 0.9. A lead of more than 2.5 standard errors goes to a proposal for a reserved confirmation; otherwise it stops. If it wins, the finished 11,700 network plays the same races, to split the gain between the parent and the longer leg.
+- **Weak points:** one training seed. After leg 2 the last growth's lead shrank. A dial from this parent may die earlier: both regrown dials ended more races early than the larger one.
+- **Expected:** 2 to 4 Tetrises. **Times (UTC):** gate about 17:00, leg 2 to about 19:20, pruner to 20:40, races to 21:40.

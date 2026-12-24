@@ -8,6 +8,7 @@
 #   gate     10,000 pieces without search, blocks 20-23, 1,024 races, and their luck (4 cores, about 10 minutes)
 #   compare  less the larger dial after its own first 11,700 updates, on the same races, from results/grown-dial/gate.csv
 #   leg2     11,700 more updates the same way
+#            LEG2=n makes it n updates. snap, running beside it, keeps its state from just before update 8,775, and short finishes that at 11,700
 #   table2   its rate table after leg 2
 #   pruner   its own pruner (2 cores for 15 minutes, then 1 for 50; steps are timed, so leave those cores free)
 #   races    10,000 pieces with search, best 3 two ahead, 1 reply, kept to 80%, blocks 24-25, 512 races, and their luck (4 cores, about 20 minutes)
@@ -17,14 +18,16 @@ parent=$(realpath "$1"); seed=$2; mkdir -p "$3"; out=$(realpath "$3"); T=$PWD; j
 cc="gcc -std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DCAP=1 -DSPATIAL=1 -DDELTA=2 -DSTART=-10 -DLONG_CYCLE=1 -DFAST=1 -DSWIFT=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1"
 dial="-DREBORN=1 -DDISCOUNT=.997 -DDIAL=64 -DDIAL_LOW=3600. -DDIAL_HIGH=72000000."; shape="-DWIDTH=24 -DROWF=36 -DCOLF=24 -DHID=96"
 export LOSS=mean ADAPT=0 OMP_NUM_THREADS=4 OMP_WAIT_POLICY=passive
-leg(){ mkdir -p "$out/$1"; cd "$out/$1"; ls final-* > /dev/null 2>&1 || "$out/trainer" run $seed 11700 2925 1000 240000 "$2"; cd "$T"; }
+leg(){ mkdir -p "$out/$1"; cd "$out/$1"; ls final-* > /dev/null 2>&1 || "$out/trainer" run $seed ${3:-11700} 2925 900 240000 "$2"; cd "$T"; }
 case $4 in
 build) $cc $shape src/both.c -o "$out/plain" -lm -ldl; $cc $shape $dial src/both.c -o "$out/both" -lm -ldl; $cc $shape $dial src/selfprice.c -o "$out/one" -lm -ldl
  $cc $shape $dial -DTHREADS=4 -DEXPECT=1 -fopenmp src/selfprice.c -o "$out/trainer" -lm -ldl; $cc -DWIDTH=16 $dial src/dialluck.c -o "$out/dialluck" -lm -ldl;;
 check) mkdir -p "$out/check"; cd "$out/check"; "$out/one" run 1 0 0 0 240000 dial:$parent
- for p in 2855364594 360000; do "$out/plain" play $parent $p 5 100000 99999 | cut -d, -f3-10; "$out/both" play final-1-240000.bin $p 5 100000 99999 | cut -d, -f3-10; done;;
+ for p in ${PRICE:-2855364594} 360000; do "$out/plain" play $parent $p 5 100000 99999 | cut -d, -f3-10; "$out/both" play final-1-240000.bin $p 5 100000 99999 | cut -d, -f3-10; done;;
 leg1) WAS=.99 leg leg1 dial:$parent;; # WAS: the parent looked ahead with a discount of .99
-leg2) leg leg2 both:$(ls "$out"/leg1/final-*);;
+leg2) leg leg2 both:$(ls "$out"/leg1/final-*) ${LEG2:-11700};;
+snap) while sleep 20; do f=$out/leg2; n=$(tail -n 1 $f/log-$seed.csv 2>/dev/null | cut -d, -f1); [ "${n:-0}" -ge 0 ] 2>/dev/null || continue; [ ${n:-0} -gt 8700 ] && break; mkdir -p "$out/leg2-short/next"; cp $f/resume-$seed.bin $f/log-$seed.csv "$out/leg2-short/next/" 2>/dev/null && mv "$out/leg2-short/next/"* "$out/leg2-short/"; done;;
+short) cd "$out/leg2-short"; ls final-* > /dev/null 2>&1 || "$out/trainer" run $seed 11700 2925 0 240000 both:$(ls "$out"/leg1/final-*);;
 table) [ -f "$out/rates.done" ] || { LOW=3 HIGH=60000 STEP=2 WORKERS=4 PIECES=500000 SEED=71 python3 tools/dialrates.py table "$out/both" "$(ls "$out"/leg1/final-*)" "$out/rates.csv" > "$out/rates.out"; touch "$out/rates.done"; };;
 gate) mkdir -p "$out/gate"; m=$(ls "$out"/leg1/final-*); export out m judge
  one(){ f=$out/gate/$1-$2; [ -s $f.csv ] || { RATES=$out/rates.csv MOVE=1 TIMES=$f.moves RACES=$2-$(($2+63)) "$out/both" race $1 $1 "$m" 1200000 10000 > $f.tmp 2> $f.err && mv $f.tmp $f.csv; }

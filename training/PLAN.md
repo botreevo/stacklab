@@ -30,7 +30,7 @@ What the parallel training sessions are working towards, and the rules that keep
     - **Restarting is part of the game** (Andrew): there comes a point where a new game is the correct choice, and players should be encouraged to take it. The measure is **pieces per perfect ten**, or per n or better, with restarts allowed: every piece counts, also in games given up, and lower is better. The chance per game is reported beside it.
 
 12. **The TurboStack app's networks** (Andrew, 24 December Sydney). The update goes ahead now with a network that counts pieces, given an estimate of pieces left from lines left. Later, either the game's rules change or a new network is trained that understands lines remaining directly. That choice is open, and the network that knows the lines left is parked until Andrew has decided on the 130-line limit (his answer, 04:45 UTC, 24 December). The second gains about 300 points in a 130-line game, 1%, of which about 184 is from knowing the lines ([measured](RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game)). The AI opponent stays on the app's regular network: difficulty comes from speed, and a stronger opponent isn't worth doubling the app's weight. The same network, told 100 pieces left and with a curve that keeps it above zero, also does race scores and luck, so Zen #38 is retired from the app (Andrew, 24 December).
-13. **The app's next version counts Tetrises only** (Andrew, 24 December Sydney): no NES score and no timed mode. Its modes are the perfect-ten game, multiplayer that AI players can join, and an endless game for the most Tetrises before dying, with luck in every mode. So point 12's networks need a successor whose worth is in Tetrises. What we already have is checked first; no training starts for it yet.
+13. **The app's next version counts Tetrises only** (Andrew, 24 December Sydney): no NES score and no timed mode. Its modes are the perfect-ten game, multiplayer that AI players can join, and an endless game for the most Tetrises before dying, with luck in every mode. So point 12's networks need a successor whose worth is in Tetrises. What we already have is checked first; no training starts for it yet. New networks and forecasts are for that version, and today's app gets important fixes only. Matches are today's race, counted in Tetrises. AI players move at a constant pace and are evened out by luck. The ordinary 100-piece game goes, so the rest of point 11 (the predictor for a weakened player, and levels) is dropped.
 
 ## Goals
 
@@ -1804,6 +1804,7 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **More labels instead?** The error is still falling, by about 20 for each doubling: 811 with none, 774 with an eighth of today's 781,000, 753, 733, 715 with all. In Tetrises on held-out positions that's 0.014 ± 0.004 a doubling. One doubling costs about 14 core-hours with its fit. The pass mark of 0.05 would take three to four doublings, if they all pay alike: about 130 core-hours. This plan costs about 11.
 - **How:** [`src/labels.h`](src/labels.h) adds the loss that taught the record, unchanged, for 8 labelled positions to each of the 30 small batches of an update. 3,000 updates pass 720,000 positions, about once through. On 64 positions its gradient equals the fitter's.
 - **How strongly?** Self-play's gradient is typically 1,350 times the labels' in a small batch, weight by weight (340 to 13,000 for nine in ten), so at equal weight the labels would do nothing. **Trial:** 960 updates from the record at weights 300, 1,000, 3,000 and 10,000, deal 703. The main run takes the smallest weight that leaves at most 725 on the held-out positions, by the 300-update average. If none does, it stops there.
+- **Trial, read 07:36 UTC:** the error left at 960 updates is 799 at weight 300, 745 at 1,000, 720 at 3,000 and 715 at 10,000. Without labels it's 786 and 796. By the rule the main run takes **3,000**.
 - **Main run:** searching self-play as in the last plan, with the labels, deals 701 and 702, 6,000 updates at .00003. **Control:** the labels alone, the same steps, rate and labels, two runs. The last plan's searching runs are the control without labels. [`tools/keep.sh`](tools/keep.sh)
 - **Check at 3,000,** by the 1,000-update averages, mean of the two. Stop if the error left is above 735, which is what losing half the labels costs. If it isn't, race them against the record at equal evaluations a move, blocks 16–23, 2,048 each, luck out. Stop if they're behind by more than two standard errors.
 - **At 6,000:** the 3,000-update averages, error left first, with the same limit of 735 before any race. Then blocks 0–15, 4,096 races each, against the record's stored races, prices set on block 60 to the record's evaluations a move within 1%, taught seed 1 as judge. Plain score, topping out and NES score beside it.
@@ -1948,6 +1949,15 @@ From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling 
 - **At the end, more boards searched as well:** best 3 above -13.6, the version that holds the record at 12.2M. This is for the record and doesn't change the verdict above.
 - **Reported together:** Tetrises a life, Tetris rate, percent of max on 1M pieces, core-hours, and the time a move for both searches.
 - **Time:** 70,000 updates about 07:00 UTC, its check about 07:45, training ends about 09:40, scores about 13:00.
+
+**The check at 70,000 (07:38 UTC): it goes on, on thin evidence.** Tetrises a life at a 40% rate, usual search ([data](results/tetris-larger-steady40-100k-check.csv)):
+
+| Updates | Seed 57 | Seed 58 | Together (95%) |
+|---|---|---|---|
+| 37,000 | 3.76M | 2.41M | 2.93M (2.34–3.68M) |
+| 70,000 | 2.81M | 4.07M | 3.33M (2.75–4.02M) |
+
+The ratio is 1.13 (0.84–1.52), so the rule says go on, but the two seeds disagree about which is ahead and no gain at all fits too. The price held the rate: 40.1% in training over the last 2,000 updates. "Together" averages the deaths a piece.
 
 ## Does a larger network live longer? 318,862 weights in one stage (fixed 24 December, 05:22 UTC, before any of these starts)
 
@@ -2661,7 +2671,32 @@ Turbo11 runs the same from `tetris-s24-36-24-96-steady40-61.bin`, which makes 5.
 | **Second regrown dial** | **626.7 ± 0.9** | **+4.3 ± 1.3** | +6.7 ± 4.5 | 166 |
 | The two regrown dials, averaged | | **+4.0 ± 1.2** | | |
 
-The second would have passed the first one's gate alone. It tops out more often than the larger dial, 166 races against 136. [Every race](results/grown-dial/gate-2.csv), [rate table](results/grown-dial/rate-table-leg-1-2.csv), [log](results/grown-dial/log-leg-1-2.csv). Leg 2 is running.
+The second would have passed the first one's gate alone. It tops out more often than the larger dial, 166 races against 136. [Every race](results/grown-dial/gate-2.csv), [rate table](results/grown-dial/rate-table-leg-1-2.csv), [log](results/grown-dial/log-leg-1-2.csv).
+
+**After leg 2, with search, 07:28 UTC: half the lead it had, and it lives no longer.** By its own rule the second regrown dial doesn't lead. 10,000 pieces, 512 races on blocks 24–25, each with its own pruner kept to 80%:
+
+| | Tetrises, luck out | Lead over the larger dial | As played | NES score, % of max | Ended early |
+|---|---:|---:|---:|---:|---:|
+| Larger dial | 682.2 ± 1.0 | | 683.2 ± 2.8 | 73.1 ± 0.3 | 34 |
+| First regrown dial | 686.0 ± 1.0 | +3.8 ± 1.4 | 681.7 ± 3.8 | 72.8 ± 0.4 | 46 |
+| **Second regrown dial** | **684.5 ± 1.1** | **+2.3 ± 1.5** | 680.9 ± 3.9 | 72.7 ± 0.4 | 46 |
+
+- **The bar was 3 and two standard errors;** 2.3 is 1.6 of them. The two regrown dials differ by 1.5 ± 1.5, so nothing says the first is really better. Averaged, they lead by 3.1 ± 1.2; that average wasn't a declared test here.
+- **As played it's 2.3 ± 4.8 behind,** because it ends early more often. In the 435 races both finished it's 5.7 ± 0.7 ahead, but that leaves out the races where dying cost it.
+- **Lives with search are level by the rule, and not longer.** 95% intervals, the ratios moved to the larger dial's rate:
+
+| Tetris rate | How | Second regrown dial | Larger dial 1 | Ratio |
+|---:|---|---:|---:|---:|
+| 59.9% | replays | 122,100 (109,400–136,200) | 126,800 (114,700–140,200) | 0.91 (0.78–1.06) |
+| 64.1% | direct play, 40M pieces | 23,800 (19,700–29,000), 108 deaths | 30,500 (24,600–38,000), 84 deaths | 0.79 (0.60–1.05) |
+| 64.1% | replays | 23,600 (21,600–25,900) | 24,400 (22,400–26,700) | 0.94 (0.83–1.07) |
+
+- **Both regrown dials die a little more often at 64% in direct play,** 100 and 108 deaths against 84. Together that isn't quite two standard errors.
+- **So the better parent doesn't carry its long life up to high rates.** What it gives is a few Tetrises over 10,000 pieces.
+
+[Races](results/grown-dial/search-2.csv), [replays](results/grown-dial/lives-search-2.csv), [direct play](results/grown-dial/lives-search-direct-2.csv), [rate table](results/grown-dial/rate-table-leg-2-2.csv), [log](results/grown-dial/log-leg-2-2.csv).
+
+**The first start's lives:**
 - **Lives with search, 06:50 UTC: no longer than the larger dial's.** At 60% the regrown dial makes 129,000 Tetrises a life (117,000–142,000) against 127,000 (115,000–140,000), both by replays. At 64.0%, direct play of 40 million pieces saw 100 deaths, 25,600 Tetrises a life (21,000–31,400), against 30,500 (24,600–38,000) from 84 deaths; replays say 27,300 and 24,400. So the parent's long life at 40% didn't carry over, and nothing here says the regrown dial dies more often either. ([Replays](results/grown-dial/lives-search.csv), [direct play](results/grown-dial/lives-search-direct.csv).)
 
 ## Spending the faster code on wider search for the larger dial (fixed 24 December, 04:00 UTC, before any of its races)
@@ -2682,6 +2717,7 @@ Two regrown dials, from `steady40-54` (seed 1) and `steady40-61` (seed 2, by Tur
 2. **If one leads, a check on blocks 26–27,** 512 races each: that dial at 97% and at 80%, and the larger dial at 97%. The dial at 97% is the candidate if it's ahead of itself at 80% by more than two standard errors and ahead of the larger dial at 97% at all. If it fails either, the candidate is the larger dial at 97%.
 3. **The candidate alone then goes to reserved blocks,** once, under its own plan and with the coordinator's yes. The best of several flatters itself on development races, so only those races say how much better it is.
 - **The first regrown dial leads (read 06:19 UTC):** 3.8 ± 1.4 ahead of the larger dial at 80% with luck out, 686.0 ± 1.0 against 682.2 ± 1.0. As played it's 1.5 ± 4.8 behind, 681.7 ± 3.8 against 683.2 ± 2.8, because it ended 46 of 512 races early against 34. In the 434 races both finished it leads by 3.7 ± 0.8 as played. ([Races](results/grown-dial/search.csv), `grown`.) The larger dial's check races at 97% can start now, as step 2 needs them either way.
+- **The second doesn't (07:28 UTC):** 2.3 ± 1.5 ahead, under the bar ([above](#the-second-start-from-the-other-40-player-fixed-24-december-before-its-training-the-first-starts-gate-is-known)). So the first regrown dial alone goes on to step 2.
 
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 
@@ -2898,6 +2934,8 @@ Asked by the coordinator, aiming at Andrew's mark of 25 million Tetrises a life 
 **Then direct play** of the quickest setting whose pooled estimate reaches 25M, if the coordinator agrees. It can't say much: at 25M Tetrises a life a death comes every 625M pieces. Four hours on four cores is about 460M pieces at 125 µs, so probably no death or one. It could catch a badly wrong estimate, not confirm a good one.
 
 **Changed at 06:20 UTC, agreed with the coordinator, with only the -10 setting finished:** no direct run. More replay seeds (53, then 54) for the best settings instead, on fresh pieces, so their pooled figure isn't the one they were picked on. If a better network arrives, by more than its owner's error, it goes before seed 52 at the best two or three settings.
+
+**Changed at 07:30 UTC, after seed 51's first pass:** the two-ahead settings are replayed again with 10, 20, 10 and 10 replays a board, not 10, 5, 5, 5. My mistake: about one replay in 20 reaches the next level, so 5 a board left a quarter as many boards at each stage, and 2 to 7 deaths at the end. All four fail the rule of 30 above, so none is used ([the thin rows](results/tetris-steady40-far-thin.csv)). The new counts should give about 70. The change is made for all four, whatever they showed.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 

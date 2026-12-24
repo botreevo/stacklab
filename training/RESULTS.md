@@ -4784,6 +4784,24 @@ That player is the 340 record's network with a price on dying. The pruner had ne
 
 [Play](results/pruner-losses/1000-pieces/play.csv), [offline tables](results/pruner-losses/1000-pieces/). By [`tools/pruneplay1000.sh`](tools/pruneplay1000.sh). The network is `tetris-only-1-by-losses-1-medium.net` at `PRUNE=99,.7018`.
 
+### A third round, and the best small network
+
+**A sharper target and more training take another 14% off the value the 340 pruner loses, 53% off the record player's in all. The same recipe takes 60% off for the best small network, but that's worth only 0.017 ± 0.004 Tetrises a race to it.** By Turbo9, 24 December ([third round](PLAN.md#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained), [small network](PLAN.md#the-same-for-the-best-small-network-fixed-24-december-0725-utc-before-any-labels)). Neither is raced yet.
+
+Value lost on new boards, at as many replies kept:
+
+| Player | New pruner | Against | No holes | One | Two or more | All |
+|---|---|---|---:|---:|---:|---:|
+| Record at 340 pieces | [`by-losses-3`](models/pruner/tetris-only-1-by-losses-3-medium.net) | the record player's | -27% | -46% | -54% | **-53%** |
+| | | `by-losses-1` | -8% | -13% | -14% | -14% |
+| Best small network | [`small-more-2-by-losses-1`](models/pruner/small-more-2-by-losses-1.net) | its present one | -59% | -61% | -59% | **-60%** |
+| | `by-losses-3`, not trained for it | its present one | -39% | -41% | -44% | -44% |
+
+- **Of four changes to the recipe, one helped:** aiming for a sharper choice, a temperature of 10 in place of 20, by 3% after 10,000 steps. More weight on what's lost, new boards, and counting what the kept replies lose in place of the favourite did not. How much of the 14% is the sharper target and how much 40,000 more steps isn't known.
+- **On play, the small network passes its mark only just,** 0.0165 against 0.015. 2,048 races on blocks 5,040 to 5,047, every changed choice played out 256 times: +0.008 ± 0.002 on boards with two or more holes, +0.009 ± 0.004 on the rest. It values 30 boards a move, and the pruner changes 0.4% to 1.1% of its choices. Time was 3% less for as many boards, not on a quiet core.
+- **A race of the small one alone couldn't show this.** 8,192 races measure to about ± 0.017. It costs nothing, so it's worth taking in with the next change to that player.
+- One seed each. `PRUNE=99,.7476` for the small one. [Tables and play](results/pruner-losses/), by [`tools/prunesmall.sh`](tools/prunesmall.sh).
+
 ## Is the student wrong about the boards search asks for?
 
 **Not in any way found here.** Andrew noticed that endless survivors never practise on the boards that kill them. At 340 pieces the networks learn from greedy play, but the best player uses them inside a search, so it could be asking about boards they never learned. 9,482 boards from 628 games were each played on, with fresh pieces, twice by the searching player (the student, adaptive 0.002, two ahead) and four times by the greedy one.

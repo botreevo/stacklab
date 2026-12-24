@@ -694,7 +694,7 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 ##### The same players at 10,000 pieces
 
-**With nothing trained for it, the recipe's players make 603 Tetrises in 10,000 pieces, 87.9 ± 2.1 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) in equal time. Dying is more than the whole gap: in the races that both finish, the recipe's players make 30.1 ± 1.0 more.** They die about nine times as often.
+**With nothing trained for it, the recipe's players make 603 Tetrises in 10,000 pieces, 87.9 ± 2.1 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) in equal time. Dying is more than the whole gap: in the races that both finish, the recipe's players make 30.1 ± 1.0 more.** They die about nine times as often for each piece played.
 
 512 races of 10,000 pieces each on development blocks 24–25, the same pieces for all, once, by a [plan fixed beforehand](PLAN.md#arm-a-with-both-seeds-of-the-finished-recipe-fixed-24-december-1145-utc-before-its-prices-and-any-race). Luck out by high dial 1. ± is race luck.
 
@@ -714,7 +714,8 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 - **What dying lost** is the pieces a player didn't get to play, times its own Tetrises a piece. The recipe's players lose 125 ± 7 more to it than the record player does, against a plain gap of 95 ± 7. The other 30 go the other way, because they build for Tetrises more boldly.
 - **So there's something to trade.** The recipe's network plays as if a death cost only what's left of 340 pieces. A higher price on dying would give up some of those 30 and could win back part of the 125. How good that trade can be isn't measured here: the record player's own dial sits at one end of it, 30 fewer and 5.5 deaths a million.
-- **The deaths come evenly through the race.** Half of them have over 4,768 pieces left, about what a steady risk gives. It isn't trouble at the start.
+- **The risk is steady:** 43 and 40 deaths a million pieces before the last 340, the same in every stretch of 1,500, against the record player's 3.7. It isn't trouble at the start. In the last 340 it jumps to 264, about 30 of each seed's 200 deaths. The network sees the end coming there, and dying costs little.
+- **What it would take to catch up:** at 73 Tetrises for every 1,000 pieces, about 11 deaths a million would bring it level with the record player, if the safety cost no Tetrises. That's a sum, not a measurement.
 - **The seeds differ here:** 13.6 ± 3.8 apart with luck out, though not plain (+5 the other way), and they die equally often. With so many deaths the judge takes out less of the luck, so I wouldn't rank them.
 - **Equal time:** 1.019 ± 0.006 and 1.010 ± 0.005 of the record player's time a move, at [prices](results/recipe-10000/prices.csv) of .00018858 and .00021996, set before any race.
 

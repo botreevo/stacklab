@@ -18,7 +18,7 @@ It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, A
 4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
 5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
 
-**What it costs:** 3.3 hours on four cores, 13.3 core-hours held and 10.1 used.
+**What it costs:** 3.3 hours on four cores, 13.3 core-hours held and 10.1 used. That was with a longer pruner fit. [The shorter one it has now](#a-shorter-pruner-step) should take 40 minutes off.
 
 **What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from two new seeds](#the-whole-command-from-a-new-seed). The second made 24.20, 0.19 ± 0.01 behind. The settings are in [`tools/simple.sh`](tools/simple.sh).
 
@@ -686,6 +686,30 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 - **It agrees with what was known:** [networks of our own strength](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength) taught nothing beyond longer training, and [averaging strong networks](RESULTS.md#the-same-teachers-with-search) hardly beat the best one.
 - [Every race with its luck](results/tetris-full/rows-average-races.csv.gz).
 
+#### A shorter pruner step
+
+**The pruner's fit can be cut from 50 minutes to 10 at no cost found: +0.001 ± 0.012 Tetrises a race, 95% range −0.02 to +0.02. The pruner itself has to stay: without it the player is 0.094 ± 0.013 worse in equal time.** [The rules](PLAN.md#can-the-recipes-pruner-step-be-cut-or-dropped-fixed-24-december-0614-utc-before-any-of-these-pruners-tables-or-races) were fixed before the pruners were made.
+
+The finished player of seed 20261224 with different searches. 340 pieces, blocks 256–287, 8,192 paired races a side, once, luck taken out, each at the record network's time a move. ± is race luck.
+
+| Search | Tetrises | % of 34 | Less the recipe's own | 95% range | Plain | By the rule |
+|---|---:|---:|---:|---:|---:|---|
+| The recipe's own | 24.23 | 71.3 | | | | |
+| **Half the fitting steps** | **24.23** | **71.3** | **+0.001 ± 0.012** | −0.02 to +0.02 | +0.02 ± 0.04 | **passes** |
+| A fifth of the steps | 24.17 | 71.1 | −0.060 ± 0.013 | −0.09 to −0.03 | −0.10 ± 0.04 | fails |
+| Three times the labels | 24.25 | 71.3 | +0.021 ± 0.012 | −0.00 to +0.05 | −0.02 ± 0.04 | not shown to help |
+| Tetris-only 1's stopping table | 24.23 | 71.3 | −0.001 ± 0.002 | −0.01 to +0.00 | +0.01 ± 0.01 | not shown to help |
+| **No pruner** | 24.14 | 71.0 | **−0.094 ± 0.013** | −0.12 to −0.07 | −0.09 ± 0.04 | fails |
+
+- **Two things made the fit quicker:** half the steps, 19,250, and four threads for one. It took 610 s for 3,000. That takes 40 minutes and 2.7 core-hours held off the recipe. [`tools/simple.sh`](tools/simple.sh) now does this. It hasn't yet been run whole from a new seed with it.
+- **Without a pruner,** the network values every landing of every reply, 3,601 boards a move against 1,424. It can only afford to look further at 6.6 replies, not 10.7. Looking into one landing per reply was chosen over two on blocks 248–255 (+0.031 ± 0.027). Three wasn't tried.
+- **The stopping table hardly matters.** With the borrowed table, 88% of races ended with the same points and lines as with its own. Doubling the price of a look, which means much less searching, still left 62% the same on one block. So a cheaper table is being tried.
+- **So the first seed's 0.030 loss to a borrowed search wasn't its table.** More labels might win back some of it: 0.021 is within two errors of nothing.
+- **Topping out:** 16.3% for the recipe's own search, 15.9% with the shorter fit, 17.0% with no pruner.
+- **Limits:** one network, and one fit of each kind. The playouts used the first pruner for everyone.
+
+[Every race with its luck](results/tetris-full/pruner-step-races.csv.gz), [the choosing races](results/tetris-full/pruner-step-choosing.csv.gz), [prices](results/tetris-full/pruner-step-prices.csv), [fits](results/tetris-full/pruner-step-fits.csv), [`tools/pruner_step.py`](tools/pruner_step.py).
+
 ### The starting scale and the staggered clocks: the rule, written before the runs
 
 **Result, 23 December: only the starting scale goes.** Each part can go alone, but without both the result is unresolved: −0.20 ± 0.21 Tetrises a race over eight seeds. One seed built its well in the middle of the board and lost 1.63. So by the rule the output's weights now start like every other layer's, and the staggered clocks stay.
@@ -794,6 +818,7 @@ Rows only, trained from random weights, only the widths and their starting scale
 - **At 1,001 weights seeds decide almost everything:** 13.95 to 21.06 at 1 ms. The two with a right-edge well are the two strongest.
 - **More training changed the small sizes most.** The [first round](https://github.com/botreevo/turbostack/blob/4d925dd/training/RECIPE.md#with-search-at-equal-time-a-move), half the races at 27,800 updates, had 15.17 at 1,001 weights, 22.15 at 4,245 and 23.41 at 13,601.
 - **Times:** one price a size, set from timing alone on block 60 with nothing else running, so that the size's average is within 5% of 40 µs and 1 ms. Single networks differ, most at 1,001 weights. In the races, four at once, the 1 ms moves took 1.24 to 1.35 ms, with no steady trend with size.
+- **Once taught, 13,342 weights may be enough.** After [a lesson from the record network's search](RESULTS.md#what-teaching-adds-at-each-size) it makes 23.08 Tetrises at 40 µs and 24.09 at 1 ms, and 32,809 weights 23.11 and 24.11. That isn't settled: it's one network at 13,342, with columns as well as rows, a longer history and five times the positions, against two at 32,809. The lesson needs a stronger network, so it isn't part of the simple recipe.
 - **One pruner and one table for all sizes,** which favours the sizes near the one they were fitted to. [The next part](#is-the-time-better-spent-on-a-larger-network) races the two largest with the best player's pruner and table, at its time a move.
 - [Each network](results/recipe-size/search.csv), [every race](results/recipe-size/search-races.csv.gz), [timing](results/recipe-size/search-timing.csv) and [price checks](results/recipe-size/search-price-checks.csv). The picture is drawn by `tools/size_chart.py`.
 

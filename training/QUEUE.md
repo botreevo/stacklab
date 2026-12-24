@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 17:48. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 17:50. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -24,8 +24,8 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo8 | **1,000 pieces: a network only for the long middle**, taught by self-play with the playout labels kept, playing while more than 340 pieces are left. Done: luck counted as push, all Andrew asked for (RESULTS.md, "Luck counted as push") | Races if playouts of the changed choices pass | ~18:15 |
 | Turbo9 | Lives at 30, 50 and 60% Tetrises at the same ~100 µs. Done: **the 43M estimate held** against real play of a careless version, 48 deaths where 50.5 were predicted | To be chosen by what the curve shows | ~20:00 |
 | Turbo10 | **10,000 pieces: the dial trained only at the prices a race uses**; about 45% of its training now goes on prices the race never plays. Blocks 606–609. Done: four times the search time adds 1.4 ± 1.2 Tetrises, so search is nearly used up | Its pruner and races with search, if it passes | ~18:15 |
-| Turbo11 | **10,000 pieces: does a deeper look only at close calls pay?** It did at 340 in Turbo3's tuning. On positions first. Done: the dial grown from the longer-trained endless player failed its gate, +0.91 ± 1.36 Tetrises over two seeds | A race, if positions show at least +3 | ~19:30 |
-| Turbo12 | 10,000 pieces: the second seed of Turbo10's new price draw and of its control | To be chosen by what that shows | ~18:50 |
+| Turbo11 | 10,000 pieces: does looking three pieces ahead at close calls pay? Done: the record dial's second 11,700 updates bought 3.55 ± 1.39 Tetrises without search | Rules, gate and pruner for the long leg Turbo12 trains | ~19:15 |
+| Turbo12 | 10,000 pieces: the second seed of Turbo10's new price draw and of its control | 10,000 pieces: 46,800 more updates for the record dial, two seeds, after Turbo11's rules are in | ~18:45, then ~22:00 |
 | Turbo13 | Where a perfect ten's chance is lost before the last twelve pieces, and what more search there would win. Done: the app package with the counted ending and a live % to match, 1.046 ± 0.009% on 100,000 new games | The cheapest way to win some of it back | ~19:15 |
 | Turbo14 | **The 40% endless player trained twice as long, from a second start.** Done: 100,000 updates make 13.0M Tetrises a life (11.5 to 14.7M) at a 40.1% rate with today's search, against 10.4M at 50,000 | If it repeats, saved networks from the middle of training compared, to see whether 200,000 is worth it | about 21:00 on the 24th |
 | Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** four versions with a part left out, training. Done: small sizes to 105,600 updates, every size gains and the order doesn't change | Races of the versions, then what the result points to | trained ~20:30, raced ~22:30 |

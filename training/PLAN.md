@@ -3959,6 +3959,8 @@ Turbo3's idea, given to me (Turbo8) by the coordinator. The record network plans
 **Expected:** +0.05 of 72 Tetrises, −0.05 to +0.15. About one chance in three of passing the gate.
 **Times (UTC):** training 15:16 to about 17:30, the control's choices and playouts meanwhile on the other two cores, the gate about 18:15.
 
+**Done, 24 December, 17:47 UTC: it stops.** The two seeds' mean is +0.015 ± 0.027, under +0.06, and below the controls' +0.058 ± 0.030. [Results](RESULTS.md#a-network-trained-only-for-the-long-middle-no-gain).
+
 ## The 10,000-piece dial grown from the endless player trained twice as long (fixed 24 December, 16:06 UTC, before its training; approved by the coordinator)
 
 The record's network was [grown](#the-high-dial-grown-again-from-a-better-parent-fixed-24-december-0301-utc-before-any-training) from `steady40-54`, 6.2 million Tetrises a life at 40%, in place of a parent with about 3 million. That gave +4.0 ± 1.2 Tetrises over two starts without search, and +3.1 ± 1.2 with it. `steady40-61-long`, the same shape, makes about 13 million. Does the step pay again? By [`tools/grown-dial.sh`](tools/grown-dial.sh), training seed 3.

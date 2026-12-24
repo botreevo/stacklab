@@ -5213,6 +5213,29 @@ That player is the 340 record's network with a price on dying. The pruner had ne
 
 [Play](results/pruner-losses/1000-pieces/play.csv), [offline tables](results/pruner-losses/1000-pieces/). By [`tools/pruneplay1000.sh`](tools/pruneplay1000.sh). The network is `tetris-only-1-by-losses-1-medium.net` at `PRUNE=99,.7018`.
 
+### A network trained only for the long middle: no gain
+
+**Two copies of the record network, trained on only with 301 to 340 pieces left and used while more than 340 are, are worth +0.015 ± 0.027 Tetrises a 1,000-piece race by playouts. The mark was +0.06 and two errors, so they weren't raced.** By Turbo8, 24 December ([plan](PLAN.md#a-network-for-the-long-middle-of-1000-pieces-fixed-24-december-1520-utc-before-any-of-its-networks-was-looked-at)), Turbo3's idea.
+
+The record player is always told 340 pieces are left while there are more, which is 660 of 1,000 moves. Training for just that setting should have helped there, if anywhere.
+
+| Network used in the middle | Choices changed | Points a changed choice | Tetrises a race |
+|---|---:|---:|---:|
+| Middle only, deal 711 | 2.3% | +2.4 | +0.030 ± 0.030 |
+| Middle only, deal 712 | 2.3% | +0.1 | +0.001 ± 0.028 |
+| **Mean of the two** | | | **+0.015 ± 0.027** |
+| Every clock, `kept-701` | 1.0% | +8.0 | +0.046 ± 0.028 |
+| Every clock, `kept-702` | 1.0% | +13.1 | +0.071 ± 0.034 |
+| Mean of the two | | | +0.058 ± 0.030 |
+
+- **How:** 1,024 new races by the record 1,000-piece player (blocks 5,200 to 5,203), all 666,275 of their moves with more than 340 pieces left. Each choice that differed was played on 32 times from both landings, the same pieces for both, 30 pieces by the record player, deaths at 88 points a later piece.
+- **The controls** had the same self-play and labels, but at every clock, and were trained before this for 340 pieces. Middle-only training comes out 0.043 ± 0.022 below them. It changes twice as many choices and gains nothing from the extra ones. The controls themselves are just short of two errors, so they're no result either.
+- **Training was sound:** both runs did all 6,000 updates with about one death in ten updates and no burst of deaths at the start.
+- **A few dangerous boards decide such a measurement.** The ten largest moves hold about half the variance here, and held 94% in a first trial on 60,000 moves. There, two moves of one race cancelled and made the error by race look a third too small. So the error above is the larger of by race and by move.
+- **What this can't tell:** the judge is the record player, which leans to its own choices, so a small gain could be hidden. The new networks valued 1.2% more boards a move than the record, a little over the 1% planned, which would favour them if anything.
+
+[Every changed choice](results/middle/choices.csv.gz), made by [`results/middle/make.py`](results/middle/make.py). By [`tools/middle.sh`](tools/middle.sh) and [`tools/middlegate.sh`](tools/middlegate.sh).
+
 ### A third round, and the best small network
 
 **A sharper target and more training take another 14% off the value the 340 pruner loses, 53% off the record player's in all. The same recipe takes 60% off for the best small network, but that's worth only 0.017 ± 0.004 Tetrises a race to it.** By Turbo9, 24 December ([third round](PLAN.md#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained), [small network](PLAN.md#the-same-for-the-best-small-network-fixed-24-december-0725-utc-before-any-labels)). Neither is raced yet.

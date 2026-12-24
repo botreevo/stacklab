@@ -1,0 +1,23 @@
+rec         1  luck out 22.766  plain 22.811  rate 72.4%  topped 27.2%  less untaught +0.000 ± 0.000
+rec        .1  luck out 23.624  plain 23.650  rate 74.5%  topped 22.2%  less untaught +0.000 ± 0.000
+rec       .03  luck out 23.931  plain 23.907  rate 75.2%  topped 18.5%  less untaught +0.000 ± 0.000
+rec       .01  luck out 24.103  plain 24.131  rate 75.6%  topped 18.7%  less untaught +0.000 ± 0.000
+1e-3-2      1  luck out 22.915  plain 22.818  rate 72.6%  topped 24.6%  less untaught +0.149 ± 0.026
+1e-3-2     .1  luck out 23.736  plain 23.676  rate 74.7%  topped 19.8%  less untaught +0.112 ± 0.021
+1e-3-2    .03  luck out 23.955  plain 23.960  rate 75.3%  topped 16.4%  less untaught +0.024 ± 0.020
+1e-3-2    .01  luck out 24.151  plain 24.196  rate 75.9%  topped 15.6%  less untaught +0.048 ± 0.018
+1e-3-3      1  luck out 22.923  plain 22.877  rate 72.5%  topped 23.6%  less untaught +0.157 ± 0.026
+1e-3-3     .1  luck out 23.718  plain 23.735  rate 74.8%  topped 20.4%  less untaught +0.094 ± 0.021
+1e-3-3    .03  luck out 23.984  plain 23.908  rate 75.3%  topped 18.9%  less untaught +0.052 ± 0.020
+1e-3-3    .01  luck out 24.128  plain 24.137  rate 75.6%  topped 17.5%  less untaught +0.025 ± 0.018
+3e-4-2      1  luck out 22.923  plain 22.815  rate 72.5%  topped 24.2%  less untaught +0.157 ± 0.026
+3e-4-2     .1  luck out 23.708  plain 23.762  rate 74.8%  topped 19.9%  less untaught +0.084 ± 0.021
+3e-4-2    .03  luck out 23.960  plain 23.921  rate 75.3%  topped 18.1%  less untaught +0.029 ± 0.019
+3e-4-2    .01  luck out 24.143  plain 24.168  rate 75.8%  topped 16.3%  less untaught +0.040 ± 0.018
+3e-4-3      1  luck out 22.922  plain 22.880  rate 72.7%  topped 25.3%  less untaught +0.155 ± 0.026
+3e-4-3     .1  luck out 23.706  plain 23.722  rate 74.7%  topped 20.8%  less untaught +0.082 ± 0.021
+3e-4-3    .03  luck out 23.970  plain 23.913  rate 75.4%  topped 18.7%  less untaught +0.038 ± 0.019
+3e-4-3    .01  luck out 24.131  plain 24.223  rate 75.9%  topped 16.5%  less untaught +0.028 ± 0.018
+1e-3 less untaught, both seeds and all prices +0.083 ± 0.010
+3e-4 less untaught, both seeds and all prices +0.077 ± 0.010
+1e-3 less 3e-4 +0.006 ± 0.007

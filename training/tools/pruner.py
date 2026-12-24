@@ -4,7 +4,7 @@
 # Soft cross-entropy against softmax(-regret/TEMPERATURE) over each piece's landings; reports held-out regret of the top 1, 2, 3 and 5.
 import os,sys,time,math,numpy as np,torch,torch.nn as nn,torch.nn.functional as F
 out,H,R,D,secs,T=sys.argv[1],*map(int,sys.argv[2:6]),float(sys.argv[6])
-torch.set_num_threads(int(os.environ.get('THREADS','1')));steps=int(os.environ.get('STEPS','0'));torch.manual_seed(1)
+torch.set_num_threads(int(os.environ.get('THREADS','1')));steps=int(os.environ.get('STEPS') or 0);torch.manual_seed(1)
 dt=np.dtype([('rows','<u2',20),('l','<u2'),('n','<u2'),('g','<f2',380)])
 d=[np.memmap(f,dtype=dt,mode='r',shape=(os.path.getsize(f)//dt.itemsize,)) for f in sys.argv[7:]]
 # whole-file tail held out: later games than anything trained on

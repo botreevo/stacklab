@@ -1,0 +1,23 @@
+taught 40 0.14160 median of clean 42.12 of 16, fastest 40.10 us, 34.3 networks
+taught 40 0.15930 median of clean 41.35 of 16, fastest 39.48 us, 33.5 networks
+taught 40 0.17700 median of clean 40.51 of 16, fastest 37.95 us, 32.8 networks
+taught 40 0.19824 median of clean 39.32 of 16, fastest 36.02 us, 32.2 networks
+small 40 0.06168 median of clean 45.46 of 16, fastest 43.20 us, 44.7 networks
+small 40 0.06939 median of clean 41.60 of 15, fastest 38.89 us, 41.9 networks
+small 40 0.07710 median of clean 39.36 of 16, fastest 37.00 us, 39.5 networks
+small 40 0.08635 median of clean 37.18 of 16, fastest 35.94 us, 37.7 networks
+check taught 40 0.1851 median of clean 39.12 of 24, fastest 37.23 us, 32.5 networks 1.0000 1.0000 of the new one's time
+check untaught 40 0.1851 median of clean 38.91 of 24, fastest 37.57 us, 32.3 networks 0.9946 1.0091 of the new one's time
+check small 40 0.07363 median of clean 39.98 of 24, fastest 38.45 us, 40.5 networks 1.0220 1.0328 of the new one's time
+taught 100 0.01696 median of clean 115.07 of 16, fastest 110.66 us, 91.0 networks
+taught 100 0.01908 median of clean 108.38 of 16, fastest 105.68 us, 85.7 networks
+taught 100 0.02120 median of clean 100.62 of 16, fastest 97.59 us, 79.4 networks
+taught 100 0.02374 median of clean 94.91 of 16, fastest 91.65 us, 74.7 networks
+small 100 0.01200 median of clean 114.55 of 16, fastest 110.67 us, 108.7 networks
+small 100 0.01350 median of clean 109.10 of 16, fastest 105.63 us, 103.2 networks
+small 100 0.01500 median of clean 103.24 of 16, fastest 100.30 us, 97.3 networks
+small 100 0.01680 median of clean 96.35 of 16, fastest 92.79 us, 91.2 networks
+check taught 100 0.02165 median of clean 99.92 of 24, fastest 97.61 us, 78.7 networks 1.0000 1.0000 of the new one's time
+check untaught 100 0.02165 median of clean 98.60 of 24, fastest 96.49 us, 77.9 networks 0.9868 0.9885 of the new one's time
+check small 100 0.01535 median of clean 100.80 of 24, fastest 99.81 us, 96.2 networks 1.0088 1.0225 of the new one's time
+set

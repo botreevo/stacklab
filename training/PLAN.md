@@ -3620,4 +3620,6 @@ The 340 record came from teaching the network what its search finds behind the b
 
 **Stop 1 passed, read once, 13:48 UTC:** 13.0 ± 3.6 Tetrises a race, against 2. On 3,200 ordinary positions the search 5 ahead prefers another of the three landings 4.9% of the time. As said, that's its own opinion of the best of three, so it is a ceiling and not a forecast. On 1,280 dangerous ones it's 0.037 ± 0.016 Tetrises a move, 7.2% of the time.
 
+**Stop 2 made clearer, 13:52 UTC, before the fit:** the squared error of points and of log risk must each fall for all three kinds, and that of worth for *race* and *danger*. At *any price*, worth is ruled by a few doomed boards at 60,000 Tetrises a life: its correction is 234 Tetrises on average on a trial part, against well under 1 on ordinary race boards. I saw this in a 300-step trial on two small parts, where worth at any price got worse while points got better.
+
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.

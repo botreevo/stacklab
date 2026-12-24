@@ -4155,3 +4155,30 @@ By Turbo5, asked by the coordinator. At 340 pieces the record network gained fro
 - **I expect** e^G of 1.2 to 1.6. Rivals looked clearly worse than the player's choice on most of the trial positions. Done by about 20:45 UTC.
 
 Program: [`dangerroom.c`](src/dangerroom.c), driven by `tools/dangerroom.py`.
+
+## One curve of Tetrises against time at 340 pieces, and is the look a better use of time than plain search? (fixed 24 December, before any of its races; asked for by the coordinator at 19:27 UTC, who gave blocks 896–899 again for it)
+
+[The look four ahead](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) made 0.174 ± 0.039 more Tetrises than today's record player, for far more time. Would today's player do as well with plain search and that time? The [last curve](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move) was the previous record player's, on other blocks.
+
+- **Player:** today's record player, plain search up to three pieces ahead, only the settings below changed. The price on boards with holes stays about 0.66 of the other, as now.
+- **Races:** the look's own, 1,024 on blocks 896–899, luck out by taught seed 1. The usual setting and the look were played there already. Cheapest first. [`tools/timecurve.sh`](tools/timecurve.sh).
+
+| Name | Kept (with holes) | Replies | Price (with holes) | ms a move, trial |
+|---|---|---:|---|---:|
+| 0.2 | .7368 (.8336) | 3 | .006 (.004) | 0.21 |
+| 0.4 | .7368 (.8336) | 3 | .0022 (.00145) | 0.40 |
+| usual, played | .7368 (.8336) | 3 | .000425 (.00028) | 0.86 to 1.04 |
+| 2.4 | .95 (.95) | 3 | .0004 (.000264) | 2.2 |
+| 6 | .95 (.95) | 3 | .00005 (.000033) | 5.6 |
+| 20 | .95 (.95) | 6 | .00001 (.0000066) | 20 |
+| the look's time | .98 (.98) | 12 | .00000625 (.0000041) | about 66 |
+| the look, played | | | | 65 |
+
+- **How they were set:** by time only, on block 60, one job at a time, with no score looked at. .95, and .98 with 12 replies, are from the last curve. The last price is read off between two timings, 71 ms at .000005 and 93 at .0000025.
+- **The question:** the look less plain search at its time, same races, luck out. **More than three errors ahead:** the better use of the time. **Two to three:** probably. **Under two either way:** not told apart, and I say so. **Behind by more than two:** plain search is as good or better, and the record with time to think should be raced again with it.
+- **What it can't show:** the error should be about 0.04, so a lead under about 0.1 won't be settled. I expect 0.04, so most likely it isn't. More likely the answer is an upper limit on how much better the look could be.
+- **Plain search here is one way of spending the time,** picked without trying others at this length.
+- **Reading:** each setting once, when its 1,024 races are in. Early ones may go in the morning's digest. Nothing is changed or added for what they say.
+- **Times** are taken again at the end, one job at a time, all settings and the look in turn, on 16 races of block 60. If plain search's time is off from the look's by over 10%, it's said beside the answer.
+- **Plot:** Tetrises against time, as AVIF, with the numbers as CSV in `results/time-curve/`. Room below 0.2 ms for a faster player on the same races later.
+- **Cost:** about 12 core-hours, three hours on four cores. Most is the last setting.

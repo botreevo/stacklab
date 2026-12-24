@@ -1116,6 +1116,10 @@ Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten)
 - **The test,** once: 400,000 deals, seeds 12,000,000 to 12,399,999 (not 11,600,000 on, which would run into the seeds above). Both networks with Turbo6's .1 ms search, then with its .5 ms search on the first 100,000. Exact chances, paired. The main result is the first: how many more tens, in %, with its standard error. It counts as a gain if it's more than two of those. Time a move is measured for both, and they should match, since only the weights differ.
 - **If it gains,** a second round is worth asking about: labels by the new player from its own games.
 
+**The first four fits were spoiled by a few boards, and are run again** (24 December, 04:21 UTC, before any development result was read and before any test game). All 60,000 boards were labelled by 03:40. After the first time through, every fit got worse with more training, and so did its loss on its own training boards. The cause: labels are divided by the chance the search saw. On a handful of boards it saw that ten was already lost, about 7 in a billion, and the division made errors a million times too big. Nine boards of 55,313 carried practically all of the squared error of the landings' own values.
+- **The rule:** boards where the search saw less than 1 in 100,000 are left out. The lowest on the 3,000 checking boards is 3 in 100,000, so none of those goes.
+- **Everything else is as fixed above:** the four fits, picking, development and test. The development games begun with the spoiled networks were stopped unread.
+
 ## Goals networks for a phone (plan, 23 December, 18:10 UTC; no training until step 2's design is settled)
 
 Asked by the coordinator. The app needs step 1's player, and step 2's at every skill. How much of both fits in 13,000 or 4,000 weights? Turbo12.
@@ -1637,6 +1641,20 @@ Is it labels or size that keeps a network from learning the quarter of a Tetris 
 - **Cost:** about 20 core-hours on four cores, 13 of them for patterns. Each is read once its two seeds are done. [`tools/sees.sh`](tools/sees.sh)
 - **Changed at 01:36 UTC, before any result, at the coordinator's request:** patterns waits until holes, cells and their faster versions are read. It runs only if one of those helps by the rule above, and is dropped otherwise. The rule stays at 2.6 standard errors, as for five tests.
 - **Done, 24 December, 03:57 UTC: nothing helps.** Less the control: holes −0.004 ± 0.006, cells −0.008 ± 0.005, and with the faster rate 0.000 ± 0.006 and −0.009 ± 0.005 ([results](RESULTS.md#other-ways-of-reading-the-board-learn-no-more-from-the-playouts)). Patterns is dropped, and the price of labels only on boards with holes goes to the coordinator.
+
+### Do boards with holes learn more if they count for more? (fixed 24 December, 04:00 UTC, before its fits)
+
+Boards with two or more holes hold 28% of what a perfect learner would gain over the start, and 42 ± 7% of what it would gain over the best player's network, but are under a tenth of the labels. Labels made only there would cost about 12 core-hours for eight times as many. This asks first, with the labels we have, whether more attention there teaches more. Agreed with the coordinator. No new labels, no races.
+
+- **Fit:** the best player's start, 781,118 labels, recipe and 21,303 steps. Positions with two or more holes count 8 times as much as the others, and the weights average 1. Seeds 1 and 2. The control is the best player's network and its second seed. [`tools/holed.sh`](tools/holed.sh)
+- **Judged** on the same held-out positions, seeds averaged, less the control: 1,359 with two or more holes, and all 15,367.
+- **It clearly rises** if, on boards with holes, the gain beats the control's 0.008 by at least 0.01 Tetrises a race and by more than two standard errors, with both seeds above both of the control's.
+- **It costs nothing elsewhere** if, over all positions, the gain isn't below the control's 0.060, and the error left in the search's gaps isn't above the control's 714 by more than two standard errors.
+- **Both are needed.** Then the 12 core-hours of labels are worth discussing. Otherwise the subject is closed.
+- **Reasons to doubt it:** [weighting holes 3 times](RESULTS.md#teaching-the-network-the-searchs-own-opinion) didn't help another kind of label, and training more on difficult positions was level to worse in self-play.
+- **Weak points:** counting labels more isn't having more of them, as the same noise is learned harder. So a no here says less about new labels than a yes would.
+- **Expected:** +0.002 on boards with holes, and slightly worse over all.
+- **Cost:** under 2 core-hours.
 
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
@@ -2290,6 +2308,8 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 - **If it's level or better,** a second start is next, with the coordinator's yes. If it's worse, it's written up and closed.
 - One start can't show that the recipe is reliable, and the dial's figure with search is one seed too.
 
+**Worse, so it's closed (04:09 UTC, 24 December).** With search it makes 54,800 Tetrises a life at 60.2%, 0.45 times the dial's at the same rate ([results](RESULTS.md#one-stage-from-random-weights-at-a-60-tetris-rate-it-holds-the-rate-and-lives-half-as-long-as-the-dial)).
+
 ## What does the app lose by counting pieces in a game that counts lines? (fixed 24 December, 00:39 UTC, before any training or scored race)
 
 **Done, 03:12 UTC on 24 December: it passes,** +298 ± 33 points a game, of which 184 ± 32 is the lines and the rest is longer training ([results](RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game)).
@@ -2412,6 +2432,33 @@ The confirmed 10,000-piece player, the [larger dial](RESULTS.md), grew out of a 
 - **If it passes, leg 2:** 11,700 more updates the same way, its own rate table and its own pruner. Then 512 races with search on blocks 24–25 (best 3 landings two ahead, 1 reply, kept to 80%), beside the finished larger dial with the same search. A lead of at least 3 and more than two standard errors is worth a second seed or a reserved block, for the coordinator to choose.
 - **Beside it, however the races go after a pass:** lives with search at 60% and 64%, against the larger dial's 127,000 and 30,500 Tetrises.
 - **Weak points:** one seed. The parent learned at a discount of .99 without fresh starts after death, and what made it good at 40% may not carry to 65%. The old line had 19,500 updates before leg 1, so total training differs too.
+
+- **Gate passed, 03:59 UTC:** 626.1 ± 1.0 against 622.4 ± 1.0 with luck out, a lead of **3.7 ± 1.4** over 1,024 races without search (as played 626.0 and 620.6, ± 3.2). It clears the bar of 3 narrowly. It topped out in 144 races, the other in 136; no race had none. [Every race](results/grown-dial/gate.csv). Leg 2 is running.
+
+### The second start, from the other 40% player (fixed 24 December, before its training; the first start's gate is known)
+
+Turbo11 runs the same from `tetris-s24-36-24-96-steady40-61.bin`, which makes 5.6 million Tetrises a life at 40%. Same settings, updates and races as above, and another training seed. The larger dial's 1,024 gate races are the stored ones ([every race](results/grown-dial/gate.csv)); only the new dial plays.
+
+- **Gate, on both starts taken together:** for each race, the mean of the two grown dials' Tetrises less the larger dial's, luck out. **They pass if that leads by at least 3 and by more than two standard errors.** The first leads by 3.7, so the second needs about 2.3. Then leg 2 runs even if the second alone is under 3. If the two together fail, the second stops there. Each start is also reported alone.
+- **What this can't rule out:** the first start is in the average, and it's known to have passed. So the second's own lead is the clean repeat. The error counts races, not how much training runs differ, which two starts show only roughly. The larger dial is one seed at this point of its training.
+- **Leg 2,** if they pass: 11,700 more updates, its own rate table and pruner, then the same 512 races with search on blocks 24–25 as the first start.
+- **Lives with the usual search, once leg 2 is done,** against larger dial 1, by the same tools and settings ([its table](RESULTS.md#the-dial-for-high-tetris-rates-played-endlessly-with-search)):
+
+| Tetris rate | Search, best 3 one ahead, above | How | Larger dial 1, Tetrises a life |
+|---:|---:|---|---:|
+| 60% | -7 | replays, 4M pieces, seed 47 | 126,800 (114,700–140,200) |
+| 64% | -6 | direct play, 40M pieces | 30,500 (24,600–38,000), 84 deaths |
+
+- **Prices** come from its own rate table. Lives are moved to the dial's rate by the slope between the dial's own two lives, about 1.4 a point, and the raw figures are given too.
+- **A better parent shows** at a rate if this dial makes at least 1.3 times the larger dial's, with the 95% interval above 1. From 1/1.3 to 1.3 is level, and below that is worse. At 1.3 or more with an interval that reaches 1, it isn't settled.
+
+## Spending the faster code on wider search for the larger dial (fixed 24 December, 04:00 UTC, before any of its races)
+
+With `SWIFT`, the confirmed player takes 0.63 ms a move in place of 1.01. Its pruner keeping replies up to 97% in place of 80% takes 1.02 ms, so it fits in the old time. On 64 development races it led by 6.0 ± 3.8.
+
+- **Races:** the larger dial kept to 97% and to 80%, 10,000 pieces, blocks 24–25, 512 races each, luck out, once. The 80% races are also what the grown dial meets with its own pruner, so the two answers share one opponent's races.
+- **Worth asking for a reserved block** if 97% leads by at least 3 Tetrises and more than two standard errors.
+- **What it would be:** a better player at the old time, not at equal time. The 80% player at the new speed takes 0.6 of its time.
 
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 

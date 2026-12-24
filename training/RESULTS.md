@@ -3761,7 +3761,7 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 
 - **Playouts and depth find the same mistakes.** Either gets about 0.19 on its own, and both together little more.
 - **More playouts hardly help after a look:** 16 do as well as 128, within the errors.
-- **Why it's better than [more time for the ordinary search](#what-a-faster-player-buys-tetrises-against-time-a-move),** which made +0.136 ± 0.033 at 77 times the time: probably because it keeps 95% of the pruner's odds and spends only on close calls. That wasn't separated.
+- **Not shown to beat [more time for the ordinary search](#what-a-faster-player-buys-tetrises-against-time-a-move),** which made +0.136 ± 0.033 at 77 times the time. I first wrote here that it was better, and gave a reason. The difference is within the errors.
 - **The "weighted" value** isn't just the deepest one. It's 1.9 times the four-ahead gap less 1.3 times the three-ahead one, so it carries on in the direction the values were moving.
 - **The first try was a lesson in picking.** Settings chosen on one half of 2,336 calls made +0.27 to +0.31 there and +0.18 to +0.19 on the other half. Those figures also counted 143 close calls a race, an old figure, where there were 127, so they're about a tenth too high.
 - **Who plays on matters.** Greedy play costs 19 times less than the label player at .01 but explains about a quarter as much of what the judge says. The label player at .03 explains as much as at .01, for 2.6 times less work.
@@ -3787,6 +3787,10 @@ As printed: [second try](results/think/second.txt), [first try's held-out half](
 - **Plain, it had the better luck,** so expect about the smaller figure.
 - **It thinks rarely.** A race has 85 close calls of 340 moves, and the look changes 13 of them.
 - **The times are from four races at once on this machine,** where the record player took 1.4 ms and not its usual 0.8. On a quiet core I'd estimated 57 ms for the look. The ratio is what to trust.
+
+- **It isn't shown to be a better use of the time than ordinary search.** That made [+0.136 ± 0.033 at 77 times the time](#what-a-faster-player-buys-tetrises-against-time-a-move), on other blocks and over the record player before this one. The look's lead on that is 0.04 ± 0.05.
+
+**The cheaper look isn't worth racing.** Looking only three ahead makes about +0.10 on the stored positions (0.104 ± 0.018 with weights fitted on other races), at 14 to 15 ms a move against 0.9 to 1.0 for the record player timed beside it. Ordinary search has made +0.095 ± 0.017 at 2.4 ms and +0.123 ± 0.025 at 5.7. Trying fewer rivals, those within 35 points two ahead, brings it to about 8.5 ms but the estimate to +0.065. Timed on 16 races of block 60, one at a time. `LOOK` with a third number of 0 plays it.
 
 To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace.c`](src/lookrace.c) and sets `LOOK`. [As printed](results/think/race896.txt), [every race](results/think/race896).
 

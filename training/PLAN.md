@@ -4021,6 +4021,8 @@ The tuning missed its mark, but [the look without playouts](RESULTS.md#a-340-pie
 
 **Done 24 December, 19:14 UTC: it passes.** +0.174 ± 0.039 Tetrises a race, luck out, 4.5 errors, at 90 ms a move against 1.40 in the same races ([results](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time)). The job hit its two-hour limit with 228 of 256 files in and went on from there; nothing was read before all were.
 
+**The three-ahead look alone: dropped before any race, 24 December.** I'd guessed a few ms a move. It takes 14, for an estimated +0.10 that ordinary search already makes in 2.4 to 5.7 ms. See the same results.
+
 - **The race's own cost** at a second a move would be 48 core-hours, 12 on four cores. I'll weigh that when the settings are known: half a second is likelier.
 - **I expect** +0.25 to +0.35 in the race. The error should be about 0.05, so +0.15 alone wouldn't pass.
 

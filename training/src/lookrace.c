@@ -1,7 +1,7 @@
 // lookrace FIRST LAST MODEL : 340-piece races (blocks as race.c) by the record player looking further at its close calls (PLAN.md, "The strongest 340-piece player with time to think")
 // Its choice (decide, MORE_ON_HOLES) and up to nine rivals within MARGIN points two ahead are valued three ahead (ahead(..,2), keeping DEEP of the pruner's odds). Rivals more than
 // WITHIN behind there are dropped, and the rest valued four ahead (FARTHER). LOOK=a,b,c,d: a rival is worth a, b and c times its gaps two, three and four ahead, plus d; the choice 0.
-// The best is played. Without LOOK it's the record player. Prints race.c's lines, then close calls, moves changed, landings looked at four ahead, and seconds. TIMES and RACES as race.c.
+// The best is played. With c 0 nothing is looked at four ahead. Without LOOK it's the record player. Prints race.c's lines, then close calls, moves changed, landings looked at four ahead, and seconds. TIMES and RACES as race.c.
 // CHECK=seed,races plays src/thinkbank.c's races instead, by the record player's own choices, and prints race, pieces left and what would be picked (0: its choice).
 #define main race_main
 #include "race.c"
@@ -17,7 +17,7 @@ static Board lookFurther(Board b,int piece,int h,Board chosen,int *pick){
  memset(memo,0,sizeof memo);massReplies=deep;for(int i=0;i<k;i++)g[1][i]=(c[i].score-b.score)+ahead(c[i],h-1,2);
  for(int i=1;i<k;i++)if(g[1][i]>g[1][0]-within){c[m]=c[i];g[0][m]=g[0][i];g[1][m++]=g[1][i];}
  if(m>1){
-  memset(memo,0,sizeof memo);massReplies=farther;float top=0;for(int i=0;i<m;i++)g[2][i]=(c[i].score-b.score)+ahead(c[i],h-1,3);
+  float top=0;if(line[2]!=0){memset(memo,0,sizeof memo);massReplies=farther;}for(int i=0;i<m;i++)g[2][i]=line[2]!=0?(c[i].score-b.score)+ahead(c[i],h-1,3):0;
   for(int i=1;i<m;i++){float w=line[3];for(int d=0;d<3;d++)w+=line[d]*(g[d][i]-g[d][0]);if(w>top){top=w;best=i;}}
   close_++;looked+=m;changed+=best>0;*pick=best;
  }

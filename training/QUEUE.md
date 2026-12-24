@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 11:59. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 12:13. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **Long lives with a larger network:** 318,862 weights, 2.8 times the benchmark's, in the same one-stage 40% recipe. It stops at 7,000 updates if it isn't level with the benchmark's recipe there. Done: both columns and size matter; at equal time three times the weights made 4.6 times the Tetrises a life | Turbo15's three 92,497 networks at 52,800 updates come first when they land, timed and raced at the record network's time | about 13:30 to 13:45 on the 24th; passed its check at 7,000 updates |
+| Turbo7 | **Long lives with a larger network:** 318,862 weights, 2.8 times the benchmark's, in the same one-stage 40% recipe. It stops at 7,000 updates if it isn't level with the benchmark's recipe there. Done: both columns and size matter; at equal time three times the weights made 4.6 times the Tetrises a life | Turbo15's three 92,497 networks at 52,800 updates come first when they land, timed and raced at the record network's time | trained about 12:55, result at equal time about 14:30 on the 24th |
 | Turbo1 | **1,000 pieces: the new pruner,** 28,672 development races. Done: more time on boards with holes gains 0.169 ± 0.054 Tetrises in the time the record took | One confirmation of the best combination, on blocks 700-731, plan first | about 13:20 on the 24th |
 | Turbo2 | **340 pieces: confirming a stronger player,** 24,576 fresh races at the record's time. Turbo9's third pruner and wider search on boards with holes led by 0.034 ± 0.010 Tetrises over 12,288 races, 2.5 errors by blocks | Turbo11's network in the same player, if its error falls | about 13:45 on the 24th |
 | Turbo3 | **Can learning from its own search make the 40% endless player live longer?** 4,000 more updates with the search choosing the moves, against the same without it. Done: teaching adds about 0.25 Tetrises at 40 µs at every size, and 13,342 weights end level with 32,809 (RESULTS.md, "What teaching adds at each size") | The same two pieces ahead, if one ahead helps and Turbo9's pruner makes it cheap | about 14:45 on the 24th |

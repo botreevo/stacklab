@@ -3049,6 +3049,8 @@ Approved by the coordinator. [Search is close to used up](RESULTS.md#search-is-c
 - **Weak points:** the second seed repeats leg 2 only, not leg 1. Higher prices die less, so training sees fewer deaths, and the forecast of risk may get worse. It should be worse at endless play, so it would be for 10,000 pieces only.
 - **Expected:** +1 to +4, a guess. The middle is likeliest.
 
+**Seed 1, read 18:33 UTC: the new draw leads by 3.4 ± 1.3 with luck out, 2.7 standard errors, so it's in the middle and seed 2 decides.** 1,024 races without search on blocks 606–609, read once, before anything of seed 2 was opened. The new draw made 635.9 ± 2.7 Tetrises, 633.4 ± 0.9 with luck out, 66.1% of lines as Tetrises, 149 races ended early; the record network 630.7 ± 2.8, 629.9 ± 0.9, 65.6% and 146. No race had none. As played the lead is 5.2 ± 4.0. [Every race](results/grown-dial/race-draw.csv), read by [`racedraw.py`](tools/racedraw.py).
+
 ## Does the 10,000-piece record still gain from more time? (fixed 24 December, 12:51 UTC, before any of its races)
 
 **Done, 16:44 UTC: step A leads by 1.4 ± 1.2, under its bar of 3, so it stops and step B isn't played.** Search is close to used up at 10,000 pieces for this network: 4 ms a move could still add between −1.0 and +3.8 Tetrises, 95% range ([results](RESULTS.md#search-is-close-to-used-up-at-10000-pieces-for-the-record-network)).

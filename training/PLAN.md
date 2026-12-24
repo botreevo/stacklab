@@ -1711,6 +1711,7 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Weak points:** changed boards are made by hand, and some may be ones the player rarely reaches. A share of 0.7 one cell away says nothing about boards ten cells away. Playouts stop after 10 pieces.
 - **Expected:** a 0.7, b 0.9, c 0.6, d 0.4.
 - **Cost:** under 1.5 core-hours. [`tools/alike.sh`](tools/alike.sh), read by [`tools/alike.py`](tools/alike.py)
+- **Done, 24 December, 05:19 UTC: real and the same for another player, but jagged.** e 0.94 ± 0.06, a 0.97 ± 0.05 (high), b 1.00 ± 0.04, and the mean of c and d 0.38 ± 0.10 where the search moves little ([results](RESULTS.md#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it)). One cell changes the game's true values just as much, so this says why labels teach slowly, not that no network could hold it.
 
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 

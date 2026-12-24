@@ -3470,6 +3470,30 @@ Same start, 781,118 labels, recipe and steps as the best player's network, which
 
 [Every held-out landing, with these two networks' values beside those above](results/playouts/sees.csv.gz) · [everything printed](results/playouts/holed.txt) · [`holed.sh`](tools/holed.sh)
 
+### Is the rest learnable? It's real, whoever plays on, but one cell changes it
+
+**What playouts know and the best network doesn't isn't noise, and isn't a habit of the player that plays on: another player's playouts find the same, 0.97 ± 0.05 shared. But change one or two cells of the surface and only about a third of it is left.** By the [rule](PLAN.md#is-the-rest-learnable-fixed-24-december-0504-utc-before-any-of-its-shares-were-seen) that's jagged: each label says little about any board but its own. No fits, no races.
+
+2,000 held-out positions, each played out again in five ways on new deals, 64 playouts of 10 pieces a landing. The leftover is a rival landing's playout gap to the player's choice, less what the best player's network makes of that board. Shared is a correlation with the playouts' noise taken out, so 1 is all of it:
+
+| Played out again | Leftover shared | The search's own gap shared | Leftover shared, where the search moves its gap by less than 10 points | Rival landings there |
+|---|---:|---:|---:|---:|
+| the same board (the ceiling) | 0.94 ± 0.06 | 1 | 0.94 ± 0.06 | 2,835 |
+| the same board, another player | 0.97 ± 0.05 | 1 | 0.97 ± 0.05 | 2,835 |
+| 4 fewer pieces left | 1.00 ± 0.04 | 0.99 | 1.02 ± 0.04 | 2,755 |
+| one cell more or less | 0.39 ± 0.06 | 0.26 ± 0.02 | 0.48 ± 0.13 | 560 |
+| one cell more and one less | 0.29 ± 0.05 | 0.16 ± 0.02 | 0.28 ± 0.14 | 327 |
+
+The mean of the last two decides: 0.38 ± 0.10 where the search moves little, against a limit of 0.5. The 95% range is 0.19 to 0.56, so it's likely but not certain to be under the limit.
+
+- **Cheap playouts are good enough.** The other player was trained from random weights and never taught by the first, yet it finds the same leftovers. So labels from a stronger player wouldn't be better labels in kind.
+- **One cell is a big change in this game.** It moves the search's own gap between two landings by 34 points (median), about as much as a whole gap. The playouts' own gap is just as local, 0.23 shared after one cell. So the leftover isn't more jagged than the game: networks do learn values this local, but from far more boards in self-play than these labels have.
+- **So this doesn't show that no network could hold it.** It shows why labels teach so slowly. Each is mostly luck, which has to be evened out over neighbouring boards, and neighbours share little. It fits what was found above: 0.014 more for twice the labels, and nothing for more weights or other readings.
+- **What the best player did learn from playouts is smoother** than what's left: 0.85 and 0.70 shared on the boards the search thinks alike.
+- **Weak points:** the changed boards are made by hand, and the network errs more on them (its leftovers vary 1.8 and 2.3 times as much), so some are boards it rarely sees. 275 of 2,275 positions looked at had fewer than 20 pieces left or no cell that could be changed.
+
+[Every landing in all six sets](results/playouts/alike.csv.gz) · [everything printed](results/playouts/alike.txt) · made by [`alike.sh`](tools/alike.sh), read by [`alike.py`](tools/alike.py)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

@@ -956,6 +956,23 @@ Its goal of 5 is made in 59.9% against 52.3% of games at weight 24, and 8.9% aga
 - **Better** if the mean of the 12 differences in how often the goal is made is above zero by more than two standard errors for each of the two networks. If only one is, it isn't confirmed.
 - **The top:** weight 0, goal 5, deals 5,600,000 on, 16,000 games for each, enough for a standard error near a quarter of a point. It holds if a loss of a point is ruled out: the difference less two standard errors is above -1. It's a loss if the difference is below zero by more than two.
 
+**Result, 02:33 UTC: better at the same handicap, on both networks. The top is not held.** ([every comparison](results/strengths-confirm.csv), [the networks](models/strengths-trial/))
+
+- **Same share of the say:** the trained networks make their goal more often by 3.95 ± 0.32 points (first) and 3.22 ± 0.33 (second), the mean of the 12. Confirmed by the rule above.
+- **Most of it is at the stronger settings and goals that are neither sure nor hopeless,** 6 to 8 points. At weight 100 the two networks don't agree on any gain.
+- **Full strength lost:** 93.75% and 93.14% make 5, against 95.17% for today's network: -1.43 ± 0.23 and -2.03 ± 0.23 points. It makes slightly more Tetrises (6.0 against 5.9), but by the goal that's a loss.
+
+How often the goal is made, untrained to trained (first network), then the differences in points for the first / second network. Standard errors are 0.1 to 1.4 points:
+
+| Weight | Goal 1 | Goal 3 | Goal 5 |
+|---|---|---|---|
+| 32 | 94% to 96%, +2.2 / +1.8 | 77% to 82%, +4.5 / +6.1 | 32% to 40%, +8.4 / +6.8 |
+| 40 | 89% to 93%, +4.0 / +2.9 | 66% to 73%, +7.7 / +7.3 | 18% to 24%, +6.2 / +6.5 |
+| 64 | 72% to 75%, +2.5 / -0.8 | 25% to 34%, +8.4 / +7.8 | 2% to 2%, +0.2 / +0.7 |
+| 100 | 32% to 34%, +2.1 / -0.6 | 2% to 3%, +1.2 / +0.1 | 0% to 0%, -0.1 / +0.0 |
+
+**What follows:** full strength should be today's network itself, unchanged, with the trained one for every weaker setting. That's two files and not one network. Whether a full-length run would win the top back isn't known: these were 450 updates, averaged over all of them, where today's network was averaged over its last 3,000.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.

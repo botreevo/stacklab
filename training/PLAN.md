@@ -2144,6 +2144,17 @@ Every endless 40% network ends with a last quarter of its updates at a falling l
 - **Why nine:** a life from one seed carries an error of about 9.5%. Nine bring it to about 3.2% a network and 4.5% for a ratio.
 - **Longer life:** the average at 19,500 passes if it lives at least 1.15 times as long as the finished network, with the 95% interval above 1. One truly 1.25 times as good would pass 97 times in 100, one just 1.15 half the time, and one no better about once in a thousand.
 - **Cheaper:** the average at 14,625 passes if the low end of its 95% interval against the finished network is above 0.87. One truly as good would pass 87 times in 100, one at 0.9 about 12. That would save a quarter of the updates.
+- **Settings, fixed at 18:05 UTC before any life:** at 17:18 the run had matched the finished network's log to 14,600 updates, and the 100,000-update run's all the way to 19,500. One core, pruned build, four rounds:
+
+| | Price for 40%, Tetrises a life | Searches above | Time against the finished one |
+|---|---:|---:|---:|
+| Finished network | 1,910,045 | -14.6 | 39.4 µs |
+| 1,000 updates' average at 14,625 | 2,068,849 | -13.87 | 1.001 ± 0.005 |
+| 3,000 at 14,625 | 512,770 | -12.6 | 0.994 ± 0.008 |
+| 1,000 at 19,500 | 3,690,889 | -14.93 | 0.965 ± 0.005 |
+| 3,000 at 19,500 | 2,149,697 | -14.42 | 1.000 ± 0.005 |
+
+- **Why the thresholds differ:** a network's risk for a safe board is still falling at this stage, so an average, which lags, puts every board higher. `searchlives.py` starts its replays at a fixed risk of -13, and the 3,000 average at 14,625 puts every board above that. So each average's risk is moved by a constant (its last bias), and its price the other way by the same factor. That changes no choice: 300,000 pieces came out the same, count for count, for the three tried. Every network then searches above -14.6.
 - **One training run.** The finished network shares its path, so luck in the start cancels, but another seed could differ. A pass is a reason to try it on the longer runs, and I'd ask first.
 - **Cost:** about 6 core-hours to train and 4 to 6 to judge.
 

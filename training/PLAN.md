@@ -3027,6 +3027,8 @@ It comes before the larger dial, whose network may be replaced this morning. [`m
 
 **It passes offline** (11:00 UTC, 974,000 new boards). Value lost at equal replies against the small network's present pruner: -59% on boards with two or more holes, -61% with one, -59% with none (block errors 1 point or less). The large network's third pruner, taught nothing about this network, already has -44%, -41% and -39%, and training started from it. The test on play is running. Network: [`small-more-2-by-losses-1.net`](models/pruner/small-more-2-by-losses-1.net), [tables](results/pruner-losses/small/).
 
+**It passes on play, only just** (11:05 UTC): +0.0165 ± 0.0044 Tetrises a race, against 0.015 and two errors ([results](RESULTS.md#a-third-round-and-the-best-small-network)). My guess held: far less than for the record network.
+
 ### The same for the regrown dial at 10,000 pieces (fixed 24 December, 08:10 UTC, before any labels)
 
 Turbo10's [regrown dial](models/tetris-s24-36-24-96-high-dial-3.bin) plays with best 3, two ahead, 1 reply. Keeping 97% of replies in place of 80% gained its parent 6.3 ± 1.2 Tetrises a race, so its pruner also loses good replies.

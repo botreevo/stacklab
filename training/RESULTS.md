@@ -2563,6 +2563,30 @@ This separates the two changes in the test above. Same recipe, updates and judgi
 
 Network `models/tetris-s14-22-16-48-steady40-92-short.bin`, played at 152,788,520 points a life (127,324 Tetrises), from its [rate table](results/endless-small-columns/rates.csv). [Lives](results/endless-small-columns/lives.csv), [play](results/endless-small-columns/play.csv), [times](results/endless-small-columns/timing.csv), [starts](results/endless-small-columns/starts.csv), [log](results/endless-small-columns/log-92.csv). Rules in [PLAN.md](PLAN.md).
 
+#### A larger network, 318,862 weights: longer lives, but the time is better spent on search
+
+**At equal time the larger network makes 0.64 times as many Tetrises a life as the benchmark (0.53–0.76): 6.00M against 9.42M. By the rule set before training it fails.** With the same search it makes 1.26 times as many (1.06–1.50), so it's a real gain only when time is free, and a small one for 2.8 times the weights.
+
+Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as the benchmark, with every part five thirds as large: 40 filters, 60 for rows, 40 for columns and 160 hidden. Both keep the 3 best landings and look one ahead on risky boards. Replay seeds 47 and 48 with [`searchlives.py`](tools/searchlives.py), 16-bit build, 95% intervals.
+
+| | Weights | Searches above | Time a move | Seed 47 | Seed 48 | Together | Tetris rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Larger network | 318,862 | -10 | 74 µs | 5.72M | 6.33M | **6.00M (5.34–6.74M)** | 40.0% |
+| Benchmark, equal time | 115,670 | -14.6 | 71 µs | 10.41M | 8.62M | **9.42M (8.25–10.76M)** | 40.1% |
+| Benchmark, same search | 115,670 | -10 | 33 µs | 4.75M | 4.79M | 4.76M (4.18–5.43M) | 40.1% |
+
+- **Search is the cheaper way on from here.** Doubling the benchmark's time with search gives it 2.0 times the life. Spending it on weights gives 1.26. From 37,000 weights to 115,670 [it was the other way round](#columns-or-size-both-and-size-more).
+- **An early lead didn't last.** At 7,000 updates it made 872,000 (645,000–1,180,000), 2.6 times the two benchmark starts together (1.8–3.6), so it wasn't stopped there. Those two are 2.7 times apart.
+- **One start in four counted, against three in four for the benchmark's shape.** All four learned to make Tetrises, but three put their well away from the edge. Four a side is too few to call that a difference.
+- **Cost:** about 23 core-hours of training, against about 8 for the benchmark. The four starts took 9.5, and 7 of those went on the three that didn't count.
+- **One finished network,** so training luck isn't in the intervals. It may also need more updates: it had the same number, and [the benchmark's shape still gained](#one-stage-from-random-weights-held-at-a-40-tetris-rate) past 19,500.
+- **It agrees with an earlier try.** A [287,170-weight dial](#a-dial-at-287170-weights) also made about as many as the 115,670 for twice the time.
+- **The benchmark's 4.76M is a new estimate** of the same player. The older tool gave 4.07M (3.39–4.88M), and the two agree within their errors.
+- **No deaths in 2M ordinary pieces a seed for any of them,** nor in 1M others, so the lives rest on the replays.
+- **NES score:** 49.8% of max without search.
+
+Network `models/tetris-s40-60-40-160-steady40-103-short.bin`, played at 4,195,917,086 points a life (3,496,598 Tetrises), from its [rate table](results/endless-larger/rates.csv). [Lives](results/endless-larger/lives.csv), [at 7,000 updates](results/endless-larger/lives-at-7000.csv), [times](results/endless-larger/timing.csv), [play](results/endless-larger/play.csv), [starts](results/endless-larger/starts-at-4000.csv), [log](results/endless-larger/log-103.csv). Rules in [PLAN.md](PLAN.md).
+
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 
 **The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts, nor looking further ahead.** No player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. All were stopped by rules fixed beforehand, before any race.

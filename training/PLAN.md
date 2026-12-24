@@ -2099,6 +2099,10 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 ## Does a larger network live longer? 318,862 weights in one stage (fixed 24 December, 05:22 UTC, before any of these starts)
 
+**Result (14:02 UTC): it fails.** At equal time it makes 6.00M Tetrises a life (5.34–6.74M) against the benchmark's 9.42M (8.25–10.76M), 0.64 times. With the same search it's 1.26 times (1.06–1.50). [Full result](RESULTS.md#a-larger-network-318862-weights-longer-lives-but-the-time-is-better-spent-on-search).
+
+**An extra, planned after that result (14:06 UTC) and unable to change it.** The larger network only had light search. It gets as large a share of moves searched as the benchmark had, best 3 above -15.2 (7.0% of moves against 6.5%), and the benchmark a setting within 5% of its time, set on one core first. Same seeds, tool and build. It asks whether the larger network is worth having when both search a lot.
+
 In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the weights, 37,238 to 115,670, made 4.6 times the Tetrises a life at equal time. Does another step pay as well? Andrew wants to know, and the coordinator asked for about three times the weights.
 
 - **Shape:** 40 filters / 60 row / 40 column / 160 hidden, 318,862 weights, 2.8 times the benchmark's. Every part of its 24/36/24/96 grows by the same five thirds, so that only size changes. 160 also suits the 16-bit build, which needs thirty-twos.
@@ -3055,6 +3059,21 @@ The split above and the retrained pruner each gained about 0.025 Tetrises a race
 - **If confirmed,** it becomes the record player, and Turbo11's network is raced against it.
 
 **Read once, 13:59 UTC: confirmed,** +0.0420 ± 0.0073, 5.7 standard errors. By means of blocks the error is 0.0070, so the race error is used ([results](RESULTS.md#the-confirmation-on-24576-races)). It's the best player at 340 pieces. Turbo11's network chose no better than the present one, so it isn't raced, and blocks 100–115 stay unused by this player.
+
+## Can the record network be taught to play fast? (fixed 24 December, 14:05 UTC, before any of its labels but a 4,000-position trial, seeds 66000 and 66001)
+
+Teaching a network its own positions, valued by a two-ahead search, gained 0.27 Tetrises at 13,342 weights and 0.23 at 32,809 [at 40 µs a move](RESULTS.md#what-teaching-adds-at-each-size). The record network, 51,898 weights, hasn't had that lesson at fast settings. Its [search lesson](RESULTS.md#teaching-the-network-the-searchs-own-opinion) was on the boards a slow search ends on. Can it lead at 0.04 to 0.2 ms a move? Agreed with the coordinator.
+
+- **Lesson:** the record network's own races at price .1. 1,950,000 positions, twice what 32,809 had, its choice and up to three rivals within 75 points, as [`ownmoves.c`](src/ownmoves.c) prints them, valued by the same network two ahead at .01. Seeds 66001–66195, 66200 held out.
+- **Fit:** the same as there, through one piece of search, 106,240 steps, seeds 2 and 3. **Two rates,** 1e-3, the recipe's, and 3e-4, since this network has had more teaching and may be easier to spoil.
+- **Pick a rate:** both seeds of each at prices 1, .1, .03 and .01 on blocks 0–15, 4,096 races, luck out. The rate with the higher mean over seeds and prices goes on. If neither leads the untaught network by two standard errors on that mean, it stops there.
+- **Judge it on blocks 16–31,** 4,096 races a setting, the same pieces for all, read once: both seeds of that rate, the untaught record network and the best small network, `more-2` with its own pruner and table, at ten prices from no search to .00028 (nine for the small one). 16-bit builds. Times are taken for all settings mixed, five rounds. Between prices, straight lines in the logarithm of the time.
+- **The test, at 40 and at 100 µs a move:** the mean of the two seeds against the better, at that time, of the untaught network and `more-2`. It passes at a speed if it leads by at least 0.05 Tetrises and 2.5 standard errors. All other speeds are shown, not tested.
+- **One table at the end,** every player at 20, 30, 40, 60, 100, 200, 400 and 800 µs.
+- **Weak points:** 16–31 are development blocks, and the record network was raced there before. The taught network keeps the untaught one's pruner and table. Two seeds say little about how fits differ.
+- **I expect** +0.10 to 0.20 over the untaught at 40 µs, which only about catches `more-2` there, +0.05 to 0.10 at 100 µs, and nothing at 800.
+- **After it:** Turbo9's third pruner and the holes split at these speeds, on whichever network wins, under its own plan.
+- **Scripts:** [`fast_teach.sh`](tools/fast_teach.sh), read by [`fast_teach.py`](tools/fast_teach.py).
 
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 

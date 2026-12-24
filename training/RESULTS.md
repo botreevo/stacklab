@@ -7120,7 +7120,7 @@ Where the push lands, in % of the mean square:
 | The hunt | 0.54 | 1.32 | 2.88 | 0.065 | 0.095 | 0.107 |
 | TurboStack | 0.136 | 0.224 | 0.356 | 0.33 | 0.73 | 1.44 |
 
-- **(b) Every deal scaled by its own spread** gives exactly the push with no constant. In the hunt, 4,000 games a level: 11.1 ± 0.4, 31.1 ± 0.5 and 69.3 ± 0.5% at +5, +10 and +20 (app's ending 20.3, 51.5 and 89.8%). So it beats the new rule by 10 points at +10 and 37 at +20. It deals much more luck for it, 8.5 and 30 against 1.3 and 2.7, and leans just as hard where the pieces barely matter.
+- **(b) Every deal scaled by its own spread** gives exactly the push with no constant. In the hunt, 4,000 games a level: 11.1 ± 0.4, 31.1 ± 0.5 and 69.3 ± 0.5% at +5, +10 and +20 (app's ending 20.3, 51.5 and 89.8%). So with level 0's ending it's 3 points behind the new rule at +5, and 10 and 37 ahead at +10 and +20. It deals much more luck for it, 8.5 and 30 against 1.3 and 2.7, and leans just as hard where the pieces barely matter.
 
 [The hunt](results/luck/push-hunt.csv), [TurboStack](results/luck/push-app.csv), [push by pieces to come](results/luck/push-by-pieces-to-come.csv), [the plan and counting rules](PLAN.md#luck-counted-as-push-what-turbostack-deals-today-and-myths-at-the-same-push-fixed-24-december-1252-utc-before-any-hunt-was-played-the-apps-levels-1-2-and-5-had-been). [`tools/pushluck.sh`](tools/pushluck.sh), [`src/pushten.c`](src/pushten.c), [`src/pushapp.c`](src/pushapp.c).
 

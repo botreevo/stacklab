@@ -3875,6 +3875,7 @@ The end is now counted out. Where does the searching player still give chance aw
 
 - **Fit:** the same curves and the same way as for the counting player, on the 100,000 games above. The network's own chance and the average one piece ahead go in as before, so only the curves' numbers change.
 - **Test, once:** 100,000 new games by this player, seeds 45,000,000 on. It passes by the same marks: shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors. About 4 hours.
+- **The fit is fixed** (22:50 UTC, the first test games running and none read): [`chance-third-piece.json`](results/tens/chance-third-piece.json), the curves without the 64 extra weights, as before.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 

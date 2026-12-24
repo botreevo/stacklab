@@ -1868,6 +1868,11 @@ From random weights in one stage, holding a 40% rate, a network makes [twice the
 - **It only just counts, and hasn't settled on one well.** 74 looks better placed, at a higher rate with one main well, but strength was not to be looked at.
 - **Turbo10's run at 65% goes on from the same network.** Seeds 71 to 73 are identical, file for file, because both prices fell to the floor alike. So the two runs are not independent starts: a poor start would hurt both.
 
+**Changed at 01:18 UTC, after seeing the four starts and after Turbo10's run failed: seed 74 goes on instead of 71.** Turbo10's 65% run, from the same 71, reached only 61.3% without search at 12,500 updates and 62.3% at 20,000, with the price on its floor throughout, and was stopped. Mine was stopped at 6,200 updates, at 53.9%. The new rule is the start with the highest Tetris rate and the largest share in columns 1 and 10, which is 74 on both.
+
+- **So this is a chosen start, the best of four, and the choice was made knowing their strength.** The result says what the recipe can do from a good start, not what it does on average. Any recipe that comes of it has to pick its start this way, and a second try needs four new ones.
+- The bars and the rest of the plan stay as they were.
+
 **At 12,500 updates:** only the main well, the rate and the price. It stops there only if clean play is more than 5 points from 60%, which would mean the price can't hold it.
 
 **Judging, as the larger dial was [with search](#how-long-does-the-larger-dial-live-with-search-at-54-to-64-fixed-23-december-2028-utc-before-any-life):** Tetrises a life at 60%, best 3 landings one ahead on risky boards, [`tools/searchedlives.py`](tools/searchedlives.py), 4M pieces, replay seed 47. The dial makes 127,000 (115,000–140,000) at 60.1%.

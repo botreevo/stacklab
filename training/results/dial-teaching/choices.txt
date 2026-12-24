@@ -1,0 +1,2 @@
+race: 40000 positions, 2.5% chosen otherwise; new less old 0.000141 +/- 0.000061 Tetrises a move, 1.41 +/- 0.61 in 10,000
+danger: 10000 positions, 3.7% chosen otherwise; new less old -0.002483 +/- 0.009220 Tetrises a move, -24.83 +/- 92.20 in 10,000

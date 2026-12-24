@@ -3504,6 +3504,7 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 
 1. **Estimate first,** [`searchlives.py`](tools/searchlives.py), seeds 57 and 58, replays 10, 20, 10, 10, as for the four lives. If a life comes out under 0.5 or over 2.5 million pieces, the price moves ten times up or down, once, and that estimate counts instead.
    At 14:38 UTC, before any replay had been counted: the ordinary play that finds the starts is cut from 2 million pieces to 500,000. At this price it goes over -13 about 15,000 times a million pieces, 35 times as often as at 40%, so that's still over 7,000 starts.
+   **At a thousandth of the price (15:12 UTC): 4.9 million pieces a life (± 10%),** or 287,000 Tetrises at a 58.4% rate. That's over the limit, so by the rule the price goes down ten times more, to a ten-thousandth, and that estimate counts, whatever it is. [Data](results/real-lives/estimates.csv).
 2. **Then real lives:** 50 times the estimated life in pieces, fixed before they start, on fresh streams from 157001 (first written as 57001, which the estimate's own play on seed 57 uses; changed before either was read), and capped at four hours of four cores. All of it counts, however many deaths come.
 3. **Judged by** deaths seen over deaths expected, with both errors. **It holds** if that's within two joint errors of 1. If it holds, the four lives' interval is given again with this check's error added. If it fails, the 43 million is said to be unconfirmed, and the reason is looked for before estimating again. It isn't multiplied by the ratio, as a ratio found where lives are hundreds of times shorter needn't carry over (changed at the coordinator's asking, 14:23 UTC, before any estimate or real life was in).
 4. **What it can't show:** whether it still holds for a life several hundred times as long. Only the method and the build are checked.
@@ -3747,6 +3748,16 @@ The 340 record came from teaching the network what its search finds behind the b
 **Stop 2 made clearer, 13:52 UTC, before the fit:** the squared error of points and of log risk must each fall for all three kinds, and that of worth for *race* and *danger*. At *any price*, worth is ruled by a few doomed boards at 60,000 Tetrises a life: its correction is 234 Tetrises on average on a trial part, against well under 1 on ordinary race boards. I saw this in a 300-step trial on two small parts, where worth at any price got worse while points got better.
 
 **The control comes first, 14:33 UTC, with the fit running and nothing of it read:** Turbo3's endless player gained nothing from learning on its own search: 0.97 times (0.85–1.10) the lives of the same training without ([results](RESULTS.md#training-the-40-player-on-its-own-search-no-better-than-the-same-training-without)). So the same fit on labels 1 piece ahead, on the very same boards, is made before any race and goes through stop 3 too. **If stop 3 passes but the control does as well (less than two standard errors behind, paired by position file), I ask the coordinator before racing,** as any gain would then come from more fitting on these boards.
+
+**Stops 2 and 3 passed, read once, 15:09 UTC:**
+
+| Held-out boards | Squared correction learned: points | log risk | worth |
+|---|---:|---:|---:|
+| Race | 16% | 18% | 30% |
+| Danger | 34% | 33% | 39% |
+| Any price | 27% | 28% | 27% |
+
+With search, the new network chooses otherwise on 2.5% of 40,000 ordinary positions, and gains **1.41 ± 0.61 Tetrises a race** by the old network's look 5 ahead: over the mark of 1, and 2.3 standard errors. That's about a tenth of the ceiling of stop 1. On 10,000 dangerous positions it chooses otherwise on 3.7%: -0.002 ± 0.009 Tetrises a move, so not shown to be worse, but the error is wide. The control is being fitted ([figures](results/dial-teaching/)).
 
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.
 

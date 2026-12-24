@@ -85,8 +85,9 @@ int main(int argc,char **argv){
   return 0;
  }
  if(!strcmp(argv[1],"play")){
-  assert(argc==6);int rounds=atoi(argv[3]),length=atoi(argv[4]);unsigned seed=strtoul(argv[5],0,10);Place p[2];puts("position,setting,rounds,plain,luckless,first_died,second_died");
+  assert(argc==6);int least=getenv("BANDS")?atoi(getenv("BANDS")):0,rounds=atoi(argv[3]),length=atoi(argv[4]);unsigned seed=strtoul(argv[5],0,10);Place p[2];puts("position,setting,rounds,plain,luckless,first_died,second_died");
   for(long i=0;fread(p,sizeof p[0],2,stdin)==2;i++){
+   if(p[0].left<least)continue; // BANDS=k: only boards in band k or above, by what they stand to lose
    if(p[0].points<0||p[1].points<0||(!memcmp(p[0].landing,p[1].landing,40)&&p[0].points==p[1].points))continue;
    turn(p[0].setting);double plain=0,even=0;int died[2]={0};
    for(int r=0;r<rounds;r++){

@@ -4093,6 +4093,8 @@ More search, the search's own view and a longer-lived parent have each given not
 - **Four ahead comes after,** on the positions within that limit, if three ahead passes, or if it's above 0 by two errors but under 3. If three ahead isn't above 0 by two errors, it all stops.
 - **My guess:** +2 to +4, so it may miss.
 
+**Unsettled at first, 19:06 UTC, the gain unread:** the ten largest of 200,000 positions hold 63% of the variance (on dangerous boards 76% of 10,000). So 200,000 more are being made, seeds 1001-1200, as fixed above. **One thing added, still without the gain or any sign seen:** boards of band 3 and up, which stand to lose at least .8 of a Tetris, are 2% of positions and hold 53% of the squares. All their changed choices, in both halves and whatever they showed, get 240 more playouts on other pieces, pooled with the 24. Choosing by band and not by result keeps that fair. If the ten largest still hold over half after both, the answer is "unsettled" and it stops there.
+
 Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).
 
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)

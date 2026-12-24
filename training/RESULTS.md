@@ -2222,6 +2222,28 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **Cost:** about 13 core-hours with its four starts. The first start's 19 was partly a slower machine.
 - **All eight short starts learned to make Tetrises,** and five had an edge well by the wider rule. Two finished players don't show how often the recipe fails later on.
 
+#### Rows only at a 40% Tetris rate: about a ninth of the Tetrises at equal time
+
+**In endless play, a network that reads the board by rows only is much worse: 435,000 Tetrises a life (392,000–484,000) at equal time a move, against 4.07M for the benchmark.** By the rule set before training, that's worse (under 2.7M). At 340 pieces the same change [costs little](RECIPE.md#rows-only-at-full-length).
+
+Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as [the second start's short finish](#one-stage-from-random-weights-held-at-a-40-tetris-rate), with 16 filters, 24 for rows, none for columns and 64 hidden: 37,034 weights against 115,670. Both search the 3 best landings one ahead on risky boards. 95% intervals.
+
+| | Search above log risk | Time a move | Replay seed 47 | Seed 48 | Together | Benchmark makes |
+|---|---:|---:|---:|---:|---:|---:|
+| Benchmark | -10 | 1 | 3.51M | 4.96M | **4.07M (3.39–4.88M)** | |
+| Rows only, same search | -10 | 0.42 | 276,000 | 255,000 | **266,000 (244,000–290,000)** | 15 times as many (12–19) |
+| Rows only, equal time | -11.5 | 0.96 | 434,000 | 437,000 | **435,000 (392,000–484,000)** | 9 times as many (8–12) |
+
+- **It isn't the Tetris rate.** That's 39.6% without search, 39.7% with it above -10 (1M pieces each), and 40.4% above -11.5 (60M). It scores 49.3, 49.4 and 50.0% of max. It just dies far more often.
+- **Direct play allows for it, no more:** 9 deaths in 60M pieces above -11.5, or 269,000 Tetrises a life (142,000–589,000). The replays predict 5.6 deaths. Nine or more would happen about one time in nine.
+- **The columns and the size changed together, so this test can't say which did it.** A hint that it isn't size alone: [13,342 weights with columns](#tetrises-per-life-against-size) make 508,000 and 579,000 with the same search at about a 38% rate. That's twice this network on a third of its weights, but at a slightly lower rate and from longer training through rising prices.
+- **It had to be taught the well.** None of the first four starts (seeds 81–84) settled on an edge column, though all made about 50% Tetrises. Seeds 85–88 were paid in full only for Tetrises at an edge. Three of them never learned to make Tetrises, and seed 87 went on: one of eight counted. It finished with 96.5% in column 10. The benchmark's starts needed no such pay, and three of its four counted.
+- **One finished network each,** so training luck isn't measured. It would have to be worth a factor of 6 to change the verdict.
+- **Cost:** about 3 core-hours to train, with all eight starts, against about 8 for the benchmark.
+- **The equal-time replays changed tool before they gave a figure.** The usual one starts where the search does, and there this network's replays hardly ever end. [`tools/searchedlives.py`](tools/searchedlives.py) searches in the ordinary play too and starts at -10.
+
+Network `models/tetris-s16-24-0-64-steady40-87-short.bin`, played at 92,785,131 points a life (77,321 Tetrises), from its [rate table](results/endless-rows-only/rates.csv). [Lives](results/endless-rows-only/lives.csv), [play](results/endless-rows-only/play.csv), [times](results/endless-rows-only/timing.csv), [starts](results/endless-rows-only/starts.csv), [log](results/endless-rows-only/log-87.csv). Rules in [PLAN.md](PLAN.md).
+
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 
 **The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts, nor looking further ahead.** No player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. All were stopped by rules fixed beforehand, before any race.

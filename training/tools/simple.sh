@@ -4,22 +4,24 @@
 # Stop it at any time and run the same line again: it carries on from the last finished part. It also stops by itself, with status 75,
 # before starting anything new once MINUTES (40) have gone, so that no call takes two hours:  until tools/simple.sh 7 out; do [ $? = 75 ] || break; done
 # The player is OUT/network.bin, pruner.net, table.txt and price.txt. OUT/play.sh BLOCK plays 256 races with it. OUT/log.csv has the time of every part.
+# PIECES=1000 makes a player for races of 1,000 pieces in place of 340: practice, search and playouts are all of that length, and nothing else changes.
 # Steps: 1 self-play. 2 the search's pruner and stopping table, from the network's own boards. 3 the network's own games played out from
 # its close calls. 4 a fit to those, through the search. 5 a price that makes the search look at EVALS boards a move.
 set -e
-[ $# = 2 ] || { sed -n 2,9p "$0"; exit 2; }
+[ $# = 2 ] || { sed -n 2,10p "$0"; exit 2; }
 seed=$1; cd "$(dirname "$0")/.."; here=$PWD; mkdir -p "$2"; out=$(cd "$2" && pwd)
 exec 9> "$out/lock"; flock -n 9 || { echo "already running in $out"; exit 1; }
 [ -f "$out/seed" ] || echo "$seed" > "$out/seed"; [ "$(cat "$out/seed")" = "$seed" ] || { echo "$out belongs to seed $(cat "$out/seed")"; exit 1; }
+[ -f "$out/pieces" ] || echo ${PIECES:-340} > "$out/pieces"; [ "$(cat "$out/pieces")" = "${PIECES:-340}" ] || { echo "$out is for races of $(cat "$out/pieces") pieces"; exit 1; }
 cores=${CORES:-$(nproc)} py=${PYTHON:-python3}; "$py" -c 'import numpy, torch' || { echo "PYTHON must have numpy and torch"; exit 1; }
 # The settings. Only a test of the script itself should change them.
-updates=${UPDATES:-105600} part=${PART:-4800} chunks=${CHUNKS:-260} steps=${STEPS:-3000} evals=${EVALS:-1380}
+pieces=${PIECES:-340} updates=${UPDATES:-105600} part=${PART:-4800} chunks=${CHUNKS:-260} steps=${STEPS:-3000} evals=${EVALS:-1380}
 export LABEL=${LABEL:-300} PRUNER_STEPS=${PRUNER_STEPS:-19250} RECORD=${RECORD:-300}
 
 swift=; if grep -q avx512f /proc/cpuinfo; then swift="-DFAST=1 -DSWIFT=1 -mprefer-vector-width=512"; else echo "no AVX-512: this will take several times as long"; fi
 rows="-DTETRIS_ONLY=1 -DCOLF=0 -DRESIDUAL=0" # paid for Tetrises only; reads the board by rows only
-size="ARCH=native SPATIAL=1 WIDTH=16 CAP=340 DELTA=2"; common="-std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DEXPECT=1 $rows $swift"
-search="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DRACE_H=340 -DMEMO=18"; [ -z "$swift" ] || search+=" -DWAYS=1024"
+size="ARCH=native SPATIAL=1 WIDTH=16 CAP=$pieces DELTA=2"; common="-std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=$pieces -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DEXPECT=1 $rows $swift"
+search="-DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DRACE_H=$pieces -DMEMO=18"; [ -z "$swift" ] || search+=" -DWAYS=1024"
 
 [ -f "$out/log.csv" ] || echo "part,finished,seconds,cores,cpu_seconds" > "$out/log.csv"
 cpu(){ times > "$out/cpu"; awk 'NR==2{split($1,a,/[ms]/);split($2,b,/[ms]/);printf "%.0f",60*a[1]+a[2]+60*b[1]+b[2]}' "$out/cpu"; }
@@ -54,7 +56,7 @@ part search $cores env PRUNER_THREADS=$cores FLAGS="$rows $swift" PYTHON="$py" t
 
 # 3. The network plays its own races. At every fourth move with a close call it plays each choice out, 6 times for 10 pieces.
 export PRUNER="$out/search/pruner.net" TABLE="$out/search/adaptive.txt"
-labels(){ NET="$self" SHAPE="-DCOLF=0 -DRESIDUAL=0" SWIFT=$([ -z "$swift" ] && echo 0 || echo 1) tools/playout_labels.sh "$out/playouts" $1 $2 $cores; }
+labels(){ PIECES=$pieces NET="$self" SHAPE="-DCOLF=0 -DRESIDUAL=0" SWIFT=$([ -z "$swift" ] && echo 0 || echo 1) tools/playout_labels.sh "$out/playouts" $1 $2 $cores; }
 for ((i=1;i<=chunks;i+=65)); do j=$((i+64)); [ $j -le $chunks ] || j=$chunks; part playouts-$j $cores labels $((60100+i)) $((60100+j)); done
 
 # 4. A fit to those playouts, through the search: the boards behind each value are moved, not the value itself.
@@ -71,7 +73,7 @@ part fit $cores fit
 price(){ CORES=$cores "$py" tools/simple_price.py "$out" $evals > "$out/price.tmp"; tail -n 1 "$out/price.tmp" > "$out/price.txt"
  cat > "$out/play.sh" <<'P'
 #!/bin/bash
-# play.sh BLOCK [LAST] : 256 races of 340 pieces a block. block,race,points,topped,tetrises,lines,pieces,nes; time a move on the error output.
+# play.sh BLOCK [LAST] : 256 races a block. block,race,points,topped,tetrises,lines,pieces,nes; time a move on the error output.
 cd "$(dirname "$0")"; PRUNE=99,.8 PRUNER_NET=pruner.net ADAPT=table.txt PRICE=${PRICE:-$(cat price.txt)} build/player $1 ${2:-$1} network.bin
 P
  chmod +x "$out/play.sh"; }

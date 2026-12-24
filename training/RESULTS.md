@@ -5114,6 +5114,31 @@ Race luck is about ± 0.02 on each difference, with the luck of the pieces taken
 
 4,096 races a setting, blocks 0–15. [Summary](results/size/second-search.csv), [every race](results/size/second-search-races.csv.gz), [every timing](results/size/second-search-timing.csv), search settings with the [medium](models/adaptive/xs2-tetris-4-20000-two-ahead.txt) and [small](models/adaptive/xs2-tetris-4-20000-two-ahead-small-pruner.txt) pruner.
 
+### Teaching the small network: a stronger search helps twice as much as playouts
+
+**The playouts make the best small network better, by 0.11 ± 0.015 Tetrises a race at about 40 µs a move. Teaching it the large network's own search values instead, meant as the control, gives 0.22 ± 0.015.** So by the [rule](PLAN.md#does-the-playout-step-help-a-small-network-fixed-24-december-0012-utc-before-any-fit-but-a-400-step-timing-trial) the step helps, but the playouts get no credit: they do worse than the control by 0.105 ± 0.013. The two taught by search make 23.03 and 23.04 Tetrises of 34, against 22.82 for the network they started from.
+
+8,192 races a player on blocks 0–31, 340 pieces, the same pieces for all, about 40 µs a move. All small ones have 13,342 weights.
+
+| Player | Price | Tetrises, luck out | **Lead over the start, luck out** | Lead, plain | Tetris rate | NES score, % of max | Topped out | Average luck, points | Evaluations a move |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| The start, `xs2-tetris-4` | .25 | 22.82 ± 0.01 | | | 71.9% | 71.2 | 22.4% | +7 ± 44 | 29.8 |
+| Taught by playouts, seed 2 | .31 | 22.95 ± 0.01 | +0.133 ± 0.018 | +0.12 ± 0.05 | 72.7% | 71.4 | 29.5% | −9 ± 46 | 29.8 |
+| seed 3 | .31 | 22.91 ± 0.01 | +0.093 ± 0.018 | +0.08 ± 0.05 | 72.6% | 71.3 | 27.3% | −13 ± 47 | 29.8 |
+| **Taught by the large network's search, seed 2** | .30 | 23.03 ± 0.01 | **+0.213 ± 0.017** | +0.25 ± 0.05 | 72.8% | 71.8 | 26.1% | +54 ± 45 | 29.9 |
+| **seed 3** | .30 | **23.04 ± 0.01** | **+0.222 ± 0.017** | +0.25 ± 0.05 | 72.8% | 71.8 | 23.6% | +35 ± 45 | 30.0 |
+| The best player's network, 51,898 weights | 1 | 22.77 ± 0.01 | −0.046 ± 0.018 | −0.13 ± 0.05 | 72.2% | 70.7 | 27.2% | −91 ± 50 | 23.5 |
+
+- **How they were taught.** All four fits use the same 974,060 positions, boards, steps and rate, and learn through one piece of search, which is as far as this player looks at 40 µs. Only the target differs: the average of the playouts, or what the best player's network says two pieces ahead. Only the gaps between landings are taught, not the level.
+- **Why the search teaches better isn't settled.** My guess is noise: the playouts' gaps are left 53 points off on average after the fit, the search's 20. Part of it may be that the playouts say what a landing is worth to a much better player.
+- **Less error on held-out positions didn't mean more Tetrises, again.** There the playouts' fits are ahead of the control, by 0.9 ± 0.3 points (6.1% against 5.3%), and they lose the race.
+- **The playouts' fits top out more,** 28% of races against 22%. The search's are nearer the start, 25%.
+- **Against the large network at this speed** the start leads by only 0.05 ± 0.02, where it led Tetris-only 1 [by 0.20](#the-same-comparison-on-fresh-races). The best player's network is better at this speed too. The newly taught ones lead it by 0.26 ± 0.02.
+- **Time.** At the start's price the taught ones look more often, so their prices were set to make its number of evaluations and looks, on block 60 before the race. In the races moves took much the same time, 35 to 38 µs.
+- **What this doesn't settle.** These are development races, on which the start was once picked, so a claim to the best small player needs fresh ones. Only one speed was raced. The pruner and the table are still the start's.
+
+[Every race](results/small-step/races.csv.gz), [the figures](results/small-step/race.txt), [held-out figures](results/small-step/held-out.txt). Networks: taught by the search, [seed 2](results/small-step/said-2.bin) and [seed 3](results/small-step/said-3.bin), and by playouts, [seed 2](results/small-step/play-2.bin) and [seed 3](results/small-step/play-3.bin). Made by [`small_step.sh`](tools/small_step.sh), read by [`small_step.py`](tools/small_step.py).
+
 ### The same comparison on fresh races
 
 **Confirmed: at equal time, the 13,342-weight network beats Tetris-only 1 at 31, 39 and 51 µs a move, by 0.16 to 0.20 Tetrises of 34.** 8,192 races a setting on blocks 200–231, which nothing had used, played once by a [plan fixed beforehand](PLAN.md#the-best-small-copy-with-search-on-fresh-races-fixed-23-december-0908-utc-before-any-scored-race).

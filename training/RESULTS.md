@@ -2863,7 +2863,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 ##### The same search at other Tetris rates: most of the life is lost past 40%
 
-**At about 100 µs a move, going from 30 to 40% costs little or nothing in Tetrises a life. From 40 to 50% costs about four times, and from 50 to 60% about 14 times.**
+**At about 100 µs a move, 40% isn't shown to live shorter than 30%, counted in Tetrises. Going from 40 to 50% costs about four times, and from 50 to 60% about 14 times.**
 
 | Tetris rate | Network | Tetrises a life | Pieces a life | µs a move, scaled | as timed here | Deaths at the last stage |
 |---:|---|---:|---:|---:|---:|---:|

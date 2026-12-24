@@ -2404,6 +2404,26 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## Does aiming to win gain more with more time? (fixed 24 December, 10:53 UTC, before any of its games)
+
+Aiming to win beats the best Tetris player [52.5 to 47.5](RESULTS.md#where-playing-to-win-gets-its-edge) in the same time a move. Is that worth more or less as both get stronger? Requested by the coordinator. Turbo6.
+
+- **Players:** the same network, pruner and table on both sides, 130 lines, empty boards, up to three ahead. One aims for Tetrises, the other to win with `goal-tetris-leaffit-65.bin`. Both get the same time a move, at three speeds:
+
+| | time, today's = 1 | price, for Tetrises | price, to win | ms a move, for Tetrises / to win |
+|---|---:|---:|---:|---:|
+| fast | 0.3 | .002 | .0115 | 0.82 / 0.86 |
+| usual | 1 | .00028 | .0017 | 2.74 / 2.62 |
+| slow | 3.2 | .000013 | .00024 | 9.0 / about 8.6 |
+
+- **Whose clock:** the prices give equal time in the ordinary build, as in every earlier test. The games are played with `SWIFT=2`, which plays almost the same and takes about half as long. That build speeds up the points network but not the correction, so in it aiming to win takes about 1.36 times its rival's time at the usual speed. Until the correction is sped up too, 52.5% is the edge at equal time in the ordinary build only.
+- **Games:** 12,000 new deals from 4090000000 on, the same ones at each speed, played once. The stored 8,000 games at the usual speed aren't mixed in: those had their twin's luck taken out as well, and the same deals at each speed compare better.
+- **Measure:** win share over 50 with luck out, plain beside it. The expected error is ±0.35 at each speed and at most ±0.5 on a difference, so a change of 1 point shows at two errors.
+- **Reading, fixed:** the main comparison is slow less fast. Over two errors either way, aiming to win is worth more, or less, as players get stronger. Otherwise no change is shown, and the 95% interval says how large one could be. Slow less usual is given beside it. An edge exists at a speed if it's over two errors there.
+- **Expected:** about the same at all three, 2 to 3 points. Without any search the correction gave [2.5 ± 0.6](RESULTS.md#playing-to-win-with-the-new-best-network).
+- **Limits:** the pruner and table were fitted for the usual speed, and so was the choice of this way to aim to win. At most three ahead, so the slow players may be near what this search can give.
+- **Time:** about 4 hours on four cores. [`tools/win_speeds.sh`](tools/win_speeds.sh), [`tools/win_speeds.py`](tools/win_speeds.py).
+
 ## A few playouts during play, at the closest calls (fixed 24 December, 08:11 UTC, before any network or player for it is built)
 
 **Done:** [no better than more search at the same time](RESULTS.md#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search), +0.1 ± 0.1 points against the 1.0 asked for, so no race.

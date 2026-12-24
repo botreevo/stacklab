@@ -23,7 +23,9 @@ static Spot *load(const char *name,long *n){
   for(int y=0;y<20;y++){char h[4]={r[3*y],r[3*y+1],r[3*y+2]};q->rows[q->k][y]=strtoul(h,0,16);}
   q->claim[q->k]=claim;q->a[q->k]=a-beta*la;q->b[q->k]=b-beta*lb;if(c){q->chosen=q->k;q->s=seen;}q->k++;
  }
- fclose(f);for(long i=0;i<*n;i++){assert(p[i].chosen>=0&&p[i].s>0&&p[i].k>1);for(int j=0;j<p[i].k;j++){p[i].a[j]/=p[i].s;p[i].b[j]/=p[i].s;}}
+ fclose(f);long kept=0;for(long i=0;i<*n;i++)if(p[i].s>=1e-5f)p[kept++]=p[i]; // the search sees that ten is lost: a share of nothing
+ if(kept<*n)printf("%s: %ld boards left out, chance seen under 1e-5\n",name,*n-kept);*n=kept;
+ for(long i=0;i<*n;i++){assert(p[i].chosen>=0&&p[i].s>0&&p[i].k>1);for(int j=0;j<p[i].k;j++){p[i].a[j]/=p[i].s;p[i].b[j]/=p[i].s;}}
  return p;
 }
 // A board's chance. known: it came from the table or the rules, so there's nothing to teach

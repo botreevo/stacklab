@@ -1116,6 +1116,10 @@ Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten)
 - **The test,** once: 400,000 deals, seeds 12,000,000 to 12,399,999 (not 11,600,000 on, which would run into the seeds above). Both networks with Turbo6's .1 ms search, then with its .5 ms search on the first 100,000. Exact chances, paired. The main result is the first: how many more tens, in %, with its standard error. It counts as a gain if it's more than two of those. Time a move is measured for both, and they should match, since only the weights differ.
 - **If it gains,** a second round is worth asking about: labels by the new player from its own games.
 
+**The first four fits were spoiled by a few boards, and are run again** (24 December, 04:21 UTC, before any development result was read and before any test game). All 60,000 boards were labelled by 03:40. After the first time through, every fit got worse with more training, and so did its loss on its own training boards. The cause: labels are divided by the chance the search saw. On a handful of boards it saw that ten was already lost, about 7 in a billion, and the division made errors a million times too big. Nine boards of 55,313 carried practically all of the squared error of the landings' own values.
+- **The rule:** boards where the search saw less than 1 in 100,000 are left out. The lowest on the 3,000 checking boards is 3 in 100,000, so none of those goes.
+- **Everything else is as fixed above:** the four fits, picking, development and test. The development games begun with the spoiled networks were stopped unread.
+
 ## Goals networks for a phone (plan, 23 December, 18:10 UTC; no training until step 2's design is settled)
 
 Asked by the coordinator. The app needs step 1's player, and step 2's at every skill. How much of both fits in 13,000 or 4,000 weights? Turbo12.

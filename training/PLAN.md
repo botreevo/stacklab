@@ -446,6 +446,18 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 
 **Step 2, only if step 1 says go: 24 / 48 / 160, two seeds to 52,800 updates,** 31 core-hours, about 16 hours by the clock. Four seeds would take 62 core-hours in the same 16 hours on four cores.
 
+## Can the four rows-only networks teach each other? Step 1, their average with search (fixed 24 December, 00:10 UTC, before any race)
+
+If the four play clearly better together than alone, their average could teach one network of the same size, with no outside teacher. Step 1 asks only whether there's anything to teach. Requested by the coordinator.
+
+- **What's known:** [teaching from networks of our own strength is closed](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength), at 0.016 ± 0.013 over training for longer. Those teachers had themselves been taught by the 5x networks. With search, [four such networks averaged](RESULTS.md#the-same-teachers-with-search) beat the mean of the four by 0.13 ± 0.02, though two were trained for another goal, and the Tetris-only pair averaged beat its better member by 0.02 ± 0.03. New here: four seeds of one simple recipe, all from random weights, all with a right well.
+- **Player:** the plain average of the values of the four at 105,600 updates, `models/rows-SEED-105600-avg1000.bin`. Built with `-DCACHES=4` on the `SWIFT=1` build. Four copies of one network play exactly as that network does, and the order of the four doesn't matter.
+- **Against:** the mean of the four alone, from [their stored races](RECIPE.md#the-gap-to-the-best-player). The faster build repeats 32 of them exactly.
+- **Equal boards a move, not equal time:** the same price, .000058, with Tetris-only 1's pruner and table. On block 60 the average looks at 0.97 times as many boards a move, and takes 2.3 times as long.
+- **Races:** 340 pieces, blocks 0–7, 2,048, once, luck out with taught seed 1 as the judge. The error is race luck, paired by race against the mean of the four. It's one set of four, so the luck of the set isn't in it.
+- **Go on to teaching only if** the average leads by at least 0.10 and more than twice its error. Teaching then needs its own plan, and is charged for all four seeds, 21 to 29 core-hours before any label.
+- **Expected:** +0.05 to +0.08.
+
 ## Round two of teaching: can networks of our own strength teach? (fixed 23 December, 04:20 UTC, before training)
 
 The four-network teacher missed the [rule set for it](#is-the-four-network-teacher-better-with-search-fixed-23-december-0300-utc-before-any-race) with search. But the 5x teachers were also level under search, and their students set the record. So this tries it, against simply training for longer.

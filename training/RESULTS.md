@@ -2935,6 +2935,61 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 
 [Every race](results/playouts/races-playrace.csv.gz) · played by [`playrace.sh`](tools/playrace.sh), read by [`playrace.py`](tools/playrace.py)
 
+### Can a network learn what the playouts know? A sixth of it, and slowly
+
+**Taught by all 781,118 labelled positions, a network's changed choices capture about a sixth of what a perfect learner would gain: 0.06 of 0.36 Tetrises a race. Doubling the labels adds about 0.014, and nearly twice the weights adds nothing.** So more labels do help, but by under half of what the [plan](PLAN.md#can-a-network-learn-what-the-playouts-know-fixed-23-december-2105-utc-before-any-of-its-fits) asked for to be worth proposing. No races were played.
+
+Every fit starts from `tetris-only-1-leaffit-1`, which had seen no playouts, and gets an eighth, a quarter, half or all of the labels, two seeds each. All of them at the record's size is how the best player was made. Then each network's search chooses again at 15,367 positions with a rival from 1,325 other races, where every landing has 64 playouts. What its changed choices gain there is in Tetrises a race.
+
+| Labelled positions | 51,898 weights | Seeds | Share of a perfect learner | 98,274 weights | Seeds | Share | Larger less smaller |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 97,831 | +0.027 ± 0.012 | .023, .032 | 8% | +0.021 ± 0.012 | .020, .022 | 6% | −0.007 ± 0.006 |
+| 195,647 | +0.032 ± 0.011 | .028, .035 | 9% | +0.027 ± 0.011 | .027, .028 | 8% | −0.004 ± 0.005 |
+| 390,934 | +0.047 ± 0.012 | .048, .046 | 13% | +0.051 ± 0.012 | .058, .044 | 14% | +0.004 ± 0.005 |
+| **781,118** | **+0.060 ± 0.012** | .055, .064 | **16%** | **+0.060 ± 0.012** | .058, .061 | **17%** | **+0.000 ± 0.005** |
+
+- **100% is a perfect learner,** who knows each landing's true mean without the playouts' noise: 0.361 ± 0.042 Tetrises a race over the start. Choosing by half the playouts and valuing by the other half is measured, 0.147 ± 0.017. A model of the search's errors makes a perfect learner 2.5 times that. The shares carry this error too, about an eighth of themselves.
+- **Labels: still rising, slowly.** The mean of the last two doublings is +0.014 ± 0.004, which passes the rule for "more labels help". The last one alone is +0.012 ± 0.006. The plan asked for 0.03 a doubling before proposing any. A line through the four points gives 0.10 (0.06 to 0.14), 28%, at 16 times the labels. That's 0.04 more than now for 15 times what the present labels cost, about 300 core-hours, or 170 with the faster build. I don't propose it.
+- **Size isn't what's missing,** at least for a network widened from a trained one. [Teaching the best player's own copy](#a-larger-network-with-the-same-labels-no-gain) said the same on other races.
+- **These errors are for the positions only,** which all the networks share. Two seeds say little about the spread between fits.
+- **What this can't tell.** It's one kind of label, 6 playouts a landing, and one way of teaching. The positions are from Tetris-only 1's races, and the best player was compared with others on some of them. Fewer labels also meant fewer steps.
+
+**What's left over the best player** is 0.31 ± 0.04 Tetrises a race for a perfect learner. It's mostly in few positions, though the shares have wide errors, and the groups overlap and were looked at without a rule.
+
+| Positions | Share of positions | Gain at each, points | Share of all the gain |
+|---|---:|---:|---:|
+| Two or more holes already | 8.8% | +4.52 ± 0.92 | 42 ± 7% |
+| No holes | 82.6% | +0.60 ± 0.12 | 53 ± 7% |
+| Landings differ on filling the right column | 4.1% | +5.10 ± 1.55 | 22 ± 6% |
+| A rival makes a hole and the choice doesn't | 14.1% | +1.76 ± 0.44 | 26 ± 6% |
+| The choice makes a hole and a rival doesn't | 5.0% | +2.55 ± 0.96 | 13 ± 5% |
+| Stack 7 to 12 high | 65.5% | +1.22 ± 0.17 | 84 ± 7% |
+| Rival within 5 points | 10.4% | +3.22 ± 0.56 | 35 ± 6% |
+| Rival within 20 points | 36.4% | +1.90 ± 0.30 | 73 ± 7% |
+
+- **Boards with holes, and whether to cover or fill the well, are where it judges worst.** The piece and the pieces left show no clear pattern.
+- **Three examples,** from four picked at random among 107 clear cases. The number is how many points better the playouts' choice does. The cases were chosen on those same playouts, so that's flattered. The bottom rows, alike in all three boards, are left out.
+
+```
+piece J, 138 left: playouts +101       piece L, 136 left: playouts +229       piece S, 17 left: playouts +113
+before      search      playouts       before      search      playouts        before      search      playouts
+......#...  ....###...  ....#.#...     ...#......  ...#......  ...#..#...      ..........  ....##....  ..........
+.....###..  ....####..  ....####..     ...###....  ...###....  ...####...      ..........  ...##.....  ..........
+.....####.  ....#####.  ...######.     ...###....  ...###....  ...#####..      ...##.....  ...##.....  ..........
+#..######.  #..######.  #..######.     ...#####..  ...#####..  ...#####..      ...##.....  ...##.....  ...##.....
+#########.  #########.  #########.     ...#####..  ...#####..  ...#####..      ...##.#...  ...##.#...  ...##.....
+#########.  #########.  #########.     ..######..  ..######..  ..######..      ..#####...  ..#####...  ...##.#...
+                                       ..######..  ..######..  ..######..      .####.....  .####.....  ..#####...
+                                       ..######..  ..########  ..######..      #######...  #######...  .####.....
+                                       .########.  .#########  .########.      ########..  ########..  #######...
+                                       .########.  .#########  .########.      ########..  ########..  ########..
+                                       #########.  #########.  #########.      #######...  #######...  #########.
+```
+
+**A correction.** The plan put a perfect learner at 0.44 over the best player. That was over Tetris-only 1: the search values stored with the held-out positions are its own, and I took them for the best player's. Over the best player it's 0.31. The plan's rules didn't use the number.
+
+[Every held-out landing, with all 17 networks' values](results/playouts/learnable.csv.gz) · [everything printed](results/playouts/learnable.txt) · made by [`learn.sh`](tools/learn.sh), read by [`learnable.py`](tools/learnable.py) and [`learn_groups.py`](tools/learn_groups.py)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

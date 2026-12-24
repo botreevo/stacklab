@@ -1366,6 +1366,7 @@ Is it labels or size that keeps a network from learning the quarter of a Tetris 
 - **Weak points:** the held-out positions come from Tetris-only 1's races, and the best player's network was compared with others on some of them, which flatters it slightly. Labels end 10 pieces on, in the old network's values. Fewer labels also means fewer steps.
 - **Cost:** about 8 core-hours, two to three hours on four cores. [`tools/learn.sh`](tools/learn.sh)
 - **Expected:** the record's size captures about 20% with all labels and gains 2 or 3 points a doubling. The larger one adds 2 points.
+- **Done, 24 December, 01:24 UTC:** all the labels capture 0.060 ± 0.012 Tetrises a race, 16% of a perfect learner's gain over the start. More labels help by the rule, but a doubling brings 0.014 ± 0.004, under the 0.03 needed to propose any. The larger network adds 0.000 ± 0.005 ([results](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly)). **Corrected:** the 0.44 above, given as over the best player's network, was over Tetris-only 1's. Over the best player's it's 0.31 ± 0.04. No rule used it.
 
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 

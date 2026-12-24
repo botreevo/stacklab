@@ -1,4 +1,4 @@
-"""Where playouts gain over a network's search: python3 tools/learn_groups.py HELD_OUT.csv [EXAMPLES]     lines as src/revalue.c prints them, with that network's values
+"""Where playouts gain over a network's search: python3 tools/learn_groups.py HELD_OUT.csv [EXAMPLES]     lines as src/revalue.c prints them, with that network's values: run revalue first, as stored labels hold their collector's
 A choice is made with one half of the playouts, shrunk as in tools/learnable.py, and valued by the other, both ways round, so it's unbiased. Then groups of positions."""
 import csv, sys, numpy as np, learnable as L
 P = {}
@@ -35,6 +35,7 @@ if __name__ == '__main__':
     show('Height of the stack', ranges('height', [0, 4, 7, 10, 13, 999])); show('Holes in it', ranges('holes', [0, 1, 2, 4, 999])); show('Pieces left', ranges('left', [0, 21, 61, 121, 201, 281, 999]))
     show("The search's gap to the next landing, points", ranges('gap', [0, 5, 10, 20, 35, 999]))
     show('What the landings do', [('some clear more lines', lambda x: x['cleared']), ('all clear the same', lambda x: not x['cleared']), ('one is a Tetris', lambda x: x['lines'] == 4), ("choice makes a hole, a rival doesn't", lambda x: x['new'] > 0 and x['differ'] > 0), ("a rival makes a hole, choice doesn't", lambda x: x['new'] <= 0 and x['differ'] < 0), ('holes the same', lambda x: x['differ'] == 0), ('they differ on filling the right column', lambda x: x['well'])])
+    show('Put together', [('2 or more holes', lambda x: x['holes'] > 1), ('7 to 12 high', lambda x: 6 < x['height'] < 13), ('gap under 20', lambda x: x['gap'] < 20)])
     if len(sys.argv) > 2: # clearest changes: both halves choose the same rival; drawn at random among those at least 60 points better in each half
         c = [i for i in I if first[0][i] == first[1][i] > 0 and min(G[i, first[0][i], 1:]) > 60]; print(f'\n{len(c)} clear cases')
         for i in np.random.default_rng(int(sys.argv[2])).permutation(c)[:4]:

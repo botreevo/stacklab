@@ -1,0 +1,209 @@
+15367 positions, 1325 races. True gap = 0.96 x search's +1.5, share of error that is the choice's own 0.32
+  gap  0 to 5:   1950 landings, true error sd  23.2, one half's noise  30.5
+  gap  5 to 10:   1605 landings, true error sd  23.8, one half's noise  34.1
+  gap 10 to 20:   3197 landings, true error sd  27.6, one half's noise  32.1
+  gap 20 to 35:   4814 landings, true error sd  26.4, one half's noise  35.4
+  gap 35 to more:  12384 landings, true error sd  30.7, one half's noise  37.5
+chosen by one half, valued by the other: +1.23 +/- 0.14 points a position
+perfect learner (100%): 3.03 +/- 0.35 points a position = 0.361 Tetrises a race; 2.47 times the line above, 2.40 to 2.50 by the spread's shape
+same-1-1               changes  6.1%  worth +0.19 +/- 0.10 points a position = +0.023 +/- 0.012 Tetrises a race, 6 +/- 3%
+same-1-2               changes  6.4%  worth +0.27 +/- 0.10 points a position = +0.032 +/- 0.012 Tetrises a race, 9 +/- 3%
+same-2-1               changes  6.1%  worth +0.24 +/- 0.10 points a position = +0.028 +/- 0.012 Tetrises a race, 8 +/- 3%
+same-2-2               changes  6.1%  worth +0.29 +/- 0.09 points a position = +0.035 +/- 0.011 Tetrises a race, 10 +/- 3%
+same-4-1               changes  6.4%  worth +0.40 +/- 0.10 points a position = +0.048 +/- 0.012 Tetrises a race, 13 +/- 3%
+same-4-2               changes  6.7%  worth +0.39 +/- 0.10 points a position = +0.046 +/- 0.012 Tetrises a race, 13 +/- 3%
+same-8-1               changes  6.4%  worth +0.47 +/- 0.10 points a position = +0.055 +/- 0.012 Tetrises a race, 15 +/- 3%
+same-8-2               changes  6.7%  worth +0.53 +/- 0.11 points a position = +0.064 +/- 0.013 Tetrises a race, 18 +/- 4%
+wide-1-1               changes  6.6%  worth +0.17 +/- 0.10 points a position = +0.020 +/- 0.012 Tetrises a race, 5 +/- 3%
+wide-1-2               changes  6.9%  worth +0.19 +/- 0.11 points a position = +0.022 +/- 0.013 Tetrises a race, 6 +/- 4%
+wide-2-1               changes  6.5%  worth +0.23 +/- 0.10 points a position = +0.027 +/- 0.012 Tetrises a race, 7 +/- 3%
+wide-2-2               changes  6.7%  worth +0.23 +/- 0.10 points a position = +0.028 +/- 0.012 Tetrises a race, 8 +/- 3%
+wide-4-1               changes  6.7%  worth +0.49 +/- 0.11 points a position = +0.058 +/- 0.013 Tetrises a race, 16 +/- 4%
+wide-4-2               changes  6.9%  worth +0.37 +/- 0.10 points a position = +0.044 +/- 0.012 Tetrises a race, 12 +/- 3%
+wide-8-1               changes  7.0%  worth +0.49 +/- 0.11 points a position = +0.058 +/- 0.013 Tetrises a race, 16 +/- 4%
+wide-8-2               changes  6.7%  worth +0.51 +/- 0.11 points a position = +0.061 +/- 0.013 Tetrises a race, 17 +/- 4%
+seeds averaged:
+same, 1 eighths (seeds +0.023, +0.032)       +0.027 +/- 0.012 Tetrises a race, +2.4 errors, +8 points of share
+same, 2 eighths (seeds +0.028, +0.035)       +0.032 +/- 0.011 Tetrises a race, +2.9 errors, +9 points of share
+same, 4 eighths (seeds +0.048, +0.046)       +0.047 +/- 0.012 Tetrises a race, +4.1 errors, +13 points of share
+same, 8 eighths (seeds +0.055, +0.064)       +0.060 +/- 0.012 Tetrises a race, +4.9 errors, +16 points of share
+wide, 1 eighths (seeds +0.020, +0.022)       +0.021 +/- 0.012 Tetrises a race, +1.8 errors, +6 points of share
+wide, 2 eighths (seeds +0.027, +0.028)       +0.027 +/- 0.011 Tetrises a race, +2.4 errors, +8 points of share
+wide, 4 eighths (seeds +0.058, +0.044)       +0.051 +/- 0.012 Tetrises a race, +4.2 errors, +14 points of share
+wide, 8 eighths (seeds +0.058, +0.061)       +0.060 +/- 0.012 Tetrises a race, +4.9 errors, +17 points of share
+same, 2 eighths less 1                       +0.004 +/- 0.007 Tetrises a race, +0.5 errors, +1 points of share
+same, 4 eighths less 2                       +0.015 +/- 0.008 Tetrises a race, +2.0 errors, +4 points of share
+same, 8 eighths less 4                       +0.012 +/- 0.006 Tetrises a race, +1.9 errors, +3 points of share
+same, mean of the last two doublings         +0.014 +/- 0.004 Tetrises a race, +3.3 errors, +4 points of share
+same, line's gain a doubling                 +0.011 +/- 0.003 Tetrises a race, +3.5 errors, +3 points of share
+  line at  2 times the labels: +0.069 (+0.042 to +0.096), 19%
+  line at  4 times the labels: +0.080 (+0.049 to +0.112), 22%
+  line at  8 times the labels: +0.092 (+0.055 to +0.128), 25%
+  line at 16 times the labels: +0.103 (+0.061 to +0.143), 28%
+wide, 2 eighths less 1                       +0.006 +/- 0.007 Tetrises a race, +0.9 errors, +2 points of share
+wide, 4 eighths less 2                       +0.024 +/- 0.008 Tetrises a race, +3.1 errors, +7 points of share
+wide, 8 eighths less 4                       +0.008 +/- 0.007 Tetrises a race, +1.2 errors, +2 points of share
+wide, mean of the last two doublings         +0.016 +/- 0.004 Tetrises a race, +4.0 errors, +4 points of share
+wide, line's gain a doubling                 +0.014 +/- 0.003 Tetrises a race, +4.5 errors, +4 points of share
+  line at  2 times the labels: +0.075 (+0.047 to +0.102), 21%
+  line at  4 times the labels: +0.089 (+0.057 to +0.120), 25%
+  line at  8 times the labels: +0.103 (+0.066 to +0.138), 28%
+  line at 16 times the labels: +0.117 (+0.076 to +0.157), 32%
+wide less same, 1 eighths                    -0.007 +/- 0.006 Tetrises a race, -1.2 errors, -2 points of share
+wide less same, 2 eighths                    -0.004 +/- 0.005 Tetrises a race, -0.9 errors, -1 points of share
+wide less same, 4 eighths                    +0.004 +/- 0.005 Tetrises a race, +0.9 errors, +1 points of share
+wide less same, 8 eighths                    +0.000 +/- 0.005 Tetrises a race, +0.0 errors, +0 points of share
+
+From the record network, same-8-1:
+15367 positions, 1325 races. True gap = 1.00 x search's +1.1, share of error that is the choice's own 0.34
+  gap  0 to 5:   2040 landings, true error sd  19.5, one half's noise  28.0
+  gap  5 to 10:   1714 landings, true error sd  23.6, one half's noise  35.5
+  gap 10 to 20:   3305 landings, true error sd  27.3, one half's noise  33.7
+  gap 20 to 35:   5122 landings, true error sd  24.5, one half's noise  34.7
+  gap 35 to more:  11769 landings, true error sd  29.3, one half's noise  37.7
+chosen by one half, valued by the other: +0.95 +/- 0.13 points a position
+perfect learner (100%): 2.58 +/- 0.36 points a position = 0.306 Tetrises a race; 2.71 times the line above, 2.61 to 2.74 by the spread's shape
+C2                     changes  2.5%  worth +0.07 +/- 0.06 points a position = +0.008 +/- 0.007 Tetrises a race, 3 +/- 2%
+
+Groups, over the record network:
+15367 positions; by half the playouts +0.95 points a position, changing 11.8% of choices
+
+Piece
+  group                        share of  changed          gain a        share of
+                              positions                 position        all gain
+  I                                7.1%    11.2%    +0.68 +/- 0.49       5 +/-  4%
+  O                               15.1%    11.1%    +0.81 +/- 0.30      13 +/-  5%
+  T                               17.1%    11.3%    +0.58 +/- 0.26      10 +/-  4%
+  S                               14.2%    12.6%    +0.99 +/- 0.31      15 +/-  5%
+  Z                               12.5%    10.5%    +1.26 +/- 0.36      17 +/-  5%
+  J                               15.4%    12.1%    +1.34 +/- 0.40      22 +/-  6%
+  L                               18.1%    12.9%    +0.74 +/- 0.31      14 +/-  5%
+  unknown (every landing clears)     0.4%    11.7%   +10.03 +/- 9.25       4 +/-  4%
+
+Height of the stack
+  group                        share of  changed          gain a        share of
+                              positions                 position        all gain
+  0 to 3                           4.2%    10.8%    -0.32 +/- 0.33      -1 +/-  2%
+  4 to 6                          17.8%    10.0%    +0.42 +/- 0.19       8 +/-  4%
+  7 to 9                          34.5%    11.4%    +1.27 +/- 0.20      46 +/-  7%
+  10 to 12                        31.0%    12.2%    +1.15 +/- 0.27      38 +/-  7%
+  13 or more                      12.6%    14.6%    +0.73 +/- 0.51      10 +/-  6%
+
+Holes in it
+  group                        share of  changed          gain a        share of
+                              positions                 position        all gain
+  0 to 0                          82.6%    10.3%    +0.60 +/- 0.12      53 +/-  7%
+  1 to 1                           8.5%    13.7%    +0.60 +/- 0.42       5 +/-  4%
+  2 to 3                           4.0%    22.2%    +3.86 +/- 1.01      16 +/-  4%
+  4 or more                        4.8%    24.4%    +5.07 +/- 1.40      26 +/-  6%
+
+Pieces left
+  group                        share of  changed          gain a        share of
+                              positions                 position        all gain
+  0 to 20                          8.3%    25.7%    +0.97 +/- 0.33       8 +/-  3%
+  21 to 60                        11.5%    10.2%    +0.94 +/- 0.32      11 +/-  4%
+  61 to 120                       16.4%    10.8%    +1.01 +/- 0.32      17 +/-  5%
+  121 to 200                      22.4%    10.7%    +1.12 +/- 0.28      26 +/-  6%
+  201 to 280                      22.4%    10.6%    +0.60 +/- 0.28      14 +/-  6%
+  281 or more                     19.0%    10.1%    +1.10 +/- 0.35      22 +/-  6%
+
+The search's gap to the next landing, points
+  group                        share of  changed          gain a        share of
+                              positions                 position        all gain
+  0 to 4                          10.4%    49.9%    +3.22 +/- 0.56      35 +/-  6%
+  5 to 9                           9.5%    28.2%    +1.05 +/- 0.65      10 +/-  6%
+  10 to 19                        16.5%    15.5%    +1.55 +/- 0.43      27 +/-  6%
+  20 to 34                        22.6%     4.1%    +0.56 +/- 0.22      13 +/-  5%
+  35 or more                      41.0%     1.0%    +0.32 +/- 0.14      14 +/-  5%
+
+What the landings do
+  group                        share of  changed          gain a        share of
+                              positions                 position        all gain
+  some clear more lines           14.8%    12.0%    +1.58 +/- 0.45      25 +/-  6%
+  all clear the same              85.2%    11.7%    +0.84 +/- 0.13      75 +/-  6%
+  one is a Tetris                  0.4%     3.2%    +0.46 +/- 1.06       0 +/-  0%
+  choice makes a hole, a rival doesn't     5.0%    19.4%    +2.55 +/- 0.96      13 +/-  5%
+  a rival makes a hole, choice doesn't    14.1%    16.0%    +1.76 +/- 0.44      26 +/-  6%
+  holes the same                  78.7%    10.2%    +0.55 +/- 0.12      45 +/-  7%
+  they differ on filling the right column     4.1%    18.6%    +5.10 +/- 1.55      22 +/-  6%
+
+Put together
+  group                        share of  changed          gain a        share of
+                              positions                 position        all gain
+  2 or more holes                  8.8%    23.4%    +4.52 +/- 0.92      42 +/-  7%
+  7 to 12 high                    65.5%    11.8%    +1.22 +/- 0.17      84 +/-  7%
+  gap under 20                    36.4%    28.7%    +1.90 +/- 0.30      73 +/-  7%
+
+107 clear cases
+
+piece J, 138 left, search -5, playouts +101
+before      search      playouts
+..........  ..........  ..........
+......#...  ....###...  ....#.#...
+.....###..  ....####..  ....####..
+.....####.  ....#####.  ...######.
+#..######.  #..######.  #..######.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+
+piece L, 257 left, search -9, playouts +96
+before      search      playouts
+..........  ..........  ..........
+..........  #.........  ..........
+..........  #.........  ..#.......
+..........  ##........  ###.......
+###.......  ###.......  ###.......
+###.......  ###.......  ###.......
+###.......  ###.......  ###.......
+####......  ####......  ####......
+#####.....  #####.....  #####.....
+#####.....  #####.....  #####.....
+#####...#.  #####...#.  #####...#.
+######..#.  ######..#.  ######..#.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+
+piece L, 136 left, search -12, playouts +229
+before      search      playouts
+..........  ..........  ..........
+...#......  ...#......  ...#..#...
+...###....  ...###....  ...####...
+...###....  ...###....  ...#####..
+...#####..  ...#####..  ...#####..
+...#####..  ...#####..  ...#####..
+..######..  ..######..  ..######..
+..######..  ..######..  ..######..
+..######..  ..########  ..######..
+.########.  .#########  .########.
+.########.  .#########  .########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+
+piece S, 17 left, search -5, playouts +113
+before      search      playouts
+..........  ..........  ..........
+..........  ....##....  ..........
+..........  ...##.....  ..........
+...##.....  ...##.....  ..........
+...##.....  ...##.....  ...##.....
+...##.#...  ...##.#...  ...##.....
+..#####...  ..#####...  ...##.#...
+.####.....  .####.....  ..#####...
+#######...  #######...  .####.....
+########..  ########..  #######...
+########..  ########..  ########..
+#######...  #######...  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.
+#########.  #########.  #########.

@@ -2097,11 +2097,28 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 - **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later.
 - **Also reported:** best 3 above -14.6 by `searchlives.py`, seeds 51 and 52, beside the record player's; Tetris rate, percent of max on 1M pieces (seed 1610), core-hours, main well.
 
+## Can a slow average replace the falling learning rate in the 40% recipe? (fixed 24 December, 14:25 UTC, before any of its training; approved by the coordinator 14:12)
+
+Every endless 40% network ends with a last quarter of its updates at a falling learning rate. At 340 pieces [a slow average of the weights](RESULTS.md#a-slow-average-instead-of-a-decayed-finish) beats that finish by about 0.6 points of the most possible without search, and costs nothing. I find no endless network that was ever averaged. If it works here, either the last quarter of training is saved, or the same training gives a longer life. It would also let a long run be judged at any point without a finish.
+
+**The doubt:** at 340 pieces the gain didn't show once search was added (−0.05 ± 0.24 points). Search here touches under a tenth of moves, so it may differ. I'd put a clear gain at one in three.
+
+- **Training:** the benchmark's shape, seed 61, `SWIFT=1 tools/endless40.sh` from random weights, but kept at the full rate all the way (`on OUT 61 19500` with `ALL` left at 50,000). Averages over about 1,000 and 3,000 updates are kept beside it (`AVERAGES=1000,3000`, [`selfprice.c`](src/selfprice.c)) and never used in training. Training is exact from a seed, so to update 14,625 this is the very path of the finished network it's compared with, `models/tetris-s24-36-24-96-steady40-61-short.bin`. Its log must match the stored one to there, or I stop.
+- **What's judged:** the two averages at 14,625 updates, where that network's rate begins to fall, and at 19,500. The network it's compared with is called the finished one below.
+- **Player:** best 3, one ahead, with [Turbo9's pruner](#can-a-pruner-make-the-endless-players-search-cheap-fixed-24-december-1111-utc-before-any-labels-or-training) at 90% and boards above -10 searched whole (`PRUNE_BELOW=-10`), 16-bit build. It's the build we'd ship, and quicker to judge. The finished network searches above -14.6. Each average plays at its own price for 40% (table on seed 71), and above whatever threshold takes within 5% of the finished one's time on one core. A rate outside 40 ± 0.5% over 2M pieces gets its price changed and is run again. All settings are fixed before any life.
+- **The pick:** 1,000 or 3,000, the one with the longer lives over both lengths together (mean of the logs), on replay seeds 47 and 48. Those seeds are for the pick alone.
+- **The test:** the picked average at both lengths and the finished network, on nine fresh replay seeds, 101 to 109, all played whatever the first ones say.
+- **Why nine:** a life from one seed carries an error of about 9.5%. Nine bring it to about 3.2% a network and 4.5% for a ratio.
+- **Longer life:** the average at 19,500 passes if it lives at least 1.15 times as long as the finished network, with the 95% interval above 1. One truly 1.25 times as good would pass 97 times in 100, one just 1.15 half the time, and one no better about once in a thousand.
+- **Cheaper:** the average at 14,625 passes if the low end of its 95% interval against the finished network is above 0.87. One truly as good would pass 87 times in 100, one at 0.9 about 12. That would save a quarter of the updates.
+- **One training run.** The finished network shares its path, so luck in the start cancels, but another seed could differ. A pass is a reason to try it on the longer runs, and I'd ask first.
+- **Cost:** about 6 core-hours to train and 4 to 6 to judge.
+
 ## Does a larger network live longer? 318,862 weights in one stage (fixed 24 December, 05:22 UTC, before any of these starts)
 
 **Result (14:02 UTC): it fails.** At equal time it makes 6.00M Tetrises a life (5.34–6.74M) against the benchmark's 9.42M (8.25–10.76M), 0.64 times. With the same search it's 1.26 times (1.06–1.50). [Full result](RESULTS.md#a-larger-network-318862-weights-longer-lives-but-the-time-is-better-spent-on-search).
 
-**An extra, planned after that result (14:06 UTC) and unable to change it.** The larger network only had light search. It gets as large a share of moves searched as the benchmark had, best 3 above -15.2 (7.0% of moves against 6.5%), and the benchmark a setting within 5% of its time, set on one core first. Same seeds, tool and build. It asks whether the larger network is worth having when both search a lot.
+**An extra, planned after that result (14:06 UTC) and unable to change it.** The larger network only had light search. It gets as large a share of moves searched as the benchmark had, best 3 above -15.2 (7.0% of moves against 6.5%), and the benchmark a setting within 5% of its time, set on one core first. Same seeds, tool and build. It asks whether the larger network is worth having when both search a lot. **Fixed at 14:17 UTC, before any life:** the benchmark searches above **-14.925**, 1.00 ± 0.04 of the larger one's time (about 167 µs a move). If its rate or the larger one's over 2M pieces is outside 40 ± 0.5%, its price is changed and it's run again. If the larger one loses here too, size is closed for this player (the coordinator's word).
 
 In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the weights, 37,238 to 115,670, made 4.6 times the Tetrises a life at equal time. Does another step pay as well? Andrew wants to know, and the coordinator asked for about three times the weights.
 
@@ -2976,6 +2993,7 @@ At [0.65 ms the regrown dial gains from Turbo9's pruner](RESULTS.md#a-new-pruner
 - **It passes if** it leads by at least 3 and by more than three standard errors with luck out. Expected error 1.2.
 - **Reported beside it:** the lead as played, NES score, Tetris rate, races ended early or with no Tetris, each block, and the times.
 - **What it can't claim:** a new record. The [1.02 ms record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) was 2.4 ± 1.1 ahead of this player on blocks 26–27.
+- **Passes, read once 24 December, 14:18 UTC:** 5.4 ± 1.3 Tetrises ahead with luck out, 4.2 standard errors, at the same time a move ([results](RESULTS.md#our-best-at-065-ms-54-tetrises-ahead-of-the-best-before-at-the-same-time)).
 
 ## Does the 10,000-piece record still gain from more time? (fixed 24 December, 12:51 UTC, before any of its races)
 
@@ -3434,12 +3452,43 @@ The marks were less than 10% more climbs with an error of 5% or less, and no mor
 
 **Two rules disagree on whether the pruner carries over (13:50 UTC, seed 53 running and unread).** By the rule below, which judges the 90% in use, it does: 98.1 ± 0.7% of the gain kept under -14 against 99.3 ± 0.1%, 1.7 joint errors less, and as much or more in the other two places. By [Turbo9's](#can-a-pruner-make-the-endless-players-search-cheap-fixed-24-december-1111-utc-before-any-labels-or-training), fixed at 13:30, which asks at every share, it fails at 95%, by 2.2. The rule below was the one fixed for these lives, so I proposed that the present pruner stands for seeds 53 to 56. **The coordinator agreed at 13:49,** still with no life read: any loss makes the figure too low, not too high. Turbo9 plays 55 and 56.
 
+**Done (14:15 UTC):** [42.9M Tetrises a life (34.7–52.9M) at 39.9% and 102 µs a move](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) on seeds 53 to 56, so 25 million is reached by the rule above. `steady40-54` on fresh seeds and the 56 µs setting weren't played.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.
 - **Does the pruner carry over?** Offline by [`endlessprune.sh`](tools/endlessprune.sh) `judge`, best 3 one ahead, at 90%, only on boards up to -10, as the rest get the whole search. For `steady40-54` it kept 99.3 ± 0.1% and 97.6 ± 1.1% in ordinary play (under -14, and -14 to -10) and 99.0 ± 0.3% towards danger. If one is lower by more than two joint errors, 95% is kept instead. If that's short of `steady40-54`'s figures too, it gets a pruner of its own.
 - **Price** for 40 ± 0.5% over 2 million pieces, set before any life.
 - **Lives** (seeds and setting changed at 13:28, above): the setting picked for `steady40-54` at up to 100 µs, on seeds 55 and 56. Nothing is chosen on them, so that's the figure to quote. The two networks are then on different seeds, so their ratio carries both errors.
+
+## Do the long lives' estimates hold for real lives, and what do other Tetris rates give? (fixed 24 December, 14:21 UTC)
+
+Both asked by the coordinator, after the longer-trained network's four lives of about 43 million Tetrises. No training.
+
+### 1. Estimate against real deaths, with this search and pruner
+
+**Already done, for weaker searches and no pruner:** [6 deaths where 6.2 were expected](RESULTS.md#115670-weights-at-a-price-of-1500000), [45 for 47 and 84 for 105](RESULTS.md#the-dial-for-high-tetris-rates-played-endlessly-with-search), 9 for 5.6, 2 for 2.7, and [43 for 32.2](RESULTS.md#lifetimes-from-regions-of-boards) for a pair of survivors. In all 189 for 199, though single ones are off by up to a third either way. Not done: pruner on, two ahead, every board searched.
+
+**The player** is the same in all but the price on dying: `steady40-61-long`, `3@-16+2x3@-12`, 90% kept, everything searched above -10. A thousandth of its price makes it die often. Seen before this was fixed: 200,000 pieces at each of eight prices, which gave a 58.4% Tetris rate and no death at that one.
+
+1. **Estimate first,** [`searchlives.py`](tools/searchlives.py), seeds 57 and 58, replays 10, 20, 10, 10, as for the four lives. If a life comes out under 0.5 or over 2.5 million pieces, the price moves ten times up or down, once, and that estimate counts instead.
+2. **Then real lives:** 50 times the estimated life in pieces, fixed before they start, on fresh streams from 57001, and capped at four hours of four cores. All of it counts, however many deaths come.
+3. **Judged by** deaths seen over deaths expected, with both errors. **It holds** if that's within two joint errors of 1. If it holds, the four lives' interval is given again with this check's error added. If it fails, the 43 million is said to be unconfirmed, and the reason is looked for before estimating again. It isn't multiplied by the ratio, as a ratio found where lives are hundreds of times shorter needn't carry over (changed at the coordinator's asking, 14:23 UTC, before any estimate or real life was in).
+4. **What it can't show:** whether it still holds for a life several hundred times as long. Only the method and the build are checked.
+
+### 2. Life at 30, 50 and 60% Tetrises, at about 100 µs a move
+
+One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
+
+- **30%:** `steady40-61-long` at a few times its price.
+- **50%:** the same at about a third of its price. The dial for middle rates reaches only 49.2%.
+- **60%:** the dials for high rates, `high-dial-1` and `high-dial-3`. `steady40-61-long` stops at about 59%.
+
+**The same time a move, not the same thresholds.** Risk reads differently in each player: at a hundredth of its price this network calls 2% of boards riskier than -12, against 0.06% at 40%. So each keeps the best 3 on every board it can, and two ahead starts where it brings the time to 95–110 µs on one core with the rest idle. What's searched whole is the riskiest 1 move in 3,000 to 4,000, as at 40%. The dials use their own pruner, `larger-high-dial-3-by-losses-1.net`. Where searching every board takes longer than that, the threshold for one ahead rises until it fits.
+
+- **Price** for the rate within 0.5 points, from 2 million pieces on play seed 61, set before any life. Then nothing is tuned.
+- **Lives** on seeds 57 and 58, replays 10, 20, 10, 10. At 60% both dials are played and both are shown, with neither called the best unless it's played again on fresh seeds, 59 and 60, and then that life is the one given. That rate also gets real lives, to 30 deaths or more.
+- **Stops** after those: one pass, no second try at a rate. If a rate's time can't be brought to 110 µs, or a pooled error is over 20%, it's said so and left.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
@@ -3511,6 +3560,8 @@ The record network learned from 781,118 positions with playouts. Its error on he
 ## Can learning from its own search make the 40% player live longer? (fixed 24 December, 11:40 UTC, before any of its training; approved by the coordinator 11:37)
 
 Asked by the coordinator, towards Andrew's mark of 25 million Tetrises a life at a 40% Tetris rate. The best player, `tetris-s24-36-24-96-steady40-54.bin`, makes about 12 million with the best 3 one ahead above log risk -14.6, and [about 20 million](#how-far-does-search-take-a-life-at-a-40-tetris-rate-fixed-24-december-0615-utc-before-any-life-at-a-new-setting) looking two ahead on the riskiest boards.
+
+**Done, 24 December, 14:24 UTC: it falls short.** Sought makes 1.18 times the start's Tetrises a life (1.02–1.36) and plain 1.22 (1.08–1.38), so sought over plain is 0.97 (0.85–1.10). The gain is from more training, not from the search. [Results](RESULTS.md#training-the-40-player-on-its-own-search-no-better-than-the-same-training-without). It lands between 1.1 and 1.3, so two ahead with the pruner is the coordinator's to decide; I advise against it, as plain did as well.
 
 **Has it been answered? No.** Every endless network learned from one-step targets and its own greedy play. Searched targets were only tried at 340 pieces: [+0.09 Tetrises with search when search also chose the moves, nothing when it didn't](RESULTS.md#self-play-that-learns-the-searching-players-values), and worse without search. More risky boards alone [fixed the risk's size but not the life](RESULTS.md#training-on-the-players-own-risky-boards).
 
@@ -3662,3 +3713,41 @@ The 340 record came from teaching the network what its search finds behind the b
 **Stop 2 made clearer, 13:52 UTC, before the fit:** the squared error of points and of log risk must each fall for all three kinds, and that of worth for *race* and *danger*. At *any price*, worth is ruled by a few doomed boards at 60,000 Tetrises a life: its correction is 234 Tetrises on average on a trial part, against well under 1 on ordinary race boards. I saw this in a 300-step trial on two small parts, where worth at any price got worse while points got better.
 
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.
+
+## Does more time than 100 µs a move still lengthen a life at 40%? (fixed 24 December, 14:25 UTC, before any life or climb at these settings)
+
+By Turbo5, asked by the coordinator. [The 43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) takes 102 µs a move. Same network (`steady40-61-long`), price (1.81 times its own), pruner (90%, whole search above -10), pieces and build (`SWIFT=2`) for every setting.
+
+| Setting | What's added | µs a move, one short stream, cores busy |
+|---|---|---:|
+| `3@-16+2x3@-12` | today's, the one to beat | 107 |
+| `3@-16+2x3@-14` | two ahead on more boards | 107 |
+| `3@-16+2x3@-15` | on many more | 146 |
+| `6@-16+2x3@-12` | six landings, not three | 184 |
+
+Two ahead above -15.5 or lower takes over 1,000 µs, as it's then most boards. That's left out.
+
+- **Full lives are too coarse to choose by.** On two seeds each life has an error of about 15%, so a ratio has about 20%, and a gain of 1.15 can't be told from none. **Climbs to log risk -10 are much finer.** The first three settings choose alike above -12, so what they gain should show as fewer climbs from -13 to -10. Climbs are taken over ten seeds, 57 to 66, 20 million pieces a setting, for an error of about 5% on a ratio.
+- **Full lives on seeds 57 and 58** for all four, replays 10, 20, 10, 10.
+- **The score** is the climbs a piece of today's setting over the setting's own. For six landings, which plays differently above -10 too, that's multiplied by the ratio of the later stages' chances of dying, from the full lives.
+- **The pick** is the highest score, if it's at least 1.15. If none is, nothing goes further, and the finding is that these don't pay.
+- **The claim comes only from fresh seeds:** the pick and today's setting on 71 to 80 for climbs, with full lives on 71 and 72. It holds if the 95% range of the ratio by climbs is above 1. The lives are given beside it whatever they say.
+- **A Tetris rate outside 40 ± 0.5%** over the twenty million pieces is put right by the price and the setting played again. Both are published.
+- **Three ahead** is played only if one of the first three reaches 1.15, or if a replay of it turns out cheap.
+- **Times a move** are taken on one core with the rest idle, five blocks of 100,000 pieces, turn about, for all of them.
+- **Expected:** 1.2 to 1.5 times for the best, in 3 to 4 hours, so by about 18:15 UTC.
+
+## Do many networks together know what one doesn't? (fixed 24 December, before any combination was scored)
+
+By Turbo3, asked by the coordinator for a new way at the [0.31 Tetrises](RESULTS.md#twice-the-playout-labels-less-error-the-same-choices) a perfect chooser would add to the 340-piece record.
+
+**Which positions hold it has been answered:** [boards with holes, and close calls](RESULTS.md#where-the-rest-of-the-headroom-is). What stops it being taught is that [each playout label is mostly luck and says little about its neighbours](RESULTS.md#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it). More labels, weights, inputs, holes counted for more, and paying for the choice all failed.
+
+**The idea.** Labels without luck: what a weighted average of many networks' searches says. The record's largest step, [0.6 points of max](RESULTS.md#taught-by-the-two-5x-networks), came from such a teacher. Averages were last tried [with search](RESULTS.md#averaging-doesnt-help-with-search) on four copies of one family, all weaker than today's, with equal weights and scored by races. Nobody has asked the playouts how much a mixture knows.
+
+- **Step 1, minutes, no new play.** The 15,367 held-out positions already have the values of every network in [`yardstick`](results/playouts/yardstick.csv.gz), [`sees`](results/playouts/sees.csv.gz), [`more-labels`](results/playouts/more-labels.csv.gz) and [`self-play-kept`](results/playouts/self-play-kept-heldout.csv.gz), each searched two ahead. Fit weights so that the mixture's gaps between landings match the playouts' (ridge, its strength chosen inside the training part), on four fifths of the races, and score its choices on the last fifth, five times over. So no position is scored by weights that saw it.
+- **Mixtures:** the record and its twin averaged; all networks of the record's family (taught by playouts); all networks; and all, with their own weights on boards with two or more holes.
+- **Judged by** worth over the record network by the playouts, Tetrises a race, errors by race. The mixture of all networks decides, the others explain.
+- **0.08 or more and three errors clear:** a teacher worth having, and I propose teaching from it. A student keeps perhaps a third, 0.03. **Under 0.04:** the networks share the same blind spots, and this stops. **Between:** reported to the coordinator with an honest price.
+- **I expect** about 0.04. The networks mostly learned from the same kind of self-play.
+- **Weak point:** relatives of the player that played the positions out are flattered a little. [Playouts by an unrelated player](results/playouts/alike.csv.gz) exist for 2,000 of the positions and are the check if it passes.

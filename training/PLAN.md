@@ -2613,6 +2613,21 @@ Boards with two or more holes were 8.8% of the held-out positions and held [42 �
 - **The trigger** is two or more holes, one or more, or every board, and the setting is one of the first seven. Race A takes the pair with the most gain a race on all positions after paying: the price elsewhere is raised until total time equals the record player's, and what that loses is counted. Race B takes the pair with the most gain at up to three times the time.
 - **Then step 3 as fixed,** on blocks 0–15, except that every-board pruning at .00028 is the other session's to race, not mine. Those blocks have never been played with a trigger.
 
+**The second look, read 05:22 UTC, by its rule:** race A keeps 90% on boards with one or more holes at the usual .00028, worth 0.045 ± 0.010 Tetrises a race there before paying. Race B keeps 98% there at .00003, worth 0.070 ± 0.014. These are the best of many, so they flatter themselves.
+
+**The races, fixed 05:45 UTC, before any of them.** On blocks 300 on, which nothing has used, not 0–15 (the coordinator's suggestion, and those have been looked at most). All with `SWIFT=2` and `MORE_ON_HOLES=1`, played by [`tools/holes_race.sh`](tools/holes_race.sh).
+
+| Player | Boards with a hole | Other boards | Blocks | Races |
+|---|---|---|---|---:|
+| Record | .00028, 80% | .00028, 80% | 300–347 | 12,288 |
+| A, equal time | .00028, 90% | .0004, 80% | 300–347 | 12,288 |
+| B, more time | .00003, 98% | .00028, 80% | 300–323 | 6,144 |
+
+- **Equal time:** A takes 0.994 ± 0.012 of the record player's time on the same 64 recorded races of block 5,001, warm, the fastest of six turns each ([`src/retime.c`](src/retime.c)). B's time by the same clock is given with the result. The second look's own times flattered every setting but the first, which paid for a cold cache, so its prices for paying weren't used.
+- **A helps** if it leads by three standard errors and at least 0.03, luck out. Then I'd ask for a reserved block. Expected error 0.010, and my guess is +0.03.
+- **B** says what more time can buy, by the same two marks. Expected error 0.014.
+- Plain difference, NES score, Tetris rate and topping out are given beside them. Nothing is read before all are done.
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?

@@ -3213,6 +3213,19 @@ Teaching a network its own positions, valued by a two-ahead search, gained 0.27 
 
 **Read 24 December, 19:15 UTC, times read again at 19:38: it passes at 40 µs and not at 100 µs.** Rate 1e-3 went on, +0.083 against +0.077 (± 0.010). At 40 µs the taught network leads the better of the two, `more-2`, by 0.071 ± 0.016, and at 100 µs it leads the untaught one by 0.043 ± 0.014, under the 0.05 asked for. The rule for the times had to change after the first reading, because the machine has two speeds ([results](RESULTS.md#teaching-the-record-network-to-play-fast)).
 
+## Do the pruner and the holes split help at fast settings? (fixed 24 December, 19:40 UTC, before any count, timing or race of it)
+
+[The two together](RESULTS.md#the-confirmation-on-24576-races) gave the record network 0.042 Tetrises at 1.4 ms a move. Now the network [taught to play fast](RESULTS.md#teaching-the-record-network-to-play-fast) leads from 40 to 200 µs, still with the old pruner and one price for every board. Do they help there? Agreed with the coordinator.
+
+- **Speeds:** the taught network's prices .1, .03 and .01, about 47, 82 and 150 µs a move. Both fits, seeds 2 and 3.
+- **Three arms,** all with [Turbo9's third pruner](models/pruner/tetris-only-1-by-losses-3-medium.net). Boards without holes keep the share that values as many boards a move as the old pruner's 80%. Boards with a hole keep what the old one's 80, 90 or 95% would value there, at the speed's own price. So the 80 arm is the pruner alone.
+- **Equal time:** the price on boards without holes is then moved until the whole takes the old player's time, by timing on recorded boards of blocks 5,003–5,006: the fastest of twelve turns each, as the machine has two speeds. Set for each arm and speed before any score.
+- **Pick an arm** on blocks 0–15, 4,096 races each, luck out: the highest gain over the old player, mean of the three speeds and two seeds.
+- **Judge it on blocks 16–31,** once, against the old player's stored races there. **It passes** if the mean gain is at least 0.02 Tetrises and 2.5 standard errors, the larger of the errors by races and by blocks. Each speed is shown, not tested.
+- **Weak points:** time matters more here than at 1.4 ms. Near 47 µs, 1% of time is worth about 0.01 Tetrises, so I'll quote the measured time beside each result. These are development blocks.
+- **I expect** +0.02 to 0.04 at 82 and 150 µs and less at 47, where few replies are read.
+- **Script:** [`fast_pruner.py`](tools/fast_pruner.py).
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?

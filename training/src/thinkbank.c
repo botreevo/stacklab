@@ -1,6 +1,6 @@
 // thinkbank SEED POSITIONS N G J model > FILE : close calls of the record player, each played on in several ways, for tuning a player with time to think (PLAN.md)
 // The player (decide, with MORE_ON_HOLES) plays races of its own. One move in THIN: its choice and up to five rivals within MARGIN points two pieces ahead are
-// played on with the same pieces, luck out as in headroom.c, N times by the label player (ADAPT2, PRICE2), G by greedy play, and J times, on other pieces,
+// played on with the same pieces, luck out as in headroom.c, N times by the label player (ADAPT2, PRICE2), G by greedy play (or by the label player at PRICEG), and J times, on other pieces,
 // by the judge (ADAPT2, PRICE3). Values are points over the board before the move, after MARK pieces. Binary: for each position ints race, left, piece, holes before, landings; for
 // each landing its holes, then floats: search two ahead, search three ahead (mass DEEP); then label N x marks, greedy G x marks, judge J x 2 (10 and 30 pieces). Timings go to stderr.
 #define main race_main
@@ -29,7 +29,7 @@ static float env(const char *n,float d){return getenv(n)?atof(getenv(n)):d;}
 int main(int argc,char **argv){
  assert(argc==7);loadNetwork(argv[6]);pruneSetup();adaptiveSetup();uint32_t seed=atoi(argv[1]);int want=atoi(argv[2]),N[3]={atoi(argv[3]),atoi(argv[4]),atoi(argv[5])};
  __typeof__(fitted) strong=fitted;float strongPrice=price,usual=massReplies,margin=env("MARGIN",60);int thin=env("THIN",8);
- setenv("ADAPT",getenv("ADAPT2"),1);setenv("PRICE",getenv("PRICE2"),1);adaptiveSetup();__typeof__(fitted) cheap=fitted;float prices[3]={price,0,env("PRICE3",.002)},deep=env("DEEP",.95);
+ setenv("ADAPT",getenv("ADAPT2"),1);setenv("PRICE",getenv("PRICE2"),1);adaptiveSetup();__typeof__(fitted) cheap=fitted;float prices[3]={price,env("PRICEG",0),env("PRICE3",.002)},deep=env("DEEP",.95);
  Pieces g={(uint32_t)mix64(seed+0x7417ead0ull)};double spent[5]={0};long pieces[3]={0},moves=0,deeps=0;price=strongPrice;
  for(int position=0,race=0;position<want;race++){
   Pieces p={(uint32_t)mix64(((uint64_t)seed<<32)+race+0x7b1ull)};Board b={0};
@@ -51,7 +51,7 @@ int main(int argc,char **argv){
         int end=s.finished||left<=0||t==marks[w][many[w]-1];float mean=pieceValues(&s,left,f,to);
         while(at<many[w]&&(t==marks[w][at]||end))out[at++]=(s.score-b.score)-luck+mean;
         if(end)break;
-        int x=nextPiece(&q);luck+=f[x]-mean;showGame(&s,left);s=w==1?to[x]:adaptive(s,x,left);left--;pieces[w]++;
+        int x=nextPiece(&q);luck+=f[x]-mean;showGame(&s,left);s=w==1&&!prices[1]?to[x]:adaptive(s,x,left);left--;pieces[w]++;
        }
        fwrite(out,4,many[w],stdout);
       }

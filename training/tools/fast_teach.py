@@ -17,7 +17,7 @@ if step == 'pick':
 else:
     U = {}
     for l in open(d + '/times'): n, p, *x = l.split(); U.setdefault((n, p), []).append([float(v) for v in x])
-    U = {q: np.median(v, axis=0) for q, v in U.items()}
+    how = os.environ.get('TIME', 'clean'); U = {q: np.median(v, axis=0) if how == 'all' else min(v) if how == 'fastest' else np.median([x for x in v if x[0] < 1.3 * min(v)[0]], axis=0) for q, v in U.items()} # the machine has two speeds, 1.6 times apart: only runs at the faster one count
     for q in K: print(f'{q[0]:7} {q[1]:>6} {" ".join(f"{v:.1f}" for v in U[q]):>16} us, networks   luck out {T[q].mean():.3f}  plain {S[q][0]:.3f}  rate {S[q][1]:.1f}%  NES {S[q][2]:.1f}%  topped {S[q][3]:.1f}%')
     def at(n, u):
         q = [p for p in P if (n, p) in U]; x = [np.log(U[n, p][0]) for p in q]; v = np.log(u)
@@ -27,4 +27,4 @@ else:
     for u in (20, 30, 40, 60, 100, 200, 400, 800):
         a = {n: at(n, u) for n in N}; t = None if a[N[1]] is None or a[N[2]] is None else (a[N[1]] + a[N[2]]) / 2; o = [a[n] for n in ('rec', 'more') if a[n] is not None]; b = max(o, key=np.mean) if o else None
         f = lambda v: '   -  ' if v is None else f'{v.mean():.3f}'; g = lambda x, y: '       -       ' if x is None or y is None else e(x - y); print(f'{u:4}: {f(a["rec"])} {f(a["more"])} {f(t)} | {g(t, a["rec"])}  {g(t, a["more"])}  {g(t, b)}', '  TEST' if u in (40, 100) else '')
-if sys.argv[-1].endswith('.gz'): w = csv.writer(gzip.open(sys.argv[-1], 'wt', newline='')); w.writerow('player,price,block,race,tetrises,lines,topped,nes,luck'.split(',')); w.writerows(rows)
+if sys.argv[-1].endswith('.gz'): f = gzip.open(sys.argv[-1], 'wt', newline=''); w = csv.writer(f); w.writerow('player,price,block,race,tetrises,lines,topped,nes,luck'.split(',')); w.writerows(rows); f.close()

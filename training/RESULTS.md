@@ -4482,27 +4482,35 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - **The size may flatter it.** On development races the two parts gave +0.169 ± 0.054 and +0.097 ± 0.030, and I expected 0.15 to 0.25 together.
 - **Both halves lead:** +0.341 ± 0.055 (blocks 700–731) and +0.295 ± 0.059 (732–763).
 - **It dies no less.** The gain is in the Tetris rate.
-- **In equal time on today's build** it still leads, by 0.193 ± 0.041 ([below](#in-equal-time-on-todays-build)).
+- **In equal time on today's build its lead isn't proven.** Against the previous best spending the extra time well, it's +0.081 ± 0.038, short of three errors ([below](#in-equal-time-on-todays-build)).
 - **The player:** [this network](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44`, with [this pruner](models/pruner/tetris-only-1-by-losses-1-medium.net), built with `SWIFT=2 MORE_ON_HOLES=1`. `PRUNE=99,.7018` at a price of .0004, and with a hole or more `HOLES_FROM=1 HOLES_KEEP=.92 HOLES_PRICE=.0001`.
 
 [Every race and its luck](results/confirmation-1000-holes-pruner/races.csv.gz), [times](results/time-1000/combined-times.txt).
 
 ### In equal time on today's build
 
-**Given the same time a move, the previous best is still 0.193 ± 0.041 Tetrises a race behind, luck out. About two fifths of the new best's lead was only time.** The previous best took 0.61 ms on today's build against 1.12, so it was raced again on the same 16,384 deals with a lower price, .000085, which takes 1.12 ms too ([plan](PLAN.md#how-much-of-that-is-just-the-extra-time-fixed-24-december-1606-utc-before-any-of-its-races)).
+**Given the same time a move and spending it well, the previous best is 0.081 ± 0.038 Tetrises a race behind, luck out: 2.1 errors, short of the three fixed beforehand. So the new pruner and holes setting aren't shown to be better in equal time, and about three quarters of the new best's lead can be had with the old pruner by searching more.** Plain, it's −0.019 ± 0.081.
+
+The previous best took 0.61 ms on today's build against 1.12. So it was raced twice more on the same 16,384 deals, in the new best's time: first with a lower price, .000085 ([plan](PLAN.md#how-much-of-that-is-just-the-extra-time-fixed-24-december-1606-utc-before-any-of-its-races)), then keeping .95 of the pruner's odds in place of .8, at .000385.
 
 | 16,384 paired races, blocks 700–763 | Tetrises, luck out | Plain | Tetris rate | Tops out | Average luck, points |
 |---|---:|---:|---:|---:|---:|
 | New best | 72.23 ± 0.03 | 72.10 ± 0.07 | 74.7% | 19.7% | −127 ± 61 |
-| Previous best, same time | 72.04 ± 0.03 | 72.03 ± 0.07 | 74.6% | 20.0% | −6 ± 60 |
-| Previous best | 71.92 ± 0.03 | 72.01 ± 0.07 | 74.5% | 19.3% | +93 ± 60 |
-| **The new pruner and holes setting:** first less second | **+0.193 ± 0.041** | +0.069 ± 0.085 | | | |
-| **Time, spent on a lower price:** second less third | **+0.122 ± 0.034** | +0.025 ± 0.074 | | | |
+| Previous best, same time, keeping .95 | 72.15 ± 0.03 | 72.12 ± 0.07 | 74.6% | 19.0% | −25 ± 60 |
+| Previous best, same time, lower price | 72.04 ± 0.03 | 72.03 ± 0.07 | 74.6% | 20.0% | −6 ± 60 |
+| Previous best, 0.61 ms | 71.92 ± 0.03 | 72.01 ± 0.07 | 74.5% | 19.3% | +93 ± 60 |
 
-- **Both halves agree:** +0.236 ± 0.056 and +0.149 ± 0.061 for the first difference, +0.103 ± 0.048 and +0.143 ± 0.049 for the second.
-- **A lower price does buy something.** The first look had it at −0.142 ± 0.122 on 1,024 races.
-- **A lower price may not be the best way for the old player to spend its time,** so a stronger version of it is racing on the same deals.
-- The new best's unlucky deals are in the first difference too.
+| Difference | Luck out | Plain | Blocks 700–731 | Blocks 732–763 |
+|---|---:|---:|---:|---:|
+| **New best less the old pruner keeping .95** (the test) | **+0.081 ± 0.038** | −0.019 ± 0.081 | +0.131 ± 0.053 | +0.033 ± 0.055 |
+| New best less the old pruner at the lower price | +0.193 ± 0.041 | +0.069 ± 0.085 | +0.236 ± 0.056 | +0.149 ± 0.061 |
+| Time spent keeping .95 | **+0.232 ± 0.040** | +0.113 ± 0.082 | +0.203 ± 0.055 | +0.260 ± 0.058 |
+| Time spent on the lower price | +0.122 ± 0.034 | +0.025 ± 0.074 | +0.103 ± 0.048 | +0.143 ± 0.049 |
+
+- **More time does help at 1,000 pieces:** 0.61 to 1.12 ms is worth 0.232 ± 0.040, 5.8 errors, when it goes on keeping more replies. On the lower price it buys about half that: keeping .95 is ahead by 0.107 ± 0.040, 2.7 errors.
+- **The choice of opponent decided it.** Against the lower price alone, the answer was "better in equal time" by 4.7 errors.
+- **Still the record.** Nothing has scored higher, and the lead over the previous best as it was stands. What isn't shown is that the new pruner is why. In [its own races](#the-new-pruner-at-1000-pieces), with both pruners at their usual settings, it gained 0.097 ± 0.030.
+- The new best's unlucky deals are in every row it's in. Times were matched on a slower machine for the .95 player, 1.250 against 1.255 ms, taken in turns.
 
 ### The best before it, with a price on dying early
 
@@ -6600,6 +6608,33 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 - None of this says where they cross in a browser.
 
 [Every fresh race](results/small-step/fresh-races.csv.gz), [its figures](results/small-step/fresh.txt), [every race of the curve](results/small-step/curve-races.csv.gz), its reading on the [16-bit](results/small-step/curve-16-bit.txt) and [ordinary](results/small-step/curve-ordinary.txt) clock. Made by [`small_fresh.sh`](tools/small_fresh.sh) and [`speed_curve.sh`](tools/speed_curve.sh), read by [`small_fresh.py`](tools/small_fresh.py) and [`small_curve.py`](tools/small_curve.py).
+
+### Teaching the record network to play fast
+
+**Teaching works at 51,898 weights too, and makes it the best player we have from 40 to 200 µs a move.** At 40 µs it leads the better of the two others, the 13,342-weight `more-2`, by 0.071 ± 0.016 Tetrises a race, which passes the [plan's](PLAN.md#can-the-record-network-be-taught-to-play-fast-fixed-24-december-1405-utc-before-any-of-its-labels-but-a-4000-position-trial-seeds-66000-and-66001) test. **At 100 µs it doesn't pass:** the lead over its untaught self is clear, 0.043 ± 0.014, but under the 0.05 asked for. With more time the gain fades to nothing.
+
+Tetrises a race with the luck out, 340 pieces, 4,096 races a setting on blocks 16–31, 16-bit builds. Taught is the mean of two fits. Bold is the best player at that speed.
+
+| Time a move | Record network, untaught | `more-2`, 13,342 weights | Record network, taught | Taught less untaught | Taught less the better of the two |
+|---:|---:|---:|---:|---:|---:|
+| 20 µs | too slow | **22.43** | too slow | | |
+| 30 µs | 23.00 | **23.20** | 23.16 | +0.162 ± 0.016 | −0.037 ± 0.016 |
+| 40 µs, tested | 23.43 | 23.47 | **23.54** | +0.109 ± 0.014 | **+0.071 ± 0.016** |
+| 60 µs | 23.78 | 23.66 | **23.85** | +0.069 ± 0.015 | +0.069 ± 0.015 |
+| 100 µs, tested | 24.00 | 23.86 | **24.05** | +0.043 ± 0.014 | **+0.043 ± 0.014** |
+| 200 µs | 24.18 | 24.02 | **24.21** | +0.035 ± 0.012 | +0.035 ± 0.012 |
+| 400 µs | 24.29 | | 24.31 | +0.013 ± 0.011 | +0.013 ± 0.011 |
+| 800 µs | 24.38 | | 24.39 | +0.009 ± 0.011 | +0.009 ± 0.011 |
+
+- **The rule for reading the times was changed after I'd seen the first table.** The plan took the median of five runs. The timing machine turned out to have two speeds about 1.6 times apart, and in some settings most of the runs were at the slow one. That first table gave +0.129 at 40 µs. Twenty more rounds were mostly slow, so their median is no use either: it gives −0.100 at "40 µs", which is about 25 µs at the machine's full speed. The table above uses the median of the runs within 1.3 times each setting's fastest. Taking the single fastest run gives the same two verdicts, +0.083 and +0.045. No race was replayed.
+- **So the 40 µs result leans on the clock.** `more-2` is a different size, and an error of about 2% in the two players' relative time would take the lead below 0.05. It would take about 6% to remove it.
+- **Taught against untaught doesn't need a clock,** since the shape is the same. At the same price, so the same work: +0.23 ± 0.03 without search, +0.18 at a price of 1, +0.14 at .3, +0.09 at .1 and .06, +0.05 at .03 and .01, and +0.02 ± 0.02 or less from .003 on.
+- **My guess was right at 40 µs untaught** (+0.10 to 0.20) and slightly high at 100 (+0.05 to 0.10).
+- **The two fits agree** within 0.03 at every price. The gentler rate, 3e-4, was level with 1e-3 in the picking races, +0.077 against +0.083 ± 0.010, and wasn't judged.
+- **The fits were moved to a new process at step 79,680 of 106,240,** from the state in the old one's memory, since they'd have hit a time limit. On a small fit the same move gave identical bytes.
+- **Not included:** the newer pruner and the extra replies on boards with holes, which made [the best player at 1.4 ms](#the-confirmation-on-24576-races). They haven't been tried at these speeds. These are development blocks, so this isn't a confirmation.
+
+The taught networks: [seed 2](results/fast-teach/taught-2.bin), [seed 3](results/fast-teach/taught-3.bin), played with the pruner and table of [`recordplayer.env`](tools/recordplayer.env). [Every race](results/fast-teach/races.csv.gz), [every setting](results/fast-teach/judge.txt), [every time](results/fast-teach/times.txt), [the first table](results/fast-teach/judge-first-five-rounds.txt), [the picking races](results/fast-teach/pick.txt). Made by [`fast_teach.sh`](tools/fast_teach.sh), read by [`fast_teach.py`](tools/fast_teach.py).
 
 ### What teaching adds at each size
 

@@ -100,6 +100,7 @@ First, how long can a player live if it is trained only to survive? Then, how ma
 
 - **Best player at 340 pieces, confirmed on blocks 800–895 on 24 December at 13:59 UTC:** the network of the next line with [a newer pruner and more replies kept on boards with holes](RESULTS.md#the-confirmation-on-24576-races). It makes 0.042 ± 0.007 more Tetrises a race than that player with the luck out, 24.44, in the same time. Settings: `tools/recordplayer.env`, then `tools/together.env`, built with `MORE_ON_HOLES=1`. New comparisons use this player; those under way keep theirs.
 - **With time to think, confirmed on blocks 896–899 on 24 December at 19:14 UTC:** the same player [looking four pieces ahead at close calls](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time), +0.174 ± 0.039 Tetrises at about 64 times the time a move (90 ms against 1.4).
+- **With 40 to 200 µs a move, on development blocks, 24 December at 19:38 UTC:** [the record network taught to play fast](RESULTS.md#teaching-the-record-network-to-play-fast), `results/fast-teach/taught-2.bin`. It makes 23.54 Tetrises a race at 40 µs, 0.07 more than the best small network, and 24.05 at 100 µs. Below about 35 µs the small one, `results/small-step/more-2.bin`, is still better.
 - **The previous best, confirmed on blocks 100–115 on 23 December at 13:48 UTC:** `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin` with Tetris-only 1's pruner and table at a price of .00028, up to three ahead. It makes 24.51 ± 0.05 Tetrises a race, [0.127 ± 0.018 more than the previous best with the luck out](RESULTS.md#a-second-record-in-tetrises).
 - **The one before that, confirmed on 23 December at 05:34 UTC:** `tetris-only-1-24000-avg3000` with its own pruner and table at a price of .0002, up to three ahead. It makes 24.25 ± 0.05 Tetrises a race, [0.228 ± 0.057 more than the one before](RESULTS.md#a-new-record-in-tetrises) in the same time (0.322 ± 0.018 with the luck out).
 - **Previous best at 340 pieces, confirmed on 22 December at 21:40 UTC:** `five-pair-1-24000-avg3000`, a normal-sized network [taught by the two 5x networks](RESULTS.md#taught-by-the-two-5x-networks) and then improved by self-play, with adaptive search up to three pieces ahead at a price of .00115 and the same pruner as the previous best. It scores 75.0% of max (30,584 ± 53), with a 73.7% Tetris rate, topping out in 3.4% of races, 0.60 ± 0.15 points of max above the previous best in about the same time. It took about 4 core-hours, plus about 23 for each of its two teachers. Comparisons already under way keep it as their opponent.
@@ -3210,6 +3211,21 @@ Teaching a network its own positions, valued by a two-ahead search, gained 0.27 
 - **After it:** Turbo9's third pruner and the holes split at these speeds, on whichever network wins, under its own plan.
 - **Scripts:** [`fast_teach.sh`](tools/fast_teach.sh), read by [`fast_teach.py`](tools/fast_teach.py).
 
+**Read 24 December, 19:15 UTC, times read again at 19:38: it passes at 40 µs and not at 100 µs.** Rate 1e-3 went on, +0.083 against +0.077 (± 0.010). At 40 µs the taught network leads the better of the two, `more-2`, by 0.071 ± 0.016, and at 100 µs it leads the untaught one by 0.043 ± 0.014, under the 0.05 asked for. The rule for the times had to change after the first reading, because the machine has two speeds ([results](RESULTS.md#teaching-the-record-network-to-play-fast)).
+
+## Do the pruner and the holes split help at fast settings? (fixed 24 December, 19:40 UTC, before any count, timing or race of it)
+
+[The two together](RESULTS.md#the-confirmation-on-24576-races) gave the record network 0.042 Tetrises at 1.4 ms a move. Now the network [taught to play fast](RESULTS.md#teaching-the-record-network-to-play-fast) leads from 40 to 200 µs, still with the old pruner and one price for every board. Do they help there? Agreed with the coordinator.
+
+- **Speeds:** the taught network's prices .1, .03 and .01, about 47, 82 and 150 µs a move. Both fits, seeds 2 and 3.
+- **Three arms,** all with [Turbo9's third pruner](models/pruner/tetris-only-1-by-losses-3-medium.net). Boards without holes keep the share that values as many boards a move as the old pruner's 80%. Boards with a hole keep what the old one's 80, 90 or 95% would value there, at the speed's own price. So the 80 arm is the pruner alone.
+- **Equal time:** the price on boards without holes is then moved until the whole takes the old player's time, by timing on recorded boards of blocks 5,003–5,006: the fastest of twelve turns each, as the machine has two speeds. Set for each arm and speed before any score.
+- **Pick an arm** on blocks 0–15, 4,096 races each, luck out: the highest gain over the old player, mean of the three speeds and two seeds.
+- **Judge it on blocks 16–31,** once, against the old player's stored races there. **It passes** if the mean gain is at least 0.02 Tetrises and 2.5 standard errors, the larger of the errors by races and by blocks. Each speed is shown, not tested.
+- **Weak points:** time matters more here than at 1.4 ms. Near 47 µs, 1% of time is worth about 0.01 Tetrises, so I'll quote the measured time beside each result. These are development blocks.
+- **I expect** +0.02 to 0.04 at 82 and 150 µs and less at 47, where few replies are read.
+- **Script:** [`fast_pruner.py`](tools/fast_pruner.py).
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?
@@ -3473,6 +3489,8 @@ Asked by the coordinator: compared players should differ only in the thing compa
 **Read once, 24 December, 17:42 UTC: about two fifths is time, spent this way, and the rest holds in equal time.** *Time's part* is +0.122 ± 0.034 Tetrises a race with luck out (3.6 errors), and *the rest* is +0.193 ± 0.041 (4.7 errors). Both pass ([results](RESULTS.md#in-equal-time-on-todays-build)).
 
 **A stronger opponent (fixed 24 December, 17:51 UTC, before any of its races).** Agreed with the coordinator beforehand if the rest passed: "better in equal time" hangs on the old player having spent its time well. So the old pruner also plays with .95 of its odds kept on every board, in place of .8, at price .000385. That kind of setting was the best use of this much time for one rule on every board in the [first look](RESULTS.md#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see). It takes 1.250 ms a move against the new record's 1.255, timed in turns while the machine ran slower than before. Same 16,384 deals, luck out, read once. **If the new record leads it by three errors, it's better in equal time against the best use of time we know for the old pruner with one rule for every board.** If not, only the lead over the lower price stands.
+
+**Read once, 24 December, 19:42 UTC: it misses.** The new record leads by 0.081 ± 0.038 with luck out, 2.1 errors (plain −0.019 ± 0.081). So it isn't shown to be better in equal time, only better than the old pruner at a lower price. Spending the time on keeping more replies is worth 0.232 ± 0.040 to the old pruner ([results](RESULTS.md#in-equal-time-on-todays-build)). The record stands.
 
 ## Can early deaths at 1,000 pieces be chosen away? (fixed 24 December, 16:15 UTC, before any of its races but a few to try the program)
 

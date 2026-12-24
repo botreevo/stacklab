@@ -1,6 +1,8 @@
-"""The record player: its search in plain Python, to read and to port from. Slow, a second or so a move. Run from training/app/, with numpy.
+"""The record player in plain Python, to read and to port from: `fixed` is the simple search, `move` its own. Slow, up to a second or so a move.
+Run from training/app/, with numpy.
 
-python3 record_search.py check record-moves.json [N]      plays the first N moves there and compares"""
+python3 record_search.py fixed fixed-moves.json [N]       plays the first N moves there with the fixed search, and compares
+python3 record_search.py check record-moves.json [N]      the same with its own search"""
 import json, math, sys
 import numpy as np
 from export import clock, read
@@ -52,18 +54,39 @@ class Player:
             for i, y in zip(live, network(VALUE, [places[i][0] for i in live], clock(left), .05)[:, 0]): v[i] += 1000 * y
         return v
     def lines(self, rows, left): return 4 * left - 60 + sum(bin(r).count('1') for r in rows)
+    def replies(self, rows, z, piece):
+        """The likeliest landings of a next piece by the pruner's scores z, until they make up 0.8."""
+        places = landings(rows, piece); keep = []; got = 0
+        if places: y = np.array([z[p[3]] for p in places]); share = np.exp(y - y.max()); share /= share.sum()
+        else: return []
+        for i in np.argsort(-share, kind='stable'):
+            if keep and got >= .8: break
+            keep.append(places[i]); got += share[i]
+        return keep
+    def look(self, rows, deeper):
+        """For the fixed search: 340 pieces left and 130 lines left, whatever the board."""
+        self.passes += 1; z = network(PRUNER, [rows], np.array([1, 1, 0], float), 0)[0]; total = 0
+        for q in range(7):
+            keep = self.replies(rows, z, q)
+            if not keep: continue                                    # a top-out: nothing more comes
+            v = self.value(keep, 340)
+            if deeper:
+                best = sorted(range(len(v)), key=lambda i: -v[i])[:3]
+                v = [1200. * keep[i][1] + (0 if keep[i][2] else self.look(keep[i][0], False)) for i in best]
+            total += max(v)
+        return total / 7
+    def fixed(self, rows, piece):
+        """The best 4 landings, each looked at two pieces ahead, going on from the best 3 replies to the first."""
+        places = landings(rows, piece); v = self.value(places, 340); best = sorted(range(len(v)), key=lambda i: -v[i])[:4]
+        return max(best, key=lambda i: 1200. * places[i][1] + (0 if places[i][2] else self.look(places[i][0], True)), default=None)
     def ahead(self, rows, left, deeper):
         """The average over the next piece of the best reply's points and value, looking `deeper` pieces beyond that from the best three."""
         if left <= 0: return 0
         n = min(130, max(1, (self.lines(rows, left) - self.beyond) // 10)); self.passes += 1; total = 0
         z = network(PRUNER, [rows], np.array([n / 130, min(n, 10) / 10, n <= 4], float), 0)[0]
         for q in range(7):
-            places = landings(rows, q)
-            if not places: continue                                  # a top-out: nothing more comes
-            y = np.array([z[p[3]] for p in places]); share = np.exp(y - y.max()); share /= share.sum(); keep = []; got = 0
-            for i in np.argsort(-share, kind='stable'):              # the likeliest replies, until they make up 0.8
-                if keep and got >= .8: break
-                keep.append(places[i]); got += share[i]
+            keep = self.replies(rows, z, q)
+            if not keep: continue                                    # a top-out: nothing more comes
             v = self.value(keep, left - 1)
             if deeper:
                 best = sorted(range(len(v)), key=lambda i: -v[i])[:3]
@@ -94,7 +117,7 @@ class Player:
 if __name__ == '__main__':
     unpack = lambda s: tuple(int(r, 16) for r in s); same = n = boards = passes = 0
     for m in json.load(open(sys.argv[2]))[:int(sys.argv[3]) if len(sys.argv) > 3 else None]:
-        p = Player(); rows = unpack(m['rows']); got = landings(rows, m['piece'])[p.move(rows, m['piece'], m['pieces_left'])][0]; ok = got == unpack(m['rows_after']); same += ok; n += 1
+        p = Player(); rows = unpack(m['rows']); pick = p.fixed(rows, m['piece']) if sys.argv[1] == 'fixed' else p.move(rows, m['piece'], m['pieces_left']); got = landings(rows, m['piece'])[pick][0]; ok = got == unpack(m['rows_after']); same += ok; n += 1
         boards += p.boards; passes += p.passes
         if not ok: print('differs', m)
     print(f'{same} of {n} moves the same; {boards / n:.0f} boards and {passes / n:.0f} pruner runs a move')

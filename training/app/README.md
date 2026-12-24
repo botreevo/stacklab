@@ -7,8 +7,8 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | `nes-value.weights` | The value network for judging moves: ratings, warnings, the filter and reviews. |
 | `record-value.weights` | The value network of the AI opponent: our record player. |
 | `record-pruner.weights` | Goes with it. It picks which landings are worth valuing. |
-| `record-search.json` | The table and settings of the record player's own search. |
-| `record_search.py`, `record-moves.json` | That search in plain Python, to port from, and 100 moves by the real player to test against. |
+| `record_search.py`, `fixed-moves.json` | The opponent's search in plain Python, to port from, and 100 of its moves to test against. |
+| `record-search.json`, `record-moves.json` | Optional: the table for the record player's own search, and 100 of its moves. |
 | `examples.json` | 100 boards with `nes-value`'s answers, to test the network code against. |
 | `pruner.weights` | Optional. The pruner that goes with `nes-value`, for judging in an eighth of the work. |
 | `export.py` | Reads the `.weights` files and works out their answers in plain numpy. The reference when something disagrees. |
@@ -62,9 +62,9 @@ It has died in 0.3% of matches by piece 100, 0.6% by 250, 1.1% by 500 and 2.9% b
 - **Both files run as described under "Running it" and "The pruner's inputs and outputs".** `record-value` has the same shape, inputs and leak as `nes-value`, and `record-pruner` the same as `pruner`.
 - **Size:** 208 KB + 602 KB, or half that in 16 bits, which changes nothing we could measure (of 1,000 games, 93% came out identical, and the average moved by +45 ± 30 points).
 
-**Start with the fixed search.** It loses at most a little, is simpler and values about half as many boards. It's the two-ahead search [set out below](#faster-or-stronger-in-the-same-time) (best 4 landings, best 3 replies), with these files, 340 pieces left for the network and 130 lines left for the pruner. About 540 boards and 47 pruner runs a move.
+**Start with the fixed search.** It loses at most a little, is simpler and values about half as many boards. It's the two-ahead search [set out below](#faster-or-stronger-in-the-same-time) (best 4 landings, best 3 replies), with these files, 340 pieces left for the network and 130 lines left for the pruner. About 540 boards and 47 pruner runs a move. In `record_search.py` it's `fixed`, about 25 lines, and `python3 record_search.py fixed fixed-moves.json` gets all 100 moves right.
 
-**Its own search** spends more on close decisions, up to three pieces ahead. It repeatedly looks one step deeper into whichever landing is most likely to change its mind for the time that takes, and stops when none is worth the price. That takes about 1,150 boards and 100 pruner runs a move, or 910 and 79 if it remembers positions it has valued. `record_search.py` is the whole of it, in about 100 lines. Two things to know:
+**Its own search is an option for later.** It spends more on close decisions, up to three pieces ahead. It repeatedly looks one step deeper into whichever landing is most likely to change its mind for the time that takes, and stops when none is worth the price. That takes about 1,150 boards and 100 pruner runs a move, or 910 and 79 if it remembers positions it has valued. In `record_search.py` it's `move`. Two things to know:
 
 - **The table's costs are microseconds on our machine.** Leave them, and the price, as they are: they only decide what to look into, and changing them changes how it plays.
 - **`record-moves.json` tests it.** `python3 record_search.py check record-moves.json` gets all 100 of the real player's moves.

@@ -1042,6 +1042,30 @@ On each deal the Tetris player also takes over from the one aiming to win after 
 - **Limits:** the rival is a copy of the same network, so both start alike. A part is what 50 pieces of aiming to win are worth when the Tetris player finishes the game.
 - [Every takeover](results/win/where-the-edge-is.csv.gz), [`tools/win_split.sh`](tools/win_split.sh) to play them and [`tools/win_split.py`](tools/win_split.py) to read them.
 
+**What it does differently.** In the first 1,200 of these games, the Tetris player was asked for its landing on every board the one playing to win met, about 400,000 of them. They agree on 93%. Where they don't:
+
+| for every 1,000 pieces, on the same boards | behind | level | ahead |
+|---|---:|---:|---:|
+| landings that differ | 78 | 57 | 63 |
+| clears of one to three lines among those: playing to win / Tetris player | **5.8 / 14.4** | 4.5 / 5.2 | **9.3 / 3.2** |
+| top of the stack, rows, playing to win less Tetris player, on the landings that differ | +0.17 ± 0.02 | −0.21 ± 0.02 | −0.22 ± 0.02 |
+| holes, the same way | −0.42 ± 0.03 | −0.47 ± 0.02 | −0.11 ± 0.02 |
+
+- **Behind, it won't spend lines on small clears.** Lines are limited to 130 and only four at a time make a Tetris, so a small clear gives one away for a lower, safer stack. Behind, it keeps the lines, keeps stacking high and waits for the I. Sometimes that kills it, but it would mostly have lost anyway.
+- **Ahead, it's the other way round:** it clears a line or two to bring the stack down, three times as often as the Tetris player.
+- **Level, it's tidier:** about as many small clears, a lower top and fewer holes.
+- These describe what it does and don't prove which habit earns the points. The boards are those the one playing to win gets into.
+
+![The same board and piece, played both ways: twice when one Tetris behind, once level, once two ahead](results/win/where-the-edge-is.png)
+
+These were picked from the boards where its own forecast sees the most to gain, so they're clearer than most. Made with `goal differ`, [`tools/win_moves.py`](tools/win_moves.py) and [`tools/win_moves_draw.py`](tools/win_moves_draw.py).
+
+**Ordinary boards** are less dramatic. The rule: take the test deals in order, and from each deal the middle one of the landings that differ, while the rival is still playing. Five deals at one Tetris behind, where it gains fastest, then three level and three at one ahead. Most differences are worth a few tenths of a point by its own forecast, and now and then one is worth ten.
+
+![Five ordinary boards with one Tetris behind, played both ways](results/win/edge-boards-behind.png)
+
+Three each [when level](results/win/edge-boards-level.png) and [one ahead](results/win/edge-boards-ahead.png).
+
 **For another network:** `tools/play_to_win.sh` takes a network, its pruner, table and price, and makes its correction, uneven starts, an equal-time price for those starts and the direct match. It takes about two hours on four cores, an hour and a quarter of it training. The rival's forecast can stay as it is. [The correction can too, if it plays with search](#playing-to-win-with-the-new-best-network).
 
 ## Playing only to survive

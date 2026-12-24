@@ -6,6 +6,7 @@
    appgame gaps PLAYER TEMPERATURE FIRST LAST      what the app's tools/reachfit.wac play prints, move for move: the points each landing's value is short of
                                       the best, by a player taking a landing with chance e^(-short/TEMPERATURE), for that tool's fit
    PLAYER is app:FILE.weights, a dual network of the app's (docs in src/value.wac there), or ours:FILE.bin, SPATIAL=1 WIDTH=16 CAP=340.
+   Built with -DLINESLEFT=1 -DCAP=130, ours are shown the lines left as well (net.h).
    Built with -DWIDTH=32 -DCAP=100 -DSPATIAL=0 -DDELTA=0 and PIECES=1 it values boards as the app's race score does, with models/38.bin.
    Ours take pieces left: (10 x lines left + LEFTOVER (60) - cells on the board) / 4, at least 1 and at most 340. PAY=tetris counts Tetrises only.
    PIECES=n plays n pieces with no end in lines, as in the app's matches: 130 lines are always left, and HOLD=340 pieces.
@@ -15,6 +16,9 @@
    WEAK=n with TEMPERATURE: the first n pieces are placed carelessly, as gaps does, to value and play on from a messier board.
    BOARDS=file also writes every board after a landing: seed,piece number,lines left,points so far,tetrises so far,finished,rows. */
 #define main eval_main
+#ifdef LINES
+#error "LINES=1 is now LINESLEFT=1. LINES=n is race.c's: the game ends at n lines"
+#endif
 #include "eval.c"
 #undef main
 #include <time.h>
@@ -40,7 +44,13 @@ static int piecesLeft(const Board *b,int lines){if(pieces)return hold;int cells=
 static float later(Board b,int lines,int head){ // points still to come
  if(b.finished)return 0;
  valued++;
- if(ours){Cache c;b.horizon=piecesLeft(&b,lines);return 1000*network(&b,0,&c);}
+ if(ours){Cache c;
+#if LINESLEFT
+  b.horizon=spot(&b,lines);
+#else
+  b.horizon=piecesLeft(&b,lines);
+#endif
+  return 1000*network(&b,0,&c);}
  float g[64],v=app.out0[head];appTrunk_hidden(b.cols,b.rows,lines,g);for(int i=0;i<64;i++)v+=g[i]*app.out[i][head];return 1000*v;
 }
 static float earned(const Board *b){return tetrisPay?1200*b->tetrises:b->score;}

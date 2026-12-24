@@ -2361,6 +2361,21 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **It should say** whether the same would carry over to 340 pieces.
 - **Times:** rule about 09:15, development about 11:00, check about 12:30, and a race, if any, to about 15:00.
 
+**Choices for the check, fixed at 09:25 UTC on 100 development deals, before a deal of it is read.** Worth in points of win share a game after 30 pieces, time against today's player:
+
+| | time | worth |
+|---|---:|---:|
+| playouts of 10 pieces, 4 or more a landing, 13 places a game | 1.90 | +0.06 ± 0.21 |
+| playouts of 5 pieces, 16 or more, 15 places | 2.20 | +0.79 ± 0.21 |
+| **playouts of 3 pieces, 16 or more, 15 places** | 1.72 | +0.62 ± 0.19 |
+| **the 5-piece ones after a longer search, 14 places** | 3.34 | +1.98 ± 0.33 |
+| more search, price .0008 / .0006 / .0004 | 1.60 / 1.92 / 2.44 | +0.40 ± 0.21 / +0.87 ± 0.28 / +1.30 ± 0.29 |
+| more search, price .0003 / .0002 | 2.85 / 3.52 | +1.32 ± 0.31 / +1.50 ± 0.36 |
+
+- **The rule** guesses the mean and spread of a gap from the search's own values, the chance to win, the lines left and a few facts about the two landings. A landing gets another batch while the expected gain for each playout is above a price. On the room test's deals its picks hold 0.4 points in 5 moves a game, 0.8 in 10, 1.0 in 20 and 1.4 in 40, of 4.6.
+- **A few playouts mislead:** one in many loses the game, and 4 seldom show it. So at least 16. Shorter ones cost less and work as well.
+- **The check:** the two in bold, against more search at the same time (prices .0007 and .00022), and price .0001 to see how far more search goes. The mark is as above, for either pair. I don't expect it to be met.
+
 ## Can the win network learn from its close calls, or from seeing the lines left? (fixed 24 December, 03:38 UTC, before any fresh deal is read)
 
 **Done, 08:08 UTC: no gain, −0.2 ± 0.3 points a game on 240 new deals, so no race.** [Result](RESULTS.md#can-the-win-network-learn-from-its-close-calls-not-at-this-size). The check ran once, in two sittings: it was cut off at 55 deals by a time limit and carried on with the same deals, unread until all 240 were done. The spread was twice what I'd expected (± 0.31, not ± 0.15), but the answer to the rule is the same.

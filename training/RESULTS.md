@@ -6072,6 +6072,17 @@ Five kinds of player at seven pairs of speeds, 1,000 fresh games a player and le
 
 [Every pairing](results/rooms/setting-zen38.csv), [far levels](results/rooms/far-levels-zen38.csv). [`src/roomluck.c`](src/roomluck.c), [`tools/roomluck.py`](tools/roomluck.py). How everyone in a room shares one set of draws is in [app-luck](app-luck/README.md#in-rooms-everyone-on-one-set-of-draws).
 
+**With `nes-value` as the judge and whole levels, a stop at ±4 is better than at ±3 once a few matches have been played with the setting, and as good before.** Each side gets 4 x ln(the ratio of paces), rounded to a whole level.
+
+| 100 pairings | No luck | Stop at ±3 | ±4 | ±3, after 3 more matches | ±4, after 3 more |
+|---|---:|---:|---:|---:|---:|
+| Mean distance from even, points | 30.1 | 7.2 | 7.2 | 6.2 | **3.7** |
+| Weaker player wins 40 to 60% | 22 | 74 | 72 | 81 | **93** |
+| Weaker player wins over 60% | 5 | 7 | 23 | 0 | 0 |
+| Weaker player wins under 40% | 73 | 19 | 5 | 19 | 7 |
+
+±3 is too little when players are very far apart, and more matches can't mend that. ±4 gives some weaker players too much at first, which the next matches correct. 3 to 5 in place of the 4 did no better by more than a point, so it stays, by the rule fixed for that. The players are `nes-value`, alone and slipping on 2, 5 and 10% of moves, and dist5, 1,000 fresh games a player and level. [Every pairing](results/rooms/setting-nes.csv).
+
 #### A race score that never goes below zero
 
 **`nes-value` with a curve on its output can replace Zen #38 for the TurboStack app's race score and luck: it forecasts the next 100 pieces better on boards that come from play, never goes below zero, and picks winners as well. It failed one of the three tests I'd fixed, because of random junk boards.** The points to come are 500 × (x + √(x² + .01)), x being the network's output with 100 pieces left ([exact arithmetic and test boards](app/README.md#keep-it-above-zero)). No training.

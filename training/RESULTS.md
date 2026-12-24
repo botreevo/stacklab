@@ -3486,7 +3486,7 @@ Same start, 781,118 labels, recipe and steps as the best player's network, which
 
 The mean of the last two decides: 0.38 ± 0.10 where the search moves little, against a limit of 0.5. The 95% range is 0.19 to 0.56, so it's likely but not certain to be under the limit.
 
-- **Cheap playouts are good enough.** The other player was trained from random weights and never taught by the first, yet it finds the same leftovers. So labels from a stronger player wouldn't be better labels in kind.
+- **The label player isn't the problem.** The other player was trained from random weights and never taught by the first, yet it finds the same leftovers. Both search equally little, with the same pruner and table, so a much stronger player isn't tested, but nothing here suggests that its labels would say something else.
 - **One cell is a big change in this game.** It moves the search's own gap between two landings by 34 points (median), about as much as a whole gap. The playouts' own gap is just as local, 0.23 shared after one cell. So the leftover isn't more jagged than the game: networks do learn values this local, but from far more boards in self-play than these labels have.
 - **So this doesn't show that no network could hold it.** It shows why labels teach so slowly. Each is mostly luck, which has to be evened out over neighbouring boards, and neighbours share little. It fits what was found above: 0.014 more for twice the labels, and nothing for more weights or other readings.
 - **What the best player did learn from playouts is smoother** than what's left: 0.85 and 0.70 shared on the boards the search thinks alike.

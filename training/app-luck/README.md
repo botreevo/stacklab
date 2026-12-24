@@ -21,7 +21,7 @@ It judges boards with `nes-value`, the network the app plays with, told 100 piec
    - **It tops out:** only the points it scores, nothing to come. Don't ask the network.
    - **It finishes the 130 lines:** points plus the usual forecast, as if play went on.
 3. A piece is worth its best landing. A piece with no landing at all is worth 0, on the scale where the points already scored count as 0. It never came up in 44,800 games.
-4. Look up the pull for the level, on a straight line between these if it isn't one of them. Past +2 it's 2.4 and another 0.75 for each half step, past -2 it's -2.3 and another -0.8. There's no limit:
+4. Look up the pull for the level, on a straight line between these if it isn't one of them. Past +2 it's 2.4 and another 0.75 for each half step, past -2 it's -2.3 and another -0.8. There's no limit. The app's slider goes from -4 to 4 in whole steps, so its pulls are -5.5, -3.9, -2.3, -1, 0, 1, 2.4, 3.9 and 5.4:
 
    | Level | -2 | -1.5 | -1 | -0.5 | 0 | 0.5 | 1 | 1.5 | 2 |
    |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -79,6 +79,37 @@ So that nobody waits for the network, the referee can send the next turn's rando
 `room-examples.json` has one JSON object a line: `seed`, `turn`, `today` (today's piece as a number, I is 0), and `players`, each with `level`, `rows`, `odds` and the `piece` they get. The first 120 turns are three matches of four players from the first piece on, with seeds that are small, negative and the largest there is. In 40 more the odds are made up and lopsided, with no boards, so that people part ways often.
 
 `far-examples.json` has `boards` (`rows`, `level`, `pull`, `odds`) and `races` (`turn`, `words`, `odds`, the `piece`, and every piece that counts as `fair`). Its words come from HMAC-SHA-256 with the key `an example, never use it for a real match` and the turn as four bytes, highest first, cut into eight numbers, also highest byte first.
+
+## Luck for a perfect ten
+
+Another dealer, for games where only a perfect ten counts: ten Tetrises in 100 pieces, a perfect clear with the last. The luck above leans on points and helps little there. This one leans on the chance of a perfect ten.
+
+| File | What it is |
+|---|---|
+| `ten-luck.js` | the dealer, one plain script. `odds({ board, left, tetrises }, level)` gives seven odds, I O J L S Z T |
+| `ten-value.weights` | its network, the [perfect-ten player](../RESULTS.md#playing-for-a-perfect-ten). The same shape, format and 15 inputs as `nes-value.weights`, 208 KB, with n the pieces to come after the board, not kept above 0. Its output is ln(chance) + 10 |
+| `ten-examples.json` | 12 boards: the state, the level, each piece's chance, the odds. `node ten-check.js` compares them |
+
+**A level says how often a strong player makes a perfect ten**, not a number of standard deviations as above:
+
+| Level | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Power | 0 | 0.02 | 0.045 | 0.09 | 0.15 | 0.22 | 0.285 | 0.36 | 0.455 | 0.55 | 0.75 |
+| Perfect tens | 0.3% | 1.4% | 2.2% | 4.1% | 7.7% | 15% | 25% | 36% | 59% | 71% | 90% |
+| Pieces for each | 22,106 | 4,440 | 2,989 | 1,681 | 961 | 543 | 333 | 243 | 157 | 134 | 109 |
+| I pieces, % of the deal | 14 | 14 | 15 | 15 | 15 | 16 | 16 | 17 | 17 | 17 | 17 |
+
+1,000 to 2,000 games a level, 8,000 at 0, fresh ones after the powers were chosen, by [`src/tenluck.c`](../src/tenluck.c) ([table](../results/tens/drop-in-levels.csv)). The player is a network that thinks no piece ahead. Games stop as soon as ten is impossible. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
+
+Between levels the power is on a straight line. Past 10 each level multiplies it by 1.25, which only a weaker player notices.
+
+1. A piece is worth the chance of a perfect ten after its best landing, for a strong player. A landing that clears one, two or three lines or tops out has none.
+2. Odds are in proportion to that chance to the level's power.
+3. **Before the last three pieces no piece counts for less than a thousandth of the best one's chance.** Without that, the smallest luck would already rule out every piece that ends the hope of ten.
+4. **The third from last is never a piece that ends the hope,** at any level above 0, if there's another.
+5. **The last two are for the game to deal,** so that they allow a finish if there is one. The figures here count on that. Asked anyway, the dealer gives only pieces that work.
+6. With four pieces to come or fewer after the landing and one Tetris to make, the chance is counted out exactly. That takes up to 0.6 seconds once a game, so run it in a worker. Other draws take about 15 ms.
+7. Once ten is impossible, and at level 0, all seven are even. `possible` is sure when it says no. It can say yes on a board that's already lost, down to four pieces to come.
 
 ## The examples
 

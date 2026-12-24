@@ -1,10 +1,10 @@
 """Luck as the handicap in the app's rooms: plays each kind of player at each level, then pairs them up by the app's rules for a match.
   python3 tools/roomluck.py play DIR FIRST GAMES CORES      build src/roomluck.c as ./roomluck first. env JUDGE=roll (Zen #38) or next (nes-value with the curve), DATA and NES as in src/appluck.c
-  python3 tools/roomluck.py setting DIR OUT.csv [K]         the suggested levels, K x ln(pace ratio) / 2 either way in half steps, held at 2 or at 3.5, and how even matches come out
+  python3 tools/roomluck.py setting DIR OUT.csv [K]         the suggested levels, K x ln(pace ratio) / 2 either way in half steps held at 2 or at 3.5 for Zen, in whole steps held at 3 or 4 for nes-value, and how even matches come out
 A match (the app's server/match.wac): each player's pace is points a second by the race score. The lead in seconds is t x (a - b) / (max + 1,200), and 20 of them held for 10 seconds wins. With both out, more points wins."""
 import numpy as np,os,sys,csv,itertools,subprocess
 from concurrent.futures import ThreadPoolExecutor
-JUDGE=os.environ.get('JUDGE','roll');N=200;L=[x/2 for x in range(-7,8)]
+JUDGE=os.environ.get('JUDGE','roll');N=200;STEP,STOPS=(.5,(2,3.5)) if JUDGE=='roll' else (1,(3,4));L=[x*STEP for x in range(-int(STOPS[1]/STEP),int(STOPS[1]/STEP)+1)] # whole levels since the app went over to them
 TABLE={'roll':([-2.3,-1.5,-1,-.5,0,.5,1,1.65,2.4],.8,.75),'next':([-2.3,-1.5,-1,-.5,0,.5,1,1.65,2.4],.8,.75)}[JUDGE] # pulls from -2 to 2, and what a half step adds past them
 PLAYERS={'roll':{'zen':('roll','0'),'strong':('dist5','0'),'slip2':('dist5','.02'),'slip5':('dist5','.05'),'slip10':('dist5','.1')},'next':{'strong':('nes','0'),'dist5':('dist5','0'),'slip2':('nes','.02'),'slip5':('nes','.05'),'slip10':('nes','.1')}}[JUDGE]
 def pull(l):t,d,u=TABLE;return t[int(2*l)+4] if abs(l)<=2 else t[8]+u*2*(l-2) if l>2 else t[0]+d*2*(l+2)
@@ -30,7 +30,7 @@ def match(A,B,sa,sb,step=.5):
     won[going]=(np.sign(fa[going,-1]-fb[going,-1])+1)/2;return won,when
 def setting(D,out,K):
     M=4000;rng=np.random.default_rng(21);ln=lambda p:np.where(p>0,np.log(np.maximum(p,1e-9)),-99.);SP=[(2,2),(1.2,1.2),(3,3),(2,2.5),(1.5,2.5),(2,1.5),(1.2,3.6)];rows=[]
-    level=lambda u,v,c:np.clip(np.round(K*np.where((u<-50)&(v<-50),0,u-v))/2,-c,c)
+    level=lambda u,v,c:np.clip(np.round(K*np.where((u<-50)&(v<-50),0,u-v)/2/STEP)*STEP,-c,c)
     for a,b in itertools.combinations_with_replacement(PLAYERS,2):
         for sa,sb in SP:
             if a==b and sa>sb:continue
@@ -42,13 +42,13 @@ def setting(D,out,K):
                     w,t=match(A,B,sa,sb);W[x,y]=(1-w.mean(),A[0][r,(t/sa+1e-9).astype(int)]/t,B[0][r,(t/sb+1e-9).astype(int)]/t,np.mean(A[1]<=t/sa+1e-9),np.mean(B[1]<=t/sb+1e-9))
                 return W[x,y]
             z=game(0,0);G=len(z[1]);i,j=rng.integers(0,G,(M,3)),rng.integers(0,G,(M,3));qa,qb=ln(z[1][i]),ln(z[2][i]);got=[]
-            for c in(2,3.5):
+            for c in STOPS:
                 h=level(np.median(qa,1),np.median(qb,1),c);first=np.array([game(-x,x)[0] for x in h]);na,nb=np.empty((M,3)),np.empty((M,3))
                 for x in set(h):s=h==x;p=game(-x,x);na[s]=ln(p[1][j[s]])+x/K;nb[s]=ln(p[2][j[s]])-x/K
                 k=level(np.median(np.c_[qa,na],1),np.median(np.c_[qb,nb],1),c);got+=[np.median(h),100*first.mean(),100*np.mean([game(-x,x)[0] for x in k])]
             m,n=np.median(z[1]),np.median(z[2]);rows.append([a,b,sa,sb,round(m/n,2) if min(m,n)>0 else 'inf' if m>0 else 'none',round(100*z[0],1),*[round(float(v),1) for v in got]])
-    if out!='-':w=csv.writer(open(out,'w'),lineterminator='\n');w.writerow(['better','weaker','better: seconds a piece','weaker','pace ratio','weaker wins % at 0','level, stop at 2','weaker wins %','after 3 more matches','level, stop at 3.5','weaker wins %','after 3 more matches']);w.writerows(rows)
+    if out!='-':w=csv.writer(open(out,'w'),lineterminator='\n');w.writerow(['better','weaker','better: seconds a piece','weaker','pace ratio','weaker wins % at 0',f'level, stop at {STOPS[0]}','weaker wins %','after 3 more matches',f'level, stop at {STOPS[1]}','weaker wins %','after 3 more matches']);w.writerows(rows)
     far=lambda r:r[4]=='inf' or r[4]!='none' and max(r[4],1/max(r[4],1e-9))>1.65
-    for name,q in(('all',rows),('over 1.65 apart',[r for r in rows if far(r)]),('nearer',[r for r in rows if not far(r)])):print(f'K {K:g}',name,len(q),*('%s %.1f'%(t,np.mean([abs(r[c]-50) for r in q])) for t,c in(('at 0',5),('stop 2',7),('then',8),('stop 3.5',10),('then',11))),'| 40 to 60%%: at 0 %d, stop 2 %d, stop 3.5 %d'%tuple(sum(40<=r[c]<=60 for r in q) for c in(5,7,10)))
+    for name,q in(('all',rows),('over 1.65 apart',[r for r in rows if far(r)]),('nearer',[r for r in rows if not far(r)])):print(f'K {K:g}',name,len(q),*('%s %.1f'%(t,np.mean([abs(r[c]-50) for r in q])) for t,c in(('at 0',5),(f'stop {STOPS[0]}',7),('then',8),(f'stop {STOPS[1]}',10),('then',11))),'| 40 to 60%%: at 0 %d, '%sum(40<=r[5]<=60 for r in q)+f'stop {STOPS[0]} %d, stop {STOPS[1]} %d'%tuple(sum(40<=r[c]<=60 for r in q) for c in(7,10)))
 if sys.argv[1]=='play':play(sys.argv[2],*sys.argv[3:5],int(sys.argv[5]))
 else:setting(*sys.argv[2:4],float(sys.argv[4]) if len(sys.argv)>4 else 8)

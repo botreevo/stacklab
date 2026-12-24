@@ -1,0 +1,76 @@
+// Luck that leans on one thing: that ten Tetrises in 100 pieces, a perfect clear with the last of them, stay possible and become likely. The odds of the seven pieces for a board and a level.
+// README.md, "Luck for a perfect ten", says it in words.
+//   const ten = makeTenLuck(bytes);                        // the bytes of ten-value.weights
+//   ten.odds({ board, left, tetrises }, level)             // seven odds that add up to 1, for I O J L S Z T
+//       board: 20 rows from the top, column j at bit 9 - j. left: pieces still to be dealt, this one included. tetrises: made so far. level: 0 for even odds, 10 for a ten in 9 games of 10 if the player is strong
+//   ten.chances({ board, left, tetrises })                 // what they come from: a strong player's chance of a perfect ten after each piece's best landing, 0 if there's none
+//   ten.best({ board, left, tetrises }, piece)            // where a strong player lands it (0 to 6): { rows, lines }, or null if ten is gone wherever it goes
+//   ten.possible({ board, left, tetrises })                // false once ten can't be made. It's sure when it says false; odds are even from then on
+(function (root) {
+  'use strict';
+  const GOAL = 10, EXACT = 4, POWER = [0, 0.02, 0.045, 0.09, 0.15, 0.22, 0.285, 0.36, 0.455, 0.55, 0.75], LEAST = 0.001; // EXACT: with this many pieces to come or fewer and one Tetris to make, chances are counted out. POWER: by level, 0 to 10, chosen so that a strong player makes a perfect ten in 1%, 2, 4, 8, 15, 25, 40, 60, 75 and 90% of games. LEAST: before the last three pieces, no piece counts for less than this share of the best one's chance, so that low levels stay close to even
+  const GRIDS = [[0x00F0, 0x2222], [0x0660], [0x0E20, 0x44C0, 0x8E00, 0x6440], [0x0E80, 0xC440, 0x2E00, 0x4460], [0x06C0, 0x4620], [0x0C60, 0x2640], [0x0E40, 0x4C40, 0x4E00, 0x4640]];
+  const TURNS = GRIDS.map(p => p.map(g => { const c = []; for (let k = 0; k < 16; k++) if (g >> 15 - k & 1) c.push([k >> 2, k & 3]); return c; }));
+  const cells = rows => { let n = 0; for (let v of rows) for (; v; v &= v - 1) n++; return n; }, height = rows => { const y = rows.findIndex(v => v); return y < 0 ? 0 : 20 - y; };
+  // every board `piece` can make, by dropping, sliding and turning, no kicks: { rows, lines cleared }. Not those that clear one, two or three lines or end over 15 rows: ten is gone there
+  function landings(rows, piece) {
+    const turns = TURNS[piece], T = turns.length, at = (t, r, c) => (t * 24 + r + 4) * 14 + c + 3, fits = new Uint8Array(T * 24 * 14), reach = new Uint8Array(T * 24 * 14), todo = [], out = [], seen = new Set();
+    for (let t = 0; t < T; t++) for (let c = -2; c <= 9; c++) for (let r = -4, open = true; r < 20; r++) {
+      const ok = turns[t].every(([y, x]) => { const i = r + y, j = c + x; return j >= 0 && j < 10 && i < 20 && (i < 0 || !(rows[i] >> 9 - j & 1)); });
+      if (!ok) { open = false; continue; } fits[at(t, r, c)] = 1; if (open) { reach[at(t, r, c)] = 1; todo.push([t, r, c]); }
+    }
+    const go = (t, r, c) => { if (r < 20 && c > -3 && c < 10) { const k = at(t, r, c); if (fits[k] && !reach[k]) { reach[k] = 1; todo.push([t, r, c]); } } };
+    while (todo.length) { const [t, r, c] = todo.pop(); go(t, r + 1, c); go(t, r, c - 1); go(t, r, c + 1); go((t + 1) % T, r, c); go((t + T - 1) % T, r, c); }
+    for (let t = 0; t < T; t++) for (let c = -2; c <= 9; c++) for (let r = -4; r < 20; r++) {
+      if (!reach[at(t, r, c)] || r < 19 && fits[at(t, r + 1, c)] || turns[t].every(([y]) => r + y < 0)) continue;
+      const b = Array.from(rows); for (const [y, x] of turns[t]) if (r + y >= 0) b[r + y] |= 512 >> x + c;
+      const kept = b.filter(v => v !== 1023), lines = 20 - kept.length; if (lines && lines !== 4) continue;
+      const after = Array(lines).fill(0).concat(kept), key = after.join(); if (seen.has(key) || after.slice(0, 5).some(v => v)) continue; seen.add(key); out.push({ rows: after, lines });
+    }
+    return out;
+  }
+  // The network: the app's own shape (src/value.wac, the same as nes-value), told the pieces to come. Its output is the natural logarithm of the chance, plus 10
+  function reader(bytes) {
+    const view = new DataView(bytes.buffer || bytes, bytes.byteOffset || 0), w = []; let at = 12; const int = () => (at += 4, view.getUint32(at - 4, true));
+    for (let i = 0; i < 12; i++) { const name = int(); at += name; let n = 1; for (let d = int(); d > 0; d--) n *= int(); w.push(Float32Array.from({ length: n }, (_, k) => view.getFloat32(at + 4 * k, true))); at += 4 * n; }
+    const [ck, cb, rk, rb, lk, lb, d1, b1, d2, b2, ok, ob] = w, act = x => x > 0 ? x : 0.05 * x, seen = new Float32Array(4096 * 16), rowShare = new Map(), colShare = new Map(), clocks = [];
+    for (let p = 0; p < 4096; p++) for (let k = 0; k < 16; k++) { let a = cb[k]; for (let i = 0; i < 12; i++) if (p >> 11 - i & 1) a += ck[i * 16 + k]; seen[p * 16 + k] = act(a); }
+    const window = (line, y, j) => { const s = 9 - j; return ((line[y] >> s & 7) << 9 | (line[y + 1] >> s & 7) << 6 | (line[y + 2] >> s & 7) << 3 | line[y + 3] >> s & 7) * 16; };
+    // Each four rows and each three columns add their own share to the 64 hidden numbers. Landings on one board have most of them in common, so shares are kept
+    const share = (from, bias, n, first, add) => { const x = Float32Array.from(bias), h = new Float32Array(64); add(x); for (let m = 0; m < n; m++) { const v = act(x[m]), q = (first + m) * 64; for (let k = 0; k < 64; k++) h[k] += v * d1[q + k]; } if (from.size > 20000) from.clear(); return h; };
+    function rowOf(line, y) { const key = ((line[y] * 4096 + line[y + 1]) * 4096 + line[y + 2]) * 32 + y + line[y + 3] * 2 ** 41; let h = rowShare.get(key);
+      if (!h) { h = share(rowShare, rb, 24, y * 24, x => { for (let j = 0; j < 10; j++) { const p = window(line, y, j); for (let k = 0; k < 16; k++) { const v = seen[p + k], q = (j * 16 + k) * 24; for (let m = 0; m < 24; m++) x[m] += v * rk[q + m]; } } }); rowShare.set(key, h); } return h; }
+    function colOf(line, cols, j) { const key = cols[j] + ',' + cols[j + 1] + ',' + cols[j + 2] + ',' + j; let h = colShare.get(key);
+      if (!h) { h = share(colShare, lb, 16, 432 + j * 16, x => { for (let y = 0; y < 18; y++) { const p = window(line, y, j); for (let k = 0; k < 16; k++) { const v = seen[p + k], q = (y * 16 + k) * 16; for (let m = 0; m < 16; m++) x[m] += v * lk[q + m]; } } }); colShare.set(key, h); } return h; }
+    const clock = n => { if (!clocks[n]) { const c = 13 * Math.log(1 + n) / Math.log(341), h = Float32Array.from(b1); for (let j = 0; j < 15; j++) { const v = j < 14 ? Math.exp(-((j - c) ** 2) / 2) : n / 340; for (let k = 0; k < 64; k++) h[k] += v * d1[(592 + j) * 64 + k]; } clocks[n] = h; } return clocks[n]; };
+    return (rows, n) => {
+      const line = Array.from({ length: 21 }, (_, y) => y === 20 ? 4095 : 2049 | rows[y] << 1), cols = Array(12).fill(1048575), h = Float32Array.from(clock(n)), g = Float32Array.from(b2);
+      for (let j = 0; j < 10; j++) { let c = 0; for (let y = 0; y < 20; y++) c = c * 2 + (rows[y] >> 9 - j & 1); cols[j + 1] = c; }
+      for (let y = 0; y < 18; y++) { const s = rowOf(line, y); for (let k = 0; k < 64; k++) h[k] += s[k]; } for (let j = 0; j < 10; j++) { const s = colOf(line, cols, j); for (let k = 0; k < 64; k++) h[k] += s[k]; }
+      for (let i = 0; i < 64; i++) h[i] = act(h[i]); for (let i = 0; i < 64; i++) { const v = h[i], q = i * 64; for (let k = 0; k < 64; k++) g[k] += v * d2[q + k]; }
+      let z = ob[0]; for (let k = 0; k < 64; k++) z += (act(g[k]) + h[k]) * ok[k]; return z;
+    };
+  }
+  root.makeTenLuck = function (bytes) {
+    const network = reader(bytes), counted = new Map();
+    // Tetrises still to make if every cell counts from here, or -1 if ten is gone: too many or too few cells, or a stack that can't all go
+    const toMake = (rows, n, tetrises) => { const c = cells(rows) + 4 * n, m = c / 40; return c % 40 || m + tetrises !== GOAL || height(rows) > Math.min(15, 4 * m) || m > n ? -1 : m; };
+    function chance(rows, n, tetrises) { // of a perfect ten for a strong player, n pieces to come after this board
+      const m = toMake(rows, n, tetrises); if (m < 0) return 0; if (!n) return 1;
+      if (n > EXACT || m > 1 && n > 2) return Math.exp(Math.max(-8, Math.min(10, network(rows, n))) - 10);
+      const key = n + ':' + tetrises + ':' + rows.join(); let v = counted.get(key); if (v !== undefined) return v;
+      v = 0; for (let q = 0; q < 7; q++) if (n > 1 || q === 0) { let top = 0; for (const a of landings(rows, q)) top = Math.max(top, chance(a.rows, n - 1, tetrises + (a.lines === 4))); v += n > 1 ? top / 7 : top; }
+      if (counted.size > 50000) counted.clear(); counted.set(key, v); return v;
+    }
+    const chances = ({ board, left, tetrises }) => TURNS.map((_, q) => { if (toMake(board, left, tetrises) < 0) return 0; let top = 0; for (const a of landings(board, q)) top = Math.max(top, chance(a.rows, left - 1, tetrises + (a.lines === 4))); return top; });
+    const best = ({ board, left, tetrises }, q) => { let top = 0, pick = null; for (const a of landings(board, q)) { const v = chance(a.rows, left - 1, tetrises + (a.lines === 4)); if (v > top) { top = v; pick = a; } } return pick; };
+    const power = level => { if (!Number.isFinite(level) || level < 0) throw new RangeError('luck level'); if (level >= 10) return 0.75 * Math.min(1e6, 1.25 ** (level - 10)); const i = Math.floor(level); return POWER[i] + (level - i) * (POWER[i + 1] - POWER[i]); };
+    function odds(at, level) {
+      const by = power(level), even = () => Array(7).fill(1 / 7); if (!by) return even();
+      const v = chances(at), top = Math.max(...v); if (!top) return even();
+      const least = at.left > 3 ? LEAST : 0, e = v.map(x => Math.max(x / top, least)).map(x => x ? x ** by : 0), sum = e.reduce((a, b) => a + b, 0); return e.map(x => x / sum);
+    }
+    return { odds, chances, best, possible: at => chances(at).some(x => x > 0), power, network };
+  };
+  if (typeof module !== 'undefined') module.exports = root.makeTenLuck;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

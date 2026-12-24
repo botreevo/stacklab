@@ -766,6 +766,49 @@ Step 2 of [point 11](#what-counts-decided-by-andrew-23-december-sydney), second 
 - Under the first rule for a lost goal, log loss a board: the table 1.173, the network 1.055. Teaching a board partly what the network says five pieces later (LAMBDA .7 or .9) gives 1.051 and 1.052. Random starting weights: 1.065. ([numbers](results/predict-training-first.csv))
 - Under Andrew's rule, with LAMBDA .8: 1.151 for the table, 1.035 for step 1's shape and 1.040 for one twice as wide from random weights. ([numbers](results/predict-training-second.csv)) More games, smaller networks and the final test weren't reached.
 
+## The network that predicts a weakened player, whichever it is (design, 24 December, 02:20 UTC; nothing trained)
+
+Step 2b of [point 11](#what-counts-decided-by-andrew-23-december-sydney), by Turbo9. It takes over from [Turbo12's design for the dropped player](#predicting-how-a-weakened-player-will-do-written-23-december-2256-utc-before-any-network-was-trained-on-more-than-a-trial), whose programs mostly serve ([`src/predict.c`](src/predict.c)). It fits any weakened player with one slider and a goal. **Training waits for Andrew's choice of player.**
+
+**In:**
+- **The board and the pieces left,** as step 1's network sees them, before the next piece is seen.
+- **The setting, from 0 (full strength) to 1 (weakest).** The slider is first re-marked by strength, from about 20 settings of 2,000 games each: equal steps of the setting are equal steps in average Tetrises going for 5. A slider that's steep in one place then still spreads evenly, and nothing here depends on what it's made of. A gap in strength, as [below one unit](RESULTS.md#less-than-one-unit), would stay a gap.
+- **How many more Tetrises it's going for,** 1 to 10. Without it the answer is a blur: going for 3 and going for 7 end differently from the same board.
+- **The count so far isn't an input.** The player sees only the board, the pieces left and how many more it wants, so the count can't change how it goes on. It's added to the answer.
+
+**Out:** the chance of 0, 1, ... 10 more Tetrises, adding to 1, with 0 for what the cells rule out. With the count so far that's the chance of each final count.
+
+**One person at a time.** If the player mixes in a second network, each such network is a different person and gets its own predictor. Several in one, with the person as an input, can wait until there's a second one.
+
+**Games.** Whole games of the 100-piece deal as [decided](#what-counts-decided-by-andrew-23-december-sydney) (point 9), each with its own setting and goal. The first board is kept and every fifth after it.
+- **Settings:** evenly from 0 to 1, but a tenth of the games at exactly 0 and a tenth at exactly 1, as networks are worst at the ends.
+- **Goals:** half evenly from 1 to 10, half within 2 of what that setting makes on average, since that's what a player with a best of their own goes for. This only decides where the network learns most. It doesn't bias the chances, as setting and goal are both inputs.
+- **How many:** 100,000, 200,000, 400,000 and so on, up to 2 million. It stops when doubling gains less than .002 in log loss on the games to choose by, and the first board gains nothing either. The first board matters most, since a level is worked out from it alone, and it gets one label a game. A million games are about 5,000 for each of 20 settings and 10 goals, which is ± 0.7 points on a chance of one half before any smoothing.
+- **Seeds:** 82,000,000 on to learn from, 85,000,000 on to choose by (20,000), 86,000,000 on for the one final test (40,000).
+
+**Training:** plain cross-entropy from step 1's layers, LAMBDA .8, both as Turbo12's trials found best or as good. Two seeds. Then half and a quarter of the width, as this has to run in a browser.
+
+**How it's judged,** on the final games, once:
+1. **Log loss** a board, by setting, stage and goal, with errors by resampling whole games. Beside it, two cheap rivals: a smoothed table of (setting, pieces left, goal), and step 1's own ten chances corrected for the setting. The network must beat both at every stage from 90 pieces left down. If the second comes close, the simpler one wins.
+2. **Do its chances come true?** For "n or more" at every n, boards in ten bins of what it said, by setting, stage and goal. Each game counts once a bin. Bar: no bin with 1,000 games or more is off by over 3 points beyond its own error, and the average gap is under 1.
+3. **The first board alone:** every tenth of the setting at every goal, 2,000 fresh games each. Bar: under 1.5 points on average, as steps 3 and 4 lean on it.
+4. **Against the truth:** 200 random boards played on 500 times each. Log loss is mostly luck of the pieces. This shows the network's own error.
+5. **The best goal.** A forecast takes the highest chance of n over all goals. The highest of ten slightly wrong numbers is too high, and a player who changes goal in the middle isn't one it learned from. So 10,000 games are played by a player who takes the best goal anew before each piece, and the chance said on the first board is set against what happens. If that's off by more than 2 points, the forecast keeps one goal a game, or the network learns from such games too.
+
+**Hours,** by timing the programs on one core of this machine: a game of a player mixed from two networks takes 32 ms, of one network about 16. Learning takes 3.2 ms for 128 boards, so a pass over 2 million games is about 15 minutes.
+
+| | Core-hours | On four cores |
+|---|---:|---:|
+| Marking the slider, 40,000 games | .4 | 6 min |
+| 1 million games, probably enough | 9 | 2 h 15 min |
+| 2 million games, the most | 18 | 4 h 30 min |
+| Training: two seeds, two smaller sizes, four passes each | 3 to 4 | 1 h |
+| Tests, about 370,000 games (100,000 boards played on, 200,000 first boards) | 3 | 45 min |
+
+So about 4 hours from Andrew's answer with a million games, and under 7 at most. A second machine halves the games' share.
+
+**The 600,000 games of the dropped player** are worth one use: a rehearsal, about an hour. They show whether the scoring, the corrected step 1 rival and the bins work, and how much loss still falls from 100,000 games to 600,000, which nobody has measured. That player redraws its weakness for every piece, so its games are noisier, and the number needed for the new player should be no higher. Nothing else is kept: no weights as a start, no figures, no bars moved because of them.
+
 ## One network, many strengths: units switched on in a fixed order (sample, written 24 December, 00:49 UTC, before any of its numbers)
 
 Andrew's direction for the weak player (24 December Sydney), by way of the coordinator: "love the idea of a single network learning to play well with different levels of fixed activation." Led by Turbo12; Turbo9 measures it and draws the pictures. **The real training waits for Andrew's yes.** This is a 27-minute sample to judge by.

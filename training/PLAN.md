@@ -1740,7 +1740,7 @@ The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tet
 - **Stops:** still on the floor and under 60%.
 - **Anything else:** it trains on to 20,000 and must hold by then, or it stops.
 
-**It doesn't hold, so it stops (01:17 UTC, 24 December).** The player never got good enough to reach 65%. The price sat on its floor of 10 from 3,500 updates to the end, so it never had anything to hold ([log](results/one-stage-65-log-71.csv)). Rates without search:
+**It doesn't hold, so it stops (01:17 UTC, 24 December).** The player never got good enough to reach 65%. The price sat on its floor of 10 from 3,500 updates to the end, so it never had anything to hold ([log](results/one-stage-65/log-71.csv)). Rates without search:
 
 | Updates | Clean play, last 2,000 updates | Price |
 |---:|---:|---:|
@@ -1754,6 +1754,15 @@ From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8%
 - **Same settings and the same looks, but stricter:** at 12,500 updates it stops if the price is still on its floor, whatever the rate. Otherwise it needs to be within 1 point of 65%, there or at 20,000.
 - **If it stops, this is closed.** If it holds, the first read and what follows are as below.
 
+**Seed 74 stops too, so this is closed (01:43 UTC, 24 December).** It averaged 64.0% without search over the last 2,000 of its 12,500 updates, flat since about 7,000, with the price on its floor all along ([results](RESULTS.md#one-stage-from-random-weights-at-a-65-tetris-rate-it-doesnt-get-there)). Nothing below was run.
+
+**Is it how far it looks ahead? (fixed 01:46 UTC, 24 December, before the run)** The recipe looks 100 pieces ahead and the larger dial 333. Seed 74 from random weights again, everything the same but `LOOK=.997`, to 12,500 updates, once.
+
+- **It goes on only if** the price is off its floor there with the rate within 1 point of 65%, or the rate is at least 66.0%, 2 points over seed 74's 64.0%. Without search, over the last 2,000 updates.
+- **Otherwise it's closed,** and looking further ahead isn't what was missing, at least not on its own.
+- **It isn't the same luck:** the seed gives the same first weights and pieces, but the runs part at once. Looking further also makes a death cost more beside its price, because the pieces that would have followed count: about 22 Tetrises against 7.
+- **Times:** 4,000 updates by about 02:20, the look by about 02:45.
+
 **First read at 42,900 updates, without search:** 10,000-piece races, block 0, all 256, the price of a life following the pieces left by its own rate table, against the finished larger dial on the same pieces, luck out by high dial 1. **It goes on if it isn't behind by more than 2 standard errors.** Topping out is reported beside it.
 
 **If it goes on:**
@@ -1764,6 +1773,14 @@ From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8%
 **Limits:** one training seed. The recipe looks 100 pieces ahead (discount .99) and the larger dial 333 (.997), so a loss could be the recipe or that. No reserved blocks.
 
 **Times, UTC, rough:** starts until about 00:50, trained by about 04:00, the first read by 04:45.
+
+## Another player for the end of 10,000 pieces (fixed 24 December, 01:47 UTC, before any of its races; a trial on free cores)
+
+The larger dial is our best player at 10,000 pieces, but at 1,000 it loses to the [record player there](RESULTS.md#1000-pieces-confirmed). So what if that one plays the last part of a long race? The larger dial plays until 340, 1,000 or 2,000 pieces are left, as [confirmed](RESULTS.md#the-larger-dial-with-search-confirmed-at-10000-pieces), then the 1,000-piece record player at its own settings (.0004, `LATER_WORTH=44`).
+
+- **Races:** block 1, races 0–159, against the dial's stored ones on the same pieces, luck out by high dial 1. The two are the same up to the handover, so the error should be well under ±1. With the dial making every move, three stored races came out the same, luck included.
+- **Worth more work** if the best of the three leads by at least 2 Tetrises and more than 3 standard errors, three because it's the best of three. Then it's raced on other development blocks, and its time a move is measured, since the record player is slower.
+- **My guess:** +1 to +3, best at 1,000 or 2,000.
 
 ## Playout labels aimed at 1,000 pieces (proposed 23 December, 19:52 UTC; turned down, not started)
 

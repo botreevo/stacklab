@@ -1573,6 +1573,35 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
 
+### Teaching the win player what its search sees further on: no gain
+
+**The taught player gains nothing: +0.0 ± 0.2 points of win share a game on 800 unread deals.** [The plan](PLAN.md#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1751-utc-before-any-label) asked for +0.5 before a race, so there wasn't one. The 95% interval ends at +0.4, against the 3.0 that [knowing one piece further exactly](#what-the-win-player-could-learn-from-its-own-search-3-points-at-most) would give.
+
+Playing to win uses the points network and a correction, which turns points into a chance to win. Only the correction was taught, at its present size: 4 million positions from 15,600 games, each reply labelled with the chance to win that a look two pieces further gives. Six fits were fixed beforehand, 5 passes each. The one that gained most in play on 240 development deals went to the unread ones.
+
+| fit | error on unseen labels | gain on those labels, points a deal, of 11.3 | gain in play after 30 pieces, development |
+|---|---:|---:|---:|
+| **a: plain** | −27% | +0.75 ± 0.13 | **+0.62 ± 0.62** |
+| b: learns twice as fast | −22% | +0.69 ± 0.14 | +0.10 ± 0.48 |
+| c: replies within 1 point of the best count most | −13% | +0.85 ± 0.14 | −0.48 ± 0.45 |
+| d: the same, within 3 points | −22% | +1.18 ± 0.14 | +0.34 ± 0.49 |
+| e: holds the level of a position more tightly | −26% | +0.77 ± 0.14 | +0.61 ± 0.60 |
+| f: plain, seed 2 | −27% | +0.86 ± 0.15 | +0.56 ± 0.60 |
+
+| fit a, 800 unread deals | |
+|---|---:|
+| landings changed a game | 8.0 |
+| after 10 pieces | +0.12 ± 0.12 |
+| **after 30 pieces** | **+0.02 ± 0.18** |
+
+- **It learned the labels, but little of what decides a move.** The error fell by a quarter, yet the fits pick up only 6 to 10% of what the labels say those boards hold. Most of the error was in replies that were never going to be played.
+- **It does play differently,** at 8 landings a game where the perfect learner changes 12.7. Those changes are worth nothing on average.
+- **More labels helped on the labels.** With a quarter as many, the best fits gained about +0.3 a deal there. Whether many more would show in play isn't known.
+- **The choice among fits was close to a coin toss,** as the development errors are wider than the gaps. Fit d, best on the labels, was not tried on the unread deals.
+- **Limits:** one size of correction, with the points network left alone. A larger one might hold more, but would take longer a move.
+
+[Every changed landing](results/win/taught-gate.csv.gz), all six fits on development deals and fit a on the unread ones. The fitting is in [`src/winfit.c`](src/winfit.c), `teach`.
+
 ### What the win player could learn from its own search: 3 points at most
 
 **If the network knew exactly what its search says one piece further on, playing to win would gain 3.0 ± 0.3 points of win share, at today's time a move.** That's three times the 1 point [asked beforehand](PLAN.md#can-the-win-player-learn-its-own-searchs-opinion-first-how-much-there-is-fixed-24-december-1109-utc-before-any-of-its-deals), so it's worth trying to teach. It's a ceiling: a real network keeps only part.

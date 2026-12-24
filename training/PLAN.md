@@ -1685,6 +1685,7 @@ Boards with two or more holes hold 28% of what a perfect learner would gain over
 - **Weak points:** counting labels more isn't having more of them, as the same noise is learned harder. So a no here says less about new labels than a yes would.
 - **Expected:** +0.002 on boards with holes, and slightly worse over all.
 - **Cost:** under 2 core-hours.
+- **Done, 24 December, 05:00 UTC: no, and closed.** Less the control: −0.007 ± 0.004 on boards with holes and −0.042 ± 0.008 over all positions, with 8.9 ± 0.7% more error left ([results](RESULTS.md#counting-boards-with-holes-for-more-worse-everywhere)).
 
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 

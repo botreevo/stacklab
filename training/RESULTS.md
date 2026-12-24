@@ -3427,6 +3427,22 @@ The test [above](#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-s
 
 [Every held-out landing, with each network's value](results/playouts/sees.csv.gz) · [everything printed](results/playouts/sees.txt) · made by [`sees.sh`](tools/sees.sh), read by [`learnable.py`](tools/learnable.py)
 
+### Counting boards with holes for more: worse everywhere
+
+**When positions with two or more holes count 8 times as much as the others, the network learns less from the same labels: 0.017 ± 0.012 Tetrises a race over the start, against 0.060 ± 0.012. It's no better on the boards with holes either.** So [by the rule](PLAN.md#do-boards-with-holes-learn-more-if-they-count-for-more-fixed-24-december-0400-utc-before-its-fits) no labels will be made only on such boards, and the subject is closed. No races were played.
+
+Same start, 781,118 labels, recipe and steps as the best player's network, which is the control with its second seed. 71,787 of the positions have two or more holes. Two seeds averaged, less the control:
+
+| Held-out positions | Gain, Tetrises a race | Error left in the search's gaps |
+|---|---:|---:|
+| all 15,367 | −0.042 ± 0.008 | +8.9 ± 0.7% |
+| the 1,359 with two or more holes | −0.007 ± 0.004 | +2.2 ± 1.5% |
+
+- **A likely reason, not tested:** each label is mostly luck, from only 6 playouts, and a network evens that out over many boards. Counting a tenth of them 8 times leaves fewer to even it out over. Boards outside the labels moved more too, by 79 points against 56 in the readings above.
+- **What it doesn't show:** new labels on such boards aren't the same as counting the old ones more. But nothing here suggests they would pay for themselves.
+
+[Every held-out landing, with these two networks' values beside those above](results/playouts/sees.csv.gz) · [everything printed](results/playouts/holed.txt) · [`holed.sh`](tools/holed.sh)
+
 ### Teaching the choice, not the gap: no better
 
 **Letting close calls count for more doesn't make better choices, and paying for the choice itself makes worse ones.** A gap between two landings only matters when it has the wrong sign, so these fits spend their effort there. They differ from the best player's network (`tetris-only-1-leaffit-then-playouts-1.bin`) only in the loss: the same start, 781,118 positions and 21,303 steps, one seed each. Scored on 15,367 positions used before, against the mean of that network's two seeds:

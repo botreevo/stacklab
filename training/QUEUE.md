@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 16:05. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 16:18. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -25,7 +25,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo9 | **Is the 43M estimate right?** The same player told dying costs almost nothing, so its real deaths can be counted against the estimate | Lives at 30, 50 and 60% Tetrises at the same ~100 µs | check ~17:00, curve ~19:00 |
 | Turbo10 | 4 ms a move at 10,000 pieces, a first look at 512 races. Done: best at 0.65 ms passed, +5.4 ± 1.3 Tetrises luck out | More races if it passes, to about 20:15 | ~16:10 |
 | Turbo11 | **10,000 pieces: the dial grown again from the endless player trained twice as long**, with a longer second leg. Done: teaching the dial its own search does no better than a control (0.27 ± 0.43), closed without races | Its races at the record's time a move, if the first leg passes | first leg ~17:20, all ~23:30 |
-| Turbo12 | **Free.** Done: the shorter 340 recipe, whole from a third seed, plays as well as the longer one: 0.186 ± 0.014 Tetrises a race behind the record network in equal time, from random weights in 1.6 hours on four cores | To be decided | free since 16:20 on the 24th |
+| Turbo12 | 10,000 pieces: a second seed of the dial Turbo11 is growing from the longer-trained endless player. Done: **the shorter simple recipe holds, whole, from a third seed:** 24.20 Tetrises, 71.2%, 0.186 ± 0.014 behind the record, in 6.4 core-hours, 96 minutes on four cores ([RECIPE.md](RECIPE.md)) | Its longer second leg, if the first passes | first leg ~17:15 |
 | Turbo13 | The live % for the player that counts out the last nine pieces, then one package for the app. Done: counting makes 1.049% perfect tens in place of 0.906% with search (+0.143 ± 0.015), and 0.678% in place of 0.527% without | Where a perfect ten's chance is lost before the last ten pieces, and the cheapest way to win some back | live % ~17:30, then the package |
 | Turbo14 | **The 40% endless player trained twice as long, from a second start.** Done: 100,000 updates make 13.0M Tetrises a life (11.5 to 14.7M) at a 40.1% rate with today's search, against 10.4M at 50,000 | If it repeats, saved networks from the middle of training compared, to see whether 200,000 is worth it | about 21:00 on the 24th |
 | Turbo15 | **Strength against size:** the small sizes trained on to 105,600 updates. Done: the recipe's last step works on 92,497 weights (+0.065 ± 0.013), but the size leads 32,809 by only 0.036 ± 0.014 Tetrises, under its bar ([RECIPE.md](RECIPE.md#the-last-step-on-the-larger-network)) | [The simplest from-scratch recipe for 10,000 pieces](PLAN.md#the-simplest-from-scratch-recipe-for-10000-pieces-written-24-december-1017-utc-approved-by-the-coordinator-the-same-minute-before-any-training): arm B is training on a spare core since 14:17, C, D and E follow the small sizes | small sizes ~17:25, recipe parts ~21:30 |

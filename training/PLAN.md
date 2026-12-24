@@ -3282,6 +3282,8 @@ Teaching a network its own positions, valued by a two-ahead search, gained 0.27 
 - **I expect** +0.08 over the small one at 40 µs and +0.045 over the untaught one at 100, with errors near 0.01. So 100 µs is the closer call.
 - **Script:** [`fast_confirm.py`](tools/fast_confirm.py).
 
+**Prices set, 22:12 UTC, before any race of it:** taught .1851 and .02165, untaught .1814 and .02122, small .07363 and .01535, for 40 and 100 µs ([settings](results/fast-confirm/settings.json), [times](results/fast-confirm/times.txt)). **One change from the above:** at the taught network's own price the untaught one valued up to 1% fewer boards, so its price is 2% lower. Now it values 1.000 and 1.004 times as many. In the last round of turns the small one takes 1.014 and 1.009 of the taught one's time by the median, 1.001 and 1.003 by the fastest run.
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?

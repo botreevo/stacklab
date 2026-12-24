@@ -1,12 +1,12 @@
 """python3 tools/holes_race.py WORK [OUT.csv.gz] : the races of tools/holes_race.sh. PLAN.md, "More thinking on boards with holes"."""
-import csv, glob, gzip, sys, numpy as np
-W = sys.argv[1]; D = {}
-for name, blocks in (('record', 48), ('A', 48), ('B', 24), ('pruner', 48))[:4 if glob.glob(W + '/pruner-*.csv') else 3]:
+import csv, glob, gzip, os, sys, numpy as np
+W = sys.argv[1]; D = {}; FROM = int(os.environ.get('FROM', 300)) # FROM=348: the two small gains together, "both"; FROM=800: its confirmation
+for name, blocks in (('record', 48), ('both', 48)) if FROM == 348 else (('record', 96), ('both', 96)) if FROM == 800 else (('record', 48), ('A', 48), ('B', 24), ('pruner', 48))[:4 if glob.glob(W + '/pruner-*.csv') else 3]:
     d = {}
     for f in glob.glob(f'{W}/{name}-*-*.csv'):
         for r in csv.reader(open(f)):
             if r[0].isdigit(): d[int(r[0]), int(r[1])] = [float(x) for x in r[2:9]] # points topped tetrises lines pieces nes luck
-    assert len(d) == blocks * 256 and min(d)[0] == 300, (name, len(d)); D[name] = d
+    assert len(d) == blocks * 256 and min(d)[0] == FROM, (name, len(d)); D[name] = d
 if len(sys.argv) > 2:
     with gzip.open(sys.argv[2], 'wt') as f:
         f.write('player,block,race,topped,tetrises,lines,pieces,nes,luck\n')

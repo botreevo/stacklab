@@ -18,7 +18,7 @@ It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, A
 4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
 5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
 
-**What it costs:** 3.3 hours on four cores, 13.3 core-hours held and 10.1 used.
+**What it costs:** 3.3 hours on four cores, 13.3 core-hours held and 10.1 used. That was with a longer pruner fit. [The shorter one it has now](#a-shorter-pruner-step) should take 40 minutes off.
 
 **What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from two new seeds](#the-whole-command-from-a-new-seed). The second made 24.20, 0.19 ± 0.01 behind. The settings are in [`tools/simple.sh`](tools/simple.sh).
 
@@ -667,6 +667,31 @@ Second seed: `models/playouts/simple-20261225.bin`, `simple-20261225-before.bin`
 
 Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin` before its playouts. Its search: `models/pruner/simple-20261224-medium.net` and `models/adaptive/simple-20261224-three-ahead.txt`. [Every race with its luck](results/tetris-full/whole-recipe-races.csv.gz), [the time of every part](results/tetris-full/whole-recipe-cost.csv). To race another seed the same way: [`tools/whole/build.sh`](tools/whole/build.sh).
 
+##### The same players at 1,000 pieces
+
+**With nothing trained for it, the recipe's players make 71.3 to 71.4 Tetrises in 1,000 pieces, 0.66 ± 0.07 behind the [record player there](RESULTS.md#1000-pieces-confirmed) in equal time. By the [rule fixed beforehand](PLAN.md#the-simplest-recipe-at-1000-pieces-fixed-24-december-0920-utc-before-its-prices-and-any-race) it's unclear whether that's as close as at 340 pieces.** To hold, the mean with two errors added had to stay under 0.80, and it's 0.81. The 95% range is 0.52 to 0.81. As close as at 340 would be 0.54.
+
+4,096 races of 1,000 pieces each on development blocks 8–23, the same pieces for all, once. ± is race luck.
+
+| 1,000 pieces | Seed 20261224 | Seed 20261225 | Mean of both | Record player | Its network, no price on dying |
+|---|---:|---:|---:|---:|---:|
+| **Tetrises, luck out** | **71.40** | **71.28** | **71.34** | **72.00** | 71.88 |
+| **Less the record player** | −0.60 ± 0.09 | −0.72 ± 0.09 | **−0.66 ± 0.07** | | |
+| The same, plain | −0.60 ± 0.18 | −0.71 ± 0.18 | −0.65 ± 0.15 | | |
+| Less its network with no price on dying | −0.48 ± 0.09 | −0.60 ± 0.09 | **−0.54 ± 0.08** | | |
+| Tetris rate | 74.2% | 74.2% | | 74.5% | 74.7% |
+| Topped out | 17.6% | 17.6% | | 19.4% | 19.4% |
+| with over 340 pieces left | 2.2% | 2.6% | | 1.6% | 2.5% |
+
+- **Against the same kind of player it's as close as at 340.** The record player has a price on dying and the recipe's can't: that needs a chance of surviving, which the recipe never trains. Without that price, the record's network leads by 0.54 ± 0.08, just what 0.182 for every 340 pieces comes to. This comparison was planned, but isn't what the rule was about.
+- **So the extra gap looks like early deaths,** about 0.12 of the 0.66. The recipe's players die early about as often as the record's network does without the price. The price itself has [never been proven to help](RESULTS.md#1000-pieces-confirmed), so this is a likely reason and not a shown one.
+- **The seeds agree again:** 0.12 ± 0.09 apart, in the same order as at 340.
+- **Equal time:** 0.984 ± 0.008 and 0.987 ± 0.007 of the record player's time a move, at [prices](results/recipe-1000/prices.csv) of .00013319 and .00014050, set before any race.
+- **What may flatter the record player:** these blocks were used to check it before its confirmation.
+- **What it can't say:** whether the gap would pass with more races. Any more have to be on other blocks, as a test of their own.
+
+[Every race with its luck](results/recipe-1000/races.csv.gz), [`tools/thousand`](tools/thousand/build.sh).
+
 ##### Can the four teach each other?
 
 **There's too little to teach. With search, the average of the four networks makes 0.059 ± 0.019 more Tetrises a race than the four do alone, and the [plan](PLAN.md#can-the-four-rows-only-networks-teach-each-other-step-1-their-average-with-search-fixed-24-december-0010-utc-before-any-race) asked for 0.10.** It's level with the best of them, +0.007 ± 0.025. So no network is taught from it.
@@ -685,6 +710,30 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 - **A perfect copy would still be 0.21 behind the best player,** and would cost the four networks' 29 core-hours before any teaching.
 - **It agrees with what was known:** [networks of our own strength](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength) taught nothing beyond longer training, and [averaging strong networks](RESULTS.md#the-same-teachers-with-search) hardly beat the best one.
 - [Every race with its luck](results/tetris-full/rows-average-races.csv.gz).
+
+#### A shorter pruner step
+
+**The pruner's fit can be cut from 50 minutes to 10 at no cost found: +0.001 ± 0.012 Tetrises a race, 95% range −0.02 to +0.02. The pruner itself has to stay: without it the player is 0.094 ± 0.013 worse in equal time.** [The rules](PLAN.md#can-the-recipes-pruner-step-be-cut-or-dropped-fixed-24-december-0614-utc-before-any-of-these-pruners-tables-or-races) were fixed before the pruners were made.
+
+The finished player of seed 20261224 with different searches. 340 pieces, blocks 256–287, 8,192 paired races a side, once, luck taken out, each at the record network's time a move. ± is race luck.
+
+| Search | Tetrises | % of 34 | Less the recipe's own | 95% range | Plain | By the rule |
+|---|---:|---:|---:|---:|---:|---|
+| The recipe's own | 24.23 | 71.3 | | | | |
+| **Half the fitting steps** | **24.23** | **71.3** | **+0.001 ± 0.012** | −0.02 to +0.02 | +0.02 ± 0.04 | **passes** |
+| A fifth of the steps | 24.17 | 71.1 | −0.060 ± 0.013 | −0.09 to −0.03 | −0.10 ± 0.04 | fails |
+| Three times the labels | 24.25 | 71.3 | +0.021 ± 0.012 | −0.00 to +0.05 | −0.02 ± 0.04 | not shown to help |
+| Tetris-only 1's stopping table | 24.23 | 71.3 | −0.001 ± 0.002 | −0.01 to +0.00 | +0.01 ± 0.01 | not shown to help |
+| **No pruner** | 24.14 | 71.0 | **−0.094 ± 0.013** | −0.12 to −0.07 | −0.09 ± 0.04 | fails |
+
+- **Two things made the fit quicker:** half the steps, 19,250, and four threads for one. It took 610 s for 3,000. That takes 40 minutes and 2.7 core-hours held off the recipe. [`tools/simple.sh`](tools/simple.sh) now does this. It hasn't yet been run whole from a new seed with it.
+- **Without a pruner,** the network values every landing of every reply, 3,601 boards a move against 1,424. It can only afford to look further at 6.6 replies, not 10.7. Looking into one landing per reply was chosen over two on blocks 248–255 (+0.031 ± 0.027). Three wasn't tried.
+- **The stopping table hardly matters.** With the borrowed table, 88% of races ended with the same points and lines as with its own. Doubling the price of a look, which means much less searching, still left 62% the same on one block. So a cheaper table is being tried.
+- **So the first seed's 0.030 loss to a borrowed search wasn't its table.** More labels might win back some of it: 0.021 is within two errors of nothing.
+- **Topping out:** 16.3% for the recipe's own search, 15.9% with the shorter fit, 17.0% with no pruner.
+- **Limits:** one network, and one fit of each kind. The playouts used the first pruner for everyone.
+
+[Every race with its luck](results/tetris-full/pruner-step-races.csv.gz), [the choosing races](results/tetris-full/pruner-step-choosing.csv.gz), [prices](results/tetris-full/pruner-step-prices.csv), [fits](results/tetris-full/pruner-step-fits.csv), [`tools/pruner_step.py`](tools/pruner_step.py).
 
 ### The starting scale and the staggered clocks: the rule, written before the runs
 
@@ -794,6 +843,7 @@ Rows only, trained from random weights, only the widths and their starting scale
 - **At 1,001 weights seeds decide almost everything:** 13.95 to 21.06 at 1 ms. The two with a right-edge well are the two strongest.
 - **More training changed the small sizes most.** The [first round](https://github.com/botreevo/turbostack/blob/4d925dd/training/RECIPE.md#with-search-at-equal-time-a-move), half the races at 27,800 updates, had 15.17 at 1,001 weights, 22.15 at 4,245 and 23.41 at 13,601.
 - **Times:** one price a size, set from timing alone on block 60 with nothing else running, so that the size's average is within 5% of 40 µs and 1 ms. Single networks differ, most at 1,001 weights. In the races, four at once, the 1 ms moves took 1.24 to 1.35 ms, with no steady trend with size.
+- **Once taught, 13,342 weights may be enough.** After [a lesson from the record network's search](RESULTS.md#what-teaching-adds-at-each-size) it makes 23.08 Tetrises at 40 µs and 24.09 at 1 ms, and 32,809 weights 23.11 and 24.11. That isn't settled: it's one network at 13,342, with columns as well as rows, a longer history and five times the positions, against two at 32,809. The lesson needs a stronger network, so it isn't part of the simple recipe.
 - **One pruner and one table for all sizes,** which favours the sizes near the one they were fitted to. [The next part](#is-the-time-better-spent-on-a-larger-network) races the two largest with the best player's pruner and table, at its time a move.
 - [Each network](results/recipe-size/search.csv), [every race](results/recipe-size/search-races.csv.gz), [timing](results/recipe-size/search-timing.csv) and [price checks](results/recipe-size/search-price-checks.csv). The picture is drawn by `tools/size_chart.py`.
 
@@ -825,6 +875,36 @@ Rows only, trained from random weights, only the widths and their starting scale
 - **0.21 of the gap to the best player is left.** Neither size nor training length closes much of it. [Playing a small network's own games out](#the-simplest-recipe-with-its-own-games-played-out) gained 0.065 ± 0.013 for about 3 more core-hours, and that pair makes 24.21.
 - **Core-hours** are Turbo15's real ones on its machine. By the same measure 27,800 updates took 5.0.
 - **Price .00013,** 1.01 ± 0.03 of the best player's time a move, fixed before any score. Each network, by seed (642556484, 1103189712, 3626284108): 24.20, 24.14, 24.15. All keep a right-edge well.
+
+#### The last step on the larger network
+
+**The step works at 92,497 weights too, +0.065 ± 0.013 Tetrises a race, but that doesn't show that size pays.** The finished network makes 24.28 (71.4% of the maximum), 0.036 ± 0.014 more than the finished 32,809-weight one. [The plan](PLAN.md#the-recipes-last-step-on-the-92497-weight-network-fixed-24-december-0639-utc-before-any-of-its-playouts-but-one-test-chunk-59999-not-used) asked for 0.05 or more. It's 0.108 ± 0.013 behind the record network.
+
+The step is the recipe's, unchanged: the network plays out its own close calls and is fitted to them ([`tools/last_step.sh`](tools/last_step.sh)). One network, seed 642556484 at 52,800 updates. 340 pieces, blocks 0–31, 8,192 paired races, once, at the record network's time a move with Tetris-only 1's pruner and table. Luck out, ± is race luck.
+
+| Player | Tetrises | % of max | Less the record network | Tetris rate | Topped out | NES score |
+|---|---:|---:|---:|---:|---:|---:|
+| 92,497, before the step | 24.21 | 71.2% | −0.173 ± 0.014 | 75.8% | 13.9% | 30,483 |
+| **92,497, after it** | **24.28** | **71.4%** | **−0.108 ± 0.013** | 76.1% | 14.7% | 30,536 |
+| 32,809, after it, same search | 24.24 | 71.3% | −0.144 ± 0.013 | 76.0% | 15.9% | 30,513 |
+| Record network | 24.39 | 71.7% | | 76.5% | 17.4% | 30,682 |
+
+| Rule, fixed before the playouts | Result | Met? |
+|---|---:|---|
+| The step works: beats its start by more than two errors | +0.065 ± 0.013 | yes |
+| Size pays once both have had the step: beats the finished 32,809 (`simple-20261224`) by 0.05 and more than two errors | +0.036 ± 0.014 | no |
+| Our best from random weights: also beats `rows-2469936583-105600-playouts` by more than two errors, blocks 0–15 | +0.017 ± 0.020 | no |
+
+- **The larger network didn't gain more from the step.** The three smaller ones gained 0.081, 0.049 and 0.040.
+- **One network of each size.** Networks of one recipe have differed by about 0.1 at the end, so a lead of 0.036 between two of them says little about size.
+- **It cost a little more:** about 11.4 core-hours, 9.6 of training, 1.6 of playouts and a quarter of an hour for the fit, against about 10 for the smaller.
+- **Level with Tetris-only 1,** −0.009 ± 0.013, a 51,898-weight network that learnt from two larger ones.
+- **Equal time and equal boards:** the start took 0.983 ± 0.021 of the record's time a move and the finished one 0.993 ± 0.024, at [prices set before any score](results/recipe-size/last-step-prices.csv). In the races both looked at 1,110 boards a move.
+- **Plain differences,** luck left in: +0.06 ± 0.04 over its start, +0.03 ± 0.04 over the 32,809, −0.14 ± 0.04 against the record network.
+- **The well stays at the right edge,** with 99% of the Tetrises in 64 races without search.
+- **The record network was partly chosen on blocks 0–15.** On 16–31 the gap is −0.117 ± 0.019.
+
+Network: `models/playouts/rows92497-642556484-52800-playouts.bin`. [Every race with its luck](results/recipe-size/last-step-races.csv.gz); the two others' are [stored here](results/tetris-full/whole-recipe-races.csv.gz), and the best of the earlier two [here](results/tetris-full/rows-playouts-races.csv.gz).
 
 #### Without search
 

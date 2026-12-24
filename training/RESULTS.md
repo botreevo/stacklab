@@ -3543,7 +3543,7 @@ By Turbo8, 24 December, by [rules fixed before the runs](PLAN.md#does-self-play-
 | searches | 6,000 | −0.026 ± 0.024 | −0.031, −0.022 | −0.065 ± 0.076 | −60 ± 88 | +1.0 ± 0.9 | 2,048 |
 | **plain** | **12,000** | **−0.053 ± 0.016** | −0.067, −0.039 | −0.060 ± 0.048 | −31 ± 55 | −0.8 ± 0.6 | 4,096 |
 
-Means of two runs on the record's races, all with the record's search and, within 1%, its 960 network evaluations a move for plain self-play. The searching runs had 950 at 3,000 and 983 at 6,000. The checks were on blocks 16–23, the plain runs on 0–15.
+Means of two runs on the record's races, all with the record's search and about its network evaluations a move, counted over all these races: 953 and 969 for the searching runs against its 961, and 970 for the plain runs against its 965 (on blocks 0–7). The checks were on blocks 16–23, the plain runs on 0–15.
 
 **On the 15,367 held-out positions both kinds lose about all of what the playouts taught:**
 

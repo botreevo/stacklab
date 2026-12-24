@@ -4854,7 +4854,24 @@ The mark was 0.015 and two errors. With it the search values as many boards a mo
 
 ### The new pruner at 1,000 pieces
 
-**The 1,000-piece record player gains 0.122 ± 0.022 Tetrises a race by playouts from the same new pruner, for as many boards valued. It isn't raced yet.** By Turbo9, 24 December ([plan and marks](PLAN.md#the-same-for-the-1000-piece-record-player-fixed-24-december-0720-utc-before-any-labels)). The mark was 0.045 and two errors.
+**The 1,000-piece record player makes 0.097 ± 0.030 more Tetrises a race with the same new pruner, in the same time.** That's 28,672 races a player on the same pieces, blocks 400–511, luck out, read once. It passes the mark of three errors set beforehand, though only just: 3.2 ([plan](PLAN.md#the-new-pruner-in-1000-piece-races-fixed-24-december-0855-utc-before-any-of-its-races)). It isn't a record, because these are development blocks.
+
+| 28,672 races each | New pruner | Today's pruner |
+|---|---:|---:|
+| Tetrises of 100 | 72.01 | 71.93 |
+| Plain difference | +0.075 ± 0.063 | |
+| Tetris rate | 74.6% | 74.4% |
+| Tops out | 20.1% | 19.5% |
+| Dies with over 340 pieces left | 2.0% | 1.9% |
+| Time a move, quiet machine | 0.616 ms | 0.611 ms |
+
+- **It tops out a little more often,** by 0.7 ± 0.3 points, and still scores more. Early deaths look the same.
+- **The two halves** gave +0.059 ± 0.043 (blocks 400–455) and +0.133 ± 0.041 (456–511).
+- **Playouts said +0.122 ± 0.022,** so the race gave about 80% of that. At 340 pieces it was about 70%. With these errors, both also fit playouts being right.
+
+[Races](results/pruner-losses/1000-pieces/races.csv.gz).
+
+**The playouts before it:** a gain of 0.122 ± 0.022 Tetrises a race, for as many boards valued. By Turbo9, 24 December ([plan and marks](PLAN.md#the-same-for-the-1000-piece-record-player-fixed-24-december-0720-utc-before-any-labels)). The mark was 0.045 and two errors.
 
 That player is the 340 record's network with a price on dying. The pruner had never seen that price or a race this long, and nothing was trained for it here. On 436,000 new boards from this player's own races, it loses less value than the old one at as many replies kept: 42% less on boards with two or more holes, 32% less with one and 16% less with none. Seed 2 does the same.
 

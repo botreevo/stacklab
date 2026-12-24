@@ -32,7 +32,7 @@ What the parallel training sessions are working towards, and the rules that keep
 12. **The TurboStack app's networks** (Andrew, 24 December Sydney). The update goes ahead now with a network that counts pieces, given an estimate of pieces left from lines left. Later, either the game's rules change or a new network is trained that understands lines remaining directly. That choice is open, and the network that knows the lines left is parked until Andrew has decided on the 130-line limit (his answer, 04:45 UTC, 24 December). The second gains about 300 points in a 130-line game, 1%, of which about 184 is from knowing the lines ([measured](RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game)). The AI opponent stays on the app's regular network: difficulty comes from speed, and a stronger opponent isn't worth doubling the app's weight. The same network, told 100 pieces left and with a curve that keeps it above zero, also does race scores and luck, so Zen #38 is retired from the app (Andrew, 24 December).
 13. **The app's next version counts Tetrises only** (Andrew, 24 December Sydney): no NES score and no timed mode. Its modes are the perfect-ten game, multiplayer that AI players can join, and an endless game for the most Tetrises before dying, with luck in every mode. So point 12's networks need a successor whose worth is in Tetrises. What we already have is checked first; no training starts for it yet. New networks and forecasts are for that version, and today's app gets important fixes only. Matches are today's race, counted in Tetrises. AI players move at a constant pace and are evened out by luck. The ordinary 100-piece game goes, so the rest of point 11 (the predictor for a weakened player, and levels) is dropped.
 14. **Weakened players say nothing certain about people** (Andrew, 24 December Sydney). They were a way to estimate a real player, and real beginners learn in ways they don't. So no design choice for people rests on them, no new runs of them are made to settle such a question, and every figure from one says so. Real games decide.
-15. **The next app's luck is being settled** (Andrew, 24 December Sydney). Levels aren't tied to how often anyone reaches a goal, and nothing is calibrated on simulated hunts. Leading idea: a constant push, as in today's app, either set so that the average luck dealt hits a target, or with the level simply being the push. The same amount of luck on every piece was considered and is on hold. Nothing is built until it's settled. Today's app keeps the luck it has.
+15. **The next app's luck isn't settled** (Andrew, 24 December Sydney). Nothing is measured, calibrated or built for it until Andrew's final decision is written here. Today's app keeps the luck it has.
 
 ## Goals
 
@@ -2038,6 +2038,8 @@ In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the
 - **Turbo15's three networks come first when they land.** Training pauses while they're timed and raced.
 - **Starts (08:24 UTC, before any life at 7,000 is estimated):** one of four counts. Columns 1 and 10 have 12%, 0%, 68% and 1% of the Tetrises for seeds 101 to 104, and all four make 45–55% of their lines as Tetrises. Seed 103 goes on. At 7,000 updates its training price is 255,256 Tetrises a life; the benchmark's starts had 160,488 (54) and 76,973 (61). That's the network's own guess, so the stop goes by the replayed lives.
 - **The stop's tool changed at 10:00 UTC, before any life was seen:** `raredeaths.py` ends a replay when the risk falls below -11. At 7,000 updates the benchmark's two starts were never that safe in 300,000 pieces, and the larger network only 7% of the time, so replays hardly ended. An hour of it was thrown away. All three now go by `searchedlives.py`, with the same prices, search, seed and pieces.
+- **The stop's result (11:02 UTC): it goes on.** At 7,000 updates it makes 872,000 Tetrises a life (645,000–1,180,000), against 562,000 (447,000–707,000) for seed 54 and 205,000 (177,000–239,000) for seed 61. That's 2.6 times the two together (1.8–3.6), all at 40% and with the same search, so not at equal time. [Data](results/endless-larger/lives-at-7000.csv). Training went on beside the check from 10:08, on the coordinator's word; the file judged was already fixed.
+- **At 19,500 the tool follows the boards:** each life is estimated by `raredeaths.py` if the network's risk is below -11 for at least half of 300,000 greedy moves, and by `searchedlives.py` if not. That's checked before any life there is estimated.
 
 
 ## Is it the columns or the size? The same weights with columns (fixed 24 December, 03:46 UTC, before any of these starts)
@@ -2403,6 +2405,26 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Even match:** the favour to the rival at which aiming to win gets half, from a straight line in log odds through the shares at 0, .25 and .75.
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
+
+## Does aiming to win gain more with more time? (fixed 24 December, 10:53 UTC, before any of its games)
+
+Aiming to win beats the best Tetris player [52.5 to 47.5](RESULTS.md#where-playing-to-win-gets-its-edge) in the same time a move. Is that worth more or less as both get stronger? Requested by the coordinator. Turbo6.
+
+- **Players:** the same network, pruner and table on both sides, 130 lines, empty boards, up to three ahead. One aims for Tetrises, the other to win with `goal-tetris-leaffit-65.bin`. Both get the same time a move, at three speeds:
+
+| | time, today's = 1 | price, for Tetrises | price, to win | ms a move, for Tetrises / to win |
+|---|---:|---:|---:|---:|
+| fast | 0.3 | .002 | .0115 | 0.82 / 0.86 |
+| usual | 1 | .00028 | .0017 | 2.74 / 2.62 |
+| slow | 3.2 | .000013 | .00024 | 9.0 / about 8.6 |
+
+- **Whose clock:** the prices give equal time in the ordinary build, as in every earlier test. The games are played with `SWIFT=2`, which plays almost the same and takes about half as long. That build speeds up the points network but not the correction, so in it aiming to win takes about 1.36 times its rival's time at the usual speed. Until the correction is sped up too, 52.5% is the edge at equal time in the ordinary build only.
+- **Games:** 12,000 new deals from 4090000000 on, the same ones at each speed, played once. The stored 8,000 games at the usual speed aren't mixed in: those had their twin's luck taken out as well, and the same deals at each speed compare better.
+- **Measure:** win share over 50 with luck out, plain beside it. The expected error is ±0.35 at each speed and at most ±0.5 on a difference, so a change of 1 point shows at two errors.
+- **Reading, fixed:** the main comparison is slow less fast. Over two errors either way, aiming to win is worth more, or less, as players get stronger. Otherwise no change is shown, and the 95% interval says how large one could be. Slow less usual is given beside it. An edge exists at a speed if it's over two errors there.
+- **Expected:** about the same at all three, 2 to 3 points. Without any search the correction gave [2.5 ± 0.6](RESULTS.md#playing-to-win-with-the-new-best-network).
+- **Limits:** the pruner and table were fitted for the usual speed, and so was the choice of this way to aim to win. At most three ahead, so the slow players may be near what this search can give.
+- **Time:** about 4 hours on four cores. [`tools/win_speeds.sh`](tools/win_speeds.sh), [`tools/win_speeds.py`](tools/win_speeds.py).
 
 ## A few playouts during play, at the closest calls (fixed 24 December, 08:11 UTC, before any network or player for it is built)
 
@@ -2905,6 +2927,8 @@ The split above and the retrained pruner each gained about 0.025 Tetrises a race
 - **It passes** if it leads by three standard errors. Then Turbo11's network goes into this player, and a reserved confirmation of the whole is asked for. **If it misses,** the parts go into that candidate only as planned beforehand, not by picking the best afterwards.
 - **Expected:** +0.035 to 0.045, error 0.010.
 
+**Set, 10:57 UTC, before any race:** the pruner is [`tetris-only-1-by-losses-3`](models/pruner/tetris-only-1-by-losses-3-medium.net), never raced. It keeps 73.68% without holes and 83.36% with one or more (`HOLES_FROM=1`), at .000425 and .00028. The shares give the wanted networks a move within 0.1%, counted at .00028 ([`tools/together.py`](tools/together.py)). The timed price of equal time is .000426: 1.016 of the record player's time at .0004 and 0.979 at .00046, on 60 recorded races whose three files differ by up to 5%. By counts, .000425 is about 1.00 of its networks and 0.91 of its pruner passes a move. **Pieces left stay out:** quarters less the whole race at once, +0.005 ± 0.007 on even races ([printed](results/together/pieces-left.txt)).
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?
@@ -2977,6 +3001,8 @@ It comes before the larger dial, whose network may be replaced this morning. [`m
 - **My guess:** offline it passes easily. On play it gains less than at 340 pieces with the record network, as this player looks at about 30 boards a move, not 800, so it's saved from few lost replies.
 - **Script:** [`tools/prunesmall.sh`](tools/prunesmall.sh). If Turbo2's race of the first new pruner comes out level, this stops until the coordinator says otherwise.
 - **Changed at 10:27 UTC, before any labels:** temperature 10 in place of 20, and the large network's pruner is its third one, both by [the third round](#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained). The marks stay.
+
+**It passes offline** (11:00 UTC, 974,000 new boards). Value lost at equal replies against the small network's present pruner: -59% on boards with two or more holes, -61% with one, -59% with none (block errors 1 point or less). The large network's third pruner, taught nothing about this network, already has -44%, -41% and -39%, and training started from it. The test on play is running. Network: [`small-more-2-by-losses-1.net`](models/pruner/small-more-2-by-losses-1.net), [tables](results/pruner-losses/small/).
 
 ### The same for the regrown dial at 10,000 pieces (fixed 24 December, 08:10 UTC, before any labels)
 

@@ -3032,6 +3032,18 @@ At [0.65 ms the regrown dial gains from Turbo9's pruner](RESULTS.md#a-new-pruner
 - **What it can't claim:** a new record. The [1.02 ms record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) was 2.4 ± 1.1 ahead of this player on blocks 26–27.
 - **Passes, read once 24 December, 14:18 UTC:** 5.4 ± 1.3 Tetrises ahead with luck out, 4.2 standard errors, at the same time a move ([results](RESULTS.md#our-best-at-065-ms-54-tetrises-ahead-of-the-best-before-at-the-same-time)).
 
+## The 10,000-piece dial trained only at the prices its race uses (fixed 24 December, 16:55 UTC, before its training)
+
+Approved by the coordinator. [Search is close to used up](RESULTS.md#search-is-close-to-used-up-at-10000-pieces-for-the-record-network) at 10,000 pieces, so the next gain has to come from the network. The dial is trained at prices of a life from 3 to 60,000 Tetrises, evenly on a log scale. A 10,000-piece race starts at about 640, what is still to come, and only goes down. So about 45% of training is at prices it never plays, and 32% at prices under 70, which cover only its last tenth.
+
+- **The change is one thing, the draw** (`RACE_DRAW=.9` in `selfprice.c`): 90% of the time, take a number of pieces left evenly from 1 to 10,000 and the price that goes with it, by leg 1's rate table. The other 10% is the old draw, so that a dangerous board late in a race doesn't meet prices next to an edge nothing was trained at. With it off, 200 updates give the same network as the record's trainer, byte for byte.
+- **Training:** the record network's [leg 2](#the-high-dial-grown-again-from-a-better-parent-fixed-24-december-0301-utc-before-any-training) again: from its own leg 1, 11,700 updates, seed 1, the last network taken. **The control is the record network,** which had the same with the old draw. Then its own rate table.
+- **Races:** 10,000 pieces, **no search**, 1,024 each on blocks 606–609, which nothing has raced on, the same pieces, luck out, paired. Each network plays by its own rate table. Expected error 1.4. Read once, when both have finished.
+- **It goes on** with a lead of at least 3 and more than three standard errors. **It stops** under 1. **Anything else is the size by which seeds of a dial differ** (about 1.5), so then both draws are trained again from the same leg 1 with seed 2 and raced on the same blocks. The mean of the two seeds' leads, race by race, goes on if it's at least 2 and more than two standard errors, and otherwise it stops.
+- **If it goes on:** the seed 1 network gets its own pruner, then races the record player with search at the same time a move, with a rule written here first. Turbo11 and Turbo12 are told at once, since their own leg 2 could use the same draw.
+- **Weak points:** the second seed repeats leg 2 only, not leg 1. Higher prices die less, so training sees fewer deaths, and the forecast of risk may get worse. It should be worse at endless play, so it would be for 10,000 pieces only.
+- **Expected:** +1 to +4, a guess. The middle is likeliest.
+
 ## Does the 10,000-piece record still gain from more time? (fixed 24 December, 12:51 UTC, before any of its races)
 
 **Done, 16:44 UTC: step A leads by 1.4 ± 1.2, under its bar of 3, so it stops and step B isn't played.** Search is close to used up at 10,000 pieces for this network: 4 ms a move could still add between −1.0 and +3.8 Tetrises, 95% range ([results](RESULTS.md#search-is-close-to-used-up-at-10000-pieces-for-the-record-network)).

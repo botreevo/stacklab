@@ -351,10 +351,21 @@ static void readNet(const char *path,Net *net){
 static float probability(const Net *net,const Cache *c){
   return 1.f/(1.f+expf(-logit(net,c)));
 }
+#ifndef RATE
+#define RATE .0015f
+#endif
+static const float baseRate=RATE;
+static float learningRate=RATE;
 // Apply PARAM to every weight.
 #define MATRIX(field,n,m) for(int i=0;i<(n);i++)for(int j=0;j<(m);j++)PARAM(field[i][j])
 #if SPATIAL
-#define EACH_PARAM do{MATRIX(kernel,Bits+1,H);for(int l=0;l<DEEP;l++)MATRIX(conv[l],9*H+1,H);MATRIX(rows,10*H+1,R);MATRIX(cols,18*H+1,C);MATRIX(dense,F,D);\
+#if SEES
+static float seenRate=1; // the new weights' learning rate, times the others'
+#define EACH_SEEN {float r_=learningRate;learningRate*=seenRate;MATRIX(seen,Seen+1,UNITS);MATRIX(shown,UNITS,D);learningRate=r_;}
+#else
+#define EACH_SEEN
+#endif
+#define EACH_PARAM do{EACH_SEEN MATRIX(kernel,Bits+1,H);for(int l=0;l<DEEP;l++)MATRIX(conv[l],9*H+1,H);MATRIX(rows,10*H+1,R);MATRIX(cols,18*H+1,C);MATRIX(dense,F,D);\
  MATRIX(residual,D+1,D);for(int j=0;j<=D;j++){PARAM(out[j]);PARAM(win[j]);}}while(0)
 #elif COLUMNS
 #define EACH_PARAM do{MATRIX(dense,F,H);for(int j=0;j<H;j++){PARAM(out[j]);PARAM(win[j]);}PARAM(win[H]);}while(0)
@@ -362,11 +373,6 @@ static float probability(const Net *net,const Cache *c){
 #define EACH_PARAM do{for(int j=0;j<H;j++){PARAM(out[j]);PARAM(win[j]);\
  for(int i=0;i<F;i++)PARAM(dense[i][j]);for(int i=0;i<10;i++)PARAM(kernel[i][j]);}PARAM(win[H]);}while(0)
 #endif
-#ifndef RATE
-#define RATE .0015f
-#endif
-static const float baseRate=RATE;
-static float learningRate=RATE;
 // PLAINADAM=1 is Adam as published, with its bias correction and epsilon of 1e-8. adamStep counts optimiser steps.
 #ifndef PLAINADAM
 #define PLAINADAM 0

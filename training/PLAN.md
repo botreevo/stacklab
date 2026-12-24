@@ -1368,6 +1368,30 @@ Is it labels or size that keeps a network from learning the quarter of a Tetris 
 - **Expected:** the record's size captures about 20% with all labels and gains 2 or 3 points a doubling. The larger one adds 2 points.
 - **Done, 24 December, 01:24 UTC:** all the labels capture 0.060 ± 0.012 Tetrises a race, 16% of a perfect learner's gain over the start. More labels help by the rule, but a doubling brings 0.014 ± 0.004, under the 0.03 needed to propose any. The larger network adds 0.000 ± 0.005 ([results](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly)). **Corrected:** the 0.44 above, given as over the best player's network, was over Tetris-only 1's. Over the best player's it's 0.31 ± 0.04. No rule used it.
 
+### Is it what the network can see? (fixed 24 December, 01:37 UTC, before any of its fits but tests of up to 200 steps)
+
+[Neither more labels nor more weights gets far](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly). Both sizes read the board the same way, by 4×3 windows summed along each row and each column. Can another way of reading it learn more from the same labels? Requested by the coordinator. No new labels, no races.
+
+- **Not settled before.** An extra 3×3 filter was [level from random weights](RESULTS.md#an-extra-convolution-from-random-weights), and sums by column were tried only on a much smaller shape. Neither was judged by what playouts know.
+- **Three readings, one at a time** ([`src/sees.h`](src/sees.h), [`src/deep.h`](src/deep.h)):
+
+| Name | What's added | Weights | A fitting step |
+|---|---|---:|---:|
+| holes | 88 hand-made numbers: for each column its height, holes, the cells over the highest one, what's missing in those rows, how many of them only need the right column, and how deep it is; and totals. 64 units on them | 61,690 | 1.25 times |
+| cells | all 200 cells as they are, into 64 units, so cells far apart can meet | 68,922 | 1.3 times |
+| patterns | a 3×3 filter over the 4×3 filters, so patterns of 6×5 | 54,218 | 6 times |
+
+- **Start:** `tetris-only-1-leaffit-1` with the new weights put in so that it plays the same. Then all 781,118 labels, the best player's recipe and 21,303 steps, seeds 1 and 2.
+- **Control:** the same start, labels and steps without the addition, which is the best player's network and its second seed, +0.060 ± 0.012. The larger network above, +0.060, stands for more weights without a new reading.
+- **A guard against slow learning:** holes and cells are fitted again with ten times the learning rate on the new weights only. That makes five tests.
+- **Judged** on the same 15,367 held-out positions, Tetrises a race, seeds averaged, less the control on the same positions. Also on the 1,359 with two or more holes, where a perfect learner gains 0.101 and the control 0.008 ± 0.006.
+- **It helps** if it beats the control by more than 2.6 standard errors, for five tests, with both seeds above both of the control's. **It's worth pricing** if that lead is also at least 0.03. Then its strength at equal time a move is worked out with the fast build, and one race is proposed. A clear lead under 0.03 is published and goes no further.
+- **On boards with holes** the same comparison is shown, but it decides nothing, as few positions give wide errors.
+- **If nothing helps,** the next step is a price for labels only on boards with holes.
+- **Weak points:** the control's network was compared with others on these positions, which favours it slightly. The boards that values come from were found by the start's search. Added to a trained network, a new reading may learn less than one trained in from the beginning.
+- **Expected:** holes +0.01, cells +0.005, patterns +0.01 over the control, so none worth pricing.
+- **Cost:** about 20 core-hours on four cores. Holes and cells by about 03:15, their faster versions by 06:00, patterns by 10:00. Each is read once its two seeds are done. [`tools/sees.sh`](tools/sees.sh)
+
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
 How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.

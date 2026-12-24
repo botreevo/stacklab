@@ -72,6 +72,10 @@ static void shallower(Cells layers[DEEP+1][18],Cells d[18],Net *g){
 // rows or, after the last, of the hidden sums and of all ten column sums.
 _Static_assert(DEEP<=4,"cache keys hold 128 bits");
 enum {Ways=128};
+#ifndef CACHES // one network at a time here
+#define CACHES 1
+#endif
+static int cacheAt;
 typedef unsigned __int128 Key;
 typedef struct {Cells x,share[3];} Middle;
 typedef struct {float hidden[D],cols[10*C];} Last;

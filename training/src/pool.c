@@ -48,6 +48,7 @@ int main(int argc,char**argv){
    if(LASTI)printf(",\"lasti\":1");
    if(LOOK)printf(",\"look\":%d,\"lookgap\":%g,\"lookkeep\":%d,\"lookmass\":%g,\"lookplay\":%d",LOOK,(double)(LOOKGAP),LOOKKEEP,(double)(LOOKMASS),LOOKPLAY);
    if(LABELS)printf(",\"labels\":1");
+   if(LIFE)printf(",\"life\":%d,\"lifefrom\":%d",LIFE,LIFEFROM);
    if(LOOKDEEPER)printf(",\"lookdeeper\":%d",LOOKDEEPER);
    puts("}");
    return 0;
@@ -112,6 +113,9 @@ int main(int argc,char**argv){
   learningRate=rateAt(r,rounds);adamStep=(r-1L)*EPOCHS*(N/MINI);
 #if NESFIRST
   payLikeNes(r<=NESFIRST);
+#endif
+#if LIFE
+  deathCosts=r>LIFEFROM?LIFE:0;
 #endif
 #if LABELS
   label.step=(r-1ul)*EPOCHS*(N/MINI)*label.per;

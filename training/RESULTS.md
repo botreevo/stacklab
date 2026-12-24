@@ -5668,6 +5668,7 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 - Each is ± about 0.02 for luck. Reading between only five settings adds more, so the crossings are good to a few µs.
 - **Times are [Turbo1's](results/speed-curve/points.csv),** because mine are noisier. `more-2` wasn't timed there: its times are `said-2`'s, less its fewer evaluations, 1 to 9%.
 - **With more time the large network is ahead by about 0.1,** and that hardly changes from 80 to 200 µs.
+- **The crossings may move.** Turbo1 found its times for longer searches too short, because they came from too few races, and is correcting them.
 - None of this says where they cross in a browser.
 
 [Every fresh race](results/small-step/fresh-races.csv.gz), [its figures](results/small-step/fresh.txt), [every race of the curve](results/small-step/curve-races.csv.gz), its reading on the [16-bit](results/small-step/curve-16-bit.txt) and [ordinary](results/small-step/curve-ordinary.txt) clock. Made by [`small_fresh.sh`](tools/small_fresh.sh) and [`speed_curve.sh`](tools/speed_curve.sh), read by [`small_fresh.py`](tools/small_fresh.py) and [`small_curve.py`](tools/small_curve.py).

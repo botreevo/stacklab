@@ -82,7 +82,7 @@ So that nobody waits for the network, the referee can send the next turn's rando
 
 ## Luck for a perfect ten
 
-Another dealer, for games where only a perfect ten counts: ten Tetrises in 100 pieces, a perfect clear with the last. The luck above leans on points and helps little there. This one leans on the chance of a perfect ten.
+A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, the last one a perfect clear. The luck above leans on points and helps less with that.
 
 | File | What it is |
 |---|---|

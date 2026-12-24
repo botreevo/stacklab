@@ -2928,19 +2928,20 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 
 ##### The same search at other Tetris rates: most of the life is lost past 40%
 
-**At about 100 µs a move, 40% isn't shown to live shorter than 30%, counted in Tetrises. Going from 40 to 50% costs about four times, and from 50 to 60% about 14 times.**
+**At about 100 µs a move, 40% isn't shown to live shorter than 30%, counted in Tetrises. Going from 40 to 50% costs about four times, from 50 to 55% four times again, and from 50 to 60% about 14 times.**
 
 | Tetris rate | Network | Tetrises a life | Pieces a life | µs a move, scaled | as timed here | Deaths at the last stage |
 |---:|---|---:|---:|---:|---:|---:|
 | 30.1% | `steady40-61-long` | 53.4M (36.4–78.5M) | 1.8 billion | 107 | 144 | 45 |
 | 39.9% | the same | 42.9M (34.7–52.9M) | 1.1 billion | 102 | 138 | 149 |
 | 50.0% | the same | 11.1M (9.1–13.5M) | 220 million | 105 | 142 | 181 |
+| 55.0% | the same | 2.7M (2.4–3.1M) | 49 million | 101 | 96, on another machine | 474 |
 | 59.9% | `high-dial-1` | 0.79M (0.69–0.92M) | 13 million | 95 | 128 | 756 |
 | 60.2% | `high-dial-3` | 0.72M (0.63–0.82M) | 12 million | 97 | 132 | 786 |
 
-- **All are replay estimates,** two seeds each and four at 40%. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M and 50% is 7.6–16.1M.
+- **All are replay estimates,** two seeds each and four at 40%. 55% was added by Turbo8, the same way. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M, 50% is 7.6–16.1M and 55% is 1.9–3.8M.
 - **30% isn't shown to be better than 40%:** 1.25 times, 0.80 to 1.93. Its error is 19.6%, just under the 20% I'd set, and its seeds had 19 and 26 deaths at the last stage, under the 30 wanted for trusting one alone.
-- **The network was trained for 40%.** At 30 and 50% it only gets another price on dying, 4.25 times its own and a quarter of it. One trained for either rate might live longer there, so these are what we have, not the most possible.
+- **The network was trained for 40%.** At 30, 50 and 55% it only gets another price on dying: 4.25 times its own, a quarter and a thirtieth of it. One trained for either rate might live longer there, so these are what we have, not the most possible.
 - **60% is other networks,** the two seeds of the dial for high rates, as this one tops out at about 59%. So the step from 50 to 60% is partly a change of network. The two aren't shown to differ, and neither is picked.
 - **That network can't reach 60%.** The lower its price on dying, the less each cut buys: a hundredth of its own gives 56.8%, a thousandth 58.4%, a ten-thousandth 58.7 to 58.9% and a millionth 59.3%. By then it lives far shorter than the dials do at 60%: about 287,000 Tetrises at 58.4%, and 56,400 in 46 million pieces of real play at 58.9% ([estimates](results/real-lives/estimates.csv), [real play](results/real-lives/direct.csv)). Those two aren't at equal time: they looked two ahead on about 5% of boards, not 1 in 1,000, and the machine was busy. That's more search than the table's rows, so at 100 µs they'd probably live no longer. (Added by Turbo8, from Turbo9's data.)
 - **The search** is the same in all: best 3 on every board, 90% of the pruner's odds. Two ahead starts at each player's own level of risk, on about 1 board in 1,000.

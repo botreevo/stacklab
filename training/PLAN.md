@@ -3055,7 +3055,8 @@ At 13,342 weights, teaching the network the record network's two-ahead search on
 - **I expect** gains of 0.1 to 0.2 at 32,809 at 40 µs and less at 1 ms, still 0.1 to 0.2 behind the record network there. At the small sizes more, 0.2 to 0.4, unless they're too small to hold it.
 - **32,809 is done** (08:06 UTC): [+0.232 at 40 µs, +0.102 at 1 ms, still 0.17 behind the record network there](RESULTS.md#what-teaching-adds-at-each-size).
 - **4,245 is done** (09:19 UTC): [+0.250 at 40 µs, +0.328 at 1 ms](RESULTS.md#4245-weights). 
-- **1,001 is done** (10:24 UTC): [+0.245 at 40 µs, +0.418 at 1 ms, but one start gained nothing at 40 µs](RESULTS.md#1001-weights). The 13,342 pair at 1 ms started then.
+- **1,001 is done** (10:24 UTC): [+0.245 at 40 µs, +0.418 at 1 ms, but one start gained nothing at 40 µs](RESULTS.md#1001-weights). 
+- **All done** (10:40 UTC): the 13,342 pair at 1 ms gained 0.173, and [the chart](RESULTS.md#what-teaching-adds-at-each-size) is drawn.
 - **Tools:** [`size_step.sh`](tools/size_step.sh), [`size_13342.sh`](tools/size_13342.sh), [`size_step.py`](tools/size_step.py). About two hours a size on four cores.
 
 ## What does more time buy at 1,000 pieces? (fixed 24 December, 05:50 UTC, before any scored race of it)

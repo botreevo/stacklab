@@ -5884,7 +5884,25 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 
 ### What teaching adds at each size
 
+**Teaching helps at every size tried, by about a quarter of a Tetris at 40 µs a move. At 1 ms it adds more the smaller the network: 0.10 at 32,809 weights, 0.42 at 1,001.** 13,342 weights already gets nearly all that 32,809 does, at both times. With 1 ms the record network is still the best.
+
+![Tetrises against weights, taught and untaught, at 40 µs and 1 ms a move](results/size-step/chart.png)
+
+| Weights | 40 µs: untaught | Taught | Gain | 1 ms: untaught | Taught | Gain |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1,001 | 18.45 | 18.69 | +0.245 ± 0.030 | 20.95 | 21.37 | +0.418 ± 0.019 |
+| 4,245 | 21.22 | 21.47 | +0.250 ± 0.021 | 22.91 | 23.24 | +0.328 ± 0.014 |
+| 13,342 | 22.82 | 23.08 | +0.267 ± 0.024 | 23.91 | 24.09 | +0.173 ± 0.019 |
+| 32,809 | 22.88 | 23.11 | +0.232 ± 0.016 | 24.01 | 24.11 | +0.102 ± 0.013 |
+| 51,898, the record network | | 22.77 | | | 24.28 | |
+
+- **13,342 isn't quite like the others:** one network, not two, with its own pruner and columns as well as rows. Its start had learned from a larger network already, and its lesson had five times the positions. Its 1 ms races are new, on the same blocks: 0.20 behind the record network there.
+- **The errors cover the races, not the starts.** At 1,001 weights the two starts gained 0.58 and nothing at 40 µs.
+- **Times** are the ordinary build's. The two smallest take 15 to 30% less than the marks on my machine.
+- [The points](results/size-step/points.csv), drawn by [`size_step_chart.py`](tools/size_step_chart.py). The 13,342 races: [every one](results/size-step/13342-races.csv.gz), made by [`size_13342.sh`](tools/size_13342.sh).
+
 **32,809 weights: teaching adds 0.232 ± 0.016 Tetrises at 40 µs a move and 0.102 ± 0.013 at 1 ms.** The same lesson as [`own` above](#what-to-teach-a-small-network-from-a-large-ones-search-its-own-positions): the record network's two-ahead search, on 974,060 positions of each network's own. Two starts, 4,096 races a player and setting on development blocks 0–15, by a [plan fixed beforehand](PLAN.md#what-teaching-adds-at-each-size-fixed-24-december-0550-utc-before-any-of-its-labels-fits-or-races). 
+
 **4,245 weights: it adds 0.250 ± 0.021 at 40 µs and 0.328 ± 0.014 at 1 ms.** [Its table](#4245-weights) is below the first.
 
 **1,001 weights: 0.245 ± 0.030 at 40 µs and 0.418 ± 0.019 at 1 ms on average, but the two starts disagree.** One gained 0.58 and 0.65, the other nothing at 40 µs and 0.19 at 1 ms. [Its table](#1001-weights) comes last.

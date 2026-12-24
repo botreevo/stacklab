@@ -363,6 +363,22 @@ These games were used for nothing else. The players had the same deals, starting
 
 [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin), by [`src/endfit.c`](src/endfit.c): `NINE=1 NEAR=1 SHARE=.1 WEIGHT=1 TRAIN_RATE=.0005` from the old network, seed 6, then `NINE=2 NEAR=1 SHARE=.2 WEIGHT=1.5 TRAIN_RATE=.0004` from that, seed 7, 12,000 updates each. It's the average of that one's 8,000, 10,000 and 12,000. All on the same late boards as before. [Levels](results/tens/levels-two.csv).
 
+### A perfect-ten player that counts out the end
+
+**Counting out the last nine pieces makes 16% more perfect tens with search, 1.05% against 0.91%, and 28% more without, 0.68% against 0.53%.** It's the largest step since search itself, and it takes no training. The same network, the same deals, luck 0 and the game's own ending.
+
+| 100,000 games each | As before | Counting from 9 to come | Gain, same games |
+|---|---:|---:|---:|
+| With search | 0.906 ± 0.017% | **1.049 ± 0.010%** | +0.143 ± 0.015 |
+| Without | 0.527 ± 0.013% | **0.678 ± 0.008%** | +0.150 ± 0.011 |
+
+- **The trick is to see dead boards at once.** Each Tetris still to make needs an I standing in four rows that touch by then. Whatever the choice of rows and columns, every other empty area must be a multiple of four cells, because a piece lies within one. That takes about 40 times fewer boards for the same answers: no difference on 1,671 boards.
+- **All landings are counted or none,** within 20,000 boards. In plain JavaScript that takes about 10 ms with 8 pieces left, the one in play included, typically 50 to 100 with 9 and 350 with 10. It's all of the positions at 8, nearly all at 9 and, with 10 left, about 40% of those with two Tetrises to make and 90% of those with three.
+- **Little is left just before that.** With 10 to come after the landing, the searching player's choice loses 2.2 ± 0.4% of the chance on average and the network's 3.4 ± 0.5%, against the exact best of its eight favourites (400 positions). With 11 to come it's 0.9 ± 0.5 and 1.4 ± 0.6% (60 positions). [Each position](results/tens/counting-regret.csv).
+- **"As before"** is `ten-ending-2.bin`, exact with one Tetris to make from 8 to come.
+
+[By quarter](results/tens/counting-player.csv), [the plan](PLAN.md#a-perfect-ten-player-that-counts-out-the-end-fixed-24-december-1354-utc-before-any-test-game). Code: `COUNT` in [`src/tenplay.c`](src/tenplay.c), [`src/counted.h`](src/counted.h), [`src/tenregret.c`](src/tenregret.c), and `rate` in [`app-luck/ten-luck.js`](app-luck/ten-luck.js).
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
@@ -1514,6 +1530,26 @@ The check: on 240 new deals, today's player that aims to win plays its games aga
 - **So 52.5%, at equal time in the ordinary build, stands** for this size and search. The room is real, but playouts found it with 128 games a landing, and this network couldn't hold it. [A few playouts during play](#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) do no better than more search. A larger network hasn't been tried.
 - **Limits:** today's network plays on after each landing, which leans a little to today's player. A difference of a few tenths either way can't be seen here.
 - [Every changed landing](results/win/close-calls-gate.csv.gz), read by [`tools/wingate.py`](tools/wingate.py); [`src/winfit.c`](src/winfit.c) makes the labels, the fit and the check.
+
+### Aiming to win is worth more with more time
+
+**Given ten times the time a move, both sides alike, the edge of aiming to win grows from 1.2 to 3.3 points of win share.** The change, +2.1 ± 0.5, is over four errors, by the reading [fixed beforehand](PLAN.md#does-aiming-to-win-gain-more-with-more-time-fixed-24-december-1053-utc-before-any-of-its-games). I expected about the same at every speed, and was wrong.
+
+The same 12,000 new deals at each speed, 130 lines from empty boards, against the best Tetris player with the same network. Win share over 50%:
+
+| time a move, today's = 1 | luck out | plain | Tetrises, to win v rival | topped out, to win v rival |
+|---|---:|---:|---:|---:|
+| 0.3 | +1.2 ± 0.35 | +1.4 ± 0.4 | 23.89 v 24.54 | 34% v 29% |
+| 1 | +2.4 ± 0.35 | +3.0 ± 0.4 | 24.15 v 24.64 | 32% v 28% |
+| 3.2 | +3.3 ± 0.35 | +3.4 ± 0.4 | 24.22 v 24.71 | 31% v 26% |
+
+- **Where the rise is:** 0.3 to 1 gives +1.2 ± 0.5, and 1 to 3.2 gives +0.9 ± 0.4 (plain +0.4 ± 0.6). Each is just over two errors, so whether it's levelling off isn't known.
+- **At today's speed** it agrees with the 52.5 ± 0.4% [found before](#where-playing-to-win-gets-its-edge), on new deals.
+- **Not simply "less search, less edge":** with [no search at all](#playing-to-win-with-the-new-best-network) the edge was 2.5 ± 0.6. So the low figure at 0.3 may be partly about how short searches suit each player: the pruner and table were fitted for the usual speed. That wasn't tested.
+- **Whose clock:** equal time holds in the ordinary build, where the prices were set. The games ran in the faster build before [its correction was sped up](#the-win-player-in-the-faster-build). There the player aiming to win took 1.38, 1.36 and 1.26 times its rival's time, from fast to slow. Its extra time shrinks as its edge grows, so that doesn't explain the rise.
+- **Limits:** one network, at most three ahead.
+
+[Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
 
 ### A few playouts during play, at the closest calls: no better than more search
 
@@ -4264,6 +4300,36 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 ## 1,000 pieces, confirmed
 
+**The best player at 1,000 pieces makes 72.23 ± 0.03 Tetrises a race with the luck of the pieces taken out, 72% of the maximum. That is 0.319 ± 0.040 more than the previous best, in the time a move that one took when it set the record. That's 1.8 times what the previous best takes on today's faster build.** Plain, the lead is only 0.094 ± 0.084. The [plan](PLAN.md#one-confirmation-at-1000-pieces-the-new-pruner-and-more-time-on-boards-with-holes-fixed-24-december-1312-utc-before-any-of-its-races) was committed before the first race and run once on 24 December, done at 15:50 UTC: 16,384 races from empty on blocks 700–763, which nothing had used.
+
+**The network that values boards is the previous best's, so this isn't a better network.** The gain comes from [a new pruner](#the-new-pruner-at-1000-pieces) and [more search on boards with holes](#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see).
+
+| 1,000 pieces, 16,384 paired races | New best | Previous best | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **72.23 ± 0.03** | 71.92 ± 0.03 | **+0.319 ± 0.040** |
+| Tetrises, plain | 72.10 ± 0.07 | 72.01 ± 0.07 | +0.094 ± 0.084 |
+| Tetris rate | 74.7% | 74.5% | |
+| NES score, % of max, plain | 75.93 ± 0.07 | 75.88 ± 0.07 | |
+| Topped out | 19.7% | 19.3% | +0.4 ± 0.4 points |
+| with under 20 pieces left | 14.6% | 14.5% | |
+| with 20 to 340 left | 3.1% | 3.1% | |
+| with over 340 left | 2.0% | 1.8% | |
+| Average luck, points | −127 ± 61 | +93 ± 60 | −219 ± 72 |
+| Time a move, quiet machine | 1.12 ms | 1.12 ms in the build that set the record, 0.61 today | |
+
+- **Luck was unusually uneven,** which is why the two differences are so far apart. The new best was dealt 219 ± 72 points less luck, three errors, about 1 chance in 400. Luck averages 0 for any player by the way it's counted, and in 77,000 earlier races of these players it did. Replaying 256 of the races for each player gave exactly the stored scores and luck. A second judge network also found the new best less lucky there, by 99 points against the first one's 206. So I take it as chance, which is what the test is there to remove.
+- **The size may flatter it.** On development races the two parts gave +0.169 ± 0.054 and +0.097 ± 0.030, and I expected 0.15 to 0.25 together.
+- **Both halves lead:** +0.341 ± 0.055 (blocks 700–731) and +0.295 ± 0.059 (732–763).
+- **It dies no less.** The gain is in the Tetris rate.
+- **Not known:** how it compares with the previous best given the same time on today's build. There only the pruner's part, +0.097 ± 0.030, has been raced.
+- **The player:** [this network](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44`, with [this pruner](models/pruner/tetris-only-1-by-losses-1-medium.net), built with `SWIFT=2 MORE_ON_HOLES=1`. `PRUNE=99,.7018` at a price of .0004, and with a hole or more `HOLES_FROM=1 HOLES_KEEP=.92 HOLES_PRICE=.0001`.
+
+[Every race and its luck](results/confirmation-1000-holes-pruner/races.csv.gz), [times](results/time-1000/combined-times.txt).
+
+### The best before it, with a price on dying early
+
+*Written while it was the best, so "best" here means then.*
+
 **The best player at 1,000 pieces makes 72.06 ± 0.13 Tetrises a race, 72% of the maximum. That is 0.33 ± 0.08 more than the previous best on the same pieces with luck taken out, the test fixed beforehand, in equal time a move.** Plain, the lead is 0.47 ± 0.17. It's the [340-piece record's network](#best-player-at-340-pieces-confirmed) with [a price on dying early](#fewer-early-deaths-at-1000-pieces), [`tetris-only-1-leaffit-then-playouts-1-dial-risk.bin`](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44` and a price of .0004. The [plan](PLAN.md#second-record-attempt-at-1000-pieces-fixed-23-december-2130-utc-before-any-race-approved-by-the-coordinator-at-2129) was committed before the first race and run once on 23 December, done at 23:10 UTC: 4,096 races from empty on blocks 138–153.
 
 | 1,000 pieces, 4,096 paired races | New best | Previous best, Tetris-only 1 | Difference | Beside it: no death price |
@@ -4311,7 +4377,7 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 ### Fewer early deaths at 1,000 pieces
 
-**Since then: this player is the [record at 1,000 pieces](#1000-pieces-confirmed),** by a later run approved as an exception. The rest is as written before it.
+**Since then: this player [became the record at 1,000 pieces](#the-best-before-it-with-a-price-on-dying-early),** by a later run approved as an exception, until 24 December. The rest is as written before it.
 
 **A death price with a corrected survival output leads the 1,000-piece record by 0.37 ± 0.08 Tetrises a race with luck out, in equal time, and cuts early deaths from 2.5% to 1.6%. But it isn't shown to beat the same network without the price: +0.12 ± 0.09.** Plain, the leads are +0.38 ± 0.17 and +0.27 ± 0.18. The [plan](PLAN.md#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race) asked for more than 2 standard errors on the second as well, so no record attempt is proposed.
 
@@ -4732,7 +4798,7 @@ Races: [60](results/grown-dial/fixed-price.csv), [300](results/grown-dial/fixed-
 
 ### What more time buys at 1,000 pieces: +0.17 Tetrises for twice the usual, then nothing we can see
 
-**In the time the record took, the record player now makes 0.169 ± 0.054 more Tetrises a race** (8,192 races on blocks 8–39, luck out). That passes the mark set beforehand, 0.10 and three standard errors, though only just: 3.1. It isn't a record, because these are development blocks. [The plan](PLAN.md#what-does-more-time-buy-at-1000-pieces-fixed-24-december-0550-utc-before-any-scored-race-of-it).
+**In the time the record took, the record player now makes 0.169 ± 0.054 more Tetrises a race** (8,192 races on blocks 8–39, luck out). That passes the mark set beforehand, 0.10 and three standard errors, though only just: 3.1. These are development blocks, and it later became part of the [new record](#1000-pieces-confirmed). [The plan](PLAN.md#what-does-more-time-buy-at-1000-pieces-fixed-24-december-0550-utc-before-any-scored-race-of-it).
 
 **The way to spend it is on boards with holes.** With a hole or more, keep .98 of the pruner's odds at a price of .0001; elsewhere, the usual .8 at .0004. `MORE_ON_HOLES=1`, with `HOLES_FROM=1 HOLES_KEEP=.98 HOLES_PRICE=.0001`.
 
@@ -5041,7 +5107,7 @@ The mark was 0.015 and two errors. With it the search values as many boards a mo
 
 ### The new pruner at 1,000 pieces
 
-**The 1,000-piece record player makes 0.097 ± 0.030 more Tetrises a race with the same new pruner, in the same time.** That's 28,672 races a player on the same pieces, blocks 400–511, luck out, read once. It passes the mark of three errors set beforehand, though only just: 3.2 ([plan](PLAN.md#the-new-pruner-in-1000-piece-races-fixed-24-december-0855-utc-before-any-of-its-races)). It isn't a record, because these are development blocks.
+**The 1,000-piece record player makes 0.097 ± 0.030 more Tetrises a race with the same new pruner, in the same time.** That's 28,672 races a player on the same pieces, blocks 400–511, luck out, read once. It passes the mark of three errors set beforehand, though only just: 3.2 ([plan](PLAN.md#the-new-pruner-in-1000-piece-races-fixed-24-december-0855-utc-before-any-of-its-races)). These are development blocks, and it later became part of the [new record](#1000-pieces-confirmed).
 
 | 28,672 races each | New pruner | Today's pruner |
 |---|---:|---:|
@@ -7054,6 +7120,75 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 - **It's uneven:** a tenth of the games hold about a third of the luck dealt at +1.
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
+
+#### Luck counted as push
+
+**Under the new rule the hunt's luck comes too late: at +5, 93% of its push falls on the last three deals it has, when most hunts are already lost. At +20 a strong player makes a perfect ten in 33% of games, against 97% with the levels shipped today.** Measuring only, for Andrew; nothing is set from it.
+
+x = strength times (a piece's worth less the seven's average), and the odds are softmax(x). *Push* is the root mean square of x over the seven pieces and every deal counted. *Luck dealt* is a game's sum of ln(7 x the odds of the piece dealt). TurboStack's +5 has a push of **0.2125** ± 0.0003 today, and level L is to have L/5 of that, the sign saying help or hurt.
+
+**The hunt.** 6,000 games a cell, the same draws, and the same player everywhere: `ten-ending-2.bin` with 1.5 ms of search, never told the level. *Shipped* is `ten-luck.js`'s own odds. *New* goes by the chance of a ten itself. *Logarithm* goes by its logarithm, with a floor at a thousandth, at the new rule's pushes. Myths in % of games:
+
+| Level | Shipped | New | Logarithm | Shipped, app's ending | New, app's ending | Logarithm, app's ending |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 1.01 ± 0.10 | | | 2.13 ± 0.19 | | |
+| 1 | 1.34 ± 0.11 | 4.11 ± 0.22 | | 2.73 ± 0.21 | 6.4 ± 0.3 | |
+| 2 | 1.72 ± 0.12 | 7.22 ± 0.30 | | 3.57 ± 0.24 | 9.8 ± 0.4 | |
+| 5 | 9.5 ± 0.3 | 13.9 ± 0.4 | 14.9 ± 0.3 | 19.8 ± 0.5 | 16.7 ± 0.5 | 30.8 ± 0.6 |
+| 10 | 49.3 ± 0.3 | 21.4 ± 0.5 | 44.0 ± 0.3 | 93.1 ± 0.3 | 23.8 ± 0.6 | 85.7 ± 0.5 |
+| 20 | 96.6 ± 0.1 | 32.8 ± 0.6 | 69.5 ± 0.3 | 100 | 34.3 ± 0.6 | 99.55 ± 0.09 |
+| 40 | | 49.7 ± 0.6 | | | 50.3 ± 0.6 | |
+
+- **The two halves are the same games with two endings.** In the first the last three pieces are dealt as at level 0, whatever the level. In the second the third from last never ends the hope, as in the app above level 0. That alone doubles myths at level 0.
+- **Shipped levels on the new scale:** +5 is 3.8, +10 is 11.4 and +20 is 39.6.
+- **Below 0 there are none to speak of.** New: at -1 one game in 6,000 got as far as the last three pieces, and at -2, -5, -10 and -20 none did, so under 0.05% with 95% confidence.
+- **Hurting takes enormous strengths,** because a chance that's already tiny hardly differs between pieces: 13 at +5 but -350 at -5. At -1 and -2 push barely depends on the strength, so those two are only known within 3 to 6%.
+- **The shortcut, deals x push² / 2, fails in the hunt.** It says 2.7 times the real luck at +5 and 10 times at +20, as a few deals hold nearly all the push.
+- **The network and the exact count agree well enough** where one takes over from the other. On the same deals the network says 9 to 12% more with 8 pieces to come after the piece, and within 15% with 4 to 7.
+
+Where the push lands, in % of the mean square:
+
+| Pieces to come | Shipped +5 | New +5 | New +20 | Each deal by its own spread, +5 |
+|---|---:|---:|---:|---:|
+| 4, the last deal counted | 8 | 71 | 69 | 1 |
+| 5 and 6 | 16 | 22 | 24 | 2 |
+| 7 to 10 | 18 | 6 | 6 | 4 |
+| 11 to 40 | 27 | 1 | 1 | 29 |
+| 41 to 100 | 31 | 0 | 0 | 65 |
+
+**In the TurboStack game** (130 lines, `nes-value` playing greedily, 1,500 games a cell on the same draws):
+
+| Level | Push today | Push on the line | Tetrises today | On the line | Tops out today | On the line |
+|---|---:|---:|---:|---:|---:|---:|
+| -20 | 2.62 | 0.85 | 0.01 | 0.74 | 100% | 100% |
+| -10 | 1.46 | 0.41 | 0.14 | 3.7 | 100% | 99% |
+| -5 | 0.68 | 0.21 | 1.3 | 9.8 | 100% | 87% |
+| -2 | 0.184 | 0.083 | 10.9 | 17.0 | 81% | 48% |
+| -1 | 0.068 | 0.043 | 17.9 | 19.8 | 45% | 32% |
+| 0 | 0 | 0 | 22.2 | 22.2 | 16% | 16% |
+| +1 | 0.047 | 0.042 | 24.8 | 24.6 | 3% | 3% |
+| +2 | 0.097 | 0.084 | 26.9 | 26.5 | 1% | 1% |
+| +5 | 0.213 | 0.213 | 30.3 | 30.3 | 0 | 0 |
+| +10 | 0.35 | 0.43 | 32.0 | 32.4 | 0 | 0 |
+| +20 | 0.55 | 0.85 | 32.8 | 33.0 | 0 | 0 |
+
+- **Bad luck pushes 3.2 times as hard as good luck today at 5.** On a line every bad level gets much milder.
+- **Push doesn't grow with strength in a line,** since luck changes which boards come up. A strength in proportion to the level, 13.8 and 27.6 at +10 and +20, gives 0.34 and 0.53. A line in push needs 19.6 and 56.
+- **P5 depends on whose games it's measured on:** 0.205 ± 0.001 for the record network with its search, 0.281 ± 0.001 for the greedy player slipping on 1 landing in 20. The top 1% of deals hold 10% of its mean square, and two halves of 2,000 games agree within 1%.
+- **Here the shortcut holds up to about +10.**
+
+**Can the strength be set without playing?** Not by one constant.
+
+- **(a) Strength = push / R,** R being the spread of worths at level 0 (0.0083 in the hunt, 0.0571 in TurboStack's units). What it really deals, against 0.21, 0.43 and 0.85 wanted at 5, 10 and 20:
+
+| | +5 | +10 | +20 | -5 | -10 | -20 |
+|---|---:|---:|---:|---:|---:|---:|
+| The hunt | 0.54 | 1.32 | 2.88 | 0.065 | 0.095 | 0.107 |
+| TurboStack | 0.136 | 0.224 | 0.356 | 0.33 | 0.73 | 1.44 |
+
+- **(b) Every deal scaled by its own spread** gives exactly the push with no constant. In the hunt, 4,000 games a level: 11.1 ± 0.4, 31.1 ± 0.5 and 69.3 ± 0.5% at +5, +10 and +20 (app's ending 20.3, 51.5 and 89.8%). So with level 0's ending it's 3 points behind the new rule at +5, and 10 and 37 ahead at +10 and +20. It deals much more luck for it, 8.5 and 30 against 1.3 and 2.7, and leans just as hard where the pieces barely matter.
+
+[The hunt](results/luck/push-hunt.csv), [TurboStack](results/luck/push-app.csv), [push by pieces to come](results/luck/push-by-pieces-to-come.csv), [the plan and counting rules](PLAN.md#luck-counted-as-push-what-turbostack-deals-today-and-myths-at-the-same-push-fixed-24-december-1252-utc-before-any-hunt-was-played-the-apps-levels-1-2-and-5-had-been). [`tools/pushluck.sh`](tools/pushluck.sh), [`src/pushten.c`](src/pushten.c), [`src/pushapp.c`](src/pushapp.c).
 
 #### Luck in place of a score handicap in rooms
 

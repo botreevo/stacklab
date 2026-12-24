@@ -182,11 +182,25 @@ static float deathCosts; // set each update by pool.c
 #else
 #define deathCosts 0
 #endif
+// MID=300: only the clocks above it are trained, for the long middle of races longer than the plan, where the network is always told CAP pieces.
+// A board's clock runs from CAP to MID+1 and then starts again on the same board, so nearly all boards are ones a long race passes through. At MID and below another network,
+// FROZEN in the environment, says what boards are worth, and it never changes.
+#ifndef MID
+#define MID 0
+#endif
+#if MID
+_Static_assert(MID<CAP&&EXPECT&&DELTA==2&&CACHES>1&&!RESTART&&!ROLL&&!TEN&&!LASTI&&!LINESLEFT&&!SPREAD&&!HARD&&THREADS==1,"MID needs EXPECT=1, DELTA=2 and CACHES=2, and a plain race");
+static Net frozen;static Table frozenTable;
+static void freeze(void){FILE*f=fopen(getenv("FROZEN"),"rb");assert(f&&fread(&frozen,sizeof frozen,1,f)==1&&fgetc(f)==EOF);fclose(f);cacheAt=1;build(&frozen,&frozenTable);tabulate(&frozen,&frozenTable);cacheAt=0;}
+#endif
 static float forecast(Board b,int n,float *survive){
  if(b.finished || !n){
   if(survive)*survive=!b.finished;
   return b.finished&&n?-deathCosts:0;
  }
+#if MID
+ if(n<=MID){b.horizon=n;Cache c;cacheAt=1;float pred=cached(&b,&frozen,&c);cacheAt=0;if(survive)*survive=probability(&frozen,&c);return 1000*pred;}
+#endif
 #if LASTI
  if(n==1)return lastWorth(&b,survive);
 #endif
@@ -424,7 +438,7 @@ static void averagedTargets(const int *death,const int *reward){
 #if HARD
   buf[i].close=closeCalls;
 #endif
-  if(!death[i]&&(LINESLEFT||left)&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
+  if(!death[i]&&(LINESLEFT||left>MID)&&k<N){y+=TRACE*(buf[k].y-V[k]);p+=TRACE*(buf[k].alive-P[k]);}
   buf[i].y=y;buf[i].alive=p<0?0:p>1?1:p;
   assert(isfinite(y));
  }
@@ -476,7 +490,7 @@ static void collect(void){
   int j=cursor;cursor=(cursor+1)%Streams;
   Board b=live[j];b.horizon=phase[j];
   empty_visits+=maxHeight(&b)==0;
-  phase[j]=b.horizon==1?CAP:b.horizon-1;
+  phase[j]=b.horizon==MID+1?CAP:b.horizon-1;
   buf[i].b=b;
 #if THREADS>1
   Board a=moved[j];
@@ -641,7 +655,7 @@ static void init(unsigned seed){
  Pieces own={seed^0x2f6e2b15u};
  for(int j=0;j<D;j++)for(int a=0;a<Atoms;a++)spread.net.w[j][a]=spread.target.w[j][a]=.02f*(uniform(&own)-.5f);
 #endif
- for(int i=0;i<Streams;i++)phase[i]=RESTART==2||!STAGGER?CAP:CAP-i*CAP/Streams;
+ for(int i=0;i<Streams;i++)phase[i]=RESTART==2||!STAGGER?CAP:CAP-i*(CAP-MID)/Streams;
  Pieces gen={seed};shuffle.state=seed^0xd7b82ae1u;
  for(int i=0;i<Streams;i++)stream[i].state=seed+11111111u*(i+1);
 #if SPATIAL || COLUMNS

@@ -317,7 +317,7 @@ $(BUILD)/total-search: src/total.c src/searcher.c FORCE | $(BUILD)
 .PHONY: goal
 goal: $(BUILD)/goal
 $(BUILD)/goal: src/goal.c src/searcher.c FORCE | $(BUILD)
-	for x in "nes 0" "rival 1" "mine 1"; do set -- $$x; $(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$$2 $$(for f in Open Move Miss Win Judge Aim; do echo -DsearcherX$$f=$$1$$f; done | sed s/searcherX/searcher/) -c src/searcher.c -o $(BUILD)/searcher-$$1.o || exit 1; done
+	for x in "nes 0" "rival 1" "mine 1"; do set -- $$x; $(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$$2 $$(for f in Open Move Miss Win Judge Aim Roots Set; do echo -DsearcherX$$f=$$1$$f; done | sed s/searcherX/searcher/) -c src/searcher.c -o $(BUILD)/searcher-$$1.o || exit 1; done
 	$(CC) $(GOAL) -DTETRIS_ONLY=1 $< $(BUILD)/searcher-*.o -lm -o $@
 # The boards at the end of a look two pieces ahead, and what the search thinks of them. Flags as for a searching race.
 $(BUILD)/leaves: src/leaves.c FORCE | $(BUILD)
@@ -338,3 +338,7 @@ winroom: $(BUILD)/goal
 .PHONY: winfit
 winfit: $(BUILD)/goal
 	$(CC) $(GOAL) -DTETRIS_ONLY=1 src/winfit.c $(BUILD)/searcher-*.o -lm -o $(BUILD)/winfit
+# A few playouts during play, for the player that aims to win.
+.PHONY: winplay
+winplay: $(BUILD)/goal
+	$(CC) $(GOAL) -DTETRIS_ONLY=1 src/winplay.c $(BUILD)/searcher-*.o -lm -o $(BUILD)/winplay

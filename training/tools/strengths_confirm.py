@@ -2,14 +2,14 @@
 Run where s3 (src/strengths.c), early.bin and t/sh/all.spots are.   python3 strengths_confirm.py UNTRAINED.bin OUT.csv NAME=DIR ..."""
 import os,subprocess,sys,numpy as np
 from concurrent.futures import ThreadPoolExecutor as Pool
-G,out=sys.argv[1:3];runs=dict(a.split('=') for a in sys.argv[3:]);O='early.bin';L=(32,40,64,100);GOALS=(1,3,5);N,TOP,PART=2000,int(os.environ.get('TOP',16000)),2000;FIRST=int(os.environ.get('FIRST',5500000))
+G,out=sys.argv[1:3];runs=dict(a.split('=') for a in sys.argv[3:]);O='early.bin';L=(32,40,64,100);GOALS=(1,3,5);N,TOP,PART=2000,int(os.environ.get('TOP',16000)),2000;FIRST=int(os.environ.get('FIRST',5500000));TOPFIRST=int(os.environ.get('TOPFIRST',5600000))
 def play(first,n,goal,w,m):
     r=subprocess.run(['./s3','play',str(first),str(n),str(goal),repr(float(w)),m,O],capture_output=True,text=True,check=True).stdout
     a=np.array([l.split(',') for l in r.split()],int);assert len(a)==n;return a
 def spread(m):return float(subprocess.run(['./s3','spread','t/sh/all.spots',m,O],capture_output=True,text=True,check=True).stdout.split(',')[0])
 P=Pool(4);s0=spread(G);cells=[(r,l,g) for r in runs for l in L for g in GOALS];w={(r,l):l*s0/spread(f'{runs[r]}/{l}.bin') for r in runs for l in L}
 A={c:P.submit(play,FIRST,N,c[2],c[1],f'{runs[c[0]]}/{c[1]}.bin') for c in cells};B={c:P.submit(play,FIRST,N,c[2],w[c[:2]],G) for c in cells}
-tops={(r,i):P.submit(play,5600000+i*PART,PART,5,0,f'{runs[r]}/0.bin' if r else G) for r in ['',*runs] for i in range(TOP//PART)}
+tops={(r,i):P.submit(play,TOPFIRST+i*PART,PART,5,0,f'{runs[r]}/0.bin' if r else G) for r in ['',*runs] for i in range(TOP//PART)}
 f=open(out,'w');print('run,weight,matching_weight,goal,made_trained_percent,made_untrained_percent,difference_points,se,tetrises_trained,tetrises_untrained',file=f)
 D={r:[] for r in runs};se=lambda d:d.std(ddof=1)/len(d)**.5
 for c in cells:

@@ -6,6 +6,8 @@
    TRACK=file adds ten float32 a game: the chance after 10, 20, ... 90 pieces as the network sees it, and the exact one after 97, all before
    the next piece is seen. For src/kind.c.
    EVERY=file adds 102 float32 a game for tools/newgame.py, as TRACK in src/goals.c does, but the last is the exact chance.
+   CLAIMS=file adds three float32 for one board in five: pieces to come, the chance as app-luck/ten-luck.js has it (counted out only from four
+   pieces to come), and what came of it, the exact chance once known. A game that's lost by the table plays on while the network has hope.
    DEALS=file plays given pieces, 97 bytes a game, 0-6 for IOJLSZT, from game FIRST on. The last three still come from the game's number. */
 #define ONLYVAL 1
 #include <time.h>
@@ -38,12 +40,17 @@ int main(int argc,char **argv){
  puts("game,left,made,chance,ten");
  FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"rb"):0;assert(!getenv("DEALS")||(deals&&!fseek(deals,97L*first,SEEK_SET)));
  FILE *whole=getenv("EVERY")?fopen(getenv("EVERY"),"wb"):0;FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
+ FILE *claims=getenv("CLAIMS")?fopen(getenv("CLAIMS"),"wb"):0;int fullDepth=tenDepth;
  for(int g=first;g<first+games;g++){
   float every[RACE_H+2];for(int i=0;i<RACE_H;i++)every[i]=-1;every[RACE_H]=0;
   float trail[10]={0};unsigned char dealt[97];if(deals)assert(fread(dealt,97,1,deals)==1);
-  Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;
+  Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;float said[20][3];int asked=0;tenDepth=fullDepth;
   for(int h=RACE_H;h>0&&!b.finished;h--){
    if(whole)every[RACE_H-h]=value(b,h)/TENPAY;
+   if(claims&&(h+g)%5==0){
+    int d=tenDepth;tenDepth=4;float v=value(b,h)/TENPAY;tenDepth=d;
+    said[asked][0]=h;said[asked][1]=v;said[asked][2]=at<0?-1:chance?exact(&b,h):0;asked++;
+   }
    int p=nextPiece(&r);if(h==1)p=0;
    if(deals&&h>3)p=dealt[RACE_H-h];
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
@@ -58,13 +65,15 @@ int main(int argc,char **argv){
    if(at<0){clock_gettime(CLOCK_MONOTONIC,&t1);spent+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);moves++;}
    b=a[best];every[RACE_H]=RACE_H-h+1;float known;
    if(track&&!b.finished&&h>3){if(h==4)trail[9]=exact(&b,3);else if((h-1)%10==0&&h>10)trail[9-(h-1)/10]=value(b,h-1)/TENPAY;}
-   if(at<0&&h>1&&(tenKnown(&b,h-1,&known)||h<=4)){at=h-1;made=b.tetrises;chance=exact(&b,h-1);if(!chance)break;}
+   if(at<0&&h>1&&(tenKnown(&b,h-1,&known)||h<=4)){at=h-1;made=b.tetrises;chance=exact(&b,h-1);if(!chance){if(!claims)break;tenDepth=4;}}
+   if(claims&&at>=0&&!chance&&tenKnown(&b,h-1,&known)&&!known)break;
   }
   printf("%d,%d,%d,%.7g,%d\n",g,at,made,chance,!b.finished&&b.tetrises==RACE_H/10);
   every[RACE_H+1]=at<0?0:chance;if(whole)assert(fwrite(every,sizeof every,1,whole)==1);
+  if(claims)for(int i=0;i<asked;i++){if(said[i][2]<0)said[i][2]=chance;if(said[i][1]>0)assert(fwrite(said[i],12,1,claims)==1);}
   if(track)assert(fwrite(trail,sizeof trail,1,track)==1);
  }
  fprintf(stderr,"%lld moves, %.2f us each\n",moves,1e6*spent/moves);
- assert(!track||!fclose(track));assert(!whole||!fclose(whole));
+ assert(!track||!fclose(track));assert(!claims||!fclose(claims));assert(!whole||!fclose(whole));
 }
 #endif

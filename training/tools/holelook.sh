@@ -12,4 +12,12 @@ seq 0 99 | xargs -P4 -I{} bash -c 'set -e; look {}'
 python3 $T/holelook.py ask $H
 seq 0 99 | xargs -P4 -I{} bash -c 'set -e; play {} 1 64'
 seq 0 99 | xargs -P4 -I{} bash -c 'set -e; play {} 2 1024'
-echo "holelook done"
+# the second look: other settings, and 1,600 positions with one hole (parts 100-119)
+[ -x $H/look2 ] || gcc $F -DROUND2=1 src/holelook.c -lm -o $H/look2
+[ -f $H/p119.pos ] || python3 $T/holelook.py more $H
+look2(){ [ -f $H/p$1.look2 ] || { $H/look2 $RECORD_NET < $H/p$1.pos > $H/p$1.tmp; mv $H/p$1.tmp $H/p$1.look2; }; }; export -f look2
+seq 0 119 | xargs -P4 -I{} bash -c 'set -e; look2 {}'
+python3 $T/holelook.py ask2 $H
+play2(){ o=$H/p$1.v3; [ -f $o ] || { ADAPT=$CHEAP PRICE=.01 $H/playout 2 1024 30 $RECORD_NET < $H/p$1.l3 > $o.tmp; mv $o.tmp $o; }; }; export -f play2
+seq 0 119 | xargs -P4 -I{} bash -c 'set -e; play2 {}'
+echo "second look done"

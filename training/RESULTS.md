@@ -7664,7 +7664,7 @@ Asked for Andrew, 24 December: the app without NES scoring, with an Endless mode
 | Weak player, record network deals | −1.56 | −0.72 | 1.17 | 2.21 |
 | `nes-value` deals | −1.62 | −0.93 | 1.08 | 1.92 |
 
-**In Endless, luck multiplies a life.** Tetrises a life, with pieces a life in brackets. Middling is the record network without search; weak is that with 1 move in 20 a slip.
+**In Endless, luck multiplies a life.** Tetrises a life, with pieces a life in brackets. Middling is the record network without search; weak is that with 1 move in 20 a slip. Both are simulated, and no guide to people.
 
 | Level | Strong | Middling | Weak |
 |---:|---:|---:|---:|
@@ -7679,30 +7679,30 @@ Asked for Andrew, 24 December: the app without NES scoring, with an Endless mode
 | +3 | not run | | 82 (1,400) |
 | +4 | not run | | 137 (2,100) |
 
-- **At +1 a strong player is all but immortal,** and at even odds a life is already 23,000 pieces: over six hours at a piece a second. Unkind luck makes Endless a game for strong players; kind luck only suits weak ones.
+- **At +1 a strong player is all but immortal,** and at even odds a life is already 23,000 pieces: over six hours at a piece a second.
 - **The dials live much longer but give up Tetrises.** At a 60% Tetris rate and without search, the 51,898-weight dial makes [15,400 Tetrises a life](#the-dials-trained-longer) and the 115,670-weight one 60,000, against 690 here at 68%. At 1,000 pieces, both with better search, the small dial is about 1 Tetris behind the previous record network and about 1.4 behind the record.
 
 ### Luck from −20 to +10, with a piece every 3 s
 
-Asked for Andrew the same day: one AI, made weaker by unkind luck, and Endless starting at +10, +5 or 0. Past ±4 the pulls go on in the same steps: 1.5 a level up (+5 is 6.9, +10 is 14.4), 1.6 a level down (−5 is −7.1, −10 is −15.1). The players without search slip in 1 move in 20, 10 or 5; people weren't tested. 60,000 pieces a level for the AI below 0, 200,000 for each player at 0 and 300,000 above.
+Asked for Andrew the same day: one AI, made weaker by unkind luck, and Endless starting at +10, +5 or 0. Past ±4 the pulls go on in the same steps: 1.5 a level up (+5 is 6.9, +10 is 14.4), 1.6 a level down (−5 is −7.1, −10 is −15.1). The players without search slip in 1 move in 20, 10 or 5. **They're simulated, and no guide to people:** a slip is one kind of mistake, by a player that otherwise judges like our strongest, and Andrew has seen real games where +20 still lost to −1. So nothing here says which level suits a person, or evens a person with the AI. 60,000 pieces a level for the AI below 0, 200,000 for each player at 0 and 300,000 above.
 
-**Unkind luck alone brings the strongest player down past a beginner,** partly by making it die.
+**Unkind luck alone brings the strongest player down from 1.45 Tetrises a minute to almost none,** partly by making it die.
 
-| AI's level | Tetrises a minute | Tetrises a life | Minutes a life | Plays about like, at even odds |
-|---:|---:|---:|---:|---|
-| 0 | 1.45 | 1,670 | 1,150 | |
-| −1 | 1.26 | 150 | 120 | |
-| −2 | 0.97 | 24 | 25 | |
-| −3 | 0.65 | 5.7 | 9 | slips 1 in 20: 0.63, 8.0 a life, 13 minutes |
-| −4 | 0.40 | 2.2 | 5 | |
-| −5 | 0.28 | 1.1 | 4 | slips 1 in 10: 0.31, 1.7, 5 minutes |
-| −6 | 0.22 | 0.7 | 3.4 | |
-| −8 | 0.11 | 0.3 | 2.8 | slips 1 in 5: 0.10, 0.3, 2.5 minutes |
-| −10 | 0.06 | 0.2 | 2.5 | |
+| AI's level | Tetrises a minute | Tetrises a life | Minutes a life |
+|---:|---:|---:|---:|
+| 0 | 1.45 | 1,670 | 1,150 |
+| −1 | 1.26 | 150 | 120 |
+| −2 | 0.97 | 24 | 25 |
+| −3 | 0.65 | 5.7 | 9 |
+| −4 | 0.40 | 2.2 | 5 |
+| −5 | 0.28 | 1.1 | 4 |
+| −6 | 0.22 | 0.7 | 3.4 |
+| −8 | 0.11 | 0.3 | 2.8 |
+| −10 | 0.06 | 0.2 | 2.5 |
 
 At −5 the AI still gets 10% I pieces. At −10 it's 9%, with 23% repeats and runs of 5, and at −20 it never makes a Tetris.
 
-**Kind luck past +4 still helps whoever dies, and suits only weak players.** Tetrises a life (minutes a life):
+**Kind luck past +4 still lengthens a simulated player's life, if it dies at all.** Tetrises a life (minutes a life), all simulated:
 
 | Slips | 0 | +1 | +3 | +5 | +10 |
 |---|---:|---:|---:|---:|---:|
@@ -7711,7 +7711,7 @@ At −5 the AI still gets 10% I pieces. At −10 it's 9%, with 23% repeats and r
 | 1 in 20 | 8 (13) | 18 (23) | 75 (64) | 185 (130) | 570 (360) |
 | None | 690 (510) | | | no death in 300,000 pieces | no death in 300,000 |
 
-**The deal doesn't look rigged at +10:** 19% to 23% I pieces, a longest wait for one of 14 to 17 in 200 pieces (26 at even odds), and repeats and runs about as usual.
+**What's dealt to them at +10:** 19% to 23% I pieces, a longest wait for one of 14 to 17 in 200 pieces (26 at even odds), and repeats and runs about as usual.
 
 **A move takes 6 ms in wasm with SIMD and 18 ms without,** with the app's search (about 490 boards), or 0.3 and 0.8 ms without search. Dealing by luck adds 1 to 3 ms. That's this C program without its caches, built with `zig cc -target wasm32-wasi -O3 -UNDEBUG` (zig sets `NDEBUG`, and our asserts read the files) and run in Node 22 on one 2.3 GHz server core. Nothing was timed on a phone or with the app's own compiler.
 

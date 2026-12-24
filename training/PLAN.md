@@ -2937,7 +2937,7 @@ Turbo10's [regrown dial](models/tetris-s24-36-24-96-high-dial-3.bin) plays with 
 | Regrown dial, 0.65 ms | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris |
 |---|---:|---:|---:|---:|---:|---:|
 | New pruner | 690.5 ± 2.0 | **689.4 ± 0.5** | 73.69 ± 0.21 | 70.2% | 86 | 0 |
-| Old pruner | 686.1 ± 2.4 | 686.5 ± 0.7 | 73.25 ± 0.25 | 70.2% | 82 | 0 |
+| Old pruner | 686.1 ± 2.4 | 686.5 ± 0.7 | 73.25 ± 0.25 | 70.1% | 82 | 0 |
 | Lead, paired | +4.4 ± 3.0 | **+2.9 ± 0.9** | +0.45 ± 0.32 | | | |
 
   By block: +6.2 ± 2.0, +3.2 ± 1.4, +2.6 ± 2.0 and −0.2 ± 1.7. It doesn't make the player end fewer races early. In the 867 races both finish it leads by 2.3 ± 0.6 with luck out, 0.8 ± 0.6 as played.

@@ -573,6 +573,25 @@ On the same races Tetris-only 1 makes 24.28 (71.4% of the 34 possible) and the r
 
 Networks: `models/playouts/rows-SEED-105600-playouts.bin`. [Every race with its luck](results/tetris-full/rows-playouts-races.csv.gz), at both prices, with the starts and the two stored players.
 
+##### Can the four teach each other?
+
+**There's too little to teach. With search, the average of the four networks makes 0.059 ± 0.019 more Tetrises a race than the four do alone, and the [plan](PLAN.md#can-the-four-rows-only-networks-teach-each-other-step-1-their-average-with-search-fixed-24-december-0010-utc-before-any-race) asked for 0.10.** It's level with the best of them, +0.007 ± 0.025. So no network is taught from it.
+
+| Player | Tetrises, luck out | Plain | Average less this one | Topped out | NES score |
+|---|---:|---:|---:|---:|---:|
+| **Average of the four** | **24.17 ± 0.02** (71.1%) | 24.23 | | 13.9% | 74.9% |
+| 2469936583 | 24.16 ± 0.02 | 24.15 | +0.01 ± 0.03 | 14.9% | 74.7% |
+| 2501002904 | 24.09 ± 0.02 | 24.11 | +0.09 ± 0.03 | 14.1% | 74.6% |
+| 1275129357 | 24.06 ± 0.02 | 23.98 | +0.11 ± 0.02 | 12.9% | 74.2% |
+| 642556484 | 24.14 ± 0.02 | 24.07 | +0.03 ± 0.03 | 12.7% | 74.4% |
+| Best player | 24.38 ± 0.02 | 24.34 | −0.21 ± 0.03 | 17.2% | 75.1% |
+
+- **How:** the four at 105,600 updates, their values averaged, at the same price as alone (.000058). It looks at 0.97 times as many boards a move and takes 2.3 times as long, so in equal time it would do less well. 2,048 races, blocks 0–7, ± is race luck. It's one set of four.
+- **The plain lead is larger, +0.15 ± 0.05,** partly because the average drew better luck: 73 points a race against −41 for the four.
+- **A perfect copy would still be 0.21 behind the best player,** and would cost the four networks' 29 core-hours before any teaching.
+- **It agrees with what was known:** [networks of our own strength](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength) taught nothing beyond longer training, and [averaging strong networks](RESULTS.md#the-same-teachers-with-search) hardly beat the best one.
+- [Every race with its luck](results/tetris-full/rows-average-races.csv.gz).
+
 ### The starting scale and the staggered clocks: the rule, written before the runs
 
 **Result, 23 December: only the starting scale goes.** Each part can go alone, but without both the result is unresolved: −0.20 ± 0.21 Tetrises a race over eight seeds. One seed built its well in the middle of the board and lost 1.63. So by the rule the output's weights now start like every other layer's, and the staggered clocks stay.

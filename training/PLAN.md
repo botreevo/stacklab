@@ -448,6 +448,8 @@ The four rows-only networks trained at .0005 throughout, and [the last stretches
 
 ## Can the four rows-only networks teach each other? Step 1, their average with search (fixed 24 December, 00:10 UTC, before any race)
 
+**Done, 00:20 UTC: it stops here.** The average leads the mean of the four by 0.059 ± 0.019, under 0.10 ([results](RECIPE.md#can-the-four-teach-each-other)).
+
 If the four play clearly better together than alone, their average could teach one network of the same size, with no outside teacher. Step 1 asks only whether there's anything to teach. Requested by the coordinator.
 
 - **What's known:** [teaching from networks of our own strength is closed](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength), at 0.016 ± 0.013 over training for longer. Those teachers had themselves been taught by the 5x networks. With search, [four such networks averaged](RESULTS.md#the-same-teachers-with-search) beat the mean of the four by 0.13 ± 0.02, though two were trained for another goal, and the Tetris-only pair averaged beat its better member by 0.02 ± 0.03. New here: four seeds of one simple recipe, all from random weights, all with a right well.

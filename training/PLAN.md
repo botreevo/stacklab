@@ -1487,6 +1487,7 @@ Hours are from the training logs, four cores held after the start. The check has
   - **Changed at 14:44 UTC, before either network existed here:** the exact check is at 4,000, against `steady40-61-at4000`. Past that the four-thread part carries on from the last save, which goes by the clock (3,900 for Turbo14's), so the sums can round differently. At 7,000 the log is compared instead.
 - **Search, the same for all:** `3@-16+2x3@-12`, Turbo9's pruner at 90%, everything searched above log risk -10. `SWIFT=2`.
 - **Does the one pruner serve them all?** Offline on each finished network, by `endlessprune.sh judge`, as Turbo5 judged `steady40-61-long`: the gain kept at 90% under -14, from -14 to -10, and from -14 to -10 towards danger. If any is below `steady40-61-long`'s (98.1 ± 0.7, 99.0 ± 0.9 and 99.4 ± 0.2%) by more than two joint errors, that network gets a pruner of its own, made the same way, and whichever keeps more under -14 is used.
+  - **Changed at 17:50 UTC, before any life:** the tenth's log risk never falls below -13 (400,000 pieces without search), as it hasn't yet learned how safe its safest boards are. The others' goes to between -15 and -17. Replays start above -13 and end below -14, so its never ended, which cost 70 minutes. For the tenth alone, spells start above -11 and are replayed to -9, -7, -4 and death (`LEVELS`). Any lines give the same answer on average, and one seed of the 19,500 is done both ways to check. The tenth has no boards under -14, so its pruner is judged on the other two places.
 - **Price:** each at the one that gives 40.0 ± 0.3% Tetrises on play seed 61, 2 million pieces. `steady40-61-long` keeps its 1.81.
 - **Equal time:** one core, the rest idle, in turn, five blocks of 100,000 pieces. If one is outside 95 to 110 µs, the line for two ahead moves until it fits, before any life.
 - **Lives:** `searchlives.py`, replays 10, 20, 10, 10, seeds 121 to 128 for the four finished ones, which nothing has used, and 121 to 124 for the check. Eight, because one seed's error is about 21%. That makes a ratio's error about 10%, and 1.3 times would be 2.5 errors: seen about 7 times in 10. Four would see it 4 times in 10.
@@ -3564,7 +3565,11 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 3. **Judged by** deaths seen over deaths expected, with both errors. **It holds** if that's within two joint errors of 1. If it holds, the four lives' interval is given again with this check's error added. If it fails, the 43 million is said to be unconfirmed, and the reason is looked for before estimating again. It isn't multiplied by the ratio, as a ratio found where lives are hundreds of times shorter needn't carry over (changed at the coordinator's asking, 14:23 UTC, before any estimate or real life was in).
 4. **What it can't show:** whether it still holds for a life several hundred times as long. Only the method and the build are checked.
 
+**Done (17:29 UTC): it holds.** 48 deaths in 46 million pieces, 50.5 expected, 1.05 ± 0.16 of the estimated life. The four lives' range with this error added is 29.2–63.0M. [Results](RESULTS.md#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected).
+
 ### 2. Life at 30, 50 and 60% Tetrises, at about 100 µs a move
+
+**Times are relative, fixed at 17:36 UTC before any threshold or price was set.** With nothing else running, this machine now takes 140 µs a move for the 40% player that took 101.9 on Turbo5's, though a plain loop runs as fast as ever. So each player is timed in turns with that one, on one core, and its time is given as their ratio times 101.9 µs. "95 to 110 µs" is a ratio of 0.93 to 1.08.
 
 One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
 
@@ -3872,6 +3877,8 @@ Two ahead above -15.5 or lower takes over 1,000 µs, as it's then most boards. T
 - **Three ahead** is played only if one of the first three reaches 1.15, or if a replay of it turns out cheap.
 - **Times a move** are taken on one core with the rest idle, five blocks of 100,000 pieces, turn about, for all of them.
 - **Expected:** 1.2 to 1.5 times for the best, in 3 to 4 hours, so by about 18:15 UTC.
+- **17:45 UTC, the four are done and none reaches 1.15.** Scores: two ahead above -14 1.01, above -15 1.11, six landings 1.08 (climbs 0.99 times later stages 1.09).
+- **Three ahead is played after all, fixed before any of its results count.** On a 200,000-piece trial its climbs took 16 s where today's take 4, and a whole seed about twice today's, so its replay is cheap. `3@-16+3x3@-12`, ×1.81, climbs on 57 to 66. It chooses differently above -10 too, so it's scored like six landings, with full lives on 57 and 58. The same 1.15 mark, and the same fresh seeds if it passes. If its climbs alone gain less than 1.0 times, the lives are skipped and it stops there. By about 20:00 UTC.
 
 ## Do many networks together know what one doesn't? (fixed 24 December, before any combination was scored)
 

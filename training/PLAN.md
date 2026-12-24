@@ -4434,7 +4434,7 @@ By Turbo5, asked by the coordinator. The [43 million player](RESULTS.md#43-milli
 - **Expected:** both worse at both budgets: the middle one at 0.3 to 0.6 of the benchmark, 37,000 at about 0.3, the small one at 0.05 to 0.15.
 - **Cost:** about 4 core-hours of training and 8 of judging, so about 12, by about 02:00 UTC.
 
-## The simplest from-scratch player for 1,000 pieces (fixed 24 December, 22:25 UTC, before any of its prices, training or races but a throwaway seed to try the programs)
+## The simplest from-scratch player for 1,000 pieces (fixed 24 December, 22:23 UTC, before any of its prices, training or races but a throwaway seed to try the programs)
 
 By Turbo10, asked by the coordinator. [One command](RECIPE.md) makes a 340-piece player from random weights that is 0.19 Tetrises behind the record there. What's the least to change for races of 1,000? The [record](RESULTS.md#1000-pieces-confirmed), 72.23, comes at the end of a long chain of older networks.
 

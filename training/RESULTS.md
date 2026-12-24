@@ -2548,7 +2548,13 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### More boards searched for the one-stage 40% player
 
-**Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Replay estimates; direct play is running.
+**Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Those are replay estimates.
+
+**Direct play at the 3.4% setting: 2 deaths in a billion pieces, 20.1M Tetrises a life (5.6–166M) at a 40.1% Tetris rate.** It takes 66.4 µs a move on an idle machine. The rate is also the share of the most Tetrises possible; the NES score is 49.9% of its maximum. [Data](results/tetris-steady40-search-direct.csv), [each stream](results/tetris-steady40-search-streams.csv).
+
+- **It fits the estimate, and doesn't show the estimate was low.** 12.23M predicts 3.3 deaths, and two or fewer happen 36% of the time. With two deaths the range is wide, so 12M is the better guess at the true life.
+- **Direct play alone doesn't show it lives longer than the best before.** That was the larger dial with best 6 above -13: 6.65M (2.28–32.3M) at 39.9%, [3 deaths in 500M pieces](#more-search-for-the-115670-weight-dial). This is 3.0 times that, but with two deaths against three the range is 0.35 to 36. The case for longer rests on the replays, about 12M against 5M. (Corrected 24 December: this line first compared it with an older 3.42M and called it longer.)
+- **The length was a billion, fixed two minutes into the run** as the plan below says, and all 200 streams finished. On the busy machine a move took 78 µs.
 
 | Best 3, one ahead, above | Moves searched | Seed 47 | Seed 48 | Both seeds | Times the usual | µs a move | Tetris rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -4212,6 +4218,18 @@ Both seeds stopped there, as [planned](PLAN.md#the-longer-trained-dials-at-1000-
 
 That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 makes about 153,000 (138,000–170,000), estimated by [replaying dangerous boards](tools/raredeaths.py). ([Lives at 60%](results/dial/high-dial-lives-60.csv), [at 50%](results/dial/longer-dial-1-life-50.csv); each dial's rate tables and checks are [beside it](results/dial).)
 
+## Keeping more replies gives the larger dial 6 Tetrises, in the time it used to take
+
+**With replies kept up to 97% in place of 80%, the larger dial makes 6.3 ± 1.2 more Tetrises over 10,000 pieces with luck out.** Faster code pays for it: 1.02 ms a move, against 1.01 ms for the [confirmed player](#the-larger-dial-with-search-confirmed-at-10000-pieces) when it was confirmed. At today's speed that player takes 0.63 ms, so this is a better player for the old time, not for equal time. Development races only, 512 each on blocks 24–25, by a [rule fixed beforehand](PLAN.md#spending-the-faster-code-on-wider-search-for-the-larger-dial-fixed-24-december-0400-utc-before-any-of-its-races).
+
+| larger dial with search, best 3 two ahead | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris | ms a move |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Kept to 80% | 683.2 ± 2.8 | 682.2 ± 1.0 | 73.06 ± 0.30 | 69.5% | 34 of 512 | 1 | 0.63 |
+| Kept to 97% | **690.0 ± 2.3** | **688.4 ± 0.7** | **73.72 ± 0.24** | 69.8% | 30 of 512 | 0 | 1.02 |
+| Lead, paired | +6.8 ± 3.5 | **+6.3 ± 1.2** | +0.66 ± 0.37 | | | | |
+
+It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
+
 ## The larger dial with search, confirmed at 10,000 pieces
 
 **The larger dial is the best player over 10,000 pieces, at equal time a move.** It makes 684.0 ± 2.0 Tetrises a race, 27.8 ± 0.9 more than the [previous best](#the-dial-with-search-confirmed-at-10000-pieces) with luck taken out, and scores 73.13 ± 0.22% of the maximum. The players, judge and rule were [fixed beforehand](PLAN.md#the-larger-dial-at-10000-pieces-fixed-23-december-1635-utc-before-any-race), then each was played once: 1,024 races from empty, blocks 132–135, the same pieces for both.
@@ -4228,6 +4246,7 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 | | **+27.8 ± 0.9** | +29.8 ± 3.3 | +2.66 ± 0.36 |
 
 - **The lead is clear with and without the luck taken out,** and positive in all four blocks, +25.4 to +28.9 less luck. The larger dial made more Tetrises in 920 of the 1,024 races.
+- *(Corrected 24 December: 12.3% counts 54 races whose stack finished on the very last piece, which costs nothing. 72 of the 1,024 races, 7.0%, ended early. For the previous best it's 89 of its 90.)*
 - **It leads although it tops out more,** by 3.5 ± 1.3 points. Half its top-outs come in the last 62 pieces, where dying costs almost nothing. The previous best's come earlier, half of them before piece 8,700, so it loses 242 pieces a race to topping out against 156.
 - **Most of the lead is in how it plays.** In the 822 races both finish, it makes 24.8 ± 0.6 more.
 - **Two things changed at once,** the network and the search. This run doesn't separate them. In development, the two-ahead search with its own pruner gained the previous best's network 15.1 ± 1.6 less luck at about equal time. The larger dial then led that network by 10.2 ± 2.3, though the smaller one was pruned less and took 1.35 ms a move ([development races](results/dial/larger-high-plan.md)).
@@ -6776,7 +6795,7 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 **Little at the top, a lot below 0.1 ms.** With 16-bit numbers (`SWIFT=2`) the record player makes a move in 0.80 ms, where the program that set the record took 1.47. Spending the saved time on more search gains about 0.05 Tetrises a race, no clear gain by [the rules fixed first](PLAN.md#what-does-a-faster-player-buy-at-340-pieces-fixed-24-december-0100-utc-before-any-scored-race-of-it). More time stops helping at about 2.4 ms.
 
-**Corrected 24 December, 05:45 UTC.** The first version timed each setting on one to four races, which were easy ones, so its longer times were too short: 0.65 ms for the usual setting, 1.6 for where more time stops helping, 17.9 for the longest search, and crossings at 26 and 40 µs. No score has changed.
+**Corrected 24 December, 05:40 UTC.** The first version timed each setting on one to four races, which were easy ones, so its longer times were too short: 0.65 ms for the usual setting, 1.6 for where more time stops helping, 17.9 for the longest search, and crossings at 26 and 40 µs. No score has changed.
 
 ![Tetrises against time a move](results/speed-curve/chart.png)
 

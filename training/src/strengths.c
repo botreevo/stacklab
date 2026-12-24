@@ -6,6 +6,7 @@
                                                             thirtieth on a cosine over TOTAL. Then writes DIR/WEIGHT.bin, a plain goals network for each weight
      strengths play FIRST GAMES GOAL WEIGHT MODEL OPINION   a line a game: game,goal,made,won,final,topped, by dropplay.c's rules
      strengths spread SPOTS MODEL OPINION                   how far apart a board's landings are, by the network and by the opinion at weight 1. SPOTS=file in play writes the boards
+     TRAIL=file in play writes the board after every landing
    An update is goals.c's, for one weight: FULL of the time (1/3) for 0, else any other evenly. Each weight has its own games and its own biases, of the hidden
    units and of the outputs, which is how the network knows its handicap. Everything else is shared.
    CORRECT=1 in the environment for begin: START stays as it is and is what plays at weight 0. Every other weight plays with START's weights + the opinion's share of the
@@ -54,7 +55,7 @@ static void swapIn(int k){memcpy(live,w.own[k].live,sizeof live);memcpy(stream,w
 static void swapOut(int k){memcpy(w.own[k].live,live,sizeof live);memcpy(w.own[k].stream,stream,sizeof stream);memcpy(w.own[k].left,left,sizeof left);memcpy(w.own[k].goal,goal,sizeof goal);w.own[k].cursor=cursor;}
 static void store(const char *f){char t[600];snprintf(t,sizeof t,"%s.new",f);FILE *h=fopen(t,"wb");assert(h&&fwrite(&w,sizeof w,1,h)==1);assert(!fclose(h)&&!rename(t,f));}
 static double now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+1e-9*t.tv_nsec;}
-typedef struct {Board b;int left,aim;} Spot;static FILE *spots;
+typedef struct {Board b;int left,aim;} Spot;static FILE *spots,*trail;
 static void spread(const char *f){ // over all pieces: how far landings are from their board's mean, in log odds of what is aimed at. Not those that end the game or make a Tetris
  FILE *x=fopen(f,"rb");assert(x);Spot t;double own=0,other=0;long n=0;
  while(fread(&t,sizeof t,1,x)==1)for(int q=0;q<7;q++){
@@ -75,7 +76,7 @@ static void plays(int first,int games,int want){
    if(over)k=won||!most?1:most;
    if(spots&&h>1&&h%10==g%10){Spot t={b,h,k};assert(fwrite(&t,sizeof t,1,spots)==1);}
    float top=-INFINITY;for(int j=0;j<m;j++){float p[K],z[K];landed(&b,a+j,h,p,z);if(z[k-1]>top)top=z[k-1],best=j;}
-   b=a[best];if(b.finished)break;
+   b=a[best];if(trail){fprintf(trail,"%d,%d,%d,%d,%d,",g,h,q,k,b.tetrises);for(int y=0;y<20;y++)fprintf(trail,"%03x",b.rows[y]);fputc(10,trail);}if(b.finished)break;
   }
   if(!over){won=b.tetrises>=want;made=won?want:b.tetrises;}
   printf("%d,%d,%d,%d,%d,%d\n",g,want,made,won,b.tetrises,b.finished);
@@ -83,7 +84,7 @@ static void plays(int first,int games,int want){
 }
 int main(int argc,char **argv){
  assert(argc>1);initTables();initBasis();tableSetup();
- if(!strcmp(argv[1],"play")){assert(argc==8);if(getenv("SPOTS"))assert(spots=fopen(getenv("SPOTS"),"wb"));model(argv[6]);build(&s.target,&slow);opinion(argv[7]);handicap=atof(argv[5]);assert(atoi(argv[4])>0&&atoi(argv[4])<=K);plays(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));return 0;}
+ if(!strcmp(argv[1],"play")){assert(argc==8);if(getenv("TRAIL")){assert(trail=fopen(getenv("TRAIL"),"w"));fputs("game,pieces_left_before,piece,aim,tetrises_after,rows_after\n",trail);}if(getenv("SPOTS"))assert(spots=fopen(getenv("SPOTS"),"wb"));model(argv[6]);build(&s.target,&slow);opinion(argv[7]);handicap=atof(argv[5]);assert(atoi(argv[4])>0&&atoi(argv[4])<=K);plays(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));return 0;}
  if(!strcmp(argv[1],"spread")){assert(argc==5);model(argv[3]);build(&s.target,&slow);opinion(argv[4]);spread(argv[2]);return 0;}
  if(!strcmp(argv[1],"begin")){
   assert(argc==5);static Net n;static Head h;whole(argv[2],&n,&h);uint32_t seed=strtoul(argv[4],0,10);memcpy(w.base.net,&n,sizeof n);memcpy(w.base.head,&h,sizeof h);

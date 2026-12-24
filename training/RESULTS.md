@@ -2548,7 +2548,13 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### More boards searched for the one-stage 40% player
 
-**Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Replay estimates; direct play is running.
+**Searching half a percent of moves instead of almost none makes about 1.5 times the Tetrises a life for 16% more time a move, and 3.4% of moves about 1.9 times for 71% more.** That takes the player from 6.4M to about 12M Tetrises a life at a 40% rate. Searching more than that, 8.4%, adds nothing we can see. Those are replay estimates.
+
+**Direct play at the 3.4% setting: 2 deaths in a billion pieces, 20.1M Tetrises a life (5.6–166M) at a 40.1% Tetris rate.** It takes 66.4 µs a move on an idle machine. The rate is also the share of the most Tetrises possible; the NES score is 49.9% of its maximum. [Data](results/tetris-steady40-search-direct.csv), [each stream](results/tetris-steady40-search-streams.csv).
+
+- **It fits the estimate, and doesn't show the estimate was low.** 12.23M predicts 3.3 deaths, and two or fewer happen 36% of the time. With two deaths the range is wide, so 12M is the better guess at the true life.
+- **Against the best life played directly before near this rate,** 3.42M at 41.0% from [6 deaths in 500M](#115670-weights-at-a-price-of-1500000), it is 5.9 times. The range on that is 1.05 to 59, so it is longer, but by how much isn't settled.
+- **The length was a billion, fixed two minutes into the run** as the plan below says, and all 200 streams finished. On the busy machine a move took 78 µs.
 
 | Best 3, one ahead, above | Moves searched | Seed 47 | Seed 48 | Both seeds | Times the usual | µs a move | Tetris rate |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -6776,7 +6782,7 @@ So a better way of spending the same time can win at most about 0.1 while it loo
 
 **Little at the top, a lot below 0.1 ms.** With 16-bit numbers (`SWIFT=2`) the record player makes a move in 0.80 ms, where the program that set the record took 1.47. Spending the saved time on more search gains about 0.05 Tetrises a race, no clear gain by [the rules fixed first](PLAN.md#what-does-a-faster-player-buy-at-340-pieces-fixed-24-december-0100-utc-before-any-scored-race-of-it). More time stops helping at about 2.4 ms.
 
-**Corrected 24 December, 05:45 UTC.** The first version timed each setting on one to four races, which were easy ones, so its longer times were too short: 0.65 ms for the usual setting, 1.6 for where more time stops helping, 17.9 for the longest search, and crossings at 26 and 40 µs. No score has changed.
+**Corrected 24 December, 05:40 UTC.** The first version timed each setting on one to four races, which were easy ones, so its longer times were too short: 0.65 ms for the usual setting, 1.6 for where more time stops helping, 17.9 for the longest search, and crossings at 26 and 40 µs. No score has changed.
 
 ![Tetrises against time a move](results/speed-curve/chart.png)
 

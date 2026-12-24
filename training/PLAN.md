@@ -2486,7 +2486,7 @@ Times are taken again at the end, on an idle core, all settings in turn. No rese
 
 **Added 03:41 UTC, after every row above but the 18 ms one was read:** .00006 beat .00028 by 0.031 ± 0.007, so by rule 1 there's no clear gain. But the looser pruning, .95 at the usual .00028, also takes about the old time (1.18 ms) and is 0.066 ± 0.017 ahead on blocks 0–15. It's the best of several, so that's no evidence yet. **It plays fresh blocks 16–31.** It counts as a clear gain if those blocks alone give at least 0.05, luck out, and more than three standard errors; both halves together are reported as well, not judged.
 
-**Done, read 24 December, 05:18 UTC:** no clear gain at the old time (.00006: +0.031 ± 0.007; looser pruning on fresh blocks: +0.038 ± 0.017). More time stops helping at 2.4 ms (first given as 1.6; the times were corrected at 05:45). The longest search, 77 times the time, gains 0.136 ± 0.033 against 0.230 ± 0.055 for playing out. Small and large cross at 30 µs, 49 on the ordinary build. [Results](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move).
+**Done, read 24 December, 05:18 UTC:** no clear gain at the old time (.00006: +0.031 ± 0.007; looser pruning on fresh blocks: +0.038 ± 0.017). More time stops helping at 2.4 ms (first given as 1.6; the times were corrected at 05:40). The longest search, 77 times the time, gains 0.136 ± 0.033 against 0.230 ± 0.055 for playing out. Small and large cross at 30 µs, 49 on the ordinary build. [Results](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move).
 
 ## A forecaster for the app that never goes below zero (first plan 24 December, 01:37 UTC; changed 01:41 UTC, before any test boards)
 
@@ -2615,7 +2615,7 @@ Boards with two or more holes were 8.8% of the held-out positions and held [42 �
 
 **The second look, read 05:22 UTC, by its rule:** race A keeps 90% on boards with one or more holes at the usual .00028, worth 0.045 ± 0.010 Tetrises a race there before paying. Race B keeps 98% there at .00003, worth 0.070 ± 0.014. These are the best of many, so they flatter themselves.
 
-**The races, fixed 05:45 UTC, before any of them.** On blocks 300 on, which nothing has used, not 0–15 (the coordinator's suggestion, and those have been looked at most). All with `SWIFT=2` and `MORE_ON_HOLES=1`, played by [`tools/holes_race.sh`](tools/holes_race.sh).
+**The races, fixed 05:40 UTC, before any of them.** On blocks 300 on, which nothing has used, not 0–15 (the coordinator's suggestion, and those have been looked at most). All with `SWIFT=2` and `MORE_ON_HOLES=1`, played by [`tools/holes_race.sh`](tools/holes_race.sh).
 
 | Player | Boards with a hole | Other boards | Blocks | Races |
 |---|---|---|---|---:|
@@ -2712,3 +2712,25 @@ At 13,342 weights, teaching the network the record network's two-ahead search on
 - **At the end, one chart:** Tetrises against weights, taught and untaught, at 40 µs and at 1 ms. 13,342 is in it: `more-2` and its start at 1 ms are raced for it on the same blocks, at .00015 (1.03 ms) and the price of equal evaluations. Its lesson had five times the positions, which gained 0.013 ± 0.012.
 - **I expect** gains of 0.1 to 0.2 at 32,809 at 40 µs and less at 1 ms, still 0.1 to 0.2 behind the record network there. At the small sizes more, 0.2 to 0.4, unless they're too small to hold it.
 - **Tools:** [`size_step.sh`](tools/size_step.sh), [`size_step.py`](tools/size_step.py). About two hours a size on four cores.
+
+## What does more time buy at 1,000 pieces? (fixed 24 December, 05:50 UTC, before any scored race of it)
+
+At 340 pieces [more time gains the record player little](RESULTS.md#what-a-faster-player-buys-tetrises-against-time-a-move). At 10,000, six times the search time still bought the larger dial [11.3 ± 3.7 Tetrises](#another-player-for-the-end-of-10000-pieces-fixed-24-december-0147-utc-before-any-of-its-races-a-trial-on-free-cores). Asked by the coordinator: where is 1,000? The [record player](RESULTS.md#1000-pieces-confirmed) there keeps .8 of the pruner's odds at .0004, with `LATER_WORTH=44`. It took 1.23 ms a move in the program that set the record and takes 0.65 with 16-bit numbers.
+
+**Checked first:** the old program and `SWIFT=1` play 16 stored races exactly again, luck included. With the same settings on both kinds of board, `MORE_ON_HOLES` plays the ordinary races exactly. Times are over 64 races of blocks 60–63, four programs at once, scores not looked at.
+
+**1. How to spend the time.** Blocks 0–3, 1,024 races a setting, `SWIFT=2`, against the usual setting there:
+
+| Way | About the old time (times the usual) | More |
+|---|---|---|
+| Lower price | .8 kept, .0001 (1.69) | .00001 (3.57) |
+| Looser pruning | .9 kept, .00025 (1.69); .95, .0004 (1.81) | .95, .0001 (3.25); .98, .0002 (3.42) |
+| More on boards with a hole or more, usual elsewhere | .98 kept, .0001 (1.84) | .98, .00001 (time to be read) |
+
+The best of each column, luck out, goes on. These races choose and prove nothing.
+
+**2. What the old time buys.** The best of the first column plays 8,192 races on blocks 8–39, against the record player as it was (32-bit: stored on 8–23, `SWIFT=1` on 24–39). **It's a clear lead** if it's ahead by at least 0.10 Tetrises and more than three standard errors, luck out by taught seed 1. Then I send the coordinator a plan for reserved blocks. If not, there's no record to try for.
+
+**3. The curve.** Blocks 8–15, 2,048 races each: the usual setting, the best at the old time, the best of the second column, and that way of spending at about eight times the usual time, its price set by timing alone. More time stops helping at the shortest time that nothing slower beats by 0.10.
+
+Beside every score: Tetris rate, topping out, and dying with over 340 pieces left. Times are the average over all scored races. No reserved block is used. **My guess:** +0.1 to +0.2 at the old time, and little more after that, because most deaths early on [can't be seen coming](RESULTS.md#fewer-early-deaths-at-1000-pieces).

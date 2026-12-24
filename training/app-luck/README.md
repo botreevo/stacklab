@@ -91,7 +91,7 @@ A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, 
 | `ten-luck.js` | the dealer, one plain script. `odds({ board, left, tetrises }, level)` gives seven odds, I O J L S Z T |
 | `ten-value.weights` | its network, the [perfect-ten player](../RESULTS.md#playing-for-a-perfect-ten). The same shape, format and 15 inputs as `nes-value.weights`, 208 KB, with n the pieces to come after the board, not kept above 0. Its output is ln(chance) + 10 |
 | `ten-value-16.weights` | the same network in 104 KB. The number after `WTCK` is 2 instead of 1, and each of the 12 arrays is one 32-bit float, its unit, then a 16-bit signed whole number for each weight: weight = unit x number. `ten-luck.js` reads either file. On 2,075 boards from play the odds moved by 0.0005 at most, and 32 of 14,236 chances changed in the last figure shown |
-| `ten-examples.json` | 12 boards: the state, the level, each piece's chance, the odds. `node ten-check.js` compares them |
+| `ten-examples.json` | 12 boards: the state, the level, each piece's chance, the odds, and the chance to show. `node ten-check.js` compares them |
 
 **A level says how often a strong player makes a perfect ten**, not a number of standard deviations as above:
 
@@ -102,7 +102,7 @@ A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, 
 | Pieces for each | 10,890 | 4,440 | 2,990 | 1,680 | 960 | 540 | 330 | 230 | 160 | 130 | 110 |
 | I pieces, % of the deal | 14 | 14 | 15 | 15 | 15 | 16 | 16 | 17 | 17 | 17 | 18 |
 
-2,000 games a level, 8,000 at 0, fresh ones after the powers were chosen, by [`src/tenluck.c`](../src/tenluck.c) ([table](../results/tens/drop-in-levels.csv)). The player is a network that thinks no piece ahead. At 0 the third from last is dealt as the game does it: n types that work come up n times in 4, not in 7. Games stop as soon as ten is impossible, but at 0 they go on to the first bad clear, which adds about 5 pieces a game. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
+2,000 games a level, 8,000 at 0, fresh ones after the powers were chosen, by [`src/tenluck.c`](../src/tenluck.c) ([table](../results/tens/drop-in-levels.csv)). The player is a network that thinks no piece ahead and knows the last ten pieces exactly, which `best` doesn't: at 0 `best` makes 0.40%, not 0.6%, and it may fall short at the other levels too. At 0 the third from last is dealt as the game does it: n types that work come up n times in 4, not in 7. Games stop as soon as ten is impossible, but at 0 they go on to the first bad clear, which adds about 5 pieces a game. The deal goes on looking ordinary: at every level about 14% of pieces repeat the one before, and the longest wait for an I in a typical game is 15 or 16 pieces.
 
 Between levels the power is on a straight line. Past 10 each level multiplies it by 1.25, which only a weaker player notices.
 
@@ -116,18 +116,29 @@ Between levels the power is on a straight line. Past 10 each level multiplies it
 
 ### Showing the chance to a player
 
-**Don't show the network's chance as it stands: it's about a third too low.** For the ordering of pieces that doesn't matter, so the dealer is fine. For the game with even odds and the kinder ending, chance x 12.25, against 400,000 fresh games by the same player without search:
+`chance({ board, left, tetrises })` is the number to show, 0 to 1: how often `best` goes on to a perfect ten from here at luck 0, with the last three pieces dealt by the game's own ending. Don't deal by it, and don't show `chances`, which leave the ending out.
 
-| Pieces to come | It says | It happens | Happens / says |
-|---:|---:|---:|---:|
-| 90 | 0.402% | 0.534% | 1.33 ± 0.02 |
-| 70 | 0.423% | 0.558% | 1.32 ± 0.02 |
-| 50 | 0.636% | 0.830% | 1.30 ± 0.02 |
-| 30 | 1.07% | 1.36% | 1.28 ± 0.01 |
-| 20 | 1.41% | 1.76% | 1.25 ± 0.01 |
-| 10 | 1.94% | 2.34% | 1.21 ± 0.01 |
+It's the network's chance times 12.25 for the ending (7 with two to come), put right by a curve in pieces to come and in the chance itself. With four to come or fewer the curve isn't needed. Fitted on 400,000 games played by `best`, tested on 400,000 others. Every length of game still alive, lost causes included:
 
-These are averages over the games still alive. Low claims are further out, up to 3 times too low with 10 to come, and high ones less. Where the chance is counted out exactly it needs no correction. A player who searches does better still, 1.3 to 1.9 times what it says ([another study](../RESULTS.md#perfect-tens-how-much-is-left-to-teach)). With luck above 0 the real chance is higher than any of these. [By pieces left and claim](../results/tens/claims.csv), [`tools/tenclaims.py`](../tools/tenclaims.py).
+| Pieces to come | Network x 12.25 | `chance` shows | It happens | Happens / shown |
+|---:|---:|---:|---:|---:|
+| 86 to 100 | 0.402% | 0.390% | 0.392% | 1.00 ± 0.01 |
+| 66 to 85 | 0.415% | 0.400% | 0.402% | 1.01 ± 0.01 |
+| 46 to 65 | 0.564% | 0.538% | 0.541% | 1.01 ± 0.01 |
+| 31 to 45 | 0.866% | 0.814% | 0.819% | 1.01 ± 0.01 |
+| 21 to 30 | 1.23% | 1.13% | 1.14% | 1.01 ± 0.01 |
+| 14 to 20 | 1.57% | 1.43% | 1.43% | 1.01 ± 0.01 |
+| 10 to 13 | 1.81% | 1.60% | 1.66% | 1.03 ± 0.02 |
+| 7 to 9 | 2.01% | 1.92% | 1.91% | 0.99 ± 0.02 |
+| 5 and 6 | 1.89% | 2.49% | 2.62% | 1.05 ± 0.02 |
+
+By how big the shown chance is, one of the 49 bands is off by more than three standard errors: 31 to 45 to come and shown as .03 to .1%, where it shows 0.065% and 0.039% happens. [Every band](../results/tens/claims.csv).
+
+- **The 12.25 holds in play.** The same games really played out to the end made 0.405 ± 0.010% and 0.402 ± 0.010%, against 0.390% and 0.392% by exact chance times 12.25.
+- **From 9 to 5 pieces to come the network is half blind.** It was taught with a table for the last ten pieces, so it never learned those boards, and often says 1 in 100,000 where the chance is 1 in 10. `chance` is right there on average, but not board by board, so it can jump when counting starts at four to come. `best` loses a quarter of its tens there: with the table it makes 0.544 ± 0.012%. [Both players](../results/tens/ending-played.csv).
+- **At luck above 0 the real chance is higher**, and a weaker player's is lower.
+
+How: [`tools/tenclaims.py`](../tools/tenclaims.py) on games from [`src/tenplay.c`](../src/tenplay.c) with `KIND=1 DEPTH=4`.
 
 ## The examples
 

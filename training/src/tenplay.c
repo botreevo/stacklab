@@ -8,6 +8,9 @@
    EVERY=file adds 102 float32 a game for tools/newgame.py, as TRACK in src/goals.c does, but the last is the exact chance.
    CLAIMS=file adds three float32 for one board in five: pieces to come, the chance as app-luck/ten-luck.js has it (counted out only from four
    pieces to come), and what came of it, the exact chance once known. A game that's lost by the table plays on while the network has hope.
+   DEPTH=4 leaves the player the exact chances from only 4 pieces to come, as app-luck/ten-luck.js has them; then left is 4 or fewer.
+   KIND=1 deals the last three pieces as the game does while ten is possible: n types that work come up n times in 4 third from last, and
+   only the one that works second from last. chance stays the plain one, so ten should average 12.25 times it.
    DEALS=file plays given pieces, 97 bytes a game, 0-6 for IOJLSZT, from game FIRST on. The last three still come from the game's number. */
 #define ONLYVAL 1
 #include <time.h>
@@ -40,7 +43,7 @@ int main(int argc,char **argv){
  puts("game,left,made,chance,ten");
  FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"rb"):0;assert(!getenv("DEALS")||(deals&&!fseek(deals,97L*first,SEEK_SET)));
  FILE *whole=getenv("EVERY")?fopen(getenv("EVERY"),"wb"):0;FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
- FILE *claims=getenv("CLAIMS")?fopen(getenv("CLAIMS"),"wb"):0;int fullDepth=tenDepth;
+ FILE *claims=getenv("CLAIMS")?fopen(getenv("CLAIMS"),"wb"):0;int kind=getenv("KIND")!=0;if(getenv("DEPTH"))tenDepth=atoi(getenv("DEPTH"));int fullDepth=tenDepth;
  for(int g=first;g<first+games;g++){
   float every[RACE_H+2];for(int i=0;i<RACE_H;i++)every[i]=-1;every[RACE_H]=0;
   float trail[10]={0};unsigned char dealt[97];if(deals)assert(fread(dealt,97,1,deals)==1);
@@ -52,6 +55,11 @@ int main(int argc,char **argv){
     said[asked][0]=h;said[asked][1]=v;said[asked][2]=at<0?-1:chance?exact(&b,h):0;asked++;
    }
    int p=nextPiece(&r);if(h==1)p=0;
+   if(kind&&(h==3||h==2)){
+    int works[7],n=0,k=0;for(int q=0;q<7;q++){Board a[MAXC];int m=choices(&b,q,a),ok=0;for(int j=0;j<m&&!ok;j++)ok=exact(a+j,h-1)>0;works[q]=ok;n+=ok;}
+    uint64_t z=mix64(g*4ull+h+0x3ad1ull);assert(n<=(h==3?4:1));
+    if(n){int in=h==2||(int)(z>>62)<n,of=in?n:7-n,pick=(z&0xffffffff)%of;for(int q=0;q<7;q++)if(works[q]==in&&k++==pick)p=q;}
+   }
    if(deals&&h>3)p=dealt[RACE_H-h];
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
    Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;if(!m){b.finished=1;break;}

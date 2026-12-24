@@ -3,6 +3,7 @@
 //   const ten = makeTenLuck(bytes);                        // the bytes of ten-value.weights, or of ten-value-16.weights, half the size
 //   ten.odds({ board, left, tetrises }, level)             // seven odds that add up to 1, for I O J L S Z T
 //       board: 20 rows from the top, column j at bit 9 - j. left: pieces still to be dealt, this one included. tetrises: made so far. level: 0 for even odds, 10 for a ten in 9 games of 10 if the player is strong
+//   ten.chance({ board, left, tetrises })                 // the chance of a perfect ten to show a player, 0 to 1, with every piece still unseen. For luck 0 and a strong player, `best`. Not for dealing
 //   ten.chances({ board, left, tetrises })                 // what they come from: a strong player's chance of a perfect ten after each piece's best landing, 0 if there's none
 //   ten.best({ board, left, tetrises }, piece)            // where a strong player lands it (0 to 6): { rows, lines }, or null if ten is gone wherever it goes
 //   ten.possible({ board, left, tetrises })                // false once ten can't be made. It's sure when it says false; odds are even from then on
@@ -11,6 +12,7 @@
   const GOAL = 10, EXACT = 4, POWER = [0, 0.02, 0.045, 0.09, 0.15, 0.22, 0.285, 0.36, 0.455, 0.55, 0.75], LEAST = 0.001; // EXACT: with this many pieces to come or fewer and one Tetris to make, chances are counted out. POWER: by level, 0 to 10, chosen so that a strong player makes a perfect ten in 1%, 2, 4, 8, 15, 25, 40, 60, 75 and 90% of games. LEAST: before the last three pieces, no piece counts for less than this share of the best one's chance, so that low levels stay close to even
   const GRIDS = [[0x00F0, 0x2222], [0x0660], [0x0E20, 0x44C0, 0x8E00, 0x6440], [0x0E80, 0xC440, 0x2E00, 0x4460], [0x06C0, 0x4620], [0x0C60, 0x2640], [0x0E40, 0x4C40, 0x4E00, 0x4640]];
   const TURNS = GRIDS.map(p => p.map(g => { const c = []; for (let k = 0; k < 16; k++) if (g >> 15 - k & 1) c.push([k >> 2, k & 3]); return c; }));
+  const SHOW = {left:[5.0,6.0,7.0,8.0,9.0,10.0,12.0,17.0,25.0,38.0,55.0,75.0,100.0],ln:[-15.5,-13.0,-11.0,-9.0,-7.5,-6.5,-5.5,-4.5,-3.5,-2.5,-1.0],w:[[7.986,10.079,8.616,6.081,2.83,1.56,1.956,1.093,0.279,0.05,0.2],[6.878,8.704,7.156,5.898,4.053,2.63,0.992,0.119,0.1,0.112,-0.232],[5.518,7.78,4.92,3.834,2.849,1.831,0.943,0.393,0.171,-0.119,-0.079],[5.182,4.532,3.103,1.328,0.485,0.205,0.191,0.141,0.163,-0.305,-0.558],[4.855,4.105,2.723,1.086,0.415,0.271,0.236,0.109,0.125,-0.363,-0.652],[4.522,3.688,2.44,0.916,0.314,0.31,0.294,0.069,-0.035,-0.297,-0.638],[3.949,3.112,2.109,0.749,0.213,0.282,0.303,-0.056,-0.044,-0.333,-0.581],[3.002,2.539,1.805,0.662,0.235,0.046,0.123,-0.03,-0.105,-0.249,-0.363],[2.106,2.365,1.612,0.252,0.349,0.393,0.005,-0.025,-0.15,-0.017,-0.107],[1.092,1.728,1.411,0.207,0.385,0.136,-0.008,-0.049,-0.126,-0.097,-0.059],[0.089,0.554,0.592,0.572,0.369,-0.252,0.041,-0.08,-0.153,-0.159,-0.132],[-0.799,-0.395,-0.121,-0.052,-0.32,-0.045,-0.031,-0.048,-0.135,-0.192,-0.224],[-1.636,-1.272,-0.929,-0.517,0.026,0.119,-0.03,-0.136,-0.185,-0.231,-0.306]]}; // for shown: ln(what happens / what the network says), by pieces to come and by ln(what it says x 12.25), on straight lines between. tools/tenclaims.py fits it
   const cells = rows => { let n = 0; for (let v of rows) for (; v; v &= v - 1) n++; return n; }, height = rows => { const y = rows.findIndex(v => v); return y < 0 ? 0 : 20 - y; };
   // every board `piece` can make, by dropping, sliding and turning, no kicks: { rows, lines cleared }. Not those that clear one, two or three lines or end over 15 rows: ten is gone there
   function landings(rows, piece) {
@@ -63,6 +65,14 @@
       if (counted.size > 50000) counted.clear(); counted.set(key, v); return v;
     }
     const chances = ({ board, left, tetrises }) => TURNS.map((_, q) => { if (toMake(board, left, tetrises) < 0) return 0; let top = 0; for (const a of landings(board, q)) top = Math.max(top, chance(a.rows, left - 1, tetrises + (a.lines === 4))); return top; });
+    // The chance to show a player: that `best` makes the perfect ten from here if every piece to come is dealt at luck 0 and the last three by the game's own ending. That ending makes a chance 12.25 times as big, or 7 with two to come
+    function shown({ board, left, tetrises }) {
+      const v = chance(board, left, tetrises); if (!v || !left) return v;
+      const x = v * (left > 2 ? 12.25 : left > 1 ? 7 : 1); if (left <= EXACT) return Math.min(1, x);
+      const at = (list, y) => { y = Math.max(list[0], Math.min(list[list.length - 1], y)); let i = 0; while (i < list.length - 2 && y >= list[i + 1]) i++; return [i, (y - list[i]) / (list[i + 1] - list[i])]; };
+      const [i, a] = at(SHOW.left, left), [j, b] = at(SHOW.ln, Math.log(x)), w = SHOW.w, on = k => w[k][j] + b * (w[k][j + 1] - w[k][j]);
+      return Math.min(1, x * Math.exp(on(i) + a * (on(i + 1) - on(i))));
+    }
     const best = ({ board, left, tetrises }, q) => { let top = 0, pick = null; for (const a of landings(board, q)) { const v = chance(a.rows, left - 1, tetrises + (a.lines === 4)); if (v > top) { top = v; pick = a; } } return pick; };
     const power = level => { if (!Number.isFinite(level) || level < 0) throw new RangeError('luck level'); if (level >= 10) return 0.75 * Math.min(1e6, 1.25 ** (level - 10)); const i = Math.floor(level); return POWER[i] + (level - i) * (POWER[i + 1] - POWER[i]); };
     function odds(at, level) {
@@ -70,7 +80,7 @@
       const v = chances(at), top = Math.max(...v); if (!top) return even();
       const least = at.left > 3 ? LEAST : 0, e = v.map(x => Math.max(x / top, least)).map(x => x ? x ** by : 0), sum = e.reduce((a, b) => a + b, 0); return e.map(x => x / sum);
     }
-    return { odds, chances, best, possible: at => chances(at).some(x => x > 0), power, network };
+    return { odds, chance: shown, chances, best, possible: at => chances(at).some(x => x > 0), power, network };
   };
   if (typeof module !== 'undefined') module.exports = root.makeTenLuck;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

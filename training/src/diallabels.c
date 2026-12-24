@@ -9,6 +9,7 @@
    diallabels look MODEL DEPTH VALUES.csv < POSITIONS > FILE   the best of the search's three by a look DEPTH pieces ahead, and both looks' values
    diallabels shares MODEL WITHIN SHARE.. < POSITIONS > CSV    for the search's three landings: worth by MODEL alone, then two and three ahead at each
                                                   share of the replies kept. Three ahead only if a rival is under WITHIN points behind two ahead, else 0
+   diallabels take MODEL LANDINGS < POSITIONS > FILE   the same positions with the search's landing number so and so, one a line in LANDINGS (-1: its own choice)
    diallabels relabel MODEL < BOARDS > FILE       the same boards, labelled LABEL pieces behind
    diallabels play MODEL ROUNDS LENGTH SEED < PAIRS > CSV  second less first in Tetrises, played out: see playOn
    KIND  race     prices of a 10,000-piece race, any number of pieces left as likely, boards of ordinary searched play
@@ -119,6 +120,12 @@ int main(int argc,char **argv){
    for(int a=0;a<2;a++)fprintf(csv,",%.0f",1e6*(t[a+1].tv_sec-t[a].tv_sec)+1e-3*(t[a+1].tv_nsec-t[a].tv_nsec));fputs("\n",csv);
    assert(fwrite(&p,sizeof p,1,stdout)==1);}
   assert(!fclose(csv));return 0;
+ }
+ if(!strcmp(argv[1],"take")){
+  Place p;FILE *in=fopen(argv[3],"r");assert(in);while(fread(&p,sizeof p,1,stdin)==1){int k;assert(fscanf(in,"%d",&k)==1);
+   if(k>=0){turn(p.setting);Board b=boardOf(p.rows),c[3];int n=three(&b,p.piece,c);assert(k<n);rowsOf(c+k,p.landing);p.points=c[k].score;}
+   assert(fwrite(&p,sizeof p,1,stdout)==1);}
+  return 0;
  }
  if(!strcmp(argv[1],"shares")){
   assert(argc>4);double within=atof(argv[3]);printf("position,landings,own1,own2,own3");for(int a=4;a<argc;a++)for(int d=2;d<4;d++)for(int j=1;j<4;j++)printf(",%s%d_%s",d==2?"two":"far",j,argv[a]);puts("");

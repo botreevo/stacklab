@@ -5616,7 +5616,7 @@ Race luck is about ± 0.02 on each difference, with the luck of the pieces taken
 - **Why the search teaches better isn't settled.** My guess is noise: the playouts' gaps are left 53 points off on average after the fit, the search's 20. Part of it may be that the playouts say what a landing is worth to a much better player.
 - **Less error on held-out positions didn't mean more Tetrises, again.** There the playouts' fits are ahead of the control, by 0.9 ± 0.3 points (6.1% against 5.3%), and they lose the race.
 - **The playouts' fits top out more,** 28% of races against 22%. The search's are nearer the start, 25%.
-- **Against the large network, the lead depends on the clock and the build.** With the best player's network at price 1 the newly taught ones lead it by 0.26 ± 0.02; the start leads by 0.05 ± 0.02, where it led Tetris-only 1 [by 0.20](#the-same-comparison-on-fresh-races). Turbo1 raced seed 2 against it separately and got 0.28 at the same prices. At exactly equal time on the ordinary build the lead is about 0.2, since the small one may take a few percent longer. They're level once the large network has the time it takes at price .3. That's about 40 µs on Turbo1's machine and 50 on this one, where every time is longer by very roughly a quarter and noisier. On the faster 16-bit build, which speeds the large network up more, they cross at about 26 µs on Turbo1's machine: seed 2 is ahead by about 0.13 at 22 µs and behind by 0.11 at 40.
+- **Against the large network, the lead depends on the clock and the build.** With the best player's network at price 1 the newly taught ones lead it by 0.26 ± 0.02; the start leads by 0.05 ± 0.02, where it led Tetris-only 1 [by 0.20](#the-same-comparison-on-fresh-races). Turbo1 raced seed 2 against it separately and got 0.28 at the same prices. At exactly equal time, on Turbo1's corrected clock and the ordinary build, seed 2's lead is 0.19 at 30 µs and 0.11 at 40, and they're level at about 49. On the faster 16-bit build, which speeds the large network up more, they're level at about 30 µs, and seed 2 is behind by 0.15 at 40. My machine is slower by very roughly a quarter, and noisier.
 - **Time.** At the start's price the taught ones look more often, so their prices were set to make its number of evaluations and looks, on block 60 before the race. In the races moves took much the same time, 35 to 38 µs. That's with the ordinary build. A [newer one](tools/speed_curve.sh) is about twice as fast, and both sizes then search further in the same 40 µs, so where the small network leads has to be measured again with it.
 - **What this doesn't settle.** These are development races, on which the start was once picked, so a claim to the best small player needs fresh ones. Only one speed was raced. The pruner and the table are still the start's.
 
@@ -5662,13 +5662,12 @@ Average luck is ± 45 for each seed. Every player makes 29.8 to 30.0 evaluations
 
 | Build | 22 µs | 26 µs | 30 µs | 36 µs | 40 µs | 50 µs | 80 µs | 120 µs | 200 µs | **Level at about** | `said-2` level at |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 16-bit | +0.17 | +0.03 | −0.01 | −0.10 | −0.10 | −0.08 | −0.13 | −0.12 | | **29 µs** | 26 µs |
-| Ordinary | | | +0.22 | +0.10 | +0.05 | −0.07 | −0.07 | −0.12 | −0.11 | **45 µs** | 40 µs |
+| 16-bit | +0.19 | +0.12 | +0.04 | −0.11 | −0.11 | −0.11 | −0.15 | −0.14 | | **32 µs** | 30 µs |
+| Ordinary | | | +0.23 | +0.19 | +0.16 | +0.02 | −0.10 | −0.15 | −0.13 | **52 µs** | 49 µs |
 
 - Each is ± about 0.02 for luck. Reading between only five settings adds more, so the crossings are good to a few µs.
-- **Times are [Turbo1's](results/speed-curve/points.csv),** because mine are noisier. `more-2` wasn't timed there: its times are `said-2`'s, less its fewer evaluations, 1 to 9%.
-- **With more time the large network is ahead by about 0.1,** and that hardly changes from 80 to 200 µs.
-- **The crossings may move.** Turbo1 found its times for longer searches too short, because they came from too few races, and is correcting them.
+- **Times are [Turbo1's](results/speed-curve/points.csv),** because mine are noisier, as corrected at 05:40 UTC on 24 December. Before that this table had them level at 29 and 45 µs. `more-2` wasn't timed there: its times are `said-2`'s, less its fewer evaluations, 1 to 9%.
+- **With more time the large network is ahead by 0.10 to 0.15,** from 80 to 200 µs.
 - None of this says where they cross in a browser.
 
 [Every fresh race](results/small-step/fresh-races.csv.gz), [its figures](results/small-step/fresh.txt), [every race of the curve](results/small-step/curve-races.csv.gz), its reading on the [16-bit](results/small-step/curve-16-bit.txt) and [ordinary](results/small-step/curve-ordinary.txt) clock. Made by [`small_fresh.sh`](tools/small_fresh.sh) and [`speed_curve.sh`](tools/speed_curve.sh), read by [`small_fresh.py`](tools/small_fresh.py) and [`small_curve.py`](tools/small_curve.py).

@@ -894,6 +894,8 @@ Asked by the coordinator. The app needs step 1's player, and step 2's at every s
 
 ## A player's level on the weakened player (fixed 24 December, 00:01 UTC, before any level was worked out)
 
+**On hold since 00:24 UTC.** Andrew finds dropout too blunt, so the player will change and these games were stopped before any level was worked out. The tools don't depend on the player: [`tools/level.py`](tools/level.py), its test [`tools/level_test.py`](tools/level_test.py), and [`browser/level.js`](browser/level.js), which gives the same answers.
+
 Step 3 of [point 11](#what-counts-decided-by-andrew-23-december-sydney). Turbo12's [tool and test on a stand-in](#a-players-level-and-the-forecast-from-it-steps-3-and-4-of-the-live-forecast-tools-built-23-december-waiting-for-step-2) are the starting point; here they get the real player: [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read), step 1's network with a share from 0 to .6 of its row and column features dropped afresh for each piece.
 
 **The level** comes from three numbers: the best, how many times it was reached, and all pieces played, those of unfinished games included.

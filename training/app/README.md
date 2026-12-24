@@ -60,7 +60,7 @@ It has died in 0.3% of matches by piece 100, 0.6% by 250, 1.1% by 500 and 2.9% b
 - **Pieces left: 340, always.** Lower makes it careless: told 200 it scores 995 ± 648 less and dies in 6.6% of matches, and told 120, 3,184 ± 920 less and 9.6% (500 matches each). It knows nothing above 340. The fixed search uses 340 for every board. Its own search starts each move at 340 and counts down as it looks ahead.
 - **Inside the search it counts only Tetrises**, 1,200 points each. Don't add points for other clears. The match still scores by the app's rules.
 - **Both files run as described under "Running it" and "The pruner's inputs and outputs".** `record-value` has the same shape, inputs and leak as `nes-value`, and `record-pruner` the same as `pruner`.
-- **Size:** 208 KB + 602 KB, or half that in 16 bits, which changes nothing we could measure (93% of 1,000 games came out identical, the rest +45 ± 30 points on average over all).
+- **Size:** 208 KB + 602 KB, or half that in 16 bits, which changes nothing we could measure (of 1,000 games, 93% came out identical, and the average moved by +45 ± 30 points).
 
 **Start with the fixed search.** It loses at most a little, is simpler and values about half as many boards. It's the two-ahead search [set out below](#faster-or-stronger-in-the-same-time) (best 4 landings, best 3 replies), with these files, 340 pieces left for the network and 130 lines left for the pruner. About 540 boards and 47 pruner runs a move.
 

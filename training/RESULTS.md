@@ -555,7 +555,7 @@ My guess at why, not tested: the network is nearly sure of an easy goal wherever
 
 2,000 draws a board. I chose these four because the mistakes are easy to see. On 345 boards from four games it lands where full strength does 86% of the time with a tenth dropped, 72% with three tenths and 58% with half.
 
-Tables: [strength](results/weakened/strength.csv), [aims](results/weakened/aims.csv), [units](results/weakened/units.csv), [drawing](results/weakened/drawing.csv), [fixed players](results/weakened/fixed-players.csv), [mistakes](results/weakened/mistakes.csv), [boards](results/weakened/boards.txt). Made by [`tools/weakened.py`](tools/weakened.py), [`tools/weakened_boards.py`](tools/weakened_boards.py) and [`src/dropjudge.c`](src/dropjudge.c). Seeds 5,020,000 to 5,026,000, so these are development games. The final test is Turbo12's.
+Tables: [strength](results/weakened/strength.csv), [aims](results/weakened/aims.csv), [units](results/weakened/units.csv), [drawing](results/weakened/drawing.csv), [fixed players](results/weakened/fixed-players.csv), [mistakes](results/weakened/mistakes.csv), [boards](results/weakened/boards.txt), and 5,000 games each by our networks of [238](results/weakened/games-238.csv), [1,003](results/weakened/games-1003.csv) and [13,342 weights](results/weakened/games-13342.csv). Made by [`tools/weakened.py`](tools/weakened.py), [`tools/weakened_boards.py`](tools/weakened_boards.py) and [`src/dropjudge.c`](src/dropjudge.c). Seeds 5,020,000 to 5,030,000, so these are development games. The final test is Turbo12's.
 
 ### The goals networks in 16 and 8 bits
 

@@ -3620,4 +3620,6 @@ The 340 record came from teaching the network what its search finds behind the b
 
 **Expected:** 1 to 3 Tetrises, so the race may well end between the marks. At 340 pieces this step gave 0.04 of a Tetris, but one death there costs little, and here 7% of races end early.
 
+**Stop 1 passed, read once, 13:48 UTC:** 13.0 ± 3.6 Tetrises a race, against 2. On 3,200 ordinary positions the search 5 ahead prefers another of the three landings 4.9% of the time. As said, that's its own opinion of the best of three, so it is a ceiling and not a forecast. On 1,280 dangerous ones it's 0.037 ± 0.016 Tetrises a move, 7.2% of the time.
+
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.

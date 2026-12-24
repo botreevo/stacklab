@@ -1,0 +1,178 @@
+## both versions, 20 s held 10 s
+empty board, thousands: {'n': 7.740540183737528, 't': 7.444865335296326}
+ai        3 s a piece: Tetrises in 10 minutes  12.6, out by then   2%
+strong    2 s a piece: Tetrises in 10 minutes  16.1, out by then  14%
+good      2.5 s a piece: Tetrises in 10 minutes  10.7, out by then  23%
+middling  3 s a piece: Tetrises in 10 minutes   4.9, out by then  52%
+weak      3.5 s a piece: Tetrises in 10 minutes   1.6, out by then  86%
+novice    4 s a piece: Tetrises in 10 minutes   0.3, out by then 100%
+beginner  5 s a piece: Tetrises in 10 minutes   0.0, out by then  91%
+careful   4 s a piece: Tetrises in 10 minutes   0.0, out by then  43%
+pair, seconds a piece              counts  median        10-90% over 20m by death first wins changes on an I any on I began on Tetris one T short    Tetrises
+strong 2 - strong 2                   NES    2.3m    1.1- 5.0m     0.0%     0.3%      49.6%    13.7     2.4      74%              9%         69%    4.6  4.5
+strong 2 - strong 2                Tetris    2.2m    1.0- 4.6m     0.0%     0.5%      49.8%    13.6     2.5      75%              8%         68%    4.2  4.2
+middling 3 - middling 3               NES    1.4m    0.9- 2.5m     0.0%     0.8%      50.5%     5.0     0.8      43%              5%         77%    0.8  0.8
+middling 3 - middling 3            Tetris    1.3m    0.9- 2.4m     0.0%     1.9%      50.1%     4.7     0.8      42%              4%         79%    0.8  0.8
+novice 4 - novice 4                   NES    1.6m    0.9- 2.9m     0.0%    44.6%      50.4%     2.1     0.3      22%              0%         96%    0.1  0.1
+novice 4 - novice 4                Tetris    1.8m    1.0- 3.2m     0.0%    54.9%      49.9%     1.8     0.3      20%              0%         97%    0.1  0.1
+beginner 5 - beginner 5               NES    4.0m    1.6- 6.6m     0.0%    60.5%      51.0%     2.1     0.2      19%              0%        100%    0.0  0.0
+beginner 5 - beginner 5            Tetris    5.0m    2.9- 7.4m     0.0%    90.4%      51.3%     1.3     0.1      12%              0%        100%    0.0  0.0
+careful 4 - careful 4                 NES    3.0m    1.7- 7.0m     0.0%    19.9%      47.9%     6.0     0.5      35%              0%        100%    0.0  0.0
+careful 4 - careful 4              Tetris    7.1m    2.8-12.1m     0.5%    70.2%      49.2%     3.2     0.3      22%              0%        100%    0.0  0.0
+careful 3 - careful 4                 NES    2.5m    1.5- 6.0m     0.0%    21.8%      45.7%     5.2     0.5      33%              0%        100%    0.0  0.0
+careful 3 - careful 4              Tetris    6.1m    2.7-10.6m     0.1%    75.0%      33.5%     3.0     0.3      23%              0%        100%    0.0  0.0
+careful 4 - beginner 5                NES    3.0m    1.6- 6.5m     0.0%    36.2%      80.8%     3.3     0.3      25%              0%        100%    0.0  0.0
+careful 4 - beginner 5             Tetris    5.6m    2.7- 8.7m     0.0%    80.5%      82.1%     2.0     0.2      18%              0%        100%    0.0  0.0
+middling 3 - careful 4                NES    1.0m    0.8- 1.9m     0.0%     3.2%      93.7%     1.8     0.3      20%              4%         92%    0.3  0.0
+middling 3 - careful 4             Tetris    1.0m    0.8- 2.6m     0.0%     6.0%      93.7%     1.3     0.2      16%              4%         95%    0.3  0.0
+strong 2 - good 2.5                   NES    1.8m    1.1- 2.9m     0.0%     0.4%      90.2%     6.4     1.0      54%             13%         76%    2.8  1.9
+strong 2 - good 2.5                Tetris    1.8m    1.1- 2.8m     0.0%     0.5%      87.3%     6.6     1.1      58%             14%         75%    2.6  1.8
+good 2.5 - middling 3                 NES    1.6m    0.9- 2.7m     0.0%     1.8%      87.1%     5.7     0.8      48%             10%         74%    1.6  1.1
+good 2.5 - middling 3              Tetris    1.6m    0.9- 2.6m     0.0%     1.8%      85.1%     5.5     0.9      49%              9%         76%    1.5  1.0
+middling 3 - weak 3.5                 NES    1.5m    0.9- 2.6m     0.0%     5.9%      84.7%     4.9     0.7      42%              5%         82%    0.8  0.5
+middling 3 - weak 3.5              Tetris    1.5m    0.9- 2.8m     0.0%     8.8%      83.0%     4.5     0.7      42%              4%         85%    0.8  0.4
+weak 3.5 - novice 4                   NES    1.5m    0.9- 2.8m     0.0%    24.6%      85.5%     3.1     0.4      29%              3%         90%    0.3  0.1
+weak 3.5 - novice 4                Tetris    1.6m    0.9- 3.2m     0.0%    33.1%      84.0%     2.8     0.4      26%              3%         92%    0.3  0.1
+novice 4 - beginner 5                 NES    2.2m    1.0- 3.9m     0.0%    56.0%      37.0%     1.8     0.2      18%              0%         99%    0.1  0.0
+novice 4 - beginner 5              Tetris    2.5m    1.0- 4.3m     0.0%    70.2%      31.2%     1.3     0.2      15%              0%         98%    0.1  0.0
+strong 2 - middling 3                 NES    1.2m    0.8- 1.9m     0.0%     0.8%      95.1%     2.7     0.4      28%             13%         68%    1.6  0.6
+strong 2 - middling 3              Tetris    1.2m    0.8- 1.9m     0.0%     1.0%      93.8%     2.8     0.4      31%             13%         68%    1.6  0.6
+good 2.5 - novice 4                   NES    0.9m    0.8- 1.5m     0.0%     1.9%      98.5%     1.3     0.2      14%              7%         77%    0.6  0.1
+good 2.5 - novice 4                Tetris    0.9m    0.8- 1.6m     0.0%     3.2%      98.0%     1.3     0.2      15%              7%         81%    0.6  0.1
+strong 2.5 - ai 3                     NES    2.2m    1.3- 3.8m     0.0%     0.0%      70.0%     7.8     1.3      60%             15%         88%    2.9  2.3
+strong 2.5 - ai 3                  Tetris    2.1m    1.3- 3.5m     0.0%     0.1%      67.2%     7.8     1.3      62%             14%         88%    2.7  2.1
+ai 3 - good 3                         NES    2.5m    1.1- 5.3m     0.0%     0.1%      81.0%    11.4     1.9      68%             11%         81%    3.1  2.8
+ai 3 - good 3                      Tetris    2.3m    1.0- 4.9m     0.0%     0.2%      79.7%    11.3     1.9      68%             12%         80%    2.8  2.6
+ai 3 - middling 3                     NES    1.6m    0.9- 3.3m     0.0%     0.2%      91.2%     6.7     1.1      50%              8%         77%    1.7  1.4
+ai 3 - middling 3                  Tetris    1.5m    0.9- 3.0m     0.0%     0.4%      90.5%     6.4     1.1      50%              9%         78%    1.5  1.2
+ai 3 - novice 4                       NES    0.9m    0.8- 1.4m     0.0%     0.2%      99.6%     1.4     0.2      14%              6%         83%    0.5  0.1
+ai 3 - novice 4                    Tetris    0.9m    0.8- 1.4m     0.0%     0.5%      99.4%     1.4     0.2      15%              6%         87%    0.5  0.1
+ai 3 - beginner 5                     NES    0.9m    0.8- 1.1m     0.0%     0.0%      99.9%     0.6     0.1       6%              5%         92%    0.3  0.0
+ai 3 - beginner 5                  Tetris    0.9m    0.8- 1.1m     0.0%     0.0%     100.0%     0.4     0.1       5%              6%         95%    0.4  0.0
+mean NES [ 1.9  1.1  3.6  0.  14.  74.5  4.6  0.7 35.2  5.6 86.2]
+mean Tetris [ 2.5  1.3  4.2  0.  25.  72.9  4.2  0.7 33.2  5.7 87.1]
+
+## Tetrises, 20 20
+empty board, thousands: {'n': 7.740540183737528, 't': 7.444865335296326}
+pair, seconds a piece              counts  median        10-90% over 20m by death first wins changes on an I any on I began on Tetris one T short    Tetrises
+strong 2 - strong 2                Tetris    2.6m    1.2- 5.6m     0.0%     0.8%      50.0%    14.8     2.8      77%              9%         47%    5.1  5.1
+middling 3 - middling 3            Tetris    1.6m    1.0- 3.0m     0.0%     3.8%      50.0%     5.2     0.9      46%              3%         56%    1.0  1.0
+novice 4 - novice 4                Tetris    2.1m    1.2- 3.3m     0.0%    65.6%      50.5%     1.9     0.3      20%              0%         86%    0.1  0.1
+beginner 5 - beginner 5            Tetris    5.2m    3.3- 7.4m     0.0%    95.9%      51.3%     1.3     0.1      12%              0%         99%    0.0  0.0
+careful 4 - careful 4              Tetris    8.1m    4.4-13.3m     0.9%    85.2%      49.0%     3.3     0.3      23%              0%        100%    0.0  0.0
+careful 3 - careful 4              Tetris    7.0m    3.8-11.7m     0.2%    89.7%      32.0%     3.1     0.3      23%              0%         98%    0.0  0.0
+careful 4 - beginner 5             Tetris    6.0m    3.5- 9.2m     0.0%    91.8%      83.4%     2.1     0.2      18%              0%         99%    0.0  0.0
+middling 3 - careful 4             Tetris    1.2m    1.0- 3.2m     0.0%     7.9%      92.7%     1.4     0.2      17%              4%         61%    0.5  0.0
+strong 2 - good 2.5                Tetris    2.2m    1.3- 3.4m     0.0%     1.2%      89.0%     7.3     1.2      61%             14%         56%    3.4  2.3
+good 2.5 - middling 3              Tetris    1.9m    1.1- 3.2m     0.0%     3.1%      88.4%     6.1     1.0      52%              9%         52%    2.0  1.3
+middling 3 - weak 3.5              Tetris    1.9m    1.1- 3.3m     0.0%    12.4%      84.2%     5.1     0.8      45%              5%         61%    1.0  0.6
+weak 3.5 - novice 4                Tetris    1.9m    1.1- 3.4m     0.0%    41.4%      84.2%     2.9     0.4      28%              4%         75%    0.4  0.2
+novice 4 - beginner 5              Tetris    2.7m    1.3- 4.5m     0.0%    78.8%      25.1%     1.3     0.2      16%              0%         89%    0.1  0.0
+strong 2 - middling 3              Tetris    1.5m    1.0- 2.3m     0.0%     1.3%      94.8%     3.1     0.5      33%             13%         39%    2.0  0.8
+good 2.5 - novice 4                Tetris    1.1m    0.9- 1.9m     0.0%     4.0%      98.6%     1.4     0.2      16%              8%         37%    0.9  0.1
+strong 2.5 - ai 3                  Tetris    2.6m    1.6- 4.5m     0.0%     0.2%      67.2%     8.9     1.6      67%             13%         71%    3.6  2.9
+ai 3 - good 3                      Tetris    2.8m    1.3- 6.0m     0.0%     0.4%      83.5%    12.6     2.2      71%             12%         60%    3.6  3.3
+ai 3 - middling 3                  Tetris    1.8m    1.0- 3.7m     0.0%     0.4%      92.5%     6.9     1.2      53%              9%         51%    2.0  1.5
+ai 3 - novice 4                    Tetris    1.1m    1.0- 1.6m     0.0%     0.5%      99.7%     1.4     0.2      16%              6%         44%    0.7  0.1
+ai 3 - beginner 5                  Tetris    1.0m    1.0- 1.3m     0.0%     0.0%     100.0%     0.4     0.1       5%              6%         48%    0.6  0.0
+mean Tetris [ 2.8  1.7  4.8  0.1 29.2 73.3  4.5  0.7 34.9  5.8 66.5]
+
+## Tetrises, 30 10
+empty board, thousands: {'n': 7.740540183737528, 't': 7.444865335296326}
+pair, seconds a piece              counts  median        10-90% over 20m by death first wins changes on an I any on I began on Tetris one T short    Tetrises
+strong 2 - strong 2                Tetris    2.7m    1.2- 5.9m     0.0%     0.7%      49.0%    15.1     2.9      77%              9%         63%    5.4  5.4
+middling 3 - middling 3            Tetris    1.6m    1.1- 2.9m     0.0%     3.0%      50.0%     5.2     0.8      46%              4%         75%    1.1  1.0
+novice 4 - novice 4                Tetris    2.1m    1.2- 3.3m     0.0%    66.0%      50.5%     1.9     0.3      21%              0%         97%    0.1  0.1
+beginner 5 - beginner 5            Tetris    5.2m    3.3- 7.4m     0.0%    95.0%      51.2%     1.3     0.1      12%              0%        100%    0.0  0.0
+careful 4 - careful 4              Tetris    7.6m    3.8-12.6m     0.7%    77.5%      49.1%     3.3     0.3      22%              0%        100%    0.0  0.0
+careful 3 - careful 4              Tetris    6.5m    3.5-11.1m     0.1%    82.3%      32.5%     3.0     0.3      23%              0%        100%    0.0  0.0
+careful 4 - beginner 5             Tetris    5.8m    3.3- 8.9m     0.0%    86.3%      83.4%     2.1     0.2      18%              0%        100%    0.0  0.0
+middling 3 - careful 4             Tetris    1.2m    1.0- 2.9m     0.0%     7.3%      92.8%     1.4     0.2      17%              5%         92%    0.5  0.0
+strong 2 - good 2.5                Tetris    2.3m    1.3- 3.7m     0.0%     0.7%      86.7%     7.4     1.3      63%             14%         70%    3.6  2.6
+good 2.5 - middling 3              Tetris    1.9m    1.1- 3.3m     0.0%     2.4%      85.0%     6.1     1.0      52%              9%         68%    2.0  1.3
+middling 3 - weak 3.5              Tetris    1.8m    1.1- 3.1m     0.0%    10.8%      82.7%     5.0     0.8      44%              5%         80%    1.0  0.6
+weak 3.5 - novice 4                Tetris    1.9m    1.2- 3.3m     0.0%    40.3%      83.7%     2.9     0.4      27%              4%         90%    0.4  0.2
+novice 4 - beginner 5              Tetris    2.6m    1.3- 4.4m     0.0%    78.1%      25.1%     1.3     0.2      16%              0%         98%    0.1  0.0
+strong 2 - middling 3              Tetris    1.5m    1.0- 2.4m     0.0%     1.3%      94.0%     3.1     0.5      34%             13%         60%    2.1  0.9
+good 2.5 - novice 4                Tetris    1.1m    1.0- 1.8m     0.0%     4.3%      98.2%     1.4     0.2      16%              9%         69%    0.9  0.1
+strong 2.5 - ai 3                  Tetris    2.9m    1.6- 4.8m     0.0%     0.1%      62.3%     9.2     1.7      69%             14%         83%    3.9  3.2
+ai 3 - good 3                      Tetris    2.9m    1.3- 6.2m     0.0%     0.2%      82.0%    12.8     2.2      72%             11%         75%    3.7  3.4
+ai 3 - middling 3                  Tetris    1.8m    1.1- 3.7m     0.0%     0.4%      92.3%     7.0     1.2      53%              9%         70%    2.0  1.6
+ai 3 - novice 4                    Tetris    1.1m    1.0- 1.6m     0.0%     0.8%      99.6%     1.4     0.2      16%              9%         82%    0.7  0.1
+ai 3 - beginner 5                  Tetris    1.1m    1.0- 1.4m     0.0%     0.1%     100.0%     0.4     0.1       5%              9%         90%    0.6  0.0
+mean Tetris [ 2.8  1.6  4.7  0.  27.9 72.5  4.6  0.7 35.2  6.2 83. ]
+
+## Tetrises, 40 10
+empty board, thousands: {'n': 7.740540183737528, 't': 7.444865335296326}
+pair, seconds a piece              counts  median        10-90% over 20m by death first wins changes on an I any on I began on Tetris one T short    Tetrises
+strong 2 - strong 2                Tetris    3.3m    1.5- 7.1m     0.0%     0.9%      49.0%    16.5     3.3      80%              7%         58%    6.7  6.7
+middling 3 - middling 3            Tetris    1.9m    1.3- 3.3m     0.0%     4.2%      49.7%     5.6     0.9      49%              4%         71%    1.3  1.3
+novice 4 - novice 4                Tetris    2.2m    1.4- 3.5m     0.0%    74.0%      50.3%     1.9     0.3      21%              0%         96%    0.2  0.1
+beginner 5 - beginner 5            Tetris    5.2m    3.4- 7.5m     0.0%    96.9%      51.1%     1.3     0.1      12%              0%        100%    0.0  0.0
+careful 4 - careful 4              Tetris    7.9m    4.4-12.9m     0.7%    82.0%      49.2%     3.3     0.3      22%              0%        100%    0.0  0.0
+careful 3 - careful 4              Tetris    6.8m    3.9-11.5m     0.1%    87.0%      31.8%     3.1     0.3      23%              0%        100%    0.0  0.0
+careful 4 - beginner 5             Tetris    5.9m    3.6- 9.1m     0.0%    90.2%      83.6%     2.1     0.2      18%              0%        100%    0.0  0.0
+middling 3 - careful 4             Tetris    1.5m    1.2- 3.2m     0.0%     9.0%      91.7%     1.4     0.2      18%              5%         88%    0.7  0.0
+strong 2 - good 2.5                Tetris    2.8m    1.6- 4.5m     0.0%     0.9%      86.4%     8.1     1.4      66%             14%         63%    4.6  3.3
+good 2.5 - middling 3              Tetris    2.2m    1.3- 3.8m     0.0%     2.9%      85.5%     6.5     1.0      55%              9%         64%    2.5  1.7
+middling 3 - weak 3.5              Tetris    2.0m    1.4- 3.5m     0.0%    13.2%      82.4%     5.2     0.8      46%              5%         75%    1.2  0.7
+weak 3.5 - novice 4                Tetris    2.1m    1.4- 3.4m     0.0%    45.4%      83.1%     3.0     0.4      28%              4%         88%    0.5  0.2
+novice 4 - beginner 5              Tetris    2.8m    1.5- 4.5m     0.0%    83.8%      20.6%     1.3     0.2      16%              0%         98%    0.2  0.0
+strong 2 - middling 3              Tetris    1.8m    1.2- 2.8m     0.0%     1.5%      94.3%     3.3     0.5      36%             13%         53%    2.7  1.2
+good 2.5 - novice 4                Tetris    1.3m    1.2- 2.0m     0.0%     5.5%      98.0%     1.4     0.2      16%              8%         62%    1.1  0.1
+strong 2.5 - ai 3                  Tetris    3.6m    1.9- 6.1m     0.0%     0.2%      61.9%    10.4     2.0      72%             13%         80%    5.1  4.4
+ai 3 - good 3                      Tetris    3.4m    1.5- 7.2m     0.1%     0.2%      83.9%    13.8     2.5      74%             10%         71%    4.6  4.1
+ai 3 - middling 3                  Tetris    2.1m    1.3- 4.3m     0.0%     0.4%      93.8%     7.4     1.3      55%             10%         65%    2.5  1.9
+ai 3 - novice 4                    Tetris    1.3m    1.2- 1.8m     0.0%     0.9%      99.7%     1.4     0.2      16%              9%         76%    1.0  0.1
+ai 3 - beginner 5                  Tetris    1.3m    1.2- 1.6m     0.0%     0.1%     100.0%     0.4     0.1       5%             10%         83%    0.9  0.0
+mean Tetris [ 3.1  1.9  5.2  0.  30.  72.3  4.9  0.8 36.3  6.1 79.6]
+
+## Tetrises, 20 10 below
+empty board, thousands: {'n': 7.740540183737528, 't': 7.444865335296326}
+pair, seconds a piece              counts  median        10-90% over 20m by death first wins changes on an I any on I began on Tetris one T short    Tetrises
+strong 2 - strong 2                Tetris    2.2m    0.9- 4.6m     0.0%     0.4%      49.8%    13.6     2.5      74%              8%         70%    4.1  4.1
+middling 3 - middling 3            Tetris    1.1m    0.7- 2.2m     0.0%     0.2%      50.0%     4.6     0.7      41%              4%         81%    0.7  0.7
+novice 4 - novice 4                Tetris    0.8m    0.5- 1.3m     0.0%     1.1%      50.3%     1.7     0.2      18%              1%         99%    0.0  0.0
+beginner 5 - beginner 5            Tetris    1.0m    0.6- 1.6m     0.0%     0.1%      50.7%     1.2     0.1      10%              0%        100%    0.0  0.0
+careful 4 - careful 4              Tetris    1.5m    0.8- 2.5m     0.0%     0.0%      49.9%     2.7     0.2      17%              0%        100%    0.0  0.0
+careful 3 - careful 4              Tetris    1.2m    0.7- 1.9m     0.0%     0.0%      31.4%     2.4     0.2      17%              0%        100%    0.0  0.0
+careful 4 - beginner 5             Tetris    1.2m    0.7- 1.9m     0.0%     0.0%      65.5%     1.8     0.2      14%              0%        100%    0.0  0.0
+middling 3 - careful 4             Tetris    0.8m    0.6- 1.2m     0.0%     0.3%      89.3%     1.2     0.2      14%              3%         98%    0.2  0.0
+strong 2 - good 2.5                Tetris    1.7m    1.0- 2.8m     0.0%     0.1%      85.5%     6.5     1.1      57%             13%         77%    2.6  1.8
+good 2.5 - middling 3              Tetris    1.5m    0.8- 2.5m     0.0%     0.8%      83.2%     5.4     0.8      47%              9%         79%    1.5  1.0
+middling 3 - weak 3.5              Tetris    1.2m    0.7- 2.2m     0.0%     1.2%      80.7%     4.4     0.6      39%              4%         87%    0.7  0.4
+weak 3.5 - novice 4                Tetris    1.0m    0.6- 1.7m     0.0%     1.1%      82.3%     2.6     0.3      23%              1%         96%    0.2  0.1
+novice 4 - beginner 5              Tetris    0.9m    0.6- 1.3m     0.0%     0.7%      49.0%     1.1     0.1      13%              0%        100%    0.0  0.0
+strong 2 - middling 3              Tetris    1.2m    0.7- 1.8m     0.0%     0.1%      92.3%     2.7     0.4      30%             13%         74%    1.5  0.6
+good 2.5 - novice 4                Tetris    0.8m    0.5- 1.2m     0.0%     0.2%      96.9%     1.3     0.2      14%              4%         88%    0.4  0.1
+strong 2.5 - ai 3                  Tetris    2.1m    1.2- 3.5m     0.0%     0.1%      66.5%     7.8     1.3      62%             14%         88%    2.7  2.1
+ai 3 - good 3                      Tetris    2.3m    1.0- 4.9m     0.0%     0.1%      80.0%    11.2     1.9      67%             11%         81%    2.8  2.6
+ai 3 - middling 3                  Tetris    1.5m    0.7- 3.0m     0.0%     0.2%      90.6%     6.4     1.1      49%              8%         79%    1.5  1.2
+ai 3 - novice 4                    Tetris    0.8m    0.5- 1.3m     0.0%     0.0%      99.2%     1.4     0.2      15%              3%         90%    0.3  0.1
+ai 3 - beginner 5                  Tetris    0.7m    0.6- 1.0m     0.0%     0.0%      99.6%     0.4     0.1       5%              2%         97%    0.2  0.0
+mean Tetris [ 1.3  0.7  2.2  0.   0.3 72.1  4.   0.6 31.3  4.9 89.1]
+
+## Tetrises, 30 20 below
+empty board, thousands: {'n': 7.740540183737528, 't': 7.444865335296326}
+pair, seconds a piece              counts  median        10-90% over 20m by death first wins changes on an I any on I began on Tetris one T short    Tetrises
+strong 2 - strong 2                Tetris    3.2m    1.4- 6.8m     0.1%     0.9%      49.5%    16.2     3.2      79%              7%         44%    6.4  6.4
+middling 3 - middling 3            Tetris    1.7m    1.0- 3.2m     0.0%     1.4%      49.1%     5.5     0.9      47%              3%         63%    1.2  1.2
+novice 4 - novice 4                Tetris    1.2m    0.8- 1.9m     0.0%     5.9%      50.2%     1.8     0.3      19%              1%         98%    0.1  0.1
+beginner 5 - beginner 5            Tetris    1.5m    1.0- 2.4m     0.0%     0.2%      50.4%     1.3     0.1      11%              0%        100%    0.0  0.0
+careful 4 - careful 4              Tetris    2.2m    1.2- 3.8m     0.0%     0.1%      49.6%     3.0     0.3      19%              0%        100%    0.0  0.0
+careful 3 - careful 4              Tetris    1.9m    1.1- 2.9m     0.0%     0.1%      33.2%     2.7     0.3      20%              0%        100%    0.0  0.0
+careful 4 - beginner 5             Tetris    1.7m    1.1- 2.8m     0.0%     0.1%      72.2%     1.9     0.2      16%              0%        100%    0.0  0.0
+middling 3 - careful 4             Tetris    1.2m    1.0- 1.9m     0.0%     1.3%      89.3%     1.3     0.2      15%              3%         82%    0.5  0.0
+strong 2 - good 2.5                Tetris    2.7m    1.5- 4.3m     0.0%     0.8%      87.5%     8.0     1.4      64%             14%         53%    4.3  3.1
+good 2.5 - middling 3              Tetris    2.1m    1.2- 3.7m     0.0%     2.0%      87.2%     6.5     1.0      54%              8%         53%    2.4  1.6
+middling 3 - weak 3.5              Tetris    1.8m    1.1- 3.1m     0.0%     3.5%      83.4%     5.2     0.8      44%              4%         71%    1.1  0.7
+weak 3.5 - novice 4                Tetris    1.4m    0.9- 2.3m     0.0%     5.9%      87.0%     2.9     0.4      27%              2%         91%    0.4  0.2
+novice 4 - beginner 5              Tetris    1.3m    0.9- 2.1m     0.0%     4.0%      39.6%     1.2     0.2      15%              0%         99%    0.1  0.0
+strong 2 - middling 3              Tetris    1.7m    1.1- 2.7m     0.0%     0.8%      94.3%     3.3     0.5      35%             12%         41%    2.5  1.1
+good 2.5 - novice 4                Tetris    1.1m    0.8- 1.7m     0.0%     1.1%      98.0%     1.4     0.2      16%              4%         68%    0.9  0.1
+strong 2.5 - ai 3                  Tetris    3.4m    1.8- 5.8m     0.0%     0.1%      64.5%    10.1     1.9      71%             15%         68%    4.8  4.1
+ai 3 - good 3                      Tetris    3.4m    1.4- 7.1m     0.0%     0.2%      84.7%    13.9     2.5      73%             11%         60%    4.5  4.1
+ai 3 - middling 3                  Tetris    2.1m    1.1- 4.2m     0.0%     0.3%      93.5%     7.3     1.3      54%              8%         51%    2.4  1.9
+ai 3 - novice 4                    Tetris    1.1m    0.8- 1.7m     0.0%     0.1%      99.7%     1.4     0.2      16%              3%         70%    0.7  0.1
+ai 3 - beginner 5                  Tetris    1.1m    0.9- 1.3m     0.0%     0.0%      99.8%     0.4     0.1       5%              3%         78%    0.6  0.0
+mean Tetris [ 1.9  1.1  3.3  0.   1.4 73.1  4.8  0.8 35.   4.9 74.5]

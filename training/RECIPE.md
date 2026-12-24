@@ -750,10 +750,13 @@ Blocks 0–31, 8,192 races a network. ± is the spread between seeds; race luck 
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1,001 | 2 / 4 / 10 | 8,200 | 5 | 8.90 ± 0.92 | | 26.2% | 34.9% | 64.7% | 6.04, 11.42 |
 | | | 27,800 | 5 | 10.39 ± 2.18 | +1.50 ± 2.88 | 30.6% | 40.7% | 67.8% | 4.83, 15.39 |
+| | | 52,800 | 5 | 14.15 ± 0.80 | +3.76 ± 1.46 | 41.6% | 48.8% | 45.1% | 11.59, 15.67 |
 | 4,245 | 4 / 8 / 24 | 8,200 | 5 | 17.97 ± 0.51 | | 52.8% | 58.9% | 31.4% | 16.65, 19.60 |
 | | | 27,800 | 5 | 18.82 ± 0.49 | +0.85 ± 0.20 | 55.3% | 61.3% | 31.2% | 17.13, 19.93 |
+| | | 52,800 | 5 | 19.06 ± 0.43 | +0.24 ± 0.08 | 56.1% | 61.7% | 28.9% | 17.47, 19.98 |
 | 13,601 | 8 / 16 / 40 | 8,200 | 3 | 19.46 ± 0.78 | | 57.2% | 63.1% | 31.5% | 17.90, 20.33 |
 | | | 27,800 | 3 | 20.19 ± 0.55 | +0.73 ± 0.23 | 59.4% | 64.9% | 25.0% | 19.09, 20.83 |
+| | | 52,800 | 3 | 20.83 ± 0.18 | +0.64 ± 0.38 | 61.3% | 66.8% | 26.5% | 20.47, 21.03 |
 | 32,809 | 16 / 24 / 64 | 8,200 | 8 | 20.65 ± 0.07 | | 60.7% | 66.2% | 25.9% | 20.30, 20.90 |
 | | | 27,800 | 4 | 21.26 ± 0.10 | other seeds | 62.5% | 67.8% | 23.9% | 21.01, 21.49 |
 | | | 52,800 | 4 | 21.55 ± 0.08 | +0.30 ± 0.03 | 63.4% | 68.6% | 23.4% | 21.37, 21.77 |
@@ -766,11 +769,12 @@ Blocks 0–31, 8,192 races a network. ± is the spread between seeds; race luck 
 - **For equal training time the largest is ahead by little, if at all.** An update costs [2.29 times](PLAN.md#what-size-should-rows-only-be-a-proposal-23-december-2235-utc-timing-only-nothing-trained-not-approved) one at 32,809 weights, so 27,800 cost about as much as 63,700 there. The 32,809 makes 21.55 at 52,800 and 21.70 at 79,200, against 21.77 here.
 - **All three 92,497-weight networks build their well at the right edge,** with 97% to 99% of their Tetrises there. The networks are [642556484](models/rows92497-642556484-27800-avg1000.bin), [1103189712](models/rows92497-1103189712-27800-avg1000.bin) and [3626284108](models/rows92497-3626284108-27800-avg1000.bin).
 - **Small networks depend far more on the seed.** From 32,809 weights up, seeds are within about 0.6 of each other. Below that they differ by 2 or more.
-- **1,001 weights is unsteady as well as weak.** From 8,200 to 27,800 updates, two seeds gained 9.1 and 7.6 Tetrises and the other three lost 1.3 to 5.1. A mean over seeds says little there.
+- **1,001 weights is unsteady as well as weak.** From 8,200 to 27,800 updates, two seeds gained 9.1 and 7.6 Tetrises and the other three lost 1.3 to 5.1. A mean over seeds says little there. By 52,800 all five have gained, three of them by 4.9 to 6.8, and they are much closer together.
+- **None of the four sizes at 52,800 updates has levelled off** by the rule fixed beforehand (a mean gain under 0.10 since 27,800). 4,245 weights is nearest, at +0.24 ± 0.08. The 13,601 gain comes mostly from its slowest seed, +1.38 against +0.39 and +0.14. The three small sizes are being trained on to 105,600.
 - **Wells away from the edge are common at the smallest size.** At 8,200 updates only one seed of five at 1,001 weights kept its well at the right edge, and it was the strongest. By 27,800 two do, and one of the two strongest has its well in the fifth column. At 4,245 weights the weakest seed keeps its well in the seventh column at both marks. Steering mirrors a left well to the right, so it can't move one in the middle.
 - **The low seed at 13,601 weights has its well at the right edge,** so that isn't the reason there.
 - The 32,809 rows from 27,800 on are [Turbo7's four networks](#rows-only-at-full-length). They're still climbing at 105,600 updates, ever more slowly.
-- Each network with its well column at [8,200](results/recipe-size/8200.csv) and [27,800](results/recipe-size/27800.csv) updates, and every race at [8,200](results/recipe-size/8200-races.csv.gz) and [27,800](results/recipe-size/27800-races.csv.gz), for the new sizes.
+- Each network with its well column at [8,200](results/recipe-size/8200.csv) and [27,800](results/recipe-size/27800.csv) updates, and every race at [8,200](results/recipe-size/8200-races.csv.gz) and [27,800](results/recipe-size/27800-races.csv.gz), for the new sizes. At 52,800, without the largest yet: [networks](results/recipe-size/52800.csv), [races](results/recipe-size/52800-races.csv.gz).
 
 ### The finish: a running average beats it
 

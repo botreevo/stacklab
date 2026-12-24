@@ -1,0 +1,9 @@
+player,price,time a move over the record network,error,used
+whole-new-settings,0.00011300,0.973,0.020,0
+whole-new-settings,0.00010640,0.993,0.019,1
+train-9600,0.00011000,0.995,0.019,1
+train-28800-playouts,0.00011000,1.211,0.024,0
+train-28800-playouts,0.00016761,1.023,0.020,0
+train-28800-playouts,0.00017740,0.997,0.021,1
+train-52800,0.00011000,0.911,0.017,0
+train-52800,0.00008961,1.002,0.019,1

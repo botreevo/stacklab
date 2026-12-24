@@ -983,6 +983,29 @@ It needs both: with the warning at half but no luck neither made a ten in 1,000 
 
 [Every cell](results/tens/luck.csv), with errors, ways of losing, repeats and droughts. [Levels](results/tens/drop-in-levels.csv), [lost games](results/tens/lost.csv). [`src/tenluck.c`](src/tenluck.c).
 
+### A dealer that knows how steady the player is: no better
+
+**Dealing by a shaky player's own chance of a ten, in place of a strong player's, doesn't move the wall.** At the same departure from even odds it makes no more tens than today's ten-chance luck, and usually fewer. It missed the [pass mark](PLAN.md#a-dealer-that-knows-how-steady-the-player-is-fixed-24-december-before-any-network-was-scored), so there's no longer training and no shared network.
+
+Two networks for each player learned its own chance from its own play: *logarithm* is right on the chance's logarithm, *mean* on the chance itself. 1,000 games a setting, the same seeds for every dealer.
+
+| Player | Departure, nats a piece | Today's dealer | Own chance, logarithm | Own chance, mean | Needed |
+|---|---:|---:|---:|---:|---:|
+| shaky | .096 (about level 8) | 4.9% | 2.6% | 2.8% | 10% |
+| shaky | .166 (about level 10) | 27% | 23% | 21% | |
+| shaky | .200 | 38% | 37% | 39% | |
+| wobbles | .054 (about level 7) | 9.5% | 6.4% | 4.6% | 14% |
+| wobbles | .096 (about level 9) | 42% | 32% | 28% | |
+| wobbles | .125 | 76% | 71% | 73% | |
+
+- **Both pass marks are missed by a long way,** and at those two marks the new dealers are behind by more than two standard errors (shaky -2.2 ± 0.8 and -2.1 ± 0.8 points, wobbles -3.2 ± 1.1 and -5.0 ± 1.0). Counted in nats a game, the gaps are smaller for the shaky player and much the same for the wobbling one.
+- **The networks aren't good enough where it matters.** With the true chance, power 1 would make every game a ten. They make 44% and 47% for the shaky player and 76% and 81% for the wobbling one, about what today's dealer makes at that departure. Yet what they say of an empty board is about right, from about 1 in 1.6 billion to 1 in 15 billion for the shaky player against a rough 1 in a billion measured. So the error is probably in boards further on. That wasn't checked directly.
+- **The deal looks ordinary for all of them:** 14 to 15% repeats and a longest wait for an I of 11 to 14 pieces.
+- **What this doesn't say:** that no such dealer could work. It's one training seed and 3,000 to 4,000 updates for each network. An exact chance might do better, but nothing here points to longer training as the way there.
+- **What does help a shaky or weak player** is the [warning above](#perfect-tens-against-luck), not cleverer luck.
+
+[Every setting](results/tens/steady.csv), worked out by [`tools/steadysum.py`](tools/steadysum.py), errors from resampling games. [`src/steady.c`](src/steady.c).
+
 ### Pieces for a perfect ten, with restarts
 
 **With search a perfect ten costs about 93,000 pieces if hopeless and poor games are given up, against 151,000 when every game is played out.** That's for the [make-ten player](#playing-for-a-perfect-ten), no new training, even odds and a known last I. The [kinder ending](#playing-for-a-perfect-ten) makes tens 12.25 times as common: about 7,600 pieces against 12,400. Every piece played counts, also in games given up.

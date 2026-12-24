@@ -2453,6 +2453,7 @@ Luck is judged by each piece's best landing: its points now plus `nes-value`'s n
 - **Stop early if** the shaky player's own chance can't be learned. That's so if at power 1, where a perfect dealer makes every game a ten, it makes fewer than the present dealer does at the same departure.
 - **It passes if** at the departure of level 8 (.096) the shaky player makes at least 10%, twice today's 5.0%, and at level 7's (.054) the wobbling one makes at least 14%, 1.5 times today's 9.5%, both by more than two standard errors. And the deal has to look ordinary there: at most 16% repeats, and a longest wait for an I of at least 11 pieces in a typical full game.
 - **If it passes** the next question is one network told the player's steadiness, not planned here.
+- **Failed, 04:58 UTC:** shaky 2.6% and 2.8% at .096 against today's 4.9%, wobbling 6.4% and 4.6% at .054 against 9.5%. The second figure in each pair is from a fitting added after the first claimed too low a chance: the chance itself right on average, 3,000 updates. The stop rule wasn't clearly met (level with today's dealer at power 1), but the pass mark was missed, so the 12,000 updates aren't run. [Results](RESULTS.md#a-dealer-that-knows-how-steady-the-player-is-no-better).
 
 ## The high dial grown again from a better parent (fixed 24 December, 03:01 UTC, before any training)
 

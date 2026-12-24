@@ -2725,6 +2725,8 @@ Boards with two or more holes were 8.8% of the held-out positions and held [42 �
 - **B** says what more time can buy, by the same two marks. Expected error 0.014.
 - Plain difference, NES score, Tetris rate and topping out are given beside them. Nothing is read before all are done.
 
+**The retrained pruner in the same races (fixed 24 December, 07:19 UTC, before any of them).** [`tetris-only-1-by-losses-1`](models/pruner/tetris-only-1-by-losses-1-medium.net) passed its playouts, +0.035 ± 0.006 Tetrises a race. It plays the 12,288 races of blocks 300–347 with `PRUNE=99,.7169` and everything else the record player's, against the record player's races there, luck out. **It replaces today's pruner** if it leads by three standard errors and takes no more than 2% more time on the recorded boards of block 5,002. A smaller lead leaves the setting as it is. Whether it gets a reserved block is the coordinator's to say. Expected error 0.009, my guess +0.03. The record player's score on these blocks is already known (24.40), and nothing about the new one's.
+
 ## A pruner that knows boards with holes (fixed 24 December, 04:43 UTC, before any training)
 
 By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?

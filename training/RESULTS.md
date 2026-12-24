@@ -758,7 +758,7 @@ Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and 
 
 ### Less than one unit
 
-[Turbo12's finer steps](models/tiny/) below [one unit switched on](#one-network-with-units-switched-on): only some of that unit's 109 weights are on, and each sample was trained that way for 100 seconds. One seed. On my 400 deals, beside the [learned opinions](#a-learned-opinion):
+[Turbo12's finer steps](models/tiny/) below [one unit switched on](#one-network-with-units-switched-on): only some of that unit's 109 weights are on, and each sample was trained that way for 100 seconds. These are seed 1. On my 400 deals, beside the [learned opinions](#a-learned-opinion):
 
 | Player | Tetrises | Topped out | Needless holes, % of moves | In the first 20 pieces | Covered holes after 50 pieces |
 |---|---:|---:|---:|---:|---:|
@@ -769,7 +769,7 @@ Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and 
 | Small early network's opinion | 2.01 | 32% | 2.4% | 1.0% | 0.8 |
 | Large early network's opinion | 1.98 | 30% | 9.1% | 5.6% | 3.4 |
 
-- **It reaches a beginner's strength with nothing made up,** but the way there is steep: 92 weights make 1.12, 94 make 1.58 and 96 make 3.37.
+- **It reaches a beginner's strength with nothing made up,** but the way there is steep: 92 weights make 1.12, 94 make 1.58 and 96 make 3.37. Turbo12's second seed lands in the same places, so it's stairs, with nothing between about 1.6 and 3.4.
 - **It fumbles the opening,** then plays fairly tidily on top of the mess, as [very early networks](#which-kind-of-weak-play-looks-right) do. Hardly a game gets to 50 pieces without a covered hole.
 
 [Every sample](results/weakened/tiny/tiny-needless.csv). The boards and games below were chosen by the rules above. No sample makes 2 Tetrises, so 94 weights stands there with its 1.6.

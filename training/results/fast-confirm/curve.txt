@@ -1,0 +1,10 @@
+40 us taught    luck out 23.561  plain 23.730 ± 0.109  Tetris rate 74.56%  NES 73.52%  topped out 19.24%
+40 us untaught  luck out 23.457  plain 23.560 ± 0.111  Tetris rate 74.22%  NES 73.06%  topped out 24.02%
+40 us small     luck out 23.572  plain 23.530 ± 0.117  Tetris rate 74.15%  NES 72.99%  topped out 17.77%
+  taught less untaught: luck out +0.1044 ± 0.0425 (races 0.0425, blocks 0.0256), 2.5 errors; plain +0.1709 ± 0.1735 (races 0.1259, blocks 0.1735), 1.0 errors; topped out -4.7852 ± 1.7331 (races 1.7331, blocks 0.2458), -2.8 errors 
+  taught less small: luck out -0.0103 ± 0.0554 (races 0.0431, blocks 0.0554), -0.2 errors; plain +0.2002 ± 0.1533 (races 0.1378, blocks 0.1533), 1.3 errors; topped out +1.4648 ± 2.3620 (races 1.6255, blocks 2.3620), 0.6 errors <- the better, the test
+100 us taught    luck out 24.019  plain 23.962 ± 0.103  Tetris rate 75.23%  NES 74.10%  topped out 17.68%
+100 us untaught  luck out 24.007  plain 23.955 ± 0.106  Tetris rate 75.26%  NES 74.07%  topped out 19.63%
+100 us small     luck out 23.873  plain 23.677 ± 0.115  Tetris rate 74.54%  NES 73.36%  topped out 15.72%
+  taught less untaught: luck out +0.0122 ± 0.0485 (races 0.0386, blocks 0.0485), 0.3 errors; plain +0.0068 ± 0.1181 (races 0.1181, blocks 0.1023), 0.1 errors; topped out -1.9531 ± 1.7027 (races 1.6338, blocks 1.7027), -1.1 errors <- the better, the test
+  taught less small: luck out +0.1462 ± 0.0422 (races 0.0422, blocks 0.0407), 3.5 errors; plain +0.2852 ± 0.1245 (races 0.1245, blocks 0.1240), 2.3 errors; topped out +1.9531 ± 1.5061 (races 1.5061, blocks 1.0457), 1.3 errors 

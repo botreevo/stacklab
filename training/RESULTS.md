@@ -4661,7 +4661,7 @@ It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race fl
 
 - **Both blocks agree:** +1.5 ± 1.9 and +1.4 ± 1.5.
 - **More time doesn't stop races ending early.** 46 ended early only with more search and 32 only without. That's 1.6 standard errors, so it isn't shown to be worse either.
-- **The [earlier look](results/late-10000/more-search.csv) was mostly luck or the other network.** It had this search 5.4 ± 2.6 ahead, in 64 races by the larger dial.
+- **The [earlier look](results/late-10000/more-search.csv) had this search 5.4 ± 2.6 ahead,** in 64 races by the larger dial. That's 4.0 ± 2.9 more than here, so the two don't clash, but this is the better measure.
 - **What this doesn't cover:** other ways to spend time, such as looking three ahead or playing risky boards out.
 
 [The new races](results/grown-dial/more-time.csv); the record player's are `grown97` on the same blocks in [new-pruner-97.csv](results/grown-dial/new-pruner-97.csv).

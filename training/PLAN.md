@@ -2661,7 +2661,32 @@ Turbo11 runs the same from `tetris-s24-36-24-96-steady40-61.bin`, which makes 5.
 | **Second regrown dial** | **626.7 ± 0.9** | **+4.3 ± 1.3** | +6.7 ± 4.5 | 166 |
 | The two regrown dials, averaged | | **+4.0 ± 1.2** | | |
 
-The second would have passed the first one's gate alone. It tops out more often than the larger dial, 166 races against 136. [Every race](results/grown-dial/gate-2.csv), [rate table](results/grown-dial/rate-table-leg-1-2.csv), [log](results/grown-dial/log-leg-1-2.csv). Leg 2 is running.
+The second would have passed the first one's gate alone. It tops out more often than the larger dial, 166 races against 136. [Every race](results/grown-dial/gate-2.csv), [rate table](results/grown-dial/rate-table-leg-1-2.csv), [log](results/grown-dial/log-leg-1-2.csv).
+
+**After leg 2, with search, 07:28 UTC: half the lead it had, and it lives no longer.** By its own rule the second regrown dial doesn't lead. 10,000 pieces, 512 races on blocks 24–25, each with its own pruner kept to 80%:
+
+| | Tetrises, luck out | Lead over the larger dial | As played | NES score, % of max | Ended early |
+|---|---:|---:|---:|---:|---:|
+| Larger dial | 682.2 ± 1.0 | | 683.2 ± 2.8 | 73.1 ± 0.3 | 34 |
+| First regrown dial | 686.0 ± 1.0 | +3.8 ± 1.4 | 681.7 ± 3.8 | 72.8 ± 0.4 | 46 |
+| **Second regrown dial** | **684.5 ± 1.1** | **+2.3 ± 1.5** | 680.9 ± 3.9 | 72.7 ± 0.4 | 46 |
+
+- **The bar was 3 and two standard errors;** 2.3 is 1.6 of them. The two regrown dials differ by 1.5 ± 1.5, so nothing says the first is really better. Averaged, they lead by 3.1 ± 1.2; that average wasn't a declared test here.
+- **As played it's 2.3 ± 4.8 behind,** because it ends early more often. In the 435 races both finished it's 5.7 ± 0.7 ahead, but that leaves out the races where dying cost it.
+- **Lives with search are level by the rule, and not longer.** 95% intervals, the ratios moved to the larger dial's rate:
+
+| Tetris rate | How | Second regrown dial | Larger dial 1 | Ratio |
+|---:|---|---:|---:|---:|
+| 59.9% | replays | 122,100 (109,400–136,200) | 126,800 (114,700–140,200) | 0.91 (0.78–1.06) |
+| 64.1% | direct play, 40M pieces | 23,800 (19,700–29,000), 108 deaths | 30,500 (24,600–38,000), 84 deaths | 0.79 (0.60–1.05) |
+| 64.1% | replays | 23,600 (21,600–25,900) | 24,400 (22,400–26,700) | 0.94 (0.83–1.07) |
+
+- **Both regrown dials die a little more often at 64% in direct play,** 100 and 108 deaths against 84. Together that isn't quite two standard errors.
+- **So the better parent doesn't carry its long life up to high rates.** What it gives is a few Tetrises over 10,000 pieces.
+
+[Races](results/grown-dial/search-2.csv), [replays](results/grown-dial/lives-search-2.csv), [direct play](results/grown-dial/lives-search-direct-2.csv), [rate table](results/grown-dial/rate-table-leg-2-2.csv), [log](results/grown-dial/log-leg-2-2.csv).
+
+**The first start's lives:**
 - **Lives with search, 06:50 UTC: no longer than the larger dial's.** At 60% the regrown dial makes 129,000 Tetrises a life (117,000–142,000) against 127,000 (115,000–140,000), both by replays. At 64.0%, direct play of 40 million pieces saw 100 deaths, 25,600 Tetrises a life (21,000–31,400), against 30,500 (24,600–38,000) from 84 deaths; replays say 27,300 and 24,400. So the parent's long life at 40% didn't carry over, and nothing here says the regrown dial dies more often either. ([Replays](results/grown-dial/lives-search.csv), [direct play](results/grown-dial/lives-search-direct.csv).)
 
 ## Spending the faster code on wider search for the larger dial (fixed 24 December, 04:00 UTC, before any of its races)
@@ -2682,6 +2707,7 @@ Two regrown dials, from `steady40-54` (seed 1) and `steady40-61` (seed 2, by Tur
 2. **If one leads, a check on blocks 26–27,** 512 races each: that dial at 97% and at 80%, and the larger dial at 97%. The dial at 97% is the candidate if it's ahead of itself at 80% by more than two standard errors and ahead of the larger dial at 97% at all. If it fails either, the candidate is the larger dial at 97%.
 3. **The candidate alone then goes to reserved blocks,** once, under its own plan and with the coordinator's yes. The best of several flatters itself on development races, so only those races say how much better it is.
 - **The first regrown dial leads (read 06:19 UTC):** 3.8 ± 1.4 ahead of the larger dial at 80% with luck out, 686.0 ± 1.0 against 682.2 ± 1.0. As played it's 1.5 ± 4.8 behind, 681.7 ± 3.8 against 683.2 ± 2.8, because it ended 46 of 512 races early against 34. In the 434 races both finished it leads by 3.7 ± 0.8 as played. ([Races](results/grown-dial/search.csv), `grown`.) The larger dial's check races at 97% can start now, as step 2 needs them either way.
+- **The second doesn't (07:28 UTC):** 2.3 ± 1.5 ahead, under the bar ([above](#the-second-start-from-the-other-40-player-fixed-24-december-before-its-training-the-first-starts-gate-is-known)). So the first regrown dial alone goes on to step 2.
 
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 

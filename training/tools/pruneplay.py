@@ -23,7 +23,7 @@ elif sys.argv[1] == 'ask':
     d = [[], []]; n = [0, 0]; cost = np.zeros((2, 2, 2)) # kind, player: boards valued and microseconds
     for k in range(100):
         for a, b in zip(open(f'{W}p{k}.old'), open(f'{W}p{k}.new')):
-            a, b = a.split(), b.split(); assert a[:4] == b[:4]; h = int(a[3]) >= 2; n[h] += 1; cost[h] += [[int(a[4]), int(a[5])], [int(b[4]), int(b[5])]]
+            a, b = a.split(), b.split(); assert a[:4] == b[:4]; h = int(int(a[3]) >= 2); n[h] += 1; cost[h] += [[int(a[4]), int(a[5])], [int(b[4]), int(b[5])]]
             if a[8] != b[8]: d[h].append(' '.join(a[:3] + a[6:] + b[6:]) + '\n')
     most = int(sys.argv[3]); s = [random.sample(x, min(most, len(x))) for x in d]; json.dump(dict(positions=n, differ=[len(x) for x in d], asked=[len(x) for x in s], cost=(cost / np.array(n)[:, None, None]).tolist()), open(W + 'asked.json', 'w')); print(open(W + 'asked.json').read())
     l = [(h, x) for h in (0, 1) for x in s[h]]; random.shuffle(l)

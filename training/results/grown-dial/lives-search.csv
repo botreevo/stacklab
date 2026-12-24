@@ -1,0 +1,3 @@
+player,value_of_life,search,tetris_rate_pct,tetrises_per_life,low,high,pieces_per_life,rel_se,level,stages,pieces,deaths_seen,deaths_expected
+grown-60,5873.345,3 above -7,60.08,128860,117030,141887,2144824,0.049,-7,2259 989/22590 3164/39560 9959/42240,4000000,7,1.9
+grown-64,772.003,3 above -6,64.0,27291,25232,29517,426472,0.04,-6,3972 2665/39720 2481/21320 15025/49680,4000000,11,9.4

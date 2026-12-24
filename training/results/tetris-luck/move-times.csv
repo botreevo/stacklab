@@ -1,0 +1,9 @@
+build,pull,run1_ms,run2_ms,run3_ms
+native AVX-512,0,0.667,0.662,0.691
+native AVX2,0,0.969,0.944,0.904
+wasm SIMD,0,1.224,1.254,1.280
+wasm plain,0,3.178,3.540,3.465
+native AVX-512,-3.9,1.850,1.877,1.815
+native AVX2,-3.9,2.306,2.353,2.279
+wasm SIMD,-3.9,4.005,4.080,3.675
+wasm plain,-3.9,10.710,10.888,10.880

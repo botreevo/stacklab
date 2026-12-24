@@ -3,7 +3,7 @@
 usage: carry.py ROOT          ROOT/runs.json lists the runs; the same command restarts whatever is missing.
 
 Each run: {"name","train" (program),"state","log" (training.csv or .csv.gz),"updates" (to add),"chunk",
-"size" (its batch in units of 1,000 decisions),"rate","final"}. With final, the rate falls from rate to
+"size" (its batch in units of 1,000 decisions),"rate","final","env" (optional settings for its program)}. With final, the rate falls from rate to
 final on a cosine over the whole run, one step a chunk; without it the rate is constant.
 After every chunk the playing network is averaged into avg-T.bin for each T in AVERAGES, an exponential
 average with a time constant of T thousand decisions, and the network itself is kept in models/.
@@ -37,7 +37,7 @@ def one(root,r):
         k=(at-first)/total;rate=r['rate']
         if r.get('final'):rate=r['final']+(rate-r['final'])*(1+math.cos(math.pi*k))/2
         to=at+chunk
-        subprocess.run([r['train'],'--resume','state.bin',str(to)],cwd=work,env={**os.environ,'TRAIN_RATE':repr(rate)},stdout=subprocess.DEVNULL,check=True)
+        subprocess.run([r['train'],'--resume','state.bin',str(to)],cwd=work,env={**os.environ,**r.get('env',{}),'TRAIN_RATE':repr(rate)},stdout=subprocess.DEVNULL,check=True)
         assert done_in(work/'state.bin')==to
         net=read(work/f'model-{to}.bin')
         for t in AVERAGES:

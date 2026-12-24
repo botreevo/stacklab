@@ -11,5 +11,5 @@ int main(int argc,char **argv){
   for(int i=0;i<n;i++){unsigned v;assert(sscanf(r+3*i,"%3x",&v)==1);for(int j=0;j<10;j++)if(v>>j&1)flip(&b,20-n+i,9-j);}
   same+=!memcmp(b.rows,last.rows,sizeof b.rows);clock_t t=clock();last=decide(b,piece,left);used+=clock()-t;moves++;
  }
- printf("%.2f us a move, %ld moves, %.1f%% as recorded\n",1e6*used/CLOCKS_PER_SEC/moves,moves,100.*same/moves);
+ printf("%.2f us a move, %ld moves, %.1f%% as recorded, %.1f networks and %.2f pruner passes a move\n",1e6*used/CLOCKS_PER_SEC/moves,moves,100.*same/moves,(double)networkCalls/moves,(double)passes/moves);
 }

@@ -6,6 +6,7 @@
 // A line out: race left piece landings, then each landing's PLAYOUTS values after 10 pieces and its PLAYOUTS values after WITHIN, in points
 // from before the move. ENDS=file also writes the board each playout stopped at: race left piece landing playout points left luck finished rows,
 // where the value of a playout is points - luck + the value of the board with `left` pieces to come.
+// With LATER=1 (src/eval.c), in races longer than the plan, the player prices the pieces after its plan at LATER_WORTH each, and the judge at LATER_TRUTH.
 // playout value model < ends > values : the same playouts' values with another network's one-piece value at the end, one a line. The luck taken
 // out along the way stays the player's own. Build it for that network's shape.
 #define main race_main
@@ -14,6 +15,13 @@
 #if !PRUNER || !ADAPTIVE
 #error "build with -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3"
 #endif
+#if LATER
+static float worthPlayed,worthTrue;
+#define WORTH(h,w) (laterWorth=(h)>PLAN?((h)-PLAN)*(w):0)
+#else
+#define WORTH(h,w)
+#endif
+#define PLANNED(h) ((h)<PLAN?(h):PLAN)
 static float pieceValues(const Board *b,int left,float *f){ // as ahead(b,left,0), keeping each piece's value
  float z[Scores],*scores=0,sum=0;if(b->finished||left<=0){memset(f,0,7*sizeof*f);return 0;}
  if(pruneReplies)prunePass(b,left,scores=z);
@@ -28,6 +36,9 @@ int main(int argc,char **argv){
   return 0;
  }
  assert(argc==5);loadNetwork(argv[4]);pruneSetup();adaptiveSetup();uint32_t seed=atoi(argv[1]);int n=atoi(argv[2]),within=atoi(argv[3]);assert(n>0&&n<=4096&&within>=10);
+#if LATER
+ worthPlayed=getenv("LATER_WORTH")?atof(getenv("LATER_WORTH")):0;worthTrue=getenv("LATER_TRUTH")?atof(getenv("LATER_TRUTH")):worthPlayed;
+#endif
  FILE *ends=getenv("ENDS")?fopen(getenv("ENDS"),"w"):0;static char line[1<<16];static float at10[64][4096],at[64][4096];
  while(fgets(line,sizeof line,stdin)){
   int race,left,piece,at0,used,gain,end,k=0;char rows[64];assert(sscanf(line,"%d %d %d%n",&race,&left,&piece,&at0)==3);
@@ -36,10 +47,10 @@ int main(int argc,char **argv){
    for(int r=0;r<n;r++){
     Pieces q={(uint32_t)mix64((mix64(((uint64_t)seed<<32)+race)^(uint64_t)left<<32)+r+0xabcull)};Board s=c;int h=left-1;float luck=0,f[7];
     for(int t=0;;t++){
-     float mean=pieceValues(&s,h,f);int stop=s.finished||h<=0||t>=within;
+     WORTH(h,worthTrue);if(RACE_H>PLAN)showGame(&s,PLANNED(h));float mean=pieceValues(&s,PLANNED(h),f);int stop=s.finished||h<=0||t>=within;
      if(t==10||(stop&&t<10))at10[k][r]=s.score-luck+mean;
      if(stop){at[k][r]=s.score-luck+mean;if(ends){fprintf(ends,"%d %d %d %d %d %d %d %.1f %d ",race,left,piece,k,r,s.score,h,luck,s.finished);for(int y=0;y<20;y++)fprintf(ends,"%03x",s.rows[y]);fputc('\n',ends);}break;}
-     int x=nextPiece(&q);luck+=f[x]-mean;showGame(&s,h);s=adaptive(s,x,h);h--;
+     int x=nextPiece(&q);luck+=f[x]-mean;showGame(&s,PLANNED(h));WORTH(h,worthPlayed);s=adaptive(s,x,PLANNED(h));h--;
     }
    }
   }

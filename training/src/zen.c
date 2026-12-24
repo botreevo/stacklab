@@ -548,7 +548,16 @@ static void collect(void){
   assert(isfinite(y)&&p>=0&&p<=1);
  }
 }
+#ifndef LABELS
+#define LABELS 0
+#endif
+#if LABELS
+#include "labels.h"
+#endif
 static void train(void){
+#if LABELS
+ if(!label.n||label.self) // labels alone need no games
+#endif
  collect();
  for(int epoch=0;epoch<EPOCHS;epoch++){
   for(int i=0;i<N;i++){
@@ -577,6 +586,9 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
 #if SPREAD
    Head gs={0};
 #endif
+#if LABELS
+   if(!label.n||label.self)
+#endif
    for(int j=i;j<i+MINI;j++){
     Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);SPOT(b)float y=evaluate(&b,&s.net,&online,&c);
 #if HARD
@@ -592,6 +604,9 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
     back(&c,d,e->alive,&g,&dt,&b);
 #endif
    }
+#if LABELS
+   teachLabels(&g,&dt);
+#endif
    kernelGradient(&g,&dt);update(&g);
 #if SPREAD
    float rate=learningRate;learningRate*=HEADRATE;

@@ -31,7 +31,7 @@ Games 100,001–104,000, which played no part in choosing. The search is the app
 
 On games 1–1,000, dist5 scores 29,750 ± 119 and `nes-value` 30,377 ± 97.
 
-In an AI match, where nothing ends at 130 lines, 1,000 pieces (1,000 games) bring `nes-value` 88,405 ± 315 points against dist5's 81,461 ± 369: **+6,944 ± 468**. It dies in 3.0% of those games and dist5 in 3.4%.
+In an AI match, where nothing ends at 130 lines, 1,000 pieces (1,000 games) bring `nes-value` 88,405 ± 315 points against dist5's 81,461 ± 369: **+6,944 ± 468**. It dies in 3.0% of those games and dist5 in 3.4%. Looking two ahead (below) it makes 89,580 ± 305, **+8,119 ± 445**, and dies in 2.6%.
 
 ± is one standard error. Every row looks at the same number of boards a move as the app does today, so a move takes the same time.
 

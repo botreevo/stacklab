@@ -1231,6 +1231,23 @@ The test above widens the features and keeps 64 hidden units. Hidden units may b
 - **Expected:** +0.01, and no race.
 - **Script:** [`tools/hidden.sh`](tools/hidden.sh). The kind is called `hidden`.
 
+## Does the playout step help a small network? (fixed 24 December, 00:20 UTC, before any fit but a 400-step timing trial)
+
+The playouts made the large network better once and then no more. The best 13,342-weight player, [`xs2-tetris-4-20000.bin`](results/size/xs2-tetris-4-20000.bin), is [the better one from 20 to 60 µs a move](RESULTS.md#the-best-small-copy-with-search-against-the-record-network) and has never had it. It misjudges more, so it may have more to gain, or no room for it. Asked for by the coordinator.
+
+- **How far off it is.** At 40 µs it looks one piece ahead, on about four moves in five, and almost never two. So what it sees one piece ahead is what counts. On the 15,367 held-out positions with a rival (64 playouts a landing) its error variance there is 1,228 points squared. The best player's network, C, has 1,082 one ahead and 715 two ahead.
+- **Labels:** the 974,060 positions of [the larger-network test](#does-a-larger-network-hold-more-of-the-same-labels-fixed-23-december-1734-utc-before-any-fit-but-a-20-step-trial-of-the-scripts). Search values and leaves are remade by the small network with its own pruner and table.
+- **Two ways to teach:** through one piece of search, 7 boards a landing, as it plays, or through two, 49 boards, as before. `DEEPER` in [`leaves.c`](src/leaves.c) and [`revalue.c`](src/revalue.c), `LEAVES` in [`searchfit.c`](fitted/searchfit.c).
+- **Only the gaps are taught, not the level** (`FREE=0`, where the earlier fits had 1). The playouts are by a stronger player, so the small network's values lie about 360 points below them, ten times a usual gap. Otherwise as before: `SQUARES=1 HOLD=.01 LEVEL=.1 MARK=10`.
+- **First look, held out, seed 1:** one ahead and two ahead, each at `RATE` 3e-4 and 1e-3, 26,560 steps, and one ahead also at 106,240 steps. Six fits, no others. The one whose error one piece ahead falls most is used. **If its fall is less than two errors above nothing, it stops here.**
+- **Then, new seeds 2 and 3 of that setting,** and as **control** the same two seeds of the same fit without the playouts: each landing's target is C's own two-ahead value. That shows whether any gain comes from the playouts or from hearing a stronger network.
+- **Race with search at about 40 µs:** 8,192 races a player on blocks 0–31, once, the same pieces for all, luck out by taught seed 1. The start and the four fits at price .25, and C at price 1 with Tetris-only 1's pruner and table. Those two settings took [the same time](#the-best-small-copy-with-search-on-fresh-races-fixed-23-december-0908-utc-before-any-scored-race), 1.004 ± 0.017. The small ones keep the start's pruner and table. Evaluations a move are given beside, and if a fit makes over 5% more than the start its price is set again on block 60 before the race.
+- **Rule: the step helps a small network** if the mean of its two seeds leads the start by at least 0.05 Tetrises and more than 2.5 standard errors. **The playouts get the credit** if that mean also leads the control's by more than two.
+- **If it helps,** a pilot of labels on its own positions comes next, with its own plan. If the control gains and the playouts add nothing, copying the stronger search is the thing to do more of.
+- **Beside it:** each seed, plain differences, the lead over C, Tetris rate, NES score, topping out, average luck.
+- **Weak points:** the positions come from the large networks' races, and the playouts are by the large network, so they say what a landing is worth to a better player than this one. The start was picked as the best of four partly on these races, which flatters it, not the fits. The held-out set picks among six, which flatters its fall a little; the races don't depend on that. If it helps, a claim that it's the best small player still needs fresh races.
+- **Expected:** the error falls by about 10%, and +0.1 Tetrises, for the control about as much.
+
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 
 The best 340 player, but at each close call it plays its best landings out while it plays, and takes the one that does best. No network is taught anything. Requested by the coordinator. [The earlier studies](RESULTS.md#how-much-is-left-to-gain-at-340-pieces) of an older player changed one move at a time and never raced such a player.

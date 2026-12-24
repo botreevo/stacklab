@@ -1369,6 +1369,8 @@ How large a handicap makes the player that aims to win and the same network aimi
 
 ## Where does playing to win get its edge? (fixed 23 December, 21:00 UTC, before any of its test games)
 
+**Done, 24 December, 00:24 UTC: [+2.5 ± 0.4, about half of it from behind and half from level](RESULTS.md#where-playing-to-win-gets-its-edge).** The games took 3 h 23 min.
+
 [Aiming to win](RESULTS.md#playing-to-win-with-the-new-best-network) beats the best 340 player 52 to 48 from uneven starts. From empty boards it's only shown to be [+0.9 ± 1.1](RESULTS.md#handicapped-games-first-round). Is there an edge from empty boards too, and does it arise when behind, level or ahead? Requested by the coordinator. Turbo6.
 
 - **Players:** as in the handicap round's games with even pieces. The best network at 340 pieces with its pruner and table, 130 lines, search up to three ahead. One aims for Tetrises at price .00028, the other to win with its own correction at .0017. On 200 development deals they took 2.85 and 2.89 ms a move.

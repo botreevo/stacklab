@@ -1602,6 +1602,17 @@ The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tet
 
 **Starts:** seeds 71 to 74, 4,000 updates each. One counts if at least 20% of its lines are Tetrises and columns 1 and 10 together have at least half of them. The lowest seed that counts goes on. If none does, seeds 75 to 78 with `EDGE=1`, then the largest share in those columns. While the price is on its floor the target changes nothing, so these starts would do for 60 or 70% too.
 
+**The starts (00:34 UTC, 24 December): seed 71 goes on.** 300,000 pieces each, without search, with the price on its floor of 10 since about 3,500 updates:
+
+| Seed | Tetris rate | Column 1 | Column 10 | Together | Largest column between |
+|---|---:|---:|---:|---:|---:|
+| 71 | 54.4% | 30.2% | 24.1% | 54.3% | 7.5% (3) |
+| 72 | 51.6% | 13.6% | 57.7% | 71.3% | 5.2% (8) |
+| 73 | 56.0% | 26.8% | 22.7% | 49.5% | 10.0% (6) |
+| 74 | 63.0% | 29.5% | 49.2% | 78.7% | 4.0% (8) |
+
+71 counts narrowly and is the lowest that does. 74 looks the best placed, with the highest rate and the clearest well, but the rule doesn't look at that and it stays as written.
+
 **Can the price hold the rate?** A look at 12,500 updates, over the last 2,000:
 
 - **Holds:** the price is off its floor and clean play averages within 1 point of 65%. It trains on.

@@ -231,7 +231,7 @@ static struct {
 } shares[CACHES][THREADS] __attribute__((aligned(64)));
 #define cache caches[cacheAt]
 #define share shares[cacheAt][me]
-#if SWIFT && FAST && !CLOCKED && !BUDGETS && !TOLD && D%16==0
+#if SWIFT && FAST && !CLOCKED && !BUDGETS && !TOLD && HID%16==0
 #define SWIFTVALUE SWIFT
 #define KEEPCLOCK (!DIAL&&THREADS==1) // a dial's inputs change with the price
 static int tabled; // how many times a cache was filled

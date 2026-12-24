@@ -1490,6 +1490,8 @@ The pruner's fit now takes [10 minutes, not 50](RECIPE.md#a-shorter-pruner-step)
 - **Limits known now:** one seed and one copy of each. The whole player with new settings was played out with the old pruner. Its training is the same run, so this isn't a new seed.
 - **Expected,** behind the record: 0.7 at 2.4 hours, 0.35 at 5 with either split, 0.18 for both whole players.
 
+**Done 14:40 UTC.** Behind the record: 0.55 ± 0.02 at 2.4 core-hours, 0.33 ± 0.02 at 4.9 with more training, 0.27 ± 0.02 at 5.7 with playouts, 0.18 ± 0.02 whole with the new settings, 0.17 ± 0.02 as first run. New settings less old: −0.006 ± 0.017, low end −0.040, which just misses the rule. [Write-up](RECIPE.md#what-less-training-buys).
+
 ## Can the recipe's pruner step be cut, or dropped? (fixed 24 December, 06:14 UTC, before any of these pruners, tables or races)
 
 In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this step takes 77 of 200 minutes, mostly a fit on one core, and its own pruner and table cost 0.030 ± 0.012 against borrowed ones. Requested by the coordinator. All on the finished player, `models/playouts/simple-20261224.bin`. Only its search changes.

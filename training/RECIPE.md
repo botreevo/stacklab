@@ -18,7 +18,7 @@ It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, A
 4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
 5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
 
-**What it costs:** 3.3 hours on four cores, 13.3 core-hours held and 10.1 used. That was with a longer pruner fit. [The shorter one it has now](#a-shorter-pruner-step) should take 40 minutes off.
+**What it costs:** about 2.4 hours on four cores, 9.6 core-hours held. That's added up from parts: the two whole runs so far had a longer pruner step, and the first took 3.3 hours and 13.3 core-hours. **Stopping sooner costs little:** 0.55 Tetrises behind the record network for 2.4 core-hours, about 0.3 for 5, and 0.18 for 9.6. [The curve](#what-less-training-buys).
 
 **What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from two new seeds](#the-whole-command-from-a-new-seed). The second made 24.20, 0.19 ± 0.01 behind. The settings are in [`tools/simple.sh`](tools/simple.sh).
 
@@ -757,12 +757,36 @@ The finished player of seed 20261224 with different searches. 340 pieces, blocks
 
 - **Two things made the fit quicker:** half the steps, 19,250, and four threads for one. It took 610 s for 3,000. That takes 40 minutes and 2.7 core-hours held off the recipe. [`tools/simple.sh`](tools/simple.sh) now does this. It hasn't yet been run whole from a new seed with it.
 - **Without a pruner,** the network values every landing of every reply, 3,601 boards a move against 1,424. It can only afford to look further at 6.6 replies, not 10.7. Looking into one landing per reply was chosen over two on blocks 248–255 (+0.031 ± 0.027). Three wasn't tried.
-- **The stopping table hardly matters.** With the borrowed table, 88% of races ended with the same points and lines as with its own. Doubling the price of a look, which means much less searching, still left 62% the same on one block. So a cheaper table is being tried.
+- **The stopping table hardly matters.** With the borrowed table, 88% of races ended with the same points and lines as with its own. Doubling the price of a look, which means much less searching, still left 62% the same on one block. So the table now comes from 5 minutes of records, not 20: +0.002 ± 0.003 against the full one, on blocks 288–295, 2,048 races a side. [Those races](results/tetris-full/quarter-records-races.csv.gz).
 - **So the first seed's 0.030 loss to a borrowed search wasn't its table.** More labels might win back some of it: 0.021 is within two errors of nothing.
 - **Topping out:** 16.3% for the recipe's own search, 15.9% with the shorter fit, 17.0% with no pruner.
 - **Limits:** one network, and one fit of each kind. The playouts used the first pruner for everyone.
 
 [Every race with its luck](results/tetris-full/pruner-step-races.csv.gz), [the choosing races](results/tetris-full/pruner-step-choosing.csv.gz), [prices](results/tetris-full/pruner-step-prices.csv), [fits](results/tetris-full/pruner-step-fits.csv), [`tools/pruner_step.py`](tools/pruner_step.py).
+
+#### What less training buys
+
+**A quarter of the hours gets most of the way: 2.4 core-hours from random weights make a player 0.55 ± 0.02 Tetrises a race behind the [record network](RESULTS.md#a-second-record-in-tetrises), 23.86 against 24.40.** Four times that gets to 0.18 ± 0.02. [Fixed beforehand](PLAN.md#what-does-less-training-buy-fixed-24-december-1105-utc-before-any-of-these-players-or-races), to be read as a curve.
+
+All from saved states of seed 20261224, each with its own pruner and table made by `tools/simple.sh`. 340 pieces, blocks 16–31, 4,096 paired races a side, luck taken out, equal time. ± is race luck.
+
+| Core-hours held | Clock, 4 cores | Training | After it | Tetrises | % of 34 | Behind the record | 95% range |
+|---:|---:|---:|---|---:|---:|---:|---:|
+| **2.4** | 0.6 h | 9,600 updates | pruner and table | 23.86 | 70.2 | **0.55 ± 0.02** | 0.51 to 0.59 |
+| **4.9** | 1.2 h | 52,800 | pruner and table | 24.08 | 70.8 | **0.33 ± 0.02** | 0.29 to 0.37 |
+| **5.7** | 1.4 h | 28,800 | pruner and table, playouts | 24.13 | 71.0 | **0.27 ± 0.02** | 0.23 to 0.31 |
+| **9.6** | 2.4 h | 105,600 | all, the recipe as it is now | 24.23 | 71.3 | **0.18 ± 0.02** | 0.14 to 0.22 |
+| 13.3 | 3.3 h | 105,600 | all, as first run | 24.23 | 71.3 | 0.17 ± 0.02 | 0.14 to 0.21 |
+
+Hours are for the whole run. The first two add 0.1 for setting the price. The 9.6 is added up: its training, playouts and fit are the first run's, and its search step is the time that step took here.
+
+- **Playouts or more training, at about 5 hours:** the player with playouts leads by 0.054 ± 0.019, but it also held 0.9 core-hours more. The machine ran at about half speed during its playouts, and at the first run's speed it would have been 5.3. More training would have closed some of the gap, so this doesn't settle which is the better use of the time.
+- **The new settings against the old: −0.006 ± 0.017, 95% range −0.040 to +0.027. By the rule fixed beforehand that just misses "no worse",** as the range had to stay above −0.04. The shorter fit passed with twice the races, and the shorter records passed too, so they stay in the recipe for now. A whole run from a new seed is the real test, and Turbo12 is making it.
+- **Plain differences,** luck left in, ± 0.06: 0.59, 0.46, 0.26, 0.13 and 0.15 behind, in the table's order.
+- **Expected beforehand:** 0.7, 0.35, 0.35 and 0.18. Short training did better than I thought.
+- **Limits:** one seed. Two whole runs landed within 0.02 of each other, but networks of this recipe have differed by up to 0.09 with the same search. The 9.6 player was played out with the old pruner.
+
+[Every race with its luck](results/tetris-full/less-training-races.csv.gz), [the time of every part](results/tetris-full/less-training-cost.csv), [prices](results/tetris-full/less-training-prices.csv), [`tools/less_training.py`](tools/less_training.py). The three earlier players are in [`models/less-training`](models/less-training), and the shorter pruner and table in `models/pruner/simple-20261224-short-fit-medium.net` and `models/adaptive/simple-20261224-quarter-three-ahead.txt`.
 
 ### The starting scale and the staggered clocks: the rule, written before the runs
 

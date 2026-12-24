@@ -19,6 +19,7 @@
                piece at that place in the judge's order for its own board, best first, ties by a shared shuffle. RANK=judge.so and
                RANK_MODEL are another judge for the order; the first one still says what luck was worth
    TRACE=file writes that game: race, piece number, piece and the seven odds.
+   MOVES=file writes every move, for dropjudge.c: pieces left, piece, rows before and after. The last piece is then always an I.
 
    LUCK=1 adds a last column, the race's luck: over all its pieces, what the judge says the piece dealt was worth, less the
    average over the seven at the odds dealt. It averages 0 whatever the judge. With a judge built for Tetrises only it's in
@@ -107,6 +108,7 @@ int main(int argc,char **argv){
  if(getenv("RANK")){void *other=dlopen(getenv("RANK"),RTLD_NOW|RTLD_LOCAL);if(!other){fprintf(stderr,"%s\n",dlerror());return 1;}
   ((void(*)(const char*))dlsym(other,"judgeOpen"))(getenv("RANK_MODEL"));rank=(void(*)(const uint16_t*,double*))dlsym(other,"judgeRisks");rankLeaves=(void(*)(int))dlsym(other,"judgeLeft");}
  assert(!byPlace||(!budget&&!favour&&!strength&&!sure));
+ FILE *moves=getenv("MOVES")?fopen(getenv("MOVES"),"w"):0;
  FILE *trace=getenv("TRACE")?fopen(getenv("TRACE"),"w"):0,*other=matched?fopen(getenv("FOLLOW"),"r"):0;assert(!matched||other);
  static struct {int piece;double p[7];} theirs[20000];int theirCount=0,held=0,pr=-1,pn=0,pq=0;double pp[7];assert(length<=20000);
  for(int race=first;race<=last;race++){
@@ -133,7 +135,9 @@ int main(int argc,char **argv){
    else if(lucky){double mean=0;for(int i=0;i<7;i++)mean+=p[i]*x[i];luck+=(budget?x[piece]-mean:mean-x[piece])*.001;}
    if(trace)fprintf(trace,"%d,%d,%d,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g,%.9g\n",race,n,piece,p[0],p[1],p[2],p[3],p[4],p[5],p[6]);
    if(!piece&&need)need--;odd^=piece==6;toCome=length-1-n;
-   Board a=place(b,piece);died=a.finished;n++;if(!died)clears[a.linesCleared]++;if(!died&&a.linesCleared==4)last4=n;
+   if(moves&&n==length-1)piece=0;
+   Board a=place(b,piece);if(moves){fprintf(moves,"%d %d ",length-n,piece);for(int i=0;i<20;i++)fprintf(moves,"%03x",b.rows[i]);fputc(32,moves);for(int i=0;i<20;i++)fprintf(moves,"%03x",a.rows[i]);fputc(10,moves);}
+   died=a.finished;n++;if(!died)clears[a.linesCleared]++;if(!died&&a.linesCleared==4)last4=n;
    b=a;b.linesCleared=b.score=b.tetrises=0;
   }
   if(!every){printf("%d,%d,%d,%d,%d,%d,%d,%d,%d",race,clears[4],40*clears[1]+100*clears[2]+300*clears[3]+1200*clears[4],n,died,clears[1],clears[2],clears[3],last4);if(lucky)printf(",%.4f",luck);if(lucky&&places)printf(",%.5f",spread);puts("");}

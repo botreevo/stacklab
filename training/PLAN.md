@@ -3409,6 +3409,8 @@ The marks were less than 10% more climbs with an error of 5% or less, and no mor
 
 **The longer-trained network's price (13:40 UTC).** `3@-16+2x3@-12` with the fix, 2 million pieces on play seed 61: a Tetris rate of 40.52% at 1.7 times its price, 39.82% at 1.85 and 39.17% at 2. So 1.81 times, for 40.0%. Seed 53 is started now with the present pruner at 90%, so as not to leave the machine idle while Turbo9 checks that pruner on this network. If the check fails by the rule below, those lives are thrown out, whatever they are, and all four seeds are played with what replaces it.
 
+**Two rules disagree on whether the pruner carries over (13:50 UTC, seed 53 running and unread).** By the rule below, which judges the 90% in use, it does: 98.1 ± 0.7% of the gain kept under -14 against 99.3 ± 0.1%, 1.7 joint errors less, and as much or more in the other two places. By [Turbo9's](#can-a-pruner-make-the-endless-players-search-cheap-fixed-24-december-1111-utc-before-any-labels-or-training), fixed at 13:30, which asks at every share, it fails at 95%, by 2.2. The rule below was the one fixed for these lives, so I proposed that the present pruner stands for seeds 53 to 56. **The coordinator agreed at 13:49,** still with no life read: any loss makes the figure too low, not too high. Turbo9 plays 55 and 56.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.
@@ -3569,6 +3571,9 @@ Pooled over the three pairs, pruned lives are 18% shorter, 1.9 joint errors. Aft
 - **Change at 13:23 UTC, before the last stage of the first such life began:** my lives with the fix use replays 10, 20, 20, 10, not 20 in the last stage. Replays are mostly boards above -10, which the fix searches whole, so they take about as long as unpruned ones. The joint error with an unpruned life is mostly the unpruned one's, so little is lost.
 - **Full lives with the fix on `steady40-54` are off** (the coordinator, 13:26 UTC). Turbo5 instead compares how often each player climbs into danger. My one life, in its last stage, is finished as a check when there's room.
 - **Does this pruner carry over to `steady40-61-long`? (fixed 13:30 UTC, before its offline comparison)** Same comparison, that network and its price, boards on the way to danger from its own play. Only boards up to log risk -10 count, as the rest are searched whole. It carries over if, one ahead at each share, the gain kept in ordinary play and towards danger, under -14 and from -14 to -10, is nowhere lower than for `steady40-54` by more than two joint errors. If it is, I teach a new one from that network's labels, by the same recipe, and it's used if it keeps more.
+- **It doesn't carry over, by the letter of that rule (13:48 UTC).** In ordinary play with the risk under -14, at a 95% share, it keeps 99.19 ± 0.26% on the longer-trained network against 99.77 ± 0.06%, 2.2 joint errors less. At the 90% in use it's 98.13 ± 0.66% against 99.28 ± 0.12%, 1.7 less. From -14 to -10, and towards danger, it keeps as much or more. The difference matters little: no search costs only 3 points a move there, so the 90% share loses about 0.06. But the rule is the rule, and a new one takes half an hour. [Data](results/endless-pruner/longer/).
+- **The new one replaces it if (fixed before its labels were made)** at 90%, one ahead, on the same boards, it loses fewer points a move in ordinary play up to -10, and towards danger from -14 to -10 it isn't worse by more than two errors. Otherwise the present one is used for this network.
+- **Settled at 13:49 UTC: the present pruner stands for seeds 53 to 56.** Turbo5 had fixed a rule for these lives at 12:58 UTC, before mine and before any of these figures: judge only the 90% in use, up to -10 ("Does the pruner carry over?", above). By that it passes, and I hadn't seen it when I wrote mine. Both verdicts are given here. No life on this network had been read by either of us. The teaching was stopped a minute in; a pruner of its own is a separate question, for after the lives.
 
 ## Luck counted as push: what TurboStack deals today, and myths at the same push (fixed 24 December, 12:52 UTC, before any hunt was played; the app's levels 1, 2 and 5 had been)
 
@@ -3591,6 +3596,14 @@ Andrew's question, through the coordinator. **Measuring only:** nothing is built
 - s for a wanted push is found by playing: a grid of s, a line between the logarithms, then the final games on other deals. The push really dealt is given with each result, and must be within 3% of what was wanted.
 
 **Without finding s by playing:** (a) R is the root mean square of (worth less the seven's average) at level 0, and s = push / R at every level, in both games. (b) Every deal scaled by its own spread, in the hunt only. A deal where all seven are worth the same can't be given any push and counts with 0.
+
+**Changed at 13:27 UTC, after the rough table, by Andrew through the coordinator: in the hunt, worth is the chance itself, not its logarithm.** No floor, and 0 for a piece that ends the hope. So x = s times (chance less the seven's average). The logarithm runs were stopped, the second floor dropped.
+
+- **First, old beside new** at levels 0, 1, 2, 5, 10 and 20: old is `ten-luck.js`'s own odds and powers, new is this rule at push level x P5 / 5. Same draws, player, solver and games on both sides, and one level 0. Two tables, one for each way of dealing the third from last, never mixed.
+- **Worth is in real units:** 12.25 times the plain chance, the chance of ten at level 0 with the last three dealt as there. It's the same in both tables, so that they come from the same games. For the second table that isn't quite the true chance over the last few pieces.
+- Strengths were set on deals 400,000 on, and the tables use 100,000 to 105,999.
+- Then the negative levels, where in the hunt the push lands, how the network's chance and the exact one compare on the same deals with 4 to 8 pieces to come, and (a) and (b) with this rule. (a)'s R comes from level 0 on deals 500,000 on.
+- **In the TurboStack game too:** today's levels, the straight line through P5 and, at +10 and +20, a strength in proportion to the level (6.9 x level / 5), all on the same draws.
 
 ## Teaching the 10,000-piece dial what its own search finds (fixed 24 December, 13:45 UTC, before any labels to learn from)
 
@@ -3619,5 +3632,9 @@ The 340 record came from teaching the network what its search finds behind the b
 - **Before the fit** I read Turbo3's result for the endless player, which learns from its own search while playing. If the taught player there is no better than its control, I say so to the coordinator before racing.
 
 **Expected:** 1 to 3 Tetrises, so the race may well end between the marks. At 340 pieces this step gave 0.04 of a Tetris, but one death there costs little, and here 7% of races end early.
+
+**Stop 1 passed, read once, 13:48 UTC:** 13.0 ± 3.6 Tetrises a race, against 2. On 3,200 ordinary positions the search 5 ahead prefers another of the three landings 4.9% of the time. As said, that's its own opinion of the best of three, so it is a ceiling and not a forecast. On 1,280 dangerous ones it's 0.037 ± 0.016 Tetrises a move, 7.2% of the time.
+
+**Stop 2 made clearer, 13:52 UTC, before the fit:** the squared error of points and of log risk must each fall for all three kinds, and that of worth for *race* and *danger*. At *any price*, worth is ruled by a few doomed boards at 60,000 Tetrises a life: its correction is 234 Tetrises on average on a trial part, against well under 1 on ordinary race boards. I saw this in a 300-step trial on two small parts, where worth at any price got worse while points got better.
 
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.

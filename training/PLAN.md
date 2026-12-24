@@ -3667,6 +3667,10 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 - **A slip in this plan:** I wrote that the 40% player searches 1 move in 3,000 to 4,000 whole. That was `steady40-54` with less search. This one is above -10 only 1 move in about 20,000. I keep to 1 in 3,000 to 4,000 for the others as written (about 1 in 3,000), so they're a little safer from the pruner's mistakes than the 40% one. It's paid for in their time.
 - **Levels** are where replays start and stages end. They follow each player's own scale of risk, since the usual -13 to -4 would put nearly every board of the dials in danger.
 
+**Lives done (20:02 UTC):** 53.4M at 30%, 11.1M at 50%, 0.79M and 0.72M at 60%. [The curve](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40).
+
+**Real lives at 60%, fixed at 20:03 UTC before any was played:** 200 million pieces by each dial, streams 257001 and 357001 on, about four hours. The estimates expect 15.1 deaths and 16.7, or 31.8 together. All of it counts. It holds if the two together make 22 to 46, two joint errors either way.
+
 One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
 
 - **30%:** `steady40-61-long` at a few times its price.

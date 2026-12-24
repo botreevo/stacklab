@@ -1393,7 +1393,7 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 **The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. The long finish is training.
 
-## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:30 UTC, before any of these starts)
+## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:20 UTC, before any of these starts)
 
 At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-at-full-length) loses little and is quicker. Does that carry over to endless play, with [the one-stage recipe](#an-independent-start-at-a-40-tetris-rate-fixed-23-december-1429-utc-before-any-of-these-starts)? Requested by the coordinator.
 
@@ -1407,6 +1407,15 @@ At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-
 1. A start counts if at least 20% of the lines it clears in 300,000 pieces of clean play are Tetrises, and columns 1 and 10 together have at least half of its Tetrises. The lowest seed that counts goes on. Strength isn't looked at.
 2. If none counts but at least one makes 20%, seeds 85 to 88 do the same with `EDGE=1`. If none of those counts either, the start with the largest share in columns 1 and 10 goes on, and the result is reported as that.
 3. **If none makes 20% Tetrises, it stops there** and is reported as a failure of rows only with this recipe.
+
+**The starts (00:33 UTC): none counts, so seeds 85 to 88 run with `EDGE=1`.** All four make Tetrises, so rule 3 doesn't apply, but none has settled on an edge. Share of Tetrises by column, 300,000 pieces each:
+
+| Seed | Tetris rate | Column 1 | Column 10 | Together | Largest column between |
+|---|---:|---:|---:|---:|---:|
+| 81 | 49.3% | 21.7% | 22.9% | 44.6% | 9.0% (3) |
+| 82 | 51.2% | 8.2% | 24.4% | 32.6% | 11.7% (8) |
+| 83 | 50.5% | 15.9% | 16.6% | 32.5% | 14.7% (6) |
+| 84 | 51.2% | 26.2% | 9.6% | 35.8% | 10.8% (3) |
 
 **Judging, against the second start's short finish,** `models/tetris-s24-36-24-96-steady40-61-short.bin`, 19,500 updates: 4.07M Tetrises a life (3.39–4.88M) by replay on seeds 47 and 48.
 

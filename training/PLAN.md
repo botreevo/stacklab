@@ -3671,6 +3671,8 @@ Both asked by the coordinator, after the longer-trained network's four lives of 
 
 **Real lives at 60%, fixed at 20:03 UTC before any was played:** 200 million pieces by each dial, streams 257001 and 357001 on, about four hours. The estimates expect 15.1 deaths and 16.7, or 31.8 together. All of it counts. It holds if the two together make 22 to 46, two joint errors either way.
 
+**Stopped by the coordinator (20:04 UTC), after about a minute and with no stream finished.** The check at a 59% rate already covers the method, and the machine goes to the question below.
+
 One point a rate, beside the 40% one. **Networks that can play them,** by their rate tables and the scan above:
 
 - **30%:** `steady40-61-long` at a few times its price.
@@ -3682,6 +3684,22 @@ One point a rate, beside the 40% one. **Networks that can play them,** by their 
 - **Price** for the rate within 0.5 points, from 2 million pieces on play seed 61, set before any life. Then nothing is tuned.
 - **Lives** on seeds 57 and 58, replays 10, 20, 10, 10. At 60% both dials are played and both are shown, with neither called the best unless it's played again on fresh seeds, 59 and 60, and then that life is the one given. That rate also gets real lives, to 30 deaths or more.
 - **Stops** after those: one pass, no second try at a rate. If a rate's time can't be brought to 110 µs, or a pooled error is over 20%, it's said so and left.
+
+## Is a network trained for 50% much better there than the 40% one at another price? (fixed 24 December, 20:04 UTC, before any of its training)
+
+At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40), a quarter of what it makes at 40%, but it was never trained for that. A small fair pair, asked by the coordinator, before anyone thinks of a long run at 50%.
+
+- **Trained for 50%:** `AIM=.5 SWIFT=1 ALL=19500 tools/endless40.sh`, from random weights, seed 61. It's the recipe and seed of `steady40-61-short` in everything but the rate its price aims at.
+- **Against:** `models/tetris-s24-36-24-96-steady40-61-short.bin`, 19,500 updates at 40%, at whatever price gives 50%.
+- **Same build?** Seed 61 at 40% is trained beside it for the 4,000 updates of the short start. Its log must match the stored one, or I find out why before going on.
+- **Its well:** columns 1 and 10 together must have at least half of its Tetrises after 4,000 updates, the rule the 40% start passed. Seeds 62 and 63 are started at 50% as well. If 61 fails, the lower of those that passes goes on, and the pair is then said to differ in seed too. If none passes, I carry seed 61's 40% start on with the price aiming at 50%.
+- **Player:** as on the curve. Best 3 on every board one ahead, 90% of the pruner's odds, `endless-steady40-54-by-losses-1.net` for both. Two ahead on about the riskiest 1 board in 1,000, a whole search on the riskiest 1 in 3,000 to 4,000, each by its own scale of risk.
+- **Time:** both timed in turns with the 40% player and scaled to its 101.9 µs. Both between 95 and 110, and within 5% of each other.
+- **Price:** each at 50 ± 0.5% over 2M pieces on play seed 61. All set before any life.
+- **Lives** by [`searchlives.py`](tools/searchlives.py), replays 10, 20, 10, 10, on replay seeds 57 to 60, new to both networks. All four are played whatever the first ones say. I expect an error of about 7% each, or 10% on the ratio.
+- **It passes** if the network trained for 50% makes at least 1.5 times the Tetrises a life, and the lead is over three errors. Then a long run at 50% is worth thinking about. One truly 1.5 times as good passes about half the time, one 1.8 times about 19 in 20. Below 1.5 the 40% network at another price is good enough for now.
+- **What it can't show:** training luck, as it's one seed each. The two 40% starts taken to 50,000 updates were 1.1 times apart.
+- **Cost:** about 8 core-hours to train and 9 to judge.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 

@@ -5271,6 +5271,30 @@ The record player is always told 340 pieces are left while there are more, which
 
 [Every changed choice](results/middle/choices.csv.gz), made by [`results/middle/make.py`](results/middle/make.py). By [`tools/middle.sh`](tools/middle.sh) and [`tools/middlegate.sh`](tools/middlegate.sh).
 
+#### Fewer playouts on calm boards, and more positions
+
+**At 1,000 pieces, 16 playouts on dangerous boards and 8 on the rest give the same error as 32 everywhere for about half the playouts, if there are two thirds more positions. Playing out only some of the calm boards is no better, and can miss a rare big loss.** By Turbo8, 24 December, from the playouts above, so no new play.
+
+Dangerous here means 13 rows high or 5 covered gaps after either landing, known before any playout. That's 23 to 35% of the changed choices and about 85 to 95% of the variance.
+
+| Playouts, dangerous | Calm | Playouts used | Error | Positions for the same error | Playouts for the same error |
+|---:|---:|---:|---:|---:|---:|
+| 32 | 32 | 1 | 1 | 1 | 1 |
+| 32 | 32, on 1 in 4 | 0.47 | 1.14 | 1.30 | 0.60 |
+| 32 | 8 | 0.47 | 1.13 | 1.28 | 0.59 |
+| 16 | 16 | 0.50 | 1.21 | 1.47 | 0.74 |
+| **16** | **8** | **0.32** | **1.29** | **1.66** | **0.53** |
+| 16 | 4 | 0.23 | 1.42 | 2.04 | 0.47 |
+| 8 | 4 | 0.16 | 1.69 | 2.87 | 0.46 |
+
+Means over the four networks, as shares or multiples of the first row.
+
+- **Calm boards do hide big ones:** up to about 2,100 points for one choice, against 12,400 on dangerous boards. One in four at four times the weight would sometimes count such a board four times and mostly not at all. Playing them all, fewer times, needs no weights.
+- **The saving in time is smaller,** as more positions need more races and more choosing. For this gate it would be about a tenth. It's large only against many playouts a position: about half the variance at 32 is which boards came up, and no number of playouts on them takes that away. By this reckoning 256 on every board costs about eight times as much as 16 and 8, for the same error.
+- **What this can't tell:** the limits of 13 rows and 5 gaps were chosen on these same playouts. They're one choice of record network and its copies, at 30 pieces. Nothing here was checked at 340 pieces.
+
+`PLAYOUTS=16 CALM=8` in [`tools/middlegate.sh`](tools/middlegate.sh); `risky` in [`tools/middlegate.py`](tools/middlegate.py) is the test. [Table](results/middle/spend.csv) by [`spend.py`](results/middle/spend.py).
+
 ### A third round, and the best small network
 
 **A sharper target and more training take another 14% off the value the 340 pruner loses, 53% off the record player's in all. The same recipe takes 60% off for the best small network, but that's worth only 0.017 ± 0.004 Tetrises a race to it.** By Turbo9, 24 December ([third round](PLAN.md#a-third-round-at-340-pieces-to-settle-the-method-fixed-24-december-0852-utc-before-any-of-it-is-trained), [small network](PLAN.md#the-same-for-the-best-small-network-fixed-24-december-0725-utc-before-any-labels)). Neither is raced yet.

@@ -1,7 +1,7 @@
 /* Games by the TurboStack app's rules: 130 lines cleared, a stack over 15 rows, or a piece with nowhere to go. 40/100/300/1200 points.
    Luck deals each piece with odds in proportion to exp(pull x best points now and to come / SCALE), points by a judge that's the same for every player.
    appluck play JUDGE PLAYER SLIP PULL FIRST GAMES     a line for each game
-   JUDGE, PLAYER: zen (zen.bin, 4,993 weights, up to 100 pieces ahead), roll (the same, always 100 ahead), dist5 or dist5b (its first or second value)   env: DATA=directory with zen.bin (../models/38.bin) and dist5.weights (from the app's models)  SCALE=3700  SECOND=judge, a second opinion on the luck
+   JUDGE, PLAYER: zen (zen.bin, 4,993 weights, up to 100 pieces ahead), roll (the same, always 100 ahead), dist5 or dist5b (its first or second value), nes (app/nes-value.weights, told the pieces left as app/README.md says), next (the same, always 100 ahead and never below 0)   env: DATA=directory with zen.bin (../models/38.bin) and dist5.weights (from the app's models)  SCALE=3700  SECOND=judge, a second opinion on the luck
    At a pull of 0 pieces are the app's own: floor(7 x the mulberry32 draw). Otherwise the same draw is cut up by the odds in the order IOJLSZT.
    game,points,tetrises,lines,pieces,end (0 lines, 1 stack, 2 no room),luck in points: each piece's worth less the even average, variance: the even odds' variance of that added up,
    least and most: the extreme odds,[second luck, second variance] */
@@ -42,16 +42,19 @@ static float dist(const Board*b,int head){
  int l=room?MAXLINES:MAXLINES-b->linesCleared;float e[3]={l/130.f,(l<10?l:10)/10.f,l<=4};for(int i=0;i<3;i++,at++)for(int k=0;k<64;k++)h[k]+=e[i]*d1[at][k];
  for(int k=0;k<64;k++)h[k]=lr(h[k]);memcpy(g,b2,256);for(int i=0;i<64;i++)for(int k=0;k<64;k++)g[k]+=h[i]*d2[i][k];
  float v=ob[head];for(int k=0;k<64;k++)v+=(lr(g[k])+h[k])*ok[k][head];return 1000*v;}
+#include "nesvalue.h"
+static float curve(float x){return 500*(x+sqrtf(x*x+.01f));} // thousands to points, never below 0
 static int over(const Board*b){return b->finished||(!room&&b->linesCleared>=MAXLINES);}
 static float worth(Judge j,const Board*b){ // points so far and to come
  if(j.zen==2)return b->finished?b->score:b->score+zen(b,100); // the app's own function as it is: the end of the game isn't seen
+ if(j.zen==3)return b->finished?b->score:b->score+curve(nes(b,100));
  if(over(b))return b->score;
  if(!j.zen)return b->score+dist(b,j.head);
- int c=0;for(int i=0;i<20;i++)c+=__builtin_popcount(b->rows[i]);int n=(10*(MAXLINES-b->linesCleared)+84-c)/4;return b->score+zen(b,n<1?1:n>100?100:n);}
+ int c=0;for(int i=0;i<20;i++)c+=__builtin_popcount(b->rows[i]);int n=(10*(MAXLINES-b->linesCleared)+84-c)/4;if(j.zen==4){n=room?340:n+0;n=n<1?1:n>340?340:n;return b->score+1000*nes(b,n);}return b->score+zen(b,n<1?1:n>100?100:n);}
 typedef struct{int n;Board a[7][256];float best[7];int at[7];int count[7];}Look;
 static void look(Judge j,const Board*b,Look*l){for(int p=0;p<7;p++){int n=l->count[p]=choices(b,p,l->a[p]);assert(n<=256);l->best[p]=b->score;for(int i=0;i<n;i++){float v=worth(j,&l->a[p][i]);if(!i||v>l->best[p])l->best[p]=v,l->at[p]=i;}}}
 #include "slips.h"
-static Judge judge(const char*s){Judge j={0};if(!strcmp(s,"zen"))j.zen=1;else if(!strcmp(s,"roll"))j.zen=2;else if(!strcmp(s,"dist5b"))j.head=1;else assert(!strcmp(s,"dist5"));return j;}
+static Judge judge(const char*s){Judge j={0};if(s[0]=='n'){static int open;if(!open)nesOpen(getenv("NES")?getenv("NES"):"app/nes-value.weights");open=1;}if(!strcmp(s,"zen"))j.zen=1;else if(!strcmp(s,"roll"))j.zen=2;else if(!strcmp(s,"next"))j.zen=3;else if(!strcmp(s,"nes"))j.zen=4;else if(!strcmp(s,"dist5b"))j.head=1;else assert(!strcmp(s,"dist5"));return j;}
 #ifndef APPLUCK_PARTS
 int main(int argc,char**argv){
  initTables();zenOpen();distOpen();

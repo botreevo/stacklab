@@ -66,7 +66,7 @@ for level in LEVELS:
     columns(len(MOVERS))
     for part in (0, 1):
         about = [('Red: where this player puts the piece. Blue outline: where full strength would. Solid blue: the same place.', NOTE[0]),
-                 (f'Not picked: random moments from the games of all {len(PLAYERS)} weak players in turn. {agreed} of the first {keep[-1]+1} boards were left out because all of them agreed with full strength. The eight boards are the same at every strength.', NOTE[1])][part]
+                 (f'Not picked: random moments from the games of all {len(PLAYERS)} weak players in turn. {agreed} of the first {keep[-1]+1} boards {"was" if agreed == 1 else "were"} left out because all players agreed with full strength. The eight boards are the same at every strength.', NOTE[1])][part]
         im, d, y = page(f'About {level} Tetris{"" if level == "1" else "es"} a game: moves {part*4+1} to {part*4+4}', about, level)
         for n in range(part*4, part*4 + 4):
             i = keep[n]; left, made, q, before = asked[i]; best = said['full'][i][0][1]; w = cells(before, best); show = []

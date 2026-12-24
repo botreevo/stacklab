@@ -1,0 +1,35 @@
+player,Tetrises,topped out %,covers a hole needlessly % of moves,the same in the first 20 pieces %,extra holes a time,moves between needless holes,loses .05 Tetrises % of moves,loses .5 % of moves
+goals network after 320 updates say .48,3.42,52,9.3,5.0,2.9,11,19.2,1.3
+points network seed 1 after 200 updates say .33,3.31,32,8.4,22.1,3.5,12,17.9,1.2
+points network seed 1 after 50 updates say .42,3.47,26,4.2,5.1,2.7,24,13.4,2.2
+points network seed 2 after 200 updates say .31,3.30,40,8.9,28.5,4.3,11,15.9,1.6
+238 weights seed 1 after 100 updates say .35,3.44,25,1.0,0.5,1.8,99,17.3,1.7
+238 weights seed 1 after 200 updates say .48,3.41,22,2.1,2.5,1.7,48,15.6,1.5
+238 weights seed 2 after 50 updates say .32,3.48,22,1.3,0.6,2.3,79,15.5,1.8
+goals network after 320 updates say .59,2.00,80,12.1,12.8,3.0,8,24.4,2.8
+points network seed 1 after 200 updates say .45,1.89,59,12.4,39.4,4.1,8,25.2,2.4
+points network seed 1 after 50 updates say .57,2.08,46,10.1,15.8,3.2,10,22.5,2.4
+points network seed 2 after 200 updates say .48,2.02,63,10.7,33.6,4.3,9,22.3,3.4
+238 weights seed 1 after 100 updates say .55,2.02,44,2.2,1.9,1.5,46,29.5,1.4
+238 weights seed 1 after 200 updates say .83,2.06,11,4.5,6.7,1.7,22,25.6,1.6
+238 weights seed 2 after 50 updates say .52,2.01,32,2.4,1.0,1.9,42,27.9,1.5
+goals network after 320 updates say .99,0.98,95,21.4,48.0,4.6,5,39.8,9.8
+points network seed 1 after 200 updates say .6,1.01,70,14.8,46.0,4.3,7,30.1,3.6
+points network seed 1 after 50 updates say .68,0.92,58,16.4,36.5,4.0,6,29.0,3.0
+points network seed 2 after 200 updates say .74,1.02,70,14.6,41.8,3.8,7,30.7,4.3
+238 weights seed 1 after 100 updates say .76,1.01,48,2.8,3.8,1.2,35,38.7,1.2
+238 weights seed 1 after 200 updates say .97,1.11,4,6.6,10.2,1.8,15,31.3,2.0
+238 weights seed 2 after 50 updates say .72,1.07,22,2.7,1.8,1.3,37,36.3,0.9
+238 weights seed 3 after 50 updates say .56,2.12,40,8.4,13.7,3.3,12,20.4,2.7
+238 weights seed 4 after 50 updates say .45,1.98,39,6.4,8.9,1.5,16,25.1,1.3
+238 weights seed 5 after 50 updates say .49,2.02,64,3.0,2.0,2.1,33,29.4,1.6
+238 weights seed 1 after 50 updates say .3,2.22,46,2.6,1.5,2.0,39,26.8,1.2
+goals network early25 (models/opinions) weight 95,3.42,40,8.3,4.2,3.4,12,21.3,0.9
+goals network early25 (models/opinions) weight 150,2.08,62,11.9,8.6,2.9,8,27.8,1.7
+goals network early25 (models/opinions) weight 220,0.99,74,15.2,15.3,2.7,7,32.8,2.7
+goals network early50 (models/opinions) weight 46,3.44,32,7.3,4.3,3.2,14,21.1,0.9
+goals network early50 (models/opinions) weight 80,2.17,47,10.8,10.2,2.8,9,27.9,1.5
+goals network early50 (models/opinions) weight 115,0.94,67,14.4,18.4,2.5,7,33.5,2.4
+goals network early90 (models/opinions) weight 26,3.49,21,6.6,2.8,3.0,15,22.2,0.6
+goals network early90 (models/opinions) weight 52,1.98,30,9.1,5.6,2.6,11,28.4,1.0
+goals network early90 (models/opinions) weight 85,1.01,38,12.2,12.1,2.3,8,32.7,1.5

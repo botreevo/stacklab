@@ -1,0 +1,6 @@
+player,Tetrises,topped out %,covers a hole needlessly % of moves,the same in the first 20 pieces %,extra holes a time,moves between needless holes,loses .05 Tetrises % of moves,loses .5 % of moves
+seed 1 say .46,1.05,65,4.9,5.6,1.5,21,37.4,1.1
+seed 2 say .72,1.07,22,2.7,1.8,1.3,37,36.3,0.9
+seed 3 say .68,1.12,53,13.2,23.5,3.7,8,28.5,2.9
+seed 4 say .65,1.04,42,9.2,17.3,1.4,11,34.3,0.9
+seed 5 say .66,1.00,80,5.0,5.0,2.1,20,36.0,2.8

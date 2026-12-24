@@ -1,6 +1,6 @@
 # Luck for the TurboStack app
 
-Changes the odds of the next piece so that a whole game comes out as lucky as asked, from -2 to +2, by the app's own rules: 130 lines, 40/100/300/1200 points, over when a stack passes 15 rows. 0 is the ordinary even deal.
+Changes the odds of the next piece so that a whole game comes out as lucky as asked, by the app's own rules: 130 lines, 40/100/300/1200 points, over when a stack passes 15 rows. 0 is the ordinary even deal.
 
 It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`). There's nothing new to download.
 
@@ -9,32 +9,35 @@ It uses the app's Zen network exactly as it is (`Zen.forecast` in `src/zen.wac`)
 | `luck.js` | a reference to port from, one plain script |
 | `examples.json` | 56 boards with every number on the way to the odds |
 | `room-examples.json` | 160 turns of matches in rooms: every player's board, odds and piece |
+| `far-examples.json` | 100 boards from 2.5 to 1,000 either way, and 50 races from numbers that can be sent, 20 of them near-ties |
 | `check.js` | `node check.js` compares them all with `luck.js` |
 
 ## The calculation
 
-**In:** the board, the lines left, a level from -2 to +2. **Out:** seven odds in the app's piece order, I O J L S Z T.
+**In:** the board, the lines left, a level: any number, 0 for an even deal. **Out:** seven odds in the app's piece order, I O J L S Z T.
 
 1. At level 0, stop: every piece is 1/7, and the piece is drawn as it is today.
 2. For each piece, look at every landing in `board.placements(piece)`, slides and tucks included. A landing is worth the points it scores plus `Zen.forecast` of the board after it, lines cleared.
    - **It tops out:** only the points it scores, nothing to come.
    - **It finishes the 130 lines:** points plus the usual forecast, as if play went on.
 3. A piece is worth its best landing. A piece with no landing at all is worth 0, on the scale where the points already scored count as 0. It never came up in 44,800 games.
-4. Look up the pull for the level, on a straight line between these if it isn't one of them:
+4. Look up the pull for the level, on a straight line between these if it isn't one of them. Past +2 it's 2.4 and another 0.75 for each half step, past -2 it's -2.3 and another -0.8. There's no limit:
 
    | Level | -2 | -1.5 | -1 | -0.5 | 0 | 0.5 | 1 | 1.5 | 2 |
    |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
    | Pull | -2.3 | -1.5 | -1 | -0.5 | 0 | 0.5 | 1 | 1.65 | 2.4 |
 
-5. Each piece's odds are in proportion to exp(pull x (its worth - the best piece's worth) / 3700), then scaled to add up to 1.
+5. Each piece's odds are in proportion to exp(pull x (its worth - W) / 3700), then scaled to add up to 1. W is the best piece's worth when the pull is above 0, and the worst piece's when it's below. So the likeliest piece always gets exp(0) = 1, nothing overflows at any level, and there's always a piece to deal.
 6. Draw with the same single random number u the app draws now. Go through I O J L S Z T taking each piece's odds off u, and deal the first one that takes it below 0, or T if none does.
 
 - **Lines left aren't used.** Zen always looks 100 pieces ahead and doesn't know the game ends. Telling it made no useful difference: a strong player's average moved by about 1% at -2 and +2. Keep it as an input all the same, in case the judge changes.
-- **No floor.** Every odds is above 0 by itself. The smallest in 40,000 games at the levels other than 0 was 0.04%.
+- **No floor.** From -2 to +2 every odds is above 0 by itself. The smallest in 40,000 games was 0.04%. Far past that, odds can be 0 in 64-bit numbers.
 - **Precision:** Zen's sums are 32-bit as in the app, and the rest is 64-bit. Match the odds to within 0.000001.
 - **If Zen is ever replaced,** the 3700 and the table have to be measured again, and every seed deals differently.
 
 ## In rooms: everyone on one set of draws
+
+**Never send the waits below, or anything worked out from them, to a player's page.** `mix` runs backwards, so one wait gives away the match's seed, and with it every piece to come. They're for a referee that sends only the piece. To let a page work out its own next piece, use [numbers that are safe to send](#letting-the-page-work-out-its-piece). (The app team found this.)
 
 Each player has their own level, and so their own odds on their own board. One set of random draws a turn serves everybody, so players mostly get the same piece. Everyone at 0 gets exactly the pieces a room deals today.
 
@@ -54,12 +57,28 @@ For turn t (the first is 0) and a player with odds p, on the referee:
 - **At even odds nothing changes.** Today's piece always wins, and today's random numbers are used up as before. Level 0 needs no draw, no judge and no special case.
 - **It can be asked for in any order.** A turn's draws come from the seed and the turn number, not from what was dealt before, so players can go at any speed.
 - **How often two players get the same piece** on one turn, with odds p and q: the sum over i of 1 / (the sum over j of the larger of p[j] / p[i] and q[j] / q[i]).
-- **The seed has to stay with the referee.** Anyone who has it can work out what's coming.
 - **Lines left** is 130 all through a match, as the app has it. The odds don't use it.
 
-**The piece after this one can't be sent early any more.** Today a player is told two pieces, so that play never waits for the network. With luck the odds of the next piece come from the board this one leaves. So it can go out only once the move arrives.
+**The piece after this one can't be sent early any more.** Today a player is told two pieces, so that play never waits for the network. With luck the odds of the next piece come from the board this one leaves. So it can go out only once the move arrives, or the page has to work it out.
+
+### Letting the page work out its piece
+
+So that nobody waits for the network, the referee can send the next turn's random numbers early, and the page works out the piece as soon as it lands the one before. `luck.race(words, odds)` does that from eight whole numbers, each from 0 to 2^32 - 1:
+
+- `words[0]` is today's piece: the whole part of 7 x words[0] / 2^32
+- `words[1]` to `words[7]` are the waits of I O J L S Z T: `wait[i] = -ln((words[i + 1] + 0.5) / 2^32)`. Then steps 3 and 4 above.
+
+**The eight are the 32 bytes of HMAC-SHA-256 of the turn number, with a secret for the match as its key.** With those, the smallest wait can still go to today's piece: that only needs today's piece to be even and to have nothing to do with the seven waits, and they come from different words. Everyone at 0 gets the same pieces, though not the ones the old seed would have dealt.
+
+- **A new secret for every match,** at least 16 bytes from the system's secure random source. A room plays match after match, and with one secret for the room, turn 5 would be the same every time.
+- **Send one turn ahead and no more,** to a player who has reached the turn before it. Someone at level 0 only needs the piece.
+- **What a page learns from one turn:** that turn's numbers and nothing else. It can work out which piece each of its landings would bring, and a cheat could pick the landing that brings a good one. At level 0 there's nothing to pick. The further from 0, the more it's worth.
+- **When page and referee differ in a last bit,** the race can come out differently on a near-tie. Have the page name the piece in its move. The referee takes it if `luck.fair(words, odds, piece)` says so: its time is within 1 part in 1,000,000 of the best. That's safe as long as both run the same Zen code on 32-bit sums. A judge on a graphics chip, or sums added in another order, could be off by far more.
+- **The referee's own answer decides** in every other case.
 
 `room-examples.json` has one JSON object a line: `seed`, `turn`, `today` (today's piece as a number, I is 0), and `players`, each with `level`, `rows`, `odds` and the `piece` they get. The first 120 turns are three matches of four players from the first piece on, with seeds that are small, negative and the largest there is. In 40 more the odds are made up and lopsided, with no boards, so that people part ways often.
+
+`far-examples.json` has `boards` (`rows`, `level`, `pull`, `odds`) and `races` (`turn`, `words`, `odds`, the `piece`, and every piece that counts as `fair`). Its words come from HMAC-SHA-256 with the key `an example, never use it for a real match` and the turn as four bytes, highest first, cut into eight numbers, also highest byte first.
 
 ## The examples
 

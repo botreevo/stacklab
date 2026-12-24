@@ -4,7 +4,7 @@ Worth: the playouts' points gained by the network's choices over the starting ne
 100% is a perfect learner: it knows every landing's true mean, but not the playouts' noise. That can't be measured directly, so a model gives it:
 true gap = line in the search's gap + a landing's own error, spread as a scaled Student t. Line and spread come from products of the two halves, so noise isn't in
 them. Choosing by one half, shrunk to the line, and valuing by the other half can be measured. The model only says how many times more a perfect learner gets.
-RATE is positions with a rival a race (142.8 = 42% of 340)."""
+RATE is positions with a rival a race (142.8 = 42% of 340). HOLES=n keeps only boards with n holes or more, and still counts by the race."""
 import csv, os, sys, numpy as np
 RATE = float(os.environ.get('RATE', 142.8)) / 1200; rng = np.random.default_rng(1)
 def load(f):
@@ -36,6 +36,11 @@ def simulate(M, df, reps=40): # the model's perfect gain and its gain by choosin
     return np.mean(perfect), np.mean(noisy)
 if __name__ == '__main__':
     names = ['start'] + [a.split('=')[0] for a in sys.argv[2:]]; F = [load(sys.argv[1])] + [load(a.split('=', 1)[1]) for a in sys.argv[2:]]; keys = sorted(F[0])
+    if least := int(os.environ.get('HOLES', 0)):
+        H = {}
+        for r in csv.reader(open(sys.argv[1])):
+            if r[4] == '0': g = [int(r[7][3 * y:3 * y + 3], 16) for y in range(20)]; H[tuple(map(int, r[:3]))] = sum(bool(any(g[k] >> x & 1 for k in range(y))) and not g[y] >> x & 1 for y in range(20) for x in range(10))
+        n = len(keys); keys = [k for k in keys if H[k] >= least]; RATE *= len(keys) / n
     T = [table(f, keys) for f in F]; race = {r: i for i, r in enumerate(dict.fromkeys(k[:2] for k in keys))}; at = np.array([race[k[:2]] for k in keys]); n = len(race)
     W = rng.multinomial(n, [1 / n] * n, 2000); N = np.bincount(at, minlength=n)
     boot = lambda v: (W @ np.bincount(at, v, n) / (W @ N))
@@ -67,4 +72,5 @@ if __name__ == '__main__':
                 s, c = np.polyfit(L, [m[k, e] for e in E], 1); S = np.polyfit(L, np.array([B[k, e] for e in E]), 1); show(f"{k}, line's gain a doubling", s, S[0])
                 for f in (2, 4, 8, 16): u = np.log2(E[-1] * f); d = S[0] * u + S[1]; print(f"  line at {f:2} times the labels: {s * u + c:+.3f} ({np.quantile(d, .025):+.3f} to {np.quantile(d, .975):+.3f}), {100 * (s * u + c) / full:.0f}%")
         for e in sorted({e for _, e in V}):
-            if ('wide', e) in V and ('same', e) in V: show(f"wide less same, {e} eighths", m['wide', e] - m['same', e], B['wide', e] - B['same', e])
+            for k in kinds:
+                if k != 'same' and (k, e) in V and ('same', e) in V: show(f"{k} less same, {e} eighths", m[k, e] - m['same', e], B[k, e] - B['same', e])

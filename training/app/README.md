@@ -5,12 +5,13 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | File | What it is |
 |---|---|
 | `nes-value.weights` | The value network for judging moves: ratings, warnings, the filter and reviews. |
-| `record-value.weights` | The value network of the AI opponent: our record player. |
+| `record-value.weights` | Not used by the app: our record player's value network, offered as the AI opponent. |
 | `record-pruner.weights` | Goes with it. It picks which landings are worth valuing. |
 | `record_search.py`, `fixed-moves.json` | The opponent's search in plain Python, to port from, and 100 of its moves to test against. |
 | `record-search.json`, `record-moves.json` | Optional: the table for the record player's own search, and 100 of its moves. |
 | `examples.json` | 100 boards with `nes-value`'s answers, to test the network code against. |
 | `pruner.weights` | Optional. The pruner that goes with `nes-value`, for judging in an eighth of the work. |
+| `forecast-examples.json` | 21 boards for the race score's forecast, seven of them near death. |
 | `export.py` | Reads the `.weights` files and works out their answers in plain numpy. The reference when something disagrees. |
 
 ## Which network for which job
@@ -19,11 +20,11 @@ Two networks are in the app today: **dist5** (`models/dist5.weights`) and **Zen 
 
 | Job | Now | Use | What it gains |
 |---|---|---|---|
-| AI opponent | dist5 | `record-value` with `record-pruner` | [**9,619 ± 457 more points** in 1,000 pieces](#the-ai-opponent), and it dies no more often |
+| AI opponent | dist5 | `nes-value` | 6,944 more points in 1,000 pieces (88,405 against 81,461), and nothing extra to download |
 | Ratings, best move, mistake warning, review grades | dist5 | `nes-value` | **798 ± 75 more points a game** for the same work a move, so a better judge. The grade limits can stay (below) |
 | Bad-move filter | dist5 | `nes-value` | A stronger player's order of the landings |
 | Easier pieces | dist5 | `nes-value` | The same |
-| Race score in rooms and AI matches | Zen #38 | `nes-value`, told 100 pieces left | A forecast within 80 points on strong play, where Zen #38 is about 1,500 low. Races won't be much fairer: see "The race score" |
+| Race score in rooms and AI matches, and luck | Zen #38 | `nes-value`, told 100 pieces left, [kept above zero](#keep-it-above-zero) | A forecast within 80 points on strong play, where Zen #38 is about 1,500 low, and one network fewer to download. Topping out can no longer raise the race score |
 
 ## How well `nes-value` plays
 
@@ -42,6 +43,8 @@ On games 1–1,000, dist5 scores 29,750 ± 119 and `nes-value` 30,377 ± 97.
 **The record network isn't the one to judge with.** It counts Tetrises only, so its values aren't points, and it takes risks near the end of a 130-line game.
 
 ## The AI opponent
+
+**Not used, by Andrew's choice (24 December):** the app's opponent stays on `nes-value`. Speed is what sets the difficulty, so better placement would hardly be felt, and a second network would double the app's weight. The `record-*` files and this section stay for reference.
 
 **The opponent is our best 340-piece player.** It was trained to make Tetrises and nothing else, and it makes the most points in an AI match too. 1,000 matches of 1,000 pieces, with the same pieces for each player:
 
@@ -147,7 +150,29 @@ The app scores a race as points + forecast for the next 100 pieces − the same 
 | a careless player, 25 pieces in | −1,367 ± 58 | −174 ± 57 |
 | a careless player, 60 pieces in | −1,250 ± 73 | −222 ± 70 |
 
-Subtracting the empty board removes a constant error, and most of what's left is luck (a spread of about 1,500 to 2,000 points with either). So this is a more honest number with one network fewer to ship, not a visibly fairer race. It is ten times the size of Zen #38 (51 thousand weights against 5 thousand), and the match server would have to run it too. Leaving Zen #38 there is a reasonable choice.
+Subtracting the empty board removes a constant error, and most of what's left is luck (a spread of about 1,500 to 2,000 points with either). So this is a more honest number with one network fewer to ship, not a visibly fairer race.
+
+### Keep it above zero
+
+Near the end of a game both networks forecast less than nothing: `nes-value` as low as −6,518 points on our test boards, Zen #38 −106,446. Then topping out *raises* the race score, since a finished game has 0 to come. So the race score and luck need one more step. With `x` the network's output for `n = 100`, before it's multiplied by 1,000:
+
+```
+points to come = 500 × (x + √(x × x + 0.01))      for a board still in play
+points to come = 0                                for a finished game, without asking the network
+```
+
+It's never below 0, puts any two boards in the same order as `x` does, and adds 0.3 points to an empty board: **7,740.540** instead of 7,740.217. At x = 0 it gives 50 points. Don't clamp at 0 instead: then all bad boards look alike.
+
+**The page and the server have to get the same bits:**
+
+1. **Run the network from the same compiled module on both,** or at least add in the same order. 32-bit sums change in the last bit when the order does. No fused multiply-add and no relaxed SIMD.
+2. **Take the 15 inputs for `n = 100` as constants** from `clock_100` in `forecast-examples.json`, not from each machine's `exp` and `ln`.
+3. **Do the curve in 64 bits:** turn the 32-bit `x` into a 64-bit number, then one multiplication, one addition of the 64-bit 0.01, a square root, an addition and a multiplication by 500, in that order. These are exact to the last bit by the IEEE rules, in JavaScript and in WebAssembly.
+4. Add points and take the empty board away in 64 bits too, and round only to show it.
+
+`forecast-examples.json` has 21 boards, seven of them about to top out: `rows` as in `examples.json`, `x`, and `points`. Expect `x` within 0.0001, since ours was worked out in 64 bits. From the `x` given there, `points` should come out exactly.
+
+For moves, ratings and the AI, use the plain output as before.
 
 Change it everywhere at once, or old recorded scores and new ones won't compare.
 

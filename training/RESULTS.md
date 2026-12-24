@@ -2224,7 +2224,7 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 
-**The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts.** Neither player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. Both were stopped by rules fixed beforehand, before any race.
+**The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts, nor looking further ahead.** No player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. All were stopped by rules fixed beforehand, before any race.
 
 The aim was a better 10,000-piece player. 65% without search is where the [larger dial for high rates](results/dial/larger-high-plan.md) plays such a race; with search that dial makes 69.6%. All rates below are without search.
 
@@ -2232,16 +2232,18 @@ The aim was a better 10,000-piece player. 65% without search is where the [large
 |---|---:|---:|---:|---:|
 | Seed 71 | 20,000 | 62.3% | 13 | 10 |
 | Seed 74 | 12,500 | 64.0% | 14 | 10 |
+| Seed 74, looking 333 pieces ahead | 12,500 | 62.2% | 7 | 10 |
 | Larger dial, [rate table](results/dial/rate-table-larger-high-1.csv) | 42,900 in all | 68.8% | 9 | 14 |
 | The same | | 64.8% | 0.6 (3 deaths) | 290 |
 
-- **Rates and deaths** are over the last 2,000 updates for the two new players, about a million pieces each, and 500,000 pieces a row for the dial.
+- **Rates and deaths** are over the last 2,000 updates for the new players, about a million pieces each, and 500,000 pieces a row for the dial.
 - **More time at the full learning rate wasn't helping.** Seed 71 stayed between 61 and 63% for its last 5,500 updates, and seed 74 between 63.6 and 64.7% from 7,000 on.
 - **The falling learning rate wouldn't have closed the gap.** Neither run reached that phase. It added about 1 to 1.5 points to the larger dial of seed 2 ([log](results/dial/log-larger-high-dial-2-stage1.csv)). That would have brought seed 74 to about 65%, still dying many times as often as the dial does there.
-- **Why isn't known.** The recipe looks 100 pieces ahead and the dial 333, and the dial grew from a player that already made 40% Tetrises safely. Neither difference was tested alone.
+- **Looking further ahead isn't what was missing.** The recipe looks 100 pieces ahead and the dial 333. Given the dial's 333, seed 74 made a lower rate, 62.2%, and died half as often. Both fit a dearer death: the pieces that would have followed count too, about 22 Tetrises against 7. It was still far below the dial. Its well settled in column 10 (92%), so a split well wasn't what held it back either. One run.
+- **What's left isn't known.** The dial grew from a player that already made 40% Tetrises safely, and had 3.4 times the updates in all. Neither was tested alone.
 - **The starts:** 71 was the lowest of four that counted. 74 was picked after seeing all four and after 71 failed, as the likeliest to get there, so its failure says more than a win would have.
 
-Logs: [71](results/one-stage-65/log-71.csv), [74](results/one-stage-65/log-74.csv). Settings and rules in [PLAN.md](PLAN.md).
+Logs: [71](results/one-stage-65/log-71.csv), [74](results/one-stage-65/log-74.csv), [74 looking 333 ahead](results/one-stage-65/log-74-look-333.csv). Settings and rules in [PLAN.md](PLAN.md).
 
 #### More search for the 115,670-weight dial
 

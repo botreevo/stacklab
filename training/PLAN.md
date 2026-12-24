@@ -1451,6 +1451,29 @@ One seed shows that the recipe worked once. This one asks how much the next play
 
 **Done, 24 December, 09:15 UTC: reliable, by the rule above.** The second player is 0.189 ± 0.014 behind the record network and 0.016 ± 0.013 from the first. The playouts help again, +0.078 ± 0.013. The loss from its own pruner doesn't repeat, +0.010 ± 0.013 ([results](RECIPE.md#the-whole-command-from-a-new-seed)).
 
+## What does less training buy? (fixed 24 December, 11:05 UTC, before any of these players or races)
+
+"Within x of the record for y core-hours" is what people will ask about [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed). Requested by the coordinator. A rough curve is enough. All from the saved states of seed 20261224, and hours are for the whole run, held cores and all, not only its training.
+
+**First, a quarter of the records.** The stopping table takes 20 minutes of records. A borrowed table played level to within 0.006, so a quarter may do. On blocks 288–295, 2,048 races a side, the finished player with the 19,250-step pruner: a table from the first quarter of its records against its own. The quarter is no worse if it's less than two errors behind and its 95% range stays above −0.02. If so, 300 s of records becomes the recipe's setting and everything below uses it. If not, everything below uses 1,200 s, and costs 1 core-hour more.
+
+**The players,** each made by `tools/simple.sh` itself from a copy of the run as it stood at that update:
+
+| Name | Training | After it | About, in core-hours |
+|---|---:|---|---:|
+| 2.4 hours | 9,600 updates | pruner and table | 2.4 |
+| 5 hours, more training | 52,800 | pruner and table | 5 |
+| 5 hours, every step | 28,800 | pruner and table, playouts and their fit | 5 |
+| Whole, new settings | 105,600 | all, with the shorter fit and records | 9.6 |
+| Whole, as first run | 105,600 | all | 13.3, stored |
+
+- **No playouts at 2.4 hours,** as they and the steps they need would leave nothing to train with.
+- **Races:** 340 pieces, blocks 16–31, 4,096 a side, once, luck out with taught seed 1 as the judge, against the stored races of the record network, Tetris-only 1 and the first player there. The record network wasn't chosen on these blocks. An error should be about 0.018.
+- **Equal time:** a price for each from `tools/turns.py`, within 0.02 of the record network's time a move, all set before any score is seen.
+- **To be read as a curve, with no pass or fail.** Two things are compared: the two 5-hour players, which says whether playouts are worth more than the training they replace, and the whole recipe's new settings against its old ones, to be called no worse on the pruner rule below: less than two errors behind, 95% range above −0.04.
+- **Limits known now:** one seed and one copy of each. The whole player with new settings was played out with the old pruner. Its training is the same run, so this isn't a new seed.
+- **Expected,** behind the record: 0.7 at 2.4 hours, 0.35 at 5 with either split, 0.18 for both whole players.
+
 ## Can the recipe's pruner step be cut, or dropped? (fixed 24 December, 06:14 UTC, before any of these pruners, tables or races)
 
 In [the one-command recipe](RECIPE.md#the-whole-command-from-a-new-seed) this step takes 77 of 200 minutes, mostly a fit on one core, and its own pruner and table cost 0.030 ± 0.012 against borrowed ones. Requested by the coordinator. All on the finished player, `models/playouts/simple-20261224.bin`. Only its search changes.

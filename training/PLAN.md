@@ -1393,6 +1393,30 @@ Two questions: does the recipe do it again, and is it the recipe or the 50,000 u
 
 **The short finish (23:34 UTC): 4.07M (3.39–4.88M), so it's the recipe, not only the length.** Seed 47 gives 3.51M and 48 gives 4.96M. The long finish is training.
 
+## Do long lives need the columns? Rows only in one stage at a 40% rate (fixed 24 December, 00:30 UTC, before any of these starts)
+
+At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-at-full-length) loses little and is quicker. Does that carry over to endless play, with [the one-stage recipe](#an-independent-start-at-a-40-tetris-rate-fixed-23-december-1429-utc-before-any-of-these-starts)? Requested by the coordinator.
+
+- **Recipe:** [`tools/endless40.sh`](tools/endless40.sh) as it stands, with the shape 16 filters / 24 row / no columns / 64 hidden: `H=16 R=24 C=0 D=64 SWIFT=1 ALL=19500`. Everything else is as in the second start's short finish: 4,000 updates a start, then on to 19,500, the learning rate falling over the last 4,875.
+- **37,034 weights, not 32,809.** The survival output stays, because this rule can't weigh a landing's risk without it. So does the residual layer, so that only the shape changes.
+- **Two things change at once,** the columns and the size (115,670 weights to 37,034). If it does worse, this can't say which did it.
+- **Tried before this was written:** seed 41 for 300 updates, to see that it runs. It isn't used.
+
+**Starts:** seeds 81 to 84, 4,000 updates each, one core each. The rule is the second start's, exactly:
+
+1. A start counts if at least 20% of the lines it clears in 300,000 pieces of clean play are Tetrises, and columns 1 and 10 together have at least half of its Tetrises. The lowest seed that counts goes on. Strength isn't looked at.
+2. If none counts but at least one makes 20%, seeds 85 to 88 do the same with `EDGE=1`. If none of those counts either, the start with the largest share in columns 1 and 10 goes on, and the result is reported as that.
+3. **If none makes 20% Tetrises, it stops there** and is reported as a failure of rows only with this recipe.
+
+**Judging, against the second start's short finish,** `models/tetris-s24-36-24-96-steady40-61-short.bin`, 19,500 updates: 4.07M Tetrises a life (3.39–4.88M) by replay on seeds 47 and 48.
+
+- **Its price in play** is set as theirs was: the price that gives 40% without search, from a table of rates on seed 71. The rate with search is then measured on 1M other pieces. Both rates are reported.
+- **Same search:** the 3 best landings, one ahead, when log risk is above -10. Replay seeds 47 and 48, 2M pieces, both together.
+- **Equal time a move:** the quicker network starts its search at a lower risk, until its time a move is within 5% of the other's at -10. That's set on an idle core with `SWIFT=1`, both taking turns, before any life at that setting is estimated. Then the same replays.
+- **At equal time it's level** from 2.7M to 6.1M, within 1.5 times either way. Under 2.7M it's worse, over 6.1M better. Replay error is about 10% on each side, and one start each says little about training luck, so a narrower band would claim too much.
+- **Expected:** worse with the same search, perhaps 1 to 2M, and near the lower edge at equal time. Lives have grown steeply with size before ([five times from 13,342 to 51,898 weights](RESULTS.md#tetrises-per-life-against-size)).
+- **Cost:** about 3 core-hours with the judging.
+
 ## A better 1,000-piece player, and what a death costs beyond the plan (fixed 23 December, 14:11 UTC, before any scored race)
 
 The [record at 1,000 pieces](RESULTS.md#the-previous-best-at-1000-pieces) is Tetris-only 1 at .0003. Two things may beat it: the networks taught since, and a better price for a death.

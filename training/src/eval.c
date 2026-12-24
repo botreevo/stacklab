@@ -92,7 +92,17 @@ static float knownEnd(const Board *b,int h){
 #endif
 static float laterWorth;
 #endif
+// LIFE=n: what a network trained with that price on dying (zen.c) was taught a game that ends with pieces left is worth.
+#ifndef LIFE
+#define LIFE 0
+#endif
+#if LIFE && (SYM||TEN||LASTI||WITHGEN||SPREAD||LATER||defined LINES)
+#error "LIFE is written for one plain network"
+#endif
 static float value(Board b,int h){
+#if LIFE
+ if(b.finished)return h>0?-LIFE:0;
+#endif
 #if TEN
  {float known;if(tenKnown(&b,h,&known))return TENPAY*known;}
 #endif

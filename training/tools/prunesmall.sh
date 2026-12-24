@@ -7,9 +7,9 @@ labels(){ for i in 1 2 3 4; do [ -f $W/$1$i.bin ] || { $W/b/prunedata $2$i $3 $N
 judge(){ $W/prunetrain judge $1 $2 > $3; }
 case $2 in
 start) make -s ARCH=native SPATIAL=1 WIDTH=8 CAP=340 DELTA=2 CFLAGS="-DTETRIS_ONLY=1 $S" BUILD=$W/b $W/b/prunedata; gcc $F -ffast-math -fopenmp -DWIDTH=16 -DSEARCH=0 src/prunetrain.c -lm -o $W/prunetrain
- labels first 7787000 15; cat $W/first?.bin > $W/first.bin; judge $OLD $W/first.bin $W/first-old.csv; judge $M/pruner/tetris-only-1-by-losses-1-medium.net $W/first.bin $W/first-large.csv; python3 tools/prunejudge.py old=$W/first-old.csv large=$W/first-large.csv;;
-train) labels learn 7785000 480; T=20 $W/prunetrain $3 $W/new.net 1 40000 .001 0 3 $W/learn?.bin;; # $3: where it starts from
-judge) labels test 7786000 60; cat $W/test?.bin > $W/test.bin; judge $OLD $W/test.bin $W/old.csv; judge $W/new.net $W/test.bin $W/new.csv; judge $M/pruner/tetris-only-1-by-losses-1-medium.net $W/test.bin $W/large.csv; python3 tools/prunejudge.py old=$W/old.csv new=$W/new.csv large=$W/large.csv;;
+ labels first 7787000 15; cat $W/first?.bin > $W/first.bin; judge $OLD $W/first.bin $W/first-old.csv; judge $M/pruner/tetris-only-1-by-losses-3-medium.net $W/first.bin $W/first-large.csv; python3 tools/prunejudge.py old=$W/first-old.csv large=$W/first-large.csv;;
+train) labels learn 7785000 480; T=10 $W/prunetrain $3 $W/new.net 1 40000 .001 0 3 $W/learn?.bin;; # $3: where it starts from
+judge) labels test 7786000 60; cat $W/test?.bin > $W/test.bin; judge $OLD $W/test.bin $W/old.csv; judge $W/new.net $W/test.bin $W/new.csv; judge $M/pruner/tetris-only-1-by-losses-3-medium.net $W/test.bin $W/large.csv; python3 tools/prunejudge.py old=$W/old.csv new=$W/new.csv large=$W/large.csv;;
 play) mkdir -p $H; export NEW=$W/new.net
  for p in race choices playout; do [ -x $H/$p ] || gcc $F -fopenmp-simd -DWIDTH=8 $S -DFAST=1 -DSWIFT=2 -DEXPECT=1 -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DTETRIS_ONLY=1 -DRACE_H=340 -DMEMO=18 -DWAYS=2048 -DREPLIES=3 src/$p.c -lm -o $H/$p; done
  race(){ [ -f $H/$1.times ] || { TIMES=$H/$1.t $H/race $1 $1 $NET > $H/$1.csv 2>/dev/null; mv $H/$1.t $H/$1.times; }; }

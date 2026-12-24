@@ -100,6 +100,8 @@ static void extras(const Board *a,int n,int h,float *extra); // added to the lan
 #define ENDED(b) aimed(b,0)
 #elif DIALRACE
 #define ENDED(b) value(b,(b).finished?h>0?h:1:0)
+#elif LIFE
+#define ENDED(b) ((b).finished&&h>0?-LIFE:0)
 #else
 #define ENDED(b) 0
 #endif
@@ -254,7 +256,7 @@ static uint64_t memoKey(const Board *b,int h,int deeper){
 }
 static float aheadAfresh(Board b,int h,int deeper);
 static float ahead(Board b,int h,int deeper){
- if(b.finished||h<=0)return 0;
+ if(b.finished||h<=0)return LIFE&&b.finished&&h>0?-LIFE:0;
  uint64_t k=memoKey(&b,h,deeper);int i=k>>(64-MEMO);asked[deeper]++;
  if(memo[i].key==k){known[deeper]++;return memo[i].worth;}
  float v=aheadAfresh(b,h,deeper);memo[i].key=k;memo[i].worth=v;return v;
@@ -288,7 +290,7 @@ static float aheadAfresh(Board b,int h,int deeper){
 #if PRUNER && SWIFT
   skyline=0;
 #endif
-  if(!k){Board dead=b;dead.finished=1;sum+=ENDED(dead);continue;}
+  if(!k){Board dead=b;dead.finished=1;(void)dead;sum+=LIFE?h>1?-LIFE:0:ENDED(dead);continue;}
   float top=-INFINITY;
   for(int i=0;i<k;i++){
    Board *c=a+order[i];

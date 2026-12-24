@@ -1,17 +1,17 @@
-"""What each arm of winplay gate gains over today's win player: python tools/winplay.py 'OUT/*.csv'. Beside each .csv an .err with its times. Points of win share a game, one standard error over deals."""
+"""What each arm of winplay gate gains over today's win player: python tools/winplay.py 'OUT/*.csv'. Beside each .csv an .err with its times (or, for the kept .csv.gz, a .times.csv). Points of win share a game, one standard error over deals."""
 import csv, glob, gzip, sys
 import numpy as np
 
 names, time, moves, used, places = [], {}, {}, {}, {}
 deals, rows = {}, []
 for f in sorted(glob.glob(sys.argv[1])):
-    for l in open(f[:-4] + ".err"):
+    for l in open(f[:-7] + ".times.csv" if f.endswith(".gz") else f[:-4] + ".err"):
         n, m, s, u, p, _ = l.rsplit(",", 5)
         if n not in names:
             names.append(n)
         for d, v in ((moves, int(m)), (time, float(s)), (used, int(u)), (places, int(p))):
             d[n] = d.get(n, 0) + v
-    for r in csv.DictReader(open(f)):
+    for r in csv.DictReader(gzip.open(f, "rt") if f.endswith(".gz") else open(f)):
         deals.setdefault(int(r["start"]), len(deals))
         if r["turn"] != "0":
             rows.append((deals[int(r["start"])], int(r["arms"]), 100 * float(r["gain"]), 100 * float(r["gain_later"])))

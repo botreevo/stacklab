@@ -1284,6 +1284,7 @@ From the first 97 pieces of a 100-piece game alone, with no board and no play: w
 - **Counted:** Tetrises at the end. For the strongest also 7, 8 and 9 or more.
 - **Split:** the spread between deals beyond what chance gives, over the whole spread, for each player. Agreement: the correlation between two players' averages on a deal, corrected for chance. Errors by resampling deals.
 - **Enough** is both: the deal explains at least 10% of the spread for every player, and every pair agrees by .7 or more. Then the network that exists is asked how much of each player's deal kindness it already knows. If either fails, its number shouldn't be shown to a weak player as the deal's kindness.
+- **Done, 04:45 UTC: it fails, on both.** The deal explains 5% for one player, and two pairs of ten agree by .64 and .68. [Results](RESULTS.md#is-a-kind-deal-kind-to-weak-players).
 
 ## The best small copy with search on fresh races (fixed 23 December, 09:08 UTC, before any scored race)
 

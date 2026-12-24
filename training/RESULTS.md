@@ -1102,6 +1102,28 @@ The player is the [finished one for n or more](#a-player-for-n-or-more-tetrises-
 
 [Twenty groups a goal](results/kind/goals-groups.csv), [by number of I pieces](results/kind/goals-by-i.csv). Network: [`models/hundred/kind-goals.net`](models/hundred/kind-goals.net), by [`src/kind.c`](src/kind.c) and [`tools/kindgoals.py`](tools/kindgoals.py). The rule, and the change of player before the test, are in [PLAN.md](PLAN.md).
 
+#### Is a kind deal kind to weak players?
+
+**Mostly, but a weak player's own choices matter far more than the deal.** By [the rule fixed before](PLAN.md#how-kind-is-a-sequence-item-35-rule-fixed-23-december-before-the-players-network-existed), what the network says shouldn't be shown to a weak player as how kind their deal was. By Turbo9, 24 December: 400 new deals, each played 50 times by five players who vary their choices a little.
+
+| Player | Tetrises | Spread between games | Between deals | By chance | The deal explains |
+|---|---:|---:|---:|---:|---:|
+| 3% of units dropped, goal 7 | 6.12 | 2.04 | 1.29 | 1.59 | 39.6 ± 2.3% |
+| 21% dropped, goal 5 | 4.59 | 1.55 | .65 | 1.41 | 17.7 ± 1.4% |
+| Mixed with an early network, goal 4 | 3.79 | 1.36 | .62 | 1.21 | 20.7 ± 1.5% |
+| The same, more of it, goal 3 | 2.13 | 1.26 | .48 | 1.16 | 14.3 ± 1.0% |
+| 36% dropped, goal 3 | 2.06 | 1.33 | .30 | 1.29 | **5.2 ± 0.5%** |
+
+Chance here is the same player on the same pieces choosing a little differently. For the strongest the deal explains 35% of whether it makes 7 or more and 22% of 8 or more.
+
+- **The bar was 10% for every player, and one gets 5.** The other bar was agreement of .7 between every two players, and two pairs of ten miss it, at .64 and .68. The other eight are .72 to .95. Both misses are between the weakest mixed player and one with dropped units. [Every pair](results/kind/weak-agree.csv).
+- **All five together:** 56% of the spread is who plays, 6% the deal, 4% a deal that suits one player only, and 34% chance.
+- **The network already knows most of what a deal does.** What it says goes with each player's average on a deal at .86 to .94, and .67 for the weakest mixed player. The number of I pieces alone manages .51 to .70. So another model would gain little.
+- **What the deal is worth to each:** from the unkindest fifth of deals to the kindest, the strongest goes from 4.3 to 7.3 Tetrises, and the two weakest from 1.6 to 2.4 and 2.6. [By fifths](results/kind/weak-read.csv).
+- **What this can't tell.** These are five programs built on the same strong network, not people. The mixed ones had 6% of their units dropped to make them vary, and that amount sets how much counts as chance.
+
+[The split](results/kind/weak-split.csv). By [`tools/kindweak.py`](tools/kindweak.py) and [`src/listplay.c`](src/listplay.c).
+
 ### A forecast of the points still to come
 
 **The network gives a chance to each of 64 bands of points still to come, and those chances are right.** It's fitted to 600,000 finished games of the 27K network playing greedily, half of them starting from spoiled boards, and judged on 30,000 others:

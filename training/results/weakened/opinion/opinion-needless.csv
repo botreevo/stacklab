@@ -1,0 +1,17 @@
+player,Tetrises,topped out %,covers a hole needlessly % of moves,the same in the first 20 pieces %,extra holes a time,moves between needless holes,loses .05 Tetrises % of moves,loses .5 % of moves
+full strength,5.86,7,2.1,0.2,2.4,48,7.2,0.1
+opinion 1 at weight 12,3.38,52,7.8,7.7,3.2,13,23.3,0.9
+small network 4% slips,3.54,30,4.7,2.9,3.4,21,22.4,1.6
+dropout 28%,3.58,42,10.3,10.4,3.1,10,17.2,0.9
+opinion 1 at weight 17,2.02,75,12.0,12.6,3.0,8,30.1,2.2
+opinion 2 at weight 19,2.10,78,10.8,9.4,3.2,9,29.3,2.1
+opinion 3 at weight 12,2.04,71,11.1,7.9,3.1,9,29.7,1.5
+opinion 4 at weight 14,1.97,78,10.6,11.7,3.3,9,29.0,2.0
+opinion 5 at weight 21,1.94,77,10.4,12.1,2.9,10,29.0,1.8
+small network 12% slips,2.05,60,7.4,5.0,2.9,14,28.9,3.2
+dropout 37%,2.05,72,15.1,17.2,3.2,7,23.9,2.3
+early version 400 updates,2.02,73,15.2,43.2,5.1,7,29.0,6.8
+opinion 1 at weight 21,0.94,91,15.8,17.2,2.9,6,36.3,3.8
+small network 20% slips,1.03,85,9.9,7.5,2.6,10,34.8,4.6
+dropout 44%,1.07,90,19.7,22.3,3.1,5,29.4,3.7
+early version 320 updates,1.16,92,20.2,48.6,4.7,5,36.8,8.9

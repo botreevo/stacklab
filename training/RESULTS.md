@@ -638,6 +638,60 @@ A mistake here costs at least .05 Tetrises by full strength's judgement.
 
 Made by [`tools/units.py`](tools/units.py), [`tools/units_same.py`](tools/units_same.py), [`tools/looks.py`](tools/looks.py) and [`src/looks.c`](src/looks.c). [The pictures' table](results/weakened/units/units-typical.csv).
 
+### A fixed opinion
+
+[Turbo12's second way to be weak](PLAN.md#one-network-many-strengths-units-switched-on-in-a-fixed-order-sample-written-24-december-0049-utc-before-any-of-its-numbers): a good network, plus a random one that always says the same of the same board. The random one's weight is the slider. Nothing was trained. 400 games of 100 pieces at each weight, on the same deals as above, going for 5 or more Tetrises.
+
+![Tetrises, topping out and covered holes by weight](results/weakened/opinion/opinion-strength.png)
+
+- **Strength falls evenly, with no cliff,** from 5.45 Tetrises to 0.10. Five random networks out of five do this, at [different speeds](results/weakened/opinion/five-networks.csv): 2 Tetrises takes a weight of 12 to 21.
+- **It moves smoothly.** Two weights apart, a player repeats 91 to 98% of its mistakes from weight 8 up. At weight 32 it still repeats 67% of the mistakes of weight 8. [Units](#one-network-with-units-switched-on) went in jumps. [The table](results/weakened/opinion/opinion-same-mistakes.csv).
+- **It keeps its kinds of mistake.** Between two halves of its games no more than 3.6 points of them change kind. As it gets weaker, buried holes go from 26% of mistakes to 44%, and filling the well from 30% to 10%. [The kinds](results/weakened/opinion/opinion-mistakes.csv).
+- **It tops out a lot:** 75% of games at 2 Tetrises, against 60% for the small network with slips and 72% for dropout.
+
+**Do different random networks play like different people?** Yes, by the numbers. Tuned to 2 Tetrises each, five of them share [26 to 40% of their mistakes](results/weakened/opinion/people-same-mistakes.csv) on the same boards. Each builds its own shape, and it's the same in both halves of its games: the right-hand column is 2.0 rows high on average for one and 6.1 for another ([all columns](results/weakened/opinion/people-heights.csv), after 21, 31 and 41 pieces). Their kinds of mistake are much alike, though.
+
+**Does it do things no person would?** Partly. A needless hole here is one that another landing would have avoided, and that costs at least .05 Tetrises by full strength's judgement.
+
+| Player | Tetrises | Topped out | Moves that cover a hole needlessly | In the first 20 pieces |
+|---|---:|---:|---:|---:|
+| Fixed opinion, weight 12 | 3.38 | 52% | 7.8% | 7.7% |
+| Small network, 4% slips | 3.54 | 30% | 4.7% | 2.9% |
+| Dropout, 28% | 3.58 | 42% | 10.3% | 10.4% |
+| Fixed opinion, five networks | 1.94 to 2.10 | 71 to 78% | 10.4 to 12.0% | 7.9 to 12.6% |
+| Small network, 12% slips | 2.05 | 60% | 7.4% | 5.0% |
+| Dropout, 37% | 2.05 | 72% | 15.1% | 17.2% |
+| Early version, 400 updates | 2.02 | 73% | 15.2% | 43.2% |
+| Fixed opinion, weight 21 | 0.94 | 91% | 15.8% | 17.2% |
+| Small network, 20% slips | 1.03 | 85% | 9.9% | 7.5% |
+| Dropout, 44% | 1.07 | 90% | 19.7% | 22.3% |
+| Full strength | 5.86 | 7% | 2.1% | 0.2% |
+
+It lies between dropout and the small network. Unlike dropout it never changes its mind about a board, so its odd moves are steady ones. They're still odd: it has no reason for them. [All the numbers](results/weakened/opinion/opinion-needless.csv).
+
+**Moves on the same eight boards,** random moments from the games of the six weak players in turn. 7 of the first 15 were left out because all six agreed with full strength.
+
+| 3.5 Tetrises | 2 Tetrises | 1 Tetris |
+|---|---|---|
+| ![Moves 1 to 4 at 3.5](results/weakened/opinion/opinion-moves-3.5-1.png) | ![Moves 1 to 4 at 2](results/weakened/opinion/opinion-moves-2-1.png) | ![Moves 1 to 4 at 1](results/weakened/opinion/opinion-moves-1-1.png) |
+| ![Moves 5 to 8 at 3.5](results/weakened/opinion/opinion-moves-3.5-2.png) | ![Moves 5 to 8 at 2](results/weakened/opinion/opinion-moves-2-2.png) | ![Moves 5 to 8 at 1](results/weakened/opinion/opinion-moves-1-2.png) |
+
+**One game each on the same pieces,** the first deal in which all three end within one Tetris of their own average.
+
+| 3.5 Tetrises | 2 Tetrises | 1 Tetris |
+|---|---|---|
+| ![First half at 3.5](results/weakened/opinion/opinion-game-3.5-1.png) | ![First half at 2](results/weakened/opinion/opinion-game-2-1.png) | ![First half at 1](results/weakened/opinion/opinion-game-1-1.png) |
+| ![Second half at 3.5](results/weakened/opinion/opinion-game-3.5-2.png) | ![Second half at 2](results/weakened/opinion/opinion-game-2-2.png) | ![Second half at 1](results/weakened/opinion/opinion-game-1-2.png) |
+
+**Three random networks at 2 Tetrises,** chosen by the same rules:
+
+| Moves | One game |
+|---|---|
+| ![Moves 1 to 4](results/weakened/opinion/people-moves-1.png) | ![First half](results/weakened/opinion/people-game-1.png) |
+| ![Moves 5 to 8](results/weakened/opinion/people-moves-2.png) | ![Second half](results/weakened/opinion/people-game-2.png) |
+
+Made by [`tools/opinion.py`](tools/opinion.py), [`tools/units.py`](tools/units.py), [`tools/units_same.py`](tools/units_same.py), [`tools/needless.py`](tools/needless.py) and [`tools/looks.py`](tools/looks.py). The random networks are seeds 1 to 5, at weights 17, 19, 12, 14 and 21 for 2 Tetrises.
+
 ### The goals networks in 16 and 8 bits
 
 **With 8 bits for most weights and 16 for the rest, the [finished networks](#a-player-for-n-or-more-tetrises-finished) are under a third of their size, with no loss that shows.** A browser plays them as fast as before. All 8 bits is 14% smaller again and costs .6 points on average. Set out [before any of its games](PLAN.md#goals-networks-for-a-phone-plan-23-december-1810-utc-no-training-until-step-2s-design-is-settled), nothing trained.

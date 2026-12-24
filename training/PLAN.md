@@ -2512,6 +2512,17 @@ Turbo11 runs the same from `tetris-s24-36-24-96-steady40-61.bin`, which makes 5.
 - **Prices** come from its own rate table. Lives are moved to the dial's rate by the slope between the dial's own two lives, about 1.4 a point, and the raw figures are given too.
 - **A better parent shows** at a rate if this dial makes at least 1.3 times the larger dial's, with the 95% interval above 1. From 1/1.3 to 1.3 is level, and below that is worse. At 1.3 or more with an interval that reaches 1, it isn't settled.
 
+**Passed, 05:14 UTC on 24 December: the better parent repeats.** 10,000 pieces, 1,024 races without search, luck out unless noted:
+
+| | Tetrises | Lead over the larger dial | Lead as played | Topped out |
+|---|---:|---:|---:|---:|
+| Larger dial, first 11,700 updates | 622.4 ± 1.0 | | | 136 |
+| First regrown dial | 626.1 ± 1.0 | +3.7 ± 1.4 | +5.4 | 144 |
+| **Second regrown dial** | **626.7 ± 0.9** | **+4.3 ± 1.3** | +6.7 ± 4.5 | 166 |
+| The two regrown dials, averaged | | **+4.0 ± 1.2** | | |
+
+The second would have passed the first one's gate alone. It tops out more often than the larger dial, 166 races against 136. [Every race](results/grown-dial/gate-2.csv), [rate table](results/grown-dial/rate-table-leg-1-2.csv), [log](results/grown-dial/log-leg-1-2.csv). Leg 2 is running.
+
 ## Spending the faster code on wider search for the larger dial (fixed 24 December, 04:00 UTC, before any of its races)
 
 With `SWIFT`, the confirmed player takes 0.63 ms a move in place of 1.01. Its pruner keeping replies up to 97% in place of 80% takes 1.02 ms, so it fits in the old time. On 64 development races it led by 6.0 ± 3.8.

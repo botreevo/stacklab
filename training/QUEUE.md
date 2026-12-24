@@ -38,7 +38,7 @@ The older Turbostack session, now labelled (old), stays idle by Andrew's choice.
 
 **Everyone, from 24 December (Andrew):** save new screenshots and plots as AVIF (quality 60, 4:4:4), not PNG. It's about a seventh of the size.
 
-**Pull requests:** any stacked on another branch has a link to the comparison (`https://github.com/<owner>/<repo>/compare/<target>...<branch>`) on its first line, in every repo (Andrew, 25 December).
+**Pull requests:** any stacked on another branch has a link to the comparison (`https://github.com/<owner>/<repo>/compare/<target>...<branch>`) on its first line, in every repo (Andrew, 25 December). Any that changes what people see shows screenshots: put them on their own branch with no history (one commit, no parent, only the pictures) and link them as `https://github.com/<owner>/<repo>/blob/<picture branch>/<file>.png?raw=true`. Never merge or delete that branch. In a public repo the pictures are public, so check them first.
 
 **Speed-ups are checked where it matters:** a faster build must repeat a few of the slow one's races that ended early, not only ordinary ones.
 

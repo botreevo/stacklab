@@ -3628,7 +3628,7 @@ The end is now counted out. Where does the searching player still give chance aw
 - **Worth a real test** if a search gains 5% or more in all, by more than three errors, and the ten largest moves hold under half the variance. Then whole games decide, on new deals, with the same pieces for both players.
 - **If neither gains 5%,** the search isn't what loses them, and what's left is in the network's values. I report that and propose nothing long.
 - **Limits:** it can't see moves that all three get wrong, so it's a floor for what's lost. Gains of single moves are added up, though a player that searches better at every move also plays on better.
-- **Size:** 40,000 games for 12 to 24 to come, 25,000 for 25 to 49 and 15,000 for 50 to 100, a tenth of the chance in % as the share taken (`SHARE` .1), about 6,500 positions each. A dozen positions a stretch were run before this to time it, and four of the choices in them differed.
+- **Size:** 40,000 games for 12 to 24 to come, 25,000 for 25 to 49 and 15,000 for 50 to 100, about 6,500 positions each. A board with a chance of c% is taken with a chance of c/10, at most 1. A dozen positions a stretch were run before this for the timing, and in two of the 36 a stronger search chose differently.
 - **Tool:** [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py). About 2 hours on four cores.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)

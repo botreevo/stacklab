@@ -4989,7 +4989,7 @@ Value lost on new boards, at as many replies kept:
 
 ### A pruner for the endless player's search
 
-**The endless player's strongest searches now take about 100 µs a move instead of 470 to 530, and nothing seen says the lives are shorter, though a loss of up to about a tenth can't be ruled out.** The search values about 170 replies for every board it looks ahead from. The pruner leaves the 90% most likely to matter, about 3 of every 24. Where the log risk is above -10, about 1 move in 4,000, everything is still searched.
+**The endless player's strongest searches now take about 100 µs a move instead of 470 to 530, and nothing seen says the lives are shorter, though a loss of up to about a tenth can't be ruled out.** The search values about 170 replies for every board it looks ahead from. The pruner guesses which will be best and keeps the fewest that hold 90% of its odds, about 3 of every 24. Where the log risk is above -10, about 1 move in 4,000, everything is still searched.
 
 Timed by Turbo5 on one core, the two in turn, the rest of the machine idle, 500,000 pieces each ([data](results/tetris-steady40-far-times.csv)). Network `tetris-s24-36-24-96-steady40-54.bin`, Tetris rate about 40%:
 

@@ -2928,6 +2928,8 @@ Turbo10's [regrown dial](models/tetris-s24-36-24-96-high-dial-3.bin) plays with 
 - **If it passes,** the same at 97%'s number of boards, on blocks 26–27, 512 races. That shows whether anything is left to gain at the record candidate's setting. My guess is little.
 - Blocks 24–27 are development, played before by these dials. Blocks 28–31 stay for a deciding race.
 - **Order:** this goes before the small network, as the coordinator asked. Script: [`tools/prunedial.sh`](tools/prunedial.sh).
+- **The races are Turbo10's from here (24 December, 09:35 UTC, before any of them),** by the rules above. Shares: 0.7234 for the old one's 80%, 0.9349 for its 97%. On block 23, 8 races each, they value 299.7 boards a move against 300.2, and 518 against 522. On a quiet core, the fastest of three turns: 0.65 ms against 0.65, and 1.02 against 1.02. While checking this I saw move counts, not scores: the new pruner's player ended one of the 8 races early on block 23, and one of 2 on block 60.
+- Step 2's opponent, the regrown dial at 97%, is now the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), so step 2 is also the test against the record at equal time.
 
 **It passes offline** (09:23 UTC, 503,000 new boards; 3.1 million to learn from). Value lost at as many replies kept as the old pruner, errors over blocks:
 

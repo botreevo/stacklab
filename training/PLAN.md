@@ -2945,6 +2945,16 @@ At [0.65 ms the regrown dial gains from Turbo9's pruner](RESULTS.md#a-new-pruner
 - **Reported beside it:** the lead as played, NES score, Tetris rate, races ended early or with no Tetris, each block, and the times.
 - **What it can't claim:** a new record. The [1.02 ms record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) was 2.4 ± 1.1 ahead of this player on blocks 26–27.
 
+## Does the 10,000-piece record still gain from more time? (fixed 24 December, 12:51 UTC, before any of its races)
+
+Asked by the coordinator. If not, the next gain has to come from the network. Known so far: on block 1, 64 races, luck out, best 6 landings with 3 replies at 97% (4 ms) led the larger dial's 1.02 ms setting by [5.4 ± 2.6](results/late-10000/more-search.csv), and 2 replies at 95% was level with it. A better pruner [adds nothing at 1.02 ms](RESULTS.md#a-new-pruner-for-the-regrown-dial-helps-at-065-ms-not-at-102). So if time still pays, it's likely by trying more landings. All races are 10,000 pieces, luck out by high dial 1, paired with the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) (best 3 two ahead, 1 reply, 97%), and start after the race on blocks 604–605.
+
+- **Step A, the ceiling:** the record network and pruner with best 6, 3 replies, 97%, about 4 ms a move. 512 races on blocks 600–601, against the record player's stored ones. Those were read as part of [step 2](#the-same-for-the-regrown-dial-at-10000-pieces-fixed-24-december-0810-utc-before-any-labels); nothing with this search has played there. Expected error 1.1.
+- **A passes if** it leads by at least 3 and by more than two standard errors. **If not, it stops here:** search is close to used up at 10,000 pieces for this network, given with the 95% range of what 4 ms could still add. A smaller gain for four times the time isn't worth chasing (coordinator).
+- **Step B, only if A passes:** two settings at about 2 ms a move, chosen by time alone before any race. (1) More landings on every board. (2) A's search on the riskiest boards only, by holes and height, and the record's elsewhere. The code for (2) must first replay stored races exactly. 1,024 races each on blocks 600–603, both read together.
+- **B is a gain** if the better one leads by at least 3 and by more than 2.5 standard errors. As it's the better of two, it then has to do it again on fresh blocks before it's called one.
+- **My guess:** A leads by 3 to 5. B gets about half of it and may well miss.
+
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 
 **Done, 07:07 UTC: at equal time it gains 0.024 ± 0.008, which misses both marks,** so the record player's setting stays. With 2.9 times the time it gains 0.063 ± 0.013, no better than spending that time on every board ([results](RESULTS.md#more-thinking-on-boards-with-holes)).

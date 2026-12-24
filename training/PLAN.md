@@ -2376,7 +2376,7 @@ The confirmed 10,000-piece player, the [larger dial](RESULTS.md), grew out of a 
 - **Beside it, however the races go after a pass:** lives with search at 60% and 64%, against the larger dial's 127,000 and 30,500 Tetrises.
 - **Weak points:** one seed. The parent learned at a discount of .99 without fresh starts after death, and what made it good at 40% may not carry to 65%. The old line had 19,500 updates before leg 1, so total training differs too.
 
-## More thinking on boards with holes (fixed 24 December, 03:30 UTC, before any position's playouts)
+## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 
 Boards with two or more holes were 8.8% of the held-out positions and held [42 ± 7% of what perfect choices would gain](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly). Networks learn little of it, so the coordinator asks whether search can find it: much more time on those boards only.
 

@@ -3119,6 +3119,13 @@ Andrew's decision: the chance shown should be the one of our best play, by fitti
 - **What's fitted,** as a multiple of the network's own chance: a curve in pieces to come and in that chance, as now. Then the same with 64 more weights, from the network's last hidden layer to a second output. The penalties are chosen on halves of the fitting games. The weights are kept only if they beat the curve alone there.
 - **It passes if** on the test games shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors.
 
+**Changed at 11:20 UTC, with the fitting games read and no test game looked at:**
+
+- **From 20 pieces to come, the chance shown starts from the average one piece ahead** (over the seven next pieces, the network's chance after the best landing), with its own curve. On 44,000 boards of the fitting games it told single boards apart better than the network's chance on the board itself from 4 to 24 to come, by 14 errors in all, and no better before that. It costs about 10 ms a board.
+- **The 64 weights won on halves,** by 1% of what the curve gains, but made no difference that could be measured on those 44,000 boards (0.02 ± 0.03, where one piece ahead gains 1.17 ± 0.10). They're scored on the test games too, and left out of what's shipped, since every port would have to carry them.
+- **The network is the one with more training on 9 and 10 to come,** if that passes its own check. The player in these games is still `ten-ending-1.bin`, so the chance shown is that player's.
+- 125,000 of the fitting games and all the test games were played on another machine. The test games stay unread there until the fit is fixed.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.

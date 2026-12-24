@@ -3,7 +3,9 @@
 //   const ten = makeTenLuck(bytes);                       // the bytes of ten-value.weights, or of ten-value-16.weights, half the size
 //   ten.odds({ board, left, tetrises }, level)             // seven odds that add up to 1, for I O J L S Z T
 //       board: 20 rows from the top, column j at bit 9 - j. left: pieces still to be dealt, this one included. tetrises: made so far. level: 0 for even odds, 10 for a ten in 9 games of 10 if the player is strong
-//   ten.chance({ board, left, tetrises })                 // the chance of a perfect ten to show a player, 0 to 1, with every piece still unseen. For luck 0 and a strong player, `best`. Not for dealing
+//   ten.chance({ board, left, tetrises })                 // the chance of a perfect ten to show a player, 0 to 1, for a board between pieces: the next one still unseen, luck 0, a strong player who searches. Not for dealing. From 20 pieces to come it looks one piece ahead, about 10 ms
+//   ten.rate({ board, left, tetrises }, piece, limit)      // what each place `piece` can go keeps, best first, to warn by: { exact, landings: [{ rows, lines, chance }] }. A landing that isn't there has lost the ten
+//   ten.look({ board, left, tetrises }, limit)             // the same number for one board: { chance, exact }. limit: how many boards may be tried to count it exactly, 20,000 unless given
 //   ten.chances({ board, left, tetrises })                 // what they come from: a strong player's chance of a perfect ten after each piece's best landing, 0 if there's none
 //   ten.best({ board, left, tetrises }, piece)            // where a strong player lands it (0 to 6): { rows, lines }, or null if ten is gone wherever it goes
 //   ten.prepare({ board, left, tetrises }, ms, piece)     // the last Tetris is solved exactly from 8 pieces to come, which can take a while. This works ahead for up to ms milliseconds, for every place `piece` can go, and says whether it's done: call it again until it is
@@ -14,8 +16,8 @@
   const GOAL = 10, POWER = [0, 0.02, 0.045, 0.09, 0.15, 0.22, 0.285, 0.36, 0.455, 0.55, 0.75], LEAST = 0.001; // POWER: by level, 0 to 10, chosen so that a strong player makes a perfect ten in 1%, 2, 4, 8, 15, 25, 40, 60, 75 and 90% of games. LEAST: before the last three pieces, no piece counts for less than this share of the best one's chance, so that low levels stay close to even
   const GRIDS = [[0x00F0, 0x2222], [0x0660], [0x0E20, 0x44C0, 0x8E00, 0x6440], [0x0E80, 0xC440, 0x2E00, 0x4460], [0x06C0, 0x4620], [0x0C60, 0x2640], [0x0E40, 0x4C40, 0x4E00, 0x4640]];
   const TURNS = GRIDS.map(p => p.map(g => { const c = []; for (let k = 0; k < 16; k++) if (g >> 15 - k & 1) c.push([k >> 2, k & 3]); return c; }));
-  // for shown: ln(what happens / what the network says), by pieces to come and by ln(what it says x 12.25), on straight lines between. tools/tenclaims.py fits it
-  const SHOWN = {left:[5.0,6.0,7.0,8.0,9.0,10.0,12.0,17.0,25.0,38.0,55.0,75.0,100.0],ln:[-15.5,-13.0,-11.0,-9.0,-7.5,-6.5,-5.5,-4.5,-3.5,-2.5,-1.0],w:[[8.514,7.515,5.942,4.938,2.523,2.948,2.703,0.614,0.121,0.12,-0.019],[7.482,6.934,5.647,3.828,3.391,1.978,0.685,0.289,0.161,0.168,0.142],[6.869,5.82,4.233,2.208,1.214,1.067,0.398,0.263,0.249,0.191,-0.061],[6.15,5.803,4.065,2.075,0.907,0.325,0.287,0.346,0.271,0.174,-0.047],[5.298,4.613,3.254,1.672,0.784,0.471,0.442,0.324,0.186,0.213,-0.023],[4.592,3.712,2.619,1.336,0.66,0.537,0.473,0.313,0.209,0.05,0.025],[3.566,2.559,1.781,0.926,0.44,0.312,0.381,0.176,0.267,0.137,-0.125],[2.15,1.224,0.714,0.572,0.578,0.466,0.373,0.267,0.217,0.228,-0.965],[1.233,0.625,0.276,0.256,0.577,0.362,0.305,0.228,0.237,-0.164,-2.1],[0.742,0.648,0.402,0.553,0.423,0.277,0.308,0.294,0.183,-0.606,-2.445],[0.555,0.807,0.511,0.458,0.375,0.313,0.288,0.268,-0.03,-0.761,-2.19],[0.469,0.829,0.83,0.662,0.516,0.387,0.292,0.214,-0.158,-0.743,-1.791],[0.421,0.914,1.184,0.992,0.653,0.156,0.269,0.116,-0.231,-0.674,-1.39]]};
+  // for shown: ln(what happens / what is said), by pieces to come (left) and by ln(what is said) (ln), on straight lines between. far is for the network's chance x 12.25, near, from NEAR pieces to come, for the average one piece ahead. tools/tensearched.py fits them
+  const NEAR = 20, SHOWN = {left:[3,4,5,6,7,8,9,10,12,17,25,38,55,75,100],ln:[-15.5,-13.0,-11.0,-9.0,-7.5,-6.5,-5.5,-4.5,-3.5,-2.5,-1.0],far:[[7.112,8.396,8.679,7.921,6.72,5.644,4.383,3.034,1.753,0.747,-0.047],[9.094,9.358,8.665,6.921,4.947,3.965,3.203,2.148,0.842,0.158,0.137],[8.818,9.276,7.511,5.696,3.639,2.617,1.717,0.992,0.211,0.308,-0.1],[8.373,8.524,6.511,4.685,2.998,2.205,1.561,0.532,0.377,0.248,-0.073],[6.946,7.034,5.489,3.443,2.276,1.488,0.751,0.433,0.526,0.215,-0.163],[6.397,5.221,3.954,2.547,1.572,1.04,0.734,0.636,0.516,0.256,-0.154],[5.97,4.796,3.629,2.346,1.474,1.019,0.709,0.481,0.372,0.27,-0.042],[5.593,4.43,3.357,2.175,1.395,0.995,0.68,0.424,0.34,0.272,0.052],[4.966,3.856,2.915,1.899,1.25,0.911,0.615,0.412,0.363,0.321,0.152],[3.866,2.923,2.174,1.452,1.005,0.744,0.552,0.445,0.427,0.324,0.224],[2.8,2.117,1.586,1.117,0.872,0.74,0.61,0.501,0.447,0.354,0.245],[1.805,1.479,1.211,0.93,0.774,0.762,0.691,0.562,0.493,0.397,0.233],[1.023,1.058,1.064,0.97,0.861,0.793,0.691,0.617,0.53,0.394,0.182],[0.416,0.766,1.01,1.124,0.974,0.835,0.773,0.611,0.465,0.324,0.116],[-0.129,0.517,0.963,1.215,1.155,1.043,0.811,0.539,0.365,0.231,0.045]],near:[[-1.336,-0.935,-0.653,-0.453,-0.372,-0.342,-0.312,-0.258,-0.176,-0.081,0.002],[0.902,0.877,0.847,0.781,0.662,0.511,0.289,0.037,-0.121,-0.001,-0.017],[2.712,2.303,1.938,1.584,1.362,1.195,0.92,0.459,0.253,0.244,0.05],[4.301,3.526,2.774,2.027,1.681,1.559,1.178,0.617,0.27,0.158,0.029],[5.707,4.547,3.413,2.247,1.549,1.019,0.326,-0.014,0.473,0.246,-0.302],[6.661,5.114,3.695,2.261,1.342,0.912,0.67,0.543,0.422,0.246,-0.087],[5.993,4.58,3.31,2.039,1.247,0.877,0.66,0.44,0.326,0.232,-0.03],[5.372,4.076,2.951,1.831,1.159,0.843,0.624,0.38,0.318,0.227,0.041],[4.266,3.189,2.295,1.439,0.972,0.742,0.514,0.351,0.346,0.303,0.139],[2.12,1.517,1.051,0.658,0.499,0.475,0.499,0.431,0.397,0.329,0.302],[-0.256,-0.282,-0.267,-0.175,-0.026,0.143,0.355,0.43,0.441,0.46,0.565],[-2.81,-2.187,-1.659,-1.079,-0.606,-0.274,0.042,0.299,0.504,0.692,0.981],[-5.037,-3.844,-2.878,-1.896,-1.162,-0.689,-0.244,0.169,0.549,0.906,1.424],[-6.888,-5.225,-3.901,-2.598,-1.652,-1.051,-0.481,0.063,0.583,1.085,1.82],[-8.598,-6.504,-4.853,-3.256,-2.114,-1.391,-0.7,-0.034,0.615,1.251,2.195]]};
   const cells = rows => { let n = 0; for (let v of rows) for (; v; v &= v - 1) n++; return n; }, height = rows => { const y = rows.findIndex(v => v); return y < 0 ? 0 : 20 - y; };
   // every board `piece` can make, by dropping, sliding and turning, no kicks: { rows, lines cleared }. Not those that clear one, two or three lines or end over 15 rows: ten is gone there
   function landings(rows, piece) {
@@ -111,7 +113,41 @@
     }
     // null if it isn't done by the time `end` (0: no limit). What was solved is kept, so asking again goes on from there
     const ask = (lo, hi, n, end) => { if (!hope(lo, hi)) return 0; if (used > 1000000) { used = 0; keyHi.fill(0); } until = end; try { return solve(lo, hi, n); } catch (e) { if (e !== LATE) throw e; return null; } };
-    ask.hope = hope; return ask;
+    ask.hope = hope;
+    // With two or three Tetrises to make: every way to play is tried, on the twelve lowest rows, r[0] the floor. Rows go only four at once, and with one to make `solve` takes over
+    const keep = 1 << 18, kept = Array.from({ length: 4 }, () => new Uint32Array(keep)), value = new Float32Array(keep), [ka, kb, kc, kd] = kept; let used2 = 0, most = 0;
+    const place = (a, b, c, d) => { let h = Math.imul(a ^ Math.imul(b, 0x9e3779b1) ^ Math.imul(c, 0x27d4eb2f) ^ Math.imul(d, 0x165667b1), 0x85ebca6b); h ^= h >>> 15; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 13; h &= keep - 1; while (ka[h] && (ka[h] !== a || kb[h] !== b || kc[h] !== c || kd[h] !== d)) h = h + 1 & keep - 1; return h; };
+    const fit2 = Array.from({ length: 4 }, () => new Int32Array(17)), reach2 = Array.from({ length: 4 }, () => new Int32Array(17)), W2 = new Int32Array(19), many = Array.from({ length: 10 }, () => Array.from({ length: 7 }, () => []));
+    // With two to make and the four lowest rows full but for one column, that's where the first Tetris goes, so the rows above are filled as with one to make
+    const lost = (r, i, m) => { const x = r[i]; return m === 2 && pop(x) === 9 && r[i + 1] === x && r[i + 2] === x && r[i + 3] === x && !hope(r[i + 4] | r[i + 5] << 10, r[i + 6] | r[i + 7] << 10); };
+    // the boards piece q can make of r, no higher than 4m rows and with no row full: twelve rows each, then 1 if it made a Tetris
+    function land2(r, q, m, out) {
+      const S = SHAPES[q], T = S.length, H = 4 * m; let k = 0; for (let y = -3; y < H + 4; y++) W2[y + 3] = y < 0 ? 0xffff : y >= H ? 0xE007 : r[y] << 3 | 0xE007;
+      for (let t = 0; t < T; t++) { const s = S[t], F = fit2[t]; for (let R = 0; R < H + 4; R++) { let bad = 0; for (let i = 0; i < 4; i++) { const m = s[i]; if (!m) continue; const line = W2[H + 6 - R - i]; for (let c = 0; c < 4; c++) if (m >> c & 1) bad |= line >> c; } F[R] = ~bad & 0x1fff; } F[H + 4] = 0; reach2[t][0] = F[0]; }
+      for (let R = 0; R < H + 4; R++) {
+        if (R) for (let t = 0; t < T; t++) reach2[t][R] = fit2[t][R] & reach2[t][R - 1];
+        for (let again = true; again;) { again = false; for (let t = 0; t < T; t++) { const F = fit2[t][R]; let a = reach2[t][R] | (T > 1 ? (reach2[(t + 1) % T][R] | reach2[(t + T - 1) % T][R]) & F : 0), b; do { b = a; a |= (a << 1 | a >> 1) & F; } while (a !== b); if (a !== reach2[t][R]) { reach2[t][R] = a; again = true; } } }
+        for (let t = 0; t < T; t++) for (let e = reach2[t][R] & ~fit2[t][R + 1]; e; e &= e - 1) {
+          const c = 31 - Math.clz32(e & -e) - 3, s = S[t]; for (let y = 0; y < 12; y++) out[k + y] = r[y]; let ok = true; for (let i = 0; i < 4; i++) { const m = s[i]; if (!m) continue; const y = H + 3 - R - i; if (y >= H) { ok = false; break; } out[k + y] |= c < 0 ? m >> -c : m << c; } if (!ok) continue;
+          let full = 0, z = 0; for (let y = 0; y < H; y++) if (out[k + y] === FULL) full++; if (full && full !== 4) continue;
+          if (full) { for (let y = 0; y < H; y++) if (out[k + y] !== FULL) out[k + z++] = out[k + y]; for (let y = H - 4; y < H; y++) out[k + y] = 0; }
+          if (lost(out, k, m - (full > 0))) continue; out[k + 12] = +(full > 0); k += 13;
+        }
+      }
+      return k;
+    }
+    function solve2(r, n, m) {
+      if (n < m) return 0; const a = (r[0] | r[1] << 10 | r[2] << 20 | 0x80000000) >>> 0, b = r[3] | r[4] << 10 | r[5] << 20, c = r[6] | r[7] << 10 | r[8] << 20, d = r[9] | r[10] << 10 | r[11] << 20; let h = place(a, b, c, d); if (ka[h]) return value[h];
+      if (used2 >= most) throw LATE; let sum = 0;
+      for (let q = 0; q < 7; q++) { const o = many[n][q], k = land2(r, q, m, o); let top = 0;
+        for (let i = 0; i < k; i += 13) { let v = 0; const w = m - o[i + 12]; if (w === 1) { const lo = o[i] | o[i + 1] << 10, hi = o[i + 2] | o[i + 3] << 10; if (hope(lo, hi)) v = solve(lo, hi, n - 1); } else v = solve2(o.slice(i, i + 12), n - 1, w); if (v > top) { top = v; if (n < 4) break; } }
+        sum += top; if (n === 2 && top) break; }
+      const v = n === 2 ? sum : n === 3 ? sum / 4 : sum / 7; used2++; h = place(a, b, c, d); ka[h] = a; kb[h] = b; kc[h] = c; kd[h] = d; value[h] = v; return v;
+    }
+    // null if it takes more than `limit` boards, all those since the last fresh() counted
+    ask.fresh = () => { used2 = 0; ka.fill(0); };
+    ask.more = (r, n, m, limit) => { if (used > 1000000) { used = 0; keyHi.fill(0); } until = 0; most = Math.min(limit, keep * 3 / 4); if (lost(r, 0, m)) return 0; try { return solve2(r, n, m); } catch (e) { if (e !== LATE) throw e; return null; } };
+    return ask;
   }
   root.makeTenLuck = function (bytes) {
     // SOLVED: with this many pieces to come or fewer and one Tetris to make, chances are exact. rough: a call with { rough: true } goes by the network there too, for a quick answer while the solver is busy, and dealing with 9 to come does, where all seven pieces' landings would take seconds
@@ -128,12 +164,13 @@
       if (counted.size > 50000) counted.clear(); counted.set(key, v); return v;
     }
     const chances = ({ board, left, tetrises }) => TURNS.map((_, q) => { if (toMake(board, left, tetrises) < 0) return 0; let top = 0; for (const a of landings(board, q)) top = Math.max(top, chance(a.rows, left - 1, tetrises + (a.lines === 4))); return top; });
-    // The chance to show a player: that `best` makes the perfect ten from here if every piece to come is dealt at luck 0 and the last three by the game's own ending. That ending makes a chance 12.25 times as big, or 7 with two to come
+    // The chance to show a player: that a strong player who searches makes the perfect ten from here, if every piece to come is dealt at luck 0 and the last three by the game's own ending
+    const makes = n => n > 2 ? 12.25 : n > 1 ? 7 : 1, average = (rows, n, made) => Math.min(1, chances({ board: rows, left: n, tetrises: made }).reduce((a, b) => a + b, 0) / 7 * makes(n)); // how much bigger the ending makes a chance; and the average over the seven next pieces of the chance after the best landing
     function shown({ board, left, tetrises }) {
-      const v = chance(board, left, tetrises); if (!v || !left) return v;
-      const x = v * (left > 2 ? 12.25 : left > 1 ? 7 : 1); if (left <= 4 || solved(toMake(board, left, tetrises), left)) return Math.min(1, x);
+      const m = toMake(board, left, tetrises); if (m < 0) return 0; if (left <= 2 || solved(m, left)) return Math.min(1, chance(board, left, tetrises) * (left ? makes(left) : 1));
+      const near = left <= NEAR, x = near ? average(board, left, tetrises) : chance(board, left, tetrises) * makes(left), w = near ? SHOW.near : SHOW.far; if (!x) return 0;
       const at = (list, y) => { y = Math.max(list[0], Math.min(list[list.length - 1], y)); let i = 0; while (i < list.length - 2 && y >= list[i + 1]) i++; return [i, (y - list[i]) / (list[i + 1] - list[i])]; };
-      const [i, a] = at(SHOW.left, left), [j, b] = at(SHOW.ln, Math.log(x)), w = SHOW.w, on = k => w[k][j] + b * (w[k][j + 1] - w[k][j]);
+      const [i, a] = at(SHOW.left, left), [j, b] = at(SHOW.ln, Math.log(x)), on = k => w[k][j] + b * (w[k][j + 1] - w[k][j]);
       return Math.min(1, x * Math.exp(on(i) + a * (on(i + 1) - on(i))));
     }
     // Works ahead for at most `ms` milliseconds (none given: to the end), and says whether all is ready. With `piece`, the one in play: for every place it can land. After true, odds, chance and best are quick there
@@ -143,6 +180,18 @@
       return landings(board, piece).every(a => one(a.rows, left - 1, tetrises + (a.lines === 4)));
     }
     const best = ({ board, left, tetrises }, q) => { let top = 0, pick = null; for (const a of landings(board, q)) { const v = chance(a.rows, left - 1, tetrises + (a.lines === 4)); if (v > top) { top = v; pick = a; } } return pick; };
+    // The same chance by a closer look. Counted exactly with 8 to come or fewer if one Tetris is left to make, or two or three and no more than `limit` boards have to be tried; else the average, over the seven next pieces, of the network's chance after the best landing
+    function exactly(rows, n, made, limit) {
+      const m = toMake(rows, n, made); if (m < 0) return 0; if (!n) return 1; if (solved(m, n)) return Math.min(1, endgame(rows, n) * makes(n));
+      if (n <= 3) return average(rows, n, made); return m <= 3 && n <= SOLVED ? solver.more(Array.from({ length: 12 }, (_, y) => five(rows, 19 - y)), n, m, limit) : null;
+    }
+    function look({ board, left, tetrises }, limit = 20000) { solver.fresh(); const v = exactly(board, left, tetrises, limit); return { chance: v === null ? average(board, left, tetrises) : v, exact: v !== null }; }
+    // What each place `piece` can go keeps: { exact, landings: [{ rows, lines, chance }] }, best first. One that isn't there has lost the ten. Either all are counted, or none is and all are averages, so they can be compared
+    function rate({ board, left, tetrises }, piece, limit = 20000) {
+      const l = landings(board, piece).map(a => ({ rows: a.rows, lines: a.lines, chance: 0 })), n = left - 1, made = a => tetrises + (a.lines === 4); solver.fresh();
+      const exact = l.every(a => (a.chance = exactly(a.rows, n, made(a), limit)) !== null); if (!exact) { const was = rough; rough = true; for (const a of l) a.chance = average(a.rows, n, made(a)); rough = was; }
+      return { exact, landings: l.filter(a => a.chance > 0).sort((a, b) => b.chance - a.chance) };
+    }
     const power = level => { if (!Number.isFinite(level) || level < 0) throw new RangeError('luck level'); if (level >= 10) return 0.75 * Math.min(1e6, 1.25 ** (level - 10)); const i = Math.floor(level); return POWER[i] + (level - i) * (POWER[i + 1] - POWER[i]); };
     function odds(at, level) {
       const by = power(level), even = () => Array(7).fill(1 / 7); if (!by) return even();
@@ -150,7 +199,7 @@
       const least = at.left > 3 ? LEAST : 0, e = v.map(x => Math.max(x / top, least)).map(x => x ? x ** by : 0), sum = e.reduce((a, b) => a + b, 0); return e.map(x => x / sum);
     }
     const may = (f, dealing) => (at, ...more) => { rough = !!at.rough || dealing && at.left > SOLVED; try { return f(at, ...more); } finally { rough = false; } };
-    return { odds: may(odds, true), prepare, chance: may(shown), chances: may(chances, true), best: may(best), possible: at => may(chances, true)(at).some(x => x > 0), power, network, shown: SHOW, hope: rows => solver.hope(five(rows, 19) | five(rows, 18) << 10, five(rows, 17) | five(rows, 16) << 10) };
+    return { odds: may(odds, true), prepare, look: may(look), rate: may(rate), chance: may(shown), chances: may(chances, true), best: may(best), possible: at => may(chances, true)(at).some(x => x > 0), power, network, shown: SHOW, hope: rows => solver.hope(five(rows, 19) | five(rows, 18) << 10, five(rows, 17) | five(rows, 16) << 10) };
   };
   if (typeof module !== 'undefined') module.exports = root.makeTenLuck;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

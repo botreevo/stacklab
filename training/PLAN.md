@@ -4345,3 +4345,40 @@ By Turbo12. At 10,000 pieces [looking three ahead only when a rival is close](RE
 **Seen in a try of the programs, 24 December, 22:00 UTC, before the full run and with no gain read:** on the 640 timing positions the looks change one choice at most, and so does each ordinary setting. The search has already looked three ahead at nearly all its closest rivals, so at its own share the look finds the same values again, and at .97 they move by a few points. So I now expect less, gains under 0.1. The rule stays as it is.
 
 Programs: [`src/closelook.c`](src/closelook.c), [`tools/closelook.sh`](tools/closelook.sh), [`tools/closelook.py`](tools/closelook.py).
+
+## How small can the 40% endless network be? (fixed 24 December, 22:10 UTC, before any of its starts)
+
+By Turbo5, asked by the coordinator. The [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) has 115,670 weights, and [318,862 did no better in equal time](RESULTS.md#a-larger-network-318862-weights-longer-lives-but-the-time-is-better-spent-on-search). A small one would matter for phones.
+
+**What's known already:**
+
+- **[Tetrises per life against size](RESULTS.md#tetrises-per-life-against-size),** by an older recipe: at a 36–38% rate without search, 13,342 weights make about 89,000 Tetrises a life and 51,898 about 450,000. With the best three judged one ahead on risky boards, 13,342 make 508,000 to 579,000. Nothing there is at equal time, or at a held 40%.
+- **[37,238 weights by today's recipe](RESULTS.md#columns-or-size-both-and-size-more)** has been tried, and is a good sign of the answer: 893,000 a life in the benchmark's 33 µs, where the benchmark makes 4.6 times as many (3.6–5.8). That was one ahead and without a pruner. More time and a pruner, which are new here, could narrow it.
+
+**Networks,** by the recipe of [`steady40-61-short`](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate), 19,500 updates, `SWIFT=1 ALL=19500 tools/endless40.sh`:
+
+| Name | Filters / rows / columns / hidden | Weights | |
+|---|---|---:|---|
+| Benchmark | 24/36/24/96 | 115,670 | `steady40-61-short`, the opponent |
+| Middle | 16/24/16/64 | 51,898 | to train |
+| 37,000 | 14/22/16/48 | 37,238 | `steady40-92-short`, there already |
+| Small | 8/12/8/32 | 13,342 | to train |
+
+- **Starts:** 4,000 updates each, seeds 61, 111, 112, 113, a core each. The lowest that counts goes on, by the benchmark's rule: at least 20% of cleared lines as Tetrises, and at least half of those in columns 1 and 10 together. If none counts, 114 to 117 with `EDGE=1`; then the largest share in columns 1 and 10, reported as that.
+- **Price:** each at its own that gives 40.0 ± 0.5% at the setting played, 2 million pieces of play seed 61.
+- **Two budgets, 0.07 and 0.1 ms a move** (within 5%), on one core with the rest idle, `SWIFT=2`, fixed before any life. One ladder of search for all, climbed until the time is used up: the best three judged one ahead on more and more boards, then on all of them, with two ahead (three replies) on the riskiest, as the 43 million player does, and then on more. Networks read risk on different scales, so thresholds are found for each.
+- **Pruner:** Turbo9's, unless offline it keeps less than 95% of the search's gain on a smaller network's risky boards. Then that network gets its own, made the same way, or plays without if that lets it search more in the time.
+- **Lives:** [`searchlives.py`](tools/searchlives.py), replay seeds 71 and 72 for everyone first, each from risk levels it can reach. A size goes on to 73 to 80, with the benchmark, only if its 95% range after two reaches above 0.87. If that takes more than 12 core-hours in all, I ask first.
+
+**What the ratio to the benchmark's Tetrises a life will mean, at each budget:**
+
+- **Better:** at least 1.15, with the 95% range above 1.
+- **As good:** the range above 0.87.
+- **Worse:** the range below 0.87.
+- **Otherwise not settled,** and I say so. Ten seeds give a ratio an error of about 10%, so a truly equal network would most likely end here.
+
+**Also, with no opponent:** the small network's lives at its natural speed, without search by direct play, and with its usual search (best three above a line that 2 to 4% of moves pass), with the time of each.
+
+- **Weak points:** one finished network a size, so training luck isn't in the ranges. Lives are replay estimates. The times are from this machine's wide vectors, and a phone's could favour small networks more or less.
+- **Expected:** both worse at both budgets: the middle one at 0.3 to 0.6 of the benchmark, 37,000 at about 0.3, the small one at 0.05 to 0.15.
+- **Cost:** about 4 core-hours of training and 8 of judging, so about 12, by about 02:00 UTC.

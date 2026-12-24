@@ -2591,7 +2591,16 @@ Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as the benchmark,
 | Benchmark, equal time | 115,670 | -14.6 | 71 µs | 10.41M | 8.62M | **9.42M (8.25–10.76M)** | 40.1% |
 | Benchmark, same search | 115,670 | -10 | 33 µs | 4.75M | 4.79M | 4.76M (4.18–5.43M) | 40.1% |
 
-- **Search is the cheaper way on from here.** Doubling the benchmark's time with search gives it 2.0 times the life. Spending it on weights gives 1.26. From 37,000 weights to 115,670 [it was the other way round](#columns-or-size-both-and-size-more).
+- **Up to about 70 µs a move, search is the cheaper way on.** Doubling the benchmark's time with search gives it 2.0 times the life. Spending it on weights gives 1.26. From 37,000 weights to 115,670 [it was the other way round](#columns-or-size-both-and-size-more).
+- **At about 167 µs, with both searching far more, the two can't be told apart:** 1.11 times the benchmark's life (0.94–1.32). This extra was planned after the result above.
+
+| At about 167 µs a move | Searches above | Moves searched | Seed 47 | Seed 48 | Together | Tetris rate |
+|---|---:|---:|---:|---:|---:|---:|
+| Larger network | -15.2 | 7% | 11.34M | 12.80M | 12.03M (10.56–13.71M) | 40.3% |
+| Benchmark, at 1.2 times its price | -14.925 | 22% | 10.67M | 10.94M | 10.80M (9.66–12.08M) | 39.9% |
+| Benchmark, at its usual price | -14.925 | 24% | 11.35M | 9.59M | 10.41M (9.19–11.79M) | 41.1%, over the limit |
+
+- **More of this search has little left to give the benchmark.** From 71 to 167 µs its life grew 1.15 times (0.96–1.37), and the larger network's doubled from 74. So size may pay with more time than this. Two cheaper ways already do better: [twice the training](#one-stage-from-random-weights-held-at-a-40-tetris-rate) makes 13.0M at about 50 µs, and [looking two ahead](PLAN.md) with a pruner is being tested at about 100.
 - **An early lead didn't last.** At 7,000 updates it made 872,000 (645,000–1,180,000), 2.6 times the two benchmark starts together (1.8–3.6), so it wasn't stopped there. Those two are 2.7 times apart.
 - **One start in four counted, against three in four for the benchmark's shape.** All four learned to make Tetrises, but three put their well away from the edge. Four a side is too few to call that a difference.
 - **Cost:** about 23 core-hours of training, against about 8 for the benchmark. The four starts took 9.5, and 7 of those went on the three that didn't count.

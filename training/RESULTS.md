@@ -738,6 +738,22 @@ This is the best one, a [238-weight network](models/early/README.md) after 50 up
 | ![First half at 3.5](results/weakened/learned/learned-game-3.5-1.png) | ![First half at 2](results/weakened/learned/learned-game-2-1.png) | ![First half at 1](results/weakened/learned/learned-game-1-1.png) |
 | ![Second half at 3.5](results/weakened/learned/learned-game-3.5-2.png) | ![Second half at 2](results/weakened/learned/learned-game-2-2.png) | ![Second half at 1](results/weakened/learned/learned-game-1-2.png) |
 
+**All five seeds at about 1 Tetris,** each on the same pieces: the deal above, and the next one.
+
+| Seed | Tetrises | Topped out | Moves that cover a hole needlessly |
+|---:|---:|---:|---:|
+| 1 | 1.05 | 65% | 4.9% |
+| 2 | 1.07 | 22% | 2.7% |
+| 3 | 1.12 | 53% | 13.2% |
+| 4 | 1.04 | 42% | 9.2% |
+| 5 | 1.00 | 80% | 5.0% |
+
+So the look belongs partly to the seed. All five top out less than the random opinion did (91%) and make fewer needless holes (15.8%), but only seed 2 does both well. Seeds 1 and 5 build towers and top out. Seed 3 buries nearly as much as the random one. Seed 4 often stays low as seed 2 does, with more holes.
+
+| Deal 1 | Deal 2 |
+|---|---|
+| ![Five seeds on deal 1](results/weakened/learned/five-game-deal1.png) | ![Five seeds on deal 2](results/weakened/learned/five-game-deal2.png) |
+
 Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and the tools of the sections above.
 
 ### The goals networks in 16 and 8 bits

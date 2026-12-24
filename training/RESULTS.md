@@ -756,6 +756,31 @@ So the look belongs partly to the seed. All five top out less than the random op
 
 Made by [`src/looks.c`](src/looks.c) with [`src/opinion.c`](src/opinion.c), and the tools of the sections above.
 
+### Less than one unit
+
+[Turbo12's finer steps](models/tiny/) below [one unit switched on](#one-network-with-units-switched-on): only some of that unit's 109 weights are on, and each sample was trained that way for 100 seconds. One seed. On my 400 deals, beside the [learned opinions](#a-learned-opinion):
+
+| Player | Tetrises | Topped out | Needless holes, % of moves | In the first 20 pieces | Covered holes after 50 pieces |
+|---|---:|---:|---:|---:|---:|
+| One unit, 92 weights | 1.12 | 54% | 10.3% | 19.5% | 9.3 |
+| Small early network's opinion | 1.07 | 22% | 2.7% | 1.8% | 2.2 |
+| Large early network's opinion | 1.01 | 38% | 12.2% | 12.1% | 5.3 |
+| One unit, 94 weights | 1.58 | 46% | 9.7% | 15.6% | 6.6 |
+| Small early network's opinion | 2.01 | 32% | 2.4% | 1.0% | 0.8 |
+| Large early network's opinion | 1.98 | 30% | 9.1% | 5.6% | 3.4 |
+
+- **It reaches a beginner's strength with nothing made up,** but the way there is steep: 92 weights make 1.12, 94 make 1.58 and 96 make 3.37.
+- **It fumbles the opening,** then plays fairly tidily on top of the mess, as [very early networks](#which-kind-of-weak-play-looks-right) do. Hardly a game gets to 50 pieces without a covered hole.
+
+[Every sample](results/weakened/tiny/tiny-needless.csv). The boards and games below were chosen by the rules above. No sample makes 2 Tetrises, so 94 weights stands there with its 1.6.
+
+| About 1 Tetris | About 2 Tetrises |
+|---|---|
+| ![game part 1, about 1](results/weakened/tiny/tiny-game-1-1.png) | ![game part 1, about 2](results/weakened/tiny/tiny-game-2-1.png) |
+| ![game part 2, about 1](results/weakened/tiny/tiny-game-1-2.png) | ![game part 2, about 2](results/weakened/tiny/tiny-game-2-2.png) |
+| ![moves part 1, about 1](results/weakened/tiny/tiny-moves-1-1.png) | ![moves part 1, about 2](results/weakened/tiny/tiny-moves-2-1.png) |
+| ![moves part 2, about 1](results/weakened/tiny/tiny-moves-1-2.png) | ![moves part 2, about 2](results/weakened/tiny/tiny-moves-2-2.png) |
+
 ### The goals networks in 16 and 8 bits
 
 **With 8 bits for most weights and 16 for the rest, the [finished networks](#a-player-for-n-or-more-tetrises-finished) are under a third of their size, with no loss that shows.** A browser plays them as fast as before. All 8 bits is 14% smaller again and costs .6 points on average. Set out [before any of its games](PLAN.md#goals-networks-for-a-phone-plan-23-december-1810-utc-no-training-until-step-2s-design-is-settled), nothing trained.

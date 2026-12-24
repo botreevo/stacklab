@@ -1531,6 +1531,26 @@ The check: on 240 new deals, today's player that aims to win plays its games aga
 - **Limits:** today's network plays on after each landing, which leans a little to today's player. A difference of a few tenths either way can't be seen here.
 - [Every changed landing](results/win/close-calls-gate.csv.gz), read by [`tools/wingate.py`](tools/wingate.py); [`src/winfit.c`](src/winfit.c) makes the labels, the fit and the check.
 
+### Aiming to win is worth more with more time
+
+**Given ten times the time a move, both sides alike, the edge of aiming to win grows from 1.2 to 3.3 points of win share.** The change, +2.1 ± 0.5, is over four errors, by the reading [fixed beforehand](PLAN.md#does-aiming-to-win-gain-more-with-more-time-fixed-24-december-1053-utc-before-any-of-its-games). I expected about the same at every speed, and was wrong.
+
+The same 12,000 new deals at each speed, 130 lines from empty boards, against the best Tetris player with the same network. Win share over 50%:
+
+| time a move, today's = 1 | luck out | plain | Tetrises, to win v rival | topped out, to win v rival |
+|---|---:|---:|---:|---:|
+| 0.3 | +1.2 ± 0.35 | +1.4 ± 0.4 | 23.89 v 24.54 | 34% v 29% |
+| 1 | +2.4 ± 0.35 | +3.0 ± 0.4 | 24.15 v 24.64 | 32% v 28% |
+| 3.2 | +3.3 ± 0.35 | +3.4 ± 0.4 | 24.22 v 24.71 | 31% v 26% |
+
+- **Where the rise is:** 0.3 to 1 gives +1.2 ± 0.5, and 1 to 3.2 gives +0.9 ± 0.4 (plain +0.4 ± 0.6). Each is just over two errors, so whether it's levelling off isn't known.
+- **At today's speed** it agrees with the 52.5 ± 0.4% [found before](#where-playing-to-win-gets-its-edge), on new deals.
+- **Not simply "less search, less edge":** with [no search at all](#playing-to-win-with-the-new-best-network) the edge was 2.5 ± 0.6. So the low figure at 0.3 may be partly about how short searches suit each player: the pruner and table were fitted for the usual speed. That wasn't tested.
+- **Whose clock:** equal time holds in the ordinary build, where the prices were set. The games ran in the faster build before [its correction was sped up](#the-win-player-in-the-faster-build). There the player aiming to win took 1.38, 1.36 and 1.26 times its rival's time, from fast to slow. Its extra time shrinks as its edge grows, so that doesn't explain the rise.
+- **Limits:** one network, at most three ahead.
+
+[Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
+
 ### A few playouts during play, at the closest calls: no better than more search
 
 **No gain at equal time: +0.1 ± 0.1 points of win share a game, so there was no race.** Playing the closest calls out as the game goes does help, but the same time spent on looking further ahead helps as much. [The plan](PLAN.md#a-few-playouts-during-play-at-the-closest-calls-fixed-24-december-0811-utc-before-any-network-or-player-for-it-is-built) was fixed first, and asked for at least 1.0 before a race.
@@ -2591,7 +2611,16 @@ Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as the benchmark,
 | Benchmark, equal time | 115,670 | -14.6 | 71 µs | 10.41M | 8.62M | **9.42M (8.25–10.76M)** | 40.1% |
 | Benchmark, same search | 115,670 | -10 | 33 µs | 4.75M | 4.79M | 4.76M (4.18–5.43M) | 40.1% |
 
-- **Search is the cheaper way on from here.** Doubling the benchmark's time with search gives it 2.0 times the life. Spending it on weights gives 1.26. From 37,000 weights to 115,670 [it was the other way round](#columns-or-size-both-and-size-more).
+- **Up to about 70 µs a move, search is the cheaper way on.** Doubling the benchmark's time with search gives it 2.0 times the life. Spending it on weights gives 1.26. From 37,000 weights to 115,670 [it was the other way round](#columns-or-size-both-and-size-more).
+- **At about 167 µs, with both searching far more, the two can't be told apart:** 1.11 times the benchmark's life (0.94–1.32). This extra was planned after the result above.
+
+| At about 167 µs a move | Searches above | Moves searched | Seed 47 | Seed 48 | Together | Tetris rate |
+|---|---:|---:|---:|---:|---:|---:|
+| Larger network | -15.2 | 7% | 11.34M | 12.80M | 12.03M (10.56–13.71M) | 40.3% |
+| Benchmark, at 1.2 times its price | -14.925 | 22% | 10.67M | 10.94M | 10.80M (9.66–12.08M) | 39.9% |
+| Benchmark, at its usual price | -14.925 | 24% | 11.35M | 9.59M | 10.41M (9.19–11.79M) | 41.1%, over the limit |
+
+- **More of this search has little left to give the benchmark.** From 71 to 167 µs its life grew 1.15 times (0.96–1.37), and the larger network's doubled from 74. So size may pay with more time than this. Two cheaper ways already do better: [twice the training](#one-stage-from-random-weights-held-at-a-40-tetris-rate) makes 13.0M at about 50 µs, and [looking two ahead](PLAN.md) with a pruner is being tested at about 100.
 - **An early lead didn't last.** At 7,000 updates it made 872,000 (645,000–1,180,000), 2.6 times the two benchmark starts together (1.8–3.6), so it wasn't stopped there. Those two are 2.7 times apart.
 - **One start in four counted, against three in four for the benchmark's shape.** All four learned to make Tetrises, but three put their well away from the edge. Four a side is too few to call that a difference.
 - **Cost:** about 23 core-hours of training, against about 8 for the benchmark. The four starts took 9.5, and 7 of those went on the three that didn't count.
@@ -4280,6 +4309,36 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 ## 1,000 pieces, confirmed
 
+**The best player at 1,000 pieces makes 72.23 ± 0.03 Tetrises a race with the luck of the pieces taken out, 72% of the maximum. That is 0.319 ± 0.040 more than the previous best, in the time a move that one took when it set the record. That's 1.8 times what the previous best takes on today's faster build.** Plain, the lead is only 0.094 ± 0.084. The [plan](PLAN.md#one-confirmation-at-1000-pieces-the-new-pruner-and-more-time-on-boards-with-holes-fixed-24-december-1312-utc-before-any-of-its-races) was committed before the first race and run once on 24 December, done at 15:50 UTC: 16,384 races from empty on blocks 700–763, which nothing had used.
+
+**The network that values boards is the previous best's, so this isn't a better network.** The gain comes from [a new pruner](#the-new-pruner-at-1000-pieces) and [more search on boards with holes](#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see).
+
+| 1,000 pieces, 16,384 paired races | New best | Previous best | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **72.23 ± 0.03** | 71.92 ± 0.03 | **+0.319 ± 0.040** |
+| Tetrises, plain | 72.10 ± 0.07 | 72.01 ± 0.07 | +0.094 ± 0.084 |
+| Tetris rate | 74.7% | 74.5% | |
+| NES score, % of max, plain | 75.93 ± 0.07 | 75.88 ± 0.07 | |
+| Topped out | 19.7% | 19.3% | +0.4 ± 0.4 points |
+| with under 20 pieces left | 14.6% | 14.5% | |
+| with 20 to 340 left | 3.1% | 3.1% | |
+| with over 340 left | 2.0% | 1.8% | |
+| Average luck, points | −127 ± 61 | +93 ± 60 | −219 ± 72 |
+| Time a move, quiet machine | 1.12 ms | 1.12 ms in the build that set the record, 0.61 today | |
+
+- **Luck was unusually uneven,** which is why the two differences are so far apart. The new best was dealt 219 ± 72 points less luck, three errors, about 1 chance in 400. Luck averages 0 for any player by the way it's counted, and in 77,000 earlier races of these players it did. Replaying 256 of the races for each player gave exactly the stored scores and luck. A second judge network also found the new best less lucky there, by 99 points against the first one's 206. So I take it as chance, which is what the test is there to remove.
+- **The size may flatter it.** On development races the two parts gave +0.169 ± 0.054 and +0.097 ± 0.030, and I expected 0.15 to 0.25 together.
+- **Both halves lead:** +0.341 ± 0.055 (blocks 700–731) and +0.295 ± 0.059 (732–763).
+- **It dies no less.** The gain is in the Tetris rate.
+- **Not known:** how it compares with the previous best given the same time on today's build. There only the pruner's part, +0.097 ± 0.030, has been raced.
+- **The player:** [this network](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44`, with [this pruner](models/pruner/tetris-only-1-by-losses-1-medium.net), built with `SWIFT=2 MORE_ON_HOLES=1`. `PRUNE=99,.7018` at a price of .0004, and with a hole or more `HOLES_FROM=1 HOLES_KEEP=.92 HOLES_PRICE=.0001`.
+
+[Every race and its luck](results/confirmation-1000-holes-pruner/races.csv.gz), [times](results/time-1000/combined-times.txt).
+
+### The best before it, with a price on dying early
+
+*Written while it was the best, so "best" here means then.*
+
 **The best player at 1,000 pieces makes 72.06 ± 0.13 Tetrises a race, 72% of the maximum. That is 0.33 ± 0.08 more than the previous best on the same pieces with luck taken out, the test fixed beforehand, in equal time a move.** Plain, the lead is 0.47 ± 0.17. It's the [340-piece record's network](#best-player-at-340-pieces-confirmed) with [a price on dying early](#fewer-early-deaths-at-1000-pieces), [`tetris-only-1-leaffit-then-playouts-1-dial-risk.bin`](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44` and a price of .0004. The [plan](PLAN.md#second-record-attempt-at-1000-pieces-fixed-23-december-2130-utc-before-any-race-approved-by-the-coordinator-at-2129) was committed before the first race and run once on 23 December, done at 23:10 UTC: 4,096 races from empty on blocks 138–153.
 
 | 1,000 pieces, 4,096 paired races | New best | Previous best, Tetris-only 1 | Difference | Beside it: no death price |
@@ -4327,7 +4386,7 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 
 ### Fewer early deaths at 1,000 pieces
 
-**Since then: this player is the [record at 1,000 pieces](#1000-pieces-confirmed),** by a later run approved as an exception. The rest is as written before it.
+**Since then: this player [became the record at 1,000 pieces](#the-best-before-it-with-a-price-on-dying-early),** by a later run approved as an exception, until 24 December. The rest is as written before it.
 
 **A death price with a corrected survival output leads the 1,000-piece record by 0.37 ± 0.08 Tetrises a race with luck out, in equal time, and cuts early deaths from 2.5% to 1.6%. But it isn't shown to beat the same network without the price: +0.12 ± 0.09.** Plain, the leads are +0.38 ± 0.17 and +0.27 ± 0.18. The [plan](PLAN.md#fewer-early-deaths-at-1000-pieces-fixed-23-december-1821-utc-before-any-scored-race) asked for more than 2 standard errors on the second as well, so no record attempt is proposed.
 
@@ -4748,7 +4807,7 @@ Races: [60](results/grown-dial/fixed-price.csv), [300](results/grown-dial/fixed-
 
 ### What more time buys at 1,000 pieces: +0.17 Tetrises for twice the usual, then nothing we can see
 
-**In the time the record took, the record player now makes 0.169 ± 0.054 more Tetrises a race** (8,192 races on blocks 8–39, luck out). That passes the mark set beforehand, 0.10 and three standard errors, though only just: 3.1. It isn't a record, because these are development blocks. [The plan](PLAN.md#what-does-more-time-buy-at-1000-pieces-fixed-24-december-0550-utc-before-any-scored-race-of-it).
+**In the time the record took, the record player now makes 0.169 ± 0.054 more Tetrises a race** (8,192 races on blocks 8–39, luck out). That passes the mark set beforehand, 0.10 and three standard errors, though only just: 3.1. These are development blocks, and it later became part of the [new record](#1000-pieces-confirmed). [The plan](PLAN.md#what-does-more-time-buy-at-1000-pieces-fixed-24-december-0550-utc-before-any-scored-race-of-it).
 
 **The way to spend it is on boards with holes.** With a hole or more, keep .98 of the pruner's odds at a price of .0001; elsewhere, the usual .8 at .0004. `MORE_ON_HOLES=1`, with `HOLES_FROM=1 HOLES_KEEP=.98 HOLES_PRICE=.0001`.
 
@@ -5057,7 +5116,7 @@ The mark was 0.015 and two errors. With it the search values as many boards a mo
 
 ### The new pruner at 1,000 pieces
 
-**The 1,000-piece record player makes 0.097 ± 0.030 more Tetrises a race with the same new pruner, in the same time.** That's 28,672 races a player on the same pieces, blocks 400–511, luck out, read once. It passes the mark of three errors set beforehand, though only just: 3.2 ([plan](PLAN.md#the-new-pruner-in-1000-piece-races-fixed-24-december-0855-utc-before-any-of-its-races)). It isn't a record, because these are development blocks.
+**The 1,000-piece record player makes 0.097 ± 0.030 more Tetrises a race with the same new pruner, in the same time.** That's 28,672 races a player on the same pieces, blocks 400–511, luck out, read once. It passes the mark of three errors set beforehand, though only just: 3.2 ([plan](PLAN.md#the-new-pruner-in-1000-piece-races-fixed-24-december-0855-utc-before-any-of-its-races)). These are development blocks, and it later became part of the [new record](#1000-pieces-confirmed).
 
 | 28,672 races each | New pruner | Today's pruner |
 |---|---:|---:|

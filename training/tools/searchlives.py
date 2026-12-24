@@ -11,11 +11,13 @@ replayed to -10, on to -7, to -4 and to death. The last step is where nearly all
 a level counts as a death there. The search is on throughout, so the ordinary play also gives the Tetris rate, the share
 of moves searched and the time a move: on busy cores, so compare it only within one run of this tool.
 SEEDS (51,52), PIECES (2000000), TIMES (10,20,20,20), WORKERS (all cores), WORK (runs-live/searchlives) for finished
-pieces of work, which are never done twice. ONLY=play stops after the ordinary play, STAGES=2 after two stages."""
+pieces of work, which are never done twice. ONLY=play stops after the ordinary play, STAGES=2 after two stages.
+LEVELS (-13,-10,-7,-4) are the log risks where spells start and stages end, for a player that reads risk differently."""
 import csv, hashlib, math, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-env = os.environ; out, model, price, *settings = sys.argv[1:]; Base, Levels, Most = -13, (-10, -7, -4, None), 500
+env = os.environ; out, model, price, *settings = sys.argv[1:]; Most = 500
+Base, *Levels = [float(x) if '.' in x else int(x) for x in env.get('LEVELS', '-13,-10,-7,-4').split(',')]; Levels.append(None)
 seeds = [int(x) for x in env.get('SEEDS', '51,52').split(',')]; pieces = int(env.get('PIECES', 2000000)); times = [int(x) for x in env.get('TIMES', '10,20,20,20').split(',')]
 workers = int(env.get('WORKERS', os.cpu_count())); shape = [f'{k}={env[k]}' for k in ('WIDTH', 'SPATIAL', 'DELTA') if k in env]; flags = env.get('FLAGS', '-DSTART=-10').replace('-DLONG_CYCLE=1', '')
 build = Path('runs-live') / ('build-doom' + ''.join(x if x.isalnum() else '-' for x in ''.join(shape) + flags))
@@ -34,7 +36,7 @@ def cached(path, args, **more):  # stdout, stderr of a call, kept once it has fi
         tmp = Path(f'{path}.tmp'); tmp.write_text(r.stdout + '#' + r.stderr); tmp.rename(done)
     return done.read_text().split('#')
 def judge(s, seed):
-    e = parse(s); d = work / f'{s}-{price}-{pieces}-{"-".join(map(str, times))}-{seed}'.replace('*', 'p'); d.mkdir(parents=True, exist_ok=True); began = time.time(); parts = workers * 2
+    e = parse(s); d = work / f'{s}-{price}-{pieces}-{"-".join(map(str, times))}-{seed}{env.get("LEVELS", "")}'.replace('*', 'p'); d.mkdir(parents=True, exist_ok=True); began = time.time(); parts = workers * 2
     play = list(pool.map(lambda i: cached(d / f'play{i}', ['spells', model, seed * 1000 + i, pieces // parts, Base, d / f'spells{i}'], TIMED='1', **e), range(parts)))
     n, died, tet, lines = (sum(x) for x in zip(*(map(int, a.split(',')) for a, _ in play))); sec, share, deep = (sum(x) for x in zip(*(map(float, b.split(',')) for _, b in play)))
     starts = [x for i in range(parts) for x in (d / f'spells{i}').read_text().splitlines()]

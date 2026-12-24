@@ -44,6 +44,9 @@ int main(int argc,char **argv){
  assert(argc==9);unsigned seed=atoi(argv[1]);long steps=atol(argv[2]);initTables();initBasis();init(seed);
  float peak=getenv("RATE")?atof(getenv("RATE")):1e-4f,hold=getenv("HOLD")?atof(getenv("HOLD")):1,level=getenv("LEVEL")?atof(getenv("LEVEL")):0;int loose=getenv("FREE")&&atoi(getenv("FREE"));int per=getenv("PER")?atoi(getenv("PER")):64,mark=getenv("MARK")?atoi(getenv("MARK")):10;float gap=getenv("SQUARES")?atof(getenv("SQUARES")):1,choose=getenv("CHOICE")?atof(getenv("CHOICE")):0,heat=(getenv("HEAT")?atof(getenv("HEAT")):20)*.001f,near=(getenv("NEAR")?atof(getenv("NEAR")):0)*.001f,scale=1;long every=getenv("EVERY")?atol(getenv("EVERY")):500;
  FILE *f=fopen(argv[3],"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);memset(&s.m,0,sizeof s.m);memset(&s.v,0,sizeof s.v);build(&s.net,&online);
+#if SEES
+ if(getenv("NEWRATE"))seenRate=atof(getenv("NEWRATE")); // for the weights that SEES adds
+#endif
  static Net old;static Table before;old=s.net;before=online;
  long n,nv;Position *p=0,*v=0;Leaf (*L)[LEAVES],(*Lv)[LEAVES];p=load(argv[5],argv[7],mark,&n,&L);v=load(argv[6],argv[8],10,&nv,&Lv);const char *save=getenv("SAVE");FILE *from=save?fopen(save,"rb"):0;for(int w=!!from;w<2;w++)for(long i=0;i<(w?nv:n);i++)for(int j=0;j<(w?v:p)[i].k;j++)(w?v:p)[i].was[j]=leafSum((w?Lv:L)[(w?v:p)[i].at+j],&old,&before);
  if(near){double sum=0,m=0;for(long i=0;i<n;i++)for(int j=1;j<p[i].k;j++,m++){float g=(p[i].own[j]-p[i].own[0])/near;sum+=exp(-g*g/2);}scale=m/sum;printf("near gaps count %.2f times\n",scale);}

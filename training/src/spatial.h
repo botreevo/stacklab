@@ -21,14 +21,26 @@
 #ifndef HEADINIT
 #define HEADINIT .1f
 #endif
+#ifndef SEES // SEES=1 or 2 adds a second reading of the board: see sees.h
+#define SEES 0
+#endif
+#if SEES
+#include "sees.h"
+#endif
 enum { H=WIDTH, Bits=12, Patterns=4096, R=ROWF, C=COLF, D=HID, Spatial=18*R+10*C, F=Spatial+INPUTS+Extra, Columns=C?10:0 };
 typedef struct {
  float kernel[Bits+1][H],conv[DEEP][9*H+1][H],rows[10*H+1][R],cols[18*H+1][C],dense[F][D],residual[D+1][D],out[D+1],win[D+1];
+#if SEES
+ float seen[Seen+1][UNITS],shown[UNITS][D];
+#endif
 } Net;
 typedef float Cells[10*H]; // a row of filter outputs
 typedef struct {float x[F],h[D],branch[D],sum[D];
 #if DEEP
  Cells layers[DEEP+1][18];
+#endif
+#if SEES
+ float seen[UNITS];
 #endif
 } Cache;
 typedef struct {float t[Patterns][H];} Table;
@@ -100,6 +112,14 @@ static inline void activate(int n,const float *restrict a,float *restrict z){
 #pragma omp simd
  for(int i=0;i<n;i++)z[i]=a[i]>0?a[i]:LEAK*a[i];
 }
+#if SEES
+static void addSeen(const Board *b,const Net *net,Cache *c,float *h){
+ float v[Seen],z[UNITS];sees(b,v);memcpy(z,net->seen[Seen],sizeof z);mul(Seen,UNITS,1,v,(const float*)(net->seen+0),z);
+ activate(UNITS,z,c->seen);mul(UNITS,D,1,c->seen,(const float*)(net->shown+0),h);
+}
+#else
+#define addSeen(b,net,c,h) ((void)0)
+#endif
 // Sums before activation, kept so that a nearby board can be valued by its differences.
 typedef struct {Board b;float rows[18*R],cols[10*C],h[D];} Base;
 static float finish(const Net *net,const float *h,Cache *c){
@@ -150,6 +170,7 @@ static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cac
  SETTINGS(b,c->x+Spatial);
  memset(z->h,0,sizeof z->h);
  mul(F,D,1,c->x,(const float*)(net->dense+0),z->h);
+ addSeen(b,net,c,z->h);
 }
 static float forward(const Board *b,const Net *net,const Table *table,Cache *c){
  if(b->finished)return 0;
@@ -399,6 +420,7 @@ static float cached(const Board *b,const Net *net,Cache *c){
  for(int x=0;x<Columns;x++){const float *t=colShare(b,net,x);
 #pragma omp simd
   for(int j=0;j<D;j++)h[j]+=t[j];}
+ addSeen(b,net,c,h);
  return finish(net,h,c);
 }
 #endif
@@ -414,6 +436,17 @@ static void backSum(Cache *c,float *dh,Net *g,Table *dt,const Board *b){
  mul(D,D,1,db,(const float*)(transposed.residual+0),dh);
 #endif
  for(int j=0;j<D;j++)dh[j]*=deriv(c->h[j]);
+#if SEES
+ float v[Seen],dz[UNITS];sees(b,v);
+ for(int i=0;i<UNITS;i++){
+  float a=0;
+#pragma omp simd reduction(+:a)
+  for(int j=0;j<D;j++)a+=dh[j]*s.net.shown[i][j];
+  dz[i]=a*deriv(c->seen[i]);mul(1,D,1,c->seen+i,dh,g->shown[i]);
+ }
+ for(int i=0;i<Seen;i++)if(v[i])mul(1,UNITS,1,v+i,dz,g->seen[i]);
+ for(int i=0;i<UNITS;i++)g->seen[Seen][i]+=dz[i];
+#endif
 #if RESIDUAL
  for(int i=0;i<D;i++)mul(1,D,1,c->h+i,db,g->residual[i]);
 #endif
@@ -481,6 +514,9 @@ static void kernelGradient(Net *g,const Table *dt){
 static void initNet(Net *net,Pieces *rng){
 #define INIT(field,n,m) for(int i=0;i<(n);i++)for(int j=0;j<(m);j++)net->field[i][j]=sqrtf(6.f/(n))*(uniform(rng)-.5f)
  INIT(kernel,Bits,H);for(int l=0;l<DEEP;l++)INIT(conv[l],9*H,H);INIT(rows,10*H,R);INIT(cols,18*H,C);INIT(dense,F-1,D);INIT(residual,D,D);
+#if SEES
+ INIT(seen,Seen,UNITS);INIT(shown,UNITS,D);
+#endif
  for(int j=0;j<D;j++)net->out[j]=HEADINIT*(uniform(rng)-.5f);
 #undef INIT
 }

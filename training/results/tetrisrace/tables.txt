@@ -1,3 +1,5 @@
+Simulated players, most of them weakened by slips: nothing here is certain about people. "below" (counting below 0) was tried and withdrawn. See RESULTS.md.
+
 ## both versions, 20 s held 10 s
 empty board, thousands: {'n': 7.740540183737528, 't': 7.444865335296326}
 ai        3 s a piece: Tetrises in 10 minutes  12.6, out by then   2%

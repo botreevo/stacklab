@@ -7730,7 +7730,9 @@ All four play the same games. The WebAssembly ran in Node, which has Chrome's en
 
 [Lives](results/tetris-luck/lives.csv), [games](results/tetris-luck/games.csv.gz), forecasts on [its own play](results/tetris-luck/forecast-A.csv.gz), after [40 careless pieces](results/tetris-luck/forecast-B.csv.gz) and [near death](results/tetris-luck/forecast-C.csv.gz). [`src/tetrisluck.c`](src/tetrisluck.c). People weren't tested.
 
-### Does the app's race work when it's counted in Tetrises? Yes, except between players who never make one
+### Does the app's race work when it's counted in Tetrises? Between strong players, it's the same race
+
+**This says nothing certain about people.** The players are simulated, and all but the AI are a network or a simple rule weakened by random slips. People learn; these don't. An earlier version of this section proposed counting below 0 when working out the gap; **that's withdrawn,** because it rested on the weakest players alone. The rule stays as it is.
 
 Asked for Andrew's next version of the app, 24 December. Today's rule: a player wins by being 20 seconds ahead on points scored plus the forecast for the next 100 pieces, for 10 seconds. The new race counts Tetrises made plus Tetrises forecast. Simulated races, 2,000 a pair, both versions on the same games; a look, with no rule fixed beforehand.
 
@@ -7738,21 +7740,29 @@ Asked for Andrew's next version of the app, 24 December. Today's rule: a player 
 |---|---:|---:|---:|---:|---:|---:|
 | Strong 2 – strong 2 | 2.3 min | 2.2 min | | | 0% | 1% |
 | Strong 2 – good 2.5 | 1.8 | 1.8 | 90.2% | 87.3% | 0% | 1% |
+| Strong 2.5 – AI 3 | 2.2 | 2.1 | 70.0% | 67.2% | 0% | 0% |
+| AI 3 – good 3 | 2.5 | 2.3 | 81.0% | 79.7% | 0% | 0% |
+
+- **It's as long, and the stronger player wins 1 to 3 points in a hundred less often.** (A win share is good to about 1 point.)
+- **An I piece doesn't decide more.** Between two strong players the lead changes hands on one 2.4 times a race by NES points and 2.5 by Tetrises, of about 13.6 changes. The winning 10 seconds began with a Tetris by the winner in 9% and 8% of their races, and in at most 15% for any of these pairs.
+- **Leads are thin in both.** In 68% to 88% of these pairs' won races, one Tetris fewer and the winner wouldn't have been 20 seconds ahead at the end.
+
+The AI is the record network without slips or search, so it's weaker than the app's, which looks one piece ahead. Strong and good are the same with slips in 1 and 2 moves in 100. No luck was used, and there were two players a race, with the same pieces and piece times spread by 40%.
+
+#### Simulated weakened players: nothing certain about people
+
+Middling, weak and novice are the record network without search, slipping in 5, 10 and 20 moves in 100. Beginner and careful only keep the stack low, with 10 and 2 slips in 100, and never try for a Tetris, which even a complete beginner can learn to do.
+
+| Pair, seconds a piece | Median, NES | Median, Tetrises | Stronger wins, NES | Stronger wins, Tetrises | Decided by topping out, NES | Decided by topping out, Tetrises |
+|---|---:|---:|---:|---:|---:|---:|
 | Good 2.5 – middling 3 | 1.6 | 1.6 | 87.1% | 85.1% | 2% | 2% |
 | Middling 3 – weak 3.5 | 1.5 | 1.5 | 84.7% | 83.0% | 6% | 9% |
 | Weak 3.5 – novice 4 | 1.5 | 1.6 | 85.5% | 84.0% | 25% | 33% |
-| Strong 2.5 – AI 3 | 2.2 | 2.1 | 70.0% | 67.2% | 0% | 0% |
-| AI 3 – good 3 | 2.5 | 2.3 | 81.0% | 79.7% | 0% | 0% |
 | Novice 4 – novice 4 | 1.6 | 1.8 | | | 45% | 55% |
 | Beginner 5 – beginner 5 | 4.0 | 5.0 | | | 61% | 90% |
 | Careful 4 – careful 4 | 3.0 | 7.1 | | | 20% | 70% |
 
-- **Players who make Tetrises get nearly the same race.** It's as long, and the stronger player wins 1 to 3 points in a hundred less often. (A win share is good to about 1 point.)
-- **An I piece doesn't decide more.** The lead changes hands on one 0.7 times a race in both versions, of about 4.4 changes (2.5 of 13.6 between strong players). The winning 10 seconds began with a Tetris by the winner in 6% of races in both, at most 14%.
-- **Leads are thin in both.** In 86% of won races, one Tetris fewer and the winner wouldn't have been 20 seconds ahead at the end.
-- **Players who stack low and never make a Tetris have nothing to race on.** The count stops at an empty board's forecast, so both sit at 0, nobody can lead, and the race waits for someone to top out. NES points gave them their singles and doubles.
-
-**Other seconds or a longer hold don't mend that.** Letting the count go below 0 when working out the gap does:
+Two simulated players who never make a Tetris both sit at 0, so neither leads and the race waits for one to top out. The versions of the rule tried on them, for the record:
 
 | Tetris race | Beginners, median | Beginners, by topping out | Careful, median | Careful, by topping out | Strong, median | Strong beats good | Good beats middling |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -7760,10 +7770,7 @@ Asked for Andrew's next version of the app, 24 December. Today's rule: a player 
 | 20 s for 20 s | 5.2 | 96% | 8.1 | 85% | 2.6 | 89.0% | 88.4% |
 | 30 s for 10 s | 5.2 | 95% | 7.6 | 78% | 2.7 | 86.7% | 85.0% |
 | 40 s for 10 s | 5.2 | 97% | 7.9 | 82% | 3.3 | 86.4% | 85.5% |
-| **Below 0, 20 s for 10 s** | 1.0 | 0% | 1.5 | 0% | 2.2 | 85.5% | 83.2% |
+| Below 0, 20 s for 10 s | 1.0 | 0% | 1.5 | 0% | 2.2 | 85.5% | 83.2% |
 | Below 0, 30 s for 20 s | 1.5 | 0% | 2.2 | 0% | 3.2 | 87.5% | 87.2% |
 
-- **A longer hold is what makes races fairer,** by 2 or 3 points at 20 seconds. More seconds ahead only makes them longer.
-- **Below 0, low stackers are compared by how far their boards are from making Tetrises.** That isn't always the better player: a careful one at 3 seconds a piece beats the same at 4 seconds in only 31% of races (33% without the change, 46% by NES points), because the forecast is for the next 100 pieces and doesn't know pace.
-
-**The players are stand-ins.** Strong, good, middling, weak and novice are the record network without search, making slips in 1, 2, 5, 10 and 20 moves in 100. Beginner and careful only keep the stack low, with 10 and 2 slips in 100. The AI is the record network without slips or search, so it's weaker than the app's, which looks one piece ahead. No luck was used, and there were two players a race, with the same pieces and piece times spread by 40%. People weren't tested. [All 20 pairs in every version](results/tetrisrace/tables.txt), [`tools/tetrisrace.py`](tools/tetrisrace.py), [`src/tetrisrace.c`](src/tetrisrace.c).
+[All 20 pairs in every version](results/tetrisrace/tables.txt), [`tools/tetrisrace.py`](tools/tetrisrace.py), [`src/tetrisrace.c`](src/tetrisrace.c).

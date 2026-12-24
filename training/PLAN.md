@@ -1474,6 +1474,7 @@ At 340 pieces a network that reads the board [by rows only](RECIPE.md#rows-only-
 - **Same search:** the 3 best landings, one ahead, when log risk is above -10. Replay seeds 47 and 48, 2M pieces, both together.
 - **Equal time a move:** the quicker network starts its search at a lower risk, until its time a move is within 5% of the other's at -10. That's set on an idle core with `SWIFT=1`, both taking turns, before any life at that setting is estimated. Then the same replays.
 - **At equal time it's level** from 2.7M to 6.1M, within 1.5 times either way. Under 2.7M it's worse, over 6.1M better. Replay error is about 10% on each side, and one start each says little about training luck, so a narrower band would claim too much.
+- **Settings, fixed at 01:55 UTC before any life was estimated:** seed 87 finished at 19,500 updates with 96.5% of its Tetrises in column 10. Its price is 77,321 Tetrises a life, from the table; on 1M other pieces that gives 39.6% without search and 39.7% with it. At -10 it takes 0.42 of the other network's time a move, so for equal time it searches above **-11.5** (0.956 ± 0.004, a core each, 300,000 pieces a time). Below about -12 it would search on nearly every move, at six times the time.
 - **Expected:** worse with the same search, perhaps 1 to 2M, and near the lower edge at equal time. Lives have grown steeply with size before ([five times from 13,342 to 51,898 weights](RESULTS.md#tetrises-per-life-against-size)).
 - **Cost:** about 3 core-hours with the judging.
 

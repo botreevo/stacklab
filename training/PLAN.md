@@ -2774,6 +2774,15 @@ More boards with holes hardly help. Weighting by the value being lost does, on e
 
 **It passes on play too** (07:16 UTC): +0.035 ± 0.006 Tetrises a race over all positions, at equal boards valued ([results](RESULTS.md#a-pruner-trained-by-what-it-loses)). Turbo2 races it.
 
+### The same for the 1,000-piece record player (fixed 24 December, 07:20 UTC, before any labels)
+
+The [1,000-piece record player](RESULTS.md#1000-pieces-confirmed) is the 340 record's network with a price of 44 points on each piece after the plan if it dies. It uses the same old pruner at 80%. So the new pruner may simply carry over, though its labels had no such price and came from 340-piece races.
+
+- **Offline:** new labels from this player's network in its own 1,000-piece races, price on dying included (`prunedata` built with `LATER=1` and `RACE_H=1000`), about 700,000 boards. **The same mark:** at equal replies, at least a third less value lost on boards with two or more holes, for both seeds, and no more than 0.3 points a reply worse on the others. If both pass, the new pruner is used as it is and none is trained here. If not, one is trained on this player's labels by the same recipe, and judged on other new ones.
+- **On play:** 2,048 races of 1,000 pieces of the record player on blocks 5,030 to 5,037, which nothing has used. Then as before: all positions with two or more holes and as many others, up to 1,700 of each kind where the choices differ, equal boards valued, 256 playouts of 30 pieces for each choice, seed 1. The playouts' player prices dying at 44 as the record player does. The judge prices it at 88, about what a piece is really worth, so a death counts in full.
+- **It passes if** it gains at least 0.045 Tetrises a race, three times the mark at 340 pieces as the race is about three times as long, and more than two standard errors by race. Then Turbo2 can race it. If it doesn't pass, it's reported and left.
+- **Checked first:** the new builds play stored 1,000-piece races of the record player move for move the same, and at 340 pieces labels, choices and playouts come out as they did.
+
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)
 

@@ -2048,6 +2048,17 @@ From 19,500 to 50,000 updates gave 1.4 times the Tetrises a life. Does doubling 
 
 The ratio is 1.13 (0.84–1.52), so the rule says go on, but the two seeds disagree about which is ahead and no gain at all fits too. The price held the rate: 40.1% in training over the last 2,000 updates. "Together" averages the deaths a piece.
 
+### Does it repeat? Seed 54 to 100,000 updates (fixed 24 December, 11:40 UTC, before any of its updates past 4,000)
+
+Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it made at 50,000. That's one start, and the interval leaves out training luck.
+
+- **The run:** seed 54 again, `ALL=100000`, the learning rate falling over the last 25,000. Its state at 4,000 is gone, so its start is redone. `SWIFT=1` is used if it gives exactly the same updates, checked against the networks and logs already stored.
+- **One difference from its 50,000 run:** that one met the old price ceiling, 3M Tetrises, for its updates 12,400 to 12,500. The ceiling is 40M now.
+- **Judging:** against seed 54 at 50,000 updates, `models/tetris-s24-36-24-96-steady40-54.bin`, both at a 40% rate with the usual search, on replay seeds 61 to 68, 2M pieces each, `raredeaths.py`, eight for each network. Nothing here has been scored on those.
+- **It repeats** if the ratio is at least 1.2 and its 95% interval is above 1. **Not repeated** if it's under 1.1. Anything else is small or unsettled. The two starts together are given as the average of the two log ratios, with both shown.
+- **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later.
+- **Also reported:** best 3 above -14.6 by `searchlives.py`, seeds 51 and 52, beside the record player's; Tetris rate, percent of max on 1M pieces (seed 1610), core-hours, main well.
+
 ## Does a larger network live longer? 318,862 weights in one stage (fixed 24 December, 05:22 UTC, before any of these starts)
 
 In [endless play](RESULTS.md#columns-or-size-both-and-size-more) three times the weights, 37,238 to 115,670, made 4.6 times the Tetrises a life at equal time. Does another step pay as well? Andrew wants to know, and the coordinator asked for about three times the weights.

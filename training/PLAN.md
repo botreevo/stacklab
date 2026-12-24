@@ -2024,3 +2024,17 @@ Times are taken again at the end, on an idle core, all settings in turn. No rese
 **Added 01:45 UTC, after the rows above for the record network and `xs2-tetris-4` were read:** a better 13,342-weight network has been [taught since](RESULTS.md#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts). `results/small-step/said-2.bin`, with the start's table and pruner, plays blocks 0–15 without search and at 1, .3, .1, .06, .03, .01, .003 and .001, and becomes the small line. The record network also plays 1 and .06. The two lines cross where a straight line between points, on a log scale of time, gives them the same Tetrises, luck out.
 
 ## A forecaster for the app that never goes below zero (first plan 24 December, 01:37 UTC; changed 01:41 UTC, before any test boards)
+
+The app's rooms and its luck ask Zen #38 how many points the next 100 pieces will bring. On boards stacked 13 rows or more it answers below zero, down to −42,000 on junk, so a player who dies there gains race score. The first plan was a new network of the same size. **Andrew doubts it needs to be small**, and `nes-value` is already in the app. So the first question is whether that one will do.
+
+- **Four forecasts:** Zen #38; `nes-value` told 100 pieces left; and each of them with a curve on its output, (x + √(x² + .01)) / 2 with x in thousands of points. The curve is never below zero, keeps the order of any two boards and gives an empty board less than a point more. It's made of operations every machine rounds alike.
+- **Truth:** the points `nes-value` makes in the next 100 pieces, told 340 left as in a match, one landing deep, never topping out while another landing is there ([`src/aheadcheck.c`](src/aheadcheck.c)).
+- **Boards:** starts 900,001–908,000: 35% its own games, 25% with 2–30% slips, 20% sloppier with a stack of 10 rows or more, 20% junk up to 15 rows. Each start gives boards 0, 5, 10, 15 and 20 pieces on.
+- **Races:** 1,000 games of 400 pieces, 95,000,001 on, for each of `nes-value`, dist5, and dist5 slipping on 5% and 10%. Players of a kind are paired, 1 with 2 and so on, and read every 25 pieces to 300. A pair is won by whoever has more points at 400.
+- **`nes-value` with the curve is good enough if:**
+  1. by stack height from 10 up, its mean is within 10% of the points that came, or within 150 points;
+  2. on the first two kinds of board under 13 rows, its squared error is no worse than #38's;
+  3. whoever is ahead on its race score wins at least as often as whoever is ahead on #38's, by more than minus two standard errors, for every kind of player.
+- **Beside it:** how often and how far each goes below zero, and how often topping out raises the race score by more than 200.
+- **If only 1 fails,** a short extra training near death that keeps its play. A separate small network only if that fails too.
+- **Then luck is measured again with it:** the 3,700, the pulls for each setting and past ±2, the suggested settings and the example boards.

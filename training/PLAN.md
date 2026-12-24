@@ -3422,3 +3422,20 @@ The speeds are flattered, as each share is tried after the last on boards alread
 - **Five settings,** the ones under 100 µs first: today's search with two ahead above -12 and above -14; best 3 above -15 with two ahead above -14; then every board with two ahead above -12 and above -14.
 - **The pruner holds** if, over the settings Turbo5 also played unpruned on the same seeds, the lives pooled are not shorter by more than two joint errors. The expected error of that ratio is about 15%, so a loss of a tenth couldn't be seen. The offline figure is the finer test.
 - **The pick** is the longest life at up to 100 µs. As it's picked for being the best, its figure is then taken again on fresh seeds, 53 and 54, and only that one is quoted.
+
+**First lives, and a flaw in the mark (12:51 UTC).** Seed 51, millions of Tetrises a life:
+
+| Setting | Unpruned (Turbo5) | Pruned to 90% |
+|---|---:|---:|
+| -14.6, two ahead above -12 | 20.0 (15.3–26.1) | 17.1 (14.3–20.4) |
+| -14.6, two ahead above -14 | 24.7 (18.1–33.7) | 16.4 (13.7–19.6) |
+| -15, two ahead above -14 | | 19.3 (15.7–23.7) |
+| every board, two ahead above -12 | 32.0 (22.6–45.2) | 32.0 (25.2–40.5) |
+
+Pooled over the three pairs, pruned lives are 18% shorter, 1.9 joint errors. After the first two pairs it was 23% and 2.2. Seed 52 is still to come, and the rule stands as set.
+
+**The mark of 95% of the gain was too lax for long lives.** Suppose a player dies once in 1.2 million Tetrises without search (a guess, from search being worth 5 to 6 times a life above -10) and once in 22 million with it. Losing 2% of that gain brings back 2% of the first death rate, which is a third of the second. A loss that size needs 99.8% kept, not 95%. By the same comparison as before, the loss sits where the coordinator suggested: above log risk -10, no search costs 467,000 points a move, against 393 from -14 to -10. There the pruner at 90% keeps 98.1 ± 0.4% one ahead and 98.2 ± 1.2% two ahead.
+
+**The fix, fixed before any life is played with it:** `PRUNE_BELOW=-10` in [`both.c`](src/both.c). Boards above log risk -10 get the whole search and the rest are pruned to 90% as before. Such boards are about 1 move in 4,000, so it should cost about 3 µs a move. Checked over 200,000 pieces: with no limit the play is the old pruned play exactly, and with every board above the limit it's the unpruned play exactly.
+- **Lives:** the same settings and seeds, replays 10, 20, 20, 20, beside the unpruned ones. It holds by the same rule: over the pairs, not shorter by more than two joint errors. That can only show a loss of about a fifth or more.
+- **If the plain pruner at 90% passes on both seeds,** the fix is still the one to use, as it's nearly free and its loss offline is far smaller. The pick at up to 100 µs is then made among the fixed pruner's settings only, and confirmed on seeds 53 and 54.

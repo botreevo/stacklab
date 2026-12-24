@@ -1,0 +1,9 @@
+record player: 1024 races, Tetrises luck out +24.443 +/- 0.033, plain +24.433 +/- 0.110, Tetris rate 76.6%, NES 75.30 +/- 0.30% of the most, topped out 18.5%, luck -11.787 +/- 134.626 points, 1.40 ms a move in the races
+with the look: 1024 races, Tetrises luck out +24.612 +/- 0.029, plain +24.704 +/- 0.101, Tetris rate 77.3%, NES 75.98 +/- 0.27% of the most, topped out 16.9%, luck +119.033 +/- 122.830 points, 89.93 ms a move in the races
+close calls 84.8, changed 13.1, landings four ahead 229 a race
+THE TEST, luck out: +0.174 +/- 0.039, 4.5 errors
+plain +0.271 +/- 0.115   NES points of the most +0.68 +/- 0.32   topped out -1.6 +/- 1.5 points
+block 896 +0.124 +/- 0.083
+block 897 +0.249 +/- 0.084
+block 898 +0.135 +/- 0.070
+block 899 +0.186 +/- 0.072

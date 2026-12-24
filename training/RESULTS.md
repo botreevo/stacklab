@@ -6,6 +6,8 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 **The best player makes 24.44 ± 0.01 Tetrises a race, of at most 34, with the luck of the pieces taken out, and a Tetris rate of 76.6%.** That's 0.042 ± 0.007 more than the previous best on the same 24,576 races, in the same time a move. It's the previous best's network with [a newer pruner and more replies kept on boards with holes](#two-small-gains-together-0034-tetrises-at-340-pieces-in-the-records-time). Confirmed on blocks 800–895 on 24 December at 13:59 UTC. Plain, it makes 24.45 ± 0.02 there and the previous best 24.38. The 24.51 below is the previous best on other blocks, with other pieces, so the two can't be compared. NES score: 75.3% of the maximum. To run it, source [`tools/recordplayer.env`](tools/recordplayer.env), then [`tools/together.env`](tools/together.env), and build with `MORE_ON_HOLES=1`.
 
+**With time to think: 0.174 ± 0.039 Tetrises more, at about 64 times the time a move** (90 ms against 1.4 in the same races). It's the player above, [looking four pieces ahead at close calls](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time): 24.61 ± 0.03 on blocks 896–899, where the player above makes 24.44 ± 0.03. Tetris rate 77.3%. Confirmed on 24 December at 19:14 UTC, played once. The two aren't equal in time, so the player above stays the best in its own.
+
 **The previous best makes 24.51 ± 0.05 on blocks 100–115, with a Tetris rate of 76.7%.** That's 0.127 ± 0.018 more than the previous best with the luck of the pieces taken out, the test fixed beforehand, on the same 4,096 races and with about as many network evaluations a move. Plain, the lead is 0.257 ± 0.056, but it had the better luck, so expect about the smaller figure. It's the previous best's network [taught by its search's opinion and then by playouts](#taught-by-both-the-searchs-opinion-and-playouts), [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin). Confirmed on blocks 100–115 on 23 December at 13:48 UTC ([the record](#a-second-record-in-tetrises)). NES score: 75.51 ± 0.13% of the maximum.
 
 **The one before that makes 24.25 ± 0.05, with a Tetris rate of 76.1%.** That's 0.228 ± 0.057 more than the previous best on the same 4,096 races, in the same time per move (0.999 ± 0.017 times). With the luck of the pieces taken out, the lead is 0.322 ± 0.018. It's the [Tetris-trained network](#training-for-tetrises-against-training-for-nes-score) [`tetris-only-1-24000-avg3000.bin`](models/taught/tetris-only-1-24000-avg3000.bin) with [a search fitted to it](#better-search-with-the-same-network), up to three pieces ahead at price .0002. [The confirmation](#a-new-record-in-tetrises). Confirmed on 23 December at 05:34 UTC, on blocks 100–115, played once. **By NES score it ties the previous best,** at 74.84 ± 0.15% of the maximum (30,537 ± 60). It tops out in 15.4% of races against 3.4%, mostly in the last 20 pieces.
@@ -3766,6 +3768,27 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 - **Limits.** Gains are of one change at a time, added up. The judge is the same network, so mistakes it shares with the player are missed. The old way was at a disadvantage here, as the calls were picked by the three-ahead look; on the first set it made about +0.15 ± 0.04.
 
 As printed: [second try](results/think/second.txt), [first try's held-out half](results/think/first-held-out.txt). Positions: `turbo3/think-positions.tar.xz` in the store. [`src/thinkbank.c`](src/thinkbank.c), [`tools/think_second.py`](tools/think_second.py). [`src/thinkrace.c`](src/thinkrace.c) plays the first try's kind of player; without its thinking it repeats the record player's races exactly.
+
+### The look four ahead, raced: 0.174 ± 0.039 more Tetrises, at about 64 times the time
+
+**Looking four pieces ahead at close calls makes 0.174 ± 0.039 more Tetrises a race than today's record player on the same 1,024 races, with the luck of the pieces taken out. The [plan](PLAN.md#the-look-alone-raced-fixed-24-december-1657-utc-before-any-of-its-races-approved-by-the-coordinator-at-1647) asked for 0.15 and over three errors, so it passes.** It's the record with time to think, not a better player at the same time: 90 ms a move here against 1.4.
+
+| Blocks 896–899, played and read once | With the look | Record player | Difference |
+|---|---:|---:|---:|
+| **Tetrises, luck out** (the test) | **24.612 ± 0.029** | 24.443 ± 0.033 | **+0.174 ± 0.039** |
+| Tetrises, plain | 24.704 ± 0.101 | 24.433 ± 0.110 | +0.271 ± 0.115 |
+| Tetris rate | 77.3% | 76.6% | |
+| NES score, of the most | 75.98 ± 0.27% | 75.30 ± 0.30% | +0.68 ± 0.32 |
+| Topped out | 16.9% | 18.5% | −1.6 ± 1.5 |
+| Time a move in the races | 89.9 ms | 1.40 ms | 64 times |
+
+- **The tuning's estimate held:** +0.183 ± 0.021 from positions, +0.174 in races. It was only just over the 0.15 mark, so the true gain could well be under it. That there's a gain is clear, at 4.5 errors.
+- **Every block agrees:** +0.12, +0.25, +0.14 and +0.19, each ± 0.07 to 0.08.
+- **Plain, it had the better luck,** so expect about the smaller figure.
+- **It thinks rarely.** A race has 85 close calls of 340 moves, and the look changes 13 of them.
+- **The times are from four races at once on this machine,** where the record player took 1.4 ms and not its usual 0.8. On a quiet core I'd estimated 57 ms for the look. The ratio is what to trust.
+
+To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace.c`](src/lookrace.c) and sets `LOOK`. [As printed](results/think/race896.txt), [every race](results/think/race896).
 
 ### Can a network learn what the playouts know? A sixth of it, and slowly
 

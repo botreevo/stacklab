@@ -4167,12 +4167,14 @@ Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlo
 
 **Three ahead passes, read once 24 December, 20:36 UTC: +5.18 ± 0.45 Tetrises a race on positions,** 400,000 of them; the ten largest now hold 43% of the variance, so it counts as settled ([results](RESULTS.md#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions)). By the rule the limit is 160 points: on odd files 80 keeps 89.7% of the gain, just short of 90. At 160 the even files give +4.83 ± 0.53. Four ahead, within 160, is running on the first 100,000 positions.
 
-### The race of the deeper look (proposed 24 December, 20:50 UTC, before any race with it but two to try the program)
+### The race of the deeper look (fixed 24 December, 20:38 UTC, before any race with it but a few to try the program)
+
+Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/moregate.py`](tools/moregate.py).
 
 - **Player:** the record player, same network, pruner and share. When a rival among its three landings is less than 40 points behind two ahead, all such rivals are looked at three ahead, and the best is played. [`src/lookrace.c`](src/lookrace.c), Turbo3's, with `LOOK=0,1,0,0 MARGIN=40 TOP=3 DEEP=.97`. Without `LOOK` it replays a race of the record player move for move.
 - **Why 40 and not the rule's 160:** it asks on 25% of moves in place of 65% and keeps most of the gain: +4.54 ± 0.50 on even files. Chosen after seeing the table, but every limit from 20 up gave 3.8 or more on both halves.
-- **Races:** 1,024 of 10,000 pieces, blocks 600-603, against the record player's stored ones, luck out. Expected error 0.8. Time a move is measured beside the record player, on quiet cores. A first try took about 1.5 times as long.
-- **It passes with at least +2 Tetrises and more than 2.5 errors,** the larger of by race and by part. Then a version at the record's time a move is planned, paid for by keeping fewer replies elsewhere, and that one is the candidate for a new record.
+- **Races:** 1,024 of 10,000 pieces, blocks 600-603, against the record player's stored ones, luck out. Expected error 0.8. One command: [`tools/deeprace.sh`](tools/deeprace.sh). A first timing gave 1.98 ms a move against 1.11, with other programs running, so nearly twice as long; it's measured again on a quiet core.
+- **It passes with at least +2 Tetrises and more than 2.5 errors,** the larger of by race and by part. Then it and a version at the record's own time a move both go to fresh reserved blocks. The settings of that second one are chosen from positions meanwhile, not from these races.
 - **Expected:** +3 to +5. Races give less if the player errs in ways the judge, the same network, can't see.
 
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)

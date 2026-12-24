@@ -3323,6 +3323,8 @@ Andrew's decision: the chance shown should be the one of our best play, by fitti
 - **The network is the one with more training on 9 and 10 to come,** if that passes its own check. The player in these games is still `ten-ending-1.bin`, so the chance shown is that player's.
 - 125,000 of the fitting games and all the test games were played on another machine. The test games stay unread there until the fit is fixed.
 
+**Done, 12:10 UTC: every range passes, the finer bands don't quite.** All ten ranges of pieces agree within twice the error, the furthest off by 3%. Of 49 finer bands 4 are off by more than three errors, where the mark was 1 in 20. The 64 weights moved what's shown in a range by 0.3% of itself at most, so leaving them out cost nothing. After the test one case was taken out of the curves, because the examples showed it wrong: one Tetris to make with 9 or 10 to come, where an empty board read 29% against 25.6% exactly. The network's own chance is shown there. Such boards are rare in the test games. [The tables](app-luck/README.md#showing-the-chance-to-a-player).
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.

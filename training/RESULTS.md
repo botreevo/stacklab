@@ -346,6 +346,21 @@ These games were used for nothing else. The players had the same deals, starting
 
 [Every network played](results/tens/one-network.csv), [levels](results/tens/levels-one.csv), [the plan](PLAN.md#one-network-for-perfect-tens-to-the-last-piece-fixed-24-december-0639-utc-before-any-network-was-played). The network is [`ten-ending-1.bin`](models/hundred/ten-ending-1.bin), from [`src/endfit.c`](src/endfit.c) in three stages with `NEAR=1`: `TRAIN_RATE=.001` for 12,000 updates, then `SHARE=.7 TRAIN_RATE=.002` for 16,000, then `SHARE=.3 WEIGHT=.8 TRAIN_RATE=.001` for 16,000, each from the one before.
 
+**A second version, the same day: 0.53% with the solver, and right with 9 and 10 to come.** Taught hard, the last pieces had cost it play elsewhere. So `ten-ending-2.bin` starts again from the old network and learns 9 and 10 to come first (a tenth of each batch), then all ten with a fifth of each batch.
+
+| Luck 0, 800,000 games | Alone | Solver from 8 to come |
+|---|---:|---:|
+| First version | 0.492 ± 0.006% | 0.514 ± 0.004% |
+| Only 9 and 10 to come | 0.353 ± 0.005% | 0.534 ± 0.004% |
+| **Second version** | 0.464 ± 0.006% | **0.530 ± 0.005%** |
+
+- On the same games it makes 0.016 ± 0.006 points more than the first with the solver, and 0.007 ± 0.008 more than the old network on the 400,000 both played. So the cost of knowing the ending is gone, and nothing more.
+- An empty board with 10 to come is worth 25.60%. The old network said 3.6%, the first version 18.7%, this one 25.6%.
+- The one that learned only 9 and 10 plays as well, but its chances with 8 or fewer to come are far off, where the app may need them before the solver is done.
+- **The chance of the searching player** is fitted to it, and [`rate`](app-luck/README.md#warning-about-a-landing) says what a landing keeps, counted out where that's quick.
+
+[`ten-ending-2.bin`](models/hundred/ten-ending-2.bin), by [`src/endfit.c`](src/endfit.c): `NINE=1 NEAR=1 SHARE=.1 WEIGHT=1 TRAIN_RATE=.0005` from the old network, seed 6, then `NINE=2 NEAR=1 SHARE=.2 WEIGHT=1.5 TRAIN_RATE=.0004` from that, seed 7, 12,000 updates each. It's the average of that one's 8,000, 10,000 and 12,000. All on the same late boards as before. [Levels](results/tens/levels-two.csv).
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.

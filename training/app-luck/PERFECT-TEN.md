@@ -98,10 +98,11 @@ The last two pieces are the game's to deal, not these odds'.
 
 1. If ten is gone (part 1), 0. If n = 0, 1.
 2. If m = 1 and n is at most 8, it's V from part 4. Done. With n of 2 or less, count every landing of every piece.
-3. **More than 20 to come:** x = the network's chance × 12.25, and the table is `shown.far`.
-4. **20 or fewer:** x = the average of part 7, and the table is `shown.near`. If x is 0, the answer is 0.
-5. Multiply x by exp(w), with w read from that table in `ten-parts.json`. Its rows are pieces to come (`shown.left`), its columns ln x (`shown.ln`). Between them, use a straight line in both directions. Beyond the edges, use the edge.
-6. No more than 1.
+3. If m = 1 with 9 or 10 to come, it's the network's chance × 12.25, no more than 1. The network was taught those exactly. Done.
+4. **More than 20 to come:** x = the network's chance × 12.25, and the table is `shown.far`.
+5. **20 or fewer:** x = the average of part 7, and the table is `shown.near`. If x is 0, the answer is 0.
+6. Multiply x by exp(w), with w read from that table in `ten-parts.json`. Its rows are pieces to come (`shown.left`), its columns ln x (`shown.ln`). Between them, use a straight line in both directions. Beyond the edges, use the edge.
+7. No more than 1.
 
 It isn't the number to deal by, nor to compare landings by: that's part 7.
 
@@ -109,7 +110,7 @@ It isn't the number to deal by, nor to compare landings by: that's part 7.
 
 For warnings. Each landing of the piece in play gets the chance of a perfect ten after it, and what it keeps is that over the best one's.
 
-**The average one piece ahead.** For a board with n to come: for each of the seven next pieces, the best chance over its landings, exactly as for dealing (part 5, step 3: exact with one Tetris to make, else the network's). Add the seven, divide by 7, multiply by 12.25 (7 with n = 2). No more than 1. No table is applied, as it would be the same for all landings.
+**The average one piece ahead.** For a board with n to come: for each of the seven next pieces, the best chance over its landings, exactly as for dealing (part 5, step 3), but see the end of this part. Add the seven, divide by 7, multiply by 12.25 (7 with n = 2). No more than 1. No table is applied, as it would be the same for all landings.
 
 **Counting exactly** is better, and possible with 8 or fewer to come and up to three Tetrises to make:
 
@@ -118,7 +119,7 @@ For warnings. Each landing of the piece in play gets the chance of a perfect ten
 - **One rule saves most of the work with m = 2:** if the four lowest rows are full but for one and the same column, the rows above must pass the rule of four by themselves. If they don't, V is 0.
 - Remember every board here too, all 4m rows of it. **Count the boards remembered,** and give up when they pass a limit (20,000 in `ten-luck.js`, a fraction of a second).
 
-**Never compare a counted chance with an average.** `rate` counts all landings within one limit, or else takes the average for all of them. It says which in `exact`. For the average it also uses the network with one Tetris to make, so that all landings are measured alike.
+**Never compare a counted chance with an average.** `rate` counts all landings within one limit, or else takes the average for all of them. It says which in `exact`. For the average, `rate` and `look` ask the network with one Tetris to make too, so that all landings are measured alike and it stays quick. (`chance` counts those out, as in part 5.)
 
 ## Matching the examples
 

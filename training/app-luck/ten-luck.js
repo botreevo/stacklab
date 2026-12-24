@@ -168,6 +168,7 @@
     const makes = n => n > 2 ? 12.25 : n > 1 ? 7 : 1, average = (rows, n, made) => Math.min(1, chances({ board: rows, left: n, tetrises: made }).reduce((a, b) => a + b, 0) / 7 * makes(n)); // how much bigger the ending makes a chance; and the average over the seven next pieces of the chance after the best landing
     function shown({ board, left, tetrises }) {
       const m = toMake(board, left, tetrises); if (m < 0) return 0; if (left <= 2 || solved(m, left)) return Math.min(1, chance(board, left, tetrises) * (left ? makes(left) : 1));
+      if (m === 1 && left <= 10) return Math.min(1, 12.25 * chance(board, left, tetrises)); // the network was taught these exactly, and the curves are for the others
       const near = left <= NEAR, x = near ? average(board, left, tetrises) : chance(board, left, tetrises) * makes(left), w = near ? SHOW.near : SHOW.far; if (!x) return 0;
       const at = (list, y) => { y = Math.max(list[0], Math.min(list[list.length - 1], y)); let i = 0; while (i < list.length - 2 && y >= list[i + 1]) i++; return [i, (y - list[i]) / (list[i + 1] - list[i])]; };
       const [i, a] = at(SHOW.left, left), [j, b] = at(SHOW.ln, Math.log(x)), on = k => w[k][j] + b * (w[k][j + 1] - w[k][j]);
@@ -185,7 +186,7 @@
       const m = toMake(rows, n, made); if (m < 0) return 0; if (!n) return 1; if (solved(m, n)) return Math.min(1, endgame(rows, n) * makes(n));
       if (n <= 3) return average(rows, n, made); return m <= 3 && n <= SOLVED ? solver.more(Array.from({ length: 12 }, (_, y) => five(rows, 19 - y)), n, m, limit) : null;
     }
-    function look({ board, left, tetrises }, limit = 20000) { solver.fresh(); const v = exactly(board, left, tetrises, limit); return { chance: v === null ? average(board, left, tetrises) : v, exact: v !== null }; }
+    function look({ board, left, tetrises }, limit = 20000) { solver.fresh(); const v = exactly(board, left, tetrises, limit); const was = rough; rough = v === null; const c = rough ? average(board, left, tetrises) : v; rough = was; return { chance: c, exact: v !== null }; }
     // What each place `piece` can go keeps: { exact, landings: [{ rows, lines, chance }] }, best first. One that isn't there has lost the ten. Either all are counted, or none is and all are averages, so they can be compared
     function rate({ board, left, tetrises }, piece, limit = 20000) {
       const l = landings(board, piece).map(a => ({ rows: a.rows, lines: a.lines, chance: 0 })), n = left - 1, made = a => tetrises + (a.lines === 4); solver.fresh();

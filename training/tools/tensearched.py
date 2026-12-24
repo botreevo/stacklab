@@ -61,7 +61,7 @@ if __name__=='__main__':
         far=lambda:(lambda e:says(e,None,np.array(sum(J['curve'],[]))))(np.stack([d[:,0],old,d[:,2]],1))
         if what=='near':
             half=G%2==0;s={lam:sum(gain(d[~h],says(d[~h],None,fit(d[h],None,lam,None,wt[h])),wt[~h]) for h in (half,~half)) for lam in (1,10,100,1000)};lam=max(s,key=s.get);print(s);w=fit(d,None,lam,None,wt);J['near']=w.reshape(len(T.N),-1).round(3).tolist();json.dump(J,open(js,'w'));sys.exit()
-        p=says(d,None,np.array(sum(J['near'],[])));q=far();o=open(sys.argv[4],'w');o.write('pieces_from,pieces_to,shown_from,shown_to,boards,shown_percent,happens_percent,happens_over_shown,se,gain_over_far_per_1000,se\n')
+        p=says(d,None,np.array(sum(J['near'],[])));q=far();o=open(sys.argv[4],'w');o.write('pieces_from,pieces_to,shown_from,shown_to,boards,shown_percent,happens_percent,happens_over_shown,se,gain_over_board_only_per_1000,gain_se\n')
         for lo,hi in ((3,4),(5,6),(7,8),(9,11),(12,16),(17,20)):
             for l,h in ((0,1),(0,.003),(.003,.01),(.01,.03),(.03,.1),(.1,.3),(.3,1)):
                 k=(d[:,0]>=lo)&(d[:,0]<=hi)&(p>=l)&((p<h)|(h==1))

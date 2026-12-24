@@ -137,6 +137,8 @@ With one Tetris to make and 8 pieces or fewer to come it's exact, and with 9 or 
 
 Every range agrees within twice its error, as the plan asked. Of 49 finer bands by size of chance, 4 are off by more than three errors, where it allowed 1 in 20 ([more than 20 to come](../results/tens/chance-searched-bands.csv), [20 and fewer](../results/tens/chance-searched-near.csv)). The one that matters: with 46 to 65 to come, chances of 1 to 3% are shown 3% too low.
 
+Those games were by the network before this one. On 100,000 more by the one shipped here it fits as well: every range within twice its error, 0.898% shown at the start and 0.906 ± 0.010% happened ([more than 20 to come](../results/tens/chance-searched-new-bands.csv), [20 and fewer](../results/tens/chance-searched-new-near.csv)).
+
 **Those are averages. A single board is further off.** On 24 boards in each row, all with a real chance, played on 1,000 times each by that same player. 1.2 means a fifth too high or too low:
 
 | Pieces to come | Typically off by | Worst tenth |

@@ -4,6 +4,7 @@ python3 tools/tensearched.py fit WEIGHTS FIT_PREFIX OUT.json        penalties ar
 python3 tools/tensearched.py test WEIGHTS TEST_PREFIX OUT.json BANDS.csv
 python3 tools/tensearched.py sample WEIGHTS PREFIX OUT           for the average one piece ahead: picks boards with 3 to 22 to come, OUT.npz, and OUT-0.json to OUT-3.json for tools/tensahead.js, which writes OUT-0.txt ...
 python3 tools/tensearched.py near OUT CURVE.json                  its curve, added to CURVE.json as "near". nearly OUT CURVE.json BANDS.csv: scores it, without a fit
+Where tools/tensahead.js was run with COUNT, near leaves out the boards it counted, and nearly takes its number for them.
 RENET=1: WEIGHTS is another network than the one whose chances the games hold, so its own are worked out.
 Games: PREFIX-0, -1 ... each .claims and .boards from src/tenplay.c, KIND=1 DEPTH=8 SAYS=8 and the search's settings."""
 import sys,glob,json,os
@@ -56,12 +57,13 @@ def gain(d,p,wt=1):return ((d[:,2]*np.log(p/d[:,1])-(p-d[:,1]))*wt).sum()/.05 # 
 if __name__=='__main__':
     if sys.argv[1] in ('near','nearly'):
         what,out,js=sys.argv[1:4];z=np.load(out+'.npz');d,wt,G=z['d'].copy(),z['wt'],z['G'];J=json.load(open(js));a=np.empty(len(d))
-        for j in range(4):a[j::4]=np.loadtxt(f'{out}-{j}.txt')
-        old=d[:,1].copy();print(len(d),'boards,',(a<=0).sum(),'without a chance one piece ahead, which made',(d[a<=0,2]*wt[a<=0]).sum()/(d[:,2]*wt).sum(),'of all');k=a>0;d[:,1]=a;d,wt,G,old=d[k],wt[k],G[k],old[k];T.N=np.array([3,4,5,6,7,8,9,10,12,17,25,38,55,75,100.])
+        sure=np.zeros(len(d),int)
+        for j in range(4):t=np.loadtxt(f'{out}-{j}.txt',ndmin=2);a[j::4]=t[:,0];sure[j::4]=t[:,1] if t.shape[1]>1 else 0
+        old=d[:,1].copy();print(len(d),'boards,',(a<=0).sum(),'without a chance one piece ahead, which made',(d[a<=0,2]*wt[a<=0]).sum()/(d[:,2]*wt).sum(),'of all');k=a>0;k&=(what=='nearly')|(sure==0);d[:,1]=a;d,wt,G,old,sure=d[k],wt[k],G[k],old[k],sure[k]>0;T.N=np.array([3,4,5,6,7,8,9,10,12,17,25,38,55,75,100.])
         far=lambda:(lambda e:says(e,None,np.array(sum(J['curve'],[]))))(np.stack([d[:,0],old,d[:,2]],1))
         if what=='near':
             half=G%2==0;s={lam:sum(gain(d[~h],says(d[~h],None,fit(d[h],None,lam,None,wt[h])),wt[~h]) for h in (half,~half)) for lam in (1,10,100,1000)};lam=max(s,key=s.get);print(s);w=fit(d,None,lam,None,wt);J['near']=w.reshape(len(T.N),-1).round(3).tolist();json.dump(J,open(js,'w'));sys.exit()
-        p=says(d,None,np.array(sum(J['near'],[])));q=far();o=open(sys.argv[4],'w');o.write('pieces_from,pieces_to,shown_from,shown_to,boards,shown_percent,happens_percent,happens_over_shown,se,gain_over_board_only_per_1000,gain_se\n')
+        p=np.where(sure,d[:,1],says(d,None,np.array(sum(J['near'],[]))));q=far();print('counted out, or the network\'s own:',np.bincount(d[sure,0].astype(int)),'of',np.bincount(d[:,0].astype(int)));o=open(sys.argv[4],'w');o.write('pieces_from,pieces_to,shown_from,shown_to,boards,shown_percent,happens_percent,happens_over_shown,se,gain_over_board_only_per_1000,gain_se\n')
         for lo,hi in ((3,4),(5,6),(7,8),(9,11),(12,16),(17,20)):
             for l,h in ((0,1),(0,.003),(.003,.01),(.01,.03),(.03,.1),(.1,.3),(.3,1)):
                 k=(d[:,0]>=lo)&(d[:,0]<=hi)&(p>=l)&((p<h)|(h==1))

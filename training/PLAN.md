@@ -3457,6 +3457,18 @@ Andrew's decision: the chance shown should be the one of our best play, by fitti
 
 **Done, 12:10 UTC: every range passes, the finer bands don't quite.** All ten ranges of pieces agree within twice the error, the furthest off by 3%. Of 49 finer bands 4 are off by more than three errors, where the mark was 1 in 20. The 64 weights moved what's shown in a range by 0.3% of itself at most, so leaving them out cost nothing. After the test one case was taken out of the curves, because the examples showed it wrong: one Tetris to make with 9 or 10 to come, where an empty board read 29% against 25.6% exactly. The network's own chance is shown there. Such boards are rare in the test games. [The tables](app-luck/README.md#showing-the-chance-to-a-player).
 
+**Does it still fit with the newer network in the player? Yes (13:42 UTC).** The curves were fitted on games by `ten-ending-1.bin`, and `ten-ending-2.bin` is the one shipped. On 100,000 games by the newer one, seeds from 39,000,000, played on another machine, all ten ranges of pieces agree within twice the error, none off by more than 5.5%: 0.898% shown at the start, 0.906 ± 0.010% happened. [More than 20 to come](results/tens/chance-searched-new-bands.csv), [20 and fewer](results/tens/chance-searched-new-near.csv).
+
+## A perfect-ten player that counts out the end (fixed 24 December, 13:56 UTC, before any test game)
+
+With two or three Tetrises to make, `rate` in [`app-luck/ten-luck.js`](app-luck/ten-luck.js) can often count every landing exactly. Does playing by that make more perfect tens? Then, what chance should be shown for that player? Asked by the coordinator.
+
+- **The player:** as now, but from 8 pieces to come after the landing, if the network gives the best landing 0.2% or more, all landings are counted out when that takes 20,000 boards or fewer. From then on it plays perfectly. `COUNT=20000` in [`src/tenplay.c`](src/tenplay.c).
+- **Is it better?** The same 100,000 games with and without counting, twice: with search (seeds 39,000,000 on) and without (38,000,000 on), by exact chance. Only games not settled before 8 to come can differ, so only those are played again. It's better if the gain is over three errors.
+- **A first try, on single boards with 9 to come, had a bug:** it skipped the count when the first landing clears a row. So it understates: +0.49 ± 0.04 points with search on 5.2%, +0.84 ± 0.04 without on 4.3%.
+- **The chance shown:** from 8 to come, the exact count when it takes 20,000 boards or fewer, since this player then plays perfectly. Else curves of the same kind as now, fitted to the 100,000 games with search, the penalties chosen on halves. The network's own chance stays for one Tetris to make with 9 or 10 to come.
+- **Test, once:** 100,000 new games, seeds 42,000,000 on. It passes by the same marks as before: shown and happened agree within twice the error, or within 5%, in every range of pieces to come, and no more than 1 in 20 of the finer bands is off by more than three errors.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.

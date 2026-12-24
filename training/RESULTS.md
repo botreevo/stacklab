@@ -363,6 +363,22 @@ These games were used for nothing else. The players had the same deals, starting
 
 [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin), by [`src/endfit.c`](src/endfit.c): `NINE=1 NEAR=1 SHARE=.1 WEIGHT=1 TRAIN_RATE=.0005` from the old network, seed 6, then `NINE=2 NEAR=1 SHARE=.2 WEIGHT=1.5 TRAIN_RATE=.0004` from that, seed 7, 12,000 updates each. It's the average of that one's 8,000, 10,000 and 12,000. All on the same late boards as before. [Levels](results/tens/levels-two.csv).
 
+### A perfect-ten player that counts out the end
+
+**Counting out the last nine pieces makes 16% more perfect tens with search, 1.05% against 0.91%, and 28% more without, 0.68% against 0.53%.** It's the largest step since search itself, and it takes no training. The same network, the same deals, luck 0 and the game's own ending.
+
+| 100,000 games each | As before | Counting from 9 to come | Gain, same games |
+|---|---:|---:|---:|
+| With search | 0.906 ± 0.017% | **1.049 ± 0.010%** | +0.143 ± 0.015 |
+| Without | 0.527 ± 0.013% | **0.678 ± 0.008%** | +0.150 ± 0.011 |
+
+- **The trick is to see dead boards at once.** Each Tetris still to make needs an I standing in four rows that touch by then. Whatever the choice of rows and columns, every other empty area must be a multiple of four cells, because a piece lies within one. That takes about 40 times fewer boards for the same answers: no difference on 1,671 boards.
+- **All landings are counted or none,** within 20,000 boards. In plain JavaScript that takes about 10 ms with 8 pieces left, the one in play included, typically 50 to 100 with 9 and 350 with 10. It's all of the positions at 8, nearly all at 9 and, with 10 left, about 40% of those with two Tetrises to make and 90% of those with three.
+- **Little is left just before that.** With 10 to come after the landing, the searching player's choice loses 2.2 ± 0.4% of the chance on average and the network's 3.4 ± 0.5%, against the exact best of its eight favourites (400 positions). With 11 to come it's 0.9 ± 0.5 and 1.4 ± 0.6% (60 positions). [Each position](results/tens/counting-regret.csv).
+- **"As before"** is `ten-ending-2.bin`, exact with one Tetris to make from 8 to come.
+
+[By quarter](results/tens/counting-player.csv), [the plan](PLAN.md#a-perfect-ten-player-that-counts-out-the-end-fixed-24-december-1354-utc-before-any-test-game). Code: `COUNT` in [`src/tenplay.c`](src/tenplay.c), [`src/counted.h`](src/counted.h), [`src/tenregret.c`](src/tenregret.c), and `rate` in [`app-luck/ten-luck.js`](app-luck/ten-luck.js).
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.

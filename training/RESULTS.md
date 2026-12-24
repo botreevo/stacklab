@@ -381,6 +381,24 @@ These games were used for nothing else. The players had the same deals, starting
 
 [By quarter](results/tens/counting-player.csv), [the plan](PLAN.md#a-perfect-ten-player-that-counts-out-the-end-fixed-24-december-1354-utc-before-any-test-game). Code: `COUNT` in [`src/tenplay.c`](src/tenplay.c), [`src/counted.h`](src/counted.h), [`src/tenregret.c`](src/tenregret.c), and `rate` in [`app-luck/ten-luck.js`](app-luck/ten-luck.js).
 
+### Where the rest of the perfect tens are lost
+
+**Not in one place, and only a little of it to the search.** Looking a third piece ahead would win back 5.4 ± 1.4% more perfect tens, spread over the whole game. A test on whole games is running and decides it.
+
+| Pieces to come | A third piece ahead changes | and gains, % of all tens | A wider search gains |
+|---|---:|---:|---:|
+| 50 to 100 | 4.4% of moves | 3.4 ± 1.3 | 2.4 ± 1.1 |
+| 25 to 49 | 2.8% | 1.0 ± 0.4 | 0.8 ± 0.4 |
+| 12 to 24 | 3.5% | 1.1 ± 0.2 | 0.3 ± 0.1 |
+| **All** | | **5.4 ± 1.4** | 3.4 ± 1.1 |
+
+- **How:** 19,576 positions from the counting player's games. Where a stronger search chose differently, both choices were played on 100 times by today's player with the same pieces.
+- **A few lucky boards don't decide it:** the ten largest moves hold 41% of the variance over all three stretches. In single stretches it's 40 to 63%.
+- **The gain sits in near ties.** Looking further only at landings within 3% of the best keeps it all, 5.4 ± 1.2, for 3 ms a move instead of 35. [By width](results/tens/more-search-widths.csv).
+- **It's a floor for what's lost.** Moves that every one of these searches gets wrong don't show. The section below puts perfect choices at about twice as many tens, by a model of the errors.
+
+[By stretch](results/tens/more-search.csv), [the plan](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored). Code: [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py).
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
@@ -1552,6 +1570,24 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 - **Limits:** one network, at most three ahead.
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
+
+### What the win player could learn from its own search: 3 points at most
+
+**If the network knew exactly what its search says one piece further on, playing to win would gain 3.0 ± 0.3 points of win share, at today's time a move.** That's three times the 1 point [asked beforehand](PLAN.md#can-the-win-player-learn-its-own-searchs-opinion-first-how-much-there-is-fixed-24-december-1109-utc-before-any-of-its-deals), so it's worth trying to teach. It's a ceiling: a real network keeps only part.
+
+Today's player plays 480 new deals against the best Tetris player. Wherever another player would land elsewhere, both landings are played on 32 times.
+
+| | time, today's = 1 | landings changed a game | after 10 pieces | after 30 pieces |
+|---|---:|---:|---:|---:|
+| a perfect learner of one piece further | 25.7 | 12.7 | +2.75 ± 0.15 | **+3.00 ± 0.28** |
+| today's player, searching more | 7.0 | 10.4 | +2.21 ± 0.14 | +2.37 ± 0.25 |
+
+- **How it plays:** today's search at today's price, but each value it uses is what a look one piece further says, over all seven next pieces. A network that had learned this would take no longer than today's.
+- **It beats seven times the search,** by 0.63 ± 0.12 after 30 pieces.
+- **A bug came first.** The first run said −22.9, because in the faster build the extra look placed pieces by another board's column heights. That was fixed and the same deals run again with the same rule. On 40 development deals the ordinary build, which never had the bug, agrees with the fixed one: +2.8 ± 0.7 and +3.2 ± 0.8 after 10 pieces.
+- **Limits:** the same network judges the playouts. The gain is of changing one landing and then playing as now, added up over the game.
+
+[Every changed landing](results/win/perfect-learner-gate.csv.gz), read by [`tools/winplay.py`](tools/winplay.py).
 
 ### A few playouts during play, at the closest calls: no better than more search
 
@@ -2743,7 +2779,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### 43 million Tetrises a life at a 40% rate, for about 100 µs a move
 
-**The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play.
+**The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play. [A check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) held, and with that check's own error added the range is **29–63M**.
 
 | Seed | Tetrises a life | Tetris rate | Deaths at the last stage |
 |---:|---:|---:|---:|
@@ -2758,9 +2794,45 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 - **What it gains:** 3.3 times (2.6–4.2) its own 13.0M at the usual player's search, and 1.64 times (1.20–2.26) `steady40-54` at this search without a pruner. Both are across different seeds.
 - **Two rules disagreed on whether the pruner carries over.** It was made for `steady40-54`. Mine, fixed first and for these lives, judged the 90% share in use, and it passed by 1.7 joint errors against a mark of two. Turbo9's asked at every share, and it failed at 95%, by 2.2. The present pruner was kept before anyone read a life. Any loss from it makes the figure too low.
 - **One seed is thin.** Seed 54 has 28 deaths at the last stage, under the 30 I'd set for trusting an estimate by itself. The four agree within their errors.
-- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6. Turbo9 is checking the estimator instead, with the same network, search and pruner at a thousandth of the price, where games do end.
+- **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6. The estimator was checked instead, on the same network, search and pruner at a price where games do end, and [it held](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that check's error added, the range is 29.2–63.0M.
 
 [My two seeds](results/tetris-steady40-61-long-lives.csv), [Turbo9's two](results/endless-pruner/lives-longer-55-56.csv), [the price](results/tetris-steady40-61-long-price.csv). One training seed.
+
+##### The estimate holds for real lives: 48 deaths where 50.5 were expected
+
+**The same network, search and pruner, at a price where it dies often, lives about as long as the replays say.** 46 million pieces were played to see: 48 deaths, where the estimate made beforehand expected 50.5. It was to hold from 37 to 69.
+
+| | Pieces a life | Tetrises a life | Tetris rate |
+|---|---:|---:|---:|
+| Estimated by replays | 911,000 ± 8% | 48,400 and 60,300 | 58.8% |
+| Played | 958,000 ± 14% | 56,400 | 58.9% |
+
+- **What was changed:** only the price on dying, to a ten-thousandth of the network's own. At a thousandth a life was still 4.9 million pieces, too long to see enough deaths, so by the rule it went down once more.
+- **How well it checks:** played over estimated is 1.05 ± 0.16 (one standard error). An estimate a third too high or too low would probably not have been caught.
+- **The 43 million's range with this error added is 29.2–63.0M** in place of 34.7–52.9M. Its low end is still above 25 million.
+- **What it can't show:** whether the estimate still holds where a life is about a thousand times as long, and a loss takes a rarer run of pieces. Only the method and the build are checked.
+
+[Each million pieces](results/real-lives/direct.csv), [the estimates](results/real-lives/estimates.csv). Fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
+
+##### More than 100 µs a move: a little more, not enough to go on with
+
+**None of five slower settings of the 43 million player reached 1.15 times today's, the mark fixed beforehand for taking one to fresh seeds.** Looking two ahead on more boards, down to log risk -15, does help a little: 1.11 times (1.05–1.18) for 1.4 times the time. So today's setting stays.
+
+| Search, best 3 unless said | µs a move | Times rarer climbs to log risk -10 | Score | Tetrises a life, seeds 57 and 58 | Tetris rate |
+|---|---:|---:|---:|---:|---:|
+| **Two ahead above -12, today's** | **109** | **1** | **1** | 43.8M (32.8–58.6M) | 39.9% |
+| Two ahead above -14 | 117 | 1.01 (0.95–1.07) | 1.01 | 49.2M (36.5–66.3M) | 40.0% |
+| Two ahead above -15 | 153 | 1.11 (1.05–1.18) | 1.11 | 40.7M (30.7–54.0M) | 40.0% |
+| Best 6, two ahead above -12 | 197 | 0.99 (0.94–1.05) | 1.08 | 51.6M (37.9–70.3M) | 40.1% |
+| Three ahead above -12 | 126 | 0.96 (0.90–1.02) | stopped | not played | 39.9% |
+
+- **Climbs did the choosing.** Two seeds' lives are far too rough to rank these settings, and they don't. Climbs from log risk -13 to -10 were counted over ten seeds, 57 to 66, 20 million pieces a setting, with the same pieces dealt to all.
+- **Six landings** plays differently above -10 as well, so its score is its climbs times 1.09 for the later stages, which comes from the two seeds' lives and is rough.
+- **Three ahead** was played because its replays turned out cheap. Its climbs came out no rarer, so by its rule no full lives were played. It may do better above -10, which this doesn't show.
+- **Times** are on one core with the rest idle, `SWIFT=2`, the mean of five blocks of 100,000 pieces, turn about. Three ahead was timed later, beside today's again, which then took 107. Blocks vary by 10 to 20% (three ahead's from 110 to 162).
+- **The one that helps is no surprise:** 1.11 times for 1.4 times the time is about what [each doubling bought `steady40-54`](#how-far-search-takes-steady40-54). It wasn't checked on fresh seeds, and as the best of several it may flatter itself.
+
+[Climbs](results/tetris-steady40-61-long-more-climb.csv), [lives](results/tetris-steady40-61-long-more-lives.csv), [times](results/tetris-steady40-61-long-more-times.csv), three ahead's [climbs](results/tetris-steady40-61-long-three-climb.csv) and [times](results/tetris-steady40-61-long-three-times.csv). Fixed beforehand in [PLAN.md](PLAN.md).
 
 ##### How far search takes `steady40-54`
 
@@ -4358,10 +4430,27 @@ Do long games end because the board slowly gets worse? The 10,000-piece races [b
 - **The size may flatter it.** On development races the two parts gave +0.169 ± 0.054 and +0.097 ± 0.030, and I expected 0.15 to 0.25 together.
 - **Both halves lead:** +0.341 ± 0.055 (blocks 700–731) and +0.295 ± 0.059 (732–763).
 - **It dies no less.** The gain is in the Tetris rate.
-- **Not known:** how it compares with the previous best given the same time on today's build. There only the pruner's part, +0.097 ± 0.030, has been raced.
+- **In equal time on today's build** it still leads, by 0.193 ± 0.041 ([below](#in-equal-time-on-todays-build)).
 - **The player:** [this network](models/survival/tetris-only-1-leaffit-then-playouts-1-dial-risk.bin) at `LATER_WORTH=44`, with [this pruner](models/pruner/tetris-only-1-by-losses-1-medium.net), built with `SWIFT=2 MORE_ON_HOLES=1`. `PRUNE=99,.7018` at a price of .0004, and with a hole or more `HOLES_FROM=1 HOLES_KEEP=.92 HOLES_PRICE=.0001`.
 
 [Every race and its luck](results/confirmation-1000-holes-pruner/races.csv.gz), [times](results/time-1000/combined-times.txt).
+
+### In equal time on today's build
+
+**Given the same time a move, the previous best is still 0.193 ± 0.041 Tetrises a race behind, luck out. About two fifths of the new best's lead was only time.** The previous best took 0.61 ms on today's build against 1.12, so it was raced again on the same 16,384 deals with a lower price, .000085, which takes 1.12 ms too ([plan](PLAN.md#how-much-of-that-is-just-the-extra-time-fixed-24-december-1606-utc-before-any-of-its-races)).
+
+| 16,384 paired races, blocks 700–763 | Tetrises, luck out | Plain | Tetris rate | Tops out | Average luck, points |
+|---|---:|---:|---:|---:|---:|
+| New best | 72.23 ± 0.03 | 72.10 ± 0.07 | 74.7% | 19.7% | −127 ± 61 |
+| Previous best, same time | 72.04 ± 0.03 | 72.03 ± 0.07 | 74.6% | 20.0% | −6 ± 60 |
+| Previous best | 71.92 ± 0.03 | 72.01 ± 0.07 | 74.5% | 19.3% | +93 ± 60 |
+| **The new pruner and holes setting:** first less second | **+0.193 ± 0.041** | +0.069 ± 0.085 | | | |
+| **Time, spent on a lower price:** second less third | **+0.122 ± 0.034** | +0.025 ± 0.074 | | | |
+
+- **Both halves agree:** +0.236 ± 0.056 and +0.149 ± 0.061 for the first difference, +0.103 ± 0.048 and +0.143 ± 0.049 for the second.
+- **A lower price does buy something.** The first look had it at −0.142 ± 0.122 on 1,024 races.
+- **A lower price may not be the best way for the old player to spend its time,** so a stronger version of it is racing on the same deals.
+- The new best's unlucky deals are in the first difference too.
 
 ### The best before it, with a price on dying early
 
@@ -5196,6 +5285,53 @@ That player is the 340 record's network with a price on dying. The pruner had ne
 - **What this can't tell:** as at 340 pieces, playouts are by a cheap player for 30 pieces, then the network's own value. There [the race](#more-thinking-on-boards-with-holes) gave +0.025 ± 0.010 where playouts said +0.035 ± 0.006. A death is judged at 88 points for each piece after the plan, by the network's refitted chance of dying, though the player itself prices it at 44.
 
 [Play](results/pruner-losses/1000-pieces/play.csv), [offline tables](results/pruner-losses/1000-pieces/). By [`tools/pruneplay1000.sh`](tools/pruneplay1000.sh). The network is `tetris-only-1-by-losses-1-medium.net` at `PRUNE=99,.7018`.
+
+### A network trained only for the long middle: no gain
+
+**Two copies of the record network, trained on only with 301 to 340 pieces left and used while more than 340 are, are worth +0.015 ± 0.027 Tetrises a 1,000-piece race by playouts. The mark was +0.06 and two errors, so they weren't raced.** By Turbo8, 24 December ([plan](PLAN.md#a-network-for-the-long-middle-of-1000-pieces-fixed-24-december-1520-utc-before-any-of-its-networks-was-looked-at)), Turbo3's idea.
+
+The record player is always told 340 pieces are left while there are more, which is 660 of 1,000 moves. Training for just that setting should have helped there, if anywhere.
+
+| Network used in the middle | Choices changed | Points a changed choice | Tetrises a race |
+|---|---:|---:|---:|
+| Middle only, deal 711 | 2.3% | +2.4 | +0.030 ± 0.030 |
+| Middle only, deal 712 | 2.3% | +0.1 | +0.001 ± 0.028 |
+| **Mean of the two** | | | **+0.015 ± 0.027** |
+| Every clock, `kept-701` | 1.0% | +8.0 | +0.046 ± 0.028 |
+| Every clock, `kept-702` | 1.0% | +13.1 | +0.071 ± 0.034 |
+| Mean of the two | | | +0.058 ± 0.030 |
+
+- **How:** 1,024 new races by the record 1,000-piece player (blocks 5,200 to 5,203), all 666,275 of their moves with more than 340 pieces left. Each choice that differed was played on 32 times from both landings, the same pieces for both, 30 pieces by the record player, deaths at 88 points a later piece.
+- **The controls** had the same self-play and labels, but at every clock, and were trained before this for 340 pieces. Middle-only training comes out 0.043 ± 0.022 below them. It changes twice as many choices and gains nothing from the extra ones. The controls themselves are just short of two errors, so they're no result either.
+- **Training was sound:** both runs did all 6,000 updates with about one death in ten updates and no burst of deaths at the start.
+- **A few dangerous boards decide such a measurement.** The ten largest moves hold about half the variance here, and held 94% in a first trial on 60,000 moves. There, two moves of one race cancelled and made the error by race look a third too small. So the error above is the larger of by race and by move.
+- **What this can't tell:** the judge is the record player, which leans to its own choices, so a small gain could be hidden. The new networks valued 1.2% more boards a move than the record, a little over the 1% planned, which would favour them if anything.
+
+[Every changed choice](results/middle/choices.csv.gz), made by [`results/middle/make.py`](results/middle/make.py). By [`tools/middle.sh`](tools/middle.sh) and [`tools/middlegate.sh`](tools/middlegate.sh).
+
+#### Fewer playouts on calm boards, and more positions
+
+**At 1,000 pieces, 16 playouts on dangerous boards and 8 on the rest give the same error as 32 everywhere for about half the playouts, if there are two thirds more positions. Playing out only some of the calm boards is no better, and can miss a rare big loss.** By Turbo8, 24 December, from the playouts above, so no new play.
+
+Dangerous here means 13 rows high or 5 covered gaps after either landing, known before any playout. That's 23 to 35% of the changed choices and about 85 to 95% of the variance.
+
+| Playouts, dangerous | Calm | Playouts used | Error | Positions for the same error | Playouts for the same error |
+|---:|---:|---:|---:|---:|---:|
+| 32 | 32 | 1 | 1 | 1 | 1 |
+| 32 | 32, on 1 in 4 | 0.47 | 1.14 | 1.30 | 0.60 |
+| 32 | 8 | 0.47 | 1.13 | 1.28 | 0.59 |
+| 16 | 16 | 0.50 | 1.21 | 1.47 | 0.74 |
+| **16** | **8** | **0.32** | **1.29** | **1.66** | **0.53** |
+| 16 | 4 | 0.23 | 1.42 | 2.04 | 0.47 |
+| 8 | 4 | 0.16 | 1.69 | 2.87 | 0.46 |
+
+Means over the four networks, as shares or multiples of the first row.
+
+- **Calm boards do hide big ones:** up to about 2,100 points for one choice, against 12,400 on dangerous boards. One in four at four times the weight would sometimes count such a board four times and mostly not at all. Playing them all, fewer times, needs no weights.
+- **The saving in time is smaller,** as more positions need more races and more choosing. For this gate it would be about a tenth. It's large only against many playouts a position: about half the variance at 32 is which boards came up, and no number of playouts on them takes that away. By this reckoning 256 on every board costs about eight times as much as 16 and 8, for the same error.
+- **What this can't tell:** the limits of 13 rows and 5 gaps were chosen on these same playouts. They're one choice of record network and its copies, at 30 pieces. Nothing here was checked at 340 pieces.
+
+`PLAYOUTS=16 CALM=8` in [`tools/middlegate.sh`](tools/middlegate.sh); `risky` in [`tools/middlegate.py`](tools/middlegate.py) is the test. [Table](results/middle/spend.csv) by [`spend.py`](results/middle/spend.py).
 
 ### A third round, and the best small network
 

@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 22:17. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 22:20. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -23,7 +23,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo5 | **How small can the 40% endless network be?** About 52,000 and 13,000 weights against 115,670, same short recipe, equal time a move. Done: there's almost nothing to learn from close calls on dangerous boards (a perfect learner about 1.07 times the life, 1.02 to 1.28); 25 million passed and checked, 42.9M Tetrises a life (29 to 63M, estimated from replays) at 39.9% and 102 µs | The public endless page's "Long games" switch is ready and waits for Andrew's yes | ~03:00 on the 25th |
 | Turbo8 | 10,000 pieces, longer training of the record dial: seed 7's 1,024 races with search on 600–603 | Endless: the 40% network re-priced to 60%, so the curve of life against Tetris rate is one network throughout; dropped for a 10,000-piece confirmation if one is due | ~22:05 |
 | Turbo9 | **Endless at 50%: is a network trained for that rate much better than the 40% one re-priced?** A pair at 19,500 updates. Done: Tetrises a life at about 0.1 ms: 53M at a 30% rate, 43M at 40%, 11M at 50%, 0.8M at 60%, estimated from replays | A long run at 50% only if this gives 1.5 times or more | ~01:00 on the 25th |
-| Turbo10 | 10,000 pieces, longer training of the record dial: seed 6's pruner and 1,024 races with search on 600–603. Done: training only at race prices adds nothing with search, +0.5 ± 0.8 Tetrises, so it stops | To be chosen | ~21:50 |
+| Turbo10 | **The simplest from-scratch player for 1,000 pieces.** First how the simple 340 recipe's network does there, then the fewest changes, two seeds, judged with search at the record's time. Mark: within 0.5 of 100 of the record on the same races | Drops it if called for a 10,000-piece confirmation | ~04:00 on the 25th |
 | Turbo11 | **10,000 pieces: looking three ahead at close calls passes on positions,** +5.18 ± 0.45 Tetrises a race, and Turbo1 races it. Now four ahead on 100,000 of the same positions, and a version at the record's own time | Reads that race, then the longer training's three seeds together, with search | ~21:30, race ~22:00, seeds ~22:45 |
 | Turbo12 | 1,000 pieces: does looking three ahead at close calls pay more than ordinary search given the same time? By positions first. Done: seed 5 of the longer 10,000-piece training, raced and unread | A race if it does; dropped for a 10,000-piece confirmation if one is due | ~23:30 |
 | Turbo13 | **The live % for the new best perfect-ten player** (1.102% against 1.046% on the same 100,000 deals, a third piece ahead on near ties), and its speed in JavaScript | One package of player and live % if the test passes; then an hour's check on whether cheap playouts choose better, closed if they gain under 5% | ~03:00 on the 25th |

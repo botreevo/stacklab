@@ -1794,6 +1794,24 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Expected:** searching +0.01 over the record, plain −0.03. A pass is unlikely, about one in ten.
 - **Cost:** about 5.5 core-hours of training and 3 of races, done about 08:15 UTC.
 
+## The recipe's last step on the 92,497-weight network (fixed 24 December, 06:50 UTC, before any of its playouts)
+
+With search at the record network's time a move, the three 92,497-weight networks at 52,800 updates [average 0.212 ± 0.017 behind the record](RECIPE.md#is-the-time-better-spent-on-a-larger-network). The simple recipe's last step, [a fit to its own close calls played out](RECIPE.md#the-simplest-recipe-with-its-own-games-played-out), gave three 32,809-weight networks +0.081, +0.049 and +0.040. Does size pay once both sizes have had it? Requested by the coordinator.
+
+- **Network:** `rows92497-642556484-52800-avg1000.bin`, named by its seed's place in the plan. It happened to be the strongest of the three on blocks 0–7 (24.20, against 24.14 and 24.15).
+- **Step:** [`tools/last_step.sh`](tools/last_step.sh), which is steps 3 and 4 of `tools/simple.sh` for any width. 260,000 of its own positions, chunks 60101–60360, and every setting unchanged. They were only ever tried at two smaller shapes, so if it fails, the settings may be why.
+- **Search:** borrowed. For the playouts and the fit, the pruner and two-ahead table that `playout_labels.sh` takes if it's given none, as for the first two 32,809-weight networks. For the races, Tetris-only 1's pruner and table, as in Turbo7's races of the starts.
+- **Races:** 340 pieces, blocks 0–31, 8,192 races for the start and for the finished network, once, luck out with taught seed 1 as the judge, ± race luck, plain beside it. Both get a price of their own from `tools/whole/setprice.py`, within 0.02 of the record network's time a move, with nothing else running, before any score is seen. The `SWIFT=1` build, which played eight races of this shape as the plain build did.
+- **Others on the same races:** the record network, Tetris-only 1, and the finished 32,809-weight network [with this same borrowed search](RECIPE.md#the-whole-command-from-a-new-seed), 24.24 ([stored](results/tetris-full/whole-recipe-races.csv.gz)).
+
+**Rules:**
+
+- **The step works at this size** if the finished network beats its start by more than two errors.
+- **Size pays once both have had the step** if it beats the finished 32,809-weight network by at least 0.05 and more than two errors. Under two errors either way is not shown.
+- **Our best player from random weights** only if it also beats the best of the earlier two, `rows-2469936583-105600-playouts.bin`, by more than two errors on that one's stored races, blocks 0–15.
+- **Limits known now.** One network, and networks of one recipe have differed by about 0.1 at the end. The larger one had about 9.6 core-hours of self-play against 7 for the 32,809 at 105,600 updates. Its start was raced on blocks 0–7 before.
+- **Expected:** a gain of 0.03 to 0.08, and 0.08 to 0.17 behind the record network.
+
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
 How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.

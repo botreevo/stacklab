@@ -4738,6 +4738,28 @@ That's 1.5 ± 0.2 and 2.2 ± 0.3 times as many. At 50%, longer-trained dial 1 ma
 
 It leads in both blocks, by 7.2 ± 1.7 and 5.3 ± 1.6 with luck out. One race flatters it: at 80% the player died on piece 50 of race 103 in block 24, where at 97% it made 700. Without that race the lead is 5.8 ± 1.1. [Every race](results/grown-dial/search.csv).
 
+## Training the 10,000-piece dial at its race's prices: probably a little better
+
+**Trained mostly at the prices a 10,000-piece race goes through, the dial leads the same training with the old draw by 2.2 ± 0.9 Tetrises over two seeds, without search and with luck out.** That just passes a [rule fixed beforehand](PLAN.md#the-10000-piece-dial-trained-only-at-the-prices-its-race-uses-fixed-24-december-1655-utc-before-its-training). But the first seed gives most of it: **the second alone, the clean repeat, leads by only 1.0 ± 1.3.**
+
+The dial normally trains at prices of a life from 3 to 60,000 Tetrises, evenly on a log scale. A 10,000-piece race starts at about 640 and goes down. Here 90% of the draws follow the race and 10% the old way (`RACE_DRAW=.9`). It's the last 11,700 updates of the [record network](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) again, from the same [state](models/tetris-s24-36-24-96-high-dial-3-leg-1.bin). 1,024 races each, blocks 606–609, no search:
+
+| | Tetrises a race | less luck | NES score, % of max | Tetris rate | ended early | no Tetris |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed 1, new draw | 635.9 ± 2.7 | 633.4 ± 0.9 | 68.75 ± 0.29 | 66.1% | 149 | 0 |
+| Seed 1, old draw (the record network) | 630.7 ± 2.8 | 629.9 ± 0.9 | 68.29 ± 0.30 | 65.6% | 146 | 0 |
+| Lead, paired | +5.2 ± 4.0 | **+3.4 ± 1.3** | +0.46 ± 0.43 | | | |
+| Seed 2, new draw | 629.6 ± 3.2 | 631.3 ± 0.9 | 68.12 ± 0.35 | 65.9% | 131 | 0 |
+| Seed 2, old draw | 631.8 ± 2.9 | 630.3 ± 0.8 | 68.38 ± 0.31 | 65.7% | 147 | 0 |
+| Lead, paired | −2.1 ± 4.3 | **+1.0 ± 1.3** | −0.26 ± 0.46 | | | |
+| Mean of the two leads | | **+2.2 ± 0.9** | | | | |
+
+- **The errors are the luck of the races only.** They leave out how much one training differs from the next, which two seeds can't measure well.
+- **It doesn't seem to die more,** though higher prices show it fewer deaths in training: 280 races ended early with the new draw, 293 with the old.
+- Whether it survives search comes next.
+
+Every race: [seed 1](results/grown-dial/race-draw.csv), [seed 2](results/grown-dial/race-draw-2.csv), read by [`racedraw.py`](tools/racedraw.py). Turbo12 trained and raced seed 2.
+
 ## Search is close to used up at 10,000 pieces for the record network
 
 **Four times the thinking time gains the [record player](#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) 1.4 ± 1.2 Tetrises over 10,000 pieces with luck out, which isn't shown to be anything.** The 95% range is −1.0 to +3.8, so 4 ms a move could still add up to about 4 Tetrises. A [plan fixed beforehand](PLAN.md#does-the-10000-piece-record-still-gain-from-more-time-fixed-24-december-1251-utc-before-any-of-its-races) asked for at least 3 and more than two standard errors, so it stops here. 512 races each with search on blocks 600–601, the same network, pruner and pieces, read once:

@@ -2588,6 +2588,16 @@ With `SWIFT`, the confirmed player takes 0.63 ms a move in place of 1.01. Its pr
 - **Worth asking for a reserved block** if 97% leads by at least 3 Tetrises and more than two standard errors.
 - **What it would be:** a better player at the old time, not at equal time. The 80% player at the new speed takes 0.6 of its time.
 
+- **Result, 06:01 UTC:** 97% leads by 6.3 ± 1.2 with luck out, so it passes ([results](RESULTS.md#keeping-more-replies-gives-the-larger-dial-6-tetrises-in-the-time-it-used-to-take)).
+
+## One candidate for the next 10,000-piece record (fixed 24 December, 06:02 UTC, before either regrown dial's races with search are read)
+
+Two regrown dials, from `steady40-54` (seed 1) and `steady40-61` (seed 2, by Turbo11), each race 512 times with search on blocks 24–25, with their own pruners kept to 80%, against the larger dial kept to 80%. All numbers are Tetrises with luck out, all races paired.
+
+1. **A regrown dial leads** if it's ahead by at least 3 and by more than two standard errors. If both lead, the one with the higher mean goes on. If neither does, the candidate is the larger dial kept to 97%.
+2. **If one leads, a check on blocks 26–27,** 512 races each: that dial at 97% and at 80%, and the larger dial at 97%. The dial at 97% is the candidate if it's ahead of itself at 80% by more than two standard errors and ahead of the larger dial at 97% at all. If it fails either, the candidate is the larger dial at 97%.
+3. **The candidate alone then goes to reserved blocks,** once, under its own plan and with the coordinator's yes. The best of several flatters itself on development races, so only those races say how much better it is.
+
 ## More thinking on boards with holes (fixed 24 December, 03:18 UTC, before any position's playouts)
 
 Boards with two or more holes were 8.8% of the held-out positions and held [42 ± 7% of what perfect choices would gain](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly). Networks learn little of it, so the coordinator asks whether search can find it: much more time on those boards only.

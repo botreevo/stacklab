@@ -2345,6 +2345,22 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## A few playouts during play, at the closest calls (fixed 24 December, 08:11 UTC, before any network or player for it is built)
+
+[About 5 points of win share a game](RESULTS.md#how-much-more-there-is-in-playing-to-win) are in close calls, and [a network couldn't learn them](RESULTS.md#can-the-win-network-learn-from-its-close-calls-not-at-this-size). Can the player play the closest ones out as it goes, and is that a better use of the time than searching more? 130 lines, played to win. Requested by the coordinator. Turbo6.
+
+1. **Where to look.** A cheap rule guesses, from what the player knows after its search, how far playouts are likely to move the gap between two landings. It's fitted on the 383,739 labelled positions of deals 4070000000 on, 12 playouts a landing. It's judged on the 360 deals of the room test, which it never saw: the share of the 4.6 points in the moves it picks, at 2, 5, 10, 20 and 40 a game.
+2. **How many playouts.** Development deals (4049000000 on) with every playout kept: 5 or 10 pieces long, how many, and when to stop. The price is the time they add, averaged over a game.
+3. **Equal time.** The comparison is today's win player, given the same average time a move as more search: a lower price, and more replies if that's better on development deals. Both are chosen on development deals, at about 1.25, 1.5, 2 and 4 times today's time.
+4. **The check, once,** on 480 new deals (4080000240 on). As before, today's player plays, and wherever the playout player or the longer-searching one lands elsewhere, the landings are played on 128 times, 30 pieces. Those playouts share nothing with the ones that choose.
+
+- **Race only if** the playout player is worth at least 1.0 point a game more than the longer-searching player at the same time, and over two standard errors. Then 8,000 new deals each against the best 340 player, at equal time. Otherwise the check is the answer.
+- **What I've seen already, on the room test's own deals:** two playouts of a pair of landings differ by about 1.8 points, against gaps of around 1 worth finding, so a few may be enough. A rule fitted there, cross-validated by deal, finds 0.5 points in 2 moves a game, 2.1 in 10 and 2.8 in 20. So "two landings a game" is too few: which two is only known after playing many out.
+- **My guess:** one playout of one landing takes about as long as a move, so 10 moves with 8 each cost about half a game's time again, for +1 to +1.5. More search for the same time gives perhaps +0.3 to +0.5. So near the mark, either way.
+- **Weak points:** the check's playouts end in the same network's opinion as the ones that choose, though 20 pieces later. A race wouldn't share that. The rule is judged on deals I've already looked at in the last test.
+- **It should say** whether the same would carry over to 340 pieces.
+- **Times:** rule about 09:15, development about 11:00, check about 12:30, and a race, if any, to about 15:00.
+
 ## Can the win network learn from its close calls, or from seeing the lines left? (fixed 24 December, 03:38 UTC, before any fresh deal is read)
 
 **Done, 08:08 UTC: no gain, −0.2 ± 0.3 points a game on 240 new deals, so no race.** [Result](RESULTS.md#can-the-win-network-learn-from-its-close-calls-not-at-this-size). The check ran once, in two sittings: it was cut off at 55 deals by a time limit and carried on with the same deals, unread until all 240 were done. The spread was twice what I'd expected (± 0.31, not ± 0.15), but the answer to the rule is the same.

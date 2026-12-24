@@ -1,13 +1,33 @@
-"""The guess of how far playouts move a gap: python pickfit.py OUT. In points of win share. gap ~ N(mu, s^2), one playout's noise sigma."""
-import torch
-from join import *
+"""How far playouts are likely to move the gap between a landing and the search's own, for winplay.c: python tools/pickfit.py OUT KNOWN LABELS KNOWN_ROOM
+In points of win share: gap ~ N(mu, s^2), and one playout's noise. KNOWN and KNOWN_ROOM are directories of `winplay known` on the deals of LABELS (from
+winfit labels, same build) and of results/win/room.csv.gz (EVERY=10 LATE=0, built without SWIFT)."""
+import csv, glob, gzip, os, sys
+import numpy as np, torch
+
+
+def known(d):
+    out = {}
+    for f in sorted(glob.glob(d + '/*.csv')):
+        for r in csv.DictReader(open(f)):
+            out.setdefault((int(r['start']), int(r['turn'])), []).append(r)
+    return out
+
+
+def room():
+    P = {}
+    for r in csv.DictReader(gzip.open(os.path.dirname(os.path.abspath(__file__)) + '/../results/win/room.csv.gz', 'rt')):
+        if r['turn'] != '0':
+            P.setdefault((int(r['start']), int(r['turn'])), []).append(r)
+    return P
+
+
 L=np.dtype([('start','i4'),('turn','i4'),('cand','u1'),('of','u1'),('lead','u1'),('k','u1'),('worth','f4'),('gap','f4'),('w','f4',(2,36)),('leaf',[('rows','u2',20),('l','i2'),('m','i2')],7)])
 def feats(q,i):
     o,z=q[0],q[i];p=float(o['chance']);S=100*float(z['searched']);one=float(z['one']);kn=one>-1;one=max(-5,min(5,100*one)) if kn else 0
     return [1,np.log(p*(1-p)+.001),int(o['lines'])/130,np.log1p(abs(S)),kn,one,max(one,0),np.log1p(abs(one)),int(o['own_depth'])>1,int(o['own_depth'])>2,int(z['depth'])>1,z['quick']=='1',o['quick']=='1',int(z['height'])-int(o['height']),int(z['cleared'])-int(o['cleared']),int(o['lines'])<30,S]
 if __name__=='__main__':
-    K=known('f');X=[];y=[];D=[];n=[]
-    for f in sorted(glob.glob(S+'lab/l*.lab')):
+    K=known(sys.argv[2]);X=[];y=[];D=[];n=[]
+    for f in sorted(glob.glob(sys.argv[3]+'/*.lab')):
         a=np.fromfile(f,L)
         if a['start'].min()>max(k[0] for k in K): break
         base=0
@@ -17,9 +37,9 @@ if __name__=='__main__':
             if q is None: continue
             assert abs(float(q[r['cand']]['gap'])-r['gap'])<2e-5
             X.append(feats(q,r['cand']));y.append(100*(r['worth']-base));D.append(r['start'])
-    X=np.array(X,np.float32);y=np.array(y,np.float32);D=np.array(D);np.savez(S+'known/fit.npz',X=X,y=y,D=D);print(X.shape,'gap sd',y.std())
+    X=np.array(X,np.float32);y=np.array(y,np.float32);D=np.array(D);print(X.shape,'gap sd',y.std())
     # sigma: from the room test's scored pairs
-    KR=known('r');P=room();A=[];B=[]
+    KR=known(sys.argv[4]);P=room();A=[];B=[]
     for k,c in P.items():
         q=KR.get(k)
         if q is None: continue

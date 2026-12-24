@@ -13,7 +13,10 @@
    how it ended (0 made it, 1 the landing: the piece had one that kept ten possible, 2 the deal: another piece would have had one, 3 neither: no piece had one),lines the last landing cleared,
    the perfect-ten player's chance before the last piece was known,and how much of the chance the landings gave away in all: the sum of ln(best landing's chance / chosen landing's), the last one aside,
    and with PLAYON the piece from which on the perfect-ten player's chance stayed under LOST, by default 3 in a million, a hundredth of what the first piece has (0: never),and its lowest chance after any landing but the last, and the logarithm of how much likelier the deal was than at even odds.
-   So the mean over games of exp(-that) for tens and 0 for others is the chance of ten at even odds, the last piece a known I. Last, with WARN, the landings it was warned off */
+   So the mean over games of exp(-that) for tens and 0 for others is the chance of ten at even odds, the last piece a known I. Last, with WARN, the landings it was warned off
+   ALL=1: how much luck was dealt, over all 100 pieces: the player goes on for points once ten is impossible, until it tops out. Then each line has eight more numbers, all over the pieces before the last three:
+   the pieces counted, the sum of ln(7 x the odds of the piece dealt), what that sum could be expected to be (each deal's average over its own odds), and the luck in points as appluck.c has it; then the same four up to the first landing that made ten impossible.
+   With WOULD=1 two more: what that expected sum would be on the same boards for a dealer that pulls by 1, and by 2.4, whatever this one does */
 #define main goalsMain
 #include "goals.c"
 #undef main
@@ -21,7 +24,7 @@
 #include "late.h"
 _Static_assert(CACHES>2&&KNOWNI,"three networks: the player's, the perfect-ten one and the early copy");
 static Net early;static Head earlyHead;static Table earlyTable;static float mix;static int rule,playOn;static int warnings;static double noise,warned; // WARN=x: a mix never makes a landing that leaves less than x times the best one's chance of ten
-static Pieces wobble;
+static Pieces wobble;static int all100,would;
 static float curve(float x){return 500*(x+sqrtf(x*x+.01f));}
 static int need(const Board*b,int n){int c=4*n;for(int i=0;i<20;i++)c+=__builtin_popcount(b->rows[i]);return c%40?-1:c/40;}
 static float left10(const Board*b,int n){int m=need(b,n);if(b->finished||m<0||b->tetrises+m!=K)return 0;if(lateNet&&m==1&&n>3&&n<10)return maxHeight(b)>4?0:lateSays(b,n);return n?tenSays(b,n):!m;} // the perfect-ten player's chance after a landing with n to come
@@ -37,7 +40,7 @@ static int landFrom; // lines cleared before the landing
 static int land10(const Board*a,int m,int n,int look){ // n to come after the landing
  float u[MAXC];int best=0;for(int j=0;j<m;j++){u[j]=left10(a+j,n);if(u[j]>u[best])best=j;}
  if(noise>0&&u[best]>0){float top=-INFINITY;for(int j=0;j<m;j++){double r=uniform(&wobble);float v=u[j]>0?log(u[j])-noise*log(-log(r>0?r:1e-300)):-INFINITY;if(v>top)top=v,best=j;}return best;}
- if(playOn&&u[best]<=0){int some=-1;float top=-INFINITY;for(int j=0;j<m;j++){int bad=(a[j].linesCleared-landFrom)%4!=0||a[j].finished;float v=(bad?-1e9:0)+(a[j].finished?0:nes(a+j,100));if(some<0||v>top)top=v,some=j;}return some;}
+ if(playOn&&u[best]<=0){int some=-1;float top=-INFINITY;for(int j=0;j<m;j++){int bad=(!all100&&(a[j].linesCleared-landFrom)%4!=0)||a[j].finished;float v=(bad?-1e9:0)+(a[j].finished?0:all100?a[j].score+curve(nes(a+j,100)):nes(a+j,100));if(some<0||v>top)top=v,some=j;}return some;}
  if(!look||u[best]<=0||n<2)return best;
  float least=u[best]*expf(-.5f),top=-1;int pick=best,close=0;for(int j=0;j<m;j++)close+=u[j]>=least;if(close<2)return best;
  for(int k=0;k<look;k++){int i=-1;for(int j=0;j<m;j++)if(u[j]>=least&&(i<0||u[j]>u[i]))i=j;if(i<0)break;u[i]=-1;float v=tops(a+i,n);if(v>top)top=v,pick=i;}
@@ -53,11 +56,11 @@ static int landMix(const Board*b,const Board*a,int m,int n){ // by the log odds 
 static int landScore(const Board*b,const Board*a,int m,int n){int best=0;float top=-INFINITY;for(int j=0;j<m;j++){int bad=rule&&(a[j].finished||(a[j].linesCleared-b->linesCleared)%4);float v=(bad?-1e9:0)+a[j].score-b->score+(a[j].finished||!n?0:curve(nes(a+j,n)));if(v>top)top=v,best=j;}return best;}
 int main(int argc,char**argv){
  assert(argc==6);int ten=!strcmp(argv[1],"ten"),forScore=!strcmp(argv[1],"score"),look=getenv("SEARCH")?atoi(getenv("SEARCH")):0,byChance=!strcmp(argv[2],"chance");assert(byChance||!strcmp(argv[2],"worth"));double pull=atof(argv[3]);int first=atoi(argv[4]),games=atoi(argv[5]);
- initTables();initBasis();tableSetup();nesOpen(getenv("NES")); if(getenv("ENDING"))ending=atoi(getenv("ENDING"));playOn=getenv("PLAYON")!=0;if(getenv("WARN"))warned=atof(getenv("WARN"));if(getenv("NOISE"))noise=atof(getenv("NOISE"));if(getenv("LOST"))lost0=atof(getenv("LOST"));if(getenv("UNDER"))under=atof(getenv("UNDER"));if(getenv("DEPTH"))tenDepth=atoi(getenv("DEPTH"));if(getenv("NEARLY"))nearly=atoi(getenv("NEARLY"));if(getenv("LATENET"))lateLoad(getenv("LATENET"));tenTeacher(getenv("TENNET"));
+ initTables();initBasis();tableSetup();nesOpen(getenv("NES")); if(getenv("ENDING"))ending=atoi(getenv("ENDING"));all100=getenv("ALL")!=0;would=getenv("WOULD")!=0;playOn=all100||getenv("PLAYON")!=0;if(getenv("WARN"))warned=atof(getenv("WARN"));if(getenv("NOISE"))noise=atof(getenv("NOISE"));if(getenv("LOST"))lost0=atof(getenv("LOST"));if(getenv("UNDER"))under=atof(getenv("UNDER"));if(getenv("DEPTH"))tenDepth=atoi(getenv("DEPTH"));if(getenv("NEARLY"))nearly=atoi(getenv("NEARLY"));if(getenv("LATENET"))lateLoad(getenv("LATENET"));tenTeacher(getenv("TENNET"));
  rule=getenv("RULE")?atoi(getenv("RULE")):0;if(!ten&&!forScore){mix=atof(argv[1]);model(getenv("GOALS"));build(&s.target,&slow);FILE*x=fopen(getenv("EARLY"),"rb");assert(x&&fread(&early,sizeof early,1,x)==1&&fread(&earlyHead,sizeof earlyHead,1,x)==1&&fgetc(x)==EOF);fclose(x);cacheAt=2;build(&early,&earlyTable);tabulate(&early,&earlyTable);cacheAt=0;}
  if(getenv("OWN")){assert(ten);FILE*x=fopen(getenv("OWN"),"rb");assert(x&&fread(&early,sizeof early,1,x)==1&&fgetc(x)==EOF);fclose(x);cacheAt=2;build(&early,&earlyTable);tabulate(&early,&earlyTable);cacheAt=0;ownNet=1;}
  for(int g=first;g<first+games;g++){
-  Pieces r={mix64(g+0x7e4ull)};wobble=(Pieces){mix64(g+0x51d3ull)};int low=0;double least=1,tilt=0;warnings=0;Board b={0};int made=0,played=0,n=0;double far=0,most=0;char dealt[CAP+1]={0};int end=0,lines=0;double lost=0,before=0;
+  Pieces r={mix64(g+0x7e4ull)};wobble=(Pieces){mix64(g+0x51d3ull)};int low=0;double least=1,tilt=0;warnings=0;Board b={0};int made=0,played=0,n=0;double far=0,most=0;char dealt[CAP+1]={0};int end=0,lines=0;double lost=0,before=0,sum4[4]={0},cut4[4]={0},same2[2]={0};int still=1;
   for(int h=CAP;h>0;h--){
    Board a[7][MAXC];int m[7],in[7];double p[7],sum=0,v[7]={0};for(int q=0;q<7;q++)m[q]=choices(&b,q,a[q]),in[q]=1;
    double best[7],all=0;for(int q=0;q<7;q++){best[q]=0;for(int j=0;j<m[q];j++){double u=left10(a[q]+j,h-1);if(u>best[q])best[q]=u;}all+=best[q];}before=all/7;
@@ -73,11 +76,13 @@ int main(int argc,char**argv){
     if(byChance&&top<pull*-600)for(int q=0;q<7;q++)v[q]=top=0;}
    else top=0;
    for(int q=0;q<7;q++)sum+=p[q]=in[q]?exp(v[q]-top):0;double c=uniform(&r)*sum;int k=-1;for(int q=0;q<7;q++){p[q]/=sum;if(k<0&&in[q]&&(c-=p[q]*sum)<0)k=q;}if(k<0)for(int q=0;q<7;q++)if(in[q])k=q;
+   if(all100&&h>3){double mean=0,own=0,all7[7];for(int q=0;q<7;q++){double w=m[q]?-1e30:0;for(int j=0;j<m[q];j++){double u=a[q][j].score-b.score+(a[q][j].finished?0:curve(nes(a[q]+j,100)));if(u>w)w=u;}mean+=w/7;all7[q]=w;if(q==k)own=w;if(p[q]>0)sum4[2]+=p[q]*log(7*p[q]);}if(would)for(int i=0;i<2;i++){double y=i?2.4:1,z=0,e[7];for(int q=0;q<7;q++)z+=e[q]=exp(y*(all7[q]-mean)/3700);for(int q=0;q<7;q++)same2[i]+=e[q]/z*log(7*e[q]/z);}sum4[0]++;sum4[1]+=log(7*p[k]);sum4[3]+=own-mean;}
    if(h>3){for(int q=0;q<7;q++){if(p[q]>0)far+=p[q]*log(7*p[q]);if(p[q]>most)most=p[q];}n++;}
    if(h>1)tilt+=log(7*p[k]);dealt[played++]="IOJLSZT"[k];if(!m[k]){end=all>0?2:3;break;}
    int was=landFrom=b.linesCleared;b=a[k][ten?land10(a[k],m[k],h-1,look):forScore?landScore(&b,a[k],m[k],h-1):landMix(&b,a[k],m[k],h-1)];lines=b.linesCleared-was;
+   if(all100&&still){memcpy(cut4,sum4,sizeof sum4);still=alive(&b,h-1);}
    if(playOn){double z=alive(&b,h-1)?left10(&b,h-1):0;if(z<least&&h>1)least=z;if(z>=lost0)low=0;else if(!low)low=played;
-    if(b.finished||(lines&&lines!=4)||(h==1&&b.tetrises!=K)){end=best[k]>0?1:all>0?2:3;break;}if(h==1)made=1;continue;}
+    if(b.finished||(!all100&&lines&&lines!=4)||(h==1&&b.tetrises!=K)){end=best[k]>0?1:all>0?2:3;break;}if(h==1)made=1;continue;}
    if(!alive(&b,h-1)||(h==1&&b.tetrises!=K)){end=best[k]>0?1:all>0?2:3;break;}double now=left10(&b,h-1);if(best[k]>0&&now>0)lost+=log(best[k]/now);if(h==1)made=1;}
-  printf("%d,%d,%d,%d,%.5f,%.4f,%s,%d,%d,%.3g,%.3f,%d,%.3g,%.3f,%d\n",g,made,played,b.tetrises,far/(n?n:1),most,dealt,end,lines,before,lost,low,least,tilt,warnings);}
+  printf("%d,%d,%d,%d,%.5f,%.4f,%s,%d,%d,%.3g,%.3f,%d,%.3g,%.3f,%d",g,made,played,b.tetrises,far/(n?n:1),most,dealt,end,lines,before,lost,low,least,tilt,warnings);if(all100)for(int i=0;i<8;i++)printf(",%.4f",i<4?sum4[i]:cut4[i-4]);if(would)printf(",%.4f,%.4f",same2[0],same2[1]);puts("");}
 }

@@ -2175,7 +2175,7 @@ All with search, on the replay seed used for the dials above. Quick estimates, 9
 
 #### One stage from random weights, held at a 40% Tetris rate
 
-**A new 115,670-weight player, trained from random weights in one stage, makes about 6.2M Tetrises a life at a 40% Tetris rate. That is about twice the edge-well dials (2.1 times, 1.7–2.5).** It is one start, and it had 50,000 updates against their 19,500, so on its own it doesn't say whether the recipe or its length did it. A second start at the dials' length, below, says the recipe is at least part of it.
+**Trained from random weights in one stage, the 115,670-weight player makes about 6M Tetrises a life at a 40% Tetris rate, twice the edge-well dials. It did so from both starts tried: 6.2M and 5.6M against 2.96M.** They had 50,000 updates against the dials' 19,500. Stopped at 19,500, the second start makes 4.1M, 1.4 times the dials, so both the recipe and the length help. The first start:
 
 All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](results/tetris-larger-steady40.csv), network `models/tetris-s24-36-24-96-steady40-54.bin`.
 
@@ -2207,7 +2207,20 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **By the rule set before training, it's the recipe and not only the length** (at least 3.8M). It's close: the interval reaches down to 3.4M, which would have counted as level.
 - **Cost:** about 8 core-hours, 3.5 of them for its four starts.
 - **Three of its four starts counted,** by a wider rule fixed beforehand: columns 1 and 10 together have at least half of the Tetrises. Seed 61 had 95% in column 10. At the end column 10 has 87% and column 9 has 11%.
-- The same start is going on to 50,000 updates, to see if 6.2M repeats.
+
+**Taken on to 50,000 updates, the second start makes 5.63M Tetrises a life (4.68–6.76M), 1.9 times the dials (1.5–2.4). So the first start wasn't a lucky one.** By the rule set before training, the recipe repeats (at least 4.4M). Network `models/tetris-s24-36-24-96-steady40-61.bin`, played at 2,700,011,566 points a life.
+
+| Start | Updates | Replay seeds 47, 48, 49 | Together | Times the dials |
+|---|---:|---|---:|---:|
+| 54 | 50,000 | 6.39M, 6.48M, 5.79M | 6.20M (5.31–7.24M) | 2.1 (1.7–2.5) |
+| 61 | 50,000 | 5.70M, 5.56M | 5.63M (4.68–6.76M) | 1.9 (1.5–2.4) |
+| 61 | 19,500 | 3.51M, 4.96M | 4.07M (3.39–4.88M) | 1.4 (1.1–1.7) |
+
+- **Score:** 49.7% of max at a 39.9% rate, 1M pieces with search, no deaths.
+- **The longer training gives 1.4 times the short one (1.1–1.8),** from the same state at 4,000 updates.
+- **The well stayed at the edge:** column 10 has 80% of the Tetrises and column 9 has 18%, much as for seed 54.
+- **Cost:** about 13 core-hours with its four starts. The first start's 19 was partly a slower machine.
+- **All eight short starts learned to make Tetrises,** and at least four had an edge well by the wider rule. Two finished players don't show how often the recipe fails later on.
 
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 

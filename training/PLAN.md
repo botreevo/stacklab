@@ -1897,13 +1897,14 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 |---|---:|---|---|---|
 | A, the 340 recipe as it is | 340 | none | no | none: `rows-642556484-52800-avg1000` |
 | B, a longer plan | 500 | none | no | 52,800 updates |
-| C, a price | 340 | 300 Tetrises (was 60) | no | 52,800 |
-| D, both | 500 | 300 Tetrises | no | 52,800 |
-| E, both, with columns | 500 | 300 Tetrises | yes, about 37,000 weights | 52,800 |
+| C, a price | 340 | 120 Tetrises (was 60) | no | 52,800 |
+| D, both | 500 | 120 Tetrises | no | 52,800 |
+| E, both, with columns | 500 | 120 Tetrises | yes, about 37,000 weights | 52,800 |
 
-- **The price is one number.** Dying within the plan costs 300 Tetrises (60 at first, see below). No survival output, no dial, no table of rates. It's `LIFE=72000`, a small change to the trainer. With it off, the trainer makes the same network as before.
-- **The price for C, D and E goes from 60 to 300 Tetrises (fixed 11:25 UTC, before any arm is trained),** for the reason above. First the same trial on seed 41: if training play from 4,000 to 4,800 updates makes at least 30 Tetrises a 1,000 pieces, 300 stands. If not, 120 is tried the same way, and then 60.
+- **The price is one number.** Dying within the plan costs 120 Tetrises (60, then 300 at first, see below). No survival output, no dial, no table of rates. It's `LIFE=144000`, a small change to the trainer. With it off, the trainer makes the same network as before.
+- **The price for C, D and E: from 60 to 300 Tetrises if a trial allows it (fixed 11:25 UTC, before any arm is trained),** for the reason above. First the same trial on seed 41: if training play from 4,000 to 4,800 updates makes at least 30 Tetrises a 1,000 pieces, 300 stands. If not, 120 is tried the same way, and then 60.
   - **300 fails the trial (11:40 UTC):** training play drops from 58 Tetrises a 1,000 pieces to under 1 within 400 updates and stays there. So 120 is next.
+  - **120 passes, narrowly (11:55 UTC),** at 32.5 Tetrises a 1,000 pieces from 4,000 to 4,800 updates, so C, D and E train with 120. 60 made 40.5 there. Both die about as often in training, 0.2 to 0.35 times a 1,000 pieces, so this trial doesn't show the dearer price keeping a network alive longer.
 - **It starts at update 2,400, fixed at 10:39 UTC from a trial on a throwaway seed (41, plan 500, 4,800 updates).** With the price on from the first update the network never learns Tetrises: 0.1 a 1,000 pieces, where it's 100 at most. From 2,400, when it already makes 56, it goes to about 43 and dies about a fifth as often. That's training play without search, with random landings mixed in, and one seed. 2,400 is where the recipe already stops to steer the well.
 - **Development seed 642556484 for every arm,** steered to a right well at 2,400 as in the recipe. One core each, side by side, about 4 hours. If an arm collapses or builds a middle well, that's its result.
 - **Half length,** because at 340 pieces the second 52,800 updates gained 0.03 with search.

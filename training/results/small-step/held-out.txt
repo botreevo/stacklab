@@ -14,3 +14,11 @@ d0-r3e-4-106240            948  falls by  12.2 +/- 2.1%  choice changed in 9.4%,
 d0-r3e-4-26560             973  falls by   9.8 +/- 1.7%  choice changed in 8.5%, worth +1.28 +/- 0.12 points a position
 d1-r1e-3-26560             971  falls by  10.0 +/- 1.6%  choice changed in 9.0%, worth +1.23 +/- 0.12 points a position
 d1-r3e-4-26560             978  falls by   9.4 +/- 1.6%  choice changed in 8.3%, worth +1.27 +/- 0.12 points a position
+
+Final fits, one piece ahead:
+15367 positions with a rival, 1325 races, error variance 1228 points squared
+play-2                    1154  falls by   6.0 +/- 1.1%  choice changed in 13.4%, worth +1.81 +/- 0.16 points a position
+play-3                    1151  falls by   6.2 +/- 1.0%  choice changed in 13.2%, worth +1.73 +/- 0.16 points a position
+said-2                    1164  falls by   5.2 +/- 0.9%  choice changed in 12.5%, worth +1.61 +/- 0.16 points a position
+said-3                    1163  falls by   5.3 +/- 0.9%  choice changed in 12.5%, worth +1.69 +/- 0.16 points a position
+play less said: falls +0.9 +/- 0.3 points further, choices worth +0.12 +/- 0.09 more

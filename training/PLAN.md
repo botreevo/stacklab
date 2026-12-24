@@ -1332,6 +1332,7 @@ The playouts made the large network better once and then no more. The best 13,34
 - **Expected:** the error falls by about 10%, and +0.1 Tetrises, for the control about as much.
 - **First look, 00:50 UTC: go on.** All six fits cut the error one piece ahead, by 4.0 to 6.5%. The best, 6.5 ± 1.0%, is one ahead at 1e-3 for 106,240 steps, so that setting is used.
 - **Prices set again, 01:18 UTC, before any scored race.** At .25 the taught fits make 31.4 evaluations a move on block 60 and the start 29.9, just past the 5%. At **.31** they make 29.8 to 30.0, with as many looks as the start. The controls were within 5%, but are set too, at **.30**, so that all are level.
+- **Done, 01:35 UTC: it helps, but not because of the playouts** ([results](RESULTS.md#teaching-the-small-network-a-stronger-search-helps-twice-as-much-as-playouts)). +0.113 ± 0.015 from the playouts and +0.218 ± 0.015 from the large network's search values.
 
 ## How many Tetrises are left to win by judging moves better? (fixed 23 December, 17:43 UTC, before any of its test races)
 

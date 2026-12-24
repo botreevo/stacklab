@@ -2132,7 +2132,7 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 - **One difference from its 50,000 run:** that one met the old price ceiling, 3M Tetrises, for its updates 12,400 to 12,500. The ceiling is 40M now.
 - **Judging:** against seed 54 at 50,000 updates, `models/tetris-s24-36-24-96-steady40-54.bin`, both at a 40% rate with the usual search, on replay seeds 61 to 68, 2M pieces each, `raredeaths.py`, eight for each network. Nothing here has been scored on those.
 - **It repeats** if the ratio is at least 1.2 and its 95% interval is above 1. **Not repeated** if it's under 1.1. Anything else is small or unsettled. The two starts together are given as the average of the two log ratios, with both shown.
-- **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later.
+- **No early stop.** The state just before the rate falls, at 75,000, is kept, so that it can be carried on later. (The state kept is the last save before that, from update 74,400.)
 - **Also reported:** best 3 above -14.6 by `searchlives.py`, seeds 51 and 52, beside the record player's; Tetris rate, percent of max on 1M pieces (seed 1610), core-hours, main well.
 
 **Result (24 December, 22:49 UTC): it repeats.** 9.92M against 6.30M Tetrises a life, 1.57 times (1.34–1.85). The two starts together: 1.42 (1.27–1.59). With best 3 above -14.6 it makes 16.3M (14.3–18.6M). [Full result](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate).
@@ -4337,6 +4337,17 @@ Steps, on the 400,000 positions already there:
 **Chosen on odd files, 24 December, 22:01 UTC: share .97, `FIRST=250`, limit 13,** at +3.6 ± 0.6. All eight gave +2.5 to +3.6, so the choice hardly matters. Ten positions hold 65% of the variance there, so the figure isn't settled. Only this one is judged on even files.
 
 **Passes on even files, read once, 22:05 UTC: +2.4 ± 0.5 Tetrises a race,** luck out, ten largest moves 48% of the variance, so settled. Always looking three ahead gives +4.9 ± 0.6 on the same files. It's a candidate for reserved blocks, if the race of the plain version agrees and its time holds on a quiet core: `MARGIN=13 FIRST=250 tools/deeprace.sh OUTDIR time`.
+
+### Confirming the deeper look on fresh blocks (fixed 24 December, 23:00 UTC, before the repaired race above is read and before any race of this version)
+
+**Only if the repaired race of the plain version passes its rule.** The question: does the deeper look make a new record player at 10,000 pieces, at the record's own time?
+
+- **Player:** the record player with `MARGIN=13 FIRST=250`, everything else as in [`tools/deeprace.sh`](tools/deeprace.sh). It took 0.97 times the record player's time on Turbo1's quiet machine.
+- **Races:** 4,096 of 10,000 pieces, blocks 948-963, given out by the coordinator and never used before, against the record player's on the same pieces, played by Turbo2. Nobody looks at a score of either until both are complete. Read once.
+- **The test:** Tetrises a race, paired, luck out. **It's the new record player if it leads by more than 2.5 standard errors,** the larger of by race and by part of 64 races. Expected error 0.4, expected lead 2.4 from positions, less if the player's mistakes are the judge's too.
+- **Given beside it:** the lead as played, NES score, and races ended early for both. If the plain lead is negative by more than two of its own errors, that is said in the first line and it's no record.
+- **Check of the program first:** it has to make the same moves with `MEMO` and without in ten races, some of which end early.
+- **The figure found here is the one to quote,** not the one from positions.
 
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)
 

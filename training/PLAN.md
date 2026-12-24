@@ -2870,3 +2870,5 @@ Four are trained for 12,000 updates each: that mix; late boards 30%; a rate of 0
 - the ten luck levels, 1,000 games each, are none worse than with the small network by more than twice their joint error, and the average of the ten isn't lower by more than one.
 
 `chance` is then refitted to it on the first seeds and tested on the second.
+
+**Changed at 06:53 UTC, with the trainings a third done and no network chosen:** early copies played 10,000 games with the table and made a quarter fewer than the old network, so what was meant to stay put was moving. The trainer now also prints the *regret*, on 1,500 set-aside choices from earlier in the game: how much less the old network thinks of the landing the new one picks. It was 0.003 a move, in the logarithm of the chance, about what those games lost. A tenth of that would be fine. The 30% and the weight-10 trainings were stopped. In their place are two that teach the earlier boards only near the best landing (`NEAR=1`), where a small error changes a choice: one half late boards at a rate of 0.001, one 30% at 0.0005. The pass marks stay.

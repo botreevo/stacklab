@@ -2650,6 +2650,14 @@ More boards with holes hardly help. Weighting by the value being lost does, on e
 
 **A second round, fixed 05:25 UTC before any of it is trained.** Only the weight by losses, stronger and longer. First 10,000 steps each, one seed, judged on the boards above, which now count as development: SECOND at 3 and at 10, and 3 with a temperature of 20 in place of 40. The one with the least value lost over all boards, or SECOND at 1 if none beats it, is trained for 40,000 steps with two seeds. **The mark stays as it was,** a third less on boards with two or more holes on both seeds and no more than 0.3 points worse on the others, on new boards. It's a second try at the same mark, and is to be reported as one. The control isn't repeated: at 10,000 steps it gained 1 to 2% over all.
 
+**Chosen by that rule** (05:37 UTC): SECOND 3 with temperature 20. After 10,000 steps it loses 36% less on boards with two or more holes, 26% less with one and 8% less with none, against 32, 25 and 7% at temperature 40, and 27, 21 and -6% at SECOND 10.
+
+**The test on play, fixed 05:45 UTC,** before the long trainings end and before any of its races. Turbo2's positions have all been read, so these are new.
+- **Positions:** 2,048 races of the record player on blocks 5,010 to 5,017, which nothing has used. All positions with two or more holes, and as many of the others drawn at random, weighted back to how often they come.
+- **Two players:** the record player at .00028 with today's pruner at 80%, and with the new one (seed 1), its share set so that both value equally many boards a move over 4,000 positions as they come.
+- **Truth:** where the two choose differently, 256 playouts of 30 pieces for each choice, with the cheap player and the same pieces for both, luck out, as Turbo2 did. If that takes over an hour, a random part of them.
+- **It passes if** the new pruner gains at least 0.015 Tetrises a race over all positions, and more than two standard errors, by race. Then Turbo2 can race it. Boards with holes and the others are shown apart. Value lost counts every lost reply alike, whether the search needed it or not, so this test is the one that matters.
+
 
 ## Does a bigger network win at 340 pieces when time isn't the limit? (fixed 24 December, 05:10 UTC, before any scored race)
 

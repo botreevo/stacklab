@@ -6678,6 +6678,23 @@ The typical game's place among 3,500 ordinary ones by the luck of its pieces, on
 
 With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/luck/app-games.csv.gz). [`src/appluck.c`](src/appluck.c), [`tools/appluck.py`](tools/appluck.py).
 
+#### How much luck the app's levels deal in 100 pieces (on hold)
+
+**On hold since 24 December, 10:49 UTC, stopped partway: no whole 130-line games were played, and nothing is set from this.** By Turbo8. The luck dealt is a game's sum of ln(7 x the odds of the piece dealt), 0 for an even deal. Games by the [perfect-ten player](#one-network-that-knows-the-ending) at the app's own pulls, `nes-value` as the judge, 2,000 a level. The last three pieces, which the game's ending deals, aren't counted.
+
+| Level | Pull | Pieces counted | Luck dealt a game | Median game | A piece |
+|---|---:|---:|---:|---:|---:|
+| +1 | 1 | 83.0 | 0.718 ± 0.016 | 0.46 | 0.0086 |
+| +2 | 2.4 | 92.9 | 2.00 ± 0.04 | 1.35 | 0.0215 |
+| +4 | 5.4 | 96.4 | 3.55 ± 0.06 | 2.86 | 0.0368 |
+| +10 | 14.4 | 97.0 | 7.46 ± 0.04 | 7.18 | 0.0769 |
+
+- **Fewer pieces are counted at low luck** because the player tops out sooner. Once ten is impossible it plays on for points. [Counted only until ten is impossible](results/luck/dealt-100-pieces.csv), it's 0.658 ± 0.015 at +1 and 1.87 ± 0.04 at +2.
+- **From +1 to +2 it's 2.8 times, not the 5.8 that the square of the pull suggests.** On the same boards a pull of 2.4 would deal 4.7 to 5.5 times as much. But luck keeps the player on safer boards, where the pieces differ less.
+- **It's uneven:** a tenth of the games hold about a third of the luck dealt at +1.
+
+[Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
+
 #### Luck in place of a score handicap in rooms
 
 **The suggested setting below isn't used, by Andrew's choice (24 December).** Rooms can switch on a simpler rule instead: lose and your luck goes up by 1, win and it goes down by the number of opponents. With two players that's the row "One step towards the loser after every match" further down, but for its first suggestion from paces and its stop at ±4. So don't build the suggestion, the paces or the rule of two wins running.

@@ -2404,13 +2404,40 @@ Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as [the second st
 
 - **It isn't the Tetris rate.** That's 39.6% without search, 39.7% with it above -10 (1M pieces each), and 40.4% above -11.5 (60M). It scores 49.3, 49.4 and 50.0% of max. It just dies far more often.
 - **Direct play allows for it, no more:** 9 deaths in 60M pieces above -11.5, or 269,000 Tetrises a life (142,000–589,000). The replays predict 5.6 deaths. Nine or more would happen about one time in nine.
-- **The columns and the size changed together, so this test can't say which did it.** A hint that it isn't size alone: [13,342 weights with columns](#tetrises-per-life-against-size) make 508,000 and 579,000 with the same search at about a 38% rate. That's twice this network on a third of its weights, but at a slightly lower rate and from longer training through rising prices.
+- **The columns and the size changed together, so this test can't say which did it.** [The next one](#columns-or-size-both-and-size-more) does: both. A hint that it isn't size alone: [13,342 weights with columns](#tetrises-per-life-against-size) make 508,000 and 579,000 with the same search at about a 38% rate. That's twice this network on a third of its weights, but at a slightly lower rate and from longer training through rising prices.
 - **It had to be taught the well.** None of the first four starts (seeds 81–84) settled on an edge column, though all made about 50% Tetrises. Seeds 85–88 were paid in full only for Tetrises at an edge. Three of them never learned to make Tetrises, and seed 87 went on: one of eight counted. It finished with 96.5% in column 10. The benchmark's starts needed no such pay, and three of its four counted.
 - **One finished network each,** so training luck isn't measured. It would have to be worth a factor of 6 to change the verdict.
 - **Cost:** about 3 core-hours to train, with all eight starts, against about 8 for the benchmark.
 - **The equal-time replays changed tool before they gave a figure.** The usual one starts where the search does, and there this network's replays hardly ever end. [`tools/searchedlives.py`](tools/searchedlives.py) searches in the ordinary play too and starts at -10.
 
 Network `models/tetris-s16-24-0-64-steady40-87-short.bin`, played at 92,785,131 points a life (77,321 Tetrises), from its [rate table](results/endless-rows-only/rates.csv). [Lives](results/endless-rows-only/lives.csv), [play](results/endless-rows-only/play.csv), [times](results/endless-rows-only/timing.csv), [starts](results/endless-rows-only/starts.csv), [log](results/endless-rows-only/log-87.csv). Rules in [PLAN.md](PLAN.md).
+
+#### Columns or size? Both, and size more
+
+**With its columns back, the same small size makes twice as many Tetrises a life: 893,000 (768,000–1,038,000) at equal time, against 435,000 by rows only. The benchmark, three times the weights, makes 4.6 times as many again (3.6–5.8).** By the rule set before training, both matter (between 650,000 and 2.7M).
+
+This separates the two changes in the test above. Same recipe, updates and judging, with 14 filters, 22 for rows, 16 for columns and 48 hidden. 95% intervals, replay seeds 47 and 48 together.
+
+| | Weights | Same search (above -10) | Time a move | Equal time | Searches above | Usable starts |
+|---|---:|---:|---:|---:|---:|---:|
+| Rows only | 37,034 | 266,000 (244,000–290,000) | 0.42 | 435,000 (392,000–484,000) | -11.5 | 0 of 4, then 1 of 4 with edge pay |
+| With columns | 37,238 | 573,000 (526,000–626,000) | 0.50 | **893,000 (768,000–1,038,000)** | -11.5 | 2 of 4 |
+| Benchmark | 115,670 | 4.07M (3.39–4.88M) | 1 | 4.07M | -10 | 3 of 4 |
+
+| What it's worth | Same search | Equal time |
+|---|---:|---:|
+| Columns, at about 37,000 weights | 2.2 times (1.9–2.4) | 2.1 times (1.7–2.5) |
+| Three times the weights, with columns | 7.1 times (5.8–8.7) | 4.6 times (3.6–5.8) |
+
+- **A small network with more search is no cheaper way to long lives here.** Searching more in the time it saves gives it 1.6 times the lives, and it would need 7.
+- **Columns also make the recipe more reliable.** Two of the first four starts had an edge well, with no edge pay. Four starts are few, so that's a hint and not a rate.
+- **The Tetris rate held:** 40.3% with and without search on 1M pieces, 40.7% above -11.5 (60M). It scores 50% of max.
+- **Direct play agrees, loosely:** 2 deaths in 60M pieces above -11.5, where the replays predict 2.7. That's 1.2M Tetrises a life (338,000–10M).
+- **One finished network of each kind.** The intervals are replay error only. Training luck could move the factor of 2 a good deal; the two finished starts of the benchmark's shape at 50,000 updates were within 1.1 times of each other.
+- **The columns' worth is measured only at this size,** and the two small networks also divide their weights differently.
+- **Cost:** about 2 core-hours to train, with its four starts.
+
+Network `models/tetris-s14-22-16-48-steady40-92-short.bin`, played at 152,788,520 points a life (127,324 Tetrises), from its [rate table](results/endless-small-columns/rates.csv). [Lives](results/endless-small-columns/lives.csv), [play](results/endless-small-columns/play.csv), [times](results/endless-small-columns/timing.csv), [starts](results/endless-small-columns/starts.csv), [log](results/endless-small-columns/log-92.csv). Rules in [PLAN.md](PLAN.md).
 
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 

@@ -3378,6 +3378,11 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 
 `3@-16+2x3@-12*1.85` took 100.06 µs, from 98.5 to 101.7 over the five blocks. By the letter that's over "up to 100 µs", and by less than can be measured. Its unpruned life is the longest of all, so it matters which side it counts on. I've put that to the coordinator before any of its lives with the fix are in.
 
+**Decided at 13:23 UTC, with no life of that setting with the fix in yet:** it counts, quoted as "about 100 µs". The coordinator's reason: the limit was a round number of our own, and 98.5 to 101.7 is that limit.
+
+- **The 56 µs settings may get a figure of their own.** The one with the longer life on seeds 51 and 52 is played on 53 and 54 as well, if it isn't shorter than the best by more than two joint errors. Both figures are then given, and neither is dropped for the other afterwards.
+- **If a 56 µs setting is itself the best,** `3@-16+2x3@-12*1.85` is the second, by the same test.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.

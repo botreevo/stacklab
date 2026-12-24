@@ -6,6 +6,7 @@
    diallabels choose MODEL < POSITIONS > FILE     the same positions, with the landing MODEL's search takes
    diallabels value MODEL [all] < PAIRS > CSV     PAIRS is pasted A and B from `choose`: what each one's landing is worth DEEP (5) pieces ahead
                                                   by MODEL, where they differ. With all, for A alone: the best of the search's three as well
+   diallabels relabel MODEL < BOARDS > FILE       the same boards, labelled LABEL pieces behind
    KIND  race     prices of a 10,000-piece race, any number of pieces left as likely, boards of ordinary searched play
          danger   the same prices, but 1 to 8 random landings now and then, and boards kept evenly over bands of what they stand to lose
                   (chance of death x Tetrises to come, from .05 up, a factor of 4 a band), none over 2 times the rarest; its moves aren't searched
@@ -68,6 +69,10 @@ int main(int argc,char **argv){
   Place p;while(fread(&p,sizeof p,1,stdin)==1){turn(p.setting);Board b=boardOf(p.rows),c[3];double v;int n=three(&b,p.piece,c),k=n?searchedLanding(&b,c,n,&v):-1;
    if(k<0){memset(p.landing,0,sizeof p.landing);p.points=-1;p.value=0;}else{rowsOf(c+k,p.landing);p.points=c[k].score;p.value=v;}
    assert(fwrite(&p,sizeof p,1,stdout)==1);}
+  return 0;
+ }
+ if(!strcmp(argv[1],"relabel")){
+  Taught o;while(fread(&o,sizeof o,1,stdin)==1){turn(o.setting);Board b=boardOf(o.rows);Pair far=behindBoard(&b,deep);o.label[0]=far.points;o.label[1]=log(far.risk);assert(fwrite(&o,sizeof o,1,stdout)==1);}
   return 0;
  }
  if(!strcmp(argv[1],"value")){

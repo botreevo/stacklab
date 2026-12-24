@@ -3712,6 +3712,8 @@ The 340 record came from teaching the network what its search finds behind the b
 
 **Stop 2 made clearer, 13:52 UTC, before the fit:** the squared error of points and of log risk must each fall for all three kinds, and that of worth for *race* and *danger*. At *any price*, worth is ruled by a few doomed boards at 60,000 Tetrises a life: its correction is 234 Tetrises on average on a trial part, against well under 1 on ordinary race boards. I saw this in a 300-step trial on two small parts, where worth at any price got worse while points got better.
 
+**The control comes first, 14:33 UTC, with the fit running and nothing of it read:** Turbo3's endless player gained nothing from learning on its own search: 0.97 times (0.85–1.10) the lives of the same training without ([results](RESULTS.md#training-the-40-player-on-its-own-search-no-better-than-the-same-training-without)). So the same fit on labels 1 piece ahead, on the very same boards, is made before any race and goes through stop 3 too. **If stop 3 passes but the control does as well (less than two standard errors behind, paired by position file), I ask the coordinator before racing,** as any gain would then come from more fitting on these boards.
+
 **Times (UTC):** stop 1 at 13:50, labels 13:45–14:30, fit 14:30–15:15, stops 2 and 3 by 15:45, races 15:45–16:30.
 
 ## Does more time than 100 µs a move still lengthen a life at 40%? (fixed 24 December, 14:25 UTC, before any life or climb at these settings)

@@ -2765,6 +2765,29 @@ The benchmark's shape and recipe, seed 61. Best 3, one ahead, at the finished ne
 
 [Lives](results/endless-averages/lives.csv), [rate tables](results/endless-averages/rates.csv), [times](results/endless-averages/timing.csv), [log](results/endless-averages/log-61.csv). Rules in [PLAN.md](PLAN.md). To keep averages in any run of `endless40.sh`, set `AVERAGES=1000,3000`.
 
+#### A longer finish doesn't lengthen the 40% player's life by much, if at all
+
+**Starting the fall of the learning rate at the halfway mark, not three quarters, makes 1.04 times the life (0.95–1.13).** The mark was 1.15, fixed beforehand, so the recipe keeps its last quarter. Letting the rate fall all the way from the short start looks worse. Same total training, 19,500 updates.
+
+| The rate falls from | Life on seeds 47 and 48, to pick | Life on seeds 101 to 109, the test | Training price at the end | Price for 40% in play |
+|---|---:|---:|---:|---:|
+| **14,625, the last quarter (present)** | 8.97M (7.87–10.24M) | 8.66M (8.14–9.22M) | 2.40M | 1.91M |
+| 9,750, the last half | 9.30M (8.11–10.66M) | 8.97M (8.42–9.57M) | 2.14M | 1.58M |
+| 4,000, everything after the start | 7.94M (7.08–8.91M) | not played | 1.98M | 1.84M |
+
+All in Tetrises, with 95% intervals. Each at its own price for a 40% Tetris rate (40.0–40.4% in every run), best 3, one ahead, with [Turbo9's pruner](PLAN.md), at times within 5% of each other (39–40 µs a move).
+
+![Price through training](results/endless-finish/price.avif)
+
+- **The price didn't lag.** I expected a low learning rate to leave it behind while it was climbing. It climbed as fast or faster: at 10,000 updates it stood at 0.50M for the run falling from 4,000, against 0.21M for the present one. Both longer falls then peaked lower, at 2.6 to 2.7M against 3.0M.
+- **Training's own price is a poor judge here.** At the end the run falling from 9,750 is 11% below the present one, yet it lives at least about as long.
+- **A gain of up to 13% isn't ruled out,** nor a loss of 5%. All 11 seeds together also give 1.04 (0.96–1.12).
+- **Falling from 4,000** made 0.89 times (0.74–1.05) on two seeds only, so it's probably worse, but that isn't settled.
+- **One training run each,** all seed 61 and the same path up to where the falls begin. How much a run varies by itself isn't in these intervals.
+- **Cost:** about 8.5 core-hours to train and 6 to judge.
+
+[Lives](results/endless-finish/lives.csv), [rate tables](results/endless-finish/rates.csv), [times](results/endless-finish/timing.csv), logs [from 9,750](results/endless-finish/log-61-from-9750.csv), [from 4,000](results/endless-finish/log-61-from-4000.csv) and [the present one](results/tetris-larger-steady40-log-61-short.csv). [Plan](PLAN.md). To set the length of the fall: `FALL=` in [`endless40.sh`](tools/endless40.sh).
+
 #### One stage from random weights at a 65% Tetris rate: it doesn't get there
 
 **The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts, nor looking further ahead.** No player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. All were stopped by rules fixed beforehand, before any race.

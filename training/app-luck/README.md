@@ -114,6 +114,21 @@ Between levels the power is on a straight line. Past 10 each level multiplies it
 6. With four pieces to come or fewer after the landing and one Tetris to make, the chance is counted out exactly. That takes up to 0.6 seconds once a game, so run it in a worker. Other draws take about 15 ms.
 7. Once ten is impossible, and at level 0, all seven are even. `possible` is sure when it says no. It can say yes on a board that's already lost, down to four pieces to come.
 
+### Showing the chance to a player
+
+**Don't show the network's chance as it stands: it's about a third too low.** For the ordering of pieces that doesn't matter, so the dealer is fine. For the game with even odds and the kinder ending, chance x 12.25, against 400,000 fresh games by the same player without search:
+
+| Pieces to come | It says | It happens | Happens / says |
+|---:|---:|---:|---:|
+| 90 | 0.402% | 0.534% | 1.33 ± 0.02 |
+| 70 | 0.423% | 0.558% | 1.32 ± 0.02 |
+| 50 | 0.636% | 0.830% | 1.30 ± 0.02 |
+| 30 | 1.07% | 1.36% | 1.28 ± 0.01 |
+| 20 | 1.41% | 1.76% | 1.25 ± 0.01 |
+| 10 | 1.94% | 2.34% | 1.21 ± 0.01 |
+
+These are averages over the games still alive. Low claims are further out, up to 3 times too low with 10 to come, and high ones less. Where the chance is counted out exactly it needs no correction. A player who searches does better still, 1.3 to 1.9 times what it says ([another study](../RESULTS.md#perfect-tens-how-much-is-left-to-teach)). With luck above 0 the real chance is higher than any of these. [By pieces left and claim](../results/tens/claims.csv), [`tools/tenclaims.py`](../tools/tenclaims.py).
+
 ## The examples
 
 One JSON object a line: `rows` (20 numbers from the top, column j at bit 9 - j, as `Board.rows`), `score`, `linesCleared`, `linesLeft`, `level`, `landings` (how many each piece has), `worths` (points from here, without `score`), `odds`, and a `note` on special cases. 14 have under 10 lines left, in 10 some piece tops out wherever it goes, and in 10 some landing finishes the game. The last six are where luck pulls hardest.

@@ -3374,6 +3374,16 @@ Both parts passed on development blocks: [more time on boards with holes](RESULT
 
 **Done, read once 24 December, 15:51 UTC: it passes, a new record.** +0.319 ± 0.040 Tetrises a race with luck out, 7.9 errors, in the record's own time, which is 1.8 times what the record player takes on today's build. Plain it's +0.094 ± 0.084, because the new player was dealt less luck ([results](RESULTS.md#1000-pieces-confirmed)). Blocks 700–763 are used up.
 
+### How much of that is just the extra time? (fixed 24 December, 16:06 UTC, before any of its races)
+
+Asked by the coordinator: compared players should differ only in the thing compared, and on today's build these two differ in time a move, 1.12 against 0.61 ms. So one more player goes on the same deals. The record stands whatever it says.
+
+- **The player:** the previous record player with its old pruner, `PRUNE=99,.8`, on today's build (`SWIFT=2`), with its price lowered to .000085. That takes 1.120 ms a move against the new record's 1.120, [timed in turns](results/time-1000/combined-times.txt), without looking at scores.
+- **Races:** the same 16,384 on blocks 700–763, luck out by taught seed 1, read once at the end.
+- **The reading:** *time's part* is this player less the previous record player. *The rest*, from the new pruner and the holes setting, is the new record less this player. They add up to the +0.319. Shares are given with their errors, about 0.04 on each part.
+- **Marks:** if the rest is three errors or more, the new pruner and holes setting are better in equal time. If it isn't, that isn't shown. The same goes for time's part.
+- **What it can't say:** lowering the price is only one way to spend time, and [a poor one on development races](#what-does-more-time-buy-at-1000-pieces-fixed-24-december-0550-utc-before-any-scored-race-of-it) (.8 kept at .0001: −0.142 ± 0.122). Keeping more replies looked better. So a small part for time here means "time spent this way". The pruner's and the holes setting's parts aren't told apart either, and the new record's unusually bad luck on these deals is in this comparison too.
+
 **Blocks 700–763 are reserved for this** (700–731 since 09:55 UTC). Nothing has used them, by this file, RESULTS.md and every stored race file with a block column. Please play nothing on them, at any length.
 
 ## How far does search take a life at a 40% Tetris rate? (fixed 24 December, 06:15 UTC, before any life at a new setting)

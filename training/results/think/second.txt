@@ -1,0 +1,12 @@
+4092 close positions, 393 races with one, 391.3 races played, 84 close calls a race (old figure 142.8); mean landings 2.70
+Tetrises a race over the record player, judged after 10 pieces, 30 pieces, and the mean of the two
+JUDGED: four-ahead look, 128 playouts         +0.194 +/- 0.019  +0.212 +/- 0.028  +0.203 +/- 0.022  changes 16.9 a race
+three-ahead look alone                        +0.114 +/- 0.017  +0.094 +/- 0.020  +0.104 +/- 0.018  changes 6.3 a race   less the judged one -0.099 +/- 0.019
+four-ahead look alone                         +0.178 +/- 0.019  +0.188 +/- 0.025  +0.183 +/- 0.021  changes 13.0 a race   less the judged one -0.020 +/- 0.013
+raw four-ahead choice                         +0.160 +/- 0.017  +0.137 +/- 0.021  +0.149 +/- 0.018  changes 9.0 a race   less the judged one -0.054 +/- 0.015
+four-ahead look, 16 playouts                  +0.190 +/- 0.018  +0.196 +/- 0.025  +0.193 +/- 0.020  changes 14.2 a race   less the judged one -0.009 +/- 0.012
+four-ahead look, 32 playouts                  +0.194 +/- 0.019  +0.198 +/- 0.027  +0.196 +/- 0.021  changes 15.4 a race   less the judged one -0.007 +/- 0.011
+four-ahead look, 64 playouts                  +0.189 +/- 0.020  +0.194 +/- 0.028  +0.191 +/- 0.022  changes 16.1 a race   less the judged one -0.012 +/- 0.011
+three-ahead look, 128 playouts                +0.179 +/- 0.019  +0.197 +/- 0.027  +0.188 +/- 0.021  changes 15.8 a race   less the judged one -0.015 +/- 0.009
+old way, 128 playouts, margin 35              +0.087 +/- 0.015  +0.086 +/- 0.023  +0.087 +/- 0.017  changes 14.7 a race   less the judged one -0.116 +/- 0.017
+line [ 0.13 -1.27  1.9  -2.24] signal sd left [ 4.9  9.3 14.1] shared with judge [ 19.  91. 169.] noise [ 70. 102. 160.]

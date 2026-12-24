@@ -1425,6 +1425,17 @@ Networks taught by playouts, by the search's opinion or by both lead Tetris-only
 
 **Done, 24 December, 06:01 UTC: it works from nothing, in one command.** The finished player is 0.174 ± 0.013 behind the record network and 0.075 ± 0.013 behind Tetris-only 1, inside what was expected. Its own pruner and table cost 0.030 ± 0.012, which is a loss by the rule above. The playouts add 0.040 ± 0.012. It took 3.3 hours, 13.3 core-hours held and 10.1 used ([results](RECIPE.md#the-whole-command-from-a-new-seed)).
 
+### The same command from a second seed (fixed 24 December, 06:15 UTC, while it was practising, before its pruner and any race)
+
+One seed shows that the recipe worked once. This one asks how much the next player differs. Requested by the coordinator.
+
+- **Run:** `tools/simple.sh 20261225 OUT`, once, from the same commit as the first (0631a27). Nothing is tuned, whatever is seen on the way. The player is raced however it turns out.
+- **One setting changed, for the machine:** it has three cores, not four, so the search records run for 1,600 s, not 1,200, to get the same processor time (`RECORD=1600`). A fourth core trains something else all the while. `MINUTES` only sets where it pauses.
+- **Races:** exactly the first seed's, with [`tools/whole`](tools/whole/build.sh): the same blocks 0–31, opponents, judge and way of setting prices, with nothing else running while prices are set.
+- **Main result:** the finished player less the record network and less Tetris-only 1. **Reliable** here means that the two seeds are within 0.10 Tetrises of each other and both are no more than 0.25 behind the record network. The first two networks made in pieces were 0.09 apart. Two seeds are still few: they can show that the recipe is unsteady, and can't prove that it's steady.
+- **The first run's two smaller findings, asked again:** did its own pruner and table cost something (−0.030 ± 0.012), and did the playouts help (+0.040 ± 0.012)? Each counts as repeated if it has the same sign and is over two errors. The mean of both seeds is given beside it.
+- **Expected:** 0.10 to 0.23 behind the record network.
+
 ## The record candidate with its own pruner (fixed 23 December, 11:42 UTC, before its pruner was made and before any race)
 
 The coordinator chose the candidate at 11:38 UTC: `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It's [level in races with `both-play15`](RESULTS.md#taught-by-both-the-searchs-opinion-and-playouts) and leaves less error on the test. This is Turbo2's test above, repeated for it.

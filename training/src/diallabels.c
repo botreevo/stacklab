@@ -7,6 +7,7 @@
    diallabels value MODEL [all] < PAIRS > CSV     PAIRS is pasted A and B from `choose`: what each one's landing is worth DEEP (5) pieces ahead
                                                   by MODEL, where they differ. With all, for A alone: the best of the search's three as well
    diallabels relabel MODEL < BOARDS > FILE       the same boards, labelled LABEL pieces behind
+   diallabels play MODEL ROUNDS LENGTH SEED < PAIRS > CSV  second less first in Tetrises, played out: see playOn
    KIND  race     prices of a 10,000-piece race, any number of pieces left as likely, boards of ordinary searched play
          danger   the same prices, but 1 to 8 random landings now and then, and boards kept evenly over bands of what they stand to lose
                   (chance of death x Tetrises to come, from .05 up, a factor of 4 a band), none over 2 times the rarest; its moves aren't searched
@@ -50,6 +51,17 @@ static int searchedLanding(const Board *b,Board *c,int n,double *value){
  int best=-1;double top=-INFINITY;for(int i=0;i<n;i++){double w=deepWorth(b,c+i,2);if(w>top){top=w;best=i;}}
  *value=top;return best;
 }
+// ROUNDS games of LENGTH pieces from each of two landings, the same pieces for both, by this network's search at the position's price.
+// A game is worth its points, discounted, and what the dial makes of its last board, or of a death; less its luck: for each piece what the
+// best landing is worth with it, less the average over the seven. Two games that meet on one board are the same from there.
+typedef struct {Board b;double worth,luck,pass;int dead;} Game;
+static void playOn(Game *g,int piece){
+ if(g->dead)return;Board c[3];double m[7],mean=0,v;g->pass*=DISCOUNT;
+ for(int q=0;q<7;q++){Board a[MAXC];int n=choices(&g->b,q,a);m[q]=1000.*reborn[1]-price;for(int i=0;i<n;i++)if(!a[i].finished){double w=worthOf(judged(a[i]),a[i].score-g->b.score);if(w>m[q])m[q]=w;}mean+=m[q]/7;}
+ g->luck+=g->pass*(m[piece]-mean);int n=three(&g->b,piece,c);
+ if(!n){g->dead=1;g->worth+=g->pass*(1000.*reborn[1]-price);return;}
+ int k=searchedLanding(&g->b,c,n,&v);g->worth+=g->pass*(c[k].score-g->b.score);g->b=c[k];g->b.score=g->b.linesCleared=g->b.tetrises=0;g->b.horizon=1;
+}
 static int settingFor(int kind){
  if(kind==2)return 2+roll(DIAL);
  double u=log(1200*toCome(1+roll(10000),1)/(DIAL_LOW))/log((DIAL_HIGH)/(DIAL_LOW))*(DIAL-1);
@@ -69,6 +81,21 @@ int main(int argc,char **argv){
   Place p;while(fread(&p,sizeof p,1,stdin)==1){turn(p.setting);Board b=boardOf(p.rows),c[3];double v;int n=three(&b,p.piece,c),k=n?searchedLanding(&b,c,n,&v):-1;
    if(k<0){memset(p.landing,0,sizeof p.landing);p.points=-1;p.value=0;}else{rowsOf(c+k,p.landing);p.points=c[k].score;p.value=v;}
    assert(fwrite(&p,sizeof p,1,stdout)==1);}
+  return 0;
+ }
+ if(!strcmp(argv[1],"play")){
+  assert(argc==6);int rounds=atoi(argv[3]),length=atoi(argv[4]);unsigned seed=strtoul(argv[5],0,10);Place p[2];puts("position,setting,rounds,plain,luckless,first_died,second_died");
+  for(long i=0;fread(p,sizeof p[0],2,stdin)==2;i++){
+   if(p[0].points<0||p[1].points<0||(!memcmp(p[0].landing,p[1].landing,40)&&p[0].points==p[1].points))continue;
+   turn(p[0].setting);double plain=0,even=0;int died[2]={0};
+   for(int r=0;r<rounds;r++){
+    Pieces deal={mix64(seed*1000003ull+i*1009ull+r)};Game g[2];memset(g,0,sizeof g);for(int j=0;j<2;j++){g[j].b=boardOf(p[j].landing);g[j].worth=p[j].points;g[j].pass=1;}
+    int met=0;for(int n=0;n<length&&!met;n++){int q=(int)(uniform(&deal)*7);for(int j=0;j<2;j++)playOn(g+j,q);met=(g[0].dead&&g[1].dead)||(!g[0].dead&&!g[1].dead&&!memcmp(g[0].b.rows,g[1].b.rows,sizeof g[0].b.rows));}
+    if(!met)for(int j=0;j<2;j++)if(!g[j].dead)g[j].worth+=g[j].pass*worthOf(judged(g[j].b),0);
+    double d=(g[1].worth-g[0].worth)/1200;plain+=d;even+=d-(g[1].luck-g[0].luck)/1200;for(int j=0;j<2;j++)died[j]+=g[j].dead;
+   }
+   printf("%ld,%d,%d,%.5f,%.5f,%d,%d\n",i,p[0].setting,rounds,plain/rounds,even/rounds,died[0],died[1]);fflush(stdout);
+  }
   return 0;
  }
  if(!strcmp(argv[1],"relabel")){

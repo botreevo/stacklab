@@ -18,9 +18,9 @@ It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, A
 4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
 5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
 
-**What it costs:** about 2.4 hours on four cores, 9.6 core-hours held. That's added up from parts: the two whole runs so far had a longer pruner step, and the first took 3.3 hours and 13.3 core-hours. **Stopping sooner costs little:** 0.55 Tetrises behind the record network for 2.4 core-hours, about 0.3 for 5, and 0.18 for 9.6. [The curve](#what-less-training-buys).
+**What it costs:** 1.6 hours on four cores and 6.4 core-hours held, in [a whole run from a new seed](#the-shorter-recipe-whole-from-a-third-seed) on a quicker machine than the first two runs had. On the first run's it would be about 2.3 hours and 9.3. **Stopping sooner costs little:** 0.55 Tetrises behind the record network for 2.4 core-hours, about 0.3 for 5, and 0.18 for 9.6. [The curve](#what-less-training-buys).
 
-**What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from two new seeds](#the-whole-command-from-a-new-seed). The second made 24.20, 0.19 ± 0.01 behind. The settings are in [`tools/simple.sh`](tools/simple.sh).
+**What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from three new seeds](#the-whole-command-from-a-new-seed). The second and third each made 24.20, 0.19 ± 0.01 behind. The third used today's shorter pruner step. The settings are in [`tools/simple.sh`](tools/simple.sh).
 
 ## Part by part
 
@@ -53,9 +53,9 @@ Everything a newcomer would have to be told to rebuild step 1, starting from the
 | 20 | Collapse check | stop after 100 updates of nothing but top-outs, and try another seed | none | no collapse known in this shape |
 | | **Network** | | | |
 | 21 | Input | the board, walls and floor filled in | | untested |
-| 22 | Filters | 16, 4 high and 3 wide, keeping their position | | size sweep under way |
+| 22 | Filters | 16, 4 high and 3 wide, keeping their position | | [size sweep](#strength-against-size): 32,809 weights in all stays |
 | 23 | Rows and columns | 24 numbers a row and 16 a column, weights shared along each axis | rows only | **dropped** from the recipe paid for Tetrises: [level with search](#reading-the-board-by-rows-only) in under half the training time. Without search it costs 0.16 ± 0.04 Tetrises |
-| 24 | Hidden layer | 64 | | size sweep under way |
+| 24 | Hidden layer | 64 | | [size sweep](#strength-against-size): 32,809 weights in all stays |
 | 25 | Residual layer | a second 64-wide layer added to the first | leave it out | **dropped** from the recipe paid for Tetrises: [level over eight seeds](#paid-for-tetrises-only), alone and with 14. Paid for NES score, removing it costs 0.21 ± 0.11 |
 | 26 | Activation | leaky ReLU, 0.05 below zero | ReLU | **earns its place**: plain ReLU costs 1.71 ± 0.13, corrected for the well side |
 | 27 | Pieces left, as an input | 14 bumps on a log scale, the plain fraction and a constant | the fraction and a constant | **earns its place**: the plain clock costs 1.03, on two seeds, both with a right well |
@@ -624,6 +624,41 @@ Networks: `models/playouts/rows-SEED-105600-playouts.bin`. [Every race with its 
 
 Second seed: `models/playouts/simple-20261225.bin`, `simple-20261225-before.bin`, `models/pruner/simple-20261225-medium.net`, `models/adaptive/simple-20261225-three-ahead.txt`. [Every race with its luck](results/tetris-full/second-seed.csv.gz), [the time of every part](results/tetris-full/second-seed-cost.csv), [`tools/two_seeds.py`](tools/two_seeds.py).
 
+##### The shorter recipe, whole, from a third seed
+
+**With the pruner step cut from 77 or 84 minutes to 17, the whole recipe makes a player as good as before: 0.186 ± 0.014 Tetrises a race behind the record network in equal time, from seed 20261226.** That's 0.004 ± 0.012 from the mean of the two longer runs. It [had to be](PLAN.md#the-shorter-recipe-whole-from-a-third-seed-fixed-24-december-1306-utc-before-it-starts) within 0.10 of them and no more than 0.25 behind. It took 1.6 hours from random weights, on four cores, and nothing was touched.
+
+| Less the record network, unless said | Longer, 20261224 | Longer, 20261225 | **Shorter, 20261226** | Mean of the three |
+|---|---:|---:|---:|---:|
+| **Finished, its own search** | −0.174 ± 0.013 | −0.189 ± 0.014 | **−0.186 ± 0.014** | **−0.183 ± 0.011** |
+| Same network, Tetris-only 1's pruner and table | −0.144 ± 0.013 | −0.199 ± 0.014 | −0.162 ± 0.013 | −0.168 ± 0.011 |
+| Before its playouts, its own search | −0.214 ± 0.013 | −0.268 ± 0.013 | −0.251 ± 0.014 | |
+| Finished, less Tetris-only 1 | −0.075 ± 0.013 | −0.090 ± 0.013 | −0.087 ± 0.013 | −0.084 ± 0.011 |
+| What the playouts add | +0.040 ± 0.012 | +0.078 ± 0.013 | +0.065 ± 0.013 | +0.061 ± 0.007 |
+| Its own pruner and table less the borrowed ones | −0.030 ± 0.012 | +0.010 ± 0.013 | −0.024 ± 0.012 | −0.015 ± 0.007 |
+
+| Minutes on four cores † | Longer, 20261224 | Longer, 20261225 | Shorter, 20261226 |
+|---|---:|---:|---:|
+| Practise | 101 | 93 | 60 |
+| Its pruner and stopping table | 77 | 84 | **17** |
+| Play close calls out | 13 | 10 | 11 |
+| Learn from those, and set the price | 9 | 7 | 7 |
+| **All** | **200** | **194** | **96** |
+| Core-hours held / used | 13.3 / 10.1 | 10.0 / 7.9 | 6.4 / 5.9 |
+
+† The second run had three cores until its pruner was made.
+
+- **An hour of the saving is the recipe, the rest is the machine.** The pruner step is an hour shorter. Practising took 60 minutes, not 101, for the same work: the processor time fell from 6.6 to 4.0 core-hours. On the first run's machine this would take about 2.3 hours.
+- **Three seeds are within 0.016 of each other.** Networks differ more than that before their search: the same three are 0.054 apart without the playouts, and 0.055 with a borrowed search. So part of the agreement is chance.
+- **Making its own pruner costs a little, if anything:** 0.015 ± 0.007 over the three. The shorter step isn't the worst of them.
+- **The playouts help for the fifth network in five.**
+- **What it can't show:** a loss under about 0.05 from the shorter steps, because seeds differ by as much.
+- **Equal time:** its three players took 1.014 ± 0.012, 1.011 ± 0.010 and 0.987 ± 0.009 of the record network's time a move, at [these prices](results/tetris-full/short-recipe-prices.csv), set before any score was seen.
+- **Plain differences,** luck left in: −0.19 ± 0.04 against the record network, −0.07 ± 0.04 against Tetris-only 1. On blocks 16–31 it's −0.197 ± 0.019 with luck out.
+- **Other scores:** 24.20 Tetrises, 71.2% of 34. Tetris rate 76.0%, topped out 15.9%, NES score 74.7% of max.
+
+Its files: `models/playouts/simple-20261226.bin`, `simple-20261226-before.bin`, `models/pruner/simple-20261226-medium.net`, `models/adaptive/simple-20261226-three-ahead.txt`. [Every race with its luck](results/tetris-full/short-recipe.csv.gz), [the time of every part](results/tetris-full/short-recipe-cost.csv), [`tools/three_seeds.py`](tools/three_seeds.py).
+
 ##### The first seed in full
 
 
@@ -755,7 +790,7 @@ The finished player of seed 20261224 with different searches. 340 pieces, blocks
 | Tetris-only 1's stopping table | 24.23 | 71.3 | −0.001 ± 0.002 | −0.01 to +0.00 | +0.01 ± 0.01 | not shown to help |
 | **No pruner** | 24.14 | 71.0 | **−0.094 ± 0.013** | −0.12 to −0.07 | −0.09 ± 0.04 | fails |
 
-- **Two things made the fit quicker:** half the steps, 19,250, and four threads for one. It took 610 s for 3,000. That takes 40 minutes and 2.7 core-hours held off the recipe. [`tools/simple.sh`](tools/simple.sh) now does this. It hasn't yet been run whole from a new seed with it.
+- **Two things made the fit quicker:** half the steps, 19,250, and four threads for one. It took 610 s for 3,000. That takes 40 minutes and 2.7 core-hours held off the recipe. [`tools/simple.sh`](tools/simple.sh) now does this. It has since [been run whole from a new seed](#the-shorter-recipe-whole-from-a-third-seed).
 - **Without a pruner,** the network values every landing of every reply, 3,601 boards a move against 1,424. It can only afford to look further at 6.6 replies, not 10.7. Looking into one landing per reply was chosen over two on blocks 248–255 (+0.031 ± 0.027). Three wasn't tried.
 - **The stopping table hardly matters.** With the borrowed table, 88% of races ended with the same points and lines as with its own. Doubling the price of a look, which means much less searching, still left 62% the same on one block. So the table now comes from 5 minutes of records, not 20: +0.002 ± 0.003 against the full one, on blocks 288–295, 2,048 races a side. [Those races](results/tetris-full/quarter-records-races.csv.gz).
 - **So the first seed's 0.030 loss to a borrowed search wasn't its table.** More labels might win back some of it: 0.021 is within two errors of nothing.
@@ -961,6 +996,8 @@ Network: `models/playouts/rows92497-642556484-52800-playouts.bin`. [Every race w
 
 #### Without search
 
+**Doubling the training from 52,800 to 105,600 updates still helps every size it was tried on, and all 17 networks gain. It doesn't close the gaps between sizes.** The gain is 1.13 ± 0.59 Tetrises a race at 1,001 weights, 0.25 ± 0.06 at 4,245, 0.19 ± 0.07 at 13,601 and 0.24 ± 0.03 at 32,809. The 105,600 marks weren't raced with search, where the 32,809 gained only [0.06 ± 0.01](#where-rows-only-tops-out).
+
 Blocks 0–31, 8,192 races a network. ± is the spread between seeds; race luck is about 0.05 a network.
 
 | Weights | Filters / row / hidden | Updates | Seeds | Tetrises a race | Gain since the mark before | % of max | Tetris rate | Topped out | Weakest and strongest seed |
@@ -968,12 +1005,15 @@ Blocks 0–31, 8,192 races a network. ± is the spread between seeds; race luck 
 | 1,001 | 2 / 4 / 10 | 8,200 | 5 | 8.90 ± 0.92 | | 26.2% | 34.9% | 64.7% | 6.04, 11.42 |
 | | | 27,800 | 5 | 10.39 ± 2.18 | +1.50 ± 2.88 | 30.6% | 40.7% | 67.8% | 4.83, 15.39 |
 | | | 52,800 | 5 | 14.15 ± 0.80 | +3.76 ± 1.46 | 41.6% | 48.8% | 45.1% | 11.59, 15.67 |
+| | | 105,600 | 5 | 15.28 ± 0.60 | +1.13 ± 0.59 | 44.9% | 51.5% | 41.6% | 13.25, 16.83 |
 | 4,245 | 4 / 8 / 24 | 8,200 | 5 | 17.97 ± 0.51 | | 52.8% | 58.9% | 31.4% | 16.65, 19.60 |
 | | | 27,800 | 5 | 18.82 ± 0.49 | +0.85 ± 0.20 | 55.3% | 61.3% | 31.2% | 17.13, 19.93 |
 | | | 52,800 | 5 | 19.06 ± 0.43 | +0.24 ± 0.08 | 56.1% | 61.7% | 28.9% | 17.47, 19.98 |
+| | | 105,600 | 5 | 19.32 ± 0.40 | +0.25 ± 0.06 | 56.8% | 62.4% | 28.6% | 17.80, 20.19 |
 | 13,601 | 8 / 16 / 40 | 8,200 | 3 | 19.46 ± 0.78 | | 57.2% | 63.1% | 31.5% | 17.90, 20.33 |
 | | | 27,800 | 3 | 20.19 ± 0.55 | +0.73 ± 0.23 | 59.4% | 64.9% | 25.0% | 19.09, 20.83 |
 | | | 52,800 | 3 | 20.83 ± 0.18 | +0.64 ± 0.38 | 61.3% | 66.8% | 26.5% | 20.47, 21.03 |
+| | | 105,600 | 3 | 21.01 ± 0.10 | +0.19 ± 0.07 | 61.8% | 67.3% | 26.5% | 20.81, 21.13 |
 | 32,809 | 16 / 24 / 64 | 8,200 | 8 | 20.65 ± 0.07 | | 60.7% | 66.2% | 25.9% | 20.30, 20.90 |
 | | | 27,800 | 4 | 21.26 ± 0.10 | other seeds | 62.5% | 67.8% | 23.9% | 21.01, 21.49 |
 | | | 52,800 | 4 | 21.55 ± 0.08 | +0.30 ± 0.03 | 63.4% | 68.6% | 23.4% | 21.37, 21.77 |
@@ -983,16 +1023,16 @@ Blocks 0–31, 8,192 races a network. ± is the spread between seeds; race luck 
 | | | 27,800 | 3 | 21.77 ± 0.06 | +0.63 ± 0.05 | 64.0% | 69.3% | 24.0% | 21.69, 21.88 |
 | | | 52,800 | 3 | 21.94 ± 0.05 | +0.17 ± 0.02 | 64.5% | 69.8% | 24.4% | 21.90, 22.03 |
 
-- **At equal updates every step up in size helps, by less each time.** At 27,800: +1.4 from 4,245 to 13,601 weights, +1.1 to 32,809 and +0.5 to 92,497. At 52,800: +1.8, +0.7 and +0.4.
+- **At equal updates every step up in size helps, by less each time.** At 27,800: +1.4 from 4,245 to 13,601 weights, +1.1 to 32,809 and +0.5 to 92,497. At 52,800: +1.8, +0.7 and +0.4. At 105,600: +4.0 from 1,001 to 4,245, then +1.7 and +0.8; the 92,497 stopped at 52,800.
 - **For equal training time the largest is ahead by little, if at all.** An update costs [2.29 times](PLAN.md#what-size-should-rows-only-be-a-proposal-23-december-2235-utc-timing-only-nothing-trained-not-approved) one at 32,809 weights, so 27,800 cost about as much as 63,700 there. The 32,809 makes 21.55 at 52,800 and 21.70 at 79,200, against 21.77 here.
 - **All three 92,497-weight networks build their well at the right edge,** with 97% to 99% of their Tetrises there. The networks are [642556484](models/rows92497-642556484-27800-avg1000.bin), [1103189712](models/rows92497-1103189712-27800-avg1000.bin) and [3626284108](models/rows92497-3626284108-27800-avg1000.bin).
 - **Small networks depend far more on the seed.** From 32,809 weights up, seeds are within about 0.6 of each other. Below that they differ by 2 or more.
 - **1,001 weights is unsteady as well as weak.** From 8,200 to 27,800 updates, two seeds gained 9.1 and 7.6 Tetrises and the other three lost 1.3 to 5.1. A mean over seeds says little there. By 52,800 all five have gained, three of them by 4.9 to 6.8, and they are much closer together.
-- **No size has levelled off at 52,800 updates** by the rule fixed beforehand (a mean gain under 0.10 since 27,800). 92,497 weights is nearest, at +0.17 ± 0.02, then 4,245 at +0.24 ± 0.08. The 13,601 gain comes mostly from its slowest seed, +1.38 against +0.39 and +0.14. The three small sizes are being trained on to 105,600.
+- **No size has levelled off at 52,800 updates** by the rule fixed beforehand (a mean gain under 0.10 since 27,800). 92,497 weights is nearest, at +0.17 ± 0.02, then 4,245 at +0.24 ± 0.08. The 13,601 gain comes mostly from its slowest seed, +1.38 against +0.39 and +0.14. The three small sizes were then trained on to 105,600. The rule was about 27,800 to 52,800, so it isn't applied there. The 1,001 gain is mostly one seed, +3.40 against +0.26 to +1.16.
 - **Wells away from the edge are common at the smallest size.** At 8,200 updates only one seed of five at 1,001 weights kept its well at the right edge, and it was the strongest. By 27,800 two do, and one of the two strongest has its well in the fifth column. At 4,245 weights the weakest seed keeps its well in the seventh column at both marks. Steering mirrors a left well to the right, so it can't move one in the middle.
 - **The low seed at 13,601 weights has its well at the right edge,** so that isn't the reason there.
 - The 32,809 rows from 27,800 on are [Turbo7's four networks](#rows-only-at-full-length). They're still climbing at 105,600 updates, ever more slowly.
-- Each network with its well column at [8,200](results/recipe-size/8200.csv) and [27,800](results/recipe-size/27800.csv) updates, and every race at [8,200](results/recipe-size/8200-races.csv.gz) and [27,800](results/recipe-size/27800-races.csv.gz), for the new sizes. At 52,800: [networks](results/recipe-size/52800.csv), [races](results/recipe-size/52800-races.csv.gz).
+- Each network with its well column at [8,200](results/recipe-size/8200.csv) and [27,800](results/recipe-size/27800.csv) updates, and every race at [8,200](results/recipe-size/8200-races.csv.gz) and [27,800](results/recipe-size/27800-races.csv.gz), for the new sizes. At 52,800: [networks](results/recipe-size/52800.csv), [races](results/recipe-size/52800-races.csv.gz). At 105,600: [networks](results/recipe-size/105600.csv), [races](results/recipe-size/105600-races.csv.gz), and the files are `models/rows*-105600-avg1000.bin`.
 
 ### The finish: a running average beats it
 

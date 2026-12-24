@@ -18,3 +18,15 @@ new.93 8 1183 us 1722 networks
 record 8 1121 us 791 networks
 
 newX: the new pruner, X kept at price .0001 with a hole, .7018 at .0004 elsewhere. oldholes: today's pruner, .98 at .0001 and .8 at .0004. record: the 1,000-piece record player in the build that set it. today: the same settings, SWIFT=2.
+
+The old pruner at .8 on today's build (SWIFT=2), price by timing alone (24 December, 15:55-16:05 UTC), taken in turns with the other two
+new.92 8 1121 us 1633 networks
+price.00006 8 1263 us 1693 networks
+price.00008 8 1144 us 1546 networks
+price.0001 8 1051 us 1419 networks
+price.00012 8 990 us 1329 networks
+record 8 1128 us 791 networks
+Then, again in turns
+new.92 8 1120 us 1633 networks
+price.000085 8 1120 us 1506 networks
+record 8 1119 us 791 networks

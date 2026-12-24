@@ -3735,3 +3735,18 @@ Two ahead above -15.5 or lower takes over 1,000 µs, as it's then most boards. T
 - **Three ahead** is played only if one of the first three reaches 1.15, or if a replay of it turns out cheap.
 - **Times a move** are taken on one core with the rest idle, five blocks of 100,000 pieces, turn about, for all of them.
 - **Expected:** 1.2 to 1.5 times for the best, in 3 to 4 hours, so by about 18:15 UTC.
+
+## Do many networks together know what one doesn't? (fixed 24 December, before any combination was scored)
+
+By Turbo3, asked by the coordinator for a new way at the [0.31 Tetrises](RESULTS.md#twice-the-playout-labels-less-error-the-same-choices) a perfect chooser would add to the 340-piece record.
+
+**Which positions hold it has been answered:** [boards with holes, and close calls](RESULTS.md#where-the-rest-of-the-headroom-is). What stops it being taught is that [each playout label is mostly luck and says little about its neighbours](RESULTS.md#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it). More labels, weights, inputs, holes counted for more, and paying for the choice all failed.
+
+**The idea.** Labels without luck: what a weighted average of many networks' searches says. The record's largest step, [0.6 points of max](RESULTS.md#taught-by-the-two-5x-networks), came from such a teacher. Averages were last tried [with search](RESULTS.md#averaging-doesnt-help-with-search) on four copies of one family, all weaker than today's, with equal weights and scored by races. Nobody has asked the playouts how much a mixture knows.
+
+- **Step 1, minutes, no new play.** The 15,367 held-out positions already have the values of every network in [`yardstick`](results/playouts/yardstick.csv.gz), [`sees`](results/playouts/sees.csv.gz), [`more-labels`](results/playouts/more-labels.csv.gz) and [`self-play-kept`](results/playouts/self-play-kept-heldout.csv.gz), each searched two ahead. Fit weights so that the mixture's gaps between landings match the playouts' (ridge, its strength chosen inside the training part), on four fifths of the races, and score its choices on the last fifth, five times over. So no position is scored by weights that saw it.
+- **Mixtures:** the record and its twin averaged; all networks of the record's family (taught by playouts); all networks; and all, with their own weights on boards with two or more holes.
+- **Judged by** worth over the record network by the playouts, Tetrises a race, errors by race. The mixture of all networks decides, the others explain.
+- **0.08 or more and three errors clear:** a teacher worth having, and I propose teaching from it. A student keeps perhaps a third, 0.03. **Under 0.04:** the networks share the same blind spots, and this stops. **Between:** reported to the coordinator with an honest price.
+- **I expect** about 0.04. The networks mostly learned from the same kind of self-play.
+- **Weak point:** relatives of the player that played the positions out are flattered a little. [Playouts by an unrelated player](results/playouts/alike.csv.gz) exist for 2,000 of the positions and are the check if it passes.

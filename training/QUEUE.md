@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 24 Dec, 15:43. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 24 Dec, 15:57. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -15,10 +15,10 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | 318,862 network at 40% failed at equal time (6.0M v 9.4M Tetrises a life). One extra: both with heavier search at equal time | A slow average of the weights in the 40% recipe instead of the falling learning rate: a longer life, or 25% less training | ~16:30, then ~19:30 |
-| Turbo1 | **The deciding race at 1,000 pieces:** the record network with the new pruner and more search on boards with holes, 16,384 races on blocks 700–763. Done: the new pruner alone gains 0.097 ± 0.030 Tetrises in the same time | To be chosen when it finishes | about 16:10 on the 24th |
+| Turbo1 | The previous 1,000-piece record player given the new one's time, on the same pieces, to split the gain. Done: **new 1,000-piece record**, +0.319 ± 0.040 Tetrises luck out, 74.7% against 74.5%, at 1.8 times the old player's time today | To be proposed; perhaps playing hard choices out at 1,000 pieces | ~17:20 |
 | Turbo2 | New 340 record confirmed (+0.042 ± 0.007). Now teaching the record network for fast play, from its own positions with two-ahead search as the lesson; judged at equal time against the best player we have at each speed | Third pruner and the holes split at 0.04–0.2 ms, on whichever network wins | ~16:10 |
 | Turbo3 | **The strongest 340 player with time to think**, up to about 1 second a move: today's record player plays its hard choices out many times before choosing. An older version gained 0.23 ± 0.06 Tetrises a race. Raced once on blocks 896–897. Done: a mixture of all 63 networks knows only 0.022 ± 0.009 more than the record one | The race with time to think, perhaps shared with Turbo4 | tuned ~17:00, race after |
-| Turbo6 | **Playing to win:** is aiming to win worth more or less when both sides think longer? Matches at 0.3, 1 and 3.5 times today's time. Done: a few playouts during play are no better than more search (+0.1 ± 0.1 points of win share at equal time) | How much a perfect learner could gain when playing to win; stops if under a point | match ~16:05, learner ~18:00 |
+| Turbo6 | How much a perfect learner could gain when playing to win; stops if under a point. Done: aiming to win is worth more with more time, 51.2, 52.4 and 53.3% at 0.3, 1 and 3.2 times today's | A labels plan if it passes | ~18:00 |
 | Turbo4 | **What less training buys in endless play at 40%:** saved states of the long run at equal time a move. Done: the same for the simple recipe at 340 pieces, 0.55 Tetrises behind the record after 2.4 core-hours, 0.33 after 4.9, 0.18 after 9.6 ([RECIPE.md](RECIPE.md)) | One command from random weights to the 40% endless player; half of Turbo3's long race if it's needed | curve ~23:00 |
 | Turbo5 | Does more time still pay past 100 µs at 40%? Heavier searches against today's on the same new pieces, then the best on fresh ones. Done: **25 million passed**, 42.9M Tetrises a life (34.7 to 52.9M, estimated from replays) at 39.9% and 102 µs | This player on the public endless page, as a "Long games" switch, alongside | ~18:15 |
 | Turbo8 | **1,000 pieces: a network only for the long middle**, taught by self-play with the playout labels kept, playing while more than 340 pieces are left. Done: luck counted as push, all Andrew asked for (RESULTS.md, "Luck counted as push") | Races if playouts of the changed choices pass | ~18:15 |

@@ -1851,9 +1851,9 @@ With search at the record network's time a move, the three 92,497-weight network
 - **Expected:** a gain of 0.03 to 0.08, and 0.08 to 0.17 behind the record network.
 - **Done, 24 December, 10:14 UTC.** The step works, +0.065 ± 0.013. Size isn't shown to pay: +0.036 ± 0.014 over the finished 32,809, under the 0.05 asked for. Not shown to be our best from random weights: +0.017 ± 0.020. [Results](RECIPE.md#the-last-step-on-the-larger-network).
 
-## The simplest from-scratch recipe for 10,000 pieces (a proposal, 24 December, 10:17 UTC: nothing trained, not approved)
+## The simplest from-scratch recipe for 10,000 pieces (written 24 December, 10:17 UTC; approved by the coordinator the same minute, before any training)
 
-One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md#the-whole-command-from-a-new-seed) for about 10 core-hours. At 10,000 pieces the [record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), 692.5, is a 115,670-weight network grown over several stages with a dial. How near does a simple recipe get for about 12 core-hours? Requested by the coordinator. **It's settled only after Turbo12's races of the 340 recipe in longer games.**
+One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md#the-whole-command-from-a-new-seed) for about 10 core-hours. At 10,000 pieces the [record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces), 692.5, is a 115,670-weight network grown over several stages with a dial. How near does a simple recipe get for about 12 core-hours? Requested by the coordinator. B to E start together, after the small sizes. If Turbo12's races at 1,000 pieces say that dying isn't what fails, it goes back to the coordinator first. One seed can't separate parts that differ by less than seeds do: where two are close, the simpler is taken and that's said.
 
 **What's known**
 
@@ -1881,7 +1881,7 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 
 **Then the whole recipe once:** the chosen arm trained on to 105,600 updates, with its own pruner and table. That's about 10 core-hours for the player, within the 12. The playouts step is left out: at 340 pieces it gained 0.04 to 0.08, which is about 2 in proportion here. Raced on blocks 26–27, 512 races, against the regrown dial's stored ones. **A second seed** only if it makes at least 650 with luck out, about what the [first dial](RESULTS.md#the-dial-with-search-confirmed-at-10000-pieces) made.
 
-- **First, for no training:** the regrown dial with its price held at 60 all race, against its stored races. If that costs it under 5 Tetrises, a dial isn't buying much at this length.
+- **First, for no training:** the regrown dial with its price held at 60 all race, against its stored races. **Fixed 24 December, before any of its races:** blocks 26–27, 512 races, kept to 97%, everything else as the record player's, `LIFE_FIXED=60` in `src/dialvalue.h`. Luck out, paired, read once. **The dial isn't needed at this length** if the fixed price costs less than 3 Tetrises with two errors added, the lead a record needs. **It is** if it costs more than 3 with two errors taken off. Anything between is unsettled, and said so. Without `LIFE_FIXED` this build repeats two stored races exactly. This tests one price on a network trained with many, not a network trained with one.
 - **Expected:** A 590 to 630, B about 20 more, D 650 to 665, so 30 to 40 behind the record. Guesses.
 - **Limits:** one seed an arm, and seeds may differ by more than a part gains. Networks this size may simply die more.
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.

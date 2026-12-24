@@ -168,10 +168,24 @@ _Static_assert(CAP==100&&RESTART==2&&EXPECT&&THREADS==1&&!LASTI&&!LOOK&&!SPREAD&
 #else
 #define SPOT(b)
 #endif
+// LIFE=n takes n points off a game that ends with pieces left in its plan, from update LIFEFROM on: one fixed price on dying, with no
+// survival output and no dial. The same LIFE in race.c plays by it. The points a race reports leave it out.
+#ifndef LIFE
+#define LIFE 0
+#endif
+#ifndef LIFEFROM
+#define LIFEFROM 0
+#endif
+#if LIFE
+_Static_assert(EXPECT&&!LOOK&&!SPREAD&&!HARD&&!TEN&&!LASTI&&!LINESLEFT&&!ROLL,"LIFE needs EXPECT=1, without LOOK, SPREAD, HARD, TEN, LASTI, LINESLEFT or ROLL");
+static float deathCosts; // set each update by pool.c
+#else
+#define deathCosts 0
+#endif
 static float forecast(Board b,int n,float *survive){
  if(b.finished || !n){
   if(survive)*survive=!b.finished;
-  return 0;
+  return b.finished&&n?-deathCosts:0;
  }
 #if LASTI
  if(n==1)return lastWorth(&b,survive);
@@ -350,7 +364,7 @@ static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's targe
 #if HARD
   closeCalls+=gap<HARDGAP;
 #endif
-  float p=!a.finished,v=0;
+  float p=!a.finished,v=a.finished&&left?-deathCosts:0;
 #if LINESLEFT
   left=linesAfter(&b,&a);
 #endif

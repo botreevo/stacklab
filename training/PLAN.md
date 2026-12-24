@@ -4311,6 +4311,8 @@ Steps, on the 400,000 positions already there:
 - **Dropped:** the races without search, and the special pruning of dangerous boards. The saves at 11,700 and 23,400 are only raced if the gate leaves a question they'd answer.
 - **Expected:** 1 to 3 Tetrises, so it may well miss. The second 11,700 updates bought 3.6 ± 1.4, but that was without search too.
 
+**Fails, read once 24 December, 22:17 UTC: +1.0 ± 0.8 Tetrises for the mean of the three,** against 2 needed. By the rule the recipe is used up at 10,000 pieces, and no seed goes to reserved blocks ([results](RESULTS.md#46800-more-updates-for-the-10000-piece-dial-no-clear-gain-with-search)).
+
 ## Could the 40% player learn from its own play on dangerous boards? A ceiling first (fixed 24 December, 18:45 UTC, before any position that counts)
 
 By Turbo5, asked by the coordinator. At 340 pieces the record network gained from [playing close calls out and fitting to them](RESULTS.md#four-times-the-labels). For the [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) nobody has looked at how much there is to learn that way.

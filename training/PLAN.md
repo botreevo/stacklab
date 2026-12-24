@@ -3324,6 +3324,19 @@ Both on seed 51 with the two-ahead counts. Then seed 52 for the settings not bea
 - **"Up to 100 µs" goes by the one-core times** taken unpruned and fixed turn about, not by times with every core busy as I wrote at 12:00. Busy times for one setting have moved by 25 to 45% between runs on both our machines. Settled at 12:57, before any of those timings ran.
 - **Seeds 53 and 54 wait until the fix has passed on 51 and 52.** Then the best at up to 100 µs comes first, and the strongest after that.
 
+**Times, 13:25 UTC, before any life with the fix** ([every block](results/tetris-steady40-far-times.csv)). One core, the rest idle, unpruned and fixed turn about, 500,000 pieces each:
+
+| Setting | µs unpruned | µs pruned, with the fix | Times as fast |
+|---|---:|---:|---:|
+| `3@-14.6`, today's | 44.1 | 30.4 | 1.5 |
+| `3@-14.6+2x3@-12` | 57.5 | 34.3 | 1.7 |
+| `3@-14.6+2x3@-14` | 176.9 | 55.7 | 3.2 |
+| `3@-15+2x3@-14` | 210.8 | 56.4 | 3.7 |
+| `3@-16+2x3@-12*1.85` | 466.1 | 100.1 | 4.7 |
+| `3@-16+2x3@-14*1.85` | 531.0 | 109.6 | 4.8 |
+
+`3@-16+2x3@-12*1.85` took 100.06 µs, from 98.5 to 101.7 over the five blocks. By the letter that's over "up to 100 µs", and by less than can be measured. Its unpruned life is the longest of all, so it matters which side it counts on. I've put that to the coordinator before any of its lives with the fix are in.
+
 **The longer-trained network (fixed 24 December, 13:00 UTC, before I have played it):** Turbo14's `steady40-61-long`, 3869700486.4553766 points a life, made 13.0M (11.5–14.7M) at today's search on seeds 51 and 52. After seeds 53 and 54 on `steady40-54`, and before that network's strongest setting:
 
 - **Does it read risk alike?** The share of moves above log risk -10 in 2 million pieces (0.026 to 0.032% for `steady40-54`), and the share searched above the limit. If the share searched is off today's 3.7% by more than a tenth, its limits move by the same amount so that it matches.

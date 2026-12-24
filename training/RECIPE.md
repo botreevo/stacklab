@@ -18,9 +18,9 @@ It needs gcc, Python with NumPy and PyTorch, four cores and, to be this quick, A
 4. **Learn from those.** The network is fitted to how they turned out, through the search it will use.
 5. **Set how long to think.** The price of a look is set so that it values about 1,380 boards a move.
 
-**What it costs:** 1.6 hours on four cores and 6.4 core-hours held, in [a whole run from a new seed](#the-shorter-recipe-whole-from-a-third-seed) on the quickest machine we've had. On the slowest it would be about 2.3 hours and 9.3. **Stopping sooner costs little:** 0.55 Tetrises behind the record network for 2.4 core-hours, about 0.3 for 5, and 0.18 for 9.6. [The curve](#what-less-training-buys).
+**What it costs:** 1.6 hours on four cores and 6.4 core-hours held, in [a whole run from a new seed](#the-shorter-recipe-whole-from-a-third-seed) on a quicker machine than the first two runs had. On the first run's it would be about 2.3 hours and 9.3. **Stopping sooner costs little:** 0.55 Tetrises behind the record network for 2.4 core-hours, about 0.3 for 5, and 0.18 for 9.6. [The curve](#what-less-training-buys).
 
-**What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from two new seeds](#the-whole-command-from-a-new-seed). The second made 24.20, 0.19 ± 0.01 behind. The settings are in [`tools/simple.sh`](tools/simple.sh).
+**What you get:** about 24.2 Tetrises in 340 pieces, 71.2% of the 34 possible. The first seed's player is 0.17 ± 0.01 behind the [record network](RESULTS.md#a-second-record-in-tetrises) in equal time. It was [run whole from three new seeds](#the-whole-command-from-a-new-seed). The second and third each made 24.20, 0.19 ± 0.01 behind. The third used today's shorter pruner step. The settings are in [`tools/simple.sh`](tools/simple.sh).
 
 ## Part by part
 

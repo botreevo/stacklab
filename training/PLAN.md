@@ -3648,6 +3648,15 @@ The end is now counted out. Where does the searching player still give chance aw
 - **Limits:** it can't see moves that all three get wrong, so it's a floor for what's lost. Gains of single moves are added up, though a player that searches better at every move also plays on better.
 - **Size:** 40,000 games for 12 to 24 to come, 25,000 for 25 to 49 and 15,000 for 50 to 100, about 6,500 positions each. A board with a chance of c% is taken with a chance of c/10, at most 1. A dozen positions a stretch were run before this for the timing, and in two of the 36 a stronger search chose differently.
 - **Tool:** [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py). About 2 hours on four cores.
+- **Done, 18:00 UTC: the deeper search passes, just.** It would gain 5.4 ± 1.4% of all perfect tens, the wider one 3.4 ± 1.1%, and no stretch holds most of it. The ten largest moves hold 41% of the variance. [By stretch](results/tens/more-search.csv).
+
+### The whole-game test (fixed 24 December, 18:15 UTC, before any of its games)
+
+- **The player: a third piece ahead, on near ties only.** The deeper search takes 35 ms a move here. Nearly all its gain comes from moves where today's search sees next to no difference: looking further only at landings within 3% of the best keeps 5.4 ± 1.2 of the 5.4%, at about 3 ms a move more. The 3% was picked on the same positions, from ten widths, [so that figure flatters a little](results/tens/more-search-widths.csv).
+- **In full:** with 10 or more to come after the landing, the network's best 5 within 1.5 in the log of the chance are looked at one piece ahead, as now. Those within 3% of the best by that are looked at two pieces ahead (3 replies a step, within 1 in the log), and the best of them is played. From 9 to come it counts, as now. `DEEP=.03` in [`src/tenplay.c`](src/tenplay.c).
+- **Games:** the 100,000 deals from seed 42,000,000 on, which the counting player has already played (1.046%). None of the positions above come from them. Exact chances, paired by deal.
+- **It's better** if it gains more than three errors. Under 1.5 it isn't, and the search stays as it is. In between, both also count the 100,000 deals from 39,000,000 on, and it has to gain three errors on all 200,000. A gain of 5.4% would be 0.057 points, with an error of about 0.013. About 3 hours for each 100,000.
+- **If it's better,** the chance shown has to be fitted and tested again for it before the app shows a live % for this player.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 

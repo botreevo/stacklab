@@ -1,0 +1,9 @@
+stretch,player,games,positions,differ_percent,gain_percent_of_tens,se,gain_a_changed_move_percent,ten_largest_share_of_variance,seconds_a_move
+12 to 24,wider,40000,6164,2.32,0.304,0.147,1.71,0.634,0.0545
+12 to 24,deeper,40000,6164,3.45,1.05,0.161,2.92,0.404,0.0666
+25 to 49,wider,25000,6820,2.94,0.758,0.394,1.58,0.476,0.0349
+25 to 49,deeper,25000,6820,2.76,0.963,0.369,1.63,0.543,0.0405
+50 to 100,wider,15000,6592,2.95,2.38,1.06,2.18,0.462,0.0302
+50 to 100,deeper,15000,6592,4.35,3.42,1.32,2.19,0.452,0.0357
+all,wider,,,,3.44,1.1,,,
+all,deeper,,,,5.43,1.4,,,

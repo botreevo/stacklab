@@ -105,10 +105,12 @@ int main(int argc,char **argv){
   return 0;
  }
  if(!strcmp(argv[1],"look")){
-  Place p;int far=atoi(argv[3]);FILE *csv=fopen(argv[4],"w");assert(csv&&far>2);fputs("position,setting,band,landings,two1,two2,two3,far1,far2,far3,taken_two,taken_far,us_two,us_far\n",csv);
+  Place p;int far=atoi(argv[3]);double within=getenv("WITHIN")?atof(getenv("WITHIN")):INFINITY;FILE *csv=fopen(argv[4],"w");assert(csv&&far>2);fputs("position,setting,band,landings,two1,two2,two3,far1,far2,far3,taken_two,taken_far,us_two,us_far\n",csv);
   for(long i=0;fread(&p,sizeof p,1,stdin)==1;i++){turn(p.setting);Board b=boardOf(p.rows),c[3];double v[2][3]={{0}};struct timespec t[3];
    clock_gettime(CLOCK_MONOTONIC,t);int n=three(&b,p.piece,c),k[2]={0};for(int j=0;j<n;j++)v[0][j]=deepWorth(&b,c+j,2);
-   clock_gettime(CLOCK_MONOTONIC,t+1);for(int j=0;j<n;j++)v[1][j]=n>1?deepWorth(&b,c+j,far):v[0][j];clock_gettime(CLOCK_MONOTONIC,t+2);
+   clock_gettime(CLOCK_MONOTONIC,t+1);
+   int ask=0;for(int j=1;j<n;j++)if(v[0][j]>v[0][k[0]])k[0]=j;for(int j=0;j<n;j++)ask|=j!=k[0]&&v[0][k[0]]-v[0][j]<within; // WITHIN: a rival this many points behind, or no deeper look
+   for(int j=0;j<n;j++)v[1][j]=ask?deepWorth(&b,c+j,far):v[0][j];clock_gettime(CLOCK_MONOTONIC,t+2);
    for(int a=0;a<2;a++)for(int j=1;j<n;j++)if(v[a][j]>v[a][k[a]])k[a]=j;
    if(!n){memset(p.landing,0,sizeof p.landing);p.points=-1;p.value=0;}else{rowsOf(c+k[1],p.landing);p.points=c[k[1]].score;p.value=v[1][k[1]];}
    fprintf(csv,"%ld,%d,%d,%d",i,p.setting,p.left,n);for(int a=0;a<2;a++)for(int j=0;j<3;j++)fprintf(csv,",%.2f",v[a][j]);fprintf(csv,",%d,%d",k[0],k[1]);

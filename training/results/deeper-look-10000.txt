@@ -1,0 +1,19 @@
+race, 3 ahead: 400000 positions in 400 files, 2.62% changed; ten largest positions hold 43% of the variance
+gain in 10,000 moves, luck out: +5.18 +/- 0.45; with luck +5.94 +/- 1.18; time 1.39 ms for two ahead, 8.25 more for 3
+by what the board stands to lose: band 1: 0.5% of boards, +0.02 +/- 0.01, band 2: 97.6% of boards, +4.62 +/- 0.39, band 3: 1.8% of boards, +0.25 +/- 0.11, band 4: 0.1% of boards, +0.14 +/- 0.11, band 5: 0.0% of boards, +0.15 +/- 0.16, band 6: 0.0% of boards, +0.00 +/- 0.00
+gap under 10: asked 7% of moves; odd files +3.04 +/- 0.45, even +2.70 +/- 0.41
+gap under 20: asked 13% of moves; odd files +3.83 +/- 0.56, even +3.88 +/- 0.49
+gap under 40: asked 25% of moves; odd files +4.66 +/- 0.61, even +4.54 +/- 0.50
+gap under 80: asked 43% of moves; odd files +4.90 +/- 0.62, even +4.85 +/- 0.51
+gap under 160: asked 65% of moves; odd files +5.36 +/- 0.69, even +4.83 +/- 0.53
+gap under inf: asked 100% of moves; odd files +5.46 +/- 0.70, even +4.89 +/- 0.55
+
+danger, 3 ahead: 10000 positions in 40 files, 3.65% changed; ten largest positions hold 76% of the variance -- UNSETTLED
+gain in 10,000 moves, luck out: -188.42 +/- 193.11; with luck -207.01 +/- 636.50; time 1.81 ms for two ahead, 10.79 more for 3
+by what the board stands to lose: band 1: 0.7% of boards, +0.55 +/- 0.39, band 2: 31.5% of boards, +3.23 +/- 1.29, band 3: 24.4% of boards, +4.50 +/- 7.19, band 4: 13.4% of boards, -44.20 +/- 30.58, band 5: 12.0% of boards, +27.85 +/- 42.68, band 6: 11.9% of boards, -46.61 +/- 107.41, band 7: 6.1% of boards, -133.75 +/- 145.26
+gap under 10: asked 2% of moves; odd files +1.87 +/- 2.23, even +1.66 +/- 3.47
+gap under 20: asked 5% of moves; odd files +2.65 +/- 3.82, even -0.61 +/- 3.62
+gap under 40: asked 8% of moves; odd files +6.88 +/- 4.72, even +22.87 +/- 15.29
+gap under 80: asked 15% of moves; odd files -9.70 +/- 17.15, even +25.24 +/- 16.58
+gap under 160: asked 24% of moves; odd files -19.11 +/- 24.13, even +2.40 +/- 34.26
+gap under inf: asked 98% of moves; odd files -351.13 +/- 308.02, even -25.71 +/- 268.67

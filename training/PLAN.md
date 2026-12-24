@@ -4163,6 +4163,16 @@ More search, the search's own view and a longer-lived parent have each given not
 
 Tools: `look` and `play` in [`diallabels.c`](src/diallabels.c), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).
 
+**Three ahead passes, read once 24 December, 20:36 UTC: +5.18 ± 0.45 Tetrises a race on positions,** 400,000 of them; the ten largest now hold 43% of the variance, so it counts as settled ([results](RESULTS.md#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions)). By the rule the limit is 160 points: on odd files 80 keeps 89.7% of the gain, just short of 90. At 160 the even files give +4.83 ± 0.53. Four ahead, within 160, is running on the first 100,000 positions.
+
+### The race of the deeper look (proposed 24 December, 20:50 UTC, before any race with it but two to try the program)
+
+- **Player:** the record player, same network, pruner and share. When a rival among its three landings is less than 40 points behind two ahead, all such rivals are looked at three ahead, and the best is played. [`src/lookrace.c`](src/lookrace.c), Turbo3's, with `LOOK=0,1,0,0 MARGIN=40 TOP=3 DEEP=.97`. Without `LOOK` it replays a race of the record player move for move.
+- **Why 40 and not the rule's 160:** it asks on 25% of moves in place of 65% and keeps most of the gain: +4.54 ± 0.50 on even files. Chosen after seeing the table, but every limit from 20 up gave 3.8 or more on both halves.
+- **Races:** 1,024 of 10,000 pieces, blocks 600-603, against the record player's stored ones, luck out. Expected error 0.8. Time a move is measured beside the record player, on quiet cores. A first try took about 1.5 times as long.
+- **It passes with at least +2 Tetrises and more than 2.5 errors,** the larger of by race and by part. Then a version at the record's time a move is planned, paid for by keeping fewer replies elsewhere, and that one is the candidate for a new record.
+- **Expected:** +3 to +5. Races give less if the player errs in ways the judge, the same network, can't see.
+
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)
 
 [The second 11,700 updates bought 3.6 ± 1.4 Tetrises](#what-did-the-record-dials-second-leg-of-training-buy-fixed-24-december-1730-utc-before-its-races-approved-by-the-coordinator) without search, so the dial isn't trained out. This is one leg of 46,800 more, from the record network, three times all it has had.

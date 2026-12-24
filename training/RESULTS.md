@@ -3764,6 +3764,28 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 
 [Every race](results/playouts/races-playrace.csv.gz) · played by [`playrace.sh`](tools/playrace.sh), read by [`playrace.py`](tools/playrace.py)
 
+### A deeper look at close calls, at 10,000 pieces: 5 Tetrises a race on positions
+
+**Looking three pieces ahead in place of two at the record player's own three landings would make 5.2 ± 0.5 more Tetrises over 10,000 pieces, against 691 now. Asking only when a rival is within 40 points, 25% of moves, keeps about 4.6 of it.** These are estimates from positions, not races. [Four times the time spread over every move](PLAN.md#does-the-10000-piece-record-still-gain-from-more-time-fixed-24-december-1251-utc-before-any-of-its-races) had given 1.4 ± 1.2 in races.
+
+400,000 positions of the record player's ordinary play, at a 10,000-piece race's prices. The deeper look changes 2.6% of choices. Each changed one was played on from both landings by the record player: 24 times, 30 pieces, the same pieces for both, luck out, the last board worth what the dial says.
+
+| A rival within | Moves asked | Gain, odd files | Gain, even files |
+|---:|---:|---:|---:|
+| 10 points | 7% | +3.0 ± 0.5 | +2.7 ± 0.4 |
+| 20 | 13% | +3.8 ± 0.6 | +3.9 ± 0.5 |
+| **40** | **25%** | **+4.7 ± 0.6** | **+4.5 ± 0.5** |
+| 80 | 43% | +4.9 ± 0.6 | +4.9 ± 0.5 |
+| 160 | 65% | +5.4 ± 0.7 | +4.8 ± 0.5 |
+| any | 100% | +5.5 ± 0.7 | +4.9 ± 0.6 |
+
+- **It's in ordinary moves, not in rescues:** 4.6 ± 0.4 of it is on the 98% of boards that stand to lose under 0.8 of a Tetris. Riskier boards add 0.5 ± 0.2.
+- **On boards made dangerous on purpose it says nothing:** 10,000 of them, ten of which hold 76% of the variance, −188 ± 193 per 10,000 moves.
+- **The first half was unsettled,** with ten positions holding 63% of the variance. So the positions were doubled, and changed choices on the riskiest 2% of boards got 240 more playouts each, before the gain was read. The ten largest now hold 43%.
+- **Limits:** the judge is the same network and values the last board, so mistakes it shares with the player are missed, and deaths beyond 30 pieces count only as its forecast. Gains are of one change at a time, added up.
+
+[As printed](results/deeper-look-10000.txt), [every changed choice](results/deeper-look-10000.csv.gz), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).
+
 ### A 340-piece player with time to think: a look four ahead does nearly all of it
 
 **On close calls, looking four pieces ahead and then playing the landings out 128 times would make 0.203 ± 0.022 more Tetrises a race than today's record player. The [rule](PLAN.md#the-strongest-340-piece-player-with-time-to-think-fixed-24-december-before-any-of-its-positions-was-played) asked for 0.23, so there was no race. The look alone, with no playouts, gives 0.183 ± 0.021 of it,** for something like a twentieth of a second a move. These are estimates from positions, not races.

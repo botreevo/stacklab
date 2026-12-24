@@ -865,7 +865,7 @@ Asked by the coordinator. The app needs step 1's player, and step 2's at every s
 
 **Time,** on four cores: about 30 minutes for the rounding, then once step 2 is finished about 1 hour to build and test the copying, 2 hours for eight copies, 4 to 6 for four runs of 20,000 updates and 1 for the test. So 8 to 10 hours, and the updates are the least sure part, since these sizes haven't been timed in step 2's trainer.
 
-## A player's level on the weakened player (fixed 24 December, 00:05 UTC, before any level was worked out)
+## A player's level on the weakened player (fixed 24 December, 00:01 UTC, before any level was worked out)
 
 Step 3 of [point 11](#what-counts-decided-by-andrew-23-december-sydney). Turbo12's [tool and test on a stand-in](#a-players-level-and-the-forecast-from-it-steps-3-and-4-of-the-live-forecast-tools-built-23-december-waiting-for-step-2) are the starting point; here they get the real player: [Turbo13's](#a-player-weakened-by-dropping-units-fixed-23-december-2250-utc-after-a-first-look-and-before-any-curve-was-read), step 1's network with a share from 0 to .6 of its row and column features dropped afresh for each piece.
 

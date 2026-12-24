@@ -3561,11 +3561,18 @@ The start, the recipe and the number of times each position is seen are the reco
 | **Difference** | **−14.7 ± 4.9** | | **−0.007 ± 0.006** | |
 
 - **The error fell about as expected,** to 699 where the curve said 695.
-- **The choices didn't follow.** Doublings before this one added 0.014 ± 0.004 each. The error counts every landing's gap, and most of those don't decide anything.
+- **The choices didn't follow.** Doublings before this one added 0.014 ± 0.004 each. The error is in the gaps between a position's landings, after the search, so it isn't something they all share. But it counts every gap, and most of those don't decide anything.
 - **The errors are for the positions only.** Two fits each say little about the spread between fits, and −0.007 isn't clear of zero.
 - **I wouldn't double again** for this network and recipe. The new half took two machines about two and a half hours, and the next would take twice that.
 
-[Every held-out landing, with all five networks' values](results/playouts/more-labels.csv.gz) · [everything printed](results/playouts/more-labels.txt) · networks [`-twice-1`](models/playouts/tetris-only-1-leaffit-then-playouts-twice-1.bin), [`-twice-2`](models/playouts/tetris-only-1-leaffit-then-playouts-twice-2.bin) · made by [`more_labels.sh`](tools/more_labels.sh), read by [`learnable.py`](tools/learnable.py)
+**What's left: a perfect chooser would make 0.306 ± 0.043 Tetrises a race more than the record network, and twice the labels take none of it** (−0.003 ± 0.006). Of that, 0.11 ± 0.015 is measured, by choosing on half the playouts and scoring on the other half. The rest is a model's allowance for their noise. Two limits:
+
+- **Only the landings that were played out count,** at most four a position.
+- **They're valued by playouts of 10 pieces,** with the network's value for what follows.
+
+So the choices could still be better, but more labels aren't the way there. [Teaching the choice itself](#teaching-the-choice-not-the-gap-no-better) did worse, more weights and other readings of the board added nothing, and [one changed cell](#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it) leaves about a third of what's missing. The coordinator closed label teaching for this network at 340 pieces on 24 December.
+
+[Every held-out landing, with all five networks' values](results/playouts/more-labels.csv.gz) · everything printed, [over the start](results/playouts/more-labels.txt) and [over the record network](results/playouts/more-labels-over-record.txt) · networks [`-twice-1`](models/playouts/tetris-only-1-leaffit-then-playouts-twice-1.bin), [`-twice-2`](models/playouts/tetris-only-1-leaffit-then-playouts-twice-2.bin) · made by [`more_labels.sh`](tools/more_labels.sh), read by [`learnable.py`](tools/learnable.py)
 
 ### Other ways of reading the board learn no more from the playouts
 

@@ -1018,6 +1018,13 @@ How often the goal is made, untrained to trained (first network), then the diffe
 - **What may explain it, untested:** a third of the earlier form's updates are at full strength, and the correction has none. I left them out as a saving. They may be what helps the weaker settings, for instance by keeping the shared layers from drifting towards the weak ones. It isn't how far the network moved: 3.5 and 3.6 (root of the summed squares of the changes) for the earlier form and the retry at weight 52.
 - **What stands:** two files. Today's network at full strength, and the earlier form for the rest, with its full-strength updates kept, so 4.7 hours and not 3.7.
 
+**The real run** (Andrew's yes, 24 December: train first, then predict once with the result). Started 04:45 UTC: `src/strengths.c` as in the two trials of the earlier form, highest rate .0001, 48,000 updates, a third at weight 0, seed 20261229. Snapshots at 480, 2,400, 9,600 and 24,000 updates.
+
+**How it's judged, fixed at 04:50 UTC before any game with it.** Against the untrained mix: today's network with the same early copy.
+- **At the same handicap:** the 12 comparisons below, 2,000 new deals each, seeds 6,100,000 on. The trained network is better if the mean of the 12 is above zero by more than two standard errors, worse if below by as much, and otherwise the untrained mix stays, being simpler.
+- **Full strength:** 16,000 games going for 5, seeds 6,200,000 on. If a loss of a point is ruled out and there's no clear loss, one network covers everything. If not, today's network is used at weight 0.
+- **The predictor gets the better one.** The two short trials play the same deals, to show whether the long run added anything. The snapshots are looked at only to explain the result, and none of them can be picked.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.

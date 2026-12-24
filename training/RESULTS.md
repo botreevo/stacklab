@@ -6924,7 +6924,17 @@ The record player makes 24.40 ± 0.01 Tetrises a race there, luck out, 75.2% of 
 - **Playouts while playing** gain nothing at 8 to 32 a landing.
 - **Holes were the best trigger tried.** Close calls, where the two best landings are within 3 points, are the worst: more search changes a quarter of them and gains nothing, since either landing is as good.
 - **The offline gain held up only partly.** 0.045 ± 0.010 before paying and about 0.04 after was the best of many settings, and the race gave 0.024.
-- **The lasting fix is a pruner that knows these boards.** Another session has retrained it, at the same cost.
+- **A pruner that knows these boards was the lasting fix we hoped for.** Another session retrained it, at the same cost. Its races are below.
+
+**The retrained pruner leads by 0.025 ± 0.010 Tetrises a race, 2.5 standard errors. The mark fixed beforehand was three, so today's pruner stays.** [`tetris-only-1-by-losses-1`](models/pruner/tetris-only-1-by-losses-1-medium.net), keeping 71.7%, took the record player's place for the same 12,288 races:
+
+| Player | Tetrises, luck out | Plain | Tetris rate | Most NES points | Topped out |
+|---|---:|---:|---:|---:|---:|
+| Record | 24.402 ± 0.009 | 24.39 | 76.5% | 75.2% | 17.5% |
+| Retrained pruner | 24.427 ± 0.009 | 24.45 | 76.6% | 75.3% | 18.3% |
+
+- **It takes the same time:** 1,684 µs a move for both on the same recorded boards, looking at 0.2% more boards.
+- **Playouts said +0.035 ± 0.006,** and the race agrees within its error. So it's probably a little better, by about a tenth of a percent. No reserved block was asked for.
 
 **Limits:** one network. The playouts end with that network's own value after 30 pieces, so they can't see what it misjudges for longer than that. Blocks 300–347 now count as looked at.
 

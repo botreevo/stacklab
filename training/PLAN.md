@@ -1730,6 +1730,23 @@ Networks keep about a sixth of what playouts know, whatever their size, inputs o
 - **Cost:** about 10 core-minutes.
 - **Done, 24 December, 05:24 UTC: neither passes, so no plan from this.** A: error left −25 ± 26, worth +0.035 ± 0.030. B: −42 ± 22 and +0.136 ± 0.027 ([results](RESULTS.md#do-bigger-networks-from-self-play-hold-more-of-what-playouts-know-not-shown-at-the-records-size)).
 
+### Does self-play that searches improve today's record? (fixed 24 December, 05:29 UTC, before any training but timing)
+
+[Labels can't reach enough boards](RESULTS.md#is-the-rest-learnable-its-real-whoever-plays-on-but-one-cell-changes-it), and self-play can. Self-play that chooses its moves by search, and learns from searched targets, has beaten plain self-play twice, by [0.086 ± 0.018](RESULTS.md#self-play-that-learns-the-searching-players-values) and [0.059 ± 0.019](RESULTS.md#a-searching-finish-for-the-record-network). Requested by the coordinator.
+
+- **Not tried before.** The second time it began at taught seed 1 and ended level with Tetris-only 1, +0.023 ± 0.023. Nothing has gone on in self-play, of either kind, from a network taught by its search and by playouts.
+- **Reason to doubt it.** Self-play seems to stop at about Tetris-only 1's level: [36,920 more plain updates](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength) gave that network 0.012 ± 0.015. The record is about 0.09 above it, from labels that self-play doesn't know of, so self-play may undo them. That's what the checks are for.
+- **Start:** the best player's network, `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`. It never had a training state, so [`tools/startfrom.py`](tools/startfrom.py) makes one: 200 updates at no rate fill the optimiser and put the boards in mid-race, and leave the network exactly as it was.
+- **Searching:** two runs, deals 701 and 702, 12,000 updates at .00003, a third of the usual finishing rate. `-DLOOK=3 -DLOOKPLAY=1 -DLOOKMASS=.9f` as before, with the record's pruner. **Control:** two of plain self-play, the same deals, updates and rate. All for Tetrises only. [`tools/after.sh`](tools/after.sh)
+- **Judged:** the average over the last 3,000 updates, against the record on its stored races, blocks 0–15, 4,096 races each, with the record's search. Luck out, taught seed 1 as judge; plain, topping out and NES score beside it. Prices are set on block 60 so that each kind makes the record's network evaluations a move, within 1%, before any score. [`tools/netrace.sh`](tools/netrace.sh)
+- **Pass, to ask for reserved blocks:** the two searching networks lead the record by at least 0.05 on average and by three standard errors, with both ahead. The one to confirm would be deal 701, named now.
+- **Also read:** searching less control, which says whether search is what helped, and control less record, which says whether plain self-play undoes the teaching.
+- **Checks** at 3,000 and 6,000 updates: the searching runs' 1,000-update averages against the record at its price, blocks 16–23, 2,048 races each. They stop at 3,000 if their mean is behind by more than two standard errors, and at 6,000 if it's behind at all. The controls go on to the end either way. Nothing else is chosen by the checks, and the pass is judged on other blocks.
+- **Shown beside the checks, deciding nothing:** [error left on the held-out positions](RESULTS.md#do-bigger-networks-from-self-play-hold-more-of-what-playouts-know-not-shown-at-the-records-size). The record leaves 715 and Tetris-only 1 943, so it shows early if the teaching is being lost.
+- **Weak points:** one rate, one starting network, two deals. A searching update takes 2.6 times as long as a plain one, so the control has less computing.
+- **Expected:** searching +0.01 over the record, plain −0.03. A pass is unlikely, about one in ten.
+- **Cost:** about 5.5 core-hours of training and 3 of races, done about 08:15 UTC.
+
 ## Strength against size, with one simple recipe (fixed 23 December, 13:49 UTC, before any of these runs)
 
 How strong is a network of each size, when all are trained from random weights by the same [simple recipe](RECIPE.md#the-starting-scale-and-the-staggered-clocks-the-rule-written-before-the-runs), and what does that give up against the best known network of each size? This bears on [strength for each number of parameters](#goal-the-best-strength-for-each-number-of-parameters) and on how far one recipe goes. Requested by the coordinator.

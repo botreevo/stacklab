@@ -2909,9 +2909,9 @@ This looks only 10 pieces ahead, then trusts the network's own risk, corrected b
 - **Why it's negative:** the player's choice is nearly always right, so a noisy second opinion mostly overrules good moves. Of 2,687 rivals, 1,116 are worse by three errors and 5 better.
 - **It rises with more playouts, but not towards 1.5.** The estimate takes the noise out by fitting how rivals' true savings are spread. On made-up rivals with a true G of 0.47 to 1.21 it read 0.41 to 1.05, and with none at all 0.12 and 0.29. So it would have seen 1.5 times, a G of 0.41, and it leans high near none.
 - **The noise can't rule 1.5 out by itself.** The best rival scored on the same playouts that chose it gives 3.8 times, which flatters.
-- **One clear mistake turned up**, on a board at log risk -11.5: both rivals beat the player's choice in all eight batches, the better one saving about two thirds of its chance of dying. That one move is nearly all of the gain that careful choosing finds.
+- **One clear mistake turned up**, on a board at log risk -11.5: both rivals beat the player's choice in all eight batches, the better one saving about two thirds of its chance of dying. That one move is the whole gain when only switches at least four errors clear are made.
 - **Few moves carry it:** the ten largest hold 48% of the variance.
-- **The sampling adds up:** added up over the way to one death, the risk of the moves drawn is 54.8 by playouts and 52.1 by the forecast.
+- **The sampling looks sound:** a death has about 55 of these dangerous moves on the way to it by the playouts, and 52 by the network's forecast.
 
 From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every batch of playouts](results/endless-danger-plays.csv.gz), [the careful choosing and the estimate](results/endless-danger-spread.txt), by [`dangerroom.py`](tools/dangerroom.py) and [`dangerspread.py`](tools/dangerspread.py). [Plan](PLAN.md#could-the-40-player-learn-from-its-own-play-on-dangerous-boards-a-ceiling-first-fixed-24-december-1845-utc-before-any-position-that-counts).
 

@@ -2495,3 +2495,29 @@ Boards with two or more holes were 8.8% of the held-out positions and held [42 �
 
 - **The trigger** is two or more holes, one or more, or every board, and the setting is one of the first seven. Race A takes the pair with the most gain a race on all positions after paying: the price elsewhere is raised until total time equals the record player's, and what that loses is counted. Race B takes the pair with the most gain at up to three times the time.
 - **Then step 3 as fixed,** on blocks 0–15, except that every-board pruning at .00028 is the other session's to race, not mine. Those blocks have never been played with a trigger.
+
+## A pruner that knows boards with holes (fixed 24 December, 05:00 UTC, before any training)
+
+By Turbo9, for goal 1. [Turbo2 found](#more-thinking-on-boards-with-holes-fixed-24-december-0318-utc-before-any-positions-playouts) that at 340 pieces the record player's pruner throws away good replies on boards with two or more covered holes: keeping 95% of its odds there gains 0.039 ± 0.011 Tetrises a race. Can the pruner itself be better there, at the same shape and cost?
+
+**First looked at,** on 380,000 boards as the pruner's training meets them, labelled by the record player:
+
+| Covered holes | Share of boards | Replies kept at 80% | Best reply lost | Value lost, points a reply |
+|---|---:|---:|---:|---:|
+| None | 37% | 1.59 | 1.7% | 0.9 |
+| One | 17% | 1.67 | 4.7% | 5.1 |
+| Two or more | 45% | 2.11 | 8.4% | 17.7 |
+
+- **So holes aren't rare in its training.** Under a tenth of the positions raced have two or more, but search looks at many bad landings. It is just much worse there. More of such boards may therefore help little, and my guess is that this fails.
+- **For nothing,** keeping 68% on boards with fewer than two holes and 86% on the others has the same number of replies in all. It loses 29% less on boards with holes and about twice as much on the rest.
+
+**Training** ([`src/prunetrain.c`](src/prunetrain.c), the recipe of `tools/pruner.py` in C): all start from today's pruner and take the same steps on the same new boards, about 5 million labelled by the record player.
+- **Control:** boards as they come. This is only longer training.
+- **Holes:** 80% of each batch has two or more.
+- **Losses:** boards as they come, but a piece counts more the more value the pruner is losing on it now.
+- Two seeds each.
+
+**Judged offline** on new boards, at the share that keeps as many replies in all as today's at 80%, one share for every board. **It passes if** on boards with two or more holes the value lost falls by at least a third against today's, on both seeds, and on the others it doesn't rise by more than 0.3 points a reply. A third would be about what the split above gives, but without its cost, and roughly 0.015 Tetrises a race if gain goes with value lost.
+
+**Then on Turbo2's positions with playouts,** if they allow it: the player's choices with the new pruner against today's at equal evaluations. How many are held back and the mark there are fixed before I read any of them. If both pass, Turbo2 races it.
+

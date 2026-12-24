@@ -2546,7 +2546,7 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
-## Teaching the win player its own search's opinion (fixed 24 December, 18:00 UTC, before any label)
+## Teaching the win player its own search's opinion (fixed 24 December, 17:51 UTC, before any label)
 
 A perfect learner of what the search says one piece further gains [3.0 ± 0.3 points](RESULTS.md#what-the-win-player-could-learn-from-its-own-search-3-points-at-most). How much of that can the correction hold, at its present size and speed? Requested by the coordinator. Turbo6.
 
@@ -2562,7 +2562,7 @@ A perfect learner of what the search says one piece further gains [3.0 ± 0.3 po
 
 ## Can the win player learn its own search's opinion? First, how much there is (fixed 24 December, 11:09 UTC, before any of its deals)
 
-**Done:** [3.0 ± 0.3 points](RESULTS.md#what-the-win-player-could-learn-from-its-own-search-3-points-at-most), over the 1 point asked, so [labels are next](#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1800-utc-before-any-label).
+**Done:** [3.0 ± 0.3 points](RESULTS.md#what-the-win-player-could-learn-from-its-own-search-3-points-at-most), over the 1 point asked, so [labels are next](#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1751-utc-before-any-label).
 
 More search is worth [about 2 points of win share](RESULTS.md#a-few-playouts-during-play-at-the-closest-calls-no-better-than-more-search) to the player that aims to win, against a rival whose time stays the same. Part of that might be taught to its correction: at the boards where the search stops, what a look further says the chance to win is. No playouts, so no noise in the labels. Requested by the coordinator. Turbo6.
 

@@ -2762,7 +2762,7 @@ It's 3.5 ± 1.3 ahead of itself at 80% and 2.5 ± 1.0 ahead of the larger dial a
 - **Time, on a quiet core just now:** the candidate takes 1.02 ms a move. The confirmed player took 1.00 ms with the program that confirmed it and takes 0.65 now. So the candidate is a better player for the time the record used to take. It isn't an equal-time win.
 - **At equal time, second question:** the candidate's network at 80%, 0.65 ms, on the same races. It's called better at equal time only if it leads the confirmed player by more than two standard errors with luck out.
 
-## How much of the new 10,000-piece record is the network? (fixed 24 December, 09:16 UTC, before any race)
+## How much of the new 10,000-piece record is the network? (fixed 24 December, 09:13 UTC, before any race)
 
 The [record](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) changed two things at once, the network and the share of replies kept. Asked by the coordinator, to use the cores until Turbo9's pruner for the regrown dial is ready.
 

@@ -2095,6 +2095,27 @@ All with search (best 3, one ahead, above log risk -10), 95% intervals. [Data](r
 - **Three of its four starts counted,** by a wider rule fixed beforehand: columns 1 and 10 together have at least half of the Tetrises. Seed 61 had 95% in column 10. At the end column 10 has 87% and column 9 has 11%.
 - The same start is going on to 50,000 updates, to see if 6.2M repeats.
 
+#### One stage from random weights at a 65% Tetris rate: it doesn't get there
+
+**The recipe that beats the dials at 40% can't hold a 65% Tetris rate without search, from either of two starts.** Neither player got good enough for its price on dying to matter: the price fell to its floor, a life worth 10 Tetrises, and stayed there. Both were stopped by rules fixed beforehand, before any race.
+
+The aim was a better 10,000-piece player. 65% without search is where the [larger dial for high rates](results/dial/larger-high-plan.md) plays such a race; with search that dial makes 69.6%. All rates below are without search.
+
+| | Updates | Tetris rate | Deaths per 100,000 pieces | A life worth |
+|---|---:|---:|---:|---:|
+| Seed 71 | 20,000 | 62.3% | 15 | 10 |
+| Seed 74 | 12,500 | 64.0% | 14 | 10 |
+| Larger dial, [rate table](results/dial/rate-table-larger-high-1.csv) | 42,900 in all | 68.8% | 9 | 14 |
+| The same | | 64.8% | 0.6 (3 deaths) | 290 |
+
+- **Rates and deaths** are over the last 2,000 updates for the two new players, about a million pieces each, and 500,000 pieces a row for the dial.
+- **More time at the full learning rate wasn't helping.** Seed 71 stayed between 61 and 63% for its last 5,500 updates, and seed 74 between 63.6 and 64.7% from 7,000 on.
+- **The falling learning rate wouldn't have closed the gap.** Neither run reached that phase. It added about 1 to 1.5 points to the larger dial of seed 2 ([log](results/dial/log-larger-high-dial-2-stage1.csv)). That would have brought seed 74 to about 65%, still dying many times as often as the dial does there.
+- **Why isn't known.** The recipe looks 100 pieces ahead and the dial 333, and the dial grew from a player that already made 40% Tetrises safely. Neither difference was tested alone.
+- **The starts:** 71 was the lowest of four that counted. 74 was picked after seeing all four and after 71 failed, as the likeliest to get there, so its failure says more than a win would have.
+
+Logs: [71](results/one-stage-65/log-71.csv), [74](results/one-stage-65/log-74.csv). Settings and rules in [PLAN.md](PLAN.md).
+
 #### More search for the 115,670-weight dial
 
 **Searching more boards, not more landings on each, makes about twice the Tetrises a life at a 40% Tetris rate, for 42% more time a move.** Keep the usual best 3, one piece ahead, and lower the log risk it starts at from -10 to -13.6. At equal time that does at least as well as best 6 above -13, the setting that was in the lead. Replay estimates, both dial seeds, replay seed 47, 95% intervals.

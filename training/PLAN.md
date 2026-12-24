@@ -1740,7 +1740,7 @@ The [one-stage recipe](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tet
 - **Stops:** still on the floor and under 60%.
 - **Anything else:** it trains on to 20,000 and must hold by then, or it stops.
 
-**It doesn't hold, so it stops (01:17 UTC, 24 December).** The player never got good enough to reach 65%. The price sat on its floor of 10 from 3,500 updates to the end, so it never had anything to hold ([log](results/one-stage-65-log-71.csv)). Rates without search:
+**It doesn't hold, so it stops (01:17 UTC, 24 December).** The player never got good enough to reach 65%. The price sat on its floor of 10 from 3,500 updates to the end, so it never had anything to hold ([log](results/one-stage-65/log-71.csv)). Rates without search:
 
 | Updates | Clean play, last 2,000 updates | Price |
 |---:|---:|---:|
@@ -1753,6 +1753,8 @@ From 14,500 updates on it stayed between 61 and 63%. The larger dial makes 68.8%
 
 - **Same settings and the same looks, but stricter:** at 12,500 updates it stops if the price is still on its floor, whatever the rate. Otherwise it needs to be within 1 point of 65%, there or at 20,000.
 - **If it stops, this is closed.** If it holds, the first read and what follows are as below.
+
+**Seed 74 stops too, so this is closed (01:43 UTC, 24 December).** It averaged 64.0% without search over the last 2,000 of its 12,500 updates, flat since about 7,000, with the price on its floor all along ([results](RESULTS.md#one-stage-from-random-weights-at-a-65-tetris-rate-it-doesnt-get-there)). Nothing below was run.
 
 **First read at 42,900 updates, without search:** 10,000-piece races, block 0, all 256, the price of a life following the pieces left by its own rate table, against the finished larger dial on the same pieces, luck out by high dial 1. **It goes on if it isn't behind by more than 2 standard errors.** Topping out is reported beside it.
 

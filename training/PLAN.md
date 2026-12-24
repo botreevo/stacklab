@@ -951,6 +951,11 @@ Reason 1 was my first guess. The output layer's weights for goal 5 shrank by onl
 
 Its goal of 5 is made in 59.9% against 52.3% of games at weight 24, and 8.9% against 5.4% at 52. So the usual rate was hiding a gain. This was looked at after seeing that weight 52 had lost nothing, on the same deals, with one training seed and one goal. The test fixed below needs new deals and a second seed. **A real run should start at .0001.**
 
+**The confirmation, fixed at 02:26 UTC before any of its games** ([`tools/strengths_confirm.py`](tools/strengths_confirm.py)). The test described below, on the low-rate network and a second one from seed 20261230, 450 updates at .0001.
+- **Settings:** weights 32, 40, 64 and 100, the trained settings nearest to about 4, 3, 2 and 1 Tetrises. Goals 1, 3 and 5. Deals 5,500,000 on, 2,000 for every comparison, the untrained network with its weight raised to the same share.
+- **Better** if the mean of the 12 differences in how often the goal is made is above zero by more than two standard errors for each of the two networks. If only one is, it isn't confirmed.
+- **The top:** weight 0, goal 5, deals 5,600,000 on, 16,000 games for each, enough for a standard error near a quarter of a point. It holds if a loss of a point is ruled out: the difference less two standard errors is above -1. It's a loss if the difference is below zero by more than two.
+
 **The handicap has to be a share, not a weight.** Spread: the root mean square difference between a board's landings, in log odds, over one fixed set of 2,000 boards from both strong and weak play. Share = weight x the opinion's spread / (that + the network's own spread), measured for each setting and each network. [Turbo9's mix](RESULTS.md#a-learned-opinion) is already set by share.
 
 **"Plays better at the same handicap" means:** at the same share, the trained network makes its goal more often than the untrained one.

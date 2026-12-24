@@ -22,12 +22,12 @@ def hidden(w,b,n): # the last hidden layer, 64 numbers a board
     a=seen[p];r=act(a.reshape(len(b),18,160)@rk+rb).reshape(len(b),432);c=act(np.einsum('nyjk,ykm->njm',a,lk,optimize=True)+lb).reshape(len(b),160)
     t=13*np.log(1+n)/np.log(341);clock=np.stack([np.exp(-(j-t)**2/2) for j in range(14)]+[n/340],1).astype(np.float32)
     h=act(np.concatenate([r,c,clock],1)@d1+b1);return act(h@d2+b2)+h,ok.ravel(),ob
-BOARDS=[]
+BOARDS=[];GAMES=[] # of each board load kept: its rows, its game
 def load(weights,prefix):
     w=read(weights);D,H,G=[],[],[]
     for f in sorted(glob.glob(prefix+'-*.csv'),key=lambda f:int(f.split('-')[-1][:-4])):
         d=np.fromfile(f[:-4]+'.claims','f4').reshape(-1,3).astype(float);b=np.fromfile(f[:-4]+'.boards','u2').reshape(-1,20);assert len(d)==len(b)
-        k=(d[:,0]%1==0)&(d[:,0]>=3);four=np.array([bin(i).count("1") for i in range(1024)]);k&=(four[b].sum(1)+4*d[:,0]>40)|(d[:,0]>8);d,b=d[k],b[k];h=[]
+        k=(d[:,0]%1==0)&(d[:,0]>=3);four=np.array([bin(i).count("1") for i in range(1024)]);k&=(four[b].sum(1)+4*d[:,0]>40)|(d[:,0]>8);GAMES.append(np.cumsum(d[:,0]>=96)[k]+(len(G)<<20));d,b=d[k],b[k];h=[]
         for i in range(0,len(d),20000):
             x,ok,ob=hidden(w,b[i:i+20000],d[i:i+20000,0]);z=np.exp(np.clip(x@ok+ob[0],-8,10)-10);same=abs(z/d[i:i+20000,1]-1).max()<2e-3;assert same or os.environ.get('RENET');d[i:i+20000,1]=z;h.append(x.astype(np.float32))
         D.append(d);BOARDS.append(b);H.append(np.concatenate(h));G.append(np.full(len(d),len(G)))
@@ -96,6 +96,6 @@ if __name__=='__main__':
         J=json.load(open(out));import csv;o=csv.writer(open(sys.argv[5],'w'),lineterminator='\n');o.writerow('fit pieces_from pieces_to shown_from shown_to boards network_percent shown_percent happens_percent happens_over_shown se'.split())
         for name in ('curve','head'):
             p=says(d,H,np.array(sum(J[name if name=='curve' else 'head_curve'],[]))) if name=='curve' else np.minimum(1,says(d,H,np.array(sum(J['head_curve'],[])+J['head']))*np.exp(J['base']));print(name,'better than the network by %.1f'%gain(d,p));e=d.copy();e[:,1:]/=12.25
-            for lo,hi,a,b,c,q,s,h,r,z in T.table(e,p/12.25):
+            for lo,hi,a,b,c,q,s,h,r,z in T.table(e,p/12.25,np.concatenate(GAMES)):
                 o.writerow([name,lo,hi,a,min(b,1),c]+['%.4g'%(100*v) for v in (q,s,h)]+['%.3f'%r,'%.3f'%z])
                 if b-a>8 or abs(r-1)>3*z:print(lo,hi,a,b,c,'network %.3f shows %.3f happens %.3f'%(100*q,100*s,100*h),'%.3f +- %.3f'%(r,z),'<-- off' if abs(r-1)>3*z else '')

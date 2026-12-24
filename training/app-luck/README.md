@@ -116,43 +116,35 @@ Between levels the power is on a straight line. Past 10 each level multiplies it
 
 ### Showing the chance to a player
 
-`chance({ board, left, tetrises })` is the number to show, 0 to 1: how often a strong player who searches goes on to a perfect ten from here, at luck 0, with the last three pieces dealt by the game's own ending. That player is this network's predecessor with 1.5 ms of search a move and the last Tetris solved, and makes about 0.91% of its games.
+`chance({ board, left, tetrises })` is the number to show, 0 to 1: how often our best player goes on to a perfect ten from here, at luck 0, with the last three pieces dealt by the game's own ending. That player is this network with 1.5 ms of search a move, and it counts out the last nine pieces as `rate` does. It makes a perfect ten in 1.05% of its games.
 
 **Pass the confirmed board:** after the last piece placed, with the next one still to come. Don't add the piece in play, even though the player sees it, and don't place it for them. Don't deal by this number, and don't compare landings by it: `rate` below is for that.
 
-With one Tetris to make and 8 pieces or fewer to come it's exact, and with 9 or 10 it's the network's own, which was taught those. With more than 20 to come it's one look at the network, 0.02 ms. From 20 it's the average over the seven next pieces of the network's chance after the best landing, typically 10 ms on one server core. With 9 to come it can be up to 300, where it counts out boards after the next piece. Both are then put right by a curve fitted on 200,000 games. Tested on 100,000 others, every length of game still alive, lost causes included:
+- **9 pieces to come or fewer:** counted exactly, if that takes 20,000 boards or fewer. That's 98% of the boards with a chance at 7 to come, 91% at 8 and 79% at 9. The others mostly have four Tetrises to make or need more boards. With one Tetris to make and 9 or 10 to come it's the network's own chance, which was taught those.
+- **10 to 20, and what couldn't be counted:** the average over the seven next pieces of the network's chance after the best landing, put right by a curve.
+- **More than 20:** one look at the network, 0.02 ms, put right by a curve.
+
+The curves were fitted on 100,000 games. Tested once on 100,000 others, every length of game still alive, lost causes included:
 
 | Pieces to come | `chance` shows | It happens | Happens / shown |
 |---:|---:|---:|---:|
-| 86 to 100 | 0.897% | 0.912% | 1.02 ± 0.01 |
-| 66 to 85 | 0.911% | 0.927% | 1.02 ± 0.01 |
-| 46 to 65 | 1.14% | 1.16% | 1.02 ± 0.01 |
-| 31 to 45 | 1.60% | 1.63% | 1.02 ± 0.01 |
-| 21 to 30 | 2.09% | 2.13% | 1.02 ± 0.01 |
-| 17 to 20 | 2.45% | 2.52% | 1.03 ± 0.02 |
-| 12 to 16 | 2.70% | 2.77% | 1.03 ± 0.02 |
-| 9 to 11 | 2.90% | 2.96% | 1.02 ± 0.02 |
-| 7 and 8 | 2.96% | 2.94% | 0.99 ± 0.03 |
-| 5 and 6 | 2.66% | 2.60% | 0.98 ± 0.04 |
+| 86 to 100 | 1.05% | 1.04% | 0.997 ± 0.009 |
+| 66 to 85 | 1.07% | 1.06% | 0.995 ± 0.009 |
+| 46 to 65 | 1.34% | 1.33% | 0.993 ± 0.008 |
+| 31 to 45 | 1.88% | 1.86% | 0.988 ± 0.008 |
+| 21 to 30 | 2.45% | 2.43% | 0.993 ± 0.007 |
+| 17 to 20 | 2.91% | 2.88% | 0.989 ± 0.008 |
+| 12 to 16 | 3.18% | 3.15% | 0.991 ± 0.006 |
+| 9 to 11 | 3.64% | 3.58% | 0.984 ± 0.005 |
+| 7 to 8 | 5.26% | 5.26% | 1.001 ± 0.001 |
+| 3 to 6 | | | exact |
 
-Every range agrees within twice its error, as the plan asked. Of 49 finer bands by size of chance, 4 are off by more than three errors, where it allowed 1 in 20 ([more than 20 to come](../results/tens/chance-searched-bands.csv), [20 and fewer](../results/tens/chance-searched-near.csv)). The one that matters: with 46 to 65 to come, chances of 1 to 3% are shown 3% too low.
+Every range is right to within 2%. Of 51 finer bands by size of chance, 2 are off by more than three errors, where the plan allowed 1 in 20: with 66 to 85 to come, chances near 0.07% are really 0.04%, and with 12 to 16, chances near 0.6% are really 0.5%. [More than 20 to come](../results/tens/chance-counting-bands.csv), [20 and fewer](../results/tens/chance-counting-near.csv). The errors go by game, as a game's boards share one outcome.
 
-Those games were by the network before this one. On 100,000 more by the one shipped here it fits as well: every range within twice its error, 0.898% shown at the start and 0.906 ± 0.010% happened ([more than 20 to come](../results/tens/chance-searched-new-bands.csv), [20 and fewer](../results/tens/chance-searched-new-near.csv)).
-
-**Those are averages. A single board is further off.** On 24 boards in each row, all with a real chance, played on 1,000 times each by that same player. 1.2 means a fifth too high or too low:
-
-| Pieces to come | Typically off by | Worst tenth |
-|---:|---:|---:|
-| 17 to 20 | 1.10 | 1.2 |
-| 12 to 16 | 1.15 | 1.3 |
-| 9 to 11 | 1.17 | 1.5 |
-| 7 and 8 | 1.33 | 2.4 |
-| 5 and 6 | 1.24 | 2.5 |
-
-About 1.09 of each is the noise of 1,000 games. [Table](../results/tens/chance-searched-boards.csv).
+**Those are averages. A single board that isn't counted is further off,** by about 1.1 to 1.2 times typically and 1.2 to 1.5 for the worst tenth. That was measured on 72 boards with 9 to 20 to come [for the player before this one](../results/tens/chance-searched-boards.csv), and not again.
 
 - **At luck above 0 the real chance is higher**, and a weaker player's is lower.
-- **The last eight are the weakest,** with two or three Tetrises to make. `look` can count those exactly, but for perfect play, which does better than this player: it gives about 15% more there.
+- **`{ rough: true }` beside board, left and tetrises answers at once,** without counting, for while the count is running.
 
 How: [`tools/tensearched.py`](../tools/tensearched.py), on games from [`tools/tensearched.sh`](../tools/tensearched.sh). Single boards by [`src/tensingle.c`](../src/tensingle.c).
 
@@ -160,24 +152,35 @@ How: [`tools/tensearched.py`](../tools/tensearched.py), on games from [`tools/te
 
 `rate({ board, left, tetrises }, piece)` gives every place the piece can go with the chance it leaves, best first, and `exact`. What a landing keeps is its chance over the first one's. One that isn't in the list has lost the ten.
 
-- **`exact: true`: everything was counted.** Warn by any cutoff. That's nearly every position with 7 pieces left or fewer, the one in play included (62 of 63), 2 in 3 with 8 left, and 1 in 6 with 9.
+- **`exact: true`: everything was counted.** Warn by any cutoff. In positions with a real chance that's all of them with 8 pieces left or fewer, the one in play included, 19 in 20 with 9, and about half with 10. With 11 or more it never is.
 - **`exact: false`, 13 pieces left or more: a cutoff of 0.75 is good.**
 - **`exact: false`, 12 left or fewer: use 0.6 or stay quiet.**
 
-Checked on 171 fresh positions from play with a real chance, after the method and the cutoffs were chosen on 241 others. The truth is a full count with 7 to come, and 1,000 games played on from each landing above that:
+The cutoffs were checked on 171 fresh positions from play with a real chance, after the method and the cutoffs were chosen on 241 others. The truth is a full count with 7 to come, and 1,000 games played on from each landing above that:
 
 | To come after the landing | Positions | Best landing flagged at 0.75 | at 0.6 | Landings worth 0.9 or more flagged at 0.75 |
 |---:|---:|---:|---:|---:|
-| 7 | 47 | 1 | 1 | 1 of 51 |
-| 8 | 20 | 0 | 0 | 1 of 21 |
 | 9 | 23 | 2 | 1 | 4 of 31 |
 | 10 | 18 | 0 | 0 | 2 of 21 |
 | 11 | 19 | 1 | 1 | 5 of 27 |
 | 12 to 19 | 44 | 0 | 0 | 6 of 63 |
 
-The one at 7 to come wasn't counted out within the limit. Of 795 landings worth less than half of the best, 3 went without a warning at 0.75. [Table](../results/tens/late-flags.csv), [the first positions](../results/tens/late-flags-first.csv). By [`src/tenflags.c`](../src/tenflags.c), which picks positions, and [`tools/tenflags.js`](../tools/tenflags.js).
+About half the positions in the first row are now counted instead. Of 795 landings worth less than half of the best, 3 went without a warning at 0.75, before more was counted. [Table](../results/tens/late-flags.csv), [the first positions](../results/tens/late-flags-first.csv). By [`src/tenflags.c`](../src/tenflags.c), which picks positions, and [`tools/tenflags.js`](../tools/tenflags.js).
 
-**Time:** 0.1 to 0.3 seconds a position on one server core, 0.9 at worst, so do it in a worker. `limit`, 20,000 boards unless given, is how much may be counted: 50,000 counts out 9 in 10 positions with 8 left, in 0.8 seconds at worst.
+**How long the count takes.** Milliseconds in Chromium on a cloud machine, 60 positions a row, at full speed and slowed 4 and 6 times to stand in for phones. No real phone was tried. "Left" includes the piece in play. Each cell is the typical time, then the longest.
+
+| `rate` with | Counted | Full speed | 4 times slower | 6 times slower |
+|---|---:|---:|---:|---:|
+| 8 left | 60 of 60 | 7, 55 | 38, 242 | 51, 353 |
+| 9 left | 56 of 60 | 51, 310 | 269, 1,705 | 358, 2,296 |
+| 10 left, counted | 27 of 60 | 248, 960 | 1,481, 5,610 | 2,108, 7,413 |
+| 10 left, limit hit | 33 of 60 | 532, 818 | 2,735, 4,263 | 3,921, 6,201 |
+| 11 left | none | 102, 258 | 460, 1,174 | 675, 1,647 |
+| 12 left | none | 136, 337 | 658, 1,428 | 927, 1,938 |
+
+`chance` has all seven pieces to try, so with 9 left it typically takes 140 at full speed, 738 slowed 4 times and 1,067 slowed 6 times, at worst 598, 2,962 and 4,029. With 8 left it's 24, 117 and 173. From 10 left it doesn't count and takes 7 to 45.
+
+**When the count hits its limit,** nothing breaks: that one move is played or judged as it was before counting. `rate` gives averages for all landings, with `exact: false`. `best` takes the network's choice, `chance` the fitted number. The next move tries to count again, with one piece fewer. A limit that's hit costs the full time and gains nothing, so on a slow phone pass a smaller one with 10 left. There `limit` 5,000 took about 0.4 times as long when it was hit, but counted only 8 of the 60. With 0, `rate` doesn't count positions with two or three Tetrises to make, and took about 0.2 times as long. What a smaller limit costs in perfect tens isn't measured. `{ rough: true }` makes `chance` answer at once. Run all of this in a worker, off the page's own thread.
 
 ## The examples
 

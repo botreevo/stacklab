@@ -6,6 +6,7 @@
    diallabels choose MODEL < POSITIONS > FILE     the same positions, with the landing MODEL's search takes
    diallabels value MODEL [all] < PAIRS > CSV     PAIRS is pasted A and B from `choose`: what each one's landing is worth DEEP (5) pieces ahead
                                                   by MODEL, where they differ. With all, for A alone: the best of the search's three as well
+   diallabels look MODEL DEPTH VALUES.csv < POSITIONS > FILE   the best of the search's three by a look DEPTH pieces ahead, and both looks' values
    diallabels relabel MODEL < BOARDS > FILE       the same boards, labelled LABEL pieces behind
    diallabels play MODEL ROUNDS LENGTH SEED < PAIRS > CSV  second less first in Tetrises, played out: see playOn
    KIND  race     prices of a 10,000-piece race, any number of pieces left as likely, boards of ordinary searched play
@@ -101,6 +102,18 @@ int main(int argc,char **argv){
  if(!strcmp(argv[1],"relabel")){
   Taught o;while(fread(&o,sizeof o,1,stdin)==1){turn(o.setting);Board b=boardOf(o.rows);Pair far=behindBoard(&b,deep);o.label[0]=far.points;o.label[1]=log(far.risk);assert(fwrite(&o,sizeof o,1,stdout)==1);}
   return 0;
+ }
+ if(!strcmp(argv[1],"look")){
+  Place p;int far=atoi(argv[3]);FILE *csv=fopen(argv[4],"w");assert(csv&&far>2);fputs("position,setting,band,landings,two1,two2,two3,far1,far2,far3,taken_two,taken_far,us_two,us_far\n",csv);
+  for(long i=0;fread(&p,sizeof p,1,stdin)==1;i++){turn(p.setting);Board b=boardOf(p.rows),c[3];double v[2][3]={{0}};struct timespec t[3];
+   clock_gettime(CLOCK_MONOTONIC,t);int n=three(&b,p.piece,c),k[2]={0};for(int j=0;j<n;j++)v[0][j]=deepWorth(&b,c+j,2);
+   clock_gettime(CLOCK_MONOTONIC,t+1);for(int j=0;j<n;j++)v[1][j]=n>1?deepWorth(&b,c+j,far):v[0][j];clock_gettime(CLOCK_MONOTONIC,t+2);
+   for(int a=0;a<2;a++)for(int j=1;j<n;j++)if(v[a][j]>v[a][k[a]])k[a]=j;
+   if(!n){memset(p.landing,0,sizeof p.landing);p.points=-1;p.value=0;}else{rowsOf(c+k[1],p.landing);p.points=c[k[1]].score;p.value=v[1][k[1]];}
+   fprintf(csv,"%ld,%d,%d,%d",i,p.setting,p.left,n);for(int a=0;a<2;a++)for(int j=0;j<3;j++)fprintf(csv,",%.2f",v[a][j]);fprintf(csv,",%d,%d",k[0],k[1]);
+   for(int a=0;a<2;a++)fprintf(csv,",%.0f",1e6*(t[a+1].tv_sec-t[a].tv_sec)+1e-3*(t[a+1].tv_nsec-t[a].tv_nsec));fputs("\n",csv);
+   assert(fwrite(&p,sizeof p,1,stdout)==1);}
+  assert(!fclose(csv));return 0;
  }
  if(!strcmp(argv[1],"value")){
   Place p[2];int all=argc>3;long i=0;puts(all?"position,left,setting,worth,best":"position,left,setting,first,second");

@@ -91,7 +91,13 @@ static int bankStreams;
 #ifndef DIAL_TURN // pieces a training game spends at one setting, on average, unless it dies first
 #define DIAL_TURN 300
 #endif
-static Pieces dialLuck;static int dialDraw(void){return 2+(int)(uniform(&dialLuck)*DIAL);}
+static Pieces dialLuck;
+// Every setting alike, except that a share raceShare of the draws takes setting 2+i with chance raceOdds[i] (selfprice.c, RACE_DRAW).
+static double raceShare,raceOdds[DIAL];
+static int dialDraw(void){
+ if(raceShare&&uniform(&dialLuck)<raceShare){double u=uniform(&dialLuck);for(int i=0;i<DIAL;i++)if((u-=raceOdds[i])<0)return 2+i;}
+ return 2+(int)(uniform(&dialLuck)*DIAL);
+}
 #if CLOCKED
 // A third of the ordinary streams carry a clock. It runs from CLOCKED down to 1 and starts again on the same board, which
 // a race's end never empties. After a death it goes on with another stream's board.

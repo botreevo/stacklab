@@ -4177,6 +4177,20 @@ Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/morega
 - **It passes with at least +2 Tetrises and more than 2.5 errors,** the larger of by race and by part. Then it and a version at the record's own time a move both go to fresh reserved blocks. The settings of that second one are chosen from positions meanwhile, not from these races.
 - **Expected:** +3 to +5. Races give less if the player errs in ways the judge, the same network, can't see.
 
+### The deeper look at the record's own time (fixed 24 December, 20:58 UTC, before any forecast or playout for it)
+
+The look costs about as much again as the whole search. Two savings pay for it, both in [`src/lookrace.c`](src/lookrace.c):
+
+- **Search only what is close.** Landings more than `FIRST` points behind the best by the network alone aren't searched, and a landing with no rival left is played at once. With `FIRST` out of reach it plays the same race move for move.
+- **Keep fewer replies:** a share of .97, .9, .8 or .7, two and three ahead.
+
+Steps, on the 400,000 positions already there:
+
+1. **Forecast** for every setting on odd files ([`tools/closeonly.py`](tools/closeonly.py)): what three ahead at .97 says of its choices against the record player's. No playouts. It leans towards .97, which is its own judge.
+2. **Time** of the best ones, in races on block 62, in turns with the record player. Only those within 3% of its time stay in.
+3. **Playouts,** as for the look itself, on odd files for the three best forecasts that are in time. The best by playouts is taken.
+4. **Its gain is read on even files alone,** luck out, with the check of the ten largest moves. At +2 Tetrises or more and over two errors it's a candidate for reserved blocks. Below that it isn't raced.
+
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)
 
 [The second 11,700 updates bought 3.6 ± 1.4 Tetrises](#what-did-the-record-dials-second-leg-of-training-buy-fixed-24-december-1730-utc-before-its-races-approved-by-the-coordinator) without search, so the dial isn't trained out. This is one leg of 46,800 more, from the record network, three times all it has had.

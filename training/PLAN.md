@@ -2750,6 +2750,8 @@ Which way of dealing helps or hurts most at the same measured push, in the 130-l
 
 A second fault turned up first: in the `SWIFT=2` build a padded network's forecasts were up to 3 Tetrises out, because the 16-bit sums clipped where a network has no column weights. It's repaired in `small.h`, and is .014 out at most now. No result used it: the padded games so far were in the `SWIFT=1` build, and today's network forecasts and plays the same before and after.
 
+**The ceiling is done:** [2.90 ± 0.25 points](RESULTS.md#what-the-win-player-could-learn-from-its-own-search-3-points-at-most), between the two marks. Step 2 is paused, as playing to win now comes second.
+
 **Then the perfect learner's ceiling again,** on the repaired player. The same 480 deals, arms and rule [as before](RESULTS.md#what-the-win-player-could-learn-from-its-own-search-3-points-at-most), after 30 pieces. **3 points or more reopens teaching the win player, under 1.5 closes it,** and between them the coordinator decides.
 
 **How to train any new correction:** on the chance of winning against the spread of the rival's final counts, not on one set goal a game as now. A set goal gives nothing for a near miss, and players trained on it [miss by more](RESULTS.md#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win).

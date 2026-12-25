@@ -7,7 +7,7 @@
 #       UNDER=purse:FILE, S the budget: the same push for every hunt by the trained dealer (src/pursenet.h)
 #       UNDER=budget:PACE:FILE, S the budget: the same push for every hunt (src/pushbudget.h; FILE by its full path from tools/budgetdeal.c)
 # DUMPS=1: every deal's seven chances, WORK/NAME_FIRST.deals7 (DUMP in src/pushten.c). KEEPS=1: WORK/NAME_FIRST.keep, to train a dealer on
-# EVERY=1: every deal's mean square of x but the third from last, WORK/NAME_FIRST.deals
+# EVERY=1: every deal's mean square of x but the third from last, WORK/NAME_FIRST.deals. The csv ends with the best odds any one piece had in a deal before it
 #   SLIP=.02 for all of LIST: a weaker player in the hunt, who takes any landing at all on that share of moves
 # Makes WORK/NAME_FIRST.csv and, for app and best, WORK/NAME_FIRST.deals: each deal's mean square of x
 set -e; mkdir -p $1; export W=$(cd $1 && pwd); L=$(realpath $2); cd "$(dirname "$0")/.."; . tools/recordplayer.env; export NES=$PWD/app/nes-value.weights TEN_TABLE=$W/table8.bin TENMODEL=$PWD/models/hundred/ten-ending-2.bin

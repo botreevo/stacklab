@@ -40,6 +40,11 @@ What the parallel training sessions are working towards, and the rules that keep
     - **B. The most from the same push.** A level still means a push of 0.0425 times |L|, averaged as defined, the same in every mode and never tuned to a rate. What's open is how to spread it between the pieces and over the game. The aim is to help as much as possible above 0 and hurt as much as possible below, in hunts and in points games.
     - **B's rules.** Compare ways of dealing at equal *measured* push, on the same draws, with the same player, never told its luck. Repeat the ones that count with a weaker player; that checks the dealing and says nothing about people (point 14). Report the luck dealt (1 in N) beside the push, and where in the game the push falls. Say if anything would be too slow for a phone. Whether push may be averaged over many turns or must be the same every turn isn't decided, so give the best rule of each kind.
     - **B's first candidate, from the coordinator, worked out on paper and not tested:** odds in proportion to 1 + K q, with q the chance of a ten after that piece's best landing if later deals are fair, and one K for the whole hunt. If the cost were the expected log-likelihood ratio summed over a hunt, this would be exactly the best rule for a fixed player, later pushes allowed for, and it needs no floor. A small K gives the chance itself and a large K its logarithm at strength 1. The real cost is the mean square of the xs per deal counted, which charges more for a few big pushes, so it's a candidate and not the answer. For points the same argument gives odds in proportion to E[exp(K x result)].
+    - **From scratch, for both (Andrew, the same day):** "As always, learning to train those things effectively from scratch is also an important auxiliary goal." So each target also gets a simple recipe from random weights: the perfect-ten player, and any network a better way of dealing needs. Give its training cost and its gap to the best known, as at 340 pieces.
+19. **C. A shared reading of the board (Andrew's idea, 25 December Sydney):** "I also think that a shared board representation across models is an idea that I'm guessing hasn't been tried. So that all of our different strongest models could share a layer, so train a good layer which provides the features that are important for pursuing different kinds of goals, and then we train an extra layer or two on top of that for each particular purpose."
+    - **What comes closest so far.** It hasn't been tried as such. Small parts trained on top of a finished network work for playing to win. For restarts, a simple sum over the last layer gave no easy gain at 7 to 9. One network of the usual size for all ten goals couldn't make ten and do the other goals well too. Two networks made of the same everything but the output lost their points output within 300 updates in one try, and worked well in another (points and the risk of dying). The 340 record network plays the 130-line and endless games as it is, but dies far sooner than an endless one.
+    - **The question:** can one shared first part, frozen, with a small layer or two for each goal, match today's separate networks at equal time a move? Goals: perfect tens, 340 and 10,000 pieces, survival, and the worths used for luck.
+    - **Report** the strength lost or gained for each goal, the size of all of them together against the separate networks, and whether a new goal is learned faster on top of it than from random weights.
 
 ## Goals
 
@@ -2045,7 +2050,7 @@ On seed 642556484 a price of 30 led the plan of 500 by [11.7 ± 2.9](RECIPE.md#w
 - **Raced** as F, G and H were: blocks 24–25, 512 races, once, the same pruner and table, boards a move within 2% of B's on 16 races of block 60.
 - **K is replaced (05:43 UTC, before any of it was trained).** Turbo10's [two seeds of a plan of 1,000](RECIPE.md#practising-at-1000-pieces) start their races well, 14 and 15 deaths a million in the first 300 pieces, and saw empty boards again in practice. So the collapse may be this seed's bad luck, and a new run could miss it by chance. Two cheaper tests instead:
   - **The cause:** H's own state at 52,800 updates goes on to 57,600 twice, once as it was and once with `EMPTY=8`. Then 8,192 races of 340 pieces each, without search, where H topped out within 200 pieces in 8.4% and B in 2.0%. Missing starts were the trouble if the run with `EMPTY` is at 5.2% or less and at least 3 points under the one without. If the two are within 1 point, they weren't. Otherwise only part.
-  - **Longer plans: not raced, as these sessions are being wound down (06:33 UTC). The plan is kept in case it's wanted.** Turbo10's two finished networks, each with its own pruner and table, in 10,000-piece races on blocks 24–25, 512 each, once. Against the two finished 340 recipes raced there already, 609.5 and 595.9, which had the same steps. The plan of 500 gained 21.2 on 340, so a plan of 1,000 is worth more seeds only if its mean gain is at least 35 and more than two errors, spread between seeds. Prices as Turbo12's, the same boards a move as the finished recipes, within 2%.
+  - **Longer plans: not raced, as these sessions are being wound down (06:33 UTC). The plan is kept in case it's wanted.** At a price of .00025 they evaluate 1,115 and 1,107 boards a move on 16 races of block 60, so about .00034 should give the 979 that match the record player's time; to be checked first. Turbo10's two finished networks, each with its own pruner and table, in 10,000-piece races on blocks 24–25, 512 each, once. Against the two finished 340 recipes raced there already, 609.5 and 595.9, which had the same steps. The plan of 500 gained 21.2 on 340, so a plan of 1,000 is worth more seeds only if its mean gain is at least 35 and more than two errors, spread between seeds. Prices as Turbo12's, the same boards a move as the finished recipes, within 2%.
 - **J is promising** if it beats B by at least 14 and more than two errors. As it's one seed, that earns it a test on new seeds, not a place in the recipe. Otherwise it's dropped.
 - **Known already:** sending every top-out back to empty (`RESTART=1`) [cost 0.21 ± 0.11 points of max](RECIPE.md#removals-one-at-a-time) in 340-piece races without search, on two seeds at 8,200 updates. If J earns new seeds, all of them is worth trying beside one in eight, as it needs no share to choose.
 - **Expected:** `EMPTY` mends H's starts, and Turbo10's networks gain less than 35. J is level with B, whose starts are already fine. Guesses.
@@ -2698,6 +2703,20 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Even match:** the favour to the rival at which aiming to win gets half, from a straight line in log odds through the shares at 0, .25 and .75.
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
+
+## How to spend push in points games (fixed 25 December, 06:42 UTC, before any game on its draws)
+
+Which way of dealing helps or hurts most at the same measured push, in the 130-line game? Asked for by the coordinator, for [target B](#what-counts-decided-by-andrew-23-december-sydney). Turbo6.
+
+- **Two questions at once.** *What is a piece worth?* Today it's points over the next 100 pieces. The other is Tetrises to the end of the game, by the record network. A top-out costs all of the rest, which 100 pieces don't show, so I expect most from it below 0. *How do the odds follow from worth?* Today x goes in step with worth. **The rule for the cost** gives the most expected worth for its mean square of x: x_i = 7 s p_i (w_i less the average of w under p), p being the odds themselves. For a small push the two are the same. For a large one it spends nothing more on a piece that's already unlikely.
+- **Six ways:** both worths by both rules, and both worths with [the same push in every deal](RESULTS.md#luck-counted-as-push), x in step with worth.
+- **Games:** 500 for each way at five strengths a side, on the same draws, 800,000 on. `nes-value` plays greedily and is never told its luck, as when the strengths were set.
+- **Measure:** Tetrises, with NES points, games that ended early, luck dealt, and pieces beside them. Each way's figure at levels -10, -5, -2, +2, +5 and +10 is read from a smooth curve through its strengths at a push of 0.0425 times the level, as the strengths were. Errors come from drawing the games again, all ways together.
+- **A way beats today's at a level** by more than three errors of the difference. The best is then played on fresh draws at its own strengths, 2,000 games, before anyone relies on it.
+- **Total push a game is shown too.** Push is an average over deals, so a way that keeps a lost game going would look cheaper than it is.
+- **Seen before this was fixed:** 40 games on draws 700,000 on, at one or two strengths of five ways, to test the program. They hint that the rule for the cost gains above 0. With the old settings the program plays 40 games exactly as before.
+- **Later, by what this shows:** worths learned from games dealt with the luck itself, and [the coordinator's rule](#what-counts-decided-by-andrew-23-december-sydney), odds in proportion to E[exp(K x result)]. Then hunts below 0.
+- `RULE=cost` in [`src/push.h`](src/push.h), [`tools/pushrules.sh`](tools/pushrules.sh), [`tools/pushrules.py`](tools/pushrules.py).
 
 ## Does the simple version work on a good network? (fixed 25 December, 03:35 UTC, before any of its games)
 
@@ -4064,6 +4083,13 @@ The middle four are at the full learning rate, so they compare with each other a
 - **Only `only` beats it:** the two ends compete inside the network, which points to its size.
 - **Neither does:** it's something else, and a bigger network might not help.
 - One training seed each, so a gain between 1.1 and 1.25 is unsettled. About 2.5 core-hours to train and 2 to measure.
+- **Not run: put off 06:31 UTC, as my session stops after the 40% judging.** Another session can run it, if 40% misses, from `training/` on four cores in about an hour and a quarter:
+
+```bash
+setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
+```
+
+  It builds, trains all three, then writes every life to `/tmp/cause/lives.txt`, the start and the parent included. Rerunning it carries on with the training. I've checked that its three runs start out exactly as they did by hand, and that measuring works on the finished network.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
@@ -5014,6 +5040,8 @@ How good is the 1,000-piece record player with less time, or more? And do we alr
 
 Asked by the coordinator. The [first check](#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc) saw 48 deaths where 50.5 were expected, 1.05 ± 0.16, and nearly all of the 40% record's range, 27.0 to 52.6M, is that ± 0.16. Two parts, because the same network at a second rate is out of reach: at a thousandth of its price a death takes 4.9 million pieces, over half a core-hour.
 
+**Part 1 is on hold (25 December, 06:38 UTC), as perfect tens and dealing luck now come first ([point 18](#what-counts-decided-by-andrew-23-december-sydney)).** No game of it has been counted. To play it: `tools/reallives.sh OUT.csv WORKDIR H64 571001 571272`, whose test is stream 171000 at `PIECES=250000`: 0 deaths, 15,996 Tetrises, 99,997 lines. Its estimate is in: 3.24 million pieces a life ± 3.8%, so 84 deaths expected.
+
 **1. The new page's high network at 64%, row H64 of [`twonets.sh`](tools/twonets.sh).** Another network, pruner line and rate, and the one whose lives the page will quote. (First written for the present one, row P64, at 200 expected deaths and 7.6 core-hours. Changed at 05:03 UTC, before any piece was played, at the coordinator's asking and by cost: this fits in 12 core-hours. Three of H64's four estimate seeds had been seen, and no real play.)
 
 - **The estimate comes first:** seeds 171 to 174 in [H64.csv](results/two-networks/), pooled by their errors on the logarithm as in the first check. It should come out near ± 4%.
@@ -5072,3 +5100,44 @@ tools/gap340.sh OUT races    # needs all three OUT/*.price; 32 blocks for each o
 **Expected:** the lesson +0.02 to +0.05 on top of the playouts, so probably closed. The holes +0.02.
 
 **Limits:** one seed for the first and two for the second. All of these networks have played blocks 0–31 before, but nothing here is chosen on them.
+
+## One shared reading of the board, first check: does one goal's first part serve another's? (fixed 25 December, 06:40 UTC, before any program for it was run)
+
+Andrew's idea, [point 19](#what-counts-decided-by-andrew-23-december-sydney). Three finished networks have the same 51,898 weights in the same places, and quite different goals:
+
+- **340:** the record network's trained form, [`tetris-only-1-24000-avg3000`](models/taught/tetris-only-1-24000-avg3000.bin)
+- **Ten:** [`ten-18000-avg1000`](models/hundred/ten-18000-avg1000.bin)
+- **Survival:** [`survive-rc-1`](models/survive-rc-1.bin), 71 million pieces a life
+
+**One thing the plan's summary left out: the ten player grew from a 340 network,** by 18,000 updates after a stage of its own. So a new goal has been learned from another goal's network before, with nothing frozen. Its first layers ended far from where they began: their change is 1.3 times the size of the filters, 2.2 times that of the row sums and 2.3 times that of the column sums. Weights can move a lot without the reading of the board changing as much, which is what this check asks. Survival shares no history with the other two.
+
+**Fits, not self-play, in this first check.** The top is taught a finished network's own values, by the method of [`distil_zen.c`](fitted/distil_zen.c). It's quicker and steadier than self-play, ten can't be learned from random weights that quickly, and it asks the question directly: does this reading hold what that goal needs? It can't say whether self-play on a frozen part gets as far, which is for the next step.
+
+**Where the network is cut:**
+
+| Cut | Frozen | Trained on top |
+|---|---|---|
+| **After 592 numbers** | filters, row and column sums, 8,696 weights | both hidden layers and the output, 43,202 |
+| **After 64 numbers** | those and the first hidden layer's 37,952 weights from the board | its 16 inputs for pieces left, the second hidden layer and the output, about 5,250 |
+
+**For each goal,** all with the same boards, steps and rates, one seed:
+
+- **Ceiling:** nothing frozen, all from random weights.
+- **Floor:** a random first part, frozen, at each cut.
+- **The question:** the first part of each of the other two goals, frozen, at each cut.
+- **Beside them:** the goal's own first part, frozen. The teacher's answer is in it, so it only shows whether the fit works. It isn't the ceiling.
+
+That's 9 fits a goal, 27 in all. Boards come from the teacher's play, half of them with one move in twenty at random. Each is saved at an eighth, a quarter, a half and all of its steps, which shows how fast it learns.
+
+**Measured by play, without search:** Tetrises over 340 pieces on development blocks, luck out; the exact chance of ten; for survival the pieces a life by replays. And beside it, for all three, the value lost a move by the teacher's own judgement on boards from fresh games.
+
+**Read as** the share of the way from floor to ceiling, at the same cut.
+
+- **Promising** if both other goals' first parts get at least three quarters of the way, in all three goals, at either cut. Then one first part is fitted to all three goals at once, frozen, and self-play goes on above it.
+- **One-sided** if only some do: said which, and the first part is still trained on all goals, as that's the only one that could serve them all.
+- **Not promising by itself** if no goal's first part gets halfway in another. Then what a joint first part could do is still open, but it needs more numbers, and I'd say so before spending on it.
+- **If the floor comes within a tenth of the ceiling at 592,** that cut says nothing, since any reading would do there, and only the cut at 64 counts.
+
+**Left out:** the 10,000-piece and endless record networks, which have another shape, and the worths for luck. One seed a fit, so differences under a tenth of the way aren't told apart.
+
+**Cost:** set by a timing run before the first fit, at most 12 core-hours, 3 hours on four cores. If 27 fits take more, the steps are cut for all alike.

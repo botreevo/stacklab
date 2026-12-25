@@ -822,6 +822,12 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 - **Luck out, 512 races each on blocks 24–25, once.** ± is race luck for a seed, and the spread between seeds for the mean. The [rule](PLAN.md#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced), fixed before any was trained, asked for at least 5 and more than two errors over the new seeds alone. It's 3.0 errors. With three seeds that's fairly sure, not certain, and how much it gains is known only roughly.
 - **How:** Turbo12 trained and raced them, at 966 to 992 boards a move, about the record player's time. [Races](results/recipe-10000/plan500-seeds.tar.gz), [prices](results/recipe-10000/plan500-seeds-prices.csv). A on 2501002904 was raced again at a corrected price; its [first races](results/recipe-10000/plan500-seeds-set-aside.tar.gz) don't count, and say the same (601.5).
 
+**Twice the training and a pruner of its own hardly help.** B on seed 642556484, trained on to 105,600 updates, with its own pruner and stopping table as [`tools/simple.sh`](tools/simple.sh) makes them but no playouts, is **51.5 ± 2.3 Tetrises behind the record player** on blocks 26–27 (639.0 against 690.5, 512 races, luck out, race luck only). At 52,800 updates with a borrowed pruner it was 53.9 ± 2.3 behind on blocks 24–25, so any gain is within the noise.
+
+- **Deaths are what's left.** 135 of its 512 races end early, against the record player's 29. In the 354 races both finish it makes 15.9 ± 0.8 more Tetrises, because it takes more risk.
+- **Cost:** 5.7 core-hours of self-play and about 1.5 for the pruner and table. NES score 67.6% of max against 74.0%.
+- **Time:** 959 boards a move, about the record player's time. [Every race](results/recipe-10000/plan500-105600.csv), [network](models/rows-plan500-642556484-105600-avg1000.bin), [pruner](models/pruner/rows-plan500-642556484-105600-medium.net), [table](models/adaptive/rows-plan500-642556484-105600-three-ahead.txt), price .00024.
+
 **The other arms were tried on one seed.** The arm kept, B, makes 636.7, still 53.9 ± 2.3 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces).
 
 Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two things changed: seed 642556484, 52,800 updates, half the recipe's. 512 races each on blocks 24–25, with search, the same pieces for all, once. Luck out by high dial 1, and ± is race luck only.

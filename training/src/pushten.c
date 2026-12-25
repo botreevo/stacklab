@@ -2,6 +2,7 @@
      pushten S FIRST GAMES LOOK MODEL     x = S x (worth less the seven's average). env: UNDER=.001, no piece counts for less than this share of the best one's chance. EACH, DEALS (push.h). The player's as tenplay.c: TEN_TABLE with 8 layers, KIND doesn't matter, REPLIES, MARGIN, PRUNE, PRUNER_NET
    WORTH=chance: worth is the chance itself, no logarithm and no floor, 0 for a piece that ends the hope. It's in real units, how often a ten comes of it at level 0 with the last three pieces dealt as there: 12.25 times the plain chance, at most 1. A power in ten-luck.js is S with the logarithm.
    WORTH=tilt: worth is ln(1 + S x chance) in those same units and the strength is 1, so the odds go as 1 + S x chance. No floor. RAISE=a: x is a times that, so the odds go as (1 + S x chance) to the power a.
+   WORTH=bend: x = RAISE x q / (q + S), q that same chance, less its average. No floor.
    WORTH=table: the best rule for a push, on paper, from TABLE=file (tools/bestdeal.py). A piece is worth what the table says of its chance and the pieces to come, V, and the xs are those that make most of (sum of odds x V) - price x (mean square of x). S multiplies the xs, to set the push right: 1 as the table has it.
    DUMP=file: for every deal, the third from last too, ten 32-bit values: game, pieces to come before it, the piece dealt (-1 third from last), then the seven chances in those units (1 or 0 third from last)
    LEFT=file: by pieces to come before the deal (4 to 100): deals counted, sum of the mean square of x, of the mean square of worth less its average, of the average worth. Then the lines "step", for deals with one Tetris to make and 4 to 8 to come after them: pieces to come, pieces that keep a chance by either, the sum of the best landing's chance by the network, the same exactly, and of the difference squared
@@ -10,10 +11,16 @@
    The player isn't told of any luck. Deals are counted, and lucky, before the last three pieces and while some piece keeps ten possible. A game ends once ten is impossible or three pieces are left.
    A line: game,pieces dealt,works (the types that can still lead to ten with three to come: the game deals each of them 1 time in 4, so the chance of ten is works/4. If the third from last never ends the hope, as ten-luck.js has it above level 0, it's 1 when works > 0),
    deals counted,then sums over them: mean square of x,ln(7p) of the piece dealt,what that could be expected to be,mean square of worth less its average,the part of the first from pieces at the floor,deals with some piece at the floor
+   WORTH=net: the trained dealer (dealernet.h), DEALER=file, S the level. S below 0: each game has a level of its own, from .5 to 22, for practice. S below 0 with WORTH=tilt: each game has a K of its own, from 2 to 5,000
+   KEEP=file: every deal but the third from last, for src/dealertrain.c (Deal in dealernet.h)
    SLIP=.02: a weaker player, who takes any landing at all on that share of moves. The slips are drawn apart from the pieces, the same in every run */
 #define TENPLAY_MAIN
 #include "tenplay.c"
 #include "push.h"
+#include "dealernet.h"
+static Dealer dealer;
+static int worksOf(const Board*b){int n=0;static Board a[MAXC];for(int q=0;q<7;q++){int m=choices(b,q,a),ok=0;for(int j=0;j<m&&!ok;j++)ok=exact(a+j,2)>0;n+=ok;}return n;} // the types that keep a ten third from last
+static void features(Board b,int n,_Float16*f){Cache c;b.horizon=n;network(&b,0,&c);for(int j=0;j<64;j++)f[j]=c.sum[j];}
 static double priced,lastY[4],leaves[101][241]; // the table
 static double climb(const double*v,double*x){ // from x to the nearest best one; returns what it's worth
  double p[7],j=0;for(int n=0;n<=80;n++){double top=-1e9,sum=0,m=0;for(int i=0;i<7;i++)if(x[i]>top)top=x[i];for(int i=0;i<7;i++)sum+=p[i]=exp(x[i]-top);for(int i=0;i<7;i++)m+=(p[i]/=sum)*v[i];
@@ -24,26 +31,34 @@ static void byTable(const double*q,int h,double*w){double v[7],x[2][7],j[2];int 
  for(int s=0;s<2;s++){for(int i=0;i<7;i++)x[s][i]=s*2.5*((i==top)-1/7.);j[s]=climb(v,x[s]);}memcpy(w,x[j[1]>j[0]],7*sizeof*w);}
 int main(int argc,char**argv){
  assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);setup(3,argv+3);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001,slip=getenv("SLIP")?atof(getenv("SLIP")):0;
- int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),byChance=worth&&!tilt&&!table,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
+ int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),bend=worth&&!strcmp(worth,"bend"),net=worth&&!strcmp(worth,"net"),byChance=worth&&!tilt&&!table&&!bend&&!net,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
  if(table){FILE*f=fopen(getenv("TABLE"),"r");assert(f&&fscanf(f,"%lf%lf%lf%lf",&priced,lastY+1,lastY+2,lastY+3)==4);for(int h=4;h<=100;h++)for(int k=0;k<=240;k++)assert(fscanf(f,"%lf",leaves[h]+k)==1);fclose(f);}
+ FILE*keep=getenv("KEEP")?fopen(getenv("KEEP"),"wb"):0;if(net)assert(dealRead(&dealer,getenv("DEALER")));double every=s,secs=0;long deals=0;
  for(int g=first;g<first+games;g++){
+  if(every<0){double u=(mix64(g+0x1e7e1ull)>>11)*0x1p-53;s=tilt?2*pow(2500,u):.5*pow(44,u);}float force=net?dealStrength(&dealer,s):0;
   Pieces r={mix64(g+0x9c57ull)},blunder={mix64(g+0x51199ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0,there=0;double ms3=0,ten3=0,due3=0;
   for(int h=100;h>=3;h--){
-   static Board a[7][MAXC];int m[7],low[7]={0};double best[7],w[7],x[7],p[7],top=0;
+   static Board a[7][MAXC];int m[7],lead[7],low[7]={0};double best[7],w[7],x[7],p[7],top=0;
    tenDepth=solved-1; // the dealer asks the network with 9 to come, as ten-luck.js does
-   for(int q=0;q<7;q++){m[q]=choices(&b,q,a[q]);best[q]=0;for(int j=0;j<m[q];j++){double u=h==3?exact(a[q]+j,2):value(a[q][j],h-1)/TENPAY;if(u>best[q])best[q]=u;}if(best[q]>top)top=best[q];}
+   for(int q=0;q<7;q++){m[q]=choices(&b,q,a[q]);best[q]=lead[q]=0;for(int j=0;j<m[q];j++){double u=h==3?exact(a[q]+j,2):value(a[q][j],h-1)/TENPAY;if(u>best[q])best[q]=u,lead[q]=j;}if(best[q]>top)top=best[q];}
    if(h>4&&h<10)for(int q=0;q<7;q++){double z=0,e=0;int ok=m[q]>0;for(int j=0;j<m[q]&&ok;j++){float v,known;tenDepth=solved;if(!tenKnown(a[q]+j,h-1,&known)){ok=0;break;}tenDepth=3;v=value(a[q][j],h-1)/TENPAY;z=fmax(z,v);e=fmax(e,known);} // one Tetris to make
     if(ok&&(z>0||e>0)){z*=12.25;e*=12.25;double*t=step[h-1];t[0]++;t[1]+=z;t[2]+=e;t[3]+=(z-e)*(z-e);}}
    tenDepth=solved;if(!(top>0))break;
    if(h==3){for(int q=0;q<7;q++)works+=best[q]>0;assert(works<=4);
     if(third){assert(!pushEach);for(int q=0;q<7;q++)assert(!(best[q]>0)||fabs(best[q]-top)<1e-6*top); // whichever works, the ten is then sure, so all that work are worth the same
-     double y=table?s*lastY[works&3]:tilt?raise*log1p(s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
+     float gap,spent3;dealLast(&dealer,works,force,&gap,&spent3);double y=net?gap:table?s*lastY[works&3]:tilt?raise*log1p(s):bend?raise/(1+s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
      if(dump){int head[3]={g,3,-1};float f[7];for(int q=0;q<7;q++)f[q]=best[q]>0;fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
      there=1;ms3=(works*in*in+(4-works)*out*out)/4;ten3=a/(a+z);due3=(works?ten3*log(4*ten3/works):0)+(works<4&&z>0?(1-ten3)*log(4*(1-ten3)/(4-works)):0);left[3][0]++;left[3][1]+=ms3;}
     break;}
-   int any=0;for(int q=0;q<7;q++){low[q]=best[q]<=top*under;any|=low[q];w[q]=tilt?log1p(s*fmin(1,12.25*best[q])):byChance?fmin(1,12.25*best[q]):log(low[q]?top*under:best[q]);}floored+=any;
+   int any=0;for(int q=0;q<7;q++){low[q]=best[q]<=top*under;any|=low[q];w[q]=tilt?log1p(s*fmin(1,12.25*best[q])):bend?1/(1+s/fmin(1,fmax(1e-300,12.25*best[q]))):byChance?fmin(1,12.25*best[q]):log(low[q]?top*under:best[q]);}floored+=any;
+   Deal d;if(net||keep){struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);d.game=g;d.left=h;for(int q=0;q<7;q++){d.lnq[q]=best[q]>0?log(h==4?worksOf(a[q]+lead[q])/4.:fmin(1,12.25*best[q])):-99;if(best[q]>0)features(a[q][lead[q]],h-1,d.f[q]);else memset(d.f[q],0,sizeof d.f[q]);}
+    if(net){float u[7],xs[7],ps[7],f[64];DealCache c;for(int q=0;q<7;q++){if(!(best[q]>0)){u[q]=0;continue;}if(h==4){float gap,ms;u[q]=dealLast(&dealer,lround(4*exp(d.lnq[q])),force,&gap,&ms);continue;}
+      for(int j=0;j<64;j++)f[j]=((float)d.f[q][j]-dealer.mean[j])*dealer.scale[j];u[q]=dealChance(&dealer,f,d.lnq[q],h-1,s,&c);}
+     dealOdds(&dealer,u,force,xs,ps);for(int q=0;q<7;q++)w[q]=xs[q];}
+    clock_gettime(CLOCK_MONOTONIC,&t1);secs+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);deals++;}
    if(table){double c[7];for(int q=0;q<7;q++)c[q]=fmin(1,12.25*best[q]);byTable(c,h,w);}
-   double var=pushOdds(w,tilt?raise:s,x,p),c=uniform(&r);int k=0;for(;k<6&&(c-=p[k])>=0;k++);
+   double var=pushOdds(w,net?1:tilt||bend?raise:s,x,p),c=uniform(&r);int k=0;for(;k<6&&(c-=p[k])>=0;k++);
+   if(keep){tenDepth=solved-1;d.piece=k;d.lnq[7]=log(fmin(1,12.25*fmax(1e-12,value(b,h)/TENPAY)));tenDepth=solved;features(b,h,d.f[7]);fwrite(&d,sizeof d,1,keep);}
    if(dump){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=fmin(1,12.25*best[q]);fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
    pushCount(&t,x,p,var,k,low);left[h][0]++;left[h][2]+=var;for(int q=0;q<7;q++)left[h][1]+=x[q]*x[q]/7,left[h][3]+=w[q]/7;dealt++;if(!m[k])break;
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
@@ -56,7 +71,7 @@ int main(int argc,char**argv){
    if(slip>0&&uniform(&blunder)<slip)at=uniform(&blunder)*m[k];
    b=a[k][at];if(b.finished)break;}
   printf("%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d",g,dealt,works,t.n,t.ms,t.got,t.due,t.var,t.low,floored);if(third)printf(",%d,%.8f,%.8f,%.6f",there,ms3,ten3,due3);puts("");}
- if(dump)fclose(dump);
+ if(dump)fclose(dump);if(keep)fclose(keep);if(deals)fprintf(stderr,"%ld deals, %.2f us each on top of the chances\n",deals,1e6*secs/deals);
  if(getenv("LEFT")){FILE*f=fopen(getenv("LEFT"),"w");for(int h=third?3:4;h<=100;h++)fprintf(f,"%d,%.0f,%.8g,%.8g,%.8g\n",h,left[h][0],left[h][1],left[h][2],left[h][3]);for(int n=4;n<=8;n++)fprintf(f,"step,%d,%.0f,%.8g,%.8g,%.8g\n",n,step[n][0],step[n][1],step[n][2],step[n][3]);fclose(f);}
  fprintf(stderr,"%lld moves, %.1f us each\n",moves,1e6*spent/moves);
 }

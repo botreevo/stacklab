@@ -2,7 +2,9 @@
 
 `ten-ending-3` makes 1.139 ± 0.005% perfect tens where `ten-ending-2`, the network in the folder above, makes 1.101 ± 0.006% on the same 60,000 deals: [3.6 ± 0.7% more](../../RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens). Both with the search in [PERFECT-TEN.md](../PERFECT-TEN.md), without a time limit.
 
-**Not yet with a live %.** The curves in `ten-luck.js` and `ten-parts.json` in the folder above belong to `ten-ending-2`. **With this network they show almost twice the real chance:** 2.00% where 1.14% happens with 86 to 100 pieces to come, and 3.66% where 2.63% does with 21 to 30. New curves are being fitted, and will be put here with the network's hash beside them.
+**For an app that asks only for chances, there's no need to swap.** The test found it [truer from 9 to 20 pieces to come, a hair worse above 20 and no better at ranking landings](../../RESULTS.md#should-the-apps-live--move-to-the-new-network-not-by-the-rule-truer-near-the-end-no-better-elsewhere).
+
+**It needs its own curves,** in [`live-from-8.json`](../live-from-8.json) with its hash beside them. Those are for an app that counts from 8 pieces to come. The curves in `ten-luck.js` and `ten-parts.json` belong to `ten-ending-2`. **With this network they show almost twice the real chance:** 2.00% where 1.14% happens with 86 to 100 pieces to come.
 
 | File | |
 |---|---|

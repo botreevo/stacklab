@@ -598,6 +598,29 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 
 Times are over the same 200 games, by turns, twice, with light work on another core. [Data](results/tens/time/confirmation.csv), [times](results/tens/time/confirmation-times.csv), the search in [`tentime.txt`](tools/tentime.txt).
 
+### Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
+
+25 December, Turbo3. The app asks its perfect-ten network for chances only: the live %, warnings about a landing, and luck's odds. Nothing in it places pieces by the network, so [3.6% more tens in play](#the-best-perfect-ten-player-confirmed-36-more-tens) says nothing about whether `ten-ending-3` is better there. [The rule](PLAN.md#the-apps-perfect-ten-network-swapped-for-the-new-best-fixed-25-december-1950-utc-before-any-of-these-games-was-compared-with-a-curve), fixed first, asked for a truer % in one part of the game without losing in the other. **It's truer from 9 to 20 pieces to come and a hair worse above 20, so by the rule there's no reason to swap.**
+
+| New network less old, both with curves fitted the same way | |
+|---|---:|
+| How likely it makes what happened, more than 20 to come | -0.034 ± 0.013 |
+| The same, 9 to 20 to come | **+0.506 ± 0.035** |
+| What its favourite landing keeps, short judge, own word | +0.06 ± 0.06% of the chance |
+| The same, by the average one piece ahead | -0.04 ± 0.02% |
+| Full judge, own word / average | -0.02 ± 0.12% / -0.15 ± 0.09% |
+
+The first two are in hundredths of the fit's score for each ten made. The curves were fitted on 100,000 games by the player the live % is about, `ten-ending-2` with a third piece on near ties, and tested once on 100,000 others, so the % means the same with either network.
+
+- **Old curves must not be used with the new network:** they show [almost twice what happens](results/tens/chance-new/far-old-curves.csv). With its own curves it's right to within 1.6% in every range of pieces to come, and none of 45 finer bands is off by over three errors.
+- **Nearly all of its lead is at 9 and 10 to come.** Looked at after the test: +3.2 ± 0.3 at 9, +1.1 ± 0.1 at 10, under 0.5 from 11 on.
+- **At 9 to come a count beats either network.** For boards with a real chance of 1% or more, the average with the old network is typically off by a factor of 1.31 and with the new by 1.27. The app counts from 8 to come. Counting from 9 is exact where it finishes, but takes longer.
+- **Ranking landings: no difference that matters.** They differ in their favourite on 6 to 10% of 3,049 judged positions, by weight. The judged landings were picked with the old network, and the short judge ends in its values, so both lean to it.
+- **The old network gains from a new second table, for nothing.** The present one left out boards that could be counted at 9, but the app doesn't count those. Fitted for the app's own ranges it scores +0.39 ± 0.05 from 9 to 20, nearly all of it at 9. That's a change of numbers, with no download and no code.
+- **That fit misses one of the old marks.** Every range is right to within 1.6%, but 3 of 45 finer bands are off by over three errors where 1 in 20 was allowed, the same count as the present curves. All three show too much on boards with under 0.3%.
+
+[Both networks' curves, and 77 boards with every number on the way](app-luck/live-from-8.json). [All bands](results/tens/chance-new/bands.csv), [landings](results/tens/chance-new/ranking.csv). Code: [`tenlive.py`](tools/tenlive.py), [`tenavg.js`](tools/tenavg.js), [`tenrank.py`](tools/tenrank.py), [`tenrank.c`](src/tenrank.c).
+
 ### Perfect tens against time a move: level from 2.5 to 5 ms, then a few percent more for much more time
 
 25 December, Turbo3, half of the slower games by Turbo2. [The plan](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played). Four kinds of search with today's network, `ten-ending-2.bin`, at level 0, whole games on the same deals from 52,000,000: 20,000 a setting up to 5 ms, 10,000 above. The luck of the pieces is taken out, and each setting was read once.

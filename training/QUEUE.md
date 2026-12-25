@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 07:36. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 are winding down** (Andrew, 25 December): they finish what they have under way and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 07:55. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 are winding down** (Andrew, 25 December): they finish what they have under way and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -15,7 +15,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | **A:** a stronger perfect-ten network: practice on kind deals against longer training. Done: its 200,000-update endless network is trained, not judged | The winner trained ~100,000 updates, then a larger network | ~09:10 on the 25th |
-| Turbo1 | **A bigger check of the endless estimate against real deaths:** 200 at 64%, then about 150 more at the 40% record's network, 32 core-hours, shared with Turbo2. Nearly all of the record's range, 27 to 53M, is the first check's error. First the last of the page's lives, ~05:10 | **C:** one shared first part for every goal, a small part on top for each (PLAN.md, point 19) | ~08:45 on the 25th |
+| Turbo1 | **C: one shared first part for every goal.** 27 fits on frozen first parts, running since 07:47. Done: the endless estimate holds against real deaths, 202 where 201 were expected | A first part trained on several goals together, if it looks promising | ~11:00 on the 25th |
 | Turbo2 | Seeds 134 to 137 for Turbo9, then **A:** short playouts on near ties, on positions first | Whole games, if it gains 5% | ~09:45 on the 25th |
 | Turbo3 | Turbo1's streams, then **A:** perfect tens against time a move, four kinds of search | Confirming the best setting | 5.7 ms ~12:00, all ~17:00 on the 25th |
 | Turbo6 | Four of the seeds that judge Turbo9's one endless network. Done: a perfect learner's ceiling for the win player, 2.90 ± 0.25 points; teaching it stays parked | **B:** a trained dealer for points games, -20 to +20, by Turbo5's recipe | seeds ~08:30 on the 25th |

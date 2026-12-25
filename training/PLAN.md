@@ -4780,14 +4780,14 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 - **It's a near tie.** Ending in `d1`'s own value is only 0.4 errors behind, and the full judge can't tell the two apart (0.2). After three pieces it hardly matters whose value comes last.
 - **The average gains less on paper than in games** (6% more tens). [Turbo8 found](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed) that this kind of score ranks players badly, so it's no more than a guide here too.
 
-### Teaching perfect tens from the average of four (Turbo5, fixed 25 December, 17:25 UTC, before any of it was trained)
+### Teaching perfect tens from the average of four (Turbo5, fixed 25 December, 17:09 UTC, before any of it was trained)
 
 **The question:** does a network taught by one three-piece playout a board, ending in the average's value, beat ordinary training from the same start in the same hours?
 
 - **The playout comes free.** The training games go on from every board anyway, so the target is the average's value three pieces on in the same game, with the luck of those pieces taken out by the learner's own chances (`TEACHER=1`, `TEACHERSTEPS=3` in [`src/zen.c`](src/zen.c)). An update takes 1.07 times an ordinary one, timed side by side, not 3.6 times as separate playouts would.
 - **What's different from the check:** these playouts deal kindly, with the odds put right by weights. The 4.5% was also only the noise between landings that share their pieces. On whole boards two targets in three are within 7 to 15% of the middle, and a few miss by far more. That's much like a trace of .875, which was a little worse than .5. So the noise could eat the gain.
 - **The average's level is about 25% below `d1`'s.** That changes no choice, as landings of a piece share it, but the first updates go into learning it.
-- **Checked:** with `d1` as its own teacher, held still, the targets one step short of this gave the same games and gradients as ordinary training. With three steps they differ from one piece on by -0.029 on average, about what `d1`'s own optimism of 0.007 a piece or so adds up to.
+- **Checked:** with `d1` as its own teacher, held still, the simpler form (`TEACHERSTEPS=0`: the teacher's values one piece on, and the ordinary trace) gave the same games and gradients as ordinary training. With three steps the targets differ from one piece on by -0.029 on average, about what `d1`'s own optimism of 0.007 a piece or so adds up to.
 - **Four runs from `d1`,** seeds 311 to 314, 82,400 updates each. That's the hours of 88,000 ordinary ones. All else is as in [Turbo7's long run](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read).
 - **The controls are Turbo7's eight:** four ordinary seeds and four with targets one piece further on, from the same start in the same hours. None has been read.
 - **Halfway,** at 41,000 updates: all four without search on the 400,000 development deals from 46,000,000. If their mean is behind `d1`'s, they stop. Nothing is picked there.

@@ -3046,6 +3046,30 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 [Lives](results/tetris-steady40-54-long-record-lives.csv), [times](results/tetris-steady40-54-long-record-times.csv), [price](results/tetris-steady40-54-long-record-price.csv).
 
+##### What less training buys the 40% endless player
+
+**A fifth of the hours makes most of the player: 19,500 updates, 5.2 core-hours from random weights, make 25.8M Tetrises a life (23.0–28.8M), against 32.7M (28.2–37.9M) for 100,000 updates and 25.1 core-hours.** Below that it falls off a cliff: 10,000 updates make 7.6M. [Fixed beforehand](PLAN.md#what-does-less-training-buy-the-40-endless-player-fixed-24-december-1441-utc-before-any-of-these-lives), to be read as a curve.
+
+All from seed 61, each run finished at its own length, the same search, about 100 µs a move, and a price set for a 40% Tetris rate. Seeds 121 to 128, replay estimates. Ranges are 95% and hold replay error only.
+
+| Updates | Core-hours, one start | With all four starts | Tetrises a life | Tetris rate | Against the row above |
+|---:|---:|---:|---:|---:|---:|
+| 10,000 | 2.6 | 5.2 | 7.6M (6.9–8.5M) | 40.2% | |
+| **19,500** | **5.2** | **7.8** | **25.8M (23.0–28.8M)** | 40.0% | **3.38 times (2.90–3.94)** |
+| 50,000 | 10.7 | 13.3 | 30.5M (27.0–34.5M) | 40.1% | 1.18 times (1.00–1.40) |
+| 100,000 | 25.1 | 27.7 | 32.7M (28.2–37.9M) | 39.9% | 1.07 times (0.88–1.30) |
+
+- **By the rule, a step pays if its range is above 1.** 10,000 to 19,500 does, easily. 19,500 to 50,000 does by a hair (1.002). 50,000 to 100,000 isn't shown on these seeds. None after the first reaches the 1.3 I'd set as worth the hours to most people.
+- **With every seed ever played, 100,000 does beat 50,000: 1.20 times (1.03–1.39).** That adds the 14 other seeds the longest player has had at this setting, for 36.4M (33.3–39.8M) over 22. Decided after seeing the table, so it's a second look and not the test. With less search the last doubling gave [1.42 times over two starts](#one-stage-from-random-weights-held-at-a-40-tetris-rate).
+- **Finish the run.** The long run's state at 50,000, before its learning rate fell, makes 15.3M (13.1–17.9M). The 50,000 player that was finished makes 2.07 times that (1.64–2.61), on the four seeds both played.
+- **The 10,000 player needed its own lines.** It hasn't learned how safe its safest boards are: its log risk never goes below -13, where the others' reach -15 to -17. So it looks two ahead above -10.5, not -12, which makes it take 1.08 times the others' time a move, and its replays start above -11 and end at -9, -7, -4 and death. Two seeds of the 19,500 player done with those higher lines gave 33.3M (25.2–44.2M), 1.29 times its figure here (0.96–1.75): they agree, but only loosely. If the lines did flatter, the 10,000 player would be weaker still.
+- **Pruners:** [Turbo9's](#a-pruner-for-the-endless-players-search) serves three of the four. The 50,000 player just failed the check (98.3 ± 0.4% of the gain kept towards danger, where the longest keeps 99.4 ± 0.2%), so it has one made from its own boards. One made from random weights on the same labels in the same 20,000 steps is worse: 93.2 ± 3.3% in one place, and it values a quarter more replies.
+- **Time:** measured in turn on one idle core. The first three rows after the 10,000 are within 1.5% of each other. The machine was running at about 0.6 of its usual speed, so only the comparison counts.
+- **Expected beforehand:** 13M, 22M, 33M and 43M.
+- **Limits:** one training seed, so training luck is in none of the ranges. The [check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) has an error of about 16% that all rows share. Core-hours leave out the pruner, 1.3 of them, and the price, about half of one.
+
+[Every life](results/endless-less-training/lives.csv), [prices](results/endless-less-training/prices.csv), [times](results/endless-less-training/times.csv), [the pruner check](results/endless-less-training/pruner-check.csv), [the higher lines](results/endless-less-training/higher-lines.csv). [`tools/endless_price.py`](tools/endless_price.py) finds a price and [`tools/endless_ratio.py`](tools/endless_ratio.py) reads the lives. New: `models/tetris-s24-36-24-96-steady40-61-tenth.bin` and `models/pruner/endless-steady40-61-by-losses-1.net`. [`tools/endless.sh`](tools/endless.sh) is a draft of the whole thing as one command. It has never been run, and is paused.
+
 ##### The estimate holds for real lives: 48 deaths where 50.5 were expected
 
 **The same network, search and pruner, at a price where it dies often, lives about as long as the replays say.** 46 million pieces were played to see: 48 deaths, where the estimate made beforehand expected 50.5. It was to hold from 37 to 69.

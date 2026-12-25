@@ -1507,7 +1507,9 @@ Hours are from the training logs, four cores held after the start. The check has
 - **Limits known now:** one start, with training luck in none of the ranges. The pruner was made on another line. Lives are replay estimates, and [Turbo5 is testing those](#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc) against real deaths.
 - **Expected:** 13M, 22M, 33M and 43M, and the unfinished one at about half of `steady40-61`.
 
-Afterwards, one command from random weights to that player. It isn't run whole without asking the coordinator.
+**Done, 25 December, 06:38 UTC: [19,500 updates make most of the player](RESULTS.md#what-less-training-buys-the-40-endless-player).** 7.6M, 25.8M, 30.5M and 32.7M Tetrises a life. The first step pays, the second by a hair (1.18 times, 1.002 to 1.40), and the third isn't shown on these seeds. Two departures: the 10,000 player looks two ahead above -10.5 to come within the time, and the check of its replay lines took two seeds, not one.
+
+Afterwards, one command from random weights to that player. It isn't run whole without asking the coordinator. **Paused, 25 December:** Andrew's main targets are now perfect tens and luck. `tools/endless.sh` is a draft that has never been run.
 
 ## What does less training buy? (fixed 24 December, 11:05 UTC, before any of these players or races)
 

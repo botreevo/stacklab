@@ -1229,6 +1229,24 @@ Asked by the coordinator in place of the long run, after [12,000 more updates ga
 
 **Time:** the ending taught by about 11:15 UTC, 1 answered by about 13:30. The two runs trained by about 12:45, judged without search by about 13:05, and the searching games about an hour and a half after that.
 
+**First results** (25 December, 12:57 UTC): [both pass](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one). 1: +0.032 ± 0.012 points over today's player, in 0.94 times its time. 2, without search: +0.027 ± 0.009 for n = 1 and +0.021 ± 0.009 for n = 2. The searching games of both against `k2` started at 12:57 and are due about 14:30 UTC.
+
+## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
+
+By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one) on development deals. Is the best of them a better player than today's?
+
+- **Three candidates:** `k2`, which has the ending taught already, and `d1` and `d2`, taught from values one and two pieces further on. Turbo7 plays all three with search and without the ending on the same 20,000 deals from 50,000,000.
+- **The pick:** the one with the most tens there, luck out. No other look is taken.
+- **The ending:** by [`tools/tenending.sh`](tools/tenending.sh), as `k2` and today's network had it: same settings, seeds and late boards. `d1` and `d2` both get it before the pick is known, to save an hour. It has to come out as near the table's exact chances on the late boards held out as `k2`'s did, within a tenth. If not, it's looked into before any game that counts.
+- **The search:** today's settings (`today` in [`tentime.txt`](tools/tentime.txt)), not tuned. [From 3 to 12 ms a move all kinds make about as many](results/tens/time/equal-6ms.csv), so there's nothing to win there and one choice less to be lucky with.
+- **Time a move:** both players on the same 200 games, one job at a time, by turns, twice. At most 1.05 times today's on average. If it's over, the pruner keeps less until it isn't, before any game that counts.
+- **The test:** 60,000 fresh deals, 57,000,000 to 57,059,999, each player once, the network the only difference. The luck of the pieces is taken out. The error of the difference should be near 0.007 points on 1.1%, so a true gain of 3% would be about 4.5 errors and pass nine times in ten or more. A gain of 2% would pass about half the time.
+- **It's the new best if** it leads by more than three errors within that time. Two to three is probably, and today's stays. Read once with [`tools/tentime.py`](tools/tentime.py), when all 120,000 games are in. The plain figures, luck left in, stand beside it.
+- **Today's player's games** don't depend on the pick, so they're played while the ending is taught.
+- **If it wins,** its live % has to be fitted and tested again before it could go in an app. That's a separate job, and nothing in the app changes by this.
+- **Expected:** 2 to 5% more tens. The pick is the best of three on deals with an error of 1.1%, so it will likely shrink a little.
+- **Cost:** about 4 hours of four cores for the games. The games are split by deals, so a second machine can take half.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.
@@ -2995,6 +3013,7 @@ The version below lost to today's rule, so its worth now takes the push left as 
 - **Training:** a first fit on 1,500 games dealt by today's worth, then rounds of 4,000 games by the dealer so far. It has settled when a round changes Tetrises at +5, -5 and +20 by no more than the noise of 100 scratch games (draws 700,000 on). [`src/pointpurse.h`](src/pointpurse.h), [`src/pointpurse.c`](src/pointpurse.c), [`src/pointpursetrain.c`](src/pointpursetrain.c).
   - **What changed before the test, by 11:15 UTC, from scratch games only.** The first try came to believe in 14,000 points from 100 pieces at +20 and dealt badly. So the worth is now a share of the most there could be, 30 points x (filled cells + 4n), in ln odds. Errors are judged by their share, and a round learns from the last three rounds' games.
   - **Rounds 1 to 5 reached a plateau and wobble on it:** round 5 less round 4 is -0.45 ± 0.16 Tetrises at +5, -0.03 ± 0.62 at -5 and -0.26 ± 0.35 at +20. So by the rule above it hasn't settled. Rounds 6 and 7 learn at under a third of the rate, and **round 7 is tested, whatever the scratch games say.**
+- **The try for +20 failed:** it's still 0.64 ± 0.04 behind the allowance, and unchanged at +5 and -5. Closed.
 - **One more try, for +20 (fixed 25 December, 11:50 UTC, before its training).** Its pieces differ there by about as much as the fit's own errors. On 200 scratch games, halving how far the seven's learned curves stand from their average did as well or better at +20, +10, +5 and -5. So the noise is worth taking out, by a steadier fit and with the same formula: four more rounds of 6,000 games spread evenly over the levels, each keeping the average of its weights over its second half, then the average of the four rounds' networks. That one is tested whatever scratch games say, on the draws the others have played, 820,000 on. Success is +20 within three errors of the allowance, with nothing lost at +5 or -5.
 - **Test:** +5, -5 and +20, 2,000 games each on draws 820,000 on, never yet played. Beside it are today's fixed strength and the plain allowance, on the same draws. Both rivals are set to its measured push on other draws (910,000 on), and must land within 3% of it.
 - **Measure:** Tetrises and NES points. It was trained on NES points. Better means over three errors. Beside them: games ended early, the spread of push between games, and the largest push in one deal.
@@ -4556,6 +4575,8 @@ What does more time buy the perfect-ten player at level 0, and which kind of sea
 - **By that judge** the gain flattens early: today's setting loses 0.06% of the chance a move, the best at any time next to nothing. Narrow last replies (`near3`) lose as little as today's in under half its time on the same boards.
 - **One look was thrown away:** the first scoring mixed up boards remembered for different settings, a fault of the scoring only. It was seen because deeper searches came out worse. Fixed, and all was scored again.
 - **8,376 positions** scored the first list and about 4,100 the second, in place of 1,000.
+
+**The 40 ms setting, picked 25 December, 12:54 UTC, before any of its games:** `fourth40`. The four kinds at 12 ms, 10,000 games each, stand at +0.034 ± 0.017 points over today's best (fourth piece), +0.030 ± 0.018 (wide), +0.028 ± 0.012 (near ties) and +0.013 ± 0.015 (full third), [all here](results/tens/time/12ms.csv). None is past three errors and they don't differ from each other, but the plan says the leader plays, and that's the fourth piece. It takes 41.8 ms on average over two lots of 24 games (39.2 and 44.3). Of the three widths timed it's the one nearest 40.
 
 **Expected:** 5 to 10% more tens from 40 ms, most of it from the deeper kinds, and today's 5.7 ms beating wide search by 2 or 3%, too little to settle. **Cost:** about 32 core-hours, eight hours here, and three more to confirm.
 

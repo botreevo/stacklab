@@ -523,6 +523,35 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kind-deals-blocks.csv).
 
+### Perfect tens: a better network does help with search, and look-ahead targets teach a better one
+
+25 December, Turbo7. [The plan and its marks](PLAN.md#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read).
+
+**1. The small gain survives search: 2.9 ± 1.1% more tens than today's player.** The network is `k2`, 12,000 more updates on kind deals, then taught the ending as today's was. Both played the same 20,000 development deals from 50,000,000 with the same search settings, and the luck of the pieces is taken out:
+
+| Full player | Tens | Less today's | Average move | Median move |
+|---|---:|---:|---:|---:|
+| Today's, `ten-ending-2.bin` | 1.088 ± 0.010% | | 3.9 ms | 1.93 ms |
+| `k2` with the ending | **1.123 ± 0.010%** | **+0.032 ± 0.012** | 3.7 ms | 1.89 ms |
+
+- That's 2.6 errors, where the mark was two, in 0.94 times the time a move (the same 100 games, twice, side by side).
+- **It isn't a new best yet.** Without taking the luck out the difference is -0.007 ± 0.025, too coarse to say anything. These are development deals, and a claim needs the 100,000 from 42,000,000 and then fresh ones.
+
+**2. Targets from looking ahead teach more, faster, by play without search.** Both runs started from `k2` without the ending, on the same 400,000 development deals:
+
+| Network | Updates | Tens without search | Less `k2`, paired |
+|---|---:|---:|---:|
+| `k2` | | 0.555 ± 0.007% | |
+| Landings worth their best replies one piece on | 6,000 | **0.582 ± 0.007%** | **+0.027 ± 0.009** |
+| Two pieces on, near ties only | 3,600 | 0.576 ± 0.007% | +0.021 ± 0.009 |
+
+- Both pass the mark of two errors, at 3.0 and 2.3. The first makes 8% more than the network all this started from.
+- **At 340 pieces such targets made play without search worse.** Here they make it better.
+- **Not shown:** that they beat ordinary training for the same hours. There's one run of each and no control beside them. The two don't differ from each other either.
+- Whether these gains survive search is being played now.
+
+Data: [with search](results/tens/better-network-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
+
 ## Playing to win, 130 lines
 
 **Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. [The edge comes from playing behind and level, not ahead](#where-playing-to-win-gets-its-edge). All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.
@@ -1172,6 +1201,30 @@ Two networks for each player learned its own chance from its own play: *logarith
 - **Giving up starts late and loosely.** Go on while the chance is above half of what it was at the start with 90 pieces to come, a quarter with 80, an eighth with 70 and a twentieth with 30. A stricter rule, chance over starting chance at least the share of pieces left, gives up 98% of games and needs 1.49 ± 0.09 times as many pieces as the best rule.
 - **When:** with search, half of the games given up go by piece 41 and a quarter by piece 26. [The same for 8 and 9 or more](results/restarts-when.csv).
 - **Counting:** 600,000 games without search and 40,000 with, seeds 8,000,000 on. The rule comes from 300,000 of those without search and is scored on the others. Tens are counted by the exact chance once it's known, and the player's chance is held there from then on. The kinder figures are calculated. The factor itself was [checked by play](#playing-for-n-or-more-tetrises-first-round). [All rules](results/ten-restarts.csv).
+
+### A player that knows it may start again: little to gain for perfect tens
+
+**Neither a better rule for giving up nor moves made with restarts in mind looks worth 3%, so no network was trained for it.** Today's best player needs 5,737 ± 50 pieces for each perfect ten, with every piece of every hunt counted. It plays for the chance alone, and a rule on top gives hunts up.
+
+**Where the pieces go,** in 20,000 of its hunts (deals 52,000,000 on, played by Turbo3):
+
+| Hunts that | Share of hunts | Share of pieces |
+|---|---:|---:|
+| are given up by the rule | 75% | 61% |
+| are lost before the rule gives them up | 7% | 7% |
+| get to an end that can be counted | 18% | 32% |
+
+98% of all pieces are in hunts that make no ten. The waste is early: 33% of all pieces are played with over 80 to come and 60% with over 60. Mostly it isn't bad judgement but the price of finding a good start.
+
+**A better rule by the chance and the pieces left saves nothing:** +0.4 ± 0.8% pieces against today's, worked out on each half of the hunts and scored on the other. The best is very flat. It gives up 85% of hunts and spends 33 pieces on each, where today's gives up 75% and spends 58, for the same pieces a ten. So someone hunting may drop poor starts much sooner at no cost, or play on if they'd rather. Stopping when the counted chance isn't worth the pieces left saves 0.06%.
+
+**Different moves, tried without search:** the same network alone, 400,000 hunts to learn from and 360,000 others to play. A small network learned what going on from each board will cost, in pieces and in chances thrown away by giving up, and landings were chosen by the chance less that.
+
+- **The board says little that the chance doesn't.** Between boards with the same chance and pieces left, the cost to come differs by 0.6 to 1.5 pieces, where the chance itself is worth 56 to 143.
+- **By its own reckoning, which flatters it, the changed moves save 2.1% of the pieces.** Played, they need 5.8 ± 2.6% more. With half the correction it's 0.7 ± 2.0% fewer.
+- **What it can't rule out:** a gain of up to about 4.6% by the played games alone, one step of improvement only, and a player without search. It agrees with [the check at 7, 8 and 9 or more](#playing-for-restarts-without-training-for-them), which found no gain either.
+
+So for pieces a ten, what counts is a better chance a hunt. [Rules and shares](results/tens/restarts/rules.txt), [fit](results/tens/restarts/fit.txt), [played](results/tens/restarts/played.txt), [`tools/tenrules.py`](tools/tenrules.py), [`src/tenquit.c`](src/tenquit.c), [`tools/tenquit.py`](tools/tenquit.py). Asked for by the coordinator, on paper before any training: under about 3% each was the mark to stop. Turbo6.
 
 ### How kind is a deal? The chance of ten from the pieces alone
 
@@ -8534,6 +8587,7 @@ Tetrises. Below 0 fewer is better dealing: at −5 it makes 35% fewer than the f
   | +20 | Fixed strength | 10^40, 10^46 | 270, 280 | 2.65 | 86% |
 
   A deal counts as noticeable if a piece has odds of 1 in 4 or more, or one has under 1 in 70: Turbo5's rule, [`tools/feelpoints.py`](tools/feelpoints.py). Games at −5 last 169, 188 and 200 pieces, and those at +5 and +20 about 340. The same 2,000 games a level, replayed with every deal's odds kept; all 18,000 came out the same. [Figures](results/luck/points-same-push/knows-push-left-feel.csv).
+- **A steadier fit doesn't mend +20.** One more try: four rounds of 6,000 games spread evenly over the levels, weights averaged within and between rounds. Its forecast at +20 is closer on held-out games, about 40 points out against 53, and it plays the same. On the same draws it's −0.08 ± 0.06 Tetrises against the first at +20, 0.64 ± 0.04 behind the allowance, −0.03 ± 0.04 at +5 and −0.03 ± 0.14 at −5. So less noise of that size isn't the answer, and why +20 is behind stays open. [Games](results/luck/points-same-push/knows-push-left-steadier.csv.gz), [network](results/luck/points-same-push/knows-push-left-steadier.bin).
 - **It hadn't fully settled.** Rounds 1 to 7 wobbled between 30.0 and 30.5 Tetrises at +5. Round 7 was named for the test before it was trained.
 - **Not tested:** other levels, a weaker player, endless play, and time on a phone.
 

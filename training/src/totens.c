@@ -4,6 +4,7 @@
                                           the last Tetris or a top-out. It starts from an empty board with GO to make. tools/totens.py turns them into pieces to a finish, restarts counted.
    totens train PLAYER SEED UPDATES OUT   self-play from PLAYER: OUT.bin and OUT.rule, the running average of the last updates
    totens rule PLAYER FIRST GAMES OUT     from a counting network, the rule file that makes it a network of the kind below, by GAMES games from each number to go
+   EXTRA=n: a top-out costs n pieces besides the race that starts over. SHOW=1 prints every board after a landing, and the pieces still expected
    PLAYER is NET.bin:A:B, a network that counts Tetrises, told that A x Tetrises to go + B pieces are left, or NET.bin:FILE.rule, a network of this kind
    LOOK=n: the best n landings are judged again by the mean over all seven next pieces of the best reply, as the app does. 0: the best landing at once
 
@@ -12,7 +13,7 @@
    Build: -DCAP=340 -DTETRIS_ONLY=1 -DSURVIVAL=0 -DWIDTH=16 -DSPATIAL=1 -DDELTA=2 -DCACHES=2 -DFAST=1 -DSWIFT=1 -DDECAY=0 -DBANDROWS=5 -DROLL=0 -DSLIDING=0 */
 #include "zen.c"
 enum {Goal=10};
-static int racer,told[Goal+1],ahead;static float each=12.9f,base[Goal+1],lost; // racer: a network of this kind. lost: what a top-out is worth to it
+static int racer,told[Goal+1],ahead;static float each=12.9f,base[Goal+1],lost,extra; // racer: a network of this kind. lost: what a top-out is worth to it
 static void rule(const char *name){
  FILE *f=fopen(name,"r");assert(f&&fscanf(f,"%f",&each)==1);for(int k=1;k<=Goal;k++)assert(fscanf(f,"%d %f",told+k,base+k)==2&&told[k]>0&&told[k]<=CAP);fclose(f);
 }
@@ -23,7 +24,7 @@ static void player(const char *text){
 }
 static float says(Board b,int n){Cache c;b.horizon=n<1?1:n;return cached(&b,&s.target,&c);}
 static float worthNow(const Board *b,int go){return go?says(*b,told[go])-base[go]:0;} // -pieces to come / q
-static void emptyWorth(void){Board b={0};lost=worthNow(&b,Goal);}
+static void emptyWorth(void){Board b={0};lost=worthNow(&b,Goal)-extra/each;}
 // What a landing is worth, in thousands of points or their like. go: to make before it. left: pieces the counting network is told, after it
 static float landing(const Board *a,int go,int left){
  if(racer)return a->finished?lost:worthNow(a,go-(a->tetrises>0));
@@ -46,10 +47,11 @@ static float best(const Board *b,int piece,int go,int left,Board *to){
   k=pick;}
  if(to)*to=a[k];return u[k];
 }
+static int show;
 static void play1(int go,long first,int games){
  for(int g=0;g<games;g++){
   Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int k=go,t=0,other=0,cells=0,dead=0;
-  while(k&&!dead&&t<20000){Board a;best(&b,nextPiece(&p),k,told[k]-1,&a);t++;dead=a.finished;if(a.tetrises)k--;else other+=a.linesCleared;b=a;}
+  while(k&&!dead&&t<20000){Board a;best(&b,nextPiece(&p),k,told[k]-1,&a);t++;dead=a.finished;if(a.tetrises)k--;else other+=a.linesCleared;b=a;if(show){printf("piece %d, %d to go, expected %.1f%s\n",t,k,k&&racer?-worthNow(&b,k)*each:0,dead?", topped out":"");for(int y=0;y<20;y++)if(b.rows[y]){for(int x=0;x<10;x++)putchar(getCell(&b,y,x)?'#':'.');puts("");}}}
   for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);
   printf("%ld,%d,%d,%d,%d,%d\n",first+g,!k,t,go-k,other,cells);
  }
@@ -95,6 +97,6 @@ static void trainer(char **v){
  }
 }
 int main(int c,char **v){
- assert(c==6);init(c>3?atoi(v[3]):1);player(v[2]);if(racer)emptyWorth();ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;
+ extra=getenv("EXTRA")?atof(getenv("EXTRA")):0;show=getenv("SHOW")!=0;assert(c==6);init(c>3?atoi(v[3]):1);player(v[2]);if(racer)emptyWorth();ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;
  if(!strcmp(v[1],"rule"))makeRule(atol(v[3]),atoi(v[4]),v[5]);else if(!strcmp(v[1],"play"))play1(atoi(v[3]),atol(v[4]),atoi(v[5]));else trainer(v);
 }

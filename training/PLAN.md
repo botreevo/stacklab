@@ -2750,19 +2750,20 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
-## How to spend push in points games (fixed 25 December, 06:42 UTC, before any game on its draws)
+## A trained dealer for points games (fixed 25 December, 07:46 UTC, before any game on its test draws)
 
-Which way of dealing helps or hurts most at the same measured push, in the 130-line game? Asked for by the coordinator, for [target B](#what-counts-decided-by-andrew-23-december-sydney). Turbo6.
+**This takes the place of six hand-made ways of dealing** I'd planned at 06:42 UTC. Andrew wants a trained network instead, so they were dropped before any of them was scored. Turbo6, with the same shape as Turbo5's for hunts.
 
-- **Two questions at once.** *What is a piece worth?* Today it's points over the next 100 pieces. The other is Tetrises to the end of the game, by the record network. A top-out costs all of the rest, which 100 pieces don't show, so I expect most from it below 0. *How do the odds follow from worth?* Today x goes in step with worth. **The rule for the cost** gives the most expected worth for its mean square of x: x_i = 7 s p_i (w_i less the average of w under p), p being the odds themselves. For a small push the two are the same. For a large one it spends nothing more on a piece that's already unlikely.
-- **Six ways:** both worths by both rules, and both worths with [the same push in every deal](RESULTS.md#luck-counted-as-push), x in step with worth.
-- **Games:** 500 for each way at five strengths a side, on the same draws, 800,000 on. `nes-value` plays greedily and is never told its luck, as when the strengths were set.
-- **Measure:** Tetrises, with NES points, games that ended early, luck dealt, and pieces beside them. Each way's figure at levels -10, -5, -2, +2, +5 and +10 is read from a smooth curve through its strengths at a push of 0.0425 times the level, as the strengths were. Errors come from drawing the games again, all ways together.
-- **A way beats today's at a level** by more than three errors of the difference. The best is then played on fresh draws at its own strengths, 2,000 games, before anyone relies on it.
-- **Total push a game is shown too.** Push is an average over deals, so a way that keeps a lost game going would look cheaper than it is.
-- **Seen before this was fixed:** 40 games on draws 700,000 on, at one or two strengths of five ways, to test the program. They hint that the rule for the cost gains above 0. With the old settings the program plays 40 games exactly as before.
-- **Later, by what this shows:** worths learned from games dealt with the luck itself, and [the coordinator's rule](#what-counts-decided-by-andrew-23-december-sydney), odds in proportion to E[exp(K x result)]. Then hunts below 0.
-- `RULE=cost` in [`src/push.h`](src/push.h), [`tools/pushrules.sh`](tools/pushrules.sh), [`tools/pushrules.py`](tools/pushrules.py).
+- **What it learns:** one number U for a board and a strength s: the Tetrises to come in the 130-line game when luck is dealt at s, less the price of the push to come, 1/(2s) times the mean square of x a deal.
+- **How it deals:** x_i = 7 s p_i (U_i less the average of U under p), where U_i is for the board after the player's landing of piece i and p = softmax(x). That has the most U for the price, and there's no other rule in it. It's solved from no push, so equal pieces keep equal odds.
+- **One formula from -20 to +20.** s below 0 hurts, 0 is even odds, and both U and the odds are smooth in s, through 0 too. A smooth curve gives the s for each level's push, 0.0425 times the level.
+- **Size:** 32 units on the 128 numbers behind `nes-value`'s answer, the lines left and s: 4,705 weights. `nes-value` stays as it is.
+- **Training:** the player is fixed, so a board's target is exact over all seven pieces. To it is added how the rest of the game went against what was said of it. 1,500 games dealt by today's rule at random strengths, then three rounds of 3,000 dealt by the dealer so far. [`tools/dealer.sh`](tools/dealer.sh), [`src/dealer.h`](src/dealer.h), [`src/dealer.c`](src/dealer.c), [`tools/dealertrain.py`](tools/dealertrain.py).
+- **Test:** beside today's rule at -20, -10, -5, -2, -1, +1, +2, +5, +10 and +20, 1,000 games each on the same draws, 800,000 on. `nes-value` plays greedily and isn't told. The strengths come from other draws, 900,000 on. Today's are [the approved ones](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it).
+- **Measure:** Tetrises, at a push within 3% of each other, or I say so. NES points, games ended early, luck dealt, pieces, and total push a game are beside it. **It's better at a level by over three errors,** and better as a dealer if it's better at some levels and worse at none. If so, a weaker player is next, to check the dealing.
+- **Not settled:** push is an average over deals, so by the letter a longer game earns more of it. Turbo5's hunts count that. This first version doesn't, as below 0 it would pay the dealer to keep a lost game going. It's the first variant to try.
+- **I expect** a little above 0, where games go nearly as well as they can anyway, and more below, as today's worth sees only 100 pieces ahead.
+- **Seen before this was fixed:** trials of the programs on up to 150 games and draws 700,000 on, too small to say anything.
 
 ## Does the simple version work on a good network? (fixed 25 December, 03:35 UTC, before any of its games)
 

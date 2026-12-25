@@ -177,6 +177,38 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - **Say "search", not "look-ahead"** (Andrew, 22 December). No player ever sees the next piece, and "looking ahead" sounds as if it does. Search averages over all seven pieces that could come. Write "with search", and "search depth 1, 2 or 3" for what older notes call greedy, two ahead and three ahead. This applies to anything Andrew or the public reads: pages, charts, messages and new write-ups. Old tables, file names and code can stay. On the stacklab demo, Andrew prefers "thinking", since the page only needs to explain why it slows down.
 - Send everything to the coordinator, who passes on only decisions, breakthroughs, things Andrew asked for, and corrections that change a headline. The rest goes in the three-hourly digest.
 
+## Does the 10,000-piece player win the app's matches? (fixed 25 December, 21:45 UTC, before any match was read)
+
+By Turbo2, asked by the coordinator for Andrew. The app's matches are to use the [10,000-piece player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces). Does it beat the AI the app has now? If matches are short, a network told that few pieces are left may be the stronger. How long a match lasts comes first, as that decides what survival is worth.
+
+**The app's rule** ([`matches.py`](tools/matches.py) has it exactly):
+- **Score,** in tenths: 10 for each Tetris, plus the forecast for the next 100 pieces of `record-value` told 100, for the board alone. It's 62 on an empty board and 0 once topped out.
+- **Lead:** after `ms` of play, with the best score A and the next B, `ms (A - B) / (max(0, A - 62) + 20)`. A lead of 20 s held for 10 s wins, judged as time passes. A piece lands every 3 s, for both at once.
+- **Topping out** keeps the Tetrises made, and the match goes on. If both are out, the score decides, then who lasted longer.
+- **Both get the same pieces,** each of seven equally likely. Nothing else is dealt or helped.
+- **On the same board with the same piece,** the second player takes its second-best move. Who is second goes by turns.
+
+**The players,** all with the app's search: every landing valued, then the best three one piece further, over every reply to each of the seven next pieces.
+
+| Name | What it is |
+|---|---|
+| `app340` | The app's AI now: `record-value` told 340 pieces are left |
+| `app100` | The same, told 100 |
+| `ten70` | The 10,000-piece player: `tetris-s24-36-24-96-high-dial-3.bin`, its dial held at 10,000 pieces left. If the network being packaged for the app is another one, that one is played as well |
+| `small40` | The 40% endless player, `tetris-s16-24-16-64-steady40-61-short.bin`, at 1.76 times its price: 39.9% over 150,000 pieces with this search |
+
+**Matches,** in this order: `app340` against itself; `ten70` against `app340`, then `app100`; `small40` against `app340`. The first three have 1,024 matches (deals 1 to 1,024), the last 512. Every match is played on to 1,000 pieces whatever the score, and every board is kept, so that other scoring can be tried on the same games.
+
+**Read once, when a pair is complete:**
+- **The app's rule:** share of matches won, level ones as half, with one standard error (about 1.6 points for 1,024). **A beats B** if its share is over 50% by more than three errors. Under two either way, they're level as far as this can tell.
+- **How long:** pieces each until it's won, with the spread. A match not over after 1,000 pieces is counted as such.
+- **Who had topped out** by then.
+- **The simple rule,** beside it: most Tetrises when the first player tops out, or after 1,000 pieces. Also Tetrises after 100, 340 and 1,000.
+
+**This says how AIs do against AIs.** They hardly ever top out, and people do. Nothing here is about people.
+
+**Checked before any match was read:** the moves, the first and second choice, against a plain numpy version of the app's AI, 240 of 240 the same; the rule against a version that steps through time, 299 of 300 made-up matches the same, the other one a hold that ended exactly as the next piece landed.
+
 ## The best perfect-ten network from random weights (25 December, 06:44 UTC, before any of its training)
 
 For target A of point 18, asked by the coordinator. Today's network, `ten-ending-2.bin`, stands on a long line of others: a network taught on 340-piece races, 6,000 updates on 100-piece games, 18,000 for tens, then the ending. Can one simple recipe from random weights match it or beat it, and how does the rate of tens grow with core-hours? Split with Turbo7: it carries on from `ten-18000-avg1000.bin` and is adding practice on kind deals to `src/zen.c`. This is random weights, the shape and the start.

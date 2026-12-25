@@ -2943,6 +2943,8 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### 43 million Tetrises a life at a 40% rate, for about 100 µs a move
 
+**Newer and sharper, 25 December: 37.7M Tetrises a life (27.0–52.6M), from [ten fresh seeds](#seed-54s-longer-trained-network-in-its-place-no-better).** That range includes the error of the check on real deaths, and the one to compare it with is 29.2–63.0M for the 42.9M below. The two agree. Below is the first measurement, on four seeds.
+
 **The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play. [A check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) held, and with that check's own error added the range is **29–63M**.
 
 | Seed | Tetrises a life | Tetris rate | Deaths at the last stage |
@@ -2972,7 +2974,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 | `steady40-54-long` | 44.2, 31.7, 44.6, 51.9, 36.2, 43.1, 34.4, 38.5, 35.3, 36.7 | 38.9M (35.7–42.3M) | 40.00% | 144.7 |
 
 - **The lead it had with less search is gone.** That was 1.25 times (1.05–1.50) with best 3 above -14.6, on two seeds, and it was level with the usual search. A lead of 1.25 is outside the range here.
-- **A sharper figure for the record player:** 37.7M on these ten seeds, with 1,698 replayed deaths, against 42.9M (34.7–52.9M) on its first four, with 149. The two agree. The range here leaves out the [error of the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected), which is larger.
+- **A sharper figure for the record player:** 37.7M on these ten seeds, with 1,698 replayed deaths, against 42.9M (34.7–52.9M) on its first four, with 149. The two agree. **With the [error of the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) added, the range is 27.0–52.6M,** where 42.9M's is 29.2–63.0M. Most of it is now that check's error, about 16%, against 4.5% from the replays, so more replay seeds would hardly narrow it.
 - **Two starts, one level.** Trained alike from different random weights, the two end up alike at this search, so the 43 million player wasn't one lucky start.
 - **Same search for both:** `3@-16+2x3@-12`, pruner at 90%, prices 1.77 and 1.81 times their own. Time is five rounds turn about on one idle core, 1.007 ± 0.017 times, on a slower machine than the 102 µs above.
 - **Played on three machines.** The two that joined first repeated the opening stages of a finished life count for count.
@@ -3047,13 +3049,13 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 | Tetris rate | Network | Tetrises a life | Pieces a life | µs a move, scaled | as timed here | Deaths at the last stage |
 |---:|---|---:|---:|---:|---:|---:|
 | 30.1% | `steady40-61-long` | 53.4M (36.4–78.5M) | 1.8 billion | 107 | 144 | 45 |
-| 39.9% | the same | 42.9M (34.7–52.9M) | 1.1 billion | 102 | 138 | 149 |
+| 39.9% | the same | 42.9M (34.7–52.9M); newer, ten seeds: 37.7M (34.5–41.1M) | 1.1 billion | 102 | 138 | 149 |
 | 50.0% | the same | 11.1M (9.1–13.5M) | 220 million | 105 | 142 | 181 |
 | 55.0% | the same | 2.7M (2.4–3.1M) | 49 million | 101 | 96, on another machine | 474 |
 | 59.9% | `high-dial-1` | 0.79M (0.69–0.92M) | 13 million | 95 | 128 | 756 |
 | 60.2% | `high-dial-3` | 0.72M (0.63–0.82M) | 12 million | 97 | 132 | 786 |
 
-- **All are replay estimates,** two seeds each and four at 40%. 55% was added by Turbo8, the same way. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M, 50% is 7.6–16.1M and 55% is 1.9–3.8M.
+- **All are replay estimates,** two seeds each and four at 40%. 55% was added by Turbo8, the same way. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M (27–53M by the newer ten seeds), 50% is 7.6–16.1M and 55% is 1.9–3.8M.
 - **30% isn't shown to be better than 40%:** 1.25 times, 0.80 to 1.93. Its error is 19.6%, just under the 20% I'd set, and its seeds had 19 and 26 deaths at the last stage, under the 30 wanted for trusting one alone.
 - **The network was trained for 40%.** At 30, 50 and 55% it only gets another price on dying: 4.25 times its own, a quarter and a thirtieth of it. One trained for either rate might live longer there, so these are what we have, not the most possible. At 50% [a small pair showed no gain from that](#training-for-50-makes-no-more-at-50-than-the-40-network-at-another-price).
 - **60% is other networks,** the two seeds of the dial for high rates, as this one tops out at about 59%. So the step from 50 to 60% is partly a change of network. The two aren't shown to differ, and neither is picked.

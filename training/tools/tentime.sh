@@ -1,0 +1,17 @@
+#!/bin/bash
+# Perfect tens against time a move (PLAN.md): whole games of one setting of src/tentime.c.   tools/tentime.sh OUT NAME FIRST GAMES [CORES]
+# NAME is a line of tools/tentime.txt (or SETTINGS=file): name top within SHAPE1 [TWO SHAPE2 [THREE SHAPE3]]. Files of 250 games in OUT, NAME-FIRST.csv and .trace (tools/tentime.py); finished ones are kept: run it again to go on.
+# TIMING=1 plays the GAMES once, one job at a time, and prints average and median ms a move. Needs build/table10.bin (make test-ten makes it, about 7 minutes on 4 cores).
+set -e; mkdir -p $1; export O=$(cd $1 && pwd) NAME=$2; cd "$(dirname "$0")/.."; [ -s build/table10.bin ] || make build/table10.bin
+F="-std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DCAP=100 -DCLOCK=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DSPREAD=1 -DKNOWNI=1 -DEVENLY=1 -DCACHES=3 -DTEN=1 -DPRUNER=1"
+[ -x $O/tentime ] || { gcc $F src/tentime.c -lm -o $O/tentime.x; mv $O/tentime.x $O/tentime; }
+export MARGIN=1 PRUNE=8,.95 REPLIES=3 TEN_TABLE=$PWD/build/table10.bin PRUNER_NET=$PWD/models/pruner/tetris-only-1-24000-avg3000-medium.net M=models/hundred/ten-ending-2.bin
+read -r n top within s1 two s2 three s3 < <(grep "^$2 " ${SETTINGS:-tools/tentime.txt}); [ "$n" = "$2" ]
+[ "$top" = 0 ] || export ONE="$top $within" SHAPE1=$s1; [ -z "$two" ] || export TWO=$two SHAPE2=$s2; [ -z "$three" ] || export THREE=$three SHAPE3=$s3
+if [ "$TIMING" ]; then TRACE=$O/$2.timing $O/tentime $3 $4 $M > $O/$2.timed; python3 - $O/$2.timing $2 <<'P'
+import sys,struct,statistics as s
+t=[x[3]*1e3 for x in struct.iter_unpack('4f',open(sys.argv[1],'rb').read()) if x[0]>0]; print(f'{sys.argv[2]},{len(t)},{sum(t)/len(t):.3f},{s.median(t):.3f},{sorted(t)[int(.9*len(t))]:.2f},{sorted(t)[int(.99*len(t))]:.1f},{max(t):.0f}')
+P
+exit; fi
+one(){ o=$O/$NAME-$1; [ -f $o.csv ] && return; TRACE=$o.trace.t $O/tentime $1 250 $M > $o.t && [ $(wc -l < $o.t) = 251 ] && mv $o.trace.t $o.trace && mv $o.t $o.csv || { echo "FAILED $NAME $1" >&2; exit 255; }; }; export -f one
+seq $3 250 $(($3+$4-1)) | xargs -P${5:-4} -I{} bash -c 'one {}'

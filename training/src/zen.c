@@ -400,13 +400,20 @@ static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's targe
 }
 #if TEN
 static float kindMean[N],kindRatio[N]; // KINDDEALS, below
+#if TEACHER
+static float taughtValue[N];
+#endif
 // The target is the logarithm of the chance averaged over the seven pieces. A change of d in the next board's logarithm moves it by d
 // times that board's share of the average, so the trace carries each correction back with that weight.
 static void tenTargets(const int *death){
  static float V[N];
  for(int i=N-1;i>=0;i--){
   Board b=buf[i].b;Cache c;float p,mean=kindRatio[i]>0?kindMean[i]:expected(b,&p,0)*1000/TENPAY,y=mean>0?logf(mean)+TENSHIFT:TENFLOOR;int k=i+Streams;
+#if TEACHER
+  V[i]=taughtValue[i];
+#else
   V[i]=evaluate(&b,&s.target,&slow,&c);
+#endif
   if(V[i]<TENFLOOR)V[i]=TENFLOOR;
   if(!death[i]&&k<N&&mean>0)y+=TRACE*(kindRatio[i]>0?kindRatio[i]:1)*(tenChance(V[k])/mean)*(buf[k].y-V[k]);
   buf[i].y=y<TENFLOOR?TENFLOOR:y>TENSHIFT?TENSHIFT:y;buf[i].alive=1;assert(isfinite(y));
@@ -550,9 +557,30 @@ static Board aheadMove(const Board*b,int q,float*worth){
  *worth=aheadBest(a,u,m,b->horizon-1,TENAHEAD,TENAHEADTOP,&pick);return a[pick];
 }
 #endif
+// TEACHER=1, with TEN and KINDDEALS: the average of other networks, fixed, named by GUESTS in the environment (guests.h), takes the place of this one's own word on what boards are worth. Of a piece's
+// landings this network's TEACHERTOP best are valued by the average, which picks among them for the training games. A target is the mean of those over the seven pieces, and the trace's corrections are the average's too.
+#ifndef TEACHER
+#define TEACHER 0
+#endif
+#if TEACHER
+#ifndef TEACHERTOP
+#define TEACHERTOP 3
+#endif
+#include "guests.h"
+static float teacherSays(Board b,int n){b.horizon=n;return guestsSay(&b)/guests;}
+static Board taughtMove(const Board*b,int q,float*chance){
+ Board a[MAXC];float u[MAXC];int m=choices(b,q,a),n=b->horizon-1,to=-1;*chance=0;
+ for(int j=0;j<m;j++)u[j]=a[j].finished?0:forecast(a[j],n,NULL);
+ for(int c=0;c<TEACHERTOP&&c<m;c++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]<=0)break;u[i]=-1;float v;if(!tenKnown(a+i,n,&v))v=tenChance(teacherSays(a[i],n));if(to<0||v>*chance)*chance=v,to=i;}
+ if(to<0){Board x=*b;x.finished=1;return x;}return a[to];
+}
+#endif
 static Board kindMove(int i,int j,const Board *b){
  Board seven[7];float chance[7];double odds[7],mean=0,sum=0;
-#if TENAHEAD
+#if TEACHER
+ taughtValue[i]=teacherSays(*b,b->horizon);
+ for(int q=0;q<7;q++){seven[q]=taughtMove(b,q,chance+q);mean+=chance[q]/7.;}
+#elif TENAHEAD
  for(int q=0;q<7;q++){seven[q]=aheadMove(b,q,chance+q);chance[q]=seven[q].finished?0:chance[q]/TENPAY;mean+=chance[q]/7.;}
 #else
  for(int q=0;q<7;q++){seven[q]=move(*b,q,b->horizon-1);chance[q]=seven[q].finished?0:forecast(seven[q],b->horizon-1,NULL)/TENPAY;mean+=chance[q]/7.;}

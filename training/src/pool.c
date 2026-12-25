@@ -104,6 +104,9 @@ int main(int argc,char**argv){
 #if TEN
  tenSetup();
 #endif
+#if TEN && KINDDEALS && TEACHER
+ guestsOpen();assert(guests);
+#endif
 #if LABELS
  labelsOpen();
 #endif

@@ -398,7 +398,7 @@ These games were used for nothing else. The players had the same deals, starting
 Times are for one server core in C, over 600 games. The longest moves are counts with 10 pieces left or fewer, the same for both. Before that the longest is 14 ms against 249. [By quarter](results/tens/third-piece.csv), [times](results/tens/third-piece-times.csv).
 
 - **The chance shown for this player is right.** Tested once on 100,000 other games, which made 1.100 ± 0.010%. Every range of pieces to come is within 1.7%, and 2 of 50 finer bands are off by more than three errors, both showing too much for a board that's nearly lost. [By range](results/tens/chance-third-piece-bands.csv), [near the end](results/tens/chance-third-piece-near.csv).
-- **A slow phone needs a time limit.** In plain JavaScript slowed 6 times, a move typically takes 0.8 s, but 1 in 8 takes over 3 s and the longest took 9.6. Stopping at 3 s costs about 1.3 ± 0.6% of the perfect tens, a quarter of the gain. [The table](app-luck/README.md#the-best-players-landing).
+- **A slow phone needs a time limit.** In plain JavaScript slowed 6 times, a move typically takes 0.8 s, but 1 in 8 takes over 3 s and the longest took 9.6. Stopping at 3 s, the count at the end included, costs about 3.1 ± 0.7% of the perfect tens there, and leaves it about 2% ahead of the counting player without a limit, or 4% with the same one. A fast computer loses nothing. [The tables](app-luck/README.md#the-best-players-landing).
 
 **Where it gains,** move by move, from 19,576 positions. It added up to 5.4 ± 1.4% before the games were played:
 

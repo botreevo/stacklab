@@ -1143,6 +1143,24 @@ If a separate layer of outputs is needed for honest chances, as in step 1, it's 
 
 **Time,** on four cores once step 1 is finished: about 1 hour to build and test, 4 to 6 hours for three runs side by side of 48,000 updates (as many as step 1's two rounds, at .3 to .45 seconds each), and 2 hours of checks. So 7 to 9 hours if the first round passes, and about 6 more if it needs a second, as step 1 did. The unknown is whether 64 sums made for best play can also hold what matters to a weak player. The first hour of training shows that at t = .2 and .4, and a wider network, which step 1 is already testing, is the answer if they can't.
 
+## A stronger perfect-ten network: longer training, and practice on kind deals (fixed 25 December, 07:15 UTC, before any of its training)
+
+Asked by the coordinator, for [point 18's first target](#what-counts-decided-by-andrew-23-december-sydney): more perfect tens at level 0 than today's 1.102%. Turbo7 trains on from today's network. Turbo4 starts from random weights and looks at the shape.
+
+**Why the network, and why these two:**
+- **It had little training.** The network under today's player had 18,000 updates and was still gaining: [0.032 to 0.048% of plain tens](RESULTS.md#playing-for-a-perfect-ten) from 3,000 to 18,000. The best 340-piece network had 105,600.
+- **Nearly all of its practice is on lost games.** With even deals, 1,000 decisions reach about one board in the last ten pieces that can still make ten. With **kind deals** they reach about 15.
+
+**Kind deals** (`KINDDEALS=1` in [`zen.c`](src/zen.c)): each piece is dealt with odds in proportion to the chance of ten after its best landing, to a power drawn for each game between 0 and 1. At 1 the boards come as often as games that make ten pass through them, which is also how much a choice there counts. The targets still average the seven pieces evenly, and the trace is multiplied by even odds over the odds dealt, so what's learned is the chance under even deals. [Checked](tests/kinddeals.c): the means agree to 4e-7 and the weighted draws average what even deals do. It costs no extra moves.
+
+**First check: does it teach faster than training longer in the old way?**
+- **Four runs,** one core each, from `ten-18000-avg1000.bin` with a fresh optimiser: even deals and kind deals, seeds 101 and 102. 12,000 updates at a rate of .001, falling to 3% over the last 3,000, and the 1,000-update average is what's judged. Everything else is as that network was trained (a trace of .5).
+- **Judged without search,** by the exact chance of ten from 10 to come (`tenplay`, look 0), on the same 400,000 development deals from 40,000,000, beside the network they start from. The error is about 1.2% of the tens for a network.
+- **Kind deals win** if their two runs together make more tens than the even two by over two errors of the paired difference. **Longer training pays** if the better kind beats the start by over two errors.
+- **Then:** the winner is trained much longer, about 100,000 updates, and only after that is a larger network tried. If neither gains, the network isn't what holds the tens back at this size, and the next try is teaching from the values three pieces ahead, or from six-piece playouts ([TENS.md](TENS.md)).
+- **What decides in the end** is the full player: its search and its time, the ending counted, on the 100,000 deals from 42,000,000 where today's player's games are stored, once for each network picked, then confirmed on fresh deals from 46,000,000. A gain of 5% is five errors there. A gain without search may shrink with it, so nothing is claimed before that.
+- **Time:** trained by about 09:00, judged by about 09:30 UTC.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.

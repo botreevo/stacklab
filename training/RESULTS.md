@@ -8116,6 +8116,30 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Strengths for hunts](results/luck/strengths/hunts.csv), [for points](results/luck/strengths/points.csv), [perfect tens](results/luck/strengths/rates.csv), [the check](results/luck/strengths/check.csv), [push by pieces to come](results/luck/strengths/pieces-to-come.csv), [the plan](PLAN.md#strengths-for-every-luck-level-and-perfect-tens-under-the-approved-design-fixed-25-december-0015-utc-before-any-game-at-these-settings-but-a-test-of-the-program-on-40). [`tools/pushluck.sh`](tools/pushluck.sh), [`tools/luckstrength.py`](tools/luckstrength.py), [`tools/luckrates.py`](tools/luckrates.py).
 
+#### Simple rules for luck in hunts, on paper
+
+**x = a q / (q + c), with a = 1.75 + level / 4, makes the most tens of the short formulas tried for +1 to +12: 36% at +5 against 25% for the approved rule. Above +12 the approved rule stays ahead.** q is the chance of a ten the piece leaves, and x is less its average over the seven. Third from last, a type that works gets a / (1 + c) and one that doesn't gets 0. These are numbers from a model, not games: in the approved rule the model was within about 6% of what play gave from +1 to +10.
+
+% perfect tens at a push of 0.0425 x level:
+
+| Level | c | This rule | 1 + K q | The approved rule |
+|---:|---:|---:|---:|---:|
+| +1 | 0.2373 | 5.2 | 5.1 | 2.2 |
+| +2 | 0.0886 | 11.2 | 10.5 | 4.8 |
+| +3 | 0.0501 | 18.6 | 16.6 | 9.4 |
+| +4 | 0.0336 | 27.1 | 23.5 | 16.2 |
+| +5 | 0.0248 | 36.4 | 30.5 | 25.1 |
+| +6 | 0.0191 | 46.2 | 38.2 | 36.1 |
+| +8 | 0.0114 | 66.3 | 53.9 | 60.0 |
+| +10 | 0.0059 | 83.2 | 69.2 | 80.3 |
+| +12 | 0.0026 | 91.6 | 82.4 | 90.7 |
+
+- **1 + K q** as odds is x = ln(1 + K q). With a factor in front, a x ln(1 + K q), a = 0.5 is best to +6 (35.9% at +5) and larger ones above; it's still behind this rule from +5 up.
+- **A gentler power of q** was tried too, x = a q^m / (q^m + c^m) with m = 0.5 and 0.7, on a grid of a. It wasn't clearly better anywhere from +1 to +12, and stayed behind the approved rule above.
+- **A rule that looks at all seven at once,** x = b p (V - the average of V), with V = (1 + K) q / (1 + K q) and p the odds it leads to, makes about 47% at +5. It has to be solved by repeating it.
+
+[This rule by level](results/luck/strengths/simple-rule-bend.csv), [every setting tried](results/luck/strengths/simple-rules-paper.csv), [`tools/simpledeal.py`](tools/simpledeal.py).
+
 #### Luck counted as push
 
 *Measured before the design was settled: [the approved one](#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) is just above.*

@@ -4034,6 +4034,28 @@ To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace
 
 [Every race](results/time-curve/races), [the table](results/time-curve/curve.csv), [each timing](results/time-curve/times.csv). [`tools/timecurve.sh`](tools/timecurve.sh), [`timecurve_times.py`](tools/timecurve_times.py), [`timecurve.py`](tools/timecurve.py), [`timecurve_plot.py`](tools/timecurve_plot.py).
 
+### A cheap look four ahead: most of the gain at an eighth of the time, but short of the rule
+
+**A look four ahead at 8.35 ms a move adds an estimated 0.149 ± 0.009 Tetrises a race, against 0.078 ± 0.007 for ordinary search given the same time. Its lead, 0.071 ± 0.008, is real but under the 0.08 the [plan](PLAN.md#a-cheap-look-four-ahead-fixed-25-december-0020-utc-after-timing-cheaper-looks-and-comparing-them-with-the-full-one-and-before-any-was-judged-asked-by-the-coordinator) asks for, so neither cheap look passes and none is raced.** These are estimates from positions, not races.
+
+On 512 fresh races, every choice that differs from the record player's was played on beside it 32 times, luck out:
+
+| ms a move | Look four ahead | Ordinary search, same time | Lead (0.08 needed) | Look, less what ordinary search has made in races (0.08 needed) |
+|---:|---:|---:|---:|---:|
+| 8.35 | **+0.149 ± 0.009** | +0.078 ± 0.007 | **+0.071 ± 0.008**, 9.4 errors | about +0.08, a hair under (+0.07 read by eye) |
+| 5.58 | +0.123 ± 0.009 | +0.073 ± 0.007 | +0.049 ± 0.007, 7.1 errors | about +0.06 |
+| about 3 | dropped when picking: +0.075 ± 0.015 on stored calls | | | |
+
+- **The miss is on size, not certainty.** The true lead at 8.35 ms could be 0.08; a race of 1,024 has an error near 0.04, so it couldn't tell 0.07 from 0.08, and would show 0.07 at under two errors.
+- **For scale:** the full look made +0.174 ± 0.039 [in races](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) at 68 ms, and +0.183 on stored calls.
+- **The judge agrees with races for ordinary search:** +0.078 here at 8.35 ms, about +0.07 on [the curve](#one-curve-of-tetrises-against-time-at-340-pieces-past-1-ms-more-time-buys-little).
+- **Picking flattered the looks a little:** they read +0.161 and +0.131 on the calls that chose them.
+- **What makes it cheap:** a quick look three ahead first, which drops hopeless landings; then one reply at the last pieces instead of three, and a narrower share of the pruner's odds there.
+- **Steady:** the values after 10 and 30 pieces agree within 0.01, and the ten largest moves hold 9% of the squares for the looks, 21% for ordinary search.
+- **Limits:** the judge is the same network, and gains are of one change at a time, added up. Times are one job on a quiet machine; in the judging, four at once, the pairs took 9.4 against 8.8 ms and 6.2 against 6.3, so the look at 8.35 had about 6% more there.
+
+Results: [`results/cheap-look/`](results/cheap-look/judged.txt). Programs: [`src/farbank.c`](src/farbank.c), [`src/farlook.h`](src/farlook.h), [`tools/cheaplook.sh`](tools/cheaplook.sh), [`tools/cheapjudge.py`](tools/cheapjudge.py).
+
 ### Can a network learn what the playouts know? A sixth of it, and slowly
 
 **Taught by all 781,118 labelled positions, a network's changed choices capture about a sixth of what a perfect learner would gain: 0.06 of 0.36 Tetrises a race. Doubling the labels adds about 0.014, and nearly twice the weights adds nothing.** So more labels do help, but by under half of what the [plan](PLAN.md#can-a-network-learn-what-the-playouts-know-fixed-23-december-2105-utc-before-any-of-its-fits) asked for to be worth proposing. No races were played.

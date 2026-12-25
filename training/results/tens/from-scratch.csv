@@ -1,15 +1,27 @@
 network,tetris_updates,tens_updates,practice,seconds_on_tens_one_core,games,percent_with_ending,ci95
+7-columns-11000,9600,11000,"even, never gives up",5191,100000,0.4875,0.0240
+7-columns-3000,9600,3000,"even, never gives up",1544,100000,0.3421,0.0196
 7-kindstay-12000,9600,12000,"kind, never gives up",3251,100000,0.4419,0.0229
 7-kindstay-3000,9600,3000,"kind, never gives up",796,100000,0.1969,0.0146
 7-kindstay-6000,9600,6000,"kind, never gives up",1740,100000,0.4042,0.0213
 7-stay-12000,9600,12000,"even, never gives up",3630,100000,0.4573,0.0232
+7-stay-23000,9600,23000,"even, never gives up",7063,100000,0.4686,0.0239
+7-stay-24000,9600,24000,"even, never gives up",7292,100000,0.4569,0.0232
 7-stay-3000,9600,3000,"even, never gives up",830,100000,0.1733,0.0138
+7-stay-36000,9600,36000,"even, never gives up",10199,100000,0.4903,0.0240
+7-stay-48000,9600,48000,"even, never gives up",12866,100000,0.4941,0.0236
 7-stay-6000,9600,6000,"even, never gives up",1868,100000,0.3929,0.0209
+8-columns-11000,9600,11000,"even, never gives up",5113,100000,0.4476,0.0221
+8-columns-3000,9600,3000,"even, never gives up",1517,100000,0.2771,0.0170
 8-kindstay-12000,9600,12000,"kind, never gives up",3400,100000,0.4754,0.0236
 8-kindstay-3000,9600,3000,"kind, never gives up",841,100000,0.2038,0.0152
 8-kindstay-6000,9600,6000,"kind, never gives up",1833,100000,0.4027,0.0213
 8-stay-12000,9600,12000,"even, never gives up",3618,100000,0.4392,0.0221
+8-stay-24000,9600,24000,"even, never gives up",7149,100000,0.5047,0.0247
+8-stay-25000,9600,25000,"even, never gives up",7346,100000,0.4777,0.0236
 8-stay-3000,9600,3000,"even, never gives up",918,100000,0.1680,0.0134
+8-stay-36000,9600,36000,"even, never gives up",9962,100000,0.5059,0.0244
+8-stay-48000,9600,48000,"even, never gives up",12611,100000,0.5237,0.0249
 8-stay-6000,9600,6000,"even, never gives up",1961,100000,0.4120,0.0212
 both-1-5000,4800,5000,"even, gives up lost boards",2480,100000,0.4573,0.0227
 both-2-1000,4800,1000,"even, gives up lost boards",434,100000,0.0000,0.0000
@@ -24,3 +36,7 @@ rows-2-5000,4800,5000,"even, gives up lost boards",984,100000,0.0000,0.0000
 rows-2-6000,4800,6000,"even, gives up lost boards",1165,100000,0.0000,0.0000
 today-18000,,18000,"",,100000,0.5219,0.0244
 today-ending2,,ending2,"",,100000,0.5175,0.0245
+7-columns-11000,9600,11000,"even, never gives up",5191,300000,0.4878,0.0138
+7-stay-23000,9600,23000,"even, never gives up",7063,300000,0.4608,0.0135
+8-columns-11000,9600,11000,"even, never gives up",5113,300000,0.4282,0.0127
+8-stay-25000,9600,25000,"even, never gives up",7346,300000,0.4732,0.0135

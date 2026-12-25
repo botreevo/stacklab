@@ -228,11 +228,11 @@ At 12,000 the two seeds disagree, −0.016 ± 0.032 and +0.036 ± 0.032. The eve
 | 1.5 | 0.448 (12,000 updates) | 0.310 (3,000) | +0.139 ± 0.020 |
 | 2.5 | 0.473 (23,000 and 25,000) | 0.468 (11,000) | +0.006 ± 0.023 |
 
-At 2.5 the seeds disagree: −0.019 ± 0.033 and +0.030 ± 0.031. Columns catches up fast, from 0.14 behind to level in one core-hour, so it may pass later. That's worth a look at 5 core-hours, after the finish. The four networks at 2.5 also play 300,000 more deals, 46,100,000 to 46,399,999, as a tighter reading that doesn't change the choice.
+At 2.5 the seeds disagree: −0.019 ± 0.033 and +0.030 ± 0.031. Columns catches up fast, from 0.14 behind to level in one core-hour, so it may pass later. That's worth a look at 5 core-hours, after the finish. The four networks at 2.5 also play 300,000 more deals, 46,100,000 to 46,399,999, as a tighter reading that doesn't change the choice. **Read 14:00 UTC: still level,** rows less columns +0.009 ± 0.013. The seeds do differ, −0.027 ± 0.019 and +0.045 ± 0.018, so which start a run gets matters more here than the shape. Two seeds can't settle a gap smaller than that.
 
 The curve for rows only so far: 0.448 at 12,000 updates, 0.481 at 24,000, 0.498 at 36,000, 0.509 at 48,000 (4.0 core-hours). The last is 0.013 ± 0.029 behind `ten-18000-avg1000.bin`.
 
-**A falling finish (fixed 13:52 UTC, before it's trained).** Seeds 7 and 8, rows only, from their state at 48,000 updates to 60,000, each twice: at the same rate, and with the rate falling in a straight line to 3% over those 12,000 (`DECAY=12000`). Both take the same hours. Scored without search on 400,000 deals, 46,000,000 to 46,399,999. The finish goes into the recipe if it's ahead at 60,000 by more than two joint standard errors on the two seeds' mean.
+**A falling finish (fixed 13:49 UTC, before it's trained).** Seeds 7 and 8, rows only, from their state at 48,000 updates to 60,000, each twice: at the same rate, and with the rate falling in a straight line to 3% over those 12,000 (`DECAY=12000`). Both take the same hours. Scored without search on 400,000 deals, 46,000,000 to 46,399,999. The finish goes into the recipe if it's ahead at 60,000 by more than two joint standard errors on the two seeds' mean.
 
 **Then, planned but not fixed:** rows with columns to 5 core-hours, against rows only's 60,000. Then the long run, scored at each doubling of core-hours, with the finish if it passes. The last ten pieces need no lesson, as the player counts them out.
 

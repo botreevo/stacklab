@@ -1,0 +1,3 @@
+player,tries,topped_out_pct,pieces_when_finished,pieces_to_a_finish,error,less_the_first,error,lines_otherwise,cells_left
+confirm-340,8000,0.48,148.06,148.61,0.30,,,15.3,39.3
+confirm-rule,8000,2.10,144.63,147.50,0.36,-1.11,0.37,13.8,41.0

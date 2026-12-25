@@ -1,0 +1,100 @@
+/* The race to ten Tetrises: make them in the fewest pieces. A top-out loses the whole race: an empty board, all ten to make again.
+
+   totens play PLAYER GO FIRST GAMES      games FIRST on, a line each: game,finished,pieces,Tetrises made,lines cleared otherwise,cells left. A game is one try: it ends at
+                                          the last Tetris or a top-out. It starts from an empty board with GO to make. tools/totens.py turns them into pieces to a finish, restarts counted.
+   totens train PLAYER SEED UPDATES OUT   self-play from PLAYER: OUT.bin and OUT.rule, the running average of the last updates
+   totens rule PLAYER FIRST GAMES OUT     from a counting network, the rule file that makes it a network of the kind below, by GAMES games from each number to go
+   PLAYER is NET.bin:A:B, a network that counts Tetrises, told that A x Tetrises to go + B pieces are left, or NET.bin:FILE.rule, a network of this kind
+   LOOK=n: the best n landings are judged again by the mean over all seven next pieces of the best reply, as the app does. 0: the best landing at once
+
+   A network of this kind has the same shape. Its input for pieces left is fed told[Tetrises to go]. If U is what it says of a board, the pieces still expected are
+   q x (base[to go] - U). A rule file holds q, then a line for 1 to 10 to go: told, base. With the right bases a counting network is its own first guess.
+   Build: -DCAP=340 -DTETRIS_ONLY=1 -DSURVIVAL=0 -DWIDTH=16 -DSPATIAL=1 -DDELTA=2 -DCACHES=2 -DFAST=1 -DSWIFT=1 -DDECAY=0 -DBANDROWS=5 -DROLL=0 -DSLIDING=0 */
+#include "zen.c"
+enum {Goal=10};
+static int racer,told[Goal+1],ahead;static float each=12.9f,base[Goal+1],lost; // racer: a network of this kind. lost: what a top-out is worth to it
+static void rule(const char *name){
+ FILE *f=fopen(name,"r");assert(f&&fscanf(f,"%f",&each)==1);for(int k=1;k<=Goal;k++)assert(fscanf(f,"%d %f",told+k,base+k)==2&&told[k]>0&&told[k]<=CAP);fclose(f);
+}
+static void player(const char *text){
+ char t[600];snprintf(t,sizeof t,"%s",text);char *c=strchr(t,':');assert(c);*c++=0;FILE *f=fopen(t,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
+ float A,B;if(sscanf(c,"%f:%f",&A,&B)==2)for(int k=1;k<=Goal;k++){int n=(int)(A*k+B+.5f);told[k]=n<2?2:n>CAP?CAP:n;}else{racer=1;rule(c);}
+ build(&s.target,&slow);
+}
+static float says(Board b,int n){Cache c;b.horizon=n<1?1:n;return cached(&b,&s.target,&c);}
+static float worthNow(const Board *b,int go){return go?says(*b,told[go])-base[go]:0;} // -pieces to come / q
+static void emptyWorth(void){Board b={0};lost=worthNow(&b,Goal);}
+// What a landing is worth, in thousands of points or their like. go: to make before it. left: pieces the counting network is told, after it
+static float landing(const Board *a,int go,int left){
+ if(racer)return a->finished?lost:worthNow(a,go-(a->tetrises>0));
+ return .001f*a->score+(a->finished||left<1?0:says(*a,left));
+}
+static int landings(const Board *b,int piece,int go,int left,Board *a,float *u){
+ Board x=*b;x.score=x.linesCleared=x.tetrises=x.finished=0;x.horizon=100;int n=choices(&x,piece,a);
+ for(int i=0;i<n;i++)u[i]=landing(a+i,go,left);return n;
+}
+static float best(const Board *b,int piece,int go,int left,Board *to){
+ Board a[MAXC];float u[MAXC];int n=landings(b,piece,go,left,a,u),k=0;if(!n){if(to){*to=*b;to->finished=1;to->tetrises=to->score=0;}return racer?lost:0;}
+ for(int i=1;i<n;i++)if(u[i]>u[k])k=i;
+ if(go==1)for(int i=0;i<n;i++)if(a[i].tetrises)k=i; // done
+ if(to&&ahead>1&&!(go==1&&a[k].tetrises)){
+  float top=-INFINITY;int pick=k;
+  for(int c=0;c<ahead&&c<n;c++){int i=0;for(int j=1;j<n;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY)break;u[i]=-INFINITY;
+   float v;int then=go-(a[i].tetrises>0);
+   if(a[i].finished)v=racer?lost:0;else{v=0;for(int p=0;p<7;p++)v+=best(a+i,p,then,left-1,0)/7;v+=racer?-1/each:.001f*a[i].score;}
+   if(v>top){top=v;pick=i;}}
+  k=pick;}
+ if(to)*to=a[k];return u[k];
+}
+static void play1(int go,long first,int games){
+ for(int g=0;g<games;g++){
+  Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int k=go,t=0,other=0,cells=0,dead=0;
+  while(k&&!dead&&t<20000){Board a;best(&b,nextPiece(&p),k,told[k]-1,&a);t++;dead=a.finished;if(a.tetrises)k--;else other+=a.linesCleared;b=a;}
+  for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);
+  printf("%ld,%d,%d,%d,%d,%d\n",first+g,!k,t,go-k,other,cells);
+ }
+}
+static void makeRule(long first,int games,const char *out){
+ double pieces[Goal+1]={0},dead[Goal+1]={0};
+ for(int k=1;k<=Goal;k++)for(int g=0;g<games;g++){Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int go=k,d=0;while(go&&!d){Board a;best(&b,nextPiece(&p),go,told[go]-1,&a);pieces[k]+=1./games;d=a.finished;if(a.tetrises)go--;b=a;}dead[k]+=(double)d/games;}
+ double whole=pieces[Goal]/(1-dead[Goal]);Board empty={0};FILE *f=fopen(out,"w");assert(f);fprintf(f,"%g\n",each);
+ for(int k=1;k<=Goal;k++){double all=pieces[k]+dead[k]*whole;fprintf(f,"%d %.6f\n",told[k],says(empty,told[k])+all/each);printf("%d to go: told %d, %.1f pieces, topped out %.2f%%\n",k,told[k],all,100*dead[k]);}
+ fclose(f);
+}
+typedef struct {Board b;float y;} Seen;
+static void trainer(char **v){
+ unsigned seed=atoi(v[3]);int updates=atoi(v[4]);assert(racer);s.net=s.target;build(&s.net,&online);ahead=0;
+ static Board on[Streams];static int go[Streams];static Seen got[N];static float value[N],hope[N];static int then[N],who[N];static Net mean;double kept=0;
+ Pieces own={seed^0x1b2f77u};for(int i=0;i<Streams;i++)go[i]=1+i%Goal;
+ float peak=getenv("TRAIN_RATE")?atof(getenv("TRAIN_RATE")):.0002f;double t0=now(),miss=0;long tries=0,wins=0,pieces=0;int at=0;emptyWorth();
+ for(int up=1;up<=updates;up++){
+  int last[Streams];memset(last,-1,sizeof last);
+  for(int i=0;i<N;i++){
+   int j=at;at=(at+1)%Streams;Board b=on[j],seven[7];float sum=0;int k=go[j];
+   for(int p=0;p<7;p++){float u=best(&b,p,k,0,seven+p);sum+=(k==1&&seven[p].tetrises?0:u)/7;}
+   got[i].b=b;who[i]=k;value[i]=worthNow(&b,k);hope[i]=sum-1/each;then[i]=-1;if(last[j]>=0)then[last[j]]=i;
+   Board a=seven[nextPiece(&stream[j])];pieces++;last[j]=i;
+   if(a.tetrises)k--;
+   if(a.finished||!k){tries++;wins+=!a.finished;a=(Board){0};k=Goal;last[j]=-1;}
+   a.score=a.linesCleared=a.tetrises=a.finished=0;on[j]=a;go[j]=k;
+  }
+  for(int i=N-1;i>=0;i--){got[i].y=hope[i]+(then[i]>=0?TRACE*(got[then[i]].y-value[then[i]]):0);} // the luck of the pieces is out already
+  learningRate=peak*(up<updates*3/4?1:.02f+.98f*(updates-up)/(updates/4.f));
+  for(int e=0;e<EPOCHS;e++){
+   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Seen x=got[i];got[i]=got[k];got[k]=x;int w=who[i];who[i]=who[k];who[k]=w;}
+   for(int i=0;i<N;i+=MINI){
+    static Table dt;static Net g;memset(&dt,0,sizeof dt);memset(&g,0,sizeof g);
+    for(int j=i;j<i+MINI;j++){Cache c;Board b=got[j].b;b.horizon=told[who[j]];float d=forward(&b,&s.net,&online,&c)-base[who[j]]-got[j].y;miss+=d*d;d=d>1?1:d<-1?-1:d;back(&c,d,0,&g,&dt,&b);}
+    kernelGradient(&g,&dt);update(&g);
+   }}
+  ema();emptyWorth();
+  {double w=kept?1-.001:0;if(up>updates/4||!kept){kept=1;for(size_t i=0;i<sizeof(Net)/4;i++)((float*)&mean)[i]=w*((float*)&mean)[i]+(1-w)*((float*)&s.net)[i];}} // over about 1,000 updates
+  if(up%50==0){printf("%d,%.0f,%.2f,%.4f,%.2f,%.4f\n",up,now()-t0,wins?(double)pieces/wins:0,tries?1-(double)wins/tries:0,-lost*each,sqrt(miss/(50.*N*EPOCHS)));fflush(stdout);miss=0;tries=wins=pieces=0;}
+  if(up==updates||up%1000==0){char n[600];snprintf(n,sizeof n,"%s.bin",v[5]);FILE *f=fopen(n,"wb");assert(f&&fwrite(&mean,sizeof mean,1,f)==1&&!fclose(f));
+   snprintf(n,sizeof n,"%s.rule",v[5]);f=fopen(n,"w");fprintf(f,"%g\n",each);for(int k=1;k<=Goal;k++)fprintf(f,"%d %.6f\n",told[k],base[k]);fclose(f);}
+ }
+}
+int main(int c,char **v){
+ assert(c==6);init(c>3?atoi(v[3]):1);player(v[2]);if(racer)emptyWorth();ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;
+ if(!strcmp(v[1],"rule"))makeRule(atol(v[3]),atoi(v[4]),v[5]);else if(!strcmp(v[1],"play"))play1(atoi(v[3]),atol(v[4]),atoi(v[5]));else trainer(v);
+}

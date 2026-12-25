@@ -399,15 +399,16 @@ static float expected(Board b,float *alive,float *dist){ // dist: SPREAD's targe
  *alive=live/pieces;return sum*.001f/pieces;
 }
 #if TEN
+static float kindMean[N],kindRatio[N]; // KINDDEALS, below
 // The target is the logarithm of the chance averaged over the seven pieces. A change of d in the next board's logarithm moves it by d
 // times that board's share of the average, so the trace carries each correction back with that weight.
 static void tenTargets(const int *death){
  static float V[N];
  for(int i=N-1;i>=0;i--){
-  Board b=buf[i].b;Cache c;float p,mean=expected(b,&p,0)*1000/TENPAY,y=mean>0?logf(mean)+TENSHIFT:TENFLOOR;int k=i+Streams;
+  Board b=buf[i].b;Cache c;float p,mean=kindRatio[i]>0?kindMean[i]:expected(b,&p,0)*1000/TENPAY,y=mean>0?logf(mean)+TENSHIFT:TENFLOOR;int k=i+Streams;
   V[i]=evaluate(&b,&s.target,&slow,&c);
   if(V[i]<TENFLOOR)V[i]=TENFLOOR;
-  if(!death[i]&&k<N&&mean>0)y+=TRACE*(tenChance(V[k])/mean)*(buf[k].y-V[k]);
+  if(!death[i]&&k<N&&mean>0)y+=TRACE*(kindRatio[i]>0?kindRatio[i]:1)*(tenChance(V[k])/mean)*(buf[k].y-V[k]);
   buf[i].y=y<TENFLOOR?TENFLOOR:y>TENSHIFT?TENSHIFT:y;buf[i].alive=1;assert(isfinite(y));
  }
 }
@@ -479,6 +480,23 @@ static void weigh(void){
 #define TENQUIT 2e-6f
 #endif
 static int tenStart(void){return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));}
+// KINDDEALS=1 deals each piece with odds in proportion to the chance of ten after its best landing, to a power drawn for each game between 0 and 1.
+// At 1 the boards come as often as games that make ten pass through them. Targets still average the seven pieces evenly, and the trace is
+// multiplied by even odds over the odds dealt, so what's learned is for even deals. The points reported are for the deals dealt.
+#ifndef KINDDEALS
+#define KINDDEALS 0
+#endif
+#if KINDDEALS
+static float kindPower[Streams];
+static Board kindMove(int i,int j,const Board *b){
+ Board seven[7];float chance[7];double odds[7],mean=0,sum=0;
+ for(int q=0;q<7;q++){seven[q]=move(*b,q,b->horizon-1);chance[q]=seven[q].finished?0:forecast(seven[q],b->horizon-1,NULL)/TENPAY;mean+=chance[q]/7.;}
+ for(int q=0;q<7;q++)sum+=odds[q]=mean>0?pow(chance[q]/mean,kindPower[j]):1;
+ double r=uniform(&stream[j])*sum;int k=-1;
+ for(int q=0;q<7;q++)if(odds[q]>0){k=q;if((r-=odds[q])<0)break;}
+ kindMean[i]=mean;kindRatio[i]=sum/7/odds[k];return seven[k];
+}
+#endif
 #endif
 static void collect(void){
  points=quads=heights=0;
@@ -504,8 +522,12 @@ static void collect(void){
   Board seven[7];lookY[i]=searched(b,lookP+i,seven);
   int piece=nextPiece(&stream[j]);Board a=LOOKPLAY?seven[piece]:move(b,piece,b.horizon-1);
 #else
+#if TEN && KINDDEALS
+  Board a=kindMove(i,j,&b);
+#else
   int piece=nextPiece(&stream[j]);if(LASTI&&b.horizon==1)piece=0;
   Board a=move(b,piece,(ROLL?CAP:b.horizon)-1);
+#endif
 #endif
 #endif
   reward[i]=a.score-b.score;death[i]=a.finished;
@@ -544,7 +566,12 @@ static void collect(void){
   // Nine in ten of the boards that look over 150 times worse than an empty one at the start are given up, not played out.
   // The board before keeps its target; only the trace ends.
   if(!death[i]&&forecast(a,b.horizon-1,NULL)<TENPAY*TENQUIT&&uniform(&donors)<.9){death[i]=1;heights+=1000000;} // height_sum counts them in millions
-  if(death[i]){a=(Board){0};phase[j]=tenStart();}
+  if(death[i]){
+   a=(Board){0};phase[j]=tenStart();
+#if KINDDEALS
+   kindPower[j]=uniform(&donors);
+#endif
+  }
 #elif LINESLEFT
   if(complete)death[i]=1; // the game is over: the trace ends, and the next one starts on this board, as with pieces
 #elif RESTART==2

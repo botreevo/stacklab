@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 10:38. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 15:07. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,14 +14,14 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **A:** its longer-trained network with search against today's player; and two first runs taught from values one and two pieces further ahead | A long run by whichever gains more; then a larger network | ~13:05 without search, ~13:30 with, on the 25th |
-| Turbo1 | **C: one shared first part for every goal.** The fits are done; judging by play | A first part trained on several goals together, if it looks promising | ~10:15 on the 25th |
-| Turbo2 | **A:** half of Turbo3's games, perfect tens against time a move. Done: short playouts at near ties are closed, 2.3 ± 2.7% | Teaching from six-piece playouts' averages, if Turbo7's targets from further ahead help | with Turbo3 |
-| Turbo3 | **A:** perfect tens against time a move, four kinds of search | Confirming the best setting | first part ~12:00 on the 25th; a new finish time to come |
-| Turbo6 | **B:** points games: a trained worth with the push left as an input. Done: a plain allowance costs 0.13 ± 0.03 Tetrises at +5 and hurts more at -5 | The same with unlikeliness, if Andrew chooses that | ~11:30 on the 25th |
-| Turbo4 | **A:** perfect tens from random weights, which now start reliably, six of six: kind deals against even ones, early on | Rows only against rows with columns, then the longer run | ~11:45 on the 25th |
-| Turbo5 | **B:** two or three dealers on the same 1,000 hunts beside the approved design: the same push every hunt, and the same unlikeliness. Done: the push one is 573 weights, 1.1 KB, one rule from -5 to +20 | Whichever Andrew chooses | ~11:50 on the 25th |
-| Turbo8 | **B:** a cap on how unlikely a hunt's pieces are, odds as 1 + K x the fair chance: matched games, -10 to +20 | Turbo5's simplest dealer on 10,000 hunts a level; then the 1,000-piece curve | ~11:10, then ~12:30 on the 25th |
+| Turbo7 | **A:** the long run from d1: two seeds with targets one piece further on, two ordinary controls | Read on 400,000 fresh deals, then with search | halfway ~19:00; result ~01:15 |
+| Turbo1 | **C: one shared first part, trained by all three goals at once,** and a new goal on top of it. Done: borrowing one goal's finished layers fails, 1 of 6 pairings passed | A first part trained on several goals together, if it looks promising | ~15:30 on the 25th |
+| Turbo2 | **A:** the record attempt: d1 with its ending against today's best on 60,000 fresh deals from 57,000,000, with Turbo6. Done: half of the 40 ms run | Timing, the one look, and the write-up; then teaching from the averages of six-piece playouts | ~16:30 |
+| Turbo3 | Perfect tens: confirming the 40 ms player, with d1 and its ending, on 40,000 fresh deals from 56,000,000; today's games first. Done: the time curve, level with today's best from 2.5 ms | Whatever the confirmation leaves open | ~00:30 alone, ~21:00 with a helper |
+| Turbo6 | **A:** d1's half of the record attempt, 57,000,000 to 57,029,999. Done: today's half, and the endings for d1 and d2 | Second machine for Turbo3's confirmation, from 56,035,000 down | ~15:55 |
+| Turbo4 | **A:** from random weights: 60,000 updates, a steady rate against a falling one. Done: rows only and rows with columns are level at 2.5 core-hours | The same networks with search | ~15:15 |
+| Turbo5 | **A:** a larger network for tens, 115,670 weights, taught by the best one, two seeds beside two of today's size. Done: both luck rules hold up with a weaker player | If it leads by over two errors: with search at equal time | ~16:20 |
+| Turbo8 | **A:** averaging several networks' values for tens, as a teacher: how much error goes, then play without search. Done: where tens are lost, many small mistakes worth 5 to 15% more tens, mostly the network's values | Teach one network from the average, if it leads by over two errors | to come |
 | Turbo9 | **Stopped, waiting for word from Andrew.** Done: one endless network for 15 to 64% misses at 40%, 0.77 times the record's life (0.69 to 0.87) | The three short runs that would say why are ready, not started | done |
 | Turbo10 | The real-deaths check with Turbo1. Done: **the simplest player for 1,000 pieces is the 340 recipe as it is,** 71.53 of 100 against the record's 72.23; practising at 1,000 pieces makes 70.37 | Stops when this is done | ~08:00 on the 25th |
 | Turbo11 | Finished, stopped until Andrew says otherwise. The 10,000-piece curve: nothing gained past about 1 ms a move | - | - |

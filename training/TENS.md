@@ -61,6 +61,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **Playouts to the end,** four that fit the time: weight 0.00 ± 0.02. Even 200 of them gave less than 200 of twelve pieces.
 - **Teaching the network from full playouts:** [nothing gained](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing).
 - **A wider search:** 3.4 ± 1.1% on positions against 5.4 ± 1.4% for the third piece, for the same time. Not tried together.
+- **Playing with restarts in mind, and a better rule for giving up:** [both under 3% on paper](RESULTS.md#a-player-that-knows-it-may-start-again-little-to-gain-for-perfect-tens), so nothing was trained. The best rule is very flat: dropping hunts after 33 pieces or 58 costs the same a ten.
 - **A third piece on every move:** no more than on near ties, for ten times the time.
 - **Counting faster in JavaScript:** a board takes 27 µs, most of it for seven pieces' landings and their checks. Skipping landings that can't be best hardly helps, as the bounds are too loose. I didn't find a way that keeps the answers.
 - **Little is left at the end.** With 10 pieces left, the one in play included, the player loses 1.1 ± 0.3% of the tens where 20,000 boards aren't enough, and nothing with 100,000. With 11 left, where it searches, it loses about 2.2 ± 0.4%, but counting there takes far more boards.
@@ -86,9 +87,13 @@ Play the same deals and take the difference of `chance`, game by game.
 | 42,000,000 | counting and third-piece players, 100,000 each, paired. The third piece's live % is fitted on them |
 | 45,000,000 | the third-piece player, 100,000: the test of its live %, and the late positions for the time limit |
 | 46,000,000 | networks without search: 400,000 (Turbo7) and 100,000 (Turbo4), development only |
-| 48,000,000 | Turbo7's confirmation |
+| 46,400,000 | Turbo6: restarts without search, 400,000, development only |
+| 48,000,000 | Turbo7: the long run's networks without search, 400,000 fresh deals, read once |
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
-| 57,000,000 | kept for Turbo2's short playouts, never played: free |
+| 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
+| 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
+| 58,000,000 | Turbo8: a network taught by an average of several, 400,000 without search, fresh, read once. 46,000,000 for development |
+| 59,000,000 | Turbo2: 2,000 for development |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

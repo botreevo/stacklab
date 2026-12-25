@@ -1,0 +1,185 @@
+values,stretch,figure,value,error
+today's,76 to 100,"low, 1 groups",0.30,0.28
+today's,76 to 100,"low, 2 groups",-0.45,0.33
+today's,76 to 100,"low, 3 groups",0.14,0.28
+today's,76 to 100,"low, 4 groups",0.25,0.28
+today's,76 to 100,"low, 5 groups",0.24,0.28
+today's,76 to 100,"low, 5 groups by full",0.84,0.96
+today's,76 to 100,high,0.35,0.64
+today's,76 to 100,high by full,50.74,30.85
+today's,76 to 100,"high, moves over 1%",0.28,0.49
+today's,76 to 100,"high, moves over 2%",0.21,0.27
+today's,76 to 100,"high, moves over 5%",0.00,0.06
+today's,76 to 100,"high, moves over 10%",0.00,0.00
+today's,76 to 100,error 0 to 0.03 below,-1.22,1.46
+today's,76 to 100,error 0.03 to 0.1 below,2.02,0.25
+today's,76 to 100,error 0.1 to 0.25 below,3.22,0.26
+today's,76 to 100,error 0.25 to 9 below,8.28,0.81
+today's,51 to 75,"low, 1 groups",0.35,0.54
+today's,51 to 75,"low, 2 groups",0.20,0.63
+today's,51 to 75,"low, 3 groups",0.62,0.69
+today's,51 to 75,"low, 4 groups",0.72,0.77
+today's,51 to 75,"low, 5 groups",1.03,0.88
+today's,51 to 75,"low, 5 groups by full",1.65,3.11
+today's,51 to 75,high,3.05,0.86
+today's,51 to 75,high by full,12.84,11.98
+today's,51 to 75,"high, moves over 1%",2.67,0.86
+today's,51 to 75,"high, moves over 2%",1.94,0.81
+today's,51 to 75,"high, moves over 5%",0.30,0.32
+today's,51 to 75,"high, moves over 10%",0.00,0.01
+today's,51 to 75,error 0 to 0.03 below,2.43,0.42
+today's,51 to 75,error 0.03 to 0.1 below,2.62,0.33
+today's,51 to 75,error 0.1 to 0.25 below,3.88,0.29
+today's,51 to 75,error 0.25 to 9 below,7.95,0.78
+today's,31 to 50,"low, 1 groups",0.92,0.70
+today's,31 to 50,"low, 2 groups",0.20,0.77
+today's,31 to 50,"low, 3 groups",0.51,0.84
+today's,31 to 50,"low, 4 groups",0.75,0.89
+today's,31 to 50,"low, 5 groups",0.62,1.02
+today's,31 to 50,"low, 5 groups by full",-1.26,2.01
+today's,31 to 50,high,3.46,1.32
+today's,31 to 50,high by full,13.30,7.41
+today's,31 to 50,"high, moves over 1%",3.15,1.31
+today's,31 to 50,"high, moves over 2%",2.48,1.24
+today's,31 to 50,"high, moves over 5%",0.60,0.64
+today's,31 to 50,"high, moves over 10%",0.02,0.10
+today's,31 to 50,error 0 to 0.03 below,2.88,0.91
+today's,31 to 50,error 0.03 to 0.1 below,3.23,0.55
+today's,31 to 50,error 0.1 to 0.25 below,4.08,0.34
+today's,31 to 50,error 0.25 to 9 below,10.57,1.75
+today's,16 to 30,"low, 1 groups",-0.02,0.02
+today's,16 to 30,"low, 2 groups",-1.72,0.35
+today's,16 to 30,"low, 3 groups",-0.95,0.31
+today's,16 to 30,"low, 4 groups",-0.71,0.39
+today's,16 to 30,"low, 5 groups",-0.68,0.45
+today's,16 to 30,"low, 5 groups by full",-0.78,0.48
+today's,16 to 30,high,1.47,1.19
+today's,16 to 30,high by full,1.08,1.49
+today's,16 to 30,"high, moves over 1%",1.32,1.17
+today's,16 to 30,"high, moves over 2%",1.00,1.09
+today's,16 to 30,"high, moves over 5%",0.27,0.68
+today's,16 to 30,"high, moves over 10%",0.01,0.19
+today's,16 to 30,error 0 to 0.03 below,2.06,2.44
+today's,16 to 30,error 0.03 to 0.1 below,4.34,1.91
+today's,16 to 30,error 0.1 to 0.25 below,4.10,0.69
+today's,16 to 30,error 0.25 to 9 below,8.63,1.52
+today's,12 to 15,"low, 1 groups",0.02,0.07
+today's,12 to 15,"low, 2 groups",-0.09,0.09
+today's,12 to 15,"low, 3 groups",0.03,0.10
+today's,12 to 15,"low, 4 groups",0.06,0.10
+today's,12 to 15,"low, 5 groups",0.05,0.11
+today's,12 to 15,"low, 5 groups by full",0.26,0.26
+today's,12 to 15,high,0.74,0.27
+today's,12 to 15,high by full,0.79,0.55
+today's,12 to 15,"high, moves over 1%",0.73,0.27
+today's,12 to 15,"high, moves over 2%",0.69,0.27
+today's,12 to 15,"high, moves over 5%",0.52,0.27
+today's,12 to 15,"high, moves over 10%",0.26,0.21
+today's,12 to 15,error 0 to 0.03 below,7.10,2.12
+today's,12 to 15,error 0.03 to 0.1 below,4.25,0.51
+today's,12 to 15,error 0.1 to 0.25 below,4.67,0.42
+today's,12 to 15,error 0.25 to 9 below,13.86,4.00
+today's,all,"low, 1 groups",1.57,0.93
+today's,all,"low, 2 groups",-1.86,1.11
+today's,all,"low, 3 groups",0.35,1.17
+today's,all,"low, 4 groups",1.07,1.28
+today's,all,"low, 5 groups",1.26,1.46
+today's,all,"low, 5 groups by full",0.71,3.87
+today's,all,high,9.07,2.10
+today's,all,high by full,78.76,33.96
+today's,all,"high, moves over 1%",8.15,2.03
+today's,all,"high, moves over 2%",6.32,1.87
+today's,all,"high, moves over 5%",1.70,1.03
+today's,all,"high, moves over 10%",0.30,0.31
+three ahead unpruned,76 to 100,"low, 1 groups",0.12,0.56
+three ahead unpruned,76 to 100,"low, 2 groups",-1.37,0.67
+three ahead unpruned,76 to 100,"low, 3 groups",-1.14,0.74
+three ahead unpruned,76 to 100,"low, 4 groups",-1.16,0.82
+three ahead unpruned,76 to 100,"low, 5 groups",-0.09,0.66
+three ahead unpruned,76 to 100,"low, 5 groups by full",-3.46,4.65
+three ahead unpruned,76 to 100,high,2.99,1.52
+three ahead unpruned,76 to 100,high by full,48.83,28.79
+three ahead unpruned,76 to 100,"high, moves over 1%",2.54,1.51
+three ahead unpruned,76 to 100,"high, moves over 2%",1.65,1.33
+three ahead unpruned,76 to 100,"high, moves over 5%",0.33,0.49
+three ahead unpruned,76 to 100,"high, moves over 10%",0.03,0.06
+three ahead unpruned,76 to 100,error 0 to 0.03 below,1.88,0.71
+three ahead unpruned,76 to 100,error 0.03 to 0.1 below,1.28,0.63
+three ahead unpruned,76 to 100,error 0.1 to 0.25 below,3.55,0.23
+three ahead unpruned,76 to 100,error 0.25 to 9 below,5.84,0.55
+three ahead unpruned,51 to 75,"low, 1 groups",2.04,0.95
+three ahead unpruned,51 to 75,"low, 2 groups",1.68,0.99
+three ahead unpruned,51 to 75,"low, 3 groups",2.09,1.01
+three ahead unpruned,51 to 75,"low, 4 groups",2.18,1.01
+three ahead unpruned,51 to 75,"low, 5 groups",2.00,1.12
+three ahead unpruned,51 to 75,"low, 5 groups by full",1.32,4.90
+three ahead unpruned,51 to 75,high,3.12,1.03
+three ahead unpruned,51 to 75,high by full,11.82,13.11
+three ahead unpruned,51 to 75,"high, moves over 1%",2.76,1.01
+three ahead unpruned,51 to 75,"high, moves over 2%",2.08,0.91
+three ahead unpruned,51 to 75,"high, moves over 5%",1.15,0.61
+three ahead unpruned,51 to 75,"high, moves over 10%",0.61,0.49
+three ahead unpruned,51 to 75,error 0 to 0.03 below,1.61,0.53
+three ahead unpruned,51 to 75,error 0.03 to 0.1 below,2.40,0.39
+three ahead unpruned,51 to 75,error 0.1 to 0.25 below,3.95,0.29
+three ahead unpruned,51 to 75,error 0.25 to 9 below,6.27,0.55
+three ahead unpruned,31 to 50,"low, 1 groups",1.57,0.99
+three ahead unpruned,31 to 50,"low, 2 groups",0.85,1.03
+three ahead unpruned,31 to 50,"low, 3 groups",1.13,1.11
+three ahead unpruned,31 to 50,"low, 4 groups",1.05,1.16
+three ahead unpruned,31 to 50,"low, 5 groups",0.96,1.23
+three ahead unpruned,31 to 50,"low, 5 groups by full",1.18,3.39
+three ahead unpruned,31 to 50,high,4.46,1.25
+three ahead unpruned,31 to 50,high by full,11.44,6.40
+three ahead unpruned,31 to 50,"high, moves over 1%",4.24,1.26
+three ahead unpruned,31 to 50,"high, moves over 2%",3.70,1.27
+three ahead unpruned,31 to 50,"high, moves over 5%",1.72,0.93
+three ahead unpruned,31 to 50,"high, moves over 10%",0.34,0.31
+three ahead unpruned,31 to 50,error 0 to 0.03 below,3.20,0.79
+three ahead unpruned,31 to 50,error 0.03 to 0.1 below,1.97,0.51
+three ahead unpruned,31 to 50,error 0.1 to 0.25 below,4.72,0.37
+three ahead unpruned,31 to 50,error 0.25 to 9 below,9.78,1.67
+three ahead unpruned,16 to 30,"low, 1 groups",1.84,1.70
+three ahead unpruned,16 to 30,"low, 2 groups",0.40,2.23
+three ahead unpruned,16 to 30,"low, 3 groups",1.58,2.18
+three ahead unpruned,16 to 30,"low, 4 groups",1.38,2.16
+three ahead unpruned,16 to 30,"low, 5 groups",1.41,2.13
+three ahead unpruned,16 to 30,"low, 5 groups by full",-0.43,1.00
+three ahead unpruned,16 to 30,high,3.70,1.75
+three ahead unpruned,16 to 30,high by full,0.88,1.19
+three ahead unpruned,16 to 30,"high, moves over 1%",3.64,1.75
+three ahead unpruned,16 to 30,"high, moves over 2%",3.47,1.73
+three ahead unpruned,16 to 30,"high, moves over 5%",2.61,1.58
+three ahead unpruned,16 to 30,"high, moves over 10%",1.10,1.06
+three ahead unpruned,16 to 30,error 0 to 0.03 below,6.76,2.10
+three ahead unpruned,16 to 30,error 0.03 to 0.1 below,0.53,2.38
+three ahead unpruned,16 to 30,error 0.1 to 0.25 below,6.06,1.59
+three ahead unpruned,16 to 30,error 0.25 to 9 below,9.19,1.27
+three ahead unpruned,12 to 15,"low, 1 groups",0.22,0.10
+three ahead unpruned,12 to 15,"low, 2 groups",0.00,0.12
+three ahead unpruned,12 to 15,"low, 3 groups",0.11,0.12
+three ahead unpruned,12 to 15,"low, 4 groups",0.11,0.12
+three ahead unpruned,12 to 15,"low, 5 groups",0.10,0.13
+three ahead unpruned,12 to 15,"low, 5 groups by full",0.33,0.26
+three ahead unpruned,12 to 15,high,0.77,0.28
+three ahead unpruned,12 to 15,high by full,0.79,0.59
+three ahead unpruned,12 to 15,"high, moves over 1%",0.76,0.28
+three ahead unpruned,12 to 15,"high, moves over 2%",0.73,0.28
+three ahead unpruned,12 to 15,"high, moves over 5%",0.59,0.27
+three ahead unpruned,12 to 15,"high, moves over 10%",0.32,0.22
+three ahead unpruned,12 to 15,error 0 to 0.03 below,6.62,1.58
+three ahead unpruned,12 to 15,error 0.03 to 0.1 below,2.79,0.71
+three ahead unpruned,12 to 15,error 0.1 to 0.25 below,5.36,0.27
+three ahead unpruned,12 to 15,error 0.25 to 9 below,13.74,4.34
+three ahead unpruned,all,"low, 1 groups",5.79,2.25
+three ahead unpruned,all,"low, 2 groups",1.57,2.74
+three ahead unpruned,all,"low, 3 groups",3.78,2.75
+three ahead unpruned,all,"low, 4 groups",3.57,2.78
+three ahead unpruned,all,"low, 5 groups",4.39,2.79
+three ahead unpruned,all,"low, 5 groups by full",-1.05,7.63
+three ahead unpruned,all,high,15.04,2.84
+three ahead unpruned,all,high by full,73.77,32.31
+three ahead unpruned,all,"high, moves over 1%",13.93,2.84
+three ahead unpruned,all,"high, moves over 2%",11.64,2.70
+three ahead unpruned,all,"high, moves over 5%",6.41,2.01
+three ahead unpruned,all,"high, moves over 10%",2.40,1.22

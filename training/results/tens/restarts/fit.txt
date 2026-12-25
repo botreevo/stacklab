@@ -1,0 +1,7 @@
+games 400000, price 1/10544; the other half: all to the end 11852 ± 198 pieces a ten, best rule 10614 ± 206, 41.8 pieces a hunt
+boards 6234259; what is left unexplained, held out: 0.02752 by chance and pieces, 0.02742 with the board: 0.4% of it explained
+80-100 to come: cost 45.6 pieces, differs between boards alike in chance by 0.57 pieces; median chance 56.5 pieces
+60-80 to come: cost 29.9 pieces, differs between boards alike in chance by 1.23 pieces; median chance 64.3 pieces
+40-60 to come: cost 23.0 pieces, differs between boards alike in chance by 1.47 pieces; median chance 91.4 pieces
+20-40 to come: cost 15.6 pieces, differs between boards alike in chance by 1.21 pieces; median chance 142.5 pieces
+8-20 to come: cost 6.9 pieces, differs between boards alike in chance by 0.84 pieces; median chance 143.4 pieces

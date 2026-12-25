@@ -8473,6 +8473,29 @@ Below 0 fewer is better dealing.
 
 Research only: Stackery deals as before. [Plan](PLAN.md#the-allowance-against-the-fixed-strength-fixed-25-december-0848-utc-before-any-game-on-its-draws), [games](results/luck/points-same-push/allowance.csv.gz), `ALLOW` in [`src/pushapp.c`](src/pushapp.c). Turbo6.
 
+#### A worth that knows the push left: far more harm at −5, level with today's rule at +5, a little behind at +20
+
+The allowance above still reads today's worth, which expects fair pieces. Here the worth is trained: the points in the next 100 pieces when this same dealer deals them with this much push left. So a push spent now shows up as less to spend later. 2,000 games a level on new draws (820,000 on), both rivals set to the trained dealer's push on other draws. All pushes are within 1% of it.
+
+| Level | Trained | Allowance | Fixed strength | Trained less allowance | Trained less fixed |
+|---:|---:|---:|---:|---:|---:|
+| +20 | 32.40 | 32.96 | 33.00 | −0.55 ± 0.04 | −0.60 ± 0.04 |
+| +5 | 30.28 | 30.07 | 30.23 | **+0.20 ± 0.04** | +0.05 ± 0.04 |
+| −5 | 5.11 | 6.14 | 7.83 | **−1.02 ± 0.14** | **−2.72 ± 0.16** |
+
+Tetrises. Below 0 fewer is better dealing: at −5 it makes 35% fewer than the fixed strength. NES points, which it's trained on, agree at every level: against the fixed strength −623 ± 48, +55 ± 37 and −3,348 ± 220.
+
+- **At −5 its push is over the level's,** 0.256 against 0.2125, because games that end early have spent ahead of what they were paid. The table compares at 0.256. Whether a level below 0 should mean push a deal or push a game is open.
+- **At +20 it's behind, and I don't know why for certain.** Near the most points possible the seven pieces differ by tens of points, which is the size of the fit's own errors, so I suspect it pushes for differences that aren't there. It's also the least steady level: 0.27 to 0.30 error on 100 scratch games where the others' hardly vary.
+- **Largest push in one deal,** trained, allowance and fixed: 1.7, 1.1 and 3.3 at +5; 1.6, 1.9 and 3.1 at −5; 5.6, 4.0 and 6.9 at +20.
+- **Ended early at +5:** 3.3%, 4.0% and 0%.
+- **It hadn't fully settled.** Rounds 1 to 7 wobbled between 30.0 and 30.5 Tetrises at +5. Round 7 was named for the test before it was trained.
+- **Not tested:** other levels, a weaker player, endless play, and time on a phone.
+
+**The version before it lost, and why.** That one knew luck was to come but not what it costs, with one fixed strength a level. At the same push it was 0.93 ± 0.05 Tetrises worse than today's rule at +5, and nowhere better on both counts. At −1, +1, +2, +10 and +20 its push was 3.5 to 12% off, so those sizes aren't to be trusted. Its fit wasn't the trouble, at least at −5: with the dealer's own games played out from 40 boards, the seven worths agree with the truth at 0.98 (today's worth: 0.77). At +5 it's 0.85 against 0.73.
+
+Research only: Stackery deals as before. [Plan](PLAN.md#the-same-push-every-points-game-by-a-worth-that-knows-the-push-left-fixed-25-december-1022-utc-before-any-game-on-its-test-draws), [games](results/luck/points-same-push/knows-push-left.csv.gz), [network](results/luck/points-same-push/knows-push-left.bin), [`src/pointpurse.h`](src/pointpurse.h). The earlier version: [games](results/luck/points-same-push/closed-dealer.csv.gz), [boards played out](results/luck/points-same-push/closed-dealer-played-out.csv). Turbo6.
+
 #### Luck counted as push
 
 *Measured before the design was settled: [the approved one](#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) is just above.*

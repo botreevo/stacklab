@@ -2844,6 +2844,8 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 
 **Corrected first.** The shares above, 97 to 99.8%, are a ceiling for equal budgets, not what the pacing gets. Run over the deals of 60 recorded games a level, by the small-push sum, the allowance gets **97% of the fixed strength's gain at +5, 89% at -5 and 98% at +20**. A perfect plan, which knows every deal to come, would get 3%, 11% and 2% more than the allowance for the same spends. A full solve can't know that, so it's worth less than these. The recorded games stay as they were dealt, so this can't say what the change does to the boards.
 
+**Done:** [next to nothing lost at +5 and +20, and 1.55 ± 0.14 fewer Tetrises at −5](RESULTS.md#the-same-push-in-every-points-game-next-to-nothing-lost-above-0-more-harm-below), as wanted there.
+
 **The test,** agreed with the coordinator: the allowance with a window of 100 against today's fixed strength, at +5, -5 and +20. Today's worth for both, as only one thing should change. 2,000 games each of 130 lines on the same draws, 810,000 on, `nes-value` playing greedily.
 
 - **Built as above, with 3 deals kept back,** 340 deals planned. V starts from the level's strength in the approved table, then follows the last 100 or so deals. Starting it at level 0's instead lost another 8% at +20, so the table isn't done away with after all.
@@ -2851,7 +2853,7 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 - **The simple rule stays** if it's within 3% of the fixed strength's gain over level 0, or can't be told from it.
 - `ALLOW` in [`src/push.h`](src/push.h).
 
-## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:25 UTC, before any game on its test draws)
+## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 The version below lost to today's rule, so its worth now takes the push left as an input: what's spent now shows up as less to spend later. Directed by the coordinator, from Andrew's "same amount of push per game". Turbo6, with Turbo5's solver for hunts.
 
@@ -4435,6 +4437,21 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 
 **I expect** 4 to 6% on positions: the 8.9% was the best of three kinds, from places picked for disagreement.
 
+**Done, positions read once 25 December, 10:35 UTC: closed.** 24 playouts gain 2.3 ± 2.7%, under the 3% set above. 8 and 16 gain 0.7 ± 1.9 and 1.8 ± 2.5. No whole game was played, so deals 57,000,000 to 57,039,999 are still fresh. [Results](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games)
+
+### Can averages of short playouts teach the perfect-ten network? (draft, 25 December; nothing is fixed, made or trained)
+
+By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.
+
+- **Why it might work where [full playouts](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing) didn't:** one of six pieces varies by a tenth of its answer, a full one by half.
+- **Why it might not:** choosing by such averages directly gained [2.3 ± 2.7%](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games) at near ties. A network can only learn part of what they know, though it would then know it everywhere in the search.
+- **Labels:** about 60,000 boards from today's player's games, up to four landings each, 24 playouts of six pieces with the luck out, the same pieces for all landings. About 2.5 core-hours at 1.6 ms a playout.
+- **Fit:** from `ten-ending-2.bin`, on the gaps between a board's landings in the log of the chance only. So scale can't pass for learning, as it did last time.
+- **A control:** the same fit, boards and time, taught by the player's own value looking ahead. If it does as well, the playouts add nothing.
+- **Picked** by what its changed moves are worth on boards kept back, by a judge that searches, and not by how small the misses are. One network of each kind goes on.
+- **Games with search,** luck out, 20,000 deals from 50,000,000: the error should be near 0.012 points on 1.1%. It goes on if it's ahead of today's by over two errors. It's better if it's ahead by over three on 40,000 fresh deals from 57,000,000.
+- **I expect** 0 to 3%, which 20,000 deals would mostly miss. So the first question when fixing this is whether a gain that small is worth about 10 hours of four cores.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.
@@ -5456,6 +5473,25 @@ That's 9 fits a goal, 27 in all. Boards come from the teacher's play, half of th
 **Cost:** set by a timing run before the first fit, at most 12 core-hours, 3 hours on four cores. If 27 fits take more, the steps are cut for all alike.
 
 **Set at 07:04 UTC, after short trials of the program and before any of the 27:** 60,000 steps of 64 decisions, highest rate .002, about 8 core-hours, and about 2 more for the play. Program: [`src/shared.c`](src/shared.c), run by [`tools/shared.sh`](tools/shared.sh), seed 1 for all. The trials, 400 to 2,000 steps, showed one thing to put right: every game began at once, so the boards got later and harder as a fit went on. Now the teacher first plays each one on for up to a whole game.
+
+**Read out 25 December, 10:32 UTC: one-sided.** One of the six borrowed parts reaches three quarters, at the first cut, and none at the second. [Results](RESULTS.md#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part).
+
+## One shared reading of the board, second check: a first part trained by all the goals (fixed 25 December, 10:40 UTC, before any of its fits)
+
+The first check says a shared part must be trained on all the goals. This one does that, for the same three goals, teachers, boards, 60,000 steps and rates, seed 1, at both cuts.
+
+- **Trained together:** three networks with one first part and a top each. Every step, each goal does its usual 64 decisions, and the shared part moves by the average of the three goals' gradients, each divided by its usual size so that all count alike. The shared part is the same to the last bit in all three.
+- **A new goal:** a first part trained by two of the goals, frozen, and the third learned on top. All three ways round, at both cuts.
+- **Compared with:** the first check's fit of the same goal alone with nothing frozen, which has the same boards and steps. The floor is the random first part at the same cut. Played as before.
+
+**What it answers, and the rule:**
+
+- **Strength lost for each goal.** Sharing works at a cut if 340 and ten each get at least nine tenths of the way from floor to alone, and a life lasts at least half as long as alone. It's partly there if they get three quarters and a life lasts at least a tenth as long. Else it isn't enough at this size.
+- **If only the first cut works,** that saves 11% of the weights, so it isn't worth having for size. Then a wider shared layer is the next thing to try, at a size still well below three networks.
+- **Is a new goal learned faster?** Yes if, after an eighth of the steps, it loses less value a move on the two goals' part than alone from random weights. And good enough at the end by the same rule as above.
+- **Limits:** one seed, so differences under a tenth aren't told apart. The shared part hears three goals' boards, three times what a network alone does, so it isn't equal training time for the shared part. Fits to finished players, not self-play. Ten and 340 share history.
+
+**Checked before starting:** in runs of 200 steps the shared part stays the same to the last bit in all three programs, only the tops differ, and one goal alone in the shared program gives exactly the plain fit.
 
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 

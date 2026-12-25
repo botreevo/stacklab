@@ -3053,6 +3053,22 @@ What it can't say: whether 115,670 is the best size, or what a much longer train
 
 **Halfway (14:52 UTC): it goes on.** 100,000 deals without search: large 0.566 and 0.594%, controls 0.565 and 0.528%, `k2` 0.554%, ± 0.013 each. The two large ones less the two controls, paired: +0.033 ± 0.013. At these points the large ones had had about 15% more core time, 1.20 s an update against .63.
 
+**The end (16:05 UTC): a null. The larger network is no better without search, so it stops here and no games with search were played.** 400,000 deals from 46,000,000:
+
+| Network | Tens | Core time after teaching |
+|---|---:|---:|
+| Large, seed 1 | 0.581 ± 0.007% | 1.99 hours |
+| Large, seed 2 | 0.557 ± 0.007% | 1.99 hours |
+| Today's size, seed 111 | 0.575 ± 0.007% | 1.75 hours |
+| Today's size, seed 112 | 0.579 ± 0.007% | 1.80 hours |
+| **The two large less the two controls** | **-0.008 ± 0.007** | 12% more |
+
+- **The halfway lead didn't last.** On the same first 100,000 deals it went from +0.033 ± 0.013 to -0.016 ± 0.013: the controls gained and the large ones fell back. Two seeds of each move by more than these errors, which are for the luck of the deals only.
+- **It had more help, not less:** an hour's teaching besides, and 12% more core time.
+- **What did help is more training at today's size.** `k2` makes [0.555% on these deals](results/tens/kind-deals.csv), so the controls' 10,000 updates of even deals gained about 0.022 points, 4%. Not planned as a test, so take it as a hint. Turbo7 is measuring that properly.
+- **Not ruled out:** a larger network after much longer training, other sizes, or targets from further ahead with one.
+- [Every score by 12,500 deals](results/tens/larger-network.csv). The networks are in the shared store as `turbo5/tens-large-*.bin` and `turbo5/tens-control-*.bin`.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 **Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).

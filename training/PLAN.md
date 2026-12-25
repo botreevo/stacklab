@@ -3846,6 +3846,26 @@ The 40% player at its own rate took 133.4 µs, for 101.9 scaled. [Times](results
 
 **Done, 25 December, 00:42 UTC: not passed.** [1.03 ± 0.09 times the Tetrises a life](RESULTS.md#training-for-50-makes-no-more-at-50-than-the-40-network-at-another-price), 7.1M against 7.0M, all four seeds played for both. So the 40% network at another price is good enough for now.
 
+## One endless network for every Tetris rate from 15 to 64%
+
+Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `steady40-61-long` is strong from 30 to 55% and `high-dial-1` from 60 to 64%. Asked by the coordinator.
+
+### Why does the 40% network stop at 59%? (fixed 25 December, 00:46 UTC, before any of these runs)
+
+**Already known:**
+
+- **It isn't the network's size.** Without search `steady40-61-long` stops at 53.3%, whether a life is worth 1,000 Tetrises or 1. Search takes it to 59%. [Grown into a dial for high rates](#the-10000-piece-dial-grown-from-the-endless-player-trained-twice-as-long-fixed-24-december-1606-utc-before-its-training-approved-by-the-coordinator), the same weights reach 69% without search after 11,700 updates ([table](results/grown-dial/rate-table-leg-1-long-3.csv)).
+- **Two things are left.** Its values say how many Tetrises follow if it goes on playing at 40%. And it has mostly met the boards that a 40% player makes.
+
+**The test:** four short runs from `steady40-61-long`, which differ only in the price on dying that's learned and the price training games are played at (`PLAYED_AT`, new in `selfprice.c`).
+
+| | Games played at its own price (3.2M Tetrises a life) | Games played at 1,000 |
+|---|---|---|
+| **Learns the values of its own price** | nothing changed | only the boards |
+| **Learns the values of a life worth 1,000** | only the values | both |
+
+3,000 updates each on one thread, the rate falling over the last 750, `RAMP=200`, seed 1, otherwise as the network was trained. Then the Tetris rate without search with a life worth 1,000 and 10, a million pieces each. **How it's read:** each run's gain over the unchanged one, as a share of the gain with both. One seed each, so only shares far apart mean anything. It decides nothing about the network for every rate, which changes both. About 2 core-hours.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

@@ -2,4 +2,5 @@ native
 trainer
 *.o
 *.so
-native-large
+*.f32
+__pycache__

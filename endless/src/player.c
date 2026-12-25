@@ -18,11 +18,8 @@ void *memcpy(void *d,const void *s,unsigned long n){return __builtin_memcpy(d,s,
 typedef float f4 __attribute__((vector_size(16)));
 typedef float f4u __attribute__((vector_size(16),aligned(4),may_alias)); // the weights aren't all aligned
 typedef int32_t i4 __attribute__((vector_size(16)));
-// The network's shape: filters, row features, column features and hidden units, set by build.sh. All but D are multiples of 4, D of 16.
-#ifndef SHAPE
-#define SHAPE H=16,R=24,C=16,D=64
-#endif
-enum {SHAPE,F=18*R+10*C+16,Patterns=4096,Ways=256,Ceiling=15,MaxC=256};
+// The network's shape: filters, row features, column features and hidden units. All but D are multiples of 4, D of 16.
+enum {H=24,R=36,C=24,D=96,F=18*R+10*C+16,Patterns=4096,Ways=256,Ceiling=15,MaxC=256};
 static const int worth[5]={0,0,0,0,1200}; // only tricks score, as where the network was trained
 
 // ---------------------------------------------------------------- the rules
@@ -160,30 +157,108 @@ static Value judge(const Board *b){
  Value v={net.out[D]+(p[0]+p[1]+p[2]+p[3]),net.risk[D]+(q[0]+q[1]+q[2]+q[3])};if(v.risk>0)v.risk=0;return v;
 }
 
-// ---------------------------------------------------------------- the player
-static double price,above;static int keep;
-static double total(int points,Value v){return points+1000.*v.points-price*power(v.risk);}
-static double bestReply(const Board *b,int piece){ // what the best landing of the next piece is worth
- Board c[MaxC];int n=landings(b,piece,c);double top=-1e300;
- for(int i=0;i<n;i++){double v=total(worth[c[i].lines],judge(c+i));if(v>top)top=v;}
- return top;
+// ---------------------------------------------------------------- the pruner
+// One pass over a board scores every landing of all seven pieces, so that a search need judge only the likeliest. Filters over
+// 4x3 windows as above, a hidden and a residual layer, then 19 turns by 10 left edges, each dropped straight or tucked under something.
+enum {PH=16,PR=24,PD=128,PJ=18*PR+10*PH+3,Drops=192};
+static struct {float kernel[13][PH],rows[10*PH+1][PR],cols[18*PH+1][PH],dense[PJ+1][PD],residual[PD+1][PD],out[PD+1][380];} pruneNet __attribute__((aligned(16)));
+static float pruneFilters[Patterns][PH] __attribute__((aligned(16))),pruneRow[10][Patterns][PR] __attribute__((aligned(16))),pruneCol[18][Patterns][PH] __attribute__((aligned(16)));
+static f4 pruneRowPart[18][Ways][PD/4],pruneColPart[10][Ways][PD/4],pruneStart[PD/4],pruneOut[2][PD+1][Drops/4];static uint64_t pruneRowKey[18][Ways],pruneColKey[10][Ways];
+static int slotAt[28]; // where a turn's scores begin, less its left edge
+static inline f4 cut(f4 x){return (f4)((i4)x&(i4)(x>0));}
+static void tabulatePruner(void){
+ memset(pruneRowKey,0,sizeof pruneRowKey);memset(pruneColKey,0,sizeof pruneColKey);memset(pruneRow,0,sizeof pruneRow);memset(pruneCol,0,sizeof pruneCol);
+ // its filters were numbered with each row from the left; the bits here go from the right
+ for(int p=0;p<Patterns;p++)for(int j=0;j<PH;j++){float z=pruneNet.kernel[12][j];for(int i=0;i<12;i++)if(p>>i&1)z+=pruneNet.kernel[i/3*3+2-i%3][j];pruneFilters[p][j]=z>0?z:0;}
+ for(int x=0;x<10;x++)for(int p=0;p<Patterns;p++)for(int i=0;i<PH;i++)for(int j=0;j<PR;j+=4)*(f4u*)(pruneRow[x][p]+j)+=all(pruneFilters[p][i])*at(pruneNet.rows[(9-x)*PH+i]+j);
+ for(int y=0;y<18;y++)for(int p=0;p<Patterns;p++)for(int i=0;i<PH;i++)for(int j=0;j<PH;j+=4)*(f4u*)(pruneCol[y][p]+j)+=all(pruneFilters[p][i])*at(pruneNet.cols[y*PH+i]+j);
+ // it was told how many lines were left, and here there are always plenty
+ for(int j=0;j<PD/4;j++)pruneStart[j]=at(pruneNet.dense[PJ]+j*4)+at(pruneNet.dense[PJ-3]+j*4)+at(pruneNet.dense[PJ-2]+j*4);
+ for(int k=0;k<2;k++)for(int i=0;i<=PD;i++)for(int j=0;j<190;j++)((float*)pruneOut[k][i])[j]=pruneNet.out[i][2*j+k];
+ for(int s=0,n=0;s<28;s++)if(s%4<TURNS[s/4]){int left=4;for(int k=0;k<4;k++)if(cellX[s][k]<left)left=cellX[s][k];slotAt[s]=n++*10+left;}
 }
-// The landing worth most, by points now, points to come and risk. If even that one is risky, the `keep` best are judged
-// again by the best reply to each possible next piece. Returns 0 if every landing ends the game.
-static int choose(const Board *b,int piece,Board *out,float *risk,int *searched){
- Board c[MaxC];int n=landings(b,piece,c),best=-1;double v[MaxC],top=-1e300;float r[MaxC];*searched=0;
- for(int i=0;i<n;i++){Value x=judge(c+i);r[i]=x.risk;v[i]=c[i].dead?-1e300:total(worth[c[i].lines],x);if(v[i]>top){top=v[i];best=i;}}
- if(best<0){*out=c[0];*risk=0;return 0;}
- if(keep>1&&r[best]>above){
-  *searched=1;top=-1e300;
-  for(int left=keep;left--;){
+static void weigh(int n,const float *x,const float *w,f4 *h){for(int i=0;i<n;i++){f4 v=all(x[i]);for(int j=0;j<PD/4;j++)h[j]+=v*at(w+i*PD+j*4);}}
+typedef struct {f4 hidden[PD/4],score[2][Drops/4];int has[2];} Scores;
+static void scored(Scores *s,int k){ // straight drops, or tucks. Few boards have tucks
+ if(s->has[k])return;
+ s->has[k]=1;memcpy(s->score[k],pruneOut[k][PD],sizeof s->score[k]);
+ for(int i=0;i<PD;i++){float g=((float*)s->hidden)[i];if(g!=0)for(int j=0;j<Drops/4;j++)s->score[k][j]+=all(g)*pruneOut[k][i][j];}
+}
+static void guess(const Board *b,Scores *s){
+ f4 h[PD/4],g[PD/4];memcpy(h,pruneStart,sizeof h);
+ for(int y=0;y<18;y++){
+  uint64_t key=1ull<<63|(uint64_t)cells(b,y)<<36|(uint64_t)cells(b,y+1)<<24|cells(b,y+2)<<12|cells(b,y+3);int w=way(key);f4 *part=pruneRowPart[y][w];
+  if(pruneRowKey[y][w]!=key){
+   f4 z[PR/4];for(int j=0;j<PR/4;j++)z[j]=at(pruneNet.rows[10*PH]+j*4);
+   for(int x=0;x<10;x++){const float *t=pruneRow[x][window(b,y,x)];for(int j=0;j<PR/4;j++)z[j]+=at(t+j*4);}
+   for(int j=0;j<PR/4;j++)z[j]=cut(z[j]);
+   memset(part,0,sizeof pruneRowPart[0][0]);weigh(PR,(float*)z,pruneNet.dense[y*PR],part);pruneRowKey[y][w]=key;
+  }
+  for(int j=0;j<PD/4;j++)h[j]+=part[j];
+ }
+ for(int x=0;x<10;x++){
+  uint64_t key=1ull<<63|(uint64_t)(x<9?b->cols[8-x]:0xfffff)<<40|(uint64_t)b->cols[9-x]<<20|(x?b->cols[10-x]:0xfffff);int w=way(key);f4 *part=pruneColPart[x][w];
+  if(pruneColKey[x][w]!=key){
+   f4 z[PH/4];for(int j=0;j<PH/4;j++)z[j]=at(pruneNet.cols[18*PH]+j*4);
+   for(int y=0;y<18;y++){const float *t=pruneCol[y][window(b,y,x)];for(int j=0;j<PH/4;j++)z[j]+=at(t+j*4);}
+   for(int j=0;j<PH/4;j++)z[j]=cut(z[j]);
+   memset(part,0,sizeof pruneColPart[0][0]);weigh(PH,(float*)z,pruneNet.dense[18*PR+(9-x)*PH],part);pruneColKey[x][w]=key;
+  }
+  for(int j=0;j<PD/4;j++)h[j]+=part[j];
+ }
+ for(int j=0;j<PD/4;j++){h[j]=cut(h[j]);g[j]=at(pruneNet.residual[PD]+j*4);}
+ for(int i=0;i<PD;i++){float x=((float*)h)[i];if(x!=0)for(int j=0;j<PD/4;j++)g[j]+=all(x)*at(pruneNet.residual[i]+j*4);}
+ for(int j=0;j<PD/4;j++)s->hidden[j]=h[j]+cut(g[j]);
+ s->has[0]=s->has[1]=0;
+}
+static double share; // of the pruner's odds that the replies it keeps must hold. 0 keeps them all
+// Moves the fewest landings that hold that share to the front, likeliest first, and returns how many.
+static int likely(const Board *b,Scores *s,Board *c,int n){
+ float y[MaxC],top=-1e30f;double p[MaxC],sum=0,got=0;int order[MaxC],k=0;Board kept[MaxC];
+ for(int i=0;i<n;i++){
+  int tuck=0;for(int q=0;q<4;q++)tuck|=20-(c[i].row+cellY[c[i].slot][q])<=height(b->cols[c[i].col+cellX[c[i].slot][q]]);
+  scored(s,tuck);y[i]=((float*)s->score[tuck])[slotAt[c[i].slot]+c[i].col];if(y[i]>top)top=y[i];
+ }
+ for(int i=0;i<n;i++)sum+=p[i]=power(y[i]-top);
+ while(k<n&&(!k||got<share*sum)){int m=0;for(int i=1;i<n;i++)if(p[i]>p[m])m=i;order[k++]=m;got+=p[m];p[m]=-1;}
+ for(int i=0;i<k;i++)kept[i]=c[order[i]];
+ for(int i=0;i<k;i++)c[i]=kept[i];
+ return k;
+}
+
+// ---------------------------------------------------------------- the player
+static double price;static int keep;
+static double total(int points,Value v){return points+1000.*v.points-price*power(v.risk);}
+static double deepAbove,wholeAbove,usual;static int keepNext; // above one log risk it thinks one piece deeper, above the other it prunes nothing
+// What a board is worth by the best replies to each possible next piece, this many pieces deep.
+static double ahead(const Board *b,int depth){
+ Scores s;double sum=0;if(share>0)guess(b,&s);
+ for(int q=0;q<7;q++){
+  Board c[MaxC];double v[MaxC],top=-1e300;int n=landings(b,q,c);if(share>0)n=likely(b,&s,c,n);
+  for(int i=0;i<n;i++){v[i]=c[i].dead&&depth>1?-1e300:total(worth[c[i].lines],judge(c+i));if(depth==1&&v[i]>top)top=v[i];}
+  if(depth>1)for(int left=keepNext;left--;){
    int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
-   if(v[k]==-1e300)break;
-   double sum=0;for(int q=0;q<7;q++)sum+=bestReply(c+k,q);
-   sum=worth[c[k].lines]+discount*sum/7;
-   if(sum>top){top=sum;best=k;}
+   if(!n||v[k]==-1e300)break;
+   double x=worth[c[k].lines]+ahead(c+k,depth-1);if(x>top)top=x;
    v[k]=-1e300;
   }
+  sum+=top==-1e300?1000.*afterlife-price:top;
+ }
+ return discount*sum/7;
+}
+// The `keep` landings worth most, by points now, points to come and risk, are judged again by the best replies to each possible
+// next piece, or one piece deeper if even the best is risky (then *deep is 1). Returns 0 if every landing ends the game.
+static int choose(const Board *b,int piece,Board *out,float *risk,int *deep){
+ Board c[MaxC];int n=landings(b,piece,c),best=-1;double v[MaxC],top=-1e300;float r[MaxC];*deep=0;
+ for(int i=0;i<n;i++){Value x=judge(c+i);r[i]=x.risk;v[i]=c[i].dead?-1e300:total(worth[c[i].lines],x);if(v[i]>top){top=v[i];best=i;}}
+ if(best<0){*out=c[0];*risk=0;return 0;}
+ int first=best;*deep=r[first]>deepAbove;share=r[first]>wholeAbove?0:usual;top=-1e300;
+ for(int left=keep;left--;){
+  int k=0;for(int i=1;i<n;i++)if(v[i]>v[k])k=i;
+  if(v[k]==-1e300)break;
+  double sum=worth[c[k].lines]+ahead(c+k,*deep?2:1);
+  if(sum>top){top=sum;best=k;}
+  v[k]=-1e300;
  }
  *out=c[best];*risk=r[best];return 1;
 }
@@ -232,7 +307,7 @@ static int deal(const double *ranks,double strength,double u){
 // ---------------------------------------------------------------- a game in progress
 enum {Room=1024};
 static struct {uint64_t random;uint8_t color[200];uint32_t check;} game; // color: 0 empty, else 1 + piece, from the top left
-static struct {int8_t slot,row,col,lines;int32_t flags;float risk;} moves[Room]; // flags: 1 searched, 2 topped out
+static struct {int8_t slot,row,col,lines;int32_t flags;float risk;} moves[Room]; // flags: 1 thought one piece deeper, 2 topped out
 static Board board;
 static double ranks[7];
 EXPORT(network) void *network(void){return &net;}
@@ -244,12 +319,17 @@ EXPORT(judgeSize) int judgeSize(void){return sizeof judgeNet;}
 // Ranks the seven pieces for the board as it stands, 1 the kindest.
 EXPORT(rankPieces) double *rankPieces(void){rank(&board,ranks);return ranks;}
 EXPORT(room) int room(void){return Room;}
-// Call when the weights are in place, and again after changing them. Then setPrice, which can move at any time.
-EXPORT(ready) void ready(double searchAbove,int searchTop,double lowest,double highest,double later,int rebirth){
- above=searchAbove;keep=searchTop;low=lowest;high=highest;discount=later;reborn=rebirth;
+EXPORT(pruneNetwork) void *pruneNetwork(void){return &pruneNet;}
+EXPORT(pruneSize) int pruneSize(void){return sizeof pruneNet;}
+// Call once the weights of all three networks are in place. Then think and setPrice, which can both change at any time.
+EXPORT(ready) void ready(double lowest,double highest,double later,int rebirth){
+ low=lowest;high=highest;discount=later;reborn=rebirth;
  for(int s=0;s<28;s++)for(int k=0,n=0;k<16;k++)if(GRIDS[s]>>(15-k)&1){cellY[s][n]=k/4;cellX[s][n++]=k%4;}
- tabulate();tabulateJudge();
+ tabulate();tabulateJudge();tabulatePruner();
 }
+// How many landings are judged again, the log risk above which that goes one piece deeper, with how many replies kept, the share of the
+// pruner's odds its replies must hold, and the log risk above which it prunes nothing.
+EXPORT(think) void think(int top,double twoAbove,int next,double odds,double allAbove){keep=top;deepAbove=twoAbove;keepNext=next;usual=odds;wholeAbove=allAbove;}
 EXPORT(setPrice) void setPrice(double x){price=x;dial(x);afterlife=0;if(reborn){Board b={0};afterlife=judge(&b).points;}} // the price of dying, in points
 EXPORT(resume) void resume(void){ // after writing to state()
  memset(&board,0,sizeof board);
@@ -258,14 +338,14 @@ EXPORT(resume) void resume(void){ // after writing to state()
 EXPORT(begin) void begin(uint32_t seed){memset(&game,0,sizeof game);game.random=mix((uint64_t)seed*0x2545f4914f6cdd1dull+1);resume();}
 // Puts one piece where the player chooses, as move m. Returns 0 if that ended the game.
 static int turn(int m,int piece){
- int searched;float risk;Board a;
- int alive=choose(&board,piece,&a,&risk,&searched);
+ int deep;float risk;Board a;
+ int alive=choose(&board,piece,&a,&risk,&deep);
  for(int c=0;c<4;c++){int i=a.row+cellY[a.slot][c];if(i>=0)game.color[i*10+a.col+cellX[a.slot][c]]=1+piece;}
  for(int i=0;i<20;i++){
   int full=1;for(int j=0;j<10;j++)full&=game.color[i*10+j]!=0;
   if(full){for(int k=i*10+9;k>=10;k--)game.color[k]=game.color[k-10];memset(game.color,0,10);}
  }
- moves[m].slot=a.slot;moves[m].row=a.row;moves[m].col=a.col;moves[m].lines=a.lines;moves[m].flags=searched|!alive<<1;moves[m].risk=risk;
+ moves[m].slot=a.slot;moves[m].row=a.row;moves[m].col=a.col;moves[m].lines=a.lines;moves[m].flags=deep|!alive<<1;moves[m].risk=risk;
  uint32_t bits;memcpy(&bits,&risk,4);
  game.check=(game.check^(uint32_t)(a.slot<<16|(a.row+4)<<8|(a.col+4)))*16777619u;game.check=(game.check^bits)*16777619u;
  board=a;return alive;
@@ -284,8 +364,8 @@ EXPORT(play) int play(int n,double strength){
 // Where each of the seven pieces would go on the board as it stands, without playing any: exactly what playPicked would do.
 EXPORT(foresee) void *foresee(void){
  static struct {int8_t slot,row,col,lines;int32_t flags;float risk;} seen[7];
- for(int q=0;q<7;q++){int searched;float risk;Board a;int alive=choose(&board,q,&a,&risk,&searched);
-  seen[q].slot=a.slot;seen[q].row=a.row;seen[q].col=a.col;seen[q].lines=a.lines;seen[q].flags=searched|!alive<<1;seen[q].risk=risk;}
+ for(int q=0;q<7;q++){int deep;float risk;Board a;int alive=choose(&board,q,&a,&risk,&deep);
+  seen[q].slot=a.slot;seen[q].row=a.row;seen[q].col=a.col;seen[q].lines=a.lines;seen[q].flags=deep|!alive<<1;seen[q].risk=risk;}
  return seen;
 }
 // Plays one piece picked by a person. The random pieces wait where they were.

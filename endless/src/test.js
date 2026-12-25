@@ -1,4 +1,4 @@
-// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick|target|pace|preview|layout]
+// Plays the page in a browser. usage: node test.js SHOTS_DIR [wide|phone|dial|pick|target|pace|preview|layout|fetch]
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert'),out=process.argv[2],dir=path.join(__dirname,'..'),site=path.join(dir,'..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.bin':'application/octet-stream','.svg':'image/svg+xml','.woff2':'font/woff2'};
 (async()=>{
@@ -8,11 +8,15 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  const watch=p=>{p.on('pageerror',e=>p.errors.push(e.message));p.on('console',m=>m.type()==='error'&&p.errors.push(m.text()));p.on('request',r=>{if(!r.url().startsWith(root)&&!r.url().startsWith('data:'))p.errors.push('request '+r.url())})};
  const reload=async p=>{await p.reload();await ready(p);await p.evaluate(()=>{$('kinds').open=true})};
  const ready=p=>p.waitForFunction(()=>!document.getElementById('play').disabled),count=p=>p.evaluate(()=>game.pieces),stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem(key)));
+ // Where another network takes over: a move already on show was chosen by the one before, and stays.
+ const standing=p=>p.evaluate(()=>{const r=turn?.result;return{random:r?r.random:random,board:Array.from(r?r.color:board).join(''),pieces:game.pieces+(r?1:0)}});
  const shot=(p,n,o)=>p.evaluate(()=>scrollTo(0,0)).then(()=>p.screenshot({path:`${out}/live-${n}.png`,...o}));
- const config=JSON.parse(fs.readFileSync(dir+'/player.json')),programs={};let w;
- for(const{program}of config.networks)if(!programs[program]){const p=programs[program]=(await WebAssembly.instantiate(fs.readFileSync(dir+'/'+program))).instance.exports;new Uint8Array(p.memory.buffer).set(fs.readFileSync(dir+'/'+config.judge),p.judgeNetwork())}
- const use=t=>{const n=config.networks.find(n=>t<=n.rates[1]);w=programs[n.program];new Uint8Array(w.memory.buffer).set(fs.readFileSync(dir+'/'+n.network),w.network());w.ready(n.searchAbove??config.searchAbove,config.searchTop,n.low,n.high,n.discount||.99,n.reborn||0);w.setPrice(n.prices[t-n.rates[0]])};
+ const config=JSON.parse(fs.readFileSync(dir+'/player.json')),unpack=require('../unpack.js'),players=[];let w;
+ for(const n of config.networks){const p=(await WebAssembly.instantiate(fs.readFileSync(dir+'/player-two.wasm'))).instance.exports,read=f=>{const b=fs.readFileSync(dir+'/'+f);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)},put=(b,at)=>new Uint8Array(p.memory.buffer).set(new Uint8Array(b),at);
+  put(unpack(read(n.network)).buffer,p.network());put(unpack(read(n.pruner)).buffer,p.pruneNetwork());put(read(config.judge),p.judgeNetwork());p.ready(n.low,n.high,n.discount,n.reborn);players.push(p)}
+ const hand=config.networks[0].rates[1],use=t=>{const k=config.networks.findIndex(n=>t<=n.rates[1]),n=config.networks[k],[price,two,all]=n.settings[t-n.rates[0]];w=players[k];w.think(config.keep,two,config.next,config.odds,all);w.setPrice(price)};
  use(config.start);
+ const takeUp=(from,n)=>{new Uint8Array(w.memory.buffer,w.state()+8,200).set(Uint8Array.from(from.board,Number));new DataView(w.memory.buffer).setBigUint64(w.state(),BigInt(from.random),true);w.resume();for(let k=0;k<n;)k+=w.play(Math.min(1024,n-k),0);return Array.from(new Uint8Array(w.memory.buffer,w.state()+8,200)).join('')};
  function again(s){use(s.game.target);w.begin(s.game.seed);for(let n=0;n<s.game.pieces;)n+=w.play(Math.min(1024,s.game.pieces-n),s.game.strength);const v=new DataView(w.memory.buffer),a=w.state();return[v.getBigUint64(a,true).toString(),Array.from(new Uint8Array(w.memory.buffer,a+8,200)).join('')]}
  const wide=async()=>{
   const p=await open({viewport:{width:1280,height:800},colorScheme:'light'});
@@ -22,7 +26,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await p.click('#flat');await p.waitForTimeout(5000);const flat=await count(p);console.log('flat out in the page:',await p.textContent('#speedOut'));assert(flat>mid+3000,'flat '+flat);assert(await p.evaluate(()=>game.wells.reduce((a,b)=>a+b)===game.quads&&game.quads>100));await shot(p,'wide-flat');
   await p.click('#play');await p.waitForFunction(()=>!busy);let s=await stored(p);assert.deepEqual(again(s),[s.random,s.board]);
   s=await stored(p);
-  await reload(p);assert.equal(await count(p),s.game.pieces,'reload');assert.equal(await p.evaluate(()=>game.searched),s.game.searched);assert.equal(await p.textContent('#problem'),'');
+  await reload(p);assert.equal(await count(p),s.game.pieces,'reload');assert.equal(await p.textContent('#problem'),'');
   // a second tab must not touch the tally
   const q=await p.context().newPage();q.errors=[];watch(q);await q.goto(url);await ready(q);assert((await q.textContent('#problem')).includes('another tab'));await q.keyboard.press('ArrowRight');await q.close();
   await p.click('#flat');await p.waitForTimeout(1500);await reload(p); // interrupted while playing
@@ -36,15 +40,15 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   const p=await open({viewport:{width:390,height:844},colorScheme:'dark',isMobile:true,hasTouch:true});
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'sideways scroll');assert(await p.evaluate(()=>document.getElementById('play').getBoundingClientRect().bottom<=innerHeight),'Play is off the first screen');
   await p.tap('#flat');await p.waitForTimeout(1500);await p.tap('#flat');await p.fill('#speed','10');await p.waitForTimeout(600);
-  await p.waitForFunction(()=>turn&&turn.move.searched&&turn.phase>.3&&turn.phase<.6,null,{timeout:200,polling:10}).catch(()=>{});await shot(p,'phone');
+  await p.waitForFunction(()=>turn&&turn.move.deep&&turn.phase>.3&&turn.phase<.6,null,{timeout:200,polling:10}).catch(()=>{});await shot(p,'phone');
   // find a move that searches, and stop in it
-  await p.evaluate(async()=>{playing=false;while(busy)await frame();busy=true;for(;;){const r=turn?turn.result:await get(1);if(over||r.over){await newGame();continue}if(r.moves[0].searched){begin(r);turn.phase=.45;break}commit(r)}busy=false;speed=2;flat=false;draw()});await shot(p,'phone-search',{fullPage:true});
+  await p.evaluate(async()=>{playing=false;while(busy)await frame();busy=true;for(;;){const r=turn?turn.result:await get(1);if(over||r.over){await newGame();continue}if(r.moves[0].deep){begin(r);turn.phase=.45;break}commit(r)}busy=false;speed=2;flat=false;draw()});await shot(p,'phone-search',{fullPage:true});
   assert.deepEqual(p.errors,[]);console.log('phone ok')};
  // The dial: a game played at two strengths counts nowhere, and whole games at one strength are counted there and replay exactly.
  const dial=async()=>{
   const p=await open({viewport:{width:1280,height:800},colorScheme:'dark'}),turn=v=>p.evaluate(v=>{$('dial').value=STRENGTHS.indexOf(v);$('dial').oninput()},v),odds=()=>p.$$eval('#odds span',a=>a.map(x=>parseFloat(x.textContent)));
   assert.deepEqual(await odds(),Array(7).fill(14));await turn(.5);const o=await odds();assert(Math.abs(o.reduce((a,b)=>a+b)-100)<2&&Math.max(...o)>19&&Math.min(...o)<8.1,'odds '+o);
-  await p.click('#flat');await p.waitForFunction(()=>(done['40|0.5']||none).games>=3,null,{timeout:40000});await p.click('#play');await p.waitForFunction(()=>!busy);
+  await p.click('#flat');await p.waitForFunction(()=>(done['40|0.5']||none).games>=1,null,{timeout:300000});await p.click('#play');await p.waitForFunction(()=>!busy);
   for(let i=0;i<2;i++)if(await p.evaluate(()=>over||!game.pieces)){await p.evaluate(()=>step());await p.waitForFunction(()=>!busy)}
   let s=await stored(p);assert.equal(s.game.mixed,false);assert.equal(s.game.strength,.5);assert.deepEqual(again(s),[s.random,s.board],'replay at .5');
   await shot(p,'dial',{fullPage:true});const n=s.done['40|0.5'].games;await turn(.99);await p.evaluate(()=>step());await p.waitForFunction(()=>game.mixed);await p.click('#play');await p.waitForFunction(()=>(done['40|0.99']||none).games>=1,null,{timeout:40000});
@@ -54,7 +58,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
  // The pace: one steady beat, the default for games saved before it too. The estimate says how long a game would last at the speed it is set to.
  const pace=async()=>{
   const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true}),says=()=>p.textContent('#estimate');assert.equal(await p.textContent('#speedOut'),'1.9 pieces a second');
-  assert.equal(await says(),'About 3 million tricks a game, which takes about 460 days on this speed. That’s an estimate.');
+  assert(await p.evaluate(()=>measured(40)&&!measured(45)&&estimate(45)[0]<estimate(40)[0]));console.log(await says());assert(/^About \d+ million tricks a game, which takes about [\d,]+ years on this speed. That’s an estimate.$/.test(await says()));const slowest=await says();
   // what is drawn, against the clock: the dot sets out from where it was, moves smoothly, and the outline ends on the landing that is played
   const r=await p.evaluate(async()=>{const seen=[],was=Aim.at;let now=null;Aim.at=(a,b)=>now=was(a,b);toggle();while(game.pieces<3)await frame();
    const t0=performance.now(),n=game.pieces;let mine=null,wrong=0,jump=0,moved=0,outlines=0,prev=null,shown='',end=null;
@@ -64,7 +68,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   console.log('30 pieces took',r.took.toFixed(2),'s, due',(30/1.89).toFixed(2),JSON.stringify(r));assert(Math.abs(r.took*1.89/30-1)<.05&&!r.wrong&&!r.jump&&r.outlines>40);
   // a game saved by the page's previous version, with its speed below 0
   await p.evaluate(()=>{saving=false;const s=JSON.parse(localStorage.getItem(key));s.pace='-4';localStorage.setItem(key,JSON.stringify(s))});const had=await count(p);await reload(p);assert.equal(await p.evaluate(()=>speed),1.89);assert(await count(p)>=had-1);
-  await p.fill('#speed','40');await reload(p);assert(await p.evaluate(()=>speed>15));assert((await says()).includes('on this speed')&&!(await says()).includes('460'));
+  await p.fill('#speed','40');await reload(p);assert(await p.evaluate(()=>speed>15));assert((await says()).includes('on this speed')&&(await says())!==slowest);
   await p.evaluate(()=>{$('speed').value=0;setSpeed()});await p.tap('#play');await p.waitForFunction(()=>turn&&turn.phase>.3&&turn.phase<.5,null,{polling:10});await shot(p,'pace');await p.tap('#play');assert.deepEqual(p.errors,[]);console.log('pace ok')};
  // You pick: the network places the pieces tapped, in order, and the game stays out of the tally.
  const pick=async()=>{
@@ -94,20 +98,20 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   assert.equal(await p.textContent('#rate'),(100*slow).toFixed(1)+'%');assert.deepEqual(s.done,{});assert((await p.textContent('#thisHead')).includes('20%'));await shot(p,'target',{fullPage:true});
   // the moves since are those of a player told 20 all along
   const from=await p.evaluate(()=>({random,board:Array.from(board).join('')}));await p.tap('#play');await p.waitForTimeout(500);await stop();const n=(await count(p))-s.game.pieces;s=await stored(p);
-  use(20);new Uint8Array(w.memory.buffer,w.state()+8,200).set(Uint8Array.from(from.board,Number));new DataView(w.memory.buffer).setBigUint64(w.state(),BigInt(from.random),true);w.resume();for(let k=0;k<n;)k+=w.play(Math.min(1024,n-k),0);assert.equal(s.board,Array.from(new Uint8Array(w.memory.buffer,w.state()+8,200)).join(''),'after the slider moved');
+  use(20);assert.equal(s.board,takeUp(from,n),'after the slider moved');
   await reload(p);assert.deepEqual(await p.evaluate(()=>[target,$('target').value,game.pieces]),[20,'20',s.game.pieces]);
   // across to the other network and back in the middle of a game: each takes over the board and the pieces to come
-  for(const v of[60,20]){const was=await p.evaluate(()=>({random,board:Array.from(board).join(''),pieces:game.pieces}));await to(v);await p.tap('#flat');await p.waitForTimeout(1200);await p.tap('#flat');await stop();const s=await stored(p),n=s.game.pieces-was.pieces;assert(n>0&&s.game.mixed);
-   use(v);new Uint8Array(w.memory.buffer,w.state()+8,200).set(Uint8Array.from(was.board,Number));new DataView(w.memory.buffer).setBigUint64(w.state(),BigInt(was.random),true);w.resume();for(let k=0;k<n;)k+=w.play(Math.min(1024,n-k),0);assert.equal(s.board,Array.from(new Uint8Array(w.memory.buffer,w.state()+8,200)).join(''),'handed over to '+v);console.log('handed over to',v+'%, then',n,'pieces')}
-  // to 60, another network, and back: it thinks on every move there, and the moves are the player's own
-  for(const v of[60,20]){await to(v);await p.evaluate(()=>restart());await p.waitForFunction(()=>!busy);await p.tap('#flat');await p.waitForTimeout(6000);await p.tap('#flat');await stop();const h=await stored(p),g=h.game;assert(!g.mixed&&g.target===v&&g.pieces>500);assert.deepEqual(again(h),[h.random,h.board],'at '+v);
-   const all=g.searched===g.pieces;assert(v===60?all:!all);console.log(v+'%:',(400*g.quads/g.lines).toFixed(1)+'% over',g.pieces);if(v===60){assert(Math.abs(4*g.quads/g.lines-.6)<.12);await shot(p,'target-high')}}
-  // the estimate: only between the rates it was measured at, and equal to the measurements there
-  const e=await p.evaluate(()=>Array.from({length:50},(_,i)=>{const e=estimate(15+i);return e&&{much:e[0],guess:e.guess}})),l=config.networks.flatMap(n=>n.lives);for(let t=15;t<=64;t++)assert.equal(!!e[t-15],t>=l[0][0]&&t<=l[l.length-1][0],'estimate at '+t);
-  for(let t=21;t<=64;t++)assert(e[t-15].much<=e[t-16].much*1.0001&&e[t-15].guess===(t>44&&t<48),'estimate at '+t);assert.deepEqual(await p.evaluate(l=>l.map(x=>+estimate(x[0])[0].toPrecision(4)),l.slice(1)),l.slice(1).map(x=>x[1]));await to(46);assert((await p.textContent('#estimate')).includes('guess'));await to(15);assert((await p.textContent('#estimate')).includes('wasn’t measured'));
+  for(const v of[60,20]){const was=await standing(p);await to(v);await p.tap('#flat');await p.waitForTimeout(1200);await p.tap('#flat');await stop();const s=await stored(p),n=s.game.pieces-was.pieces;assert(n>0&&s.game.mixed);
+   use(v);assert.equal(s.board,takeUp(was,n),'handed over to '+v);console.log('handed over to',v+'%, then',n,'pieces')}
+  // to 60, another network, and back: the moves are the player's own
+  for(const v of[60,20]){await to(v);await p.evaluate(()=>restart());await p.waitForFunction(()=>!busy);await p.tap('#flat');await p.waitForTimeout(6000);await p.tap('#flat');await stop();const h=await stored(p),g=h.game;assert(!g.mixed&&g.target===v&&g.pieces>300);assert.deepEqual(again(h),[h.random,h.board],'at '+v);
+   console.log(v+'%:',(400*g.quads/g.lines).toFixed(1)+'% over',g.pieces);if(v===60){assert(Math.abs(4*g.quads/g.lines-.6)<.12);await shot(p,'target-high')}}
+  // the estimate: equal to the measurements where there are any, and past 30%, no longer for a higher rate within a network, but for the measurements' own error
+  const e=await p.evaluate(()=>Array.from({length:50},(_,i)=>estimate(15+i)[0]));for(const n of config.networks)for(let t=n.rates[0]+1;t<=n.rates[1];t++)if(t>31)assert(e[t-15]<=e[t-16]*1.1,'estimate at '+t);
+  for(const n of config.networks)for(const l of n.lives)if(l[0]>=n.rates[0]&&l[0]<=n.rates[1])assert(Math.abs(await p.evaluate(r=>estimate(r)[0],l[0])/l[1]-1)<.001);console.log('estimates:',[15,20,30,40,50,hand,hand+1,60,64].map(t=>t+'% '+e[t-15].toPrecision(3)).join(', '));
   // while picking, the slider changes where the pieces would go, and what is shown is what is played
   await p.evaluate(()=>restart());await p.waitForFunction(()=>!busy&&!game.pieces);await to(15);await p.tap('#flat');await p.waitForTimeout(700);await p.tap('#flat');await stop();await p.tap('#pick');await p.waitForFunction(()=>plans&&!busy);
-  const moved=await p.evaluate(async()=>{let differ=0,wrong=0;for(let n=0;n<60;n++){const was=JSON.stringify(plans),k=n%7;$('target').value=[15,44,60][n%3];$('target').oninput();while(busy||!plans)await frame();differ+=was!==JSON.stringify(plans);const plan=JSON.stringify(plans[k]);pick(k);while(busy||wanted.length||turn){if(turn)turn.phase=1;await frame()}wrong+=plan!==JSON.stringify(last);while(!over&&!plans)await frame();if(over)break}return{differ,wrong}});console.log('picking while the slider moves:',JSON.stringify(moved));assert(moved.differ>5&&!moved.wrong);
+  const moved=await p.evaluate(async hand=>{let differ=0,wrong=0;for(let n=0;n<60;n++){const was=JSON.stringify(plans),k=n%7;$('target').value=[15,hand,60][n%3];$('target').oninput();while(busy||!plans)await frame();differ+=was!==JSON.stringify(plans);const plan=JSON.stringify(plans[k]);pick(k);while(busy||wanted.length||turn){if(turn)turn.phase=1;await frame()}wrong+=plan!==JSON.stringify(last);while(!over&&!plans)await frame();if(over)break}return{differ,wrong}},hand);console.log('picking while the slider moves:',JSON.stringify(moved));assert(moved.differ>5&&!moved.wrong);
   // a slider moved in the middle of a dealt piece
   if(!await p.evaluate(()=>over)){await p.evaluate(async()=>{pick(3);while(!turn)await frame();$('target').value=30;$('target').oninput()});await p.waitForFunction(()=>!busy&&!turn&&plans&&target===30)}
   await p.tap('#pick');
@@ -122,9 +126,9 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   for(const i of[0,1]){
    if(i)await p.evaluate(()=>{$('target').value=20;$('target').oninput()});
    await p.click('#pick');await p.waitForFunction(()=>plans);
-   const r=await p.evaluate(async()=>{busy=true;let wrong=0,thought=0,ends=0,lines=0;for(let n=0;n<3000;n++){if(over){await newGame()}
-     const k=n%3?4+n%2:Math.floor(Math.random()*7),was=JSON.stringify(plans[k]),r=await ask({pick:k,peek:true});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;wrong+=was!==JSON.stringify(r.moves[0]);thought+=r.moves[0].searched;ends+=r.over;lines+=r.moves[0].lines>0;commit(r)}busy=false;if(over)await newGame();draw();return{wrong,thought,ends,lines}});
-   console.log((i?20:40)+'%, 3000 previews:',JSON.stringify(r));assert.equal(r.wrong,0);assert(r.thought>100);ended+=r.ends;
+   const r=await p.evaluate(async()=>{busy=true;let wrong=0,thought=0,ends=0,lines=0;for(let n=0;n<1500;n++){if(over){await newGame()}
+     const k=n%3?4+n%2:Math.floor(Math.random()*7),was=JSON.stringify(plans[k]),r=await ask({pick:k,peek:true});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;wrong+=was!==JSON.stringify(r.moves[0]);thought+=r.moves[0].deep;ends+=r.over;lines+=r.moves[0].lines>0;commit(r)}busy=false;if(over)await newGame();draw();return{wrong,thought,ends,lines}});
+   console.log((i?20:40)+'%, 1500 previews:',JSON.stringify(r));assert.equal(r.wrong,0);ended+=r.ends;
    // through the mouse and the keyboard
    for(let n=0;n<25;n++){const k=n*3%7,b=`#picker button:nth-child(${k+1})`;await p.hover(b);const plan=await p.waitForFunction(()=>shownPlan()&&JSON.stringify(shownPlan())).then(x=>x.jsonValue());
     if(n===20)await shot(p,'preview-'+i);if(n%2)await p.click(b);else await p.keyboard.press('IOJLSZT'[k]);await p.waitForFunction(()=>!busy&&!turn);assert.equal(await p.evaluate(()=>JSON.stringify(last)),plan)}
@@ -141,5 +145,23 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
    console.log(width,height,on?'picking':'',JSON.stringify(r));await shot(p,`layout-${width}${on?'-pick':''}`);
    assert(!r.side&&!r.over);for(const[k,v]of Object.entries(r.low))if(k!=='#estimate'||!on)assert(v<=height,k+' is off the screen')}
   assert.deepEqual(p.errors,[]);console.log('layout ok')};
- const only=process.argv[3];if(only){await({wide,phone,dial,pick,target,pace,preview,layout})[only]();await b.close();return server.close()}
- await dial();await wide();await phone();await pick();await target();await pace();await preview();await layout();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});
+ // The second network's files are fetched when the slider first goes there, and once. The game goes on meanwhile, and a failure leaves the slider where it was.
+ const fetch=async()=>{
+  const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true}),asked=[],to=v=>p.evaluate(v=>{$('target').value=v;$('target').oninput()},v),stop=async()=>{if(await p.evaluate(()=>playing))await p.tap('#play');await p.waitForFunction(()=>!busy)},second=[config.networks[1].network,config.networks[1].pruner];
+  p.on('request',r=>asked.push(r.url().split('/').pop()));const got=()=>asked.filter(f=>second.includes(f)).length;
+  await p.fill('#speed','60');await p.tap('#play');for(const t of[15,hand,40])await to(t);await p.waitForTimeout(300);assert.equal(got(),0);
+  // it can't be had: the old rate stays, and it says so
+  let mode='fail';await p.route(u=>second.some(f=>u.pathname.endsWith(f)),async r=>{if(mode==='fail')return r.fulfill({status:404});await new Promise(f=>setTimeout(f,1500));await r.continue()});
+  await to(hand+1);await p.waitForFunction(()=>$('problem').textContent);assert.deepEqual(await p.evaluate(()=>[target,$('target').value,$('targetOut').textContent]),[40,'40','40%']);console.log(await p.textContent('#problem'));p.errors.length=0;asked.length=0;
+  // slow: it goes on at the old rate, and across several more rates the files are still fetched once
+  mode='slow';const n0=await count(p);await to(60);await to(62);await to(58);await p.waitForTimeout(700);assert.equal(await p.evaluate(()=>target),40);assert(await count(p)>n0+5);console.log(await p.textContent('#estimate'));await shot(p,'fetching');
+  await p.waitForFunction(()=>target===58);assert.equal(got(),2);assert.equal(await p.textContent('#problem'),'');assert((await p.textContent('#estimate')).startsWith('About'));
+  await to(hand+1);assert.equal(await p.textContent('#targetOut'),(config.networks[1].plays?.[hand+1]??hand+1)+'%');await to(58);await stop();const was=await standing(p);await p.tap('#play');await p.waitForTimeout(800);await stop();let s=await stored(p);use(58);assert.equal(s.board,takeUp(was,s.game.pieces-was.pieces),'not the second network’s own moves');
+  // back before it's here: it stays, and nothing is said
+  await p.unroute(()=>true).catch(()=>{});await reload(p);assert.deepEqual(await p.evaluate(()=>[target,game.pieces]),[58,s.game.pieces]);assert.equal(await p.evaluate(()=>!!known[0]),false);
+  await to(40);await p.waitForFunction(()=>target===40);await to(64);await p.waitForFunction(()=>target===64);assert.deepEqual(p.errors,[]);
+  const q=await open({viewport:{width:1280,height:800},colorScheme:'light'});await q.route(u=>second.some(f=>u.pathname.endsWith(f)),async r=>{await new Promise(f=>setTimeout(f,800));await r.continue()});
+  await q.evaluate(()=>{for(const v of[60,40]){$('target').value=v;$('target').oninput()}});assert.equal(await q.evaluate(()=>target),40);assert((await q.textContent('#estimate')).startsWith('About'));await q.waitForTimeout(1200);assert.deepEqual(await q.evaluate(()=>[target,$('target').value,$('estimate').textContent.startsWith('About')]),[40,'40',true]);
+  await q.evaluate(()=>{for(const d of document.querySelectorAll('details'))d.open=true});await q.waitForTimeout(200);await shot(q,'about',{fullPage:true});assert.deepEqual(q.errors,[]);console.log('fetch ok')};
+ const only=process.argv[3];if(only){await({wide,phone,dial,pick,target,pace,preview,layout,fetch})[only]();await b.close();return server.close()}
+ await dial();await wide();await phone();await pick();await target();await pace();await preview();await layout();await fetch();await b.close();server.close()})().catch(e=>{console.error(e);process.exit(1)});

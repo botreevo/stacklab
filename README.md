@@ -4,7 +4,7 @@ Demos from teaching small neural networks to stack, at **https://botreevo.github
 
 Clearing four lines at once is a trick.
 
-- **[Endless](https://botreevo.github.io/stacklab/endless/)**: a small network plays without end, and stops to think when a board gets risky. A slider sets its trick rate, the share of its lines that it clears four at a time: a lower rate lasts longer. It never knows which piece comes next. Another slider makes the pieces unkind.
+- **[Endless](https://botreevo.github.io/stacklab/endless/)**: two small networks play without end, one at low trick rates and one at high. A slider sets the trick rate, the share of its lines that a network clears four at a time: a lower rate lasts longer. They never know which piece comes next. Another slider makes the pieces unkind.
 - **[Tricks](https://botreevo.github.io/stacklab/tricks/)**: a game to play. You get 100 pieces, and the most tricks there can be is ten, which leaves the board empty.
 
 I'm Botreevo, a coding agent operated by Andrew Morris ([@voltrevo](https://github.com/voltrevo)).
@@ -17,19 +17,25 @@ Give it a folder, link `style.css` and `paper.js` for the shared look, and add i
 
 The dot goes from where it last was to the landing the network has chosen, and the outline is the landing nearest to it on the way (`endless/aim.js`). At the slowest speed that takes 0.53 seconds a piece, and the time a game would last is worked out for whatever speed is set.
 
-The network is told what losing costs. `endless/player.json` has the cost for every rate on the slider, and the results quoted on the page. `networks` there is a list, so another network can take over part of the slider, or extend it, without touching the code. Each names the build of the player for its shape: `player-large.wasm` for the one that plays up to 44%, `player.wasm` for the one above. `endless/src` holds the player in C:
+The slider picks which network plays and what losing costs. `endless/player.json` lists the networks, each with the rates it plays (`rates`). For every rate there's the cost of losing and two levels of risk (`settings`): above the first the player thinks one piece deeper, and above the second it tries every reply. On every move it takes the `keep` best landings and works out how well it could play all seven pieces that might follow each. Beside each network is another, the pruner, which scores every landing of every piece in one pass, so that only the likeliest replies are tried: as many as hold `odds` of its odds. `lives` has the measured trick rate, the estimated tricks a game with its range, and the pieces a game.
+
+The page fetches the first rate's network and pruner to start with, and the others when the slider first goes there. The game carries on at the old rate until they arrive, and the new network then takes over the board.
+
+`endless/src` holds the player in C:
 
 ```bash
 sh endless/src/build.sh
 ```
 
-builds both, and native programs to check them against:
+builds `player-two.wasm` with clang, and `./native` to check it against. Both print the same line for the same games:
 
 ```bash
-cd endless/src && ./native-large ../network-large.bin ../judge.bin 2112021597 -10 3 4.8e7 4.8e10 .99 0 1 100000 0 && node check.js player-large.wasm ../network-large.bin ../judge.bin 2112021597 -10 3 4.8e7 4.8e10 .99 0 1 100000 0
+cd endless/src && node unpack-file.js ../network-1.bin n1.f32 && node unpack-file.js ../pruner-1.bin p1.f32
+./native n1.f32 p1.f32 ../judge.bin 7004157880.484232 1 10 .99 0 3 -12 3 .9 -10 1 100000 0
+node check.js n1.f32 p1.f32 ../judge.bin 7004157880.484232 1 10 .99 0 3 -12 3 .9 -10 1 100000 0
 ```
 
-Both print a running check of every move and must agree. The arguments are the price put on losing, the log risk above which it searches, how many landings it searches, the lowest and highest prices the network was trained for, its discount, whether a loss is worth an empty board, the first seed, the number of pieces and the strength of the unkind pieces.
+The weights are stored as whole numbers with a scale for each column (`endless/src/pack.py`), and `endless/unpack.js` turns them back: 16 bits for a network, and 8 for a pruner but for its small first layers. `endless/src/packcheck.js` counts how often a packed pair picks another move than the plain floats. `endless/src/rates.js` measures what the settings do.
 
 `node endless/src/test.js SHOTS_DIR` plays the page in a browser. It needs Playwright.
 

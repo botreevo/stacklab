@@ -9,7 +9,7 @@ const put=(b,m)=>{const c=b.slice();for(const[i,j]of cellsOf(m))if(i>=0)c[i*10+j
 const fullRows=b=>{const f=[];for(let i=0;i<20;i++)if(b.subarray(i*10,i*10+10).every(v=>v))f.push(i);return f};
 // ---------------------------------------------------------------- state
 // wells and points are no longer shown. They are kept so that the page's previous version can still read a saved game.
-const nothing=()=>({pieces:0,lines:0,quads:0,points:0,searched:0}),WORTH=[0,40,100,300,1200];
+const nothing=()=>({pieces:0,lines:0,quads:0,points:0,deep:0}),WORTH=[0,40,100,300,1200];
 // target and strength: what every piece so far was played for and dealt at. mixed: one of them changed during the game, so
 // it counts in no total of whole games. since: what was played since the last change.
 const fresh=seed=>({seed,target,strength,mixed:false,...nothing(),since:nothing(),wells:Array(10).fill(0),recent:[],whole:[],size:1,part:0,high:-99});
@@ -27,19 +27,27 @@ const worker=new Worker('worker.js');let answer=null,refuse=null;
 worker.onmessage=({data})=>{const[a,r]=[answer,refuse];answer=refuse=null;if(data.error)r(new Error(data.error));else a(data)};
 worker.onerror=e=>{const r=refuse;answer=refuse=null;if(r)r(new Error(e.message||'The player could not start'))};
 const post=m=>new Promise((a,r)=>{answer=a;refuse=r;worker.postMessage(m)});
-// The slider's rate decides which network plays and the price of dying it is told. Answers say which rate they were played for.
-const playerAt=t=>{const net=config.networks.findIndex(n=>t<=n.rates[1]),n=config.networks[net];return{net,price:n.prices[t-n.rates[0]]}};
-// A network can have its own level of risk above which it stops to think. At -99 it thinks on every move.
-const thinksAbove=()=>config.networks[playerAt(target).net].searchAbove??config.searchAbove,always=()=>thinksAbove()<-90;
-const ask=async m=>{const t=target,r=await post({...m,...playerAt(t)});r.target=t;return r};
-function unpack(buffer){const v=new DataView(buffer),out=[];for(let i=0;i<v.byteLength;i+=12){const f=v.getInt32(i+4,true);out.push({slot:v.getInt8(i),row:v.getInt8(i+1),col:v.getInt8(i+2),lines:v.getInt8(i+3),searched:f&1,over:!!(f&2),risk:Math.max(-7,v.getFloat32(i+8,true)/Math.LN10)})}return out}
+// The slider's rate decides which network plays, the price of dying it is told, and how it thinks. Answers say which rate they were played for.
+const netAt=t=>config.networks.findIndex(n=>t<=n.rates[1]);
+const playerAt=t=>{const net=netAt(t),n=config.networks[net],[price,twoAbove,allAbove]=n.settings[t-n.rates[0]];return{net,price,twoAbove,allAbove}};
+// What a stop on the slider is called: its rate, unless the network can only come near that (plays in player.json).
+const named=t=>(config.networks[netAt(t)].plays?.[t]??t)+'%';
+// A network's files are fetched when the slider first asks for it, while the game goes on, and go to the player with the first question for it.
+const files=[],known=[],coming=[];
+function fetchNet(k){
+ if(known[k]||files[k])return;
+ return coming[k]||(coming[k]=getNet(k).finally(()=>{coming[k]=null}))}
+async function getNet(k){
+ const n=config.networks[k],get=async f=>{const r=await fetch(f);if(!r.ok)throw new Error(f+' is missing');return r.arrayBuffer()},[network,pruner]=await Promise.all([n.network,n.pruner].map(get));files[k]={network,pruner}}
+const ask=async m=>{const t=target,at=playerAt(t),give=known[at.net]?null:files[at.net],r=await post({...m,...at,...give&&{files:give}});if(give){known[at.net]=true;files[at.net]=null}r.target=t;return r};
+function unpack(buffer){const v=new DataView(buffer),out=[];for(let i=0;i<v.byteLength;i+=12){const f=v.getInt32(i+4,true);out.push({slot:v.getInt8(i),row:v.getInt8(i+1),col:v.getInt8(i+2),lines:v.getInt8(i+3),deep:f&1,over:!!(f&2),risk:Math.max(-7,v.getFloat32(i+8,true)/Math.LN10)})}return out}
 // Takes in pieces that have now been shown. Only these are ever saved, so a reload replays the one it interrupted.
 function commit(r){
  if(!game.pieces)({target:game.target,strength:game.strength}=r);else if(game.strength!==r.strength||game.target!==r.target){game.mixed=true;game.since=nothing();({target:game.target,strength:game.strength}=r)}
  if(r.picked)game.mixed=game.picked=true;
  before=last&&!over?last.risk:null;
  for(const m of r.moves){pieces.add(cellsOf(m));
-  for(const x of[game,game.since]){x.pieces++;x.lines+=m.lines;x.quads+=m.lines===4;x.points+=WORTH[m.lines];x.searched+=m.searched}if(m.lines===4)game.wells[m.col+CELLS[m.slot][0][1]]++;
+  for(const x of[game,game.since]){x.pieces++;x.lines+=m.lines;x.quads+=m.lines===4;x.points+=WORTH[m.lines];x.deep+=m.deep}if(m.lines===4)game.wells[m.col+CELLS[m.slot][0][1]]++;
   game.recent.push(Math.round(m.risk*100)/100+(m.lines===4?100:0));game.high=Math.max(game.high,m.risk);
   if(++game.part===game.size){game.whole.push(Math.round(game.high*100)/100);game.part=0;game.high=-99;
    if(game.whole.length===BUCKETS){const w=[];for(let i=0;i<BUCKETS;i+=2)w.push(Math.max(game.whole[i],game.whole[i+1]));game.whole=w;game.size*=2}}
@@ -56,7 +64,7 @@ function save(){const all=JSON.stringify({game,board:Array.from(board).join(''),
 const tell=s=>{$('problem').textContent=s};
 // ---------------------------------------------------------------- drawing
 const chart=$('chart'),h=chart.getContext('2d'),sheet=Paper.onto($('board'));
-const GOLD='#8a5a08',INK='#655539',LINE='#c9b28499',RISK='#30261b',SEARCH='#ab3a24';
+const GOLD='#8a5a08',INK='#655539',LINE='#c9b28499',RISK='#30261b';
 function size(c,x){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),t=Math.round(r.height*d);if(c.width!==w||c.height!==t){c.width=w;c.height=t}x.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
 const pill=(text,trick)=>{const p=$('pill');if(p.textContent!==text)p.textContent=text;p.classList.toggle('trick',!!trick)};
 const shownPlan=()=>picking&&aim>=0&&!over&&!turn&&plans?plans[aim]:null;
@@ -67,15 +75,13 @@ function drawBoard(){
  if(plan)sheet.rows(fullRows(put(board,plan)),true,.45);
  if(aimed)sheet.landing(aimed.landing.slot>>2,cellsOf(aimed.landing),aimed.landing.over);
  if(aimed?.dot)sheet.dot(aimed.dot,aimed.centre);
- if(over)pill('Game over');else if(flash?.trick)pill('Trick!',true);else if(turn&&turn.move.searched&&!flat&&!always())pill('Thinking');else pill('')}
+ if(over)pill('Game over');else if(flash?.trick)pill('Trick!',true);else if(turn&&turn.move.deep&&!flat)pill('Thinking');else pill('')}
 const LO=-7,AX=54,PAD=5;
 function drawChart(){
  if(!$('risks').open)return;
  const[w,t]=size(chart,h),bottom=t-(view==='recent'?16:8),y=v=>8+(bottom-8)*(1-(Math.max(LO,v)-LO)/-LO);h.clearRect(0,0,w,t);
  h.font='500 11px Text,sans-serif';h.textBaseline='middle';h.textAlign='right';for(const[v,s]of[[0,'100%'],[-2,'1%'],[-4,'1 in 10k'],[-6,'1 in 1M']]){h.fillStyle=LINE;h.fillRect(AX,y(v)-.5,w-AX-PAD,1);h.fillStyle=INK;h.fillText(s,AX-4,y(v))}
  if(!game)return;
- // it searches above this line
- if(!always()){const mark=y(config.searchAbove/Math.LN10);h.strokeStyle=SEARCH;h.setLineDash([3,4]);h.lineWidth=1;h.beginPath();h.moveTo(AX,mark);h.lineTo(w-PAD,mark);h.stroke();h.setLineDash([])}
  const recent=view==='recent',data=recent?game.recent:game.part?[...game.whole,game.high]:game.whole,n=recent?RECENT:Math.max(data.length,2),x=i=>AX+(w-AX-PAD)*(recent?i+n-data.length:i)/(n-1);
  h.strokeStyle=RISK;h.lineWidth=1.3;h.beginPath();data.forEach((v,i)=>h[i?'lineTo':'moveTo'](x(i),y(v>50?v-100:v)));h.stroke();
  if(recent){h.fillStyle=GOLD;data.forEach((v,i)=>{if(v>50)h.fillRect(x(i)-.6,bottom+3,1.2,10)})}}
@@ -89,13 +95,13 @@ const text=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
 function drawNumbers(){
  const now=turn?turn.move:last,since=game.since,all=tally().games;
  text('pieces',fmt(game.pieces));text('quads',fmt(game.quads));text('rate',percent(4*since.quads,since.lines));text('risk',now?chance(now.risk):'–');$('risk').className=now&&now.risk>-2?'hot':'';
- text('search',`The network’s own opinion after each piece. It runs too low, so read the ups and downs.${always()?' At this trick rate it thinks on every move.':since.pieces?` It has stopped to think on ${percent(since.searched,since.pieces)} of its moves, those above the dashed line.`:''}`);
+ text('search',`The network’s own opinion after each piece. It runs too low, so read the ups and downs. The riskiest moves are thought through one piece deeper${since.pieces?`: ${fmt(since.deep)} so far`:''}.`);
  text('play',playing?'Pause':'Play');$('flat').setAttribute('aria-pressed',flat);$('speed').disabled=flat;
  text('speedOut',(flat?playing&&rateNow?fmt(Number(rateNow.toPrecision(2))):'as many as it can':speed<10?speed.toFixed(1):fmt(speed))+' pieces a second');
  text('games',fmt(all)+(all===1?' game':' games'));sayEstimate();
  const rows=[['Pieces',fmt(since.pieces),fmt(total('pieces'))],['Tricks',fmt(since.quads),fmt(total('quads'))],['Trick rate',percent(4*since.quads,since.lines),percent(4*total('quads'),total('lines'))],['Longest game','',fmt(Math.max(tally().longest,counts()?game.pieces:0))+' pieces'],['Games ended',over?'1':'0',fmt(all)]];
  const html=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');if(html!==drawNumbers.was)$('rows').innerHTML=drawNumbers.was=html;
- text('thisHead',game.since.pieces<game.pieces?`Since ${game.target}%`:'This game');text('allHead',`Games at ${target}%${strength?', unkind '+strength:''}`);
+ text('thisHead',game.since.pieces<game.pieces?`Since ${named(game.target)}`:'This game');text('allHead',`Games at ${named(target)}${strength?', unkind '+strength:''}`);
  text('mixed',game.picked?'You picked pieces in this game, so it won’t count in any total.':game.mixed?'A setting changed during this game, so it won’t count as a game at either one. Its trick rate is counted from the last change.':game.pieces&&!same()?'If this game goes on at the new setting, it won’t count as a game at either one.':'Only games played at one setting from start to finish count on the right.');
  $('fresh').hidden=!game.mixed;$('pick').setAttribute('aria-pressed',picking);
  text('change',said());[...$('picker').children].forEach((b,k)=>b.classList.toggle('aimed',k===aim))}
@@ -142,14 +148,22 @@ async function replan(){
  busy=true;try{if(turn)commit(turn.result);while(!over&&!plans){const r=await ask({peek:true});if(r.target===target)plans=unpack(r.next)}}catch(e){tell(e.message)}
  busy=false;draw();if(playing)run();else if(wanted.length)deal()}
 // The slider: the next piece the network places is played for the new rate.
-function setTarget(){
- target=+$('target').value;$('targetOut').textContent=target+'%';
- plans=null;if(game&&picking)replan();
+// Where the slider reaches a network that isn't here yet, the game goes on at the rate it had until the files are in.
+let waiting=false,missed='';
+async function setTarget(){
+ const t=+$('target').value,k=netAt(t);$('targetOut').textContent=named(t);
+ if(!known[k]&&!files[k]){
+  waiting=true;if(missed&&$('problem').textContent===missed)tell('');if(game)draw();let failed;
+  try{await fetchNet(k)}catch(e){failed=e}
+  if(+$('target').value!==t)return; // the slider has moved on, and its later place is being seen to
+  if(failed){tell(missed=`The network for ${named(t)} could not be fetched: ${failed.message}`);$('target').value=target;$('targetOut').textContent=named(target);waiting=false;if(game)draw();return}}
+ waiting=false;target=t;plans=null;if(game&&picking)replan();
  if(game)draw()}
 // How long a game lasts, at the speed it is being played.
 function sayEstimate(){
+ if(waiting)return text('estimate','Fetching the network that plays at this rate. The game goes on at '+named(target)+' until it’s here.');
  const e=estimate(target),pace=flat?rateNow:speed;
- text('estimate',e?`${strength?'With ordinary pieces, about':'About'} ${million(+e[0].toPrecision(2))} tricks a game${pace?`, which takes ${lasts(e[3]/pace)} on this speed`:''}. ${e.guess?'That’s a guess between measured rates.':'That’s an estimate.'}`:'How long a game lasts wasn’t measured at this rate.')}
+ text('estimate',`${strength?'With ordinary pieces, about':'About'} ${million(+e[0].toPrecision(2))} tricks a game${pace?`, which takes ${lasts(e[3]/pace)} on this speed`:''}. That’s an estimate${measured(target)?'':', read between rates that were measured'}.`)}
 async function deal(){
  if(busy)return;busy=true;
  try{
@@ -188,15 +202,14 @@ async function take(){
  let old=null;try{old=JSON.parse(saving?localStorage.getItem(key):null)}catch{}
  if(old?.board?.length!==200)old=null;
  if(old){$('target').value=old.target;$('dial').value=Math.max(0,STRENGTHS.indexOf(old.strength));if(old.pace!=null)$('speed').value=Math.max(0,old.pace)}
- setSpeed();setDial();setTarget();
+ setSpeed();setDial();await setTarget();await fetchNet(netAt(target));
  const at=old||{game:fresh(seed()),done:{},past:[],over:false},r=await ask(old?{restore:{color:Uint8Array.from(old.board,Number),random:old.random}}:{begin:at.game.seed});
  ({game,done,past,over}=at);({color:board,random,ranks}=r);pieces=new Paper.Pieces(board);if(old?.ids?.length===200){pieces.ids.set(old.ids);pieces.last=Math.max(...old.ids);pieces.guess(board)}describe();save()}
 const million=x=>{const n=Number(x.toPrecision(3));return n>=1e6?n/1e6+' million':fmt(n)};
-// Estimated tricks a game at a rate, with the estimates' 95% range and the pieces, between the rates it was measured at and never past them.
-// Where one network hands over to the next, it reads across the gap between their measured rates and says so.
+// Estimated tricks a game at a rate, with the estimates' 95% range and the pieces, read between the rates its network was measured at.
 function estimate(t){
- const l=config.networks.flatMap((n,k)=>n.lives.map(x=>[...x,k])),i=l.findIndex((x,i)=>i&&l[i-1][0]<=t&&t<=x[0]);if(i<0)return null;
- const[a,b]=[l[i-1],l[i]],f=(t-a[0])/(b[0]-a[0]);return Object.assign(a.slice(1,5).map((x,k)=>x*(b[k+1]/x)**f),{guess:a[5]!==b[5]})}
+ const n=config.networks[netAt(t)],l=n.lives,r=n.plays?.[t]??t,i=Math.max(1,l.findIndex((x,i)=>i&&r<=x[0])),[a,b]=l[i]&&r<=l[l.length-1][0]?[l[i-1],l[i]]:l.slice(-2),f=Math.min(1,Math.max(0,(r-a[0])/(b[0]-a[0])));return a.slice(1,5).map((x,k)=>x*(b[k+1]/x)**f)}
+const measured=t=>{const n=config.networks[netAt(t)],r=n.plays?.[t]??t;return n.lives.some(l=>Math.abs(l[0]-r)<.35)};
 const lasts=s=>{const say=(n,one)=>{const v=+n.toPrecision(2);return`about ${fmt(v)} ${one}${v===1?'':'s'}`},d=s/86400;return s<5400?say(s/60,'minute'):d<2?say(s/3600,'hour'):d<600?say(d,'day'):say(d/365.25,'year')};
 async function restart(){playing=false;while(busy)await frame();busy=true;try{await newGame()}catch(e){tell(e.message)}busy=false;draw()}
 $('fresh').onclick=restart;$('reset').onclick=async()=>{if(!confirm('Clear every game counted in this browser, at every setting?'))return;playing=false;while(busy)await frame();done={};past=[];await restart()};
@@ -206,13 +219,13 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);addEventListener('resize',()=>draw());
 // ---------------------------------------------------------------- starting
 function describe(){
- const c=config.checked,n=config.networks,spans=n.flatMap(x=>x.lives),at=t=>spans.reduce((a,x)=>Math.abs(x[0]-t)<Math.abs(a[0]-t)?x:a);
- const p=[`<b>The player</b> is a small network that never knows which piece comes next. When a board looks risky it stops to think: it takes its ${config.searchTop} best landings and works out how well it could play all seven pieces that might follow each. Above a ${n[0].rates[1]}% trick rate a second, smaller network takes over, and thinks on every move. A game ends when the stack is above the red line once lines have cleared.`,
-  `<b>The trick rate</b> is the share of its lines that it clears four at a time. The network was taught with only tricks worth anything, and told how many of them losing would cost. The slider picks that cost: the more it is, the more often the network takes the safe landing. It is a long-run average, so a few hundred pieces will wander from it.`,
-  `<b>Tricks a game are estimates.</b> Games this long are too rare to count, so they come from replaying risky moments many times: ${[20,40,60].map(t=>{const l=at(t);return`${million(+l[1].toPrecision(2))} at ${Math.round(l[0])}% (${million(+l[2].toPrecision(2))} to ${million(+l[3].toPrecision(2))})`}).join(', ')}. The ranges are 95%.`,
-  `<b>Unkind pieces</b> come from another network, taught only to survive, which ranks the seven pieces for each board. None is ever ruled out. The player wasn’t taught for them, so it falls short of its trick rate.`,
+ const c=config.checked,[a,b]=config.networks,say=t=>{const e=estimate(t);return`${million(+e[0].toPrecision(2))} at ${named(t)} (${million(+e[1].toPrecision(2))} to ${million(+e[2].toPrecision(2))})`};
+ const p=[`<b>The players</b> are two small networks that never know which piece comes next. One plays up to a ${a.rates[1]}% trick rate, and the other, taught for quicker games, above it. Whichever is playing takes its ${config.keep} best landings on every move and works out how well it could play all seven pieces that might follow each. When the board is risky it thinks one piece deeper. Beside each is another network that picks which replies are worth thinking about, or it would take several times as long. A game ends when the stack is above the red line once lines have cleared.`,
+  `<b>The trick rate</b> is the share of its lines that a network clears four at a time. Both were taught with only tricks worth anything. The slider picks what losing costs: the more it is, the more often they take the safe landing. It is a long-run average, so a few hundred pieces will wander from it.`,
+  `<b>Tricks a game are estimates.</b> Games this long are too rare to count, so they come from replaying risky moments many times: ${[20,40,60].map(say).join(', ')}. The ranges are 95%, and count how well this way of estimating did against real games.`,
+  `<b>Unkind pieces</b> come from another network, taught only to survive, which ranks the seven pieces for each board. None is ever ruled out. The players weren’t taught for them, so they fall short of their trick rate.`,
   `<b>Picking the pieces.</b> Hover over a piece, or tap it once, to see where the network would put it. It never learns that you looked.`,
-  `<b>Checked.</b> Over ${million(c.ratePieces)} pieces each it made ${c.rates.map(([t,r])=>`${r}% when asked for ${t}%`).join(', ')}. This page makes exactly the same moves as the same player built to run outside a browser.`,
+  `<b>Checked.</b> Over ${million(c.ratePieces)} pieces each the players made ${c.rates.map(([t,r])=>`${r}% when asked for ${t}%`).join(', ')}. This page makes exactly the same moves as the same code built to run outside a browser.`,
   `<b>Your device</b> does all the work. It stops while the tab is hidden, and flat out it uses one processor core and more battery.`,
   `<b>Keys.</b> Space plays and pauses, → places one piece, ↑ and ↓ change the speed, F goes flat out. When you pick, press a piece’s letter: I O J L S Z T.`];
  $('notes').innerHTML=p.map(x=>`<p>${x}</p>`).join('')}

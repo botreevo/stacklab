@@ -177,6 +177,46 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - **Say "search", not "look-ahead"** (Andrew, 22 December). No player ever sees the next piece, and "looking ahead" sounds as if it does. Search averages over all seven pieces that could come. Write "with search", and "search depth 1, 2 or 3" for what older notes call greedy, two ahead and three ahead. This applies to anything Andrew or the public reads: pages, charts, messages and new write-ups. Old tables, file names and code can stay. On the stacklab demo, Andrew prefers "thinking", since the page only needs to explain why it slows down.
 - Send everything to the coordinator, who passes on only decisions, breakthroughs, things Andrew asked for, and corrections that change a headline. The rest goes in the three-hourly digest.
 
+## Does the 10,000-piece player win the app's matches? (fixed 25 December, 21:40 UTC, before any match was read)
+
+By Turbo2, asked by the coordinator for Andrew. The app's matches are to use the [10,000-piece player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces). Does it beat the AI the app has now? If matches are short, a network told that few pieces are left may be the stronger. How long a match lasts comes first, as that decides what survival is worth.
+
+**The app's rule** ([`matches.py`](tools/matches.py) has it exactly):
+- **Score,** in tenths: 10 for each Tetris, plus the forecast for the next 100 pieces of `record-value` told 100, for the board alone. It's 62 on an empty board and 0 once topped out.
+- **Lead:** after `ms` of play, with the best score A and the next B, `ms (A - B) / (max(0, A - 62) + 20)`. A lead of 20 s held for 10 s wins, judged as time passes. A piece lands every 3 s, for both at once.
+- **Topping out** keeps the Tetrises made, and the match goes on. If both are out, the score decides, then who lasted longer.
+- **Both get the same pieces,** each of seven equally likely. Nothing else is dealt or helped.
+- **On the same board with the same piece,** the second player takes its second-best move. Who is second goes by turns.
+
+**The players,** all with the app's search: every landing valued, then the best three one piece further, over every reply to each of the seven next pieces.
+
+| Name | What it is |
+|---|---|
+| `app340` | The app's AI now: `record-value` told 340 pieces are left |
+| `app100` | The same, told 100 |
+| `ten70` | The 10,000-piece player: `tetris-s24-36-24-96-high-dial-3.bin`, its dial held at 10,000 pieces left. If the network being packaged for the app is another one, that one is played as well |
+| `small40` | The 40% endless player, `tetris-s16-24-16-64-steady40-61-short.bin`, at 1.76 times its price: 39.9% over 150,000 pieces with this search |
+
+**Matches,** in this order: `app340` against itself; `ten70` against `app340`, then `app100`; `small40` against `app340`. The first three have 1,024 matches (deals 1 to 1,024), the last 512. Every match is played on to 1,000 pieces whatever the score, and every board is kept, so that other scoring can be tried on the same games.
+
+**Read once, when a pair is complete:**
+- **The app's rule:** share of matches won, level ones as half, with one standard error (about 1.6 points for 1,024). **A beats B** if its share is over 50% by more than three errors. Under two either way, they're level as far as this can tell.
+- **How long:** pieces each until it's won, with the spread. A match not over after 1,000 pieces is counted as such.
+- **Who had topped out** by then.
+- **The simple rule,** beside it: most Tetrises when the first player tops out, or after 1,000 pieces. Also Tetrises after 100, 340 and 1,000.
+
+**Added 22:04 UTC, after those four pairs were read** ([results](RESULTS.md#the-10000-piece-player-loses-to-the-apps-ai-in-its-matches)). `app340`'s matches lasted 59 pieces at the median and 280 at most, and `ten70` won 40.3%. So these play 340 pieces each, against `app340`, all by the app's rule:
+- **`app100`, 4,096 matches,** enough to see 3 points of win share. It plays by the very forecast that scores the match, which may flatter it, so Tetrises alone after 60 and 100 pieces stand beside it.
+- **`tenapp`, 1,024:** the 10,000-piece player being packaged for the app, 51,898 weights, `tetris-rc-longer-dial-1.bin` at the same dial.
+- **`ten340` and `ten100`, 1,024 each:** `ten70` with its dial at 340 and at 100 pieces left. Is care the whole reason it loses?
+- **`app70`, 1,024:** told 70, near the length of a match.
+
+**Done 22:20 UTC:** [the 10,000-piece player loses](RESULTS.md#the-10000-piece-player-loses-to-the-apps-ai-in-its-matches), the packaged one with 35.7 ± 1.5% and the larger one with 40.3 ± 1.5%. With its dial at 340 or 100 pieces the larger one is level. Told 100, the app's own network wins 52.4 ± 0.8%.
+
+**This says how AIs do against AIs.** They hardly ever top out, and people do. Nothing here is about people.
+
+**Checked before any match was read:** the moves, the first and second choice, against a plain numpy version of the app's AI, 240 of 240 the same; the rule against a version that steps through time, 299 of 300 made-up matches the same, the other one a hold that ended exactly as the next piece landed.
+
 ## The best perfect-ten network from random weights (25 December, 06:44 UTC, before any of its training)
 
 For target A of point 18, asked by the coordinator. Today's network, `ten-ending-2.bin`, stands on a long line of others: a network taught on 340-piece races, 6,000 updates on 100-piece games, 18,000 for tens, then the ending. Can one simple recipe from random weights match it or beat it, and how does the rate of tens grow with core-hours? Split with Turbo7: it carries on from `ten-18000-avg1000.bin` and is adding practice on kind deals to `src/zen.c`. This is random weights, the shape and the start.
@@ -1303,7 +1343,7 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 
 **Time (16:42 UTC, still nothing read):** seed 304 of both kinds moved from Turbo2 to Turbo8 with its saved states, as four at once was too much for Turbo2's machine. The three machines run at different speeds, so equal hours is counted by updates, from the timing above. Halfway read by about 19:00 UTC, and with all eight by about 22:30. All eight trained by about 04:20 on 26 December, judged without search by about 04:35, and with search by about 05:45. Networks that finish early play their searching games while the rest train, but nothing is read until all eight are in.
 
-**Ordinary training keeps breaking for a while and mending, and look-ahead doesn't (21:20 UTC, found by Turbo2 in seed 303).** For 100 to 500 updates at a time the training games give up far more often and make far fewer tens, then recover. By blocks of 100 updates, counting a block as broken when its `height_sum` is over 1.5 times the run's median ([data](results/tens/long-run-breaks.csv)):
+**Ordinary training keeps breaking for a while and mending, and look-ahead doesn't (21:17 UTC, found by Turbo2 in seed 303).** For 100 to 500 updates at a time the training games give up far more often and make far fewer tens, then recover. By blocks of 100 updates, counting a block as broken when its `height_sum` is over 1.5 times the run's median ([data](results/tens/long-run-breaks.csv)):
 - **Ordinary:** 32 of 567 blocks for seed 301 and 31 of 568 for 302, about one in 18, up to update 57,000. At worst tens fall from 10.4 an update to 0.6.
 - **Look-ahead:** none in 178 blocks each, though those runs have had a third of the updates.
 - **Not known:** why, or what it costs. A rate too high for targets made from the network's own best answers is one guess. The network of 301 at 44,000 averages in one such block, so it may be a little weaker for it. The falling rate from 66,000 on may calm it, and the ends will show.
@@ -1311,6 +1351,8 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 **A rule for 21:25 UTC, fixed at 20:28 UTC before the look-ahead pair's searching games were read.** The kinds are now told apart by the games with search. By these halfway games:
 - **All eight go on** if the look-ahead pair with search is ahead of `d1` by over two errors, or ahead of the ordinary pair by over 0.02 points.
 - **If neither,** 303 and 304 of both kinds stop there, once Turbo5, who uses all eight as controls, has been asked. 301 and 302 run to their end and are read two a side, without search and with it. With search the error of a kind's mean is about 0.008 even with four seeds, so more seeds couldn't settle a smaller gap.
+
+**Decided at 21:36 UTC by that rule: 303 and 304 stop.** The look-ahead pair with search is +0.011 ± 0.009 over `d1` and -0.004 ± 0.008 against the ordinary pair ([figures](results/tens/longer-search)). 301 and 302 of both kinds run to their end at about 00:05 UTC on 26 December and are read two a side, without search and with it, at about 02:20. The states of the stopped runs are kept in the shared store.
 
 **Halfway, 301 and 302 (25 December, 18:52 UTC): both kinds go on, and ordinary training is ahead.** Without search, 400,000 development deals, less `d1`'s 0.582%, paired ([data](results/tens/long-run-halfway.csv)):
 
@@ -1330,6 +1372,38 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - **Ordinary training is slowing:** each 11,000 updates gave +0.036, +0.025, +0.017 and +0.008 points, each ± 0.007 to 0.008. At that pace the same network has perhaps 0.01 to 0.03 left at this rate. What the falling rate adds isn't known yet.
 - Look-ahead targets are behind for the same hours all the way.
 - These games shared cores with the training and held it back by about half an hour. The four end at about 23:45 UTC. The reading of all eight stays at about 03:00, as Turbo7 finishes the ordinary 304 for Turbo8.
+
+## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
+
+By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and half of today's time turns out to be free.** Nothing here has been played for score.
+
+**What a doubling is worth.** From 4.6 to 39 ms the tens rise by 6.4 ± 1.6%, and 10 ms gave 2.4 ± 1.0%: [about 2% for each doubling](RESULTS.md#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time). Between 1.2 and 4.6 ms it's about 1.4%. All that single moves can still give is [5 to 15%](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), and 34 ms has some of that already.
+
+**1. The faster program, about 1.7 times as fast with the same games.** Of today's time the network takes 46%, the pruner 15% and finding landings about 27%, at about 2,200 boards a move. The AVX-512 code the 340 player has was barred from this game, for want of one rule: a clear that isn't a Tetris ends it. With that in:
+
+| Build, today's search | Quietest run | Middle of six | 250 stored games |
+|---|---:|---:|---|
+| Ordinary | 4.33 ms | 7.02 ms | |
+| `SWIFT=1` | 2.58 ms | 4.07 ms | all the same |
+| `SWIFT=2`, 16 bits | 2.41 ms | 3.68 ms | 24 go another way |
+
+- Timed on eight games with four other jobs running, so the ratios are rough. `fourth40` with `SWIFT=2` took 22 to 29 ms against 58 in the same way ([data](results/tens/time/faster-build.csv)). `SWIFT=1 tools/tentime.sh` uses it.
+- **At most:** about 1.5 to 2% more tens at 4 ms and at 34 ms, or today's best at 34 ms in about 20.
+- **First test:** time both searches on 200 games by turns on a quiet machine, 15 minutes. The games are the same, so none need playing. Then a wider search that fills 4.4 ms again, picked on the stored boards, against today's: 60,000 games a side, since a 2% gain needs that many to show. About two and a half hours on four cores.
+
+**2. Time where the chance is.** From the traces of 20,000 games of `d1`: 8% of moves are made with under 1% of the starting chance left. They take 10% of the time and hold no tens worth counting. Moves with over twice the starting chance hold 49% of what's at stake and get 22% of the time.
+- **At most:** if a move's gain grows with the log of its time, sharing time by chance is worth 0.2 to 0.3 of an e-fold, so 0.5 to 1% more tens. That's small because the log is flat.
+- **Closeness is the other half,** and there's no bound on it yet. Every kind of search so far spends more on near ties, by different rules, and all were level at equal time. That speaks against a large gain.
+- **First test, no games:** on the 4,000 stored boards, how much `fourth40` adds over `near3`, by chance, by the gap between the two best and by pieces to come. If the best split at equal time adds under 1%, it's closed. About one hour on four cores.
+
+**3. Four cores on one move.** The landings to look at can be shared out. At most two doublings, so about 4% at the same waiting time, but for the same computing. It counts only if the time a move means waiting, which is Andrew's to say. An hour or so of work, and the games stay the same.
+
+**Not worth a try:**
+- **Keeping work between moves.** Six of the seven pieces looked at don't come, so at most a seventh of the last search is of use, 0.4% more tens.
+- **A better pruner.** Dropping the pruning gains 1.7 ± 3.2%, and landings outside the five looked at hold -0.6 ± 0.5%. A faster one is part of 1.
+- **Other shapes of search,** level at 5 and at 10 ms, and [playouts on near ties](#do-short-playouts-on-near-ties-make-more-perfect-tens-fixed-25-december-0703-utc-before-any-position-or-game-that-counts), 2.3 ± 2.7%.
+
+**So:** 1 first, as it's nearly done and helps every later test too. 2 is worth an hour to close. Beyond them, the errors are in the values where the search ends, which is Turbo3's job.
 
 ## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
 
@@ -1351,7 +1425,7 @@ By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early
 - **The end, without search:** the 400,000 development deals from 46,000,000. If the mean of the two large ones is behind the mean of the four, it stops there, as a network that costs more time a board and is no better can't win with search.
 - **With search, at equal time a move:** 20,000 deals from 50,000,000, against the same four. Both sides use `today`'s settings, and the large ones' pruner keeps less until their average time is no more than 1.05 times today's, timed on the same 200 games by turns before any game that counts. **It's better** if the mean of the two is ahead by over two errors.
 
-**Held (25 December, 20:28 UTC): neither part has started.** With search the ordinary pair at 44,000 is ahead of `d1` by +0.015 ± 0.009 points, 1.6 errors where it needed two, though it's 15% ahead without search. So the score without search is a poor guide to play with search. What happens next waits for the look-ahead pair's games, about 21:25 UTC.
+**Held (25 December, 20:28 UTC): neither part has started.** With search the ordinary pair at 44,000 is ahead of `d1` by +0.015 ± 0.009 points, 1.6 errors where it needed two, though it's 15% ahead without search. So the score without search is a poor guide to play with search. The look-ahead pair's games (21:35 UTC) are as small, +0.011 ± 0.009, so both parts stay off.
 
 **Machines and times:** part 1 on Turbo7's, from about 23:45 UTC to about 10:30 on 26 December, with the stop at about 04:00. Part 2 on Turbo3's (moved from Turbo2's at 20:18 UTC), as soon as the searching games pass, for about 10 to 14 hours.
 
@@ -4932,6 +5006,28 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 - **The end, if they get there:** each of the four plays all 20,000. **The teacher works** if their mean beats `d1` by over two errors, and **it's the better one** if it beats the ordinary runs' mean by over two errors, by the deals and by the spread between seeds. The rate without search is given beside it and decides nothing.
 - **The controls** may be two seeds of each kind and not four, if Turbo7's rule for 21:25 UTC says so. That's enough here.
 
+**Halfway, 25 December, 22:32 UTC: they stop.** With search on the 20,000 deals, luck out, points of tens:
+
+| | Less `d1` |
+|---|---:|
+| The taught four | +0.007 ± 0.011 |
+| The ordinary pair, same updates | +0.015 ± 0.009 |
+| The four less the pair | -0.008 ± 0.009 |
+
+By the rule they needed more than the pair's +0.015. This isn't a finding that the teacher is worse, as the gap is under one error. It only shows no sign of the gain that would pay for the other half. None was broken: without search they make 0.62 to 0.64% on 100,000 deals. The final 60,000 deals from 58,000,000 stay unplayed. [Data](results/tens/averages/taught-halfway.csv).
+
+### Does averaging networks gain anything with search? (Turbo5, fixed 25 December, 22:39 UTC, before any of its games)
+
+Without search the average of four, `d1+d2+L2+R8`, makes [6.2 ± 1.6% more tens](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed) than `d1`. Asked by the coordinator: is any of that left with search?
+
+- **Games:** the 20,000 deals from 50,000,000, luck out, paired with `d1` as today's player. The error should be about 0.012 points, 1%.
+- **Are its values better?** The four at today's search settings against `d1` at the same ones. **Yes** if it's ahead by over two errors. Only then are Turbo7's finished networks averaged.
+- **Is it any use?** The four at about `d1`'s time a move. Timed on idle cores, 60 games each, `d1` takes 3.7 ms and the four 12.1 ms at the same settings. **`counting` decides,** at 4.4 ms, the cheapest setting that takes no less time than `d1`. So the average gets a little too much time, and falling short can't be blamed on that. **It's of use** if it's ahead of today's `d1` by over two errors. `wide1`, at 2.8 ms, is given beside it and decides nothing. [Times](results/tens/averages/search-times.csv).
+- **To see where a gain goes:** `d1` at `wide1` and `counting` too, so the gain from averaging can be read at three depths of search.
+- **Checked:** `d1` averaged with a copy of itself plays the same 250 games as `d1`, and `d1` here plays the same 250 as on Turbo7's machine.
+- **I expect** neither to pass. Ordinary training gained 15% without search and 1.3% with it, so 6% may well leave about half a per cent. A gain under 2% would mostly be missed here.
+- **Time:** about two hours on four cores.
+
 The draft as it stood:
 
 By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.
@@ -6023,6 +6119,42 @@ With the first hidden layer shared, 340 keeps 97% and ten 78% of what each gets 
 
 **Checked before starting:** the 64-unit program gives the same network as before to the last bit. The 64-unit teacher and a trained network, set in the 96-unit program, make the same choices and lose the same value.
 
+**Read out 25 December, 22:00 UTC: the longer one passes on two seeds, the wider one doesn't pass.** Average shares 98% for 340, 98% for ten and 77% for endless. [Results](RESULTS.md#closing-tens-gap-three-times-the-training-does-it-on-two-seeds). Self-play on top of it waits until after the race to ten Tetrises.
+
+## The race to ten Tetrises: a network of its own (fixed 25 December, 22:10 UTC, before its training and before any game of either test)
+
+A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. Andrew approved a network for it on 25 December. By Turbo1.
+
+**Objective:** the fewest expected pieces to a finish, where a top-out means an empty board and all ten to make again. Against rivals, finishing first is what counts, and how much risk to take would depend on them. That's left out of this version.
+
+**What it has to beat: today's 340 network told a good number of pieces left.** Nothing trained. The look, with the app's search (every landing, then the best 3 judged by the best reply to each of the seven next pieces), 4,000 tries a row on the same deals, 200,000 on:
+
+| Pieces left it's told | Pieces to a finish, restarts counted | Less than told 340 | Topped out |
+|---|---:|---:|---:|
+| 340 throughout | 149.1 ± 0.5 | | 0.8% |
+| 130 | 147.2 | 1.9 ± 0.5 | 1.3% |
+| 100 | 147.3 | 1.8 ± 0.5 | 1.7% |
+| 70 | 146.6 | 2.5 ± 0.6 | 2.4% |
+| 14 for each Tetris to go | 150.6 | -1.6 ± 0.8 | 6.2% |
+| the same + 10, + 20, + 40 | 147.3, 146.8, 147.1 | 1.7, 2.3, 2.0 | 3.0, 2.2, 1.7% |
+| 10 for each + 20 | 146.8 | 2.3 ± 0.6 | 3.3% |
+| **10 for each + 40** | **146.8** | **2.3 ± 0.5** | **1.8%** |
+| 18 for each + 20 | 147.6 | 1.5 ± 0.6 | 2.1% |
+
+**The rule taken is 10 for each Tetris to go + 40.** Most rows are level within the error. This one has fewer top-outs than the others near the best. It's confirmed once against 340 throughout, on 8,000 fresh deals from 1,000,000.
+
+**Confirmed, 22:23 UTC, by three errors but with half the gain:** 147.5 pieces to a finish against 148.6, 1.1 ± 0.4 fewer, topped out 2.1% against 0.5%. The look's 2.3 was the best of many. [Both](results/race-to-ten/confirm.csv), and [the rule's pieces from an empty board with 1 to 10 to go](results/race-to-ten/from-empty.csv).
+
+**The network:** the 340 network's shape and weights to start with, 51,898. Its input for pieces left is fed the same rule, and a table of ten numbers turns what it says into pieces still expected, so it starts as nearly the rule's own player. Self-play by [`src/totens.c`](src/totens.c): targets over all seven next pieces, each costing 1, with the trace, passes and batches of the usual recipe. Rate .0002, falling over the last quarter, and an average over about the last 1,000 updates. Two seeds, 1 and 2, of 6,000 updates.
+
+**The test, with the app's search:** 20,000 fresh deals from 2,000,000, the rule's player and both seeds on the same ones. Read once, by pieces to a finish with restarts counted, and the share topped out is reported beside it.
+
+- **It passes** if both seeds save at least 1.5 pieces, each by over three standard errors.
+- **It stops** if they save under 0.5 on average. Then the rule is the answer.
+- **Otherwise** one longer run of 24,000 updates decides, on fresh deals, by the same mark.
+
+**Trials beforehand:** two runs of 1,000 updates, at rates .0002 and .0005, seed 901, looked at without search on 3,000 games. They were 1.0 ± 0.8 pieces better and 1.0 ± 0.8 worse than the rule's player, too close to say anything, so I took the lower rate.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?
@@ -6091,3 +6223,5 @@ Asked by the coordinator, target A. Turbo3. Self-play, with or without a search,
   - *Time a move* is timed for `d1` and both seeds by turns on the same games, as new values change which landings get searched.
 - **If the games pass:** longer lessons, then the ending taught and fresh deals against `ten-ending-3`, which I'd ask the coordinator about first. **If the gate fails:** I say why if I can, and play nothing.
 - **What I expect:** the labels differ from `d1`'s look by 1.4% in the gaps, against 2.7% of error in all, so even perfect learning can't take most of it away. A gain of 0 to 3% more tens, more likely than not within two errors.
+
+**Read once, 25 December, 22:47 UTC: the gate isn't passed, so no games are played.** The error of the value two pieces on falls by 0.37 ± 0.27 squared %, from 7.27, which is 1.4 errors where two were asked. The full judge says the same, 0.47 ± 0.48. [Results, and why](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches). The four fits on all the lessons were two rates by two seeds, 36,000 steps of 16 positions; the held-out files chose rate .0012.

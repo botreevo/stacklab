@@ -12,6 +12,11 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | `examples.json` | 100 boards with `nes-value`'s answers, to test the network code against. |
 | `pruner.weights` | Optional. The pruner that goes with `nes-value`, for judging in an eighth of the work. |
 | `forecast-examples.json` | 21 boards for the race score's forecast, seven of them near death. |
+| `endless-value.weights` | [The endless player](#the-endless-player), at a 40% Tetris rate: for judging and playing with no last piece in sight. |
+| `endless-value16.weights` | The same in 16-bit numbers, 104 KB. |
+| `endless-examples.json` | Five boards with its answers, and the landing it picks. |
+| `long-value.weights`, `long-value16.weights`, `long-examples.json` | [The 10,000-piece player](#the-10000-piece-player), at a 66% Tetris rate, in the same form. For matches. |
+| `endless_examples.py` | Made both sets of examples. |
 | `export.py` | Reads the `.weights` files and works out their answers in plain numpy. The reference when something disagrees. |
 
 ## Which network for which job
@@ -270,3 +275,123 @@ The empty board at the start should give 28,371 before correction. **If yours is
 How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, and the plan and results are in [PLAN](../PLAN.md) and [RESULTS](../RESULTS.md#networks-for-the-turbostack-app). `nes-value` is `models/taught/five-pair-1-24000-avg3000.bin`, and `pruner` is `models/pruner/five-642556484-8200-medium.net`. `record-value` is `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`, `record-pruner` is `models/pruner/tetris-only-1-24000-avg3000-medium.net`, and [`src/recordgame.c`](../src/recordgame.c) plays the app's games with the real player's search.
 
 [^cut]: For the older filter, which goes by points short of the best, `tools/reachfit.wac`'s method gives 2181, 1468, 1201, 1015, 858, 711, 558, 379 and 113 for 10% to 90%.
+
+## The endless player
+
+`endless-value.weights` is `models/tetris-s16-24-16-64-steady40-61-short.bin`, first committed in b5485bbd. It plays for as long a game as it can while making 40% of its lines as Tetrises. It has `nes-value`'s shape, sizes, leak (0.05) and names, with two differences:
+
+- **Nothing to tell it about pieces left.** The 15 extra inputs are still in the file, so the shape is the same, but their weights are zero. Feed them anything.
+- **Three outputs.** `out/kernel` is 64 × 3.
+  - Output 0, `q`: points still to come from Tetrises alone, in thousands, 1,200 each. Each later piece counts 1% less than the one before, so it's roughly the next 100 pieces.
+  - Output 1, `r`: the log of the risk. Dying in n pieces counts as 0.99ⁿ, so a board about to die has r = 0, and an ordinary one about -14. Use 0 where it comes out above 0.
+  - Output 2, `F`: Tetrises expected in the next 100 pieces if this player plays on from here, at average luck, and none after topping out. Use 0 where it comes out below 0, and for a board that has topped out. An empty board's is 3.574. It's for showing. Never choose a landing by it.
+
+**A board's value, in points:** `V = 1000 q - 1,611,401,110.88 × exp(r)`. The price is what a death costs: 1.34 million Tetrises. A board that has topped out is worth minus the price: in this game that's any stack higher than 15 rows once its lines have cleared.
+
+**A landing's value** is 1,200 if it made a Tetris, and nothing for other clears, plus V of the board after it, lines cleared.
+
+**One piece further:** 1,200 if this landing made a Tetris + **0.99** × the average, over all seven next pieces, of the best reply's value. If a piece has no landing, use minus the price. The 0.99 matters: leave it out and landings can't be compared fairly with ones judged alone. Compare landings judged one piece further only with each other.
+
+**The price goes with the search.** With the app's (best 3, one piece further) this one gives a 40% rate. A lower price makes more Tetrises and dies sooner.
+
+**Precision.** 32-bit numbers are enough, and rounding the weights to 16 bits moves V by 1 point (root mean square, 200 of its own boards). exp(r) is steep near the top, so test q and r to six figures and V to about 0.01%.
+
+`endless-examples.json` has five boards: empty, its own, a careless player's, one near the top, and the third turned round. For each it gives q, r, V, F, the best three landings alone and one piece further, F one piece further, the tricks lost by each, and the one picked.
+
+## The 10,000-piece player
+
+`long-value.weights` is `models/tetris-rc-longer-dial-1.bin` with its dial fixed for good at 772,496 points a life, what our record 10,000-piece player starts a race at. It makes more Tetrises than the endless player and dies far sooner. The dial is folded into the weights, so there is nothing to set and nothing to tell it: **it runs exactly as the endless player does**, with three numbers changed.
+
+| | Endless player | 10,000-piece player |
+|---|---:|---:|
+| Price on dying, in `V = 1000 q - price × exp(r)` | 1,611,401,110.88 | 772,496 |
+| What each later piece counts, and what the average of the replies is multiplied by | 0.99 | 0.997 |
+| A board that has topped out is worth | minus the price | 24,104.81 minus the price |
+
+The last row is because this one was trained to begin again on an empty board after a death, and 24,104.81 is `1000 q` of an empty board. `q` looks about 330 pieces ahead here, not 100, so it's a larger number.
+
+`F` means the same as the endless player's, for this player's own play. An empty board's is 5.833.
+
+**A network twice its size makes about 3% more Tetrises** at the app's search: 67.7% of lines as Tetrises over 1.5 million pieces, against 65.9% over 2 million. That one is our record player's network, `models/tetris-s24-36-24-96-high-dial-3.bin`, 231 KB at 16 bits.
+
+## How the two play with the app's search
+
+| | Endless player | 10,000-piece player |
+|---|---:|---:|
+| Tetris rate | 40.3% | 65.9% |
+| Tetrises in 100 pieces | 4.0 | 6.6 |
+| Life | 9.3M Tetrises (7.6–11.4M), 230 million pieces, by replay | 3 deaths in 2.15 million pieces: one in very roughly 700,000 |
+
+[Play](../results/app-players/play.csv), [lives](../results/app-players/lives.csv).
+
+## What a move cost, in tricks
+
+**Rank landings by V, and show what a move cost as the F it gave up.** A trick is a Tetris here. For the best landing by V and for the one played, both one piece further:
+
+`F ahead = 1 if the landing made a Tetris + the average, over the seven next pieces, of (1 if the best reply makes a Tetris + F after that reply)`
+
+The best reply is the best by V, as in the search, so this takes no more work: the same boards are valued already. A piece with no way to live counts 0. Then
+
+`tricks lost = F ahead of the best - F ahead of the one played, and 0 if that's below 0`
+
+The best move always costs 0. About 5% of moves would come out below 0, by 0.05 of a trick on average. That's real: played out, they made 0.05 ± 0.02 more in those 100 pieces. V ranks them lower for what comes later.
+
+**V / 1200 isn't an honest number of tricks.** V charges for the whole rest of a long life, so on an untidy board every small slip looks huge. Each move of a careless player that wasn't the best was played on from both landings, 100 pieces, six times each with the same pieces (endless player, 5,000 moves a row):
+
+| Careless player | Really cost, for 100 moves | By F | By V / 1200 |
+|---|---:|---:|---:|
+| Tidy | 2.98 ± 0.56 | 3.57 | 4.18 |
+| Untidy | 3.10 ± 0.50 | 3.33 | 24.0 |
+| Very untidy | 3.94 ± 0.53 | 3.32 | 78.8 |
+
+F is right move by move too, taking those three together: moves it calls 0.05 cost 0.05, 0.15 cost 0.17, and 0.36 cost 0.35. No fixed factor on V can do that, as the factor needed changes with the board.
+
+**For the 10,000-piece player F charges about a fifth too much.** Over 11,200 moves, what came was 0.83 ± 0.05 of what it said, against 1.06 ± 0.05 for the endless player. Multiply its tricks lost by 0.83. V / 1200 is still far worse there: 28 for 100 moves where F says 4.2 and 2.6 ± 0.4 came (7,600 moves).
+
+**The limits for grades need setting again.** Share of all moves that lose more than:
+
+| | 0.015 | 0.09 | 0.25 | 0.7 |
+|---|---:|---:|---:|---:|
+| Tidy, by F | 23.8% | 14.8% | 4.0% | 0.0% |
+| Untidy, by F | 20.7% | 13.2% | 3.9% | 0.1% |
+| Very untidy, by F | 21.7% | 13.0% | 4.0% | 0.1% |
+| Very untidy, by V / 1200 | 28.9% | 27.9% | 25.7% | 19.8% |
+
+0.7 is nearly out of reach. These are made-up careless players, not people, so set the limits on real games if you can.
+
+**What F leaves out:** a move that only makes dying likelier much later than 100 pieces from now shows as nearly free. If the app wants to warn of that, use `r` and not a number of tricks.
+
+## People who keep the well on the left
+
+**Value every board both ways round, and keep the way with the higher V, with its F.** Both players keep their own well on the right, and expect a player with a board made for the left to change sides. That's true of them, but unfair to a person. What a review says 100 moves of a tidy careless player cost, by F (6,000 moves):
+
+| | Well on the right | The same moves, well on the left | Either, valued both ways |
+|---|---:|---:|---:|
+| Endless player | 2.12 | 3.48 | 2.28 |
+| 10,000-piece player | 1.51 | 3.75 | 1.57 |
+
+It doubles the work, for a review only. The AI doesn't need it. For untidy players the side made little difference.
+
+## How true F is
+
+**Which boards an average is over matters.** The endless player's F is 3.57 for an empty board and 4.02 on average over the boards of its own ordinary play, where 4.01 came (27,300 boards, ± 0.02; nine in ten are between 3.15 and 4.67). The table's boards are messier on purpose, so its averages are lower: half are within 12 pieces of random landings.
+
+Forecast against what came, on boards from other games: after up to 16 random pieces, and on the way back to order.
+
+| Stack height | Endless: died in 100 | Forecast | Came | 10,000-piece: died in 100 | Forecast | Came |
+|---|---:|---:|---:|---:|---:|---:|
+| Empty | 0.0% | 3.57 | 3.55 | 0.0% | 5.83 | 5.76 |
+| 1–3 | 0.0% | 3.60 | 3.60 | 0.0% | 5.93 | 5.90 |
+| 4–6 | 0.0% | 3.51 | 3.51 | 0.0% | 6.01 | 5.96 |
+| 7–9 | 0.0% | 3.34 | 3.34 | 0.0% | 5.85 | 5.83 |
+| 10–11 | 0.1% | 2.69 | 2.69 | 0.0% | 5.36 | 5.30 |
+| 12 | 0.8% | 1.97 | 1.95 | 1.0% | 4.71 | 4.64 |
+| 13 | 5.7% | 1.44 | 1.43 | 3.8% | 4.03 | 4.00 |
+| 14 | 17.6% | 1.01 | 1.01 | 15.4% | 3.04 | 3.00 |
+| 15, the most allowed | 42.1% | 0.66 | 0.64 | 37.2% | 2.05 | 2.05 |
+
+± is about 0.02 to 0.03 a row. All boards together: 2.713 against 2.710 for the endless player, and 5.015 against 4.977 for the other. A single run of 100 pieces misses by about 1.3 and 1.5 Tetrises, with the luck of the pieces in that. [Endless](../results/app-players/forecast-endless.csv), [10,000-piece](../results/app-players/forecast-long.csv).
+
+F was fitted after the training, as a weighing of the same 64 numbers the other two outputs weigh: 340,000 boards for the endless player and 84,000 for the other ([`appforecast.py`](../tools/appforecast.py)). Nothing else in the networks changed.
+
+Moves played out: [every one](../results/app-players/move-costs.csv.gz). Wells: [charges](../results/app-players/wells.csv.gz), [boards turned round](../results/app-players/turned.csv.gz). Code: [`endlessapp.c`](../src/endlessapp.c).

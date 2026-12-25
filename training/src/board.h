@@ -154,7 +154,7 @@ static Board after(const Board *src, int grid, int row, int col) {
 #endif
 static PERTHREAD int placedOneAction; // landings from the last call reachable by a drop plus at most one action
 #if SWIFT
-#if CENTRED || TEN
+#if CENTRED
 #error "SWIFT is written for the ordinary game"
 #endif
 #include "landings.h"

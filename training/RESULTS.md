@@ -4735,6 +4735,46 @@ The previous best took 0.61 ms on today's build against 1.12. So it was raced tw
 - **Still the record.** Nothing has scored higher, and the lead over the previous best as it was stands. What isn't shown is that the new pruner is why. In [its own races](#the-new-pruner-at-1000-pieces), with both pruners at their usual settings, it gained 0.097 ± 0.030.
 - The new best's unlucky deals are in every row it's in. Times were matched on a slower machine for the .95 player, 1.250 against 1.255 ms, taken in turns.
 
+### A look at close calls doesn't pay at 1,000 pieces
+
+**No: at no limit is a look three ahead at close calls shown to beat ordinary search in the same time, for the 1,000-piece record player. At its largest it's worth 0.10 ± 0.02 Tetrises a race on positions, for 3.5 times the time a move. So it isn't proposed for races.** At 10,000 pieces [the same look](#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions) gives about 5 on positions. The difference is probably that the 10,000-piece player looks only two ahead, while this one already looks three ahead at nearly all its closest rivals. The [plan](PLAN.md#does-a-look-at-close-calls-pay-at-1000-pieces-fixed-24-december-2200-utc-before-any-of-its-choices-or-playouts-was-looked-at-asked-by-the-coordinator) was fixed first.
+
+All 1,007,690 moves of 1,024 new races by the record player (blocks 5,210 to 5,213). Every changed choice, on 14,042 of them, was played on from each landing, 16 times on dangerous boards and 8 on calm ones, luck out. The look values the player's choice and its rivals within a limit three ahead, keeping a share of the pruner's odds. The record player takes 1.282 ms a move on a quiet core.
+
+| Look: share kept, a rival within | Moves asked | ms a move | Choices changed | Tetrises a race over the record player | Over ordinary search in the same time |
+|---|---:|---:|---:|---:|---:|
+| Own, 2.5 | 2% | 1.307 | 0.03% | +0.001 ± 0.001 | −0.002 ± 0.001 |
+| Own, 5 | 3% | 1.344 | 0.05% | +0.002 ± 0.001 | −0.006 ± 0.001 |
+| Own, 10 | 6% | 1.399 | 0.09% | +0.006 ± 0.002 | −0.010 ± 0.003 |
+| Own, 20 | 14% | 1.621 | 0.27% | +0.032 ± 0.006 | −0.015 ± 0.006 |
+| Own, 40 | 26% | 2.001 | 0.35% | +0.056 ± 0.007 | +0.004 ± 0.015 |
+| Own, 80 | 43% | 2.618 | 0.39% | +0.069 ± 0.008 | +0.014 ± 0.018 |
+| .9, 2.5 | 2% | 1.387 | 0.35% | +0.024 ± 0.008 | +0.010 ± 0.008 |
+| .9, 5 | 3% | 1.484 | 0.47% | +0.025 ± 0.009 | −0.003 ± 0.010 |
+| .9, 10 | 6% | 1.680 | 0.61% | +0.030 ± 0.011 | −0.026 ± 0.013 |
+| .9, 20 | 14% | 2.210 | 0.85% | +0.062 ± 0.013 | +0.009 ± 0.011 |
+| .9, 40 | 26% | 3.060 | 0.97% | +0.094 ± 0.014 | +0.016 ± 0.013 |
+| .97, 2.5 | 2% | 1.465 | 0.37% | +0.020 ± 0.008 | −0.006 ± 0.009 |
+| .97, 5 | 3% | 1.633 | 0.51% | +0.019 ± 0.010 | −0.029 ± 0.012 |
+| .97, 10 | 6% | 1.979 | 0.66% | +0.023 ± 0.012 | −0.028 ± 0.011 |
+| .97, 20 | 14% | 2.927 | 0.92% | +0.061 ± 0.014 | −0.008 ± 0.012 |
+| .97, 40 | 26% | 4.477 | 1.05% | +0.097 ± 0.015 | −0.034 ± 0.015 |
+
+| Ordinary search, same positions | ms a move | Choices changed | Tetrises a race over the record player |
+|---|---:|---:|---:|
+| Keeping .85 | 1.908 | 0.71% | +0.051 ± 0.014 |
+| Keeping .95 | 2.685 | 0.85% | +0.055 ± 0.017 |
+| Keeping .95, half the price | 3.977 | 1.04% | +0.131 ± 0.020 |
+| Half the price | 1.800 | 0.28% | +0.072 ± 0.010 |
+
+- **The test, picked on one half of the races and read on the other:** .9 within 2.5 led on the first half and reads +0.012 ± 0.011 on the second. The other way round, the player's own share within 80 led and reads −0.011 ± 0.026. The plan asked for over two errors. The plan didn't say which half picks, so both are given, and both miss.
+- **The second mark is missed by all 16 too.** It was 0.045 for each 0.1 ms, the rate measured in races for the previous best. The nearest, .9 within 2.5, makes 0.023. Ordinary search here doesn't reach it either: 0.014 at best, for half the price. So that mark was steep for a player that has already spent this time.
+- **Settled:** the ten largest positions hold at most 45% of the variance.
+- **Ordinary search isn't at its best here.** Keeping .85 or .95 made less than half the price did in less time, and the plan reads straight between all of them. That flatters the looks near 2 to 3 ms.
+- **Limits:** these are positions, not races. The judge is the same network and leans to the player's own choices, looks and ordinary search alike. Early deaths beyond 30 pieces are only forecast.
+
+[As printed, with both halves](results/close-look-1000/table.txt), [times](results/close-look-1000/times.txt), [every changed choice](results/close-look-1000/changed-choices.csv.gz), [`src/closelook.c`](src/closelook.c), [`tools/closelook.sh`](tools/closelook.sh), [`tools/closelook.py`](tools/closelook.py).
+
 ### Early deaths at 1,000 pieces: choosing better wins back about a tenth
 
 **Playing risky boards out before choosing is worth about 0.07 Tetrises a race at 1,000 pieces, and looking four ahead on them about 0.08. Early deaths cost about 1.0. That's half the 0.15 the [plan](PLAN.md#can-early-deaths-at-1000-pieces-be-chosen-away-fixed-24-december-1615-utc-before-any-of-its-races-but-a-few-to-try-the-program) asks for, from a trial of 1,600 races by the new best.** These are estimates from positions, not races. In every row here the ten largest moves hold over half of the squared sum, so by the plan's rule the errors aren't to be trusted.

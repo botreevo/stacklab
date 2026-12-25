@@ -4465,6 +4465,8 @@ By Turbo12. At 10,000 pieces [looking three ahead only when a rival is close](RE
 
 Programs: [`src/closelook.c`](src/closelook.c), [`tools/closelook.sh`](tools/closelook.sh), [`tools/closelook.py`](tools/closelook.py).
 
+**Done, 25 December, 00:20 UTC: it misses, so no race is proposed.** Picked on one half of the races and read on the other, the best look is +0.012 ± 0.011 over ordinary search in the same time, or −0.011 ± 0.026 with the halves swapped. None of the 16 makes 0.045 for 0.1 ms. [Results](RESULTS.md#a-look-at-close-calls-doesnt-pay-at-1000-pieces). The plan and the note above were written a few minutes before the 22:00 they give. The run was stopped once by a time limit and went on from its finished parts.
+
 ## How small can the 40% endless network be? (fixed 24 December, 21:59 UTC, before any of its starts)
 
 By Turbo5, asked by the coordinator. The [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) has 115,670 weights, and [318,862 did no better in equal time](RESULTS.md#a-larger-network-318862-weights-longer-lives-but-the-time-is-better-spent-on-search). A small one would matter for phones.

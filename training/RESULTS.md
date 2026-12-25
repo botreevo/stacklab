@@ -4423,7 +4423,7 @@ To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace
 - **Nothing here earns a confirmation run.** No row beats the record player at no more time, and the fast network's lead is under the three errors the plan asks to call it a win.
 - **More time:** the slowest row leads the one at half its time by 0.15 ± 0.08. The 95% range over the record player is −0.01 to +0.42, so a small gain isn't ruled out. The slow rows are one way of spending the time, and another might do better.
 - **Compare times within this table only.** My machine took 1.69 ms for the record player, where 1.12 is quoted. All rows were timed in one quiet session, one job at a time, the median of 12 runs (4 for the two slow rows).
-- **What was picked first,** on blocks 8–15: searching boards with holes harder pays at 0.4 ms but not below, and the price on dying helps the fast network at 0.04 but not at 0.1.
+- **What was picked first,** on blocks 8–15: at each time the one of two ways with more Tetrises, however small its lead. That was searching boards with holes harder at 0.4 ms only, and a price on dying for the fast network at 0.04 ms only.
 - **My guesses** were too kind to the fast rows: I said 6 behind with no search (it's 7.5), 2.5 at 0.04 ms (3.5), 1.3 at 0.1 (1.7), 0.7 at 0.2 (1.0) and 0.4 at 0.4 (0.6).
 
 [The table](results/time-curve-1000/curve.csv), [every new race](results/time-curve-1000/races.csv.gz), [each timing](results/time-curve-1000/times.csv). [`tools/curve1000.py`](tools/curve1000.py), [`curve1000_plot.py`](tools/curve1000_plot.py).

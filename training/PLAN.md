@@ -4055,6 +4055,13 @@ The middle four are at the full learning rate, so they compare with each other a
 - **Only `only` beats it:** the two ends compete inside the network, which points to its size.
 - **Neither does:** it's something else, and a bigger network might not help.
 - One training seed each, so a gain between 1.1 and 1.25 is unsettled. About 2.5 core-hours to train and 2 to measure.
+- **Not run: put off 06:31 UTC, as my session stops after the 40% judging.** Another session can run it, if 40% misses, from `training/` on four cores in about an hour and a quarter:
+
+```bash
+setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
+```
+
+  It builds, trains all three, then writes every life to `/tmp/cause/lives.txt`, the start and the parent included. Rerunning it carries on with the training. I've checked that its three runs start out exactly as they did by hand, and that measuring works on the finished network.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 

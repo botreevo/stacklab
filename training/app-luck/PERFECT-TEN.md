@@ -94,7 +94,7 @@ The last two pieces are the game's to deal, not these odds'.
 
 ## 6. The chance to show: `chance`
 
-**For the board after the last piece placed,** n still to come, the next piece not counted even if the player can see it. It's how often a strong player who searches, and counts out the end as `rate` does, gets there from here at luck 0, with the last three pieces dealt by the game: with 3 to come each piece that can still work comes 1 time in 4 and the others share the rest, with 2 to come it's the one that works, and the last is an I.
+**For the board after the last piece placed,** n still to come, the next piece not counted even if the player can see it. It's how often our best player (part 8) gets there from here at luck 0, with the last three pieces dealt by the game: with 3 to come each piece that can still work comes 1 time in 4 and the others share the rest, with 2 to come it's the one that works, and the last is an I.
 
 1. If ten is gone (part 1), 0. If n = 0, 1.
 2. If m = 1 and n is at most 8, it's V from part 4. Done. With n of 2 or less, count every landing of every piece.
@@ -127,6 +127,30 @@ For warnings. Each landing of the piece in play gets the chance of a perfect ten
 It holds because rows only go four at once, by an upright I, and any other piece lands within one such gap. For m = 1 it's nearly the rule of four. Try the choices one by one and stop at the first that works: a live board has one early, and a dead one seldom has many wells to try.
 
 **Never compare a counted chance with an average.** `rate` counts all landings within one limit, or else takes the average for all of them. It says which in `exact`. For the average, `rate` and `look` ask the network with one Tetris to make too, so that all landings are measured alike and it stays quick. (`chance` counts those out, as in part 5.)
+
+## 8. The best player's landing: `best`
+
+What `chance` is the chance of. `searched` in `ten-parts.json` has examples, 16 of them where this isn't the network's own first choice.
+
+- **10 pieces left or fewer,** the one in play included: count every landing as in part 7, within 20,000 boards, and play the best. If the count doesn't finish, play the landing with the best plain chance (part 5, step 3).
+- **11 left or more:** the search below. n is the pieces to come after the landing, so 10 or more.
+
+1. **Five landings.** Take the plain chance of each landing. Keep the best five, and of those the ones above exp(-1.5) times the best. If only one is left, play it.
+2. **Look at each two pieces ahead:** A(board, n, 1), below. The best by that is the leader.
+3. **Look at near ties three ahead.** If other landings are within a factor exp(-0.03) of the leader, work out A(board, n, 2) for them and the leader, and play the best. Otherwise play the leader.
+
+**A(board, n, d):** if m = 1 and n is at most 8, it's the plain chance, exactly (part 4). Otherwise, the average over the seven next pieces of:
+
+- d = 0: the best plain chance over that piece's landings, with n - 1 to come after them;
+- d above 0: the best A(after, n - 1, d - 1) over at most three landings of that piece, the best by plain chance and above exp(-1) times the best of them.
+
+A piece with no landing counts 0. The ending's 12.25 isn't needed, as it's the same for all.
+
+**The pruner** says which landings of the seven next pieces to look at in A, at every depth. The five in step 1 don't use it. `ten-pruner-16.weights` has the format of part 3 and [the shape and outputs of the app's own pruner](../app/README.md#the-pruners-inputs-and-outputs): 128 hidden numbers, a leak of 0, and 380 outputs, one for each landing. It was made for the 130-line game, so it's told L lines left, where L = (filled cells + 4n - 60) / 10, rounded down, at least 1, and n is what's to come on the board it looks at. Its three extra inputs are L / 130, min(L, 10) / 10, and 1 if L is at most 4. Turn the outputs of the landings a piece can reach into shares that add up to 1 (softmax), and take the landings from the biggest share down until they add up to 0.95 or there are 8. Landings that lose the ten take their share and their place too, and are then left out.
+
+**Remember** every plain chance and every A during one move: the same boards come up again and again.
+
+**With a time limit,** stop when it's up, in the middle of a round too, also while solving a last Tetris exactly. If step 3 isn't done, play the leader of step 2. If that isn't done either, play the network's first.
 
 ## Matching the examples
 

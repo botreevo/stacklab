@@ -246,6 +246,7 @@ int main(int argc,char **argv){
  if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
  if(getenv("AVERAGES")){averages=sscanf(getenv("AVERAGES"),"%lf,%lf",lengths,lengths+1);assert(averages>0&&lengths[0]>=1&&(averages<2||lengths[1]>=1));if(getenv("AVERAGES_FROM"))averagesFrom=atol(getenv("AVERAGES_FROM"));}
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
+ if(getenv("PLAYED_AT")){playedAt=atof(getenv("PLAYED_AT"));assert(playedAt>0&&!DIAL&&!trace);}
  // RAMP=n: the rate rises from nothing over the first n updates. Adam starts without its averages, so a finished network's first steps are too long.
  long ramp=getenv("RAMP")?atol(getenv("RAMP")):0;
  if(getenv("SOUGHT")){sought=atoi(getenv("SOUGHT"));if(getenv("SOUGHT_ABOVE"))soughtAbove=atof(getenv("SOUGHT_ABOVE"));deeper();assert(sought>0&&!trace&&!DIAL&&!REBORN);}

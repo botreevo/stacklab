@@ -24,3 +24,22 @@ static float lookFar(Board b,int h,int deeper){
  }
  massReplies=usual;sum=PASSED*sum/7;memo[m].key=k;memo[m].worth=sum;return sum;
 }
+// The cheap look as a player (ROOTED=1). The record player searches. Rivals of its choice within `gate` points by its own search get a first, very cheap look, as does the choice; those
+// within `cut` by that get the second. One is worth a times its gap by the search, b by the first look, c by the second, plus d; the best is played, the choice being worth 0.
+// CHEAP="gate cut a b c d", FIRST and SECOND: "depth mass0..3 keep1..3 drop1..3". Each keeps its own remembered values.
+static struct {int on,depth[2];float gate,cut,line[4];__typeof__(far) shape[2];} cheap;static long farCalls,farChanged,farLooked[2];
+static void cheapSetup(void){if(!getenv("CHEAP"))return;assert(sscanf(getenv("CHEAP"),"%f %f %f %f %f %f",&cheap.gate,&cheap.cut,cheap.line,cheap.line+1,cheap.line+2,cheap.line+3)==6);
+ for(int w=0;w<2;w++){__typeof__(far) *f=cheap.shape+w;f->id=w+1;assert(sscanf(getenv(w?"SECOND":"FIRST"),"%d %f %f %f %f %d %d %d %f %f %f",cheap.depth+w,f->mass,f->mass+1,f->mass+2,f->mass+3,f->keep+1,f->keep+2,f->keep+3,f->drop+1,f->drop+2,f->drop+3)==11);}
+ cheap.on=1;}
+static float cheapValue(Board b,Board c,int h,int w){far=cheap.shape[w];farLooked[w]++;return (c.score-b.score)+lookFar(c,h-1,cheap.depth[w]);}
+static Board decideCheap(Board b,int piece,int h){
+ Board chosen=decide(b,piece,h);if(!cheap.on||chosen.finished||h<2)return chosen;
+ int n=rooted.n,mine=rooted.best,best=mine,k=0,m=0,who[MAXC];float gap[MAXC],top=0;
+ for(int i=0;i<n;i++)if(i!=mine&&!rooted.a[i].finished&&rooted.score[i]>rooted.score[mine]-cheap.gate)who[k++]=i;
+ if(!k)return chosen;
+ float base=cheapValue(b,chosen,h,0);for(int j=0;j<k;j++){float g=cheapValue(b,rooted.a[who[j]],h,0)-base;if(g>-cheap.cut){who[m]=who[j];gap[m++]=g;}}
+ if(!m)return chosen;
+ farCalls++;base=cheapValue(b,chosen,h,1);
+ for(int j=0;j<m;j++){int i=who[j];float w=cheap.line[0]*(rooted.score[i]-rooted.score[mine])+cheap.line[1]*gap[j]+cheap.line[2]*(cheapValue(b,rooted.a[i],h,1)-base)+cheap.line[3];if(w>top){top=w;best=i;}}
+ farChanged+=best!=mine;return rooted.a[best];
+}

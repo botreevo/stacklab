@@ -2196,6 +2196,8 @@ From 50,000 to 100,000 updates made [1.42 times the life over two starts (1.27�
 - **Cost:** about 15 core-hours.
 - **Settings, fixed at 23:13 UTC before any life:** the new network's price is 1.77 times its own: 40.29% at 1.7, 39.62% at 1.85 and 39.02% at 2. Its time a move is 1.007 ± 0.017 times the present one's, 144.7 against 143.7 µs on this slower machine, so both keep the same search.
 
+**Result (25 December, 04:17 UTC): the record stays.** 38.9M against 37.7M Tetrises a life, 1.03 times (0.91–1.17), all ten seeds, both at a 40.0% rate. Seeds were shared among three machines after each repeated part of a finished life exactly. [Full result](RESULTS.md#seed-54s-longer-trained-network-in-its-place-no-better).
+
 ## Is a longer, gentler finish better in the 40% recipe? (fixed 24 December, 19:08 UTC, before any of its training; approved by the coordinator 19:03)
 
 **Result (22:56 UTC): it doesn't pass.** Falling from 9,750 made 1.04 times the present network's life on the nine fresh seeds (0.95–1.13), against a mark of 1.15. Falling from 4,000 made 0.89 times on the picking seeds (0.74–1.05) and wasn't picked. The price didn't lag in either. The recipe keeps its last quarter. [Full result](RESULTS.md#a-longer-finish-doesnt-lengthen-the-40-players-life-by-much-if-at-all).

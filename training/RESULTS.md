@@ -2697,7 +2697,7 @@ Usual search, eight replay seeds for each network ([data](results/tetris-larger-
 | First start, 50,000 | 6.68M (5.87–7.61M) | 10.0M (8.8–11.4M) | 40.1% | 33 / 56 |
 | Second start, 100,000 | 8.28M (7.28–9.41M) | 13.0M (11.5–14.7M) | 40.1% | 34 / 49 |
 
-- **It looks better than the second start's long run, but that isn't settled.** Above -14.6 it's 1.25 times as good (1.05–1.50) on the same two seeds, at 8% more time a move. With the usual search on those seeds the two are level, 0.97 (0.81–1.16).
+- **It looked better than the second start's long run here, but [with much more search the two are level](#seed-54s-longer-trained-network-in-its-place-no-better).** Above -14.6 it's 1.25 times as good (1.05–1.50) on the same two seeds, at 8% more time a move. With the usual search on those seeds the two are level, 0.97 (0.81–1.16).
 - **The usual search's gain is smaller on these two seeds,** 1.20 times (1.00–1.44), than on the eight the rule used.
 - **Score:** 49.72% of max at a 39.9% rate, 1M pieces with the usual search, no deaths ([data](results/tetris-larger-steady40-play.csv)). At 50,000 it was 49.71%: the extra training buys life, not points a piece.
 - **The well moved a little:** column 10 has 76% of the Tetrises and column 9 has 22%, against 78 and 20% at 50,000 ([data](results/tetris-larger-steady40-wells.csv)).
@@ -2961,6 +2961,23 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 - **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6. The estimator was checked instead, on the same network, search and pruner at a price where games do end, and [it held](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that check's error added, the range is 29.2–63.0M.
 
 [My two seeds](results/tetris-steady40-61-long-lives.csv), [Turbo9's two](results/endless-pruner/lives-longer-55-56.csv), [the price](results/tetris-steady40-61-long-price.csv). One training seed.
+
+##### Seed 54's longer-trained network in its place: no better
+
+**The record stays. In the 43 million player, seed 54's network makes 38.9M Tetrises a life (35.7–42.3M) and the present one, seed 61's, makes 37.7M (34.5–41.1M): 1.03 times (0.91–1.17).** By the [rule set beforehand](PLAN.md) the range had to be above 1. Both play at a 40.0% Tetris rate and take the same time a move.
+
+| Network, 100,000 updates | Seeds 131 to 140, millions | Together | Tetris rate | µs a move |
+|---|---|---:|---:|---:|
+| `steady40-61-long`, present | 36.4, 40.5, 42.5, 54.2, 32.1, 34.4, 31.2, 43.1, 39.9, 32.4 | 37.7M (34.5–41.1M) | 39.97% | 143.7 |
+| `steady40-54-long` | 44.2, 31.7, 44.6, 51.9, 36.2, 43.1, 34.4, 38.5, 35.3, 36.7 | 38.9M (35.7–42.3M) | 40.00% | 144.7 |
+
+- **The lead it had with less search is gone.** That was 1.25 times (1.05–1.50) with best 3 above -14.6, on two seeds, and it was level with the usual search. A lead of 1.25 is outside the range here.
+- **A sharper figure for the record player:** 37.7M on these ten seeds, with 1,698 replayed deaths, against 42.9M (34.7–52.9M) on its first four, with 149. The two agree. The range here leaves out the [error of the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected), which is larger.
+- **Two starts, one level.** Trained alike from different random weights, the two end up alike at this search, so the 43 million player wasn't one lucky start.
+- **Same search for both:** `3@-16+2x3@-12`, pruner at 90%, prices 1.77 and 1.81 times their own. Time is five rounds turn about on one idle core, 1.007 ± 0.017 times, on a slower machine than the 102 µs above.
+- **Played on three machines.** The two that joined first repeated the opening stages of a finished life count for count.
+
+[Lives](results/tetris-steady40-54-long-record-lives.csv), [times](results/tetris-steady40-54-long-record-times.csv), [price](results/tetris-steady40-54-long-record-price.csv).
 
 ##### The estimate holds for real lives: 48 deaths where 50.5 were expected
 

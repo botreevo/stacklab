@@ -8359,6 +8359,26 @@ Played, 1,000 hunts each on deals 630,000 on:
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
 
+#### The same push in every points game: next to nothing lost above 0, more harm below
+
+Andrew wants every game to get the same push. For points games [an allowance](PLAN.md#a-budget-of-push-for-each-points-game-and-for-endless-play-a-proposal-on-paper-25-december-0815-utc-nothing-built-or-tested) does it: a purse for the next 100 deals, topped up after each, and a deal spends more where the piece matters more. Against today's fixed strength, with today's worth for both, in 2,000 games of 130 lines on the same draws (810,000 on):
+
+| Level | Tetrises, allowance | Fixed strength | Difference | NES points | Push, allowance and fixed |
+|---:|---:|---:|---:|---:|:---|
+| +20 | 32.95 | 33.00 | −0.05 ± 0.005 | −54 ± 5 | 0.849, 0.851 |
+| +5 | 30.09 | 30.22 | −0.13 ± 0.03 | −122 ± 33 | 0.211, 0.213 |
+| −5 | 6.93 | 8.49 | **−1.55 ± 0.14** | −1,631 ± 191 | 0.232, 0.234 |
+
+Below 0 fewer is better dealing.
+
+- **At −5 the fixed strength was set again.** At the approved one its push was 0.214, 8% under the allowance's. So it's 2.791 there and not 2.597, set on draws 910,000 on.
+- **Games now get much the same push.** The middle 90% of games had 0.209 to 0.213 at +5 (fixed: 0.182 to 0.244), 0.210 to 0.284 at −5 (0.147 to 0.397) and 0.840 to 0.853 at +20 (0.795 to 0.914). At −5 they still differ, and sit above the level's 0.2125, because games that end early have spent ahead of what they were paid.
+- **The largest push in any one deal is smaller too:** 1.1 against 2.8 at +5, 1.7 against 2.9 at −5, 4.0 against 6.3 at +20.
+- **It rescues a little less.** About 4% of games at +5 and 1.5% at +20 ended early, against none.
+- **A full solve** could add at most 3% to the gain at +5 and 11% at −5 on paper, even knowing every deal to come.
+
+Research only: Stackery deals as before. [Plan](PLAN.md#the-allowance-against-the-fixed-strength-fixed-25-december-0848-utc-before-any-game-on-its-draws), [games](results/luck/points-same-push/allowance.csv.gz), `ALLOW` in [`src/pushapp.c`](src/pushapp.c). Turbo6.
+
 #### Luck counted as push
 
 *Measured before the design was settled: [the approved one](#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) is just above.*

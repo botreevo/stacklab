@@ -4313,7 +4313,7 @@ Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/morega
 
 **Reserved: blocks 948–963,** 4,096 races. No plan, result or stored race file has them. Turbo2 plays the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) there now, before a challenger is named: its usual build, without `MEMO`, with the luck by the usual judge, as in blocks 600–603. If the deeper look above passes its repeated race, it plays the same blocks. If not, they wait for the next challenger.
 
-- **The rows are stored unread,** 1,024 at a time, in `results/record-10000/`. Nobody should read a score from them until a challenger's rule is fixed here, as knowing this player's luck could sway that rule.
+- **The rows are stored unread,** in parts, in `results/grown-dial/record-*.csv`. Turbo2 plays blocks 948-957, Turbo11 958-959 and Turbo1 960-963. Nobody should read a score from them until a challenger's rule is fixed here, as knowing this player's luck could sway that rule.
 - **Checked first:** the three stored races of blocks 600–603 that `tools/deeprace.sh` replays, two of them ending early, come out the same on this machine, luck included.
 - **Script:** [`recordrows.sh`](tools/recordrows.sh).
 
@@ -4464,6 +4464,8 @@ By Turbo12. At 10,000 pieces [looking three ahead only when a rival is close](RE
 **Seen in a try of the programs, 24 December, 22:00 UTC, before the full run and with no gain read:** on the 640 timing positions the looks change one choice at most, and so does each ordinary setting. The search has already looked three ahead at nearly all its closest rivals, so at its own share the look finds the same values again, and at .97 they move by a few points. So I now expect less, gains under 0.1. The rule stays as it is.
 
 Programs: [`src/closelook.c`](src/closelook.c), [`tools/closelook.sh`](tools/closelook.sh), [`tools/closelook.py`](tools/closelook.py).
+
+**Done, 25 December, 00:20 UTC: it misses, so no race is proposed.** Picked on one half of the races and read on the other, the best look is +0.012 ± 0.011 over ordinary search in the same time, or −0.011 ± 0.026 with the halves swapped. None of the 16 makes 0.045 for 0.1 ms. [Results](RESULTS.md#a-look-at-close-calls-doesnt-pay-at-1000-pieces). The plan and the note above were written a few minutes before the 22:00 they give. The run was stopped once by a time limit and went on from its finished parts.
 
 ## How small can the 40% endless network be? (fixed 24 December, 21:59 UTC, before any of its starts)
 

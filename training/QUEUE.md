@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 22:50. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 22:58. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -15,13 +15,13 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | **A:** its last four long runs | Its four judged with search, by Turbo6 | runs done ~01:10 to 02:00; read ~04:00 |
-| Turbo1 | **Asked for by Andrew:** a network for the race to ten Tetrises, fewest expected pieces to finish, a top-out starting over. First the best "pieces left" to tell the present network. Done: **C, the shared first layer holds over two seeds, 98% at 340, 98% for tens, 77% endless** | C: self-play on top of the shared layer | first check ~23:00 |
-| Turbo2 | **A:** a faster program that plays the same games in about 0.6 of the time: check it and time it. Done: **matches at the app's rule. Today's network told 100 pieces wins 52.4 ± 0.8% against told 340; the 10,000-piece players win 36 to 40%, the 40% endless one 11%.** Waits for Andrew | **A:** a wider search at today's 4.4 ms on 60,000 fresh deals | timing ~22:45; games ~01:30 |
-| Turbo3 | **A:** teaching the landings the search compares, by playouts. Done: **teaching them the network's own values two pieces on doesn't pass its check (5% less error, 1.4 errors), so no games were played** | Two seeds with full search on 20,000 deals, if the check passes | check ~02:00; games ~02:45 |
+| Turbo1 | **Asked for by Andrew:** a network for the race to ten Tetrises. Done: two seeds finish 3.2 pieces sooner than the best simple rule, but top out on purpose after bad starts. Training two again with 150 pieces added to the price of a top-out | C: self-play on top of the shared layer | ~23:50 |
+| Turbo2 | **A:** scoring wider searches on stored boards for the time a faster program frees. Done: **the same games in 0.71 of the time, so 1.139% now takes 3.2 ms and 1.184% takes 22 ms** | 120,000 games of a wider search, only if it promises 1.5% more tens, with Turbo8's sharing of time | choice ~23:45; games ~04:00 |
+| Turbo3 | **A:** teaching the landings the search compares, by playouts. Done: **teaching them the network's own values two pieces on doesn't pass its check (5% less error, 1.4 errors), so no games were played** | Two seeds with full search on 20,000 deals, if the check passes | check ~01:30; games ~02:15 |
 | Turbo6 | **A:** what predicts a network's tens with search, on 12 networks. Done: **the look-ahead pair is 1.0 ± 0.8% ahead of `d1` with search, level with the ordinary pair** | Turbo7's four finished networks, unread | table ~00:00 |
 | Turbo4 | **A:** from random weights: all four runs on to 10 core-hours. Done: with full search the rows-only pair makes 1.141%, level with d1 | With search, then the final test of one network on 42,000,000 | rows ~21:45; columns ~00:00 |
 | Turbo5 | **A:** does averaging four networks gain anything with search? Done: **the networks taught by that average stopped at halfway, 0.6 ± 1.0% over `d1` with search** | If it does, average Turbo7's finished networks. Otherwise open | ~01:00 |
-| Turbo8 | **A:** spending search time only where the ten is still alive and the choice matters, on stored boards. Done: **the endless player for the app, asked for by Andrew** | Open | ~00:15 |
+| Turbo8 | **A:** spending search time only where the ten is still alive and the choice matters, on stored boards. Done: **the endless player for the app, asked for by Andrew** | Open | ~23:35 |
 | Turbo9 | **Stopped, waiting for word from Andrew.** Done: one endless network for 15 to 64% misses at 40%, 0.77 times the record's life (0.69 to 0.87) | The three short runs that would say why are ready, not started | done |
 | Turbo10 | The real-deaths check with Turbo1. Done: **the simplest player for 1,000 pieces is the 340 recipe as it is,** 71.53 of 100 against the record's 72.23; practising at 1,000 pieces makes 70.37 | Stops when this is done | ~08:00 on the 25th |
 | Turbo11 | Finished, stopped until Andrew says otherwise. The 10,000-piece curve: nothing gained past about 1 ms a move | - | - |

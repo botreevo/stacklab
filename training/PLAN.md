@@ -2755,20 +2755,21 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
-## A trained dealer for points games (fixed 25 December, 07:46 UTC, before any game on its test draws)
+## Luck in points games by a worth that knows the luck (fixed 25 December, 08:03 UTC, before any game on its test draws)
 
-**This takes the place of six hand-made ways of dealing** I'd planned at 06:42 UTC. Andrew wants a trained network instead, so they were dropped before any of them was scored. Turbo6, with the same shape as Turbo5's for hunts.
+**Andrew's design,** in place of two earlier plans that never scored a game: six hand-made rules (06:42 UTC) and a separate dealing network with a price on push (07:47). Today's rule stays, and what's trained is only the worth it reads. Turbo6, as one recipe with Turbo5's for hunts.
 
-- **What it learns:** one number U for a board and a strength s: the Tetrises to come in the 130-line game when luck is dealt at s, less the price of the push to come, 1/(2s) times the mean square of x a deal.
-- **How it deals:** x_i = 7 s p_i (U_i less the average of U under p), where U_i is for the board after the player's landing of piece i and p = softmax(x). That has the most U for the price, and there's no other rule in it. It's solved from no push, so equal pieces keep equal odds.
-- **One formula from -20 to +20.** s below 0 hurts, 0 is even odds, and both U and the odds are smooth in s, through 0 too. A smooth curve gives the s for each level's push, 0.0425 times the level.
-- **Size:** 32 units on the 128 numbers behind `nes-value`'s answer, the lines left and s: 4,705 weights. `nes-value` stays as it is.
-- **Training:** the player is fixed, so a board's target is exact over all seven pieces. To it is added how the rest of the game went against what was said of it. 1,500 games dealt by today's rule at random strengths, then three rounds of 3,000 dealt by the dealer so far. [`tools/dealer.sh`](tools/dealer.sh), [`src/dealer.h`](src/dealer.h), [`src/dealer.c`](src/dealer.c), [`tools/dealertrain.py`](tools/dealertrain.py).
-- **Test:** beside today's rule at -20, -10, -5, -2, -1, +1, +2, +5, +10 and +20, 1,000 games each on the same draws, 800,000 on. `nes-value` plays greedily and isn't told. The strengths come from other draws, 900,000 on. Today's are [the approved ones](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it).
-- **Measure:** Tetrises, at a push within 3% of each other, or I say so. NES points, games ended early, luck dealt, pieces, and total push a game are beside it. **It's better at a level by over three errors,** and better as a dealer if it's better at some levels and worse at none. If so, a weaker player is next, to check the dealing.
-- **Not settled:** push is an average over deals, so by the letter a longer game earns more of it. Turbo5's hunts count that. This first version doesn't, as below 0 it would pay the dealer to keep a lost game going. It's the first variant to try.
-- **I expect** a little above 0, where games go nearly as well as they can anyway, and more below, as today's worth sees only 100 pieces ahead.
-- **Seen before this was fixed:** trials of the programs on up to 150 games and draws 700,000 on, too small to say anything.
+- **The rule is the approved one:** x = strength x (worth less the seven's average), odds softmax(x), worth in units of 3,700 points.
+- **The worth is new:** the points in the next 100 pieces when they're dealt by this same dealer at this strength. Today's is the same with even deals. It's `nes-value`'s answer plus a correction that fades to nothing at 0, so at 0 it's today's worth exactly.
+- **One network from -20 to +20,** with the strength as a smooth input. 32 units on the 128 numbers behind `nes-value`'s answer, 4,929 weights. `nes-value` never changes, and the player is `nes-value` playing greedily, trained on even pieces and never told.
+- **Kept from today:** the look of 100 pieces, and that the dealer doesn't see the end of the game coming. Tetrises to the end of the game is another worth, for another day.
+- **Training:** a board's target is exact over all seven pieces, since the player's landing is known: what each leads to, weighted by the odds this dealer gives it. To that is added how the game really went against what was said of it. 1,500 games dealt by today's worth at random strengths, then three rounds of 3,000 dealt by the dealer so far. The strength for each level's push is set after the last. [`tools/dealer.sh`](tools/dealer.sh), [`src/dealer.h`](src/dealer.h), [`src/dealer.c`](src/dealer.c), [`tools/dealertrain.py`](tools/dealertrain.py).
+- **Has it settled?** The last two rounds' dealers should say nearly the same of held-out boards. If not, it gets more rounds before the test.
+- **Test:** beside today's worth at -20, -10, -5, -2, -1, +1, +2, +5, +10 and +20, 1,000 games each on the same draws, 800,000 on, never yet played. The strengths come from draws 900,000 on. Today's are [the approved ones](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it).
+- **Measure:** Tetrises at the same push, within 3% or I say so. NES points, games ended early, luck dealt, pieces and total push a game are beside it. It's better at a level by over three errors. What a level does to the score is a curiosity: the level is its push.
+- **Then** a weaker player, to check the dealing.
+- **I expect** small differences above 0, and below 0 I can't call it: with a hostile dealer to come, many boards are lost whatever the piece, so worths may differ less.
+- **Checked before this was fixed:** untrained, it deals the same 24 games as today's program, and trained, the same games at strength 0. Trials were on up to 150 games and draws 700,000 on.
 
 ## Does the simple version work on a good network? (fixed 25 December, 03:35 UTC, before any of its games)
 

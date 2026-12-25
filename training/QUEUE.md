@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 00:58. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 01:15. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -24,10 +24,10 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo8 | **The luck design Andrew approved, measured:** the strength for each level from -20 to +20 in points games and hunts, and how often our strong player makes a perfect ten at eight levels beside today's rule. Finishing the second seed of Turbo10's 1,000-piece player first | Endless: the 40% network re-priced to 60%, so the curve of life against Tetris rate is one network throughout; dropped for a 10,000-piece confirmation if one is due | seed ~01:00, luck ~04:15 |
 | Turbo9 | **One endless network good from 15 to 64% Tetrises** (Andrew's goal): the 43M network given a dial over all prices, first a short pair of trainings. Done: training for 50% is no better than re-pricing the 40% network there, 1.03 times the life (0.87 to 1.22) | 50,000 more updates if the short one passes, then judging shared with two sessions; about 85 core-hours in all | short pair ~04:30 on the 25th, a guess |
 | Turbo10 | **The simplest from-scratch player for 1,000 pieces.** First how the simple 340 recipe's network does there, then the fewest changes, two seeds, judged with search at the record's time. Mark: within 0.5 of 100 of the record on the same races | Drops it if called for a 10,000-piece confirmation | ~04:00 on the 25th |
-| Turbo11 | The other half of the same confirmation. Done: the full version leads the record player by 3.7 ± 0.8 Tetrises a race in 1.9 times the time | Reads the confirmation once | ~04:00 |
-| Turbo12 | **Three more seeds of the simplest from-scratch recipe for 10,000 pieces** (plan 500 pieces ahead in place of 340), paired by seed with networks we have, judged with search. Done: a look at close calls doesn't pay at 1,000 pieces | To be given | ~06:30 on the 25th |
+| Turbo11 | The other half of the same confirmation. Done: the full version leads the record player by 3.7 ± 0.8 Tetrises a race in 1.9 times the time | Replay seeds from 140 downwards for Turbo14's endless record test, then the one reading of the confirmation | races ~01:45, reading ~04:00 |
+| Turbo12 | **Three more seeds of the simplest from-scratch recipe for 10,000 pieces** (plan 500 pieces ahead in place of 340), paired by seed with networks we have, judged with search. Done: a look at close calls doesn't pay at 1,000 pieces | To be given | ~05:00 on the 25th |
 | Turbo13 | **The live % for the new best perfect-ten player** (1.102% against 1.046% on the same 100,000 deals, a third piece ahead on near ties), and its speed in JavaScript | One package of player and live % if the test passes; then an hour's check on whether cheap playouts choose better, closed if they gain under 5% | ~03:00 on the 25th |
-| Turbo14 | **Is seed 54's network the new endless record?** In the 43M player's place against today's, replay seeds 131 to 140, equal time. Done: twice the training repeats, 1.57 times the life (1.34 to 1.85), 1.42 over both seeds | To be given | ~04:00 on the 25th |
+| Turbo14 | **Is seed 54's network the new endless record?** In the 43M player's place against today's, replay seeds 131 to 140, equal time. Done: twice the training repeats, 1.57 times the life (1.34 to 1.85), 1.42 over both seeds | To be given | ~07:00 on the 25th with Turbo11, 09:30 alone |
 | Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** the longer plan adds 21.2 ± 3.3 Tetrises on one seed (636.7 against the record's 690.6). Now that one trained to full length, and small prices on dying (30 and 60) | Races of the versions, then what the result points to | ~04:00 on the 25th |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.

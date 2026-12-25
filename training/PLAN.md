@@ -3866,7 +3866,21 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 
 3,000 updates each on one thread, the rate falling over the last 750, `RAMP=200`, seed 1, otherwise as the network was trained. Then the Tetris rate without search with a life worth 1,000 and 10, a million pieces each. **How it's read:** each run's gain over the unchanged one, as a share of the gain with both. One seed each, so only shares far apart mean anything. It decides nothing about the network for every rate, which changes both. About 2 core-hours.
 
-### The plan: one dial over the whole range (written 25 December, 00:50 UTC, before any of its training; sent to the coordinator)
+**Done, 01:17 UTC: it has to play the way it's learning to play. Neither its values nor its boards alone make up the gap.** Tetris rate without search, a million pieces each:
+
+| Learned | Played | A life worth 1,000 | Worth 10 |
+|---|---|---:|---:|
+| its own price | its own price | 55.0% | 55.1% |
+| its own price | at 1,000 | 55.8% | 56.7% |
+| at 1,000 | its own price | 12.5% | 14.0% |
+| at 1,000 | at 1,000 | **63.0%** | **65.8%** |
+
+- **Meeting the boards of high-rate play gives 11 to 15% of the gain.**
+- **Learning the values without that play is far worse than nothing.** Its Tetrises collapse. My guess is that it comes to believe in boards it never tries, and nothing corrects it.
+- **Looking 100 pieces ahead is enough for a high rate,** as all four do.
+- One seed each. [Rates](results/every-rate/why-59.csv), logs beside it.
+
+### The plan: one dial over the whole range (written 25 December, 00:50 UTC, before any of its training; approved by the coordinator 00:51)
 
 `steady40-61-long` is given a dial that does nothing yet, so it starts out playing as before at every price. Then it trains by self-play with a fresh price for each game (300 pieces on average, or a death), drawn evenly on a log scale from **30 to 100 million Tetrises a life**. The old dials say that's about 65 to 14% without search. Same trainer, loss and size as before (`selfprice.c`, 115,670 weights).
 
@@ -3887,7 +3901,7 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 | 60% and 64%, each | `high-dial-1` | 4 | at least 0.9, and the range reaches 1 | 8% |
 | 20% and 30%, together | `steady40-61-long` | 4 at each | at least 0.87, and the range reaches 1 | 14% |
 
-- **The 40% mark is strict:** a dial truly level with its parent passes about 7 times in 10, one 5% worse about 4 in 10.
+- **The 40% mark is strict:** a dial truly level with its parent passes about 7 times in 10, one 5% worse about 1 in 3.
 - **The low rates are the weakest,** as deaths are rare there. A dial a quarter worse could pass.
 - **All of it is one training seed.**
 

@@ -3888,7 +3888,7 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 
 **1. A short pair, for the one choice I can't make from what we have: how far ahead to look.** The 40% network looks 100 pieces ahead (discount .99), `high-dial-1` 333 (.997). 6,000 updates each, the rate falling over the last 1,500, `RAMP=200`, seed 1, alike in all else (`REBORN=1` for both, `WAS=.99` for the longer look).
 
-- **Judged with search at about 100 µs a move, at 40 and 60%,** on replay seeds 57 and 58, where the parent (40%) and `high-dial-1` (60%) have stored lives. The one with the higher product of the two ratios goes on. If it can't reach 64% with search, the other does.
+- **Judged with search at about 100 µs a move, at 40 and 60%,** on replay seeds 57 and 58. `high-dial-1` has stored lives on them at 60% (0.79M). (Corrected before any life: the parent's at 40% are on seeds 53 to 56, so it's compared with all four, 42.9M.) The one with the higher product of the two ratios goes on. If it can't reach 64% with search, the other does.
 - **The long run follows only if it has at least half the lives of both** after so little training. If not, I say why and stop.
 
 **2. The long run:** 50,000 more updates from there, the rate falling over the last 12,500.
@@ -3906,6 +3906,19 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 - **All of it is one training seed.**
 
 **Cost in core-hours:** the pair 5 to train and 8 to judge, the long run about 20, judging up to 52 less what Turbo5's rows for `high-dial-1` save. About 85 in all.
+
+**The pair is trained (01:48 UTC), settings fixed 02:14 UTC before any life.** Without search one runs from 64.4 to 5% Tetrises and the other from 66.5% to almost none ([table](results/every-rate/short-rates.csv)). With search both reach about 68% with a life worth 200 Tetrises, so neither is ruled out at 64%.
+
+| Looks ahead | Rate | Price, Tetrises a life | Two ahead above | Whole search above | Rate, 2M pieces | µs a move, scaled | Levels for replays |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 100 | 40% | 7.6 million | -12.2 | -10 | 40.0% | 103 | -13, -10, -7, -4 |
+| 100 | 60% | 45,000 | -8.3 | -6.5 | 59.7% | 104 | -8.5, -7, -5.5, -3.5 |
+| 333 | 40% | 2.95 million | -11.5 | -9 | 40.2% | 105 | -12, -9, -6.5, -3.5 |
+| 333 | 60% | 31,000 | -8.1 | -6.5 | 60.0% | 107 | -7.5, -6, -5, -3 |
+
+- **At the start both lost their play at the 40% price** for a few hundred updates and won most of it back by 2,000. After 6,000 the clean play at 5.8 million Tetrises a life makes 0.038 a piece looking 100 ahead and 0.029 looking 333, but a price means something else for each, so that isn't strength.
+- **Every board is searched one ahead.** The first rates and times for 100 ahead at 40% left out the 17% of its boards that it rates below a log risk of -16, so it was priced and timed again. Its 103 µs was timed at 6 million a life ([times](results/every-rate/short-times.csv)).
+- The networks are `models/tetris-s24-36-24-96-every-rate-short-look-{99,997}.bin`.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 

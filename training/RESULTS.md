@@ -552,6 +552,44 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 
 Data: [with search](results/tens/better-network-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
 
+### Perfect tens against time a move: level from 2.5 to 5 ms, then a few percent more for much more time
+
+25 December, Turbo3, half of the slower games by Turbo2. [The plan](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played). Four kinds of search with today's network, `ten-ending-2.bin`, at level 0, whole games on the same deals from 52,000,000: 20,000 a setting up to 5 ms, 10,000 above. The luck of the pieces is taken out, and each setting was read once.
+
+![Perfect tens against time a move](results/tens/time/curve.avif)
+
+| Search | Average | Median | Perfect tens | Less today's best, same deals | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|
+| No search | 0.3 ms | 0.03 ms | 0.688 ± 0.008% | -0.404 ± 0.012 | 8,290 ± 95 |
+| Two ahead, `wide0.5` | 0.7 ms | 0.41 ms | 0.965 ± 0.009% | -0.129 ± 0.013 | 6,272 ± 58 |
+| Two ahead, `wide1` | 1.2 ms | 0.77 ms | 1.063 ± 0.010% | -0.029 ± 0.013 | 5,845 ± 53 |
+| Third piece on near ties, `near2` | 1.5 ms | 0.81 ms | 1.043 ± 0.010% | -0.049 ± 0.012 | 5,934 ± 54 |
+| Two ahead, `counting` | 1.8 ms | 1.33 ms | 1.068 ± 0.010% | -0.025 ± 0.012 | 5,812 ± 52 |
+| Third on near ties, `near3` | 2.5 ms | 1.58 ms | 1.084 ± 0.010% | -0.008 ± 0.012 | 5,757 ± 51 |
+| Two ahead, `wide3` | 2.9 ms | 2.48 ms | 1.084 ± 0.010% | -0.008 ± 0.012 | 5,767 ± 51 |
+| Third on near ties, `near6` | 4.4 ms | 2.07 ms | 1.087 ± 0.010% | -0.008 ± 0.011 | 5,760 ± 50 |
+| **Today's best** | 4.6 ms | 2.26 ms | 1.092 ± 0.010% |  | 5,737 ± 50 |
+| Two ahead, `wide6` | 4.8 ms | 4.28 ms | 1.085 ± 0.010% | -0.007 ± 0.012 | 5,767 ± 51 |
+| Fourth on the nearest ties, `fourth6` | 5.0 ms | 1.66 ms | 1.082 ± 0.010% | -0.011 ± 0.013 | 5,806 ± 50 |
+| Third piece always, `full6` | 5.3 ms | 5.19 ms | 1.076 ± 0.010% | -0.018 ± 0.012 | 5,817 ± 50 |
+| Two ahead, `wide12` | 9.3 ms | 8.64 ms | 1.114 ± 0.015% | +0.030 ± 0.018 | 5,676 ± 71 |
+| Third piece always, `full12` | 9.8 ms | 9.81 ms | 1.099 ± 0.014% | +0.013 ± 0.015 | 5,700 ± 69 |
+| Fourth on the nearest ties, `fourth12` | 10.6 ms | 2.23 ms | 1.121 ± 0.014% | +0.034 ± 0.017 | 5,629 ± 66 |
+| Third on near ties, `near12` | 11.5 ms | 4.73 ms | 1.113 ± 0.014% | +0.028 ± 0.012 | 5,653 ± 67 |
+| **Fourth on the nearest ties, `fourth40`** | 38.8 ms | 6.59 ms | 1.155 ± 0.015% | +0.070 ± 0.017 | 5,462 ± 64 |
+
+- **About 39 ms a move makes 6% more tens: +0.070 ± 0.017 points, 4.1 errors.** That's past the mark of three. By the plan it needs 40,000 fresh deals before it's called a better player. Those have started, today's best first. It isn't one for a phone: one move in a hundred takes over a quarter of a second, and the longest took 1.6 s.
+- **About 10 ms probably makes 2% more.** No kind passes alone. The four together lead by 0.026 ± 0.011, 2.3 errors, an average I took after seeing them.
+- **Half of today's time does as well, as far as this can tell.** `near3` at 2.5 ms and `wide3` at 2.9 are 0.008 ± 0.012 points behind, so they could still make up to 3% fewer. At 1.2 ms it's probably 3% fewer, and at 0.7 ms it's 12%.
+- **The kind of search doesn't matter at equal time,** neither at 5 ms nor at 10. The largest gap from today's best at 5 ms is 1.5 errors. I'd expected the deeper kinds to lead by 2 or 3%.
+- **The times at 5 ms aren't within the 5% the plan asked for:** 4.4 to 5.3 ms, one job at a time by turns on the same 200 games. With no kind ahead that changes nothing, but `full6` was behind with the most time.
+- **Only one kind was tried at 39 ms,** the one that led at 10 ms, though its lead over the others was within the error. So this doesn't show that the fourth piece is what helps there.
+- **The rows above 5 ms are on the first 10,000 deals.** Today's best made 1.085 ± 0.014% there and 5,788 pieces for each with restarts, so `fourth40` needs 6% fewer.
+
+Median times are low where most moves have no near tie. Every game's last pieces are counted out exactly, which takes up to a third of a second once a game and is in the averages.
+
+Data: [times](results/tens/time/times.csv), [fast](results/tens/time/fast.csv), [5 ms](results/tens/time/equal-6ms.csv), [10 ms](results/tens/time/12ms.csv), [all on the first 10,000 deals](results/tens/time/first-10000.csv), settings in [`tentime.txt`](tools/tentime.txt).
+
 ## Playing to win, 130 lines
 
 **Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. [The edge comes from playing behind and level, not ahead](#where-playing-to-win-gets-its-edge). All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.

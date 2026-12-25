@@ -1629,6 +1629,8 @@ Its price left it 11% short of its rival's time, a fault of the test. The match 
 
 ### Teaching the win player what its search sees further on: no gain
 
+> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. Labels, fits and games all had it, so this shows no gain for that faulty player. It hasn't been repeated with the repair.
+
 **The taught player gains nothing: +0.0 ± 0.2 points of win share a game on 800 unread deals.** [The plan](PLAN.md#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1751-utc-before-any-label) asked for +0.5 before a race, so there wasn't one. The 95% interval ends at +0.4, against the 3.0 that [knowing one piece further exactly](#what-the-win-player-could-learn-from-its-own-search-3-points-at-most) would give.
 
 Playing to win uses the points network and a correction, which turns points into a chance to win. Only the correction was taught, at its present size: 4 million positions from 15,600 games, each reply labelled with the chance to win that a look two pieces further gives. Six fits were fixed beforehand, 5 passes each. The one that gained most in play on 240 development deals went to the unread ones.
@@ -1657,6 +1659,8 @@ Playing to win uses the points network and a correction, which turns points into
 [Every changed landing](results/win/taught-gate.csv.gz), all six fits on development deals and fit a on the unread ones. The fitting is in [`src/winfit.c`](src/winfit.c), `teach`.
 
 ### What the win player could learn from its own search: 3 points at most
+
+> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. Both players had it, so the 3 points are of that faulty player. It hasn't been repeated with the repair.
 
 **If the network knew exactly what its search says one piece further on, playing to win would gain 3.0 ± 0.3 points of win share, at today's time a move.** That's three times the 1 point [asked beforehand](PLAN.md#can-the-win-player-learn-its-own-searchs-opinion-first-how-much-there-is-fixed-24-december-1109-utc-before-any-of-its-deals), so it's worth trying to teach. It's a ceiling: a real network keeps only part.
 
@@ -1697,6 +1701,8 @@ The check: 480 new deals of 130 lines. Today's player that aims to win plays its
 - [Every changed landing](results/win/playouts-in-play-gate.csv.gz), read by [`tools/winplay.py`](tools/winplay.py). [`src/winplay.c`](src/winplay.c) plays them, and [`tools/pickfit.py`](tools/pickfit.py) fits the rule.
 
 ### The win player in the faster build
+
+> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. The comparison on 50,000 boards is of the correction alone and stands. The times against the rival had the fault, and are being set again.
 
 **With `SWIFT=2` the player that aims to win now takes 1.10 times its rival's time, where it took 1.26.** That build sped up the points network but not the correction, so the equal time behind 52.5% held only in the ordinary build. Now the correction uses the same 16-bit sums.
 

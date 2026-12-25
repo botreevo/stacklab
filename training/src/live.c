@@ -341,8 +341,19 @@ static void learn(void){
  }
  ema();
 }
+// AVERAGE=n saves a running average of the playing network over about n updates as the model, as src/pool.c does. Play and training never use it.
+#ifndef AVERAGE
+#define AVERAGE 0
+#endif
+#if AVERAGE
+static Net average;
+static void trail(void){float *a=(float*)&average;const float *b=(const float*)&s.target;for(int i=0;i<(int)(sizeof(Net)/4);i++)a[i]+=(b[i]-a[i])/AVERAGE;}
+#define MODEL average
+#else
+#define MODEL s.target
+#endif
 static float emptyRisk(void){Board b={0};b.horizon=1;Cache c;return forward(&b,&s.target,&slow,&c)+START;}
-static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1&&!fclose(f));}
+static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&MODEL,sizeof(Net),1,f)==1&&!fclose(f));}
 // Everything training depends on, written or read back.
 #if BUDGETS
 #include "modifier.h"
@@ -350,6 +361,9 @@ static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.
 static void parts(FILE *f,int write){
  struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
   {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0},
+#if AVERAGE
+  {&average,sizeof average},
+#endif
 #if DIAL
   {&dialLuck,sizeof dialLuck},{&adamStep,RACING&&PLAINADAM?sizeof adamStep:0},
 #endif
@@ -404,21 +418,31 @@ static void runner(unsigned seed,long updates,long fall,long keep,const char *fr
    else p=readState(from);
    fclose(n);
   }
+#if AVERAGE
+  average=s.target;
+#endif
   log=fopen(name,"w");assert(log);fprintf(log,"update,seconds,deaths_per_1000,spoiled_pct,height,rms_error,log_risk_empty\n");
  }
  if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();
+ const float rate=getenv("TRAIN_RATE")?atof(getenv("TRAIN_RATE")):baseRate;
+ const long stop=getenv("TRAIN_STOP")?atol(getenv("TRAIN_STOP")):0; // saves and ends after that update, the rest being left for the same command later
  while(p.update<updates){
   long r=++p.update,left=updates-r;
-  learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);
+  learningRate=rate*(left>=fall?1:.03+.97*left/fall);
   if(falls)strength=left>fall?full*(left-fall)/(updates-fall):0;
   gather();learn();
+#if AVERAGE
+  trail();
+#endif
+  if(r==stop&&r%100){fprintf(stderr,"TRAIN_STOP must be a multiple of 100\n");exit(1);}
   if(r%100)continue;
   fprintf(log,"%ld,%.1f,%.3f,%.1f,%.2f,%.3f,%.3f\n",r,now()-start,deaths/100.,spoiled/1000.,heightSum/1e5,sqrt(errorSum/1e5),emptyRisk());fflush(log);
   if(bankStreams&&r%1000==0){fprintf(stderr,"%ld: bank starts %ld, deaths %ld, shelves %d %d %d %d\n",r,bankStarts,bankDeaths,bank.filled[0],bank.filled[1],bank.filled[2],bank.filled[3]);bankStarts=bankDeaths=0;}
   deaths=spoiled=0;heightSum=errorSum=0;p.logged=ftell(log);p.seconds=now()-start;
   if(keep&&r%keep==0){sprintf(name,"state-%u-%ld.bin",seed,r);keepState(name,p);sprintf(name,"model-%u-%ld.bin",seed,r);save(name);}
-  if(now()-saved>SAVE_EVERY){keepState(resume,p);saved=now();}
+  if(now()-saved>SAVE_EVERY||r==stop){keepState(resume,p);saved=now();}
+  if(r==stop){fclose(log);return;}
  }
  fclose(log);sprintf(name,"model-%u.bin",seed);save(name);
 }

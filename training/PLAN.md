@@ -1303,7 +1303,7 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 
 **Time (16:42 UTC, still nothing read):** seed 304 of both kinds moved from Turbo2 to Turbo8 with its saved states, as four at once was too much for Turbo2's machine. The three machines run at different speeds, so equal hours is counted by updates, from the timing above. Halfway read by about 19:00 UTC, and with all eight by about 22:30. All eight trained by about 04:20 on 26 December, judged without search by about 04:35, and with search by about 05:45. Networks that finish early play their searching games while the rest train, but nothing is read until all eight are in.
 
-**Ordinary training keeps breaking for a while and mending, and look-ahead doesn't (21:20 UTC, found by Turbo2 in seed 303).** For 100 to 500 updates at a time the training games give up far more often and make far fewer tens, then recover. By blocks of 100 updates, counting a block as broken when its `height_sum` is over 1.5 times the run's median ([data](results/tens/long-run-breaks.csv)):
+**Ordinary training keeps breaking for a while and mending, and look-ahead doesn't (21:17 UTC, found by Turbo2 in seed 303).** For 100 to 500 updates at a time the training games give up far more often and make far fewer tens, then recover. By blocks of 100 updates, counting a block as broken when its `height_sum` is over 1.5 times the run's median ([data](results/tens/long-run-breaks.csv)):
 - **Ordinary:** 32 of 567 blocks for seed 301 and 31 of 568 for 302, about one in 18, up to update 57,000. At worst tens fall from 10.4 an update to 0.6.
 - **Look-ahead:** none in 178 blocks each, though those runs have had a third of the updates.
 - **Not known:** why, or what it costs. A rate too high for targets made from the network's own best answers is one guess. The network of 301 at 44,000 averages in one such block, so it may be a little weaker for it. The falling rate from 66,000 on may calm it, and the ends will show.
@@ -1311,6 +1311,8 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 **A rule for 21:25 UTC, fixed at 20:28 UTC before the look-ahead pair's searching games were read.** The kinds are now told apart by the games with search. By these halfway games:
 - **All eight go on** if the look-ahead pair with search is ahead of `d1` by over two errors, or ahead of the ordinary pair by over 0.02 points.
 - **If neither,** 303 and 304 of both kinds stop there, once Turbo5, who uses all eight as controls, has been asked. 301 and 302 run to their end and are read two a side, without search and with it. With search the error of a kind's mean is about 0.008 even with four seeds, so more seeds couldn't settle a smaller gap.
+
+**Decided at 21:36 UTC by that rule: 303 and 304 stop.** The look-ahead pair with search is +0.011 ± 0.009 over `d1` and -0.004 ± 0.008 against the ordinary pair ([figures](results/tens/longer-search)). 301 and 302 of both kinds run to their end at about 00:05 UTC on 26 December and are read two a side, without search and with it, at about 02:20. The states of the stopped runs are kept in the shared store.
 
 **Halfway, 301 and 302 (25 December, 18:52 UTC): both kinds go on, and ordinary training is ahead.** Without search, 400,000 development deals, less `d1`'s 0.582%, paired ([data](results/tens/long-run-halfway.csv)):
 
@@ -1351,7 +1353,7 @@ By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early
 - **The end, without search:** the 400,000 development deals from 46,000,000. If the mean of the two large ones is behind the mean of the four, it stops there, as a network that costs more time a board and is no better can't win with search.
 - **With search, at equal time a move:** 20,000 deals from 50,000,000, against the same four. Both sides use `today`'s settings, and the large ones' pruner keeps less until their average time is no more than 1.05 times today's, timed on the same 200 games by turns before any game that counts. **It's better** if the mean of the two is ahead by over two errors.
 
-**Held (25 December, 20:28 UTC): neither part has started.** With search the ordinary pair at 44,000 is ahead of `d1` by +0.015 ± 0.009 points, 1.6 errors where it needed two, though it's 15% ahead without search. So the score without search is a poor guide to play with search. What happens next waits for the look-ahead pair's games, about 21:25 UTC.
+**Held (25 December, 20:28 UTC): neither part has started.** With search the ordinary pair at 44,000 is ahead of `d1` by +0.015 ± 0.009 points, 1.6 errors where it needed two, though it's 15% ahead without search. So the score without search is a poor guide to play with search. The look-ahead pair's games (21:35 UTC) are as small, +0.011 ± 0.009, so both parts stay off.
 
 **Machines and times:** part 1 on Turbo7's, from about 23:45 UTC to about 10:30 on 26 December, with the stop at about 04:00. Part 2 on Turbo3's (moved from Turbo2's at 20:18 UTC), as soon as the searching games pass, for about 10 to 14 hours.
 

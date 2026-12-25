@@ -8,6 +8,8 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 **With time to think: 0.174 ± 0.039 Tetrises more, at about 64 times the time a move** (90 ms against 1.4 in the same races). It's the player above, [looking four pieces ahead at close calls](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time): 24.61 ± 0.03 on blocks 896–899, where the player above makes 24.44 ± 0.03. Tetris rate 77.3%. Confirmed on 24 December at 19:14 UTC, played once. The two aren't equal in time, so the player above stays the best in its own.
 
+**With about 8 ms a move: 0.149 ± 0.019 Tetrises more than the first player here, for about nine times its time.** It's the same player with [a cheaper look four ahead](#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced), 24.59 ± 0.02 on blocks 964–979 where the first makes 24.44, and 0.066 ± 0.018 ahead of ordinary search in the same time. All with the luck out; plain, these 4,096 races show no difference. Confirmed on 25 December at 05:56 UTC, played once.
+
 **With 40 or 100 µs a move:** the same network [taught to play fast](#the-fast-player-confirmed) is the best, 23.57 and 24.04 Tetrises a race with the luck out, at Tetris rates of 74.3 and 75.5%. It leads the best of the others by 0.068 ± 0.015 and 0.046 ± 0.011. Confirmed on blocks 900–947 on 24 December at 22:49 UTC.
 
 **The previous best makes 24.51 ± 0.05 on blocks 100–115, with a Tetris rate of 76.7%.** That's 0.127 ± 0.018 more than the previous best with the luck of the pieces taken out, the test fixed beforehand, on the same 4,096 races and with about as many network evaluations a move. Plain, the lead is 0.257 ± 0.056, but it had the better luck, so expect about the smaller figure. It's the previous best's network [taught by its search's opinion and then by playouts](#taught-by-both-the-searchs-opinion-and-playouts), [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin). Confirmed on blocks 100–115 on 23 December at 13:48 UTC ([the record](#a-second-record-in-tetrises)). NES score: 75.51 ± 0.13% of the maximum.
@@ -1607,6 +1609,27 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 - **Limits:** one network, at most three ahead.
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
+
+### With today's parts lent to it, the recipe's network does gain from aiming to win
+
+**+1.4 ± 0.5 points at about equal time, over the +1 [asked beforehand](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games).** So the network made from random weights can play to win. It lacked the parts. Its own correction with the formula had [lost 1.2](#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win).
+
+6,000 new deals of 130 lines, up to three ahead, `simple-20261226` on both sides. One aims to win with today's correction and forecast of the rival, neither trained on this network's games:
+
+| | aiming to win | for Tetrises |
+|---|---:|---:|
+| win share over 50, luck out (the measure) | **+1.37 ± 0.48** | |
+| plain | +0.93 ± 0.62 | |
+| Tetrises | 23.54 | 24.44 |
+| topped out | 31.9% | 22.8% |
+| ms a move | 2.05 | 2.12 |
+
+- **It had 3.4% less time than its rival,** just over the 3% I'd allowed. If anything that hides a little of the gain.
+- **It's 2.9 errors from nothing, but under one from the +1 asked,** so it could really be less than 1.
+- **It pays more than today's player does:** 0.9 Tetrises a race and 9 points more topping out, against 0.5 and 4 for a gain of [+2.2 ± 0.5](#the-simple-version-fails-on-a-good-network-too-playing-to-win-needs-its-other-parts). The two gains, on different deals, aren't told apart.
+- **Not shown:** that parts of its own would do as well or better, or which of the two matters.
+- Both sides play in the full build, which is slower for this network than its own.
+- [Every game](results/win/win-parts-recipe.csv.gz), made by [`tools/win_parts.sh`](tools/win_parts.sh) with `KINDS=whole`.
 
 ### The simple version fails on a good network too: playing to win needs its other parts
 
@@ -4167,7 +4190,7 @@ To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace
 
 ### A cheap look four ahead: most of the gain at an eighth of the time, but short of the rule
 
-**A look four ahead at 8.35 ms a move adds an estimated 0.149 ± 0.009 Tetrises a race, against 0.078 ± 0.007 for ordinary search given the same time. Its lead, 0.071 ± 0.008, is real but under the 0.08 the [plan](PLAN.md#a-cheap-look-four-ahead-fixed-25-december-0020-utc-after-timing-cheaper-looks-and-comparing-them-with-the-full-one-and-before-any-was-judged-asked-by-the-coordinator) asks for, so neither cheap look passes and none is raced.** These are estimates from positions, not races.
+**A look four ahead at 8.35 ms a move adds an estimated 0.149 ± 0.009 Tetrises a race, against 0.078 ± 0.007 for ordinary search given the same time. Its lead, 0.071 ± 0.008, is real but under the 0.08 the [plan](PLAN.md#a-cheap-look-four-ahead-fixed-25-december-0020-utc-after-timing-cheaper-looks-and-comparing-them-with-the-full-one-and-before-any-was-judged-asked-by-the-coordinator) asks for, so neither cheap look passes.** The coordinator then decided to race the first anyway, [and it won](#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced). These are estimates from positions, not races.
 
 On 512 fresh races, every choice that differs from the record player's was played on beside it 32 times, luck out:
 
@@ -4186,6 +4209,31 @@ On 512 fresh races, every choice that differs from the record player's was playe
 - **Limits:** the judge is the same network, and gains are of one change at a time, added up. Times are one job on a quiet machine; in the judging, four at once, the pairs took 9.4 against 8.8 ms and 6.2 against 6.3, so the look at 8.35 had about 6% more there.
 
 Results: [`results/cheap-look/`](results/cheap-look/judged.txt). Programs: [`src/farbank.c`](src/farbank.c), [`src/farlook.h`](src/farlook.h), [`tools/cheaplook.sh`](tools/cheaplook.sh), [`tools/cheapjudge.py`](tools/cheapjudge.py).
+
+### The best player at about 8 ms a move: the cheap look, raced
+
+**The cheap look leads ordinary search in the same time by 0.066 ± 0.018 Tetrises a race, 3.6 standard errors, luck out. That's over the three asked for, so it's the best player at about 8 ms a move.** It makes 0.149 ± 0.019 more than the record player, for about nine times its time. [Plan](PLAN.md#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced-after-all-fixed-25-december-0158-utc-before-any-of-its-races-and-before-the-ordinary-settings-below-were-scored).
+
+**This race was the coordinator's decision after the look had missed its bar.** On positions it led by [0.071, where 0.08 was asked for](#a-cheap-look-four-ahead-most-of-the-gain-at-an-eighth-of-the-time-but-short-of-the-rule). The races are fresh and their rule was fixed beforehand.
+
+| Player | ms a move, alone | Tetrises, luck out | Less the record player | Plain | Tetris rate | NES score, % of max | Topped out |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Cheap look** | 9.38 | **24.593 ± 0.015** | **+0.149 ± 0.019** | 24.55 ± 0.05 | 76.9% | 75.6 | 18.0% |
+| Ordinary search, same time | 9.53 | 24.524 ± 0.015 | +0.083 ± 0.017 | 24.52 ± 0.05 | 76.7% | 75.5 | 19.1% |
+| Record player | about 1.05 | 24.436 ± 0.014 | | 24.53 ± 0.05 | 76.8% | 75.6 | 16.8% |
+
+4,096 races on blocks 964–979, the same for all three, played once and read once.
+
+- **Without taking luck out, nothing shows:** the look is +0.021 ± 0.055 on ordinary search and +0.012 ± 0.056 on the record. The record player happened to be dealt kinder pieces for its boards, 124 ± 62 points a race where the average is nought by design, and the look 61 ± 63 worse than average. That's a gap of 2.6 errors, so rare, but in the [full look's race](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) it leaned the other way. The test fixed beforehand is with luck out.
+- **NES score doesn't tell them apart:** +0.05 ± 0.15 points of the maximum on ordinary search, +0.01 ± 0.16 on the record.
+- **The estimates from positions held:** +0.149 said and +0.149 found for the look, +0.079 and +0.083 for ordinary search, and 0.071 and 0.066 for the lead.
+- **Same time:** ordinary search took 1.0% more than the look before the races and 3.3% more after, by medians of three and four turns; 1.5% over all seven. The second is just over the 3% the plan allows, but the extra time was ordinary search's, so it can't explain the look's lead. In the races, four at once, it took 13% more.
+- **Ordinary search had its best setting of four** (.9, .95, .98 kept, and six replies), [level with each other](results/look8/pick.txt).
+- **About 8 ms is 9.4 here:** whole races on my machine at its speed that day. On stored positions the look took 8.35.
+- **Next to the full look:** that made +0.174 ± 0.039 at 68 ms on other races, so the two can't be told apart, and this one takes about a seventh of the time.
+- **In both halves of the blocks** it leads ordinary search, +0.040 ± 0.025 and +0.093 ± 0.027.
+
+To run it: [`tools/look8.env`](tools/look8.env). [Results and every race](results/look8/race.txt). [`tools/look8race.sh`](tools/look8race.sh), [`tools/look8race.py`](tools/look8race.py), [`tools/look8pick.sh`](tools/look8pick.sh).
 
 ### Can a network learn what the playouts know? A sixth of it, and slowly
 

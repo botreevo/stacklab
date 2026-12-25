@@ -14,7 +14,7 @@ train) R=${ROUNDS:-3} G=${GAMES:-3000}; mkdir -p $O
  games g0 - 10000000 $((G/2)); [ -s $O/d0.bin ] || (cd $O; PASSES=16 $py $OLDPWD/tools/dealertrain.py $(all g0) d0.tmp | tee d0.log; mv d0.tmp d0.bin);
  for r in $(seq 1 $R); do p=$((r-1)); games g$r $O/d$p.bin $((10000000+r*100000)) $G
   [ -s $O/d$r.bin ] || (cd $O; PASSES=12 RATE=.001 $py $OLDPWD/tools/dealertrain.py $(all g$r) d$r.tmp d$p.bin | tee d$r.log; mv d$r.tmp d$r.bin); done; cp $O/d$R.bin $O/dealer.bin;;
-strengths) mkdir -p $O/cal; for s in .6 1.2 2.5 5 10 20 40 80 -.4 -.8 -1.5 -2.7 -4.5 -7 -10 -14; do for i in 0 75 150 225; do echo $s $((900000+i)); done; done | xargs -P4 -L1 bash -c 'play $O/cal/$0.$1.csv $O/dealer play $O/dealer.bin $0 $1 75'
+strengths) mkdir -p $O/cal; for s in 0.6 1.2 2.5 5 10 20 40 80 -0.4 -0.8 -1.5 -2.7 -4.5 -7 -10 -14; do for i in 0 75 150 225; do echo $s $((900000+i)); done; done | xargs -P4 -L1 bash -c 'play $O/cal/$0.$1.csv $O/dealer play $O/dealer.bin $0 $1 75'
  $py tools/dealer.py strengths $O | tee $O/strengths.txt;;
 play) mkdir -p $O/test; while read level s old; do for i in $(seq ${4:-800000} 50 $((${4:-800000}+${3:-1000}-1))); do [ $level = 0 ] || echo new $level $s $i; echo old $level $old $i; done; done < $O/strengths.txt |
   xargs -P4 -L1 bash -c 'if [ $0 = new ]; then play $O/test/new.$1.$3.csv $O/dealer play $O/dealer.bin $2 $3 50; else play $O/test/old.$1.$3.csv $O/pushapp $2 0 $3 50; fi'; $py tools/dealer.py read $O;;

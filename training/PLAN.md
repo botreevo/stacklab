@@ -1211,7 +1211,7 @@ Asked by the coordinator in place of the long run, after [12,000 more updates ga
 
 **Then:** if 1 survives, the long run is worth it. If 2 gains more, the long run uses those targets. A larger network comes after.
 
-**Time:** the ending taught by about 11:15 UTC, 1 answered by about 12:50. The two runs trained by about 12:45, judged without search by about 13:05, and the searching games about an hour and a half after that.
+**Time:** the ending taught by about 11:15 UTC, 1 answered by about 13:30. The two runs trained by about 12:45, judged without search by about 13:05, and the searching games about an hour and a half after that.
 
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 

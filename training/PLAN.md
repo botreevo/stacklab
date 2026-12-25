@@ -5003,6 +5003,7 @@ Asked by the coordinator. The [first check](#do-the-long-lives-estimates-hold-fo
 - **The estimate:** seeds 59 to 62 as 57 and 58 were done ([`diesestimate.sh`](tools/diesestimate.sh)), and all six pooled by their errors on the logarithm. It runs beside the real play to save time. Neither depends on the other, both are of fixed size, and no death is counted until all four seeds are in.
 - **Real play:** 138 million pieces more, streams 158001 to 158138, pooled with the first 46 by adding up deaths and pieces. About 200 deaths in 184 million pieces. All of it counts.
 - **It holds** if played over estimated is within two joint errors of 1, about 9% each.
+  **The estimate is in (06:13 UTC, before any new death was counted):** 914,000 pieces a life ± 4.7%, all six seeds, which agree with each other. The four new ones alone make 916,000 and the first two made 911,000. So 201 deaths are expected in the 184 million pieces, joint error 8.5%, and it holds with 167 to 235. [Data](results/real-lives/estimates-59-62.csv).
 - **Then the 40% record's range is given again** with this part's error in place of the first check's. If it doesn't hold, the estimate isn't multiplied by the ratio, as before.
 - **Cost:** about 24 core-hours: 19 of play and 5 of estimates. Agreed by the coordinator. The ratio is quoted with its error whichever way it falls, and if it's over two errors from 1 the coordinator hears before anything else is quoted from the method.
 

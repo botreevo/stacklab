@@ -1,0 +1,10 @@
+cheap look: 4096 races, Tetrises luck out +24.593 +/- 0.015, plain +24.546 +/- 0.052, Tetris rate 76.9%, NES 75.58 +/- 0.14% of the most, topped out 18.0%, 12.48 ms a move in the races
+ordinary search, same time: 4096 races, Tetrises luck out +24.524 +/- 0.015, plain +24.524 +/- 0.050, Tetris rate 76.7%, NES 75.53 +/- 0.14% of the most, topped out 19.1%, 14.14 ms a move in the races
+record player: 4096 races, Tetrises luck out +24.436 +/- 0.014, plain +24.534 +/- 0.051, Tetris rate 76.8%, NES 75.56 +/- 0.14% of the most, topped out 16.8%, 1.44 ms a move in the races
+the look, a race: close calls 83.9, changed 13.9, landings four ahead 253
+THE TEST, cheap look less ordinary search, same time: luck out +0.066 +/- 0.018, 3.62 errors; plain +0.021 +/- 0.055; NES +0.05 +/- 0.15 of the most; topped out -1.1 +/- 0.7 points
+   blocks +0.06 +0.04 -0.04 +0.08 +0.17 +0.00 -0.04 +0.05 +0.09 +0.13 +0.06 +0.03 +0.13 +0.11 +0.09 +0.10
+cheap look less record player: luck out +0.149 +/- 0.019, 8.05 errors; plain +0.012 +/- 0.056; NES +0.01 +/- 0.16 of the most; topped out +1.2 +/- 0.7 points
+   blocks +0.10 +0.15 +0.21 +0.19 +0.20 +0.07 +0.17 +0.20 +0.18 +0.16 +0.20 +0.18 +0.15 +0.11 +0.11 -0.02
+ordinary search, same time less record player: luck out +0.083 +/- 0.017, 4.95 errors; plain -0.010 +/- 0.050; NES -0.03 +/- 0.14 of the most; topped out +2.3 +/- 0.7 points
+   blocks +0.05 +0.12 +0.26 +0.12 +0.03 +0.06 +0.21 +0.15 +0.10 +0.03 +0.15 +0.14 +0.01 +0.01 +0.02 -0.11

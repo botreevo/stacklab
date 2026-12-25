@@ -234,6 +234,12 @@ static void drawAsRace(void){ // the share RACE_DRAW of the settings drawn as a 
  }
  for(int i=0;i<DIAL;i++)if(raceOdds[i])fprintf(stderr,"%.1f Tetrises: %.2f%%\n",dialPrice[2+i]/1200,100*raceOdds[i]);
 }
+static void drawNear(const char *x){ // NEAR=.5,1e6,1e7: that share of the settings drawn is one worth 1 to 10 million Tetrises a life, each alike. The rest are drawn as ever
+ double low,high;int n=0;assert(sscanf(x,"%lf,%lf,%lf",&raceShare,&low,&high)==3&&raceShare>0&&raceShare<=1);
+ for(int i=0;i<DIAL;i++)n+=raceOdds[i]=dialPrice[2+i]>=1200*low&&dialPrice[2+i]<=1200*high;
+ assert(n);for(int i=0;i<DIAL;i++)raceOdds[i]/=n;
+ fprintf(stderr,"%.0f%% of draws from %d settings\n",100*raceShare,n);
+}
 #endif
 #ifndef CHECKING
 int main(int argc,char **argv){
@@ -275,6 +281,7 @@ int main(int argc,char **argv){
 #if DIAL
  assert(!adapt&&!trace&&!risky);
  if(getenv("RACE_DRAW"))drawAsRace();
+ if(getenv("NEAR")){assert(!raceShare);drawNear(getenv("NEAR"));}
  if(!p.update){dialLuck.state=seed^0x7a3c91e5u;for(int j=0;j<Streams;j++)live[j].horizon=firstSetting(j);}
 #endif
  if(bankStreams&&!bank.filled[0])fillBank();

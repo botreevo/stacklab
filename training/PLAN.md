@@ -2012,6 +2012,33 @@ On seed 642556484 the plan of 500 (B) gained 21.2 ± 3.3 Tetrises on the plan of
 - **Read once,** when all the races of at least two new seeds are in, and a third counts only if its training had started before then; in that case the reading waits for it.
 - **A pruner of its own** is part of the whole recipe, not of this question. It's fitted once the plan's length is settled.
 
+### A price of 30 on dying, on new seeds (fixed 25 December, 05:45 UTC, before any of these networks was trained)
+
+On seed 642556484 a price of 30 led the plan of 500 by [11.7 ± 2.9](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying), race luck only. That missed its bar, and stays a miss. This is a new question with its own bar, on seeds that had no part in raising it. Asked for by the coordinator. Turbo12 trains and races, Turbo15 reads.
+
+- **Trained:** arm F of [`arms.sh`](tools/tenthousand/arms.sh), a plan of 500 with `LIFE=36000` from update 2,400, 52,800 updates, on seeds 2469936583, 2501002904 and 1275129357. Each is compared with arm B on the same seed, which exists already. The same seed gives the same start, but the two runs part soon after 2,400, so don't expect much of the seed luck to cancel.
+- **Raced:** blocks 24–25, 512 races each, once, luck out by high dial 1, seed 20261224's pruner and table. Prices of a look by boards a move on 16 races of block 60, to within 2% of what B took on that seed, set before any race.
+- **The question:** the mean of F less B over the new seeds. The error is the spread between seeds. Seed 642556484 is shown beside it and never counted.
+- **The price of 30 joins the recipe** if the mean is at least 7, every seed is above 0, and the mean is more than 2.5 errors. **It's dropped for good** if the mean is under 4, or under 7 with any seed below 0.
+- **Anything between gets three more seeds, once:** 1103189712, 20261226 and 20261227, both B and F trained, about 18 core-hours, if the coordinator agrees to the cost. Then all six are read together: kept at a mean of at least 7 and more than 2.5 errors, otherwise dropped.
+- **Why a second step:** two finished seeds of one recipe came out 13.6 apart, so a gain on one seed is uncertain by about 13 and the mean of three by about 8. A true gain of 12 would then usually land between. With six it's about 5.5. If F's seeds are closer together than B's, as fewer early deaths suggest, three may be enough.
+- **If the plan of 500 fails [its own test](#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced),** this is still read, but then F must also beat plan 340 (A) on the same seeds by the same bar before it joins.
+- **Expected:** a mean of 5 to 10, a guess, less than the first seed because that one was the best of several.
+
+### Practice games that start again from an empty board (fixed 25 December, 05:45 UTC, before either was trained)
+
+[The plan of 1,000 collapsed](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying), mostly in the first 300 pieces of a race. A practice game that tops out goes on from a copy of another board, so an empty one comes back only by clearing everything. In that run it never did. Every race starts empty, so I want to know if that's the cause, and whether practising starts helps the plan of 500 too. Asked for by the coordinator.
+
+- **The change:** `-DEMPTY=8` sends one top-out in eight, by chance, back to an empty board, with its clock running on. The other seven copy a board as now. Without it the trainer gives the same network and state as before, to the bit, after 400 updates.
+- **Why one in eight:** it gives practice as many starts as the race has. A 10,000-piece race has 100 starts in a million pieces. After update 2,400, B topped out 810 times in a million practice pieces and H 870, so about one in eight. No other share is tried.
+- **J:** arm B with it. **K:** arm H, the plan of 1,000, with it. Seed 642556484, 52,800 updates, on Turbo15's own cores, after B's race at 105,600 updates. About 6 core-hours together.
+- **Raced** as F, G and H were: blocks 24–25, 512 races, once, the same pruner and table, boards a move within 2% of B's on 16 races of block 60.
+- **K, the cause:** starts were the trouble if K's deaths in the first 300 pieces are at most 150 a million, a tenth of H's 1,490 (B's are 33). If they're over 750 they weren't. Between, only part.
+- **K, longer plans:** they're open again only if K also beats B by at least 14 Tetrises and more than two errors. If it stops the collapse but doesn't beat B, 500 stays and the cause is simply known.
+- **J is promising** if it beats B by at least 14 and more than two errors. As it's one seed, that earns it a test on new seeds, not a place in the recipe. Otherwise it's dropped.
+- **Known already:** sending every top-out back to empty (`RESTART=1`) [cost 0.21 ± 0.11 points of max](RECIPE.md#removals-one-at-a-time) in 340-piece races without search, on two seeds at 8,200 updates. If J earns new seeds, all of them is worth trying beside one in eight, as it needs no share to choose.
+- **Expected:** K's collapse mostly goes, and it ends near B. J is level with B, whose starts are already fine. Guesses.
+
 ### Arm A, with both seeds of the finished recipe (fixed 24 December, 11:45 UTC, before its prices and any race)
 
 Taken over from the plan above, as asked by the coordinator. The players change: `simple-20261224` and `simple-20261225`, the [finished 340 recipe](RECIPE.md#the-whole-command-from-a-new-seed), each with its own pruner and table, in place of `rows-642556484-52800`. Nothing is trained.

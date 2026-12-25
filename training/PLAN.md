@@ -1980,7 +1980,7 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.
 - **No reserved blocks.** Time: about 5 hours for the arms and their races, then about 4 for the whole recipe.
 
-### Lower prices on dying, and the plan of 500 trained on (fixed 25 December, 00:33 UTC, before any of it was trained)
+### Lower prices on dying, and the plan of 500 trained on (fixed 25 December, 00:30 UTC, before any of it was trained)
 
 A price of 120 all but stops the deaths, 4 a million pieces before the last 340 against 33, but its rate falls from 72% to 64%, and to 46% with a plan of 500. So the price may only be too high. Agreed with the coordinator.
 

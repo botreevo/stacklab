@@ -4018,9 +4018,25 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 - **The final marks stay exactly as written above, and there's no second exception.** If it misses, I stop and report, and it isn't extended.
 - **The run:** the network looking 100 ahead, 50,000 more updates, the rate falling over the last 12,500, `RAMP=200`, seed 2 so it meets new pieces, a copy kept every 2,500. The log follows clean play at a price of 3 million Tetrises, about 40% at the start. It began at 03:21 UTC.
 - **On the way,** at the start, 10,000, 20,000, 25,000 and 35,000 updates: the Tetris rate and life without search at about 40 and 60%. If 40% has stopped improving by half way, I say so then. These only watch the run; nothing is picked on them.
-- **The reference at 40% changed 04:21 UTC, at about 18,000 of the 50,000 updates and before any final life (asked by the coordinator).** `steady40-61-long` now has [37.7M (34.5–41.1M) on seeds 131 to 140](results/tetris-steady40-54-long-record-lives.csv), sharper than the 42.9M on 53 to 56. So the new network plays 131 to 140 at 40%, with as many replays a spell, and is compared with those rows, which aren't played again. 60 and 64% stay on seeds 171 to 174. The mark is the same: the 95% range all above 0.87.
+- **The reference at 40% changed 04:19 UTC, at about 18,000 of the 50,000 updates and before any final life (asked by the coordinator).** `steady40-61-long` now has [37.7M (34.5–41.1M) on seeds 131 to 140](results/tetris-steady40-54-long-record-lives.csv), sharper than the 42.9M on 53 to 56. So the new network plays 131 to 140 at 40%, with as many replays a spell, and is compared with those rows, which aren't played again. 60 and 64% stay on seeds 171 to 174. The mark is the same: the 95% range all above 0.87.
   - The ratio's error is then about 6.4%, not 5.5%, so a truly level dial passes about 6 times in 10 and one 5% worse about 3.
   - Against 37.7M the short pair's better network has 0.55 of the life, not 0.49. That's across seeds, and it was found after the rule was read, so it's still a miss.
+
+**The long run is trained (05:49 UTC).** Without search, about ±9% luck at 40% and 7% at 60%, one replay seed ([table](results/every-rate/long-checks.csv), [log](results/every-rate/long-log.csv)):
+
+| Updates of the long run | At 40%, Tetrises a life | At 60% |
+|---:|---:|---:|
+| 0, the short run finished | 1.65M | 33,600 |
+| 10,000 | 1.07M | 21,300 |
+| 20,000 | 0.87M | 23,500 |
+| 25,000 | 1.54M | 29,400 |
+| 35,000 | 1.12M | 29,700 |
+| 50,000, the learning rate fallen | **2.14M** | **65,000** |
+| `steady40-61-long` | 3.38M | |
+
+The middle four are at the full learning rate, so they compare with each other and not with the ends. The network is `models/tetris-s24-36-24-96-every-rate-long.bin`.
+
+**Settings for 40%, fixed 06:09 UTC before any life:** 4.53 million Tetrises a life, every board one ahead, two ahead above a log risk of -11.7, whole search above -10, the pruner of the parent's rows, the usual levels and `TIMES=10,20,20,20` as in those rows. It plays at 40.05% over 2M pieces and takes 0.984 of the parent's time a move, five rounds turn about on one idle core ([times](results/every-rate/long-times-40.csv)). Seeds 131 to 140, all ten, on three machines. If its rate over all of them is more than half a point from 40%, its price is put right and they're played again. Pooled by inverse variance in logs, as the parent's were. 60, 64, 20 and 30% get their settings only if this passes.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 

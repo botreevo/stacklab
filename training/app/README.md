@@ -374,6 +374,8 @@ It doubles the work, for a review only. The AI doesn't need it. For untidy playe
 
 ## How true F is
 
+**Which boards an average is over matters.** The endless player's F is 3.57 for an empty board and 4.02 on average over the boards of its own ordinary play, where 4.01 came (27,300 boards, ± 0.02; nine in ten are between 3.15 and 4.67). The table's boards are messier on purpose, so its averages are lower: half are within 12 pieces of random landings.
+
 Forecast against what came, on boards from other games: after up to 16 random pieces, and on the way back to order.
 
 | Stack height | Endless: died in 100 | Forecast | Came | 10,000-piece: died in 100 | Forecast | Came |

@@ -1307,6 +1307,18 @@ By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search]
 
 **Done, read once 25 December, 15:48 UTC: the new best.** +0.039 ± 0.007 points, 5.5 errors, 3.6 ± 0.7% more tens. [Results](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens)
 
+## Does plain longer training keep its gain with search? (fixed 25 December, 18:53 UTC, before any of its games)
+
+By Turbo6, asked by the coordinator. Turbo7's ordinary runs from `d1` make about 15% more tens than `d1` without search halfway through (0.668 against 0.582%). Earlier gains shrank with search: `d1` led `k2` by 4.9% without it and 2.1% with it. An early look, development only.
+
+- **Players:** ordinary 301 and 302 halfway, then the look-ahead pair at the same point. Search as `today` in [`tentime.txt`](tools/tentime.txt), the ending not taught to any of them, `d1` included.
+- **Deals:** Turbo7's 20,000 from 50,000,000, where `d1`'s, `k2`'s and the earlier player's games are stored. Read once a pair, when both seeds are in, by [`tools/tentime.py`](tools/tentime.py): luck out, paired by deal.
+- **A gain:** the mean of the two seeds, taken deal by deal, leads `d1` by over two errors. Both seeds are given, and if only one leads by itself that is said. The error doesn't hold the spread between seeds beyond these two.
+- **How much is kept:** the lead in per cent beside the lead without search, with errors. If the two runs differ by more than two errors, the mean isn't given as what such training brings.
+- **The look-ahead pair against the ordinary pair** is read the same way, mean against mean, two errors.
+- **Expected:** about 40% of the gain kept, as with `d1`: +0.07 points, 6%. The error should be near 0.010.
+- **It decides nothing by itself:** these deals have been read for four networks, and a new best needs the ending taught and fresh deals.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.

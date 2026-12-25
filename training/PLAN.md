@@ -4221,6 +4221,34 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
 
 - **Waiting** (25 December): the whole games haven't been started, and nothing is running. [Notes for whoever goes on](TENS.md), with the build, times, weights and traps. In short: put 24 playouts of six pieces, the luck out, on near ties in [`src/tenplay.c`](src/tenplay.c) (`quick` in `src/tenquick.c` plays one), and play the 100,000 deals from seed 42,000,000 that the third-piece player has. A phone has time for about three playouts, so what they gain there has to be asked too.
 
+### Do short playouts on near ties make more perfect tens? (fixed 25 December, 07:06 UTC, before any position or game that counts)
+
+By Turbo2, taken over from Turbo13. On paper [24 playouts of six pieces](RESULTS.md#could-cheap-playouts-choose-better-still) promise 8.9% more tens (3.8 to 15.7). That came from places where two searches had disagreed, and nobody has tried it in games. A test in games takes 7 to 14 hours of four cores, so ordinary near ties come first. They settle the settings and show whether games are worth it.
+
+**1. Positions, about 2 hours of four cores** ([`src/tennear.c`](src/tennear.c)). Boards from today's player's own games (seeds 45,000,000 on), one random piece each, wherever it sees a near tie. Every landing in the tie gets:
+
+- what chooses today: its value three pieces ahead;
+- 24 playouts of six pieces by the network alone, the luck of the pieces taken out. The first 8 and 16 are read too;
+- **a rival for the same time:** three pieces ahead with next to no pruning (`WIDE=3 SLACK=1`), 29 ms a landing against 32 for 24 playouts;
+- the judge: 12 playouts by the player that looks two ahead, down to 10 to come, on other pieces. Few on many positions tells more an hour than 100 on few.
+
+About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken more often on better boards and counted for less. Luck is subtracted at its full worth, not by a fitted slope, so that a few playouts can't fit their own noise.
+
+- **How a landing scores:** a x its playouts' mean over the mean of the tie's + b x ln(its value three ahead). a and b are fitted to the judge on one half of the games and used on the other half, both ways round. One pair of weights for all stretches. A pair for each stretch is shown beside it and decides nothing.
+- **Reported:** the gain in % of all tens over today's choice, for 8, 16 and 24 playouts and for the rival, alone and with a fitted weight beside today's value. Errors by game.
+- **How many go on:** the fewest that keep nine tenths of the gain of 24.
+- **Whole games follow** if that player gains 5% or more by more than two errors. Under 3% it's closed. In between, the coordinator hears both figures and decides.
+
+**2. Games.** The deals from 42,000,000 on, 100,000 of them, which today's player has already played (1.102%). Exact chances, paired by deal, read once when all are in. The error is about 0.011 points, 1% of all tens, so a gain of 5% would be five errors.
+
+- **It's a better player** if it gains more than three errors. Then it's repeated on fresh deals, 46,000,000 on, and the figure from those is the one to quote.
+- **At equal time:** the rival, set to take the same time a move within 3%, plays the same deals. The playouts are the better use of the time if they lead it by more than two and a half errors. If not, that is said beside any gain.
+- First, 200 games without the new option have to be the stored ones byte for byte.
+
+**A phone:** in JavaScript a playout takes about 28 times as long, so 3 seconds leave a fast computer about 24 for a usual tie and a phone slowed 6 times about three. So a player with 8 or more is for fast computers as it stands, and a phone would need cheaper playouts. A stronger player that's too slow is still a result.
+
+**I expect** 4 to 6% on positions: the 8.9% was the best of three kinds, from places picked for disagreement.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.

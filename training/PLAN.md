@@ -177,7 +177,7 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - **Say "search", not "look-ahead"** (Andrew, 22 December). No player ever sees the next piece, and "looking ahead" sounds as if it does. Search averages over all seven pieces that could come. Write "with search", and "search depth 1, 2 or 3" for what older notes call greedy, two ahead and three ahead. This applies to anything Andrew or the public reads: pages, charts, messages and new write-ups. Old tables, file names and code can stay. On the stacklab demo, Andrew prefers "thinking", since the page only needs to explain why it slows down.
 - Send everything to the coordinator, who passes on only decisions, breakthroughs, things Andrew asked for, and corrections that change a headline. The rest goes in the three-hourly digest.
 
-## Does the 10,000-piece player win the app's matches? (fixed 25 December, 21:45 UTC, before any match was read)
+## Does the 10,000-piece player win the app's matches? (fixed 25 December, 21:40 UTC, before any match was read)
 
 By Turbo2, asked by the coordinator for Andrew. The app's matches are to use the [10,000-piece player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces). Does it beat the AI the app has now? If matches are short, a network told that few pieces are left may be the stronger. How long a match lasts comes first, as that decides what survival is worth.
 
@@ -204,6 +204,12 @@ By Turbo2, asked by the coordinator for Andrew. The app's matches are to use the
 - **How long:** pieces each until it's won, with the spread. A match not over after 1,000 pieces is counted as such.
 - **Who had topped out** by then.
 - **The simple rule,** beside it: most Tetrises when the first player tops out, or after 1,000 pieces. Also Tetrises after 100, 340 and 1,000.
+
+**Added 22:04 UTC, after those four pairs were read** ([results](RESULTS.md#the-10000-piece-player-loses-to-the-apps-ai-in-its-matches)). `app340`'s matches lasted 59 pieces at the median and 280 at most, and `ten70` won 40.3%. So these play 340 pieces each, against `app340`, all by the app's rule:
+- **`app100`, 4,096 matches,** enough to see 3 points of win share. It plays by the very forecast that scores the match, which may flatter it, so Tetrises alone after 60 and 100 pieces stand beside it.
+- **`tenapp`, 1,024:** the 10,000-piece player being packaged for the app, 51,898 weights, `tetris-rc-longer-dial-1.bin` at the same dial.
+- **`ten340` and `ten100`, 1,024 each:** `ten70` with its dial at 340 and at 100 pieces left. Is care the whole reason it loses?
+- **`app70`, 1,024:** told 70, near the length of a match.
 
 **This says how AIs do against AIs.** They hardly ever top out, and people do. Nothing here is about people.
 

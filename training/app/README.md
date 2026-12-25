@@ -15,7 +15,8 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | `endless-value.weights` | [The endless player](#the-endless-player), at a 40% Tetris rate: for judging and playing with no last piece in sight. |
 | `endless-value16.weights` | The same in 16-bit numbers, 104 KB. |
 | `endless-examples.json` | Five boards with its answers, and the landing it picks. |
-| `endless_examples.py` | Made them. |
+| `long-value.weights`, `long-value16.weights`, `long-examples.json` | [The 10,000-piece player](#the-10000-piece-player), at a 66% Tetris rate, in the same form. For matches. |
+| `endless_examples.py` | Made both sets of examples. |
 | `export.py` | Reads the `.weights` files and works out their answers in plain numpy. The reference when something disagrees. |
 
 ## Which network for which job
@@ -295,3 +296,17 @@ How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, a
 **Precision.** 32-bit numbers are enough, and rounding the weights to 16 bits moves V by 1 point (root mean square, 200 of its own boards). exp(r) is steep near the top, so test q and r to six figures and V to about 0.01%.
 
 `endless-examples.json` has five boards: empty, its own, a careless player's, one near the top, and the third turned round. For each it gives q, r, V, the best three landings alone and one piece further, and the one picked.
+
+## The 10,000-piece player
+
+`long-value.weights` is `models/tetris-rc-longer-dial-1.bin` with its dial fixed for good at 772,496 points a life, what our record 10,000-piece player starts a race at. It makes more Tetrises than the endless player and dies far sooner. The dial is folded into the weights, so there is nothing to set and nothing to tell it: **it runs exactly as the endless player does**, with three numbers changed.
+
+| | Endless player | 10,000-piece player |
+|---|---:|---:|
+| Price on dying, in `V = 1000 q - price × exp(r)` | 1,611,401,110.88 | 772,496 |
+| What each later piece counts, and what the average of the replies is multiplied by | 0.99 | 0.997 |
+| A board that has topped out is worth | minus the price | 24,104.81 minus the price |
+
+The last row is because this one was trained to begin again on an empty board after a death, and 24,104.81 is `1000 q` of an empty board. `q` looks about 330 pieces ahead here, not 100, so it's a larger number.
+
+**A network twice its size makes about 2% more Tetrises** at the app's search: 67.7% of lines as Tetrises against 66.4%, 150,000 pieces each on the same deal. That one is our record player's network, `models/tetris-s24-36-24-96-high-dial-3.bin`, 231 KB at 16 bits.

@@ -2,6 +2,7 @@
      pushten S FIRST GAMES LOOK MODEL     x = S x (worth less the seven's average). env: UNDER=.001, no piece counts for less than this share of the best one's chance. EACH, DEALS (push.h). The player's as tenplay.c: TEN_TABLE with 8 layers, KIND doesn't matter, REPLIES, MARGIN, PRUNE, PRUNER_NET
    WORTH=chance: worth is the chance itself, no logarithm and no floor, 0 for a piece that ends the hope. It's in real units, how often a ten comes of it at level 0 with the last three pieces dealt as there: 12.25 times the plain chance, at most 1. A power in ten-luck.js is S with the logarithm.
    WORTH=tilt: worth is ln(1 + S x chance) in those same units and the strength is 1, so the odds go as 1 + S x chance. No floor. RAISE=a: x is a times that, so the odds go as (1 + S x chance) to the power a.
+   WORTH=bend: x = RAISE x q / (q + S), q that same chance, less its average. No floor.
    WORTH=table: the best rule for a push, on paper, from TABLE=file (tools/bestdeal.py). A piece is worth what the table says of its chance and the pieces to come, V, and the xs are those that make most of (sum of odds x V) - price x (mean square of x). S multiplies the xs, to set the push right: 1 as the table has it.
    DUMP=file: for every deal, the third from last too, ten 32-bit values: game, pieces to come before it, the piece dealt (-1 third from last), then the seven chances in those units (1 or 0 third from last)
    LEFT=file: by pieces to come before the deal (4 to 100): deals counted, sum of the mean square of x, of the mean square of worth less its average, of the average worth. Then the lines "step", for deals with one Tetris to make and 4 to 8 to come after them: pieces to come, pieces that keep a chance by either, the sum of the best landing's chance by the network, the same exactly, and of the difference squared
@@ -24,7 +25,7 @@ static void byTable(const double*q,int h,double*w){double v[7],x[2][7],j[2];int 
  for(int s=0;s<2;s++){for(int i=0;i<7;i++)x[s][i]=s*2.5*((i==top)-1/7.);j[s]=climb(v,x[s]);}memcpy(w,x[j[1]>j[0]],7*sizeof*w);}
 int main(int argc,char**argv){
  assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);setup(3,argv+3);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001,slip=getenv("SLIP")?atof(getenv("SLIP")):0;
- int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),byChance=worth&&!tilt&&!table,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
+ int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),bend=worth&&!strcmp(worth,"bend"),byChance=worth&&!tilt&&!table&&!bend,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
  if(table){FILE*f=fopen(getenv("TABLE"),"r");assert(f&&fscanf(f,"%lf%lf%lf%lf",&priced,lastY+1,lastY+2,lastY+3)==4);for(int h=4;h<=100;h++)for(int k=0;k<=240;k++)assert(fscanf(f,"%lf",leaves[h]+k)==1);fclose(f);}
  for(int g=first;g<first+games;g++){
   Pieces r={mix64(g+0x9c57ull)},blunder={mix64(g+0x51199ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0,there=0;double ms3=0,ten3=0,due3=0;
@@ -37,13 +38,13 @@ int main(int argc,char**argv){
    tenDepth=solved;if(!(top>0))break;
    if(h==3){for(int q=0;q<7;q++)works+=best[q]>0;assert(works<=4);
     if(third){assert(!pushEach);for(int q=0;q<7;q++)assert(!(best[q]>0)||fabs(best[q]-top)<1e-6*top); // whichever works, the ten is then sure, so all that work are worth the same
-     double y=table?s*lastY[works&3]:tilt?raise*log1p(s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
+     double y=table?s*lastY[works&3]:tilt?raise*log1p(s):bend?raise/(1+s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
      if(dump){int head[3]={g,3,-1};float f[7];for(int q=0;q<7;q++)f[q]=best[q]>0;fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
      there=1;ms3=(works*in*in+(4-works)*out*out)/4;ten3=a/(a+z);due3=(works?ten3*log(4*ten3/works):0)+(works<4&&z>0?(1-ten3)*log(4*(1-ten3)/(4-works)):0);left[3][0]++;left[3][1]+=ms3;}
     break;}
-   int any=0;for(int q=0;q<7;q++){low[q]=best[q]<=top*under;any|=low[q];w[q]=tilt?log1p(s*fmin(1,12.25*best[q])):byChance?fmin(1,12.25*best[q]):log(low[q]?top*under:best[q]);}floored+=any;
+   int any=0;for(int q=0;q<7;q++){low[q]=best[q]<=top*under;any|=low[q];w[q]=tilt?log1p(s*fmin(1,12.25*best[q])):bend?1/(1+s/fmin(1,fmax(1e-300,12.25*best[q]))):byChance?fmin(1,12.25*best[q]):log(low[q]?top*under:best[q]);}floored+=any;
    if(table){double c[7];for(int q=0;q<7;q++)c[q]=fmin(1,12.25*best[q]);byTable(c,h,w);}
-   double var=pushOdds(w,tilt?raise:s,x,p),c=uniform(&r);int k=0;for(;k<6&&(c-=p[k])>=0;k++);
+   double var=pushOdds(w,tilt||bend?raise:s,x,p),c=uniform(&r);int k=0;for(;k<6&&(c-=p[k])>=0;k++);
    if(dump){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=fmin(1,12.25*best[q]);fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
    pushCount(&t,x,p,var,k,low);left[h][0]++;left[h][2]+=var;for(int q=0;q<7;q++)left[h][1]+=x[q]*x[q]/7,left[h][3]+=w[q]/7;dealt++;if(!m[k])break;
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);

@@ -4564,10 +4564,19 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - For each of the three times, the setting with the most gain among those adding at most 2, 9 and 19 ms a move on a quiet core. A landing the judge never saw, over 35 behind three ahead, counts as its three-ahead gap.
 - A time where the best is under +0.08 is dropped.
 
+- **Added 00:27 UTC, after reading those 48 on the stored calls and before any fresh race:** rivals 60 to 120 behind by the player's own search turn out to hold a third of the gain, and asking about them is most of the time. So a second list: a cheap look three ahead first (`t12` or `t1`), dropping rivals over 10, 20 or 35 points behind by it, then the look at what's left, its line taking both gaps. 10 shapes, within 60 or 120: 120 settings more. The rules above pick from both lists. More settings flatter the pick more, which part B's fresh races don't care about.
+
 **Part B, judging, on fresh races of the record player** in place of half the files, so all the stored calls can pick and the error is smaller:
 
 - 512 new races, seeds 41 to 44. At every move the record player, each picked look, and **ordinary search at the same time** (kept .95, the price set by time as [on the curve](RESULTS.md#one-curve-of-tetrises-against-time-at-340-pieces-past-1-ms-more-time-buys-little)) choose. Every landing any of them picks in place of the record's is played on beside it, 32 times on the same pieces, by the same judge as before, luck out. The value is the mean of those after 10 and after 30 pieces. So every changed choice is judged, for both kinds of player.
 - **Passes, at a time, if** the look is ahead of ordinary search by 0.08 Tetrises or more and over 2.5 errors, paired by race. **Also** it must be 0.08 ahead of what ordinary search has made in races at such times: about +0.05 at 3 ms, +0.07 at 10 and +0.09 at 20, pooled by eye from the two curves. The ten largest moves' share of the variance is given.
 - **If none passes, it stops there** and I say so. If one does, the cheapest that passes races on 896–899 under its own rule, fixed first.
+
+**Picked, 25 December, 00:32 UTC** ([one look](results/cheap-look/pick-one-look.txt), [two](results/cheap-look/pick-two-looks.txt)): at 3 ms the best makes +0.075 ± 0.015, under 0.08, so **3 ms is dropped**. At 10 and at 20 ms it's the same one: `a113`, within 120, after `t12` within 35, **+0.161 ± 0.019** for 7.5 ms added, 8.35 in all as a player. So 20 ms is dropped too, and it's judged at its own time.
+
+- **One more is judged, chosen by hand for the room between:** `d112`, within 120, after `t12` within 20, +0.131 ± 0.017 at 5.6 ms in all. Same rule, with +0.06 for what ordinary search makes in races there.
+- **Ordinary search** at .95 kept: .00002 (.0000132 with holes) for 8.35 ms, .00005 (.000033) for 5.6, set by time.
+- **The lines** are fitted again on all the stored calls ([lines](results/cheap-look/lines.txt)). As players the looks choose what the stored values say on 190 of 193 calls; the other three are landings the stored calls had left out.
+- **Seeds** are 4,100 to 4,131, 16 races each, in place of 41 to 44, so it can stop and go on. [`tools/cheaplook.sh`](tools/cheaplook.sh), read once by [`tools/cheapjudge.py`](tools/cheapjudge.py) when all is in.
 
 **Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).

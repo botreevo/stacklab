@@ -4546,3 +4546,29 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - **Beside it:** each dial against its own faulty races, topping out, and dying with over 340 pieces left. Read once.
 - **Expected:** little change. The first six races come out the same but for one that ends on its last piece.
 - **Not affected:** adaptive search costing the first dial 35.1 ± 2.5 at 10,000 pieces, and the tables for it with its own pruner. Those builds had no `MEMO`.
+
+## Strengths for every luck level, and perfect tens under the approved design (fixed 25 December, 00:20 UTC, before any game at these settings but a test of the program on 40)
+
+Andrew has approved a design for luck. This measures two things it needs. Nothing is built from here, and how best to spend push isn't looked at.
+
+**The design.** The odds are softmax(x), x = strength x (worth less the average worth of the pieces that can be dealt). *Push* is the root mean square of x over all outcomes and all choices. Level L has a push of 0.0425 x |L| in every mode, negative levels using it to hurt. It's never set by a score or a rate of tens.
+
+- **Points:** worth as in [TurboStack](app-luck/luck.js), in units of 3,700 points.
+- **Hunts:** worth = ln(chance of a ten), none less than a thousandth of the best piece's. The game without luck comes first, then whatever choice is left is pushed. The last piece is the I. The second from last always keeps the ten possible. Third from last, three types that can't lead to a ten are taken out at every level, and the other four are pushed like any deal, as one choice with four outcomes. The last two pieces aren't choices.
+
+**Counting rules**
+
+- **A choice's mean square is over its own outcomes, and push is over choices.** So the third from last weighs as much as any other. Pooling all outcomes instead would give it 4/7 of that. The sums are kept apart, and both strengths are given.
+- **In a hunt a deal is a choice while some piece keeps ten possible.** The hunt ends once none does.
+- Third from last, all types that work are worth the same, since the ten is then sure. It's checked in every game, as is that there are never more than four. How often none works, or more than three don't, is counted.
+
+**1. Strengths, levels -20 to +20**
+
+- **Hunts:** `ten-ending-2.bin` with 1.5 ms of search, never told the level. **Points:** `nes-value`, greedy, the 130-line game, as when P5 was measured.
+- About 14 strengths a side, games 600,000 on, the same draws at each. ln(strength) is fitted as a smooth curve of ln(push), and each level is read from it. The error is from drawing the games again, all strengths together. The table must rise steadily with level.
+- **How well a level is pinned down:** the range of strengths whose push is within 3% of what's wanted.
+- **Check:** fresh games, 700,000 on, at the table's strengths. Each must be within 3% of its push or two errors, whichever is more.
+
+**2. Perfect tens** at -10, -5, 0, +1, +2, +5, +10 and +20, 10,000 games a cell from 700,000 on, the same draws, player and solver throughout. Beside it today's app rule, its own odds and its own ending. That rule has no levels below 0, so those two cells stay empty. Nothing is filled in from earlier runs. Level 0 is the same game under both, and is played once.
+
+A game that gets to the third from last counts with its exact chance, not as 0 or 1. One command, run again to go on: [`tools/pushluck.sh`](tools/pushluck.sh), with `ten3`.

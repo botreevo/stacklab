@@ -4246,6 +4246,27 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
   - What the playouts add, as a spread of a landing's value, is put through the paper estimate. **Closed** if no kind reaches 5% more tens there. If one does, whole games are the next test, some hours, and I'd ask first.
 - **One does** (25 December, 04:58 UTC): six pieces, 24 playouts, 8.9% on paper (3.8 to 15.7). Twelve pieces give 2.8% and full playouts nothing. So whole games are to be proposed. [Results](RESULTS.md#could-cheap-playouts-choose-better-still).
 
+## Perfect tens against time a move (fixed 25 December, 07:14 UTC, before any setting but the two known ones was played)
+
+What does more time buy the perfect-ten player at level 0, and which kind of search uses it best? Asked by the coordinator, for Andrew's first new target (point 18, A). Today's best takes 2.3 ms for a typical move and 5.7 on average, and [nobody has measured](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) what ordinary search makes of the same 5.7.
+
+- **The player:** `ten-ending-2.bin`, the end counted out as now. Only the search with 11 pieces or more left changes. [`src/tentime.c`](src/tentime.c) plays today's best move for move (40 games), 21% faster, by remembering boards it has valued.
+- **Four kinds, at equal average time a move:**
+  - **Wide:** two pieces ahead as the counting player, with more landings, more replies and less pruning.
+  - **Near ties:** then a third piece ahead on landings within some percent of the best, today's best being 3%.
+  - **Full third:** a third piece ahead on all the landings searched.
+  - **A fourth piece on the nearest ties,** added by me: at 340 pieces [that's what paid](RESULTS.md#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced), with replies narrowed at the last pieces.
+- **Times:** no search, then about 0.5, 1, 1.8 (the counting player), 3, 5.7, 12 and 40 ms.
+- **Settings are picked without games.** On about 1,000 positions, taken in proportion to their chance, each setting's choice is scored by a much bigger search, four pieces ahead. For each kind and time, the one that loses least plays the games. That judge leans to the deeper kinds, so it only picks within a kind, and games decide between them.
+- **Deals:** seeds 120,000,000 on, the same for all. 20,000 games a setting up to 6 ms, 10,000 at 12. At 40 ms only the kind that leads at 12 plays, 10,000 games. Positions come from 125,000,000 on.
+- **The luck of the pieces is taken out** of each game: what each piece dealt was worth over the average of the seven, by the network, is summed, and the chance less its slope on that is counted, the slope from the other half of the games. On 3,839 games it cuts the variance 4.3 times for the counting player, so 20,000 games are worth some 86,000, with an error near 0.010 points on 1.1%, and 0.012 for the difference of two. The plain figures stand beside it.
+- **Reported:** the chance a game with the game's own ending, and pieces for each perfect ten: every game played to 100, a new game once ten is impossible, and [the restart rule already found](RESULTS.md#pieces-for-a-perfect-ten-with-restarts) (go on while the chance is over a half of the first piece's with 90 to come, a quarter with 80, an eighth with 70, a twentieth with 30, straight lines in the log between, by the network's own chance), the same for all. Time a move, average and median, one job at a time on the same 200 games.
+- **At equal time** two kinds differ if it's over three errors; two to three is probably. Times are to be within 5% of each other.
+- **A stronger player:** a setting that leads today's best by over three errors, in no more than 1.05 times its time on average, plays it once more on 40,000 unused deals, 130,000,000 on, and is the new best if it leads there by over three. One that needs more time is confirmed the same way, and named with its time.
+- **Read** each setting once, when its games are all in.
+
+**Expected:** 5 to 10% more tens from 40 ms, most of it from the deeper kinds, and today's 5.7 ms beating wide search by 2 or 3%, too little to settle. **Cost:** about 32 core-hours, eight hours here, and three more to confirm.
+
 - **Waiting** (25 December): the whole games haven't been started, and nothing is running. [Notes for whoever goes on](TENS.md), with the build, times, weights and traps. In short: put 24 playouts of six pieces, the luck out, on near ties in [`src/tenplay.c`](src/tenplay.c) (`quick` in `src/tenquick.c` plays one), and play the 100,000 deals from seed 42,000,000 that the third-piece player has. A phone has time for about three playouts, so what they gain there has to be asked too.
 
 ### Do short playouts on near ties make more perfect tens? (fixed 25 December, 07:03 UTC, before any position or game that counts)

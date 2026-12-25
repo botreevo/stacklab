@@ -1,6 +1,6 @@
 #!/bin/bash
 # The 10,000-piece arms of PLAN.md, "The simplest from-scratch recipe for 10,000 pieces". ROOT is any directory outside git; every line resumes.
-#   arms.sh build ROOT                       A plan 340, B plan 500, C 340 and a price of 120 Tetrises on dying, D 500 and the price, E D with columns
+#   arms.sh build ROOT                       A plan 340, B plan 500, C 340 and a price of 120 Tetrises on dying, D 500 and the price, E D with columns, F and G 500 and a price of 30 and 60, H 1,000
 #   arms.sh train ROOT WORKERS               the lines of ROOT/jobs.txt, one core each: ARM SEED UPDATES, as in "B 2469936583 52800". The network is ROOT/runs/ARM/SEED/at-UPDATES/decayed.bin
 #   arms.sh time ROOT NAME ARM NETWORK PRICE...   time a move against the record player, nothing else running, 96 races of block 60. Aim within 0.05
 #   arms.sh race ROOT NAME ARM NETWORK PRICE [CORES]   blocks 24-25, 512 races, with luck, into ROOT/races/NAME-*
@@ -13,6 +13,8 @@ build(){
   $c -DRACE_H=340 -DPLAY_H=340 src/race.c -o $L/bin/$n/race -lm; $c -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DMEMO=18 -DWAYS=1024 -DRACE_H=10000 src/race.c -o $L/bin/$n/long -lm; echo "$5" > $L/bin/$n/shape; }
  mk A 16 340 "-DCOLF=0" "16 24 0 64"; mk B 16 500 "-DCOLF=0" "16 24 0 64"; mk C 16 340 "-DCOLF=0 $P" "16 24 0 64"; mk D 16 500 "-DCOLF=0 $P" "16 24 0 64"
  mk E 14 500 "-DROWF=22 -DCOLF=16 -DHID=48 $P" "14 22 16 48"
+ mk H 16 1000 "-DCOLF=0" "16 24 0 64"
+ for p in F:36000 G:72000; do mk ${p%:*} 16 500 "-DCOLF=0 -DLIFE=${p#*:} -DLIFEFROM=2400" "16 24 0 64"; done
  sed "s#^set -e; to=.*#to=$L/bin; cd $PWD#" tools/tenthousand/build.sh | bash; }
 one(){ o=$L/races/$1-$5-$6; [ -s $o.luck ] && return; export TIMES=$o.moves RACES=$6-$(($6+7)) PRICE=$4 PRUNE=99,.8 PRUNER_NET=$M/pruner/simple-20261224-medium.net ADAPT=$M/adaptive/simple-20261224-three-ahead.txt
  $L/bin/$2/long $5 $5 $3 > $o.tmp 2> $o.err && mv $o.tmp $o.csv && $L/bin/dialluck $o.moves $M/tetris-rc-high-dial-1.bin $D/dial/rate-table-high-1.csv > $o.ltmp 2>> $o.err && [ $(wc -l < $o.ltmp) = 9 ] && mv $o.ltmp $o.luck && rm $o.moves; }; export -f one

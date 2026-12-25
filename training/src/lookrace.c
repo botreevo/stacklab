@@ -5,10 +5,14 @@
 // FIRST=points (needs TOP and LOOK=0,1,0,0): landings more than this behind the best by the network alone aren't searched, and a landing with no rival left is played at once.
 // Not where the best stands to lose SAFE (.8) Tetrises or more, its forecast risk of death times those still to come: there all TOP are searched.
 // The best is played. With c 0 nothing is looked at four ahead. Without LOOK it's the record player. Prints race.c's lines, then close calls, moves changed, landings looked at four ahead, and seconds. TIMES and RACES as race.c.
+// Built with ROOTED=1, CHEAP, FIRST and SECOND make it the cheap look's player instead (src/farlook.h).
 // CHECK=seed,races plays src/thinkbank.c's races instead, by the record player's own choices, and prints race, pieces left and what would be picked (0: its choice).
 #define main race_main
 #include "race.c"
 #undef main
+#if ROOTED
+#include "farlook.h"
+#endif
 #if ADAPTIVE
 #define SETUP adaptiveSetup();
 #else
@@ -63,7 +67,12 @@ static Board closeOnly(Board b,int piece,int h){
  changed+=far!=best;forgetIf(MORE_ON_HOLES||deep!=usual);massReplies=usual;return c[far];
 }
 int main(int argc,char **argv){
- assert(argc==4);loadNetwork(argv[3]);pruneSetup();SETUP usual=massReplies;margin=env("MARGIN",margin);within=env("WITHIN",within);deep=env("DEEP",deep);farther=env("FARTHER",farther);top=env("TOP",0);first=env("FIRST",0);safe=env("SAFE",safe);assert(!first||(top&&top<Most));int pick;
+ assert(argc==4);loadNetwork(argv[3]);pruneSetup();SETUP usual=massReplies;margin=env("MARGIN",margin);within=env("WITHIN",within);deep=env("DEEP",deep);farther=env("FARTHER",farther);top=env("TOP",0);first=getenv("CHEAP")?0:env("FIRST",0);safe=env("SAFE",safe);assert(!first||(top&&top<Most));int pick;
+#if ROOTED
+ cheapSetup();assert(!cheap.on||!getenv("LOOK"));
+#else
+ assert(!getenv("CHEAP"));
+#endif
  if(getenv("LOOK")){assert(sscanf(getenv("LOOK"),"%f,%f,%f,%f",line,line+1,line+2,line+3)==4);looking=1;}
  if(getenv("CHECK")){
   int seed,races;assert(looking&&sscanf(getenv("CHECK"),"%d,%d",&seed,&races)==2);
@@ -76,8 +85,16 @@ int main(int argc,char **argv){
  printf("block,race,points,topped,tetrises,lines,pieces,nes,close,changed,looked,seconds\n");
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;static const int rule[5]={0,40,100,300,1200};clock_t start=clock();close_=changed=looked=0;
+#if ROOTED
+  long was[3]={farCalls,farChanged,farLooked[1]};
+#endif
   for(;h>0&&!b.finished;h--){
-   int piece=nextPiece(&r);Board before=b,chosen=looking&&first&&h>1?closeOnly(b,piece,h):decide(b,piece,h);
+   int piece=nextPiece(&r);Board before=b,chosen=looking&&first&&h>1?closeOnly(b,piece,h):
+#if ROOTED
+   decideCheap(b,piece,h);
+#else
+   decide(b,piece,h);
+#endif
    if(looking&&!first&&h>1&&!chosen.finished)chosen=lookFurther(b,piece,h,chosen,&pick);
    b=chosen;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){
@@ -86,6 +103,9 @@ int main(int argc,char **argv){
     fputc('\n',times);
    }
   }
+#if ROOTED
+  if(cheap.on){close_=farCalls-was[0];changed=farChanged-was[1];looked=farLooked[1]-was[2];}
+#endif
   printf("%d,%d,%d,%d,%d,%d,%d,%d,%ld,%ld,%ld,%.2f\n",j,i,b.score,b.finished,b.tetrises,b.linesCleared,RACE_H-h,nes,close_,changed,looked,(double)(clock()-start)/CLOCKS_PER_SEC);fflush(stdout);
  }
 }

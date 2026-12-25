@@ -311,6 +311,9 @@ static void learnModifier(void){
 #if THREADS>1 && (BUDGETS||CLOCKED||NES==1)
 #error "THREADS in both.c is without BUDGETS, CLOCKED and NES. Build it with EXPECT=1, which zen.c asks for"
 #endif
+// PLAYED_AT=p in the environment (selfprice.c, points a life): training games are played at that price on dying, while the
+// values learned are still those of the player at `price`. It parts what a player learns from the boards it meets.
+static double playedAt;
 static void collectBoth(void){
  refresh();
  for(int i=0;i<N;i++){
@@ -368,6 +371,7 @@ static void collectBoth(void){
   {int k=!b.budget?0:budgetOf[b.budget]>0?1:2;dealtTo[k]++;for(int p=0;p<7;p++)earned[k]+=odds[p]*(next[p].score-b.score)/7.;}
   if(modLearns){lesson[i].skip=0;teach(i,&b,next);}
 #endif
+  if(playedAt>0){double was=price;Base from;Cache again;price=playedAt;ready(&b,&s.target,&slow,&from,&again);seek(&b,piece,&from,next+piece);price=was;}
   live[j]=follow(b,next[piece],piece,j,buf[i].alive);
  }
 }

@@ -4041,6 +4041,21 @@ The middle four are at the full learning rate, so they compare with each other a
 
 **Settings for 40%, fixed 06:09 UTC before any life:** 4.53 million Tetrises a life, every board one ahead, two ahead above a log risk of -11.7, whole search above -10, the pruner of the parent's rows, the usual levels and `TIMES=10,20,20,20` as in those rows. It plays at 40.05% over 2M pieces and takes 0.984 of the parent's time a move, five rounds turn about on one idle core ([times](results/every-rate/long-times-40.csv)). Seeds 131 to 140, all ten, on three machines. If its rate over all of them is more than half a point from 40%, its price is put right and they're played again. Pooled by inverse variance in logs, as the parent's were. 60, 64, 20 and 30% get their settings only if this passes.
 
+**If 40% misses: which of two causes? (marks fixed 06:20 UTC, before the 40% result and before any of these runs; approved by the coordinator 06:13)** Either too few of the training games are at low rates, where deaths are rare, or the two ends compete for room in one network. Three runs from the finished network, 5,000 updates each, the rate falling over the last 1,250, `RAMP=200`, seed 3. They differ only in the games they train on (`NEAR`, new in `selfprice.c`):
+
+| Run | Prices drawn |
+|---|---|
+| now | as now: 10 of the 64 settings, or 16% of draws, are worth 1 to 10 million Tetrises, about 47 to 33% without search |
+| half | half the draws from those 10, half as now |
+| only | all from those 10 |
+
+- **Measured without search** at 40 and 60%, replay seeds 175 to 178 for all, with the start and the parent beside them. The ratio of two runs should have about 7% error from the replays.
+- **A run beats `now`** if its life at 40% is at least 1.25 times as long and the 95% range is above 1. The mark is well above the replays' error because training itself makes lives jump: in the long run, checks 5,000 updates apart differed by 1.8 times at the full learning rate.
+- **`half` beats it:** the mix of games is a cause. It's a fix only if it keeps at least 0.9 of `now`'s life at 60%. `only` is expected to lose 60%, and what it loses is reported.
+- **Only `only` beats it:** the two ends compete inside the network, which points to its size.
+- **Neither does:** it's something else, and a bigger network might not help.
+- One training seed each, so a gain between 1.1 and 1.25 is unsettled. About 2.5 core-hours to train and 2 to measure.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

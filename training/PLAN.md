@@ -5084,3 +5084,17 @@ tools/gap340.sh OUT races    # needs all three OUT/*.price; 32 blocks for each o
 **Expected:** the lesson +0.02 to +0.05 on top of the playouts, so probably closed. The holes +0.02.
 
 **Limits:** one seed for the first and two for the second. All of these networks have played blocks 0–31 before, but nothing here is chosen on them.
+
+## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
+
+Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?
+
+**The rule tried.** With a price c on push, a piece is worth V: the tens to expect after it, less c x (the push still to be spent less what the level allows for the deals still to come). At each deal the xs are those that make most of (sum of odds x V) - c x (mean square of x). V counts later luck, and one price holds for the whole hunt. It's worked out backwards from the last piece by [`tools/bestdeal.py`](tools/bestdeal.py), from hunts in which every deal's seven chances were kept, and played from a table by chance and pieces to come. A board counts only as its chance and the pieces to come, so it's the best rule of that kind, not the best there could be.
+
+- **Seen beforehand, on paper:** 5.7, 13.3 and 54% at +1, +2 and +5, where today's makes 2.34, 4.76 and 24.45% in play. The paper gets today's rule right within about 5% of its rate. **In 500 games each,** on deals 600,000 on: 5.3 ± 0.9, 14.3 ± 1.5 and 51.6 ± 2.1%, at pushes of 0.042, 0.087 and 0.206.
+- **Tables:** made once more after 2,000 hunts a level dealt by the first ones, on deals 610,000 on, so that they've seen the boards they lead to. Then the xs are scaled by one number a level, so that the push measured on deals 620,000 on, 2,000 hunts, is right.
+- **The test:** 10,000 hunts a level at +1, +2, +5 and +10 on deals 700,000 on, those of today's table, same player and solver, never told of any luck. Read once. The push must be within 3% of the level's; if it isn't, the scale is set again and both are reported.
+- **Beside it:** luck dealt, where in the hunt the push falls, how large single deals get, and the same with a weaker player, the network's best landing at once, 4,000 hunts a level, against today's rule with that player too.
+- **The best rule with the same push at every deal,** worked out in the same way, is played too, 4,000 hunts a level on the same deals. On paper it makes fewer tens than today's: 1.7, 3.2 and 12.9% at +1, +2 and +5.
+- **For a phone:** the table can be small, and the rule needs only the seven chances the app works out already. How small is looked at after the test.
+- **Limits:** hunts only, above 0 only. Points games and levels below 0 come later, by Turbo6.

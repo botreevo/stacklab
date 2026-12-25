@@ -12,6 +12,10 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | `examples.json` | 100 boards with `nes-value`'s answers, to test the network code against. |
 | `pruner.weights` | Optional. The pruner that goes with `nes-value`, for judging in an eighth of the work. |
 | `forecast-examples.json` | 21 boards for the race score's forecast, seven of them near death. |
+| `endless-value.weights` | [The endless player](#the-endless-player), at a 40% Tetris rate: for judging and playing with no last piece in sight. |
+| `endless-value16.weights` | The same in 16-bit numbers, 104 KB. |
+| `endless-examples.json` | Five boards with its answers, and the landing it picks. |
+| `endless_examples.py` | Made them. |
 | `export.py` | Reads the `.weights` files and works out their answers in plain numpy. The reference when something disagrees. |
 
 ## Which network for which job
@@ -270,3 +274,24 @@ The empty board at the start should give 28,371 before correction. **If yours is
 How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, and the plan and results are in [PLAN](../PLAN.md) and [RESULTS](../RESULTS.md#networks-for-the-turbostack-app). `nes-value` is `models/taught/five-pair-1-24000-avg3000.bin`, and `pruner` is `models/pruner/five-642556484-8200-medium.net`. `record-value` is `models/playouts/tetris-only-1-leaffit-then-playouts-1.bin`, `record-pruner` is `models/pruner/tetris-only-1-24000-avg3000-medium.net`, and [`src/recordgame.c`](../src/recordgame.c) plays the app's games with the real player's search.
 
 [^cut]: For the older filter, which goes by points short of the best, `tools/reachfit.wac`'s method gives 2181, 1468, 1201, 1015, 858, 711, 558, 379 and 113 for 10% to 90%.
+
+## The endless player
+
+`endless-value.weights` is `models/tetris-s16-24-16-64-steady40-61-short.bin`, first committed in b5485bbd. It plays for as long a game as it can while making 40% of its lines as Tetrises. It has `nes-value`'s shape, sizes, leak (0.05) and names, with two differences:
+
+- **Nothing to tell it about pieces left.** The 15 extra inputs are still in the file, so the shape is the same, but their weights are zero. Feed them anything.
+- **Two outputs.** `out/kernel` is 64 × 2.
+  - Output 0, `q`: points still to come from Tetrises alone, in thousands, 1,200 each. Each later piece counts 1% less than the one before, so it's roughly the next 100 pieces.
+  - Output 1, `r`: the log of the risk. Dying in n pieces counts as 0.99ⁿ, so a board about to die has r = 0, and an ordinary one about -14. Use 0 where it comes out above 0.
+
+**A board's value, in points:** `V = 1000 q - 1,611,401,110.88 × exp(r)`. The price is what a death costs: 1.34 million Tetrises. A board that has topped out is worth minus the price: in this game that's any stack higher than 15 rows once its lines have cleared.
+
+**A landing's value** is 1,200 if it made a Tetris, and nothing for other clears, plus V of the board after it, lines cleared.
+
+**One piece further:** 1,200 if this landing made a Tetris + **0.99** × the average, over all seven next pieces, of the best reply's value. If a piece has no landing, use minus the price. The 0.99 matters: leave it out and landings can't be compared fairly with ones judged alone. Compare landings judged one piece further only with each other.
+
+**The price goes with the search.** With the app's (best 3, one piece further) this one gives a 40% rate. A lower price makes more Tetrises and dies sooner.
+
+**Precision.** 32-bit numbers are enough, and rounding the weights to 16 bits moves V by 1 point (root mean square, 200 of its own boards). exp(r) is steep near the top, so test q and r to six figures and V to about 0.01%.
+
+`endless-examples.json` has five boards: empty, its own, a careless player's, one near the top, and the third turned round. For each it gives q, r, V, the best three landings alone and one piece further, and the one picked.

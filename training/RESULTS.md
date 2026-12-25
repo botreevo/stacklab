@@ -3882,9 +3882,28 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 
 [Every race](results/playouts/races-playrace.csv.gz) · played by [`playrace.sh`](tools/playrace.sh), read by [`playrace.py`](tools/playrace.py)
 
+### Looking three ahead at close calls beats the 10,000-piece record player, at nearly twice its time
+
+**+3.7 ± 0.8 Tetrises a race over the record player, luck out,** in 1,024 races of 10,000 pieces each on the same pieces. It passes its rule, +2 and more than 2.5 errors. [Four times the time spread over every move](PLAN.md#does-the-10000-piece-record-still-gain-from-more-time-fixed-24-december-1251-utc-before-any-of-its-races) had given 1.4 ± 1.2. It isn't a record yet: these blocks have been used before, and it takes 1.9 times as long. A version at the record's own time is being raced on fresh ones.
+
+| | Record player | With the deeper look |
+|---|---:|---:|
+| Tetrises, luck out | 690.8 | **694.5** |
+| Tetrises as played | 690.5 | 693.7 (+3.2 ± 3.0) |
+| NES score | 884,000 | 886,700 (+2,700 ± 3,800) |
+| Races ended early | 76 | 73 |
+| Time a move, quiet core | 0.90 ms | 1.70 ms |
+
+- **What it does:** the same network and search, two pieces ahead. When another landing is within 40 points, on 25% of moves, the close ones are looked at three ahead. That changes 2.5% of moves. The 40 was chosen after seeing [the table of gains on positions](#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions), before any race.
+- **Positions had said +4.6 ± 0.4** for it, so most of that carried over.
+- **It isn't from dying less:** in the 884 races that both finished, it leads by 3.8 ± 0.6.
+- **This is the second run.** The first was of a broken player, whose search counted a death as nothing, and it lost by 11.2 ± 2.3. [What happened](PLAN.md#the-race-of-the-deeper-look-fixed-24-december-2038-utc-before-any-race-with-it-but-a-few-to-try-the-program). The settings, races and rule stayed as they were.
+
+[Races](results/grown-dial/deeper-40.csv), against `grown97` in [new-pruner-97.csv](results/grown-dial/new-pruner-97.csv), [the reading](results/grown-dial/deeper-40-read.txt), [the broken run](results/grown-dial/deeper-40-broken.csv), [`tools/deeprace.sh`](tools/deeprace.sh). Half of the races are Turbo1's.
+
 ### A deeper look at close calls, at 10,000 pieces: 5 Tetrises a race on positions
 
-**Looking three pieces ahead in place of two at the record player's own three landings would make 5.2 ± 0.5 more Tetrises over 10,000 pieces, against 691 now. Asking only when a rival is within 40 points, 25% of moves, keeps about 4.6 of it.** These are estimates from positions, not races. [Four times the time spread over every move](PLAN.md#does-the-10000-piece-record-still-gain-from-more-time-fixed-24-december-1251-utc-before-any-of-its-races) had given 1.4 ± 1.2 in races.
+**Looking three pieces ahead in place of two at the record player's own three landings would make 5.2 ± 0.5 more Tetrises over 10,000 pieces, against 691 now. Asking only when a rival is within 40 points, 25% of moves, keeps about 4.6 of it.** These are estimates from positions; [races](#looking-three-ahead-at-close-calls-beats-the-10000-piece-record-player-at-nearly-twice-its-time) gave 3.7 ± 0.8. [Four times the time spread over every move](PLAN.md#does-the-10000-piece-record-still-gain-from-more-time-fixed-24-december-1251-utc-before-any-of-its-races) had given 1.4 ± 1.2 in races.
 
 400,000 positions of the record player's ordinary play, at a 10,000-piece race's prices. The deeper look changes 2.6% of choices. Each changed one was played on from both landings by the record player: 24 times, 30 pieces, the same pieces for both, luck out, the last board worth what the dial says.
 
@@ -3917,7 +3936,7 @@ The two leads aren't settled at this size (ten positions hold 63% and 55% of the
 - A landing more than 250 points behind by the network alone isn't searched, except on the 2% of boards that stand to lose 0.8 of a Tetris or more. Without that exception, skipping is costly by forecast.
 - Three ahead is asked only when a rival is within 13 points.
 
-[The setting was picked](PLAN.md#the-deeper-look-at-the-records-own-time-fixed-24-december-2058-utc-before-any-forecast-or-playout-for-it) from eight on the other 200,000 positions, where they gave +2.5 to +3.6. Its time on a quiet core is still to be measured, and nothing here has been raced. [Files](results/deeper-look-own-time).
+[The setting was picked](PLAN.md#the-deeper-look-at-the-records-own-time-fixed-24-december-2058-utc-before-any-forecast-or-playout-for-it) from eight on the other 200,000 positions, where they gave +2.5 to +3.6. On a quiet core it takes 0.97 times the record player's time. [Its races](PLAN.md#confirming-the-deeper-look-on-fresh-blocks-fixed-24-december-2300-utc-before-the-repaired-race-above-is-read-and-before-any-race-of-this-version) are on fresh blocks. [Files](results/deeper-look-own-time).
 
 [As printed](results/deeper-look-10000.txt), [every changed choice](results/deeper-look-10000.csv.gz), [`tools/deeperlook.sh`](tools/deeperlook.sh), [`tools/deeperlook.py`](tools/deeperlook.py).
 

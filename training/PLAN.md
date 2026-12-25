@@ -4719,7 +4719,19 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 
 **Done, positions read once 25 December, 10:35 UTC: closed.** 24 playouts gain 2.3 ± 2.7%, under the 3% set above. 8 and 16 gain 0.7 ± 1.9 and 1.8 ± 2.5. No whole game was played, so deals 57,000,000 to 57,039,999 are still fresh. [Results](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games)
 
-### Can averages of short playouts teach the perfect-ten network? (draft, 25 December; nothing is fixed, made or trained)
+### Can averages of short playouts teach the perfect-ten network? (draft by Turbo2, 25 December; the check just below is Turbo5's, fixed 16:15 UTC before any error was worked out)
+
+**First, a cheap check (Turbo5, asked by the coordinator).** Turbo7's `d1` learned from its own values one piece further on, so it keeps some of its own errors. Are averages of short playouts nearer the truth among good landings of the same piece, for the time they take? If not, nothing is trained.
+
+- **Boards:** the positions [Turbo8 judged](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), 1,234 or more with two landings, never used to teach. **Good** landings are those within 10% of the position's best by the two-ahead value with next to no pruning. No playouts, neither the judge's nor these, choose them.
+- **The truth:** its judge, 48 searched playouts of 12 pieces in six groups. The error is worked out from products of separate groups, so the judge's own noise drops out. It ends in the values of `ten-ending-2.bin`, and that network is a relative of `d1`. So its other judge, playouts down to 10 to come, is shown beside it, though it's noisy.
+- **Candidates,** all by `d1` (`turbo7/ten-ahead-d1-model-6000.bin`) with the table for the last ten pieces: its value; one, two and three pieces on; and 64 playouts of 3, 6 and 12 pieces by the network alone, the luck of the pieces out. [`src/tenteachers.c`](src/tenteachers.c). A landing counts by its share of its position's mean.
+- **It passes if both hold,** by over two errors, boards resampled:
+  1. *With endless playouts* (their noise taken out), the six-piece average has less error than one piece on.
+  2. *For the time:* at 8, 24 or 64 playouts a landing, noise included, it has less error than the best look-ahead that takes no more time.
+- **If only the first holds** it may still teach, as a network averages over many boards. I report that and ask before training anything.
+
+The draft as it stood:
 
 By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.
 

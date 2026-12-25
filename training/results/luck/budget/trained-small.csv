@@ -1,0 +1,9 @@
+rule,level,K,power,hunts,tens_percent,se,mean_luck_ln,push_rms_all_deals,one_in_median,one_in_95th,one_in_most,one_in_median_made_it,one_in_median_failed,one_in_95th_failed,best_piece_odds_median,best_piece_odds_99th
+"small-1.bin, the same push every hunt",-5,,,3000,0,0,1.139,0.2303,3.107,34.64,610.5,nan,3.107,34.64,0.3088,0.7507
+"small-1.bin, the same push every hunt",-2,,,3000,0.08818,0.03076,0.162,0.08072,1.273,2.427,7.497,nan,1.273,2.427,0.1815,0.2153
+"small-1.bin, the same push every hunt",-1,,,3000,0.2858,0.06663,0.04734,0.04054,1.1,1.547,2.103,0.2902,1.1,1.547,0.1616,0.175
+"small-1.bin, the same push every hunt",1,,,10000,2.623,0.128,0.05584,0.03754,0.9913,2.087,4.602,2.598,0.9731,1.781,0.1951,0.246
+"small-1.bin, the same push every hunt",2,,,10000,6.614,0.2075,0.2857,0.07847,1.21,6.465,23.56,6.751,1.11,3.704,0.2743,0.3961
+"small-1.bin, the same push every hunt",5,,,10000,42.36,0.4417,2.728,0.207,16.7,787.2,7470,119.5,2.609,37.82,0.6022,0.8383
+"small-1.bin, the same push every hunt",10,,,10000,95.82,0.1702,9.98,0.4178,3.179e+04,1.746e+06,5.26e+07,3.503e+04,15.14,1151,0.9735,0.9961
+"small-1.bin, the same push every hunt",20,,,10000,99.71,0.05378,16.19,0.8305,1.361e+07,2.445e+09,9.831e+18,1.36e+07,1.451e+08,1.94e+13,0.9849,1

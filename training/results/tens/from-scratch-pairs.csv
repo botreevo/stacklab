@@ -9,3 +9,14 @@ kind less even,12000,7 8,0.0103,0.0223
 kind less even,12000,7,-0.0155,0.0318
 kind less even,12000,8,0.0362,0.0318
 even less ten-18000-avg1000,12000,7 8,-0.0736,0.0282
+rows only less columns at 2.5 core-hours,,7 8,0.0056,0.0229
+rows only less columns at 2.5 core-hours,,7,-0.0189,0.0329
+rows only less columns at 2.5 core-hours,,8,0.0300,0.0314
+rows only less columns at 2.5 core-hours on 300000 new deals,,7 8,0.0090,0.0129
+rows only less columns at 2.5 core-hours on 300000 new deals,,7,-0.0270,0.0188
+rows only less columns at 2.5 core-hours on 300000 new deals,,8,0.0450,0.0180
+rows only less columns at 1.5 core-hours,,7 8,0.1387,0.0200
+even less 12000 updates,24000,7 8,0.0325,0.0225
+even less 24000 updates,36000,7 8,0.0173,0.0233
+even less 36000 updates,48000,7 8,0.0108,0.0233
+even less ten-18000-avg1000,48000,7 8,-0.0130,0.0290

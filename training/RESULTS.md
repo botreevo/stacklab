@@ -126,6 +126,33 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
 - **The best player's borrowed pruner is nearly as good as its own.** On 60,000 held-out boards of its own games, at 80%, the borrowed one loses 4.9% of best replies and keeps 1.87. Its own, fitted by the same recipe, loses 4.6% and keeps 1.80. Twice the labels and fitting time give 3.9% and 1.72. A pruner for the wrong side loses 18.8%. None has been raced, and one fit of each doesn't say how much is luck. [Every rule](results/averaged-pruner-screen.csv).
 
+## The 10,000-piece player loses to the app's AI in its matches
+
+**The app's matches are short, about 60 pieces each, and care doesn't pay in them.** The 10,000-piece player packaged for the app wins 35.7 ± 1.5% against the app's present AI. The larger one wins 40.3 ± 1.5%. Turned down to play as if 340 or 100 pieces were left, the larger one is level, so its care looks like the whole reason. The app's own network does a little better told that 100 pieces are left, not 340: 52.4 ± 0.8%.
+
+Under [the app's rule and with its search](PLAN.md#does-the-10000-piece-player-win-the-apps-matches-fixed-25-december-2140-utc-before-any-match-was-read), both on the same pieces, against the app's AI as it is now (`record-value` told 340):
+
+| Player | Matches won | Matches | Tetrises after 60 pieces, less the AI's | After 100 | Topped out by piece 340 |
+|---|---:|---:|---:|---:|---:|
+| App's AI, told 70 | **55.4 ± 1.6%** | 1,024 | +0.05 ± 0.03 | +0.13 ± 0.05 | 5.7% |
+| App's AI, told 100 | **52.4 ± 0.8%** | 4,096 | +0.06 ± 0.02 | +0.11 ± 0.02 | 4.7% |
+| 10,000-piece player, 115,670 weights, dial at 100 pieces left | 51.1 ± 1.6% | 1,024 | -0.01 ± 0.03 | +0.07 ± 0.05 | 3.0% |
+| The same, dial at 340 left | 49.6 ± 1.6% | 1,024 | -0.06 ± 0.04 | -0.06 ± 0.05 | 1.0% |
+| The same, dial at 10,000 left | 40.3 ± 1.5% | 1,024 | -0.21 ± 0.03 | -0.40 ± 0.05 | 0.1% |
+| 10,000-piece player for the app, 51,898 weights, dial at 10,000 left | 35.7 ± 1.5% | 1,024 | -0.28 ± 0.03 | -0.56 ± 0.05 | 0.0% |
+| 40% endless player, 51,898 weights | 10.9 ± 1.4% | 512 | -1.39 ± 0.05 | -2.62 ± 0.08 | 0.0% |
+
+± is one standard error. The AI itself topped out by piece 340 in 1.3 to 1.9% of these games.
+
+- **How long a match lasts:** the AI against itself, 1,024 matches, half won within 59 pieces each, about 3 minutes. The mean is 69 ± 1, 10 to 90% is 31 to 120 and the longest was 280. All were won by the 20-second lead.
+- **Survival hardly ever decides one.** One player in all these pairs topped out before its match was over, told 100. Over 1,000 pieces the AI does top out in 5% of games, the larger 10,000-piece player in 0.4%.
+- **Told 100 isn't only flattered by the score.** It plays by the forecast that scores the match, but it makes more Tetrises too. It passes the mark of three errors narrowly, with 3.1. Told 70 passes with 3.5, but 70 and 100 can't be told apart: on the same 1,024 deals they're 1 point apart.
+- **Against told 100,** the larger 10,000-piece player wins 37.1 ± 1.5% of 1,024.
+- **Not tested:** the 51,898-weight player with its dial lower.
+- **AIs against AIs only.** They hardly ever top out this early, and people do. This doesn't say who would beat a person, or how long that match would last.
+
+[Every match](results/matches/matches.csv.gz), [the tool](tools/matches.py), [the moves](src/matchmove.c).
+
 ## Races of 100 pieces
 
 **At 100 pieces the best player makes 6.57 of 10 possible Tetrises with search, or 6.99 if the last piece is always a known I. In 49,152 games with either deal, nobody made 10.** [Training for this length](#training-for-100-pieces) takes those to 6.66 and 7.13, with the first two tens. These are facts for deciding whether 100 pieces should be the standard race.

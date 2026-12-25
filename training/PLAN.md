@@ -211,6 +211,8 @@ By Turbo2, asked by the coordinator for Andrew. The app's matches are to use the
 - **`ten340` and `ten100`, 1,024 each:** `ten70` with its dial at 340 and at 100 pieces left. Is care the whole reason it loses?
 - **`app70`, 1,024:** told 70, near the length of a match.
 
+**Done 22:20 UTC:** [the 10,000-piece player loses](RESULTS.md#the-10000-piece-player-loses-to-the-apps-ai-in-its-matches), the packaged one with 35.7 ± 1.5% and the larger one with 40.3 ± 1.5%. With its dial at 340 or 100 pieces the larger one is level. Told 100, the app's own network wins 52.4 ± 0.8%.
+
 **This says how AIs do against AIs.** They hardly ever top out, and people do. Nothing here is about people.
 
 **Checked before any match was read:** the moves, the first and second choice, against a plain numpy version of the app's AI, 240 of 240 the same; the rule against a version that steps through time, 299 of 300 made-up matches the same, the other one a hold that ended exactly as the next piece landed.

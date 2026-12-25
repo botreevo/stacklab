@@ -2662,6 +2662,16 @@ How large a handicap makes the player that aims to win and the same network aimi
 
 ## Does the simple version work on a good network? (fixed 25 December, 03:35 UTC, before any of its games)
 
+**Done:** [it doesn't](RESULTS.md#the-simple-version-fails-on-a-good-network-too-playing-to-win-needs-its-other-parts), −0.1 ± 0.35 points. The whole player gains +2.2 ± 0.5 on the same deals, so the second outcome below: the correction, the forecast or both are needed.
+
+**Proposed next, not started.** The simplest version with both parts, on the recipe's network, cheapest question first. Core-hours are estimates from the runs before.
+
+1. **Can that network gain at all? About 3 core-hours, no training.** Lend it today's correction and forecast, at equal time, 6,000 new deals. Under +1, stop: the network is the trouble, and training parts for it would be wasted.
+2. **Its own parts, about 2.** A forecast of the final count from its own games, and one correction of 9,000 updates.
+3. **The test, about 5.5,** 12,000 new deals, with the mark of [test 1](#from-random-weights-to-a-player-that-plays-to-win-as-simply-as-possible-fixed-24-december-2204-utc-before-any-game-is-scored): +1.5 and over three errors, times within 3%.
+
+**How to train any new correction:** on the chance of winning against the spread of the rival's final counts, not on one set goal a game as now. A set goal gives nothing for a near miss, and players trained on it [miss by more](RESULTS.md#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win).
+
 The recipe's network [gained nothing](RESULTS.md#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win) from aiming to win. Is that the network, or the missing parts? Requested by the coordinator. Turbo6.
 
 - **Network:** today's, `tetris-only-1-leaffit-then-playouts-1`, for both sides. The rival is its own Tetris-only self at .00028.

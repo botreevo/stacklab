@@ -4613,6 +4613,15 @@ What does more time buy the perfect-ten player at level 0, and which kind of sea
 
 **Done, 25 December, 14:20 UTC, but for the confirmation:** [results](RESULTS.md#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time). Only `fourth40` leads today's best by over three errors (+0.070 ± 0.017), so both play 40,000 fresh deals, 56,000,000 to 56,039,999, read once. **Today's best plays first.** Before any game of `fourth40`, the coordinator decides whether it plays with today's network or with the best new one. Its search loads the new networks unchanged: with `k2` the program played today's settings as `tenplay.c` does in 40 games of 40.
 
+**The confirmation, fixed 25 December, 14:46 UTC, before any game of `fourth40` on these deals and with none of today's best's read.** The coordinator chose the pair, as the target is the strongest player:
+- **The challenger:** search `fourth40` in [`tentime.txt`](tools/tentime.txt) with the network and ending Turbo2 takes to [its own test](#a-new-best-perfect-ten-player-on-fresh-deals-fixed-25-december-1259-utc-before-any-of-its-games-and-before-turbo7s-searching-games-of-d1-and-d2-were-read): `d1`, `turbo6/d1-ending.bin` in the store, sha256 `0b0e23adb58432c4…`. If Turbo2 changes its pick before the first game, the new one plays, and that's noted here.
+- **Today's best:** search `today` with `ten-ending-2.bin`, sha256 `acfdd008ddef4fb3…`.
+- **Deals:** 56,000,000 to 56,039,999, each player once, level 0. **One look,** with [`tools/tentime.py`](tools/tentime.py), when all 80,000 games are in.
+- **It passes** if it leads by over three errors, luck out. Then it's the best player at about 39 ms a move, and today's best stays the best at 5 ms unless Turbo2's test says otherwise. If it doesn't pass, it doesn't, and the other network gets no second try on these deals.
+- **A win is for the pair.** It doesn't say how much is the search and how much the network.
+- **Time a move** of the pair is measured afterwards, beside today's best on the same 200 games, by turns.
+- **Expected:** `fourth40` led by 6.4 ± 1.6% with today's network and `d1` is likely worth 2 or 3%. They may not add up in full, so 5 to 9%. The error should be near 0.009 points.
+
 **Expected:** 5 to 10% more tens from 40 ms, most of it from the deeper kinds, and today's 5.7 ms beating wide search by 2 or 3%, too little to settle. **Cost:** about 32 core-hours, eight hours here, and three more to confirm.
 
 - **Waiting** (25 December): the whole games haven't been started, and nothing is running. [Notes for whoever goes on](TENS.md), with the build, times, weights and traps. In short: put 24 playouts of six pieces, the luck out, on near ties in [`src/tenplay.c`](src/tenplay.c) (`quick` in `src/tenquick.c` plays one), and play the 100,000 deals from seed 42,000,000 that the third-piece player has. A phone has time for about three playouts, so what they gain there has to be asked too.

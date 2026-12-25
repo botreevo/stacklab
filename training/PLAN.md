@@ -3927,6 +3927,17 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 - **Every board is searched one ahead.** The first rates and times for 100 ahead at 40% left out the 17% of its boards that it rates below a log risk of -16, so it was priced and timed again. Its 103 µs was timed at 6 million a life ([times](results/every-rate/short-times.csv)).
 - The networks are `models/tetris-s24-36-24-96-every-rate-short-look-{99,997}.bin`.
 
+**The short pair misses its mark at 40%, so by the rule the long run doesn't follow (03:25 UTC).** Lives with search on replay seeds 57 and 58, 95% ranges ([table](results/every-rate/short-lives.csv)):
+
+| Looks ahead | At 40%, Tetrises a life | Against the parent's 42.9M | At 60%, seed 57 only so far | Against `high-dial-1`'s 774,000 |
+|---:|---:|---:|---:|---:|
+| 100 | 20.9M (16.5–26.4M) | 0.49 (0.35–0.67) | 882,000 | 1.14 (0.93–1.40) |
+| 333 | 17.5M (14.0–22.1M) | 0.41 (0.30–0.56) | 897,000 | 1.16 (0.93–1.45) |
+
+- **The better one, 100 ahead, has 0.49 of the parent's life at 40% and the rule asked for 0.5.** The race luck is far wider than that gap, so the truth could be on either side. The rule was on the measured number, and that's a miss.
+- **60% isn't the trouble.** Seed 58 is still playing there and can't change the outcome at 40%.
+- **Why 40% is short, as far as I can tell:** both lost their 40% play in the first few hundred updates and had 6,000 to win it back. I haven't tested whether more training would do it.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

@@ -1660,7 +1660,7 @@ Playing to win uses the points network and a correction, which turns points into
 
 ### What the win player could learn from its own search: 3 points at most
 
-> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. Both players had it, so the 3 points are of that faulty player. It hasn't been repeated with the repair.
+> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. Both players had it, so the 3 points are of that faulty player. They probably stand: the ordinary build, which never had the fault, agreed on 40 development deals (+2.8 ± 0.7 against +3.2 ± 0.8 after 10 pieces). The full gate hasn't been repeated.
 
 **If the network knew exactly what its search says one piece further on, playing to win would gain 3.0 ± 0.3 points of win share, at today's time a move.** That's three times the 1 point [asked beforehand](PLAN.md#can-the-win-player-learn-its-own-searchs-opinion-first-how-much-there-is-fixed-24-december-1109-utc-before-any-of-its-deals), so it's worth trying to teach. It's a ceiling: a real network keeps only part.
 

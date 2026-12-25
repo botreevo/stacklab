@@ -48,6 +48,11 @@ What the parallel training sessions are working towards, and the rules that keep
         - The player stays blind to luck and is trained on even pieces only.
         - Points games and levels below 0 do the same with the worth of a board in place of ln P.
         - Hand-made formulas and dealers with a price on push are yardsticks only. P itself in place of its logarithm runs beside it for comparison.
+    - **The same push every game (Andrew, the same day, newest).** "I want to modify this to ensure that we always have the same amount of push per game instead. [...] on move 100, we want some factor of 1% of our remaining budget. And then, at move 50, we'll have that same factor for 2% of the budget, and so on. [...] It could be something else which needs like a little solver or something like that. Not a model, but just like a little numerical solver."
+        - Each hunt starts with a budget of 100 x (0.0425 L)², and a deal spends the mean of its x². The level is only the starting budget, so it stays one formula.
+        - Read here as the same budget for every hunt, some of it perhaps unspent when the ten is lost early. That reading isn't confirmed yet.
+        - Being compared on paper: a share of 1 in the pieces left times a factor; a share by the square of how much the deal matters; the full solve with the budget as part of the state; and the averaged push. Endless play has no last piece, so it needs its own proposal.
+        - An estimator may then need the budget left as an input in place of the level.
     - **From scratch, for both (Andrew, the same day):** "As always, learning to train those things effectively from scratch is also an important auxiliary goal." So each target also gets a simple recipe from random weights: the perfect-ten player, and any network a better way of dealing needs. Give its training cost and its gap to the best known, as at 340 pieces.
 19. **C. A shared reading of the board (Andrew's idea, 25 December Sydney):** "I also think that a shared board representation across models is an idea that I'm guessing hasn't been tried. So that all of our different strongest models could share a layer, so train a good layer which provides the features that are important for pursuing different kinds of goals, and then we train an extra layer or two on top of that for each particular purpose."
     - **What comes closest so far.** It hasn't been tried as such. Small parts trained on top of a finished network work for playing to win. For restarts, a simple sum over the last layer gave no easy gain at 7 to 9. One network of the usual size for all ten goals couldn't make ten and do the other goals well too. Two networks made of the same everything but the output lost their points output within 300 updates in one try, and worked well in another (points and the risk of dying). The 340 record network plays the 130-line and endless games as it is, but dies far sooner than an endless one.
@@ -2755,6 +2760,41 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## A budget of push for each points game, and for endless play (a proposal on paper, 25 December, 08:15 UTC, nothing built or tested)
+
+Andrew wants the same push in every game: a budget at the start, and each deal spends a share of what's left. Asked for by the coordinator, for Turbo8's answer in hunts to be weighed with. Turbo6.
+
+**The rule.** x = s (worth less its average) as now, but s is set in each deal. Let v be the mean square of (worth less its average) in this deal, m the deals the budget has to last, R what's left of it, and V the usual v. This deal spends
+
+    s^2 v = R v / (v + (m - 1) V)
+
+An ordinary deal spends 1/m of what's left: 1% at 100 to go, 10% at 10. One where the piece matters ten times as much spends nearly ten times that. No solver is needed. For small pushes a deal's gain is s v and its cost s^2 v, so the most gain for a budget comes from the same s all game, and s^2 = R / (v + (m - 1) V) is that s, as well as it can be known so far.
+
+- **340 pieces:** m counts down from 340, R starts at 340 x (0.0425 L)^2. V is a running average of the v seen, so no table of strengths is needed: the level sets R, and nothing else.
+- **Endless: an allowance in place of a last piece.** m stays at 100, the look of the worth. R starts at 100 x (0.0425 L)^2, and (0.0425 L)^2 is paid in after every deal. R never goes below 0, so the push over a long stretch can't stray from the level's: over T deals the average square is off by at most what R has moved, divided by T.
+- **They're one formula.** Give the 340 game the same allowance, with m = 100 until 100 pieces are left, then pay nothing in and count down. Then every stretch is steady, not only the game.
+- **No jumps.** s goes in step with L, through 0, and the sign says help or hurt. Nothing depends on a range of levels.
+
+**What it costs: almost nothing, by a sum on 40 games a level.** Today's fixed strength spends unevenly between games. Equal budgets would keep this share of the gain, if gain goes in step with push:
+
+| Level | Push of single games today | Share of the gain kept |
+|---:|---:|---:|
+| +20 | 0.77 to 1.02 | 99.8% |
+| +5 | 0.17 to 0.25 | 99.6% |
+| +1 | 0.030 to 0.065 | 98.5% |
+| -5 | 0.10 to 0.41 | 97.4% |
+
+These are of the 130-line game, and draws 700,000 on. It's a bound on what sharing between games loses, not on a dealer that has to guess V.
+
+**What could go wrong**
+
+- **The end.** The last deal would spend all that's left even where the piece hardly matters. Counting the deals to come as m + 3 instead leaves a little unspent and avoids it. I'd do that.
+- **A game that tops out leaves its budget unspent.** Below 0 that's most games, so the same push *a deal* can hold and the same push *a game* can't, unless the dealer rushes. I'd let it go unspent.
+- **Danger is where push goes.** At -5 the top 1% of deals hold 38% of it. An endless dealer with little left can't push then, and with a full allowance it can push very hard. That's a matter of taste as well as sums.
+- **Large levels.** Gain stops going in step with push there, so a numerical solver might find more. It can also give equal pieces unequal odds and jump between answers, so I'd leave it out until a test shows it's worth having.
+
+**I recommend** the allowance with a window of 100 for both games. The first test would be +5, -5 and +20 against the fixed strength at the same push, once Turbo8's answer is in.
+
 ## Luck in points games by a worth that knows the luck (fixed 25 December, 08:03 UTC, before any game on its test draws)
 
 **Andrew's design,** in place of two earlier plans that never scored a game: six hand-made rules (06:42 UTC) and a separate dealing network with a price on push (07:47). Today's rule stays, and what's trained is only the worth it reads. Turbo6, as one recipe with Turbo5's for hunts.
@@ -4090,13 +4130,13 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 
 **The short pair misses its mark at 40%, so by the rule the long run doesn't follow (03:20 UTC).** Lives with search on replay seeds 57 and 58, 95% ranges ([table](results/every-rate/short-lives.csv)):
 
-| Looks ahead | At 40%, Tetrises a life | Against the parent's 42.9M | At 60%, seed 57 only so far | Against `high-dial-1`'s 774,000 |
+| Looks ahead | At 40%, Tetrises a life | Against the parent's 42.9M | At 60%, Tetrises a life | Against `high-dial-1`'s 774,000 |
 |---:|---:|---:|---:|---:|
-| 100 | 20.9M (16.5–26.4M) | 0.49 (0.35–0.67) | 882,000 | 1.14 (0.93–1.40) |
-| 333 | 17.5M (14.0–22.1M) | 0.41 (0.30–0.56) | 897,000 | 1.16 (0.93–1.45) |
+| 100 | 20.9M (16.5–26.4M) | 0.49 (0.35–0.67) | 803,000 (707,000–912,000) | 1.04 (0.88–1.22) |
+| 333 | 17.5M (14.0–22.1M) | 0.41 (0.30–0.56) | 870,000 (753,000–1,006,000) | 1.13 (0.94–1.34) |
 
 - **The better one, 100 ahead, has 0.49 of the parent's life at 40% and the rule asked for 0.5.** The race luck is far wider than that gap, so the truth could be on either side. The rule was on the measured number, and that's a miss.
-- **60% isn't the trouble.** Seed 58 is still playing there and can't change the outcome at 40%.
+- **60% isn't the trouble.** (Seed 58 was still playing there when the pair was judged. It's in the table now.)
 - **Why 40% is short, as far as I can tell:** both lost their 40% play in the first few hundred updates and had 6,000 to win it back. I haven't tested whether more training would do it.
 
 **The long run goes on anyway: an exception, not a pass, made by the coordinator after seeing the result (03:21 UTC).** The reasons given: one network for the whole range is Andrew's stated goal, 60% is already about level with `high-dial-1`, and it costs about 10 core-hours. With it:

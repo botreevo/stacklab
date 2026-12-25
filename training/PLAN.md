@@ -1244,6 +1244,22 @@ Asked by the coordinator in place of the long run, after [12,000 more updates ga
 
 **First results** (25 December, 12:57 UTC): [both pass](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one). 1: +0.032 ± 0.012 points over today's player, in 0.94 times its time. 2, without search: +0.027 ± 0.009 for n = 1 and +0.021 ± 0.009 for n = 2. The searching games of both against `k2` started at 12:57 and are due about 14:30 UTC.
 
+**With search** (14:15 UTC): n = 1 passes, narrowly, at +0.024 ± 0.012 over `k2` (2.05 errors). n = 2 misses at +0.020 ± 0.012 (1.7). So the long run uses n = 1.
+
+## Perfect tens: a longer run with look-ahead targets, and ordinary training beside it (fixed 25 December, 14:25 UTC, before any of it was read)
+
+By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one) but had no ordinary run beside it. Does more training still gain, and are look-ahead targets what does it?
+
+- **Four runs from `d1`,** kind deals, one core each, a rate of .001 falling over the last quarter, 1,000-update averages. **Ahead:** `TENAHEAD=1`, seeds 301 and 302, 28,000 updates. **Ordinary:** the same without it, seeds 301 and 302, 88,000 updates.
+- **The same hours:** 1.07 s and 0.34 s an update, timed side by side after the warm-up, so 3.1 ordinary updates for each one ahead. About 8.5 hours each. The hours really used are given with the result.
+- **Halfway,** at 14,000 and 44,000 updates: all four without search on the 400,000 development deals from 46,000,000, beside `d1`. **A pair stops if its mean is behind `d1`.** The rate hasn't fallen by then, but that costs little: `d1` itself at 4,000 updates, before its rate fell, is level with its end (-0.001 ± 0.009). Halfway is for stopping only, and no network is picked there.
+- **At the end, without search:** 400,000 fresh deals from 48,000,000, once. **More training gains** if a pair's mean beats `d1` by over two errors. **The targets are better** if the ahead pair's mean beats the ordinary pair's by over two errors. Both seeds are shown, as two are too few to know how much runs differ.
+- **Then with search:** all four and `d1` on the 20,000 development deals from 50,000,000, luck out, none with the ending taught. The one with the most tens gets the ending, then plays the 100,000 from 42,000,000. That pick makes the 50,000,000 figure of the winner a little flattering, and the 42,000,000 one not.
+- **If one pair stops at halfway,** the other goes on alone, and the question about the targets is answered by the halfway deals only, and said so.
+
+**Time:** halfway read by about 19:00 UTC, trained by about 23:15, judged without search by about 23:25, and with search by about 01:15 on 26 December.
+
+
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
 
 By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one) on development deals. Is the best of them a better player than today's?

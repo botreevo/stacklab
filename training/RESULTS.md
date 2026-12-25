@@ -548,9 +548,20 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 - Both pass the mark of two errors, at 3.0 and 2.3. The first makes 8% more than the network all this started from.
 - **At 340 pieces such targets made play without search worse.** Here they make it better.
 - **Not shown:** that they beat ordinary training for the same hours. There's one run of each and no control beside them. The two don't differ from each other either.
-- Whether these gains survive search is being played now.
 
-Data: [with search](results/tens/better-network-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
+**3. One piece on keeps its gain with search, narrowly.** None of these three has the ending taught. The same 20,000 deals, luck out:
+
+| Full player | Tens | Less `k2`, paired | Less today's, paired |
+|---|---:|---:|---:|
+| `k2` | 1.110 ± 0.009% | | +0.019 ± 0.012 |
+| One piece on, `d1` | **1.131 ± 0.008%** | **+0.024 ± 0.012** | +0.039 ± 0.012 |
+| Two pieces on, `d2` | 1.128 ± 0.009% | +0.020 ± 0.012 | +0.037 ± 0.012 |
+
+- `d1` passes the mark of two errors at 2.05, and `d2` misses at 1.7. The two can't be told apart, so this doesn't say that one piece on is better than two.
+- With the luck left in, `d1` makes 1.115 ± 0.022% and today's player 1.116 ± 0.022%. That's too coarse to show a gain this small.
+- These are development deals. [A longer run](PLAN.md#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read) has ordinary training beside it.
+
+Data: [with search](results/tens/better-network-search.csv), [the look-ahead networks with search](results/tens/look-ahead-targets-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
 
 ## Playing to win, 130 lines
 

@@ -1,6 +1,6 @@
 // The first version of the new luck rule for hunts, for +1 to +5: odds in proportion to 1 + K x (the chance of a perfect ten after the piece's best landing).
 // ten: from makeTenLuck. at: { board, left, tetrises }, left counting the piece about to be dealt. Gives the odds of the seven pieces in the file's order (I first), and even odds once ten is gone.
-const K = [0, 6.3, 16.5, 31, 50, 74]; // by level. See README.md for where each comes from
+const K = [0, 6.2, 16, 30, 48, 72]; // by level. See README.md for where each comes from
 function huntOdds(ten, at, level, k = K[level]) {
   if (k === undefined) throw new RangeError('this rule is for levels 0 to 5');
   const c = ten.chances(at), works = c.filter(v => v > 0).length, one = q => c.map((_, i) => +(i === q));

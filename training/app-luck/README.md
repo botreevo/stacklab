@@ -274,9 +274,9 @@ One JSON object a line: `rows` (20 numbers from the top, column j at bit 9 - j, 
 
 | Level | +1 | +2 | +3 | +4 | +5 |
 |---|---:|---:|---:|---:|---:|
-| K | 6.3 | 16.5 | 31 | 50 | 74 |
+| K | 6.2 | 16 | 30 | 48 | 72 |
 
 - **Third from last:** three types that end the ten are taken out, as before. Of the four left, one that works counts 1 + K and one that doesn't 1. The last two pieces are dealt as before.
-- **Where K comes from:** +1, +2 and +5 are worked out from the chances kept from 11,000 hunts. 1,000 hunts played at +5 also put K between 60 and 100. +3 and +4 are read off a smooth curve through the three. The push at +1 to +4 hasn't been checked in play.
+- **Where K comes from:** a smooth curve through the push measured at 11 values of K, 1,000 to 1,500 hunts each. The push each level really gets is known to about 4% at +1, 3% at +2 and 2% from +3 to +5. An estimate from 11,000 stored hunts gave the same K within 5%.
 - **Hunts only, and only above 0.** From +6 up, below 0 and in points games the approved design stays, with [its strengths](../RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it).
 - **Reference boards:** [`hunt-odds-examples.json`](hunt-odds-examples.json), with `chances` as the file gives them and the odds at each level.

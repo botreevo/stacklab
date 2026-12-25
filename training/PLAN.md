@@ -1305,6 +1305,14 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - So `d1`'s gain over `k2` may have been mostly more training. The end, with four seeds of each, decides that, and search may tell another story.
 - Both means are well ahead of `d1`, so nothing stops.
 
+**The way there (20:11 UTC, a look back at earlier saves, not in the plan):** the same 400,000 deals, mean of the two seeds, each ± 0.005 ([data](results/tens/long-run-curve.csv)).
+
+![Perfect tens without search against core-hours for ordinary training and look-ahead targets](results/tens/long-run-curve.avif)
+
+- **Ordinary training is slowing:** each 11,000 updates gave +0.036, +0.025, +0.017 and +0.008 points, each ± 0.007 to 0.008. At that pace the same network has perhaps 0.01 to 0.03 left at this rate. What the falling rate adds isn't known yet.
+- Look-ahead targets are behind for the same hours all the way.
+- These games shared cores with the training and held it back by about half an hour. The four end at about 23:45 UTC. The reading of all eight stays at about 03:00, as Turbo7 finishes the ordinary 304 for Turbo8.
+
 
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
 

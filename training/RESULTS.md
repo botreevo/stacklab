@@ -1608,6 +1608,27 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
 
+### The simple version fails on a good network too: playing to win needs its other parts
+
+**With today's network, no correction and a formula for the rival's count, aiming to win gains nothing at equal time: −0.1 ± 0.35 points. With the correction and the forecast network it gains +2.2 ± 0.5.** So the recipe's network wasn't the only thing wrong with [the simplest version](#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win): a good network doesn't rescue it. [The plan](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) said beforehand what each outcome would mean, and this is its second.
+
+Each plays the same network's Tetris-only self on the same 6,000 new deals of 130 lines, up to three ahead:
+
+| | simple | its rival | whole | its rival |
+|---|---:|---:|---:|---:|
+| win share over 50, luck out (the measure) | **−0.12 ± 0.35** | | **+2.18 ± 0.49** | |
+| plain | +0.28 ± 0.62 | | +1.98 ± 0.62 | |
+| Tetrises | 24.56 | 24.65 | 24.14 | 24.65 |
+| topped out | 31.6% | 28.5% | 32.2% | 28.5% |
+| time a move, its rival's = 1 | 0.993 | | 0.980 | |
+
+- **The other parts are worth 2.3 ± 0.6 points,** paired by deal (plain 1.7 ± 0.7).
+- **Which of the two, this doesn't say.** The correction and the forecast were added together. Nor does it clear the recipe's network, where today's correction with the formula got only +0.7 ± 0.45 in 2.3 times the time.
+- **Prices for equal time in this build,** from times alone on 320 other deals: .00103 simple, .00205 whole.
+- **Today's edge holds with the repaired forecast,** at equal time and on new deals.
+- **The fast build is now checked as it's made.** `make goal` with `SWIFT=2` compares its forecast of the rival's count with a plain build's on 400 boards, and leaves no program if any is over .05 Tetrises out. The repaired build is .004 out at most. With the fault put back it's 8.2 out, and the build stops.
+- [Every game](results/win/win-parts.csv.gz), made by [`tools/win_parts.sh`](tools/win_parts.sh).
+
 ### The simplest way to a win player: failed, the recipe's network gains nothing from aiming to win
 
 **Aiming to win costs the [recipe's](RECIPE.md) network 1.2 ± 0.3 points of win share, where today's player gains over 2.** It needed +1.5. [The plan](PLAN.md#from-random-weights-to-a-player-that-plays-to-win-as-simply-as-possible-fixed-24-december-2204-utc-before-any-game-is-scored) was fixed first. The player is `simple-20261226` with a correction of its own (9,000 updates, 55 minutes with four fits at once) and a formula for the rival's final count, against its own Tetris-only self. 12,000 new deals, 130 lines, empty boards, up to three ahead, once:
@@ -1630,7 +1651,7 @@ Its price left it 11% short of its rival's time, a fault of the test. The match 
 | recipe's | none | .00116 | 0.66 | −0.8 ± 0.4 | −1.2 ± 0.8 |
 | recipe's | none | .0005 | 1.56 | 0.0 ± 0.45 | −0.3 ± 0.7 |
 | recipe's | today's | .0005 | 2.34 | +0.7 ± 0.45 | +0.7 ± 0.8 |
-| today's | today's, and its forecast of the rival | .0017 | 1.15 | +2.2 ± 0.8 | +1.6 ± 0.8 |
+| today's | today's, and its forecast of the rival (then faulty) | .0017 | 1.15 | +2.2 ± 0.8 | +1.6 ± 0.8 |
 
 - **Not the fast build:** the ordinary one plays the same 40 games.
 - **Time matters but isn't enough.** With 1.56 times its rival's time and no correction it only draws level.
@@ -1644,7 +1665,7 @@ Its price left it 11% short of its rival's time, a fault of the test. The match 
 
   It adds 2.0 to 2.4 points on the recipe's two networks and 5.0 on today's. 3,000 updates are worse than none, so fewer updates look like the wrong thing to try.
 - **But a better correction isn't enough either.** Today's, with 2.3 times the time, gets +0.7 ± 0.45. That leaves the recipe's network itself as the likeliest reason for the rest, by elimination and not by a test.
-- **Reaching goals more often doesn't mean winning more.** Without search, 8,000 games each, luck out, the recipe's network gains +3.5 ± 0.3 with no correction and only +1.3 ± 0.3 with its own. Today's gains +1.1 ± 0.2 with none and +1.9 ± 0.3 with its own. I can't explain the first pair.
+- **Reaching goals more often doesn't mean winning more.** Without search, 8,000 games each, luck out, the recipe's network gains +3.5 ± 0.3 with no correction and only +1.3 ± 0.3 with its own. Today's gains +1.1 ± 0.2 with none and +1.9 ± 0.3 with its own. The first pair is explained by how it misses. Aiming at a set goal, the player that falls short falls further short with its own correction: by 9.5 Tetrises against 6.8 without (today's network: 8.5 against 6.1), as more of those games top out, 85% against 78%. A goal gives nothing for a near miss, but in a match the rival's count varies, so a near miss often still wins. The correction is trained on one set goal a game, so it never learns that.
 - **Not tested:** the formula for the rival's count, with search. Without search the formula was used on both networks, and today's player still gained. Also untested are the pruner and stopping rule refitted to a win player, and a correction of its own with more time.
 - Every game: [the test](results/win/simple-win-test1.csv.gz), [the swaps](results/win/simple-win-swaps.csv.gz), [without search](results/win/simple-win-no-search.csv.gz), [the goals](results/win/simple-win-goals.csv.gz) (`new` is 20261226, `d` is 20261225, `old` today's; `p` plays for Tetrises, `0` has no correction, `3` and `9` thousand updates, `newold` today's correction on 20261226). Made by [`tools/simple_win.sh`](tools/simple_win.sh).
 
@@ -1723,7 +1744,7 @@ The check: 480 new deals of 130 lines. Today's player that aims to win plays its
 
 ### The win player in the faster build
 
-> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. The comparison on 50,000 boards is of the correction alone and stands. The times against the rival had the fault, and are being set again.
+> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. The comparison on 50,000 boards is of the correction alone and stands. The times against the rival had the fault, and have been [set again](#the-simple-version-fails-on-a-good-network-too-playing-to-win-needs-its-other-parts): .00205 takes 0.98 of its rival's time.
 
 **With `SWIFT=2` the player that aims to win now takes 1.10 times its rival's time, where it took 1.26.** That build sped up the points network but not the correction, so the equal time behind 52.5% held only in the ordinary build. Now the correction uses the same 16-bit sums.
 

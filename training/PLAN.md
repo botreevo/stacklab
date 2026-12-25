@@ -1229,6 +1229,8 @@ Asked by the coordinator in place of the long run, after [12,000 more updates ga
 
 **Time:** the ending taught by about 11:15 UTC, 1 answered by about 13:30. The two runs trained by about 12:45, judged without search by about 13:05, and the searching games about an hour and a half after that.
 
+**First results** (25 December, 12:57 UTC): [both pass](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one). 1: +0.032 ± 0.012 points over today's player, in 0.94 times its time. 2, without search: +0.027 ± 0.009 for n = 1 and +0.021 ± 0.009 for n = 2. The searching games of both against `k2` started at 12:57 and are due about 14:30 UTC.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.

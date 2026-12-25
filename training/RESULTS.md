@@ -523,6 +523,35 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kind-deals-blocks.csv).
 
+### Perfect tens: a better network does help with search, and look-ahead targets teach a better one
+
+25 December, Turbo7. [The plan and its marks](PLAN.md#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read).
+
+**1. The small gain survives search: 2.9 ± 1.1% more tens than today's player.** The network is `k2`, 12,000 more updates on kind deals, then taught the ending as today's was. Both played the same 20,000 development deals from 50,000,000 with the same search settings, and the luck of the pieces is taken out:
+
+| Full player | Tens | Less today's | Average move | Median move |
+|---|---:|---:|---:|---:|
+| Today's, `ten-ending-2.bin` | 1.088 ± 0.010% | | 3.9 ms | 1.93 ms |
+| `k2` with the ending | **1.123 ± 0.010%** | **+0.032 ± 0.012** | 3.7 ms | 1.89 ms |
+
+- That's 2.6 errors, where the mark was two, in 0.94 times the time a move (the same 100 games, twice, side by side).
+- **It isn't a new best yet.** Without taking the luck out the difference is -0.007 ± 0.025, too coarse to say anything. These are development deals, and a claim needs the 100,000 from 42,000,000 and then fresh ones.
+
+**2. Targets from looking ahead teach more, faster, by play without search.** Both runs started from `k2` without the ending, on the same 400,000 development deals:
+
+| Network | Updates | Tens without search | Less `k2`, paired |
+|---|---:|---:|---:|
+| `k2` | | 0.555 ± 0.007% | |
+| Landings worth their best replies one piece on | 6,000 | **0.582 ± 0.007%** | **+0.027 ± 0.009** |
+| Two pieces on, near ties only | 3,600 | 0.576 ± 0.007% | +0.021 ± 0.009 |
+
+- Both pass the mark of two errors, at 3.0 and 2.3. The first makes 8% more than the network all this started from.
+- **At 340 pieces such targets made play without search worse.** Here they make it better.
+- **Not shown:** that they beat ordinary training for the same hours. There's one run of each and no control beside them. The two don't differ from each other either.
+- Whether these gains survive search is being played now.
+
+Data: [with search](results/tens/better-network-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
+
 ## Playing to win, 130 lines
 
 **Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. [The edge comes from playing behind and level, not ahead](#where-playing-to-win-gets-its-edge). All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.

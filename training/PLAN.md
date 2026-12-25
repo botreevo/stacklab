@@ -4578,6 +4578,23 @@ Asked by the coordinator. Four kinds of search tie at 5.7 ms a move, so how much
 - **Read once,** when all parts are in. No player is chosen from it. About two hours on four cores. [`src/tenloss.c`](src/tenloss.c), [`tools/tenloss.sh`](tools/tenloss.sh).
 - **Done** (25 December, 15:04 UTC): [roughly 5 to 15% more tens, in many small mistakes](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values). Both planned figures failed, the low one from the judge's noise and the high one from poor landings' errors. The answer rests on a second reading, thought of after the first was seen.
 
+## Averaging several networks' values for perfect tens (fixed 25 December, 15:20 UTC, before any average was valued)
+
+Asked by the coordinator. [Most of what's lost is in the network's values](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), 2 to 4% errors among good landings. An average of networks makes smaller ones if their errors differ. Is it a better teacher than `d1`, today's best network without search? Time doesn't count.
+
+1. **On paper first.** On the 3,049 judged positions, for each network, for every mix of 2, 3 and 4, and for all: the error left among a position's landings after a fitted slope, by products of separate groups of playouts as in [`tools/tenloss.py`](tools/tenloss.py), against the short judge and the full one, and what its picks are worth. Mixes are means of the log of the chance, as [`src/eval.c`](src/eval.c) has them.
+   - **Networks:** `ten-ending-2`, `ten-18000`, `k2`, `d1`, `d2`: one family. Turbo4's from random weights and Turbo5's larger ones if they reach the store in time.
+   - **The well's side** first: each network values the boards and their mirror images. One that prefers the mirrored ones is mirrored.
+   - **The short judge ends in `ten-ending-2`'s values,** so it favours that network and its nearest kin. Mixes are compared with that in mind, and `ten-ending-2` alone isn't ranked by it.
+   - **It picks the mix to play:** of the mixes with no more than four networks, the one with the least error left by the short judge, leaving out `ten-ending-2` and `ten-18000`.
+2. **Then games without search,** on the 400,000 development deals from 46,000,000, the end by the exact table from 10 to come as for `d1`. **It passes if it beats `d1` by over two errors of the paired difference.** One more mix may be played to show what makes the gain, and counts for nothing in the rule.
+   - **Stop here if it doesn't pass.** No other mix is then tried in its place.
+3. **If it passes, one network of today's size is taught** from the average, or from the average one piece further on. How, and for how long, is written here before any of it is trained. It's compared with `d1` without search on 400,000 fresh deals from 58,000,000, read once, with the same mark, and only then with search.
+
+**Expected:** a fifth to a third of the error gone with a mix that includes another family, less within one. At 340 pieces averages gained about a point of the most possible without search, and nothing with it.
+
+[`src/tenmix.c`](src/tenmix.c), [`tools/tenmix.py`](tools/tenmix.py).
+
 ## Perfect tens against time a move (fixed 25 December, 07:14 UTC, before any setting but the two known ones was played)
 
 What does more time buy the perfect-ten player at level 0, and which kind of search uses it best? Asked by the coordinator, for Andrew's first new target (point 18, A). Today's best takes 2.3 ms for a typical move and 5.7 on average, and [nobody has measured](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) what ordinary search makes of the same 5.7.

@@ -92,6 +92,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
+| 58,000,000 | Turbo8: a network taught by an average of several, 400,000 without search, fresh, read once. 46,000,000 for development |
 | 59,000,000 | Turbo2: 2,000 for development |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.

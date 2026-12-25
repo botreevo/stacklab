@@ -8504,6 +8504,7 @@ Tetrises. Below 0 fewer is better dealing: at −5 it makes 35% fewer than the f
   | +20 | Fixed strength | 10^40, 10^46 | 270, 280 | 2.65 | 86% |
 
   A deal counts as noticeable if a piece has odds of 1 in 4 or more, or one has under 1 in 70: Turbo5's rule, [`tools/feelpoints.py`](tools/feelpoints.py). Games at −5 last 169, 188 and 200 pieces, and those at +5 and +20 about 340. The same 2,000 games a level, replayed with every deal's odds kept; all 18,000 came out the same. [Figures](results/luck/points-same-push/knows-push-left-feel.csv).
+- **A steadier fit doesn't mend +20.** One more try: four rounds of 6,000 games spread evenly over the levels, weights averaged within and between rounds. Its forecast at +20 is closer on held-out games, about 40 points out against 53, and it plays the same. On the same draws it's −0.08 ± 0.06 Tetrises against the first at +20, 0.64 ± 0.04 behind the allowance, −0.03 ± 0.04 at +5 and −0.03 ± 0.14 at −5. So less noise of that size isn't the answer, and why +20 is behind stays open. [Games](results/luck/points-same-push/knows-push-left-steadier.csv.gz), [network](results/luck/points-same-push/knows-push-left-steadier.bin).
 - **It hadn't fully settled.** Rounds 1 to 7 wobbled between 30.0 and 30.5 Tetrises at +5. Round 7 was named for the test before it was trained.
 - **Not tested:** other levels, a weaker player, endless play, and time on a phone.
 

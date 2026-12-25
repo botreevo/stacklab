@@ -49,6 +49,7 @@ int main(int argc,char**argv){
    if(LOOK)printf(",\"look\":%d,\"lookgap\":%g,\"lookkeep\":%d,\"lookmass\":%g,\"lookplay\":%d",LOOK,(double)(LOOKGAP),LOOKKEEP,(double)(LOOKMASS),LOOKPLAY);
    if(LABELS)printf(",\"labels\":1");
    if(MID)printf(",\"mid\":%d",MID);
+   if(EMPTY)printf(",\"empty\":%d",EMPTY);
    if(LIFE)printf(",\"life\":%d,\"lifefrom\":%d",LIFE,LIFEFROM);
    if(LOOKDEEPER)printf(",\"lookdeeper\":%d",LOOKDEEPER);
    puts("}");

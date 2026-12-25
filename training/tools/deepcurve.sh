@@ -26,7 +26,7 @@ close40 lookrace .97 40 0 3 .97
 ordinary6 s63 .97 -
 close160 lookrace .97 160 0 3 .97"
 use(){ read _ p k m f t d < <(grep "^$1 " <<<"$SETTINGS"); export PRUNE=99,$k; unset LOOK MARGIN FIRST TOP DEEP; [ "$m" = - ] || export LOOK=0,1,0,0 MARGIN=$m FIRST=$f TOP=$t DEEP=$d; }
-one(){ f=$O/races/$1-$2-$3; [ -s $f.luck ] && return; use $1
+one(){ use $1; f=$O/races/$1-$2-$3; [ -s $f.luck ] && return
  RACES=$3-$(($3+7)) TIMES=$f.moves timeout 1500 $O/$p $2 $2 $N > $f.tmp 2> $f.err && mv $f.tmp $f.csv && timeout 600 $O/dialluck $f.moves $J results/dial/rate-table-high-1.csv > $f.ltmp 2>> $f.err && mv $f.ltmp $f.luck && rm $f.moves || { echo "FAILED $1 $2 $3" >&2; exit 255; }; }
 play(){ mkdir -p $O/races; for n in $1; do for b in $2; do for r in $(seq 0 8 248); do echo $n $b $r; done; done; done | xargs -P ${WORKERS:-4} -L 1 bash -c 'one $0 $1 $2'; }
 export -f use one

@@ -4913,6 +4913,8 @@ Times are six rounds in turns on one idle core of a slower machine than the budg
 - **Set by 07:02 UTC, before any life:** `3@-14.985+2x3@-13.82`, 1.29 times its price. It takes 0.987 ± 0.022 times 51,898's time over four rounds, at a 40.43% Tetris rate. [Settings tried](results/small-endless/fairer-setting.json).
 - **Changed at 06:32 UTC:** Andrew is winding this work down, so seeds 73 to 80 won't be played whatever comes of it.
 
+**Result, 25 December, 07:50 UTC:** [none is shown to match the benchmark](RESULTS.md#how-small-can-the-40-endless-network-be-none-shown-to-match-the-full-size-but-27-kb-gets-far). All three are worse at about 80 µs. At about 105 µs, 37,238 and 13,342 are worse and 51,898 is not settled: 1.15 (0.86–1.54) against the plan's setting, 0.79 (0.58–1.07) against the fairer one, which makes 18.1M Tetrises a life. Seeds 73 to 80 were called for by both rules and not played.
+
 ## The simplest from-scratch player for 1,000 pieces (fixed 24 December, 22:23 UTC, before any of its prices, training or races but a throwaway seed to try the programs)
 
 By Turbo10, asked by the coordinator. [One command](RECIPE.md) makes a 340-piece player from random weights that is 0.19 Tetrises behind the record there. What's the least to change for races of 1,000? The [record](RESULTS.md#1000-pieces-confirmed), 72.23, comes at the end of a long chain of older networks.

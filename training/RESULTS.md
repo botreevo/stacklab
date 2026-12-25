@@ -2851,6 +2851,56 @@ Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as the benchmark,
 
 Network `models/tetris-s40-60-40-160-steady40-103-short.bin`, played at 4,195,917,086 points a life (3,496,598 Tetrises), from its [rate table](results/endless-larger/rates.csv). [Lives](results/endless-larger/lives.csv), [at 7,000 updates](results/endless-larger/lives-at-7000.csv), [times](results/endless-larger/timing.csv), [play](results/endless-larger/play.csv), [starts](results/endless-larger/starts-at-4000.csv), [log](results/endless-larger/log-103.csv). Rules in [PLAN.md](PLAN.md).
 
+#### How small can the 40% endless network be? None shown to match the full size, but 27 KB gets far
+
+**At equal time and a 40% Tetris rate, no smaller network is shown to live as long as the 115,670-weight benchmark.** At about 80 µs a move all three are worse. At about 105 µs two are worse, and 51,898 weights isn't settled: 0.79 times the benchmark's life (0.58–1.07) once the benchmark searches as well as it can there. The smallest, 13,342 weights or 27 KB at 16 bits, still makes 7.0M Tetrises a life.
+
+**One trained network a size, and training luck looks large.** 37,238 weights does far worse than 13,342, by 2.9 times (2.4–3.6) and 1.8 times (1.4–2.3), which can hardly be size. None of the ranges include that luck, so this ranks four networks, not four sizes.
+
+| Weights | At 16 bits | Search | Time a move | Tetris rate | Tetrises a life | Times the benchmark | By the plan |
+|---:|---:|---|---:|---:|---:|---:|---|
+| **About 80 µs** | | | | | | | |
+| 115,670 | 231 KB | best 3 above -14.985 | 82.2 µs | 40.1% | 12.0M (10.2–14.1M) | | |
+| 51,898 | 104 KB | above -13.946 | 80.0 µs | 39.9% | 7.6M (6.3–9.2M) | 0.63 (0.49–0.81) | worse |
+| 37,238 | 74 KB | above -11.785 | 78.7 µs | 40.0% | 1.9M (1.7–2.2M) | 0.16 (0.13–0.20) | worse |
+| 13,342 | 27 KB | all, two ahead above -11.3 | 81.0 µs | 39.9% | 5.6M (4.8–6.6M) | 0.47 (0.37–0.59) | worse |
+| **About 105 µs** | | | | | | | |
+| 115,670 | 231 KB | best 3 above -15.03 | 107.0 µs | 40.3% | 12.4M (10.4–14.7M) | | |
+| 51,898 | 104 KB | all, two ahead above -12.8 | 104.4 µs | 40.2% | 14.2M (11.2–18.1M) | 1.15 (0.86–1.54) | not settled |
+| 37,238 | 74 KB | all, two ahead above -11.297 | 108.5 µs | 40.4% | 3.9M (3.3–4.6M) | 0.32 (0.25–0.40) | worse |
+| 13,342 | 27 KB | all, two ahead above -11.982 | 104.0 µs | 39.9% | 7.0M (5.9–8.4M) | 0.57 (0.44–0.72) | worse |
+
+Replay seeds 71 and 72 with [`smallnets.sh`](tools/smallnets.sh), 95% ranges. Networks read risk on different scales, so the lines can't be compared between them.
+
+**A fairer setting for the benchmark, added after reading those lives.** The plan's ladder spent its extra time at 105 µs on judging more boards one ahead, which gained nothing clear (12.0M to 12.4M), while the small networks were already looking two ahead on their riskiest boards. So the benchmark kept its search at 80 µs and looked two ahead above -13.82, a line set by time alone:
+
+| At about 105 µs | Time against 51,898's | Tetris rate | Tetrises a life |
+|---|---:|---:|---:|
+| 115,670, fairer setting | 0.987 ± 0.022 | 40.3% | **18.1M (15.0–21.9M)** |
+| 51,898 | 1 | 40.2% | 14.2M (11.2–18.1M) |
+
+- **It's 1.46 times the plan's setting (1.13–1.89),** in no more time. So 51,898's lead above was the benchmark's search, not its size.
+- **It's 1.27 times 51,898 (0.94–1.73).** The [rule](PLAN.md) for calling that network no match, a range above 1, isn't met. Read the other way, 0.79 (0.58–1.07) is not settled by the plan's marks. Against this setting 37,238 weights makes 0.22 times (0.17–0.28) and 13,342 makes 0.39 (0.30–0.50).
+- **Seeds 73 to 80 weren't played,** as this work is being wound down. They would narrow that ratio to about 15% either way. If the true figure is 0.79 the range could still just reach the 0.87 mark, so they might not settle it. They'd say nothing about training luck. A second 51,898-weight network would: about 5 core-hours to train at most, by the clock of the first, and 1.5 to judge on two seeds.
+
+**The smallest network with little or no search:**
+
+| 13,342 weights | Time a move | Tetris rate | Tetrises a life |
+|---|---:|---:|---:|
+| No search, played directly | 14.7 µs | 39.7% | 97,500 (84,000–114,000), 163 deaths in 400M pieces |
+| Best 3 above -11.4, 3.6% of moves | 17.1 µs | 39.8% | 857,000 (743,000–988,000), by replay |
+
+Searching the riskiest few moves makes its life about nine times as long for 2.4 µs a move.
+
+- **Sizes are weights times two bytes,** before any compression and without the pruner that all the searches use. The networks here are stored and played as before; no 16-bit download was made.
+- **Against what was expected:** 51,898 was guessed at 0.3 to 0.6, 37,238 at about 0.3 and 13,342 at 0.05 to 0.15. The smallest did far better.
+- **37,238 is timed with idle padding,** 64 hidden for its 48, as the fast code needs 32 at a time. That costs it some search.
+- **Times are from wide vectors on one idle core.** A phone could favour small networks more or less.
+- **Lives by replay are estimates.** The [check against real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) was on another network, and its own error of about 16% isn't in these ranges.
+- **Not the record:** [that player](#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) has the benchmark's shape, five times its training and more search.
+
+[Lives](results/small-endless/lives.csv), [times and rates](results/small-endless/checks.csv), [fairer setting](results/small-endless/fairer-setting.json), [direct play](results/small-endless/natural-direct.csv), [its times](results/small-endless/natural-times.csv). Tools: [`smallfair.py`](tools/smallfair.py), [`smallnatural.py`](tools/smallnatural.py).
+
 #### A slow average doesn't replace the falling learning rate, which is worth half as much life again
 
 **Averaging the weights neither saves training nor lengthens the 40% player's life.** The averages picked by the plan's rule make 0.49 times the finished network's Tetrises a life at 14,625 updates (0.41–0.58) and 0.69 times at 19,500 (0.58–0.82). At 340 pieces without search [an average beats a falling finish](#a-slow-average-instead-of-a-decayed-finish), so that doesn't carry over.

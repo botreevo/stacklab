@@ -17,7 +17,7 @@ w = nes(E("NES", "app/nes-value.weights")); clock = w[6].reshape(607, 64)[592:];
 q = torch.arange(341.); c = 13 * torch.log1p(q) / np.log(341); basis = torch.cat([torch.exp(-(torch.arange(14.) - c[:, None]) ** 2 / 2), q[:, None] / 340], 1); leak = lambda x: torch.where(x > 0, x, .05 * x)
 d = [np.memmap(f, D, "r") for f in sys.argv[1].split(",")]; col = lambda k: np.concatenate([x[k] for x in d])
 s = torch.tensor(col("s")); dealt = torch.tensor(col("dealt").astype(np.int64)); last = col("last") > 0; alive = torch.tensor(col("over") == 0).float(); gain = torch.tensor(col("gain").astype(np.float32)) / 1000
-odds = torch.tensor(col("p")); f = torch.from_numpy(col("f")); T = len(s); held = torch.tensor(col("game") % 10 == 0); first = np.flatnonzero(np.r_[True, last[:-1]]); start = np.repeat(first, np.diff(np.r_[first, T])); place = np.arange(T) - start; game = np.repeat(np.arange(len(first)), np.diff(np.r_[first, T]))
+odds = torch.tensor(col("p")); assert odds.isfinite().all() and s.isfinite().all(), "the dealer that dealt these gave odds that aren't numbers"; f = torch.from_numpy(col("f")); T = len(s); held = torch.tensor(col("game") % 10 == 0); first = np.flatnonzero(np.r_[True, last[:-1]]); start = np.repeat(first, np.diff(np.r_[first, T])); place = np.arange(T) - start; game = np.repeat(np.arange(len(first)), np.diff(np.r_[first, T]))
 W = int(E("WIDE", 32)); I = 128 + 15 + 9; net = torch.nn.Sequential(torch.nn.Linear(I, W), torch.nn.SiLU(), torch.nn.Linear(W, 1)); torch.nn.init.zeros_(net[2].weight); torch.nn.init.zeros_(net[2].bias)
 def hidden(f, n): h = leak(f.float() + basis[n] @ clock); g = leak(b2 + h @ d2); return torch.cat([h, g], -1)
 j = torch.randperm(T)[:50000]; x = hidden(f[j, 0], torch.full((len(j),), N)); mean, sd = x.mean(0), x.std(0) + .01
@@ -40,7 +40,7 @@ def targets(n):
     return torch.tensor(y), u, now
 P = int(E("PASSES", 12)); rate = float(E("RATE", .002)); opt = torch.optim.Adam(net.parameters(), rate); train = (~held).nonzero()[:, 0]; B = 2048; total = P * (len(train) // B); step = 0; began = time.time(); strength = torch.asinh(s / 2)
 for k in range(P + 1):
-    n = torch.tensor(N - (place + (0 if k == P else rng.integers(0, N, len(first))[game])) % N); y, u, now = targets(n); e = u - y; g = lambda a: float((a * a).mean() ** .5)
+    n = torch.tensor(N - (place + (0 if k == P else rng.integers(0, N, len(first))[game])) % N); y, u, now = targets(n); e = u - y; assert e.isfinite().all(), "the fit blew up"; g = lambda a: float((a * a).mean() ** .5)
     print(f"pass {k}: {time.time() - began:.0f} s, held-out, thousands of points: from the target {g(e[held]):.3f}, one step on {g((u - now)[held]):.4f}, spread {float(y[held].std()):.2f}; mean and size by asinh(s/2) " + " ".join(f"[{c}] {float(e[m].mean()):+.2f} {g(e[m]):.2f}" for c in (-2, -1, 0, 1, 2, 3, 4) for m in [held & ((strength - c).abs() < .5)] if m.any()), flush=True)
     if k == P: break
     for i in train[torch.randperm(len(train))].split(B):

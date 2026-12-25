@@ -77,6 +77,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **The pruner thinks in the 130-line game.** `lines = max(1, (cells + 4n - 60) / 10)`.
 - **The near-tie width of 3%** was picked from ten on the same positions that showed its gain.
 - **A live % belongs to one player.** Change how it plays and it has to be fitted and tested again.
+- **The fast program is the default** in [`tools/tentime.sh`](tools/tentime.sh) from 25 December, 22:55 UTC. It needs AVX-512, and without it the ordinary one is built by itself. It repeats the ordinary one's games exactly (1,000 of today's search, 250 of `fourth40`) in 0.71 and 0.65 of the time. `SWIFT=0` asks for the ordinary one. A folder keeps the program it began with, so runs under way don't change. **Times a move from before that are the ordinary program's:** today's search is 4.4 ms there and 3.2 in the fast one, so never compare across the two.
 - **After a change to the player, first check** that 200 games without the new option are byte for byte the same.
 
 ## Seeds of deals

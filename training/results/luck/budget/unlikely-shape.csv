@@ -1,0 +1,55 @@
+rule,level,pieces_to_come,best_piece_median,best_piece_90th,percent_of_deals_best_over_half,percent_over_0.9,luck_share_percent,push_share_percent,deals
+matched to approved luck,5,100 to 76,0.15,0.16,0,0,1.5,0.7,12500
+matched to approved luck,5,75 to 51,0.16,0.19,0,0,5.7,2.4,11880
+matched to approved luck,5,50 to 26,0.16,0.20,0,0,8.3,3.5,9773
+matched to approved luck,5,25 to 11,0.18,0.23,0,0,12.1,5.3,5107
+matched to approved luck,5,10 to 7,0.25,0.35,1,0,15.5,7.8,1282
+matched to approved luck,5,6,0.29,0.43,3,0,8.1,6.1,306
+matched to approved luck,5,5,0.32,0.53,10,0,12.9,13.0,299
+matched to approved luck,5,4,0.36,0.68,18,1,19.5,27.0,277
+matched to approved luck,5,3,0.50,0.98,11,11,16.4,34.2,236
+matched to approved luck,10,100 to 76,0.15,0.18,0,0,3.0,0.7,12500
+matched to approved luck,10,75 to 51,0.16,0.22,0,0,9.5,2.3,12421
+matched to approved luck,10,50 to 26,0.17,0.23,0,0,12.4,3.0,12172
+matched to approved luck,10,25 to 11,0.19,0.28,0,0,14.4,3.9,7186
+matched to approved luck,10,10 to 7,0.29,0.42,3,0,15.5,6.1,1905
+matched to approved luck,10,6,0.31,0.49,9,0,7.3,6.0,474
+matched to approved luck,10,5,0.34,0.57,16,1,10.8,13.8,473
+matched to approved luck,10,4,0.38,0.72,19,1,15.1,29.8,466
+matched to approved luck,10,3,0.50,0.50,10,10,12.1,34.3,446
+doubling,5,100 to 76,0.14,0.15,0,0,0.8,0.5,12500
+doubling,5,75 to 51,0.15,0.16,0,0,3.0,1.7,11456
+doubling,5,50 to 26,0.15,0.17,0,0,5.0,2.8,8391
+doubling,5,25 to 11,0.16,0.20,0,0,9.7,5.4,3860
+doubling,5,10 to 7,0.21,0.28,0,0,13.8,7.7,938
+doubling,5,6,0.24,0.34,0,0,7.8,5.7,216
+doubling,5,5,0.28,0.38,2,0,12.7,11.7,198
+doubling,5,4,0.35,0.62,21,0,26.4,28.4,170
+doubling,5,3,0.49,0.49,9,9,20.9,36.1,125
+doubling,10,100 to 76,0.15,0.18,0,0,3.0,0.7,12500
+doubling,10,75 to 51,0.16,0.23,0,0,9.6,2.2,12434
+doubling,10,50 to 26,0.17,0.23,0,0,12.6,2.9,12273
+doubling,10,25 to 11,0.19,0.27,0,0,14.3,3.7,7278
+doubling,10,10 to 7,0.29,0.41,3,0,15.2,5.8,1932
+doubling,10,6,0.31,0.50,10,0,7.4,5.9,480
+doubling,10,5,0.35,0.58,17,1,10.9,14.2,479
+doubling,10,4,0.39,0.72,21,1,15.1,30.1,475
+doubling,10,3,0.50,0.75,10,10,12.0,34.5,456
+approved,5,100 to 76,0.15,0.16,0,0,1.4,1.4,12500
+approved,5,75 to 51,0.15,0.19,0,0,15.9,15.1,12101
+approved,5,50 to 26,0.15,0.20,1,0,21.2,19.2,10541
+approved,5,25 to 11,0.16,0.22,0,0,14.4,14.4,5436
+approved,5,10 to 7,0.20,0.32,3,0,16.6,18.9,1334
+approved,5,6,0.24,0.39,5,0,7.4,8.1,315
+approved,5,5,0.25,0.53,11,0,8.5,8.6,298
+approved,5,4,0.29,0.53,15,0,9.4,8.8,248
+approved,5,3,0.44,0.69,26,0,5.0,5.5,136
+approved,10,100 to 76,0.15,0.17,0,0,1.7,1.0,12500
+approved,10,75 to 51,0.16,0.21,0,0,10.0,7.5,12458
+approved,10,50 to 26,0.16,0.22,1,0,14.0,10.4,12326
+approved,10,25 to 11,0.18,0.26,1,0,13.3,10.1,7229
+approved,10,10 to 7,0.23,0.37,4,0,15.0,17.7,1904
+approved,10,6,0.27,0.53,13,0,8.3,10.3,471
+approved,10,5,0.32,0.58,17,0,11.1,13.1,467
+approved,10,4,0.35,0.59,32,0,14.9,15.4,460
+approved,10,3,0.49,0.94,25,25,11.7,14.6,404

@@ -3151,7 +3151,7 @@ Network `models/tetris-s40-60-40-160-steady40-103-short.bin`, played at 4,195,91
 | With 15 rows, where about 40% die within 100 pieces | 0.66, 0.64 | 2.05, 2.05 |
 
 - **The forecast** is a third weighing of the 64 numbers the points and the risk are read from, fitted by least squares. The 10,000-piece one reads high by 0.04 ± 0.015.
-- **What moves cost:** 15,000 moves of three careless players, each that wasn't the best played on from both landings. Where the forecast says 0.05, 0.15 and 0.36 Tetrises, 0.05 ± 0.02, 0.17 ± 0.02 and 0.35 ± 0.03 came. The 10,000-piece player had 3,600 moves, too few to say as much, and they agree.
+- **What moves cost:** 15,000 moves of three careless players, each that wasn't the best played on from both landings. Where the forecast says 0.05, 0.15 and 0.36 Tetrises, 0.05 ± 0.02, 0.17 ± 0.02 and 0.35 ± 0.03 came. For the 10,000-piece player it says somewhat too much: over 11,200 moves what came was 0.83 ± 0.05 of what it said. (I first wrote that they agreed, on 3,600 moves.) For the endless player that's 1.06 ± 0.05, with a fourth careless player in it.
 - **A player with its well on the left is charged 1.6 and 2.5 times too much,** as both networks keep theirs on the right. Valuing each board both ways round and taking the better cures it.
 - **Not known:** how any of this is for people's boards. The careless players are the networks themselves, choosing loosely.
 

@@ -346,6 +346,8 @@ The best move always costs 0. About 5% of moves would come out below 0, by 0.05 
 
 F is right move by move too, taking those three together: moves it calls 0.05 cost 0.05, 0.15 cost 0.17, and 0.36 cost 0.35. No fixed factor on V can do that, as the factor needed changes with the board.
 
+**For the 10,000-piece player F charges about a fifth too much.** Over 11,200 moves, what came was 0.83 ± 0.05 of what it said, against 1.06 ± 0.05 for the endless player. Multiply its tricks lost by 0.83. V / 1200 is still far worse there: 28 for 100 moves where F says 4.2 and 2.6 ± 0.4 came (7,600 moves).
+
 **The limits for grades need setting again.** Share of all moves that lose more than:
 
 | | 0.015 | 0.09 | 0.25 | 0.7 |

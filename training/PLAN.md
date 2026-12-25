@@ -4767,6 +4767,36 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 
 `tenteachers mixed` in [`src/tenteachers.c`](src/tenteachers.c).
 
+**Read 25 December, 17:04 UTC: the pick is one three-piece playout ending in the average's value.** Same boards and errors as in the table above ([every figure](results/tens/loss/teachers-average.csv), [`tools/tenteachers2.py`](tools/tenteachers2.py)):
+
+| Values | ms a landing | Error, by `d1` | Error, by the average | One playout's noise |
+|---|---:|---:|---:|---:|
+| Its value | 0.001, 0.004 | 5.7 | 5.2 | |
+| One piece on | 0.11, 0.38 | 3.5 | 3.3 | |
+| Two on | 0.75, 3.2 | 2.7 | 2.5 | |
+| Three-piece playouts | 0.74, 0.80 | 1.98 | **1.96** | 4.5, 5.3 |
+| Six-piece playouts | 1.5, 1.6 | 1.6 | 1.7 | 9.0, 9.5 |
+
+- **It's a near tie.** Ending in `d1`'s own value is only 0.4 errors behind, and the full judge can't tell the two apart (0.2). After three pieces it hardly matters whose value comes last.
+- **The average gains less on paper than in games** (6% more tens). [Turbo8 found](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed) that this kind of score ranks players badly, so it's no more than a guide here too.
+
+### Teaching perfect tens from the average of four (Turbo5, fixed 25 December, 17:25 UTC, before any of it was trained)
+
+**The question:** does a network taught by one three-piece playout a board, ending in the average's value, beat ordinary training from the same start in the same hours?
+
+- **The playout comes free.** The training games go on from every board anyway, so the target is the average's value three pieces on in the same game, with the luck of those pieces taken out by the learner's own chances (`TEACHER=1`, `TEACHERSTEPS=3` in [`src/zen.c`](src/zen.c)). An update takes 1.07 times an ordinary one, timed side by side, not 3.6 times as separate playouts would.
+- **What's different from the check:** these playouts deal kindly, with the odds put right by weights. The 4.5% was also only the noise between landings that share their pieces. On whole boards two targets in three are within 7 to 15% of the middle, and a few miss by far more. That's much like a trace of .875, which was a little worse than .5. So the noise could eat the gain.
+- **The average's level is about 25% below `d1`'s.** That changes no choice, as landings of a piece share it, but the first updates go into learning it.
+- **Checked:** with `d1` as its own teacher, held still, the targets one step short of this gave the same games and gradients as ordinary training. With three steps they differ from one piece on by -0.029 on average, about what `d1`'s own optimism of 0.007 a piece or so adds up to.
+- **Four runs from `d1`,** seeds 311 to 314, 82,400 updates each. That's the hours of 88,000 ordinary ones. All else is as in [Turbo7's long run](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read).
+- **The controls are Turbo7's eight:** four ordinary seeds and four with targets one piece further on, from the same start in the same hours. None has been read.
+- **Halfway,** at 41,000 updates: all four without search on the 400,000 development deals from 46,000,000. If their mean is behind `d1`'s, they stop. Nothing is picked there.
+- **At the end, without search:** the 400,000 deals from 48,000,000, read once, together with or after Turbo7's eight.
+  - **The teacher works** if the four's mean beats `d1` by over two errors.
+  - **It's the better teacher** if it beats the mean of the ordinary four by over two errors, by the deals and also by the spread between seeds. The same is given against the look-ahead four.
+- **Then with search,** if the first holds: the four on the 20,000 deals from 50,000,000 beside Turbo7's eight. The one with the most tens gets its ending taught, then plays `ten-ending-3` on 60,000 fresh deals from 58,000,000, luck out. Over two errors to be the new best.
+- **I expect** the first to hold by a little and the second to be close.
+
 The draft as it stood:
 
 By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.

@@ -6169,6 +6169,19 @@ A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. 
 
 **Trials beforehand:** two runs of 1,000 updates, at rates .0002 and .0005, seed 901, looked at without search on 3,000 games. They were 1.0 ± 0.8 pieces better and 1.0 ± 0.8 worse than the rule's player, too close to say anything, so I took the lower rate.
 
+**Read out 25 December, 22:50 UTC: both seeds pass, by 3.3 and 3.2 ± 0.25 pieces, but part of what they do is no use: they top out on purpose.** Topped out 6.9 and 6.6% against the rule's 2.3%, and over half of those before the first Tetris. When a race starts badly, starting over is worth more by the objective than playing on, so the network stacks one column to the top in a few pieces. In the real mode that ends the race. [The test](results/race-to-ten/first-test.csv).
+
+### Again, with a top-out that never pays (fixed 25 December, 23:00 UTC, before its training and before any game of its test)
+
+**The price:** a top-out costs starting over and 150 pieces more, about a second race. `EXTRA=150` in [`src/totens.c`](src/totens.c). By a look on 3,000 deals from 400,000, giving seed 1's network that price only when it plays already stops it: topped out 2.8%, not 7.7%, where the rule's player has 2.4%, and still 2.9 ± 0.7 pieces fewer to a finish. Prices of 50, 150 and 500 play alike. [All of them](results/race-to-ten/price-look.csv).
+
+**Trained again** from the same start with that price in the targets too: seeds 1 and 2, 6,000 updates, all else the same.
+
+**The test:** 20,000 fresh deals from 3,000,000 with the app's search, for the rule's player, both new seeds, and the first round's seed 1 played with the price. Read once. Pieces to a finish are counted as before, restarts and nothing extra, so the number means the same as in the first test.
+
+- **A network passes** if it saves at least 1.5 pieces by over three standard errors, and its share topped out isn't above the rule's by over two standard errors.
+- **The one with the fewest pieces to a finish among those that pass goes to the app.** If none does, the rule is the answer.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

@@ -5399,3 +5399,12 @@ Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every
 - **The best rule with the same push at every deal,** worked out in the same way, is played too, 4,000 hunts a level on the same deals. On paper it makes fewer tens than today's: 1.7, 3.2 and 12.9% at +1, +2 and +5.
 - **For a phone:** the table can be small, and the rule needs only the seven chances the app works out already. How small is looked at after the test.
 - **Limits:** hunts only, above 0 only. Points games and levels below 0 come later, by Turbo6.
+
+## The same push for every hunt, played (fixed 25 December, 08:55 UTC, after 1,000 hunts a level to try the program, before any that count)
+
+[The full solve with the budget left](RESULTS.md#the-same-push-in-every-hunt), from its table, on 10,000 hunts a level at +1, +2, +5, +10, +20, -1, -2 and -5: deals 700,000 to 709,999, those of the approved rule's table, same player and solver, never told of any luck. Read once. It takes the place of the test of the averaged rule with a price, which is paused.
+
+- **Below 0** the x that makes V smallest is played, from a table made twice: once from the hunts there are, then again with 2,000 hunts a level of its own, on deals 650,000 on.
+- **Reported:** tens, push and what's left of the budget; each hunt's largest single deal, the median and the 99th percentile, beside the approved rule's at +5 and +10 (1,000 of its hunts played again with every deal kept); and how unlikely the luck dealt was, as 1 in N.
+- **The exact search** is played. The short solver lost 0.00002 to 0.00005 of V a deal at +5 to +20 in 60 hunts each, and at most 0.04 in one deal.
+

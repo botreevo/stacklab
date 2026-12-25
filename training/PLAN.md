@@ -4823,3 +4823,7 @@ How good can a fast player be at 10,000 pieces, and is there a worthwhile one wi
 - **Times:** at the end, all settings in turns on six races of block 60, one job at a time on a quiet machine, in one session. Stored rows are timed with today's builds, which play the same moves.
 - **My guess:** greedy loses over 100, 0.1 ms about 20, 0.4 ms under 5; close160 leads by 2 to 3; each close look leads ordinary search at its time by 1 to 3, mostly unsettled at this error.
 - **Cost:** about 2 core-hours to pick, 11 to race. Four cores, about 3½ hours in all.
+
+**The fast settings, picked 25 December, 05:08 UTC, before any race on the curve's blocks:** `near100` (675.3 ± 1.2 on block 24), `near250c13` (684.2 ± 1.1) and `near250c80` (690.1 ± 1.3). The first beat its rivals by nothing measurable, the third by 4.5 ± 1.9 or more. As the best of several they're flattered there. [All eleven](results/deep-curve/pick.txt).
+
+Taking the luck out costs about 3.4 seconds a race, which I hadn't counted, so it's nearer 15 core-hours than 11.

@@ -1,0 +1,11 @@
+// node tools/tenlast.js LIMIT MS SLOWED OUT.csv POSITIONS.json...: what the best player loses with a time limit near the end, and how long it takes. In Chromium (playwright), slowed SLOWED times. LIMIT: boards. MS: 0 for no time limit
+// POSITIONS: from src/tenlast.c. A line a position: pieces left, its weight, the best chance there is, the chance after the landing played, the chance shown, milliseconds for `play`, then for `best` and `chance` by themselves
+const {chromium}=require('playwright'),fs=require('fs'),D=__dirname+'/../app-luck/',[limit,ms,slowed]=process.argv.slice(2,5).map(Number);
+(async()=>{const b=await chromium.launch(),p=await b.newPage(),s=await p.context().newCDPSession(p);p.setDefaultTimeout(0);await p.addScriptTag({content:fs.readFileSync(D+'ten-luck.js','utf8')});
+const L=process.argv.slice(6).flatMap(f=>fs.readFileSync(f,'utf8').trim().split('\n').map(l=>JSON.parse(l))),out=['left,weight,best_chance,played_chance,shown,play_ms,best_ms,chance_ms'];
+// each of the three in its own pass over the positions, with a fresh start, so that none has another's work to use
+const fresh=()=>p.evaluate(([w,q])=>{window.ten=makeTenLuck(new Uint8Array(w),new Uint8Array(q));},[[...fs.readFileSync(D+'ten-value.weights')],[...fs.readFileSync(D+'ten-pruner-16.weights')]]);
+const ask=(x,what)=>p.evaluate(([x,limit,ms,what])=>{const at={board:x.board,left:x.left,tetrises:x.tetrises},t=performance.now(),a=what==='chance'?ten.chance(at,ms||undefined):ten[what](at,x.piece,limit,.03,ms||undefined);return{ms:(performance.now()-t).toFixed(0),rows:a&&a.rows&&a.rows.join(),chance:a&&a.chance};},[{board:x.board,left:x.left,tetrises:x.tetrises,piece:x.piece},limit,ms,what]);
+const R=L.map(()=>({}));for(const what of ['play','best','chance']){await s.send('Emulation.setCPUThrottlingRate',{rate:1});await fresh();for(const x of L.slice(-10))await ask(x,what);await s.send('Emulation.setCPUThrottlingRate',{rate:slowed});for(let i=0;i<L.length;i++)R[i][what]=await ask(L[i],what);}
+L.forEach((x,i)=>{const r=R[i],V=new Map(x.landings.map(a=>[a[0].join(),a[1]]));out.push([x.left,(1/x.take).toPrecision(5),Math.max(0,...V.values()),V.get(r.play.rows)||0,r.play.chance?r.play.chance.toPrecision(6):0,r.play.ms,r.best.ms,r.chance.ms].join());});fs.writeFileSync(process.argv[5],out.join('\n')+'\n');
+await b.close();})();

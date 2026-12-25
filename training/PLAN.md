@@ -4633,6 +4633,8 @@ Asked by the coordinator. [Most of what's lost is in the network's values](RESUL
 
 **One clean test of `d1+d2+L2+R8` (fixed 16:19 UTC, before any of its deals; agreed by the coordinator, played by Turbo5).** It plays `d1` without search on 400,000 fresh deals from 54,000,000, all played before any is read, once. **It passes if it's ahead by over two errors of the paired difference.** `L2` is the larger network halfway, at 3,200 updates, as it was in the first games, and not its later one. If it passes, step 3 goes on with this mix as the teacher, by Turbo5. If it doesn't, this closes.
 
+**It passes** (16:49 UTC): +0.036 ± 0.009 points on 0.582%, [3.8 errors](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed). The average joins [the choice of a teacher](#can-averages-of-short-playouts-teach-the-perfect-ten-network-draft-by-turbo2-25-december-asked-by-the-coordinator).
+
 **Expected:** a fifth to a third of the error gone with a mix that includes another family, less within one. At 340 pieces averages gained about a point of the most possible without search, and nothing with it.
 
 [`src/tenmix.c`](src/tenmix.c), [`tools/tenmix.py`](tools/tenmix.py).

@@ -24,7 +24,7 @@ int main(int argc,char**argv){
   static Board a[MAXC];float u[MAXC];int at[5],k=0,m=choices(&b,mix64(z)%7,a);for(int j=0;j<m;j++)u[j]=value(a[j],n);
   for(;k<5&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]<=0||(k&&u[i]<value(a[at[0]],n)*expf(-1.5)))break;at[k]=i;u[i]=-1;}
   if(k<2)continue;static Landing l[5];double now_[5],then[5],top=0,high=0;float known;int dull=0;
-  for(int i=0;i<k;i++){dull|=tenKnown(a+at[i],n,&known);now_[i]=lookKeep(a+at[i],n,1,l[i].leaf);off=fmax(off,fabs(now_[i]/fmax(1e-9,lookOn(a+at[i],n,1,shape))-1));if(now_[i]>top)top=now_[i];}
+  for(int i=0;i<k;i++){dull|=tenKnown(a+at[i],n,&known);now_[i]=lookKeep(a+at[i],n,1,l[i].leaf);double same=lookOn(a+at[i],n,1,shape);off=fmax(off,fabs(now_[i]-same)/fmax(1e-9,same));if(now_[i]>top)top=now_[i];}
   if(dull||top<=0)continue;
   for(int i=0;i<k;i++){then[i]=0;if(now_[i]<top*exp(-near-.35))continue;for(int j=0;j<49;j++){Leaf*e=l[i].leaf+j;if(e->left>0){Board x={0};for(int y=0;y<20;y++)for(int t=0;t<10;t++)if(e->rows[y]>>(9-t)&1)flip(&x,y,t);int full=4*e->left;for(int y=0;y<20;y++)full+=__builtin_popcount(e->rows[y]);assert(full%40==0);x.tetrises=10-full/40;assert(fabsf(value(x,e->left)/e->own-1)<1e-3);e->label=lookOn(&x,e->left,1,shape);}else e->label=e->own;then[i]+=e->label/49;}if(then[i]>high)high=then[i];}
   int many=0;for(int i=0;i<k;i++)if(now_[i]>=top*exp(-near)||then[i]>=high*exp(-near))at[many++]=i;if(many<2)continue;kept++;

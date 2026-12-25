@@ -5200,6 +5200,13 @@ The rule: a hunt starts with 100 x (.0425 x level)^2 of push. V(board, b) is the
 
 From here: a second round adds 10,000 hunts dealt by round one with a budget of their own each, and trains from random weights again on everything. Settled when a round moves tens by no more than two errors at any level, on the same 1,000 hunts from 610,000. The settled one goes to Turbo8 once, for 10,000 hunts a level from 700,000, beside its table. If the second round isn't settled, a third.
 
+**What came of it (25 December, 10:35 UTC).** Settled in two rounds: 2.7, 6.7, 41.0, 95.9 and 99.8% at +1, +2, +5, +10 and +20 after one, 2.7, 7.0, 40.8, 94.9 and 99.6 after two. The same without the board's hidden numbers, by the ten's chance and pieces to come alone: 2.8, 6.0, 42.1, 96.2 and 99.9. No difference is over two errors, so the details go.
+
+- **The small one,** `results/luck/trained/small-1.bin` ([`src/dealv.h`](src/dealv.h), [`src/dealvtrain.c`](src/dealvtrain.c)): 573 weights, 2.3 KB, or 1.1 in half precision. One network and one rule above and below level 0, trained from random weights in 3 minutes. 2.9, 6.3, 43.5, 96.1 and 99.9% on the same hunts, and 0.14, 0 and 0% at -1, -2 and -5, where an even deal makes about 1%.
+- **Near 0** (`small-1-near-0.csv`): the push of a deal goes to nothing in a straight line from both sides. Its slope is 12% steeper below 0 than above, which nothing in the rule asks for: the two sides learn their curves apart.
+- **V was too hopeful:** 49 expected at +5, 41 played. The dealer picks the boards it reaches with little left, and picks what V overrates. Training on the push really left, and weighing errors by the push left alone, brought it down late in the hunt, not at the start. It bought no tens that show.
+- `budget-2.bin` came from the first `pursetrain.c`, commit fab5c4ea, seed 2, on 34,000 hunts. The other two from the code as it stands, on the same hunts.
+
 ## Luck in hunts by the chance itself: odds of 1 + K q (fixed 25 December, 06:40 UTC, before any game with this rule)
 
 By Turbo5, asked by the coordinator: the first candidate under [target B](#what-counts-decided-by-andrew-23-december-sydney). Does it make more perfect tens than [the approved design](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) for the same push?

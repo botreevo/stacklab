@@ -5012,6 +5012,8 @@ How good is the 1,000-piece record player with less time, or more? And do we alr
 
 Asked by the coordinator. The [first check](#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc) saw 48 deaths where 50.5 were expected, 1.05 ± 0.16, and nearly all of the 40% record's range, 27.0 to 52.6M, is that ± 0.16. Two parts, because the same network at a second rate is out of reach: at a thousandth of its price a death takes 4.9 million pieces, over half a core-hour.
 
+**Part 1 is on hold (25 December, 06:38 UTC), as perfect tens and dealing luck now come first ([point 18](#what-counts-decided-by-andrew-23-december-sydney)).** No game of it has been counted. To play it: `tools/reallives.sh OUT.csv WORKDIR H64 571001 571272`, whose test is stream 171000 at `PIECES=250000`: 0 deaths, 15,996 Tetrises, 99,997 lines. Its estimate is in: 3.24 million pieces a life ± 3.8%, so 84 deaths expected.
+
 **1. The new page's high network at 64%, row H64 of [`twonets.sh`](tools/twonets.sh).** Another network, pruner line and rate, and the one whose lives the page will quote. (First written for the present one, row P64, at 200 expected deaths and 7.6 core-hours. Changed at 05:03 UTC, before any piece was played, at the coordinator's asking and by cost: this fits in 12 core-hours. Three of H64's four estimate seeds had been seen, and no real play.)
 
 - **The estimate comes first:** seeds 171 to 174 in [H64.csv](results/two-networks/), pooled by their errors on the logarithm as in the first check. It should come out near ± 4%.

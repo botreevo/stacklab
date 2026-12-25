@@ -4769,6 +4769,13 @@ By Turbo5, asked by the coordinator. The [43 million player](RESULTS.md#43-milli
 
 Times are six rounds in turns on one idle core of a slower machine than the budgets were named on, evened out by each round's mean, with errors of 1 to 3.5 µs. All are within 5% of each other. Rates are 2 million pieces of play seed 61. The coordinator agreed to 12 to 20 more core-hours for seeds 71 and 72, and is asked again before 73 to 80.
 
+**An extra benchmark setting, added 25 December, 06:10 UTC, after reading seeds 71 and 72.** It changes none of the marks or verdicts above. At about 0.1 ms, 51,898 weights came out at 1.15 times the benchmark (0.86–1.54), not settled. But there the ladder gives the benchmark only more boards judged one ahead, and that took it from 12.0M to just 12.4M Tetrises a life, while 51,898 already looks two ahead on its riskiest boards. So the benchmark may simply be spending its time badly.
+
+- **The setting:** the benchmark's search at 0.07 ms, one ahead above -14.985, with two ahead (three replies) above a line as low as the time allows. The line is set by time alone, to within 5% of 51,898's in turns on one idle core, and the price by the rate on play seed 61, 40.0 ± 0.5%. Both before any life.
+- **Lives:** seeds 71 and 72, as for the rest.
+- **If its Tetrises a life over 51,898's has a 95% range above 1,** I stop: that network isn't as good in equal time, and seeds 73 to 80 are skipped.
+- **If not,** seeds 73 to 80 for 51,898 and whichever benchmark setting has the longer life after two seeds, at 0.1 ms only. The result is then read on those eight by the marks above, as the first two chose what to run. The coordinator has agreed to this.
+
 ## The simplest from-scratch player for 1,000 pieces (fixed 24 December, 22:23 UTC, before any of its prices, training or races but a throwaway seed to try the programs)
 
 By Turbo10, asked by the coordinator. [One command](RECIPE.md) makes a 340-piece player from random weights that is 0.19 Tetrises behind the record there. What's the least to change for races of 1,000? The [record](RESULTS.md#1000-pieces-confirmed), 72.23, comes at the end of a long chain of older networks.
@@ -5011,6 +5018,7 @@ Asked by the coordinator. The [first check](#do-the-long-lives-estimates-hold-fo
 - **The estimate:** seeds 59 to 62 as 57 and 58 were done ([`diesestimate.sh`](tools/diesestimate.sh)), and all six pooled by their errors on the logarithm. It runs beside the real play to save time. Neither depends on the other, both are of fixed size, and no death is counted until all four seeds are in.
 - **Real play:** 138 million pieces more, streams 158001 to 158138, pooled with the first 46 by adding up deaths and pieces. About 200 deaths in 184 million pieces. All of it counts.
 - **It holds** if played over estimated is within two joint errors of 1, about 9% each.
+  **The estimate is in (06:13 UTC, before any new death was counted):** 914,000 pieces a life ± 4.7%, all six seeds, which agree with each other. The four new ones alone make 916,000 and the first two made 911,000. So 201 deaths are expected in the 184 million pieces, joint error 8.5%, and it holds with 167 to 235. [Data](results/real-lives/estimates-59-62.csv).
 - **Then the 40% record's range is given again** with this part's error in place of the first check's. If it doesn't hold, the estimate isn't multiplied by the ratio, as before.
 - **Cost:** about 24 core-hours: 19 of play and 5 of estimates. Agreed by the coordinator. The ratio is quoted with its error whichever way it falls, and if it's over two errors from 1 the coordinator hears before anything else is quoted from the method.
 

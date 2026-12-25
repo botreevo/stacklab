@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 08:16. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 are winding down** (Andrew, 25 December): they finish what they have under way and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 08:58. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 are winding down** (Andrew, 25 December): they finish what they have under way and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -16,19 +16,19 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 |---|---|---|---|
 | Turbo7 | **A:** a stronger perfect-ten network: practice on kind deals against longer training. Done: its 200,000-update endless network is trained, not judged | The winner trained ~100,000 updates, then a larger network | ~09:10 on the 25th |
 | Turbo1 | **C: one shared first part for every goal.** 27 fits on frozen first parts, running since 07:47. Done: the endless estimate holds against real deaths, 202 where 201 were expected | A first part trained on several goals together, if it looks promising | ~11:00 on the 25th |
-| Turbo2 | Seeds 134 to 137 for Turbo9, then **A:** short playouts on near ties, on positions first | Whole games, if it gains 5% | ~09:45 on the 25th |
+| Turbo2 | **A:** short playouts at near ties, on positions first | Whole games, if it gains 5% | positions ~11:00 on the 25th |
 | Turbo3 | Turbo1's streams, then **A:** perfect tens against time a move, four kinds of search | Confirming the best setting | 5.7 ms ~12:00, all ~17:00 on the 25th |
-| Turbo6 | Four of the seeds that judge Turbo9's one endless network. Done: a perfect learner's ceiling for the win player, 2.90 ± 0.25 points; teaching it stays parked | **B:** the same for points games, -20 to +20; and how a budget could work in endless play, which has no last piece | first look ~10:00 on the 25th |
-| Turbo4 | **A:** perfect tens from random weights; first, whether training for them gets going at all. Done: [the endless life against training](RESULTS.md) | Kind deals against even ones, then the longer run | ~08:45 on the 25th |
-| Turbo5 | **B: the chance of a ten under luck, learned by a small network and fed back into the approved rule,** chance against its logarithm | The budget left as an input, if Turbo8's paper answer says so | first looks ~08:50 and ~09:15 on the 25th |
-| Turbo8 | **B: the same push every game,** a budget a hunt, worked out on paper against today's averaged push | The best rule's 10,000 hunts a level; judging Turbo5's dealers; the 1,000-piece curve | to be given |
+| Turbo6 | Four of the seeds that judge Turbo9's one endless network. Done: a perfect learner's ceiling for the win player, 2.90 ± 0.25 points; teaching it stays parked | **B:** a topped-up allowance for points games and endless play, against the fixed strength at the same push: +5, -5, +20 | first look ~10:15, the allowance ~11:00 on the 25th |
+| Turbo4 | **A:** perfect tens from random weights: four new seeds, with and without giving up on lost boards | Kind deals against even ones, then the longer run | ~09:20 on the 25th |
+| Turbo5 | **B: a small network for the chance of a ten with this much budget left,** for the full solve | Turbo8 judges it against its table | first look to be given |
+| Turbo8 | **B: the same push every hunt,** full solve: 10,000 hunts a level, -5 to +20, from its table | Judging Turbo5's dealer; then the 1,000-piece curve | ~10:40 on the 25th |
 | Turbo9 | **One endless network for 15 to 64% Tetrises,** trained; being judged at 40% with search. The short pair just missed its rule; the coordinator let the long run go as an exception, once. Final marks unchanged | Stops when this is done. If the network misses, one of Turbo1 to 8 runs the three short runs to find which cause | ~08:30 on the 25th |
 | Turbo10 | The real-deaths check with Turbo1. Done: **the simplest player for 1,000 pieces is the 340 recipe as it is,** 71.53 of 100 against the record's 72.23; practising at 1,000 pieces makes 70.37 | Stops when this is done | ~08:00 on the 25th |
-| Turbo11 | **One curve of Tetrises against time a move at 10,000 pieces,** from no search to ~4 ms, the record's network throughout, 512 development races. Done: **new record at 10,000 pieces,** three ahead at close calls, +2.6 ± 0.4 in no more time; two replay seeds for Turbo14 | Stops when this is done | ~09:15 on the 25th |
+| Turbo11 | Finished, stopped until Andrew says otherwise. The 10,000-piece curve: nothing gained past about 1 ms a move | - | - |
 | Turbo12 | **A price of 30 on dying on three new seeds,** by Turbo15's plan; training since 06:13 | Stops when this is done. Three more seeds wait | ~10:30 on the 25th |
 | Turbo13 | Finished and stopped: the new perfect-ten player, with a 3-second limit | Nothing, until Andrew says so | done |
 | Turbo14 | **Stopped, waiting for word from Andrew.** Done: how small the 40% endless network can be. None shown to match 115,670 weights in equal time; 51,898 not settled, 0.79 times the life (0.58 to 1.07); 13,342 makes 7.0M Tetrises a life | Nothing queued. Unplayed: seeds 73 to 80 for 51,898, and a second network that size | Stopped, 25th |
-| Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** practice games that start again from an empty board, and the cause of the plan-1,000 collapse. Done: the plan of 500 at 105,600 updates is 51.5 ± 2.3 Tetrises behind the record player, no clear gain over half the training | Stops when this is done. Races of Turbo10's two networks at 10,000 pieces wait | ~10:15 on the 25th |
+| Turbo15 | **Stopped, waiting for word from Andrew.** Done: [where the simplest 10,000-piece recipe stands](RECIPE.md#where-the-simplest-10000-piece-recipe-stands): a plan of 500, 55 ± 7 Tetrises behind the older record player on three new seeds. Practising from empty doesn't help it (−9.9 ± 3.4, one seed) | Nothing queued. Not run: Turbo10's two plan-1,000 networks at 10,000 pieces | Stopped, 25th |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

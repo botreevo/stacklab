@@ -91,6 +91,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 48,000,000 | Turbo7: the long run's networks without search, 400,000 fresh deals, read once |
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
+| 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
 | 58,000,000 | Turbo8: kept for a network taught by an average of several, 400,000 without search. Not played yet |
 | 59,000,000 | Turbo2: 2,000 for development |

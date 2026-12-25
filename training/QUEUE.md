@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 13:27. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 13:58. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -17,11 +17,11 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo7 | k2, d1 and d2 with full search | If d1's gain survives: the 10-hour run, two seeds with targets one piece further on, two ordinary controls | ~14:30 |
 | Turbo1 | **C: one shared first part, trained by all three goals at once,** and a new goal on top of it. Done: borrowing one goal's finished layers fails, 1 of 6 pairings passed | A first part trained on several goals together, if it looks promising | ~15:30 on the 25th |
 | Turbo2 | **A:** half of the 40 ms run of perfect tens against time a move. Done: short playouts at near ties are closed, 2.3 ± 2.7% | Teach d1 and d2 the ending, pick the best of k2, d1 and d2 from Turbo7's games, then the record attempt on 60,000 fresh deals from 57,000,000, with Turbo6 | 40 ms ~14:15; record ~17:15 |
-| Turbo3 | **A:** perfect tens against time a move: the 40 ms run, then timing. Done: nearly flat from 3 ms; 10 to 11 ms gains 1 to 3% at most | Confirming a setting, if one passes | ~15:30 on the 25th |
-| Turbo6 | Perfect tens: today's best player on the record attempt's 60,000 deals (57,000,000 on). Pieces per ten with restarts is closed: little to gain | Half of the new player's games on the same deals. The luck runs wait for Andrew's choice | ~17:15 |
+| Turbo3 | Perfect tens: timing and write-up of the time curve. The 42 ms player leads today's best on 10,000 deals (1.155 against 1.085%, 4.1 errors) | Confirmation on 40,000 fresh deals from 56,000,000, today's games first; a second machine when one is free | write-up ~15:30; confirmation ~01:30 |
+| Turbo6 | Perfect tens: today's best player on half of the record attempt's deals (57,000,000 to 57,029,999), and teaching d1 and d2 the ending | Half of the new player's games on the same deals. The luck runs wait for Andrew's choice | endings ~14:40, games ~15:15 |
 | Turbo4 | **A:** from random weights: rows only against rows with columns at equal core-hours. Done: kind deals help only early on | The longer run, and a falling finish | ~14:00 on the 25th |
 | Turbo5 | **A:** a larger network for tens, 115,670 weights, taught by the best one, two seeds beside two of today's size. Done: both luck rules hold up with a weaker player | Whichever luck rule Andrew chooses | first check ~13:45, final ~16:30 on the 25th |
-| Turbo8 | **A:** where today's best player loses its tens, by pieces to come. The 1,000-piece curve's games are nearly in | Whichever luck rule Andrew chooses | ~15:30 on the 25th |
+| Turbo8 | Where perfect tens are lost, about 3,000 positions. The 1,000-piece curve is done | Next from its own findings | ~15:30 |
 | Turbo9 | **Stopped, waiting for word from Andrew.** Done: one endless network for 15 to 64% misses at 40%, 0.77 times the record's life (0.69 to 0.87) | The three short runs that would say why are ready, not started | done |
 | Turbo10 | The real-deaths check with Turbo1. Done: **the simplest player for 1,000 pieces is the 340 recipe as it is,** 71.53 of 100 against the record's 72.23; practising at 1,000 pieces makes 70.37 | Stops when this is done | ~08:00 on the 25th |
 | Turbo11 | Finished, stopped until Andrew says otherwise. The 10,000-piece curve: nothing gained past about 1 ms a move | - | - |

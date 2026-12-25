@@ -4041,11 +4041,11 @@ The middle four are at the full learning rate, so they compare with each other a
 
 **Settings for 40%, fixed 06:09 UTC before any life:** 4.53 million Tetrises a life, every board one ahead, two ahead above a log risk of -11.7, whole search above -10, the pruner of the parent's rows, the usual levels and `TIMES=10,20,20,20` as in those rows. It plays at 40.05% over 2M pieces and takes 0.984 of the parent's time a move, five rounds turn about on one idle core ([times](results/every-rate/long-times-40.csv)). Seeds 131 to 140, all ten, on three machines. If its rate over all of them is more than half a point from 40%, its price is put right and they're played again. Pooled by inverse variance in logs, as the parent's were. 60, 64, 20 and 30% get their settings only if this passes.
 
-**If 40% misses: which of two causes? (marks fixed 06:20 UTC, before the 40% result and before any of these runs; approved by the coordinator 06:13)** Either too few of the training games are at low rates, where deaths are rare, or the two ends compete for room in one network. Three runs from the finished network, 5,000 updates each, the rate falling over the last 1,250, `RAMP=200`, seed 3. They differ only in the games they train on (`NEAR`, new in `selfprice.c`):
+**If 40% misses: which of two causes? (marks fixed 06:16 UTC, before the 40% result and before any of these runs; approved by the coordinator 06:13)** Either too few of the training games are at low rates, where deaths are rare, or the two ends compete for room in one network. Three runs from the finished network, 5,000 updates each, the rate falling over the last 1,250, `RAMP=200`, seed 3. They differ only in the games they train on (`NEAR`, new in `selfprice.c`):
 
 | Run | Prices drawn |
 |---|---|
-| now | as now: 10 of the 64 settings, or 16% of draws, are worth 1 to 10 million Tetrises, about 47 to 33% without search |
+| now | as now: 10 of the 64 settings, or 16% of draws, are worth 1 to 10 million Tetrises, about 46 to 33% without search in the short network |
 | half | half the draws from those 10, half as now |
 | only | all from those 10 |
 

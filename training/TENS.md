@@ -2,9 +2,9 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending.
 
-**The strongest player makes [1.184 ± 0.006%](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move)** (25 December, 19:25 UTC), at 34 ms a move: `fourth40` in [`tentime.txt`](tools/tentime.txt) with the network below.
+**The strongest player makes [1.184 ± 0.006%](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move)** (25 December, 19:25 UTC), at 22 ms a move with [the fast program](RESULTS.md#the-same-perfect-ten-players-in-about-07-of-the-time), 34 with the ordinary one: `fourth40` in [`tentime.txt`](tools/tentime.txt) with the network below.
 
-**The best at about 4 ms a move makes 1.139 ± 0.005%, [3.6 ± 0.7% more tens](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens) than the one before, 1.101% on the same deals** (25 December, 15:48 UTC). The network is [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin). "Today's player" below is the one before, with [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin) and otherwise the same. It looks two pieces ahead, a third on near ties, and counts the end exactly from 9 to come. In files where it matters:
+**The best at about 3 ms a move (3.2 with the fast program, 4.4 with the ordinary one) makes 1.139 ± 0.005%, [3.6 ± 0.7% more tens](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens) than the one before, 1.101% on the same deals** (25 December, 15:48 UTC). The network is [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin). "Today's player" below is the one before, with [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin) and otherwise the same. It looks two pieces ahead, a third on near ties, and counts the end exactly from 9 to come. In files where it matters:
 
 | | |
 |---|---|
@@ -77,6 +77,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **The pruner thinks in the 130-line game.** `lines = max(1, (cells + 4n - 60) / 10)`.
 - **The near-tie width of 3%** was picked from ten on the same positions that showed its gain.
 - **A live % belongs to one player.** Change how it plays and it has to be fitted and tested again.
+- **The fast program is the default** in [`tools/tentime.sh`](tools/tentime.sh) from 25 December, 22:55 UTC. It needs AVX-512, and without it the ordinary one is built by itself. It repeats the ordinary one's games exactly (1,000 of today's search, 250 of `fourth40`) in 0.71 and 0.65 of the time. `SWIFT=0` asks for the ordinary one. A folder keeps the program it began with, so runs under way don't change. **Times a move from before that are the ordinary program's:** today's search is 4.4 ms there and 3.2 in the fast one, so never compare across the two.
 - **After a change to the player, first check** that 200 games without the new option are byte for byte the same.
 
 ## Seeds of deals
@@ -100,6 +101,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 58,000,000 | Turbo5: a network taught by the average of four against `ten-ending-3`, with search, 60,000. Not played yet |
 | 59,000,000 | Turbo2: 2,000 for development |
 | 59,100,000 | Turbo3: networks taught the boards where the search ends, and `d1`, with search, 40,000 to 59,139,999, development, only if the first 20,000 leave it open |
+| 59,200,000 | Turbo8: 12,000 games of `ten-ending-3` with today's search, only for the boards they pass through (sharing the search time), to 59,211,999. No result of theirs is read |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

@@ -2,6 +2,8 @@
      tenleaves MODEL SHARE NAME OUT     NAME.claims and NAME.boards: positions from src/tenplay.c's games. One with chance v is taken with the chance min(1, SHARE x v), with a random next piece.
    Of its landings the best 5 within 1.5 in the log of the chance are looked at two pieces on, as today's player does first. Those within NEAR (.15) of the best, by that look or by the labels', are kept, if they're two or more.
    Each is written as one Landing: the 49 boards the look ends on (the next piece, then the one after), the network's own value of each and its value two pieces on from there, looked at in the same way. The table counts the last ten pieces.
+   PLAYS=8: lessons from playouts in place of labels (then label is own). Each kept landing is played on 8 times for STEPS (6) pieces by the network alone, rivals with the same pieces, ending in its value, the luck of the pieces taken out.
+   OUT.plays has two float32 a landing: the means of the odd ones and of the even ones, 100,000 x the chance.
    Built and set as src/tentime.c, with SHAPE1. Boards with fewer than 14 to come are left out. */
 #define main timeMain
 #include "tentime.c"
@@ -17,17 +19,18 @@ static float lookKeep(const Board*b,int n,int more,Leaf*out){ // lookOn, but it 
  return sum/7;}
 int main(int argc,char**argv){
  assert(argc==5);char*mine[]={0,0,argv[1]};setup(3,mine);tenSetup();searchSetup();held=calloc(1<<HeldBits,sizeof*held);shapeOf(shape,getenv("SHAPE1"),1);shape[0].id=1;
- double portion=atof(argv[2]),near=getenv("NEAR")?atof(getenv("NEAR")):.15,off=0;char name[400];snprintf(name,400,"%s.claims",argv[3]);FILE*c=fopen(name,"rb");snprintf(name,400,"%s.boards",argv[3]);FILE*g=fopen(name,"rb"),*o=fopen(argv[4],"wb");assert(c&&g&&o);
+ int plays=getenv("PLAYS")?atoi(getenv("PLAYS")):0,steps=getenv("STEPS")?atoi(getenv("STEPS")):6;FILE*y=0;if(plays){char n2[400];snprintf(n2,400,"%s.plays",argv[4]);y=fopen(n2,"wb");assert(y);}uint64_t file=0;for(char*x=argv[3];*x;x++)file=mix64(file^(unsigned char)*x);double portion=atof(argv[2]),near=getenv("NEAR")?atof(getenv("NEAR")):.15,off=0;char name[400];snprintf(name,400,"%s.claims",argv[3]);FILE*c=fopen(name,"rb");snprintf(name,400,"%s.boards",argv[3]);FILE*g=fopen(name,"rb"),*o=fopen(argv[4],"wb");assert(c&&g&&o);
  float s[3];uint16_t w[20];int id=0;long asked=0,kept=0,landings=0;
  while(fread(s,12,1,c)==1){assert(fread(w,40,1,g)==1);id++;if(s[0]<14)continue;double v=12.25*s[1],take=fmin(1,portion*v);uint64_t z=mix64(id*1000003ull+mix64(0x1eaf));if((z>>11)*0x1p-53>=take)continue;
   int n=s[0]-1,cells=4*(n+1);Board b={0};for(int y=0;y<20;y++)for(int t=0;t<10;t++)if(w[y]>>(9-t)&1)flip(&b,y,t),cells++;assert(cells%40==0);b.tetrises=10-cells/40;asked++;
   static Board a[MAXC];float u[MAXC];int at[5],k=0,m=choices(&b,mix64(z)%7,a);for(int j=0;j<m;j++)u[j]=value(a[j],n);
   for(;k<5&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]<=0||(k&&u[i]<value(a[at[0]],n)*expf(-1.5)))break;at[k]=i;u[i]=-1;}
   if(k<2)continue;static Landing l[5];double now_[5],then[5],top=0,high=0;float known;int dull=0;
-  for(int i=0;i<k;i++){dull|=tenKnown(a+at[i],n,&known);now_[i]=lookKeep(a+at[i],n,1,l[i].leaf);off=fmax(off,fabs(now_[i]/fmax(1e-9,lookOn(a+at[i],n,1,shape))-1));if(now_[i]>top)top=now_[i];}
+  for(int i=0;i<k;i++){dull|=tenKnown(a+at[i],n,&known);now_[i]=lookKeep(a+at[i],n,1,l[i].leaf);double same=lookOn(a+at[i],n,1,shape);off=fmax(off,fabs(now_[i]-same)/fmax(1e-9,same));if(now_[i]>top)top=now_[i];}
   if(dull||top<=0)continue;
-  for(int i=0;i<k;i++){then[i]=0;if(now_[i]<top*exp(-near-.35))continue;for(int j=0;j<49;j++){Leaf*e=l[i].leaf+j;if(e->left>0){Board x={0};for(int y=0;y<20;y++)for(int t=0;t<10;t++)if(e->rows[y]>>(9-t)&1)flip(&x,y,t);int full=4*e->left;for(int y=0;y<20;y++)full+=__builtin_popcount(e->rows[y]);assert(full%40==0);x.tetrises=10-full/40;assert(fabsf(value(x,e->left)/e->own-1)<1e-3);e->label=lookOn(&x,e->left,1,shape);}else e->label=e->own;then[i]+=e->label/49;}if(then[i]>high)high=then[i];}
-  int many=0;for(int i=0;i<k;i++)if(now_[i]>=top*exp(-near)||then[i]>=high*exp(-near))at[many++]=i;if(many<2)continue;kept++;
-  for(int i=0;i<many;i++){Landing*x=l+at[i];x->position=id;x->many=many;x->come=n;x->weight=v/take;fwrite(x,sizeof*x,1,o);landings++;}}
- assert(!fclose(o));fprintf(stderr,"%s: %ld positions looked at, %ld kept, %ld landings; the look agrees with the player's to %.1g\n",argv[3],asked,kept,landings,off);assert(off<1e-5);
+  for(int i=0;i<k;i++){then[i]=0;if(now_[i]<top*exp(-near-.35))continue;for(int j=0;j<49;j++){Leaf*e=l[i].leaf+j;if(e->left>0&&!plays){Board x={0};for(int y=0;y<20;y++)for(int t=0;t<10;t++)if(e->rows[y]>>(9-t)&1)flip(&x,y,t);int full=4*e->left;for(int y=0;y<20;y++)full+=__builtin_popcount(e->rows[y]);assert(full%40==0);x.tetrises=10-full/40;assert(fabsf(value(x,e->left)/e->own-1)<1e-3);e->label=lookOn(&x,e->left,1,shape);}else e->label=e->own;then[i]+=e->label/49;}if(then[i]>high)high=then[i];}
+  int many=0,at_[5];for(int i=0;i<k;i++)if(now_[i]>=top*exp(-near)||(!plays&&then[i]>=high*exp(-near)))at_[many++]=i;if(many<2)continue;kept++;
+  for(int i=0;i<many;i++){Landing*x=l+at_[i];x->position=id;x->many=many;x->come=n;x->weight=v/take;fwrite(x,sizeof*x,1,o);landings++;
+   if(plays){float half[2]={0};for(int h=0;h<plays;h++){double luck,v=shortPlay(a[at[at_[i]]],n,(Pieces){mix64(mix64(file+id*7919ull)+h*31ull)},steps,&luck);half[h&1]+=(v-luck)*TENPAY/12.25/(plays/2);}fwrite(half,8,1,y);}}}
+ assert(!fclose(o)&&(!y||!fclose(y)));fprintf(stderr,"%s: %ld positions looked at, %ld kept, %ld landings; the look agrees with the player's to %.1g\n",argv[3],asked,kept,landings,off);assert(off<1e-5);
 }

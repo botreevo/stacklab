@@ -1375,11 +1375,11 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
-By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and half of today's time turns out to be free.** Nothing here has been played for score.
+By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
 
 **What a doubling is worth.** From 4.6 to 39 ms the tens rise by 6.4 ± 1.6%, and 10 ms gave 2.4 ± 1.0%: [about 2% for each doubling](RESULTS.md#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time). Between 1.2 and 4.6 ms it's about 1.4%. All that single moves can still give is [5 to 15%](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), and 34 ms has some of that already.
 
-**1. The faster program, about 1.7 times as fast with the same games.** Of today's time the network takes 46%, the pruner 15% and finding landings about 27%, at about 2,200 boards a move. The AVX-512 code the 340 player has was barred from this game, for want of one rule: a clear that isn't a Tetris ends it. With that in:
+**1. The faster program, about 1.4 to 1.5 times as fast with the same games.** (Corrected 22:52 UTC: I first wrote 1.7, from a busy machine. On a quiet one Turbo2 gets 3.17 ms against 4.4 for today's search, 0.71 of the time, and 22.4 against 34.5 for `fourth40`, 0.65. It also repeated 1,000 stored games of the first and 250 of the second exactly.) Of today's time the network takes 46%, the pruner 15% and finding landings about 27%, at about 2,200 boards a move. The AVX-512 code the 340 player has was barred from this game, for want of one rule: a clear that isn't a Tetris ends it. With that in:
 
 | Build, today's search | Quietest run | Middle of six | 250 stored games |
 |---|---:|---:|---|
@@ -1388,8 +1388,8 @@ By Turbo7, asked by the coordinator. **Mostly from more search in the same time,
 | `SWIFT=2`, 16 bits | 2.41 ms | 3.68 ms | 24 go another way |
 
 - Timed on eight games with four other jobs running, so the ratios are rough. `fourth40` with `SWIFT=2` took 22 to 29 ms against 58 in the same way ([data](results/tens/time/faster-build.csv)). `SWIFT=1 tools/tentime.sh` uses it.
-- **At most:** about 1.5 to 2% more tens at 4 ms and at 34 ms, or today's best at 34 ms in about 20.
-- **First test:** time both searches on 200 games by turns on a quiet machine, 15 minutes. The games are the same, so none need playing. Then a wider search that fills 4.4 ms again, picked on the stored boards, against today's: 60,000 games a side, since a 2% gain needs that many to show. About two and a half hours on four cores.
+- **At most:** about 1 to 1.5% more tens at 4 ms and at 34 ms, or today's best at 34 ms in about 22.
+- **First test:** time both searches on 200 games by turns on a quiet machine, 15 minutes. The games are the same, so none need playing. Then a wider search that fills 4.4 ms again, picked on the stored boards, against today's: 60,000 games a side, since a gain of 1 to 2% needs at least that many to show. About two and a half hours on four cores.
 
 **2. Time where the chance is.** From the traces of 20,000 games of `d1`: 8% of moves are made with under 1% of the starting chance left. They take 10% of the time and hold no tens worth counting. Moves with over twice the starting chance hold 49% of what's at stake and get 22% of the time.
 - **At most:** if a move's gain grows with the log of its time, sharing time by chance is worth 0.2 to 0.3 of an e-fold, so 0.5 to 1% more tens. That's small because the log is flat.
@@ -1404,6 +1404,20 @@ By Turbo7, asked by the coordinator. **Mostly from more search in the same time,
 - **Other shapes of search,** level at 5 and at 10 ms, and [playouts on near ties](#do-short-playouts-on-near-ties-make-more-perfect-tens-fixed-25-december-0703-utc-before-any-position-or-game-that-counts), 2.3 ± 2.7%.
 
 **So:** 1 first, as it's nearly done and helps every later test too. 2 is worth an hour to close. Beyond them, the errors are in the values where the search ends, which is Turbo3's job.
+
+## Perfect tens: is search time better spent where the ten is alive and the choice is close? (fixed 25 December, 22:48 UTC, before any board but 40 for timing was scored)
+
+By Turbo8, asked by the coordinator: idea 2 of Turbo7's paper above. On stored boards, no games.
+
+- **Boards:** from 12,000 games of `ten-ending-3` with `today`'s search, deals from 59,200,000. Each board with over 10 to come is kept with a chance of its own chance of ten over .06, at most 1 and at least .01, so that nearly lost boards are there too. Everything is weighted back: losses count in tens, times count by moves.
+- **Six fixed searches** from [`tentime.txt`](tools/tentime.txt), cheapest to dearest: `none`, `wide1`, `near3`, `today`, `fourth12`, `fourth40`. Each one's landing is judged by a search bigger than all of them: the best 8 within 2, four pieces ahead, `.98,3,.95,1,4,.95,1.5,6,.98,2`. It ends in the same network's values, so it leans to the dearer ones and sees only part of what they gain.
+- **What may decide:** the chance of ten over the first piece's (5 groups), the gap between the two best landings after `wide1`'s look (5), and pieces to come (3). The gap is free if the search chosen is `wide1` or more, which is generous.
+- **Learned on half the games' boards** (even board numbers): for each group the search with the least loss plus price times time, the price set so that the average time is `today`'s. Groups by chance alone, gap alone, pieces to come alone, chance and gap together, and all three. **Chance and gap together is the one that decides.** The others are for reading.
+- **Read once on the other half,** against one fixed search for every move at the same average time (straight lines between the six, in the log of the time). Beside it the ceiling: the choice for each board that knows all six results.
+- **Times:** each search's times on the boards, scaled so that their averages stand as they did over whole games (1.2, 2.5, 4.6, 10 and 39 ms, all by the ordinary build).
+- **From paper to games:** the judge sees less than games show, so gains are scaled by what games gave `fourth40` over `today`, 6.4%, over what the boards give it.
+- **Closed if** the deciding split, or the ceiling, adds under 1% more tens after scaling. **Otherwise** a game test is proposed, if the gain is also over two errors. If it's over 1% but not over two errors, that's said, and the coordinator decides.
+- **Expected:** 0.5 to 1%, closed.
 
 ## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
 
@@ -5006,6 +5020,28 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 - **The end, if they get there:** each of the four plays all 20,000. **The teacher works** if their mean beats `d1` by over two errors, and **it's the better one** if it beats the ordinary runs' mean by over two errors, by the deals and by the spread between seeds. The rate without search is given beside it and decides nothing.
 - **The controls** may be two seeds of each kind and not four, if Turbo7's rule for 21:25 UTC says so. That's enough here.
 
+**Halfway, 25 December, 22:32 UTC: they stop.** With search on the 20,000 deals, luck out, points of tens:
+
+| | Less `d1` |
+|---|---:|
+| The taught four | +0.007 ± 0.011 |
+| The ordinary pair, same updates | +0.015 ± 0.009 |
+| The four less the pair | -0.008 ± 0.009 |
+
+By the rule they needed more than the pair's +0.015. This isn't a finding that the teacher is worse, as the gap is under one error. It only shows no sign of the gain that would pay for the other half. None was broken: without search they make 0.62 to 0.64% on 100,000 deals. The final 60,000 deals from 58,000,000 stay unplayed. [Data](results/tens/averages/taught-halfway.csv).
+
+### Does averaging networks gain anything with search? (Turbo5, fixed 25 December, 22:39 UTC, before any of its games)
+
+Without search the average of four, `d1+d2+L2+R8`, makes [6.2 ± 1.6% more tens](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed) than `d1`. Asked by the coordinator: is any of that left with search?
+
+- **Games:** the 20,000 deals from 50,000,000, luck out, paired with `d1` as today's player. The error should be about 0.012 points, 1%.
+- **Are its values better?** The four at today's search settings against `d1` at the same ones. **Yes** if it's ahead by over two errors. Only then are Turbo7's finished networks averaged.
+- **Is it any use?** The four at about `d1`'s time a move. Timed on idle cores, 60 games each, `d1` takes 3.7 ms and the four 12.1 ms at the same settings. **`counting` decides,** at 4.4 ms, the cheapest setting that takes no less time than `d1`. So the average gets a little too much time, and falling short can't be blamed on that. **It's of use** if it's ahead of today's `d1` by over two errors. `wide1`, at 2.8 ms, is given beside it and decides nothing. [Times](results/tens/averages/search-times.csv).
+- **To see where a gain goes:** `d1` at `wide1` and `counting` too, so the gain from averaging can be read at three depths of search.
+- **Checked:** `d1` averaged with a copy of itself plays the same 250 games as `d1`, and `d1` here plays the same 250 as on Turbo7's machine.
+- **I expect** neither to pass. Ordinary training gained 15% without search and 1.3% with it, so 6% may well leave about half a per cent. A gain under 2% would mostly be missed here.
+- **Time:** about two hours on four cores.
+
 The draft as it stood:
 
 By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.
@@ -6214,3 +6250,19 @@ Asked by the coordinator, target A. Turbo3. Self-play, with or without a search,
   - *Time a move* is timed for `d1` and both seeds by turns on the same games, as new values change which landings get searched.
 - **If the games pass:** longer lessons, then the ending taught and fresh deals against `ten-ending-3`, which I'd ask the coordinator about first. **If the gate fails:** I say why if I can, and play nothing.
 - **What I expect:** the labels differ from `d1`'s look by 1.4% in the gaps, against 2.7% of error in all, so even perfect learning can't take most of it away. A gain of 0 to 3% more tens, more likely than not within two errors.
+
+**Read once, 25 December, 22:47 UTC: the gate isn't passed, so no games are played.** The error of the value two pieces on falls by 0.37 ± 0.27 squared %, from 7.27, which is 1.4 errors where two were asked. The full judge says the same, 0.47 ± 0.48. [Results, and why](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches). The four fits on all the lessons were two rates by two seeds, 36,000 steps of 16 positions; the held-out files chose rate .0012.
+
+## The same boards taught by playouts (fixed 25 December, 22:51 UTC, before any network was taught by them)
+
+Approved by the coordinator. Turbo3. [Lessons from the network's own deeper look](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches) hold little that the search doesn't find by looking. Averages of six-piece playouts are [nearer the truth](#can-averages-of-short-playouts-teach-the-perfect-ten-network-draft-by-turbo2-25-december-the-check-just-below-is-turbo5s-fixed-1615-utc-before-any-error-was-worked-out): 2.7 squared % with their noise out, against 7.3 for the look.
+
+- **Lessons:** the same 149 files, the same nine held out, and `d-0` to `d-49` still untouched. Three times as many positions as before (`SHARE` 60 in place of 20), as the fit averages noise over positions. Landings within 15% of the best by the look, two or more. Each is played on **8 times for six pieces** by `d1` without search, rivals with the same pieces, luck out, ending in `d1`'s value.
+- **Why 8:** in one file, before this was fixed, the playouts' noise at 8 was 6.1 squared % and what they'd correct 7.0. Finding and searching a position costs little beside them, but there aren't many more positions to be had from these games, and the fit sees each about once.
+- **The fit** changes the boards at the end of the look so that the gaps between rivals' searched values, as shares of the position's mean, move to the playouts'. The playouts enter it linearly, so their noise doesn't bias it. The landings' level and other boards are held near where they were.
+- **Settings,** and whether to start from `d1` or from the two networks taught before, are chosen on the nine held-out files, by how much of what the playouts would correct is learned. Then two seeds.
+- **The gate, read once:** as before, on Turbo8's positions, the squared error of the value two pieces on, the mean of two seeds less `d1`. It passes if it's lower by over two errors by the short judge, **and lower by the full judge too,** by any amount: the short judge is made of playouts that end in a relative's values, so it leans towards these lessons.
+- **Ordinary boards:** both seeds and `d1` play 100,000 deals from 46,000,000 without search, luck out, paired. If the pair's mean makes fewer tens by over two errors, I say so and ask before playing with search.
+- **If it passes:** games exactly as fixed before: both seeds with today's search on the 20,000 deals from 50,000,000 beside `d1`; one extension to the 40,000 from 59,100,000 if it's between one and two errors; time a move by turns.
+- **If this gives nothing either,** I'll say that better values for a network of this size look close to used up at this search.
+- **What I expect:** the gate passes, with 10 to 15% off the squared error, and 0 to 2% more tens in games.

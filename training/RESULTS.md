@@ -610,6 +610,20 @@ Data: [with search](results/tens/better-network-search.csv), [the look-ahead net
 
 Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taught the ending and played half of the games. [Data](results/tens/new-best.csv), [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin).
 
+### The same perfect-ten players in about 0.7 of the time
+
+25 December, Turbo7's program, checked by Turbo2. **The best players now make the same games faster: 1.139% at 3.2 ms a move, not 4.4, and 1.184% at 22 ms, not 34.** Nothing about how they play has changed, so no rate had to be measured again.
+
+| Search, with `ten-ending-3` | Perfect tens | Ordinary program | Fast program | Fast / ordinary |
+|---|---:|---:|---:|---:|
+| Today's | 1.139 ± 0.005% | 4.43 ms | **3.17 ms** | 0.71 |
+| `fourth40` | 1.184 ± 0.006% | 34.5 ms | **22.4 ms** | 0.65 |
+
+- **The same games:** 1,000 stored games of today's search with this network and 250 of `fourth40` with the one before came out the same, move count, Tetrises and chance.
+- **Times** are averages on a quiet machine, one job at a time, by turns, the count of the ending included: 200 games in three rounds for today's search and 60 in two for `fourth40`. A first ordinary round, 4.90 ms, had other work beside it and is left out. [Every round](results/tens/time/fast-build-times.csv).
+- **It needs AVX-512.** [`tools/tentime.sh`](tools/tentime.sh) uses it by itself where the processor has it. Times elsewhere in these files are the ordinary program's unless they say so.
+- **Spent on more search instead,** the time saved is 1.4 times as much, worth about 1% more tens at 2% for each doubling.
+
 ### The strongest perfect-ten player: 1.184%, at 34 ms a move
 
 25 December, Turbo3 and Turbo6. **A slower search with the new network makes 1.184% perfect tens, against 1.100% for the best player of this morning: +0.083 ± 0.009 points, 9.4 errors, or 7.6 ± 0.8% more.** 40,000 fresh deals played by both, read once. [The rule](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played), fixed first, asked for three errors.
@@ -625,7 +639,27 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 
 Times are over the same 200 games, by turns, twice, with light work on another core. [Data](results/tens/time/confirmation.csv), [times](results/tens/time/confirmation-times.csv), the search in [`tentime.txt`](tools/tentime.txt).
 
-### Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
+### Teaching the perfect-ten network the boards where the search ends: most of the gain is gone once it searches
+
+**It doesn't pass its gate, so no games were played.** Taught 49 boards past each good landing, `d1` ranks landings better by its own value, but the value the search uses, two pieces on, hardly moves: its squared error falls by 5%, 1.4 errors, where two were asked. [The rule](PLAN.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-fixed-25-december-2043-utc-before-any-network-was-taught) was fixed beforehand.
+
+Squared error among good landings on Turbo8's 1,286 judged positions, in squared % of the chance; the change is the mean of two seeds:
+
+| Value | `d1` | Change, short judge | | Change, full judge |
+|---|---:|---:|---:|---:|
+| The network's own | 32.7 | -4.9 ± 1.4 | -15% | -4.3 ± 1.7 |
+| One piece on | 12.6 | -1.42 ± 0.38 | -11% | -1.5 ± 0.7 |
+| **Two on, which was the gate** | 7.3 | **-0.37 ± 0.27** | -5% | -0.5 ± 0.5 |
+| Three on | 5.8 | -0.06 ± 0.17 | -1% | +0.2 ± 0.3 |
+
+- **The lessons are too close to what the search already knows.** They are `d1`'s own value two pieces further on. Looking three pieces on by `d1` takes the squared error from 7.3 to 5.8. The lessons amount to four pieces on, which wasn't measured, so I take it that a perfect pupil could remove a fifth or a little more. These learned 25 to 26% of the gaps' correction on held-out games, more than the 17.7% at 340 pieces. A quarter of a fifth is the 5% seen.
+- **What that's worth:** all that better single moves can give is [5 to 15% more tens](#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values). If tens lost go with the squared error, 5% of it is under 1% more tens. 60,000 games a side couldn't show that. This is reasoning, not a measurement: nothing was played.
+- **What does have more to teach:** averages of six-piece playouts, whose error with the noise out is 2.7 squared %. They hold about three times as much as looking further does, and at 340 pieces playouts won about twice what these lessons did.
+- **Lessons:** 489,598 landings from 149 files of 1,000 games, nine of them held out, about two hours on four cores with other fits beside them. The fits took 36 minutes each.
+
+[Every fit](results/tens/leaves/fits.csv) · [the gate](results/tens/leaves/gate.txt). [`src/tenleaves.c`](src/tenleaves.c) makes the lessons, [`fitted/tenleaffit.c`](fitted/tenleaffit.c) teaches them, and [`tools/tenleafgate.py`](tools/tenleafgate.py) is the gate. The networks are in the shared store as `turbo3/ten-leaves-1.bin` and `-2.bin`.
+
+## Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
 
 25 December, Turbo3. The app asks its perfect-ten network for chances only: the live %, warnings about a landing, and luck's odds. Nothing in it places pieces by the network, so [3.6% more tens in play](#the-best-perfect-ten-player-confirmed-36-more-tens) says nothing about whether `ten-ending-3` is better there. [The rule](PLAN.md#the-apps-perfect-ten-network-swapped-for-the-new-best-fixed-25-december-1950-utc-before-any-of-these-games-was-compared-with-a-curve), fixed first, asked for a truer % in one part of the game without losing in the other. **It's truer from 9 to 20 pieces to come and a hair worse above 20, so by the rule there's no reason to swap.**
 
@@ -3138,6 +3172,24 @@ Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as the benchmark,
 - **NES score:** 49.8% of max without search.
 
 Network `models/tetris-s40-60-40-160-steady40-103-short.bin`, played at 4,195,917,086 points a life (3,496,598 Tetrises), from its [rate table](results/endless-larger/rates.csv). [Lives](results/endless-larger/lives.csv), [at 7,000 updates](results/endless-larger/lives-at-7000.csv), [times](results/endless-larger/timing.csv), [play](results/endless-larger/play.csv), [starts](results/endless-larger/starts-at-4000.csv), [log](results/endless-larger/log-103.csv). Rules in [PLAN.md](PLAN.md).
+
+#### Two players for the app: a forecast on the same body, and what a move costs
+
+**Tetrises in the next 100 pieces can be read off a finished player's last layer, right at every height, and the loss in that forecast is an honest price for a move. The loss in the player's own value isn't: it overstates a careless player's mistakes 8 to 20 times.** 25 December. Two networks of 51,898 weights, played with the app's search (best 3, one ahead, every reply): `tetris-s16-24-16-64-steady40-61-short.bin` for endless play and `tetris-rc-longer-dial-1.bin`, its dial fixed at 772,496 points a life, for matches.
+
+| | Endless | 10,000-piece |
+|---|---:|---:|
+| Tetris rate | 40.3% | 65.9% |
+| Life | 9.3M Tetrises (7.6–11.4M), by replay on two seeds | 3 deaths in 2.15M pieces |
+| Forecast against what came, all test boards | 2.713, 2.710 ± 0.010 | 5.015, 4.977 ± 0.015 |
+| With 15 rows, where about 40% die within 100 pieces | 0.66, 0.64 | 2.05, 2.05 |
+
+- **The forecast** is a third weighing of the 64 numbers the points and the risk are read from, fitted by least squares. The 10,000-piece one reads high by 0.04 ± 0.015.
+- **What moves cost:** 15,000 moves of three careless players, each that wasn't the best played on from both landings. Where the forecast says 0.05, 0.15 and 0.36 Tetrises, 0.05 ± 0.02, 0.17 ± 0.02 and 0.35 ± 0.03 came. For the 10,000-piece player it says somewhat too much: over 11,200 moves what came was 0.83 ± 0.05 of what it said. (I first wrote that they agreed, on 3,600 moves.) For the endless player that's 1.06 ± 0.05, with a fourth careless player in it.
+- **A player with its well on the left is charged 1.6 and 2.5 times too much,** as both networks keep theirs on the right. Valuing each board both ways round and taking the better cures it.
+- **Not known:** how any of this is for people's boards. The careless players are the networks themselves, choosing loosely.
+
+[How to read the files, and every table](app/README.md#the-endless-player). [Data](results/app-players), [`endlessapp.c`](src/endlessapp.c), [`appforecast.py`](tools/appforecast.py).
 
 #### How small can the 40% endless network be? None shown to match the full size, but 27 KB gets far
 

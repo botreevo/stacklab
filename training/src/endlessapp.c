@@ -9,6 +9,10 @@
         covered cells, points, log risk, Tetrises in the next 100 pieces, dead within them, and what the last layer gives (D numbers), as `out` weighs them.
         Every fourth episode begins from an empty board
    endlessapp mirror MODEL SEED PIECES    own play: the value of every hundredth board as it is and turned round
+   endlessapp turned MODEL SEED MOVES TEMPERATURE       every tenth board of the careless player below, and turned round: rows, height, value of each, F of each
+        (HEAD), and Tetrises in the next 100 pieces after each
+   endlessapp wells MODEL SEED MOVES TEMPERATURE        height, then what a review says each move of the careless player costs, in F: as played, turned round (a
+        well on the other side), and with every board valued both ways round
    endlessapp careless MODEL SEED MOVES TEMPERATURE     a player who takes a landing with chance e^(-short/TEMPERATURE), by value alone, in points. A line a
         move: height; the landing's rank by value alone; 1 if it's the best by the app's search, which the rest is against: value given up, Tetris points
         given up; risk of the best and of the one played; F of each, with HEAD=file (a third output); and with PLAYS=n, over n plays of 100 pieces from
@@ -68,7 +72,7 @@ static float head[D+1];static int heads; // F, a third output, from HEAD=file: D
 static double ofF(const Cache *c){double f=head[D];for(int j=0;j<D;j++)f+=head[j]*c->sum[j];return f<0?0:f;}
 // What a landing leads to, one piece further by the best replies: Tetrises in points and the risk, and F with the Tetrises it and the replies make.
 static Pair beyond(const Board *b,const Board *landed,double *f){
- Pair p={0,1};*f=0;if(landed->finished)return p;
+ Pair p={reborn[1],1};*f=0;if(landed->finished)return p;
  Board z=clean(*landed);p=behind(&z,1);double made=(landed->score-b->score)*.001;p.points+=made;*f=made/1.2;if(!heads)return p;
  Base base;Cache c;ready(&z,&s.target,&slow,&base,&c);
  for(int q=0;q<7;q++){Board o;pick(&z,q,&s.target,&slow,&base,&o);if(o.finished)continue;*f+=(o.score-z.score)/1200./7;o=clean(o);cached(&o,&s.target,&c);*f+=ofF(&c)/7;}
@@ -103,9 +107,51 @@ static void careless(char **a){
   b=c[at].finished?clean((Board){0}):clean(c[at]);
  }
 }
+// Boards turned round: what the network makes of each way round, and what comes when it plays on from each, PLAYS times with the same pieces.
+static void bothWays(char **a){
+ ENDLESS(rng,atoi(a[3]));Pieces luck={(uint32_t)atoi(a[3])*2654435761u};double T=atof(a[5]);Board b=clean((Board){0});int plays=getenv("PLAYS")?atoi(getenv("PLAYS")):4;
+ for(long i=0;i<atol(a[4]);i++){
+  Board c[MAXC];int n=choices(&b,endlessPiece(&rng),c),at;if(!n){b=clean((Board){0});continue;}
+  double v[MAXC],best=-INFINITY,sum=0;Cache h;float q,l;for(int j=0;j<n;j++){v[j]=c[j].finished?dead():c[j].score-b.score+valueOf(c+j,&q,&l,&h);best=fmax(best,v[j]);}
+  for(int j=0;j<n;j++)sum+=exp((v[j]-best)/T);
+  double u=uniform(&luck)*sum;for(at=0;at<n-1&&u>=exp((v[at]-best)/T);at++)u-=exp((v[at]-best)/T);
+  b=c[at].finished?clean((Board){0}):clean(c[at]);if(i%10!=9)continue;
+  Board m=turnedRound(&b);double w[2],f[2],came[2]={0};int gone;for(int k=0;k<2;k++){w[k]=valueOf(k?&m:&b,&q,&l,&h);f[k]=ofF(&h);for(int g=0;g<plays;g++)came[k]+=playOut(k?m:b,(uint64_t)i*131+g+atoi(a[3])*7919,&gone);}
+  put(&b);printf(",%d,%.7g,%.7g,%.4f,%.4f,%.3f,%.3f\n",maxHeight(&b),w[0],w[1],f[0],f[1],came[0]/plays,came[1]/plays);
+ }
+}
+// What a review says the careless player's moves cost, in F, when the same player keeps its well on the right, on the left, and either with every board valued
+// both ways round and the better taken.
+static double view(const Board *b,int both,double *f){
+ Cache c;float q,l;double v=valueOf(b,&q,&l,&c);*f=ofF(&c);if(!both)return v;
+ Board m=turnedRound(b);double w=valueOf(&m,&q,&l,&c);if(w>v){v=w;*f=ofF(&c);}return v;
+}
+static double charge(const Board *b,int piece,const Board *played,int both,int *found){
+ Board c[MAXC],z,o[MAXC];int n=choices(b,piece,c),at=-1;double v[MAXC],f,top=-INFINITY,mine=0,topF=0,mineF=0;
+ for(int i=0;i<n;i++){v[i]=c[i].finished?dead():c[i].score-b->score+view(c+i,both,&f);if(!memcmp(c[i].rows,played->rows,sizeof c[i].rows))at=i;}
+ *found=at>=0;if(at<0)return 0;
+ for(int k=0,in=0;k<4;k++){
+  int j=0;if(k<3){if(k>=n)continue;for(int i=1;i<n;i++)if(v[i]>v[j])j=i;v[j]=-INFINITY;in|=j==at;}else{if(in)break;j=at;}
+  double sum=0,far=0,made=c[j].score-b->score;if(c[j].finished){sum=7*dead()/DISCOUNT;made=0;}
+  else{z=clean(c[j]);for(int q=0;q<7;q++){int m=choices(&z,q,o);double best=dead(),g=0;for(int i=0;i<m;i++)if(!o[i].finished){double w=o[i].score-z.score+view(o+i,both,&f);if(w>best){best=w;g=(o[i].score-z.score)/1200.+f;}}sum+=best;far+=g;}}
+  double w=made+DISCOUNT*sum/7;f=made/1200+far/7;if(j==at){mine=w;mineF=f;}if(w>top){top=w;topF=f;}
+ }
+ return mine>=top||topF<mineF?0:topF-mineF;
+}
+static void wells(char **a){
+ static const int other[7]={0,1,3,2,5,4,6};ENDLESS(rng,atoi(a[3]));Pieces luck={(uint32_t)atoi(a[3])*2654435761u};double T=atof(a[5]);Board b=clean((Board){0});
+ for(long i=0;i<atol(a[4]);i++){
+  int piece=endlessPiece(&rng);Board c[MAXC];int n=choices(&b,piece,c),at,ok[3];if(!n){b=clean((Board){0});continue;}
+  double v[MAXC],best=-INFINITY,sum=0;Cache h;float q,l;for(int j=0;j<n;j++){v[j]=c[j].finished?dead():c[j].score-b.score+valueOf(c+j,&q,&l,&h);best=fmax(best,v[j]);}
+  for(int j=0;j<n;j++)sum+=exp((v[j]-best)/T);
+  double u=uniform(&luck)*sum;for(at=0;at<n-1&&u>=exp((v[at]-best)/T);at++)u-=exp((v[at]-best)/T);
+  if(!c[at].finished){Board m=turnedRound(&b),to=turnedRound(c+at);double x=charge(&b,piece,c+at,0,ok),y=charge(&m,other[piece],&to,0,ok+1),z=charge(&m,other[piece],&to,1,ok+2);if(ok[0]&&ok[1]&&ok[2])printf("%d,%.5g,%.5g,%.5g\n",maxHeight(&b),x,y,z);}
+  b=c[at].finished?clean((Board){0}):clean(c[at]);
+ }
+}
 int main(int argc,char **argv){
  assert(argc>=3&&getenv("PRICE"));initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
  setPrice(atof(getenv("PRICE")));refresh();deeper();if(getenv("HEAD")){FILE *g=fopen(getenv("HEAD"),"rb");assert(g&&fread(head,4,D+1,g)==D+1);fclose(g);heads=1;}
  if(getenv("SEARCH"))keepBest=atoi(getenv("SEARCH"));
- if(!strcmp(argv[1],"show"))show();else if(!strcmp(argv[1],"forecast"))follow100(argv);else if(!strcmp(argv[1],"mirror"))mirror(argv);else if(!strcmp(argv[1],"careless"))careless(argv);else return 2;
+ if(!strcmp(argv[1],"show"))show();else if(!strcmp(argv[1],"forecast"))follow100(argv);else if(!strcmp(argv[1],"mirror"))mirror(argv);else if(!strcmp(argv[1],"careless"))careless(argv);else if(!strcmp(argv[1],"turned"))bothWays(argv);else if(!strcmp(argv[1],"wells"))wells(argv);else return 2;
 }

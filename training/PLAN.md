@@ -1995,6 +1995,7 @@ A price of 120 all but stops the deaths, 4 a million pieces before the last 340 
 - **Kept** if it beats B by at least 14 Tetrises and more than two errors on blocks 24–25. If both do, the better one goes on, and 30 if they're within 14 of each other. **If neither does, fixed prices are closed for this recipe.** Two tries raise the chance of a lucky one, so a winner would need more seeds too.
 - **Expected:** 640 to 660 at best, a guess. The last guess was far too high.
 - **H, a plan of 1,000 and no price (added 25 December, 01:25 UTC, before it was trained):** otherwise arm B, seed 642556484, 52,800 updates, on a spare core. A longer plan makes a death cost more by itself, with no added part. Kept over B by the same bar, at least 14 Tetrises and more than two errors; otherwise 500 stays. The lower prices are judged against B whatever H does. **Expected:** near B. An older network trained on at 1,000 was level with 500, and at 10,000 pieces either plan stops far short of the end.
+- **Prices of F, G and H (changed 25 December, 03:50 UTC, before any was timed or raced):** each is set so that it evaluates as many boards a move as B on 16 races of block 60, within 2%, rather than by the clock against the record player. All four networks have one shape, the bar is over B, and the clock is only good to about 0.03 in a run. The clock is still read once as a check: more than 0.05 from B's time a move would need explaining first. Turbo12 does the same for the seeds below, whose A and B are set to about 979 boards a move, or the record player's time. A and B of seed 642556484 took 932 and 933 in their own races, so they were even with each other.
 - **B goes on to 105,600 updates,** the same run. It then gets its own pruner and table, and is raced as planned above on blocks 26–27, 512 races, against the stored record player. Whether the plan of 500 itself holds is judged on the new seeds below.
 - **Beside this,** Turbo10 is testing at 1,000 pieces whether practising the race's whole length does the same job with no price at all.
 
@@ -2647,7 +2648,24 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## Does the simple version work on a good network? (fixed 25 December, 03:35 UTC, before any of its games)
+
+The recipe's network [gained nothing](RESULTS.md#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win) from aiming to win. Is that the network, or the missing parts? Requested by the coordinator. Turbo6.
+
+- **Network:** today's, `tetris-only-1-leaffit-then-playouts-1`, for both sides. The rival is its own Tetris-only self at .00028.
+- **Simple:** no correction, and the formula for the rival's count. **Whole:** today's win player, with the correction and the forecast network.
+- **The same 6,000 new deals for both,** 4120024000 on, 130 lines, empty boards, up to three ahead, once. Luck out is the measure, plain beside it. That should give ± 0.37 each, so +1 shows at about 2.7 errors.
+- **Equal time:** each at the price where it takes its rival's time, set from times alone on deals 4121000200 on. If a side ends over 3% out in the test, I say so beside its result.
+- **What each outcome means:**
+  - **Simple is at +1 or more and over 2.5 errors:** the simple version works on a good network, so the recipe's network is what to improve.
+  - **It isn't, and whole is:** the correction, the forecast or both are needed whatever the network. The gap between them, paired, says how much they're worth.
+  - **Neither is:** nothing is learnt about the parts, and today's edge at equal time in this build is in doubt.
+- **First a repair.** In the `SWIFT=2` build the forecast of the rival's count read a stale clock: over 1,500 boards it was 2.4 Tetrises out (standard deviation), 0.4 low on average. It has been so since `831542b4`, 11:07 UTC on 24 December, my mistake. The recipe's tests used the formula and so weren't touched. With the repair both builds agree within 0.005. So whole isn't the player of yesterday's games in that build, and may do better.
+- **Time:** about 15 minutes for the prices and 80 for the games, so by about 05:30 UTC.
+
 ## From random weights to a player that plays to win, as simply as possible (fixed 24 December, 22:04 UTC, before any game is scored)
+
+**Done:** [test 1 failed](RESULTS.md#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win), −1.2 ± 0.3 points against the +1.5 asked for. Test 2, the drops and the repeat weren't run. I swapped parts one at a time instead, and no single one explains it.
 
 [One command](RECIPE.md) makes a player for Tetrises from random weights, with nothing borrowed. What's the least to add so that it plays to win at 130 lines? Requested by the coordinator. Turbo6.
 
@@ -3926,6 +3944,23 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 - **At the start both lost their play at the 40% price** for a few hundred updates and won most of it back by 2,000. After 6,000 the clean play at 5.8 million Tetrises a life makes 0.038 a piece looking 100 ahead and 0.029 looking 333, but a price means something else for each, so that isn't strength.
 - **Every board is searched one ahead.** The first rates and times for 100 ahead at 40% left out the 17% of its boards that it rates below a log risk of -16, so it was priced and timed again. Its 103 µs was timed at 6 million a life ([times](results/every-rate/short-times.csv)).
 - The networks are `models/tetris-s24-36-24-96-every-rate-short-look-{99,997}.bin`.
+
+**The short pair misses its mark at 40%, so by the rule the long run doesn't follow (03:20 UTC).** Lives with search on replay seeds 57 and 58, 95% ranges ([table](results/every-rate/short-lives.csv)):
+
+| Looks ahead | At 40%, Tetrises a life | Against the parent's 42.9M | At 60%, seed 57 only so far | Against `high-dial-1`'s 774,000 |
+|---:|---:|---:|---:|---:|
+| 100 | 20.9M (16.5–26.4M) | 0.49 (0.35–0.67) | 882,000 | 1.14 (0.93–1.40) |
+| 333 | 17.5M (14.0–22.1M) | 0.41 (0.30–0.56) | 897,000 | 1.16 (0.93–1.45) |
+
+- **The better one, 100 ahead, has 0.49 of the parent's life at 40% and the rule asked for 0.5.** The race luck is far wider than that gap, so the truth could be on either side. The rule was on the measured number, and that's a miss.
+- **60% isn't the trouble.** Seed 58 is still playing there and can't change the outcome at 40%.
+- **Why 40% is short, as far as I can tell:** both lost their 40% play in the first few hundred updates and had 6,000 to win it back. I haven't tested whether more training would do it.
+
+**The long run goes on anyway: an exception, not a pass, made by the coordinator after seeing the result (03:21 UTC).** The reasons given: one network for the whole range is Andrew's stated goal, 60% is already about level with `high-dial-1`, and it costs about 10 core-hours. With it:
+
+- **The final marks stay exactly as written above, and there's no second exception.** If it misses, I stop and report, and it isn't extended.
+- **The run:** the network looking 100 ahead, 50,000 more updates, the rate falling over the last 12,500, `RAMP=200`, seed 2 so it meets new pieces, a copy kept every 2,500. The log follows clean play at a price of 3 million Tetrises, about 40% at the start. It began at 03:21 UTC.
+- **On the way,** at the start, 10,000, 20,000, 25,000 and 35,000 updates: the Tetris rate and life without search at about 40 and 60%. If 40% has stopped improving by half way, I say so then. These only watch the run; nothing is picked on them.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 

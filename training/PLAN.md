@@ -4674,6 +4674,19 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 
 **Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).
 
+## The best player at about 8 ms a move: the cheap look raced after all (fixed 25 December, 02:05 UTC, before any of its races and before the ordinary settings below were scored)
+
+**The cheap look missed its bar on positions:** a lead of [0.071 ± 0.008](RESULTS.md#a-cheap-look-four-ahead-most-of-the-gain-at-an-eighth-of-the-time-but-short-of-the-rule) over ordinary search at the same time, where 0.08 was asked for. By that rule it stopped. **Racing it is the coordinator's decision afterwards** (01:42 UTC), since races at 8 ms are cheap, and any write-up says both.
+
+- **Players, all on the same 4,096 races,** blocks 964–979, which nothing has used: the look `a113` exactly as judged; ordinary search in the same time, at its best setting; and the record player at its usual setting.
+- **Ordinary search's best setting** hasn't been looked for at this time, only .95 kept been used. So four are tried, set to the look's time within about 5%: .9, .95 and .98 of the odds kept with three replies, and .95 with six. Their choices on the 512 races of part B are judged as the others were, luck out, and the best mean after 10 and 30 pieces races. This can only help ordinary search.
+- **Same time:** its price is then set so the median of its time is from 0 to 3% over the look's, one job at a time in turns, races 0–15 of block 60. The time is that of whole races, 9.3 ms for the look at the machine's present speed, where it was 8.35 on the stored calls. Everything is timed again after the races.
+- **The rule:** the look is **the best player at about 8 ms** if it leads ordinary search by over three errors, luck out, paired by race, read once when all are in, times within 3%. If it misses, **this line closes for good,** whatever the middle looks like.
+- **Beside it:** the lead over the record player with its cost in time, plain Tetrises, Tetris rate, NES score, topped out, and each block.
+- **Expected:** about +0.07 over ordinary search and +0.15 over the record, with an error of about 0.02. So a miss is quite possible even if +0.07 is true. **Cost:** about 3 core-hours to pick the setting and 10 for the races.
+
+Programs: [`src/lookrace.c`](src/lookrace.c) with `ROOTED=1`, [`tools/look8race.sh`](tools/look8race.sh), [`tools/look8race.py`](tools/look8race.py).
+
 ## Strengths for every luck level, and perfect tens under the approved design (fixed 25 December, 00:15 UTC, before any game at these settings but a test of the program on 40)
 
 Andrew has approved a design for luck. This measures two things it needs. Nothing is built from here, and how best to spend push isn't looked at.

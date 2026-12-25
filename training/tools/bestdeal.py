@@ -77,7 +77,7 @@ if __name__ == '__main__':
      for l, s, t in ((1, .061626, 2.34), (2, .11957, 4.76), (5, .27657, 24.45), (10, .5608, 80.22), (20, 1.4691, 99.44)): r = run(*logrule(s)); print(f'check, today at {l}: {100 * r[0]:.2f}% (played {t}), push {r[1]:.4f} for {.0425 * l:.4f}, deals {r[2]:.1f}', flush=True)
     for l in map(int, os.environ.get('LEVELS', '1 2 5 10').split()):
         P = .0425 * l
-        for n, make, lo, hi, up in (('chance', chance, .1, 300, True), ('1 + K q', tilt, .1, 1e6, True), ('best', lambda c: bestrule(c, P), .003, 2, False)):
+        for n, make, lo, hi, up in (('chance', chance, .1, 300, True), ('1 + K q', tilt, .1, 1e6, True), ('best', lambda c: bestrule(c, P), .0003, 2, False)):
             if n != 'best' and 'TABLE' in os.environ: continue
             m, r = solve(make, P, lo, hi, up); print(f'{l:3d} {n:8s} setting {m:.4g}: {100 * r[0]:.2f}%, push {r[1]:.4f}, deals {r[2]:.1f}', flush=True)
         if 'TABLE' in os.environ:

@@ -25,6 +25,8 @@
    QUICK=8,.645,1 with DEEP and CURVE: the near ties are also played on 8 times for STEPS (6) pieces by the network alone, the same pieces for each and their luck taken out. The one with the highest
    .645 x its mean over the mean of all of them + 1 x ln(its value three ahead) is played. CURVE: the chance with 10 to come, as src/tenmore.c has it.
    WIDER=3,1 with DEEP: that third piece ahead with 3 replies within 1 of the best, and next to no pruning.
+   LUCK=1 adds a column, luck: summed over the moves until chance is known, how much better the dealt piece's best landing is than the mean of all seven's, by the network. Its mean is 0 for any player,
+   so chance - luck has the mean of chance, with far less noise. Not with DEALS.
    TIMES=file adds two float32 a move: the pieces to come with it, and its seconds.
    DEALS=file plays given pieces, 97 bytes a game, 0-6 for IOJLSZT, from game FIRST on. The last three still come from the game's number. */
 #define ONLYVAL 1
@@ -91,7 +93,7 @@ static int tenSolved(const Board *b,int n,int most){float v;int d=tenDepth;tenDe
 int main(int argc,char **argv){
  assert(argc==5);setup(argc-2,argv+2);tenSetup();int first=atoi(argv[1]),games=atoi(argv[2]),look=atoi(argv[3]);
  double spent=0;long long moves=0;searchSetup();
- puts("game,left,made,chance,ten");
+ int lucky=getenv("LUCK")!=0;assert(!lucky||!getenv("DEALS"));puts(lucky?"game,left,made,chance,ten,luck":"game,left,made,chance,ten");
  FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"rb"):0;assert(!getenv("DEALS")||(deals&&!fseek(deals,97L*first,SEEK_SET)));
  FILE *whole=getenv("EVERY")?fopen(getenv("EVERY"),"wb"):0;FILE *track=getenv("TRACK")?fopen(getenv("TRACK"),"wb"):0;
  FILE *claims=getenv("CLAIMS")?fopen(getenv("CLAIMS"),"wb"):0,*boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;FILE *late=getenv("LATE")?fopen(getenv("LATE"),"wb"):0;int kind=getenv("KIND")!=0;if(getenv("DEPTH"))tenDepth=atoi(getenv("DEPTH"));int fullDepth=tenDepth,shows=getenv("SAYS")?atoi(getenv("SAYS")):lateNet||getenv("LATENET")?3:4;if(getenv("LATENET"))lateLoad(getenv("LATENET"));
@@ -105,7 +107,7 @@ int main(int argc,char **argv){
   if(again){int id,left;assert(fscanf(again,"%d,%d%*[^\n]",&id,&left)==2&&id==g);if(left>9)continue;}
   float every[RACE_H+2];for(int i=0;i<RACE_H;i++)every[i]=-1;every[RACE_H]=0;
   float trail[10]={0};unsigned char dealt[97];if(deals)assert(fread(dealt,97,1,deals)==1);
-  Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;float said[20][3];uint16_t seen[20][20];int asked=0,sure=0;tenDepth=fullDepth;
+  Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;double luck=0;float said[20][3];uint16_t seen[20][20];int asked=0,sure=0;tenDepth=fullDepth;
   struct{Pieces r;Board b;int asked;}kept;int from=RACE_H,turn=*trio?0:2;
   again:if(*trio)tenDepth=fullDepth=turn==0?3:turn==1?10:8;
   for(int h=from;h>0&&!b.finished;h--){
@@ -124,6 +126,7 @@ int main(int argc,char **argv){
     if(n){int in=h==2||(int)(z>>62)<n,of=in?n:7-n,pick=(z&0xffffffff)%of;for(int q=0;q<7;q++)if(works[q]==in&&k++==pick)p=q;}
    }
    if(deals&&h>3)p=dealt[RACE_H-h];
+   if(lucky&&at<0){assert(h>3);double mean=0,mine=0;for(int q=0;q<7;q++){Board a[MAXC];int m=choices(&b,q,a);float top=0;for(int j=0;j<m;j++){float w=value(a[j],h-1);if(w>top)top=w;}mean+=top/7;if(q==p)mine=top;}luck+=(mine-mean)/TENPAY;}
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
    Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;if(!m){b.finished=1;break;}
    for(int j=0;j<m;j++){u[j]=says(a+j,h-1);if(h==1)u[j]=a[j].tetrises==RACE_H/10;if(u[j]>u[best])best=j;}
@@ -142,7 +145,7 @@ int main(int argc,char **argv){
    if(claims&&at>=0&&!chance&&tenKnown(&b,h-1,&known)&&!known)break;
   }
   if(turn<2){fprintf(trio[turn],"%d,%d,%d,%.7g,%d\n",g,at,made,chance,!b.finished&&b.tetrises==RACE_H/10);turn++;if(from==11){r=kept.r;b=kept.b;asked=kept.asked;at=-1;made=0;chance=0;}else from=0;goto again;}
-  printf("%d,%d,%d,%.7g,%d\n",g,at,made,chance,!b.finished&&b.tetrises==RACE_H/10);
+  printf("%d,%d,%d,%.7g,%d",g,at,made,chance,!b.finished&&b.tetrises==RACE_H/10);if(lucky)printf(",%.7g",luck);putchar('\n');
   every[RACE_H+1]=at<0?0:chance;if(whole)assert(fwrite(every,sizeof every,1,whole)==1);
   if(claims)for(int i=0;i<asked;i++){if(said[i][2]<0)said[i][2]=chance;if(said[i][1]>0)assert(fwrite(said[i],12,1,claims)==1&&(!boards||fwrite(seen[i],40,1,boards)==1));}
   if(track)assert(fwrite(trail,sizeof trail,1,track)==1);

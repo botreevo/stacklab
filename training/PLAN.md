@@ -4077,6 +4077,11 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
 - **Then the paper estimate:** [the same one](results/tens/playout-choices-on-paper.csv), with that noise and a landing error of 4.5% after search. It's kind to the playouts, as it takes them to be right on average, though the network alone plays worse than the player and its value has errors of its own.
 - **Closed** if the best kind gains under 5% on paper within 105 ms. If it passes, the best kind chooses on fresh positions, and 100 other playouts by the searching player judge, as for the third piece. It's closed there too if it gains under 5%.
 - **Tool:** [`src/tenquick.c`](src/tenquick.c).
+- **Noise and time, measured (04:32 UTC):** in 105 ms, six pieces with the luck out leave 1.8% of noise, 12 pieces 4.0%, 25 pieces 8.4% and full playouts 29%. In 13 ms it's 5.1%, 11.5%, 24% and 82%. So short playouts pass on paper (16 to 23%), full ones don't. But short ones end in the network's value, and its errors aren't in the estimate.
+- **Changed before any choice by playouts was scored:** a judge of fresh positions would need about half a day of four cores to see 5% (error 1.5%), not an hour. The 604 positions where the third piece or the wider search chose differently have been judged already, 100 playouts by the searching player for each choice. So first: **do cheap playouts foresee what that judge said, beyond what the third-piece search already sees?**
+  - For each pair of judged landings, the judge's difference over their mean is fitted on the difference the playouts see and the one the third-piece search sees (both in the log), pairs weighted by what they count for in perfect tens. Errors by position, from 1,000 resamplings.
+  - Three kinds, with as many playouts as fit in 105 ms for the usual 2.2 near ties: 6 pieces, 24 playouts; 12 pieces, 12; to 10 to come, 4. All with the luck out. Beside them 200 playouts of 12 pieces and of full length show what unlimited time would give, and decide nothing.
+  - What the playouts add, as a spread of a landing's value, is put through the paper estimate. **Closed** if no kind reaches 5% more tens there. If one does, whole games are the next test, some hours, and I'd ask first.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 

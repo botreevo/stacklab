@@ -3927,7 +3927,7 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 - **Every board is searched one ahead.** The first rates and times for 100 ahead at 40% left out the 17% of its boards that it rates below a log risk of -16, so it was priced and timed again. Its 103 µs was timed at 6 million a life ([times](results/every-rate/short-times.csv)).
 - The networks are `models/tetris-s24-36-24-96-every-rate-short-look-{99,997}.bin`.
 
-**The short pair misses its mark at 40%, so by the rule the long run doesn't follow (03:25 UTC).** Lives with search on replay seeds 57 and 58, 95% ranges ([table](results/every-rate/short-lives.csv)):
+**The short pair misses its mark at 40%, so by the rule the long run doesn't follow (03:20 UTC).** Lives with search on replay seeds 57 and 58, 95% ranges ([table](results/every-rate/short-lives.csv)):
 
 | Looks ahead | At 40%, Tetrises a life | Against the parent's 42.9M | At 60%, seed 57 only so far | Against `high-dial-1`'s 774,000 |
 |---:|---:|---:|---:|---:|

@@ -160,6 +160,21 @@ Who is running what, and the prioritised list of what comes next, are in [QUEUE.
 - **Say "search", not "look-ahead"** (Andrew, 22 December). No player ever sees the next piece, and "looking ahead" sounds as if it does. Search averages over all seven pieces that could come. Write "with search", and "search depth 1, 2 or 3" for what older notes call greedy, two ahead and three ahead. This applies to anything Andrew or the public reads: pages, charts, messages and new write-ups. Old tables, file names and code can stay. On the stacklab demo, Andrew prefers "thinking", since the page only needs to explain why it slows down.
 - Send everything to the coordinator, who passes on only decisions, breakthroughs, things Andrew asked for, and corrections that change a headline. The rest goes in the three-hourly digest.
 
+## The best perfect-ten network from random weights (25 December, 06:47 UTC, before any of its training)
+
+For target A of point 18, asked by the coordinator. Today's network, `ten-ending-2.bin`, stands on a long line of others: a network taught on 340-piece races, 6,000 updates on 100-piece games, 18,000 for tens, then the ending. Can one simple recipe from random weights match it or beat it, and how does the rate of tens grow with core-hours? Split with Turbo7: it carries on from `ten-18000-avg1000.bin` and is adding practice on kind deals to `src/zen.c`. This is random weights, the shape and the start.
+
+**First check: does it leave the ground?** A player that knows nothing never makes ten, so nearly all it sees is lost. What it can learn from is the exact table for the last ten pieces and games that start from an empty board with 20 to 90 to come (`tenStart`).
+
+- **Four runs side by side, one core each:** rows only (as in the 340 recipe) and rows with columns (today's shape, 51,898 weights), seeds 1 and 2 of each. `src/pool.c` with `TEN=1 RESTART=2 TRACE=.5 RATE=.001 AVERAGE=1000 SURVIVAL=0`, and nothing imported but the exact table, which `tools/finishall.cpp` works out from the rules.
+- **For 6,000 updates or 90 minutes, whichever is first.** Then the network's own play, without search, on development games from 40,000,000 on, 100,000 each, by exact chance ([`src/tenplay.c`](src/tenplay.c)). `ten-18000-avg1000.bin` plays the same games, and so does `ten-ending-2.bin`.
+- **It has left the ground if its chance is at least a tenth of today's network's.** If neither shape has, the next try starts games with 10 to 90 to come, more of them short, and with kind deals once those are in.
+- **A shape goes on alone if both its seeds beat both of the other's by more than two joint errors.** Otherwise both go on.
+
+**Then, planned but not fixed:** kind deals against even ones from random weights, two seeds each at equal core-hours. The winner is trained until its curve flattens, with the network scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
+
+**Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
+
 ## A middle well, and what happens when it stops paying (fixed 22 December, 19:35 UTC, before any run)
 
 **Done.** The well stayed in column 5 and costs about 1.3 Tetrises a race with search: [results](RESULTS.md#a-middle-well-learned-and-then-released).

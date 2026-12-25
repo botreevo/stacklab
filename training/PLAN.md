@@ -3972,6 +3972,9 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 - **The final marks stay exactly as written above, and there's no second exception.** If it misses, I stop and report, and it isn't extended.
 - **The run:** the network looking 100 ahead, 50,000 more updates, the rate falling over the last 12,500, `RAMP=200`, seed 2 so it meets new pieces, a copy kept every 2,500. The log follows clean play at a price of 3 million Tetrises, about 40% at the start. It began at 03:21 UTC.
 - **On the way,** at the start, 10,000, 20,000, 25,000 and 35,000 updates: the Tetris rate and life without search at about 40 and 60%. If 40% has stopped improving by half way, I say so then. These only watch the run; nothing is picked on them.
+- **The reference at 40% changed 04:21 UTC, at about 18,000 of the 50,000 updates and before any final life (asked by the coordinator).** `steady40-61-long` now has [37.7M (34.5–41.1M) on seeds 131 to 140](results/tetris-steady40-54-long-record-lives.csv), sharper than the 42.9M on 53 to 56. So the new network plays 131 to 140 at 40%, with as many replays a spell, and is compared with those rows, which aren't played again. 60 and 64% stay on seeds 171 to 174. The mark is the same: the 95% range all above 0.87.
+  - The ratio's error is then about 6.4%, not 5.5%, so a truly level dial passes about 6 times in 10 and one 5% worse about 3.
+  - Against 37.7M the short pair's better network has 0.55 of the life, not 0.49. That's across seeds, and it was found after the rule was read, so it's still a miss.
 
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 

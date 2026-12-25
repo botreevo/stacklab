@@ -3,7 +3,7 @@
 #   tools/dealer.sh train OUT          games dealt by today's worth, a fit, then ROUNDS (3) times games by the dealer so far and a new fit: OUT/dealer.bin
 #   tools/dealer.sh strengths OUT      its push at 16 strengths, and OUT/strengths.txt: a strength for each level
 #   tools/dealer.sh play OUT [GAMES] [FIRST]     both at the levels, on the same draws. Read by tools/dealer.py
-set -e; what=$1; mkdir -p $2; export O=$(cd $2 && pwd) py=$(which ${PYTHON:-python3}); cd "$(dirname "$0")/.."; export NES=$PWD/app/nes-value.weights
+set -eo pipefail; what=$1; mkdir -p $2; export O=$(cd $2 && pwd) py=$(which ${PYTHON:-python3}); cd "$(dirname "$0")/.."; export NES=$PWD/app/nes-value.weights
 [ -x $O/dealer ] || gcc -std=gnu11 -O3 -march=native -ffast-math -w -Isrc src/dealer.c -lm -o $O/dealer
 [ -x $O/pushapp ] || gcc -std=gnu11 -O3 -march=native -ffast-math -w -Isrc src/pushapp.c -lm -o $O/pushapp
 play(){ [ -s $1 ] && return; "${@:2}" > $1.tmp && mv $1.tmp $1; }; export -f play

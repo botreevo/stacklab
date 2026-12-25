@@ -2011,6 +2011,7 @@ On seed 642556484 the plan of 500 (B) gained 21.2 ± 3.3 Tetrises on the plan of
 - **Price:** each network's own, by the clock with nothing else running, within 0.05 of the record player's time a move, before its races.
 - **The question:** the mean of B less A over the new seeds alone, because seed 642556484 is where B was picked. The error is the spread between seeds. **The plan of 500 stays** if the mean is at least 5 and more than two errors. If it isn't, that's said, and 340 stays the recipe's plan. All four seeds are shown beside it.
 - **Read once,** when all the races of at least two new seeds are in, and a third counts only if its training had started before then; in that case the reading waits for it.
+- **Read once, 25 December, 06:22 UTC, all three seeds in: the plan of 500 stays.** +37.2, +33.5 and +9.3, a mean of 26.7 ± 8.8. [Result](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying).
 - **A pruner of its own** is part of the whole recipe, not of this question. It's fitted once the plan's length is settled.
 
 ### A price of 30 on dying, on new seeds (fixed 25 December, 05:45 UTC, before any of these networks was trained)

@@ -809,7 +809,20 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 ##### What to change for long games: a longer plan, not a price on dying
 
-**On one seed, planning 500 pieces in place of 340 adds 21.2 ± 3.3 Tetrises a race at 10,000 pieces. A fixed price on dying stops most early deaths, but no price tried pays enough to be worth the extra part, and the one seed tried with a plan of 1,000 collapsed.** The arm kept, B, makes 636.7, still 53.9 ± 2.3 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces). Whether the longer plan's gain holds is being tried on [three more seeds](PLAN.md#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced).
+**Planning 500 pieces in place of 340 adds 26.7 ± 8.8 Tetrises a race at 10,000 pieces, on three new seeds that all gain. A fixed price on dying stops most early deaths, but no price tried has yet paid enough to be worth the extra part, and the one seed tried with a plan of 1,000 collapsed.** The recipe with a plan of 500 is 55 ± 7 Tetrises behind the record player on those seeds, where a plan of 340 is about 82.
+
+| Seed | Plan 340 (A) | Plan 500 (B) | B less A | B less the record player | Ended early, A | B |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 610.7 | 647.9 | +37.2 ± 3.5 | −42.8 ± 2.4 | 190 | 145 |
+| 2501002904 | 601.4 | 634.9 | +33.5 ± 3.4 | −55.7 ± 2.5 | 210 | 150 |
+| 1275129357 | 614.7 | 624.0 | +9.3 ± 3.4 | −66.6 ± 2.5 | 161 | 170 |
+| **Mean of the new seeds** | **608.9** | **635.6** | **+26.7 ± 8.8** | **−55.0 ± 6.9** | 187 | 155 |
+| *642556484, where it was picked* | *615.5* | *636.7* | *+21.2 ± 3.3* | *−53.9 ± 2.3* | *173* | *155* |
+
+- **Luck out, 512 races each on blocks 24–25, once.** ± is race luck for a seed, and the spread between seeds for the mean. The [rule](PLAN.md#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced), fixed before any was trained, asked for at least 5 and more than two errors over the new seeds alone. It's 3.0 errors. With three seeds that's fairly sure, not certain, and how much it gains is known only roughly.
+- **How:** Turbo12 trained and raced them, at 966 to 992 boards a move, about the record player's time. [Races](results/recipe-10000/plan500-seeds.tar.gz), [prices](results/recipe-10000/plan500-seeds-prices.csv). A on 2501002904 was raced again at a corrected price; its [first races](results/recipe-10000/plan500-seeds-set-aside.tar.gz) don't count, and say the same (601.5).
+
+**The other arms were tried on one seed.** The arm kept, B, makes 636.7, still 53.9 ± 2.3 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces).
 
 Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two things changed: seed 642556484, 52,800 updates, half the recipe's. 512 races each on blocks 24–25, with search, the same pieces for all, once. Luck out by high dial 1, and ± is race luck only.
 

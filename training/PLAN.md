@@ -1328,6 +1328,19 @@ By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search]
 
 **Done, read once 25 December, 15:48 UTC: the new best.** +0.039 ± 0.007 points, 5.5 errors, 3.6 ± 0.7% more tens. [Results](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens)
 
+## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
+
+By Turbo6, for Turbo3 and the coordinator. Stackery would carry one network in place of two if `ten-ending-3` could deal hunts as `ten-ending-2` does. The [approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) and its strengths stay as they are.
+
+- **Two dealers, one player.** The player is `ten-ending-3` with 1.5 ms of search, the same in every hunt and never told of luck. The dealer is one network or the other (`DEALMODEL` in [`src/pushten.c`](src/pushten.c)). Same draws, paired by hunt. Third from last as approved.
+- **Hunts for each dealer:** 30,000 at +2, 20,000 at +5, 10,000 at +10, 3,000 at -2, all from deal 730,000. Read once, when all are in.
+- **Push matches** if the new dealer's is within 3% of the old one's at every level, with two errors to spare. 3% is what the strengths were allowed.
+- **Tens match** if the difference, with two errors added, stays under 0.25 points at +2, 1.2 at +5 and 2.5 at +10. That's about what 3% of push makes: 0.06, 0.15 and 0.3 of a level. Counted as the chance once the third from last is dealt. At -2 there are next to none, so only the push is judged.
+- **Between the two:** if a difference is over a mark by itself, it doesn't match. If only its error takes it over, more hunts are needed and it's said so.
+- **Also given, with no mark:** how far apart the two networks' odds are on the same board (`TWIN`), as averages can match while single deals don't; and +5 again with a player that slips on 2% of moves, 10,000 hunts.
+- **If only the push misses,** new strengths would put it right, and that's a choice for Andrew and Stackery, not made here.
+- **Expected:** push within 2%, tens within the marks. On 60 test hunts at +5 the odds of one piece differed by up to 0.38, so single deals won't be the same.
+
 ## Does plain longer training keep its gain with search? (fixed 25 December, 18:53 UTC, before any of its games)
 
 By Turbo6, asked by the coordinator. Turbo7's ordinary runs from `d1` make about 15% more tens than `d1` without search halfway through (0.668 against 0.582%). Earlier gains shrank with search: `d1` led `k2` by 4.9% without it and 2.1% with it. An early look, development only.

@@ -479,7 +479,17 @@ static void weigh(void){
 #ifndef TENQUIT
 #define TENQUIT 2e-6f
 #endif
-static int tenStart(void){return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));}
+// TENGROW=n: over the first n updates the games are short, from 20 pieces only at the start to anything from 20 to 100. A new player otherwise almost
+// never reaches an ending that could still be a ten, and learns that all is lost.
+#ifndef TENGROW
+#define TENGROW 0
+#endif
+static int tenStart(void){
+#if TENGROW
+ long done=adamStep/(EPOCHS*(N/MINI));if(done<TENGROW)return 10*(2+(int)((1+8.*done/TENGROW)*uniform(&donors)));
+#endif
+ return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));
+}
 // KINDDEALS=1 deals each piece with odds in proportion to the chance of ten after its best landing, to a power drawn for each game between 0 and 1.
 // At 1 the boards come as often as games that make ten pass through them. Targets still average the seven pieces evenly, and the trace is
 // multiplied by even odds over the odds dealt, so what's learned is for even deals. The points reported are for the deals dealt.

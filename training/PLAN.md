@@ -189,7 +189,7 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
   - **So the start is step 1 of the 340 recipe at 100 pieces:** 4,800 updates of ordinary self-play for Tetrises from random weights (`TETRIS_ONLY=1 NESFIRST=1000 RATE=.0005`, four threads, one run after the other). Then the goal is switched to ten, from those weights and nothing else (`FROM` in `src/pool.c`). The same two shapes, seeds, 6,000 updates or 90 minutes and pass mark as above. How short the first part can be is a later question.
 - **A shape goes on alone if both its seeds beat both of the other's by more than two joint errors.** Otherwise both go on.
 
-**First check, read 25 December, 08:25 UTC: half of them leave the ground, and those are nearly there already.** At 5,000 updates of tens, without search, 100,000 deals from 46,000,000, with the game's ending: rows only seed 1 0.438 ± 0.012%, with columns seed 1 0.457 ± 0.012%, against 0.522 ± 0.013% for `ten-18000-avg1000.bin` and 0.518 ± 0.013% for `ten-ending-2.bin`. Seed 2 makes none in either shape. (A restart stopped one run at 5,870, so all are read at 5,000.) Neither shape wins, as each has one seed that works, and rows only trains in about 0.6 of the time.
+**First check, read 25 December, 08:25 UTC: half of them leave the ground, and those are nearly there already.** At 5,000 updates of tens, without search, 100,000 deals from 46,000,000, with the game's ending: rows only seed 1 0.438% (0.415 to 0.460), with columns seed 1 0.457% (0.435 to 0.480), against 0.522% (0.497 to 0.546) for `ten-18000-avg1000.bin` and 0.518% (0.493 to 0.542) for `ten-ending-2.bin`. (Corrected 11:03 UTC: these had one standard error after the ±, without saying so. They are 95% intervals now.) Seed 2 makes none in either shape. (A restart stopped one run at 5,870, so all are read at 5,000.) Neither shape wins, as each has one seed that works, and rows only trains in about 0.6 of the time.
 
 **Why seed 2 dies, by short runs on the rows-only networks.** It isn't the side its well is on: mirrored, seed 1 still lives and seed 2 still dies. It isn't the training seed: seed 1's network lives with seed 2's pieces, and seed 2's dies with seed 1's. Seed 2's network makes a few endings that could still be a ten in the first 100 updates, then none. "Everything is lost" spreads faster than hope. On that network kind deals, a slower rate, and kind deals without giving boards up all died within 200 updates, and even deals without giving boards up (`TENQUIT=0`) took off: 70 live endings in updates 401 to 500. One run each.
 
@@ -205,7 +205,23 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
 
 **Kind deals against even ones, from there (fixed 09:57 UTC, before any of it is trained).** Turbo7 found [no clear gain](#a-stronger-perfect-ten-network-longer-training-and-practice-on-kind-deals-fixed-25-december-0715-utc-before-any-of-its-training) on a network with 18,000 updates of tens behind it: +0.005 ± 0.006 points. Early on, when live endings are rare, it may differ. Seeds 7 and 8 go on from their 1,500 updates to 12,000, each once with even deals and once with `KINDDEALS=1`, everything else alike, one core each. Scored without search on the 100,000 deals from 46,000,000, at 3,000, 6,000 and 12,000 updates. Kind deals go into the recipe if at 12,000 the two seeds' mean difference is above 0 by more than two joint errors. The even runs are also the first part of the curve against core-hours.
 
-**Then, planned but not fixed:** rows only against rows with columns at equal core-hours, as the first check left it open, then the better one is trained until its curve flattens, scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
+**Read 11:00 UTC: kind deals stay out. They're ahead early and it doesn't last.** The game's chance of a ten in %, without search, 100,000 deals. The last column is the two seeds' mean difference, paired by deal, with its 95% interval. That covers the luck of the deals, not of the training. [Numbers](results/tens/from-scratch.csv), [differences](results/tens/from-scratch-pairs.csv).
+
+| Updates of tens | Seed 7, even / kind | Seed 8, even / kind | Kind less even |
+|---|---|---|---|
+| 3,000 | 0.173 / 0.197 | 0.168 / 0.204 | +0.030 ± 0.014 |
+| 6,000 | 0.393 / 0.404 | 0.412 / 0.403 | +0.001 ± 0.021 |
+| 12,000 | 0.457 / 0.442 | 0.439 / 0.475 | +0.010 ± 0.022 |
+
+At 12,000 the two seeds disagree, −0.016 ± 0.032 and +0.036 ± 0.032. The even runs have had 1.5 core-hours by then, Tetrises included, and are 0.074 ± 0.028 behind `ten-18000-avg1000.bin`.
+
+**Rows only against rows with columns, at equal core-hours (fixed 11:03 UTC, before any of it is trained).** Seeds 7 and 8, even deals, one core a run. The rows-only runs carry on from 12,000 to 36,000. Rows with columns starts afresh by the same recipe: 9,600 updates of Tetrises, then 12,000 of tens with `TENQUIT=0`. Core-hours count both parts. Same 100,000 deals without search, at 1.5 and at 2.5 core-hours, each run read at its last saved network before that time (one every 1,000 updates).
+
+- The shape that's ahead at 2.5 core-hours by more than two joint standard errors, on the two seeds' mean, goes on. If neither is, rows only does: it's the simpler one and takes less time a move.
+- If a column run doesn't leave the ground, that counts as the zero it is.
+- Rows only is scored at 24,000 and 36,000 too, for the curve.
+
+**Then, planned but not fixed:** the better one is trained until its curve flattens, scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
 
@@ -5545,7 +5561,7 @@ Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every
 - **The exact search** is played. The short solver lost 0.00002 to 0.00005 of V a deal at +5 to +20 in 60 hunts each, and at most 0.04 in one deal.
 - **Changed the same morning:** the first table was wrong at +20 (it rated terrible boards sure tens), so it was fitted again and 3,000 hunts a level were read, not 10,000, on deals 700,000 to 702,999. [Results](RESULTS.md#the-budget-table-made-again-and-how-unlikely-its-luck-is).
 
-## Unlikeliness against push in the hunt (25 December; the first four rows were played before this was written, the last was fixed at 10:57 UTC, before any of its games was read)
+## Unlikeliness against push in the hunt (25 December; the first four rows were played before this was written, the last was fixed at 10:56 UTC, before any of its games was read)
 
 Research only. The rule counts how unlikely a hunt's pieces are, not push: x = (1 + L/40) x ln(1 + K x the fair chance of a ten after the piece), less its average. On deals 640,000 on, the same player: the approved rule, the push budget, and this rule with K matched on paper to the approved rule's luck; matched to the push budget's tens; and doubling the odds each level (K = 2^L - 1).
 

@@ -15,7 +15,7 @@ int main(int argc,char**argv){
   Pieces r={(uint32_t)mix64(g+0x9d17ull)},z={(uint32_t)g*2654435761u^0x51a95e11u};Board b={0};int n=0,end=0;Push t={0};double u=2*uniform(&z)-1,level=keep?22*u*sqrt(fabs(u)):atof(argv[3]),P2=.0425*level*.0425*level,most=0;float left=100*P2;dealerBefore(&b,f[0]);
   while(b.linesCleared<MAXLINES){
    look(J,&b,&l);PurseCurve c[7];float x[7],p[7];double X[7],Q[7];Board a[7];PurseDeal d={.s=level,.game=g};int to=340-n,ahead=to<1?1:to>100?100:to;
-   for(int i=0;i<7;i++){int over=!l.count[i];c[i].on=0;c[i].now=0;if(!over){a[i]=l.a[i][l.at[i]];over=a[i].finished;d.gain[i]=a[i].score-b.score;c[i].now=d.gain[i]/1000.f;}d.over[i+1]=over;memset(f[i+1],0,256);if(!over){dealerBefore(a+i,f[i+1]);if(ahead>1)purseWorth(&net,f[i+1],ahead-1,c+i,0);}}
+   for(int i=0;i<7;i++){int over=!l.count[i];c[i].on=0;c[i].now=0;if(!over){a[i]=l.a[i][l.at[i]];over=a[i].finished;d.gain[i]=a[i].score-b.score;c[i].now=d.gain[i]/1000.f;}d.over[i+1]=over;memset(f[i+1],0,256);if(!over){dealerBefore(a+i,f[i+1]);if(ahead>1)purseWorth(&net,f[i+1],cellsOf(a+i),ahead-1,c+i,0);}}
    float m=purseDeal(c,(level<0?-1:1)*sqrtf(left),x,p,30);left=fmaxf(0,left-m)+(to>100?P2:0);if(m>most)most=m;
    double q=uniform(&r);int k=0;for(;k<6&&(q-=p[k])>=0;k++);for(int i=0;i<7;i++)X[i]=x[i],Q[i]=p[i];pushCount(&t,X,Q,0,k,0);
    Board next=b;if(l.count[k]){next=a[k];if(!keep){float v=-1e30;for(int i=0;i<l.count[k];i++){float w=worth(P,&l.a[k][i]);if(w>v)v=w,next=l.a[k][i];}}if(slip>0&&uniform(&z)<slip){Board near[MAXC];int e=nearLandings(&b,k,&next,near);if(e)next=near[(int)(uniform(&z)*e)];}}

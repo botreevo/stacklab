@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 05:08. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 05:41. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -25,10 +25,10 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo9 | **One endless network for 15 to 64% Tetrises,** 50,000 updates, planning 100 pieces ahead. The short pair just missed its rule (0.49 of the 40% network's life at 40%, level at 60%); the coordinator let the long run go as an exception, once. Final marks unchanged | Judging, shared with two sessions from ~07:00 | training ~05:45, judging from ~06:45 on the 25th |
 | Turbo10 | **The simplest from-scratch player for 1,000 pieces:** training for 1,000 pieces instead of 340, two seeds. Done: the 340 recipe as it is, 0.71 ± 0.09 of 100 behind the record at equal time | Drops it if called for a 10,000-piece confirmation | ~06:00 on the 25th |
 | Turbo11 | **One curve of Tetrises against time a move at 10,000 pieces,** from no search to ~4 ms, the record's network throughout, 512 development races. Done: **new record at 10,000 pieces,** three ahead at close calls, +2.6 ± 0.4 in no more time; two replay seeds for Turbo14 | A confirmation, if a slower player leads by a lot | ~08:00 on the 25th |
-| Turbo12 | **Three more seeds of the simplest from-scratch recipe for 10,000 pieces** (plan 500 pieces ahead in place of 340), paired by seed with networks we have, judged with search. Done: a look at close calls doesn't pay at 1,000 pieces | To be given | ~06:15 on the 25th |
+| Turbo12 | **Three more seeds of the simplest from-scratch recipe for 10,000 pieces** (plan 500 pieces ahead in place of 340), paired by seed with networks we have, judged with search. Done: a look at close calls doesn't pay at 1,000 pieces | A price of 30 on dying on the same three seeds, by a new plan of Turbo15's | ~06:15 on the 25th |
 | Turbo13 | **The new perfect-ten player ready for the app:** the 3-second limit has to cover the last 10 pieces too. Done: its live % passed on 100,000 other games, 1.100% tens | An hour's check on whether cheap playouts choose better, closed if they gain under 5% | ~05:30 on the 25th |
 | Turbo14 | **How small can the 40% endless network be?** Four sizes at equal time, seeds 71 and 72, up to 20 core-hours approved. Done: seed 54's network isn't a new endless record, 1.03 times the life (0.91 to 1.17). The record player's life is 37.7M on ten fresh seeds | To be given | 07:30 to 10:00 on the 25th |
-| Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** the plan of 500 trained on to 105,600 updates, with its own pruner and table. Done: planning 500 pieces adds 21.2 ± 3.3 Tetrises on one seed. No fixed price on dying (30, 60 or 120) pays enough to keep, and a plan of 1,000 fails | Its races, and reading Turbo12's three seeds of the plan of 500 | raced ~07:00 UTC on the 25th |
+| Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** the plan of 500 at 105,600 updates, now racing. Done: a price of 30 on dying gives +11.7 ± 2.9, under its bar of 14; a price of 60 nothing; a plan of 1,000 collapses, as practice almost never starts from an empty board | Practice games that start again from empty, with plans of 500 and 1,000 | ~07:00 on the 25th |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

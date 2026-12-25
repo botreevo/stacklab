@@ -4,13 +4,15 @@
    already unlikely gets no more push. With EACH, s is set in every deal so that its push is the one asked for. */
 #pragma once
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 typedef struct{int n;double ms,got,due,var,low;}Push; // deals, and sums over them: mean square of x, ln(7p) of the piece dealt, that sum's expectation, mean square of w less its average, the part of ms from pieces marked low
 static FILE*pushDeals; // DEALS=file: every counted deal's mean square of x, float32
+static FILE*pushFeel; // FEEL=file: every counted deal for tools/feelpoints.py: int32 game (counted from 0), piece number, piece dealt, then the seven odds, float32
 static int pushEach,pushCost;
-static void pushSetup(void){pushEach=getenv("EACH")!=0;pushCost=getenv("RULE")&&!strcmp(getenv("RULE"),"cost");if(getenv("DEALS")){pushDeals=fopen(getenv("DEALS"),"wb");if(!pushDeals)abort();}}
+static void pushSetup(void){pushEach=getenv("EACH")!=0;pushCost=getenv("RULE")&&!strcmp(getenv("RULE"),"cost");if(getenv("DEALS")){pushDeals=fopen(getenv("DEALS"),"wb");if(!pushDeals)abort();}if(getenv("FEEL")){pushFeel=fopen(getenv("FEEL"),"wb");if(!pushFeel)abort();}}
 /* An allowance of push: ALLOW=P holds the push of a game's deals to P, whatever the strength, by setting s in each deal. The balance starts at WINDOW (100) deals' worth of P^2 and gets P^2 after each deal while over WINDOW are to come.
    A deal with v, the mean square of worth less its average, spends s^2 v = balance x v / (v + (m + 2) V), m being the deals to come with this one, WINDOW at most, and V a running average of v that starts at P^2 / strength^2. */
 typedef struct{double left,usual,p2;int window,to;}Allowance;
@@ -39,4 +41,5 @@ static double pushOdds(const double*w,double s,double*x,double*p){ // returns th
  for(int i=0;i<7;i++)sum+=p[i]=exp(x[i]-top);for(int i=0;i<7;i++)p[i]/=sum;return var;}
 static void pushCount(Push*t,const double*x,const double*p,double var,int dealt,const int*low){
  double ms=0;for(int i=0;i<7;i++){ms+=x[i]*x[i]/7;if(low&&low[i])t->low+=x[i]*x[i]/7;if(p[i]>0)t->due+=p[i]*log(7*p[i]);}
- t->n++;t->ms+=ms;t->var+=var;t->got+=log(7*p[dealt]);if(pushDeals){float f=ms;fwrite(&f,4,1,pushDeals);}}
+ t->n++;t->ms+=ms;t->var+=var;t->got+=log(7*p[dealt]);if(pushDeals){float f=ms;fwrite(&f,4,1,pushDeals);}
+ if(pushFeel){static int game=-1;if(t->n==1)game++;int32_t d[3]={game,t->n-1,dealt};float q[7];for(int i=0;i<7;i++)q[i]=p[i];fwrite(d,4,3,pushFeel);fwrite(q,4,7,pushFeel);}}

@@ -43,7 +43,7 @@ int main(int argc,char**argv){
  if(trained){assert(small?vRead(&dealV,getenv("DEALER")):purseRead(&purseNet,getenv("DEALER")));budget=1;budSign=small&&s<0?-1:1;}else if(budget){budgetSetup(getenv("TABLE"),getenv("PACE"));budSign=s<0?-1:1;}double purse=0;float ps7[7];
  if(table){FILE*f=fopen(getenv("TABLE"),"r");assert(f&&fscanf(f,"%lf%lf%lf%lf",&priced,lastY+1,lastY+2,lastY+3)==4);for(int h=4;h<=100;h++)for(int k=0;k<=240;k++)assert(fscanf(f,"%lf",leaves[h]+k)==1);fclose(f);}
  FILE*keep=getenv("KEEP")?fopen(getenv("KEEP"),"wb"):0;if(net)assert(dealRead(&dealer,getenv("DEALER")));double every=s,secs=0;long deals=0;
- for(int g=first;g<first+games;g++){purse=fabs(s);if(trained&&s==0){double level=.5*pow(44,(mix64(g+0x1e7e1ull)>>11)*0x1p-53);purse=.180625*level*level;if(small)budSign=mix64(g+0x51617ull)&1?1:-1;}
+ for(int g=first;g<first+games;g++){double peak=0;purse=fabs(s);if(trained&&s==0){double level=.5*pow(44,(mix64(g+0x1e7e1ull)>>11)*0x1p-53);purse=.180625*level*level;if(small)budSign=mix64(g+0x51617ull)&1?1:-1;}
   if(every<0&&!budget){double u=(mix64(g+0x1e7e1ull)>>11)*0x1p-53;s=tilt?2*pow(2500,u):.5*pow(44,u);}float force=net?dealStrength(&dealer,s):0;
   Pieces r={mix64(g+0x9c57ull)},blunder={mix64(g+0x51199ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0,there=0;double ms3=0,ten3=0,due3=0;
   for(int h=100;h>=3;h--){
@@ -72,6 +72,7 @@ int main(int argc,char**argv){
     purse=fmax(0,purse-purseDeal(c,purse,xs,ps7,50));for(int q=0;q<7;q++)w[q]=xs[q];clock_gettime(CLOCK_MONOTONIC,&b1);budUsed+=b1.tv_sec-b0.tv_sec+1e-9*(b1.tv_nsec-b0.tv_nsec);budN++;}
    else if(budget){double c[7];for(int q=0;q<7;q++)c[q]=fmin(1,12.25*best[q]);struct timespec b0,b1;clock_gettime(CLOCK_MONOTONIC,&b0);purse=fmax(0,purse-budgetDeal(c,h,purse,w));clock_gettime(CLOCK_MONOTONIC,&b1);budUsed+=b1.tv_sec-b0.tv_sec+1e-9*(b1.tv_nsec-b0.tv_nsec);budN++;}
    double var=pushOdds(w,net||budget?1:tilt||bend?raise:s,x,p),c=uniform(&r);int k=0;for(;k<6&&(c-=p[k])>=0;k++);
+   for(int q=0;q<7;q++)peak=fmax(peak,p[q]);
    if(keep){tenDepth=solved-1;d.piece=k;d.odds=p[k];d.lnq[7]=log(fmin(1,12.25*fmax(1e-12,value(b,h)/TENPAY)));tenDepth=solved;features(b,h,d.f[7]);fwrite(&d,sizeof d,1,keep);}
    if(dump){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=fmin(1,12.25*best[q]);fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
    pushCount(&t,x,p,var,k,low);left[h][0]++;left[h][2]+=var;for(int q=0;q<7;q++)left[h][1]+=x[q]*x[q]/7,left[h][3]+=w[q]/7;dealt++;if(!m[k])break;
@@ -84,7 +85,7 @@ int main(int argc,char**argv){
    clock_gettime(CLOCK_MONOTONIC,&t1);spent+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);moves++;
    if(slip>0&&uniform(&blunder)<slip)at=uniform(&blunder)*m[k];
    b=a[k][at];if(b.finished)break;}
-  printf("%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d",g,dealt,works,t.n,t.ms,t.got,t.due,t.var,t.low,floored);if(third)printf(",%d,%.8f,%.8f,%.6f",there,ms3,ten3,due3);puts("");}
+  printf("%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d",g,dealt,works,t.n,t.ms,t.got,t.due,t.var,t.low,floored);if(third)printf(",%d,%.8f,%.8f,%.6f",there,ms3,ten3,due3);if(pushDeals)printf(",%.5f",peak);puts("");}
  if(dump)fclose(dump);if(keep)fclose(keep);if(deals)fprintf(stderr,"%ld deals, %.2f us each on top of the chances\n",deals,1e6*secs/deals);
  if(getenv("LEFT")){FILE*f=fopen(getenv("LEFT"),"w");for(int h=third?3:4;h<=100;h++)fprintf(f,"%d,%.0f,%.8g,%.8g,%.8g\n",h,left[h][0],left[h][1],left[h][2],left[h][3]);for(int n=4;n<=8;n++)fprintf(f,"step,%d,%.0f,%.8g,%.8g,%.8g\n",n,step[n][0],step[n][1],step[n][2],step[n][3]);fclose(f);}
  if(budN)fprintf(stderr,"%.1f us a deal to choose the luck\n",1e6*budUsed/budN);if(budCheck)fprintf(stderr,"the short step loses %.3g of V a deal, at most %.3g\n",budLost/budN,budWorst);

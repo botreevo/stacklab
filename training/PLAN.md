@@ -3003,6 +3003,8 @@ What it can't say: whether 115,670 is the best size, or what a much longer train
 
 **After teaching (13:35 UTC): on it goes.** 0.506 and 0.510 ± 0.013%, against 0.554 ± 0.013% for `k2` on the same 100,000 deals: 91 and 92% of its tens. Now 6,000 updates for the large ones and 10,000 for the controls, to be even in core time at 1.05 and about .62 s an update. The halfway look is at 3,200 and 5,200, as copies are kept every 400. If the times turn out more than a tenth apart, that's said beside the result.
 
+**Halfway (14:52 UTC): it goes on.** 100,000 deals without search: large 0.566 and 0.594%, controls 0.565 and 0.528%, `k2` 0.554%, ± 0.013 each. The two large ones less the two controls, paired: +0.033 ± 0.013. At these points the large ones had had about 15% more core time, 1.20 s an update against .63.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 **Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).

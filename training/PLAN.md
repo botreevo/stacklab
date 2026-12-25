@@ -4130,13 +4130,13 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 
 **The short pair misses its mark at 40%, so by the rule the long run doesn't follow (03:20 UTC).** Lives with search on replay seeds 57 and 58, 95% ranges ([table](results/every-rate/short-lives.csv)):
 
-| Looks ahead | At 40%, Tetrises a life | Against the parent's 42.9M | At 60%, seed 57 only so far | Against `high-dial-1`'s 774,000 |
+| Looks ahead | At 40%, Tetrises a life | Against the parent's 42.9M | At 60%, Tetrises a life | Against `high-dial-1`'s 774,000 |
 |---:|---:|---:|---:|---:|
-| 100 | 20.9M (16.5–26.4M) | 0.49 (0.35–0.67) | 882,000 | 1.14 (0.93–1.40) |
-| 333 | 17.5M (14.0–22.1M) | 0.41 (0.30–0.56) | 897,000 | 1.16 (0.93–1.45) |
+| 100 | 20.9M (16.5–26.4M) | 0.49 (0.35–0.67) | 803,000 (707,000–912,000) | 1.04 (0.88–1.22) |
+| 333 | 17.5M (14.0–22.1M) | 0.41 (0.30–0.56) | 870,000 (753,000–1,006,000) | 1.13 (0.94–1.34) |
 
 - **The better one, 100 ahead, has 0.49 of the parent's life at 40% and the rule asked for 0.5.** The race luck is far wider than that gap, so the truth could be on either side. The rule was on the measured number, and that's a miss.
-- **60% isn't the trouble.** Seed 58 is still playing there and can't change the outcome at 40%.
+- **60% isn't the trouble.** (Seed 58 was still playing there when the pair was judged. It's in the table now.)
 - **Why 40% is short, as far as I can tell:** both lost their 40% play in the first few hundred updates and had 6,000 to win it back. I haven't tested whether more training would do it.
 
 **The long run goes on anyway: an exception, not a pass, made by the coordinator after seeing the result (03:21 UTC).** The reasons given: one network for the whole range is Andrew's stated goal, 60% is already about level with `high-dial-1`, and it costs about 10 core-hours. With it:

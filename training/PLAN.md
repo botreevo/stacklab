@@ -4870,3 +4870,38 @@ How good can a fast player be at 10,000 pieces, and is there a worthwhile one wi
 - **Times:** at the end, all settings in turns on six races of block 60, one job at a time on a quiet machine, in one session. Stored rows are timed with today's builds, which play the same moves.
 - **My guess:** greedy loses over 100, 0.1 ms about 20, 0.4 ms under 5; close160 leads by 2 to 3; each close look leads ordinary search at its time by 1 to 3, mostly unsettled at this error.
 - **Cost:** about 2 core-hours to pick, 11 to race. Four cores, about 3½ hours in all.
+
+## One curve of Tetrises against time at 1,000 pieces (fixed 25 December, 04:50 UTC, before any scored race of it; asked for by the coordinator)
+
+How good is the 1,000-piece record player with less time, or more? And do we already own a better fast player there? A description, not a record attempt, in the form of [the curve at 340 pieces](#one-curve-of-tetrises-against-time-at-340-pieces-and-is-the-look-a-better-use-of-time-than-plain-search-fixed-24-december-before-any-of-its-races-asked-for-by-the-coordinator-at-1927-utc-who-gave-blocks-896899-again-for-it) and [the one at 10,000](#one-curve-of-tetrises-against-time-at-10000-pieces-fixed-25-december-0413-utc-before-any-scored-race-of-it-asked-for-by-the-coordinator).
+
+- **One network, pruner and stopping table:** the [record player's](RESULTS.md#1000-pieces-confirmed), with its price on dying. Only the search changes. Beside it at the two fastest times, the network [taught to play fast](RESULTS.md#the-fast-player-confirmed) at 340, with its own pruner.
+- **Races:** 2,048 of 1,000 pieces on blocks 700–707, the same for every row, luck out by taught seed 1. The record player's are stored from its confirmation. These blocks were reserved for that, and are in use for comparisons since. Today's build repeats seven of the stored races exactly, luck included, five of them ending early.
+
+| Row | Kept (with a hole) | Price | with a hole | ms a move, setting it |
+|---|---|---:|---:|---:|
+| greedy | nothing searched | | | not measured |
+| 0.04, alike | .7018 (.7018) | .170 | the same | 0.040 |
+| 0.04, holes | .7018 (.92) | .325 | a quarter | 0.041 |
+| 0.1, alike, holes | as above | .0220, .0553 | | 0.100, 0.100 |
+| 0.2, alike, holes | as above | .006, .0150 | | 0.204, 0.201 |
+| 0.4, alike, holes | as above | .00165, .00555 | | 0.404, 0.407 |
+| **record, stored** | .7018 (.92) | .0004 | .0001 | 1.47 |
+| 2.2 times the record's time | .95 (.95) | .000274 | .66 of it | 3.17 |
+| 4.5 times | .95 (.95) | .0000427 | .66 of it | 6.57 |
+| fast network 0.04, plain, priced | .7431 (.7164) | .173, .155 | the same | 0.039, 0.040 |
+| fast network 0.1, plain, priced | .7376 (.7309) | .0224, .0210 | the same | 0.100, 0.102 |
+
+- **All prices were set by time alone,** on block 60, one job at a time.
+- **This machine takes 1.47 ms for the record player where 1.12 is quoted,** 1.6 to 1.7 on more races. A build from the day of the record is as slow here, so it's the machine. The fastest settings aren't slowed like that: at 340 prices they take what they took before. So the two slow rows are set by their ratio to the record player, not at 2.5 and 5 ms.
+- **What's picked first, on blocks 8–15,** 2,048 races each, which aren't on the curve. At each fast time, whether boards with holes are searched like the rest ("alike") or more ("holes"). And for the fast network, what to do about pieces left past the 340 it plans: nothing ("plain"), or the record player's price on dying ("priced"), with its survival output refitted to say what the record's says. The one with more Tetrises, luck out, goes on, however small the lead. Being picked can't flatter it on the curve, as those races are others.
+- **The slow rows aren't picked.** They're one way of spending the time, the way of the 340 curve. Another might do better.
+- **Reported for each:** Tetrises with luck out and as played, Tetris rate, NES score, races ended early and when, time, and the paired difference from the record player. Expect errors of about ± 0.10.
+- **Read once, when all are in.** Over three errors is said plainly, two to three as "probably", under two as "not told apart".
+  1. What each fast player gives up against the record player.
+  2. Whether the fast network beats the record's at about 0.04 and at 0.1 ms.
+  3. Whether more time than the record's gains anything. The [last look](RESULTS.md#what-more-time-buys-at-1000-pieces-017-tetrises-for-twice-the-usual-then-nothing-we-can-see) had the same error, so a gain under 0.25 or so won't be settled.
+- **If the fast network wins at a time, or a row beats the record player at no more time,** I propose a confirmation on fresh blocks, with its cost. Nothing here makes a record.
+- **Times** are taken again at the end, all rows in turns on 16 races of block 60, one job at a time in one session: the median of the runs within 1.3 times the fastest.
+- **My guess:** greedy 6 behind, 0.04 ms 2.5, 0.1 ms 1.3, 0.2 ms 0.7, 0.4 ms 0.4. The fast network ahead by 0.3 at 0.04 and 0.1 at 0.1. The slow rows +0.1 ± 0.1 each.
+- **Cost:** about 1 core-hour to pick and 7 to race, 2½ hours in all. [`tools/curve1000.py`](tools/curve1000.py), whose steps carry on when run again.

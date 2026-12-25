@@ -57,7 +57,7 @@ int main(int argc,char**argv){
      there=1;ms3=(works*in*in+(4-works)*out*out)/4;ten3=a/(a+z);due3=(works?ten3*log(4*ten3/works):0)+(works<4&&z>0?(1-ten3)*log(4*(1-ten3)/(4-works)):0);left[3][0]++;left[3][1]+=ms3;}
     break;}
    int any=0;for(int q=0;q<7;q++){low[q]=best[q]<=top*under;any|=low[q];w[q]=tilt?log1p(s*fmin(1,12.25*best[q])):bend?1/(1+s/fmin(1,fmax(1e-300,12.25*best[q]))):byChance?fmin(1,12.25*best[q]):log(low[q]?top*under:best[q]);}floored+=any;
-   Deal d;if(net||keep||trained){struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);d.game=g;d.left=h;for(int q=0;q<7;q++){d.lnq[q]=best[q]>0?log(h==4?worksOf(a[q]+lead[q])/4.:fmin(1,12.25*best[q])):-99;if(best[q]>0)features(a[q][lead[q]],h-1,d.f[q]);else memset(d.f[q],0,sizeof d.f[q]);}
+   Deal d;d.purse=trained?purse:-1;if(net||keep||trained){struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);d.game=g;d.left=h;for(int q=0;q<7;q++){d.lnq[q]=best[q]>0?log(h==4?worksOf(a[q]+lead[q])/4.:fmin(1,12.25*best[q])):-99;if(best[q]>0)features(a[q][lead[q]],h-1,d.f[q]);else memset(d.f[q],0,sizeof d.f[q]);}
     if(net){float u[7],xs[7],ps[7],f[64];DealCache c;for(int q=0;q<7;q++){if(!(best[q]>0)){u[q]=0;continue;}if(h==4){float gap,ms;u[q]=dealLast(&dealer,lround(4*exp(d.lnq[q])),force,&gap,&ms);continue;}
       for(int j=0;j<64;j++)f[j]=((float)d.f[q][j]-dealer.mean[j])*dealer.scale[j];u[q]=dealChance(&dealer,f,d.lnq[q],h-1,s,&c);}
      dealOdds(&dealer,u,force,xs,ps);for(int q=0;q<7;q++)w[q]=xs[q];}

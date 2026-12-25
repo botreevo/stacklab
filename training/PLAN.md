@@ -2129,6 +2129,8 @@ On seed 642556484 a price of 30 led the plan of 500 by [11.7 ± 2.9](RECIPE.md#w
 - **If the plan of 500 fails [its own test](#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced),** this is still read, but then F must also beat plan 340 (A) on the same seeds by the same bar before it joins.
 - **Expected:** a mean of 5 to 10, a guess, less than the first seed because that one was the best of several.
 
+**Done, read once 25 December, 10:16 UTC: in between.** F less B is +0.6 ± 2.9, +14.8 ± 2.9 and +26.1 ± 3.1, a mean of +13.8 ± 7.4, or 1.9 errors. The mean and every seed pass, but the error doesn't, so it's neither kept nor dropped ([results](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying)). The three more seeds aren't started: the coordinator decided that at 06:31 UTC, before any of these races was run, whatever the result.
+
 ### Practice games that start again from an empty board (fixed 25 December, 05:45 UTC, before either was trained)
 
 [The plan of 1,000 collapsed](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying), mostly in the first 300 pieces of a race. A practice game that tops out goes on from a copy of another board, so an empty one comes back only by clearing everything. In that run it never did. Every race starts empty, so I want to know if that's the cause, and whether practising starts helps the plan of 500 too. Asked for by the coordinator.
@@ -2848,6 +2850,17 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 - **Measured:** Tetrises, at the push each gets. If they differ by over 3%, the fixed strength is set again on other draws and replayed. Beside it NES points, games ended early, how much the push varies between games, and **the largest push in any one deal**.
 - **The simple rule stays** if it's within 3% of the fixed strength's gain over level 0, or can't be told from it.
 - `ALLOW` in [`src/push.h`](src/push.h).
+
+## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:25 UTC, before any game on its test draws)
+
+The version below lost to today's rule, so its worth now takes the push left as an input: what's spent now shows up as less to spend later. Directed by the coordinator, from Andrew's "same amount of push per game". Turbo6, with Turbo5's solver for hunts.
+
+- **The worth:** V(board, n, b) is the NES points in the next n pieces when this same dealer deals them with b² of push left and nothing paid in. The sign of b says help or hurt, so one smooth formula runs from -20 to +20. It's `nes-value`'s answer plus six rising curves of b, each 0 at 0. A network of 9,654 weights says how much of each a board gets.
+- **The deal:** the odds that make most of (or least of, below 0) the points now plus V with what's then left. No strength to set.
+- **The purse:** [the allowance](#a-budget-of-push-for-each-points-game-and-for-endless-play-a-proposal-on-paper-25-december-0815-utc-nothing-built-or-tested), looking 100 pieces ahead. With under 100 to come it counts down and nothing is paid in, so 340 pieces and endless share the formula.
+- **Training:** a first fit on 1,500 games dealt by today's worth, then rounds of 4,000 games by the dealer so far. It has settled when a round changes Tetrises at +5, -5 and +20 by no more than the noise of 100 scratch games (draws 700,000 on). [`src/pointpurse.h`](src/pointpurse.h), [`src/pointpurse.c`](src/pointpurse.c), [`src/pointpursetrain.c`](src/pointpursetrain.c).
+- **Test:** +5, -5 and +20, 2,000 games each on draws 820,000 on, never yet played. Beside it are today's fixed strength and the plain allowance, on the same draws. Both rivals are set to its measured push on other draws (910,000 on), and must land within 3% of it.
+- **Measure:** Tetrises and NES points. It was trained on NES points. Better means over three errors. Beside them: games ended early, the spread of push between games, and the largest push in one deal.
 
 ## Luck in points games by a worth that knows the luck (fixed 25 December, 08:03 UTC, before any game on its test draws)
 

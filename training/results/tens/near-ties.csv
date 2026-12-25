@@ -1,0 +1,27 @@
+way,stretch,near_ties,weight_first,weight_second,weight_third,gain_percent_of_tens,se,changed_percent,ten_largest_share_of_variance
+8 playouts,all,13634,0.402,1.881,,0.67,1.92,9.98,21.86
+8 playouts,12 to 24,4386,,,,0.06,0.06,12.86,19.16
+8 playouts,25 to 49,4715,,,,0.29,0.31,8.55,28.96
+8 playouts,50 to 100,4533,,,,0.32,1.90,8.67,22.50
+8 playouts,"all, weights by stretch",13634,,,,-1.90,2.12,12.38,22.49
+16 playouts,all,13634,0.774,1.484,,1.77,2.52,16.39,19.29
+16 playouts,12 to 24,4386,,,,0.05,0.08,20.41,18.59
+16 playouts,25 to 49,4715,,,,0.31,0.44,14.29,21.96
+16 playouts,50 to 100,4533,,,,1.41,2.48,14.67,19.94
+16 playouts,"all, weights by stretch",13634,,,,3.25,2.58,16.22,18.38
+24 playouts,all,13634,0.966,1.274,,2.26,2.65,18.31,17.50
+24 playouts,12 to 24,4386,,,,0.10,0.08,22.23,17.64
+24 playouts,25 to 49,4715,,,,-0.05,0.46,16.65,19.77
+24 playouts,50 to 100,4533,,,,2.22,2.60,16.26,18.07
+24 playouts,"all, weights by stretch",13634,,,,0.81,2.83,17.48,15.38
+"wider third piece, weighed",all,13634,2.136,0.474,,2.48,1.76,8.82,22.50
+"wider third piece, weighed",12 to 24,4386,,,,0.10,0.06,8.71,35.82
+"wider third piece, weighed",25 to 49,4715,,,,-0.45,0.43,10.27,29.23
+"wider third piece, weighed",50 to 100,4533,,,,2.82,1.70,7.43,24.02
+"wider third piece, weighed","all, weights by stretch",13634,,,,3.82,1.89,8.32,19.91
+24 playouts and the wider third piece,all,13634,0.665,1.475,0.333,2.29,2.43,15.64,19.46
+24 playouts and the wider third piece,12 to 24,4386,,,,0.18,0.08,18.19,20.49
+24 playouts and the wider third piece,25 to 49,4715,,,,-0.26,0.48,15.27,24.56
+24 playouts and the wider third piece,50 to 100,4533,,,,2.37,2.38,13.57,20.27
+24 playouts and the wider third piece,"all, weights by stretch",13634,,,,4.49,2.56,15.45,17.63
+wider third piece alone,all,13634,,,,3.68,1.84,10.39,20.92

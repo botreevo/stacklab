@@ -1,0 +1,11 @@
+comparison,updates_of_tens,seeds,percent_with_ending,ci95
+kind less even,3000,7 8,0.0297,0.0141
+kind less even,3000,7,0.0236,0.0198
+kind less even,3000,8,0.0359,0.0198
+kind less even,6000,7 8,0.0010,0.0208
+kind less even,6000,7,0.0113,0.0294
+kind less even,6000,8,-0.0093,0.0294
+kind less even,12000,7 8,0.0103,0.0223
+kind less even,12000,7,-0.0155,0.0318
+kind less even,12000,8,0.0362,0.0318
+even less ten-18000-avg1000,12000,7 8,-0.0736,0.0282

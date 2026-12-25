@@ -422,7 +422,7 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 ### Could cheap playouts choose better still?
 
-**Perhaps: many short ones, about 9% more tens on paper. Not tried in games.** Where searches had disagreed, a judge had already played each choice on 100 times. Playouts by the network alone, with no search, were asked to foresee what it said, beyond what looking three pieces ahead sees.
+**On paper many short ones gave about 9% more tens. [On ordinary near ties it was 2.3 ± 2.7%](#short-playouts-on-near-ties-too-little-to-be-worth-the-games), so it's closed without games.** Where searches had disagreed, a judge had already played each choice on 100 times. Playouts by the network alone, with no search, were asked to foresee what it said, beyond what looking three pieces ahead sees.
 
 | Playouts of each near tie | Their weight beside the search | They'd gain, on paper, % of all tens |
 |---|---:|---:|
@@ -437,6 +437,28 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 - **A guide, not a gain:** 925 pairs of choices from 892 positions, the best of three kinds, and positions where searches had disagreed may not be typical. A phone would have time for about three playouts, not 24.
 
 [Figures](results/tens/cheap-playouts.csv), [the plan](PLAN.md#could-cheap-playouts-choose-better-still-fixed-25-december-0429-utc-before-any-of-them-is-timed-or-played). Code: [`src/tenquick.c`](src/tenquick.c), [`tools/tenquick.py`](tools/tenquick.py).
+
+### Short playouts on near ties: too little to be worth the games
+
+**24 short playouts would make 2.3 ± 2.7% more tens, not the 9% they promised on paper.** The plan closed anything under 3%, so the 40,000 whole games aren't played. This time the positions were ordinary near ties from today's player's own games, 13,634 of them, with each landing judged by 12 playouts of a player that searches.
+
+| Choosing between near ties by | Time a landing, ms | More tens, % of all | Choices changed |
+|---|---:|---:|---:|
+| 8 playouts of six pieces, weighed with today's value | 22 | 0.7 ± 1.9 | 10% |
+| 16 | 34 | 1.8 ± 2.5 | 16% |
+| **24** | **47** | **2.3 ± 2.7** | **18%** |
+| Three pieces ahead with next to no pruning, alone | 37 | 3.7 ± 1.8 | 10% |
+| The same, weighed with today's value | 46 | 2.5 ± 1.8 | 9% |
+| 24 playouts and that | 84 | 2.3 ± 2.4 | 16% |
+
+- **Times** include today's value, 9 ms, where it's weighed in.
+- **Not proof of no gain.** The errors came out wide, so 5% isn't ruled out. But nothing here beats today's choice clearly, and looking wider does no worse in the same time or less than playouts.
+- **Why less than before, probably:** the 9% came from places where two searches had disagreed, and was the best of three kinds of playout.
+- **Late near ties don't matter much.** From 12 to 49 to come, 24 playouts gain 0.05 ± 0.5% in all. The rest, and nearly all the noise, is from 50 to 100 to come.
+- **The wider search's 3.7% isn't a finding.** It's 2 errors, one of several ways tried, and the plan set no rule for it. Turbo3's map of tens against time already has players that look about that wide, in whole games.
+- **Other weights change nothing.** A pair for each stretch gives 24 playouts 0.8 ± 2.8%. It decided nothing, by the plan.
+
+[Figures](results/tens/near-ties.csv), [the plan](PLAN.md#do-short-playouts-on-near-ties-make-more-perfect-tens-fixed-25-december-0703-utc-before-any-position-or-game-that-counts). Code: [`src/tennear.c`](src/tennear.c), [`tools/tennear.py`](tools/tennear.py).
 
 ### Perfect tens: how much is left to teach
 
@@ -9645,6 +9667,39 @@ The proposed distillation loop remains untested. Keep A–D independent, teach f
 - [Realised excess](results/excess.csv) was seed-sensitive. Separating a TD mean for play from a realised excess curve gave a four-seed mean of 21,530. [Seed 1](legacy/split) scored 22,179 with TD and 22,212 playing by excess at zero. Its TD forecast from empty was 23,636, so bias remained. See [diagnostics](results/split.csv).
 - [Gradual win-head control](results/gradual.csv) beat 18k in 50.65% of games versus 80.45% for initial greedy play. Direct immediate control gave 37.53%. No convincing advantage.
 - [Rolling 70th-percentile training](results/p70.csv) should be graded by [held-out 70th percentile](results/percentiles.csv). The four goal players ranged from 21,500 to 25,500 versus 24,520 to 25,560 for the split-head TD controls. These are the 700th ordered scores in 1,000 games per player. One promising seed did not establish a repeatable advantage.
+
+## One shared reading of the board: one goal's first layers serve another only in part
+
+**First check, with borrowed first layers: one-sided by the rule set beforehand.** A frozen first part from one goal's network, with a new top taught the goal's own finished player, keeps between 0 and 82% of what separate training gives. Only one of the six pairings reaches the three quarters asked, and another just misses. So the layers can't simply be borrowed, and a shared part has to be trained on all the goals. That's [the next check](PLAN.md#one-shared-reading-of-the-board-second-check-a-first-part-trained-by-all-the-goals-fixed-25-december-1040-utc-before-any-of-its-fits).
+
+Each row plays the network's best landing at once, without search. All fits of a goal had the same boards, 60,000 steps and rates, one seed.
+
+| First part, frozen after the row and column sums | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|
+| **None frozen, all trained for the goal** | **21.96** | **3.44** | **7.8M ± 12%** |
+| The 340 network's | 22.27 (its own) | 2.06 | 2.5M ± 11% |
+| The ten network's | 18.03 | 4.19 (its own) | 2,000 ± 6% |
+| The endless network's | 16.37 | 0.71 | 6.2M ± 11% (its own) |
+| Random | 0.22 | 0 | 9 |
+| *The finished player that taught them* | *22.39* | *4.46* | *7.1M ± 11%* |
+
+| Frozen after the first hidden layer | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|
+| The 340 network's | 21.76 (its own) | 0.05 | 6,900 ± 8% |
+| The ten network's | 2.96 | 4.18 (its own) | 21 ± 6% |
+| The endless network's | 0.67 | 0 | 7.5M ± 10% (its own) |
+| Random | 0 | 0 | 3 |
+
+- **Errors:** at most 0.05 Tetrises at 340 pieces, and 0.1 points of chance for ten. They cover the pieces' luck, not the luck of one training seed.
+- **The share of the way from random to separate training, at the first cut:** ten to 340 82%, endless to 340 74.4%, 340 to ten 60%, 340 to endless 31%, endless to ten 21%, ten to endless 0. At the second cut none is above 13%.
+- **The reading isn't far off, but small faults cost a lot in play.** By value lost a move, by the teacher's judgement, the six borrowed parts get 78 to 96% of the way at the first cut and 69 to 95% at the second. The ones that play worst are where a single bad move decides: a perfect ten, or a long life.
+- **The 340 network's first part travels best.** It's the best borrowed one for both other goals. On a log scale of lives, a scale I hadn't fixed beforehand, it's 92% of the way for endless. It's still a third of the life.
+- **Borrowing doesn't speed learning up either.** After an eighth of the steps, all six borrowed parts already lose more value a move than training everything from random weights does, at both cuts.
+- **Size:** sharing up to the row and column sums saves little. It's 8,696 of 51,898 weights, so three goals need 138,302 in place of 155,694, 11% less. Sharing the first hidden layer too would make it about 62,400, 60% less. So the later cut is where the prize is, and where borrowing fails.
+- **Ten and 340 aren't independent:** the ten player grew from a 340 network.
+- **Limits:** taught a finished player's values, not self-play. One seed. No search. The endless lives are estimated by replays, except the short ones, which were played.
+
+[Every fit, with shares](results/shared-layers/first-check.csv), [value lost at four points of each fit](results/shared-layers/value-lost.csv). [`src/shared.c`](src/shared.c), [`tools/shared.sh`](tools/shared.sh), [`tools/sharedread.py`](tools/sharedread.py). The rule is in [PLAN.md](PLAN.md#one-shared-reading-of-the-board-first-check-does-one-goals-first-part-serve-anothers-fixed-25-december-0640-utc-before-any-program-for-it-was-run).
 
 ## Networks for the TurboStack app
 

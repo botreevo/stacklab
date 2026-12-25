@@ -4674,7 +4674,7 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 
 **Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).
 
-## The best player at about 8 ms a move: the cheap look raced after all (fixed 25 December, 02:05 UTC, before any of its races and before the ordinary settings below were scored)
+## The best player at about 8 ms a move: the cheap look raced after all (fixed 25 December, 01:58 UTC, before any of its races and before the ordinary settings below were scored)
 
 **The cheap look missed its bar on positions:** a lead of [0.071 ± 0.008](RESULTS.md#a-cheap-look-four-ahead-most-of-the-gain-at-an-eighth-of-the-time-but-short-of-the-rule) over ordinary search at the same time, where 0.08 was asked for. By that rule it stopped. **Racing it is the coordinator's decision afterwards** (01:42 UTC), since races at 8 ms are cheap, and any write-up says both.
 
@@ -4684,6 +4684,8 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - **The rule:** the look is **the best player at about 8 ms** if it leads ordinary search by over three errors, luck out, paired by race, read once when all are in, times within 3%. If it misses, **this line closes for good,** whatever the middle looks like.
 - **Beside it:** the lead over the record player with its cost in time, plain Tetrises, Tetris rate, NES score, topped out, and each block.
 - **Expected:** about +0.07 over ordinary search and +0.15 over the record, with an error of about 0.02. So a miss is quite possible even if +0.07 is true. **Cost:** about 3 core-hours to pick the setting and 10 for the races.
+
+**Picked, 25 December, 03:12 UTC, before the races** ([scores](results/look8/pick.txt)): **.95 kept, three replies,** +0.079 ± 0.007. The other three are level with it, 0.002 to 0.006 behind. At price .0000125 (.00000825 with holes) its median time is 9.43 ms against the look's 9.34, 1.0% more, by [three turns each](results/look8/times-before.txt). One turn differs from another by up to 3%.
 
 Programs: [`src/lookrace.c`](src/lookrace.c) with `ROOTED=1`, [`tools/look8race.sh`](tools/look8race.sh), [`tools/look8race.py`](tools/look8race.py).
 

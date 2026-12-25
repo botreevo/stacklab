@@ -2904,6 +2904,7 @@ By Turbo5, asked by the coordinator: does the closed form that won [in hunts](#a
 - **Training higher didn't fix it.** Two more rounds with strengths up to 5.8 on the asinh scale in place of 4.5 did worse at 56: 30.7 and 31.5 Tetrises, with 14 and 6.5% of games ending early (200 scratch games each). The test used round three, which had settled by the rule above.
 - **How it feels:** at equal luck, about as often pushed as today. Noticeable deals in a typical game, where the best-placed piece comes 1 time in 4 or more or some piece under 1 in 70: 24 against 25 at +5, 6 against 7 at -5. At -5 the likeliest piece of a typical game's strongest deal comes 35% of the time against 49%. [All figures](results/luck/points-same-push/priced-feel.csv), by [`tools/feelpoints.py`](tools/feelpoints.py).
 - **The first +5 strength for push,** 9.4, landed 3.3% low and was replayed at 9.97, as the marks say. Both are in [the games](results/luck/points-same-push/priced.csv.gz). The dealer is [`priced-points.bin`](results/luck/trained/priced-points.bin).
+- **Beside Turbo6's [worth that knows the push left](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20),** on its draws (820,000 on, 2,000 games) at its push, all within 1%. At -5: that one 5.11 Tetrises, the allowance 6.14, **priced 6.32 ± 0.12**, the fixed strength 7.83. At +5: 30.28, 30.07, **29.96 ± 0.03** and 30.23. So for the same push the push budget is better, 1.2 Tetrises at -5 and 0.3 at +5. It also deals more luck: 6.7 a game against 4.5 at -5, and 9.5 against 7.1 at +5. With a luck of 5.0 the priced one made 4.8 ± 0.2 at -5, in 400 games on other draws, so for the same luck the priced one looks better. Each wins by what it counts, as in hunts.
 - **Not tested:** other levels, and endless play itself. Games here stop at 130 lines.
 
 ## The closed form in hunts, on one smooth curve through 0 (fixed 25 December, 11:56 UTC, before any hunt on it)
@@ -2915,6 +2916,29 @@ By Turbo5, asked by the coordinator. Research only. [Turbo8's rule](#unlikelines
 - **Above +16 no K matches it.** Tens are nearly sure there and this rule stops spending, while the approved design goes on. The curve just runs on.
 - **A curve with one number less was thrown out:** it matched well from +1 but was so steep at 0 that level +.1 already made 2.4% tens, against .8 at 0. That's a jump in all but name.
 - **Test:** the usual player, 1,000 hunts a level on deals 660,000 on, at -5, -1, -.5, +.5, +1, +2, +3, +5, +7, +10, +14 and +20. It holds if played luck is within 10% or two errors of the approved design's on paper from +.5 to +14, and if tens rise at every step within two errors. Nothing is moved after. Reported beside: 1 in N, noticeable deals, and the push.
+
+**It holds (25 December, 12:10 UTC).** From +.5 to +14 the played luck is within 10% or two errors of the approved design's, and tens rise at every step from -5 to +20. 1,000 hunts a level.
+
+| Level | K | Tens, % | Approved design, on paper | Luck a hunt | Approved design's | 1 in N: typical, 95th percentile | Push | Noticeable deals |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -5 | -0.99 | 0.02 ± 0.01 | 0.00 | 0.009 ± 0.001 | 0.935 | 1.01, 1.02 | 0.031 | 0 |
+| -1 | -0.868 | 0.16 ± 0.04 | 0.28 | 0.005 ± 0.001 | 0.055 | 1.01, 1.02 | 0.018 | 0 |
+| -0.5 | -0.728 | 0.30 ± 0.08 | 0.49 | 0.003 ± 0.001 | 0.014 | 1.01, 1.01 | 0.012 | 0 |
+| +0.5 | 2.67 | 3.30 ± 0.51 | 1.33 | 0.019 ± 0.006 | 0.015 | 0.981, 1.08 | 0.022 | 0 |
+| +1 | 6.58 | 4.92 ± 0.66 | 2.11 | 0.047 ± 0.013 | 0.063 | 0.954, 3.39 | 0.041 | 0 |
+| +2 | 17.7 | 13.09 ± 1.04 | 4.71 | 0.252 ± 0.030 | 0.265 | 0.891, 15.3 | 0.102 | 0 |
+| +3 | 34.8 | 22.06 ± 1.29 | 9.21 | 0.561 ± 0.046 | 0.614 | 0.813, 33.5 | 0.157 | 0 |
+| +5 | 102 | 44.85 ± 1.56 | 24.81 | 1.582 ± 0.075 | 1.677 | 0.883, 116 | 0.295 | 3 |
+| +7 | 271 | 71.21 ± 1.43 | 48.24 | 3.024 ± 0.085 | 3.010 | 79, 263 | 0.447 | 7 |
+| +10 | 1.23e+03 | 92.09 ± 0.85 | 81.43 | 4.505 ± 0.060 | 4.473 | 138, 433 | 0.649 | 10 |
+| +14 | 1.37e+04 | 96.00 ± 0.62 | 96.74 | 5.039 ± 0.039 | 4.927 | 183, 574 | 0.924 | 11 |
+| +20 | 2.13e+06 | 98.10 ± 0.43 | 99.23 | 5.226 ± 0.035 | 6.161 | 215, 746 | 1.536 | 12 |
+
+- **More tens for the same average luck up to +10:** 45 against 25% at +5, 92 against 81% at +10. From +14 there's nothing in it, and at +20 it's 98.1 against 99.2%, on 15% less luck.
+- **Nothing jumps at 0, but it climbs fast there:** about .8% at 0, 3.3% at +.5, 4.9% at +1.
+- **Below 0 it can't be matched, and needn't be.** Keeping a ten away takes hardly any luck when it's spent where it counts. At -1 it makes .16% tens, against .28% for the approved design, on a tenth of the luck. By -5 there's almost nothing left to prevent. So the levels below -1 differ by less than anyone would feel in a hunt.
+- **Its push isn't the level's.** Matched on average luck, it's close at +1 (.041 against .0425) and over from +2 up: .10 against .085, then .29 against .2125 at +5 and .65 against .425 at +10.
+- [All figures](results/luck/budget/smooth-k-played.csv).
 
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 

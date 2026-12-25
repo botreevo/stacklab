@@ -284,7 +284,7 @@ How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, a
   - Output 0, `q`: points still to come from Tetrises alone, in thousands, 1,200 each. Each later piece counts 1% less than the one before, so it's roughly the next 100 pieces.
   - Output 1, `r`: the log of the risk. Dying in n pieces counts as 0.99ⁿ, so a board about to die has r = 0, and an ordinary one about -14. Use 0 where it comes out above 0.
 
-**A board's value, in points:** `V = 1000 q - 1,611,401,110.88 × exp(r)`. The price is what a death costs: 1.34 million Tetrises. A board that has topped out is worth minus the price.
+**A board's value, in points:** `V = 1000 q - 1,611,401,110.88 × exp(r)`. The price is what a death costs: 1.34 million Tetrises. A board that has topped out is worth minus the price: in this game that's any stack higher than 15 rows once its lines have cleared.
 
 **A landing's value** is 1,200 if it made a Tetris, and nothing for other clears, plus V of the board after it, lines cleared.
 

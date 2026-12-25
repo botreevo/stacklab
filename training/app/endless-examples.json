@@ -90,32 +90,32 @@
   },
   {
    "name": "near the top",
-   "rows": "00000000000000300100300f00f03f03f07f1ff3df2b63e23d63b61a61e4",
+   "rows": "00000000000000000000100700f00f01f3bf3df3df2b63e23d63b61a61e4",
    "piece": "S",
-   "points": 1.6168323,
-   "log_risk": -6.920654,
-   "V": -1589132.8,
+   "points": 1.66553,
+   "log_risk": -6.7683163,
+   "V": -1850847.3,
    "best_three": [
     {
-     "rows": "00000000000600f00100300f00f03f03f07f1ff3df2b63e23d63b61a61e4",
+     "rows": "00000000000000000000000100700f08f0df3df3df2b63e23d63b61a61e4",
      "tetris": 0,
-     "alone": -304804.26,
-     "one_ahead": -421612.34
+     "alone": -1673953.3,
+     "one_ahead": -1509551.5
     },
     {
-     "rows": "00000000000000300100300f00f03f0ff1ff1ff3df2b63e23d63b61a61e4",
+     "rows": "00000000000000000300700700f00f01f3bf3df3df2b63e23d63b61a61e4",
      "tetris": 0,
-     "alone": -2129017.0,
-     "one_ahead": -1035121.1
+     "alone": -4206013.2,
+     "one_ahead": -4107323.9
     },
     {
-     "rows": "00000000000000300700f00f00f03f03f07f1ff3df2b63e23d63b61a61e4",
+     "rows": "00000000000000000000100700f03f07f3bf3df3df2b63e23d63b61a61e4",
      "tetris": 0,
-     "alone": -3465253.4,
-     "one_ahead": -210906.46
+     "alone": -7727305.1,
+     "one_ahead": -6369387.7
     }
    ],
-   "picked": "00000000000000300700f00f00f03f03f07f1ff3df2b63e23d63b61a61e4"
+   "picked": "00000000000000000000000100700f08f0df3df3df2b63e23d63b61a61e4"
   },
   {
    "name": "the careless player, turned round",

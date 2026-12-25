@@ -11,13 +11,14 @@ def landings(rows, piece):
     for r, tetris, *_ in (x.split(',') for x in s):
         if r not in [o[0] for o in out]: out.append((r, int(tetris)))
     return out
-def worth(rows, tetris): return 1200 * tetris + endless_worth(w, rows, PRICE)[0]
+def over(rows): return int(rows[:15], 16) > 0  # anything above 15 rows ends the game
+def worth(rows, tetris): return -PRICE if over(rows) else 1200 * tetris + endless_worth(w, rows, PRICE)[0]
 def ahead(rows, tetris):  # one piece further: 0.99 x the average over the next piece of its best reply
-    return 1200 * tetris + .99 * sum(max([worth(*x) for x in landings(rows, q)], default=-PRICE) for q in range(7)) / 7
+    return -PRICE if over(rows) else 1200 * tetris + .99 * sum(max([worth(*x) for x in landings(rows, q)], default=-PRICE) for q in range(7)) / 7
 def careless(seed, moves, T):  # a messy player's board
     g = random.Random(seed); b = '0' * 60
     for _ in range(moves):
-        c = landings(b, g.randrange(7)); v = [worth(*x) for x in c]; b = g.choices(c, [math.exp((x - max(v)) / T) for x in v])[0][0]
+        c = landings(b, g.randrange(7)); v = [worth(*x) for x in c]; o = g.choices(c, [math.exp((x - max(v)) / T) for x in v])[0][0]; b = b if over(o) else o
     return b
 def tall(h):  # the first player taking landings nearly at random whose board gets this high
     for seed in range(1, 99):
@@ -27,7 +28,7 @@ def tall(h):  # the first player taking landings nearly at random whose board ge
 def turned(b): return ''.join('%03x' % int(format(int(b[3 * i:3 * i + 3], 16), '010b')[::-1], 2) for i in range(20))
 if __name__ == '__main__':
     tidy = '0' * 36 + '10038039c3be3fe3fe3fe3fe'
-    boards = [('empty', '0' * 60, 6), ('its own play', None, 0), ('a careless player', careless(1, 40, 1500), 3), ('near the top', tall(16), 4), ('the careless player, turned round', turned(careless(1, 40, 1500)), 2)]
+    boards = [('empty', '0' * 60, 6), ('its own play', None, 0), ('a careless player', careless(1, 40, 1500), 3), ('near the top', tall(14), 4), ('the careless player, turned round', turned(careless(1, 40, 1500)), 2)]
     out = []
     for name, b, p in boards:
         if b is None: b = open(os.environ['OWN']).read().split(',')[0]

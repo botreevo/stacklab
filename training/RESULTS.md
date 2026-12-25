@@ -481,6 +481,26 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 [Development games](results/tens-fit-development.csv), [every fit](results/tens-fits.csv). Picked from 20 networks. Code: [`fitted/tenfit.c`](fitted/tenfit.c), [`src/tenspick.c`](src/tenspick.c), [`tools/tens_picks.py`](tools/tens_picks.py), [`tools/tens_test.sh`](tools/tens_test.sh).
 
+### Perfect tens: longer training gains a little, kind deals no more than even ones
+
+25 December, Turbo7. The [first check](PLAN.md#a-stronger-perfect-ten-network-longer-training-and-practice-on-kind-deals-fixed-25-december-0715-utc-before-any-of-its-training) for a stronger perfect-ten network. Four runs trained the 18,000-update network for 12,000 more updates. Two used even deals. Two used kind deals, where pieces that keep a ten possible come more often and the learning is weighted back to even odds. Tens made **without search**, on the same 400,000 deals from 46,000,000, with the kinder ending:
+
+| Network | Tens | Less the start, paired |
+|---|---:|---:|
+| Start, 18,000 updates | 0.537 ± 0.006% | |
+| Even deals, seed 101 | 0.557 ± 0.007% | +0.020 ± 0.009 |
+| Even deals, seed 102 | 0.543 ± 0.006% | +0.006 ± 0.009 |
+| Kind deals, seed 101 | 0.553 ± 0.007% | +0.017 ± 0.009 |
+| Kind deals, seed 102 | 0.555 ± 0.007% | +0.018 ± 0.009 |
+| **Both even** | 0.550 ± 0.005% | +0.013 ± 0.008 |
+| **Both kind** | 0.554 ± 0.005% | +0.017 ± 0.008 |
+
+- **Kind deals don't win.** They made 0.005 ± 0.006 points more than even deals, under one error, where the rule asked for over two.
+- **Longer training passes, narrowly.** Both kind runs together beat the start by 2.2 errors: 3.2 ± 1.4% more tens. The errors are for the luck of the deals only. With two seeds of each, how much runs differ isn't known well, and picking the better kind of the two helps the number a little.
+- **It isn't a better player yet.** These games had no search, and today's 1.102% has it. Whether 3% survives search hasn't been tested.
+
+Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kind-deals-blocks.csv).
+
 ## Playing to win, 130 lines
 
 **Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. [The edge comes from playing behind and level, not ahead](#where-playing-to-win-gets-its-edge). All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.

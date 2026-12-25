@@ -1187,6 +1187,8 @@ Asked by the coordinator, for [point 18, first target](#what-counts-decided-by-a
 - **What decides in the end** is the full player: its search and its time, the ending counted, on the 100,000 deals from 42,000,000 where today's player's games are stored, once for each network picked, then confirmed on fresh deals from 48,000,000. A gain of 5% is five errors there. A gain without search may shrink with it, so nothing is claimed before that.
 - **Time:** trained by about 09:00, judged by about 09:30 UTC.
 
+**Result** (25 December, 09:52 UTC): [kind deals don't win, longer training passes narrowly](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones). Kind less even is +0.005 ± 0.006 points; the better kind less the start is +0.017 ± 0.008, or 3.2 ± 1.4% more tens. The long run hasn't been started: with no winner between the two kinds and so small a gain, what comes next is asked of the coordinator first.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.

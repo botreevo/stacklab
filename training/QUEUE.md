@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | k2, d1 and d2 with full search | If d1's gain survives: the 10-hour run, two seeds with targets one piece further on, two ordinary controls | ~14:30 |
+| Turbo7 | **A:** the long run from d1: two seeds with look-ahead targets, two of ordinary training for the same hours. d1 kept its gain with search, narrowly | All four with search, then the ending for the best and the 100,000 from 42,000,000 | halfway ~19:00, trained ~23:15, with search ~01:15 on the 26th |
 | Turbo1 | **C: one shared first part, trained by all three goals at once,** and a new goal on top of it. Done: borrowing one goal's finished layers fails, 1 of 6 pairings passed | A first part trained on several goals together, if it looks promising | ~15:30 on the 25th |
 | Turbo2 | **A:** half of the 40 ms run of perfect tens against time a move. Done: short playouts at near ties are closed, 2.3 ± 2.7% | Teach d1 and d2 the ending, pick the best of k2, d1 and d2 from Turbo7's games, then the record attempt on 60,000 fresh deals from 57,000,000, with Turbo6 | 40 ms ~14:15; record ~17:15 |
 | Turbo3 | Perfect tens: timing and write-up of the time curve. The 42 ms player leads today's best on 10,000 deals (1.155 against 1.085%, 4.1 errors) | Confirmation on 40,000 fresh deals from 56,000,000, today's games first; a second machine when one is free | write-up ~15:30; confirmation ~01:30 |

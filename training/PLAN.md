@@ -5754,6 +5754,24 @@ The first check says a shared part must be trained on all the goals. This one do
 
 **Read out 25 December, 15:10 UTC: partly there at both cuts, and a new goal is not learned faster.** 340 and endless pass; ten gets 88% of the way at the first cut and 78% at the second. [Results](RESULTS.md#trained-by-all-three-goals-at-once-60-smaller-most-of-the-strength-kept-ten-the-weakest).
 
+## One shared reading of the board, third check: what closes ten's gap? (fixed 25 December, 15:20 UTC, before any of its fits)
+
+With the first hidden layer shared, 340 keeps 97% and ten 78% of what each gets alone. Two tries, each on its own:
+
+- **Wider:** hidden layers of 96 units in place of 64, for the shared one and each top's. 60,000 steps, as before. Three goals then take 98,654 weights, 37% less than three separate networks of today's size. I'd first thought of 128, but that takes 140,926, only 9% less, so a pass there wouldn't be worth having.
+- **Longer:** 180,000 steps at 64 units, and each goal alone given the same 180,000.
+
+**Compared with** each goal alone, nothing frozen, at today's size: at 60,000 steps for the wider one (the fits of the first check) and at 180,000 for the longer one. So the wider one is asked to match smaller networks, which is what it would replace. Same teachers, boards, rates, seed 1, played as before.
+
+**The rule, as before:** a try passes if 340 and ten each get at least nine tenths of what they get alone, and a life lasts at least half as long. The random first part gives 0 at this cut, so it's a plain share.
+
+- **Whichever passes gets a second seed,** with each goal alone at that seed too. It holds if the average share over the two seeds is still nine tenths for 340 and ten, and half for endless.
+- **If neither passes,** ten counts for more in the shared part's training: twice as much as each of the others, at 64 units and 60,000 steps.
+- **If something holds on two seeds,** self-play on top of it is next, then search. Dealing luck as a fourth goal waits for Andrew's choice of rule.
+- **Limits:** fits to finished players, no search.
+
+**Checked before starting:** the 64-unit program gives the same network as before to the last bit. The 64-unit teacher and a trained network, set in the 96-unit program, make the same choices and lose the same value.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

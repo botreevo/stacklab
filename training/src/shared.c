@@ -7,7 +7,8 @@
    CUT=592 freezes the filters and the row and column sums, CUT=64 also the first hidden layer's weights from the board, CUT=0 nothing.
    FIRST=net.bin is where the frozen part comes from. Without it, it's random.
    JOINT=file GOALS=n GOAL=0..n-1 with JOINTCUT=592 or 64: n of these programs at once, one a goal, share that first part and train it together
-   through the file, in step. Each keeps its own top. A goal's gradient for the shared part is divided by its usual size, so all count alike.
+   through the file, in step. Each keeps its own top. A goal's gradient for the shared part is divided by its usual size, so all count alike, or WEIGHT times as much.
+   -DHID=96 is a wider network. The teacher still has 64.
    Build for the goal: as for its self-play, with TEN=1, or CAP=1 for a survivor, whose output is a log risk; else points. DELTA=2, CACHES=2, SURVIVAL=0.
    Values are in thousands of points, or in natural logs of the chance or risk. */
 #include "zen.c"
@@ -28,6 +29,15 @@ enum {Decisions=64,Slots=4096,Survivor=CAP==1&&!TEN,WholeGame=TEN?100:340};
 typedef struct {Board b;int n,wild;Pieces p;} Slot; // wild: one move in twenty is at random
 static int cut;static Net first;static Table firstTable;
 static void readTo(const char *name,Net *net){FILE *f=fopen(name,"rb");assert(f&&fread(net,sizeof *net,1,f)==1&&fgetc(f)==EOF);fclose(f);}
+// The teacher has 64 units a hidden layer. In a wider build it's set in one with nothing in the units over, so its values are the same.
+static void teacher(const char *name){
+ if(D==64){readTo(name,&s.target);return;}
+ typedef struct {float below[sizeof s.net.kernel+sizeof s.net.rows+sizeof s.net.cols>>2],dense[F][64],residual[65][64],out[65],win[65];} Small;static Small t;Net *n=&s.target;
+ _Static_assert(!DEEP&&!SEES&&D>=64,"a plain network");FILE *f=fopen(name,"rb");assert(f&&fread(&t,sizeof t,1,f)==1&&fgetc(f)==EOF);fclose(f);
+ memset(n,0,sizeof *n);memcpy(n->kernel,t.below,sizeof t.below);for(int i=0;i<F;i++)memcpy(n->dense[i],t.dense[i],sizeof t.dense[i]);
+ for(int i=0;i<64;i++){memcpy(n->residual[i],t.residual[i],sizeof t.residual[i]);n->out[i]=t.out[i];n->win[i]=t.win[i];}
+ memcpy(n->residual[D],t.residual[64],sizeof t.residual[64]);n->out[D]=t.out[64];n->win[D]=t.win[64];
+}
 static int startLeft(Pieces *p){
 #if TEN
  return uniform(p)<.5?CAP:10*(2+(int)(8*uniform(p)));
@@ -97,7 +107,7 @@ static void joinUp(void){
 static void together(Net *g){
  if(!meet||goals==1)return;
  static float sum[Below];float *x=meet->x[goal];int n=packed(g,x,1);double q=0;for(int i=0;i<n;i++)q+=x[i]*x[i];
- usual=usual?.99*usual+.01*q:q;float by=1/(sqrt(usual)+1e-12);for(int i=0;i<n;i++)x[i]*=by;
+ usual=usual?.99*usual+.01*q:q;static float weight;if(!weight)weight=getenv("WEIGHT")?atof(getenv("WEIGHT")):1;float by=weight/(sqrt(usual)+1e-12);for(int i=0;i<n;i++)x[i]*=by;
  pthread_barrier_wait(&meet->bar);
  memset(sum,0,sizeof sum);for(int k=0;k<goals;k++)for(int i=0;i<n;i++)sum[i]+=meet->x[k][i]/goals;
  pthread_barrier_wait(&meet->bar);packed(g,sum,0);
@@ -126,7 +136,7 @@ static void warm(Slot *z){
  for(int left=(int)(uniform(&z->p)*WholeGame);left>0;left--){Board a[MAXC];float w[200],y[200],u[200];int ask[200],best,n=worths(z,nextPiece(&z->p),a,w,ask,y,u,&best);onward(z,a,n,u,best);}
 }
 static void judge(int argc,char **argv){
- unsigned seed=atoi(argv[2]);long many=atol(argv[3]);init(seed);readTo(argv[4],&s.target);build(&s.target,&slow);
+ unsigned seed=atoi(argv[2]);long many=atol(argv[3]);init(seed);teacher(argv[4]);build(&s.target,&slow);
  int nets=argc-5;double *lost=calloc(nets,sizeof *lost),*square=calloc(nets,sizeof *square),*other=calloc(nets,sizeof *other);long asks=0;
  static Table tables[40];Net *net=malloc(nets*sizeof *net);assert(nets<=40&&net);
  for(int k=0;k<nets;k++){readTo(argv[5+k],net+k);build(net+k,tables+k);}
@@ -147,7 +157,7 @@ int main(int argc,char **argv){
 #endif
  if(argc>5&&!strcmp(argv[1],"judge")){judge(argc,argv);return 0;}
  assert(argc==5);unsigned seed=atoi(argv[1]);int steps=atoi(argv[2]);init(seed);cut=getenv("CUT")?atoi(getenv("CUT")):0;assert(cut==0||cut==64||cut==592);
- readTo(argv[3],&s.target);build(&s.target,&slow);if(cut)freezeFrom(getenv("FIRST"));joinUp();
+ teacher(argv[3]);build(&s.target,&slow);if(cut)freezeFrom(getenv("FIRST"));joinUp();
  float peak=getenv("PEAK")?atof(getenv("PEAK")):.002f;static Slot slot[Slots];static Net grad;static Table dt;static Cache c[200];Pieces coin={seed*7919u+17};
  for(int i=0;i<Slots;i++){begin(slot+i,seed,i);warm(slot+i);}
  {double sum=0;long k=0;for(int i=0;i<Slots;i++){Board a[MAXC];float w[200],y[200],u[200];int ask[200],best;Slot z=slot[i];int n=worths(&z,nextPiece(&z.p),a,w,ask,y,u,&best);for(int j=0;j<n;j++)if(ask[j]){sum+=y[j];k++;}}s.net.out[D]=sum/k;} // the level is given

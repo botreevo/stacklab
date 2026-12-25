@@ -2804,6 +2804,17 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 
 **I recommend** the allowance with a window of 100 for both games. The first test would be +5, -5 and +20 against the fixed strength at the same push, once Turbo8's answer is in.
 
+### The allowance against the fixed strength (fixed 25 December, 08:48 UTC, before any game on its draws)
+
+**Corrected first.** The shares above, 97 to 99.8%, are a ceiling for equal budgets, not what the pacing gets. Run over the deals of 60 recorded games a level, by the small-push sum, the allowance gets **97% of the fixed strength's gain at +5, 89% at -5 and 98% at +20**. A perfect plan, which knows every deal to come, would get 3%, 11% and 2% more than the allowance for the same spends. A full solve can't know that, so it's worth less than these. The recorded games stay as they were dealt, so this can't say what the change does to the boards.
+
+**The test,** agreed with the coordinator: the allowance with a window of 100 against today's fixed strength, at +5, -5 and +20. Today's worth for both, as only one thing should change. 2,000 games each of 130 lines on the same draws, 810,000 on, `nes-value` playing greedily.
+
+- **Built as above, with 3 deals kept back,** 340 deals planned. V starts from the level's strength in the approved table, then follows the last 100 or so deals. Starting it at level 0's instead lost another 8% at +20, so the table isn't done away with after all.
+- **Measured:** Tetrises, at the push each gets. If they differ by over 3%, the fixed strength is set again on other draws and replayed. Beside it NES points, games ended early, how much the push varies between games, and **the largest push in any one deal**.
+- **The simple rule stays** if it's within 3% of the fixed strength's gain over level 0, or can't be told from it.
+- `ALLOW` in [`src/push.h`](src/push.h).
+
 ## Luck in points games by a worth that knows the luck (fixed 25 December, 08:03 UTC, before any game on its test draws)
 
 **Andrew's design,** in place of two earlier plans that never scored a game: six hand-made rules (06:42 UTC) and a separate dealing network with a price on push (07:47). Today's rule stays, and what's trained is only the worth it reads. Turbo6, as one recipe with Turbo5's for hunts.

@@ -4706,6 +4706,7 @@ By Turbo5, asked by the coordinator. **Andrew's choice:** the page's slider keep
 - **Built as the page plays them:** the high dials look 333 pieces ahead and count a death as an empty board. The [stored 60% rows](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40) were built without those two settings, so they aren't pooled with these.
 - **Pruners:** one for both would save the page 600 KB, but `steady40-61-long`'s keeps only 82 ± 2% of the search's gain for `high-dial-1` at 64% towards danger, against 99% by the dials' own. So each has its own.
 - **Lives:** replays on seeds 171 to 174 for every row, by [`tools/twonets.sh`](tools/twonets.sh), which has every setting.
+  - **Changed at 02:00 UTC, with one seed of L57 in and nothing to compare it with:** the rows for the handover (55 to 58) and 15% get seeds 171 and 172 only. One seed took 17 minutes and is already within 8%. Seeds 173 and 174 follow only where the crossing's range is wider than two points.
 
 | Row | Network | Tetris rate, tried | Time, 43M player 1 |
 |---|---|---:|---:|

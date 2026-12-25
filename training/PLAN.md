@@ -4295,10 +4295,13 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 - **How many go on:** the fewest that keep nine tenths of the gain of 24.
 - **Whole games follow** if that player gains 5% or more by more than two errors. Under 3% it's closed. In between, the coordinator hears both figures and decides.
 
-**2. Games.** The deals from 42,000,000 on, 100,000 of them, which today's player has already played (1.102%). Exact chances, paired by deal, read once when all are in. The error is about 0.011 points, 1% of all tens, so a gain of 5% would be five errors.
+**2. Games** (changed at 08:03 UTC, before any that count and before any position was judged; the coordinator had asked for something cheaper). The first plan was 100,000 deals from 42,000,000 with a repeat on fresh ones, 14 hours a player with 24 playouts.
 
-- **It's a better player** if it gains more than three errors. Then it's repeated on fresh deals, 46,000,000 on, and the figure from those is the one to quote.
-- **At equal time:** the rival, set to take the same time a move within 3%, plays the same deals. The playouts are the better use of the time if they lead it by more than two and a half errors. If not, that is said beside any gain.
+- **The luck of the pieces is taken out of each game** (`LUCK=1` in [`src/tenplay.c`](src/tenplay.c)): over the moves, how much better the dealt piece's best landing is than the mean of all seven's, by the network. Its mean is 0 for any player, so nobody is favoured. Turbo3's [`src/tentime.c`](src/tentime.c) does the same. On 2,000 deals kept for development (59,000,000 on), the spread of a deal's difference between two players falls from 4.0 to 2.0 points for playouts against today, and from 3.4 to 1.7 for the rival. So a deal does the work of about four (3.2 to 4.8).
+- **Deals:** 40,000 fresh ones, 46,000,000 on, played by all three players: today's, the one with playouts, the rival. Paired by deal, luck out, read once when all are in. The error is about 0.010 points, 0.9% of all tens, so a gain of 5% would be five errors. All settings come from the positions, so nothing is picked on these games and no repeat is needed.
+- **It's a better player** if it gains more than three errors.
+- **At equal time:** the rival takes the same time a move within 3%. The playouts are the better use of the time if they lead it by more than two and a half errors. If not, that is said beside any gain. If Turbo3 has found a better search for that time by then, it's the rival.
+- **Cost:** 9 to 13 hours of four cores for all three, by the number of playouts.
 - First, 200 games without the new option have to be the stored ones byte for byte.
 
 **A phone:** in JavaScript a playout takes about 28 times as long, so 3 seconds leave a fast computer about 24 for a usual tie and a phone slowed 6 times about three. So a player with 8 or more is for fast computers as it stands, and a phone would need cheaper playouts. A stronger player that's too slow is still a result.

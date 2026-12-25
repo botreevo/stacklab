@@ -4576,6 +4576,7 @@ Asked by the coordinator. Four kinds of search tie at 5.7 ms a move, so how much
 - **Few or many:** the share of the loss from moves that lose over 2, 5 and 10%, by the short judge's halves: one half sorts them, the other measures.
 - **Values or width:** the share of the loss where the best landing by the short judge is outside today's five, or cut by a pruned reply; and what's left of the error after the network alone, two ahead, two ahead unpruned, three ahead, and three ahead with next to no pruning. If the error hardly shrinks with a deeper or wider look, it's the network's values.
 - **Read once,** when all parts are in. No player is chosen from it. About two hours on four cores. [`src/tenloss.c`](src/tenloss.c), [`tools/tenloss.sh`](tools/tenloss.sh).
+- **Done** (25 December, 15:04 UTC): [roughly 5 to 15% more tens, in many small mistakes](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values). Both planned figures failed, the low one from the judge's noise and the high one from poor landings' errors. The answer rests on a second reading, thought of after the first was seen.
 
 ## Perfect tens against time a move (fixed 25 December, 07:14 UTC, before any setting but the two known ones was played)
 

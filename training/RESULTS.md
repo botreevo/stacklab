@@ -601,6 +601,43 @@ Median times are low where most moves have no near tie. Every game's last pieces
 
 Data: [times](results/tens/time/times.csv), [fast](results/tens/time/fast.csv), [5 ms](results/tens/time/equal-6ms.csv), [10 ms](results/tens/time/12ms.csv), [all on the first 10,000 deals](results/tens/time/first-10000.csv), settings in [`tentime.txt`](tools/tentime.txt).
 
+### Where today's perfect-ten player loses its tens: many small mistakes, mostly from the network's values
+
+25 December, Turbo8. [The plan](PLAN.md#what-a-move-costs-the-perfect-ten-player-fixed-25-december-1236-utc-before-any-position-that-counts-about-30-were-judged-to-try-the-program-and-size-it). **Putting single moves right would make roughly 5 to 15% more perfect tens at level 0: 1.10% would become about 1.16 to 1.27%.** That's as far as playouts of 12 pieces can see. Mistakes that only show later could hold more, and I couldn't measure them.
+
+3,049 positions from today's player's own games, up to seven good landings in each, played on 48 times for 12 pieces and 16 times down to the exact count with 10 to come. In % of all perfect tens, the whole stretch added up:
+
+| Pieces to come | Can be shown | Model, today's values | Model, deeper values |
+|---|---:|---:|---:|
+| 76 to 100 | 0.2 ± 0.3 | 0.4 ± 0.6 | 3.0 ± 1.5 |
+| 51 to 75 | 1.0 ± 0.9 | 3.1 ± 0.9 | 3.1 ± 1.0 |
+| 31 to 50 | 0.6 ± 1.0 | 3.5 ± 1.3 | 4.5 ± 1.3 |
+| 16 to 30 | -0.7 ± 0.5 | 1.5 ± 1.2 | 3.7 ± 1.8 |
+| 12 to 15 | 0.1 ± 0.1 | 0.7 ± 0.3 | 0.8 ± 0.3 |
+| **All** | **1.3 ± 1.5** | **9.1 ± 2.1** | **15.0 ± 2.8** |
+
+- **"Can be shown":** picks by the player's own values and the playouts together, scored by playouts that had no say. It isn't clear of zero.
+- **"Model":** perfect choices, if a landing is misjudged by as much as separate groups of playouts say landings that close to the best are. Bell-shaped errors, one for each landing. The two columns measure the errors from today's values, and from a third piece ahead with wide replies.
+- **The 5% comes from games, not from these positions.** [39 ms of search](#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time) made 6.4 ± 1.6% more, and [better networks](#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one) about 3%, neither confirmed yet.
+- **Where:** no stretch stands out. The middle, 75 to 31 to come, holds about half to 70% of it by the model. The last moves before the exact count hold little.
+- **Many small mistakes.** By the model's two columns, moves that lose over 5% of the chance hold a fifth to two fifths of the loss, and those over 10% a thirtieth to a sixth. Most of it is in moves that lose 1 to 5%. Where one half of the playouts called a move over 10% wrong, the other half didn't agree (-2 ± 2% in all).
+- **Not the search's width.** Landings outside the five it looks at hold -0.6 ± 0.5%, and dropping the pruning gains 1.7 ± 3.2%.
+- **It's mostly the network's values, and depth repairs some of them.** The typical error among good landings is 3.7% of the chance by the network alone, 2.4% two pieces ahead, 2.2% three ahead and 1.7% three ahead with wide replies. That last one's picks gain 5.6 ± 3.0% by the short judge and 0.5 ± 7.3% by the full one. The short judge ends in the same network's values, so it leans to deeper search.
+
+**What this can't see:**
+
+- **Mistakes that show after more than 12 pieces.** The short judge ends in the network's opinion. The full judge doesn't, and agrees with it as far as it can tell (slopes 0.90 to 1.01 on the short one), but it's too noisy for a total: 79 ± 34% by the same model, two thirds of that from 76 to 100 to come, at 51 ± 31.
+- **Better play afterwards.** Each move is put right alone, with today's play after it. A player better at every move would gain more than the sum.
+- **Few errors of 20% or more** wouldn't fit a bell shape, so they'd be missed by the model.
+
+**The planned readings failed, so the table is a second one, thought of after I saw the first.**
+
+- **The planned low** let the short judge pick alone. It came out at -25 ± 4%, and -24 ± 15% by the full judge: with 24 playouts its noise is larger than the gaps between good landings, so it swapped good choices for worse ones.
+- **The planned high** gave 40 ± 3% (short judge) and 32 ± 14% (full). It took the errors of poor landings, 8 to 14% of the chance, for those of good ones, 2 to 4% at most stretches.
+- The earlier [99 ± 11%](#perfect-tens-how-much-is-left-to-teach) used one error size for all landings as well, on the network without search, so I'd no longer lean on it.
+
+Data: [the planned reading](results/tens/loss/stretches.csv), [what each look leaves](results/tens/loss/looks.csv), [the second reading](results/tens/loss/second.csv), [every position](results/tens/loss/positions.csv.gz) (the stretch's first number, then the columns [`src/tenloss.c`](src/tenloss.c) names). Code: [`tools/tenloss.sh`](tools/tenloss.sh), [`tools/tenloss.py`](tools/tenloss.py), [`tools/tenloss2.py`](tools/tenloss2.py).
+
 ## Playing to win, 130 lines
 
 **Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. [The edge comes from playing behind and level, not ahead](#where-playing-to-win-gets-its-edge). All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.

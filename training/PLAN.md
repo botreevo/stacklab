@@ -3066,7 +3066,7 @@ What it can't say: whether 115,670 is the best size, or what a much longer train
 - **The halfway lead didn't last.** On the same first 100,000 deals it went from +0.033 ± 0.013 to -0.016 ± 0.013: the controls gained and the large ones fell back. Two seeds of each move by more than these errors, which are for the luck of the deals only.
 - **It had more help, not less:** an hour's teaching besides, and 12% more core time.
 - **What did help is more training at today's size.** `k2` makes [0.555% on these deals](results/tens/kind-deals.csv), so the controls' 10,000 updates of even deals gained about 0.022 points, 4%. Not planned as a test, so take it as a hint. Turbo7 is measuring that properly.
-- **Not ruled out:** a larger network after much longer training, other sizes, or targets from further ahead with one.
+- **Not ruled out:** a larger network trained on kind deals (all four here had even ones, as planned), after much longer training, other sizes, or targets from further ahead with one.
 - [Every score by 12,500 deals](results/tens/larger-network.csv). The networks are in the shared store as `turbo5/tens-large-*.bin` and `turbo5/tens-control-*.bin`.
 
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)

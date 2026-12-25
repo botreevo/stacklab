@@ -4547,6 +4547,31 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - **Expected:** little change. The first six races come out the same but for one that ends on its last piece.
 - **Not affected:** adaptive search costing the first dial 35.1 ± 2.5 at 10,000 pieces, and the tables for it with its own pruner. Those builds had no `MEMO`.
 
+## A cheap look four ahead (fixed 25 December, 00:20 UTC, after timing cheaper looks and comparing them with the full one, and before any was judged; asked by the coordinator)
+
+[The look four ahead](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) gains 0.174 ± 0.039 Tetrises a race at 68 ms a move. How much is left at about 3, 10 and 20 ms, and does it beat ordinary search there?
+
+**What makes it cheap** ([`src/farlook.h`](src/farlook.h), its own limits at each depth; with none it gives the stored values exactly, on 4,095 calls):
+
+- **One reply, not three, at the last pieces.** Three replies at the first two steps don't need three at the third. With one, one and two replies going on, its gaps still go together 0.94 with the full look's where the gap is under 40 points, at a fifth of the time.
+- **A narrower share of the pruner's odds at the last two pieces only:** .7 there and .95 before, 0.99 at half the time.
+- **Which landings to ask about, from the player's own search,** already paid for. Within 60 points holds 12.9 of the 13.9 landings a race the full look prefers; within 40, 11.1; within 25, 8.3.
+- **Dropping replies some points behind by the network,** Turbo11's saving, works less well here: 0.90 at 60 points.
+
+**Part A, picking, on the 4,095 stored and judged calls** ([source](PLAN.md#the-strongest-340-piece-player-with-time-to-think-fixed-24-december-before-any-of-its-positions-was-played)):
+
+- 12 shapes ([list](results/cheap-look/shapes.txt)), rivals within 25, 40, 60 or 120 points: 48 settings. A rival is worth a line in its gap by the player's own search and its gap by the look, fitted on other races, five folds.
+- For each of the three times, the setting with the most gain among those adding at most 2, 9 and 19 ms a move on a quiet core. A landing the judge never saw, over 35 behind three ahead, counts as its three-ahead gap.
+- A time where the best is under +0.08 is dropped.
+
+**Part B, judging, on fresh races of the record player** in place of half the files, so all the stored calls can pick and the error is smaller:
+
+- 512 new races, seeds 41 to 44. At every move the record player, each picked look, and **ordinary search at the same time** (kept .95, the price set by time as [on the curve](RESULTS.md#one-curve-of-tetrises-against-time-at-340-pieces-past-1-ms-more-time-buys-little)) choose. Every landing any of them picks in place of the record's is played on beside it, 32 times on the same pieces, by the same judge as before, luck out. The value is the mean of those after 10 and after 30 pieces. So every changed choice is judged, for both kinds of player.
+- **Passes, at a time, if** the look is ahead of ordinary search by 0.08 Tetrises or more and over 2.5 errors, paired by race. **Also** it must be 0.08 ahead of what ordinary search has made in races at such times: about +0.05 at 3 ms, +0.07 at 10 and +0.09 at 20, pooled by eye from the two curves. The ten largest moves' share of the variance is given.
+- **If none passes, it stops there** and I say so. If one does, the cheapest that passes races on 896–899 under its own rule, fixed first.
+
+**Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).
+
 ## Strengths for every luck level, and perfect tens under the approved design (fixed 25 December, 00:20 UTC, before any game at these settings but a test of the program on 40)
 
 Andrew has approved a design for luck. This measures two things it needs. Nothing is built from here, and how best to spend push isn't looked at.

@@ -1415,6 +1415,8 @@ By Turbo6, asked by the coordinator. Turbo7's ordinary runs from `d1` make about
 
 **The ordinary pair, read once at 20:26 UTC: no gain by the mark.** Together +0.015 ± 0.009 points over `d1`, 1.3 ± 0.8% more tens, 1.6 errors where two were asked. 301: +0.016 ± 0.011. 302: +0.013 ± 0.011. Without search they led by about 15%, so search takes most of it away. The 6% I expected is ruled out; up to 3% isn't. [Figures](results/tens/longer-search/plain.csv), [the pair](results/tens/longer-search/plain-pair.csv).
 
+**The look-ahead pair, read once at 21:35 UTC: no gain by the mark either, and level with the ordinary pair.** Together +0.011 ± 0.009 points over `d1`, 1.0 ± 0.8% more tens, 1.3 errors. 301: +0.011 ± 0.010. 302: +0.012 ± 0.010. Against the ordinary pair −0.004 ± 0.008. Without search they led `d1` by about 7%, and the ordinary pair by 15%. So the ordinary pair's larger lead without search comes to nothing here, and these games can't say that look-ahead targets carry over better. [All](results/tens/longer-search/four.csv), [pairs](results/tens/longer-search/four-pair.csv).
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.

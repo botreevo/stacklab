@@ -727,6 +727,30 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 [Every race with its luck](results/recipe-1000/races.csv.gz), [`tools/thousand`](tools/thousand/build.sh).
 
+##### The same players in today's record player's time
+
+**The 340 recipe, all three seeds, is 0.71 ± 0.09 Tetrises behind today's [record player](RESULTS.md#1000-pieces-confirmed) at 1,000 pieces, with search in equal time a move.** By the [plan](PLAN.md#the-simplest-from-scratch-player-for-1000-pieces-fixed-24-december-2223-utc-before-any-of-its-prices-training-or-races-but-a-throwaway-seed-to-try-the-programs) that's not within the 0.5 asked for. It's the starting line for the same recipe practising at 1,000 pieces, whose two seeds aren't raced yet.
+
+4,096 races each on blocks 700–715, where the record player's races are stored. Read once, on 25 December.
+
+| 1,000 pieces, with search | Seed 20261224 | Seed 20261225 | Seed 20261226 | Mean | Record player |
+|---|---:|---:|---:|---:|---:|
+| **Tetrises, luck out** | 71.71 | 71.43 | 71.44 | **71.53** | **72.23** |
+| **Less the record player** | −0.52 ± 0.08 | −0.80 ± 0.08 | −0.79 ± 0.09 | **−0.71 ± 0.09** | |
+| The same, plain | −0.33 ± 0.18 | −0.34 ± 0.18 | −0.56 ± 0.19 | −0.41 ± 0.15 | |
+| NES score | 90,730 | 90,713 | 90,427 | 90,623 | 91,055 |
+| Tetris rate | 74.2% | 74.3% | 74.3% | | 74.6% |
+| Races ended early | 11.9% | 10.3% | 11.7% | 11.3% | 9.6% |
+| with over 340 pieces left | 1.9% | 2.2% | 2.3% | 2.1% | 2.1% |
+| Races with no Tetris | 2 | 0 | 2 | | 0 |
+
+- **The gap is mostly not deaths.** Of the plain gap of 0.41, 0.32 comes from races both players finish. Races where one of them dies with over 340 pieces left give 0.03, 20 to 340 left 0.02 and under 20 left 0.04. The plain gap is noisy, so these are rough shares.
+- **They die with over 340 left about as often as the record player.** That leaves less for a longer race in practice to win than the 0.12 suggested above.
+- **Errors:** the mean's is the spread between the three seeds, the larger of the two. Each seed's is race luck.
+- **Time a move against the record player's:** 1.002, 0.983 and 0.990, each ± 0.03, set before any race.
+
+[Every race with its luck](results/recipe-1000/races-record-time.csv.gz), [prices](results/recipe-1000/prices-record-time.csv), [the reading](tools/thousand/recipe.py), [`tools/recipe1000.sh`](tools/recipe1000.sh).
+
 ##### The same players at 10,000 pieces
 
 **With nothing trained for it, the recipe's players make 603 Tetrises in 10,000 pieces, 87.9 ± 2.1 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) in equal time. Dying is more than the whole gap: in the races that both finish, the recipe's players make 30.1 ± 1.0 more.** They die about nine times as often for each piece played.

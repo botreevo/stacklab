@@ -6021,6 +6021,8 @@ With the first hidden layer shared, 340 keeps 97% and ten 78% of what each gets 
 
 **Checked before starting:** the 64-unit program gives the same network as before to the last bit. The 64-unit teacher and a trained network, set in the 96-unit program, make the same choices and lose the same value.
 
+**Read out 25 December, 22:00 UTC: the longer one passes on two seeds, the wider one doesn't pass.** Average shares 98% for 340, 98% for ten and 77% for endless. [Results](RESULTS.md#closing-tens-gap-three-times-the-training-does-it-on-two-seeds). Self-play on top of it waits until after the race to ten Tetrises.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

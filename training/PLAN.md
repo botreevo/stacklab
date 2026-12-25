@@ -5756,7 +5756,7 @@ The first check says a shared part must be trained on all the goals. This one do
 
 **Read out 25 December, 15:10 UTC: partly there at both cuts, and a new goal is not learned faster.** 340 and endless pass; ten gets 88% of the way at the first cut and 78% at the second. [Results](RESULTS.md#trained-by-all-three-goals-at-once-60-smaller-most-of-the-strength-kept-ten-the-weakest).
 
-## One shared reading of the board, third check: what closes ten's gap? (fixed 25 December, 15:20 UTC, before any of its fits)
+## One shared reading of the board, third check: what closes ten's gap? (fixed 25 December, 15:13 UTC, before any of its fits)
 
 With the first hidden layer shared, 340 keeps 97% and ten 78% of what each gets alone. Two tries, each on its own:
 

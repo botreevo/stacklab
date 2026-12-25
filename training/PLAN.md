@@ -4789,7 +4789,7 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 - **The average's level is about 25% below `d1`'s.** That changes no choice, as landings of a piece share it, but the first updates go into learning it.
 - **Checked:** with `d1` as its own teacher, held still, the simpler form (`TEACHERSTEPS=0`: the teacher's values one piece on, and the ordinary trace) gave the same games and gradients as ordinary training. With three steps the targets differ from one piece on by -0.029 on average, about what `d1`'s own optimism of 0.007 a piece or so adds up to.
 - **Four runs from `d1`,** seeds 311 to 314, 82,400 updates each. That's the hours of 88,000 ordinary ones. All else is as in [Turbo7's long run](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read).
-- **The controls are Turbo7's eight:** four ordinary seeds and four with targets one piece further on, from the same start in the same hours. None has been read.
+- **The controls are Turbo7's eight:** four ordinary seeds and four with targets one piece further on, from the same start in the same hours. None has been read, and I won't look at their end scores before my four are finished. Hours are matched by updates, from two programs timed side by side on one machine, as the machines differ.
 - **Halfway,** at 41,000 updates: all four without search on the 400,000 development deals from 46,000,000. If their mean is behind `d1`'s, they stop. Nothing is picked there.
 - **At the end, without search:** the 400,000 deals from 48,000,000, read once, together with or after Turbo7's eight.
   - **The teacher works** if the four's mean beats `d1` by over two errors.

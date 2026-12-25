@@ -8230,6 +8230,41 @@ The first columns are on paper; the played ones are 1,000 hunts each on deals 63
 
 [On paper](results/luck/strengths/own-luck-paper.csv), [round by round](results/luck/strengths/own-luck-rounds.csv), [played](results/luck/strengths/own-luck-played.csv), [`tools/selfdeal.py`](tools/selfdeal.py).
 
+#### The same push in every hunt
+
+**If every hunt gets the same budget of push, the best way to spend it makes a perfect ten in 45% of hunts at +5 and 97% at +10, against 24 and 80% for the approved rule, which only fixes the average.** Spending an equal share at each deal does far worse, because most deals hardly matter. For Andrew to decide; nothing is built from it.
+
+The budget is 100 x (0.0425 x level)², and a deal spends the mean of x² over the seven. V is the chance of a ten from a board, the pieces to come and the budget left, when the rest is dealt by the same rule. It's worked out backwards from the last piece, for boards known only by their fair chance.
+
+% perfect tens on paper:
+
+| Rule | +1 | +2 | +5 | +10 | +20 |
+|:---|---:|---:|---:|---:|---:|
+| The approved rule, push fixed on average | 2.1 | 4.7 | 25 | 82 | 99.4 |
+| 1/n of what's left, n the deals left | 1.7 | 3.2 | 13 | 44 | 99.9 |
+| 1/n x a factor x the objective, the best factor for each level | 1.7 | 3.2 | 14 | 45 | 87 |
+| By the spread of V squared | 2.2 | 5.6 | 37 | 79 | 95 |
+| The same, later spreads counted at 0.35 | 2.4 | 6.3 | 40 | 79 | 92 |
+| **The best x at every deal** | **2.6** | **6.7** | **45** | **98** | **100** |
+| A price on push instead of a budget, same mean push spent | 5.9 | 14 | 54 | 99 | 100 |
+
+Played, 1,000 hunts each on deals 630,000 on:
+
+| Rule | +1 | +2 | +5 | +10 |
+|:---|---:|---:|---:|---:|
+| The best x, by search | 2.2 ± 0.4 | 6.0 ± 0.6 | 44.7 ± 1.4 | 96.9 ± 0.5 |
+| The best x, by the short solver |  |  | 43.8 ± 1.4 | 96.8 ± 0.5 |
+| Spread squared, 0.35 |  |  | 38.5 ± 1.3 | 77.6 ± 1.1 |
+
+- **The best x** is 7 p (V - the average of V under p) / (2 r), with p the odds it leads to and r what a little more budget is worth after paying for the deal. Repeating that 50 times from 0 solves it, in 46 µs a deal here. A second starting point did better in 0.12% of solves.
+- **One rule for all levels.** The level is only the budget at the start, so nothing jumps between levels. Below 0 the x that makes V smallest does the same job; on paper that's 0.24% at -1 and 0.06% at -2, from 0.85% at 0, not played.
+- **What fixing each hunt's push costs:** about half the tens at +1 and +2 against a price on push, 9 points at +5 and 1 or 2 at +10. The price gets its tens by being uneven: at +1 a tenth of the hunts hold 80% of the push.
+- **Under the approved rule** push a hunt at +5 averages 3.9 and runs from 1.4 to 7.6 in the middle 90% of hunts; at +10 it averages 17.7 and runs from 7.3 to 32.9.
+- **Left unspent, as played:** 28, 23, 10 and 16% of the budget at +1, +2, +5 and +10. Up to +5 it's mostly in hunts that lost the ten early. At +10 the ten is often safe first.
+- **When it leans:** the last four lucky deals hold 15, 18, 33 and 44% of the push at +1, +2, +5 and +10, and the first 25 hold 8, 6, 4 and 3%.
+
+[On paper](results/luck/budget/paper.csv), [played](results/luck/budget/played.csv), [V](results/luck/budget/solve.table.gz), [`tools/budgetdeal.c`](tools/budgetdeal.c), [`tools/budgetdeal.sh`](tools/budgetdeal.sh), [`src/pushbudget.h`](src/pushbudget.h).
+
 #### Luck counted as push
 
 *Measured before the design was settled: [the approved one](#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) is just above.*

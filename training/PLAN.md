@@ -4503,6 +4503,24 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
   - What the playouts add, as a spread of a landing's value, is put through the paper estimate. **Closed** if no kind reaches 5% more tens there. If one does, whole games are the next test, some hours, and I'd ask first.
 - **One does** (25 December, 04:58 UTC): six pieces, 24 playouts, 8.9% on paper (3.8 to 15.7). Twelve pieces give 2.8% and full playouts nothing. So whole games are to be proposed. [Results](RESULTS.md#could-cheap-playouts-choose-better-still).
 
+## What a move costs the perfect-ten player (fixed 25 December, 12:38 UTC, before any position that counts; about 30 were judged to try the program and size it)
+
+Asked by the coordinator. Four kinds of search tie at 5.7 ms a move, so how much is left to gain at level 0, where, and is it the network's values or the search's width? [Earlier](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) only landings that some search preferred were judged, and [perfect choices](RESULTS.md#perfect-tens-how-much-is-left-to-teach) were put at 20 to 35% or 99% more tens by models of the errors. This judges all the good landings.
+
+- **Positions:** boards from today's player's own games (42,000,000 on, 50 files of 1,000), one random piece each, taken in proportion to their chance: 500 with 76 to 100 to come before the piece, 600 with 51 to 75, 500 with 31 to 50, 450 with 16 to 30, 1,000 with 12 to 15. Below that it counts exactly.
+- **Landings:** today's choice and up to six others within 30% of the best, by a look two pieces ahead with next to no pruning at the network's best 10. In one position of eight any of the 10, to see what the 30% misses.
+- **Two judges, on separate pieces.** Both play on by the player that looks two ahead, the same pieces for all landings of a position, the luck taken out with one fitted slope a stretch:
+  - *short:* 48 playouts of 12 pieces, ending in the network's value two ahead. Little noise, about 1.6% of a landing, but it can share the network's own mistakes about boards further on.
+  - *full:* 16 down to 10 to come. Nothing of the network's opinion is left before the count at the end, but the noise is about 11%.
+- **The loss:** in each position the short judge picks a landing on one half of its playouts, the other half and the full judge say what that gains over today's choice. A board's chance now is the average of what follows, so a stretch's loss a move, weighted by chance, is the share of all tens lost a move there. Times the moves in the stretch, added up.
+- **A range:**
+  - *low:* the gain of the short judge's picks, by the full judge (with its error), and by the short judge's other half times the slope of full on short.
+  - *high:* true values of landings taken as today's value times an error, its size from the products of separate groups of playouts by the full judge, which noise can't raise. Perfect choices on the same positions with such errors.
+  - Single moves are added up, and the play after them is today's. A player that's better at every move gains more than the sum, which I can't measure.
+- **Few or many:** the share of the loss from moves that lose over 2, 5 and 10%, by the short judge's halves: one half sorts them, the other measures.
+- **Values or width:** the share of the loss where the best landing by the short judge is outside today's five, or cut by a pruned reply; and what's left of the error after the network alone, two ahead, two ahead unpruned, three ahead, and three ahead with next to no pruning. If the error hardly shrinks with a deeper or wider look, it's the network's values.
+- **Read once,** when all parts are in. No player is chosen from it. About two hours on four cores. [`src/tenloss.c`](src/tenloss.c), [`tools/tenloss.sh`](tools/tenloss.sh).
+
 ## Perfect tens against time a move (fixed 25 December, 07:14 UTC, before any setting but the two known ones was played)
 
 What does more time buy the perfect-ten player at level 0, and which kind of search uses it best? Asked by the coordinator, for Andrew's first new target (point 18, A). Today's best takes 2.3 ms for a typical move and 5.7 on average, and [nobody has measured](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) what ordinary search makes of the same 5.7.

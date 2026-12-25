@@ -1405,6 +1405,20 @@ By Turbo7, asked by the coordinator. **Mostly from more search in the same time,
 
 **So:** 1 first, as it's nearly done and helps every later test too. 2 is worth an hour to close. Beyond them, the errors are in the values where the search ends, which is Turbo3's job.
 
+## Perfect tens: is search time better spent where the ten is alive and the choice is close? (fixed 25 December, 22:48 UTC, before any board but 40 for timing was scored)
+
+By Turbo8, asked by the coordinator: idea 2 of Turbo7's paper above. On stored boards, no games.
+
+- **Boards:** from 12,000 games of `ten-ending-3` with `today`'s search, deals from 59,200,000. Each board with over 10 to come is kept with a chance of its own chance of ten over .06, at most 1 and at least .01, so that nearly lost boards are there too. Everything is weighted back: losses count in tens, times count by moves.
+- **Six fixed searches** from [`tentime.txt`](tools/tentime.txt), cheapest to dearest: `none`, `wide1`, `near3`, `today`, `fourth12`, `fourth40`. Each one's landing is judged by a search bigger than all of them: the best 8 within 2, four pieces ahead, `.98,3,.95,1,4,.95,1.5,6,.98,2`. It ends in the same network's values, so it leans to the dearer ones and sees only part of what they gain.
+- **What may decide:** the chance of ten over the first piece's (5 groups), the gap between the two best landings after `wide1`'s look (5), and pieces to come (3). The gap is free if the search chosen is `wide1` or more, which is generous.
+- **Learned on half the games' boards** (even board numbers): for each group the search with the least loss plus price times time, the price set so that the average time is `today`'s. Groups by chance alone, gap alone, pieces to come alone, chance and gap together, and all three. **Chance and gap together is the one that decides.** The others are for reading.
+- **Read once on the other half,** against one fixed search for every move at the same average time (straight lines between the six, in the log of the time). Beside it the ceiling: the choice for each board that knows all six results.
+- **Times:** each search's times on the boards, scaled so that their averages stand as they did over whole games (1.2, 2.5, 4.6, 10 and 39 ms, all by the ordinary build).
+- **From paper to games:** the judge sees less than games show, so gains are scaled by what games gave `fourth40` over `today`, 6.4%, over what the boards give it.
+- **Closed if** the deciding split, or the ceiling, adds under 1% more tens after scaling. **Otherwise** a game test is proposed, if the gain is also over two errors. If it's over 1% but not over two errors, that's said, and the coordinator decides.
+- **Expected:** 0.5 to 1%, closed.
+
 ## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
 
 By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read): 44,000 updates from `d1` gave +0.086 ± 0.009 points without search, and slowing.

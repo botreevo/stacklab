@@ -5270,7 +5270,7 @@ That's 9 fits a goal, 27 in all. Boards come from the teacher's play, half of th
 - **Not promising by itself** if no goal's first part gets halfway in another. Then what a joint first part could do is still open, but it needs more numbers, and I'd say so before spending on it.
 - **If the floor comes within a tenth of the ceiling at 592,** that cut says nothing, since any reading would do there, and only the cut at 64 counts.
 
-**Left out:** the 10,000-piece and endless record networks, which have another shape, and the worths for luck. One seed a fit, so differences under a tenth of the way aren't told apart.
+**Left out:** the 10,000-piece and endless record networks, which have another shape, and the worths for luck. Dealing luck comes in as a goal at the next step: Andrew wants a small network for it on the main network's features (25 December), and Turbo5 is building the first, for hunts, on the ten player's last hidden layer. One seed a fit, so differences under a tenth of the way aren't told apart.
 
 **Cost:** set by a timing run before the first fit, at most 12 core-hours, 3 hours on four cores. If 27 fits take more, the steps are cut for all alike.
 

@@ -2647,6 +2647,21 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## Does the simple version work on a good network? (fixed 25 December, 03:42 UTC, before any of its games)
+
+The recipe's network [gained nothing](RESULTS.md#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win) from aiming to win. Is that the network, or the missing parts? Requested by the coordinator. Turbo6.
+
+- **Network:** today's, `tetris-only-1-leaffit-then-playouts-1`, for both sides. The rival is its own Tetris-only self at .00028.
+- **Simple:** no correction, and the formula for the rival's count. **Whole:** today's win player, with the correction and the forecast network.
+- **The same 6,000 new deals for both,** 4120024000 on, 130 lines, empty boards, up to three ahead, once. Luck out is the measure, plain beside it. That should give ± 0.37 each, so +1 shows at about 2.7 errors.
+- **Equal time:** each at the price where it takes its rival's time, set from times alone on deals 4121000200 on. If a side ends over 3% out in the test, I say so beside its result.
+- **What each outcome means:**
+  - **Simple is at +1 or more and over 2.5 errors:** the simple version works on a good network, so the recipe's network is what to improve.
+  - **It isn't, and whole is:** the correction, the forecast or both are needed whatever the network. The gap between them, paired, says how much they're worth.
+  - **Neither is:** nothing is learnt about the parts, and today's edge at equal time in this build is in doubt.
+- **First a repair.** In the `SWIFT=2` build the forecast of the rival's count read a stale clock: over 1,500 boards it was 2.4 Tetrises out (standard deviation), 0.4 low on average. It has been so since `831542b4`, 11:07 UTC on 24 December, my mistake. The recipe's tests used the formula and so weren't touched. With the repair both builds agree within 0.005. So whole isn't the player of yesterday's games in that build, and may do better.
+- **Time:** about 15 minutes for the prices and 80 for the games, so by about 05:30 UTC.
+
 ## From random weights to a player that plays to win, as simply as possible (fixed 24 December, 22:04 UTC, before any game is scored)
 
 **Done:** [test 1 failed](RESULTS.md#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win), −1.2 ± 0.3 points against the +1.5 asked for. Test 2, the drops and the repeat weren't run. I swapped parts one at a time instead, and no single one explains it.

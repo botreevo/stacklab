@@ -4260,12 +4260,29 @@ What does more time buy the perfect-ten player at level 0, and which kind of sea
   - **A fourth piece on the nearest ties,** added by me: at 340 pieces [that's what paid](RESULTS.md#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced), with replies narrowed at the last pieces.
 - **Times:** no search, then about 0.5, 1, 1.8 (the counting player), 3, 5.7, 12 and 40 ms.
 - **Settings are picked without games.** On about 1,000 positions, taken in proportion to their chance, each setting's choice is scored by a much bigger search, four pieces ahead. For each kind and time, the one that loses least plays the games. That judge leans to the deeper kinds, so it only picks within a kind, and games decide between them.
-- **Deals:** seeds 120,000,000 on, the same for all. 20,000 games a setting up to 6 ms, 10,000 at 12. At 40 ms only the kind that leads at 12 plays, 10,000 games. Positions come from 125,000,000 on.
+- **Deals:** seeds 52,000,000 on, the same for all (changed from 120,000,000 at 08:45 UTC, before any game, to the range [TENS.md](TENS.md) gives as free). 20,000 games a setting up to 6 ms, 10,000 at 12. At 40 ms only the kind that leads at 12 plays, 10,000 games. Positions come from 125,000,000 on.
 - **The luck of the pieces is taken out** of each game: what each piece dealt was worth over the average of the seven, by the network, is summed, and the chance less its slope on that is counted, the slope from the other half of the games. On 3,839 games it cuts the variance 4.3 times for the counting player, so 20,000 games are worth some 86,000, with an error near 0.010 points on 1.1%, and 0.012 for the difference of two. The plain figures stand beside it.
 - **Reported:** the chance a game with the game's own ending, and pieces for each perfect ten: every game played to 100, a new game once ten is impossible, and [the restart rule already found](RESULTS.md#pieces-for-a-perfect-ten-with-restarts) (go on while the chance is over a half of the first piece's with 90 to come, a quarter with 80, an eighth with 70, a twentieth with 30, straight lines in the log between, by the network's own chance), the same for all. Time a move, average and median, one job at a time on the same 200 games.
 - **At equal time** two kinds differ if it's over three errors; two to three is probably. Times are to be within 5% of each other.
-- **A stronger player:** a setting that leads today's best by over three errors, in no more than 1.05 times its time on average, plays it once more on 40,000 unused deals, 130,000,000 on, and is the new best if it leads there by over three. One that needs more time is confirmed the same way, and named with its time.
+- **A stronger player:** a setting that leads today's best by over three errors, in no more than 1.05 times its time on average, plays it once more on 40,000 unused deals, 56,000,000 on, and is the new best if it leads there by over three. One that needs more time is confirmed the same way, and named with its time.
 - **Read** each setting once, when its games are all in.
+
+**Picked, 08:45 UTC, before any of the games** ([settings](tools/tentime.txt), scores of the [first 52](results/tens/time/pick-1.txt) and [32 more](results/tens/time/pick-2.txt)). Times are over 60 whole games, one at a time:
+
+| About | Wide | Near ties | Full third piece | Fourth piece on nearest ties |
+|---|---|---|---|---|
+| none: 0.4 ms, nearly all of it the count at the end | | | | |
+| 0.7 | `wide0.5` 0.73 | | | |
+| 1.6 | `wide1` 1.59 | | | |
+| 2 | `counting` 2.06 | `near2` 2.08 | | |
+| 3 | `wide3` 3.47 | `near3` 3.29 | | |
+| 5.7 | `wide6` 5.74 | `near6` 5.67 | `full6` 5.54 | `fourth6` 5.93 |
+| 10 | `wide12` 10.4 | `near12` 9.5 to 10.5 | `full12` 11.0 | `fourth12` 10.7 |
+
+- **`today`** now takes 4.8 to 5.2 ms, as it remembers boards. It plays too.
+- **By that judge** the gain flattens early: today's setting loses 0.06% of the chance a move, the best at any time next to nothing. Narrow last replies (`near3`) lose as little as today's in under half its time on the same boards.
+- **One look was thrown away:** the first scoring mixed up boards remembered for different settings, a fault of the scoring only. It was seen because deeper searches came out worse. Fixed, and all was scored again.
+- **8,376 positions** scored the first list and about 4,100 the second, in place of 1,000.
 
 **Expected:** 5 to 10% more tens from 40 ms, most of it from the deeper kinds, and today's 5.7 ms beating wide search by 2 or 3%, too little to settle. **Cost:** about 32 core-hours, eight hours here, and three more to confirm.
 

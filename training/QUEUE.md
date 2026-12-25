@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 05:58. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 06:08. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -17,7 +17,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo7 | **Seed 54 of the endless network on to 200,000 updates** (100,000 gave 1.42 times the life of 50,000 over two seeds). Done: a longer finish doesn't help, 1.04 times (0.95 to 1.13) | Judged on replay seeds 141 to 150 against its own 100,000 | training ~06:50, lives ~10:00 on the 25th |
 | Turbo1 | **A bigger check of the endless estimate against real deaths:** 200 at 64%, then about 150 more at the 40% record's network, 32 core-hours, shared with Turbo2. Nearly all of the record's range, 27 to 53M, is the first check's error. First the last of the page's lives, ~05:10 | To be given | ~12:00 on the 25th, sooner if shared |
 | Turbo2 | The real-deaths check with Turbo1 | Judging Turbo9's one endless network from ~06:45, with Turbo6 | ~06:45 on the 25th |
-| Turbo3 | **A 340 player with 8 ms a move,** raced on 4,096 fresh races (blocks 964 to 979) against ordinary search in the same time and the record player. On positions it's 0.071 ± 0.008 better than ordinary search, a hair under the bar, but the race is cheap | The other half of those seeds, 136 to 140, from ~07:45; the real-deaths check before that | ~06:05 on the 25th |
+| Turbo3 | The real-deaths check with Turbo1. Done: **the best player at about 8 ms a move,** a cheap look four ahead, 0.066 ± 0.018 Tetrises over ordinary search in the same time and 0.149 ± 0.019 over the record player, 4,096 fresh races | Replay seeds 136 to 140 of Turbo7's 200,000-update network at the record's search, with Turbo5 | ~07:45, then ~10:00 on the 25th |
 | Turbo6 | **Playing to win:** can the recipe's network win with today's correction and forecast, no training; then a perfect learner's ceiling again, on the repaired player. Done: the simple version gains nothing on today's network either (-0.12 ± 0.35), where the whole player gains 2.2 ± 0.5 points | Judging Turbo9's one endless network from ~06:45 | ~06:45 on the 25th |
 | Turbo4 | **What less training buys in endless play at 40%:** saved states of the long run at equal time a move. Done: the same for the simple recipe at 340 pieces, 0.55 Tetrises behind the record after 2.4 core-hours, 0.33 after 4.9, 0.18 after 9.6 ([RECIPE.md](RECIPE.md)) | One command from random weights to the 40% endless player; half of Turbo3's long race if it's needed | half done; all ~06:30 on the 25th |
 | Turbo5 | The public endless page with two new networks is ready and waits for Andrew's yes; nothing is published | Half the replay seeds of Turbo7's 200,000-update network at the record's search, from ~07:45; then what Andrew wants changed on the page | waiting; seeds ~10:00 on the 25th |

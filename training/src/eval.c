@@ -99,6 +99,9 @@ static float laterWorth;
 #if LIFE && (SYM||TEN||LASTI||WITHGEN||SPREAD||LATER||defined LINES)
 #error "LIFE is written for one plain network"
 #endif
+#if GUESTS
+#include "guests.h"
+#endif
 static float value(Board b,int h){
 #if LIFE
  if(b.finished)return h>0?-LIFE:0;
@@ -154,6 +157,9 @@ static float value(Board b,int h){
  return (total+generatorValue(&b,linesFor(&b,h)))/(count+1);
 #endif
 #if TEN
+#if GUESTS
+ return TENPAY*tenChance((total/1000+guestsSay(&b))/(count+guests));
+#endif
  return TENPAY*tenChance(total/count/1000);
 #endif
  return MOST?total:total/count;
@@ -169,6 +175,9 @@ static Board play(Board b,int p,int h){
 }
 static void setup(int argc,char **argv){
  initTables();initBasis();count=argc-2;
+#if GUESTS
+ guestsOpen();
+#endif
 #if WITHGEN
  assert(gen_load(getenv("GENERATOR_NET")));
  const float *w[10];for(int i=0;i<10;i++)w[i]=gen_weights(i);

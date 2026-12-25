@@ -16,13 +16,14 @@ counted by starting board. Later stages start from boards that share ancestors, 
 interval as a little narrow and confirm a chosen player in ordinary play. Below the first level, play is greedy
 by definition, so with SEARCH_ABOVE under the 1% level the first level comes down to it.
 SEED (1) sets the pieces, PIECES (1000000) the ordinary play, TIMES (10,40,80) the plays a board at each stage.
-WIDTH, SPATIAL, DELTA and FLAGS as in tools/lifetimes.py; FLAGS defaults to -DSTART=-10. One core a network."""
+WIDTH, SPATIAL, DELTA and FLAGS as in tools/lifetimes.py; FLAGS defaults to -DSTART=-10. One core a network.
+TAG names a build of its own, for runs at the same time: each run builds again, over a program another may be playing."""
 import csv, math, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 env = os.environ; seed = int(env.get('SEED', 1)); pieces = env.get('PIECES', '1000000'); times = env.get('TIMES', '10,40,80').split(',')
 shape = [f'{k}={env[k]}' for k in ('WIDTH', 'SPATIAL', 'DELTA') if k in env]; flags = env.get('FLAGS', '-DSTART=-10').replace('-DLONG_CYCLE=1', '')
-build = Path('runs-live') / ('build-doom' + ''.join(x if x.isalnum() else '-' for x in ''.join(shape) + flags))
+build = Path('runs-live') / ('build-doom' + ''.join(x if x.isalnum() else '-' for x in ''.join(shape) + flags) + env.get('TAG', ''))
 subprocess.run(['make', '-s', 'ARCH=native', 'CAP=1', *shape, f'BUILD={build}', f'CFLAGS={flags} -DLONG_CYCLE=1', *[f'{build}/{b}' for b in sorted({'doomboth' if '=both:' in p else 'doom' for p in sys.argv[2:]})]], check=True)
 def judge(p):
     name, model = p.split('=', 1); tool, price = 'doom', {}

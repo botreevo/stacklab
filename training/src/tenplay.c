@@ -1,5 +1,5 @@
 /* Plays for ten Tetrises in 100 pieces, the last a known I (TEN=1, ten.h).
-   tenplay FIRST GAMES LOOK MODEL    LOOK=0: the landing with the best value. LOOK=n: the best n of those are valued again by the
+   tenplay FIRST GAMES LOOK MODEL...    More models are averaged (the log of the chance). LOOK=0: the landing with the best value. LOOK=n: the best n of those are valued again by the
    mean over the next piece of its best reply. A line for each game: game,left,made,chance,ten. The chance is the exact one of the first
    board that has it, or that has 3 pieces to come (0 if the game was lost before), left the pieces then to come and made the Tetrises by then. ten is
    how it ended. The mean chance and the mean of ten estimate the same thing, the first with far less noise.
@@ -91,7 +91,7 @@ static float says(const Board *b,int n){ // value(), but with the small network 
 static int tenSolved(const Board *b,int n,int most){float v;int d=tenDepth;tenDepth=most;int k=n<=most&&tenKnown(b,n,&v);tenDepth=d;return k;}
 #ifndef TENPLAY_MAIN // src/tensettled.c has its own
 int main(int argc,char **argv){
- assert(argc==5);setup(argc-2,argv+2);tenSetup();int first=atoi(argv[1]),games=atoi(argv[2]),look=atoi(argv[3]);
+ assert(argc>4);setup(argc-2,argv+2);tenSetup();int first=atoi(argv[1]),games=atoi(argv[2]),look=atoi(argv[3]);
  double spent=0;long long moves=0;searchSetup();
  int lucky=getenv("LUCK")!=0;assert(!lucky||!getenv("DEALS"));puts(lucky?"game,left,made,chance,ten,luck":"game,left,made,chance,ten");
  FILE *deals=getenv("DEALS")?fopen(getenv("DEALS"),"rb"):0;assert(!getenv("DEALS")||(deals&&!fseek(deals,97L*first,SEEK_SET)));

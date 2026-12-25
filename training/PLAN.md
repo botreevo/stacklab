@@ -4582,7 +4582,7 @@ Asked by the coordinator. Four kinds of search tie at 5.7 ms a move, so how much
 - **Read once,** when all parts are in. No player is chosen from it. About two hours on four cores. [`src/tenloss.c`](src/tenloss.c), [`tools/tenloss.sh`](tools/tenloss.sh).
 - **Done** (25 December, 15:04 UTC): [roughly 5 to 15% more tens, in many small mistakes](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values). Both planned figures failed, the low one from the judge's noise and the high one from poor landings' errors. The answer rests on a second reading, thought of after the first was seen.
 
-## Averaging several networks' values for perfect tens (fixed 25 December, 15:20 UTC, before any average was valued)
+## Averaging several networks' values for perfect tens (fixed 25 December, 15:08 UTC, before any average was valued)
 
 Asked by the coordinator. [Most of what's lost is in the network's values](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), 2 to 4% errors among good landings. An average of networks makes smaller ones if their errors differ. Is it a better teacher than `d1`, today's best network without search? Time doesn't count.
 
@@ -4594,6 +4594,13 @@ Asked by the coordinator. [Most of what's lost is in the network's values](RESUL
 2. **Then games without search,** on the 400,000 development deals from 46,000,000, the end by the exact table from 10 to come as for `d1`. **It passes if it beats `d1` by over two errors of the paired difference.** One more mix may be played to show what makes the gain, and counts for nothing in the rule.
    - **Stop here if it doesn't pass.** No other mix is then tried in its place.
 3. **If it passes, one network of today's size is taught** from the average, or from the average one piece further on. How, and for how long, is written here before any of it is trained. It's compared with `d1` without search on 400,000 fresh deals from 58,000,000, read once, with the same mark, and only then with search.
+
+**Read on paper, 15:20 UTC** ([every mix](results/tens/averages/errors.csv)), 16 networks: five of today's family (`e2` is `ten-ending-2`, `t18` is `ten-18000`, `k2`, `d1`, `d2`), Turbo7's other three from its first check (`k1`, `p1`, `p2`), Turbo5's two larger ones and two controls halfway (`L1`, `L2`, `c1`, `c2`), and Turbo4's four from random weights (`R7`, `R8` rows only, `C7`, `C8` with columns). All keep the well on the right but `C7`, which is mirrored.
+
+- **One change after the first look, at five networks of one family:** over all judged landings the error is 7.5%, made by poor landings. So it's over the good ones, as the 3.7% was.
+- **Averaging takes little off:** 3.84% for `d1`, 3.67% for `d2`, 3.61% for the best mix.
+- **The paper score can't rank players.** It puts `d1`, the best by games, near the bottom.
+- **Picked by the rule: `C7+d2+p1`.** The one more, which counts for nothing: `d1+d2+L2+R8`, the best player of each kind by games without search.
 
 **Expected:** a fifth to a third of the error gone with a mix that includes another family, less within one. At 340 pieces averages gained about a point of the most possible without search, and nothing with it.
 
@@ -5757,6 +5764,24 @@ The first check says a shared part must be trained on all the goals. This one do
 **Checked before starting:** in runs of 200 steps the shared part stays the same to the last bit in all three programs, only the tops differ, and one goal alone in the shared program gives exactly the plain fit.
 
 **Read out 25 December, 15:10 UTC: partly there at both cuts, and a new goal is not learned faster.** 340 and endless pass; ten gets 88% of the way at the first cut and 78% at the second. [Results](RESULTS.md#trained-by-all-three-goals-at-once-60-smaller-most-of-the-strength-kept-ten-the-weakest).
+
+## One shared reading of the board, third check: what closes ten's gap? (fixed 25 December, 15:13 UTC, before any of its fits)
+
+With the first hidden layer shared, 340 keeps 97% and ten 78% of what each gets alone. Two tries, each on its own:
+
+- **Wider:** hidden layers of 96 units in place of 64, for the shared one and each top's. 60,000 steps, as before. Three goals then take 98,654 weights, 37% less than three separate networks of today's size. I'd first thought of 128, but that takes 140,926, only 9% less, so a pass there wouldn't be worth having.
+- **Longer:** 180,000 steps at 64 units, and each goal alone given the same 180,000.
+
+**Compared with** each goal alone, nothing frozen, at today's size: at 60,000 steps for the wider one (the fits of the first check) and at 180,000 for the longer one. So the wider one is asked to match smaller networks, which is what it would replace. Same teachers, boards, rates, seed 1, played as before.
+
+**The rule, as before:** a try passes if 340 and ten each get at least nine tenths of what they get alone, and a life lasts at least half as long. The random first part gives 0 at this cut, so it's a plain share.
+
+- **Whichever passes gets a second seed,** with each goal alone at that seed too. It holds if the average share over the two seeds is still nine tenths for 340 and ten, and half for endless.
+- **If neither passes,** ten counts for more in the shared part's training: twice as much as each of the others, at 64 units and 60,000 steps.
+- **If something holds on two seeds,** self-play on top of it is next, then search. Dealing luck as a fourth goal waits for Andrew's choice of rule.
+- **Limits:** fits to finished players, no search.
+
+**Checked before starting:** the 64-unit program gives the same network as before to the last bit. The 64-unit teacher and a trained network, set in the 96-unit program, make the same choices and lose the same value.
 
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 

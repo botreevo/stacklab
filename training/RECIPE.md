@@ -756,6 +756,31 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 [Every race with its luck](results/recipe-10000/races.csv), the record player's on these blocks too. [`tools/tenthousand`](tools/tenthousand/build.sh).
 
+##### What to change for long games: a longer plan, not a price on dying
+
+**On one seed, planning 500 pieces in place of 340 adds 21.2 ± 3.3 Tetrises a race at 10,000 pieces. A fixed price of 120 Tetrises on dying stops most early deaths but costs about as many Tetrises as it saves, and with the longer plan far more.** The best arm makes 636.7, still 53.9 ± 2.3 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces). Whether the longer plan's gain holds is being tried on [three more seeds](PLAN.md#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced).
+
+Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two things changed: seed 642556484, 52,800 updates, half the recipe's. 512 races each on blocks 24–25, with search, the same pieces for all, once. Luck out by high dial 1, and ± is race luck only.
+
+| Arm | Plan | Price on dying | Tetrises, luck out | Less A | Less the record player | Ended early | Deaths a million pieces, before the last 340 | Tetris rate | NES score, % of max | Core-hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A, the 340 recipe | 340 | none | 615.5 ± 2.5 | | −75.1 ± 2.6 | 173 | 32.8 | 72.5% | 64.3 | |
+| **B, a longer plan** | 500 | none | **636.7 ± 2.2** | **+21.2 ± 3.3** | **−53.9 ± 2.3** | 155 | 24.0 | 71.9% | 67.7 | 3.0 |
+| C, a price | 340 | 120 | 621.5 ± 0.9 | +6.0 ± 2.7 | −69.1 ± 1.1 | 39 | 8.0 | 63.8% | 67.0 | 3.2 |
+| D, both | 500 | 120 | 457.5 ± 0.8 | −158.0 ± 2.6 | −233.1 ± 1.0 | 17 | 3.3 | 46.3% | 53.6 | 3.3 |
+| E, both, with columns | 500 | 120 | 601.6 ± 0.6 | −13.9 ± 2.6 | −89.1 ± 0.9 | 9 | 1.8 | 61.1% | 66.6 | 5.1 |
+| *Record player* | | falling | 690.6 ± 0.6 | | | 28 | 3.7 | 70.2% | 74.0 | |
+
+- **By the [rule](PLAN.md#the-simplest-from-scratch-recipe-for-10000-pieces-written-24-december-1017-utc-approved-by-the-coordinator-the-same-minute-before-any-training) only B is kept:** at least 14 Tetrises, the gap between two seeds of one recipe, and more than two errors. Plain, B leads A by 31.5 ± 12.6 and C does by 8.2 ± 10.6.
+- **B dies less and gives up little:** it loses 79 Tetrises a race to dying where A loses 116. In races both finish, A leads the record player by 22 and B by 16.
+- **C lives, but timidly.** Dying costs it 22 a race, but in the races it and the record player both finish it's 64 behind.
+- **D went much further than I guessed,** 457 where I expected 650 to 665. With a longer plan there's more time to die in, so the same price may weigh more. It's one seed, so a poor run could be part of it.
+- **Columns repair most of D,** +144.0 ± 1.0, but E is still behind A and takes over half as long again to train as D.
+- **A lower price may still pay:** 30 and 60 are [being tried](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained) with the longer plan.
+- **Equal time:** all within 0.05 of the record player's time a move with nothing else running (0.95 to 1.04, ± 0.02 to 0.04). C's first price gave it only 0.87, so it was priced and raced again, as fixed beforehand. The first races said the same, 621.5 ± 1.0. [Every price tried](results/recipe-10000/arm-prices.csv).
+- **One pruner and table for all,** seed 20261224's, from the 340 recipe.
+- [Every race with its luck](results/recipe-10000/arms.csv), C's first ones too. [`tools/tenthousand/arms.sh`](tools/tenthousand/arms.sh) builds, trains, times and races them. Networks: `models/rows-plan500-*`, `rows-price120-*`, `rows-plan500-price120-*` and `plan500-price120-columns-*`.
+
 ##### Can the four teach each other?
 
 **There's too little to teach. With search, the average of the four networks makes 0.059 ± 0.019 more Tetrises a race than the four do alone, and the [plan](PLAN.md#can-the-four-rows-only-networks-teach-each-other-step-1-their-average-with-search-fixed-24-december-0010-utc-before-any-race) asked for 0.10.** It's level with the best of them, +0.007 ± 0.025. So no network is taught from it.

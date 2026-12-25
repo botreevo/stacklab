@@ -3,6 +3,8 @@
    that nothing else moves.
      endfit SEED UPDATES OUT LATE...     LATE: files from src/tenplay.c, the last held out. env: TENNET, TEN_TABLE, TRAIN_RATE (.0003), SHARE (.5) of
      late boards, WEIGHT (3) of their loss, EVERY=n saves OUT-n.bin
+   LESSONS=file or pipe: only writes the boards and answers of UPDATES updates there. PUPIL=file or pipe: a network of any shape, built with it, learns from those from random
+     weights, or FROM=file, and needs no TENNET. Same SHARE for both.
    Late boards: every landing of a piece on a live board, from games or anywhere in the table, all that keep ten alive and as many that don't.
    Their loss is (chance - exact) on the scale of the best chance with as many to come, so what matters most is boards worth having.
    Others: landings in games by the old network, with luck to a power of 0 to 1, half of them from 100 pieces and the rest from an empty board. */
@@ -79,9 +81,9 @@ static int lateOnes(int i,int end){
  }
  return i;
 }
-static double drift,wrong;
+static double drift,wrong;static FILE*lessons;
 static void learn(void){
- int l=(int)(N*lateShare);lateOnes(others(0,N-l),N);drift=wrong=0;
+ int l=(int)(N*lateShare);if(lessons)assert(fread(kase,sizeof kase,1,lessons)==1);else lateOnes(others(0,N-l),N);drift=wrong=0;
  for(int epoch=0;epoch<Epochs;epoch++){
   int by=pair?4:1;for(int i=0;i<N;i+=by){int k=i+by*(int)(uniform(&shuffle)*(N-i)/by);for(int u=0;u<by;u++){Case t=kase[i+u];kase[i+u]=kase[k+u];kase[k+u]=t;}}
   for(int i=0;i<N;i+=Mini){static Table dt;static Net g;memset(&dt,0,sizeof dt);memset(&g,0,sizeof g);
@@ -104,9 +106,12 @@ static void judge(int t,double secs){
 }
 int main(int argc,char**argv){
  assert(argc>5);uint32_t seed=strtoul(argv[1],0,10);int end=atoi(argv[2]),every=getenv("EVERY")?atoi(getenv("EVERY")):0;if(getenv("SHARE"))lateShare=atof(getenv("SHARE"));if(getenv("WEIGHT"))weight=atof(getenv("WEIGHT"));
- initTables();initBasis();tableSetup();tenTeacher(getenv("TENNET"));near=getenv("NEAR")!=0;nine=getenv("NINE")?atoi(getenv("NINE")):0;if(getenv("PAIR"))pair=atof(getenv("PAIR"));assert(!pair||(int)(N*lateShare)%4==0);loadLate(argc-4,argv+4);s.net=tenNet;s.target=tenNet;build(&s.net,&online);build(&s.target,&slow);
+ initTables();initBasis();tableSetup();if(!getenv("PUPIL"))tenTeacher(getenv("TENNET"));near=getenv("NEAR")!=0;nine=getenv("NINE")?atoi(getenv("NINE")):0;if(getenv("PAIR"))pair=atof(getenv("PAIR"));assert(!pair||(int)(N*lateShare)%4==0);loadLate(argc-4,argv+4);s.net=tenNet;s.target=tenNet;build(&s.net,&online);build(&s.target,&slow);
  shuffle.state=seed^0xd7b82ae1u;donors.state=seed^0xa3cf7125u;for(int j=0;j<Streams;j++){stream[j].state=seed+11111111u*(j+1);start(j);}
- donors.state=77;while(spots<1500)others(0,N);donors.state=seed^0xa3cf7125u;for(int j=0;j<Streams;j++)start(j);
+ FILE*from=getenv("PUPIL")?fopen(getenv("PUPIL"),"rb"):0,*to=getenv("LESSONS")?fopen(getenv("LESSONS"),"wb"):0;
+ if(from){Pieces gen={seed};initNet(&s.net,&gen);s.target=s.net;build(&s.net,&online);build(&s.target,&slow);assert(fread(spot,sizeof spot,1,from)==1);spots=1500;lessons=from;}
+ else{donors.state=77;while(spots<1500)others(0,N);donors.state=seed^0xa3cf7125u;for(int j=0;j<Streams;j++)start(j);}
+ if(to){fwrite(spot,sizeof spot,1,to);for(int t=0;t<end;t++){lateOnes(others(0,N-(int)(N*lateShare)),N);if(fwrite(kase,sizeof kase,1,to)!=1)return 1;}return fclose(to);}
  if(getenv("FROM")){FILE*f=fopen(getenv("FROM"),"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1);fclose(f);s.target=s.net;build(&s.net,&online);build(&s.target,&slow);}
  float rate=getenv("TRAIN_RATE")?strtof(getenv("TRAIN_RATE"),0):.0003f;struct timespec a,b;clock_gettime(CLOCK_MONOTONIC,&a);judge(0,0);
  for(int t=1;t<=end;t++){

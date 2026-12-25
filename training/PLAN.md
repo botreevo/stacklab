@@ -2950,6 +2950,20 @@ By Turbo5, asked by the coordinator. The dealers don't change and still read the
 - **Runs away** means a 95th percentile of 1 in N over twice that with the strong player.
 - **Reported:** tens, 1 in N, noticeable deals, the strongest deal. No rule is changed after.
 
+## Perfect tens: does a larger network help? (fixed 25 December, 12:25 UTC, before any of it is trained but a timing of 100 updates)
+
+By Turbo5, asked by the coordinator, and split with Turbo7: it keeps today's shape, longer training and targets from further ahead. This is size only: 115,670 weights (24 channels, 36 / 24 / 96) against 51,898.
+
+1. **Taught first, about an hour.** Two seeds from random weights, 12,000 updates each at a rate of .001, copy Turbo7's `k2` with the ending taught: its answers on landings from its own games, and the table's exact chances on a fifth of each batch. By [`endfit.c`](src/endfit.c), with `LESSONS` from the teacher through a pipe to `PUPIL`, a network of another shape.
+2. **Then trained on** by Turbo7's recipe with even deals, 6,000 updates each: `tools/tentrain.sh`, nothing else changed. **The control** is today's size, `k2` before its ending, trained on the same way by two seeds for the same core time.
+3. **Judged without search** on the development deals from 46,000,000, with the table for the last ten pieces, by exact chance.
+   - *After teaching,* 100,000 deals: below 80% of `k2`, it's taught for longer once, and if it's still below, this stops.
+   - *Halfway,* 100,000 deals: it stops if the two large ones together are behind the two controls by over two errors.
+   - *At the end,* 400,000 deals: **it goes on to search only if the two large ones together beat the two controls by over two errors.** Otherwise it's a null and stops there.
+4. **With search, at equal time a move:** written before any such game, if it gets there. A larger network costs more time a board, so a lead without search isn't a result by itself.
+
+What it can't say: whether 115,670 is the best size, or what a much longer training would do.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 **Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).

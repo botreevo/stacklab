@@ -2908,6 +2908,8 @@ By Turbo5, asked by the coordinator: does the closed form that won [in hunts](#a
 
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
+**Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).
+
 The version below lost to today's rule, so its worth now takes the push left as an input: what's spent now shows up as less to spend later. Directed by the coordinator, from Andrew's "same amount of push per game". Turbo6, with Turbo5's solver for hunts.
 
 - **The worth:** V(board, n, b) is the NES points in the next n pieces when this same dealer deals them with b² of push left and nothing paid in. The sign of b says help or hurt, so one smooth formula runs from -20 to +20. It's `nes-value`'s answer plus six rising curves of b, each 0 at 0. A network of 9,654 weights says how much of each a board gets.
@@ -2920,6 +2922,8 @@ The version below lost to today's rule, so its worth now takes the push left as 
 - **Measure:** Tetrises and NES points. It was trained on NES points. Better means over three errors. Beside them: games ended early, the spread of push between games, and the largest push in one deal.
 
 ## Luck in points games by a worth that knows the luck (fixed 25 December, 08:03 UTC, before any game on its test draws)
+
+**Done and closed:** [it lost to today's rule](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20), as it didn't count what future luck costs. Followed by the version above.
 
 **Andrew's design,** in place of two earlier plans that never scored a game: six hand-made rules (06:42 UTC) and a separate dealing network with a price on push (07:47). Today's rule stays, and what's trained is only the worth it reads. Turbo6, as one recipe with Turbo5's for hunts.
 

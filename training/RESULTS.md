@@ -8381,6 +8381,31 @@ Played, 1,000 hunts each on deals 630,000 on:
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
 
+#### Turbo5's small trained dealer on 10,000 hunts a level
+
+**573 trained weights do the work of the solved table: the same tens at +1 to +5, 1.5 points fewer at +10 and 4 more at +20, and one rule for every level.** At the same push as the approved design or a little less, they make 42% tens at +5 against 24%, and 99.71% at +20 against 99.44%. As with the table, the pieces are far less likely ones from +10 up.
+
+[`small-1.bin`](results/luck/trained/small-1.bin) gives every hunt the same push to spend, and learned how from random weights. Deals 700,000 on, none used to train or choose it, the same deals as the approved design's 10,000 hunts and the table's 3,000.
+
+| Level | Tens, % | Against approved, same deals | Against the table, first 3,000 | Push | 1 in N: typical, 95th percentile | Best piece's odds | Largest push in one deal: typical, 99th percentile |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 2.62 ± 0.13 | +0.28 ± 0.13 | +0.07 ± 0.15 | 0.038 | 1.0, 2.1 | 20% | 0.15, 0.25 |
+| +2 | 6.61 ± 0.21 | +1.85 ± 0.24 | +0.36 ± 0.34 | 0.079 | 1.2, 6.5 | 27% | 0.32, 0.51 |
+| +5 | 42.36 ± 0.44 | +17.91 ± 0.54 | -0.41 ± 0.91 | 0.207 | 17, 787 | 60% | 0.81, 1.30 |
+| +10 | 95.82 ± 0.17 | +15.60 ± 0.40 | -1.49 ± 0.38 | 0.418 | 32,000, 1.8 million | 97% | 2.18, 3.12 |
+| +20 | 99.71 ± 0.05 | +0.27 ± 0.09 | +4.14 ± 0.39 | 0.831 | 14 million, 2.4 billion | 98% | 6.64, 7.25 |
+| -1 | 0.29 ± 0.07 | | -0.01 ± 0.06 | 0.041 | 1.1, 1.6 | 16% | 0.17, 0.29 |
+| -2 | 0.09 ± 0.03 | | +0.01 ± 0.03 | 0.081 | 1.3, 2.4 | 18% | 0.33, 0.56 |
+| -5 | none | none | none | 0.230 | 3.1, 35 | 31% | 0.76, 1.19 |
+
+3,000 hunts a level below 0. The approved design's typical 1 in N is 3.4 at +5, 93 at +10 and 253 at +20, and its largest push in one deal at +20 is 5.07. *Best piece's odds* are those in the hunt's strongest deal before the third from last.
+
+- **At +20 it mends the table's fault,** which left 4% of hunts without a ten, and its typical hunt is 1 in 14 million rather than 1 in 10^16. At +10 it's the less likely of the two, 1 in 32,000 against 12,000.
+- **It leaves push unspent** when a hunt dies early: 43% at +1, 12% at +5, 6% at +10.
+- The networks compared before it were Turbo5's; only this one was played here.
+
+[Figures](results/luck/budget/trained-small.csv), [`src/dealv.h`](src/dealv.h), [`tools/safeluck.py`](tools/safeluck.py).
+
 #### A limit on how unlikely a hunt is, against the same push
 
 **At the same mean luck, a rule that counts how unlikely the pieces are makes more perfect tens than the approved design up to +10: 46% against 24% at +5. At the same push as approved it makes 30% at +5, but fewer at +10 (69% against 80%).** It's thrifty with luck, not with push. Which of the two should be held is Andrew's choice; Stackery deals as before.
@@ -8447,6 +8472,29 @@ Below 0 fewer is better dealing.
 - **A full solve** could add at most 3% to the gain at +5 and 11% at −5 on paper, even knowing every deal to come.
 
 Research only: Stackery deals as before. [Plan](PLAN.md#the-allowance-against-the-fixed-strength-fixed-25-december-0848-utc-before-any-game-on-its-draws), [games](results/luck/points-same-push/allowance.csv.gz), `ALLOW` in [`src/pushapp.c`](src/pushapp.c). Turbo6.
+
+#### A worth that knows the push left: far more harm at −5, level with today's rule at +5, a little behind at +20
+
+The allowance above still reads today's worth, which expects fair pieces. Here the worth is trained: the points in the next 100 pieces when this same dealer deals them with this much push left. So a push spent now shows up as less to spend later. 2,000 games a level on new draws (820,000 on), both rivals set to the trained dealer's push on other draws. All pushes are within 1% of it.
+
+| Level | Trained | Allowance | Fixed strength | Trained less allowance | Trained less fixed |
+|---:|---:|---:|---:|---:|---:|
+| +20 | 32.40 | 32.96 | 33.00 | −0.55 ± 0.04 | −0.60 ± 0.04 |
+| +5 | 30.28 | 30.07 | 30.23 | **+0.20 ± 0.04** | +0.05 ± 0.04 |
+| −5 | 5.11 | 6.14 | 7.83 | **−1.02 ± 0.14** | **−2.72 ± 0.16** |
+
+Tetrises. Below 0 fewer is better dealing: at −5 it makes 35% fewer than the fixed strength. NES points, which it's trained on, agree at every level: against the fixed strength −623 ± 48, +55 ± 37 and −3,348 ± 220.
+
+- **At −5 its push is over the level's,** 0.256 against 0.2125, because games that end early have spent ahead of what they were paid. The table compares at 0.256. Whether a level below 0 should mean push a deal or push a game is open.
+- **At +20 it's behind, and I don't know why for certain.** Near the most points possible the seven pieces differ by tens of points, which is the size of the fit's own errors, so I suspect it pushes for differences that aren't there. It's also the least steady level: 0.27 to 0.30 error on 100 scratch games where the others' hardly vary.
+- **Largest push in one deal,** trained, allowance and fixed: 1.7, 1.1 and 3.3 at +5; 1.6, 1.9 and 3.1 at −5; 5.6, 4.0 and 6.9 at +20.
+- **Ended early at +5:** 3.3%, 4.0% and 0%.
+- **It hadn't fully settled.** Rounds 1 to 7 wobbled between 30.0 and 30.5 Tetrises at +5. Round 7 was named for the test before it was trained.
+- **Not tested:** other levels, a weaker player, endless play, and time on a phone.
+
+**The version before it lost, and why.** That one knew luck was to come but not what it costs, with one fixed strength a level. At the same push it was 0.93 ± 0.05 Tetrises worse than today's rule at +5, and nowhere better on both counts. At −1, +1, +2, +10 and +20 its push was 3.5 to 12% off, so those sizes aren't to be trusted. Its fit wasn't the trouble, at least at −5: with the dealer's own games played out from 40 boards, the seven worths agree with the truth at 0.98 (today's worth: 0.77). At +5 it's 0.85 against 0.73.
+
+Research only: Stackery deals as before. [Plan](PLAN.md#the-same-push-every-points-game-by-a-worth-that-knows-the-push-left-fixed-25-december-1022-utc-before-any-game-on-its-test-draws), [games](results/luck/points-same-push/knows-push-left.csv.gz), [network](results/luck/points-same-push/knows-push-left.bin), [`src/pointpurse.h`](src/pointpurse.h). The earlier version: [games](results/luck/points-same-push/closed-dealer.csv.gz), [boards played out](results/luck/points-same-push/closed-dealer-played-out.csv). Turbo6.
 
 #### Luck counted as push
 

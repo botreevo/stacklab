@@ -5480,6 +5480,8 @@ The first check says a shared part must be trained on all the goals. This one do
 
 **Checked before starting:** in runs of 200 steps the shared part stays the same to the last bit in all three programs, only the tops differ, and one goal alone in the shared program gives exactly the plain fit.
 
+**Read out 25 December, 15:10 UTC: partly there at both cuts, and a new goal is not learned faster.** 340 and endless pass; ten gets 88% of the way at the first cut and 78% at the second. [Results](RESULTS.md#trained-by-all-three-goals-at-once-60-smaller-most-of-the-strength-kept-ten-the-weakest).
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

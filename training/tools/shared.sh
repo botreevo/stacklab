@@ -39,7 +39,7 @@ play) # every fit's last network and the three teachers, without search: 340 pie
  play(){ n=$(basename $1 -4.bin) o=$W/play/$n.csv; [ -s "$o" ] && return
   case $n in t340*) TIMES="$o.moves" "$W/race" 0 $LAST "$1" > "$o.races" && "$W/luck" "$o.moves" "$1" > "$o.part"; rm -f "$o.moves";;
    ten*) "$W/tenplay" 95000000 $GAMES 0 "$1" > "$o.part";;
-   live*) WORKERS=1 WIDTH=16 SPATIAL=1 DELTA=2 FLAGS="-DSTART=-10 -DFAST=1 -DSWIFT=1" python3 tools/raredeaths.py "$o.part" $n="$1" > "$o.log" 2>&1 || "$L/live" play "$1" 77 3000000 300 > "$o.part";; # too frail for replays: played directly
+   live*) WORKERS=1 WIDTH=16 SPATIAL=1 DELTA=2 FLAGS="-DSTART=-10 -DFAST=1 -DSWIFT=1" python3 tools/raredeaths.py "$o.part" $n="$1" > "$o.log" 2>&1 || grep -q "too frail" "$o.log" && [ ! -s "$o.part" ] && "$L/live" play "$1" 77 3000000 300 > "$o.part";; # too frail for replays: played directly
   esac
   [ -s "$o.part" ] && mv "$o.part" "$o" || echo "no result for $n"; }; export -f play
  ls "$W"/${ONLY:-*}-4.bin | xargs -P "${CORES:-4}" -I{} bash -c 'play {}';;

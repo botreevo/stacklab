@@ -2851,6 +2851,17 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 - **The simple rule stays** if it's within 3% of the fixed strength's gain over level 0, or can't be told from it.
 - `ALLOW` in [`src/push.h`](src/push.h).
 
+## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:25 UTC, before any game on its test draws)
+
+The version below lost to today's rule, so its worth now takes the push left as an input: what's spent now shows up as less to spend later. Directed by the coordinator, from Andrew's "same amount of push per game". Turbo6, with Turbo5's solver for hunts.
+
+- **The worth:** V(board, n, b) is the NES points in the next n pieces when this same dealer deals them with b² of push left and nothing paid in. The sign of b says help or hurt, so one smooth formula runs from -20 to +20. It's `nes-value`'s answer plus six rising curves of b, each 0 at 0. A network of 9,654 weights says how much of each a board gets.
+- **The deal:** the odds that make most of (or least of, below 0) the points now plus V with what's then left. No strength to set.
+- **The purse:** [the allowance](#a-budget-of-push-for-each-points-game-and-for-endless-play-a-proposal-on-paper-25-december-0815-utc-nothing-built-or-tested), looking 100 pieces ahead. With under 100 to come it counts down and nothing is paid in, so 340 pieces and endless share the formula.
+- **Training:** a first fit on 1,500 games dealt by today's worth, then rounds of 4,000 games by the dealer so far. It has settled when a round changes Tetrises at +5, -5 and +20 by no more than the noise of 100 scratch games (draws 700,000 on). [`src/pointpurse.h`](src/pointpurse.h), [`src/pointpurse.c`](src/pointpurse.c), [`src/pointpursetrain.c`](src/pointpursetrain.c).
+- **Test:** +5, -5 and +20, 2,000 games each on draws 820,000 on, never yet played. Beside it are today's fixed strength and the plain allowance, on the same draws. Both rivals are set to its measured push on other draws (910,000 on), and must land within 3% of it.
+- **Measure:** Tetrises and NES points. It was trained on NES points. Better means over three errors. Beside them: games ended early, the spread of push between games, and the largest push in one deal.
+
 ## Luck in points games by a worth that knows the luck (fixed 25 December, 08:03 UTC, before any game on its test draws)
 
 **Andrew's design,** in place of two earlier plans that never scored a game: six hand-made rules (06:42 UTC) and a separate dealing network with a price on push (07:47). Today's rule stays, and what's trained is only the worth it reads. Turbo6, as one recipe with Turbo5's for hunts.

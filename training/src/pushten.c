@@ -55,7 +55,7 @@ int main(int argc,char**argv){
    tenDepth=solved;if(!(top>0))break;
    if(h==3){for(int q=0;q<7;q++)works+=best[q]>0;assert(works<=4);
     if(third){assert(!pushEach);for(int q=0;q<7;q++)assert(!(best[q]>0)||fabs(best[q]-top)<1e-6*top); // whichever works, the ten is then sure, so all that work are worth the same
-     float gap,spent3;dealLast(&dealer,works,force,&gap,&spent3);double y=net?gap:budget?works%4?budSign*sqrt(purse/(works/4.*(1-works/4.))):0:table?s*lastY[works&3]:tilt?raise*log1p(s):bend?raise/(1+s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
+     float gap,spent3;dealLast(&dealer,works,force,&gap,&spent3);double y=net?gap:budget?budLast(works,purse):table?s*lastY[works&3]:tilt?raise*log1p(s):bend?raise/(1+s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
      if(dump){int head[3]={g,3,-1};float f[7];for(int q=0;q<7;q++)f[q]=best[q]>0;fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
      there=1;ms3=(works*in*in+(4-works)*out*out)/4;ten3=a/(a+z);due3=(works?ten3*log(4*ten3/works):0)+(works<4&&z>0?(1-ten3)*log(4*(1-ten3)/(4-works)):0);left[3][0]++;left[3][1]+=ms3;}
     break;}

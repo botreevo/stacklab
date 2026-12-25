@@ -234,6 +234,8 @@ The curve for rows only so far: 0.448 at 12,000 updates, 0.481 at 24,000, 0.498 
 
 **A falling finish (fixed 13:49 UTC, before it's trained).** Seeds 7 and 8, rows only, from their state at 48,000 updates to 60,000, each twice: at the same rate, and with the rate falling in a straight line to 3% over those 12,000 (`DECAY=12000`). Both take the same hours. Scored without search on 400,000 deals, 46,000,000 to 46,399,999. The finish goes into the recipe if it's ahead at 60,000 by more than two joint standard errors on the two seeds' mean.
 
+**Read 15:06 UTC: a falling finish doesn't help, so it stays out.** Chance in %, 400,000 deals: at the same rate 0.511 and 0.558, falling 0.507 and 0.545. Falling less same: −0.008 ± 0.012 (seed 7 −0.004 ± 0.017, seed 8 −0.012 ± 0.017). The 1,000-update average seems to do the settling already. The same-rate runs carry on, now towards 84,000 updates on cores that would be idle.
+
 **Rows with columns at 5 core-hours (fixed 14:54 UTC, before that training and before any reading at 60,000).** Its two runs carry on at the same rate, and each is read at its last saved network before 5 core-hours, against rows only at 60,000 at the same rate (4.9 core-hours). 400,000 deals, 46,000,000 to 46,399,999. If it's ahead by more than two joint standard errors on the two seeds' mean, the long run is with columns. Otherwise it stays rows only.
 
 **Then, planned but not fixed:** the long run, scored at each doubling of core-hours, with the finish if it passes. The last ten pieces need no lesson, as the player counts them out.

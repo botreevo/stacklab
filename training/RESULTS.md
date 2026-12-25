@@ -1608,6 +1608,27 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
 
+### With today's parts lent to it, the recipe's network does gain from aiming to win
+
+**+1.4 ± 0.5 points at about equal time, over the +1 [asked beforehand](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games).** So the network made from random weights can play to win. It lacked the parts. Its own correction with the formula had [lost 1.2](#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win).
+
+6,000 new deals of 130 lines, up to three ahead, `simple-20261226` on both sides. One aims to win with today's correction and forecast of the rival, neither trained on this network's games:
+
+| | aiming to win | for Tetrises |
+|---|---:|---:|
+| win share over 50, luck out (the measure) | **+1.37 ± 0.48** | |
+| plain | +0.93 ± 0.62 | |
+| Tetrises | 23.54 | 24.44 |
+| topped out | 31.9% | 22.8% |
+| ms a move | 2.05 | 2.12 |
+
+- **It had 3.4% less time than its rival,** just over the 3% I'd allowed. If anything that hides a little of the gain.
+- **It's 2.9 errors from nothing, but under one from the +1 asked,** so it could really be less than 1.
+- **It pays more than today's player does:** 0.9 Tetrises a race and 9 points more topping out, against 0.5 and 4 for a gain of [+2.2 ± 0.5](#the-simple-version-fails-on-a-good-network-too-playing-to-win-needs-its-other-parts). The two gains, on different deals, aren't told apart.
+- **Not shown:** that parts of its own would do as well or better, or which of the two matters.
+- Both sides play in the full build, which is slower for this network than its own.
+- [Every game](results/win/win-parts-recipe.csv.gz), made by [`tools/win_parts.sh`](tools/win_parts.sh) with `KINDS=whole`.
+
 ### The simple version fails on a good network too: playing to win needs its other parts
 
 **With today's network, no correction and a formula for the rival's count, aiming to win gains nothing at equal time: −0.1 ± 0.35 points. With the correction and the forecast network it gains +2.2 ± 0.5.** So the recipe's network wasn't the only thing wrong with [the simplest version](#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win): a good network doesn't rescue it. [The plan](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) said beforehand what each outcome would mean, and this is its second.

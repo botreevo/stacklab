@@ -1365,6 +1365,38 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - Look-ahead targets are behind for the same hours all the way.
 - These games shared cores with the training and held it back by about half an hour. The four end at about 23:45 UTC. The reading of all eight stays at about 03:00, as Turbo7 finishes the ordinary 304 for Turbo8.
 
+## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
+
+By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and half of today's time turns out to be free.** Nothing here has been played for score.
+
+**What a doubling is worth.** From 4.6 to 39 ms the tens rise by 6.4 ± 1.6%, and 10 ms gave 2.4 ± 1.0%: [about 2% for each doubling](RESULTS.md#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time). Between 1.2 and 4.6 ms it's about 1.4%. All that single moves can still give is [5 to 15%](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), and 34 ms has some of that already.
+
+**1. The faster program, about 1.7 times as fast with the same games.** Of today's time the network takes 46%, the pruner 15% and finding landings about 27%, at about 2,200 boards a move. The AVX-512 code the 340 player has was barred from this game, for want of one rule: a clear that isn't a Tetris ends it. With that in:
+
+| Build, today's search | Quietest run | Middle of six | 250 stored games |
+|---|---:|---:|---|
+| Ordinary | 4.33 ms | 7.02 ms | |
+| `SWIFT=1` | 2.58 ms | 4.07 ms | all the same |
+| `SWIFT=2`, 16 bits | 2.41 ms | 3.68 ms | 24 go another way |
+
+- Timed on eight games with four other jobs running, so the ratios are rough. `fourth40` with `SWIFT=2` took 22 to 29 ms against 58 in the same way ([data](results/tens/time/faster-build.csv)). `SWIFT=1 tools/tentime.sh` uses it.
+- **At most:** about 1.5 to 2% more tens at 4 ms and at 34 ms, or today's best at 34 ms in about 20.
+- **First test:** time both searches on 200 games by turns on a quiet machine, 15 minutes. The games are the same, so none need playing. Then a wider search that fills 4.4 ms again, picked on the stored boards, against today's: 60,000 games a side, since a 2% gain needs that many to show. About two and a half hours on four cores.
+
+**2. Time where the chance is.** From the traces of 20,000 games of `d1`: 8% of moves are made with under 1% of the starting chance left. They take 10% of the time and hold no tens worth counting. Moves with over twice the starting chance hold 49% of what's at stake and get 22% of the time.
+- **At most:** if a move's gain grows with the log of its time, sharing time by chance is worth 0.2 to 0.3 of an e-fold, so 0.5 to 1% more tens. That's small because the log is flat.
+- **Closeness is the other half,** and there's no bound on it yet. Every kind of search so far spends more on near ties, by different rules, and all were level at equal time. That speaks against a large gain.
+- **First test, no games:** on the 4,000 stored boards, how much `fourth40` adds over `near3`, by chance, by the gap between the two best and by pieces to come. If the best split at equal time adds under 1%, it's closed. About one hour on four cores.
+
+**3. Four cores on one move.** The landings to look at can be shared out. At most two doublings, so about 4% at the same waiting time, but for the same computing. It counts only if the time a move means waiting, which is Andrew's to say. An hour or so of work, and the games stay the same.
+
+**Not worth a try:**
+- **Keeping work between moves.** Six of the seven pieces looked at don't come, so at most a seventh of the last search is of use, 0.4% more tens.
+- **A better pruner.** Dropping the pruning gains 1.7 ± 3.2%, and landings outside the five looked at hold -0.6 ± 0.5%. A faster one is part of 1.
+- **Other shapes of search,** level at 5 and at 10 ms, and [playouts on near ties](#do-short-playouts-on-near-ties-make-more-perfect-tens-fixed-25-december-0703-utc-before-any-position-or-game-that-counts), 2.3 ± 2.7%.
+
+**So:** 1 first, as it's nearly done and helps every later test too. 2 is worth an hour to close. Beyond them, the errors are in the values where the search ends, which is Turbo3's job.
+
 ## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
 
 By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read): 44,000 updates from `d1` gave +0.086 ± 0.009 points without search, and slowing.

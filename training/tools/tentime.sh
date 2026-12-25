@@ -1,9 +1,11 @@
 #!/bin/bash
 # Perfect tens against time a move (PLAN.md): whole games of one setting of src/tentime.c.   tools/tentime.sh OUT NAME FIRST GAMES [CORES]
 # NAME is a line of tools/tentime.txt (or SETTINGS=file): name top within SHAPE1 [TWO SHAPE2 [THREE SHAPE3]]. Files of 250 games in OUT, NAME-FIRST.csv and .trace (tools/tentime.py); finished ones are kept: run it again to go on.
+# SWIFT=1 (AVX-512) plays the same games in about .6 of the time; SWIFT=2 takes about .5, but its 16-bit sums turn near ties, so about one game in ten goes another way. Use one OUT folder a build, and the same build for both sides of a timing.
 # MODEL=file plays another network. TIMING=1 plays the GAMES once, one job at a time, and prints average and median ms a move. Needs build/table10.bin (make test-ten makes it, about 7 minutes on 4 cores).
 set -e; mkdir -p $1; export O=$(cd $1 && pwd) NAME=$2; cd "$(dirname "$0")/.."; [ -s build/table10.bin ] || make build/table10.bin
 F="-std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DCAP=100 -DCLOCK=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DSPREAD=1 -DKNOWNI=1 -DEVENLY=1 -DCACHES=3 -DTEN=1 -DPRUNER=1"
+[ -z "$SWIFT" ] || F="$F -DFAST=1 -DSWIFT=$SWIFT -mprefer-vector-width=512"
 [ -x $O/tentime ] || { gcc $F src/tentime.c -lm -o $O/tentime.x; mv $O/tentime.x $O/tentime; }
 export MARGIN=1 PRUNE=8,.95 REPLIES=3 TEN_TABLE=$PWD/build/table10.bin PRUNER_NET=$PWD/models/pruner/tetris-only-1-24000-avg3000-medium.net M=${MODEL:-models/hundred/ten-ending-2.bin}
 read -r n top within s1 two s2 three s3 < <(grep "^$2 " ${SETTINGS:-tools/tentime.txt}); [ "$n" = "$2" ]

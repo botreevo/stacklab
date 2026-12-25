@@ -1,0 +1,7 @@
+search,build,ms_a_move_quietest_run,ms_a_move_middle_run,games_checked,games_that_differ
+today,ordinary,4.33,7.02,250,0
+today,FAST=1,3.38,5.61,250,0
+today,FAST=1 SWIFT=1,2.58,4.07,250,0
+today,FAST=1 SWIFT=2,2.41,3.68,250,24
+fourth40,ordinary,58.33,58.69,6,0
+fourth40,FAST=1 SWIFT=2,21.63,29.01,6,0

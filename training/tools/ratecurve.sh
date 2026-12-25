@@ -4,11 +4,11 @@
 #   ratecurve.sh time  WORK STREAM PIECES            one stream on one core: µs a move. Take it in turns with the 40% player, all else idle
 #   ratecurve.sh lives WORK SEEDS                    lives by replay into WORK/lives.csv (tools/searchlives.py); SEEDS as 57,58
 # The player: NETWORK (a full path) PRICE (points a life) DEEP (two ahead above this log risk) WHOLE (above it the pruner is off) PRUNER_NET (a full path)
-#   LEVELS (lives only: where replays start and stages end). DIAL=1 for a high dial. LOW=30. HIGH=1e8 for one over another range, in Tetrises a life (LOW with a dot), LOOK=.99 or .997 for the discount it was trained with, and what a death leads to.
+#   LEVELS (lives only: where replays start and stages end). DIAL=1 for a high dial, with LOOK=.997 unless said (left out before 25 December, 02:20 UTC, by mistake). LOW=30. HIGH=1e8 for one over another range, in Tetrises a life (LOW with a dot), LOOK=.99 or .997 for the discount it was trained with, and what a death leads to.
 #   ABOVE (-16): one ahead above this log risk, for a player whose boards go lower
 # The 40% player: NETWORK=$PWD/models/tetris-s24-36-24-96-steady40-61-long.bin PRICE=7004179880.48 DEEP=-12 WHOLE=-10 PRUNER_NET=$PWD/models/pruner/endless-steady40-54-by-losses-1.net
 # rate and time print network,price,two_ahead_above,whole_above,stream,pieces,deaths,tetris_rate_pct,us_a_move,searched_pct,two_ahead_pct
-set -e; what=$1; mkdir -p "$2"; export W=$(cd "$2" && pwd); shift 2; cd "$(dirname "$0")/.."
+set -e; [ "$DIAL" ] && LOOK=${LOOK:-.997}; what=$1; mkdir -p "$2"; export W=$(cd "$2" && pwd); shift 2; cd "$(dirname "$0")/.."
 export WIDTH=24 SPATIAL=1 DELTA=2 PRUNE_MASS=.9 PRUNE_BELOW=$WHOLE PRUNER_NET NETWORK PRICE DEEP WHOLE
 F="-DROWF=36 -DCOLF=24 -DHID=96 -DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DSWIFT=2 -DPRUNED=1${DIAL:+ -DDIAL=64 -DDIAL_LOW=1200*${LOW:-3.} -DDIAL_HIGH=1200*${HIGH:-6e4}}${LOOK:+ -DREBORN=1 -DDISCOUNT=$LOOK}"
 if [ $what = lives ]; then SEEDS=$1 TIMES=${TIMES:-10,20,10,10} FLAGS="$F" WORK=$W/sl$WHOLE python3 tools/searchlives.py $W/lives.csv $NETWORK $PRICE "3@${ABOVE:--16}+2x3@$DEEP"; exit; fi

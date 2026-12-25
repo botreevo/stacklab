@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 15:51. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 15:57. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,11 +14,11 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **A:** the long run from d1: two seeds with targets one piece further on, two ordinary controls | Read all four seeds a side together, then with search | halfway ~19:00; result ~01:15 |
+| Turbo7 | **A:** the long run from d1: two seeds with targets one piece further on, two ordinary controls | Read all four seeds a side together, then with search | halfway ~19:00; judged ~01:00; with search ~02:50 |
 | Turbo1 | **C:** closing ten's gap in the shared first part: a wider shared layer (128), and three times the steps. Done: trained by all three goals at once it saves 60% of the weights; 340 and endless pass, ten keeps 78%. A goal added afterwards doesn't work | A second seed of whichever passes, then self-play on top | ~19:00 |
-| Turbo2 | **A:** seeds 303 and 304 of Turbo7's long run, both kinds, so it is four a side. Done: **the new best perfect-ten player, 1.139% against 1.101% on 60,000 fresh deals** | Teaching from averages of short playouts, once the long run has answered | to come |
-| Turbo3 | Perfect tens: confirming the 40 ms player, with d1 and its ending, on 40,000 fresh deals from 56,000,000; today's games first. Done: the time curve, level with today's best from 2.5 ms | Whatever the confirmation leaves open | ~00:30 alone, ~21:00 with a helper |
-| Turbo6 | **A:** d1's half of the record attempt, 57,000,000 to 57,029,999. Done: today's half, and the endings for d1 and d2 | Second machine for Turbo3's confirmation, from 56,035,000 down | ~15:55 |
+| Turbo2 | **A:** seeds 303 and 304 of Turbo7's long run, both kinds, so it is four a side. Done: **the new best perfect-ten player, 1.139% against 1.101% on 60,000 fresh deals** | Teaching from averages of short playouts, once the long run has answered | trained ~00:45 |
+| Turbo3 | Perfect tens: confirming the 40 ms player, with d1 and its ending, on 40,000 fresh deals from 56,000,000; today's games first. Done: the time curve, level with today's best from 2.5 ms | Whatever the confirmation leaves open | ~21:00 |
+| Turbo6 | **A:** second machine for Turbo3's confirmation of the 39 ms player, from 56,035,000 down. Done: its half of the record attempt | The luck runs wait for Andrew's choice | ~21:00 |
 | Turbo4 | **A:** from random weights: columns against rows only at 5 core-hours. Done: level with today's network without search after 4.9 core-hours; a falling finish doesn't help | Seeds 7 and 8 with full search on 20,000 development deals, then the long run | ~17:30, then ~19:30 |
 | Turbo5 | **A:** a larger network for tens, 115,670 weights, taught by the best one, two seeds beside two of today's size. Done: both luck rules hold up with a weaker player | If it leads by over two errors: with search at equal time | ~16:20 |
 | Turbo8 | **A:** averaging several networks' values for tens, as a teacher: how much error goes, then play without search. Done: where tens are lost, many small mistakes worth 5 to 15% more tens, mostly the network's values | Teach one network from the average, if it leads by over two errors | ~16:10 |

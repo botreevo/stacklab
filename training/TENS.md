@@ -102,6 +102,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 59,000,000 | Turbo2: 2,000 for development |
 | 59,100,000 | Turbo3: networks taught the boards where the search ends, and `d1`, with search, 40,000 to 59,139,999, development, only if the first 20,000 leave it open |
 | 59,200,000 | Turbo8: 12,000 games of `ten-ending-3` with today's search, only for the boards they pass through (sharing the search time), to 59,211,999. No result of theirs is read |
+| 59,300,000 | Turbo8: 24,000 games of `ten-ending-3` with today's search, only for the boards they pass through (search time by pieces to come), to 59,323,999. No result of theirs is read |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

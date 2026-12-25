@@ -16,3 +16,7 @@ near12 8 2 .95,3,.95,1 .11 .95,3,.95,1,4,.98,1.5
 full12 5 1.5 .8,2,.8,1 9 .8,1,.95,1,2,.95,1
 fourth12 5 1.5 .8,3,.95,1 .1 .8,1,.95,1,3,.95,1 .04 .8,1,.95,1,1,.95,1,3,.95,1
 fourth40 8 2 .95,3,.95,1 .12 .95,2,.95,1,4,.98,1.5 .08 .95,1,.95,1,2,.95,1,4,.98,1.5
+# another setting from so many pieces to come (PLAN.md, "Perfect tens: the free time spent by pieces to come")
+late60 0:fourth12,61:today
+late25 0:fourth40,26:today
+late20 0:fourth40,21:fourth12,46:today

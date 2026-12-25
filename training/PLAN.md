@@ -6295,3 +6295,20 @@ Approved by the coordinator. Turbo3. [Lessons from the network's own deeper look
 **What counts, each goal:** the mean of the two shared seeds against the mean of the two alone. Search makes up the loss if the shared pair is within 1% at tens and 340 and within 10% at endless, or within two errors where the error is larger than that; then I say "not told apart" rather than "equal". The gap to today's best is given beside it.
 
 **What I expect:** tens level with the pair alone, near 1.1%. At 340, 0.2 to 0.3 Tetrises behind the pair alone, as most of a value error of 0.004 survives the search. Endless still behind.
+
+## Perfect tens: the free time spent by pieces to come (fixed 25 December, 23:44 UTC, before any of its boards was made)
+
+Turbo8, asked by the coordinator. [Splitting the search time by pieces to come](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might) was a lead, and the fast program leaves today's search 1.2 ms under the 4.4 ms it used to take. Together, are they worth games?
+
+- **The switch:** `SPLIT` in [`src/tentime.c`](src/tentime.c), or a line like `late60 0:fourth12,61:today` in [`tools/tentime.txt`](tools/tentime.txt). Checked: 200 games with `0:today` are byte for byte today's (times aside), and so are today's with the program before.
+- **Three splits, named now:**
+  - `late60`: `fourth12` with up to 60 to come, today's above.
+  - `late25`: `fourth40` with up to 25, today's above.
+  - `late20`: `fourth40` with up to 20, `fourth12` to 45, today's above.
+- **Nothing cheaper early.** I had meant to try it, but on the old boards every split with `near3` above 60 lost as much there as it gained later.
+- **Time:** at most 4.4 ms where today's is 3.17, so 1.39 times today's, on the same games by turns, one job at a time. Tried on 150 development games before this was fixed: `late60` 1.29, `late20` 1.34. `fourth40` with up to 30 came to 1.43 and was too slow, so it's 25. A split over 1.39 on the last timing is out.
+- **Boards:** from 24,000 fresh games from 59,300,000 by `ten-ending-3` with today's search, drawn by their chance of ten over .015, about 100,000. The 12,637 old ones aren't used.
+- **The judge** is the bigger search of last time, but ending in the average of `C7`, `L2` and `R8`: networks from random weights, of three other shapes and no kin of `ten-ending-3`. On judged positions their average is nearer the truth than `d1` alone (typical error 3.69% against 3.84%). Judged by `ten-ending-3` itself too, for information: if that says much more, the doubt about the old judge was right.
+- **In games:** the gain on paper as a share of `fourth40`'s on the same boards, times the 6.4% that `fourth40` won in games. That 6.4 has its own error, ±1.6, given beside but not in the test.
+- **`n28` beside them,** one wider search for the whole game that fits in 4.4 ms. If it does as well, the gain is the time's and not the split's. It isn't a candidate.
+- **Read once.** Errors by drawing whole games again. If the best split promises 1.5% or more and its gain is over two errors, it's played: 120,000 games, the 60,000 stored from 57,000,000 for today's search and 60,000 fresh for both, read once, with the plan for them fixed first. If not, this is closed. The best of three is flattered a little.

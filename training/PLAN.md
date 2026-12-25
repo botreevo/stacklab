@@ -1268,9 +1268,9 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 **Changed 25 December, 15:50 UTC, before any of it was read: four seeds of each kind.** Turbo2 adds seeds 303 and 304 of both, from `d1`, by [`tools/tentrain.sh`](tools/tentrain.sh) with the same settings and updates, at the coordinator's word. Where this differs from the above, this counts:
 - **Halfway** is read by kind, over the seeds that have got there: 301 and 302 at about 19:00 UTC, and all four again when Turbo2's arrive. A kind whose mean is behind `d1` stops, on both machines.
 - **The end is read once, with all eight in:** the mean of each kind's four on the 400,000 fresh deals from 48,000,000, with the same two marks. The luck of the training runs counts too, so the targets are only called better if the gap between the kinds also beats two errors taken from the spread between seeds.
-- **With search,** two of each kind go on, those with the most tens without search, to keep it to two hours. That's to find a player, not to compare the kinds.
+- **With search,** all eight play the 20,000 deals from 50,000,000 beside `d1`, half on each machine.
 
-**Time:** halfway read by about 19:00 UTC, all eight trained by about 00:45 on 26 December, judged without search by about 01:00, and with search by about 02:50.
+**Time:** halfway read by about 19:00 UTC, and with Turbo2's by about 20:30. All eight trained by about 00:30 on 26 December, judged without search by about 00:45, and with search by about 02:30.
 
 
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)

@@ -1371,6 +1371,21 @@ By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search]
 
 **Done, read once 25 December, 15:48 UTC: the new best.** +0.039 ± 0.007 points, 5.5 errors, 3.6 ± 0.7% more tens. [Results](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens)
 
+## What predicts a network's perfect tens with search? (fixed 25 December, 20:34 UTC, before any of the scores below was worked out)
+
+By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only seed 8 by 0.67 to 0.56%; with it, it's behind, 1.148 to 1.162%. So what cheap score should networks be picked by, and trained for?
+
+- **Networks, 12:** today's (`ten-ending-2`), `k2`, `d1`, `d2`, plain 301 and 302, look-ahead 301 and 302, all of one family; and from random weights rows only 7 and 8 and columns 7 and 8 at 5 core-hours. Only today's has the ending taught.
+- **What's to be predicted:** the rate with today's search on the 20,000 deals from 50,000,000, luck out. I know it for eight of them already; both columns and the look-ahead pair aren't played or read yet.
+- **Columns 7 keeps its well on the left,** and the search's pruner was taught on right wells. So its entry is played with the board mirrored for the network alone (`m:` in [`src/eval.c`](src/eval.c)), and it's played plainly beside that. The game isn't quite the same mirrored, so this may cost it a little.
+- **Scores:**
+  1. The rate without search, 400,000 deals from 46,000,000.
+  2. The rate with a quick search, `wide0.5`, a sixth of the time: 20,000 deals from 47,000,000, luck out. Other deals than the target's, as the same ones would share luck.
+  3. **Choices judged by the others** ([`src/tenjudged.c`](src/tenjudged.c)): 12,000 boards from hunts by `d1`, rows 8 and plain 301, a third each, deals 47,020,000 on, drawn by their chance of ten. Each network picks a landing (a) alone, (b) looking one piece on, (c) with today's search. The judge is the mean of the logs of the chances the *other* networks give three pieces ahead. The score is the chance lost by the picks. Given with all others as judges, and with only those outside its family.
+- **How they're compared:** the correlation over the 12, and the error in predicting each network from a line through the other 11, beside the error of simply taking their mean. The noise of the games is given beside both. Ranks as well.
+- **What it can't show:** eight of the 12 are one family and seeds come in pairs, so there are nearer five kinds than 12 networks. A score that splits the two families would look good whatever it measures. So correlations inside each family are given too, and a score counts as better only if it's better there as well or says it can't tell.
+- **It's a lead, not a proof.** A score worth using has to predict networks not in this table; Turbo4's four at 10 core-hours are the first test.
+
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
 **Not run (dropped by the coordinator, 25 December, 20:18 UTC):** Turbo3 found no reason to swap networks in the app. No hunt of it was played but 60 to test the program. `DEALMODEL` and `TWIN` work, if it's wanted later.

@@ -90,6 +90,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 45,000,000 | the third-piece player, 100,000: the test of its live %, and the late positions for the time limit |
 | 46,000,000 | networks without search: 400,000 (Turbo7, and Turbo8's averages) and 100,000 (Turbo4), development only |
 | 46,400,000 | Turbo6: restarts without search, 400,000, development only |
+| 47,000,000 | Turbo6: what predicts the rate with search, 30,000, development only, to 47,029,999 |
 | 48,000,000 | Turbo7: the long run's networks without search, 400,000 fresh deals, read once |
 | 48,400,000 | Turbo7: ordinary training twice as long, without search, 400,000 fresh deals, read once |
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |

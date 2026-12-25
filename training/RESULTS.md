@@ -8381,6 +8381,53 @@ Played, 1,000 hunts each on deals 630,000 on:
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
 
+#### A limit on how unlikely a hunt is, against the same push
+
+**At the same mean luck, a rule that counts how unlikely the pieces are makes more perfect tens than the approved design up to +10: 46% against 24% at +5. At the same push as approved it makes 30% at +5, but fewer at +10 (69% against 80%).** It's thrifty with luck, not with push. Which of the two should be held is Andrew's choice; Stackery deals as before.
+
+The rule: x = (1 + L/40) x ln(1 + K x the chance of a ten after the piece, if all the rest is dealt fairly), less its average, and the odds are softmax(x). Nothing is trained on its own luck and there's no budget to solve for. With the power left at 1 and an exact chance, no dealer makes more tens under the same ceiling on 1 in N, the factor by which a hunt's pieces were likelier than from a fair deal.
+
+Deals 640,000 on, the same player. Tens for the approved rule are from its 10,000 hunts, its other figures from 500 here. Push is over all deals played.
+
+| Level | Rule | K | Tens, % | Mean ln(1 in N) | 1 in N: typical, 95th percentile | Push | Best piece's odds |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| +1 | approved | | 2.34 ± 0.12 | 0.06 | 1.0, 2.3 | 0.042 | 19% |
+| | same luck as approved | 6.6 | 5.3 ± 0.7 | 0.06 | 1.0, 3.6 | 0.045 | 15% |
+| | same push as approved | 6.1 | 4.9 ± 0.6 | 0.05 | 1.0, 3.2 | 0.042 | 15% |
+| | odds doubled each level | 1 | 1.7 ± 0.3 | 0.003 | 1.0, 1.0 | 0.010 | 14% |
+| +2 | approved | | 4.76 ± 0.18 | 0.26 | 1.1, 4.7 | 0.084 | 25% |
+| | same luck | 19 | 13.5 ± 1.1 | 0.26 | 0.9, 17 | 0.102 | 17% |
+| | same push | 14.6 | 11.4 ± 1.0 | 0.19 | 0.9, 13 | 0.085 | 16% |
+| | doubled | 3 | 4.2 ± 0.6 | 0.02 | 1.0, 1.7 | 0.027 | 15% |
+| +5 | approved | | 24.45 ± 0.38 | 1.67 | 3.4, 196 | 0.215 | 40% |
+| | same luck | 104 | 46.5 ± 1.6 | 1.63 | 0.9, 113 | 0.303 | 33% |
+| | same push | 55 | 30.1 ± 1.4 | 0.93 | 0.7, 63 | 0.217 | 23% |
+| | doubled | 31 | 19.5 ± 1.2 | 0.49 | 0.8, 35 | 0.148 | 19% |
+| | push budget | | 43.2 ± 2.0 | 2.73 | 16, 542 | 0.208 | 60% |
+| +10 | approved | | 80.22 ± 0.37 | 4.37 | 93, 2,110 | 0.431 | 51% |
+| | same luck | 795 | 90.5 ± 0.9 | 4.34 | 132, 412 | 0.610 | 47% |
+| | same push | 205 | 69.2 ± 1.5 | 2.94 | 72, 268 | 0.443 | 43% |
+| | doubled | 1,023 | 91.6 ± 0.9 | 4.49 | 140, 424 | 0.636 | 48% |
+| | push budget | | 96.5 ± 0.8 | 9.05 | 10,900, 309,000 | 0.397 | 92% |
+| +20 | approved | | 99.44 ± 0.07 | 5.58 | 253, 1,080 | 0.866 | 52% |
+| | same luck, at most | 2.4 x 10^7 | 98.0 ± 0.4 | 5.22 | 225, 795 | 1.79 | 52% |
+| | same push | 2,700 | 98.1 ± 0.4 | 5.17 | 213, 697 | 0.852 | 52% |
+| | doubled | 1.0 x 10^6 | 98.0 ± 0.4 | 5.22 | 225, 795 | 1.46 | 52% |
+| | push budget | | 95.2 ± 1.0 | 36.2 | 10^16, 6 x 10^20 | 0.817 | 98% |
+
+1,000 hunts a row, 500 for the push budget. *Best piece's odds:* in a hunt's strongest deal before the third from last, the median hunt; fair is 14%.
+
+- **Where the push budget makes the approved design's 80% at +10:** at about +7.6, read off from 74.7 ± 1.2% at +7 and 78.4 ± 1.2% at +7.4 (1,000 hunts each). A typical hunt's pieces are then about 1 in 700, against 93, on three quarters of the push.
+- **The limit is a ceiling, not the same luck every game.** Every hunt has the same rule, but one that fails ends up having had less: at +5, matched on luck, a typical failure's pieces were 1 in 0.6 and a typical success's 1 in 64.
+- **Nor is it firm.** Theory says about 50 there; 5% of hunts passed 113 and one reached 708, because the chance isn't exact.
+- **The same luck budget for each hunt** loses much of the gain: 32.5 ± 1.9% at +5 and 82.9 ± 1.5% at +10, at 1.63 and 4.70 mean luck (500 hunts each).
+- **The power is a patch** for that inexact chance, not derived. On paper leaving it at 1 costs nothing up to +10, but +20 then stops near 93%.
+- **Its push comes late.** With luck matched, the last four lucky deals hold 80% of the push at +5 and 84% at +10, and 57% and 45% of the luck; under the approved rule 30% and 46% of the luck. With 4 pieces to come the best piece has 36% to 38% in a typical deal, and over half in 18% to 19% of deals (approved: 15% at +5, 32% at +10). Whether that feels fixed, these games can't say.
+- **Below 0** (odds halved each level, power 1): tens 0.46 ± 0.13, 0.30 ± 0.08, 0.05 ± 0.01 and 0.00% at -1, -2, -5 and -10. The formula has no jump and is fair at 0. But preventing a ten takes hardly any luck, so its push stops near 0.05, and beyond about -1 it can't be 0.0425 a level.
+- **Points games** fit on paper: the same argument gives odds of e^(worth / price), with later luck counted in the worth. That fixes the average luck, not each game's. Endless fits above 0, and below it only over a window, say 100 pieces. None of this is played.
+
+[Played](results/luck/budget/unlikely-played.csv), [on paper](results/luck/budget/unlikely-paper.csv), [where the luck falls](results/luck/budget/unlikely-shape.csv), [the fair chance](results/luck/budget/fair.table.gz), `fair` in [`tools/budgetdeal.c`](tools/budgetdeal.c) and [`src/pushbudget.h`](src/pushbudget.h), [plan](PLAN.md#unlikeliness-against-push-in-the-hunt-25-december-the-first-four-rows-were-played-before-this-was-written-the-last-was-fixed-at-1056-utc-before-any-of-its-games-was-read).
+
 #### The same push in every points game: next to nothing lost above 0, more harm below
 
 Andrew wants every game to get the same push. For points games [an allowance](PLAN.md#a-budget-of-push-for-each-points-game-and-for-endless-play-a-proposal-on-paper-25-december-0815-utc-nothing-built-or-tested) does it: a purse for the next 100 deals, topped up after each, and a deal spends more where the piece matters more. Against today's fixed strength, with today's worth for both, in 2,000 games of 130 lines on the same draws (810,000 on):

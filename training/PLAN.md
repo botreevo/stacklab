@@ -189,7 +189,7 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
   - **So the start is step 1 of the 340 recipe at 100 pieces:** 4,800 updates of ordinary self-play for Tetrises from random weights (`TETRIS_ONLY=1 NESFIRST=1000 RATE=.0005`, four threads, one run after the other). Then the goal is switched to ten, from those weights and nothing else (`FROM` in `src/pool.c`). The same two shapes, seeds, 6,000 updates or 90 minutes and pass mark as above. How short the first part can be is a later question.
 - **A shape goes on alone if both its seeds beat both of the other's by more than two joint errors.** Otherwise both go on.
 
-**First check, read 25 December, 08:25 UTC: half of them leave the ground, and those are nearly there already.** At 5,000 updates of tens, without search, 100,000 deals from 46,000,000, with the game's ending: rows only seed 1 0.438% (0.415 to 0.460), with columns seed 1 0.457% (0.435 to 0.480), against 0.522% (0.497 to 0.546) for `ten-18000-avg1000.bin` and 0.518% (0.493 to 0.542) for `ten-ending-2.bin`. (Corrected 11:10 UTC: these had one standard error after the ±, without saying so. They are 95% intervals now.) Seed 2 makes none in either shape. (A restart stopped one run at 5,870, so all are read at 5,000.) Neither shape wins, as each has one seed that works, and rows only trains in about 0.6 of the time.
+**First check, read 25 December, 08:25 UTC: half of them leave the ground, and those are nearly there already.** At 5,000 updates of tens, without search, 100,000 deals from 46,000,000, with the game's ending: rows only seed 1 0.438% (0.415 to 0.460), with columns seed 1 0.457% (0.435 to 0.480), against 0.522% (0.497 to 0.546) for `ten-18000-avg1000.bin` and 0.518% (0.493 to 0.542) for `ten-ending-2.bin`. (Corrected 11:03 UTC: these had one standard error after the ±, without saying so. They are 95% intervals now.) Seed 2 makes none in either shape. (A restart stopped one run at 5,870, so all are read at 5,000.) Neither shape wins, as each has one seed that works, and rows only trains in about 0.6 of the time.
 
 **Why seed 2 dies, by short runs on the rows-only networks.** It isn't the side its well is on: mirrored, seed 1 still lives and seed 2 still dies. It isn't the training seed: seed 1's network lives with seed 2's pieces, and seed 2's dies with seed 1's. Seed 2's network makes a few endings that could still be a ten in the first 100 updates, then none. "Everything is lost" spreads faster than hope. On that network kind deals, a slower rate, and kind deals without giving boards up all died within 200 updates, and even deals without giving boards up (`TENQUIT=0`) took off: 70 live endings in updates 401 to 500. One run each.
 
@@ -215,7 +215,7 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
 
 At 12,000 the two seeds disagree, −0.016 ± 0.032 and +0.036 ± 0.032. The even runs have had 1.5 core-hours by then, Tetrises included, and are 0.074 ± 0.028 behind `ten-18000-avg1000.bin`.
 
-**Rows only against rows with columns, at equal core-hours (fixed 11:10 UTC, before any of it is trained).** Seeds 7 and 8, even deals, one core a run. The rows-only runs carry on from 12,000 to 36,000. Rows with columns starts afresh by the same recipe: 9,600 updates of Tetrises, then 12,000 of tens with `TENQUIT=0`. Core-hours count both parts. Same 100,000 deals without search, at 1.5 and at 2.5 core-hours, each run read at its last saved network before that time (one every 1,000 updates).
+**Rows only against rows with columns, at equal core-hours (fixed 11:03 UTC, before any of it is trained).** Seeds 7 and 8, even deals, one core a run. The rows-only runs carry on from 12,000 to 36,000. Rows with columns starts afresh by the same recipe: 9,600 updates of Tetrises, then 12,000 of tens with `TENQUIT=0`. Core-hours count both parts. Same 100,000 deals without search, at 1.5 and at 2.5 core-hours, each run read at its last saved network before that time (one every 1,000 updates).
 
 - The shape that's ahead at 2.5 core-hours by more than two joint standard errors, on the two seeds' mean, goes on. If neither is, rows only does: it's the simpler one and takes less time a move.
 - If a column run doesn't leave the ground, that counts as the zero it is.
@@ -2868,6 +2868,19 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 - **Measured:** Tetrises, at the push each gets. If they differ by over 3%, the fixed strength is set again on other draws and replayed. Beside it NES points, games ended early, how much the push varies between games, and **the largest push in any one deal**.
 - **The simple rule stays** if it's within 3% of the fixed strength's gain over level 0, or can't be told from it.
 - `ALLOW` in [`src/push.h`](src/push.h).
+
+## Points games with luck paid for by how unlikely the pieces are (fixed 25 December, 11:15 UTC, before any game on its test draws)
+
+By Turbo5, asked by the coordinator: does the closed form that won [in hunts](#a-trained-dealer-for-hunts-the-chance-of-a-ten-when-luck-is-present-fixed-25-december-0810-utc-before-any-training-that-counts) carry over to points, and so to endless play? Turbo6's push budget is the other candidate.
+
+- **The rule:** odds as e^(worth / price), a price for each level and no purse. The worth is the points now + V of the board after, and V counts the good of later luck less what it costs: V = price x ln of the even average of e^(worth / price) over the seven pieces, 100 pieces ahead. In a hunt, with a ten worth 1 and all else 0, that same formula is 1 + K x the fair chance.
+- **One formula from -20 to +20,** the price turning negative below 0. An even deal at 0. The look is always 100 pieces, so 130 lines, 340 pieces and endless share it.
+- **The worth is trained:** `nes-value`'s answer as a share of the most points there are (30 for each cell on the board or to come), plus six rising curves of the strength, 0 at 0. 9,654 weights. The target is that formula over the seven pieces, exact, plus .95 of how the game went on. From games dealt by today's worth, then rounds by the dealer so far. `nes-value` plays and never knows. [`src/priceworth.h`](src/priceworth.h), [`src/price.c`](src/price.c), [`src/pricetrain.c`](src/pricetrain.c).
+- **Settled** when a round moves Tetrises at +5, -5 and +20 by no more than two errors on 200 scratch games (draws 700,000 on).
+- **Test:** +5, -5 and +20, 2,000 games each on draws 810,000 on, where Turbo6 has the fixed strength and the allowance. Twice: at the fixed strength's push, and at its average luck a game, the sum of p ln(7p). Strengths from draws 910,000 on. Each must land within 3%, or it's set again there and replayed.
+- **Better** means over three errors in Tetrises at equal luck, more above 0 and fewer below. NES points beside it.
+- **Reported too:** luck as 1 in N, typical and 95th percentile, the strongest deal, noticeable deals a game, games ended early.
+- **I expect** more at -5, where a deal that ends a game soon can be planned for, and little at +5 and +20, where the fixed strength is already near 33 Tetrises of 33.
 
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
@@ -5550,7 +5563,7 @@ Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every
 - **The exact search** is played. The short solver lost 0.00002 to 0.00005 of V a deal at +5 to +20 in 60 hunts each, and at most 0.04 in one deal.
 - **Changed the same morning:** the first table was wrong at +20 (it rated terrible boards sure tens), so it was fitted again and 3,000 hunts a level were read, not 10,000, on deals 700,000 to 702,999. [Results](RESULTS.md#the-budget-table-made-again-and-how-unlikely-its-luck-is).
 
-## Unlikeliness against push in the hunt (25 December; the first four rows were played before this was written, the last was fixed at 10:57 UTC, before any of its games was read)
+## Unlikeliness against push in the hunt (25 December; the first four rows were played before this was written, the last was fixed at 10:56 UTC, before any of its games was read)
 
 Research only. The rule counts how unlikely a hunt's pieces are, not push: x = (1 + L/40) x ln(1 + K x the fair chance of a ten after the piece), less its average. On deals 640,000 on, the same player: the approved rule, the push budget, and this rule with K matched on paper to the approved rule's luck; matched to the push budget's tens; and doubling the odds each level (K = 2^L - 1).
 

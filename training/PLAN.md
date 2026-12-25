@@ -240,9 +240,21 @@ The curve for rows only so far: 0.448 at 12,000 updates, 0.481 at 24,000, 0.498 
 
 **Rows with columns at 5 core-hours (fixed 14:54 UTC, before that training and before any reading at 60,000).** Its two runs carry on at the same rate, and each is read at its last saved network before 5 core-hours, against rows only at 60,000 at the same rate (4.9 core-hours). 400,000 deals, 46,000,000 to 46,399,999. If it's ahead by more than two joint standard errors on the two seeds' mean, the long run is with columns. Otherwise it stays rows only.
 
+**Read 18:17 UTC: columns is ahead by the rule, so it takes the long run. The margin is thin and the seeds disagree.** Chance in %, 95% for the luck of the deals. Columns was read at 29,000 updates (seed 7, 4.97 core-hours) and 28,000 (seed 8, 4.93).
+
+| | Rows with columns | Rows only, 60,000 | Columns less rows |
+|---|---|---|---|
+| Seed 7 | 0.563 | 0.511 | +0.052 ± 0.018 |
+| Seed 8 | 0.537 | 0.558 | −0.021 ± 0.018 |
+| Mean | 0.550 | 0.535 | +0.016 ± 0.012 |
+
+That's 2.5 joint standard errors, but only for the luck of the deals. With one seed each way, it doesn't show that the shape is better on new seeds. Against today's networks on the same deals, columns' mean is 0.013 ± 0.015 ahead of `ten-18000-avg1000.bin` and 0.018 ± 0.015 ahead of `ten-ending-2.bin`. (Both columns runs were stopped part way by a time limit and trained again from 24,000. The second pass gave the same numbers update for update.)
+
+**The long run (fixed 18:20 UTC, before any of it is trained).** Columns seeds 7 and 8 go on at the same rate, one core each, from 30,000 updates to 10 core-hours. Two cores are idle beside them, so rows only goes on too, from 96,000 updates to 10 core-hours, which tests the choice of shape again at no cost in time. All four are read at their last saved network before 10 core-hours, on the same 400,000 deals. Those deals chose the shape, so they serve for the curve and not as a claim.
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
-**Then, planned but not fixed:** the long run, scored at each doubling of core-hours, with the finish if it passes. The last ten pieces need no lesson, as the player counts them out.
+**Then, planned but not fixed:** another doubling, to 20 core-hours, if 10 is still a gain on 5. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
 

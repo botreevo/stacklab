@@ -6119,6 +6119,8 @@ A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. 
 
 **The rule taken is 10 for each Tetris to go + 40.** Most rows are level within the error. This one has fewer top-outs than the others near the best. It's confirmed once against 340 throughout, on 8,000 fresh deals from 1,000,000.
 
+**Confirmed, 22:23 UTC, by three errors but with half the gain:** 147.5 pieces to a finish against 148.6, 1.1 ± 0.4 fewer, topped out 2.1% against 0.5%. The look's 2.3 was the best of many. [Both](results/race-to-ten/confirm.csv), and [the rule's pieces from an empty board with 1 to 10 to go](results/race-to-ten/from-empty.csv).
+
 **The network:** the 340 network's shape and weights to start with, 51,898. Its input for pieces left is fed the same rule, and a table of ten numbers turns what it says into pieces still expected, so it starts as nearly the rule's own player. Self-play by [`src/totens.c`](src/totens.c): targets over all seven next pieces, each costing 1, with the trace, passes and batches of the usual recipe. Rate .0002, falling over the last quarter, and an average over about the last 1,000 updates. Two seeds, 1 and 2, of 6,000 updates.
 
 **The test, with the app's search:** 20,000 fresh deals from 2,000,000, the rule's player and both seeds on the same ones. Read once, by pieces to a finish with restarts counted, and the share topped out is reported beside it.

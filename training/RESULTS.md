@@ -1202,6 +1202,30 @@ Two networks for each player learned its own chance from its own play: *logarith
 - **When:** with search, half of the games given up go by piece 41 and a quarter by piece 26. [The same for 8 and 9 or more](results/restarts-when.csv).
 - **Counting:** 600,000 games without search and 40,000 with, seeds 8,000,000 on. The rule comes from 300,000 of those without search and is scored on the others. Tens are counted by the exact chance once it's known, and the player's chance is held there from then on. The kinder figures are calculated. The factor itself was [checked by play](#playing-for-n-or-more-tetrises-first-round). [All rules](results/ten-restarts.csv).
 
+### A player that knows it may start again: little to gain for perfect tens
+
+**Neither a better rule for giving up nor moves made with restarts in mind looks worth 3%, so no network was trained for it.** Today's best player needs 5,737 ± 50 pieces for each perfect ten, with every piece of every hunt counted. It plays for the chance alone, and a rule on top gives hunts up.
+
+**Where the pieces go,** in 20,000 of its hunts (deals 52,000,000 on, played by Turbo3):
+
+| Hunts that | Share of hunts | Share of pieces |
+|---|---:|---:|
+| are given up by the rule | 75% | 61% |
+| are lost before the rule gives them up | 7% | 7% |
+| get to an end that can be counted | 18% | 32% |
+
+98% of all pieces are in hunts that make no ten. The waste is early: 33% of all pieces are played with over 80 to come and 60% with over 60. Mostly it isn't bad judgement but the price of finding a good start.
+
+**A better rule by the chance and the pieces left saves nothing:** +0.4 ± 0.8% pieces against today's, worked out on each half of the hunts and scored on the other. The best is very flat. It gives up 85% of hunts and spends 33 pieces on each, where today's gives up 75% and spends 58, for the same pieces a ten. So someone hunting may drop poor starts much sooner at no cost, or play on if they'd rather. Stopping when the counted chance isn't worth the pieces left saves 0.06%.
+
+**Different moves, tried without search:** the same network alone, 400,000 hunts to learn from and 360,000 others to play. A small network learned what going on from each board will cost, in pieces and in chances thrown away by giving up, and landings were chosen by the chance less that.
+
+- **The board says little that the chance doesn't.** Between boards with the same chance and pieces left, the cost to come differs by 0.6 to 1.5 pieces, where the chance itself is worth 56 to 143.
+- **By its own reckoning, which flatters it, the changed moves save 2.1% of the pieces.** Played, they need 5.8 ± 2.6% more. With half the correction it's 0.7 ± 2.0% fewer.
+- **What it can't rule out:** a gain of up to about 4.6% by the played games alone, one step of improvement only, and a player without search. It agrees with [the check at 7, 8 and 9 or more](#playing-for-restarts-without-training-for-them), which found no gain either.
+
+So for pieces a ten, what counts is a better chance a hunt. [Rules and shares](results/tens/restarts/rules.txt), [fit](results/tens/restarts/fit.txt), [played](results/tens/restarts/played.txt), [`tools/tenrules.py`](tools/tenrules.py), [`src/tenquit.c`](src/tenquit.c), [`tools/tenquit.py`](tools/tenquit.py). Asked for by the coordinator, on paper before any training: under about 3% each was the mark to stop. Turbo6.
+
 ### How kind is a deal? The chance of ten from the pieces alone
 
 ![Chance of ten by the number of I pieces, for an even and an odd number of T](results/kind/i-and-t.png)
@@ -4373,6 +4397,36 @@ As printed: [second try](results/think/second.txt), [first try's held-out half](
 **The cheaper look isn't worth racing.** Looking only three ahead makes about +0.10 on the stored positions (0.104 ± 0.018 with weights fitted on other races), at 14 to 15 ms a move against 0.9 to 1.0 for the record player timed beside it. Ordinary search has made +0.095 ± 0.017 at 2.4 ms and +0.123 ± 0.025 at 5.7. Trying fewer rivals, those within 35 points two ahead, brings it to about 8.5 ms but the estimate to +0.065. Timed on 16 races of block 60, one at a time. `LOOK` with a third number of 0 plays it.
 
 To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace.c`](src/lookrace.c) and sets `LOOK`. [As printed](results/think/race896.txt), [every race](results/think/race896).
+
+### One curve of Tetrises against time at 1,000 pieces: past 0.4 ms, more time buys little
+
+**The record player with a quarter of its time makes 71.65 Tetrises a race, 0.57 ± 0.12 fewer. With twice or four times its time it gains 0.07 ± 0.11 and 0.21 ± 0.11, neither told apart from nothing.** The [plan](PLAN.md#one-curve-of-tetrises-against-time-at-1000-pieces-fixed-25-december-0450-utc-before-any-scored-race-of-it-asked-for-by-the-coordinator) was fixed before the races.
+
+![Tetrises against time a move at 1,000 pieces](results/time-curve-1000/curve.avif)
+
+| ms a move | Player | Tetrises, luck out | Less the record player, paired | As played | Tetris rate | NES score, % of max | Ended early |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0.023 | record player's network, no search | 64.83 ± 0.12 | −7.46 ± 0.15 | 65.05 | 68.9% | 69.7 | 31.8% |
+| 0.042 | the same, a little search | 68.78 ± 0.10 | −3.51 ± 0.14 | 68.59 | 71.9% | 72.8 | 25.7% |
+| 0.043 | [taught to play fast](#the-fast-player-confirmed) | 69.06 ± 0.12 | −3.20 ± 0.15 | 68.77 | 72.3% | 72.9 | 25.0% |
+| 0.105 | record player's network | 70.58 ± 0.09 | −1.66 ± 0.13 | 70.48 | 73.4% | 74.5 | 23.0% |
+| 0.106 | taught to play fast | 70.78 ± 0.10 | −1.49 ± 0.13 | 70.73 | 73.8% | 74.7 | 20.3% |
+| 0.21 | record player's network | 71.24 ± 0.09 | −1.01 ± 0.13 | 71.31 | 74.0% | 75.3 | 20.3% |
+| 0.43 | record player's network | 71.65 ± 0.09 | −0.57 ± 0.12 | 71.32 | 74.0% | 75.2 | 19.3% |
+| **1.69** | **[the record player](#1000-pieces-confirmed)** | **72.22 ± 0.09** | | 71.76 | 74.6% | 75.6 | 19.5% |
+| 3.48 | the same with twice the time | 72.28 ± 0.08 | +0.07 ± 0.11 | 71.87 | 74.6% | 75.7 | 17.8% |
+| 7.24 | with four times | 72.42 ± 0.08 | +0.21 ± 0.11 | 72.17 | 74.7% | 76.0 | 20.5% |
+
+2,048 races on blocks 700–707, the same for every row. The most is 100 Tetrises.
+
+- **The network taught to play fast is probably better at 0.04 ms:** 0.33 ± 0.15 more than the record player's there, 2.2 errors. At 0.1 ms it isn't told apart, +0.19 ± 0.13. It was taught at 340 pieces and holds up at three times the length.
+- **Nothing here earns a confirmation run.** No row beats the record player at no more time, and the fast network's lead is under the three errors the plan asks to call it a win.
+- **More time:** the slowest row leads the one at half its time by 0.15 ± 0.08. The 95% range over the record player is −0.01 to +0.42, so a small gain isn't ruled out. The slow rows are one way of spending the time, and another might do better.
+- **Compare times within this table only.** My machine took 1.69 ms for the record player, where 1.12 is quoted. All rows were timed in one quiet session, one job at a time, the median of 12 runs (4 for the two slow rows).
+- **What was picked first,** on blocks 8–15: at each time the one of two ways with more Tetrises, however small its lead. That was searching boards with holes harder at 0.4 ms only, and a price on dying for the fast network at 0.04 ms only.
+- **My guesses** were too kind to the fast rows: I said 6 behind with no search (it's 7.5), 2.5 at 0.04 ms (3.5), 1.3 at 0.1 (1.7), 0.7 at 0.2 (1.0) and 0.4 at 0.4 (0.6).
+
+[The table](results/time-curve-1000/curve.csv), [every new race](results/time-curve-1000/races.csv.gz), [each timing](results/time-curve-1000/times.csv). [`tools/curve1000.py`](tools/curve1000.py), [`curve1000_plot.py`](tools/curve1000_plot.py).
 
 ### One curve of Tetrises against time at 340 pieces: past 1 ms, more time buys little
 

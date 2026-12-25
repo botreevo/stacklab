@@ -1,0 +1,21 @@
+today's rule: 5737 ± 50 pieces a ten, 58.2 pieces a hunt, 1.015%
+given up 0.7477
+every hunt to 100: 9156 ± 84 pieces a ten, 100.0 pieces a hunt, 1.092%; +59.59 ± 0.37% against today's rule
+until it cannot be made: 6344 ± 54 pieces a ten, 69.3 pieces a hunt, 1.092%; +10.57 ± 0.24% against today's rule
+today's rule, and stop when the counted chance isn't worth the pieces: 5734 ± 50 pieces a ten, 58.2 pieces a hunt, 1.015%; -0.06 ± 0.01% against today's rule
+fold 0 price 5624.656698199573
+fold 1 price 5701.206309928858
+best rule by chance and pieces left, each half by the other: 5761 ± 67 pieces a ten, 33.2 pieces a hunt, 0.576%; +0.41 ± 0.76% against today's rule
+given up 0.85215
+pieces in hunts that make no ten: 98.3%
+hunts: given up 74.8% of them, 61.1% of pieces; lost before that 6.8%, 7.2%; reached a counted end 18.5%, 31.7%
+100 to 90 to come: 17.1% of all pieces played here; hunts ending here 2.4%, holding 0.4% of pieces
+90 to 80 to come: 16.1% of all pieces played here; hunts ending here 8.8%, holding 2.4% of pieces
+80 to 70 to come: 14.5% of all pieces played here; hunts ending here 9.9%, holding 4.4% of pieces
+70 to 60 to come: 12.5% of all pieces played here; hunts ending here 12.1%, holding 7.3% of pieces
+60 to 50 to come: 10.5% of all pieces played here; hunts ending here 11.3%, holding 8.8% of pieces
+50 to 40 to come: 8.7% of all pieces played here; hunts ending here 9.8%, holding 9.3% of pieces
+40 to 30 to come: 7.1% of all pieces played here; hunts ending here 8.7%, holding 9.7% of pieces
+30 to 20 to come: 5.7% of all pieces played here; hunts ending here 7.5%, holding 9.7% of pieces
+20 to 10 to come: 4.4% of all pieces played here; hunts ending here 8.7%, holding 12.9% of pieces
+10 to 0 to come: 3.2% of all pieces played here; hunts ending here 2.3%, holding 3.6% of pieces

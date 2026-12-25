@@ -1231,6 +1231,22 @@ Asked by the coordinator in place of the long run, after [12,000 more updates ga
 
 **First results** (25 December, 12:57 UTC): [both pass](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one). 1: +0.032 ± 0.012 points over today's player, in 0.94 times its time. 2, without search: +0.027 ± 0.009 for n = 1 and +0.021 ± 0.009 for n = 2. The searching games of both against `k2` started at 12:57 and are due about 14:30 UTC.
 
+## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
+
+By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one) on development deals. Is the best of them a better player than today's?
+
+- **Three candidates:** `k2`, which has the ending taught already, and `d1` and `d2`, taught from values one and two pieces further on. Turbo7 plays all three with search and without the ending on the same 20,000 deals from 50,000,000.
+- **The pick:** the one with the most tens there, luck out. No other look is taken.
+- **The ending:** by [`tools/tenending.sh`](tools/tenending.sh), as `k2` and today's network had it: same settings, seeds and late boards. `d1` and `d2` both get it before the pick is known, to save an hour. It has to come out as near the table's exact chances on the late boards held out as `k2`'s did, within a tenth. If not, it's looked into before any game that counts.
+- **The search:** today's settings (`today` in [`tentime.txt`](tools/tentime.txt)), not tuned. [From 3 to 12 ms a move all kinds make about as many](results/tens/time/equal-6ms.csv), so there's nothing to win there and one choice less to be lucky with.
+- **Time a move:** both players on the same 200 games, one job at a time, by turns, twice. At most 1.05 times today's on average. If it's over, the pruner keeps less until it isn't, before any game that counts.
+- **The test:** 60,000 fresh deals, 57,000,000 to 57,059,999, each player once, the network the only difference. The luck of the pieces is taken out. The error of the difference should be near 0.007 points on 1.1%, so a true gain of 3% would be about 4.5 errors and pass nine times in ten or more. A gain of 2% would pass about half the time.
+- **It's the new best if** it leads by more than three errors within that time. Two to three is probably, and today's stays. Read once with [`tools/tentime.py`](tools/tentime.py), when all 120,000 games are in. The plain figures, luck left in, stand beside it.
+- **Today's player's games** don't depend on the pick, so they're played while the ending is taught.
+- **If it wins,** its live % has to be fitted and tested again before it could go in an app. That's a separate job, and nothing in the app changes by this.
+- **Expected:** 2 to 5% more tens. The pick is the best of three on deals with an error of 1.1%, so it will likely shrink a little.
+- **Cost:** about 4 hours of four cores for the games. The games are split by deals, so a second machine can take half.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.
@@ -4508,7 +4524,7 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
   - What the playouts add, as a spread of a landing's value, is put through the paper estimate. **Closed** if no kind reaches 5% more tens there. If one does, whole games are the next test, some hours, and I'd ask first.
 - **One does** (25 December, 04:58 UTC): six pieces, 24 playouts, 8.9% on paper (3.8 to 15.7). Twelve pieces give 2.8% and full playouts nothing. So whole games are to be proposed. [Results](RESULTS.md#could-cheap-playouts-choose-better-still).
 
-## What a move costs the perfect-ten player (fixed 25 December, 12:38 UTC, before any position that counts; about 30 were judged to try the program and size it)
+## What a move costs the perfect-ten player (fixed 25 December, 12:36 UTC, before any position that counts; about 30 were judged to try the program and size it)
 
 Asked by the coordinator. Four kinds of search tie at 5.7 ms a move, so how much is left to gain at level 0, where, and is it the network's values or the search's width? [Earlier](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) only landings that some search preferred were judged, and [perfect choices](RESULTS.md#perfect-tens-how-much-is-left-to-teach) were put at 20 to 35% or 99% more tens by models of the errors. This judges all the good landings.
 
@@ -5541,6 +5557,7 @@ How good is the 1,000-piece record player with less time, or more? And do we alr
 - **Times** are taken again at the end, all rows in turns on 16 races of block 60, one job at a time in one session: the median of the runs within 1.3 times the fastest.
 - **My guess:** greedy 6 behind, 0.04 ms 2.5, 0.1 ms 1.3, 0.2 ms 0.7, 0.4 ms 0.4. The fast network ahead by 0.3 at 0.04 and 0.1 at 0.1. The slow rows +0.1 ± 0.1 each.
 - **Cost:** about 1 core-hour to pick and 7 to race, 2½ hours in all. [`tools/curve1000.py`](tools/curve1000.py), whose steps carry on when run again.
+- **Done, 25 December, 13:30 UTC:** [results](RESULTS.md#one-curve-of-tetrises-against-time-at-1000-pieces-past-04-ms-more-time-buys-little). The fast network is probably ahead at 0.04 ms (2.2 errors), not told apart at 0.1. More time than the record's gains nothing we can see. No confirmation is proposed.
 
 ## A bigger check of the endless estimates against real deaths (fixed 25 December, 04:58 UTC, before any of it was played)
 

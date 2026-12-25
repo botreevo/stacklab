@@ -5048,6 +5048,20 @@ By Turbo10, approved by the coordinator. The simple recipe is [about 0.24 Tetris
 
 **Beside both:** NES score, Tetris rate, topping out, plain differences and races with no Tetris.
 
+**Not started (25 December, 06:32 UTC), ready for whoever takes it.** No price, playout or race has been run. The programs were built once and repeat both players' stored races. From training/, with OUT any folder and Python with NumPy and PyTorch, in this order, each line resumable:
+
+```bash
+tools/gap340.sh OUT build    # must say "repeats its stored races" four times
+tools/gap340.sh OUT step     # test 1's playouts and fit, four cores
+PYTHON=python3 tools/gap340.sh OUT price    # nothing else running
+tools/gap340.sh OUT races    # needs all three OUT/*.price; 32 blocks for each of four players
+```
+
+- **To do test 2 alone,** leave out `step`: `price` and `races` then skip test 1.
+- **Stored races to compare the holes players with:** side `finished` in `results/tetris-full/whole-recipe-races.csv.gz` (20261224) and `second-seed.csv.gz` (20261225). Test 1's two sides are both raced by the script, as `taught` and `plain`.
+- **There's no reading script yet.** [`tools/luck.py`](tools/luck.py) has `less` and `stat`, and [`tools/two_seeds.py`](tools/two_seeds.py) shows how they're used.
+- **Time:** about 5 core-hours for both, a guess.
+
 **Expected:** the lesson +0.02 to +0.05 on top of the playouts, so probably closed. The holes +0.02.
 
 **Limits:** one seed for the first and two for the second. All of these networks have played blocks 0–31 before, but nothing here is chosen on them.

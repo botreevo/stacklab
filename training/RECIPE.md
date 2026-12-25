@@ -896,8 +896,8 @@ Before its playouts the recipe's network is [0.24 behind](#the-whole-command-fro
 | 2.8 times the weights | [+0.036 ± 0.014](#the-last-step-on-the-larger-network), one network of each | small |
 | Teachers no stronger than the pupil | the recipe's four averaged lead by only [+0.06 ± 0.02](#can-the-four-teach-each-other); our four best taught a network [+0.016 ± 0.013](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength) | no |
 | More playout labels | [four times as many](RESULTS.md#four-times-the-labels) made no more Tetrises | no |
-| A lesson from a two-ahead search | [+0.10 ± 0.01](RESULTS.md#what-teaching-adds-at-each-size), but from the record network's search and before any playouts | being tested |
-| The record player's search settings | about 0.04 for the record player | being tested |
+| A lesson from a two-ahead search | [+0.10 ± 0.01](RESULTS.md#what-teaching-adds-at-each-size), but from the record network's search and before any playouts | planned, not run |
+| The record player's search settings | about 0.04 for the record player | planned, not run |
 | Teachers with five times the arithmetic | what the record network grew from | about 23 core-hours each |
 
 [The two tests](PLAN.md#two-tests-on-the-recipes-gap-at-340-pieces-fixed-25-december-0546-utc-before-any-price-playout-or-race-of-them) are planned.

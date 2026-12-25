@@ -32,4 +32,5 @@ static float dealOdds(const Dealer*d,const float*restrict u,float s,float*restri
 static int dealRead(Dealer*d,const char*f){FILE*g=fopen(f,"rb");int ok=g&&fread(d,sizeof*d,1,g)==1;if(g)fclose(g);return ok;}
 // A deal kept for training: the seven boards after each piece's best landing, then the board itself. lnq: ln of the network's chance, -99 if none. With 4 to come it's ln(types that then work / 4), exact
 // piece came with these odds. The next deal's own board is where the player really put it, which may not be the best landing by the network alone
-typedef struct{int game;short left,piece;float odds,lnq[8];_Float16 f[8][64];}Deal;
+// purse: the push left before this deal, for pursenet.h, -1 if it was dealt by another rule
+typedef struct{int game;short left,piece;float odds,purse,lnq[8];_Float16 f[8][64];}Deal;

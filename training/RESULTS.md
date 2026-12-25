@@ -422,7 +422,7 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 ### Could cheap playouts choose better still?
 
-**Perhaps: many short ones, about 9% more tens on paper. Not tried in games.** Where searches had disagreed, a judge had already played each choice on 100 times. Playouts by the network alone, with no search, were asked to foresee what it said, beyond what looking three pieces ahead sees.
+**On paper many short ones gave about 9% more tens. [On ordinary near ties it was 2.3 ± 2.7%](#short-playouts-on-near-ties-too-little-to-be-worth-the-games), so it's closed without games.** Where searches had disagreed, a judge had already played each choice on 100 times. Playouts by the network alone, with no search, were asked to foresee what it said, beyond what looking three pieces ahead sees.
 
 | Playouts of each near tie | Their weight beside the search | They'd gain, on paper, % of all tens |
 |---|---:|---:|
@@ -437,6 +437,28 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 - **A guide, not a gain:** 925 pairs of choices from 892 positions, the best of three kinds, and positions where searches had disagreed may not be typical. A phone would have time for about three playouts, not 24.
 
 [Figures](results/tens/cheap-playouts.csv), [the plan](PLAN.md#could-cheap-playouts-choose-better-still-fixed-25-december-0429-utc-before-any-of-them-is-timed-or-played). Code: [`src/tenquick.c`](src/tenquick.c), [`tools/tenquick.py`](tools/tenquick.py).
+
+### Short playouts on near ties: too little to be worth the games
+
+**24 short playouts would make 2.3 ± 2.7% more tens, not the 9% they promised on paper.** The plan closed anything under 3%, so the 40,000 whole games aren't played. This time the positions were ordinary near ties from today's player's own games, 13,634 of them, with each landing judged by 12 playouts of a player that searches.
+
+| Choosing between near ties by | Time a landing, ms | More tens, % of all | Choices changed |
+|---|---:|---:|---:|
+| 8 playouts of six pieces, weighed with today's value | 22 | 0.7 ± 1.9 | 10% |
+| 16 | 34 | 1.8 ± 2.5 | 16% |
+| **24** | **47** | **2.3 ± 2.7** | **18%** |
+| Three pieces ahead with next to no pruning, alone | 37 | 3.7 ± 1.8 | 10% |
+| The same, weighed with today's value | 46 | 2.5 ± 1.8 | 9% |
+| 24 playouts and that | 84 | 2.3 ± 2.4 | 16% |
+
+- **Times** include today's value, 9 ms, where it's weighed in.
+- **Not proof of no gain.** The errors came out wide, so 5% isn't ruled out. But nothing here beats today's choice clearly, and looking wider does no worse in the same time or less than playouts.
+- **Why less than before, probably:** the 9% came from places where two searches had disagreed, and was the best of three kinds of playout.
+- **Late near ties don't matter much.** From 12 to 49 to come, 24 playouts gain 0.05 ± 0.5% in all. The rest, and nearly all the noise, is from 50 to 100 to come.
+- **The wider search's 3.7% isn't a finding.** It's 2 errors, one of several ways tried, and the plan set no rule for it. Turbo3's map of tens against time already has players that look about that wide, in whole games.
+- **Other weights change nothing.** A pair for each stretch gives 24 playouts 0.8 ± 2.8%. It decided nothing, by the plan.
+
+[Figures](results/tens/near-ties.csv), [the plan](PLAN.md#do-short-playouts-on-near-ties-make-more-perfect-tens-fixed-25-december-0703-utc-before-any-position-or-game-that-counts). Code: [`src/tennear.c`](src/tennear.c), [`tools/tennear.py`](tools/tennear.py).
 
 ### Perfect tens: how much is left to teach
 
@@ -8303,7 +8325,7 @@ The first columns are on paper; the played ones are 1,000 hunts each on deals 63
 
 **If every hunt gets the same budget of push, the best way to spend it makes a perfect ten in 45% of hunts at +5 and 97% at +10, against 24 and 80% for the approved rule, which only fixes the average.** Spending an equal share at each deal does far worse, because most deals hardly matter. For Andrew to decide; nothing is built from it.
 
-**Correction, 25 December, 09:25 UTC: the 100% at +20 is wrong.** Played, that table makes 77.2 ± 0.8% there in 3,000 hunts, against 99.4% for the approved rule. With a big budget it takes even terrible boards for sure tens, as none of the hunts it's made from had them under strong luck. It's being made again from hunts it dealt itself. +1 to +10 held up in play.
+**Correction, 25 December: the 100% at +20 is wrong.** Played, that table made 77.2 ± 0.8% there in 3,000 hunts. With a big budget it took even terrible boards for sure tens, as none of the hunts it was made from had them under strong luck. [Made again twice](#the-budget-table-made-again-and-how-unlikely-its-luck-is) from hunts it dealt itself, it makes 95.6 ± 0.4%, still behind the approved rule's 99.4%. +1 to +10 held up in play.
 
 The budget is 100 x (0.0425 x level)², and a deal spends the mean of x² over the seven. V is the chance of a ten from a board, the pieces to come and the budget left, when the rest is dealt by the same rule. It's worked out backwards from the last piece, for boards known only by their fair chance.
 
@@ -8335,6 +8357,144 @@ Played, 1,000 hunts each on deals 630,000 on:
 - **When it leans:** the last four lucky deals hold 15, 18, 33 and 44% of the push at +1, +2, +5 and +10, and the first 25 hold 8, 6, 4 and 3%.
 
 [On paper](results/luck/budget/paper.csv), [played](results/luck/budget/played.csv), [V](results/luck/budget/solve.table.gz), [`tools/budgetdeal.c`](tools/budgetdeal.c), [`tools/budgetdeal.sh`](tools/budgetdeal.sh), [`src/pushbudget.h`](src/pushbudget.h).
+
+#### The budget table made again, and how unlikely its luck is
+
+**At the same push, the budget rule deals far less likely luck than the approved rule: at +10 a typical hunt's pieces are 1 in 12,000 against 1 in 92, and at +20 1 in 10^16 against 1 in 270.** So push doesn't say how rigged a hunt is. That's for Andrew to weigh before either rule goes further.
+
+3,000 hunts a level on deals 700,000 on, none looked at before with this table; the approved rule's are 1,000 of its own, played again with every deal kept.
+
+| Level | Tens, budget rule | Tens, approved (10,000) | Luck in a typical hunt, budget | Approved | Largest push in one deal, budget: typical, 99th percentile | Approved |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 2.30 ± 0.21 | 2.34 ± 0.12 | 1 in 1.02 |  | 0.16, 0.31 |  |
+| +2 | 6.81 ± 0.39 | 4.76 ± 0.18 | 1 in 1.3 |  | 0.33, 0.61 |  |
+| +5 | 42.9 ± 0.8 | 24.45 ± 0.38 | 1 in 16 | 1 in 5.5 | 0.85, 1.42 | 0.88, 0.96 |
+| +10 | 97.4 ± 0.3 | 80.22 ± 0.37 | 1 in 12,000 | 1 in 92 | 1.89, 3.17 | 1.92, 1.94 |
+| +20 | 95.6 ± 0.4 | 99.44 ± 0.07 | 1 in 10^16 | 1 in 270 | 3.03, 4.79 | 5.07, 5.07 |
+| -1 | 0.29 ± 0.06 |  | 1 in 1.1 |  | 0.15, 0.26 |  |
+| -2 | 0.08 ± 0.03 |  | 1 in 1.3 |  | 0.30, 0.50 |  |
+| -5 | none |  | 1 in 2.2 |  | 0.68, 1.11 |  |
+
+- **1 in N** is how many times likelier the pieces dealt were than from a fair deal, the median hunt. The largest push is the root mean square of x in a hunt's strongest deal.
+- **Why they differ,** as I read it: the approved rule spends most of its push making a bad piece all but impossible, and leaving out one piece in seven is a small piece of luck. The budget rule leans towards the best piece, deal after deal, which soon adds up.
+- **A perfect ten need not be that unlikely.** About 1 hunt in 100 makes one with fair pieces, so in principle a dealer could make one nearly every time with luck of about 1 in 100. If the budget counted luck in that way instead of as push, the best rule would be another one.
+
+[Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
+
+#### Turbo5's small trained dealer on 10,000 hunts a level
+
+**573 trained weights do the work of the solved table: the same tens at +1 to +5, 1.5 points fewer at +10 and 4 more at +20, and one rule for every level.** At the same push as the approved design or a little less, they make 42% tens at +5 against 24%, and 99.71% at +20 against 99.44%. As with the table, the pieces are far less likely ones from +10 up.
+
+[`small-1.bin`](results/luck/trained/small-1.bin) gives every hunt the same push to spend, and learned how from random weights. Deals 700,000 on, none used to train or choose it, the same deals as the approved design's 10,000 hunts and the table's 3,000.
+
+| Level | Tens, % | Against approved, same deals | Against the table, first 3,000 | Push | 1 in N: typical, 95th percentile | Best piece's odds | Largest push in one deal: typical, 99th percentile |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 2.62 ± 0.13 | +0.28 ± 0.13 | +0.07 ± 0.15 | 0.038 | 1.0, 2.1 | 20% | 0.15, 0.25 |
+| +2 | 6.61 ± 0.21 | +1.85 ± 0.24 | +0.36 ± 0.34 | 0.079 | 1.2, 6.5 | 27% | 0.32, 0.51 |
+| +5 | 42.36 ± 0.44 | +17.91 ± 0.54 | -0.41 ± 0.91 | 0.207 | 17, 787 | 60% | 0.81, 1.30 |
+| +10 | 95.82 ± 0.17 | +15.60 ± 0.40 | -1.49 ± 0.38 | 0.418 | 32,000, 1.8 million | 97% | 2.18, 3.12 |
+| +20 | 99.71 ± 0.05 | +0.27 ± 0.09 | +4.14 ± 0.39 | 0.831 | 14 million, 2.4 billion | 98% | 6.64, 7.25 |
+| -1 | 0.29 ± 0.07 | | -0.01 ± 0.06 | 0.041 | 1.1, 1.6 | 16% | 0.17, 0.29 |
+| -2 | 0.09 ± 0.03 | | +0.01 ± 0.03 | 0.081 | 1.3, 2.4 | 18% | 0.33, 0.56 |
+| -5 | none | none | none | 0.230 | 3.1, 35 | 31% | 0.76, 1.19 |
+
+3,000 hunts a level below 0. The approved design's typical 1 in N is 3.4 at +5, 93 at +10 and 253 at +20, and its largest push in one deal at +20 is 5.07. *Best piece's odds* are those in the hunt's strongest deal before the third from last.
+
+- **At +20 it mends the table's fault,** which left 4% of hunts without a ten, and its typical hunt is 1 in 14 million rather than 1 in 10^16. At +10 it's the less likely of the two, 1 in 32,000 against 12,000.
+- **It leaves push unspent** when a hunt dies early: 43% at +1, 12% at +5, 6% at +10.
+- The networks compared before it were Turbo5's; only this one was played here.
+
+[Figures](results/luck/budget/trained-small.csv), [`src/dealv.h`](src/dealv.h), [`tools/safeluck.py`](tools/safeluck.py).
+
+#### A limit on how unlikely a hunt is, against the same push
+
+**At the same mean luck, a rule that counts how unlikely the pieces are makes more perfect tens than the approved design up to +10: 46% against 24% at +5. At the same push as approved it makes 30% at +5, but fewer at +10 (69% against 80%).** It's thrifty with luck, not with push. Which of the two should be held is Andrew's choice; Stackery deals as before.
+
+The rule: x = (1 + L/40) x ln(1 + K x the chance of a ten after the piece, if all the rest is dealt fairly), less its average, and the odds are softmax(x). Nothing is trained on its own luck and there's no budget to solve for. With the power left at 1 and an exact chance, no dealer makes more tens under the same ceiling on 1 in N, the factor by which a hunt's pieces were likelier than from a fair deal.
+
+Deals 640,000 on, the same player. Tens for the approved rule are from its 10,000 hunts, its other figures from 500 here. Push is over all deals played.
+
+| Level | Rule | K | Tens, % | Mean ln(1 in N) | 1 in N: typical, 95th percentile | Push | Best piece's odds |
+|---:|:---|---:|---:|---:|---:|---:|---:|
+| +1 | approved | | 2.34 ± 0.12 | 0.06 | 1.0, 2.3 | 0.042 | 19% |
+| | same luck as approved | 6.6 | 5.3 ± 0.7 | 0.06 | 1.0, 3.6 | 0.045 | 15% |
+| | same push as approved | 6.1 | 4.9 ± 0.6 | 0.05 | 1.0, 3.2 | 0.042 | 15% |
+| | odds doubled each level | 1 | 1.7 ± 0.3 | 0.003 | 1.0, 1.0 | 0.010 | 14% |
+| +2 | approved | | 4.76 ± 0.18 | 0.26 | 1.1, 4.7 | 0.084 | 25% |
+| | same luck | 19 | 13.5 ± 1.1 | 0.26 | 0.9, 17 | 0.102 | 17% |
+| | same push | 14.6 | 11.4 ± 1.0 | 0.19 | 0.9, 13 | 0.085 | 16% |
+| | doubled | 3 | 4.2 ± 0.6 | 0.02 | 1.0, 1.7 | 0.027 | 15% |
+| +5 | approved | | 24.45 ± 0.38 | 1.67 | 3.4, 196 | 0.215 | 40% |
+| | same luck | 104 | 46.5 ± 1.6 | 1.63 | 0.9, 113 | 0.303 | 33% |
+| | same push | 55 | 30.1 ± 1.4 | 0.93 | 0.7, 63 | 0.217 | 23% |
+| | doubled | 31 | 19.5 ± 1.2 | 0.49 | 0.8, 35 | 0.148 | 19% |
+| | push budget | | 43.2 ± 2.0 | 2.73 | 16, 542 | 0.208 | 60% |
+| +10 | approved | | 80.22 ± 0.37 | 4.37 | 93, 2,110 | 0.431 | 51% |
+| | same luck | 795 | 90.5 ± 0.9 | 4.34 | 132, 412 | 0.610 | 47% |
+| | same push | 205 | 69.2 ± 1.5 | 2.94 | 72, 268 | 0.443 | 43% |
+| | doubled | 1,023 | 91.6 ± 0.9 | 4.49 | 140, 424 | 0.636 | 48% |
+| | push budget | | 96.5 ± 0.8 | 9.05 | 10,900, 309,000 | 0.397 | 92% |
+| +20 | approved | | 99.44 ± 0.07 | 5.58 | 253, 1,080 | 0.866 | 52% |
+| | same luck, at most | 2.4 x 10^7 | 98.0 ± 0.4 | 5.22 | 225, 795 | 1.79 | 52% |
+| | same push | 2,700 | 98.1 ± 0.4 | 5.17 | 213, 697 | 0.852 | 52% |
+| | doubled | 1.0 x 10^6 | 98.0 ± 0.4 | 5.22 | 225, 795 | 1.46 | 52% |
+| | push budget | | 95.2 ± 1.0 | 36.2 | 10^16, 6 x 10^20 | 0.817 | 98% |
+
+1,000 hunts a row, 500 for the push budget. *Best piece's odds:* in a hunt's strongest deal before the third from last, the median hunt; fair is 14%.
+
+- **Where the push budget makes the approved design's 80% at +10:** at about +7.6, read off from 74.7 ± 1.2% at +7 and 78.4 ± 1.2% at +7.4 (1,000 hunts each). A typical hunt's pieces are then about 1 in 700, against 93, on three quarters of the push.
+- **The limit is a ceiling, not the same luck every game.** Every hunt has the same rule, but one that fails ends up having had less: at +5, matched on luck, a typical failure's pieces were 1 in 0.6 and a typical success's 1 in 64.
+- **Nor is it firm.** Theory says about 50 there; 5% of hunts passed 113 and one reached 708, because the chance isn't exact.
+- **The same luck budget for each hunt** loses much of the gain: 32.5 ± 1.9% at +5 and 82.9 ± 1.5% at +10, at 1.63 and 4.70 mean luck (500 hunts each).
+- **The power is a patch** for that inexact chance, not derived. On paper leaving it at 1 costs nothing up to +10, but +20 then stops near 93%.
+- **Its push comes late.** With luck matched, the last four lucky deals hold 80% of the push at +5 and 84% at +10, and 57% and 45% of the luck; under the approved rule 30% and 46% of the luck. With 4 pieces to come the best piece has 36% to 38% in a typical deal, and over half in 18% to 19% of deals (approved: 15% at +5, 32% at +10). Whether that feels fixed, these games can't say.
+- **Below 0** (odds halved each level, power 1): tens 0.46 ± 0.13, 0.30 ± 0.08, 0.05 ± 0.01 and 0.00% at -1, -2, -5 and -10. The formula has no jump and is fair at 0. But preventing a ten takes hardly any luck, so its push stops near 0.05, and beyond about -1 it can't be 0.0425 a level.
+- **Points games** fit on paper: the same argument gives odds of e^(worth / price), with later luck counted in the worth. That fixes the average luck, not each game's. Endless fits above 0, and below it only over a window, say 100 pieces. None of this is played.
+
+[Played](results/luck/budget/unlikely-played.csv), [on paper](results/luck/budget/unlikely-paper.csv), [where the luck falls](results/luck/budget/unlikely-shape.csv), [the fair chance](results/luck/budget/fair.table.gz), `fair` in [`tools/budgetdeal.c`](tools/budgetdeal.c) and [`src/pushbudget.h`](src/pushbudget.h), [plan](PLAN.md#unlikeliness-against-push-in-the-hunt-25-december-the-first-four-rows-were-played-before-this-was-written-the-last-was-fixed-at-1056-utc-before-any-of-its-games-was-read).
+
+#### The same push in every points game: next to nothing lost above 0, more harm below
+
+Andrew wants every game to get the same push. For points games [an allowance](PLAN.md#a-budget-of-push-for-each-points-game-and-for-endless-play-a-proposal-on-paper-25-december-0815-utc-nothing-built-or-tested) does it: a purse for the next 100 deals, topped up after each, and a deal spends more where the piece matters more. Against today's fixed strength, with today's worth for both, in 2,000 games of 130 lines on the same draws (810,000 on):
+
+| Level | Tetrises, allowance | Fixed strength | Difference | NES points | Push, allowance and fixed |
+|---:|---:|---:|---:|---:|:---|
+| +20 | 32.95 | 33.00 | −0.05 ± 0.005 | −54 ± 5 | 0.849, 0.851 |
+| +5 | 30.09 | 30.22 | −0.13 ± 0.03 | −122 ± 33 | 0.211, 0.213 |
+| −5 | 6.93 | 8.49 | **−1.55 ± 0.14** | −1,631 ± 191 | 0.232, 0.234 |
+
+Below 0 fewer is better dealing.
+
+- **At −5 the fixed strength was set again.** At the approved one its push was 0.214, 8% under the allowance's. So it's 2.791 there and not 2.597, set on draws 910,000 on.
+- **Games now get much the same push.** The middle 90% of games had 0.209 to 0.213 at +5 (fixed: 0.182 to 0.244), 0.210 to 0.284 at −5 (0.147 to 0.397) and 0.840 to 0.853 at +20 (0.795 to 0.914). At −5 they still differ, and sit above the level's 0.2125, because games that end early have spent ahead of what they were paid.
+- **The largest push in any one deal is smaller too:** 1.1 against 2.8 at +5, 1.7 against 2.9 at −5, 4.0 against 6.3 at +20.
+- **It rescues a little less.** About 4% of games at +5 and 1.5% at +20 ended early, against none.
+- **A full solve** could add at most 3% to the gain at +5 and 11% at −5 on paper, even knowing every deal to come.
+
+Research only: Stackery deals as before. [Plan](PLAN.md#the-allowance-against-the-fixed-strength-fixed-25-december-0848-utc-before-any-game-on-its-draws), [games](results/luck/points-same-push/allowance.csv.gz), `ALLOW` in [`src/pushapp.c`](src/pushapp.c). Turbo6.
+
+#### A worth that knows the push left: far more harm at −5, level with today's rule at +5, a little behind at +20
+
+The allowance above still reads today's worth, which expects fair pieces. Here the worth is trained: the points in the next 100 pieces when this same dealer deals them with this much push left. So a push spent now shows up as less to spend later. 2,000 games a level on new draws (820,000 on), both rivals set to the trained dealer's push on other draws. All pushes are within 1% of it.
+
+| Level | Trained | Allowance | Fixed strength | Trained less allowance | Trained less fixed |
+|---:|---:|---:|---:|---:|---:|
+| +20 | 32.40 | 32.96 | 33.00 | −0.55 ± 0.04 | −0.60 ± 0.04 |
+| +5 | 30.28 | 30.07 | 30.23 | **+0.20 ± 0.04** | +0.05 ± 0.04 |
+| −5 | 5.11 | 6.14 | 7.83 | **−1.02 ± 0.14** | **−2.72 ± 0.16** |
+
+Tetrises. Below 0 fewer is better dealing: at −5 it makes 35% fewer than the fixed strength. NES points, which it's trained on, agree at every level: against the fixed strength −623 ± 48, +55 ± 37 and −3,348 ± 220.
+
+- **At −5 its push is over the level's,** 0.256 against 0.2125, because games that end early have spent ahead of what they were paid. The table compares at 0.256. Whether a level below 0 should mean push a deal or push a game is open.
+- **At +20 it's behind, and I don't know why for certain.** Near the most points possible the seven pieces differ by tens of points, which is the size of the fit's own errors, so I suspect it pushes for differences that aren't there. It's also the least steady level: 0.27 to 0.30 error on 100 scratch games where the others' hardly vary.
+- **Largest push in one deal,** trained, allowance and fixed: 1.7, 1.1 and 3.3 at +5; 1.6, 1.9 and 3.1 at −5; 5.6, 4.0 and 6.9 at +20.
+- **Ended early at +5:** 3.3%, 4.0% and 0%.
+- **It hadn't fully settled.** Rounds 1 to 7 wobbled between 30.0 and 30.5 Tetrises at +5. Round 7 was named for the test before it was trained.
+- **Not tested:** other levels, a weaker player, endless play, and time on a phone.
+
+**The version before it lost, and why.** That one knew luck was to come but not what it costs, with one fixed strength a level. At the same push it was 0.93 ± 0.05 Tetrises worse than today's rule at +5, and nowhere better on both counts. At −1, +1, +2, +10 and +20 its push was 3.5 to 12% off, so those sizes aren't to be trusted. Its fit wasn't the trouble, at least at −5: with the dealer's own games played out from 40 boards, the seven worths agree with the truth at 0.98 (today's worth: 0.77). At +5 it's 0.85 against 0.73.
+
+Research only: Stackery deals as before. [Plan](PLAN.md#the-same-push-every-points-game-by-a-worth-that-knows-the-push-left-fixed-25-december-1022-utc-before-any-game-on-its-test-draws), [games](results/luck/points-same-push/knows-push-left.csv.gz), [network](results/luck/points-same-push/knows-push-left.bin), [`src/pointpurse.h`](src/pointpurse.h). The earlier version: [games](results/luck/points-same-push/closed-dealer.csv.gz), [boards played out](results/luck/points-same-push/closed-dealer-played-out.csv). Turbo6.
 
 #### Luck counted as push
 
@@ -9602,6 +9762,39 @@ The proposed distillation loop remains untested. Keep A–D independent, teach f
 - [Realised excess](results/excess.csv) was seed-sensitive. Separating a TD mean for play from a realised excess curve gave a four-seed mean of 21,530. [Seed 1](legacy/split) scored 22,179 with TD and 22,212 playing by excess at zero. Its TD forecast from empty was 23,636, so bias remained. See [diagnostics](results/split.csv).
 - [Gradual win-head control](results/gradual.csv) beat 18k in 50.65% of games versus 80.45% for initial greedy play. Direct immediate control gave 37.53%. No convincing advantage.
 - [Rolling 70th-percentile training](results/p70.csv) should be graded by [held-out 70th percentile](results/percentiles.csv). The four goal players ranged from 21,500 to 25,500 versus 24,520 to 25,560 for the split-head TD controls. These are the 700th ordered scores in 1,000 games per player. One promising seed did not establish a repeatable advantage.
+
+## One shared reading of the board: one goal's first layers serve another only in part
+
+**First check, with borrowed first layers: one-sided by the rule set beforehand.** A frozen first part from one goal's network, with a new top taught the goal's own finished player, keeps between 0 and 82% of what separate training gives. Only one of the six pairings reaches the three quarters asked, and another just misses. So the layers can't simply be borrowed, and a shared part has to be trained on all the goals. That's [the next check](PLAN.md#one-shared-reading-of-the-board-second-check-a-first-part-trained-by-all-the-goals-fixed-25-december-1040-utc-before-any-of-its-fits).
+
+Each row plays the network's best landing at once, without search. All fits of a goal had the same boards, 60,000 steps and rates, one seed.
+
+| First part, frozen after the row and column sums | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|
+| **None frozen, all trained for the goal** | **21.96** | **3.44** | **7.8M ± 12%** |
+| The 340 network's | 22.27 (its own) | 2.06 | 2.5M ± 11% |
+| The ten network's | 18.03 | 4.19 (its own) | 2,000 ± 6% |
+| The endless network's | 16.37 | 0.71 | 6.2M ± 11% (its own) |
+| Random | 0.22 | 0 | 9 |
+| *The finished player that taught them* | *22.39* | *4.46* | *7.1M ± 11%* |
+
+| Frozen after the first hidden layer | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|
+| The 340 network's | 21.76 (its own) | 0.05 | 6,900 ± 8% |
+| The ten network's | 2.96 | 4.18 (its own) | 21 ± 6% |
+| The endless network's | 0.67 | 0 | 7.5M ± 10% (its own) |
+| Random | 0 | 0 | 3 |
+
+- **Errors:** at most 0.05 Tetrises at 340 pieces, and 0.1 points of chance for ten. They cover the pieces' luck, not the luck of one training seed.
+- **The share of the way from random to separate training, at the first cut:** ten to 340 82%, endless to 340 74.4%, 340 to ten 60%, 340 to endless 31%, endless to ten 21%, ten to endless 0. At the second cut none is above 13%.
+- **The reading isn't far off, but small faults cost a lot in play.** By value lost a move, by the teacher's judgement, the six borrowed parts get 78 to 96% of the way at the first cut and 69 to 95% at the second. The ones that play worst are where a single bad move decides: a perfect ten, or a long life.
+- **The 340 network's first part travels best.** It's the best borrowed one for both other goals. On a log scale of lives, a scale I hadn't fixed beforehand, it's 92% of the way for endless. It's still a third of the life.
+- **Borrowing doesn't speed learning up either.** After an eighth of the steps, all six borrowed parts already lose more value a move than training everything from random weights does, at both cuts.
+- **Size:** sharing up to the row and column sums saves little. It's 8,696 of 51,898 weights, so three goals need 138,302 in place of 155,694, 11% less. Sharing the first hidden layer too would make it about 62,400, 60% less. So the later cut is where the prize is, and where borrowing fails.
+- **Ten and 340 aren't independent:** the ten player grew from a 340 network.
+- **Limits:** taught a finished player's values, not self-play. One seed. No search. The endless lives are estimated by replays, except the short ones, which were played.
+
+[Every fit, with shares](results/shared-layers/first-check.csv), [value lost at four points of each fit](results/shared-layers/value-lost.csv). [`src/shared.c`](src/shared.c), [`tools/shared.sh`](tools/shared.sh), [`tools/sharedread.py`](tools/sharedread.py). The rule is in [PLAN.md](PLAN.md#one-shared-reading-of-the-board-first-check-does-one-goals-first-part-serve-anothers-fixed-25-december-0640-utc-before-any-program-for-it-was-run).
 
 ## Networks for the TurboStack app
 

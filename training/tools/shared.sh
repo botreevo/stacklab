@@ -3,6 +3,7 @@
 #   shared.sh WORK build               the three programs, and the table of exact endings that ten needs (about 7 minutes on four cores)
 #   shared.sh WORK fit STEPS [SEED]    all 27, CORES at once (4). Rerun to resume: a finished fit isn't done again
 #   shared.sh WORK play               how each finished fit plays, to WORK/play. Rerun to resume
+#   shared.sh WORK joint STEPS [SEED]  the second check: a first part trained by all three goals, by each two, and the third goal learned on those two's
 #   shared.sh WORK lost [DECISIONS]    what each fit's choices lose a move by its teacher's values, on fresh boards, to WORK/lost.csv
 set -e; mkdir -p "$1"; export W=$(realpath "$1"); cd "$(dirname "$0")/.."; export M=$PWD/models TEN_TABLE=$W/table10.bin
 declare -A net=([t340]=taught/tetris-only-1-24000-avg3000.bin [ten]=hundred/ten-18000-avg1000.bin [live]=survive-rc-1.bin)
@@ -17,6 +18,16 @@ fit) export STEPS=$3 SEED=${4:-1}
  { for g in t340 ten live; do echo "$g ${net[$g]} 0 none"; done # the ceiling, slowest, first
    for c in 592 64; do for g in t340 ten live; do echo "$g ${net[$g]} $c random"; for f in t340 ten live; do echo "$g ${net[$g]} $c $f ${net[$f]}"; done; done; done; } |
   xargs -P "${CORES:-4}" -L1 bash -c 'one "$@"' _;;
+joint) export STEPS=$3 SEED=${4:-1}
+ joint(){ # CUT NAME GOAL TEACHER GOAL TEACHER...
+  c=$1 n=$2; shift 2; [ -e "$W/$n-$c-s$SEED.done" ] && return; J=$W/$n-$c.meeting; rm -f "$J"; k=0 all=$(($#/2)) ids=
+  while [ $# -gt 0 ]; do o=$W/$1-joint$c-$n-s$SEED; JOINT=$J GOALS=$all GOAL=$k JOINTCUT=$c "$W/$1" $SEED $STEPS "$M/$2" "$o" > "$o.log" & ids="$ids $!"; k=$((k+1)); shift 2; done
+  bad=0; for i in $ids; do wait $i || bad=1; done; rm -f "$J"; [ $bad = 0 ] && touch "$W/$n-$c-s$SEED.done"; }; export -f joint
+ third(){ # GOAL TEACHER CUT NAME FROM
+  o=$W/$1-$3-from$4-s$SEED; [ -e "$o.done" ] && return; CUT=$3 FIRST=$W/$5-joint$3-$4-s$SEED-4.bin "$W/$1" $SEED $STEPS "$M/$2" "$o" > "$o.log" && touch "$o.done"; }; export -f third
+ T="t340 ${net[t340]}" N="ten ${net[ten]}" L="live ${net[live]}"
+ { for c in 592 64; do echo "$c all $T $N $L"; done; for c in 592 64; do echo "$c tenlive $N $L"; echo "$c t340live $T $L"; echo "$c t340ten $T $N"; done; } | xargs -P 2 -L1 bash -c 'joint "$@"' _
+ for c in 592 64; do echo "$T $c tenlive ten"; echo "$N $c t340live t340"; echo "$L $c t340ten t340"; done | xargs -P "${CORES:-4}" -L1 bash -c 'third "$@"' _;;
 play) # every fit's last network and the three teachers, without search: 340 pieces on blocks 0-31, 100,000 hundred-piece games from 95,000,000, and lives
  F="-std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -w -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DFAST=1"
  [ -x "$W/tenplay" ] || { gcc $F -DCAP=340 -DSWIFT=1 -DEXPECT=1 -DTETRIS_ONLY=1 -DRACE_H=340 src/race.c -lm -o "$W/race"; gcc $F -DCAP=340 -DSWIFT=1 -DTETRIS_ONLY=1 -DRACE_H=340 src/luck.c -lm -o "$W/luck"
@@ -31,7 +42,7 @@ play) # every fit's last network and the three teachers, without search: 340 pie
    live*) WORKERS=1 WIDTH=16 SPATIAL=1 DELTA=2 FLAGS="-DSTART=-10 -DFAST=1 -DSWIFT=1" python3 tools/raredeaths.py "$o.part" $n="$1" > "$o.log" 2>&1 || "$L/live" play "$1" 77 3000000 300 > "$o.part";; # too frail for replays: played directly
   esac
   [ -s "$o.part" ] && mv "$o.part" "$o" || echo "no result for $n"; }; export -f play
- ls "$W"/*-4.bin | xargs -P "${CORES:-4}" -I{} bash -c 'play {}';;
+ ls "$W"/${ONLY:-*}-4.bin | xargs -P "${CORES:-4}" -I{} bash -c 'play {}';;
 lost) for g in t340 ten live; do echo "$g"; done | xargs -P 3 -I{} bash -c 'g={}; t='"'$(declare -p net)'"'; eval "$t"; "$W/$g" judge 9001 '"${3:-100000}"' "$M/${net[$g]}" $(ls "$W"/$g-*-[1-4].bin) > "$W/lost-$g.csv"'
  { echo net,decisions,lost,error,differs; cat "$W"/lost-*.csv | sed "s|$W/||"; } > "$W/lost.csv";;
 esac

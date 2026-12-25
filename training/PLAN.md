@@ -1305,6 +1305,35 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - So `d1`'s gain over `k2` may have been mostly more training. The end, with four seeds of each, decides that, and search may tell another story.
 - Both means are well ahead of `d1`, so nothing stops.
 
+**The way there (20:11 UTC, a look back at earlier saves, not in the plan):** the same 400,000 deals, mean of the two seeds, each ± 0.005 ([data](results/tens/long-run-curve.csv)).
+
+![Perfect tens without search against core-hours for ordinary training and look-ahead targets](results/tens/long-run-curve.avif)
+
+- **Ordinary training is slowing:** each 11,000 updates gave +0.036, +0.025, +0.017 and +0.008 points, each ± 0.007 to 0.008. At that pace the same network has perhaps 0.01 to 0.03 left at this rate. What the falling rate adds isn't known yet.
+- Look-ahead targets are behind for the same hours all the way.
+- These games shared cores with the training and held it back by about half an hour. The four end at about 23:45 UTC. The reading of all eight stays at about 03:00, as Turbo7 finishes the ordinary 304 for Turbo8.
+
+## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
+
+By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read): 44,000 updates from `d1` gave +0.086 ± 0.009 points without search, and slowing.
+
+**Neither part starts unless the gain is there with search:** the ordinary pair at 44,000, in Turbo6's games, ahead of `d1` by over two errors. If not, it's talked over first.
+
+**1. Today's size, twice as long.** Two seeds, 301 and 302, the first two and not the best two.
+- **From their saved states at update 66,000,** the last before their rate falls. The full rate goes on to 132,000, then falls to 3% at 176,000. Nothing else changes. That's 110,000 updates each, about 10.5 hours a core. A saved state goes on under the longer schedule just as it would have under its own (checked for 20 updates from 50,800: the same rows).
+- **A stop at 110,000:** both beside their own networks at 66,000, without search, 400,000 development deals from 46,000,000. If the mean of the two isn't ahead, both stop.
+- **The end:** without search on 400,000 fresh deals from 48,400,000, beside the same two seeds' finished networks at 88,000. **Twice as long gains** if the mean is ahead by over two errors. Then with search on the 20,000 deals from 50,000,000, all four, the same mark.
+- **What I expect:** 0.01 to 0.03 points, if the gains go on shrinking as they have.
+
+**2. The larger network, long enough to tell.** 115,670 weights against 51,898. [6,000 updates of it](#perfect-tens-does-a-larger-network-help-fixed-25-december-1225-utc-before-any-of-it-is-trained-but-a-timing-of-100-updates) were no better than today's size, but that's about where today's size had barely begun to gain.
+- **Two seeds,** from Turbo5's finished networks `turbo5/tens-large-1-6000.bin` and `turbo5/tens-large-2-6000.bin`, seeds 401 and 402, kind deals, 44,000 updates, a rate of .001 falling over the last quarter, 1,000-update averages. A copy of the state is kept at 33,000, so that it can go on at the full rate.
+- **No score is looked at before the end.** Only the training's own rows, for a run that has broken.
+- **The control is today's size after the same core-hours:** the four ordinary seeds at 88,000. By Turbo5's timing a large update takes 1.9 times a small one, so 44,000 large are about 84,000 small. The ratio is timed again on the machine that trains, 100 updates of each side by side, and given with the result. If it's off by over a tenth, today's size is taken at the save nearest the same hours instead.
+- **What isn't even:** the large ones start from 0.569%, after an hour's teaching and two hours of training, and today's from 0.582%, after far more. The large ones have also trained on even deals only until now (added 20:16 UTC, spotted by Turbo2), so their 200 warm-up updates take in a change of deals too. [The two kinds of deals came out level](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones) at today's size, so that should matter little.
+- **The end, without search:** the 400,000 development deals from 46,000,000. If the mean of the two large ones is behind the mean of the four, it stops there, as a network that costs more time a board and is no better can't win with search.
+- **With search, at equal time a move:** 20,000 deals from 50,000,000, against the same four. Both sides use `today`'s settings, and the large ones' pruner keeps less until their average time is no more than 1.05 times today's, timed on the same 200 games by turns before any game that counts. **It's better** if the mean of the two is ahead by over two errors.
+
+**Machines and times:** part 1 on Turbo7's, from about 23:45 UTC to about 10:30 on 26 December, with the stop at about 04:00. Part 2 on Turbo2's, once seed 303 and its searching games are done, from about 03:45 to about 13:45.
 
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
 
@@ -3126,7 +3155,7 @@ What it can't say: whether 115,670 is the best size, or what a much longer train
 - **The halfway lead didn't last.** On the same first 100,000 deals it went from +0.033 ± 0.013 to -0.016 ± 0.013: the controls gained and the large ones fell back. Two seeds of each move by more than these errors, which are for the luck of the deals only.
 - **It had more help, not less:** an hour's teaching besides, and 12% more core time.
 - **What did help is more training at today's size.** `k2` makes [0.555% on these deals](results/tens/kind-deals.csv), so the controls' 10,000 updates of even deals gained about 0.022 points, 4%. Not planned as a test, so take it as a hint. Turbo7 is measuring that properly.
-- **Not ruled out:** a larger network after much longer training, other sizes, or targets from further ahead with one.
+- **Not ruled out:** a larger network trained on kind deals (all four here had even ones, as planned), after much longer training, other sizes, or targets from further ahead with one.
 - [Every score by 12,500 deals](results/tens/larger-network.csv). The networks are in the shared store as `turbo5/tens-large-*.bin` and `turbo5/tens-control-*.bin`.
 
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
@@ -5999,3 +6028,5 @@ Asked by the coordinator, for the app that has a perfect-ten hunt. `ten-ending-3
 - **Is the new network's % better?** How likely the outcomes of the test games are by each (the fit's own quasi-Poisson score), new less old refitted, with the error by game, above 20 and from 9 to 20. Better if ahead by over two errors in either and not behind by two in the other.
 - **Ranking landings, for the warnings:** on [Turbo8's 3,049 judged positions](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), what the judge says each network's best landing keeps, by its own word and by the average one piece ahead, new less old, in % of the chance. The judged landings were found with the old network, so a new favourite that wasn't judged is counted and left out. The short judge ends in the old network's values and so leans to it; the full judge doesn't, but is noisy. Both are given. Better if ahead by over two errors.
 - **If the new one is better at neither, there's no reason to swap,** and that's what I'll say.
+
+**Done, read once 25 December, 20:14 UTC: not better by the rule.** Above 20 to come it's behind by 0.034 ± 0.013, from 9 to 20 ahead by 0.506 ± 0.035, and it ranks landings no better ([results](RESULTS.md#should-the-apps-live--move-to-the-new-network-not-by-the-rule-truer-near-the-end-no-better-elsewhere)). The new curves pass both marks. The old network's refit passes by range but not by finer band, 3 of 45. Two readings went beyond the plan and were made after the test: by single pieces to come, and how far off boards at 9 are. The app's own rules came in before the fit: it always counts from 8, and shows the network's own word with one Tetris to make and 9 or 10 to come.

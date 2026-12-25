@@ -2,20 +2,15 @@
 Judges as in tools/tenloss.py: S 48 playouts of 12 pieces, ending in the old network's values; F 16 played down to 10 to come. In % of the chance now, weighted by chance; errors by file."""
 import csv,gzip,os,sys
 import numpy as np
-src,ranks,work,out=sys.argv[1:5];os.makedirs(work+'/p',exist_ok=True);part={}
-for l in gzip.open(src,'rt'):
+src,ranks,work,out=sys.argv[1:5];os.makedirs(work+'/p',exist_ok=True)
+R={(v,a,i):{int(x[0]):x for x in csv.reader(open(f'{ranks}/{v}-{a}-{i}.csv'))} for v in(2,3) for a in(76,51,31,16,12) for i in range(50)};rows={};Q=[]
+for l in gzip.open(src,'rt'): # which file a position is from: the one that has it
     x=l.rstrip('\n').split(',')
     if not x[0].isdigit():continue
-    a=int(x[0]);f,last=part.get(a,(0,0,))[:2] if a in part else (0,0);i=int(x[2])
-    if i<=last:f+=1
-    part[a]=(f,i);part.setdefault(('L',a,f),[]).append(x[1:])
-ID={}
-names=sorted((f'{i}' for i in range(50)),key=lambda s:s)
-R={(v,a,i):{int(x[0]):x for x in csv.reader(open(f'{ranks}/{v}-{a}-{i}.csv'))} for v in(2,3) for a in(76,51,31,16,12) for i in range(50)}
-rows={}
-for key in [k for k in part if isinstance(k,tuple)]:
-    _,a,f=key;L=part[key]
-    fit=[i for i in range(50) if all(int(x[1]) in R[2,a,i] and R[2,a,i][int(x[1])][2]==x[4] and R[2,a,i][int(x[1])][3]==x[6] for x in L)];assert len(fit)==1,(key,fit,len(L));rows[a,fit[0]]=L
+    a,n=int(x[0]),int(x[2]);fit=[i for i in range(50) if n in R[2,a,i] and R[2,a,i][n][1:4]==[x[3],x[5],x[7]]];assert fit,x[:8];Q.append((a,fit,x[1:]))
+for q,(a,fit,x) in enumerate(Q): # an empty board can be in several: then the file its neighbours in the list are from, as they're listed file by file
+    if len(fit)>1:near=[Q[r][1][0] for r in(q-1,q+1) if 0<=r<len(Q) and Q[r][0]==a and len(Q[r][1])==1];fit=[i for i in fit if i in near];assert len(fit)==1,(x[:8],fit,near)
+    rows.setdefault((a,fit[0]),[]).append(x)
 print(len(rows),'files,',sum(map(len,rows.values())),'positions, each found again')
 for (a,i),L in rows.items():open(f'{work}/p/{a}-{i}.csv','w').write(''.join(','.join(x)+'\n' for x in L)+f'all,{len(L)}\n')
 code=open(os.path.dirname(os.path.abspath(__file__))+'/tenloss.py').read();code=code[:code.index('rel=')];code=code.replace("p=dict(file=i,","p=dict(id=int(x[1]),file=i,");sys.argv=['tenloss.py',work+'/p'];exec(code)

@@ -1284,6 +1284,17 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 
 **Time (16:42 UTC, still nothing read):** seed 304 of both kinds moved from Turbo2 to Turbo8 with its saved states, as four at once was too much for Turbo2's machine. The three machines run at different speeds, so equal hours is counted by updates, from the timing above. Halfway read by about 19:00 UTC, and with all eight by about 22:30. All eight trained by about 04:20 on 26 December, judged without search by about 04:35, and with search by about 05:45. Networks that finish early play their searching games while the rest train, but nothing is read until all eight are in.
 
+**Halfway, 301 and 302 (25 December, 18:52 UTC): both kinds go on, and ordinary training is ahead.** Without search, 400,000 development deals, less `d1`'s 0.582%, paired ([data](results/tens/long-run-halfway.csv)):
+
+| Kind | Seed 301 | Seed 302 | Mean | Less `d1` |
+|---|---:|---:|---:|---:|
+| Ordinary, 44,000 updates | 0.671% | 0.665% | **0.668 ± 0.006%** | **+0.086 ± 0.009** |
+| Look-ahead, 14,000 updates | 0.626% | 0.615% | 0.621 ± 0.005% | +0.038 ± 0.008 |
+
+- For about the same hours, 4.2 and 4.1, ordinary training is 0.047 ± 0.007 points ahead by the luck of the deals. Look-ahead gains more an update, but an update costs three times as much.
+- So `d1`'s gain over `k2` may have been mostly more training. The end, with four seeds of each, decides that, and search may tell another story.
+- Both means are well ahead of `d1`, so nothing stops.
+
 
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
 

@@ -4439,6 +4439,19 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 
 **Done, positions read once 25 December, 10:35 UTC: closed.** 24 playouts gain 2.3 ± 2.7%, under the 3% set above. 8 and 16 gain 0.7 ± 1.9 and 1.8 ± 2.5. No whole game was played, so deals 57,000,000 to 57,039,999 are still fresh. [Results](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games)
 
+### Can averages of short playouts teach the perfect-ten network? (draft, 25 December; nothing is fixed, made or trained)
+
+By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.
+
+- **Why it might work where [full playouts](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing) didn't:** one of six pieces varies by a tenth of its answer, a full one by half.
+- **Why it might not:** choosing by such averages directly gained [2.3 ± 2.7%](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games) at near ties. A network can only learn part of what they know, though it would then know it everywhere in the search.
+- **Labels:** about 60,000 boards from today's player's games, up to four landings each, 24 playouts of six pieces with the luck out, the same pieces for all landings. About 2.5 core-hours at 1.6 ms a playout.
+- **Fit:** from `ten-ending-2.bin`, on the gaps between a board's landings in the log of the chance only. So scale can't pass for learning, as it did last time.
+- **A control:** the same fit, boards and time, taught by the player's own value looking ahead. If it does as well, the playouts add nothing.
+- **Picked** by what its changed moves are worth on boards kept back, by a judge that searches, and not by how small the misses are. One network of each kind goes on.
+- **Games with search,** luck out, 20,000 deals from 50,000,000: the error should be near 0.012 points on 1.1%. It goes on if it's ahead of today's by over two errors. It's better if it's ahead by over three on 40,000 fresh deals from 57,000,000.
+- **I expect** 0 to 3%, which 20,000 deals would mostly miss. So the first question when fixing this is whether a gain that small is worth about 10 hours of four cores.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.

@@ -4082,6 +4082,7 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
   - For each pair of judged landings, the judge's difference over their mean is fitted on the difference the playouts see and the one the third-piece search sees (both in the log), pairs weighted by what they count for in perfect tens. Errors by position, from 1,000 resamplings.
   - Three kinds, with as many playouts as fit in 105 ms for the usual 2.2 near ties: 6 pieces, 24 playouts; 12 pieces, 12; to 10 to come, 4. All with the luck out. Beside them 200 playouts of 12 pieces and of full length show what unlimited time would give, and decide nothing.
   - What the playouts add, as a spread of a landing's value, is put through the paper estimate. **Closed** if no kind reaches 5% more tens there. If one does, whole games are the next test, some hours, and I'd ask first.
+- **One does** (25 December, 04:58 UTC): six pieces, 24 playouts, 8.9% on paper (3.8 to 15.7). Twelve pieces give 2.8% and full playouts nothing. So whole games are to be proposed. [Results](RESULTS.md#could-cheap-playouts-choose-better-still).
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 

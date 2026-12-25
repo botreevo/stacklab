@@ -418,6 +418,24 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 [By stretch](results/tens/more-search.csv), [the plan](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored). Code: `DEEP` in [`src/tenplay.c`](src/tenplay.c), [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py), [`tools/tenpaper.py`](tools/tenpaper.py).
 
+### Could cheap playouts choose better still?
+
+**Perhaps: many short ones, about 9% more tens on paper. Not tried in games.** Where searches had disagreed, a judge had already played each choice on 100 times. Playouts by the network alone, with no search, were asked to foresee what it said, beyond what looking three pieces ahead sees.
+
+| Playouts of each near tie | Their weight beside the search | They'd gain, on paper, % of all tens |
+|---|---:|---:|
+| **6 pieces, 24 times** | 0.65 ± 0.11 | **8.9 (3.8 to 15.7)** |
+| 12 pieces, 12 times | 0.21 ± 0.12 | 2.8 (0 to 10.5) |
+| To 10 to come, 4 times | 0.00 ± 0.02 | 0 (0 to 0.6) |
+| 12 pieces, 200 times | 0.64 ± 0.15 | 11.0 (2.6 to 20.7) |
+| To 10 to come, 200 times | 0.25 ± 0.08 | 4.1 (0.7 to 9.4) |
+
+- **The first three take the same time,** about 105 ms here for the usual two or three near ties, which would be 3 s in plain JavaScript on a fast computer. The last two show what more time would give.
+- **Going on to the end is mostly noise.** One full playout varies by half its answer even with the luck of the pieces taken out, one of six pieces by a tenth. [Noise and time](results/tens/cheap-playout-noise.csv).
+- **A guide, not a gain:** 925 pairs of choices from 892 positions, the best of three kinds, and positions where searches had disagreed may not be typical. A phone would have time for about three playouts, not 24.
+
+[Figures](results/tens/cheap-playouts.csv), [the plan](PLAN.md#could-cheap-playouts-choose-better-still-fixed-25-december-0429-utc-before-any-of-them-is-timed-or-played). Code: [`src/tenquick.c`](src/tenquick.c), [`tools/tenquick.py`](tools/tenquick.py).
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.

@@ -5084,3 +5084,44 @@ tools/gap340.sh OUT races    # needs all three OUT/*.price; 32 blocks for each o
 **Expected:** the lesson +0.02 to +0.05 on top of the playouts, so probably closed. The holes +0.02.
 
 **Limits:** one seed for the first and two for the second. All of these networks have played blocks 0–31 before, but nothing here is chosen on them.
+
+## One shared reading of the board, first check: does one goal's first part serve another's? (fixed 25 December, 06:40 UTC, before any program for it was run)
+
+Andrew's idea, [point 19](#what-counts-decided-by-andrew-23-december-sydney). Three finished networks have the same 51,898 weights in the same places, and quite different goals:
+
+- **340:** the record network's trained form, [`tetris-only-1-24000-avg3000`](models/taught/tetris-only-1-24000-avg3000.bin)
+- **Ten:** [`ten-18000-avg1000`](models/hundred/ten-18000-avg1000.bin)
+- **Survival:** [`survive-rc-1`](models/survive-rc-1.bin), 71 million pieces a life
+
+**One thing the plan's summary left out: the ten player grew from a 340 network,** by 18,000 updates after a stage of its own. So a new goal has been learned from another goal's network before, with nothing frozen. Its first layers ended far from where they began: their change is 1.3 times the size of the filters, 2.2 times that of the row sums and 2.3 times that of the column sums. Weights can move a lot without the reading of the board changing as much, which is what this check asks. Survival shares no history with the other two.
+
+**Fits, not self-play, in this first check.** The top is taught a finished network's own values, by the method of [`distil_zen.c`](fitted/distil_zen.c). It's quicker and steadier than self-play, ten can't be learned from random weights that quickly, and it asks the question directly: does this reading hold what that goal needs? It can't say whether self-play on a frozen part gets as far, which is for the next step.
+
+**Where the network is cut:**
+
+| Cut | Frozen | Trained on top |
+|---|---|---|
+| **After 592 numbers** | filters, row and column sums, 8,696 weights | both hidden layers and the output, 43,202 |
+| **After 64 numbers** | those and the first hidden layer's 37,952 weights from the board | its 16 inputs for pieces left, the second hidden layer and the output, about 5,250 |
+
+**For each goal,** all with the same boards, steps and rates, one seed:
+
+- **Ceiling:** nothing frozen, all from random weights.
+- **Floor:** a random first part, frozen, at each cut.
+- **The question:** the first part of each of the other two goals, frozen, at each cut.
+- **Beside them:** the goal's own first part, frozen. The teacher's answer is in it, so it only shows whether the fit works. It isn't the ceiling.
+
+That's 9 fits a goal, 27 in all. Boards come from the teacher's play, half of them with one move in twenty at random. Each is saved at an eighth, a quarter, a half and all of its steps, which shows how fast it learns.
+
+**Measured by play, without search:** Tetrises over 340 pieces on development blocks, luck out; the exact chance of ten; for survival the pieces a life by replays. And beside it, for all three, the value lost a move by the teacher's own judgement on boards from fresh games.
+
+**Read as** the share of the way from floor to ceiling, at the same cut.
+
+- **Promising** if both other goals' first parts get at least three quarters of the way, in all three goals, at either cut. Then one first part is fitted to all three goals at once, frozen, and self-play goes on above it.
+- **One-sided** if only some do: said which, and the first part is still trained on all goals, as that's the only one that could serve them all.
+- **Not promising by itself** if no goal's first part gets halfway in another. Then what a joint first part could do is still open, but it needs more numbers, and I'd say so before spending on it.
+- **If the floor comes within a tenth of the ceiling at 592,** that cut says nothing, since any reading would do there, and only the cut at 64 counts.
+
+**Left out:** the 10,000-piece and endless record networks, which have another shape, and the worths for luck. One seed a fit, so differences under a tenth of the way aren't told apart.
+
+**Cost:** set by a timing run before the first fit, at most 12 core-hours, 3 hours on four cores. If 27 fits take more, the steps are cut for all alike.

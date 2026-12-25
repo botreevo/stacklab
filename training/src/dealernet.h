@@ -31,4 +31,5 @@ static float dealOdds(const Dealer*d,const float*restrict u,float s,float*restri
  for(int i=0;i<7;i++){p[i]=expf(x[i]-(d->kind?s*top:0));sum+=p[i];x[i]-=mean;ms+=x[i]*x[i]/7;}for(int i=0;i<7;i++)p[i]/=sum;return ms;}
 static int dealRead(Dealer*d,const char*f){FILE*g=fopen(f,"rb");int ok=g&&fread(d,sizeof*d,1,g)==1;if(g)fclose(g);return ok;}
 // A deal kept for training: the seven boards after each piece's best landing, then the board itself. lnq: ln of the network's chance, -99 if none. With 4 to come it's ln(types that then work / 4), exact
-typedef struct{int game;short left,piece;float lnq[8];_Float16 f[8][64];}Deal;
+// piece came with these odds. The next deal's own board is where the player really put it, which may not be the best landing by the network alone
+typedef struct{int game;short left,piece;float odds,lnq[8];_Float16 f[8][64];}Deal;

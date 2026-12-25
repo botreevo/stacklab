@@ -199,6 +199,8 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
 
 **Two more tries, on seeds 3 and 4, both with `TENQUIT=0` (fixed 09:00 UTC, before either is run):** (1) `TENGROW=1000` in `src/zen.c`: games of 20 pieces first, which need one clean Tetris to reach the exact table, growing to anything from 20 to 100 over 1,000 updates. (2) The same networks after 9,600 updates of Tetrises and not 4,800. 1,500 updates of tens each, alive as before by the last 100. A way that's alive on both is then tried on four fresh seeds, and all four must live for it to go in the recipe. If both ways are, the shorter games go first, as they cost nothing.
 
+**Read 09:19 UTC: longer training for Tetrises revives both.** After 9,600 updates of Tetrises, seeds 3 and 4 have 103 live endings each in the last 100 updates. With short games first, seed 4 thrives (96) and seed 3 dies again. So 9,600 updates and `TENQUIT=0` go to four fresh seeds, 7 to 10, with 1,500 updates of tens each. All four must live, by the same mark.
+
 **Then, planned but not fixed:** kind deals against even ones from random weights, two seeds each at equal core-hours. The winner is trained until its curve flattens, with the network scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
@@ -5157,6 +5159,18 @@ By Turbo5. **Andrew's brief, 25 December:** the dealing rule is right as it is. 
 **So is the three-way comparison in the section below,** before any of its games. 1 + K q now only plays as a comparison here.
 
 [`src/dealernet.h`](src/dealernet.h), [`src/dealertrain.c`](src/dealertrain.c), and `WORTH=net` in [`src/pushten.c`](src/pushten.c).
+
+### The rule changed: a budget for every hunt, and a trained V (25 December, 09:20 UTC, after a first look and before the second round)
+
+Plain and log chance stop here, half trained. After one round of 500 hunts a level, plain made 6.3, 12.3, 37.6 and 44% at +1, +2, +5 and +10 and log 2.4, 5.6, 19.8 and 35% (`results/luck/trained/first-looks.csv`). Paper had already said plain beats log at every level above +1, and that a budget with a full solve beats both.
+
+The rule: a hunt starts with 100 x (.0425 x level)^2 of push. V(board, b) is the chance of a ten when the rest is dealt by this same dealer with b^2 left. A deal is the x that makes most of the odds times V, after paying the mean of x^2. The player stays blind.
+
+- `src/pursenet.h`: ln odds of V = ln odds of the ten network's chance + one number for what the player's search adds + six rising curves of b, each 0 at b = 0. The network gives how much of each, never below none: 67 inputs, two layers of 32, 3,463 weights, 14 KB (7 KB in half precision). One pass a board serves every budget. No level goes in.
+- `src/pursetrain.c`: from random weights, on kept deals of 24,000 hunts dealt by other rules at random levels. 1,024 deals a step, b at random, the target exact over the seven pieces by a slow copy that also deals. Back from the end over the first 60%. Then again on hunts it dealt itself.
+- One bug worth remembering: a slope with a factor p (1 - p) never brings back an estimate stuck near 1. It cost the first plain and log dealers their late game.
+
+From here: a second round adds 10,000 hunts dealt by round one with a budget of their own each, and trains from random weights again on everything. Settled when a round moves tens by no more than two errors at any level, on the same 1,000 hunts from 610,000. The settled one goes to Turbo8 once, for 10,000 hunts a level from 700,000, beside its table. If the second round isn't settled, a third.
 
 ## Luck in hunts by the chance itself: odds of 1 + K q (fixed 25 December, 06:40 UTC, before any game with this rule)
 

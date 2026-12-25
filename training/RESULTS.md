@@ -8283,6 +8283,8 @@ The first columns are on paper; the played ones are 1,000 hunts each on deals 63
 
 **If every hunt gets the same budget of push, the best way to spend it makes a perfect ten in 45% of hunts at +5 and 97% at +10, against 24 and 80% for the approved rule, which only fixes the average.** Spending an equal share at each deal does far worse, because most deals hardly matter. For Andrew to decide; nothing is built from it.
 
+**Correction, 25 December, 09:25 UTC: the 100% at +20 is wrong.** Played, that table makes 77.2 ± 0.8% there in 3,000 hunts, against 99.4% for the approved rule. With a big budget it takes even terrible boards for sure tens, as none of the hunts it's made from had them under strong luck. It's being made again from hunts it dealt itself. +1 to +10 held up in play.
+
 The budget is 100 x (0.0425 x level)², and a deal spends the mean of x² over the seven. V is the chance of a ten from a board, the pieces to come and the budget left, when the rest is dealt by the same rule. It's worked out backwards from the last piece, for boards known only by their fair chance.
 
 % perfect tens on paper:

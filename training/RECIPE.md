@@ -771,7 +771,7 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 - **It does what it was meant to:** fewer deaths with over 340 pieces left than either other player. In the plain gap, races where one of the two dies that early favour it over the record player by 0.24.
 - **It pays for that everywhere else.** 1.59 of the plain 1.72 is lost in races both players finish. Deaths with 20 to 340 left cost another 0.15 and under 20 left 0.22.
 - **Likely why, not tested:** what's still to come is three times as large and as noisy, so the same 105,600 updates teach close choices less well. Longer training or a stronger start might change that.
-- **It doesn't collapse in the opening.** 14 and 15 deaths a million in the first 300 pieces, against 23 for the record player. Turbo15's plan of 1,000 had 1,490, in 10,000-piece races after 52,800 updates. Empty boards did come back in practice here: `empty_visits` for seed 20261227 left 64 after about 4,200 updates and reached 130 by 52,800 and 272 by the end.
+- **It doesn't collapse in the opening.** 14 and 15 deaths a million in the first 300 pieces, against 23 for the record player. Turbo15's plan of 1,000 had 1,490, in 10,000-piece races after 52,800 updates. Empty boards did come back in practice here: `empty_visits` for seed 20261227 left 64 after about 4,200 updates and reached 130 by 52,800 and 272 by the end. The 340 recipe's own counts weren't kept; it had 28 deaths a million there.
 - **Time a move against the record player's:** 1.009 and 1.013, each ± 0.014.
 - **Cost:** 9.2 and 6.7 core-hours held, before setting the price, on machines of different speed. The 340 recipe takes about 6.4.
 - **Limits:** two seeds, one training length. Turbo8 trained the second seed.

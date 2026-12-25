@@ -240,9 +240,31 @@ The curve for rows only so far: 0.448 at 12,000 updates, 0.481 at 24,000, 0.498 
 
 **Rows with columns at 5 core-hours (fixed 14:54 UTC, before that training and before any reading at 60,000).** Its two runs carry on at the same rate, and each is read at its last saved network before 5 core-hours, against rows only at 60,000 at the same rate (4.9 core-hours). 400,000 deals, 46,000,000 to 46,399,999. If it's ahead by more than two joint standard errors on the two seeds' mean, the long run is with columns. Otherwise it stays rows only.
 
+**Read 18:17 UTC: columns is ahead by the rule, so it takes the long run. The margin is thin and the seeds disagree.** Chance in %, 95% for the luck of the deals. Columns was read at 29,000 updates (seed 7, 4.97 core-hours) and 28,000 (seed 8, 4.93).
+
+| | Rows with columns | Rows only, 60,000 | Columns less rows |
+|---|---|---|---|
+| Seed 7 | 0.563 | 0.511 | +0.052 ± 0.018 |
+| Seed 8 | 0.537 | 0.558 | −0.021 ± 0.018 |
+| Mean | 0.550 | 0.535 | +0.016 ± 0.012 |
+
+That's 2.5 joint standard errors, but only for the luck of the deals. With one seed each way, it doesn't show that the shape is better on new seeds. Against today's networks on the same deals, columns' mean is 0.013 ± 0.015 ahead of `ten-18000-avg1000.bin` and 0.018 ± 0.015 ahead of `ten-ending-2.bin`. (Both columns runs were stopped part way by a time limit and trained again from 24,000. The second pass gave the same numbers update for update.)
+
+**The long run (fixed 18:18 UTC, before any of it is trained).** Columns seeds 7 and 8 go on at the same rate, one core each, from 30,000 updates to 10 core-hours. Two cores are idle beside them, so rows only goes on too, from 96,000 updates to 10 core-hours, which tests the choice of shape again at no cost in time. All four are read at their last saved network before 10 core-hours, on the same 400,000 deals. Those deals chose the shape, so they serve for the curve and not as a claim.
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
-**Then, planned but not fixed:** the long run, scored at each doubling of core-hours, with the finish if it passes. The last ten pieces need no lesson, as the player counts them out.
+**Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).
+
+| | Perfect tens | Less today's (1.088) | Less `k2`, no ending (1.110) | Less `d1` (1.131) |
+|---|---|---|---|---|
+| Seed 7 | 1.119 ± 0.019 | +0.030 ± 0.026 | +0.010 ± 0.025 | −0.014 ± 0.025 |
+| Seed 8 | 1.162 ± 0.021 | +0.075 ± 0.028 | +0.054 ± 0.027 | +0.032 ± 0.027 |
+| Mean | 1.141 ± 0.015 | +0.052 ± 0.023 | +0.032 ± 0.022 | +0.010 ± 0.022 |
+
+So 4.9 core-hours from random weights is level with `d1`. Seed 8 is the best of the seven here, but it's the best of several on development deals, so its lead will shrink on fresh ones. The seeds differ by 0.044 ± 0.027, which is as large as the gain on today's player, and two seeds say little about a third. Without search seed 8 led seed 7 by about the same (0.558 against 0.511), so there the cheap score pointed the right way.
+
+**Then, planned but not fixed:** another doubling, to 20 core-hours, if 10 is still a gain on 5. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
 
@@ -1272,6 +1294,46 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 
 **Time (16:42 UTC, still nothing read):** seed 304 of both kinds moved from Turbo2 to Turbo8 with its saved states, as four at once was too much for Turbo2's machine. The three machines run at different speeds, so equal hours is counted by updates, from the timing above. Halfway read by about 19:00 UTC, and with all eight by about 22:30. All eight trained by about 04:20 on 26 December, judged without search by about 04:35, and with search by about 05:45. Networks that finish early play their searching games while the rest train, but nothing is read until all eight are in.
 
+**Halfway, 301 and 302 (25 December, 18:52 UTC): both kinds go on, and ordinary training is ahead.** Without search, 400,000 development deals, less `d1`'s 0.582%, paired ([data](results/tens/long-run-halfway.csv)):
+
+| Kind | Seed 301 | Seed 302 | Mean | Less `d1` |
+|---|---:|---:|---:|---:|
+| Ordinary, 44,000 updates | 0.671% | 0.665% | **0.668 ± 0.006%** | **+0.086 ± 0.009** |
+| Look-ahead, 14,000 updates | 0.626% | 0.615% | 0.621 ± 0.005% | +0.038 ± 0.008 |
+
+- For about the same hours, 4.2 and 4.1, ordinary training is 0.047 ± 0.007 points ahead by the luck of the deals. Look-ahead gains more an update, but an update costs three times as much.
+- So `d1`'s gain over `k2` may have been mostly more training. The end, with four seeds of each, decides that, and search may tell another story.
+- Both means are well ahead of `d1`, so nothing stops.
+
+**The way there (20:11 UTC, a look back at earlier saves, not in the plan):** the same 400,000 deals, mean of the two seeds, each ± 0.005 ([data](results/tens/long-run-curve.csv)).
+
+![Perfect tens without search against core-hours for ordinary training and look-ahead targets](results/tens/long-run-curve.avif)
+
+- **Ordinary training is slowing:** each 11,000 updates gave +0.036, +0.025, +0.017 and +0.008 points, each ± 0.007 to 0.008. At that pace the same network has perhaps 0.01 to 0.03 left at this rate. What the falling rate adds isn't known yet.
+- Look-ahead targets are behind for the same hours all the way.
+- These games shared cores with the training and held it back by about half an hour. The four end at about 23:45 UTC. The reading of all eight stays at about 03:00, as Turbo7 finishes the ordinary 304 for Turbo8.
+
+## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
+
+By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read): 44,000 updates from `d1` gave +0.086 ± 0.009 points without search, and slowing.
+
+**Neither part starts unless the gain is there with search:** the ordinary pair at 44,000, in Turbo6's games, ahead of `d1` by over two errors. If not, it's talked over first.
+
+**1. Today's size, twice as long.** Two seeds, 301 and 302, the first two and not the best two.
+- **From their saved states at update 66,000,** the last before their rate falls. The full rate goes on to 132,000, then falls to 3% at 176,000. Nothing else changes. That's 110,000 updates each, about 10.5 hours a core. A saved state goes on under the longer schedule just as it would have under its own (checked for 20 updates from 50,800: the same rows).
+- **A stop at 110,000:** both beside their own networks at 66,000, without search, 400,000 development deals from 46,000,000. If the mean of the two isn't ahead, both stop.
+- **The end:** without search on 400,000 fresh deals from 48,400,000, beside the same two seeds' finished networks at 88,000. **Twice as long gains** if the mean is ahead by over two errors. Then with search on the 20,000 deals from 50,000,000, all four, the same mark.
+- **What I expect:** 0.01 to 0.03 points, if the gains go on shrinking as they have.
+
+**2. The larger network, long enough to tell.** 115,670 weights against 51,898. [6,000 updates of it](#perfect-tens-does-a-larger-network-help-fixed-25-december-1225-utc-before-any-of-it-is-trained-but-a-timing-of-100-updates) were no better than today's size, but that's about where today's size had barely begun to gain.
+- **Two seeds,** from Turbo5's finished networks `turbo5/tens-large-1-6000.bin` and `turbo5/tens-large-2-6000.bin`, seeds 401 and 402, kind deals, 44,000 updates, a rate of .001 falling over the last quarter, 1,000-update averages. A copy of the state is kept at 33,000, so that it can go on at the full rate.
+- **No score is looked at before the end.** Only the training's own rows, for a run that has broken.
+- **The control is today's size after the same core-hours:** the four ordinary seeds at 88,000. By Turbo5's timing a large update takes 1.9 times a small one, so 44,000 large are about 84,000 small. The ratio is timed again on the machine that trains, 100 updates of each side by side, and given with the result. If it's off by over a tenth, today's size is taken at the save nearest the same hours instead.
+- **What isn't even:** the large ones start from 0.569%, after an hour's teaching and two hours of training, and today's from 0.582%, after far more.
+- **The end, without search:** the 400,000 development deals from 46,000,000. If the mean of the two large ones is behind the mean of the four, it stops there, as a network that costs more time a board and is no better can't win with search.
+- **With search, at equal time a move:** 20,000 deals from 50,000,000, against the same four. Both sides use `today`'s settings, and the large ones' pruner keeps less until their average time is no more than 1.05 times today's, timed on the same 200 games by turns before any game that counts. **It's better** if the mean of the two is ahead by over two errors.
+
+**Machines and times:** part 1 on Turbo7's, from about 23:45 UTC to about 10:30 on 26 December, with the stop at about 04:00. Part 2 on Turbo2's, once seed 303 and its searching games are done, from about 02:45 to about 12:30.
 
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
 
@@ -1294,6 +1356,31 @@ By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search]
 **Checked, 14:49 UTC, before any of its games:** the ending comes out at 0.02935 on the late boards held out, against `k2`'s 0.02809 and a limit of 0.0309. Time a move 4.40 ms against 4.60, so 0.95 times. The settings stay.
 
 **Done, read once 25 December, 15:48 UTC: the new best.** +0.039 ± 0.007 points, 5.5 errors, 3.6 ± 0.7% more tens. [Results](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens)
+
+## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
+
+By Turbo6, for Turbo3 and the coordinator. Stackery would carry one network in place of two if `ten-ending-3` could deal hunts as `ten-ending-2` does. The [approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) and its strengths stay as they are.
+
+- **Two dealers, one player.** The player is `ten-ending-3` with 1.5 ms of search, the same in every hunt and never told of luck. The dealer is one network or the other (`DEALMODEL` in [`src/pushten.c`](src/pushten.c)). Same draws, paired by hunt. Third from last as approved.
+- **Hunts for each dealer:** 30,000 at +2, 20,000 at +5, 10,000 at +10, 3,000 at -2, all from deal 730,000. Read once, when all are in.
+- **Push matches** if the new dealer's is within 3% of the old one's at every level, with two errors to spare. 3% is what the strengths were allowed.
+- **Tens match** if the difference, with two errors added, stays under 0.25 points at +2, 1.2 at +5 and 2.5 at +10. That's about what 3% of push makes: 0.06, 0.15 and 0.3 of a level. Counted as the chance once the third from last is dealt. At -2 there are next to none, so only the push is judged.
+- **Between the two:** if a difference is over a mark by itself, it doesn't match. If only its error takes it over, more hunts are needed and it's said so.
+- **Also given, with no mark:** how far apart the two networks' odds are on the same board (`TWIN`), as averages can match while single deals don't; and +5 again with a player that slips on 2% of moves, 10,000 hunts.
+- **If only the push misses,** new strengths would put it right, and that's a choice for Andrew and Stackery, not made here.
+- **Expected:** push within 2%, tens within the marks. On 60 test hunts at +5 the odds of one piece differed by up to 0.38, so single deals won't be the same.
+
+## Does plain longer training keep its gain with search? (fixed 25 December, 18:53 UTC, before any of its games)
+
+By Turbo6, asked by the coordinator. Turbo7's ordinary runs from `d1` make about 15% more tens than `d1` without search halfway through (0.668 against 0.582%). Earlier gains shrank with search: `d1` led `k2` by 4.9% without it and 2.1% with it. An early look, development only.
+
+- **Players:** ordinary 301 and 302 halfway, then the look-ahead pair at the same point. Search as `today` in [`tentime.txt`](tools/tentime.txt), the ending not taught to any of them, `d1` included.
+- **Deals:** Turbo7's 20,000 from 50,000,000, where `d1`'s, `k2`'s and the earlier player's games are stored. Read once a pair, when both seeds are in, by [`tools/tentime.py`](tools/tentime.py): luck out, paired by deal.
+- **A gain:** the mean of the two seeds, taken deal by deal, leads `d1` by over two errors. Both seeds are given, and if only one leads by itself that is said. The error doesn't hold the spread between seeds beyond these two.
+- **How much is kept:** the lead in per cent beside the lead without search, with errors. If the two runs differ by more than two errors, the mean isn't given as what such training brings.
+- **The look-ahead pair against the ordinary pair** is read the same way, mean against mean, two errors.
+- **Expected:** about 40% of the gain kept, as with `d1`: +0.07 points, 6%. The error should be near 0.010.
+- **It decides nothing by itself:** these deals have been read for four networks, and a new best needs the ending taught and fresh deals.
 
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
@@ -4688,6 +4775,8 @@ What does more time buy the perfect-ten player at level 0, and which kind of sea
 - **Time a move** of the pair is measured afterwards, beside today's best on the same 200 games, by turns.
 - **Expected:** `fourth40` led by 6.4 ± 1.6% with today's network and `d1` is likely worth 2 or 3%. They may not add up in full, so 5 to 9%. The error should be near 0.009 points.
 
+**Done, read once 25 December, 19:25 UTC: it passes.** 1.184 ± 0.006% against 1.100 ± 0.007%, +0.083 ± 0.009, 9.4 errors, at 34 ms a move against 4.4 ([results](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move)).
+
 **Expected:** 5 to 10% more tens from 40 ms, most of it from the deeper kinds, and today's 5.7 ms beating wide search by 2 or 3%, too little to settle. **Cost:** about 32 core-hours, eight hours here, and three more to confirm.
 
 - **Waiting** (25 December): the whole games haven't been started, and nothing is running. [Notes for whoever goes on](TENS.md), with the build, times, weights and traps. In short: put 24 playouts of six pieces, the luck out, on near ties in [`src/tenplay.c`](src/tenplay.c) (`quick` in `src/tenquick.c` plays one), and play the 100,000 deals from seed 42,000,000 that the third-piece player has. A phone has time for about three playouts, so what they gain there has to be asked too.
@@ -5631,7 +5720,7 @@ By Turbo5, asked by the coordinator: the first candidate under [target B](#what-
 
 **Changed, 25 December, 07:35 UTC, with K fitted and before any game of the comparison:**
 
-- **The app doesn't wait for this.** By Andrew's choice Stackery already has 1 + K q at +1 to +5, with K = 6.2, 16, 30, 48 and 72, and the design from +6. On the 3,000 games those give the push to within 3% at +1 and 1% at +2 to +5.
+- **The app doesn't wait for this.** It keeps the approved design at every level.
 - **A third rule joins on the same games, at +1, +2, +5 and +10:** Turbo8's x = a q / (q + c), less its average, a = 1.75 + level / 4, c set by play at nine levels from +1 to +12 on the games from 600,000 on. It's judged against the design by the rule above, at those four levels.
 - **The weaker player comes last.** Rates of tens inform; a level is its push.
 - K for the comparison: 6.0, 15.9, 72.7, 414 and 30,500.
@@ -5917,3 +6006,23 @@ Research only. The rule counts how unlikely a hunt's pieces are, not push: x = (
 
 Then K set so that the push is Andrew's, .0425 x L, on average: 6.1, 14.6, 55, 205 and 2,700 at +1, +2, +5, +10 and +20, from paper corrected by the pushes played so far. 1,000 hunts a level. K isn't moved after its tens are seen. Reported: tens, 1 in N (typical, 95th percentile), the push it had, and the best piece's odds in each hunt's strongest deal.
 
+
+## The app's perfect-ten network, swapped for the new best (fixed 25 December, 19:50 UTC, before any of these games was compared with a curve)
+
+Asked by the coordinator, for the app that has a perfect-ten hunt. `ten-ending-3.bin` has the same shape as `ten-ending-2.bin`, so its file can take the old one's place. The live % is fitted to a player, though, so the old curves may be wrong for the new one. Turbo3.
+
+- **More than 20 pieces to come:** the 60,000 record games by the new player, deals 57,000,000 to 57,059,999, have the network's chance before every piece and how each game ended. The old curve, put on those chances, is compared with what happened, by game, in the five ranges of pieces to come used before (86 to 100, 66 to 85, 46 to 65, 31 to 45, 21 to 30) and their finer bands. Luck in the pieces still to come is taken out, with its slope from the other half of the games, and the figures without that are given beside it.
+- **20 or fewer:** those games keep no boards, and this curve needs them. So 40,000 new games by the new player, boards kept, deals 59,100,000 to 59,139,999, in the ranges 17 to 20, 12 to 16 and 9 to 11.
+- **The old curves stay** if every range is within 3%, or within twice its error. **If one isn't, both are fitted again** the way they were made, on these games, and tested once on 40,000 more, 59,140,000 to 59,179,999, by the old marks: every range within 5% or twice its error, and no more than 1 in 20 of the finer bands off by over three errors.
+- **Each network's file goes out with the curves meant for it,** in one folder with one set of examples, and the network's hash is written beside the curves.
+
+**Read 19:33 UTC, more than 20 to come: far off.** [The old curves show almost twice what happens](results/tens/chance-new/far-old-curves.csv): 2.00% for 1.14% with 86 to 100 to come, 3.66% for 2.63% with 21 to 30. On the old player's 30,000 games in the same record the same check gives [0.99 to 1.00](results/tens/chance-new/far-old-player.csv). So both curves are fitted again.
+
+**Changed 19:45 UTC, before any new curve was fitted and before any of the new games was played.** The app uses the network for chances only: the live %, warnings, and luck's odds. Nothing in it places pieces by it. So what counts is how true the chances are and how well they rank landings, not how many tens it makes.
+
+- **The % keeps its meaning:** how often `ten-ending-2`'s player with the third piece goes on to a perfect ten, as now. The new network's word is only turned into that. So no new games are needed: the new curves are fitted on that player's 100,000 games from 42,000,000 and tested once on its 100,000 from 45,000,000, as the present ones were. The 80,000 deals from 59,100,000 aren't used and are free again.
+- **The app's ranges:** counted at 8 or fewer to come, the average one piece ahead from 9 to 20, the network's own word above 20. The present curve for the average left out boards that could be counted at 9, so the old network's curves are fitted again in the same way too, and three are compared on the same boards: the present ones, the old network refitted, the new one.
+- **Truth by range:** the new curves pass by the old marks, every range within 5% or twice its error, and no more than 1 in 20 of the finer bands off by over three errors.
+- **Is the new network's % better?** How likely the outcomes of the test games are by each (the fit's own quasi-Poisson score), new less old refitted, with the error by game, above 20 and from 9 to 20. Better if ahead by over two errors in either and not behind by two in the other.
+- **Ranking landings, for the warnings:** on [Turbo8's 3,049 judged positions](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), what the judge says each network's best landing keeps, by its own word and by the average one piece ahead, new less old, in % of the chance. The judged landings were found with the old network, so a new favourite that wasn't judged is counted and left out. The short judge ends in the old network's values and so leans to it; the full judge doesn't, but is noisy. Both are given. Better if ahead by over two errors.
+- **If the new one is better at neither, there's no reason to swap,** and that's what I'll say.

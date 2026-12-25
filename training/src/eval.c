@@ -102,6 +102,9 @@ static float laterWorth;
 #if GUESTS
 #include "guests.h"
 #endif
+#ifdef ONE_OF // of several networks only this one is asked, and a program that includes this file changes which
+static int oneOf;
+#endif
 static float value(Board b,int h){
 #if LIFE
  if(b.finished)return h>0?-LIFE:0;
@@ -126,7 +129,11 @@ static float value(Board b,int h){
 #else
  Board m; // the mirror image, only for a network that wants it
 #endif
+#ifdef ONE_OF
+ for(int j=oneOf;j<=oneOf;j++){Cache c;
+#else
  for(int j=0;j<count;j++){Cache c;
+#endif
 #if !SYM
   if(reflect[j])m=flipped(b);
 #endif
@@ -159,6 +166,9 @@ static float value(Board b,int h){
 #if TEN
 #if GUESTS
  return TENPAY*tenChance((total/1000+guestsSay(&b))/(count+guests));
+#endif
+#ifdef ONE_OF
+ return TENPAY*tenChance(total/1000);
 #endif
  return TENPAY*tenChance(total/count/1000);
 #endif

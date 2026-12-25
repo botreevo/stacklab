@@ -29,3 +29,12 @@ same rate less ten-18000-avg1000 on 400000 deals,60000,8,0.0207,0.0174
 same rate less ten-ending-2 on 400000 deals,60000,7 8,0.0029,0.0149
 same rate less ten-ending-2 on 400000 deals,60000,7,-0.0203,0.0171
 same rate less ten-ending-2 on 400000 deals,60000,8,0.0260,0.0174
+columns 5 core-hours less rows 60000 on 400000 deals,29000/28000,7 8,0.0155,0.0124
+columns 5 core-hours less rows 60000 on 400000 deals,29000,7,0.0515,0.0175
+columns 5 core-hours less rows 60000 on 400000 deals,28000,8,-0.0206,0.0175
+columns 5 core-hours less ten-18000-avg1000 on 400000 deals,29000/28000,7 8,0.0130,0.0151
+columns 5 core-hours less ten-18000-avg1000 on 400000 deals,29000,7,0.0259,0.0176
+columns 5 core-hours less ten-18000-avg1000 on 400000 deals,28000,8,0.0001,0.0174
+columns 5 core-hours less ten-ending-2 on 400000 deals,29000/28000,7 8,0.0183,0.0150
+columns 5 core-hours less ten-ending-2 on 400000 deals,29000,7,0.0312,0.0176
+columns 5 core-hours less ten-ending-2 on 400000 deals,28000,8,0.0054,0.0173

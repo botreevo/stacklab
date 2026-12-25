@@ -583,6 +583,21 @@ Data: [with search](results/tens/better-network-search.csv), [the look-ahead net
 
 Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taught the ending and played half of the games. [Data](results/tens/new-best.csv), [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin).
 
+### The strongest perfect-ten player: 1.184%, at 34 ms a move
+
+25 December, Turbo3 and Turbo6. **A slower search with the new network makes 1.184% perfect tens, against 1.100% for the best player of this morning: +0.083 ± 0.009 points, 9.4 errors, or 7.6 ± 0.8% more.** 40,000 fresh deals played by both, read once. [The rule](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played), fixed first, asked for three errors.
+
+| Deals 56,000,000 to 56,039,999 | Perfect tens, luck out | Luck left in | Average move | Median | 1 in 100 over | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|---:|
+| Today's search, `ten-ending-2` | 1.100 ± 0.007% | 1.106 ± 0.015% | 4.4 ms | 2.2 ms | 32 ms | 5,751 ± 36 |
+| **`fourth40`, `ten-ending-3`** | **1.184 ± 0.006%** | 1.195 ± 0.016% | 34 ms | 5.5 ms | 201 ms | **5,399 ± 27** |
+
+- **It's a win for the pair,** a new network and a wider search together. These games can't say how much each brings. For a rough idea: on other deals the network alone led by [0.039 ± 0.007](#the-best-perfect-ten-player-confirmed-36-more-tens), and the search alone, with the old network, by [0.070 ± 0.017](#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time).
+- **The two were never played on the same deals against the new network with today's search,** which makes 1.139 ± 0.005% on others in 4.2 ms. So for speed that one is still the best.
+- **It costs 8 times the time.** `fourth40` looks a fourth piece ahead on the nearest ties. The longest move took 2 s.
+
+Times are over the same 200 games, by turns, twice, with light work on another core. [Data](results/tens/time/confirmation.csv), [times](results/tens/time/confirmation-times.csv), the search in [`tentime.txt`](tools/tentime.txt).
+
 ### Perfect tens against time a move: level from 2.5 to 5 ms, then a few percent more for much more time
 
 25 December, Turbo3, half of the slower games by Turbo2. [The plan](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played). Four kinds of search with today's network, `ten-ending-2.bin`, at level 0, whole games on the same deals from 52,000,000: 20,000 a setting up to 5 ms, 10,000 above. The luck of the pieces is taken out, and each setting was read once.
@@ -609,7 +624,7 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 | Third on near ties, `near12` | 11.5 ms | 4.73 ms | 1.113 ± 0.014% | +0.028 ± 0.012 | 5,653 ± 67 |
 | **Fourth on the nearest ties, `fourth40`** | 38.8 ms | 6.59 ms | 1.155 ± 0.015% | +0.070 ± 0.017 | 5,462 ± 64 |
 
-- **About 39 ms a move makes 6% more tens: +0.070 ± 0.017 points, 4.1 errors.** That's past the mark of three. By the plan it needs 40,000 fresh deals before it's called a better player. Those have started, today's best first. It isn't one for a phone: one move in a hundred takes over a quarter of a second, and the longest took 1.6 s.
+- **About 39 ms a move makes 6% more tens: +0.070 ± 0.017 points, 4.1 errors.** That's past the mark of three. By the plan it needs 40,000 fresh deals before it's called a better player. [They passed, with the new network](#the-strongest-perfect-ten-player-1184-at-34-ms-a-move). It isn't one for a phone: one move in a hundred takes over a quarter of a second, and the longest took 1.6 s.
 - **About 10 ms probably makes 2% more.** No kind passes alone. The four together lead by 0.026 ± 0.011, 2.3 errors, an average I took after seeing them.
 - **Half of today's time does as well, as far as this can tell.** `near3` at 2.5 ms and `wide3` at 2.9 are 0.008 ± 0.012 points behind, so they could still make up to 3% fewer. At 1.2 ms it's probably 3% fewer, and at 0.7 ms it's 12%.
 - **The kind of search doesn't matter at equal time,** neither at 5 ms nor at 10. The largest gap from today's best at 5 ms is 1.5 errors. I'd expected the deeper kinds to lead by 2 or 3%.
@@ -8619,7 +8634,7 @@ Played, 1,000 hunts each on deals 630,000 on:
 
 #### A limit on how unlikely a hunt is, against the same push
 
-**At the same mean luck, a rule that counts how unlikely the pieces are makes more perfect tens than the approved design up to +10: 46% against 24% at +5. At the same push as approved it makes 30% at +5, but fewer at +10 (69% against 80%).** It's thrifty with luck, not with push. Which of the two should be held is Andrew's choice; Stackery deals as before.
+**At the same mean luck, a rule that counts how unlikely the pieces are makes more perfect tens than the approved design up to +10: 46% against 24% at +5. At the same push as approved it makes 30% at +5, but fewer at +10 (69% against 80%).** It's thrifty with luck, not with push. Which of the two should be held is Andrew's choice; the app deals as before.
 
 The rule: x = (1 + L/40) x ln(1 + K x the chance of a ten after the piece, if all the rest is dealt fairly), less its average, and the odds are softmax(x). Nothing is trained on its own luck and there's no budget to solve for. With the power left at 1 and an exact chance, no dealer makes more tens under the same ceiling on 1 in N, the factor by which a hunt's pieces were likelier than from a fair deal.
 
@@ -8682,7 +8697,7 @@ Below 0 fewer is better dealing.
 - **It rescues a little less.** About 4% of games at +5 and 1.5% at +20 ended early, against none.
 - **A full solve** could add at most 3% to the gain at +5 and 11% at −5 on paper, even knowing every deal to come.
 
-Research only: Stackery deals as before. [Plan](PLAN.md#the-allowance-against-the-fixed-strength-fixed-25-december-0848-utc-before-any-game-on-its-draws), [games](results/luck/points-same-push/allowance.csv.gz), `ALLOW` in [`src/pushapp.c`](src/pushapp.c). Turbo6.
+Research only: the app deals as before. [Plan](PLAN.md#the-allowance-against-the-fixed-strength-fixed-25-december-0848-utc-before-any-game-on-its-draws), [games](results/luck/points-same-push/allowance.csv.gz), `ALLOW` in [`src/pushapp.c`](src/pushapp.c). Turbo6.
 
 #### A worth that knows the push left: far more harm at −5, level with today's rule at +5, a little behind at +20
 
@@ -8721,7 +8736,7 @@ Tetrises. Below 0 fewer is better dealing: at −5 it makes 35% fewer than the f
 
 **The version before it lost, and why.** That one knew luck was to come but not what it costs, with one fixed strength a level. At the same push it was 0.93 ± 0.05 Tetrises worse than today's rule at +5, and nowhere better on both counts. At −1, +1, +2, +10 and +20 its push was 3.5 to 12% off, so those sizes aren't to be trusted. Its fit wasn't the trouble, at least at −5: with the dealer's own games played out from 40 boards, the seven worths agree with the truth at 0.98 (today's worth: 0.77). At +5 it's 0.85 against 0.73.
 
-Research only: Stackery deals as before. [Plan](PLAN.md#the-same-push-every-points-game-by-a-worth-that-knows-the-push-left-fixed-25-december-1022-utc-before-any-game-on-its-test-draws), [games](results/luck/points-same-push/knows-push-left.csv.gz), [network](results/luck/points-same-push/knows-push-left.bin), [`src/pointpurse.h`](src/pointpurse.h). The earlier version: [games](results/luck/points-same-push/closed-dealer.csv.gz), [boards played out](results/luck/points-same-push/closed-dealer-played-out.csv). Turbo6.
+Research only: the app deals as before. [Plan](PLAN.md#the-same-push-every-points-game-by-a-worth-that-knows-the-push-left-fixed-25-december-1022-utc-before-any-game-on-its-test-draws), [games](results/luck/points-same-push/knows-push-left.csv.gz), [network](results/luck/points-same-push/knows-push-left.bin), [`src/pointpurse.h`](src/pointpurse.h). The earlier version: [games](results/luck/points-same-push/closed-dealer.csv.gz), [boards played out](results/luck/points-same-push/closed-dealer-played-out.csv). Turbo6.
 
 #### Luck counted as push
 
@@ -10050,6 +10065,24 @@ Without search, 60,000 steps for each goal's top, one seed. The three programs t
 - **Not yet known:** whether ten's shortfall comes from the size of the shared layer or from the training time, how it holds with search, and how self-play goes from here.
 
 Two of the endless lives failed to measure at first, because several runs built the same program at once. They were run again before anything was read for endless. [Every fit](results/shared-layers/second-check.csv), [value lost at four points](results/shared-layers/value-lost-second.csv). `JOINT` in [`src/shared.c`](src/shared.c), `joint` in [`tools/shared.sh`](tools/shared.sh). The rule is in [PLAN.md](PLAN.md#one-shared-reading-of-the-board-second-check-a-first-part-trained-by-all-the-goals-fixed-25-december-1040-utc-before-any-of-its-fits).
+
+### Closing ten's gap: three times the training just passes, a wider layer doesn't
+
+**With three times the training, a shared first hidden layer passes the rule by a hair, on one seed.** Ten gets 90.2 ± 3.4% of what it gets alone, where 90 was asked. 96 units in place of 64 don't pass: ten gets 84.3 ± 3.3%. A second seed of the longer one is running, with each goal alone at that seed too.
+
+| | Weights for three goals | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|---:|
+| **Each alone, 60,000 steps** | **155,694** | **21.96** | **3.44 ± 0.09** | **7.8M ± 12%** |
+| Shared, 64 units, 60,000 steps | 62,400 | 21.38 | 2.70 ± 0.08 | 8.5M ± 11% |
+| Shared, 96 units, 60,000 steps | 98,654 | 21.44 | 2.90 ± 0.08 | 7.1M ± 11% |
+| **Each alone, 180,000 steps** | **155,694** | **22.15** | **3.55 ± 0.09** | **9.3M ± 11%** |
+| Shared, 64 units, 180,000 steps | 62,400 | 21.74 | 3.20 ± 0.09 | 5.6M ± 11% |
+
+- **The pass may not last.** Ten's lead over the shorter fit shows in play, but by value lost a move the longer shared one is no better than the wider one, 0.0163 against 0.0165. Training alone goes from 0.0134 to 0.0098 in the same extra steps.
+- **Endless gets 60 ± 10% of its life alone,** above the half asked, and less than at 60,000 steps. By value lost it hardly changed, 0.00147 from 0.00152, so that's likely one network's luck. One seed can't say.
+- **The errors are the pieces' luck only.** One training seed each, so the two tries aren't told apart for ten.
+
+No search, taught by finished players. [The shares](results/shared-layers/third-check.csv), [value lost at four points](results/shared-layers/value-lost-third.csv). `HID=96` and `alone` in [`tools/shared.sh`](tools/shared.sh).
 
 ## Networks for the TurboStack app
 

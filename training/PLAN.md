@@ -1313,6 +1313,27 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - Look-ahead targets are behind for the same hours all the way.
 - These games shared cores with the training and held it back by about half an hour. The four end at about 23:45 UTC. The reading of all eight stays at about 03:00, as Turbo7 finishes the ordinary 304 for Turbo8.
 
+## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
+
+By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read): 44,000 updates from `d1` gave +0.086 ± 0.009 points without search, and slowing.
+
+**Neither part starts unless the gain is there with search:** the ordinary pair at 44,000, in Turbo6's games, ahead of `d1` by over two errors. If not, it's talked over first.
+
+**1. Today's size, twice as long.** Two seeds, 301 and 302, the first two and not the best two.
+- **From their saved states at update 66,000,** the last before their rate falls. The full rate goes on to 132,000, then falls to 3% at 176,000. Nothing else changes. That's 110,000 updates each, about 10.5 hours a core. A saved state goes on under the longer schedule just as it would have under its own (checked for 20 updates from 50,800: the same rows).
+- **A stop at 110,000:** both beside their own networks at 66,000, without search, 400,000 development deals from 46,000,000. If the mean of the two isn't ahead, both stop.
+- **The end:** without search on 400,000 fresh deals from 48,400,000, beside the same two seeds' finished networks at 88,000. **Twice as long gains** if the mean is ahead by over two errors. Then with search on the 20,000 deals from 50,000,000, all four, the same mark.
+- **What I expect:** 0.01 to 0.03 points, if the gains go on shrinking as they have.
+
+**2. The larger network, long enough to tell.** 115,670 weights against 51,898. [6,000 updates of it](#perfect-tens-does-a-larger-network-help-fixed-25-december-1225-utc-before-any-of-it-is-trained-but-a-timing-of-100-updates) were no better than today's size, but that's about where today's size had barely begun to gain.
+- **Two seeds,** from Turbo5's finished networks `turbo5/tens-large-1-6000.bin` and `turbo5/tens-large-2-6000.bin`, seeds 401 and 402, kind deals, 44,000 updates, a rate of .001 falling over the last quarter, 1,000-update averages. A copy of the state is kept at 33,000, so that it can go on at the full rate.
+- **No score is looked at before the end.** Only the training's own rows, for a run that has broken.
+- **The control is today's size after the same core-hours:** the four ordinary seeds at 88,000. By Turbo5's timing a large update takes 1.9 times a small one, so 44,000 large are about 84,000 small. The ratio is timed again on the machine that trains, 100 updates of each side by side, and given with the result. If it's off by over a tenth, today's size is taken at the save nearest the same hours instead.
+- **What isn't even:** the large ones start from 0.569%, after an hour's teaching and two hours of training, and today's from 0.582%, after far more.
+- **The end, without search:** the 400,000 development deals from 46,000,000. If the mean of the two large ones is behind the mean of the four, it stops there, as a network that costs more time a board and is no better can't win with search.
+- **With search, at equal time a move:** 20,000 deals from 50,000,000, against the same four. Both sides use `today`'s settings, and the large ones' pruner keeps less until their average time is no more than 1.05 times today's, timed on the same 200 games by turns before any game that counts. **It's better** if the mean of the two is ahead by over two errors.
+
+**Machines and times:** part 1 on Turbo7's, from about 23:45 UTC to about 10:30 on 26 December, with the stop at about 04:00. Part 2 on Turbo2's, once seed 303 and its searching games are done, from about 02:45 to about 12:30.
 
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
 

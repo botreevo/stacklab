@@ -164,7 +164,9 @@ static float value(Board b,int h){
  return (total+generatorValue(&b,linesFor(&b,h)))/(count+1);
 #endif
 #if TEN
-#if GUESTS
+#if GUESTS==2 // the guests alone
+ return TENPAY*tenChance(guestsSay(&b)/guests);
+#elif GUESTS
  return TENPAY*tenChance((total/1000+guestsSay(&b))/(count+guests));
 #endif
 #ifdef ONE_OF

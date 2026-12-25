@@ -5,12 +5,15 @@
    SHAPE1, SHAPE2, SHAPE3="mass0,replies1,mass1,within1[,replies2,mass2,within2[,...]]"   how each of the three looks: with d more pieces to look at after the next one, `replies` d go on,
                          those within `within` d in the log, and landings are kept until the pruner's odds add up to `mass` d (at most 8 landings, KEEP=n for another number)
    With ONE="3 1", SHAPE1=.95,3,.95,1 it's the counting player, and with ONE="5 1.5", TWO=.03 and SHAPE2=.95,3,.95,1,3,.95,1 today's best.
+   SPLIT="0:fourth12,61:today" with SETTINGS=file searches by the pieces to come instead of ONE to SHAPE3: this one included, from 61 up as the file's line today says, below that as fourth12.
    LEGACY=1 plays by tenplay.c's own code instead (its LOOK=3, or DEEP), to check that.
    A line a game: game,left,made,chance (exact, of the board with `left` to come),luck (how much more the pieces dealt were worth than the average one, by the network, in chance), moves and seconds of its search.
    BANK=file with SHARE=c: boards with over 10 to come, each taken with a chance of its own chance of ten (the network's) over c, at most 1 and at least LEAST (0), for tentime scores.
      tentime scores BANK SETTINGS MODEL     which landing each setting plays on those boards, and what a much bigger search (REF1 to REF3 as SHAPE3; REFTOP="top within") makes of it. SETTINGS lines:
    name top within SHAPE1 [TWO SHAPE2 [THREE SHAPE3]]. A line a board: to come, how much it counts for, then for each setting its landing's chance over the best one's by the big search, and its ms. PART=i,n takes every n-th board.
         MORE=1 adds the board's chance, how likely it was to be taken, and how far the second best landing is behind, by the network and after the second setting's first look
+        Without REF it only says which landing (its number) each setting plays: board,left,count,chance, then landing and ms for each.
+     tentime judge BANK PICKS MODEL     the chance (REF as above) of each landing in such a file, for the boards where they differ. MODEL can be another network than the one that chose.
    TRACE=file: four float32 a move: pieces to come with it, the network's chance before it's dealt, its luck, seconds. A move with 0 to come ends a game. */
 #define TENPLAY_MAIN
 #include "tenplay.c"
@@ -38,9 +41,21 @@ static int searched(const Board*a,const float*v,int m,int n,int most,float withi
  return pick;}
 static void shapeOf(Shape*x,const char*s,int more){int c;memset(x,0,sizeof*x);assert(sscanf(s,"%f%n",x->mass,&c)==1);s+=c;for(int d=1;d<=more;d++){assert(sscanf(s,",%d,%f,%f%n",x->replies+d,x->mass+d,x->within+d,&c)==3);s+=c;}assert(!*s);}
 typedef struct{int h,p;float v,take;Board b;}Taken;
+typedef struct{char name[32];int top;float within,near[2];Shape s[3];}Set;static Set set[256];static int sets;
+static void settingsOf(const char*settings){FILE*f=fopen(settings,"r");assert(f);char line[600];uint64_t id=10;
+ while(fgets(line,600,f)){if(line[0]=='#'||line[0]=='\n')continue;Set*x=set+sets++;char s[3][99];assert(sets<256);x->near[0]=x->near[1]=-1;if(strchr(line,':')){sets--;continue;}int n=sscanf(line,"%31s %d %f %98s %f %98s %f %98s",x->name,&x->top,&x->within,s[0],x->near,s[1],x->near+1,s[2]);assert(n==3||n==4||n==6||n==8);for(int d=0;d<(n-2)/2;d++){shapeOf(x->s+d,s[d],d+1);x->s[d].id=id++;}}
+ fclose(f);}
+static int judge(const char*bank,const char*picks){
+ FILE*f=fopen(picks,"r"),*g=fopen(bank,"rb");assert(f&&g);char line[4000];Shape ref;shapeOf(&ref,getenv("REF"),3);ref.id=5;assert(fgets(line,4000,f));printf("board");int n=0;{char*s=strtok(line,",\n");for(int i=0;s;i++,s=strtok(0,",\n"))if(i>3&&i%2==0)printf(",%s",s),n++;}puts("");assert(n<64);
+ while(fgets(line,4000,f)){int at[64],same=1;Taken t;char*s=strtok(line,",");long k=atol(s);for(int i=1;(s=strtok(0,","));i++)if(i>3&&i%2==0)at[i/2-2]=atoi(s);for(int i=1;i<n;i++)same&=at[i]==at[0];if(same)continue;
+  assert(!fseek(g,k*sizeof t,SEEK_SET)&&fread(&t,sizeof t,1,g)==1);Board a[MAXC];int m=choices(&t.b,t.p,a);printf("%ld",k);for(int i=0;i<n;i++){assert(at[i]<m);printf(",%.7g",lookOn(a+at[i],t.h-1,3,&ref)/TENPAY);}puts("");fflush(stdout);}
+ return 0;}
 static int scores(const char*bank,const char*settings){
- typedef struct{char name[32];int top;float within,near[2];Shape s[3];}Set;static Set set[256];int sets=0,part=0,parts=1;FILE*f=fopen(settings,"r"),*g=fopen(bank,"rb");assert(f&&g);char line[600];uint64_t id=10;if(getenv("PART"))sscanf(getenv("PART"),"%d,%d",&part,&parts);
- while(fgets(line,600,f)){if(line[0]=='#'||line[0]=='\n')continue;Set*x=set+sets++;char s[3][99];assert(sets<256);x->near[0]=x->near[1]=-1;int n=sscanf(line,"%31s %d %f %98s %f %98s %f %98s",x->name,&x->top,&x->within,s[0],x->near,s[1],x->near+1,s[2]);assert(n==3||n==4||n==6||n==8);for(int d=0;d<(n-2)/2;d++){shapeOf(x->s+d,s[d],d+1);x->s[d].id=id++;}}
+ int part=0,parts=1;FILE*g=fopen(bank,"rb");assert(g);if(getenv("PART"))sscanf(getenv("PART"),"%d,%d",&part,&parts);settingsOf(settings);
+ if(!getenv("REF")){Taken t;printf("board,left,count,chance");for(int i=0;i<sets;i++)printf(",%s,%s_ms",set[i].name,set[i].name);puts("");
+  for(int k=0;fread(&t,sizeof t,1,g)==1;k++){if(k%parts!=part)continue;Board a[MAXC];float u[MAXC];int m=choices(&t.b,t.p,a),best=0;if(!m)continue;for(int j=0;j<m;j++){u[j]=value(a[j],t.h-1);if(u[j]>u[best])best=j;}if(u[best]<=0)continue;printf("%d,%d,%.4g,%.4g",k,t.h,t.v/t.take,t.v);
+   for(int i=0;i<sets;i++){struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);memcpy(shape,set[i].s,sizeof shape);int j=set[i].top?searched(a,u,m,t.h-1,set[i].top,set[i].within,set[i].near):best;clock_gettime(CLOCK_MONOTONIC,&t1);printf(",%d,%.3f",j,1e3*(t1.tv_sec-t0.tv_sec)+1e-6*(t1.tv_nsec-t0.tv_nsec));}puts("");}
+  return 0;}
  Shape ref;shapeOf(&ref,getenv("REF"),3);ref.id=5;int most;float within;assert(sscanf(getenv("REFTOP"),"%d %f",&most,&within)==2);
  int more=getenv("MORE")&&atoi(getenv("MORE"));printf(more?"left,count,chance,take,gap,look_gap":"left,count");for(int i=0;i<sets;i++)printf(",%s,%s_ms",set[i].name,set[i].name);puts("");Taken t;
  for(int k=0;fread(&t,sizeof t,1,g)==1;k++){
@@ -51,10 +66,11 @@ static int scores(const char*bank,const char*settings){
   printf("%d,%.4g",t.h,t.v/t.take);if(more){float next=0;for(int j=0;j<m;j++)if(j!=best&&u[j]>next)next=u[j];printf(",%.4g,%.4g,%.4f,%.4f",t.v,t.take,next>0?logf(u[best]/next):99,gaps[1]);}for(int i=0;i<sets;i++)printf(",%.5f,%.3f",w[pick[i]]/top,ms[i]);puts("");fflush(stdout);}
  return 0;}
 int main(int argc,char**argv){
- int scoring=argc==5&&!strcmp(argv[1],"scores");assert(argc==4||scoring);char*mine[]={0,0,argv[argc-1]};setup(3,mine);tenSetup();searchSetup();tenDepth=8;countUpTo(16,20000);held=calloc(1<<HeldBits,sizeof*held);if(scoring)return scores(argv[2],argv[3]);int first=atoi(argv[1]),games=atoi(argv[2]),most=0,legacy=getenv("LEGACY")!=0;float within=0,near[2]={-1,-1},usual=massReplies;
+ int scoring=argc==5&&!strcmp(argv[1],"scores"),judging=argc==5&&!strcmp(argv[1],"judge");assert(argc==4||scoring||judging);char*mine[]={0,0,argv[argc-1]};setup(3,mine);tenSetup();searchSetup();tenDepth=8;countUpTo(16,20000);held=calloc(1<<HeldBits,sizeof*held);if(scoring)return scores(argv[2],argv[3]);if(judging)return judge(argv[2],argv[3]);int first=atoi(argv[1]),games=atoi(argv[2]),most=0,legacy=getenv("LEGACY")!=0;float within=0,near[2]={-1,-1},usual=massReplies;
  if(getenv("ONE"))assert(sscanf(getenv("ONE"),"%d %f",&most,&within)==2);if(getenv("TWO"))near[0]=atof(getenv("TWO"));if(getenv("THREE"))near[1]=atof(getenv("THREE"));if(getenv("KEEP"))pruneReplies=atoi(getenv("KEEP"));
  float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
  for(int i=0;i<3;i++){char name[8];sprintf(name,"SHAPE%d",i+1);char*s=getenv(name);if(!s){assert(i?near[i-1]<0:!most);continue;}shapeOf(shape+i,s,i+1);shape[i].id=i+1;}
+ const Set*by[RACE_H+1]={0};if(getenv("SPLIT")){most=1;settingsOf(getenv("SETTINGS"));char*s=strdup(getenv("SPLIT"));for(s=strtok(s,",");s;s=strtok(0,",")){int from,c;assert(sscanf(s,"%d:%n",&from,&c)==1);int i=0;while(i<sets&&strcmp(set[i].name,s+c))i++;assert(i<sets&&set[i].top);for(int h=from;h<=RACE_H;h++)by[h]=set+i;}assert(by[11]);}
  FILE*trace=getenv("TRACE")?fopen(getenv("TRACE"),"wb"):0;FILE*bank=getenv("BANK")?fopen(getenv("BANK"),"wb"):0;float over_=bank?atof(getenv("SHARE")):0,least_=getenv("LEAST")?atof(getenv("LEAST")):0;puts("game,left,made,chance,luck,moves,seconds");
  for(int g=first;g<first+games;g++){
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0,moves=0;double chance=0,luck=0,spent=0;
@@ -68,6 +84,7 @@ int main(int argc,char**argv){
     else if(legacy||(h<=10&&most)){ // with 10 pieces or fewer left that can't be counted, the counting player's search, as in tenplay.c
      massReplies=usual;float high=-1,least=u[best]*expf(-margin);int pick=best,close=0;for(int j=0;j<m;j++)close+=u[j]>=least;
      if(close>1&&u[best]>0)for(int k=0;k<3&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY||(k&&u[i]<least))break;u[i]=-INFINITY;float v=reply(a+i,h-1,1);if(v>high){high=v;pick=i;}}best=pick;}
+    else if(by[h]){memcpy(shape,by[h]->s,sizeof shape);best=searched(a,u,m,h-1,by[h]->top,by[h]->within,by[h]->near);}
     else if(most)best=searched(a,u,m,h-1,most,within,near);}
    clock_gettime(CLOCK_MONOTONIC,&t1);double took=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);spent+=took;moves++;
    for(int q=0;q<7;q++){if(q==p)top[q]=mine;else{Board c[MAXC];int k=choices(&b,q,c);for(int j=0;j<k;j++){float v=value(c[j],h-1);if(v>top[q])top[q]=v;}}mean+=top[q]/7;}

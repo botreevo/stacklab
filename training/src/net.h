@@ -403,7 +403,13 @@ static void kernelGradient(Net *g, const Table *dt) {
 #endif
 // Train only the dial's inputs and the risk output: selfprice's FREEZE=1. The rest gets no gradient, so it stays to the last bit.
 static int onlyDial;
+#if TOGETHER
+#include "together.h"
+#endif
 static void update(Net *g){
+#if TOGETHER
+ together(g);
+#endif
 #if DIAL && SPATIAL
  if(onlyDial){static Net all;all=*g;memset(g,0,sizeof *g);memcpy(g->dense[Spatial],all.dense[Spatial],16*sizeof g->dense[0]);memcpy(g->win,all.win,sizeof g->win);}
 #endif

@@ -1419,6 +1419,8 @@ By Turbo8, asked by the coordinator: idea 2 of Turbo7's paper above. On stored b
 - **Closed if** the deciding split, or the ceiling, adds under 1% more tens after scaling. **Otherwise** a game test is proposed, if the gain is also over two errors. If it's over 1% but not over two errors, that's said, and the coordinator decides.
 - **Expected:** 0.5 to 1%, closed.
 
+**Done (25 December, 23:26 UTC): closed,** +0.1 ± 0.7% on the half kept for the test. A split by pieces to come, a side reading, is a lead: [results](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might).
+
 ## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
 
 By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read): 44,000 updates from `d1` gave +0.086 ± 0.009 points without search, and slowing.
@@ -6171,7 +6173,7 @@ A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. 
 
 **Read out 25 December, 22:50 UTC: both seeds pass, by 3.3 and 3.2 ± 0.25 pieces, but part of what they do is no use: they top out on purpose.** Topped out 6.9 and 6.6% against the rule's 2.3%, and over half of those before the first Tetris. When a race starts badly, starting over is worth more by the objective than playing on, so the network stacks one column to the top in a few pieces. In the real mode that ends the race. [The test](results/race-to-ten/first-test.csv).
 
-### Again, with a top-out that never pays (fixed 25 December, 23:00 UTC, before its training and before any game of its test)
+### Again, with a top-out that never pays (fixed 25 December, 22:55 UTC, before its training and before any game of its test)
 
 **The price:** a top-out costs starting over and 150 pieces more, about a second race. `EXTRA=150` in [`src/totens.c`](src/totens.c). By a look on 3,000 deals from 400,000, giving seed 1's network that price only when it plays already stops it: topped out 2.8%, not 7.7%, where the rule's player has 2.4%, and still 2.9 ± 0.7 pieces fewer to a finish. Prices of 50, 150 and 500 play alike. [All of them](results/race-to-ten/price-look.csv).
 
@@ -6181,6 +6183,21 @@ A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. 
 
 - **A network passes** if it saves at least 1.5 pieces by over three standard errors, and its share topped out isn't above the rule's by over two standard errors.
 - **The one with the fewest pieces to a finish among those that pass goes to the app.** If none does, the rule is the answer.
+
+**Read out 25 December, 23:33 UTC: both new seeds pass.** 1.9 ± 0.2 pieces fewer to a finish than the rule's player, and topped out 0.7% against 2.1%. The first round's network, given the price only in play, saves 3.2 ± 0.2, but tops out in 2.5%, 2.9 standard errors above the rule's, so it fails that part. Seed 2 goes on to the next test as the priced one, by 0.01 of a piece. [The test](results/race-to-ten/second-test.csv).
+
+### Messy boards, and an honest number of pieces (fixed 25 December, 23:03 UTC, before the training below and before any game of its tests)
+
+The race network is also to advise people, whose boards are often messy, and self-play from an empty board hardly ever visits those. A look at 1,500 games of the first network from boards made by careless play, with 1 to 10 Tetrises to go, found one that played on for 509 pieces while it kept saying 50 to 70 were to come.
+
+**Trained on them too:** as the priced networks, but half of the 64 games played at once start on boards after 5 to 25 careless landings, with 1 to 10 to go (`mess` and `FROM` in [`src/totens.c`](src/totens.c), 60,000 boards from seed 78). Seeds 1 and 2, 6,000 updates.
+
+**Tests, with the app's search, read once:** 20,000 fresh deals from 4,000,000 from an empty board, and 20,000 other careless boards, seed 77. For the rule's player, the best priced network and both of these.
+
+- **A network trained on messy boards goes to the app** if from an empty board it still passes as above, and isn't slower than the best priced one by over two standard errors, and on careless boards it's faster than that one by over three. The better of two by the careless boards. Otherwise the priced one goes.
+- **Never topping out by choice:** counted on the careless boards, every landing that tops out although another one doesn't. If there are any, the app should rule such landings out, and the test is played again so.
+
+**The number shown:** the network's own output holds 150 more for every top-out. A second output on the same last layer, [`tools/racetrue.py`](tools/racetrue.py), is fitted to the pieces that really came, restarts counted and nothing extra. It's checked on held-out games, by Tetrises to go and by what it says. It counts as true if it's within 3 pieces or three standard errors for each number to go.
 
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
@@ -6267,3 +6284,34 @@ Approved by the coordinator. Turbo3. [Lessons from the network's own deeper look
 - **If it passes:** games exactly as fixed before: both seeds with today's search on the 20,000 deals from 50,000,000 beside `d1`; one extension to the 40,000 from 59,100,000 if it's between one and two errors; time a move by turns.
 - **If this gives nothing either,** I'll say that better values for a network of this size look close to used up at this search.
 - **What I expect:** the gate passes, with 10 to 15% off the squared error, and 0 to 2% more tens in games.
+
+## One shared first layer: does search make up what it loses? (25 December, 23:08 UTC, before any of these games)
+
+[Turbo1's shared networks](RESULTS.md), taught by finished players: kernel, row, column and board reading the same for all three goals. Without search they keep 98%, 98% and 77% of what networks taught alone make. Nothing is trained here.
+
+**Networks, two seeds of each:** `models/shared/{t340,ten,live}-long-s1` and `-s2`; the same taught alone for the same 180,000 steps; the finished player that taught each goal.
+
+- **Tens:** today's search, the 20,000 deals from 50,000,000, luck out, game by game against `d1` and today's network there (both already played).
+- **340:** the best player's search (`tools/recordplayer.env`, `tools/together.env`), blocks 348 to 363, 4,096 races each, luck out, against the best player's stored races on the same pieces. Its small pruner was made for other networks, so the two shared seeds also race on blocks 348 to 351 with a pruner that cuts less (`PRUNE=99,.95 HOLES_KEEP=.95`). If that's better by over 0.1 Tetrises, the pruner doesn't suit them and I say so.
+- **Endless:** best 3 above log risk -10, lives estimated by `tools/raredeaths.py`, seeds 1 and 2, if one network takes under half an hour.
+
+**What counts, each goal:** the mean of the two shared seeds against the mean of the two alone. Search makes up the loss if the shared pair is within 1% at tens and 340 and within 10% at endless, or within two errors where the error is larger than that; then I say "not told apart" rather than "equal". The gap to today's best is given beside it.
+
+**What I expect:** tens level with the pair alone, near 1.1%. At 340, 0.2 to 0.3 Tetrises behind the pair alone, as most of a value error of 0.004 survives the search. Endless still behind.
+
+## Perfect tens: the free time spent by pieces to come (fixed 25 December, 23:44 UTC, before any of its boards was made)
+
+Turbo8, asked by the coordinator. [Splitting the search time by pieces to come](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might) was a lead, and the fast program leaves today's search 1.2 ms under the 4.4 ms it used to take. Together, are they worth games?
+
+- **The switch:** `SPLIT` in [`src/tentime.c`](src/tentime.c), or a line like `late60 0:fourth12,61:today` in [`tools/tentime.txt`](tools/tentime.txt). Checked: 200 games with `0:today` are byte for byte today's (times aside), and so are today's with the program before.
+- **Three splits, named now:**
+  - `late60`: `fourth12` with up to 60 to come, today's above.
+  - `late25`: `fourth40` with up to 25, today's above.
+  - `late20`: `fourth40` with up to 20, `fourth12` to 45, today's above.
+- **Nothing cheaper early.** I had meant to try it, but on the old boards every split with `near3` above 60 lost as much there as it gained later.
+- **Time:** at most 4.4 ms where today's is 3.17, so 1.39 times today's, on the same games by turns, one job at a time. Tried on 150 development games before this was fixed: `late60` 1.29, `late20` 1.34. `fourth40` with up to 30 came to 1.43 and was too slow, so it's 25. A split over 1.39 on the last timing is out.
+- **Boards:** from 24,000 fresh games from 59,300,000 by `ten-ending-3` with today's search, drawn by their chance of ten over .015, about 100,000. The 12,637 old ones aren't used.
+- **The judge** is the bigger search of last time, but ending in the average of `C7`, `L2` and `R8`: networks from random weights, of three other shapes and no kin of `ten-ending-3`. On judged positions their average is nearer the truth than `d1` alone (typical error 3.69% against 3.84%). Judged by `ten-ending-3` itself too, for information: if that says much more, the doubt about the old judge was right.
+- **In games:** the gain on paper as a share of `fourth40`'s on the same boards, times the 6.4% that `fourth40` won in games. That 6.4 has its own error, ±1.6, given beside but not in the test.
+- **`n28` beside them,** one wider search for the whole game that fits in 4.4 ms. If it does as well, the gain is the time's and not the split's. It isn't a candidate.
+- **Read once.** Errors by drawing whole games again. If the best split promises 1.5% or more and its gain is over two errors, it's played: 120,000 games, the 60,000 stored from 57,000,000 for today's search and 60,000 fresh for both, read once, with the plan for them fixed first. If not, this is closed. The best of three is flattered a little.

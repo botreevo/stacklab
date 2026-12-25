@@ -6,6 +6,10 @@
    totens rule PLAYER FIRST GAMES OUT     from a counting network, the rule file that makes it a network of the kind below, by GAMES games from each number to go
    EXTRA=n: a top-out costs n pieces besides the race that starts over. SHOW=1 prints every board after a landing, and the pieces still expected
    PLAYER is NET.bin:A:B, a network that counts Tetrises, told that A x Tetrises to go + B pieces are left, or NET.bin:FILE.rule, a network of this kind
+   totens mess PLAYER SEED BOARDS -       boards after 5 to 25 careless landings: to go, then 20 rows of 3 hex digits. A landing is drawn with chance e^(worth/T), T .3, 1 or 3
+   FROM=FILE, with play: game n starts on the file's board n (counted round). ODD=1 also counts, at the end of a line: the starting height, landings that topped out although another
+   didn't, and moves. DUMP=FILE keeps one board in 8 after a landing: int32 game, pieces so far, to go; then the last hidden sums and the output, for tools/racetrue.py
+   FROM=FILE, with train: half the boards played at once start their games on the file's boards, and the rest on empty ones
    LOOK=n: the best n landings are judged again by the mean over all seven next pieces of the best reply, as the app does. 0: the best landing at once
 
    A network of this kind has the same shape. Its input for pieces left is fed told[Tetrises to go]. If U is what it says of a board, the pieces still expected are
@@ -47,13 +51,29 @@ static float best(const Board *b,int piece,int go,int left,Board *to){
   k=pick;}
  if(to)*to=a[k];return u[k];
 }
-static int show;
+static int show,odd,careless;static FILE *dump;static int starts;static struct {int go;Board b;} *from;
+static Board board60(const char *r){Board b={0};for(int y=0;y<20;y++){int v;assert(sscanf(r+3*y,"%3x",&v)==1);for(int x=0;x<10;x++)if(v>>(9-x)&1)flip(&b,y,x);}return b;}
+static void settings(void){
+ extra=getenv("EXTRA")?atof(getenv("EXTRA")):0;show=getenv("SHOW")!=0;odd=getenv("ODD")!=0;if(getenv("DUMP"))assert(dump=fopen(getenv("DUMP"),"wb"));
+ if(getenv("FROM")){FILE *f=fopen(getenv("FROM"),"r");assert(f);char r[80];int k;from=malloc(sizeof *from*1000000);while(fscanf(f,"%d %60s",&k,r)==2){from[starts].go=k;from[starts++].b=board60(r);}fclose(f);assert(starts);}
+}
+static void keep(const Board *b,int g,int t,int go){
+ Cache c;Board x=*b;x.horizon=told[go];float y=cached(&x,&s.target,&c);(void)y;y=forward(&x,&s.target,&slow,&c);int h[3]={g,t,go};fwrite(h,4,3,dump);fwrite(c.sum,4,D,dump);fwrite(&y,4,1,dump);
+}
+static void mess(unsigned seed,int many){
+ Pieces p={seed};static const float temps[3]={.3f,1,3};
+ for(int i=0;i<many;){
+  int go=1+i%Goal,m=5+(int)(21*uniform(&p));float T=temps[(int)(3*uniform(&p))];Board b={0};int dead=0;
+  while(m--&&!dead){Board a[MAXC];float u[MAXC];int n=landings(&b,nextPiece(&p),go,told[go]-1,a,u);double top=-1e9,sum=0;for(int j=0;j<n;j++)if(u[j]>top)top=u[j];
+   for(int j=0;j<n;j++)sum+=exp((u[j]-top)/T);double r=uniform(&p)*sum;int k=0;for(;k<n-1;k++)if((r-=exp((u[k]-top)/T))<0)break;b=a[k];dead=b.finished;b.score=b.linesCleared=b.tetrises=0;}
+  if(dead)continue;printf("%d ",go);for(int y=0;y<20;y++)printf("%03x",b.rows[y]);puts("");i++;}
+}
 static void play1(int go,long first,int games){
  for(int g=0;g<games;g++){
-  Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int k=go,t=0,other=0,cells=0,dead=0;
-  while(k&&!dead&&t<20000){Board a;best(&b,nextPiece(&p),k,told[k]-1,&a);t++;dead=a.finished;if(a.tetrises)k--;else other+=a.linesCleared;b=a;if(show){printf("piece %d, %d to go, expected %.1f%s\n",t,k,k&&racer?-worthNow(&b,k)*each:0,dead?", topped out":"");for(int y=0;y<20;y++)if(b.rows[y]){for(int x=0;x<10;x++)putchar(getCell(&b,y,x)?'#':'.');puts("");}}}
+  Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int k=go,t=0,other=0,cells=0,dead=0;careless=0;if(from){b=from[(first+g)%starts].b;k=from[(first+g)%starts].go;}int began=k,high=maxHeight(&b);
+  while(k&&!dead&&t<20000){Board a;int piece=nextPiece(&p);best(&b,piece,k,told[k]-1,&a);t++;dead=a.finished;if(odd&&dead){Board z[MAXC];float u[MAXC];int n=landings(&b,piece,k,told[k]-1,z,u);for(int i=0;i<n;i++)if(!z[i].finished){careless++;break;}}if(a.tetrises)k--;else other+=a.linesCleared;b=a;if(dump&&k&&!dead&&(first+g+t)%8==0)keep(&b,first+g,t,k);if(show){printf("piece %d, %d to go, expected %.3f%s\n",t,k,k&&racer?-worthNow(&b,k)*each:0,dead?", topped out":"");for(int y=0;y<20;y++)if(b.rows[y]){for(int x=0;x<10;x++)putchar(getCell(&b,y,x)?'#':'.');puts("");}}}
   for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);
-  printf("%ld,%d,%d,%d,%d,%d\n",first+g,!k,t,go-k,other,cells);
+  printf("%ld,%d,%d,%d,%d,%d",first+g,!k,t,began-k,other,cells);if(odd)printf(",%d,%d",high,careless);puts("");
  }
 }
 static void makeRule(long first,int games,const char *out){
@@ -75,9 +95,9 @@ static void trainer(char **v){
    int j=at;at=(at+1)%Streams;Board b=on[j],seven[7];float sum=0;int k=go[j];
    for(int p=0;p<7;p++){float u=best(&b,p,k,0,seven+p);sum+=(k==1&&seven[p].tetrises?0:u)/7;}
    got[i].b=b;who[i]=k;value[i]=worthNow(&b,k);hope[i]=sum-1/each;then[i]=-1;if(last[j]>=0)then[last[j]]=i;
-   Board a=seven[nextPiece(&stream[j])];pieces++;last[j]=i;
+   Board a=seven[nextPiece(&stream[j])];pieces+=!starts||j&1;last[j]=i;
    if(a.tetrises)k--;
-   if(a.finished||!k){tries++;wins+=!a.finished;a=(Board){0};k=Goal;last[j]=-1;}
+   if(a.finished||!k){if(!starts||j&1){tries++;wins+=!a.finished;}a=(Board){0};k=Goal;last[j]=-1;if(starts&&!(j&1)){int w=(int)(uniform(&own)*starts);a=from[w].b;k=from[w].go;}}
    a.score=a.linesCleared=a.tetrises=a.finished=0;on[j]=a;go[j]=k;
   }
   for(int i=N-1;i>=0;i--){got[i].y=hope[i]+(then[i]>=0?TRACE*(got[then[i]].y-value[then[i]]):0);} // the luck of the pieces is out already
@@ -97,6 +117,6 @@ static void trainer(char **v){
  }
 }
 int main(int c,char **v){
- extra=getenv("EXTRA")?atof(getenv("EXTRA")):0;show=getenv("SHOW")!=0;assert(c==6);init(c>3?atoi(v[3]):1);player(v[2]);if(racer)emptyWorth();ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;
- if(!strcmp(v[1],"rule"))makeRule(atol(v[3]),atoi(v[4]),v[5]);else if(!strcmp(v[1],"play"))play1(atoi(v[3]),atol(v[4]),atoi(v[5]));else trainer(v);
+ settings();assert(c==6);init(c>3?atoi(v[3]):1);player(v[2]);if(racer)emptyWorth();ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;
+ if(!strcmp(v[1],"rule"))makeRule(atol(v[3]),atoi(v[4]),v[5]);else if(!strcmp(v[1],"mess"))mess(atoi(v[3]),atoi(v[4]));else if(!strcmp(v[1],"play"))play1(atoi(v[3]),atol(v[4]),atoi(v[5]));else trainer(v);
 }

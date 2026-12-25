@@ -3112,6 +3112,24 @@ Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as the benchmark,
 
 Network `models/tetris-s40-60-40-160-steady40-103-short.bin`, played at 4,195,917,086 points a life (3,496,598 Tetrises), from its [rate table](results/endless-larger/rates.csv). [Lives](results/endless-larger/lives.csv), [at 7,000 updates](results/endless-larger/lives-at-7000.csv), [times](results/endless-larger/timing.csv), [play](results/endless-larger/play.csv), [starts](results/endless-larger/starts-at-4000.csv), [log](results/endless-larger/log-103.csv). Rules in [PLAN.md](PLAN.md).
 
+#### Two players for the app: a forecast on the same body, and what a move costs
+
+**Tetrises in the next 100 pieces can be read off a finished player's last layer, right at every height, and the loss in that forecast is an honest price for a move. The loss in the player's own value isn't: it overstates a careless player's mistakes 8 to 20 times.** 25 December. Two networks of 51,898 weights, played with the app's search (best 3, one ahead, every reply): `tetris-s16-24-16-64-steady40-61-short.bin` for endless play and `tetris-rc-longer-dial-1.bin`, its dial fixed at 772,496 points a life, for matches.
+
+| | Endless | 10,000-piece |
+|---|---:|---:|
+| Tetris rate | 40.3% | 65.9% |
+| Life | 9.3M Tetrises (7.6–11.4M), by replay on two seeds | 3 deaths in 2.15M pieces |
+| Forecast against what came, all test boards | 2.713, 2.710 ± 0.010 | 5.015, 4.977 ± 0.015 |
+| With 15 rows, where about 40% die within 100 pieces | 0.66, 0.64 | 2.05, 2.05 |
+
+- **The forecast** is a third weighing of the 64 numbers the points and the risk are read from, fitted by least squares. The 10,000-piece one reads high by 0.04 ± 0.015.
+- **What moves cost:** 15,000 moves of three careless players, each that wasn't the best played on from both landings. Where the forecast says 0.05, 0.15 and 0.36 Tetrises, 0.05 ± 0.02, 0.17 ± 0.02 and 0.35 ± 0.03 came. The 10,000-piece player had 3,600 moves, too few to say as much, and they agree.
+- **A player with its well on the left is charged 1.6 and 2.5 times too much,** as both networks keep theirs on the right. Valuing each board both ways round and taking the better cures it.
+- **Not known:** how any of this is for people's boards. The careless players are the networks themselves, choosing loosely.
+
+[How to read the files, and every table](app/README.md#the-endless-player). [Data](results/app-players), [`endlessapp.c`](src/endlessapp.c), [`appforecast.py`](tools/appforecast.py).
+
 #### How small can the 40% endless network be? None shown to match the full size, but 27 KB gets far
 
 **At equal time and a 40% Tetris rate, no smaller network is shown to live as long as the 115,670-weight benchmark.** At about 80 µs a move all three are worse. At about 105 µs two are worse, and 51,898 weights isn't settled: 0.79 times the benchmark's life (0.58–1.07) once the benchmark searches as well as it can there. The smallest, 13,342 weights or 27 KB at 16 bits, still makes 7.0M Tetrises a life.

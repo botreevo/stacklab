@@ -14,8 +14,12 @@ def landings(rows, piece):
     return out
 def over(rows): return int(rows[:15], 16) > 0  # anything above 15 rows ends the game
 def worth(rows, tetris): return DEAD if over(rows) else 1200 * tetris + endless_worth(w, rows, PRICE)[0]
-def ahead(rows, tetris):  # one piece further: LOOK x the average over the next piece of its best reply
-    return DEAD if over(rows) else 1200 * tetris + LOOK * sum(max([worth(*x) for x in landings(rows, q)], default=DEAD) for q in range(7)) / 7
+def ahead(rows, tetris):  # one piece further: LOOK x the average over the next piece of its best reply. And F there: Tetrises made on the way + the average F after those replies
+    if over(rows): return DEAD, 0
+    v = f = 0
+    for q in range(7):
+        r = max(landings(rows, q), key=lambda x: worth(*x), default=None); ok = r and not over(r[0]); v += worth(*r) if ok else DEAD; f += r[1] + endless_worth(w, r[0], PRICE)[3] if ok else 0
+    return 1200 * tetris + LOOK * v / 7, tetris + f / 7
 def careless(seed, moves, T):  # a messy player's board
     g = random.Random(seed); b = '0' * 60
     for _ in range(moves):
@@ -33,7 +37,7 @@ if __name__ == '__main__':
     out = []
     for name, b, p in boards:
         if b is None: b = open(os.environ['OWN']).read().split(',')[0]
-        v, q, r = endless_worth(w, b, PRICE); c = landings(b, p); alone = [worth(*x) for x in c]; order = sorted(range(len(c)), key=lambda i: -alone[i])[:3]; a = {i: ahead(*c[i]) for i in order}; best = max(order, key=lambda i: a[i])
-        out.append(dict(name=name, rows=b, piece=Pieces[p], points=float('%.8g' % q), log_risk=float('%.8g' % r), V=float('%.8g' % v), best_three=[dict(rows=c[i][0], tetris=c[i][1], alone=float('%.8g' % alone[i]), one_ahead=float('%.8g' % a[i])) for i in order], picked=c[best][0]))
+        v, q, r, f = endless_worth(w, b, PRICE); c = landings(b, p); alone = [worth(*x) for x in c]; order = sorted(range(len(c)), key=lambda i: -alone[i])[:3]; a = {i: ahead(*c[i]) for i in order}; best = max(order, key=lambda i: a[i][0])
+        out.append(dict(name=name, rows=b, piece=Pieces[p], points=float('%.8g' % q), log_risk=float('%.8g' % r), V=float('%.8g' % v), F=float('%.8g' % f), best_three=[dict(rows=c[i][0], tetris=c[i][1], alone=float('%.8g' % alone[i]), one_ahead=float('%.8g' % a[i][0]), F_ahead=float('%.8g' % a[i][1]), tricks_lost=float('%.8g' % max(0, a[best][1] - a[i][1]))) for i in order], picked=c[best][0]))
         print(name, *[format(int(b[3 * i:3 * i + 3], 16), '010b').replace('0', '.') for i in range(20) if int(b[3 * i:3 * i + 3], 16)], sep='\n'); print(out[-1])
     json.dump(dict(price=PRICE, dead=DEAD, look=LOOK, boards=out), open(NAME + '-examples.json', 'w'), indent=1)

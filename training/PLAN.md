@@ -4735,6 +4735,26 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
   2. *For the time:* at 8, 24 or 64 playouts a landing, noise included, it has less error than the best look-ahead that takes no more time.
 - **If only the first holds** it may still teach, as a network averages over many boards. I report that and ask before training anything.
 
+**Read 25 December, 16:20 UTC: both hold, but the second only at 64 playouts a landing, which is dear.** 1,286 positions with 3,459 good landings. Error is the typical miss, in % of the chance; ± from resampled positions.
+
+| Values, all by `d1` | ms a landing | Error by the judge | By the full judge |
+|---|---:|---:|---:|
+| Its value | 0.001 | 5.7 ± 0.3 | 6.5 ± 0.9 |
+| One piece on, `d1`'s own targets | 0.11 | 3.5 ± 0.2 | 4.6 ± 1.3 |
+| Two on | 0.75 | 2.7 ± 0.1 | 4.1 ± 1.7 |
+| Three on | 8.8 | 2.4 ± 0.1 | 3.9 ± 1.8 |
+| Three-piece playouts: 8, 24, endless | 5.9, 18, | 2.5, 2.2, **2.0 ± 0.2** | 4.1, 3.9, 3.8 |
+| Six-piece playouts: 8, 24, 64, endless | 12, 37, 98, | 3.6, 2.4, 2.0, **1.6 ± 0.1** | 4.9, 4.1, 3.9, 3.7 |
+| Twelve-piece playouts: 24, 64, endless | 71, 190, | 3.6, 2.6, **1.8 ± 0.2** | 4.7, 4.0, 3.5 |
+
+- **1 holds:** with their noise out, six pieces are nearer the truth than one piece on, by 7.7 errors (4.1 by the full judge).
+- **2 holds, just as written:** at 64 playouts they beat three pieces on by 3.5 errors. The full judge can't tell them apart (0.5 errors). At 24 they're level, and at 8 they're worse.
+- **So the averages do know something that looking ahead doesn't,** but one landing costs as much as about 900 values one piece on.
+- **Not planned, seen afterwards:** three-piece playouts look like the better buy. One takes half as long as one of six pieces and has half the noise, for a little more error left at the end. If this goes on to training, how many playouts and how long is a choice to make on other boards.
+- **Leaning towards playouts:** the judge ends in the values of a relative of `d1` after 12 pieces, so it may favour whatever agrees with that. The full judge doesn't, and points the same way for the first mark.
+
+[Every figure](results/tens/loss/teachers.csv), [`tools/tenteachers.py`](tools/tenteachers.py).
+
 The draft as it stood:
 
 By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.

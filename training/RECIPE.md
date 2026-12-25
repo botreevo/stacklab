@@ -879,7 +879,7 @@ Before its playouts the recipe's network is [0.24 behind](#the-whole-command-fro
 | The record player's search settings | about 0.04 for the record player | being tested |
 | Teachers with five times the arithmetic | what the record network grew from | about 23 core-hours each |
 
-[The two tests](PLAN.md#two-tests-on-the-recipes-gap-at-340-pieces-fixed-25-december-0548-utc-before-any-price-playout-or-race-of-them) are planned.
+[The two tests](PLAN.md#two-tests-on-the-recipes-gap-at-340-pieces-fixed-25-december-0546-utc-before-any-price-playout-or-race-of-them) are planned.
 
 #### A shorter pruner step
 

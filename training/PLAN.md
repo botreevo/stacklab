@@ -4982,7 +4982,7 @@ Asked by the coordinator. The [first check](#do-the-long-lives-estimates-hold-fo
 
 **What neither can show:** as before, whether it still holds where lives are hundreds of times longer.
 
-## Two tests on the recipe's gap at 340 pieces (fixed 25 December, 05:48 UTC, before any price, playout or race of them)
+## Two tests on the recipe's gap at 340 pieces (fixed 25 December, 05:46 UTC, before any price, playout or race of them)
 
 By Turbo10, approved by the coordinator. The simple recipe is [about 0.24 Tetrises a race behind the record player](RECIPE.md#why-it-stands-024-behind-the-record) and no single addition looks likely to close most of it. These try the two with something left. Both with search, 340 pieces, development blocks 0–31, 8,192 races a player, once, luck out by taught seed 1, each pair in equal time a move to within 0.02 by the clock (256 races of block 60, taking turns), set before any score. [`tools/gap340.sh`](tools/gap340.sh).
 

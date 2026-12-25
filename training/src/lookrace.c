@@ -17,7 +17,11 @@
 #if !MORE_ON_HOLES
 static int moreHere;
 #endif
-static void forgetIf(int changed){if(changed)memset(memo,0,sizeof memo);} // what is remembered holds for one share of the odds
+static void forgetIf(int changed){
+#if MEMO
+ if(changed)memset(memo,0,sizeof memo);
+#endif
+ (void)changed;} // what is remembered holds for one share of the odds
 enum {Most=10};static int top;static float margin=120,within=35,deep=.95,farther=.95,line[4],usual;static int looking;static long close_,changed,looked;
 static float env(const char *n,float d){return getenv(n)?atof(getenv(n)):d;}
 static Board lookFurther(Board b,int piece,int h,Board chosen,int *pick){
@@ -73,7 +77,7 @@ int main(int argc,char **argv){
  for(int j=atoi(argv[1]);j<=atoi(argv[2]);j++)for(int i=from;i<=to;i++){
   Pieces r={47319980+j*256+i};Board b={0};int h=RACE_H,nes=0;static const int rule[5]={0,40,100,300,1200};clock_t start=clock();close_=changed=looked=0;
   for(;h>0&&!b.finished;h--){
-   int piece=nextPiece(&r);Board before=b,chosen=first&&h>1?closeOnly(b,piece,h):decide(b,piece,h);
+   int piece=nextPiece(&r);Board before=b,chosen=looking&&first&&h>1?closeOnly(b,piece,h):decide(b,piece,h);
    if(looking&&!first&&h>1&&!chosen.finished)chosen=lookFurther(b,piece,h,chosen,&pick);
    b=chosen;nes+=rule[b.linesCleared-before.linesCleared];
    if(times){

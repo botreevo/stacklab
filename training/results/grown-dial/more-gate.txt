@@ -1,0 +1,11 @@
+record player: 690.8 luck out, 690.5 as played, 76 ended early
+results/grown-dial/more-5-97.csv: 692.6 luck out, 693.2 as played, 86 ended early
+  lead: +1.81 +/- 0.93, ten largest races hold 33% of the variance
+results/grown-dial/more-6-97.csv: 690.7 luck out, 690.3 as played, 78 ended early
+  lead: -0.12 +/- 1.00, ten largest races hold 44% of the variance
+results/grown-dial/more-7-97.csv: 692.1 luck out, 694.7 as played, 64 ended early
+  lead: +1.32 +/- 0.86, ten largest races hold 40% of the variance
+GATE, mean of all: +1.00 +/- 0.76, ten largest races hold 38% of the variance
+  as played: +2.19 +/- 2.39, ten largest races hold 54% of the variance
+seeds differ by 1.01 (standard deviation)
+fails

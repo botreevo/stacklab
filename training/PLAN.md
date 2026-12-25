@@ -4572,7 +4572,7 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 
 **Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).
 
-## Strengths for every luck level, and perfect tens under the approved design (fixed 25 December, 00:20 UTC, before any game at these settings but a test of the program on 40)
+## Strengths for every luck level, and perfect tens under the approved design (fixed 25 December, 00:15 UTC, before any game at these settings but a test of the program on 40)
 
 Andrew has approved a design for luck. This measures two things it needs. Nothing is built from here, and how best to spend push isn't looked at.
 

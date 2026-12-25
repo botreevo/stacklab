@@ -10001,7 +10001,7 @@ Without search, 60,000 steps for each goal's top, one seed. The three programs t
 | The first hidden layer | 13.28 | 0.03 ± 0.01 | 8,700 ± 7% |
 
 - **Training on more goals does make a better part to build on.** At the first cut, each goal does better on two goals' part than on either one's alone, except endless, which gets 0.9M on 340 and ten's and [2.5M on 340's](#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part).
-- **After an eighth of the steps** the third goal loses 0.017, 0.037 and 0.0038 of value a move at the first cut (340, ten, endless), where training alone from random weights loses 0.015, 0.036 and 0.0023. At the second cut it's 3 to 4 times as much.
+- **After an eighth of the steps** the third goal loses 0.017, 0.037 and 0.0038 of value a move at the first cut (340, ten, endless), where training alone from random weights loses 0.015, 0.036 and 0.0023. At the second cut it's 2.7 to 3.7 times what training alone loses.
 - **So a goal has to be in when the shared part is trained.** Freezing it for goals still to come doesn't work with these three and this size.
 - **What isn't told apart:** the two cuts for endless, and either from alone. Neither is any difference under a tenth of the way, with one training seed.
 - **Not equal training for the shared part:** it hears three goals' boards, three times what a network alone does. The errors are the pieces' luck only.

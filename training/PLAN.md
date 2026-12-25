@@ -2940,6 +2940,16 @@ By Turbo5, asked by the coordinator. Research only. [Turbo8's rule](#unlikelines
 - **Its push isn't the level's.** Matched on average luck, it's close at +1 (.041 against .0425) and over from +2 up: .10 against .085, then .29 against .2125 at +5 and .65 against .425 at +10.
 - [All figures](results/luck/budget/smooth-k-played.csv).
 
+## The three hunt rules with a weaker player (fixed 25 December, 12:15 UTC, before any of its hunts)
+
+By Turbo5, asked by the coordinator. The dealers don't change and still read the strong player's fair chance, so that chance is too hopeful for whoever is playing. It says nothing about people.
+
+- **Players:** *strong*, the usual one with 1.5 ms of search. *No search*, the same network. *Slips*, no search and any landing at all on 1 move in 100, so about 63% of 100-piece hunts have a slip. The slips fall on the same moves under every rule.
+- **Rules:** the approved design, the push budget (`small-2-tied.bin`) and [the K curve](#the-closed-form-in-hunts-on-one-smooth-curve-through-0-fixed-25-december-1156-utc-before-any-hunt-on-it), at +2, +5 and +10. 1,000 hunts each on deals 670,000 on, the same for all.
+- **Spends what it should:** the approved design's push a deal within 10% of the level's; the push budget never over its budget a hunt, with what's left unspent shown; the K curve has promised only an average with the strong player, so its luck is shown beside that.
+- **Runs away** means a 95th percentile of 1 in N over twice that with the strong player.
+- **Reported:** tens, 1 in N, noticeable deals, the strongest deal. No rule is changed after.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 **Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).

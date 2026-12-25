@@ -5060,6 +5060,13 @@ By Turbo5, asked by the coordinator: the first candidate under [target B](#what-
 - **If it wins:** +2 and +5 again with a weaker player: the same network taking its best landing at once, and any landing at all on 1 move in 50. Both rules get strengths of their own for that player, so the push is equal again. 20,000 games a cell.
 - **Beside it:** luck dealt (1 in N, N being the exponential of a hunt's average sum of ln(odds dealt over fair odds)), the share of the push by pieces to come, how many choices a hunt has, and the time a deal takes.
 
+**Changed, 25 December, 07:35 UTC, with K fitted and before any game of the comparison:**
+
+- **The app doesn't wait for this.** By Andrew's choice Stackery already has 1 + K q at +1 to +5, with K = 6.2, 16, 30, 48 and 72, and the design from +6. On the 3,000 games those give the push to within 3% at +1 and 1% at +2 to +5.
+- **A third rule joins on the same games, at +1, +2, +5 and +10:** Turbo8's x = a q / (q + c), less its average, a = 1.75 + level / 4, c set by play at nine levels from +1 to +12 on the games from 600,000 on. It's judged against the design by the rule above, at those four levels.
+- **The weaker player comes last.** Rates of tens inform; a level is its push.
+- K for the comparison: 6.0, 15.9, 72.7, 414 and 30,500.
+
 **Expected:** a small win at low levels. The rule would be exactly the best if push were charged as a sum of log-likelihood ratios. It's charged as a mean square per choice, so it could also lose at high levels, where a large K puts a lot of push on a few deals.
 
 **Cost:** about 8 core-hours. [`src/pushten.c`](src/pushten.c) with `WORTH=tilt`, [`tools/pushluck.sh`](tools/pushluck.sh) with `ten3 K 3 tilt`.

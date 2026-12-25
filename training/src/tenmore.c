@@ -8,10 +8,6 @@
 #define TENPLAY_MAIN
 #include "tenplay.c"
 #include <math.h>
-static float curveLn[32],curveW[32];static int curves;
-static double ends(const Board*b){float v;if(tenKnown(b,10,&v))return 12.25*v;double s=0;Board a[MAXC];for(int q=0;q<7;q++){int m=choices(b,q,a);float top=0;for(int j=0;j<m;j++){float w=value(a[j],9);if(w>top)top=w;}s+=top;}
- double x=12.25*s/7/TENPAY;if(x<=0)return 0;double y=log(x),w;int i=0;if(y<=curveLn[0])w=curveW[0];else if(y>=curveLn[curves-1])w=curveW[curves-1];else{while(y>curveLn[i+1])i++;w=curveW[i]+(y-curveLn[i])/(curveLn[i+1]-curveLn[i])*(curveW[i+1]-curveW[i]);}
- return fmin(1,x*exp(w));}
 // the mean over the next piece of its best reply, more pieces ahead with `more`
 static float aheadBy(const Board*b,int n,int more,int keep){float v,sum=0;if(tenKnown(b,n,&v))return TENPAY*v;Favour f;favours(b,n,&f);
  for(int q=0;q<7;q++){Board a[MAXC];float w[MAXC];int m=candidates(b,q,&f,a);float top=0;for(int j=0;j<m;j++){w[j]=value(a[j],n-1);if(w[j]>top)top=w[j];}

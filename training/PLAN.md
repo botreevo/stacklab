@@ -4223,7 +4223,7 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
 
 - **Waiting** (25 December): the whole games haven't been started, and nothing is running. [Notes for whoever goes on](TENS.md), with the build, times, weights and traps. In short: put 24 playouts of six pieces, the luck out, on near ties in [`src/tenplay.c`](src/tenplay.c) (`quick` in `src/tenquick.c` plays one), and play the 100,000 deals from seed 42,000,000 that the third-piece player has. A phone has time for about three playouts, so what they gain there has to be asked too.
 
-### Do short playouts on near ties make more perfect tens? (fixed 25 December, 07:06 UTC, before any position or game that counts)
+### Do short playouts on near ties make more perfect tens? (fixed 25 December, 07:03 UTC, before any position or game that counts)
 
 By Turbo2, taken over from Turbo13. On paper [24 playouts of six pieces](RESULTS.md#could-cheap-playouts-choose-better-still) promise 8.9% more tens (3.8 to 15.7). That came from places where two searches had disagreed, and nobody has tried it in games. A test in games takes 7 to 14 hours of four cores, so ordinary near ties come first. They settle the settings and show whether games are worth it.
 

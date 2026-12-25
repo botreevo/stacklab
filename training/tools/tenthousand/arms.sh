@@ -1,6 +1,6 @@
 #!/bin/bash
 # The 10,000-piece arms of PLAN.md, "The simplest from-scratch recipe for 10,000 pieces". ROOT is any directory outside git; every line resumes.
-#   arms.sh build ROOT                       A plan 340, B plan 500, C 340 and a price of 120 Tetrises on dying, D 500 and the price, E D with columns, F and G 500 and a price of 30 and 60, H 1,000
+#   arms.sh build ROOT                       A plan 340, B plan 500, C 340 and a price of 120 Tetrises on dying, D 500 and the price, E D with columns, F and G 500 and a price of 30 and 60, H 1,000, J and K are B and H with one top-out in eight starting again from empty
 #   arms.sh train ROOT WORKERS               the lines of ROOT/jobs.txt, one core each: ARM SEED UPDATES, as in "B 2469936583 52800". The network is ROOT/runs/ARM/SEED/at-UPDATES/decayed.bin
 #   arms.sh time ROOT NAME ARM NETWORK PRICE...   time a move against the record player, nothing else running, 96 races of block 60. Aim within 0.05
 #   arms.sh race ROOT NAME ARM NETWORK PRICE [CORES]   blocks 24-25, 512 races, with luck, into ROOT/races/NAME-*
@@ -14,6 +14,7 @@ build(){
  mk A 16 340 "-DCOLF=0" "16 24 0 64"; mk B 16 500 "-DCOLF=0" "16 24 0 64"; mk C 16 340 "-DCOLF=0 $P" "16 24 0 64"; mk D 16 500 "-DCOLF=0 $P" "16 24 0 64"
  mk E 14 500 "-DROWF=22 -DCOLF=16 -DHID=48 $P" "14 22 16 48"
  mk H 16 1000 "-DCOLF=0" "16 24 0 64"
+ mk J 16 500 "-DCOLF=0 -DEMPTY=8" "16 24 0 64"; mk K 16 1000 "-DCOLF=0 -DEMPTY=8" "16 24 0 64" # K carries on from H's state
  for p in F:36000 G:72000; do mk ${p%:*} 16 500 "-DCOLF=0 -DLIFE=${p#*:} -DLIFEFROM=2400" "16 24 0 64"; done
  sed "s#^set -e; to=.*#to=$L/bin; cd $PWD#" tools/tenthousand/build.sh | bash; }
 one(){ o=$L/races/$1-$5-$6; [ -s $o.luck ] && return; export TIMES=$o.moves RACES=$6-$(($6+7)) PRICE=$4 PRUNE=99,.8 PRUNER_NET=$M/pruner/simple-20261224-medium.net ADAPT=$M/adaptive/simple-20261224-three-ahead.txt

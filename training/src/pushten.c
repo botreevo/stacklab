@@ -58,7 +58,7 @@ int main(int argc,char**argv){
     clock_gettime(CLOCK_MONOTONIC,&t1);secs+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);deals++;}
    if(table){double c[7];for(int q=0;q<7;q++)c[q]=fmin(1,12.25*best[q]);byTable(c,h,w);}
    double var=pushOdds(w,net?1:tilt||bend?raise:s,x,p),c=uniform(&r);int k=0;for(;k<6&&(c-=p[k])>=0;k++);
-   if(keep){tenDepth=solved-1;d.piece=k;d.lnq[7]=log(fmin(1,12.25*fmax(1e-12,value(b,h)/TENPAY)));tenDepth=solved;features(b,h,d.f[7]);fwrite(&d,sizeof d,1,keep);}
+   if(keep){tenDepth=solved-1;d.piece=k;d.odds=p[k];d.lnq[7]=log(fmin(1,12.25*fmax(1e-12,value(b,h)/TENPAY)));tenDepth=solved;features(b,h,d.f[7]);fwrite(&d,sizeof d,1,keep);}
    if(dump){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=fmin(1,12.25*best[q]);fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
    pushCount(&t,x,p,var,k,low);left[h][0]++;left[h][2]+=var;for(int q=0;q<7;q++)left[h][1]+=x[q]*x[q]/7,left[h][3]+=w[q]/7;dealt++;if(!m[k])break;
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);

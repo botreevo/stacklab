@@ -5,11 +5,11 @@ import csv, json, math, os, sys
 import numpy as np
 T = os.path.dirname(os.path.abspath(__file__))+'/../..'; R = T+'/results/'; HAND = int(sys.argv[2]); LOW, TOP, START = 15, 64, 40
 TAUGHT = 72000000  # the dearest life high-dial-1 was taught, where it plays about 56.3%
-METHOD = .16  # the 95% error of the way of estimating itself, from real deaths against expected ones, on a log scale
+METHOD = 1.96*.16  # the way of estimating's own 95% error on a log scale: real deaths over expected ones came to 1.05 +- .16, one standard error
 rows = lambda f: list(csv.DictReader(open(R+f))) if os.path.exists(R+f) else []
 two = lambda name: rows(f'two-networks/{name}.csv')
 curve = lambda price: [r for r in rows('real-lives/curve.csv') if r['network'] == 'steady40-61-long' and abs(float(r['price'])/price-1) < 1e-6]
-forty = [r for f in ('tetris-steady40-61-long-lives.csv', 'tetris-steady40-61-long-more-lives.csv', 'endless-pruner/lives-longer-55-56.csv') for r in rows(f) if r['setting'] == '3@-16+2x3@-12*1.81']
+forty = [r for r in rows('tetris-steady40-54-long-record-lives.csv') if r['network'] == 'steady40-61-long']  # ten fresh seeds
 # Each measured point: its rows, and the log risk above which it looks two ahead and above which every reply is tried.
 POINTS = [[(two('L15'), -11.8, -11.8), (two('L20'), -12.2, -12), (curve(16446227067.43535), -13, -12), (forty, -12, -10), (curve(967425121.6138442), -11, -9.7),
            (curve(127700116.053)+two('L55'), -9.5, -8.25), (two('L56'), -8.4, -7.4), (two('L57'), -8.4, -7), (two('L58'), -7.4, -6)],

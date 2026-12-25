@@ -3108,6 +3108,29 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 
 [Every life](results/real-lives/curve.csv). Settings fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
 
+##### Two networks behind one slider, for the endless page: they change over at 56%
+
+**`steady40-61-long` lives longer below a 55.8% Tetris rate and `high-dial-1` above it (95% range of the crossing 55.5 to 56.1%), both with the 100 µs search.** At the top of the slider `high-dial-1` beats the network on the page now, given the same search: 1.76 times its Tetrises a life at 60% (1.53–2.03) and 2.36 times at 64% (2.13–2.62).
+
+| Tetris rate | `steady40-61-long` | `high-dial-1` | The page's present high network |
+|---:|---:|---:|---:|
+| 14.8% | 49M (27–89M) | | |
+| 20.1% | 59M (38–91M) | | |
+| 55.1% | 2.7M (1.9–3.9M) | | |
+| 56.4% | 1.34M (0.95–1.89M) | 1.53M (1.08–2.17M) | |
+| 57.4 and 57.5% | 658,000 (471,000–919,000) | 1.63M (1.14–2.32M) | |
+| 58.1 and 58.5% | 277,000 (199,000–385,000) | 1.08M (0.77–1.53M) | |
+| 60.1 and 60.3% | | 776,000 (558,000–1.08M) | 409,000 |
+| 64.0% | | 207,000 (150,000–286,000) | 87,000 |
+
+- **Tetrises a life by replay,** seeds 171 to 174, two each from 55 to 58.5% and at 14.8%, four elsewhere. The ranges include the error of [the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected), 16% as one standard error. The ratios above leave it out, as it would shift both sides alike.
+- **At one rate `high-dial-1` lives 1.10 times as long at 56% (0.92–1.30) and 1.99 times at 57% (1.76–2.24).** That's from a line through each network's lives from 55 to 60% ([how](tools/handover.py)).
+- **The crossing missed the 56 to 59% fixed beforehand.** The handover at 56% is an exception made after seeing it, because `high-dial-1` can't play lower and loses nothing we can see there. Its lowest stop really plays about 56.5%.
+- **Not quite equal time.** Side by side on one core `high-dial-1` took 1.04 times as long a move as the present network at 60% and 1.17 times at 64%. That's far too little to explain the lead.
+- **15 and 20% aren't shown to live longer than 30 or 40%.** Fewer lines go to Tetrises there, so a life has many more pieces, about 3 billion.
+
+[Every life](results/two-networks/), played by Turbo1, Turbo2 and Turbo5 with [one script](tools/twonets.sh). Rules fixed beforehand in [PLAN.md](PLAN.md#two-networks-behind-one-slider-on-the-endless-page-fixed-25-december-0142-utc-before-any-of-these-lives).
+
 ##### Training for 50% makes no more at 50% than the 40% network at another price
 
 **7.1M Tetrises a life against 7.0M: 1.03 ± 0.09 times as many, where 1.5 was wanted before thinking about a long run at 50%.** A lower price on dying was as good as training for the rate, in this small pair.

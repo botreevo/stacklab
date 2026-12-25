@@ -6279,3 +6279,17 @@ Approved by the coordinator. Turbo3. [Lessons from the network's own deeper look
 - **If it passes:** games exactly as fixed before: both seeds with today's search on the 20,000 deals from 50,000,000 beside `d1`; one extension to the 40,000 from 59,100,000 if it's between one and two errors; time a move by turns.
 - **If this gives nothing either,** I'll say that better values for a network of this size look close to used up at this search.
 - **What I expect:** the gate passes, with 10 to 15% off the squared error, and 0 to 2% more tens in games.
+
+## One shared first layer: does search make up what it loses? (25 December, 23:08 UTC, before any of these games)
+
+[Turbo1's shared networks](RESULTS.md), taught by finished players: kernel, row, column and board reading the same for all three goals. Without search they keep 98%, 98% and 77% of what networks taught alone make. Nothing is trained here.
+
+**Networks, two seeds of each:** `models/shared/{t340,ten,live}-long-s1` and `-s2`; the same taught alone for the same 180,000 steps; the finished player that taught each goal.
+
+- **Tens:** today's search, the 20,000 deals from 50,000,000, luck out, game by game against `d1` and today's network there (both already played).
+- **340:** the best player's search (`tools/recordplayer.env`, `tools/together.env`), blocks 348 to 363, 4,096 races each, luck out, against the best player's stored races on the same pieces. Its small pruner was made for other networks, so the two shared seeds also race on blocks 348 to 351 with a pruner that cuts less (`PRUNE=99,.95 HOLES_KEEP=.95`). If that's better by over 0.1 Tetrises, the pruner doesn't suit them and I say so.
+- **Endless:** best 3 above log risk -10, lives estimated by `tools/raredeaths.py`, seeds 1 and 2, if one network takes under half an hour.
+
+**What counts, each goal:** the mean of the two shared seeds against the mean of the two alone. Search makes up the loss if the shared pair is within 1% at tens and 340 and within 10% at endless, or within two errors where the error is larger than that; then I say "not told apart" rather than "equal". The gap to today's best is given beside it.
+
+**What I expect:** tens level with the pair alone, near 1.1%. At 340, 0.2 to 0.3 Tetrises behind the pair alone, as most of a value error of 0.004 survives the search. Endless still behind.

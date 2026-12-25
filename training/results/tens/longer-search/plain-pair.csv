@@ -1,0 +1,5 @@
+what,points,se,errors,percent_of_d1,se
+plain301 less d1,0.01646,0.01054,1.561,1.455,0.9323
+plain302 less d1,0.01319,0.01052,1.255,1.167,0.93
+mean of plain301 and plain302 less d1,0.01491,0.009331,1.598,1.319,0.825
+plain302 less plain301,-0.003512,0.009738,-0.3607,-0.3105,0.861

@@ -1384,6 +1384,8 @@ By Turbo6, asked by the coordinator. Turbo7's ordinary runs from `d1` make about
 - **Expected:** about 40% of the gain kept, as with `d1`: +0.07 points, 6%. The error should be near 0.010.
 - **It decides nothing by itself:** these deals have been read for four networks, and a new best needs the ending taught and fresh deals.
 
+**The ordinary pair, read once at 20:26 UTC: no gain by the mark.** Together +0.015 ± 0.009 points over `d1`, 1.3 ± 0.8% more tens, 1.6 errors where two were asked. 301: +0.016 ± 0.011. 302: +0.013 ± 0.011. Without search they led by about 15%, so search takes most of it away. The 6% I expected is ruled out; up to 3% isn't. [Figures](results/tens/longer-search/plain.csv), [the pair](results/tens/longer-search/plain-pair.csv).
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.

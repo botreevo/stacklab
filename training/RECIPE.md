@@ -817,7 +817,7 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 - **What's left is dying.** About 155 of 512 races end early, against the record player's 28. In races both finish, the one seed looked at closely makes 16 more Tetrises than the record player.
 - **Tried and not kept:** a price on dying of 60 or 120, columns with the price of 120, twice the training, one failed practice game in eight starting again from empty, and a plan of 1,000. All but the plan of 500 were tried on one seed only, and seeds of one recipe can differ by about 14, so these say "no large gain", not "no gain".
 - **Open:**
-  - A price of 30 on dying. On three new seeds it leads by [13.8 ± 7.4](#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying): too much to drop, not sure enough to keep. The plan's next step, three more seeds, hasn't been started (10:20 UTC).
+  - A price of 30 on dying. On three new seeds it leads by [13.8 ± 7.4](#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying): too much to drop, not sure enough to keep. The plan's next step, three more seeds, hasn't been started (10:16 UTC).
   - A plan of 1,000 that does practise from empty. Turbo10 has two finished networks that start their races well, and the [test is written down](PLAN.md#practice-games-that-start-again-from-an-empty-board-fixed-25-december-0545-utc-before-either-was-trained) but not run.
 
 ##### What to change for long games: a longer plan, not a price on dying

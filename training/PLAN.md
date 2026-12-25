@@ -2129,7 +2129,7 @@ On seed 642556484 a price of 30 led the plan of 500 by [11.7 ± 2.9](RECIPE.md#w
 - **If the plan of 500 fails [its own test](#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced),** this is still read, but then F must also beat plan 340 (A) on the same seeds by the same bar before it joins.
 - **Expected:** a mean of 5 to 10, a guess, less than the first seed because that one was the best of several.
 
-**Done, read once 25 December, 10:17 UTC: in between.** F less B is +0.6 ± 2.9, +14.8 ± 2.9 and +26.1 ± 3.1, a mean of +13.8 ± 7.4, or 1.9 errors. The mean and every seed pass, but the error doesn't, so it's neither kept nor dropped ([results](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying)). The three more seeds aren't started: the coordinator decided that at 06:31 UTC, before any of these races was run, whatever the result.
+**Done, read once 25 December, 10:16 UTC: in between.** F less B is +0.6 ± 2.9, +14.8 ± 2.9 and +26.1 ± 3.1, a mean of +13.8 ± 7.4, or 1.9 errors. The mean and every seed pass, but the error doesn't, so it's neither kept nor dropped ([results](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying)). The three more seeds aren't started: the coordinator decided that at 06:31 UTC, before any of these races was run, whatever the result.
 
 ### Practice games that start again from an empty board (fixed 25 December, 05:45 UTC, before either was trained)
 

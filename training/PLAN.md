@@ -6237,3 +6237,5 @@ Asked by the coordinator, target A. Turbo3. Self-play, with or without a search,
   - *Time a move* is timed for `d1` and both seeds by turns on the same games, as new values change which landings get searched.
 - **If the games pass:** longer lessons, then the ending taught and fresh deals against `ten-ending-3`, which I'd ask the coordinator about first. **If the gate fails:** I say why if I can, and play nothing.
 - **What I expect:** the labels differ from `d1`'s look by 1.4% in the gaps, against 2.7% of error in all, so even perfect learning can't take most of it away. A gain of 0 to 3% more tens, more likely than not within two errors.
+
+**Read once, 25 December, 22:47 UTC: the gate isn't passed, so no games are played.** The error of the value two pieces on falls by 0.37 ± 0.27 squared %, from 7.27, which is 1.4 errors where two were asked. The full judge says the same, 0.47 ± 0.48. [Results, and why](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches). The four fits on all the lessons were two rates by two seeds, 36,000 steps of 16 positions; the held-out files chose rate .0012.

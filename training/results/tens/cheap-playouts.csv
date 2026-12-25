@@ -1,0 +1,6 @@
+playouts,pairs,weight,weight_se,spread_added_to_a_landing,spread_low,spread_high,gain_on_paper_percent_of_tens,gain_low,gain_high
+6 pieces x 24,925,0.645,0.112,0.0249,0.0161,0.0336,8.9,3.8,15.7
+12 pieces x 12,925,0.209,0.123,0.0138,-0.0039,0.0271,2.8,0.0,10.5
+to the end x 4,925,0.003,0.015,0.0006,-0.0059,0.0062,0.0,0.0,0.6
+12 pieces x 200,925,0.644,0.153,0.0279,0.0132,0.0389,11.0,2.6,20.7
+to the end x 200,925,0.254,0.077,0.0167,0.0069,0.0257,4.1,0.7,9.4

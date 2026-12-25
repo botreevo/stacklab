@@ -10009,6 +10009,24 @@ Without search, 60,000 steps for each goal's top, one seed. The three programs t
 
 Two of the endless lives failed to measure at first, because several runs built the same program at once. They were run again before anything was read for endless. [Every fit](results/shared-layers/second-check.csv), [value lost at four points](results/shared-layers/value-lost-second.csv). `JOINT` in [`src/shared.c`](src/shared.c), `joint` in [`tools/shared.sh`](tools/shared.sh). The rule is in [PLAN.md](PLAN.md#one-shared-reading-of-the-board-second-check-a-first-part-trained-by-all-the-goals-fixed-25-december-1040-utc-before-any-of-its-fits).
 
+### Closing ten's gap: three times the training just passes, a wider layer doesn't
+
+**With three times the training, a shared first hidden layer passes the rule by a hair, on one seed.** Ten gets 90.2 ± 3.4% of what it gets alone, where 90 was asked. 96 units in place of 64 don't pass: ten gets 84.3 ± 3.3%. A second seed of the longer one is running, with each goal alone at that seed too.
+
+| | Weights for three goals | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|---:|
+| **Each alone, 60,000 steps** | **155,694** | **21.96** | **3.44 ± 0.09** | **7.8M ± 12%** |
+| Shared, 64 units, 60,000 steps | 62,400 | 21.38 | 2.70 ± 0.08 | 8.5M ± 11% |
+| Shared, 96 units, 60,000 steps | 98,654 | 21.44 | 2.90 ± 0.08 | 7.1M ± 11% |
+| **Each alone, 180,000 steps** | **155,694** | **22.15** | **3.55 ± 0.09** | **9.3M ± 11%** |
+| Shared, 64 units, 180,000 steps | 62,400 | 21.74 | 3.20 ± 0.09 | 5.6M ± 11% |
+
+- **The pass may not last.** Ten's lead over the shorter fit shows in play, but by value lost a move the longer shared one is no better than the wider one, 0.0163 against 0.0165. Training alone goes from 0.0134 to 0.0098 in the same extra steps.
+- **Endless gets 60 ± 10% of its life alone,** above the half asked, and less than at 60,000 steps. By value lost it hardly changed, 0.00147 from 0.00152, so that's likely one network's luck. One seed can't say.
+- **The errors are the pieces' luck only.** One training seed each, so the two tries aren't told apart for ten.
+
+No search, taught by finished players. [The shares](results/shared-layers/third-check.csv), [value lost at four points](results/shared-layers/value-lost-third.csv). `HID=96` and `alone` in [`tools/shared.sh`](tools/shared.sh).
+
 ## Networks for the TurboStack app
 
 **The network taught by the two 5x networks for NES points, `five-pair-1`, beats the app's dist5 at the app's own game by 798 ± 75 points a game, at the same search.** 4,000 fresh games, 130 lines each, the app's piece sequences; 30,300 against 29,503 points, 23.76 against 23.02 Tetrises, and it tops out in 8.5% of games against 14.4%. The files, what the app needs to run them and every figure for the app are in [app/README.md](app/README.md). [Every game](results/app/games.csv.gz), [program](src/appgame.c), [plan](PLAN.md#which-networks-should-the-turbostack-app-use-fixed-23-december-2250-utc-before-any-of-its-scores).

@@ -397,6 +397,9 @@ These games were used for nothing else. The players had the same deals, starting
 
 Times are for one server core in C, over 600 games. The longest moves are counts with 10 pieces left or fewer, the same for both. Before that the longest is 14 ms against 249. [By quarter](results/tens/third-piece.csv), [times](results/tens/third-piece-times.csv).
 
+- **The chance shown for this player is right.** Tested once on 100,000 other games, which made 1.100 ± 0.010%. Every range of pieces to come is within 1.7%, and 2 of 50 finer bands are off by more than three errors, both showing too much for a board that's nearly lost. [By range](results/tens/chance-third-piece-bands.csv), [near the end](results/tens/chance-third-piece-near.csv).
+- **A slow phone needs a time limit.** In plain JavaScript slowed 6 times, a move typically takes 0.8 s, but 1 in 8 takes over 3 s and the longest took 9.6. Stopping at 3 s costs about 1.3 ± 0.6% of the perfect tens, a quarter of the gain. [The table](app-luck/README.md#the-best-players-landing).
+
 **Where it gains,** move by move, from 19,576 positions. It added up to 5.4 ± 1.4% before the games were played:
 
 | Pieces to come | A third piece ahead changes | and gains, % of all tens | A wider search gains |
@@ -2697,7 +2700,7 @@ Usual search, eight replay seeds for each network ([data](results/tetris-larger-
 | First start, 50,000 | 6.68M (5.87–7.61M) | 10.0M (8.8–11.4M) | 40.1% | 33 / 56 |
 | Second start, 100,000 | 8.28M (7.28–9.41M) | 13.0M (11.5–14.7M) | 40.1% | 34 / 49 |
 
-- **It looks better than the second start's long run, but that isn't settled.** Above -14.6 it's 1.25 times as good (1.05–1.50) on the same two seeds, at 8% more time a move. With the usual search on those seeds the two are level, 0.97 (0.81–1.16).
+- **It looked better than the second start's long run here, but [with much more search the two are level](#seed-54s-longer-trained-network-in-its-place-no-better).** Above -14.6 it's 1.25 times as good (1.05–1.50) on the same two seeds, at 8% more time a move. With the usual search on those seeds the two are level, 0.97 (0.81–1.16).
 - **The usual search's gain is smaller on these two seeds,** 1.20 times (1.00–1.44), than on the eight the rule used.
 - **Score:** 49.72% of max at a 39.9% rate, 1M pieces with the usual search, no deaths ([data](results/tetris-larger-steady40-play.csv)). At 50,000 it was 49.71%: the extra training buys life, not points a piece.
 - **The well moved a little:** column 10 has 76% of the Tetrises and column 9 has 22%, against 78 and 20% at 50,000 ([data](results/tetris-larger-steady40-wells.csv)).
@@ -2943,6 +2946,8 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### 43 million Tetrises a life at a 40% rate, for about 100 µs a move
 
+**Newer and sharper, 25 December: 37.7M Tetrises a life (27.0–52.6M), from [ten fresh seeds](#seed-54s-longer-trained-network-in-its-place-no-better).** That range includes the error of the check on real deaths, and the one to compare it with is 29.2–63.0M for the 42.9M below. The two agree. Below is the first measurement, on four seeds.
+
 **The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play. [A check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) held, and with that check's own error added the range is **29–63M**.
 
 | Seed | Tetrises a life | Tetris rate | Deaths at the last stage |
@@ -2961,6 +2966,23 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 - **Direct play can't easily check it.** A life is about 1.1 billion pieces, so a billion pieces would see about one death. At 25 million a life it would see about 1.6. The estimator was checked instead, on the same network, search and pruner at a price where games do end, and [it held](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that check's error added, the range is 29.2–63.0M.
 
 [My two seeds](results/tetris-steady40-61-long-lives.csv), [Turbo9's two](results/endless-pruner/lives-longer-55-56.csv), [the price](results/tetris-steady40-61-long-price.csv). One training seed.
+
+##### Seed 54's longer-trained network in its place: no better
+
+**The record stays. In the 43 million player, seed 54's network makes 38.9M Tetrises a life (35.7–42.3M) and the present one, seed 61's, makes 37.7M (34.5–41.1M): 1.03 times (0.91–1.17).** By the [rule set beforehand](PLAN.md) the range had to be above 1. Both play at a 40.0% Tetris rate and take the same time a move.
+
+| Network, 100,000 updates | Seeds 131 to 140, millions | Together | Tetris rate | µs a move |
+|---|---|---:|---:|---:|
+| `steady40-61-long`, present | 36.4, 40.5, 42.5, 54.2, 32.1, 34.4, 31.2, 43.1, 39.9, 32.4 | 37.7M (34.5–41.1M) | 39.97% | 143.7 |
+| `steady40-54-long` | 44.2, 31.7, 44.6, 51.9, 36.2, 43.1, 34.4, 38.5, 35.3, 36.7 | 38.9M (35.7–42.3M) | 40.00% | 144.7 |
+
+- **The lead it had with less search is gone.** That was 1.25 times (1.05–1.50) with best 3 above -14.6, on two seeds, and it was level with the usual search. A lead of 1.25 is outside the range here.
+- **A sharper figure for the record player:** 37.7M on these ten seeds, with 1,698 replayed deaths, against 42.9M (34.7–52.9M) on its first four, with 149. The two agree. **With the [error of the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) added, the range is 27.0–52.6M,** where 42.9M's is 29.2–63.0M. Most of it is now that check's error, about 16%, against 4.5% from the replays, so more replay seeds would hardly narrow it.
+- **Two starts, one level.** Trained alike from different random weights, the two end up alike at this search, so the 43 million player wasn't one lucky start.
+- **Same search for both:** `3@-16+2x3@-12`, pruner at 90%, prices 1.77 and 1.81 times their own. Time is five rounds turn about on one idle core, 1.007 ± 0.017 times, on a slower machine than the 102 µs above.
+- **Played on three machines.** The two that joined first repeated the opening stages of a finished life count for count.
+
+[Lives](results/tetris-steady40-54-long-record-lives.csv), [times](results/tetris-steady40-54-long-record-times.csv), [price](results/tetris-steady40-54-long-record-price.csv).
 
 ##### The estimate holds for real lives: 48 deaths where 50.5 were expected
 
@@ -3030,13 +3052,13 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 | Tetris rate | Network | Tetrises a life | Pieces a life | µs a move, scaled | as timed here | Deaths at the last stage |
 |---:|---|---:|---:|---:|---:|---:|
 | 30.1% | `steady40-61-long` | 53.4M (36.4–78.5M) | 1.8 billion | 107 | 144 | 45 |
-| 39.9% | the same | 42.9M (34.7–52.9M) | 1.1 billion | 102 | 138 | 149 |
+| 39.9% | the same | 42.9M (34.7–52.9M); newer, ten seeds: 37.7M (34.5–41.1M) | 1.1 billion | 102 | 138 | 149 |
 | 50.0% | the same | 11.1M (9.1–13.5M) | 220 million | 105 | 142 | 181 |
 | 55.0% | the same | 2.7M (2.4–3.1M) | 49 million | 101 | 96, on another machine | 474 |
 | 59.9% | `high-dial-1` | 0.79M (0.69–0.92M) | 13 million | 95 | 128 | 756 |
 | 60.2% | `high-dial-3` | 0.72M (0.63–0.82M) | 12 million | 97 | 132 | 786 |
 
-- **All are replay estimates,** two seeds each and four at 40%. 55% was added by Turbo8, the same way. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M, 50% is 7.6–16.1M and 55% is 1.9–3.8M.
+- **All are replay estimates,** two seeds each and four at 40%. 55% was added by Turbo8, the same way. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M (27–53M by the newer ten seeds), 50% is 7.6–16.1M and 55% is 1.9–3.8M.
 - **30% isn't shown to be better than 40%:** 1.25 times, 0.80 to 1.93. Its error is 19.6%, just under the 20% I'd set, and its seeds had 19 and 26 deaths at the last stage, under the 30 wanted for trusting one alone.
 - **The network was trained for 40%.** At 30, 50 and 55% it only gets another price on dying: 4.25 times its own, a quarter and a thirtieth of it. One trained for either rate might live longer there, so these are what we have, not the most possible. At 50% [a small pair showed no gain from that](#training-for-50-makes-no-more-at-50-than-the-40-network-at-another-price).
 - **60% is other networks,** the two seeds of the dial for high rates, as this one tops out at about 59%. So the step from 50 to 60% is partly a change of network. The two aren't shown to differ, and neither is picked.
@@ -7888,7 +7910,81 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### Luck in every mode: the strength for each level, and a perfect ten under it
+
+**Under the design Andrew approved on 25 December, a strong player makes a perfect ten in 1.0% of hunts at level 0, 2.3% at +1, 24% at +5, 80% at +10 and 99.4% at +20. Against today's app rule that's level at +1, ahead at +2 and +5 and behind at +10. Below 0 it all but never happens.** The tables give the strength to use at every whole level from -20 to +20. Nothing is built from here.
+
+**The design.** The odds are softmax(x), with x = strength x (worth less the average worth of the pieces that can be dealt). *Push* is the root mean square of x, and level L has a push of 0.0425 x |L| in both modes, to help above 0 and to hurt below. For points, worth is TurboStack's. For hunts it's ln(the chance of a ten). Third from last, a hunt takes out three types that can't lead to a ten, at every level, and pushes the even choice between the other four. The two pieces after that always keep the ten.
+
+**A perfect ten,** % of 10,000 games, the same draws, player and solver in every cell, none from an earlier run:
+
+| Level | The design | Today's app rule | Difference | Push, the design | Push, today |
+|---:|---:|---:|---:|---:|---:|
+| -10 | none | no such level |  | 0.425 |  |
+| -5 | one game got to the third from last | no such level |  | 0.213 |  |
+| 0 | 1.03 ± 0.08 | 1.03 ± 0.08 | the same game | 0.000 | 0.000 |
+| +1 | 2.34 ± 0.12 | 2.42 ± 0.15 | -0.08 ± 0.14 | 0.042 | 0.014 |
+| +2 | 4.76 ± 0.18 | 3.35 ± 0.18 | +1.41 ± 0.21 | 0.085 | 0.031 |
+| +5 | 24.45 ± 0.38 | 19.06 ± 0.39 | +5.39 ± 0.42 | 0.212 | 0.161 |
+| +10 | 80.22 ± 0.37 | 93.49 ± 0.25 | -13.27 ± 0.42 | 0.429 | 0.485 |
+| +20 | 99.44 ± 0.07 | 99.99 ± 0.01 | -0.55 ± 0.08 | 0.852 | 1.715 |
+
+- **Below 0:** at -5 and -10 fewer than 1 hunt in 2,000 gets as far as the third from last, with 95% confidence.
+- **Today's rule never lets the third from last end the hope above level 0,** which alone about doubles its tens at low levels. The design has no such jump.
+- **At high levels the push sits at the end.** The third from last holds 1% of the mean square at +1, 6% at +5, 15% at +10 and 25% at +20. With the three deals before it that's 15, 32, 54 and 80%. Below 0 most of it comes with over 40 pieces still to come.
+
+**The strengths,** with errors from drawing the games again. At 0 it's 0.
+
+| Level | Hunts, helping | Hunts, hurting | Points, helping | Points, hurting |
+|---:|---:|---:|---:|---:|
+| 1 | 0.0616 ± 0.0003 | -0.0648 ± 0.0003 | 0.8946 ± 0.0049 | -0.6572 ± 0.0053 |
+| 2 | 0.1196 ± 0.0005 | -0.1328 ± 0.0005 | 2.043 ± 0.008 | -1.208 ± 0.007 |
+| 3 | 0.1746 ± 0.0006 | -0.2034 ± 0.0007 | 3.428 ± 0.010 | -1.700 ± 0.008 |
+| 4 | 0.2263 ± 0.0007 | -0.2756 ± 0.0010 | 5.050 ± 0.013 | -2.159 ± 0.009 |
+| 5 | 0.2766 ± 0.0008 | -0.3482 ± 0.0012 | 6.903 ± 0.016 | -2.597 ± 0.010 |
+| 6 | 0.3274 ± 0.0010 | -0.4208 ± 0.0015 | 8.982 ± 0.017 | -3.019 ± 0.011 |
+| 7 | 0.3802 ± 0.0012 | -0.4928 ± 0.0017 | 11.29 ± 0.02 | -3.432 ± 0.012 |
+| 8 | 0.4363 ± 0.0014 | -0.5641 ± 0.0020 | 13.80 ± 0.02 | -3.836 ± 0.014 |
+| 9 | 0.4963 ± 0.0017 | -0.6345 ± 0.0022 | 16.54 ± 0.03 | -4.235 ± 0.016 |
+| 10 | 0.5608 ± 0.0019 | -0.7041 ± 0.0025 | 19.47 ± 0.03 | -4.631 ± 0.017 |
+| 11 | 0.6302 ± 0.0021 | -0.7728 ± 0.0026 | 22.59 ± 0.04 | -5.024 ± 0.019 |
+| 12 | 0.7046 ± 0.0023 | -0.8407 ± 0.0028 | 25.89 ± 0.04 | -5.417 ± 0.020 |
+| 13 | 0.7843 ± 0.0025 | -0.9078 ± 0.0029 | 29.36 ± 0.04 | -5.810 ± 0.021 |
+| 14 | 0.8690 ± 0.0028 | -0.9743 ± 0.0031 | 32.97 ± 0.04 | -6.205 ± 0.023 |
+| 15 | 0.9587 ± 0.0032 | -1.040 ± 0.003 | 36.71 ± 0.04 | -6.601 ± 0.025 |
+| 16 | 1.053 ± 0.004 | -1.106 ± 0.004 | 40.55 ± 0.05 | -7.001 ± 0.028 |
+| 17 | 1.152 ± 0.004 | -1.171 ± 0.004 | 44.48 ± 0.06 | -7.405 ± 0.032 |
+| 18 | 1.254 ± 0.004 | -1.236 ± 0.004 | 48.48 ± 0.07 | -7.813 ± 0.036 |
+| 19 | 1.361 ± 0.005 | -1.301 ± 0.004 | 52.52 ± 0.08 | -8.226 ± 0.039 |
+| 20 | 1.469 ± 0.005 | -1.366 ± 0.005 | 56.57 ± 0.08 | -8.646 ± 0.042 |
+
+- **Hunts at -1 and -2 are pinned down as well as the rest.** That was the trouble when worth was the chance itself; with its logarithm push grows nearly in step with strength. For 3% of push either way the strength moves 3 to 5% in both games.
+- **They rise steadily with level.** Each is read from a smooth curve through 15 strengths a side in hunts, and 16 and 13 in points. It misses none by more than 0.7%. A simpler curve missed hunts by 2.6%, so it was dropped before any game of the table above.
+- **On fresh games every hunt level has its push within 2%.** In points two of 40 levels missed their mark on 500 games, -1 and -8 by 3.2 and 3.0%, where 3% was allowed. So all levels below 0 were played again on 2,000 other games: the worst is off by 1.7%, those two by 0.3 and 0.1%.
+- **The third from last counts as one choice like any other.** If all outcomes were pooled, its four would weigh 4/7 as much. Below +5 that changes a strength by under 1%, at +10 it's 0.583 and at +20 1.60. Both are in the file.
+
+**What the tables were measured with, for an app to match**
+
+| | Hunts | Points |
+|---|---|---|
+| Network behind the worths | [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin), commit 83602431, the app's [`ten-value.weights`](app-luck/ten-value.weights) | [`nes-value.weights`](app/nes-value.weights), commit 241388ce |
+| Worth of a piece | ln(chance of a ten after its best landing), as `chances` in [`ten-luck.js`](app-luck/ten-luck.js). The chance's scale drops out | Points of its best landing now and to come, as `worths` in [`luck.js`](app-luck/luck.js), told 100 pieces left, **divided by 3,700** |
+| Floor | A thousandth of the best piece's chance, also for a piece that ends the hope | None |
+| Exact counting | Once 8 pieces are left to deal, the one being dealt included, with one Tetris to make. The app's file does the same | None |
+| Third from last | The new way: even between four, then pushed. A type that works has worth ln 1, one that doesn't ln 0.001 | |
+| Whose games | The same network with 1.5 ms of search a move, not told the level | The same network, best landing at once, told the pieces left |
+| Their length | 100 pieces, over once ten is impossible | 130 lines or a top-out. About 340 pieces above 0, 325 at -1, about 70 at -20 |
+| Turns counted | Every deal while some piece keeps ten possible, down to the third from last: 65 a hunt at -1, 72 at +1, 86 at +5, 98 at most | Every deal |
+| Games | 3,000 at each strength, the same draws | 1,500, the same draws |
+
+- **Never more than four types work third from last,** so there are always three to take out. When fewer than four work it doesn't matter which three go, as the rest are worth the same. By how many work, 1, 2, 3 or 4, at level 0: 44, 120, 19 and 18 of 201 hunts.
+- **None that can:** then the ten was already gone and the hunt had ended.
+
+[Strengths for hunts](results/luck/strengths/hunts.csv), [for points](results/luck/strengths/points.csv), [perfect tens](results/luck/strengths/rates.csv), [the check](results/luck/strengths/check.csv), [push by pieces to come](results/luck/strengths/pieces-to-come.csv), [the plan](PLAN.md#strengths-for-every-luck-level-and-perfect-tens-under-the-approved-design-fixed-25-december-0015-utc-before-any-game-at-these-settings-but-a-test-of-the-program-on-40). [`tools/pushluck.sh`](tools/pushluck.sh), [`tools/luckstrength.py`](tools/luckstrength.py), [`tools/luckrates.py`](tools/luckrates.py).
+
 #### Luck counted as push
+
+*Measured before the design was settled: [the approved one](#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) is just above.*
 
 **Under the new rule the hunt's luck comes too late: at +5, 93% of its push falls on the last three deals it has, when most hunts are already lost. At +20 a strong player makes a perfect ten in 33% of games, against 97% with the levels shipped today.** Measuring only, for Andrew; nothing is set from it.
 

@@ -85,7 +85,10 @@ Play the same deals and take the difference of `chance`, game by game.
 | 39,000,000 | the counting player with search, 100,000: positions for the third piece, the paper estimate and the cheap playouts |
 | 42,000,000 | counting and third-piece players, 100,000 each, paired. The third piece's live % is fitted on them |
 | 45,000,000 | the third-piece player, 100,000: the test of its live %, and the late positions for the time limit |
+| 46,000,000 | networks without search: 400,000 (Turbo7) and 100,000 (Turbo4), development only |
+| 48,000,000 | Turbo7's confirmation |
+| 57,000,000 | Turbo2's short playouts, 40,000 whole games |
 
-**Free, as far as I know: 46,000,000 to 59,999,999.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
+**The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 
 **In the shared store:** `turbo13/tens-parked.tgz` has the judged positions, the playouts on them, the scripts and all games' results. `turbo13/tens-games.tgz` has the boards.

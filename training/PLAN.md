@@ -4573,6 +4573,8 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 
 ## A cheap look four ahead (fixed 25 December, 00:20 UTC, after timing cheaper looks and comparing them with the full one, and before any was judged; asked by the coordinator)
 
+**Done, 25 December, 01:41 UTC: [neither passes](RESULTS.md#a-cheap-look-four-ahead-most-of-the-gain-at-an-eighth-of-the-time-but-short-of-the-rule), so it stops here.** At 8.35 ms the look adds 0.149 ± 0.009, ordinary search 0.078 ± 0.007: a lead of 0.071 ± 0.008 where 0.08 was needed. At 5.58 ms the lead is 0.049 ± 0.007.
+
 [The look four ahead](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) gains 0.174 ± 0.039 Tetrises a race at 68 ms a move. How much is left at about 3, 10 and 20 ms, and does it beat ordinary search there?
 
 **What makes it cheap** ([`src/farlook.h`](src/farlook.h), its own limits at each depth; with none it gives the stored values exactly, on 4,095 calls):

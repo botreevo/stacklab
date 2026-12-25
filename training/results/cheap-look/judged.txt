@@ -1,0 +1,7 @@
+look8              +0.149 +/- 0.009  15.7 errors, ten largest moves 9% of the squares   after 10 +0.149, after 30 +0.150, changes 14.5 a race, 9.38 ms a move, four at once
+plain8             +0.078 +/- 0.007  11.2 errors, ten largest moves 21% of the squares   after 10 +0.078, after 30 +0.079, changes 6.2 a race, 8.83 ms a move, four at once
+look5              +0.123 +/- 0.009  14.3 errors, ten largest moves 9% of the squares   after 10 +0.127, after 30 +0.118, changes 13.2 a race, 6.20 ms a move, four at once
+plain5             +0.073 +/- 0.007  10.9 errors, ten largest moves 21% of the squares   after 10 +0.073, after 30 +0.073, changes 5.9 a race, 6.28 ms a move, four at once
+look8 less plain8  +0.071 +/- 0.008   9.4 errors, ten largest moves 15% of the squares
+look5 less plain5  +0.049 +/- 0.007   7.1 errors, ten largest moves 16% of the squares
+look8 less look5   +0.027 +/- 0.004   6.5 errors, ten largest moves 17% of the squares

@@ -36,7 +36,9 @@ networks = []
 for k, (first, last, told) in enumerate(((LOW, HAND, dict(low=1, high=10, discount=.99, reborn=0)), (HAND+1, TOP, dict(low=3600, high=72000000, discount=.997, reborn=1)))):
     rates = range(first, last+1); at = [(pool(r), a, b) for r, a, b in POINTS[k] if r]; x = [p[0] for p, *_ in at]
     levels = [np.interp(rates, x, [q[i] for q in at]).round(2).tolist() for i in (1, 2)]
-    networks.append(dict(network=f'network-{k+1}.bin', pruner=f'pruner-{k+1}.bin', **told, rates=[first, last], settings=[[sig(p), float(a), float(b)] for p, a, b in zip(prices(k, rates), *levels)], lives=[p for p, *_ in at]))
+    pr = prices(k, rates); plays = {}
+    if k and pr[0] == TAUGHT: plays = dict(plays={first: round(pool(two('H56'))[0], 1)})  # the slider's lowest stop here is called what it really plays
+    networks.append(dict(network=f'network-{k+1}.bin', pruner=f'pruner-{k+1}.bin', **told, rates=[first, last], **plays, settings=[[sig(p), float(a), float(b)] for p, a, b in zip(pr, *levels)], lives=[p for p, *_ in at]))
 page = sys.argv[1]+'/endless/player.json'
 checked = json.load(open(page)).get('checked', {}) if os.path.exists(page) else {}  # kept as it is: from rates.js in stacklab's endless/src
 json.dump(dict(judge='judge.bin', id='two-1', start=START, keep=3, next=3, odds=.9, networks=networks, checked=checked), open(page, 'w'), indent=1)

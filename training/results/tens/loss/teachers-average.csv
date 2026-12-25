@@ -1,0 +1,14 @@
+by,values,ms,error % by the judge,error of that,by the full judge,error of that,noise of one %,"errors nearer than d1 one piece on, judge",full judge
+d1,value,0.001,5.72,0.31,6.47,0.86,,-8.4,-7.6
+d1,one piece on,0.110,3.54,0.19,4.63,1.33,,+0.0,+0.0
+d1,two on,0.752,2.70,0.14,4.13,1.67,,+7.2,+4.5
+d1,3-piece playouts,0.740,1.98,0.17,3.78,1.91,4.5,+8.1,+4.9
+d1,6-piece playouts,1.531,1.63,0.15,3.69,1.98,9.0,+7.7,+4.1
+d1,12-piece playouts,2.975,1.75,0.17,3.52,2.12,15.5,+8.0,+3.7
+average,value,0.004,5.17,0.22,6.00,0.91,,-9.2,-6.7
+average,one piece on,0.377,3.27,0.14,4.48,1.46,,+2.6,+1.7
+average,two on,3.186,2.50,0.12,4.00,1.78,,+6.6,+4.2
+average,3-piece playouts,0.800,1.96,0.14,3.76,1.94,5.3,+7.8,+4.2
+average,6-piece playouts,1.638,1.67,0.14,3.72,1.97,9.5,+7.7,+3.9
+average,12-piece playouts,3.143,1.81,0.17,3.56,2.09,16.0,+7.9,+3.6
+average,"one piece on, 3 replies",0.380,3.22,0.17,4.48,1.45,,+3.1,+1.4

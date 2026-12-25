@@ -1,0 +1,23 @@
+k85 0 1.9084
+k95 0 2.6852
+k95p 0 3.9769
+record 0 1.2808
+look0 2.5 1.3068 asked on 2%
+look0 5 1.3437 asked on 3%
+look0 10 1.3986 asked on 6%
+look0 20 1.6206 asked on 14%
+look0 40 2.0010 asked on 26%
+look0 80 2.6183 asked on 43%
+record 0 1.2848
+look9 2.5 1.3870 asked on 2%
+look9 5 1.4839 asked on 3%
+look9 10 1.6800 asked on 6%
+look9 20 2.2097 asked on 14%
+look9 40 3.0596 asked on 26%
+record 0 1.2801
+look97 2.5 1.4650 asked on 2%
+look97 5 1.6334 asked on 3%
+look97 10 1.9793 asked on 6%
+look97 20 2.9268 asked on 14%
+look97 40 4.4772 asked on 26%
+price 0 1.7998

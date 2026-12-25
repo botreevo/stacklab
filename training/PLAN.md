@@ -52,7 +52,9 @@ What the parallel training sessions are working towards, and the rules that keep
         - Each hunt starts with a budget of 100 x (0.0425 L)², and a deal spends the mean of its x². The level is only the starting budget, so it stays one formula.
         - Read here as the same budget for every hunt, some of it perhaps unspent when the ten is lost early. That reading isn't confirmed yet.
         - Being compared on paper: a share of 1 in the pieces left times a factor; a share by the square of how much the deal matters; the full solve with the budget as part of the state; and the averaged push. Endless play has no last piece, so it needs its own proposal.
-        - An estimator may then need the budget left as an input in place of the level.
+        - **Settled for now (Turbo8, 08:48 UTC): the full solve.** It makes 2.6, 6.7, 45 and 98% at +1, +2, +5 and +10 on paper, and 44.7 ± 1.4 and 96.9 ± 0.5% at +5 and +10 in play, where the approved design makes 24.5 and 80.2. A few deals matter far more than the rest, so it saves up for them. Pushing by 1 in the pieces left makes 14 and 45%.
+        - So the estimator takes the budget left in place of the level: one output, the chance of the ten from this board with this budget. It learns plain chance, not its logarithm, which is worse at every level once luck is in the estimate.
+        - Whether an unspent remainder is fine in a hunt already won or lost is with Andrew; the work assumes it is.
     - **From scratch, for both (Andrew, the same day):** "As always, learning to train those things effectively from scratch is also an important auxiliary goal." So each target also gets a simple recipe from random weights: the perfect-ten player, and any network a better way of dealing needs. Give its training cost and its gap to the best known, as at 340 pieces.
 19. **C. A shared reading of the board (Andrew's idea, 25 December Sydney):** "I also think that a shared board representation across models is an idea that I'm guessing hasn't been tried. So that all of our different strongest models could share a layer, so train a good layer which provides the features that are important for pursuing different kinds of goals, and then we train an extra layer or two on top of that for each particular purpose."
     - **What comes closest so far.** It hasn't been tried as such. Small parts trained on top of a finished network work for playing to win. For restarts, a simple sum over the last layer gave no easy gain at 7 to 9. One network of the usual size for all ten goals couldn't make ten and do the other goals well too. Two networks made of the same everything but the output lost their points output within 300 updates in one try, and worked well in another (points and the risk of dying). The 340 record network plays the 130-line and endless games as it is, but dies far sooner than an endless one.
@@ -87,6 +89,7 @@ Andrew's earlier experiments found that small networks top out around 22,000–2
 - **Streams:** blocks 0–31 are for development and for picking models. They have been used heavily, so a score there flatters whatever was picked on it. Blocks 100–115 are for confirming a player already chosen: do not pick anything on them. **Blocks 116–131 are the same for 1,000-piece races,** set aside on 22 December when no saved race or note had used them. A first run was stopped after 5 minutes, unread, when a bug was found in the student's search (fixed in 00101f7). **The confirmation, fixed on 22 December at 10:32 UTC** from 2,048 corrected development races on blocks 0–7: five players, 4,096 races each, once. They are the student at search depth 3, price .001 (three-level table), the student on its own table at .002, .01 and .1, and the 27K network at .004. Four paired tests: (1) depth 3 against .002, does the third piece help; (2) .002 against the 27K, at about equal time; (3) depth 3 against the 27K; (4) .01 against the 27K, at about half its time. The student at .1 is there for its score, with no test. **So 116–131 now counts as used for 1,000 pieces.** **Blocks 132–135 are set aside for confirming the horizon-500 network at 10,000 pieces;** **the confirmation, fixed on 22 December at 14:47 UTC**, runs once: 1,024 races of 10,000 pieces for each of four players, the same pieces for all, adaptive search two pieces ahead at .01 with the pruner at `PRUNE=99,.8`. They are (1) `student-h500-seed2-20596` planning 500, (2) `student-selfplay-14596` planning 340, both with the student's pruner and two-ahead table, (3) the 27K network with its own (run 1's), and (4) `onephase-2469936583-27800-avg1000` planning 340, with the pruner `five-642556484-8200-medium` for its right-hand well and run 1's two-ahead table. Two paired tests: the main one is (1) against (2), the second (1) against (3). The fourth, today's best 340-piece player, has no test, only its score: it was tried on six development races first, to check it runs properly. A win would confirm this network, not horizon 500 as a recipe: it grew from the student. **Done:** (1) scored 67.3%, +4.75 ± 0.86 over the student and +5.13 ± 0.85 over the 27K network ([results](RESULTS.md#10000-pieces-confirmed)). **So 132–135 now counts as used at 10,000 pieces.** **Blocks 100–115 again at 340 pieces, fixed on 22 December at 21:15 UTC** and approved by the coordinator before the start: the two networks taught by the 5x pair, once ([plan and result](RESULTS.md#taught-by-the-two-5x-networks)). **Done:** +0.60 ± 0.13 points of max over the record player, and seed 1 takes the title. **Blocks 136–137 are reserved for one 10,000-piece confirmation,** [the dial with search](#the-dial-with-search-at-10000-pieces-fixed-23-december-0115-utc-before-any-race). Any later use of reserved blocks needs the coordinator's yes to that specific run, after they've seen its players and tests.
 - **Tetris rate.** Give the share of all cleared lines that were cleared by Tetrises beside every score or lifetime, at 340 pieces and in endless play (Andrew's request).
 - **A challenger at 10,000 pieces starts here** (25 December). The record player is [the regrown dial looking three ahead at close calls](RESULTS.md#looking-three-ahead-at-close-calls-confirmed-at-10000-pieces): `MARGIN=13 FIRST=250` with [`tools/deeprace.sh`](tools/deeprace.sh).
+  - **More search with this network gains nothing we can see** past 1 ms a move ([the curve](RESULTS.md#one-curve-of-tetrises-against-time-at-10000-pieces-past-1-ms-more-search-gains-nothing-we-can-see)), so a gain has to come from the network.
   - **Its stored races:** `results/grown-dial/own13-*.csv`, 4,096 on blocks 948–963, luck included, with the player before it on the same pieces in `record-*.csv`. Those blocks are used now, so they serve for development, and a confirmation needs fresh ones from the coordinator. On blocks 600–603 only the player before it (`grown97`) and the slower look (`deeper-40.csv`) are stored.
   - **Check a new program on races in which the player dies,** not only on a safe one, and with `MEMO` and without. `tools/deeprace.sh build` replays two such races of the player before. A search that counted a death as nothing passed a check on one safe race, and [cost a race of 1,024](#the-race-of-the-deeper-look-fixed-24-december-2038-utc-before-any-race-with-it-but-a-few-to-try-the-program).
   - **Try it on positions first:** [`tools/closejudge.py`](tools/closejudge.py) judged this search at +2.4 ± 0.5, and races gave +2.6 ± 0.4.
@@ -186,13 +189,39 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
   - **So the start is step 1 of the 340 recipe at 100 pieces:** 4,800 updates of ordinary self-play for Tetrises from random weights (`TETRIS_ONLY=1 NESFIRST=1000 RATE=.0005`, four threads, one run after the other). Then the goal is switched to ten, from those weights and nothing else (`FROM` in `src/pool.c`). The same two shapes, seeds, 6,000 updates or 90 minutes and pass mark as above. How short the first part can be is a later question.
 - **A shape goes on alone if both its seeds beat both of the other's by more than two joint errors.** Otherwise both go on.
 
-**First check, read 25 December, 08:25 UTC: half of them leave the ground, and those are nearly there already.** At 5,000 updates of tens, without search, 100,000 deals from 46,000,000, with the game's ending: rows only seed 1 0.438 ± 0.012%, with columns seed 1 0.457 ± 0.012%, against 0.522 ± 0.013% for `ten-18000-avg1000.bin` and 0.518 ± 0.013% for `ten-ending-2.bin`. Seed 2 makes none in either shape. (A restart stopped one run at 5,870, so all are read at 5,000.) Neither shape wins, as each has one seed that works, and rows only trains in about 0.6 of the time.
+**First check, read 25 December, 08:25 UTC: half of them leave the ground, and those are nearly there already.** At 5,000 updates of tens, without search, 100,000 deals from 46,000,000, with the game's ending: rows only seed 1 0.438% (0.415 to 0.460), with columns seed 1 0.457% (0.435 to 0.480), against 0.522% (0.497 to 0.546) for `ten-18000-avg1000.bin` and 0.518% (0.493 to 0.542) for `ten-ending-2.bin`. (Corrected 11:03 UTC: these had one standard error after the ±, without saying so. They are 95% intervals now.) Seed 2 makes none in either shape. (A restart stopped one run at 5,870, so all are read at 5,000.) Neither shape wins, as each has one seed that works, and rows only trains in about 0.6 of the time.
 
 **Why seed 2 dies, by short runs on the rows-only networks.** It isn't the side its well is on: mirrored, seed 1 still lives and seed 2 still dies. It isn't the training seed: seed 1's network lives with seed 2's pieces, and seed 2's dies with seed 1's. Seed 2's network makes a few endings that could still be a ten in the first 100 updates, then none. "Everything is lost" spreads faster than hope. On that network kind deals, a slower rate, and kind deals without giving boards up all died within 200 updates, and even deals without giving boards up (`TENQUIT=0`) took off: 70 live endings in updates 401 to 500. One run each.
 
 **Is never giving up the cure? (fixed 08:28 UTC, before these networks exist)** Four new rows-only networks, seeds 3 to 6, 4,800 updates of Tetrises as before. Each is then trained for tens for 1,000 updates twice, with `TENQUIT` as it is and at 0. A run is alive if updates 901 to 1,000 have at least 20 live endings. `TENQUIT=0` goes into the recipe if it's alive on all four. If it isn't, longer training for Tetrises is tried next, on the ones that died.
 
-**Then, planned but not fixed:** kind deals against even ones from random weights, two seeds each at equal core-hours. The winner is trained until its curve flattens, with the network scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
+**Read 08:57 UTC: it helps and isn't the cure.** Alive with `TENQUIT=0`: 2 of 4 (seeds 5 and 6, with 88 and 116 live endings in the last 100 updates). As it was: none of 4. Seeds 3 and 4 died both ways.
+
+**Two more tries, on seeds 3 and 4, both with `TENQUIT=0` (fixed 09:00 UTC, before either is run):** (1) `TENGROW=1000` in `src/zen.c`: games of 20 pieces first, which need one clean Tetris to reach the exact table, growing to anything from 20 to 100 over 1,000 updates. (2) The same networks after 9,600 updates of Tetrises and not 4,800. 1,500 updates of tens each, alive as before by the last 100. A way that's alive on both is then tried on four fresh seeds, and all four must live for it to go in the recipe. If both ways are, the shorter games go first, as they cost nothing.
+
+**Read 09:19 UTC: longer training for Tetrises revives both.** After 9,600 updates of Tetrises, seeds 3 and 4 have 103 live endings each in the last 100 updates. With short games first, seed 4 thrives (96) and seed 3 dies again. So 9,600 updates and `TENQUIT=0` go to four fresh seeds, 7 to 10, with 1,500 updates of tens each. All four must live, by the same mark.
+
+**Read 09:54 UTC: all four live,** with 97 to 106 live endings in the last 100 updates. With seeds 3 and 4 that's six of six. So the recipe starts with 9,600 updates of Tetrises, about half a core-hour, and tens are trained with `TENQUIT=0`.
+
+**Kind deals against even ones, from there (fixed 09:57 UTC, before any of it is trained).** Turbo7 found [no clear gain](#a-stronger-perfect-ten-network-longer-training-and-practice-on-kind-deals-fixed-25-december-0715-utc-before-any-of-its-training) on a network with 18,000 updates of tens behind it: +0.005 ± 0.006 points. Early on, when live endings are rare, it may differ. Seeds 7 and 8 go on from their 1,500 updates to 12,000, each once with even deals and once with `KINDDEALS=1`, everything else alike, one core each. Scored without search on the 100,000 deals from 46,000,000, at 3,000, 6,000 and 12,000 updates. Kind deals go into the recipe if at 12,000 the two seeds' mean difference is above 0 by more than two joint errors. The even runs are also the first part of the curve against core-hours.
+
+**Read 11:00 UTC: kind deals stay out. They're ahead early and it doesn't last.** The game's chance of a ten in %, without search, 100,000 deals. The last column is the two seeds' mean difference, paired by deal, with its 95% interval. That covers the luck of the deals, not of the training. [Numbers](results/tens/from-scratch.csv), [differences](results/tens/from-scratch-pairs.csv).
+
+| Updates of tens | Seed 7, even / kind | Seed 8, even / kind | Kind less even |
+|---|---|---|---|
+| 3,000 | 0.173 / 0.197 | 0.168 / 0.204 | +0.030 ± 0.014 |
+| 6,000 | 0.393 / 0.404 | 0.412 / 0.403 | +0.001 ± 0.021 |
+| 12,000 | 0.457 / 0.442 | 0.439 / 0.475 | +0.010 ± 0.022 |
+
+At 12,000 the two seeds disagree, −0.016 ± 0.032 and +0.036 ± 0.032. The even runs have had 1.5 core-hours by then, Tetrises included, and are 0.074 ± 0.028 behind `ten-18000-avg1000.bin`.
+
+**Rows only against rows with columns, at equal core-hours (fixed 11:03 UTC, before any of it is trained).** Seeds 7 and 8, even deals, one core a run. The rows-only runs carry on from 12,000 to 36,000. Rows with columns starts afresh by the same recipe: 9,600 updates of Tetrises, then 12,000 of tens with `TENQUIT=0`. Core-hours count both parts. Same 100,000 deals without search, at 1.5 and at 2.5 core-hours, each run read at its last saved network before that time (one every 1,000 updates).
+
+- The shape that's ahead at 2.5 core-hours by more than two joint standard errors, on the two seeds' mean, goes on. If neither is, rows only does: it's the simpler one and takes less time a move.
+- If a column run doesn't leave the ground, that counts as the zero it is.
+- Rows only is scored at 24,000 and 36,000 too, for the curve.
+
+**Then, planned but not fixed:** the better one is trained until its curve flattens, scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
 
@@ -1178,6 +1207,28 @@ Asked by the coordinator, for [point 18, first target](#what-counts-decided-by-a
 - **What decides in the end** is the full player: its search and its time, the ending counted, on the 100,000 deals from 42,000,000 where today's player's games are stored, once for each network picked, then confirmed on fresh deals from 48,000,000. A gain of 5% is five errors there. A gain without search may shrink with it, so nothing is claimed before that.
 - **Time:** trained by about 09:00, judged by about 09:30 UTC.
 
+**Result** (25 December, 09:52 UTC): [kind deals don't win, longer training passes narrowly](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones). Kind less even is +0.005 ± 0.006 points; the better kind less the start is +0.017 ± 0.008, or 3.2 ± 1.4% more tens. The long run hasn't been started: with no winner between the two kinds and so small a gain, what comes next is asked of the coordinator first.
+
+## Perfect tens: does a better network still help with search, and does looking ahead teach a better one? (fixed 25 December, 10:06 UTC, before any result of it was read)
+
+Asked by the coordinator in place of the long run, after [12,000 more updates gained 3 ± 1.4%](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones) without search. Search alone doubles the tens, so what a network can learn from search may be the bigger prize. Turbo7.
+
+**1. Does the gain survive search?**
+- **The network:** kind deals, seed 102 (`k2`), taught 9 and 10 to come and then the whole ending by [`endfit.c`](src/endfit.c), with the same settings, seeds and late boards as `ten-ending-2.bin` had.
+- **The games:** today's player and the same player with that network, `today` in [`tentime.txt`](tools/tentime.txt), on the same 20,000 deals from 50,000,000, the luck of the pieces taken out. The error of the difference should be near 0.012 points on 1.1%.
+- **It survives** if it makes more tens than today's player by over two errors, in no more than 1.05 times its time a move. If the true gain is 3%, that happens about three times in four, so a miss would not prove it's gone.
+
+**2. Teach from values further ahead** (`TENAHEAD=n` in [`zen.c`](src/zen.c)). A landing in the training games is worth the mean over the next piece of its best reply, n pieces on, in place of the network's own word. That picks the training games' moves and makes the targets. [Checked](tests/tenahead.c): with nothing left out it agrees with every reply tried in full to 1.5e-7, one and two pieces ahead.
+- **Three pieces ahead on every board is too dear.** An update takes 0.4 s as it was, 1.3 s with n = 1, and 3.7 s with a narrow n = 2. So n = 2 looks only at the two best landings within 0.2 in the log, with the pruner keeping 80%, and only on boards worth at least 0.00002: 2.5 s. A board's target then looks three pieces on, counting its own piece.
+- **Two runs from `k2`,** kind deals, one core each for about 2.5 hours: n = 1, 6,000 updates, seed 201, and n = 2, 3,600 updates, seed 202. A rate of .001 falling over the last quarter, 1,000-update averages.
+- **Without search first:** the 400,000 development deals from 46,000,000, beside `k2`. **A run gains there** if it beats `k2` by over two errors, about 0.018 points.
+- **With search:** at 340 pieces [targets like these made play without search worse](RESULTS.md#self-play-that-learns-the-searching-players-values) and with search a little better. So a run also goes on to searching games unless it's behind `k2` by over two errors. There it plays `k2`, both without the ending taught, on the same 20,000 deals. **It passes** if it's ahead by over two errors.
+- **What this can't say:** ordinary training would have gained something in the same time, perhaps 0.01 points, and each kind has one run. A pass is a reason for a longer run with a control beside it, not a result by itself.
+
+**Then:** if 1 survives, the long run is worth it. If 2 gains more, the long run uses those targets. A larger network comes after.
+
+**Time:** the ending taught by about 11:15 UTC, 1 answered by about 13:30. The two runs trained by about 12:45, judged without search by about 13:05, and the searching games about an hour and a half after that.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.
@@ -2094,6 +2145,8 @@ On seed 642556484 a price of 30 led the plan of 500 by [11.7 ± 2.9](RECIPE.md#w
 - **If the plan of 500 fails [its own test](#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced),** this is still read, but then F must also beat plan 340 (A) on the same seeds by the same bar before it joins.
 - **Expected:** a mean of 5 to 10, a guess, less than the first seed because that one was the best of several.
 
+**Done, read once 25 December, 10:16 UTC: in between.** F less B is +0.6 ± 2.9, +14.8 ± 2.9 and +26.1 ± 3.1, a mean of +13.8 ± 7.4, or 1.9 errors. The mean and every seed pass, but the error doesn't, so it's neither kept nor dropped ([results](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying)). The three more seeds aren't started: the coordinator decided that at 06:31 UTC, before any of these races was run, whatever the result.
+
 ### Practice games that start again from an empty board (fixed 25 December, 05:45 UTC, before either was trained)
 
 [The plan of 1,000 collapsed](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying), mostly in the first 300 pieces of a race. A practice game that tops out goes on from a copy of another board, so an empty one comes back only by clearing everything. In that run it never did. Every race starts empty, so I want to know if that's the cause, and whether practising starts helps the plan of 500 too. Asked for by the coordinator.
@@ -2106,8 +2159,9 @@ On seed 642556484 a price of 30 led the plan of 500 by [11.7 ± 2.9](RECIPE.md#w
   - **The cause:** H's own state at 52,800 updates goes on to 57,600 twice, once as it was and once with `EMPTY=8`. Then 8,192 races of 340 pieces each, without search, where H topped out within 200 pieces in 8.4% and B in 2.0%. Missing starts were the trouble if the run with `EMPTY` is at 5.2% or less and at least 3 points under the one without. If the two are within 1 point, they weren't. Otherwise only part.
   - **Read once, 25 December, 06:47 UTC: missing starts were the trouble.** With `EMPTY` it tops out within 200 pieces in 3.5% of races, without it in 15.5%, 12.0 ± 0.4 points apart. [Result](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying).
   - **Longer plans: not raced, as these sessions are being wound down (06:33 UTC). The plan is kept in case it's wanted.** At a price of .00025 they evaluate 1,115 and 1,107 boards a move on 16 races of block 60, so about .00034 should give the 979 that match the record player's time; to be checked first. Turbo10's two finished networks, each with its own pruner and table, in 10,000-piece races on blocks 24–25, 512 each, once. Against the two finished 340 recipes raced there already, 609.5 and 595.9, which had the same steps. The plan of 500 gained 21.2 on 340, so a plan of 1,000 is worth more seeds only if its mean gain is at least 35 and more than two errors, spread between seeds. Prices as Turbo12's, the same boards a move as the finished recipes, within 2%.
-- **J's price, fixed before any of its races (25 December, 08:40 UTC):** .000157, the same as B's, gives 922.0 boards a move on 16 races of block 60, 0.5% under B's 927.1. First price tried.
+- **J's price, fixed before any of its races (25 December, 08:37 UTC):** .000157, the same as B's, gives 922.0 boards a move on 16 races of block 60, 0.5% under B's 927.1. First price tried.
 - **J is promising** if it beats B by at least 14 and more than two errors. As it's one seed, that earns it a test on new seeds, not a place in the recipe. Otherwise it's dropped.
+  - **Read once, 25 December, 08:58 UTC: missed, so it's dropped.** J is 9.9 ± 3.4 behind B with luck out, −17.8 ± 11.9 plain. My guess was level. [Result](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying).
 - **Known already:** sending every top-out back to empty (`RESTART=1`) [cost 0.21 ± 0.11 points of max](RECIPE.md#removals-one-at-a-time) in 340-piece races without search, on two seeds at 8,200 updates. If J earns new seeds, all of them is worth trying beside one in eight, as it needs no share to choose.
 - **Expected:** `EMPTY` mends H's starts, and Turbo10's networks gain less than 35. J is level with B, whose starts are already fine. Guesses.
 
@@ -2802,7 +2856,153 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 
 **I recommend** the allowance with a window of 100 for both games. The first test would be +5, -5 and +20 against the fixed strength at the same push, once Turbo8's answer is in.
 
+### The allowance against the fixed strength (fixed 25 December, 08:48 UTC, before any game on its draws)
+
+**Corrected first.** The shares above, 97 to 99.8%, are a ceiling for equal budgets, not what the pacing gets. Run over the deals of 60 recorded games a level, by the small-push sum, the allowance gets **97% of the fixed strength's gain at +5, 89% at -5 and 98% at +20**. A perfect plan, which knows every deal to come, would get 3%, 11% and 2% more than the allowance for the same spends. A full solve can't know that, so it's worth less than these. The recorded games stay as they were dealt, so this can't say what the change does to the boards.
+
+**Done:** [next to nothing lost at +5 and +20, and 1.55 ± 0.14 fewer Tetrises at −5](RESULTS.md#the-same-push-in-every-points-game-next-to-nothing-lost-above-0-more-harm-below), as wanted there.
+
+**The test,** agreed with the coordinator: the allowance with a window of 100 against today's fixed strength, at +5, -5 and +20. Today's worth for both, as only one thing should change. 2,000 games each of 130 lines on the same draws, 810,000 on, `nes-value` playing greedily.
+
+- **Built as above, with 3 deals kept back,** 340 deals planned. V starts from the level's strength in the approved table, then follows the last 100 or so deals. Starting it at level 0's instead lost another 8% at +20, so the table isn't done away with after all.
+- **Measured:** Tetrises, at the push each gets. If they differ by over 3%, the fixed strength is set again on other draws and replayed. Beside it NES points, games ended early, how much the push varies between games, and **the largest push in any one deal**.
+- **The simple rule stays** if it's within 3% of the fixed strength's gain over level 0, or can't be told from it.
+- `ALLOW` in [`src/push.h`](src/push.h).
+
+## Points games with luck paid for by how unlikely the pieces are (fixed 25 December, 11:15 UTC, before any game on its test draws)
+
+By Turbo5, asked by the coordinator: does the closed form that won [in hunts](#a-trained-dealer-for-hunts-the-chance-of-a-ten-when-luck-is-present-fixed-25-december-0810-utc-before-any-training-that-counts) carry over to points, and so to endless play? Turbo6's push budget is the other candidate.
+
+- **The rule:** odds as e^(worth / price), a price for each level and no purse. The worth is the points now + V of the board after, and V counts the good of later luck less what it costs: V = price x ln of the even average of e^(worth / price) over the seven pieces, 100 pieces ahead. In a hunt, with a ten worth 1 and all else 0, that same formula is 1 + K x the fair chance.
+- **One formula from -20 to +20,** the price turning negative below 0. An even deal at 0. The look is always 100 pieces, so 130 lines, 340 pieces and endless share it.
+- **The worth is trained:** `nes-value`'s answer as a share of the most points there are (30 for each cell on the board or to come), plus six rising curves of the strength, 0 at 0. 9,654 weights. The target is that formula over the seven pieces, exact, plus .95 of how the game went on. From games dealt by today's worth, then rounds by the dealer so far. `nes-value` plays and never knows. [`src/priceworth.h`](src/priceworth.h), [`src/price.c`](src/price.c), [`src/pricetrain.c`](src/pricetrain.c).
+- **Settled** when a round moves Tetrises at +5, -5 and +20 by no more than two errors on 200 scratch games (draws 700,000 on).
+- **Test:** +5, -5 and +20, 2,000 games each on draws 810,000 on, where Turbo6 has the fixed strength and the allowance. Twice: at the fixed strength's push, and at its average luck a game, the sum of p ln(7p). Strengths from draws 910,000 on. Each must land within 3%, or it's set again there and replayed.
+- **Better** means over three errors in Tetrises at equal luck, more above 0 and fewer below. NES points beside it.
+- **Reported too:** luck as 1 in N, typical and 95th percentile, the strongest deal, noticeable deals a game, games ended early.
+- **I expect** more at -5, where a deal that ends a game soon can be planned for, and little at +5 and +20, where the fixed strength is already near 33 Tetrises of 33.
+
+**First look (25 December, 11:50 UTC): much better at -5, level at +5, not usable at +20.** 2,000 games a row, one dealer for all of them. Luck a game is the average sum of p ln(7p). 1 in N is how unlikely a typical game's pieces were. The allowance's games are Turbo6's.
+
+| Level | Rule | Tetrises | NES points | Push | Luck a game | 1 in N |
+|---|---|---|---|---|---|---|
+| -5 | fixed strength | 9.43 ± 0.14 | 13,306 | .214 | 4.07 | 85 |
+| -5 | allowance | 6.93 ± 0.11 | 10,440 | .232 | 5.02 | 150 |
+| -5 | **priced, same push as fixed** | **8.15 ± 0.13** | 11,708 | .213 | 3.75 | 61 |
+| -5 | **priced, same luck as fixed** | **7.11 ± 0.13** | 10,361 | .232 | 4.08 | 80 |
+| +5 | fixed strength | 30.22 ± 0.02 | 36,746 | .213 | 8.13 | 3,950 |
+| +5 | allowance | 30.09 ± 0.03 | 36,624 | .211 | 7.96 | 2,900 |
+| +5 | **priced, same push as fixed** | **29.99 ± 0.03** | 36,527 | .212 | 7.04 | 1,550 |
+| +5 | **priced, same luck as fixed** | **30.33 ± 0.03** | 36,875 | .230 | 8.28 | 4,800 |
+| +20 | fixed strength | 32.998 ± 0.001 | 39,601 | .851 | 94.4 | 10^41 |
+| +20 | allowance | 32.947 ± 0.005 | 39,548 | .849 | 96.8 | 10^42 |
+| +20 | **priced, matched on neither** | **32.79 ± 0.03** | 39,375 | 1.74 | 41.3 | 10^18 |
+
+- **-5 passes.** At equal luck it takes 2.3 more Tetrises off the player than the fixed strength, 12 errors, and at equal push 1.3 more, 7 errors. Against the allowance at equal push (.232) it's level, for a fifth less luck.
+- **+5 just passes at equal luck and fails at equal push.** 0.12 Tetrises more, 3.3 errors, with 1.8% more luck, which is part of that lead. At equal push it's 0.23 behind, 6 errors. Too small to notice either way.
+- **+20 misses its marks.** Neither match could be reached, so one strength was played, 56, the one watched in training. It gets within 0.2 Tetrises of the fixed strength on under half the luck, but 1.2% of games end early and none do under the fixed strength. A few games have wild odds, which set the whole push: .59 without the wildest 1%. At this price an error of 200 points in the worth is 3 in the log of the odds, so the dealer follows its own mistakes.
+- **Training higher didn't fix it.** Two more rounds with strengths up to 5.8 on the asinh scale in place of 4.5 did worse at 56: 30.7 and 31.5 Tetrises, with 14 and 6.5% of games ending early (200 scratch games each). The test used round three, which had settled by the rule above.
+- **How it feels:** at equal luck, about as often pushed as today. Noticeable deals in a typical game, where the best-placed piece comes 1 time in 4 or more or some piece under 1 in 70: 24 against 25 at +5, 6 against 7 at -5. At -5 the likeliest piece of a typical game's strongest deal comes 35% of the time against 49%. [All figures](results/luck/points-same-push/priced-feel.csv), by [`tools/feelpoints.py`](tools/feelpoints.py).
+- **The first +5 strength for push,** 9.4, landed 3.3% low and was replayed at 9.97, as the marks say. Both are in [the games](results/luck/points-same-push/priced.csv.gz). The dealer is [`priced-points.bin`](results/luck/trained/priced-points.bin).
+- **Beside Turbo6's [worth that knows the push left](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20),** on its draws (820,000 on, 2,000 games) at its push, all within 1%. At -5: that one 5.11 Tetrises, the allowance 6.14, **priced 6.32 ± 0.12**, the fixed strength 7.83. At +5: 30.28, 30.07, **29.96 ± 0.03** and 30.23. So for the same push the push budget is better, 1.2 Tetrises at -5 and 0.3 at +5. It also deals more luck: 6.7 a game against 4.5 at -5, and 9.5 against 7.1 at +5. With a luck of 5.0 the priced one made 4.8 ± 0.2 at -5, in 400 games on other draws, so for the same luck the priced one looks better. Each wins by what it counts, as in hunts.
+- **Not tested:** other levels, and endless play itself. Games here stop at 130 lines.
+
+## The closed form in hunts, on one smooth curve through 0 (fixed 25 December, 11:56 UTC, before any hunt on it)
+
+By Turbo5, asked by the coordinator. Research only. [Turbo8's rule](#unlikeliness-against-push-in-the-hunt-25-december-the-first-four-rows-were-played-before-this-was-written-the-last-was-fixed-at-1056-utc-before-any-of-its-games-was-read) is x = P ln(1 + K x the fair chance of a ten after the piece), with K set level by level. Here one formula gives K at every level, fractions too:
+
+- **ln(1 + K) = .945 asinh(3.16 L) + .26 L + .0006 L^3,** and P = 1 + L / 40 at every level, below 0 as well. L is the level. It's 0 at 0, rises everywhere, and below 0 it's the same curve turned over, so K goes from 0 towards -1.
+- **Matched on paper** to the approved design's average luck, the sum of p ln(7p) over a hunt, at 17 levels from +.1 to +14, with [`tools/budgetdeal.c`](tools/budgetdeal.c). It's within 5% of it from +.25 to +14.
+- **Above +16 no K matches it.** Tens are nearly sure there and this rule stops spending, while the approved design goes on. The curve just runs on.
+- **A curve with one number less was thrown out:** it matched well from +1 but was so steep at 0 that level +.1 already made 2.4% tens, against .8 at 0. That's a jump in all but name.
+- **Test:** the usual player, 1,000 hunts a level on deals 660,000 on, at -5, -1, -.5, +.5, +1, +2, +3, +5, +7, +10, +14 and +20. It holds if played luck is within 10% or two errors of the approved design's on paper from +.5 to +14, and if tens rise at every step within two errors. Nothing is moved after. Reported beside: 1 in N, noticeable deals, and the push.
+
+**It holds (25 December, 12:10 UTC).** From +.5 to +14 the played luck is within 10% or two errors of the approved design's, and tens rise at every step from -5 to +20. 1,000 hunts a level.
+
+| Level | K | Tens, % | Approved design, on paper | Luck a hunt | Approved design's | 1 in N: typical, 95th percentile | Push | Noticeable deals |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -5 | -0.99 | 0.02 ± 0.01 | 0.00 | 0.009 ± 0.001 | 0.935 | 1.01, 1.02 | 0.031 | 0 |
+| -1 | -0.868 | 0.16 ± 0.04 | 0.28 | 0.005 ± 0.001 | 0.055 | 1.01, 1.02 | 0.018 | 0 |
+| -0.5 | -0.728 | 0.30 ± 0.08 | 0.49 | 0.003 ± 0.001 | 0.014 | 1.01, 1.01 | 0.012 | 0 |
+| +0.5 | 2.67 | 3.30 ± 0.51 | 1.33 | 0.019 ± 0.006 | 0.015 | 0.981, 1.08 | 0.022 | 0 |
+| +1 | 6.58 | 4.92 ± 0.66 | 2.11 | 0.047 ± 0.013 | 0.063 | 0.954, 3.39 | 0.041 | 0 |
+| +2 | 17.7 | 13.09 ± 1.04 | 4.71 | 0.252 ± 0.030 | 0.265 | 0.891, 15.3 | 0.102 | 0 |
+| +3 | 34.8 | 22.06 ± 1.29 | 9.21 | 0.561 ± 0.046 | 0.614 | 0.813, 33.5 | 0.157 | 0 |
+| +5 | 102 | 44.85 ± 1.56 | 24.81 | 1.582 ± 0.075 | 1.677 | 0.883, 116 | 0.295 | 3 |
+| +7 | 271 | 71.21 ± 1.43 | 48.24 | 3.024 ± 0.085 | 3.010 | 79, 263 | 0.447 | 7 |
+| +10 | 1.23e+03 | 92.09 ± 0.85 | 81.43 | 4.505 ± 0.060 | 4.473 | 138, 433 | 0.649 | 10 |
+| +14 | 1.37e+04 | 96.00 ± 0.62 | 96.74 | 5.039 ± 0.039 | 4.927 | 183, 574 | 0.924 | 11 |
+| +20 | 2.13e+06 | 98.10 ± 0.43 | 99.23 | 5.226 ± 0.035 | 6.161 | 215, 746 | 1.536 | 12 |
+
+- **More tens for the same average luck up to +10:** 45 against 25% at +5, 92 against 81% at +10. From +14 there's nothing in it, and at +20 it's 98.1 against 99.2%, on 15% less luck.
+- **Nothing jumps at 0, but it climbs fast there:** about .8% at 0, 3.3% at +.5, 4.9% at +1.
+- **Below 0 it can't be matched, and needn't be.** Keeping a ten away takes hardly any luck when it's spent where it counts. At -1 it makes .16% tens, against .28% for the approved design, on a tenth of the luck. By -5 there's almost nothing left to prevent. So the levels below -1 differ by less than anyone would feel in a hunt.
+- **Its push isn't the level's.** Matched on average luck, it's close at +1 (.041 against .0425) and over from +2 up: .10 against .085, then .29 against .2125 at +5 and .65 against .425 at +10.
+- [All figures](results/luck/budget/smooth-k-played.csv).
+
+## The three hunt rules with a weaker player (fixed 25 December, 12:15 UTC, before any of its hunts)
+
+By Turbo5, asked by the coordinator. The dealers don't change and still read the strong player's fair chance, so that chance is too hopeful for whoever is playing. It says nothing about people.
+
+- **Players:** *strong*, the usual one with 1.5 ms of search. *No search*, the same network. *Slips*, no search and any landing at all on 1 move in 100, so about 63% of 100-piece hunts have a slip. The slips fall on the same moves under every rule.
+- **Rules:** the approved design, the push budget (`small-2-tied.bin`) and [the K curve](#the-closed-form-in-hunts-on-one-smooth-curve-through-0-fixed-25-december-1156-utc-before-any-hunt-on-it), at +2, +5 and +10. 1,000 hunts each on deals 670,000 on, the same for all.
+- **Spends what it should:** the approved design's push a deal within 10% of the level's; the push budget never over its budget a hunt, with what's left unspent shown; the K curve has promised only an average with the strong player, so its luck is shown beside that.
+- **Runs away** means a 95th percentile of 1 in N over twice that with the strong player.
+- **Reported:** tens, 1 in N, noticeable deals, the strongest deal. No rule is changed after.
+
+**None of the three breaks with a weaker player, and their order stays much the same (25 December, 12:25 UTC).** The one mark missed: at +10 the K curve's 95th percentile of 1 in N more than doubled, from 418 to 983 without search and 1,200 with slips. That's "runs away" by the rule above, though it's still the lowest of the three.
+
+| Level | Rule | Tens, %: strong | No search | Slips | 1 in N, strong: typical, 95th | 1 in N, slips | Noticeable deals: strong, slips | Strongest deal's push: strong, slips |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| +2 | approved | 4.9 ± 0.6 | 3.3 ± 0.5 | 2.2 ± 0.4 | 1.18, 6.15 | 1.08, 5.2 | 0, 0 | 0.37, 0.36 |
+| +2 | push budget | 7.0 ± 0.7 | 3.3 ± 0.5 | 2.0 ± 0.4 | 1.16, 6.87 | 1.11, 5.33 | 1, 1 | 0.32, 0.30 |
+| +2 | K curve | 11.3 ± 1.0 | 8.1 ± 0.8 | 4.3 ± 0.6 | 0.888, 15.1 | 0.934, 1.69 | 0, 0 | 0.07, 0.04 |
+| +5 | approved | 24.6 ± 1.2 | 18.6 ± 1.1 | 11.2 ± 0.9 | 5.2, 204 | 2.43, 149 | 3, 2 | 0.88, 0.86 |
+| +5 | push budget | 41.4 ± 1.4 | 36.8 ± 1.4 | 20.5 ± 1.2 | 17.1, 789 | 6.84, 712 | 9, 7 | 0.82, 0.76 |
+| +5 | K curve | 47.3 ± 1.6 | 37.7 ± 1.5 | 20.9 ± 1.3 | 0.96, 120 | 1.02, 138 | 3, 0 | 1.00, 0.21 |
+| +10 | approved | 82.5 ± 1.1 | 74.3 ± 1.3 | 44.1 ± 1.5 | 101, 2.74e+03 | 61.9, 4e+03 | 7, 6 | 1.94, 1.79 |
+| +10 | push budget | 96.8 ± 0.5 | 94.1 ± 0.7 | 56.9 ± 1.5 | 6.06e+04, 4.39e+06 | 1.32e+04, 7.28e+06 | 17, 17 | 1.98, 1.50 |
+| +10 | K curve | 91.3 ± 0.9 | 86.7 ± 1.1 | 52.7 ± 1.6 | 140, 418 | 85.4, 1.2e+03 | 9, 8 | 4.45, 3.55 |
+
+- **The approved design's push a deal** stays within 5% of the level's with every player. **The push budget** is never over its budget. A hunt that dies early leaves more unspent: at +10, 7% with the strong player and 25% with slips.
+- **The K curve spends less on a weaker player overall:** at +5 an average luck of 1.66, 1.46 and 0.89. Its chance falls when the player spoils a board, and it stops paying. Where the hunt is still alive at +10 it pays again to put a slip right, which is where the longer tail comes from.
+- **Slips cost every rule about half its tens, and more of the K curve's lead.** At +5 the K curve and the push budget end level, 20.9 ± 1.3 and 20.5 ± 1.2%, with 11.2 ± 0.9% for the approved design. No search costs far less.
+- [All figures](results/luck/trained/weaker-player.csv).
+
+## Perfect tens: does a larger network help? (fixed 25 December, 12:25 UTC, before any of it is trained but a timing of 100 updates)
+
+By Turbo5, asked by the coordinator, and split with Turbo7: it keeps today's shape, longer training and targets from further ahead. This is size only: 115,670 weights (24 channels, 36 / 24 / 96) against 51,898.
+
+1. **Taught first, about an hour.** Two seeds from random weights, 12,000 updates each at a rate of .001, copy Turbo7's `k2` with the ending taught: its answers on landings from its own games, and the table's exact chances on a fifth of each batch. By [`endfit.c`](src/endfit.c), with `LESSONS` from the teacher through a pipe to `PUPIL`, a network of another shape.
+2. **Then trained on** by Turbo7's recipe with even deals, 6,000 updates each: `tools/tentrain.sh`, nothing else changed. **The control** is today's size, `k2` before its ending, trained on the same way by two seeds for the same core time.
+3. **Judged without search** on the development deals from 46,000,000, with the table for the last ten pieces, by exact chance.
+   - *After teaching,* 100,000 deals: below 80% of `k2`, it's taught for longer once, and if it's still below, this stops.
+   - *Halfway,* 100,000 deals: it stops if the two large ones together are behind the two controls by over two errors.
+   - *At the end,* 400,000 deals: **it goes on to search only if the two large ones together beat the two controls by over two errors.** Otherwise it's a null and stops there.
+4. **With search, at equal time a move:** written before any such game, if it gets there. A larger network costs more time a board, so a lead without search isn't a result by itself.
+
+What it can't say: whether 115,670 is the best size, or what a much longer training would do.
+
+## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
+
+**Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).
+
+The version below lost to today's rule, so its worth now takes the push left as an input: what's spent now shows up as less to spend later. Directed by the coordinator, from Andrew's "same amount of push per game". Turbo6, with Turbo5's solver for hunts.
+
+- **The worth:** V(board, n, b) is the NES points in the next n pieces when this same dealer deals them with b² of push left and nothing paid in. The sign of b says help or hurt, so one smooth formula runs from -20 to +20. It's `nes-value`'s answer plus six rising curves of b, each 0 at 0. A network of 9,654 weights says how much of each a board gets.
+- **The deal:** the odds that make most of (or least of, below 0) the points now plus V with what's then left. No strength to set.
+- **The purse:** [the allowance](#a-budget-of-push-for-each-points-game-and-for-endless-play-a-proposal-on-paper-25-december-0815-utc-nothing-built-or-tested), looking 100 pieces ahead. With under 100 to come it counts down and nothing is paid in, so 340 pieces and endless share the formula.
+- **Training:** a first fit on 1,500 games dealt by today's worth, then rounds of 4,000 games by the dealer so far. It has settled when a round changes Tetrises at +5, -5 and +20 by no more than the noise of 100 scratch games (draws 700,000 on). [`src/pointpurse.h`](src/pointpurse.h), [`src/pointpurse.c`](src/pointpurse.c), [`src/pointpursetrain.c`](src/pointpursetrain.c).
+  - **What changed before the test, by 11:15 UTC, from scratch games only.** The first try came to believe in 14,000 points from 100 pieces at +20 and dealt badly. So the worth is now a share of the most there could be, 30 points x (filled cells + 4n), in ln odds. Errors are judged by their share, and a round learns from the last three rounds' games.
+  - **Rounds 1 to 5 reached a plateau and wobble on it:** round 5 less round 4 is -0.45 ± 0.16 Tetrises at +5, -0.03 ± 0.62 at -5 and -0.26 ± 0.35 at +20. So by the rule above it hasn't settled. Rounds 6 and 7 learn at under a third of the rate, and **round 7 is tested, whatever the scratch games say.**
+- **The try for +20 failed:** it's still 0.64 ± 0.04 behind the allowance, and unchanged at +5 and -5. Closed.
+- **One more try, for +20 (fixed 25 December, 11:50 UTC, before its training).** Its pieces differ there by about as much as the fit's own errors. On 200 scratch games, halving how far the seven's learned curves stand from their average did as well or better at +20, +10, +5 and -5. So the noise is worth taking out, by a steadier fit and with the same formula: four more rounds of 6,000 games spread evenly over the levels, each keeping the average of its weights over its second half, then the average of the four rounds' networks. That one is tested whatever scratch games say, on the draws the others have played, 820,000 on. Success is +20 within three errors of the allowance, with nothing lost at +5 or -5.
+- **Test:** +5, -5 and +20, 2,000 games each on draws 820,000 on, never yet played. Beside it are today's fixed strength and the plain allowance, on the same draws. Both rivals are set to its measured push on other draws (910,000 on), and must land within 3% of it.
+- **Measure:** Tetrises and NES points. It was trained on NES points. Better means over three errors. Beside them: games ended early, the spread of push between games, and the largest push in one deal.
+
 ## Luck in points games by a worth that knows the luck (fixed 25 December, 08:03 UTC, before any game on its test draws)
+
+**Done and closed:** [it lost to today's rule](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20), as it didn't count what future luck costs. Followed by the version above.
 
 **Andrew's design,** in place of two earlier plans that never scored a game: six hand-made rules (06:42 UTC) and a separate dealing network with a price on push (07:47). Today's rule stays, and what's trained is only the worth it reads. Turbo6, as one recipe with Turbo5's for hunts.
 
@@ -2812,6 +3012,7 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 - **Kept from today:** the look of 100 pieces, and that the dealer doesn't see the end of the game coming. Tetrises to the end of the game is another worth, for another day.
 - **Training:** a board's target is exact over all seven pieces, since the player's landing is known: what each leads to, weighted by the odds this dealer gives it. To that is added how the game really went against what was said of it. 1,500 games dealt by today's worth at random strengths, then three rounds of 3,000 dealt by the dealer so far. The strength for each level's push is set after the last. [`tools/dealer.sh`](tools/dealer.sh), [`src/dealer.h`](src/dealer.h), [`src/dealer.c`](src/dealer.c), [`tools/dealertrain.py`](tools/dealertrain.py).
 - **Has it settled?** The last two rounds' dealers should say nearly the same of held-out boards. If not, it gets more rounds before the test.
+  - **A fourth round, decided 25 December, 09:28 UTC.** Round 3's games opened 430 points out at the strongest luck, against under 150 elsewhere, so it hadn't settled there. The test had been running for under a minute; its few games were thrown away unread, and are played again on the same draws. The strengths are set again too: the reader had skipped the games at 0.6, which left +1's to a guess.
 - **Test:** beside today's worth at -20, -10, -5, -2, -1, +1, +2, +5, +10 and +20, 1,000 games each on the same draws, 800,000 on, never yet played. The strengths come from draws 900,000 on. Today's are [the approved ones](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it).
 - **Measure:** Tetrises at the same push, within 3% or I say so. NES points, games ended early, luck dealt, pieces and total push a game are beside it. It's better at a level by over three errors. What a level does to the score is a curiosity: the level is its push.
 - **Then** a weaker player, to check the dealing.
@@ -4171,6 +4372,8 @@ The middle four are at the full learning rate, so they compare with each other a
 
 **Settings for 40%, fixed 06:09 UTC before any life:** 4.53 million Tetrises a life, every board one ahead, two ahead above a log risk of -11.7, whole search above -10, the pruner of the parent's rows, the usual levels and `TIMES=10,20,20,20` as in those rows. It plays at 40.05% over 2M pieces and takes 0.984 of the parent's time a move, five rounds turn about on one idle core ([times](results/every-rate/long-times-40.csv)). Seeds 131 to 140, all ten, on three machines. If its rate over all of them is more than half a point from 40%, its price is put right and they're played again. Pooled by inverse variance in logs, as the parent's were. 60, 64, 20 and 30% get their settings only if this passes.
 
+**Result (25 December, 08:58 UTC): it misses at 40%, so judging stops there.** 29.1M Tetrises a life (27.0–31.4M) against the parent's 37.7M, 0.77 times (0.69–0.87), where the whole range had to be above 0.87. All ten seeds, at a 39.98% rate. 60, 64, 20 and 30% weren't played, and the run isn't extended. [Full result](RESULTS.md#one-network-for-every-rate-from-15-to-64-short-at-40).
+
 **If 40% misses: which of two causes? (marks fixed 06:16 UTC, before the 40% result and before any of these runs; approved by the coordinator 06:13)** Either too few of the training games are at low rates, where deaths are rare, or the two ends compete for room in one network. Three runs from the finished network, 5,000 updates each, the rate falling over the last 1,250, `RAMP=200`, seed 3. They differ only in the games they train on (`NEAR`, new in `selfprice.c`):
 
 | Run | Prices drawn |
@@ -4185,7 +4388,7 @@ The middle four are at the full learning rate, so they compare with each other a
 - **Only `only` beats it:** the two ends compete inside the network, which points to its size.
 - **Neither does:** it's something else, and a bigger network might not help.
 - One training seed each, so a gain between 1.1 and 1.25 is unsettled. About 2.5 core-hours to train and 2 to measure.
-- **Not run: put off 06:31 UTC, as my session stops after the 40% judging.** Another session can run it, if 40% misses, from `training/` on four cores in about an hour and a quarter:
+- **Not run, though 40% missed: put off 06:31 UTC, as my session stops after the 40% judging.** Another session can run it from `training/` on four cores in about an hour and a quarter:
 
 ```bash
 setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
@@ -4301,6 +4504,24 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
   - What the playouts add, as a spread of a landing's value, is put through the paper estimate. **Closed** if no kind reaches 5% more tens there. If one does, whole games are the next test, some hours, and I'd ask first.
 - **One does** (25 December, 04:58 UTC): six pieces, 24 playouts, 8.9% on paper (3.8 to 15.7). Twelve pieces give 2.8% and full playouts nothing. So whole games are to be proposed. [Results](RESULTS.md#could-cheap-playouts-choose-better-still).
 
+## What a move costs the perfect-ten player (fixed 25 December, 12:38 UTC, before any position that counts; about 30 were judged to try the program and size it)
+
+Asked by the coordinator. Four kinds of search tie at 5.7 ms a move, so how much is left to gain at level 0, where, and is it the network's values or the search's width? [Earlier](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) only landings that some search preferred were judged, and [perfect choices](RESULTS.md#perfect-tens-how-much-is-left-to-teach) were put at 20 to 35% or 99% more tens by models of the errors. This judges all the good landings.
+
+- **Positions:** boards from today's player's own games (42,000,000 on, 50 files of 1,000), one random piece each, taken in proportion to their chance: 500 with 76 to 100 to come before the piece, 600 with 51 to 75, 500 with 31 to 50, 450 with 16 to 30, 1,000 with 12 to 15. Below that it counts exactly.
+- **Landings:** today's choice and up to six others within 30% of the best, by a look two pieces ahead with next to no pruning at the network's best 10. In one position of eight any of the 10, to see what the 30% misses.
+- **Two judges, on separate pieces.** Both play on by the player that looks two ahead, the same pieces for all landings of a position, the luck taken out with one fitted slope a stretch:
+  - *short:* 48 playouts of 12 pieces, ending in the network's value two ahead. Little noise, about 1.6% of a landing, but it can share the network's own mistakes about boards further on.
+  - *full:* 16 down to 10 to come. Nothing of the network's opinion is left before the count at the end, but the noise is about 11%.
+- **The loss:** in each position the short judge picks a landing on one half of its playouts, the other half and the full judge say what that gains over today's choice. A board's chance now is the average of what follows, so a stretch's loss a move, weighted by chance, is the share of all tens lost a move there. Times the moves in the stretch, added up.
+- **A range:**
+  - *low:* the gain of the short judge's picks, by the full judge (with its error), and by the short judge's other half times the slope of full on short.
+  - *high:* true values of landings taken as today's value times an error, its size from the products of separate groups of playouts by the full judge, which noise can't raise. Perfect choices on the same positions with such errors.
+  - Single moves are added up, and the play after them is today's. A player that's better at every move gains more than the sum, which I can't measure.
+- **Few or many:** the share of the loss from moves that lose over 2, 5 and 10%, by the short judge's halves: one half sorts them, the other measures.
+- **Values or width:** the share of the loss where the best landing by the short judge is outside today's five, or cut by a pruned reply; and what's left of the error after the network alone, two ahead, two ahead unpruned, three ahead, and three ahead with next to no pruning. If the error hardly shrinks with a deeper or wider look, it's the network's values.
+- **Read once,** when all parts are in. No player is chosen from it. About two hours on four cores. [`src/tenloss.c`](src/tenloss.c), [`tools/tenloss.sh`](tools/tenloss.sh).
+
 ## Perfect tens against time a move (fixed 25 December, 07:14 UTC, before any setting but the two known ones was played)
 
 What does more time buy the perfect-ten player at level 0, and which kind of search uses it best? Asked by the coordinator, for Andrew's first new target (point 18, A). Today's best takes 2.3 ms for a typical move and 5.7 on average, and [nobody has measured](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) what ordinary search makes of the same 5.7.
@@ -4364,7 +4585,7 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 **2. Games** (changed at 08:03 UTC, before any that count and before any position was judged; the coordinator had asked for something cheaper). The first plan was 100,000 deals from 42,000,000 with a repeat on fresh ones, 14 hours a player with 24 playouts.
 
 - **The luck of the pieces is taken out of each game** (`LUCK=1` in [`src/tenplay.c`](src/tenplay.c)): over the moves, how much better the dealt piece's best landing is than the mean of all seven's, by the network. Its mean is 0 for any player, so nobody is favoured. Turbo3's [`src/tentime.c`](src/tentime.c) does the same. On 2,000 deals kept for development (59,000,000 on), the spread of a deal's difference between two players falls from 4.0 to 2.0 points for playouts against today, and from 3.4 to 1.7 for the rival. So a deal does the work of about four (3.2 to 4.8).
-- **Deals:** 40,000 fresh ones, 46,000,000 on, played by all three players: today's, the one with playouts, the rival. Paired by deal, luck out, read once when all are in. The error is about 0.010 points, 0.9% of all tens, so a gain of 5% would be five errors. All settings come from the positions, so nothing is picked on these games and no repeat is needed.
+- **Deals:** 40,000 fresh ones, 57,000,000 on (46,000,000 in the first writing, but others use those), in 80 parts by [`tools/tenneargames.sh`](tools/tenneargames.sh), played by all three players: today's, the one with playouts, the rival. Paired by deal, luck out, read once when all are in. The error is about 0.010 points, 0.9% of all tens, so a gain of 5% would be five errors. All settings come from the positions, so nothing is picked on these games and no repeat is needed.
 - **It's a better player** if it gains more than three errors.
 - **At equal time:** the rival takes the same time a move within 3%. The playouts are the better use of the time if they lead it by more than two and a half errors. If not, that is said beside any gain. If Turbo3 has found a better search for that time by then, it's the rival.
 - **Cost:** 9 to 13 hours of four cores for all three, by the number of playouts.
@@ -4373,6 +4594,21 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 **A phone:** in JavaScript a playout takes about 28 times as long, so 3 seconds leave a fast computer about 24 for a usual tie and a phone slowed 6 times about three. So a player with 8 or more is for fast computers as it stands, and a phone would need cheaper playouts. A stronger player that's too slow is still a result.
 
 **I expect** 4 to 6% on positions: the 8.9% was the best of three kinds, from places picked for disagreement.
+
+**Done, positions read once 25 December, 10:35 UTC: closed.** 24 playouts gain 2.3 ± 2.7%, under the 3% set above. 8 and 16 gain 0.7 ± 1.9 and 1.8 ± 2.5. No whole game was played, so deals 57,000,000 to 57,039,999 are still fresh. [Results](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games)
+
+### Can averages of short playouts teach the perfect-ten network? (draft, 25 December; nothing is fixed, made or trained)
+
+By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.
+
+- **Why it might work where [full playouts](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing) didn't:** one of six pieces varies by a tenth of its answer, a full one by half.
+- **Why it might not:** choosing by such averages directly gained [2.3 ± 2.7%](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games) at near ties. A network can only learn part of what they know, though it would then know it everywhere in the search.
+- **Labels:** about 60,000 boards from today's player's games, up to four landings each, 24 playouts of six pieces with the luck out, the same pieces for all landings. About 2.5 core-hours at 1.6 ms a playout.
+- **Fit:** from `ten-ending-2.bin`, on the gaps between a board's landings in the log of the chance only. So scale can't pass for learning, as it did last time.
+- **A control:** the same fit, boards and time, taught by the player's own value looking ahead. If it does as well, the playouts add nothing.
+- **Picked** by what its changed moves are worth on boards kept back, by a judge that searches, and not by how small the misses are. One network of each kind goes on.
+- **Games with search,** luck out, 20,000 deals from 50,000,000: the error should be near 0.012 points on 1.1%. It goes on if it's ahead of today's by over two errors. It's better if it's ahead by over three on 40,000 fresh deals from 57,000,000.
+- **I expect** 0 to 3%, which 20,000 deals would mostly miss. So the first question when fixing this is whether a gain that small is worth about 10 hours of four cores.
 
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
@@ -5138,6 +5374,41 @@ By Turbo5. **Andrew's brief, 25 December:** the dealing rule is right as it is. 
 
 [`src/dealernet.h`](src/dealernet.h), [`src/dealertrain.c`](src/dealertrain.c), and `WORTH=net` in [`src/pushten.c`](src/pushten.c).
 
+### The rule changed: a budget for every hunt, and a trained V (25 December, 09:20 UTC, after a first look and before the second round)
+
+Plain and log chance stop here, half trained. After one round of 500 hunts a level, plain made 6.3, 12.3, 37.6 and 44% at +1, +2, +5 and +10 and log 2.4, 5.6, 19.8 and 35% (`results/luck/trained/first-looks.csv`). Paper had already said plain beats log at every level above +1, and that a budget with a full solve beats both.
+
+The rule: a hunt starts with 100 x (.0425 x level)^2 of push. V(board, b) is the chance of a ten when the rest is dealt by this same dealer with b^2 left. A deal is the x that makes most of the odds times V, after paying the mean of x^2. The player stays blind.
+
+- `src/pursenet.h`: ln odds of V = ln odds of the ten network's chance + one number for what the player's search adds + six rising curves of b, each 0 at b = 0. The network gives how much of each, never below none: 67 inputs, two layers of 32, 3,463 weights, 14 KB (7 KB in half precision). One pass a board serves every budget. No level goes in.
+- `src/pursetrain.c`: from random weights, on kept deals of 16,000 hunts dealt by other rules at random levels. 1,024 deals a step, b at random, the target exact over the seven pieces by a slow copy that also deals. Back from the end over the first 60%. Then again on hunts it dealt itself.
+- One bug worth remembering: a slope with a factor p (1 - p) never brings back an estimate stuck near 1. It cost the first plain and log dealers their late game.
+
+From here: a second round adds 10,000 hunts dealt by round one with a budget of their own each, and trains from random weights again on everything. Settled when a round moves tens by no more than two errors at any level, on the same 1,000 hunts from 610,000. The settled one goes to Turbo8 once, for 10,000 hunts a level from 700,000, beside its table. If the second round isn't settled, a third.
+
+**What came of it (25 December, 10:35 UTC).** Settled in two rounds: 2.7, 6.7, 41.0, 95.9 and 99.8% at +1, +2, +5, +10 and +20 after one, 2.7, 7.0, 40.8, 94.9 and 99.6 after two. The same without the board's hidden numbers, by the ten's chance and pieces to come alone: 2.8, 6.0, 42.1, 96.2 and 99.9. No difference is over two errors, so the details go.
+
+- **The small one,** `results/luck/trained/small-1.bin` ([`src/dealv.h`](src/dealv.h), [`src/dealvtrain.c`](src/dealvtrain.c)): 573 weights, 2.3 KB, or 1.1 in half precision. One network and one rule above and below level 0, trained from random weights in 3 minutes. 2.9, 6.3, 43.5, 96.1 and 99.9% on the same hunts, and 0.14, 0 and 0% at -1, -2 and -5, where an even deal makes about 1%.
+- **Near 0** (`small-1-near-0.csv`): the push of a deal goes to nothing in a straight line from both sides. Its slope is 12% steeper below 0 than above, which nothing in the rule asks for: the two sides learn their curves apart.
+- **V was too hopeful:** 49 expected at +5, 41 played. The dealer picks the boards it reaches with little left, and picks what V overrates. Training on the push really left, and weighing errors by the push left alone, brought it down late in the hunt, not at the start. It bought no tens that show.
+- `budget-2.bin` came from the first `pursetrain.c`, commit fab5c4ea, seed 2, on 26,000 hunts. The other two from commit bdb47bce, on the same hunts.
+
+**Four rules on the same 1,000 hunts (25 December, 11:05 UTC).** Tens in %, and in brackets how many deals of a typical hunt are pushed noticeably: the best-placed piece comes 1 time in 4 or more, or some piece under 1 in 70. [All figures](results/luck/trained/four-rules-feel.csv), by [`tools/feelluck.py`](tools/feelluck.py).
+
+| Level | Approved design | Push budget, trained | 1 + K x fair chance | Unlikeliness budget, trained |
+|---:|---:|---:|---:|---:|
+| +1 | 2.3 (0) | 3.1 (0) | 5.5 (0) | 3.0 (0) |
+| +2 | 5.4 (0) | 6.1 (1) | 12.7 (0) | 7.2 (0) |
+| +5 | 24.2 (3) | 41.3 (9) | 46.5 (3) | 33.8 (5) |
+| +10 | 77.8 (7) | 95.9 (17) | 90.3 (9) | 81.5 (10) |
+| +20 | 99.5 (13) | 97.2 (34) | 98.5 (12) | 94.1 (12) |
+
+The last two spend the approved design's average luck, the sum of p ln(7p), within 3% from +5; at +1 and +2 the trained one spends more, 0.10 and 0.33 for 0.06 and 0.27. The push budget is the approved design's push, not its luck.
+
+- **The closed form beats the trained unlikeliness budget at every level,** by 2.4 to 12.7 points, 3.6 to 7.1 errors. So that one is dropped after one round. The same allowance for every hunt wastes it on hunts that are already lost. 1 + K x fair chance (Turbo8's) spends almost nothing until a ten is in sight.
+- **That shows in play:** at +5 its typical hunt is dealt no luck at all, 1 in 0.9, and one in twenty is 1 in 125 or worse. Its strongest deal is stronger than the design's: a push of 2.6 against 0.96 at the 99th percentile.
+- **Tied at 0,** the push dealer's slope is the same from both sides. It cost something at +20: 97.2 ± 0.5 against 99.9 ± 0.1 for the untied one.
+
 ## Luck in hunts by the chance itself: odds of 1 + K q (fixed 25 December, 06:40 UTC, before any game with this rule)
 
 By Turbo5, asked by the coordinator: the first candidate under [target B](#what-counts-decided-by-andrew-23-december-sydney). Does it make more perfect tens than [the approved design](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) for the same push?
@@ -5196,6 +5467,8 @@ By Turbo5, asked by the coordinator. **Andrew's choice:** the page's slider keep
 - **I expect** the handover at 57 or 58%, and `high-dial-1` ahead by 1.2 to 2 times at the top.
 
 ## One curve of Tetrises against time at 10,000 pieces (fixed 25 December, 04:13 UTC, before any scored race of it; asked for by the coordinator)
+
+**Done, 25 December, 08:51 UTC:** 0.43 ms a move gives up 5.4 ± 1.2 Tetrises against the record player, and two and four times its time gain nothing measurable (+1.4 ± 1.0, +0.9 ± 0.9), so no confirmation is proposed ([results](RESULTS.md#one-curve-of-tetrises-against-time-at-10000-pieces-past-1-ms-more-search-gains-nothing-we-can-see)).
 
 How good can a fast player be at 10,000 pieces, and is there a worthwhile one with time to think? A description, not a record attempt, like [the curve at 340 pieces](#one-curve-of-tetrises-against-time-at-340-pieces-and-is-the-look-a-better-use-of-time-than-plain-search-fixed-24-december-before-any-of-its-races-asked-for-by-the-coordinator-at-1927-utc-who-gave-blocks-896899-again-for-it).
 
@@ -5375,6 +5648,25 @@ That's 9 fits a goal, 27 in all. Boards come from the teacher's play, half of th
 
 **Set at 07:04 UTC, after short trials of the program and before any of the 27:** 60,000 steps of 64 decisions, highest rate .002, about 8 core-hours, and about 2 more for the play. Program: [`src/shared.c`](src/shared.c), run by [`tools/shared.sh`](tools/shared.sh), seed 1 for all. The trials, 400 to 2,000 steps, showed one thing to put right: every game began at once, so the boards got later and harder as a fit went on. Now the teacher first plays each one on for up to a whole game.
 
+**Read out 25 December, 10:32 UTC: one-sided.** One of the six borrowed parts reaches three quarters, at the first cut, and none at the second. [Results](RESULTS.md#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part).
+
+## One shared reading of the board, second check: a first part trained by all the goals (fixed 25 December, 10:40 UTC, before any of its fits)
+
+The first check says a shared part must be trained on all the goals. This one does that, for the same three goals, teachers, boards, 60,000 steps and rates, seed 1, at both cuts.
+
+- **Trained together:** three networks with one first part and a top each. Every step, each goal does its usual 64 decisions, and the shared part moves by the average of the three goals' gradients, each divided by its usual size so that all count alike. The shared part is the same to the last bit in all three.
+- **A new goal:** a first part trained by two of the goals, frozen, and the third learned on top. All three ways round, at both cuts.
+- **Compared with:** the first check's fit of the same goal alone with nothing frozen, which has the same boards and steps. The floor is the random first part at the same cut. Played as before.
+
+**What it answers, and the rule:**
+
+- **Strength lost for each goal.** Sharing works at a cut if 340 and ten each get at least nine tenths of the way from floor to alone, and a life lasts at least half as long as alone. It's partly there if they get three quarters and a life lasts at least a tenth as long. Else it isn't enough at this size.
+- **If only the first cut works,** that saves 11% of the weights, so it isn't worth having for size. Then a wider shared layer is the next thing to try, at a size still well below three networks.
+- **Is a new goal learned faster?** Yes if, after an eighth of the steps, it loses less value a move on the two goals' part than alone from random weights. And good enough at the end by the same rule as above.
+- **Limits:** one seed, so differences under a tenth aren't told apart. The shared part hears three goals' boards, three times what a network alone does, so it isn't equal training time for the shared part. Fits to finished players, not self-play. Ten and 340 share history.
+
+**Checked before starting:** in runs of 200 steps the shared part stays the same to the last bit in all three programs, only the tops differ, and one goal alone in the shared program gives exactly the plain fit.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?
@@ -5388,3 +5680,19 @@ Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every
 - **The best rule with the same push at every deal,** worked out in the same way, is played too, 4,000 hunts a level on the same deals. On paper it makes fewer tens than today's: 1.7, 3.2 and 12.9% at +1, +2 and +5.
 - **For a phone:** the table can be small, and the rule needs only the seven chances the app works out already. How small is looked at after the test.
 - **Limits:** hunts only, above 0 only. Points games and levels below 0 come later, by Turbo6.
+
+## The same push for every hunt, played (fixed 25 December, 08:55 UTC, after 1,000 hunts a level to try the program, before any that count)
+
+[The full solve with the budget left](RESULTS.md#the-same-push-in-every-hunt), from its table, on 10,000 hunts a level at +1, +2, +5, +10, +20, -1, -2 and -5: deals 700,000 to 709,999, those of the approved rule's table, same player and solver, never told of any luck. Read once. It takes the place of the test of the averaged rule with a price, which is paused.
+
+- **Below 0** the x that makes V smallest is played, from a table made twice: once from the hunts there are, then again with 2,000 hunts a level of its own, on deals 650,000 on.
+- **Reported:** tens, push and what's left of the budget; each hunt's largest single deal, the median and the 99th percentile, beside the approved rule's at +5 and +10 (1,000 of its hunts played again with every deal kept); and how unlikely the luck dealt was, as 1 in N.
+- **The exact search** is played. The short solver lost 0.00002 to 0.00005 of V a deal at +5 to +20 in 60 hunts each, and at most 0.04 in one deal.
+- **Changed the same morning:** the first table was wrong at +20 (it rated terrible boards sure tens), so it was fitted again and 3,000 hunts a level were read, not 10,000, on deals 700,000 to 702,999. [Results](RESULTS.md#the-budget-table-made-again-and-how-unlikely-its-luck-is).
+
+## Unlikeliness against push in the hunt (25 December; the first four rows were played before this was written, the last was fixed at 10:56 UTC, before any of its games was read)
+
+Research only. The rule counts how unlikely a hunt's pieces are, not push: x = (1 + L/40) x ln(1 + K x the fair chance of a ten after the piece), less its average. On deals 640,000 on, the same player: the approved rule, the push budget, and this rule with K matched on paper to the approved rule's luck; matched to the push budget's tens; and doubling the odds each level (K = 2^L - 1).
+
+Then K set so that the push is Andrew's, .0425 x L, on average: 6.1, 14.6, 55, 205 and 2,700 at +1, +2, +5, +10 and +20, from paper corrected by the pushes played so far. 1,000 hunts a level. K isn't moved after its tens are seen. Reported: tens, 1 in N (typical, 95th percentile), the push it had, and the best piece's odds in each hunt's strongest deal.
+

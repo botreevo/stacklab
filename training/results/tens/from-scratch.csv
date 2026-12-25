@@ -1,0 +1,26 @@
+network,tetris_updates,tens_updates,practice,seconds_on_tens_one_core,games,percent_with_ending,ci95
+7-kindstay-12000,9600,12000,"kind, never gives up",3251,100000,0.4419,0.0229
+7-kindstay-3000,9600,3000,"kind, never gives up",796,100000,0.1969,0.0146
+7-kindstay-6000,9600,6000,"kind, never gives up",1740,100000,0.4042,0.0213
+7-stay-12000,9600,12000,"even, never gives up",3630,100000,0.4573,0.0232
+7-stay-3000,9600,3000,"even, never gives up",830,100000,0.1733,0.0138
+7-stay-6000,9600,6000,"even, never gives up",1868,100000,0.3929,0.0209
+8-kindstay-12000,9600,12000,"kind, never gives up",3400,100000,0.4754,0.0236
+8-kindstay-3000,9600,3000,"kind, never gives up",841,100000,0.2038,0.0152
+8-kindstay-6000,9600,6000,"kind, never gives up",1833,100000,0.4027,0.0213
+8-stay-12000,9600,12000,"even, never gives up",3618,100000,0.4392,0.0221
+8-stay-3000,9600,3000,"even, never gives up",918,100000,0.1680,0.0134
+8-stay-6000,9600,6000,"even, never gives up",1961,100000,0.4120,0.0212
+both-1-5000,4800,5000,"even, gives up lost boards",2480,100000,0.4573,0.0227
+both-2-1000,4800,1000,"even, gives up lost boards",434,100000,0.0000,0.0000
+both-2-2000,4800,2000,"even, gives up lost boards",702,100000,0.0000,0.0000
+both-2-5000,4800,5000,"even, gives up lost boards",1594,100000,0.0000,0.0000
+both-2-6000,4800,6000,"even, gives up lost boards",1868,100000,0.0000,0.0000
+rows-1-1000,4800,1000,"even, gives up lost boards",249,100000,0.0044,0.0029
+rows-1-2000,4800,2000,"even, gives up lost boards",554,100000,0.1611,0.0132
+rows-1-5000,4800,5000,"even, gives up lost boards",1355,100000,0.4377,0.0225
+rows-1-6000,4800,6000,"even, gives up lost boards",1572,100000,0.4467,0.0222
+rows-2-5000,4800,5000,"even, gives up lost boards",984,100000,0.0000,0.0000
+rows-2-6000,4800,6000,"even, gives up lost boards",1165,100000,0.0000,0.0000
+today-18000,,18000,"",,100000,0.5219,0.0244
+today-ending2,,ending2,"",,100000,0.5175,0.0245

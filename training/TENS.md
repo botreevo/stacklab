@@ -40,7 +40,7 @@ Play the same deals and take the difference of `chance`, game by game.
 
 ## What to try, in this order
 
-1. **Short cheap playouts on near ties.** The only lead with evidence: [8.9% more tens on paper, 3.8 to 15.7](RESULTS.md#could-cheap-playouts-choose-better-still). Details below.
+1. **Short cheap playouts on near ties: closed.** [8.9% more tens on paper](RESULTS.md#could-cheap-playouts-choose-better-still) became [2.3 ± 2.7% on ordinary near ties](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games), so no games were played.
 2. **Better values from 12 pieces to come on.** Perfect choices would add 20 to 35% by a rough estimate, and most of that sits at 50 or more to come. A landing's error is about 4.5% after search. Teaching the network from full playouts gained nothing, as those are mostly noise. A six-piece playout is about six times less noisy than a full one, so the average of six-piece playouts, or the third piece's own value, may be a better teacher. Untested.
 3. **The network's shape and size for this task.** It has 52,000 weights and hasn't been scaled up for tens. A bigger one pays twice, in values and in fewer near ties, but costs time on a phone.
 4. **More time for what's there.** At a 3 second limit on a slow phone, 1.8% of the tens go with 10 pieces left, because the count isn't finished. The next piece is known as soon as it's dealt, so counting could begin while the last move is still being shown.
@@ -85,7 +85,11 @@ Play the same deals and take the difference of `chance`, game by game.
 | 39,000,000 | the counting player with search, 100,000: positions for the third piece, the paper estimate and the cheap playouts |
 | 42,000,000 | counting and third-piece players, 100,000 each, paired. The third piece's live % is fitted on them |
 | 45,000,000 | the third-piece player, 100,000: the test of its live %, and the late positions for the time limit |
+| 46,000,000 | networks without search: 400,000 (Turbo7) and 100,000 (Turbo4), development only |
+| 48,000,000 | Turbo7's confirmation |
+| 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
+| 57,000,000 | kept for Turbo2's short playouts, never played: free |
 
-**Free, as far as I know: 46,000,000 to 59,999,999.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
+**The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 
 **In the shared store:** `turbo13/tens-parked.tgz` has the judged positions, the playouts on them, the scripts and all games' results. `turbo13/tens-games.tgz` has the boards.

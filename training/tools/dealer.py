@@ -4,7 +4,7 @@ O = sys.argv[2]; levels = [-20, -10, -5, -2, -1, 0, 1, 2, 5, 10, 20]
 load = lambda pat: np.array(sorted([float(x) for x in r] for f in glob.glob(pat) for r in csv.reader(open(f))))
 if sys.argv[1] == "strengths":
     old = {int(r["level"]): float(r["strength"]) for r in csv.DictReader(open("results/luck/strengths/points.csv"))}; at = {}
-    for f in glob.glob(O + "/cal/*.csv"): at.setdefault(float(os.path.basename(f).rsplit(".", 2)[0]), []).append(f)
+    for f in os.listdir(O + "/cal"): f = O + "/cal/" + f; at.setdefault(float(os.path.basename(f).rsplit(".", 2)[0]), []).append(f)
     push = {s: (lambda v: (v[:, 7].sum() / v[:, 6].sum()) ** .5)(np.array([[float(x) for x in r] for f in fs for r in csv.reader(open(f))])) for s, fs in at.items()}
     for s in sorted(push): print(f"push {push[s]:.4f} at {s}", file=sys.stderr)
     for l in levels:

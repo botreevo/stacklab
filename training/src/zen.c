@@ -479,7 +479,17 @@ static void weigh(void){
 #ifndef TENQUIT
 #define TENQUIT 2e-6f
 #endif
-static int tenStart(void){return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));}
+// TENGROW=n: over the first n updates the games are short, from 20 pieces only at the start to anything from 20 to 100. A new player otherwise almost
+// never reaches an ending that could still be a ten, and learns that all is lost.
+#ifndef TENGROW
+#define TENGROW 0
+#endif
+static int tenStart(void){
+#if TENGROW
+ long done=adamStep/(EPOCHS*(N/MINI));if(done<TENGROW)return 10*(2+(int)((1+8.*done/TENGROW)*uniform(&donors)));
+#endif
+ return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));
+}
 // KINDDEALS=1 deals each piece with odds in proportion to the chance of ten after its best landing, to a power drawn for each game between 0 and 1.
 // At 1 the boards come as often as games that make ten pass through them. Targets still average the seven pieces evenly, and the trace is
 // multiplied by even odds over the odds dealt, so what's learned is for even deals. The points reported are for the deals dealt.
@@ -488,9 +498,65 @@ static int tenStart(void){return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&
 #endif
 #if KINDDEALS
 static float kindPower[Streams];
+// TENAHEAD=n, with TEN and KINDDEALS: a landing is worth the mean over the next piece of its best reply, n pieces on, and not what the network says of it. That picks the moves
+// of the training games and makes their targets. Of a piece's landings the TENAHEADTOP best within TENAHEADNEAR (in the log of the chance) are looked at, further on TENAHEADREPLIES
+// replies of those the pruner keeps. A board that the network gives less than TENAHEADFROM is taken as it says.
+#ifndef TENAHEAD
+#define TENAHEAD 0
+#endif
+#if TENAHEAD
+#ifndef TENAHEADTOP
+#define TENAHEADTOP 3
+#endif
+#ifndef TENAHEADNEAR
+#define TENAHEADNEAR 1.f
+#endif
+#ifndef TENAHEADREPLIES
+#define TENAHEADREPLIES 2
+#endif
+#ifndef TENAHEADFROM
+#define TENAHEADFROM 2e-6f
+#endif
+#ifndef TENAHEADMASS
+#define TENAHEADMASS .95f
+#define TENAHEADKEEP 8
+#endif
+#include "pruner.h"
+enum{AheadBits=18};static struct{uint64_t key;float v;}aheadHeld[1<<AheadBits];static uint64_t aheadAge; // raised by each update, as the network changes
+static long aheadBoards,aheadValued;
+static float aheadBest(const Board*a,const float*u,int m,int n,int more,int most,int*pick);
+static float aheadValue(const Board*b,int n,int more){ // the mean over the next piece of its best reply, n to come, `more` further pieces ahead for the best of those
+ float v,sum=0,z[LANDINGS];if(tenKnown(b,n,&v))return TENPAY*v;
+ uint64_t k=tenHash(aheadAge<<16|n<<8|more);for(int i=0;i<20;i+=5){uint64_t r=0;for(int j=0;j<5;j++)r=r<<10|b->rows[i+j];k=tenHash(k*31^r);}k|=1;
+ uint64_t at=k>>(64-AheadBits);if(aheadHeld[at].key==k)return aheadHeld[at].v;
+ int cells=4*n-60;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);
+ prunerPass(b->cols,b->rows,cells<20?1:cells/10,z);aheadBoards++;
+ for(int q=0;q<7;q++){
+  int g[MAXC],r[MAXC],c[MAXC],h[10],o[MAXC];float y[MAXC],w[MAXC];Board a[MAXC];int m=placements(b,q,g,r,c,h);if(!m)continue;
+  for(int j=0;j<m;j++)y[j]=z[landing(h,q,g[j],r[j],c[j])];
+  m=prunerKeep(y,m,TENAHEADKEEP,TENAHEADMASS,o);aheadValued+=m;
+  for(int j=0;j<m;j++){a[j]=after(b,g[o[j]],r[o[j]],c[o[j]]);w[j]=a[j].finished?0:forecast(a[j],n-1,NULL);}
+  sum+=aheadBest(a,w,m,n-1,more,TENAHEADREPLIES,NULL);}
+ aheadHeld[at].key=k;return aheadHeld[at].v=sum/7;
+}
+static float aheadBest(const Board*a,const float*u,int m,int n,int more,int most,int*pick){ // the best of m landings worth u: as they are, or by aheadValue
+ float w[MAXC],first=0,best=0;int at=0;for(int j=0;j<m;j++){w[j]=u[j];if(u[j]>first)first=u[j],at=j;}
+ if(more&&first>=TENPAY*TENAHEADFROM){int to=at;for(int c=0;c<most&&c<m;c++){int i=0;for(int j=1;j<m;j++)if(w[j]>w[i])i=j;if(w[i]<=0||w[i]<first*expf(-TENAHEADNEAR))break;w[i]=-1;float v=aheadValue(a+i,n,more-1);if(v>best)best=v,to=i;}at=to;first=best;}
+ if(pick)*pick=at;return first;
+}
+static Board aheadMove(const Board*b,int q,float*worth){
+ Board a[MAXC];float u[MAXC];int m=choices(b,q,a),pick=0;*worth=0;if(!m){Board x=*b;x.finished=1;return x;}
+ for(int j=0;j<m;j++)u[j]=a[j].finished?0:forecast(a[j],b->horizon-1,NULL);
+ *worth=aheadBest(a,u,m,b->horizon-1,TENAHEAD,TENAHEADTOP,&pick);return a[pick];
+}
+#endif
 static Board kindMove(int i,int j,const Board *b){
  Board seven[7];float chance[7];double odds[7],mean=0,sum=0;
+#if TENAHEAD
+ for(int q=0;q<7;q++){seven[q]=aheadMove(b,q,chance+q);chance[q]=seven[q].finished?0:chance[q]/TENPAY;mean+=chance[q]/7.;}
+#else
  for(int q=0;q<7;q++){seven[q]=move(*b,q,b->horizon-1);chance[q]=seven[q].finished?0:forecast(seven[q],b->horizon-1,NULL)/TENPAY;mean+=chance[q]/7.;}
+#endif
  for(int q=0;q<7;q++)sum+=odds[q]=mean>0?pow(chance[q]/mean,kindPower[j]):1;
  double r=uniform(&stream[j])*sum;int k=-1;
  for(int q=0;q<7;q++)if(odds[q]>0){k=q;if((r-=odds[q])<0)break;}

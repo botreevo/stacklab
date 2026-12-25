@@ -807,9 +807,22 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 [Every race with its luck](results/recipe-10000/races.csv), the record player's on these blocks too. [`tools/tenthousand`](tools/tenthousand/build.sh).
 
+##### Where the simplest 10,000-piece recipe stands
+
+*25 December, 09:00 UTC. I (Turbo15) stop here until Andrew says otherwise.*
+
+**The 340 recipe with one number changed: plan 500 pieces ahead, not 340. It makes about 636 Tetrises in 10,000 pieces, 55 ± 7 behind the older record player and about 58 behind today's.** The 340 recipe itself is about 82 behind the older one on the same three seeds.
+
+- **To make one:** arm B of [`tools/tenthousand/arms.sh`](tools/tenthousand/arms.sh), 52,800 updates, about 3 core-hours, played with the pruner and stopping table of an [ordinary 340 run](#what-it-is-now). Its own pruner and table take about 1.5 more, and showed no clear gain on the one seed tried. There's no single command yet: `tools/simple.sh` with `PIECES=500` plans 500 but also adds playouts, and that hasn't been tried in long games.
+- **What's left is dying.** About 155 of 512 races end early, against the record player's 28. In races both finish, the one seed looked at closely makes 16 more Tetrises than the record player.
+- **Tried and not kept:** a price on dying of 60 or 120, columns with the price of 120, twice the training, one failed practice game in eight starting again from empty, and a plan of 1,000. All but the plan of 500 were tried on one seed only, and seeds of one recipe can differ by about 14, so these say "no large gain", not "no gain".
+- **Open:**
+  - A price of 30 on dying. On three new seeds it leads by [13.8 ± 7.4](#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying): too much to drop, not sure enough to keep. The plan's next step, three more seeds, hasn't been started (10:16 UTC).
+  - A plan of 1,000 that does practise from empty. Turbo10 has two finished networks that start their races well, and the [test is written down](PLAN.md#practice-games-that-start-again-from-an-empty-board-fixed-25-december-0545-utc-before-either-was-trained) but not run.
+
 ##### What to change for long games: a longer plan, not a price on dying
 
-**Planning 500 pieces in place of 340 adds 26.7 ± 8.8 Tetrises a race at 10,000 pieces, on three new seeds that all gain. A fixed price on dying stops most early deaths, but no price tried has yet paid enough to be worth the extra part, and the one seed tried with a plan of 1,000 collapsed, as it never practised from an empty board.** The recipe with a plan of 500 is 55 ± 7 Tetrises behind the record player on those seeds, where a plan of 340 is about 82.
+**Planning 500 pieces in place of 340 adds 26.7 ± 8.8 Tetrises a race at 10,000 pieces, on three new seeds that all gain. A fixed price on dying stops most early deaths, but none has yet passed its test: a price of 30 leads by 13.8 ± 7.4 on the same seeds, which leaves it open. The one seed tried with a plan of 1,000 collapsed, as it never practised from an empty board. Practising from empty more often doesn't help the plan of 500.** The recipe with a plan of 500 is 55 ± 7 Tetrises behind the record player on those seeds, where a plan of 340 is about 82.
 
 *The record player* in this section is the one from before 25 December. [Looking three ahead at close calls](RESULTS.md#looking-three-ahead-at-close-calls-confirmed-at-10000-pieces) has since made it 2.6 ± 0.4 Tetrises better, so every gap to the record is now about 2.6 wider.
 
@@ -823,6 +836,22 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 - **Luck out, 512 races each on blocks 24–25, once.** ± is race luck for a seed, and the spread between seeds for the mean. The [rule](PLAN.md#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced), fixed before any was trained, asked for at least 5 and more than two errors over the new seeds alone. It's 3.0 errors. With three seeds that's fairly sure, not certain, and how much it gains is known only roughly.
 - **How:** Turbo12 trained and raced them, at 966 to 992 boards a move, about the record player's time. [Races](results/recipe-10000/plan500-seeds.tar.gz), [prices](results/recipe-10000/plan500-seeds-prices.csv). A on 2501002904 was raced again at a corrected price; its [first races](results/recipe-10000/plan500-seeds-set-aside.tar.gz) don't count, and say the same (601.5).
+
+**A price of 30 on dying is still open.** Added to the plan of 500, it leads by **13.8 ± 7.4** Tetrises a race on the same three new seeds. That's 1.9 errors, and the [rule](PLAN.md#a-price-of-30-on-dying-on-new-seeds-fixed-25-december-0545-utc-before-any-of-these-networks-was-trained), fixed before training, asked for more than 2.5 to keep it. It's also too good to drop. So the recipe stays B for now.
+
+| Seed | Plan 500 (B) | With a price of 30 (F) | F less B | F less the record player | Ended early, B | F |
+|---|---:|---:|---:|---:|---:|---:|
+| 2469936583 | 647.9 | 648.5 | +0.6 ± 2.9 | −42.2 ± 2.0 | 145 | 62 |
+| 2501002904 | 634.9 | 649.7 | +14.8 ± 2.9 | −40.9 ± 1.7 | 150 | 45 |
+| 1275129357 | 624.0 | 650.1 | +26.1 ± 3.1 | −40.5 ± 1.8 | 170 | 49 |
+| **Mean of the new seeds** | **635.6** | **649.4** | **+13.8 ± 7.4** | **−41.2** | 155 | 52 |
+| *642556484, which raised the question* | *636.7* | *648.5* | *+11.7 ± 2.9* | *−42.2 ± 1.9* | *155* | *56* |
+
+- **Luck out, the same 512 races on blocks 24–25, once.** ± is race luck for a seed, and the spread between seeds for the mean. Plain, the three seeds are −18.2 ± 9.1, +16.6 ± 9.2 and +37.2 ± 9.7.
+- **It trades a little for a lot fewer deaths.** Dying costs F 36 Tetrises a race and B 76. In races that it and the record player both finish, F makes 15 fewer than the record player and B 14 more.
+- **F's seeds are far closer together than B's:** 648.5 to 650.1, against 624.0 to 647.9. So nearly all the doubt in the gain is about B, and F gained most where B was worst. I noticed this after reading the scores, and it isn't what the rule asks, so it doesn't change the answer.
+- **Not started:** three more seeds, the plan's next step for a result like this.
+- **How:** Turbo12 trained and raced them, at 968 to 981 boards a move, within 1% of B's on each seed. [Races](results/recipe-10000/price30-seeds.tar.gz), [prices](results/recipe-10000/price30-seeds-prices.csv), networks `models/rows-plan500-price30-*`.
 
 **Twice the training and a pruner of its own hardly help.** B on seed 642556484, trained on to 105,600 updates, with its own pruner and stopping table as [`tools/simple.sh`](tools/simple.sh) makes them but no playouts, is **51.5 ± 2.3 Tetrises behind the record player** on blocks 26–27 (639.0 against 690.5, 512 races, luck out, race luck only). At 52,800 updates with a borrowed pruner it was 53.9 ± 2.3 behind on blocks 24–25, so any gain is within the noise.
 
@@ -843,6 +872,7 @@ Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two thi
 | F, a lower price | 500 | 30 | 648.5 ± 1.8 | +33.0 ± 3.0 | −42.2 ± 1.9 | 56 | 11.5 | 68.6% | 69.6 | 2.7 |
 | G, a lower price | 500 | 60 | 636.4 ± 1.4 | +20.9 ± 3.0 | −54.3 ± 1.5 | 45 | 9.1 | 66.1% | 68.4 | 2.7 |
 | H, a still longer plan (collapsed) | 1,000 | none | 122.7 ± 19.0 | −492.8 ± 19.1 | −567.9 ± 19.1 | 444 | 319 | 46.9% | 14.8 | 2.6 |
+| J, B with one failed practice game in eight starting again from empty | 500 | none | 626.9 ± 2.6 | +11.4 ± 3.7 | −63.7 ± 2.7 | 168 | 28.9 | 72.0% | 65.8 | 2.1 |
 | E, both, with columns | 500 | 120 | 601.6 ± 0.6 | −13.9 ± 2.6 | −89.1 ± 0.9 | 9 | 1.8 | 61.1% | 66.6 | 5.1 |
 | *Record player* | | falling | 690.6 ± 0.6 | | | 28 | 3.7 | 70.2% | 74.0 | |
 
@@ -851,7 +881,7 @@ Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two thi
 - **C lives, but timidly.** Dying costs it 22 a race, but in the races it and the record player both finish it's 64 behind.
 - **D went much further than I guessed,** 457 where I expected 650 to 665. With a longer plan there's more time to die in, so the same price may weigh more. It's one seed, so a poor run could be part of it.
 - **Columns repair most of D,** +144.0 ± 1.0, but E is still behind A and takes over half as long again to train as D.
-- **A price of 30 has the highest score here, but it isn't kept.** F leads B by 11.7 ± 2.9, race luck only, and the [rule](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained), fixed before training, asked for 14, because one seed can differ from another by that much. So one seed can't tell this gain from a lucky run. 60 is level with B, −0.4 ± 2.7. As fixed beforehand, that closes fixed prices for this recipe.
+- **A price of 30 has the highest score here, but it isn't kept.** F leads B by 11.7 ± 2.9, race luck only, and the [rule](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained), fixed before training, asked for 14, because one seed can differ from another by that much. So one seed can't tell this gain from a lucky run; three new seeds are [above](#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying). 60 is level with B, −0.4 ± 2.7. As fixed beforehand, that closes fixed prices for this recipe.
 - **What a price buys:** 30 cuts what dying loses from 79 Tetrises a race to 36, and costs about 33 in the races it and the record player both finish (from 16 ahead to 17 behind). At 60 the two cancel.
 - **H, the plan of 1,000, mostly dies at the start:** 1,490 deaths a million pieces in the first 300, against B's 33, and 98 against 26 from piece 3,000 on. 182 of its 512 races have no Tetris at all. The network itself is weak there, not only its search: in 340-piece races without search it tops out within 200 pieces in 8.4%, and B in 2.0%. The cause is below.
 - **H never practised a start.** A practice game that tops out goes on from a copy of another board, so an empty one comes back only when a board is cleared completely. In H's training that never happened after the start; in B's it did 108 times over the same 52,800 updates. So H's own state was trained on for 4,800 updates twice, and raced without search, 8,192 races of 340 pieces:
@@ -864,10 +894,11 @@ Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two thi
   | *B at 52,800* | *2.0%* | *23.4%* | *21.20* |
 
   By the [rule fixed beforehand](PLAN.md#practice-games-that-start-again-from-an-empty-board-fixed-25-december-0545-utc-before-either-was-trained) missing starts were the trouble. It mends most of the bad start in about 16 minutes on one core, but the network is still well behind B. It's one seed, and [Turbo10's two seeds of a plan of 1,000](#practising-at-1000-pieces) met empty boards by luck and start well. [Races](results/recipe-10000/plan1000-empty-starts.csv.gz).
-- **Equal search for F, G and H:** set to evaluate as many boards a move as B, 926 to 930 against 927 ([counts](results/recipe-10000/arm-boards.csv)), because the clock is noisier. The clock agrees once moves are counted, [as noted before any score was read](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained).
+- **J: practising from empty doesn't help the plan of 500.** It's 9.9 ± 3.4 *behind* B, race luck only (−17.8 ± 11.9 plain), where the [rule](PLAN.md#practice-games-that-start-again-from-an-empty-board-fixed-25-december-0545-utc-before-either-was-trained) asked for 14 ahead. So it's dropped. It practised from empty about 6,300 times to B's 108, but B's starts were already fine: 7 of J's races ended within 300 pieces and 5 of B's. That it's behind could be the seed, as two of one recipe can differ by this much.
+- **Equal search for F, G, H and J:** set to evaluate as many boards a move as B, 922 to 930 against 927 ([counts](results/recipe-10000/arm-boards.csv)), because the clock is noisier. The clock agrees once moves are counted, [as noted before any score was read](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained).
 - **Equal time for A to E:** all within 0.05 of the record player's time a move with nothing else running (0.95 to 1.04, ± 0.02 to 0.04). C's first price gave it only 0.87, so it was priced and raced again, as fixed beforehand. The first races said the same, 621.5 ± 1.0. [Every price tried](results/recipe-10000/arm-prices.csv).
 - **One pruner and table for all,** seed 20261224's, from the 340 recipe.
-- [Every race with its luck](results/recipe-10000/arms.csv), C's first ones too. [`tools/tenthousand/arms.sh`](tools/tenthousand/arms.sh) builds, trains, times and races them. Networks: `models/rows-plan500-*`, `rows-price120-*`, `rows-plan500-price120-*`, `plan500-price120-columns-*`, `rows-plan500-price30-*`, `rows-plan500-price60-*` and `rows-plan1000-*`.
+- [Every race with its luck](results/recipe-10000/arms.csv), C's first ones too. [`tools/tenthousand/arms.sh`](tools/tenthousand/arms.sh) builds, trains, times and races them. Networks: `models/rows-plan500-*`, `rows-price120-*`, `rows-plan500-price120-*`, `plan500-price120-columns-*`, `rows-plan500-price30-*`, `rows-plan500-price60-*`, `rows-plan500-empty8-*` and `rows-plan1000-*`.
 
 ##### Can the four teach each other?
 

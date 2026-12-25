@@ -1980,6 +1980,17 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.
 - **No reserved blocks.** Time: about 5 hours for the arms and their races, then about 4 for the whole recipe.
 
+### Does the plan of 500 hold over more seeds? (fixed 25 December, 00:31 UTC, before any of these networks was trained or raced)
+
+On seed 642556484 the plan of 500 (B) gained 21.2 ± 3.3 Tetrises on the plan of 340 (A), race luck only. Two finished seeds have come out 13.6 apart, so it needs more seeds. Asked for by the coordinator. Turbo12 trains and races them, and Turbo15 reads.
+
+- **Seeds 2469936583, 2501002904 and 1275129357, in that order.** Their plan-340 networks already exist, `models/rows-SEED-52800-avg1000.bin`. Only B is trained, to 52,800 updates, by `tools/tenthousand/arms.sh`.
+- **Races:** both sides of each seed on blocks 24–25, 512 races each, once, luck out by high dial 1. Seed 20261224's pruner and table for all, as in the first five arms, so that only the network differs. That pruner came from a plan of 340, which favours A if either.
+- **Price:** each network's own, by the clock with nothing else running, within 0.05 of the record player's time a move, before its races.
+- **The question:** the mean of B less A over the new seeds alone, because seed 642556484 is where B was picked. The error is the spread between seeds. **The plan of 500 stays** if the mean is at least 5 and more than two errors. If it isn't, that's said, and 340 stays the recipe's plan. All four seeds are shown beside it.
+- **Read once,** when all the races of at least two new seeds are in, and a third counts only if its training had started before then; in that case the reading waits for it.
+- **A pruner of its own** is part of the whole recipe, not of this question. It's fitted once the plan's length is settled.
+
 ### Arm A, with both seeds of the finished recipe (fixed 24 December, 11:45 UTC, before its prices and any race)
 
 Taken over from the plan above, as asked by the coordinator. The players change: `simple-20261224` and `simple-20261225`, the [finished 340 recipe](RECIPE.md#the-whole-command-from-a-new-seed), each with its own pruner and table, in place of `rows-642556484-52800`. Nothing is trained.

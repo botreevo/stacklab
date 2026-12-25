@@ -4,6 +4,7 @@
    Loss of a landing: LEAF x sum of p x error^2 + GROUP x (the landing's error)^2 + GAP x (that less its position's mean)^2. Positions count by their weight. HOLD x the square of what other replies on the same boards move, less the mean move of the taught ones.
    PLAYS=1: each file has a .plays beside it, and playouts take the labels' place. The gaps between rivals' searched values, as shares of the position's mean by IN.bin, move to the playouts': GAP x (a landing's value less its playouts', less that of its position's mean)^2.
    They enter linearly, so their noise is averaged. LEAF then holds the taught boards near their old values and GROUP the position's mean. The gaps printed are the share learned of what the playouts would correct, their own noise taken out by their halves.
+   CUT (.2): one landing's pull is cut there.
    OLD=file: values in the lessons are that network's, when IN.bin is another one to start from.
    RATE is the highest learning rate, PER positions a step. Every EVERY steps it prints the share of the correction learned, over boards, landings and gaps between rivals. SAVE=1 writes OUT.bin.STEP then too. */
 #define main goalsMain
@@ -22,12 +23,13 @@ static Board boardAt(const Leaf*l){Board b={0};for(int y=0;y<20;y++)for(int x=0;
 typedef struct{Landing**at;float(**plays)[2];long n,room;}Set; // the first landing of each position
 static void load(Set*s,const char*name){int f=open(name,O_RDONLY);struct stat t;assert(f>=0&&!fstat(f,&t)&&t.st_size%sizeof(Landing)==0);long n=t.st_size/sizeof(Landing);Landing*p=mmap(0,t.st_size,PROT_READ,MAP_SHARED,f,0);assert(p!=MAP_FAILED);close(f);float(*y)[2]=0;if(getenv("PLAYS")){char w[600];snprintf(w,600,"%s.plays",name);f=open(w,O_RDONLY);assert(f>=0&&!fstat(f,&t)&&t.st_size==8*n);y=mmap(0,8*n,PROT_READ,MAP_SHARED,f,0);assert(y!=MAP_FAILED);close(f);}
  for(long i=0;i<n;i+=p[i].many){if(s->n==s->room){s->at=realloc(s->at,(s->room=2*s->room+1024)*sizeof*s->at);s->plays=realloc(s->plays,s->room*sizeof*s->plays);}s->plays[s->n]=y?y+i:0;s->at[s->n++]=p+i;}}
+#define FLOOR .1f // with PLAYS, how much a board worth nothing is still held
 static void sharesOf(const Landing*l,float*p){double sum=0;for(int j=0;j<49;j++)sum+=p[j]=l->leaf[j].left>0?l->leaf[j].own+l->leaf[j].label:2*l->leaf[j].own;for(int j=0;j<49;j++)p[j]=sum>0?p[j]/sum:0;}
 static double scale(const Landing*l){double v=0;for(int i=0;i<l->many;i++)for(int j=0;j<49;j++)v+=l[i].leaf[j].own/49;return v/l->many;} // a position's mean value
 static void write_(const char*name){FILE*f=fopen(name,"wb");assert(f&&fwrite(&s.net,sizeof(Net),1,f)==1&&!fclose(f));}
 int main(int argc,char**argv){
  assert(argc>6);unsigned seed=atoi(argv[1]);long steps=atol(argv[2]);int checks=atoi(argv[5]);initTables();initBasis();
- float peak=setting("RATE",1e-4f),leafWeight=setting("LEAF",1),group=setting("GROUP",1),gapWeight=setting("GAP",20),hold=setting("HOLD",.03f);int per=setting("PER",8),every=setting("EVERY",5000);
+ float peak=setting("RATE",1e-4f),leafWeight=setting("LEAF",1),group=setting("GROUP",1),gapWeight=setting("GAP",20),hold=setting("HOLD",.03f),cut=setting("CUT",.2f);int per=setting("PER",8),every=setting("EVERY",5000);
  FILE*f=fopen(argv[3],"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.net,&online);static Net old;static Table before;old=s.net;before=online;int plays=getenv("PLAYS")!=0;if(getenv("OLD")){f=fopen(getenv("OLD"),"rb");assert(f&&fread(&old,sizeof(Net),1,f)==1);fclose(f);build(&old,&before);}
  Set learn={0},check={0};for(int i=6;i<argc;i++)load(i-6<checks?&check:&learn,argv[i]);double weights=0,off=0;for(long i=0;i<learn.n;i++)weights+=learn.at[i]->weight/learn.n;
  for(long i=0;i<check.n&&i<200;i++)for(int j=0;j<49;j++){Leaf*l=check.at[i]->leaf+j;if(l->left>0){Cache c;Board b=boardAt(l);off=fmax(off,fabs(low(forward(&b,&old,&before,&c))-asLog(l->own)));}}
@@ -52,8 +54,8 @@ int main(int argc,char**argv){
    Landing*l=learn.at[id];int m=l->many;static Cache c[5][49];static Board b[5][49];float d[5][49],p[5][49],r[5]={0},shift[5]={0},all=0,w=l->weight/weights/per/m;
    for(int q=0;q<m;q++){sharesOf(l+q,p[q]);for(int j=0;j<49;j++){Leaf*x=l[q].leaf+j;if(x->left<=0||p[q][j]<=0){p[q][j]=0;continue;}b[q][j]=boardAt(x);float v=low(forward(b[q]+j,&s.net,&online,c[q]+j));d[q][j]=v-asLog(x->label);r[q]+=p[q][j]*d[q][j];shift[q]+=p[q][j]*(v-asLog(x->own));}all+=r[q]/m;}
    float gap[5],part[5][49],mean=0;if(plays){double S=scale(l),V,to=0;float(*y)[2]=learn.plays[id];for(int q=0;q<m;q++){V=0;for(int j=0;j<49;j++){Leaf*x=l[q].leaf+j;double u=x->own/49/S;if(p[q][j]>0)u*=expf(d[q][j]);part[q][j]=u;V+=u;}gap[q]=V-(y[q][0]+y[q][1])/2/S;to+=gap[q]/m;}mean=all;for(int q=0;q<m;q++)gap[q]-=to;}
-   for(int q=0;q<m;q++){fit+=pow(plays?gap[q]:r[q]-all,2);seen++;
-    for(int j=0;j<49;j++)if(p[q][j]>0){float e=d[q][j];e=e>1?1:e<-1?-1:e;backBoth(c[q]+j,plays?w*(p[q][j]*(leafWeight*e+group*mean)+gapWeight*gap[q]*part[q][j]):w*p[q][j]*(leafWeight*e+group*r[q]+gapWeight*(r[q]-all)),0,&grad,&dt,b[q]+j);}
+   for(int q=0;q<m;q++){if(plays)gap[q]=fmaxf(-cut,fminf(cut,gap[q]));fit+=pow(plays?gap[q]:r[q]-all,2);seen++;
+    for(int j=0;j<49;j++)if(p[q][j]>0){float e=d[q][j];e=e>1?1:e<-1?-1:e;backBoth(c[q]+j,plays?w*((p[q][j]+FLOOR/49)*leafWeight*e+p[q][j]*group*mean+gapWeight*gap[q]*part[q][j]):w*p[q][j]*(leafWeight*e+group*r[q]+gapWeight*(r[q]-all)),0,&grad,&dt,b[q]+j);}
     if(hold>0)for(int h=0;h<4;h++){int j=(int)(uniform(&g)*49);if(p[q][j]<=0)continue;Board a[MAXC];int count=choices(b[q]+j,(int)(uniform(&g)*7),a);if(!count)continue;Board*x=a+(int)(uniform(&g)*count);
      if(x->finished||(x->linesCleared>b[q][j].linesCleared&&x->tetrises==b[q][j].tetrises))continue;x->horizon=l[q].leaf[j].left-1;Cache o,n;float was=forward(x,&old,&before,&o);if(was<=-8)continue;float e=low(forward(x,&s.net,&online,&n))-low(was)-shift[q];e=e>1?1:e<-1?-1:e;backBoth(&n,w*hold*e/4,0,&grad,&dt,x);}}}
   kernelGradient(&grad,&dt);learningRate=peak*(step<200?(step+1)/200.f:1)*(.05f+.95f*.5f*(1+cosf((float)M_PI*step/steps)));update(&grad);}

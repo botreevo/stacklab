@@ -268,15 +268,6 @@ One JSON object a line: `rows` (20 numbers from the top, column j at bit 9 - j, 
 
 [Five players, every level](../results/luck/app-levels-nes.csv). [With Zen #38 as the judge](../results/luck/app-levels.csv) it was much the same. [`src/appluck.c`](../src/appluck.c).
 
-## A new luck rule for hunts, first version: +1 to +5
+## A new luck rule for hunts: not ready
 
-[`hunt-odds.js`](hunt-odds.js) deals a hunt with odds in proportion to **1 + K q**, where q is the chance of a perfect ten after the piece's best landing if later deals are fair: **12.25 times** what `chances` gives, at most 1. A level's push is what it was, 0.0425 times the level. There's no floor.
-
-| Level | +1 | +2 | +3 | +4 | +5 |
-|---|---:|---:|---:|---:|---:|
-| K | 6.2 | 16 | 30 | 48 | 72 |
-
-- **Third from last:** three types that end the ten are taken out, as before. Of the four left, one that works counts 1 + K and one that doesn't 1. The last two pieces are dealt as before.
-- **Where K comes from:** a smooth curve through the push measured at 11 values of K, 1,000 to 1,500 hunts each. The push each level really gets is known to about 4% at +1, 3% at +2 and 2% from +3 to +5. An estimate from 11,000 stored hunts gave the same K within 5%.
-- **Hunts only, and only above 0.** From +6 up, below 0 and in points games the approved design stays, with [its strengths](../RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it).
-- **Reference boards:** [`hunt-odds-examples.json`](hunt-odds-examples.json), with `chances` as the file gives them and the odds at each level.
+**Keep the approved design at every level for now.** A first version used odds in proportion to 1 + K x chance at +1 to +5 and the approved design from +6 up. It's withdrawn and was never used: Andrew wants no switch from one way of dealing to another at any level. A new rule will come here once one formula covers every hunt level from +1 to +20, with strengths that change smoothly. [The plan](../PLAN.md#what-counts-decided-by-andrew-23-december-sydney), point 18, has the details.

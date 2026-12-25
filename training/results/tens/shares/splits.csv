@@ -1,0 +1,25 @@
+boards,split,ms,tens_lost_pct,se,gain_paper_pct,se_gain,gain_in_games_pct
+learned on,none,0.0,58.891,3.1782,,,
+learned on,wide1,1.197,10.6308,0.9917,,,
+learned on,near3,2.523,5.2742,0.5832,,,
+learned on,today,4.679,3.5886,0.4899,,,
+learned on,fourth12,10.181,3.0564,0.4668,,,
+learned on,fourth40,39.15,1.3377,0.4111,,,
+learned on,chance,4.573,3.3794,,0.2719,0.1018,0.773
+learned on,gap,4.483,3.5031,,0.2026,0.2293,0.576
+learned on,to come,3.416,4.1015,,0.3461,0.2734,0.984
+learned on,chance and gap,4.596,2.9961,,0.6417,0.2204,1.824
+learned on,all three,4.206,2.6122,,1.2674,0.3112,3.603
+learned on,ceiling,2.161,1.1041,,5.2845,1.064,15.025
+read,none,0.0,63.2097,3.2245,,,
+read,wide1,1.203,9.8917,0.9394,,,
+read,near3,2.477,5.9094,0.7435,,,
+read,today,4.52,4.3085,0.7136,,,
+read,fourth12,9.817,2.9052,0.5852,,,
+read,fourth40,38.849,1.4843,0.5845,,,
+read,chance,4.604,4.1158,,0.1592,0.0864,0.361
+read,gap,4.304,4.5835,,-0.1449,0.2126,-0.328
+read,to come,3.355,4.3026,,0.7989,0.3979,1.81
+read,chance and gap,4.569,4.2442,,0.0448,0.3073,0.102
+read,all three,4.237,3.7069,,0.7736,0.296,1.753
+read,ceiling,2.262,1.1502,,5.2581,0.974,11.916

@@ -668,6 +668,28 @@ The first two are in hundredths of the fit's score for each ten made. The curves
 
 [Both networks' curves, and 77 boards with every number on the way](app-luck/live-from-8.json). [All bands](results/tens/chance-new/bands.csv), [landings](results/tens/chance-new/ranking.csv). Code: [`tenlive.py`](tools/tenlive.py), [`tenavg.js`](tools/tenavg.js), [`tenrank.py`](tools/tenrank.py), [`tenrank.c`](src/tenrank.c).
 
+### Perfect tens: sharing the search time by chance and closeness gains nothing that shows. By pieces to come it might
+
+25 December, Turbo8. [The plan](PLAN.md). Time spent where the ten is most alive and the two best landings are closest was to add at least 1% more tens at the same average time. **On the boards kept for the test it adds +0.1 ± 0.7%, so by the rule it's closed.** No games were played for score.
+
+12,637 boards from 12,000 games of `ten-ending-3`, six searches on each, judged by a bigger one. "In games" is the paper gain times what games gave `fourth40` over what the boards gave it, about 2.3 to 2.8.
+
+| Split, learned on one half | Read on the other (the test) | The other way round (extra) |
+|---|---:|---:|
+| **Chance and closeness, which decides** | **+0.1 ± 0.7%** | -2.8 ± 1.3% |
+| Chance alone | +0.4 ± 0.2% | -0.9 ± 0.8% |
+| Closeness alone | -0.3 ± 0.5% | +0.2 ± 0.4% |
+| Pieces to come alone | +1.8 ± 0.9% | +1.0 ± 0.8% |
+| All three | +1.8 ± 0.7% | -0.4 ± 0.9% |
+
+- **It looked good where it was learned,** +1.8 and +2.3%, and that didn't carry over. The groups were fitting noise.
+- **One lead: pieces to come.** Each half by itself picked the same rule from three groups: `fourth12` with up to 30 pieces to come, `today` from 31 to 60, `near3` from 61. It takes 3.4 ms on average, not 4.6, and loses 0.6 ± 0.2 less on paper than one search at 3.4 ms would. That's about +1.4 ± 0.6% in games. It was one of four side readings and not the one that was to decide, so it's a candidate and not a finding.
+- **Why it may be true:** with over 80 to come `today` takes 6.3 ms a move and with 12 to 20 it takes 3.9, but its mistakes with 12 to 20 cost 2.5 times as much for all that there are only a sixth as many moves.
+- **The ceiling settles nothing.** Knowing every board's result in advance gives +12%, most of it by not searching where the network's own pick was right, which can't be known beforehand.
+- **The judge ends in the same network's values,** so it sees less than half of what games show. If it sees less of it early in the game than late, the lead is flattered.
+
+[Splits](results/tens/shares/splits.csv), [the other way round](results/tens/shares/splits-swapped.csv), [by pieces to come](results/tens/shares/by-pieces.txt), [every board](results/tens/shares/boards.csv.gz). Code: [`tenshares.py`](tools/tenshares.py), `scores` in [`tentime.c`](src/tentime.c).
+
 ### Perfect tens against time a move: level from 2.5 to 5 ms, then a few percent more for much more time
 
 25 December, Turbo3, half of the slower games by Turbo2. [The plan](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played). Four kinds of search with today's network, `ten-ending-2.bin`, at level 0, whole games on the same deals from 52,000,000: 20,000 a setting up to 5 ms, 10,000 above. The luck of the pieces is taken out, and each setting was read once.

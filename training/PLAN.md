@@ -1419,6 +1419,8 @@ By Turbo8, asked by the coordinator: idea 2 of Turbo7's paper above. On stored b
 - **Closed if** the deciding split, or the ceiling, adds under 1% more tens after scaling. **Otherwise** a game test is proposed, if the gain is also over two errors. If it's over 1% but not over two errors, that's said, and the coordinator decides.
 - **Expected:** 0.5 to 1%, closed.
 
+**Done (25 December, 23:26 UTC): closed,** +0.1 ± 0.7% on the half kept for the test. A split by pieces to come, a side reading, is a lead: [results](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might).
+
 ## Perfect tens: how far does ordinary training go, at today's size and at a larger one? (fixed 25 December, 20:14 UTC, before any of it was trained and before the halfway networks' searching games were read)
 
 By Turbo7, agreed with the coordinator. [Ordinary training was stopped too early](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read): 44,000 updates from `d1` gave +0.086 ± 0.009 points without search, and slowing.

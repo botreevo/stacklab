@@ -5233,7 +5233,23 @@ From here: a second round adds 10,000 hunts dealt by round one with a budget of 
 - **The small one,** `results/luck/trained/small-1.bin` ([`src/dealv.h`](src/dealv.h), [`src/dealvtrain.c`](src/dealvtrain.c)): 573 weights, 2.3 KB, or 1.1 in half precision. One network and one rule above and below level 0, trained from random weights in 3 minutes. 2.9, 6.3, 43.5, 96.1 and 99.9% on the same hunts, and 0.14, 0 and 0% at -1, -2 and -5, where an even deal makes about 1%.
 - **Near 0** (`small-1-near-0.csv`): the push of a deal goes to nothing in a straight line from both sides. Its slope is 12% steeper below 0 than above, which nothing in the rule asks for: the two sides learn their curves apart.
 - **V was too hopeful:** 49 expected at +5, 41 played. The dealer picks the boards it reaches with little left, and picks what V overrates. Training on the push really left, and weighing errors by the push left alone, brought it down late in the hunt, not at the start. It bought no tens that show.
-- `budget-2.bin` came from the first `pursetrain.c`, commit fab5c4ea, seed 2, on 26,000 hunts. The other two from the code as it stands, on the same hunts.
+- `budget-2.bin` came from the first `pursetrain.c`, commit fab5c4ea, seed 2, on 26,000 hunts. The other two from commit bdb47bce, on the same hunts.
+
+**Four rules on the same 1,000 hunts (25 December, 11:05 UTC).** Tens in %, and in brackets how many deals of a typical hunt are pushed noticeably: the best-placed piece comes 1 time in 4 or more, or some piece under 1 in 70. [All figures](results/luck/trained/four-rules-feel.csv), by [`tools/feelluck.py`](tools/feelluck.py).
+
+| Level | Approved design | Push budget, trained | 1 + K x fair chance | Unlikeliness budget, trained |
+|---:|---:|---:|---:|---:|
+| +1 | 2.3 (0) | 3.1 (0) | 5.5 (0) | 3.0 (0) |
+| +2 | 5.4 (0) | 6.1 (1) | 12.7 (0) | 7.2 (0) |
+| +5 | 24.2 (3) | 41.3 (9) | 46.5 (3) | 33.8 (5) |
+| +10 | 77.8 (7) | 95.9 (17) | 90.3 (9) | 81.5 (10) |
+| +20 | 99.5 (13) | 97.2 (34) | 98.5 (12) | 94.1 (12) |
+
+The last two spend the approved design's average luck, the sum of p ln(7p), within 3% from +5; at +1 and +2 the trained one spends more, 0.10 and 0.33 for 0.06 and 0.27. The push budget is the approved design's push, not its luck.
+
+- **The closed form beats the trained unlikeliness budget at every level,** by 2.4 to 12.7 points, 3.6 to 7.2 errors. So that one is dropped after one round. The same allowance for every hunt wastes it on hunts that are already lost. 1 + K x fair chance (Turbo8's) spends almost nothing until a ten is in sight.
+- **That shows in play:** at +5 its typical hunt is dealt no luck at all, 1 in 0.9, and one in twenty is 1 in 125 or worse. Its strongest deal is stronger than the design's: a push of 2.6 against 0.96 at the 99th percentile.
+- **Tied at 0,** the push dealer's slope is the same from both sides. It cost something at +20: 97.2 ± 0.5 against 99.9 ± 0.1 for the untied one.
 
 ## Luck in hunts by the chance itself: odds of 1 + K q (fixed 25 December, 06:40 UTC, before any game with this rule)
 

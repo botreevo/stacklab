@@ -4,6 +4,7 @@ Every rate's price, search and estimated life comes from the results here."""
 import csv, json, math, os, sys
 import numpy as np
 T = os.path.dirname(os.path.abspath(__file__))+'/../..'; R = T+'/results/'; HAND = int(sys.argv[2]); LOW, TOP, START = 15, 64, 40
+TAUGHT = 72000000  # the dearest life high-dial-1 was taught, where it plays about 56.3%
 METHOD = .16  # the 95% error of the way of estimating itself, from real deaths against expected ones, on a log scale
 rows = lambda f: list(csv.DictReader(open(R+f))) if os.path.exists(R+f) else []
 two = lambda name: rows(f'two-networks/{name}.csv')
@@ -28,13 +29,14 @@ def prices(net, rates):
         if net == 0 and t < 30: out.append(math.exp(np.interp(t, *zip(*means)))); continue  # the rate falls so fast with price there that the points themselves are exact enough
         wide = 4 if net == 0 and t < 50 else 3; w = np.sqrt(n*np.exp(-.5*((x-t)/wide)**2)); A = np.vander(x-t, 3)
         out.append(math.exp(np.linalg.lstsq(A*w[:, None], y*w, rcond=None)[0][-1]))
+    if net == 1: out = [min(p, TAUGHT) for p in out]
     assert all(a > b for a, b in zip(out, out[1:])), out
     return out
 networks = []
 for k, (first, last, told) in enumerate(((LOW, HAND, dict(low=1, high=10, discount=.99, reborn=0)), (HAND+1, TOP, dict(low=3600, high=72000000, discount=.997, reborn=1)))):
     rates = range(first, last+1); at = [(pool(r), a, b) for r, a, b in POINTS[k] if r]; x = [p[0] for p, *_ in at]
     levels = [np.interp(rates, x, [q[i] for q in at]).round(2).tolist() for i in (1, 2)]
-    networks.append(dict(network=f'network-{k+1}.bin', pruner=f'pruner-{k+1}.bin', **told, rates=[first, last], settings=[[sig(p), a, b] for p, a, b in zip(prices(k, rates), *levels)], lives=[p for p, *_ in at]))
+    networks.append(dict(network=f'network-{k+1}.bin', pruner=f'pruner-{k+1}.bin', **told, rates=[first, last], settings=[[sig(p), float(a), float(b)] for p, a, b in zip(prices(k, rates), *levels)], lives=[p for p, *_ in at]))
 page = sys.argv[1]+'/endless/player.json'
 checked = json.load(open(page)).get('checked', {}) if os.path.exists(page) else {}  # kept as it is: from rates.js in stacklab's endless/src
 json.dump(dict(judge='judge.bin', id='two-1', start=START, keep=3, next=3, odds=.9, networks=networks, checked=checked), open(page, 'w'), indent=1)

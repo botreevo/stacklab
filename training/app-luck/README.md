@@ -151,7 +151,7 @@ How: [`tools/tensearched.py`](../tools/tensearched.py), on games from [`tools/te
 
 ### The best player's landing
 
-`best({ board, left, tetrises }, piece, 20000, 0.03, 3000)` gives where our best player puts the piece, as `{ rows, lines }`. Give `makeTenLuck` the bytes of `ten-pruner-16.weights` as its second argument, or it's several times slower.
+`play({ board, left, tetrises }, piece, 100000, 0.03, 3000)` gives where our best player puts the piece and the chance to show after it, as `{ rows, lines, chance }`, within 3,000 ms. It's null if ten is gone wherever the piece goes. `best` takes the same and leaves out the chance, for a little less time. The 100,000 is how many boards the count at the end may try: with a time limit, let the time decide. Give `makeTenLuck` the bytes of `ten-pruner-16.weights` as its second argument, or it's several times slower.
 
 | 100,000 games each | Perfect tens |
 |---|---:|
@@ -170,11 +170,36 @@ The third and fourth played the same deals, and the gain is 0.056 ± 0.011 point
 | Slowed 4 times | 300 | 0.54 s | 2.2 s | 4.2 s | 7.5 s | 4% |
 | Slowed 6 times | 500 | 0.81 s | 3.3 s | 6.2 s | 9.6 s | 12% |
 
-**So give it a limit.** The last argument is in milliseconds. When time is up it plays the best from the last round it finished, which is nearly always the search as it was. The 60 slowest positions, slowed 6 times with a limit of 3,000, took 3.11 s at most.
+**So give it a time limit.** With 11 pieces left or more it then plays the best from the last round it finished, which is nearly always the search as it was. The 60 slowest positions, slowed 6 times, took 2.5 s at most with `play` and 3,000.
 
-- **A 3-second limit costs about 1.3 ± 0.6% of the perfect tens on the slower phone and 0.7 ± 0.5% on the other,** of the 5.4% the third piece gains by the same count. That's worked out from the 604 positions where the third piece changes the move, with limits at full speed that come to the same (375 and 550 ms). [Other limits](../results/tens/third-piece-capped.csv), [times](../results/tens/third-piece-browser.csv).
-- **The limit doesn't cover the counting,** with 10 pieces left or fewer. That has its own, the 20,000, and [its times are below](#warning-about-a-landing).
-- **`chance` is for this player without a time limit.** With one it shows up to about 1% of itself too much.
+**With 10 pieces left or fewer the limit covers the count.** 250, 150 and 80 positions from play, with 3,000 ms and 100,000 boards. Each cell is the typical time, the slowest 1 in 100 and the longest, in seconds. `chance` is asked for the board before the piece, by itself.
+
+| Left | | Full speed | Slowed 4 times | Slowed 6 times |
+|---|---|---:|---:|---:|
+| 10 | `play` | 0.96, 2.3, 3.0 | 2.3, 3.0, 3.0 | 2.4, 3.0, 3.0 |
+| | `chance` | 0.01, 0.02, 0.05 | 0.05, 0.07, 0.10 | 0.07, 0.10, 0.12 |
+| | Perfect tens lost | none | 1.6 ± 0.4% | 2.8 ± 0.5% |
+| 9 | `play` | 0.15, 0.96, 2.3 | 0.75, 2.3, 3.0 | 1.1, 2.4, 3.0 |
+| | `chance` | 0.33, 0.85, 1.2 | 1.4, 2.9, 2.9 | 2.2, 2.9, 2.9 |
+| | Perfect tens lost | none | 0.04 ± 0.04% | 0.05 ± 0.04% |
+| 8 | `play` | 0.04, 0.13, 0.17 | 0.21, 0.52, 0.57 | 0.35, 0.93, 1.0 |
+| | `chance` | 0.05, 0.21, 0.36 | 0.22, 0.85, 1.4 | 0.34, 1.4, 2.5 |
+| | Perfect tens lost | none | none | none |
+
+No move took over 3 s. What's lost is against a full count of every landing. The player that was tested, with 20,000 boards and no time limit, loses 1.1 ± 0.3% with 10 left and nothing after. In none of the 480 positions did it give up a ten that another landing kept. [Figures](../results/tens/last-ten-limited.csv), by [`src/tenlast.c`](../src/tenlast.c) and [`tools/tenlast.js`](../tools/tenlast.js).
+
+**What 3 seconds cost, against the player as tested (1.10%):**
+
+| | Third piece cut short | Count cut short | Together | Against the player before it, 1.05% |
+|---|---:|---:|---:|---:|
+| Slowed 6 times | 1.3 ± 0.6% of the tens | 1.8 ± 0.4% | 3.1 ± 0.7% | **about 2 ± 1% more tens** |
+| Slowed 4 times | 0.7 ± 0.5% | 0.5 ± 0.4% | 1.2 ± 0.6% | about 4 ± 1% more |
+| Full speed | none | gains 1.1 ± 0.3% | gains 1.1% | about 6 ± 1% more |
+
+- **Worked out from positions, not whole games.** The first column is from the 604 where the third piece changes the move, with limits at full speed that come to the same (375 and 550 ms). [Other limits](../results/tens/third-piece-capped.csv), [times](../results/tens/third-piece-browser.csv).
+- **The player before it had no time limit.** On the slower phone it took up to 7 s with 10 pieces left. Held to 3 s it would lose the 1.8% too, and the new one is about 4% better.
+- **How well it plays depends a little on the phone.** `chance` is for the player without a time limit, so on a slow phone it shows up to about 3% of itself too much: 1.10% for 1.07%.
+- **A mistake in this script's first version** (25 December, 04:28 UTC): with 10 pieces left and too much to count it took the network's own choice, where the tested player searches. It now puts the piece where the tested player does, on 99 of 99 such positions checked.
 
 ### Warning about a landing
 
@@ -206,9 +231,9 @@ About half the positions in the first row are now counted instead. Of 795 landin
 | 11 left | none | 102, 258 | 460, 1,174 | 675, 1,647 |
 | 12 left | none | 136, 337 | 658, 1,428 | 927, 1,938 |
 
-`chance` has all seven pieces to try, so with 9 left it typically takes 140 at full speed, 738 slowed 4 times and 1,067 slowed 6 times, at worst 598, 2,962 and 4,029. With 8 left it's 24, 117 and 173. From 10 left it doesn't count and takes 7 to 45.
+`chance` has all seven pieces to try, so with 9 left it typically takes 140 at full speed, 738 slowed 4 times and 1,067 slowed 6 times, at worst 598, 2,962 and 4,029. With 8 left it's 24, 117 and 173. From 10 left it doesn't count and takes 7 to 45. With a limit in milliseconds as its second argument it stops in time.
 
-**When the count hits its limit,** nothing breaks: that one move is played or judged as it was before counting. `rate` gives averages for all landings, with `exact: false`. `best` takes the network's choice, `chance` the fitted number. The next move tries to count again, with one piece fewer. A limit that's hit costs the full time and gains nothing, so on a slow phone pass a smaller one with 10 left. There `limit` 5,000 took about 0.4 times as long when it was hit, but counted only 8 of the 60. With 0, `rate` doesn't count positions with two or three Tetrises to make, and took about 0.2 times as long. What a smaller limit costs in perfect tens isn't measured. `{ rough: true }` makes `chance` answer at once. Run all of this in a worker, off the page's own thread.
+**When the count hits its limit,** nothing breaks: `rate` gives averages for all landings, with `exact: false`, and `chance` the fitted number. `best` goes by the search, and plays its first landing that can still make ten. The next move tries to count again, with one piece fewer. A limit that's hit costs the full time and gains nothing, so on a slow phone pass a smaller one with 10 left. There `limit` 5,000 took about 0.4 times as long when it was hit, but counted only 8 of the 60. With 0, `rate` doesn't count positions with two or three Tetrises to make, and took about 0.2 times as long. `play`, `best` and `chance` are better given a time limit. `{ rough: true }` makes `chance` answer at once. Run all of this in a worker, off the page's own thread.
 
 ## The examples
 

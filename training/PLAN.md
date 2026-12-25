@@ -4503,7 +4503,7 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
   - What the playouts add, as a spread of a landing's value, is put through the paper estimate. **Closed** if no kind reaches 5% more tens there. If one does, whole games are the next test, some hours, and I'd ask first.
 - **One does** (25 December, 04:58 UTC): six pieces, 24 playouts, 8.9% on paper (3.8 to 15.7). Twelve pieces give 2.8% and full playouts nothing. So whole games are to be proposed. [Results](RESULTS.md#could-cheap-playouts-choose-better-still).
 
-## What a move costs the perfect-ten player (fixed 25 December, 12:38 UTC, before any position that counts; about 30 were judged to try the program and size it)
+## What a move costs the perfect-ten player (fixed 25 December, 12:36 UTC, before any position that counts; about 30 were judged to try the program and size it)
 
 Asked by the coordinator. Four kinds of search tie at 5.7 ms a move, so how much is left to gain at level 0, where, and is it the network's values or the search's width? [Earlier](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) only landings that some search preferred were judged, and [perfect choices](RESULTS.md#perfect-tens-how-much-is-left-to-teach) were put at 20 to 35% or 99% more tens by models of the errors. This judges all the good landings.
 
@@ -5534,6 +5534,7 @@ How good is the 1,000-piece record player with less time, or more? And do we alr
 - **Times** are taken again at the end, all rows in turns on 16 races of block 60, one job at a time in one session: the median of the runs within 1.3 times the fastest.
 - **My guess:** greedy 6 behind, 0.04 ms 2.5, 0.1 ms 1.3, 0.2 ms 0.7, 0.4 ms 0.4. The fast network ahead by 0.3 at 0.04 and 0.1 at 0.1. The slow rows +0.1 ± 0.1 each.
 - **Cost:** about 1 core-hour to pick and 7 to race, 2½ hours in all. [`tools/curve1000.py`](tools/curve1000.py), whose steps carry on when run again.
+- **Done, 25 December, 13:30 UTC:** [results](RESULTS.md#one-curve-of-tetrises-against-time-at-1000-pieces-past-04-ms-more-time-buys-little). The fast network is probably ahead at 0.04 ms (2.2 errors), not told apart at 0.1. More time than the record's gains nothing we can see. No confirmation is proposed.
 
 ## A bigger check of the endless estimates against real deaths (fixed 25 December, 04:58 UTC, before any of it was played)
 

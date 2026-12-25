@@ -4345,6 +4345,36 @@ As printed: [second try](results/think/second.txt), [first try's held-out half](
 
 To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace.c`](src/lookrace.c) and sets `LOOK`. [As printed](results/think/race896.txt), [every race](results/think/race896).
 
+### One curve of Tetrises against time at 1,000 pieces: past 0.4 ms, more time buys little
+
+**The record player with a quarter of its time makes 71.65 Tetrises a race, 0.57 ± 0.12 fewer. With twice or four times its time it gains 0.07 ± 0.11 and 0.21 ± 0.11, neither told apart from nothing.** The [plan](PLAN.md#one-curve-of-tetrises-against-time-at-1000-pieces-fixed-25-december-0450-utc-before-any-scored-race-of-it-asked-for-by-the-coordinator) was fixed before the races.
+
+![Tetrises against time a move at 1,000 pieces](results/time-curve-1000/curve.avif)
+
+| ms a move | Player | Tetrises, luck out | Less the record player, paired | As played | Tetris rate | NES score, % of max | Ended early |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0.023 | record player's network, no search | 64.83 ± 0.12 | −7.46 ± 0.15 | 65.05 | 68.9% | 69.7 | 31.8% |
+| 0.042 | the same, a little search | 68.78 ± 0.10 | −3.51 ± 0.14 | 68.59 | 71.9% | 72.8 | 25.7% |
+| 0.043 | [taught to play fast](#the-fast-player-confirmed) | 69.06 ± 0.12 | −3.20 ± 0.15 | 68.77 | 72.3% | 72.9 | 25.0% |
+| 0.105 | record player's network | 70.58 ± 0.09 | −1.66 ± 0.13 | 70.48 | 73.4% | 74.5 | 23.0% |
+| 0.106 | taught to play fast | 70.78 ± 0.10 | −1.49 ± 0.13 | 70.73 | 73.8% | 74.7 | 20.3% |
+| 0.21 | record player's network | 71.24 ± 0.09 | −1.01 ± 0.13 | 71.31 | 74.0% | 75.3 | 20.3% |
+| 0.43 | record player's network | 71.65 ± 0.09 | −0.57 ± 0.12 | 71.32 | 74.0% | 75.2 | 19.3% |
+| **1.69** | **[the record player](#1000-pieces-confirmed)** | **72.22 ± 0.09** | | 71.76 | 74.6% | 75.6 | 19.5% |
+| 3.48 | the same with twice the time | 72.28 ± 0.08 | +0.07 ± 0.11 | 71.87 | 74.6% | 75.7 | 17.8% |
+| 7.24 | with four times | 72.42 ± 0.08 | +0.21 ± 0.11 | 72.17 | 74.7% | 76.0 | 20.5% |
+
+2,048 races on blocks 700–707, the same for every row. The most is 100 Tetrises.
+
+- **The network taught to play fast is probably better at 0.04 ms:** 0.33 ± 0.15 more than the record player's there, 2.2 errors. At 0.1 ms it isn't told apart, +0.19 ± 0.13. It was taught at 340 pieces and holds up at three times the length.
+- **Nothing here earns a confirmation run.** No row beats the record player at no more time, and the fast network's lead is under the three errors the plan asks to call it a win.
+- **More time:** the slowest row leads the one at half its time by 0.15 ± 0.08. The 95% range over the record player is −0.01 to +0.42, so a small gain isn't ruled out. The slow rows are one way of spending the time, and another might do better.
+- **Compare times within this table only.** My machine took 1.69 ms for the record player, where 1.12 is quoted. All rows were timed in one quiet session, one job at a time, the median of 12 runs (4 for the two slow rows).
+- **What was picked first,** on blocks 8–15: searching boards with holes harder pays at 0.4 ms but not below, and the price on dying helps the fast network at 0.04 but not at 0.1.
+- **My guesses** were too kind to the fast rows: I said 6 behind with no search (it's 7.5), 2.5 at 0.04 ms (3.5), 1.3 at 0.1 (1.7), 0.7 at 0.2 (1.0) and 0.4 at 0.4 (0.6).
+
+[The table](results/time-curve-1000/curve.csv), [every new race](results/time-curve-1000/races.csv.gz), [each timing](results/time-curve-1000/times.csv). [`tools/curve1000.py`](tools/curve1000.py), [`curve1000_plot.py`](tools/curve1000_plot.py).
+
 ### One curve of Tetrises against time at 340 pieces: past 1 ms, more time buys little
 
 **Ordinary search gains at most about 0.1 Tetrises a race from 5 to 60 times today's time, and seems to stop there. Looking four pieces ahead at close calls is probably the better use of that time: 0.106 ± 0.037 more than ordinary search at about the same time, 2.9 standard errors.** The [plan](PLAN.md#one-curve-of-tetrises-against-time-at-340-pieces-and-is-the-look-a-better-use-of-time-than-plain-search-fixed-24-december-before-any-of-its-races-asked-for-by-the-coordinator-at-1927-utc-who-gave-blocks-896899-again-for-it) asked for over three to say it plainly.

@@ -221,7 +221,20 @@ At 12,000 the two seeds disagree, −0.016 ± 0.032 and +0.036 ± 0.032. The eve
 - If a column run doesn't leave the ground, that counts as the zero it is.
 - Rows only is scored at 24,000 and 36,000 too, for the curve.
 
-**Then, planned but not fixed:** the better one is trained until its curve flattens, scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
+**Read 13:46 UTC: level, so rows only goes on.** Mean of the two seeds, chance in %, 95% for the luck of the deals.
+
+| Core-hours | Rows only | With columns | Rows less columns |
+|---|---|---|---|
+| 1.5 | 0.448 (12,000 updates) | 0.310 (3,000) | +0.139 ± 0.020 |
+| 2.5 | 0.473 (23,000 and 25,000) | 0.468 (11,000) | +0.006 ± 0.023 |
+
+At 2.5 the seeds disagree: −0.019 ± 0.033 and +0.030 ± 0.031. Columns catches up fast, from 0.14 behind to level in one core-hour, so it may pass later. That's worth a look at 5 core-hours, after the finish. The four networks at 2.5 also play 300,000 more deals, 46,100,000 to 46,399,999, as a tighter reading that doesn't change the choice.
+
+The curve for rows only so far: 0.448 at 12,000 updates, 0.481 at 24,000, 0.498 at 36,000, 0.509 at 48,000 (4.0 core-hours). The last is 0.013 ± 0.029 behind `ten-18000-avg1000.bin`.
+
+**A falling finish (fixed 13:52 UTC, before it's trained).** Seeds 7 and 8, rows only, from their state at 48,000 updates to 60,000, each twice: at the same rate, and with the rate falling in a straight line to 3% over those 12,000 (`DECAY=12000`). Both take the same hours. Scored without search on 400,000 deals, 46,000,000 to 46,399,999. The finish goes into the recipe if it's ahead at 60,000 by more than two joint standard errors on the two seeds' mean.
+
+**Then, planned but not fixed:** rows with columns to 5 core-hours, against rows only's 60,000. Then the long run, scored at each doubling of core-hours, with the finish if it passes. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
 

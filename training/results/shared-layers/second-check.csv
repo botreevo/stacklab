@@ -1,0 +1,16 @@
+goal,cut,first_part,result,error,share_of_way,share_error,value_lost_after_an_eighth,value_lost
+t340,0,"its own, trained alone",21.956,0.014,1,,0.01509,0.00305
+t340,592,trained by all three,21.685,0.016,0.988,0.001,0.01261,0.00414
+t340,592,trained by the other two and frozen,20.754,0.02,0.945,0.001,0.01710,0.00754
+t340,64,trained by all three,21.382,0.017,0.974,0.001,0.01349,0.00534
+t340,64,trained by the other two and frozen,13.284,0.053,0.605,0.002,0.04181,0.02206
+ten,0,"its own, trained alone",0.034431,0.00091,1,,0.03628,0.01339
+ten,592,trained by all three,0.030193,0.00085,0.877,0.034,0.03171,0.01669
+ten,592,trained by the other two and frozen,0.024112,0.00076,0.700,0.029,0.03676,0.02662
+ten,64,trained by all three,0.026999,0.0008,0.784,0.031,0.03755,0.01751
+ten,64,trained by the other two and frozen,0.00030039,9.3e-05,0.009,0.003,0.13287,0.10512
+live,0,"its own, trained alone",7.8431e+06,9.1e+05,1,,0.00234,0.00105
+live,592,trained by all three,6.1185e+06,6.4e+05,0.780,0.122,0.00292,0.00128
+live,592,trained by the other two and frozen,8.9294e+05,1e+05,0.114,0.018,0.00377,0.00280
+live,64,trained by all three,8.5106e+06,9.4e+05,1.085,0.173,0.00272,0.00152
+live,64,trained by the other two and frozen,8658.3,6.1e+02,0.001,0.000,0.00636,0.00668

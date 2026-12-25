@@ -1,4 +1,4 @@
-"""What each move of today's best perfect-ten player loses: python3 tools/tenloss.py WORK/p [OUT]     PLAN.md, "What a move costs the perfect-ten player". Files by tools/tenloss.sh. OUT: a directory for stretches.csv, looks.csv and sizes.csv.
+"""What each move of today's best perfect-ten player loses: python3 tools/tenloss.py WORK/p [OUT]     PLAN.md, "What a move costs the perfect-ten player". Files by tools/tenloss.sh. OUT: a directory for stretches.csv and looks.csv. Read beside it: tools/tenloss2.py.
 Everything is a share of a board's chance, weighted by chance, so a stretch's loss a move is the share of all perfect tens lost there a move. Errors: 400 resamplings of the files, 1,000 games each."""
 import csv,glob,re,sys
 import numpy as np
@@ -11,6 +11,7 @@ for f in sorted(glob.glob(sys.argv[1]+'/*-*.csv')):
         if k>1:
             y=np.array(x[9:],float).reshape(k,-1);p.update(pick=int(np.argmax(y[:,0])),rank=y[:,1].astype(int),net=y[:,2],one=y[:,3],full=y[:,4],three=y[:,5],five=y[:,6],g=y[:,7:].reshape(k,-1,3));p['s']=p['one'][p['pick']]*12.25/1e5;p['g']=p['g']/p['s']
         P[a].append(p)
+P={a:S for a,S in P.items() if S}
 def center(h):h=h-h.mean(0);return h-h.mean(1,keepdims=True)
 for a,S in P.items(): # the luck out: a slope for each half of the way, and the network's level put right for the full judge
     J=[p for p in S if p['k']>1]
@@ -26,7 +27,7 @@ for a,S in P.items(): # the luck out: a slope for each half of the way, and the 
 rel=lambda v,p:v/v[p['pick']]
 def value(p):v=p['one'].copy();return v/v[p['pick']] if p['three'][p['pick']]<=0 else np.where(p['three']>0,p['three']/p['three'][p['pick']],v/v[p['pick']])
 def share(S,f): # % of all tens a move
-    n=sum(f(p)*p['s']/p['take'] for p in S if p['k']>1);return 100*n/sum(p['v']/p['take'] for p in S)
+    n=sum(f(p)*p['s']/p['take'] for p in S if p['k']>1);return 100*n/sum(p['v']/p['take'] for p in S) if S else 0
 def pooled(S,x,y,cross=None): # slope of y on x between a position's landings
     n=d=0
     for p in S:

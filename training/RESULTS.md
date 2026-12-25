@@ -422,7 +422,7 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 ### Could cheap playouts choose better still?
 
-**Perhaps: many short ones, about 9% more tens on paper. Not tried in games.** Where searches had disagreed, a judge had already played each choice on 100 times. Playouts by the network alone, with no search, were asked to foresee what it said, beyond what looking three pieces ahead sees.
+**On paper many short ones gave about 9% more tens. [On ordinary near ties it was 2.3 ± 2.7%](#short-playouts-on-near-ties-too-little-to-be-worth-the-games), so it's closed without games.** Where searches had disagreed, a judge had already played each choice on 100 times. Playouts by the network alone, with no search, were asked to foresee what it said, beyond what looking three pieces ahead sees.
 
 | Playouts of each near tie | Their weight beside the search | They'd gain, on paper, % of all tens |
 |---|---:|---:|
@@ -437,6 +437,27 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 - **A guide, not a gain:** 925 pairs of choices from 892 positions, the best of three kinds, and positions where searches had disagreed may not be typical. A phone would have time for about three playouts, not 24.
 
 [Figures](results/tens/cheap-playouts.csv), [the plan](PLAN.md#could-cheap-playouts-choose-better-still-fixed-25-december-0429-utc-before-any-of-them-is-timed-or-played). Code: [`src/tenquick.c`](src/tenquick.c), [`tools/tenquick.py`](tools/tenquick.py).
+
+### Short playouts on near ties: too little to be worth the games
+
+**24 short playouts would make 2.3 ± 2.7% more tens, not the 9% they promised on paper.** The plan closed anything under 3%, so the 40,000 whole games aren't played. This time the positions were ordinary near ties from today's player's own games, 13,634 of them, with each landing judged by 12 playouts of a player that searches.
+
+| Choosing between near ties by | Time a landing, ms | More tens, % of all | Choices changed |
+|---|---:|---:|---:|
+| 8 playouts of six pieces, weighed with today's value | 12 | 0.7 ± 1.9 | 10% |
+| 16 | 25 | 1.8 ± 2.5 | 16% |
+| **24** | **37** | **2.3 ± 2.7** | **18%** |
+| Three pieces ahead with next to no pruning, alone | 37 | 3.7 ± 1.8 | 10% |
+| The same, weighed with today's value | 46 | 2.5 ± 1.8 | 9% |
+| 24 playouts and that | 84 | 2.3 ± 2.4 | 16% |
+
+- **Not proof of no gain.** The errors came out wide, so 5% isn't ruled out. But nothing here beats today's choice clearly, and for the same time looking wider does no worse than playouts.
+- **Why less than before:** the 9% came from places where two searches had disagreed, and was the best of three kinds of playout.
+- **Late near ties don't matter much.** From 12 to 49 to come, 24 playouts gain 0.05 ± 0.5% in all. The rest, and nearly all the noise, is from 50 to 100 to come.
+- **The wider search's 3.7% isn't a finding.** It's 2 errors, one of several ways tried, and the plan set no rule for it. Turbo3's map of tens against time already has players that look about that wide, in whole games.
+- **Other weights change nothing.** A pair for each stretch gives 24 playouts 0.8 ± 2.8%. It decided nothing, by the plan.
+
+[Figures](results/tens/near-ties.csv), [the plan](PLAN.md#do-short-playouts-on-near-ties-make-more-perfect-tens-fixed-25-december-0703-utc-before-any-position-or-game-that-counts). Code: [`src/tennear.c`](src/tennear.c), [`tools/tennear.py`](tools/tennear.py).
 
 ### Perfect tens: how much is left to teach
 

@@ -40,7 +40,7 @@ Play the same deals and take the difference of `chance`, game by game.
 
 ## What to try, in this order
 
-1. **Short cheap playouts on near ties.** The only lead with evidence: [8.9% more tens on paper, 3.8 to 15.7](RESULTS.md#could-cheap-playouts-choose-better-still). Details below.
+1. **Short cheap playouts on near ties: closed.** [8.9% more tens on paper](RESULTS.md#could-cheap-playouts-choose-better-still) became [2.3 ± 2.7% on ordinary near ties](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games), so no games were played.
 2. **Better values from 12 pieces to come on.** Perfect choices would add 20 to 35% by a rough estimate, and most of that sits at 50 or more to come. A landing's error is about 4.5% after search. Teaching the network from full playouts gained nothing, as those are mostly noise. A six-piece playout is about six times less noisy than a full one, so the average of six-piece playouts, or the third piece's own value, may be a better teacher. Untested.
 3. **The network's shape and size for this task.** It has 52,000 weights and hasn't been scaled up for tens. A bigger one pays twice, in values and in fewer near ties, but costs time on a phone.
 4. **More time for what's there.** At a 3 second limit on a slow phone, 1.8% of the tens go with 10 pieces left, because the count isn't finished. The next piece is known as soon as it's dealt, so counting could begin while the last move is still being shown.

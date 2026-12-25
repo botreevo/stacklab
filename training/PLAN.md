@@ -4640,6 +4640,8 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 
 ## A cheap look four ahead (fixed 25 December, 00:20 UTC, after timing cheaper looks and comparing them with the full one, and before any was judged; asked by the coordinator)
 
+**Done, 25 December, 01:41 UTC: [neither passes](RESULTS.md#a-cheap-look-four-ahead-most-of-the-gain-at-an-eighth-of-the-time-but-short-of-the-rule), so it stops here.** At 8.35 ms the look adds 0.149 ± 0.009, ordinary search 0.078 ± 0.007: a lead of 0.071 ± 0.008 where 0.08 was needed. At 5.58 ms the lead is 0.049 ± 0.007.
+
 [The look four ahead](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) gains 0.174 ± 0.039 Tetrises a race at 68 ms a move. How much is left at about 3, 10 and 20 ms, and does it beat ordinary search there?
 
 **What makes it cheap** ([`src/farlook.h`](src/farlook.h), its own limits at each depth; with none it gives the stored values exactly, on 4,095 calls):
@@ -4671,6 +4673,19 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - **Seeds** are 4,100 to 4,131, 16 races each, in place of 41 to 44, so it can stop and go on. [`tools/cheaplook.sh`](tools/cheaplook.sh), read once by [`tools/cheapjudge.py`](tools/cheapjudge.py) when all is in.
 
 **Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).
+
+## The best player at about 8 ms a move: the cheap look raced after all (fixed 25 December, 02:05 UTC, before any of its races and before the ordinary settings below were scored)
+
+**The cheap look missed its bar on positions:** a lead of [0.071 ± 0.008](RESULTS.md#a-cheap-look-four-ahead-most-of-the-gain-at-an-eighth-of-the-time-but-short-of-the-rule) over ordinary search at the same time, where 0.08 was asked for. By that rule it stopped. **Racing it is the coordinator's decision afterwards** (01:42 UTC), since races at 8 ms are cheap, and any write-up says both.
+
+- **Players, all on the same 4,096 races,** blocks 964–979, which nothing has used: the look `a113` exactly as judged; ordinary search in the same time, at its best setting; and the record player at its usual setting.
+- **Ordinary search's best setting** hasn't been looked for at this time, only .95 kept been used. So four are tried, set to the look's time within about 5%: .9, .95 and .98 of the odds kept with three replies, and .95 with six. Their choices on the 512 races of part B are judged as the others were, luck out, and the best mean after 10 and 30 pieces races. This can only help ordinary search.
+- **Same time:** its price is then set so the median of its time is from 0 to 3% over the look's, one job at a time in turns, races 0–15 of block 60. The time is that of whole races, 9.3 ms for the look at the machine's present speed, where it was 8.35 on the stored calls. Everything is timed again after the races.
+- **The rule:** the look is **the best player at about 8 ms** if it leads ordinary search by over three errors, luck out, paired by race, read once when all are in, times within 3%. If it misses, **this line closes for good,** whatever the middle looks like.
+- **Beside it:** the lead over the record player with its cost in time, plain Tetrises, Tetris rate, NES score, topped out, and each block.
+- **Expected:** about +0.07 over ordinary search and +0.15 over the record, with an error of about 0.02. So a miss is quite possible even if +0.07 is true. **Cost:** about 3 core-hours to pick the setting and 10 for the races.
+
+Programs: [`src/lookrace.c`](src/lookrace.c) with `ROOTED=1`, [`tools/look8race.sh`](tools/look8race.sh), [`tools/look8race.py`](tools/look8race.py).
 
 ## Strengths for every luck level, and perfect tens under the approved design (fixed 25 December, 00:15 UTC, before any game at these settings but a test of the program on 40)
 
@@ -4706,6 +4721,7 @@ By Turbo5, asked by the coordinator. **Andrew's choice:** the page's slider keep
 - **Built as the page plays them:** the high dials look 333 pieces ahead and count a death as an empty board. The [stored 60% rows](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40) were built without those two settings, so they aren't pooled with these.
 - **Pruners:** one for both would save the page 600 KB, but `steady40-61-long`'s keeps only 82 ± 2% of the search's gain for `high-dial-1` at 64% towards danger, against 99% by the dials' own. So each has its own.
 - **Lives:** replays on seeds 171 to 174 for every row, by [`tools/twonets.sh`](tools/twonets.sh), which has every setting.
+  - **Changed at 02:00 UTC, with one seed of L57 in and nothing to compare it with:** the rows for the handover (55 to 58) and 15% get seeds 171 and 172 only. One seed took 17 minutes and is already within 8%. Seeds 173 and 174 follow only where the crossing's range is wider than two points.
 
 | Row | Network | Tetris rate, tried | Time, 43M player 1 |
 |---|---|---:|---:|

@@ -1145,7 +1145,7 @@ If a separate layer of outputs is needed for honest chances, as in step 1, it's 
 
 ## A stronger perfect-ten network: longer training, and practice on kind deals (fixed 25 December, 07:15 UTC, before any of its training)
 
-Asked by the coordinator, for [point 18's first target](#what-counts-decided-by-andrew-23-december-sydney): more perfect tens at level 0 than today's 1.102%. Turbo7 trains on from today's network. Turbo4 starts from random weights and looks at the shape.
+Asked by the coordinator, for [point 18, first target](#what-counts-decided-by-andrew-23-december-sydney): more perfect tens at level 0 than today's 1.102%. Turbo7 trains on from today's network. Turbo4 starts from random weights and looks at the shape.
 
 **Why the network, and why these two:**
 - **It had little training.** The network under today's player had 18,000 updates and was still gaining: [0.032 to 0.048% of plain tens](RESULTS.md#playing-for-a-perfect-ten) from 3,000 to 18,000. The best 340-piece network had 105,600.

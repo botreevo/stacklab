@@ -4769,6 +4769,8 @@ Andrew has approved a design for luck. This measures two things it needs. Nothin
 
 A game that gets to the third from last counts with its exact chance, not as 0 or 1. One command, run again to go on: [`tools/pushluck.sh`](tools/pushluck.sh), with `ten3`.
 
+**Done, 04:13 UTC:** [strengths and perfect tens](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it). Two changes on the way. The curve became a polynomial of degree 6, as a cubic missed the hunts by up to 2.6%; that was before any game at the table's strengths. And points at -1 and -8 missed the check by 3.2 and 3.0% on 500 games, just over the 3% allowed, so every level below 0 was played again on 2,000 other games, where all are within 1.7%. The strengths weren't changed for it.
+
 ## Two networks behind one slider on the endless page (fixed 25 December, 01:42 UTC, before any of these lives)
 
 By Turbo5, asked by the coordinator. **Andrew's choice:** the page's slider keeps its range, 15 to 64% Tetrises, on two new networks, `steady40-61-long` up to a handover and `high-dial-1` above it. Where should the handover be, how long do games last on each side, and is `high-dial-1` better than the page's present high network at the top?

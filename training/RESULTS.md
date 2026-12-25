@@ -7888,7 +7888,81 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### Luck in every mode: the strength for each level, and a perfect ten under it
+
+**Under the design Andrew approved on 25 December, a strong player makes a perfect ten in 1.0% of hunts at level 0, 2.3% at +1, 24% at +5, 80% at +10 and 99.4% at +20. Against today's app rule that's level at +1, ahead at +2 and +5 and behind at +10. Below 0 it all but never happens.** The tables give the strength to use at every whole level from -20 to +20. Nothing is built from here.
+
+**The design.** The odds are softmax(x), with x = strength x (worth less the average worth of the pieces that can be dealt). *Push* is the root mean square of x, and level L has a push of 0.0425 x |L| in both modes, to help above 0 and to hurt below. For points, worth is TurboStack's. For hunts it's ln(the chance of a ten). Third from last, a hunt takes out three types that can't lead to a ten, at every level, and pushes the even choice between the other four. The two pieces after that always keep the ten.
+
+**A perfect ten,** % of 10,000 games, the same draws, player and solver in every cell, none from an earlier run:
+
+| Level | The design | Today's app rule | Difference | Push, the design | Push, today |
+|---:|---:|---:|---:|---:|---:|
+| -10 | none | no such level |  | 0.425 |  |
+| -5 | one game got to the third from last | no such level |  | 0.213 |  |
+| 0 | 1.03 ± 0.08 | 1.03 ± 0.08 | the same game | 0.000 | 0.000 |
+| +1 | 2.34 ± 0.12 | 2.42 ± 0.15 | -0.08 ± 0.14 | 0.042 | 0.014 |
+| +2 | 4.76 ± 0.18 | 3.35 ± 0.18 | +1.41 ± 0.21 | 0.085 | 0.031 |
+| +5 | 24.45 ± 0.38 | 19.06 ± 0.39 | +5.39 ± 0.42 | 0.212 | 0.161 |
+| +10 | 80.22 ± 0.37 | 93.49 ± 0.25 | -13.27 ± 0.42 | 0.429 | 0.485 |
+| +20 | 99.44 ± 0.07 | 99.99 ± 0.01 | -0.55 ± 0.08 | 0.852 | 1.715 |
+
+- **Below 0:** at -5 and -10 fewer than 1 hunt in 2,000 gets as far as the third from last, with 95% confidence.
+- **Today's rule never lets the third from last end the hope above level 0,** which alone about doubles its tens at low levels. The design has no such jump.
+- **At high levels the push sits at the end.** The third from last holds 1% of the mean square at +1, 6% at +5, 15% at +10 and 25% at +20. With the three deals before it that's 15, 32, 54 and 80%. Below 0 most of it comes with over 40 pieces still to come.
+
+**The strengths,** with errors from drawing the games again. At 0 it's 0.
+
+| Level | Hunts, helping | Hunts, hurting | Points, helping | Points, hurting |
+|---:|---:|---:|---:|---:|
+| 1 | 0.0616 ± 0.0003 | -0.0648 ± 0.0003 | 0.8946 ± 0.0049 | -0.6572 ± 0.0053 |
+| 2 | 0.1196 ± 0.0005 | -0.1328 ± 0.0005 | 2.043 ± 0.008 | -1.208 ± 0.007 |
+| 3 | 0.1746 ± 0.0006 | -0.2034 ± 0.0007 | 3.428 ± 0.010 | -1.700 ± 0.008 |
+| 4 | 0.2263 ± 0.0007 | -0.2756 ± 0.0010 | 5.050 ± 0.013 | -2.159 ± 0.009 |
+| 5 | 0.2766 ± 0.0008 | -0.3482 ± 0.0012 | 6.903 ± 0.016 | -2.597 ± 0.010 |
+| 6 | 0.3274 ± 0.0010 | -0.4208 ± 0.0015 | 8.982 ± 0.017 | -3.019 ± 0.011 |
+| 7 | 0.3802 ± 0.0012 | -0.4928 ± 0.0017 | 11.29 ± 0.02 | -3.432 ± 0.012 |
+| 8 | 0.4363 ± 0.0014 | -0.5641 ± 0.0020 | 13.80 ± 0.02 | -3.836 ± 0.014 |
+| 9 | 0.4963 ± 0.0017 | -0.6345 ± 0.0022 | 16.54 ± 0.03 | -4.235 ± 0.016 |
+| 10 | 0.5608 ± 0.0019 | -0.7041 ± 0.0025 | 19.47 ± 0.03 | -4.631 ± 0.017 |
+| 11 | 0.6302 ± 0.0021 | -0.7728 ± 0.0026 | 22.59 ± 0.04 | -5.024 ± 0.019 |
+| 12 | 0.7046 ± 0.0023 | -0.8407 ± 0.0028 | 25.89 ± 0.04 | -5.417 ± 0.020 |
+| 13 | 0.7843 ± 0.0025 | -0.9078 ± 0.0029 | 29.36 ± 0.04 | -5.810 ± 0.021 |
+| 14 | 0.8690 ± 0.0028 | -0.9743 ± 0.0031 | 32.97 ± 0.04 | -6.205 ± 0.023 |
+| 15 | 0.9587 ± 0.0032 | -1.040 ± 0.003 | 36.71 ± 0.04 | -6.601 ± 0.025 |
+| 16 | 1.053 ± 0.004 | -1.106 ± 0.004 | 40.55 ± 0.05 | -7.001 ± 0.028 |
+| 17 | 1.152 ± 0.004 | -1.171 ± 0.004 | 44.48 ± 0.06 | -7.405 ± 0.032 |
+| 18 | 1.254 ± 0.004 | -1.236 ± 0.004 | 48.48 ± 0.07 | -7.813 ± 0.036 |
+| 19 | 1.361 ± 0.005 | -1.301 ± 0.004 | 52.52 ± 0.08 | -8.226 ± 0.039 |
+| 20 | 1.469 ± 0.005 | -1.366 ± 0.005 | 56.57 ± 0.08 | -8.646 ± 0.042 |
+
+- **Hunts at -1 and -2 are pinned down as well as the rest.** That was the trouble when worth was the chance itself; with its logarithm push grows nearly in step with strength. For 3% of push either way the strength moves 3 to 5% in both games.
+- **They rise steadily with level.** Each is read from a smooth curve through 15 strengths a side in hunts, and 16 and 13 in points. It misses none by more than 0.7%. A simpler curve missed hunts by 2.6%, so it was dropped before any game of the table above.
+- **On fresh games every hunt level has its push within 2%.** In points two of 40 levels missed their mark on 500 games, -1 and -8 by 3.2 and 3.0%, where 3% was allowed. So all levels below 0 were played again on 2,000 other games: the worst is off by 1.7%, those two by 0.3 and 0.1%.
+- **The third from last counts as one choice like any other.** If all outcomes were pooled, its four would weigh 4/7 as much. Below +5 that changes a strength by under 1%, at +10 it's 0.583 and at +20 1.60. Both are in the file.
+
+**What the tables were measured with, for an app to match**
+
+| | Hunts | Points |
+|---|---|---|
+| Network behind the worths | [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin), commit 83602431, the app's [`ten-value.weights`](app-luck/ten-value.weights) | [`nes-value.weights`](app/nes-value.weights), commit 241388ce |
+| Worth of a piece | ln(chance of a ten after its best landing), as `chances` in [`ten-luck.js`](app-luck/ten-luck.js). The chance's scale drops out | Points of its best landing now and to come, as `worths` in [`luck.js`](app-luck/luck.js), told 100 pieces left, **divided by 3,700** |
+| Floor | A thousandth of the best piece's chance, also for a piece that ends the hope | None |
+| Exact counting | Once 8 pieces are left to deal, the one being dealt included, with one Tetris to make. The app's file does the same | None |
+| Third from last | The new way: even between four, then pushed. A type that works has worth ln 1, one that doesn't ln 0.001 | |
+| Whose games | The same network with 1.5 ms of search a move, not told the level | The same network, best landing at once, told the pieces left |
+| Their length | 100 pieces, over once ten is impossible | 130 lines or a top-out. About 340 pieces above 0, 325 at -1, about 70 at -20 |
+| Turns counted | Every deal while some piece keeps ten possible, down to the third from last: 65 a hunt at -1, 72 at +1, 86 at +5, 98 at most | Every deal |
+| Games | 3,000 at each strength, the same draws | 1,500, the same draws |
+
+- **Never more than four types work third from last,** so there are always three to take out. When fewer than four work it doesn't matter which three go, as the rest are worth the same. By how many work, 1, 2, 3 or 4, at level 0: 44, 120, 19 and 18 of 201 hunts.
+- **None that can:** then the ten was already gone and the hunt had ended.
+
+[Strengths for hunts](results/luck/strengths/hunts.csv), [for points](results/luck/strengths/points.csv), [perfect tens](results/luck/strengths/rates.csv), [the check](results/luck/strengths/check.csv), [push by pieces to come](results/luck/strengths/pieces-to-come.csv), [the plan](PLAN.md#strengths-for-every-luck-level-and-perfect-tens-under-the-approved-design-fixed-25-december-0015-utc-before-any-game-at-these-settings-but-a-test-of-the-program-on-40). [`tools/pushluck.sh`](tools/pushluck.sh), [`tools/luckstrength.py`](tools/luckstrength.py), [`tools/luckrates.py`](tools/luckrates.py).
+
 #### Luck counted as push
+
+*Measured before the design was settled: [the approved one](#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) is just above.*
 
 **Under the new rule the hunt's luck comes too late: at +5, 93% of its push falls on the last three deals it has, when most hunts are already lost. At +20 a strong player makes a perfect ten in 33% of games, against 97% with the levels shipped today.** Measuring only, for Andrew; nothing is set from it.
 

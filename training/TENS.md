@@ -2,7 +2,9 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending.
 
-**The best player makes 1.139 ± 0.005%, [3.6 ± 0.7% more tens](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens) than the one before, 1.101% on the same deals** (25 December, 15:48 UTC). The network is [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin). "Today's player" below is the one before, with [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin) and otherwise the same. It looks two pieces ahead, a third on near ties, and counts the end exactly from 9 to come. In files where it matters:
+**The strongest player makes [1.184 ± 0.006%](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move)** (25 December, 19:25 UTC), at 34 ms a move: `fourth40` in [`tentime.txt`](tools/tentime.txt) with the network below.
+
+**The best at about 4 ms a move makes 1.139 ± 0.005%, [3.6 ± 0.7% more tens](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens) than the one before, 1.101% on the same deals** (25 December, 15:48 UTC). The network is [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin). "Today's player" below is the one before, with [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin) and otherwise the same. It looks two pieces ahead, a third on near ties, and counts the end exactly from 9 to come. In files where it matters:
 
 | | |
 |---|---|

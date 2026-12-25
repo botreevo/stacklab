@@ -4733,6 +4733,8 @@ What does more time buy the perfect-ten player at level 0, and which kind of sea
 - **Time a move** of the pair is measured afterwards, beside today's best on the same 200 games, by turns.
 - **Expected:** `fourth40` led by 6.4 ± 1.6% with today's network and `d1` is likely worth 2 or 3%. They may not add up in full, so 5 to 9%. The error should be near 0.009 points.
 
+**Done, read once 25 December, 19:25 UTC: it passes.** 1.184 ± 0.006% against 1.100 ± 0.007%, +0.083 ± 0.009, 9.4 errors, at 34 ms a move against 4.4 ([results](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move)).
+
 **Expected:** 5 to 10% more tens from 40 ms, most of it from the deeper kinds, and today's 5.7 ms beating wide search by 2 or 3%, too little to settle. **Cost:** about 32 core-hours, eight hours here, and three more to confirm.
 
 - **Waiting** (25 December): the whole games haven't been started, and nothing is running. [Notes for whoever goes on](TENS.md), with the build, times, weights and traps. In short: put 24 playouts of six pieces, the luck out, on near ties in [`src/tenplay.c`](src/tenplay.c) (`quick` in `src/tenquick.c` plays one), and play the 100,000 deals from seed 42,000,000 that the third-piece player has. A phone has time for about three playouts, so what they gain there has to be asked too.

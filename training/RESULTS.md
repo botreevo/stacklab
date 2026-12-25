@@ -583,6 +583,21 @@ Data: [with search](results/tens/better-network-search.csv), [the look-ahead net
 
 Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taught the ending and played half of the games. [Data](results/tens/new-best.csv), [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin).
 
+### The strongest perfect-ten player: 1.184%, at 34 ms a move
+
+25 December, Turbo3 and Turbo6. **A slower search with the new network makes 1.184% perfect tens, against 1.100% for the best player of this morning: +0.083 ± 0.009 points, 9.4 errors, or 7.6 ± 0.8% more.** 40,000 fresh deals played by both, read once. [The rule](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played), fixed first, asked for three errors.
+
+| Deals 56,000,000 to 56,039,999 | Perfect tens, luck out | Luck left in | Average move | Median | 1 in 100 over | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|---:|
+| Today's search, `ten-ending-2` | 1.100 ± 0.007% | 1.106 ± 0.015% | 4.4 ms | 2.2 ms | 32 ms | 5,751 ± 36 |
+| **`fourth40`, `ten-ending-3`** | **1.184 ± 0.006%** | 1.195 ± 0.016% | 34 ms | 5.5 ms | 201 ms | **5,399 ± 27** |
+
+- **It's a win for the pair,** a new network and a wider search together. These games can't say how much each brings. For a rough idea: on other deals the network alone led by [0.039 ± 0.007](#the-best-perfect-ten-player-confirmed-36-more-tens), and the search alone, with the old network, by [0.070 ± 0.017](#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time).
+- **The two were never played on the same deals against the new network with today's search,** which makes 1.139 ± 0.005% on others in 4.2 ms. So for speed that one is still the best.
+- **It costs 8 times the time.** `fourth40` looks a fourth piece ahead on the nearest ties. The longest move took 2 s.
+
+Times are over the same 200 games, by turns, twice, with light work on another core. [Data](results/tens/time/confirmation.csv), [times](results/tens/time/confirmation-times.csv), the search in [`tentime.txt`](tools/tentime.txt).
+
 ### Perfect tens against time a move: level from 2.5 to 5 ms, then a few percent more for much more time
 
 25 December, Turbo3, half of the slower games by Turbo2. [The plan](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played). Four kinds of search with today's network, `ten-ending-2.bin`, at level 0, whole games on the same deals from 52,000,000: 20,000 a setting up to 5 ms, 10,000 above. The luck of the pieces is taken out, and each setting was read once.
@@ -609,7 +624,7 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 | Third on near ties, `near12` | 11.5 ms | 4.73 ms | 1.113 ± 0.014% | +0.028 ± 0.012 | 5,653 ± 67 |
 | **Fourth on the nearest ties, `fourth40`** | 38.8 ms | 6.59 ms | 1.155 ± 0.015% | +0.070 ± 0.017 | 5,462 ± 64 |
 
-- **About 39 ms a move makes 6% more tens: +0.070 ± 0.017 points, 4.1 errors.** That's past the mark of three. By the plan it needs 40,000 fresh deals before it's called a better player. Those have started, today's best first. It isn't one for a phone: one move in a hundred takes over a quarter of a second, and the longest took 1.6 s.
+- **About 39 ms a move makes 6% more tens: +0.070 ± 0.017 points, 4.1 errors.** That's past the mark of three. By the plan it needs 40,000 fresh deals before it's called a better player. [They passed, with the new network](#the-strongest-perfect-ten-player-1184-at-34-ms-a-move). It isn't one for a phone: one move in a hundred takes over a quarter of a second, and the longest took 1.6 s.
 - **About 10 ms probably makes 2% more.** No kind passes alone. The four together lead by 0.026 ± 0.011, 2.3 errors, an average I took after seeing them.
 - **Half of today's time does as well, as far as this can tell.** `near3` at 2.5 ms and `wide3` at 2.9 are 0.008 ± 0.012 points behind, so they could still make up to 3% fewer. At 1.2 ms it's probably 3% fewer, and at 0.7 ms it's 12%.
 - **The kind of search doesn't matter at equal time,** neither at 5 ms nor at 10. The largest gap from today's best at 5 ms is 1.5 errors. I'd expected the deeper kinds to lead by 2 or 3%.

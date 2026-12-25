@@ -3058,7 +3058,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### 43 million Tetrises a life at a 40% rate, for about 100 µs a move
 
-**Newer and sharper, 25 December: 37.7M Tetrises a life (27.0–52.6M), from [ten fresh seeds](#seed-54s-longer-trained-network-in-its-place-no-better).** That range includes the error of the check on real deaths, and the one to compare it with is 29.2–63.0M for the 42.9M below. The two agree. Below is the first measurement, on four seeds.
+**Newer and sharper, 25 December: 37.7M Tetrises a life (31.3–45.5M), from [ten fresh seeds](#seed-54s-longer-trained-network-in-its-place-no-better).** That range includes the error of the [bigger check on real deaths](#the-estimate-holds-for-real-lives-202-deaths-where-201-were-expected), and the one to compare it with is 32.8–56.1M for the 42.9M below. The two agree. Below is the first measurement, on four seeds.
 
 **The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play. [A check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) held, and with that check's own error added the range is **29–63M**.
 
@@ -3089,7 +3089,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 | `steady40-54-long` | 44.2, 31.7, 44.6, 51.9, 36.2, 43.1, 34.4, 38.5, 35.3, 36.7 | 38.9M (35.7–42.3M) | 40.00% | 144.7 |
 
 - **The lead it had with less search is gone.** That was 1.25 times (1.05–1.50) with best 3 above -14.6, on two seeds, and it was level with the usual search. A lead of 1.25 is outside the range here.
-- **A sharper figure for the record player:** 37.7M on these ten seeds, with 1,698 replayed deaths, against 42.9M (34.7–52.9M) on its first four, with 149. The two agree. **With the [error of the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) added, the range is 27.0–52.6M,** where 42.9M's is 29.2–63.0M. Most of it is now that check's error, about 16%, against 4.5% from the replays, so more replay seeds would hardly narrow it.
+- **A sharper figure for the record player:** 37.7M on these ten seeds, with 1,698 replayed deaths, against 42.9M (34.7–52.9M) on its first four, with 149. The two agree. **With the [error of the check on real deaths](#the-estimate-holds-for-real-lives-202-deaths-where-201-were-expected) added, the range is 31.3–45.5M,** where 42.9M's is 32.8–56.1M. Most of it is still that check's error, 8.4%, against 4.5% from the replays. (With the first, smaller check it was 27.0–52.6M.)
 - **Two starts, one level.** Trained alike from different random weights, the two end up alike at this search, so the 43 million player wasn't one lucky start.
 - **Same search for both:** `3@-16+2x3@-12`, pruner at 90%, prices 1.77 and 1.81 times their own. Time is five rounds turn about on one idle core, 1.007 ± 0.017 times, on a slower machine than the 102 µs above.
 - **Played on three machines.** The two that joined first repeated the opening stages of a finished life count for count.
@@ -3120,7 +3120,25 @@ All from seed 61, each run finished at its own length, the same search, about 10
 
 [Every life](results/endless-less-training/lives.csv), [prices](results/endless-less-training/prices.csv), [times](results/endless-less-training/times.csv), [the pruner check](results/endless-less-training/pruner-check.csv), [the higher lines](results/endless-less-training/higher-lines.csv). [`tools/endless_price.py`](tools/endless_price.py) finds a price and [`tools/endless_ratio.py`](tools/endless_ratio.py) reads the lives. New: `models/tetris-s24-36-24-96-steady40-61-tenth.bin` and `models/pruner/endless-steady40-61-by-losses-1.net`. [`tools/endless.sh`](tools/endless.sh) is a draft of the whole thing as one command. It has never been run, and is paused.
 
+##### The estimate holds for real lives: 202 deaths where 201 were expected
+
+**The bigger check agrees with the replays almost exactly, with half the error of the first.** The 40% record's network, search and pruner played 184 million pieces at a price where it dies often. It died 202 times, and the estimate said 201. Played over estimated is 1.00 ± 0.08.
+
+| | Pieces a life | Tetrises a life | Tetris rate |
+|---|---:|---:|---:|
+| Estimated by replays, six seeds | 914,000 ± 4.7% | 53,700 | 58.8% |
+| Played | 911,000 ± 7.0% | 53,600 | 58.9% |
+
+- **So the record's 37.7M Tetrises a life has a range of 31.3–45.5M,** in place of 27.0–52.6M.
+- **How well it checks:** an estimate a fifth too high or too low would probably have been caught. The first check could only have caught one well over a third out.
+- **It includes the [first check](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected),** 48 of the deaths and two of the seeds, with the same settings and a build that repeats its play exactly. The new pieces alone give 154 deaths where 151 were expected, 0.98 ± 0.09.
+- **What it can't show:** whether the estimate still holds where a life is about a thousand times as long, or for another network. A check at a 64% rate is planned and on hold.
+
+Pieces and deaths by the million: [the first check's](results/real-lives/direct.csv), and [158001](results/real-lives/dies-158001.csv), [158057](results/real-lives/dies-158057.csv) and [158085](results/real-lives/dies-158085.csv) on. Estimates: [seeds 57 and 58](results/real-lives/estimates.csv), [59 to 62](results/real-lives/estimates-59-62.csv). Fixed beforehand in [PLAN.md](PLAN.md#a-bigger-check-of-the-endless-estimates-against-real-deaths-fixed-25-december-0458-utc-before-any-of-it-was-played). Played by Turbo1, Turbo3 and Turbo10, estimated by Turbo2.
+
 ##### The estimate holds for real lives: 48 deaths where 50.5 were expected
+
+*The first check. The bigger one above includes it.*
 
 **The same network, search and pruner, at a price where it dies often, lives about as long as the replays say.** 46 million pieces were played to see: 48 deaths, where the estimate made beforehand expected 50.5. It was to hold from 37 to 69.
 

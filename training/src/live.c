@@ -88,6 +88,9 @@ typedef struct {uint16_t rows[20];
 typedef struct {Rows at[Trail];int age;} Path;
 static int bankStreams;
 #if DIAL
+// BANK_TURNS=1 in the environment gives a board from the bank a fresh setting, not the one it was met at. On a dial that
+// goes low, cheap lives die so much more often that the bank would hold little else.
+static int bankTurns;
 #ifndef DIAL_TURN // pieces a training game spends at one setting, on average, unless it dies first
 #define DIAL_TURN 300
 #endif
@@ -157,7 +160,11 @@ static Board withdraw(Path *p){
 #endif
   p->age=0;bankStarts++;return b;}
  do k=(int)(uniform(&bank.luck)*Shelves);while(!bank.filled[k]);
- p->age=0;bankStarts++;return unpack(bank.board[k]+(int)(uniform(&bank.luck)*bank.filled[k]));
+ p->age=0;bankStarts++;Board b=unpack(bank.board[k]+(int)(uniform(&bank.luck)*bank.filled[k]));
+#if DIAL
+ if(bankTurns)b.horizon=dialDraw();
+#endif
+ return b;
 }
 static void hunt(int pieces){
  while(pieces--){
@@ -175,6 +182,9 @@ static void openBank(unsigned seed){
  char *x;if(!(x=getenv("BANK")))return;
  bankStreams=atoi(x);assert(bankStreams>0&&bankStreams<Streams-1);assert((x=getenv("BANK_FROM")));bankOwn=!strcmp(x,"own");assert(bankOwn||!strcmp(x,"adversary"));
  if((x=getenv("BANK_LIVE")))bankLive=atoi(x);
+#if DIAL
+ if((x=getenv("BANK_TURNS")))bankTurns=atoi(x);
+#endif
  if((x=getenv("BANK_SAFE")))bankSafe=atof(x);
  if((x=getenv("HUNTS")))hunts=atoi(x);
  if((x=getenv("HUNT_WORST")))huntWorst=atof(x);

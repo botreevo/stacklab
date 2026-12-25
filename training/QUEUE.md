@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 00:42. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 00:45. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -22,7 +22,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo4 | **What less training buys in endless play at 40%:** saved states of the long run at equal time a move. Done: the same for the simple recipe at 340 pieces, 0.55 Tetrises behind the record after 2.4 core-hours, 0.33 after 4.9, 0.18 after 9.6 ([RECIPE.md](RECIPE.md)) | One command from random weights to the 40% endless player; half of Turbo3's long race if it's needed | half ~02:00 on the 25th, all ~07:30 |
 | Turbo5 | **Two new networks for the public endless page, one slider from 15 to 64% (Andrew chose this):** the 43M player's up to a handover, then `high-dial-1`; lives measured at the page's search first, and nothing published before Andrew's yes | How small can the 40% endless network be, about 52,000 and 13,000 weights against 115,670 | time to come |
 | Turbo8 | **The luck design Andrew approved, measured:** the strength for each level from -20 to +20 in points games and hunts, and how often our strong player makes a perfect ten at eight levels beside today's rule. Finishing the second seed of Turbo10's 1,000-piece player first | Endless: the 40% network re-priced to 60%, so the curve of life against Tetris rate is one network throughout; dropped for a 10,000-piece confirmation if one is due | seed ~01:00, luck ~04:15 |
-| Turbo9 | **Endless at 50%: is a network trained for that rate much better than the 40% one re-priced?** A pair at 19,500 updates. Done: Tetrises a life at about 0.1 ms: 53M at a 30% rate, 43M at 40%, 11M at 50%, 0.8M at 60%, estimated from replays | A long run at 50% only if this gives 1.5 times or more | ~01:00 on the 25th |
+| Turbo9 | **One endless network good from 15 to 64% Tetrises** (Andrew's goal): why the 40% network tops out at 59%, then a plan for one that covers the range. Done: training for 50% is no better than re-pricing the 40% network there, 1.03 times the life (0.87 to 1.22) | The training itself, once its cost is agreed | plan ~02:00 on the 25th, a guess |
 | Turbo10 | **The simplest from-scratch player for 1,000 pieces.** First how the simple 340 recipe's network does there, then the fewest changes, two seeds, judged with search at the record's time. Mark: within 0.5 of 100 of the record on the same races | Drops it if called for a 10,000-piece confirmation | ~04:00 on the 25th |
 | Turbo11 | The other half of the same confirmation. Done: the full version leads the record player by 3.7 ± 0.8 Tetrises a race in 1.9 times the time | Reads the confirmation once | ~04:00 |
 | Turbo12 | **Three more seeds of the simplest from-scratch recipe for 10,000 pieces** (plan 500 pieces ahead in place of 340), paired by seed with networks we have, judged with search. Done: a look at close calls doesn't pay at 1,000 pieces | To be given | ~06:30 on the 25th |

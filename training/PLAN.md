@@ -1375,11 +1375,11 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
-By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and half of today's time turns out to be free.** Nothing here has been played for score.
+By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
 
 **What a doubling is worth.** From 4.6 to 39 ms the tens rise by 6.4 ± 1.6%, and 10 ms gave 2.4 ± 1.0%: [about 2% for each doubling](RESULTS.md#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time). Between 1.2 and 4.6 ms it's about 1.4%. All that single moves can still give is [5 to 15%](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), and 34 ms has some of that already.
 
-**1. The faster program, about 1.7 times as fast with the same games.** Of today's time the network takes 46%, the pruner 15% and finding landings about 27%, at about 2,200 boards a move. The AVX-512 code the 340 player has was barred from this game, for want of one rule: a clear that isn't a Tetris ends it. With that in:
+**1. The faster program, about 1.4 to 1.5 times as fast with the same games.** (Corrected 22:52 UTC: I first wrote 1.7, from a busy machine. On a quiet one Turbo2 gets 3.17 ms against 4.4 for today's search, 0.71 of the time, and 22.4 against 34.5 for `fourth40`, 0.65. It also repeated 1,000 stored games of the first and 250 of the second exactly.) Of today's time the network takes 46%, the pruner 15% and finding landings about 27%, at about 2,200 boards a move. The AVX-512 code the 340 player has was barred from this game, for want of one rule: a clear that isn't a Tetris ends it. With that in:
 
 | Build, today's search | Quietest run | Middle of six | 250 stored games |
 |---|---:|---:|---|
@@ -1388,8 +1388,8 @@ By Turbo7, asked by the coordinator. **Mostly from more search in the same time,
 | `SWIFT=2`, 16 bits | 2.41 ms | 3.68 ms | 24 go another way |
 
 - Timed on eight games with four other jobs running, so the ratios are rough. `fourth40` with `SWIFT=2` took 22 to 29 ms against 58 in the same way ([data](results/tens/time/faster-build.csv)). `SWIFT=1 tools/tentime.sh` uses it.
-- **At most:** about 1.5 to 2% more tens at 4 ms and at 34 ms, or today's best at 34 ms in about 20.
-- **First test:** time both searches on 200 games by turns on a quiet machine, 15 minutes. The games are the same, so none need playing. Then a wider search that fills 4.4 ms again, picked on the stored boards, against today's: 60,000 games a side, since a 2% gain needs that many to show. About two and a half hours on four cores.
+- **At most:** about 1 to 1.5% more tens at 4 ms and at 34 ms, or today's best at 34 ms in about 22.
+- **First test:** time both searches on 200 games by turns on a quiet machine, 15 minutes. The games are the same, so none need playing. Then a wider search that fills 4.4 ms again, picked on the stored boards, against today's: 60,000 games a side, since a gain of 1 to 2% needs at least that many to show. About two and a half hours on four cores.
 
 **2. Time where the chance is.** From the traces of 20,000 games of `d1`: 8% of moves are made with under 1% of the starting chance left. They take 10% of the time and hold no tens worth counting. Moves with over twice the starting chance hold 49% of what's at stake and get 22% of the time.
 - **At most:** if a move's gain grows with the log of its time, sharing time by chance is worth 0.2 to 0.3 of an e-fold, so 0.5 to 1% more tens. That's small because the log is flat.

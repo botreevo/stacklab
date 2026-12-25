@@ -4548,6 +4548,7 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - **Beside it:** each dial against its own faulty races, topping out, and dying with over 340 pieces left. Read once.
 - **Expected:** little change. The first six races come out the same but for one that ends on its last piece.
 - **Not affected:** adaptive search costing the first dial 35.1 ± 2.5 at 10,000 pieces, and the tables for it with its own pruner. Those builds had no `MEMO`.
+- **Done, 25 December, 00:25 UTC: the result stands.** With search, the dials are 0.99 ± 0.16 and 1.11 ± 0.15 behind, as before. Only 7 and 10 races of 1,024 differ from the faulty ones ([results](RESULTS.md#the-dials-trained-longer)).
 
 ## A cheap look four ahead (fixed 25 December, 00:20 UTC, after timing cheaper looks and comparing them with the full one, and before any was judged; asked by the coordinator)
 

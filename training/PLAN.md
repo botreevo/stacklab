@@ -3891,7 +3891,7 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 
 **1. A short pair, for the one choice I can't make from what we have: how far ahead to look.** The 40% network looks 100 pieces ahead (discount .99), `high-dial-1` 333 (.997). 6,000 updates each, the rate falling over the last 1,500, `RAMP=200`, seed 1, alike in all else (`REBORN=1` for both, `WAS=.99` for the longer look).
 
-- **Judged with search at about 100 µs a move, at 40 and 60%,** on replay seeds 57 and 58. `high-dial-1` has stored lives on them at 60% (0.79M). (Corrected before any life: the parent's at 40% are on seeds 53 to 56, so it's compared with all four, 42.9M.) The one with the higher product of the two ratios goes on. If it can't reach 64% with search, the other does.
+- **Judged with search at about 100 µs a move, at 40 and 60%,** on replay seeds 57 and 58. `high-dial-1` has stored lives on them at 60% (0.79M). **Changed 02:16 UTC, before any new life at 60%:** those were built without two of its settings ([note](RESULTS.md#the-same-search-at-other-tetris-rates-most-of-the-life-is-lost-past-40)), so the reference at 60% is Turbo5's and Turbo1's new rows on seeds 171 to 174. (Corrected before any life: the parent's at 40% are on seeds 53 to 56, so it's compared with all four, 42.9M.) The one with the higher product of the two ratios goes on. If it can't reach 64% with search, the other does.
 - **The long run follows only if it has at least half the lives of both** after so little training. If not, I say why and stop.
 
 **2. The long run:** 50,000 more updates from there, the rate falling over the last 12,500.

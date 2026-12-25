@@ -1191,6 +1191,8 @@ Asked by the coordinator, for [point 18, first target](#what-counts-decided-by-a
 - **What decides in the end** is the full player: its search and its time, the ending counted, on the 100,000 deals from 42,000,000 where today's player's games are stored, once for each network picked, then confirmed on fresh deals from 48,000,000. A gain of 5% is five errors there. A gain without search may shrink with it, so nothing is claimed before that.
 - **Time:** trained by about 09:00, judged by about 09:30 UTC.
 
+**Result** (25 December, 09:52 UTC): [kind deals don't win, longer training passes narrowly](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones). Kind less even is +0.005 ± 0.006 points; the better kind less the start is +0.017 ± 0.008, or 3.2 ± 1.4% more tens. The long run hasn't been started: with no winner between the two kinds and so small a gain, what comes next is asked of the coordinator first.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.
@@ -2837,6 +2839,7 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 - **Kept from today:** the look of 100 pieces, and that the dealer doesn't see the end of the game coming. Tetrises to the end of the game is another worth, for another day.
 - **Training:** a board's target is exact over all seven pieces, since the player's landing is known: what each leads to, weighted by the odds this dealer gives it. To that is added how the game really went against what was said of it. 1,500 games dealt by today's worth at random strengths, then three rounds of 3,000 dealt by the dealer so far. The strength for each level's push is set after the last. [`tools/dealer.sh`](tools/dealer.sh), [`src/dealer.h`](src/dealer.h), [`src/dealer.c`](src/dealer.c), [`tools/dealertrain.py`](tools/dealertrain.py).
 - **Has it settled?** The last two rounds' dealers should say nearly the same of held-out boards. If not, it gets more rounds before the test.
+  - **A fourth round, decided 25 December, 09:28 UTC.** Round 3's games opened 430 points out at the strongest luck, against under 150 elsewhere, so it hadn't settled there. The test had been running for under a minute; its few games were thrown away unread, and are played again on the same draws. The strengths are set again too: the reader had skipped the games at 0.6, which left +1's to a guess.
 - **Test:** beside today's worth at -20, -10, -5, -2, -1, +1, +2, +5, +10 and +20, 1,000 games each on the same draws, 800,000 on, never yet played. The strengths come from draws 900,000 on. Today's are [the approved ones](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it).
 - **Measure:** Tetrises at the same push, within 3% or I say so. NES points, games ended early, luck dealt, pieces and total push a game are beside it. It's better at a level by over three errors. What a level does to the score is a curiosity: the level is its push.
 - **Then** a weaker player, to check the dealing.
@@ -5162,6 +5165,18 @@ By Turbo5. **Andrew's brief, 25 December:** the dealing rule is right as it is. 
 **So is the three-way comparison in the section below,** before any of its games. 1 + K q now only plays as a comparison here.
 
 [`src/dealernet.h`](src/dealernet.h), [`src/dealertrain.c`](src/dealertrain.c), and `WORTH=net` in [`src/pushten.c`](src/pushten.c).
+
+### The rule changed: a budget for every hunt, and a trained V (25 December, 09:20 UTC, after a first look and before the second round)
+
+Plain and log chance stop here, half trained. After one round of 500 hunts a level, plain made 6.3, 12.3, 37.6 and 44% at +1, +2, +5 and +10 and log 2.4, 5.6, 19.8 and 35% (`results/luck/trained/first-looks.csv`). Paper had already said plain beats log at every level above +1, and that a budget with a full solve beats both.
+
+The rule: a hunt starts with 100 x (.0425 x level)^2 of push. V(board, b) is the chance of a ten when the rest is dealt by this same dealer with b^2 left. A deal is the x that makes most of the odds times V, after paying the mean of x^2. The player stays blind.
+
+- `src/pursenet.h`: ln odds of V = ln odds of the ten network's chance + one number for what the player's search adds + six rising curves of b, each 0 at b = 0. The network gives how much of each, never below none: 67 inputs, two layers of 32, 3,463 weights, 14 KB (7 KB in half precision). One pass a board serves every budget. No level goes in.
+- `src/pursetrain.c`: from random weights, on kept deals of 24,000 hunts dealt by other rules at random levels. 1,024 deals a step, b at random, the target exact over the seven pieces by a slow copy that also deals. Back from the end over the first 60%. Then again on hunts it dealt itself.
+- One bug worth remembering: a slope with a factor p (1 - p) never brings back an estimate stuck near 1. It cost the first plain and log dealers their late game.
+
+From here: a second round adds 10,000 hunts dealt by round one with a budget of their own each, and trains from random weights again on everything. Settled when a round moves tens by no more than two errors at any level, on the same 1,000 hunts from 610,000. The settled one goes to Turbo8 once, for 10,000 hunts a level from 700,000, beside its table. If the second round isn't settled, a third.
 
 ## Luck in hunts by the chance itself: odds of 1 + K q (fixed 25 December, 06:40 UTC, before any game with this rule)
 

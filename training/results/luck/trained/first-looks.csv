@@ -1,0 +1,22 @@
+dealer,inputs,level,hunts,first_deal,push,tens_percent,tens_se,deals_a_hunt,push_spent_a_hunt
+"x = s P_L, one round",numbers behind the chance,1,500,610000,0.0459,6.31,0.98,69.9,0.147
+"x = s P_L, one round",numbers behind the chance,2,500,610000,0.0950,12.34,1.36,74.2,0.670
+"x = s P_L, one round",numbers behind the chance,5,500,610000,0.2227,37.59,2.07,83.7,4.151
+"x = s P_L, one round",numbers behind the chance,10,500,610000,0.3373,44.08,2.18,85.1,9.679
+"x = s P_L, one round",numbers behind the chance,20,500,610000,0.5302,34.20,2.11,79.5,22.338
+"x = s ln P_L, one round",numbers behind the chance,1,500,610000,0.0482,2.44,0.50,71.2,0.165
+"x = s ln P_L, one round",numbers behind the chance,2,500,610000,0.0955,5.60,0.86,74.5,0.680
+"x = s ln P_L, one round",numbers behind the chance,5,500,610000,0.2415,19.75,1.68,81.2,4.737
+"x = s ln P_L, one round",numbers behind the chance,10,500,610000,0.4855,35.08,2.12,84.4,19.902
+"x = s ln P_L, one round",numbers behind the chance,20,500,610000,0.9175,34.00,2.12,83.6,70.368
+"budget, trained, one round",numbers behind the chance,1,1000,610000,0.0429,2.69,0.41,73.0,0.134
+"budget, trained, one round",numbers behind the chance,2,1000,610000,0.0857,6.66,0.67,78.3,0.576
+"budget, trained, one round",numbers behind the chance,5,1000,610000,0.2100,40.98,1.41,93.4,4.120
+"budget, trained, one round",numbers behind the chance,10,1000,610000,0.4169,95.90,0.54,97.9,17.015
+"budget, trained, one round",numbers behind the chance,20,1000,610000,0.7941,99.80,0.14,97.9,61.743
+"budget, trained, one round",chance and pieces to come only,5,1000,610000,0.2076,42.92,1.39,93.0,4.007
+"budget, Turbo8's table",chance and pieces to come only,1,1000,610000,0.0416,2.86,0.42,73.1,0.126
+"budget, Turbo8's table",chance and pieces to come only,2,1000,610000,0.0821,6.92,0.68,78.7,0.530
+"budget, Turbo8's table",chance and pieces to come only,5,1000,610000,0.2046,41.53,1.40,93.3,3.907
+"budget, Turbo8's table",chance and pieces to come only,10,1000,610000,0.3980,95.32,0.59,97.9,15.515
+"budget, Turbo8's table",chance and pieces to come only,20,1000,610000,0.8274,77.88,1.31,92.1,63.059

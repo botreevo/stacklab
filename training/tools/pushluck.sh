@@ -3,7 +3,7 @@
 # LIST has a line a run: NAME FIRST GAMES KIND ARGS...
 #   app PULL SLIP      the app's 130 lines by nes-value playing greedily (src/pushapp.c)
 #   best PULL          the same game by the record network with its search (src/dealtbest.c)
-#   ten S LOOK UNDER EACH     the hunt (src/pushten.c), LOOK=3 with 1.5 ms of search, 0 without. EACH=1 scales every deal by its own spread. UNDER=chance: worth is the chance itself; a number: its logarithm, with that floor. ten3 instead of ten: the third from last is lucky too, after three types that can't lead to a ten are taken out (THIRD in src/pushten.c)
+#   ten S LOOK UNDER EACH     the hunt (src/pushten.c), LOOK=3 with 1.5 ms of search, 0 without. EACH=1 scales every deal by its own spread. UNDER=chance: worth is the chance itself; a number: its logarithm, with that floor; tilt: odds in proportion to 1 + S x the chance. ten3 instead of ten: the third from last is lucky too, after three types that can't lead to a ten are taken out (THIRD in src/pushten.c). SLIP=.02 for all of LIST: a weaker player
 # Makes WORK/NAME_FIRST.csv and, for app and best, WORK/NAME_FIRST.deals: each deal's mean square of x
 set -e; mkdir -p $1; export W=$(cd $1 && pwd); L=$(realpath $2); cd "$(dirname "$0")/.."; . tools/recordplayer.env; export NES=$PWD/app/nes-value.weights TEN_TABLE=$W/table8.bin TENMODEL=$PWD/models/hundred/ten-ending-2.bin
 [ -f $W/table8.bin ] || { g++ -O3 -fopenmp -march=native -fpermissive -w -Isrc -o $W/finishall tools/finishall.cpp; $W/finishall 8 1 $W/table8.tmp > /dev/null; mv $W/table8.tmp $W/table8.bin; } # the last Tetris exactly, about 5 minutes on four cores
@@ -12,7 +12,7 @@ set -e; mkdir -p $1; export W=$(cd $1 && pwd); L=$(realpath $2); cd "$(dirname "
 [ -x $W/dealtbest ] || gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=340 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DSWIFT=1 -DEXPECT=1 -DPRUNER=1 -DADAPTIVE=1 -DSEARCH=1 -DREPLIES=3 -DTETRIS_ONLY=1 -DRACE_H=340 -DMEMO=18 -DWAYS=1024 -w src/dealtbest.c -lm -o $W/dealtbest
 one(){ o=$W/$1_$2; [ -f $o.csv ] && return; f=$2 n=$3; case $4 in
   app) DEALS=$o.deals $W/pushapp $5 $6 $f $n;; best) DEALS=$o.deals $W/dealtbest $5 $f $n;;
-  ten|ten3) [ $4 = ten ] || export THIRD=1; if [ "$8" = 1 ]; then export EACH=1; fi; if [ "$7" = chance ]; then export WORTH=chance; else export UNDER=$7; fi; LEFT=$o.left MARGIN=1 PRUNE=8,.95 REPLIES=3 $W/pushten $5 $f $n $6 $TENMODEL 2>$o.time;; esac > $o.tmp
+  ten|ten3) [ $4 = ten ] || export THIRD=1; if [ "$8" = 1 ]; then export EACH=1; fi; if [ "$7" = chance ] || [ "$7" = tilt ]; then export WORTH=$7; else export UNDER=$7; fi; LEFT=$o.left MARGIN=1 PRUNE=8,.95 REPLIES=3 $W/pushten $5 $f $n $6 $TENMODEL 2>$o.time;; esac > $o.tmp
  [ $(wc -l < $o.tmp) = $n ] && mv $o.tmp $o.csv || { echo "FAILED $*" >&2; exit 255; }; }; export -f one
 xargs -P${3:-4} -L1 bash -c 'one $0 "$@"' < $L
 echo "$2: all there"

@@ -3938,6 +3938,12 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 - **60% isn't the trouble.** Seed 58 is still playing there and can't change the outcome at 40%.
 - **Why 40% is short, as far as I can tell:** both lost their 40% play in the first few hundred updates and had 6,000 to win it back. I haven't tested whether more training would do it.
 
+**The long run goes on anyway: an exception, not a pass, made by the coordinator after seeing the result (03:21 UTC).** The reasons given: one network for the whole range is Andrew's stated goal, 60% is already about level with `high-dial-1`, and it costs about 10 core-hours. With it:
+
+- **The final marks stay exactly as written above, and there's no second exception.** If it misses, I stop and report, and it isn't extended.
+- **The run:** the network looking 100 ahead, 50,000 more updates, the rate falling over the last 12,500, `RAMP=200`, seed 2 so it meets new pieces, a copy kept every 2,500. The log follows clean play at a price of 3 million Tetrises, about 40% at the start. It began at 03:21 UTC.
+- **On the way,** at the start, 10,000, 20,000, 25,000 and 35,000 updates: the Tetris rate and life without search at about 40 and 60%. If 40% has stopped improving by half way, I say so then. These only watch the run; nothing is picked on them.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

@@ -6171,7 +6171,7 @@ A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. 
 
 **Read out 25 December, 22:50 UTC: both seeds pass, by 3.3 and 3.2 ± 0.25 pieces, but part of what they do is no use: they top out on purpose.** Topped out 6.9 and 6.6% against the rule's 2.3%, and over half of those before the first Tetris. When a race starts badly, starting over is worth more by the objective than playing on, so the network stacks one column to the top in a few pieces. In the real mode that ends the race. [The test](results/race-to-ten/first-test.csv).
 
-### Again, with a top-out that never pays (fixed 25 December, 23:00 UTC, before its training and before any game of its test)
+### Again, with a top-out that never pays (fixed 25 December, 22:55 UTC, before its training and before any game of its test)
 
 **The price:** a top-out costs starting over and 150 pieces more, about a second race. `EXTRA=150` in [`src/totens.c`](src/totens.c). By a look on 3,000 deals from 400,000, giving seed 1's network that price only when it plays already stops it: topped out 2.8%, not 7.7%, where the rule's player has 2.4%, and still 2.9 ± 0.7 pieces fewer to a finish. Prices of 50, 150 and 500 play alike. [All of them](results/race-to-ten/price-look.csv).
 
@@ -6181,6 +6181,19 @@ A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. 
 
 - **A network passes** if it saves at least 1.5 pieces by over three standard errors, and its share topped out isn't above the rule's by over two standard errors.
 - **The one with the fewest pieces to a finish among those that pass goes to the app.** If none does, the rule is the answer.
+
+### Messy boards, and an honest number of pieces (fixed 25 December, 23:03 UTC, before the training below and before any game of its tests)
+
+The race network is also to advise people, whose boards are often messy, and self-play from an empty board hardly ever visits those. A look at 1,500 games of the first network from boards made by careless play, with 1 to 10 Tetrises to go, found one that played on for 509 pieces while it kept saying 50 to 70 were to come.
+
+**Trained on them too:** as the priced networks, but half of the 64 games played at once start on boards after 5 to 25 careless landings, with 1 to 10 to go (`mess` and `FROM` in [`src/totens.c`](src/totens.c), 60,000 boards from seed 78). Seeds 1 and 2, 6,000 updates.
+
+**Tests, with the app's search, read once:** 20,000 fresh deals from 4,000,000 from an empty board, and 20,000 other careless boards, seed 77. For the rule's player, the best priced network and both of these.
+
+- **A network trained on messy boards goes to the app** if from an empty board it still passes as above, and isn't slower than the best priced one by over two standard errors, and on careless boards it's faster than that one by over three. The better of two by the careless boards. Otherwise the priced one goes.
+- **Never topping out by choice:** counted on the careless boards, every landing that tops out although another one doesn't. If there are any, the app should rule such landings out, and the test is played again so.
+
+**The number shown:** the network's own output holds 150 more for every top-out. A second output on the same last layer, [`tools/racetrue.py`](tools/racetrue.py), is fitted to the pieces that really came, restarts counted and nothing extra. It's checked on held-out games, by Tetrises to go and by what it says. It counts as true if it's within 3 pieces or three standard errors for each number to go.
 
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 

@@ -4660,6 +4660,17 @@ By Turbo5, asked by the coordinator. The [43 million player](RESULTS.md#43-milli
 - **Expected:** both worse at both budgets: the middle one at 0.3 to 0.6 of the benchmark, 37,000 at about 0.3, the small one at 0.05 to 0.15.
 - **Cost:** about 4 core-hours of training and 8 of judging, so about 12, by about 02:00 UTC.
 
+**Taken over by Turbo14, 25 December, 04:00 UTC,** with the networks trained and no life read. Settings are those in [`smallnets.sh`](tools/smallnets.sh), [checked](results/small-endless/checks.csv) at 04:23 UTC before any life:
+
+| Network | About 0.07 ms | Time, rate | About 0.1 ms | Time, rate |
+|---|---|---|---|---|
+| 115,670 | best 3 above -14.985 | 82.2 µs, 40.2% | best 3 above -15.03 | 107.0 µs, 40.4% |
+| 51,898 | above -13.946 | 80.0 µs, 40.3% | all, two ahead above -12.8 | 104.4 µs, 40.4% |
+| 37,238 | above -11.785 | 78.7 µs, 40.0% | all, two ahead above -11.297 | 108.5 µs, 40.3% |
+| 13,342 | all, two ahead above -11.3 | 81.0 µs, 39.9% | all, two ahead above -11.982 | 104.0 µs, 39.9% |
+
+Times are six rounds in turns on one idle core of a slower machine than the budgets were named on, evened out by each round's mean, with errors of 1 to 3.5 µs. All are within 5% of each other. Rates are 2 million pieces of play seed 61. The coordinator agreed to 12 to 20 more core-hours for seeds 71 and 72, and is asked again before 73 to 80.
+
 ## The simplest from-scratch player for 1,000 pieces (fixed 24 December, 22:23 UTC, before any of its prices, training or races but a throwaway seed to try the programs)
 
 By Turbo10, asked by the coordinator. [One command](RECIPE.md) makes a 340-piece player from random weights that is 0.19 Tetrises behind the record there. What's the least to change for races of 1,000? The [record](RESULTS.md#1000-pieces-confirmed), 72.23, comes at the end of a long chain of older networks.

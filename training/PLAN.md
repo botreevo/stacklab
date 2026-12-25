@@ -4067,6 +4067,17 @@ The end is now counted out. Where does the searching player still give chance aw
 - **The fit is fixed** (22:47 UTC, the first test games running and none read): [`chance-third-piece.json`](results/tens/chance-third-piece.json), the curves without the 64 extra weights, as before.
 - **It passes** (scored once, 25 December, 03:36 UTC). Every range of pieces to come is within 1.7%, and 2 of 50 finer bands are off by more than three errors, where 1 in 20 was allowed. The new games made 1.100 ± 0.010% perfect tens. [By range](results/tens/chance-third-piece-bands.csv), [near the end](results/tens/chance-third-piece-near.csv).
 
+### Could cheap playouts choose better still? (fixed 25 December, 04:29 UTC, before any of them is timed or played)
+
+On paper 100 playouts by the searching player would win about 10% more tens, far too slowly for the app. Cheap ones might fit: the network places each piece by itself, with no search. An hour at most. Approved by the coordinator, to be closed if it gives under 5% more tens.
+
+- **What would choose:** the landings the third-piece player sees as near ties, each played on by the network alone with the same pieces for all. Playouts run 6, 12 or 25 pieces and end in the network's value, or go all the way to 10 to come and end as the judge's do. Each with and without the luck of the pieces taken out, which has the network look at all seven pieces a step.
+- **The time:** the app's 3 seconds. In plain JavaScript our search takes about 28 times as long as in C (159 ms against 5.7), so 3 seconds are about 105 ms here on a fast computer and about 13 on a phone slowed 6 times.
+- **First, noise and time only.** On new positions from the third-piece player's test games (seeds 45,000,000 on), 100 from each stretch: the seconds a playout takes, and how much its answer for one landing against another varies. That gives the noise left in 105 and in 13 ms.
+- **Then the paper estimate:** [the same one](results/tens/playout-choices-on-paper.csv), with that noise and a landing error of 4.5% after search. It's kind to the playouts, as it takes them to be right on average, though the network alone plays worse than the player and its value has errors of its own.
+- **Closed** if the best kind gains under 5% on paper within 105 ms. If it passes, the best kind chooses on fresh positions, and 100 other playouts by the searching player judge, as for the third piece. It's closed there too if it gains under 5%.
+- **Tool:** [`src/tenquick.c`](src/tenquick.c).
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.

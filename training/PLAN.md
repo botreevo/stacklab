@@ -5125,3 +5125,5 @@ That's 9 fits a goal, 27 in all. Boards come from the teacher's play, half of th
 **Left out:** the 10,000-piece and endless record networks, which have another shape, and the worths for luck. One seed a fit, so differences under a tenth of the way aren't told apart.
 
 **Cost:** set by a timing run before the first fit, at most 12 core-hours, 3 hours on four cores. If 27 fits take more, the steps are cut for all alike.
+
+**Set at 07:04 UTC, after short trials of the program and before any of the 27:** 60,000 steps of 64 decisions, highest rate .002, about 8 core-hours, and about 2 more for the play. Program: [`src/shared.c`](src/shared.c), run by [`tools/shared.sh`](tools/shared.sh), seed 1 for all. The trials, 400 to 2,000 steps, showed one thing to put right: every game began at once, so the boards got later and harder as a fit went on. Now the teacher first plays each one on for up to a whole game.

@@ -426,6 +426,7 @@ static float cached(const Board *b,const Net *net,Cache *c){
 #endif
 #endif
 // Gradients below the outputs. dh is the loss's gradient for c->sum, and is left as that for the hidden layer's input.
+static int topOnly; // src/shared.c: 1 stops at the first hidden layer's weights, as what is below it is frozen
 static void backSum(Cache *c,float *dh,Net *g,Table *dt,const Board *b){
  float db[D],dx[F]={0};
 #if RESIDUAL
@@ -451,6 +452,7 @@ static void backSum(Cache *c,float *dh,Net *g,Table *dt,const Board *b){
  for(int i=0;i<D;i++)mul(1,D,1,c->h+i,db,g->residual[i]);
 #endif
  for(int i=0;i<F;i++)mul(1,D,1,c->x+i,dh,g->dense[i]);
+ if(topOnly)return;
  mul(D,F,1,dh,(const float*)(transposed.dense+0),dx);
  for(int i=0;i<Spatial;i++)dx[i]*=c->x[i]>0?1:LEAK;
  for(int i=0;i<18*R;i++)g->rows[10*H][i%R]+=dx[i];

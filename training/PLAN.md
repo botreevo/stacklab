@@ -1270,7 +1270,7 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - **The end is read once, with all eight in:** the mean of each kind's four on the 400,000 fresh deals from 48,000,000, with the same two marks. The luck of the training runs counts too, so the targets are only called better if the gap between the kinds also beats two errors taken from the spread between seeds.
 - **With search,** all eight play the 20,000 deals from 50,000,000 beside `d1`, half on each machine.
 
-**Time:** halfway read by about 19:00 UTC, and with Turbo2's by about 20:30. All eight trained by about 00:30 on 26 December, judged without search by about 00:45, and with search by about 02:30.
+**Time (16:42 UTC, still nothing read):** seed 304 of both kinds moved from Turbo2 to Turbo8 with its saved states, as four at once was too much for Turbo2's machine. The three machines run at different speeds, so equal hours is counted by updates, from the timing above. Halfway read by about 19:00 UTC, and with all eight by about 22:30. All eight trained by about 04:20 on 26 December, judged without search by about 04:35, and with search by about 05:45. Networks that finish early play their searching games while the rest train, but nothing is read until all eight are in.
 
 
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)

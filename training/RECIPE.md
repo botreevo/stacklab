@@ -727,6 +727,30 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 [Every race with its luck](results/recipe-1000/races.csv.gz), [`tools/thousand`](tools/thousand/build.sh).
 
+##### The same players in today's record player's time
+
+**The 340 recipe, all three seeds, is 0.71 ± 0.09 Tetrises behind today's [record player](RESULTS.md#1000-pieces-confirmed) at 1,000 pieces, with search in equal time a move.** By the [plan](PLAN.md#the-simplest-from-scratch-player-for-1000-pieces-fixed-24-december-2223-utc-before-any-of-its-prices-training-or-races-but-a-throwaway-seed-to-try-the-programs) that's not within the 0.5 asked for. It's the starting line for the same recipe practising at 1,000 pieces, whose two seeds aren't raced yet.
+
+4,096 races each on blocks 700–715, where the record player's races are stored. Read once, on 25 December.
+
+| 1,000 pieces, with search | Seed 20261224 | Seed 20261225 | Seed 20261226 | Mean | Record player |
+|---|---:|---:|---:|---:|---:|
+| **Tetrises, luck out** | 71.71 | 71.43 | 71.44 | **71.53** | **72.23** |
+| **Less the record player** | −0.52 ± 0.08 | −0.80 ± 0.08 | −0.79 ± 0.09 | **−0.71 ± 0.09** | |
+| The same, plain | −0.33 ± 0.18 | −0.34 ± 0.18 | −0.56 ± 0.19 | −0.41 ± 0.15 | |
+| NES score | 90,730 | 90,713 | 90,427 | 90,623 | 91,055 |
+| Tetris rate | 74.2% | 74.3% | 74.3% | | 74.6% |
+| Races ended early | 11.9% | 10.3% | 11.7% | 11.3% | 9.6% |
+| with over 340 pieces left | 1.9% | 2.2% | 2.3% | 2.1% | 2.1% |
+| Races with no Tetris | 2 | 0 | 2 | | 0 |
+
+- **The gap is mostly not deaths.** Of the plain gap of 0.41, 0.32 comes from races both players finish. Races where one of them dies with over 340 pieces left give 0.03, 20 to 340 left 0.02 and under 20 left 0.04. The plain gap is noisy, so these are rough shares.
+- **They die with over 340 left about as often as the record player.** That leaves less for a longer race in practice to win than the 0.12 suggested above.
+- **Errors:** the mean's is the spread between the three seeds, the larger of the two. Each seed's is race luck.
+- **Time a move against the record player's:** 1.002, 0.983 and 0.990, each ± 0.03, set before any race.
+
+[Every race with its luck](results/recipe-1000/races-record-time.csv.gz), [prices](results/recipe-1000/prices-record-time.csv), [the reading](tools/thousand/recipe.py), [`tools/recipe1000.sh`](tools/recipe1000.sh).
+
 ##### The same players at 10,000 pieces
 
 **With nothing trained for it, the recipe's players make 603 Tetrises in 10,000 pieces, 87.9 ± 2.1 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) in equal time. Dying is more than the whole gap: in the races that both finish, the recipe's players make 30.1 ± 1.0 more.** They die about nine times as often for each piece played.
@@ -755,6 +779,31 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 - **Equal time:** 1.019 ± 0.006 and 1.010 ± 0.005 of the record player's time a move, at [prices](results/recipe-10000/prices.csv) of .00018858 and .00021996, set before any race.
 
 [Every race with its luck](results/recipe-10000/races.csv), the record player's on these blocks too. [`tools/tenthousand`](tools/tenthousand/build.sh).
+
+##### What to change for long games: a longer plan, not a price on dying
+
+**On one seed, planning 500 pieces in place of 340 adds 21.2 ± 3.3 Tetrises a race at 10,000 pieces. A fixed price of 120 Tetrises on dying stops most early deaths but costs about as many Tetrises as it saves, and with the longer plan far more.** The best arm makes 636.7, still 53.9 ± 2.3 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces). Whether the longer plan's gain holds is being tried on [three more seeds](PLAN.md#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced).
+
+Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two things changed: seed 642556484, 52,800 updates, half the recipe's. 512 races each on blocks 24–25, with search, the same pieces for all, once. Luck out by high dial 1, and ± is race luck only.
+
+| Arm | Plan | Price on dying | Tetrises, luck out | Less A | Less the record player | Ended early | Deaths a million pieces, before the last 340 | Tetris rate | NES score, % of max | Core-hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A, the 340 recipe | 340 | none | 615.5 ± 2.5 | | −75.1 ± 2.6 | 173 | 32.8 | 72.5% | 64.3 | |
+| **B, a longer plan** | 500 | none | **636.7 ± 2.2** | **+21.2 ± 3.3** | **−53.9 ± 2.3** | 155 | 24.0 | 71.9% | 67.7 | 3.0 |
+| C, a price | 340 | 120 | 621.5 ± 0.9 | +6.0 ± 2.7 | −69.1 ± 1.1 | 39 | 8.0 | 63.8% | 67.0 | 3.2 |
+| D, both | 500 | 120 | 457.5 ± 0.8 | −158.0 ± 2.6 | −233.1 ± 1.0 | 17 | 3.3 | 46.3% | 53.6 | 3.3 |
+| E, both, with columns | 500 | 120 | 601.6 ± 0.6 | −13.9 ± 2.6 | −89.1 ± 0.9 | 9 | 1.8 | 61.1% | 66.6 | 5.1 |
+| *Record player* | | falling | 690.6 ± 0.6 | | | 28 | 3.7 | 70.2% | 74.0 | |
+
+- **By the [rule](PLAN.md#the-simplest-from-scratch-recipe-for-10000-pieces-written-24-december-1017-utc-approved-by-the-coordinator-the-same-minute-before-any-training) only B is kept:** at least 14 Tetrises, the gap between two seeds of one recipe, and more than two errors. Plain, B leads A by 31.5 ± 12.6 and C does by 8.2 ± 10.6.
+- **B dies less and gives up little:** it loses 79 Tetrises a race to dying where A loses 116. In races both finish, A leads the record player by 22 and B by 16.
+- **C lives, but timidly.** Dying costs it 22 a race, but in the races it and the record player both finish it's 64 behind.
+- **D went much further than I guessed,** 457 where I expected 650 to 665. With a longer plan there's more time to die in, so the same price may weigh more. It's one seed, so a poor run could be part of it.
+- **Columns repair most of D,** +144.0 ± 1.0, but E is still behind A and takes over half as long again to train as D.
+- **A lower price may still pay:** 30 and 60 are [being tried](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained) with the longer plan.
+- **Equal time:** all within 0.05 of the record player's time a move with nothing else running (0.95 to 1.04, ± 0.02 to 0.04). C's first price gave it only 0.87, so it was priced and raced again, as fixed beforehand. The first races said the same, 621.5 ± 1.0. [Every price tried](results/recipe-10000/arm-prices.csv).
+- **One pruner and table for all,** seed 20261224's, from the 340 recipe.
+- [Every race with its luck](results/recipe-10000/arms.csv), C's first ones too. [`tools/tenthousand/arms.sh`](tools/tenthousand/arms.sh) builds, trains, times and races them. Networks: `models/rows-plan500-*`, `rows-price120-*`, `rows-plan500-price120-*` and `plan500-price120-columns-*`.
 
 ##### Can the four teach each other?
 

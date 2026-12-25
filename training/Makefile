@@ -317,11 +317,13 @@ $(BUILD)/total-search: src/total.c src/searcher.c FORCE | $(BUILD)
 	$(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$(TETRIS_ONLY) $< -lm -o $@
 
 # Playing for a score, and to win, in 130-line games: make goal
+# With CFLAGS=-DSWIFT=2 its forecast of the rival's count must agree with a plain build's, or there's no goal: tests/goal.py
 .PHONY: goal
 goal: $(BUILD)/goal
 $(BUILD)/goal: src/goal.c src/searcher.c FORCE | $(BUILD)
 	for x in "nes 0" "rival 1" "mine 1"; do set -- $$x; $(CC) $(GOAL) $(SEARCHER) -DTETRIS_ONLY=$$2 $$(for f in Open Move Miss Win Judge Aim Roots Set Deeper Teach; do echo -DsearcherX$$f=$$1$$f; done | sed s/searcherX/searcher/) -c src/searcher.c -o $(BUILD)/searcher-$$1.o || exit 1; done
 	$(CC) $(GOAL) -DTETRIS_ONLY=1 $< $(BUILD)/searcher-*.o -lm -o $@
+	$(if $(filter -DSWIFT=2,$(CFLAGS)),$(CC) $(filter-out -DSWIFT=%,$(GOAL)) -DTETRIS_ONLY=1 $< $(BUILD)/searcher-*.o -lm -o $@-plain && python3 tests/goal.py $@-plain $@ || { rm -f $@; exit 1; })
 # The boards at the end of a look two pieces ahead, and what the search thinks of them. Flags as for a searching race.
 $(BUILD)/leaves: src/leaves.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@

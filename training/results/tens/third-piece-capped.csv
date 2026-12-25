@@ -1,0 +1,7 @@
+limit_ms_at_full_speed,positions_where_the_third_piece_changes_the_move,still_changed,gain_kept_percent_of_tens,gain_lost_percent_of_tens,lost_se,typical_positions,same_move_as_without_limit
+125,604,111,0.05,5.38,1.11,1500,1458
+190,604,172,0.51,4.93,1.03,1500,1464
+250,604,304,2.63,2.81,0.80,1500,1483
+375,604,485,4.10,1.33,0.56,1500,1493
+550,604,536,4.72,0.71,0.47,1500,1494
+750,604,539,5.03,0.40,0.40,1500,1495

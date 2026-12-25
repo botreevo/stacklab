@@ -1,0 +1,4 @@
+k90  +0.077 +/- 0.007   less the best -0.002 +/- 0.002   changes 6.1 a race, 11.04 ms a move, four at once
+k95  +0.079 +/- 0.007   less the best +0.000 +/- 0.000   changes 6.4 a race, 11.87 ms a move, four at once
+k98  +0.075 +/- 0.007   less the best -0.004 +/- 0.002   changes 6.1 a race, 12.30 ms a move, four at once
+r6   +0.073 +/- 0.007   less the best -0.006 +/- 0.002   changes 5.8 a race, 12.72 ms a move, four at once

@@ -27,13 +27,15 @@ typedef struct {
  float scale[SD],back[SD],middle[SD];int16_t leak;
 } S_(Small);
 static int16_t S_(near)(double x){return x>32767?32767:x<-32767?-32767:(int16_t)lrint(x);}
-static void S_(axis)(int places,int windows,int m,const float *table,const float *bias,const float *dense,const float *scale,const double *most,int16_t *t16,int16_t *b16,int16_t *w16,int32_t *shift){
+static void S_(axis)(int places,int windows,int m,const float *table,const float *bias,const float *dense,const float *scale,const double *most,const double (*average)[SD],int16_t *t16,int16_t *b16,int16_t *w16,int32_t *shift){
  double unit[64];
  for(int j=0;j<m;j++){unit[j]=32767/(SMALLROOM)/fmax(most[j],1e-9);b16[j]=S_(near)(bias[j]*unit[j]);for(long i=0;i<windows*4096l;i++)t16[i*m+j]=S_(near)(table[i*m+j]*unit[j]);}
  for(int d=0;d<SD;d++){ // a share is shifted right by a number of bits of each output's own, so that no sum of products can overflow
   double top=1e-30,sum=1e-30;
   for(int y=0;y<places;y++){double s=0;for(int j=0;j<m;j++){double w=fabs(dense[(y*m+j)*SD+d])*scale[d]/unit[j];s+=w;top=fmax(top,w);}sum=fmax(sum,s);}
-  int bits=floor(fmin(log2(32767/top),log2(65000/sum)));bits=bits<1?1:bits>30?30:bits;shift[d]=bits;
+  int bits=floor(fmin(log2(32767/top),log2(65000/sum)));
+  double off=1e-30;for(int y=0;y<places;y++)off=fmax(off,fabs(average[y][d])*scale[d]); // what start takes off must fit too: with next to no weights here, 30 bits would clip it
+  bits=fmin(bits,floor(log2(1e9/off)));bits=bits<1?1:bits>30?30:bits;shift[d]=bits;
   for(int y=0;y<places;y++)for(int j=0;j<m;j++)w16[(y*(m/2)+j/2)*SD*2+d*2+j%2]=S_(near)(ldexp(dense[(y*m+j)*SD+d]*scale[d]/unit[j],bits));
  }
 }
@@ -67,8 +69,8 @@ static void S_(setup)(S_(Small) *s,const float *row,const float *col,const float
  memset(s,0,sizeof *s);s->leak=lrint(leak*32768);double most[SD]={0},rowMost[SR]={0},colMost[SC]={0};static double average[28][SD];memset(average,0,sizeof average);
  S_(largest)(row,col,rowBias,colBias,dense,leak,rowMost,colMost,most,average);
  for(int d=0;d<SD;d++){s->scale[d]=32767/(SMALLROOM)/fmax(most[d],1e-9);s->back[d]=1/s->scale[d];}
- S_(axis)(18,10,SR,row,rowBias,dense,s->scale,rowMost,s->row[0][0],s->rowBias,s->rowDense[0][0][0],s->rowShift);
- S_(axis)(10,18,SC,col,colBias,dense+18*SR*SD,s->scale,colMost,s->col[0][0],s->colBias,s->colDense[0][0][0],s->colShift);
+ S_(axis)(18,10,SR,row,rowBias,dense,s->scale,rowMost,(const double(*)[SD])average,s->row[0][0],s->rowBias,s->rowDense[0][0][0],s->rowShift);
+ S_(axis)(10,18,SC,col,colBias,dense+18*SR*SD,s->scale,colMost,(const double(*)[SD])(average+18),s->col[0][0],s->colBias,s->colDense[0][0][0],s->colShift);
  for(int d=0;d<SD;d++)for(int i=0;i<28;i++){int bits=(i<18?s->rowShift:s->colShift)[d];s->start[i][d]=(1<<(bits-1))-(int32_t)lrint(fmax(-1e9,fmin(1e9,ldexp(average[i][d]*s->scale[d],bits))));s->middle[d]+=average[i][d];}
 }
 static inline int S_(way)(uint64_t key){return (int)(key*0x9E3779B97F4A7C15ull>>40)%SMALLWAYS;}

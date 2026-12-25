@@ -241,7 +241,8 @@ static void forecastCounts(const Board *b,int lines,float *p){ // p: chance of e
   for(int i=0;i<B;i++){float next=i<n&&i+1<B?sigmoid(odds((i*Unit+Unit/2-e)/spread[a.horizon])):0;p[i]=reached-next;reached=next;}
   return;
  }
- Cache c;float x[D]={0};cacheAt=2;hiddenSums(b,&forecaster,forecastClock[lines],x);cacheAt=0;finish(&forecaster,x,&c);
+ Cache c;float x[D]={0};Board a=*b;a.horizon=lines;cacheAt=2;hiddenSums(&a,&forecaster,forecastClock[lines],x);cacheAt=0; // with SWIFT=2 a clock is kept by its horizon, and this one goes by lines
+finish(&forecaster,x,&c);
  memcpy(p,bands[D],B*sizeof *p);mul(D,B,1,c.sum,(const float*)bands,p);
  int n=(lines+3)/4+1;float top=p[0],sum=0;for(int i=1;i<n;i++)if(p[i]>top)top=p[i];
  for(int i=0;i<B;i++)sum+=p[i]=i<n?expf(p[i]-top):0;
@@ -453,7 +454,7 @@ static void compare(const char *positions,int count){
  }
 }
 int main(int argc,char **argv){
- assert(argc>=6);if(getenv("TRUST")&&strcmp(argv[1],"train"))trust=atof(getenv("TRUST"));if(getenv("SKIP"))skip=atof(getenv("SKIP"));if(getenv("APART"))apart=atof(getenv("APART"));if(getenv("WITHIN"))within=atoi(getenv("WITHIN"));openPoints(argv[2],argv[3]);
+ assert(argc>=6);if(getenv("TRUST")&&strcmp(argv[1],"train"))trust=atof(getenv("TRUST"));if(getenv("SKIP"))skip=atof(getenv("SKIP"));if(getenv("APART"))apart=atof(getenv("APART"));if(getenv("WITHIN"))within=atoi(getenv("WITHIN"));if(!strcmp(argv[1],"check")&&strcmp(argv[4],"-")){initTables();initBasis();}else openPoints(argv[2],argv[3]); // the forecast network needs no points
  if(!strcmp(argv[1],"train")){train(strtoul(argv[4],0,10),atol(argv[5]));return 0;}
  if(!strcmp(argv[1],"check")){
   openTotal(argv[4]);FILE *f=fopen(argv[5],"rb");assert(f&&argc==7);Record r;

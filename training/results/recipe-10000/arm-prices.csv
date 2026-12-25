@@ -1,0 +1,21 @@
+arm,price,races,time_ratio,se,machine
+A,.00018858,48,1.016,0.033,others training
+B,.00018858,48,0.921,0.025,others training
+B,.00015730,48,0.908,0.042,others training
+C,.00018858,48,0.539,0.020,others training
+D,.00018858,48,0.732,0.033,others training
+B,.00013500,48,1.168,0.054,others training
+C,.00004900,48,1.003,0.047,others training
+D,.00009500,48,1.259,0.044,others training
+D,.00012700,48,0.874,0.043,others training
+E,.00009000,48,0.850,0.038,others training
+A,.00018858,96,0.954,0.034,nothing else running
+B,.00015700,96,0.976,0.038,nothing else running
+C,.00004900,96,0.872,0.032,nothing else running
+D,.00011500,96,1.011,0.035,nothing else running
+E,.00006300,96,1.040,0.042,nothing else running
+C,.00003600,192,0.976,0.021,nothing else running
+B,.00015700,96,0.958,0.039,nothing else running
+F,.00009350,96,0.956,0.039,nothing else running
+G,.00005840,96,0.906,0.031,nothing else running
+H,.00040000,96,0.778,0.038,nothing else running

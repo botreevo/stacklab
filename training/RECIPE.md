@@ -811,6 +811,8 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 **Planning 500 pieces in place of 340 adds 26.7 ± 8.8 Tetrises a race at 10,000 pieces, on three new seeds that all gain. A fixed price on dying stops most early deaths, but no price tried has yet paid enough to be worth the extra part, and the one seed tried with a plan of 1,000 collapsed.** The recipe with a plan of 500 is 55 ± 7 Tetrises behind the record player on those seeds, where a plan of 340 is about 82.
 
+*The record player* in this section is the one from before 25 December. [Looking three ahead at close calls](RESULTS.md#looking-three-ahead-at-close-calls-confirmed-at-10000-pieces) has since made it 2.6 ± 0.4 Tetrises better, so every gap to the record is now about 2.6 wider.
+
 | Seed | Plan 340 (A) | Plan 500 (B) | B less A | B less the record player | Ended early, A | B |
 |---|---:|---:|---:|---:|---:|---:|
 | 2469936583 | 610.7 | 647.9 | +37.2 ± 3.5 | −42.8 ± 2.4 | 190 | 145 |

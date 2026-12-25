@@ -2882,6 +2882,30 @@ By Turbo5, asked by the coordinator: does the closed form that won [in hunts](#a
 - **Reported too:** luck as 1 in N, typical and 95th percentile, the strongest deal, noticeable deals a game, games ended early.
 - **I expect** more at -5, where a deal that ends a game soon can be planned for, and little at +5 and +20, where the fixed strength is already near 33 Tetrises of 33.
 
+**First look (25 December, 11:50 UTC): much better at -5, level at +5, not usable at +20.** 2,000 games a row, one dealer for all of them. Luck a game is the average sum of p ln(7p). 1 in N is how unlikely a typical game's pieces were. The allowance's games are Turbo6's.
+
+| Level | Rule | Tetrises | NES points | Push | Luck a game | 1 in N |
+|---|---|---|---|---|---|---|
+| -5 | fixed strength | 9.43 ± 0.14 | 13,306 | .214 | 4.07 | 85 |
+| -5 | allowance | 6.93 ± 0.11 | 10,440 | .232 | 5.02 | 150 |
+| -5 | **priced, same push as fixed** | **8.15 ± 0.13** | 11,708 | .213 | 3.75 | 61 |
+| -5 | **priced, same luck as fixed** | **7.11 ± 0.13** | 10,361 | .232 | 4.08 | 80 |
+| +5 | fixed strength | 30.22 ± 0.02 | 36,746 | .213 | 8.13 | 3,950 |
+| +5 | allowance | 30.09 ± 0.03 | 36,624 | .211 | 7.96 | 2,900 |
+| +5 | **priced, same push as fixed** | **29.99 ± 0.03** | 36,527 | .212 | 7.04 | 1,550 |
+| +5 | **priced, same luck as fixed** | **30.33 ± 0.03** | 36,875 | .230 | 8.28 | 4,800 |
+| +20 | fixed strength | 32.998 ± 0.001 | 39,601 | .851 | 94.4 | 10^41 |
+| +20 | allowance | 32.947 ± 0.005 | 39,548 | .849 | 96.8 | 10^42 |
+| +20 | **priced, matched on neither** | **32.79 ± 0.03** | 39,375 | 1.74 | 41.3 | 10^18 |
+
+- **-5 passes.** At equal luck it takes 2.3 more Tetrises off the player than the fixed strength, 12 errors, and at equal push 1.3 more, 7 errors. Against the allowance at equal push (.232) it's level, for a fifth less luck.
+- **+5 just passes at equal luck and fails at equal push.** 0.12 Tetrises more, 3.3 errors, with 1.8% more luck, which is part of that lead. At equal push it's 0.23 behind, 6 errors. Too small to notice either way.
+- **+20 misses its marks.** Neither match could be reached, so one strength was played, 56, the one watched in training. It gets within 0.2 Tetrises of the fixed strength on under half the luck, but 1.2% of games end early and none do under the fixed strength. A few games have wild odds, which set the whole push: .59 without the wildest 1%. At this price an error of 200 points in the worth is 3 in the log of the odds, so the dealer follows its own mistakes.
+- **Training higher didn't fix it.** Two more rounds with strengths up to 5.8 on the asinh scale in place of 4.5 did worse at 56: 30.7 and 31.5 Tetrises, with 14 and 6.5% of games ending early (200 scratch games each). The test used round three, which had settled by the rule above.
+- **How it feels:** at equal luck, about as often pushed as today. Noticeable deals in a typical game, where the best-placed piece comes 1 time in 4 or more or some piece under 1 in 70: 24 against 25 at +5, 6 against 7 at -5. At -5 the likeliest piece of a typical game's strongest deal comes 35% of the time against 49%. [All figures](results/luck/points-same-push/priced-feel.csv), by [`tools/feelpoints.py`](tools/feelpoints.py).
+- **The first +5 strength for push,** 9.4, landed 3.3% low and was replayed at 9.97, as the marks say. Both are in [the games](results/luck/points-same-push/priced.csv.gz). The dealer is [`priced-points.bin`](results/luck/trained/priced-points.bin).
+- **Not tested:** other levels, and endless play itself. Games here stop at 130 lines.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 The version below lost to today's rule, so its worth now takes the push left as an input: what's spent now shows up as less to spend later. Directed by the coordinator, from Andrew's "same amount of push per game". Turbo6, with Turbo5's solver for hunts.

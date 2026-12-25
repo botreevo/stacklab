@@ -201,7 +201,11 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
 
 **Read 09:19 UTC: longer training for Tetrises revives both.** After 9,600 updates of Tetrises, seeds 3 and 4 have 103 live endings each in the last 100 updates. With short games first, seed 4 thrives (96) and seed 3 dies again. So 9,600 updates and `TENQUIT=0` go to four fresh seeds, 7 to 10, with 1,500 updates of tens each. All four must live, by the same mark.
 
-**Then, planned but not fixed:** kind deals against even ones from random weights, two seeds each at equal core-hours. The winner is trained until its curve flattens, with the network scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
+**Read 09:54 UTC: all four live,** with 97 to 106 live endings in the last 100 updates. With seeds 3 and 4 that's six of six. So the recipe starts with 9,600 updates of Tetrises, about half a core-hour, and tens are trained with `TENQUIT=0`.
+
+**Kind deals against even ones, from there (fixed 09:57 UTC, before any of it is trained).** Turbo7 found [no clear gain](#a-stronger-perfect-ten-network-longer-training-and-practice-on-kind-deals-fixed-25-december-0715-utc-before-any-of-its-training) on a network with 18,000 updates of tens behind it: +0.005 ± 0.006 points. Early on, when live endings are rare, it may differ. Seeds 7 and 8 go on from their 1,500 updates to 12,000, each once with even deals and once with `KINDDEALS=1`, everything else alike, one core each. Scored without search on the 100,000 deals from 46,000,000, at 3,000, 6,000 and 12,000 updates. Kind deals go into the recipe if at 12,000 the two seeds' mean difference is above 0 by more than two joint errors. The even runs are also the first part of the curve against core-hours.
+
+**Then, planned but not fixed:** rows only against rows with columns at equal core-hours, as the first check left it open, then the better one is trained until its curve flattens, scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
 

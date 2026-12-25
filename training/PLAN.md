@@ -4313,7 +4313,7 @@ Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/morega
 
 **Reserved: blocks 948–963,** 4,096 races. No plan, result or stored race file has them. Turbo2 plays the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) there now, before a challenger is named: its usual build, without `MEMO`, with the luck by the usual judge, as in blocks 600–603. If the deeper look above passes its repeated race, it plays the same blocks. If not, they wait for the next challenger.
 
-- **The rows are stored unread,** 1,024 at a time, in `results/record-10000/`. Nobody should read a score from them until a challenger's rule is fixed here, as knowing this player's luck could sway that rule.
+- **The rows are stored unread,** in parts, in `results/grown-dial/record-*.csv`. Turbo2 plays blocks 948-957, Turbo11 958-959 and Turbo1 960-963. Nobody should read a score from them until a challenger's rule is fixed here, as knowing this player's luck could sway that rule.
 - **Checked first:** the three stored races of blocks 600–603 that `tools/deeprace.sh` replays, two of them ending early, come out the same on this machine, luck included.
 - **Script:** [`recordrows.sh`](tools/recordrows.sh).
 
@@ -4465,6 +4465,8 @@ By Turbo12. At 10,000 pieces [looking three ahead only when a rival is close](RE
 
 Programs: [`src/closelook.c`](src/closelook.c), [`tools/closelook.sh`](tools/closelook.sh), [`tools/closelook.py`](tools/closelook.py).
 
+**Done, 25 December, 00:20 UTC: it misses, so no race is proposed.** Picked on one half of the races and read on the other, the best look is +0.012 ± 0.011 over ordinary search in the same time, or −0.011 ± 0.026 with the halves swapped. None of the 16 makes 0.045 for 0.1 ms. [Results](RESULTS.md#a-look-at-close-calls-doesnt-pay-at-1000-pieces). The plan and the note above were written a few minutes before the 22:00 they give. The run was stopped once by a time limit and went on from its finished parts.
+
 ## How small can the 40% endless network be? (fixed 24 December, 21:59 UTC, before any of its starts)
 
 By Turbo5, asked by the coordinator. The [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) has 115,670 weights, and [318,862 did no better in equal time](RESULTS.md#a-larger-network-318862-weights-longer-lives-but-the-time-is-better-spent-on-search). A small one would matter for phones.
@@ -4546,3 +4548,55 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - **Beside it:** each dial against its own faulty races, topping out, and dying with over 340 pieces left. Read once.
 - **Expected:** little change. The first six races come out the same but for one that ends on its last piece.
 - **Not affected:** adaptive search costing the first dial 35.1 ± 2.5 at 10,000 pieces, and the tables for it with its own pruner. Those builds had no `MEMO`.
+- **Done, 25 December, 00:25 UTC: the result stands.** With search, the dials are 0.99 ± 0.16 and 1.11 ± 0.15 behind, as before. Only 7 and 10 races of 1,024 differ from the faulty ones ([results](RESULTS.md#the-dials-trained-longer)).
+
+## A cheap look four ahead (fixed 25 December, 00:20 UTC, after timing cheaper looks and comparing them with the full one, and before any was judged; asked by the coordinator)
+
+[The look four ahead](RESULTS.md#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) gains 0.174 ± 0.039 Tetrises a race at 68 ms a move. How much is left at about 3, 10 and 20 ms, and does it beat ordinary search there?
+
+**What makes it cheap** ([`src/farlook.h`](src/farlook.h), its own limits at each depth; with none it gives the stored values exactly, on 4,095 calls):
+
+- **One reply, not three, at the last pieces.** Three replies at the first two steps don't need three at the third. With one, one and two replies going on, its gaps still go together 0.94 with the full look's where the gap is under 40 points, at a fifth of the time.
+- **A narrower share of the pruner's odds at the last two pieces only:** .7 there and .95 before, 0.99 at half the time.
+- **Which landings to ask about, from the player's own search,** already paid for. Within 60 points holds 12.9 of the 13.9 landings a race the full look prefers; within 40, 11.1; within 25, 8.3.
+- **Dropping replies some points behind by the network,** Turbo11's saving, works less well here: 0.90 at 60 points.
+
+**Part A, picking, on the 4,095 stored and judged calls** ([source](PLAN.md#the-strongest-340-piece-player-with-time-to-think-fixed-24-december-before-any-of-its-positions-was-played)):
+
+- 12 shapes ([list](results/cheap-look/shapes.txt)), rivals within 25, 40, 60 or 120 points: 48 settings. A rival is worth a line in its gap by the player's own search and its gap by the look, fitted on other races, five folds.
+- For each of the three times, the setting with the most gain among those adding at most 2, 9 and 19 ms a move on a quiet core. A landing the judge never saw, over 35 behind three ahead, counts as its three-ahead gap.
+- A time where the best is under +0.08 is dropped.
+
+**Part B, judging, on fresh races of the record player** in place of half the files, so all the stored calls can pick and the error is smaller:
+
+- 512 new races, seeds 41 to 44. At every move the record player, each picked look, and **ordinary search at the same time** (kept .95, the price set by time as [on the curve](RESULTS.md#one-curve-of-tetrises-against-time-at-340-pieces-past-1-ms-more-time-buys-little)) choose. Every landing any of them picks in place of the record's is played on beside it, 32 times on the same pieces, by the same judge as before, luck out. The value is the mean of those after 10 and after 30 pieces. So every changed choice is judged, for both kinds of player.
+- **Passes, at a time, if** the look is ahead of ordinary search by 0.08 Tetrises or more and over 2.5 errors, paired by race. **Also** it must be 0.08 ahead of what ordinary search has made in races at such times: about +0.05 at 3 ms, +0.07 at 10 and +0.09 at 20, pooled by eye from the two curves. The ten largest moves' share of the variance is given.
+- **If none passes, it stops there** and I say so. If one does, the cheapest that passes races on 896–899 under its own rule, fixed first.
+
+**Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).
+
+## Strengths for every luck level, and perfect tens under the approved design (fixed 25 December, 00:15 UTC, before any game at these settings but a test of the program on 40)
+
+Andrew has approved a design for luck. This measures two things it needs. Nothing is built from here, and how best to spend push isn't looked at.
+
+**The design.** The odds are softmax(x), x = strength x (worth less the average worth of the pieces that can be dealt). *Push* is the root mean square of x over all outcomes and all choices. Level L has a push of 0.0425 x |L| in every mode, negative levels using it to hurt. It's never set by a score or a rate of tens.
+
+- **Points:** worth as in [TurboStack](app-luck/luck.js), in units of 3,700 points.
+- **Hunts:** worth = ln(chance of a ten), none less than a thousandth of the best piece's. The game without luck comes first, then whatever choice is left is pushed. The last piece is the I. The second from last always keeps the ten possible. Third from last, three types that can't lead to a ten are taken out at every level, and the other four are pushed like any deal, as one choice with four outcomes. The last two pieces aren't choices.
+
+**Counting rules**
+
+- **A choice's mean square is over its own outcomes, and push is over choices.** So the third from last weighs as much as any other. Pooling all outcomes instead would give it 4/7 of that. The sums are kept apart, and both strengths are given.
+- **In a hunt a deal is a choice while some piece keeps ten possible.** The hunt ends once none does.
+- Third from last, all types that work are worth the same, since the ten is then sure. It's checked in every game, as is that there are never more than four. How often none works, or more than three don't, is counted.
+
+**1. Strengths, levels -20 to +20**
+
+- **Hunts:** `ten-ending-2.bin` with 1.5 ms of search, never told the level. **Points:** `nes-value`, greedy, the 130-line game, as when P5 was measured.
+- About 14 strengths a side, games 600,000 on, the same draws at each. ln(strength) is fitted as a smooth curve of ln(push), and each level is read from it. The error is from drawing the games again, all strengths together. The table must rise steadily with level.
+- **How well a level is pinned down:** the range of strengths whose push is within 3% of what's wanted.
+- **Check:** fresh games, 700,000 on, at the table's strengths. Each must be within 3% of its push or two errors, whichever is more.
+
+**2. Perfect tens** at -10, -5, 0, +1, +2, +5, +10 and +20, 10,000 games a cell from 700,000 on, the same draws, player and solver throughout. Beside it today's app rule, its own odds and its own ending. That rule has no levels below 0, so those two cells stay empty. Nothing is filled in from earlier runs. Level 0 is the same game under both, and is played once.
+
+A game that gets to the third from last counts with its exact chance, not as 0 or 1. One command, run again to go on: [`tools/pushluck.sh`](tools/pushluck.sh), with `ten3`.

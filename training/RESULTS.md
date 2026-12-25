@@ -2929,13 +2929,30 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 
 - **All are replay estimates,** two seeds each and four at 40%. Ranges are 95% and leave out how well the method itself was checked, [1.05 ± 0.16](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected). With that, 30% is 32–88M, 40% is 29–63M and 50% is 7.6–16.1M.
 - **30% isn't shown to be better than 40%:** 1.25 times, 0.80 to 1.93. Its error is 19.6%, just under the 20% I'd set, and its seeds had 19 and 26 deaths at the last stage, under the 30 wanted for trusting one alone.
-- **The network was trained for 40%.** At 30 and 50% it only gets another price on dying, 4.25 times its own and a quarter of it. One trained for either rate might live longer there, so these are what we have, not the most possible.
+- **The network was trained for 40%.** At 30 and 50% it only gets another price on dying, 4.25 times its own and a quarter of it. One trained for either rate might live longer there, so these are what we have, not the most possible. At 50% [a small pair showed no gain from that](#training-for-50-makes-no-more-at-50-than-the-40-network-at-another-price).
 - **60% is other networks,** the two seeds of the dial for high rates, as this one tops out at about 59%. So the step from 50 to 60% is partly a change of network. The two aren't shown to differ, and neither is picked.
 - **That network can't reach 60%.** The lower its price on dying, the less each cut buys: a hundredth of its own gives 56.8%, a thousandth 58.4%, a ten-thousandth 58.7 to 58.9% and a millionth 59.3%. By then it lives far shorter than the dials do at 60%: about 287,000 Tetrises at 58.4%, and 56,400 in 46 million pieces of real play at 58.9% ([estimates](results/real-lives/estimates.csv), [real play](results/real-lives/direct.csv)). Those two aren't at equal time: they looked two ahead on about 5% of boards, not 1 in 1,000, and the machine was busy. That's more search than the table's rows, so at 100 µs they'd probably live no longer. (Added by Turbo8, from Turbo9's data.)
 - **The search** is the same in all: best 3 on every board, 90% of the pruner's odds. Two ahead starts at each player's own level of risk, on about 1 board in 1,000.
 - **Times:** this machine was running everything here 1.35 times slower than the one the 40% player was timed on. So each was timed in turns with that player, and scaled to its 101.9 µs ([data](results/real-lives/curve-times.csv)).
 
 [Every life](results/real-lives/curve.csv). Settings fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
+
+##### Training for 50% makes no more at 50% than the 40% network at another price
+
+**7.1M Tetrises a life against 7.0M: 1.03 ± 0.09 times as many, where 1.5 was wanted before thinking about a long run at 50%.** A lower price on dying was as good as training for the rate, in this small pair.
+
+| Trained for | Tetrises a life at 50% | Tetris rate | µs a move, scaled | as timed here | Deaths at the last stage |
+|---:|---:|---:|---:|---:|---:|
+| 50% | 7.1M (6.3–8.0M) | 49.9% | 107 | 141 | 559 |
+| 40%, with a lower price on dying | 7.0M (6.2–7.9M) | 50.2% | 105 | 138 | 528 |
+
+- **A twin pair:** the same recipe, seed and 19,500 updates, the same pruner and search. Only the rate the training price aims at differs.
+- **Replay estimates,** four seeds each, the same ones for both. The ratio's 95% range is 0.87 to 1.22, so 1.5 is more than four errors away. The seeds alone give 1.06, 1.06, 1.01 and 0.97.
+- **The rates differ by a third of a point,** in favour of the one trained for 50%. By the slope from 40 to 50% above that's worth about 5%, more than its whole lead.
+- **One training seed each,** so luck in training isn't in the error. Two 40% starts were 1.1 times apart after 50,000 updates. This also doesn't show what a long training at 50% would do.
+- **Both are far shorter trained than `steady40-61-long`,** which makes 11.1M at 50% with only another price.
+
+[Every life](results/real-lives/steady50-lives.csv), [times](results/real-lives/steady50-times.csv), [training log](results/real-lives/steady50-log.csv). Rules fixed beforehand in [PLAN.md](PLAN.md#is-a-network-trained-for-50-much-better-there-than-the-40-one-at-another-price-fixed-24-december-2004-utc-before-any-of-its-training).
 
 ##### How far search takes `steady40-54`
 

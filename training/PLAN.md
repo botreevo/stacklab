@@ -3781,6 +3781,8 @@ At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-a
 
 The 40% player at its own rate took 133.4 µs, for 101.9 scaled. [Times](results/real-lives/steady50-times.csv), four blocks each in turns. Replays start above -11.3 and stages end at -8.5, -6.5 and -4 for both ([`ratecurve.sh`](tools/ratecurve.sh)). The network trained for 50% had one real death in those 2 million pieces, the other none.
 
+**Done, 25 December, 00:42 UTC: not passed.** [1.03 ± 0.09 times the Tetrises a life](RESULTS.md#training-for-50-makes-no-more-at-50-than-the-40-network-at-another-price), 7.1M against 7.0M, all four seeds played for both. So the 40% network at another price is good enough for now.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

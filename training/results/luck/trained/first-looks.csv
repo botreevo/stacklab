@@ -20,3 +20,18 @@ dealer,inputs,level,hunts,first_deal,push,tens_percent,tens_se,deals_a_hunt,push
 "budget, Turbo8's table",chance and pieces to come only,5,1000,610000,0.2046,41.53,1.40,93.3,3.907
 "budget, Turbo8's table",chance and pieces to come only,10,1000,610000,0.3980,95.32,0.59,97.9,15.515
 "budget, Turbo8's table",chance and pieces to come only,20,1000,610000,0.8274,77.88,1.31,92.1,63.059
+"budget, trained, two rounds (budget-2.bin)",numbers behind the chance,1,1000,610000,0.0432,2.72,0.41,72.9,0.136
+"budget, trained, two rounds (budget-2.bin)",numbers behind the chance,2,1000,610000,0.0858,6.97,0.70,79.0,0.581
+"budget, trained, two rounds (budget-2.bin)",numbers behind the chance,5,1000,610000,0.2102,40.81,1.40,93.7,4.139
+"budget, trained, two rounds (budget-2.bin)",numbers behind the chance,10,1000,610000,0.4164,94.87,0.59,97.8,16.958
+"budget, trained, two rounds (budget-2.bin)",numbers behind the chance,20,1000,610000,0.8049,99.62,0.19,98.0,63.480
+"budget, trained, two rounds, V by its real budgets",numbers behind the chance,1,1000,610000,0.0413,2.43,0.38,72.3,0.123
+"budget, trained, two rounds, V by its real budgets",numbers behind the chance,2,1000,610000,0.0841,6.25,0.65,77.9,0.551
+"budget, trained, two rounds, V by its real budgets",numbers behind the chance,5,1000,610000,0.2120,41.69,1.41,92.0,4.134
+"budget, trained, two rounds, V by its real budgets",numbers behind the chance,10,1000,610000,0.4178,94.33,0.62,97.8,17.078
+"budget, trained, two rounds, V by its real budgets",numbers behind the chance,20,1000,610000,0.8116,99.54,0.20,97.9,64.505
+"budget, trained, two rounds, V by its real budgets (budget-2-chance-only.bin)",chance and pieces to come only,1,1000,610000,0.0363,2.81,0.42,71.8,0.095
+"budget, trained, two rounds, V by its real budgets (budget-2-chance-only.bin)",chance and pieces to come only,2,1000,610000,0.0769,6.02,0.63,76.9,0.456
+"budget, trained, two rounds, V by its real budgets (budget-2-chance-only.bin)",chance and pieces to come only,5,1000,610000,0.2061,42.13,1.40,92.5,3.929
+"budget, trained, two rounds, V by its real budgets (budget-2-chance-only.bin)",chance and pieces to come only,10,1000,610000,0.4158,96.23,0.50,98.0,16.935
+"budget, trained, two rounds, V by its real budgets (budget-2-chance-only.bin)",chance and pieces to come only,20,1000,610000,0.8345,99.90,0.10,98.0,68.217

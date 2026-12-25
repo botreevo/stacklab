@@ -32,6 +32,11 @@
 #ifndef RESTART
 #define RESTART 0
 #endif
+// EMPTY=n sends one top-out in n, by chance, back to an empty board, and the rest copy another as RESTART=0 does. The clock runs on. 0 is never.
+#ifndef EMPTY
+#define EMPTY 0
+#endif
+_Static_assert(!EMPTY||!RESTART,"EMPTY is a share of RESTART=0's copies");
 // STAGGER=1 starts the boards' clocks spread evenly over the race. STAGGER=0 starts them all at CAP.
 #ifndef STAGGER
 #define STAGGER 1
@@ -521,6 +526,9 @@ static void collect(void){
    donor+=donor>=j;
    assert(donor!=j && donor<Ordinary && !live[donor].finished);
    a=live[donor];
+#if EMPTY
+   if(uniform(&donors)*EMPTY<1)a=(Board){0};
+#endif
 #endif
 #if HARD
    if(j<Ordinary)

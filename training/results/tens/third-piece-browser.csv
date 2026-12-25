@@ -1,0 +1,5 @@
+positions,slowed,moves,mean_ms,median_ms,p90_ms,p99_ms,longest_ms,over_3_seconds_percent
+as they come up,1,1500,159,95,394,897,1518,0.0
+where the third piece changes the move,1,604,485,400,817,1892,3581,0.3
+as they come up,6,500,1282,813,3320,6198,9630,12.4
+as they come up,4,300,868,538,2223,4206,7457,4.0

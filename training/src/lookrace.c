@@ -55,15 +55,18 @@ static float stands(Board b,int n){ // Tetrises this landing stands to lose by t
  return INFINITY;
 }
 #pragma pop_macro("price")
+#ifndef NEAR // how deep closeOnly searches before it asks what is close: 1 is two pieces ahead, 0 one, for faster players. Close calls go one further
+#define NEAR 1
+#endif
 static Board closeOnly(Board b,int piece,int h){
  Board a[MAXC],c[Most];float v[MAXC],g[Most];int n=choices(&b,piece,a),k=0,best=0,rivals=0;showGame(&b,h);moreHere=0;massReplies=usual;
  for(int i=0;i<n;i++)v[i]=a[i].finished?-INFINITY:(a[i].score-b.score)+value(a[i],h-1);
  for(float high=0,only=first;k<top&&n;){int t=0;for(int i=1;i<n;i++)if(v[i]>v[t])t=i;if(v[t]==-INFINITY||(k&&v[t]<high-only))break;if(!k){high=v[t];if(stands(a[t],h-1)>=safe)only=INFINITY;}c[k++]=a[t];v[t]=-INFINITY;}
  if(!k){b.finished=1;return b;}if(k==1)return c[0];
- for(int i=0;i<k;i++){g[i]=(c[i].score-b.score)+ahead(c[i],h-1,1);if(g[i]>g[best])best=i;}
+ for(int i=0;i<k;i++){g[i]=(c[i].score-b.score)+ahead(c[i],h-1,NEAR);if(g[i]>g[best])best=i;}
  for(int i=0;i<k;i++)rivals+=i!=best&&g[i]>g[best]-margin;if(!rivals)return c[best];
  float high=-INFINITY;int far=best,limit=best;close_++;forgetIf(MORE_ON_HOLES||deep!=usual);massReplies=deep;
- for(int j=-1;j<k;j++){int i=j<0?best:j;if((j>=0&&i==best)||!(g[i]>=g[limit]-margin))continue;float w=(c[i].score-b.score)+ahead(c[i],h-1,2);looked++;if(w>high){high=w;far=i;}}
+ for(int j=-1;j<k;j++){int i=j<0?best:j;if((j>=0&&i==best)||!(g[i]>=g[limit]-margin))continue;float w=(c[i].score-b.score)+ahead(c[i],h-1,NEAR+1);looked++;if(w>high){high=w;far=i;}}
  changed+=far!=best;forgetIf(MORE_ON_HOLES||deep!=usual);massReplies=usual;return c[far];
 }
 int main(int argc,char **argv){

@@ -91,7 +91,8 @@ A dealer that leans on the chance of a perfect ten: ten Tetrises in 100 pieces, 
 | `ten-luck.js` | the dealer, one plain script. `odds({ board, left, tetrises }, level)` gives seven odds, I O J L S Z T. **To port it, read [PERFECT-TEN.md](PERFECT-TEN.md)** instead |
 | `ten-value.weights` | its network, the [perfect-ten player](../RESULTS.md#playing-for-a-perfect-ten), [taught the ending too](../RESULTS.md#one-network-that-knows-the-ending) on 24 December, the second version with more on 9 and 10 pieces to come. The same shape, format and 15 inputs as `nes-value.weights`, 208 KB, with n the pieces to come after the board, not kept above 0. Its output is ln(chance) + 10 |
 | `ten-value-16.weights` | the same network in 104 KB. The number after `WTCK` is 2 instead of 1, and each of the 12 arrays is one 32-bit float, its unit, then a 16-bit signed whole number for each weight: weight = unit x number. `ten-luck.js` reads either file. On the examples the odds move by 0.0005 at most and chances by 0.00007 |
-| `ten-parts.json` | examples for every part of PERFECT-TEN.md: the network, the exact ending, the odds at several levels, the chance to show, the best landing, late boards counted out, and what each landing keeps on 15 positions |
+| `ten-pruner-16.weights` | picks which replies are worth looking at in the best player's search, 301 KB. It's [`record-pruner.weights`](../app/README.md) in 16-bit numbers, in the same format as above. Only `best` with a search needs it |
+| `ten-parts.json` | examples for every part of PERFECT-TEN.md: the network, the exact ending, the odds at several levels, the chance to show, the best landing with and without search, late boards counted out, and what each landing keeps on 15 positions |
 | `ten-examples.json` | 15 more boards: the state, the level, each piece's chance, the odds and the chance to show. `node ten-check.js` compares both files, with either file of weights |
 
 **A level says how often a strong player makes a perfect ten**, not a number of standard deviations as above:
@@ -116,7 +117,7 @@ Between levels the power is on a straight line. Past 10 each level multiplies it
 
 ### Showing the chance to a player
 
-`chance({ board, left, tetrises })` is the number to show, 0 to 1: how often our best player goes on to a perfect ten from here, at luck 0, with the last three pieces dealt by the game's own ending. That player is this network with 1.5 ms of search a move, and it counts out the last nine pieces as `rate` does. It makes a perfect ten in 1.05% of its games.
+`chance({ board, left, tetrises })` is the number to show, 0 to 1: how often our best player goes on to a perfect ten from here, at luck 0, with the last three pieces dealt by the game's own ending. That player is this network with [the search below](#the-best-players-landing), and it counts out the last nine pieces as `rate` does. It makes a perfect ten in 1.10% of its games.
 
 **Pass the confirmed board:** after the last piece placed, with the next one still to come. Don't add the piece in play, even though the player sees it, and don't place it for them. Don't deal by this number, and don't compare landings by it: `rate` below is for that.
 
@@ -128,25 +129,52 @@ The curves were fitted on 100,000 games. Tested once on 100,000 others, every le
 
 | Pieces to come | `chance` shows | It happens | Happens / shown |
 |---:|---:|---:|---:|
-| 86 to 100 | 1.05% | 1.04% | 0.997 ± 0.009 |
-| 66 to 85 | 1.07% | 1.06% | 0.995 ± 0.009 |
-| 46 to 65 | 1.34% | 1.33% | 0.993 ± 0.008 |
-| 31 to 45 | 1.88% | 1.86% | 0.988 ± 0.008 |
-| 21 to 30 | 2.45% | 2.43% | 0.993 ± 0.007 |
-| 17 to 20 | 2.91% | 2.88% | 0.989 ± 0.008 |
-| 12 to 16 | 3.18% | 3.15% | 0.991 ± 0.006 |
-| 9 to 11 | 3.64% | 3.58% | 0.984 ± 0.005 |
-| 7 to 8 | 5.26% | 5.26% | 1.001 ± 0.001 |
+| 86 to 100 | 1.10% | 1.10% | 1.001 ± 0.009 |
+| 66 to 85 | 1.12% | 1.12% | 0.997 ± 0.009 |
+| 46 to 65 | 1.39% | 1.38% | 0.996 ± 0.008 |
+| 31 to 45 | 1.92% | 1.91% | 0.995 ± 0.008 |
+| 21 to 30 | 2.52% | 2.49% | 0.988 ± 0.007 |
+| 17 to 20 | 2.95% | 2.94% | 0.996 ± 0.008 |
+| 12 to 16 | 3.26% | 3.20% | 0.984 ± 0.006 |
+| 9 to 11 | 3.59% | 3.59% | 0.999 ± 0.005 |
+| 7 to 8 | 5.37% | 5.37% | 1.000 ± 0.001 |
 | 3 to 6 | | | exact |
 
-Every range is right to within 2%. Of 51 finer bands by size of chance, 2 are off by more than three errors, where the plan allowed 1 in 20: with 66 to 85 to come, chances near 0.07% are really 0.04%, and with 12 to 16, chances near 0.6% are really 0.5%. [More than 20 to come](../results/tens/chance-counting-bands.csv), [20 and fewer](../results/tens/chance-counting-near.csv). The errors go by game, as a game's boards share one outcome.
+Every range is right to within 2%. Of 50 finer bands by size of chance, 2 are off by more than three errors, where the plan allowed 1 in 20: with 46 to 65 to come, chances near 0.20% are really 0.16%, and with 66 to 85, chances near 0.004% are really 0.001%. [More than 20 to come](../results/tens/chance-third-piece-bands.csv), [20 and fewer](../results/tens/chance-third-piece-near.csv). The errors go by game, as a game's boards share one outcome.
 
-**Those are averages. A single board that isn't counted is further off,** by about 1.1 to 1.2 times typically and 1.2 to 1.5 for the worst tenth. That was measured on 72 boards with 9 to 20 to come [for the player before this one](../results/tens/chance-searched-boards.csv), and not again.
+**Those are averages. A single board that isn't counted is further off,** by about 1.1 to 1.2 times typically and 1.2 to 1.5 for the worst tenth. That was measured on 72 boards with 9 to 20 to come [for an earlier player](../results/tens/chance-searched-boards.csv), and not again.
 
 - **At luck above 0 the real chance is higher**, and a weaker player's is lower.
 - **`{ rough: true }` beside board, left and tetrises answers at once,** without counting, for while the count is running.
 
 How: [`tools/tensearched.py`](../tools/tensearched.py), on games from [`tools/tensearched.sh`](../tools/tensearched.sh). Single boards by [`src/tensingle.c`](../src/tensingle.c).
+
+### The best player's landing
+
+`best({ board, left, tetrises }, piece, 20000, 0.03, 3000)` gives where our best player puts the piece, as `{ rows, lines }`. Give `makeTenLuck` the bytes of `ten-pruner-16.weights` as its second argument, or it's several times slower.
+
+| 100,000 games each | Perfect tens |
+|---|---:|
+| `best(at, piece)`: the network alone | 0.53% |
+| `best(at, piece, 20000)`: counting out the last nine | 0.68% |
+| Counting, and the search as it was | 1.046 ± 0.009% |
+| **`best(at, piece, 20000, 0.03)`: ties looked at a third piece ahead** | **1.102 ± 0.010%** |
+
+The third and fourth played the same deals, and the gain is 0.056 ± 0.011 points. [More](../RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost).
+
+**How long the search takes,** with 12 pieces left or more, in Chromium on a cloud machine. The slowed rows stand in for phones. No real phone was tried.
+
+| `best`, no time limit | Moves | Typical | Slowest 1 in 10 | Slowest 1 in 100 | Longest | Over 3 s |
+|---|---:|---:|---:|---:|---:|---:|
+| Full speed | 1,500 | 0.10 s | 0.39 s | 0.90 s | 1.5 s | none |
+| Slowed 4 times | 300 | 0.54 s | 2.2 s | 4.2 s | 7.5 s | 4% |
+| Slowed 6 times | 500 | 0.81 s | 3.3 s | 6.2 s | 9.6 s | 12% |
+
+**So give it a limit.** The last argument is in milliseconds. When time is up it plays the best from the last round it finished, which is nearly always the search as it was. The 60 slowest positions, slowed 6 times with a limit of 3,000, took 3.11 s at most.
+
+- **A 3-second limit costs about 1.3 ± 0.6% of the perfect tens on the slower phone and 0.7 ± 0.5% on the other,** of the 5.4% the third piece gains by the same count. That's worked out from the 604 positions where the third piece changes the move, with limits at full speed that come to the same (375 and 550 ms). [Other limits](../results/tens/third-piece-capped.csv), [times](../results/tens/third-piece-browser.csv).
+- **The limit doesn't cover the counting,** with 10 pieces left or fewer. That has its own, the 20,000, and [its times are below](#warning-about-a-landing).
+- **`chance` is for this player without a time limit.** With one it shows up to about 1% of itself too much.
 
 ### Warning about a landing
 

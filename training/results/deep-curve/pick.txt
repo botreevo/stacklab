@@ -1,0 +1,14 @@
+near 0.1 ms
+  near100      675.3 +/- 1.2   less the best  +0.0 +/- 0.0   ended early  21 of 256
+  one3less     674.5 +/- 1.6   less the best  -0.8 +/- 1.6   ended early  21 of 256
+  one2         673.7 +/- 1.2   less the best  -1.6 +/- 1.7   ended early  17 of 256
+near 0.2 ms
+  near250c13   684.2 +/- 1.1   less the best  +0.0 +/- 0.0   ended early  17 of 256
+  near100c13   681.8 +/- 1.5   less the best  -2.5 +/- 1.7   ended early  20 of 256
+  one3         678.9 +/- 0.9   less the best  -5.4 +/- 1.6   ended early  16 of 256
+  two50        674.6 +/- 1.0   less the best  -9.7 +/- 1.4   ended early  16 of 256
+near 0.4 ms
+  near250c80   690.1 +/- 1.3   less the best  +0.0 +/- 0.0   ended early  13 of 256
+  near250c40   685.5 +/- 1.3   less the best  -4.5 +/- 1.9   ended early  19 of 256
+  two100less   685.2 +/- 1.0   less the best  -4.8 +/- 1.6   ended early  15 of 256
+  two100       684.9 +/- 1.2   less the best  -5.2 +/- 1.9   ended early  13 of 256

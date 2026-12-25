@@ -1,47 +1,49 @@
-"""Writes endless/player.json in botreevo/stacklab for the two dial networks. usage: python3 settings.py STACKLAB
-The table from Tetris rate to the price of dying and the estimated Tetrises a game come from the results here."""
-import csv, json, math, sys, os
-T = os.path.dirname(os.path.abspath(__file__))+'/../..'; sys.path.insert(0, T+'/tools'); from dialrates import lookup
-FROM, TO, HIGH, START, BEST = 15, 44, 64, 40, 1200
+"""Writes endless/player.json in botreevo/stacklab for the slider's two networks. usage: python3 settings.py STACKLAB HANDOVER
+HANDOVER is the last whole rate steady40-61-long plays; high-dial-1 plays above it. (Until 25 December this wrote the two dials' settings.)
+Every rate's price, search and estimated life comes from the results here."""
+import csv, json, math, os, sys
+import numpy as np
+T = os.path.dirname(os.path.abspath(__file__))+'/../..'; R = T+'/results/'; HAND = int(sys.argv[2]); LOW, TOP, START = 15, 64, 40
+TAUGHT = 72000000  # the dearest life high-dial-1 was taught, where it plays about 56.3%
+METHOD = 1.96*.16  # the way of estimating's own 95% error on a log scale: real deaths over expected ones came to 1.05 +- .16, one standard error
+rows = lambda f: list(csv.DictReader(open(R+f))) if os.path.exists(R+f) else []
+two = lambda name: rows(f'two-networks/{name}.csv')
+curve = lambda price: [r for r in rows('real-lives/curve.csv') if r['network'] == 'steady40-61-long' and abs(float(r['price'])/price-1) < 1e-6]
+forty = [r for r in rows('tetris-steady40-54-long-record-lives.csv') if r['network'] == 'steady40-61-long']  # ten fresh seeds
+# Each measured point: its rows, and the log risk above which it looks two ahead and above which every reply is tried.
+POINTS = [[(two('L15'), -11.8, -11.8), (two('L20'), -12.2, -12), (curve(16446227067.43535), -13, -12), (forty, -12, -10), (curve(967425121.6138442), -11, -9.7),
+           (curve(127700116.053)+two('L55'), -9.5, -8.25), (two('L56'), -8.4, -7.4), (two('L57'), -8.4, -7), (two('L58'), -7.4, -6)],
+          [(two('H56'), -8.5, -7.6), (two('H57'), -8.8, -8), (two('H58'), -7.9, -7), (two('H60'), -7.7, -6.8), (two('H64'), -6.7, -6)]]
 sig = lambda x: float(f'{x:.4g}')
-# Each rate was replayed on two seeds, pooled by precision on a log scale. Neighbours out of order can't be told apart, so
-# they share one figure. With the thinking on, as on the page, at the slider's own settings.
-LIFE = ('tetrises_per_life', 'pieces_per_life'); groups = []
-for t in sorted({int(r['target_pct']) for r in csv.DictReader(open(T+'/results/tetris-larger-dial-demo.csv'))}):
-    r = [r for r in csv.DictReader(open(T+'/results/tetris-larger-dial-demo.csv')) if int(r['target_pct']) == t]
-    groups.append(([t], r))
-def pool(rows):
-    w = [float(r['rel_se'])**-2 for r in rows]; m = [math.exp(sum(x*math.log(float(r[k])) for x, r in zip(w, rows))/sum(w)) for k in LIFE]; e = 1.96*sum(w)**-.5
-    return [sig(x) for x in (m[0], m[0]*math.exp(-e), m[0]*math.exp(e), m[1])]
-i = 0
-while i+1 < len(groups):  # a lower rate must not show fewer Tetrises a game
-    if pool(groups[i][1])[0] < pool(groups[i+1][1])[0]: groups[i:i+2] = [(groups[i][0]+groups[i+1][0], groups[i][1]+groups[i+1][1])]; i = max(0, i-1)
-    else: i += 1
-lives = [[rate]+pool(rows) for rates, rows in groups for rate in rates]
-table = T+'/results/dial/rate-table-larger-2.csv'
-# The high dial thinks on every move, and its table was measured that way, so the slider shows the rate it really plays.
-def price(rate):  # its rate falls fast near its end, so this reads across steps that dialrates.lookup would refuse
-    rows = sorted((float(r['value_of_life']), float(r['rate_pct'])) for r in csv.DictReader(open(T+'/results/dial/rate-table-high-search-1.csv')))
-    for (a, hi), (b, lo) in zip(rows, rows[1:]):
-        if lo <= rate <= hi: f = (rate-lo)/(hi-lo); return round(BEST*math.exp(math.log(b)*(1-f)+math.log(a)*f))
-    raise ValueError(rate)
-keys = ('tetrises_per_life', 'low', 'high', 'pieces_per_life')
-games = {round(float(r['value_of_life'])): r for r in csv.DictReader(open(T+'/results/dial/high-rate-games.csv')) if r['seed'] == '1' and r['dial'] == 'high' and r['search'] != 'none'}
-point = lambda v: [float(games[v]['tetris_rate_pct'])]+[sig(float(games[v][k])) for k in keys]
-# These three can't be told apart, so the page gives them one figure: their mean on a log scale, weighted by precision.
-level = [games[v] for v in (98000, 80000, 60000)]; w = [float(r['rel_se'])**-2 for r in level]
-mean = lambda k: math.exp(sum(x*math.log(float(r[k])) for x, r in zip(w, level))/sum(w)); e = 1.96*sum(w)**-.5
-pooled = [sig(x) for x in (mean(keys[0]), mean(keys[0])*math.exp(-e), mean(keys[0])*math.exp(e), mean(keys[3]))]
-high = [[float(level[0]['tetris_rate_pct'])]+pooled, [float(level[2]['tetris_rate_pct'])]+pooled, point(22665), point(5605), point(728)]
-# From native, check.js and trainer, in stacklab's endless/src, and trainer.c here. rates: the target, and the rate over ratePieces with the thinking on.
-CHECKED = dict(ratePieces=2000000, rates=[[15, 14.9], [20, 20.0], [30, 30.0], [40, 39.8], [44, 44.0]], pieces=200000, dial=.5, trainerPieces=200000, differ=0,
-               highPieces=100000, highs=[[45, 44.2], [50, 50.0], [55, 54.6], [60, 59.4], [64, 63.4]])  # from rates.js, seed 5
-# The long games' settings aren't on the slider and don't come from these tables, so they are kept as they are.
-page = sys.argv[1]+'/endless/player.json'; long = {k: v for k, v in json.load(open(page)).items() if k == 'long'}
-json.dump(dict(judge='judge.bin', id='dial-2', start=START, searchAbove=-10, searchTop=3,
-    # Another network can take over part of the slider: give each its rates. They must meet without a gap.
-    networks=[dict(program='player-large.wasm', network='network-large.bin', low=BEST*4e4, high=BEST*4e7, rates=[FROM, TO], prices=[round(BEST*lookup(table, r)) for r in range(FROM, TO+1)],
-                   lives=sorted(lives)),
-              dict(program='player.wasm', network='network-high.bin', low=BEST*3, high=BEST*6e4, discount=.997, reborn=1, searchAbove=-99, rates=[TO+1, HIGH], prices=[price(r) for r in range(TO+1, HIGH+1)],
-                   lives=high)],
-    checked=CHECKED, **long), open(page, 'w'), indent=1)
+def pool(r):
+    w = np.array([float(x['rel_se'])**-2 for x in r]); mean = lambda f: math.exp(sum(a*math.log(f(x)) for a, x in zip(w, r))/sum(w))
+    life = mean(lambda x: float(x['tetrises_per_life'])); e = math.hypot(1.96*sum(w)**-.5, METHOD); rate = np.mean([float(x['tetris_rate_pct']) for x in r])
+    return [round(float(rate), 2)]+[sig(x) for x in (life, life*math.exp(-e), life*math.exp(e), life/np.mean([float(x['tetrises_per_piece']) for x in r]))]
+def prices(net, rates):
+    """The price of dying for each rate: from games at many prices, on a log scale. For the first network straight lines between the long ones, for the second a smooth curve."""
+    data = [(100*4*int(r['tetrises'])/int(r['lines']), math.log(float(r['price'])), int(r['lines'])) for r in rows('two-networks/prices.csv') if r['network'] == 'LH'[net]]
+    data += [(float(r['tetris_rate_pct']), math.log(float(r['price'])), .4*float(r['pieces'])) for p, *_ in POINTS[net] for r in p]
+    data += [(float(r['rate_pct']), math.log(float(r['price'])), .4*float(r['pieces'])) for r in rows('two-networks/page-rates.csv') if r['network'] == 'LH'[net]]  # the page's own player
+    x, y, n = map(np.array, zip(*data)); out = []
+    long = sorted((np.average(x[(y == p) & (n > 3e5)], weights=n[(y == p) & (n > 3e5)]), p) for p in set(y[n > 3e5]))
+    for t in rates:
+        if net == 0: out.append(math.exp(np.interp(t, *zip(*long)))); continue  # straight between the long measurements, a few points apart
+        w = np.sqrt(n*np.exp(-.5*((x-t)/3)**2)); A = np.vander(x-t, 3)
+        out.append(math.exp(np.linalg.lstsq(A*w[:, None], y*w, rcond=None)[0][-1]))
+    if net == 1: out = [min(p, TAUGHT) for p in out]
+    assert all(a > b for a, b in zip(out, out[1:])), out
+    return out
+networks = []
+for k, (first, last, told) in enumerate(((LOW, HAND, dict(low=1, high=10, discount=.99, reborn=0)), (HAND+1, TOP, dict(low=3600, high=72000000, discount=.997, reborn=1)))):
+    rates = range(first, last+1); at = [(pool(r), a, b) for r, a, b in POINTS[k] if r]; x = [p[0] for p, *_ in at]
+    levels = [np.interp(rates, x, [q[i] for q in at]).round(2).tolist() for i in (1, 2)]
+    pr = prices(k, rates); plays = {}
+    if k and pr[0] == TAUGHT: plays = dict(plays={first: round(pool(two('H56'))[0], 1)})  # the slider's lowest stop here is called what it really plays
+    networks.append(dict(network=f'network-{k+1}.bin', pruner=f'pruner-{k+1}.bin', **told, rates=[first, last], **plays, settings=[[sig(p), float(a), float(b)] for p, a, b in zip(pr, *levels)], lives=[p for p, *_ in at]))
+page = sys.argv[1]+'/endless/player.json'
+checked = json.load(open(page)).get('checked', {}) if os.path.exists(page) else {}  # kept as it is: from rates.js in stacklab's endless/src
+json.dump(dict(judge='judge.bin', id='two-1', start=START, keep=3, next=3, odds=.9, networks=networks, checked=checked), open(page, 'w'), indent=1)
+for n in networks:
+    print(n['network'], n['rates'])
+    for t, s in zip(range(n['rates'][0], 99), n['settings']): print(' ', t, s)
+    for l in n['lives']: print('  lives', l)

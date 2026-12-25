@@ -4629,6 +4629,8 @@ Asked by the coordinator. [Most of what's lost is in the network's values](RESUL
 - **The paper score can't rank players.** It puts `d1`, the best by games, near the bottom.
 - **Picked by the rule: `C7+d2+p1`.** The one more, which counts for nothing: `d1+d2+L2+R8`, the best player of each kind by games without search.
 
+**Games read, 16:15 UTC: by this rule it stops.** [`C7+d2+p1` is 1.97 errors ahead of `d1`, not over two](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed). The mix that counted for nothing, `d1+d2+L2+R8`, is 4.9 ahead. Going on with that one needs a new rule and fresh deals, and that's the coordinator's to decide. Nothing from 58,000,000 on has been played.
+
 **Expected:** a fifth to a third of the error gone with a mix that includes another family, less within one. At 340 pieces averages gained about a point of the most possible without search, and nothing with it.
 
 [`src/tenmix.c`](src/tenmix.c), [`tools/tenmix.py`](tools/tenmix.py).

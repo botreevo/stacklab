@@ -658,6 +658,27 @@ Data: [times](results/tens/time/times.csv), [fast](results/tens/time/fast.csv), 
 
 Data: [the planned reading](results/tens/loss/stretches.csv), [what each look leaves](results/tens/loss/looks.csv), [the second reading](results/tens/loss/second.csv), [every position](results/tens/loss/positions.csv.gz) (the stretch's first number, then the columns [`src/tenloss.c`](src/tenloss.c) names). Code: [`tools/tenloss.sh`](tools/tenloss.sh), [`tools/tenloss.py`](tools/tenloss.py), [`tools/tenloss2.py`](tools/tenloss2.py).
 
+### Averaging networks for perfect tens: one mix makes 8% more without search, the one that was to decide just missed
+
+25 December, Turbo8. [The plan](PLAN.md#averaging-several-networks-values-for-perfect-tens-fixed-25-december-1508-utc-before-any-average-was-valued). Without search, 400,000 development deals from 46,000,000, the same for all, the end by the exact table from 10 to come:
+
+| Player | Tens | Less `d1`, paired | Errors |
+|---|---:|---:|---:|
+| `d1`, the best single network | 0.582 ± 0.007% | | |
+| `d2` | 0.576 ± 0.007% | -0.007 ± 0.009 | -0.7 |
+| `p1` | 0.557 ± 0.007% | -0.026 ± 0.009 | -2.8 |
+| **`C7+d2+p1`, the one that decides** | 0.601 ± 0.007% | +0.018 ± 0.009 | 1.97 |
+| `d1+d2+L2+R8`, for information | **0.629 ± 0.007%** | **+0.047 ± 0.009** | 4.9 |
+
+- **By the rule it stops here:** the mark was over two errors, for the mix picked on paper.
+- **The other mix makes 8.0 ± 1.6% more tens than `d1`,** and 0.028 ± 0.009 points more than the first mix. It was named before any game, as the best player of each kind: Turbo7's `d1` and `d2`, Turbo5's larger network halfway through its training, and Turbo4's rows-only network from random weights. But I'd said it would count for nothing, so it needs fresh deals before anything rests on it.
+- **The paper score was a poor guide, both ways.** It said averages take the typical error among good landings from 3.84% only to 3.61%, and it put `d1` near the bottom of 16 networks. So it can't pick a mix, and picking one by it cost the pass.
+- **Not shown:** what makes the second mix better (its members play better, and are of three shapes), and whether any of it is left with search. At 340 pieces nothing was.
+
+The first mix is one of Turbo4's networks with columns, mirrored, with `d2` and Turbo7's network from even deals. Averages are of the log of the chance. A move takes 0.16 and 0.23 ms, against 0.04 for `d1`.
+
+Data: [games](results/tens/averages/games.csv), [every mix on paper](results/tens/averages/errors.csv). Code: [`tools/tenaverage.sh`](tools/tenaverage.sh), [`tools/tenaverage.py`](tools/tenaverage.py), [`tools/tenmix.py`](tools/tenmix.py), [`src/tenmix.c`](src/tenmix.c), and [`src/guests.h`](src/guests.h), which lets networks of different shapes play as one.
+
 ## Playing to win, 130 lines
 
 **Aiming to win beats aiming for Tetrises with the same search in the same time per move: 2 to 3 points more games won, on fresh starts.** It gained in [a first test](#aiming-to-win-at-equal-time-confirmed-on-fresh-starts) and again [with the newest best player's better search](#aiming-to-win-with-the-newest-best-players-search), where it also beats that player itself. It beats [the new best network](#playing-to-win-with-the-new-best-network) in the same way. [The edge comes from playing behind and level, not ahead](#where-playing-to-win-gets-its-edge). All three tests were fixed beforehand and played once. The sections before it are in NES score, and lead up to it.

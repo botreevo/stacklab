@@ -86,13 +86,13 @@ Play the same deals and take the difference of `chance`, game by game.
 | 39,000,000 | the counting player with search, 100,000: positions for the third piece, the paper estimate and the cheap playouts |
 | 42,000,000 | counting and third-piece players, 100,000 each, paired. The third piece's live % is fitted on them |
 | 45,000,000 | the third-piece player, 100,000: the test of its live %, and the late positions for the time limit |
-| 46,000,000 | networks without search: 400,000 (Turbo7) and 100,000 (Turbo4), development only |
+| 46,000,000 | networks without search: 400,000 (Turbo7, and Turbo8's averages) and 100,000 (Turbo4), development only |
 | 46,400,000 | Turbo6: restarts without search, 400,000, development only |
 | 48,000,000 | Turbo7: the long run's networks without search, 400,000 fresh deals, read once |
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
-| 58,000,000 | Turbo8: a network taught by an average of several, 400,000 without search, fresh, read once. 46,000,000 for development |
+| 58,000,000 | Turbo8: kept for a network taught by an average of several, 400,000 without search. Not played yet |
 | 59,000,000 | Turbo2: 2,000 for development |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.

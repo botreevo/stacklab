@@ -57,6 +57,10 @@ static inline void afterSwift(const Board *restrict src,int grid,int row,int col
   b->rows[y]^=col<=6?cells<<(6-col):cells>>(col-6);full|=(b->rows[y]==0x3FF)<<i;
   for(;cells;cells&=cells-1){int j=col+3-__builtin_ctz(cells);b->cols[j]^=1u<<(19-y);}
  }
- if(full){int n=0;for(int i=0;i<4;i++)if(full>>i&1){removeRow(b,row+i);n++;}b->score+=LINE_SCORES[n];b->tetrises+=n==4;b->linesCleared+=n;}
+ if(full){int n=0;for(int i=0;i<4;i++)if(full>>i&1){removeRow(b,row+i);n++;}b->score+=LINE_SCORES[n];b->tetrises+=n==4;b->linesCleared+=n;
+#if TEN
+  if(n%4)b->finished=1;
+#endif
+ }
  uint32_t any=0;for(int j=0;j<10;j++)any|=b->cols[j];if(any>>CEILING)b->finished=1;
 }

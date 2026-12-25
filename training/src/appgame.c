@@ -124,6 +124,7 @@ static int gaps(double temperature,int first,int last){
  }
  return 0;
 }
+#ifndef NOMAIN // matchmove.c has its own
 int main(int argc,char **argv){
  assert(argc>=3);initTables();initBasis();ours=!strncmp(argv[2],"ours:",5);const char *path=strchr(argv[2],':')+1;
  if(ours){char *a[]={"","0",(char*)path};setup(3,a);}else{assert(!strncmp(argv[2],"app:",4));readApp(path);}
@@ -158,3 +159,4 @@ int main(int argc,char **argv){
  }
  return 0;
 }
+#endif

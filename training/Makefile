@@ -28,7 +28,7 @@ test: all
 	$(BUILD)/reach
 	$(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -DWIDTH=16 -DCAP=130 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -UEXPECT -DEXPECT=1 -DLINESLEFT=1 tests/lines.c -lm -o $(BUILD)/test-lines
 	$(BUILD)/test-lines
-	if grep -q avx512f /proc/cpuinfo; then $(CC) $(filter-out -DCENTRED=% -DTEN=%,$(FLAGS)) -march=native tests/swift.c -lm -o $(BUILD)/test-swift && $(BUILD)/test-swift; fi
+	if grep -q avx512f /proc/cpuinfo; then $(CC) $(filter-out -DCENTRED=% -DTEN=%,$(FLAGS)) -march=native tests/swift.c -lm -o $(BUILD)/test-swift && $(BUILD)/test-swift && $(CC) $(filter-out -DCENTRED=% -DTEN=%,$(FLAGS)) -DTEN=1 -march=native tests/swift.c -lm -o $(BUILD)/test-swift-ten && $(BUILD)/test-swift-ten; fi
 	$(CC) $(FLAGS) tests/designs.c -lm -o $(BUILD)/test-designs
 	$(BUILD)/test-designs
 	$(CC) $(FLAGS) tests/training.c -lm -o $(BUILD)/test-train

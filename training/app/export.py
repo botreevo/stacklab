@@ -2,6 +2,8 @@
 
 python3 export.py value IN.bin OUT.weights [BITS]     a row-and-column value network, WIDTH=16 CAP=340, 24/16/64
 python3 export.py pruner IN.net OUT.weights [BITS]    a pruning network, 16/24/128
+python3 export.py endless IN.bin OUT.weights [BITS]   the endless player, WIDTH=16 CAP=1, 24/16/64: two outputs, points to come in thousands and the log of the risk
+python3 export.py dialled IN.bin OUT.weights [BITS]   the 10,000-piece player: a dial's network with its price fixed, two outputs as `endless`
 python3 export.py show FILE.weights LINES_LEFT ROWS [PIECES_LEFT]     what the plain forward pass below makes of a board
 BITS=16 or 8 rounds the weights (each output's own scale for 8) and writes them as floats again: to measure what small storage costs."""
 import struct, sys
@@ -25,6 +27,17 @@ def value(path):
     kernel, bias = kernel[:12].reshape(4, 3, 16)[:, ::-1], kernel[12]       # ours counts columns from the right
     d = np.concatenate([dense[:432], dense[432:592].reshape(10, 16, 64)[::-1].reshape(160, 64), dense[592:607]])
     return [kernel.reshape(4, 3, 1, 16), bias, rows[:160].reshape(1, 10, 16, 24)[:, ::-1], rows[160], cols[:288].reshape(18, 1, 16, 16), cols[288], d, dense[607], residual[:64], residual[64], out[:64, None], out[64:]]
+def endless(path, fixed=np.append(np.exp(-.5 * (np.arange(14) - 13.) ** 2), 1)):
+    """The same shape. Its 15 clock inputs never change, so they are folded into dense1's bias and their weights are zero: whatever the app feeds them, the answer is the same."""
+    x = np.fromfile(path, '<f4'); a = value(path)
+    a[7] = (a[7] + fixed @ a[6][592:]).astype('<f4'); a[6] = a[6].copy(); a[6][592:] = 0; risk = x[-65:]
+    a[10], a[11] = np.stack([a[10][:, 0], risk[:64]], 1), np.array([a[11][0], risk[64]]); return a
+def dialled(path, price=772496, low=3600, high=72e6):
+    """A dial's network at one price for good, folded in the same way."""
+    u = 2 * np.log(price / low) / np.log(high / low) - 1; return endless(path, np.concatenate([[u], np.exp(-8 * (u - (np.arange(9) - 4) / 4) ** 2), np.zeros(5)]))
+def endless_worth(w, rows, price=1611401110.88):
+    """The board's worth in points when the endless player plays on: Tetris points to come less the price of dying x the risk of it. Also the two apart."""
+    q, risk = forward(w, walled(rows), np.zeros(15), .05); return 1000 * q - price * np.exp(min(risk, 0)), q, risk
 def pruner(path):
     x = np.fromfile(path, '<f4')[3:]; at = 0; got = []
     for s in ((13, 16), (161, 24), (289, 16), (596, 128), (129, 128), (129, 380)): k = int(np.prod(s)); got.append(x[at:at + k].reshape(s)); at += k
@@ -53,6 +66,6 @@ if __name__ == '__main__':
         if n == 15: p = int(sys.argv[5]) if len(sys.argv) > 5 else pieces_left(lines, int(b[:20, 1:11].sum())); print('pieces left', p, 'points still to come', round(1000 * float(forward(w, b, clock(p), .05)[0]), 2))
         else: print(np.round(forward(w, b, np.array([lines / 130, min(lines, 10) / 10, lines <= 4], float), .01 if w[10].shape[1] == 2 else 0) * (1000 if w[10].shape[1] == 2 else 1), 3))
     else:
-        w = {'value': value, 'pruner': pruner}[what](path)
+        w = {'value': value, 'pruner': pruner, 'endless': endless, 'dialled': dialled}[what](path)
         if len(sys.argv) > 4: w = [rounded(a, int(sys.argv[4])) for a in w]
         write(sys.argv[3], w)

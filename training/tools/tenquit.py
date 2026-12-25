@@ -1,4 +1,4 @@
-"""For src/tenquit.c: python3 tools/tenquit.py OUT.cost NAME...    each NAME.f32 from PATHS and NAME.keep from KEEP, of games by the chance alone (or, with OLD=file.cost, of games by that file's rule: NAME.csv is read for who gave up).
+"""For src/tenquit.c: python3 tools/tenquit.py OUT.cost NAME...    each NAME.f32 from PATHS and NAME.keep from KEEP, of games by the chance alone.
 What going on from a board will cost, in chance: the price of the pieces until its hunt is over, and the chance thrown away if it's given up. The price and the rule for giving up are worked out on half of the games, by the chance and the pieces to come.
 Fitted twice, on all the board says (the network's last 64 sums) and on the chance and pieces to come alone. How much more the first explains, on games held out, is how much there is for different moves to use."""
 import sys, os, numpy as np, torch

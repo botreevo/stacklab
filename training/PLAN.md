@@ -1189,6 +1189,26 @@ Asked by the coordinator, for [point 18, first target](#what-counts-decided-by-a
 
 **Result** (25 December, 09:52 UTC): [kind deals don't win, longer training passes narrowly](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones). Kind less even is +0.005 ± 0.006 points; the better kind less the start is +0.017 ± 0.008, or 3.2 ± 1.4% more tens. The long run hasn't been started: with no winner between the two kinds and so small a gain, what comes next is asked of the coordinator first.
 
+## Perfect tens: does a better network still help with search, and does looking ahead teach a better one? (fixed 25 December, 10:08 UTC, before any of its games)
+
+Asked by the coordinator in place of the long run, after [12,000 more updates gained 3 ± 1.4%](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones) without search. Search alone doubles the tens, so what a network can learn from search may be the bigger prize. Turbo7.
+
+**1. Does the gain survive search?**
+- **The network:** kind deals, seed 102 (`k2`), taught 9 and 10 to come and then the whole ending by [`endfit.c`](src/endfit.c), with the same settings, seeds and late boards as `ten-ending-2.bin` had.
+- **The games:** today's player and the same player with that network, `today` in [`tentime.txt`](tools/tentime.txt), on the same 20,000 deals from 50,000,000, the luck of the pieces taken out. The error of the difference should be near 0.012 points on 1.1%.
+- **It survives** if it makes more tens than today's player by over two errors, in no more than 1.05 times its time a move. If the true gain is 3%, that happens about three times in four, so a miss would not prove it's gone.
+
+**2. Teach from values further ahead** (`TENAHEAD=n` in [`zen.c`](src/zen.c)). A landing in the training games is worth the mean over the next piece of its best reply, n pieces on, in place of the network's own word. That picks the training games' moves and makes the targets. [Checked](tests/tenahead.c): with nothing left out it agrees with every reply tried in full to 1.5e-7, one and two pieces ahead.
+- **Three pieces ahead on every board is too dear.** An update takes 0.4 s as it was, 1.3 s with n = 1, and 3.7 s with a narrow n = 2. So n = 2 looks only at the two best landings within 0.2 in the log, with the pruner keeping 80%, and only on boards worth at least 0.00002: 2.5 s. A board's target then looks three pieces on, counting its own piece.
+- **Two runs from `k2`,** kind deals, one core each for about 2.5 hours: n = 1, 6,000 updates, seed 201, and n = 2, 3,600 updates, seed 202. A rate of .001 falling over the last quarter, 1,000-update averages.
+- **Without search first:** the 400,000 development deals from 46,000,000, beside `k2`. **A run gains there** if it beats `k2` by over two errors, about 0.018 points.
+- **With search:** at 340 pieces [targets like these made play without search worse](RESULTS.md#self-play-that-learns-the-searching-players-values) and with search a little better. So a run also goes on to searching games unless it's behind `k2` by over two errors. There it plays `k2`, both without the ending taught, on the same 20,000 deals. **It passes** if it's ahead by over two errors.
+- **What this can't say:** ordinary training would have gained something in the same time, perhaps 0.01 points, and each kind has one run. A pass is a reason for a longer run with a control beside it, not a result by itself.
+
+**Then:** if 1 survives, the long run is worth it. If 2 gains more, the long run uses those targets. A larger network comes after.
+
+**Time:** the ending taught by about 11:15 UTC, 1 answered by about 12:50. The two runs trained by about 12:45, judged without search by about 13:05, and the searching games about an hour and a half after that.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.

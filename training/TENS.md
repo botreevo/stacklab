@@ -87,6 +87,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 45,000,000 | the third-piece player, 100,000: the test of its live %, and the late positions for the time limit |
 | 46,000,000 | networks without search: 400,000 (Turbo7) and 100,000 (Turbo4), development only |
 | 48,000,000 | Turbo7's confirmation |
+| 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
 | 57,000,000 | Turbo2's short playouts, 40,000 whole games |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.

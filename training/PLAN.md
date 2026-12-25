@@ -2649,6 +2649,8 @@ How large a handicap makes the player that aims to win and the same network aimi
 
 ## From random weights to a player that plays to win, as simply as possible (fixed 24 December, 22:04 UTC, before any game is scored)
 
+**Done:** [test 1 failed](RESULTS.md#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win), −1.2 ± 0.3 points against the +1.5 asked for. Test 2, the drops and the repeat weren't run. I swapped parts one at a time instead, and no single one explains it.
+
 [One command](RECIPE.md) makes a player for Tetrises from random weights, with nothing borrowed. What's the least to add so that it plays to win at 130 lines? Requested by the coordinator. Turbo6.
 
 **What today's win player is made of,** beyond a network for Tetrises with its pruner and table:

@@ -1587,6 +1587,46 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
 
+### The simplest way to a win player: failed, the recipe's network gains nothing from aiming to win
+
+**Aiming to win costs the [recipe's](RECIPE.md) network 1.2 ± 0.3 points of win share, where today's player gains over 2.** It needed +1.5. [The plan](PLAN.md#from-random-weights-to-a-player-that-plays-to-win-as-simply-as-possible-fixed-24-december-2204-utc-before-any-game-is-scored) was fixed first. The player is `simple-20261226` with a correction of its own (9,000 updates, 55 minutes with four fits at once) and a formula for the rival's final count, against its own Tetris-only self. 12,000 new deals, 130 lines, empty boards, up to three ahead, once:
+
+| | aiming to win | for Tetrises |
+|---|---:|---:|
+| win share over 50, luck out (the measure) | **−1.24 ± 0.26** | |
+| plain | −1.36 ± 0.44 | |
+| Tetrises | 24.08 | 24.53 |
+| topped out | 28.6% | 23.2% |
+| ms a move | 1.99 | 2.24 |
+
+Its price left it 11% short of its rival's time, a fault of the test. The match with today's best win player, the shorter trainings and the repeat weren't run.
+
+**Then I swapped parts to find the cause, and no single one explains it.** This is diagnosis on deals already used, the first 4,000 of the same. Each row is against the same network playing for Tetrises:
+
+| network | correction | price to aim to win | time, against its rival's | win share over 50, luck out | plain |
+|---|---|---:|---:|---:|---:|
+| recipe's | its own | .00116 | 0.89 | −1.3 ± 0.4 | −1.7 ± 0.8 |
+| recipe's | none | .00116 | 0.66 | −0.8 ± 0.4 | −1.2 ± 0.8 |
+| recipe's | none | .0005 | 1.56 | 0.0 ± 0.45 | −0.3 ± 0.7 |
+| recipe's | today's | .0005 | 2.34 | +0.7 ± 0.45 | +0.7 ± 0.8 |
+| today's | today's, and its forecast of the rival | .0017 | 1.15 | +2.2 ± 0.8 | +1.6 ± 0.8 |
+
+- **Not the fast build:** the ordinary one plays the same 40 games.
+- **Time matters but isn't enough.** With 1.56 times its rival's time and no correction it only draws level.
+- **Its own correction is weak.** The chance to reach a goal of 18, 20, 22, 24 or 26 Tetrises without search, 4,000 games for each, averaged over the five. This is what the correction is trained for:
+
+  | network | for Tetrises | no correction | 3,000 updates | 9,000 updates | today's correction |
+  |---|---:|---:|---:|---:|---:|
+  | recipe's, 20261226 | 57.5% | 59.0% | 57.7% | 61.3% | 61.9% |
+  | recipe's, 20261225 | | 59.4% | | 61.4% | |
+  | today's | 63.2% | 63.9% | | 68.9% | |
+
+  It adds 2.0 to 2.4 points on the recipe's two networks and 5.0 on today's. 3,000 updates are worse than none, so fewer updates look like the wrong thing to try.
+- **But a better correction isn't enough either.** Today's, with 2.3 times the time, gets +0.7 ± 0.45. That leaves the recipe's network itself as the likeliest reason for the rest, by elimination and not by a test.
+- **Reaching goals more often doesn't mean winning more.** Without search, 8,000 games each, luck out, the recipe's network gains +3.5 ± 0.3 with no correction and only +1.3 ± 0.3 with its own. Today's gains +1.1 ± 0.2 with none and +1.9 ± 0.3 with its own. I can't explain the first pair.
+- **Not tested:** the formula for the rival's count, with search. Without search the formula was used on both networks, and today's player still gained. Also untested are the pruner and stopping rule refitted to a win player, and a correction of its own with more time.
+- Every game: [the test](results/win/simple-win-test1.csv.gz), [the swaps](results/win/simple-win-swaps.csv.gz), [without search](results/win/simple-win-no-search.csv.gz), [the goals](results/win/simple-win-goals.csv.gz) (`new` is 20261226, `d` is 20261225, `old` today's; `p` plays for Tetrises, `0` has no correction, `3` and `9` thousand updates, `newold` today's correction on 20261226). Made by [`tools/simple_win.sh`](tools/simple_win.sh).
+
 ### Teaching the win player what its search sees further on: no gain
 
 **The taught player gains nothing: +0.0 ± 0.2 points of win share a game on 800 unread deals.** [The plan](PLAN.md#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1751-utc-before-any-label) asked for +0.5 before a race, so there wasn't one. The 95% interval ends at +0.4, against the 3.0 that [knowing one piece further exactly](#what-the-win-player-could-learn-from-its-own-search-3-points-at-most) would give.

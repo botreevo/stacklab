@@ -14,7 +14,7 @@ build(){
  mk A 16 340 "-DCOLF=0" "16 24 0 64"; mk B 16 500 "-DCOLF=0" "16 24 0 64"; mk C 16 340 "-DCOLF=0 $P" "16 24 0 64"; mk D 16 500 "-DCOLF=0 $P" "16 24 0 64"
  mk E 14 500 "-DROWF=22 -DCOLF=16 -DHID=48 $P" "14 22 16 48"
  mk H 16 1000 "-DCOLF=0" "16 24 0 64"
- mk J 16 500 "-DCOLF=0 -DEMPTY=8" "16 24 0 64"; mk K 16 1000 "-DCOLF=0 -DEMPTY=8" "16 24 0 64"
+ mk J 16 500 "-DCOLF=0 -DEMPTY=8" "16 24 0 64"; mk K 16 1000 "-DCOLF=0 -DEMPTY=8" "16 24 0 64" # K carries on from H's state
  for p in F:36000 G:72000; do mk ${p%:*} 16 500 "-DCOLF=0 -DLIFE=${p#*:} -DLIFEFROM=2400" "16 24 0 64"; done
  sed "s#^set -e; to=.*#to=$L/bin; cd $PWD#" tools/tenthousand/build.sh | bash; }
 one(){ o=$L/races/$1-$5-$6; [ -s $o.luck ] && return; export TIMES=$o.moves RACES=$6-$(($6+7)) PRICE=$4 PRUNE=99,.8 PRUNER_NET=$M/pruner/simple-20261224-medium.net ADAPT=$M/adaptive/simple-20261224-three-ahead.txt

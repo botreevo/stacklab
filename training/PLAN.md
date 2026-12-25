@@ -1193,7 +1193,7 @@ Asked by the coordinator, for [point 18, first target](#what-counts-decided-by-a
 
 **Result** (25 December, 09:52 UTC): [kind deals don't win, longer training passes narrowly](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones). Kind less even is +0.005 ± 0.006 points; the better kind less the start is +0.017 ± 0.008, or 3.2 ± 1.4% more tens. The long run hasn't been started: with no winner between the two kinds and so small a gain, what comes next is asked of the coordinator first.
 
-## Perfect tens: does a better network still help with search, and does looking ahead teach a better one? (fixed 25 December, 10:08 UTC, before any of its games)
+## Perfect tens: does a better network still help with search, and does looking ahead teach a better one? (fixed 25 December, 10:06 UTC, before any result of it was read)
 
 Asked by the coordinator in place of the long run, after [12,000 more updates gained 3 ± 1.4%](RESULTS.md#perfect-tens-longer-training-gains-a-little-kind-deals-no-more-than-even-ones) without search. Search alone doubles the tens, so what a network can learn from search may be the bigger prize. Turbo7.
 

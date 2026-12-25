@@ -4622,6 +4622,8 @@ By Turbo10, asked by the coordinator. [One command](RECIPE.md) makes a 340-piece
 
 **Limits:** two seeds. The recipe's networks have no columns, so today's fastest code can't play them: equal time counts that against them. No reserved blocks. It all stops for a 10,000-piece confirmation if one needs these cores.
 
+**Done, 25 December, 05:39 UTC: the mark is missed and the change doesn't earn its place.** The 340 recipe is 0.71 ± 0.09 behind the record player. Practising at 1,000 pieces is 1.86 ± 0.11 behind, 1.16 ± 0.14 worse than the 340 recipe ([results](RECIPE.md#practising-at-1000-pieces)).
+
 Programs: [`tools/simple.sh`](tools/simple.sh), [`tools/recipe1000.sh`](tools/recipe1000.sh).
 
 ## The longer-trained dials at 1,000 pieces, again (fixed 24 December, 22:40 UTC, before any of its races but six to try the program)

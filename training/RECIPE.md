@@ -729,7 +729,7 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 ##### The same players in today's record player's time
 
-**The 340 recipe, all three seeds, is 0.71 ± 0.09 Tetrises behind today's [record player](RESULTS.md#1000-pieces-confirmed) at 1,000 pieces, with search in equal time a move.** By the [plan](PLAN.md#the-simplest-from-scratch-player-for-1000-pieces-fixed-24-december-2223-utc-before-any-of-its-prices-training-or-races-but-a-throwaway-seed-to-try-the-programs) that's not within the 0.5 asked for. It's the starting line for the same recipe practising at 1,000 pieces, whose two seeds aren't raced yet.
+**The 340 recipe, all three seeds, is 0.71 ± 0.09 Tetrises behind today's [record player](RESULTS.md#1000-pieces-confirmed) at 1,000 pieces, with search in equal time a move.** By the [plan](PLAN.md#the-simplest-from-scratch-player-for-1000-pieces-fixed-24-december-2223-utc-before-any-of-its-prices-training-or-races-but-a-throwaway-seed-to-try-the-programs) that's not within the 0.5 asked for. [Practising at 1,000 pieces](#practising-at-1000-pieces) makes it worse.
 
 4,096 races each on blocks 700–715, where the record player's races are stored. Read once, on 25 December.
 
@@ -750,6 +750,33 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 - **Time a move against the record player's:** 1.002, 0.983 and 0.990, each ± 0.03, set before any race.
 
 [Every race with its luck](results/recipe-1000/races-record-time.csv.gz), [prices](results/recipe-1000/prices-record-time.csv), [the reading](tools/thousand/recipe.py), [`tools/recipe1000.sh`](tools/recipe1000.sh).
+
+##### Practising at 1,000 pieces
+
+**Practising 1,000-piece races in place of 340 (`PIECES=1000 tools/simple.sh`) costs 1.16 ± 0.14 Tetrises in races of 1,000 pieces, so it doesn't join the recipe.** Its two seeds are 1.86 ± 0.11 behind the record player, with search in equal time a move. For 1,000 pieces, use the 340 recipe as it is. The [rule was fixed beforehand](PLAN.md#the-simplest-from-scratch-player-for-1000-pieces-fixed-24-december-2223-utc-before-any-of-its-prices-training-or-races-but-a-throwaway-seed-to-try-the-programs), and all races were read once, on 25 December, 4,096 a player on blocks 700–715.
+
+| 1,000 pieces, with search | Seed 20261227 | Seed 20261228 | Mean of both | 340 recipe, mean of three | Record player |
+|---|---:|---:|---:|---:|---:|
+| **Tetrises, luck out** | 70.26 | 70.48 | **70.37** | **71.53** | **72.23** |
+| **Less the record player** | −1.97 ± 0.08 | −1.75 ± 0.08 | **−1.86 ± 0.11** | −0.71 ± 0.09 | |
+| The same, plain | −1.73 ± 0.17 | −1.71 ± 0.17 | −1.72 ± 0.15 | −0.41 ± 0.15 | |
+| NES score | 89,347 | 89,404 | 89,376 | 90,623 | 91,055 |
+| Tetris rate | 72.6% | 72.5% | | 74.3% | 74.6% |
+| Races ended early | 14.3% | 12.0% | 13.2% | 11.3% | 9.6% |
+| with over 340 pieces left | 1.6% | 1.5% | 1.5% | 2.1% | 2.1% |
+| with 20 to 340 left | 4.1% | 4.0% | 4.0% | 3.4% | 3.1% |
+| with under 20 left | 8.7% | 6.5% | 7.6% | 5.8% | 4.4% |
+| Races with no Tetris | 2 | 1 | | 2, 0 and 2 | 0 |
+
+- **It does what it was meant to:** fewer deaths with over 340 pieces left than either other player. In the plain gap, races where one of the two dies that early favour it over the record player by 0.24.
+- **It pays for that everywhere else.** 1.59 of the plain 1.72 is lost in races both players finish. Deaths with 20 to 340 left cost another 0.15 and under 20 left 0.22.
+- **Likely why, not tested:** what's still to come is three times as large and as noisy, so the same 105,600 updates teach close choices less well. Longer training or a stronger start might change that.
+- **It doesn't collapse in the opening.** 14 and 15 deaths a million in the first 300 pieces, against 23 for the record player. Turbo15's plan of 1,000 had 1,490, in 10,000-piece races after 52,800 updates. Empty boards did come back in practice here: `empty_visits` for seed 20261227 left 64 after about 4,200 updates and reached 130 by 52,800 and 272 by the end.
+- **Time a move against the record player's:** 1.009 and 1.013, each ± 0.014.
+- **Cost:** 9.2 and 6.7 core-hours held, before setting the price, on machines of different speed. The 340 recipe takes about 6.4.
+- **Limits:** two seeds, one training length. Turbo8 trained the second seed.
+
+[Networks, pruners, tables and the time of every part](results/recipe-1000), [every race with its luck](results/recipe-1000/races-record-time.csv.gz).
 
 ##### The same players at 10,000 pieces
 

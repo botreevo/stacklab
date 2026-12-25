@@ -1359,6 +1359,8 @@ By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search]
 
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
+**Not run (dropped by the coordinator, 25 December, 20:18 UTC):** Turbo3 found no reason to swap networks in the app. No hunt of it was played but 60 to test the program. `DEALMODEL` and `TWIN` work, if it's wanted later.
+
 By Turbo6, for Turbo3 and the coordinator. Stackery would carry one network in place of two if `ten-ending-3` could deal hunts as `ten-ending-2` does. The [approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) and its strengths stay as they are.
 
 - **Two dealers, one player.** The player is `ten-ending-3` with 1.5 ms of search, the same in every hunt and never told of luck. The dealer is one network or the other (`DEALMODEL` in [`src/pushten.c`](src/pushten.c)). Same draws, paired by hunt. Third from last as approved.

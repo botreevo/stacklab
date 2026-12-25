@@ -253,6 +253,13 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 **The long run (fixed 18:18 UTC, before any of it is trained).** Columns seeds 7 and 8 go on at the same rate, one core each, from 30,000 updates to 10 core-hours. Two cores are idle beside them, so rows only goes on too, from 96,000 updates to 10 core-hours, which tests the choice of shape again at no cost in time. All four are read at their last saved network before 10 core-hours, on the same 400,000 deals. Those deals chose the shape, so they serve for the curve and not as a claim.
 
+**Changed 20:31 UTC, before any network past 5 core-hours has been scored, with search or without.** Networks for perfect tens are now [picked by games with search](#what-counts-decided-by-andrew-23-december-sydney). So, where this differs from the above, this counts:
+
+- All four networks at 10 core-hours play today's full search on the 20,000 deals from 50,000,000, luck out, paired. The 400,000 deals without search are still scored for the curve and to spot a broken run, and decide nothing.
+- **The shape is open again.** The choice at 5 core-hours was made without search. Turbo6 is playing the two columns networks from there with search, beside my rows only. The shape whose two seeds' mean is ahead at 10 core-hours, with search, by more than two joint standard errors is the recipe's. If neither is, it's rows only, the simpler one. The reading at 5 is reported and doesn't decide.
+- **Another doubling, to 20 core-hours,** is trained if that shape's mean at 10 is ahead of its own mean at 5 with search by more than two joint standard errors. If it isn't, more hours aren't buying enough to see, and the recipe is the shorter one.
+- **My pick for the final test** is the network with the most perfect tens with search on those deals. It's chosen as the best of several, so its figure there isn't a claim. The final test's is.
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
 **Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).
@@ -265,7 +272,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 So 4.9 core-hours from random weights is level with `d1`. Seed 8 is the best of the seven here, but it's the best of several on development deals, so its lead will shrink on fresh ones. The seeds differ by 0.044 ± 0.027, which is as large as the gain on today's player, and two seeds say little about a third. Without search seed 8 led seed 7 by about the same (0.558 against 0.511), so there the cheap score pointed the right way.
 
-**Then, planned but not fixed:** another doubling, to 20 core-hours, if 10 is still a gain on 5. The last ten pieces need no lesson, as the player counts them out.
+The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
 

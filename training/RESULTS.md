@@ -444,15 +444,16 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 | Choosing between near ties by | Time a landing, ms | More tens, % of all | Choices changed |
 |---|---:|---:|---:|
-| 8 playouts of six pieces, weighed with today's value | 12 | 0.7 ± 1.9 | 10% |
-| 16 | 25 | 1.8 ± 2.5 | 16% |
-| **24** | **37** | **2.3 ± 2.7** | **18%** |
+| 8 playouts of six pieces, weighed with today's value | 22 | 0.7 ± 1.9 | 10% |
+| 16 | 34 | 1.8 ± 2.5 | 16% |
+| **24** | **47** | **2.3 ± 2.7** | **18%** |
 | Three pieces ahead with next to no pruning, alone | 37 | 3.7 ± 1.8 | 10% |
 | The same, weighed with today's value | 46 | 2.5 ± 1.8 | 9% |
 | 24 playouts and that | 84 | 2.3 ± 2.4 | 16% |
 
-- **Not proof of no gain.** The errors came out wide, so 5% isn't ruled out. But nothing here beats today's choice clearly, and for the same time looking wider does no worse than playouts.
-- **Why less than before:** the 9% came from places where two searches had disagreed, and was the best of three kinds of playout.
+- **Times** include today's value, 9 ms, where it's weighed in.
+- **Not proof of no gain.** The errors came out wide, so 5% isn't ruled out. But nothing here beats today's choice clearly, and looking wider does no worse in the same time or less than playouts.
+- **Why less than before, probably:** the 9% came from places where two searches had disagreed, and was the best of three kinds of playout.
 - **Late near ties don't matter much.** From 12 to 49 to come, 24 playouts gain 0.05 ± 0.5% in all. The rest, and nearly all the noise, is from 50 to 100 to come.
 - **The wider search's 3.7% isn't a finding.** It's 2 errors, one of several ways tried, and the plan set no rule for it. Turbo3's map of tens against time already has players that look about that wide, in whole games.
 - **Other weights change nothing.** A pair for each stretch gives 24 playouts 0.8 ± 2.8%. It decided nothing, by the plan.

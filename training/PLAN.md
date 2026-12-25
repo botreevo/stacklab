@@ -5050,6 +5050,25 @@ A game that gets to the third from last counts with its exact chance, not as 0 o
 
 **Done, 04:13 UTC:** [strengths and perfect tens](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it). Two changes on the way. The curve became a polynomial of degree 6, as a cubic missed the hunts by up to 2.6%; that was before any game at the table's strengths. And points at -1 and -8 missed the check by 3.2 and 3.0% on 500 games, just over the 3% allowed, so every level below 0 was played again on 2,000 other games, where all are within 1.7%. The strengths weren't changed for it.
 
+## A trained dealer for hunts: the chance of a ten when luck is present (fixed 25 December, 08:10 UTC, before any training that counts)
+
+By Turbo5. **Andrew's brief, 25 December:** the dealing rule is right as it is. What's missing is the chance it goes by: "we set the luck and we fine-tune the network to figure out what is the probability of achieving a myth using the original network, but with this luck setting. This is a training that needs to feed back into itself." The player stays blind to luck and trains only on even pieces.
+
+- **P_L(board):** the chance of a ten when all that's still to come is dealt at level L by this same dealer, to the usual player. The approved design uses the chance under even dealing instead.
+- **Two contenders, equal until played:** x = strength x ln P_L, with the design's floor, and x = strength x P_L. Each less the average over the seven, and each with an estimate trained and settled under its own dealing. "Maybe regular probability without log will be better once we have this other modification [...] This is a research question to answer." The last three pieces are as in the design.
+- **The estimate:** ln odds of P_L = those of the ten network's own chance + a correction that fades to 0 at level 0. The correction is a small network on the ten network's frozen last hidden layer (64 numbers), ln of its chance, the pieces to come and the level: two layers of 32, 3,395 weights with two outputs that only serve training. **Untrained, the first contender is the approved design,** and it is where training starts.
+- **Training:** a board's aim is the sum over the seven pieces of the odds this dealer gives times P_L after each, by a copy that follows slowly. It waits for no rare tens, there's no price on push, and since every kept deal is drawn a level at random from 0.5 to 22, one set of hunts serves every level. It works back from the end of the hunt, where the chances are known.
+- **The strength** is one smooth curve of the level, moved while training until the push is 0.0425 x level, then checked by play.
+- **Rounds:** practice hunts by the usual player, each at a random level, dealt by the dealer so far; train; again. It has settled when a round changes the tens at no level by more than two errors.
+- **First look:** both contenders, the approved design, and odds of 1 + K q, on the same 2,000 hunts a level from 620,000 on, at +1, +2, +5, +10 and +20, at the same push. **The count that matters** comes after, once, on 10,000 hunts a level from 700,000 on, where the design is stored already.
+- **Beside it:** how true P_L is against what happened, where the push falls, luck dealt, size, time a deal, training cost, rounds to settle. If time allows, a whole fine-tuned copy of the ten network, to see what the small correction loses.
+
+**An earlier version is dropped, 08:05 UTC:** a worth of tens less a price on push, with the best xs for it. Its training blew up in every try: picking the best of its own errors, it came to believe in them. Nothing from it was played.
+
+**So is the three-way comparison in the section below,** before any of its games. 1 + K q now only plays as a comparison here.
+
+[`src/dealernet.h`](src/dealernet.h), [`src/dealertrain.c`](src/dealertrain.c), and `WORTH=net` in [`src/pushten.c`](src/pushten.c).
+
 ## Luck in hunts by the chance itself: odds of 1 + K q (fixed 25 December, 06:40 UTC, before any game with this rule)
 
 By Turbo5, asked by the coordinator: the first candidate under [target B](#what-counts-decided-by-andrew-23-december-sydney). Does it make more perfect tens than [the approved design](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) for the same push?

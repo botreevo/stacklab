@@ -2950,6 +2950,25 @@ By Turbo5, asked by the coordinator. The dealers don't change and still read the
 - **Runs away** means a 95th percentile of 1 in N over twice that with the strong player.
 - **Reported:** tens, 1 in N, noticeable deals, the strongest deal. No rule is changed after.
 
+**None of the three breaks with a weaker player, and their order stays much the same (25 December, 12:25 UTC).** The one mark missed: at +10 the K curve's 95th percentile of 1 in N more than doubled, from 418 to 983 without search and 1,200 with slips. That's "runs away" by the rule above, though it's still the lowest of the three.
+
+| Level | Rule | Tens, %: strong | No search | Slips | 1 in N, strong: typical, 95th | 1 in N, slips | Noticeable deals: strong, slips | Strongest deal's push: strong, slips |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| +2 | approved | 4.9 ± 0.6 | 3.3 ± 0.5 | 2.2 ± 0.4 | 1.18, 6.15 | 1.08, 5.2 | 0, 0 | 0.37, 0.36 |
+| +2 | push budget | 7.0 ± 0.7 | 3.3 ± 0.5 | 2.0 ± 0.4 | 1.16, 6.87 | 1.11, 5.33 | 1, 1 | 0.32, 0.30 |
+| +2 | K curve | 11.3 ± 1.0 | 8.1 ± 0.8 | 4.3 ± 0.6 | 0.888, 15.1 | 0.934, 1.69 | 0, 0 | 0.07, 0.04 |
+| +5 | approved | 24.6 ± 1.2 | 18.6 ± 1.1 | 11.2 ± 0.9 | 5.2, 204 | 2.43, 149 | 3, 2 | 0.88, 0.86 |
+| +5 | push budget | 41.4 ± 1.4 | 36.8 ± 1.4 | 20.5 ± 1.2 | 17.1, 789 | 6.84, 712 | 9, 7 | 0.82, 0.76 |
+| +5 | K curve | 47.3 ± 1.6 | 37.7 ± 1.5 | 20.9 ± 1.3 | 0.96, 120 | 1.02, 138 | 3, 0 | 1.00, 0.21 |
+| +10 | approved | 82.5 ± 1.1 | 74.3 ± 1.3 | 44.1 ± 1.5 | 101, 2.74e+03 | 61.9, 4e+03 | 7, 6 | 1.94, 1.79 |
+| +10 | push budget | 96.8 ± 0.5 | 94.1 ± 0.7 | 56.9 ± 1.5 | 6.06e+04, 4.39e+06 | 1.32e+04, 7.28e+06 | 17, 17 | 1.98, 1.50 |
+| +10 | K curve | 91.3 ± 0.9 | 86.7 ± 1.1 | 52.7 ± 1.6 | 140, 418 | 85.4, 1.2e+03 | 9, 8 | 4.45, 3.55 |
+
+- **The approved design's push a deal** stays within 5% of the level's with every player. **The push budget** is never over its budget. A hunt that dies early leaves more unspent: at +10, 7% with the strong player and 25% with slips.
+- **The K curve spends less on a weaker player overall:** at +5 an average luck of 1.66, 1.46 and 0.89. Its chance falls when the player spoils a board, and it stops paying. Where the hunt is still alive at +10 it pays again to put a slip right, which is where the longer tail comes from.
+- **Slips cost every rule about half its tens, and more of the K curve's lead.** At +5 the K curve and the push budget end level, 20.9 ± 1.3 and 20.5 ± 1.2%, with 11.2 ± 0.9% for the approved design. No search costs far less.
+- [All figures](results/luck/trained/weaker-player.csv).
+
 ## Perfect tens: does a larger network help? (fixed 25 December, 12:25 UTC, before any of it is trained but a timing of 100 updates)
 
 By Turbo5, asked by the coordinator, and split with Turbo7: it keeps today's shape, longer training and targets from further ahead. This is size only: 115,670 weights (24 channels, 36 / 24 / 96) against 51,898.

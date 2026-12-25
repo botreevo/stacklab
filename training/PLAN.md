@@ -6184,6 +6184,8 @@ A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. 
 - **A network passes** if it saves at least 1.5 pieces by over three standard errors, and its share topped out isn't above the rule's by over two standard errors.
 - **The one with the fewest pieces to a finish among those that pass goes to the app.** If none does, the rule is the answer.
 
+**Read out 25 December, 23:33 UTC: both new seeds pass.** 1.9 ± 0.2 pieces fewer to a finish than the rule's player, and topped out 0.7% against 2.1%. The first round's network, given the price only in play, saves 3.2 ± 0.2, but tops out in 2.5%, 2.9 standard errors above the rule's, so it fails that part. Seed 2 goes on to the next test as the priced one, by 0.01 of a piece. [The test](results/race-to-ten/second-test.csv).
+
 ### Messy boards, and an honest number of pieces (fixed 25 December, 23:03 UTC, before the training below and before any game of its tests)
 
 The race network is also to advise people, whose boards are often messy, and self-play from an empty board hardly ever visits those. A look at 1,500 games of the first network from boards made by careless play, with 1 to 10 Tetrises to go, found one that played on for 509 pieces while it kept saying 50 to 70 were to come.

@@ -5676,7 +5676,7 @@ By Turbo5, asked by the coordinator: the first candidate under [target B](#what-
 
 **Changed, 25 December, 07:35 UTC, with K fitted and before any game of the comparison:**
 
-- **The app doesn't wait for this.** By Andrew's choice Stackery already has 1 + K q at +1 to +5, with K = 6.2, 16, 30, 48 and 72, and the design from +6. On the 3,000 games those give the push to within 3% at +1 and 1% at +2 to +5.
+- **The app doesn't wait for this.** It keeps the approved design at every level.
 - **A third rule joins on the same games, at +1, +2, +5 and +10:** Turbo8's x = a q / (q + c), less its average, a = 1.75 + level / 4, c set by play at nine levels from +1 to +12 on the games from 600,000 on. It's judged against the design by the rule above, at those four levels.
 - **The weaker player comes last.** Rates of tens inform; a level is its push.
 - K for the comparison: 6.0, 15.9, 72.7, 414 and 30,500.

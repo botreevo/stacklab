@@ -48,6 +48,11 @@ What the parallel training sessions are working towards, and the rules that keep
         - The player stays blind to luck and is trained on even pieces only.
         - Points games and levels below 0 do the same with the worth of a board in place of ln P.
         - Hand-made formulas and dealers with a price on push are yardsticks only. P itself in place of its logarithm runs beside it for comparison.
+    - **The same push every game (Andrew, the same day, newest).** "I want to modify this to ensure that we always have the same amount of push per game instead. [...] on move 100, we want some factor of 1% of our remaining budget. And then, at move 50, we'll have that same factor for 2% of the budget, and so on. [...] It could be something else which needs like a little solver or something like that. Not a model, but just like a little numerical solver."
+        - Each hunt starts with a budget of 100 x (0.0425 L)², and a deal spends the mean of its x². The level is only the starting budget, so it stays one formula.
+        - Read here as the same budget for every hunt, some of it perhaps unspent when the ten is lost early. That reading isn't confirmed yet.
+        - Being compared on paper: a share of 1 in the pieces left times a factor; a share by the square of how much the deal matters; the full solve with the budget as part of the state; and the averaged push. Endless play has no last piece, so it needs its own proposal.
+        - An estimator may then need the budget left as an input in place of the level.
     - **From scratch, for both (Andrew, the same day):** "As always, learning to train those things effectively from scratch is also an important auxiliary goal." So each target also gets a simple recipe from random weights: the perfect-ten player, and any network a better way of dealing needs. Give its training cost and its gap to the best known, as at 340 pieces.
 19. **C. A shared reading of the board (Andrew's idea, 25 December Sydney):** "I also think that a shared board representation across models is an idea that I'm guessing hasn't been tried. So that all of our different strongest models could share a layer, so train a good layer which provides the features that are important for pursuing different kinds of goals, and then we train an extra layer or two on top of that for each particular purpose."
     - **What comes closest so far.** It hasn't been tried as such. Small parts trained on top of a finished network work for playing to win. For restarts, a simple sum over the last layer gave no easy gain at 7 to 9. One network of the usual size for all ten goals couldn't make ten and do the other goals well too. Two networks made of the same everything but the output lost their points output within 300 updates in one try, and worked well in another (points and the risk of dying). The 340 record network plays the 130-line and endless games as it is, but dies far sooner than an endless one.
@@ -4330,10 +4335,13 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 - **How many go on:** the fewest that keep nine tenths of the gain of 24.
 - **Whole games follow** if that player gains 5% or more by more than two errors. Under 3% it's closed. In between, the coordinator hears both figures and decides.
 
-**2. Games.** The deals from 42,000,000 on, 100,000 of them, which today's player has already played (1.102%). Exact chances, paired by deal, read once when all are in. The error is about 0.011 points, 1% of all tens, so a gain of 5% would be five errors.
+**2. Games** (changed at 08:03 UTC, before any that count and before any position was judged; the coordinator had asked for something cheaper). The first plan was 100,000 deals from 42,000,000 with a repeat on fresh ones, 14 hours a player with 24 playouts.
 
-- **It's a better player** if it gains more than three errors. Then it's repeated on fresh deals, 46,000,000 on, and the figure from those is the one to quote.
-- **At equal time:** the rival, set to take the same time a move within 3%, plays the same deals. The playouts are the better use of the time if they lead it by more than two and a half errors. If not, that is said beside any gain.
+- **The luck of the pieces is taken out of each game** (`LUCK=1` in [`src/tenplay.c`](src/tenplay.c)): over the moves, how much better the dealt piece's best landing is than the mean of all seven's, by the network. Its mean is 0 for any player, so nobody is favoured. Turbo3's [`src/tentime.c`](src/tentime.c) does the same. On 2,000 deals kept for development (59,000,000 on), the spread of a deal's difference between two players falls from 4.0 to 2.0 points for playouts against today, and from 3.4 to 1.7 for the rival. So a deal does the work of about four (3.2 to 4.8).
+- **Deals:** 40,000 fresh ones, 46,000,000 on, played by all three players: today's, the one with playouts, the rival. Paired by deal, luck out, read once when all are in. The error is about 0.010 points, 0.9% of all tens, so a gain of 5% would be five errors. All settings come from the positions, so nothing is picked on these games and no repeat is needed.
+- **It's a better player** if it gains more than three errors.
+- **At equal time:** the rival takes the same time a move within 3%. The playouts are the better use of the time if they lead it by more than two and a half errors. If not, that is said beside any gain. If Turbo3 has found a better search for that time by then, it's the rival.
+- **Cost:** 9 to 13 hours of four cores for all three, by the number of playouts.
 - First, 200 games without the new option have to be the stored ones byte for byte.
 
 **A phone:** in JavaScript a playout takes about 28 times as long, so 3 seconds leave a fast computer about 24 for a usual tie and a phone slowed 6 times about three. So a player with 8 or more is for fast computers as it stands, and a phone would need cheaper playouts. A stronger player that's too slow is still a result.
@@ -5084,6 +5092,25 @@ Andrew has approved a design for luck. This measures two things it needs. Nothin
 A game that gets to the third from last counts with its exact chance, not as 0 or 1. One command, run again to go on: [`tools/pushluck.sh`](tools/pushluck.sh), with `ten3`.
 
 **Done, 04:13 UTC:** [strengths and perfect tens](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it). Two changes on the way. The curve became a polynomial of degree 6, as a cubic missed the hunts by up to 2.6%; that was before any game at the table's strengths. And points at -1 and -8 missed the check by 3.2 and 3.0% on 500 games, just over the 3% allowed, so every level below 0 was played again on 2,000 other games, where all are within 1.7%. The strengths weren't changed for it.
+
+## A trained dealer for hunts: the chance of a ten when luck is present (fixed 25 December, 08:10 UTC, before any training that counts)
+
+By Turbo5. **Andrew's brief, 25 December:** the dealing rule is right as it is. What's missing is the chance it goes by: "we set the luck and we fine-tune the network to figure out what is the probability of achieving a myth using the original network, but with this luck setting. This is a training that needs to feed back into itself." The player stays blind to luck and trains only on even pieces.
+
+- **P_L(board):** the chance of a ten when all that's still to come is dealt at level L by this same dealer, to the usual player. The approved design uses the chance under even dealing instead.
+- **Two contenders, equal until played:** x = strength x ln P_L, with the design's floor, and x = strength x P_L. Each less the average over the seven, and each with an estimate trained and settled under its own dealing. "Maybe regular probability without log will be better once we have this other modification [...] This is a research question to answer." The last three pieces are as in the design.
+- **The estimate:** ln odds of P_L = those of the ten network's own chance + a correction that fades to 0 at level 0. The correction is a small network on the ten network's frozen last hidden layer (64 numbers), ln of its chance, the pieces to come and the level: two layers of 32, 3,395 weights with two outputs that only serve training. **Untrained, the first contender is the approved design,** and it is where training starts.
+- **Training:** a board's aim is the sum over the seven pieces of the odds this dealer gives times P_L after each, by a copy that follows slowly. It waits for no rare tens, there's no price on push, and since every kept deal is drawn a level at random from 0.5 to 22, one set of hunts serves every level. It works back from the end of the hunt, where the chances are known.
+- **The strength** is one smooth curve of the level, moved while training until the push is 0.0425 x level, then checked by play.
+- **Rounds:** practice hunts by the usual player, each at a random level, dealt by the dealer so far; train; again. It has settled when a round changes the tens at no level by more than two errors.
+- **First look:** both contenders, the approved design, and odds of 1 + K q, on the same 2,000 hunts a level from 620,000 on, at +1, +2, +5, +10 and +20, at the same push. **The count that matters** comes after, once, on 10,000 hunts a level from 700,000 on, where the design is stored already.
+- **Beside it:** how true P_L is against what happened, where the push falls, luck dealt, size, time a deal, training cost, rounds to settle. If time allows, a whole fine-tuned copy of the ten network, to see what the small correction loses.
+
+**An earlier version is dropped, 08:05 UTC:** a worth of tens less a price on push, with the best xs for it. Its training blew up in every try: picking the best of its own errors, it came to believe in them. Nothing from it was played.
+
+**So is the three-way comparison in the section below,** before any of its games. 1 + K q now only plays as a comparison here.
+
+[`src/dealernet.h`](src/dealernet.h), [`src/dealertrain.c`](src/dealertrain.c), and `WORTH=net` in [`src/pushten.c`](src/pushten.c).
 
 ## Luck in hunts by the chance itself: odds of 1 + K q (fixed 25 December, 06:40 UTC, before any game with this rule)
 

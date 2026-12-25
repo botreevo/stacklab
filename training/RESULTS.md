@@ -8186,27 +8186,49 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 #### Simple rules for luck in hunts, on paper
 
-**x = a q / (q + c), with a = 1.75 + level / 4, makes the most tens of the short formulas tried for +1 to +12: 36% at +5 against 25% for the approved rule. Above +12 the approved rule stays ahead.** q is the chance of a ten the piece leaves, and x is less its average over the seven. Third from last, a type that works gets a / (1 + c) and one that doesn't gets 0. These are numbers from a model, not games: in the approved rule the model was within about 6% of what play gave from +1 to +10.
+**x = a q / (q + c), with a = 1.8 + 0.2 L + 0.0055 L², makes the most tens of the short formulas tried at +5: 37% against 25% for the approved rule. It's one smooth formula for +1 to +20, but it levels off at 95% from +14, behind the approved rule.** L is the level, q the chance of a ten the piece leaves, and x is less its average over the seven. Third from last, a type that works gets a / (1 + c) and one that doesn't gets 0. These are numbers from a model, not games; for the approved rule the model was within about 6% of what play gave from +1 to +10.
 
 % perfect tens at a push of 0.0425 x level:
 
 | Level | c | This rule | 1 + K q | The approved rule |
 |---:|---:|---:|---:|---:|
-| +1 | 0.2373 | 5.2 | 5.1 | 2.2 |
-| +2 | 0.0886 | 11.2 | 10.5 | 4.8 |
-| +3 | 0.0501 | 18.6 | 16.6 | 9.4 |
-| +4 | 0.0336 | 27.1 | 23.5 | 16.2 |
-| +5 | 0.0248 | 36.4 | 30.5 | 25.1 |
-| +6 | 0.0191 | 46.2 | 38.2 | 36.1 |
-| +8 | 0.0114 | 66.3 | 53.9 | 60.0 |
-| +10 | 0.0059 | 83.2 | 69.2 | 80.3 |
-| +12 | 0.0026 | 91.6 | 82.4 | 90.7 |
+| +1 | 0.2396 | 5.2 | 5.1 | 2.2 |
+| +2 | 0.0852 | 11.2 | 10.5 | 4.8 |
+| +3 | 0.0466 | 18.6 | 16.6 | 9.4 |
+| +5 | 0.0225 | 36.7 | 30.5 | 25.1 |
+| +8 | 0.0116 | 66.2 | 53.9 | 60.0 |
+| +10 | 0.0076 | 82.5 | 69.2 | 80.3 |
+| +12 | 0.0047 | 92.3 | 82.4 | 90.7 |
+| +15 | 0.0025 | 95.1 | 93.4 | 96.6 |
+| +20 | 0.0012 | 95.1 | 97.1 | 98.5 |
 
-- **1 + K q** as odds is x = ln(1 + K q). With a factor in front, a x ln(1 + K q), a = 0.5 is best to +6 (35.9% at +5) and larger ones above; it's still behind this rule from +5 up.
-- **A gentler power of q** was tried too, x = a q^m / (q^m + c^m) with m = 0.5 and 0.7, on a grid of a. It wasn't clearly better anywhere from +1 to +12, and stayed behind the approved rule above.
+- **1 + K q** as odds is x = ln(1 + K q). With a factor in front, a x ln(1 + K q), a = 0.5 is best to +6 (35.9% at +5) and larger ones above; it's still behind this rule from +5 to +12.
+- **A gentler power of q,** x = a q^m / (q^m + c^m) with m from 0.5 to 0.85, gains at most 1.5 points at +20 and nothing clear below +15.
 - **A rule that looks at all seven at once,** x = b p (V - the average of V), with V = (1 + K) q / (1 + K q) and p the odds it leads to, makes about 47% at +5. It has to be solved by repeating it.
 
 [This rule by level](results/luck/strengths/simple-rule-bend.csv), [every setting tried](results/luck/strengths/simple-rules-paper.csv), [`tools/simpledeal.py`](tools/simpledeal.py).
+
+#### The approved rule with the chance under its own luck
+
+**If P is the chance of a ten when the rest of the hunt is dealt by this same dealer, x = strength x ln P makes far fewer tens than the approved rule, whose P is the fair chance: 38% against 80% at +10.** The push is the same. P comes from a table by fair chance and pieces to come, so a network that sees the board could do somewhat better.
+
+% perfect tens at a push of 0.0425 x level:
+
+| Level | Approved, ln of the fair chance | ln P | P, no logarithm | ln(P / (1 - P)) | ln P, played | P, played |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 2.2 | 2.2 | 5.2 | 4.1 |  |  |
+| +2 | 4.8 | 4.7 | 11.4 | 8.8 |  |  |
+| +5 | 25.1 | 18.1 | 36.4 | 26.5 | 17.7 ± 1.1 | 34.9 ± 1.4 |
+| +10 | 80.3 | 39.9 | 67.3 | 54.9 | 37.9 ± 1.5 | 62.7 ± 1.5 |
+| +20 | 98.5 | 62.9 | 87.8 | 99.7 |  |  |
+
+The first columns are on paper; the played ones are 1,000 hunts each on deals 630,000 on, with pushes up to 6% under the level's. The approved rule made 24.5 and 80.2% in 10,000 other hunts.
+
+- **Why, as I read it:** under strong luck a good board has a high P whichever piece comes, so its logarithm hardly tells the pieces apart. The push goes to boards that are nearly lost instead. The fair chance keeps telling pieces apart on good boards.
+- **There's one answer.** P with n pieces to come needs only P with fewer, so going back from the last piece solves it. Repeating from the fair chance swings and then settles: at +10 the tens go 93, 21, 49, 40, 38, 40% and hold to 0.1 from round 9.
+- **The floor matters a lot.** At +10, ln P makes 28% with a floor of 0.00001 of the best piece, 40% at 0.001 and 53% at 0.1.
+
+[On paper](results/luck/strengths/own-luck-paper.csv), [round by round](results/luck/strengths/own-luck-rounds.csv), [played](results/luck/strengths/own-luck-played.csv), [`tools/selfdeal.py`](tools/selfdeal.py).
 
 #### Luck counted as push
 

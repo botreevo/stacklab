@@ -1155,10 +1155,10 @@ Asked by the coordinator, for [point 18, first target](#what-counts-decided-by-a
 
 **First check: does it teach faster than training longer in the old way?**
 - **Four runs,** one core each, from `ten-18000-avg1000.bin` with a fresh optimiser: even deals and kind deals, seeds 101 and 102. 12,000 updates at a rate of .001, falling to 3% over the last 3,000, and the 1,000-update average is what's judged. Everything else is as that network was trained (a trace of .5).
-- **Judged without search,** by the exact chance of ten from 10 to come (`tenplay`, look 0), on the same 400,000 development deals from 40,000,000, beside the network they start from. The error is about 1.2% of the tens for a network.
+- **Judged without search,** by the exact chance of ten from 10 to come (`tenplay`, look 0), on the same 400,000 development deals from 46,000,000 (changed 07:17 UTC from 40,000,000, which others have used; nothing was judged yet), beside the network they start from. The error is about 1.2% of the tens for a network.
 - **Kind deals win** if their two runs together make more tens than the even two by over two errors of the paired difference. **Longer training pays** if the better kind beats the start by over two errors.
 - **Then:** the winner is trained much longer, about 100,000 updates, and only after that is a larger network tried. If neither gains, the network isn't what holds the tens back at this size, and the next try is teaching from the values three pieces ahead, or from six-piece playouts ([TENS.md](TENS.md)).
-- **What decides in the end** is the full player: its search and its time, the ending counted, on the 100,000 deals from 42,000,000 where today's player's games are stored, once for each network picked, then confirmed on fresh deals from 46,000,000. A gain of 5% is five errors there. A gain without search may shrink with it, so nothing is claimed before that.
+- **What decides in the end** is the full player: its search and its time, the ending counted, on the 100,000 deals from 42,000,000 where today's player's games are stored, once for each network picked, then confirmed on fresh deals from 48,000,000. A gain of 5% is five errors there. A gain without search may shrink with it, so nothing is claimed before that.
 - **Time:** trained by about 09:00, judged by about 09:30 UTC.
 
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)

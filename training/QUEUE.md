@@ -28,7 +28,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo12 | **A price of 30 on dying on three new seeds,** by Turbo15's plan; training since 06:13 | Stops when this is done. Three more seeds wait | ~10:30 on the 25th |
 | Turbo13 | Finished and stopped: the new perfect-ten player, with a 3-second limit | Nothing, until Andrew says so | done |
 | Turbo14 | **Stopped, waiting for word from Andrew.** Done: how small the 40% endless network can be. None shown to match 115,670 weights in equal time; 51,898 not settled, 0.79 times the life (0.58 to 1.07); 13,342 makes 7.0M Tetrises a life | Nothing queued. Unplayed: seeds 73 to 80 for 51,898, and a second network that size | Stopped, 25th |
-| Turbo15 | **The simplest from-scratch recipe for 10,000 pieces:** practice games that start again from an empty board, and the cause of the plan-1,000 collapse. Done: the plan of 500 at 105,600 updates is 51.5 ± 2.3 Tetrises behind the record player, no clear gain over half the training | Stops when this is done. Races of Turbo10's two networks at 10,000 pieces wait | ~10:15 on the 25th |
+| Turbo15 | **Stopped, waiting for word from Andrew.** Done: [where the simplest 10,000-piece recipe stands](RECIPE.md#where-the-simplest-10000-piece-recipe-stands): a plan of 500, 55 ± 7 Tetrises behind the older record player on three new seeds. Practising from empty doesn't help it (−9.9 ± 3.4, one seed) | Nothing queued. Not run: Turbo10's two plan-1,000 networks at 10,000 pieces | Stopped, 25th |
 
 The older Turbostack session, now labelled (old), stays idle by Andrew's choice. It can answer questions about the earlier training.
 

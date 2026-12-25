@@ -195,6 +195,10 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
 
 **Is never giving up the cure? (fixed 08:28 UTC, before these networks exist)** Four new rows-only networks, seeds 3 to 6, 4,800 updates of Tetrises as before. Each is then trained for tens for 1,000 updates twice, with `TENQUIT` as it is and at 0. A run is alive if updates 901 to 1,000 have at least 20 live endings. `TENQUIT=0` goes into the recipe if it's alive on all four. If it isn't, longer training for Tetrises is tried next, on the ones that died.
 
+**Read 08:57 UTC: it helps and isn't the cure.** Alive with `TENQUIT=0`: 2 of 4 (seeds 5 and 6, with 88 and 116 live endings in the last 100 updates). As it was: none of 4. Seeds 3 and 4 died both ways.
+
+**Two more tries, on seeds 3 and 4, both with `TENQUIT=0` (fixed 09:00 UTC, before either is run):** (1) `TENGROW=1000` in `src/zen.c`: games of 20 pieces first, which need one clean Tetris to reach the exact table, growing to anything from 20 to 100 over 1,000 updates. (2) The same networks after 9,600 updates of Tetrises and not 4,800. 1,500 updates of tens each, alive as before by the last 100. A way that's alive on both is then tried on four fresh seeds, and all four must live for it to go in the recipe. If both ways are, the shorter games go first, as they cost nothing.
+
 **Then, planned but not fixed:** kind deals against even ones from random weights, two seeds each at equal core-hours. The winner is trained until its curve flattens, with the network scored at each doubling of core-hours, and finished with a falling rate. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
@@ -2109,8 +2113,9 @@ On seed 642556484 a price of 30 led the plan of 500 by [11.7 ± 2.9](RECIPE.md#w
   - **The cause:** H's own state at 52,800 updates goes on to 57,600 twice, once as it was and once with `EMPTY=8`. Then 8,192 races of 340 pieces each, without search, where H topped out within 200 pieces in 8.4% and B in 2.0%. Missing starts were the trouble if the run with `EMPTY` is at 5.2% or less and at least 3 points under the one without. If the two are within 1 point, they weren't. Otherwise only part.
   - **Read once, 25 December, 06:47 UTC: missing starts were the trouble.** With `EMPTY` it tops out within 200 pieces in 3.5% of races, without it in 15.5%, 12.0 ± 0.4 points apart. [Result](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying).
   - **Longer plans: not raced, as these sessions are being wound down (06:33 UTC). The plan is kept in case it's wanted.** At a price of .00025 they evaluate 1,115 and 1,107 boards a move on 16 races of block 60, so about .00034 should give the 979 that match the record player's time; to be checked first. Turbo10's two finished networks, each with its own pruner and table, in 10,000-piece races on blocks 24–25, 512 each, once. Against the two finished 340 recipes raced there already, 609.5 and 595.9, which had the same steps. The plan of 500 gained 21.2 on 340, so a plan of 1,000 is worth more seeds only if its mean gain is at least 35 and more than two errors, spread between seeds. Prices as Turbo12's, the same boards a move as the finished recipes, within 2%.
-- **J's price, fixed before any of its races (25 December, 08:40 UTC):** .000157, the same as B's, gives 922.0 boards a move on 16 races of block 60, 0.5% under B's 927.1. First price tried.
+- **J's price, fixed before any of its races (25 December, 08:37 UTC):** .000157, the same as B's, gives 922.0 boards a move on 16 races of block 60, 0.5% under B's 927.1. First price tried.
 - **J is promising** if it beats B by at least 14 and more than two errors. As it's one seed, that earns it a test on new seeds, not a place in the recipe. Otherwise it's dropped.
+  - **Read once, 25 December, 08:58 UTC: missed, so it's dropped.** J is 9.9 ± 3.4 behind B with luck out, −17.8 ± 11.9 plain. My guess was level. [Result](RECIPE.md#what-to-change-for-long-games-a-longer-plan-not-a-price-on-dying).
 - **Known already:** sending every top-out back to empty (`RESTART=1`) [cost 0.21 ± 0.11 points of max](RECIPE.md#removals-one-at-a-time) in 340-piece races without search, on two seeds at 8,200 updates. If J earns new seeds, all of them is worth trying beside one in eight, as it needs no share to choose.
 - **Expected:** `EMPTY` mends H's starts, and Turbo10's networks gain less than 35. J is level with B, whose starts are already fine. Guesses.
 
@@ -4185,6 +4190,8 @@ The middle four are at the full learning rate, so they compare with each other a
 
 **Settings for 40%, fixed 06:09 UTC before any life:** 4.53 million Tetrises a life, every board one ahead, two ahead above a log risk of -11.7, whole search above -10, the pruner of the parent's rows, the usual levels and `TIMES=10,20,20,20` as in those rows. It plays at 40.05% over 2M pieces and takes 0.984 of the parent's time a move, five rounds turn about on one idle core ([times](results/every-rate/long-times-40.csv)). Seeds 131 to 140, all ten, on three machines. If its rate over all of them is more than half a point from 40%, its price is put right and they're played again. Pooled by inverse variance in logs, as the parent's were. 60, 64, 20 and 30% get their settings only if this passes.
 
+**Result (25 December, 08:58 UTC): it misses at 40%, so judging stops there.** 29.1M Tetrises a life (27.0–31.4M) against the parent's 37.7M, 0.77 times (0.69–0.87), where the whole range had to be above 0.87. All ten seeds, at a 39.98% rate. 60, 64, 20 and 30% weren't played, and the run isn't extended. [Full result](RESULTS.md#one-network-for-every-rate-from-15-to-64-short-at-40).
+
 **If 40% misses: which of two causes? (marks fixed 06:16 UTC, before the 40% result and before any of these runs; approved by the coordinator 06:13)** Either too few of the training games are at low rates, where deaths are rare, or the two ends compete for room in one network. Three runs from the finished network, 5,000 updates each, the rate falling over the last 1,250, `RAMP=200`, seed 3. They differ only in the games they train on (`NEAR`, new in `selfprice.c`):
 
 | Run | Prices drawn |
@@ -4199,7 +4206,7 @@ The middle four are at the full learning rate, so they compare with each other a
 - **Only `only` beats it:** the two ends compete inside the network, which points to its size.
 - **Neither does:** it's something else, and a bigger network might not help.
 - One training seed each, so a gain between 1.1 and 1.25 is unsettled. About 2.5 core-hours to train and 2 to measure.
-- **Not run: put off 06:31 UTC, as my session stops after the 40% judging.** Another session can run it, if 40% misses, from `training/` on four cores in about an hour and a quarter:
+- **Not run, though 40% missed: put off 06:31 UTC, as my session stops after the 40% judging.** Another session can run it from `training/` on four cores in about an hour and a quarter:
 
 ```bash
 setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
@@ -4376,7 +4383,7 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 **2. Games** (changed at 08:03 UTC, before any that count and before any position was judged; the coordinator had asked for something cheaper). The first plan was 100,000 deals from 42,000,000 with a repeat on fresh ones, 14 hours a player with 24 playouts.
 
 - **The luck of the pieces is taken out of each game** (`LUCK=1` in [`src/tenplay.c`](src/tenplay.c)): over the moves, how much better the dealt piece's best landing is than the mean of all seven's, by the network. Its mean is 0 for any player, so nobody is favoured. Turbo3's [`src/tentime.c`](src/tentime.c) does the same. On 2,000 deals kept for development (59,000,000 on), the spread of a deal's difference between two players falls from 4.0 to 2.0 points for playouts against today, and from 3.4 to 1.7 for the rival. So a deal does the work of about four (3.2 to 4.8).
-- **Deals:** 40,000 fresh ones, 46,000,000 on, played by all three players: today's, the one with playouts, the rival. Paired by deal, luck out, read once when all are in. The error is about 0.010 points, 0.9% of all tens, so a gain of 5% would be five errors. All settings come from the positions, so nothing is picked on these games and no repeat is needed.
+- **Deals:** 40,000 fresh ones, 57,000,000 on (46,000,000 in the first writing, but others use those), in 80 parts by [`tools/tenneargames.sh`](tools/tenneargames.sh), played by all three players: today's, the one with playouts, the rival. Paired by deal, luck out, read once when all are in. The error is about 0.010 points, 0.9% of all tens, so a gain of 5% would be five errors. All settings come from the positions, so nothing is picked on these games and no repeat is needed.
 - **It's a better player** if it gains more than three errors.
 - **At equal time:** the rival takes the same time a move within 3%. The playouts are the better use of the time if they lead it by more than two and a half errors. If not, that is said beside any gain. If Turbo3 has found a better search for that time by then, it's the rival.
 - **Cost:** 9 to 13 hours of four cores for all three, by the number of playouts.

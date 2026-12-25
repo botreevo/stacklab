@@ -40,6 +40,8 @@ What the parallel training sessions are working towards, and the rules that keep
     - **B. The most from the same push.** A level still means a push of 0.0425 times |L|, averaged as defined, the same in every mode and never tuned to a rate. What's open is how to spread it between the pieces and over the game. The aim is to help as much as possible above 0 and hurt as much as possible below, in hunts and in points games.
     - **B's rules.** Compare ways of dealing at equal *measured* push, on the same draws, with the same player, never told its luck. Repeat the ones that count with a weaker player; that checks the dealing and says nothing about people (point 14). Report the luck dealt (1 in N) beside the push, and where in the game the push falls. Say if anything would be too slow for a phone. Whether push may be averaged over many turns or must be the same every turn isn't decided, so give the best rule of each kind.
     - **B's first candidate, from the coordinator, worked out on paper and not tested:** odds in proportion to 1 + K q, with q the chance of a ten after that piece's best landing if later deals are fair, and one K for the whole hunt. If the cost were the expected log-likelihood ratio summed over a hunt, this would be exactly the best rule for a fixed player, later pushes allowed for, and it needs no floor. A small K gives the chance itself and a large K its logarithm at strength 1. The real cost is the mean square of the xs per deal counted, which charges more for a few big pushes, so it's a candidate and not the answer. For points the same argument gives odds in proportion to E[exp(K x result)].
+    - **A level is its push, and nothing else (Andrew, the same day):** "we set the value and, you know, it's a curiosity what the outcomes are. The push rate is fixed. We only need to change it for a [perfect-ten] hunter if it's dramatically bad." So a rate of tens never holds up a rule or tunes one. The only number an app needs from here is the strength that gives the set push.
+    - **The first new rule went out the same day,** without further checks at Andrew's word: odds in proportion to 1 + K q in hunts at +1 to +5, with K = 6.2, 16, 30, 48 and 72 ([the package](app-luck/README.md#a-new-luck-rule-for-hunts-first-version-1-to-5)). Today's rule stays from +6 up, below 0 and in points games.
     - **From scratch, for both (Andrew, the same day):** "As always, learning to train those things effectively from scratch is also an important auxiliary goal." So each target also gets a simple recipe from random weights: the perfect-ten player, and any network a better way of dealing needs. Give its training cost and its gap to the best known, as at 340 pieces.
 19. **C. A shared reading of the board (Andrew's idea, 25 December Sydney):** "I also think that a shared board representation across models is an idea that I'm guessing hasn't been tried. So that all of our different strongest models could share a layer, so train a good layer which provides the features that are important for pursuing different kinds of goals, and then we train an extra layer or two on top of that for each particular purpose."
     - **What comes closest so far.** It hasn't been tried as such. Small parts trained on top of a finished network work for playing to win. For restarts, a simple sum over the last layer gave no easy gain at 7 to 9. One network of the usual size for all ten goals couldn't make ten and do the other goals well too. Two networks made of the same everything but the output lost their points output within 300 updates in one try, and worked well in another (points and the risk of dying). The 340 record network plays the 130-line and endless games as it is, but dies far sooner than an endless one.
@@ -167,7 +169,7 @@ For target A of point 18, asked by the coordinator. Today's network, `ten-ending
 **First check: does it leave the ground?** A player that knows nothing never makes ten, so nearly all it sees is lost. What it can learn from is the exact table for the last ten pieces and games that start from an empty board with 20 to 90 to come (`tenStart`).
 
 - **Four runs side by side, one core each:** rows only (as in the 340 recipe) and rows with columns (today's shape, 51,898 weights), seeds 1 and 2 of each. `src/pool.c` with `TEN=1 RESTART=2 TRACE=.5 RATE=.001 AVERAGE=1000 SURVIVAL=0`, and nothing imported but the exact table, which `tools/finishall.cpp` works out from the rules.
-- **For 6,000 updates or 90 minutes, whichever is first.** Then the network's own play, without search, on development games from 40,000,000 on, 100,000 each, by exact chance ([`src/tenplay.c`](src/tenplay.c)). `ten-18000-avg1000.bin` plays the same games, and so does `ten-ending-2.bin`.
+- **For 6,000 updates or 90 minutes, whichever is first.** Then the network's own play, without search, on development games from 46,000,000 on, 100,000 each, by exact chance ([`src/tenplay.c`](src/tenplay.c)), with 47,000,000 on kept for a second look (changed from 40,000,000 at 07:02 UTC, as [TENS.md](TENS.md#seeds-of-deals) lists those as used). `ten-18000-avg1000.bin` plays the same games, and so does `ten-ending-2.bin`.
 - **It has left the ground if its chance is at least a tenth of today's network's.** If neither shape has, the next try starts games with 10 to 90 to come, more of them short, and with kind deals once those are in.
   - **Stopped at 3 minutes, 06:58 UTC: neither leaves the ground, and it can't.** By update 600 every network says that every board is lost, and the trainer then gives up nine in ten of the boards it meets (`TENQUIT`), so games end almost at once. No game reached an ending that could still make ten. Kind deals can't help there either, with every chance at zero.
   - **So the start is step 1 of the 340 recipe at 100 pieces:** 4,800 updates of ordinary self-play for Tetrises from random weights (`TETRIS_ONLY=1 NESFIRST=1000 RATE=.0005`, four threads, one run after the other). Then the goal is switched to ten, from those weights and nothing else (`FROM` in `src/pool.c`). The same two shapes, seeds, 6,000 updates or 90 minutes and pass mark as above. How short the first part can be is a later question.
@@ -4221,6 +4223,34 @@ On paper 100 playouts by the searching player would win about 10% more tens, far
 
 - **Waiting** (25 December): the whole games haven't been started, and nothing is running. [Notes for whoever goes on](TENS.md), with the build, times, weights and traps. In short: put 24 playouts of six pieces, the luck out, on near ties in [`src/tenplay.c`](src/tenplay.c) (`quick` in `src/tenquick.c` plays one), and play the 100,000 deals from seed 42,000,000 that the third-piece player has. A phone has time for about three playouts, so what they gain there has to be asked too.
 
+### Do short playouts on near ties make more perfect tens? (fixed 25 December, 07:06 UTC, before any position or game that counts)
+
+By Turbo2, taken over from Turbo13. On paper [24 playouts of six pieces](RESULTS.md#could-cheap-playouts-choose-better-still) promise 8.9% more tens (3.8 to 15.7). That came from places where two searches had disagreed, and nobody has tried it in games. A test in games takes 7 to 14 hours of four cores, so ordinary near ties come first. They settle the settings and show whether games are worth it.
+
+**1. Positions, about 2 hours of four cores** ([`src/tennear.c`](src/tennear.c)). Boards from today's player's own games (seeds 45,000,000 on), one random piece each, wherever it sees a near tie. Every landing in the tie gets:
+
+- what chooses today: its value three pieces ahead;
+- 24 playouts of six pieces by the network alone, the luck of the pieces taken out. The first 8 and 16 are read too;
+- **a rival for the same time:** three pieces ahead with next to no pruning (`WIDE=3 SLACK=1`), 29 ms a landing against 32 for 24 playouts;
+- the judge: 12 playouts by the player that looks two ahead, down to 10 to come, on other pieces. Few on many positions tells more an hour than 100 on few.
+
+About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken more often on better boards and counted for less. Luck is subtracted at its full worth, not by a fitted slope, so that a few playouts can't fit their own noise.
+
+- **How a landing scores:** a x its playouts' mean over the mean of the tie's + b x ln(its value three ahead). a and b are fitted to the judge on one half of the games and used on the other half, both ways round. One pair of weights for all stretches. A pair for each stretch is shown beside it and decides nothing.
+- **Reported:** the gain in % of all tens over today's choice, for 8, 16 and 24 playouts and for the rival, alone and with a fitted weight beside today's value. Errors by game.
+- **How many go on:** the fewest that keep nine tenths of the gain of 24.
+- **Whole games follow** if that player gains 5% or more by more than two errors. Under 3% it's closed. In between, the coordinator hears both figures and decides.
+
+**2. Games.** The deals from 42,000,000 on, 100,000 of them, which today's player has already played (1.102%). Exact chances, paired by deal, read once when all are in. The error is about 0.011 points, 1% of all tens, so a gain of 5% would be five errors.
+
+- **It's a better player** if it gains more than three errors. Then it's repeated on fresh deals, 46,000,000 on, and the figure from those is the one to quote.
+- **At equal time:** the rival, set to take the same time a move within 3%, plays the same deals. The playouts are the better use of the time if they lead it by more than two and a half errors. If not, that is said beside any gain.
+- First, 200 games without the new option have to be the stored ones byte for byte.
+
+**A phone:** in JavaScript a playout takes about 28 times as long, so 3 seconds leave a fast computer about 24 for a usual tie and a phone slowed 6 times about three. So a player with 8 or more is for fast computers as it stands, and a phone would need cheaper playouts. A stronger player that's too slow is still a result.
+
+**I expect** 4 to 6% on positions: the 8.9% was the best of three kinds, from places picked for disagreement.
+
 ## Twice the playout labels (fixed 24 December, 07:51 UTC, before the new labels are finished or any fit)
 
 The record network learned from 781,118 positions with playouts. Its error on held-out positions still falls by about 20 for each doubling: 774, 753, 733 and 715 with an eighth, a quarter, a half and all of them. Does it go on? Asked by the coordinator.
@@ -4832,6 +4862,8 @@ Times are six rounds in turns on one idle core of a slower machine than the budg
 - **Lives:** seeds 71 and 72, as for the rest.
 - **If its Tetrises a life over 51,898's has a 95% range above 1,** I stop: that network isn't as good in equal time, and seeds 73 to 80 are skipped.
 - **If not,** seeds 73 to 80 for 51,898 and whichever benchmark setting has the longer life after two seeds, at 0.1 ms only. The result is then read on those eight by the marks above, as the first two chose what to run. The coordinator has agreed to this.
+- **Set by 07:02 UTC, before any life:** `3@-14.985+2x3@-13.82`, 1.29 times its price. It takes 0.987 ± 0.022 times 51,898's time over four rounds, at a 40.43% Tetris rate. [Settings tried](results/small-endless/fairer-setting.json).
+- **Changed at 06:32 UTC:** Andrew is winding this work down, so seeds 73 to 80 won't be played whatever comes of it.
 
 ## The simplest from-scratch player for 1,000 pieces (fixed 24 December, 22:23 UTC, before any of its prices, training or races but a throwaway seed to try the programs)
 
@@ -5187,3 +5219,5 @@ That's 9 fits a goal, 27 in all. Boards come from the teacher's play, half of th
 **Left out:** the 10,000-piece and endless record networks, which have another shape, and the worths for luck. One seed a fit, so differences under a tenth of the way aren't told apart.
 
 **Cost:** set by a timing run before the first fit, at most 12 core-hours, 3 hours on four cores. If 27 fits take more, the steps are cut for all alike.
+
+**Set at 07:04 UTC, after short trials of the program and before any of the 27:** 60,000 steps of 64 decisions, highest rate .002, about 8 core-hours, and about 2 more for the play. Program: [`src/shared.c`](src/shared.c), run by [`tools/shared.sh`](tools/shared.sh), seed 1 for all. The trials, 400 to 2,000 steps, showed one thing to put right: every game began at once, so the boards got later and harder as a fit went on. Now the teacher first plays each one on for up to a whole game.

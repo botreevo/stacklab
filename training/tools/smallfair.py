@@ -11,12 +11,12 @@ def run(name, setting, seed, pieces, workers):
          'WORK': str(W / f'work-{name}'), 'ONLY': 'play', 'PIECES': str(pieces), 'WORKERS': str(workers), 'FLAGS': f'-DROWF={r} -DCOLF={c} -DHID={d} -DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DSWIFT=2 -DPRUNED=1'}
     e.pop('TIMES', None); subprocess.run([*(['taskset', '-c', '0'] if workers == 1 else []), sys.executable, 'tools/searchlives.py', str(out), model, f[5], setting], check=True, env=e, stdout=subprocess.DEVNULL)
     x = list(csv.DictReader(out.open()))[-1]; return float(x['us_a_move_busy']), float(x['tetris_rate_pct']), float(x['deeper_pct'])
-rival = '3@-16+2x3@-12.8*1.76'; factor = 1.4; line = -13.; tried = []
+rival = '3@-16+2x3@-12.8*1.76'; factor = 1.29; line = -13.; tried = []
 def rated(line, factor):
     for _ in range(6):
         rate = run('big', f'3@-14.985+2x3@{line}*{factor}', 61, 2000000, 4)[1]; print('rate', line, factor, rate, flush=True)
-        if abs(rate - 40.2) < .2: return factor, rate
-        factor = round(factor * math.exp((rate - 40.2) / 3), 3)
+        if abs(rate - 40.2) < .3: return factor, rate
+        factor = round(factor * math.exp((rate - 40.2) / 8), 3)
     sys.exit('no price found')
 seed = 220
 for go in range(8):

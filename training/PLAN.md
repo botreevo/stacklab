@@ -2755,6 +2755,41 @@ How large a handicap makes the player that aims to win and the same network aimi
 - **Grow or shrink:** the edge is points of win share gained over aiming for Tetrises at the same handicap. The mean over both ways at .75, less the edge at 0, is the answer if it's over two standard errors. I expect about ±1.6, so only a large change can be seen, such as the whole edge going. Beside it, the edge when behind and when favoured, separately.
 - **Done, 18:14 UTC.** Even at favour −0.01 to the rival (95% −0.04 to 0.02). The edge at .75 is 0.2 ± 1.4 points less than at 0, so no change is shown. The edge at 0 is itself only +0.9 ± 1.1 from empty boards ([results](RESULTS.md#handicapped-games-first-round)).
 
+## A budget of push for each points game, and for endless play (a proposal on paper, 25 December, 08:15 UTC, nothing built or tested)
+
+Andrew wants the same push in every game: a budget at the start, and each deal spends a share of what's left. Asked for by the coordinator, for Turbo8's answer in hunts to be weighed with. Turbo6.
+
+**The rule.** x = s (worth less its average) as now, but s is set in each deal. Let v be the mean square of (worth less its average) in this deal, m the deals the budget has to last, R what's left of it, and V the usual v. This deal spends
+
+    s^2 v = R v / (v + (m - 1) V)
+
+An ordinary deal spends 1/m of what's left: 1% at 100 to go, 10% at 10. One where the piece matters ten times as much spends nearly ten times that. No solver is needed. For small pushes a deal's gain is s v and its cost s^2 v, so the most gain for a budget comes from the same s all game, and s^2 = R / (v + (m - 1) V) is that s, as well as it can be known so far.
+
+- **340 pieces:** m counts down from 340, R starts at 340 x (0.0425 L)^2. V is a running average of the v seen, so no table of strengths is needed: the level sets R, and nothing else.
+- **Endless: an allowance in place of a last piece.** m stays at 100, the look of the worth. R starts at 100 x (0.0425 L)^2, and (0.0425 L)^2 is paid in after every deal. R never goes below 0, so the push over a long stretch can't stray from the level's: over T deals the average square is off by at most what R has moved, divided by T.
+- **They're one formula.** Give the 340 game the same allowance, with m = 100 until 100 pieces are left, then pay nothing in and count down. Then every stretch is steady, not only the game.
+- **No jumps.** s goes in step with L, through 0, and the sign says help or hurt. Nothing depends on a range of levels.
+
+**What it costs: almost nothing, by a sum on 40 games a level.** Today's fixed strength spends unevenly between games. Equal budgets would keep this share of the gain, if gain goes in step with push:
+
+| Level | Push of single games today | Share of the gain kept |
+|---:|---:|---:|
+| +20 | 0.77 to 1.02 | 99.8% |
+| +5 | 0.17 to 0.25 | 99.6% |
+| +1 | 0.030 to 0.065 | 98.5% |
+| -5 | 0.10 to 0.41 | 97.4% |
+
+These are of the 130-line game, and draws 700,000 on. It's a bound on what sharing between games loses, not on a dealer that has to guess V.
+
+**What could go wrong**
+
+- **The end.** The last deal would spend all that's left even where the piece hardly matters. Counting the deals to come as m + 3 instead leaves a little unspent and avoids it. I'd do that.
+- **A game that tops out leaves its budget unspent.** Below 0 that's most games, so the same push *a deal* can hold and the same push *a game* can't, unless the dealer rushes. I'd let it go unspent.
+- **Danger is where push goes.** At -5 the top 1% of deals hold 38% of it. An endless dealer with little left can't push then, and with a full allowance it can push very hard. That's a matter of taste as well as sums.
+- **Large levels.** Gain stops going in step with push there, so a numerical solver might find more. It can also give equal pieces unequal odds and jump between answers, so I'd leave it out until a test shows it's worth having.
+
+**I recommend** the allowance with a window of 100 for both games. The first test would be +5, -5 and +20 against the fixed strength at the same push, once Turbo8's answer is in.
+
 ## Luck in points games by a worth that knows the luck (fixed 25 December, 08:03 UTC, before any game on its test draws)
 
 **Andrew's design,** in place of two earlier plans that never scored a game: six hand-made rules (06:42 UTC) and a separate dealing network with a price on push (07:47). Today's rule stays, and what's trained is only the worth it reads. Turbo6, as one recipe with Turbo5's for hunts.

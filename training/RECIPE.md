@@ -782,7 +782,7 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 
 ##### What to change for long games: a longer plan, not a price on dying
 
-**On one seed, planning 500 pieces in place of 340 adds 21.2 ± 3.3 Tetrises a race at 10,000 pieces. A fixed price of 120 Tetrises on dying stops most early deaths but costs about as many Tetrises as it saves, and with the longer plan far more.** The best arm makes 636.7, still 53.9 ± 2.3 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces). Whether the longer plan's gain holds is being tried on [three more seeds](PLAN.md#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced).
+**On one seed, planning 500 pieces in place of 340 adds 21.2 ± 3.3 Tetrises a race at 10,000 pieces. A fixed price on dying stops most early deaths, but no price tried pays enough to be worth the extra part, and a plan of 1,000 pieces fails from random weights.** The arm kept, B, makes 636.7, still 53.9 ± 2.3 behind the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces). Whether the longer plan's gain holds is being tried on [three more seeds](PLAN.md#does-the-plan-of-500-hold-over-more-seeds-fixed-25-december-0030-utc-before-any-of-these-networks-was-trained-or-raced).
 
 Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two things changed: seed 642556484, 52,800 updates, half the recipe's. 512 races each on blocks 24–25, with search, the same pieces for all, once. Luck out by high dial 1, and ± is race luck only.
 
@@ -792,6 +792,9 @@ Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two thi
 | **B, a longer plan** | 500 | none | **636.7 ± 2.2** | **+21.2 ± 3.3** | **−53.9 ± 2.3** | 155 | 24.0 | 71.9% | 67.7 | 3.0 |
 | C, a price | 340 | 120 | 621.5 ± 0.9 | +6.0 ± 2.7 | −69.1 ± 1.1 | 39 | 8.0 | 63.8% | 67.0 | 3.2 |
 | D, both | 500 | 120 | 457.5 ± 0.8 | −158.0 ± 2.6 | −233.1 ± 1.0 | 17 | 3.3 | 46.3% | 53.6 | 3.3 |
+| F, a lower price | 500 | 30 | 648.5 ± 1.8 | +33.0 ± 3.0 | −42.2 ± 1.9 | 56 | 11.5 | 68.6% | 69.6 | 2.7 |
+| G, a lower price | 500 | 60 | 636.4 ± 1.4 | +20.9 ± 3.0 | −54.3 ± 1.5 | 45 | 9.1 | 66.1% | 68.4 | 2.7 |
+| H, a still longer plan | 1,000 | none | 122.7 ± 19.0 | −492.8 ± 19.1 | −567.9 ± 19.1 | 444 | 319 | 46.9% | 14.8 | 2.6 |
 | E, both, with columns | 500 | 120 | 601.6 ± 0.6 | −13.9 ± 2.6 | −89.1 ± 0.9 | 9 | 1.8 | 61.1% | 66.6 | 5.1 |
 | *Record player* | | falling | 690.6 ± 0.6 | | | 28 | 3.7 | 70.2% | 74.0 | |
 
@@ -800,10 +803,13 @@ Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two thi
 - **C lives, but timidly.** Dying costs it 22 a race, but in the races it and the record player both finish it's 64 behind.
 - **D went much further than I guessed,** 457 where I expected 650 to 665. With a longer plan there's more time to die in, so the same price may weigh more. It's one seed, so a poor run could be part of it.
 - **Columns repair most of D,** +144.0 ± 1.0, but E is still behind A and takes over half as long again to train as D.
-- **A lower price may still pay:** 30 and 60 are [being tried](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained) with the longer plan.
-- **Equal time:** all within 0.05 of the record player's time a move with nothing else running (0.95 to 1.04, ± 0.02 to 0.04). C's first price gave it only 0.87, so it was priced and raced again, as fixed beforehand. The first races said the same, 621.5 ± 1.0. [Every price tried](results/recipe-10000/arm-prices.csv).
+- **A price of 30 has the highest score here, but it isn't kept.** F leads B by 11.7 ± 2.9, race luck only, and the [rule](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained), fixed before training, asked for 14, because one seed can differ from another by that much. So one seed can't tell this gain from a lucky run. 60 is level with B, −0.4 ± 2.7. As fixed beforehand, that closes fixed prices for this recipe.
+- **What a price buys:** 30 cuts what dying loses from 79 Tetrises a race to 36, and costs about 33 in the races it and the record player both finish (from 16 ahead to 17 behind). At 60 the two cancel.
+- **H, the plan of 1,000, mostly dies at the start:** 1,490 deaths a million pieces in the first 300, against B's 33, and 98 against 26 from piece 3,000 on. 182 of its 512 races have no Tetris at all. The network itself is weak there, not only its search: in 340-piece races without search it tops out within 200 pieces in 8.4%, and B in 2.0%. A likely reason, not tested: a practice game that tops out goes on from a copy of another board, so an empty one comes back only when a board is cleared completely. In H's training that never happened after the start. In B's it did about 250 times. An older network trained on at 1,000, from one that already played well, [didn't collapse](RESULTS.md).
+- **Equal search for F, G and H:** set to evaluate as many boards a move as B, 926 to 930 against 927 ([counts](results/recipe-10000/arm-boards.csv)), because the clock is noisier. The clock agrees once moves are counted, [as noted before any score was read](PLAN.md#lower-prices-on-dying-and-the-plan-of-500-trained-on-fixed-25-december-0030-utc-before-any-of-it-was-trained).
+- **Equal time for A to E:** all within 0.05 of the record player's time a move with nothing else running (0.95 to 1.04, ± 0.02 to 0.04). C's first price gave it only 0.87, so it was priced and raced again, as fixed beforehand. The first races said the same, 621.5 ± 1.0. [Every price tried](results/recipe-10000/arm-prices.csv).
 - **One pruner and table for all,** seed 20261224's, from the 340 recipe.
-- [Every race with its luck](results/recipe-10000/arms.csv), C's first ones too. [`tools/tenthousand/arms.sh`](tools/tenthousand/arms.sh) builds, trains, times and races them. Networks: `models/rows-plan500-*`, `rows-price120-*`, `rows-plan500-price120-*` and `plan500-price120-columns-*`.
+- [Every race with its luck](results/recipe-10000/arms.csv), C's first ones too. [`tools/tenthousand/arms.sh`](tools/tenthousand/arms.sh) builds, trains, times and races them. Networks: `models/rows-plan500-*`, `rows-price120-*`, `rows-plan500-price120-*`, `plan500-price120-columns-*`, `rows-plan500-price30-*`, `rows-plan500-price60-*` and `rows-plan1000-*`.
 
 ##### Can the four teach each other?
 

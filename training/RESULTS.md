@@ -1202,6 +1202,30 @@ Two networks for each player learned its own chance from its own play: *logarith
 - **When:** with search, half of the games given up go by piece 41 and a quarter by piece 26. [The same for 8 and 9 or more](results/restarts-when.csv).
 - **Counting:** 600,000 games without search and 40,000 with, seeds 8,000,000 on. The rule comes from 300,000 of those without search and is scored on the others. Tens are counted by the exact chance once it's known, and the player's chance is held there from then on. The kinder figures are calculated. The factor itself was [checked by play](#playing-for-n-or-more-tetrises-first-round). [All rules](results/ten-restarts.csv).
 
+### A player that knows it may start again: little to gain for perfect tens
+
+**Neither a better rule for giving up nor moves made with restarts in mind looks worth 3%, so no network was trained for it.** Today's best player needs 5,737 ± 50 pieces for each perfect ten, with every piece of every hunt counted. It plays for the chance alone, and a rule on top gives hunts up.
+
+**Where the pieces go,** in 20,000 of its hunts (deals 52,000,000 on, played by Turbo3):
+
+| Hunts that | Share of hunts | Share of pieces |
+|---|---:|---:|
+| are given up by the rule | 75% | 61% |
+| are lost before the rule gives them up | 7% | 7% |
+| get to an end that can be counted | 18% | 32% |
+
+98% of all pieces are in hunts that make no ten. The waste is early: 33% of all pieces are played with over 80 to come and 60% with over 60. Mostly it isn't bad judgement but the price of finding a good start.
+
+**A better rule by the chance and the pieces left saves nothing:** +0.4 ± 0.8% pieces against today's, worked out on each half of the hunts and scored on the other. The best is very flat. It gives up 85% of hunts and spends 33 pieces on each, where today's gives up 75% and spends 58, for the same pieces a ten. So someone hunting may drop poor starts much sooner at no cost, or play on if they'd rather. Stopping when the counted chance isn't worth the pieces left saves 0.06%.
+
+**Different moves, tried without search:** the same network alone, 400,000 hunts to learn from and 360,000 others to play. A small network learned what going on from each board will cost, in pieces and in chances thrown away by giving up, and landings were chosen by the chance less that.
+
+- **The board says little that the chance doesn't.** Between boards with the same chance and pieces left, the cost to come differs by 0.6 to 1.5 pieces, where the chance itself is worth 56 to 143.
+- **By its own reckoning, which flatters it, the changed moves save 2.1% of the pieces.** Played, they need 5.8 ± 2.6% more. With half the correction it's 0.7 ± 2.0% fewer.
+- **What it can't rule out:** a gain of up to about 4.6% by the played games alone, one step of improvement only, and a player without search. It agrees with [the check at 7, 8 and 9 or more](#playing-for-restarts-without-training-for-them), which found no gain either.
+
+So for pieces a ten, what counts is a better chance a hunt. [Rules and shares](results/tens/restarts/rules.txt), [fit](results/tens/restarts/fit.txt), [played](results/tens/restarts/played.txt), [`tools/tenrules.py`](tools/tenrules.py), [`src/tenquit.c`](src/tenquit.c), [`tools/tenquit.py`](tools/tenquit.py). Asked for by the coordinator, on paper before any training: under about 3% each was the mark to stop. Turbo6.
+
 ### How kind is a deal? The chance of ten from the pieces alone
 
 ![Chance of ten by the number of I pieces, for an even and an odd number of T](results/kind/i-and-t.png)

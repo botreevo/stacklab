@@ -32,8 +32,9 @@ What the parallel training sessions are working towards, and the rules that keep
 12. **The TurboStack app's networks** (Andrew, 24 December Sydney). The update goes ahead now with a network that counts pieces, given an estimate of pieces left from lines left. Later, either the game's rules change or a new network is trained that understands lines remaining directly. That choice is open, and the network that knows the lines left is parked until Andrew has decided on the 130-line limit (his answer, 04:45 UTC, 24 December). The second gains about 300 points in a 130-line game, 1%, of which about 184 is from knowing the lines ([measured](RESULTS.md#a-network-that-knows-the-lines-left-298-points-a-game)). The AI opponent stays on the app's regular network: difficulty comes from speed, and a stronger opponent isn't worth doubling the app's weight. The same network, told 100 pieces left and with a curve that keeps it above zero, also does race scores and luck, so Zen #38 is retired from the app (Andrew, 24 December).
 13. **The app's next version counts Tetrises only** (Andrew, 24 December Sydney): no NES score and no timed mode. Its modes are the perfect-ten game, multiplayer that AI players can join, and an endless game for the most Tetrises before dying, with luck in every mode. So point 12's networks need a successor whose worth is in Tetrises. What we already have is checked first; no training starts for it yet. New networks and forecasts are for that version, and today's app gets important fixes only. Matches are today's race, counted in Tetrises. AI players move at a constant pace and are evened out by luck. The ordinary 100-piece game goes, so the rest of point 11 (the predictor for a weakened player, and levels) is dropped.
 14. **Weakened players say nothing certain about people** (Andrew, 24 December Sydney). They were a way to estimate a real player, and real beginners learn in ways they don't. So no design choice for people rests on them, no new runs of them are made to settle such a question, and every figure from one says so. Real games decide.
-15. **The next app's luck isn't settled** (Andrew, 24 December Sydney). Nothing is measured, calibrated or built for it until Andrew's final decision is written here. Today's app keeps the luck it has.
+15. **The next app's luck is decided** (Andrew, 25 December Sydney). Odds are softmax(x), the xs averaging zero in every choice, and push is their root mean square. Level L has a push of 0.0425 times |L| in every mode, and it's never tuned to a score or a rate of perfect tens. The measurements are in the plan below, "Strengths for every luck level". How best to spend push is an open question that nobody starts on until Andrew asks. Today's app keeps the luck it has.
 16. **Only comparable numbers go side by side (Andrew, 25 December Sydney): "definitely need numbers that are comparable. always."** When two numbers sit next to each other, only the thing being compared may differ: the same player, search, time a move, rules, length and, where possible, the same pieces. If that isn't possible yet, leave the comparison out and say when it's coming. A note under the table isn't enough.
+17. **One endless network that's good at every Tetris rate from 15 to 64%** (Andrew, 25 December Sydney: "good results across the current range with one model"). Until there is one, the public endless page may use two. Any new endless network is worth pricing at 20, 40, 50, 60 and 64% with the page's search, not only at the rate it was trained for.
 
 ## Goals
 
@@ -1980,6 +1981,16 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.
 - **No reserved blocks.** Time: about 5 hours for the arms and their races, then about 4 for the whole recipe.
 
+### Lower prices on dying, and the plan of 500 trained on (fixed 25 December, 00:30 UTC, before any of it was trained)
+
+A price of 120 all but stops the deaths, 4 a million pieces before the last 340 against 33, but its rate falls from 72% to 64%, and to 46% with a plan of 500. So the price may only be too high. Agreed with the coordinator.
+
+- **F and G:** arm B with a price of 30 and of 60 Tetrises from update 2,400 (`LIFE=36000` and `72000`), seed 642556484, 52,800 updates. The same races, pruner, table and pricing as the other arms.
+- **Kept** if it beats B by at least 14 Tetrises and more than two errors on blocks 24–25. If both do, the better one goes on, and 30 if they're within 14 of each other. **If neither does, fixed prices are closed for this recipe.** Two tries raise the chance of a lucky one, so a winner would need more seeds too.
+- **Expected:** 640 to 660 at best, a guess. The last guess was far too high.
+- **B goes on to 105,600 updates,** the same run. It then gets its own pruner and table, and is raced as planned above on blocks 26–27, 512 races, against the stored record player. Whether the plan of 500 itself holds is judged on the new seeds below.
+- **Beside this,** Turbo10 is testing at 1,000 pieces whether practising the race's whole length does the same job with no price at all.
+
 ### Does the plan of 500 hold over more seeds? (fixed 25 December, 00:30 UTC, before any of these networks was trained or raced)
 
 On seed 642556484 the plan of 500 (B) gained 21.2 ± 3.3 Tetrises on the plan of 340 (A), race luck only. Two finished seeds have come out 13.6 apart, so it needs more seeds. Asked for by the coordinator. Turbo12 trains and races them, and Turbo15 reads.
@@ -3833,6 +3844,69 @@ At 50% the 40% player [makes 11.1M Tetrises a life](RESULTS.md#the-same-search-a
 
 The 40% player at its own rate took 133.4 µs, for 101.9 scaled. [Times](results/real-lives/steady50-times.csv), four blocks each in turns. Replays start above -11.3 and stages end at -8.5, -6.5 and -4 for both ([`ratecurve.sh`](tools/ratecurve.sh)). The network trained for 50% had one real death in those 2 million pieces, the other none.
 
+**Done, 25 December, 00:42 UTC: not passed.** [1.03 ± 0.09 times the Tetrises a life](RESULTS.md#training-for-50-makes-no-more-at-50-than-the-40-network-at-another-price), 7.1M against 7.0M, all four seeds played for both. So the 40% network at another price is good enough for now.
+
+## One endless network for every Tetris rate from 15 to 64%
+
+Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `steady40-61-long` is strong from 30 to 55% and `high-dial-1` from 60 to 64%. Asked by the coordinator.
+
+### Why does the 40% network stop at 59%? (fixed 25 December, 00:46 UTC, before any of these runs)
+
+**Already known:**
+
+- **It isn't the network's size.** Without search `steady40-61-long` stops at 53.3%, whether a life is worth 1,000 Tetrises or 1. Search takes it to 59%. [Grown into a dial for high rates](#the-10000-piece-dial-grown-from-the-endless-player-trained-twice-as-long-fixed-24-december-1606-utc-before-its-training-approved-by-the-coordinator), the same weights reach 69% without search after 11,700 updates ([table](results/grown-dial/rate-table-leg-1-long-3.csv)).
+- **Two things are left.** Its values say how many Tetrises follow if it goes on playing at 40%. And it has mostly met the boards that a 40% player makes.
+
+**The test:** four short runs from `steady40-61-long`, which differ only in the price on dying that's learned and the price training games are played at (`PLAYED_AT`, new in `selfprice.c`).
+
+| | Games played at its own price (3.2M Tetrises a life) | Games played at 1,000 |
+|---|---|---|
+| **Learns the values of its own price** | nothing changed | only the boards |
+| **Learns the values of a life worth 1,000** | only the values | both |
+
+3,000 updates each on one thread, the rate falling over the last 750, `RAMP=200`, seed 1, otherwise as the network was trained. Then the Tetris rate without search with a life worth 1,000 and 10, a million pieces each. **How it's read:** each run's gain over the unchanged one, as a share of the gain with both. One seed each, so only shares far apart mean anything. It decides nothing about the network for every rate, which changes both. About 2 core-hours.
+
+**Done, 01:17 UTC: it has to play the way it's learning to play. Neither its values nor its boards alone make up the gap.** Tetris rate without search, a million pieces each:
+
+| Learned | Played | A life worth 1,000 | Worth 10 |
+|---|---|---:|---:|
+| its own price | its own price | 55.0% | 55.1% |
+| its own price | at 1,000 | 55.8% | 56.7% |
+| at 1,000 | its own price | 12.5% | 14.0% |
+| at 1,000 | at 1,000 | **63.0%** | **65.8%** |
+
+- **Meeting the boards of high-rate play gives 11 to 15% of the gain.**
+- **Learning the values without that play is far worse than nothing.** Its Tetrises collapse. My guess is that it comes to believe in boards it never tries, and nothing corrects it.
+- **Looking 100 pieces ahead is enough for a high rate,** as all four do.
+- One seed each. [Rates](results/every-rate/why-59.csv), logs beside it.
+
+### The plan: one dial over the whole range (written 25 December, 00:50 UTC, before any of its training; approved by the coordinator 00:51)
+
+`steady40-61-long` is given a dial that does nothing yet, so it starts out playing as before at every price. Then it trains by self-play with a fresh price for each game (300 pieces on average, or a death), drawn evenly on a log scale from **30 to 100 million Tetrises a life**. The old dials say that's about 65 to 14% without search. Same trainer, loss and size as before (`selfprice.c`, 115,670 weights).
+
+**One change to the trainer.** Its store of boards near death gives each board back at the price it was met at. At 30 Tetrises a life, players die thousands of times as often as at 100 million, so the store would hold little but cheap lives' deaths. `BANK_TURNS=1` gives a board from the store a fresh price.
+
+**1. A short pair, for the one choice I can't make from what we have: how far ahead to look.** The 40% network looks 100 pieces ahead (discount .99), `high-dial-1` 333 (.997). 6,000 updates each, the rate falling over the last 1,500, `RAMP=200`, seed 1, alike in all else (`REBORN=1` for both, `WAS=.99` for the longer look).
+
+- **Judged with search at about 100 µs a move, at 40 and 60%,** on replay seeds 57 and 58, where the parent (40%) and `high-dial-1` (60%) have stored lives. The one with the higher product of the two ratios goes on. If it can't reach 64% with search, the other does.
+- **The long run follows only if it has at least half the lives of both** after so little training. If not, I say why and stop.
+
+**2. The long run:** 50,000 more updates from there, the rate falling over the last 12,500.
+
+**3. Judging,** replay seeds from 171, the same seeds and the same time a move for all, the same pruner. Settings fixed before any life. Read in this order, stopping if 40% fails.
+
+| Tetris rate | Against | Seeds each | Passes if | Expected error of the ratio |
+|---:|---|---:|---|---:|
+| 40% | `steady40-61-long` | 10 | the 95% range is all above 0.87 | 5.5% |
+| 60% and 64%, each | `high-dial-1` | 4 | at least 0.9, and the range reaches 1 | 8% |
+| 20% and 30%, together | `steady40-61-long` | 4 at each | at least 0.87, and the range reaches 1 | 14% |
+
+- **The 40% mark is strict:** a dial truly level with its parent passes about 7 times in 10, one 5% worse about 1 in 3.
+- **The low rates are the weakest,** as deaths are rare there. A dial a quarter worse could pass.
+- **All of it is one training seed.**
+
+**Cost in core-hours:** the pair 5 to train and 8 to judge, the long run about 20, judging up to 52 less what Turbo5's rows for `high-dial-1` save. About 85 in all.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.
@@ -4578,11 +4652,20 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - For each of the three times, the setting with the most gain among those adding at most 2, 9 and 19 ms a move on a quiet core. A landing the judge never saw, over 35 behind three ahead, counts as its three-ahead gap.
 - A time where the best is under +0.08 is dropped.
 
+- **Added 00:27 UTC, after reading those 48 on the stored calls and before any fresh race:** rivals 60 to 120 behind by the player's own search turn out to hold a third of the gain, and asking about them is most of the time. So a second list: a cheap look three ahead first (`t12` or `t1`), dropping rivals over 10, 20 or 35 points behind by it, then the look at what's left, its line taking both gaps. 10 shapes, within 60 or 120: 120 settings more. The rules above pick from both lists. More settings flatter the pick more, which part B's fresh races don't care about.
+
 **Part B, judging, on fresh races of the record player** in place of half the files, so all the stored calls can pick and the error is smaller:
 
 - 512 new races, seeds 41 to 44. At every move the record player, each picked look, and **ordinary search at the same time** (kept .95, the price set by time as [on the curve](RESULTS.md#one-curve-of-tetrises-against-time-at-340-pieces-past-1-ms-more-time-buys-little)) choose. Every landing any of them picks in place of the record's is played on beside it, 32 times on the same pieces, by the same judge as before, luck out. The value is the mean of those after 10 and after 30 pieces. So every changed choice is judged, for both kinds of player.
 - **Passes, at a time, if** the look is ahead of ordinary search by 0.08 Tetrises or more and over 2.5 errors, paired by race. **Also** it must be 0.08 ahead of what ordinary search has made in races at such times: about +0.05 at 3 ms, +0.07 at 10 and +0.09 at 20, pooled by eye from the two curves. The ten largest moves' share of the variance is given.
 - **If none passes, it stops there** and I say so. If one does, the cheapest that passes races on 896–899 under its own rule, fixed first.
+
+**Picked, 25 December, 00:32 UTC** ([one look](results/cheap-look/pick-one-look.txt), [two](results/cheap-look/pick-two-looks.txt)): at 3 ms the best makes +0.075 ± 0.015, under 0.08, so **3 ms is dropped**. At 10 and at 20 ms it's the same one: `a113`, within 120, after `t12` within 35, **+0.161 ± 0.019** for 7.5 ms added, 8.35 in all as a player. So 20 ms is dropped too, and it's judged at its own time.
+
+- **One more is judged, chosen by hand for the room between:** `d112`, within 120, after `t12` within 20, +0.131 ± 0.017 at 5.6 ms in all. Same rule, with +0.06 for what ordinary search makes in races there.
+- **Ordinary search** at .95 kept: .00002 (.0000132 with holes) for 8.35 ms, .00005 (.000033) for 5.6, set by time.
+- **The lines** are fitted again on all the stored calls ([lines](results/cheap-look/lines.txt)). As players the looks choose what the stored values say on 190 of 193 calls; the other three are landings the stored calls had left out.
+- **Seeds** are 4,100 to 4,131, 16 races each, in place of 41 to 44, so it can stop and go on. [`tools/cheaplook.sh`](tools/cheaplook.sh), read once by [`tools/cheapjudge.py`](tools/cheapjudge.py) when all is in.
 
 **Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).
 

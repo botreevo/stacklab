@@ -4981,3 +4981,27 @@ Asked by the coordinator. The [first check](#do-the-long-lives-estimates-hold-fo
 **How the parts are used:** they aren't pooled with each other. The record's range takes its error from part 2 alone, or from the first check until then. Part 1 says whether the method also holds for a dial at a high rate, where the page will quote lives, and lives there are given with its error.
 
 **What neither can show:** as before, whether it still holds where lives are hundreds of times longer.
+
+## Two tests on the recipe's gap at 340 pieces (fixed 25 December, 05:48 UTC, before any price, playout or race of them)
+
+By Turbo10, approved by the coordinator. The simple recipe is [about 0.24 Tetrises a race behind the record player](RECIPE.md#why-it-stands-024-behind-the-record) and no single addition looks likely to close most of it. These try the two with something left. Both with search, 340 pieces, development blocks 0–31, 8,192 races a player, once, luck out by taught seed 1, each pair in equal time a move to within 0.02 by the clock (256 races of block 60, taking turns), set before any score. [`tools/gap340.sh`](tools/gap340.sh).
+
+**1. The ceiling of a lesson from search.** Would teaching the network what a two-ahead search sees, before its playouts, add to them? In the recipe the teacher would be its own search. First the best case: the record network's.
+
+- **Network:** [32809-2469936583](results/size-step/32809-2469936583.bin), the recipe's network already taught that way, gets the recipe's playout step unchanged ([`tools/last_step.sh`](tools/last_step.sh)).
+- **Against:** the same seed with the same step and no lesson, [`rows-2469936583-105600-playouts`](models/playouts/rows-2469936583-105600-playouts.bin), at its price of .000058. Both with Tetris-only 1's pruner and table.
+- **Rule:** if the lesson adds 0.05 or more and over two standard errors, the player's own search is tried as the teacher, on two seeds, with a plan of its own. If not, the idea is closed: a weaker teacher can't be expected to do better.
+- **What one seed can do:** wrongly close a small gain. That's accepted, as a small gain isn't worth a step.
+- **If it's closed,** the recipe stands about 0.2 behind and we say so. What's left would be the teachers with five times the arithmetic.
+
+**2. More replies on boards with holes.** On boards with a hole keep 90% of the pruner's odds at the player's own price, and on the others 80% at a higher price that pays for it. That's the [setting](RESULTS.md#more-thinking-on-boards-with-holes) that gave the record player 0.024 ± 0.008.
+
+- **Players:** `simple-20261224` and `simple-20261225`, whole recipe players with their own pruners and tables, against their own stored races at one setting for every board.
+- **Rule:** it joins the recipe if the mean gain of the two is over two errors. The error is the larger of race luck and the spread between the two.
+- **What it would add to the recipe:** three numbers and no step.
+
+**Beside both:** NES score, Tetris rate, topping out, plain differences and races with no Tetris.
+
+**Expected:** the lesson +0.02 to +0.05 on top of the playouts, so probably closed. The holes +0.02.
+
+**Limits:** one seed for the first and two for the second. All of these networks have played blocks 0–31 before, but nothing here is chosen on them.

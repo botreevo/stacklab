@@ -771,7 +771,7 @@ Network: `models/playouts/simple-20261224.bin`, and `simple-20261224-before.bin`
 - **It does what it was meant to:** fewer deaths with over 340 pieces left than either other player. In the plain gap, races where one of the two dies that early favour it over the record player by 0.24.
 - **It pays for that everywhere else.** 1.59 of the plain 1.72 is lost in races both players finish. Deaths with 20 to 340 left cost another 0.15 and under 20 left 0.22.
 - **Likely why, not tested:** what's still to come is three times as large and as noisy, so the same 105,600 updates teach close choices less well. Longer training or a stronger start might change that.
-- **It doesn't collapse in the opening.** 14 and 15 deaths a million in the first 300 pieces, against 23 for the record player. Turbo15's plan of 1,000 had 1,490, in 10,000-piece races after 52,800 updates. Empty boards did come back in practice here: `empty_visits` for seed 20261227 left 64 after about 4,200 updates and reached 130 by 52,800 and 272 by the end. The 340 recipe's own counts weren't kept; it had 28 deaths a million there.
+- **It doesn't collapse in the opening.** 14 and 15 deaths a million in the first 300 pieces, against 23 for the record player. Turbo15's plan of 1,000 had 1,490, in 10,000-piece races after 52,800 updates. Empty boards did come back in practice here: `empty_visits` for seed 20261227 left 64 after about 4,200 updates and reached 130 by 52,800 and 272 by the end. For 20261228 it was 147 and 237. The 340 recipe's own counts weren't kept; it had 28 deaths a million there.
 - **Time a move against the record player's:** 1.009 and 1.013, each ± 0.014.
 - **Cost:** 9.2 and 6.7 core-hours held, before setting the price, on machines of different speed. The 340 recipe takes about 6.4.
 - **Limits:** two seeds, one training length. Turbo8 trained the second seed.
@@ -856,6 +856,30 @@ Each arm is [`tools/simple.sh`](tools/simple.sh)'s self-play with one or two thi
 - **A perfect copy would still be 0.21 behind the best player,** and would cost the four networks' 29 core-hours before any teaching.
 - **It agrees with what was known:** [networks of our own strength](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength) taught nothing beyond longer training, and [averaging strong networks](RESULTS.md#the-same-teachers-with-search) hardly beat the best one.
 - [Every race with its luck](results/tetris-full/rows-average-races.csv.gz).
+
+#### Why it stands 0.24 behind the record
+
+**The recipe's players are about 0.24 Tetrises a race behind today's record player at 340 pieces, with search in equal time. About 0.04 of that is the search and 0.19 the network, and no single addition we know of is likely to close most of it.** This adds up earlier results, luck out. Nothing new was raced.
+
+| Where it sits | Tetrises a race |
+|---|---:|
+| [The record player's newer pruner, and more replies kept on boards with holes](RESULTS.md#two-small-gains-together-0034-tetrises-at-340-pieces-in-the-records-time) | 0.042 ± 0.007 |
+| [The network](#the-whole-command-from-a-new-seed), three seeds against the record network | about 0.19 |
+
+Before its playouts the recipe's network is [0.24 behind](#the-whole-command-from-a-new-seed) that network, and the playouts win back 0.06.
+
+| What might close it | What it was worth | |
+|---|---:|---|
+| Longer training | [+0.02 ± 0.01](#where-rows-only-tops-out) for the last 26,400 updates, [0.00 ± 0.02](#a-finish-at-a-falling-rate-gains-nothing) for a falling rate | used up |
+| Columns | [+0.002 ± 0.011](#reading-the-board-by-rows-only) | no |
+| 2.8 times the weights | [+0.036 ± 0.014](#the-last-step-on-the-larger-network), one network of each | small |
+| Teachers no stronger than the pupil | the recipe's four averaged lead by only [+0.06 ± 0.02](#can-the-four-teach-each-other); our four best taught a network [+0.016 ± 0.013](RESULTS.md#round-two-of-teaching-networks-of-our-own-strength) | no |
+| More playout labels | [four times as many](RESULTS.md#four-times-the-labels) made no more Tetrises | no |
+| A lesson from a two-ahead search | [+0.10 ± 0.01](RESULTS.md#what-teaching-adds-at-each-size), but from the record network's search and before any playouts | being tested |
+| The record player's search settings | about 0.04 for the record player | being tested |
+| Teachers with five times the arithmetic | what the record network grew from | about 23 core-hours each |
+
+[The two tests](PLAN.md#two-tests-on-the-recipes-gap-at-340-pieces-fixed-25-december-0548-utc-before-any-price-playout-or-race-of-them) are planned.
 
 #### A shorter pruner step
 

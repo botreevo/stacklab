@@ -1,0 +1,5 @@
+player,tries,topped_out_pct,pieces_when_finished,pieces_to_a_finish,error,less_the_first,error,lines_otherwise,cells_left
+test2-rule,20000,2.09,144.65,147.37,0.22,,,13.8,41.0
+test2-1,20000,0.68,144.75,145.47,0.18,-1.90,0.23,14.7,32.1
+test2-2,20000,0.75,144.63,145.46,0.18,-1.91,0.23,14.6,32.4
+test2-first,20000,2.53,141.67,144.18,0.21,-3.19,0.24,13.3,33.6

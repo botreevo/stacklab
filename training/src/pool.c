@@ -49,6 +49,7 @@ int main(int argc,char**argv){
    if(LOOK)printf(",\"look\":%d,\"lookgap\":%g,\"lookkeep\":%d,\"lookmass\":%g,\"lookplay\":%d",LOOK,(double)(LOOKGAP),LOOKKEEP,(double)(LOOKMASS),LOOKPLAY);
    if(LABELS)printf(",\"labels\":1");
    if(MID)printf(",\"mid\":%d",MID);
+   if(EMPTY)printf(",\"empty\":%d",EMPTY);
    if(LIFE)printf(",\"life\":%d,\"lifefrom\":%d",LIFE,LIFEFROM);
    if(LOOKDEEPER)printf(",\"lookdeeper\":%d",LOOKDEEPER);
    puts("}");
@@ -94,6 +95,8 @@ int main(int argc,char**argv){
   start-=sec;
  }else{
   init(strtoul(argv[1],NULL,10));
+  // FROM=file starts a new run from that network's weights, with everything else new. For a run with another goal, as TEN after Tetrises.
+  if(getenv("FROM")){FILE*f=fopen(getenv("FROM"),"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);s.target=s.net;build(&s.net,&online);build(&s.target,&slow);}
 #if AVERAGE
   average=s.target;
 #endif

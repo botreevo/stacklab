@@ -8,6 +8,8 @@ The primary metric is the percentage of the maximum possible score, 120 points f
 
 **With time to think: 0.174 ± 0.039 Tetrises more, at about 64 times the time a move** (90 ms against 1.4 in the same races). It's the player above, [looking four pieces ahead at close calls](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time): 24.61 ± 0.03 on blocks 896–899, where the player above makes 24.44 ± 0.03. Tetris rate 77.3%. Confirmed on 24 December at 19:14 UTC, played once. The two aren't equal in time, so the player above stays the best in its own.
 
+**With about 8 ms a move: 0.149 ± 0.019 Tetrises more than the first player here, for about nine times its time.** It's the same player with [a cheaper look four ahead](#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced), 24.59 ± 0.02 on blocks 964–979 where the first makes 24.44, and 0.066 ± 0.018 ahead of ordinary search in the same time. All with the luck out; plain, these 4,096 races show no difference. Confirmed on 25 December at 05:56 UTC, played once.
+
 **With 40 or 100 µs a move:** the same network [taught to play fast](#the-fast-player-confirmed) is the best, 23.57 and 24.04 Tetrises a race with the luck out, at Tetris rates of 74.3 and 75.5%. It leads the best of the others by 0.068 ± 0.015 and 0.046 ± 0.011. Confirmed on blocks 900–947 on 24 December at 22:49 UTC.
 
 **The previous best makes 24.51 ± 0.05 on blocks 100–115, with a Tetris rate of 76.7%.** That's 0.127 ± 0.018 more than the previous best with the luck of the pieces taken out, the test fixed beforehand, on the same 4,096 races and with about as many network evaluations a move. Plain, the lead is 0.257 ± 0.056, but it had the better luck, so expect about the smaller figure. It's the previous best's network [taught by its search's opinion and then by playouts](#taught-by-both-the-searchs-opinion-and-playouts), [`tetris-only-1-leaffit-then-playouts-1.bin`](models/playouts/tetris-only-1-leaffit-then-playouts-1.bin). Confirmed on blocks 100–115 on 23 December at 13:48 UTC ([the record](#a-second-record-in-tetrises)). NES score: 75.51 ± 0.13% of the maximum.
@@ -398,7 +400,7 @@ These games were used for nothing else. The players had the same deals, starting
 Times are for one server core in C, over 600 games. The longest moves are counts with 10 pieces left or fewer, the same for both. Before that the longest is 14 ms against 249. [By quarter](results/tens/third-piece.csv), [times](results/tens/third-piece-times.csv).
 
 - **The chance shown for this player is right.** Tested once on 100,000 other games, which made 1.100 ± 0.010%. Every range of pieces to come is within 1.7%, and 2 of 50 finer bands are off by more than three errors, both showing too much for a board that's nearly lost. [By range](results/tens/chance-third-piece-bands.csv), [near the end](results/tens/chance-third-piece-near.csv).
-- **A slow phone needs a time limit.** In plain JavaScript slowed 6 times, a move typically takes 0.8 s, but 1 in 8 takes over 3 s and the longest took 9.6. Stopping at 3 s costs about 1.3 ± 0.6% of the perfect tens, a quarter of the gain. [The table](app-luck/README.md#the-best-players-landing).
+- **A slow phone needs a time limit.** In plain JavaScript slowed 6 times, a move typically takes 0.8 s, but 1 in 8 takes over 3 s and the longest took 9.6. Stopping at 3 s, the count at the end included, costs about 3.1 ± 0.7% of the perfect tens there, and leaves it about 2% ahead of the counting player without a limit, or 4% with the same one. A fast computer loses nothing. [The tables](app-luck/README.md#the-best-players-landing).
 
 **Where it gains,** move by move, from 19,576 positions. It added up to 5.4 ± 1.4% before the games were played:
 
@@ -1497,7 +1499,7 @@ On each deal the Tetris player also takes over from the one aiming to win after 
 | ahead | 32% | −0.2 ± 0.3 | 0.0 ± 0.4 | −0.1 ± 0.1 | −0.07 ± 0.01 | −0.9 ± 0.2 |
 
 - **No one place has most of it.** The plan called the edge mostly from a place holding over half. Behind has 53% and level 56%, as ahead is a little under nothing, so that rule picks both and settles nothing. For each 50 pieces, behind and level aren't told apart either.
-- **It pays for the edge in Tetrises:** 24.16 a game against 24.69, topping out in 31.7% of games against 27.9%.
+- **It pays for the edge in Tetrises:** 24.16 a game against 24.69, topping out in 31.7% of games against 27.9%. Of the 0.53, it gives up 0.19 ± 0.03 when behind, 0.18 ± 0.05 when level and 0.15 ± 0.03 when ahead, where it gains nothing by it.
 - **It does take risks when behind and play safe when ahead, but only the risks pay.** Behind, it tops out more and wins more. Ahead, it tops out less and gives up about as many Tetrises, which cancels. Most it could be gaining there is about 0.4 points in all.
 - **One Tetris behind is where it gains fastest:** +1.0 ± 0.3 for each 50 pieces, and +1.0 of the whole. Further behind there's little: +0.3 ± 0.1 at two, about nothing beyond. (By lead, deciding nothing.)
 - **By the forecast chance of winning** it's the same picture: +1.2 ± 0.2 from under 40%, +0.9 ± 0.4 between, +0.4 ± 0.3 from over 60%.
@@ -1608,6 +1610,27 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
 
+### With today's parts lent to it, the recipe's network does gain from aiming to win
+
+**+1.4 ± 0.5 points at about equal time, over the +1 [asked beforehand](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games).** So the network made from random weights can play to win. It lacked the parts. Its own correction with the formula had [lost 1.2](#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win).
+
+6,000 new deals of 130 lines, up to three ahead, `simple-20261226` on both sides. One aims to win with today's correction and forecast of the rival, neither trained on this network's games:
+
+| | aiming to win | for Tetrises |
+|---|---:|---:|
+| win share over 50, luck out (the measure) | **+1.37 ± 0.48** | |
+| plain | +0.93 ± 0.62 | |
+| Tetrises | 23.54 | 24.44 |
+| topped out | 31.9% | 22.8% |
+| ms a move | 2.05 | 2.12 |
+
+- **It had 3.4% less time than its rival,** just over the 3% I'd allowed. If anything that hides a little of the gain.
+- **It's 2.9 errors from nothing, but under one from the +1 asked,** so it could really be less than 1.
+- **It pays more than today's player does:** 0.9 Tetrises a race and 9 points more topping out, against 0.5 and 4 for a gain of [+2.2 ± 0.5](#the-simple-version-fails-on-a-good-network-too-playing-to-win-needs-its-other-parts). The two gains, on different deals, aren't told apart.
+- **Not shown:** that parts of its own would do as well or better, or which of the two matters.
+- Both sides play in the full build, which is slower for this network than its own.
+- [Every game](results/win/win-parts-recipe.csv.gz), made by [`tools/win_parts.sh`](tools/win_parts.sh) with `KINDS=whole`.
+
 ### The simple version fails on a good network too: playing to win needs its other parts
 
 **With today's network, no correction and a formula for the rival's count, aiming to win gains nothing at equal time: −0.1 ± 0.35 points. With the correction and the forecast network it gains +2.2 ± 0.5.** So the recipe's network wasn't the only thing wrong with [the simplest version](#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win): a good network doesn't rescue it. [The plan](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) said beforehand what each outcome would mean, and this is its second.
@@ -1702,7 +1725,7 @@ Playing to win uses the points network and a correction, which turns points into
 
 ### What the win player could learn from its own search: 3 points at most
 
-> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. Both players had it, so the 3 points are of that faulty player. They probably stand: the ordinary build, which never had the fault, agreed on 40 development deals (+2.8 ± 0.7 against +3.2 ± 0.8 after 10 pieces). The full gate hasn't been repeated.
+> **Repeated with the repaired player, 25 December: 2.90 ± 0.25 points** after 30 pieces and 2.62 ± 0.16 after 10, on the same 480 deals with the same rule. More search gives 2.45 ± 0.21, and the perfect learner beats it by 0.44 ± 0.13. The games below were played in a build that misread the rival's count ([the fault](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games)), and it made no visible difference. That's just under the 3 [set for trying to teach it again](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) and well over the 1.5 that would have closed it, so the coordinator decides. [Every changed landing](results/win/perfect-learner-gate-repaired.csv.gz).
 
 **If the network knew exactly what its search says one piece further on, playing to win would gain 3.0 ± 0.3 points of win share, at today's time a move.** That's three times the 1 point [asked beforehand](PLAN.md#can-the-win-player-learn-its-own-searchs-opinion-first-how-much-there-is-fixed-24-december-1109-utc-before-any-of-its-deals), so it's worth trying to teach. It's a ceiling: a real network keeps only part.
 
@@ -2828,6 +2851,56 @@ Same [one-stage recipe](tools/endless40.sh) and 19,500 updates as the benchmark,
 
 Network `models/tetris-s40-60-40-160-steady40-103-short.bin`, played at 4,195,917,086 points a life (3,496,598 Tetrises), from its [rate table](results/endless-larger/rates.csv). [Lives](results/endless-larger/lives.csv), [at 7,000 updates](results/endless-larger/lives-at-7000.csv), [times](results/endless-larger/timing.csv), [play](results/endless-larger/play.csv), [starts](results/endless-larger/starts-at-4000.csv), [log](results/endless-larger/log-103.csv). Rules in [PLAN.md](PLAN.md).
 
+#### How small can the 40% endless network be? None shown to match the full size, but 27 KB gets far
+
+**At equal time and a 40% Tetris rate, no smaller network is shown to live as long as the 115,670-weight benchmark.** At about 80 µs a move all three are worse. At about 105 µs two are worse, and 51,898 weights isn't settled: 0.79 times the benchmark's life (0.58–1.07) once the benchmark searches as well as it can there. The smallest, 13,342 weights or 27 KB at 16 bits, still makes 7.0M Tetrises a life.
+
+**One trained network a size, and training luck looks large.** 37,238 weights does far worse than 13,342, by 2.9 times (2.4–3.6) and 1.8 times (1.4–2.3), which can hardly be size. None of the ranges include that luck, so this ranks four networks, not four sizes.
+
+| Weights | At 16 bits | Search | Time a move | Tetris rate | Tetrises a life | Times the benchmark | By the plan |
+|---:|---:|---|---:|---:|---:|---:|---|
+| **About 80 µs** | | | | | | | |
+| 115,670 | 231 KB | best 3 above -14.985 | 82.2 µs | 40.1% | 12.0M (10.2–14.1M) | | |
+| 51,898 | 104 KB | above -13.946 | 80.0 µs | 39.9% | 7.6M (6.3–9.2M) | 0.63 (0.49–0.81) | worse |
+| 37,238 | 74 KB | above -11.785 | 78.7 µs | 40.0% | 1.9M (1.7–2.2M) | 0.16 (0.13–0.20) | worse |
+| 13,342 | 27 KB | all, two ahead above -11.3 | 81.0 µs | 39.9% | 5.6M (4.8–6.6M) | 0.47 (0.37–0.59) | worse |
+| **About 105 µs** | | | | | | | |
+| 115,670 | 231 KB | best 3 above -15.03 | 107.0 µs | 40.3% | 12.4M (10.4–14.7M) | | |
+| 51,898 | 104 KB | all, two ahead above -12.8 | 104.4 µs | 40.2% | 14.2M (11.2–18.1M) | 1.15 (0.86–1.54) | not settled |
+| 37,238 | 74 KB | all, two ahead above -11.297 | 108.5 µs | 40.4% | 3.9M (3.3–4.6M) | 0.32 (0.25–0.40) | worse |
+| 13,342 | 27 KB | all, two ahead above -11.982 | 104.0 µs | 39.9% | 7.0M (5.9–8.4M) | 0.57 (0.44–0.72) | worse |
+
+Replay seeds 71 and 72 with [`smallnets.sh`](tools/smallnets.sh), 95% ranges. Networks read risk on different scales, so the lines can't be compared between them.
+
+**A fairer setting for the benchmark, added after reading those lives.** The plan's ladder spent its extra time at 105 µs on judging more boards one ahead, which gained nothing clear (12.0M to 12.4M), while the small networks were already looking two ahead on their riskiest boards. So the benchmark kept its search at 80 µs and looked two ahead above -13.82, a line set by time alone:
+
+| At about 105 µs | Time against 51,898's | Tetris rate | Tetrises a life |
+|---|---:|---:|---:|
+| 115,670, fairer setting | 0.987 ± 0.022 | 40.3% | **18.1M (15.0–21.9M)** |
+| 51,898 | 1 | 40.2% | 14.2M (11.2–18.1M) |
+
+- **It's 1.46 times the plan's setting (1.13–1.89),** in no more time. So 51,898's lead above was the benchmark's search, not its size.
+- **It's 1.27 times 51,898 (0.94–1.73).** The [rule](PLAN.md) for calling that network no match, a range above 1, isn't met. Read the other way, 0.79 (0.58–1.07) is not settled by the plan's marks. Against this setting 37,238 weights makes 0.22 times (0.17–0.28) and 13,342 makes 0.39 (0.30–0.50).
+- **Seeds 73 to 80 weren't played,** as this work is being wound down. They would narrow that ratio to about 15% either way. If the true figure is 0.79 the range could still just reach the 0.87 mark, so they might not settle it. They'd say nothing about training luck. A second 51,898-weight network would: about 5 core-hours to train at most, by the clock of the first, and 1.5 to judge on two seeds.
+
+**The smallest network with little or no search:**
+
+| 13,342 weights | Time a move | Tetris rate | Tetrises a life |
+|---|---:|---:|---:|
+| No search, played directly | 14.7 µs | 39.7% | 97,500 (84,000–114,000), 163 deaths in 400M pieces |
+| Best 3 above -11.4, 3.6% of moves | 17.1 µs | 39.8% | 857,000 (743,000–988,000), by replay |
+
+Searching the riskiest few moves makes its life about nine times as long for 2.4 µs a move.
+
+- **Sizes are weights times two bytes,** before any compression and without the pruner that all the searches use. The networks here are stored and played as before; no 16-bit download was made.
+- **Against what was expected:** 51,898 was guessed at 0.3 to 0.6, 37,238 at about 0.3 and 13,342 at 0.05 to 0.15. The smallest did far better.
+- **37,238 is timed with idle padding,** 64 hidden for its 48, as the fast code needs 32 at a time. That costs it some search.
+- **Times are from wide vectors on one idle core.** A phone could favour small networks more or less.
+- **Lives by replay are estimates.** The [check against real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) was on another network, and its own error of about 16% isn't in these ranges.
+- **Not the record:** [that player](#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) has the benchmark's shape, five times its training and more search.
+
+[Lives](results/small-endless/lives.csv), [times and rates](results/small-endless/checks.csv), [fairer setting](results/small-endless/fairer-setting.json), [direct play](results/small-endless/natural-direct.csv), [its times](results/small-endless/natural-times.csv). Tools: [`smallfair.py`](tools/smallfair.py), [`smallnatural.py`](tools/smallnatural.py).
+
 #### A slow average doesn't replace the falling learning rate, which is worth half as much life again
 
 **Averaging the weights neither saves training nor lengthens the 40% player's life.** The averages picked by the plan's rule make 0.49 times the finished network's Tetrises a life at 14,625 updates (0.41–0.58) and 0.69 times at 19,500 (0.58–0.82). At 340 pieces without search [an average beats a falling finish](#a-slow-average-instead-of-a-decayed-finish), so that doesn't carry over.
@@ -2985,7 +3058,7 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 
 #### 43 million Tetrises a life at a 40% rate, for about 100 µs a move
 
-**Newer and sharper, 25 December: 37.7M Tetrises a life (27.0–52.6M), from [ten fresh seeds](#seed-54s-longer-trained-network-in-its-place-no-better).** That range includes the error of the check on real deaths, and the one to compare it with is 29.2–63.0M for the 42.9M below. The two agree. Below is the first measurement, on four seeds.
+**Newer and sharper, 25 December: 37.7M Tetrises a life (31.3–45.5M), from [ten fresh seeds](#seed-54s-longer-trained-network-in-its-place-no-better).** That range includes the error of the [bigger check on real deaths](#the-estimate-holds-for-real-lives-202-deaths-where-201-were-expected), and the one to compare it with is 32.8–56.1M for the 42.9M below. The two agree. Below is the first measurement, on four seeds.
 
 **The longer-trained network, with far more search made cheap by a pruner, makes 42.9M Tetrises a life (34.7–52.9M) at a 39.9% Tetris rate, for 102 µs a move.** Andrew had asked about 25 million, and the low end of the range is above that. It's a replay estimate on seeds nothing had been picked on, not direct play. [A check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) held, and with that check's own error added the range is **29–63M**.
 
@@ -3016,14 +3089,56 @@ Data: [replays](results/dial/larger-high-lives-search.csv), [direct play](result
 | `steady40-54-long` | 44.2, 31.7, 44.6, 51.9, 36.2, 43.1, 34.4, 38.5, 35.3, 36.7 | 38.9M (35.7–42.3M) | 40.00% | 144.7 |
 
 - **The lead it had with less search is gone.** That was 1.25 times (1.05–1.50) with best 3 above -14.6, on two seeds, and it was level with the usual search. A lead of 1.25 is outside the range here.
-- **A sharper figure for the record player:** 37.7M on these ten seeds, with 1,698 replayed deaths, against 42.9M (34.7–52.9M) on its first four, with 149. The two agree. **With the [error of the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) added, the range is 27.0–52.6M,** where 42.9M's is 29.2–63.0M. Most of it is now that check's error, about 16%, against 4.5% from the replays, so more replay seeds would hardly narrow it.
+- **A sharper figure for the record player:** 37.7M on these ten seeds, with 1,698 replayed deaths, against 42.9M (34.7–52.9M) on its first four, with 149. The two agree. **With the [error of the check on real deaths](#the-estimate-holds-for-real-lives-202-deaths-where-201-were-expected) added, the range is 31.3–45.5M,** where 42.9M's is 32.8–56.1M. Most of it is still that check's error, 8.4%, against 4.5% from the replays. (With the first, smaller check it was 27.0–52.6M.)
 - **Two starts, one level.** Trained alike from different random weights, the two end up alike at this search, so the 43 million player wasn't one lucky start.
 - **Same search for both:** `3@-16+2x3@-12`, pruner at 90%, prices 1.77 and 1.81 times their own. Time is five rounds turn about on one idle core, 1.007 ± 0.017 times, on a slower machine than the 102 µs above.
 - **Played on three machines.** The two that joined first repeated the opening stages of a finished life count for count.
 
 [Lives](results/tetris-steady40-54-long-record-lives.csv), [times](results/tetris-steady40-54-long-record-times.csv), [price](results/tetris-steady40-54-long-record-price.csv).
 
+##### What less training buys the 40% endless player
+
+**A fifth of the hours makes most of the player: 19,500 updates, 5.2 core-hours from random weights, make 25.8M Tetrises a life (23.0–28.8M), against 32.7M (28.2–37.9M) for 100,000 updates and 25.1 core-hours.** Below that it falls off a cliff: 10,000 updates make 7.6M. [Fixed beforehand](PLAN.md#what-does-less-training-buy-the-40-endless-player-fixed-24-december-1441-utc-before-any-of-these-lives), to be read as a curve.
+
+All from seed 61, each run finished at its own length, the same search, about 100 µs a move, and a price set for a 40% Tetris rate. Seeds 121 to 128, replay estimates. Ranges are 95% and hold replay error only.
+
+| Updates | Core-hours, one start | With all four starts | Tetrises a life | Tetris rate | Against the row above |
+|---:|---:|---:|---:|---:|---:|
+| 10,000 | 2.6 | 5.2 | 7.6M (6.9–8.5M) | 40.2% | |
+| **19,500** | **5.2** | **7.8** | **25.8M (23.0–28.8M)** | 40.0% | **3.38 times (2.90–3.94)** |
+| 50,000 | 10.7 | 13.3 | 30.5M (27.0–34.5M) | 40.1% | 1.18 times (1.00–1.40) |
+| 100,000 | 25.1 | 27.7 | 32.7M (28.2–37.9M) | 39.9% | 1.07 times (0.88–1.30) |
+
+- **By the rule, a step pays if its range is above 1.** 10,000 to 19,500 does, easily. 19,500 to 50,000 does by a hair (1.002). 50,000 to 100,000 isn't shown on these seeds. None after the first reaches the 1.3 I'd set as worth the hours to most people.
+- **With every seed ever played, 100,000 does beat 50,000: 1.20 times (1.03–1.39).** That adds the 14 other seeds the longest player has had at this setting, for 36.4M (33.3–39.8M) over 22. Decided after seeing the table, so it's a second look and not the test. With less search the last doubling gave [1.42 times over two starts](#one-stage-from-random-weights-held-at-a-40-tetris-rate).
+- **Finish the run.** The long run's state at 50,000, before its learning rate fell, makes 15.3M (13.1–17.9M). The 50,000 player that was finished makes 2.07 times that (1.64–2.61), on the four seeds both played.
+- **The 10,000 player needed its own lines.** It hasn't learned how safe its safest boards are: its log risk never goes below -13, where the others' reach -15 to -17. So it looks two ahead above -10.5, not -12, which makes it take 1.08 times the others' time a move, and its replays start above -11 and end at -9, -7, -4 and death. Two seeds of the 19,500 player done with those higher lines gave 33.3M (25.2–44.2M), 1.29 times its figure here (0.96–1.75): they agree, but only loosely. If the lines did flatter, the 10,000 player would be weaker still.
+- **Pruners:** [Turbo9's](#a-pruner-for-the-endless-players-search) serves three of the four. The 50,000 player just failed the check (98.3 ± 0.4% of the gain kept towards danger, where the longest keeps 99.4 ± 0.2%), so it has one made from its own boards. One made from random weights on the same labels in the same 20,000 steps is worse: 93.2 ± 3.3% in one place, and it values a quarter more replies.
+- **Time:** measured in turn on one idle core. The first three rows after the 10,000 are within 1.5% of each other. The machine was running at about 0.6 of its usual speed, so only the comparison counts.
+- **Expected beforehand:** 13M, 22M, 33M and 43M.
+- **Limits:** one training seed, so training luck is in none of the ranges. The [check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected) has an error of about 16% that all rows share. Core-hours leave out the pruner, 1.3 of them, and the price, about half of one.
+
+[Every life](results/endless-less-training/lives.csv), [prices](results/endless-less-training/prices.csv), [times](results/endless-less-training/times.csv), [the pruner check](results/endless-less-training/pruner-check.csv), [the higher lines](results/endless-less-training/higher-lines.csv). [`tools/endless_price.py`](tools/endless_price.py) finds a price and [`tools/endless_ratio.py`](tools/endless_ratio.py) reads the lives. New: `models/tetris-s24-36-24-96-steady40-61-tenth.bin` and `models/pruner/endless-steady40-61-by-losses-1.net`. [`tools/endless.sh`](tools/endless.sh) is a draft of the whole thing as one command. It has never been run, and is paused.
+
+##### The estimate holds for real lives: 202 deaths where 201 were expected
+
+**The bigger check agrees with the replays almost exactly, with half the error of the first.** The 40% record's network, search and pruner played 184 million pieces at a price where it dies often. It died 202 times, and the estimate said 201. Played over estimated is 1.00 ± 0.08.
+
+| | Pieces a life | Tetrises a life | Tetris rate |
+|---|---:|---:|---:|
+| Estimated by replays, six seeds | 914,000 ± 4.7% | 53,700 | 58.8% |
+| Played | 911,000 ± 7.0% | 53,600 | 58.9% |
+
+- **So the record's 37.7M Tetrises a life has a range of 31.3–45.5M,** in place of 27.0–52.6M.
+- **How well it checks:** an estimate a fifth too high or too low would probably have been caught. The first check could only have caught one well over a third out.
+- **It includes the [first check](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected),** 48 of the deaths and two of the seeds, with the same settings and a build that repeats its play exactly. The new pieces alone give 154 deaths where 151 were expected, 0.98 ± 0.09.
+- **What it can't show:** whether the estimate still holds where a life is about a thousand times as long, or for another network. A check at a 64% rate is planned and on hold.
+
+Pieces and deaths by the million: [the first check's](results/real-lives/direct.csv), and [158001](results/real-lives/dies-158001.csv), [158057](results/real-lives/dies-158057.csv) and [158085](results/real-lives/dies-158085.csv) on. Estimates: [seeds 57 and 58](results/real-lives/estimates.csv), [59 to 62](results/real-lives/estimates-59-62.csv). Fixed beforehand in [PLAN.md](PLAN.md#a-bigger-check-of-the-endless-estimates-against-real-deaths-fixed-25-december-0458-utc-before-any-of-it-was-played). Played by Turbo1, Turbo3 and Turbo10, estimated by Turbo2.
+
 ##### The estimate holds for real lives: 48 deaths where 50.5 were expected
+
+*The first check. The bigger one above includes it.*
 
 **The same network, search and pruner, at a price where it dies often, lives about as long as the replays say.** 46 million pieces were played to see: 48 deaths, where the estimate made beforehand expected 50.5. It was to hold from 37 to 69.
 
@@ -3107,6 +3222,29 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 - **Times:** this machine was running everything here 1.35 times slower than the one the 40% player was timed on. So each was timed in turns with that player, and scaled to its 101.9 µs ([data](results/real-lives/curve-times.csv)).
 
 [Every life](results/real-lives/curve.csv). Settings fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
+
+##### Two networks behind one slider, for the endless page: they change over at 56%
+
+**`steady40-61-long` lives longer below a 55.8% Tetris rate and `high-dial-1` above it (95% range of the crossing 55.5 to 56.1%), both with the 100 µs search.** At the top of the slider `high-dial-1` beats the network on the page now, given the same search: 1.76 times its Tetrises a life at 60% (1.53–2.03) and 2.36 times at 64% (2.13–2.62).
+
+| Tetris rate | `steady40-61-long` | `high-dial-1` | The page's present high network |
+|---:|---:|---:|---:|
+| 14.8% | 49M (27–89M) | | |
+| 20.1% | 59M (38–91M) | | |
+| 55.1% | 2.7M (1.9–3.9M) | | |
+| 56.4% | 1.34M (0.95–1.89M) | 1.53M (1.08–2.17M) | |
+| 57.4 and 57.5% | 658,000 (471,000–919,000) | 1.63M (1.14–2.32M) | |
+| 58.1 and 58.5% | 277,000 (199,000–385,000) | 1.08M (0.77–1.53M) | |
+| 60.1 and 60.3% | | 776,000 (558,000–1.08M) | 409,000 |
+| 64.0% | | 207,000 (150,000–286,000) | 87,000 |
+
+- **Tetrises a life by replay,** seeds 171 to 174, two each from 55 to 58.5% and at 14.8%, four elsewhere. The ranges include the error of [the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected), 16% as one standard error. The ratios above leave it out, as it would shift both sides alike.
+- **At one rate `high-dial-1` lives 1.10 times as long at 56% (0.92–1.30) and 1.99 times at 57% (1.76–2.24).** That's from a line through each network's lives from 55 to 60% ([how](tools/handover.py)).
+- **The crossing missed the 56 to 59% fixed beforehand.** The handover at 56% is an exception made after seeing it, because `high-dial-1` can't play lower and loses nothing we can see there. Its lowest stop really plays about 56.5%.
+- **Not quite equal time.** Side by side on one core `high-dial-1` took 1.04 times as long a move as the present network at 60% and 1.17 times at 64%. That's far too little to explain the lead.
+- **15 and 20% aren't shown to live longer than 30 or 40%.** Fewer lines go to Tetrises there, so a life has many more pieces, about 3 billion.
+
+[Every life](results/two-networks/), played by Turbo1, Turbo2 and Turbo5 with [one script](tools/twonets.sh). Rules fixed beforehand in [PLAN.md](PLAN.md#two-networks-behind-one-slider-on-the-endless-page-fixed-25-december-0142-utc-before-any-of-these-lives).
 
 ##### Training for 50% makes no more at 50% than the 40% network at another price
 
@@ -4174,7 +4312,7 @@ To run it: [`tools/lookrace.sh`](tools/lookrace.sh), which builds [`src/lookrace
 
 ### A cheap look four ahead: most of the gain at an eighth of the time, but short of the rule
 
-**A look four ahead at 8.35 ms a move adds an estimated 0.149 ± 0.009 Tetrises a race, against 0.078 ± 0.007 for ordinary search given the same time. Its lead, 0.071 ± 0.008, is real but under the 0.08 the [plan](PLAN.md#a-cheap-look-four-ahead-fixed-25-december-0020-utc-after-timing-cheaper-looks-and-comparing-them-with-the-full-one-and-before-any-was-judged-asked-by-the-coordinator) asks for, so neither cheap look passes and none is raced.** These are estimates from positions, not races.
+**A look four ahead at 8.35 ms a move adds an estimated 0.149 ± 0.009 Tetrises a race, against 0.078 ± 0.007 for ordinary search given the same time. Its lead, 0.071 ± 0.008, is real but under the 0.08 the [plan](PLAN.md#a-cheap-look-four-ahead-fixed-25-december-0020-utc-after-timing-cheaper-looks-and-comparing-them-with-the-full-one-and-before-any-was-judged-asked-by-the-coordinator) asks for, so neither cheap look passes.** The coordinator then decided to race the first anyway, [and it won](#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced). These are estimates from positions, not races.
 
 On 512 fresh races, every choice that differs from the record player's was played on beside it 32 times, luck out:
 
@@ -4193,6 +4331,31 @@ On 512 fresh races, every choice that differs from the record player's was playe
 - **Limits:** the judge is the same network, and gains are of one change at a time, added up. Times are one job on a quiet machine; in the judging, four at once, the pairs took 9.4 against 8.8 ms and 6.2 against 6.3, so the look at 8.35 had about 6% more there.
 
 Results: [`results/cheap-look/`](results/cheap-look/judged.txt). Programs: [`src/farbank.c`](src/farbank.c), [`src/farlook.h`](src/farlook.h), [`tools/cheaplook.sh`](tools/cheaplook.sh), [`tools/cheapjudge.py`](tools/cheapjudge.py).
+
+### The best player at about 8 ms a move: the cheap look, raced
+
+**The cheap look leads ordinary search in the same time by 0.066 ± 0.018 Tetrises a race, 3.6 standard errors, luck out. That's over the three asked for, so it's the best player at about 8 ms a move.** It makes 0.149 ± 0.019 more than the record player, for about nine times its time. [Plan](PLAN.md#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced-after-all-fixed-25-december-0158-utc-before-any-of-its-races-and-before-the-ordinary-settings-below-were-scored).
+
+**This race was the coordinator's decision after the look had missed its bar.** On positions it led by [0.071, where 0.08 was asked for](#a-cheap-look-four-ahead-most-of-the-gain-at-an-eighth-of-the-time-but-short-of-the-rule). The races are fresh and their rule was fixed beforehand.
+
+| Player | ms a move, alone | Tetrises, luck out | Less the record player | Plain | Tetris rate | NES score, % of max | Topped out |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Cheap look** | 9.38 | **24.593 ± 0.015** | **+0.149 ± 0.019** | 24.55 ± 0.05 | 76.9% | 75.6 | 18.0% |
+| Ordinary search, same time | 9.53 | 24.524 ± 0.015 | +0.083 ± 0.017 | 24.52 ± 0.05 | 76.7% | 75.5 | 19.1% |
+| Record player | about 1.05 | 24.436 ± 0.014 | | 24.53 ± 0.05 | 76.8% | 75.6 | 16.8% |
+
+4,096 races on blocks 964–979, the same for all three, played once and read once.
+
+- **Without taking luck out, nothing shows:** the look is +0.021 ± 0.055 on ordinary search and +0.012 ± 0.056 on the record. The record player happened to be dealt kinder pieces for its boards, 124 ± 62 points a race where the average is nought by design, and the look 61 ± 63 worse than average. That's a gap of 2.6 errors, so rare, but in the [full look's race](#the-look-four-ahead-raced-0174--0039-more-tetrises-at-about-64-times-the-time) it leaned the other way. The test fixed beforehand is with luck out.
+- **NES score doesn't tell them apart:** +0.05 ± 0.15 points of the maximum on ordinary search, +0.01 ± 0.16 on the record.
+- **The estimates from positions held:** +0.149 said and +0.149 found for the look, +0.079 and +0.083 for ordinary search, and 0.071 and 0.066 for the lead.
+- **Same time:** ordinary search took 1.0% more than the look before the races and 3.3% more after, by medians of three and four turns; 1.5% over all seven. The second is just over the 3% the plan allows, but the extra time was ordinary search's, so it can't explain the look's lead. In the races, four at once, it took 13% more.
+- **Ordinary search had its best setting of four** (.9, .95, .98 kept, and six replies), [level with each other](results/look8/pick.txt).
+- **About 8 ms is 9.4 here:** whole races on my machine at its speed that day. On stored positions the look took 8.35.
+- **Next to the full look:** that made +0.174 ± 0.039 at 68 ms on other races, so the two can't be told apart, and this one takes about a seventh of the time.
+- **In both halves of the blocks** it leads ordinary search, +0.040 ± 0.025 and +0.093 ± 0.027.
+
+To run it: [`tools/look8.env`](tools/look8.env). [Results and every race](results/look8/race.txt). [`tools/look8race.sh`](tools/look8race.sh), [`tools/look8race.py`](tools/look8race.py), [`tools/look8pick.sh`](tools/look8pick.sh).
 
 ### Can a network learn what the playouts know? A sixth of it, and slowly
 
@@ -8050,6 +8213,87 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 - **None that can:** then the ten was already gone and the hunt had ended.
 
 [Strengths for hunts](results/luck/strengths/hunts.csv), [for points](results/luck/strengths/points.csv), [perfect tens](results/luck/strengths/rates.csv), [the check](results/luck/strengths/check.csv), [push by pieces to come](results/luck/strengths/pieces-to-come.csv), [the plan](PLAN.md#strengths-for-every-luck-level-and-perfect-tens-under-the-approved-design-fixed-25-december-0015-utc-before-any-game-at-these-settings-but-a-test-of-the-program-on-40). [`tools/pushluck.sh`](tools/pushluck.sh), [`tools/luckstrength.py`](tools/luckstrength.py), [`tools/luckrates.py`](tools/luckrates.py).
+
+#### Simple rules for luck in hunts, on paper
+
+**x = a q / (q + c), with a = 1.8 + 0.2 L + 0.0055 L², makes the most tens of the short formulas tried at +5: 37% against 25% for the approved rule. It's one smooth formula for +1 to +20, but it levels off at 95% from +14, behind the approved rule.** L is the level, q the chance of a ten the piece leaves, and x is less its average over the seven. Third from last, a type that works gets a / (1 + c) and one that doesn't gets 0. These are numbers from a model, not games; for the approved rule the model was within about 6% of what play gave from +1 to +10.
+
+% perfect tens at a push of 0.0425 x level:
+
+| Level | c | This rule | 1 + K q | The approved rule |
+|---:|---:|---:|---:|---:|
+| +1 | 0.2396 | 5.2 | 5.1 | 2.2 |
+| +2 | 0.0852 | 11.2 | 10.5 | 4.8 |
+| +3 | 0.0466 | 18.6 | 16.6 | 9.4 |
+| +5 | 0.0225 | 36.7 | 30.5 | 25.1 |
+| +8 | 0.0116 | 66.2 | 53.9 | 60.0 |
+| +10 | 0.0076 | 82.5 | 69.2 | 80.3 |
+| +12 | 0.0047 | 92.3 | 82.4 | 90.7 |
+| +15 | 0.0025 | 95.1 | 93.4 | 96.6 |
+| +20 | 0.0012 | 95.1 | 97.1 | 98.5 |
+
+- **1 + K q** as odds is x = ln(1 + K q). With a factor in front, a x ln(1 + K q), a = 0.5 is best to +6 (35.9% at +5) and larger ones above; it's still behind this rule from +5 to +12.
+- **A gentler power of q,** x = a q^m / (q^m + c^m) with m from 0.5 to 0.85, gains at most 1.5 points at +20 and nothing clear below +15.
+- **A rule that looks at all seven at once,** x = b p (V - the average of V), with V = (1 + K) q / (1 + K q) and p the odds it leads to, makes about 47% at +5. It has to be solved by repeating it.
+
+[This rule by level](results/luck/strengths/simple-rule-bend.csv), [every setting tried](results/luck/strengths/simple-rules-paper.csv), [`tools/simpledeal.py`](tools/simpledeal.py).
+
+#### The approved rule with the chance under its own luck
+
+**If P is the chance of a ten when the rest of the hunt is dealt by this same dealer, x = strength x ln P makes far fewer tens than the approved rule, whose P is the fair chance: 38% against 80% at +10.** The push is the same. P comes from a table by fair chance and pieces to come, so a network that sees the board could do somewhat better.
+
+% perfect tens at a push of 0.0425 x level:
+
+| Level | Approved, ln of the fair chance | ln P | P, no logarithm | ln(P / (1 - P)) | ln P, played | P, played |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 2.2 | 2.2 | 5.2 | 4.1 |  |  |
+| +2 | 4.8 | 4.7 | 11.4 | 8.8 |  |  |
+| +5 | 25.1 | 18.1 | 36.4 | 26.5 | 17.7 ± 1.1 | 34.9 ± 1.4 |
+| +10 | 80.3 | 39.9 | 67.3 | 54.9 | 37.9 ± 1.5 | 62.7 ± 1.5 |
+| +20 | 98.5 | 62.9 | 87.8 | 99.7 |  |  |
+
+The first columns are on paper; the played ones are 1,000 hunts each on deals 630,000 on, with pushes up to 6% under the level's. The approved rule made 24.5 and 80.2% in 10,000 other hunts.
+
+- **Why, as I read it:** under strong luck a good board has a high P whichever piece comes, so its logarithm hardly tells the pieces apart. The push goes to boards that are nearly lost instead. The fair chance keeps telling pieces apart on good boards.
+- **There's one answer.** P with n pieces to come needs only P with fewer, so going back from the last piece solves it. Repeating from the fair chance swings and then settles: at +10 the tens go 93, 21, 49, 40, 38, 40% and hold to 0.1 from round 9.
+- **The floor matters a lot.** At +10, ln P makes 28% with a floor of 0.00001 of the best piece, 40% at 0.001 and 53% at 0.1.
+
+[On paper](results/luck/strengths/own-luck-paper.csv), [round by round](results/luck/strengths/own-luck-rounds.csv), [played](results/luck/strengths/own-luck-played.csv), [`tools/selfdeal.py`](tools/selfdeal.py).
+
+#### The same push in every hunt
+
+**If every hunt gets the same budget of push, the best way to spend it makes a perfect ten in 45% of hunts at +5 and 97% at +10, against 24 and 80% for the approved rule, which only fixes the average.** Spending an equal share at each deal does far worse, because most deals hardly matter. For Andrew to decide; nothing is built from it.
+
+The budget is 100 x (0.0425 x level)², and a deal spends the mean of x² over the seven. V is the chance of a ten from a board, the pieces to come and the budget left, when the rest is dealt by the same rule. It's worked out backwards from the last piece, for boards known only by their fair chance.
+
+% perfect tens on paper:
+
+| Rule | +1 | +2 | +5 | +10 | +20 |
+|:---|---:|---:|---:|---:|---:|
+| The approved rule, push fixed on average | 2.1 | 4.7 | 25 | 82 | 99.4 |
+| 1/n of what's left, n the deals left | 1.7 | 3.2 | 13 | 44 | 99.9 |
+| 1/n x a factor x the objective, the best factor for each level | 1.7 | 3.2 | 14 | 45 | 87 |
+| By the spread of V squared | 2.2 | 5.6 | 37 | 79 | 95 |
+| The same, later spreads counted at 0.35 | 2.4 | 6.3 | 40 | 79 | 92 |
+| **The best x at every deal** | **2.6** | **6.7** | **45** | **98** | **100** |
+| A price on push instead of a budget, same mean push spent | 5.9 | 14 | 54 | 99 | 100 |
+
+Played, 1,000 hunts each on deals 630,000 on:
+
+| Rule | +1 | +2 | +5 | +10 |
+|:---|---:|---:|---:|---:|
+| The best x, by search | 2.2 ± 0.4 | 6.0 ± 0.6 | 44.7 ± 1.4 | 96.9 ± 0.5 |
+| The best x, by the short solver |  |  | 43.8 ± 1.4 | 96.8 ± 0.5 |
+| Spread squared, 0.35 |  |  | 38.5 ± 1.3 | 77.6 ± 1.1 |
+
+- **The best x** is 7 p (V - the average of V under p) / (2 r), with p the odds it leads to and r what a little more budget is worth after paying for the deal. Repeating that 50 times from 0 solves it, in 46 µs a deal here. A second starting point did better in 0.12% of solves.
+- **One rule for all levels.** The level is only the budget at the start, so nothing jumps between levels. Below 0 the x that makes V smallest does the same job; on paper that's 0.24% at -1 and 0.06% at -2, from 0.85% at 0, not played.
+- **What fixing each hunt's push costs:** about half the tens at +1 and +2 against a price on push, 9 points at +5 and 1 or 2 at +10. The price gets its tens by being uneven: at +1 a tenth of the hunts hold 80% of the push.
+- **Under the approved rule** push a hunt at +5 averages 3.9 and runs from 1.4 to 7.6 in the middle 90% of hunts; at +10 it averages 17.7 and runs from 7.3 to 32.9.
+- **Left unspent, as played:** 28, 23, 10 and 16% of the budget at +1, +2, +5 and +10. Up to +5 it's mostly in hunts that lost the ten early. At +10 the ten is often safe first.
+- **When it leans:** the last four lucky deals hold 15, 18, 33 and 44% of the push at +1, +2, +5 and +10, and the first 25 hold 8, 6, 4 and 3%.
+
+[On paper](results/luck/budget/paper.csv), [played](results/luck/budget/played.csv), [V](results/luck/budget/solve.table.gz), [`tools/budgetdeal.c`](tools/budgetdeal.c), [`tools/budgetdeal.sh`](tools/budgetdeal.sh), [`src/pushbudget.h`](src/pushbudget.h).
 
 #### Luck counted as push
 

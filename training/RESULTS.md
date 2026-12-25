@@ -418,6 +418,24 @@ Times are for one server core in C, over 600 games. The longest moves are counts
 
 [By stretch](results/tens/more-search.csv), [the plan](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored). Code: `DEEP` in [`src/tenplay.c`](src/tenplay.c), [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py), [`tools/tenpaper.py`](tools/tenpaper.py).
 
+### Could cheap playouts choose better still?
+
+**Perhaps: many short ones, about 9% more tens on paper. Not tried in games.** Where searches had disagreed, a judge had already played each choice on 100 times. Playouts by the network alone, with no search, were asked to foresee what it said, beyond what looking three pieces ahead sees.
+
+| Playouts of each near tie | Their weight beside the search | They'd gain, on paper, % of all tens |
+|---|---:|---:|
+| **6 pieces, 24 times** | 0.65 ± 0.11 | **8.9 (3.8 to 15.7)** |
+| 12 pieces, 12 times | 0.21 ± 0.12 | 2.8 (0 to 10.5) |
+| To 10 to come, 4 times | 0.00 ± 0.02 | 0 (0 to 0.6) |
+| 12 pieces, 200 times | 0.64 ± 0.15 | 11.0 (2.6 to 20.7) |
+| To 10 to come, 200 times | 0.25 ± 0.08 | 4.1 (0.7 to 9.4) |
+
+- **The first three take the same time,** about 105 ms here for the usual two or three near ties, which would be 3 s in plain JavaScript on a fast computer. The last two show what more time would give.
+- **Going on to the end is mostly noise.** One full playout varies by half its answer even with the luck of the pieces taken out, one of six pieces by a tenth. [Noise and time](results/tens/cheap-playout-noise.csv).
+- **A guide, not a gain:** 925 pairs of choices from 892 positions, the best of three kinds, and positions where searches had disagreed may not be typical. A phone would have time for about three playouts, not 24.
+
+[Figures](results/tens/cheap-playouts.csv), [the plan](PLAN.md#could-cheap-playouts-choose-better-still-fixed-25-december-0429-utc-before-any-of-them-is-timed-or-played). Code: [`src/tenquick.c`](src/tenquick.c), [`tools/tenquick.py`](tools/tenquick.py).
+
 ### Perfect tens: how much is left to teach
 
 **Perfect choices would make roughly twice as many tens, by one estimate. [Teaching it from playouts has gained nothing](#perfect-tens-teaching-it-from-playouts-gained-nothing) so far.** On 3,000 boards from the ten player's own games, up to four landings each were played on by the same player with a cheap search. The network's opinion of a landing is typically off by about 9% of the board's chance. Choosing without those errors would add 99 ± 11% more tens by one estimate. A second one saw only 4 ± 11%, but [it can hardly see a gain at all with this much noise](results/ten-headroom-check.csv). [The plan](PLAN.md#perfect-tens-is-there-anything-left-to-teach-fixed-23-december-2055-utc-before-any-of-its-numbers) set the bar at 20%.
@@ -1479,7 +1497,7 @@ On each deal the Tetris player also takes over from the one aiming to win after 
 | ahead | 32% | −0.2 ± 0.3 | 0.0 ± 0.4 | −0.1 ± 0.1 | −0.07 ± 0.01 | −0.9 ± 0.2 |
 
 - **No one place has most of it.** The plan called the edge mostly from a place holding over half. Behind has 53% and level 56%, as ahead is a little under nothing, so that rule picks both and settles nothing. For each 50 pieces, behind and level aren't told apart either.
-- **It pays for the edge in Tetrises:** 24.16 a game against 24.69, topping out in 31.7% of games against 27.9%.
+- **It pays for the edge in Tetrises:** 24.16 a game against 24.69, topping out in 31.7% of games against 27.9%. Of the 0.53, it gives up 0.19 ± 0.03 when behind, 0.18 ± 0.05 when level and 0.15 ± 0.03 when ahead, where it gains nothing by it.
 - **It does take risks when behind and play safe when ahead, but only the risks pay.** Behind, it tops out more and wins more. Ahead, it tops out less and gives up about as many Tetrises, which cancels. Most it could be gaining there is about 0.4 points in all.
 - **One Tetris behind is where it gains fastest:** +1.0 ± 0.3 for each 50 pieces, and +1.0 of the whole. Further behind there's little: +0.3 ± 0.1 at two, about nothing beyond. (By lead, deciding nothing.)
 - **By the forecast chance of winning** it's the same picture: +1.2 ± 0.2 from under 40%, +0.9 ± 0.4 between, +0.4 ± 0.3 from over 60%.
@@ -1590,6 +1608,27 @@ The same 12,000 new deals at each speed, 130 lines from empty boards, against th
 
 [Every game](results/win/three-speeds.csv.gz), read by [`tools/win_speeds.py`](tools/win_speeds.py).
 
+### The simple version fails on a good network too: playing to win needs its other parts
+
+**With today's network, no correction and a formula for the rival's count, aiming to win gains nothing at equal time: −0.1 ± 0.35 points. With the correction and the forecast network it gains +2.2 ± 0.5.** So the recipe's network wasn't the only thing wrong with [the simplest version](#the-simplest-way-to-a-win-player-failed-the-recipes-network-gains-nothing-from-aiming-to-win): a good network doesn't rescue it. [The plan](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) said beforehand what each outcome would mean, and this is its second.
+
+Each plays the same network's Tetris-only self on the same 6,000 new deals of 130 lines, up to three ahead:
+
+| | simple | its rival | whole | its rival |
+|---|---:|---:|---:|---:|
+| win share over 50, luck out (the measure) | **−0.12 ± 0.35** | | **+2.18 ± 0.49** | |
+| plain | +0.28 ± 0.62 | | +1.98 ± 0.62 | |
+| Tetrises | 24.56 | 24.65 | 24.14 | 24.65 |
+| topped out | 31.6% | 28.5% | 32.2% | 28.5% |
+| time a move, its rival's = 1 | 0.993 | | 0.980 | |
+
+- **The other parts are worth 2.3 ± 0.6 points,** paired by deal (plain 1.7 ± 0.7).
+- **Which of the two, this doesn't say.** The correction and the forecast were added together. Nor does it clear the recipe's network, where today's correction with the formula got only +0.7 ± 0.45 in 2.3 times the time.
+- **Prices for equal time in this build,** from times alone on 320 other deals: .00103 simple, .00205 whole.
+- **Today's edge holds with the repaired forecast,** at equal time and on new deals.
+- **The fast build is now checked as it's made.** `make goal` with `SWIFT=2` compares its forecast of the rival's count with a plain build's on 400 boards, and leaves no program if any is over .05 Tetrises out. The repaired build is .004 out at most. With the fault put back it's 8.2 out, and the build stops.
+- [Every game](results/win/win-parts.csv.gz), made by [`tools/win_parts.sh`](tools/win_parts.sh).
+
 ### The simplest way to a win player: failed, the recipe's network gains nothing from aiming to win
 
 **Aiming to win costs the [recipe's](RECIPE.md) network 1.2 ± 0.3 points of win share, where today's player gains over 2.** It needed +1.5. [The plan](PLAN.md#from-random-weights-to-a-player-that-plays-to-win-as-simply-as-possible-fixed-24-december-2204-utc-before-any-game-is-scored) was fixed first. The player is `simple-20261226` with a correction of its own (9,000 updates, 55 minutes with four fits at once) and a formula for the rival's final count, against its own Tetris-only self. 12,000 new deals, 130 lines, empty boards, up to three ahead, once:
@@ -1612,7 +1651,7 @@ Its price left it 11% short of its rival's time, a fault of the test. The match 
 | recipe's | none | .00116 | 0.66 | −0.8 ± 0.4 | −1.2 ± 0.8 |
 | recipe's | none | .0005 | 1.56 | 0.0 ± 0.45 | −0.3 ± 0.7 |
 | recipe's | today's | .0005 | 2.34 | +0.7 ± 0.45 | +0.7 ± 0.8 |
-| today's | today's, and its forecast of the rival | .0017 | 1.15 | +2.2 ± 0.8 | +1.6 ± 0.8 |
+| today's | today's, and its forecast of the rival (then faulty) | .0017 | 1.15 | +2.2 ± 0.8 | +1.6 ± 0.8 |
 
 - **Not the fast build:** the ordinary one plays the same 40 games.
 - **Time matters but isn't enough.** With 1.56 times its rival's time and no correction it only draws level.
@@ -1626,7 +1665,7 @@ Its price left it 11% short of its rival's time, a fault of the test. The match 
 
   It adds 2.0 to 2.4 points on the recipe's two networks and 5.0 on today's. 3,000 updates are worse than none, so fewer updates look like the wrong thing to try.
 - **But a better correction isn't enough either.** Today's, with 2.3 times the time, gets +0.7 ± 0.45. That leaves the recipe's network itself as the likeliest reason for the rest, by elimination and not by a test.
-- **Reaching goals more often doesn't mean winning more.** Without search, 8,000 games each, luck out, the recipe's network gains +3.5 ± 0.3 with no correction and only +1.3 ± 0.3 with its own. Today's gains +1.1 ± 0.2 with none and +1.9 ± 0.3 with its own. I can't explain the first pair.
+- **Reaching goals more often doesn't mean winning more.** Without search, 8,000 games each, luck out, the recipe's network gains +3.5 ± 0.3 with no correction and only +1.3 ± 0.3 with its own. Today's gains +1.1 ± 0.2 with none and +1.9 ± 0.3 with its own. The first pair is explained by how it misses. Aiming at a set goal, the player that falls short falls further short with its own correction: by 9.5 Tetrises against 6.8 without (today's network: 8.5 against 6.1), as more of those games top out, 85% against 78%. A goal gives nothing for a near miss, but in a match the rival's count varies, so a near miss often still wins. The correction is trained on one set goal a game, so it never learns that.
 - **Not tested:** the formula for the rival's count, with search. Without search the formula was used on both networks, and today's player still gained. Also untested are the pruner and stopping rule refitted to a win player, and a correction of its own with more time.
 - Every game: [the test](results/win/simple-win-test1.csv.gz), [the swaps](results/win/simple-win-swaps.csv.gz), [without search](results/win/simple-win-no-search.csv.gz), [the goals](results/win/simple-win-goals.csv.gz) (`new` is 20261226, `d` is 20261225, `old` today's; `p` plays for Tetrises, `0` has no correction, `3` and `9` thousand updates, `newold` today's correction on 20261226). Made by [`tools/simple_win.sh`](tools/simple_win.sh).
 
@@ -1705,7 +1744,7 @@ The check: 480 new deals of 130 lines. Today's player that aims to win plays its
 
 ### The win player in the faster build
 
-> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. The comparison on 50,000 boards is of the correction alone and stands. The times against the rival had the fault, and are being set again.
+> **Correction, 25 December:** these games were played in a build where the player misread its rival. The [forecast of the rival's count](PLAN.md#does-the-simple-version-work-on-a-good-network-fixed-25-december-0335-utc-before-any-of-its-games) read a stale clock there, 2.4 Tetrises out (standard deviation), from 11:07 UTC on 24 December until the repair at 03:34 on the 25th. My mistake. The comparison on 50,000 boards is of the correction alone and stands. The times against the rival had the fault, and have been [set again](#the-simple-version-fails-on-a-good-network-too-playing-to-win-needs-its-other-parts): .00205 takes 0.98 of its rival's time.
 
 **With `SWIFT=2` the player that aims to win now takes 1.10 times its rival's time, where it took 1.26.** That build sped up the points network but not the correction, so the equal time behind 52.5% held only in the ordinary build. Now the correction uses the same 16-bit sums.
 
@@ -3068,6 +3107,29 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 - **Times:** this machine was running everything here 1.35 times slower than the one the 40% player was timed on. So each was timed in turns with that player, and scaled to its 101.9 µs ([data](results/real-lives/curve-times.csv)).
 
 [Every life](results/real-lives/curve.csv). Settings fixed beforehand in [PLAN.md](PLAN.md#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc).
+
+##### Two networks behind one slider, for the endless page: they change over at 56%
+
+**`steady40-61-long` lives longer below a 55.8% Tetris rate and `high-dial-1` above it (95% range of the crossing 55.5 to 56.1%), both with the 100 µs search.** At the top of the slider `high-dial-1` beats the network on the page now, given the same search: 1.76 times its Tetrises a life at 60% (1.53–2.03) and 2.36 times at 64% (2.13–2.62).
+
+| Tetris rate | `steady40-61-long` | `high-dial-1` | The page's present high network |
+|---:|---:|---:|---:|
+| 14.8% | 49M (27–89M) | | |
+| 20.1% | 59M (38–91M) | | |
+| 55.1% | 2.7M (1.9–3.9M) | | |
+| 56.4% | 1.34M (0.95–1.89M) | 1.53M (1.08–2.17M) | |
+| 57.4 and 57.5% | 658,000 (471,000–919,000) | 1.63M (1.14–2.32M) | |
+| 58.1 and 58.5% | 277,000 (199,000–385,000) | 1.08M (0.77–1.53M) | |
+| 60.1 and 60.3% | | 776,000 (558,000–1.08M) | 409,000 |
+| 64.0% | | 207,000 (150,000–286,000) | 87,000 |
+
+- **Tetrises a life by replay,** seeds 171 to 174, two each from 55 to 58.5% and at 14.8%, four elsewhere. The ranges include the error of [the check on real deaths](#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected), 16% as one standard error. The ratios above leave it out, as it would shift both sides alike.
+- **At one rate `high-dial-1` lives 1.10 times as long at 56% (0.92–1.30) and 1.99 times at 57% (1.76–2.24).** That's from a line through each network's lives from 55 to 60% ([how](tools/handover.py)).
+- **The crossing missed the 56 to 59% fixed beforehand.** The handover at 56% is an exception made after seeing it, because `high-dial-1` can't play lower and loses nothing we can see there. Its lowest stop really plays about 56.5%.
+- **Not quite equal time.** Side by side on one core `high-dial-1` took 1.04 times as long a move as the present network at 60% and 1.17 times at 64%. That's far too little to explain the lead.
+- **15 and 20% aren't shown to live longer than 30 or 40%.** Fewer lines go to Tetrises there, so a life has many more pieces, about 3 billion.
+
+[Every life](results/two-networks/), played by Turbo1, Turbo2 and Turbo5 with [one script](tools/twonets.sh). Rules fixed beforehand in [PLAN.md](PLAN.md#two-networks-behind-one-slider-on-the-endless-page-fixed-25-december-0142-utc-before-any-of-these-lives).
 
 ##### Training for 50% makes no more at 50% than the 40% network at another price
 

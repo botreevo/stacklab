@@ -8489,6 +8489,21 @@ Tetrises. Below 0 fewer is better dealing: at −5 it makes 35% fewer than the f
 - **At +20 it's behind, and I don't know why for certain.** Near the most points possible the seven pieces differ by tens of points, which is the size of the fit's own errors, so I suspect it pushes for differences that aren't there. It's also the least steady level: 0.27 to 0.30 error on 100 scratch games where the others' hardly vary.
 - **Largest push in one deal,** trained, allowance and fixed: 1.7, 1.1 and 3.3 at +5; 1.6, 1.9 and 3.1 at −5; 5.6, 4.0 and 6.9 at +20.
 - **Ended early at +5:** 3.3%, 4.0% and 0%.
+- **For the same push its luck is less likely, and more of it shows.** At +5 that buys no more Tetrises than today's rule.
+
+  | Level | Rule | 1 in N: typical game, 95th percentile | Deals a player might notice in a game: median, 90th percentile | Strongest deal's push, median | Best piece's odds in a game's most lopsided deal, median |
+  |---:|:---|---:|---:|---:|---:|
+  | +5 | Trained | 14,000, 19 million | 42, 52 | 0.74 | 56% |
+  | +5 | Allowance | 3,300, 2.3 million | 24, 35 | 0.59 | 35% |
+  | +5 | Fixed strength | 3,700, 210,000 | 25, 40 | 0.65 | 38% |
+  | −5 | Trained | 780, 71,000 | 23, 33 | 0.87 | 64% |
+  | −5 | Allowance | 220, 12,000 | 11, 18 | 0.96 | 46% |
+  | −5 | Fixed strength | 160, 5,700 | 8, 15 | 1.46 | 55% |
+  | +20 | Trained | 10^71, 10^82 | 286, 294 | 5.03 | 100% |
+  | +20 | Allowance | 10^41, 10^50 | 276, 285 | 2.36 | 81% |
+  | +20 | Fixed strength | 10^40, 10^46 | 270, 280 | 2.65 | 86% |
+
+  A deal counts as noticeable if a piece has odds of 1 in 4 or more, or one has under 1 in 70: Turbo5's rule, [`tools/feelpoints.py`](tools/feelpoints.py). Games at −5 last 169, 188 and 200 pieces, and those at +5 and +20 about 340. The same 2,000 games a level, replayed with every deal's odds kept; all 18,000 came out the same. [Figures](results/luck/points-same-push/knows-push-left-feel.csv).
 - **It hadn't fully settled.** Rounds 1 to 7 wobbled between 30.0 and 30.5 Tetrises at +5. Round 7 was named for the test before it was trained.
 - **Not tested:** other levels, a weaker player, endless play, and time on a phone.
 

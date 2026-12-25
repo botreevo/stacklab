@@ -389,6 +389,8 @@ These games were used for nothing else. The players had the same deals, starting
 
 ### Where the rest of the perfect tens are lost
 
+**[A better network has since made 3.6% more](#the-best-perfect-ten-player-confirmed-36-more-tens).** This is about the player before it.
+
 **Not in one place, and only a little of it to the search. Looking a third piece ahead on near ties makes 5% more perfect tens, 1.102% against 1.046%.** That's from whole games, 100,000 deals played by both.
 
 | The same 100,000 deals | Perfect tens | Time a move: typical | 1 in 10 takes over | 1 in 100 | Longest |
@@ -535,7 +537,7 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 | `k2` with the ending | **1.123 ± 0.010%** | **+0.032 ± 0.012** | 3.7 ms | 1.89 ms |
 
 - That's 2.6 errors, where the mark was two, in 0.94 times the time a move (the same 100 games, twice, side by side).
-- **It isn't a new best yet.** Without taking the luck out the difference is -0.007 ± 0.025, too coarse to say anything. These are development deals, and a claim needs the 100,000 from 42,000,000 and then fresh ones.
+- **It isn't a new best by itself.** [The next one, with look-ahead targets, is](#the-best-perfect-ten-player-confirmed-36-more-tens). Without taking the luck out the difference is -0.007 ± 0.025, too coarse to say anything. These are development deals, and a claim needs the 100,000 from 42,000,000 and then fresh ones.
 
 **2. Targets from looking ahead teach more, faster, by play without search.** Both runs started from `k2` without the ending, on the same 400,000 development deals:
 
@@ -562,6 +564,24 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 - These are development deals. [A longer run](PLAN.md#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read) has ordinary training beside it.
 
 Data: [with search](results/tens/better-network-search.csv), [the look-ahead networks with search](results/tens/look-ahead-targets-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
+
+### The best perfect-ten player, confirmed: 3.6% more tens
+
+**The new network makes 1.139% perfect tens against 1.101%, on 60,000 fresh deals played by both: +0.039 ± 0.007 points, 5.5 errors.** That's 3.6 ± 0.7% more tens, in 0.95 times the time a move. [The rule](PLAN.md#a-new-best-perfect-ten-player-on-fresh-deals-fixed-25-december-1300-utc-before-any-of-its-games-and-before-turbo7s-searching-games-of-d1-and-d2-were-read) was fixed first and asked for three errors, and the games were read once.
+
+| Deals 57,000,000 to 57,059,999 | Perfect tens, luck out | Luck left in | Average move | Median move | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|
+| The best before, `ten-ending-2.bin` | 1.101 ± 0.006% | 1.091 ± 0.013% | 4.60 ms | 2.34 ms | 5,723 ± 29 |
+| **New best, `ten-ending-3.bin`** | **1.139 ± 0.005%** | 1.151 ± 0.013% | 4.40 ms | 2.30 ms | **5,561 ± 23** |
+| Difference, same deals | **+0.039 ± 0.007** | +0.059 ± 0.015 | | | -162 |
+
+- **Only the network differs.** The search is the same: two pieces ahead, a third on near ties within 3%, the last nine pieces counted exactly.
+- **Where it comes from:** Turbo7's [longer training on kind deals, then targets from one piece further on](#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one), and then the exact ending by [`tools/tenending.sh`](tools/tenending.sh). It was the pick of three on development deals, though not clearly better than the second.
+- **It holds without taking the luck out too,** at 3.9 errors, and in both halves of the deals: +0.030 ± 0.010 and +0.049 ± 0.010.
+- **What this can't say:** how much of the gain is the look-ahead targets. `k2`, without them, had already gained 2.9 ± 1.1% on development deals.
+- **Its live % isn't fitted yet.** The one in the app belongs to the player before, and nothing in the app has changed.
+
+Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taught the ending and played half of the games. [Data](results/tens/new-best.csv), [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin).
 
 ### Perfect tens against time a move: level from 2.5 to 5 ms, then a few percent more for much more time
 

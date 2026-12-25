@@ -1,0 +1,3 @@
+setting,games,percent,se,plain_percent,plain_se,less_first,se,errors,pieces_all,se,pieces_dead,se,pieces_rule,se,given_up_percent,ms_in_the_games
+today,60000,1.101,0.005851,1.091,0.01252,0,0,0,9084,48.29,6321,31.15,5723,28.85,74.56,5.764
+next,60000,1.139,0.004692,1.151,0.01303,0.03939,0.007206,5.466,8781,36.18,6065,24.19,5561,23.49,75.66,5.956

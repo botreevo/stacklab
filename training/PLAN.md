@@ -2906,6 +2906,16 @@ By Turbo5, asked by the coordinator: does the closed form that won [in hunts](#a
 - **The first +5 strength for push,** 9.4, landed 3.3% low and was replayed at 9.97, as the marks say. Both are in [the games](results/luck/points-same-push/priced.csv.gz). The dealer is [`priced-points.bin`](results/luck/trained/priced-points.bin).
 - **Not tested:** other levels, and endless play itself. Games here stop at 130 lines.
 
+## The closed form in hunts, on one smooth curve through 0 (fixed 25 December, 11:56 UTC, before any hunt on it)
+
+By Turbo5, asked by the coordinator. Research only. [Turbo8's rule](#unlikeliness-against-push-in-the-hunt-25-december-the-first-four-rows-were-played-before-this-was-written-the-last-was-fixed-at-1056-utc-before-any-of-its-games-was-read) is x = P ln(1 + K x the fair chance of a ten after the piece), with K set level by level. Here one formula gives K at every level, fractions too:
+
+- **ln(1 + K) = .945 asinh(3.16 L) + .26 L + .0006 L^3,** and P = 1 + L / 40 at every level, below 0 as well. L is the level. It's 0 at 0, rises everywhere, and below 0 it's the same curve turned over, so K goes from 0 towards -1.
+- **Matched on paper** to the approved design's average luck, the sum of p ln(7p) over a hunt, at 17 levels from +.1 to +14, with [`tools/budgetdeal.c`](tools/budgetdeal.c). It's within 5% of it from +.25 to +14.
+- **Above +16 no K matches it.** Tens are nearly sure there and this rule stops spending, while the approved design goes on. The curve just runs on.
+- **A curve with one number less was thrown out:** it matched well from +1 but was so steep at 0 that level +.1 already made 2.4% tens, against .8 at 0. That's a jump in all but name.
+- **Test:** the usual player, 1,000 hunts a level on deals 660,000 on, at -5, -1, -.5, +.5, +1, +2, +3, +5, +7, +10, +14 and +20. It holds if played luck is within 10% or two errors of the approved design's on paper from +.5 to +14, and if tens rise at every step within two errors. Nothing is moved after. Reported beside: 1 in N, noticeable deals, and the push.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 **Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).

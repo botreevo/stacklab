@@ -8,15 +8,16 @@
    It adds to a line: 1 if the game got there, that deal's mean square of x over its four, the chance of ten once it's dealt, and what ln(4p) of it could be expected to be. None of these are in the other sums. LEFT gets a line for 3
    The player isn't told of any luck. Deals are counted, and lucky, before the last three pieces and while some piece keeps ten possible. A game ends once ten is impossible or three pieces are left.
    A line: game,pieces dealt,works (the types that can still lead to ten with three to come: the game deals each of them 1 time in 4, so the chance of ten is works/4. If the third from last never ends the hope, as ten-luck.js has it above level 0, it's 1 when works > 0),
-   deals counted,then sums over them: mean square of x,ln(7p) of the piece dealt,what that could be expected to be,mean square of worth less its average,the part of the first from pieces at the floor,deals with some piece at the floor */
+   deals counted,then sums over them: mean square of x,ln(7p) of the piece dealt,what that could be expected to be,mean square of worth less its average,the part of the first from pieces at the floor,deals with some piece at the floor
+   SLIP=.02: a weaker player, who takes any landing at all on that share of moves. The slips are drawn apart from the pieces, the same in every run */
 #define TENPLAY_MAIN
 #include "tenplay.c"
 #include "push.h"
 int main(int argc,char**argv){
- assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);setup(3,argv+3);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001;
+ assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);setup(3,argv+3);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001,slip=getenv("SLIP")?atof(getenv("SLIP")):0;
  int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),byChance=worth&&!tilt,third=getenv("THIRD")!=0;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
  for(int g=first;g<first+games;g++){
-  Pieces r={mix64(g+0x9c57ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0,there=0;double ms3=0,ten3=0,due3=0;
+  Pieces r={mix64(g+0x9c57ull)},blunder={mix64(g+0x51199ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0,there=0;double ms3=0,ten3=0,due3=0;
   for(int h=100;h>=3;h--){
    static Board a[7][MAXC];int m[7],low[7]={0};double best[7],w[7],x[7],p[7],top=0;
    tenDepth=solved-1; // the dealer asks the network with 9 to come, as ten-luck.js does
@@ -41,6 +42,7 @@ int main(int argc,char**argv){
     if(close>1)for(int n=0;n<look&&n<m[k];n++){int i=0;for(int j=1;j<m[k];j++)if(u[j]>u[i])i=j;if(n&&u[i]<least)break;u[i]=-INFINITY;float v=reply(a[k]+i,h-1,replies>0);if(v>high)high=v,pick=i;}
     at=pick;}
    clock_gettime(CLOCK_MONOTONIC,&t1);spent+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);moves++;
+   if(slip>0&&uniform(&blunder)<slip)at=uniform(&blunder)*m[k];
    b=a[k][at];if(b.finished)break;}
   printf("%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d",g,dealt,works,t.n,t.ms,t.got,t.due,t.var,t.low,floored);if(third)printf(",%d,%.8f,%.8f,%.6f",there,ms3,ten3,due3);puts("");}
  if(dump)fclose(dump);

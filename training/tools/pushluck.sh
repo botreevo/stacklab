@@ -5,6 +5,7 @@
 #   best PULL          the same game by the record network with its search (src/dealtbest.c)
 #   ten S LOOK UNDER EACH     the hunt (src/pushten.c), LOOK=3 with 1.5 ms of search, 0 without. EACH=1 scales every deal by its own spread. UNDER=chance: worth is the chance itself; tilt: the odds go as 1 + S x chance; a number: its logarithm, with that floor. ten3 instead of ten: the third from last is lucky too, after three types that can't lead to a ten are taken out (THIRD in src/pushten.c)
 # DUMPS=1: every deal's seven chances, WORK/NAME_FIRST.deals7 (DUMP in src/pushten.c)
+#   SLIP=.02 for all of LIST: a weaker player in the hunt, who takes any landing at all on that share of moves
 # Makes WORK/NAME_FIRST.csv and, for app and best, WORK/NAME_FIRST.deals: each deal's mean square of x
 set -e; mkdir -p $1; export W=$(cd $1 && pwd); L=$(realpath $2); cd "$(dirname "$0")/.."; . tools/recordplayer.env; export NES=$PWD/app/nes-value.weights TEN_TABLE=$W/table8.bin TENMODEL=$PWD/models/hundred/ten-ending-2.bin
 [ -f $W/table8.bin ] || { g++ -O3 -fopenmp -march=native -fpermissive -w -Isrc -o $W/finishall tools/finishall.cpp; $W/finishall 8 1 $W/table8.tmp > /dev/null; mv $W/table8.tmp $W/table8.bin; } # the last Tetris exactly, about 5 minutes on four cores

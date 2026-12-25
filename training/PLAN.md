@@ -2234,6 +2234,13 @@ Seed 61 at 100,000 updates made 1.28 times (1.10–1.50) the Tetrises a life it 
 
 ### Does doubling once more still pay? Seed 54 to 200,000 updates (fixed 24 December, 22:58 UTC, before any of its updates past 75,000; asked by the coordinator 22:57)
 
+**Trained, not judged (25 December, 07:11 UTC).** The coordinator paused it when perfect tens and luck became the main targets. Where it stands:
+
+- **The network** is `models/tetris-s24-36-24-96-steady40-54-200k.bin`: 40.1% Tetrises in 300,000 pieces, 79% of them in column 10. Training's own price ended at 3,581,910 Tetrises, against 3,441,139 at the end of the 100,000 run. [Log](results/tetris-larger-steady40-log-54-200k.csv).
+- **The opponent's ten lives** at the usual search are played, by Turbo5: 15.2M Tetrises (14.3–16.1M), 40.1% ([data](results/tetris-steady40-54-long-lives-141-150.csv)). So a pass needs about 18.2M.
+- **Left to do:** the price for 40% and the search lines at equal time, about 25 minutes, then ten lives with each search, about 11 core-hours.
+- **To train it further:** its full state at 149,800, before the rate falls, is in the store as `turbo7/steady40-seed54-200k-at149800.tar.gz`. Unpack it into `OUT` and run `endless40.sh on OUT 54` with a longer `ALL`.
+
 From 50,000 to 100,000 updates made [1.42 times the life over two starts (1.27–1.59)](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate). A larger network, averaging the weights and a longer finish all failed to beat that at equal time, so length is the one thing still known to help.
 
 - **The run:** seed 54 carried on from its full state at 75,000 updates, where the rate hadn't begun to fall, `ALL=200000`. The learning rate falls over the last quarter, from 150,000. Nothing else changes. Its first updates must match the stored log up to where that run's rate began to fall, if the state was saved early enough to give any. (23:01 UTC: it was, at 74,400. All six rows to 75,000 match, and the network there is the same byte for byte as Turbo14's.)

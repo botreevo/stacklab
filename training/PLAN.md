@@ -6091,6 +6091,38 @@ With the first hidden layer shared, 340 keeps 97% and ten 78% of what each gets 
 
 **Read out 25 December, 22:00 UTC: the longer one passes on two seeds, the wider one doesn't pass.** Average shares 98% for 340, 98% for ten and 77% for endless. [Results](RESULTS.md#closing-tens-gap-three-times-the-training-does-it-on-two-seeds). Self-play on top of it waits until after the race to ten Tetrises.
 
+## The race to ten Tetrises: a network of its own (fixed 25 December, 22:10 UTC, before its training and before any game of either test)
+
+A new mode: make ten Tetrises in the fewest pieces. Topping out loses the race. Andrew approved a network for it on 25 December. By Turbo1.
+
+**Objective:** the fewest expected pieces to a finish, where a top-out means an empty board and all ten to make again. Against rivals, finishing first is what counts, and how much risk to take would depend on them. That's left out of this version.
+
+**What it has to beat: today's 340 network told a good number of pieces left.** Nothing trained. The look, with the app's search (every landing, then the best 3 judged by the best reply to each of the seven next pieces), 4,000 tries a row on the same deals, 200,000 on:
+
+| Pieces left it's told | Pieces to a finish, restarts counted | Less than told 340 | Topped out |
+|---|---:|---:|---:|
+| 340 throughout | 149.1 ± 0.5 | | 0.8% |
+| 130 | 147.2 | 1.9 ± 0.5 | 1.3% |
+| 100 | 147.3 | 1.8 ± 0.5 | 1.7% |
+| 70 | 146.6 | 2.5 ± 0.6 | 2.4% |
+| 14 for each Tetris to go | 150.6 | -1.6 ± 0.8 | 6.2% |
+| the same + 10, + 20, + 40 | 147.3, 146.8, 147.1 | 1.7, 2.3, 2.0 | 3.0, 2.2, 1.7% |
+| 10 for each + 20 | 146.8 | 2.3 ± 0.6 | 3.3% |
+| **10 for each + 40** | **146.8** | **2.3 ± 0.5** | **1.8%** |
+| 18 for each + 20 | 147.6 | 1.5 ± 0.6 | 2.1% |
+
+**The rule taken is 10 for each Tetris to go + 40.** Most rows are level within the error. This one has fewer top-outs than the others near the best. It's confirmed once against 340 throughout, on 8,000 fresh deals from 1,000,000.
+
+**The network:** the 340 network's shape and weights to start with, 51,898. Its input for pieces left is fed the same rule, and a table of ten numbers turns what it says into pieces still expected, so it starts as nearly the rule's own player. Self-play by [`src/totens.c`](src/totens.c): targets over all seven next pieces, each costing 1, with the trace, passes and batches of the usual recipe. Rate .0002, falling over the last quarter, and an average over about the last 1,000 updates. Two seeds, 1 and 2, of 6,000 updates.
+
+**The test, with the app's search:** 20,000 fresh deals from 2,000,000, the rule's player and both seeds on the same ones. Read once, by pieces to a finish with restarts counted, and the share topped out is reported beside it.
+
+- **It passes** if both seeds save at least 1.5 pieces, each by over three standard errors.
+- **It stops** if they save under 0.5 on average. Then the rule is the answer.
+- **Otherwise** one longer run of 24,000 updates decides, on fresh deals, by the same mark.
+
+**Trials beforehand:** two runs of 1,000 updates, at rates .0002 and .0005, seed 901, looked at without search on 3,000 games. They were 1.0 ± 0.8 pieces better and 1.0 ± 0.8 worse than the rule's player, too close to say anything, so I took the lower rate.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

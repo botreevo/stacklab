@@ -4910,21 +4910,21 @@ How good is the 1,000-piece record player with less time, or more? And do we alr
 
 Asked by the coordinator. The [first check](#do-the-long-lives-estimates-hold-for-real-lives-and-what-do-other-tetris-rates-give-fixed-24-december-1421-utc) saw 48 deaths where 50.5 were expected, 1.05 ± 0.16, and nearly all of the 40% record's range, 27.0 to 52.6M, is that ± 0.16. Two parts, because the same network at a second rate is out of reach: at a thousandth of its price a death takes 4.9 million pieces, over half a core-hour.
 
-**1. The page's present high network at 64%, row P64 of [`twonets.sh`](tools/twonets.sh).** Another network, pruner line and rate, and cheap, as it takes about 100 µs a move and dies every 1.36 million pieces.
+**1. The new page's high network at 64%, row H64 of [`twonets.sh`](tools/twonets.sh).** Another network, pruner line and rate, and the one whose lives the page will quote. (First written for the present one, row P64, at 200 expected deaths and 7.6 core-hours. Changed at 05:03 UTC, before any piece was played, at the coordinator's asking and by cost: this fits in 12 core-hours. Three of H64's four estimate seeds had been seen, and no real play.)
 
-- **The estimate is already fixed:** seeds 171 to 174 in [P64.csv](results/two-networks/P64.csv), pooled by their errors on the logarithm as in the first check, make 1.358 million pieces a life ± 3.7%.
-- **Real play:** 272 million pieces, streams 571001 to 571272, a million each, by [`reallives.sh`](tools/reallives.sh). 200 deaths are expected. All of it counts, however many come.
-- **It holds** if there are 168 to 232, two joint errors (8.0%) either way.
-- **Cost:** about 7.6 core-hours.
+- **The estimate comes first:** seeds 171 to 174 in [H64.csv](results/two-networks/), pooled by their errors on the logarithm as in the first check. It should come out near ± 4%.
+- **Real play:** 272 million pieces, streams 571001 to 571272, a million each, by [`reallives.sh`](tools/reallives.sh). At about 3.3 million pieces a life that's some 83 deaths, ± 11%. All of it counts, however many come.
+- **It holds** if deaths seen over expected is within two joint errors of 1, about 23% either way.
+- **Cost:** 10 to 12 core-hours at 130 to 155 µs a move. Played after part 2, or beside it on lent machines.
 
 **2. The first check again, larger.** `steady40-61-long` at a ten-thousandth of its price, with the first check's search, pruner and levels.
 
 - **Same build first:** stream 157002 must repeat its row in [direct.csv](results/real-lives/direct.csv) exactly. If it doesn't, nothing is pooled and this part stands by itself.
-- **The estimate, before any new real play:** seeds 59 to 62 as 57 and 58 were done, and all six pooled by their errors on the logarithm.
+- **The estimate:** seeds 59 to 62 as 57 and 58 were done ([`diesestimate.sh`](tools/diesestimate.sh)), and all six pooled by their errors on the logarithm. It runs beside the real play to save time. Neither depends on the other, both are of fixed size, and no death is counted until all four seeds are in.
 - **Real play:** 138 million pieces more, streams 158001 to 158138, pooled with the first 46 by adding up deaths and pieces. About 200 deaths in 184 million pieces. All of it counts.
 - **It holds** if played over estimated is within two joint errors of 1, about 9% each.
 - **Then the 40% record's range is given again** with this part's error in place of the first check's. If it doesn't hold, the estimate isn't multiplied by the ratio, as before.
-- **Cost:** about 24 core-hours: 19 of play and 5 of estimates. It waits for the coordinator's yes.
+- **Cost:** about 24 core-hours: 19 of play and 5 of estimates. Agreed by the coordinator. The ratio is quoted with its error whichever way it falls, and if it's over two errors from 1 the coordinator hears before anything else is quoted from the method.
 
 **How the parts are used:** they aren't pooled with each other. The record's range takes its error from part 2 alone, or from the first check until then. Part 1 says whether the method also holds for a dial at a high rate, where the page will quote lives, and lives there are given with its error.
 

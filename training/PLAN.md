@@ -236,6 +236,8 @@ The curve for rows only so far: 0.448 at 12,000 updates, 0.481 at 24,000, 0.498 
 
 **Read 15:06 UTC: a falling finish doesn't help, so it stays out.** Chance in %, 400,000 deals: at the same rate 0.511 and 0.558, falling 0.507 and 0.545. Falling less same: −0.008 ± 0.012 (seed 7 −0.004 ± 0.017, seed 8 −0.012 ± 0.017). The 1,000-update average seems to do the settling already. The same-rate runs carry on, now towards 84,000 updates on cores that would be idle.
 
+**Read 15:40 UTC: without search the recipe is level with today's networks after 4.9 core-hours.** On the same 400,000 deals `ten-18000-avg1000.bin` makes 0.537 ± 0.013% and `ten-ending-2.bin` 0.532 ± 0.013%. The two seeds' mean at 60,000 is 0.003 ± 0.015 behind the first and 0.003 ± 0.015 ahead of the second. Seed 8 alone is 0.021 ± 0.017 and 0.026 ± 0.017 ahead, but it's the better of two, so that isn't a claim for the recipe. With search is still to come.
+
 **Rows with columns at 5 core-hours (fixed 14:54 UTC, before that training and before any reading at 60,000).** Its two runs carry on at the same rate, and each is read at its last saved network before 5 core-hours, against rows only at 60,000 at the same rate (4.9 core-hours). 400,000 deals, 46,000,000 to 46,399,999. If it's ahead by more than two joint standard errors on the two seeds' mean, the long run is with columns. Otherwise it stays rows only.
 
 **Then, planned but not fixed:** the long run, scored at each doubling of core-hours, with the finish if it passes. The last ten pieces need no lesson, as the player counts them out.

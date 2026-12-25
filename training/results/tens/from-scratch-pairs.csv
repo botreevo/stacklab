@@ -23,3 +23,9 @@ even less ten-18000-avg1000,48000,7 8,-0.0130,0.0290
 falling finish less same rate on 400000 deals,60000,7 8,-0.0082,0.0122
 falling finish less same rate on 400000 deals,60000,7,-0.0039,0.0167
 falling finish less same rate on 400000 deals,60000,8,-0.0124,0.0172
+same rate less ten-18000-avg1000 on 400000 deals,60000,7 8,-0.0025,0.0149
+same rate less ten-18000-avg1000 on 400000 deals,60000,7,-0.0256,0.0171
+same rate less ten-18000-avg1000 on 400000 deals,60000,8,0.0207,0.0174
+same rate less ten-ending-2 on 400000 deals,60000,7 8,0.0029,0.0149
+same rate less ten-ending-2 on 400000 deals,60000,7,-0.0203,0.0171
+same rate less ten-ending-2 on 400000 deals,60000,8,0.0260,0.0174

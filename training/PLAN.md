@@ -1980,6 +1980,27 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.
 - **No reserved blocks.** Time: about 5 hours for the arms and their races, then about 4 for the whole recipe.
 
+### Lower prices on dying, and the plan of 500 trained on (fixed 25 December, 00:30 UTC, before any of it was trained)
+
+A price of 120 all but stops the deaths, 4 a million pieces before the last 340 against 33, but its rate falls from 72% to 64%, and to 46% with a plan of 500. So the price may only be too high. Agreed with the coordinator.
+
+- **F and G:** arm B with a price of 30 and of 60 Tetrises from update 2,400 (`LIFE=36000` and `72000`), seed 642556484, 52,800 updates. The same races, pruner, table and pricing as the other arms.
+- **Kept** if it beats B by at least 14 Tetrises and more than two errors on blocks 24–25. If both do, the better one goes on, and 30 if they're within 14 of each other. **If neither does, fixed prices are closed for this recipe.** Two tries raise the chance of a lucky one, so a winner would need more seeds too.
+- **Expected:** 640 to 660 at best, a guess. The last guess was far too high.
+- **B goes on to 105,600 updates,** the same run. It then gets its own pruner and table, and is raced as planned above on blocks 26–27, 512 races, against the stored record player. Whether the plan of 500 itself holds is judged on the new seeds below.
+- **Beside this,** Turbo10 is testing at 1,000 pieces whether practising the race's whole length does the same job with no price at all.
+
+### Does the plan of 500 hold over more seeds? (fixed 25 December, 00:30 UTC, before any of these networks was trained or raced)
+
+On seed 642556484 the plan of 500 (B) gained 21.2 ± 3.3 Tetrises on the plan of 340 (A), race luck only. Two finished seeds have come out 13.6 apart, so it needs more seeds. Asked for by the coordinator. Turbo12 trains and races them, and Turbo15 reads.
+
+- **Seeds 2469936583, 2501002904 and 1275129357, in that order.** Their plan-340 networks already exist, `models/rows-SEED-52800-avg1000.bin`. Only B is trained, to 52,800 updates, by `tools/tenthousand/arms.sh`.
+- **Races:** both sides of each seed on blocks 24–25, 512 races each, once, luck out by high dial 1. Seed 20261224's pruner and table for all, as in the first five arms, so that only the network differs. That pruner came from a plan of 340, which favours A if either.
+- **Price:** each network's own, by the clock with nothing else running, within 0.05 of the record player's time a move, before its races.
+- **The question:** the mean of B less A over the new seeds alone, because seed 642556484 is where B was picked. The error is the spread between seeds. **The plan of 500 stays** if the mean is at least 5 and more than two errors. If it isn't, that's said, and 340 stays the recipe's plan. All four seeds are shown beside it.
+- **Read once,** when all the races of at least two new seeds are in, and a third counts only if its training had started before then; in that case the reading waits for it.
+- **A pruner of its own** is part of the whole recipe, not of this question. It's fitted once the plan's length is settled.
+
 ### Arm A, with both seeds of the finished recipe (fixed 24 December, 11:45 UTC, before its prices and any race)
 
 Taken over from the plan above, as asked by the coordinator. The players change: `simple-20261224` and `simple-20261225`, the [finished 340 recipe](RECIPE.md#the-whole-command-from-a-new-seed), each with its own pruner and table, in place of `rows-642556484-52800`. Nothing is trained.
@@ -4313,7 +4334,7 @@ Turbo1 runs it; it's read once, when all 1,024 races are in, with [`tools/morega
 
 **Reserved: blocks 948–963,** 4,096 races. No plan, result or stored race file has them. Turbo2 plays the [record player](RESULTS.md#the-regrown-dial-with-wider-search-confirmed-at-10000-pieces) there now, before a challenger is named: its usual build, without `MEMO`, with the luck by the usual judge, as in blocks 600–603. If the deeper look above passes its repeated race, it plays the same blocks. If not, they wait for the next challenger.
 
-- **The rows are stored unread,** 1,024 at a time, in `results/record-10000/`. Nobody should read a score from them until a challenger's rule is fixed here, as knowing this player's luck could sway that rule.
+- **The rows are stored unread,** in parts, in `results/grown-dial/record-*.csv`. Turbo2 plays blocks 948-957, Turbo11 958-959 and Turbo1 960-963. Nobody should read a score from them until a challenger's rule is fixed here, as knowing this player's luck could sway that rule.
 - **Checked first:** the three stored races of blocks 600–603 that `tools/deeprace.sh` replays, two of them ending early, come out the same on this machine, luck included.
 - **Script:** [`recordrows.sh`](tools/recordrows.sh).
 
@@ -4465,6 +4486,8 @@ By Turbo12. At 10,000 pieces [looking three ahead only when a rival is close](RE
 
 Programs: [`src/closelook.c`](src/closelook.c), [`tools/closelook.sh`](tools/closelook.sh), [`tools/closelook.py`](tools/closelook.py).
 
+**Done, 25 December, 00:20 UTC: it misses, so no race is proposed.** Picked on one half of the races and read on the other, the best look is +0.012 ± 0.011 over ordinary search in the same time, or −0.011 ± 0.026 with the halves swapped. None of the 16 makes 0.045 for 0.1 ms. [Results](RESULTS.md#a-look-at-close-calls-doesnt-pay-at-1000-pieces). The plan and the note above were written a few minutes before the 22:00 they give. The run was stopped once by a time limit and went on from its finished parts.
+
 ## How small can the 40% endless network be? (fixed 24 December, 21:59 UTC, before any of its starts)
 
 By Turbo5, asked by the coordinator. The [43 million player](RESULTS.md#43-million-tetrises-a-life-at-a-40-rate-for-about-100-µs-a-move) has 115,670 weights, and [318,862 did no better in equal time](RESULTS.md#a-larger-network-318862-weights-longer-lives-but-the-time-is-better-spent-on-search). A small one would matter for phones.
@@ -4546,6 +4569,7 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - **Beside it:** each dial against its own faulty races, topping out, and dying with over 340 pieces left. Read once.
 - **Expected:** little change. The first six races come out the same but for one that ends on its last piece.
 - **Not affected:** adaptive search costing the first dial 35.1 ± 2.5 at 10,000 pieces, and the tables for it with its own pruner. Those builds had no `MEMO`.
+- **Done, 25 December, 00:25 UTC: the result stands.** With search, the dials are 0.99 ± 0.16 and 1.11 ± 0.15 behind, as before. Only 7 and 10 races of 1,024 differ from the faulty ones ([results](RESULTS.md#the-dials-trained-longer)).
 
 ## A cheap look four ahead (fixed 25 December, 00:20 UTC, after timing cheaper looks and comparing them with the full one, and before any was judged; asked by the coordinator)
 
@@ -4580,3 +4604,29 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 - **Seeds** are 4,100 to 4,131, 16 races each, in place of 41 to 44, so it can stop and go on. [`tools/cheaplook.sh`](tools/cheaplook.sh), read once by [`tools/cheapjudge.py`](tools/cheapjudge.py) when all is in.
 
 **Expected:** something like +0.13 at 10 ms, so a near thing. **Cost:** about 8 core-hours, most of it playouts. **Limits:** the judge is the same network, and gains are of one change at a time, added up; in races that estimate has held once (+0.183 said, +0.174 found).
+
+## Strengths for every luck level, and perfect tens under the approved design (fixed 25 December, 00:15 UTC, before any game at these settings but a test of the program on 40)
+
+Andrew has approved a design for luck. This measures two things it needs. Nothing is built from here, and how best to spend push isn't looked at.
+
+**The design.** The odds are softmax(x), x = strength x (worth less the average worth of the pieces that can be dealt). *Push* is the root mean square of x over all outcomes and all choices. Level L has a push of 0.0425 x |L| in every mode, negative levels using it to hurt. It's never set by a score or a rate of tens.
+
+- **Points:** worth as in [TurboStack](app-luck/luck.js), in units of 3,700 points.
+- **Hunts:** worth = ln(chance of a ten), none less than a thousandth of the best piece's. The game without luck comes first, then whatever choice is left is pushed. The last piece is the I. The second from last always keeps the ten possible. Third from last, three types that can't lead to a ten are taken out at every level, and the other four are pushed like any deal, as one choice with four outcomes. The last two pieces aren't choices.
+
+**Counting rules**
+
+- **A choice's mean square is over its own outcomes, and push is over choices.** So the third from last weighs as much as any other. Pooling all outcomes instead would give it 4/7 of that. The sums are kept apart, and both strengths are given.
+- **In a hunt a deal is a choice while some piece keeps ten possible.** The hunt ends once none does.
+- Third from last, all types that work are worth the same, since the ten is then sure. It's checked in every game, as is that there are never more than four. How often none works, or more than three don't, is counted.
+
+**1. Strengths, levels -20 to +20**
+
+- **Hunts:** `ten-ending-2.bin` with 1.5 ms of search, never told the level. **Points:** `nes-value`, greedy, the 130-line game, as when P5 was measured.
+- About 14 strengths a side, games 600,000 on, the same draws at each. ln(strength) is fitted as a smooth curve of ln(push), and each level is read from it. The error is from drawing the games again, all strengths together. The table must rise steadily with level.
+- **How well a level is pinned down:** the range of strengths whose push is within 3% of what's wanted.
+- **Check:** fresh games, 700,000 on, at the table's strengths. Each must be within 3% of its push or two errors, whichever is more.
+
+**2. Perfect tens** at -10, -5, 0, +1, +2, +5, +10 and +20, 10,000 games a cell from 700,000 on, the same draws, player and solver throughout. Beside it today's app rule, its own odds and its own ending. That rule has no levels below 0, so those two cells stay empty. Nothing is filled in from earlier runs. Level 0 is the same game under both, and is played once.
+
+A game that gets to the third from last counts with its exact chance, not as 0 or 1. One command, run again to go on: [`tools/pushluck.sh`](tools/pushluck.sh), with `ten3`.

@@ -2853,6 +2853,19 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 - **The simple rule stays** if it's within 3% of the fixed strength's gain over level 0, or can't be told from it.
 - `ALLOW` in [`src/push.h`](src/push.h).
 
+## Points games with luck paid for by how unlikely the pieces are (fixed 25 December, 11:15 UTC, before any game on its test draws)
+
+By Turbo5, asked by the coordinator: does the closed form that won [in hunts](#a-trained-dealer-for-hunts-the-chance-of-a-ten-when-luck-is-present-fixed-25-december-0810-utc-before-any-training-that-counts) carry over to points, and so to endless play? Turbo6's push budget is the other candidate.
+
+- **The rule:** odds as e^(worth / price), a price for each level and no purse. The worth is the points now + V of the board after, and V counts the good of later luck less what it costs: V = price x ln of the even average of e^(worth / price) over the seven pieces, 100 pieces ahead. In a hunt, with a ten worth 1 and all else 0, that same formula is 1 + K x the fair chance.
+- **One formula from -20 to +20,** the price turning negative below 0. An even deal at 0. The look is always 100 pieces, so 130 lines, 340 pieces and endless share it.
+- **The worth is trained:** `nes-value`'s answer as a share of the most points there are (30 for each cell on the board or to come), plus six rising curves of the strength, 0 at 0. 9,654 weights. The target is that formula over the seven pieces, exact, plus .95 of how the game went on. From games dealt by today's worth, then rounds by the dealer so far. `nes-value` plays and never knows. [`src/priceworth.h`](src/priceworth.h), [`src/price.c`](src/price.c), [`src/pricetrain.c`](src/pricetrain.c).
+- **Settled** when a round moves Tetrises at +5, -5 and +20 by no more than two errors on 200 scratch games (draws 700,000 on).
+- **Test:** +5, -5 and +20, 2,000 games each on draws 810,000 on, where Turbo6 has the fixed strength and the allowance. Twice: at the fixed strength's push, and at its average luck a game, the sum of p ln(7p). Strengths from draws 910,000 on. Each must land within 3%, or it's set again there and replayed.
+- **Better** means over three errors in Tetrises at equal luck, more above 0 and fewer below. NES points beside it.
+- **Reported too:** luck as 1 in N, typical and 95th percentile, the strongest deal, noticeable deals a game, games ended early.
+- **I expect** more at -5, where a deal that ends a game soon can be planned for, and little at +5 and +20, where the fixed strength is already near 33 Tetrises of 33.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 The version below lost to today's rule, so its worth now takes the push left as an input: what's spent now shows up as less to spend later. Directed by the coordinator, from Andrew's "same amount of push per game". Turbo6, with Turbo5's solver for hunts.

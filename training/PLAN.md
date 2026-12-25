@@ -1276,6 +1276,8 @@ By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search]
 - **Expected:** 2 to 5% more tens. The pick is the best of three on deals with an error of 1.1%, so it will likely shrink a little.
 - **Cost:** about 4 hours of four cores for the games. The games are split by deals, so a second machine can take half.
 
+**Picked 25 December, 14:16 UTC: `d1`,** 1.131 ± 0.008% on those deals, against 1.128 ± 0.009% for `d2` and 1.110 ± 0.009% for `k2`. It can't be told apart from `d2`, but the rule takes the highest. Turbo6 is the second machine: it teaches the endings and plays half of each player's games.
+
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
 Asked by the coordinator. The [ten player](RESULTS.md#playing-for-a-perfect-ten) makes a ten in 1 game in 116 with search and the kinder ending. At 340 pieces the record came from teaching a network how its games really went on. That hasn't been tried for ten. First, without training: how far are the ten player's chances from what happens, and how many more tens would perfect choices give? Turbo12.
@@ -4608,6 +4610,8 @@ What does more time buy the perfect-ten player at level 0, and which kind of sea
 - **8,376 positions** scored the first list and about 4,100 the second, in place of 1,000.
 
 **The 40 ms setting, picked 25 December, 12:54 UTC, before any of its games:** `fourth40`. The four kinds at 12 ms, 10,000 games each, stand at +0.034 ± 0.017 points over today's best (fourth piece), +0.030 ± 0.018 (wide), +0.028 ± 0.012 (near ties) and +0.013 ± 0.015 (full third), [all here](results/tens/time/12ms.csv). None is past three errors and they don't differ from each other, but the plan says the leader plays, and that's the fourth piece. It takes 41.8 ms on average over two lots of 24 games (39.2 and 44.3). Of the three widths timed it's the one nearest 40.
+
+**Done, 25 December, 14:20 UTC, but for the confirmation:** [results](RESULTS.md#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time). Only `fourth40` leads today's best by over three errors (+0.070 ± 0.017), so both play 40,000 fresh deals, 56,000,000 to 56,039,999, read once. **Today's best plays first.** Before any game of `fourth40`, the coordinator decides whether it plays with today's network or with the best new one. Its search loads the new networks unchanged: with `k2` the program played today's settings as `tenplay.c` does in 40 games of 40.
 
 **Expected:** 5 to 10% more tens from 40 ms, most of it from the deeper kinds, and today's 5.7 ms beating wide search by 2 or 3%, too little to settle. **Cost:** about 32 core-hours, eight hours here, and three more to confirm.
 

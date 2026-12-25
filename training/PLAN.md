@@ -4695,6 +4695,8 @@ By Turbo10. Turbo11 found that `race.c` with `MEMO` valued a death at nothing in
 
 ## The best player at about 8 ms a move: the cheap look raced after all (fixed 25 December, 01:58 UTC, before any of its races and before the ordinary settings below were scored)
 
+**Done, 25 December, 06:04 UTC: [it passes](RESULTS.md#the-best-player-at-about-8-ms-a-move-the-cheap-look-raced).** The look leads ordinary search by 0.066 ± 0.018, 3.6 errors, and the record player by 0.149 ± 0.019, luck out. Plain, neither shows. Ordinary search's time was 1.5% over the look's by all seven timings, 3.3% by the last four.
+
 **The cheap look missed its bar on positions:** a lead of [0.071 ± 0.008](RESULTS.md#a-cheap-look-four-ahead-most-of-the-gain-at-an-eighth-of-the-time-but-short-of-the-rule) over ordinary search at the same time, where 0.08 was asked for. By that rule it stopped. **Racing it is the coordinator's decision afterwards** (01:42 UTC), since races at 8 ms are cheap, and any write-up says both.
 
 - **Players, all on the same 4,096 races,** blocks 964–979, which nothing has used: the look `a113` exactly as judged; ordinary search in the same time, at its best setting; and the record player at its usual setting.

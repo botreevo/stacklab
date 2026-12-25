@@ -236,9 +236,35 @@ The curve for rows only so far: 0.448 at 12,000 updates, 0.481 at 24,000, 0.498 
 
 **Read 15:06 UTC: a falling finish doesn't help, so it stays out.** Chance in %, 400,000 deals: at the same rate 0.511 and 0.558, falling 0.507 and 0.545. Falling less same: −0.008 ± 0.012 (seed 7 −0.004 ± 0.017, seed 8 −0.012 ± 0.017). The 1,000-update average seems to do the settling already. The same-rate runs carry on, now towards 84,000 updates on cores that would be idle.
 
+**Read 15:40 UTC: without search the recipe is level with today's networks after 4.9 core-hours.** On the same 400,000 deals `ten-18000-avg1000.bin` makes 0.537 ± 0.013% and `ten-ending-2.bin` 0.532 ± 0.013%. The two seeds' mean at 60,000 is 0.003 ± 0.015 behind the first and 0.003 ± 0.015 ahead of the second. Seed 8 alone is 0.021 ± 0.017 and 0.026 ± 0.017 ahead, but it's the better of two, so that isn't a claim for the recipe. With search is still to come.
+
 **Rows with columns at 5 core-hours (fixed 14:54 UTC, before that training and before any reading at 60,000).** Its two runs carry on at the same rate, and each is read at its last saved network before 5 core-hours, against rows only at 60,000 at the same rate (4.9 core-hours). 400,000 deals, 46,000,000 to 46,399,999. If it's ahead by more than two joint standard errors on the two seeds' mean, the long run is with columns. Otherwise it stays rows only.
 
-**Then, planned but not fixed:** the long run, scored at each doubling of core-hours, with the finish if it passes. The last ten pieces need no lesson, as the player counts them out.
+**Read 18:17 UTC: columns is ahead by the rule, so it takes the long run. The margin is thin and the seeds disagree.** Chance in %, 95% for the luck of the deals. Columns was read at 29,000 updates (seed 7, 4.97 core-hours) and 28,000 (seed 8, 4.93).
+
+| | Rows with columns | Rows only, 60,000 | Columns less rows |
+|---|---|---|---|
+| Seed 7 | 0.563 | 0.511 | +0.052 ± 0.018 |
+| Seed 8 | 0.537 | 0.558 | −0.021 ± 0.018 |
+| Mean | 0.550 | 0.535 | +0.016 ± 0.012 |
+
+That's 2.5 joint standard errors, but only for the luck of the deals. With one seed each way, it doesn't show that the shape is better on new seeds. Against today's networks on the same deals, columns' mean is 0.013 ± 0.015 ahead of `ten-18000-avg1000.bin` and 0.018 ± 0.015 ahead of `ten-ending-2.bin`. (Both columns runs were stopped part way by a time limit and trained again from 24,000. The second pass gave the same numbers update for update.)
+
+**The long run (fixed 18:18 UTC, before any of it is trained).** Columns seeds 7 and 8 go on at the same rate, one core each, from 30,000 updates to 10 core-hours. Two cores are idle beside them, so rows only goes on too, from 96,000 updates to 10 core-hours, which tests the choice of shape again at no cost in time. All four are read at their last saved network before 10 core-hours, on the same 400,000 deals. Those deals chose the shape, so they serve for the curve and not as a claim.
+
+**An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
+
+**Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).
+
+| | Perfect tens | Less today's (1.088) | Less `k2`, no ending (1.110) | Less `d1` (1.131) |
+|---|---|---|---|---|
+| Seed 7 | 1.119 ± 0.019 | +0.030 ± 0.026 | +0.010 ± 0.025 | −0.014 ± 0.025 |
+| Seed 8 | 1.162 ± 0.021 | +0.075 ± 0.028 | +0.054 ± 0.027 | +0.032 ± 0.027 |
+| Mean | 1.141 ± 0.015 | +0.052 ± 0.023 | +0.032 ± 0.022 | +0.010 ± 0.022 |
+
+So 4.9 core-hours from random weights is level with `d1`. Seed 8 is the best of the seven here, but it's the best of several on development deals, so its lead will shrink on fresh ones. The seeds differ by 0.044 ± 0.027, which is as large as the gain on today's player, and two seeds say little about a third. Without search seed 8 led seed 7 by about the same (0.558 against 0.511), so there the cheap score pointed the right way.
+
+**Then, planned but not fixed:** another doubling, to 20 core-hours, if 10 is still a gain on 5. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.
 
@@ -1261,7 +1287,23 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - **Then with search:** all four and `d1` on the 20,000 development deals from 50,000,000, luck out, none with the ending taught. The one with the most tens gets the ending, then plays the 100,000 from 42,000,000. That pick makes the 50,000,000 figure of the winner a little flattering, and the 42,000,000 one not.
 - **If one pair stops at halfway,** the other goes on alone, and the question about the targets is answered by the halfway deals only, and said so.
 
-**Time:** halfway read by about 19:00 UTC, trained by about 23:15, judged without search by about 23:25, and with search by about 01:15 on 26 December.
+**Changed 25 December, 15:50 UTC, before any of it was read: four seeds of each kind.** Turbo2 adds seeds 303 and 304 of both, from `d1`, by [`tools/tentrain.sh`](tools/tentrain.sh) with the same settings and updates, at the coordinator's word. Where this differs from the above, this counts:
+- **Halfway** is read by kind, over the seeds that have got there: 301 and 302 at about 19:00 UTC, and all four again when Turbo2's arrive. A kind whose mean is behind `d1` stops, on both machines.
+- **The end is read once, with all eight in:** the mean of each kind's four on the 400,000 fresh deals from 48,000,000, with the same two marks. The luck of the training runs counts too, so the targets are only called better if the gap between the kinds also beats two errors taken from the spread between seeds.
+- **With search,** all eight play the 20,000 deals from 50,000,000 beside `d1`, half on each machine.
+
+**Time (16:42 UTC, still nothing read):** seed 304 of both kinds moved from Turbo2 to Turbo8 with its saved states, as four at once was too much for Turbo2's machine. The three machines run at different speeds, so equal hours is counted by updates, from the timing above. Halfway read by about 19:00 UTC, and with all eight by about 22:30. All eight trained by about 04:20 on 26 December, judged without search by about 04:35, and with search by about 05:45. Networks that finish early play their searching games while the rest train, but nothing is read until all eight are in.
+
+**Halfway, 301 and 302 (25 December, 18:52 UTC): both kinds go on, and ordinary training is ahead.** Without search, 400,000 development deals, less `d1`'s 0.582%, paired ([data](results/tens/long-run-halfway.csv)):
+
+| Kind | Seed 301 | Seed 302 | Mean | Less `d1` |
+|---|---:|---:|---:|---:|
+| Ordinary, 44,000 updates | 0.671% | 0.665% | **0.668 ± 0.006%** | **+0.086 ± 0.009** |
+| Look-ahead, 14,000 updates | 0.626% | 0.615% | 0.621 ± 0.005% | +0.038 ± 0.008 |
+
+- For about the same hours, 4.2 and 4.1, ordinary training is 0.047 ± 0.007 points ahead by the luck of the deals. Look-ahead gains more an update, but an update costs three times as much.
+- So `d1`'s gain over `k2` may have been mostly more training. The end, with four seeds of each, decides that, and search may tell another story.
+- Both means are well ahead of `d1`, so nothing stops.
 
 
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
@@ -1281,6 +1323,22 @@ By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search]
 - **Cost:** about 4 hours of four cores for the games. The games are split by deals, so a second machine can take half.
 
 **Picked 25 December, 14:16 UTC: `d1`,** 1.131 ± 0.008% on those deals, against 1.128 ± 0.009% for `d2` and 1.110 ± 0.009% for `k2`. It can't be told apart from `d2`, but the rule takes the highest. Turbo6 is the second machine: it teaches the endings and plays half of each player's games.
+
+**Checked, 14:49 UTC, before any of its games:** the ending comes out at 0.02935 on the late boards held out, against `k2`'s 0.02809 and a limit of 0.0309. Time a move 4.40 ms against 4.60, so 0.95 times. The settings stay.
+
+**Done, read once 25 December, 15:48 UTC: the new best.** +0.039 ± 0.007 points, 5.5 errors, 3.6 ± 0.7% more tens. [Results](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens)
+
+## Does plain longer training keep its gain with search? (fixed 25 December, 18:53 UTC, before any of its games)
+
+By Turbo6, asked by the coordinator. Turbo7's ordinary runs from `d1` make about 15% more tens than `d1` without search halfway through (0.668 against 0.582%). Earlier gains shrank with search: `d1` led `k2` by 4.9% without it and 2.1% with it. An early look, development only.
+
+- **Players:** ordinary 301 and 302 halfway, then the look-ahead pair at the same point. Search as `today` in [`tentime.txt`](tools/tentime.txt), the ending not taught to any of them, `d1` included.
+- **Deals:** Turbo7's 20,000 from 50,000,000, where `d1`'s, `k2`'s and the earlier player's games are stored. Read once a pair, when both seeds are in, by [`tools/tentime.py`](tools/tentime.py): luck out, paired by deal.
+- **A gain:** the mean of the two seeds, taken deal by deal, leads `d1` by over two errors. Both seeds are given, and if only one leads by itself that is said. The error doesn't hold the spread between seeds beyond these two.
+- **How much is kept:** the lead in per cent beside the lead without search, with errors. If the two runs differ by more than two errors, the mean isn't given as what such training brings.
+- **The look-ahead pair against the ordinary pair** is read the same way, mean against mean, two errors.
+- **Expected:** about 40% of the gain kept, as with `d1`: +0.07 points, 6%. The error should be near 0.010.
+- **It decides nothing by itself:** these deals have been read for four networks, and a new best needs the ending taught and fresh deals.
 
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
@@ -3040,6 +3098,22 @@ What it can't say: whether 115,670 is the best size, or what a much longer train
 
 **Halfway (14:52 UTC): it goes on.** 100,000 deals without search: large 0.566 and 0.594%, controls 0.565 and 0.528%, `k2` 0.554%, ± 0.013 each. The two large ones less the two controls, paired: +0.033 ± 0.013. At these points the large ones had had about 15% more core time, 1.20 s an update against .63.
 
+**The end (16:05 UTC): a null. The larger network is no better without search, so it stops here and no games with search were played.** 400,000 deals from 46,000,000:
+
+| Network | Tens | Core time after teaching |
+|---|---:|---:|
+| Large, seed 1 | 0.581 ± 0.007% | 1.99 hours |
+| Large, seed 2 | 0.557 ± 0.007% | 1.99 hours |
+| Today's size, seed 111 | 0.575 ± 0.007% | 1.75 hours |
+| Today's size, seed 112 | 0.579 ± 0.007% | 1.80 hours |
+| **The two large less the two controls** | **-0.008 ± 0.007** | 12% more |
+
+- **The halfway lead didn't last.** On the same first 100,000 deals it went from +0.033 ± 0.013 to -0.016 ± 0.013: the controls gained and the large ones fell back. Two seeds of each move by more than these errors, which are for the luck of the deals only.
+- **It had more help, not less:** an hour's teaching besides, and 12% more core time.
+- **What did help is more training at today's size.** `k2` makes [0.555% on these deals](results/tens/kind-deals.csv), so the controls' 10,000 updates of even deals gained about 0.022 points, 4%. Not planned as a test, so take it as a hint. Turbo7 is measuring that properly.
+- **Not ruled out:** a larger network after much longer training, other sizes, or targets from further ahead with one.
+- [Every score by 12,500 deals](results/tens/larger-network.csv). The networks are in the shared store as `turbo5/tens-large-*.bin` and `turbo5/tens-control-*.bin`.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 **Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).
@@ -4600,6 +4674,12 @@ Asked by the coordinator. [Most of what's lost is in the network's values](RESUL
 - **The paper score can't rank players.** It puts `d1`, the best by games, near the bottom.
 - **Picked by the rule: `C7+d2+p1`.** The one more, which counts for nothing: `d1+d2+L2+R8`, the best player of each kind by games without search.
 
+**Games read, 16:15 UTC: by this rule it stops.** [`C7+d2+p1` is 1.97 errors ahead of `d1`, not over two](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed). The mix that counted for nothing, `d1+d2+L2+R8`, is 4.9 ahead. Going on with that one needs a new rule and fresh deals, and that's the coordinator's to decide. Nothing from 58,000,000 on has been played.
+
+**One clean test of `d1+d2+L2+R8` (fixed 16:19 UTC, before any of its deals; agreed by the coordinator, played by Turbo5).** It plays `d1` without search on 400,000 fresh deals from 54,000,000, all played before any is read, once. **It passes if it's ahead by over two errors of the paired difference.** `L2` is the larger network halfway, at 3,200 updates, as it was in the first games, and not its later one. If it passes, step 3 goes on with this mix as the teacher, by Turbo5. If it doesn't, this closes.
+
+**It passes** (16:49 UTC): +0.036 ± 0.009 points on 0.582%, [3.8 errors](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed). The average joins [the choice of a teacher](#can-averages-of-short-playouts-teach-the-perfect-ten-network-draft-by-turbo2-25-december-asked-by-the-coordinator).
+
 **Expected:** a fifth to a third of the error gone with a mix that includes another family, less within one. At 340 pieces averages gained about a point of the most possible without search, and nothing with it.
 
 [`src/tenmix.c`](src/tenmix.c), [`tools/tenmix.py`](tools/tenmix.py).
@@ -4690,7 +4770,79 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 
 **Done, positions read once 25 December, 10:35 UTC: closed.** 24 playouts gain 2.3 ± 2.7%, under the 3% set above. 8 and 16 gain 0.7 ± 1.9 and 1.8 ± 2.5. No whole game was played, so deals 57,000,000 to 57,039,999 are still fresh. [Results](RESULTS.md#short-playouts-on-near-ties-too-little-to-be-worth-the-games)
 
-### Can averages of short playouts teach the perfect-ten network? (draft, 25 December; nothing is fixed, made or trained)
+### Can averages of short playouts teach the perfect-ten network? (draft by Turbo2, 25 December; the check just below is Turbo5's, fixed 16:15 UTC before any error was worked out)
+
+**First, a cheap check (Turbo5, asked by the coordinator).** Turbo7's `d1` learned from its own values one piece further on, so it keeps some of its own errors. Are averages of short playouts nearer the truth among good landings of the same piece, for the time they take? If not, nothing is trained.
+
+- **Boards:** the positions [Turbo8 judged](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values), 1,234 or more with two landings, never used to teach. **Good** landings are those within 10% of the position's best by the two-ahead value with next to no pruning. No playouts, neither the judge's nor these, choose them.
+- **The truth:** its judge, 48 searched playouts of 12 pieces in six groups. The error is worked out from products of separate groups, so the judge's own noise drops out. It ends in the values of `ten-ending-2.bin`, and that network is a relative of `d1`. So its other judge, playouts down to 10 to come, is shown beside it, though it's noisy.
+- **Candidates,** all by `d1` (`turbo7/ten-ahead-d1-model-6000.bin`) with the table for the last ten pieces: its value; one, two and three pieces on; and 64 playouts of 3, 6 and 12 pieces by the network alone, the luck of the pieces out. [`src/tenteachers.c`](src/tenteachers.c). A landing counts by its share of its position's mean.
+- **It passes if both hold,** by over two errors, boards resampled:
+  1. *With endless playouts* (their noise taken out), the six-piece average has less error than one piece on.
+  2. *For the time:* at 8, 24 or 64 playouts a landing, noise included, it has less error than the best look-ahead that takes no more time.
+- **If only the first holds** it may still teach, as a network averages over many boards. I report that and ask before training anything.
+
+**Read 25 December, 16:20 UTC: both hold, but the second only at 64 playouts a landing, which is dear.** 1,286 positions with 3,459 good landings. Error is the typical miss, in % of the chance; ± from resampled positions.
+
+| Values, all by `d1` | ms a landing | Error by the judge | By the full judge |
+|---|---:|---:|---:|
+| Its value | 0.001 | 5.7 ± 0.3 | 6.5 ± 0.9 |
+| One piece on, `d1`'s own targets | 0.11 | 3.5 ± 0.2 | 4.6 ± 1.3 |
+| Two on | 0.75 | 2.7 ± 0.1 | 4.1 ± 1.7 |
+| Three on | 8.8 | 2.4 ± 0.1 | 3.9 ± 1.8 |
+| Three-piece playouts: 8, 24, endless | 5.9, 18, | 2.5, 2.2, **2.0 ± 0.2** | 4.1, 3.9, 3.8 |
+| Six-piece playouts: 8, 24, 64, endless | 12, 37, 98, | 3.6, 2.4, 2.0, **1.6 ± 0.1** | 4.9, 4.1, 3.9, 3.7 |
+| Twelve-piece playouts: 24, 64, endless | 71, 190, | 3.6, 2.6, **1.8 ± 0.2** | 4.7, 4.0, 3.5 |
+
+- **1 holds:** with their noise out, six pieces are nearer the truth than one piece on, by 7.7 errors (4.1 by the full judge).
+- **2 holds, just as written:** at 64 playouts they beat three pieces on by 3.5 errors. The full judge can't tell them apart (0.5 errors). At 24 they're level, and at 8 they're worse.
+- **So the averages do know something that looking ahead doesn't,** but one landing costs as much as about 900 values one piece on.
+- **Not planned, seen afterwards:** three-piece playouts look like the better buy. One takes half as long as one of six pieces and has half the noise, for a little more error left at the end. If this goes on to training, how many playouts and how long is a choice to make on other boards.
+- **Leaning towards playouts:** the judge ends in the values of a relative of `d1` after 12 pieces, so it may favour whatever agrees with that. The full judge doesn't, and points the same way for the first mark.
+
+[Every figure](results/tens/loss/teachers.csv), [`tools/tenteachers.py`](tools/tenteachers.py).
+
+**Which teacher, for equal computing? (Turbo5, fixed 25 December, before the average of four was valued on these boards by this check, and before its game on fresh deals was read)** If [`d1+d2+L2+R8`](#averaging-several-networks-values-for-perfect-tens-fixed-25-december-1508-utc-before-any-average-was-valued) passes that game, it joins as a third kind of target.
+
+- **Same boards, same judges, same error** as above, so the figures compare. The playouts' figures have been seen, and the average's haven't.
+- **New ones:** the average's own value; one and two pieces on by it; one piece on where `d1` picks three replies a piece and the average values only those (cheap); and playouts of 3, 6 and 12 pieces by `d1` alone that end in the average's value.
+- **What counts as equal:** an ordinary update takes about 0.6 ms a board. A target may add up to 1.3 ms, so its run gets a third of the boards at worst, and the control gets the same core-hours. That allows a single short playout, not 64.
+- **The pick:** the least error with the noise out, as a network averages noise over boards and can't average away a teacher's own mistakes. One playout's noise must be under 5.7%, the error of `d1`'s value. The short judge ranks. If the full judge puts another ahead of its pick by over two errors, that one is taken instead.
+- **A single playout is less new than it looks.** Today's trainer already adds half of each next board's correction, luck out, all along its games (`TRACE`): that's a mix of single playouts of one piece, two, three and so on, for free. Making the trace longer (.875) was [a little worse](RESULTS.md) for perfect tens. So if a single playout ending in `d1`'s own value is picked, it's tried as a longer trace first and not as playouts.
+
+`tenteachers mixed` in [`src/tenteachers.c`](src/tenteachers.c).
+
+**Read 25 December, 17:04 UTC: the pick is one three-piece playout ending in the average's value.** Same boards and errors as in the table above ([every figure](results/tens/loss/teachers-average.csv), [`tools/tenteachers2.py`](tools/tenteachers2.py)):
+
+| Values | ms a landing | Error, by `d1` | Error, by the average | One playout's noise |
+|---|---:|---:|---:|---:|
+| Its value | 0.001, 0.004 | 5.7 | 5.2 | |
+| One piece on | 0.11, 0.38 | 3.5 | 3.3 | |
+| Two on | 0.75, 3.2 | 2.7 | 2.5 | |
+| Three-piece playouts | 0.74, 0.80 | 1.98 | **1.96** | 4.5, 5.3 |
+| Six-piece playouts | 1.5, 1.6 | 1.6 | 1.7 | 9.0, 9.5 |
+
+- **It's a near tie.** Ending in `d1`'s own value is only 0.4 errors behind, and the full judge can't tell the two apart (0.2). After three pieces it hardly matters whose value comes last.
+- **The average gains less on paper than in games** (6% more tens). [Turbo8 found](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed) that this kind of score ranks players badly, so it's no more than a guide here too.
+
+### Teaching perfect tens from the average of four (Turbo5, fixed 25 December, 17:09 UTC, before any of it was trained)
+
+**The question:** does a network taught by one three-piece playout a board, ending in the average's value, beat ordinary training from the same start in the same hours?
+
+- **The playout comes free.** The training games go on from every board anyway, so the target is the average's value three pieces on in the same game, with the luck of those pieces taken out by the learner's own chances (`TEACHER=1`, `TEACHERSTEPS=3` in [`src/zen.c`](src/zen.c)). An update takes 1.07 times an ordinary one, timed side by side, not 3.6 times as separate playouts would.
+- **What's different from the check:** these playouts deal kindly, with the odds put right by weights. The 4.5% was also only the noise between landings that share their pieces. On whole boards two targets in three are within 7 to 15% of the middle, and a few miss by far more. That's much like a trace of .875, which was a little worse than .5. So the noise could eat the gain.
+- **The average's level is about 25% below `d1`'s.** That changes no choice, as landings of a piece share it, but the first updates go into learning it.
+- **Checked:** with `d1` as its own teacher, held still, the simpler form (`TEACHERSTEPS=0`: the teacher's values one piece on, and the ordinary trace) gave the same games and gradients as ordinary training. With three steps the targets differ from one piece on by -0.029 on average, about what `d1`'s own optimism of 0.007 a piece or so adds up to.
+- **Four runs from `d1`,** seeds 311 to 314, 82,400 updates each. That's the hours of 88,000 ordinary ones. All else is as in [Turbo7's long run](#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read).
+- **The controls are Turbo7's eight:** four ordinary seeds and four with targets one piece further on, from the same start in the same hours. None has been read, and I won't look at their end scores before my four are finished. Hours are matched by updates, from two programs timed side by side on one machine, as the machines differ.
+- **Halfway,** at 41,000 updates: all four without search on the 400,000 development deals from 46,000,000. If their mean is behind `d1`'s, they stop. Nothing is picked there.
+- **At the end, without search:** the 400,000 deals from 48,000,000, read once, together with or after Turbo7's eight.
+  - **The teacher works** if the four's mean beats `d1` by over two errors.
+  - **It's the better teacher** if it beats the mean of the ordinary four by over two errors, by the deals and also by the spread between seeds. The same is given against the look-ahead four.
+- **Then with search,** if the first holds: the four on the 20,000 deals from 50,000,000 beside Turbo7's eight. The one with the most tens gets its ending taught, then plays `ten-ending-3` on 60,000 fresh deals from 58,000,000, luck out. Over two errors to be the new best.
+- **I expect** the first to hold by a little and the second to be close.
+
+The draft as it stood:
 
 By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.
 

@@ -2,7 +2,7 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending.
 
-**Today's player makes 1.102 ± 0.010%.** The network is [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin). It looks two pieces ahead, a third on near ties, and counts the end exactly from 9 to come. In files where it matters:
+**The best player makes 1.139 ± 0.005%, [3.6 ± 0.7% more tens](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens) than the one before, 1.101% on the same deals** (25 December, 15:48 UTC). The network is [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin). "Today's player" below is the one before, with [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin) and otherwise the same. It looks two pieces ahead, a third on near ties, and counts the end exactly from 9 to come. In files where it matters:
 
 | | |
 |---|---|
@@ -86,13 +86,14 @@ Play the same deals and take the difference of `chance`, game by game.
 | 39,000,000 | the counting player with search, 100,000: positions for the third piece, the paper estimate and the cheap playouts |
 | 42,000,000 | counting and third-piece players, 100,000 each, paired. The third piece's live % is fitted on them |
 | 45,000,000 | the third-piece player, 100,000: the test of its live %, and the late positions for the time limit |
-| 46,000,000 | networks without search: 400,000 (Turbo7) and 100,000 (Turbo4), development only |
+| 46,000,000 | networks without search: 400,000 (Turbo7, and Turbo8's averages) and 100,000 (Turbo4), development only |
 | 46,400,000 | Turbo6: restarts without search, 400,000, development only |
 | 48,000,000 | Turbo7: the long run's networks without search, 400,000 fresh deals, read once |
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
+| 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once. Played |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
-| 58,000,000 | Turbo8: a network taught by an average of several, 400,000 without search, fresh, read once. 46,000,000 for development |
+| 58,000,000 | Turbo5: a network taught by the average of four against `ten-ending-3`, with search, 60,000. Not played yet |
 | 59,000,000 | Turbo2: 2,000 for development |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.

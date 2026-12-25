@@ -1,0 +1,20 @@
+comparison,seeds,percent_points,ci95
+itself,rows7,1.1190,0.0191
+less today,rows7,0.0296,0.0260
+less k2raw,rows7,0.0097,0.0247
+less k2end,rows7,-0.0039,0.0252
+less d1,rows7,-0.0137,0.0247
+less d2,rows7,-0.0096,0.0244
+itself,rows8,1.1624,0.0214
+less today,rows8,0.0745,0.0276
+less k2raw,rows8,0.0537,0.0265
+less k2end,rows8,0.0407,0.0270
+less d1,rows8,0.0324,0.0269
+less d2,rows8,0.0360,0.0262
+itself,mean,1.1410,0.0151
+less today,mean,0.0520,0.0231
+less k2raw,mean,0.0319,0.0218
+less k2end,mean,0.0186,0.0224
+less d1,mean,0.0097,0.0218
+less d2,mean,0.0131,0.0214
+rows8 less rows7,pair,0.0444,0.0270

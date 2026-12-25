@@ -22,6 +22,7 @@ static int judged(const char*file,int argc,char**argv){assert(argc==8);int lo=at
     for(int h=0;h<K;h++)xl+=(x[j][h]-sx[j])*(l[j][h]-sl[j]),ll+=(l[j][h]-sl[j])*(l[j][h]-sl[j]);}for(int j=0;j<k;j++)mean[j][d]=sx[j]-(ll>0?xl/ll:0)*sl[j];}
   for(int j=0;j<k;j++){printf(",%.6g,%.6g,%.6g",u[at[j]],aheadBy(a+at[j],n,1,replies),aheadBy(a+at[j],n,2,3));for(int d=0;d<5;d++)printf(",%.6g",mean[j][d]);}putchar('\n');fflush(stdout);}
  return 0;}
+#ifndef QUICKONLY // src/tenteachers.c takes only what is above
 int main(int argc,char**argv){
  assert(argc>7);char*f[]={0,0,argv[1]};setup(3,f);tenSetup();searchSetup();tenDepth=8;int lo=atoi(argv[2]),hi=atoi(argv[3]),want=atoi(argv[4]),K=atoi(argv[5]);double portion=atof(argv[6]),within=getenv("WITHIN")?atof(getenv("WITHIN")):.03;
  FILE*c=fopen(getenv("CURVE"),"r");assert(c&&fscanf(c,"%d",&curves)==1);for(int i=0;i<curves;i++)assert(fscanf(c,"%f",curveLn+i)==1);for(int i=0;i<curves;i++)assert(fscanf(c,"%f",curveW+i)==1);
@@ -43,3 +44,4 @@ int main(int argc,char**argv){
    putchar('\n');fflush(stdout);}
   fclose(c);fclose(g);}
 }
+#endif

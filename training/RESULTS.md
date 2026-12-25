@@ -389,6 +389,8 @@ These games were used for nothing else. The players had the same deals, starting
 
 ### Where the rest of the perfect tens are lost
 
+**[A better network has since made 3.6% more](#the-best-perfect-ten-player-confirmed-36-more-tens).** This is about the player before it.
+
 **Not in one place, and only a little of it to the search. Looking a third piece ahead on near ties makes 5% more perfect tens, 1.102% against 1.046%.** That's from whole games, 100,000 deals played by both.
 
 | The same 100,000 deals | Perfect tens | Time a move: typical | 1 in 10 takes over | 1 in 100 | Longest |
@@ -535,7 +537,7 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 | `k2` with the ending | **1.123 ± 0.010%** | **+0.032 ± 0.012** | 3.7 ms | 1.89 ms |
 
 - That's 2.6 errors, where the mark was two, in 0.94 times the time a move (the same 100 games, twice, side by side).
-- **It isn't a new best yet.** Without taking the luck out the difference is -0.007 ± 0.025, too coarse to say anything. These are development deals, and a claim needs the 100,000 from 42,000,000 and then fresh ones.
+- **It isn't a new best by itself.** [The next one, with look-ahead targets, is](#the-best-perfect-ten-player-confirmed-36-more-tens). Without taking the luck out the difference is -0.007 ± 0.025, too coarse to say anything. These are development deals, and a claim needs the 100,000 from 42,000,000 and then fresh ones.
 
 **2. Targets from looking ahead teach more, faster, by play without search.** Both runs started from `k2` without the ending, on the same 400,000 development deals:
 
@@ -562,6 +564,24 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 - These are development deals. [A longer run](PLAN.md#perfect-tens-a-longer-run-with-look-ahead-targets-and-ordinary-training-beside-it-fixed-25-december-1425-utc-before-any-of-it-was-read) has ordinary training beside it.
 
 Data: [with search](results/tens/better-network-search.csv), [the look-ahead networks with search](results/tens/look-ahead-targets-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
+
+### The best perfect-ten player, confirmed: 3.6% more tens
+
+**The new network makes 1.139% perfect tens against 1.101%, on 60,000 fresh deals played by both: +0.039 ± 0.007 points, 5.5 errors.** That's 3.6 ± 0.7% more tens, in 0.95 times the time a move. [The rule](PLAN.md#a-new-best-perfect-ten-player-on-fresh-deals-fixed-25-december-1259-utc-before-any-of-its-games-and-before-turbo7s-searching-games-of-d1-and-d2-were-read) was fixed first and asked for three errors, and the games were read once.
+
+| Deals 57,000,000 to 57,059,999 | Perfect tens, luck out | Luck left in | Average move | Median move | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|
+| The best before, `ten-ending-2.bin` | 1.101 ± 0.006% | 1.091 ± 0.013% | 4.60 ms | 2.34 ms | 5,723 ± 29 |
+| **New best, `ten-ending-3.bin`** | **1.139 ± 0.005%** | 1.151 ± 0.013% | 4.40 ms | 2.30 ms | **5,561 ± 23** |
+| Difference, same deals | **+0.039 ± 0.007** | +0.059 ± 0.015 | | | -162 |
+
+- **Only the network differs.** The search is the same: two pieces ahead, a third on near ties within 3%, the last nine pieces counted exactly.
+- **Where it comes from:** Turbo7's [longer training on kind deals, then targets from one piece further on](#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one), and then the exact ending by [`tools/tenending.sh`](tools/tenending.sh). It was the pick of three on development deals, though not clearly better than the second.
+- **It holds without taking the luck out too,** at 3.9 errors, and in both halves of the deals: +0.030 ± 0.010 and +0.049 ± 0.010.
+- **What this can't say:** how much of the gain is the look-ahead targets. `k2`, without them, had already gained 2.9 ± 1.1% on development deals.
+- **Its live % isn't fitted yet.** The one in the app belongs to the player before, and nothing in the app has changed.
+
+Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taught the ending and played half of the games. [Data](results/tens/new-best.csv), [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin).
 
 ### Perfect tens against time a move: level from 2.5 to 5 ms, then a few percent more for much more time
 
@@ -637,6 +657,28 @@ Data: [times](results/tens/time/times.csv), [fast](results/tens/time/fast.csv), 
 - The earlier [99 ± 11%](#perfect-tens-how-much-is-left-to-teach) used one error size for all landings as well, on the network without search, so I'd no longer lean on it.
 
 Data: [the planned reading](results/tens/loss/stretches.csv), [what each look leaves](results/tens/loss/looks.csv), [the second reading](results/tens/loss/second.csv), [every position](results/tens/loss/positions.csv.gz) (the stretch's first number, then the columns [`src/tenloss.c`](src/tenloss.c) names). Code: [`tools/tenloss.sh`](tools/tenloss.sh), [`tools/tenloss.py`](tools/tenloss.py), [`tools/tenloss2.py`](tools/tenloss2.py).
+
+### Averaging networks for perfect tens: one mix makes 8% more without search, the one that was to decide just missed
+
+25 December, Turbo8. [The plan](PLAN.md#averaging-several-networks-values-for-perfect-tens-fixed-25-december-1508-utc-before-any-average-was-valued). Without search, 400,000 development deals from 46,000,000, the same for all, the end by the exact table from 10 to come:
+
+| Player | Tens | Less `d1`, paired | Errors |
+|---|---:|---:|---:|
+| `d1`, the best single network | 0.582 ± 0.007% | | |
+| `d2` | 0.576 ± 0.007% | -0.007 ± 0.009 | -0.7 |
+| `p1` | 0.557 ± 0.007% | -0.026 ± 0.009 | -2.8 |
+| **`C7+d2+p1`, the one that decides** | 0.601 ± 0.007% | +0.018 ± 0.009 | 1.97 |
+| `d1+d2+L2+R8`, for information | **0.629 ± 0.007%** | **+0.047 ± 0.009** | 4.9 |
+
+- **By the rule it stops here:** the mark was over two errors, for the mix picked on paper.
+- **The other mix makes 8.0 ± 1.6% more tens than `d1`,** and 0.028 ± 0.009 points more than the first mix. It was named before any game, as the best player of each kind: Turbo7's `d1` and `d2`, Turbo5's larger network halfway through its training, and Turbo4's rows-only network from random weights. But I'd said it would count for nothing, so it needs fresh deals before anything rests on it.
+- **The paper score was a poor guide, both ways.** It said averages take the typical error among good landings from 3.84% only to 3.61%, and it put `d1` near the bottom of 16 networks. So it can't pick a mix, and picking one by it cost the pass.
+- **Confirmed on fresh deals** (Turbo5, 16:49 UTC, [its rule fixed first](PLAN.md#averaging-several-networks-values-for-perfect-tens-fixed-25-december-1508-utc-before-any-average-was-valued), read once): on 400,000 from 54,000,000 `d1+d2+L2+R8` makes 0.618 ± 0.007% against `d1`'s 0.582 ± 0.007%. That's **+0.036 ± 0.009 points, 6.2 ± 1.6% more tens, 3.8 errors**. A little less than the first time, as a mix singled out for doing well would be. [Data](results/tens/averages/fresh.csv).
+- **Not shown:** what makes the second mix better (its members play better, and are of three shapes), and whether any of it is left with search. At 340 pieces nothing was.
+
+The first mix is one of Turbo4's networks with columns, mirrored, with `d2` and Turbo7's network from even deals. Averages are of the log of the chance. A move takes 0.16 and 0.23 ms, against 0.04 for `d1`.
+
+Data: [games](results/tens/averages/games.csv), [every mix on paper](results/tens/averages/errors.csv). Code: [`tools/tenaverage.sh`](tools/tenaverage.sh), [`tools/tenaverage.py`](tools/tenaverage.py), [`tools/tenmix.py`](tools/tenmix.py), [`src/tenmix.c`](src/tenmix.c), and [`src/guests.h`](src/guests.h), which lets networks of different shapes play as one.
 
 ## Playing to win, 130 lines
 

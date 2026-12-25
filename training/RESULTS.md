@@ -567,7 +567,7 @@ Data: [with search](results/tens/better-network-search.csv), [the look-ahead net
 
 ### The best perfect-ten player, confirmed: 3.6% more tens
 
-**The new network makes 1.139% perfect tens against 1.101%, on 60,000 fresh deals played by both: +0.039 ± 0.007 points, 5.5 errors.** That's 3.6 ± 0.7% more tens, in 0.95 times the time a move. [The rule](PLAN.md#a-new-best-perfect-ten-player-on-fresh-deals-fixed-25-december-1300-utc-before-any-of-its-games-and-before-turbo7s-searching-games-of-d1-and-d2-were-read) was fixed first and asked for three errors, and the games were read once.
+**The new network makes 1.139% perfect tens against 1.101%, on 60,000 fresh deals played by both: +0.039 ± 0.007 points, 5.5 errors.** That's 3.6 ± 0.7% more tens, in 0.95 times the time a move. [The rule](PLAN.md#a-new-best-perfect-ten-player-on-fresh-deals-fixed-25-december-1259-utc-before-any-of-its-games-and-before-turbo7s-searching-games-of-d1-and-d2-were-read) was fixed first and asked for three errors, and the games were read once.
 
 | Deals 57,000,000 to 57,059,999 | Perfect tens, luck out | Luck left in | Average move | Median move | Pieces for each, with restarts |
 |---|---:|---:|---:|---:|---:|

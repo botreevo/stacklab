@@ -5006,6 +5006,28 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 - **The end, if they get there:** each of the four plays all 20,000. **The teacher works** if their mean beats `d1` by over two errors, and **it's the better one** if it beats the ordinary runs' mean by over two errors, by the deals and by the spread between seeds. The rate without search is given beside it and decides nothing.
 - **The controls** may be two seeds of each kind and not four, if Turbo7's rule for 21:25 UTC says so. That's enough here.
 
+**Halfway, 25 December, 22:32 UTC: they stop.** With search on the 20,000 deals, luck out, points of tens:
+
+| | Less `d1` |
+|---|---:|
+| The taught four | +0.007 ± 0.011 |
+| The ordinary pair, same updates | +0.015 ± 0.009 |
+| The four less the pair | -0.008 ± 0.009 |
+
+By the rule they needed more than the pair's +0.015. This isn't a finding that the teacher is worse, as the gap is under one error. It only shows no sign of the gain that would pay for the other half. None was broken: without search they make 0.62 to 0.64% on 100,000 deals. The final 60,000 deals from 58,000,000 stay unplayed. [Data](results/tens/averages/taught-halfway.csv).
+
+### Does averaging networks gain anything with search? (Turbo5, fixed 25 December, 22:39 UTC, before any of its games)
+
+Without search the average of four, `d1+d2+L2+R8`, makes [6.2 ± 1.6% more tens](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed) than `d1`. Asked by the coordinator: is any of that left with search?
+
+- **Games:** the 20,000 deals from 50,000,000, luck out, paired with `d1` as today's player. The error should be about 0.012 points, 1%.
+- **Are its values better?** The four at today's search settings against `d1` at the same ones. **Yes** if it's ahead by over two errors. Only then are Turbo7's finished networks averaged.
+- **Is it any use?** The four at about `d1`'s time a move. Timed on idle cores, 60 games each, `d1` takes 3.7 ms and the four 12.1 ms at the same settings. **`counting` decides,** at 4.4 ms, the cheapest setting that takes no less time than `d1`. So the average gets a little too much time, and falling short can't be blamed on that. **It's of use** if it's ahead of today's `d1` by over two errors. `wide1`, at 2.8 ms, is given beside it and decides nothing. [Times](results/tens/averages/search-times.csv).
+- **To see where a gain goes:** `d1` at `wide1` and `counting` too, so the gain from averaging can be read at three depths of search.
+- **Checked:** `d1` averaged with a copy of itself plays the same 250 games as `d1`, and `d1` here plays the same 250 as on Turbo7's machine.
+- **I expect** neither to pass. Ordinary training gained 15% without search and 1.3% with it, so 6% may well leave about half a per cent. A gain under 2% would mostly be missed here.
+- **Time:** about two hours on four cores.
+
 The draft as it stood:
 
 By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.

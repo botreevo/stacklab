@@ -4189,6 +4189,8 @@ The middle four are at the full learning rate, so they compare with each other a
 
 **Settings for 40%, fixed 06:09 UTC before any life:** 4.53 million Tetrises a life, every board one ahead, two ahead above a log risk of -11.7, whole search above -10, the pruner of the parent's rows, the usual levels and `TIMES=10,20,20,20` as in those rows. It plays at 40.05% over 2M pieces and takes 0.984 of the parent's time a move, five rounds turn about on one idle core ([times](results/every-rate/long-times-40.csv)). Seeds 131 to 140, all ten, on three machines. If its rate over all of them is more than half a point from 40%, its price is put right and they're played again. Pooled by inverse variance in logs, as the parent's were. 60, 64, 20 and 30% get their settings only if this passes.
 
+**Result (25 December, 08:58 UTC): it misses at 40%, so judging stops there.** 29.1M Tetrises a life (27.0–31.4M) against the parent's 37.7M, 0.77 times (0.69–0.87), where the whole range had to be above 0.87. All ten seeds, at a 39.98% rate. 60, 64, 20 and 30% weren't played, and the run isn't extended. [Full result](RESULTS.md#one-network-for-every-rate-from-15-to-64-short-at-40).
+
 **If 40% misses: which of two causes? (marks fixed 06:16 UTC, before the 40% result and before any of these runs; approved by the coordinator 06:13)** Either too few of the training games are at low rates, where deaths are rare, or the two ends compete for room in one network. Three runs from the finished network, 5,000 updates each, the rate falling over the last 1,250, `RAMP=200`, seed 3. They differ only in the games they train on (`NEAR`, new in `selfprice.c`):
 
 | Run | Prices drawn |
@@ -4203,7 +4205,7 @@ The middle four are at the full learning rate, so they compare with each other a
 - **Only `only` beats it:** the two ends compete inside the network, which points to its size.
 - **Neither does:** it's something else, and a bigger network might not help.
 - One training seed each, so a gain between 1.1 and 1.25 is unsettled. About 2.5 core-hours to train and 2 to measure.
-- **Not run: put off 06:31 UTC, as my session stops after the 40% judging.** Another session can run it, if 40% misses, from `training/` on four cores in about an hour and a quarter:
+- **Not run, though 40% missed: put off 06:31 UTC, as my session stops after the 40% judging.** Another session can run it from `training/` on four cores in about an hour and a quarter:
 
 ```bash
 setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &

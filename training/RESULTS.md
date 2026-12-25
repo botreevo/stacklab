@@ -3263,6 +3263,25 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 
 [Every life](results/real-lives/steady50-lives.csv), [times](results/real-lives/steady50-times.csv), [training log](results/real-lives/steady50-log.csv). Rules fixed beforehand in [PLAN.md](PLAN.md#is-a-network-trained-for-50-much-better-there-than-the-40-one-at-another-price-fixed-24-december-2004-utc-before-any-of-its-training).
 
+##### One network for every rate from 15 to 64%: short at 40%
+
+**It misses its mark. One network trained at every price makes 29.1M Tetrises a life at a 40% rate (27.0–31.4M), against 37.7M for the network trained for 40% alone: 0.77 times (0.69–0.87).** The [mark set beforehand](PLAN.md#one-endless-network-for-every-tetris-rate-from-15-to-64) was a whole 95% range above 0.87. Same time a move (0.984), same pruner, replay seeds 131 to 140 for both, rates 39.98 and 39.97%.
+
+| Network | Seeds 131 to 140, millions of Tetrises a life |
+|---|---|
+| One for every rate | 29.3, 37.0, 26.3, 31.5, 28.6, 30.2, 28.2, 28.1, 25.8, 29.9 |
+| `steady40-61-long` | 36.4, 40.5, 42.5, 54.2, 32.1, 34.4, 31.2, 43.1, 39.9, 32.4 |
+
+- **It's behind on all ten seeds,** and pairing them gives the same answer, 0.77 (0.67–0.88).
+- **More training helped, but not enough.** It began as `steady40-61-long` with a dial and lost much of its 40% play at once. With search it had 20.9M after 6,000 updates and 29.1M after 50,000 more. Without search, at 40%: 1.65M and 2.14M on one seed, the parent 3.38M.
+- **High rates came more easily.** After 6,000 updates it was about level with `high-dial-1` at 60%: 0.80M against 0.77M, 1.04 times (0.88–1.22). Without search the long run then nearly doubled its life there, 33,600 to 65,000. **With search the finished network hasn't been played at 60% or any other rate but 40%,** as the plan stopped at the first miss.
+- **The long run was an exception.** The short network had 0.49 of the parent's life at 40% against a rule of 0.5, and the coordinator let it go on after seeing that. The final mark wasn't changed.
+- **Why it's short isn't known.** Too few low-rate games and too little room are the two candidates, and [a test that tells them apart](PLAN.md#one-endless-network-for-every-tetris-rate-from-15-to-64) is ready but not run.
+- **One training seed.** The ranges are replay luck only.
+- Played on three machines, each of which first repeated the opening of seed 131 count for count. One of the helpers saw two of the lives before the end. Everything was already fixed, and nothing changed.
+
+Network: `models/tetris-s24-36-24-96-every-rate-long.bin`. Lives: [Turbo9](results/every-rate/long-lives-40-turbo9.csv), [Turbo2](results/every-rate/long-lives-40-turbo2.csv), [Turbo6](results/every-rate/long-lives-40-turbo6.csv), [parent](results/tetris-steady40-54-long-record-lives.csv). [Times](results/every-rate/long-times-40.csv), [checks on the way](results/every-rate/long-checks.csv), [training log](results/every-rate/long-log.csv), [short pair](results/every-rate/short-lives.csv).
+
 ##### How far search takes `steady40-54`
 
 **More search keeps paying, but slowly: without a pruner, each doubling of the time past 58 µs a move makes about 1.14 times the Tetrises a life.** That's just under the 1.15 I'd fixed as level, and the range is 1.03 to 1.26, so it's at the edge of the mark and not clearly either side. Looking two ahead on the riskiest boards is the cheapest gain by far.

@@ -254,6 +254,16 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
+**Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).
+
+| | Perfect tens | Less today's (1.088) | Less `k2`, no ending (1.110) | Less `d1` (1.131) |
+|---|---|---|---|---|
+| Seed 7 | 1.119 ± 0.019 | +0.030 ± 0.026 | +0.010 ± 0.025 | −0.014 ± 0.025 |
+| Seed 8 | 1.162 ± 0.021 | +0.075 ± 0.028 | +0.054 ± 0.027 | +0.032 ± 0.027 |
+| Mean | 1.141 ± 0.015 | +0.052 ± 0.023 | +0.032 ± 0.022 | +0.010 ± 0.022 |
+
+So 4.9 core-hours from random weights is level with `d1`. Seed 8 is the best of the seven here, but it's the best of several on development deals, so its lead will shrink on fresh ones. The seeds differ by 0.044 ± 0.027, which is as large as the gain on today's player, and two seeds say little about a third. Without search seed 8 led seed 7 by about the same (0.558 against 0.511), so there the cheap score pointed the right way.
+
 **Then, planned but not fixed:** another doubling, to 20 core-hours, if 10 is still a gain on 5. The last ten pieces need no lesson, as the player counts them out.
 
 **Judged at the end** by today's full player, the network swapped and nothing else, against 1.102 ± 0.010% on the same 100,000 deals. Better by more than two joint errors makes it the player. If it isn't, but is within a tenth, it's the simplest recipe from scratch. No test deal is touched before Turbo7 and I have each picked one network.

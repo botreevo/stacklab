@@ -4791,3 +4791,34 @@ By Turbo5, asked by the coordinator. **Andrew's choice:** the page's slider keep
 - **Error quoted on the page:** each range has the method's own check added, [16%](RESULTS.md#the-estimate-holds-for-real-lives-48-deaths-where-505-were-expected).
 - **Weak points:** at 15 and 20% `steady40-61-long` is far from the price it was trained at. Its rate falls from 30 to 2% while the price goes up 1.7 times, so the slider will be touchy there.
 - **I expect** the handover at 57 or 58%, and `high-dial-1` ahead by 1.2 to 2 times at the top.
+
+## One curve of Tetrises against time at 10,000 pieces (fixed 25 December, 04:13 UTC, before any scored race of it; asked for by the coordinator)
+
+How good can a fast player be at 10,000 pieces, and is there a worthwhile one with time to think? A description, not a record attempt, like [the curve at 340 pieces](#one-curve-of-tetrises-against-time-at-340-pieces-and-is-the-look-a-better-use-of-time-than-plain-search-fixed-24-december-before-any-of-its-races-asked-for-by-the-coordinator-at-1927-utc-who-gave-blocks-896899-again-for-it).
+
+- **One network, pruner and rate table:** the [record player's](RESULTS.md#looking-three-ahead-at-close-calls-confirmed-at-10000-pieces). Only the search changes.
+- **Races:** 512 of 10,000 pieces on blocks 600–601, the same for every row, luck out by high dial 1. Three rows are stored there already. The programs built for this curve repeat nine of their races exactly, six of them races that ended early.
+
+| Setting | What it searches | ms a move, trial | Races |
+|---|---|---:|---|
+| greedy | nothing | 0.05 | new |
+| about 0.1, 0.2 and 0.4 | picked below | | new |
+| ordinary | best 3, two pieces ahead: the player before | about 0.9 | stored (`grown97`) |
+| **record** | the record player: margin 13, landings over 250 behind skipped | 0.92 | new |
+| ordinary4 | best 4, 2 replies, two ahead | 1.98 | new |
+| close40 | best 3, and three ahead for rivals within 40 points | 2.00 | stored (`deeper40`) |
+| ordinary6 | best 6, 3 replies, two ahead | 3.9 | stored (`more-time`) |
+| close160 | as close40, within 160 points | 3.7 | new |
+
+- **All were set by time alone,** on two races of block 60. My machine is about 15% slower today than when 0.79 ms was measured for the record player, so the two slow pairs land near 2 and 3.8 ms, not 1.6 and 3.4. Settings aren't moved for that: the order and the ratios are what count.
+- **The three fast ones are picked first,** as nothing is known about them. Eleven candidates play 256 races each on block 24, which isn't on the curve. Around each time, the one with the most Tetrises, luck out, goes on: near 0.1 ms from `near100`, `one3less`, `one2`; near 0.2 from `one3`, `near100c13`, `near250c13`, `two50`; near 0.4 from `near250c40`, `near250c80`, `two100less`, `two100` ([`tools/deepcurve.sh`](tools/deepcurve.sh) has them). The new kind, `near`, looks one piece ahead and goes to two only at close calls. Being picked can't flatter them on the curve, as its races are others.
+- **Reported for each:** Tetrises with luck out and as played, Tetris rate, NES score, races ended early, time, and the paired difference from the record player, with the larger of its errors by race and by part of 8 races. Expect about ± 1.1.
+- **Read once, when all are in.** Three questions, each by its paired difference. Over three errors is said plainly, two to three as "probably", under two as "not told apart".
+  1. Fast: what each fast player gives up against the record player.
+  2. Slow: whether close160 leads the record player, and whether it leads close40.
+  3. Shape or time: close40 against ordinary4, and close160 against ordinary6, at about the same time.
+- **If close160 or close40 leads the record player by at least 3 and three errors,** I propose a confirmation on fresh blocks, with its cost. Nothing here makes a record.
+- **Not fresh:** close40 passed its rule on blocks 600–603, so its row may be a little flattered. ordinary6 missed its bar on 600–601. The record player's settings came from positions, not from these races.
+- **Times:** at the end, all settings in turns on six races of block 60, one job at a time on a quiet machine, in one session. Stored rows are timed with today's builds, which play the same moves.
+- **My guess:** greedy loses over 100, 0.1 ms about 20, 0.4 ms under 5; close160 leads by 2 to 3; each close look leads ordinary search at its time by 1 to 3, mostly unsettled at this error.
+- **Cost:** about 2 core-hours to pick, 11 to race. Four cores, about 3½ hours in all.

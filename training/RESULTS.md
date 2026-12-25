@@ -1479,7 +1479,7 @@ On each deal the Tetris player also takes over from the one aiming to win after 
 | ahead | 32% | −0.2 ± 0.3 | 0.0 ± 0.4 | −0.1 ± 0.1 | −0.07 ± 0.01 | −0.9 ± 0.2 |
 
 - **No one place has most of it.** The plan called the edge mostly from a place holding over half. Behind has 53% and level 56%, as ahead is a little under nothing, so that rule picks both and settles nothing. For each 50 pieces, behind and level aren't told apart either.
-- **It pays for the edge in Tetrises:** 24.16 a game against 24.69, topping out in 31.7% of games against 27.9%.
+- **It pays for the edge in Tetrises:** 24.16 a game against 24.69, topping out in 31.7% of games against 27.9%. Of the 0.53, it gives up 0.19 ± 0.03 when behind, 0.18 ± 0.05 when level and 0.15 ± 0.03 when ahead, where it gains nothing by it.
 - **It does take risks when behind and play safe when ahead, but only the risks pay.** Behind, it tops out more and wins more. Ahead, it tops out less and gives up about as many Tetrises, which cancels. Most it could be gaining there is about 0.4 points in all.
 - **One Tetris behind is where it gains fastest:** +1.0 ± 0.3 for each 50 pieces, and +1.0 of the whole. Further behind there's little: +0.3 ± 0.1 at two, about nothing beyond. (By lead, deciding nothing.)
 - **By the forecast chance of winning** it's the same picture: +1.2 ± 0.2 from under 40%, +0.9 ± 0.4 between, +0.4 ± 0.3 from over 60%.

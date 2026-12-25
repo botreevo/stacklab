@@ -130,9 +130,9 @@ It holds because rows only go four at once, by an upright I, and any other piece
 
 ## 8. The best player's landing: `best`
 
-What `chance` is the chance of. `searched` in `ten-parts.json` has examples, 16 of them where this isn't the network's own first choice.
+What `chance` is the chance of. `searched` in `ten-parts.json` has 34 examples, 26 of them where this isn't the network's own first choice, with the chance to show after it.
 
-- **10 pieces left or fewer,** the one in play included: count every landing as in part 7, within 20,000 boards, and play the best. If the count doesn't finish, play the landing with the best plain chance (part 5, step 3).
+- **10 pieces left or fewer,** the one in play included: count every landing as in part 7, within 20,000 boards, and play the best. If the count doesn't finish, put the landings in order: the best three by plain chance that are above exp(-1) times the best, by A(board, n, 1) below, then the rest by plain chance. Play the first that can still make ten. To see whether one can, try pieces and landings as in the count, but stop at the first way that ends in a ten.
 - **11 left or more:** the search below. n is the pieces to come after the landing, so 10 or more.
 
 1. **Five landings.** Take the plain chance of each landing. Keep the best five, and of those the ones above exp(-1.5) times the best. If only one is left, play it.
@@ -150,7 +150,11 @@ A piece with no landing counts 0. The ending's 12.25 isn't needed, as it's the s
 
 **Remember** every plain chance and every A during one move: the same boards come up again and again.
 
-**With a time limit,** stop when it's up, in the middle of a round too, also while solving a last Tetris exactly. If step 3 isn't done, play the leader of step 2. If that isn't done either, play the network's first.
+**With a time limit, how well it plays depends a little on how fast the phone is,** and the same position can get another landing the next time. The examples are without one.
+
+- **11 left or more:** stop when time is up, in the middle of a round too, also while solving a last Tetris exactly. If step 3 isn't done, play the leader of step 2. If that isn't done either, play the network's first.
+- **10 left or fewer:** put the landings in the order above first, with the network's chance everywhere, also where part 4 has exact ones. Then count them in that order. When the time or the boards run out, play the best of those counted, if one has a chance. Else go through the order for the first that can still make ten, as above. So it never gives up a ten that another landing keeps. Keep what's been counted for the next move. `ten-luck.js` stops counting at 9 tenths of the time.
+- **`chance`:** work out the number from the curve first, by the network alone, then count, and show the count if it's done in time.
 
 ## Matching the examples
 

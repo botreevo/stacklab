@@ -1,0 +1,91 @@
+# More perfect tens: where it stands and what to try
+
+Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending.
+
+**Today's player makes 1.102 ± 0.010%.** The network is [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin). It looks two pieces ahead, a third on near ties, and counts the end exactly from 9 to come. In files where it matters:
+
+| | |
+|---|---|
+| Results | [RESULTS.md](RESULTS.md#where-the-rest-of-the-perfect-tens-are-lost) and the sections around it |
+| Plans and rules | [PLAN.md](PLAN.md#where-the-rest-of-the-perfect-tens-are-lost-fixed-24-december-1630-utc-before-any-position-was-scored) |
+| Player in C, whole games | [`src/tenplay.c`](src/tenplay.c), its options at the top |
+| Player in JavaScript, for the app | [`app-luck/`](app-luck/README.md#the-best-players-landing), checked by `ten-check.js` |
+| Two choices judged against each other | [`src/tenmore.c`](src/tenmore.c), [`tools/tenmore.py`](tools/tenmore.py) |
+| The live % for a new player | [`tools/tensearched.py`](tools/tensearched.py), with [`tools/tensahead.js`](tools/tensahead.js) |
+
+## Play it
+
+In `training/`. This gave the first 200 games of the stored block again, byte for byte (seeds 42,000,000 to 42,000,199):
+
+```sh
+F="-std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DCAP=100 -DCLOCK=340 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DSPREAD=1 -DKNOWNI=1 -DEVENLY=1 -DCACHES=3 -DTEN=1 -DPRUNER=1"
+gcc $F src/tenplay.c -lm -o build/tenplay
+export TEN_TABLE=build/table10.bin PRUNER_NET=models/pruner/tetris-only-1-24000-avg3000-medium.net DEPTH=8 MARGIN=1 PRUNE=8,.95 REPLIES=3 KIND=1 SAYS=8 COUNT=20000
+DEEP=.03 build/tenplay 42000000 1000 3 models/hundred/ten-ending-2.bin > games.csv
+```
+
+- **Without `DEEP`** it's the counting player before it, 1.046%.
+- **`build/table10.bin`** (241 MB) comes from [`tools/finishall.cpp`](tools/finishall.cpp), and is in the shared store as `turbo13/table10.bin.gz`.
+- **Output:** a line a game, with `chance` the exact chance once the end is counted. **Average `chance` x 12.25, not `ten`.** `chance` is without the ending. The error is then 0.010 points for 100,000 games, against 0.033 from counting tens.
+- **Time:** about 0.64 s a game on one core with four running. 100,000 games take 4.3 hours on four cores.
+
+## Compare two players
+
+Play the same deals and take the difference of `chance`, game by game.
+
+- On the 100,000 deals from 42,000,000, 14,463 games were better with the third piece, 13,633 worse, and 69,843 were lost both ways. By the tens as dealt it's 902 only with it, 953 only without: noise, which is why the chance is used.
+- **The spread of a game's difference is 0.0357.** So the error is 0.0113 points for 100,000 games and 0.0080 for 200,000. A gain of 5% is 0.055 points.
+- Single blocks of 25,000 ran from +0.03 to +0.10. Don't stop early on one.
+- **Positions are cheaper for sizing up, games decide.** [`src/tenmore.c`](src/tenmore.c) took 2 hours for an error of 1.4% of all tens on 19,576 positions.
+
+## What to try, in this order
+
+1. **Short cheap playouts on near ties.** The only lead with evidence: [8.9% more tens on paper, 3.8 to 15.7](RESULTS.md#could-cheap-playouts-choose-better-still). Details below.
+2. **Better values from 12 pieces to come on.** Perfect choices would add 20 to 35% by a rough estimate, and most of that sits at 50 or more to come. A landing's error is about 4.5% after search. Teaching the network from full playouts gained nothing, as those are mostly noise. A six-piece playout is about six times less noisy than a full one, so the average of six-piece playouts, or the third piece's own value, may be a better teacher. Untested.
+3. **The network's shape and size for this task.** It has 52,000 weights and hasn't been scaled up for tens. A bigger one pays twice, in values and in fewer near ties, but costs time on a phone.
+4. **More time for what's there.** At a 3 second limit on a slow phone, 1.8% of the tens go with 10 pieces left, because the count isn't finished. The next piece is known as soon as it's dealt, so counting could begin while the last move is still being shown.
+
+## The cheap playouts, in detail
+
+- **What:** when two or more landings are within 3% of the best by the two-ahead value, play each on 24 times for six pieces. The network alone chooses, by the best value, with no search, and the same pieces go to every landing. It ends in the network's value. The luck of the pieces is taken out: add up, a step, the best value for the piece dealt less the mean of the best values over all seven, and subtract that times its fitted slope. `quick` in [`src/tenquick.c`](src/tenquick.c) plays one, and `judged` there has the slope.
+- **Weights:** fitted on the judge's difference between two landings over their mean: 0.645 x the playouts' difference over their mean + 0.205 x the difference of ln(value three pieces ahead). Both were clipped at 0.5 either way. So score a landing by 0.645 x its playout mean over the mean of all near ties' + 0.205 x ln(its value three ahead), and play the best.
+- **Those are fitted on places where two searches disagreed,** so the search's weight is too low for near ties in general: there it was picked to disagree. Take 0.645 and 1 as the other end, and settle it on positions before the games.
+- **By stretch,** weight of the playouts: 12 to 24 to come 0.56 ± 0.06, 25 to 49 0.90 ± 0.09, 50 to 100 0.48 ± 0.25. They're surest late, but most of the tens to win are early. This split was made after the result.
+- **How many:** only 24 were tried for six pieces. With K, the noise is about 1.8% x √(24 / K) of a landing, against an error of about 4.5% to put right. So 6 to 12 may do nearly as well, on paper. Twelve pieces 200 times gave 11.0%, so more time adds little.
+- **Time:** near ties come 12.1 times a game with 2.3 landings each: 8% of moves from 12 to 24 to come, 13% from 25 to 49, 21% before that. A playout takes 1.98 ms with the luck out and 0.37 without. 24 of them add about 1.3 s a game, so 100,000 games would take about 14 hours on four cores. With 8 it's about 7.
+- **A phone** slowed 6 times has time for about three in 3 seconds.
+- **Then** the live % has to be fitted and tested again, as for the third piece, about 4 hours of fresh games.
+
+## Ruled out, or not worth it
+
+- **Playouts to the end,** four that fit the time: weight 0.00 ± 0.02. Even 200 of them gave less than 200 of twelve pieces.
+- **Teaching the network from full playouts:** [nothing gained](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing).
+- **A wider search:** 3.4 ± 1.1% on positions against 5.4 ± 1.4% for the third piece, for the same time. Not tried together.
+- **A third piece on every move:** no more than on near ties, for ten times the time.
+- **Counting faster in JavaScript:** a board takes 27 µs, most of it for seven pieces' landings and their checks. Skipping landings that can't be best hardly helps, as the bounds are too loose. I didn't find a way that keeps the answers.
+- **Little is left at the end.** With 10 pieces left, the one in play included, the player loses 1.1 ± 0.3% of the tens where 20,000 boards aren't enough, and nothing with 100,000. With 11 left, where it searches, it loses about 2.2 ± 0.4%, but counting there takes far more boards.
+
+## Traps
+
+- **`chance` in the output is for even odds with a known last I.** x 12.25 gives the game's ending. Forgetting it is the easiest mistake.
+- **Values are x 100,000** (`TENPAY`) in C, and the network's output is ln(chance) + 10.
+- **S, Z and I aren't mirror images in this game.** Don't flip boards to save work, or to make more of them.
+- **`CACHES=3`, and no `SWIFT` or `TETRIS_ONLY`,** as above. The endless and points players are built otherwise.
+- **The pruner thinks in the 130-line game.** `lines = max(1, (cells + 4n - 60) / 10)`.
+- **The near-tie width of 3%** was picked from ten on the same positions that showed its gain.
+- **A live % belongs to one player.** Change how it plays and it has to be fitted and tested again.
+- **After a change to the player, first check** that 200 games without the new option are byte for byte the same.
+
+## Seeds of deals
+
+| From | Used for |
+|---|---|
+| 5,000,000 to 12,400,000, 20,000,000, 30,000,000, 40,000,000, 60,000,000, 80,000,000, 81,000,000, 89,000,000 | earlier players, goals, levels and labels. PLAN.md says which |
+| 38,000,000 | the counting player without search, 100,000 games |
+| 39,000,000 | the counting player with search, 100,000: positions for the third piece, the paper estimate and the cheap playouts |
+| 42,000,000 | counting and third-piece players, 100,000 each, paired. The third piece's live % is fitted on them |
+| 45,000,000 | the third-piece player, 100,000: the test of its live %, and the late positions for the time limit |
+
+**Free, as far as I know: 46,000,000 to 59,999,999.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
+
+**In the shared store:** `turbo13/tens-parked.tgz` has the judged positions, the playouts on them, the scripts and all games' results. `turbo13/tens-games.tgz` has the boards.

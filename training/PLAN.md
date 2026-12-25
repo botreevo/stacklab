@@ -4755,6 +4755,16 @@ About 6,000 near ties each from 12 to 24, 25 to 49 and 50 to 100 to come, taken 
 
 [Every figure](results/tens/loss/teachers.csv), [`tools/tenteachers.py`](tools/tenteachers.py).
 
+**Which teacher, for equal computing? (Turbo5, fixed 25 December, before the average of four was valued on these boards by this check, and before its game on fresh deals was read)** If [`d1+d2+L2+R8`](#averaging-several-networks-values-for-perfect-tens-fixed-25-december-1508-utc-before-any-average-was-valued) passes that game, it joins as a third kind of target.
+
+- **Same boards, same judges, same error** as above, so the figures compare. The playouts' figures have been seen, and the average's haven't.
+- **New ones:** the average's own value; one and two pieces on by it; one piece on where `d1` picks three replies a piece and the average values only those (cheap); and playouts of 3, 6 and 12 pieces by `d1` alone that end in the average's value.
+- **What counts as equal:** an ordinary update takes about 0.6 ms a board. A target may add up to 1.3 ms, so its run gets a third of the boards at worst, and the control gets the same core-hours. That allows a single short playout, not 64.
+- **The pick:** the least error with the noise out, as a network averages noise over boards and can't average away a teacher's own mistakes. One playout's noise must be under 5.7%, the error of `d1`'s value. The short judge ranks. If the full judge puts another ahead of its pick by over two errors, that one is taken instead.
+- **A single playout is less new than it looks.** Today's trainer already adds half of each next board's correction, luck out, all along its games (`TRACE`): that's a mix of single playouts of one piece, two, three and so on, for free. Making the trace longer (.875) was [a little worse](RESULTS.md) for perfect tens. So if a single playout ending in `d1`'s own value is picked, it's tried as a longer trace first and not as playouts.
+
+`tenteachers mixed` in [`src/tenteachers.c`](src/tenteachers.c).
+
 The draft as it stood:
 
 By Turbo2, asked for by the coordinator. It waits for Turbo7's first reading on [targets from values further ahead](#perfect-tens-does-a-better-network-still-help-with-search-and-does-looking-ahead-teach-a-better-one-fixed-25-december-1006-utc-before-any-result-of-it-was-read). If those teach nothing, this most likely won't either, and I'd advise against it.

@@ -6,9 +6,15 @@
    shared judge SEED DECISIONS TEACHER.bin NET.bin...   what each network's choices lose a move by the teacher's values, on fresh boards
    CUT=592 freezes the filters and the row and column sums, CUT=64 also the first hidden layer's weights from the board, CUT=0 nothing.
    FIRST=net.bin is where the frozen part comes from. Without it, it's random.
+   JOINT=file GOALS=n GOAL=0..n-1 with JOINTCUT=592 or 64: n of these programs at once, one a goal, share that first part and train it together
+   through the file, in step. Each keeps its own top. A goal's gradient for the shared part is divided by its usual size, so all count alike.
    Build for the goal: as for its self-play, with TEN=1, or CAP=1 for a survivor, whose output is a log risk; else points. DELTA=2, CACHES=2, SURVIVAL=0.
    Values are in thousands of points, or in natural logs of the chance or risk. */
 #include "zen.c"
+#include <pthread.h>
+#include <sys/mman.h>
+#include <fcntl.h>
+#include <unistd.h>
 _Static_assert(DELTA==2&&CACHES==2&&SPATIAL&&!SURVIVAL,"see the top of src/shared.c");
 #if !TEN
 #define TENFLOOR 0 // not used
@@ -68,6 +74,34 @@ static void hold(Net *g){ // no gradient for what's frozen, so it stays to the l
  if(!cut)return;
  memset(g->kernel,0,sizeof g->kernel);memset(g->rows,0,sizeof g->rows);memset(g->cols,0,sizeof g->cols);if(cut==64)memset(g->dense,0,Spatial*sizeof g->dense[0]);
 }
+// The part shared by several goals, trained by all of them at once
+enum {Below=Spatial*D+(int)((sizeof s.net.kernel+sizeof s.net.rows+sizeof s.net.cols)/sizeof(float))};
+typedef struct {volatile int ready;pthread_barrier_t bar;float x[8][Below];} Meeting;
+static Meeting *meet;static int goals,goal,jointCut;static double usual;
+static int packed(Net *g,float *x,int out){ // out: from the network to x, else back
+ int n=0;
+#define PART(q,size) do{if(out)memcpy(x+n,q,size);else memcpy(q,x+n,size);n+=(size)/sizeof(float);}while(0)
+ PART(g->kernel,sizeof g->kernel);PART(g->rows,sizeof g->rows);PART(g->cols,sizeof g->cols);if(jointCut==64)PART(g->dense,Spatial*sizeof g->dense[0]);
+#undef PART
+ return n;
+}
+static void joinUp(void){
+ if(!getenv("JOINT"))return;
+ goals=atoi(getenv("GOALS"));goal=atoi(getenv("GOAL"));jointCut=atoi(getenv("JOINTCUT"));assert(!cut&&goals>0&&goals<=8&&goal>=0&&goal<goals&&(jointCut==64||jointCut==592));
+ int f=open(getenv("JOINT"),O_RDWR|O_CREAT,0600);assert(f>=0&&!ftruncate(f,sizeof *meet));meet=mmap(0,sizeof *meet,PROT_READ|PROT_WRITE,MAP_SHARED,f,0);assert(meet!=MAP_FAILED);
+ if(!goal){pthread_barrierattr_t a;pthread_barrierattr_init(&a);pthread_barrierattr_setpshared(&a,PTHREAD_PROCESS_SHARED);pthread_barrier_init(&meet->bar,&a,goals);__sync_synchronize();meet->ready=1;}
+ while(!meet->ready)usleep(1000);
+ if(!goal)packed(&s.net,meet->x[0],1);
+ pthread_barrier_wait(&meet->bar);packed(&s.net,meet->x[0],0);pthread_barrier_wait(&meet->bar); // all start from the first one's
+}
+static void together(Net *g){
+ if(!meet||goals==1)return;
+ static float sum[Below];float *x=meet->x[goal];int n=packed(g,x,1);double q=0;for(int i=0;i<n;i++)q+=x[i]*x[i];
+ usual=usual?.99*usual+.01*q:q;float by=1/(sqrt(usual)+1e-12);for(int i=0;i<n;i++)x[i]*=by;
+ pthread_barrier_wait(&meet->bar);
+ memset(sum,0,sizeof sum);for(int k=0;k<goals;k++)for(int i=0;i<n;i++)sum[i]+=meet->x[k][i]/goals;
+ pthread_barrier_wait(&meet->bar);packed(g,sum,0);
+}
 static void onward(Slot *z,const Board *a,int n,const float *u,int best){
  int k=best;if(z->wild&&n&&uniform(&z->p)<.05f){int m=(int)(uniform(&z->p)*n);if(u[m]>-INFINITY)k=m;}
  float v;(void)v;
@@ -113,7 +147,7 @@ int main(int argc,char **argv){
 #endif
  if(argc>5&&!strcmp(argv[1],"judge")){judge(argc,argv);return 0;}
  assert(argc==5);unsigned seed=atoi(argv[1]);int steps=atoi(argv[2]);init(seed);cut=getenv("CUT")?atoi(getenv("CUT")):0;assert(cut==0||cut==64||cut==592);
- readTo(argv[3],&s.target);build(&s.target,&slow);if(cut)freezeFrom(getenv("FIRST"));
+ readTo(argv[3],&s.target);build(&s.target,&slow);if(cut)freezeFrom(getenv("FIRST"));joinUp();
  float peak=getenv("PEAK")?atof(getenv("PEAK")):.002f;static Slot slot[Slots];static Net grad;static Table dt;static Cache c[200];Pieces coin={seed*7919u+17};
  for(int i=0;i<Slots;i++){begin(slot+i,seed,i);warm(slot+i);}
  {double sum=0;long k=0;for(int i=0;i<Slots;i++){Board a[MAXC];float w[200],y[200],u[200];int ask[200],best;Slot z=slot[i];int n=worths(&z,nextPiece(&z.p),a,w,ask,y,u,&best);for(int j=0;j<n;j++)if(ask[j]){sum+=y[j];k++;}}s.net.out[D]=sum/k;} // the level is given
@@ -139,7 +173,7 @@ int main(int argc,char **argv){
    onward(z,a,n,u,best);
   }
   if(!cut)kernelGradient(&grad,&dt);
-  hold(&grad);learningRate=peak*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));update(&grad);
+  hold(&grad);together(&grad);learningRate=peak*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));update(&grad);
   if(step%(steps/20)==0){printf("%d,%.0f,%.5f,%.5f,%.5f\n",step,now()-t0,sqrt(lc/count),sqrt(ll/count),lr/count);fflush(stdout);lc=ll=lr=count=0;}
   for(int k=1;k<=4;k++)if(step==steps>>(4-k)){char name[600];snprintf(name,sizeof name,"%s-%d.bin",argv[4],k);FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.net,sizeof(Net),1,f)==1&&!fclose(f));}
  }

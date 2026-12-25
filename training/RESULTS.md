@@ -9646,6 +9646,39 @@ The proposed distillation loop remains untested. Keep A–D independent, teach f
 - [Gradual win-head control](results/gradual.csv) beat 18k in 50.65% of games versus 80.45% for initial greedy play. Direct immediate control gave 37.53%. No convincing advantage.
 - [Rolling 70th-percentile training](results/p70.csv) should be graded by [held-out 70th percentile](results/percentiles.csv). The four goal players ranged from 21,500 to 25,500 versus 24,520 to 25,560 for the split-head TD controls. These are the 700th ordered scores in 1,000 games per player. One promising seed did not establish a repeatable advantage.
 
+## One shared reading of the board: one goal's first layers serve another only in part
+
+**First check, with borrowed first layers: one-sided by the rule set beforehand.** A frozen first part from one goal's network, with a new top taught the goal's own finished player, keeps between 0 and 82% of what separate training gives. Only one of the six pairings reaches the three quarters asked, and another just misses. So the layers can't simply be borrowed, and a shared part has to be trained on all the goals. That's [the next check](PLAN.md#one-shared-reading-of-the-board-second-check-a-first-part-trained-by-all-the-goals-fixed-25-december-1040-utc-before-any-of-its-fits).
+
+Each row plays the network's best landing at once, without search. All fits of a goal had the same boards, 60,000 steps and rates, one seed.
+
+| First part, frozen after the row and column sums | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|
+| **None frozen, all trained for the goal** | **21.96** | **3.44** | **7.8M ± 12%** |
+| The 340 network's | 22.27 (its own) | 2.06 | 2.5M ± 11% |
+| The ten network's | 18.03 | 4.19 (its own) | 2,000 ± 6% |
+| The endless network's | 16.37 | 0.71 | 6.2M ± 11% (its own) |
+| Random | 0.22 | 0 | 9 |
+| *The finished player that taught them* | *22.39* | *4.46* | *7.1M ± 11%* |
+
+| Frozen after the first hidden layer | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|
+| The 340 network's | 21.76 (its own) | 0.05 | 6,900 ± 8% |
+| The ten network's | 2.96 | 4.18 (its own) | 21 ± 6% |
+| The endless network's | 0.67 | 0 | 7.5M ± 10% (its own) |
+| Random | 0 | 0 | 3 |
+
+- **Errors:** at most 0.05 Tetrises at 340 pieces, and 0.1 points of chance for ten. They cover the pieces' luck, not the luck of one training seed.
+- **The share of the way from random to separate training, at the first cut:** ten to 340 82%, endless to 340 74.4%, 340 to ten 60%, 340 to endless 31%, endless to ten 21%, ten to endless 0. At the second cut none is above 13%.
+- **The reading isn't far off, but small faults cost a lot in play.** By value lost a move, by the teacher's judgement, the six borrowed parts get 78 to 96% of the way at the first cut and 69 to 95% at the second. The ones that play worst are where a single bad move decides: a perfect ten, or a long life.
+- **The 340 network's first part travels best.** It's the best borrowed one for both other goals. On a log scale of lives, a scale I hadn't fixed beforehand, it's 92% of the way for endless. It's still a third of the life.
+- **Borrowing doesn't speed learning up either.** After an eighth of the steps, all six borrowed parts already lose more value a move than training everything from random weights does, at both cuts.
+- **Size:** sharing up to the row and column sums saves little. It's 8,696 of 51,898 weights, so three goals need 138,302 in place of 155,694, 11% less. Sharing the first hidden layer too would make it about 62,400, 60% less. So the later cut is where the prize is, and where borrowing fails.
+- **Ten and 340 aren't independent:** the ten player grew from a 340 network.
+- **Limits:** taught a finished player's values, not self-play. One seed. No search. The endless lives are estimated by replays, except the short ones, which were played.
+
+[Every fit, with shares](results/shared-layers/first-check.csv), [value lost at four points of each fit](results/shared-layers/value-lost.csv). [`src/shared.c`](src/shared.c), [`tools/shared.sh`](tools/shared.sh), [`tools/sharedread.py`](tools/sharedread.py). The rule is in [PLAN.md](PLAN.md#one-shared-reading-of-the-board-first-check-does-one-goals-first-part-serve-anothers-fixed-25-december-0640-utc-before-any-program-for-it-was-run).
+
 ## Networks for the TurboStack app
 
 **The network taught by the two 5x networks for NES points, `five-pair-1`, beats the app's dist5 at the app's own game by 798 ± 75 points a game, at the same search.** 4,000 fresh games, 130 lines each, the app's piece sequences; 30,300 against 29,503 points, 23.76 against 23.02 Tetrises, and it tops out in 8.5% of games against 14.4%. The files, what the app needs to run them and every figure for the app are in [app/README.md](app/README.md). [Every game](results/app/games.csv.gz), [program](src/appgame.c), [plan](PLAN.md#which-networks-should-the-turbostack-app-use-fixed-23-december-2250-utc-before-any-of-its-scores).

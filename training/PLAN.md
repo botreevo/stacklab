@@ -5459,6 +5459,25 @@ That's 9 fits a goal, 27 in all. Boards come from the teacher's play, half of th
 
 **Set at 07:04 UTC, after short trials of the program and before any of the 27:** 60,000 steps of 64 decisions, highest rate .002, about 8 core-hours, and about 2 more for the play. Program: [`src/shared.c`](src/shared.c), run by [`tools/shared.sh`](tools/shared.sh), seed 1 for all. The trials, 400 to 2,000 steps, showed one thing to put right: every game began at once, so the boards got later and harder as a fit went on. Now the teacher first plays each one on for up to a whole game.
 
+**Read out 25 December, 10:32 UTC: one-sided.** One of the six borrowed parts reaches three quarters, at the first cut, and none at the second. [Results](RESULTS.md#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part).
+
+## One shared reading of the board, second check: a first part trained by all the goals (fixed 25 December, 10:40 UTC, before any of its fits)
+
+The first check says a shared part must be trained on all the goals. This one does that, for the same three goals, teachers, boards, 60,000 steps and rates, seed 1, at both cuts.
+
+- **Trained together:** three networks with one first part and a top each. Every step, each goal does its usual 64 decisions, and the shared part moves by the average of the three goals' gradients, each divided by its usual size so that all count alike. The shared part is the same to the last bit in all three.
+- **A new goal:** a first part trained by two of the goals, frozen, and the third learned on top. All three ways round, at both cuts.
+- **Compared with:** the first check's fit of the same goal alone with nothing frozen, which has the same boards and steps. The floor is the random first part at the same cut. Played as before.
+
+**What it answers, and the rule:**
+
+- **Strength lost for each goal.** Sharing works at a cut if 340 and ten each get at least nine tenths of the way from floor to alone, and a life lasts at least half as long as alone. It's partly there if they get three quarters and a life lasts at least a tenth as long. Else it isn't enough at this size.
+- **If only the first cut works,** that saves 11% of the weights, so it isn't worth having for size. Then a wider shared layer is the next thing to try, at a size still well below three networks.
+- **Is a new goal learned faster?** Yes if, after an eighth of the steps, it loses less value a move on the two goals' part than alone from random weights. And good enough at the end by the same rule as above.
+- **Limits:** one seed, so differences under a tenth aren't told apart. The shared part hears three goals' boards, three times what a network alone does, so it isn't equal training time for the shared part. Fits to finished players, not self-play. Ten and 340 share history.
+
+**Checked before starting:** in runs of 200 steps the shared part stays the same to the last bit in all three programs, only the tops differ, and one goal alone in the shared program gives exactly the plain fit.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

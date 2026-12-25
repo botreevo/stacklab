@@ -598,7 +598,27 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 
 Times are over the same 200 games, by turns, twice, with light work on another core. [Data](results/tens/time/confirmation.csv), [times](results/tens/time/confirmation-times.csv), the search in [`tentime.txt`](tools/tentime.txt).
 
-### Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
+### Teaching the perfect-ten network the boards where the search ends: most of the gain is gone once it searches
+
+**It doesn't pass its gate, so no games were played.** Taught 49 boards past each good landing, `d1` ranks landings better by its own value, but the value the search uses, two pieces on, hardly moves: its squared error falls by 5%, 1.4 errors, where two were asked. [The rule](PLAN.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-fixed-25-december-2043-utc-before-any-network-was-taught) was fixed beforehand.
+
+Squared error among good landings on Turbo8's 1,286 judged positions, in squared % of the chance; the change is the mean of two seeds:
+
+| Value | `d1` | Change, short judge | | Change, full judge |
+|---|---:|---:|---:|---:|
+| The network's own | 32.7 | -4.9 ± 1.4 | -15% | -4.3 ± 1.7 |
+| One piece on | 12.6 | -1.42 ± 0.38 | -11% | -1.5 ± 0.7 |
+| **Two on, which was the gate** | 7.3 | **-0.37 ± 0.27** | -5% | -0.5 ± 0.5 |
+| Three on | 5.8 | -0.06 ± 0.17 | -1% | +0.2 ± 0.3 |
+
+- **The lessons are too close to what the search already knows.** They are `d1`'s own value two pieces further on. Looking further by `d1` takes the squared error from 7.3 to about 5.8 at three pieces, so even a perfect pupil could remove only about a fifth. These learned 25 to 26% of the gaps' correction on held-out games, more than the 17.7% at 340 pieces. A quarter of a fifth is the 5% seen.
+- **What that's worth:** all that better single moves can give is [5 to 15% more tens](#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values). If tens lost go with the squared error, 5% of it is under 1% more tens. 60,000 games a side couldn't show that. This is reasoning, not a measurement: nothing was played.
+- **What does have more to teach:** averages of six-piece playouts, whose error with the noise out is 2.7 squared %. They hold about three times as much as looking further does, and at 340 pieces playouts won about twice what these lessons did.
+- **Lessons:** 489,598 landings from 149 files of 1,000 games, about two hours on four cores with other fits beside them. The fits took 36 minutes each.
+
+[Every fit](results/tens/leaves/fits.csv) · [the gate](results/tens/leaves/gate.txt). [`src/tenleaves.c`](src/tenleaves.c) makes the lessons, [`fitted/tenleaffit.c`](fitted/tenleaffit.c) teaches them, and [`tools/tenleafgate.py`](tools/tenleafgate.py) is the gate. The networks are in the shared store as `turbo3/ten-leaves-1.bin` and `-2.bin`.
+
+## Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
 
 25 December, Turbo3. The app asks its perfect-ten network for chances only: the live %, warnings about a landing, and luck's odds. Nothing in it places pieces by the network, so [3.6% more tens in play](#the-best-perfect-ten-player-confirmed-36-more-tens) says nothing about whether `ten-ending-3` is better there. [The rule](PLAN.md#the-apps-perfect-ten-network-swapped-for-the-new-best-fixed-25-december-1950-utc-before-any-of-these-games-was-compared-with-a-curve), fixed first, asked for a truer % in one part of the game without losing in the other. **It's truer from 9 to 20 pieces to come and a hair worse above 20, so by the rule there's no reason to swap.**
 

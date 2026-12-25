@@ -3866,6 +3866,33 @@ Andrew's goal ([point 17](#what-counts-decided-by-andrew-23-december-sydney)). `
 
 3,000 updates each on one thread, the rate falling over the last 750, `RAMP=200`, seed 1, otherwise as the network was trained. Then the Tetris rate without search with a life worth 1,000 and 10, a million pieces each. **How it's read:** each run's gain over the unchanged one, as a share of the gain with both. One seed each, so only shares far apart mean anything. It decides nothing about the network for every rate, which changes both. About 2 core-hours.
 
+### The plan: one dial over the whole range (written 25 December, 00:50 UTC, before any of its training; sent to the coordinator)
+
+`steady40-61-long` is given a dial that does nothing yet, so it starts out playing as before at every price. Then it trains by self-play with a fresh price for each game (300 pieces on average, or a death), drawn evenly on a log scale from **30 to 100 million Tetrises a life**. The old dials say that's about 65 to 14% without search. Same trainer, loss and size as before (`selfprice.c`, 115,670 weights).
+
+**One change to the trainer.** Its store of boards near death gives each board back at the price it was met at. At 30 Tetrises a life, players die thousands of times as often as at 100 million, so the store would hold little but cheap lives' deaths. `BANK_TURNS=1` gives a board from the store a fresh price.
+
+**1. A short pair, for the one choice I can't make from what we have: how far ahead to look.** The 40% network looks 100 pieces ahead (discount .99), `high-dial-1` 333 (.997). 6,000 updates each, the rate falling over the last 1,500, `RAMP=200`, seed 1, alike in all else (`REBORN=1` for both, `WAS=.99` for the longer look).
+
+- **Judged with search at about 100 µs a move, at 40 and 60%,** on replay seeds 57 and 58, where the parent (40%) and `high-dial-1` (60%) have stored lives. The one with the higher product of the two ratios goes on. If it can't reach 64% with search, the other does.
+- **The long run follows only if it has at least half the lives of both** after so little training. If not, I say why and stop.
+
+**2. The long run:** 50,000 more updates from there, the rate falling over the last 12,500.
+
+**3. Judging,** replay seeds from 171, the same seeds and the same time a move for all, the same pruner. Settings fixed before any life. Read in this order, stopping if 40% fails.
+
+| Tetris rate | Against | Seeds each | Passes if | Expected error of the ratio |
+|---:|---|---:|---|---:|
+| 40% | `steady40-61-long` | 10 | the 95% range is all above 0.87 | 5.5% |
+| 60% and 64%, each | `high-dial-1` | 4 | at least 0.9, and the range reaches 1 | 8% |
+| 20% and 30%, together | `steady40-61-long` | 4 at each | at least 0.87, and the range reaches 1 | 14% |
+
+- **The 40% mark is strict:** a dial truly level with its parent passes about 7 times in 10, one 5% worse about 4 in 10.
+- **The low rates are the weakest,** as deaths are rare there. A dial a quarter worse could pass.
+- **All of it is one training seed.**
+
+**Cost in core-hours:** the pair 5 to train and 8 to judge, the long run about 20, judging up to 52 less what Turbo5's rows for `high-dial-1` save. About 85 in all.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

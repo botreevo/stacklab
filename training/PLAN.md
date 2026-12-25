@@ -1303,6 +1303,11 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 
 **Time (16:42 UTC, still nothing read):** seed 304 of both kinds moved from Turbo2 to Turbo8 with its saved states, as four at once was too much for Turbo2's machine. The three machines run at different speeds, so equal hours is counted by updates, from the timing above. Halfway read by about 19:00 UTC, and with all eight by about 22:30. All eight trained by about 04:20 on 26 December, judged without search by about 04:35, and with search by about 05:45. Networks that finish early play their searching games while the rest train, but nothing is read until all eight are in.
 
+**Ordinary training keeps breaking for a while and mending, and look-ahead doesn't (21:20 UTC, found by Turbo2 in seed 303).** For 100 to 500 updates at a time the training games give up far more often and make far fewer tens, then recover. By blocks of 100 updates, counting a block as broken when its `height_sum` is over 1.5 times the run's median ([data](results/tens/long-run-breaks.csv)):
+- **Ordinary:** 32 of 567 blocks for seed 301 and 31 of 568 for 302, about one in 18, up to update 57,000. At worst tens fall from 10.4 an update to 0.6.
+- **Look-ahead:** none in 178 blocks each, though those runs have had a third of the updates.
+- **Not known:** why, or what it costs. A rate too high for targets made from the network's own best answers is one guess. The network of 301 at 44,000 averages in one such block, so it may be a little weaker for it. The falling rate from 66,000 on may calm it, and the ends will show.
+
 **A rule for 21:25 UTC, fixed at 20:28 UTC before the look-ahead pair's searching games were read.** The kinds are now told apart by the games with search. By these halfway games:
 - **All eight go on** if the look-ahead pair with search is ahead of `d1` by over two errors, or ahead of the ordinary pair by over 0.02 points.
 - **If neither,** 303 and 304 of both kinds stop there, once Turbo5, who uses all eight as controls, has been asked. 301 and 302 run to their end and are read two a side, without search and with it. With search the error of a kind's mean is about 0.008 even with four seeds, so more seeds couldn't settle a smaller gap.

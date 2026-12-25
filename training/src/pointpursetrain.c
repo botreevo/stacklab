@@ -1,7 +1,7 @@
 /* Trains the dealer of pointpurse.h: pointpursetrain OUT PASSES SEED FILE...     FILE: games kept by pointpurse.c, or by dealer.c (then OLD=1: s is a strength, not a level). From random weights, or FROM=file.
    A pass cuts every game into runs of 100 deals from a new place, n counting down. A run starts with a purse near its game's own (any at all in 3 of 10), and the dealer so far spends it along the run. What a board should be worth: the sum over the seven of this
    dealer's odds x (points now + V after it), exact as the player's landing is known, + TRACE (.95) x how far the rest of the run went beyond what was said of its next board, less where this dealer would deal the piece less often than it was dealt.
-   Then every deal is learned from once. A game that got to 130 lines was cut off, not over. env: NES, LR (.001 at first, a tenth at the end). Build: gcc -std=gnu11 -O3 -march=native -ffast-math -fopenmp -w -Isrc src/pointpursetrain.c -lm */
+   Then every deal is learned from once. A game that got to 130 lines was cut off, not over. env: NES, LR (.001 at first, a tenth at the end), MEAN=1: keep the average of the weights over the second half of the steps, which is steadier. Build: gcc -std=gnu11 -O3 -march=native -ffast-math -fopenmp -w -Isrc src/pointpursetrain.c -lm */
 #define APPLUCK_PARTS
 #include "appluck.c"
 #include "push.h"
@@ -9,7 +9,7 @@
 #include "pointpurse.h"
 #include <omp.h>
 enum{Skip=2*HIDDENS,Weights=sizeof(Purse)/4-Skip,Batch=1024,Threads=4};
-static Purse net;static float m1[Weights],m2[Weights],grad[Threads][Skip+Weights];static PurseDeal*D;static long T;
+static Purse net;static double kept[Weights];static float m1[Weights],m2[Weights],grad[Threads][Skip+Weights];static PurseDeal*D;static long T;
 static int*cells; // on each deal's board, from the game so far
 static int cleared(int gain){return gain==40?1:gain==100?2:gain==300?3:gain==1200?4:(assert(!gain),0);}
 static float unit(uint64_t z){return (mix64(z)>>40)*0x1p-24f;}
@@ -45,5 +45,6 @@ int main(int argc,char**argv){
 #pragma omp parallel for schedule(static)
    for(int i=0;i<Batch;i++){long t=order[at+i];float h[64],f[Curves],g[Curves];PurseCurve c;PurseCache k;before(t,0,h);purseWorth(&net,h,cells[t],N[t],&c,&k);c.now=0;purseBasis(B[t],f,g);float v=c.z;for(int j=0;j<Curves;j++)v+=c.c[j]*f[j];float r=1/(1+expf(-v)),e=r-y[t]/c.most; // judged by its share, of what's made or of what's missed, as src/pursetrain.c does
     e=fmaxf(-3,fminf(3,e/(r*(1-r)+.01f)))/(1+fabsf(B[t]))*sqrtf(N[t]/100.f)/Batch;for(int j=0;j<Curves;j++)g[j]=e*f[j]/(1+expf(-k.o[j]));back(&net,&k,g,(Purse*)grad[omp_get_thread_num()]);}
-   float c1=1/(1-powf(.9f,s)),c2=1/(1-powf(.999f,s));for(int i=0;i<Weights;i++){float g=0;for(int t=0;t<Threads;t++)g+=grad[t][Skip+i];m1[i]=.9f*m1[i]+.1f*g;m2[i]=.999f*m2[i]+.001f*g*g;w[i]-=rate*m1[i]*c1/(sqrtf(m2[i]*c2)+1e-8f);}}}
+   float c1=1/(1-powf(.9f,s)),c2=1/(1-powf(.999f,s));for(int i=0;i<Weights;i++){float g=0;for(int t=0;t<Threads;t++)g+=grad[t][Skip+i];m1[i]=.9f*m1[i]+.1f*g;m2[i]=.999f*m2[i]+.001f*g*g;w[i]-=rate*m1[i]*c1/(sqrtf(m2[i]*c2)+1e-8f);if(s>steps/2)kept[i]+=w[i];}}}
+ if(getenv("MEAN"))for(int i=0;i<Weights;i++)w[i]=kept[i]/(s-steps/2);
  FILE*f=fopen(argv[1],"wb");assert(f&&fwrite(&net,sizeof net,1,f)==1&&!fclose(f));Purse check;assert(purseRead(&check,argv[1]));}

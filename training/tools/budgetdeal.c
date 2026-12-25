@@ -7,7 +7,8 @@
      logs    x = NUMBER sqrt(B / n) (ln fair chance less its average), at most B. Floor .001 of the best
      plain   x = NUMBER sqrt(B / n) (V less its average)
      spread  spends B s^2 / (s^2 + NUMBER x what later deals' s^2 should sum to), s the spread of V over the seven; x in the best direction
-   without: fixed    x = NUMBER (ln fair chance less its average)     price    the best x at a price of NUMBER on push
+   without: fixed    x = NUMBER (ln fair chance less its average)     UNLIKELY=1: what's counted is the luck, as with fair
+     price    the best x at a price of NUMBER on push
      fair     x = ln(1 + NUMBER x V0), V0 the chance of a ten from here if the rest is dealt fairly: the most tens for a cap on how unlikely a hunt's pieces are. What's counted is the luck, sum of p ln(7 p); POWER=a: x is a times that. METER=push: the sum of the mean square of x
    with a budget of luck, sum of p ln(7 p), instead of push: luck     x = V / price, less its average
    Out, a line a budget: rule,number,b (square root of the budget),level,tens %,spent,unspent % */
@@ -19,7 +20,7 @@
 enum{NB=32};static const double grid[NB]={0,.03,.06,.1,.15,.2,.27,.35,.425,.52,.65,.85,1.05,1.275,1.5,1.7,1.9,2.125,2.4,2.7,2.975,3.4,3.8,4.25,4.7,5.1,5.6,6.375,7,7.7,8.5,9.2};
 typedef struct{int next,k;float q[7];}Row;
 static Row*rows[101];static int count[101],cap[101];static char rule[16];static double number,power=1;static int nb=NB,sign=1;
-enum{SO,EVEN,LOGS,PLAIN,SPREAD,FIXED,PRICE,FAIR,LUCK};static int kind,meter;
+enum{SO,EVEN,LOGS,PLAIN,SPREAD,FIXED,PRICE,FAIR,LUCK};static int kind,meter,unlike;
 static double*val[3]; // tens; share of B unspent, or spent if there's no budget; sum of s^2 to come
 typedef struct{double w[4],m,s,lo,hi;int link;}Fit;
 static double at(const Fit*f,double q){if(!(q>0))return f->link==0&&0?0:0;double z=(fmin(f->hi,fmax(f->lo,log(q)))-f->m)/f->s,e=f->w[0]+z*(f->w[1]+z*(f->w[2]+z*f->w[3]));e=fmin(30,fmax(-40,e));return f->link?exp(e):1/(1+exp(-e));}
@@ -44,12 +45,12 @@ static double lean(const double*v,double m,double*x,double*p){ // softmax(t v) w
 static double direct(const double*v,double m,double*x,double*p,int rounds){ if(kind==LUCK)return lean(v,m,x,p); // the best x with mean square m, from x; returns the sum of p v
  double r=sqrt(m);for(int n=0;n<rounds;n++){odds(x,p);double a=dot(p,v),y[7],s=0;for(int i=0;i<7;i++)s+=pow(y[i]=sign*p[i]*(v[i]-a),2);if(!(s>0)){memset(x,0,7*sizeof*x);break;}s=r/sqrt(s/7);double t=0,mean=0;for(int i=0;i<7;i++)mean+=(x[i]=n?.4*x[i]+.6*s*y[i]:s*y[i])/7;for(int i=0;i<7;i++)x[i]-=mean,t+=x[i]*x[i]/7;t=t>0?r/sqrt(t):0;for(int i=0;i<7;i++)x[i]*=t;}
  odds(x,p);return dot(p,v);}
-int main(int argc,char**argv){strcpy(rule,argv[1]);number=atof(argv[2]);int share=atoi(argv[3]);const char*names[]={"solve","even","logs","plain","spread","fixed","price","fair","luck"};meter=getenv("METER")!=0;if(getenv("POWER"))power=atof(getenv("POWER"));for(kind=0;strcmp(names[kind],rule);kind++)assert(kind<8);if(kind==SO&&number<0)sign=-1;int budget=kind<FIXED||kind==LUCK;if(!budget)nb=1;
+int main(int argc,char**argv){strcpy(rule,argv[1]);number=atof(argv[2]);int share=atoi(argv[3]);const char*names[]={"solve","even","logs","plain","spread","fixed","price","fair","luck"};meter=getenv("METER")!=0;unlike=getenv("UNLIKELY")!=0;if(getenv("POWER"))power=atof(getenv("POWER"));for(kind=0;strcmp(names[kind],rule);kind++)assert(kind<8);if(kind==SO&&number<0)sign=-1;int budget=kind<FIXED||kind==LUCK;if(!budget)nb=1;
  long hunts=0,seen=0;for(int a=4;a<argc;a++){FILE*f=fopen(argv[a],"rb");assert(f);int g=-1,h=0,keep=0,r[3];float q[7];while(fread(r,4,3,f)==3&&fread(q,4,7,f)==7){if(r[0]!=g){g=r[0];keep=seen++%share==0;hunts+=keep;h=0;}if(!keep)continue;int H=r[1];if(count[H]==cap[H])rows[H]=realloc(rows[H],(cap[H]=cap[H]*2+1024)*sizeof(Row));if(h==H+1)rows[h][count[h]-1].next=count[H];Row*w=rows[H]+count[H]++;w->next=-1;w->k=r[2];memcpy(w->q,q,28);h=H;}fclose(f);}
  int n3=count[3];for(int k=0;k<3;k++)val[k]=malloc(n3*nb*sizeof(double));
  for(int i=0;i<n3;i++){double w=0;for(int q=0;q<7;q++)w+=rows[3][i].q[q]>0;double z=w/4*(1-w/4);for(int j=0;j<nb;j++){double B=grid[j]*grid[j],y=0;if(z>0){if(budget)y=sign*(kind==LOGS?fmin(sqrt(B/z),number*sqrt(B)*log(1000)):kind==PLAIN?fmin(sqrt(B/z),number*sqrt(B)):sqrt(B/z));else if(kind==FIXED)y=number*log(1000);else{double best=-1;for(double t=0;t<12;t+=.005){double e=w*exp(t);e=e/(e+4-w)-number*t*t*z;if(e>best)best=e,y=t;}}}
    if(kind==FAIR)y=power*log1p(number);if(kind==LUCK&&z>0){double lo=0,hi=40;for(int t=0;t<60;t++){y=(lo+hi)/2;double e=w*exp(y);e/=e+4-w;double k=e*log(4*e/w)+(e<1?(1-e)*log(4*(1-e)/(4-w)):0);if(k<B)lo=y;else hi=y;}}
-   double a=w*exp(y),m=y*y*z;if((kind==FAIR&&!meter||kind==LUCK)&&z>0){double e=a/(a+4-w);m=e*log(4*e/w)+(e<1?(1-e)*log(4*(1-e)/(4-w)):0);if(kind==LUCK)m=fmin(m,B);}else if(kind==FAIR&&!(z>0))m=0;val[0][i*nb+j]=w>0?a/(a+4-w):0;val[1][i*nb+j]=budget?(B>0?1-m/B:0):m;val[2][i*nb+j]=kind==FAIR?w/4:z;}}
+   double a=w*exp(y),m=y*y*z;if((kind==FAIR&&!meter||kind==LUCK||kind==FIXED&&unlike)&&z>0){double e=a/(a+4-w);m=e*log(4*e/w)+(e<1?(1-e)*log(4*(1-e)/(4-w)):0);if(kind==LUCK)m=fmin(m,B);}else if(kind==FAIR&&!(z>0))m=0;val[0][i*nb+j]=w>0?a/(a+4-w):0;val[1][i*nb+j]=budget?(B>0?1-m/B:0):m;val[2][i*nb+j]=kind==FAIR?w/4:z;}}
  long twice=0,better=0,where=0;double rounds=0;
  for(int h=4;h<=100;h++){int n=count[h],use=0;double*lq=malloc(n*sizeof*lq);int*who=malloc(n*sizeof*who);for(int i=0;i<n;i++)if(rows[h][i].q[rows[h][i].k]>0)who[use]=i,lq[use++]=log(rows[h][i].q[rows[h][i].k]);
   static Fit fits[3][NB];
@@ -61,7 +62,7 @@ int main(int argc,char**argv){strcpy(rule,argv[1]);number=atof(argv[2]);int shar
    if(top>0)for(int q=0;q<7;q++)mean+=(z[q]=log(fmax(r->q[q],.001*top)))/7;for(int q=0;q<7;q++)z[q]-=mean;
    for(int j=0;j<nb;j++){double x[7]={0},p[7],v[7],b=grid[j],B=b*b,m=0,s2=0;
     if(!budget){if(kind==FIXED)for(int q=0;q<7;q++)x[q]=number*z[q];else if(kind==FAIR){double a=0;for(int q=0;q<7;q++)a+=(x[q]=power*log1p(number*c[2][q].v[0]))/7;for(int q=0;q<7;q++)x[q]-=a;}else{for(int q=0;q<7;q++)v[q]=c[0][q].v[0]-number*c[1][q].v[0];for(int t=0;t<80;t++){odds(x,p);double a=dot(p,v);for(int q=0;q<7;q++)x[q]+=(t<50?.6:.3)*(fmax(-12,fmin(12,7*p[q]*(v[q]-a)/(2*number)))-x[q]);}double a=0;for(int q=0;q<7;q++)a+=x[q]/7;for(int q=0;q<7;q++)x[q]-=a;}
-     odds(x,p);for(int q=0;q<7;q++)m+=kind==FAIR&&!meter?p[q]*log(7*p[q]):x[q]*x[q]/7;double t=0,d=m,fair=0;for(int q=0;q<7;q++)fair+=c[2][q].v[0]/7;for(int q=0;q<7;q++)t+=p[q]*c[0][q].v[0],d+=p[q]*c[1][q].v[0];new[0][i]=t;new[1][i]=d;new[2][i]=kind==FAIR?fair:0;continue;}
+     odds(x,p);for(int q=0;q<7;q++)m+=(kind==FAIR||kind==FIXED&&unlike)&&!meter?p[q]>0?p[q]*log(7*p[q]):0:x[q]*x[q]/7;double t=0,d=m,fair=0;for(int q=0;q<7;q++)fair+=c[2][q].v[0]/7;for(int q=0;q<7;q++)t+=p[q]*c[0][q].v[0],d+=p[q]*c[1][q].v[0];new[0][i]=t;new[1][i]=d;new[2][i]=kind==FAIR?fair:0;continue;}
     double a=0,later=0;for(int q=0;q<7;q++)a+=(v[q]=c[0][q].v[j])/7,later+=c[2][q].v[j]/7;for(int q=0;q<7;q++)s2+=(v[q]-a)*(v[q]-a)/7;
     if(s2>0&&B>0){
      if(kind==EVEN)m=B/left;if(kind==SPREAD)m=B*s2/(s2+number*later);

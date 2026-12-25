@@ -4007,6 +4007,36 @@ The best 340 player, with nothing taught. Where rivals are within 35 points of i
 
 [Every race](results/playouts/races-playrace.csv.gz) · played by [`playrace.sh`](tools/playrace.sh), read by [`playrace.py`](tools/playrace.py)
 
+### One curve of Tetrises against time at 10,000 pieces: past 1 ms, more search gains nothing we can see
+
+**A fast player comes close: 687.3 Tetrises a race at 0.43 ms a move, 5.4 ± 1.2 fewer than the record player, in under half its time. More time than the record player's isn't worth having with this network: twice the time gains 1.4 ± 1.0 and four times 0.9 ± 0.9, neither told apart from nothing.** The [plan](PLAN.md#one-curve-of-tetrises-against-time-at-10000-pieces-fixed-25-december-0413-utc-before-any-scored-race-of-it-asked-for-by-the-coordinator) was fixed before the races.
+
+| ms a move | Search | Tetrises, luck out | Less the record player, paired | As played | Tetris rate | NES score, % of max | Ended early, of 512 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0.054 | none | 630.4 ± 1.3 | −62.3 ± 1.5 | 635.1 | 65.6% | 68.8 | 71 |
+| 0.13 | one piece ahead, near landings only | 675.0 ± 0.9 | −17.7 ± 1.2 | 673.9 | 69.0% | 72.2 | 48 |
+| 0.25 | one ahead, two within 13 points | 682.3 ± 1.1 | −10.4 ± 1.5 | 684.6 | 69.7% | 73.2 | 41 |
+| **0.43** | **one ahead, two within 80 points** | **687.3 ± 0.8** | **−5.4 ± 1.2** | 688.9 | 70.2% | 73.5 | 38 |
+| 0.94 | best 3, two ahead: the record before | 690.5 ± 0.9 | −2.1 ± 1.2 | 691.3 | 70.3% | 73.7 | 36 |
+| **0.96** | **the record player** | **692.7 ± 0.8** | | 692.6 | 70.5% | 73.8 | 38 |
+| 1.89 | best 3 two ahead, three within 40 points | 694.1 ± 0.9 | +1.4 ± 1.0 | 695.0 | 70.8% | 74.0 | 35 |
+| 1.99 | best 4, 2 replies, two ahead | 692.4 ± 0.7 | −0.3 ± 1.0 | 694.9 | 70.4% | 74.1 | 28 |
+| 3.75 | best 3 two ahead, three within 160 points | 693.6 ± 1.0 | +0.9 ± 0.9 | 692.7 | 70.7% | 73.8 | 45 |
+| 3.90 | best 6, 3 replies, two ahead | 692.0 ± 0.9 | −0.7 ± 1.3 | 686.6 | 70.6% | 73.2 | 50 |
+
+512 races on blocks 600–601, the same for every row, with one network, pruner and rate table.
+
+- **Slow players:** the 95% range over the record player is −0.5 to +3.3 Tetrises at twice the time, and −1.0 to +2.7 at four times. Neither comes near the lead of 3 and three errors that would have earned a proposal for fresh blocks. The slowest isn't told apart from the one at half its time either, −0.5 ± 0.9.
+- **Fast players use a new kind of search:** one piece ahead, and two only when another landing is close. On [the races that picked them](results/deep-curve/pick.txt), the ones at 0.25 and 0.43 ms led the usual kinds of search near their time by 5 or more. The one at 0.13 ms only tied with them.
+- **Three ahead at close calls or more ordinary search, at the same time: not told apart.** Close calls lead by 2.1 ± 1.2, 1.7 ± 1.1 and 1.6 ± 1.3 at about 1, 2 and 4 ms. The first of these is known better from [4,096 other races](#looking-three-ahead-at-close-calls-confirmed-at-10000-pieces), +2.6 ± 0.4.
+- **Limits.** This is one network, with search set by time alone at the slow end, so other ways of spending 4 ms might do better. Four ahead at close calls [promised 2 more on positions](#a-deeper-look-at-close-calls-at-10000-pieces-5-tetrises-a-race-on-positions), but was too slow to race. A network trained for fast play might beat these fast rows, as it did [at 340 pieces](#the-fast-player-confirmed). None has been tried here.
+- **Ten races hold 41 to 54% of the variance** of the paired differences, so the errors are themselves rough.
+- **My guesses:** I expected no search to lose over 100, and it lost 62. I expected four times the time to gain 2 to 3.
+- **Times** are medians of six races of block 60, one job at a time, all players in turns. The machine was slow: the record player takes 0.96 ms here where 0.79 is quoted. So compare times within this table only.
+- **Three rows were stored before:** the record before, and those at 1.89 and 3.90 ms. Today's builds repeat nine of their races exactly, six of them ended early. The one at 1.89 passed its rule on blocks that include these, so it may be a little flattered. Two of the three have no line counts stored, so their Tetris rates are worked out from pieces played.
+
+[The table](results/deep-curve/curve.csv), [the paired readings](results/deep-curve/read.txt), [every new race](results/deep-curve/races.csv.gz), [each timing](results/deep-curve/times.csv). [`tools/deepcurve.sh`](tools/deepcurve.sh), [`deepcurve.py`](tools/deepcurve.py), [`deepcurve_plot.py`](tools/deepcurve_plot.py).
+
 ### Looking three ahead at close calls beats the 10,000-piece record player, at nearly twice its time
 
 **+3.7 ± 0.8 Tetrises a race over the record player, luck out,** in 1,024 races of 10,000 pieces each on the same pieces. It passes its rule, +2 and more than 2.5 errors. [Four times the time spread over every move](PLAN.md#does-the-10000-piece-record-still-gain-from-more-time-fixed-24-december-1251-utc-before-any-of-its-races) had given 1.4 ± 1.2. It isn't itself a record, as these blocks have been used before and it takes 1.9 times as long. [A version in the record's own time is](#looking-three-ahead-at-close-calls-confirmed-at-10000-pieces), by 2.6 ± 0.4 on fresh ones.

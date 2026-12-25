@@ -1246,6 +1246,22 @@ Asked by the coordinator in place of the long run, after [12,000 more updates ga
 
 **First results** (25 December, 12:57 UTC): [both pass](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one). 1: +0.032 ± 0.012 points over today's player, in 0.94 times its time. 2, without search: +0.027 ± 0.009 for n = 1 and +0.021 ± 0.009 for n = 2. The searching games of both against `k2` started at 12:57 and are due about 14:30 UTC.
 
+**With search** (14:15 UTC): n = 1 passes, narrowly, at +0.024 ± 0.012 over `k2` (2.05 errors). n = 2 misses at +0.020 ± 0.012 (1.7). So the long run uses n = 1.
+
+## Perfect tens: a longer run with look-ahead targets, and ordinary training beside it (fixed 25 December, 14:25 UTC, before any of it was read)
+
+By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one) but had no ordinary run beside it. Does more training still gain, and are look-ahead targets what does it?
+
+- **Four runs from `d1`,** kind deals, one core each, a rate of .001 falling over the last quarter, 1,000-update averages. **Ahead:** `TENAHEAD=1`, seeds 301 and 302, 28,000 updates. **Ordinary:** the same without it, seeds 301 and 302, 88,000 updates.
+- **The same hours:** 1.07 s and 0.34 s an update, timed side by side after the warm-up, so 3.1 ordinary updates for each one ahead. About 8.5 hours each. The hours really used are given with the result.
+- **Halfway,** at 14,000 and 44,000 updates: all four without search on the 400,000 development deals from 46,000,000, beside `d1`. **A pair stops if its mean is behind `d1`.** The rate hasn't fallen by then, but that costs little: `d1` itself at 4,000 updates, before its rate fell, is level with its end (-0.001 ± 0.009). Halfway is for stopping only, and no network is picked there.
+- **At the end, without search:** 400,000 fresh deals from 48,000,000, once. **More training gains** if a pair's mean beats `d1` by over two errors. **The targets are better** if the ahead pair's mean beats the ordinary pair's by over two errors. Both seeds are shown, as two are too few to know how much runs differ.
+- **Then with search:** all four and `d1` on the 20,000 development deals from 50,000,000, luck out, none with the ending taught. The one with the most tens gets the ending, then plays the 100,000 from 42,000,000. That pick makes the 50,000,000 figure of the winner a little flattering, and the 42,000,000 one not.
+- **If one pair stops at halfway,** the other goes on alone, and the question about the targets is answered by the halfway deals only, and said so.
+
+**Time:** halfway read by about 19:00 UTC, trained by about 23:15, judged without search by about 23:25, and with search by about 01:15 on 26 December.
+
+
 ## A new best perfect-ten player, on fresh deals (fixed 25 December, 12:59 UTC, before any of its games and before Turbo7's searching games of `d1` and `d2` were read)
 
 By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search](RESULTS.md#perfect-tens-a-better-network-does-help-with-search-and-look-ahead-targets-teach-a-better-one) on development deals. Is the best of them a better player than today's?
@@ -1261,6 +1277,8 @@ By Turbo2, asked by the coordinator. Turbo7's better networks [gain with search]
 - **If it wins,** its live % has to be fitted and tested again before it could go in an app. That's a separate job, and nothing in the app changes by this.
 - **Expected:** 2 to 5% more tens. The pick is the best of three on deals with an error of 1.1%, so it will likely shrink a little.
 - **Cost:** about 4 hours of four cores for the games. The games are split by deals, so a second machine can take half.
+
+**Picked 25 December, 14:16 UTC: `d1`,** 1.131 ± 0.008% on those deals, against 1.128 ± 0.009% for `d2` and 1.110 ± 0.009% for `k2`. It can't be told apart from `d2`, but the rule takes the highest. Turbo6 is the second machine: it teaches the endings and plays half of each player's games.
 
 ## Perfect tens: is there anything left to teach? (fixed 23 December, 20:55 UTC, before any of its numbers)
 
@@ -3018,6 +3036,8 @@ What it can't say: whether 115,670 is the best size, or what a much longer train
 
 **After teaching (13:35 UTC): on it goes.** 0.506 and 0.510 ± 0.013%, against 0.554 ± 0.013% for `k2` on the same 100,000 deals: 91 and 92% of its tens. Now 6,000 updates for the large ones and 10,000 for the controls, to be even in core time at 1.05 and about .62 s an update. The halfway look is at 3,200 and 5,200, as copies are kept every 400. If the times turn out more than a tenth apart, that's said beside the result.
 
+**Halfway (14:52 UTC): it goes on.** 100,000 deals without search: large 0.566 and 0.594%, controls 0.565 and 0.528%, `k2` 0.554%, ± 0.013 each. The two large ones less the two controls, paired: +0.033 ± 0.013. At these points the large ones had had about 15% more core time, 1.20 s an update against .63.
+
 ## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 **Done:** [2.72 ± 0.16 fewer Tetrises than today's rule at −5, level at +5, 0.60 ± 0.04 behind at +20](RESULTS.md#a-worth-that-knows-the-push-left-far-more-harm-at-5-level-with-todays-rule-at-5-a-little-behind-at-20).
@@ -4594,6 +4614,17 @@ What does more time buy the perfect-ten player at level 0, and which kind of sea
 - **8,376 positions** scored the first list and about 4,100 the second, in place of 1,000.
 
 **The 40 ms setting, picked 25 December, 12:54 UTC, before any of its games:** `fourth40`. The four kinds at 12 ms, 10,000 games each, stand at +0.034 ± 0.017 points over today's best (fourth piece), +0.030 ± 0.018 (wide), +0.028 ± 0.012 (near ties) and +0.013 ± 0.015 (full third), [all here](results/tens/time/12ms.csv). None is past three errors and they don't differ from each other, but the plan says the leader plays, and that's the fourth piece. It takes 41.8 ms on average over two lots of 24 games (39.2 and 44.3). Of the three widths timed it's the one nearest 40.
+
+**Done, 25 December, 14:20 UTC, but for the confirmation:** [results](RESULTS.md#perfect-tens-against-time-a-move-level-from-25-to-5-ms-then-a-few-percent-more-for-much-more-time). Only `fourth40` leads today's best by over three errors (+0.070 ± 0.017), so both play 40,000 fresh deals, 56,000,000 to 56,039,999, read once. **Today's best plays first.** Before any game of `fourth40`, the coordinator decides whether it plays with today's network or with the best new one. Its search loads the new networks unchanged: with `k2` the program played today's settings as `tenplay.c` does in 40 games of 40.
+
+**The confirmation, fixed 25 December, 14:46 UTC, before any game of `fourth40` on these deals and with none of today's best's read.** The coordinator chose the pair, as the target is the strongest player:
+- **The challenger:** search `fourth40` in [`tentime.txt`](tools/tentime.txt) with the network and ending Turbo2 takes to [its own test](#a-new-best-perfect-ten-player-on-fresh-deals-fixed-25-december-1259-utc-before-any-of-its-games-and-before-turbo7s-searching-games-of-d1-and-d2-were-read): `d1`, `turbo6/d1-ending.bin` in the store, sha256 `0b0e23adb58432c4…`. If Turbo2 changes its pick before the first game, the new one plays, and that's noted here.
+- **Today's best:** search `today` with `ten-ending-2.bin`, sha256 `acfdd008ddef4fb3…`.
+- **Deals:** 56,000,000 to 56,039,999, each player once, level 0. **One look,** with [`tools/tentime.py`](tools/tentime.py), when all 80,000 games are in.
+- **It passes** if it leads by over three errors, luck out. Then it's the best player at about 39 ms a move, and today's best stays the best at 5 ms unless Turbo2's test says otherwise. If it doesn't pass, it doesn't, and the other network gets no second try on these deals.
+- **A win is for the pair.** It doesn't say how much is the search and how much the network.
+- **Time a move** of the pair is measured afterwards, beside today's best on the same 200 games, by turns.
+- **Expected:** `fourth40` led by 6.4 ± 1.6% with today's network and `d1` is likely worth 2 or 3%. They may not add up in full, so 5 to 9%. The error should be near 0.009 points.
 
 **Expected:** 5 to 10% more tens from 40 ms, most of it from the deeper kinds, and today's 5.7 ms beating wide search by 2 or 3%, too little to settle. **Cost:** about 32 core-hours, eight hours here, and three more to confirm.
 

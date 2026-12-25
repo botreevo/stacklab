@@ -35,3 +35,12 @@ dealer,inputs,level,hunts,first_deal,push,tens_percent,tens_se,deals_a_hunt,push
 "budget, trained, two rounds, V by its real budgets (budget-2-chance-only.bin)",chance and pieces to come only,5,1000,610000,0.2061,42.13,1.40,92.5,3.929
 "budget, trained, two rounds, V by its real budgets (budget-2-chance-only.bin)",chance and pieces to come only,10,1000,610000,0.4158,96.23,0.50,98.0,16.935
 "budget, trained, two rounds, V by its real budgets (budget-2-chance-only.bin)",chance and pieces to come only,20,1000,610000,0.8345,99.90,0.10,98.0,68.217
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,-5,1000,610000,0.2324,0.00,0.00,47.4,2.561
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,-2,1000,610000,0.0814,0.00,0.00,57.8,0.383
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,-1,1000,610000,0.0407,0.14,0.07,63.2,0.105
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,0.1,1000,610000,0.0037,1.22,0.26,68.4,0.001
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,1,1000,610000,0.0378,2.85,0.42,72.1,0.103
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,2,1000,610000,0.0790,6.25,0.65,77.6,0.484
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,5,1000,610000,0.2062,43.48,1.41,92.7,3.940
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,10,1000,610000,0.4161,96.14,0.51,97.8,16.932
+"budget, the small dealer (small-1.bin)",chance and pieces to come only,20,1000,610000,0.8257,99.90,0.10,98.0,66.813

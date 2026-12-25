@@ -2844,6 +2844,8 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 
 **Corrected first.** The shares above, 97 to 99.8%, are a ceiling for equal budgets, not what the pacing gets. Run over the deals of 60 recorded games a level, by the small-push sum, the allowance gets **97% of the fixed strength's gain at +5, 89% at -5 and 98% at +20**. A perfect plan, which knows every deal to come, would get 3%, 11% and 2% more than the allowance for the same spends. A full solve can't know that, so it's worth less than these. The recorded games stay as they were dealt, so this can't say what the change does to the boards.
 
+**Done:** [next to nothing lost at +5 and +20, and 1.55 ± 0.14 fewer Tetrises at −5](RESULTS.md#the-same-push-in-every-points-game-next-to-nothing-lost-above-0-more-harm-below), as wanted there.
+
 **The test,** agreed with the coordinator: the allowance with a window of 100 against today's fixed strength, at +5, -5 and +20. Today's worth for both, as only one thing should change. 2,000 games each of 130 lines on the same draws, 810,000 on, `nes-value` playing greedily.
 
 - **Built as above, with 3 deals kept back,** 340 deals planned. V starts from the level's strength in the approved table, then follows the last 100 or so deals. Starting it at level 0's instead lost another 8% at +20, so the table isn't done away with after all.
@@ -2851,7 +2853,7 @@ These are of the 130-line game, and draws 700,000 on. It's a bound on what shari
 - **The simple rule stays** if it's within 3% of the fixed strength's gain over level 0, or can't be told from it.
 - `ALLOW` in [`src/push.h`](src/push.h).
 
-## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:25 UTC, before any game on its test draws)
+## The same push every points game, by a worth that knows the push left (fixed 25 December, 10:22 UTC, before any game on its test draws)
 
 The version below lost to today's rule, so its worth now takes the push left as an input: what's spent now shows up as less to spend later. Directed by the coordinator, from Andrew's "same amount of push per game". Turbo6, with Turbo5's solver for hunts.
 
@@ -5206,10 +5208,17 @@ Plain and log chance stop here, half trained. After one round of 500 hunts a lev
 The rule: a hunt starts with 100 x (.0425 x level)^2 of push. V(board, b) is the chance of a ten when the rest is dealt by this same dealer with b^2 left. A deal is the x that makes most of the odds times V, after paying the mean of x^2. The player stays blind.
 
 - `src/pursenet.h`: ln odds of V = ln odds of the ten network's chance + one number for what the player's search adds + six rising curves of b, each 0 at b = 0. The network gives how much of each, never below none: 67 inputs, two layers of 32, 3,463 weights, 14 KB (7 KB in half precision). One pass a board serves every budget. No level goes in.
-- `src/pursetrain.c`: from random weights, on kept deals of 24,000 hunts dealt by other rules at random levels. 1,024 deals a step, b at random, the target exact over the seven pieces by a slow copy that also deals. Back from the end over the first 60%. Then again on hunts it dealt itself.
+- `src/pursetrain.c`: from random weights, on kept deals of 16,000 hunts dealt by other rules at random levels. 1,024 deals a step, b at random, the target exact over the seven pieces by a slow copy that also deals. Back from the end over the first 60%. Then again on hunts it dealt itself.
 - One bug worth remembering: a slope with a factor p (1 - p) never brings back an estimate stuck near 1. It cost the first plain and log dealers their late game.
 
 From here: a second round adds 10,000 hunts dealt by round one with a budget of their own each, and trains from random weights again on everything. Settled when a round moves tens by no more than two errors at any level, on the same 1,000 hunts from 610,000. The settled one goes to Turbo8 once, for 10,000 hunts a level from 700,000, beside its table. If the second round isn't settled, a third.
+
+**What came of it (25 December, 10:35 UTC).** Settled in two rounds: 2.7, 6.7, 41.0, 95.9 and 99.8% at +1, +2, +5, +10 and +20 after one, 2.7, 7.0, 40.8, 94.9 and 99.6 after two. The same without the board's hidden numbers, by the ten's chance and pieces to come alone: 2.8, 6.0, 42.1, 96.2 and 99.9. No difference is over two errors, so the details go.
+
+- **The small one,** `results/luck/trained/small-1.bin` ([`src/dealv.h`](src/dealv.h), [`src/dealvtrain.c`](src/dealvtrain.c)): 573 weights, 2.3 KB, or 1.1 in half precision. One network and one rule above and below level 0, trained from random weights in 3 minutes. 2.9, 6.3, 43.5, 96.1 and 99.9% on the same hunts, and 0.14, 0 and 0% at -1, -2 and -5, where an even deal makes about 1%.
+- **Near 0** (`small-1-near-0.csv`): the push of a deal goes to nothing in a straight line from both sides. Its slope is 12% steeper below 0 than above, which nothing in the rule asks for: the two sides learn their curves apart.
+- **V was too hopeful:** 49 expected at +5, 41 played. The dealer picks the boards it reaches with little left, and picks what V overrates. Training on the push really left, and weighing errors by the push left alone, brought it down late in the hunt, not at the start. It bought no tens that show.
+- `budget-2.bin` came from the first `pursetrain.c`, commit fab5c4ea, seed 2, on 26,000 hunts. The other two from the code as it stands, on the same hunts.
 
 ## Luck in hunts by the chance itself: odds of 1 + K q (fixed 25 December, 06:40 UTC, before any game with this rule)
 

@@ -1,0 +1,15 @@
+8376 boards
+n27       3.16 ms  loses 0.04%  less than today by +0.01 +/- 0.00
+f21       3.56 ms  loses 0.06%  less than today by -0.01 +/- 0.00
+n6        3.88 ms  loses 0.05%  less than today by +0.00 +/- 0.00
+near8a     4.17 ms  loses 0.04%  less than today by +0.01 +/- 0.00
+n6b       4.66 ms  loses 0.04%  less than today by +0.01 +/- 0.00
+f8d       4.67 ms  loses 0.04%  less than today by +0.01 +/- 0.00
+f8c       4.77 ms  loses 0.04%  less than today by +0.01 +/- 0.00
+n28       4.85 ms  loses 0.04%  less than today by +0.01 +/- 0.00
+f22b      5.04 ms  loses 0.04%  less than today by +0.01 +/- 0.01
+f22       5.92 ms  loses 0.04%  less than today by +0.01 +/- 0.01
+near8     5.96 ms  loses 0.03%  less than today by +0.02 +/- 0.00
+n27w      6.03 ms  loses 0.03%  less than today by +0.02 +/- 0.01
+f8b       6.24 ms  loses 0.03%  less than today by +0.02 +/- 0.01
+f8a       6.51 ms  loses 0.04%  less than today by +0.01 +/- 0.00

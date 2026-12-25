@@ -610,6 +610,20 @@ Data: [with search](results/tens/better-network-search.csv), [the look-ahead net
 
 Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taught the ending and played half of the games. [Data](results/tens/new-best.csv), [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin).
 
+### The same perfect-ten players in about 0.7 of the time
+
+25 December, Turbo7's program, checked by Turbo2. **The best players now make the same games faster: 1.139% at 3.2 ms a move, not 4.4, and 1.184% at 22 ms, not 34.** Nothing about how they play has changed, so no rate had to be measured again.
+
+| Search, with `ten-ending-3` | Perfect tens | Ordinary program | Fast program | Fast / ordinary |
+|---|---:|---:|---:|---:|
+| Today's | 1.139 ± 0.005% | 4.43 ms | **3.17 ms** | 0.71 |
+| `fourth40` | 1.184 ± 0.006% | 34.5 ms | **22.4 ms** | 0.65 |
+
+- **The same games:** 1,000 stored games of today's search with this network and 250 of `fourth40` with the one before came out the same, move count, Tetrises and chance.
+- **Times** are averages on a quiet machine, one job at a time, by turns, the count of the ending included: 200 games in three rounds for today's search and 60 in two for `fourth40`. A first ordinary round, 4.90 ms, had other work beside it and is left out. [Every round](results/tens/time/fast-build-times.csv).
+- **It needs AVX-512.** [`tools/tentime.sh`](tools/tentime.sh) uses it by itself where the processor has it. Times elsewhere in these files are the ordinary program's unless they say so.
+- **Spent on more search instead,** the time saved is 1.4 times as much, worth about 1% more tens at 2% for each doubling. The boards say the same. On 8,376 stored boards, by a much bigger search, the best of 13 wider settings that fits in 4.4 ms (`n28`, 4.33 ms) promises 0.95 ± 0.44% more tens. A fourth piece on the nearest ties (`f8d`) promises 1.3 ± 0.4% at 4.7 ms, and the best at any time here 1.7 ± 0.4% at 5.7. A promise is the share of the chance gained at a move times 89 moves. The best of several is flattered. [Scores](results/tens/time/pick-3.txt), [settings](results/tens/time/pick-3-settings.txt).
+
 ### The strongest perfect-ten player: 1.184%, at 34 ms a move
 
 25 December, Turbo3 and Turbo6. **A slower search with the new network makes 1.184% perfect tens, against 1.100% for the best player of this morning: +0.083 ± 0.009 points, 9.4 errors, or 7.6 ± 0.8% more.** 40,000 fresh deals played by both, read once. [The rule](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played), fixed first, asked for three errors.

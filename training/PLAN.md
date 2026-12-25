@@ -5247,7 +5247,7 @@ From here: a second round adds 10,000 hunts dealt by round one with a budget of 
 
 The last two spend the approved design's average luck, the sum of p ln(7p), within 3% from +5; at +1 and +2 the trained one spends more, 0.10 and 0.33 for 0.06 and 0.27. The push budget is the approved design's push, not its luck.
 
-- **The closed form beats the trained unlikeliness budget at every level,** by 2.4 to 12.7 points, 3.6 to 7.2 errors. So that one is dropped after one round. The same allowance for every hunt wastes it on hunts that are already lost. 1 + K x fair chance (Turbo8's) spends almost nothing until a ten is in sight.
+- **The closed form beats the trained unlikeliness budget at every level,** by 2.4 to 12.7 points, 3.6 to 7.1 errors. So that one is dropped after one round. The same allowance for every hunt wastes it on hunts that are already lost. 1 + K x fair chance (Turbo8's) spends almost nothing until a ten is in sight.
 - **That shows in play:** at +5 its typical hunt is dealt no luck at all, 1 in 0.9, and one in twenty is 1 in 125 or worse. Its strongest deal is stronger than the design's: a push of 2.6 against 0.96 at the 99th percentile.
 - **Tied at 0,** the push dealer's slope is the same from both sides. It cost something at +20: 97.2 ± 0.5 against 99.9 ± 0.1 for the untied one.
 

@@ -110,7 +110,7 @@ int main(int argc,char**argv){
 #if MID
  freeze();
 #endif
-#if LOOK // after the piece tables are made, which it reads
+#if LOOK || (TEN && KINDDEALS && TENAHEAD) // after the piece tables are made, which it reads
  assert(getenv("PRUNER_NET")&&prunerLoad(getenv("PRUNER_NET")));
 #endif
  FILE *logfile=fopen("training.csv",resume?"a":"w");assert(logfile);
@@ -126,6 +126,9 @@ int main(int argc,char**argv){
 #endif
 #if LABELS
   label.step=(r-1ul)*EPOCHS*(N/MINI)*label.per;
+#endif
+#if TEN && KINDDEALS && TENAHEAD
+  aheadAge=r;
 #endif
   train();
 #if AVERAGE

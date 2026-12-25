@@ -8303,7 +8303,7 @@ The first columns are on paper; the played ones are 1,000 hunts each on deals 63
 
 **If every hunt gets the same budget of push, the best way to spend it makes a perfect ten in 45% of hunts at +5 and 97% at +10, against 24 and 80% for the approved rule, which only fixes the average.** Spending an equal share at each deal does far worse, because most deals hardly matter. For Andrew to decide; nothing is built from it.
 
-**Correction, 25 December, 09:25 UTC: the 100% at +20 is wrong.** Played, that table makes 77.2 ± 0.8% there in 3,000 hunts, against 99.4% for the approved rule. With a big budget it takes even terrible boards for sure tens, as none of the hunts it's made from had them under strong luck. It's being made again from hunts it dealt itself. +1 to +10 held up in play.
+**Correction, 25 December: the 100% at +20 is wrong.** Played, that table made 77.2 ± 0.8% there in 3,000 hunts. With a big budget it took even terrible boards for sure tens, as none of the hunts it was made from had them under strong luck. [Made again twice](#the-budget-table-made-again-and-how-unlikely-its-luck-is) from hunts it dealt itself, it makes 95.6 ± 0.4%, still behind the approved rule's 99.4%. +1 to +10 held up in play.
 
 The budget is 100 x (0.0425 x level)², and a deal spends the mean of x² over the seven. V is the chance of a ten from a board, the pieces to come and the budget left, when the rest is dealt by the same rule. It's worked out backwards from the last piece, for boards known only by their fair chance.
 
@@ -8335,6 +8335,29 @@ Played, 1,000 hunts each on deals 630,000 on:
 - **When it leans:** the last four lucky deals hold 15, 18, 33 and 44% of the push at +1, +2, +5 and +10, and the first 25 hold 8, 6, 4 and 3%.
 
 [On paper](results/luck/budget/paper.csv), [played](results/luck/budget/played.csv), [V](results/luck/budget/solve.table.gz), [`tools/budgetdeal.c`](tools/budgetdeal.c), [`tools/budgetdeal.sh`](tools/budgetdeal.sh), [`src/pushbudget.h`](src/pushbudget.h).
+
+#### The budget table made again, and how unlikely its luck is
+
+**At the same push, the budget rule deals far less likely luck than the approved rule: at +10 a typical hunt's pieces are 1 in 12,000 against 1 in 92, and at +20 1 in 10^16 against 1 in 270.** So push doesn't say how rigged a hunt is. That's for Andrew to weigh before either rule goes further.
+
+3,000 hunts a level on deals 700,000 on, none looked at before with this table; the approved rule's are 1,000 of its own, played again with every deal kept.
+
+| Level | Tens, budget rule | Tens, approved (10,000) | Luck in a typical hunt, budget | Approved | Largest push in one deal, budget: typical, 99th percentile | Approved |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 2.30 ± 0.21 | 2.34 ± 0.12 | 1 in 1.02 |  | 0.16, 0.31 |  |
+| +2 | 6.81 ± 0.39 | 4.76 ± 0.18 | 1 in 1.3 |  | 0.33, 0.61 |  |
+| +5 | 42.9 ± 0.8 | 24.45 ± 0.38 | 1 in 16 | 1 in 5.5 | 0.85, 1.42 | 0.88, 0.96 |
+| +10 | 97.4 ± 0.3 | 80.22 ± 0.37 | 1 in 12,000 | 1 in 92 | 1.89, 3.17 | 1.92, 1.94 |
+| +20 | 95.6 ± 0.4 | 99.44 ± 0.07 | 1 in 10^16 | 1 in 270 | 3.03, 4.79 | 5.07, 5.07 |
+| -1 | 0.29 ± 0.06 |  | 1 in 1.1 |  | 0.15, 0.26 |  |
+| -2 | 0.08 ± 0.03 |  | 1 in 1.3 |  | 0.30, 0.50 |  |
+| -5 | none |  | 1 in 2.2 |  | 0.68, 1.11 |  |
+
+- **1 in N** is how many times likelier the pieces dealt were than from a fair deal, the median hunt. The largest push is the root mean square of x in a hunt's strongest deal.
+- **Why they differ,** as I read it: the approved rule spends most of its push making a bad piece all but impossible, and leaving out one piece in seven is a small piece of luck. The budget rule leans towards the best piece, deal after deal, which soon adds up.
+- **A perfect ten need not be that unlikely.** About 1 hunt in 100 makes one with fair pieces, so in principle a dealer could make one nearly every time with luck of about 1 in 100. If the budget counted luck in that way instead of as push, the best rule would be another one.
+
+[Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
 
 #### Luck counted as push
 

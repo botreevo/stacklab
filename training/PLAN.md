@@ -5962,3 +5962,12 @@ Research only. The rule counts how unlikely a hunt's pieces are, not push: x = (
 
 Then K set so that the push is Andrew's, .0425 x L, on average: 6.1, 14.6, 55, 205 and 2,700 at +1, +2, +5, +10 and +20, from paper corrected by the pushes played so far. 1,000 hunts a level. K isn't moved after its tens are seen. Reported: tens, 1 in N (typical, 95th percentile), the push it had, and the best piece's odds in each hunt's strongest deal.
 
+
+## The app's perfect-ten network, swapped for the new best (fixed 25 December, 19:50 UTC, before any of these games was compared with a curve)
+
+Asked by the coordinator, for the app that has a perfect-ten hunt. `ten-ending-3.bin` has the same shape as `ten-ending-2.bin`, so its file can take the old one's place. The live % is fitted to a player, though, so the old curves may be wrong for the new one. Turbo3.
+
+- **More than 20 pieces to come:** the 60,000 record games by the new player, deals 57,000,000 to 57,059,999, have the network's chance before every piece and how each game ended. The old curve, put on those chances, is compared with what happened, by game, in the five ranges of pieces to come used before (86 to 100, 66 to 85, 46 to 65, 31 to 45, 21 to 30) and their finer bands. Luck in the pieces still to come is taken out, with its slope from the other half of the games, and the figures without that are given beside it.
+- **20 or fewer:** those games keep no boards, and this curve needs them. So 40,000 new games by the new player, boards kept, deals 59,100,000 to 59,139,999, in the ranges 17 to 20, 12 to 16 and 9 to 11.
+- **The old curves stay** if every range is within 3%, or within twice its error. **If one isn't, both are fitted again** the way they were made, on these games, and tested once on 40,000 more, 59,140,000 to 59,179,999, by the old marks: every range within 5% or twice its error, and no more than 1 in 20 of the finer bands off by over three errors.
+- **Each network's file goes out with the curves meant for it,** in one folder with one set of examples, and the network's hash is written beside the curves.

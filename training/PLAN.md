@@ -1980,7 +1980,7 @@ One command makes a 340-piece player [0.18 Tetrises behind the record](RECIPE.md
 - **Development cost,** beside the recipe's own: about 14 core-hours of training and 8 of races.
 - **No reserved blocks.** Time: about 5 hours for the arms and their races, then about 4 for the whole recipe.
 
-### Does the plan of 500 hold over more seeds? (fixed 25 December, 00:31 UTC, before any of these networks was trained or raced)
+### Does the plan of 500 hold over more seeds? (fixed 25 December, 00:30 UTC, before any of these networks was trained or raced)
 
 On seed 642556484 the plan of 500 (B) gained 21.2 ± 3.3 Tetrises on the plan of 340 (A), race luck only. Two finished seeds have come out 13.6 apart, so it needs more seeds. Asked for by the coordinator. Turbo12 trains and races them, and Turbo15 reads.
 

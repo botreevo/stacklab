@@ -9981,6 +9981,34 @@ Each row plays the network's best landing at once, without search. All fits of a
 
 [Every fit, with shares](results/shared-layers/first-check.csv), [value lost at four points of each fit](results/shared-layers/value-lost.csv). [`src/shared.c`](src/shared.c), [`tools/shared.sh`](tools/shared.sh), [`tools/sharedread.py`](tools/sharedread.py). The rule is in [PLAN.md](PLAN.md#one-shared-reading-of-the-board-first-check-does-one-goals-first-part-serve-anothers-fixed-25-december-0640-utc-before-any-program-for-it-was-run).
 
+### Trained by all three goals at once: 60% smaller, most of the strength kept, ten the weakest
+
+**By the rule set beforehand, sharing is partly there at both cuts.** The 340 player and the endless one pass. Ten falls short of the nine tenths asked, with 88 ± 3% of the way from a random first part to separate training at the first cut and 78 ± 3% at the second. The second cut is the useful one: three goals in about 62,400 weights, where three networks have 155,694.
+
+Without search, 60,000 steps for each goal's top, one seed. The three programs train one first part in step, and it's the same to the last bit in all of them.
+
+| First part | Weights for three goals | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|---:|
+| **Each its own, trained alone** | **155,694** | **21.96** | **3.44 ± 0.09** | **7.8M ± 12%** |
+| Shared up to the row and column sums | 138,302 | 21.68 | 3.02 ± 0.08 | 6.1M ± 10% |
+| Shared up to the first hidden layer | 62,400 | 21.38 | 2.70 ± 0.08 | 8.5M ± 11% |
+
+**A new goal isn't learned faster on top of the other two's layers, and at the later cut hardly at all.** Here the first part was trained by two goals, frozen, and the third learned on it:
+
+| Shared up to | 340 pieces, Tetrises | Perfect ten, % | Endless, Tetrises a life |
+|---|---:|---:|---:|
+| The row and column sums | 20.75 | 2.41 ± 0.08 | 0.9M ± 11% |
+| The first hidden layer | 13.28 | 0.03 ± 0.01 | 8,700 ± 7% |
+
+- **Training on more goals does make a better part to build on.** At the first cut, each goal does better on two goals' part than on either one's alone, except endless, which gets 0.9M on 340 and ten's and [2.5M on 340's](#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part).
+- **After an eighth of the steps** the third goal loses 0.017, 0.037 and 0.0038 of value a move at the first cut (340, ten, endless), where training alone from random weights loses 0.015, 0.036 and 0.0023. At the second cut it's 2.7 to 3.7 times what training alone loses.
+- **So a goal has to be in when the shared part is trained.** Freezing it for goals still to come doesn't work with these three and this size.
+- **What isn't told apart:** the two cuts for endless, and either from alone. Neither is any difference under a tenth of the way, with one training seed.
+- **Not equal training for the shared part:** it hears three goals' boards, three times what a network alone does. The errors are the pieces' luck only.
+- **Not yet known:** whether ten's shortfall comes from the size of the shared layer or from the training time, how it holds with search, and how self-play goes from here.
+
+Two of the endless lives failed to measure at first, because several runs built the same program at once. They were run again before anything was read for endless. [Every fit](results/shared-layers/second-check.csv), [value lost at four points](results/shared-layers/value-lost-second.csv). `JOINT` in [`src/shared.c`](src/shared.c), `joint` in [`tools/shared.sh`](tools/shared.sh). The rule is in [PLAN.md](PLAN.md#one-shared-reading-of-the-board-second-check-a-first-part-trained-by-all-the-goals-fixed-25-december-1040-utc-before-any-of-its-fits).
+
 ## Networks for the TurboStack app
 
 **The network taught by the two 5x networks for NES points, `five-pair-1`, beats the app's dist5 at the app's own game by 798 ± 75 points a game, at the same search.** 4,000 fresh games, 130 lines each, the app's piece sequences; 30,300 against 29,503 points, 23.76 against 23.02 Tetrises, and it tops out in 8.5% of games against 14.4%. The files, what the app needs to run them and every figure for the app are in [app/README.md](app/README.md). [Every game](results/app/games.csv.gz), [program](src/appgame.c), [plan](PLAN.md#which-networks-should-the-turbostack-app-use-fixed-23-december-2250-utc-before-any-of-its-scores).

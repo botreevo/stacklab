@@ -20,3 +20,6 @@ even less 12000 updates,24000,7 8,0.0325,0.0225
 even less 24000 updates,36000,7 8,0.0173,0.0233
 even less 36000 updates,48000,7 8,0.0108,0.0233
 even less ten-18000-avg1000,48000,7 8,-0.0130,0.0290
+falling finish less same rate on 400000 deals,60000,7 8,-0.0082,0.0122
+falling finish less same rate on 400000 deals,60000,7,-0.0039,0.0167
+falling finish less same rate on 400000 deals,60000,8,-0.0124,0.0172

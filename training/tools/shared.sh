@@ -4,11 +4,14 @@
 #   shared.sh WORK fit STEPS [SEED]    all 27, CORES at once (4). Rerun to resume: a finished fit isn't done again
 #   shared.sh WORK play               how each finished fit plays, to WORK/play. Rerun to resume
 #   shared.sh WORK joint STEPS [SEED]  the second check: a first part trained by all three goals, by each two, and the third goal learned on those two's
+#                                      ALL=64: only the one by all three, at that cut
+#   shared.sh WORK alone STEPS [SEED]  each goal alone, nothing frozen
 #   shared.sh WORK lost [DECISIONS]    what each fit's choices lose a move by its teacher's values, on fresh boards, to WORK/lost.csv
 set -e; mkdir -p "$1"; export W=$(realpath "$1"); cd "$(dirname "$0")/.."; export M=$PWD/models TEN_TABLE=$W/table10.bin
 declare -A net=([t340]=taught/tetris-only-1-24000-avg3000.bin [ten]=hundred/ten-18000-avg1000.bin [live]=survive-rc-1.bin)
+WIDE=${HID:+-DHID=$HID} # HID=96: wider hidden layers
 case $2 in
-build) B="gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DCACHES=2 -DFAST=1 -DSURVIVAL=0"
+build) B="gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DCACHES=2 -DFAST=1 -DSURVIVAL=0 $WIDE"
  $B -DSWIFT=1 -DCAP=340 -DTETRIS_ONLY=1 src/shared.c -lm -o "$W/t340"; $B -DSWIFT=1 -DCAP=1 -DSTART=-10 src/shared.c -lm -o "$W/live"; $B -DCAP=100 -DCLOCK=340 -DTEN=1 -DRESTART=2 -DEXPECT=1 src/shared.c -lm -o "$W/ten"
  [ -s "$TEN_TABLE" ] || { make -s ARCH=native BUILD="$W/make" "$W/make/table10.bin"; mv "$W/make/table10.bin" "$TEN_TABLE"; };;
 fit) export STEPS=$3 SEED=${4:-1}
@@ -18,6 +21,8 @@ fit) export STEPS=$3 SEED=${4:-1}
  { for g in t340 ten live; do echo "$g ${net[$g]} 0 none"; done # the ceiling, slowest, first
    for c in 592 64; do for g in t340 ten live; do echo "$g ${net[$g]} $c random"; for f in t340 ten live; do echo "$g ${net[$g]} $c $f ${net[$f]}"; done; done; done; } |
   xargs -P "${CORES:-4}" -L1 bash -c 'one "$@"' _;;
+alone) export STEPS=$3 SEED=${4:-1} # each goal alone, nothing frozen, as the first of fit's
+ for g in t340 ten live; do echo "$g ${net[$g]}"; done | xargs -P 3 -L1 bash -c 'o=$W/$1-0-none-s$SEED; [ -e "$o.done" ] || { CUT=0 "$W/$1" $SEED $STEPS "$M/$2" "$o" > "$o.log" && touch "$o.done"; }' _;;
 joint) export STEPS=$3 SEED=${4:-1}
  joint(){ # CUT NAME GOAL TEACHER GOAL TEACHER...
   c=$1 n=$2; shift 2; [ -e "$W/$n-$c-s$SEED.done" ] && return; J=$W/$n-$c.meeting; rm -f "$J"; k=0 all=$(($#/2)) ids=
@@ -26,20 +31,18 @@ joint) export STEPS=$3 SEED=${4:-1}
  third(){ # GOAL TEACHER CUT NAME FROM
   o=$W/$1-$3-from$4-s$SEED; [ -e "$o.done" ] && return; CUT=$3 FIRST=$W/$5-joint$3-$4-s$SEED-4.bin "$W/$1" $SEED $STEPS "$M/$2" "$o" > "$o.log" && touch "$o.done"; }; export -f third
  T="t340 ${net[t340]}" N="ten ${net[ten]}" L="live ${net[live]}"
- { for c in 592 64; do echo "$c all $T $N $L"; done; for c in 592 64; do echo "$c tenlive $N $L"; echo "$c t340live $T $L"; echo "$c t340ten $T $N"; done; } | xargs -P 2 -L1 bash -c 'joint "$@"' _
- for c in 592 64; do echo "$T $c tenlive ten"; echo "$N $c t340live t340"; echo "$L $c t340ten t340"; done | xargs -P "${CORES:-4}" -L1 bash -c 'third "$@"' _;;
+ { for c in 592 64; do echo "$c all $T $N $L"; done; for c in 592 64; do echo "$c tenlive $N $L"; echo "$c t340live $T $L"; echo "$c t340ten $T $N"; done; } | { if [ -n "$ALL" ]; then grep "^$ALL all"; else cat; fi; } | xargs -P 2 -L1 bash -c 'joint "$@"' _
+ [ -n "$ALL" ] || for c in 592 64; do echo "$T $c tenlive ten"; echo "$N $c t340live t340"; echo "$L $c t340ten t340"; done | xargs -P "${CORES:-4}" -L1 bash -c 'third "$@"' _;;
 play) # every fit's last network and the three teachers, without search: 340 pieces on blocks 0-31, 100,000 hundred-piece games from 95,000,000, and lives
- F="-std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -w -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DFAST=1"
+ F="-std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -w -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DFAST=1 $WIDE"
  [ -x "$W/tenplay" ] || { gcc $F -DCAP=340 -DSWIFT=1 -DEXPECT=1 -DTETRIS_ONLY=1 -DRACE_H=340 src/race.c -lm -o "$W/race"; gcc $F -DCAP=340 -DSWIFT=1 -DTETRIS_ONLY=1 -DRACE_H=340 src/luck.c -lm -o "$W/luck"
   gcc ${F/-DFAST=1/} -DCAP=100 -DCLOCK=340 -DSPREAD=1 -DKNOWNI=1 -DEVENLY=1 -DCACHES=3 -DTEN=1 -DPRUNER=1 src/tenplay.c -lm -o "$W/tenplay"; }
- export L="runs-live/build-doomWIDTH-16SPATIAL-1DELTA-2-DSTART--10--DFAST-1--DSWIFT-1" # raredeaths.py's, made here so that four at once don't make it together
- make -s ARCH=native CAP=1 WIDTH=16 SPATIAL=1 DELTA=2 BUILD=$L CFLAGS="-DSTART=-10 -DFAST=1 -DSWIFT=1 -DLONG_CYCLE=1" $L/doom $L/live
- mkdir -p "$W/play"; for g in t340 ten live; do cp "$M/${net[$g]}" "$W/$g-teacher-4.bin"; done
+ export WIDE; mkdir -p "$W/play"; [ -n "$WIDE" ] || for g in t340 ten live; do cp "$M/${net[$g]}" "$W/$g-teacher-4.bin"; done
  export LAST=${LAST:-31} GAMES=${GAMES:-100000} PRUNER_NET=$M/pruner/tetris-only-1-24000-avg3000-medium.net
  play(){ n=$(basename $1 -4.bin) o=$W/play/$n.csv; [ -s "$o" ] && return
   case $n in t340*) TIMES="$o.moves" "$W/race" 0 $LAST "$1" > "$o.races" && "$W/luck" "$o.moves" "$1" > "$o.part"; rm -f "$o.moves";;
    ten*) "$W/tenplay" 95000000 $GAMES 0 "$1" > "$o.part";;
-   live*) WORKERS=1 WIDTH=16 SPATIAL=1 DELTA=2 FLAGS="-DSTART=-10 -DFAST=1 -DSWIFT=1" python3 tools/raredeaths.py "$o.part" $n="$1" > "$o.log" 2>&1 || "$L/live" play "$1" 77 3000000 300 > "$o.part";; # too frail for replays: played directly
+   live*) WORKERS=1 WIDTH=16 SPATIAL=1 DELTA=2 TAG=$n FLAGS="-DSTART=-10 -DFAST=1 -DSWIFT=1 $WIDE" python3 tools/raredeaths.py "$o.part" $n="$1" > "$o.log" 2>&1;; # one too frail for replays gives no result: play it directly with live play
   esac
   [ -s "$o.part" ] && mv "$o.part" "$o" || echo "no result for $n"; }; export -f play
  ls "$W"/${ONLY:-*}-4.bin | xargs -P "${CORES:-4}" -I{} bash -c 'play {}';;

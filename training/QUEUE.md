@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 15:07. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 25 Dec, 15:12. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -15,7 +15,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
 | Turbo7 | **A:** the long run from d1: two seeds with targets one piece further on, two ordinary controls | Read on 400,000 fresh deals, then with search | halfway ~19:00; result ~01:15 |
-| Turbo1 | **C: one shared first part, trained by all three goals at once,** and a new goal on top of it. Done: borrowing one goal's finished layers fails, 1 of 6 pairings passed | A first part trained on several goals together, if it looks promising | ~15:30 on the 25th |
+| Turbo1 | **C:** closing ten's gap in the shared first part: a wider shared layer (128), and three times the steps. Done: trained by all three goals at once it saves 60% of the weights; 340 and endless pass, ten keeps 78%. A goal added afterwards doesn't work | A second seed of whichever passes, then self-play on top | to come |
 | Turbo2 | **A:** the record attempt: d1 with its ending against today's best on 60,000 fresh deals from 57,000,000, with Turbo6. Done: half of the 40 ms run | Timing, the one look, and the write-up; then teaching from the averages of six-piece playouts | ~16:30 |
 | Turbo3 | Perfect tens: confirming the 40 ms player, with d1 and its ending, on 40,000 fresh deals from 56,000,000; today's games first. Done: the time curve, level with today's best from 2.5 ms | Whatever the confirmation leaves open | ~00:30 alone, ~21:00 with a helper |
 | Turbo6 | **A:** d1's half of the record attempt, 57,000,000 to 57,029,999. Done: today's half, and the endings for d1 and d2 | Second machine for Turbo3's confirmation, from 56,035,000 down | ~15:55 |

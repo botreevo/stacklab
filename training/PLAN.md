@@ -234,6 +234,8 @@ The curve for rows only so far: 0.448 at 12,000 updates, 0.481 at 24,000, 0.498 
 
 **A falling finish (fixed 13:49 UTC, before it's trained).** Seeds 7 and 8, rows only, from their state at 48,000 updates to 60,000, each twice: at the same rate, and with the rate falling in a straight line to 3% over those 12,000 (`DECAY=12000`). Both take the same hours. Scored without search on 400,000 deals, 46,000,000 to 46,399,999. The finish goes into the recipe if it's ahead at 60,000 by more than two joint standard errors on the two seeds' mean.
 
+**Read 15:06 UTC: a falling finish doesn't help, so it stays out.** Chance in %, 400,000 deals: at the same rate 0.511 and 0.558, falling 0.507 and 0.545. Falling less same: −0.008 ± 0.012 (seed 7 −0.004 ± 0.017, seed 8 −0.012 ± 0.017). The 1,000-update average seems to do the settling already. The same-rate runs carry on, now towards 84,000 updates on cores that would be idle.
+
 **Rows with columns at 5 core-hours (fixed 14:54 UTC, before that training and before any reading at 60,000).** Its two runs carry on at the same rate, and each is read at its last saved network before 5 core-hours, against rows only at 60,000 at the same rate (4.9 core-hours). 400,000 deals, 46,000,000 to 46,399,999. If it's ahead by more than two joint standard errors on the two seeds' mean, the long run is with columns. Otherwise it stays rows only.
 
 **Then, planned but not fixed:** the long run, scored at each doubling of core-hours, with the finish if it passes. The last ten pieces need no lesson, as the player counts them out.
@@ -5758,6 +5760,26 @@ The first check says a shared part must be trained on all the goals. This one do
 - **Limits:** one seed, so differences under a tenth aren't told apart. The shared part hears three goals' boards, three times what a network alone does, so it isn't equal training time for the shared part. Fits to finished players, not self-play. Ten and 340 share history.
 
 **Checked before starting:** in runs of 200 steps the shared part stays the same to the last bit in all three programs, only the tops differ, and one goal alone in the shared program gives exactly the plain fit.
+
+**Read out 25 December, 15:10 UTC: partly there at both cuts, and a new goal is not learned faster.** 340 and endless pass; ten gets 88% of the way at the first cut and 78% at the second. [Results](RESULTS.md#trained-by-all-three-goals-at-once-60-smaller-most-of-the-strength-kept-ten-the-weakest).
+
+## One shared reading of the board, third check: what closes ten's gap? (fixed 25 December, 15:20 UTC, before any of its fits)
+
+With the first hidden layer shared, 340 keeps 97% and ten 78% of what each gets alone. Two tries, each on its own:
+
+- **Wider:** hidden layers of 96 units in place of 64, for the shared one and each top's. 60,000 steps, as before. Three goals then take 98,654 weights, 37% less than three separate networks of today's size. I'd first thought of 128, but that takes 140,926, only 9% less, so a pass there wouldn't be worth having.
+- **Longer:** 180,000 steps at 64 units, and each goal alone given the same 180,000.
+
+**Compared with** each goal alone, nothing frozen, at today's size: at 60,000 steps for the wider one (the fits of the first check) and at 180,000 for the longer one. So the wider one is asked to match smaller networks, which is what it would replace. Same teachers, boards, rates, seed 1, played as before.
+
+**The rule, as before:** a try passes if 340 and ten each get at least nine tenths of what they get alone, and a life lasts at least half as long. The random first part gives 0 at this cut, so it's a plain share.
+
+- **Whichever passes gets a second seed,** with each goal alone at that seed too. It holds if the average share over the two seeds is still nine tenths for 340 and ten, and half for endless.
+- **If neither passes,** ten counts for more in the shared part's training: twice as much as each of the others, at 64 units and 60,000 steps.
+- **If something holds on two seeds,** self-play on top of it is next, then search. Dealing luck as a fourth goal waits for Andrew's choice of rule.
+- **Limits:** fits to finished players, no search.
+
+**Checked before starting:** the 64-unit program gives the same network as before to the last bit. The 64-unit teacher and a trained network, set in the 96-unit program, make the same choices and lose the same value.
 
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 

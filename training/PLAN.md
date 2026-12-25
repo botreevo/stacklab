@@ -4454,6 +4454,8 @@ Steps, on the 400,000 positions already there:
 - **The figure found here is the one to quote,** not the one from positions.
 - **Started before the repaired race was read,** 23:46 UTC, by the coordinator's word, so that no cores stand idle. Turbo1 plays this version, four parts of 1,024, pushed unread. If the repaired race fails its rule, it stops after the part it's on and what's played decides nothing.
 
+**Passes, read once 25 December, 02:20 UTC: a new record player at 10,000 pieces, +2.6 ± 0.4 Tetrises a race,** 6.3 errors, on all 4,096 races ([results](RESULTS.md#looking-three-ahead-at-close-calls-confirmed-at-10000-pieces)). Blocks 948-963 now count as used at 10,000 pieces.
+
 ## 46,800 more updates for the 10,000-piece record dial (fixed 24 December, 17:52 UTC, before any of its training; approved by the coordinator)
 
 [The second 11,700 updates bought 3.6 ± 1.4 Tetrises](#what-did-the-record-dials-second-leg-of-training-buy-fixed-24-december-1730-utc-before-its-races-approved-by-the-coordinator) without search, so the dial isn't trained out. This is one leg of 46,800 more, from the record network, three times all it has had.

@@ -7409,6 +7409,16 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 
 **What I expect:** the falling rate is worth 0 to 2%, as the model is already an average over 1,000 updates. The larger one is behind at equal hours at 10 and about level at equal updates.
 
+## The one setting for reading perfect-ten networks with search (26 December, 18:30 UTC)
+
+Set by the coordinator for every reading from now on, so that everyone's games pair by deal. Other plans point here.
+
+- **Search:** `taught90` in [`tools/tentime.txt`](tools/tentime.txt) (near ties 2.5%), with **no** `FLOOR`.
+- **Pruner:** `PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90`.
+- **Wild claims:** `BELIEVE=1.5`.
+- **By** [`tools/tentime.sh`](tools/tentime.sh), with `SCRATCH=rows` or `columns` and `SHAPE` for the network, left wells played mirrored (`m:`). Luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
+- **What doesn't pair with it:** games with `today` and the old pruner, and Turbo7's 1.260% and 1.268%, which were played with `taught90near3` and, by the coordinator's account, the floor.
+
 ## Perfect tens from random weights: the larger network with columns (fixed 26 December, 11:13 UTC, before any of it was trained)
 
 Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0.8% ahead](RESULTS.md#perfect-tens-a-network-half-as-large-again-makes-44-more-after-equal-training) of the ordinary one at 60,000 updates, and Turbo8's ordinary columns were 0.027 ± 0.009 points ahead of rows only at 15 core-hours. Nobody has tried both at once.
@@ -7429,7 +7439,7 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
 - **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.
 - **Leaves the ground?** If a seed makes no tens by 1,500 updates I say so, and it counts as zero.
 - **Going past 60,000** (26 December, 15:25 UTC, at 6,000 updates, nothing read): Turbo8's ordinary columns neither passed nor failed at 20 core-hours (0.016 ± 0.006 points ahead of rows), and the coordinator says to train straight on. So the four runs don't wait for reading 1. Its marks stand: if it says stop, they stop then.
-- **Every reading here switches to the pruner that knows tens** (26 December, 17:10 UTC, at 15,600 updates, no game played for any reading), at the coordinator's word after Turbo7's timing passed. In place of `today` and the old pruner: `taught90near3`, `PRUNE=8,.90`, `PRUNER_NET=models/pruner/ten-ending-4-by-chance-1.net`, `BELIEVE=1.5`, `FLOOR=1e-6`. Deals, marks and the rest stay.
+- **Every reading here switches to the pruner that knows tens** (26 December, 17:10 UTC, at 15,600 updates, no game played for any reading), at the coordinator's word after Turbo7's timing passed. In place of `today` and the old pruner: [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc). Deals, marks and the rest stay. (Until 18:30 UTC this said `taught90near3` with `FLOOR=1e-6`. Changed so that everyone's games pair, at 22,300 updates, still with no game played.)
   - **Both sides of every comparison are played with it.** The stored games of ordinary columns at 66,000 (1.184%) and larger rows at 60,000 (1.191%) were searched with the old pruner, so they aren't set against these. Those networks play again first.
   - If a rival hasn't been played with it yet, that comparison waits.
 - **First checks** (26 December, 15:20 UTC, at 5,000 updates, no reading yet): all four seeds have left the ground, with points an update like ordinary columns' at 1,500, 3,000 and 5,000. The wells of seeds 7 and 10 are on the right, 8 and 9 on the left. The fast build plays the ordinary one's games (100 of 100). A rough time a move, with training on every core: about 1.13 times ordinary columns' (4.7 ms against 4.1, 40 games, three turns each, seeds 7 and 8; medians 1.17). These are early networks that play different games, so the ratio is only a guide.

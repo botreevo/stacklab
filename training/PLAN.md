@@ -7002,6 +7002,18 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **By the plan nothing starts,** and what the cores do next is the coordinator's choice.
 - **The coordinator's choice (12:03 UTC):** the shape isn't worth 18 hours to settle. Columns 7 and 8 go on to 214,000 updates, 30 core-hours, as the best networks there are. The other two cores teach columns 7 its ending first (below), then train fresh seeds 9 and 10 to 140,000. Those two readings stay as fixed above.
 
+**Look-ahead at 20 core-hours (13:35 UTC, all games in, read once): it doesn't help.** The mean is behind the controls', and so are both seeds. First block only, as planned, `today`, ± one standard error. The largest luck is 0.029 ([numbers](results/tens/longer/ahead-20h.csv)).
+
+| | Look-ahead | More of the same | Difference |
+|---|---:|---:|---:|
+| Seed 7 | 1.189 ± 0.009% | 1.194 ± 0.010% | -0.005 ± 0.013 |
+| Seed 8 | 1.178 ± 0.009% | 1.191 ± 0.010% | -0.013 ± 0.013 |
+| **Mean** | 1.184 ± 0.007% | 1.192 ± 0.008% | **-0.007 ± 0.009** |
+
+It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 1% more tens, is unlikely. Level or a little behind, it isn't worth its more complicated recipe.
+
+**`ten-ending-4` made again (13:22 UTC):** the same command on columns 7 at 66,000 updates gave the same file to the last byte. At 140,000 the ending is taught with a held-out fit of 0.0297, under the 0.0309 asked, so it plays. A first 250 of `ten-ending-4`'s stored games also came out the same here in all but the clock.
+
 **Columns 7 at 20 core-hours with the ending taught, against `ten-ending-4` (fixed 26 December, 12:06 UTC, before it's taught or has played with it).** `ten-ending-4` is the same network at 10 core-hours, taught the ending.
 
 - **The network:** columns 7 at 140,000 updates, taught by [`tenending.sh`](tools/tenending.sh) with the same settings, seeds and late boards. Its fit on the late boards held out has to be at most 0.0309, as before. If it isn't, that's looked into before it plays. The same command on the network at 66,000 should give `ten-ending-4` to the last byte, which checks my set-up. Its well is on the left, so the late boards are turned left for right first, as Turbo4 did: `python3 tools/latemirror.py build/late build/late-left`, then `LATE=build/late-left FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. Without those flags the script stops on networks from random weights.

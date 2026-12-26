@@ -614,6 +614,22 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 
 Data: [with search](results/tens/better-network-search.csv), [the look-ahead networks with search](results/tens/look-ahead-targets-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
 
+### Perfect tens from random weights, 10 to 20 core-hours: more training still pays a little, look-ahead doesn't
+
+From networks of about 10 core-hours, three ways to go on, two seeds each, judged with today's search and no ending taught. Perfect tens in %, luck out, ± one standard error.
+
+| At 20 core-hours | First 20,000 deals | Both blocks, 40,000 | Gain since 10, both blocks |
+|---|---:|---:|---:|
+| Rows only, more of the same | 1.192 ± 0.008 | 1.198 ± 0.005 | +0.013 ± 0.006 |
+| Rows only, learning from values one piece further on | 1.184 ± 0.007 | not played | |
+| **Columns, more of the same** | 1.201 ± 0.007 | **1.213 ± 0.005** | **+0.024 ± 0.006** |
+
+- **Look-ahead doesn't help:** -0.007 ± 0.009 against more of the same for equal hours, both seeds behind. It was -0.008 ± 0.009 at 15 core-hours.
+- **Columns against rows only is open:** +0.016 ± 0.006 on both blocks, but over two errors on only one of them, and the mark asked for both. If real it's about 1.3% more tens, no more than two seeds of one shape can differ by.
+- **Columns still gain with training,** by 2% more tens for twice the hours. They're going on to 30 core-hours.
+
+[Columns and rows](results/tens/longer/columns-20h.csv), [look-ahead](results/tens/longer/ahead-20h.csv), [at 15 core-hours](results/tens/longer/ahead-columns-15h.csv), [the plan](PLAN.md#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played).
+
 ### The best perfect-ten player now comes from random weights: 6.7% more tens
 
 26 December, 05:10 UTC, Turbo4 with Turbo6. **A network trained from random weights in 10 core-hours, then taught the ending in one more, makes 1.216% perfect tens against 1.140% for `ten-ending-3`, on 40,000 fresh deals played by both: +0.076 ± 0.018 points, 8.4 errors.** That's 6.7 ± 1.6% more tens, in no more time a move. Here ± is 95% for the luck of the deals, where the section below gives one error.

@@ -682,6 +682,29 @@ Squared error among good landings on Turbo8's 1,286 judged positions, in squared
 
 [The gate](results/tens/leaves/gate-playouts.txt) · [every fit](results/tens/leaves/fits-playouts.csv) · [games with search](results/tens/leaves/games-search.csv), [without](results/tens/leaves/games-no-search.csv) · [times](results/tens/leaves/turns.csv). In the shared store: the networks, `turbo3/ten-leaves-playouts-1.bin` and `-2.bin`, and their games, `turbo3/ten-leaves-playouts-search-50m.tgz`.
 
+## Why do the networks from random weights make more perfect tens? Not from truer values among good landings
+
+**Turbo4's four networks at 10 core-hours make about 4% more tens than `d1` with search, but on 1,286 positions from games of the older player's line their values are no nearer the truth than `d1`'s.** So on this evidence the gain comes from somewhere else, most likely from the boards they steer to, which these positions don't show.
+
+Squared error among good landings of the value two pieces on, in squared % of the chance, less `d1`'s. The truth is 160 playouts of each landing by a network alone, down to 10 pieces to come, where hardly any network's opinion is left:
+
+| | Tens with search | Who plays on: both, averaged | `d1` | A network from random weights (rows 8) |
+|---|---:|---:|---:|---:|
+| `d1` | 1.131% | 7.6 | 11.0 | 9.3 |
+| Rows 7 | 1.182% | +1.3 ± 0.6 | +3.1 ± 0.8 | -0.5 ± 0.8 |
+| Rows 8 | 1.180% | -0.2 ± 0.5 | +1.5 ± 0.7 | -1.8 ± 0.6 |
+| Columns 7, mirrored | 1.198% | +0.2 ± 0.6 | +1.7 ± 0.8 | -1.4 ± 0.7 |
+| Columns 8 | 1.169% | +0.5 ± 0.5 | +1.6 ± 0.7 | -0.7 ± 0.7 |
+| [Taught by playouts](#the-same-boards-taught-by-playouts-clearly-better-values-but-no-more-perfect-tens-that-we-can-see), two seeds | 1.138% | **-1.0 ± 0.2** | -1.4 ± 0.3 | -0.7 ± 0.2 |
+
+- **Each line looks better when its own kin plays on.** The two judges differ from each other by 10 ± 4, more than either differs from the networks. So what a landing is worth depends on who plays on from it, and no judge of single landings is neutral between two lines. [Turbo8's judges](results/tens/scratch-look/turbo8-judges.txt), which play and end in the older line's networks, put all four behind `d1`, by 1.4 to 3.0.
+- **For comparing players of different lines, use games.** For a network and its own pupil the judges agree with each other: the taught pair is better by both.
+- **It fits what Turbo4 saw,** that the gain is in games that never look bad and not in rescued ones. These positions come from games of the older line, so boards that only the new networks reach aren't among them. Judging positions from the new networks' own games would test that. I haven't.
+- **For lessons by playouts on these networks:** their errors are about as large as `d1`'s, not larger, so there's no reason to expect more than the 0.7 ± 0.7% those lessons gave `d1`.
+- One of the four, rows 8, is itself the second judge's player, which flatters it there.
+
+[Every figure](results/tens/scratch-look/fulljudge.csv), also for a network's own value and for one and three pieces on. [`tools/tenfulljudge.py`](tools/tenfulljudge.py), with playouts by `tenteachers full` in [`src/tenteachers.c`](src/tenteachers.c). The playouts are in the shared store as `turbo3/tens-full-playouts-judged-positions.tgz`.
+
 ## Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
 
 25 December, Turbo3. The app asks its perfect-ten network for chances only: the live %, warnings about a landing, and luck's odds. Nothing in it places pieces by the network, so [3.6% more tens in play](#the-best-perfect-ten-player-confirmed-36-more-tens) says nothing about whether `ten-ending-3` is better there. [The rule](PLAN.md#the-apps-perfect-ten-network-swapped-for-the-new-best-fixed-25-december-1950-utc-before-any-of-these-games-was-compared-with-a-curve), fixed first, asked for a truer % in one part of the game without losing in the other. **It's truer from 9 to 20 pieces to come and a hair worse above 20, so by the rule there's no reason to swap.**

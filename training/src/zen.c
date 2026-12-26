@@ -694,8 +694,18 @@ static Board kindMove(int i,int j,const Board *b){
 }
 #endif
 #endif
+#ifndef TENSEARCH
+#define TENSEARCH 0
+#endif
+#if TENSEARCH
+_Static_assert(TEN&&!KINDDEALS&&!CLUMSY,"TENSEARCH needs TEN and even deals");
+#include "tensearch.h"
+#endif
 static void collect(void){
  points=quads=heights=0;
+#if TENSEARCH
+ seekAge++;
+#endif
  int reward[N],death[N],first=cursor;
  for(int i=0;i<N;i++){
 #if THREADS>1
@@ -722,7 +732,11 @@ static void collect(void){
   Board a=kindMove(i,j,&b);
 #else
   int piece=nextPiece(&stream[j]);if(LASTI&&b.horizon==1)piece=0;
+#if TENSEARCH
+  Board a=seekMove(&b,piece);
+#else
   Board a=move(b,piece,(ROLL?CAP:b.horizon)-1);
+#endif
 #if TEN && CLUMSY
   int slip=slipRate[j]>0&&!a.finished&&uniform(&donors)<slipRate[j];if(slip)a=slipped(&b,piece,a);
 #endif

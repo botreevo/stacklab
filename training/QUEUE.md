@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 26 Dec, 22:12. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 26 Dec, 22:15. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **First, at Andrew's request: the chance the app shows is fitted again to the best player's games,** 1.34% from an empty board, not the 1.10% of the player it was fitted to. Same networks, luck unchanged. Then the luck strengths for the pair with `ten-careless-1`, which passes on fresh games | **A: Turbo3's larger rows pair on from 134,000 updates to about 268,000,** same recipe, on two cores. The other two play games for Turbo3 and Turbo6 | ~01:00, a guess |
+| Turbo7 | **First, at Andrew's request: the chance the app shows is fitted again to the best player's games,** 1.34% from an empty board, not the 1.10% of the player it was fitted to. Same networks, luck unchanged. Then the luck strengths for the pair with `ten-careless-1`, which passes on fresh games | **A: Turbo3's larger rows pair on from 134,000 updates to about 268,000,** same recipe, on two cores. The other two play games for Turbo3 and Turbo6 | ~00:45 |
 | Turbo1 | **A: does self-play that searches make a better perfect-ten network?** Two searching runs and two ordinary ones from the network `ten-ending-4` grew from, five hours each since 21:31. The search used keeps 82% of the gain and makes an update 2.1 times as slow. Done: **the shared layer is closed, one file a goal** | With the ending taught, against `ten-ending-4`, if it passes. Fresh deals 78,000,000 to 78,059,999 are kept for it | trained ~02:35, read ~04:00 |
 | Turbo2 | **Half of Turbo6's boards, then its games.** Done: averages of the newest networks don't beat `ten-ending-4` with search; **the wider shared network passes 340 (97.2 ± 0.1%) and 10,000 pieces (98.5 ± 0.4%) but keeps only 0.36 of an endless life** | To be chosen | boards ~22:30 |
 | Turbo3 | **A, from scratch: the larger rows network's ending is being taught, for a match with `ten-ending-4` at equal time a move.** Done: with the one new setting the larger pair still leads at about equal training time, **1.275 against 1.247%, +0.027 ± 0.009** | If it leads by over two errors, 60,000 fresh deals from 79,000,000 | development ~01:00 |

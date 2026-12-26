@@ -1,0 +1,139 @@
+what,at,to,group,value,se,lead,se
+alive,70,,family,98.69,0.053,,
+alive,70,,rows8,99.19,0.064,+0.49,0.077
+alive,70,,rows7,99.28,0.06,+0.58,0.07
+alive,70,,columns,99.16,0.05,+0.463,0.064
+alive,70,,scratch,99.19,0.039,+0.499,0.056
+alive,70,,earlier,99.03,0.069,+0.335,0.064
+alive,60,,family,88.01,0.2,,
+alive,60,,rows8,88.65,0.22,+0.642,0.2
+alive,60,,rows7,88.45,0.23,+0.447,0.17
+alive,60,,columns,88.73,0.2,+0.724,0.16
+alive,60,,scratch,88.64,0.18,+0.634,0.14
+alive,60,,earlier,88.76,0.22,+0.752,0.14
+alive,50,,family,74.35,0.26,,
+alive,50,,rows8,75.4,0.3,+1.05,0.27
+alive,50,,rows7,75.03,0.31,+0.676,0.24
+alive,50,,columns,75.46,0.27,+1.11,0.22
+alive,50,,scratch,75.34,0.25,+0.985,0.19
+alive,50,,earlier,75.36,0.3,+1.01,0.2
+alive,40,,family,61.14,0.29,,
+alive,40,,rows8,62.5,0.34,+1.36,0.31
+alive,40,,rows7,62.05,0.34,+0.903,0.28
+alive,40,,columns,62.55,0.3,+1.41,0.24
+alive,40,,scratch,62.41,0.28,+1.27,0.21
+alive,40,,earlier,61.95,0.34,+0.813,0.23
+alive,30,,family,49.8,0.29,,
+alive,30,,rows8,51.45,0.35,+1.65,0.32
+alive,30,,rows7,50.47,0.35,+0.661,0.29
+alive,30,,columns,51.27,0.31,+1.46,0.25
+alive,30,,scratch,51.11,0.28,+1.31,0.22
+alive,30,,earlier,50.52,0.35,+0.716,0.25
+alive,20,,family,40.45,0.28,,
+alive,20,,rows8,42.2,0.35,+1.74,0.32
+alive,20,,rows7,41.02,0.35,+0.566,0.3
+alive,20,,columns,41.7,0.3,+1.25,0.25
+alive,20,,scratch,41.65,0.27,+1.2,0.22
+alive,20,,earlier,40.82,0.35,+0.366,0.26
+alive,12,,family,34.08,0.27,,
+alive,12,,rows8,35.33,0.34,+1.25,0.31
+alive,12,,rows7,34.19,0.34,+0.108,0.3
+alive,12,,columns,34.66,0.29,+0.576,0.25
+alive,12,,scratch,34.71,0.26,+0.627,0.21
+alive,12,,earlier,34.26,0.34,+0.178,0.26
+tens,0,0.1,family,0.0615,0.0029,,
+tens,0,0.1,rows8,0.04905,0.0046,-0.0125,0.0054
+tens,0,0.1,rows7,0.05207,0.0046,-0.00943,0.0052
+tens,0,0.1,columns,0.05226,0.0036,-0.00924,0.0043
+tens,0,0.1,scratch,0.05141,0.0025,-0.0101,0.0035
+tens,0,0.1,earlier,0.05743,0.0054,-0.00407,0.0055
+tens,0.1,0.25,family,0.1335,0.0049,,
+tens,0.1,0.25,rows8,0.1358,0.008,+0.00226,0.0089
+tens,0.1,0.25,rows7,0.1234,0.0077,-0.0101,0.0087
+tens,0.1,0.25,columns,0.1207,0.0055,-0.0128,0.0068
+tens,0.1,0.25,scratch,0.1251,0.0043,-0.0084,0.0059
+tens,0.1,0.25,earlier,0.116,0.0074,-0.0175,0.0077
+tens,0.25,0.5,family,0.2653,0.0069,,
+tens,0.25,0.5,rows8,0.2721,0.012,+0.00675,0.013
+tens,0.25,0.5,rows7,0.2277,0.01,-0.0376,0.011
+tens,0.25,0.5,columns,0.245,0.008,-0.0204,0.0095
+tens,0.25,0.5,scratch,0.2474,0.0062,-0.0179,0.0082
+tens,0.25,0.5,earlier,0.2372,0.011,-0.0281,0.011
+tens,0.5,99,family,0.6766,0.012,,
+tens,0.5,99,rows8,0.7153,0.018,+0.0387,0.019
+tens,0.5,99,rows7,0.703,0.018,+0.0264,0.018
+tens,0.5,99,columns,0.7104,0.014,+0.0337,0.015
+tens,0.5,99,scratch,0.7098,0.011,+0.0331,0.013
+tens,0.5,99,earlier,0.7053,0.018,+0.0287,0.017
+truth 61-90 to come,0.03,0.1,family,2.588,0.11,,
+truth 61-90 to come,0.03,0.1,rows8,3.680,0.53,,
+truth 61-90 to come,0.03,0.1,rows7,3.846,0.4,,
+truth 61-90 to come,0.03,0.1,columns,3.067,0.25,,
+truth 61-90 to come,0.03,0.1,scratch,3.399,0.22,,
+truth 61-90 to come,0.03,0.1,earlier,3.445,0.39,,
+truth 61-90 to come,0.1,0.3,family,2.112,0.039,,
+truth 61-90 to come,0.1,0.3,rows8,3.244,0.17,,
+truth 61-90 to come,0.1,0.3,rows7,2.976,0.14,,
+truth 61-90 to come,0.1,0.3,columns,2.740,0.094,,
+truth 61-90 to come,0.1,0.3,scratch,2.918,0.079,,
+truth 61-90 to come,0.1,0.3,earlier,3.065,0.15,,
+truth 61-90 to come,0.3,1,family,1.715,0.011,,
+truth 61-90 to come,0.3,1,rows8,2.740,0.044,,
+truth 61-90 to come,0.3,1,rows7,2.419,0.037,,
+truth 61-90 to come,0.3,1,columns,2.485,0.029,,
+truth 61-90 to come,0.3,1,scratch,2.530,0.023,,
+truth 61-90 to come,0.3,1,earlier,2.636,0.041,,
+truth 61-90 to come,1,3,family,1.535,0.0066,,
+truth 61-90 to come,1,3,rows8,2.509,0.026,,
+truth 61-90 to come,1,3,rows7,2.244,0.022,,
+truth 61-90 to come,1,3,columns,2.269,0.017,,
+truth 61-90 to come,1,3,scratch,2.319,0.014,,
+truth 61-90 to come,1,3,earlier,2.434,0.025,,
+truth 41-60 to come,0.03,0.1,family,2.516,0.11,,
+truth 41-60 to come,0.03,0.1,rows8,3.911,0.59,,
+truth 41-60 to come,0.03,0.1,rows7,3.109,0.49,,
+truth 41-60 to come,0.03,0.1,columns,3.004,0.32,,
+truth 41-60 to come,0.03,0.1,scratch,3.232,0.26,,
+truth 41-60 to come,0.03,0.1,earlier,3.224,0.49,,
+truth 41-60 to come,0.1,0.3,family,2.083,0.049,,
+truth 41-60 to come,0.1,0.3,rows8,3.020,0.21,,
+truth 41-60 to come,0.1,0.3,rows7,2.872,0.19,,
+truth 41-60 to come,0.1,0.3,columns,2.615,0.12,,
+truth 41-60 to come,0.1,0.3,scratch,2.773,0.098,,
+truth 41-60 to come,0.1,0.3,earlier,3.054,0.22,,
+truth 41-60 to come,0.3,1,family,1.685,0.016,,
+truth 41-60 to come,0.3,1,rows8,2.551,0.064,,
+truth 41-60 to come,0.3,1,rows7,2.246,0.05,,
+truth 41-60 to come,0.3,1,columns,2.343,0.042,,
+truth 41-60 to come,0.3,1,scratch,2.370,0.032,,
+truth 41-60 to come,0.3,1,earlier,2.456,0.063,,
+truth 41-60 to come,1,3,family,1.450,0.0057,,
+truth 41-60 to come,1,3,rows8,2.255,0.022,,
+truth 41-60 to come,1,3,rows7,2.015,0.018,,
+truth 41-60 to come,1,3,columns,2.094,0.015,,
+truth 41-60 to come,1,3,scratch,2.113,0.012,,
+truth 41-60 to come,1,3,earlier,2.167,0.02,,
+truth 21-40 to come,0.03,0.1,family,2.462,0.14,,
+truth 21-40 to come,0.03,0.1,rows8,3.161,0.54,,
+truth 21-40 to come,0.03,0.1,rows7,3.359,0.45,,
+truth 21-40 to come,0.03,0.1,columns,2.731,0.3,,
+truth 21-40 to come,0.03,0.1,scratch,2.976,0.23,,
+truth 21-40 to come,0.03,0.1,earlier,2.180,0.25,,
+truth 21-40 to come,0.1,0.3,family,1.948,0.053,,
+truth 21-40 to come,0.1,0.3,rows8,2.811,0.21,,
+truth 21-40 to come,0.1,0.3,rows7,2.413,0.17,,
+truth 21-40 to come,0.1,0.3,columns,2.577,0.14,,
+truth 21-40 to come,0.1,0.3,scratch,2.593,0.1,,
+truth 21-40 to come,0.1,0.3,earlier,2.520,0.19,,
+truth 21-40 to come,0.3,1,family,1.640,0.019,,
+truth 21-40 to come,0.3,1,rows8,2.290,0.072,,
+truth 21-40 to come,0.3,1,rows7,2.026,0.057,,
+truth 21-40 to come,0.3,1,columns,2.126,0.048,,
+truth 21-40 to come,0.3,1,scratch,2.143,0.035,,
+truth 21-40 to come,0.3,1,earlier,2.173,0.066,,
+truth 21-40 to come,1,3,family,1.409,0.0066,,
+truth 21-40 to come,1,3,rows8,2.144,0.025,,
+truth 21-40 to come,1,3,rows7,1.887,0.022,,
+truth 21-40 to come,1,3,columns,2.011,0.017,,
+truth 21-40 to come,1,3,scratch,2.016,0.013,,
+truth 21-40 to come,1,3,earlier,2.019,0.024,,

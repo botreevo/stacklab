@@ -1,0 +1,5 @@
+player,tries,topped_out_pct,pieces_when_finished,pieces_to_a_finish,error,less_the_first,error,lines_otherwise,cells_left,topped_out_by_choice
+careless-rule,20000,25.30,122.95,138.38,0.45,,,25.9,44.5,4290
+careless-priced,20000,12.39,137.40,151.43,0.79,+13.05,0.72,33.0,42.7,854
+careless-messy1,20000,6.74,120.06,123.81,0.43,-14.58,0.38,26.4,43.0,872
+careless-messy2,20000,6.80,120.37,124.23,0.43,-14.16,0.37,26.6,42.7,883

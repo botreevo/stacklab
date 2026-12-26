@@ -74,6 +74,15 @@ Play the same deals and take the difference of `chance`, game by game.
 - **Values are x 100,000** (`TENPAY`) in C, and the network's output is ln(chance) + 10.
 - **S, Z and I aren't mirror images in this game.** Don't flip boards to save work, or to make more of them.
 - **`CACHES=3`, and no `SWIFT` or `TETRIS_ONLY`,** as above. The endless and points players are built otherwise.
+- **Check a new network's well side before any game with search.** The pruner was taught on right wells. A left-well network searched with it made [0.351% perfect tens, and 1.135% mirrored](PLAN.md#what-predicts-a-networks-perfect-tens-with-search-fixed-25-december-2034-utc-before-any-of-the-scores-below-was-worked-out), on the same 20,000 deals. Networks from random weights pick a side by chance. [`src/orientation.c`](src/orientation.c) tells in a second: 100 of the network's own games, and the last two figures are the % of boards with the lowest column at the left edge and at the right. Seven checked so far gave 82 to 85 on the right, and the left one gave 100 on the left. If it's left, put `m:` before the model's file name, so that the network alone sees the board mirrored.
+
+  ```sh
+  U="-std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DCAP=100 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DTEN=1 -DPLAY_H=100 -DCACHES=3"
+  gcc $U -DCLOCK=340 -DSPREAD=1 -DKNOWNI=1 -DEVENLY=1 src/orientation.c -lm -o build/side   # today's family
+  gcc $U -DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0 src/orientation.c -lm -o build/side            # from scratch, columns; rows only adds -DCOLF=0 -DRESIDUAL=0
+  TEN_TABLE=build/table10.bin build/side 100 MODEL
+  ```
+- **A network needs the build it was trained with.** The wrong one runs without complaint and plays badly.
 - **The pruner thinks in the 130-line game.** `lines = max(1, (cells + 4n - 60) / 10)`.
 - **The near-tie width of 3%** was picked from ten on the same positions that showed its gain.
 - **A live % belongs to one player.** Change how it plays and it has to be fitted and tested again.
@@ -98,6 +107,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once. Played |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
+| 57,000,000 | Turbo4: a network from random weights against `ten-ending-3`'s stored games there, 60,000, read once. Not played yet |
 | 58,000,000 | Turbo5: a network taught by the average of four against `ten-ending-3`, with search, 60,000. Not played yet |
 | 59,000,000 | Turbo2: 2,000 for development |
 | 59,100,000 | Turbo3: networks taught the boards where the search ends, and `d1`, with search, 40,000 to 59,139,999, development, only if the first 20,000 leave it open |

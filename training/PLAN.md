@@ -1645,6 +1645,19 @@ By Turbo7, asked by the coordinator after [the lead above](#are-the-networks-fro
 
 [Figures](results/tens/roof-play.csv), [each board](results/tens/roof-play-boards.csv).
 
+## Perfect tens: are there other techniques that one network knows and another doesn't? (looked at 26 December, 08:45 UTC; the count at the end fixed 08:50, before it was made)
+
+By Turbo7, asked by the coordinator, who suggests looking for boards that one network rates far above another instead of guessing shapes.
+
+**The look, a lead and not a test:** one board picked by lot from each of 8,000 games (50,002,000 to 50,009,999) of nine networks: `d1`, rows 7 to 12 and columns 7 and 8. Every network values every board, without search.
+
+- **The eight from random weights nearly agree.** On each other's boards, a network values under two thirds of what the player's own network does on 0.0 to 0.5% of the chance. Columns 8 is the odd one, with up to 0.5%. Rows 9 has up to 0.4%.
+- **`d1` does so on 1.0 to 1.5% of theirs,** even without the roofed boards counted above. None of the eight does so on more than 0.3% of `d1`'s.
+- **What `d1` misses is wider than the shape counted above.** The 18 likeliest of its 1,050 boards all have something hanging over an empty cell in the column beside the well. `d1` often gives them a hundredth or less of what all eight others do, as if a covered cell were lost for good.
+- **So the eight seem to have found the same way of playing,** and there's little sign of a trick one of them has and the rest lack.
+
+**The count, on deals not looked at (50,010,000 to 50,019,999):** `WIDE=1` in [`src/tenroofs.c`](src/tenroofs.c), any row where the well and the column beside it are both empty and that column is filled somewhere higher. The number is the share of the tens in games that met such a board with over a millionth of a chance, for all nine networks. It's a description, so no mark.
+
 ## Perfect tens: always keep the landing that makes the roof (fixed 26 December, 08:05 UTC, before any of its games is read)
 
 By Turbo7, asked by the coordinator. Turbo6 teaches a new pruner on `ten-ending-4`'s landings meanwhile, on the same deals.

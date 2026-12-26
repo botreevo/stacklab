@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 26 Dec, 00:56. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 26 Dec, 00:58. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -18,7 +18,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 | Turbo1 | **Asked for by Andrew:** the race network for the app, trained on messy boards too. Fitting its second output, the honest number of pieces | A longer run of the same, which replaces it if it passes both tests | file ~01:30 |
 | Turbo2 | **C:** the shared first layer with full search, against the separate networks and the records. Done: **the faster program is worth only about 1% more tens as extra search, so its speed is taken instead** | Self-play for all three goals in the one network: two seeds shared, two with each goal alone, about 2 hours a run | today's best ~00:45; all ~02:00 |
 | Turbo3 | **A:** teaching the landings the search compares, by playouts. **Passed its check: 13% less error, 4.9 errors.** Now two seeds with full search on 20,000 deals | The same lessons on Turbo4's best network, if they work | games ~01:40 |
-| Turbo6 | **A:** games for Turbo7's two unread controls. Done: predictions for Turbo4's networks | Half of Turbo4's confirmation games | ~01:00; confirmation from ~02:45 |
+| Turbo6 | **A:** Turbo4's rows 7 with its ending taught, then the average of rows 7 and 8 against each alone, with full search. Done: **plain longer training gives 1.2 ± 0.8% more perfect tens over four seeds, not a clear gain** | Half of Turbo4's confirmation games | ~02:45, then the confirmation |
 | Turbo4 | **A:** from random weights: columns to 10 core-hours, rows on to 20 | Pick the shape, teach it the ending, then 60,000 games against today's best on 57,000,000 | shape ~01:30; result ~05:00; 20 core-hours ~10:00 |
 | Turbo5 | **A:** does averaging four networks gain anything with search? Done: **the networks taught by that average stopped at halfway, 0.6 ± 1.0% over `d1` with search** | **A:** four more seeds, 9 to 12, of Turbo4's recipe, to 10 core-hours | ~01:00; seeds ~11:30 |
 | Turbo8 | **A:** Turbo4's rows networks on from 10 core-hours with values one piece further on, and its columns networks on by the plain recipe. Done: **more search in the last 25 pieces promises 1.4 ± 0.4%, just under the 1.5% mark, so no games** | Read with full search at 15 and 20 core-hours | to come |

@@ -1821,10 +1821,12 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 
 **A first look, at the 23,000 boards `deep90` was picked on:** half of what it gains on paper, 1.2 of 2.3%, comes with 35 pieces or fewer to come, which take 14% of its extra time. [By pieces to come](results/tens/pruner/where-first.txt). Turbo8 found the same with the network and pruner before these, as [`late25`](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark). It changes `taught90`'s landing on 2.4% of what's at stake.
 
-1. **Where the gain is:** about 70,000 fresh boards from `taught90`'s games on 64,920,000 to 64,949,999. [Fourteen settings](results/tens/pruner/settings-where.txt), from `taught90` to `deep90`, that go deeper on narrower or wider ties. Each landing is judged as before, by a search four pieces ahead ending in columns 8. Read by pieces to come and by closeness.
-2. **One setting:** any of the fourteen, or `taught90` with one of them from 25, 35 or 50 to come. Of those that take at most 5 ms by turns on quiet games, the two that gain most on paper play 20,000 development deals from 56,000,000, where both ends of the range are already played. The better one there is kept. If neither is ahead of `taught90` there, it stops.
+1. **Where the gain is:** about 100,000 fresh boards from `taught90`'s games on 64,920,000 to 64,949,999. [Fifteen settings](results/tens/pruner/settings-where.txt), from `taught90` to `deep90`, that go deeper on narrower or wider ties. Each landing is judged as before, by a search four pieces ahead ending in columns 8. Read by pieces to come and by closeness.
+2. **One setting:** any of the fifteen, or `taught90` with one of them from 25, 35 or 50 to come. Of those that take at most 5 ms by turns on quiet games, the two that gain most on paper play 20,000 development deals from 56,000,000, where both ends of the range are already played. The better one there is kept. If neither is ahead of `taught90` there, it stops.
 3. **Confirmation:** that one against `taught90` on 65,000,000 to 65,059,999, 60,000 whole games each, read once. The mark: over two errors ahead.
 4. **Does the pruner throw away what `deep90` would pick?** The setting `kept98` is `deep90` with .98 of the odds kept, not .90. If it gains over 1% more on paper by over two errors, a pruner taught by the stronger player is worth a plan. If not, that's closed.
+
+**Added at 20:28 UTC, before any of these boards was scored:** `near067`, Turbo2's setting, `taught90` with near ties within 6.7% and not 2.5%. On 20,000 other deals it leads `taught90` by 0.020 ± 0.004 points at 1.4 times the time. It plays the development games whatever the boards say of it: that's the one to beat.
 
 **If `deep90` doesn't confirm,** steps 2 and 3 are dropped, and 1 and 4 say whether search or the network is the limit.
 

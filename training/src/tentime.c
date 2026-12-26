@@ -1,5 +1,6 @@
 /* Perfect tens against time a move (PLAN.md, "Perfect tens against time a move"): whole games by players that search in different ways, with the luck of the pieces beside each.
-     tentime FIRST GAMES MODEL     The game, its ending and the count of the last pieces are src/tenplay.c's (KIND=1 isn't needed: the chance is exact before those pieces).
+     tentime FIRST GAMES MODEL[,MODEL...]     Several networks play as one, by the mean of the logs of their chances. They have to share a build, and CACHES has to be their number at least to be fast.
+     The game, its ending and the count of the last pieces are src/tenplay.c's (KIND=1 isn't needed: the chance is exact before those pieces).
    ONE="top within"      the best `top` landings by the network, within `within` in the log of the chance, are searched two pieces ahead (without it the network's best is played)
    TWO=x, THREE=x        those within x of the best by that are searched three pieces ahead, and then those within x by that four
    SHAPE1, SHAPE2, SHAPE3="mass0,replies1,mass1,within1[,replies2,mass2,within2[,...]]"   how each of the three looks: with d more pieces to look at after the next one, `replies` d go on,
@@ -66,7 +67,7 @@ static int scores(const char*bank,const char*settings){
   printf("%d,%.4g",t.h,t.v/t.take);if(more){float next=0;for(int j=0;j<m;j++)if(j!=best&&u[j]>next)next=u[j];printf(",%.4g,%.4g,%.4f,%.4f",t.v,t.take,next>0?logf(u[best]/next):99,gaps[1]);}for(int i=0;i<sets;i++)printf(",%.5f,%.3f",w[pick[i]]/top,ms[i]);puts("");fflush(stdout);}
  return 0;}
 int main(int argc,char**argv){
- int scoring=argc==5&&!strcmp(argv[1],"scores"),judging=argc==5&&!strcmp(argv[1],"judge");assert(argc==4||scoring||judging);char*mine[]={0,0,argv[argc-1]};setup(3,mine);tenSetup();searchSetup();tenDepth=8;countUpTo(16,20000);held=calloc(1<<HeldBits,sizeof*held);if(scoring)return scores(argv[2],argv[3]);if(judging)return judge(argv[2],argv[3]);int first=atoi(argv[1]),games=atoi(argv[2]),most=0,legacy=getenv("LEGACY")!=0;float within=0,near[2]={-1,-1},usual=massReplies;
+ int scoring=argc==5&&!strcmp(argv[1],"scores"),judging=argc==5&&!strcmp(argv[1],"judge");assert(argc==4||scoring||judging);char*mine[66]={0};int models=0;for(char*s=strtok(strdup(argv[argc-1]),",");s;s=strtok(0,","))assert(models<64),mine[2+models++]=s;setup(2+models,mine);tenSetup();searchSetup();tenDepth=8;countUpTo(16,20000);held=calloc(1<<HeldBits,sizeof*held);if(scoring)return scores(argv[2],argv[3]);if(judging)return judge(argv[2],argv[3]);int first=atoi(argv[1]),games=atoi(argv[2]),most=0,legacy=getenv("LEGACY")!=0;float within=0,near[2]={-1,-1},usual=massReplies;
  if(getenv("ONE"))assert(sscanf(getenv("ONE"),"%d %f",&most,&within)==2);if(getenv("TWO"))near[0]=atof(getenv("TWO"));if(getenv("THREE"))near[1]=atof(getenv("THREE"));if(getenv("KEEP"))pruneReplies=atoi(getenv("KEEP"));
  float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
  for(int i=0;i<3;i++){char name[8];sprintf(name,"SHAPE%d",i+1);char*s=getenv(name);if(!s){assert(i?near[i-1]<0:!most);continue;}shapeOf(shape+i,s,i+1);shape[i].id=i+1;}

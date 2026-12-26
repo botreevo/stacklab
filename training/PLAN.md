@@ -1587,6 +1587,17 @@ By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only s
 - **So there's no sign here that keeping lost games in training is what helps with search.** A fair test is two trainings that differ only in that, over several seeds.
 - [Every figure](results/tens/predict/where.csv), by [`tenwhere.py`](tools/tenwhere.py).
 
+## Do two networks from separate random starts play better together with search? (fixed 26 December, 00:59 UTC, before any of its games but 250 to test the program)
+
+By Turbo6, asked by the coordinator. Averages of networks gained [6% without search](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed). Turbo5 is playing a mix of four with search, most of them grown from `d1`. This one is Turbo4's rows only 7 and rows only 8 at 10 core-hours, trained apart from the first weight, so their mistakes should differ more. If it's better, it could teach one network that costs no more to play than today's.
+
+- **Player:** the mean of the logs of the two chances at every board a network values, with today's search. [`tentime`](src/tentime.c) now takes `MODEL=A,B`. Rows only 7 with itself plays the same 250 games as alone, and the order of the two doesn't matter.
+- **Deals:** 20,000 from 50,000,000, where Turbo4 has played each alone. I know their rates there: 1.182 and 1.180%. Luck out, game by game, by [`tenpair.py`](tools/tenpair.py), read once when all are in. If Turbo4's confirmation needs the cores first, it's read on the blocks of 250 finished in order by then.
+- **It's better** if it leads the mean of the two by over two errors, and leads each of them. That's the reading that decides, as neither network was known to be the better one. The error should be about 0.008 to 0.010 points, so it takes about 0.02, 1.5% more tens. A smaller gain can't be seen here.
+- **Time a move** is measured beside each network alone, one job at a time. It isn't part of the mark, as the use would be teaching. It's said whether the gain is more than the same time buys a single network.
+- **These deals chose neither network,** but Turbo4 picks its best on them. So a pass is a reason to try teaching, not a record.
+- **Expected:** +0.5 to 1%, short of the mark. Search took most of the gain from averaging at 340 pieces.
+
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
 **Not run (dropped by the coordinator, 25 December, 20:18 UTC):** Turbo3 found no reason to swap networks in the app. No hunt of it was played but 60 to test the program. `DEALMODEL` and `TWIN` work, if it's wanted later.

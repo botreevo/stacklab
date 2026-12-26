@@ -7122,6 +7122,36 @@ The app's side found another blind spot: a one-wide tower on the open side, five
 - A keeps its curves and B today's. C's are fitted as A's were, on fewer of the same games.
 - If A and C both pass, A goes in, for it's half the work, unless C is ahead by two errors on wrecks. If neither passes, B.
 
+## A perfect-ten network that also knows bad boards (fixed 26 December, 14:28 UTC, before any of its training)
+
+Turbo5, asked by the coordinator. `ten-ending-4` has learned only from its own tidy games, so early in a game it takes some blunders, and a one-wide tower on the open side, for good boards. This trains it on, at the same size and scale, so that the app can use it as it uses `ten-ending-4`.
+
+**What's new in the training** ([`src/zen.c`](src/zen.c), the rest as [`tenscratch.sh`](tools/tenscratch.sh) with columns, no board given up in ordinary games):
+
+- **Careless games** (`CLUMSY`): a share of the games have slips, at a rate drawn for each game from 1 to 40 in a hundred moves. A slip is a landing picked blindly, half the time from all that keep ten possible and half from those with a tenth of the best one's chance. The lesson stops at a slip, so a board is still worth what it is to a player who doesn't slip.
+- **Asked as the app asks** (`SIDE`): the lower edge column says which way round, level edges are asked both ways and the larger counts. So it's right both ways round by the rule itself, and needn't spend its size on learning everything twice.
+- **The end kept** (`LATEEACH`): with every 100 boards from games come 10 with one Tetris to make and 9 or 10 to come, with their exact chances. Games never ask about those, and it would forget them.
+
+**Four arms,** one core each, 20,000 updates (under two hours), the rate falling to 3% over the last 6,000:
+
+| Arm | Careless games | Rate | Ways round |
+|---|---:|---:|---|
+| `side50` | 50% | .0005 | by the lower edge |
+| `side50slow` | 50% | .00025 | by the lower edge |
+| `side25` | 25% | .0005 | by the lower edge |
+| `mirror50` | 50% | .0005 | each lesson mirrored on a coin toss, as first asked |
+
+**The pick** is made on development boards only: 1,000 wrecked boards from 70,000,000 by [`tenrival.c`](src/tenrival.c), by the likelihood of what happened there, among arms that lose no more than 3% of the perfect tens with search.
+
+**Marks, for the pick alone:**
+
+1. **Wrecked boards:** Turbo2's 4,000, never used here. The likelihood of what happened under its shown chance is ahead of `ten-ending-4` by over two errors, and not behind `ten-ending-2`, asked the same way, by two.
+2. **Early losses:** hunts led by its own favourites at +12, lost within 45 pieces no more often than `ten-ending-2`'s by two errors.
+3. **Untidy and strong boards:** the likelihood isn't behind `ten-ending-4`'s by two errors, with curves fitted the same way.
+4. **Perfect tens with today's search,** on the 20,000 deals from 50,000,000, luck out: at least 97% of `ten-ending-4`'s.
+
+**What I expect:** the wrecks get much better in all four, most with 50%. Perfect tens fall by 1 to 2% by the lower edge and more with `mirror50`, which has to learn everything twice.
+
 ## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:21 UTC, nothing trained and no machine asked for)
 
 Asked by the coordinator, Turbo2. [The last one](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) showed that sharing costs little. Its tens came from the older line, though, so it would level off below `ten-ending-4` however long it trained. Marks and deals get fixed only when it has a machine.

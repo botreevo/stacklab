@@ -132,6 +132,16 @@ static void toss(void){
  turned=uniform(&coins)<.5;
 #endif
 }
+// SIDE=1 asks the network about a board the way round that its edges say, as the app does: the lower of the two edge columns goes on the left, where the network keeps its well.
+// Level edges are asked both ways and the larger counts, and then either way is trained on a coin toss. For networks with their well on the left.
+#ifndef SIDE
+#define SIDE 0
+#endif
+#if SIDE
+_Static_assert(SPATIAL&&DELTA==2&&!SYM&&!MIRROR&&!DEEP,"SIDE needs DELTA=2, without SYM or MIRROR");
+static int edges(const Board*b){return bitLength(b->cols[0])-bitLength(b->cols[9]);} // the left edge's height less the right's
+static Board asked(Board b){int d=edges(&b);return d>0||(!d&&uniform(&coins)<.5)?flipped(b):b;} // for training
+#endif
 // The network's value of a board, leaving the orientation it used in *b and *c.
 static float evaluate(Board *b,const Net *net,const Table *table,Cache *c){
 #if SYM==4
@@ -139,6 +149,9 @@ static float evaluate(Board *b,const Net *net,const Table *table,Cache *c){
 #endif
  if(turned)*b=flipped(*b);
 #if DELTA==2
+#if SIDE
+ if(net==&s.target){int d=edges(b);if(d>0)*b=flipped(*b);float v=cached(b,net,c);if(!d){Board m=flipped(*b);Cache e;float w=cached(&m,net,&e);if(w>v){v=w;*b=m;*c=e;}}return v;}
+#endif
  if(net==&s.target)return cached(b,net,c);
 #endif
  float v=forward(b,net,table,c);
@@ -531,12 +544,57 @@ static Board tenMet(int*left){
  int i=(int)(uniform(&donors)*metCount);Board b={0};for(int y=0;y<20;y++)for(int x=0;x<10;x++)if(met[i].rows[y]>>(9-x)&1)flip(&b,y,x);*left=met[i].left;return b;
 }
 #endif
-// KINDDEALS=1 deals each piece with odds in proportion to the chance of ten after its best landing, to a power drawn for each game between 0 and 1.
-// At 1 the boards come as often as games that make ten pass through them. Targets still average the seven pieces evenly, and the trace is
-// multiplied by even odds over the odds dealt, so what's learned is for even deals. The points reported are for the deals dealt.
+// CLUMSY=x: x in a hundred games are played carelessly, so that bad boards are learned too. Each such game has its own rate of slips, .01 to .4, as likely in each doubling. A slip is a landing picked blindly,
+// half the time from all that keep ten possible, and half from those with at least a tenth of the best one's chance. The trace ends there, so what's learned is still what boards are worth to a player who doesn't slip.
+// In these games nine in ten boards under CLUMSYQUIT are given up, or most of them would be spent on lost boards.
+#ifndef CLUMSY
+#define CLUMSY 0
+#endif
+#ifndef CLUMSYQUIT
+#define CLUMSYQUIT 2e-6f
+#endif
 #ifndef KINDDEALS
 #define KINDDEALS 0
 #endif
+#if CLUMSY
+_Static_assert(!KINDDEALS,"CLUMSY needs even deals");
+static float slipRate[Streams];
+static Board slipped(const Board*b,int piece,Board good){
+ Board a[MAXC];float u[MAXC],top=0,least=uniform(&donors)<.5?.1f:0;int n=choices(b,piece,a),left=b->horizon-1,to=-1,seen=0;float k;
+ for(int i=0;i<n;i++){u[i]=a[i].finished||(tenKnown(a+i,left,&k)&&!k)?-1:forecast(a[i],left,NULL);if(u[i]>top)top=u[i];}
+ for(int i=0;i<n;i++)if(u[i]>=0&&u[i]>=least*top&&uniform(&donors)*++seen<1)to=i;
+ return to<0?good:a[to];
+}
+#endif
+// LATEEACH=n adds n boards to every small batch that the games never ask about: one Tetris to make with 9 pieces to come, two in three of them alive, and now and then the empty board with 10. Their exact
+// chances are in the table. The loss is as in src/endfit.c with NINE=1: the chance's error over the best there is with 9 to come, times LATEWEIGHT.
+#ifndef LATEEACH
+#define LATEEACH 0
+#endif
+#ifndef LATEWEIGHT
+#define LATEWEIGHT 1.5f
+#endif
+#if LATEEACH
+static uint64_t*nines;static long nineCount;static double lateWrong;static long lateSeen;
+static void teachLate(Net*g,Table*dt){
+ if(!nines){for(int go=0;go<2;go++){nineCount=0;for(uint64_t i=0;i<=tenMask;i++)if(tenKeys[i]>>40==9){if(go)nines[nineCount]=tenKeys[i]&((1ull<<40)-1);nineCount++;}if(!go)nines=malloc(8*nineCount);}assert(nineCount>100);}
+ for(int e=0;e<LATEEACH;e++){
+  Board b={0};b.horizon=10;if(uniform(&donors)>=.02){
+   uint64_t k=nines[(long)(uniform(&donors)*nineCount)];b.horizon=9;
+   if(uniform(&donors)<1/3.){int c[4],m=0,j;for(j=0;j<40;j++)if(k>>j&1)c[m++]=j;assert(m==4);do j=(int)(40*uniform(&donors));while(k>>j&1);k^=1ull<<c[(int)(4*uniform(&donors))]|1ull<<j;}
+   for(int y=0;y<4;y++)for(int x=0;x<10;x++)if(k>>(10*y+9-x)&1)flip(&b,19-y,x);}
+  float y;assert(tenKnown(&b,b.horizon,&y));
+#if SIDE
+  b=asked(b);
+#endif
+  Cache c;float z=forward(&b,&s.net,&online,&c),d=LATEWEIGHT*(expf(fminf(z,TENSHIFT+1)-TENSHIFT)-y)/.027f;lateWrong+=fabsf(d)/LATEWEIGHT;lateSeen++;
+  back(&c,d>3?3:d<-3?-3:d,1,g,dt,&b);
+ }
+}
+#endif
+// KINDDEALS=1 deals each piece with odds in proportion to the chance of ten after its best landing, to a power drawn for each game between 0 and 1.
+// At 1 the boards come as often as games that make ten pass through them. Targets still average the seven pieces evenly, and the trace is
+// multiplied by even odds over the odds dealt, so what's learned is for even deals. The points reported are for the deals dealt.
 // EVENDEALS=1, with KINDDEALS: the power is 0 in every game, so the deals are even ones, the same as without KINDDEALS. For TENAHEAD on even deals.
 #ifndef EVENDEALS
 #define EVENDEALS 0
@@ -665,6 +723,9 @@ static void collect(void){
 #else
   int piece=nextPiece(&stream[j]);if(LASTI&&b.horizon==1)piece=0;
   Board a=move(b,piece,(ROLL?CAP:b.horizon)-1);
+#if TEN && CLUMSY
+  int slip=slipRate[j]>0&&!a.finished&&uniform(&donors)<slipRate[j];if(slip)a=slipped(&b,piece,a);
+#endif
 #endif
 #endif
 #endif
@@ -703,7 +764,12 @@ static void collect(void){
   float known;if(!death[i]&&tenKnown(&a,b.horizon-1,&known)){death[i]=1;points+=(int)(1e6f*known);quads+=known>0;}
   // Nine in ten of the boards that look over 150 times worse than an empty one at the start are given up, not played out.
   // The board before keeps its target; only the trace ends.
-  if(!death[i]&&forecast(a,b.horizon-1,NULL)<TENPAY*TENQUIT&&uniform(&donors)<.9){death[i]=1;heights+=1000000;} // height_sum counts them in millions
+#if CLUMSY
+  float quit=slipRate[j]>0?CLUMSYQUIT:TENQUIT;
+#else
+  float quit=TENQUIT;
+#endif
+  if(!death[i]&&forecast(a,b.horizon-1,NULL)<TENPAY*quit&&uniform(&donors)<.9){death[i]=1;heights+=1000000;} // height_sum counts them in millions
   if(death[i]){
    a=(Board){0};phase[j]=tenStart();
 #if TENFROM
@@ -712,7 +778,13 @@ static void collect(void){
 #if KINDDEALS
    kindPower[j]=EVENDEALS?0:uniform(&donors);
 #endif
+#if CLUMSY
+   slipRate[j]=100*uniform(&donors)<CLUMSY?.01f*powf(40,uniform(&donors)):0;
+#endif
   }
+#if CLUMSY
+  if(slip)death[i]=1; // only the trace ends
+#endif
 #elif LINESLEFT
   if(complete)death[i]=1; // the game is over: the trace ends, and the next one starts on this board, as with pieces
 #elif RESTART==2
@@ -794,7 +866,11 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
    if(!label.n||label.self)
 #endif
    for(int j=i;j<i+MINI;j++){
-    Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);SPOT(b)float y=evaluate(&b,&s.net,&online,&c);
+    Example *e=buf+j;Cache c;Board b=e->b;toss();if(MIRROR&&uniform(&coins)<.5)b=flipped(b);SPOT(b)
+#if SIDE
+    b=asked(b);
+#endif
+    float y=evaluate(&b,&s.net,&online,&c);
 #if HARD
     backBoth(&c,e->weight*(y-e->y),e->weight*SURVIVAL*(1.f/(1.f+expf(-logit(&s.net,&c)))-e->alive),&g,&dt,&b);
 #else
@@ -808,6 +884,9 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
     back(&c,d,e->alive,&g,&dt,&b);
 #endif
    }
+#if LATEEACH
+   teachLate(&g,&dt);
+#endif
 #if LABELS
    teachLabels(&g,&dt);
 #endif

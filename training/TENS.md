@@ -136,6 +136,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 66,000,000 | Turbo2: the app's network against the new one, choosing landings without a search, 100,000 deals, to 66,099,999. Read once |
 | 67,000,000 | Turbo2: the shared network for four goals against `ten-ending-4`, 40,000 whole games each, to 67,039,999. Read once |
 | 68,000,000 | Turbo2: which way round the app should ask its new network, to 69,099,999 |
+| 70,000,000 | Turbo5: wrecked boards and hunts for choosing among networks trained on bad boards, to 70,199,999. Development |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

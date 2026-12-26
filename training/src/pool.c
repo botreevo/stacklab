@@ -70,7 +70,7 @@ int main(int argc,char**argv){
   fread(stream,sizeof stream,1,f)==1 && fread(&shuffle,sizeof shuffle,1,f)==1 &&
   fread(&donors,sizeof donors,1,f)==1 && fread(phase,sizeof phase,1,f)==1 &&
   fread(&cursor,sizeof cursor,1,f)==1 && fread(&done,sizeof done,1,f)==1);
-#if SYM==4 || SYM==5 || MIRROR
+#if SYM==4 || SYM==5 || MIRROR || SIDE
   assert(fread(&coins,sizeof coins,1,f)==1);
 #endif
 #if AVERAGE
@@ -163,7 +163,7 @@ int main(int argc,char**argv){
  fwrite(stream,sizeof stream,1,f)==1 && fwrite(&shuffle,sizeof shuffle,1,f)==1 &&
  fwrite(&donors,sizeof donors,1,f)==1 && fwrite(phase,sizeof phase,1,f)==1 &&
  fwrite(&cursor,sizeof cursor,1,f)==1 && fwrite(&end,sizeof end,1,f)==1);
-#if SYM==4 || SYM==5 || MIRROR
+#if SYM==4 || SYM==5 || MIRROR || SIDE
  assert(fwrite(&coins,sizeof coins,1,f)==1);
 #endif
 #if AVERAGE

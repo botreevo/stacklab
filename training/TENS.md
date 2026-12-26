@@ -117,7 +117,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 50,020,000 | Turbo6: a second development block with search and the luck out, 20,000 whole games each, to 50,039,999, for close calls on the one above |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once. Played |
-| 55,000,000 | Turbo2: fresh games to test the app's shown chance on, by `tools/tenhonest.sh`: 100,000 of a strong player to 55,099,999, 100,000 on untidy boards from 55,100,000, and lucky starts from 55,300,000, to 55,399,999. Read once |
+| 55,000,000 | Turbo2: fresh games to test the app's shown chance on, by `tools/tenhonest.sh`: a strong player's, 36,000 played, kept to 55,099,999, 80,000 on untidy boards from 55,100,000, and lucky starts from 55,300,000, to 55,399,999. Read once |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
 | 57,000,000 | Turbo4: a network from random weights against `ten-ending-3`'s stored games there, 60,000, read once. Played |
 | 58,900,000 | Turbo7: 200 deals, played on from chosen boards (the slide under a roof) |
@@ -133,6 +133,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 64,910,000 | Turbo6: boards for picking that player's search, 10,000 |
 | 65,000,000 | Turbo8: kept for the confirmation of columns 7 at 20 core-hours with the ending against `ten-ending-4`, both with the pruner taught by chance, 60,000 whole games each, to 65,059,999, read once. Only played if the candidate passes on 61,000,000 |
 | 66,000,000 | Turbo2: the app's network against the new one, choosing landings without a search, 100,000 deals, to 66,099,999. Read once |
+| 67,000,000 | Turbo2: the shared network for four goals against `ten-ending-4`, 40,000 whole games each, to 67,039,999. Read once |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

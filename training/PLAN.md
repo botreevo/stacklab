@@ -7137,6 +7137,39 @@ The tens mark is worth 1.18%, still over `ten-ending-3`'s 1.140%. Missing one go
 
 **What I'd expect:** 340, endless and 10,000 pass, and tens is the one in doubt.
 
+### Fixed at 13:41 UTC, 26 December, before any of its teaching
+
+**It goes ahead, for the coordinator, on one four-core machine, with four goals.** The 10,000-piece goal was the least certain, and it works beside the others:
+
+- **Its code changes nothing else:** the other three goals teach bit for bit as before, and [`selfprice.c`](src/selfprice.c) trains bit for bit as before without the new settings. A run stopped and carried on equals one that wasn't.
+- **Its teacher** is the app's network at its one price on dying, 772,496 points a life, with the price's inputs made constant ([`onedial.py`](tools/onedial.py)). It plays 200,000 pieces exactly as the original does.
+- **Taught in company it learns as well as alone,** at 6,000 steps of the 180,000: it loses 0.049 thousand points a move by its teacher's values, against 0.053 alone, and its risk's log is out by 0.125 against 0.12.
+- **In self-play it keeps up:** over 2,000 updates 46,584 of the 51,898 weights of each goal, the shared part, are the same to the bit in all four. The 10,000-piece goal made 0.0568 Tetrises a piece with 18 deaths in company, against 0.0576 and 18 alone.
+
+**Shape:** columns. [Turbo8's reading](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt) at 20 core-hours has them at 1.213 against 1.198% for rows only, which isn't settled, but nothing speaks for changing.
+
+**Step 1, teaching:** `FOUR=1 tools/shared.sh WORK joint 180000 SEED`, seeds 1 and 2. The teachers are `ten-ending-4` turned round for a well on the right ([`tenturn.py`](tools/tenturn.py)), the best network at 340, the 10,000-piece network above, and `survive-rc-bank-1`, the best survivor. The last shared network had `survive-rc-1`, which lives a twentieth as long.
+
+- **Gate: tens.** 20,000 whole games each on 61,000,000 to 61,019,999, beside `ten-ending-3` and `ten-ending-4` on the same deals, all with the search and pruner of step 3. It passes if the mean of the two seeds is above `ten-ending-3`. If it isn't, everything stops and the coordinator hears before ten more hours a seed go on tens from random weights.
+- **The other goals** are only looked at, without search.
+
+**Step 2, self-play:** `GOALS_="t340 ten live long" tools/together.sh WORK joint SEED 60000 …`, a tens game never given up. **Gate at 20,000 updates:** tens and 340 with search, on the same deals and blocks as after step 1, both ahead of step 1 in the mean of the two seeds. If one isn't, I stop and say so.
+
+**Step 3, with search, once, at 60,000 updates.** The marks are the table's above, each for the mean of two seeds:
+
+| Goal | Games | Beside |
+|---|---|---|
+| 340 pieces | blocks 348–363, today's best search | the best player's stored races there |
+| Perfect tens | 67,000,000 to 67,039,999, 40,000 whole games each | `ten-ending-4`, the same deals |
+| Endless | [`raredeaths.py`](tools/raredeaths.py), best 3 above −10, two replay seeds | the mark only |
+| 10,000 pieces | [`searchlives.py`](tools/searchlives.py), best 3 above −14.6, two replay seeds. Tetrises over 10,000 pieces come from the Tetris rate and the life | the teacher, same tool and seeds |
+
+- **Tens are searched with `BELIEVE=1.5` on both sides,** and with [the pruner that knows tens](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half) on both sides, luck out by slope.
+- **The Tetris rate is written down for every goal** at each step.
+- **How far two seeds can tell:** the tens mark allows 0.036 points and the error is about 0.01. At 340 it allows 0.12 Tetrises and the error is about 0.015.
+
+**Time:** in the trial run teaching took about 6 minutes for 6,000 steps on a busy machine, so up to 3 hours a seed, and self-play 0.6 s an update, so 10 hours a seed for 60,000. That's more like 26 hours in all than the sketch's 18.
+
 ## Perfect tens from random weights: a falling rate, and a larger network (fixed 26 December, 02:04 UTC, before any of it was trained)
 
 Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) and states. One core a run, seeds 7 and 8 of each.

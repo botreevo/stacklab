@@ -10,6 +10,9 @@
 #define main tenbothMain
 #include "tenboth.c"
 #undef main
+#ifdef INSIDE // included by src/tenblunder.c
+#define main tenpickMain
+#endif
 static Net net[2];static Table tab[2];static double far[2][15][11];
 static int rule[2]={0,1};
 static float claim(int k,const Board*b,int n){

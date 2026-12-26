@@ -7103,6 +7103,23 @@ The app's side found that the larger of both claims picks blunders early in a hu
 - **Blunders:** positions in the first 45 pieces of hunts at +12, a third each from plain games, games that change sides after 10 to 25 pieces, and careless ones (one landing in ten picked blindly). The best landing by today's network, the larger and the rule are each played on 60 times with even pieces, half by today's network and half by the new one. For each: the mean chance it keeps, and how often it keeps under a fifth of the best of the three. The rule should be no worse than today's network by two errors in either.
 - **Jumps:** how far the claim moves from one piece to the next in those games, for each of the three. Only described.
 
+### New network, today's, or both? (fixed 14:24 UTC, before any wreck was played on or any rival's hunts were read; replaces the blunder part above, which was stopped at 1,757 positions)
+
+The app's side found another blind spot: a one-wide tower on the open side, five pieces down, that `ten-ending-4` rates above an empty board. The coordinator set the rule for tonight. **The new network goes in only if it's no worse than today's, asked the same way, on wrecked boards and in early losses, and at least level on played boards.** All by [`src/tenrival.c`](src/tenrival.c), the way round by the lower edge, with the cap:
+
+| | |
+|---|---|
+| A | `ten-ending-4` |
+| B | today's `ten-ending-2`: the lower edge alone should cure its mirrored fault |
+| C1 | both, averaged in the logarithm |
+| C2 | the same, but never over √3 times the lower of the two |
+
+- **Wrecked boards:** 4,000 of 3 to 25 pieces, half of them mirrored: a quarter careless (three landings in ten are any that keeps ten possible), and the rest led by A's, B's and C1's own favourites without search. Each is played on 80 times with even pieces, half by A's favourites and half by B's. **Mark:** the likelihood of those outcomes under each one's shown chance, on the careless ones and on all. One scale for everybody makes up for a player without search: shown by A and B on the led boards over what they made. Not behind B by two errors.
+- **Early losses:** hunts led by each one's own favourites: 3,000 at +12, 1,000 at +20, 20,000 at 0, from 68,000,000. **Mark:** lost within 45 pieces no more often than B by two errors.
+- **Played boards:** the fresh games of the first test, by the same score. **Mark:** not behind B by two errors, strong and untidy.
+- A keeps its curves and B today's. C's are fitted as A's were, on fewer of the same games.
+- If A and C both pass, A goes in, for it's half the work, unless C is ahead by two errors on wrecks. If neither passes, B.
+
 ## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:21 UTC, nothing trained and no machine asked for)
 
 Asked by the coordinator, Turbo2. [The last one](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) showed that sharing costs little. Its tens came from the older line, though, so it would level off below `ten-ending-4` however long it trained. Marks and deals get fixed only when it has a machine.

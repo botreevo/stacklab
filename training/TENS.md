@@ -135,7 +135,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 65,000,000 | Turbo8: kept for the confirmation of columns 7 at 20 core-hours with the ending against `ten-ending-4`, both with the pruner taught by chance, 60,000 whole games each, to 65,059,999, read once. Only played if the candidate passes on 61,000,000 |
 | 66,000,000 | Turbo2: the app's network against the new one, choosing landings without a search, 100,000 deals, to 66,099,999. Read once |
 | 67,000,000 | Turbo2: the shared network for four goals against `ten-ending-4`, 40,000 whole games each, to 67,039,999. Read once |
-| 68,000,000 | Turbo2: which way round the app should ask its new network, to 68,999,999 |
+| 68,000,000 | Turbo2: which way round the app should ask its new network, to 69,099,999 |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

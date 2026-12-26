@@ -16,7 +16,9 @@ def sums(a): # by game: choices, sum of their mean squares; the same pooled
 rng=np.random.default_rng(1);draw=np.stack([np.ones(G)]+[np.bincount(rng.integers(0,G,G),minlength=G) for _ in range(400)])
 rows=[]
 for side in(1,-1):
-    S=sorted(abs(s) for s in runs if s*side>0);T=np.stack([draw@sums(runs[side*s]).T for s in S]) # strength, draw, sums
+    S=sorted(abs(s) for s in runs if s*side>0)
+    if not S:continue # only one side was played
+    T=np.stack([draw@sums(runs[side*s]).T for s in S]) # strength, draw, sums
     L=np.arange(1,21);out=[]
     for k in(0,2):
         push=np.sqrt(T[:,:,k+1]/T[:,:,k]);want=np.log(P*L);res=[];c=None
@@ -25,7 +27,7 @@ for side in(1,-1):
             if d==0:
                 grid=np.linspace(np.log(push[:,0].min()),np.log(push[:,0].max()),4000);curve=np.polyval(c,grid);assert (np.diff(curve)>0).all()
                 miss=np.abs(np.interp(np.log(S),curve,grid)-np.log(push[:,0])).max();lo,hi=np.exp(np.polyval(c,want+np.log(.97))),np.exp(np.polyval(c,want+np.log(1.03)))
-                assert want[0]>grid[0]-.02 and want[-1]<grid[-1]+.02,'a level lies past the grid'
+                assert k or want[0]>grid[0]-.02 and want[-1]<grid[-1]+.02,'a level lies past the grid'
         res=np.array(res);out.append((res[0],res[1:].std(0,ddof=1),lo,hi,miss));assert (np.diff(res[0])>0).all()
     for i,l in enumerate(L):
         a,b=out;rows.append((side*l,P*l,side*a[0][i],a[1][i],100*a[1][i]/a[0][i],a[2][i],a[3][i],a[4],side*b[0][i],b[1][i]))

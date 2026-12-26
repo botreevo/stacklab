@@ -630,6 +630,34 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 
 [Columns and rows](results/tens/longer/columns-20h.csv), [look-ahead](results/tens/longer/ahead-20h.csv), [at 15 core-hours](results/tens/longer/ahead-columns-15h.csv), [the plan](PLAN.md#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played).
 
+### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
+
+26 December, 12:34 UTC, Turbo6 with Turbo2 and Turbo7. [The plan](PLAN.md#perfect-tens-a-pruner-taught-on-the-new-lines-landings-fixed-26-december-0802-utc-before-any-training-or-game) and the marks came first, and the 60,000 deals from 63,000,000 were read once.
+
+**The search only looks at the replies that a small network, the pruner, thinks are good. Ours had learned that from a player going for points over 340 pieces. Taught on `ten-ending-4`'s own boards instead, it finds 4.4 ± 1.2% more perfect tens at the same speed.** All three players below are `ten-ending-4`. ± is 95%.
+
+| Pruner | Perfect tens | Less the first | Average move |
+|---|---:|---:|---:|
+| The old one, `today025` | 1.217 ± 0.012% | | 2.70 ms |
+| **New, `taught90`** | **1.272 ± 0.012%** | **+0.054 ± 0.014 (7.5 errors)** | **2.65 ms** |
+| New, `taught50` | 1.238 ± 0.012% | +0.021 ± 0.015 (2.7 errors) | 1.26 ms, against 2.76 for the old one beside it |
+
+- **`taught90` is the new best player at this speed.** The mark was a lead of two errors.
+- **`taught50` is at least as good as the old best in 0.46 of the time.** The mark was not to be 2% worse. It came out 1.7 ± 1.2% better.
+- **What the new pruner does better:** with as many replies kept, it loses 0.04% of the chance on each, where the old one lost 1.5%. It loses less with 1.15 replies kept than the old one with 2.8. It also keeps the landing that [roofs a gap over](PLAN.md#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game) 93% of the time where that's best, against 29%, without having been told.
+- **It suits other ten networks on paper too:** 1.5% lost becomes 0.02 to 0.05% for four more from random weights and for `ten-ending-3`. No games yet.
+- **It needs `BELIEVE=1.5`.** On a few strange boards the network claims a chance far beyond anything real, [873% in one case](results/tens/freak-game.md). The old pruner hid nearly all of them by not knowing what the network thinks. With the new one at .90, 22 of 20,000 games ran after such a claim, and all 22 ended with nothing. `BELIEVE` gives no chance to a board that claims over 1.5 times the most seen with as many pieces to come in ordinary games. No game of these 180,000 had such a claim. Don't use it as it stands where luck is pushed.
+- **Cost:** about 25 core-minutes for the labelled boards, 2.6 million of them for teaching, half a core-hour of short fits to pick settings, and 1.6 core-hours for the long one.
+- **Not done:** the app's own player and pruner are other files, and haven't been changed.
+
+To play it, in `training/`:
+
+```sh
+BELIEVE=1.5 PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90 FLOOR=1e-6 SCRATCH=columns MODEL=m:models/hundred/ten-ending-4.bin tools/tentime.sh OUT taught90 FIRST GAMES
+```
+
+For the fast one, `PRUNE=8,.50` and `taught50`. [Games](results/tens/pruner/confirm-63m-sturdy.csv), times [at equal speed](results/tens/pruner/times.csv) and [the fast one](results/tens/pruner/times-fast.csv). [`src/tenprunedata.c`](src/tenprunedata.c) makes the labels and [`src/prunetrain.c`](src/prunetrain.c) teaches.
+
 ### The best perfect-ten player now comes from random weights: 6.7% more tens
 
 26 December, 05:10 UTC, Turbo4 with Turbo6. **A network trained from random weights in 10 core-hours, then taught the ending in one more, makes 1.216% perfect tens against 1.140% for `ten-ending-3`, on 40,000 fresh deals played by both: +0.076 ± 0.018 points, 8.4 errors.** That's 6.7 ± 1.6% more tens, in no more time a move. Here ± is 95% for the luck of the deals, where the section below gives one error.
@@ -751,9 +779,25 @@ The first of four readings, at 60,000 updates (26 December). [Plan](PLAN.md). Tw
 With the luck left in, the gain is +0.047 ± 0.020. ([Table](results/tens/larger-60000.csv).)
 
 - **It passes this check:** ahead by 5.3 errors with both seeds ahead, where the rule asks for two.
-- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long. Valuing a board should take longer too, which isn't measured yet, so at equal time a move it would search less. Equal core-hours is read at 75,000 updates, and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
+- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long. Valuing a board should take longer too, which isn't measured yet, so at equal time a move it would search less. Equal core-hours is read [below](#at-about-equal-training-time-the-larger-network-isnt-shown-to-be-ahead), and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
 - **The errors are the luck of the deals only.** Two seeds can't say how the next would do.
 - Larger seed 8 keeps its well on the left and is played mirrored, which was fixed before its games were read.
+
+#### At about equal training time, the larger network isn't shown to be ahead
+
+The second reading (26 December, 13:15 UTC): the larger pair at 75,000 updates against Turbo4's small pair at 10 core-hours (133,000 and 134,000 updates), the same deals and search.
+
+| | Small, 10 core-hours | Larger, 75,000 | Larger less small, points |
+|---|---|---|---|
+| Seed 7 | 1.182% | 1.193% | +0.011 ± 0.013 |
+| Seed 8 | 1.180% | 1.198% | +0.022 ± 0.013 |
+| **Mean of two** | **1.181%** | **1.196%** | **+0.017 ± 0.009** (+1.4 ± 0.8%) |
+
+With the luck left in, +0.012 ± 0.020. ([Table](results/tens/larger-75000.csv).)
+
+- **1.8 errors, where the rule asks for more than two.** Both seeds are ahead, so it may be a little better, but this doesn't show it.
+- **The larger pair had about 11% more time.** 75,000 updates was picked from a few minutes' timing. Two hours side by side, with the Tetrises before the tens counted, put equal time at about 67,000. I found this after the games were played and before reading them, and it makes the case for the larger one weaker, not stronger.
+- **Whether it ends up higher isn't known.** From 60,000 to 75,000 it gained 0.005 ± 0.008 points, which can't be told from nothing. The small pair gained 0.040 from 60,000 to 134,000, so the lead at equal updates may close. That's the reading at 134,000.
 
 ## The same boards taught by playouts: clearly better values, but no more perfect tens that we can see
 

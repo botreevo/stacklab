@@ -102,6 +102,14 @@ static float laterWorth;
 #if GUESTS
 #include "guests.h"
 #endif
+#if TEN // CLAIMCAP=1, for a network named with b: only: with 12 or more to come a claim of a ten over what is ever true counts as next to nothing, each way round by itself (app-luck/ten-ending-4/README.md)
+static float underCap(float z,int n){
+ static float most[CAP+1];static int on=-1;if(on<0){on=getenv("CLAIMCAP")!=0;static const double N[]={12,17,25,38,55,75,100},C[]={.15,.09,.055,.035,.0235,.0155,.0085};
+  for(int k=0;k<=CAP;k++){most[k]=1e9;if(!on||k<12)continue;int i=0;while(i<5&&k>=N[i+1])i++;double a=(k-N[i])/(N[i+1]-N[i]);most[k]=(1-a)*log(C[i])+a*log(C[i+1])-log(12.25)+TENSHIFT;}}
+ return z>most[n]?TENFLOOR:z;}
+#else
+#define underCap(z,n) (z)
+#endif
 #ifdef ONE_OF // of several networks only this one is asked, and a program that includes this file changes which
 static int oneOf;
 #endif
@@ -151,7 +159,7 @@ static float value(Board b,int h){
 #endif
   if(!MOST)total+=v;else if(!j||v>total)total=v;
 #else
-  if(reflect[j]==2){float v1=network(&b,j,&c),v2=network(&m,j,&c);total+=1000.f*(v1>v2?v1:v2);}
+  if(reflect[j]==2){float v1=underCap(network(&b,j,&c),h),v2=underCap(network(&m,j,&c),h);total+=1000.f*(v1>v2?v1:v2);}
   else total+=1000.f*network(reflect[j]?&m:&b,j,&c);
 #if LATER
   if(laterWorth)total+=laterWorth*probability(nets+j,&c);

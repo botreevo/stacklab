@@ -400,6 +400,22 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **It holds** if the four's mean is ahead of `d1` by more than two standard errors, where the error covers the spread between the seeds as well as the luck of the deals.
 - **Second reading:** each at its own 10 core-hours, about 220,000 updates, as one more point on the curve.
 
+**Read 26 December, 08:20 UTC, by Turbo5: the recipe holds on fresh seeds.** Seeds 9 to 12 at 133,000 updates make 0.032 points more than `d1`, 2.5 errors, where the mark was two. Perfect tens in %, same search and deals, luck out. ± here is one standard error for the luck of the deals:
+
+| Seed | Perfect tens | Less `d1` |
+|---|---:|---:|
+| 9, mirrored | 1.147 ± 0.010 | +0.015 ± 0.013 |
+| 10 | 1.160 ± 0.010 | +0.028 ± 0.013 |
+| 11, mirrored | 1.163 ± 0.010 | +0.030 ± 0.013 |
+| 12 | 1.185 ± 0.010 | +0.053 ± 0.013 |
+| **Mean of the four, the recipe's figure** | **1.164 ± 0.010, seeds and deals** | **+0.032 ± 0.013, seeds and deals** |
+
+- **The error with the seeds in it** is 0.0099 for the deals and 0.0079 for the seeds' own spread (0.016 between seeds), added as squares. The spread has some of the deals' luck in it already, so this is a little too wide.
+- **All four are ahead of `d1`,** though seed 9 by only 1.2 errors.
+- **It's less than seeds 7 and 8 showed:** the four are 0.016 ± 0.008 points behind their 1.181 by the deals alone, and 0.016 ± 0.016 with the seeds' spread. So +0.047 was probably a little lucky, and 0.03 is the fairer figure for what the recipe gives over `d1`.
+- **Against today's player** it isn't read here, as that has the ending taught and these don't.
+- [Figures](results/tens/from-scratch-fresh-seeds.csv). They go on to their own 10 core-hours for the second reading.
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
 **Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).
@@ -1639,6 +1655,17 @@ By Turbo7, asked by the coordinator. Turbo6 teaches a new pruner on `ten-ending-
 - **Twice:** with everything else equal, and at equal time. For that the pruner's share comes down from .95 until 200 games, timed by turns with the plain player on a quiet machine, take no more than 1.02 times as long.
 - **Reported:** how many more landings are searched, and the time a move.
 - **The mark:** it passes if the player at equal time makes more tens by over two errors. Then fresh deals decide. If only the first passes, it isn't worth its time at this speed, and may be with `fourth40`. The error should be about 0.6% of the tens, so a gain under about 1.2% won't show.
+
+## Perfect tens: a pruner taught on the new line's landings (fixed 26 December, 08:05 UTC, before any training or game)
+
+Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the landing that roofs a gap over](#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game). Today's pruner learned from a points player of 340 pieces. It has never been told what a ten is worth, nor seen a network from random weights play.
+
+- **Labels:** [`src/tenprunedata.c`](src/tenprunedata.c). `ten-ending-4` plays its own games without search, its board mirrored for its left well, and every landing of all seven pieces is valued by it on boards the search would ask about: up to three landings on from the game. A landing's label is the % of the piece's best chance that it loses. A piece counts for what its best landing is worth. The deals are the program's own, and none is used by any test.
+- **Fit:** [`src/prunetrain.c`](src/prunetrain.c) with `WORTH=1`, the same size and speed, from `tetris-only-1-by-losses-3-medium.net`. On a first look at 60,000 boards that one already loses 1.09% of the chance where today's loses 1.49%, at equal landings kept, but it's as blind to roofs. Four short fits pick the softness of the labels and the weight on what's lost, on boards kept apart for that. One long fit follows, 40,000 steps.
+- **First test, without games:** the chance lost to pruning at equal landings kept (today's at .95, at most 8), on fresh games of the same kind, and on Turbo7's boards from `ten-ending-4`'s searched games on 61,020,000 to 61,039,999 by `src/tenpruned.c`. **The marks:** less lost over all boards by more than two errors, and the loss just before a roof at least halved, from 2.78% to 1.39% or less, with no more lost than today's on boards without a gap. If the first fails, there are no games.
+- **Games:** 61,000,000 to 61,019,999, with `today025` and `FLOOR=1e-6`, paired with `ten-ending-4`'s stored games there and with Turbo7's rule that always keeps a roof. They're development deals here. Equal time: the new pruner's share is set so that 200 games by turns take at most 1.02 times as long.
+- **The mark for games:** a lead over plain `ten-ending-4` of more than two errors. Then it's a candidate, for fresh deals. Against the rule the same: if neither leads by two errors, the rule is simpler and wins the tie. Both together are played only if each leads plain.
+- **My guess:** the loss on paper falls by a third, and games gain 1 to 2% of the rate. That's about the error of 20,000 deals, so level is likely.
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
@@ -6808,6 +6835,29 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04. The spread is given beside the error. A winner here is a candidate for fresh deals, not a claim.
 - **What I expect:** little. From `d1` look-ahead made better players without search per update but not per hour, and with search showed no clear gain. These networks are less far along, which is the reason to try.
 - **Time:** 15 core-hours at about 05:50 UTC, 20 at about 11:15. A network's 20,000 games take about 1.8 core-hours.
+
+**At 15 core-hours (08:32 UTC, Turbo6 played the games): nothing stops, and the reading at 20 decides as planned.** One standard error, two seeds a mean ([numbers](results/tens/longer/ahead-columns-15h.csv)):
+
+| 20,000 deals, `today` | Seed 7 | Seed 8 | Mean | Less the controls |
+|---|---:|---:|---:|---:|
+| Rows, more of the same (controls) | 1.184% | 1.184% | 1.184 ± 0.007% | |
+| Rows, look-ahead | 1.166% | 1.182% | 1.174 ± 0.007% | -0.008 ± 0.009 |
+| Columns, more of the same | 1.205% | 1.216% | 1.211 ± 0.008% | +0.027 ± 0.009 |
+
+- **Look-ahead** is behind by 0.9 errors, and both seeds are behind. That isn't the two errors that would stop it.
+- **The controls** have gained 0.004 ± 0.009 points since 10 core-hours, after 0.040 between 5 and 10.
+- **Columns** have gained 0.025 ± 0.009 since 10, where they were level with rows. That's 2.9 errors, as is their lead over the rows, but this isn't the reading that decides, and both seeds' games are on the same deals each time.
+
+**Added 08:34 UTC, after the reading at 15 and before any network at 20 core-hours was read.** The coordinator asked for the second block and for what follows, so that neither is chosen after the fact.
+
+- **Order of play:** columns 7 and 8 and rows 7 and 8 first, on the 20,000 deals from 50,000,000 and on the 20,000 from 50,020,000, look-ahead last and on the first block only. Turbo4 plays its two rows networks on the first block itself.
+- **Columns against rows at 20:** the lead was noticed on the first block, so the second one decides. **Columns hold** if the mean of their two seeds leads the rows' by over two errors on both blocks, each read alone. Leading on both by less, or by two errors on one only, leaves it open. Otherwise they're level, and rows only stays the simpler choice. Both blocks together give the size. The second block has been read once, at 10 core-hours, where columns led by 0.005 ± 0.009.
+- **Do columns still gain?** Their mean at 20 less at 10, on each block and on both. The same for rows.
+- **If columns hold, all four of my cores go to columns by the plain recipe:**
+  - Seeds 7 and 8 go on from 140,000 updates to 214,000, 30 core-hours. **Still gaining** if their mean on both blocks is over two errors above their mean at 20.
+  - Two fresh seeds, 9 and 10, from random weights to 140,000 updates. They're read whatever they look like without search, unless a run breaks. **The shape is better** if the mean of these two alone leads rows 7 and 8 at 20 by over two errors on both blocks together. Rows only gets no fresh seeds here, so this still rests on two of those.
+- **If columns don't hold,** none of that starts, and the cores wait for the coordinator.
+- **Luck:** the largest single figure of each set is looked at first. If any is over 0.05, all sets are read by [`tensturdy.py`](tools/tensturdy.py), as on the second block before.
 
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 

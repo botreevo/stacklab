@@ -1,0 +1,25 @@
+what,networks,percent_points,se,errors
+ahead15,ahead-7-157000,1.1656,0.0086,135.5
+ahead15,ahead-8-148000,1.1819,0.0092,129.2
+ahead15,mean,1.1738,0.0066,176.7
+rows15,rows-7-207000,1.1838,0.0098,120.6
+rows15,rows-8-207000,1.1836,0.0101,116.9
+rows15,mean,1.1843,0.0074,159.2
+columns15,columns-7-103000,1.2046,0.0096,125.5
+columns15,columns-8-103000,1.2162,0.0101,120.1
+columns15,mean,1.2107,0.0076,160.0
+rows10,rows7h10,1.1822,0.0100,117.9
+rows10,rows8h10,1.1799,0.0099,119.5
+rows10,mean,1.1807,0.0075,158.1
+columns10,cols7h10,1.1979,0.0100,119.5
+columns10,cols8h10,1.1692,0.0102,115.0
+columns10,mean,1.1838,0.0077,154.6
+d1,d1,1.1310,0.0081,140.0
+ahead15 less rows15,means,-0.0080,0.0091,-0.9
+columns15 less rows15,means,0.0266,0.0091,2.9
+ahead15 less rows10,means,-0.0050,0.0090,-0.6
+rows15 less rows10,means,0.0035,0.0086,0.4
+columns15 less columns10,means,0.0254,0.0087,2.9
+ahead15 less d1,means,0.0428,0.0100,4.3
+rows15 less d1,means,0.0500,0.0108,4.6
+columns15 less d1,means,0.0769,0.0110,7.0

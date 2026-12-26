@@ -16,6 +16,7 @@
    tenrival quarrels OLD.bin NEW.bin FIRST GAMES SHARE OUT       hunts with even pieces led by B (even numbers) and A (odd), no search. Where A's and B's favourites differ within the first 45 pieces, and not only as mirror images,
      it's kept with chance 1 in SHARE, whatever the claims. OUT: boards for src/tentime.c's FROM, two a quarrel: pos its number (the last six digits of the game x 100 + piece), landing 0 A's and 1 B's, each turned so that the lower edge column is on the right
      (level: the way round C claims more for). Standard output: pos,led,to come after it,A's landing as A and as B claim it x 12.25,B's landing the same
+   SHOWN=6,2,3,4: these rivals in `wild` and `jumps` in place of 0, 2, 3 and 4
    Build as src/tenboth.c. TEN_TABLE for all but says */
 #define INSIDE
 #include "tenpick.c"
@@ -35,7 +36,7 @@ int main(int argc,char**argv){
    if(!dead(&x,n)&&n>=9&&n==q[0]){v[0]=v[1]=ask(w,&x,n);if(n<=20){double s=0;for(int p=0;p<7;p++){Board a[MAXC];int m=choices(&x,p,a);float t=0;for(int i=0;i<m;i++)t=fmaxf(t,ask(w,a+i,n-1));s+=t;}v[2]=v[3]=v[4]=s/7;}}
    fwrite(v,4,5,o);}
   assert(!fclose(o));return 0;}
- static const int all[4]={0,2,3,4};
+ static int all[4]={0,2,3,4};if(getenv("SHOWN"))assert(sscanf(getenv("SHOWN"),"%d,%d,%d,%d",all,all+1,all+2,all+3)==4);
  if(!strcmp(argv[1],"wild")){
   static Net judge[6];static Table judged[6];int judges=0,every=atoi(argv[4]);long looked=0;for(char*s=strtok(argv[5],",");s;s=strtok(0,",")){FILE*f=fopen(s,"rb");assert(f&&fread(judge+judges,sizeof*judge,1,f)==1&&fgetc(f)==EOF);fclose(f);build(judge+judges,judged+judges);judges++;}
   for(int p=6;p<argc;p++){char name[500];snprintf(name,500,"%s.claims",argv[p]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[p]);FILE*f=fopen(name,"rb");assert(c&&f);float q[3];uint16_t r[20];

@@ -856,6 +856,23 @@ With the luck left in, +0.049 ± 0.019 and +0.028 ± 0.019. ([Table](results/ten
 - **Two seeds, and the errors are the luck of the deals only.** They can't say how the next would do.
 - **These are the old pruner's numbers.** Both sizes are being played again with the new one, and that decides what to build on.
 
+#### The new pruner agrees: 2.2% more tens at about equal training time
+
+26 December, 21:49 UTC. The same networks on the same 20,000 deals from 50,000,000, all by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), [marks fixed first](PLAN.md). Luck as `tensturdy.py` counts it. These aren't to be set against the tables above.
+
+| | Small, 281,000 updates | Larger, 134,000 | Larger less small, points |
+|---|---|---|---|
+| Seed 7 | 1.245% | 1.264% | +0.019 ± 0.012 |
+| Seed 8 | 1.249% | 1.286% | +0.035 ± 0.013 |
+| **Mean of two** | **1.247%** | **1.275%** | **+0.027 ± 0.009** (+2.2 ± 0.7%) |
+
+With the luck left in, +0.029 ± 0.020. With all of the luck counted, as in `tentime.py`, +0.028 ± 0.009. ([Table](results/tens/larger-new-pruner.csv).)
+
+- **The mark is met:** 3.0 errors, both seeds ahead. It's the second reading of these four networks on these deals, not an independent one.
+- **Not yet at equal time a move.** That's next, with the larger one's search narrowed.
+- **The larger pair is still rising:** 1.248% at 60,000 updates, 1.275% at 134,000, +0.026 ± 0.009.
+- **The larger seed 8 is the better one,** at 1.286 ± 0.010%. It's being taught the last pieces, to play against `ten-ending-4`. It was picked on these deals, which flatters it.
+
 ### Perfect tens: letting the learning rate fall gains nothing that shows
 
 Read 26 December, 14:39 UTC. [Plan](PLAN.md). Turbo4's two rows-only networks from random weights, carried on two ways to 281,000 updates, about 20 core-hours: at the same rate as before (Turbo4's own), and with the rate falling in a straight line to a tenth, from 136,000 updates for seed 7 and 124,000 for seed 8. Today's full search, 20,000 deals from 50,000,000, luck out, no ending taught.

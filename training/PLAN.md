@@ -1680,6 +1680,18 @@ By Turbo6, asked by the coordinator. Averages of networks gained [6% without sea
 - **With search, averaging gains little even when the networks were trained apart from the first weight.** Turbo5's four with search made less than `d1`. Two results can't say that no average helps.
 - The three were timed on 100 games each, one job at a time, in two rounds that agree within 1.5%. [Rates](results/tens/averages/rows-apart-search.csv), [differences](results/tens/averages/rows-apart-search-pairs.csv), by [`tenrowsaverage.py`](tools/tenrowsaverage.py).
 
+## A second development block: how much did the first flatter? (fixed 26 December, 03:57 UTC, before any of its games was read)
+
+By Turbo6, asked by the coordinator. Everything for perfect tens with search is chosen on the same 20,000 deals from 50,000,000, read some thirty times by now. What wins there is partly what suits those deals.
+
+- **Deals:** 20,000 from 50,020,000, never used. Today's search, without `FLOOR`, luck out, by [`tentime.py`](tools/tentime.py).
+- **Players:** `d1`, then rows only 7 and 8 and columns 7 (mirrored) and 8, all four at 10 core-hours, none with the ending taught. Read once, when all five are in, or at 06:00 UTC with those that are.
+- **1. How much the first block flattered them:** each one's lead over `d1` there less its lead here, and the mean of the four. Columns 7 was picked as the best of the four on the first block, so it's the one to watch.
+- **2. Rows against columns:** the mean of the two seeds of each, on this block alone. One shape is ahead if it leads by over two errors. If not, they're level as far as 20,000 games show, and rows only stays the simpler choice.
+- **3. From scratch against `d1`:** the mean of the four on this block alone, as the claim. Both blocks together are given as well, for size.
+- **What it can't show:** two seeds a shape. The errors are for the luck of the deals and say nothing of how other seeds would do.
+- **Expected:** the four lead `d1` by about 0.04 points here, against 0.051 on the first block. Rows and columns level.
+
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
 **Not run (dropped by the coordinator, 25 December, 20:18 UTC):** Turbo3 found no reason to swap networks in the app. No hunt of it was played but 60 to test the program. `DEALMODEL` and `TWIN` work, if it's wanted later.

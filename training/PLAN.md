@@ -1761,6 +1761,8 @@ Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the la
 
 [Games](results/tens/pruner/games-61m-sturdy.csv), [times](results/tens/pruner/times.csv).
 
+**Confirmed (read 12:34 UTC, once): `taught90` leads by 0.054 ± 0.007, 7.5 errors, and `taught50` by 0.021 ± 0.008.** Both marks are passed: the 95% interval of `taught50`'s lead is +0.006 to +0.036, where -0.025 was allowed. The largest luck figure of a game was 0.032, and no game had a wild claim. Turbo2 played 10,000 of the deals, and 250 of those repeat exactly here. [Results](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half).
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

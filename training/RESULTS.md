@@ -614,6 +614,34 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 
 Data: [with search](results/tens/better-network-search.csv), [the look-ahead networks with search](results/tens/look-ahead-targets-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
 
+### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
+
+26 December, 12:34 UTC, Turbo6 with Turbo2 and Turbo7. [The plan](PLAN.md#perfect-tens-a-pruner-taught-on-the-new-lines-landings-fixed-26-december-0802-utc-before-any-training-or-game) and the marks came first, and the 60,000 deals from 63,000,000 were read once.
+
+**The search only looks at the replies that a small network, the pruner, thinks are good. Ours had learned that from a player going for points over 340 pieces. Taught on `ten-ending-4`'s own boards instead, it finds 4.4 ± 1.2% more perfect tens at the same speed.** All three players below are `ten-ending-4`. ± is 95%.
+
+| Pruner | Perfect tens | Less the first | Average move |
+|---|---:|---:|---:|
+| The old one, `today025` | 1.217 ± 0.012% | | 2.70 ms |
+| **New, `taught90`** | **1.272 ± 0.012%** | **+0.054 ± 0.014 (7.5 errors)** | **2.65 ms** |
+| New, `taught50` | 1.238 ± 0.012% | +0.021 ± 0.015 (2.7 errors) | 1.26 ms, against 2.76 for the old one beside it |
+
+- **`taught90` is the new best player at this speed.** The mark was a lead of two errors.
+- **`taught50` is at least as good as the old best in 0.46 of the time.** The mark was not to be 2% worse. It came out 1.7 ± 1.2% better.
+- **What the new pruner does better:** with as many replies kept, it loses 0.04% of the chance on each, where the old one lost 1.5%. It loses less with 1.15 replies kept than the old one with 2.8. It also keeps the landing that [roofs a gap over](PLAN.md#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game) 93% of the time where that's best, against 29%, without having been told.
+- **It suits other ten networks on paper too:** 1.5% lost becomes 0.02 to 0.05% for four more from random weights and for `ten-ending-3`. No games yet.
+- **It needs `BELIEVE=1.5`.** On a few strange boards the network claims a chance far beyond anything real, [873% in one case](results/tens/freak-game.md). The old pruner hid nearly all of them by not knowing what the network thinks. With the new one at .90, 22 of 20,000 games ran after such a claim, and all 22 ended with nothing. `BELIEVE` gives no chance to a board that claims over 1.5 times the most seen with as many pieces to come in ordinary games. No game of these 180,000 had such a claim. Don't use it as it stands where luck is pushed.
+- **Cost:** about 25 core-minutes for the labelled boards, 2.6 million of them for teaching, half a core-hour of short fits to pick settings, and 1.6 core-hours for the long one.
+- **Not done:** the app's own player and pruner are other files, and haven't been changed.
+
+To play it, in `training/`:
+
+```sh
+BELIEVE=1.5 PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90 FLOOR=1e-6 SCRATCH=columns MODEL=m:models/hundred/ten-ending-4.bin tools/tentime.sh OUT taught90 FIRST GAMES
+```
+
+For the fast one, `PRUNE=8,.50` and `taught50`. [Games](results/tens/pruner/confirm-63m-sturdy.csv), [times](results/tens/pruner/times.csv). [`src/tenprunedata.c`](src/tenprunedata.c) makes the labels and [`src/prunetrain.c`](src/prunetrain.c) teaches.
+
 ### The best perfect-ten player now comes from random weights: 6.7% more tens
 
 26 December, 05:10 UTC, Turbo4 with Turbo6. **A network trained from random weights in 10 core-hours, then taught the ending in one more, makes 1.216% perfect tens against 1.140% for `ten-ending-3`, on 40,000 fresh deals played by both: +0.076 ± 0.018 points, 8.4 errors.** That's 6.7 ± 1.6% more tens, in no more time a move. Here ± is 95% for the luck of the deals, where the section below gives one error.

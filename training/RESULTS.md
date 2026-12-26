@@ -763,9 +763,25 @@ The first of four readings, at 60,000 updates (26 December). [Plan](PLAN.md). Tw
 With the luck left in, the gain is +0.047 ± 0.020. ([Table](results/tens/larger-60000.csv).)
 
 - **It passes this check:** ahead by 5.3 errors with both seeds ahead, where the rule asks for two.
-- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long. Valuing a board should take longer too, which isn't measured yet, so at equal time a move it would search less. Equal core-hours is read at 75,000 updates, and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
+- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long. Valuing a board should take longer too, which isn't measured yet, so at equal time a move it would search less. Equal core-hours is read [below](#at-about-equal-training-time-the-larger-network-isnt-shown-to-be-ahead), and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
 - **The errors are the luck of the deals only.** Two seeds can't say how the next would do.
 - Larger seed 8 keeps its well on the left and is played mirrored, which was fixed before its games were read.
+
+#### At about equal training time, the larger network isn't shown to be ahead
+
+The second reading (26 December, 13:15 UTC): the larger pair at 75,000 updates against Turbo4's small pair at 10 core-hours (133,000 and 134,000 updates), the same deals and search.
+
+| | Small, 10 core-hours | Larger, 75,000 | Larger less small, points |
+|---|---|---|---|
+| Seed 7 | 1.182% | 1.193% | +0.011 ± 0.013 |
+| Seed 8 | 1.180% | 1.198% | +0.022 ± 0.013 |
+| **Mean of two** | **1.181%** | **1.196%** | **+0.017 ± 0.009** (+1.4 ± 0.8%) |
+
+With the luck left in, +0.012 ± 0.020. ([Table](results/tens/larger-75000.csv).)
+
+- **1.8 errors, where the rule asks for more than two.** Both seeds are ahead, so it may be a little better, but this doesn't show it.
+- **The larger pair had about 11% more time.** 75,000 updates was picked from a few minutes' timing. Two hours side by side, with the Tetrises before the tens counted, put equal time at about 67,000. I found this after the games were played and before reading them, and it makes the case for the larger one weaker, not stronger.
+- **Whether it ends up higher isn't known.** From 60,000 to 75,000 it gained 0.005 ± 0.008 points, which can't be told from nothing. The small pair gained 0.040 from 60,000 to 134,000, so the lead at equal updates may close. That's the reading at 134,000.
 
 ## The same boards taught by playouts: clearly better values, but no more perfect tens that we can see
 

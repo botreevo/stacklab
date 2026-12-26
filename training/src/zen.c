@@ -526,6 +526,13 @@ static int tenStart(void){
 #ifndef KINDDEALS
 #define KINDDEALS 0
 #endif
+// EVENDEALS=1, with KINDDEALS: the power is 0 in every game, so the deals are even ones, the same as without KINDDEALS. For TENAHEAD on even deals.
+#ifndef EVENDEALS
+#define EVENDEALS 0
+#endif
+#if TEN && !KINDDEALS && (TENAHEAD || EVENDEALS)
+#error "TENAHEAD and EVENDEALS do nothing without KINDDEALS=1"
+#endif
 #if KINDDEALS
 static float kindPower[Streams];
 // TENAHEAD=n, with TEN and KINDDEALS: a landing is worth the mean over the next piece of its best reply, n pieces on, and not what the network says of it. That picks the moves
@@ -607,8 +614,13 @@ static Board kindMove(int i,int j,const Board *b){
  for(int q=0;q<7;q++){seven[q]=move(*b,q,b->horizon-1);chance[q]=seven[q].finished?0:forecast(seven[q],b->horizon-1,NULL)/TENPAY;mean+=chance[q]/7.;}
 #endif
  for(int q=0;q<7;q++)sum+=odds[q]=mean>0?pow(chance[q]/mean,kindPower[j]):1;
- double r=uniform(&stream[j])*sum;int k=-1;
+ int k=-1;
+#if EVENDEALS
+ k=nextPiece(&stream[j]);
+#else
+ double r=uniform(&stream[j])*sum;
  for(int q=0;q<7;q++)if(odds[q]>0){k=q;if((r-=odds[q])<0)break;}
+#endif
  kindMean[i]=mean;kindRatio[i]=sum/7/odds[k];return seven[k];
 }
 #endif
@@ -684,7 +696,7 @@ static void collect(void){
   if(death[i]){
    a=(Board){0};phase[j]=tenStart();
 #if KINDDEALS
-   kindPower[j]=uniform(&donors);
+   kindPower[j]=EVENDEALS?0:uniform(&donors);
 #endif
   }
 #elif LINESLEFT

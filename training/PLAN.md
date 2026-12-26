@@ -400,6 +400,22 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **It holds** if the four's mean is ahead of `d1` by more than two standard errors, where the error covers the spread between the seeds as well as the luck of the deals.
 - **Second reading:** each at its own 10 core-hours, about 220,000 updates, as one more point on the curve.
 
+**Read 26 December, 08:20 UTC, by Turbo5: the recipe holds on fresh seeds.** Seeds 9 to 12 at 133,000 updates make 0.032 points more than `d1`, 2.5 errors, where the mark was two. Perfect tens in %, same search and deals, luck out. ± here is one standard error for the luck of the deals:
+
+| Seed | Perfect tens | Less `d1` |
+|---|---:|---:|
+| 9, mirrored | 1.147 ± 0.010 | +0.015 ± 0.013 |
+| 10 | 1.160 ± 0.010 | +0.028 ± 0.013 |
+| 11, mirrored | 1.163 ± 0.010 | +0.030 ± 0.013 |
+| 12 | 1.185 ± 0.010 | +0.053 ± 0.013 |
+| **Mean of the four, the recipe's figure** | **1.164 ± 0.010, seeds and deals** | **+0.032 ± 0.013, seeds and deals** |
+
+- **The error with the seeds in it** is 0.0099 for the deals and 0.0079 for the seeds' own spread (0.016 between seeds), added as squares. The spread has some of the deals' luck in it already, so this is a little too wide.
+- **All four are ahead of `d1`,** though seed 9 by only 1.2 errors.
+- **It's less than seeds 7 and 8 showed:** the four are 0.016 ± 0.008 points behind their 1.181 by the deals alone, and 0.016 ± 0.016 with the seeds' spread. So +0.047 was probably a little lucky, and 0.03 is the fairer figure for what the recipe gives over `d1`.
+- **Against today's player** it isn't read here, as that has the ending taught and these don't.
+- [Figures](results/tens/from-scratch-fresh-seeds.csv). They go on to their own 10 core-hours for the second reading.
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
 **Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).

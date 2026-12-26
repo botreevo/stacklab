@@ -6905,6 +6905,8 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **If the shared pair is still rising** (its last 4,000 updates gave tens or 340 without search over two errors), going on is worth it, and I'll say what it costs. A look without search at 4,000 and 8,000 changes nothing.
 - **What I expect:** endless gains most, several times its life, as a network of this shape trained only by its own games for 12,000 updates played a billion pieces without dying. 340 gains about 0.05, tens a few per cent. The shared pair ends about 1% behind the pair alone at 340 and doesn't reach `d1` at tens, which had far more training for that one goal.
 
+**Read 26 December, 09:05 UTC, once.** Sharing costs nothing much by the marks: 340 -0.034 ± 0.014 Tetrises (-0.1%), tens -1.4 ± 0.8%, endless not told apart, with 8 deaths against 1. Against today's best the shared pair is 0.8% behind at 340 and 5.3% at tens. It's still rising by the mark ([results](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records)).
+
 ## Perfect tens from random weights: a falling rate, and a larger network (fixed 26 December, 02:04 UTC, before any of it was trained)
 
 Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) and states. One core a run, seeds 7 and 8 of each.

@@ -7359,6 +7359,13 @@ The coordinator's question. Tonight's two taught networks play 340 pieces, endle
 
 **Two of the three miss (17:27 UTC), so by these marks it's not worth teaching.** 340 has 95.9%, endless 0.23 of the life, 10,000 pieces 98.5%. [The table](RESULTS.md#three-goals-without-perfect-tens-dont-fit-this-shared-layer-either).
 
+**The same for a layer twice as wide (added 20:38 UTC, before it was taught to the end).** Turbo1 is teaching seed 2 again with 128 units instead of 64. The same games, teachers and marks as in the table. What's different, as there is one seed:
+
+- **Its fair partner is the narrow seed 2,** which was taught on the same boards. That narrow one had 96.0% at 340, 0.35 of the endless life and 98.8% at 10,000 pieces, so the gain is read against those, not against the mean.
+- **A pass is a hint.** One seed can pass by luck, above all on the endless life, where seeds 1 and 2 were a factor of 2 apart. It would call for a second seed, not for self-play yet.
+- **A miss at 340 is firmer:** the two narrow seeds were within 0.2% of each other there.
+- **The programs were checked first:** the narrow seed 2 with 64 idle units added plays the same endless replays as without them, to the last digit.
+
 **Step 2, self-play:** `GOALS_="t340 ten live long" tools/together.sh WORK joint SEED 60000 …`, a tens game never given up. **Gate at 20,000 updates:** tens and 340 with search, on the same deals and blocks as after step 1, both ahead of step 1 in the mean of the two seeds. If one isn't, I stop and say so.
 
 **Step 3, with search, once, at 60,000 updates.** The marks are the table's above, each for the mean of two seeds:

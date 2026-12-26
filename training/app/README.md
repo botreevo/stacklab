@@ -431,7 +431,7 @@ Pieces to a finish, on the same deals in each column, both rules on for all thre
 
 20,000 fresh games of each kind. Against the 340-piece network it saves 1.9 ± 0.2 pieces from an empty board, where 1.5 was asked, and 17.7 ± 0.4 from careless ones. Against the one delivered first it saves another 2.0 ± 0.3 on careless boards. A second seed trained as long came out level with it. The careless boards are made up: 5 to 25 landings drawn with a chance of bad ones, by a network and not by people.
 
-**These files replaced the first ones on 26 December, 04:10 UTC.** `told` and `base` are the same. The weights, `honest_base`, the empty boards and the test boards' numbers are new. The test boards and pieces are the same 40.
+**These files replaced the first ones on 26 December, 04:06 UTC.** `told` and `base` are the same. The weights, `honest_base`, the empty boards and the test boards' numbers are new. The test boards and pieces are the same 40.
 
 ### Which number says what a move costs
 

@@ -348,6 +348,17 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 **Read 26 December, 05:10 UTC: it's the new best.** The pick makes 1.216 ± 0.014%, `ten-ending-3` 1.140 ± 0.011%, both 95%: +0.076 ± 0.018, 8.4 errors where the rule asked for more than three. With no luck taken out it's +0.123 ± 0.039, 6.1 errors. Turbo6's 26,000 deals and my 14,000 agree: +0.067 ± 0.022 and +0.094 ± 0.030. Over all 100,000 deals, for size only, +0.074 ± 0.011. It's [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin). [Results](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens).
 
+**The new network with the wider search (fixed 26 December, 05:12 UTC, before any of its games with that search).** Asked by the coordinator. The strongest player is `fourth40` with `ten-ending-3`, [1.184%](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move).
+
+- **The challenger:** `ten-ending-4.bin`, mirrored, its own build, with `fourth40` as it stands in [`tentime.txt`](tools/tentime.txt) and `FLOOR=1e-6`. Nothing is tuned, and there are no development games first.
+- **The rival:** `ten-ending-3.bin` with `fourth40`, no floor, its stored games. I know its figure: 1.184 ± 0.006%.
+- **The deals:** 56,000,000 to 56,039,999, the rival's own. The new network has never seen them and nothing of it was picked on them. Luck counted by [`tensturdy.py`](tools/tensturdy.py), both sides.
+- **It's the strongest player if** it leads by more than three standard errors. Read once, when all 40,000 are in. If some of the rival's stored games can't be found, they're played again with the same settings.
+- **Time a move is measured, not limited:** both on the same 200 games from 59,500,000, one job at a time, by turns, twice, and the rival with the floor too. It's named with its time. If it's over 1.05 times the rival's, that's said beside the result.
+- **Beside it, deciding nothing:** the lead with no luck taken out.
+- **Who plays:** blocks of 2,000, me from 56,020,000 on first. Turbo6 may join from about 09:30.
+- **Expected:** a lead of 0.05 to 0.08 points. The error should be near 0.009.
+
 **Does a network claim far too much on boards it had given up? Hardly ever, and mostly it claims too little** (asked by the coordinator, 04:19 UTC, from games already read). A game counts once its claim has been under 1 in 10,000 with over 12 to come. Then, the first time it's back over a mark: what the network claims, and what those games came to. [All twelve networks](results/tens/revived-boards.csv), by [`tenrevived.py`](tools/tenrevived.py).
 
 | | Games | Back over 1 in 1,000 | Claimed there | Came to | Largest claim, over 12 to come |

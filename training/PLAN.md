@@ -356,7 +356,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 | Rows only, seeds 7 and 8 | 40,000 | 2,214 | 0.0011 | 0.0021 | 0.006 |
 | Columns, seeds 7 and 8 | 40,000 | 2,012 | 0.0011 | 0.0023 | 0.007 |
 
-- **One wild game** in the pick's 60,000 on 57,000,000 and 20,000 of development, and none in the 120,000 development games I have of other networks from random weights, nor in `ten-ending-3`'s 60,000. One case can't say whether networks from scratch are more prone to it.
+- **One wild game** in the pick's 60,000 on 57,000,000 and 20,000 of development, and none in the 180,000 development games I have of nine other networks from random weights, nor in `ten-ending-3`'s 60,000. One case can't say whether networks from scratch are more prone to it.
 - **The board:** a tower of 14 to 15 rows at the right edge, standing over the covered well, with nearly four rows ready underneath and no Tetris yet with 86 to come. The claim passes 0.03 when a piece lies flat on top. Few games that tall go on, so training hardly ever shows one. That's the likely cause, not a tested one.
 - **What it can cost:** the search only leans towards such a board when one is in reach, and that takes a game that's lost anyway. If the player goes into the app, the chance shown should be capped, for instance at the largest the network ever gives with that many pieces to come.
 - **What this can't see:** wild claims on boards the search looked at and didn't play.

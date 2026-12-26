@@ -7177,6 +7177,13 @@ Turbo5, asked by the coordinator. `ten-ending-4` has learned only from its own t
 
 **What I expect:** the wrecks get much better in all four, most with 50%. Perfect tens fall by 1 to 2% by the lower edge and more with `mirror50`, which has to learn everything twice.
 
+**Added 15:22 UTC, with the arms at about 6,000 updates and nothing but their claims at 4,000 seen.** The app now gets [the average of `ten-ending-2` and `ten-ending-4`](app-luck/ten-both/README.md), so that's the rival. The marks above stay. The pick is worth a place in the app if it also, alone or in `ten-ending-4`'s place in the average:
+
+- isn't behind that average by two errors on the 3,930 wrecks, on strong and untidy boards, or in games lost within 45 pieces at luck 0 (20,000 deals) and +12 (3,000), and is ahead by two in at least one of them;
+- calls no more hopeless boards likely, counted as there, on the same landings. A hopeless board makes at most a tenth of what's said when played on.
+
+For the pick itself, hopeless boards are also counted on 10,000 untidy games of my own from 70,150,000, with play-outs. My first guess at a cheap count, where `ten-ending-4` says ten times what `ten-ending-2` does, was wrong: 32 such boards of 3,931 make 0.57 ± 0.11%, about what `ten-ending-4` says. So only play-outs count.
+
 ## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:21 UTC, nothing trained and no machine asked for)
 
 Asked by the coordinator, Turbo2. [The last one](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) showed that sharing costs little. Its tens came from the older line, though, so it would level off below `ten-ending-4` however long it trained. Marks and deals get fixed only when it has a machine.

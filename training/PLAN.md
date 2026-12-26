@@ -1658,6 +1658,25 @@ By Turbo7, asked by the coordinator, who suggests looking for boards that one ne
 
 **The count, on deals not looked at (50,010,000 to 50,019,999):** `WIDE=1` in [`src/tenroofs.c`](src/tenroofs.c), any row where the well and the column beside it are both empty and that column is filled somewhere higher. The number is the share of the tens in games that met such a board with over a millionth of a chance, for all nine networks. It's a description, so no mark.
 
+**Counted 08:46 UTC: 25 to 37% of the tens for the eight from random weights, 31.3 ± 0.6% on the mean, and 0.00% for `d1`.** That's barely more than the narrower shape's 25 to 35%, so the two are the same habit.
+
+| Network | Share of its tens, wide shape | Narrow shape, 50,002,000 on | Perfect tens |
+|---|---|---|---|
+| rows 7 | 37.1 ± 1.4% | 35.4 ± 1.1% | 1.182% |
+| rows 8 | 30.7 ± 1.3% | 28.0 ± 1.0% | 1.180% |
+| rows 9 | 24.9 ± 1.3% | 21.5 ± 0.9% | 1.147% |
+| rows 10 | 32.4 ± 1.3% | 29.2 ± 1.0% | 1.160% |
+| rows 11 | 25.1 ± 1.3% | 23.0 ± 0.9% | 1.163% |
+| rows 12 | 36.6 ± 1.4% | 34.1 ± 1.1% | 1.185% |
+| columns 7 | 32.9 ± 1.3% | 30.8 ± 1.0% | 1.198% |
+| columns 8 | 30.8 ± 1.4% | 27.2 ± 0.9% | 1.169% |
+| `d1` | 0.00% | 0.00% | 1.131% |
+
+- **All eight found it by themselves,** and those that use it more tend to make more tens: correlation 0.75 over the eight for the narrow shape. That's seen afterwards on the same games, where a run of luck with such boards raises both, so it's only a hint.
+- **No sign that the eight know different tricks,** so nothing here says one network would gain by learning from several. A trick that none of the eight knows wouldn't show in this look.
+
+[Wide](results/tens/roof-share-wide.csv), [narrow, seeds 9 to 12](results/tens/roof-share-fresh-seeds.csv).
+
 ## Perfect tens: always keep the landing that makes the roof (fixed 26 December, 08:05 UTC, before any of its games is read)
 
 By Turbo7, asked by the coordinator. Turbo6 teaches a new pruner on `ten-ending-4`'s landings meanwhile, on the same deals.

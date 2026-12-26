@@ -10285,6 +10285,29 @@ Two of the endless lives failed to measure at first, because several runs built 
 
 No search, taught by finished players. [The shares](results/shared-layers/third-check.csv), [value lost at four points](results/shared-layers/value-lost-third.csv). `HID=96` and `alone` in [`tools/shared.sh`](tools/shared.sh).
 
+### With search, one shared first layer costs 0.3% at 340 pieces, about 1.5% of the perfect tens, and no clear part of an endless life
+
+**Search makes up most of what sharing loses.** Nothing was trained here: these are the networks of the section above, now playing with today's searches. [The plan](PLAN.md) fixed the marks before any game.
+
+| With search | 340 pieces, Tetrises | Perfect ten, % | Endless, pieces a life |
+|---|---:|---:|---:|
+| **Shared,** seed 1 | 24.200 ± 0.015 | 1.042 ± 0.010 | 304M |
+| **Shared,** seed 2 | 24.220 ± 0.014 | 1.026 ± 0.010 | 332M |
+| **Each alone,** seed 1 | 24.265 ± 0.014 | 1.069 ± 0.010 | 360M |
+| **Each alone,** seed 2 | 24.286 ± 0.014 | 1.030 ± 0.010 | 383M |
+| *The finished player that taught them* | *24.303 ± 0.014* | *1.083 ± 0.010* | *not played* |
+| *Today's best* | *24.441 ± 0.014* | *1.131 ± 0.008* | *not played* |
+| **Shared pair less the pair alone** | **−0.066 ± 0.013 (−0.3%)** | **−0.016 ± 0.009 (−1.5 ± 0.9%)** | **0.85 times (0.69 to 1.04)** |
+
+- **By the marks:** 340 passes, being within 1%. Tens and endless are not told apart from separate networks: each is 1.6 to 1.7 errors behind, so a small real loss is more likely than none.
+- **Without search the same pairs were 2% apart at 340.** So search takes that to a seventh. For tens the gap was already within training luck.
+- **Against today's best** the shared pair makes 99% of the Tetrises at 340 (−0.23) and 91% of the perfect tens (−0.097 ± 0.010). Half of the gap at tens was there in the network that taught it, which is older than today's best.
+- **The pruner suits them.** The one at 340 was made for other networks, but cutting less makes no difference: −0.012 ± 0.020 on 1,024 races each.
+- **Endless is a replay estimate,** two replay seeds averaged, each network ±10%. The first replay seed alone said 0.75 times and the second 0.98. These networks are pure survivors, so their lives aren't comparable with endless players that also make Tetrises.
+- **What the errors cover:** the luck of the pieces, not of training. There are two training seeds.
+
+340: 4,096 races each on blocks 348 to 363, luck out, on the same pieces as the best player's stored races. Tens: 20,000 games each from 50,000,000, luck out, the game's own ending. Endless: best 3 above log risk −10. All development games. Races and games: [340](results/shared-layers/search-340.csv.gz), [tens](results/shared-layers/search-tens.csv.gz), [endless](results/shared-layers/search-endless.csv); in them `sh` is shared, `al` alone, `teach` the teacher and `loose` the pruner that cuts less.
+
 ## Networks for the TurboStack app
 
 **The network taught by the two 5x networks for NES points, `five-pair-1`, beats the app's dist5 at the app's own game by 798 ± 75 points a game, at the same search.** 4,000 fresh games, 130 lines each, the app's piece sequences; 30,300 against 29,503 points, 23.76 against 23.02 Tetrises, and it tops out in 8.5% of games against 14.4%. The files, what the app needs to run them and every figure for the app are in [app/README.md](app/README.md). [Every game](results/app/games.csv.gz), [program](src/appgame.c), [plan](PLAN.md#which-networks-should-the-turbostack-app-use-fixed-23-december-2250-utc-before-any-of-its-scores).

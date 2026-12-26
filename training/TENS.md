@@ -87,6 +87,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **The near-tie width of 3%** was picked from ten on the same positions that showed its gain.
 - **A live % belongs to one player.** Change how it plays and it has to be fitted and tested again.
 - **The fast program is the default** in [`tools/tentime.sh`](tools/tentime.sh) from 25 December, 22:55 UTC. It needs AVX-512, and without it the ordinary one is built by itself. It repeats the ordinary one's games exactly (1,000 of today's search, 250 of `fourth40`) in 0.71 and 0.65 of the time. `SWIFT=0` asks for the ordinary one. A folder keeps the program it began with, so runs under way don't change. **Times a move from before that are the ordinary program's:** today's search is 4.4 ms there and 3.2 in the fast one, so never compare across the two.
+- **A judge that ends in the player's own network flatters deeper searches with it.** On the same 90,949 boards it gave `fourth40` 3.35% on paper where one ending in three unrelated networks gave 2.44%, and small changes 1.5 to 2.0% where the other gave 0.2 to 1.4%. End it in other networks' values: `tentime judge`, built with `-DGUESTS=2` ([how it was found](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark)). Promises on paper from before 26 December mostly used the first kind.
 - **After a change to the player, first check** that 200 games without the new option are byte for byte the same.
 
 ## Seeds of deals

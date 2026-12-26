@@ -1,0 +1,23 @@
+network,pruner,share,boards,percent_of_stake,kept,lost_percent,se,less_first,se
+columns-7-140000-ending,today,0.9500,no gap,92.4,2.78,1.363,0.012,0.000,0.000
+columns-7-140000-ending,today,0.9500,open gap,4.9,2.53,3.899,0.073,0.000,0.000
+columns-7-140000-ending,today,0.9500,roofed,2.7,2.78,2.698,0.075,0.000,0.000
+columns-7-140000-ending,today,0.9500,best makes a roof,0.6,2.89,21.685,0.382,0.000,0.000
+columns-7-140000-ending,today,0.9500,all,100.0,2.77,1.525,0.013,0.000,0.000
+columns-7-140000-ending,taught,0.9460,no gap,92.4,2.76,0.023,0.001,-1.341,0.012
+columns-7-140000-ending,taught,0.9460,open gap,4.9,2.94,0.039,0.008,-3.860,0.073
+columns-7-140000-ending,taught,0.9460,roofed,2.7,2.92,0.019,0.003,-2.679,0.075
+columns-7-140000-ending,taught,0.9460,best makes a roof,0.6,3.31,0.562,0.099,-21.123,0.382
+columns-7-140000-ending,taught,0.9460,all,100.0,2.77,0.024,0.001,-1.501,0.013
+columns-7-140000-ending,taught,0.9000,all,100.0,2.25,0.048,0.002,,
+ten-ending-4,today,0.9500,no gap,92.7,2.80,1.352,0.011,0.000,0.000
+ten-ending-4,today,0.9500,open gap,4.8,2.52,3.766,0.071,-0.000,0.000
+ten-ending-4,today,0.9500,roofed,2.5,2.77,2.833,0.091,0.000,0.000
+ten-ending-4,today,0.9500,best makes a roof,0.5,2.81,22.229,0.647,0.000,0.000
+ten-ending-4,today,0.9500,all,100.0,2.79,1.505,0.011,-0.000,0.000
+ten-ending-4,taught,0.9463,no gap,92.7,2.78,0.020,0.001,-1.332,0.011
+ten-ending-4,taught,0.9463,open gap,4.8,2.95,0.020,0.002,-3.747,0.071
+ten-ending-4,taught,0.9463,roofed,2.5,2.92,0.021,0.004,-2.811,0.091
+ten-ending-4,taught,0.9463,best makes a roof,0.5,3.24,0.951,0.350,-21.278,0.393
+ten-ending-4,taught,0.9463,all,100.0,2.79,0.020,0.001,-1.485,0.011
+ten-ending-4,taught,0.9000,all,100.0,2.26,0.041,0.001,-0.000,0.000

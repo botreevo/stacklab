@@ -115,6 +115,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 50,020,000 | Turbo6: a second development block with search and the luck out, 20,000 whole games each, to 50,039,999, for close calls on the one above |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once. Played |
+| 55,000,000 | Turbo2: fresh games to test the app's shown chance on, by `tools/tenhonest.sh`: 100,000 of a strong player to 55,099,999, 100,000 on untidy boards from 55,100,000, and lucky starts from 55,300,000, to 55,399,999. Read once |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
 | 57,000,000 | Turbo4: a network from random weights against `ten-ending-3`'s stored games there, 60,000, read once. Played |
 | 58,900,000 | Turbo7: 200 deals, played on from chosen boards (the slide under a roof) |

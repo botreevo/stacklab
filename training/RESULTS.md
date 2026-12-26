@@ -8827,6 +8827,32 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### Luck in hunts by the app's new network: it deals what the levels mean, to within 1%
+
+**With its own strengths `ten-ending-4` deals within 1% of the set push at every level from +1 to +20, and within 2.3% below 0. Today's network deals 14% too much at +1, 7% at +3 and 1 to 3% from +5 up, with the same strong player.** 26 December, Turbo7. The rule is the approved one, unchanged; only the network behind the chances is new.
+
+![Push and perfect tens by level](results/luck/strengths/ten-ending-4/levels.avif)
+
+| Level | Push, new, % off | Push, today's, % off | Tens, new, % | Tens, today's, % | Difference |
+|---:|---:|---:|---:|---:|---:|
+| +1 | +0.5 | +13.8 | 2.6 | 2.8 | -0.3 ± 0.2 |
+| +2 | -0.5 | +9.8 | 5.3 | 5.7 | -0.4 ± 0.3 |
+| +3 | -0.3 | +7.2 | 9.9 | 10.6 | -0.7 ± 0.4 |
+| +5 | -0.6 | +3.3 | 26.9 | 28.8 | -1.8 ± 0.7 |
+| +7 | +0.3 | +1.8 | 49.5 | 53.0 | -3.5 ± 0.9 |
+| +10 | +0.7 | +0.9 | 81.8 | 82.2 | -0.5 ± 0.7 |
+| +15 | +0.2 | +1.0 | 98.1 | 97.9 | +0.2 ± 0.3 |
+| +20 | 0.0 | +1.4 | 99.7 | 99.4 | +0.3 ± 0.1 |
+
+4,000 hunts a level for each, the same draws, deals 760,000 on, `ten-ending-4` playing with 1.5 ms of search and never told the level. Errors are one standard error; of push, 0.3 to 0.4%. The other levels had 1,000 hunts of the new network.
+
+- **Why today's deals too much:** its strengths were found with a weaker player, `ten-ending-2`. A push depends a little on whose boards are dealt to. Below 0 it's 27% over at -2 and 45% at -10, which the app doesn't use in hunts.
+- **Fewer tens at +5 and +7.** The smaller push explains nearly all of it at +5 and, by the slope between levels, about 1.4 of the 3.5 points at +7. The other 2 points are 2.4 errors, so not settled.
+- **The strengths** are 1 to 4% above today's from +1 to +20 and rise smoothly. The first piece's odds are now even between mirror images, 14.7% for J and L at +20.
+- **Luck needs the cap on wild claims too.** Without it about 0.6% of deals with 12 or more to come go by a claim over [the cap](app-luck/ten-ending-4/README.md), in 3 hunts of 10. The other way round says about 0.45 of it and today's network a third, and no such claim at +20 looks true. At +20 they move some piece's odds by 0.24 in the median. With the cap on each way round, those deals go by the other way or another landing, all others are the same, and the push moves by 0.1 to 0.2%, so the strengths hold.
+
+[Strengths](results/luck/strengths/ten-ending-4/hunts.csv), [first piece](results/luck/strengths/ten-ending-4/first-odds.csv), [every level](results/luck/strengths/ten-ending-4/levels.csv), [claims over the cap](results/luck/strengths/ten-ending-4/over-the-cap.csv), [claims of 1 or more](results/luck/strengths/ten-ending-4/wild.csv), [the plan](PLAN.md#strengths-for-the-apps-new-perfect-ten-network-fixed-26-december-1150-utc-before-any-game-but-20-to-test-the-program). [`tools/luckswap.sh`](tools/luckswap.sh), [`tools/luckswap.py`](tools/luckswap.py), [`tools/luckcap.py`](tools/luckcap.py). The hunts are in the shared store as `turbo7/luck-hunts-ten-ending-4.tgz`.
+
 #### Luck in every mode: the strength for each level, and a perfect ten under it
 
 **Under the design Andrew approved on 25 December, a strong player makes a perfect ten in 1.0% of hunts at level 0, 2.3% at +1, 24% at +5, 80% at +10 and 99.4% at +20. Against today's app rule that's level at +1, ahead at +2 and +5 and behind at +10. Below 0 it all but never happens.** The tables give the strength to use at every whole level from -20 to +20. Nothing is built from here.

@@ -1626,7 +1626,7 @@ By Turbo7, asked by the coordinator. Turbo6 teaches a new pruner on `ten-ending-
 - **Reported:** how many more landings are searched, and the time a move.
 - **The mark:** it passes if the player at equal time makes more tens by over two errors. Then fresh deals decide. If only the first passes, it isn't worth its time at this speed, and may be with `fourth40`. The error should be about 0.6% of the tens, so a gain under about 1.2% won't show.
 
-## Perfect tens: a pruner taught on the new line's landings (fixed 26 December, 08:05 UTC, before any training or game)
+## Perfect tens: a pruner taught on the new line's landings (fixed 26 December, 08:02 UTC, before any training or game)
 
 Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the landing that roofs a gap over](#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game). Today's pruner learned from a points player of 340 pieces. It has never been told what a ten is worth, nor seen a network from random weights play.
 

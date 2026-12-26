@@ -640,7 +640,7 @@ To play it, in `training/`:
 BELIEVE=1.5 PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90 FLOOR=1e-6 SCRATCH=columns MODEL=m:models/hundred/ten-ending-4.bin tools/tentime.sh OUT taught90 FIRST GAMES
 ```
 
-For the fast one, `PRUNE=8,.50` and `taught50`. [Games](results/tens/pruner/confirm-63m-sturdy.csv), [times](results/tens/pruner/times.csv). [`src/tenprunedata.c`](src/tenprunedata.c) makes the labels and [`src/prunetrain.c`](src/prunetrain.c) teaches.
+For the fast one, `PRUNE=8,.50` and `taught50`. [Games](results/tens/pruner/confirm-63m-sturdy.csv), times [at equal speed](results/tens/pruner/times.csv) and [the fast one](results/tens/pruner/times-fast.csv). [`src/tenprunedata.c`](src/tenprunedata.c) makes the labels and [`src/prunetrain.c`](src/prunetrain.c) teaches.
 
 ### The best perfect-ten player now comes from random weights: 6.7% more tens
 

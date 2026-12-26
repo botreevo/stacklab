@@ -6527,6 +6527,28 @@ Research only. The rule counts how unlikely a hunt's pieces are, not push: x = (
 Then K set so that the push is Andrew's, .0425 x L, on average: 6.1, 14.6, 55, 205 and 2,700 at +1, +2, +5, +10 and +20, from paper corrected by the pushes played so far. 1,000 hunts a level. K isn't moved after its tens are seen. Reported: tens, 1 in N (typical, 95th percentile), the push it had, and the best piece's odds in each hunt's strongest deal.
 
 
+## Are the new perfect-ten network's chances honest enough for the app? (fixed 26 December, 06:13 UTC, before any of its claims was compared with what happened)
+
+Asked by the coordinator. `ten-ending-4` makes 6.7% more perfect tens than `ten-ending-3`, but the app asks its network for chances only, so it's worth swapping only if those are truer than the ones shown now. Turbo2. The method and marks are those of [the last such check](#the-apps-perfect-ten-network-swapped-for-the-new-best-fixed-25-december-1950-utc-before-any-of-these-games-was-compared-with-a-curve), on the same boards, plus two questions it didn't ask.
+
+Known beforehand, from others: in one game of 100,000 it claimed a plain chance of 0.71, over 8 times certainty, on a lost board with 84 to come, and an app would have shown 100%, then 20 to 50% on the boards after it. Networks from random weights claimed 2 to 2.5 times too little on their own games with search. On boards it had given up and come back to, it claims about half of what they come to.
+
+1. **Its bare word, on its own games.** The stored games with search from 57,000,000 (60,000) and 61,000,000 (40,000), beside `ten-ending-3`'s from 61,000,000: what's claimed before each piece against the exact chance the game ended with, by pieces to come and by size of claim, errors by game. The claim is without search and the play is with it, so a gap here isn't dishonesty by itself. For information, not for the decision.
+2. **As the app would show it, which decides.** The % keeps its meaning, how often `ten-ending-2`'s player with a third piece goes on to a perfect ten. Counted at 8 or fewer to come, the average one piece ahead from 9 to 20, its own word above, each through a curve. The curves are fitted on that player's 100,000 games from 42,000,000 and tested once on its 100,000 from 45,000,000, with [`tenlive.py`](tools/tenlive.py) as it stands.
+   - *True:* every range of pieces to come right to within 5% or twice its error, and no more than 1 in 20 finer bands off by over three errors.
+   - *Truer than now:* how likely it makes the outcomes, less the present network with its curves refitted. Better if ahead by over two errors either above 20 to come or from 9 to 20, and not behind by over two in the other.
+3. **On untidy boards.** The last check used only a strong player's own boards. Here the first 10 to 60 pieces, any number alike, are placed by a careless player, and the player of point 2 goes on from there. Careless: three pieces in ten go to a landing picked blindly from all that keep the ten possible by the app's own test, the rest where `ten-ending-2` alone would put them. 40,000 games from 62,000,000, the boards from the handover on. The curves of point 2, not fitted again. The careless player is a stand-in, and says nothing about people.
+   - *No worse:* the likelihood of the outcomes, above 20 and from 9 to 20, isn't behind the present network's by over two errors in either.
+   - The ratio of what happens to what's shown is given for both networks by range.
+4. **A cap on wild claims.** By pieces to come: twice the largest shown claim among the games from 57,000,000, leaving out the wild game, never falling as the pieces run down. Tested on the games from 61,000,000 and on point 3's boards: it may touch at most 1 claim in 100,000. Then what's shown on the wild game's boards, with it and without. If those stay above ten times what the present network shows there, a cap isn't enough, and I'll say so.
+5. **Warnings rank landings.** On the judged positions of the last check, for information only: both judges there come from the older line, and a judge favours its own line.
+
+**Outcome:** *swap* if 2 passes both marks and 3 does. *Swap with a correction* if that needs the cap of point 4, which it does if the wild boards show over ten times the present network's. *Don't swap* otherwise. The new curves come with the network either way, they aren't what's meant by a correction.
+
+**Conversion, done before this:** the network sees the board mirrored and counts pieces on a scale of 100, not 340. Both can be written into the file, so the app's code reads it unchanged. On 33 boards of the wild game the converted file gives the claims of the original to within 0.4%.
+
+**Expected:** better from 9 to 20 to come, about level above, too high on untidy boards for both, and a cap needed. Times for the app don't change, as the shape is the same.
+
 ## The app's perfect-ten network, swapped for the new best (fixed 25 December, 19:50 UTC, before any of these games was compared with a curve)
 
 Asked by the coordinator, for the app that has a perfect-ten hunt. `ten-ending-3.bin` has the same shape as `ten-ending-2.bin`, so its file can take the old one's place. The live % is fitted to a player, though, so the old curves may be wrong for the new one. Turbo3.

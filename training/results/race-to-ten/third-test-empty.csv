@@ -1,0 +1,5 @@
+player,tries,topped_out_pct,pieces_when_finished,pieces_to_a_finish,error,less_the_first,error,lines_otherwise,cells_left
+test3-rule,20000,2.02,144.86,147.53,0.22,,,13.8,41.1
+test3-priced,20000,0.78,145.06,145.98,0.19,-1.56,0.23,14.8,32.7
+test3-messy1,20000,0.82,145.69,146.64,0.19,-0.90,0.23,14.9,33.3
+test3-messy2,20000,0.85,145.57,146.51,0.19,-1.03,0.23,14.9,33.7

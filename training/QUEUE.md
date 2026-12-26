@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 25 Dec, 23:58. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 26 Dec, 00:06. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,11 +14,11 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **A:** ordinary training from `d1` that never gives a game up, four seeds. Its long runs stopped short, states kept | Its four against the ordinary four, with full search | 22,000 updates ~02:25; trained ~04:45; read ~07:30 |
+| Turbo7 | **A:** ordinary training from `d1` that never gives a game up, four seeds. Its long runs stopped short, states kept | Its four against the ordinary four, with full search | 22,000 updates ~02:25; 44,000 ~04:45; with search ~06:35 |
 | Turbo1 | **Asked for by Andrew:** a network for the race to ten Tetrises. Done: two seeds finish 3.2 pieces sooner than the best simple rule, but top out on purpose after bad starts. Training two again with 150 pieces added to the price of a top-out | Two seeds that also start on messy boards, and a second output for the honest number of pieces. Then the file for the app | both tests ~00:30; file ~01:30 |
 | Turbo2 | **C:** the shared first layer with full search, against the separate networks and the records. Done: **the faster program is worth only about 1% more tens as extra search, so its speed is taken instead** | Self-play for all three goals in the one network: two seeds shared, two with each goal alone, about 2 hours a run | today's best ~00:45; all ~02:00 |
 | Turbo3 | **A:** teaching the landings the search compares, by playouts. Done: **teaching them the network's own values two pieces on doesn't pass its check (5% less error, 1.4 errors), so no games were played** | Two seeds with full search on 20,000 deals, if the check passes | check ~01:30; games ~02:15 |
-| Turbo6 | **A:** what predicts a network's tens with search, on 12 networks. Done: **the look-ahead pair is 1.0 ± 0.8% ahead of `d1` with search, level with the ordinary pair** | Turbo7's four finished networks, unread | table ~00:00 |
+| Turbo6 | **A:** predictions for Turbo4's networks, then games for Turbo7's two unread controls. Done: **no cheap score predicts a network's tens with search; pick by the search itself** | Half of Turbo4's confirmation games | predictions ~00:55; games ~01:50 |
 | Turbo4 | **A:** from random weights: columns to 10 core-hours, rows on to 20 | Pick the shape, teach it the ending, then 60,000 games against today's best on 57,000,000 | shape ~01:30; result ~05:00; 20 core-hours ~10:00 |
 | Turbo5 | **A:** does averaging four networks gain anything with search? Done: **the networks taught by that average stopped at halfway, 0.6 ± 1.0% over `d1` with search** | **A:** four more seeds, 9 to 12, of Turbo4's recipe, to 10 core-hours | ~01:00; seeds ~11:30 |
 | Turbo8 | **A:** a deeper search for the last 30 pieces and a cheaper one early, in the time the faster program frees, on fresh boards. Done: **sharing time by chance and closeness gains nothing, +0.1 ± 0.7%** | 120,000 games, if it promises 1.5% more tens | ~00:50 |

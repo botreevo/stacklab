@@ -1855,6 +1855,19 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 
 [Every setting, and by pieces to come](results/tens/pruner/where.txt), [times](results/tens/pruner/times-where.csv), [the reader](tools/tenwhere.py).
 
+**The development games (23:29 UTC): `late50` goes on.** 20,000 deals from 56,000,000, all three read together, ± one standard error, no wild claims.
+
+| Less `taught90`, same deals | Points | Errors | Time by turns |
+|---|---:|---:|---:|
+| `near067` | +0.018 ± 0.004 | 4.3 | 3.8 ms |
+| `slim50` | +0.046 ± 0.009 | 5.1 | 4.6 ms |
+| **`late50`** | **+0.052 ± 0.009** | **6.0** | **4.4 ms** |
+| `deep90` | +0.071 ± 0.012 | 5.8 | 17.1 ms |
+
+- **`late50` has 73% of `deep90`'s lead on these deals** and beats `near067` by 0.034 ± 0.009. Against `slim50` it's a toss-up, 0.005 ± 0.005, so the rule's better one is only just that.
+- **These first 20,000 deals were kind to depth:** `deep90` led by 0.044 on the next 20,000 and by 0.051 on the 40,000 fresh ones. So expect about 0.035 to 0.04 from the confirmation.
+- [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). `late50` against `taught90` on 65,000,000 to 65,059,999 is running, `taught90`'s side by Turbo2.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

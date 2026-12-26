@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 26 Dec, 14:25. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 26 Dec, 14:59. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,14 +14,14 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **For the app: the luck again, with the way round chosen by the lower edge,** for the new network and the present one | The verdict on the new pruner for rows 8 and columns 8 (games played, timing left) | ~16:00 |
+| Turbo7 | **For the app: the present network's own luck strengths,** with the way round chosen by the lower edge | The verdict on the new pruner for rows 8 and columns 8 (games played, timing left) | ~15:45; ~16:05 |
 | Turbo1 | **Shared network, four goals: seed 2's teaching.** Done, **A, from scratch: never giving up isn't why these networks lead (+0.002 ± 0.009 with it put back), and starting half the games part-way costs 2.9 ± 0.8% of the tens** | Its self-play, if the tens pass the gate | gate ~18:30; then ~10 h |
-| Turbo2 | **First: which network the app gets tonight.** `ten-ending-4` calls some wrecked boards good early on; it, the present one and both combined are compared on such boards. Beside it, the shared network's seed 1 is being taught | The shared network's gate, then self-play | **verdict ~16:00;** gate ~18:30 |
-| Turbo3 | **A, from scratch:** a learning rate that falls; larger networks training on. **At about equal training time the larger one is +1.4 ± 0.8%, not shown to be ahead** | Larger network at 134,000 updates and equal time a move | ~14:50; ~18:45 |
+| Turbo2 | **First: which network the app gets tonight.** `ten-ending-4` calls some wrecked boards good early on; it, the present one and both combined are compared on such boards. Beside it, the shared network's seed 1 is being taught | Seed 1's teaching again (paused for the verdict), then the shared network's gate and self-play | **verdict ~15:30 to 16:00;** gate later than 18:30 |
+| Turbo3 | **A, from scratch:** larger rows network on to 134,000 updates; two free cores play Turbo6's lots. Done: **a falling learning rate gives +0.6 ± 0.7%, no clear gain** | Larger network at 134,000 updates and equal time a move | ~18:10; ~18:45 |
 | Turbo6 | **A: does a slower setting still pay with the new pruner?** 17.1 against 2.65 ms a move, on 40,000 development deals. Confirmed: **the 2.65 ms player makes 1.272 ± 0.012% (95%), 1 in 79, against 1.217% with the old pruner; or 1.238% at 1.26 ms** | Fresh deals, only if it leads by 2% and two errors | ~16:00 to 17:00 |
 | Turbo4 | **A:** a larger network in the columns shape (80,632 weights), from scratch, seeds 7 to 10 | Its readings at equal training time and at 134,000 updates | overnight |
-| Turbo5 | **For the app: train `ten-ending-4` on so that it knows bad boards and both ways round** | The fresh seeds' curve at 5 core-hours | first pass ~17:00 |
-| Turbo8 | **A:** columns 7 at 20 core-hours with its ending taught, against `ten-ending-4`; columns 7 and 8 on to 30. Done: **values one piece further on don't help, 1.184 against 1.192%** | 60,000 fresh deals from 65,000,000 if it passes; fresh columns seeds | ~15:45; ~21:30 |
+| Turbo5 | **For the app: train `ten-ending-4` on so that it knows bad boards and both ways round** (four versions under way) | Pick one, check it, then its curves and luck strengths | pick ~17:00; checks ~18:00 |
+| Turbo8 | **A:** columns 7 and 8 on to 30 core-hours; fresh columns seeds 9 and 10 from scratch to 20. Done: **columns 7 at 20 core-hours with its ending taught is level with `ten-ending-4`, 1.219 against 1.216% (+0.003 ± 0.009), so that one stays** | Each final network once more with the new pruner | ~21:30; seeds after |
 | Turbo9 | **Stopped, waiting for word from Andrew.** Done: one endless network for 15 to 64% misses at 40%, 0.77 times the record's life (0.69 to 0.87) | The three short runs that would say why are ready, not started | done |
 | Turbo10 | The real-deaths check with Turbo1. Done: **the simplest player for 1,000 pieces is the 340 recipe as it is,** 71.53 of 100 against the record's 72.23; practising at 1,000 pieces makes 70.37 | Stops when this is done | ~08:00 on the 25th |
 | Turbo11 | Finished, stopped until Andrew says otherwise. The 10,000-piece curve: nothing gained past about 1 ms a move | - | - |

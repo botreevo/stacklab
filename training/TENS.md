@@ -137,6 +137,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 68,000,000 | Turbo2: which way round the app should ask its new network, to 69,099,999 |
 | 70,000,000 | Turbo5: wrecked boards and hunts for choosing among networks trained on bad boards, to 70,199,999. Development |
 | 75,000,000 | Turbo7: is `ten-ending-4` alone worse early on? Hunts at luck 0 without search, to 75,079,999 |
+| 76,000,000 | Turbo7: early landings where `ten-ending-4` and the present network differ, hunts to 76,029,999. A pilot from 76,900,000 to 76,901,999 |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

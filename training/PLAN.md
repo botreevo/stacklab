@@ -7161,6 +7161,18 @@ Turbo7, asked by the coordinator. Alone it lost 154 more of the same 20,000 hunt
 - **For information:** lost by piece 80, and perfect tens made.
 - **Read 26 December, 17:17 UTC: it misses the mark,** 675 ± 140 more lost by piece 45, but it loses fewer in all and makes more tens. [Result](RESULTS.md#ten-ending-4-alone-does-lose-more-hunts-early-though-fewer-in-all-and-it-makes-more-tens).
 
+## Are `ten-ending-4`'s early landings good risks or blunders? (fixed 26 December, 17:25 UTC, before any game that counts)
+
+Turbo7, asked by the coordinator. [Alone it loses more hunts early](RESULTS.md#ten-ending-4-alone-does-lose-more-hunts-early-though-fewer-in-all-and-it-makes-more-tens), but fewer in all, and it makes more tens. This asks where its early choices lead. It doesn't move the early-loss mark, which it failed.
+
+- **Quarrels:** every place in the first 45 pieces where the favourites of A (`ten-ending-4`) and B (`ten-ending-2`) differ, each asked by the lower edge with the cap, no search, luck 0, and not only as mirror images. From 30,000 fresh hunts, 76,000,000 on, half led by each. Half of all quarrels are taken by lot, whatever the claims: about 96,000.
+- **Played on:** both landings of each, once by A and once by B, the same pieces for both landings. The players search a little (`taught50`, 1.3 ms a move, the pruner taught by chance, `BELIEVE=1.5`), as tens are far too rare without. Each board is first turned so that its lower edge column is on the right, where both networks keep their empty one.
+- **Compared:** the chance of a perfect ten, exact near the end, with the luck of the pieces taken out as in [`tools/tensturdy.py`](tools/tensturdy.py). Standard errors by hunt.
+- **Why so many:** a pilot of 1,608 other quarrels (hunts from 76,900,000, only its errors looked at) gave 3.3% of the tens made as the error, so 96,000 should give 0.42%, in two hours on four cores.
+- **A's landings are better** if they make more tens by over two errors, with neither half (A playing on, B playing on) against them by two. **Worse,** the same the other way. **Level** if neither, and the difference with two errors either side is within 1.5% of the tens made. Otherwise unsettled.
+- **Also shown,** deciding nothing: each half, hunts led by each, and pieces 1 to 15, 16 to 30 and 31 to 45.
+- Read once, when all are in. [`tools/tenquarrel.sh`](tools/tenquarrel.sh), [`tools/tenquarrel.py`](tools/tenquarrel.py).
+
 ## A perfect-ten network that also knows bad boards (fixed 26 December, 14:28 UTC, before any of its training)
 
 Turbo5, asked by the coordinator. `ten-ending-4` has learned only from its own tidy games, so early in a game it takes some blunders, and a one-wide tower on the open side, for good boards. This trains it on, at the same size and scale, so that the app can use it as it uses `ten-ending-4`.

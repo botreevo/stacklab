@@ -11,7 +11,10 @@
      prefix,board,to come,piece,the claims x 12.25 of 0, 2, 3 and 4,the judges' largest,the rows as hex. Last: landings looked at
    tenrival tries OLD.bin NEW.bin TRIES < LINES                  a line of `wild` comes back with the mean chance x 12.25 and its error over TRIES games each led by A's and by B's favourites
    tenrival says OLD.bin NEW.bin RIVAL PREFIX OUT                as src/tenboth.c's five numbers a board
-   Build as src/tenboth.c. TEN_TABLE for the first two */
+   tenrival quarrels OLD.bin NEW.bin FIRST GAMES SHARE OUT       hunts with even pieces led by B (even numbers) and A (odd), no search. Where A's and B's favourites differ within the first 45 pieces, and not only as mirror images,
+     it's kept with chance 1 in SHARE, whatever the claims. OUT: boards for src/tentime.c's FROM, two a quarrel: pos its number (the last six digits of the game x 100 + piece), landing 0 A's and 1 B's, each turned so that the lower edge column is on the right
+     (level: the way round C claims more for). Standard output: pos,led,to come after it,A's landing as A and as B claim it x 12.25,B's landing the same
+   Build as src/tenboth.c. TEN_TABLE for all but says */
 #define INSIDE
 #include "tenpick.c"
 #undef main
@@ -66,6 +69,16 @@ int main(int argc,char**argv){
     if(best[p]<0){fell=101-h;break;}b=a[p][best[p]];float v;if(tenKnown(&b,h-1,&v)){got=12.25*v;if(!v)fell=101-h;break;}}
    printf("%d,%.6g,%d\n",g,got,fell);}
   return 0;}
+ if(!strcmp(argv[1],"quarrels")){
+  int oneIn=atoi(argv[6]);FILE*o=fopen(argv[7],"wb");assert(o&&argc==8);puts("pos,led,left,a_by_a,a_by_b,b_by_a,b_by_b");long moves=0,differ=0;
+  for(int g=atoi(argv[4]),e=g+atoi(argv[5]);g<e;g++){Pieces r={mix64(g+0x7e4ull)};Board b={0};
+   for(int i=1;i<=45;i++){int h=100-i;Board a[MAXC],m;int c=choices(&b,nextPiece(&r),a);float t;int x=pickOf(2,a,c,h,&t),y=pickOf(3,a,c,h,&t);if(x<0||y<0)break;moves++;mirror(a+y,&m);
+    if(memcmp(a[x].rows,a[y].rows,sizeof b.rows)&&memcmp(a[x].rows,m.rows,sizeof b.rows)){differ++;if(mix64(g*100ull+i+0x9a44e1)%oneIn==0){
+     printf("%d,%c,%d,%.4g,%.4g,%.4g,%.4g\n",g%1000000*100+i,g&1?'a':'b',h,ask(2,a+x,h),ask(3,a+x,h),ask(2,a+y,h),ask(3,a+y,h));
+     for(int w=0;w<2;w++){struct{int32_t pos,landing,n;Board b;}s;s.pos=g%1000000*100+i;s.landing=w;s.n=h;s.b=a[w?y:x];int d=edge(&s.b,0)-edge(&s.b,9);mirror(&s.b,&m);capped=1;
+      if(d<0||(!d&&says(&m,h,net,tab)*says(&m,h,net+1,tab+1)>says(&s.b,h,net,tab)*says(&s.b,h,net+1,tab+1)))s.b=m;assert(fwrite(&s,sizeof s,1,o)==1);}}}
+    b=a[g&1?x:y];}}
+  fprintf(stderr,"%ld moves, %ld with another favourite\n",moves,differ);assert(!fclose(o));return 0;}
  assert(!strcmp(argv[1],"wrecks"));int tries=atoi(argv[6]);
  for(int g=atoi(argv[4]),e=g+atoi(argv[5]);g<e;g++){
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int kind=g%4,many=3+(int)(23*uniform(&r)),h=100,lost=0,led=kind?1+kind:2+(g/4&1);

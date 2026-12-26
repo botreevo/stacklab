@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **For the app: is `ten-ending-4` alone worse early on?** 80,000 fresh hunts each against the present network, luck 0. Done: the new pruner lifts rows 8 and columns 8 too, so all readings switch | Turbo3's larger pair at 134,000, with it | ~17:30 |
+| Turbo7 | **Are `ten-ending-4`'s early landings good risks or blunders?** 96,000 early quarrels with the present network, both landings played on. Done: alone it does lose more hunts by piece 45 (+675 ± 140 of 80,000), but fewer in all, and it makes more tens | - | ~19:35 |
 | Turbo1 | **Shared network: why it loses tens.** `ten-ending-4` taught to a network of its own the same way, and the four goals with a first layer twice as wide | Tens from both on the gate's 20,000 deals | to be measured, ~20:00 |
 | Turbo2 | **Shared network, four goals: failed its gate,** 1.132 ± 0.008% perfect tens against the 1.175% it needed (its teacher makes 1.263), so self-play stopped. Now its other three goals, without search | Three goals with tens apart, a wider layer, or stop: after Turbo1's answer | ~18:30 |
 | Turbo3 | **A, from scratch:** larger rows network on to 134,000 updates. Done: **a falling learning rate gives +0.6 ± 0.7%, no clear gain** | Larger network at 134,000 updates and equal time a move | trained ~18:20 to 18:45; read ~19:30 |

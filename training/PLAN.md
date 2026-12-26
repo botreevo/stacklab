@@ -316,7 +316,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 - **Taught the ending.** On the 20,000 deals from 50,000,000 it makes 1.208 ± 0.020% taught and 1.198 ± 0.020% untaught, +0.011 ± 0.019 (95%). That doesn't show that teaching helps, but the rule was the one with more tens. Its fit is inside the limit, 0.0283.
 - **It was too slow, and why.** With the same search it took 1.34 times the rival's time a move. The extra time went on games already lost. Below a chance of about 1 in 100,000 the network rates every landing about alike, so all of them are near ties and all get searched: 15 ms a move there, against the rival's 2.4. On all the other boards together it's about 1.1 times.
-- **A floor:** with over 10 pieces to come and the best landing given a chance of 1 in a million or less, it isn't searched ([times](results/tens/from-scratch-pick-time.csv); `FLOOR=1e-6` in [`tentime.c`](src/tentime.c)). In the untaught network's 20,000 games, 0.04% of its tens came from games that ever fell that low, for 26% of its time.
+- **A floor:** with over 10 pieces to come and the best landing given a plain chance of 1 in a million or less (1 in 80,000 in the game's own terms), it isn't searched ([times](results/tens/from-scratch-pick-time.csv); `FLOOR=1e-6` in [`tentime.c`](src/tentime.c)). In the untaught network's 20,000 games, 0.04% of its tens came from games that ever fell that low, for 26% of its time.
 - **A slightly narrower second look:** `TWO=.025` where the rival has .03. With the floor alone it's at 1.01 times the rival's time. But the floor also makes the rival 6% faster, and against that it would be 1.08. The setting was chosen on time alone, with no tens looked at.
 - **Time a move,** same 200 games from 59,500,000, one job at a time, by turns, twice: the pick 2.58 and 2.55 ms on average, the rival 2.78 and 2.74 as it stands, 2.61 and 2.56 with the floor. So it's inside 1.05 both ways.
 - **The rival's stored games stay as they are.** It'd make the same tens with the floor, give or take a few hundredths of a per cent of them.
@@ -332,7 +332,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 ± is 95% for the luck of the deals. With the sturdier rule the pick makes 1.209 ± 0.012% and the rival 1.138 ± 0.009%. [Numbers](results/tens/from-scratch-claim.csv).
 
-- **The game:** 57,034,281. With 84 to 86 pieces to come, on a board it had all but given up, the network suddenly claimed a chance of 0.5 to 0.7, where the largest claim that early in its 20,000 development games was 0.007. The game died with nothing. Its luck, measured by those claims, came out at 0.64, where the next largest of the 60,000 is 0.027. That one figure makes the luck's error four times as large.
+- **The game:** 57,034,281. With 84 to 86 pieces to come, on a board it had all but given up, the network suddenly claimed a plain chance of 0.5 to 0.7, where the largest claim that early in its 20,000 development games was 0.007. (The game's own ending makes a ten 12.25 times as likely as the plain chance, so that's 6 to 9 times certainty, against 8%.) The game died with nothing. Its luck, measured by those claims, came out at 0.64, where the next largest of the 60,000 is 0.027. That one figure makes the luck's error four times as large.
 - **What that says about the network:** it can badly misread a board unlike those it has learned from. One game in 60,000 can't cost tens to notice.
 - **Why it isn't called the best now:** the third row is a rule chosen after seeing the result. The second needs no such rule and still passes, but it isn't the one that was fixed.
 
@@ -359,7 +359,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **Who plays:** blocks of 2,000, me from 56,020,000 on first. Turbo6 may join from about 09:30.
 - **Expected:** a lead of 0.05 to 0.08 points. The error should be near 0.009.
 
-**Does a network claim far too much on boards it had given up? Hardly ever, and mostly it claims too little** (asked by the coordinator, 04:19 UTC, from games already read). A game counts once its claim has been under 1 in 10,000 with over 12 to come. Then, the first time it's back over a mark: what the network claims, and what those games came to. [All twelve networks](results/tens/revived-boards.csv), by [`tenrevived.py`](tools/tenrevived.py).
+**Does a network claim far too much on boards it had given up? Hardly ever, and mostly it claims too little** (asked by the coordinator, 04:19 UTC, from games already read). All chances here are plain ones, so 12.25 times as much in the game's own terms: 0.0012 is 1.5%. A game counts once its claim has been under 1 in 10,000 with over 12 to come. Then, the first time it's back over a mark: what the network claims, and what those games came to. [All twelve networks](results/tens/revived-boards.csv), by [`tenrevived.py`](tools/tenrevived.py).
 
 | | Games | Back over 1 in 1,000 | Claimed there | Came to | Largest claim, over 12 to come |
 |---|---|---|---|---|---|

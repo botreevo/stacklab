@@ -1,5 +1,5 @@
 """How far to trust a network that has given up a board and then thinks again (PLAN.md): python3 tools/tenrevived.py OUT NAME...   from tools/tentime.sh's files.
-A game counts once its claim, with over 12 to come, has been under 1 in 10,000. Then, the first time it's back over each mark (still over 12 to come): how many games, what they claim there on average and what they came to, exactly counted at the end. A fair network's two agree."""
+A game counts once its claim, with over 12 to come, has been under 1 in 10,000. Then, the first time it's back over each mark (still over 12 to come): how many games, what they claim there on average and what they came to, exactly counted at the end. A fair network's two agree. All chances are plain: 12.25 times as much in the game's own terms."""
 import glob, re, sys, numpy as np
 O = sys.argv[1]; print('network,games,given_up,back_over,games_back,claimed,came_to,claimed_over_came,largest_claim')
 for n in sys.argv[2:]:

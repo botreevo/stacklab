@@ -15,7 +15,7 @@
         MORE=1 adds the board's chance, how likely it was to be taken, and how far the second best landing is behind, by the network and after the second setting's first look
         Without REF it only says which landing (its number) each setting plays: board,left,count,chance, then landing and ms for each.
      tentime judge BANK PICKS MODEL     the chance (REF as above) of each landing in such a file, for the boards where they differ. MODEL can be another network than the one that chose.
-   FLOOR=x: with over 10 to come, no search where the network gives its best landing a chance of x or less: the game is lost, and there it can rate all landings alike, which makes them all near ties.
+   FLOOR=x: with over 10 to come, no search where the network gives its best landing a plain chance of x or less (12.25 times as much with the game's ending): the game is lost, and there it can rate all landings alike, which makes them all near ties.
    TRACE=file: four float32 a move: pieces to come with it, the network's chance before it's dealt, its luck, seconds. A move with 0 to come ends a game. */
 #define TENPLAY_MAIN
 #include "tenplay.c"

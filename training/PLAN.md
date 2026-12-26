@@ -7290,6 +7290,35 @@ The coordinator's question. Tonight's two taught networks play 340 pieces, endle
 
 **Time:** in the trial run teaching took about 6 minutes for 6,000 steps on a busy machine, so up to 3 hours a seed, and self-play 0.6 s an update, so 10 hours a seed for 60,000. That's more like 26 hours in all than the sketch's 18.
 
+### Its first gate failed; why? Two teachings side by side (fixed 17:15 UTC, 26 December, in their first minutes and before any of their games)
+
+Turbo1, asked by the coordinator. On the gate's 20,000 deals the four-goal network makes 1.132 ± 0.008% (seed 1 1.127, seed 2 1.136). The mark was `ten-ending-3`'s 1.175 ± 0.008, and its own teacher `ten-ending-4` makes 1.263 ± 0.010. So 0.131 points, a tenth, went somewhere: in copying the teacher at all, or in sharing the first layer with three other goals.
+
+1. **The control: tens alone.** The same teacher, program, boards, seeds, 180,000 steps and shape, with nothing shared. Seeds 1 and 2, as in the gate.
+2. **More room: the four goals with 128 hidden units** for 64, seed 2 (`HID=128 FOUR=1 tools/shared.sh WORK joint 180000 2`). The shared weights go from 46,584 to about 84,500. **Each goal's own top gets larger too,** 5,314 to about 18,800 weights, so if it helps, that alone doesn't say which part was short. The teachers keep their 64.
+
+**The games:** 61,000,000 to 61,019,999, the gate's own line in [`tentime.sh`](tools/tentime.sh) (`taught90`, `BELIEVE=1.5`, `FLOOR=1e-6`, the pruner that knows tens, `PRUNE=8,.90`), beside the gate's four stored sides. Luck out by [`tensturdy.py`](tools/tensturdy.py), paired by deal. Read once, all together.
+
+**The control says where the tenth went.** Halfway between the shared pair and the teacher is 1.198%.
+
+| Mean of the control's two seeds | What it means | What I'd do next |
+|---|---|---|
+| Below halfway by over two errors | Most is lost in copying | Better copying first, or tens from random weights inside the shared run. Sharing isn't the obstacle |
+| Above halfway by over two errors | Most is lost in sharing | Room, or a larger say for tens in the shared part |
+| Within two errors of halfway | Some of both, and I give the shares | |
+
+Whether the control passes the gate itself, above 1.175, is said too. If it doesn't, no way of sharing after this teaching could have been expected to.
+
+**The wider one says whether room is short.** It's set beside the narrow seed 2 (1.136), which saw the same boards:
+- **Room helps** if it's ahead by over two errors. As it's one seed, and seeds of one teaching have differed by up to 0.04 points with search, a lead under 0.04 is only a hint and needs a second seed.
+- **Room is enough** if it's also above 1.175 by over two errors.
+- **Room isn't what's missing** if it's level or behind.
+- If the control fails and the wider one is well ahead, the narrow shape learns the teacher badly, shared or not, though the teacher itself has that shape.
+
+A wider network also costs time: a move takes about twice as long. All games here get the same search, not the same time, so a pass would still have to be weighed against that.
+
+**What I expect:** the control about 1.20, some of both, as in [the last shared network](RESULTS.md#with-search-one-shared-first-layer-costs-03-at-340-pieces-about-15-of-the-perfect-tens-and-no-clear-part-of-an-endless-life) copying alone cost about 3% and sharing 1.5%. The wider one about 1.16.
+
 ## Perfect tens from random weights: a falling rate, and a larger network (fixed 26 December, 02:04 UTC, before any of it was trained)
 
 Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) and states. One core a run, seeds 7 and 8 of each.

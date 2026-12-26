@@ -374,7 +374,7 @@ All 400 cells have to go in ten four-line clears. The board is empty at the end,
 
 These games were used for nothing else. The players had the same deals, starting from the same first game. Each game counts with its exact chance of a ten once that's known, which has far less noise than counting tens. Search gives the best four landings a look one piece further, for about 26 times the time a game.
 
-- **The kinder ending is a proposal, not part of any game yet.** It removes six piece types that don't work from the last and second-last pieces, and three from the third-last. The known last I already does the first of those. The other two multiply every live board's chance by the same 7 × 7/4 = 12.25, so the ending never changes the best move, and one player serves both games. The last column is that sum, not games played with the ending.
+- **The kinder ending** is the 100-piece game's own (it was a proposal when these games were played). The last piece is always an I. The second-last always keeps the ten possible if any piece can: only one type ever does. **The third-last can still end it.** It's an even draw from four types, the ones that keep the ten possible and others to make four, so with one that works the chance is 1 in 4. Against three plain random pieces that makes a ten 7 × 7 × 7/4 = 85.75 times as likely, and 12.25 times against a known last I. Every live board's chance is multiplied by the same number, so the ending never changes the best move, and one player serves both games. The last column is that sum, not games played with the ending.
 - **What has to hold for it, checked exactly:** on all 603 live boards with 2 pieces left one type works, and with 3 left at most four do. That's with up to three Tetrises still to make.
 - **The game:** clearing one, two or three lines loses at once, since every one of the 400 cells is needed. A board's value is its chance of ten. With one Tetris to make, at most ten pieces from the end, that chance comes from [an exact table](tools/finishall.cpp) and no network is asked. From an empty board with ten pieces left, the last a known I, it's 2.09%.
 - **Training:** from the [known-I networks](models/hundred), with half the games starting at 100 pieces and the rest from an empty board with 20 to 90. The first 6,000 updates were at .001, and 12,000 more fell to .00005. A shorter trace, .5 for .875, was a little better: +0.004 ± 0.001 points over two runs each.
@@ -855,6 +855,23 @@ With the luck left in, +0.049 ± 0.019 and +0.028 ± 0.019. ([Table](results/ten
 - **The lead at equal updates went from 0.050 to 0.032 points** between 60,000 and 134,000. The change is about 1.5 errors, so it may not be real.
 - **Two seeds, and the errors are the luck of the deals only.** They can't say how the next would do.
 - **These are the old pruner's numbers.** Both sizes are being played again with the new one, and that decides what to build on.
+
+#### The new pruner agrees: 2.2% more tens at about equal training time
+
+26 December, 21:49 UTC. The same networks on the same 20,000 deals from 50,000,000, all by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), [marks fixed first](PLAN.md). Luck as `tensturdy.py` counts it. These aren't to be set against the tables above.
+
+| | Small, 281,000 updates | Larger, 134,000 | Larger less small, points |
+|---|---|---|---|
+| Seed 7 | 1.245% | 1.264% | +0.019 ± 0.012 |
+| Seed 8 | 1.249% | 1.286% | +0.035 ± 0.013 |
+| **Mean of two** | **1.247%** | **1.275%** | **+0.027 ± 0.009** (+2.2 ± 0.7%) |
+
+With the luck left in, +0.029 ± 0.020. With all of the luck counted, as in `tentime.py`, +0.028 ± 0.009. ([Table](results/tens/larger-new-pruner.csv).)
+
+- **The mark is met:** 3.0 errors, both seeds ahead. It's the second reading of these four networks on these deals, not an independent one.
+- **Not yet at equal time a move.** That's next, with the larger one's search narrowed.
+- **The larger pair is still rising:** 1.248% at 60,000 updates, 1.275% at 134,000, +0.026 ± 0.009.
+- **The larger seed 8 is the better one,** at 1.286 ± 0.010%. It's being taught the last pieces, to play against `ten-ending-4`. It was picked on these deals, which flatters it.
 
 ### Perfect tens: letting the learning rate fall gains nothing that shows
 
@@ -9218,7 +9235,7 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 | +20 | 99.44 ± 0.07 | 99.99 ± 0.01 | -0.55 ± 0.08 | 0.852 | 1.715 |
 
 - **Below 0:** at -5 and -10 fewer than 1 hunt in 2,000 gets as far as the third from last, with 95% confidence.
-- **Today's rule never lets the third from last end the hope above level 0,** which alone about doubles its tens at low levels. The design has no such jump.
+- **The app's rule at the time never let the third from last end the hope above level 0,** which alone about doubles its tens at low levels. The design has no such jump.
 - **At high levels the push sits at the end.** The third from last holds 1% of the mean square at +1, 6% at +5, 15% at +10 and 25% at +20. With the three deals before it that's 15, 32, 54 and 80%. Below 0 most of it comes with over 40 pieces still to come.
 
 **The strengths,** with errors from drawing the games again. At 0 it's 0.

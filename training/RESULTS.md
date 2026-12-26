@@ -8944,6 +8944,26 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### `ten-ending-4` alone does lose more hunts early, though fewer in all, and it makes more tens
+
+**In 80,000 fresh hunts without luck it lost 675 ± 140 more by piece 45 than the present network (23,498 against 22,823, 4.8 errors), so it misses the early-loss mark again.** 26 December, Turbo7. The [mark](PLAN.md#is-ten-ending-4-alone-really-worse-early-on-fixed-26-december-1658-utc-before-any-of-these-hunts) was not to be behind by two errors. ± is one standard error.
+
+| 80,000 hunts each | `ten-ending-4` alone | Present network | Difference |
+|---|---:|---:|---:|
+| Lost by piece 30 | 3,357 | 3,181 | +176 ± 74 |
+| **By piece 45, the mark** | **23,498** | **22,823** | **+675 ± 140** |
+| By piece 60 | 39,207 | 39,118 | +89 ± 164 |
+| By piece 80 | 54,786 | 55,494 | **-708 ± 157** |
+| Lost at all | 77,688 | 77,945 | **-257 ± 62** |
+| Perfect tens made | 0.058% | 0.046% | **+0.012 ± 0.005** |
+
+Same deals for both, 75,000,000 on, each led by its own favourite landings without a search, asked by the lower edge with the cap ([`src/tenrival.c`](src/tenrival.c)). With the first 20,000 pooled in: +829 ± 157 by piece 45, -937 ± 176 by piece 80, tens +0.011 ± 0.004.
+
+- **More early losses needn't mean worse play.** It wins the losses back by piece 60, is ahead by piece 80 and makes about a quarter more tens. A player going for the ten may do well to risk more early. Whether these are good risks or blunders isn't tested: that takes the boards before the losses, played on by both.
+- **Without a search only.** The hunter searches, which should catch many of the blunders if that's what they are.
+
+[Counts](results/tens/app-new/early.csv), [its hunts](results/tens/app-new/early-alone.csv.gz), [the present network's](results/tens/app-new/early-present.csv.gz), [`tools/earlyloss.py`](tools/earlyloss.py).
+
 #### Luck in hunts by both of the app's networks together: within 1% of the set push
 
 **With its own strengths the pair the app gets (C1 in [`app-luck/ten-both`](app-luck/ten-both/README.md)) deals within 1.0% of the set push at every level from +1 to +20, and 0.5 to 2.2% under below 0.** 26 December, Turbo7. The mark was 3%. The rule for luck is the approved one, unchanged.

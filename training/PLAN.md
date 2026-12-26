@@ -7159,6 +7159,7 @@ Turbo7, asked by the coordinator. Alone it lost 154 more of the same 20,000 hunt
 - **Main reading:** lost by piece 45, on the new hunts only, paired by deal, read once when all are in. Then pooled with the first 20,000.
 - **Mark:** if it isn't behind by two errors or more on the new hunts, it clears the early-loss mark. That alone doesn't put it in the app: there are unseen wrecked boards to pass, and Andrew decides.
 - **For information:** lost by piece 80, and perfect tens made.
+- **Read 26 December, 17:17 UTC: it misses the mark,** 675 ± 140 more lost by piece 45, but it loses fewer in all and makes more tens. [Result](RESULTS.md#ten-ending-4-alone-does-lose-more-hunts-early-though-fewer-in-all-and-it-makes-more-tens).
 
 ## A perfect-ten network that also knows bad boards (fixed 26 December, 14:28 UTC, before any of its training)
 

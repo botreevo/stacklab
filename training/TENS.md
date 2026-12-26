@@ -88,6 +88,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **A live % belongs to one player.** Change how it plays and it has to be fitted and tested again.
 - **The fast program is the default** in [`tools/tentime.sh`](tools/tentime.sh) from 25 December, 22:55 UTC. It needs AVX-512, and without it the ordinary one is built by itself. It repeats the ordinary one's games exactly (1,000 of today's search, 250 of `fourth40`) in 0.71 and 0.65 of the time. `SWIFT=0` asks for the ordinary one. A folder keeps the program it began with, so runs under way don't change. **Times a move from before that are the ordinary program's:** today's search is 4.4 ms there and 3.2 in the fast one, so never compare across the two.
 - **A judge that ends in the player's own network flatters deeper searches with it.** On the same 90,949 boards it gave `fourth40` 3.35% on paper where one ending in three unrelated networks gave 2.44%, and small changes 1.5 to 2.0% where the other gave 0.2 to 1.4%. End it in other networks' values: `tentime judge`, built with `-DGUESTS=2` ([how it was found](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark)). Promises on paper from before 26 December mostly used the first kind.
+- **A judge that plays on from a landing favours its own line.** On 1,286 positions, four networks from random weights came out 1.5 to 3.1 squared % worse than `d1` when `d1` played on, and 0.5 to 1.8 better when one of them did. Yet with search all four make more tens than `d1`. Only whole games compare two lines. A judge will do for a network and its own pupil ([how it was found](RESULTS.md#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings)).
 - **After a change to the player, first check** that 200 games without the new option are byte for byte the same.
 
 ## Seeds of deals
@@ -105,6 +106,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 48,000,000 | Turbo7: the long run's networks without search, 400,000 fresh deals, read once |
 | 48,400,000 | Turbo7: ordinary training twice as long, without search, 400,000 fresh deals, read once |
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
+| 50,020,000 | Turbo6: a second development block with search and the luck out, 20,000 whole games each, to 50,039,999, for close calls on the one above |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once. Played |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |

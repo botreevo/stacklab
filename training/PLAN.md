@@ -306,10 +306,21 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **The pick** is as above: the most perfect tens with search on the 20,000 deals from 50,000,000 among the four at 10 core-hours. It's taught the ending as [`tenending.sh`](tools/tenending.sh) does it, same settings, seeds and late boards. It has to come out within a tenth of `k2`'s 0.02809 on the late boards held out, so at most 0.0309. If it doesn't, that's looked into before any game that counts.
   - **It didn't, for rows seed 7** (00:48 UTC, before the pick is known): 0.0358, where the limit is 0.0309. The limit came from networks with columns, which have two fifths more weights, so a coarser fit isn't a surprise. What counts is the games. So the taught network plays the 20,000 deals from 50,000,000 with search, beside itself untaught. The one with more tens goes to the test. If the pick is another network, the same is done for it.
   - **Rows seed 8 is taught the ending as well** (Turbo6, at the coordinator's request, 26 December, 02:44 UTC, before any of its games). It's a second candidate, and shows whether the ending is worth the same on another network. Same command as seed 7's, which I repeated to the last byte. On the held-out late boards it comes out at 0.0354, as seed 7 did (0.0358). It plays the 20,000 deals from 50,000,000 with today's search beside itself untaught, luck out. Seed 7 gained 0.024 ± 0.011. It's worth having by itself over two errors, and the two seeds' mean is given too.
+  - **Read 03:01 UTC: on seed 8 the ending gains nothing.** 1.172 ± 0.010% taught, 1.180 ± 0.010% untaught, -0.004 ± 0.010 with the luck out deal by deal. Seed 7 gained 0.024 ± 0.011. The two together: +0.010 ± 0.007, 1.4 errors, so it isn't shown to be worth teaching to networks of this shape. The seeds differ by 1.9 errors, which chance could do. Untaught seed 8 is as good a second candidate as taught, and taught seed 7 has the higher figure of the four, as the best of four would. [Rates](results/tens/from-scratch-ending.csv), [differences](results/tens/from-scratch-ending-pairs.csv).
 - **The rival** is today's best, `ten-ending-3.bin`, with the same search. The network is the only difference, with the board mirrored for it if its well is on the left.
 - **The deals** are 57,000,000 to 57,059,999, 60,000 whole games, luck out, paired. The rival's games there are stored, and I know its figure: 1.139 ± 0.005%. None of my networks has played them. It was confirmed as the best on those deals, so any flattery works against mine.
 - **It's the new best if** it leads by more than three standard errors, at no more than 1.05 times the rival's time a move on average, on the same 200 games, one job at a time, by turns, twice. Two to three is probably, and today's stays. Read once, when all the games are in.
 - **Expected:** 2 to 5% more tens. The pick is the best of four, so it'll shrink a little.
+
+**The pick's version and its search (fixed 26 December, 03:27 UTC, before any of its games on 57,000,000).**
+
+- **Taught the ending.** On the 20,000 deals from 50,000,000 it makes 1.208 ± 0.020% taught and 1.198 ± 0.020% untaught, +0.011 ± 0.019 (95%). That doesn't show that teaching helps, but the rule was the one with more tens. Its fit is inside the limit, 0.0283.
+- **It was too slow, and why.** With the same search it took 1.34 times the rival's time a move. The extra time went on games already lost. Below a chance of about 1 in 100,000 the network rates every landing about alike, so all of them are near ties and all get searched: 15 ms a move there, against the rival's 2.4. On all the other boards together it's about 1.1 times.
+- **A floor:** with over 10 pieces to come and the best landing given a chance of 1 in a million or less, it isn't searched ([times](results/tens/from-scratch-pick-time.csv); `FLOOR=1e-6` in [`tentime.c`](src/tentime.c)). In the untaught network's 20,000 games, 0.04% of its tens came from games that ever fell that low, for 26% of its time.
+- **A slightly narrower second look:** `TWO=.025` where the rival has .03. With the floor alone it's at 1.01 times the rival's time. But the floor also makes the rival 6% faster, and against that it would be 1.08. The setting was chosen on time alone, with no tens looked at.
+- **Time a move,** same 200 games from 59,500,000, one job at a time, by turns, twice: the pick 2.58 and 2.55 ms on average, the rival 2.78 and 2.74 as it stands, 2.61 and 2.56 with the floor. So it's inside 1.05 both ways.
+- **The rival's stored games stay as they are.** It'd make the same tens with the floor, give or take a few hundredths of a per cent of them.
+- **What this changes about the claim:** the player tested is the network with these two settings, not the network alone. Neither can add tens to speak of, so a lead would be the network's.
 
 **Fresh seeds and why it works (same time).** Turbo5 trains rows-only seeds 9 to 12 from random weights to 10 core-hours by [`tenscratch.sh`](tools/tenscratch.sh), the whole recipe in one command. Checked: it repeats seed 7's first networks exactly, in both parts. They're the test of the recipe, where 7 and 8 made the choices. Seeds 7 and 8 go on to 20 core-hours here. Turbo7 tests the first suspect for why it gains more with search: that it never gives up boards that look lost (`TENQUIT=0`), where ordinary training drops nine in ten of those.
 
@@ -328,7 +339,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **20 core-hours:** the gain from 5 to 10 passes the mark, so rows only seeds 7 and 8 are training on.
 - **The pick for the test is columns seed 7,** by the rule, as it has the most tens of the four. Its lead on the others is within the luck. It's being taught the ending now. Its well is on the left, so it's taught on the same late boards mirrored, and it plays mirrored.
 - **Without search** (400,000 deals from 46,000,000, for the curve only): rows only 0.577 and 0.571, columns 0.658 and 0.601. Columns leads by 0.056 ± 0.013 there and by nothing with search, so the cheap score would have picked a shape for no gain.
-- **What the ending is worth,** on rows seed 7: 1.207 against 1.182 untaught, +0.024 ± 0.021, though its fit missed the limit. So the taught rows seed 7 has the highest figure so far, and it still isn't the pick: the rule compares the four untaught.
+- **What the ending is worth,** on rows seed 7: 1.207 against 1.182 untaught, +0.024 ± 0.021, though its fit missed the limit. So the taught rows seed 7 has the highest figure so far, and it still isn't the pick: the rule compares the four untaught. On rows seed 8 it's −0.004 ± 0.019 and on columns seed 7 +0.011 ± 0.019, so over the three it's not shown to help.
 
 **How the fresh seeds are read (fixed 01:58 UTC, before any of them is scored).** Turbo5's machine takes 0.157 s an update where this one takes 0.245 to 0.27, so equal core-hours aren't equal training. Core-hours in this section are this machine's.
 
@@ -1440,6 +1451,20 @@ By Turbo7, asked by the coordinator.
 
 **The long run stopped short for this, at 23:56 UTC on 25 December.** 301 and 302 had 78,400 of 88,000 ordinary updates, and 24,400 and 25,200 of 28,000 with look-ahead targets. Neither kind was expected to show a gain with search after halfway. The states are in the shared store and can go on from there. Their networks haven't played, and the 400,000 deals from 48,000,000 stay unused.
 
+## Are the networks from random weights nearer the truth on boards from their own games? (fixed 26 December, 03:25 UTC, before any board of theirs was judged)
+
+By Turbo7, asked by the coordinator after [Turbo3's reading](RESULTS.md#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings). Turbo4's networks make about 4% more tens than `d1`, but their values are no nearer the truth on boards from the older line's games. Are they on the boards that they steer to?
+
+- **Two lists, made the same way:** boards met by `d1` in 2,000 games with today's search, and by rows 7 and rows 8 in 1,400 each, from deal 50,000,000 on. Only the boards are used, no result of a game. Boards are kept with a chance in proportion to what's at stake, about 1,300 positions with two or more good landings in each list. Turbo3's list isn't reused, so the two differ in whose games they come from and in nothing else.
+- **Good landings favour neither line:** each line's ten best go in, and those stay that keep 90% of the best by the mean of `d1`'s and rows 7's values two pieces on.
+- **The truth is both judges' mean:** 160 playouts of each landing down to 10 to come, by `d1` and by rows 8. Each judge favours its own line, so only the change between the lists counts.
+- **The mark:** the squared error of rows 7's value two pieces on, less `d1`'s, on the new boards less the same on the old. **Yes** if it falls by over two errors. **No difference seen** within two errors, and the range is given. The error should be about 0.9 squared %, where Turbo3 found rows 7 1.3 behind on the older line's boards.
+- **Reported beside it:** both columns networks, rows 8 (which is also a judge, so flattered), each judge alone, and the values with less and more looking ahead.
+- **If training without giving up gains with search,** boards from those networks' games are judged too. That asks the same of a network from the older line.
+- **What it can't say:** whether truer values there are what makes the extra tens. It also doesn't measure how good the boards are that each line steers to.
+
+[`tools/tenownboards.sh`](tools/tenownboards.sh) runs it all. The judges, rebuilt here, repeat Turbo3's stored playouts on the first landings, and `d1`'s 250 games are the stored ones. A trial on 39 positions with 20 playouts only checked that the steps fit together. From about 07:00 UTC, for about an hour and a half.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
@@ -1654,6 +1679,18 @@ By Turbo6, asked by the coordinator. Averages of networks gained [6% without sea
 - **It costs 30% more time than one network.** For scale, looking further late in the game [promises 1.4 ± 0.4% on boards](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark) (`late25`, another network, not played in games). So nothing says averaging is the better use of time.
 - **With search, averaging gains little even when the networks were trained apart from the first weight.** Turbo5's four with search made less than `d1`. Two results can't say that no average helps.
 - The three were timed on 100 games each, one job at a time, in two rounds that agree within 1.5%. [Rates](results/tens/averages/rows-apart-search.csv), [differences](results/tens/averages/rows-apart-search-pairs.csv), by [`tenrowsaverage.py`](tools/tenrowsaverage.py).
+
+## A second development block: how much did the first flatter? (fixed 26 December, 03:57 UTC, before any of its games was read)
+
+By Turbo6, asked by the coordinator. Everything for perfect tens with search is chosen on the same 20,000 deals from 50,000,000, read some thirty times by now. What wins there is partly what suits those deals.
+
+- **Deals:** 20,000 from 50,020,000, never used. Today's search, without `FLOOR`, luck out, by [`tentime.py`](tools/tentime.py).
+- **Players:** `d1`, then rows only 7 and 8 and columns 7 (mirrored) and 8, all four at 10 core-hours, none with the ending taught. Read once, when all five are in, or at 06:00 UTC with those that are.
+- **1. How much the first block flattered them:** each one's lead over `d1` there less its lead here, and the mean of the four. Columns 7 was picked as the best of the four on the first block, so it's the one to watch.
+- **2. Rows against columns:** the mean of the two seeds of each, on this block alone. One shape is ahead if it leads by over two errors. If not, they're level as far as 20,000 games show, and rows only stays the simpler choice.
+- **3. From scratch against `d1`:** the mean of the four on this block alone, as the claim. Both blocks together are given as well, for size.
+- **What it can't show:** two seeds a shape. The errors are for the luck of the deals and say nothing of how other seeds would do.
+- **Expected:** the four lead `d1` by about 0.04 points here, against 0.051 on the first block. Rows and columns level.
 
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 

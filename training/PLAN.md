@@ -430,6 +430,22 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **Against today's player** it isn't read here, as that has the ending taught and these don't.
 - [Figures](results/tens/from-scratch-fresh-seeds.csv). They go on to their own 10 core-hours for the second reading.
 
+**Second reading, 26 December, 13:40 UTC, by Turbo5: at 221,000 updates the fresh seeds make 1.186%, 0.053 points more than `d1`.** That's 10 core-hours on this machine, about 15 on Turbo4's. Same deals and search, no ending taught, no floor. ± is one standard error for the luck of the deals, as above:
+
+| Seed | At 133,000 | At 221,000 | Gain | Less `d1` |
+|---|---:|---:|---:|---:|
+| 9, mirrored | 1.147 | 1.177 ± 0.010 | +0.030 ± 0.012 | +0.045 ± 0.012 |
+| 10 | 1.160 | 1.199 ± 0.010 | +0.038 ± 0.013 | +0.065 ± 0.013 |
+| 11, mirrored | 1.163 | 1.192 ± 0.010 | +0.030 ± 0.013 | +0.058 ± 0.013 |
+| 12 | 1.185 | 1.172 ± 0.010 | −0.012 ± 0.012 | +0.041 ± 0.013 |
+| **Mean, seeds and deals** | **1.164 ± 0.010** | **1.186 ± 0.009** | **+0.022 ± 0.013** | **+0.053 ± 0.012** |
+
+- **The recipe is ahead of `d1` by 4.5 errors,** seeds and deals both counted, and each seed is ahead by over three of its own.
+- **More training probably helps, but it isn't shown:** the gain from 133,000 is 1.7 errors with the seeds' spread in it. By the deals alone it's 3.5, which speaks for these four networks and not for the recipe.
+- **It's level with seeds 7 and 8 at 281,000,** −0.007 ± 0.008 by the deals alone. So the gap between the two groups at 133,000 was probably mostly luck, as thought.
+- **A seed's place doesn't last:** seed 12 went from first to last. So a lead among networks this close says little about which seed to train further.
+- The networks at 5 core-hours, 106,000 updates, are read next. [Figures](results/tens/from-scratch-fresh-seeds.csv).
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
 **Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).

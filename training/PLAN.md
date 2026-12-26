@@ -301,6 +301,16 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **Columns seed 7 is played mirrored** (added 20:35 UTC, before any of its games with search were read). It keeps its well on the left, and the search's pruner was taught on right wells, as Turbo6 pointed out. So its board is mirrored for the network alone (`m:` before the file name), and that's the entry that counts. The other three keep theirs on the right.
 - **My pick for the final test** is the network with the most perfect tens with search on those deals. It's chosen as the best of several, so its figure there isn't a claim. The final test's is.
 
+**The test of a claim (fixed 26 December, 00:00 UTC, agreed with the coordinator, before the four at 10 core-hours are all read and before any of its games).** This takes the place of the 100,000 deals from 42,000,000 for my network. Those stay shut.
+
+- **The pick** is as above: the most perfect tens with search on the 20,000 deals from 50,000,000 among the four at 10 core-hours. It's taught the ending as [`tenending.sh`](tools/tenending.sh) does it, same settings, seeds and late boards. It has to come out within a tenth of `k2`'s 0.02809 on the late boards held out, so at most 0.0309. If it doesn't, that's looked into before any game that counts.
+- **The rival** is today's best, `ten-ending-3.bin`, with the same search. The network is the only difference, with the board mirrored for it if its well is on the left.
+- **The deals** are 57,000,000 to 57,059,999, 60,000 whole games, luck out, paired. The rival's games there are stored, and I know its figure: 1.139 ± 0.005%. None of my networks has played them. It was confirmed as the best on those deals, so any flattery works against mine.
+- **It's the new best if** it leads by more than three standard errors, at no more than 1.05 times the rival's time a move on average, on the same 200 games, one job at a time, by turns, twice. Two to three is probably, and today's stays. Read once, when all the games are in.
+- **Expected:** 2 to 5% more tens. The pick is the best of four, so it'll shrink a little.
+
+**Fresh seeds and why it works (same time).** Turbo5 trains rows-only seeds 9 to 12 from random weights to 10 core-hours by [`tenscratch.sh`](tools/tenscratch.sh), the whole recipe in one command. Checked: it repeats seed 7's first networks exactly, in both parts. They're the test of the recipe, where 7 and 8 made the choices. Seeds 7 and 8 go on to 20 core-hours here. Turbo7 tests the first suspect for why it gains more with search: that it never gives up boards that look lost (`TENQUIT=0`), where ordinary training drops nine in ten of those.
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
 **Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).
@@ -1501,6 +1511,39 @@ By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only s
 - **How they're compared:** the correlation over the 12, and the error in predicting each network from a line through the other 11, beside the error of simply taking their mean. The noise of the games is given beside both. Ranks as well.
 - **What it can't show:** eight of the 12 are one family and seeds come in pairs, so there are nearer five kinds than 12 networks. A score that splits the two families would look good whatever it measures. So correlations inside each family are given too, and a score counts as better only if it's better there as well or says it can't tell.
 - **It's a lead, not a proof.** A score worth using has to predict networks not in this table; Turbo4's four at 10 core-hours are the first test.
+
+**Read 26 December, 00:05 UTC: nothing cheap predicts it well.** Perfect tens in %, luck out but for the first column, ± one standard error. The first two scores have errors of about 0.007 and 0.009. The last is the % of chance lost by the picks after one piece of looking on, by all the other judges.
+
+| Network | Without search | Quick search | **Today's search** | Choices |
+|---|---|---|---|---|
+| Rows only 8, 5 core-hours | 0.558 | 1.012 | 1.162 ± 0.011 | 0.239 |
+| Plain 301, halfway | 0.671 | 1.015 | 1.148 ± 0.008 | 0.090 |
+| Plain 302, halfway | 0.665 | 1.010 | 1.144 ± 0.008 | 0.087 |
+| Look-ahead 302, halfway | 0.615 | 1.011 | 1.142 ± 0.008 | 0.266 |
+| Look-ahead 301, halfway | 0.626 | 1.012 | 1.141 ± 0.008 | 0.271 |
+| Columns 8, 5 core-hours | 0.537 | 0.989 | 1.139 ± 0.010 | 0.177 |
+| Columns 7, 5 core-hours, mirrored | 0.563 | 0.980 | 1.135 ± 0.010 | 0.133 |
+| `d1` | 0.582 | 0.986 | 1.131 ± 0.008 | 0.236 |
+| `d2` | 0.576 | 0.993 | 1.128 ± 0.009 | 0.107 |
+| Rows only 7, 5 core-hours | 0.511 | 0.962 | 1.119 ± 0.010 | 0.176 |
+| `k2` | 0.555 | 0.996 | 1.110 ± 0.009 | 0.110 |
+| Earlier player (`ten-ending-2`) | 0.532 | 0.991 | 1.088 ± 0.010 | 0.172 |
+
+| Score | Correlation, 12 networks | By rank | Today's family, 8 | From scratch, 4 | Error of prediction |
+|---|---|---|---|---|---|
+| None, the mean of the others | | | | | 0.0203 |
+| Without search | +0.53 | +0.66 | +0.90 | +0.72 | 0.0183 |
+| Quick search | +0.53 | +0.69 | +0.70 | +1.00 | 0.0181 |
+| Choices, best of six ways | −0.10 | −0.05 | −0.07 | −0.49 | 0.0211 |
+
+- **Without search and the quick search do equally well, and neither well.** Either takes about a tenth off the error of just guessing the mean. The spread between networks is 0.019, and the games' own error is 0.009, so even a perfect score could only be expected to show about +0.88.
+- **The ranking among good landings fails.** All six ways of scoring it lean the wrong way (−0.10 to −0.27), none by more than luck. Rows only 8 loses more than most by the other networks' reckoning and makes the most tens, so the other networks are poor judges of it. It isn't one to train by either.
+- **Inside today's family, the rate without search orders the networks well** (+0.90 over 8). It misses between kinds: rows only 8 makes 0.558% without search, less than six of today's family, and is top with it. So it may do for following one family, but not for choosing between kinds.
+- **The gains shrink with search.** Plain 301 is 26% ahead of the earlier player without search and 5.5% ahead with it.
+- **What the table can't show:** 12 networks are about five kinds. Correlations of +0.53 over 12 separate networks would fit anything from −0.06 to +0.85, and these aren't separate. It would take +0.59 to pass one in 20 by luck. Most of the signal is that the earlier player and `k2` are lower and rows only 8 is higher. The other nine can't be told apart (χ² 9.1 on 8). The +1.00 is four networks. So it can't say which of the two scores is better, or that a better one doesn't exist.
+- **To pick by, use today's search itself.** 20,000 games give an error of about 0.009, or 0.010 to 0.013 between two networks, so differences under 2% need more games. The quick search on as many deals takes about a sixth of the search time and has nearly the same error, but it measures something else.
+- **Columns 7 plain makes 0.351 ± 0.005%, mirrored 1.135 ± 0.010%.** A pruner taught on right wells costs a left-well network 69% of its tens. Check the well's side before any searching game.
+- [Table](results/tens/predict/table.csv), by [`tenpredict.py`](tools/tenpredict.py); [today's search](results/tens/predict/full.csv), [quick](results/tens/predict/quick.csv), [choices](results/tens/predict/judged.csv), [mirrored](results/tens/predict/columns-7-mirrored.csv).
 
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 

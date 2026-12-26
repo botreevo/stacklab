@@ -7366,6 +7366,8 @@ The coordinator's question. Tonight's two taught networks play 340 pieces, endle
 - **A miss at 340 is firmer:** the two narrow seeds were within 0.2% of each other there.
 - **The programs were checked first:** the narrow seed 2 with 64 idle units added plays the same endless replays as without them, to the last digit.
 
+**Read 20:57 UTC: two of three pass, but the endless life still misses, 0.36 of the teacher's (0.25 to 0.53).** 340 has 97.2%, 10,000 pieces 98.5%. By the rule above, endless would keep a file of its own as well, and sharing between the other two saves too little. [The table](RESULTS.md#twice-the-width-helps-at-340-pieces-and-nowhere-else-here).
+
 **Step 2, self-play:** `GOALS_="t340 ten live long" tools/together.sh WORK joint SEED 60000 …`, a tens game never given up. **Gate at 20,000 updates:** tens and 340 with search, on the same deals and blocks as after step 1, both ahead of step 1 in the mean of the two seeds. If one isn't, I stop and say so.
 
 **Step 3, with search, once, at 60,000 updates.** The marks are the table's above, each for the mean of two seeds:

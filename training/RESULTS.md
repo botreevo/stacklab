@@ -974,6 +974,27 @@ The same two taught networks at their other goals, **without search**, beside th
 
 8,192 races at 340, luck out. Endless by replays, two seeds each. 10,000 pieces from 16 million pieces of play each, with 91, 118 and 120 deaths. [Every number](results/shared-layers/four).
 
+### Twice the width helps at 340 pieces, and nowhere else here
+
+26 December. Turbo1 taught seed 2 again with 128 units in the shared layers instead of 64. The same games as above, **without search**, by [marks fixed before them](PLAN.md#would-the-other-three-goals-do-with-one-shared-layer-fixed-1712-utc-before-any-of-these-games). One seed. The narrow seed 2 was taught on the same boards.
+
+| | Teacher | Narrow, seed 2 | Wide, seed 2 | Wide's share of the teacher's | Mark | |
+|---|---:|---:|---:|---:|---:|---|
+| 340 pieces, Tetrises | 22.47 | 21.57 | **21.83** | 97.2 ± 0.1% | 97% | passes, just |
+| Tetris rate | 71.5% | 68.9% | 69.6% | | | |
+| Endless, pieces a life | 1.3 billion | 0.46 billion | 0.49 billion | 0.36 (0.25 to 0.53) | 0.5 | misses |
+| Tetris rate | 0% | 0% | 0% | | | |
+| 10,000 pieces, Tetrises a race | 595.5 | 588.4 | 586.8 | 98.5 ± 0.4% | 97% | passes |
+| Tetris rate | 61.3% | 61.1% | 61.1% | | | |
+| Dies within a race | 5.5% | 7.2% | 7.9% | | | |
+
+- **At 340 the width wins back 0.26 ± 0.02 Tetrises,** 29% of what the narrow one lost. The error is over races; another seed could move it.
+- **Endless and 10,000 pieces show no gain.** Endless is 1.05 times the narrow one's life, with a factor of 1.4 as one error, so a real gain or loss of half could hide there.
+- **By the marks three goals still don't fit one layer:** endless would need its own file. The coarse endless measure can't rule out that this one has the half it needed, but it doesn't show it.
+- **It costs time:** more weights a move. Not measured on a quiet machine.
+
+8,192 races at 340, luck out. Endless by two replay seeds. 10,000 pieces from 16 million pieces of play, with 131 deaths. [Every number](results/shared-layers/four/wide).
+
 ## Training with careless games in it cures most of the hopeless boards called likely, at no cost in perfect tens
 
 26 December, Turbo5. [The plan and marks](PLAN.md#a-perfect-ten-network-that-also-knows-bad-boards-fixed-26-december-1428-utc-before-any-of-its-training) came first. `ten-ending-4` was trained on for 20,000 updates, 1.5 hours on one core, with blind slips in half its games, and asked about every board the way the app asks. **The new network, [`ten-careless-1`](models/hundred/ten-careless-1.bin), belongs in `ten-ending-4`'s place in [the app's average](app-luck/ten-both/README.md). Alone it isn't enough.**

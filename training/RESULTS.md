@@ -817,11 +817,31 @@ Data: [the planned reading](results/tens/loss/stretches.csv), [what each look le
 - **The other mix makes 8.0 ± 1.6% more tens than `d1`,** and 0.028 ± 0.009 points more than the first mix. It was named before any game, as the best player of each kind: Turbo7's `d1` and `d2`, Turbo5's larger network halfway through its training, and Turbo4's rows-only network from random weights. But I'd said it would count for nothing, so it needs fresh deals before anything rests on it.
 - **The paper score was a poor guide, both ways.** It said averages take the typical error among good landings from 3.84% only to 3.61%, and it put `d1` near the bottom of 16 networks. So it can't pick a mix, and picking one by it cost the pass.
 - **Confirmed on fresh deals** (Turbo5, 16:49 UTC, [its rule fixed first](PLAN.md#averaging-several-networks-values-for-perfect-tens-fixed-25-december-1508-utc-before-any-average-was-valued), read once): on 400,000 from 54,000,000 `d1+d2+L2+R8` makes 0.618 ± 0.007% against `d1`'s 0.582 ± 0.007%. That's **+0.036 ± 0.009 points, 6.2 ± 1.6% more tens, 3.8 errors**. A little less than the first time, as a mix singled out for doing well would be. [Data](results/tens/averages/fresh.csv).
-- **Not shown:** what makes the second mix better (its members play better, and are of three shapes), and whether any of it is left with search. At 340 pieces nothing was.
+- **Not shown:** what makes the second mix better (its members play better, and are of three shapes), and whether any of it is left with search. At 340 pieces nothing was, and [here nothing is either](#averaging-networks-gains-nothing-with-search).
 
 The first mix is one of Turbo4's networks with columns, mirrored, with `d2` and Turbo7's network from even deals. Averages are of the log of the chance. A move takes 0.16 and 0.23 ms, against 0.04 for `d1`.
 
 Data: [games](results/tens/averages/games.csv), [every mix on paper](results/tens/averages/errors.csv). Code: [`tools/tenaverage.sh`](tools/tenaverage.sh), [`tools/tenaverage.py`](tools/tenaverage.py), [`tools/tenmix.py`](tools/tenmix.py), [`src/tenmix.c`](src/tenmix.c), and [`src/guests.h`](src/guests.h), which lets networks of different shapes play as one.
+
+### Averaging networks gains nothing with search
+
+26 December, Turbo5. [The plan](PLAN.md#does-averaging-networks-gain-anything-with-search-turbo5-fixed-25-december-2239-utc-before-any-of-its-games), marks fixed first. The average of four that makes [6.2 ± 1.6% more tens without search](#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed), `d1+d2+L2+R8`, now with search, against `d1` alone. 20,000 deals from 50,000,000, luck out, paired, points of tens:
+
+| Search setting | `d1` | ms | Average of four | ms | Average less `d1`, same setting |
+|---|---:|---:|---:|---:|---:|
+| `wide1`, the lightest | 1.070% | | 1.081% | 2.8 | +0.012 ± 0.011 |
+| `counting` | 1.075% | | 1.075% | 4.4 | -0.001 ± 0.011 |
+| `today` | **1.131%** | 3.7 | 1.115% | 12.1 | **-0.017 ± 0.011** |
+
+- **Its values aren't better for a search.** At today's settings it's 1.5 ± 0.9% behind, where the mark was two errors ahead. That isn't firm evidence that it's worse.
+- **It's no use for the time.** At `counting`, with a little more time than `d1` gets at `today`, it makes 0.058 ± 0.011 points fewer, 5.1 ± 1.0%.
+- **No clear gain is left even with the lightest search tried:** 1.1 ± 1.0%, so 3% at most. It looks as if a light search already puts right most of what averaging did.
+- **The rate without search misled again.** Ordinary training on from `d1` showed 15% without search and 1.3 ± 0.8% with it.
+- **Not shown:** whether other mixes gain. `d1` and `d2` are close relatives; Turbo6 is testing [two networks trained apart from the first weight](PLAN.md#do-two-networks-from-separate-random-starts-play-better-together-with-search-fixed-26-december-0059-utc-before-any-of-its-games-but-250-to-test-the-program).
+
+Times are from 60 games each on idle cores. `d1` wasn't timed at the two lighter settings here. Checked: `d1` averaged with itself plays the same 250 games as `d1`, and `d1` plays the same 250 here as on the machine its games at `today` come from.
+
+Data: [each player](results/tens/averages/search.csv), [the same settings](results/tens/averages/search-same-settings.csv), [times](results/tens/averages/search-times.csv).
 
 ## Playing to win, 130 lines
 

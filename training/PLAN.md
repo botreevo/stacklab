@@ -5161,6 +5161,7 @@ Without search the average of four, `d1+d2+L2+R8`, makes [6.2 ± 1.6% more tens]
 - **Checked:** `d1` averaged with a copy of itself plays the same 250 games as `d1`, and `d1` here plays the same 250 as on Turbo7's machine.
 - **I expect** neither to pass. Ordinary training gained 15% without search and 1.3% with it, so 6% may well leave about half a per cent. A gain under 2% would mostly be missed here.
 - **Time:** about two hours on four cores.
+- **Done, 26 December, 01:01 UTC: neither passes.** At the same settings the four make 0.017 ± 0.011 points fewer than `d1`, and in about the same time 0.058 ± 0.011 fewer. So Turbo7's finished networks aren't averaged. [Results](RESULTS.md#averaging-networks-gains-nothing-with-search)
 
 The draft as it stood:
 

@@ -7,6 +7,7 @@ network,tetris_updates,tens_updates,practice,seconds_on_tens_one_core,games,perc
 7-kindstay-3000,9600,3000,"kind, never gives up",796,100000,0.1969,0.0146
 7-kindstay-6000,9600,6000,"kind, never gives up",1740,100000,0.4042,0.0213
 7-stay-12000,9600,12000,"even, never gives up",3630,100000,0.4573,0.0232
+7-stay-133000,9600,133000,"even, never gives up",34278,400000,0.5769,0.0131
 7-stay-23000,9600,23000,"even, never gives up",7063,100000,0.4686,0.0239
 7-stay-24000,9600,24000,"even, never gives up",7292,100000,0.4569,0.0232
 7-stay-3000,9600,3000,"even, never gives up",830,100000,0.1733,0.0138
@@ -22,6 +23,7 @@ network,tetris_updates,tens_updates,practice,seconds_on_tens_one_core,games,perc
 8-kindstay-3000,9600,3000,"kind, never gives up",841,100000,0.2038,0.0152
 8-kindstay-6000,9600,6000,"kind, never gives up",1833,100000,0.4027,0.0213
 8-stay-12000,9600,12000,"even, never gives up",3618,100000,0.4392,0.0221
+8-stay-134000,9600,134000,"even, never gives up",34283,400000,0.5709,0.0131
 8-stay-24000,9600,24000,"even, never gives up",7149,100000,0.5047,0.0247
 8-stay-25000,9600,25000,"even, never gives up",7346,100000,0.4777,0.0236
 8-stay-3000,9600,3000,"even, never gives up",918,100000,0.1680,0.0134

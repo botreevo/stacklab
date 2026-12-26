@@ -312,6 +312,22 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 **Fresh seeds and why it works (same time).** Turbo5 trains rows-only seeds 9 to 12 from random weights to 10 core-hours by [`tenscratch.sh`](tools/tenscratch.sh), the whole recipe in one command. Checked: it repeats seed 7's first networks exactly, in both parts. They're the test of the recipe, where 7 and 8 made the choices. Seeds 7 and 8 go on to 20 core-hours here. Turbo7 tests the first suspect for why it gains more with search: that it never gives up boards that look lost (`TENQUIT=0`), where ordinary training drops nine in ten of those.
 
+**Read 26 December, 01:57 UTC: twice the hours buys more tens in both shapes, and the shapes are still level.** Perfect tens in % with search, 20,000 deals from 50,000,000, luck out, 95% for the luck of the deals. [Every network](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv).
+
+| | 5 core-hours | 10 core-hours | Gain | 10 less today's (`ten-ending-2`) | 10 less `d1` |
+|---|---|---|---|---|---|
+| Rows only, seed 7 | 1.119 | 1.182 | +0.064 ± 0.026 | +0.093 ± 0.027 | +0.052 ± 0.025 |
+| Rows only, seed 8 | 1.162 | 1.180 | +0.014 ± 0.026 | +0.089 ± 0.027 | +0.042 ± 0.025 |
+| **Rows only, mean** | 1.141 | **1.181 ± 0.015** | +0.039 ± 0.018 | +0.091 ± 0.023 | +0.047 ± 0.022 |
+| Columns, seed 7, mirrored | 1.135 | 1.198 | +0.062 ± 0.025 | +0.108 ± 0.026 | +0.065 ± 0.025 |
+| Columns, seed 8 | 1.139 | 1.169 | +0.032 ± 0.026 | +0.082 ± 0.027 | +0.042 ± 0.025 |
+| **Columns, mean** | 1.137 | **1.184 ± 0.015** | +0.047 ± 0.018 | +0.095 ± 0.023 | +0.054 ± 0.022 |
+
+- **The shape:** columns less rows is −0.004 ± 0.018 at 5 core-hours and +0.005 ± 0.018 at 10. By the rule the recipe is rows only, the simpler one. Turbo8 takes the columns runs on to 20 core-hours, so it's looked at again there.
+- **20 core-hours:** the gain from 5 to 10 passes the mark, so rows only seeds 7 and 8 are training on.
+- **The pick for the test is columns seed 7,** by the rule, as it has the most tens of the four. Its lead on the others is within the luck. It's being taught the ending now. Its well is on the left, so it's taught on the same late boards mirrored, and it plays mirrored.
+- **What the ending is worth,** on rows seed 7: 1.207 against 1.182 untaught, +0.024 ± 0.021, though its fit missed the limit. So the taught rows seed 7 has the highest figure so far, and it still isn't the pick: the rule compares the four untaught.
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
 **Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).

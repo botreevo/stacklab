@@ -10,19 +10,19 @@
 #include "goalsearch.h"
 #include <time.h>
 typedef struct{uint16_t rows[20],lines,left;_Float16 g[LANDINGS],worth[7],count;uint16_t kind,roofs;}Rec;
-static int roofed(const Board*b,int*gap){int roof=0;*gap=0;for(int e=0;e<2;e++){int k=0,top=-1;for(int y=0;y<20;y++)if(b->rows[y]==(e?0x0FF:0x3FC)){if(top<0)top=y;k++;}if(k>*gap)*gap=k;if(k>1)for(int y=0;y<top;y++)if(b->rows[y]&(e?0x100:2))roof=1;}return roof;}
+static int roofOver(const Board*b,int*gap){int roof=0;*gap=0;for(int e=0;e<2;e++){int k=0,top=-1;for(int y=0;y<20;y++)if(b->rows[y]==(e?0x0FF:0x3FC)){if(top<0)top=y;k++;}if(k>*gap)*gap=k;if(k>1)for(int y=0;y<top;y++)if(b->rows[y]&(e?0x100:2))roof=1;}return roof;}
 static int among(const float*u,int m,int most,float within,Pieces*r){ // one of the best by lot, or -1
  int at[8],k=0;for(;k<most&&k<m;k++){int i=-1;for(int j=0;j<m;j++){int used=0;for(int c=0;c<k;c++)used|=at[c]==j;if(!used&&(i<0||u[j]>u[i]))i=j;}if(u[i]<=0||(k&&u[i]<u[at[0]]*expf(-within)))break;at[k]=i;}
  return k?at[(int)(uniform(r)*k)]:-1;}
 static int label(const Board*b,int n,float count,Pieces*r,Board*next){ // writes a record; next is a good reply to a random piece
  float known;if(b->finished||tenKnown(b,n,&known))return 0;
  Rec d={.left=n};memcpy(d.rows,b->rows,40);int cells=4*n,gap,go=0,dealt=uniform(r)*7;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);d.lines=(cells-60)/10>1?(cells-60)/10:1;
- int roof=roofed(b,&gap);d.kind=roof?2:gap>1;for(int i=0;i<LANDINGS;i++)d.g[i]=-1;float top[7]={0},sum=0;
+ int roof=roofOver(b,&gap);d.kind=roof?2:gap>1;for(int i=0;i<LANDINGS;i++)d.g[i]=-1;float top[7]={0},sum=0;
  for(int q=0;q<7;q++){int g[MAXC],t[MAXC],c[MAXC],h[10],best=0,m=placements(b,q,g,t,c,h);static Board a[MAXC];float u[MAXC];if(!m)continue;
   for(int j=0;j<m;j++){a[j]=after(b,g[j],t[j],c[j]);u[j]=value(a[j],n-1);if(u[j]>u[best])best=j;}
   top[q]=u[best];sum+=top[q];if(top[q]<=0){for(int j=0;j<m;j++)d.g[landing(h,q,g[j],t[j],c[j])]=0;continue;}
   for(int j=0;j<m;j++){int s=landing(h,q,g[j],t[j],c[j]);float x=100*(1-u[j]/top[q]);if(d.g[s]<0||x<d.g[s])d.g[s]=x;}
-  if(!roof&&roofed(a+best,&gap))d.roofs|=1<<q;
+  if(!roof&&roofOver(a+best,&gap))d.roofs|=1<<q;
   if(q==dealt){int j=among(u,m,3,1,r);if(j>=0)*next=a[j],go=1;}}
  if(sum<=0)return 0;for(int q=0;q<7;q++)d.worth[q]=7*top[q]/sum;d.count=fminf(60000,count*sum/7/TENPAY);fwrite(&d,sizeof d,1,stdout);return go;}
 int main(int argc,char**argv){

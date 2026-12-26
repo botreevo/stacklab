@@ -2061,6 +2061,8 @@ By Turbo7, for Turbo2's hand-over, asked by the coordinator. The app's rule for 
 - **It passes** if the new dealer's push is within 3% of what's wanted at every level, or two errors if that's more. Tens are reported and tune nothing. A level where the new dealer makes clearly fewer (over two errors) is named.
 - **Wild claims:** how often the best chance is over what can be true, how that deal is changed by it, and what a limit would do to the push.
 - **Changed at 12:51 UTC, after 1,000 hunts each at +2, +5, +10 and +20:** the app puts [Turbo2's cap](app-luck/ten-ending-4/README.md) on each way round before the larger is taken, so luck does too (`CLAIMCAP=1`), and all hunts of the new dealer from 760,000 are played again with it. The strengths stay: on those first hunts the cap moves the push by -0.1 to -0.2%.
+- **Changed again at 14:10 UTC:** the lower edge column decides which way round the network is asked, so the fresh hunts are played again under that rule (`l:` before the network's path). Same marks. They passed.
+- **The present network with the same rule** (asked by the coordinator, 14:23 UTC, fixed before any hunt): `ten-ending-2` with its empty column on the right (`r:`), no cap, since the app has none for it. First today's strengths on 1,000 hunts a level at -10 to +20 from 760,000. If any level misses the mark above, its own strengths are found as before, on the same grid, and used for all levels.
 
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Luck in hunts with another network as the dealer (PLAN.md, "Strengths for the app's new perfect-ten network"): src/pushten.c with networks of both clocks in one program.   tools/luckswap.sh OUT LIST [CORES]
-# LIST has a line a run: NAME FIRST GAMES STRENGTH DEALER. PLAYER= is the player, x:m:models/hundred/ten-ending-4.bin unless given, always with 1.5 ms of search as when the first strengths were found. x: before a path is for networks from random weights, m: for a well on the left, b: values a board both ways round and takes the larger.
+# LIST has a line a run: NAME FIRST GAMES STRENGTH DEALER. PLAYER= is the player, x:m:models/hundred/ten-ending-4.bin unless given, always with 1.5 ms of search as when the first strengths were found. x: before a path is for networks from random weights, m: for a well on the left, b: values a board both ways round and takes the larger, l: and r: ask by the lower edge (src/eval.c).
 # Makes OUT/NAME_FIRST.csv, .left, and .deals7 (every deal's seven chances) and .boards with DUMPS=1. Finished files are kept: run it again to go on. SLIP=.02 for a weaker player.
 set -e; mkdir -p $1; export W=$(cd $1 && pwd); L=$(realpath $2); cd "$(dirname "$0")/.."; [ -s build/table10.bin ] || make build/table10.bin
 [ -s $W/table8.bin ] || python3 -c "

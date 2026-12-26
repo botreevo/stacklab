@@ -2020,6 +2020,16 @@ By Turbo6, asked by the coordinator. Everything for perfect tens with search is 
 - **Seeds differ about as much as shapes.** Columns 7 leads the other three by 2.3 errors on the fresh block, so training several seeds and picking by today's search is worth something: about 0.02 points here.
 - [Figures](results/tens/second-block.csv), by [`tensecond.py`](tools/tensecond.py). The games are in the shared store as `turbo6/tens-second-block-50020000.tgz`, for close calls on the first block. It's now been read once, for these five.
 
+## Does the new pruner lift other networks from random weights as much? (fixed 26 December, 12:56 UTC, before any of its games)
+
+By Turbo7, asked by the coordinator. Turbo6's pruner, taught on `ten-ending-4`'s line, is [confirmed](#perfect-tens-a-pruner-taught-on-the-new-lines-landings-fixed-26-december-0802-utc-before-any-training-or-game) for that network. If it helps others too, every reading of a network switches to it at once.
+
+- **Networks:** rows 8 at 207,000 updates and columns 8 at 103,000, both at 15 core-hours, wells on the right, not mirrored.
+- **Games:** the 20,000 from 50,000,000 with `taught90near3` and `BELIEVE=1.5`, against their stored games there with `today` and the old pruner. Paired by deal, luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
+- **Time:** the same 200 games by turns, both settings, one job at a time, three rounds.
+- **Everyone switches if** both networks gain by over two errors, each in at most 1.02 times the time, and neither has more games with a wild claim than its stored side. A wild claim is a move with over 11 to come and luck beyond 0.03.
+- **If one gains and the other doesn't,** it's reported and left to the coordinator.
+
 ## Strengths for the app's new perfect-ten network (fixed 26 December, 11:50 UTC, before any game but 20 to test the program)
 
 By Turbo7, for Turbo2's hand-over, asked by the coordinator. The app's rule for luck in hunts stays as it is: x = strength x ln(chance), a floor of a thousandth of the best, and a push of 0.0425 a level. Only the network behind the chances changes, so the strengths and the first piece's odds have to be found again.
@@ -2030,6 +2040,7 @@ By Turbo7, for Turbo2's hand-over, asked by the coordinator. The app's rule for 
 - **Old beside new, on fresh deals from 760,000:** push and perfect tens at levels from -10 to +20, each dealer at its own strengths, paired by hunt.
 - **It passes** if the new dealer's push is within 3% of what's wanted at every level, or two errors if that's more. Tens are reported and tune nothing. A level where the new dealer makes clearly fewer (over two errors) is named.
 - **Wild claims:** how often the best chance is over what can be true, how that deal is changed by it, and what a limit would do to the push.
+- **Changed at 12:51 UTC, after 1,000 hunts each at +2, +5, +10 and +20:** the app puts [Turbo2's cap](app-luck/ten-ending-4/README.md) on each way round before the larger is taken, so luck does too (`CLAIMCAP=1`), and all hunts of the new dealer from 760,000 are played again with it. The strengths stay: on those first hunts the cap moves the push by -0.1 to -0.2%.
 
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 

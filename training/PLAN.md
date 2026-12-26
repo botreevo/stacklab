@@ -7515,7 +7515,7 @@ Turbo7, asked by the coordinator after Andrew's question: why does the app's new
 - **Hopeless boards called likely** were counted by the claims without curves, so they can't change. I'll say what they now show.
 - If it misses a mark, I say which, and the coordinator decides.
 
-## Which networks the app's chance goes by (fixed 26 December, 22:35 UTC, before any candidate's numbers but the present pair's)
+## Which networks the app's chance goes by (fixed 26 December, 22:33 UTC, before any candidate's numbers but the present pair's)
 
 Turbo7, asked by the coordinator. Found while refitting: **`ten-ending-2` is blind to overhang boards,** where the outer two columns are open together and the second of them is roofed over higher up, to be filled from the side. `ten-ending-4` builds them on purpose. On 30,000 of `deep90`'s games, 3.8% of the boards with over 20 to come, in a third of the games: `ten-ending-4` claims 0.524%, `ten-ending-2` 0.0003%, their average 0.010%, and 1.199 ± 0.018% happened. What `ten-ending-4` claims there is as true as elsewhere. The test of `ten-both` missed it because its games were `ten-ending-2`'s. So the curves and the networks are chosen together, and the plan above goes on with the winner.
 

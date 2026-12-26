@@ -7249,6 +7249,8 @@ Turbo5, asked by the coordinator. `ten-ending-4` has learned only from its own t
 
 For the pick itself, hopeless boards are also counted on 10,000 untidy games of my own from 70,150,000, with play-outs. My first guess at a cheap count, where `ten-ending-4` says ten times what `ten-ending-2` does, was wrong: 32 such boards of 3,931 make 0.57 ± 0.11%, about what `ten-ending-4` says. So only play-outs count.
 
+**Done 26 December, 18:27 UTC.** `mirror50` lost 7% of the perfect tens and was out. Of the rest the rule picked `side50slow`, by a hair. Alone it misses mark 1 (+0.21 ± 0.16 over `ten-ending-4` on all wrecks) and loses more early games than the app's average. In `ten-ending-4`'s place in the average it passes all that was added at 15:22, with 184 ± 62 fewer early losses. What I expected was half right: `mirror50` paid for learning twice, but wrecks as a whole hardly got better, as there was less wrong with them than thought. [Results](RESULTS.md#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens). By the coordinator, no further rounds of this for now.
+
 ## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:21 UTC, nothing trained and no machine asked for)
 
 Asked by the coordinator, Turbo2. [The last one](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) showed that sharing costs little. Its tens came from the older line, though, so it would level off below `ten-ending-4` however long it trained. Marks and deals get fixed only when it has a machine.

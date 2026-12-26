@@ -1,0 +1,40 @@
+== strong 489553 boards 7345 tens
+  over the app average, all new alone -0.05±0.02 | new+today +0.00±0.01 |
+  over the app average, over 20 new alone -0.10±0.02 | new+today +0.00±0.01 |
+  over the app average, 9 to 20 new alone +0.24±0.05 | new+today +0.02±0.02 |
+  81-99 happened 1.11 1.09 1.09 1.09
+  61-80 happened 1.15 1.14 1.14 1.14
+  41-60 happened 1.51 1.50 1.49 1.50
+  31-40 happened 2.03 2.02 2.03 2.02
+  21-30 happened 2.49 2.48 2.48 2.48
+  16-20 happened 2.96 2.91 2.91 2.91
+  12-15 happened 3.20 3.20 3.20 3.20
+  9-11 happened 3.44 3.41 3.40 3.40
+== untidy 226831 boards 2990 tens
+  over the app average, all new alone -0.05±0.03 | new+today +0.00±0.01 |
+  over the app average, over 20 new alone -0.10±0.04 | new+today -0.00±0.02 |
+  over the app average, 9 to 20 new alone +0.15±0.07 | new+today +0.02±0.02 |
+  81-99 happened 0.76 0.72 0.72 0.72
+  61-80 happened 0.73 0.70 0.70 0.70
+  41-60 happened 1.16 1.11 1.11 1.11
+  31-40 happened 1.80 1.74 1.74 1.74
+  21-30 happened 2.43 2.36 2.37 2.37
+  16-20 happened 3.00 2.93 2.93 2.93
+  12-15 happened 3.26 3.28 3.27 3.28
+  9-11 happened 3.41 3.32 3.33 3.33
+== lucky 84335 boards 1871 tens
+  over the app average, all new alone -0.00±0.03 | new+today -0.00±0.01 |
+  over the app average, over 20 new alone -0.12±0.03 | new+today -0.02±0.01 |
+  over the app average, 9 to 20 new alone +0.27±0.05 | new+today +0.02±0.02 |
+  81-99 happened 1.14 1.12 1.11 1.12
+  61-80 happened 1.27 1.27 1.27 1.27
+  41-60 happened 1.67 1.69 1.69 1.69
+  31-40 happened 2.19 2.22 2.23 2.23
+  21-30 happened 2.75 2.73 2.73 2.73
+  16-20 happened 3.27 3.18 3.18 3.18
+  12-15 happened 3.51 3.48 3.48 3.48
+  9-11 happened 3.61 3.58 3.57 3.58
+wrecks careless over today, edge rule app average +2.83±0.85 | new alone +3.86±1.20 | new+today +4.25±0.83 | ten-ending-4 +0.38±1.38 |
+wrecks careless over app average new alone +1.03±0.92 | new+today +1.42±0.57 | ten-ending-4 -2.46±0.77 | today, edge rule -2.83±0.85 |
+wrecks all over today, edge rule app average +1.17±0.40 | new alone +2.25±0.80 | new+today +1.27±0.40 | ten-ending-4 +2.10±0.80 |
+wrecks all over app average new alone +1.08±0.43 | new+today +0.10±0.06 | ten-ending-4 +0.93±0.43 | today, edge rule -1.17±0.40 |

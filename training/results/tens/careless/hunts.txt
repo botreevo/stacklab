@@ -1,0 +1,10 @@
+luck 0 a             20000 lost by 45: 5769 by 80: 13621 less b +154±70 less c1 +192±63
+luck 0 b             20000 lost by 45: 5615 by 80: 13850 less a -154±70 less c1 +38±62
+luck 0 c1            20000 lost by 45: 5577 by 80: 13737 less a -192±63 less b -38±62
+luck 0 new           20000 lost by 45: 5799 by 80: 13755 less a +30±71 less b +184±71 less c1 +222±71
+luck 0 new averaged  20000 lost by 45: 5393 by 80: 13550 less a -376±69 less b -222±65 less c1 -184±62
+luck 12 a             3000 lost by 45: 12 by 80: 61 less b +3±5 less c1 +7±4
+luck 12 b             3000 lost by 45: 9 by 80: 54 less a -3±5 less c1 +4±4
+luck 12 c1            3000 lost by 45: 5 by 80: 49 less a -7±4 less b -4±4
+luck 12 new           3000 lost by 45: 9 by 80: 56 less a -3±4 less b +0±4 less c1 +4±3
+luck 12 new averaged  3000 lost by 45: 7 by 80: 44 less a -5±4 less b -2±4 less c1 +2±3

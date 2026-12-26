@@ -1,0 +1,7 @@
+boards played 62
+app before, one way  picked out 15, hopeless 9 (by the mean of both leaders 9) said 0.0153 made 0.0074
+ten-ending-4         picked out 38, hopeless 13 (by the mean of both leaders 13) said 0.0131 made 0.0143
+ten-ending-2         picked out 9, hopeless 5 (by the mean of both leaders 5) said 0.0164 made 0.0111
+app average          picked out 3, hopeless 0 (by the mean of both leaders 0) said 0.0180 made 0.0235
+new                  picked out 34, hopeless 2 (by the mean of both leaders 2) said 0.0147 made 0.0205
+new averaged         picked out 5, hopeless 0 (by the mean of both leaders 0) said 0.0185 made 0.0307

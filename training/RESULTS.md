@@ -927,7 +927,7 @@ The same two taught networks at their other goals, **without search**, beside th
 | Tetris rate | 61.3% | 60.7% | 61.1% | | | |
 | Dies within a race | 5.5% | 7.1% | 7.2% | | | |
 
-- **The better the teacher, the more the copy loses.** The [last shared network](#closing-tens-gap-three-times-the-training-does-it-on-two-seeds) copied weaker players and kept 97% at 340 and 84% of an endless life. This one lives some 50 times as long as that one did, but its teacher lives nearly 200 times as long as the last teacher.
+- **The better the teacher, the more the copy loses.** The [last shared network](#closing-tens-gap-three-times-the-training-does-it-on-two-seeds) copied weaker players and kept 97% at 340 and 84% of an endless life. This one lives about 5 times as long as that one did, but its teacher lives about 20 times as long as the last teacher (that section counts a life in Tetrises' worth of lines, ten pieces each).
 - **Not known:** whether three goals alone would do better, for these layers also had tens to serve; whether a wider layer would; and how much of the loss is copying rather than sharing. Self-play wins some back.
 - **The endless player never aims at Tetrises:** 3 or 4 in 1.2 million lines.
 

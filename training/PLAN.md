@@ -1766,6 +1766,25 @@ By Turbo6, asked by the coordinator. Everything for perfect tens with search is 
 - **What it can't show:** two seeds a shape. The errors are for the luck of the deals and say nothing of how other seeds would do.
 - **Expected:** the four lead `d1` by about 0.04 points here, against 0.051 on the first block. Rows and columns level.
 
+**Read once, 06:29 UTC, all five in: the first block didn't flatter them.** Perfect tens in %, luck out, ± one standard error. The largest luck of any game is 0.031, so all of it is counted.
+
+| | 50,000,000 | 50,020,000, fresh | Both |
+|---|---|---|---|
+| `d1` | 1.131 ± 0.008 | 1.134 ± 0.008 | 1.133 ± 0.006 |
+| Rows only 7 | 1.182 ± 0.010 | 1.180 ± 0.010 | 1.181 ± 0.007 |
+| Rows only 8 | 1.180 ± 0.010 | 1.201 ± 0.010 | 1.190 ± 0.007 |
+| Columns 7, mirrored | 1.198 ± 0.010 | 1.212 ± 0.010 | 1.205 ± 0.007 |
+| Columns 8 | 1.169 ± 0.010 | 1.179 ± 0.010 | 1.174 ± 0.007 |
+| **Mean of the four less `d1`** | +0.051 ± 0.010 | **+0.060 ± 0.010** | +0.055 ± 0.007 |
+| **Columns less rows** | +0.005 ± 0.009 | **+0.005 ± 0.009** | +0.005 ± 0.007 |
+| Columns 7 less the mean of the other three | +0.021 ± 0.011 | +0.025 ± 0.011 | |
+
+- **1. No flattery that shows.** The leads over `d1` are 0.009 ± 0.014 larger on the fresh deals, not smaller. Columns 7, the pick, kept its lead: +0.065 there, +0.077 here. Flattery under about 0.02 can't be ruled out. These five were only just made when they first met that block. Players tuned on it over many readings could be flattered more, and this doesn't test them.
+- **2. Rows and columns are level,** 0.6 errors apart. By the rule rows only stays the simpler choice. A gap over about 0.024 points, 2%, is unlikely for these seeds.
+- **3. From scratch beats `d1` by 0.060 ± 0.010 points, 5.3 ± 0.9% more tens,** on deals that chose nothing. That's six errors, and all four seeds lead by over three.
+- **Seeds differ about as much as shapes.** Columns 7 leads the other three by 2.3 errors on the fresh block, so training several seeds and picking by today's search is worth something: about 0.02 points here.
+- [Figures](results/tens/second-block.csv), by [`tensecond.py`](tools/tensecond.py). The games are in the shared store as `turbo6/tens-second-block-50020000.tgz`, for close calls on the first block. It's now been read once, for these five.
+
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
 **Not run (dropped by the coordinator, 25 December, 20:18 UTC):** Turbo3 found no reason to swap networks in the app. No hunt of it was played but 60 to test the program. `DEALMODEL` and `TWIN` work, if it's wanted later.

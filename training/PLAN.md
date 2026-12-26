@@ -6834,6 +6834,17 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **The controls** have gained 0.004 ± 0.009 points since 10 core-hours, after 0.040 between 5 and 10.
 - **Columns** have gained 0.025 ± 0.009 since 10, where they were level with rows. That's 2.9 errors, as is their lead over the rows, but this isn't the reading that decides, and both seeds' games are on the same deals each time.
 
+**Added 08:40 UTC, after the reading at 15 and before any network at 20 core-hours was read.** The coordinator asked for the second block and for what follows, so that neither is chosen after the fact.
+
+- **Order of play:** columns 7 and 8 and rows 7 and 8 first, on the 20,000 deals from 50,000,000 and on the 20,000 from 50,020,000, look-ahead last and on the first block only. Turbo4 plays its two rows networks on the first block itself.
+- **Columns against rows at 20:** the lead was noticed on the first block, so the second one decides. **Columns hold** if the mean of their two seeds leads the rows' by over two errors on both blocks, each read alone. Leading on both by less, or by two errors on one only, leaves it open. Otherwise they're level, and rows only stays the simpler choice. Both blocks together give the size. The second block has been read once, at 10 core-hours, where columns led by 0.005 ± 0.009.
+- **Do columns still gain?** Their mean at 20 less at 10, on each block and on both. The same for rows.
+- **If columns hold, all four of my cores go to columns by the plain recipe:**
+  - Seeds 7 and 8 go on from 140,000 updates to 214,000, 30 core-hours. **Still gaining** if their mean on both blocks is over two errors above their mean at 20.
+  - Two fresh seeds, 9 and 10, from random weights to 140,000 updates. They're read whatever they look like without search, unless a run breaks. **The shape is better** if the mean of these two alone leads rows 7 and 8 at 20 by over two errors on both blocks together. Rows only gets no fresh seeds here, so this still rests on two of those.
+- **If columns don't hold,** none of that starts, and the cores wait for the coordinator.
+- **Luck:** the largest single figure of each set is looked at first. If any is over 0.05, all sets are read by [`tensturdy.py`](tools/tensturdy.py), as on the second block before.
+
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
 **Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?

@@ -10291,7 +10291,7 @@ No search, taught by finished players. [The shares](results/shared-layers/third-
 
 | With search | 340 pieces, Tetrises | Perfect ten, % | Endless, pieces a life |
 |---|---:|---:|---:|
-| **Shared,** seed 1 | 24.200 ± 0.015 | 1.042 ± 0.010 | 304M |
+| **Shared,** seed 1 | 24.200 ± 0.015 | 1.042 ± 0.010 | 300M |
 | **Shared,** seed 2 | 24.220 ± 0.014 | 1.026 ± 0.010 | 332M |
 | **Each alone,** seed 1 | 24.265 ± 0.014 | 1.069 ± 0.010 | 360M |
 | **Each alone,** seed 2 | 24.286 ± 0.014 | 1.030 ± 0.010 | 383M |

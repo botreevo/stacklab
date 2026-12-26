@@ -1545,6 +1545,26 @@ By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only s
 - **Columns 7 plain makes 0.351 ± 0.005%, mirrored 1.135 ± 0.010%.** A pruner taught on right wells costs a left-well network 69% of its tens. Check the well's side before any searching game.
 - [Table](results/tens/predict/table.csv), by [`tenpredict.py`](tools/tenpredict.py); [today's search](results/tens/predict/full.csv), [quick](results/tens/predict/quick.csv), [choices](results/tens/predict/judged.csv), [mirrored](results/tens/predict/columns-7-mirrored.csv).
 
+**Where does rows only 8 gain with search? In games that never look bad, and not in saving bad ones** (26 December, 00:05 UTC). The coordinator asked, as Turbo4 suspects that its networks know bad boards better: they never drop games that look lost in training. No plan was fixed for this, and rows only 8 was picked for being the top of 12, so its lead is probably flattered. It's from the stored games on the 20,000 deals from 50,000,000. The family is the mean of `d1`, `d2` and Turbo7's four, ± is one standard error, and luck isn't taken out of the tens here.
+
+| | Family | Rows only 8 | Rows only 7 | All four from scratch | Earlier player |
+|---|---|---|---|---|---|
+| Ten still possible with 70 to come, % of games | 98.7 | +0.49 ± 0.08 | +0.58 ± 0.07 | +0.50 ± 0.06 | +0.34 ± 0.06 |
+| with 50 | 74.4 | +1.05 ± 0.27 | +0.68 ± 0.24 | +0.98 ± 0.19 | +1.01 ± 0.20 |
+| with 30 | 49.8 | +1.65 ± 0.32 | +0.66 ± 0.29 | +1.31 ± 0.22 | +0.72 ± 0.25 |
+| with 12 | 34.1 | +1.25 ± 0.31 | +0.11 ± 0.30 | +0.63 ± 0.21 | +0.18 ± 0.26 |
+| Tens from games that never fell under half the average claim | 0.677 | +0.039 ± 0.019 | +0.026 ± 0.018 | +0.033 ± 0.013 | +0.029 ± 0.017 |
+| from those that fell to between a quarter and half | 0.265 | +0.007 ± 0.013 | −0.038 ± 0.011 | −0.018 ± 0.008 | −0.028 ± 0.011 |
+| to between a tenth and a quarter | 0.134 | +0.002 ± 0.009 | −0.010 ± 0.009 | −0.008 ± 0.006 | −0.018 ± 0.008 |
+| under a tenth | 0.062 | −0.013 ± 0.005 | −0.009 ± 0.005 | −0.010 ± 0.004 | −0.004 ± 0.006 |
+
+- **Networks from scratch don't make more tens from bad boards.** They make a little fewer. Bad is by each network's own claims, so a network that spots lost games better would also show fewer there. That weakens this, but it can't turn it into a gain.
+- **They do keep ten possible in more games,** and that needs no network's opinion. Rows only 8 leads by 1.7 points with 30 to come and still by 1.3 with 12. Rows only 7, from the same recipe, loses its lead by then.
+- **The pattern isn't what makes rows only 8 best.** The earlier player shows most of it, and makes the fewest tens of all. What sets rows only 8 apart is that it doesn't pay for it in the middle rows, which may be luck.
+- **On what bad boards are worth,** all networks claim too little. The family's boards at a tenth to three tenths of the average claim, with 61 to 90 to come, are worth 2.11 ± 0.04 times what it says, against 1.54 for those at one to three times the average: 1.38 times as far out. From scratch it's 1.26, for the earlier player 1.26 too. So theirs are a little nearer, but so are those of a network that did drop games.
+- **So there's no sign here that keeping lost games in training is what helps with search.** A fair test is two trainings that differ only in that, over several seeds.
+- [Every figure](results/tens/predict/where.csv), by [`tenwhere.py`](tools/tenwhere.py).
+
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
 **Not run (dropped by the coordinator, 25 December, 20:18 UTC):** Turbo3 found no reason to swap networks in the app. No hunt of it was played but 60 to test the program. `DEALMODEL` and `TWIN` work, if it's wanted later.

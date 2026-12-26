@@ -1506,6 +1506,23 @@ By Turbo7, asked by the coordinator.
 
 **Training is done (04:58 UTC): no breakdown in any of the four.** From update 200 to 43,600, the ordinary four spent 37 of 1,736 blocks of 100 updates with under three quarters of their usual live endings (9, 9, 14 and 5), the worst at a twentieth. The four that never give a game up had none, and their worst block kept 89%. [Both counts a block](results/tens/never-give-up-breaks.csv). All four still have their well on the right, so the pruner suits them. That's steadier training, not yet better play: the searching games decide, and they began at 04:58.
 
+**Read once at 06:28 UTC, 26 December: never giving a game up helps little if at all.** The four make 1.147% on average against the ordinary four's 1.144%: +0.003 points, ± 0.005 by the luck of the deals and ± 0.006 by the spread of the four seeds. Two errors were asked and it's half of one.
+
+![Training and play](results/tens/never-give-up.avif)
+
+| Seed | Ordinary | Never gives up | Difference |
+|---|---|---|---|
+| 301 | 1.148% | 1.141% | -0.006 ± 0.010 |
+| 302 | 1.144% | 1.146% | +0.003 ± 0.010 |
+| 303 | 1.135% | 1.156% | +0.022 ± 0.010 |
+| 304 | 1.149% | 1.144% | -0.006 ± 0.010 |
+
+- **It isn't the main reason the networks from random weights are better.** The upper end, two errors up by the larger error, is 0.016, half of the gap of 0.03. The second mark asked for under 0.032. That holds for training on from `d1`, not for training from random weights.
+- **Over `d1`:** +0.017 ± 0.009 points, where the ordinary four have +0.014 ± 0.009.
+- **Equal hours** take 4% of its updates away, so they'd favour it even less.
+- **The breakdowns cost ordinary training little that shows.** The runs without any play no better with search.
+- **The runs stop here,** as fixed above. [Differences](results/tens/never-give-up.csv), [scores](results/tens/never-give-up-scores.csv). In the shared store: `turbo7/ten-never-301-44000.bin` to `304`, and the games, `turbo7/ten-never-301-304-search-50m.tgz`.
+
 ## Are the networks from random weights nearer the truth on boards from their own games? (fixed 26 December, 03:25 UTC, before any board of theirs was judged)
 
 By Turbo7, asked by the coordinator after [Turbo3's reading](RESULTS.md#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings). Turbo4's networks make about 4% more tens than `d1`, but their values are no nearer the truth on boards from the older line's games. Are they on the boards that they steer to?

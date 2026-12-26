@@ -1,0 +1,16 @@
+what,points,se_deals,se_runs,errors_deals,errors_runs
+plain301 less d1,0.01646,0.01054,,1.56,
+plain302 less d1,0.01319,0.01052,,1.25,
+plain303 less d1,0.00387,0.01090,,0.36,
+plain304 less d1,0.01985,0.01022,,1.94,
+mean of the four plain less d1,0.01352,0.00870,0.00344,1.55,3.94
+never301 less d1,0.01088,0.01040,,1.05,
+never302 less d1,0.01589,0.01052,,1.51,
+never303 less d1,0.02637,0.01036,,2.54,
+never304 less d1,0.01320,0.01078,,1.22,
+mean of the four never less d1,0.01668,0.00874,0.00342,1.91,4.88
+never301 less plain301,-0.00589,0.00950,,-0.62,
+never302 less plain302,0.00272,0.00960,,0.28,
+never303 less plain303,0.02158,0.01009,,2.14,
+never304 less plain304,-0.00563,0.00973,,-0.58,
+four never less four ordinary,0.00315,0.00486,0.00645,0.65,0.49

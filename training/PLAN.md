@@ -1591,7 +1591,7 @@ By Turbo7, asked by the coordinator after [the lead above](#are-the-networks-fro
 
 - **Mean of the four less `d1`:** 30.3 ± 0.6 points.
 - **30% isn't the gain.** Most of these games would have had some chance of ten another way, and `d1` finds one. The four are 4% better on the whole, not 30%.
-- **It's a way of playing, not an accident.** In the drawn game a tall gap beside the well is closed over on purpose. The next I takes the Tetris above it, and a later one drops down the well and slides under. Then the stack is whole again. The player gets out of a column that needs an I without leaving the stack uneven.
+- **It's a way of playing, not an accident.** In the drawn game a tall gap beside the well is closed over on purpose. The next I takes the Tetris below it, and a later one drops down the well and slides under. Then the stack is whole again. The player gets out of a column that needs an I without leaving the stack uneven.
 - **The replay is sound:** it followed 99% or more of the games with a chance to the end, and I watched one of them board by board.
 
 [50,002,000](results/tens/roof-share.csv), [61,000,000](results/tens/roof-share-61m.csv).

@@ -136,6 +136,8 @@ Play the same deals and take the difference of `chance`, game by game.
 | 67,000,000 | Turbo2: the shared network for four goals against `ten-ending-4`, 40,000 whole games each, to 67,039,999. Read once |
 | 68,000,000 | Turbo2: which way round the app should ask its new network, to 69,099,999 |
 | 70,000,000 | Turbo5: wrecked boards and hunts for choosing among networks trained on bad boards, to 70,199,999. Development |
+| 72,000,000 | Turbo2: averages of the newest networks against `ten-ending-4`, 20,000 whole games each, to 72,019,999, development. Timing and trials from 72,900,000 |
+| 73,000,000 | Turbo2: kept for the confirmation of one of those averages, 40,000 whole games each, to 73,039,999 |
 | 75,000,000 | Turbo7: is `ten-ending-4` alone worse early on? Hunts at luck 0 without search, to 75,079,999 |
 | 76,000,000 | Turbo7: early landings where `ten-ending-4` and the present network differ, hunts to 76,029,999. A pilot from 76,900,000 to 76,901,999 |
 

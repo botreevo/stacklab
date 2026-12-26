@@ -2005,6 +2005,31 @@ By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only s
 - **So there's no sign here that keeping lost games in training is what helps with search.** A fair test is two trainings that differ only in that, over several seeds.
 - [Every figure](results/tens/predict/where.csv), by [`tenwhere.py`](tools/tenwhere.py).
 
+## Do the newest networks averaged beat `ten-ending-4` with search, and would they teach better? (fixed 26 December, 17:33 UTC, before any of its games but 250 to test the program)
+
+By Turbo2, asked by the coordinator. Twice before, averages gained nothing with search: [four mostly of one family](RESULTS.md#averaging-networks-gains-nothing-with-search), -0.017 ± 0.011 points, and [two trained apart](#do-two-networks-from-separate-random-starts-play-better-together-with-search-fixed-26-december-0059-utc-before-any-of-its-games-but-250-to-test-the-program), +0.008 ± 0.010. What's new: stronger networks, each with its ending taught, and a pruner that hides less.
+
+**Two mixes, picked by kind and not by trying.** The mean of the logs of the chances, each network its own way round:
+
+- **M2:** `ten-ending-4` and columns 8 at 140,000 updates, the same shape from another random start. Columns 8 is taught its ending first by [`tenending.sh`](tools/tenending.sh), as `ten-ending-4` was, and has to come out at 0.0309 or less on the late boards held out.
+- **M3:** those two and rows only 8 at 134,000 with its ending, another shape and start. [`rowsascolumns.py`](tools/rowsascolumns.py) writes it as one with columns; it plays the same 250 games.
+- **Not columns 7 with its ending:** it's `ten-ending-4`'s own line trained on, and their weights still correlate 0.82. Its mistakes should be much the same.
+
+**Games.** All with `taught90`, `PRUNE=8,.90`, `BELIEVE=1.5`, `FLOOR=1e-6`, the best player's search. 20,000 deals from 72,000,000, which nobody has read, luck out by [`tensturdy.py`](tools/tensturdy.py), read once when all are in:
+
+1. `ten-ending-4`, M2 and M3.
+2. `ten-ending-4` at about M2's time, the same search with near ties looked at three pieces ahead from a wider margin than .025. The margin is picked by time alone, on 200 games from 72,900,000 by turns, to come within 5% of M2's time.
+3. `deep90` isn't played: at over twice even M3's time it would answer another question.
+
+**Marks.**
+
+- **A better teacher, perhaps:** a mix leads `ten-ending-4` at the same setting by over two errors. The error should be about 0.012 points, so it takes about 0.024, 2% more tens. With two mixes, one passes by luck alone about once in 22 tries, so it has to be confirmed.
+- **A better player:** M2 also leads `ten-ending-4` at M2's time by over two errors. M3 costs still more, so it's held against the same.
+- **If one passes the first mark,** the better one plays `ten-ending-4` on 40,000 fresh deals from 73,000,000, read once, same mark. Only if that passes is teaching one network from it planned, for the coordinator to see first.
+- **If neither does,** averaging is closed for tens with search.
+
+**What I expect:** about 1% more tens for either, short of the mark.
+
 ## Do two networks from separate random starts play better together with search? (fixed 26 December, 00:59 UTC, before any of its games but 250 to test the program)
 
 By Turbo6, asked by the coordinator. Averages of networks gained [6% without search](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed). Turbo5 is playing a mix of four with search, most of them grown from `d1`. This one is Turbo4's rows only 7 and rows only 8 at 10 core-hours, trained apart from the first weight, so their mistakes should differ more. If it's better, it could teach one network that costs no more to play than today's.

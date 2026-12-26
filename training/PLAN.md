@@ -7408,9 +7408,11 @@ Whether the control passes the gate itself, above 1.175, is said too. If it does
 - **Room isn't what's missing** if it's level or behind.
 - If the control fails and the wider one is well ahead, the narrow shape learns the teacher badly, shared or not, though the teacher itself has that shape.
 
-A wider network also costs time: a move takes about twice as long. All games here get the same search, not the same time, so a pass would still have to be weighed against that.
+A wider network could also cost time a move. All games here get the same search, not the same time, so a pass would still have to be weighed against that. (Corrected at the reading: I first wrote that a move takes twice as long. It takes the same time.)
 
 **What I expect:** the control about 1.20, some of both, as in [the last shared network](RESULTS.md#with-search-one-shared-first-layer-costs-03-at-340-pieces-about-15-of-the-perfect-tens-and-no-clear-part-of-an-endless-life) copying alone cost about 3% and sharing 1.5%. The wider one about 1.16.
+
+**Read 26 December, 20:58 UTC: [half copying, half sharing; the wider one +0.025 ± 0.015, open](RESULTS.md#why-it-makes-too-few-perfect-tens-half-is-lost-in-the-copying-half-in-the-sharing-a-wider-layer-isnt-shown-to-help).** The control makes 1.195 ± 0.008%, 0.3 errors from halfway.
 
 ## Perfect tens from random weights: a falling rate, and a larger network (fixed 26 December, 02:04 UTC, before any of it was trained)
 

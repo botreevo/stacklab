@@ -111,7 +111,7 @@ static float underCap(float z,int n){
 #define underCap(z,n) (z)
 #endif
 #ifdef ONE_OF // of several networks only this one is asked, and a program that includes this file changes which
-static int oneOf;
+static int oneOf,oneMore; // oneMore=1: this one and the next, averaged
 #endif
 static float value(Board b,int h){
 #if LIFE
@@ -138,7 +138,7 @@ static float value(Board b,int h){
  Board m; // the mirror image, only for a network that wants it
 #endif
 #ifdef ONE_OF
- for(int j=oneOf;j<=oneOf;j++){Cache c;
+ for(int j=oneOf;j<=oneOf+oneMore;j++){Cache c;
 #else
  for(int j=0;j<count;j++){Cache c;
 #endif
@@ -159,7 +159,11 @@ static float value(Board b,int h){
 #endif
   if(!MOST)total+=v;else if(!j||v>total)total=v;
 #else
-  if(reflect[j]>2){int l=bitLength(b.cols[0]),r=bitLength(b.cols[9]);if(reflect[j]==4){int t=l;l=r;r=t;}float v1=l<=r?underCap(network(&b,j,&c),h):-1e9,v2=r<=l?underCap(network(&m,j,&c),h):-1e9;total+=1000.f*(v1>v2?v1:v2);}
+  if(reflect[j]>2){int l=bitLength(b.cols[0]),r=bitLength(b.cols[9]);if(reflect[j]==4){int t=l;l=r;r=t;}float v1=l<=r?underCap(network(&b,j,&c),h):-1e9,v2=r<=l?underCap(network(&m,j,&c),h):-1e9,z=v1>v2?v1:v2;
+#if TEN // held to what a chance can be before any average with another network
+   z=z<TENFLOOR?TENFLOOR:z>TENSHIFT?TENSHIFT:z;
+#endif
+   total+=1000.f*z;}
   else if(reflect[j]==2){float v1=underCap(network(&b,j,&c),h),v2=underCap(network(&m,j,&c),h);total+=1000.f*(v1>v2?v1:v2);}
   else total+=1000.f*network(reflect[j]?&m:&b,j,&c);
 #if LATER
@@ -180,7 +184,7 @@ static float value(Board b,int h){
  return TENPAY*tenChance((total/1000+guestsSay(&b))/(count+guests));
 #endif
 #ifdef ONE_OF
- return TENPAY*tenChance(total/1000);
+ return TENPAY*tenChance(total/1000/(1+oneMore));
 #endif
  return TENPAY*tenChance(total/count/1000);
 #endif

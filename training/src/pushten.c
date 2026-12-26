@@ -18,7 +18,7 @@
    BOARDS=file, with DUMP: the board before each of its deals, twenty uint16 from the top
    FEEL=file: every deal's odds, for tools/feelluck.py: game, pieces to come, the piece, seven odds
    KEEP=file: every deal but the third from last, for src/dealertrain.c (Deal in dealernet.h)
-   DEALMODEL=file: the dealer asks this network and the player MODEL. With the plain worths only. TWIN=file, with it and the logarithm: for every deal the player's own network's odds as well, had it dealt that board: game, pieces to come, the piece, the seven odds dealt by, the seven others
+   DEALMODEL=file: the dealer asks this network and the player MODEL. Two with a + between: the root of the product of their chances. With the plain worths only. TWIN=file, with it and the logarithm: for every deal the player's own network's odds as well, had it dealt that board: game, pieces to come, the piece, the seven odds dealt by, the seven others
    SLIP=.02: a weaker player, who takes any landing at all on that share of moves. The slips are drawn apart from the pieces, the same in every run */
 #define TENPLAY_MAIN
 #define ONE_OF
@@ -42,7 +42,7 @@ static double climb(const double*v,double*x){ // from x to the nearest best one;
 static void byTable(const double*q,int h,double*w){double v[7],x[2][7],j[2];int top=0;for(int i=0;i<7;i++){double u=q[i]>0?(log(q[i])+24)*10:-1;u=fmax(u,q[i]>0?0:-1);int k=u>=240?239:(int)u;v[i]=q[i]>0?leaves[h][k]+(u-k)*(leaves[h][k+1]-leaves[h][k]):0;if(v[i]>v[top])top=i;}
  for(int s=0;s<2;s++){for(int i=0;i<7;i++)x[s][i]=s*2.5*((i==top)-1/7.);j[s]=climb(v,x[s]);}memcpy(w,x[j[1]>j[0]],7*sizeof*w);}
 int main(int argc,char**argv){
- assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);char*both[]={argv[3],argv[4],argv[5],getenv("DEALMODEL")};int own=both[3]!=0;setup(own?4:3,both);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001,slip=getenv("SLIP")?atof(getenv("SLIP")):0;
+ assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);char*both[]={argv[3],argv[4],argv[5],getenv("DEALMODEL"),0};int own=both[3]!=0;char*plus=own?strchr(both[3],'+'):0;if(plus)*plus=0,both[4]=plus+1;setup(own?plus?5:4:3,both);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001,slip=getenv("SLIP")?atof(getenv("SLIP")):0;
  int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),bend=worth&&!strcmp(worth,"bend"),net=worth&&!strcmp(worth,"net"),budget=worth&&!strcmp(worth,"budget"),small=worth&&!strcmp(worth,"dealv"),trained=small||(worth&&!strcmp(worth,"purse")),byChance=worth&&!tilt&&!table&&!bend&&!net&&!budget&&!trained,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*feel=getenv("FEEL")?fopen(getenv("FEEL"),"wb"):0;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;FILE*boards=dump&&getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
  if(trained){assert(small?vRead(&dealV,getenv("DEALER")):purseRead(&purseNet,getenv("DEALER")));budget=1;budSign=small&&s<0?-1:1;}else if(budget){budgetSetup(getenv("TABLE"),getenv("PACE"));budSign=s<0?-1:1;}double purse=0;float ps7[7];FILE*twin=getenv("TWIN")?fopen(getenv("TWIN"),"wb"):0;assert(!own||(!net&&!trained&&!getenv("KEEP")));assert(!twin||(own&&!worth));
  if(table){FILE*f=fopen(getenv("TABLE"),"r");assert(f&&fscanf(f,"%lf%lf%lf%lf",&priced,lastY+1,lastY+2,lastY+3)==4);for(int h=4;h<=100;h++)for(int k=0;k<=240;k++)assert(fscanf(f,"%lf",leaves[h]+k)==1);fclose(f);}
@@ -52,7 +52,7 @@ int main(int argc,char**argv){
   Pieces r={mix64(g+0x9c57ull)},blunder={mix64(g+0x51199ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0,there=0;double ms3=0,ten3=0,due3=0;
   for(int h=100;h>=3;h--){
    static Board a[7][MAXC];int m[7],lead[7],low[7]={0};double best[7],w[7],x[7],p[7],top=0;
-   oneOf=own;tenDepth=solved-1; // the dealer asks the network with 9 to come, as ten-luck.js does
+   oneOf=own;oneMore=plus!=0;tenDepth=solved-1; // the dealer asks the network with 9 to come, as ten-luck.js does
    for(int q=0;q<7;q++){m[q]=choices(&b,q,a[q]);best[q]=lead[q]=0;for(int j=0;j<m[q];j++){double u=h==3?exact(a[q]+j,2):value(a[q][j],h-1)/TENPAY;if(u>best[q])best[q]=u,lead[q]=j;}if(best[q]>top)top=best[q];}
    if(h>4&&h<10)for(int q=0;q<7;q++){double z=0,e=0;int ok=m[q]>0;for(int j=0;j<m[q]&&ok;j++){float v,known;tenDepth=solved;if(!tenKnown(a[q]+j,h-1,&known)){ok=0;break;}tenDepth=3;v=value(a[q][j],h-1)/TENPAY;z=fmax(z,v);e=fmax(e,known);} // one Tetris to make
     if(ok&&(z>0||e>0)){z*=12.25;e*=12.25;double*t=step[h-1];t[0]++;t[1]+=z;t[2]+=e;t[3]+=(z-e)*(z-e);}}
@@ -80,10 +80,10 @@ int main(int argc,char**argv){
    if(keep){tenDepth=solved-1;d.piece=k;d.odds=p[k];d.lnq[7]=log(fmin(1,12.25*fmax(1e-12,value(b,h)/TENPAY)));tenDepth=solved;features(b,h,d.f[7]);fwrite(&d,sizeof d,1,keep);}
    if(feel){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=p[q];fwrite(head,4,3,feel);fwrite(f,4,7,feel);}
    if(dump){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=fmin(1,12.25*best[q]);fwrite(head,4,3,dump);fwrite(f,4,7,dump);if(boards)for(int y=0;y<20;y++){uint16_t row=b.rows[y];fwrite(&row,2,1,boards);}}
-   if(twin){double bq[7]={0},hi=0,wq[7],xq[7],pq[7];oneOf=0;tenDepth=solved-1;for(int q=0;q<7;q++){for(int j=0;j<m[q];j++)bq[q]=fmax(bq[q],value(a[q][j],h-1)/TENPAY);hi=fmax(hi,bq[q]);}tenDepth=solved;for(int q=0;q<7;q++)wq[q]=log(fmax(hi*under,bq[q]));if(hi>0){pushOdds(wq,s,xq,pq);
+   if(twin){double bq[7]={0},hi=0,wq[7],xq[7],pq[7];oneOf=oneMore=0;tenDepth=solved-1;for(int q=0;q<7;q++){for(int j=0;j<m[q];j++)bq[q]=fmax(bq[q],value(a[q][j],h-1)/TENPAY);hi=fmax(hi,bq[q]);}tenDepth=solved;for(int q=0;q<7;q++)wq[q]=log(fmax(hi*under,bq[q]));if(hi>0){pushOdds(wq,s,xq,pq);
      int head[3]={g,h,k};float f[14];for(int q=0;q<7;q++)f[q]=p[q],f[q+7]=pq[q];fwrite(head,4,3,twin);fwrite(f,4,14,twin);}}
    pushCount(&t,x,p,var,k,low);left[h][0]++;left[h][2]+=var;for(int q=0;q<7;q++)left[h][1]+=x[q]*x[q]/7,left[h][3]+=w[q]/7;dealt++;if(!m[k])break;
-   oneOf=0;struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
+   oneOf=oneMore=0;struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
    float u[MAXC];int at=0;for(int j=0;j<m[k];j++){u[j]=value(a[k][j],h-1);if(u[j]>u[at])at=j;}
    if(look&&u[at]>0){ // tenplay.c's search
     float high=-1,least=u[at]*expf(-margin);int pick=at,close=0;for(int j=0;j<m[k];j++)close+=u[j]>=least;

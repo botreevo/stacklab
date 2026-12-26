@@ -1855,6 +1855,19 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 
 [Every setting, and by pieces to come](results/tens/pruner/where.txt), [times](results/tens/pruner/times-where.csv), [the reader](tools/tenwhere.py).
 
+**The development games (23:29 UTC): `late50` goes on.** 20,000 deals from 56,000,000, all three read together, ± one standard error, no wild claims.
+
+| Less `taught90`, same deals | Points | Errors | Time by turns |
+|---|---:|---:|---:|
+| `near067` | +0.018 ± 0.004 | 4.3 | 3.8 ms |
+| `slim50` | +0.046 ± 0.009 | 5.1 | 4.6 ms |
+| **`late50`** | **+0.052 ± 0.009** | **6.0** | **4.4 ms** |
+| `deep90` | +0.071 ± 0.012 | 5.8 | 17.1 ms |
+
+- **`late50` has 73% of `deep90`'s lead on these deals** and beats `near067` by 0.034 ± 0.009. Against `slim50` it's a toss-up, 0.005 ± 0.005, so the rule's better one is only just that.
+- **These first 20,000 deals were kind to depth:** `deep90` led by 0.044 on the next 20,000 and by 0.051 on the 40,000 fresh ones. So expect about 0.035 to 0.04 from the confirmation.
+- [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). `late50` against `taught90` on 65,000,000 to 65,059,999 is running, `taught90`'s side by Turbo2.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
@@ -7514,6 +7527,23 @@ Turbo7, asked by the coordinator after Andrew's question: why does the app's new
   6. **Sudden drops** (to under a fifth in one step, in Turbo2's 7,200 hunts at +12) in what's shown are no more common than with the curves now, by two errors. More of what's said never shows less.
 - **Hopeless boards called likely** were counted by the claims without curves, so they can't change. I'll say what they now show.
 - If it misses a mark, I say which, and the coordinator decides.
+
+## The app's networks, chosen by how well they tell landings apart (fixed 23:21 UTC)
+
+Andrew: "Being accurate about the differences between positions probably matters more than getting the overall number correct, which is the same thing that the genuine strong ai needs." So the choice goes by this first, and by the truth of the shown percentage second. When I fixed this I'd read the truth scores and one count of wild landings, and none of what follows.
+
+Candidates: ten-ending-4, ten-ending-2, ten-careless-1, the pair the app has been offered (ten-ending-2 and ten-ending-4, averaged), ten-ending-4 and ten-careless-1 averaged, and the two that take the larger claim where a pair are over 30 times apart.
+
+1. **Perfect tens with no search**, each by its own best landing: 40,000 deals each from 84,000,000, the same for all, with the luck of the deals taken out by one slope for all. The pairs that take the larger claim can't be played by that program, and are judged by 2 alone.
+2. **Chance given up**: 4,000 boards, 1,000 each of strong play, overhangs, untidy play and wrecks. Every landing among any candidate's best four is searched four pieces deep, with values from two networks that aren't candidates, one at a time ([`tenapart.py`](tools/tenapart.py)). Boards whose best is under 0.01% are left out. The measure is the share of the best landing's chance given up by a candidate's favourite, each board alike and by chance. I also report how often it orders two landings rightly, whether its gaps are the right size, and mistakes missed and false alarms.
+3. **Must not fail**: hopeless landings called likely, sudden drops, overhang boards.
+
+- One candidate clearly beats another on 2 if it gives up less, by over two errors, under both judges over all boards, and isn't over two errors worse on any one kind. On 1, over two errors.
+- If a single network is level with or ahead of every pair on both, it's preferred: half the time for each move.
+- If ten-ending-4 with ten-careless-1 is level with the best, or ahead, and no single network is, it goes on.
+- Anything else goes to the coordinator before strengths are fitted.
+
+**What it can't say:** both judges learned from the same kinds of play as the candidates, so a blind spot they all share won't show.
 
 ## Which networks the app's chance goes by (fixed 26 December, 22:33 UTC, before any candidate's numbers but the present pair's)
 

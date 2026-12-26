@@ -879,6 +879,24 @@ Squared error among good landings of the value two pieces on, in squared % of th
 
 [Every figure](results/tens/scratch-look/fulljudge.csv), also for a network's own value and for one and three pieces on. [`tools/tenfulljudge.py`](tools/tenfulljudge.py), with playouts by `tenteachers full` in [`src/tenteachers.c`](src/tenteachers.c). The playouts are in the shared store as `turbo3/tens-full-playouts-judged-positions.tgz`.
 
+## The shared network for four goals stops at its first gate: too few perfect tens
+
+**One shared first layer for 340 pieces, perfect tens, endless and 10,000 pieces, taught for 180,000 steps, makes 1.132% perfect tens. The mark was `ten-ending-3`'s 1.175% on the same deals.** [The plan](PLAN.md#fixed-at-1341-utc-26-december-before-any-of-its-teaching) said to stop if it missed, and it has.
+
+| 20,000 games each from 61,000,000, luck out | Perfect tens, ± one error | Less `ten-ending-3` |
+|---|---:|---:|
+| `ten-ending-4`, its teacher | 1.263 ± 0.010% | +0.088 ± 0.013 |
+| `ten-ending-3`, the mark | 1.175 ± 0.008% | |
+| Shared, seed 1 | 1.127 ± 0.011% | −0.049 ± 0.013 |
+| Shared, seed 2 | 1.136 ± 0.011% | −0.036 ± 0.013 |
+| **Shared, mean** | **1.132 ± 0.008%** | **−0.043 ± 0.011** |
+
+- **It loses 10% of its teacher's tens.** The final mark is 97% of them, so self-play would have to win back about 70% of the gap. In [the last shared network](#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) it won back about 40%.
+- **Not known:** how much of the loss is the sharing and how much the copying. No network was taught `ten-ending-4`'s tens alone in the same way. The pruner was made for `ten-ending-4`, which may favour it.
+- **The other goals weren't played.** Tens can keep a file of its own while the other three share.
+
+All with the pruner that knows tens, `PRUNE=8,.90` and `BELIEVE=1.5`.
+
 ## The app's perfect-ten chance: two networks averaged are fooled least by wrecked boards
 
 Today's network and `ten-ending-4`, each asked the way its lower edge column says, then averaged in the logarithm. [The marks](PLAN.md) were fixed first; [the table and the files](app-luck/ten-both/README.md).

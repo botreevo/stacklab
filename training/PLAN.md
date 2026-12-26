@@ -7254,6 +7254,23 @@ The tens mark is worth 1.18%, still over `ten-ending-3`'s 1.140%. Missing one go
 - **Gate: tens.** 20,000 whole games each on 61,000,000 to 61,019,999, beside `ten-ending-3` and `ten-ending-4` on the same deals, all with the search and pruner of step 3. It passes if the mean of the two seeds is above `ten-ending-3`. If it isn't, everything stops and the coordinator hears before ten more hours a seed go on tens from random weights.
 - **The other goals** are only looked at, without search.
 
+**The gate failed (17:07 UTC), and everything stopped.** The mean of the two seeds is 0.043 ± 0.011 points under `ten-ending-3`, 3.9 errors. [The numbers](RESULTS.md#the-shared-network-for-four-goals-stops-at-its-first-gate-too-few-perfect-tens). The self-play begun beside the gate's games was stopped, and none of it counts.
+
+#### Would the other three goals do with one shared layer? (fixed 17:12 UTC, before any of these games)
+
+The coordinator's question. Tonight's two taught networks play 340 pieces, endless and 10,000 pieces **without search**, beside their teachers on the same pieces. Tens keep a file of their own.
+
+| Goal | Games | Mark, for the mean of the two seeds |
+|---|---|---|
+| 340 pieces | blocks 0 to 31, 8,192 races, luck out | 97% of its teacher's Tetrises |
+| Endless | [`raredeaths.py`](tools/raredeaths.py), replay seeds 1 and 2 | half its teacher's life, averaged in the logarithm |
+| 10,000 pieces | the same tool, at the price 772,496, replay seeds 1 and 2 | 97% of its teacher's Tetrises in a race of 10,000 pieces, from the Tetrises a piece and the life |
+
+- **Where the marks come from:** the last shared network, taught as long, had 97% at 340 and 84% of its teacher's endless life, and after self-play it ended 0.1% under separate networks at 340. A taught network under these would have further to come back than that one did.
+- **If all three pass,** a network for three goals is worth teaching, and I'll say so. If one misses, that goal stays apart too, and two goals sharing save too little to be worth it: I'd say stop.
+- **It's a cautious test:** these layers also had tens to serve, so three goals alone should do better.
+- **Tetris rates** (the share of lines cleared by Tetrises) are given for each goal, and decide nothing.
+
 **Step 2, self-play:** `GOALS_="t340 ten live long" tools/together.sh WORK joint SEED 60000 …`, a tens game never given up. **Gate at 20,000 updates:** tens and 340 with search, on the same deals and blocks as after step 1, both ahead of step 1 in the mean of the two seeds. If one isn't, I stop and say so.
 
 **Step 3, with search, once, at 60,000 updates.** The marks are the table's above, each for the mean of two seeds:

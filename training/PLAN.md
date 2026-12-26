@@ -6314,3 +6314,5 @@ Turbo8, asked by the coordinator. [Splitting the search time by pieces to come](
 - **In games:** the gain on paper as a share of `fourth40`'s on the same boards, times the 6.4% that `fourth40` won in games. That 6.4 has its own error, ±1.6, given beside but not in the test.
 - **`n28` beside them,** one wider search for the whole game that fits in 4.4 ms. If it does as well, the gain is the time's and not the split's. It isn't a candidate.
 - **Read once.** Errors by drawing whole games again. If the best split promises 1.5% or more and its gain is over two errors, it's played: 120,000 games, the 60,000 stored from 57,000,000 for today's search and 60,000 fresh for both, read once, with the plan for them fixed first. If not, this is closed. The best of three is flattered a little.
+
+**Read once 26 December, 00:47 UTC: closed, by a hair.** The best, `late25`, promises 1.44 ± 0.41%, under the 1.5 asked, though its gain is 2.8 errors from nothing. No games. The others promise 0.2 and 0.4%. [Results](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark)

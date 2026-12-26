@@ -682,6 +682,28 @@ The first two are in hundredths of the fit's score for each ten made. The curves
 
 [Both networks' curves, and 77 boards with every number on the way](app-luck/live-from-8.json). [All bands](results/tens/chance-new/bands.csv), [landings](results/tens/chance-new/ranking.csv). Code: [`tenlive.py`](tools/tenlive.py), [`tenavg.js`](tools/tenavg.js), [`tenrank.py`](tools/tenrank.py), [`tenrank.c`](src/tenrank.c).
 
+### Perfect tens: the free time spent late in the game promises 1.4%, just under the mark
+
+26 December, Turbo8. **No split by pieces to come passes, so no games were played.** The best searches a fourth piece ahead only with 25 or fewer to come. It promises 1.44 ± 0.41% more perfect tens for a third more time, and [the rule](PLAN.md#perfect-tens-the-free-time-spent-by-pieces-to-come-fixed-25-december-2344-utc-before-any-of-its-boards-was-made) asked for 1.5%. Read once on 90,949 fresh boards.
+
+| Search, with `ten-ending-3` | Time, fast program | More tens, judge ends in other networks | Errors | Judge ends in its own network |
+|---|---:|---:|---:|---:|
+| Today's | 3.7 ms | | | |
+| **`late25`: `fourth40` to 25 to come** | 4.9 ms | **+1.4 ± 0.4%** | 2.8 | +2.0 ± 0.2% |
+| `late20`: `fourth40` to 20, `fourth12` to 45 | 4.7 ms | +0.4 ± 0.7% | 0.6 | +1.7 ± 0.4% |
+| `late60`: `fourth12` to 60 | 4.6 ms | +0.2 ± 0.6% | 0.3 | +1.5 ± 0.4% |
+| `n28`: one wider search all game, not a candidate | not timed here | +0.7 ± 0.6% | 1.1 | +1.7 ± 0.3% |
+
+- **The old judge did flatter.** Ending in the player's own network, it finds 1.4 times as much for `fourth40` on paper (3.35% against 2.44%), and 2 to 10 times as much for the splits. By it two of the three would have passed, and `late60` would have missed at 1.495. So earlier promises judged that way, `f8d` and `n28` among them, are probably too high.
+- **The lead from the old boards doesn't hold** for `fourth12`: with 31 to 45 to come it now looks slightly worse than today's search, not better.
+- **It can't be told from one wider search:** `late25` is ahead of `n28` by 0.28 ± 0.19% on paper, 1.5 errors. So this doesn't show that when the time is spent matters.
+- **A close miss, not a proof of nothing.** 1.44 is as near 1.5 as makes no difference, but it's also the best of three, which flatters it.
+- **Percentages in games** are each gain as a share of `fourth40`'s on the same boards, times the 6.4% that won in games. That 6.4 has an error of 1.6 of its own, not in the table.
+- **The searches agree on 96% of boards.** Judging only the rest made 90,949 boards as cheap as 12,000 were.
+- **Times** are means of two rounds on 100 games, one job at a time. These games ran slower than [the 3.17 ms given for today's](#the-same-perfect-ten-players-in-about-07-of-the-time), so only the ratios count: 1.33, 1.28 and 1.25, all under the 1.39 allowed.
+
+[Reading](results/tens/shares/fresh-reading.txt), [every board](results/tens/shares/fresh-boards.csv.gz), [times](results/tens/shares/fresh-times.csv), [`tools/tensplits.py`](tools/tensplits.py). The switch stays in [`tools/tentime.txt`](tools/tentime.txt).
+
 ### Perfect tens: sharing the search time by chance and closeness gains nothing that shows. By pieces to come it might
 
 25 December, Turbo8. [The plan](PLAN.md). Time spent where the ten is most alive and the two best landings are closest was to add at least 1% more tens at the same average time. **On the boards kept for the test it adds +0.1 ± 0.7%, so by the rule it's closed.** No games were played for score.

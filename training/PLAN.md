@@ -7680,7 +7680,7 @@ Turbo1, asked by the coordinator. The networks learn from games played without s
 
 **What I expect:** searching ahead by about 0.01 points, so most likely open.
 
-## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:35 UTC, before any test board was looked at)
+## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)
 
 Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% trick rate, each from its own random start and its own games. Where they all prefer the same kind of landing, is there a reason a person could use?
 
@@ -7688,7 +7688,7 @@ Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% 
 
 **A blind spot known beforehand:** all six keep the open column at the right-hand edge because starts were picked for that. So they can't say that an edge is the place for it. They're also taught by the same method, so a mistake of the method would be shared. The playouts below check against that, in part: they count tricks and top-outs, whoever's opinion was asked.
 
-**The boards** ([`tools/guide/collect.sh`](tools/guide/collect.sh)): about 37,000, one in a hundred from each network's own games: tidy, with 3% and 10% of moves at random, and with 30% of moves by a simple player who only wants few covered gaps and a flat low stack. The rules were found on one set (seeds 21 to 26 and so on) and are tested on another (seed 5001).
+**The boards** ([`tools/guide/collect.sh`](tools/guide/collect.sh)): about 37,000, one in a hundred from each network's own games: tidy, with 3% and 10% of moves at random, and with 30% of moves by a simple player who only wants few covered gaps and a flat low stack. The rules were found on one set (seed 21 for every network) and are tested on another (seed 5021).
 
 **The rules,** as programs in [`tools/guide/rules.py`](tools/guide/rules.py). Each finds pairs of landings of one piece on one board by what can be seen, before any network is asked. "Rough" is the sum of the steps between neighbouring columns 1 to 9; a deep slot is 3 or more below both neighbours.
 

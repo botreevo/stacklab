@@ -715,7 +715,7 @@ The first of four readings, at 60,000 updates (26 December). [Plan](PLAN.md). Tw
 With the luck left in, the gain is +0.047 ± 0.020. ([Table](results/tens/larger-60000.csv).)
 
 - **It passes this check:** ahead by 5.3 errors with both seeds ahead, where the rule asks for two.
-- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long, and so does valuing a board, so at equal time a move it searches less. Equal core-hours is read at 75,000 updates, and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
+- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long. Valuing a board should take longer too, which isn't measured yet, so at equal time a move it would search less. Equal core-hours is read at 75,000 updates, and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
 - **The errors are the luck of the deals only.** Two seeds can't say how the next would do.
 - Larger seed 8 keeps its well on the left and is played mirrored, which was fixed before its games were read.
 

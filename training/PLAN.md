@@ -1772,6 +1772,8 @@ Asked for by the coordinator. `ten-ending-4` with `BELIEVE=1.5` throughout, and 
 - **If it passes, a confirmation** of the same three on 64,000,000 to 64,039,999, read once, with the same mark. The lead over `taught90` is reported with it: that's what eight times the time buys.
 - **My guess:** 0.03 over `fourth40`, and 0.03 over `taught90`.
 
+**Picked (13:17 UTC): `deep90`, `fourth40`'s own shape with .90 of the new pruner's odds kept.** On paper it gains most of those within `fourth40`'s time ([all of them](results/tens/pruner/settings-deep.csv), it's `c9` there). By turns on 60 games, twice: 17.1 ms a move against 21.7, and `taught90` 2.6 ([times](results/tens/pruner/times-deep.csv)). Over `taught90` it promises only 2.3 ± 0.3% more, and the widest one, at 1.8 times its time, no more than that. So with a good pruner, looking deeper may have little left to give.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

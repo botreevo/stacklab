@@ -667,6 +667,26 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 - **It needs AVX-512.** [`tools/tentime.sh`](tools/tentime.sh) uses it by itself where the processor has it. Times elsewhere in these files are the ordinary program's unless they say so.
 - **Spent on more search instead,** the time saved is 1.4 times as much, worth about 1% more tens at 2% for each doubling. The boards say the same. On 8,376 stored boards, by a much bigger search, the best of 13 wider settings that fits in 4.4 ms (`n28`, 4.33 ms) promises 0.95 ± 0.44% more tens. A fourth piece on the nearest ties (`f8d`) promises 1.3 ± 0.4% at 4.7 ms, and the best at any time here 1.7 ± 0.4% at 5.7. A promise is the share of the chance gained at a move times 89 moves. The best of several is flattered. [Scores](results/tens/time/pick-3.txt), [settings](results/tens/time/pick-3-settings.txt).
 
+### The strongest perfect-ten player: 1.272%, at 22 ms a move
+
+26 December, 12:02 UTC, Turbo4 with Turbo7. **The network from random weights with the wider search makes 1.272% perfect tens, against 1.184% for `ten-ending-3` with the same search, on the same 40,000 deals: +0.089 ± 0.018 points, 9.5 errors.** That's 7.5 ± 1.6% more tens. [The rule](PLAN.md#the-best-perfect-ten-network-from-random-weights), fixed first, asked for three errors, and the games were read once. ± is 95% for the luck of the deals.
+
+| Deals 56,000,000 to 56,039,999, `fourth40` | Perfect tens, luck out | Luck left in | Average move | Median move | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|
+| `ten-ending-3.bin`, the strongest before | 1.184 ± 0.012% | 1.195 ± 0.032% | 21.3 ms | 3.3 ms | 5,399 ± 54 |
+| **`ten-ending-4.bin`** | **1.272 ± 0.015%** | 1.278 ± 0.033% | 21.8 ms | 3.5 ms | **5,104 ± 55** |
+| Difference, same deals | **+0.089 ± 0.018** | +0.082 ± 0.040 | | | -295 |
+
+- **The new network keeps its lead under a wider search.** With today's search it led by [6.7 ± 1.6%](#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens), here by 7.5 ± 1.6%.
+- **Both halves of the deals agree:** +0.102 ± 0.026 and +0.076 ± 0.026.
+- **Nothing was tuned for it.** The search is `fourth40` as it was, but for the floor that skips lost games (`FLOOR=1e-6`). The rival's games are its stored ones, without it.
+- **Time:** 1.03 times the rival's. With the same floor the rival takes 19.5 ms, and then it's 1.12 times. The lead is far more than that much time buys.
+- **No wild claims:** no board with over 11 to come was given a plain chance over 0.02, by either network, in 40,000 games each.
+- **It may have more to give.** Its pruner was taught on the older line, and often drops the roof over a tall gap that this network plays for. Turbo6 and Turbo7 are on that.
+- To play it, in `training/`: `FLOOR=1e-6 SCRATCH=columns MODEL=m:models/hundred/ten-ending-4.bin tools/tentime.sh OUT fourth40 FIRST GAMES`.
+
+Times are with the fast program, over the same 200 games, by turns, twice, with other work on the other cores ([times](results/tens/strongest-4-times.csv)). [Data](results/tens/strongest-4.csv), [the lead](results/tens/strongest-4-lead.csv).
+
 ### The strongest perfect-ten player: 1.184%, at 34 ms a move
 
 25 December, Turbo3 and Turbo6. **A slower search with the new network makes 1.184% perfect tens, against 1.100% for the best player of this morning: +0.083 ± 0.009 points, 9.4 errors, or 7.6 ± 0.8% more.** 40,000 fresh deals played by both, read once. [The rule](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played), fixed first, asked for three errors.

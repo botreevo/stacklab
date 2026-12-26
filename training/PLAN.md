@@ -359,6 +359,8 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **Who plays:** blocks of 2,000, me from 56,020,000 on first. Turbo6 may join from about 09:30.
 - **Expected:** a lead of 0.05 to 0.08 points. The error should be near 0.009.
 
+**Read 26 December, 12:02 UTC: it's the strongest player.** 1.272 ± 0.015% against 1.184 ± 0.012% (95%): +0.089 ± 0.018, 9.5 errors where the rule asked for more than three. With no luck taken out, +0.082 ± 0.040. No wild claims in either's games. Turbo7 played 56,000,000 to 56,001,999, I played the rest. The pace is 1.03 times the rival's, 1.12 if the rival has the floor too. [Results](RESULTS.md#the-strongest-perfect-ten-player-1272-at-22-ms-a-move).
+
 **Does a network claim far too much on boards it had given up? Hardly ever, and mostly it claims too little** (asked by the coordinator, 04:19 UTC, from games already read). All chances here are plain ones, so 12.25 times as much in the game's own terms: 0.0012 is 1.5%. A game counts once its claim has been under 1 in 10,000 with over 12 to come. Then, the first time it's back over a mark: what the network claims, and what those games came to. [All twelve networks](results/tens/revived-boards.csv), by [`tenrevived.py`](tools/tenrevived.py).
 
 | | Games | Back over 1 in 1,000 | Claimed there | Came to | Largest claim, over 12 to come |

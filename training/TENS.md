@@ -2,7 +2,7 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending.
 
-**The best player is new, 26 December, 05:10 UTC: 1.216 ± 0.014% (95%) at 2.6 ms a move, [6.7 ± 1.6% more tens](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) than `ten-ending-3` with the same kind of search.** The network is [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), trained from random weights. It needs its own build and a mirrored board, as its results section says. It hasn't been played with the wider search, `fourth40`, below. The two paragraphs that follow are about the network before it.
+**The best player is new, 26 December, 05:10 UTC: 1.216 ± 0.014% (95%) at 2.6 ms a move, [6.7 ± 1.6% more tens](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) than `ten-ending-3` with the same kind of search.** The network is [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), trained from random weights. It needs its own build and a mirrored board, as its results section says. **With the wider search, `fourth40`, it's also the strongest: [1.272 ± 0.015%](RESULTS.md#the-strongest-perfect-ten-player-1272-at-22-ms-a-move) at 22 ms a move** (12:05 UTC). The two paragraphs that follow are about the network before it.
 
 **The strongest player makes [1.184 ± 0.006%](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move)** (25 December, 19:25 UTC), at 22 ms a move with [the fast program](RESULTS.md#the-same-perfect-ten-players-in-about-07-of-the-time), 34 with the ordinary one: `fourth40` in [`tentime.txt`](tools/tentime.txt) with the network below.
 

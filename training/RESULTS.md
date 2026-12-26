@@ -1239,6 +1239,24 @@ The first mix is one of Turbo4's networks with columns, mirrored, with `d2` and 
 
 Data: [games](results/tens/averages/games.csv), [every mix on paper](results/tens/averages/errors.csv). Code: [`tools/tenaverage.sh`](tools/tenaverage.sh), [`tools/tenaverage.py`](tools/tenaverage.py), [`tools/tenmix.py`](tools/tenmix.py), [`src/tenmix.c`](src/tenmix.c), and [`src/guests.h`](src/guests.h), which lets networks of different shapes play as one.
 
+### Averaging the newest networks gains little with search; the same time spent looking gains as much
+
+26 December, Turbo2. [The plan](PLAN.md#do-the-newest-networks-averaged-beat-ten-ending-4-with-search-and-would-they-teach-better-fixed-26-december-1733-utc-before-any-of-its-games-but-250-to-test-the-program), marks fixed first. All with the best player's search and pruner. 20,000 deals from 72,000,000, luck out, the same deals for all, ± one standard error:
+
+| Player | Perfect tens | Less `ten-ending-4` | Errors | Average move |
+|---|---:|---:|---:|---:|
+| `ten-ending-4` | 1.268 ± 0.011% | | | 3.1 ms |
+| M2: averaged with columns 8, its ending taught | 1.281 ± 0.010% | +0.016 ± 0.011 | 1.4 | 4.3 ms |
+| M3: and with rows 8, its ending taught | 1.282 ± 0.010% | +0.017 ± 0.012 | 1.4 | 5.7 ms |
+| `ten-ending-4`, looking three ahead at near ties from .067 instead of .025 | **1.286 ± 0.011%** | **+0.020 ± 0.004** | 4.5 | 4.4 ms |
+
+- **Neither average passes.** The mark for a better teacher was two errors over `ten-ending-4`. They're 1.2 ± 0.9% and 1.4 ± 1.0% ahead, as expected. About 3% more tens isn't ruled out.
+- **Nor is either a better use of the time.** At M2's time, plain `ten-ending-4` looking further is level with M2 (M2 less it: -0.004 ± 0.012) and with M3 (-0.002 ± 0.012), which costs still more.
+- **Looking further does gain:** 1.6 ± 0.3% more tens for 1.4 times the time. That's an exchange, not a free gain, and it was here as the yardstick, not as a candidate.
+- **All three tests of averages with search now miss their marks:** the four below, [two trained apart](PLAN.md#do-two-networks-from-separate-random-starts-play-better-together-with-search-fixed-26-december-0059-utc-before-any-of-its-games-but-250-to-test-the-program) and these. By the plan, averaging is closed for tens with search, as a player and as a teacher.
+- **Not shown:** that an average is a poor teacher. Teaching wasn't tried, since the gain it would pass on is this small.
+- Times are from 200 games one job at a time; M2 and the wider search were timed twice, and agree within 2.5%. [Every number](results/tens/averages/newest-search.csv), by [`tensturdy.py`](tools/tensturdy.py).
+
 ### Averaging networks gains nothing with search
 
 26 December, Turbo5. [The plan](PLAN.md#does-averaging-networks-gain-anything-with-search-turbo5-fixed-25-december-2239-utc-before-any-of-its-games), marks fixed first. The average of four that makes [6.2 ± 1.6% more tens without search](#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed), `d1+d2+L2+R8`, now with search, against `d1` alone. 20,000 deals from 50,000,000, luck out, paired, points of tens:

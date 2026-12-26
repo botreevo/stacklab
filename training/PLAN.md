@@ -2045,6 +2045,8 @@ By Turbo2, asked by the coordinator. Twice before, averages gained nothing with 
 
 **What I expect:** about 1% more tens for either, short of the mark.
 
+**Read once, 20:23 UTC: neither passes, so averaging is closed for tens with search.** [Results](RESULTS.md#averaging-the-newest-networks-gains-little-with-search-the-same-time-spent-looking-gains-as-much). The deals from 73,000,000 stay unread.
+
 ## Do two networks from separate random starts play better together with search? (fixed 26 December, 00:59 UTC, before any of its games but 250 to test the program)
 
 By Turbo6, asked by the coordinator. Averages of networks gained [6% without search](RESULTS.md#averaging-networks-for-perfect-tens-one-mix-makes-8-more-without-search-the-one-that-was-to-decide-just-missed). Turbo5 is playing a mix of four with search, most of them grown from `d1`. This one is Turbo4's rows only 7 and rows only 8 at 10 core-hours, trained apart from the first weight, so their mistakes should differ more. If it's better, it could teach one network that costs no more to play than today's.

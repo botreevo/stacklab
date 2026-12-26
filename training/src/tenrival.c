@@ -5,6 +5,10 @@
      game,chance x 12.25 when 8 or fewer are to come with one Tetris to make,pieces placed when it was lost (0: it wasn't)
    tenrival wrecks OLD.bin NEW.bin FIRST BOARDS TRIES            boards of 3 to 25 pieces, half of them mirrored: kind 0 careless (three landings in ten are any that keeps the ten possible), kind 1 to 3 led by A's, B's or C's (4) favourites alone
      kind,to come,the claims x 12.25 of all six,then for TRIES games each led on by A's and by B's favourites: the mean chance x 12.25 and its error, and the rows as hex
+   tenrival jumps OLD.bin NEW.bin FIRST GAMES                    does a claim fall when a player changes sides? Hunts at +12, 45 pieces, game % 3 led by 0, 4 or 3; game / 3 % 3: plain, changes sides after 10 to 25 pieces, careless (one landing in ten is any with a tenth of the best claim)
+     game,player,kind,to come,the claims x 12.25 of 0, 2, 3 and 4 for every board after a landing
+   tenrival wild OLD.bin NEW.bin EVERY JUDGES.bin,... PREFIX...  hopeless boards called likely: over every landing on one in EVERY boards, 12 or more to come, where 0, 2, 3 or 4 says 1% or more and ten times what the judges (other networks, both ways, the larger) all say
+     prefix,board,to come,piece,the claims x 12.25 of 0, 2, 3 and 4,the judges' largest,the rows as hex. Last: landings looked at
    tenrival says OLD.bin NEW.bin RIVAL PREFIX OUT                as src/tenboth.c's five numbers a board
    Build as src/tenboth.c. TEN_TABLE for the first two */
 #define INSIDE
@@ -18,14 +22,36 @@ static int pickOf(int w,const Board*a,int m,int n,float*top){int best=-1;*top=0;
 static double playOn(Board b,int n,int w,uint64_t seed){Pieces r={mix64(seed)};float v,t;while(!tenKnown(&b,n,&v)){Board a[MAXC];int m=choices(&b,nextPiece(&r),a),k=pickOf(w,a,m,--n,&t);if(k<0)return 0;b=a[k];}return 12.25*v;}
 static void loadNet(int k,const char*name){FILE*f=fopen(name,"rb");assert(f&&fread(net+k,sizeof*net,1,f)==1&&fgetc(f)==EOF);fclose(f);build(net+k,tab+k);}
 int main(int argc,char**argv){
- assert(argc>=7);init(1);loadNet(0,argv[2]);loadNet(1,argv[3]);
+ assert(argc>=6);init(1);loadNet(0,argv[2]);loadNet(1,argv[3]);
  if(!strcmp(argv[1],"says")){
   int w=atoi(argv[4]);char name[500];snprintf(name,500,"%s.claims",argv[5]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[5]);FILE*f=fopen(name,"rb"),*o=fopen(argv[6],"wb");assert(c&&f&&o);float q[3];uint16_t r[20];
   while(fread(q,4,3,c)==3){assert(fread(r,2,20,f)==20);int n=q[0];float v[5]={0};Board x={0};for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);
    if(!dead(&x,n)&&n>=9&&n==q[0]){v[0]=v[1]=ask(w,&x,n);if(n<=20){double s=0;for(int p=0;p<7;p++){Board a[MAXC];int m=choices(&x,p,a);float t=0;for(int i=0;i<m;i++)t=fmaxf(t,ask(w,a+i,n-1));s+=t;}v[2]=v[3]=v[4]=s/7;}}
    fwrite(v,4,5,o);}
   assert(!fclose(o));return 0;}
+ static const int all[4]={0,2,3,4};
+ if(!strcmp(argv[1],"wild")){
+  static Net judge[6];static Table judged[6];int judges=0,every=atoi(argv[4]);long looked=0;for(char*s=strtok(argv[5],",");s;s=strtok(0,",")){FILE*f=fopen(s,"rb");assert(f&&fread(judge+judges,sizeof*judge,1,f)==1&&fgetc(f)==EOF);fclose(f);build(judge+judges,judged+judges);judges++;}
+  for(int p=6;p<argc;p++){char name[500];snprintf(name,500,"%s.claims",argv[p]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[p]);FILE*f=fopen(name,"rb");assert(c&&f);float q[3];uint16_t r[20];
+   for(long at=0;fread(q,4,3,c)==3&&fread(r,2,20,f)==20;at++){int n=q[0];if(at%every||n<12||n!=q[0])continue;Board x={0},m;for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);if(dead(&x,n))continue;
+    for(int k=0;k<7;k++){Board a[MAXC];int z=choices(&x,k,a);for(int i=0;i<z;i++)if(!dead(a+i,n-1)){looked++;float u[4],most=0,top=0;for(int j=0;j<4;j++)top=fmaxf(top,u[j]=ask(all[j],a+i,n-1));if(top<.01f)continue;
+     capped=0;mirror(a+i,&m);for(int j=0;j<judges;j++)most=fmaxf(most,fmaxf(says(a+i,n-1,judge+j,judged+j),says(&m,n-1,judge+j,judged+j)));if(top<10*most)continue;
+     printf("%s,%ld,%d,%d",argv[p],at,n-1,k);for(int j=0;j<4;j++)printf(",%.3g",u[j]);printf(",%.3g,",most);for(int y=0;y<20;y++)printf("%03x",a[i].rows[y]);puts("");}}}
+   fclose(c);fclose(f);}
+  printf("looked,%ld\n",looked);return 0;}
  tenSetup();tenDepth=8;
+ if(!strcmp(argv[1],"jumps")){
+  static const int by[3]={0,4,3};static const double strength[3]={.70464,.7147,.70464};
+  for(int g=atoi(argv[4]),e=g+atoi(argv[5]);g<e;g++){
+   int w=by[g%3],kind=g/3%3;Pieces r={mix64(g+0x7e4ull)};Board b={0};int turn=kind==1?10+(int)(16*uniform(&r)):1000;uniform(&r);
+   for(int h=100;h>55;h--){static Board a[7][MAXC];int m[7],best[7];float top[7];double c[7],t=0,sum=0;
+    if(100-h==turn){Board z;mirror(&b,&z);b=z;}
+    for(int q=0;q<7;q++)m[q]=choices(&b,q,a[q]),best[q]=pickOf(w,a[q],m[q],h-1,top+q),t=fmax(t,top[q]);
+    for(int q=0;q<7;q++)sum+=c[q]=t>0?pow(fmax(top[q]/t,.001),strength[g%3]):1;double x=uniform(&r)*sum;int p;for(p=0;p<6&&(x-=c[p])>=0;p++);
+    if(best[p]<0)break;int k=best[p];
+    if(kind==2&&uniform(&r)<.1){static float u[MAXC];int n=0;for(int i=0;i<m[p];i++)n+=(u[i]=ask(w,a[p]+i,h-1))>=.1f*top[p];int j=(int)(uniform(&r)*n);for(int i=0;i<m[p];i++)if(u[i]>=.1f*top[p]&&!j--){k=i;break;}}
+    b=a[p][k];printf("%d,%d,%d,%d",g,w,kind,h-1);for(int j=0;j<4;j++)printf(",%.4g",ask(all[j],&b,h-1));puts("");}}
+  return 0;}
  if(!strcmp(argv[1],"hunts")){
   int w=atoi(argv[4]);double push=atof(argv[5]);puts("game,chance,fell");
   for(int g=atoi(argv[6]),e=g+atoi(argv[7]);g<e;g++){Pieces r={mix64(g+0x7e4ull)};Board b={0};double got=0;int fell=0;

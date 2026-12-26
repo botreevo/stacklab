@@ -7145,6 +7145,8 @@ The app's side found another blind spot: a one-wide tower on the open side, five
 - A keeps its curves and B today's. C's are fitted as A's were, on fewer of the same games.
 - If A and C both pass, A goes in, for it's half the work, unless C is ahead by two errors on wrecks. If neither passes, B.
 
+**What came of it (15:10 UTC):** C1 passes every mark and goes in. A misses one: at luck 0 it lost 5,769 of 20,000 games within 45 pieces against B's 5,615 on the same deals, 2.2 errors. C2 misses one: 2.4 errors behind B on all wrecks. [The table](app-luck/ten-both/README.md). The marks didn't say how to count the errors of hunts on the same deals; taken as separate deals it would be 1.7 for A, but the same deals make the smaller error the right one.
+
 ## A perfect-ten network that also knows bad boards (fixed 26 December, 14:28 UTC, before any of its training)
 
 Turbo5, asked by the coordinator. `ten-ending-4` has learned only from its own tidy games, so early in a game it takes some blunders, and a one-wide tower on the open side, for good boards. This trains it on, at the same size and scale, so that the app can use it as it uses `ten-ending-4`.

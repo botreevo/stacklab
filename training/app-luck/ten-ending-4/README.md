@@ -1,8 +1,10 @@
 # A new perfect-ten network for the app: `ten-ending-4`
 
-**Changed at 14:10 UTC, 26 December: which way round it's asked.** The larger claim of the two ways picked blunders early in a game, for a player without search (found on the app's side). Now the lower edge column decides, and both are asked only if the edges are level. Weights, curves and cap are the same. The rule is being tested on blunders; the tables below were made with the larger of both, and are the same with the new rule to 0.01 or 0.02 points.
+**Not used alone.** In the last test it lost more games early than today's network asked the same way, by 2.2 errors, and [the average of both](../ten-both/README.md) goes in instead. This network's weights are still half of it.
 
-**On mirrored boards today's network shows almost nothing where the chance is as good as ever; the new one is right both ways round. On boards as they come the two are about equally true.** It costs twice the network time.
+**Which way round it's asked changed at 14:10 UTC, 26 December.** The larger claim of the two ways picked blunders early in a game, for a player without search (found on the app's side). Now the lower edge column decides, and both are asked only if the edges are level. The tables below were made with the larger of both, and are the same with the new rule to 0.01 or 0.02 points.
+
+**On mirrored boards today's network shows almost nothing where the chance is as good as ever; the new one is right both ways round. On boards as they come the two are about equally true.** With the larger of both ways it cost twice the network time; by the lower edge it's the same as today's unless the edges are level.
 
 ## The chance shown, against what happened
 
@@ -52,7 +54,7 @@ These are small. On mirrored boards the new one gains 350 to 430.
 
 ## Where the new one is worse
 
-- **Twice the time.** In `ten-luck.js` in a browser slowed 4 times, beside other work, median ms, today and new: the chance with over 20 to come 0.8 and 1.5, with 9 to 20 to come 50 and 101, the seven chances behind luck 36 and 73. The exact count of the last 8 is untouched.
+- **Twice the time, with the larger of both ways.** In `ten-luck.js` in a browser slowed 4 times, beside other work, median ms, today and new: the chance with over 20 to come 0.8 and 1.5, with 9 to 20 to come 50 and 101, the seven chances behind luck 36 and 73. The exact count of the last 8 is untouched.
 - **A shade less true with over 20 to come in strong games,** by 2.5 errors, too little to see on the page.
 - **It shows a little low with 16 to 30 to come,** by 0.02 to 0.09 points. Today's mostly does too, by less.
 - **Wild claims under the cap** still happen, mostly 1 to 3% with fewer than 40 to come, where the other networks say a tenth of that or less. Over all landings a player could make, it's 1 in 100,000 in strong games, 1 in 46,000 in untidy ones and 1 in 20,000 in games that began at +20. Today's network has 1 in 81,000, 93,000 and 54,000. On 859,000 boards that came up in these games the new one had none. (It counts as wild here at 10 times what today's network says, asked both ways.)

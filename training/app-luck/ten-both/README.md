@@ -1,0 +1,70 @@
+# The app's chance of a perfect ten: today's network and the new one, averaged
+
+**Today's network (`ten-ending-2`) and `ten-ending-4` are both asked about a board, each the way round it knows, and their claims are averaged in the logarithm.** It passed every mark set beforehand against today's network asked the same way. `ten-ending-4` alone missed one, narrowly.
+
+## The test
+
+A is `ten-ending-4`, B is today's network, C is the average. All three are asked by the lower edge column, with the cap. The same boards and deals for all. [The marks](../../PLAN.md), fixed before any of it was read: not behind B by two errors.
+
+| | A | B | **C** | The app until now |
+|---|---:|---:|---:|---:|
+| Wrecked boards, truth over B: careless (930) | +0.4 ± 1.4 | 0 | **+2.8 ± 0.9** | −59 ± 36 |
+| All wrecked boards (3,930) | +2.1 ± 0.8 | 0 | **+1.2 ± 0.4** | −98 ± 8 |
+| Hunts lost within 45 pieces, luck 0 (20,000) | **5,769** | 5,615 | **5,577** | |
+| Luck +12 (3,000) | 12 | 9 | **5** | 10 |
+| Luck +20 (1,000) | 0 | 0 | **1** | 0 |
+| Played boards, truth over B: strong | 0.00 ± 0.03 | 0 | **+0.04 ± 0.02** | 0.00 |
+| Untidy | +0.17 ± 0.07 | 0 | **+0.14 ± 0.04** | +0.01 |
+
+- **Truth** is the likelihood of what happened, in hundredths of a point per ten made. Half the wrecked boards are mirrored, which is what the app until now fails on.
+- **A misses at luck 0:** 154 more of the same 20,000 deals lost by piece 45, 2.2 errors. By piece 80 it had lost 229 fewer.
+- **C with a lid,** never over √3 times the lower of the two, was tried as well. It's 2.4 errors behind B on all wrecked boards.
+- **Wrecked boards** have 3 to 25 pieces, from careless play and from each one's own favourite landings, and are played on 80 times each by A and B.
+
+## The chance shown, against what happened
+
+| Pieces to come | Strong games: happened | C shows | Untidy games: happened | C shows |
+|---|---:|---:|---:|---:|
+| 81 to 99 | 1.11% | 1.09% | 0.76% | 0.72% |
+| 61 to 80 | 1.15% | 1.14% | 0.73% | 0.70% |
+| 41 to 60 | 1.51% | 1.50% | 1.16% | 1.11% |
+| 31 to 40 | 2.03% | 2.02% | 1.80% | 1.74% |
+| 21 to 30 | 2.49% | 2.48% | 2.43% | 2.36% |
+| 16 to 20 | 2.96% | 2.91% | 3.00% | 2.93% |
+| 12 to 15 | 3.20% | 3.20% | 3.26% | 3.28% |
+| 9 to 11 | 3.44% | 3.41% | 3.41% | 3.32% |
+
+36,000 strong games and 60,000 untidy ones. A board's mirror image shows the same, where the app until now shows 0.03 to 0.25%.
+
+## What it costs, and what stays weak
+
+- **A second network,** 104 KB, and twice the network time. With level edges both networks are asked both ways, four times the time.
+- **Boards worth little can still show too much.** Its curves are fitted on boards that came up in play. A network trained on careless games is on its way.
+- **Luck needs its own strengths:** those in [`../ten-ending-4`](../ten-ending-4/strengths.csv) are for A. C's will be in `strengths.csv` here.
+
+## What changes in the code
+
+1. **Two networks of the same shape:** `../ten-value-16.weights` (today's, sha256 `28e4353e…`) and `../ten-ending-4/ten-value-16.weights` (`6f6495e6…`). Both take the pieces to come on the clock's old scale of 340 and give ln(chance) + 10, held to −8 to 10.
+2. **Which way round,** wherever the networks are asked: take the heights of the leftmost and the rightmost column on the board after the landing, full rows gone, 0 for an empty one. Left higher: the board as it lies. Left lower: its mirror image. Level: both, and the larger claim. Each network by itself.
+3. **The cap, on every claim asked:** with 12 or more to come, a claim x 12.25 over it counts as e^-18. No falling back on the other way round. Nothing in 255,000 lucky deals reached it by this rule, so it's only a guard.
+4. **The average:** the square root of the two networks' claims multiplied.
+5. **The curves** of `curves.json`, `far` and `near`, where today's are. One Tetris to make with 9 or 10 to come goes without a curve, and 8 or fewer are counted exactly, as before.
+
+| Pieces to come | 12 | 17 | 25 | 38 | 55 | 75 | 100 |
+|---|---|---|---|---|---|---|---|
+| Cap, claim x 12.25 | .15 | .09 | .055 | .035 | .0235 | .0155 | .0085 |
+
+Between those the cap's logarithm runs on a straight line.
+
+## The files
+
+| File | |
+|---|---|
+| `ten-luck.js` | the reference code: `makeTenLuck(today's weights, pruner, ten-ending-4's weights)` |
+| `curves.json` | the two curves, on the same grid as today's |
+| `boards.json` | 137 boards to check against, half of them mirror images |
+| `check.js` | `node check.js` holds `ten-luck.js` to those |
+
+**In `boards.json`:** `board` has 20 rows from the top, the leftmost cell worth 512. `raw` and `raw_mirrored` are today's network's own output, `raw2` and `raw2_mirrored` the other's. `claim` is the averaged chance, not yet x 12.25. `shown` is the chance to show. `chances` is for I O J L S Z T, what luck goes by. `shown_before` is what the app showed until now. The empty board shows 1.102% (1.079% before).
+
+The same claims by [`src/tenrival.c`](../../src/tenrival.c), written apart from this, are within 0.2%.

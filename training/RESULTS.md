@@ -879,6 +879,15 @@ Squared error among good landings of the value two pieces on, in squared % of th
 
 [Every figure](results/tens/scratch-look/fulljudge.csv), also for a network's own value and for one and three pieces on. [`tools/tenfulljudge.py`](tools/tenfulljudge.py), with playouts by `tenteachers full` in [`src/tenteachers.c`](src/tenteachers.c). The playouts are in the shared store as `turbo3/tens-full-playouts-judged-positions.tgz`.
 
+## The app's perfect-ten chance: two networks averaged are fooled least by wrecked boards
+
+Today's network and `ten-ending-4`, each asked the way its lower edge column says, then averaged in the logarithm. [The marks](PLAN.md) were fixed first; [the table and the files](app-luck/ten-both/README.md).
+
+- **On 3,930 wrecked boards** the average is truer than today's network asked the same way, by 1.2 ± 0.4 hundredths of a point per ten, and by 2.8 ± 0.9 on the 930 from careless play.
+- **It loses no more games early:** 5,577 of 20,000 within 45 pieces at even luck, against 5,615.
+- **`ten-ending-4` alone** is truest on wrecked boards (+2.1 ± 0.8) but lost 5,769 there, 2.2 errors more, which the marks don't allow.
+- **Most of the gain comes from the way round.** On these boards, half of them mirrored, today's network asked one way is 98 ± 8 behind.
+
 ## A new perfect-ten network for the app: right both ways round, where today's fails on mirrored boards
 
 `ten-ending-4`, asked about a board and its mirror image, with the larger claim counted, a cap on each and two new curves. This follows the "no" below, which was for the network as it comes, asked one way round. [The plan](PLAN.md), fixed before any of these games was read; [every number, and the files](app-luck/ten-ending-4/README.md).

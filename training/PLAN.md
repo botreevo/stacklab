@@ -7090,6 +7090,7 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 - **The clocks are rough,** with training on the other cores: the rounds disagree by more than the networks do. Neither is over 1.05 on average.
 - **The 60,000 deals from 65,000,000 weren't played** and are free again.
 - **Next:** seeds 9 and 10 started from random weights at 14:53 UTC, and columns 7 and 8 go on to 30 core-hours, as fixed above.
+- **Added 14:54 UTC, at the coordinator's word:** those readings keep `today` and the old pruner, against the stored games. Each final network (columns 7 and 8 at 214,000, 9 and 10 at 140,000) also plays the 20,000 deals from 50,000,000 once with the new pruner, `taught90` with `PRUNE=8,.90` and `BELIEVE=1.5`. Those are numbers to build on. They decide none of the readings above.
 
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 

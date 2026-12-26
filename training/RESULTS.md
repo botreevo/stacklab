@@ -796,7 +796,7 @@ The first of four readings, at 60,000 updates (26 December). [Plan](PLAN.md). Tw
 With the luck left in, the gain is +0.047 ± 0.020. ([Table](results/tens/larger-60000.csv).)
 
 - **It passes this check:** ahead by 5.3 errors with both seeds ahead, where the rule asks for two.
-- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long. Valuing a board should take longer too, which isn't measured yet, so at equal time a move it would search less. Equal core-hours is read [below](#at-about-equal-training-time-the-larger-network-isnt-shown-to-be-ahead), and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
+- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long. Valuing a board should take longer too, which isn't measured yet, so at equal time a move it would search less. Equal core-hours is read [below](#at-about-equal-training-time-the-larger-network-isnt-shown-to-be-ahead), and the time a move [at 134,000](#trained-for-about-20-core-hours-the-larger-network-is-ahead-16-more-tens-than-the-small-one). The time a move in the table can't be compared, as the games were played on different machines.
 - **The errors are the luck of the deals only.** Two seeds can't say how the next would do.
 - Larger seed 8 keeps its well on the left and is played mirrored, which was fixed before its games were read.
 
@@ -814,7 +814,25 @@ With the luck left in, +0.012 ± 0.020. ([Table](results/tens/larger-75000.csv).
 
 - **1.8 errors, where the rule asks for more than two.** Both seeds are ahead, so it may be a little better, but this doesn't show it.
 - **The larger pair had about 11% more time.** 75,000 updates was picked from a few minutes' timing. Two hours side by side, with the Tetrises before the tens counted, put equal time at about 67,000. I found this after the games were played and before reading them, and it makes the case for the larger one weaker, not stronger.
-- **Whether it ends up higher isn't known.** From 60,000 to 75,000 it gained 0.005 ± 0.008 points, which can't be told from nothing. The small pair gained 0.040 from 60,000 to 134,000, so the lead at equal updates may close. That's the reading at 134,000.
+- **Whether it ends up higher isn't known.** From 60,000 to 75,000 it gained 0.005 ± 0.008 points, which can't be told from nothing. The small pair gained 0.040 from 60,000 to 134,000, so the lead at equal updates may close. [At 134,000](#trained-for-about-20-core-hours-the-larger-network-is-ahead-16-more-tens-than-the-small-one) it's still there.
+
+#### Trained for about 20 core-hours, the larger network is ahead: 1.6% more tens than the small one
+
+The third reading (26 December, 19:42 UTC): the larger pair at 134,000 updates, the same deals and today's search with the old pruner. [The marks](PLAN.md) were fixed before these networks existed: over two errors ahead, both seeds ahead.
+
+| | Larger, 134,000 | Small, 133,000 and 134,000: equal updates | Small, 281,000: about equal time |
+|---|---|---|---|
+| Seed 7 | 1.217% | 1.182%, so +0.034 ± 0.013 | 1.194%, so +0.022 ± 0.012 |
+| Seed 8 | 1.205% | 1.180%, so +0.030 ± 0.013 | 1.191%, so +0.017 ± 0.012 |
+| **Mean of two** | **1.210%** | **+0.032 ± 0.009** (+2.7 ± 0.7%) | **+0.019 ± 0.009** (+1.6 ± 0.7%) |
+
+With the luck left in, +0.049 ± 0.019 and +0.028 ± 0.019. ([Table](results/tens/larger-134000.csv).)
+
+- **Both marks are met,** by 3.6 errors at equal updates and 2.2 at about equal time. The second is narrow. The small pair had 8% more training time there, which counts against the larger one.
+- **It isn't yet a better player at equal time a move.** With the same search a move takes 3.28 ms on average against 2.97, so 1.10 times as long (the same 200 deals from 59,500,000, three rounds by turns with nothing else running; [times](results/tens/larger-134000-times.csv)). The larger seed 7 takes 1.14 times its partner's and seed 8 1.07. Its search still has to be narrowed to match.
+- **The lead at equal updates went from 0.050 to 0.032 points** between 60,000 and 134,000. The change is about 1.5 errors, so it may not be real.
+- **Two seeds, and the errors are the luck of the deals only.** They can't say how the next would do.
+- **These are the old pruner's numbers.** Both sizes are being played again with the new one, and that decides what to build on.
 
 ### Perfect tens: letting the learning rate fall gains nothing that shows
 

@@ -769,7 +769,7 @@ With the luck left in, the gain is +0.047 ± 0.020. ([Table](results/tens/larger
 
 #### At about equal training time, the larger network isn't shown to be ahead
 
-The second reading (26 December, 13:30 UTC): the larger pair at 75,000 updates against Turbo4's small pair at 10 core-hours (133,000 and 134,000 updates), the same deals and search.
+The second reading (26 December, 13:15 UTC): the larger pair at 75,000 updates against Turbo4's small pair at 10 core-hours (133,000 and 134,000 updates), the same deals and search.
 
 | | Small, 10 core-hours | Larger, 75,000 | Larger less small, points |
 |---|---|---|---|

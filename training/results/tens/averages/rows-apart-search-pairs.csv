@@ -1,0 +1,7 @@
+what,points,se,errors,percent,se
+average less mean of the two,0.00808,0.009954,0.8117,0.6843,0.8431
+average less rows 7,0.004873,0.01144,0.4262,0.4128,0.9685
+average less rows 8,0.01005,0.01236,0.813,0.8513,1.047
+rows 8 less rows 7,-0.005806,0.01313,-0.4423,-0.4917,1.112
+average less d1,0.05632,0.01296,4.346,4.77,1.098
+mean of the two less d1,0.04726,0.01097,4.309,4.002,0.9288

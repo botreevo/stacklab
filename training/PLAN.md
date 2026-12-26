@@ -1598,6 +1598,20 @@ By Turbo6, asked by the coordinator. Averages of networks gained [6% without sea
 - **These deals chose neither network,** but Turbo4 picks its best on them. So a pass is a reason to try teaching, not a record.
 - **Expected:** +0.5 to 1%, short of the mark. Search took most of the gain from averaging at 340 pieces.
 
+**Read once, 01:35 UTC: no gain by the mark.** 20,000 deals, luck out, ± one standard error.
+
+| | Perfect tens | Average less it | Time a move |
+|---|---|---|---|
+| Rows only 7 alone | 1.182 ± 0.010% | +0.005 ± 0.011 | 2.20 ms |
+| Rows only 8 alone | 1.180 ± 0.010% | +0.010 ± 0.012 | 2.49 ms |
+| Mean of the two | | **+0.008 ± 0.010**, 0.7 ± 0.8% | 2.35 ms |
+| The two as one | 1.187 ± 0.010% | | 3.04 ms |
+
+- **0.8 errors where two were asked,** so there's no reason here to teach from it. Up to about 2.4% more tens isn't ruled out.
+- **It costs 30% more time than one network.** For scale, looking further late in the game [promises 1.4 ± 0.4% on boards](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark) (`late25`, another network, not played in games). So nothing says averaging is the better use of time.
+- **With search, averaging gains little even when the networks were trained apart from the first weight.** Turbo5's four with search made less than `d1`. Two results can't say that no average helps.
+- The three were timed on 100 games each, one job at a time, in two rounds that agree within 1.5%. [Rates](results/tens/averages/rows-apart-search.csv), [differences](results/tens/averages/rows-apart-search-pairs.csv), by [`tenrowsaverage.py`](tools/tenrowsaverage.py).
+
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
 **Not run (dropped by the coordinator, 25 December, 20:18 UTC):** Turbo3 found no reason to swap networks in the app. No hunt of it was played but 60 to test the program. `DEALMODEL` and `TWIN` work, if it's wanted later.

@@ -806,6 +806,43 @@ In hundredths of the fit's score for each ten made. The marks: no more than 1 ba
 
 Tests as printed: [strong player's boards](results/tens/chance-four/test-tidy.txt), [untidy](results/tens/chance-four/test-untidy.txt), [cap](results/tens/chance-four/cap-check.txt). Code: [`tenlive.py`](tools/tenlive.py), [`tenown.py`](tools/tenown.py), [`tencap.py`](tools/tencap.py), `SLIPS` in [`tenplay.c`](src/tenplay.c).
 
+### Counting from 9, or a refitted curve? Neither is worth handing over
+
+26 December, Turbo2. [Marks first](PLAN.md#two-small-changes-to-the-live--count-from-9-and-the-refitted-near-curve-fixed-26-december-1022-utc-before-any-count-or-any-shown-number-was-compared). **Leave the app alone.** Counting exactly from 9 pieces to come would put many numbers right, but takes seconds on a slow phone. The refitted curve is truer and moves no number enough to notice.
+
+| | Counting from 9 | The refitted curve |
+|---|---:|---:|
+| Shown numbers that move noticeably, of boards with 1% or more | 46% at 9 to come | none, from 9 to 20 |
+| The same on untidy boards | 44% | none |
+| Asked for | 10% | 10% |
+| Time | **too slow** | nothing |
+
+Noticeable is at least 1 percentage point and a tenth of the number.
+
+**What a player with 9 to come sees now:** right on average, and off by a fifth on a typical board. Half the numbers are within 0.9 points and 90% within 2.6.
+
+| It shows, on average | Truth, on average | Truth on 8 boards in 10 |
+|---:|---:|---:|
+| 2.0% | 2.2% | 1.0 to 3.7% |
+| 5.8% | 6.0% | 3.2 to 9.0% |
+| 12.3% | 12.2% | 9.1 to 15.3% |
+
+**The time for one shown chance,** 380 boards with two or three Tetrises to make, in Chromium on a cloud machine, slowed to stand in for phones. No real phone was tried:
+
+| Slowed | Average | Typical | 99 in 100 within | Longest | Over 1 s |
+|---:|---:|---:|---:|---:|---:|
+| not | 0.17 s | 0.12 s | 0.6 s | 0.7 s | 0% |
+| 4 times | 0.8 s | 0.6 s | 3.0 s | 3.6 s | 35% |
+| 6 times | 1.2 s | 0.8 s | 4.8 s | 7.1 s | 44% |
+
+- **The marks were** 99 in 100 within 1 s and the longest within 3 s, slowed 6 times. It misses both by far. The estimate shown now takes 0.04 s there.
+- **1 in 20 can't be counted at all** within 20,000 boards.
+- **A time limit doesn't save it:** at half a second, slowed 6 times, 38% finish. The number would then change under the player's eyes, or be exact on one phone and not on another.
+- **It's for one move in a hundred.** With 8 to come the app has the exact number anyway.
+- **The refitted curve's gain** is all at 9 to come, on boards shown next to nothing: +4.9 ± 0.6 there, and nothing from 10 up (-0.00 ± 0.01, untidy -0.02 ± 0.01). Its largest move is 1.1 points. If the app's numbers are ever changed for another reason, it can go along.
+
+This is [`ten-luck.js`](app-luck/ten-luck.js), plain JavaScript. If the app's own count is much faster than that, only the times change. [Shown against counted](results/tens/chance-four/from-nine.txt), [times](results/tens/chance-four/from-nine-times.txt), [`tennine.py`](tools/tennine.py).
+
 ## Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
 
 25 December, Turbo3. The app asks its perfect-ten network for chances only: the live %, warnings about a landing, and luck's odds. Nothing in it places pieces by the network, so [3.6% more tens in play](#the-best-perfect-ten-player-confirmed-36-more-tens) says nothing about whether `ten-ending-3` is better there. [The rule](PLAN.md#the-apps-perfect-ten-network-swapped-for-the-new-best-fixed-25-december-1950-utc-before-any-of-these-games-was-compared-with-a-curve), fixed first, asked for a truer % in one part of the game without losing in the other. **It's truer from 9 to 20 pieces to come and a hair worse above 20, so by the rule there's no reason to swap.**

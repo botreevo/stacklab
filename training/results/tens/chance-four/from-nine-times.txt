@@ -1,0 +1,3 @@
+slowed 1: count, ms: mean 166 median 118 90% 420 99% 610 longest 717; over 1 s 0%; given up 21 of 400; estimate alone mean 5.8 ms
+slowed 4: count, ms: mean 830 median 585 90% 2098 99% 2991 longest 3617; over 1 s 35%; given up 21 of 400; estimate alone mean 29.2 ms
+slowed 6: count, ms: mean 1207 median 819 90% 3031 99% 4806 longest 7064; over 1 s 44%; given up 21 of 400; estimate alone mean 43.4 ms

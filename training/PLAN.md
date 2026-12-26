@@ -6812,6 +6812,8 @@ Known already: (b) makes what happened likelier by 0.39 ± 0.05 on the strong pl
 
 I expect (a) to move many numbers at 9, (b) to move almost none from 10 up, and the slow count to be the question.
 
+**Read 26 December, 10:45 UTC: neither, the app is left alone.** (a) moves 46 and 44% of the numbers at 9 to come, but slowed 6 times 44% of counts take over 1 s and the longest 7.1 s. (b) moves none noticeably ([results](RESULTS.md#counting-from-9-or-a-refitted-curve-neither-is-worth-handing-over)).
+
 ## The app's perfect-ten network, swapped for the new best (fixed 25 December, 19:50 UTC, before any of these games was compared with a curve)
 
 Asked by the coordinator, for the app that has a perfect-ten hunt. `ten-ending-3.bin` has the same shape as `ten-ending-2.bin`, so its file can take the old one's place. The live % is fitted to a player, though, so the old curves may be wrong for the new one. Turbo3.

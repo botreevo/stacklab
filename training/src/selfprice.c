@@ -23,6 +23,9 @@
    AVERAGES_FROM (1000). Training never uses them, so it is the same with or without. They are saved beside each
    model- file, as avg-SEED-UPDATE-LENGTH-PRICE.bin.
 
+   TRAIN_RATE and TRAIN_STOP in the environment, and -DAVERAGE=n for the models saved, are live.c's. With them it can share
+   its first part with other goals (together.h, tools/together.sh); a build with TOGETHER=1 leaves learner.bin at a stop.
+
    Training games are full of random spells, so their deaths say nothing about real play. Beside them, the
    playing network plays Clean pieces an update in games with no spells, each from empty until it dies.
    A life's worth is points per piece over deaths per piece. Deaths are too rare to count alone, so
@@ -54,7 +57,7 @@ static void jump(void){
  }
 }
 static struct {Net sum[2];} averaged;static double lengths[2];static int averages;static long averagesFrom=1000;
-static void average(long update){
+static void slowAverage(long update){
  enum {Floats=sizeof(Net)/sizeof(float)};const float *now=(const float*)&s.target;if(update<averagesFrom)return;
  for(int k=0;k<averages;k++){float *a=(float*)&averaged.sum[k],x=update==averagesFrom?1:1/lengths[k];for(int i=0;i<Floats;i++)a[i]+=x*(now[i]-a[i]);}
 }
@@ -216,6 +219,9 @@ static void begin(const char *from){
 #endif
  }
  s.target=s.net;build(&s.net,&online);build(&s.target,&slow);
+#if AVERAGE
+ average=s.target;
+#endif
 #if CLOCKED
  if(getenv("HOLD")&&atoi(getenv("HOLD"))){static Net first;first=s.net;held=&first;}
 #endif
@@ -286,12 +292,18 @@ int main(int argc,char **argv){
 #endif
  if(bankStreams&&!bank.filled[0])fillBank();
  double start=now()-p.seconds,saved=now();
+ const float rate=getenv("TRAIN_RATE")?atof(getenv("TRAIN_RATE")):baseRate;const long stop=getenv("TRAIN_STOP")?atol(getenv("TRAIN_STOP")):0;
+ if(stop%100){fprintf(stderr,"TRAIN_STOP must be a multiple of 100\n");return 1;}
  while(p.update<updates){
-  long r=++p.update,left=updates-r;learningRate=baseRate*(left>=fall?1:.03+.97*left/fall);if(r<ramp)learningRate*=(double)r/ramp;
+  long r=++p.update,left=updates-r;learningRate=rate*(left>=fall?1:.03+.97*left/fall);if(r<ramp)learningRate*=(double)r/ramp;
   if(risky)jump();
   if(trace)collectTraced();else collectBoth();
   if(corrects)correct();
-  learnBoth();if(averages)average(r);long before=m.tetrises;measure();
+  learnBoth();if(averages)slowAverage(r);
+#if AVERAGE
+  trail();
+#endif
+  long before=m.tetrises;measure();
   if(aim){double keep=exp2(-1./Recent);lately.pieces=lately.pieces*keep+Clean;lately.tetrises=lately.tetrises*keep+m.tetrises-before;}
   if(r%100)continue;
   if(adapt)adjust();
@@ -299,7 +311,13 @@ int main(int argc,char **argv){
    price/1200,worth()/1200,calibration(),m.points/1200/m.pieces,m.pieces/m.risk,m.total,m.died,m.tetrises);fflush(log);
   deaths=0;heightSum=reward=pointsError=riskError=0;p.logged=ftell(log);p.seconds=now()-start;
   if(every&&r%every==0){sprintf(name,"model-%u-%ld-%.0f.bin",seed,r,price);save(name);if(averages)saveAverages(seed,r);}
-  if(now()-saved>SAVE_EVERY){keep(resume,p);saved=now();}
+  if(now()-saved>SAVE_EVERY||r==stop){keep(resume,p);saved=now();}
+  if(r==stop){
+#if TOGETHER
+   FILE *f=fopen("learner.bin","wb");assert(f&&fwrite(&s.net,sizeof(Net),1,f)==1&&!fclose(f));
+#endif
+   fclose(log);return 0;
+  }
  }
  if(bankStreams)printf("bank starts %ld, deaths %ld, shelves %d %d %d %d\n",bankStarts,bankDeaths,bank.filled[0],bank.filled[1],bank.filled[2],bank.filled[3]);
  if(risky)printf("%ld jumps\n",store.jumps);

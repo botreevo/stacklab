@@ -10375,6 +10375,34 @@ No search, taught by finished players. [The shares](results/shared-layers/third-
 
 340: 4,096 races each on blocks 348 to 363, luck out, on the same pieces as the best player's stored races. Tens: 20,000 games each from 50,000,000, luck out, the game's own ending. Endless: best 3 above log risk −10. All development games. Races and games: [340](results/shared-layers/search-340.csv.gz), [tens](results/shared-layers/search-tens.csv.gz), [endless](results/shared-layers/search-endless.csv); in them `sh` is shared, `al` alone, `teach` the teacher and `loose` the pruner that cuts less.
 
+### After self-play for all three goals, one shared first layer still costs little: 0.1% at 340 and about 1.4% of the perfect tens. It doesn't reach the records
+
+26 December, Turbo2. The shared networks of the section above went on for 12,000 updates by playing their own games, an hour a seed for all three goals. [The plan](PLAN.md#one-shared-first-layer-self-play-for-all-three-goals-on-top-fixed-26-december-0155-utc-before-any-of-this-training) and its marks came first. **By those marks sharing costs nothing much. For endless they can't tell: the networks hardly die any more, so there's too little to count.**
+
+| With search | 340 pieces, Tetrises | Perfect ten, % | Endless, deaths seen |
+|---|---:|---:|---:|
+| **Shared,** seed 1 | 24.261 ± 0.015 | 1.061 ± 0.010 | 7 |
+| **Shared,** seed 2 | 24.221 ± 0.014 | 1.083 ± 0.010 | 1 |
+| **Each alone,** seed 1 | 24.301 ± 0.014 | 1.081 ± 0.010 | 1 |
+| **Each alone,** seed 2 | 24.249 ± 0.014 | 1.095 ± 0.010 | 0 |
+| *Today's best on these games* | *24.441 ± 0.014* | *1.131 ± 0.008* | |
+| **Shared pair less the pair alone** | **−0.034 ± 0.014 (−0.1%)** | **−0.015 ± 0.009 (−1.4 ± 0.8%)** | not told apart |
+| Shared pair less itself before self-play | +0.031 ± 0.014 | +0.037 ± 0.010 (+3.6%) | about 16 times the life |
+| Shared pair less today's best | −0.200 (−0.8%) | −0.060 ± 0.011 (−5.3%) | |
+
+- **340 passes,** inside the 1% asked for. The gap is 2.4 errors, so it's probably real, and small.
+- **Tens passes only by not being told apart.** It was also 1.5% behind before self-play. Both parts together, an average I took after seeing them, come to −0.015 ± 0.007, so I'd count on sharing costing about 1.4%.
+- **Endless: billions of pieces a life for both, and a hint that sharing shortens it.** The shared pair's estimate is about 5 billion, from 8 deaths. The pair alone has one death, which gives about 26 billion but could be several times off either way. That's five times, at only 1.5 errors. Settling it takes some ten times the replays.
+- **It doesn't reach the records.** Self-play closed about two fifths of the gap at tens and an eighth at 340. The pair alone stops short too, by 0.166 at 340 and 0.045 points at tens, so most of the gap is this training and not the shared layer.
+- **The newest best isn't in the table:** [`ten-ending-4`](#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) makes 6.7% more tens than `ten-ending-3` on other deals.
+- **Still rising, by the mark:** without search the last 4,000 updates gave the shared pair +0.111 ± 0.014 Tetrises at 340, and tens +0.023 ± 0.012 points. The learning rate was falling just then, which gives a lift of its own. Another 12,000 updates cost an hour a seed on four cores.
+- **Without search sharing costs more:** 0.281 ± 0.013 Tetrises at 340 (1.3%) and 0.034 ± 0.012 points at tens (6%). At 340 it was 2% before self-play. Search makes up most of it.
+- **One file:** all three goals take 62,400 weights against 155,694. In both shared runs the 46,584 shared ones came out the same in every goal, to the last bit.
+- **What the errors cover:** the luck of the pieces, not of training. The two training seeds differ by as much as sharing costs.
+- **I'd expected** sharing to cost 1% at 340, and it cost a seventh of that. 340 gained 0.03 and not 0.05.
+
+The games and searches are those of the section above. Endless adds up two replay seeds, 184,000 last-stage replays for the shared pair. Data: [340](results/shared-layers/played-340.csv.gz), [tens](results/shared-layers/played-tens.csv.gz), [endless](results/shared-layers/played-endless.csv). [Networks](models/shared/played). Code: [`src/together.h`](src/together.h), [`tools/together.sh`](tools/together.sh).
+
 ## Networks for the TurboStack app
 
 **The network taught by the two 5x networks for NES points, `five-pair-1`, beats the app's dist5 at the app's own game by 798 ± 75 points a game, at the same search.** 4,000 fresh games, 130 lines each, the app's piece sequences; 30,300 against 29,503 points, 23.76 against 23.02 Tetrises, and it tops out in 8.5% of games against 14.4%. The files, what the app needs to run them and every figure for the app are in [app/README.md](app/README.md). [Every game](results/app/games.csv.gz), [program](src/appgame.c), [plan](PLAN.md#which-networks-should-the-turbostack-app-use-fixed-23-december-2250-utc-before-any-of-its-scores).

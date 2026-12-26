@@ -122,7 +122,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 59,200,000 | Turbo8: 12,000 games of `ten-ending-3` with today's search, only for the boards they pass through (sharing the search time), to 59,211,999. No result of theirs is read |
 | 59,300,000 | Turbo8: 24,000 games of `ten-ending-3` with today's search, only for the boards they pass through (search time by pieces to come), to 59,323,999. No result of theirs is read |
 | 61,000,000 | Turbo4: the same network against `ten-ending-3`, 40,000 whole games each, to 61,039,999, read once. Played |
-| 62,000,000 | Turbo2: untidy boards for the live % of `ten-ending-4`, 40,000 games to 62,039,999, the first 10 to 60 pieces placed carelessly |
+| 62,000,000 | Turbo2: untidy boards for the live % of `ten-ending-4`, 100,000 games to 62,099,999, the first 10 to 60 pieces placed carelessly |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

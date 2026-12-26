@@ -1705,6 +1705,8 @@ By Turbo7, asked by the coordinator. Turbo6 teaches a new pruner on `ten-ending-
 
 ## Perfect tens: a pruner taught on the new line's landings (fixed 26 December, 08:05 UTC, before any training or game)
 
+## Perfect tens: a pruner taught on the new line's landings (fixed 26 December, 08:02 UTC, before any training or game)
+
 Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the landing that roofs a gap over](#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game). Today's pruner learned from a points player of 340 pieces. It has never been told what a ten is worth, nor seen a network from random weights play.
 
 - **Labels:** [`src/tenprunedata.c`](src/tenprunedata.c). `ten-ending-4` plays its own games without search, its board mirrored for its left well, and every landing of all seven pieces is valued by it on boards the search would ask about: up to three landings on from the game. A landing's label is the % of the piece's best chance that it loses. A piece counts for what its best landing is worth. The deals are the program's own, and none is used by any test.
@@ -6751,6 +6753,7 @@ Known beforehand, from others: in one game of 100,000 it claimed a plain chance 
    - *True:* every range of pieces to come right to within 5% or twice its error, and no more than 1 in 20 finer bands off by over three errors.
    - *Truer than now:* how likely it makes the outcomes, less the present network with its curves refitted. Better if ahead by over two errors either above 20 to come or from 9 to 20, and not behind by over two in the other.
 3. **On untidy boards.** The last check used only a strong player's own boards. Here the first 10 to 60 pieces, any number alike, are placed by a careless player, and the player of point 2 goes on from there. Careless: three pieces in ten go to a landing picked blindly from all that keep the ten possible by the app's own test, the rest where `ten-ending-2` alone would put them. 40,000 games from 62,000,000, the boards from the handover on. The curves of point 2, not fitted again. The careless player is a stand-in, and says nothing about people.
+   - **Changed 08:47 UTC, before any of these games, on practice deals from 42,000,000 where only the old network's claims were looked at:** that player ruined every one of 600 games, which says nothing about a claim. Now one piece in ten goes to a landing picked blindly from those that keep at least a quarter of the best one's chance, by `ten-ending-2`. The boards it hands over have 4.5 holes on average and one at the middle, and claim about a ninth of a usual game's chance. As tens are rarer there, 100,000 games, to 62,099,999, not 40,000. `SLIPS=10,60,.1,.25` in [`src/tenplay.c`](src/tenplay.c).
    - *No worse:* the likelihood of the outcomes, above 20 and from 9 to 20, isn't behind the present network's by over two errors in either.
    - The ratio of what happens to what's shown is given for both networks by range.
 4. **A cap on wild claims.** By pieces to come: twice the largest shown claim among the games from 57,000,000, leaving out the wild game, never falling as the pieces run down. Tested on the games from 61,000,000 and on point 3's boards: it may touch at most 1 claim in 100,000. Then what's shown on the wild game's boards, with it and without. If those stay above ten times what the present network shows there, a cap isn't enough, and I'll say so.
@@ -6918,6 +6921,8 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **Sharing costs nothing much** if the shared pair is within 1% of the pair alone at 340 and tens, and within 10% at endless, or not told apart within two errors where that's wider. The gain over part 1's shared pair and the gap to today's best are given beside it.
 - **If the shared pair is still rising** (its last 4,000 updates gave tens or 340 without search over two errors), going on is worth it, and I'll say what it costs. A look without search at 4,000 and 8,000 changes nothing.
 - **What I expect:** endless gains most, several times its life, as a network of this shape trained only by its own games for 12,000 updates played a billion pieces without dying. 340 gains about 0.05, tens a few per cent. The shared pair ends about 1% behind the pair alone at 340 and doesn't reach `d1` at tens, which had far more training for that one goal.
+
+**Read 26 December, 09:05 UTC, once.** Sharing costs nothing much by the marks: 340 -0.034 ± 0.014 Tetrises (-0.1%), tens -1.4 ± 0.8%, endless not told apart, with 8 deaths against 1. Against today's best the shared pair is 0.8% behind at 340 and 5.3% at tens. It's still rising by the mark ([results](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records)).
 
 ## Perfect tens from random weights: a falling rate, and a larger network (fixed 26 December, 02:04 UTC, before any of it was trained)
 

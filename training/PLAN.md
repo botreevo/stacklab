@@ -1548,7 +1548,7 @@ By Turbo7, asked by the coordinator after [Turbo3's reading](RESULTS.md#why-do-t
 - **The new networks can play it and `d1` can't.** With rows 8 playing on, those boards are worth 2.3 to 2.9 times what they are with `d1` playing on, after allowing for `d1` being 26% better on the whole in these playouts, which don't search. The same gap without a roof gives 1.1 to 1.2.
 - **The new line goes there and `d1` doesn't:** 63 of its 3,512 good landings against 2 of 3,524.
 - **It's one-sided.** 32 positions in the new list have a landing worth over a third more in rows 8's hands, by over four errors. None in either list is worth that much more in `d1`'s. Nearly all of the 32 are these holes. They hold 1.7% of the chance at stake there.
-- **All four networks from random weights value the three clearest boards alike,** so it looks like the line's skill, not one network's.
+- **All four networks from random weights value the two of these boards I looked at far above `d1`,** so it looks like the line's skill, not one network's.
 - **It may be part of the 4% more tens,** but this doesn't show how much. The playouts have no search, and search may find the slide for `d1`. Rows 8 is also one of the new networks, so another judge should repeat it.
 - **A cheap test:** `d1` and rows 8 play on from these 63 boards with today's search, many deals each. If `d1` still falls short, that's something the older line never learned, and boards like these are worth starting training games from.
 

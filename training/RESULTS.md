@@ -870,7 +870,7 @@ With the luck left in, +0.029 ± 0.020. With all of the luck counted, as in `ten
 
 - **The mark is met:** 3.0 errors, both seeds ahead. It's the second reading of these four networks on these deals, not an independent one.
 - **At equal updates it's 4.1% ahead:** small at 133,000 and 134,000 makes 1.217 and 1.231%, mean 1.222%, so the larger pair leads by 0.050 ± 0.009 points, 5.5 errors, both seeds ahead (+0.045 and +0.055 ± 0.013). With the luck left in, +0.028 ± 0.020.
-- **The small one gains from longer training after all, by this setting:** 1.247% at 281,000 less 1.222% comes to +0.024 ± 0.009 when paired by deal, 2.6 errors. With the old pruner it was +0.013 ± 0.009, too little to show. No mark was set for this one.
+- **The small one may gain from longer training after all, by this setting:** 1.247% at 281,000 less 1.222% comes to +0.024 ± 0.009 when paired by deal, 2.6 errors. With the old pruner it was +0.013 ± 0.009, too little to show. No mark was set for this one.
 - **Not yet at equal time a move.** That's next, with the larger one's search narrowed.
 - **The larger pair is still rising:** 1.248% at 60,000 updates, 1.275% at 134,000, +0.026 ± 0.009.
 - **The larger seed 8 is the better one,** at 1.286 ± 0.010%. It's being taught the last pieces, to play against `ten-ending-4`. It was picked on these deals, which flatters it.

@@ -1596,6 +1596,24 @@ By Turbo7, asked by the coordinator after [the lead above](#are-the-networks-fro
 
 [50,002,000](results/tens/roof-share.csv), [61,000,000](results/tens/roof-share-61m.csv).
 
+[One perfect ten that uses it, in plain text](results/tens/roof-example.txt).
+
+**The pruner cuts the roof, not the slide (07:55 UTC, asked by the coordinator).** The search's pruner was taught on the older line's landings. On boards from rows 8's 18,000 games, by rows 8's own values without search, with the search's setting (`PRUNE=8,.95`):
+
+| Boards | Number | Chance lost to pruning, one reply on |
+|---|---|---|
+| No gap | 17,982 | 0.30 ± 0.01% |
+| Roofed | 5,699 | 1.12 ± 0.04% |
+| Just before the roof goes on | 5,735 | 3.25 ± 0.07% |
+
+- **Where the best reply is to roof the gap over, the pruner keeps it 30% of the time** (9,345 replies), and losing it costs 12% of the chance after that piece on average.
+- **Where the best is an I that slides under, it keeps it 98% of the time** (3,600).
+- **So the search undervalues a tall gap beside the well,** as it often doesn't see the way out. The landing really played is never pruned, so the new networks still find the roof when the piece comes.
+- **It's lopsided by choice of boards:** the last group are boards where a roof did follow. How much it costs in whole games isn't measured.
+- **What it suggests:** a pruner taught on the new networks' landings, or a rule that always keeps a landing that makes a roof. Either might help `ten-ending-4`, and costs a few more boards a move.
+
+[Figures](results/tens/roof-pruner.csv), [`src/tenpruned.c`](src/tenpruned.c).
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

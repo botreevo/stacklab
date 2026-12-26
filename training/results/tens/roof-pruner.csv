@@ -1,0 +1,4 @@
+boards,number,chance_lost_to_pruning_percent,se,replies_whose_best_landing_makes_a_roof,kept_percent,replies_whose_best_landing_slides_under,kept_percent
+no gap,17982,0.296,0.009,91,98.9,0,
+roofed,5699,1.120,0.036,0,,3600,97.6
+just before a roof,5735,3.251,0.066,9345,29.5,0,

@@ -2,6 +2,7 @@
      tenroofs MODEL FILE...     FILE.csv and FILE.trace are tentime's. No search is needed: of a move's landings the one played is that whose value is the next one in the trace.
    A line a game: game,chance,luck,followed (0 if the replay lost its way before the end, which only games given up do),roofs (boards with one),first (pieces to come after the landing that made the first, 0 if none),then (the network's chance there).
    SPOTS=file: boards for src/tentime.c's FROM, as src/tenspots.c writes them: landing 1 is the first roofed board of a game, landing 0 one board without a gap picked by lot from each game. Those with over 11 to come only. FILE.csv beside it: the same order, with the network's chance.
+   BEFORE=file, with SPOTS: the board just before each first roofed one, landing 2, for src/tenpruned.c.
    The shape, fixed before any count: two rows or more are full but for the edge column and the one beside it, and that one is filled somewhere above them all. Either edge. */
 #define ONLYVAL 1
 #include "eval.c"
@@ -9,7 +10,7 @@ typedef struct{int32_t pos,landing,n;Board b;}Spot;
 static int gaps(const Board*b,int*roof){int most=0;*roof=0;for(int e=0;e<2;e++){int k=0,top=-1;for(int y=0;y<20;y++)if(b->rows[y]==(e?0x0FF:0x3FC)){if(top<0)top=y;k++;}
  if(k>most)most=k;if(k>1)for(int y=0;y<top;y++)if(b->rows[y]&(e?0x100:2))*roof=1;}return most;}
 int main(int argc,char**argv){
- char*f[3]={0,0,argv[1]};setup(3,f);tenSetup();FILE*o=getenv("SPOTS")?fopen(getenv("SPOTS"),"wb"):0,*say=0;if(o){char s[600];sprintf(s,"%s.csv",getenv("SPOTS"));say=fopen(s,"w");assert(say);fprintf(say,"game,landing,left,chance\n");}puts("game,chance,luck,followed,roofs,first,then");
+ char*f[3]={0,0,argv[1]};setup(3,f);tenSetup();FILE*o=getenv("SPOTS")?fopen(getenv("SPOTS"),"wb"):0,*pre=getenv("BEFORE")?fopen(getenv("BEFORE"),"wb"):0,*say=0;if(o){char s[600];sprintf(s,"%s.csv",getenv("SPOTS"));say=fopen(s,"w");assert(say);fprintf(say,"game,landing,left,chance\n");}puts("game,chance,luck,followed,roofs,first,then");
  for(int i=2;i<argc;i++){
   char name[600],line[400];sprintf(name,"%s.csv",argv[i]);FILE*c=fopen(name,"r");sprintf(name,"%s.trace",argv[i]);FILE*t=fopen(name,"rb");assert(c&&t&&fgets(line,400,c));
   while(fgets(line,400,c)){
@@ -19,7 +20,7 @@ int main(int argc,char**argv){
     int h=x[k][0],p=nextPiece(&r);static Board a[MAXC];int m=choices(&b,p,a),at=-1,same=0;float near=9;
     for(int j=0;j<m;j++){float v=value(a[j],h-1)/TENPAY,d=fabsf(v-x[k+1][1])/(x[k+1][1]+1e-30f);if(d<near)near=d,at=j,same=1;else if(d==near)same++;}
     if(at<0||near>2e-5f||same>1){ok=0;break;}
-    b=a[at];int roof,gap=gaps(&b,&roof);if(roof&&!roofs++){first=h-1;then=x[k+1][1];if(o&&h>12){s=(Spot){g,1,h-1,b};assert(fwrite(&s,sizeof s,1,o)==1);fprintf(say,"%d,1,%d,%.6g\n",g,h-1,then);}}
+    Board was=b;b=a[at];int roof,gap=gaps(&b,&roof);if(roof&&!roofs++){first=h-1;then=x[k+1][1];if(o&&h>12){if(pre){s=(Spot){g,2,h,was};assert(fwrite(&s,sizeof s,1,pre)==1);}s=(Spot){g,1,h-1,b};assert(fwrite(&s,sizeof s,1,o)==1);fprintf(say,"%d,1,%d,%.6g\n",g,h-1,then);}}
     if(!gap&&h>12&&mix64(g*977ull+h)%++kept==0)plain=(Spot){g,0,h-1,b},worth=x[k+1][1];
    }
    if(o&&kept){assert(fwrite(&plain,sizeof plain,1,o)==1);fprintf(say,"%d,0,%d,%.6g\n",g,plain.n,worth);}
@@ -27,5 +28,5 @@ int main(int argc,char**argv){
   }
   fclose(c);fclose(t);
  }
- assert(!o||(!fclose(o)&&!fclose(say)));
+ assert(!pre||!fclose(pre));assert(!o||(!fclose(o)&&!fclose(say)));
 }

@@ -7044,6 +7044,18 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **By the plan nothing starts,** and what the cores do next is the coordinator's choice.
 - **The coordinator's choice (12:03 UTC):** the shape isn't worth 18 hours to settle. Columns 7 and 8 go on to 214,000 updates, 30 core-hours, as the best networks there are. The other two cores teach columns 7 its ending first (below), then train fresh seeds 9 and 10 to 140,000. Those two readings stay as fixed above.
 
+**Look-ahead at 20 core-hours (13:35 UTC, all games in, read once): it doesn't help.** The mean is behind the controls', and so are both seeds. First block only, as planned, `today`, ± one standard error. The largest luck is 0.029 ([numbers](results/tens/longer/ahead-20h.csv)).
+
+| | Look-ahead | More of the same | Difference |
+|---|---:|---:|---:|
+| Seed 7 | 1.189 ± 0.009% | 1.194 ± 0.010% | -0.005 ± 0.013 |
+| Seed 8 | 1.178 ± 0.009% | 1.191 ± 0.010% | -0.013 ± 0.013 |
+| **Mean** | 1.184 ± 0.007% | 1.192 ± 0.008% | **-0.007 ± 0.009** |
+
+It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 1% more tens, is unlikely. Level or a little behind, it isn't worth its more complicated recipe.
+
+**`ten-ending-4` made again (13:22 UTC):** the same command on columns 7 at 66,000 updates gave the same file to the last byte. At 140,000 the ending is taught with a held-out fit of 0.0297, under the 0.0309 asked, so it plays. A first 250 of `ten-ending-4`'s stored games also came out the same here in all but the clock.
+
 **Columns 7 at 20 core-hours with the ending taught, against `ten-ending-4` (fixed 26 December, 12:06 UTC, before it's taught or has played with it).** `ten-ending-4` is the same network at 10 core-hours, taught the ending.
 
 - **The network:** columns 7 at 140,000 updates, taught by [`tenending.sh`](tools/tenending.sh) with the same settings, seeds and late boards. Its fit on the late boards held out has to be at most 0.0309, as before. If it isn't, that's looked into before it plays. The same command on the network at 66,000 should give `ten-ending-4` to the last byte, which checks my set-up. Its well is on the left, so the late boards are turned left for right first, as Turbo4 did: `python3 tools/latemirror.py build/late build/late-left`, then `LATE=build/late-left FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. Without those flags the script stops on networks from random weights.
@@ -7051,6 +7063,8 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **The deals:** 61,000,000 to 61,039,999, 40,000 whole games, against `ten-ending-4`'s stored ones. Neither network was chosen there. `ten-ending-4` was confirmed on them, so any flattery works against the new one. Luck counted by [`tensturdy.py`](tools/tensturdy.py). Read once, when all are in.
 - **The mark:** over two errors ahead, at no more than 1.05 times its time a move on the same 200 games from 59,500,000, by turns, twice. Then it's a candidate, and the coordinator is asked for 60,000 fresh deals, where a new best needs over three errors. Otherwise `ten-ending-4` stays, and the network at 30 core-hours is the next to try.
 - **What I expect: probably not enough.** Untaught, 20 core-hours less 10 for this seed was +0.012 ± 0.009 points on the two development blocks together. The error here should be about 0.009, so a gain of that size would pass about one time in four.
+- **If it passes, the confirmation (fixed 13:35 UTC, the games on 61,000,000 still being played and none read):** 60,000 whole games each on 65,000,000 to 65,059,999, both sides with Turbo6's new pruner: `taught90`, `PRUNE=8,.90`, `BELIEVE=1.5`, `FLOOR=1e-6`. Read once with `tensturdy.py`. The coordinator sets the mark at over two errors ahead, at no more than 1.05 times the time, in place of the three written above.
+- **The pruner may favour `ten-ending-4` a little,** as it was taught on that network's own games. So what it loses on the candidate's boards is worked out on paper first and given beside the result. That changes nothing about whether the games are played.
 
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 

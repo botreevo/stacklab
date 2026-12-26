@@ -346,6 +346,22 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **The two tests aren't pooled for the verdict.** The figure over all 100,000 is given afterwards, for size only.
 - **It's the new best if** it leads by more than three standard errors by that rule, on those 40,000 alone. The time a move is measured already. Read once, when all are in. The lead without any luck taken out is given beside it.
 
+**Does a network claim far too much on boards it had given up? Hardly ever, and mostly it claims too little** (asked by the coordinator, 04:19 UTC, from games already read). A game counts once its claim has been under 1 in 10,000 with over 12 to come. Then, the first time it's back over a mark: what the network claims, and what those games came to. [All twelve networks](results/tens/revived-boards.csv), by [`tenrevived.py`](tools/tenrevived.py).
+
+| | Games | Back over 1 in 1,000 | Claimed there | Came to | Largest claim, over 12 to come |
+|---|---|---|---|---|---|
+| `ten-ending-3` | 60,000 | 3,003 | 0.0012 | 0.0018 | 0.008 |
+| My pick (57,000,000) | 60,000 | 2,967 | 0.0012 | 0.0022 | **0.713** |
+| `d1` | 20,000 | 979 | 0.0012 | 0.0018 | 0.008 |
+| Rows only, seeds 7 and 8 | 40,000 | 2,214 | 0.0011 | 0.0021 | 0.006 |
+| Columns, seeds 7 and 8 | 40,000 | 2,012 | 0.0011 | 0.0023 | 0.007 |
+
+- **One wild game** in the pick's 60,000 on 57,000,000 and 20,000 of development, and none in the 120,000 development games I have of other networks from random weights, nor in `ten-ending-3`'s 60,000. One case can't say whether networks from scratch are more prone to it.
+- **The board:** a tower of 14 to 15 rows at the right edge, standing over the covered well, with nearly four rows ready underneath and no Tetris yet with 86 to come. The claim passes 0.03 when a piece lies flat on top. Few games that tall go on, so training hardly ever shows one. That's the likely cause, not a tested one.
+- **What it can cost:** the search only leans towards such a board when one is in reach, and that takes a game that's lost anyway. If the player goes into the app, the chance shown should be capped, for instance at the largest the network ever gives with that many pieces to come.
+- **What this can't see:** wild claims on boards the search looked at and didn't play.
+
+
 **Fresh seeds and why it works (same time).** Turbo5 trains rows-only seeds 9 to 12 from random weights to 10 core-hours by [`tenscratch.sh`](tools/tenscratch.sh), the whole recipe in one command. Checked: it repeats seed 7's first networks exactly, in both parts. They're the test of the recipe, where 7 and 8 made the choices. Seeds 7 and 8 go on to 20 core-hours here. Turbo7 tests the first suspect for why it gains more with search: that it never gives up boards that look lost (`TENQUIT=0`), where ordinary training drops nine in ten of those.
 
 **Read 26 December, 01:57 UTC: twice the hours buys more tens in both shapes, and the shapes are still level.** Perfect tens in % with search, 20,000 deals from 50,000,000, luck out, 95% for the luck of the deals. [Every network](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv).

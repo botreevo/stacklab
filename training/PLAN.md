@@ -7051,6 +7051,29 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 
 **What I expect:** the falling rate is worth 0 to 2%, as the model is already an average over 1,000 updates. The larger one is behind at equal hours at 10 and about level at equal updates.
 
+## Perfect tens from random weights: the larger network with columns (fixed 26 December, 11:13 UTC, before any of it was trained)
+
+Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0.8% ahead](RESULTS.md#perfect-tens-a-network-half-as-large-again-makes-44-more-after-equal-training) of the ordinary one at 60,000 updates, and Turbo8's ordinary columns were 0.027 ± 0.009 points ahead of rows only at 15 core-hours. Nobody has tried both at once.
+
+**The network:** columns, every part a quarter larger: 20 channels, 30 for the rows, 20 for the columns, 80 hidden. 80,632 weights, against 51,898 for ordinary columns and 82,238 for Turbo3's. Otherwise [`tenscratch.sh`](tools/tenscratch.sh) unchanged: `SHAPE="-DWIDTH=20 -DROWF=30 -DCOLF=20 -DHID=80"`, `columns`, rate .001 throughout.
+
+**Seeds 7 and 8 decide,** as they have partners in every other shape. Seeds 9 and 10 train beside them on my two other cores, and are read at the same points. They're reported beside the pair, as a first look at the spread, and decide nothing.
+
+**Every reading:** today's search, no ending taught, no floor, the 20,000 deals from 50,000,000, luck out by [`tensturdy.py`](tools/tensturdy.py) on both sides, paired by deal, the mean of the two seeds. ± is one standard error, for the luck of the deals. Each network's well side is checked first, and left wells play mirrored.
+
+1. **60,000 updates,** against ordinary columns at 60,000 (my two networks, not yet played there) and larger rows only at 60,000 (1.191%, stored).
+   - **It goes on** if it's ahead of ordinary columns, or not behind by over two errors. If it's behind by more, it stops.
+   - **Size helps columns** if it leads ordinary columns by over two errors, both seeds ahead. **The columns help at this size** if it leads larger rows by the same mark.
+2. **Equal core-hours:** its last network before the hours ordinary columns took to 66,000 updates, against those (1.184%), and against larger rows at the same hours. Hours are counted by the ratio of the two's times side by side on this machine.
+3. **The full length,** 140,000 updates, against ordinary columns there (Turbo8) and Turbo3's at 134,000.
+- **It has to win at equal time a move in the end.** It looks at fewer boards then, so after reading 3 the search is narrowed until a move takes at most 1.05 times the ordinary one's, on the same games by turns, before any game that counts. A rough time is measured at the start.
+- **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.
+- **Leaves the ground?** If a seed makes no tens by 1,500 updates I say so, and it counts as zero.
+
+**Two seeds** can't say how the next would do, and these deals have been used for every reading. What wins is a candidate for fresh deals.
+
+**What I expect:** ahead of ordinary columns by 2 to 4% at equal updates, level at equal hours, and level with larger rows.
+
 ## Perfect tens from random weights: is it never giving up, and do starts part-way help? (fixed 26 December, 02:08 UTC, before any of this training)
 
 Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). Its rows-only networks from random weights make 1.181% at 10 core-hours with today's search, where `d1` makes 1.131%, and every way of mending `d1` has given about 1% or nothing. Which part of the recipe does it isn't known.

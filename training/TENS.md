@@ -65,6 +65,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **Playouts to the end,** four that fit the time: weight 0.00 ± 0.02. Even 200 of them gave less than 200 of twelve pieces.
 - **Teaching the network from full playouts:** [nothing gained](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing).
 - **A wider search:** 3.4 ± 1.1% on positions against 5.4 ± 1.4% for the third piece, for the same time. Not tried together.
+- **Never giving a game up in training (`TENQUIT=0`),** going on from `d1`: [+0.003 ± 0.006 points with search](PLAN.md#perfect-tens-ordinary-training-that-never-gives-a-game-up-fixed-26-december-0005-utc-before-any-of-its-networks-has-played), four runs against four. Not tried on its own from random weights.
 - **Playing with restarts in mind, and a better rule for giving up:** [both under 3% on paper](RESULTS.md#a-player-that-knows-it-may-start-again-little-to-gain-for-perfect-tens), so nothing was trained. The best rule is very flat: dropping hunts after 33 pieces or 58 costs the same a ten.
 - **A third piece on every move:** no more than on near ties, for ten times the time.
 - **Counting faster in JavaScript:** a board takes 27 µs, most of it for seven pieces' landings and their checks. Skipping landings that can't be best hardly helps, as the bounds are too loose. I didn't find a way that keeps the answers.
@@ -72,6 +73,7 @@ Play the same deals and take the difference of `chance`, game by game.
 
 ## Traps
 
+- **A training log that collapses for a few hundred updates isn't worth chasing.** Runs that go on from `d1` do it now and then: live endings (the `tetrises` column) fall to as little as a twentieth, then recover by themselves. `TENQUIT=0`, never giving a game up, stopped it entirely in four runs. With search those four made 0.003 ± 0.006 points more perfect tens than four that did collapse ([how it was read](PLAN.md#perfect-tens-ordinary-training-that-never-gives-a-game-up-fixed-26-december-0005-utc-before-any-of-its-networks-has-played)). It's harmless, for 4% more time. Do check that the run has recovered at the update you keep.
 - **`chance` in the output is for even odds with a known last I.** x 12.25 gives the game's ending. Forgetting it is the easiest mistake.
 - **Values are x 100,000** (`TENPAY`) in C, and the network's output is ln(chance) + 10.
 - **S, Z and I aren't mirror images in this game.** Don't flip boards to save work, or to make more of them.

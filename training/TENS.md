@@ -2,6 +2,8 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending.
 
+**The best player is new, 26 December, 05:10 UTC: 1.216 ± 0.014% (95%) at 2.6 ms a move, [6.7 ± 1.6% more tens](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) than `ten-ending-3` with the same kind of search.** The network is [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), trained from random weights. It needs its own build and a mirrored board, as its results section says. It hasn't been played with the wider search, `fourth40`, below. The two paragraphs that follow are about the network before it.
+
 **The strongest player makes [1.184 ± 0.006%](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move)** (25 December, 19:25 UTC), at 22 ms a move with [the fast program](RESULTS.md#the-same-perfect-ten-players-in-about-07-of-the-time), 34 with the ordinary one: `fourth40` in [`tentime.txt`](tools/tentime.txt) with the network below.
 
 **The best at about 3 ms a move (3.2 with the fast program, 4.4 with the ordinary one) makes 1.139 ± 0.005%, [3.6 ± 0.7% more tens](RESULTS.md#the-best-perfect-ten-player-confirmed-36-more-tens) than the one before, 1.101% on the same deals** (25 December, 15:48 UTC). The network is [`ten-ending-3.bin`](models/hundred/ten-ending-3.bin). "Today's player" below is the one before, with [`ten-ending-2.bin`](models/hundred/ten-ending-2.bin) and otherwise the same. It looks two pieces ahead, a third on near ties, and counts the end exactly from 9 to come. In files where it matters:
@@ -63,6 +65,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **Playouts to the end,** four that fit the time: weight 0.00 ± 0.02. Even 200 of them gave less than 200 of twelve pieces.
 - **Teaching the network from full playouts:** [nothing gained](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing).
 - **A wider search:** 3.4 ± 1.1% on positions against 5.4 ± 1.4% for the third piece, for the same time. Not tried together.
+- **Never giving a game up in training (`TENQUIT=0`),** going on from `d1`: [+0.003 ± 0.006 points with search](PLAN.md#perfect-tens-ordinary-training-that-never-gives-a-game-up-fixed-26-december-0005-utc-before-any-of-its-networks-has-played), four runs against four. Not tried on its own from random weights.
 - **Playing with restarts in mind, and a better rule for giving up:** [both under 3% on paper](RESULTS.md#a-player-that-knows-it-may-start-again-little-to-gain-for-perfect-tens), so nothing was trained. The best rule is very flat: dropping hunts after 33 pieces or 58 costs the same a ten.
 - **A third piece on every move:** no more than on near ties, for ten times the time.
 - **Counting faster in JavaScript:** a board takes 27 µs, most of it for seven pieces' landings and their checks. Skipping landings that can't be best hardly helps, as the bounds are too loose. I didn't find a way that keeps the answers.
@@ -70,6 +73,7 @@ Play the same deals and take the difference of `chance`, game by game.
 
 ## Traps
 
+- **A training log that collapses for a few hundred updates isn't worth chasing.** Runs that go on from `d1` do it now and then: live endings (the `tetrises` column) fall to as little as a twentieth, then recover by themselves. `TENQUIT=0`, never giving a game up, stopped it entirely in four runs. With search those four made 0.003 ± 0.006 points more perfect tens than four that did collapse ([how it was read](PLAN.md#perfect-tens-ordinary-training-that-never-gives-a-game-up-fixed-26-december-0005-utc-before-any-of-its-networks-has-played)). It's harmless, for 4% more time. Do check that the run has recovered at the update you keep.
 - **`chance` in the output is for even odds with a known last I.** x 12.25 gives the game's ending. Forgetting it is the easiest mistake.
 - **Values are x 100,000** (`TENPAY`) in C, and the network's output is ln(chance) + 10.
 - **S, Z and I aren't mirror images in this game.** Don't flip boards to save work, or to make more of them.
@@ -87,7 +91,9 @@ Play the same deals and take the difference of `chance`, game by game.
 - **The near-tie width of 3%** was picked from ten on the same positions that showed its gain.
 - **A live % belongs to one player.** Change how it plays and it has to be fitted and tested again.
 - **The fast program is the default** in [`tools/tentime.sh`](tools/tentime.sh) from 25 December, 22:55 UTC. It needs AVX-512, and without it the ordinary one is built by itself. It repeats the ordinary one's games exactly (1,000 of today's search, 250 of `fourth40`) in 0.71 and 0.65 of the time. `SWIFT=0` asks for the ordinary one. A folder keeps the program it began with, so runs under way don't change. **Times a move from before that are the ordinary program's:** today's search is 4.4 ms there and 3.2 in the fast one, so never compare across the two.
+- **Large memory pages speed play up only a little:** `fourth40` 21.4 ms a move against 22.5, about 5%, and today's search about 2%, which is within the noise. That's three rounds each way, one job at a time on an idle machine, and the games are the same ([figures](results/tens/time/large-pages.csv)). For training it depends on the machine: one went from 0.42 s an update to 0.21, another didn't change. Look at `/sys/kernel/mm/transparent_hugepage/enabled` if a run seems slow. It acts on programs started after the change.
 - **A judge that ends in the player's own network flatters deeper searches with it.** On the same 90,949 boards it gave `fourth40` 3.35% on paper where one ending in three unrelated networks gave 2.44%, and small changes 1.5 to 2.0% where the other gave 0.2 to 1.4%. End it in other networks' values: `tentime judge`, built with `-DGUESTS=2` ([how it was found](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark)). Promises on paper from before 26 December mostly used the first kind.
+- **A judge that plays on from a landing favours its own line.** On 1,286 positions, four networks from random weights came out 1.5 to 3.1 squared % worse than `d1` when `d1` played on, and 0.5 to 1.8 better when one of them did. Yet with search all four make more tens than `d1`. Only whole games compare two lines. A judge will do for a network and its own pupil ([how it was found](RESULTS.md#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings)).
 - **After a change to the player, first check** that 200 games without the new option are byte for byte the same.
 
 ## Seeds of deals
@@ -105,14 +111,17 @@ Play the same deals and take the difference of `chance`, game by game.
 | 48,000,000 | Turbo7: the long run's networks without search, 400,000 fresh deals, read once |
 | 48,400,000 | Turbo7: ordinary training twice as long, without search, 400,000 fresh deals, read once |
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
+| 50,020,000 | Turbo6: a second development block with search and the luck out, 20,000 whole games each, to 50,039,999, for close calls on the one above |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once. Played |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
-| 57,000,000 | Turbo4: a network from random weights against `ten-ending-3`'s stored games there, 60,000, read once. Not played yet |
+| 57,000,000 | Turbo4: a network from random weights against `ten-ending-3`'s stored games there, 60,000, read once. Played |
+| 58,900,000 | Turbo7: 200 deals, played on from chosen boards (the slide under a roof) |
 | 59,000,000 | Turbo2: 2,000 for development |
-| 59,100,000 | Turbo3: networks taught the boards where the search ends, and `d1`, with search, 40,000 to 59,139,999, development, only if the first 20,000 leave it open |
 | 59,200,000 | Turbo8: 12,000 games of `ten-ending-3` with today's search, only for the boards they pass through (sharing the search time), to 59,211,999. No result of theirs is read |
 | 59,300,000 | Turbo8: 24,000 games of `ten-ending-3` with today's search, only for the boards they pass through (search time by pieces to come), to 59,323,999. No result of theirs is read |
+| 61,000,000 | Turbo4: the same network against `ten-ending-3`, 40,000 whole games each, to 61,039,999, read once. Played |
+| 62,000,000 | Turbo2: untidy boards for the live % of `ten-ending-4`, 40,000 games to 62,039,999, the first 10 to 60 pieces placed carelessly |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

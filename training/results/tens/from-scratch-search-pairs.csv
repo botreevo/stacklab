@@ -1,20 +1,53 @@
-comparison,seeds,percent_points,ci95
-itself,rows7,1.1190,0.0191
-less today,rows7,0.0296,0.0260
-less k2raw,rows7,0.0097,0.0247
-less k2end,rows7,-0.0039,0.0252
-less d1,rows7,-0.0137,0.0247
-less d2,rows7,-0.0096,0.0244
-itself,rows8,1.1624,0.0214
-less today,rows8,0.0745,0.0276
-less k2raw,rows8,0.0537,0.0265
-less k2end,rows8,0.0407,0.0270
-less d1,rows8,0.0324,0.0269
-less d2,rows8,0.0360,0.0262
-itself,mean,1.1410,0.0151
-less today,mean,0.0520,0.0231
-less k2raw,mean,0.0319,0.0218
-less k2end,mean,0.0186,0.0224
-less d1,mean,0.0097,0.0218
-less d2,mean,0.0131,0.0214
-rows8 less rows7,pair,0.0444,0.0270
+network,less,percent_points,ci95
+rows only seed 7 at 5 core-hours (60000),,1.1190,0.0191
+rows only seed 8 at 5 core-hours (60000),,1.1624,0.0214
+columns seed 7 at 5 core-hours (29000) mirrored,,1.1352,0.0192
+columns seed 8 at 5 core-hours (28000),,1.1385,0.0201
+rows only seed 7 at 10 core-hours (133000),,1.1822,0.0197
+rows only seed 8 at 10 core-hours (134000),,1.1799,0.0193
+columns seed 7 at 10 core-hours (66000) mirrored,,1.1979,0.0196
+columns seed 8 at 10 core-hours (66000),,1.1692,0.0199
+rows only seed 7 at 10 core-hours with the ending taught,,1.2067,0.0211
+"rows only at 5 core-hours, mean of seeds 7 and 8",,1.1410,0.0151
+"columns at 5 core-hours, mean of seeds 7 and 8",,1.1375,0.0148
+"rows only at 10 core-hours, mean of seeds 7 and 8",,1.1807,0.0146
+"columns at 10 core-hours, mean of seeds 7 and 8",,1.1838,0.0150
+rows only seed 7 at 5 core-hours (60000),ten-ending-2,0.0296,0.0260
+rows only seed 7 at 5 core-hours (60000),d1,-0.0137,0.0247
+rows only seed 8 at 5 core-hours (60000),ten-ending-2,0.0745,0.0276
+rows only seed 8 at 5 core-hours (60000),d1,0.0324,0.0269
+columns seed 7 at 5 core-hours (29000) mirrored,ten-ending-2,0.0455,0.0258
+columns seed 7 at 5 core-hours (29000) mirrored,d1,0.0032,0.0244
+columns seed 8 at 5 core-hours (28000),ten-ending-2,0.0499,0.0269
+columns seed 8 at 5 core-hours (28000),d1,0.0056,0.0258
+rows only seed 7 at 10 core-hours (133000),ten-ending-2,0.0933,0.0266
+rows only seed 7 at 10 core-hours (133000),d1,0.0523,0.0249
+rows only seed 8 at 10 core-hours (134000),ten-ending-2,0.0891,0.0265
+rows only seed 8 at 10 core-hours (134000),d1,0.0423,0.0254
+columns seed 7 at 10 core-hours (66000) mirrored,ten-ending-2,0.1077,0.0261
+columns seed 7 at 10 core-hours (66000) mirrored,d1,0.0648,0.0249
+columns seed 8 at 10 core-hours (66000),ten-ending-2,0.0818,0.0266
+columns seed 8 at 10 core-hours (66000),d1,0.0418,0.0254
+rows only seed 7 at 10 core-hours with the ending taught,ten-ending-2,0.1174,0.0275
+rows only seed 7 at 10 core-hours with the ending taught,d1,0.0761,0.0260
+"rows only at 5 core-hours, mean of seeds 7 and 8",ten-ending-2,0.0520,0.0231
+"rows only at 5 core-hours, mean of seeds 7 and 8",d1,0.0097,0.0218
+"columns at 5 core-hours, mean of seeds 7 and 8",ten-ending-2,0.0476,0.0230
+"columns at 5 core-hours, mean of seeds 7 and 8",d1,0.0047,0.0214
+"rows only at 10 core-hours, mean of seeds 7 and 8",ten-ending-2,0.0908,0.0232
+"rows only at 10 core-hours, mean of seeds 7 and 8",d1,0.0473,0.0215
+"columns at 10 core-hours, mean of seeds 7 and 8",ten-ending-2,0.0949,0.0230
+"columns at 10 core-hours, mean of seeds 7 and 8",d1,0.0539,0.0215
+"rows only at 10 core-hours, mean of seeds 7 and 8","rows only at 5 core-hours, mean of seeds 7 and 8",0.0386,0.0183
+"columns at 10 core-hours, mean of seeds 7 and 8","columns at 5 core-hours, mean of seeds 7 and 8",0.0474,0.0184
+"columns at 5 core-hours, mean of seeds 7 and 8","rows only at 5 core-hours, mean of seeds 7 and 8",-0.0042,0.0185
+"columns at 10 core-hours, mean of seeds 7 and 8","rows only at 10 core-hours, mean of seeds 7 and 8",0.0046,0.0182
+rows only seed 7 at 10 core-hours (133000),rows only seed 7 at 5 core-hours (60000),0.0639,0.0255
+rows only seed 8 at 10 core-hours (134000),rows only seed 8 at 5 core-hours (60000),0.0143,0.0259
+columns seed 7 at 10 core-hours (66000) mirrored,columns seed 7 at 5 core-hours (29000) mirrored,0.0624,0.0252
+columns seed 8 at 10 core-hours (66000),columns seed 8 at 5 core-hours (28000),0.0317,0.0256
+rows only seed 7 at 10 core-hours with the ending taught,rows only seed 7 at 10 core-hours (133000),0.0241,0.0211
+rows only seed 8 at 10 core-hours (134000),rows only seed 7 at 10 core-hours (133000),-0.0058,0.0257
+columns seed 8 at 10 core-hours (66000),columns seed 7 at 10 core-hours (66000) mirrored,-0.0268,0.0257
+columns seed 7 at 10 core-hours (66000) mirrored,rows only seed 7 at 10 core-hours (133000),0.0143,0.0254
+columns seed 7 at 10 core-hours with the ending taught mirrored,columns seed 7 at 10 core-hours (66000) mirrored,0.0109,0.0187

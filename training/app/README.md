@@ -16,6 +16,8 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | `endless-value16.weights` | The same in 16-bit numbers, 104 KB. |
 | `endless-examples.json` | Five boards with its answers, and the landing it picks. |
 | `long-value.weights`, `long-value16.weights`, `long-examples.json` | [The 10,000-piece player](#the-10000-piece-player), at a 66% Tetris rate, in the same form. For matches. |
+| `race-value16.weights`, `race-examples.json` | [The race to ten Tetrises](#the-race-to-ten-tetrises): one network, two outputs, in 16-bit numbers, 104 KB; the tables of numbers beside it, and 40 test boards. |
+| `race.py` | Made both. |
 | `endless_examples.py` | Made both sets of examples. |
 | `export.py` | Reads the `.weights` files and works out their answers in plain numpy. The reference when something disagrees. |
 
@@ -395,3 +397,79 @@ Forecast against what came, on boards from other games: after up to 16 random pi
 F was fitted after the training, as a weighing of the same 64 numbers the other two outputs weigh: 340,000 boards for the endless player and 84,000 for the other ([`appforecast.py`](../tools/appforecast.py)). Nothing else in the networks changed.
 
 Moves played out: [every one](../results/app-players/move-costs.csv.gz). Wells: [charges](../results/app-players/wells.csv.gz), [boards turned round](../results/app-players/turned.csv.gz). Code: [`endlessapp.c`](../src/endlessapp.c).
+
+## The race to ten Tetrises
+
+For the mode where the first to ten Tetrises wins, in the fewest pieces, and a top-out loses. The files are `race-value16.weights` and `race-examples.json`. The shape is that of `nes-value`, so the same code runs it. Only the last layer has two outputs.
+
+### Two rules, whatever the network says
+
+1. **Rule out every landing that tops out while another landing doesn't.** Without this, an earlier version topped out by choice in 872 of 20,000 games from careless boards. With it, none did.
+2. **Value every board both ways round, as it is and mirrored, and take the better: the one with the higher output 0.** Read output 1 from that same side. The network has a favourite side for its well. An earlier version judged the mirror image of a board from its own play about 18 pieces worse, though it's worth exactly the same.
+
+### The numbers
+
+Let `k` be the Tetrises still to make after the landing: one fewer if the landing made one. All the tables are in `race-examples.json`, and entry 0 is for `k` = 1.
+
+- **Input for pieces left:** `told[k]` = 10k + 40. It depends on `k` only and doesn't count down with the pieces.
+- **For choosing moves:** pieces = 12.9 x (`base[k]` - output 0). Lower is better. A top-out is priced 150 pieces above starting over, so that it never pays.
+- **To show people, and for what a move costs:** honest pieces = 12.9 x (`honest_base[k]` - output 1). It's the pieces still to come on average with this player going on, a top-out counted as starting over and nothing more. It can come out just under zero with one to go, so keep it at 1 or more.
+- **After the tenth Tetris** both are 0.
+- **A landing that tops out** is worth an empty board with ten to go: 156.4 + 150 = 306.4 for choosing, and 145.0 honestly.
+
+**The search** is the app's: value every landing by output 0, then judge the best three again by 1 + the mean over the seven next pieces of the best reply's pieces. A landing that makes the last Tetris is always taken.
+
+### How it plays
+
+Pieces to a finish, on the same deals in each column, both rules on for all three. From an empty board a top-out starts the race again; from a careless board it adds 145.5, a whole race.
+
+| | Empty board, ten to go | Topped out | Careless boards, 1 to 10 to go | Topped out |
+|---|---:|---:|---:|---:|
+| **This network** | **146.2 ± 0.2** | 0.8% | **120.7 ± 0.4** | 5.4% |
+| The one delivered first, trained a quarter as long | 147.2 ± 0.2 | 0.8% | 122.7 ± 0.4 | 5.9% |
+| The 340-piece network told `told[k]` | 148.1 ± 0.2 | 2.0% | 138.4 ± 0.5 | 23.1% |
+
+20,000 fresh games of each kind. Against the 340-piece network it saves 1.9 ± 0.2 pieces from an empty board, where 1.5 was asked, and 17.7 ± 0.4 from careless ones. Against the one delivered first it saves another 2.0 ± 0.3 on careless boards. A second seed trained as long came out level with it. The careless boards are made up: 5 to 25 landings drawn with a chance of bad ones, by a network and not by people.
+
+**These files replaced the first ones on 26 December, 04:06 UTC.** `told` and `base` are the same. The weights, `honest_base`, the empty boards and the test boards' numbers are new. The test boards and pieces are the same 40.
+
+### Which number says what a move costs
+
+**Output 1.** Take the honest pieces after the landing, less the honest pieces after the best landing, at once and without looking further. Below zero, call it zero.
+
+700 careless boards, a random landing against the network's best at once, each played on 200 times on the same pieces:
+
+| Cost by | Said, on average | Came | Typical miss once luck is out | Right about which is better, when it's clear |
+|---|---:|---:|---:|---:|
+| **Output 1** | **8.8** | **8.2 ± 0.3** | **8.3** | **97%** |
+| Output 0 | 16.6 | 8.2 ± 0.7 | 20.1 | 91% |
+| Output 0, one piece further | 15.8 | 8.2 ± 0.7 | 19.0 | 92% |
+
+± is of what came less what was said. Costs said to be 5 to 15 pieces came to 10.0 where 9.4 was said, and 15 to 40 to 19.8 where 21.0 was said. Only five were said to cost over 40: 52 said, 27 came. In 28 of the 700, the random landing was clearly better than the network's best at once. On tidy boards this wasn't measured.
+
+### How true the honest number is
+
+On games kept out of its fitting, 73,104 boards from empty and careless starts:
+
+| To go | Said | Came | Error of came less said |
+|---:|---:|---:|---:|
+| 1 | 15.86 | 16.23 | 0.39 |
+| 2 | 32.08 | 32.21 | 0.51 |
+| 3 | 47.54 | 46.70 | 0.50 |
+| 4 | 62.00 | 61.81 | 0.50 |
+| 5 | 77.61 | 77.33 | 0.66 |
+| 6 | 93.63 | 93.58 | 0.72 |
+| 7 | 108.15 | 107.85 | 0.82 |
+| 8 | 123.35 | 122.77 | 0.82 |
+| 9 | 137.74 | 136.04 | 0.94 |
+| 10 | 152.52 | 152.57 | 1.03 |
+
+Within 1.7 pieces for every number to go, where 3 was asked. It also holds on boards far worse than usual: 40 to 80 pieces above the middle, it says 142.3 and 141.8 ± 0.9 came. One race misses by far more than this, as the pieces are luck.
+
+### Test boards
+
+`race-examples.json` has the tables, both numbers for an empty board, and 40 careless boards, four for each number to go, with a piece. For each it gives every landing: the rows after it, Tetrises to go, whether it tops out, `pieces` and `honest_pieces`, both outputs for the board and for its mirror image, whether the mirror image was the better, `one_piece_further`, and which landing is picked. Rows are 20 groups of three hex digits from the top, the leftmost column being the highest of ten bits. 447 of the 960 landings use the mirror image, many of them with the well on the left.
+
+`pieces`, `honest_pieces` and the outputs are to seven figures from the 16-bit file by a plain forward pass in double precision. `one_piece_further` is from our own program with the 32-bit weights, so allow 0.05 pieces there.
+
+Data: [from an empty board](../results/race-to-ten/fourth-test-empty.csv), [from careless ones](../results/race-to-ten/fourth-test-careless.csv), [every move played on](../results/race-to-ten/move-costs.csv), [costs by output](../results/race-to-ten/costs-by-output.csv), [the honest number](../results/race-to-ten/honest-held-out.csv). Code: [`totens.c`](../src/totens.c), [`racetrue.py`](../tools/racetrue.py), [`racecosts.py`](../tools/racecosts.py).

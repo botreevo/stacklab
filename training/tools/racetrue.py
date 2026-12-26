@@ -1,6 +1,6 @@
 """A second output for a race network: the pieces really to come to a finish, a top-out counted as starting over and nothing more.
 usage: python3 tools/racetrue.py OUT.npz HELD_OUT.csv RESTART GAMES.csv DUMP [GAMES.csv DUMP ...]     from src/totens.c's games and their DUMP
-A straight-line fit of what was still to come on the last hidden sums and the Tetrises to go. One game in five is held out, and judged by Tetrises to go and by what the fit says.
+A straight-line fit of what was still to come on the last hidden sums and the Tetrises to go. One block of ten games in five is held out (ten, as the careless boards count through 1 to 10 to go), and judged by Tetrises to go and by what the fit says.
 RESTART: pieces to a finish from an empty board with ten to go, which a top-out adds."""
 import csv, sys
 import numpy as np
@@ -10,7 +10,7 @@ for games, dump in zip(sys.argv[4::2], sys.argv[5::2]):
     d = np.fromfile(dump, np.dtype([('game', '<i4'), ('t', '<i4'), ('go', '<i4'), ('sum', '<f4', 64), ('y', '<f4')])); lo = min(g); done = np.zeros(max(g) - lo + 1); total = done.copy()
     for k, (a, b) in g.items(): done[k - lo] = a; total[k - lo] = b
     k = d['game'] - lo; X.append(d['sum']); G.append(d['go']); Y.append(total[k] - d['t'] + (1 - done[k]) * restart); S.append(k + base); said.append(d['y']); base += len(total)
-X, Y, G, S, said = map(np.concatenate, (X, Y, G, S, said)); held = S % 5 == 0; F = np.concatenate([X, np.eye(10, dtype='<f4')[G - 1]], 1).astype('<f8')
+X, Y, G, S, said = map(np.concatenate, (X, Y, G, S, said)); held = S // 10 % 5 == 0; F = np.concatenate([X, np.eye(10, dtype='<f4')[G - 1]], 1).astype('<f8')
 A = F[~held].T @ F[~held]; w = np.linalg.solve(A + 1e-3 * np.eye(74) * len(Y) / 1e3, F[~held].T @ Y[~held]); p = F @ w
 np.savez(out, sums=w[:64], to_go=w[64:])
 def row(what, m):

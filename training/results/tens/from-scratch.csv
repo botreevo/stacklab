@@ -2,11 +2,13 @@ network,tetris_updates,tens_updates,practice,seconds_on_tens_one_core,games,perc
 7-columns-11000,9600,11000,"even, never gives up",5191,100000,0.4875,0.0240
 7-columns-29000,9600,29000,"even, never gives up",14368,400000,0.5627,0.0130
 7-columns-3000,9600,3000,"even, never gives up",1544,100000,0.3421,0.0196
+7-columns-66000,9600,66000,"even, never gives up",32093,400000,0.6583,0.0142
 7-finish-60000,9600,60000,"even, never gives up, falling rate",16057,400000,0.5073,0.0124
 7-kindstay-12000,9600,12000,"kind, never gives up",3251,100000,0.4419,0.0229
 7-kindstay-3000,9600,3000,"kind, never gives up",796,100000,0.1969,0.0146
 7-kindstay-6000,9600,6000,"kind, never gives up",1740,100000,0.4042,0.0213
 7-stay-12000,9600,12000,"even, never gives up",3630,100000,0.4573,0.0232
+7-stay-133000,9600,133000,"even, never gives up",34278,400000,0.5769,0.0131
 7-stay-23000,9600,23000,"even, never gives up",7063,100000,0.4686,0.0239
 7-stay-24000,9600,24000,"even, never gives up",7292,100000,0.4569,0.0232
 7-stay-3000,9600,3000,"even, never gives up",830,100000,0.1733,0.0138
@@ -17,11 +19,13 @@ network,tetris_updates,tens_updates,practice,seconds_on_tens_one_core,games,perc
 8-columns-11000,9600,11000,"even, never gives up",5113,100000,0.4476,0.0221
 8-columns-28000,9600,28000,"even, never gives up",14123,400000,0.5370,0.0127
 8-columns-3000,9600,3000,"even, never gives up",1517,100000,0.2771,0.0170
+8-columns-66000,9600,66000,"even, never gives up",32209,400000,0.6008,0.0134
 8-finish-60000,9600,60000,"even, never gives up, falling rate",15843,400000,0.5452,0.0127
 8-kindstay-12000,9600,12000,"kind, never gives up",3400,100000,0.4754,0.0236
 8-kindstay-3000,9600,3000,"kind, never gives up",841,100000,0.2038,0.0152
 8-kindstay-6000,9600,6000,"kind, never gives up",1833,100000,0.4027,0.0213
 8-stay-12000,9600,12000,"even, never gives up",3618,100000,0.4392,0.0221
+8-stay-134000,9600,134000,"even, never gives up",34283,400000,0.5709,0.0131
 8-stay-24000,9600,24000,"even, never gives up",7149,100000,0.5047,0.0247
 8-stay-25000,9600,25000,"even, never gives up",7346,100000,0.4777,0.0236
 8-stay-3000,9600,3000,"even, never gives up",918,100000,0.1680,0.0134

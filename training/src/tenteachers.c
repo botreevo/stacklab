@@ -4,6 +4,7 @@
        looks (3 replies); three on, the same; and their seconds; then for playouts of 3, 6 and 12 pieces by the network alone, ending in its value, the same pieces for a position's landings: the seconds of one, then K times the answer and the luck of the pieces
      tenteachers mixed MODEL K MODEL... < BOARDS, built with GUESTS=1     the same line by the average of all the networks: the playouts are still by MODEL alone, with its luck, and only end in the average's value. Then two more: one piece on where MODEL picks
        each piece's 3 best replies and the average values those, and its seconds
+     tenteachers full MODEL K < BOARDS     only playouts by the network alone all the way down to 10 to come, K times: position, landing, pieces to come, then the answer and the luck of the pieces for each. Hardly any network's opinion is left in the answer
    Built and set as src/tenplay.c, with CURVE as src/tenmore.c. The table is used for as many pieces to come as it has (10), as in training */
 #define QUICKONLY
 #include "tenquick.c"
@@ -34,7 +35,9 @@ tenSetup();searchSetup();static Spot s;static char line[60000];
    static Board a[MAXC];float u[MAXC],o[10];int to[10],q=0,m=choices(&b,mix64(z)%7,a);assert(m==m0);for(int j=0;j<m;j++)u[j]=value(a[j],n);for(;q<10&&q<m;q++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]<=0)break;o[q]=u[i];u[i]=-1;to[q]=i;}
    char*p=line+at;int fields=0;for(char*r=p;*r;r++)fields+=*r==',';assert(fields%k==0);fields/=k;for(int j=0;j<k;j++){int is,rank;float net;assert(sscanf(p,",%d,%d,%f",&is,&rank,&net)==3&&rank<q&&fabsf(net/o[rank]-1)<1e-3);s=(Spot){pos,j,n,a[to[rank]]};fwrite(&s,sizeof s,1,stdout);for(int i=0;i<fields;i++)p=strchr(p+1,',')?strchr(p+1,','):p;}}
   return 0;}
- int K=atoi(argv[3]),steps[3]={3,6,12};while(fread(&s,sizeof s,1,stdin)==1){together(1);double t=now(),d[5],v[4];int R=20;for(int i=0;i<R;i++)v[0]=value(s.b,s.n);d[0]=(now()-t)/R;for(int h=0;h<3;h++){t=now();v[h+1]=aheadBy(&s.b,s.n,h,3);d[h+1]=now()-t;}
+ int K=atoi(argv[3]),steps[3]={3,6,12};
+ if(!strcmp(argv[1],"full")){while(fread(&s,sizeof s,1,stdin)==1){printf("%d,%d,%d",s.pos,s.landing,s.n);for(int i=0;i<K;i++){double l,x=quickMixed(s.b,s.n,(Pieces){mix64(mix64(s.pos*7919ull+77)+i*31ull)},1000,&l);printf(",%.5g,%.4g",x,l);}putchar('\n');}return 0;}
+ while(fread(&s,sizeof s,1,stdin)==1){together(1);double t=now(),d[5],v[4];int R=20;for(int i=0;i<R;i++)v[0]=value(s.b,s.n);d[0]=(now()-t)/R;for(int h=0;h<3;h++){t=now();v[h+1]=aheadBy(&s.b,s.n,h,3);d[h+1]=now()-t;}
   printf("%d,%d,%d",s.pos,s.landing,s.n);for(int i=0;i<4;i++)printf(",%.6g",12.25*v[i]/TENPAY);for(int i=0;i<4;i++)printf(",%.4g",d[i]);
   together(0);for(int h=0;h<3;h++){static double x[4096],l[4096];assert(K<=4096);t=now();for(int i=0;i<K;i++)x[i]=quickMixed(s.b,s.n,(Pieces){mix64(mix64(s.pos*7919ull+h)+i*31ull)},steps[h],l+i);printf(",%.4g",(now()-t)/K);for(int i=0;i<K;i++)printf(",%.5g,%.4g",x[i],l[i]);}
 #if GUESTS

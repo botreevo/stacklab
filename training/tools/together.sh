@@ -9,7 +9,7 @@ export TEN_TABLE=$T/build/table10.bin PRUNER_NET=$T/models/pruner/tetris-only-1-
 F="-std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DBANDROWS=5 -DWIDTH=16 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DSWIFT=1 -DTOGETHER=1"
 P="-DEXPECT=1 -DTRACE=.5f"; B=$W/bin-$U; mkdir -p $B; O=$W/$how-s$seed; exec 9>$O.lock; flock -n 9
 if [ ! -x $B/live ]; then for k in plain train; do x="-DDECAY=0"; [ $k = train ] && x="-DDECAY=$((U/4)) -DAVERAGE=1000"
-  gcc $F $P $x -DCAP=340 -DTETRIS_ONLY=1 src/pool.c -lm -o $B/t340-$k; gcc $F $P $x -DCAP=100 -DCLOCK=340 -DTEN=1 -DRESTART=2 src/pool.c -lm -o $B/ten-$k; done
+  gcc $F $P $x -DCAP=340 -DTETRIS_ONLY=1 src/pool.c -lm -o $B/t340-$k; gcc $F $P $x -DCAP=100 -DCLOCK=340 -DTEN=1 -DTENQUIT=0 -DRESTART=2 src/pool.c -lm -o $B/ten-$k; done
  gcc $F -DCAP=1 -DSTART=-10 -DAVERAGE=1000 -DSAVE_EVERY=1e9 src/live.c -lm -o $B/live; fi
 net(){ echo $T/models/shared/$1-$from.bin; }
 if [ ! -e $O/last/at ]; then rm -rf $O; mkdir -p $O/last

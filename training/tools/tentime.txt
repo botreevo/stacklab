@@ -1,5 +1,6 @@
 # Settings for tools/tentime.sh: name top within SHAPE1 [TWO SHAPE2 [THREE SHAPE3]], as src/tentime.c explains. today is the best player of 24 December
 today 5 1.5 .95,3,.95,1 .03 .95,3,.95,1,3,.95,1
+today025 5 1.5 .95,3,.95,1 .025 .95,3,.95,1,3,.95,1
 none 0 0
 wide0.5 2 .3 .8,1,.8,1
 wide1 3 1 .95,1,.95,1

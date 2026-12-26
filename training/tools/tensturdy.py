@@ -1,0 +1,19 @@
+"""One player less another on the same deals, with the luck of the pieces counted so that no single game can upset it (PLAN.md): python3 tools/tensturdy.py OUT FIRST GAMES RIVAL PICK   from tools/tentime.sh's files.
+A game's luck stops being counted before the first move with over 12 to come whose board the network gives a chance under LOW or over HIGH (plain chances; the defaults are 1e-5 and .02): lost, or beyond belief. When to stop is known before the piece is dealt, so the luck's mean is still nothing and the difference stays right on average.
+LOW=0 HIGH=9 counts all of it, as tools/tentime.py does. ERRORS=1 prints only the errors, for choosing between such rules without seeing who leads."""
+import csv, os, sys, numpy as np
+O, F, N, A, B = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), *sys.argv[4:6]; low, high = float(os.environ.get("LOW", 1e-5)), float(os.environ.get('HIGH', .02))
+def load(n):
+    C = []; L = []
+    for f in range(F, F + N, 250):
+        t = np.fromfile(f'{O}/{n}-{f}.trace', '<f4').reshape(-1, 4); ends = np.flatnonzero(t[:, 0] == 0); R = list(csv.DictReader(open(f'{O}/{n}-{f}.csv'))); assert len(R) == len(ends) == 250; a = 0
+        for r, e in zip(R, ends):
+            m = t[a:e]; a = e + 1; q = np.flatnonzero((m[:, 0] > 12) & ((m[:, 1] < low) | (m[:, 1] > high)))
+            C.append(float(r['chance']) * 1225); L.append(m[:q[0] if len(q) else None, 2].sum(dtype=float) * 1225)
+    return np.array(C), np.array(L)
+slope = lambda l, c: np.polyfit(l, c, 1)[0]
+def less(c, l): e = np.arange(len(c)) % 2 == 0; return np.where(e, c - slope(l[~e], c[~e]) * l, c - slope(l[e], c[e]) * l)
+(ca, la), (cb, lb) = load(A), load(B)
+if not os.environ.get('ERRORS'): print('what,percent_points,se,ci95,errors')
+for t, c, l in ((A, ca, la), (B, cb, lb), (f'{B} less {A}', cb - ca, lb - la)):
+    v = less(c, l); m, s = v.mean(), v.std(ddof=1) / len(v) ** .5; print(f'{t},se {s:.5f}' if os.environ.get('ERRORS') else f'{t},{m:.4f},{s:.4f},{1.96 * s:.4f},{m / s:.2f}')

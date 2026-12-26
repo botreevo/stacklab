@@ -15,6 +15,8 @@
         MORE=1 adds the board's chance, how likely it was to be taken, and how far the second best landing is behind, by the network and after the second setting's first look
         Without REF it only says which landing (its number) each setting plays: board,left,count,chance, then landing and ms for each.
      tentime judge BANK PICKS MODEL     the chance (REF as above) of each landing in such a file, for the boards where they differ. MODEL can be another network than the one that chose.
+   FLOOR=x: with over 10 to come, no search where the network gives its best landing a plain chance of x or less (12.25 times as much with the game's ending): the game is lost, and there it can rate all landings alike, which makes them all near ties.
+   FROM=file (src/tenroofs.c's SPOTS): games go on from its boards. Game 1000 k + d is board k (from 0) with deal SEED + d, so FIRST is 1000 k and GAMES at most 1000: the same pieces for every board and player.
    TRACE=file: four float32 a move: pieces to come with it, the network's chance before it's dealt, its luck, seconds. A move with 0 to come ends a game. */
 #define TENPLAY_MAIN
 #include "tenplay.c"
@@ -71,11 +73,13 @@ int main(int argc,char**argv){
  if(getenv("ONE"))assert(sscanf(getenv("ONE"),"%d %f",&most,&within)==2);if(getenv("TWO"))near[0]=atof(getenv("TWO"));if(getenv("THREE"))near[1]=atof(getenv("THREE"));if(getenv("KEEP"))pruneReplies=atoi(getenv("KEEP"));
  float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
  for(int i=0;i<3;i++){char name[8];sprintf(name,"SHAPE%d",i+1);char*s=getenv(name);if(!s){assert(i?near[i-1]<0:!most);continue;}shapeOf(shape+i,s,i+1);shape[i].id=i+1;}
+ const float least10=getenv("FLOOR")?atof(getenv("FLOOR"))*TENPAY:-1;
  const Set*by[RACE_H+1]={0};if(getenv("SPLIT")){most=1;settingsOf(getenv("SETTINGS"));char*s=strdup(getenv("SPLIT"));for(s=strtok(s,",");s;s=strtok(0,",")){int from,c;assert(sscanf(s,"%d:%n",&from,&c)==1);int i=0;while(i<sets&&strcmp(set[i].name,s+c))i++;assert(i<sets&&set[i].top);for(int h=from;h<=RACE_H;h++)by[h]=set+i;}assert(by[11]);}
  FILE*trace=getenv("TRACE")?fopen(getenv("TRACE"),"wb"):0;FILE*bank=getenv("BANK")?fopen(getenv("BANK"),"wb"):0;float over_=bank?atof(getenv("SHARE")):0,least_=getenv("LEAST")?atof(getenv("LEAST")):0;puts("game,left,made,chance,luck,moves,seconds");
+ struct{int32_t pos,landing,n;Board b;}start={0,0,RACE_H,{0}};uint64_t deals=0;if(getenv("FROM")){FILE*f=fopen(getenv("FROM"),"rb");assert(f&&games<=1000&&first%1000==0&&!fseek(f,first/1000*(long)sizeof start,SEEK_SET)&&fread(&start,sizeof start,1,f)==1);fclose(f);deals=atoll(getenv("SEED"))-first;}
  for(int g=first;g<first+games;g++){
-  Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0,moves=0;double chance=0,luck=0,spent=0;
-  for(int h=RACE_H;h>1&&!b.finished&&at<0;h--){
+  Pieces r={mix64(deals+g+0x7e4ull)};Board b=start.b;int at=-1,made=0,moves=0;double chance=0,luck=0,spent=0;
+  for(int h=start.n;h>1&&!b.finished&&at<0;h--){
    int p=nextPiece(&r);float before=trace?value(b,h)/TENPAY:0,top[7]={0},mean=0;Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;
    if(bank&&h>11){float v=value(b,h)/TENPAY,take=fminf(1,fmaxf(least_,v/over_));if((mix64(g*131ull+h+0xba4c)>>11)*0x1p-53<take){Taken x={h,p,v,take,b};fwrite(&x,sizeof x,1,bank);}}
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
@@ -85,6 +89,7 @@ int main(int argc,char**argv){
     else if(legacy||(h<=10&&most)){ // with 10 pieces or fewer left that can't be counted, the counting player's search, as in tenplay.c
      massReplies=usual;float high=-1,least=u[best]*expf(-margin);int pick=best,close=0;for(int j=0;j<m;j++)close+=u[j]>=least;
      if(close>1&&u[best]>0)for(int k=0;k<3&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY||(k&&u[i]<least))break;u[i]=-INFINITY;float v=reply(a+i,h-1,1);if(v>high){high=v;pick=i;}}best=pick;}
+    else if(u[best]<=least10);
     else if(by[h]){memcpy(shape,by[h]->s,sizeof shape);best=searched(a,u,m,h-1,by[h]->top,by[h]->within,by[h]->near);}
     else if(most)best=searched(a,u,m,h-1,most,within,near);}
    clock_gettime(CLOCK_MONOTONIC,&t1);double took=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);spent+=took;moves++;

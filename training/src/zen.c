@@ -520,6 +520,17 @@ static int tenStart(void){
 #endif
  return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));
 }
+// TENFROM=1: half the games played at once, the odd ones, start on boards drawn from the file TEN_FROM (tools/tenstarts.py: the pieces to come and 20 rows, uint16), and the rest as above.
+#ifndef TENFROM
+#define TENFROM 0
+#endif
+#if TENFROM
+static struct {uint16_t left,rows[20];}*met;static int metCount;
+static Board tenMet(int*left){
+ if(!met){FILE*f=fopen(getenv("TEN_FROM"),"rb");assert(f&&!fseek(f,0,SEEK_END));metCount=ftell(f)/sizeof*met;rewind(f);met=malloc(metCount*sizeof*met);assert(metCount&&fread(met,sizeof*met,metCount,f)==(size_t)metCount);fclose(f);}
+ int i=(int)(uniform(&donors)*metCount);Board b={0};for(int y=0;y<20;y++)for(int x=0;x<10;x++)if(met[i].rows[y]>>(9-x)&1)flip(&b,y,x);*left=met[i].left;return b;
+}
+#endif
 // KINDDEALS=1 deals each piece with odds in proportion to the chance of ten after its best landing, to a power drawn for each game between 0 and 1.
 // At 1 the boards come as often as games that make ten pass through them. Targets still average the seven pieces evenly, and the trace is
 // multiplied by even odds over the odds dealt, so what's learned is for even deals. The points reported are for the deals dealt.
@@ -695,6 +706,9 @@ static void collect(void){
   if(!death[i]&&forecast(a,b.horizon-1,NULL)<TENPAY*TENQUIT&&uniform(&donors)<.9){death[i]=1;heights+=1000000;} // height_sum counts them in millions
   if(death[i]){
    a=(Board){0};phase[j]=tenStart();
+#if TENFROM
+   if(j&1)a=tenMet(phase+j);
+#endif
 #if KINDDEALS
    kindPower[j]=EVENDEALS?0:uniform(&donors);
 #endif

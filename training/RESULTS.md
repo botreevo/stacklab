@@ -631,6 +631,26 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 
 [Columns and rows](results/tens/longer/columns-20h.csv), [look-ahead](results/tens/longer/ahead-20h.csv), [at 15 core-hours](results/tens/longer/ahead-columns-15h.csv), [the plan](PLAN.md#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played).
 
+### The strongest perfect-ten player: 1.338%, at 17 ms a move
+
+26 December, 20:59 UTC, Turbo6 with Turbo3 and Turbo5. **With the pruner that knows tens, looking deeper pays: 4.0 ± 1.3% more perfect tens for 6.5 times the time.** [The plan and marks](PLAN.md#perfect-tens-what-does-the-pruner-that-knows-tens-buy-at-22-ms-a-move-fixed-26-december-1236-utc-before-any-setting-was-scored) came first, and the 40,000 fresh deals from 64,000,000 were read once. ± is 95%.
+
+| Same network and pruner | Perfect tens, luck out | Luck left in | Average move | Median move | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|
+| `taught90`, the best quick player | 1.287 ± 0.015% | 1.296 ± 0.033% | 2.6 ms | 1.5 ms | 5,069 ± 54 |
+| **`deep90`** | **1.338 ± 0.015%** | 1.351 ± 0.033% | 17.1 ms | 4.4 ms | **4,921 ± 51** |
+| Difference, same deals | **+0.051 ± 0.017 (5.8 errors)** | | | | -148 |
+
+- **Both halves of the deals agree:** +0.063 ± 0.024 and +0.039 ± 0.024.
+- **On the 40,000 deals before these,** where it was first tried, the lead was 0.057 ± 0.017. There it also led [the strongest player until now](#the-strongest-perfect-ten-player-1272-at-22-ms-a-move), `fourth40` with the old pruner, by 0.061 ± 0.018 in 0.79 of its time. And `taught90` was level with that one, +0.004 ± 0.019, in an eighth of it.
+- **What it does more:** it follows the best 8 landings, not 5, three pieces ahead where they're within 12% and four where they're within 8%. `taught90` stops at three, within 2.5%.
+- **The boards promised half as much,** 2.3%. They're good for picking a setting, and poor at saying what it will gain.
+- **No wild claims** in these 80,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was a plain 0.009.
+- **The machines agree:** Turbo5 played 15,000 of the deals. 250 stored games of each player came out the same on its machine first.
+- **Next:** [most of this gain at 5 ms](PLAN.md#perfect-tens-most-of-the-deep-searchs-gain-at-5-ms-a-move-written-26-december-2000-utc-before-deep90s-confirmation-was-read).
+
+To play it: `deep90` in place of `taught90` in the commands of the next section. Data: [these deals](results/tens/pruner/deep-64m.csv), [the sturdy way](results/tens/pruner/deep-64m-sturdy.csv), which gives the luck-out figures, [the first 40,000](results/tens/pruner/deep-56m-sturdy.csv), [times](results/tens/pruner/times-deep.csv).
+
 ### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
 
 26 December, 12:34 UTC, Turbo6 with Turbo2 and Turbo7. [The plan](PLAN.md#perfect-tens-a-pruner-taught-on-the-new-lines-landings-fixed-26-december-0802-utc-before-any-training-or-game) and the marks came first, and the 60,000 deals from 63,000,000 were read once.
@@ -729,6 +749,8 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 - **Spent on more search instead,** the time saved is 1.4 times as much, worth about 1% more tens at 2% for each doubling. The boards say the same. On 8,376 stored boards, by a much bigger search, the best of 13 wider settings that fits in 4.4 ms (`n28`, 4.33 ms) promises 0.95 ± 0.44% more tens. A fourth piece on the nearest ties (`f8d`) promises 1.3 ± 0.4% at 4.7 ms, and the best at any time here 1.7 ± 0.4% at 5.7. A promise is the share of the chance gained at a move times 89 moves. The best of several is flattered. [Scores](results/tens/time/pick-3.txt), [settings](results/tens/time/pick-3-settings.txt).
 
 ### The strongest perfect-ten player: 1.272%, at 22 ms a move
+
+**Passed on 26 December, 20:59 UTC, by [the same network with a better pruner](#the-strongest-perfect-ten-player-1338-at-17-ms-a-move).**
 
 26 December, 12:02 UTC, Turbo4 with Turbo7. **The network from random weights with the wider search makes 1.272% perfect tens, against 1.184% for `ten-ending-3` with the same search, on the same 40,000 deals: +0.089 ± 0.018 points, 9.5 errors.** That's 7.5 ± 1.6% more tens. [The rule](PLAN.md#the-best-perfect-ten-network-from-random-weights), fixed first, asked for three errors, and the games were read once. ± is 95% for the luck of the deals.
 
@@ -926,10 +948,33 @@ Squared error among good landings of the value two pieces on, in squared % of th
 | **Shared, mean** | **1.132 ± 0.008%** | **−0.043 ± 0.011** |
 
 - **It loses 10% of its teacher's tens.** The final mark is 97% of them, so self-play would have to win back about 70% of the gap. In [the last shared network](#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) it won back about 40%.
-- **Not known:** how much of the loss is the sharing and how much the copying. No network was taught `ten-ending-4`'s tens alone in the same way. The pruner was made for `ten-ending-4`, which may favour it.
+- **Half of the loss is copying and half sharing,** as [the next section](#why-it-makes-too-few-perfect-tens-half-is-lost-in-the-copying-half-in-the-sharing-a-wider-layer-isnt-shown-to-help) found. The pruner was made for `ten-ending-4`, which may favour it.
 - **The other goals weren't played.** Tens can keep a file of its own while the other three share.
 
 All with the pruner that knows tens, `PRUNE=8,.90` and `BELIEVE=1.5`.
+
+### Why it makes too few perfect tens: half is lost in the copying, half in the sharing. A wider layer isn't shown to help
+
+26 December, Turbo1. The same teacher's tens were taught alone, nothing shared, on the same two seeds, and the four goals were taught again with 128 hidden units for 64. [The marks](PLAN.md#its-first-gate-failed-why-two-teachings-side-by-side-fixed-1715-utc-26-december-in-their-first-minutes-and-before-any-of-their-games) came first. **The copy with a network to itself lands exactly halfway between the shared pair and the teacher.**
+
+| The gate's 20,000 deals, same search, luck out | Seed 1 | Seed 2 | Mean | Of its teacher's tens |
+|---|---:|---:|---:|---:|
+| The teacher, `ten-ending-4` | | | 1.263 ± 0.010% | |
+| **Tens taught alone** | 1.193 | 1.197 | **1.195 ± 0.008%** | 95% |
+| The four goals, 64 hidden units | 1.127 | 1.136 | 1.132 ± 0.008% | 90% |
+| **The four goals, 128 hidden units** | | 1.162 | **1.162 ± 0.011%** | 92% |
+| *`ten-ending-3`, the gate's mark* | | | *1.175 ± 0.008%* | |
+
+- **Copying costs 0.068 ± 0.012 points and sharing another 0.063 ± 0.010.** So copying is 52 ± 7% of the loss. Both seeds say the same, 0.066 and 0.060 for sharing.
+- **Sharing costs more here than before:** 5% of the tens, where [the last shared network](#with-search-one-shared-first-layer-costs-03-at-340-pieces-about-15-of-the-perfect-tens-and-no-clear-part-of-an-endless-life) lost 1.5 ± 0.9%. That one had three goals and weaker teachers. Which of the two matters wasn't tested.
+- **Even alone the copy only just clears the gate,** by 0.020 ± 0.011, 1.8 errors. So sharing had next to nothing to spare after this teaching.
+- **Twice the hidden units: +0.025 ± 0.015 on the same seed, 1.7 errors, so open.** One seed can't settle it, and it's still 0.033 ± 0.013 behind tens alone. If the gain is real it wins back under half of what sharing costs, for twice the weights.
+- **Its search takes no longer:** 3.3 ms a move for both, each played with the machine to itself.
+- **More steps would help slowly.** By its teacher's values the copy alone still loses 0.031 and 0.033 a move at the end, against 0.037 halfway. The shared one loses 0.045, the wider one 0.039.
+
+**What it means:** neither a better copy nor more room alone reaches 97% of the teacher. The cheapest way on is for tens to keep a file of its own. Sharing it would take both a better copy, or tens trained by its own games from the start, and a cheaper way to share.
+
+[Every reading](results/shared-layers/four/tens-why.csv), by [`tensturdy.py`](tools/tensturdy.py)'s rule for luck. In the shared store: `turbo1/tens-alone-and-wider-gate-61m.tgz` (the games), `turbo1/tens-alone-taught.tgz` and `turbo1/shared-four-wide-s2-taught.tgz` (the networks).
 
 ### Three goals without perfect tens don't fit this shared layer either
 
@@ -950,6 +995,27 @@ The same two taught networks at their other goals, **without search**, beside th
 - **The endless player never aims at Tetrises:** 3 or 4 in 1.2 million lines.
 
 8,192 races at 340, luck out. Endless by replays, two seeds each. 10,000 pieces from 16 million pieces of play each, with 91, 118 and 120 deaths. [Every number](results/shared-layers/four).
+
+### Twice the width helps at 340 pieces, and nowhere else here
+
+26 December. Turbo1 taught seed 2 again with 128 units in the shared layers instead of 64. The same games as above, **without search**, by [marks fixed before them](PLAN.md#would-the-other-three-goals-do-with-one-shared-layer-fixed-1712-utc-before-any-of-these-games). One seed. The narrow seed 2 was taught on the same boards.
+
+| | Teacher | Narrow, seed 2 | Wide, seed 2 | Wide's share of the teacher's | Mark | |
+|---|---:|---:|---:|---:|---:|---|
+| 340 pieces, Tetrises | 22.47 | 21.57 | **21.83** | 97.2 ± 0.1% | 97% | passes, just |
+| Tetris rate | 71.5% | 68.9% | 69.6% | | | |
+| Endless, pieces a life | 1.3 billion | 0.46 billion | 0.49 billion | 0.36 (0.25 to 0.53) | 0.5 | misses |
+| Tetris rate | 0% | 0% | 0% | | | |
+| 10,000 pieces, Tetrises a race | 595.5 | 588.4 | 586.8 | 98.5 ± 0.4% | 97% | passes |
+| Tetris rate | 61.3% | 61.1% | 61.1% | | | |
+| Dies within a race | 5.5% | 7.2% | 7.9% | | | |
+
+- **At 340 the width wins back 0.26 ± 0.02 Tetrises,** 29% of what the narrow one lost. The error is over races; another seed could move it.
+- **Endless and 10,000 pieces show no gain.** Endless is 1.05 times the narrow one's life, with a factor of 1.4 as one error, so a real gain or loss of half could hide there.
+- **By the marks three goals still don't fit one layer:** endless would need its own file. The coarse endless measure can't rule out that this one has the half it needed, but it doesn't show it.
+- **It costs time:** more weights a move. Not measured on a quiet machine.
+
+8,192 races at 340, luck out. Endless by two replay seeds. 10,000 pieces from 16 million pieces of play, with 131 deaths. [Every number](results/shared-layers/four/wide).
 
 ## Training with careless games in it cures most of the hopeless boards called likely, at no cost in perfect tens
 
@@ -1238,6 +1304,24 @@ Data: [the planned reading](results/tens/loss/stretches.csv), [what each look le
 The first mix is one of Turbo4's networks with columns, mirrored, with `d2` and Turbo7's network from even deals. Averages are of the log of the chance. A move takes 0.16 and 0.23 ms, against 0.04 for `d1`.
 
 Data: [games](results/tens/averages/games.csv), [every mix on paper](results/tens/averages/errors.csv). Code: [`tools/tenaverage.sh`](tools/tenaverage.sh), [`tools/tenaverage.py`](tools/tenaverage.py), [`tools/tenmix.py`](tools/tenmix.py), [`src/tenmix.c`](src/tenmix.c), and [`src/guests.h`](src/guests.h), which lets networks of different shapes play as one.
+
+### Averaging the newest networks gains little with search; the same time spent looking gains as much
+
+26 December, Turbo2. [The plan](PLAN.md#do-the-newest-networks-averaged-beat-ten-ending-4-with-search-and-would-they-teach-better-fixed-26-december-1733-utc-before-any-of-its-games-but-250-to-test-the-program), marks fixed first. All with the best player's search and pruner. 20,000 deals from 72,000,000, luck out, the same deals for all, ± one standard error:
+
+| Player | Perfect tens | Less `ten-ending-4` | Errors | Average move |
+|---|---:|---:|---:|---:|
+| `ten-ending-4` | 1.268 ± 0.011% | | | 3.1 ms |
+| M2: averaged with columns 8, its ending taught | 1.281 ± 0.010% | +0.016 ± 0.011 | 1.4 | 4.3 ms |
+| M3: and with rows 8, its ending taught | 1.282 ± 0.010% | +0.017 ± 0.012 | 1.4 | 5.7 ms |
+| `ten-ending-4`, looking three ahead at near ties from .067 instead of .025 | **1.286 ± 0.011%** | **+0.020 ± 0.004** | 4.5 | 4.4 ms |
+
+- **Neither average passes.** The mark for a better teacher was two errors over `ten-ending-4`. They're 1.2 ± 0.9% and 1.4 ± 1.0% ahead, as expected. About 3% more tens isn't ruled out.
+- **Nor is either a better use of the time.** At M2's time, plain `ten-ending-4` looking further is level with M2 (M2 less it: -0.004 ± 0.012) and with M3 (-0.002 ± 0.012), which costs still more.
+- **Looking further does gain:** 1.6 ± 0.3% more tens for 1.4 times the time. That's an exchange, not a free gain, and it was here as the yardstick, not as a candidate.
+- **All three tests of averages with search now miss their marks:** the four below, [two trained apart](PLAN.md#do-two-networks-from-separate-random-starts-play-better-together-with-search-fixed-26-december-0059-utc-before-any-of-its-games-but-250-to-test-the-program) and these. By the plan, averaging is closed for tens with search, as a player and as a teacher.
+- **Not shown:** that an average is a poor teacher. Teaching wasn't tried, since the gain it would pass on is this small.
+- Times are from 200 games one job at a time; M2 and the wider search were timed twice, and agree within 2.5%. [Every number](results/tens/averages/newest-search.csv), by [`tensturdy.py`](tools/tensturdy.py).
 
 ### Averaging networks gains nothing with search
 

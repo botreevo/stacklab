@@ -10,7 +10,10 @@
    through the file, in step. Each keeps its own top. A goal's gradient for the shared part is divided by its usual size, so all count alike, or WEIGHT times as much.
    -DHID=96 is a wider network. The teacher still has 64.
    Build for the goal: as for its self-play, with TEN=1, or CAP=1 for a survivor, whose output is a log risk; else points. DELTA=2, CACHES=2, SURVIVAL=0.
-   Values are in thousands of points, or in natural logs of the chance or risk. */
+   Values are in thousands of points, or in natural logs of the chance or risk.
+   -DLONG=1, with CAP=1, TETRIS_ONLY=1 and the player's DISCOUNT, is the 10,000-piece player at one price on dying, PRICE in points a life (772496): two outputs,
+   points to come and the log of the risk (both.c). A landing is worth its points + points to come - PRICE x risk. Both outputs are learned, RISKWEIGHT (.1) times as
+   much for the risk's log. The teacher is a dial network by tools/onedial.py. */
 #include "zen.c"
 #include <pthread.h>
 #include <sys/mman.h>
@@ -20,8 +23,11 @@ _Static_assert(DELTA==2&&CACHES==2&&SPATIAL&&!SURVIVAL,"see the top of src/share
 #if !TEN
 #define TENFLOOR 0 // not used
 #endif
-enum {Decisions=64,Slots=4096,Survivor=CAP==1&&!TEN,WholeGame=TEN?100:340};
-#if TEN||CAP==1
+#ifndef LONG
+#define LONG 0
+#endif
+enum {Decisions=64,Slots=4096,Endless=CAP==1&&!TEN,Survivor=Endless&&!LONG,WholeGame=TEN?100:340};
+#if TEN||(CAP==1&&!LONG)
 #define SOFT .5f // how far behind the best a landing counts for 1/e as much
 #else
 #define SOFT .3f
@@ -46,7 +52,9 @@ static int startLeft(Pieces *p){
 #endif
 }
 static void begin(Slot *z,unsigned seed,int i){*z=(Slot){.wild=i&1,.p={seed*100003u+7*i+1}};z->n=startLeft(&z->p);}
-static int clockOf(int left){return Survivor?1:left;}
+static int clockOf(int left){return Endless?1:left;}
+static float life=772.496f,afresh,riskWeight=.1f; // LONG: thousands of points a life, what an empty board has to come, and the risk's share of the loss
+static float risks[200]; // LONG: the teacher's log risk of the landings worths() last valued
 // What a landing is worth to the player besides the network's value, and whether the network is asked. left: pieces to come after it
 static int asked(const Board *was,const Board *a,int left,float *worth){
  *worth=0;
@@ -54,9 +62,10 @@ static int asked(const Board *was,const Board *a,int left,float *worth){
  float v;(void)was;if(tenKnown(a,left,&v)){*worth=v>0?logf(v)+TENSHIFT:-INFINITY;return 0;}return 1;
 #else
  if(Survivor){if(a->finished)*worth=-INFINITY;return !a->finished;}
- *worth=.001f*(a->score-was->score);return !a->finished&&left>0;
+ *worth=.001f*(a->score-was->score);if(LONG){if(a->finished)*worth+=afresh-life;return !a->finished;}return !a->finished&&left>0;
 #endif
 }
+static float both(float out,float risk){return out-life*expf(risk<0?risk:0);}
 static float good(float out){return Survivor?-out:TEN&&out<TENFLOOR?TENFLOOR:out;}
 // The learner's value. With a frozen first part its sums come from tables.
 static float learner(const Board *b,Cache *c){
@@ -119,7 +128,7 @@ static void onward(Slot *z,const Board *a,int n,const float *u,int best){
 #if TEN
   ||tenKnown(a+k,z->n,&v)
 #endif
- ){z->b=(Board){0};z->n=Survivor||TEN?startLeft(&z->p):WholeGame;}
+ ){z->b=(Board){0};z->n=Endless||TEN?startLeft(&z->p):WholeGame;}
  else{z->b=a[k];z->b.score=z->b.linesCleared=z->b.tetrises=0;}
 }
 static int worths(const Slot *z,int piece,Board *a,float *worth,int *ask,float *y,float *u,int *best){
@@ -127,16 +136,22 @@ static int worths(const Slot *z,int piece,Board *a,float *worth,int *ask,float *
  for(int i=0;i<n;i++){
   Cache c;ask[i]=asked(&b,a+i,z->n-1,worth+i);y[i]=0;
   if(ask[i]){a[i].horizon=clockOf(z->n-1);y[i]=cached(a+i,&s.target,&c);}
-  u[i]=ask[i]?worth[i]+good(y[i]):worth[i];if(u[i]>(*best<0?-INFINITY:u[*best]))*best=i;
+  if(LONG&&ask[i])risks[i]=logit(&s.target,&c);
+  u[i]=ask[i]?worth[i]+(LONG?both(y[i],risks[i]):good(y[i])):worth[i];if(u[i]>(*best<0?-INFINITY:u[*best]))*best=i;
  }
  return n;
+}
+static void emptyBoard(void){
+ if(!LONG)return;
+ if(getenv("PRICE"))life=atof(getenv("PRICE"))/1000;if(getenv("RISKWEIGHT"))riskWeight=atof(getenv("RISKWEIGHT"));
+ Board b={0};b.horizon=1;Cache c;afresh=forward(&b,&s.target,&slow,&c);
 }
 // The teacher plays each on for up to a whole game's pieces first, so that the boards are from all through a game at once.
 static void warm(Slot *z){
  for(int left=(int)(uniform(&z->p)*WholeGame);left>0;left--){Board a[MAXC];float w[200],y[200],u[200];int ask[200],best,n=worths(z,nextPiece(&z->p),a,w,ask,y,u,&best);onward(z,a,n,u,best);}
 }
 static void judge(int argc,char **argv){
- unsigned seed=atoi(argv[2]);long many=atol(argv[3]);init(seed);teacher(argv[4]);build(&s.target,&slow);
+ unsigned seed=atoi(argv[2]);long many=atol(argv[3]);init(seed);teacher(argv[4]);build(&s.target,&slow);emptyBoard();
  int nets=argc-5;double *lost=calloc(nets,sizeof *lost),*square=calloc(nets,sizeof *square),*other=calloc(nets,sizeof *other);long asks=0;
  static Table tables[40];Net *net=malloc(nets*sizeof *net);assert(nets<=40&&net);
  for(int k=0;k<nets;k++){readTo(argv[5+k],net+k);build(net+k,tables+k);}
@@ -145,7 +160,7 @@ static void judge(int argc,char **argv){
   Slot *z=slot+t%256;Board a[MAXC];float worth[200],y[200],u[200];int ask[200],best,n=worths(z,nextPiece(&z->p),a,worth,ask,y,u,&best);
   if(best>=0){asks++;for(int k=0;k<nets;k++){
    int mine=-1;float top=-INFINITY;Cache c;
-   for(int i=0;i<n;i++){float v=worth[i]+(ask[i]?good(forward(a+i,net+k,tables+k,&c)):0);if(v>top){top=v;mine=i;}}
+   for(int i=0;i<n;i++){float v=worth[i];if(ask[i]){float o=forward(a+i,net+k,tables+k,&c);v+=LONG?both(o,logit(net+k,&c)):good(o);}if(v>top){top=v;mine=i;}}
    float d=mine<0||u[mine]==-INFINITY?10:fminf(10,u[best]-u[mine]);lost[k]+=d;square[k]+=d*d;other[k]+=mine!=best;}}
   onward(z,a,n,u,best);
  }
@@ -157,26 +172,27 @@ int main(int argc,char **argv){
 #endif
  if(argc>5&&!strcmp(argv[1],"judge")){judge(argc,argv);return 0;}
  assert(argc==5);unsigned seed=atoi(argv[1]);int steps=atoi(argv[2]);init(seed);cut=getenv("CUT")?atoi(getenv("CUT")):0;assert(cut==0||cut==64||cut==592);
- teacher(argv[3]);build(&s.target,&slow);if(cut)freezeFrom(getenv("FIRST"));joinUp();
+ teacher(argv[3]);build(&s.target,&slow);emptyBoard();if(cut)freezeFrom(getenv("FIRST"));joinUp();
  float peak=getenv("PEAK")?atof(getenv("PEAK")):.002f;static Slot slot[Slots];static Net grad;static Table dt;static Cache c[200];Pieces coin={seed*7919u+17};
  for(int i=0;i<Slots;i++){begin(slot+i,seed,i);warm(slot+i);}
- {double sum=0;long k=0;for(int i=0;i<Slots;i++){Board a[MAXC];float w[200],y[200],u[200];int ask[200],best;Slot z=slot[i];int n=worths(&z,nextPiece(&z.p),a,w,ask,y,u,&best);for(int j=0;j<n;j++)if(ask[j]){sum+=y[j];k++;}}s.net.out[D]=sum/k;} // the level is given
+ {double sum=0,sumRisk=0;long k=0;for(int i=0;i<Slots;i++){Board a[MAXC];float w[200],y[200],u[200];int ask[200],best;Slot z=slot[i];int n=worths(&z,nextPiece(&z.p),a,w,ask,y,u,&best);for(int j=0;j<n;j++)if(ask[j]){sum+=y[j];if(LONG)sumRisk+=risks[j];k++;}}s.net.out[D]=sum/k;if(LONG)s.net.win[D]=sumRisk/k;} // the level is given
  build(&s.net,&online);
  {Cache x,y;Board b={0};for(int i=0;cut&&i<6;i++){Board a[MAXC];b.horizon=1;int n=choices(&b,i%7,a);b=a[n/2];b.horizon=1;float p=learner(&b,&x),q=forward(&b,&s.net,&online,&y);if(fabsf(p-q)>1e-3f*(1+fabsf(q))){printf("tables differ: %g %g\n",p,q);return 1;}}}
- double t0=now(),lc=0,ll=0,lr=0;long count=0;
+ double t0=now(),lc=0,ll=0,lr=0,lk=0;long count=0;
  for(int step=1;step<=steps;step++){
   memset(&grad,0,sizeof grad);memset(&dt,0,sizeof dt);
   for(int d=0;d<Decisions;d++){
    Slot *z=slot+((long)(step-1)*Decisions+d*61)%Slots;Board a[MAXC];float worth[200],y[200],u[200],e[200],w[200];int ask[200],best,n=worths(z,nextPiece(&z->p),a,worth,ask,y,u,&best);
    if(best>=0){
-    double W=0,mean=0;float top=-INFINITY,got=0;
+    double W=0,mean=0,off=0;float d[200];float top=-INFINITY,got=0;
     for(int i=0;i<n;i++){
      e[i]=w[i]=0;float mine=worth[i];
-     if(ask[i]){float o=learner(a+i,c+i);mine+=good(o);e[i]=o-y[i];if(TEN&&y[i]<TENFLOOR)e[i]=o<TENFLOOR?0:o-TENFLOOR;w[i]=.05f+expf((u[i]-u[best])/SOFT);W+=w[i];mean+=w[i]*e[i];}
+     if(ask[i]){float o=learner(a+i,c+i);if(LONG){float l=logit(&s.net,c+i);mine+=both(o,l);d[i]=l-risks[i];}else mine+=good(o);e[i]=o-y[i];if(TEN&&y[i]<TENFLOOR)e[i]=o<TENFLOOR?0:o-TENFLOOR;w[i]=.05f+expf((u[i]-u[best])/SOFT);W+=w[i];mean+=w[i]*e[i];}
      if(mine>top){top=mine;got=u[i];}
     }
     if(W>0){mean/=W;ll+=mean*mean;for(int i=0;i<n;i++)if(w[i]>0){
      float x=e[i]-mean,keep=w[i]>.25f?1:w[i]/.25f;lc+=w[i]/W*x*x;
+     if(LONG){off=d[i];lk+=w[i]/W*off*off;if(uniform(&coin)<keep){float by=w[i]/W/Decisions/keep;backBoth(c+i,by*(x+.1*mean),by*riskWeight*off,&grad,&dt,a+i);}}else
      if(uniform(&coin)<keep)back(c+i,(float)(w[i]/W*(x+.1*mean)/Decisions/keep),0,&grad,&dt,a+i);}}
     lr+=got==-INFINITY?10:fminf(10,u[best]-got);count++;
    }
@@ -184,7 +200,7 @@ int main(int argc,char **argv){
   }
   if(!cut)kernelGradient(&grad,&dt);
   hold(&grad);together(&grad);learningRate=peak*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));update(&grad);
-  if(step%(steps/20)==0){printf("%d,%.0f,%.5f,%.5f,%.5f\n",step,now()-t0,sqrt(lc/count),sqrt(ll/count),lr/count);fflush(stdout);lc=ll=lr=count=0;}
+  if(step%(steps/20)==0){printf("%d,%.0f,%.5f,%.5f,%.5f",step,now()-t0,sqrt(lc/count),sqrt(ll/count),lr/count);if(LONG)printf(",%.4f",sqrt(lk/count));puts("");fflush(stdout);lc=ll=lr=lk=count=0;}
   for(int k=1;k<=4;k++)if(step==steps>>(4-k)){char name[600];snprintf(name,sizeof name,"%s-%d.bin",argv[4],k);FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.net,sizeof(Net),1,f)==1&&!fclose(f));}
  }
 }

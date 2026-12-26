@@ -1688,6 +1688,21 @@ By Turbo7, asked by the coordinator. Turbo6 teaches a new pruner on `ten-ending-
 - **Reported:** how many more landings are searched, and the time a move.
 - **The mark:** it passes if the player at equal time makes more tens by over two errors. Then fresh deals decide. If only the first passes, it isn't worth its time at this speed, and may be with `fourth40`. The error should be about 0.6% of the tens, so a gain under about 1.2% won't show.
 
+**Read once at 09:27 UTC: it doesn't pass. At equal time it gains nothing.**
+
+| `ten-ending-4`, 20,000 deals | Perfect tens | Less plain | Time of 200 games over plain's |
+|---|---|---|---|
+| Plain, share .95 | 1.230 ± 0.010% | | 1 |
+| The rule, share .95 | 1.239 ± 0.010% | +0.008 ± 0.007 | 1.07 |
+| The rule, share .94, equal time | 1.231 ± 0.010% | 0.000 ± 0.009 | 0.98 |
+
+- **What it costs:** 7.7% more landings searched, and 7% more time by the middle of three rounds. The rounds differ by up to 10%, and some light work of mine ran beside the second.
+- **What's ruled out:** at equal time, a gain of over 1.4% of the tens. With the share kept, 1.7%.
+- **Why so little, probably:** the landing in hand is never pruned, so the roof is always made when its piece is there. The cut only hides it one or two pieces ahead, and the network's own value of a tall gap already allows for the roof. The 2.8% lost was one reply on, on the boards where it matters most.
+- **For Turbo6's pruner:** the most to hope for from putting the roof back is about what the rule gave.
+
+`ROOFS` stays off. [Scores](results/tens/roof-rule.csv), [timing](results/tens/roof-rule-time.csv), [share of tens through a roof](results/tens/roof-rule-share.csv).
+
 ## Perfect tens: a pruner taught on the new line's landings (fixed 26 December, 08:05 UTC, before any training or game)
 
 Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the landing that roofs a gap over](#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game). Today's pruner learned from a points player of 340 pieces. It has never been told what a ten is worth, nor seen a network from random weights play.

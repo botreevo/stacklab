@@ -7495,6 +7495,24 @@ Set by the coordinator for every reading from now on, so that everyone's games p
 - **By** [`tools/tentime.sh`](tools/tentime.sh), with `SCRATCH=rows` or `columns` and `SHAPE` for the network, left wells played mirrored (`m:`). Luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
 - **What doesn't pair with it:** games with `today` and the old pruner, and Turbo7's 1.260% and 1.268%, which were played with `taught90near3` and, by the coordinator's account, the floor.
 
+## The chance the app shows, fitted again to the best player (fixed 26 December, 22:24 UTC, before any test game was read)
+
+Turbo7, asked by the coordinator after Andrew's question: why does the app's new network show 1.10% for an empty board, when we make 1.3%? Because [`ten-both`'s curves](app-luck/ten-both/README.md) were fitted to games by `ten-ending-2` with a third piece on 1% of moves, which makes about 1.1%. The best player, [`deep90`](RESULTS.md), makes 1.338 ± 0.008%. Only the two curves change. The networks, the way round, the cap, the average, the exact count from 8 to come and luck, which goes by the claims without curves, all stay.
+
+- **The boards of Turbo6's stored games,** found again by [`src/tenreplay.c`](src/tenreplay.c): the deal gives the pieces and the stored claim after each move says which landing was played. No search is repeated.
+- **Elsewhere the lead can differ,** so `deep90` also plays on, one game each, from boards that aren't its own ([`src/tenspots.c`](src/tenspots.c), pieces of their own): untidy ones (the first 10 to 60 pieces by `ten-ending-2` without search, one in ten badly), lucky ones (the first 10 to 80 dealt at +20, or at +10 for a quarter) and wrecked ones (the 3,930 and 10,452 already used, in that order, the first 10,000). Starts from 83,000,000 to 83,215,999.
+- **What happened** is the exact chance at the end of a game, less the luck of the pieces since the board, counted as in [`tools/tensturdy.py`](tools/tensturdy.py) and times the slope found on the fitting games. The mean stays right and the error is several times smaller.
+- **Fit:** `far` and `near` as for `ten-both` ([`tools/tenshown.py`](tools/tenshown.py), smoothing 100, every board alike), on `deep90`'s 40,000 games of 56,000,000, 10,000 untidy and 5,000 lucky ones. `taught90`'s games are added, at a level of their own, only if that does better on halves of the fitting games. The rows for 3 to 8 to come, which nothing uses, stay as they are.
+- **Test, read once:** `deep90`'s 40,000 of 64,000,000, 8,812 untidy, 5,000 lucky, 10,000 wrecked. Errors by game. *Marks:*
+  1. **By pieces to come:** in each of the eight ranges of `ten-both`'s table, what's shown is within 3% of what happened or within two errors for strong play, and within 5% or two errors for untidy and lucky boards.
+  2. **By size of chance:** no more than 1 in 20 of the finer cells (range of pieces by size of what's shown, 300 games or more) are off by over three errors.
+  3. **The empty board** shows within two errors of what's made on 64,000,000.
+  4. **Truer than the curves now** by over two errors on strong play, and not behind by two on untidy, lucky or wrecked boards.
+  5. **Wrecked boards:** the average of both networks isn't behind today's network, asked the same way and with its curves fitted again on the same games, by two errors, on careless wrecks and on all.
+  6. **Sudden drops** (to under a fifth in one step, in Turbo2's 7,200 hunts at +12) in what's shown are no more common than with the curves now, by two errors. More of what's said never shows less.
+- **Hopeless boards called likely** were counted by the claims without curves, so they can't change. I'll say what they now show.
+- If it misses a mark, I say which, and the coordinator decides.
+
 ## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 
 Turbo7, asked by the coordinator. Turbo3's larger rows-only pair (82,238 weights, seeds 7 and 8) at 134,000 updates is [2.2 ± 0.7% ahead of the small pair at about equal training time](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time), and was still rising. Nobody has trained it further.

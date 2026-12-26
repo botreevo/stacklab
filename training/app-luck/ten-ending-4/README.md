@@ -16,7 +16,7 @@ The files here are final. **The test on fresh games is running, and its numbers 
 2. **The cap, on each way by itself.** With 12 or more to come, if the claim x 12.25 is over the cap, the claim is e^-18, the least there is. The page then shows <0.01%, not 0%, without a special case. Below 12 to come there's no cap.
 3. **The larger of the two ways,** the board and its mirror image, wherever the network is asked: the chance, the average a piece ahead (for each landing), luck and warnings.
 4. **The curves** `far` and `near` where today's are. One Tetris to make with 9 or 10 to come still goes without a curve, and 8 or fewer are still counted exactly.
-5. **Luck's strengths and the odds of the first piece** are in [`hunts.csv` and `first-odds.csv`](../../results/luck/strengths/ten-ending-4). They were found with both ways and without the cap.
+5. **Luck's strengths and the odds of the first piece,** levels -20 to 20, are in [`strengths.csv`](strengths.csv); their errors are in [`hunts.csv`](../../results/luck/strengths/ten-ending-4/hunts.csv). The first piece's odds are from the 32-bit file. They were found with both ways and without the cap, and hold with it: put the cap on each way in luck too, as `said` does. On 1,000 fresh hunts each at +2, +5, +10 and +20 it moves the push by 0.1 to 0.2%, and touches 0.6% of the deals with 12 or more to come.
 
 | Pieces to come | 12 | 17 | 25 | 38 | 55 | 75 | 100 |
 |---|---|---|---|---|---|---|---|

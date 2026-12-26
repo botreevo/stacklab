@@ -1,20 +1,29 @@
-import csv,sys,numpy as np
-"""How often setting Y changes setting X, and what the changes are worth, by pieces to come: python3 tools/tenwhere.py FOLDER X Y   from `tentime scores` (all0-3.csv) and `tentime judge` (judged0-3.csv)."""
-K=sys.argv[1];X,Y=sys.argv[2:4];A=[];J={}
-for i in range(4):
-    r=list(csv.DictReader(open(f'{K}/all{i}.csv')));A+=r
-    for x in csv.DictReader(open(f'{K}/judged{i}.csv')):J[x['board']]=x
-D=[]
-for a in A:
-    j=J.get(a['board']);rel=0
-    if j:
-        t=max(float(v) for k,v in j.items() if k!='board')
-        if t<=0:continue
-        rel=(float(j[Y])-float(j[X]))/t
-    c=float(a['count']);D.append((int(a['left']),c,rel,a[X]!=a[Y],float(a[X+'_ms']),float(a[Y+'_ms']),c/float(a['chance'])))
-D=np.array(D);L,c,g,ch,mx,my,w=D.T
-print('left boards  %of stake  changed%(by stake)  gain%/game  se   ms',X,Y,' share of extra time')
-T=(w*(my-mx)).sum()
-for lo,hi in [(11,15),(16,20),(21,25),(26,35),(36,50),(51,70),(71,85),(86,100),(11,100)]:
-    m=(L>=lo)&(L<=hi);G=89*100*(c*g)[m].sum()/c.sum();se=89*100*np.sqrt(((c*g)[m]**2).sum())/c.sum()
-    print(f'{lo:3d}-{hi:3d} {m.sum():6d} {100*c[m].sum()/c.sum():6.1f} {100*(c*ch)[m].sum()/c[m].sum():6.2f} {G:7.2f} {se:.2f}  {(w*mx)[m].sum()/w[m].sum():6.2f} {(w*my)[m].sum()/w[m].sum():6.2f} {100*(w*(my-mx))[m].sum()/T:6.1f}')
+"""Where a deeper search gains, from tools/tenwhere.sh's folders: python3 tools/tenwhere.py BASE TIMED FOLDER...   TIMED is how many of the folders, from the first, have times worth using.
+For each setting, and BASE with each from 25, 35 or 50 to come: ms a move, and the gain over BASE, % of the chance a game (a move's gain times 89 moves, boards counted by the chance at stake). Then each by pieces to come: the share of what's at stake whose landing it changes, the gain, and the share of its extra time."""
+import csv, sys, numpy as np
+B, timed, F = sys.argv[1], int(sys.argv[2]), sys.argv[3:]; rows = []; T = []
+for k, f in enumerate(F):
+    J = {}; A = []
+    for i in range(4):
+        A += list(csv.DictReader(open(f'{f}/all{i}.csv')))
+        for x in csv.DictReader(open(f'{f}/judged{i}.csv')): J[x['board']] = x
+    N = [n for n in list(A[0])[4:] if not n.endswith('_ms')]
+    for a in A:
+        j = J.get(a['board']); v = np.array([float(j[n]) for n in N]) if j else np.ones(len(N))
+        if v.max() <= 0: continue
+        c = float(a['count']); at = np.array([int(a[n]) for n in N])
+        rows.append((int(a['left']), c, c / float(a['chance']), *((v - v[N.index(B)]) / v.max()), *(at != at[N.index(B)]), *([float(a[n + '_ms']) for n in N] if k < timed else [np.nan] * len(N))))
+D = np.array(rows); n = len(N); L, c, w = D[:, :3].T; G, C, M = D[:, 3:3 + n], D[:, 3 + n:3 + 2 * n], D[:, 3 + 2 * n:]; t = ~np.isnan(M[:, 0]); b = N.index(B)
+print(f'{len(D)} boards, times from {t.sum()}\nsetting,ms_a_move,gain_percent_a_game,se'); out = []
+def row(name, g, m): x = 8900 * (c * g).sum() / c.sum(); out.append((( w[t] * m[t]).sum() / w[t].sum(), name, x, 8900 * np.sqrt((c * c * (g - x / 8900) ** 2).sum()) / c.sum()))
+for i, s in enumerate(N):
+    row(s, G[:, i], M[:, i])
+    if s != B:
+        for h in 25, 35, 50: row(f'{s}<={h}', np.where(L <= h, G[:, i], 0), np.where(L <= h, M[:, i], M[:, b]))
+for m, s, x, e in sorted(out): print(f'{s},{m:.2f},{x:.2f},{e:.2f}')
+for i, s in enumerate(N):
+    if s == B: continue
+    print(f'\n{s}: to come, boards, % of stake, % changed, gain, se, % of extra time'); X = (w[t] * (M[t, i] - M[t, b])).sum()
+    for lo, hi in (11, 15), (16, 20), (21, 25), (26, 35), (36, 50), (51, 70), (71, 85), (86, 100):
+        q = (L >= lo) & (L <= hi); u = q & t
+        print(f'{lo}-{hi},{q.sum()},{100 * c[q].sum() / c.sum():.1f},{100 * (c * C[:, i])[q].sum() / c[q].sum():.2f},{8900 * (c * G[:, i])[q].sum() / c.sum():.2f},{8900 * np.sqrt(((c * G[:, i])[q] ** 2).sum()) / c.sum():.2f},{100 * (w[u] * (M[u, i] - M[u, b])).sum() / X:.0f}')

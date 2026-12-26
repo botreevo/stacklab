@@ -1834,6 +1834,27 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 
 **My guess:** two thirds of the gain at 5 ms, nearly all of it late, and nothing from the pruner.
 
+**What the boards say (22:16 UTC, before any of these settings played for score).** 130,727 boards, half of them by Turbo2. Gains are over `taught90`, % of the tens a game, ± one standard error. The games gave `deep90` 4.0 to 4.5% where the boards now give 2.9.
+
+| Setting | What it does | On paper | Time by turns |
+|---|---|---:|---:|
+| `taught90` | | | 2.7 ms |
+| `near067` | Turbo2's: three pieces ahead within 6.7% | 1.0 ± 0.2% | 3.8 ms |
+| `near50` | `g6-6` with 50 or fewer to come | 1.6 ± 0.2% | 4.5 ms |
+| **`late50`** | **`g12-4` with 50 or fewer to come** | **1.9 ± 0.2%** | **4.4 ms** |
+| **`slim50`** | **`slim12` with 50 or fewer to come** | **1.9 ± 0.2%** | **4.6 ms** |
+| `g12-4` | `deep90`, but the fourth piece only within 4% | 2.8 ± 0.2% | 12.1 ms |
+| `deep90` | | 2.9 ± 0.2% | 17.1 ms before |
+
+- **Two thirds of the gain comes with 50 or fewer to come,** and that's a quarter of the extra time. With 25 or fewer it's 1.2%, for about 4% of the extra time.
+- **From 86 to 100 to come a deeper search is nearly worthless:** 0.13 of the 2.9%, for a third of the extra time.
+- **Closeness:** the fourth piece is worth looking at within 4%, and nothing shows beyond that, only 0.04 ± 0.02% more. The third piece pays out to 12%.
+- **Following 8 landings and not 5** matters only with it: on its own it's worth 0.3 ± 0.1%.
+- **The pruner isn't throwing anything away.** With .98 of the odds kept the gain is 0.21 ± 0.08% less than with .90, for twice the time. So a pruner taught by the stronger player is closed, by the mark in step 4.
+- **Chosen by the rule:** `late50` and `slim50` play 20,000 development deals from 56,000,000, and `near067` beside them. The best of so many settings is flattered, and the games will show by how much.
+
+[Every setting, and by pieces to come](results/tens/pruner/where.txt), [times](results/tens/pruner/times-where.csv), [the reader](tools/tenwhere.py).
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

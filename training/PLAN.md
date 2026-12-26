@@ -1589,6 +1589,20 @@ By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only s
 - **What would count:** the average miss beside that of guessing the 12's mean, 1.132, for all four. With four networks from two seeds, only a large difference says anything.
 - **They're beyond the 12.** Quick search gave none of those more than 1.015. Columns 8 is level with that, both rows networks are a little over and columns 7, 1.066, well over, so the line runs past where it was fitted.
 
+**How they did, 26 December, 02:00 UTC: all four too low, but nearer than the mean, and the best one was named.** The figures are Turbo4's.
+
+| Network at 10 core-hours | Predicted | Played | Missed by |
+|---|---|---|---|
+| Columns 7, mirrored | 1.177 | 1.198 ± 0.010 | 0.021 |
+| Rows only 7 | 1.141 | 1.182 ± 0.010 | 0.041 |
+| Rows only 8 | 1.142 | 1.180 ± 0.010 | 0.038 |
+| Columns 8 | 1.144 | 1.169 ± 0.010 | 0.025 |
+
+- **Average miss 0.031, against 0.050 for guessing the 12's mean.** I said ± 0.018, so the error was understated by nearly half. That's what comes of running a line past where it was fitted.
+- **The quick search did the work.** By it alone the average miss is 0.026, and it put columns 7 first and columns 8 last, as the games did. For the rows pair the rate without search was 0.050 off, no better than the mean, and pulled those two down.
+- **So I'd now say more for the quick search than above.** Over all 16 networks its correlation is +0.81, and over the 14 that have both scores it's +0.72 against +0.33 for the rate without search. That was worked out after seeing the results, and four networks from two seeds are still few.
+- **What to do with it:** the quick search is good enough to drop weak networks before today's search, at about a quarter of the computer time. Two that are within 0.02 of each other still need today's search.
+
 **Where does rows only 8 gain with search? In games that never look bad, and not in saving bad ones** (26 December, 00:05 UTC). The coordinator asked, as Turbo4 suspects that its networks know bad boards better: they never drop games that look lost in training. No plan was fixed for this, and rows only 8 was picked for being the top of 12, so its lead is probably flattered. It's from the stored games on the 20,000 deals from 50,000,000. The family is the mean of `d1`, `d2` and Turbo7's four, ± is one standard error, and luck isn't taken out of the tens here.
 
 | | Family | Rows only 8 | Rows only 7 | All four from scratch | Earlier player |

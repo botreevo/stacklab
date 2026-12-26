@@ -1537,6 +1537,23 @@ By Turbo7, asked by the coordinator after [Turbo3's reading](RESULTS.md#why-do-t
 
 [`tools/tenownboards.sh`](tools/tenownboards.sh) runs it all. The judges, rebuilt here, repeat Turbo3's stored playouts on the first landings, and `d1`'s 250 games are the stored ones. A trial on 39 positions with 20 playouts only checked that the steps fit together. From about 07:00 UTC, for about an hour and a half.
 
+**Read once at 07:35 UTC, 26 December: no difference seen, and this test couldn't have seen a small one.** Rows 7's squared error less `d1`'s, two pieces on: +3.7 ± 2.0 on 1,170 positions from `d1`'s games, +3.5 ± 2.7 on 1,184 from the new networks'. The change is -0.2 ± 3.4, where I'd expected an error of 0.9. [All the figures](results/tens/own-boards.csv).
+
+**Why the error is so large (looked at afterwards, so a finding to test, not a result by the mark):** two positions in each list make up most of the difference, 2.5 of the 3.7 and 3.4 of the 3.5. Without the 1% of positions with the largest errors it's +0.8 ± 0.5 and +0.1 ± 0.5. On ordinary boards the two lines judge about equally well. On those few, the two judges disagree about what the board is worth.
+
+**What the lines disagree on is a hole beside the well with a roof over it.** The rows are full but for the well and the column next to it, and a piece lies across the top of that column. It can only be filled by dropping a piece down the well and sliding it under.
+
+![A roofed hole beside the well](results/tens/own-boards.avif)
+
+- **The new networks can play it and `d1` can't.** With rows 8 playing on, those boards are worth 2.3 to 2.9 times what they are with `d1` playing on, after allowing for `d1` being 26% better on the whole in these playouts, which don't search. The same gap without a roof gives 1.1 to 1.2.
+- **The new line goes there and `d1` doesn't:** 63 of its 3,512 good landings against 2 of 3,524.
+- **It's one-sided.** 32 positions in the new list have a landing worth over a third more in rows 8's hands, by over four errors. None in either list is worth that much more in `d1`'s. Nearly all of the 32 are these holes. They hold 1.7% of the chance at stake there.
+- **All four networks from random weights value the three clearest boards alike,** so it looks like the line's skill, not one network's.
+- **It may be part of the 4% more tens,** but this doesn't show how much. The playouts have no search, and search may find the slide for `d1`. Rows 8 is also one of the new networks, so another judge should repeat it.
+- **A cheap test:** `d1` and rows 8 play on from these 63 boards with today's search, many deals each. If `d1` still falls short, that's something the older line never learned, and boards like these are worth starting training games from.
+
+[By depth and roof](results/tens/own-boards-gaps.csv). The positions, playouts and the script of the later look are in the shared store as `turbo7/tens-own-boards.tgz`.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

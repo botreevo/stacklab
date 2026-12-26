@@ -6834,6 +6834,7 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 - **Leaves the ground?** All six of Turbo4's did. If a seed makes no tens by 1,500 updates, I say so and it counts as zero.
 - **It learns better** if it's ahead by over two errors at equal updates, both seeds ahead. **It's worth its cost** if that also holds at equal core-hours, and with search at equal time a move: it looks at fewer boards then, so the search is narrowed until a move takes the same time as the small one's, on the same games by turns, before any game that counts.
 - **Stops early** if at 60,000 its mean is behind the small one's at 60,000 by over two errors.
+- **Larger seed 8 is played mirrored** (added 26 December, 09:55 UTC, before any of its games were read). It keeps its well on the left in 100 of 100 games, and the search's pruner was taught on right wells, as Turbo7 found before playing it. Seed 7 keeps its on the right (83%, 6% left) and is played as it is. Each later network's side is checked the same way before its games.
 
 **Judged only by full search:** `today`, no ending taught, the 20,000 deals from 50,000,000, luck out, paired by deal. The error of a difference between two pairs should be about 0.008 points, so two errors is about 1.4% more tens. Without search is only for spotting a broken run. The reading games are played after the training or on another machine, not beside it.
 

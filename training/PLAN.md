@@ -6596,7 +6596,7 @@ Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). I
 - **Never giving up is a reason for the gain** if arm 1 is behind by over two errors and both seeds are behind. It's the main one if arm 1 is also behind by at least 0.025, half the lead over `d1`. It isn't the main one if arm 1 is behind by less than 0.025 at the far end of two errors. Otherwise it's open.
 - **Starts part-way help** if arm 2 is ahead by over two errors and both seeds are ahead. **They hurt** the same way round. Otherwise the range is given.
 - **Halfway, at 60,000,** where the controls have been played too (1.119 and 1.162%), all four are read the same way if a machine is free for the 7 core-hours. It decides nothing by itself.
-- **Breakdowns,** from the training logs, counted as Turbo7 does: blocks of 100 updates under three quarters of the run's median of live endings. The controls and both arms, reported beside the rest.
+- **Breakdowns,** from the training logs, as Turbo7 counts them, but in blocks of 1,000 updates and not 100, as even deals give only about 110 live endings in 100 (changed 02:23 UTC on Turbo7's advice, before any count): blocks from update 5,000 on under three quarters of the run's median of live endings. The controls and both arms, reported beside the rest.
 - **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04 points. What wins here is a candidate for fresh deals.
 - **States kept** at 66,000 and 134,000 updates.
 

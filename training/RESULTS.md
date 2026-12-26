@@ -875,6 +875,23 @@ With the luck left in, +0.029 ± 0.020. With all of the luck counted, as in `ten
 - **The larger pair is still rising:** 1.248% at 60,000 updates, 1.275% at 134,000, +0.026 ± 0.009.
 - **The larger seed 8 is the better one,** at 1.286 ± 0.010%. It's being taught the last pieces, to play against `ten-ending-4`. It was picked on these deals, which flatters it.
 
+#### At equal time a move too, the larger network makes 1.9% more tens
+
+26 December, 23:38 UTC. The larger pair's search was narrowed until it took no longer than the small pair's. [The rule and the mark](PLAN.md) came first, and the setting was picked by time alone: a share of .85 of the pruner's odds kept, in place of .90. Same 20,000 deals from 50,000,000.
+
+| | Small, 281,000 updates | Larger, 134,000, narrowed | Larger less small, points |
+|---|---|---|---|
+| Seed 7 | 1.245% | 1.261% | +0.017 ± 0.012 |
+| Seed 8 | 1.249% | 1.283% | +0.032 ± 0.013 |
+| **Mean of two** | **1.247%** | **1.272%** | **+0.024 ± 0.009** (+1.9 ± 0.7%) |
+| Average move | 2.83 ms | 2.70 ms | |
+
+With the luck left in, +0.024 ± 0.020. ([Table](results/tens/larger-new-pruner.csv), [times](results/tens/larger-shares-times.csv).)
+
+- **The mark is met:** 2.7 errors, both seeds ahead, in 0.95 of the time. At about equal training time and equal time a move, half as large again is better for rows only.
+- **Narrowing costs next to nothing:** .85 against .90 for the same networks is −0.003 ± 0.003 points, for 14% less time.
+- **Still two seeds on one block of deals,** the same ones as the readings above. How another seed would do isn't known.
+
 ### Perfect tens: letting the learning rate fall gains nothing that shows
 
 Read 26 December, 14:39 UTC. [Plan](PLAN.md). Turbo4's two rows-only networks from random weights, carried on two ways to 281,000 updates, about 20 core-hours: at the same rate as before (Turbo4's own), and with the rate falling in a straight line to a tenth, from 136,000 updates for seed 7 and 124,000 for seed 8. Today's full search, 20,000 deals from 50,000,000, luck out, no ending taught.

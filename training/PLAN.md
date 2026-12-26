@@ -7474,6 +7474,16 @@ Set by the coordinator for every reading from now on, so that everyone's games p
 - **By** [`tools/tentime.sh`](tools/tentime.sh), with `SCRATCH=rows` or `columns` and `SHAPE` for the network, left wells played mirrored (`m:`). Luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
 - **What doesn't pair with it:** games with `today` and the old pruner, and Turbo7's 1.260% and 1.268%, which were played with `taught90near3` and, by the coordinator's account, the floor.
 
+## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 22:05 UTC, before any of this training)
+
+Turbo7, asked by the coordinator. Turbo3's larger rows-only pair (82,238 weights, seeds 7 and 8) at 134,000 updates is [2.2 ± 0.7% ahead of the small pair at about equal training time](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time), and was still rising. Nobody has trained it further.
+
+- **Training:** both seeds from their states at 134,000 updates to 268,000, by the same recipe ([`tenscratch.sh`](tools/tenscratch.sh), `SHAPE="-DWIDTH=24 -DROWF=36 -DHID=96"`, rate .001 throughout), a core each. If the optimiser's state wasn't kept, `RAMP=200`, and it's said here and beside the result.
+- **Reading:** [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), the 20,000 deals from 50,000,000, luck out by `tensturdy.py`, paired by deal with the stored games of the pair at 134,000. Each network's well side is checked first. No reading without search, except to spot a broken run.
+- **The one that counts is at 268,000.** *The mark:* the pair's mean over two errors ahead of the pair at 134,000. If it's met, fresh deals are asked for before anything is claimed. If it isn't, I give the range.
+- **At 200,000 it's read once too,** for the shape of the curve. It passes nothing, so there's one chance and not two. Training stops there only if the pair is behind 134,000 by over two errors.
+- **What I expect:** a small gain, 0.01 to 0.02 points, against an error of about 0.009, so it may well end open. The small pair gained too little to show from 133,000 to 281,000.
+
 ## Perfect tens from random weights: the larger network with columns (fixed 26 December, 11:13 UTC, before any of it was trained)
 
 Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0.8% ahead](RESULTS.md#perfect-tens-a-network-half-as-large-again-makes-44-more-after-equal-training) of the ordinary one at 60,000 updates, and Turbo8's ordinary columns were 0.027 ± 0.009 points ahead of rows only at 15 core-hours. Nobody has tried both at once.

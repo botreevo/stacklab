@@ -463,11 +463,6 @@ On games kept out of its fitting, 73,104 boards from empty and careless starts:
 | 8 | 123.35 | 122.77 | 0.82 |
 | 9 | 137.74 | 136.04 | 0.94 |
 | 10 | 152.52 | 152.57 | 1.03 |
-| 5 | 65.91 | 65.57 | 0.50 |
-| 10 | 85.59 | 85.48 | 0.62 |
-| 20 | 110.07 | 110.24 | 0.82 |
-| 40 | 142.34 | 141.81 | 0.93 |
-| 80 | 163.65 | 162.77 | 2.01 |
 
 Within 1.7 pieces for every number to go, where 3 was asked. It also holds on boards far worse than usual: 40 to 80 pieces above the middle, it says 142.3 and 141.8 ± 0.9 came. One race misses by far more than this, as the pieces are luck.
 

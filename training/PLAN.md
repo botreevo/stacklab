@@ -1868,6 +1868,16 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 - **These first 20,000 deals were kind to depth:** `deep90` led by 0.044 on the next 20,000 and by 0.051 on the 40,000 fresh ones. So expect about 0.035 to 0.04 from the confirmation.
 - [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). `late50` against `taught90` on 65,000,000 to 65,059,999 is running, `taught90`'s side by Turbo2.
 
+## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
+
+Asked for by the coordinator. `deep90` spends three quarters of its extra time on moves with over 50 to come, for a third of its gain. Would the same 17 ms, or `late50`'s 4.4, gain more spent better? No games.
+
+- **What can be traded:** when the deeper search starts (25, 35 or 50 to come), what the moves before that get (`taught90` or `g12-4`), how wide the late search is, and the share of the pruner's odds kept: .90, .85 or .80. Turbo3 found .85 costs a rows pair 0.003 ± 0.003 points and saves 14% of the time. [Twelve settings](results/tens/pruner/settings-17ms.txt), `g90` being `g12-4`.
+- **Boards:** the 65,000 of my six lots from 64,920,000, judged as before. They've been read for the first fifteen settings, so this is for finding a candidate.
+- **Worth a plan for games** if a mix within `deep90`'s time gains at least 1% more of the tens than `deep90` on the same boards, by over two errors, or one within `late50`'s time the same over `late50`. If not, it's closed: the search has little left at these times.
+- **The judge is only as deep as the deepest of these,** four pieces ahead, though it ends in another network. So it can't see what looking still wider or deeper would add, and a "no" is about these searches.
+- **My guess:** 0.3% more at 17 ms, not enough, and .85 as good as .90 in 0.85 of the time.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

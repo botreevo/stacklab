@@ -7677,3 +7677,31 @@ Turbo1, asked by the coordinator. The networks learn from games played without s
 **What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary. And the values learned are still those of a player who picks without search. Only the boards are the searcher's.
 
 **What I expect:** searching ahead by about 0.01 points, so most likely open.
+
+## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:35 UTC, before any test board was looked at)
+
+Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% trick rate, each from its own random start and its own games. Where they all prefer the same kind of landing, is there a reason a person could use?
+
+**The networks** ([`tools/guide.sh`](tools/guide.sh)): A and B (115,670 weights), C (318,862), D (37,238), E (37,034, sees rows only), F (13,342). Each says what a landing is worth looking one piece ahead, in tricks, topping out already counted against it.
+
+**A blind spot known beforehand:** all six keep the open column at the right-hand edge because starts were picked for that. So they can't say that an edge is the place for it. They're also taught by the same method, so a mistake of the method would be shared. The playouts below check against that, in part: they count tricks and top-outs, whoever's opinion was asked.
+
+**The boards** ([`tools/guide/collect.sh`](tools/guide/collect.sh)): about 37,000, one in a hundred from each network's own games: tidy, with 3% and 10% of moves at random, and with 30% of moves by a simple player who only wants few covered gaps and a flat low stack. The rules were found on one set (seeds 21 to 26 and so on) and are tested on another (seed 5001).
+
+**The rules,** as programs in [`tools/guide/rules.py`](tools/guide/rules.py). Each finds pairs of landings of one piece on one board by what can be seen, before any network is asked. "Rough" is the sum of the steps between neighbouring columns 1 to 9; a deep slot is 3 or more below both neighbours.
+
+1. **Keep the column beside the open one low.** Column 9 at least level with column 10; both landings cover nothing, clear nothing, stay out of column 10. The smoothest that leaves column 9 alone, up to 2 rougher, over the smoothest that builds on it.
+2. **Wait or burn.** *Tidy:* nothing covered, height 10 or less: the smoothest landing that clears nothing (and isn't on column 9) over the smoothest that clears 1 to 3 lines, if it's at most 1 rougher. *Covered gap:* fewer than 3 rows ready: the smoothest landing that clears 1 to 3 lines and thins or opens the cover, over the smoothest that waits, if it's no rougher.
+3. **Don't make a slot three deep.** The best such landing to the simple player's taste against the best that makes a slot.
+
+On the boards they were found on, all six agree on 84%, 73%, 69% and 83% of pairs (the two halves of rule 2 apart), and five or more on 88%, 90%, 75% and 86%.
+
+**The marks, for each of the four:**
+
+- **It holds** if every network prefers the rule's landing on at least 75% of the test pairs, and at least five of six agree on at least 70%.
+- **It's worth telling** if playing on from both landings also puts the rule's ahead by over two errors, in tricks or in topping out, and not behind by over two in the other.
+- One that fails either is reported as failed. Rules aren't changed after the test boards are read. A changed rule needs new boards.
+
+**The playouts** ([`src/guideask.c`](src/guideask.c), `roll`): 400 test pairs a rule at random, agreed on or not. From both boards, 128 playouts of 100 pieces, the same pieces for both, by A, E and F, each as itself and with 30% of moves by the simple player (a careless hand, so that topping out is common enough to count). Read: tricks in 100 pieces, tricks counting .99 as much for each later piece plus what the end is worth to the networks that weren't playing, and the share topped out. Errors are over pairs.
+
+**The reasons,** counted by [`tools/guide/whys.py`](tools/guide/whys.py): how many of the seven pieces have a clean place, or can clear a line cleanly, on each board of a pair. On the finding boards, for rule 1, 3.0 pieces of 7 can clear a line on the better board against 1.7; for rule 3, 75% of boards have a place for every piece against 64%.
